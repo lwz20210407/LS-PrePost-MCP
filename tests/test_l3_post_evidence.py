@@ -72,5 +72,6 @@ def test_i09_eight_reference_runs_do_not_claim_autonomous_or_complete_l3():
         assert row["mcp_tool_calls"] == 1 and row["other_tool_calls"] == 0
         assert row["actual_git_revision"] == capture["actual_git_revision"]
         assert row["input_hashes"] and row["artifacts"] and row["job_manifest"]["sha256_raw"]
-    assert record["outstanding"] and record["invariants"]["acceptance_changed"] is False
-    assert record["invariants"]["release_changed"] is False
+    invariants = record["invariants"] if "invariants" in record else record
+    assert record["outstanding"] and invariants["acceptance_changed"] is False
+    assert invariants["release_changed"] is False
