@@ -1337,8 +1337,16 @@ infrastructure:
       - tools/run_l3.py
       - tests/test_l3_harness.py
       - docs/decisions/evidence/i09/report.md
+      - tools/l3/post_checks.py
+      - tools/l3/post_fixtures.py
+      - tests/test_l3_post_harness.py
+      - tests/test_l3_post_contract.py
+      - tests/test_l3_post_runtime.py
+      - tests/test_l3_post_evidence.py
+      - docs/decisions/evidence/i09-current.json
+      - docs/decisions/evidence/i09-postprocessing/report.md
     gaps:
-      - 框架和前处理 8 题已完成：参考解全部通过；什么都不做和 5 类典型单位/数值错误都判为失败。后处理 8 题、自动化 4 题未出（后处理工具接线后再出）
+      - 既有前处理8题参考解与错误控制保留；新增后处理8题离线L1定义、真实单MCP参考解和完整产物判分，actual575干净源码8/8，运行错误和失败必需检查不能被raw成功掩盖。自动化4题仍未出；完整20题Claude与Codex双Agent真实运行仍未做，不以oracle替代
       - Codex 前处理 8/8（2026-10-06，框架 11f5da0，每题一次）；Claude 的同组运行未做（本机独立 claude CLI 未登录）
       - 运行中暴露的工具问题：编辑 op 缺字段示例导致反复试错（平均 12.75 次调用），旧别名和 GUI 工具被误用，search_docs 未配知识库即失败
     acceptance:
