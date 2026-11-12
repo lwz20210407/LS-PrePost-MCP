@@ -2,7 +2,7 @@
 import hashlib
 from pathlib import Path
 
-from tools.current_ascii_evidence import read_current_ascii_evidence
+from tools.current_ascii_evidence import read_current_ascii_evidence, read_historical_ascii_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -14,7 +14,7 @@ def test_spcforc_product_test_and_support_sources_match_recorded_lf():
         "src/ls_prepost_mcp/results_target_tools.py",
         "src/ls_prepost_mcp/domain/results/ascii_records.py",
     }
-    for group in ("product_source_identity", "captured_test_source_identity", "supporting_source_identity"):
+    for group in ("product_source_identity", "test_source_identity"):
         for identity in evidence[group]:
             path = identity["path"]
             assert not Path(path).is_absolute() and ".." not in Path(path).parts
@@ -24,7 +24,7 @@ def test_spcforc_product_test_and_support_sources_match_recorded_lf():
 
 
 def test_spcforc_positive_values_and_missing_moments_have_separate_real_job_roles():
-    evidence = read_current_ascii_evidence(ROOT, "spcforc")
+    evidence = read_historical_ascii_evidence(ROOT, "spcforc_d86")
     assert evidence["task_status"] == "partial" and evidence["verification_level"] == "L1"
     assert evidence["native_executed"] is False and evidence["solver_executed"] is False
     run = evidence["runs"][0]
@@ -54,7 +54,7 @@ def test_spcforc_positive_values_and_missing_moments_have_separate_real_job_role
 
 
 def test_spcforc_declares_frame_and_actual_moment_evidence_limitations():
-    evidence = read_current_ascii_evidence(ROOT, "spcforc")
+    evidence = read_historical_ascii_evidence(ROOT, "spcforc_d86")
     limits = evidence["evidence_boundaries"]
     assert limits["real_moment_nonzero_values"] == 0
     assert limits["real_written_moment_zero_values"] == 135000
@@ -62,3 +62,17 @@ def test_spcforc_declares_frame_and_actual_moment_evidence_limitations():
     assert "local as printed" in evidence["source_semantics"]["frame"]
     assert "not CSID" in evidence["source_semantics"]["setid"]
     assert "stored_columns" in evidence["source_semantics"]["selection_mapping"]
+
+
+def test_current_spcforc_default_reader_was_replayed_after_native_adapter_change():
+    evidence = read_current_ascii_evidence(ROOT, "spcforc")
+    assert evidence["task_status"] == "partial" and evidence["verification_level"] == "L1"
+    assert evidence["native_executed"] is False
+    run = evidence["runs"][0]
+    assert run["source_count"] == len(run["cases"]) == 2
+    assert run["curve_count"] == len(evidence["positive_host_jobs"]) == 9
+    curves = [curve for item in run["cases"] for curve in item["curves"]]
+    assert sum(curve["compared_values"] for curve in curves) == run["compared_values"] == 270192
+    assert len(evidence["negative_limits"]) == 3
+    assert run["complete_source_before_after_equal"] is True
+    assert run["input_full_sha256_stat_namespace_catalog_unchanged"] is True

@@ -8,7 +8,7 @@ import stat
 from pathlib import Path, PurePosixPath
 
 CONTEXT = Path("docs/decisions/evidence/q06-current.json")
-ROLES = frozenset(("sleout", "nodout", "spcforc"))
+ROLES = frozenset(("sleout", "nodout", "spcforc", "spcforc_native"))
 
 
 def _safe_file(root: Path, relative: str) -> Path:
