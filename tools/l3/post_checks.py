@@ -89,9 +89,11 @@ def _latest(workspace, operation: str) -> tuple[Path, dict]:
     from ls_prepost_mcp.core.contracts import JobResult
 
     result = job["result"]
-    JobResult.model_validate(result)
+    validated = JobResult.model_validate(result)
     _require(result["job_id"] == folder.name and result["operation"] == operation
-             and result["status"] == "succeeded" and result["error"] is None, "JobResult identity/status/error mismatch")
+             and result["status"] == "succeeded" and result["error"] is None
+             and validated.status == "succeeded" and validated.error is None,
+             "JobResult identity/status/error or validated required-check verdict mismatch")
     return folder, job
 
 
