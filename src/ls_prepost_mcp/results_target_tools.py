@@ -67,9 +67,12 @@ class ResultsTargetTools:
         eroded_internal_energy/eroded_kinetic_energy, preserving written mat.# IDs and source labels.
         It requires complete core-energy records and aligned part/time membership; missing requested
         values are unknown and fail rather than becoming zero. No binary shard or unit inference applies.
-        ASCII NODOUT reads x/y/z_displacement, x/y/z_velocity and x/y/z_acceleration from their
-        literal translation fields; printed node IDs and source labels are retained. Rotation tables
-        are checked for complete pairs only. Curves are raw/unmasked: deletion validity is unknown.
+        ASCII NODOUT reads x/y/z_displacement, x/y/z_velocity and x/y/z_acceleration from literal
+        translation fields, plus x/y/z_rotation, x/y/z_angular_velocity and x/y/z_angular_acceleration
+        from complete paired rotation tables. Printed node IDs and original source labels are retained.
+        Angular units, rotation parameterization and basis are unknown; caller units only declare labels.
+        No magnitudes, differencing, coordinate or physical conversions are calculated.
+        Curves are raw/unmasked: deletion validity is unknown.
         ASCII SLEOUT reads side_a_energy/side_b_energy/frictional_energy from the three written
         slave/master/frictional or surfa/surfb/frictional columns, retaining raw interface IDs and
         source labels. Complete summaries are syntax-checked only, without conservation arithmetic.
