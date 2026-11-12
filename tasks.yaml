@@ -619,8 +619,10 @@ tasks:
       - MPP 合并结果与单机结果一致性未验证：公开语料中没有同一模型的 MPP/SMP 成对算例（corpus:mpp_binout）；分片合并只有合成 LSDA 用例
       - 两份公开 ASCII 力文件已有 2952 个正例时间/数值对照；这不代表 binout 全库的 LSPP/LASSO 一致性，后者仍待完成
       - ASCII MATSUM已接5个具名能量列并在3公共源49460值逐值核对；直接MATSUM原生具名对照、更多布局/列仍缺，eroded_he尚无受支持映射且对应量明确拒绝；不可把共享GLSTAT回归当MATSUM原生证据
-      - ASCII NODOUT仅9个具名平动分量，保留原始节点ID/写出框架且删除有效性unknown；更多布局、坐标/转动导出和具名原生比较仍缺。合法MLP隐式指数下溢属产品float64表示限制，不当源错误或静默填0
+      - ASCII NODOUT已具名读取9平动与9原始转动分量，严格T/R配对并按printed节点ID对齐；六登记源转动有L1逐值对照，更多布局、坐标导出和NODOUT具名原生比较仍缺。角度单位/旋转参数化/基底/删除有效性未认证；合法MLP数的非零下溢属float64表示限制，不当源错误或静默填0
     notes:
+      - "actual clean26dc新增NODOUT原始转动9量，六源54成功Service/231147值exact/22500非零，原9平动默认值和两个fixture共18完整payload字节等价。旧clean7ea同SHA九Service真红、新绿；独立oracle隐式指数问题另有旧38ae两真红及修复，不复用生产数值转换作循环期望"
+      - "NODOUT改动后actual26dc默认SPC/SLE/NOD74host、既有SPC具名34CPP、RBD CSV55host与I09八题均真实刷新；34CPP只证SPC兼容，不是NODOUT转动原生对照。旧26dc以前的records原值保留，不将历史重绑为当前"
       - "actual clean de184显式source_kind=lspp_csv_export/database=rbdout，两源54成功Service与独立空stub失败共55UUID，6804存储值exact/3640非零，Native0；原parser-c0记录只算历史。超过10000行时先核逐项连续再压缩身份范围，CSV不截断；工具读入/哈希有资源预算，小阈值回归保真实旧红"
       - "RBDOUT分支以merge同步当前main后，actual de184默认SPC/SLE/NOD74host及具名SPC34CPP真实复验，旧7733/ff515记录原字节保留。I09八参考题同源真跑通过；不把参考解或有限原生范围当完整L3/全库验收"
       - "SPCFORC native_check新增三向力/力矩显式原始列核对，defaultFalse与旧RC/SC行为保留；actual cleanff515自有18host/28CPP和真实公共代表8host/6CPP均按预期通过，34当前CPP与历史a263首失败/校准/24映射分列；unknown basis/setid非CSID/单位只声明不升级"
@@ -692,6 +694,9 @@ tasks:
       - tests/test_lspp_rbdout_csv_evidence.py
       - tools/verify_lspp_rbdout_csv.py
       - docs/decisions/evidence/q06-lspp-rbdout-csv/report.md
+      - tests/test_ascii_nodout_rotations.py
+      - tests/test_nodout_oracle_numbers.py
+      - docs/decisions/evidence/q06-ascii-nodout-rotation/report.md
       - docs/decisions/evidence/q06-rbdout-refresh/spcforc/report.md
       - docs/decisions/evidence/q06-rbdout-refresh/sleout/report.md
       - docs/decisions/evidence/q06-rbdout-refresh/nodout/report.md
@@ -1372,7 +1377,9 @@ infrastructure:
       - docs/decisions/evidence/i09-postprocessing/report.md
       - docs/decisions/evidence/i09-spc-native-refresh/report.md
       - docs/decisions/evidence/i09-rbdout-refresh/report.md
+      - docs/decisions/evidence/i09-nodout-rotation-refresh/report.md
     notes:
+      - "actual clean26dc的206Python+8YAML+10fixture共224项前后相同，八真实单MCP参考解/8UUID/18产物通过；旧de184等记录原值保留。此为主机参考解兼容复验，不是完整20题双Agent验收"
       - "CSV路由与main纯merge后，actual clean de184的206Python+8YAML+10fixture共224项前后相同；八真实单MCP参考解/8UUID/18产物通过，无Native或自主AI。旧575/44bf/7733保原值，非完整20题双Agent验收"
     gaps:
       - 既有前处理8题参考解与错误控制保留；新增后处理8题离线L1定义、真实单MCP参考解和完整产物判分，初始actual575干净源码8/8；具名原生源码变更并merge main后actual44bf再真实重放8/8，旧575记录保留；运行错误和失败必需检查不能被raw成功掩盖。自动化4题仍未出；完整20题Claude与Codex双Agent真实运行仍未做，不以oracle替代

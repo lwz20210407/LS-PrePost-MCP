@@ -169,6 +169,31 @@ A10 的 keyword_fields 先按关键字前缀与字段/别名过滤，再限制�
 原生空样本的拒绝另计。该模式为 L1、Q06 仍 partial；原生 ASCII、物理编号认证和
 更广格式/版本对照仍缺。见 [报告](decisions/evidence/q06-lspp-rbdout-csv/report.md)。
 
+## Q06 NODOUT 原始转动分量
+
+对名为 `nodout` 的受支持 ASCII 文件，`extract_database` 可按 printed node ID
+读取 `x/y/z_rotation`、`x/y/z_angular_velocity`、`x/y/z_angular_acceleration`：
+
+```json
+{"path":"nodout","database":"nodout","component":"x_angular_velocity","entity_ids":[123],"units":"caller_angular_rate_unit","time_units":"caller_time_unit"}
+```
+
+这是原始表中存储的数值，不从平动求导、不计算模长，也不作 rad/deg、坐标或旋转
+参数化转换。单位仅由调用者声明，角度单位、参数化和基底未认证；输出仍为
+raw/unmasked，删除有效性 unknown。原 9 个平动分量及默认行为保持。
+
+转动请求必须有完整且同 step/time、同节点集合的 T/R 表对；节点可在表内重排，
+按 printed ID 对齐，筛选后的 `stored_columns` 对应首个平动表的完整 ID 列序。
+单平动表不能生成转动值，不补零；不完整、错配、重复行和不支持的布局拒绝。
+`source_column_names` 保留多词原标签（如 `x-rot vel`），`rotation_exported`
+表明选取的表族。printed solver step 不是 1-based 输出样本序号。
+
+六份登记源的 54 次真实 Service 提取、231,147 个转动值有独立逐值核对，
+其中 22,500 个非零；合成用例另测乱序 ID 和每槽非零映射。NODOUT 转动为 L1，
+不提供 `native_check=True`；同轮 34 次原生进程只复验既有 SPCFORC 兼容。
+更多布局与原生对照仍缺，Q06 保持 partial。见
+[报告](decisions/evidence/q06-ascii-nodout-rotation/report.md)。
+
 ## I09 L3 场景评测
 
 每道题是 `tests/l3/scenarios/<pre|post|auto>/<id>.yaml`：中文提示词、夹具、确定性检查和参考解（MCP 工具调用序列）。夹具是 `tools/l3/fixtures.py` 生成的合成模型，测试会重新生成并逐字节比对。判分只看最终工作区和最后回答：输入文件不能变；最终模型取最新作业目录里与输入主文件同名的那份，用关键字引擎重新读回核对。不用模型判分，也不采信代理自己的汇报。
