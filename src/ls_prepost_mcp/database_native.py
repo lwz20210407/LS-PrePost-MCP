@@ -2,7 +2,6 @@
 
 import csv
 import hashlib
-import re
 from collections import defaultdict
 
 import numpy as np
@@ -15,21 +14,7 @@ def require_spc_profile(settings):
     """Admit finite SPC command-file profiles through the central batch policy."""
     from .native import versions
 
-    profile = versions.require_capability(settings.native_executable(), "batch")
-    version = profile.get("version")
-    file_version = profile.get("file_version") or ""
-    if (version not in ("4.13", "4.10")
-            or versions.CAPABILITIES.get(version, {}).get("batch") is not True
-            or profile.get("batch") is not True
-            or profile.get("version_source") != "file_version_resource"
-            or not re.fullmatch(r"\d+\.\d+(?:\.\d+)*", file_version)
-            or ".".join(file_version.split(".")[:2]) != version
-            or profile.get("resource_string_conflict")
-            or profile.get("configured_label_conflict")):
-        raise ValueError("SPCFORC native_check requires a supported 4.13/4.10 file version resource and batch policy")
-    # A fixed-resource disagreement is permitted by the central 4.10 subset;
-    # file/product string or configured-label conflicts remain inadmissible.
-    return profile
+    return versions.require_spcforc_ascii_curves(settings.native_executable())
 
 
 def spc_executable_identity(settings):
