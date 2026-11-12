@@ -5,7 +5,9 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import re
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from ls_prepost_mcp.config import Settings
@@ -21,14 +23,33 @@ CASES = [
     ("result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial", 669, 21),
     ("result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real", 429, 21),
 ]
-# Independent token scanning, not the production fixed-width slicer or its mapping.
+# Independent whole-row grammar and Decimal conversion, without the product slicer or map.
 COMPONENTS = [f"{axis}_{quantity}" for quantity in ["displacement", "velocity", "acceleration"] for axis in "xyz"]
 ROTATION_COMPONENTS = [
     "x_rotation", "y_rotation", "z_rotation",
     "x_angular_velocity", "y_angular_velocity", "z_angular_velocity",
     "x_angular_acceleration", "y_angular_acceleration", "z_angular_acceleration",
 ]
-NUMERIC = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eEdD][+-]?\d+)?")
+NUMERIC = re.compile(r"(?P<mantissa>[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+))"
+                     r"(?:(?:[eEdD](?P<exponent>[+-]?[0-9]+))|(?P<implicit>[+-][0-9]{3}))?")
+ROWS = {width: re.compile(r"(?P<node>[^\r\n]{10})"
+                         + "".join(rf"(?P<field{index}>[^\r\n]{{12}})" for index in range(width))
+                         + r" *") for width in (9, 12)}
+
+
+def literal_number(token):
+    match = NUMERIC.fullmatch(token)
+    assert match is not None, "Invalid literal NODOUT number"
+    exponent = match["exponent"] or match["implicit"]
+    normalized = match["mantissa"] + ("E" + exponent if exponent else "")
+    try:
+        exact = Decimal(normalized)
+        value = float(exact)
+    except (InvalidOperation, OverflowError, ValueError) as error:
+        raise ValueError("Unrepresentable literal NODOUT number") from error
+    assert exact.is_finite() and math.isfinite(value), "Nonfinite literal NODOUT number"
+    assert value != 0 or exact.is_zero(), "Literal NODOUT number underflows float64"
+    return value
 
 
 def components_for(table_kind):
@@ -59,7 +80,7 @@ def literal_reference(path, table_kind="translation"):
                 continue
             match = re.search(r"\(\s*at time\s+(\S+)\s*\)", line)
             if match:
-                current_time, current_kind = float(match[1].replace("D", "E").replace("d", "e")), None
+                current_time, current_kind = literal_number(match[1]), None
                 continue
             if line.lstrip().casefold().startswith("nodal point"):
                 current_kind = "translation" if "x-disp" in line.casefold() else "rotation"
@@ -68,27 +89,23 @@ def literal_reference(path, table_kind="translation"):
                 continue
             if current_kind is None or not line.strip():
                 continue
-            matches = list(NUMERIC.finditer(line))
-            if not matches:
-                continue
-            # Scan the whole physical row: rotation is ID plus exactly nine
-            # numeric tokens, translation is ID plus twelve. No field slicing
-            # or product component map serves as this reference's oracle.
-            assert len(matches) == (13 if current_kind == "translation" else 10)
-            position = 0
-            for token in matches:
-                assert not line[position:token.start()].strip()
-                position = token.end()
-            assert not line[position:].strip()
-            assert matches[0][0].isdigit()
-            node = int(matches[0][0])
+            # Full-line captures fence all nine/twelve E12 tokens, so a full-width
+            # implicit exponent cannot merge with an adjacent ID, sign or number.
+            # Every captured field is normalized independently, even in unselected
+            # tables; no partial match, ignored numeric tail or product slicer.
+            width = 12 if current_kind == "translation" else 9
+            record = ROWS[width].fullmatch(line.rstrip("\r\n"))
+            assert record is not None and "\t" not in line, "Malformed literal NODOUT row"
+            identity = record["node"].strip()
+            assert re.fullmatch(r"[0-9]+", identity) and int(identity) > 0
+            node = int(identity)
+            fields = [literal_number(record[f"field{index}"].strip()) for index in range(width)]
             if current_kind == "translation" and node not in ids:
                 ids.append(node)
             if current_kind != table_kind:
                 continue
             key = current_time, node
             assert key not in values
-            fields = [float(token[0].replace("D", "E").replace("d", "e")) for token in matches[1:]]
             values[key] = fields[:9] if table_kind == "translation" else fields
     return times, ids, values
 
