@@ -140,6 +140,35 @@ I05 完整字段索引：安装 pydyna 可选依赖后，显式运行
 A10 的 keyword_fields 先按关键字前缀与字段/别名过滤，再限制数量；完整关键字优先，随后按卡片/列位排序。
 新构建的 schema-v2 索引附 keyword_lookup 辅助索引；旧索引无需迁移即可查询，但重建可改善大量字段查询的耗时。
 
+## Q06 RBDOUT CSV 导出读取
+
+`extract_database` 可显式读取已有的 LS-PrePost RBDOUT CSV 导出：
+
+```json
+{"path":"case-rbdout.csv","database":"rbdout","component":"x_displacement","units":"caller_length_unit","time_units":"caller_time_unit","source_kind":"lspp_csv_export"}
+```
+
+此模式读取登记的 27 列布局，不依据文件名猜格式，不启动 LS-PrePost；省略
+`source_kind` 时旧 binout/ASCII 路由不变。读取的是存储列，包括坐标、平动与转动的
+位移/速度/加速度及存储的 resultant，不重新计算范数。打印编号只标为
+`mapping_unknown`，不能解释为节点、部件或 PID；`entity_ids`、`branch`、`shard`、
+`native_check=True` 在创建作业和读取输入前拒绝；默认的 `False` 可用。
+它不提供原生 ASCII RBDOUT 解析。
+
+数量和时间单位由调用者声明，不作换算；角度单位、坐标基底和删除有效性未知。
+保留源行顺序及重复时间，不插值或补零。输入上限 256 MiB、物理记录 16,384 字符、
+一百万数据行；非有限值、非零数下溢和时间倒退拒绝。大文件性能尚未认证。
+
+至多 10,000 行时，`entity_metadata` 保留 1-based 样本和源文件物理行数组；更多行
+先逐项验证连续性，再以 `sample_identity_encoding=contiguous_ranges_v1` 和
+`sample_identity_ranges` 的 `count/first/last/step` 表达。用
+`first + offset * step`（`offset=0..count-1`）重建身份；完整数值 CSV 不截断。
+资源及大响应边界由小阈值合成测试验证，不冒充真实大文件运行。
+
+两份登记 CSV 的 54 个真实 Service 请求、6,804 个存储值有独立逐值核对，
+原生空样本的拒绝另计。该模式为 L1、Q06 仍 partial；原生 ASCII、物理编号认证和
+更广格式/版本对照仍缺。见 [报告](decisions/evidence/q06-lspp-rbdout-csv/report.md)。
+
 ## I09 L3 场景评测
 
 每道题是 `tests/l3/scenarios/<pre|post|auto>/<id>.yaml`：中文提示词、夹具、确定性检查和参考解（MCP 工具调用序列）。夹具是 `tools/l3/fixtures.py` 生成的合成模型，测试会重新生成并逐字节比对。判分只看最终工作区和最后回答：输入文件不能变；最终模型取最新作业目录里与输入主文件同名的那份，用关键字引擎重新读回核对。不用模型判分，也不采信代理自己的汇报。
