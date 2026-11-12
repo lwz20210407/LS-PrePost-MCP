@@ -477,8 +477,36 @@ def test_successful_runtime_records_actual_code_inputs_and_artifacts(tmp_path):
     assert provenance["runtime"]["executable"] and provenance["runtime"]["python"]
     assert len(provenance["revision"]) == 40
     assert "dirty" in provenance
+    assert provenance["git_errors"] == {}
+    assert "Python files" in provenance["source_hash_scope"]
     assert provenance["source_sha256"][str(Path("tools/l3/post_checks.py"))]
     assert len(provenance["scenario_sha256"]) == 64
     assert provenance["executed_scenario"]["id"] == POST[2].id
     assert len(provenance["input_hashes"]["glstat"]) == 64
     assert provenance["artifacts"] and all(len(a["sha256"]) == 64 for a in provenance["artifacts"].values())
+
+
+@pytest.mark.parametrize("failure", ["timeout", "missing_git"])
+def test_git_provenance_diagnostics_are_bounded_and_do_not_abort_grading(tmp_path, monkeypatch, failure):
+    import subprocess
+
+    from tools.run_l3 import provenance
+
+    workspace = _empty(tmp_path / "diagnostics", POST[2])
+    calls = []
+
+    def unavailable(command, **options):
+        calls.append(command)
+        assert options["timeout"] == 15
+        if failure == "timeout":
+            raise subprocess.TimeoutExpired(command, options["timeout"])
+        raise FileNotFoundError("git unavailable in this diagnostic test")
+
+    monkeypatch.setattr(subprocess, "run", unavailable)
+    identity = provenance(workspace)
+    assert len(calls) == 2
+    assert identity["revision"] is None and identity["dirty"] is None
+    assert set(identity["git_errors"]) == {"rev-parse HEAD", "status --porcelain"}
+    assert all(("TimeoutExpired" if failure == "timeout" else "FileNotFoundError") in detail
+               for detail in identity["git_errors"].values())
+    assert identity["source_matches_root"] is True and identity["input_hashes"]

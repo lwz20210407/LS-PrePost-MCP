@@ -33,10 +33,19 @@ def provenance(workspace: Workspace) -> dict:
 
     root = Path(__file__).resolve().parents[1]
     source = Path(ls_prepost_mcp.__file__).resolve()
+    git_errors = {}
 
     def git(*args):
-        done = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, check=False)
-        return done.stdout.strip() if done.returncode == 0 else None
+        try:
+            done = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, check=False,
+                                  timeout=15)
+        except (OSError, subprocess.TimeoutExpired) as error:
+            git_errors[" ".join(args)] = f"{type(error).__name__}: {error}"
+            return None
+        if done.returncode:
+            git_errors[" ".join(args)] = f"exit {done.returncode}: {done.stderr.strip()[:300]}"
+            return None
+        return done.stdout.strip()
 
     files = [*sorted((root / "src").rglob("*.py")), *sorted((root / "tools" / "l3").glob("*.py")), Path(__file__)]
     scenario_path = SCENARIOS / workspace.scenario.domain / (workspace.scenario.id + ".yaml")
@@ -63,8 +72,9 @@ def provenance(workspace: Workspace) -> dict:
                 if path.is_file():
                     artifacts[str(path.relative_to(workspace.root))] = {"sha256": sha256(path), "size": path.stat().st_size}
     return {"root": str(root), "revision": git("rev-parse", "HEAD"),
-            "dirty": git("status", "--porcelain"), "imported_source": str(source),
+            "dirty": git("status", "--porcelain"), "git_errors": git_errors, "imported_source": str(source),
             "source_matches_root": source.is_relative_to(root / "src"),
+            "source_hash_scope": "Python files under src/, tools/l3/, and tools/run_l3.py; not dependencies or the full repository",
             "source_sha256": {str(p.relative_to(root)): sha256(p) for p in files},
             "scenario_sha256": sha256(scenario_path),
             "executed_scenario": workspace.scenario.model_dump(mode="json"),
