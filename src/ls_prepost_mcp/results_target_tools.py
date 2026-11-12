@@ -55,7 +55,8 @@ class ResultsTargetTools:
         x_moment/y_moment/z_moment; rcforc also mass, secforc also force_magnitude/moment_magnitude,
         x_centroid/y_centroid/z_centroid/area. Written sides, legend titles and original local-frame reference tags are retained;
         no frame transform, missing-value fill or interpolation. native_check=true independently
-        exports up to 16 ASCII rcforc/secforc entity/side curves for x_force/y_force/z_force in
+        exports up to 16 ASCII rcforc/secforc entity/side force curves or SPCFORC printed-node
+        raw force/moment curves (4.13/4.10 file-resource profiles; SPC input at most 64 MiB) in
         headless LS-PrePost and compares all times/values. Reader values are never replaced.
         ASCII GLSTAT supports kinetic_energy/internal_energy/total_energy/hourglass_energy/time_step,
         returns a global scalar without entity IDs, and maps these explicit component aliases to
@@ -89,11 +90,23 @@ class ResultsTargetTools:
             source = self._database_source(path, parameters)
             if source.name in ASCII_DATABASES:
                 selected_backend = "ls-dyna-ascii"
+            native_profile = None
+            native_identity = None
             if native_check:
-                from .database_native import FORCE_COMPONENTS
+                from .database_native import (
+                    FORCE_COMPONENTS,
+                    SPC_COMPONENTS,
+                    require_spc_profile,
+                    spc_executable_identity,
+                )
 
-                if source.name not in ("rcforc", "secforc") or component not in FORCE_COMPONENTS:
-                    raise ValueError("native_check currently supports explicit ASCII RCFORC/SECFORC x_force/y_force/z_force only")
+                if source.name == "spcforc" and component in SPC_COMPONENTS:
+                    native_profile = require_spc_profile(self.settings)
+                    if source.stat().st_size > 64 * 1024**2:
+                        raise ValueError("SPCFORC native_check requires a full-SHA native source receipt (64 MiB maximum)")
+                    native_identity = spc_executable_identity(self.settings)
+                elif source.name not in ("rcforc", "secforc") or component not in FORCE_COMPONENTS:
+                    raise ValueError("native_check supports explicit ASCII RCFORC/SECFORC x/y/z_force or SPCFORC x/y/z_force and x/y/z_moment only")
         except (ValueError, OSError) as error:
             return _result("failed", {"database": database, "component": component, "backend": selected_backend},
                            error=_error(error))
@@ -128,7 +141,11 @@ class ResultsTargetTools:
             if native_check:
                 from .database_native import compare_ascii_forces
 
-                comparison = compare_ascii_forces(self, source, result)
+                if source.name == "spcforc":
+                    comparison = compare_ascii_forces(self, source, result, native_profile=native_profile,
+                                                     native_identity=native_identity)
+                else:
+                    comparison = compare_ascii_forces(self, source, result)
                 if _sha256(source) != before:
                     raise ValueError("ASCII source changed during native force comparison")
                 result["data"]["native_comparison"] = comparison

@@ -85,7 +85,7 @@ def test_spcforc_service_hash_is_recorded_in_job_manifest(tmp_path):
 
 @pytest.mark.parametrize("options", [{"native_check": True}, {"native_check": "false"}, {"branch": "node"},
                                      {"shard": "binout0000"}])
-def test_spcforc_service_inapplicable_modes_fail_before_creating_a_job(tmp_path, monkeypatch, options):
+def test_spcforc_invalid_modes_or_missing_native_installation_fail_before_job(tmp_path, monkeypatch, options):
     service = Service(Settings(tmp_path))
     source = tmp_path / "spcforc"
     source.write_text(TEXT, encoding="utf8")
