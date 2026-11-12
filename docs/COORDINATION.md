@@ -23,6 +23,7 @@
 | Q07 本轮 | #154 已合入9c3c614，PR/main五项CI全绿；4.13/4.10各20原生通过，默认14组数值逐位保持。任务仍partial |
 | I05 / A10 | #155零命中诊断已五项CI全绿合入；#159四冻结题集公开复跑14/20、22/30、15/24、13/24，根逐条重查引用/分数一致；补产品漂移与通用词形门禁，缺API来源与独立留出仍partial，#159精确头五项CI全绿已合入 |
 | Q05 | #156时程及#161限定4.13/default的beam轴力native_check均五项CI全绿合入；正式两样本26条力/时间差0、身份守卫通过；版本策略归统一能力表，仍partial |
+| Q06 中央策略来源刷新 | #183旧a6头正式CI因业务模块硬编码版本的架构门禁失败；7733将专用SPCFORC能力准入归中央versions策略，未加AST豁免。actual clean7733/718文件快照真实串行97CPP（默认31+mesh32+具名28+公共6）、P10 host108及I09八题均完成，旧ff515/2911/44bf记录原字节保留且不混计。首mesh输出守卫失败为0CPP，失败原值保留；有限范围与partial不升级。[来源刷新](decisions/evidence/spc-policy-source-refresh/report.md)、[I09新来源](decisions/evidence/i09-spc-policy-refresh/report.md) |
 | I09 后处理评测 | 新增8题真实单MCP离线参考（Q03两题/Q06两题/Q07三题/Q12一题）与全CSV/NPZ/summary/身份/单位判分；修run.error和required-check归一化未消费的假成功，两个干净旧源回归均真红。#182精确739五CI全绿merge main2baf；初始575及合并Native改动后44bf各真实8/8，205Python+8YAML+10fixture来源守卫。旧源原值保留，非自主AI或完整L3验收，状态partial/L1。[报告](decisions/evidence/i09-postprocessing/report.md) |
 | Q06 SPCFORC 具名原生核对 | actual ff515六原始分量显式native_check，4.13/4.10自有28CPP及真实文件代表6CPP均通过；错码/错UID真实Native成功后父拒绝、缺moment不补零且不启动Native。默认74host兼容复验通过，历史/当前与舍入容差分列，Q06仍partial。[报告](decisions/evidence/q06-spc-native-check/report.md) |
 | Q06 SPCFORC / 旧读取兼容 | actual clean d86新增local节点force/moment六具名读取，9导出270192值exact，3missing moment失败不补0；新旧来源74host作业角色分列且无Native，旧SLEOUT/NODOUT原scope真正刷新。当前证据统一经q06-current封存LF指针并严格比当前产品Git/LF，旧0c9/cdc保原值；L1/partial、真实moment非0及原生仍gap，#181精确970五CI已绿并于11-12 merge maina263，详见[SPCFORC报告](decisions/evidence/q06-ascii-spcforc/report.md) |
