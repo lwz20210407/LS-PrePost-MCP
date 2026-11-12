@@ -8,6 +8,7 @@
 
 | 跟踪任务 | 当前状态与交付 |
 |---|---|
+| Q06 RBDOUT CSV | 显式source_kind=lspp_csv_export读取已有RBDOUT导出27存储列，未知编号/单位/基底不推断，非Native ASCII；资源上限与可恢复的大响应身份范围已补。actual clean de184两真实CSV54成功Service+1独立预期失败，6804值exact/3640非零；旧源码同SHA红例保留。默认74host/具名SPC34CPP/I09八题按新源真复验，旧records不重绑；相关794通过，待新PR正式五CI。仍partial/L1，[报告](decisions/evidence/q06-lspp-rbdout-csv/report.md) |
 | G03 / P09 | #178精确703五项正式CI全绿，merge main5ec22b6。actual clean2911修合法Tri3三点质心与普通BEAM基础端点质量；集成110项、SDK缺席11过45跳、旧壳/实体完整报告两组字节等价。两版八MeshOp32job和默认31job按当前源真实刷新，新context保actual2911，旧8ffc及其它历史原值保留；A10 12产品/27输入不变无新索引/98题；仍partial，详见[G03/P09报告](decisions/evidence/g03-p09-regressions/report.md) |
 | G04 keyword Tri3 | 已修合法第四槽0/空白导致单元与Part识别失败；四槽规范化padding有显式元数据，原卡片/Include字节保持，真实缺节点仍拒。clean65db相关46通过/1跳，旧2911选27项8失败19通过；新主机证据独立归档，旧原生不重绑。#179精确f2e65五项CI通过，已merge main5fb08；仍partial，详见[G04报告](decisions/evidence/g04-keyword-triangles/report.md) |
 | P10 / A10 | #176最终ba03五CI全绿merge main ebb2817，main push亦成功；8ffc选择范围共享源变更后相关默认源验证实际刷新，A10 12产品/27输入不变不重建索引或冒领98新查询；仍partial |
