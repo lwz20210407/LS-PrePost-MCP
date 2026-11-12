@@ -15,6 +15,7 @@ import math
 import os
 import stat
 import subprocess
+from contextlib import closing
 from decimal import Decimal
 from pathlib import Path
 
@@ -25,6 +26,10 @@ CASES = (
     "c5_v1.89_rbdout_All.csv", "c6_v1.89_rbdout_All.csv",
 )
 DEFAULT_CASES = (CASES[0], CASES[4])
+MAX_BYTES = 256 * 1024 * 1024
+MAX_METADATA_BYTES = 16 * 1024 * 1024
+MAX_RECORD_CHARS = 16_384
+MAX_ROWS = 1_000_000
 NATIVE_STUB_SET = "jascott4427__PILLARS-LSDyna/Bolt_B_Explicit"
 NATIVE_STUB_SHA256 = "d594c949c6e6c9b3de4ba813af76c879f19efe68eeced39d3b1413e883009764"
 # Independent explicit oracle: never import production label mappings/patterns.
@@ -50,9 +55,27 @@ def require(condition, message):
         raise AssertionError(message)
 
 
-def sha(path):
+def sha(path, *, max_bytes=None):
+    """Hash a finite source/metadata budget, including growth after pathname stat."""
+    max_bytes = MAX_BYTES if max_bytes is None else max_bytes
+    require(type(max_bytes) is int and max_bytes > 0, "hash budget must be positive")
+    require(path.stat().st_size <= max_bytes, "source exceeds its input-size bound before hashing")
+    digest, total = hashlib.sha256(), 0
     with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+        while block := stream.read(min(1024 * 1024, max_bytes - total + 1)):
+            total += len(block)
+            require(total <= max_bytes, "source exceeds its input-size bound while hashing")
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def load_catalog(path):
+    """Metadata is bounded separately; never read a growing catalog without a cap."""
+    require(path.stat().st_size <= MAX_METADATA_BYTES, "catalog exceeds its metadata-size bound")
+    with path.open("rb") as stream:
+        raw = stream.read(MAX_METADATA_BYTES + 1)
+    require(len(raw) <= MAX_METADATA_BYTES, "catalog exceeds its metadata-size bound while reading")
+    return json.loads(raw.decode("utf-8"))
 
 
 def source_stat(path):
@@ -86,12 +109,14 @@ def namespace(directory):
     return sorted(result)
 
 
-def snapshot(source):
-    return dict(sha256=sha(source), stat=source_stat(source), namespace=namespace(source.parent))
+def snapshot(source, *, max_bytes=None):
+    return dict(sha256=sha(source, max_bytes=max_bytes), stat=source_stat(source), namespace=namespace(source.parent))
 
 
 def literal_reference(path):
     """Read CSV/Decimal independently, retaining source row order and line numbers."""
+    from ls_prepost_mcp.domain.results.ascii_records import bounded_lines
+
     def scalar(token):
         normalized = token.strip().replace("D", "E").replace("d", "e")
         require(bool(normalized) and all(char in "+-0123456789.eE" for char in normalized),
@@ -102,7 +127,15 @@ def literal_reference(path):
         require(value != 0 or exact == 0, "reference scalar underflows float64")
         return exact, value
 
-    with path.open(encoding="utf-8-sig", newline="") as stream:
+    require(path.stat().st_size <= MAX_BYTES, "reference input exceeds its byte budget")
+
+    def records():
+        for line_number, line in enumerate(bounded_lines(path, max_record_chars=MAX_RECORD_CHARS,
+                max_bytes=MAX_BYTES, encoding="utf-8-sig", errors="strict"), 1):
+            require(line_number <= MAX_ROWS + 2, "reference exceeds its physical-record budget")
+            yield line
+
+    with closing(records()) as stream:
         rows = csv.reader(stream, strict=True)
         first = next(rows)
         title = None
@@ -129,6 +162,7 @@ def literal_reference(path):
                 "reference header label/order differs")
         times, values, data_lines, exact_times = [], [], [], []
         for row in rows:
+            require(len(values) < MAX_ROWS, "reference exceeds its data-row budget")
             raw = fields(row)
             scalars = [scalar(token) for token in raw]
             exact_times.append(scalars[0][0])
@@ -153,10 +187,11 @@ def verify_case(corpus, catalog, case):
     require(len(members) == 1 and members[0]["kind"] == "lspp_csv_export:rbdout",
             "registered member is not an LS-PrePost RBDOUT CSV export")
     member = members[0]
-    require(0 < member["size"] <= 256*1024*1024, "registered source exceeds reference budget")
+    require(0 < member["size"] <= MAX_BYTES, "registered source exceeds reference budget")
     relative = Path(SOURCE_SET) / case
     source = plain_member(corpus / "public-results", relative)
-    before = snapshot(source)
+    require(source.stat().st_size == member["size"], "actual source size differs from registered source")
+    before = snapshot(source, max_bytes=member["size"])
     require(before["sha256"] == member["sha256"] and before["stat"]["size"] == member["size"],
             "registered source hash/size differs")
     curves = []
@@ -193,7 +228,10 @@ def verify_case(corpus, catalog, case):
             curves.append(dict(component=component, compared_values=len(expected["values"]), exact=True,
                                nonzero_values=sum(row[index] != 0 for row in expected["values"])))
     finally:
-        after = snapshot(source)
+        try:
+            after = snapshot(source, max_bytes=member["size"])
+        except (AssertionError, OSError, ValueError) as error:
+            raise AssertionError("source bytes/stat/parent namespace changed during verification") from error
         require(before == after, "source bytes/stat/parent namespace changed during verification")
     return dict(member=relative.as_posix(), source_format="lspp_csv_export:rbdout", reader_mode="parser",
                 sha256=before["sha256"], source_sha256_after=after["sha256"], size_bytes=before["stat"]["size"],
@@ -215,7 +253,8 @@ def git_identity():
     # Bind the entire tracked Python implementation, without an index/search build.
     sources = git("ls-files", "src/*.py", "src/**/*.py", "tools/verify_lspp_rbdout_csv.py").splitlines()
     return dict(head=git("rev-parse", "HEAD"), tree=git("rev-parse", "HEAD^{tree}"), dirty=bool(status),
-                status=status, source_sha256={relative: sha(root / relative) for relative in sources})
+                status=status, source_sha256={relative: sha(root / relative, max_bytes=MAX_METADATA_BYTES)
+                                             for relative in sources})
 
 
 def verify_native_stub(corpus, catalog):
@@ -230,7 +269,8 @@ def verify_native_stub(corpus, catalog):
             and members[0]["size"] == 146 and members[0]["sha256"] == NATIVE_STUB_SHA256,
             "negative native stub registration differs")
     source = plain_member(corpus / "public-results", Path(NATIVE_STUB_SET) / "rbdout")
-    before = snapshot(source)
+    require(source.stat().st_size == 146, "actual native stub size differs")
+    before = snapshot(source, max_bytes=146)
     require(before["sha256"] == NATIVE_STUB_SHA256 and before["stat"]["size"] == 146,
             "negative native stub bytes differ")
     rejected = False
@@ -242,7 +282,7 @@ def verify_native_stub(corpus, catalog):
             reason = str(error)
         require(rejected, "native ASCII RBDOUT stub was incorrectly admitted as an export")
     finally:
-        after = snapshot(source)
+        after = snapshot(source, max_bytes=146)
         require(before == after, "negative native stub source changed")
     return dict(member=f"{NATIVE_STUB_SET}/rbdout", source_format="ascii:rbdout", size_bytes=146,
                 sha256=before["sha256"], source_sha256_after=after["sha256"], rejected=True,
@@ -272,8 +312,8 @@ def main():
     if before["dirty"] or before["head"] != args.expect_head:
         parser.error("verification requires the exact expected clean Git head")
     catalog_path = plain_member(corpus, "public-results/manifest.json")
-    catalog_before = dict(sha256=sha(catalog_path), stat=source_stat(catalog_path))
-    catalog = json.loads(catalog_path.read_text(encoding="utf8"))
+    catalog_before = dict(sha256=sha(catalog_path, max_bytes=MAX_METADATA_BYTES), stat=source_stat(catalog_path))
+    catalog = load_catalog(catalog_path)
     output.mkdir(parents=True)
     cases = []
     for case in args.cases:
@@ -282,7 +322,7 @@ def main():
     negative_cases = [verify_native_stub(corpus, catalog)] if args.reject_native_stub else []
     after = git_identity()
     require(before == after, "repository identity/source bytes changed during verification")
-    catalog_after = dict(sha256=sha(catalog_path), stat=source_stat(catalog_path))
+    catalog_after = dict(sha256=sha(catalog_path, max_bytes=MAX_METADATA_BYTES), stat=source_stat(catalog_path))
     require(catalog_before == catalog_after, "source manifest changed during verification")
     report = dict(cases=cases, negative_cases=negative_cases,
                   repository_before=before, repository_after=after, lease=args.lease,
