@@ -26,6 +26,7 @@ from .jobs import atomic_json, check_artifact
 BACKEND = "lasso-python"
 TOKEN = re.compile(r"[A-Za-z0-9_]+")
 MAX_ROWS = 1_000_000
+MAX_INLINE_EXPORT_SAMPLES = 10_000
 ASCII_DATABASES = frozenset(("glstat", "matsum", "nodout", "sleout", "spcforc", "rcforc", "secforc"))
 
 
@@ -81,7 +82,12 @@ class ResultsTargetTools:
         The printed export token has no certified node/group/part/PID meaning, so entity_ids,
         branch, shard and native_check are refused before creating a job. Resultants are stored
         columns, not calculated norms; source row order and equal times are retained. Units and
-        angular units are caller declarations, coordinate basis and deletion validity unknown."""
+        angular units are caller declarations, coordinate basis and deletion validity unknown.
+        Export sample identities are inline arrays up to 10,000 rows. Above that, after checking
+        every sample/source-line identity is contiguous, sample_identity_encoding is
+        "contiguous_ranges_v1" and sample_identity_ranges stores count plus first/last/step for
+        sample_indices_1based and source_data_line_numbers. Recover each sequence as
+        first + offset * step for offsets 0..count-1. CSV values/rows are never truncated."""
         export_csv = source_kind == "lspp_csv_export"
         selected_backend = ("ls-prepost-csv-export" if export_csv else
                             "ls-dyna-ascii" if isinstance(path, str) and Path(path).name.casefold() in ASCII_DATABASES
@@ -261,14 +267,16 @@ class ResultsTargetTools:
         times = curve["time"]
         ids = curve["ids"]
         values = curve["values"]
+        entity_metadata = curve["entity_metadata"]
         if export_csv:
             # This reader's explicitly single-trace N-by-1 shape has no entity axis.
             # Do not relax the generic binout scalar/ID consistency contract.
             values = [row[0] for row in values]
+            entity_metadata = _export_sample_identity(entity_metadata, len(times))
         if ids is not None:  # a single stored ID comes back as a flat row; keep one list per time
             values = [row if isinstance(row, list) else [row] for row in values]
         columns, headers = self._columns(ids, values, parameters["entity_ids"], parameters["component"],
-                                         curve["entity_metadata"])
+                                         entity_metadata)
         if len(times) * max(1, len(columns)) > MAX_ROWS:
             raise ValueError("Curve exceeds one million rows; select entity_ids or a narrower branch")
         output = directory / "database.csv"
@@ -295,7 +303,7 @@ class ResultsTargetTools:
                 "component": parameters["component"], "column_name": parameters["component"],
                 "units": parameters["units"], "time_units": parameters["time_units"], "time_column": "time",
                 "ids": selected, "stored_columns": None if ids is None else [index for _, index, _ in columns],
-                "column_key": headers[1:-1], "entity_metadata": curve["entity_metadata"], "shards": curve["shards"],
+                "column_key": headers[1:-1], "entity_metadata": entity_metadata, "shards": curve["shards"],
                 "repeated_times_dropped": curve["repeated_times_dropped"], "state_count": len(times),
                 "entity_count": 0 if ids is None else len(columns), "row_count": row_count,
                 "merge": curve.get("merge", "per-shard read; time samples united where the stored entities match")}
@@ -348,6 +356,27 @@ class ResultsTargetTools:
                 raise ValueError(f"entity_ids not stored in this database: {missing[:10]}")
             chosen = [index for wanted in entity_ids for index, user_id in enumerate(stored) if user_id == wanted]
         return [(stored[i], i, tags[i]) for i in chosen], ["time", "entity_id", *key, component]
+
+
+def _export_sample_identity(metadata: dict, count: int) -> dict:
+    """Compact only large explicit CSV export identities, after verifying every item."""
+    if count <= MAX_INLINE_EXPORT_SAMPLES:
+        return metadata
+    header_line = metadata.get("source_header_line_number")
+    expected_header = 2 if metadata.get("export_title") is not None else 1
+    if type(header_line) is not int or header_line != expected_header:
+        raise ValueError("CSV export sample identity has no valid source header line")
+    ranges = {}
+    for key, first in (("sample_indices_1based", 1), ("source_data_line_numbers", header_line + 1)):
+        values = metadata.get(key)
+        if (not isinstance(values, list) or len(values) != count
+                or any(type(value) is not int or value != first + offset for offset, value in enumerate(values))):
+            raise ValueError("CSV export sample identity is not the declared contiguous sequence: " + key)
+        ranges[key] = {"first": first, "last": first + count - 1, "step": 1}
+    result = {key: value for key, value in metadata.items() if key not in ranges}
+    result["sample_identity_encoding"] = "contiguous_ranges_v1"
+    result["sample_identity_ranges"] = {"count": count, **ranges}
+    return result
 
 
 def _sha256(path: Path, *, max_bytes: int | None = None) -> str:
