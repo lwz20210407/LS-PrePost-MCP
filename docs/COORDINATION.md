@@ -4,7 +4,7 @@
 
 ## 当前工作
 
-截至 2026-11-07，按交接继续 Codex 内部多 Agent 并行；外部四 AI/AO 仍暂停。先收尾 I05/Q05/Q06，根代理统一共享文档和集成、原生 LSPP 串行。REA 仅在具体原生逻辑不明时按需使用，不恢复全量队列。
+截至 2026-11-12，按交接继续 Codex 内部多 Agent 并行；外部四 AI/AO 仍暂停。先收尾 I05/Q05/Q06，根代理统一共享文档和集成、原生 LSPP 串行。REA 仅在具体原生逻辑不明时按需使用，不恢复全量队列。
 
 | 跟踪任务 | 当前状态与交付 |
 |---|---|
@@ -23,7 +23,9 @@
 | Q07 本轮 | #154 已合入9c3c614，PR/main五项CI全绿；4.13/4.10各20原生通过，默认14组数值逐位保持。任务仍partial |
 | I05 / A10 | #155零命中诊断已五项CI全绿合入；#159四冻结题集公开复跑14/20、22/30、15/24、13/24，根逐条重查引用/分数一致；补产品漂移与通用词形门禁，缺API来源与独立留出仍partial，#159精确头五项CI全绿已合入 |
 | Q05 | #156时程及#161限定4.13/default的beam轴力native_check均五项CI全绿合入；正式两样本26条力/时间差0、身份守卫通过；版本策略归统一能力表，仍partial |
-| I09 后处理评测 | 新增8题真实单MCP离线参考（Q03两题/Q06两题/Q07三题/Q12一题）与全CSV/NPZ/summary/身份/单位判分；修run.error和required-check归一化未消费的假成功，两个干净旧源回归均真红。actual575干净新8/8，205Python+8YAML+10fixture来源守卫，非自主AI或完整L3验收，状态partial/L1；待本PR精确五CI。[报告](decisions/evidence/i09-postprocessing/report.md) |
+| Q06 中央策略来源刷新 | #183旧a6头正式CI因业务模块硬编码版本的架构门禁失败；7733将专用SPCFORC能力准入归中央versions策略，未加AST豁免。actual clean7733/718文件快照真实串行97CPP（默认31+mesh32+具名28+公共6）、P10 host108及I09八题均完成，旧ff515/2911/44bf记录原字节保留且不混计。首mesh输出守卫失败为0CPP，失败原值保留；有限范围与partial不升级。[来源刷新](decisions/evidence/spc-policy-source-refresh/report.md)、[I09新来源](decisions/evidence/i09-spc-policy-refresh/report.md) |
+| I09 后处理评测 | 新增8题真实单MCP离线参考（Q03两题/Q06两题/Q07三题/Q12一题）与全CSV/NPZ/summary/身份/单位判分；修run.error和required-check归一化未消费的假成功，两个干净旧源回归均真红。#182精确739五CI全绿merge main2baf；初始575及合并Native改动后44bf各真实8/8，205Python+8YAML+10fixture来源守卫。旧源原值保留，非自主AI或完整L3验收，状态partial/L1。[报告](decisions/evidence/i09-postprocessing/report.md) |
+| Q06 SPCFORC 具名原生核对 | actual ff515六原始分量显式native_check，4.13/4.10自有28CPP及真实文件代表6CPP均通过；错码/错UID真实Native成功后父拒绝、缺moment不补零且不启动Native。默认74host兼容复验通过，历史/当前与舍入容差分列，Q06仍partial。[报告](decisions/evidence/q06-spc-native-check/report.md) |
 | Q06 SPCFORC / 旧读取兼容 | actual clean d86新增local节点force/moment六具名读取，9导出270192值exact，3missing moment失败不补0；新旧来源74host作业角色分列且无Native，旧SLEOUT/NODOUT原scope真正刷新。当前证据统一经q06-current封存LF指针并严格比当前产品Git/LF，旧0c9/cdc保原值；L1/partial、真实moment非0及原生仍gap，#181精确970五CI已绿并于11-12 merge maina263，详见[SPCFORC报告](decisions/evidence/q06-ascii-spcforc/report.md) |
 | Q06 SLEOUT / NODOUT来源 | actual clean0c9新增SLEOUT三原始能量列，两源6曲线14490值exact；数字孤行先真实red再修。包装层变更后NODOUT六源54曲线231147值及两拒绝负例已实跑；原host审计过严的failed proof保留，独立同批后验复核通过、无重跑。源码/输入守卫及所有旧对象保持，L1/partial/noNative；#180精确61f72五CI通过merge main6b3d70，详见[SLEOUT报告](decisions/evidence/q06-ascii-sleout/report.md)与[NODOUT来源报告](decisions/evidence/q06-sleout-source-refresh/nodout/report.md) |
 | Q06 | #160与#163已在各精确头五CI全绿后合入，#163进入49cd217；NODOUT九平动列6公共231147值、raw/unknown life与来源门禁已有，未原生仍L1；eroded_he有限审计不足以命名映射，保留gap |

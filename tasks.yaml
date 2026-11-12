@@ -611,7 +611,7 @@ tasks:
     status: partial
     existing: [extract_database, extract_native_binout_curve, extract_native_ascii_curve, extract_binout_curve, extract_binout_table, extract_ascii_curve]
     gaps:
-      - "ASCII SPCFORC仅两种已登记local布局有L1读取；不支持多set同节点、global/其他格式，local基底未知、未作坐标转换或具名原生比较。entity_metadata数组保完整source列序，用stored_columns对齐筛选实体；没有删除有效性或物理守恒认证"
+      - "ASCII SPCFORC已有两布局L1读取及4.13/4.10有限具名原生核对；其他构建/格式、多set同节点、global基底/坐标转换、全部真实节点/分量与物理/删除有效性仍未验。native_check显式启用、最多16曲线/源64MiB，host仍256MiB；entity_metadata按完整source列序，用stored_columns对齐"
       - ASCII SLEOUT仅两个已登记布局和三列raw能量有L1对照，其他格式、具名原生对照、接口CID/UI映射及物理总能量未验；数字前导外框记录按有限grammar拒绝，不判为非法LS-DYNA标题
       - extract_database（LASSO，不启动 LSPP）已按存储列名读取 12 类 binout 库，自动合并同目录 MPP 分片；重复 ID（RCFORC 的 side 0/1）按存储列区分。公开 binout（Bolt_B_Explicit、pyansys-heart）的 glstat / rcforc / nodout 与 lasso 直读逐值一致
       - ASCII RCFORC/SECFORC 保留接触两侧、legend 标题和截面 ac ID 原文参考标记（不推断坐标系）；五份公开文件全部可用列已核对。三向力的旧登记代码在 4.13/4.10 各七项原生对照通过；当前元数据、更多 ASCII 库和力矩/重心等原生对照仍缺
@@ -620,6 +620,8 @@ tasks:
       - ASCII MATSUM已接5个具名能量列并在3公共源49460值逐值核对；直接MATSUM原生具名对照、更多布局/列仍缺，eroded_he尚无受支持映射且对应量明确拒绝；不可把共享GLSTAT回归当MATSUM原生证据
       - ASCII NODOUT仅9个具名平动分量，保留原始节点ID/写出框架且删除有效性unknown；更多布局、坐标/转动导出和具名原生比较仍缺。合法MLP隐式指数下溢属产品float64表示限制，不当源错误或静默填0
     notes:
+      - "SPCFORC native_check新增三向力/力矩显式原始列核对，defaultFalse与旧RC/SC行为保留；actual cleanff515自有18host/28CPP和真实公共代表8host/6CPP均按预期通过，34当前CPP与历史a263首失败/校准/24映射分列；unknown basis/setid非CSID/单位只声明不升级"
+      - "具名原生改动后actualff515默认SPC/SLE/NOD真实74host复验为69成功+5预期拒绝，无Native；12输入/完整700源码/目录守卫相同，旧d86/0c9/cdc原值封存，新current按Git/LF核来源。只复制本轮自有固定列fixture供复现，公共源原文仍外部"
       - "ASCII SPCFORC新增六个原始local节点force/moment分量，setid仅原文引用非CSID；actual clean d86两源9成功导出270192值exact、3未存moment实际failed且不补0，完整695源码/输入守卫通过；真实135000moment均为源中真0，非零moment仅自有合成oracle，仍L1/partial"
       - "SPCFORC包装层修改后actual d86真实刷新原两SLEOUT14490值及六NODOUT231147值与两拒绝负例，62host UUID及Source/input/目录守卫均通过；此前0c9和cdc记录原字节保留，新current证据指针有Git/LF严格门禁，不改旧hash冒领复跑"
       - ASCII SLEOUT新增side_a/side_b/frictional三列原始能量读取，保留slave/master或surfa/surfb标签与printed接口ID，不认证keyword CID/UI；actual clean0c9两源6曲线14490值逐值相同，6757非零，原始输入与689源码前后守卫通过，L1/partial、无Native
@@ -671,6 +673,14 @@ tasks:
       - docs/decisions/evidence/q06-current.json
       - docs/decisions/evidence/q06-spcforc-source-refresh/sleout/report.md
       - docs/decisions/evidence/q06-spcforc-source-refresh/nodout/report.md
+      - src/ls_prepost_mcp/database_native.py
+      - tests/test_spcforc_native_check.py
+      - tests/test_spcforc_native_evidence.py
+      - tests/data/spcforc-native/spcforc
+      - docs/decisions/evidence/q06-spc-native-check/report.md
+      - docs/decisions/evidence/q06-spc-native-refresh/spcforc/report.md
+      - docs/decisions/evidence/q06-spc-native-refresh/sleout/report.md
+      - docs/decisions/evidence/q06-spc-native-refresh/nodout/report.md
     acceptance:
       - GLSTAT、MATSUM、RCFORC、SECFORC、NODOUT、ELOUT、SLEOUT、NODFOR、SPCFORC、RBDOUT、NCFORC、DEFORC 各一个用例
       - 按名称指定分量（不用 UI 编号）；返回单位与原始列名
@@ -1345,8 +1355,9 @@ infrastructure:
       - tests/test_l3_post_evidence.py
       - docs/decisions/evidence/i09-current.json
       - docs/decisions/evidence/i09-postprocessing/report.md
+      - docs/decisions/evidence/i09-spc-native-refresh/report.md
     gaps:
-      - 既有前处理8题参考解与错误控制保留；新增后处理8题离线L1定义、真实单MCP参考解和完整产物判分，actual575干净源码8/8，运行错误和失败必需检查不能被raw成功掩盖。自动化4题仍未出；完整20题Claude与Codex双Agent真实运行仍未做，不以oracle替代
+      - 既有前处理8题参考解与错误控制保留；新增后处理8题离线L1定义、真实单MCP参考解和完整产物判分，初始actual575干净源码8/8；具名原生源码变更并merge main后actual44bf再真实重放8/8，旧575记录保留；运行错误和失败必需检查不能被raw成功掩盖。自动化4题仍未出；完整20题Claude与Codex双Agent真实运行仍未做，不以oracle替代
       - Codex 前处理 8/8（2026-10-06，框架 11f5da0，每题一次）；Claude 的同组运行未做（本机独立 claude CLI 未登录）
       - 运行中暴露的工具问题：编辑 op 缺字段示例导致反复试错（平均 12.75 次调用），旧别名和 GUI 工具被误用，search_docs 未配知识库即失败
     acceptance:

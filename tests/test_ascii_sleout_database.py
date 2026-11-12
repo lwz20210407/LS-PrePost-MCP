@@ -103,7 +103,10 @@ def test_unsupported_selection_and_native_modes_fail_explicitly(tmp_path, option
     assert result["status"] == "failed" and not result["artifacts"]
     assert result["backend"] == "ls-dyna-ascii"
     if options.get("native_check") is True:
-        assert "native_check currently supports" in result["error"]["message"]
+        message = result["error"]["message"]
+        for token in ("native_check", "supports explicit ASCII", "RCFORC", "SECFORC", "SPCFORC"):
+            assert token in message
+        assert "SLEOUT" not in message.upper()
         assert not list(tmp_path.rglob("job.json"))
 
 
