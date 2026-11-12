@@ -361,6 +361,7 @@
 
 缺口：
 
+- RBDOUT新增显式LS-PrePost CSV导出读取，仅两份登记源的27存储列有L1对照；打印token无节点/部件ID认证、角度单位/基底/删除有效性未知。不是原生ASCII RBDOUT，不支持entity_ids、分片或native_check=True，后者仍缺非空原生输入和对照
 - ASCII SPCFORC已有两布局L1读取及4.13/4.10有限具名原生核对；其他构建/格式、多set同节点、global基底/坐标转换、全部真实节点/分量与物理/删除有效性仍未验。native_check显式启用、最多16曲线/源64MiB，host仍256MiB；entity_metadata按完整source列序，用stored_columns对齐
 - ASCII SLEOUT仅两个已登记布局和三列raw能量有L1对照，其他格式、具名原生对照、接口CID/UI映射及物理总能量未验；数字前导外框记录按有限grammar拒绝，不判为非法LS-DYNA标题
 - extract_database（LASSO，不启动 LSPP）已按存储列名读取 12 类 binout 库，自动合并同目录 MPP 分片；重复 ID（RCFORC 的 side 0/1）按存储列区分。公开 binout（Bolt_B_Explicit、pyansys-heart）的 glstat / rcforc / nodout 与 lasso 直读逐值一致
@@ -840,7 +841,7 @@ LSPP 里给 Segment 集加压力的命令怎么写？*CONTACT_ERODING 的 SFS �
 
 状态：partial；验证：L1
 
-证据：[tools/run_l3.py](../tools/run_l3.py), [tests/test_l3_harness.py](../tests/test_l3_harness.py), [docs/decisions/evidence/i09/report.md](../docs/decisions/evidence/i09/report.md), [tools/l3/post_checks.py](../tools/l3/post_checks.py), [tools/l3/post_fixtures.py](../tools/l3/post_fixtures.py), [tests/test_l3_post_harness.py](../tests/test_l3_post_harness.py), [tests/test_l3_post_contract.py](../tests/test_l3_post_contract.py), [tests/test_l3_post_runtime.py](../tests/test_l3_post_runtime.py), [tests/test_l3_post_evidence.py](../tests/test_l3_post_evidence.py), [docs/decisions/evidence/i09-current.json](../docs/decisions/evidence/i09-current.json), [docs/decisions/evidence/i09-postprocessing/report.md](../docs/decisions/evidence/i09-postprocessing/report.md), [docs/decisions/evidence/i09-spc-native-refresh/report.md](../docs/decisions/evidence/i09-spc-native-refresh/report.md)
+证据：[tools/run_l3.py](../tools/run_l3.py), [tests/test_l3_harness.py](../tests/test_l3_harness.py), [docs/decisions/evidence/i09/report.md](../docs/decisions/evidence/i09/report.md), [tools/l3/post_checks.py](../tools/l3/post_checks.py), [tools/l3/post_fixtures.py](../tools/l3/post_fixtures.py), [tests/test_l3_post_harness.py](../tests/test_l3_post_harness.py), [tests/test_l3_post_contract.py](../tests/test_l3_post_contract.py), [tests/test_l3_post_runtime.py](../tests/test_l3_post_runtime.py), [tests/test_l3_post_evidence.py](../tests/test_l3_post_evidence.py), [docs/decisions/evidence/i09-current.json](../docs/decisions/evidence/i09-current.json), [docs/decisions/evidence/i09-postprocessing/report.md](../docs/decisions/evidence/i09-postprocessing/report.md), [docs/decisions/evidence/i09-spc-native-refresh/report.md](../docs/decisions/evidence/i09-spc-native-refresh/report.md), [docs/decisions/evidence/i09-rbdout-refresh/report.md](../docs/decisions/evidence/i09-rbdout-refresh/report.md)
 
 - 20 道自然语言任务（后处理 8、前处理 8、自动化 4），Claude 与 Codex 各跑一遍
 - 记录成功率、工具调用次数、失败原因
