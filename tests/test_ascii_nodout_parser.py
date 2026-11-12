@@ -66,8 +66,8 @@ def test_total_row_budget_includes_ignored_rotation_tables(monkeypatch):
         parse(TEXT.splitlines(True), "x_velocity")
 
 
-@pytest.mark.parametrize("component", ["displacement_x", "x_coordinate", "x_rotation", "velocity", "1"])
-def test_only_declared_nine_components_are_supported(component):
+@pytest.mark.parametrize("component", ["displacement_x", "x_coordinate", "rotation_magnitude", "velocity", "1"])
+def test_only_declared_components_are_supported(component):
     with pytest.raises(ValueError, match="component"):
         parse(TEXT.splitlines(True), component)
 

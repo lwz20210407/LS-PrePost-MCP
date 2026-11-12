@@ -1,8 +1,8 @@
-"""Q06 fixed-width NODOUT translation fields, without nodal calculations.
+"""Q06 fixed-width NODOUT translation and rotation fields, without calculations.
 
 Accepted tables have an I10 printed node ID and E12 fields: twelve translation
 columns, optionally paired with nine rotation columns at the same step/time.
-Rotation is validated for completeness only, never exported as a translation.
+Rotation requires complete pairs; all fields retain their written frame and units.
 """
 from __future__ import annotations
 
@@ -21,6 +21,12 @@ COMPONENTS = {f"{axis}_{quantity}": (offset+i, f"{axis}-{raw}")
               for quantity, offset, raw in [("displacement", 0, "disp"), ("velocity", 3, "vel"),
                                              ("acceleration", 6, "accl")]
               for i, axis in enumerate("xyz")}
+ROTATION_COMPONENTS = {f"{axis}_{quantity}": (offset+i, f"{axis}-{raw}")
+                       for quantity, offset, raw in [("rotation", 0, "rot"),
+                                                     ("angular_velocity", 3, "rot vel"),
+                                                     ("angular_acceleration", 6, "rot acc")]
+                       for i, axis in enumerate("xyz")}
+COMPONENTS.update(ROTATION_COMPONENTS)
 NUMBER = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eEdD][+-]?[0-9]+)?")
 IMPLICIT_EXPONENT = re.compile(r"([+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+))([+-][0-9]{3})")
 
@@ -70,10 +76,11 @@ def read(path, component):
 
 
 def parse(lines, component):
-    """Parse literal tables only: no sorting, interpolation, coordinate subtraction or ID join."""
+    """Parse literal fields; align frame rows by printed ID without physical transforms."""
     if component not in COMPONENTS:
         raise ResultsError(f"NODOUT component must be one of {list(COMPONENTS)}")
     column, _ = COMPONENTS[component]
+    selected_kind = "rotation" if component in ROTATION_COMPONENTS else "translation"
     tables, current, row_count, legend = [], None, 0, False
     preamble, source_labels = set(), []
 
@@ -143,8 +150,12 @@ def parse(lines, component):
             if normalized not in (TRANSLATION, ROTATION):
                 raise ResultsError("Unsupported or truncated NODOUT column header")
             current["kind"] = "translation" if normalized == TRANSLATION else "rotation"
-            if current["kind"] == "translation":
-                original = text.split()[2+column]
+            if current["kind"] == selected_kind:
+                # The rotation header has both one- and two-word fields. Retain
+                # their complete original labels, including case and spacing.
+                labels = (re.findall(r"[xyz]-rot(?:[ \t]+(?:vel|acc))?", text, re.I)
+                          if selected_kind == "rotation" else text.split()[2:])
+                original = labels[column]
                 if original not in source_labels:
                     if len(source_labels) >= 16:
                         raise ResultsError("Too many NODOUT source label variants")
@@ -190,11 +201,15 @@ def parse(lines, component):
                     or (trans["step"], trans["time"]) != (rot["step"], rot["time"])
                     or set(rot["rows"]) != set(ids)):
                 raise ResultsError("NODOUT rotation table does not completely match its translation frame")
+    if selected_kind == "rotation" and not rotations:
+        raise ResultsError("No NODOUT rotation tables")
+    selected = rotations if selected_kind == "rotation" else translation
     return dict(backend="ls-dyna-ascii", source_kind="ascii", source_format="nodout", time=times, ids=ids,
-                values=[[t["rows"][node][column] for node in ids] for t in translation],
+                values=[[t["rows"][node][column] for node in ids] for t in selected],
                 entity_metadata=dict(scope="per_node", id_source="printed nodal point ID",
                                      column_order="first translation table", frame="as written; no transform",
-                                     rotation_tables_validated=len(rotations), rotation_exported=False,
+                                     rotation_tables_validated=len(rotations),
+                                     rotation_exported=selected_kind == "rotation",
                                      validity="raw_unmasked", alive_mask_available=False,
                                      deletion_validity="unknown",
                                      solver_step_range=[translation[0]["step"], translation[-1]["step"]]),
