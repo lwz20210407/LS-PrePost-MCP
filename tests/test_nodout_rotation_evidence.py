@@ -1,0 +1,104 @@
+"""Finite R54 evidence is source-bound and distinct from translation and CSV modes."""
+import hashlib
+import re
+import subprocess
+from pathlib import Path
+
+from tools.current_ascii_evidence import read_current_ascii_evidence
+
+ROOT = Path(__file__).resolve().parents[1]
+PRODUCTS = {"src/ls_prepost_mcp/" + name for name in (
+    "domain/results/ascii_nodout.py", "results_target_tools.py", "domain/results/ascii_records.py",
+    "domain/results/lasso_backend.py", "domain/results/mpp_shards.py", "service.py", "config.py", "jobs.py", "core/contracts.py")}
+TESTS = {"tests/" + name for name in (
+    "test_ascii_nodout_rotations.py", "test_ascii_nodout_parser.py", "test_ascii_nodout_database.py",
+    "test_ascii_nodout_corpus.py", "test_nodout_oracle_numbers.py")}
+TESTS |= {"tools/" + name for name in (
+    "verify_ascii_nodout_corpus.py", "fetch_corpus.py", "public_corpus_preflight.py", "native_regression.py")}
+COMPONENTS = {axis + "_" + quantity for axis in "xyz" for quantity in ("rotation", "angular_velocity", "angular_acceleration")}
+
+
+def record():
+    return read_current_ascii_evidence(ROOT, "nodout_rotation")
+
+
+def test_rotation_current_record_keeps_all_nine_products_and_nine_test_oracle_identities():
+    data = record()
+    assert data["evidence_role"] == "nodout_rotation" and data["table_kind"] == "rotation"
+    assert data["task_status"] == "partial" and data["verification_level"] == "L1"
+    assert data["working_tree_dirty"] is False and data["full_source_file_count"] == 728
+    assert data["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
+    for group, expected in (("product_source_identity", PRODUCTS), ("test_source_identity", TESTS)):
+        rows = data[group]
+        assert len(rows) == len({row["path"] for row in rows}) == 9
+        assert {row["path"] for row in rows} == expected
+        for row in rows:
+            path = Path(row["path"])
+            assert not path.is_absolute() and ".." not in path.parts
+            raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+            assert hashlib.sha256(raw).hexdigest() == row["sha256_lf"], row["path"]
+            blob = subprocess.check_output(["git", "rev-parse", data["actual_git_revision"] + ":" + row["path"]],
+                                           cwd=ROOT, text=True, timeout=15).strip()
+            assert blob == row["git_blob_id"] and re.fullmatch(r"[a-f0-9]{40}", blob)
+    assert "tools/current_ascii_evidence.py" not in PRODUCTS | TESTS
+
+
+def test_real_rotation_population_is54_complete_requests_with_signed_nonzero_values():
+    data = record()
+    run, = data["runs"]
+    assert run["table_kind"] == "rotation" and run["source_count"] == len(run["cases"]) == 6
+    assert run["curve_count"] == run["unique_host_jobs"] == len(data["positive_host_jobs"]) == 54
+    rows = [row for case in run["cases"] for row in case["components"]]
+    assert len(rows) == 54 and set(data["components"]) == COMPONENTS
+    assert sum(row["values"] for row in rows) == run["compared_values"] == 231147
+    assert sum(row["nonzero_values"] for row in rows) == run["nonzero_values"] == 22500
+    assert all(row["positive_values"] + row["negative_values"] == row["nonzero_values"] for row in rows)
+    distinguishing = [case for case in run["cases"] if any(name in case["corpus_id"] for name in ("Bolt_B_Explicit", "run0.drop", "run0.pendulum"))]
+    assert len(distinguishing) == 3
+    for case in distinguishing:
+        assert any(row["positive_values"] > 0 for row in case["components"])
+        assert any(row["negative_values"] > 0 for row in case["components"])
+    assert all({row["component"] for row in case["components"]} == COMPONENTS for case in run["cases"])
+    identifiers = [row["job_id"] for row in data["positive_host_jobs"]]
+    assert len(identifiers) == len(set(identifiers)) == 54
+    for job in data["positive_host_jobs"]:
+        assert job["exact"] is True
+        assert job["stored_columns"] == list(range(len(job["stored_ids"])))
+        meta = job["entity_metadata"]
+        assert meta["id_source"] == "printed nodal point ID" and meta["rotation_exported"] is True
+        assert meta["frame"] == "as written; no transform" and meta["deletion_validity"] == "unknown"
+        assert meta["alive_mask_available"] is False
+        assert job["source_column_names"]["value"] == [data["components"][job["component"]]]
+        assert len(meta["solver_step_range"]) == 2
+    assert any(job["entity_metadata"]["solver_step_range"][-1] > job["entity_metadata"]["rotation_tables_validated"]
+               for job in data["positive_host_jobs"])
+
+
+def test_rotation_scope_preserves_unknown_semantics_and_independent_consumer_limits():
+    data = record()
+    assert data["native_executed"] is False and data["native_entry_guard"]["attempts"] == 0
+    assert data["native_entry_guard"]["cpp_jobs_started_in_this_capture"] == 0
+    for name in ("rotation_parameterization", "angular_units", "coordinate_basis", "deletion_validity"):
+        assert data["semantics"][name] == "unknown"
+    assert data["semantics"]["physical_conversion"] is False
+    consumer = data["independent_consumer"]
+    assert consumer["status"] == "passed" and consumer["project_imported"] is False and consumer["producer_imported"] is False
+    assert consumer["new_service_jobs"] == 0 and consumer["all_source_values_reread"] is True
+    assert consumer["every_csv_and_manifest_rechecked"] is True and consumer["step_metadata_rechecked_against_source"] is True
+    assert consumer["per_component_sign_and_nonzero_counts_recomputed"] is True
+
+
+def test_rotation_does_not_relabel_translation_csv_or_historical_regressions():
+    data = record()
+    translation = read_current_ascii_evidence(ROOT, "nodout")
+    csv = read_current_ascii_evidence(ROOT, "rbdout_csv")
+    assert len(translation["positive_host_jobs"]) == 54 and len(translation["negative_limits"]) == 2
+    assert not set(translation["components"]) & COMPONENTS
+    assert csv["source_kind"] == "lspp_csv_export" and csv["source_format"] == "rbdout"
+    assert set(row["job_id"] for row in data["positive_host_jobs"]).isdisjoint(row["job_id"] for row in translation["positive_host_jobs"])
+    history = data["local_regression_context"]
+    assert history["feature_red"]["failed"] == 9 and history["oracle_red"]["failed"] == 2
+    assert history["translation_equivalence"]["complete_payloads"] == 18
+    assert history["translation_equivalence"]["full_payload_byte_equal"] is True
+    assert history["post_merge_related"]["passed"] == 401 and history["oracle_green"]["related_passed"] == 540
+    assert history["external_acceptance_review_claimed"] is False

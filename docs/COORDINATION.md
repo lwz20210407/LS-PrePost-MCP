@@ -4,11 +4,12 @@
 
 ## 当前工作
 
-截至 2026-11-12，按交接继续 Codex 内部多 Agent 并行；外部四 AI/AO 仍暂停。先收尾 I05/Q05/Q06，根代理统一共享文档和集成、原生 LSPP 串行。REA 仅在具体原生逻辑不明时按需使用，不恢复全量队列。
+截至 2026-11-12，用户最新要求完成当前 NODOUT 转动模块后暂停。仅收尾本模块验证、PR/CI、集成与本轮可再生成文件清理；不启动下一模块、队列、AO 或自动化，后续开发等用户明确指令。根代理统一共享文档和集成，原生 LSPP 串行。
 
 | 跟踪任务 | 当前状态与交付 |
 |---|---|
-| Q06 RBDOUT CSV | 显式source_kind=lspp_csv_export读取已有RBDOUT导出27存储列，未知编号/单位/基底不推断，非Native ASCII；资源上限与可恢复的大响应身份范围已补。actual clean de184两真实CSV54成功Service+1独立预期失败，6804值exact/3640非零；旧源码同SHA红例保留。默认74host/具名SPC34CPP/I09八题按新源真复验，旧records不重绑；相关794通过，待新PR正式五CI。仍partial/L1，[报告](decisions/evidence/q06-lspp-rbdout-csv/report.md) |
+| Q06 NODOUT 转动 | 已接9原始转动量，printed ID与T/R配对、原多词标签/未知单位基底语义保持。actual clean26dc六源54Service、231147值exact/22500非零；旧7ea九真红、新绿，独立oracle隐式指数回归已修。默认74host/SPC34CPP/RBD55host/I09八题均真复验，34CPP不是NODOUT原生认证；仍partial/L1，[报告](decisions/evidence/q06-ascii-nodout-rotation/report.md)。本模块正式CI/集成/清理后停止 |
+| Q06 RBDOUT CSV | #184精确e9cffe5五项正式CI全绿已合main371a405，main push亦通过。显式CSV读取27存储列，打印编号/单位/基底未知，非Native ASCII；资源预算与可恢复身份范围已补。actual de184真实54成功Service+1预期失败/6804值exact，旧记录不重绑；仍partial/L1，[报告](decisions/evidence/q06-lspp-rbdout-csv/report.md) |
 | G03 / P09 | #178精确703五项正式CI全绿，merge main5ec22b6。actual clean2911修合法Tri3三点质心与普通BEAM基础端点质量；集成110项、SDK缺席11过45跳、旧壳/实体完整报告两组字节等价。两版八MeshOp32job和默认31job按当前源真实刷新，新context保actual2911，旧8ffc及其它历史原值保留；A10 12产品/27输入不变无新索引/98题；仍partial，详见[G03/P09报告](decisions/evidence/g03-p09-regressions/report.md) |
 | G04 keyword Tri3 | 已修合法第四槽0/空白导致单元与Part识别失败；四槽规范化padding有显式元数据，原卡片/Include字节保持，真实缺节点仍拒。clean65db相关46通过/1跳，旧2911选27项8失败19通过；新主机证据独立归档，旧原生不重绑。#179精确f2e65五项CI通过，已merge main5fb08；仍partial，详见[G04报告](decisions/evidence/g04-keyword-triangles/report.md) |
 | P10 / A10 | #176最终ba03五CI全绿merge main ebb2817，main push亦成功；8ffc选择范围共享源变更后相关默认源验证实际刷新，A10 12产品/27输入不变不重建索引或冒领98新查询；仍partial |
