@@ -1,0 +1,89 @@
+schema_version: 1
+id: post04_matsum_ids
+domain: post
+task_ids:
+- Q06
+title: MATSUM 稀疏部件重排
+prompt: 读取自有 ASCII matsum 的 kinetic_energy，按请求顺序用户部件 ID [10,90] 输出全部 3 个时刻，每时刻两行。声明
+  J 和 ms，无换算；保留原始 mat.#、kinen 列名，记录请求顺序和原存储列 [1,0]、源 SHA256。不得把用户 ID 当成数组索引。
+fixtures:
+- matsum
+checks:
+- check: input_unchanged
+- check: post_artifacts
+  params:
+    operation: extract_database
+    parameters:
+      database: matsum
+      component: kinetic_energy
+      units: J
+      time_units: ms
+      entity_ids: &id001
+      - 10
+      - 90
+      source: matsum
+      native_check: false
+    inputs:
+    - matsum
+    data:
+      database: matsum
+      component: kinetic_energy
+      source_format: matsum
+      source_kind: ascii
+      units: J
+      time_units: ms
+      ids:
+      - 10
+      - 90
+      stored_columns:
+      - 1
+      - 0
+      state_count: 3
+      entity_count: 2
+      row_count: 6
+      source_column_names:
+        time:
+        - time
+        id:
+        - mat.#
+        value:
+        - kinen
+      repeated_times_dropped: 0
+      shards: []
+    artifacts:
+      database.csv:
+        kind: csv
+        columns:
+        - time
+        - entity_id
+        - kinetic_energy
+        rows:
+        - - 0
+          - 10
+          - 0.4
+        - - 0
+          - 90
+          - 0.6
+        - - 1
+          - 10
+          - 0.8
+        - - 1
+          - 90
+          - 1.2
+        - - 2
+          - 10
+          - 1.2
+        - - 2
+          - 90
+          - 1.8
+        metadata: {}
+oracle:
+- tool: extract_database
+  args:
+    path: matsum
+    database: matsum
+    component: kinetic_energy
+    units: J
+    time_units: ms
+    entity_ids: *id001
+notes: L1 offline reference only; no external agent or native execution.

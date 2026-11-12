@@ -1,0 +1,148 @@
+schema_version: 1
+id: post05_relative_displacement
+domain: post
+task_ids:
+- Q07
+title: 相对位移与显式换算
+prompt: post_moving.csv 的时间 ms、位移 mm；post_base.csv 的时间 s、位移 m。先将 base 显式换算到 ms/mm，再按
+  exact 同时刻 moving-base 求相对位移。输出换算曲线 base_mm 和完整 relative CSV，保留公式、换算系数、单位与输入 SHA256。
+fixtures:
+- post_moving.csv
+- post_base.csv
+checks:
+- check: input_unchanged
+- check: post_artifacts
+  params:
+    operation: curve_ops
+    parameters:
+      inputs: &id004
+      - name: moving
+        path: post_moving.csv
+        time_unit: ms
+        value_unit: mm
+      - name: base
+        path: post_base.csv
+        time_unit: s
+        value_unit: m
+      operations: &id005
+      - op: convert_units
+        input: base
+        abscissa_unit: ms
+        value_unit: mm
+        output: base_mm
+      - op: difference
+        a: moving
+        b: base_mm
+        alignment: exact
+        output: relative
+    inputs:
+    - post_moving.csv
+    - post_base.csv
+    data:
+      curves:
+      - base
+      - base_mm
+      - moving
+      - relative
+      steps:
+      - output: moving
+        operation: history
+        formula: declared samples, unchanged
+        parameters:
+          time_column: time
+          value_column: value
+        units:
+          t: ms
+          y: mm
+        abscissa: time
+        ordinate: value
+      - output: base
+        operation: history
+        formula: declared samples, unchanged
+        parameters:
+          time_column: time
+          value_column: value
+        units:
+          t: s
+          y: m
+        abscissa: time
+        ordinate: value
+      - output: base_mm
+        operation: convert_units
+        formula: t' = t * k_t, y' = y * k_y (exact unit factors)
+        parameters:
+          t_factor: 1000.0
+          y_factor: 1000.0
+          from_units:
+          - s
+          - m
+        inputs:
+          input: base
+        samples: 3
+        units: &id001
+          t: ms
+          y: mm
+        abscissa: time
+        ordinate: value
+      - output: relative
+        operation: difference
+        formula: a(t) - b(t)
+        parameters:
+          alignment: exact
+          interval:
+          - 0
+          - 2000
+          samples: 3
+          interpolation: none; identical stored times
+        inputs:
+          a: moving
+          b: base_mm
+        samples: 3
+        units: &id002
+          t: ms
+          y: mm
+        abscissa: time
+        ordinate: value
+    artifacts:
+      base_mm.csv:
+        kind: csv
+        columns:
+        - time
+        - value
+        rows:
+        - - 0
+          - 0.2
+        - - 1000
+          - 0.5
+        - - 2000
+          - 1
+        metadata:
+          curve: base_mm
+          units: *id001
+          rows: 3
+          columns: &id003
+          - time
+          - value
+      relative.csv:
+        kind: csv
+        columns:
+        - time
+        - value
+        rows:
+        - - 0
+          - 0.8
+        - - 1000
+          - 2.5
+        - - 2000
+          - 5
+        metadata:
+          curve: relative
+          units: *id002
+          rows: 3
+          columns: *id003
+oracle:
+- tool: curve_ops
+  args:
+    inputs: *id004
+    operations: *id005
+notes: L1 offline reference only; no external agent or native execution.

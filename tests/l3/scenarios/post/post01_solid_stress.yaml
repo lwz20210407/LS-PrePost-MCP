@@ -1,0 +1,129 @@
+schema_version: 1
+id: post01_solid_stress
+domain: post
+task_ids:
+- Q03
+title: solid 六分量应力完整导出
+prompt: 输入 post_d3plot 是由自有 post_stress.json 明确物化的真实 d3plot。提取 solid 用户 Part [91,
+  7]，第 2 个存储状态（时间 0.25），显式 stored_point=1，mask=all。六分量顺序 sxx,syy,szz,sxy,syz,szx，源单位
+  MPa，无换算。请同时导出完整 CSV 和 NPZ，保留用户 EID、alive、原存储采样点和坐标系声明。不要使用最后状态、平均壳层或只给预览。
+fixtures:
+- post_stress.json
+checks:
+- check: input_unchanged
+- check: post_artifacts
+  params:
+    operation: extract_field
+    parameters:
+      path: post_d3plot
+      family: solid
+      quantity: stress
+      state: 2
+      mask: all
+      units: MPa
+      output_format: both
+      part_ids: &id001
+      - 91
+      - 7
+      stored_point: 1
+      native_check: false
+      native_sampling: mid
+    inputs:
+    - post_d3plot
+    data:
+      family: solid
+      quantity: stress
+      components: &id002
+      - sxx
+      - syy
+      - szz
+      - sxy
+      - syz
+      - szx
+      state: 2
+      time: 0.25
+      units: MPa
+      part_ids: *id001
+      state_index_base: 1
+      coordinate_system: as stored
+      sampling: &id003
+        kind: stored_point
+        index: 1
+        count: 1
+      mask_policy: &id004
+        mode: all
+        elements: 3
+        rows: 3
+        excluded: 0
+        deletion_status: stored
+      row_count: 3
+      active_count: 2
+      alive_total_count: 2
+      finite_count: 3
+      shape:
+      - 3
+      - 6
+    artifacts:
+      stress.csv:
+        kind: csv
+      stress.npz:
+        kind: npz
+    field:
+      ids:
+      - 11
+      - 47
+      - 203
+      alive:
+      - true
+      - false
+      - true
+      values:
+      - - 101
+        - 102
+        - 103
+        - 104
+        - 105
+        - 106
+      - - 111
+        - 112
+        - 113
+        - 114
+        - 115
+        - 116
+      - - 121
+        - 122
+        - 123
+        - 124
+        - 125
+        - 126
+      metadata:
+        family: solid
+        quantity: stress
+        components: *id002
+        state: 2
+        time: 0.25
+        mask: all
+        units: MPa
+        rows: 3
+        part_ids: *id001
+        state_index_base: 1
+        coordinate_system: as stored
+        sampling: *id003
+        mask_policy: *id004
+oracle:
+- tool: extract_field
+  args:
+    path: post_d3plot
+    family: solid
+    quantity: stress
+    state: 2
+    mask: all
+    units: MPa
+    output_format: both
+    part_ids: *id001
+    stored_point: 1
+notes: L1 offline reference only; no external agent or native execution.
+materializers:
+- kind: lasso_d3plot
+  fixture: post_stress.json
+  output: post_d3plot
