@@ -41,6 +41,12 @@ class Limits(Strict):
     timeout_s: int = Field(900, ge=30, le=7200)
 
 
+class Materializer(Strict):
+    kind: Literal["lasso_d3plot"]
+    fixture: str
+    output: str
+
+
 class Scenario(Strict):
     schema_version: Literal[1] = 1
     id: str = Field(pattern=r"^(pre|post|auto)\d{2}_[a-z0-9_]+$")
@@ -49,6 +55,7 @@ class Scenario(Strict):
     title: str
     prompt: str = Field(min_length=10)
     fixtures: list[str] = Field(min_length=1)
+    materializers: list[Materializer] = Field(default_factory=list)
     model: str | None = None  # main input deck; the final deck is the newest job output with this name
     checks: list[Check] = Field(min_length=1)
     limits: Limits = Limits()
@@ -71,6 +78,7 @@ _Loader.add_implicit_resolver(
 def load(path: Path) -> Scenario:
     data = yaml.load(path.read_text(encoding="utf-8"), Loader=_Loader)  # noqa: S506 - SafeLoader subclass
     scenario = Scenario.model_validate(data)
+    validate_names(scenario)
     if path.stem != scenario.id or path.parent.name != scenario.domain:
         raise ValueError(f"{path}: file must be <domain>/<id>.yaml")
     missing = [name for name in scenario.fixtures if not (FIXTURES / name).is_file()]
@@ -79,6 +87,22 @@ def load(path: Path) -> Scenario:
     if scenario.model is not None and scenario.model not in scenario.fixtures:
         raise ValueError(f"{scenario.id}: model must be one of the fixtures")
     return scenario
+
+
+def validate_names(scenario: Scenario) -> None:
+    """Fixture names are a flat, exclusive namespace, never paths supplied to a writer."""
+    names = [*scenario.fixtures, *(m.output for m in scenario.materializers)]
+    if len({n.casefold() for n in names}) != len(names):
+        raise ValueError("Fixture/materializer names collide")
+    for name in names:
+        if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", name) or name.endswith(".")
+                or name.casefold() == "jobs" or re.fullmatch(r"(con|nul|prn|aux|com[0-9]|lpt[0-9])", name.split(".")[0], re.I)):
+            raise ValueError(f"Unsafe fixture name: {name!r}")
+    for item in scenario.materializers:
+        if item.fixture not in scenario.fixtures:
+            raise ValueError("Materializer source must be a declared fixture")
+        if any(n.casefold().startswith(item.output.casefold()) for n in names if n != item.output):
+            raise ValueError("Materialized family prefix overlaps another fixture")
 
 
 def load_all(domain: str | None = None, ids: tuple[str, ...] = ()) -> list[Scenario]:
@@ -108,6 +132,7 @@ class Workspace:
 
     @classmethod
     def create(cls, root: Path, scenario: Scenario) -> Workspace:
+        validate_names(scenario)
         root = root.resolve()
         if root.exists() and any(root.iterdir()):
             raise ValueError(f"Workspace {root} is not empty")
@@ -116,6 +141,12 @@ class Workspace:
         for name in scenario.fixtures:
             shutil.copyfile(FIXTURES / name, root / name)
             hashes[name] = sha256(root / name)
+        if scenario.materializers:
+            from .post_fixtures import materialize
+
+            for item in scenario.materializers:
+                for path in materialize(root, item):
+                    hashes[path.name] = sha256(path)
         return cls(root, scenario, hashes)
 
     def outputs(self) -> list[Path]:
