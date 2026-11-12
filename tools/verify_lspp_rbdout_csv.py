@@ -209,7 +209,7 @@ def git_identity():
     root = Path(__file__).resolve().parents[1]
 
     def git(*args):
-        return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
+        return subprocess.check_output(["git", *args], cwd=root, text=True, timeout=15).strip()
 
     status = git("status", "--porcelain=v1", "--untracked-files=all").splitlines()
     # Bind the entire tracked Python implementation, without an index/search build.

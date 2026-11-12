@@ -10,6 +10,22 @@ from tests.test_lspp_rbdout_csv_parser import FIRST, HEADER, TEXT, titled
 from tools import verify_lspp_rbdout_csv as verifier
 
 
+def test_git_provenance_commands_have_a_finite_timeout(monkeypatch):
+    commands = []
+
+    def git(arguments, *, cwd, text, timeout):
+        assert text and timeout == 15 and cwd.is_dir()
+        commands.append(arguments)
+        if arguments[1] in {"status", "ls-files"}:
+            return ""
+        return "f" * 40
+
+    monkeypatch.setattr(verifier.subprocess, "check_output", git)
+    identity = verifier.git_identity()
+    assert len(commands) == 4 and identity["dirty"] is False
+    assert identity["head"] == identity["tree"] == "f" * 40
+
+
 def corpus(tmp_path, text=TEXT):
     root = tmp_path / "corpus"
     member = root / "public-results" / verifier.SOURCE_SET / verifier.CASES[0]
