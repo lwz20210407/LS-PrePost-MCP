@@ -281,13 +281,14 @@ class KeywordDeck:
         if not 0 <= data_index < len(data):
             raise IndexError(f"{block.name} has {len(data)} data lines")
         index, line = data[data_index]
+        expression = block.name.startswith("*PARAMETER_EXPRESSION")
         if is_free_format(line, block.name):
             if field_index is None:
                 raise FieldError("Comma-separated line: give field_index")
-            slot = FieldSlot(index, 0, width, field_index)
+            slot = FieldSlot(index, 0, width, field_index, parameter_expression=expression)
         else:
             start = offset if offset is not None else (field_index or 0) * width
-            slot = FieldSlot(index, start, width)
+            slot = FieldSlot(index, start, width, parameter_expression=expression)
         before = line
         block.lines[index] = write_text(line, slot, text, align)
         return self._record(block, index, f"data line {data_index} -> {text!r}", before, True)

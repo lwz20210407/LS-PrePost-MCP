@@ -24,6 +24,7 @@ class FieldSlot:
     offset: int
     width: int
     token: int | None = None  # set when the line is comma separated
+    parameter_expression: bool = False
 
 
 def long_spans(widths: list[int]) -> list[tuple[int, int]]:
@@ -37,10 +38,11 @@ def long_spans(widths: list[int]) -> list[tuple[int, int]]:
 
 
 def parameter_expression_separator(line: str) -> int | None:
-    """Only a comma after a complete typed parameter name separates this card.
+    """Distinguish an expression's typed-name delimiter from function commas.
 
-    max(a,b) and other argument commas belong to the expression suffix, including
-    on fixed-width cards. Keep this decision shared by evaluation/layout/checks.
+    R11 describes a 10-character typed name and permits nested expressions.
+    This shared host parser keeps argument commas in the expression suffix;
+    target-solver acceptance still requires independent native verification.
     """
     text = body(line)
     prefix, separator, _ = text.partition(",")
@@ -48,7 +50,10 @@ def parameter_expression_separator(line: str) -> int | None:
 
 
 def is_free_format(line: str, keyword: str = "") -> bool:
-    """Ordinary comma cards, with PARAMETER_EXPRESSION's name/suffix exception."""
+    """Detect ordinary comma fields or PARAMETER_EXPRESSION's name delimiter.
+
+    Function-argument commas remain expression content in the host parser.
+    """
     if keyword.startswith("*PARAMETER_EXPRESSION"):
         return parameter_expression_separator(line) is not None
     return "," in body(line)
@@ -99,7 +104,11 @@ def write_text(line: str, slot: FieldSlot, value: str, align: str = "right") -> 
     The new value follows the alignment of the old one, so only the value itself changes.
     A value may not hold a line break or NUL (it would add cards or keywords, e.g. an ``*INCLUDE``),
     nor, in a comma-separated line, a comma (it would shift the following fields).
+    Expression rows containing ``$`` are read-only until their solver interpretation is verified.
     """
+    if slot.parameter_expression and "$" in body(line):
+        raise FieldError("Editing a PARAMETER_EXPRESSION row containing '$' is not supported; "
+                         "its solver interpretation is unverified")
     if any(ch in value for ch in ("\r", "\n", "\x00")):
         raise FieldError(f"{value!r}: field values may not contain line breaks or NUL")
     if slot.token is not None and "," in value:

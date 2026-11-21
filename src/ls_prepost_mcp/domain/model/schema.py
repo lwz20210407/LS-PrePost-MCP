@@ -581,7 +581,8 @@ def layout(block: Block, lookup: Mapping[str, object], deck_format: str = "stand
             separator = parameter_expression_separator(block.lines[index])
             # The name can use a comma token. The expression MUST use its full
             # character span, so argument commas never become column separators.
-            rows[row] = [FieldInfo("prmr", "str", FieldSlot(index, 0, 10, 0 if separator is not None else None), "row"),
+            rows[row] = [FieldInfo("prmr", "str", FieldSlot(index, 0, 10, 0 if separator is not None else None,
+                                                         parameter_expression=True), "row"),
                          FieldInfo("expression", "str", definition.value_slot, "row")]
         return Layout(block.name, rows=rows, key="row", source="builtin-parameter-expression")
     if block.name == "*NODE":

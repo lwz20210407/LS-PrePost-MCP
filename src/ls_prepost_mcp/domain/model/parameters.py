@@ -134,9 +134,9 @@ def parse_definitions(keyword: str, data: list[tuple[int, str]]) -> tuple[list[P
                 prmr, raw = text.split(",", 1)
                 # The expression occupies the remainder, not one comma token.
                 # A character span lets edits retain nested argument commas.
-                pairs = [(prmr, raw, FieldSlot(index, len(prmr) + 1, max(70, len(raw))))]
+                pairs = [(prmr, raw, FieldSlot(index, len(prmr) + 1, max(70, len(raw)), parameter_expression=True))]
             else:
-                pairs = [(text[:10], text[10:], FieldSlot(index, 10, 70))]
+                pairs = [(text[:10], text[10:], FieldSlot(index, 10, 70, parameter_expression=True))]
         elif "," in text:
             tokens = [t.strip() for t in text.split(",")]
             pairs = [(tokens[k], tokens[k + 1], FieldSlot(index, 0, 10, k + 1)) for k in range(0, len(tokens) - 1, 2)]
