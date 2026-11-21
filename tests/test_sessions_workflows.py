@@ -209,15 +209,19 @@ def test_failed_host_preparation_has_terminal_recovery_without_native_receipt(tm
     monkeypatch.setattr(module, "alive", lambda identity: process_alive)
     service = Service(manager.settings)
     result = service.recover_gui_session(sid)
-    assert result["active_request"] is None
+    assert result["active_request"] == (rid if process_alive else None)
     assert result["state"] == ("uncertain" if process_alive else "exited")
     assert result["dirty"] and result["requires_host_validation"]
     assert result["last_checkpoint"] == "trusted.k"
     assert result["dispatch_submitted"] is False
-    recovery = json.loads((directory / "recovery.json").read_text())
-    assert recovery["status"] == "failed" and recovery["replayed"] is False
-    assert recovery["phase"] == "host_preparation"
-    assert service.recover_gui_session(sid)["active_request"] is None
+    if process_alive:
+        assert result["recovery_probe"]["status"] == "blocked"
+        assert not (directory / "recovery.json").exists()
+    else:
+        recovery = json.loads((directory / "recovery.json").read_text())
+        assert recovery["status"] == "failed" and recovery["replayed"] is False
+        assert recovery["phase"] == "host_preparation"
+    assert service.recover_gui_session(sid)["active_request"] == (rid if process_alive else None)
     assert events == [rid]
 
 
@@ -306,7 +310,9 @@ def test_host_failure_is_not_promoted_by_a_success_receipt(tmp_path, monkeypatch
     result = Service(manager.settings).recover_gui_session(sid)
     assert result["state"] == "uncertain" and result["requires_host_validation"]
     assert result["last_checkpoint"] == "trusted.k"
-    assert json.loads((directory / "recovery.json").read_text())["status"] == "failed"
+    assert result["active_request"] == rid
+    assert json.loads((directory / "recovery-probe.json").read_text())["status"] == "blocked"
+    assert not (directory / "recovery.json").exists()
 
 
 @pytest.mark.parametrize("tool", ["renumber", "quality"])

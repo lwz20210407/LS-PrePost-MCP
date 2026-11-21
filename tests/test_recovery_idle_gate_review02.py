@@ -1,4 +1,4 @@
-"""Host-preparation failure does not prove a live Apply thread is responsive."""
+"""A host failure never releases a live request based on window responsiveness."""
 import json
 
 import pytest
@@ -42,12 +42,12 @@ def test_busy_or_unconfirmed_gui_keeps_request_and_checkpoint(tmp_path, monkeypa
     assert result["active_request"] == rid, "Request cleared before a successful read-only response probe"
     assert result["state"] == "uncertain" and result["requires_host_validation"]
     assert manager.read(sid)["last_checkpoint"] == "trusted.k"
-    assert probes == ["read_only"] and result["recovery_probe"]["status"] == "blocked"
+    assert probes == [] and result["recovery_probe"]["status"] == "blocked"
     assert not (directory / "complete.json").exists()
 
 
-def test_responsive_gui_is_only_a_request_gate_not_model_validation(tmp_path, monkeypatch):
-    manager, sid, module, _, directory = pending(tmp_path, monkeypatch)
+def test_responsive_gui_does_not_release_the_request(tmp_path, monkeypatch):
+    manager, sid, module, rid, directory = pending(tmp_path, monkeypatch)
     probes = []
     class Transport:
         def __init__(self, pid):
@@ -57,13 +57,13 @@ def test_responsive_gui_is_only_a_request_gate_not_model_validation(tmp_path, mo
             return dict(pid=123, responsive=True, enabled=True, probe="WM_NULL")
     monkeypatch.setattr(module, "WindowsCommandTransport", Transport)
     result = Service(manager.settings).recover_gui_session(sid)
-    assert probes == ["WM_NULL"]
-    assert result["active_request"] is None and result["state"] == "uncertain"
+    assert probes == []
+    assert result["active_request"] == rid and result["state"] == "uncertain"
     assert result["requires_host_validation"] and result["dirty"]
     assert result["last_checkpoint"] == "trusted.k"
-    saved = json.loads((directory / "recovery.json").read_text(encoding="utf8"))
-    assert saved["status"] == "failed" and saved["idle_probe"]["responsive"] is True
-    assert saved["requires_host_validation"] and saved["replayed"] is False
+    saved = json.loads((directory / "recovery-probe.json").read_text(encoding="utf8"))
+    assert saved["status"] == "blocked" and saved["reason"]
+    assert not (directory / "recovery.json").exists()
 
 
 def test_exited_identity_does_not_touch_windows_or_replay(tmp_path, monkeypatch):
@@ -75,36 +75,29 @@ def test_exited_identity_does_not_touch_windows_or_replay(tmp_path, monkeypatch)
     assert result["recovery_probe"]["status"] == "process_exited"
 
 
-def test_retry_only_probes_again_and_replaces_stale_probe_record(tmp_path, monkeypatch):
+def test_retry_remains_blocked_until_the_owned_process_exits(tmp_path, monkeypatch):
     manager, sid, module, rid, directory = pending(tmp_path, monkeypatch)
-    replies = [RuntimeError("Apply busy"), dict(pid=123, responsive=True, enabled=True, probe="WM_NULL")]
     class Transport:
         def __init__(self, pid):
-            pass
-        def probe_idle(self):
-            reply = replies.pop(0)
-            if isinstance(reply, Exception):
-                raise reply
-            return reply
+            pytest.fail("No Windows interaction for an unconfirmed panel outcome")
         def submit(self, command):
             pytest.fail("No replay on a response-probe retry")
     monkeypatch.setattr(module, "WindowsCommandTransport", Transport)
     assert Service(manager.settings).recover_gui_session(sid)["active_request"] == rid
     assert json.loads((directory / "recovery-probe.json").read_text())["status"] == "blocked"
+    assert Service(manager.settings).recover_gui_session(sid)["active_request"] == rid
+    monkeypatch.setattr(module, "alive", lambda identity: False)
     result = Service(manager.settings).recover_gui_session(sid)
     assert result["active_request"] is None and result["requires_host_validation"]
-    assert json.loads((directory / "recovery-probe.json").read_text())["status"] == "responded"
-    assert not replies and not (directory / "complete.json").exists()
+    assert json.loads((directory / "recovery-probe.json").read_text())["status"] == "process_exited"
+    assert not (directory / "complete.json").exists()
 
 
-def test_process_identity_change_during_probe_cannot_release_request(tmp_path, monkeypatch):
+def test_live_failure_does_not_need_an_available_windows_transport(tmp_path, monkeypatch):
     manager, sid, module, rid, _ = pending(tmp_path, monkeypatch)
     class Transport:
         def __init__(self, pid):
-            pass
-        def probe_idle(self):
-            monkeypatch.setattr(module, "alive", lambda identity: False)
-            return dict(pid=123, responsive=True, enabled=True, probe="WM_NULL")
+            pytest.fail("No Windows probe is needed to retain the active request")
     monkeypatch.setattr(module, "WindowsCommandTransport", Transport)
     result = Service(manager.settings).recover_gui_session(sid)
     assert result["active_request"] == rid and result["requires_host_validation"]
