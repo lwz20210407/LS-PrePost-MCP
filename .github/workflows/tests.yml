@@ -1,5 +1,6 @@
 name: tests
-# The repository is public (2026-10-07), so standard runners are not metered:
+# The repository became private again on 2026-11-14; hosted runs consume the owner's allowance.
+# Keep the complete gate and avoid duplicate branch runs:
 # - pushes run only on main; a branch with a pull request is tested once, by the pull request;
 # - draft pull requests are not tested until they are marked ready for review;
 # - every run uses the full four-job matrix (Ubuntu and Windows, Python 3.11 and 3.12) plus a
