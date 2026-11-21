@@ -69,9 +69,27 @@ def _recover_host_preparation_failure(manager, ident, meta, directory):
             or marker.get("dispatch_submitted") is not False or not isinstance(error, dict)
             or not isinstance(error.get("message"), str) or not error["message"].strip()):
         raise ValueError("Invalid or uncorrelated host preparation terminal record")
+    # A host callback can fail after sending Apply. Neither its failure marker
+    # nor a responsive window certifies that native/background work stopped.
+    # Keep the request until the original owned process has exited; recovery
+    # itself must not send a command, replay Apply, or replace the checkpoint.
+    probe = dict(status="process_exited")
+    if meta["process_alive"]:
+        probe = dict(status="blocked", reason="live_host_preparation_outcome_unconfirmed",
+                     error=dict(type="NativeCompletionUnconfirmed",
+                                message="The owned process is alive; no correlated Apply completion is available"))
+        meta.update(state="uncertain", last_error=error["message"])
+        if meta["model_kind"] == "keyword":
+            meta["dirty"] = True
+        atomic_json(directory / "recovery-probe.json", probe)
+        manager.save(ident, meta)
+        return dict(**meta, recovery="Native panel outcome unconfirmed; request retained; nothing replayed",
+                    host_error=error, dispatch_submitted=False, requires_host_validation=True,
+                    recovery_probe=probe)
+    atomic_json(directory / "recovery-probe.json", probe)
     recovery = dict(session_id=ident, request_id=directory.name, status="failed", error=error,
                     phase="host_preparation", dispatch_submitted=False, replayed=False,
-                    requires_host_validation=True,
+                    requires_host_validation=True, idle_probe=probe,
                     scope="Host preparation raised before native dispatch; panel side effects remain unverified")
     atomic_json(directory / "recovery.json", recovery)
     meta.update(state="uncertain" if meta["process_alive"] else "exited", active_request=None,
@@ -80,7 +98,7 @@ def _recover_host_preparation_failure(manager, ident, meta, directory):
         meta["dirty"] = True
     manager.save(ident, meta)
     return dict(**meta, recovery="Host preparation failed; restore or validate the model; nothing replayed",
-                host_error=error, dispatch_submitted=False, requires_host_validation=True)
+                host_error=error, dispatch_submitted=False, requires_host_validation=True, recovery_probe=probe)
 
 
 def process_identity(pid):
@@ -476,7 +494,7 @@ class SessionTools:
         return [manager.read(p.parent.name) for p in sorted(manager.root.glob("*/session.json"))]
 
     def recover_gui_session(self, session_id: str) -> dict:
-        """Reconcile correlated late completion or host preparation failure without replay. A pre-dispatch host failure terminates the request but keeps the model uncertain and requires host validation/restoration. Only self-validated kernels/reads or explicit reopen can restore readiness; parent workflow gates are never implicitly passed."""
+        """Reconcile correlated late completion without replay. A host preparation failure retains the request while the owned process lives: window responsiveness cannot certify Apply completion. Explicit close without checkpoint and a new session can restore a trusted checkpoint. Only self-validated kernels/reads or explicit reopen can restore readiness; parent workflow gates are never implicitly passed."""
         manager = self._session_manager()
         with manager.lock(session_id):
             meta = manager.read(session_id)

@@ -4,10 +4,12 @@
 
 ## 当前工作
 
-截至 2026-11-12，用户最新要求完成当前 NODOUT 转动模块后暂停。仅收尾本模块验证、PR/CI、集成与本轮可再生成文件清理；不启动下一模块、队列、AO 或自动化，后续开发等用户明确指令。根代理统一共享文档和集成，原生 LSPP 串行。
+截至 2026-11-21，用户要求恢复处理现有 PR 和 Issues。GitHub 核实开放 Issues 为零，优先处理 #151 恢复策略与 #135 表达式分支；Codex 内部 Agent 分工，根代理统一证据、文档、CI 和集成，原生程序串行。仓库已私有，正式五项 CI 门禁保留；外部 AO/四方协作与定时任务仍暂停。
 
 | 跟踪任务 | 当前状态与交付 |
 |---|---|
+| I01 / #151 | 改为存活原进程的 host-preparation failure 一律 blocked，保留请求/检查点，不依据 WM_NULL 放行。实际 clean70aa相关78通过/1跳，4.13自有GUI真实Apply返回后故障→blocked→显式关闭→新会话重开一致，两进程退出/配置守卫通过；忙段未观测，自动存活恢复仍gap。I09八参考题按新源真实刷新；I01仍partial/L1，[报告](decisions/evidence/i01-recovery-fail-closed-review03/report.md) |
+| P02 / #135 | 已merge最新主线并修带$后缀表达式的编辑丢字节：未验证语法在写入前拒绝，原字节保留；clean250d相关206通过。R11固定/自由格式求解器证据与受影响原生来源仍待补，Draft保留，不把LSPP读回或旧横幅超时当R11通过 |
 | Q06 NODOUT 转动 | 已接9原始转动量，printed ID与T/R配对、原多词标签/未知单位基底语义保持。actual clean26dc六源54Service、231147值exact/22500非零；旧7ea九真红、新绿，独立oracle隐式指数回归已修。默认74host/SPC34CPP/RBD55host/I09八题均真复验，34CPP不是NODOUT原生认证；仍partial/L1，[报告](decisions/evidence/q06-ascii-nodout-rotation/report.md)。本模块正式CI/集成/清理后停止 |
 | Q06 RBDOUT CSV | #184精确e9cffe5五项正式CI全绿已合main371a405，main push亦通过。显式CSV读取27存储列，打印编号/单位/基底未知，非Native ASCII；资源预算与可恢复身份范围已补。actual de184真实54成功Service+1预期失败/6804值exact，旧记录不重绑；仍partial/L1，[报告](decisions/evidence/q06-lspp-rbdout-csv/report.md) |
 | G03 / P09 | #178精确703五项正式CI全绿，merge main5ec22b6。actual clean2911修合法Tri3三点质心与普通BEAM基础端点质量；集成110项、SDK缺席11过45跳、旧壳/实体完整报告两组字节等价。两版八MeshOp32job和默认31job按当前源真实刷新，新context保actual2911，旧8ffc及其它历史原值保留；A10 12产品/27输入不变无新索引/98题；仍partial，详见[G03/P09报告](decisions/evidence/g03-p09-regressions/report.md) |

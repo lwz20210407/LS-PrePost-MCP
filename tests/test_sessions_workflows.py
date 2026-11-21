@@ -185,6 +185,9 @@ def test_failed_host_preparation_has_terminal_recovery_without_native_receipt(tm
         def preflight(self):
             pass
 
+        def probe_idle(self):
+            return dict(pid=123, responsive=True, enabled=True, probe="WM_NULL")
+
         def submit(self, command):
             pytest.fail("Preparation failed before native dispatch")
 
@@ -206,15 +209,19 @@ def test_failed_host_preparation_has_terminal_recovery_without_native_receipt(tm
     monkeypatch.setattr(module, "alive", lambda identity: process_alive)
     service = Service(manager.settings)
     result = service.recover_gui_session(sid)
-    assert result["active_request"] is None
+    assert result["active_request"] == (rid if process_alive else None)
     assert result["state"] == ("uncertain" if process_alive else "exited")
     assert result["dirty"] and result["requires_host_validation"]
     assert result["last_checkpoint"] == "trusted.k"
     assert result["dispatch_submitted"] is False
-    recovery = json.loads((directory / "recovery.json").read_text())
-    assert recovery["status"] == "failed" and recovery["replayed"] is False
-    assert recovery["phase"] == "host_preparation"
-    assert service.recover_gui_session(sid)["active_request"] is None
+    if process_alive:
+        assert result["recovery_probe"]["status"] == "blocked"
+        assert not (directory / "recovery.json").exists()
+    else:
+        recovery = json.loads((directory / "recovery.json").read_text())
+        assert recovery["status"] == "failed" and recovery["replayed"] is False
+        assert recovery["phase"] == "host_preparation"
+    assert service.recover_gui_session(sid)["active_request"] == (rid if process_alive else None)
     assert events == [rid]
 
 
@@ -292,10 +299,20 @@ def test_host_failure_is_not_promoted_by_a_success_receipt(tmp_path, monkeypatch
     atomic_json(directory / "host-preparation-failed.json", dict(job_id=rid, phase="host_preparation",
         dispatch_submitted=False, error=dict(message="Host preparation failed")))
     atomic_json(directory / "complete.json", dict(job_id=rid, ok=True, data=dict(counts=dict(nodes=8))))
+    class ResponsiveTransport:
+        def __init__(self, pid):
+            pass
+
+        def probe_idle(self):
+            return dict(pid=123, responsive=True, enabled=True, probe="WM_NULL")
+
+    monkeypatch.setattr("ls_prepost_mcp.sessions.WindowsCommandTransport", ResponsiveTransport)
     result = Service(manager.settings).recover_gui_session(sid)
     assert result["state"] == "uncertain" and result["requires_host_validation"]
     assert result["last_checkpoint"] == "trusted.k"
-    assert json.loads((directory / "recovery.json").read_text())["status"] == "failed"
+    assert result["active_request"] == rid
+    assert json.loads((directory / "recovery-probe.json").read_text())["status"] == "blocked"
+    assert not (directory / "recovery.json").exists()
 
 
 @pytest.mark.parametrize("tool", ["renumber", "quality"])
