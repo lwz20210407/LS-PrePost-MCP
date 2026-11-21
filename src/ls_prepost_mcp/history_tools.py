@@ -5,14 +5,18 @@ from __future__ import annotations
 import csv
 import hashlib
 import re
+import sys
+from contextlib import ExitStack
 
 import numpy as np
 
 from .core.contracts import Artifact, CheckResult, CurveSpec, FileIdentity, JobResult, ModelRef
 from .core.validation import unit_label
 from .domain.results import lasso_backend as lb
+from .domain.results.family import reading_family
 from .jobs import atomic_json
 from .post_backend import write_csv
+from .units import Unit
 
 DOMAINS = {"node", "solid", "shell", "tshell", "beam", "part", "global"}
 
@@ -24,8 +28,8 @@ def _sha(path):
 
 def _sources(service, path, kind):
     if kind == "d3plot":
-        source = service.settings.input_path(path)
-        return source, service._result_family(str(source))
+        family = service._result_family(path)
+        return family[0], family
     from .domain.results.mpp_shards import lasso_reads, shards
 
     source = service._database_source(path)
@@ -73,7 +77,8 @@ def _csv_curve(service, result):
         return list(csv.DictReader(stream))
 
 
-def _native(service, source, family, source_kind, domain, quantity, records, units, native_sampling="mid"):
+def _native(service, source, family, source_kind, domain, quantity, records, units, native_sampling="mid",
+            *, input_sha256=None):
     expected = {r["entity"]: r for r in records}
     value_atol = {uid: 1e-6 * float(np.max(np.abs(r["values"]))) for uid, r in expected.items()}
     if source_kind == "binout":
@@ -110,32 +115,41 @@ def _native(service, source, family, source_kind, domain, quantity, records, uni
             "curves": len(records),
             "value_atol_by_entity": {str(k): v for k, v in value_atol.items()},
         }
-    if domain == "beam":
-        raise ValueError("Native beam history comparison is unsupported; no binout substitution is performed")
-    if domain not in {"node", "solid", "shell", "tshell"}:
+    beam = domain == "beam"
+    if domain not in {"node", "solid", "shell", "tshell", "beam"}:
         raise ValueError("Native Part/global history comparison requires explicit source_kind=binout")
     if any(re.search(r"mean of (?!1\b)\d+ stored points", r.get("note", "")) for r in records):
         raise ValueError("Native history comparison cannot infer equivalence to a multiple-point mean")
-    from .field_contract_adapter import NATIVE_NODE_MAP, NATIVE_STRESS_MAP
-
-    if domain == "node":
-        name, _, component = quantity.rpartition("_")
-        field = NATIVE_NODE_MAP.get((name, component))
-    else:
-        field = NATIVE_STRESS_MAP.get(quantity[1:] if quantity in lb.STRESS else quantity)
-    if field is None:
-        raise ValueError(f"Native {domain} history comparison does not support quantity {quantity!r}")
-    from .field_contracts import SamplingSpec
-
-    SamplingSpec.native_fields(domain, native_sampling, [field])
     times = np.asarray(records[0]["time"])
     if times.size > 1000:
         raise ValueError("Native history comparison supports at most 1000 states")
-    result = service.extract_native_fields(
-        str(source), domain, list(expected), list(range(1, times.size + 1)), [field], native_sampling, units
-    )
+    if beam:
+        if quantity != "axial_force" or native_sampling != "default" or input_sha256 is None:
+            raise ValueError("Native beam comparison is unsupported for this request; only axial_force with native_sampling='default'")
+        if any(not np.array_equal(r["time"], times) for r in records):
+            raise ValueError("Beam entity histories have inconsistent state-time registries")
+        from .native_beam_history import native_beam_history
+
+        field = "axial_force"
+        result = native_beam_history(service.settings, service.jobs, source, records, units, input_sha256)
+    else:
+        from .field_contract_adapter import NATIVE_NODE_MAP, NATIVE_STRESS_MAP
+
+        if domain == "node":
+            name, _, component = quantity.rpartition("_")
+            field = NATIVE_NODE_MAP.get((name, component))
+        else:
+            field = NATIVE_STRESS_MAP.get(quantity[1:] if quantity in lb.STRESS else quantity)
+        if field is None:
+            raise ValueError(f"Native {domain} history comparison does not support quantity {quantity!r}")
+        from .field_contracts import SamplingSpec
+
+        SamplingSpec.native_fields(domain, native_sampling, [field])
+        result = service.extract_native_fields(
+            str(source), domain, list(expected), list(range(1, times.size + 1)), [field], native_sampling, units
+        )
     rows = _csv_curve(service, result)
-    seen, error = set(), 0.0
+    seen, error, time_error = set(), 0.0, 0.0
     for row in rows:
         uid, state = int(row["entity_id"]), int(row["state"])
         key = (uid, state)
@@ -151,15 +165,21 @@ def _native(service, source, family, source_kind, domain, quantity, records, uni
         ):
             raise ValueError("Native/LASSO d3plot history disagreement")
         error = max(error, abs(value - wanted))
+        time_error = max(time_error, abs(time - times[state - 1]))
     if len(seen) != len(expected) * times.size:
         raise ValueError("Native history omitted requested states/entities")
-    return {
+    comparison = {
         "backend": "lsprepost",
         "job_ids": [result["job_id"]],
         "max_absolute_error": error,
         "curves": len(records),
         "value_atol_by_entity": {str(k): v for k, v in value_atol.items()},
     }
+    if beam:
+        comparison.update(max_time_absolute_error=time_error, native_channel="embedded_python",
+                          ipt=result["data"]["ipt"], coordinate_frame="as stored",
+                          native_identity=result["data"]["native_identity"])
+    return comparison
 
 
 def extract_history(service, path, domain, quantity, ids, units, time_units, source_kind, native_check,
@@ -174,6 +194,20 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
     if stored_point is not None and (type(stored_point) is not int or stored_point < 1
             or source_kind != "d3plot" or domain not in lb.FAMILIES):
         raise ValueError("stored_point must be a positive 1-based index for d3plot element histories")
+    beam_force = source_kind == "d3plot" and domain == "beam" and quantity == "axial_force"
+    unit_validation = {}
+    if beam_force:
+        if stored_point is not None:
+            raise ValueError("stored_point is not applicable to scalar beam axial_force")
+        for key, label, dimension in (("value", units, (1, 1, -2)), ("time", time_units, (0, 0, 1))):
+            try:
+                parsed = Unit.parse(label)
+            except ValueError:
+                unit_validation[key] = "caller_declared_unverified"
+            else:
+                if parsed.dimensions != dimension:
+                    raise ValueError("Beam axial_force requires a force value unit and a time unit")
+                unit_validation[key] = "dimension_checked; scale not converted"
     if not isinstance(native_sampling, str) or (native_sampling != "mid" and (not native_check or source_kind != "d3plot" or domain not in lb.FAMILIES)):
         raise ValueError("native_sampling requires native_check on a d3plot element history")
     if domain == "global":
@@ -188,9 +222,39 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
         raise ValueError("History needs 1..100 unique positive user entity IDs")
     if source_kind == "binout" and domain not in ("part", "global"):
         raise ValueError("Binout history supports explicit Part/MATSUM or global/GLSTAT modes")
+    beam_native = source_kind == "d3plot" and domain == "beam" and native_check
+    preview_times = None
+    if beam_native:
+        # Validate the requested resource without enumerating or hashing its family.
+        with service._guard():
+            admitted_source = service._result_source(path)
+        if not beam_force:
+            raise ValueError("Native beam history comparison is unsupported for this quantity; only axial_force is admitted")
+        if native_sampling != "default":
+            raise ValueError("Native beam history comparison is unsupported without explicit native_sampling='default'")
+        # LASSO 2.0.4 interpolates this basename into an unescaped regex.
+        # With no regex syntax its discovered numeric continuations are literal;
+        # otherwise they could bypass our allowed-family budget and SHA list.
+        if any(char in admitted_source.name for char in r".^$*+?{}[]\|()"):
+            raise ValueError("Native beam history basename contains regex metacharacters; this reader layout is unsupported")
+        from .native_beam_history import require_profile
+
+        require_profile(service.settings)
     with service._guard():
         source, family = _sources(service, path, source_kind)
-        before = {str(p): _sha(p) for p in family}
+        if beam_native:
+            from .native_results import exceeds_staging_limit
+
+            if exceeds_staging_limit(family):
+                raise ValueError("Native read-only staging limit: 1000 files / 2 GiB")
+            preview_times = np.asarray(lb._admission_state_times(source), dtype=float)
+            if preview_times.ndim != 1 or not 1 <= preview_times.size <= 1000:
+                raise ValueError("Native history comparison supports 1..1000 states")
+            if not np.all(np.isfinite(preview_times)) or np.any(np.diff(preview_times) < 0):
+                raise ValueError("History requires finite nondecreasing state times")
+        source_identity = service._result_plan(str(source)).capture() if source_kind == "d3plot" else None
+        before = ({row["path"]: row["sha256"] for row in source_identity.records} if source_identity
+                  else {str(p): _sha(p) for p in family})
         identities = tuple(
             FileIdentity(path=str(p), sha256=before[str(p)], size_bytes=p.stat().st_size) for p in family
         )
@@ -220,8 +284,13 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
     manifest["parameters"]["curve_spec"] = spec.model_dump(mode="json")
     manifest["inputs"] = [{"path": p, "sha256": h} for p, h in before.items()]
     data, artifacts, warnings = {}, [], []
+    if "caller_declared_unverified" in unit_validation.values():
+        warnings.append("Custom beam force/time unit labels retained without dimensional verification or conversion")
+    reader_scope = ExitStack()
     try:
         with service._guard():
+            if source_identity is not None:
+                reader_scope.enter_context(reading_family(source, snapshot=source_identity))
             records = (
                 (lb.history(source, domain, quantity, ids) if stored_point is None else
                  lb.history(source, domain, quantity, ids, stored_point=stored_point))
@@ -246,6 +315,8 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
             if total > 1_000_000:
                 raise ValueError("History exceeds one million total samples")
             record.update(time=t, values=y)
+            if beam_native and not np.array_equal(t, preview_times):
+                raise ValueError("Beam history state times changed after native admission")
             if source_kind == "d3plot" and domain in lb.FAMILIES:
                 flags = record.get("alive")
                 if record.get("deletion_status") == "stored":
@@ -262,7 +333,8 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
                     record.update(alive=None, deletion_status="unknown", deleted_from_state=None)
                     warnings.append(f"{domain} {record['entity']}: deletion status unknown; no alive data stored")
         comparison = (
-            _native(service, source, family, source_kind, domain, quantity, records, units, native_sampling)
+            _native(service, source, family, source_kind, domain, quantity, records, units, native_sampling,
+                    input_sha256=before)
             if native_check
             else None
         )
@@ -320,6 +392,9 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
             if element_validity:
                 meta.update(deletion_status=record["deletion_status"], deleted_from_state=record["deleted_from_state"],
                             alive_column="1=active, 0=deleted, empty=unknown; no samples removed or backfilled")
+            if beam_force:
+                meta.update(source_array=record["source_array"], coordinate_frame=record["coordinate_frame"],
+                            quantity_dimension="force", unit_validation=unit_validation)
             artifacts.append(
                 Artifact(
                     path=str(output),
@@ -338,8 +413,12 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
                 }
             )
         with service._guard():
-            _, after_family = _sources(service, path, source_kind)
-            after = {str(p): _sha(p) for p in after_family}
+            if source_identity is not None:
+                reader_scope.close()
+                after = before  # scope verified membership, resolved targets, metadata and SHA
+            else:
+                _, after_family = _sources(service, path, source_kind)
+                after = {str(p): _sha(p) for p in after_family}
         if before != after or any(_sha(service.settings.input_path(a.path)) != a.sha256 for a in artifacts):
             raise ValueError("History inputs or outputs changed during extraction")
         data = dict(
@@ -370,6 +449,8 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
             scope="Stored histories; shared merge policy reported; no unit conversion or added resampling",
         )
     except Exception as error:
+        with service._guard():
+            reader_scope.__exit__(*sys.exc_info())
         result = JobResult(
             operation="extract_history",
             status="failed",
@@ -378,6 +459,9 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
             data=data,
             error={"type": type(error).__name__, "message": str(error) or type(error).__name__},
         )
+    finally:
+        with service._guard():
+            reader_scope.__exit__(*sys.exc_info())
     payload = result.model_dump(mode="json")
     atomic_json(directory / "job.json", {**manifest, "status": result.status, "result": payload})
     return payload

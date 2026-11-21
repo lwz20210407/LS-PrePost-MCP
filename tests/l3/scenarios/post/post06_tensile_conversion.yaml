@@ -1,0 +1,240 @@
+schema_version: 1
+id: post06_tensile_conversion
+domain: post
+task_ids:
+- Q07
+title: 拉伸工程量与真应力应变
+prompt: post_force.csv 是 ms/kN，post_displacement.csv 是 ms/mm。先绘 force 对 displacement
+  的 fd，使用面积 10 mm^2、标距 10 mm 转 eng 工程应力应变，再转 true 真应力应变，最后显式转 true_mpa（MPa）。假设均匀变形；输出
+  fd、eng、true、true_mpa 全部 CSV，保留面积、标距、转换与单位。
+fixtures:
+- post_force.csv
+- post_displacement.csv
+checks:
+- check: input_unchanged
+- check: post_artifacts
+  params:
+    operation: curve_ops
+    parameters:
+      inputs: &id005
+      - name: force
+        path: post_force.csv
+        time_unit: ms
+        value_unit: kN
+      - name: disp
+        path: post_displacement.csv
+        time_unit: ms
+        value_unit: mm
+      operations: &id006
+      - op: cross_plot
+        x: disp
+        y: force
+        output: fd
+      - op: engineering_stress_strain
+        input: fd
+        area: 10.0
+        gauge_length: 10.0
+        length_unit: mm
+        output: eng
+      - op: true_stress_strain
+        input: eng
+        output: 'true'
+      - op: convert_units
+        input: 'true'
+        value_unit: MPa
+        output: true_mpa
+    inputs:
+    - post_force.csv
+    - post_displacement.csv
+    data:
+      curves:
+      - disp
+      - eng
+      - fd
+      - force
+      - 'true'
+      - true_mpa
+      steps:
+      - output: force
+        operation: history
+        formula: declared samples, unchanged
+        parameters:
+          time_column: time
+          value_column: value
+        units:
+          t: ms
+          y: kN
+        abscissa: time
+        ordinate: value
+      - output: disp
+        operation: history
+        formula: declared samples, unchanged
+        parameters:
+          time_column: time
+          value_column: value
+        units:
+          t: ms
+          y: mm
+        abscissa: time
+        ordinate: value
+      - output: fd
+        operation: cross_plot
+        formula: (x(t), y(t)) at the union of both sample times in the common interval,
+          linear interpolation, no extrapolation
+        parameters:
+          interval:
+          - 0
+          - 2
+          t_unit: ms
+          samples: 3
+        inputs:
+          x: disp
+          y: force
+        samples: 3
+        units: &id001
+          t: mm
+          y: kN
+        abscissa: x
+        ordinate: y
+      - output: eng
+        operation: engineering_stress_strain
+        formula: 'sigma_e = F / A0, eps_e = delta * k / L0 (k: displacement to length
+          unit)'
+        parameters:
+          area: 10.0
+          gauge_length: 10.0
+          displacement_unit: mm
+          force_unit: kN
+          length_unit: mm
+          displacement_factor: 1.0
+          assumption: null
+        inputs:
+          input: fd
+        samples: 3
+        units: &id002
+          t: '1'
+          y: kN/mm^2
+        abscissa: engineering_strain
+        ordinate: engineering_stress
+      - output: 'true'
+        operation: true_stress_strain
+        formula: sigma_t = sigma_e (1 + eps_e), eps_t = ln(1 + eps_e); uniform deformation,
+          constant volume
+        parameters:
+          strain_unit: '1'
+          strain_factor: 1.0
+          validity: 'uniform deformation only (in tension: up to the maximum engineering
+            stress)'
+          maximum_engineering_stress:
+            index: 2
+            engineering_strain: 0.2
+            engineering_stress: 0.3
+            samples_after: 0
+        inputs:
+          input: eng
+        samples: 3
+        units: &id003
+          t: '1'
+          y: kN/mm^2
+        abscissa: true_strain
+        ordinate: true_stress
+      - output: true_mpa
+        operation: convert_units
+        formula: t' = t * k_t, y' = y * k_y (exact unit factors)
+        parameters:
+          t_factor: 1.0
+          y_factor: 1000.0
+          from_units:
+          - '1'
+          - kN/mm^2
+        inputs:
+          input: 'true'
+        samples: 3
+        units: &id004
+          t: '1'
+          y: MPa
+        abscissa: true_strain
+        ordinate: true_stress
+    artifacts:
+      fd.csv:
+        kind: csv
+        columns:
+        - x
+        - y
+        rows:
+        - - 0
+          - 0
+        - - 1
+          - 2
+        - - 2
+          - 3
+        metadata:
+          curve: fd
+          units: *id001
+          rows: 3
+          columns:
+          - x
+          - y
+      eng.csv:
+        kind: csv
+        columns:
+        - engineering_strain
+        - engineering_stress
+        rows:
+        - - 0
+          - 0
+        - - 0.1
+          - 0.2
+        - - 0.2
+          - 0.3
+        metadata:
+          curve: eng
+          units: *id002
+          rows: 3
+          columns:
+          - engineering_strain
+          - engineering_stress
+      true.csv:
+        kind: csv
+        columns:
+        - true_strain
+        - true_stress
+        rows:
+        - - 0
+          - 0
+        - - 0.09531017980432487
+          - 0.22
+        - - 0.18232155679395462
+          - 0.36
+        metadata:
+          curve: 'true'
+          units: *id003
+          rows: 3
+          columns:
+          - true_strain
+          - true_stress
+      true_mpa.csv:
+        kind: csv
+        columns:
+        - true_strain
+        - true_stress
+        rows:
+        - - 0
+          - 0
+        - - 0.09531017980432487
+          - 220
+        - - 0.18232155679395462
+          - 360
+        metadata:
+          curve: true_mpa
+          units: *id004
+          rows: 3
+          columns:
+          - true_strain
+          - true_stress
+oracle:
+- tool: curve_ops
+  args:
+    inputs: *id005
+    operations: *id006
+notes: L1 offline reference only; no external agent or native execution.

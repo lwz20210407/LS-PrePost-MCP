@@ -713,3 +713,33 @@ binout 全库、力矩/质心及 MPP/SMP 原生一致性仍未完成；ac ID 只
 仅有 `part_titles_ids` 的 d3plot 尚不能确认用户 PID，不能自动把标题序号当成 PID。
 这类库存观察显式标为未确认并返回 partial；按用户 PID 过滤与部件历史当前拒绝，
 待补充原生/编号表证据后再扩展，跟踪 Q01、Q03、Q05。
+
+## Q07：原生滤波兼容口径的覆盖边界
+
+- 跟踪：Q07
+
+默认 SAE j211 与原生 legacy SAE、默认 standard Butterworth 与原生 XYPlot BW 的设计口径不同。
+需要匹配登记的原生操作时须显式选择 convention=lsprepost；BW 仅支持二阶、s/ms 与固定反射初始化，
+短记录或不可表示的 float32 输入会被拒绝。现有原生证据只覆盖登记版本与固定合成输入，
+真实工程数据、更多 SAE 波形和其他版本仍待验；不能由子集对照外推全部场景或原生内部精度。
+SAE 的历史差异见 [原报告](decisions/evidence/q07-sae-fix/report.md)，
+本轮 BW 与 SAE 回归范围见 [整段对照报告](decisions/evidence/q07-butterworth-native/report.md)。
+
+## I01：全局偏好文件写入隔离尚未证实
+
+- 跟踪：I01
+
+typed匹配后的P11首轮r1观察到4.10全局窗口/打印偏好文件真实hash变化；时间窗落在4.13套件期间，但没有写入者证据，不能归因于某版程序或I02代码。
+原batch按总身份guard失败保留。新r2对两个profile的配置前后完整字节、size/mtime等实测保持，但仅证明该次窗口，不等于已修复全局写保护。
+现有source_modified=false只描述既有metadata检查范围，尚未证明整个APPDATA的写隔离；后续仍须串行授权和显式全局偏好监控。
+配置正文、具体值及本机路径不公开；新测量与旧失败的分界见[P11 typed来源刷新](decisions/evidence/p11-typed-matching-refresh/report.md)。
+
+I01 后续旁证（2026-11-05）：用户报告13:24:59没有手工改配置。独立外部4.10渲染任务的owned回执（PID2344，13:24:50.182）、日志末尾13:24:59.594、配置mtime13:24:59.502及最近命令标记相符，其launcher未显式使用MCP偏好隔离；仅作corroborated inference，无内核writer归属，不归因MCP4.13。旧r1失败与新r2独立成功均保留，详见[P11后续旁证](decisions/evidence/p11-typed-matching-refresh/report.md)。
+
+## P10 / P03：控制配方的原生覆盖与固定引用迁移
+
+- 跟踪：P10、P03、A10
+
+控制与输出配方复用现有关键字编辑引擎，仍是 L1 候选；当前未覆盖全部 34 个 ASCII 输出库的原生逐字段回读，也不证明求解器物理响应。全局 `*CONTROL_HOURGLASS` 的 `QH` 与部件 `*HOURGLASS` 的 `QM` 不同，不能互换。
+
+新增控制配方会改变注册表、提供方及字段合同的内容指纹。此前固定的 `model:...@<hash>` 引用会在编辑前明确报过期；调用方须重新执行 `find_recipe` 并审查新参数合同，再使用返回的新引用。不会自动回退到新版；显式使用不带指纹的 ID 仍表示调用方选择当前版。原九个材料/状态方程配方参数合同保持原样。旧索引中的固定引用也可能过期，需重建索引；历史证据保留其当时有效的指纹，不视为当前证据。

@@ -1,0 +1,171 @@
+schema_version: 1
+id: post07_piecewise_calculus
+domain: post
+task_ids:
+- Q07
+title: 分段线性重采样微积分
+prompt: post_piecewise.csv 是 s/mm 的分段线性曲线，按 dt=1 s 在 0..4 重采样为 uniform，随后对 uniform
+  求 derivative（端点二阶、内点中心差分）和梯形累积积分 integral，初值 5 mm*s。输出三条完整 CSV，保留重采样步长、微分和积分公式、单位及初值。
+fixtures:
+- post_piecewise.csv
+checks:
+- check: input_unchanged
+- check: post_artifacts
+  params:
+    operation: curve_ops
+    parameters:
+      inputs: &id004
+      - name: piece
+        path: post_piecewise.csv
+        time_unit: s
+        value_unit: mm
+      operations: &id005
+      - op: resample
+        input: piece
+        dt: 1.0
+        output: uniform
+      - op: differentiate
+        input: uniform
+        output: derivative
+      - op: integrate
+        input: uniform
+        initial: 5.0
+        output: integral
+    inputs:
+    - post_piecewise.csv
+    data:
+      curves:
+      - derivative
+      - integral
+      - piece
+      - uniform
+      steps:
+      - output: piece
+        operation: history
+        formula: declared samples, unchanged
+        parameters:
+          time_column: time
+          value_column: value
+        units:
+          t: s
+          y: mm
+        abscissa: time
+        ordinate: value
+      - output: uniform
+        operation: resample
+        formula: y(t0 + k dt) by linear interpolation between neighbouring samples
+        parameters:
+          dt: 1.0
+          start: 0.0
+          samples: 5
+          dropped_tail: 0.0
+          coarser_than_input: false
+        inputs:
+          input: piece
+        samples: 5
+        units: &id001
+          t: s
+          y: mm
+        abscissa: time
+        ordinate: value
+      - output: derivative
+        operation: differentiate
+        formula: central differences, 2nd order (one-sided at the ends)
+        parameters: {}
+        inputs:
+          input: uniform
+        samples: 5
+        units: &id002
+          t: s
+          y: mm/s
+        abscissa: time
+        ordinate: value
+      - output: integral
+        operation: integrate
+        formula: I(t_k) = initial + sum (t_i - t_i-1)(y_i + y_i-1)/2
+        parameters:
+          initial: 5.0
+        inputs:
+          input: uniform
+        samples: 5
+        units: &id003
+          t: s
+          y: mm*s
+        abscissa: time
+        ordinate: value
+    artifacts:
+      uniform.csv:
+        kind: csv
+        columns:
+        - time
+        - value
+        rows:
+        - - 0
+          - 1
+        - - 1
+          - 3
+        - - 2
+          - 5
+        - - 3
+          - 7
+        - - 4
+          - 5
+        metadata:
+          curve: uniform
+          units: *id001
+          rows: 5
+          columns:
+          - time
+          - value
+      derivative.csv:
+        kind: csv
+        columns:
+        - time
+        - value
+        rows:
+        - - 0
+          - 2
+        - - 1
+          - 2
+        - - 2
+          - 2
+        - - 3
+          - 0
+        - - 4
+          - -4
+        metadata:
+          curve: derivative
+          units: *id002
+          rows: 5
+          columns:
+          - time
+          - value
+      integral.csv:
+        kind: csv
+        columns:
+        - time
+        - value
+        rows:
+        - - 0
+          - 5
+        - - 1
+          - 7
+        - - 2
+          - 11
+        - - 3
+          - 17
+        - - 4
+          - 23
+        metadata:
+          curve: integral
+          units: *id003
+          rows: 5
+          columns:
+          - time
+          - value
+oracle:
+- tool: curve_ops
+  args:
+    inputs: *id004
+    operations: *id005
+notes: L1 offline reference only; no external agent or native execution.

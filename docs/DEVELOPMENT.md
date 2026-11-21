@@ -140,6 +140,60 @@ I05 完整字段索引：安装 pydyna 可选依赖后，显式运行
 A10 的 keyword_fields 先按关键字前缀与字段/别名过滤，再限制数量；完整关键字优先，随后按卡片/列位排序。
 新构建的 schema-v2 索引附 keyword_lookup 辅助索引；旧索引无需迁移即可查询，但重建可改善大量字段查询的耗时。
 
+## Q06 RBDOUT CSV 导出读取
+
+`extract_database` 可显式读取已有的 LS-PrePost RBDOUT CSV 导出：
+
+```json
+{"path":"case-rbdout.csv","database":"rbdout","component":"x_displacement","units":"caller_length_unit","time_units":"caller_time_unit","source_kind":"lspp_csv_export"}
+```
+
+此模式读取登记的 27 列布局，不依据文件名猜格式，不启动 LS-PrePost；省略
+`source_kind` 时旧 binout/ASCII 路由不变。读取的是存储列，包括坐标、平动与转动的
+位移/速度/加速度及存储的 resultant，不重新计算范数。打印编号只标为
+`mapping_unknown`，不能解释为节点、部件或 PID；`entity_ids`、`branch`、`shard`、
+`native_check=True` 在创建作业和读取输入前拒绝；默认的 `False` 可用。
+它不提供原生 ASCII RBDOUT 解析。
+
+数量和时间单位由调用者声明，不作换算；角度单位、坐标基底和删除有效性未知。
+保留源行顺序及重复时间，不插值或补零。输入上限 256 MiB、物理记录 16,384 字符、
+一百万数据行；非有限值、非零数下溢和时间倒退拒绝。大文件性能尚未认证。
+
+至多 10,000 行时，`entity_metadata` 保留 1-based 样本和源文件物理行数组；更多行
+先逐项验证连续性，再以 `sample_identity_encoding=contiguous_ranges_v1` 和
+`sample_identity_ranges` 的 `count/first/last/step` 表达。用
+`first + offset * step`（`offset=0..count-1`）重建身份；完整数值 CSV 不截断。
+资源及大响应边界由小阈值合成测试验证，不冒充真实大文件运行。
+
+两份登记 CSV 的 54 个真实 Service 请求、6,804 个存储值有独立逐值核对，
+原生空样本的拒绝另计。该模式为 L1、Q06 仍 partial；原生 ASCII、物理编号认证和
+更广格式/版本对照仍缺。见 [报告](decisions/evidence/q06-lspp-rbdout-csv/report.md)。
+
+## Q06 NODOUT 原始转动分量
+
+对名为 `nodout` 的受支持 ASCII 文件，`extract_database` 可按 printed node ID
+读取 `x/y/z_rotation`、`x/y/z_angular_velocity`、`x/y/z_angular_acceleration`：
+
+```json
+{"path":"nodout","database":"nodout","component":"x_angular_velocity","entity_ids":[123],"units":"caller_angular_rate_unit","time_units":"caller_time_unit"}
+```
+
+这是原始表中存储的数值，不从平动求导、不计算模长，也不作 rad/deg、坐标或旋转
+参数化转换。单位仅由调用者声明，角度单位、参数化和基底未认证；输出仍为
+raw/unmasked，删除有效性 unknown。原 9 个平动分量及默认行为保持。
+
+转动请求必须有完整且同 step/time、同节点集合的 T/R 表对；节点可在表内重排，
+按 printed ID 对齐，筛选后的 `stored_columns` 对应首个平动表的完整 ID 列序。
+单平动表不能生成转动值，不补零；不完整、错配、重复行和不支持的布局拒绝。
+`source_column_names` 保留多词原标签（如 `x-rot vel`），`rotation_exported`
+表明选取的表族。printed solver step 不是 1-based 输出样本序号。
+
+六份登记源的 54 次真实 Service 提取、231,147 个转动值有独立逐值核对，
+其中 22,500 个非零；合成用例另测乱序 ID 和每槽非零映射。NODOUT 转动为 L1，
+不提供 `native_check=True`；同轮 34 次原生进程只复验既有 SPCFORC 兼容。
+更多布局与原生对照仍缺，Q06 保持 partial。见
+[报告](decisions/evidence/q06-ascii-nodout-rotation/report.md)。
+
 ## I09 L3 场景评测
 
 每道题是 `tests/l3/scenarios/<pre|post|auto>/<id>.yaml`：中文提示词、夹具、确定性检查和参考解（MCP 工具调用序列）。夹具是 `tools/l3/fixtures.py` 生成的合成模型，测试会重新生成并逐字节比对。判分只看最终工作区和最后回答：输入文件不能变；最终模型取最新作业目录里与输入主文件同名的那份，用关键字引擎重新读回核对。不用模型判分，也不采信代理自己的汇报。

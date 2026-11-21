@@ -1,0 +1,66 @@
+schema_version: 1
+id: post03_glstat_history
+domain: post
+task_ids:
+- Q06
+title: GLSTAT 具名全时能量
+prompt: 读取自有 ASCII glstat 的 kinetic_energy，完整保留 0、1、2 全部时刻。能量声明 J，时间声明 ms；声明不换算。输出完整
+  CSV，并记录原列名 kinetic energy、全局无实体 ID 语义、源 SHA256。
+fixtures:
+- glstat
+checks:
+- check: input_unchanged
+- check: post_artifacts
+  params:
+    operation: extract_database
+    parameters:
+      database: glstat
+      component: kinetic_energy
+      units: J
+      time_units: ms
+      source: glstat
+      native_check: false
+    inputs:
+    - glstat
+    data:
+      database: glstat
+      component: kinetic_energy
+      source_format: glstat
+      source_kind: ascii
+      units: J
+      time_units: ms
+      ids: null
+      stored_columns: null
+      state_count: 3
+      entity_count: 0
+      row_count: 3
+      source_column_names:
+        time:
+        - time
+        value:
+        - kinetic energy
+      repeated_times_dropped: 0
+      shards: []
+    artifacts:
+      database.csv:
+        kind: csv
+        columns:
+        - time
+        - kinetic_energy
+        rows:
+        - - 0
+          - 1
+        - - 1
+          - 2
+        - - 2
+          - 3
+        metadata: {}
+oracle:
+- tool: extract_database
+  args:
+    path: glstat
+    database: glstat
+    component: kinetic_energy
+    units: J
+    time_units: ms
+notes: L1 offline reference only; no external agent or native execution.

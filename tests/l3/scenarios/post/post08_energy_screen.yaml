@@ -1,0 +1,355 @@
+schema_version: 1
+id: post08_energy_screen
+domain: post
+task_ids:
+- Q12
+title: 能量筛查与缺项语义
+prompt: 使用自有 ASCII post_energy_glstat.txt 及显式 matsum_path=post_energy_matsum.txt，以
+  J/ms 声明执行能量筛查。kinetic_ratio_limit=0.03，residual_ratio_limit=0.001，ratio_floor=0.001、relative_floor=1e-12。输出完整
+  energy_balance.csv、part_energy.csv 和 summary.json。全局未存 hourglass/sliding 等及 Part
+  10 未存 hourglass 必须保持 null/空单元格，不能补零；保留每个时刻、稀疏部件 ID、源 SHA256、阈值及判定。
+fixtures:
+- post_energy_glstat.txt
+- post_energy_matsum.txt
+checks:
+- check: input_unchanged
+- check: post_artifacts
+  params:
+    operation: check_energy
+    parameters:
+      path: post_energy_glstat.txt
+      units: J
+      time_units: ms
+      input_format: ascii
+      include_parts: true
+      kinetic_ratio_limit: 0.03
+      residual_ratio_limit: 0.001
+      hourglass_ratio_limit: null
+      sliding_ratio_limit: null
+      ratio_floor: 0.001
+      relative_floor: 1.0e-12
+    inputs:
+    - post_energy_glstat.txt
+    - post_energy_matsum.txt
+    data: &id001
+      units: J
+      time_units: ms
+      sample_count: 3
+      time_range:
+      - 0
+      - 2
+      verdict: passed
+      passed: true
+      time_monotonic: true
+      parts_analyzed: 2
+      part_status: read
+      input_format: ascii
+      ratio_floor: 0.001
+      relative_floor: 1.0e-12
+      screening_ratios:
+        max_kinetic_energy_ratio: 0.02564102564102564
+        max_hourglass_ratio: null
+        max_sliding_energy_ratio: null
+      balance_residual:
+        max_absolute_residual: 0
+        max_relative_residual: 0
+        final_residual: 0
+        undefined_samples: 0
+      checks:
+        kinetic_energy:
+          status: passed
+          passed: true
+          limit: 0.03
+          maximum: 0.02564102564102564
+        hourglass_energy:
+          status: not_applicable
+          passed: null
+          limit: null
+          maximum: null
+        sliding_energy:
+          status: not_applicable
+          passed: null
+          limit: null
+          maximum: null
+        energy_balance:
+          status: passed
+          passed: true
+          limit: 0.001
+          maximum: 0
+      energy_budget:
+        peak_total_energy: 120
+        peak_kinetic_energy: 3
+        peak_internal_energy: 117
+        peak_hourglass_energy: null
+        peak_sliding_energy: null
+        peak_external_work: 20
+        peak_damping_energy: null
+        peak_eroded_energy: null
+        peak_stonewall_energy: null
+        peak_drilling_energy: null
+        peak_spring_and_damper_energy: null
+        peak_joint_internal_energy: null
+        peak_rigid_body_stopper_energy: null
+        peak_eroded_kinetic_energy: null
+        peak_eroded_internal_energy: null
+        peak_eroded_hourglass_energy: null
+        final_total_energy: 120
+        final_kinetic_energy: 3
+        final_internal_energy: 117
+        final_hourglass_energy: null
+        final_sliding_energy: null
+        final_external_work: 20
+        final_damping_energy: null
+        final_eroded_energy: null
+        final_stonewall_energy: null
+        final_drilling_energy: null
+        final_spring_and_damper_energy: null
+        final_joint_internal_energy: null
+        final_rigid_body_stopper_energy: null
+        final_eroded_kinetic_energy: null
+        final_eroded_internal_energy: null
+        final_eroded_hourglass_energy: null
+      missing_samples:
+        total_energy: 0
+        kinetic_energy: 0
+        internal_energy: 0
+        hourglass_energy: 3
+        sliding_energy: 3
+        external_work: 0
+        damping_energy: 3
+        eroded_energy: 3
+        stonewall_energy: 3
+        drilling_energy: 3
+        spring_and_damper_energy: 3
+        joint_internal_energy: 3
+        rigid_body_stopper_energy: 3
+        eroded_kinetic_energy: 3
+        eroded_internal_energy: 3
+        eroded_hourglass_energy: 3
+      parts:
+        '90':
+          part_id: 90
+          sample_count: 3
+          time_range:
+          - 0
+          - 2
+          energy_budget:
+            peak_kinetic_energy: 1.8
+            peak_internal_energy: 69
+            peak_hourglass_energy: 3
+            peak_eroded_kinetic_energy: null
+            peak_eroded_internal_energy: null
+            peak_eroded_hourglass_energy: null
+            final_kinetic_energy: 1.8
+            final_internal_energy: 69
+            final_hourglass_energy: 3
+            final_eroded_kinetic_energy: null
+            final_eroded_internal_energy: null
+            final_eroded_hourglass_energy: null
+          missing_samples:
+            kinetic_energy: 0
+            internal_energy: 0
+            hourglass_energy: 0
+            eroded_kinetic_energy: 3
+            eroded_internal_energy: 3
+            eroded_hourglass_energy: 3
+          max_hourglass_ratio: 0.043478260869565216
+          ratio_defined:
+            defined_samples: 3
+            undefined_samples: 0
+        '10':
+          part_id: 10
+          sample_count: 3
+          time_range:
+          - 0
+          - 2
+          energy_budget:
+            peak_kinetic_energy: 1.2
+            peak_internal_energy: 48
+            peak_hourglass_energy: null
+            peak_eroded_kinetic_energy: null
+            peak_eroded_internal_energy: null
+            peak_eroded_hourglass_energy: null
+            final_kinetic_energy: 1.2
+            final_internal_energy: 48
+            final_hourglass_energy: null
+            final_eroded_kinetic_energy: null
+            final_eroded_internal_energy: null
+            final_eroded_hourglass_energy: null
+          missing_samples:
+            kinetic_energy: 0
+            internal_energy: 0
+            hourglass_energy: 3
+            eroded_kinetic_energy: 3
+            eroded_internal_energy: 3
+            eroded_hourglass_energy: 3
+          max_hourglass_ratio: null
+          ratio_defined:
+            defined_samples: 0
+            undefined_samples: 3
+    artifacts:
+      energy_balance.csv:
+        kind: csv
+        columns:
+        - time
+        - total_energy
+        - kinetic_energy
+        - internal_energy
+        - hourglass_energy
+        - sliding_energy
+        - external_work
+        - damping_energy
+        - eroded_energy
+        - stonewall_energy
+        - drilling_energy
+        - spring_and_damper_energy
+        - joint_internal_energy
+        - rigid_body_stopper_energy
+        - eroded_kinetic_energy
+        - eroded_internal_energy
+        - eroded_hourglass_energy
+        - balance_residual
+        - relative_residual
+        - kinetic_ratio
+        - hourglass_ratio
+        rows:
+        - - 0
+          - 100
+          - 1
+          - 99
+          - null
+          - null
+          - 0
+          - null
+          - null
+          - null
+          - null
+          - null
+          - null
+          - null
+          - null
+          - null
+          - null
+          - 0
+          - 0
+          - 0.010101010101010102
+          - null
+        - - 1
+          - 110
+          - 2
+          - 108
+          - null
+          - null
+          - 10
+          - null
+          - null
+          - null
+          - null
+          - null
+          - null
+          - null
+          - null
+          - null
+          - null
+          - 0
+          - 0
+          - 0.018518518518518517
+          - null
+        - - 2
+          - 120
+          - 3
+          - 117
+          - null
+          - null
+          - 20
+          - null
+          - null
+          - null
+          - null
+          - null
+          - null
+          - null
+          - null
+          - null
+          - null
+          - 0
+          - 0
+          - 0.02564102564102564
+          - null
+        metadata: {}
+      part_energy.csv:
+        kind: csv
+        columns:
+        - time
+        - part_id
+        - kinetic_energy
+        - internal_energy
+        - hourglass_energy
+        - eroded_kinetic_energy
+        - eroded_internal_energy
+        - eroded_hourglass_energy
+        rows:
+        - - 0
+          - 90
+          - 0.6
+          - 59
+          - 1
+          - null
+          - null
+          - null
+        - - 1
+          - 90
+          - 1.2
+          - 64
+          - 2
+          - null
+          - null
+          - null
+        - - 2
+          - 90
+          - 1.8
+          - 69
+          - 3
+          - null
+          - null
+          - null
+        - - 0
+          - 10
+          - 0.4
+          - 40
+          - null
+          - null
+          - null
+          - null
+        - - 1
+          - 10
+          - 0.8
+          - 44
+          - null
+          - null
+          - null
+          - null
+        - - 2
+          - 10
+          - 1.2
+          - 48
+          - null
+          - null
+          - null
+          - null
+        metadata: {}
+      summary.json:
+        kind: json
+        content: *id001
+oracle:
+- tool: check_energy
+  args:
+    path: post_energy_glstat.txt
+    matsum_path: post_energy_matsum.txt
+    units: J
+    time_units: ms
+    input_format: ascii
+    include_parts: true
+    kinetic_ratio_limit: 0.03
+    residual_ratio_limit: 0.001
+notes: L1 offline reference only; no external agent or native execution.

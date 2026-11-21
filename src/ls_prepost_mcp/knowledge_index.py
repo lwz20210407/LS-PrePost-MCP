@@ -17,6 +17,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from .keyword_documentation import KeywordField, KeywordWithoutFields, fieldless_review
+from .knowledge_results import ReferenceResults
 
 CATEGORIES = frozenset(("command", "api", "keyword", "user_guide", "recipe", "known_issue"))
 PUBLIC_LICENSES = frozenset(("MIT", "Apache-2.0", "BSD-3-Clause", "CC0-1.0"))
@@ -189,6 +190,10 @@ def repository_documents(root=REPOSITORY):
     for path in sorted((root / "src/ls_prepost_mcp/native/recipes").glob("**/recipe.yaml")):
         relative = path.relative_to(root).as_posix()
         yield from chunks(path, source_id=relative, category="recipe", license="MIT", visibility="public", locator="repo://" + relative)
+    if (root / "src/ls_prepost_mcp/data/model_recipes.json").exists():
+        from .model_recipes import knowledge_documents
+
+        yield from knowledge_documents(root)
 
 
 def fieldless_document(record):
@@ -201,6 +206,29 @@ def fieldless_document(record):
         meaning, review.get("note", "")) if part)
     return Document("keyword_docs:" + record.entity_key, "keyword", record.entity_key, text,
                     "keyword_docs://" + record.entity_key, "MIT", "public", record.version)
+
+
+def _search_text(row):
+    """Search registry functionality, keeping complete attributed JSON in documents.
+
+    Provider/version/evidence metadata describes provenance, not recipe actions.
+    Keep the full parameter schema searchable, including names, choices and help.
+    Invalid structured source data must fail rather than expose metadata as a fallback.
+    """
+    if row.source_id != "model-recipe-registry" or row.category != "recipe":
+        return row.text
+    try:
+        payload = json.loads(row.text)
+    except ValueError as error:
+        raise ValueError("Invalid model recipe search JSON") from error
+    if (not isinstance(payload, dict) or not isinstance(payload.get("id"), str)
+            or not isinstance(payload.get("description"), str) or not isinstance(payload.get("tags"), list)
+            or any(not isinstance(tag, str) for tag in payload["tags"])
+            or not isinstance(payload.get("parameters"), dict)
+            or payload.get("keyword") is not None and not isinstance(payload["keyword"], str)):
+        raise ValueError("Invalid model recipe search semantic fields")
+    return "\n".join([payload["id"], payload["description"], payload.get("keyword") or "", *payload["tags"],
+                      json.dumps(payload["parameters"], ensure_ascii=False, sort_keys=True)])
 
 
 def build_index(destination, documents, fields=(), fieldless=()):
@@ -263,7 +291,7 @@ def build_index(destination, documents, fields=(), fieldless=()):
                 digest = hashlib.sha256(row.text.encode()).hexdigest()
                 db.execute("INSERT INTO documents VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (ident, *data.values(), digest))
                 tokens = _api_terms if row.category == "api" else terms
-                db.execute("INSERT INTO search_terms VALUES (?,?)", (ident, " ".join(tokens(row.title + " " + row.text))))
+                db.execute("INSERT INTO search_terms VALUES (?,?)", (ident, " ".join(tokens(row.title + " " + _search_text(row)))))
                 record = fieldless_map.get(row.title)
                 if record and fieldless_rows[row.title] is row:
                     db.execute("INSERT INTO keyword_without_fields VALUES (?,?,?,?,?,?)",
@@ -474,6 +502,11 @@ def _snippet(text, query, highlights, width=600):
     return text[begin:begin + width]
 
 
+def _unsearched_results():
+    return ReferenceResults(diagnostics=dict(search_executed=False, reason="no_searchable_terms",
+        schema_version=None, index_tokenization=None, expected_index_tokenization=API_TOKENIZATION, warnings=[]))
+
+
 def search_index(path, query, *, category=None, limit=10, include_private=False, keyword_filter=None):
     if not isinstance(query, str) or not query.strip() or len(query) > 1000 or type(limit) is not int or not 1 <= limit <= 50:
         raise ValueError("Provide a bounded query and limit 1..50")
@@ -487,18 +520,19 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
                 or keyword_filter[1] is not None and not isinstance(keyword_filter[1], str)):
             raise ValueError("Structured keyword lookup requires a keyword prefix and optional field")
     if not terms(query):
-        return []
+        return _unsearched_results()
     plan = plan_query(query)
     latin_expression = plan["latin"]
     chinese_expression = " OR ".join(plan["concepts"])
     if not latin_expression and not chinese_expression:
-        return []
+        return _unsearched_results()
     mixed = bool(latin_expression and chinese_expression)
     expression = ("(" + latin_expression + ") OR (" + chinese_expression + ")"
                   if mixed else latin_expression or chinese_expression)
     uri = Path(path).resolve(strict=True).as_uri() + "?mode=ro"
     with closing(sqlite3.connect(uri, uri=True)) as db:
         db.row_factory = sqlite3.Row
+        db.execute("BEGIN")  # Bind format diagnostics and rows to the same readonly snapshot.
         if db.execute("SELECT schema_version FROM metadata").fetchone()[0] != 2:
             raise ValueError("Unsupported knowledge index schema")
         columns = {row[1] for row in db.execute("PRAGMA table_info(metadata)")}
@@ -508,6 +542,10 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
         if tokenization != API_TOKENIZATION:
             index_warnings.append("API identifier tokenization is outdated; explicitly rebuild the reference index for complete identifier recall")
             logging.getLogger(__name__).warning(index_warnings[0])
+        diagnostics = dict(search_executed=True, schema_version=2, index_tokenization=tokenization,
+                           expected_index_tokenization=API_TOKENIZATION, warnings=list(index_warnings),
+                           concepts_truncated=plan["concepts_truncated"], concepts_total=plan["concepts_total"],
+                           concepts_used=len(plan["concepts"]), concept_limit=plan["concept_limit"])
         if keyword_filter is None:
             sql = "SELECT documents.*, bm25(search_terms) AS rank"
             params = []
@@ -603,7 +641,7 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
                 field[key] = json.loads(field[key])
             data["keyword_field"] = field
         results.append(data)
-    return results
+    return ReferenceResults(results, diagnostics=diagnostics)
 
 
 def recipe_verification(text):

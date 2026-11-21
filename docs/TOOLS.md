@@ -12,7 +12,7 @@
 | `check_gui_keywords` | P09 | session_id*: string |
 | `check_gui_shell_quality` | P09 | session_id*: string; thresholds*: object; units*: string |
 | `check_gui_solid_quality` | P09 | session_id*: string; checks*: array; units*: string; capture_failed_ids: boolean |
-| `check_model` | P09, P12 | model*: string; thresholds: union/ref; coincident_tolerance: union/ref; include_mesh: boolean |
+| `check_model` | P09, P12 | model*: string; thresholds: union/ref; coincident_tolerance: union/ref; include_mesh: boolean; contact_geometry: union/ref |
 | `checkpoint_gui_session` | P11 | session_id*: string |
 | `close_gui_session` | I08 | session_id*: string; save_checkpoint: boolean |
 | `combine_gui_selections` | G03 | session_id*: string; entity_type*: string; left_ids*: array; right_ids*: array; operation: string |
@@ -57,7 +57,7 @@
 | `extract_d3plot_field` | Q03 | path*: string; field*: string; states*: array; units*: string; entity_ids: union/ref; component_indices: union/ref; validity_policy: string |
 | `extract_d3plot_nodal` | Q03 | path*: string; node_ids*: array; quantity*: string; states*: array; units*: string |
 | `extract_d3plot_stress` | Q03 | path*: string; element_type*: string; element_ids*: array; states*: array; integration_point*: integer; units*: string; relative_tolerance: number; validity_policy: string |
-| `extract_database` | Q06 | path*: string; database*: string; component*: string; units*: string; branch: union/ref; shard: union/ref; entity_ids: union/ref; time_units: string; native_check: boolean |
+| `extract_database` | Q06 | path*: string; database*: string; component*: string; units*: string; branch: union/ref; shard: union/ref; entity_ids: union/ref; time_units: string; native_check: boolean; source_kind: union/ref |
 | `extract_field` | Q03, Q04 | path*: string; family*: string; quantity*: string; state: union/ref; mask: string; units: union/ref; output_format: string; part_ids: union/ref; native_check: boolean; stored_point: union/ref; native_sampling: string |
 | `extract_history` | Q05 | path*: string; domain*: string; quantity*: string; entity_ids: union/ref; units*: string; time_units*: string; source_kind: string; native_check: boolean; stored_point: union/ref; native_sampling: string |
 | `extract_lsreader_nodal` | Q03 | path*: string; node_ids*: array; quantity*: string; states*: array; units*: string |

@@ -23,8 +23,10 @@ else:
 
 CAPABILITIES = {
     "4.13": {"policy": "primary", "batch": True, "queue_model_identity": True,
+             "beam_axial_history": True, "spcforc_ascii_curves": True,
              "evidence": "I01: six native regression cases; KI-048 comparison"},
     "4.10": {"policy": "regression_subset", "batch": True, "queue_model_identity": False,
+             "spcforc_ascii_curves": True,
              "evidence": "I01: five batch callers passed; queue source identity rejected (KI-048)"},
     "4.8": {"policy": "best_effort", "batch": True, "queue_model_identity": False,
             "evidence": "Historical SCL subset; queue model identity unverified"},
@@ -144,6 +146,35 @@ def require_capability(executable, capability):
     if result[capability] is not True:
         raise ValueError("Native capability {} is unavailable for {}: {}".format(
             capability, result["version"] or "unknown installation", result["evidence"]))
+    return result
+
+
+def require_beam_axial_history(executable):
+    """Admit the scoped named beam reference by central policy and file resource."""
+    result = require_capability(executable, "batch")
+    policy = CAPABILITIES.get(result["version"], {})
+    if (policy.get("beam_axial_history") is not True
+            or result["version_source"] != "file_version_resource" or result["resource_conflict"]):
+        raise ValueError("Native beam axial_force requires an unambiguous 4.13 version resource")
+    return result
+
+
+def require_spcforc_ascii_curves(executable):
+    """Admit named raw SPCFORC curves through explicit central policy/resources."""
+    result = require_capability(executable, "batch")
+    version = result.get("version")
+    policy = CAPABILITIES.get(version, {})
+    file_version = result.get("file_version") or ""
+    if (policy.get("spcforc_ascii_curves") is not True
+            or policy.get("batch") is not True or result.get("batch") is not True
+            or result.get("version_source") != "file_version_resource"
+            or not re.fullmatch(r"\d+\.\d+(?:\.\d+)*", file_version)
+            or _family(file_version) != version
+            or result.get("resource_string_conflict")
+            or result.get("configured_label_conflict")):
+        raise ValueError("SPCFORC native_check requires a supported 4.13/4.10 file version resource and batch policy")
+    # The central 4.10 subset permits a stale fixed resource, while file/product
+    # string disagreement and configured-label conflicts remain inadmissible.
     return result
 
 
