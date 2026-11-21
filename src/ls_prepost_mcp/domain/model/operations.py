@@ -17,6 +17,7 @@ import numpy as np
 
 from . import (
     contact,
+    contact_report,
     contacts,
     controls,
     coordinates,
@@ -91,6 +92,14 @@ def inspect_loaded_deck(deck: KeywordDeck, include_mesh: bool = False) -> dict:
                 sections.append({**_site(block), **_safe(deck, block, None, ("secid", "title"))})
             elif base.startswith("*MAT_") and not base.startswith("*MAT_ADD_"):
                 materials.append({**_site(block), **_safe(deck, block, None, ("mid", "tmid", "title"))})
+            elif base == "*SET_NODE_ADD":
+                sets.append({**_site(block), **_safe(deck, block, None, ("sid", "title")),
+                             "members": None, "member_form": "node_set_union", "operand_count": len(deck.members(block))})
+            elif base == "*SET_NODE_LIST_GENERATE_INCREMENT":
+                from .node_sets import range_rows
+
+                sets.append({**_site(block), **_safe(deck, block, None, ("sid", "title")),
+                             "members": None, "member_form": "ranges_with_increment", "range_count": len(range_rows(deck, block))})
             elif lists.is_list_set(block.name):
                 ranged = lists.base_name(block.name)[0] in lists.RANGE_SETS
                 sets.append({**_site(block), **_safe(deck, block, None, ("sid", "title")),
@@ -126,7 +135,7 @@ def read_fields(path: str, keyword: str, match: dict | None = None, fields: list
     """Named fields of every block (and row) matching ``keyword`` and ``match``."""
     deck = KeywordDeck.load(path, include_paths)
     results = []
-    for block, row in deck.find(keyword, **(match or {})):
+    for block, row in _matching(deck, keyword, match or {}):
         try:
             results.append({**_site(block), "row": row, "fields": _values(deck, block, row, fields)})
         except (Unsupported, FieldError, KeyError) as error:
@@ -134,8 +143,28 @@ def read_fields(path: str, keyword: str, match: dict | None = None, fields: list
     return {"keyword": keyword, "match": match or {}, "count": len(results), "results": results}
 
 
+def _matching(deck: KeywordDeck, keyword: str, match: dict):
+    """Node-set identities are discrete for both read and edit entry points."""
+    from .node_sets import integer, is_node_set
+
+    identities = [value for key, value in match.items() if key.lower() == "sid"]
+    if not identities:
+        return deck.find(keyword, **match)
+    criteria = {key: value for key, value in match.items() if key.lower() != "sid"}
+    candidates = deck.find(keyword, **criteria)
+    # Base the policy on actual AST blocks, including glob matches. Preserve
+    # legacy non-Node matching if a pattern also selects another set family.
+    if not any(is_node_set(block.name) for block, _ in candidates):
+        return deck.find(keyword, **match)
+    wanted = [integer(value, "Node set SID", positive=True) for value in identities]
+    legacy = set(deck.find(keyword, **match)) if any(not is_node_set(block.name) for block, _ in candidates) else set()
+    return [(block, row) for block, row in candidates
+            if (all(integer(deck.get(block, "sid", row=row).value, "Node set SID", positive=True) == sid for sid in wanted)
+                if is_node_set(block.name) else (block, row) in legacy)]
+
+
 def _target(deck: KeywordDeck, edit: dict) -> tuple[object, int | None]:
-    hits = deck.find(edit["keyword"], **edit.get("match", {}))
+    hits = _matching(deck, edit["keyword"], edit.get("match", {}))
     if len(hits) != 1:
         raise FieldError(f"{edit['keyword']} {edit.get('match', {})} matches {len(hits)} targets; need exactly 1")
     return hits[0]
@@ -154,6 +183,24 @@ def _file(deck: KeywordDeck, name: str | None) -> object:
 def _create_set(deck: KeywordDeck, edit: dict) -> Change:
     """``{"op": "create_set", "kind": ..., "ids": [...] | "select": {...} | "selector": {...}, "sid"?, ...}``."""
     kind = edit["kind"]
+    representation = edit.get("representation", "list")
+    if representation != "list":
+        from .node_sets import create_compact
+
+        if kind != "node":
+            raise FieldError("Compact GENERATE/ADD creation currently supports only node sets")
+        if any(key in edit for key in ("selector", "ids", "select")):
+            raise FieldError("Compact node-set definitions cannot also specify a materialized selection")
+        allowed = {"op", "kind", "representation", "ranges", "set_ids", "sid", "title", "file"}
+        if set(edit) - allowed:
+            raise FieldError("Unknown compact node-set request fields")
+        sid, blocks, count = create_compact(deck, representation, ranges=edit.get("ranges"), set_ids=edit.get("set_ids"),
+            sid=edit.get("sid"), title=edit.get("title"), file=_file(deck, edit.get("file")))
+        change = deck.changes[-1]
+        change.description = f"created {blocks[0].name} sid={sid} with {count} resolved nodes"
+        return change
+    if any(key in edit for key in ("ranges", "set_ids")):
+        raise FieldError("ranges/set_ids require an explicit compact node-set representation")
     if "selector" in edit:
         if kind not in ("node", "shell", "solid", "part"):
             raise FieldError(f"A Selector cannot define a {kind} set; give ids or select")
@@ -301,7 +348,7 @@ def _mesh_op(deck: KeywordDeck, edit: dict) -> dict:
             return renumber.renumber(deck, edit["kind"], {int(a): int(b) for a, b in edit["mapping"].items()})
         return renumber.renumber_range(deck, edit["kind"], int(edit["first"]), int(edit["last"]), int(edit["start"]))
     if op == "merge_duplicate_nodes":
-        ids = _ids(deck, edit, "node") if ("ids" in edit or "select" in edit) else None
+        ids = _ids(deck, edit, "node") if ("ids" in edit or "select" in edit or "selector" in edit) else None
         return renumber.merge_duplicate_nodes(deck, float(edit["tolerance"]), ids)
     if op == "delete_elements":
         return renumber.delete_elements(deck, edit["keyword"], _ids(deck, edit, "element"),
@@ -309,7 +356,7 @@ def _mesh_op(deck: KeywordDeck, edit: dict) -> dict:
     if op == "reverse_elements":
         return mesh.reverse_elements(deck, edit["keyword"], _ids(deck, edit, "element"))
     if op == "unify_shell_normals":
-        ids = _ids(deck, {**edit, "keyword": "*ELEMENT_SHELL"}, "element") if ("ids" in edit or "select" in edit) \
+        ids = _ids(deck, {**edit, "keyword": "*ELEMENT_SHELL"}, "element") if ("ids" in edit or "select" in edit or "selector" in edit) \
             else None
         return mesh.unify_shell_normals(deck, ids, edit.get("direction"))
     raise FieldError(f"Unknown mesh op {op!r}")
@@ -324,7 +371,13 @@ def _apply(deck: KeywordDeck, edit: dict) -> list[Change]:
         return [deck.set_parameter(edit["name"], edit["value"], edit.get("file"))]
     if op == "set_members":
         block, _ = _target(deck, edit)
-        return [deck.set_members(block, [int(i) for i in edit["members"]])]
+        if block.name == "*SET_NODE" or block.name.startswith("*SET_NODE_"):
+            from ._identity import exact_integer
+
+            members = [exact_integer(value, "Node-set member identity") for value in edit["members"]]
+        else:
+            members = [int(i) for i in edit["members"]]
+        return [deck.set_members(block, members)]
     if op == "set_points":
         block, _ = _target(deck, edit)
         return [deck.set_points(block, [(float(a), float(o)) for a, o in edit["points"]])]
@@ -374,7 +427,8 @@ def edit_deck(path: str, edits: list[dict], *, output_dir: str | None = None, in
         raise ValueError("Choose output_dir or in_place, not both")
     deck = KeywordDeck.load(path, include_paths)
     check_mesh = check_mesh or any(edit.get("op") in MESH_OPS for edit in edits)
-    dangling_before = {(d["kind"], d["id"]) for d in deck.references(check_mesh).dangling()}
+    references_before = deck.references(check_mesh)
+    dangling_before = {(d["kind"], d["id"]) for d in references_before.dangling()}
     applied, summaries = [], []
     for number, edit in enumerate(edits):
         try:
@@ -391,6 +445,9 @@ def edit_deck(path: str, edits: list[dict], *, output_dir: str | None = None, in
         applied.extend({"edit": number, "file": str(c.path), "line": c.line, "keyword": c.keyword,
                         "description": c.description, "exact": c.exact} for c in changes)
     after = deck.references(check_mesh)
+    if after.node_set_cycles:
+        return {"status": "failed", "written": False,
+                "error": f"Node-set ADD cycles prevent a verified edit: {after.node_set_cycles[:10]}"}
     new_dangling = [d for d in after.dangling() if (d["kind"], d["id"]) not in dangling_before]
     diff, truncated = persist.diff_preview(deck, MAX_DIFF)
     result = {"status": "succeeded", "changes": applied, "summaries": summaries, "diff": diff,
@@ -410,19 +467,28 @@ def edit_deck(path: str, edits: list[dict], *, output_dir: str | None = None, in
 
 
 def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict | None = None,
-               coincident_tol: float | None = None, include_mesh: bool = True) -> dict:
+               coincident_tol: float | None = None, include_mesh: bool = True,
+               contact_geometry: dict | None = None) -> dict:
     """Model check without LS-PrePost (P09): includes, parameters, references and element quality.
 
     Errors are objective defects (missing includes, include cycles, parameter errors, dangling
     or duplicate IDs, inverted/degenerate elements). Quality metrics are judged only against
     the given ``thresholds``.
+    Explicit ``contact_geometry={}`` adds bounded geometry candidates, never objective defects
+    or native Contact Check evidence. None leaves the existing checks unchanged.
+    ``complete`` covers every explicitly requested check; ``unchecked`` only lists unread
+    keyword/reference/mesh blocks. A zero-contact geometry request is vacuously complete.
     """
+    geometry_options = contact_report.options(contact_geometry, include_mesh)
     deck = KeywordDeck.load(path, include_paths)
     errors = [{"kind": "include", "message": w} for w in deck.warnings
               if w.startswith(("Missing include", "Include cycle"))]
     errors += [{"kind": "parameter", "name": r.definition.name, "message": r.definition.error,
                 **_site(r.block)} for r in deck.parameters if r.definition.error]
     report = deck.references(include_mesh)
+    if report.node_set_cycles:
+        errors.append({"kind": "node_set_cycle", "count": len(report.node_set_cycles),
+                       "sample": report.node_set_cycles[:20], "message": "Node-set ADD graph contains cycles"})
     if report.dangling_count:
         errors.append({"kind": "dangling_references", "count": report.dangling_count, "sample": report.dangling()[:50]})
     duplicates = report.duplicates()
@@ -452,8 +518,10 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
                          "not_checked": joint_report["not_checked"][:20]}}
     unchecked = [f"References not read: {name} x{count}" for name, count in report.unchecked.items()]
     unchecked += [f"Joint check not verified: {u.get('keyword', '')} {u['reason']}" for u in joint_report["unverified"][:20]]
+    quality_complete = True
     if include_mesh:
         checked = quality.check_quality(deck, thresholds, coincident_tol)
+        quality_complete = checked.get("quality_coverage", {}).get("complete", True)
         errors += checked["errors"]
         unchecked += [f"Mesh block not read: {item}" for item in checked["unchecked_mesh_blocks"]]
         result["quality"] = {k: v for k, v in checked.items() if k != "errors"}
@@ -464,9 +532,18 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
                 warnings.append(f"{noise['nodes_affected']} nodes have coordinate round-off below "
                                 f"{noise['tolerance']:.3g} on axes {''.join(noise['noisy_axes'])}; "
                                 "clean_coordinates snaps them to one value per cluster")
+    geometry_complete = True
+    if geometry_options is not None:
+        result["contact_geometry"] = geometry_report = contact_report.estimate(deck, geometry_options)
+        geometry_complete = geometry_report["coverage"]["complete"]
+        if geometry_report["coverage"]["candidate_nodes_found"]:
+            warnings.append("Contact geometry estimate found candidate penetrations; native Contact Check is unverified")
+        if geometry_report["not_checked"]:
+            warnings.append("Contact geometry estimate has unevaluated contacts; see contact_geometry.not_checked")
     result["errors"] = errors
     result["unchecked"] = unchecked
-    result["complete"] = not unchecked  # ok=True only means no defect was found in what was read
+    result["complete"] = not unchecked and geometry_complete and quality_complete
+    # ok=True only means no objective defect was found in what was evaluated.
     result["ok"] = not errors
     return result
 

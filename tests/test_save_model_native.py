@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -17,10 +18,25 @@ from tools.fetch_corpus import entries, load_registry, plain_path, resolve
 
 pytestmark = pytest.mark.native
 
+MATCHING_DEPENDENCIES = ("src/ls_prepost_mcp/domain/model/matching.py", "src/ls_prepost_mcp/domain/model/_identity.py")
+
 
 def sha(path):
     with Path(path).open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+@pytest.fixture(scope="session")
+def matching_product_identity(pytestconfig):
+    """New runs bind the actual imported scalar policy, not a historical rebinding."""
+    if not pytestconfig.getoption("--run-native"):
+        pytest.skip("P11 source capture requires explicit --run-native")
+    identity = pytestconfig._native_identity
+    assert identity["actual_git_head"] and identity["working_tree_dirty"] is False
+    root = Path(pytestconfig.rootpath)
+    return [dict(path=path, git_blob_id=subprocess.check_output(
+        ["git", "rev-parse", identity["actual_git_head"] + ":" + path], cwd=root, text=True, timeout=10).strip(),
+        sha256=identity["source_files"][path]) for path in MATCHING_DEPENDENCIES]
 
 
 @pytest.fixture(scope="module")
@@ -44,8 +60,8 @@ def installation(pytestconfig):
     assert sha(executable) == binary_sha and sha(config) == config_sha
 
 
-@pytest.mark.parametrize("case", ["standalone", "empty", "include", "edited", "public-include", "public-edited", "mismatch"])
-def test_native_save_and_reopen(installation, pytestconfig, record_property, case):
+@pytest.mark.parametrize("case", ["standalone", "empty", "placeholder", "include", "edited", "public-include", "public-edited", "mismatch"])
+def test_native_save_and_reopen(installation, matching_product_identity, pytestconfig, record_property, case):
     executable, binary, config_sha = installation
     root = pytestconfig._native_root / case
     root.mkdir(parents=True, exist_ok=True)
@@ -61,10 +77,11 @@ def test_native_save_and_reopen(installation, pytestconfig, record_property, cas
         main = plain_path(resolve(entries(load_registry())[corpus_id], corpus_root))
     else:
         main = deck(root / "source")
-        if case in ("standalone", "empty"):
+        if case in ("standalone", "empty", "placeholder"):
             main.write_bytes(b"*KEYWORD\n" + (main.parent / "nodes.k").read_bytes()
                              + (main.parent / "mesh.k").read_bytes()
-                             + (b"*INCLUDE\n$ disabled alternative\n" if case == "empty" else b"") + b"*END\n")
+                             + (b"*INCLUDE\n$ disabled alternative\n" if case == "empty" else
+                                b"*INCLUDE\n${GEOMETRY}\n" if case == "placeholder" else b"") + b"*END\n")
     service = Service(Settings(root / "work", executable, tuple(allowed), timeout=180))
     original = main
     original_hash = sha(main)
@@ -92,6 +109,7 @@ def test_native_save_and_reopen(installation, pytestconfig, record_property, cas
                      "graphics": process.get("graphics"), "nographics": "-nographics" in process.get("argv", [])})
     identity = pytestconfig._native_identity
     proof = {"case": case, "corpus_id": corpus_id, "actual_git_revision": identity["actual_git_head"],
+             "matching_product_source_identity": matching_product_identity,
              "working_tree_dirty": identity["working_tree_dirty"], "git_diff_sha256": identity["git_diff_sha256"],
              "git_diff_scope": identity["git_diff_scope"], "executable": binary, "source_config_sha256": config_sha,
              "status": result.status, "error": result.error, "expected": result.data.get("expected"),
@@ -102,7 +120,7 @@ def test_native_save_and_reopen(installation, pytestconfig, record_property, cas
              "modified_files_before_save": modified_files,
              "source_tree_sha256": original_tree["tree_sha256"],
              "artifact_sha256": [a.sha256 for a in result.artifacts]}
-    proof["expected_result"] = "failed" if case == "mismatch" else "succeeded"
+    proof["expected_result"] = "failed" if case == "mismatch" else "partial" if case == "placeholder" else "succeeded"
     output = root / "verified.json"
     output.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     record_property("evidence", str(output))
@@ -110,8 +128,11 @@ def test_native_save_and_reopen(installation, pytestconfig, record_property, cas
         assert result.status == "failed" and result.data["differences"] and not result.artifacts
         assert len(jobs) == 1 and jobs[0]["status"] == "succeeded" and proof["original_tree_unchanged"]
         return
-    assert result.status == "succeeded", result.error
-    assert result.check_status == "passed" and proof["original_main_unchanged"] and proof["original_tree_unchanged"]
+    assert result.status == proof["expected_result"], result.error
+    assert result.check_status == ("missing" if case == "placeholder" else "passed")
+    if case == "placeholder":
+        assert any("placeholder" in warning for warning in result.warnings)
+    assert proof["original_main_unchanged"] and proof["original_tree_unchanged"]
     assert len(jobs) == 2
     assert all(j["status"] == "succeeded" and j["returncode"] == 0 and j["timed_out"] is False
                and j["graphics"] is False and j["nographics"] for j in jobs)

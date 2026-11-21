@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import re
+import sys
+from contextlib import ExitStack
 
 import numpy as np
 
@@ -13,6 +15,7 @@ from .domain.model import KeywordDeck, geometry
 from .domain.model.operations import inspect_loaded_deck
 from .domain.model.selectors import resolve
 from .domain.results import lasso_backend as lb
+from .domain.results.family import reading_family
 from .jobs import atomic_json
 from .post_backend import selected_database
 
@@ -144,7 +147,7 @@ def query_entities(service, path, selector, source_kind, state, quantity, units)
         raise ValueError("Unknown entity-query source_kind")
     if source_kind == "keyword" and (state is not None or quantity is not None):
         raise ValueError("Keyword identity has reference geometry only; state results require d3plot")
-    source = service.settings.input_path(path)
+    source = service._result_source(path) if source_kind == "d3plot" else service.settings.input_path(path)
     directory, manifest = service.jobs.create(
         "query_entities",
         dict(
@@ -157,6 +160,7 @@ def query_entities(service, path, selector, source_kind, state, quantity, units)
         ),
     )
     data = {}
+    reader_scope = ExitStack()
     try:
         warnings = set()
         with service._guard():
@@ -177,6 +181,9 @@ def query_entities(service, path, selector, source_kind, state, quantity, units)
                 info = inspect_loaded_deck(deck)
                 node_ids, xyz = geometry.nodes(deck)
                 tables = {f: geometry.elements(deck, key, width) for f, (key, width) in FAMILIES.items()}
+                shell_ids, shell_parts, shell_conn = tables["shell"]
+                shell_conn, triangular_shells = geometry._shell_corners(shell_conn)
+                tables["shell"] = shell_ids, shell_parts, shell_conn
                 definitions = {int(row["pid"]): row for row in info["parts"]}
                 if len(definitions) != len(info["parts"]):
                     raise ValueError("Duplicate Part IDs cannot be identified unambiguously")
@@ -191,7 +198,9 @@ def query_entities(service, path, selector, source_kind, state, quantity, units)
                 arrays = None
             else:
                 files = service._result_family(str(source))
-                before = {str(p): _sha(p) for p in files}
+                identity = service._result_plan(str(source)).capture()
+                before = {row["path"]: row["sha256"] for row in identity.records}
+                reader_scope.enter_context(reading_family(source, snapshot=identity))
                 if chosen.predicate.kind != "ids":
                     raise ValueError(
                         "Result identification currently requires explicit ID predicates; other predicates belong to G03"
@@ -256,6 +265,17 @@ def query_entities(service, path, selector, source_kind, state, quantity, units)
             if xyz.shape != (node_ids.size, 3) or not np.isfinite(xyz).all():
                 raise ValueError("Node coordinates must be finite and aligned with stored user IDs")
             rows = _describe(kind, selected, node_ids, xyz, tables, parts, definitions, warnings)
+            if source_kind == "keyword" and kind == "shell":
+                triangular_ids = set(shell_ids[triangular_shells].tolist())
+                for row in rows:
+                    if row["entity_id"] in triangular_ids:
+                        row["connectivity_representation"] = {
+                            "topology": "tri3",
+                            "stored_slots": 4,
+                            "padding": "repeat_third_node",
+                            "normalized": True,
+                            "raw_keyword_connectivity": False,
+                        }
             if quantity is not None and selected.size:
                 if kind in FAMILIES:
                     key = (
@@ -283,7 +303,11 @@ def query_entities(service, path, selector, source_kind, state, quantity, units)
                         "backend": lb.backend(),
                         "sampling": result.get("note", "as stored"),
                     }
-            after = {str(p): _sha(p) for p in files}
+            if source_kind == "d3plot":
+                reader_scope.close()
+                after = before
+            else:
+                after = {str(p): _sha(p) for p in files}
             if before != after:
                 raise ValueError("Entity source files changed during identification")
         manifest["inputs"] = [{"path": p, "sha256": sha} for p, sha in before.items()]
@@ -318,6 +342,8 @@ def query_entities(service, path, selector, source_kind, state, quantity, units)
             scope="Disk entities; no GUI visibility or source mutation",
         )
     except Exception as error:
+        with service._guard():
+            reader_scope.__exit__(*sys.exc_info())
         result = JobResult(
             operation="query_entities",
             status="failed",
@@ -326,6 +352,9 @@ def query_entities(service, path, selector, source_kind, state, quantity, units)
             data={},
             error={"type": type(error).__name__, "message": str(error).strip() or type(error).__name__},
         )
+    finally:
+        with service._guard():
+            reader_scope.__exit__(*sys.exc_info())
     payload = result.model_dump(mode="json")
     atomic_json(directory / "job.json", {**manifest, "status": result.status, "result": payload})
     return payload

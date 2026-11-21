@@ -2,7 +2,7 @@
 
 让支持 MCP 的 AI Agent 通过自然语言操作 LS-PrePost，完成 LS-DYNA 模型检查、有限范围的编辑、结果提取和出图，并返回可核查的产物与日志。
 
-**当前为 Private 开发仓库，版本 v0.4；v0.5 尚未完成。** 主要原生证据来自 Windows LS-PrePost 4.13.4；4.10/4.8 的已验证子集见 [兼容性](docs/COMPATIBILITY.md)。
+**当前为公开开发仓库，版本 v0.4；v0.5 尚未完成。** 主要原生证据来自 Windows LS-PrePost 4.13.4；4.10/4.8 的已验证子集见 [兼容性](docs/COMPATIBILITY.md)。
 
 ## 能做什么
 
@@ -83,6 +83,8 @@ uv run lspp probe_environment
 - “建立 10×10 mm 的板，划分为 5×5 壳单元，单位 mm-ms-g，保存并重开核对。”
 - “列出这个模型前一百个节点，保留真实节点 ID 和原始坐标。”
 - “用 LASSO 提取指定节点在第 1、2 状态的位移，保留模型单位，并注明读取后端。”
+- “读取已有 LS-PrePost RBDOUT CSV 导出的位移列，显式选择 CSV 格式，保留未知编号和单位声明。”（[格式与边界](docs/DEVELOPMENT.md#q06-rbdout-csv-导出读取)）
+- “读取 NODOUT 中指定节点的原始角速度，保留我声明的单位，不换算角度或坐标系。”（[转动分量与边界](docs/DEVELOPMENT.md#q06-nodout-原始转动分量)）
 - “查找 Shell Drag 的官方命令和前置条件。”
 
 可复用输入示例见 [examples](examples/)。执行前应确认模型类型、单位、实体、状态以及工具已验证范围。返回 `failed` 时查看作业日志和检查结果。

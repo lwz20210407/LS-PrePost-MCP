@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import sys
+from contextlib import ExitStack
 
 import numpy as np
 
@@ -10,6 +12,7 @@ from .core.contracts import Artifact, CheckResult, JobResult
 from .domain.results import export as exp
 from .domain.results import invariants as inv
 from .domain.results import lasso_backend as lb
+from .domain.results.family import reading_family
 from .jobs import atomic_json
 
 
@@ -40,20 +43,24 @@ def _native_agreement(service, source, raw, selector):
     values = []
     for uid in ids:
         row = observed[uid]
-        if int(row["state"]) != raw["state"] or not np.isclose(float(row["time"]), raw["time"], rtol=1e-6, atol=1e-9):
+        if int(row["state"]) != raw["state"] or not np.isclose(float(row["time"]), raw["time"], rtol=1e-6, atol=0.0):
             raise ValueError("Native comparison state/time differs from reader selection")
         values.append([float(row[k]) for k in fields])
     values = np.asarray(values)
-    if not np.all(np.isfinite(values)) or not np.allclose(values, raw["values"], rtol=2e-5, atol=1e-6):
+    atol = 1e-6 * np.max(np.abs(values), axis=0)
+    if not np.all(np.isfinite(values)) or not np.allclose(values, raw["values"], rtol=2e-5, atol=atol):
         raise ValueError("Native/LASSO six-component stress disagreement; check sampling and frame")
     return {"backend": "lsprepost", "job_id": native["job_id"], "entities": len(ids),
-            "components": list(lb.STRESS), "rtol": 2e-5, "atol": 1e-6,
+            "components": list(lb.STRESS), "rtol": 2e-5, "atol": atol.tolist(),
+            "time_rtol": 1e-6, "time_atol": 0.0, "time_reference": "reader state time; no time-unit floor",
+            "atol_rule": "1e-6 times each native component's maximum absolute value; zero for zero components",
             "max_absolute_error": float(np.max(np.abs(values - raw["values"]))),
             "native_selector": selector, "reader_sampling": raw["sampling"],
             "sampling": "numerical agreement for this explicit selection; no general shell layer remapping"}
 
 
-def tensor_field(service, path, family, state, mask, units, output_format, parts, native_check, stored_point, native_sampling):
+def tensor_field(service, path, family, state, mask, units, output_format, parts, native_check, stored_point, native_sampling,
+                 source_identity=None):
     if not isinstance(units, str) or not units.strip() or len(units) > 100:
         raise ValueError("Six-component stress extraction requires explicit units (up to 100 characters)")
     if native_check:
@@ -62,18 +69,21 @@ def tensor_field(service, path, family, state, mask, units, output_format, parts
         SamplingSpec.native_fields(family, native_sampling, ["stress_x"])
     elif native_sampling != "mid":
         raise ValueError("native_sampling requires native_check=true")
-    source = service.settings.input_path(path)
+    source = service._result_source(path)
     with service._guard():
-        sources = service._result_family(str(source))
-        before = {str(p): _sha(p) for p in sources}
+        service._result_family(str(source))
+        source_identity = source_identity or service._result_plan(str(source)).capture()
+        before = {row["path"]: row["sha256"] for row in source_identity.records}
     parameters = dict(path=str(source), family=family, quantity="stress", state=state, mask=mask,
                       units=units, output_format=output_format, part_ids=parts, native_check=native_check,
                       stored_point=stored_point, native_sampling=native_sampling)
     directory, manifest = service.jobs.create("extract_field", parameters)
     manifest["inputs"] = [{"path": path, "sha256": sha} for path, sha in before.items()]
     artifacts, checks, data = [], [], {}
+    reader_scope = ExitStack()
     try:
         with service._guard():
+            reader_scope.enter_context(reading_family(source, snapshot=source_identity))
             raw = lb.field(source, family, "stress", state=-1 if state == -1 else state-1, mask=mask,
                            part_ids=parts, stored_point=stored_point)
         ids = np.asarray(raw["ids"])
@@ -88,7 +98,7 @@ def tensor_field(service, path, family, state, mask, units, output_format, parts
             raise ValueError("Nonfinite stress component in returned entities")
         raw = {**raw, "ids": ids[keep], "values": values[keep], "alive": alive[keep],
                "state": int(raw["state"])+1, "state_index_base": 1, "units": units,
-               "coordinate_system": "as stored; no coordinate transformation or inferred global/material frame"}
+               "coordinate_system": "as stored"}
         raw["extrema"] = {key: inv.extrema(raw["values"][:,i], raw["ids"], np.ones(keep.sum(), bool))
                           for i,key in enumerate(lb.STRESS)}
         raw["mask_policy"] = {"mode": mask, "rule": inv.MASKS[mask], "elements": int(ids.size),
@@ -98,7 +108,13 @@ def tensor_field(service, path, family, state, mask, units, output_format, parts
                                     "units", "sampling", "mask_policy", "extrema", "part_ids", "note")}
         data.update(shape=list(raw["values"].shape), row_count=int(keep.sum()), state_index_base=1,
                     coordinate_system=raw["coordinate_system"],
+                    coordinate_system_note="No coordinate transform or inferred global/material frame; CMPFLG not interpreted",
                     active_count=int(raw["alive"].sum()) if raw["deletion_data"] else None,
+                    alive_total_count=int(alive.sum()) if raw["deletion_data"] else None,
+                    finite_count=int(np.all(np.isfinite(raw["values"]), axis=1).sum()),
+                    count_policy={"active_count": "stored alive flags among returned rows; null when deletion status is unknown",
+                                  "alive_total_count": "stored alive flags before the mask, within the selected parts; null when unknown",
+                                  "finite_count": "returned rows with all six components finite"},
                     preview={"ids": raw["ids"][:20].tolist(), "values": raw["values"][:20].tolist()},
                     preview_truncated=int(keep.sum()) > 20, full_data="CSV/NPZ artifacts; no full tensor array in MCP")
         if native_check:
@@ -115,17 +131,20 @@ def tensor_field(service, path, family, state, mask, units, output_format, parts
             artifacts.append(Artifact(path=str(output), kind=fmt, sha256=exported["sha256"],
                                       size_bytes=output.stat().st_size, verification="verified", metadata=exported["meta"]))
         with service._guard():
-            after = {str(p): _sha(p) for p in service._result_family(str(source))}
-        if before != after:
-            raise ValueError("Input result family changed during tensor extraction")
+            reader_scope.close()
         checks.extend(CheckResult(name=name, status="passed") for name in ("input_family_unchanged", "mask_applied"))
         result = JobResult(operation="extract_field", status="succeeded", backend=lb.backend(),
                            job_id=manifest["job_id"], data=data, checks=tuple(checks), artifacts=tuple(artifacts),
                            scope="Six stored stress components; explicit sampling/frame in metadata; no coordinate transform")
     except Exception as error:
+        with service._guard():
+            reader_scope.__exit__(*sys.exc_info())
         result = JobResult(operation="extract_field", status="failed", backend=lb.backend(),
                            job_id=manifest["job_id"], data=data,
                            error={"type": type(error).__name__, "message": str(error) or type(error).__name__})
+    finally:
+        with service._guard():
+            reader_scope.__exit__(*sys.exc_info())
     payload = result.model_dump(mode="json")
     atomic_json(directory / "job.json", {**manifest, "status": result.status, "result": payload})
     return payload

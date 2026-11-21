@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 import re
+import stat
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -17,6 +18,7 @@ import numpy as np
 from ls_prepost_mcp.domain.model import KeywordDeck
 from ls_prepost_mcp.domain.model.geometry import elements, nodes
 
+from .post_checks import post_artifacts
 from .scenario import Check, Workspace, sha256
 
 
@@ -105,6 +107,11 @@ def select(deck: KeywordDeck, spec: dict) -> set[int]:
 
 
 def input_unchanged(ctx: Context) -> tuple[bool, str]:
+    for name in ctx.workspace.input_hashes:
+        path = ctx.workspace.root / name
+        info = path.lstat()
+        if path.is_symlink() or getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400):
+            return False, f"linked input: {name}"
     changed = [name for name, digest in ctx.workspace.input_hashes.items()
                if sha256(ctx.workspace.root / name) != digest]
     return not changed, f"changed inputs: {changed}" if changed else "inputs byte-identical"
@@ -279,6 +286,7 @@ CHECKS: dict[str, Callable[..., tuple[bool, str]]] = {
     "input_unchanged": input_unchanged, "deck_consistent": deck_consistent, "field": field_values,
     "part_uses": part_uses, "node_set": node_set, "spc_nodes": spc_nodes, "initial_velocity": initial_velocity,
     "contact": contact, "solid_copies": solid_copies, "answer_contains": answer_contains,
+    "post_artifacts": post_artifacts,
 }
 
 

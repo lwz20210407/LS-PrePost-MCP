@@ -48,6 +48,7 @@
 - corpus:include_contact 的验收用例依赖语料，CI 中跳过
 - 审核02 P1-5 的共享表达式格式与命名字段修复保存在 Draft 分支；R11 固定/自由格式两次均停在启动横幅，无表达式控制也超时，求解器证据未通过，用户要求先处理其他问题；未改变原验收
 - 绝对 Include/搜索目录的外部依赖修改后保真另存会明确拒绝，避免写出未被主文件引用的修改副本；未改外部子树显式保留，相对路径与 main-dir 回退仍可另存，绝对依赖的可移植路径重写尚未提供
+- 布局内部的 symlink/junction 目前明确拒绝另存，尚未实现链接物化/保真复制；写入失败可能在 job 内保留部分树或空目录，不能当作验证通过的产物
 
 ### P03 材料 / 截面 / Part 创建与关联
 
@@ -65,8 +66,8 @@
 
 缺口：
 
-- 六个材料族与两个 EOS 已有引擎配方（edit_keywords 的 add_material / add_eos / add_section），Part 关联 add_part / set_part 已有；尚未登记为 run_recipe 的 T2 配方
-- 保存后 LSPP 原生重开核对未做（原生侧，见 P11）
+- {'model': '候选只验证主机 AST/L1；更多可选参数组合、布局与版本尚未核实，依赖 pydyna extra，不外推物理校准正确性'}
+- 新 T2 配方保存重开后的原生 Part Data ID/字段/关联回读仍未做，通用 P11 不替代此项验收
 
 ### P04 集合创建
 
@@ -85,9 +86,9 @@
 
 缺口：
 
-- 不生成 *_GENERATE / *_ADD 集合
-- Selector 适配不支持按特征角的外表面和变形构型
-- 保存重开核对未做（原生侧）
+- 节点 LIST/GENERATE/GENERATE_INCREMENT/ADD 已有创建、共享图查询/引用/联系消费者与离散定义比较 L1；其他集合族仍为既有列表范围，更多布局未完成
+- Selector 适配不支持按特征角的外表面和变形构型；Increment 含洞/反向、参数化成员或范围、i10 紧凑创建尚未核实，明确拒绝
+- 旧d139原raw与950域拒绝历史保留；01a在ce76构建的自有单文件四节点/三组LIST、GENERATE、ADD仅成员有限原生通过，ADD顺序不符；Include、非4.13/其他构建、完整保存重开ID与顺序、通用table关系仍未证，不作通用编号适配
 
 ### P05 边界条件与载荷
 
@@ -105,8 +106,9 @@
 
 缺口：
 
-- 九类边界与载荷已有配方（create_entities / add_boundary）；R11 求解核对记录不在仓库
-- 保存后 LSPP 原生重开核对未做（原生侧，见 P11）
+- R11 物理求解核对记录不在仓库，当前源码的物理响应与 typed 原生边界对象识别未验证
+- 仅自有单文件九类定义在 4.13/4.10 保存/实际重开/导出核对；Include 树、更多目标/选项/真实模型仍未覆盖
+- ITS 一般语义未证；墙 ID1/title 空仅具名构建单墙非 DISPLAY 的观察表示，不作通用默认或编号适配；单位只由调用者声明
 
 ### P06 接触定义与初始穿透检查
 
@@ -126,7 +128,7 @@
 缺口：
 
 - 五类接触配方已有（create_entities / add_contact）；原生 Contact Check 初始穿透报告未接
-- 引擎的几何穿透估算 check_contacts 未接成工具
+- 几何估算仅以check_model的contact_geometry opt-in接为只读主机候选；更多几何/真实模型误报、覆盖缺口与原生Contact Check对照仍未覆盖
 
 ### P07 规则网格生成
 
@@ -183,7 +185,7 @@
 
 缺口：
 
-- check_model 汇总引用 / 重复 / 质量 / 坐标舍入 / 自由格式列宽 / 规定运动曲线长度；梁与厚壳质量未覆盖
+- check_model 汇总引用 / 重复 / 质量 / 坐标舍入 / 自由格式列宽 / 规定运动曲线长度；普通梁仅新增端点长度与显式普通ELFORM零长缺陷，特殊/未知形式、梁力学与厚壳质量仍未覆盖
 - 与原生 Keyword Check 的交叉核对未做
 
 ### P10 控制与输出卡
@@ -202,8 +204,8 @@
 
 缺口：
 
-- 终止 / 时间步 / 沙漏 / 能量 / d3plot / 34 个 ASCII 库已有引擎配方（edit_keywords 的 set_control / add_hourglass），缺参数时拒绝；尚未登记为 run_recipe 的 T2 配方
-- 保存后 LSPP 原生重开核对未做（原生侧，见 P11）
+- 终止 / 时间步 / 全局沙漏 / 能量 / d3plot / 34 个 ASCII 库已登记为 run_recipe 六叶及原子组合候选，复用 set_control；L1 参数/事务与两种 MCP 路由已测，actual0162两版各3job核八卡显式字段保留；不代表全部ASCII库、typed控制卡或物理验收
+- 实际新pin run_recipe→saved root重开→ordinary export已在4.13/4.10验证调用者八卡字段、几何和引用；34个ASCII库中其余31个的覆盖、typed_control_recognition与求解器响应仍未验，状态保持partial
 
 ### P11 保存并原生重开验证
 
@@ -221,7 +223,7 @@
 
 缺口：
 
-- 原路径保存重开已在干净 a181aa1（含审核02必需检查门禁）由 4.13/4.10 各11项无图形用例覆盖；before_save 仍为规范化输入观察，after_reopen 以另存根目录和相对主文件名读取实际树，应用内回执核对打开路径；仅证明登记子集，不替代完整物理检查
+- 原路径保存重开在干净 e3b42fb 由 4.13/4.10 各12项无图形用例覆盖；新增模板警告保留为 partial/missing，旧 a181aa1 各11项保留历史。before_save 为规范化输入观察，after_reopen 在另存根目录以相对主文件名读取实际树；仅证明登记子集，不替代完整物理检查
 - 主文件 INCLUDE_PATH / INCLUDE_PATH_RELATIVE 与相对空搜索目录已有真实树读回；INCLUDE_TRANSFORM、opaque、参数化文件名与嵌套 INCLUDE_PATH_RELATIVE 仍拒绝；根目录已有 lspost.db 的树在原生启动前拒绝，防止覆盖资产
 - save_model 读取磁盘树而非 GUI 未保存编辑；GUI、4.8 与非 ASCII 另存文件名仍未验证；没有节点的模型仍被原生读取检查拒绝
 
@@ -242,10 +244,9 @@
 
 缺口：
 
-- 九类运动副（球铰、转动、圆柱、平面、万向、移动、锁定、转动电机、移动电机）由 add_joint 写出；两侧可为刚体 Part（额外节点）、已有节点刚体，或由所选节点新建的节点刚体
-- 证据在 docs/decisions/evidence/p12：R11 解析解算例；5 个官方示例删除原运动副后重建，4 个逐值相同、1 个动能差 1e-6；真实模型检查的误报已清零
-- 由所选节点新建节点刚体（变形体一侧）只有单元测试，尚无 R11 算例
-- 未做：*CONSTRAINED_JOINT_STIFFNESS（限位、摩擦）的创建；齿轮、齿条、滑轮、螺旋、等速、HARMONIC 只登记，不做几何检查；LSPP 原生重开核对（P11）
+- 仅验证普通单文件关键字定义保存/实际重开/导出往返；Include 树、typed Joint 原生对象识别、GUI 会话及其他版本仍未覆盖
+- 当前源码的运动学/R11 与所选变形体节点新建节点刚体的动态算例尚未完成；广泛真实模型误报和过约束仍需相应复核
+- 未做：*CONSTRAINED_JOINT_STIFFNESS（限位、摩擦）的创建；齿轮、齿条、滑轮、螺旋、等速、HARMONIC 只登记，不做几何检查
 
 ## 后处理
 
@@ -306,6 +307,7 @@
 
 - extract_field(quantity=stress) 已复用共享读取/导出器输出六分量 CSV/NPZ，支持 Part、存储点及删除掩码；4.13/4.10 各八项原生对照通过，包含 548 个公开实体与壳内/中/外层的显式存储点配对，以及两个错配拒绝负例；本项仍缺通用壳层映射与多后端入口归并
 - 8 个工具按后端各一份；壳层未认证；实体积分点 2-8 原生返回错值被拒绝
+- review02 已拒绝多存储点壳/厚壳的隐式平均，显式 stored_point 对张量与标量共用；未解释 CMPFLG，坐标口径为 as stored。张量仍以两次整族 SHA256 检查执行期间输入不变，大结果性能优化待安全方案
 - PR #90（反重力，2026-10-22 关闭未合，分支 antigravity/Q03-field-extraction 保留）未解决：backend="native" 不跑 LSPP 却标 lsprepost；壳 layer/integration_point 只改元数据不改数值；越界 state 被取模；另写导出器，CSV 用共享 read_field 读不回；LSPP 与 LASSO 一致性证据是回写比较；部分 entity_ids 缺失被丢弃。重做时须复用 lasso_backend.field / export
 
 ### Q04 工程量与失效掩码
@@ -338,8 +340,10 @@
 
 缺口：
 
-- 审核02 P1-6/P1-7：删除后的单元样本缺少有效性标记；缺少 d3plot Part/global、shell/tshell/beam 原生对照，节点用例需改为可鉴别的非零位移；Part 用户 ID 回退口径需随 P0-1 修复
-- 原生 d3plot 对照限节点及单存储点单元量、最多 1000 状态；Part/global 原生对照需显式单文件 binout；多点均值不映射为层；MPP 数值复用既有合并规则且记录时间合并口径；4.8 未验
+- d3plot Part/global、tshell、其他梁量及更广 shell/版本原生对照仍缺；缺真实 part_ids 的 d3plot 部件时程明确拒绝，不用标题序号猜 PID；登记的显式壳槽位子集不将 Q05 升为 done
+- 单元 CSV 保留 alive/deletion_status/首次删除状态；缺数据显式 unknown。现有 stored_point 与独立 native_sampling 支持的壳历史在两版本各三配对及一错配拒绝通过，但非通用层映射；曲线运算拒绝显式 deleted/unknown，不自动裁剪或插值，其他消费者的有效性仍须逐项验证
+- 原生 d3plot 对照限节点及显式选点单元量、最多1000状态；Part/global 对照需显式单文件 binout；多点均值不映射为层，原生层选择独立于读取器槽位；MPP合并口径保留，4.8未验
+- 梁轴力native_check仅4.13且显式native_sampling=default，两公开源26条对照通过；默认ipt语义未确认，正则元字符basename明确拒绝，其他版本/梁量未支持。共享非原生族身份另由I01防护
 
 ### Q06 binout / ASCII 全库曲线
 
@@ -358,10 +362,15 @@
 
 缺口：
 
+- RBDOUT新增显式LS-PrePost CSV导出读取，仅两份登记源的27存储列有L1对照；打印token无节点/部件ID认证、角度单位/基底/删除有效性未知。不是原生ASCII RBDOUT，不支持entity_ids、分片或native_check=True，后者仍缺非空原生输入和对照
+- ASCII SPCFORC已有两布局L1读取及4.13/4.10有限具名原生核对；其他构建/格式、多set同节点、global基底/坐标转换、全部真实节点/分量与物理/删除有效性仍未验。native_check显式启用、最多16曲线/源64MiB，host仍256MiB；entity_metadata按完整source列序，用stored_columns对齐
+- ASCII SLEOUT仅两个已登记布局和三列raw能量有L1对照，其他格式、具名原生对照、接口CID/UI映射及物理总能量未验；数字前导外框记录按有限grammar拒绝，不判为非法LS-DYNA标题
 - extract_database（LASSO，不启动 LSPP）已按存储列名读取 12 类 binout 库，自动合并同目录 MPP 分片；重复 ID（RCFORC 的 side 0/1）按存储列区分。公开 binout（Bolt_B_Explicit、pyansys-heart）的 glstat / rcforc / nodout 与 lasso 直读逐值一致
-- ASCII RCFORC/SECFORC 已按名称接入 extract_database，接触两侧与截面坐标系保留，五份公开文件逐行核对；三向力现支持显式 native_check，4.13/4.10 各七项原生测试通过（含错分量拒绝），原 I04 两个 ASCII 用例两版各通过；其余 ASCII 库与力矩等原生对照仍缺
+- ASCII RCFORC/SECFORC 保留接触两侧、legend 标题和截面 ac ID 原文参考标记（不推断坐标系）；五份公开文件全部可用列已核对。三向力的旧登记代码在 4.13/4.10 各七项原生对照通过；当前元数据、更多 ASCII 库和力矩/重心等原生对照仍缺
 - MPP 合并结果与单机结果一致性未验证：公开语料中没有同一模型的 MPP/SMP 成对算例（corpus:mpp_binout）；分片合并只有合成 LSDA 用例
 - 两份公开 ASCII 力文件已有 2952 个正例时间/数值对照；这不代表 binout 全库的 LSPP/LASSO 一致性，后者仍待完成
+- ASCII MATSUM已接5个具名能量列并在3公共源49460值逐值核对；直接MATSUM原生具名对照、更多布局/列仍缺，eroded_he尚无受支持映射且对应量明确拒绝；不可把共享GLSTAT回归当MATSUM原生证据
+- ASCII NODOUT已具名读取9平动与9原始转动分量，严格T/R配对并按printed节点ID对齐；六登记源转动有L1逐值对照，更多布局、坐标导出和NODOUT具名原生比较仍缺。角度单位/旋转参数化/基底/删除有效性未认证；合法MLP数的非零下溢属float64表示限制，不当源错误或静默填0
 
 ### Q07 曲线运算
 
@@ -379,7 +388,8 @@
 
 缺口：
 
-- 滤波结果尚未与 LS-PrePost XYPlot 同参数滤波对比（L2），首尾填充约定是否与 LS-PrePost 一致未知
+- 原生兼容 BW 仅登记二阶、60/600 Hz、s/ms 与四类固定合成波形；SAE 仍为固定混合正弦子集。真实工程数据、其他原生版本及独立审阅/证据抽查仍缺，保持partial
+- CSV 若带 alive 列，曲线运算及共享历史运算入口要求所有样本严格为1；deleted/unknown/畸形标记拒绝，不自动丢样本或插值。无 alive 的 CSV 仍按调用者数据处理并在 curve_ops 标为 not_declared，不推断其物理有效性；其他消费者和原生滤波对照仍缺
 
 ### Q08 XYPlot 出图
 
@@ -465,6 +475,7 @@
 
 - 新 check_energy 已提供八项能量/显式阈值/MATSUM 分解，缺项留空且筛查单位不变；完成 L1 和公开读测，原生 L2 全量对照仍待补
 - 非标准 binout 名明确拒绝；MPP 不同实体集合仍按共享读取器规则拒绝；未证实全部求解器输出变体
+- 真实ASCII MATSUM含eroded_he，当前共享Q12读取器未解释该字段，eroded_hourglass_energy仍unknown；不填零，Q06该量明确拒绝，需独立映射依据
 - 已关闭的 PR #57 历史能量缺陷在新实现中有针对性回归，旧代码未合入；新实现目前仅有 L1 和公开读取证据
 
 ## 自动化
@@ -638,11 +649,10 @@ LSPP 里给 Segment 集加压力的命令怎么写？*CONTACT_ERODING 的 SFS �
 
 缺口：
 
-- 查询侧已加通用中英词表与排序；公开索引下留出集 B 前 3 命中 13/24（基线 5/24），旧留出集 16/24；开发集与旧二十题为调优集，不作完成依据
+- 查询侧通用中英词表与排序已有；当前公开索引历史B集13/24、旧24题15/24（历史16/24，HI02目标KI-052已从当前语料移除）。开发/旧20题为调优集，旧24题已暴露，B调优前独立性未证；不作完成依据
 - holdout B 的独立性未经可复核证明：文件 blob e8d7728b 首次出现在 ecae976，与代码提交 3703de5 同一秒提交，Git 不能证明调优前冻结；以后的留出集须先公布哈希再调优
-- 私有 Scripting API/用户指南来源路径未经用户确认（I05 缺口），正式口径 API 类 0/4；SCL 驼峰函数名的索引拆词已由 I05 补齐，指南 PDF 抽取断词仍待处理
+- 真实 Scripting API/用户指南来源仍缺（I05 缺口），当前公开索引API文档为0，三套历史题API类0/4、开发集0/5。I05标识符边界已修，真实召回仍须授权来源重建验证；指南PDF抽取断词待处理
 - 不写关键字名的字段语义问题（holdout B HB09/HB11/HB12）仍未命中；holdout B 有 6 题答案目标与开发集重合，去除后 10/18
-- 审阅 P2（#93 合入时未修）：evidence.json 的逐题返回列表仍是 f04843a 的记录，最终修订改变了 6 题的前 3 条，未重新生成；扩展词形覆盖率无自动测试
 
 ## 通用
 
@@ -729,7 +739,7 @@ LSPP 里给 Segment 集加压力的命令怎么写？*CONTACT_ERODING 的 SFS �
 
 状态：partial；验证：L1
 
-证据：[src/ls_prepost_mcp/engine/batch.py](../src/ls_prepost_mcp/engine/batch.py), [src/ls_prepost_mcp/engine/session.py](../src/ls_prepost_mcp/engine/session.py), [tests/test_engines.py](../tests/test_engines.py), [tests/test_engine_native.py](../tests/test_engine_native.py), [docs/decisions/evidence/i01/report.md](../docs/decisions/evidence/i01/report.md), [docs/decisions/evidence/i01-followup/report.md](../docs/decisions/evidence/i01-followup/report.md), [docs/decisions/evidence/i01-staging/report.md](../docs/decisions/evidence/i01-staging/report.md), [docs/decisions/evidence/i01-batch-contract/report.md](../docs/decisions/evidence/i01-batch-contract/report.md), [docs/decisions/0009-panel-session-engine.md](../docs/decisions/0009-panel-session-engine.md), [docs/decisions/evidence/i01-panels/report.md](../docs/decisions/evidence/i01-panels/report.md), [docs/decisions/evidence/i01-process-lifetime/report.md](../docs/decisions/evidence/i01-process-lifetime/report.md), [docs/decisions/evidence/i01-atomic-process-start/report.md](../docs/decisions/evidence/i01-atomic-process-start/report.md), [docs/decisions/evidence/i01-log-decoding/report.md](../docs/decisions/evidence/i01-log-decoding/report.md), [docs/decisions/evidence/i01-include-diagnostics/report.md](../docs/decisions/evidence/i01-include-diagnostics/report.md), [tests/test_input_path_confinement.py](../tests/test_input_path_confinement.py), [tests/test_queue_backpressure.py](../tests/test_queue_backpressure.py), [tests/test_queue_backpressure_native.py](../tests/test_queue_backpressure_native.py), [docs/decisions/evidence/i01-queue/report.md](../docs/decisions/evidence/i01-queue/report.md), [tests/test_native_include_budget.py](../tests/test_native_include_budget.py), [docs/decisions/evidence/i01-reference-budget/report.md](../docs/decisions/evidence/i01-reference-budget/report.md), [docs/decisions/evidence/i01-host-preparation/report.md](../docs/decisions/evidence/i01-host-preparation/report.md), [tests/test_sessions_workflows.py](../tests/test_sessions_workflows.py), [src/ls_prepost_mcp/keyword_staging.py](../src/ls_prepost_mcp/keyword_staging.py), [tests/test_keyword_native_snapshot.py](../tests/test_keyword_native_snapshot.py), [tests/test_keyword_native_snapshot_native.py](../tests/test_keyword_native_snapshot_native.py), [docs/decisions/evidence/i01-keyword-snapshot/report.md](../docs/decisions/evidence/i01-keyword-snapshot/report.md), [tests/test_keyword_preflight_access_point.py](../tests/test_keyword_preflight_access_point.py), [docs/decisions/evidence/i01-preflight-confinement-review02/report.md](../docs/decisions/evidence/i01-preflight-confinement-review02/report.md)
+证据：[src/ls_prepost_mcp/engine/batch.py](../src/ls_prepost_mcp/engine/batch.py), [src/ls_prepost_mcp/engine/session.py](../src/ls_prepost_mcp/engine/session.py), [tests/test_engines.py](../tests/test_engines.py), [tests/test_engine_native.py](../tests/test_engine_native.py), [docs/decisions/evidence/i01/report.md](../docs/decisions/evidence/i01/report.md), [docs/decisions/evidence/i01-followup/report.md](../docs/decisions/evidence/i01-followup/report.md), [docs/decisions/evidence/i01-staging/report.md](../docs/decisions/evidence/i01-staging/report.md), [docs/decisions/evidence/i01-batch-contract/report.md](../docs/decisions/evidence/i01-batch-contract/report.md), [docs/decisions/0009-panel-session-engine.md](../docs/decisions/0009-panel-session-engine.md), [docs/decisions/evidence/i01-panels/report.md](../docs/decisions/evidence/i01-panels/report.md), [docs/decisions/evidence/i01-process-lifetime/report.md](../docs/decisions/evidence/i01-process-lifetime/report.md), [docs/decisions/evidence/i01-atomic-process-start/report.md](../docs/decisions/evidence/i01-atomic-process-start/report.md), [docs/decisions/evidence/i01-log-decoding/report.md](../docs/decisions/evidence/i01-log-decoding/report.md), [docs/decisions/evidence/i01-include-diagnostics/report.md](../docs/decisions/evidence/i01-include-diagnostics/report.md), [tests/test_input_path_confinement.py](../tests/test_input_path_confinement.py), [tests/test_queue_backpressure.py](../tests/test_queue_backpressure.py), [tests/test_queue_backpressure_native.py](../tests/test_queue_backpressure_native.py), [docs/decisions/evidence/i01-queue/report.md](../docs/decisions/evidence/i01-queue/report.md), [tests/test_native_include_budget.py](../tests/test_native_include_budget.py), [docs/decisions/evidence/i01-reference-budget/report.md](../docs/decisions/evidence/i01-reference-budget/report.md), [docs/decisions/evidence/i01-host-preparation/report.md](../docs/decisions/evidence/i01-host-preparation/report.md), [tests/test_sessions_workflows.py](../tests/test_sessions_workflows.py), [src/ls_prepost_mcp/keyword_staging.py](../src/ls_prepost_mcp/keyword_staging.py), [tests/test_keyword_native_snapshot.py](../tests/test_keyword_native_snapshot.py), [tests/test_keyword_native_snapshot_native.py](../tests/test_keyword_native_snapshot_native.py), [docs/decisions/evidence/i01-keyword-snapshot/report.md](../docs/decisions/evidence/i01-keyword-snapshot/report.md), [tests/test_keyword_preflight_access_point.py](../tests/test_keyword_preflight_access_point.py), [docs/decisions/evidence/i01-preflight-confinement-review02/report.md](../docs/decisions/evidence/i01-preflight-confinement-review02/report.md), [src/ls_prepost_mcp/domain/results/family.py](../src/ls_prepost_mcp/domain/results/family.py), [tests/test_result_family_confinement.py](../tests/test_result_family_confinement.py), [docs/decisions/evidence/i01-result-family/report.md](../docs/decisions/evidence/i01-result-family/report.md), [docs/decisions/evidence/p11-family-refresh/report.md](../docs/decisions/evidence/p11-family-refresh/report.md)
 
 - 现有 5 个批处理调用方与 GUI 会话统一到 Engine.run(job) -> JobResult
 - 删除 gui_session_action 中运行时替换 _native 的做法
@@ -784,7 +794,7 @@ LSPP 里给 Segment 集加压力的命令怎么写？*CONTACT_ERODING 的 SFS �
 
 状态：partial；验证：L1
 
-证据：[src/ls_prepost_mcp/knowledge_index.py](../src/ls_prepost_mcp/knowledge_index.py), [src/ls_prepost_mcp/keyword_documentation.py](../src/ls_prepost_mcp/keyword_documentation.py), [src/ls_prepost_mcp/data/keyword_fieldless_review.json](../src/ls_prepost_mcp/data/keyword_fieldless_review.json), [tools/build_knowledge_index.py](../tools/build_knowledge_index.py), [tests/test_knowledge_index.py](../tests/test_knowledge_index.py), [tests/test_keyword_index_coverage.py](../tests/test_keyword_index_coverage.py), [docs/decisions/evidence/i05-catalog/report.md](../docs/decisions/evidence/i05-catalog/report.md), [docs/decisions/evidence/i05-catalog/fieldless-review.json](../docs/decisions/evidence/i05-catalog/fieldless-review.json), [docs/decisions/evidence/i05-api-identifiers/report.md](../docs/decisions/evidence/i05-api-identifiers/report.md)
+证据：[src/ls_prepost_mcp/knowledge_index.py](../src/ls_prepost_mcp/knowledge_index.py), [src/ls_prepost_mcp/keyword_documentation.py](../src/ls_prepost_mcp/keyword_documentation.py), [src/ls_prepost_mcp/data/keyword_fieldless_review.json](../src/ls_prepost_mcp/data/keyword_fieldless_review.json), [tools/build_knowledge_index.py](../tools/build_knowledge_index.py), [tests/test_knowledge_index.py](../tests/test_knowledge_index.py), [tests/test_keyword_index_coverage.py](../tests/test_keyword_index_coverage.py), [docs/decisions/evidence/i05-catalog/report.md](../docs/decisions/evidence/i05-catalog/report.md), [docs/decisions/evidence/i05-catalog/fieldless-review.json](../docs/decisions/evidence/i05-catalog/fieldless-review.json), [docs/decisions/evidence/i05-api-identifiers/report.md](../docs/decisions/evidence/i05-api-identifiers/report.md), [tests/test_knowledge_diagnostics.py](../tests/test_knowledge_diagnostics.py), [docs/decisions/evidence/i05-zero-hit-diagnostics/report.md](../docs/decisions/evidence/i05-zero-hit-diagnostics/report.md)
 
 - 命令表、Scripting API、关键字定义、用户指南章节、配方、KNOWN_ISSUES 建立索引
 - 公开部分可入仓库；私有课程资料的索引在仓库外
@@ -808,7 +818,7 @@ LSPP 里给 Segment 集加压力的命令怎么写？*CONTACT_ERODING 的 SFS �
 
 状态：done；验证：L1
 
-证据：[src/ls_prepost_mcp/domain/model/deck.py](../src/ls_prepost_mcp/domain/model/deck.py), [tests/test_keyword_engine.py](../tests/test_keyword_engine.py), [tests/test_keyword_engine_formats.py](../tests/test_keyword_engine_formats.py), [tests/test_keyword_engine_parameters.py](../tests/test_keyword_engine_parameters.py), [tests/test_keyword_engine_long.py](../tests/test_keyword_engine_long.py)
+证据：[docs/decisions/evidence/p02-typed-matching/report.md](../docs/decisions/evidence/p02-typed-matching/report.md), [src/ls_prepost_mcp/domain/model/matching.py](../src/ls_prepost_mcp/domain/model/matching.py), [tests/test_model_typed_compare.py](../tests/test_model_typed_compare.py), [src/ls_prepost_mcp/domain/model/deck.py](../src/ls_prepost_mcp/domain/model/deck.py), [tests/test_keyword_engine.py](../tests/test_keyword_engine.py), [tests/test_keyword_engine_formats.py](../tests/test_keyword_engine_formats.py), [tests/test_keyword_engine_parameters.py](../tests/test_keyword_engine_parameters.py), [tests/test_keyword_engine_long.py](../tests/test_keyword_engine_long.py)
 
 - 按块解析、Include / INCLUDE_PATH / PARAMETER 树、定点写回、字节级往返测试
 - 字段宽度取自关键字定义，不硬编码
@@ -819,7 +829,7 @@ LSPP 里给 Segment 集加压力的命令怎么写？*CONTACT_ERODING 的 SFS �
 
 状态：done；验证：L1
 
-证据：[src/ls_prepost_mcp/operation_registry.py](../src/ls_prepost_mcp/operation_registry.py), [src/ls_prepost_mcp/data/operations.json](../src/ls_prepost_mcp/data/operations.json), [tests/test_operation_registry.py](../tests/test_operation_registry.py), [pyproject.toml](../pyproject.toml)
+证据：[src/ls_prepost_mcp/operation_registry.py](../src/ls_prepost_mcp/operation_registry.py), [src/ls_prepost_mcp/data/operations.json](../src/ls_prepost_mcp/data/operations.json), [tests/test_operation_registry.py](../tests/test_operation_registry.py), [tests/test_migration_discovery_metadata.py](../tests/test_migration_discovery_metadata.py), [tests/test_migration_discovery_evidence.py](../tests/test_migration_discovery_evidence.py), [docs/decisions/evidence/i08-client-migration/report.md](../docs/decisions/evidence/i08-client-migration/report.md), [pyproject.toml](../pyproject.toml)
 
 - 全部现有工具逐一映射到 T1 工具 / 配方 / 别名 / 废弃
 - 旧名作为别名保留至 v0.6；registry 生成 TOOLS.md
@@ -832,7 +842,7 @@ LSPP 里给 Segment 集加压力的命令怎么写？*CONTACT_ERODING 的 SFS �
 
 状态：partial；验证：L1
 
-证据：[tools/run_l3.py](../tools/run_l3.py), [tests/test_l3_harness.py](../tests/test_l3_harness.py), [docs/decisions/evidence/i09/report.md](../docs/decisions/evidence/i09/report.md)
+证据：[tools/run_l3.py](../tools/run_l3.py), [tests/test_l3_harness.py](../tests/test_l3_harness.py), [docs/decisions/evidence/i09/report.md](../docs/decisions/evidence/i09/report.md), [tools/l3/post_checks.py](../tools/l3/post_checks.py), [tools/l3/post_fixtures.py](../tools/l3/post_fixtures.py), [tests/test_l3_post_harness.py](../tests/test_l3_post_harness.py), [tests/test_l3_post_contract.py](../tests/test_l3_post_contract.py), [tests/test_l3_post_runtime.py](../tests/test_l3_post_runtime.py), [tests/test_l3_post_evidence.py](../tests/test_l3_post_evidence.py), [docs/decisions/evidence/i09-current.json](../docs/decisions/evidence/i09-current.json), [docs/decisions/evidence/i09-postprocessing/report.md](../docs/decisions/evidence/i09-postprocessing/report.md), [docs/decisions/evidence/i09-spc-native-refresh/report.md](../docs/decisions/evidence/i09-spc-native-refresh/report.md), [docs/decisions/evidence/i09-rbdout-refresh/report.md](../docs/decisions/evidence/i09-rbdout-refresh/report.md), [docs/decisions/evidence/i09-nodout-rotation-refresh/report.md](../docs/decisions/evidence/i09-nodout-rotation-refresh/report.md)
 
 - 20 道自然语言任务（后处理 8、前处理 8、自动化 4），Claude 与 Codex 各跑一遍
 - 记录成功率、工具调用次数、失败原因

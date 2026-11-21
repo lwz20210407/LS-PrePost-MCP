@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import platform
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -21,7 +23,63 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.l3 import AGENTS, Context, grade, load_all  # noqa: E402
 from tools.l3.agents import PREAMBLE  # noqa: E402
-from tools.l3.scenario import Scenario, Workspace  # noqa: E402
+from tools.l3.post_checks import _safe  # noqa: E402
+from tools.l3.scenario import SCENARIOS, Scenario, Workspace, sha256  # noqa: E402
+
+
+def provenance(workspace: Workspace) -> dict:
+    """Record the code actually imported and full small-input/artifact identities."""
+    import ls_prepost_mcp
+
+    root = Path(__file__).resolve().parents[1]
+    source = Path(ls_prepost_mcp.__file__).resolve()
+    git_errors = {}
+
+    def git(*args):
+        try:
+            done = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, check=False,
+                                  timeout=15)
+        except (OSError, subprocess.TimeoutExpired) as error:
+            git_errors[" ".join(args)] = f"{type(error).__name__}: {error}"
+            return None
+        if done.returncode:
+            git_errors[" ".join(args)] = f"exit {done.returncode}: {done.stderr.strip()[:300]}"
+            return None
+        return done.stdout.strip()
+
+    files = [*sorted((root / "src").rglob("*.py")), *sorted((root / "tools" / "l3").glob("*.py")), Path(__file__)]
+    scenario_path = SCENARIOS / workspace.scenario.domain / (workspace.scenario.id + ".yaml")
+    artifacts = {}
+    jobs = workspace.root / "jobs"
+    try:
+        _safe(jobs, workspace.root)
+        safe_jobs = jobs.is_dir()
+    except (OSError, ValueError):
+        safe_jobs = False
+    if safe_jobs:
+        for job in jobs.iterdir():
+            try:
+                _safe(job, workspace.root)
+            except (OSError, ValueError):
+                continue
+            if not job.is_dir():
+                continue
+            for path in job.iterdir():
+                try:
+                    _safe(path, job)
+                except (OSError, ValueError):
+                    continue
+                if path.is_file():
+                    artifacts[str(path.relative_to(workspace.root))] = {"sha256": sha256(path), "size": path.stat().st_size}
+    return {"root": str(root), "revision": git("rev-parse", "HEAD"),
+            "dirty": git("status", "--porcelain"), "git_errors": git_errors, "imported_source": str(source),
+            "source_matches_root": source.is_relative_to(root / "src"),
+            "source_hash_scope": "Python files under src/, tools/l3/, and tools/run_l3.py; not dependencies or the full repository",
+            "source_sha256": {str(p.relative_to(root)): sha256(p) for p in files},
+            "scenario_sha256": sha256(scenario_path),
+            "executed_scenario": workspace.scenario.model_dump(mode="json"),
+            "runtime": {"executable": sys.executable, "python": platform.python_version()},
+            "input_hashes": workspace.input_hashes, "artifacts": artifacts}
 
 
 def run_one(scenario: Scenario, agent: str, out: Path, profile: str = "full", command: str | None = None,
@@ -36,8 +94,11 @@ def run_one(scenario: Scenario, agent: str, out: Path, profile: str = "full", co
     result = {
         "scenario": scenario.id, "task_ids": scenario.task_ids, "agent": agent, "profile": profile, "model": model,
         "bare": bare, "preamble": None if agent == "oracle" else PREAMBLE,
-        "attempt": attempt, "success": not failed, "checks": checks,
-        "failure": failed[0]["check"] + ": " + failed[0]["detail"] if failed else None,
+        "attempt": attempt, "success": not run.error and not failed, "checks": checks,
+        "failure": "run: " + run.error if run.error else (
+            failed[0]["check"] + ": " + failed[0]["detail"] if failed else None),
+        "evaluation_level": "L1 offline reference" if agent == "oracle" else "agent attempt",
+        "provenance": provenance(workspace),
         "run_error": run.error, "mcp_tool_calls": run.mcp_calls, "other_tool_calls": run.other_calls,
         "tools": [c["tool"] for c in run.tool_calls], "failed_tool_calls": sum(1 for c in run.tool_calls if not c["ok"]),
         "turns": run.turns, "duration_s": run.duration_s, "cost_usd": run.cost_usd,

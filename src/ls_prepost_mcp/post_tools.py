@@ -111,15 +111,25 @@ class PostTools(CurveTargetTools):
         return native_ascii(self.settings, self.jobs, self.settings.input_path(path), database, component, entity_id, units, side)
 
     def _post_job(self, action, parameters, sources, callback):
+        from .domain.results.family import reading_family
+
         units = parameters.get("units", "")
         if not isinstance(units, str) or not units.strip() or len(units) > 100:
             raise ValueError("Explicit unit-system label required")
         directory, manifest = self.jobs.create(action, parameters)
-        manifest["inputs"] = [fingerprint(p) for p in sources]
+        result_family = action in {"inspect_result_validity", "extract_d3plot_field", "extract_d3plot_stress"}
+        if not result_family:
+            manifest["inputs"] = [fingerprint(p) for p in sources]
         try:
-            data, artifacts = callback(directory)
-            if [fingerprint(p) for p in sources] != manifest["inputs"]:
-                raise RuntimeError("Source changed during extraction")
+            if result_family:
+                plan = self._result_plan(str(sources[0]))
+                with self._guard(), reading_family(sources[0], guard=plan.guard) as reader:
+                    manifest["inputs"] = list(reader.snapshot.records)
+                    data, artifacts = callback(directory)
+            else:
+                data, artifacts = callback(directory)
+                if [fingerprint(p) for p in sources] != manifest["inputs"]:
+                    raise RuntimeError("Source changed during extraction")
             manifest.update(status="succeeded", data=data, artifacts=artifacts)
         except Exception as exc:
             manifest.update(status="failed", error={"type": type(exc).__name__, "message": str(exc)})
@@ -127,11 +137,36 @@ class PostTools(CurveTargetTools):
         atomic_json(directory / "job.json", manifest)
         return manifest
 
+    def _result_source(self, path):
+        from pathlib import Path
+
+        from .domain.model import access
+
+        candidate = Path(access.local_path_text(str(path))).expanduser()
+        if not candidate.is_absolute():
+            candidate = self.settings.workspace / candidate
+        guard = access.root_guard((self.settings.workspace, *self.settings.allowed_roots))
+        try:
+            guard(candidate)
+        except access.OutsideRoots as error:
+            raise ValueError(str(error).replace("outside the allowed roots", "outside the configured allowed roots")) from error
+        return self.settings.input_path(str(candidate))
+
+    def _result_plan(self, path):
+        from .domain.model import access
+        from .domain.results.family import plan_family
+
+        source = self._result_source(path)
+        guard = access.root_guard((self.settings.workspace, *self.settings.allowed_roots))
+        with self._guard():
+            family = plan_family(source, guard)
+            for candidate in family.paths:
+                self.settings.input_path(str(candidate))
+        return family
+
     def _result_family(self, path):
-        source = self.settings.input_path(path)
-        family = [source] + sorted(p for p in source.parent.iterdir()
-                                   if p.name.startswith(source.name) and p.name[len(source.name):].isdigit())
-        return [self.settings.input_path(str(p)) for p in family]
+        family = self._result_plan(path)
+        return list(family.paths)
 
     def compute_stress_invariants(self, stresses: list[list[float]], units: str,
                                   relative_tolerance: float = 1e-12) -> dict:
@@ -144,52 +179,66 @@ class PostTools(CurveTargetTools):
                 "results": [stress_metrics(s, relative_tolerance) for s in stresses]}
 
     def result_info(self, path: str, native_check: bool = False) -> dict:
-        """Q01 JobResult/v1 overview of a d3plot: state count, every state time (1-based states, model time unit), LASSO variables, header and readable history-variable counts, parts, element families with deletions at the last state (null without deletion data), and the binout shards/databases and ASCII files beside it. native_check=true explicitly opens the family in LS-PrePost and checks that state count and times agree."""
+        """Q01 JobResult/v1 overview of a d3plot: state count, every state time (1-based states, model time unit), LASSO variables, header and readable history-variable counts, parts, element families with deletions at the last state (null without deletion data), and the binout shards/databases and ASCII files beside it. Above 10000 times the full vectors move to a verified state-times.json artifact, with times=null and times_storage=artifact in the response. native_check=true explicitly opens the family in LS-PrePost and compares the full vectors before bounding the response."""
         from .result_overview import result_info
         return result_info(self, path, native_check)
 
     def extract_history(self, path: str, domain: Literal["node", "solid", "shell", "tshell", "beam", "part", "global"],
                         quantity: str, entity_ids: list[StrictInt] | None = None, *, units: str, time_units: str,
-                        source_kind: Literal["d3plot", "binout"] = "d3plot", native_check: StrictBool = False) -> dict:
+                        source_kind: Literal["d3plot", "binout"] = "d3plot", native_check: StrictBool = False,
+                        stored_point: StrictInt | None = None, native_sampling: str = "mid") -> dict:
         """Q05: multiple node/solid/shell/tshell/beam/part or global histories, one verified CSV per entity.
 
         Explicit units/time_units label stored values; no unit conversion, filling or extra resampling.
+        d3plot beam axial_force is a stored scalar, as stored; stored_point is not applicable.
+        Its known units must have force/time dimensions; custom labels remain caller-declared/unverified.
+        Beam axial_force native_check requires a verified 4.13 resource and explicit native_sampling='default';
+        its binding-default ipt semantics remain unconfirmed (as stored), with at most 1000 states/1000 files/2GiB.
+        Other beam versions/quantities and regex-metacharacter basenames fail before heavy reader IO.
         d3plot time order stays unchanged; the shared binout merger's time policy is reported.
         d3plot uses the shared LASSO history reader; binout explicitly supports Part (MATSUM) and
         global (GLSTAT), through the shared MPP merger. Global curves have entity_id=null.
         native_check independently compares SCL output (d3plot node/one-point element quantities,
         or a single-file binout Part/global database); unsupported comparisons fail explicitly.
         At most 100 entity curves and one million total samples; full samples stay in CSV artifacts.
+        Multiple shell/tshell points require explicit 1-based stored_point. Native sampling is an
+        independent mid/inner/outer/numbered selector; no geometric equivalence is inferred.
         """
         from .history_tools import extract_history
 
-        return extract_history(self, path, domain, quantity, entity_ids, units, time_units, source_kind, native_check)
+        return extract_history(self, path, domain, quantity, entity_ids, units, time_units, source_kind, native_check,
+                               stored_point, native_sampling)
 
     def inspect_result_fields(self, path: str, state: int = 1) -> dict:
         """Inventory LASSO fields at one 1-based state, stored axis sizes and bounded user-ID samples. Missing fields cannot be reconstructed."""
         from lasso.dyna import ArrayType
-        source = self.settings.input_path(path)
-        db, _ = selected_database(source, [state], ArrayType.get_state_array_names())
-        fields = []
-        for key, value in db.arrays.items():
-            try:
-                domain = field_domain(key)
-            except ValueError:
-                continue
-            entry = {"field": key, "domain": domain, "shape": list(value.shape),
-                     "component_frame": "as_stored; no coordinate transformation"}
-            try:
-                if domain != "global":
-                    uids = result_ids(db.arrays, domain, value.shape[1])
-                    entry.update(id_sample=[int(i) for i in uids[:50]], trailing_axis_sizes=list(value.shape[2:]))
-                else:
-                    entry["trailing_axis_sizes"] = list(value.shape[1:])
-                entry["extractable"] = True
-            except (ValueError, KeyError, IndexError) as exc:
-                entry.update(extractable=False, reason=str(exc))
-            fields.append(entry)
-        return {"backend": "lasso", "state": state, "time": float(db.arrays["timesteps"][0]), "fields": fields,
-                "selection": "slot indices are 1-based stored indices; no shell top/bottom or material-history meaning inferred"}
+
+        from .domain.results.family import reading_family
+
+        plan = self._result_plan(path)
+        source = plan.source
+        with self._guard(), reading_family(source, guard=plan.guard):
+            db, _ = selected_database(source, [state], ArrayType.get_state_array_names())
+            fields = []
+            for key, value in db.arrays.items():
+                try:
+                    domain = field_domain(key)
+                except ValueError:
+                    continue
+                entry = {"field": key, "domain": domain, "shape": list(value.shape),
+                         "component_frame": "as_stored; no coordinate transformation"}
+                try:
+                    if domain != "global":
+                        uids = result_ids(db.arrays, domain, value.shape[1])
+                        entry.update(id_sample=[int(i) for i in uids[:50]], trailing_axis_sizes=list(value.shape[2:]))
+                    else:
+                        entry["trailing_axis_sizes"] = list(value.shape[1:])
+                    entry["extractable"] = True
+                except (ValueError, KeyError, IndexError) as exc:
+                    entry.update(extractable=False, reason=str(exc))
+                fields.append(entry)
+            return {"backend": "lasso", "state": state, "time": float(db.arrays["timesteps"][0]), "fields": fields,
+                    "selection": "slot indices are 1-based stored indices; no shell top/bottom or material-history meaning inferred"}
 
     def extract_d3plot_field(self, path: str, field: str, states: list[StrictInt], units: str,
                              entity_ids: list[StrictInt] | None = None,

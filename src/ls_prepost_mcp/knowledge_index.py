@@ -17,6 +17,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from .keyword_documentation import KeywordField, KeywordWithoutFields, fieldless_review
+from .knowledge_results import ReferenceResults
 
 CATEGORIES = frozenset(("command", "api", "keyword", "user_guide", "recipe", "known_issue"))
 PUBLIC_LICENSES = frozenset(("MIT", "Apache-2.0", "BSD-3-Clause", "CC0-1.0"))
@@ -26,6 +27,8 @@ ENGLISH_STOPWORDS = frozenset((
     "a", "an", "the", "of", "to", "in", "on", "at", "for", "and", "or", "is", "are", "be", "it", "its",
     "how", "what", "which", "where", "why", "do", "does", "can", "i", "my", "with", "by", "from", "this", "that"))
 SIBILANT_ENDINGS = ("s", "x", "z", "ch", "sh")
+MAX_QUERY_CONCEPTS = 32
+API_TOKENIZATION = "identifier-parts-v2"
 
 
 def _cleanup_owned_temp(path, original):
@@ -117,17 +120,21 @@ def terms(text):
     return list(dict.fromkeys(result))
 
 
+def _identifier_parts(identifier):
+    """Split underscores first; plural acronyms such as IDs stay whole."""
+    return [word.casefold() for part in identifier.split("_") for word in re.findall(
+        r"[A-Z]{2,}s(?=[A-Z0-9]|$)|[A-Z]+(?=[A-Z][a-z]|[0-9]|$)|[A-Z]?[a-z]+|[0-9]+", part)]
+
+
 def _api_terms(text):
     """Index API identifiers intact plus case/underscore word boundaries.
 
-    Source text, document identity and query normalization remain unchanged.
+    Source text and document identity remain unchanged. Queries share these boundaries.
     Acronyms stay whole: SCLGetData -> SCL/Get/Data, not S/C/L.
     """
     expanded = []
     for identifier in re.findall(r"[A-Za-z][A-Za-z0-9_]*", text):
-        words = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1 \2", identifier)
-        words = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", words)
-        expanded.extend(terms(words))
+        expanded.extend(_identifier_parts(identifier))
     return list(dict.fromkeys([*terms(text), *expanded]))
 
 
@@ -183,6 +190,10 @@ def repository_documents(root=REPOSITORY):
     for path in sorted((root / "src/ls_prepost_mcp/native/recipes").glob("**/recipe.yaml")):
         relative = path.relative_to(root).as_posix()
         yield from chunks(path, source_id=relative, category="recipe", license="MIT", visibility="public", locator="repo://" + relative)
+    if (root / "src/ls_prepost_mcp/data/model_recipes.json").exists():
+        from .model_recipes import knowledge_documents
+
+        yield from knowledge_documents(root)
 
 
 def fieldless_document(record):
@@ -195,6 +206,29 @@ def fieldless_document(record):
         meaning, review.get("note", "")) if part)
     return Document("keyword_docs:" + record.entity_key, "keyword", record.entity_key, text,
                     "keyword_docs://" + record.entity_key, "MIT", "public", record.version)
+
+
+def _search_text(row):
+    """Search registry functionality, keeping complete attributed JSON in documents.
+
+    Provider/version/evidence metadata describes provenance, not recipe actions.
+    Keep the full parameter schema searchable, including names, choices and help.
+    Invalid structured source data must fail rather than expose metadata as a fallback.
+    """
+    if row.source_id != "model-recipe-registry" or row.category != "recipe":
+        return row.text
+    try:
+        payload = json.loads(row.text)
+    except ValueError as error:
+        raise ValueError("Invalid model recipe search JSON") from error
+    if (not isinstance(payload, dict) or not isinstance(payload.get("id"), str)
+            or not isinstance(payload.get("description"), str) or not isinstance(payload.get("tags"), list)
+            or any(not isinstance(tag, str) for tag in payload["tags"])
+            or not isinstance(payload.get("parameters"), dict)
+            or payload.get("keyword") is not None and not isinstance(payload["keyword"], str)):
+        raise ValueError("Invalid model recipe search semantic fields")
+    return "\n".join([payload["id"], payload["description"], payload.get("keyword") or "", *payload["tags"],
+                      json.dumps(payload["parameters"], ensure_ascii=False, sort_keys=True)])
 
 
 def build_index(destination, documents, fields=(), fieldless=()):
@@ -245,7 +279,7 @@ def build_index(destination, documents, fields=(), fieldless=()):
             db.execute("CREATE INDEX keyword_lookup ON keyword_fields(entity_key,field)")
             db.execute("CREATE TABLE keyword_without_fields (document_id TEXT PRIMARY KEY, entity_key TEXT UNIQUE, provider_structure TEXT, card_kinds TEXT, verdict TEXT, review TEXT)")
             db.execute("CREATE TABLE metadata (schema_version INTEGER, api_tokenization TEXT)")
-            db.execute("INSERT INTO metadata VALUES (2, 'identifier-parts-v1')")
+            db.execute("INSERT INTO metadata VALUES (2, ?)", (API_TOKENIZATION,))
             seen = set()
             for row in rows:
                 data = asdict(row)
@@ -257,7 +291,7 @@ def build_index(destination, documents, fields=(), fieldless=()):
                 digest = hashlib.sha256(row.text.encode()).hexdigest()
                 db.execute("INSERT INTO documents VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (ident, *data.values(), digest))
                 tokens = _api_terms if row.category == "api" else terms
-                db.execute("INSERT INTO search_terms VALUES (?,?)", (ident, " ".join(tokens(row.title + " " + row.text))))
+                db.execute("INSERT INTO search_terms VALUES (?,?)", (ident, " ".join(tokens(row.title + " " + _search_text(row)))))
                 record = fieldless_map.get(row.title)
                 if record and fieldless_rows[row.title] is row:
                     db.execute("INSERT INTO keyword_without_fields VALUES (?,?,?,?,?,?)",
@@ -375,37 +409,58 @@ def plan_query(query):
     terms (matched as Chinese or as their English phrases) and unmatched Chinese text.
     """
     entries, stopwords = glossary()
-    latin = [value for value in terms(query) if not value.startswith("zh_")]
-    content = [value for value in latin if value not in ENGLISH_STOPWORDS]
-    latin = content or latin
-    concepts, expansion, fallback, highlights = [], [], [], set(latin)
+    identifiers = list(dict.fromkeys(re.findall(r"[A-Za-z0-9_]+", query)))
+    content = [value for value in identifiers if value.casefold() not in ENGLISH_STOPWORDS]
+    identifiers = content or identifiers
+    latin = [value.casefold() for value in identifiers]
+    concepts, expansion, fallback = [], [], []
+    concept_expansions, concept_highlights = {}, {}
     for run in re.findall(r"[\u3400-\u9fff]+", query):
         fallback.extend(run[i:i + 2] for i in range(len(run) - 1))
         for kind, text in _segment(run, entries, stopwords):
             if kind == "term":
                 english = [_phrase_expression(phrase) for phrase in entries[text]]
                 options = [_chinese_expression(text)] + [expression for expression, _ in english if expression]
-                concepts.append("(" + " OR ".join("(" + option + ")" for option in options) + ")")
+                concept = "(" + " OR ".join("(" + option + ")" for option in options) + ")"
+                concepts.append(concept)
                 expansion.append(dict(term=text, english=list(entries[text])))
-                highlights.add(text)
-                highlights.update(word for _, words in english for word in words)
+                concept_expansions[text] = concept
+                concept_highlights.setdefault(concept, set()).update([text, *(word for _, words in english for word in words)])
             elif kind == "rest" and len(text) > 1:
-                concepts.append("(" + " OR ".join(_quote("zh_" + text[i:i + 2]) for i in range(len(text) - 1)) + ")")
-                highlights.add(text)
+                concept = "(" + " OR ".join(_quote("zh_" + text[i:i + 2]) for i in range(len(text) - 1)) + ")"
+                concepts.append(concept)
+                concept_highlights.setdefault(concept, set()).add(text)
     if not concepts and fallback:
         concepts = ["(" + " OR ".join(_quote("zh_" + gram) for gram in dict.fromkeys(fallback)) + ")"]
     if not concepts:
         runs = re.findall(r"[\u3400-\u9fff]", query)
         concepts = ["(" + " OR ".join(_quote("zh_" + char) for char in dict.fromkeys(runs)) + ")"] if runs else []
     # Coverage counts distinct concepts, not how many times the user repeats
-    # one term. Bound SQL expression growth without discarding unique concepts.
+    # one term. Unique concepts must ALSO be bounded: each adds a MATCH scan
+    # and a coverage check per candidate document, even in a 1000-char query.
     concepts = list(dict.fromkeys(concepts))
-    expansion = list({item["term"]: item for item in expansion}.values())
+    concept_total = len(concepts)
+    concepts = concepts[:MAX_QUERY_CONCEPTS]
+    expansion = [item for item in {item["term"]: item for item in expansion}.values()
+                 if concept_expansions[item["term"]] in concepts]
+    highlights = set(latin)
+    highlights.update(word for identifier in identifiers for word in _identifier_parts(identifier))
+    for concept in concepts:
+        highlights.update(concept_highlights.get(concept, ()))
     entities = [match.upper() for match in re.findall(r"\*([A-Za-z][A-Za-z0-9_/-]*)", query)]
-    return dict(latin=" AND ".join(_word_expression(value) for value in latin),
+    expressions = []
+    for identifier in identifiers:
+        original = identifier.casefold()
+        parts = _identifier_parts(identifier)
+        expression = _word_expression(original)
+        if parts and parts != [original]:
+            expression = "(" + expression + " OR (" + " AND ".join(_word_expression(word) for word in parts) + "))"
+        expressions.append(expression)
+    return dict(latin=" AND ".join(expressions),
                 literal=" AND ".join(_quote(value) for value in latin), concepts=concepts,
                 expansion=expansion, entities=["*" + entity for entity in dict.fromkeys(entities)],
-                highlights=_highlight_forms(highlights))
+                highlights=_highlight_forms(highlights), concepts_truncated=concept_total > len(concepts),
+                concepts_total=concept_total, concept_limit=MAX_QUERY_CONCEPTS)
 
 
 def _highlight_forms(words):
@@ -447,6 +502,11 @@ def _snippet(text, query, highlights, width=600):
     return text[begin:begin + width]
 
 
+def _unsearched_results():
+    return ReferenceResults(diagnostics=dict(search_executed=False, reason="no_searchable_terms",
+        schema_version=None, index_tokenization=None, expected_index_tokenization=API_TOKENIZATION, warnings=[]))
+
+
 def search_index(path, query, *, category=None, limit=10, include_private=False, keyword_filter=None):
     if not isinstance(query, str) or not query.strip() or len(query) > 1000 or type(limit) is not int or not 1 <= limit <= 50:
         raise ValueError("Provide a bounded query and limit 1..50")
@@ -460,20 +520,32 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
                 or keyword_filter[1] is not None and not isinstance(keyword_filter[1], str)):
             raise ValueError("Structured keyword lookup requires a keyword prefix and optional field")
     if not terms(query):
-        return []
+        return _unsearched_results()
     plan = plan_query(query)
     latin_expression = plan["latin"]
     chinese_expression = " OR ".join(plan["concepts"])
     if not latin_expression and not chinese_expression:
-        return []
+        return _unsearched_results()
     mixed = bool(latin_expression and chinese_expression)
     expression = ("(" + latin_expression + ") OR (" + chinese_expression + ")"
                   if mixed else latin_expression or chinese_expression)
     uri = Path(path).resolve(strict=True).as_uri() + "?mode=ro"
     with closing(sqlite3.connect(uri, uri=True)) as db:
         db.row_factory = sqlite3.Row
+        db.execute("BEGIN")  # Bind format diagnostics and rows to the same readonly snapshot.
         if db.execute("SELECT schema_version FROM metadata").fetchone()[0] != 2:
             raise ValueError("Unsupported knowledge index schema")
+        columns = {row[1] for row in db.execute("PRAGMA table_info(metadata)")}
+        tokenization = db.execute("SELECT api_tokenization FROM metadata").fetchone()[0] if "api_tokenization" in columns else "legacy"
+        tokenization = tokenization or "legacy"
+        index_warnings = []
+        if tokenization != API_TOKENIZATION:
+            index_warnings.append("API identifier tokenization is outdated; explicitly rebuild the reference index for complete identifier recall")
+            logging.getLogger(__name__).warning(index_warnings[0])
+        diagnostics = dict(search_executed=True, schema_version=2, index_tokenization=tokenization,
+                           expected_index_tokenization=API_TOKENIZATION, warnings=list(index_warnings),
+                           concepts_truncated=plan["concepts_truncated"], concepts_total=plan["concepts_total"],
+                           concepts_used=len(plan["concepts"]), concept_limit=plan["concept_limit"])
         if keyword_filter is None:
             sql = "SELECT documents.*, bm25(search_terms) AS rank"
             params = []
@@ -485,7 +557,10 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
             else:
                 sql += ", 0 AS query_priority"
             # An explicitly named *KEYWORD outranks concept coverage; bm25 only breaks ties.
-            coverage = " + ".join("(documents.id IN (SELECT id FROM search_terms WHERE search_terms MATCH ?))"
+            # Coverage belongs to the matched FTS row. Integer rowids keep the
+            # materialized membership sets compact; 32 sets of SHA256 text IDs
+            # otherwise cause large temporary B-trees on dense matches.
+            coverage = " + ".join("(search_terms.rowid IN (SELECT rowid FROM search_terms WHERE search_terms MATCH ?))"
                                   for _ in plan["concepts"]) or "0"
             params += plan["concepts"]
             sql += ", " + coverage + " AS coverage"
@@ -547,6 +622,11 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
         text = data.pop("text")
         data["snippet"] = _snippet(text, query, plan["highlights"])
         data["query_expansion"] = plan["expansion"]
+        data["index_tokenization"] = tokenization
+        if index_warnings:
+            data["warnings"] = list(index_warnings)
+        data.update(concepts_truncated=plan["concepts_truncated"], concepts_total=plan["concepts_total"],
+                    concepts_used=len(plan["concepts"]), concept_limit=plan["concept_limit"])
         data.update(status="reference_unverified", executable=False, private=data["visibility"] == "private")
         if data["category"] == "recipe":
             proof = recipe_verification(text)
@@ -561,7 +641,7 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
                 field[key] = json.loads(field[key])
             data["keyword_field"] = field
         results.append(data)
-    return results
+    return ReferenceResults(results, diagnostics=diagnostics)
 
 
 def recipe_verification(text):

@@ -4,16 +4,20 @@ from __future__ import annotations
 import logging
 import math
 import os
+import re
 from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass
+from numbers import Complex, Number, Real
 from pathlib import Path
 
 from . import lists, persist, references, scope, tree
+from ._identity import exact_integer
 from .blocks import Block, SourceFile, make_blocks
 from .fields import FieldError, FieldSlot, format_value, is_free_format, parse_number, read_text, write_text
 from .includes import identity
 from .layouts import RowMap
+from .matching import scalar_equal
 from .parameters import field_expression, reference, resolve_field, validate_expression_assignment
 from .schema import FieldInfo, Layout, Unsupported, block_format
 from .schema import layout as block_layout
@@ -200,7 +204,8 @@ class KeywordDeck:
             groups = ([(None, lay.fields)] if lay.fields else []) + (list(lay.rows.items()) if lay.key else [])
             for row, infos in groups:
                 by_name = {info.name: info for info in infos}
-                if all(k.lower() in by_name and _equal(self._value(block, by_name[k.lower()]).value, v)
+                if all(k.lower() in by_name and scalar_equal(self._value(block, by_name[k.lower()]).value, v,
+                                                             by_name[k.lower()].kind, mode="find", abs_tol=1e-30)
                        for k, v in criteria.items()):
                     found.append((block, row))
         return found
@@ -213,8 +218,32 @@ class KeywordDeck:
             validate_expression_assignment(block.name, block.data(), info.slot.line, str(value), self.lookup(block))
         width = info.slot.width if info.slot.token is None else 40
         ref = (isinstance(value, str) and info.kind != "str" and field_expression(value) is not None)
+        numeric = resolve_field(value, self.lookup(block)) if ref else value
+        if info.kind in ("int", "float"):
+            blank = isinstance(numeric, str) and not numeric.strip()
+            if blank:
+                numeric = None  # A deliberate blank still requests the keyword's default.
+            elif info.kind == "int":
+                if isinstance(numeric, str) and re.fullmatch(r"[+-]?[0-9]+", numeric.strip()) is None:
+                    raise FieldError(f"Integer field {info.name!r} requires integer text or an exact numeric scalar")
+                numeric = exact_integer(numeric, f"Integer field {info.name!r}")
+            else:
+                if isinstance(numeric, str):
+                    numeric = parse_number(numeric)
+                if isinstance(numeric, bool):
+                    raise FieldError("Boolean values are not LS-DYNA field values")
+                if not isinstance(numeric, Number) or (isinstance(numeric, Complex) and not isinstance(numeric, Real)):
+                    raise FieldError(f"Float field {info.name!r} requires a real numeric scalar")
+                try:
+                    finite = math.isfinite(float(numeric))
+                except (TypeError, ValueError, OverflowError) as error:
+                    raise FieldError(f"Float field {info.name!r} requires a finite real scalar") from error
+                if not finite:
+                    raise FieldError("Non-finite values cannot be written")
+        # Validate the new row key before touching memory. A blank or invalid
+        # identifier must not leave a partially edited AST if int() would fail.
+        check_row = exact_integer(numeric, "Row identity") if lay.key and name.lower() == lay.key and not ref else row
         if ref:
-            resolve_field(value, self.lookup(block))  # raises FieldError for undefined names
             text, exact = value.strip(), True
         else:
             if info.kind == "str":
@@ -226,7 +255,6 @@ class KeywordDeck:
         index = info.slot.line
         before = block.lines[index]
         block.lines[index] = write_text(before, info.slot, text, "left" if info.kind == "str" else "right")
-        check_row = int(value) if lay.key and name.lower() == lay.key and not ref else row
         # A value inside a table row cannot change the table structure: re-read the cell.
         # Anything else (card activity, row keys) is verified with a fresh layout.
         quick = isinstance(lay.rows, RowMap) and row is not None and name.lower() != lay.key
@@ -435,11 +463,3 @@ def _matches(name: str, pattern: str) -> bool:
     if name == pattern:
         return True
     return name.startswith(pattern + "_") and name[len(pattern) + 1:] in _OPTION_SUFFIXES
-
-
-def _equal(actual: object, expected: object) -> bool:
-    if isinstance(expected, str) or isinstance(actual, str):
-        return str(actual).strip().lower() == str(expected).strip().lower()
-    if actual is None or expected is None:
-        return actual is expected
-    return math.isclose(float(actual), float(expected), rel_tol=1e-9, abs_tol=1e-30)
