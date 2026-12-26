@@ -228,7 +228,9 @@ function chart(id, columns) {
   const x = i => left + (right-left)*ratio(rows[i][0],first,last);
   const y = value => bottom - (bottom-top)*ratio(value,lo,hi);
   for (let i=0; i<=4; ++i) {
-    const t=i/4, value=lo*(1-t)+hi*t, pos=y(value);
+    const t=i/4, raw=lo*(1-t)+hi*t;
+    // Label a grid line within one pixel of the zero axis at zero. Keep raw samples intact.
+    const value=Math.abs(y(raw)-y(0))<1 ? 0 : raw, pos=y(value);
     svg(root,'line',{x1:left,x2:right,y1:pos,y2:pos,class:'grid'});
     svg(root,'text',{x:left-8,y:pos+4,'text-anchor':'end'},fmt(value,4));
   }

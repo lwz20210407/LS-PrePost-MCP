@@ -8,13 +8,16 @@ import argparse
 import importlib.metadata
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from ls_prepost_mcp.config import Settings
+from ls_prepost_mcp.domain.model import access, preflight_includes
+from ls_prepost_mcp.domain.model.includes import is_network
 from ls_prepost_mcp.domain.results.lasso_backend import overview
 from ls_prepost_mcp.jobs import atomic_json
 from ls_prepost_mcp.service import Service
 from tools.fetch_corpus import digest, entries, io_root, load_registry, plain_path, read_catalogs, resolve
+from tools.keyword_diagnostics import source_diagnostics
 from tools.native_regression import execution_identity
 from tools.public_corpus_manifest import case_family, verify_case_inputs
 from tools.public_corpus_preflight import directory_snapshot, input_classification, input_tree
@@ -40,9 +43,12 @@ def state_comparison(native, reader):
     return result
 
 
+def registered_cases():
+    return json.loads((ROOT / "tests/corpus/public_cases.json").read_text(encoding="utf8"))["cases"]
+
+
 def resolve_case(case_id, root):
-    cases = json.loads((ROOT / "tests/corpus/public_cases.json").read_text(encoding="utf8"))["cases"]
-    case = next(c for c in cases if c["id"] == case_id)
+    case = next(c for c in registered_cases() if c["id"] == case_id)
     registry = load_registry()
     catalog, manifests = read_catalogs(registry, root)
     base = resolve(entries(registry)[case["corpus"]], root)
@@ -88,53 +94,133 @@ def diagnose(service, source, kind, *, run_native):
     return record
 
 
-def preservation(identities, listing):
+def _input_directories(paths):
+    """Local decks only need the immediate entries of directories containing inputs."""
+    return {p: sorted(child.name for child in p.iterdir()) for p in {path.parent for path in paths}}
+
+
+def preservation(identities, listing, *, snapshot=directory_snapshot, guard=None):
     result = dict(originals_unchanged=None, directory_listing_unchanged=None)
     if identities:
         try:
+            if guard:
+                for path in identities:
+                    guard(path)
+                    guard(path.parent)
             result["originals_unchanged"] = all(digest(p) == sha for p, sha in identities.items())
-            result["directory_listing_unchanged"] = directory_snapshot(identities) == listing
+            result["directory_listing_unchanged"] = snapshot(identities) == listing
         except OSError as exc:
             result.update(originals_unchanged=False, preservation_error=str(exc))
     return result
 
 
+def dependency_versions():
+    result = {}
+    for name in ("lasso-python", "numpy", "pydantic", "ansys-dyna-core"):
+        try:
+            result[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            result[name] = None
+    return result
+
+
+def keyword_preflight(record, source, identities, roots):
+    tree = record["input_tree"]
+    if not tree["ok"] or any(p["kind"] == "ambiguous" for p in tree["problems"]):
+        return
+    if any(p.get("hint") == "placeholder" for p in tree["problems"]):
+        record["preflight"] = "input_placeholder"
+        return
+    if any(f["role"] == "opaque" for f in tree["files"]):
+        return
+    record["input_diagnostics"] = source_diagnostics(source, identities, roots)
+    # Apply the same snapshot gate to ordinary and transformed trees, without launching LS-PrePost.
+    if tree["unsupported_native_variants"] not in ([], ["*INCLUDE_TRANSFORM"]):
+        return
+    try:
+        admitted = Settings(roots[0], allowed_roots=roots).native_keyword_report(source)
+    except (OSError, ValueError) as exc:
+        record["snapshot_rejection"] = str(exc)
+        record["preflight"] = "input_snapshot_rejected"
+        return
+    if admitted["tree_sha256"] != tree["tree_sha256"]:
+        raise ValueError("Keyword tree changed after preflight")
+    if tree["unsupported_native_variants"]:
+        record["preflight"] = "transform_requires_round_trip"
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", required=True, choices=CASE_IDS)
+    selection = parser.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--case", help="Registered keyword case or extra-result-03")
+    selection.add_argument("--model", type=Path, help="Offline deck with includes below its parent")
     parser.add_argument("--corpus-root", type=Path, default=os.environ.get("LSPP_CORPUS_DIR"))
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--run-native", action="store_true")
     parser.add_argument("--executable", type=Path)
     args = parser.parse_args(argv)
-    if args.corpus_root is None:
+    if args.case is not None and args.case not in CASE_IDS and not any(
+        c["id"] == args.case and c["kind"] == "keyword" for c in registered_cases()
+    ):
+        parser.error("Unknown or unsupported case")
+    if args.model is None and args.corpus_root is None:
         parser.error("Set --corpus-root or LSPP_CORPUS_DIR")
+    if (args.run_native or args.executable) and args.case not in CASE_IDS:
+        parser.error("This source is available for offline diagnostics only")
     if args.run_native and args.executable is None:
         parser.error("--run-native requires --executable and a scheduled headless window")
+    if args.model and (is_network(str(args.model)) or PureWindowsPath(args.model).is_reserved()):
+        parser.error("Use a local keyword file")
+    if args.model:
+        source = args.model.resolve(strict=True)
+        if not source.is_file():
+            parser.error("Use a local keyword file")
+        root = source.parent
+    else:
+        root = args.corpus_root.resolve()
     output = args.output.resolve()
-    if output.is_relative_to(ROOT) or output.is_relative_to(args.corpus_root.resolve()):
+    if output.is_relative_to(ROOT) or output.is_relative_to(root):
         parser.error("Output must stay outside the repository and corpus")
     output.mkdir(parents=True, exist_ok=False)
     record = dict(case=args.case, scope="Diagnostic evidence, not acceptance", status="diagnostic_error",
                   execution_context=execution_identity(report_directory=output),
-                  dependencies={p: importlib.metadata.version(p) for p in ("lasso-python", "numpy", "pydantic")})
+                  dependencies=dependency_versions())
     identities, listing = {}, None
+    roots = (root,) if args.model else (root / "public-keyword", root / "public-results")
+    guard = access.root_guard(roots)
+    snapshot = _input_directories if args.model else directory_snapshot
     try:
-        case, source, tree, identities, manifests = resolve_case(args.case, io_root(args.corpus_root))
-        listing = directory_snapshot(identities)
+        if args.model:
+            case, manifests = {"kind": "keyword", "corpus": None}, []
+            with access.confined(guard):
+                bounded = preflight_includes(source, max_references=20_000)
+            if any(p["kind"] == "reference_limit" for p in bounded["problems"]):
+                raise ValueError("Local model exceeds the INCLUDE reference limit")
+            tree, identities = input_tree(source, [source], keyword=True, allowed_roots=roots)
+            if tree["tree_sha256"] != bounded["tree_sha256"]:
+                raise ValueError("Local model changed during preflight")
+        else:
+            case, source, tree, identities, manifests = resolve_case(args.case, io_root(root))
+        listing = snapshot(identities)
         record.update(corpus=case["corpus"], input_tree=tree, external_manifests=manifests,
                       preflight=input_classification(tree))
-        if record["preflight"] != "preflight_ok_requires_native_diagnosis":
+        record["native_requested"] = args.run_native
+        if case["kind"] == "keyword":
+            keyword_preflight(record, source, identities, roots)
+        if record["preflight"] not in ("preflight_ok_requires_native_diagnosis", "transform_requires_round_trip"):
             record["status"] = "input_limited"
+        elif case["kind"] == "keyword" and not args.run_native:
+            diagnostics = record.get("input_diagnostics", {})
+            record["status"] = "offline_only" if diagnostics.get("status") == "no_findings" else "needs_review"
         else:
             service = Service(Settings(output / "jobs", args.executable,
-                                       (plain_path(args.corpus_root.resolve()), output), timeout=120))
+                                       (plain_path(root), output), timeout=120))
             record.update(diagnose(service, source, case["kind"], run_native=args.run_native))
     except Exception as exc:
         record["error"] = dict(type=type(exc).__name__, message=str(exc))
         raise
     finally:
-        record.update(preservation(identities, listing))
+        record.update(preservation(identities, listing, snapshot=snapshot, guard=guard))
         if record["originals_unchanged"] is False or record["directory_listing_unchanged"] is False:
             record["status"] = "input_preservation_failed"
         atomic_json(output / "diagnostic.json", record)

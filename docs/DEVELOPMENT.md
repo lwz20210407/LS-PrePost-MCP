@@ -63,6 +63,17 @@ capabilities.json 与 development_plan.json 目前仍被运行时路由读取，
 原生错误与规避集中维护在 [KNOWN_ISSUES](KNOWN_ISSUES.md)。不得隐式修改安装配置、UAC、全局快捷键或覆盖用户源模型。
 ## I04 统一验收入口
 
+[冲击结果工作流](decisions/evidence/i04-public-matrix/report.md)演示一次真实 MCP 调用链，核对末态存活实体、峰值和曲线。文中分列原生对照与离线计算、公开案例和默认测试的跳过原因。
+
+只定位输入问题时，在已安装项目依赖且 `PYTHONPATH` 包含项目根和 `src` 的环境运行以下任一命令。每次指定新的外部输出目录。登记案例从 `LSPP_CORPUS_DIR` 加载并核对清单，独立模型把访问限制在主文件所在目录及其子目录。
+
+```powershell
+python -m tools.diagnose_public_corpus --case extra-keyword-066 --output "$env:DIAGNOSTIC_OUT"
+python -m tools.diagnose_public_corpus --model "$env:MODEL" --output "$env:MODEL_DIAGNOSTIC_OUT"
+```
+
+查看 `diagnostic.json` 的 `input_tree.problems`、`input_diagnostics.issues`、`include_edges` 和 `limitations`。检查范围包括参数定义与曲线点、SALEFAC 的源网格号、结构和 ICFD 共用的部件号。具名布局需要 PyDYNA，无法核对时保留缺项。退出码 1 提示复核输入、范围或执行错误。离线退出码 0 只说明已覆盖的检查未发现问题。变换仍需实际重开验证。新增入口均不启动原生程序。
+
 检查带变换的 INCLUDE 模型时，先按[双实例壳板报告](decisions/evidence/i04-transform-batch/report.md)串行运行自有例。入口只需要一个选定的无图形安装与对应配置。外部案例另用 `tests/test_public_corpus_native.py`，与诊断入口共享同一套清单校验。输入根目录以外的文件、漏登记或内容变化均停止运行。
 
 `tests/test_native_acceptance.py` 自动收集当前全部 55 个 tools/run_* 脚本，保留原脚本的工程正反例断言。program_acceptance 的 batch/GUI 和 parameter_study 的 file/GUI 分开，得到 57 个用例。普通 pytest 只收集并跳过它们。先运行 `pytest tests/test_native_acceptance.py --collect-only -q` 查看用例 ID。

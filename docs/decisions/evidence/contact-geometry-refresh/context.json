@@ -50,13 +50,13 @@
       "report_sha256_lf": "89f65aebd2e7b6e7b72bf155611c08c0cdce48b9014c4befbcaaa47ae8dce3a1"
     },
     "P04": {
-      "path": "docs/decisions/evidence/include-transform-source-refresh/p04-membership/evidence.json",
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p04-membership-forces/evidence.json",
       "product_sources": 13,
       "state": "actual_capture_archived",
-      "actual_git_revision": "abcf22023311222e9d8dcf0f75d475f5fe6831ae",
-      "source_snapshot_sha256": "dcc4c8b6f8e1c2170039b92489b64cb3e8e3f96e56380502656da7c39b4ff2dd",
-      "sha256_lf": "995464ac07e94ee2d0b04e97b5ecba2f7c901f56939b35a9878bcf5cb39adf81",
-      "report_sha256_lf": "1bc2cfa7ab44b5f3b330108fb33360edc1026e40a13ba137d45826c036d4a4fb"
+      "actual_git_revision": "7839b8b50921f477218a1d172d1c2895240c6ed4",
+      "source_snapshot_sha256": "f9c4569b0c477d0475404160e0bb58438be74a28f6d0d2e8241030a7c1cad392",
+      "sha256_lf": "07ca26a3ffca3766e69061dc5b3b7f31c7450f75e7f397a1838066f700740036",
+      "report_sha256_lf": "c5eb817671ca33fa2c17b9bd6decc91c8d462ac163c8dd70f0332c9220b5aad8"
     },
     "P10": {
       "path": "docs/decisions/evidence/include-transform-source-refresh/p10-control-410/evidence.json",
@@ -225,6 +225,14 @@
     }
   },
   "current_mesh_readback": {
+    "path": "docs/decisions/evidence/force-source-refresh/p08-mesh",
+    "actual_git_revision": "7839b8b50921f477218a1d172d1c2895240c6ed4",
+    "source_snapshot_sha256": "f9c4569b0c477d0475404160e0bb58438be74a28f6d0d2e8241030a7c1cad392",
+    "selected_sources": 62,
+    "evidence_sha256_lf": "374de421d56eadd85421a514e01cba48526a290dbff7119f0b1fc6339e4cf3b8",
+    "report_sha256_lf": "f2c4d7733f74a2e190aabfe2ccdda27e3e77c96c458c73315c015cdca51ea491"
+  },
+  "previous_mesh_readback_before_force": {
     "path": "docs/decisions/evidence/include-transform-source-refresh/p08-mesh",
     "actual_git_revision": "abcd445cfe4ace89ef6d464e67a80e1cb4815080",
     "source_snapshot_sha256": "5122e753a225df42bfbdcbd4b9ef1b55d76e1471196113370dae81cc768a1314",
@@ -410,6 +418,17 @@
       "report_sha256_lf": "b043c9fba1fe783cad954937a5d331ecbe02e68d8b53710490edd9e9f977f038",
       "source_snapshot_sha256": "dcc4c8b6f8e1c2170039b92489b64cb3e8e3f96e56380502656da7c39b4ff2dd",
       "test_sources": 4
+    }
+  },
+  "previous_current_before_force": {
+    "P04": {
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p04-membership/evidence.json",
+      "product_sources": 13,
+      "state": "actual_capture_archived",
+      "actual_git_revision": "abcf22023311222e9d8dcf0f75d475f5fe6831ae",
+      "source_snapshot_sha256": "dcc4c8b6f8e1c2170039b92489b64cb3e8e3f96e56380502656da7c39b4ff2dd",
+      "sha256_lf": "995464ac07e94ee2d0b04e97b5ecba2f7c901f56939b35a9878bcf5cb39adf81",
+      "report_sha256_lf": "1bc2cfa7ab44b5f3b330108fb33360edc1026e40a13ba137d45826c036d4a4fb"
     }
   }
 }

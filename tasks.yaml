@@ -234,7 +234,7 @@ tasks:
       - typed writes源1289重新验证同ce76构建、自有单文件四节点三sets成员仅413单次1进程，实际private配置input与global被动观察分开；旧01a/950/d139对象不改，ADD顺序仍false，不外推Include/其他构建或完整顺序验收
       - 具名完整node_ids与四项internal_id/user_id排序位置及双向回环先闭合，再按该构建已存静态路径验证集合槽位；01a新单次native三成员一致、LIST/Gen顺序一致、ADD顺序false，六own与两版本源配置SHA/size/mtime守卫通过，整体仍partial
       - 内部审阅修复 range 尾项/超字段静默丢弃、Node 消费者有损身份与SID近似匹配/比较；精确 d139 相关515通过/1跳过，公开Include四文件1946节点四定义12成员独立L1核对通过，整体保持partial
-    evidence: [src/ls_prepost_mcp/domain/model/node_sets.py, tests/test_node_set_composition.py, tests/test_node_set_review_boundaries.py, tests/test_selector_identity_exact.py, tools/verify_node_set_composition.py, docs/decisions/evidence/p04-node-composition/report.md, tools/verify_node_set_user_ids.py, tests/test_node_set_native_identity.py, tests/test_node_set_native_membership_evidence.py, docs/decisions/evidence/p04-native-membership/report.md, docs/decisions/evidence/p04-typed-writes-refresh/report.md, docs/decisions/evidence/contact-geometry-refresh/p04-membership/report.md, docs/decisions/evidence/include-transform-source-refresh/p04-membership/report.md]
+    evidence: [src/ls_prepost_mcp/domain/model/node_sets.py, tests/test_node_set_composition.py, tests/test_node_set_review_boundaries.py, tests/test_selector_identity_exact.py, tools/verify_node_set_composition.py, docs/decisions/evidence/p04-node-composition/report.md, tools/verify_node_set_user_ids.py, tests/test_node_set_native_identity.py, tests/test_node_set_native_membership_evidence.py, docs/decisions/evidence/p04-native-membership/report.md, docs/decisions/evidence/p04-typed-writes-refresh/report.md, docs/decisions/evidence/contact-geometry-refresh/p04-membership/report.md, docs/decisions/evidence/include-transform-source-refresh/p04-membership/report.md, docs/decisions/evidence/include-transform-source-refresh/p04-membership-forces/report.md]
     acceptance:
       - 节点 / 单元 / Part / Segment 集合可由 Selector（ID、Part、盒、球、平面、外表面）生成
       - 集合成员与 Selector 独立计算结果逐 ID 一致
@@ -333,7 +333,7 @@ tasks:
       - 干净actual8ffc两版各8项、每项typed DataCenter加ordinary keyword export共32个真实headless job通过，非连续user UID/参考坐标/连接/Part归属及未选sentinel逐值核对；不是GUI操作或求解器响应等价
       - source62/完整676文件快照、两readonly profile、指定两global prefs及input目录/原文件/job桥与请求输出守卫前后均通过；只记录指定全局文件被动观测，不宣称整个APPDATA隔离
       - G03/P09共享几何、选择器、质量与Ops变更后，actual clean2911两版八项32job及P04/P05/P12/P10默认31job真实重跑并独立新归档；旧8ffc记录原值保留，不升级大模型性能或完整任务验收
-    evidence: [src/ls_prepost_mcp/domain/model/operations.py, tests/test_mesh_selector_scope.py, tools/verify_p08_mesh_roundtrip.py, tests/data/p08-mesh-roundtrip.json, tests/test_p08_mesh_roundtrip_contract.py, tests/test_p08_mesh_roundtrip_guards.py, tests/test_p08_mesh_roundtrip_native.py, tests/test_p08_mesh_readback_evidence.py, docs/decisions/evidence/p08-mesh-readback/report.md, docs/decisions/evidence/g03-p09-mesh-readback/report.md, docs/decisions/evidence/include-transform-source-refresh/p08-mesh/report.md]
+    evidence: [src/ls_prepost_mcp/domain/model/operations.py, tests/test_mesh_selector_scope.py, tools/verify_p08_mesh_roundtrip.py, tests/data/p08-mesh-roundtrip.json, tests/test_p08_mesh_roundtrip_contract.py, tests/test_p08_mesh_roundtrip_guards.py, tests/test_p08_mesh_roundtrip_native.py, tests/test_p08_mesh_readback_evidence.py, docs/decisions/evidence/p08-mesh-readback/report.md, docs/decisions/evidence/g03-p09-mesh-readback/report.md, docs/decisions/evidence/include-transform-source-refresh/p08-mesh/report.md, docs/decisions/evidence/force-source-refresh/p08-mesh/report.md]
     acceptance:
       - v0.5 范围：平移、旋转、镜像、复制、合并重复节点、法向统一、按范围重编号、删除单元（8 项）各一个 L2 用例
       - 每项：选中实体坐标/连接按预期变化，未选实体逐值不变，引用检查通过
@@ -622,8 +622,8 @@ tasks:
       - "ASCII SPCFORC已有两布局L1读取及4.13/4.10有限具名原生核对；其他构建/格式、多set同节点、global基底/坐标转换、全部真实节点/分量与物理/删除有效性仍未验。native_check显式启用、最多16曲线/源64MiB，host仍256MiB；entity_metadata按完整source列序，用stored_columns对齐"
       - ASCII SLEOUT仅两个已登记布局和三列raw能量有L1对照，其他格式、具名原生对照、接口CID/UI映射及物理总能量未验；数字前导外框记录按有限grammar拒绝，不判为非法LS-DYNA标题
       - extract_database（LASSO，不启动 LSPP）已按存储列名读取 12 类 binout 库，自动合并同目录 MPP 分片；重复 ID（RCFORC 的 side 0/1）按存储列区分。公开 binout（Bolt_B_Explicit、pyansys-heart）的 glstat / rcforc / nodout 与 lasso 直读逐值一致
-      - ASCII RCFORC/SECFORC 保留接触两侧、legend 标题和截面 ac ID 原文参考标记（不推断坐标系）；五份公开文件全部可用列已核对。三向力的旧登记代码在 4.13/4.10 各七项原生对照通过；当前元数据、更多 ASCII 库和力矩/重心等原生对照仍缺
-      - MPP 合并结果与单机结果一致性未验证：公开语料中没有同一模型的 MPP/SMP 成对算例（corpus:mpp_binout）；分片合并只有合成 LSDA 用例
+      - ASCII RCFORC/SECFORC 保留接触侧和截面 ac ID，支持按 XYZ 派生 resultant_force。4.10.11、4.11、4.12、4.13 各完成 15 条三向力曲线和 6 条独立 RCFORC 合力原生对照。更多布局、力矩、重心和完整 binout 原生对照仍缺
+      - 已恢复 Bolt_B_Explicit 真实四分片 binout，在两种 MCP 入口核对接触 2 两侧各 1000 行及冲量。缺少相同工况的 MPP/SMP 成对算例，尚不能验证合并结果与单机结果一致
       - 两份公开 ASCII 力文件已有 2952 个正例时间/数值对照；这不代表 binout 全库的 LSPP/LASSO 一致性，后者仍待完成
       - ASCII MATSUM已接5个具名能量列并在3公共源49460值逐值核对；直接MATSUM原生具名对照、更多布局/列仍缺，eroded_he尚无受支持映射且对应量明确拒绝；不可把共享GLSTAT回归当MATSUM原生证据
       - ASCII NODOUT已具名读取9平动与9原始转动分量，严格T/R配对并按printed节点ID对齐；六登记源转动有L1逐值对照，更多布局、坐标导出和NODOUT具名原生比较仍缺。角度单位/旋转参数化/基底/删除有效性未认证；合法MLP数的非零下溢属float64表示限制，不当源错误或静默填0
@@ -642,6 +642,13 @@ tasks:
       - 新增严格ASCII GLSTAT全局能量/时间步曲线，输入SHA前后绑定；6公开文件28曲线12123值相等。干净be51589及共享扫描后的0fffdda在4.13已登记样本kinetic/internal全101帧各通过；共享原始扫描保留Q12 nullable/wall策略，102项读取与两策略各4320项词法兼容；仅有限L2，不启用通用native_check
     evidence:
       - src/ls_prepost_mcp/domain/results/ascii_forces.py
+      - examples/workflows/force_history.py
+      - examples/workflows/force_report.py
+      - tests/test_force_history.py
+      - tests/test_force_report.py
+      - tests/test_force_resultant.py
+      - docs/decisions/evidence/q06-force-history/report.md
+      - docs/decisions/evidence/q06-force-refresh/spcforc-native/report.md
       - tests/test_ascii_force_database.py
       - tests/test_ascii_force_corpus.py
       - docs/decisions/evidence/q06-ascii-forces/report.md
@@ -1272,6 +1279,14 @@ infrastructure:
       - docs/decisions/evidence/i04-current-public100/report.md
       - tests/test_d3plot_time_validation.py
       - docs/decisions/evidence/i04-diagnostics/report.md
+      - docs/decisions/evidence/i04-public-matrix/report.md
+      - docs/decisions/evidence/i04-public-matrix/cases.json
+      - docs/decisions/evidence/i04-public-matrix/source-diagnostics.json
+      - docs/decisions/evidence/i04-public-matrix/solid-peak.json
+      - examples/workflows/solid_peak_history.py
+      - tests/test_solid_peak_history.py
+      - tools/keyword_diagnostics.py
+      - tests/test_keyword_diagnostics.py
       - tools/diagnose_public_corpus.py
       - tests/test_public_corpus_diagnostics.py
       - docs/decisions/evidence/i04/report.md
@@ -1399,6 +1414,7 @@ infrastructure:
       - docs/decisions/evidence/i09-nodout-rotation-refresh/report.md
       - docs/decisions/evidence/i09-pr151-recovery-refresh/report.md
       - docs/decisions/evidence/i09-include-compatibility-refresh/report.md
+      - docs/decisions/evidence/i09-force-history-refresh/report.md
     notes:
       - "actual clean70aa恢复策略来源变更后，八真实单MCP参考题/8UUID/18产物按同源733快照重放；206Python+8YAML+10fixture前后相同，无自主AI/原生请求，不替代完整20题双Agent验收"
       - "actual clean26dc的206Python+8YAML+10fixture共224项前后相同，八真实单MCP参考解/8UUID/18产物通过；旧de184等记录原值保留。此为主机参考解兼容复验，不是完整20题双Agent验收"

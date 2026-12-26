@@ -2,7 +2,11 @@
 
 让支持 MCP 的 AI Agent 通过自然语言操作 LS-PrePost，完成 LS-DYNA 模型检查、有限范围的编辑、结果提取和出图，并返回可核查的产物与日志。
 
-**当前为公开开发仓库，版本 v0.4，v0.5 尚未完成。** 各版本的验证范围见[兼容性](docs/COMPATIBILITY.md)。在 Windows 上使用 4.11、4.12 或 4.13 时，可用[双实例壳板示例](docs/decisions/evidence/i04-transform-batch/report.md)验证带变换的 INCLUDE 模型如何另存并重开。
+**当前为公开开发仓库，版本 v0.4，v0.5 尚未完成。** 各版本的验证范围见[兼容性](docs/COMPATIBILITY.md)。
+
+- [接触力与截面力分析](docs/decisions/evidence/q06-force-history/report.md)按接触侧或截面输出三向力、合力峰值、峰值时刻与有符号冲量。可生成离线交互报告、CSV 和作业摘要，支持用 LS-PrePost 核对 ASCII 三向力。
+- [冲击结果分析](docs/decisions/evidence/i04-public-matrix/report.md)从 d3plot 排除末态已删除的实体单元，找出三轴度峰值，再导出该单元的 von Mises 应力时程。支持 MCP 完整和精简入口。
+- [双实例壳板示例](docs/decisions/evidence/i04-transform-batch/report.md)在 Windows 4.10.11、4.11、4.12 和 4.13 的无图形批处理中验证带变换的 INCLUDE 模型另存、重开和几何比对。
 
 ## 能做什么
 

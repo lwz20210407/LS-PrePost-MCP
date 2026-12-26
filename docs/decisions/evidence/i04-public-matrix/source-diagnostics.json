@@ -1,0 +1,145 @@
+{
+  "scope": "Offline working tree. c066 and c010 are disposable diagnostic controls.",
+  "cases": [
+    {
+      "case": "066",
+      "tree_sha256": "055cdbb6960795cd321802803c3a4cbb9f3bfc46c4e53d20df67012ee91ec6ad",
+      "input_status": "needs_review",
+      "issues": [
+        {
+          "file": "mesh_sale.k",
+          "keyword": "*SET_NODE_GENERAL",
+          "keyword_line": 102,
+          "line": 108,
+          "kind": "missing_source_mesh_id",
+          "owner": 1001,
+          "option": "SALEFAC",
+          "target": 2,
+          "target_keyword": "*ALE_STRUCTURED_MESH"
+        }
+      ],
+      "edges": [
+        {
+          "file": "main.k",
+          "keyword": "*INCLUDE",
+          "keyword_line": 2,
+          "line": 3,
+          "child": "mesh.k"
+        },
+        {
+          "file": "mesh.k",
+          "keyword": "*INCLUDE_TRANSFORM",
+          "keyword_line": 6,
+          "line": 7,
+          "child": "mesh_sale.k"
+        }
+      ],
+      "mesh_ids": [
+        1,
+        11,
+        12,
+        21,
+        22,
+        31,
+        32
+      ],
+      "scl48": "observed_with_diagnostics",
+      "counts": {
+        "nodes": 306,
+        "elements": 294
+      }
+    },
+    {
+      "case": "010",
+      "tree_sha256": "7bcc61d1ea8c6935293afa73719d277e07ce041df8f8bb027cf590597800c18f",
+      "input_status": "needs_review",
+      "issues": [
+        {
+          "file": "impedance.k",
+          "keyword": "*PARAMETER_EXPRESSION",
+          "keyword_line": 16,
+          "line": 22,
+          "kind": "undefined_parameter",
+          "owner": "fceNom",
+          "target": "stim"
+        },
+        {
+          "file": "impedance.k",
+          "keyword": "*PARAMETER_EXPRESSION",
+          "keyword_line": 16,
+          "line": 24,
+          "kind": "unresolved_dependency",
+          "owner": "fceNomN",
+          "target": "fceNom"
+        },
+        {
+          "file": "impedance.k",
+          "keyword": "*PARAMETER_EXPRESSION",
+          "keyword_line": 16,
+          "line": 26,
+          "kind": "unresolved_dependency",
+          "owner": "pathLenO",
+          "target": "fceNom"
+        },
+        {
+          "file": "impedance.k",
+          "keyword": "*PARAMETER_EXPRESSION",
+          "keyword_line": 16,
+          "line": 27,
+          "kind": "unresolved_dependency",
+          "owner": "pathLenN",
+          "target": "pathLenO"
+        },
+        {
+          "file": "impedance.k",
+          "keyword": "*DEFINE_CURVE",
+          "keyword_line": 89,
+          "line": 93,
+          "kind": "undefined_parameter",
+          "owner": 3,
+          "field": "ordinate",
+          "target": "stim"
+        },
+        {
+          "file": "impedance.k",
+          "keyword": "*DEFINE_CURVE",
+          "keyword_line": 89,
+          "line": 94,
+          "kind": "undefined_parameter",
+          "owner": 3,
+          "field": "ordinate",
+          "target": "stim"
+        }
+      ]
+    },
+    {
+      "case": "c066",
+      "tree_sha256": "794dc031138fe1c4cae1098ac5e9ae09114967e54f712d0e80f6d5727f5479f7",
+      "input_status": "offline_only",
+      "issues": []
+    },
+    {
+      "case": "c010",
+      "tree_sha256": "95636e459e13b505938ac5f636cfa1708370d0bc1ca5ee2ef537c11d0bb3f4e8",
+      "input_status": "offline_only",
+      "issues": []
+    },
+    {
+      "case": "006",
+      "tree_sha256": "96cd009f324a9dd6f063caf25d04ea9f3942ef6948381101f0534388681752f1",
+      "input_status": "offline_only",
+      "issues": []
+    },
+    {
+      "case": "026",
+      "tree_sha256": "d63e5452824bad439c38c25893eb5645a9979033b73d65747064ad8e40dbc691",
+      "input_status": "offline_only",
+      "issues": [],
+      "scl48": "observed",
+      "counts": {
+        "nodes": 797,
+        "elements": 690
+      }
+    }
+  ]
+}
