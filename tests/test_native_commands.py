@@ -294,13 +294,10 @@ def test_installation_hint_is_explicitly_not_runtime_verification(path, expected
     assert nv.profile(path)["runtime_verified"] is False
 
 
-def test_version_policy_blocks_excluded_and_unverified_queue_profiles_before_launch(tmp_path, monkeypatch):
+def test_version_policy_blocks_unverified_queue_profiles_before_launch(tmp_path, monkeypatch):
     from ls_prepost_mcp.config import Settings
     from ls_prepost_mcp.sessions import Sessions
 
-    for label in ("4.11", "4.11.1"):
-        with pytest.raises(ValueError, match="excluded"):
-            nv.require_installation(version=label)
     exe = tmp_path / "lsprepost4.10.exe"
     exe.touch()
     monkeypatch.setattr("ls_prepost_mcp.sessions.subprocess.Popen", lambda *a, **kw: pytest.fail("Must not launch"))
@@ -310,6 +307,35 @@ def test_version_policy_blocks_excluded_and_unverified_queue_profiles_before_lau
     assert nv.require_capability(exe, "batch")["policy"] == "regression_subset"
     assert nv.require_installation(version="4.8")["policy"] == "best_effort"
     assert nv.require_capability("lsprepost4.13.exe", "queue_model_identity")
+
+
+@pytest.mark.parametrize("transport", ["win32", "queue"])
+def test_411_session_rejected_before_desktop_or_process_access(tmp_path, monkeypatch, transport):
+    from ls_prepost_mcp.config import Settings
+    from ls_prepost_mcp.sessions import Sessions, WindowsCommandTransport
+
+    exe = tmp_path / "lsprepost4.11.exe"
+    exe.touch()
+    monkeypatch.setattr(WindowsCommandTransport, "require_interactive_desktop", lambda *_: pytest.fail("desktop"))
+    monkeypatch.setattr("ls_prepost_mcp.sessions.subprocess.Popen", lambda *a, **kw: pytest.fail("launch"))
+    with pytest.raises(ValueError, match="visible_graphics|queue_model_identity"):
+        Sessions(Settings(tmp_path, exe)).start(transport=transport)
+    assert not (tmp_path / "sessions").exists()
+
+
+def test_411_graphics_batch_rejected_before_environment_or_process_creation(tmp_path, monkeypatch):
+    from ls_prepost_mcp.engine import BatchEngine, BatchJob
+
+    monkeypatch.setattr("ls_prepost_mcp.engine.batch.native_environment", lambda *a, **kw: pytest.fail("setup"))
+    job = BatchJob(tmp_path / "lsprepost4.11.exe", tmp_path / "run.cfile", tmp_path, 1, graphics=True)
+    result = BatchEngine().run(job)
+    assert result.status == "failed" and "visible_graphics" in result.error["message"]
+    assert result.data["pid"] is None
+
+
+@pytest.mark.parametrize("version", ["4.8", "4.10", "4.12", "4.13"])
+def test_visible_graphics_policy_keeps_previous_families(version):
+    assert nv.require_capability("lsprepost" + version + ".exe", "visible_graphics")["version"] == version
 
 
 def test_vector_abi_and_reader_dependencies_keep_existing_fail_closed_policy():

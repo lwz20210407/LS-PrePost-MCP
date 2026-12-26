@@ -24,7 +24,7 @@ class BatchEngine:
         process = dict(returncode=None, timed_out=False, pid=None, argv=args,
                        cwd=str(job.directory), graphics=job.graphics, launch_mode=job.launch_mode)
         try:
-            process["capabilities"] = require_capability(job.executable, "batch")
+            process["capabilities"] = require_capability(job.executable, "visible_graphics" if job.graphics else "batch")
             workspace = nullcontext(job.directory) if job.graphics else native_workspace(job.directory)
             with workspace as execution_directory:
                 alias_options = {}

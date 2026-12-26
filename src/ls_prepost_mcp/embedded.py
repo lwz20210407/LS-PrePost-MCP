@@ -218,6 +218,15 @@ def scoped_mesh_state(dc, lp, parameters, output_directory=None):
     node_indices, rows, matched, occurrences = {}, {}, [], {}
     get = dc.get_data
     masses = getattr(dc, "masses", {})
+    geometry_only = parameters.get("verify_transformed_mesh") is True
+    if geometry_only:
+        # Never call the unsafe beam connectivity binding. Require all
+        # structural elements to be accounted for by the two supported types.
+        shells, solids = int(get("num_shell_elements")), int(get("num_solid_elements"))
+        mixed_mesh = bool(shells and solids)
+        covered = shells + solids
+        if int(get("num_beam_elements")) or covered != int(get("num_elements")):
+            raise ValueError("Transformed mesh verification covers shell and solid elements only")
     mass_nodes = {row[0] for row in masses.values()}
     if masses and (domain == "element" or topology is not None or normal_scope is not None):
         raise ValueError("Mass preservation supports node/part/typed structural inspection, not all-element selection or shell topology/normal editing")
@@ -228,11 +237,24 @@ def scoped_mesh_state(dc, lp, parameters, output_directory=None):
     if requested_parts is not None and not set(requested_parts) <= set(parts):
         raise ValueError("Unknown part ID")
     for pid in parts:
-        visibility[str(pid)] = bool(lp.check_if_part_is_active_u(pid))
+        visibility[str(pid)] = not geometry_only and bool(lp.check_if_part_is_active_u(pid))
+        if geometry_only and mixed_mesh:
+            # Element user IDs may overlap across domains. Older builds do
+            # not expose partofelem_id. Query the Part's native type before
+            # acquiring its transient element buffer instead.
+            part_kind = int(get("inquiry_part_type_u", type=dc.Type.PART, id=pid))
+            if part_kind not in (int(dc.Type.SHELL), int(dc.Type.SOLID)):
+                raise ValueError("Unknown transformed Part element type")
+            hashes["part_membership"].update(struct.pack("!q", part_kind))
         array = get("elemofpart_ids", type=1, id=pid)
         hashes["part_membership"].update(struct.pack("!qq", pid, len(array)))
         for i in range(len(array)):
             eid = int(array[i])
+            if geometry_only:
+                member = (part_kind, eid) if mixed_mesh else eid
+                if eid <= 0 or member in filter_elements:
+                    raise ValueError("Invalid or repeated transformed Part membership")
+                filter_elements.add(member)
             hashes["part_membership"].update(struct.pack("!q", eid))
             if registry_query:
                 if requested_parts is not None and pid in requested_parts:
@@ -248,6 +270,10 @@ def scoped_mesh_state(dc, lp, parameters, output_directory=None):
     accum = packed_array("d", [0.0]) * count if query else None
     for i in range(count):
         uid = int(registry[i])
+        if geometry_only:
+            if uid <= 0 or uid in domain_ids:
+                raise ValueError("Invalid or repeated transformed node ID")
+            domain_ids.add(uid)
         mass_nodes.discard(uid)
         if registry_query and domain == "node":
             domain_ids.add(uid)
@@ -329,12 +355,21 @@ def scoped_mesh_state(dc, lp, parameters, output_directory=None):
         # Coordinates/connectivity are never retained for unrequested entities.
         array = get("element_ids", type=kind)
         eids = [int(array[i]) for i in range(len(array))]
+        if geometry_only and label == "beam" and eids:
+            raise ValueError("Transformed beam connectivity cannot be verified")
         hashes["connectivity"].update(label.encode("ascii") + struct.pack("!q", len(eids)))
         if normal_scope is not None:
             hashes["unselected_connectivity"].update(label.encode("ascii") + struct.pack("!q", len(eids)))
         for uid in eids:
+            if geometry_only:
+                member = (int(kind), uid) if mixed_mesh else uid
+                if member not in filter_elements:
+                    raise ValueError("Transformed element has missing or ambiguous Part membership")
+                filter_elements.remove(member)
             array = get("element_connectivity", type=kind, id=uid)
             conn = [int(array[i]) for i in range(len(array))]
+            if geometry_only and (len(conn) < 3 or any(nid not in domain_ids for nid in conn)):
+                raise ValueError("Transformed element has incomplete or unknown node connectivity")
             hashes["connectivity"].update(struct.pack("!qq", uid, len(conn)))
             hashes["connectivity"].update(struct.pack("!" + "q" * len(conn), *conn))
             if normal_scope is not None and label == "shell" and (normal_ids is None or uid in normal_ids):
@@ -391,6 +426,13 @@ def scoped_mesh_state(dc, lp, parameters, output_directory=None):
                     matched.append(uid)
     if element_count + len(masses) != int(get("num_elements")):
         raise ValueError("Scoped verification does not cover this model's element types")
+    if geometry_only:
+        if filter_elements:
+            raise ValueError("Transformed Part references unknown elements")
+        if count != int(get("num_nodes")):
+            raise ValueError("Transformed node registry differs from native count")
+        return {"mesh_digest": {key: hashes[key].hexdigest() for key in
+                                ("node_ids", "coordinates", "connectivity", "part_membership")}}
     if masses:
         hashes["connectivity"].update(b"mass" + struct.pack("!q", len(masses)))
         for uid in sorted(masses):
@@ -619,6 +661,8 @@ def run(request_path, response_path):
 
         if action in ("probe", "inspect_model"):
             data = inventory()
+            if action == "inspect_model" and p.get("verify_transformed_mesh") is True:
+                data.update(scoped_mesh_state(dc, lp, {"verify_transformed_mesh": True}))
             if p.get("include_display_scope"):
                 data["part_visibility"] = {str(int(pid)): bool(lp.check_if_part_is_active_u(int(pid))) for pid in data["part_ids"]}
                 data["selection_count"] = int(get("num_selection"))

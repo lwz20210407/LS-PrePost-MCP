@@ -15,7 +15,7 @@ def resource(version="4.13.0.1", **changes):
                      product_name="LS-PrePost"), **changes)
 
 
-@pytest.mark.parametrize("version", ["4.8.0.1", "4.10.0.1", "4.13.0.1"])
+@pytest.mark.parametrize("version", ["4.8.0.1", "4.10.0.1", "4.11.0.1", "4.13.0.1"])
 def test_resource_family_wins_over_renamed_executable(monkeypatch, version):
     monkeypatch.setattr(versions, "read_version_resource", lambda _: resource(version))
     family = ".".join(version.split(".")[:2])
@@ -27,10 +27,44 @@ def test_resource_family_wins_over_renamed_executable(monkeypatch, version):
 
 
 @pytest.mark.parametrize("field", ["file_version", "product_version", "fixed_file_version"])
-def test_any_reported_411_resource_blocks_before_launch(monkeypatch, field):
+def test_inconsistent_411_resource_still_blocks_before_launch(monkeypatch, field):
     monkeypatch.setattr(versions, "read_version_resource", lambda _: resource(**{field: "4.11.9.0"}))
-    with pytest.raises(ValueError, match="4.11.*excluded"):
-        versions.require_installation("lsprepost4.13.exe", version="4.13")
+    assert versions.profile("renamed.exe")["resource_conflict"] is True
+    with pytest.raises(ValueError, match="disagree"):
+        versions.require_installation("renamed.exe")
+
+
+@pytest.mark.parametrize("fixed", ["4.11.0.1", "4.9.0.1"])
+def test_411_batch_is_headless_only_and_keeps_the_observed_fixed_version(monkeypatch, fixed):
+    monkeypatch.setattr(versions, "read_version_resource", lambda _: resource("4.11.0.1", fixed_file_version=fixed))
+    exe = "lsprepost4.13.exe"
+    data = versions.require_capability(exe, "batch")
+    assert data["version"] == "4.11" and data["policy"] == "regression_subset"
+    assert data["path_hint_conflict"] is True and data["runtime_verified"] is False
+    assert data["resource_conflict"] is (fixed == "4.9.0.1")
+    assert data["resource_string_conflict"] is False and data["fixed_file_version"] == fixed
+    assert data["headless_only"] is True and data["queue_model_identity"] is False
+    with pytest.raises(ValueError, match="queue_model_identity"):
+        versions.require_capability(exe, "queue_model_identity")
+    with pytest.raises(ValueError, match="beam"):
+        versions.require_beam_axial_history(exe)
+    with pytest.raises(ValueError, match="SPCFORC"):
+        versions.require_spcforc_ascii_curves(exe)
+    with pytest.raises(ValueError, match="unverified build"):
+        versions.require_bundle_filename("runscript", "中文.scl", lambda: exe)
+
+
+@pytest.mark.parametrize("file,product,fixed", [
+    ("4.11.0.1", "4.11.0.1", "4.13.0.1"),
+    ("4.11.1.1", "4.11.1.1", "4.9.0.1"),
+    ("4.11.0.1", None, "4.9.0.1"),
+    ("4.11.0.1", "4.10.0.1", "4.9.0.1"),
+])
+def test_411_unobserved_conflicts_are_rejected(monkeypatch, file, product, fixed):
+    monkeypatch.setattr(versions, "read_version_resource",
+                        lambda _: resource(file, product_version=product, fixed_file_version=fixed))
+    with pytest.raises(ValueError, match="disagree"):
+        versions.require_capability("renamed.exe", "batch")
 
 
 def test_stale_fixed_version_is_reported_but_consistent_strings_determine_family(monkeypatch):
@@ -62,7 +96,7 @@ def test_missing_resource_retains_explicitly_unverified_path_fallback(monkeypatc
     monkeypatch.setattr(versions, "read_version_resource", lambda _: None)
     result = versions.profile("lsprepost4.10.exe")
     assert result["version_source"] == "path_hint" and result["runtime_verified"] is False
-    with pytest.raises(ValueError, match="excluded"):
+    with pytest.raises(ValueError, match="label conflicts"):
         versions.require_installation("lsprepost4.11.exe", version="4.13")
 
 

@@ -164,7 +164,8 @@ class Sessions:
         exe = self.settings.native_executable()
         if transport == "queue":
             require_capability(exe, "queue_model_identity")
-        if transport == "win32":
+        else:
+            require_capability(exe, "visible_graphics")
             WindowsCommandTransport(0).require_interactive_desktop()
         if os.name != "nt":
             raise RuntimeError("Persistent GUI sessions currently support Windows")

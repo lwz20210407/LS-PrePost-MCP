@@ -96,6 +96,11 @@ class Service(EnergyTools, FieldMetricsTools, RecipeTools, ScriptTools, PostTool
         if source and file_type == "keyword":
             with self._guard():
                 keyword_report = self.settings.native_keyword_report(source)
+            if "transform_repeats" in keyword_report and (
+                action not in ("inspect_model", "list_nodes", "list_parts", "connectivity")
+                or export or graphics or parameters.get("element_type") == "beam"
+            ):
+                raise ValueError("INCLUDE_TRANSFORM is limited to read-only batch inspection and save_model")
             include_bearing = bool(keyword_report["references"]) or any(
                 p["kind"] == "empty_include" for p in keyword_report["problems"])
             if export and include_bearing:
@@ -172,6 +177,13 @@ class Service(EnergyTools, FieldMetricsTools, RecipeTools, ScriptTools, PostTool
         try:
             execution = run_batch(exe, cfile, directory, timeout=self.settings.timeout, graphics=graphics, operation=manifest["action"])
             record_batch_result(execution, manifest, directory)
+            if keyword_report and "transform_repeats" in keyword_report:
+                from .native_transform import verify_transform_log
+
+                unresolved = verify_transform_log(decode((directory / "lspost.msg").read_bytes()))
+                if unresolved:
+                    manifest["unresolved_ale_references"] = unresolved
+                    manifest["warnings"].extend(unresolved)
             reply_path = directory / "response.json"
             if action == "scl_probe":
                 count = int((directory / "scl_nodes.txt").read_text().strip())

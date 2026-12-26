@@ -53,7 +53,8 @@ def test_missing_current_file_does_not_fall_back_to_available_history(tmp_path, 
         context.read_evidence("P03")
 
 
-@pytest.mark.parametrize("folder", ["p08-source-refresh", "g03-p09-source-refresh", "spc-policy-source-refresh"])
+@pytest.mark.parametrize("folder", ["p08-source-refresh", "g03-p09-source-refresh", "spc-policy-source-refresh",
+                                    "include-transform-source-refresh"])
 def test_each_fresh_context_directory_requires_the_runtime_capsule(tmp_path, monkeypatch, folder):
     path = tmp_path / "docs/decisions/evidence" / folder / "p03-host/evidence.json"
     path.parent.mkdir(parents=True)

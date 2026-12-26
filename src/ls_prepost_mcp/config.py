@@ -139,7 +139,8 @@ class Settings:
             if (directory and ref["keyword"] == "*INCLUDE_PATH_RELATIVE"
                     and Path(ref["file"]).parent != source.parent):
                 raise ValueError("Nested INCLUDE_PATH_RELATIVE semantics require separate native validation")
-            if ref["keyword"] != "*INCLUDE" and not directory:
+            transform = allow_paths and ref["keyword"] == "*INCLUDE_TRANSFORM" and ref["kind"] == "file"
+            if ref["keyword"] != "*INCLUDE" and not directory and not transform:
                 raise ValueError("Only plain *INCLUDE is supported in this release: " + ref["keyword"] + details)
             if "&" in ref["name"] or "%" in ref["name"]:
                 raise ValueError("Parameterized includes require a future resolver" + details)
@@ -155,6 +156,11 @@ class Settings:
                 raise ValueError("Only plain *INCLUDE is supported in this release: " + problem["keyword"])
         for entry in report["files"]:
             _check_include_layout(Path(entry["path"]))
+        if any(ref["keyword"] == "*INCLUDE_TRANSFORM" for ref in references):
+            from .native_transform import validate_instances
+
+            with access.confined(guard):
+                report["transform_repeats"] = validate_instances(report)
         for ref in references:
             if native_cwd is not None and not Path(ref["name"]).is_absolute():
                 # Native batches run in the job directory, not the source directory.

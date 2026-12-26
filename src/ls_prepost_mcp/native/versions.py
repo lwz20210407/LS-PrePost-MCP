@@ -25,13 +25,14 @@ CAPABILITIES = {
     "4.13": {"policy": "primary", "batch": True, "queue_model_identity": True,
              "beam_axial_history": True, "spcforc_ascii_curves": True,
              "evidence": "I01: six native regression cases; KI-048 comparison"},
+    "4.11": {"policy": "regression_subset", "batch": True, "queue_model_identity": False,
+             "headless_only": True,
+             "evidence": "I03: headless batch validation only; sessions and graphics unverified"},
     "4.10": {"policy": "regression_subset", "batch": True, "queue_model_identity": False,
              "spcforc_ascii_curves": True,
              "evidence": "I01: five batch callers passed; queue source identity rejected (KI-048)"},
     "4.8": {"policy": "best_effort", "batch": True, "queue_model_identity": False,
             "evidence": "Historical SCL subset; queue model identity unverified"},
-    "4.11": {"policy": "excluded", "batch": False, "queue_model_identity": False,
-             "evidence": "User decision D3"},
 }
 DEPENDENCIES = {"lasso-python": "2.0.4", "ansys-dpf-core": "0.16.1"}
 DPF_SERVER_MINIMUM = "7.1"
@@ -91,8 +92,6 @@ def _resource_family(resource):
     if not resource or resource.get("product_name") and not _is_lspp(resource):
         return None
     versions = [_family(resource.get(name)) for name in ("file_version", "product_version", "fixed_file_version")]
-    if "4.11" in versions:
-        return "4.11"
     return next((value for value in versions if value), None)
 
 
@@ -130,10 +129,14 @@ def require_installation(executable=None, version=None):
     result = profile(executable, version)
     if result["product_name"] and not _is_lspp(result):
         raise ValueError("Executable version resource identifies a different product: " + result["product_name"])
-    if result["policy"] == "excluded":
-        raise ValueError("LS-PrePost " + result["version"] + " is excluded by D3")
     if result["resource_string_conflict"]:
         raise ValueError("Executable file/product version strings disagree")
+    # The observed 4.11 build retains a 4.9 fixed resource. Keep reporting
+    # that conflict, and refuse other mixed resources involving 4.11.
+    reported = (result["file_version"], result["product_version"], result["fixed_file_version"])
+    if (result["resource_conflict"] and any(_family(v) == "4.11" for v in reported)
+            and reported != ("4.11.0.1", "4.11.0.1", "4.9.0.1")):
+        raise ValueError("LS-PrePost 4.11 version resources disagree")
     if result["configured_label_conflict"]:
         raise ValueError("Configured version label conflicts with detected executable family")
     return result
@@ -141,9 +144,13 @@ def require_installation(executable=None, version=None):
 
 def require_capability(executable, capability):
     result = require_installation(executable)
-    if capability not in ("batch", "queue_model_identity"):
+    if capability == "visible_graphics":
+        available = result["batch"] and not result.get("headless_only", False)
+    elif capability in ("batch", "queue_model_identity"):
+        available = result[capability]
+    else:
         raise ValueError("Unknown native capability")
-    if result[capability] is not True:
+    if available is not True:
         raise ValueError("Native capability {} is unavailable for {}: {}".format(
             capability, result["version"] or "unknown installation", result["evidence"]))
     return result
