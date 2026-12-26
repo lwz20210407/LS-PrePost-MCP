@@ -22,6 +22,7 @@ SETS = {
 }
 PRODUCT_PATHS = [
     "src/ls_prepost_mcp/knowledge_index.py", "src/ls_prepost_mcp/knowledge.py",
+    "src/ls_prepost_mcp/automation/workflow_plans.py",
     "src/ls_prepost_mcp/knowledge_results.py", "src/ls_prepost_mcp/keyword_documentation.py",
     "src/ls_prepost_mcp/domain/model/keyword_docs.py", "src/ls_prepost_mcp/data/search_glossary.json",
     "src/ls_prepost_mcp/model_recipes.py", "src/ls_prepost_mcp/data/model_recipes.json",
@@ -42,7 +43,7 @@ def sha256(data):
 def check_active_product_sources(evidence, root=ROOT):
     """An active replay becomes stale after product edits, even if old blobs still exist."""
     identities = {item["path"]: item for item in evidence["product_source_identity"]}
-    if set(identities) != set(PRODUCT_PATHS):
+    if len(identities) != len(evidence["product_source_identity"]) or set(identities) != set(PRODUCT_PATHS):
         raise ValueError("Active A10 replay must bind every retrieval product source")
     for relative, identity in identities.items():
         raw = (root / relative).read_bytes()

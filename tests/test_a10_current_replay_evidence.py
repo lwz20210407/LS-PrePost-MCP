@@ -11,7 +11,19 @@ import pytest
 from tools.refresh_knowledge_evidence import PRODUCT_PATHS, SETS, check_active_product_sources, validate_suite
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "docs/decisions/evidence/a10-control-recipes-refresh"
+EVIDENCE = ROOT / "docs/decisions/evidence/a10-workflow-plans-refresh"
+PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
+
+
+def test_previous_control_replay_and_initial_regression_keep_all_eight_files():
+    archive = EVIDENCE.parent / "a10-control-recipes-refresh"
+    hashes = {
+        path.name: hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for path in archive.iterdir() if path.is_file()
+    }
+    assert len(hashes) == 8 and "first-regression.json" in hashes
+    digest = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
+    assert digest == "b3fd38ac97b9304919b6e49c36443068d623617247edcd7abe8e8dc54309d6d3"
 
 
 def artifacts():
@@ -55,7 +67,8 @@ def test_evidence_checker_catches_stale_summary_and_reference_tables():
         validate_suite(evidence, markdown, stale)
 
 
-def test_active_product_binding_rejects_source_drift_even_with_valid_historical_records(tmp_path):
+@pytest.mark.parametrize("modified", [PRODUCT_PATHS[0], PLANS])
+def test_active_product_binding_rejects_source_drift_even_with_valid_historical_records(tmp_path, modified):
     identities = []
     for relative in PRODUCT_PATHS:
         path = tmp_path / relative
@@ -64,15 +77,18 @@ def test_active_product_binding_rejects_source_drift_even_with_valid_historical_
         identities.append(dict(path=relative, sha256_lf=hashlib.sha256(b"public product fixture\n").hexdigest()))
     evidence = dict(product_source_identity=identities)
     check_active_product_sources(evidence, tmp_path)
-    (tmp_path / PRODUCT_PATHS[0]).write_bytes(b"changed retrieval implementation\n")
+    with pytest.raises(ValueError, match="every retrieval product source"):
+        check_active_product_sources(dict(product_source_identity=[*identities, identities[-1]]), tmp_path)
+    (tmp_path / modified).write_bytes(b"changed retrieval implementation\n")
     with pytest.raises(ValueError, match="stale after product source change"):
         check_active_product_sources(evidence, tmp_path)
 
 
-def test_active_product_binding_rejects_omitted_control_pin_source(tmp_path):
+@pytest.mark.parametrize("missing", ["src/ls_prepost_mcp/domain/model/controls.py", PLANS])
+def test_active_product_binding_rejects_omitted_product(tmp_path, missing):
     identities = []
     for relative in PRODUCT_PATHS:
-        if relative == "src/ls_prepost_mcp/domain/model/controls.py":
+        if relative == missing:
             continue
         path = tmp_path / relative
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -90,7 +106,8 @@ def test_index_input_declarations_cover_each_actual_model_pin_source(tmp_path):
     pin_sources = {row["locator"].removeprefix("repo://") for row in identity.values()}
     assert "src/ls_prepost_mcp/domain/model/controls.py" in pin_sources
     assert len(pin_sources) == 6 and pin_sources == set(MODEL_RECIPE_INPUT_PATHS)
-    assert len(PRODUCT_PATHS) == 12 and pin_sources <= set(PRODUCT_PATHS)
+    assert len(PRODUCT_PATHS) == len(set(PRODUCT_PATHS)) == 13 and pin_sources <= set(PRODUCT_PATHS)
+    assert PLANS in PRODUCT_PATHS and PLANS not in pin_sources
     declared = index_input_paths(tmp_path)
     assert len(declared) == len(set(declared)) and pin_sources <= set(declared)
 

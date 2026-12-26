@@ -50,13 +50,18 @@ def search_commands(query: str, limit: int = 20) -> list[dict]:
 
 
 def search_workflows(query: str, limit: int = 10) -> list[dict]:
-    """Find authored tutorial acceptance cases; these are not completed automation recipes."""
+    """Find a Chinese or English workflow plan for macro node picks, contact/section forces, peak solid triaxiality or Block Mesher, followed by matching tutorials. Plans describe repository examples. No execution or automatic parameter binding."""
+    from .automation.workflow_plans import workflow_plan
+
     if not query.strip() or not 1 <= limit <= 50:
         raise ValueError("Provide a query and limit 1..50")
     items = json.loads(Path(__file__).with_name("data").joinpath("workflows.json").read_text(encoding="utf-8"))
     tokens = query.casefold().split()
     ranked = [(sum(t in json.dumps(r, ensure_ascii=False).casefold() for t in tokens), r) for r in items]
-    return [r for score, r in sorted(ranked, key=lambda p: p[0], reverse=True) if score][:limit]
+    plan = workflow_plan(query)
+    results = [plan] if plan else []
+    results.extend(r for score, r in sorted(ranked, key=lambda p: p[0], reverse=True) if score)
+    return results[:limit]
 
 
 def search_docs(query: str, category: str | None = None, limit: int = 10, include_private: bool = False) -> list[dict]:
