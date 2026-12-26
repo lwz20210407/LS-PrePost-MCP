@@ -1,0 +1,431 @@
+{
+  "scope": "Reconstruction from reviewed structural source cards and instance offsets; no per-element native ownership rows",
+  "direct_per_element_readback": false,
+  "host_source_observations": {
+    "model_info_sha256": "946b719b5cf5dd157647d91f730d681ffed6a1075b8d1b356aa6984fba36cb1f",
+    "check_model_sha256": "dbeb88b81bfc02e3a70c09cb34f0007d649271ed7be13ace1da987613a946540",
+    "lexical_parts": [
+      5,
+      6,
+      15,
+      16,
+      3,
+      3,
+      1
+    ],
+    "set_part_candidates": [
+      {
+        "source": "mesh_sale.k",
+        "line": 5,
+        "member": 4
+      },
+      {
+        "source": "main.k",
+        "line": 116,
+        "member": 4
+      }
+    ],
+    "original_check_error": {
+      "type": "FieldError",
+      "message": "Node IDs must be unique positive stored integers"
+    }
+  },
+  "source_revision": "6101b1989e563b864760452e253db94e09db0b39",
+  "source_snapshot_at_audit": "86947fe726fc97f3d6d2ec9bf506fa0b42d2e6f8586d0ff412b35d420426897f",
+  "p11_reference_lf_sha256": "8b5cec4cd354a7b96c21e564c770a95b46694d0b034bcaef968fc0ab0d862e53",
+  "acquisition_scripts_lf_sha256": {
+    "check_026.py": "e272e91525c0cf287d71cea598a93c51136dcccab38f9be7599d15f6ee4b9df8",
+    "oracle.py": "c57ae0a2704688e2222836d15b8e6e33107f956756e2068347dc7c15218785e9"
+  },
+  "input_tree_sha256": "d63e5452824bad439c38c25893eb5645a9979033b73d65747064ad8e40dbc691",
+  "input_files": {
+    "main.k": "a34e8e42a3edb2362bfff0dcbe43f0470f9f98c8152e82f5af2f8f9373a22a17",
+    "mesh.k": "07ce3f2e57399b1a801015585b7d2b701e9ddfffcb2143b5d2028c16b6f685f4",
+    "mesh_sale.k": "d00580f9493e9c11ee72faac13d3977931b8e9bdbcfd7ea0b43b42f78768b196",
+    "mesh_lag.k": "5e0e6685ddfcfd0ecdf90a954993db1f03d99bdc4d7202c8e0ee1c4f0a34d97d",
+    "mesh_dummy.k": "33973d254e72eaff84ca0ec6d5117e4f2c9697f1562d4b628d985ad04f63330c"
+  },
+  "structural_digest_reference": {
+    "node_ids": "5d0e06e38771127d08d206550b6e4c79b04947747f373c23e1f58da2bf42d4ed",
+    "coordinates": "667649db4b99bbcafbab47363736f0f54a5bd1a0c05e313b9c3e5f4f8af7967c",
+    "connectivity": "e3fd1e63523df4ca80f159504e79c2c28a84f8a68ce9bcfbaacbac91cf0be2d7",
+    "part_membership": "686a898d41be298250128531d11bf0cbc2e2478d39ea18f784574f0b50296995"
+  },
+  "summary": [
+    {
+      "file": "mesh_sale.k",
+      "edge": 2,
+      "node_count": 7,
+      "parts": []
+    },
+    {
+      "file": "mesh_lag.k",
+      "edge": 11,
+      "node_count": 305,
+      "parts": [
+        {
+          "kind": "shell",
+          "pid": 3,
+          "count": 294
+        }
+      ]
+    },
+    {
+      "file": "mesh_lag.k",
+      "edge": 16,
+      "node_count": 305,
+      "parts": [
+        {
+          "kind": "shell",
+          "pid": 4,
+          "count": 294
+        }
+      ]
+    },
+    {
+      "file": "mesh_dummy.k",
+      "edge": 23,
+      "node_count": 180,
+      "parts": [
+        {
+          "kind": "solid",
+          "pid": 1001,
+          "count": 102
+        }
+      ]
+    }
+  ],
+  "typed_overlap_count": 102,
+  "reconstructed_records": 690,
+  "elements_lf_sha256": "eeaa7361d35d921972f4eba9df4004fb626e56d9f76c7812ecfca947ba9572f5",
+  "named_examples": [
+    {
+      "file": "mesh_lag.k",
+      "line": 14,
+      "mesh_include_line": 11,
+      "local_id": 1,
+      "family": "shell",
+      "user_id": 1,
+      "local_part": 3,
+      "part_id": 3,
+      "node_ids": [
+        9,
+        1,
+        2,
+        10
+      ]
+    },
+    {
+      "file": "mesh_lag.k",
+      "line": 14,
+      "mesh_include_line": 16,
+      "local_id": 1,
+      "family": "shell",
+      "user_id": 1001,
+      "local_part": 3,
+      "part_id": 4,
+      "node_ids": [
+        1009,
+        1001,
+        1002,
+        1010
+      ]
+    },
+    {
+      "file": "mesh_dummy.k",
+      "line": 15,
+      "mesh_include_line": 23,
+      "local_id": 1,
+      "family": "solid",
+      "user_id": 1,
+      "local_part": 1,
+      "part_id": 1001,
+      "node_ids": [
+        2001,
+        2002,
+        2008,
+        2007,
+        2037,
+        2038,
+        2044,
+        2043
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "version": "4.13",
+      "file_version": "4.13.0.1",
+      "original_reopen_job": "56e49c463c314c8b87b6411406ea84d6",
+      "executable_sha256_at_audit": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "source_configuration_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "measured_types": {
+        "shell": 2,
+        "solid": 3
+      },
+      "native_rows": 797,
+      "max_abs_coordinate_error": 4.768371586472142e-08,
+      "matching_digests": [
+        "node_ids",
+        "coordinates",
+        "connectivity",
+        "part_membership"
+      ],
+      "staged_node_reply_sha256": "a5c8ec30b4e309c78910739783bcb1cc7dcd4ac5498ec00ff676f1459d60b2ad",
+      "probe_receipt_sha256": "212b9edc06bc4941ac406a81001196b74ef7beef33c4b2a753238c18ca6cd6a1",
+      "original_reconstruction_sha256": "35f9b6cc1d9ecca9753a2744b554894ab58216416f61baa0ac007871f10bde22",
+      "jobs": [
+        {
+          "action": "execute_native_program",
+          "job_id": "f4d50925b5d14145825222fe23de35c3",
+          "pid": 32156,
+          "started": "2026-12-26T11:53:38.273387+00:00",
+          "finished": "2026-12-26T11:53:42.477327+00:00",
+          "engine_status": "unverified",
+          "operation_status": "succeeded",
+          "native_channel": "python",
+          "native_artifact_sha256": {
+            "job.json": "35b35c6483c520a2a1bcf1b5822bbaad64f4008f91aae61877d678eb3b3e5fb6",
+            "engine-result.json": "ffd1eca36cc6f3ba8bd59aff4cff4e1dc5855c7dbd732edfe72b532d837edda7",
+            "commands.cfile": "ad506ecd66494e443f7af362a1129567db0a741adf5aa25f39d65ca2a303be11",
+            "lspost.cfile": "df13b6d548452d0e1491928302b612e4010a44171d3a1fd27ccaa0f0ccdcb4a1",
+            "program.py": "23b4316275b9aa532204ec1de4ed5ac090408056a343bbcf2e39fc88b2ce5732",
+            "types.json": "37e5a2404c189c374cd1213f69e79bce56692c2a4aef4aaccdb69d2117416f61",
+            "python-result.json": "6bc0da1f42f96fc37b8bd7ed20ba57606d2a0da5cda2b135c7854fbdc985b8a3",
+            "script-result.json": "212b9edc06bc4941ac406a81001196b74ef7beef33c4b2a753238c18ca6cd6a1"
+          }
+        },
+        {
+          "action": "list_nodes",
+          "job_id": "5944a84a8ff8414d8c5573c3e9923665",
+          "pid": 7516,
+          "started": "2026-12-26T11:53:42.820895+00:00",
+          "finished": "2026-12-26T11:53:49.544090+00:00",
+          "engine_status": "unverified",
+          "operation_status": "succeeded",
+          "native_channel": "embedded_python",
+          "native_artifact_sha256": {
+            "job.json": "a5c8ec30b4e309c78910739783bcb1cc7dcd4ac5498ec00ff676f1459d60b2ad",
+            "engine-result.json": "8f8323d02add872bac96863f4eea08c65e9a0852fe7544d24de4bfa23043dbc4",
+            "commands.cfile": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+            "lspost.cfile": "b3f9a7449eb76ee9d887eca2b85e5f05cef7f62636aa112c842617e124748dff",
+            "response.json": "f0b37b35b30ca58d0b80c1b931eb890495b8a74de697dcfdaed08269e218dbcd",
+            "request.json": "f3da9730321f302f605e72ccdfb05935ab02d49366e1655534e194ca918c8646",
+            "bridge.py": "cd3868e6e1c057922fa55a2f32df0dc2525c8ee4543ed4014eb850def5541ab5",
+            "native_commands.py": "5c67ad99da46ce6632c36370367b3cea0b1668e57e595e4b5ac333be6721aa2e"
+          }
+        }
+      ]
+    },
+    {
+      "version": "4.11",
+      "file_version": "4.11.0.1",
+      "original_reopen_job": "766d86336cbd470386254b772e8b4c11",
+      "executable_sha256_at_audit": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "source_configuration_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+      "measured_types": {
+        "shell": 2,
+        "solid": 3
+      },
+      "native_rows": 797,
+      "max_abs_coordinate_error": 4.768371586472142e-08,
+      "matching_digests": [
+        "node_ids",
+        "coordinates",
+        "connectivity",
+        "part_membership"
+      ],
+      "staged_node_reply_sha256": "31ab24f3487c68c70f8d79b1e7ca8ea2e3762d45e8928def17506204ad64815e",
+      "probe_receipt_sha256": "25fd6781c23791b5e49d42ea3cdd0ec230dbac11ba6a280335b11ad868979d11",
+      "original_reconstruction_sha256": "c127a1b9c8176be1e0f9ba30bdcf0ad67a8971719f8d37cd9e1ce8c4002418de",
+      "jobs": [
+        {
+          "action": "execute_native_program",
+          "job_id": "969391f5569d4c02a2d69546488a09fe",
+          "pid": 1380,
+          "started": "2026-12-26T11:54:09.517120+00:00",
+          "finished": "2026-12-26T11:54:11.774536+00:00",
+          "engine_status": "unverified",
+          "operation_status": "succeeded",
+          "native_channel": "python",
+          "native_artifact_sha256": {
+            "job.json": "e87322c82c8463f27079c84121a5c3096021343dec822e20be892c2c5947e23e",
+            "engine-result.json": "50e0be49a1b51b7f15d76a54b5afd028fa72f2c4c51f7669b4cc7ebad4677861",
+            "commands.cfile": "ad506ecd66494e443f7af362a1129567db0a741adf5aa25f39d65ca2a303be11",
+            "lspost.cfile": "447c5c16ed8cf32ba98ed410acd5377d3f5b624b64fddab961b8daecb862afdd",
+            "program.py": "23b4316275b9aa532204ec1de4ed5ac090408056a343bbcf2e39fc88b2ce5732",
+            "types.json": "37e5a2404c189c374cd1213f69e79bce56692c2a4aef4aaccdb69d2117416f61",
+            "python-result.json": "6bc0da1f42f96fc37b8bd7ed20ba57606d2a0da5cda2b135c7854fbdc985b8a3",
+            "script-result.json": "25fd6781c23791b5e49d42ea3cdd0ec230dbac11ba6a280335b11ad868979d11"
+          }
+        },
+        {
+          "action": "list_nodes",
+          "job_id": "b3e3cb4080ea4b7bbb969daaf9c7a775",
+          "pid": 19672,
+          "started": "2026-12-26T11:54:12.138636+00:00",
+          "finished": "2026-12-26T11:54:14.727540+00:00",
+          "engine_status": "unverified",
+          "operation_status": "succeeded",
+          "native_channel": "embedded_python",
+          "native_artifact_sha256": {
+            "job.json": "31ab24f3487c68c70f8d79b1e7ca8ea2e3762d45e8928def17506204ad64815e",
+            "engine-result.json": "1930d36c8d1e393fae76b8668758bd7a3701d8234b95cecf59dc5f46c2cec29c",
+            "commands.cfile": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+            "lspost.cfile": "33b1a220aa0b71a299c91c12f51ddabee2308bcd13f8d3d6e6a192263284ce74",
+            "response.json": "513affa0dfc1575f85ae705963123fa55c9d64b6b69690ac330f540447707e1e",
+            "request.json": "20957dc5088633effc50990aa6261922b333fed04821030d1a9df52d4e2213d4",
+            "bridge.py": "cd3868e6e1c057922fa55a2f32df0dc2525c8ee4543ed4014eb850def5541ab5",
+            "native_commands.py": "5c67ad99da46ce6632c36370367b3cea0b1668e57e595e4b5ac333be6721aa2e"
+          }
+        }
+      ]
+    },
+    {
+      "version": "4.10",
+      "file_version": "4.10.0.1",
+      "original_reopen_job": "2148d639df2a4a9d8c05eeb21d1ae460",
+      "executable_sha256_at_audit": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "source_configuration_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "measured_types": {
+        "shell": 2,
+        "solid": 3
+      },
+      "native_rows": 797,
+      "max_abs_coordinate_error": 4.768371586472142e-08,
+      "matching_digests": [
+        "node_ids",
+        "coordinates",
+        "connectivity",
+        "part_membership"
+      ],
+      "staged_node_reply_sha256": "609cf457198d88b3e756fbd681fec8cda5051809e754b57d60ca8b2cee52bf24",
+      "probe_receipt_sha256": "14c6ca5c9d28a3ed656b3ff0ad5b4e88ed760e69dbb2d7396071a3e60a332df9",
+      "original_reconstruction_sha256": "dba085b1002d063305ef4c7c9d16d935622ddad7dc7411c2a4620fd51ddd3902",
+      "jobs": [
+        {
+          "action": "execute_native_program",
+          "job_id": "261c6d69770841929a2c9693d442cca2",
+          "pid": 14432,
+          "started": "2026-12-26T11:54:17.681426+00:00",
+          "finished": "2026-12-26T11:54:20.360096+00:00",
+          "engine_status": "unverified",
+          "operation_status": "succeeded",
+          "native_channel": "python",
+          "native_artifact_sha256": {
+            "job.json": "a1c97308a992aa34319b1cfb581bfdbf79a7f831dacf65585c80e9a5fff84e44",
+            "engine-result.json": "b026174be30a0e137e46c6548b4f97a47536d8f4449cd3a3125b859e5f2f1210",
+            "commands.cfile": "ad506ecd66494e443f7af362a1129567db0a741adf5aa25f39d65ca2a303be11",
+            "lspost.cfile": "61c1834a0ffc8342691c5dba7b446c03d792d7b75bcaf9b4710b4ccb48ccb4bd",
+            "program.py": "23b4316275b9aa532204ec1de4ed5ac090408056a343bbcf2e39fc88b2ce5732",
+            "types.json": "37e5a2404c189c374cd1213f69e79bce56692c2a4aef4aaccdb69d2117416f61",
+            "python-result.json": "6bc0da1f42f96fc37b8bd7ed20ba57606d2a0da5cda2b135c7854fbdc985b8a3",
+            "script-result.json": "14c6ca5c9d28a3ed656b3ff0ad5b4e88ed760e69dbb2d7396071a3e60a332df9"
+          }
+        },
+        {
+          "action": "list_nodes",
+          "job_id": "880d99f3d6a94420a6964740d185fae1",
+          "pid": 35524,
+          "started": "2026-12-26T11:54:20.555729+00:00",
+          "finished": "2026-12-26T11:54:24.397706+00:00",
+          "engine_status": "unverified",
+          "operation_status": "succeeded",
+          "native_channel": "embedded_python",
+          "native_artifact_sha256": {
+            "job.json": "609cf457198d88b3e756fbd681fec8cda5051809e754b57d60ca8b2cee52bf24",
+            "engine-result.json": "fba7f914b96f7a2a43c3be61d3fecec62b4fb7964a01d126d24e4dab9f3f2614",
+            "commands.cfile": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+            "lspost.cfile": "8c6fe98fb90ecbde99646aacd4007f64d7072ed316650d4feb29a4930c1f69f6",
+            "response.json": "483021f46b21150c65243e911468f66c7a9f7846a7463460b64e9492d1aaf9a7",
+            "request.json": "ef7e15d280a9acb728060252af80139ee66cb95d7d39054c84143228d6b8f93f",
+            "bridge.py": "cd3868e6e1c057922fa55a2f32df0dc2525c8ee4543ed4014eb850def5541ab5",
+            "native_commands.py": "5c67ad99da46ce6632c36370367b3cea0b1668e57e595e4b5ac333be6721aa2e"
+          }
+        }
+      ]
+    },
+    {
+      "version": "4.12",
+      "file_version": "4.12.0.1",
+      "original_reopen_job": "408970b15dc9475fa71ca3c91e38310f",
+      "executable_sha256_at_audit": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "source_configuration_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "measured_types": {
+        "shell": 2,
+        "solid": 3
+      },
+      "native_rows": 797,
+      "max_abs_coordinate_error": 4.768371586472142e-08,
+      "matching_digests": [
+        "node_ids",
+        "coordinates",
+        "connectivity",
+        "part_membership"
+      ],
+      "staged_node_reply_sha256": "d060a59ee753ce638c8623bcfb0b18337c8f66e06832f3e572165e0b0e40c054",
+      "probe_receipt_sha256": "fdab4dc50dbdf3bdfdc7f20ffd22e4bffac01d7427a7ad67e1f65f0fd348b2ff",
+      "original_reconstruction_sha256": "6e17bfc39762a52bc1d8bd27203b4f1d9477b897be8c567637a81bcf3ac653a1",
+      "jobs": [
+        {
+          "action": "execute_native_program",
+          "job_id": "da65f49ecb204db6ada35c78670fdd85",
+          "pid": 36552,
+          "started": "2026-12-26T11:54:26.424591+00:00",
+          "finished": "2026-12-26T11:54:29.699080+00:00",
+          "engine_status": "unverified",
+          "operation_status": "succeeded",
+          "native_channel": "python",
+          "native_artifact_sha256": {
+            "job.json": "512371248df4681128708d07f4f7841197a784bbd52b561e7e4d443e76f2d684",
+            "engine-result.json": "65579bbf5decfc9d7c381545f319a34bccd3547d9647b0e78d93267378176507",
+            "commands.cfile": "ad506ecd66494e443f7af362a1129567db0a741adf5aa25f39d65ca2a303be11",
+            "lspost.cfile": "3a01c3a16c6f7911e5556e2b01f06891b0fce4525805666612b69daa97927c52",
+            "program.py": "23b4316275b9aa532204ec1de4ed5ac090408056a343bbcf2e39fc88b2ce5732",
+            "types.json": "37e5a2404c189c374cd1213f69e79bce56692c2a4aef4aaccdb69d2117416f61",
+            "python-result.json": "6bc0da1f42f96fc37b8bd7ed20ba57606d2a0da5cda2b135c7854fbdc985b8a3",
+            "script-result.json": "fdab4dc50dbdf3bdfdc7f20ffd22e4bffac01d7427a7ad67e1f65f0fd348b2ff"
+          }
+        },
+        {
+          "action": "list_nodes",
+          "job_id": "a8d264ad546746d68886276c8b0c62f0",
+          "pid": 3744,
+          "started": "2026-12-26T11:54:29.943780+00:00",
+          "finished": "2026-12-26T11:54:32.046650+00:00",
+          "engine_status": "unverified",
+          "operation_status": "succeeded",
+          "native_channel": "embedded_python",
+          "native_artifact_sha256": {
+            "job.json": "d060a59ee753ce638c8623bcfb0b18337c8f66e06832f3e572165e0b0e40c054",
+            "engine-result.json": "90a2e93d49d61e0ea91fd3572b59bb5fe53bcc78ee6122395e63f0a47b1f4083",
+            "commands.cfile": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+            "lspost.cfile": "1ecc2dbce59d7304c1c36f39b827cce538493f6df50aafd3ba292b963fcc57f2",
+            "response.json": "39a038b5d0fb9bdb57727f5dc3607f9160b3193550490246cacb8676ed426194",
+            "request.json": "aba1d8258833e447b77f5a1d86384ee8e8635c532d08a0d4399432589c66a74d",
+            "bridge.py": "cd3868e6e1c057922fa55a2f32df0dc2525c8ee4543ed4014eb850def5541ab5",
+            "native_commands.py": "5c67ad99da46ce6632c36370367b3cea0b1668e57e595e4b5ac333be6721aa2e"
+          }
+        }
+      ]
+    }
+  ],
+  "host_tests": [
+    {
+      "profile": "lspp-min",
+      "passed": 20,
+      "xml_sha256": "78c35a0abc6225a1f9a2907b686e004fd9f17549656144cde3d91a5a9489afb0"
+    },
+    {
+      "profile": "lspp-py311",
+      "passed": 20,
+      "xml_sha256": "d617c11ca8af76349595da95ad7d429471278ff04405ea03fd996f162866ffb1"
+    },
+    {
+      "profile": "lspp-py312",
+      "passed": 20,
+      "xml_sha256": "8c9f7817f2c81b1e2ff0af713f6af878d37838d577bae5e7d757fb9f0f5421e9"
+    }
+  ],
+  "audit_client_lf_sha256": "c8b40f4e917f2d337ce388b0053c2c339db81104aecca1c89a8df18c4034a07d"
+}

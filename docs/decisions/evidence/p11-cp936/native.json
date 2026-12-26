@@ -1,0 +1,638 @@
+{
+  "scope": "Named private relative tree, direct CP936 command and pinned native observations",
+  "source": {
+    "head": "6101b1989e563b864760452e253db94e09db0b39",
+    "bridge_sources": {
+      "bridge.py": "cd3868e6e1c057922fa55a2f32df0dc2525c8ee4543ed4014eb850def5541ab5",
+      "native_commands.py": "5c67ad99da46ce6632c36370367b3cea0b1668e57e595e4b5ac333be6721aa2e",
+      "native_versions.py": "19fa093ed466f4fc5b1f7f67fc4cafc31a5ec965b7b186f0e8296bc877f56bae",
+      "native__version_resource.py": "fe54f370c81c200607f40d966eb567564c06787768618105dcf256d4579795a3"
+    },
+    "client_lf_sha256": "ee072b260678144c67a7e20ff053a1aee7cdc1fead2587d47fe271b544ef95dc",
+    "references_lf_sha256": "1428f23f7d61b7f447d1d1da6e360420f2d7b26a98e586c1ea4231d08897590d",
+    "references": {
+      "docs/decisions/evidence/i04-transform-batch/recovered-cases.json": "1428f23f7d61b7f447d1d1da6e360420f2d7b26a98e586c1ea4231d08897590d",
+      "docs/decisions/evidence/p11-typed-writes-refresh/evidence.json": "442b4739feaa03695dace739ffa6695ab9905d5017c02a01e24484501f20a352"
+    },
+    "files_lf_sha256": {
+      "examples/workflows/save_named_tree.py": "ee072b260678144c67a7e20ff053a1aee7cdc1fead2587d47fe271b544ef95dc",
+      "examples/workflows/save_named_tree_936.py": "9111d66677edfa24da0a717693f9ab8adf87a03c58b1ce2debc6c4016e2ab1a6",
+      "tests/test_save_named_tree.py": "4472ed6e935110c667d200b538ad8e52978cc48ca07661e0b9e3270f23dac345",
+      "tests/test_save_named_tree_936.py": "48d97867d199620ce5fbb319566fde3aa156b86a9731bb571f1745e4290e1edd"
+    },
+    "host_runs": [
+      {
+        "profile": "lspp-min",
+        "passed": 65,
+        "xml_sha256": "a82bc99da30973a01ffafc66f6d1f9a8c1f994101bff60d8c31bb4173b665e18"
+      },
+      {
+        "profile": "lspp-py311",
+        "passed": 65,
+        "xml_sha256": "b141b02a37c4008f457a6c8a8bf2540847d52c38ed85117fe72ea1d03352afe0"
+      },
+      {
+        "profile": "lspp-py312",
+        "passed": 65,
+        "xml_sha256": "24aea39abd5c2589057307c774c1faca5626fb3dc4b27568a4cbebdf48db6366"
+      }
+    ]
+  },
+  "cases": {
+    "bag": {
+      "source": "main.k",
+      "archive_url": "https://web.archive.org/web/20240110133159id_/https://ftp.lstc.com/anonymous/outgoing/hao/sale/models/meshtrim/2bagstrim.tar",
+      "archive_sha256": "53edb2badfb54ef3a3ef6624ae5ce1cef5035dccb459657fc0613952eee90243",
+      "reference": {
+        "tree_sha256": "d63e5452824bad439c38c25893eb5645a9979033b73d65747064ad8e40dbc691",
+        "counts": {
+          "nodes": 797,
+          "elements": 690,
+          "states": 1
+        },
+        "part_ids": [
+          3,
+          4,
+          1001
+        ],
+        "mesh_digest": {
+          "node_ids": "5d0e06e38771127d08d206550b6e4c79b04947747f373c23e1f58da2bf42d4ed",
+          "coordinates": "667649db4b99bbcafbab47363736f0f54a5bd1a0c05e313b9c3e5f4f8af7967c",
+          "connectivity": "e3fd1e63523df4ca80f159504e79c2c28a84f8a68ce9bcfbaacbac91cf0be2d7",
+          "part_membership": "686a898d41be298250128531d11bf0cbc2e2478d39ea18f784574f0b50296995"
+        }
+      }
+    },
+    "bolt": {
+      "source": "mainboltaexpl.k",
+      "archive_url": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/Bolt_A_Explicit.zip",
+      "archive_sha256": "d1050f945a70ebe7623cf823a0502927e30ce8370a9adb1d35e602247a459674",
+      "reference": {
+        "part_ids": [
+          10,
+          20,
+          100
+        ],
+        "counts": {
+          "nodes": 1946,
+          "elements": 1341,
+          "states": 1
+        },
+        "tree_sha256": "9d281ffdfffe187de61f688095cf96dcd63c35aa75169aa5234becc6e1f86528"
+      }
+    }
+  },
+  "controls": [
+    {
+      "case": "bag",
+      "version": "4.13",
+      "mode": "standard_utf8",
+      "status": "failed",
+      "before_job": "15204fccd8ea436d8631e7ac6cca0a8e",
+      "raw_job": "864c5cc11990495faadc30b5c53a89d6",
+      "native_response_ok": false,
+      "diagnostic": "The file cannot open or does not exist!",
+      "result_sha256": "a80d1ffe5aa0d3e06c8520ed2826df9c255538d56ef43c7cf5fe2e87964374b9",
+      "raw_command_sha256": "02e67ff858c815a6bd76fb03bfd01fc690733a4238f30e6a1ed0480b76775590",
+      "log_sha256": "8e89e32ce78b53474251e1b2f1d8cbb819ec5b7000e61cb94a0f3d14dcf5f111"
+    },
+    {
+      "case": "bag",
+      "version": "4.13",
+      "mode": "standard_ascii_space",
+      "status": "verified",
+      "raw_name": "Airbag Case.k",
+      "result_sha256": "b884f025bed29ed0e92ab7f0477f613727a9fcc9f60858633069cac1713c9bf4",
+      "verified_sha256": "e03d9ba48195c2a54a3538fe7bb5f73cfb572ddb57848430de48ec9ca41ed12c",
+      "inspections": [
+        "88e8171dc8f4434db20c87d35e90bbdf",
+        "89e60e3a337947a19b75dc7b9e4ef9ca"
+      ]
+    },
+    {
+      "case": "bolt",
+      "version": "4.13",
+      "mode": "standard_utf8",
+      "status": "failed",
+      "before_job": "027127dd88db4ccea56927b421578c02",
+      "raw_job": "a54e6fb8e6354a85b93c45b8bdec556e",
+      "native_response_ok": false,
+      "diagnostic": "The file cannot open or does not exist!",
+      "result_sha256": "93a2adabca5a70ea7295a53179cc0370e7ec447540682d490fe09ab9a34b81dc",
+      "raw_command_sha256": "2d85f0a51866a56c0cc27cbac34409da52f2dacefbb6db68a2871832cb2e9417",
+      "log_sha256": "a2430aeb95cd8e85599bf39b19a2891af622a806139243dee24aeac8a9385160"
+    },
+    {
+      "case": "bolt",
+      "version": "4.13",
+      "mode": "standard_ascii_space",
+      "status": "verified",
+      "raw_name": "Bolt Case.k",
+      "result_sha256": "37dc3e79810dc8b7bb8fe35ae6b19501f1670c60573f0eef08c951cdd3245846",
+      "verified_sha256": "d39af4bca12c80b112e0a96cf78202fe053a6eb388e4ff0d2195748eb9a29abd",
+      "inspections": [
+        "ed36a54803944796aa6177789fcffb31",
+        "8e7c5672d4ea4d38a293d9f7c2bc9ca8"
+      ]
+    }
+  ],
+  "diagnostics_only": [
+    {
+      "case": "bag",
+      "mode": "cfile-acp",
+      "version": "4.13",
+      "job_id": "6b49809310f74c23a0a3de1b6d6c7ea5",
+      "execution_status": "unverified",
+      "diagnostic_label": "rejected",
+      "response_ok": true,
+      "values_match": true,
+      "pid": 30632,
+      "engine_sha256": "87a58894b4f12c6e177c99d002bb684641c125247d1c395fff477f1e458bea1b",
+      "observed_sha256": "3b3ca960a36c1182900596386f7ba7e651238c3aa507a742e0efc7f58bb66668",
+      "native_log_sha256": "7c8a21ba44eaffd005864b0032b4cbf86d1a84ce5d2b2ec288ae530a61185391"
+    },
+    {
+      "case": "bag",
+      "mode": "cfile-utf8",
+      "version": "4.13",
+      "job_id": "ae4d34dc0d4b488f92fe7325d333bc0f",
+      "execution_status": "unverified",
+      "diagnostic_label": "rejected",
+      "response_ok": false,
+      "values_match": false,
+      "pid": 30832,
+      "engine_sha256": "60cdf56f17c2c67a6749872d0eba328c92b0a983abb36f31e6c15c8dd8c23b97",
+      "observed_sha256": "675d50b6ba2feaa5997cb57d3077b0c79b92ac5daf9a29af79dec3c42adab46b",
+      "native_log_sha256": "4a22bb6438f876aed37b80caadba1548e8b057f4a632b8f68108e34d5fc7345d"
+    },
+    {
+      "case": "bag",
+      "mode": "python-bytes",
+      "version": "4.13",
+      "job_id": "304da68fd1e84b238676a17727dea744",
+      "execution_status": "unverified",
+      "diagnostic_label": "rejected",
+      "response_ok": null,
+      "values_match": false,
+      "pid": 30916,
+      "engine_sha256": "45be31d7b27504260f84639b81793e3f663e79431a7582d99479b1d2c7d86ded",
+      "observed_sha256": "cb393f3ecd76841296b25ad2c3057ae7c5b6f3b20826f417e793621066a0fb75",
+      "native_log_sha256": "16859d21d1ec7aa26714636c8596241d692023422c62001abf1da24dca7539b9"
+    },
+    {
+      "case": "bag",
+      "mode": "python-cfile",
+      "version": "4.13",
+      "job_id": "ea8053df55fe45d4998a13742a15b4ff",
+      "execution_status": "unverified",
+      "diagnostic_label": "rejected",
+      "response_ok": null,
+      "values_match": false,
+      "pid": 36852,
+      "engine_sha256": "cf00028b40868bbd9ebde055f345329048bd3fddce16c3ef40961c7359221b20",
+      "observed_sha256": "50c1a4bb7974cb96e4cdd850ee33603573c276abd66e30ac3a32a46dd501c948",
+      "native_log_sha256": "a7de67c61328dde1da25995b0e98085b4cc1f8c5d75a833cf41a04790eba2bba"
+    },
+    {
+      "case": "bag",
+      "mode": "cwd-cfile-acp",
+      "version": "4.13",
+      "job_id": "758050007e3c4ad1ab6717f0786c5f29",
+      "execution_status": "unverified",
+      "diagnostic_label": "matched",
+      "response_ok": true,
+      "values_match": true,
+      "pid": 28588,
+      "engine_sha256": "2e5e0f26ee15652673c9a63e869fb4084b179f8db98f84b4517a3fa75b869bd1",
+      "observed_sha256": "6a528cc33934b7de83b00a7ca98620d852cecf2b8b6bb6f0939a9a0bb756cf93",
+      "native_log_sha256": "d266c99a507e2fdc4365d90f68354fc7bb215ee44162f8b7c76761c3438bc1b2"
+    },
+    {
+      "case": "bolt",
+      "mode": "cwd-cfile-acp",
+      "version": "4.13",
+      "job_id": "ec4359a073db418bae4bcfea59871ab6",
+      "execution_status": "unverified",
+      "diagnostic_label": "matched",
+      "response_ok": true,
+      "values_match": true,
+      "pid": 32424,
+      "engine_sha256": "3f7c942403d333adb0e008291395aa6941c34b66144883043919f51f2076f08e",
+      "observed_sha256": "466d951d470142ed46faa041ad5ab87914aadae8fd546757c352e8a8a4f63d8a",
+      "native_log_sha256": "ae4ea1d809ab06347e8263db895a8899de8c1fc04ead27383971609ba8455be0"
+    }
+  ],
+  "first_round": {
+    "client_sha256_lf": "d158bca7369b5a7fa0cd0e22ea0e3d20b090100870900cc2f1b7725e5f1e5fd7",
+    "attempts": [
+      {
+        "case": "bag",
+        "version": "410",
+        "job_id": "eb8c2379d2e240e3ab3c4d4b46b94887",
+        "pid": 35556,
+        "status": "failed",
+        "error": {
+          "type": "ValueError",
+          "message": "The native log did not confirm loading"
+        },
+        "response_ok": true,
+        "receipt_present": false,
+        "engine_sha256": "7a4f4520bd123346aae9832a8702163b88ff0ca851f13193f0505f8d0b7baa0f",
+        "response_sha256": "336597c7e8e112a603051dfdf22f428185dcaad505124ac1d787f5a870c6eff2",
+        "log_sha256": "a2737892aae677c71903ac00caae05f76b9f1b7a54e82ed8040c446e6c7ba414"
+      },
+      {
+        "case": "bag",
+        "version": "411",
+        "job_id": "dc522e20351941e18da0899077676f3f",
+        "pid": 29044,
+        "status": "failed",
+        "error": {
+          "type": "ValueError",
+          "message": "The native log did not confirm loading"
+        },
+        "response_ok": true,
+        "receipt_present": false,
+        "engine_sha256": "ac42339eff1c455def84d3206c0d00fb76ab3765557d46ef6d4cdf7736f7eac1",
+        "response_sha256": "925cd82484f81435cafb527980f20266dc59734acd734ea3d15077f58643a183",
+        "log_sha256": "344edc468ec4913f14ac7636a5714a1447162a85a38c2268a4a7d77680cac71f"
+      },
+      {
+        "case": "bag",
+        "version": "412",
+        "job_id": "f332143129b54070b9cb75af10d70835",
+        "pid": 34868,
+        "status": "failed",
+        "error": {
+          "type": "ValueError",
+          "message": "The native log did not confirm loading"
+        },
+        "response_ok": true,
+        "receipt_present": false,
+        "engine_sha256": "2e5e4a4990949b1841fae454787f3c80c8a192a5984a1e868bf6f57901202fe0",
+        "response_sha256": "a0d07f1603d6acac7b5da8a3a6f27d7b48c42082cf8b7aa4ce58e5aa7b6ccaf1",
+        "log_sha256": "e84529c8bb118a1ea7ae976d1afcbe951133f759e77857ee1235f63d0d75fb6f"
+      },
+      {
+        "case": "bag",
+        "version": "413",
+        "job_id": "f85bdfbc62ef40bd9ab406966386b1ef",
+        "pid": 35264,
+        "status": "succeeded",
+        "error": null,
+        "response_ok": true,
+        "receipt_present": true,
+        "engine_sha256": "c0ea96b63c357ec2eee9166fe5b6a1d11c6520310f2493a32cec2fe6bead9b9f",
+        "response_sha256": "7c23bd58dc6619900714480152012dfbbf054613825162338df1639a6536d233",
+        "log_sha256": "6a9eca3bfbb8f645d6f4415a8ae116c87754cb7463d85094802512e3c426ebf3"
+      },
+      {
+        "case": "bolt",
+        "version": "410",
+        "job_id": "4b2d581d93314acb8583969074fd4ae1",
+        "pid": 30840,
+        "status": "failed",
+        "error": {
+          "type": "ValueError",
+          "message": "The native log did not confirm loading"
+        },
+        "response_ok": true,
+        "receipt_present": false,
+        "engine_sha256": "58ffe249b06d047a4e256a6efab661b5484bf6ff2a5ceb25de2e5f5a18def046",
+        "response_sha256": "cd76c0fc581cbcf45ac9c93194e76b0eba7d1df62638504a61a5ce040da614ad",
+        "log_sha256": "52e04549c79dd678c9bcaa7737620c19c5a26fcedbf37ae60605064a1734a3a3"
+      },
+      {
+        "case": "bolt",
+        "version": "411",
+        "job_id": "6bf9a47eb29c4f21b81af40bc1350929",
+        "pid": 13684,
+        "status": "failed",
+        "error": {
+          "type": "ValueError",
+          "message": "The native log did not confirm loading"
+        },
+        "response_ok": true,
+        "receipt_present": false,
+        "engine_sha256": "4bfd14c815c7641ad6f3a62fc68430f6999b07df94995778034e6cfe42dbeb7b",
+        "response_sha256": "8d24673b5c36d74903fbda9f540607ecde1b2c2b110315ebd8ba2374f469aef9",
+        "log_sha256": "3efc6258eb89342270c2fea6270b82bfb2e4c826d73227dd071568cfc78a6011"
+      },
+      {
+        "case": "bolt",
+        "version": "412",
+        "job_id": "e2b2335362414164bb302f73e7e75e30",
+        "pid": 2276,
+        "status": "failed",
+        "error": {
+          "type": "ValueError",
+          "message": "The native log did not confirm loading"
+        },
+        "response_ok": true,
+        "receipt_present": false,
+        "engine_sha256": "c4a7760bf27822a7d7a15295cada6715ee7aebad6fc3c4dccf9b2fb7dfea4387",
+        "response_sha256": "6e819e385663c31f283079b0b21e34334e72726f35e59054bb323fc9cb65a3bb",
+        "log_sha256": "0d63e7e45f140e06eebe7d8676ff89bea62b1546be4aa03f1a90acde4a8163f1"
+      },
+      {
+        "case": "bolt",
+        "version": "413",
+        "job_id": "70d99fae2973403aa8fcb0f21b4ec9d2",
+        "pid": 34216,
+        "status": "succeeded",
+        "error": null,
+        "response_ok": true,
+        "receipt_present": true,
+        "engine_sha256": "e30bfb5ac42897fa04241b623d826e93f050f6f04580c843e3d3fc3875b46a72",
+        "response_sha256": "4a8d0c96fddfdd9d42cf5d39be43959c0e341045a06f5a1cad9f878a3f5cbe9c",
+        "log_sha256": "d7c5df3a6030c8135bddb0e4ed55d44726e8733f7a766370bda4758a39e3a135"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "case": "bag",
+      "version": "4.13",
+      "file_version": "4.13.0.1",
+      "exe": "lsprepost4.13.exe",
+      "exe_sha256_at_audit": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "source_config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "pid": 32312,
+      "job_id": "56e49c463c314c8b87b6411406ea84d6",
+      "status": "succeeded",
+      "check_status": "passed",
+      "checks": [
+        "direct_cp936_open",
+        "matching_response",
+        "source_and_copy_unchanged",
+        "counts_and_parts",
+        "transformed_mesh"
+      ],
+      "response_ok": true,
+      "raw_name": "气囊 装配.k",
+      "open_command_hex": "6f70656e206b6579776f72642022c6f8c4d220d7b0c5e42e6b22",
+      "named_tree_sha256": "d63e5452824bad439c38c25893eb5645a9979033b73d65747064ad8e40dbc691",
+      "receipt_sha256": "6f81f0416239e9c0c8a9b166db2aa10e4ba198e4a8c252f620cecd3c87ce1749",
+      "raw_file_sha256": {
+        "commands.cfile": "f76387a68622d2f558c6c8b559fafddfff02805d3eeed260de60220d2bd47ff4",
+        "enter.py": "da40f318b30efdad9277b94871a9e3272e236088901c3d8f8d0a95f78125626e",
+        "bootstrap.py": "878badab5c1026b13e6ef304888a093cf09ce345c4bbef55754fdf8b21a8d18e",
+        "request.json": "2aa9c0ac2b79174e09802c638df6b00370a02777410c3de051dac5cd0defa500",
+        "response.json": "c7d2d7f203335a9b5fe9269f9e2cbf7081e763c0021b7f060245e0e457d1ef15",
+        "lspost.cfile": "56e26d72931ebbd882efbdf393a529f59efbd9504910e5a6a02b94a41b2e7feb",
+        "lspost.msg": "f2058fcdee70ea51ef89d253d48d7a7e1c120541b9662069a4ca04b3eb0e0389",
+        "before.json": "801f4db6dab1601b04a06c0e93f466467aaac6ac7fe01141120900213108c17f",
+        "after.json": "801f4db6dab1601b04a06c0e93f466467aaac6ac7fe01141120900213108c17f",
+        "engine-result.json": "ce723ad0c2d3a7594925869a62776a20685100fa43682eac6c326d92edb10918"
+      }
+    },
+    {
+      "case": "bolt",
+      "version": "4.13",
+      "file_version": "4.13.0.1",
+      "exe": "lsprepost4.13.exe",
+      "exe_sha256_at_audit": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "source_config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "pid": 35644,
+      "job_id": "bd16aef8bcab41dc9ba8a1cfee670641",
+      "status": "succeeded",
+      "check_status": "passed",
+      "checks": [
+        "direct_cp936_open",
+        "matching_response",
+        "source_and_copy_unchanged",
+        "counts_and_parts"
+      ],
+      "response_ok": true,
+      "raw_name": "螺栓 样例.k",
+      "open_command_hex": "6f70656e206b6579776f72642022c2ddcba820d1f9c0fd2e6b22",
+      "named_tree_sha256": "9d281ffdfffe187de61f688095cf96dcd63c35aa75169aa5234becc6e1f86528",
+      "receipt_sha256": "218c2e2e3bed0c6cb954f03e6e23dc98111ad3a1ce590e1b42b244ce4abe5531",
+      "raw_file_sha256": {
+        "commands.cfile": "3e99a7e28cd5e5f5f705dcf21b024c2e8fba0aea2755dce06ed6b6b48fcbfded",
+        "enter.py": "62a10652755dd47bf9dbdcf1c95eead9e14d98725f2952be9b57ed69eedf0990",
+        "bootstrap.py": "481e6b777694e4fcc4b33e4390ba62ed3a15af981a879d7ab624e6cf65d80bec",
+        "request.json": "062a92cbdfda7155fa95b55bfb205815c3ba3b74a44cafb612e04dc64d2f2883",
+        "response.json": "6acb5ffc0f9f289c43a9724aa74669a98e1a528822d75d66f1b597776401e263",
+        "lspost.cfile": "68753575b43467381844c6bde1a1c53eba752fa083ec97de88680713f8d00bab",
+        "lspost.msg": "d09b7696a8a85f81eaaf0050435d18bdd9ea794a1b74bfc499b419fcb88bb4ba",
+        "before.json": "ffafdc98d57cf30b66e43d6ea17aed0b22c628bf713782e0a6fc352cfce5c0cc",
+        "after.json": "ffafdc98d57cf30b66e43d6ea17aed0b22c628bf713782e0a6fc352cfce5c0cc",
+        "engine-result.json": "b8e29d99b0c1684ecf84c5dc7830a1c788f75099baffbfb91341bd6a3ce00186"
+      }
+    },
+    {
+      "case": "bag",
+      "version": "4.11",
+      "file_version": "4.11.0.1",
+      "exe": "lsprepost4.11.exe",
+      "exe_sha256_at_audit": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "source_config_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+      "pid": 34600,
+      "job_id": "766d86336cbd470386254b772e8b4c11",
+      "status": "succeeded",
+      "check_status": "passed",
+      "checks": [
+        "direct_cp936_open",
+        "matching_response",
+        "source_and_copy_unchanged",
+        "counts_and_parts",
+        "transformed_mesh"
+      ],
+      "response_ok": true,
+      "raw_name": "气囊 装配.k",
+      "open_command_hex": "6f70656e206b6579776f72642022c6f8c4d220d7b0c5e42e6b22",
+      "named_tree_sha256": "d63e5452824bad439c38c25893eb5645a9979033b73d65747064ad8e40dbc691",
+      "receipt_sha256": "0bb70fe2c3bac643c95e4b5dbf7371a707e99fdb03b9de16e743b59c9e674e60",
+      "raw_file_sha256": {
+        "commands.cfile": "22825b56eea9575f5d08498f327e21c866883024bf95738d720a9f8ea83d6617",
+        "enter.py": "aa0bd5c480206d005ce7fa1af5ead05378965ba646469a39d986678e787cd49b",
+        "bootstrap.py": "7fa1dbcb5a5d1e5ef881e7322a22658210b07fc374ab4f8e1b1310283378110d",
+        "request.json": "cbd84a5f1efe7c34f7bb0c8fcb712dfc6d32b264f8bdfed5c453bf3f9dc44e2c",
+        "response.json": "082bd58d500874f341652254ef8e11c89ef597a896c52820979409c39186bb2b",
+        "lspost.cfile": "8574d84f8ef979aedd2011061096fc02934e0d1ecf90c81e55237c02592ded7c",
+        "lspost.msg": "5c59626c78dec7b0f6c7464b4b85b2eacd7fe82cb351c67c23e2efad072f9384",
+        "before.json": "d92321ec81e3aef12580ef24e308b5b9d3350fc6408df497a0513063b5ee4784",
+        "after.json": "d92321ec81e3aef12580ef24e308b5b9d3350fc6408df497a0513063b5ee4784",
+        "engine-result.json": "9d7cfd4709c6894b06bd2c2c07c22bd3aa9eb4a7f134884448117fd55a526387"
+      }
+    },
+    {
+      "case": "bolt",
+      "version": "4.11",
+      "file_version": "4.11.0.1",
+      "exe": "lsprepost4.11.exe",
+      "exe_sha256_at_audit": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "source_config_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+      "pid": 30668,
+      "job_id": "b7264be8e74249debdf54d5023850958",
+      "status": "succeeded",
+      "check_status": "passed",
+      "checks": [
+        "direct_cp936_open",
+        "matching_response",
+        "source_and_copy_unchanged",
+        "counts_and_parts"
+      ],
+      "response_ok": true,
+      "raw_name": "螺栓 样例.k",
+      "open_command_hex": "6f70656e206b6579776f72642022c2ddcba820d1f9c0fd2e6b22",
+      "named_tree_sha256": "9d281ffdfffe187de61f688095cf96dcd63c35aa75169aa5234becc6e1f86528",
+      "receipt_sha256": "9daa830fe4cb5ccc363383d66101fdce2bef530841fa8da8fa1676a964cdc9e6",
+      "raw_file_sha256": {
+        "commands.cfile": "9c8ac6f1a955de73325a1c5dab06d75f613344e95a8598523bcd3eb2dbdc18f3",
+        "enter.py": "999f6b2dcc5e1c6d2e4e1a9ff7180fb50dfe12cc09289d18930d7316472dbc10",
+        "bootstrap.py": "d7e7549c7afcbc78fddb27f33f1bc5281254763d3484ad2d1326982923461e7f",
+        "request.json": "d8717fc3b5711bc293d06b966a0a7c3140be953cf5f5c29503c049ff6c0a00e6",
+        "response.json": "65e17774ee80ebb40ca742926c57e5dd576ea6dedb7e71b032ec8c27bf6848fc",
+        "lspost.cfile": "210513ec6c8f8f7fc193d31fe1d4a651daf5a36749d2d78cfd41c4614472a367",
+        "lspost.msg": "711e8962c227d7ee51c949a9fc68792d29cd4112b64a833644c01ea30023583a",
+        "before.json": "dc241ecdf19b2f77482e5fc39b67bfcd5412e9480087c77eb93733784736c0ed",
+        "after.json": "dc241ecdf19b2f77482e5fc39b67bfcd5412e9480087c77eb93733784736c0ed",
+        "engine-result.json": "62c5d5f6386480788982226d5b7c672a5cc8a0c307b44c9acb50f5d9c45786bf"
+      }
+    },
+    {
+      "case": "bag",
+      "version": "4.10",
+      "file_version": "4.10.0.1",
+      "exe": "lsprepost4.10_x64.exe",
+      "exe_sha256_at_audit": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "source_config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "pid": 14512,
+      "job_id": "2148d639df2a4a9d8c05eeb21d1ae460",
+      "status": "succeeded",
+      "check_status": "passed",
+      "checks": [
+        "direct_cp936_open",
+        "matching_response",
+        "source_and_copy_unchanged",
+        "counts_and_parts",
+        "transformed_mesh"
+      ],
+      "response_ok": true,
+      "raw_name": "气囊 装配.k",
+      "open_command_hex": "6f70656e206b6579776f72642022c6f8c4d220d7b0c5e42e6b22",
+      "named_tree_sha256": "d63e5452824bad439c38c25893eb5645a9979033b73d65747064ad8e40dbc691",
+      "receipt_sha256": "b9b31e8c14d826ca4f7dea64a6fdc4ae4aa44fca536b29bf30b174f4790617b9",
+      "raw_file_sha256": {
+        "commands.cfile": "dc0d89e812e9903b6b0cdbf6db1ca2c0de5767363ce915f3b9995c2cfb5fe6cd",
+        "enter.py": "1840c74ec218a5cb486a7ea62294d0e3c4e141933344d1519732aa993d16b289",
+        "bootstrap.py": "b15891367e2a04e9b887281992378dbb4b0b00c04f83cc13aa3e85cc9504e5e5",
+        "request.json": "baaa9b2ecf01a2608744e2cb7c10da31c5e03ed6432c77a04058ddc6ee9852ba",
+        "response.json": "cf0a1a27ad5024ef1eba5fe119cbb6a96e8af8ed3252341d75c137bf322d440a",
+        "lspost.cfile": "a0ee83af6e93d22e0fde8285a08b4daabaef7a1fbcae09610b2a877bf9199995",
+        "lspost.msg": "fd9ca240a0fe5e42bdae43fa11d3d4318f2cdec9ff2cd0d63b9189da58a089a6",
+        "before.json": "f7d6526b4ae939aca36d2f51863c309e769ffd2a205f083a3066f774f7e9a08e",
+        "after.json": "f7d6526b4ae939aca36d2f51863c309e769ffd2a205f083a3066f774f7e9a08e",
+        "engine-result.json": "86503a02c3681f26dd4cdb33b706c8a57f6cbfb2d71e591764cef08669406a46"
+      }
+    },
+    {
+      "case": "bolt",
+      "version": "4.10",
+      "file_version": "4.10.0.1",
+      "exe": "lsprepost4.10_x64.exe",
+      "exe_sha256_at_audit": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "source_config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "pid": 5780,
+      "job_id": "09be35754b814c8d8e65df10bb9b66bc",
+      "status": "succeeded",
+      "check_status": "passed",
+      "checks": [
+        "direct_cp936_open",
+        "matching_response",
+        "source_and_copy_unchanged",
+        "counts_and_parts"
+      ],
+      "response_ok": true,
+      "raw_name": "螺栓 样例.k",
+      "open_command_hex": "6f70656e206b6579776f72642022c2ddcba820d1f9c0fd2e6b22",
+      "named_tree_sha256": "9d281ffdfffe187de61f688095cf96dcd63c35aa75169aa5234becc6e1f86528",
+      "receipt_sha256": "5a3cd31ec6b1462300b57011ad23c9b8c6c706289cec28558c424c57a0a9c149",
+      "raw_file_sha256": {
+        "commands.cfile": "e0fa944be5195fb3b80efbe70db45d1501774dca52fc4fd2deea443d8f187cf6",
+        "enter.py": "a2eb1dee49ca9d453698e82c58329f170fb9f93fee6872a5a61fb15bea4024a2",
+        "bootstrap.py": "dac83b13f49974e48852511f91ed59dac1a976f0f9792e62aca60e8098032a6d",
+        "request.json": "5f296ecc0f8d69851d0e4e8e3978d2fae06a3e378c927f81b82f2591743d28cc",
+        "response.json": "633fa45ef54b9150ec964261f1dd6874866371cf912c3fc411589a9d98509785",
+        "lspost.cfile": "d52df4ee146b0525bfc9ee3a057fd690abfcdc6c3c292bf3237f63a7d3dd418c",
+        "lspost.msg": "a5fdad533c949cde35505ec7505a438b129c93a411df73cf2063ff40ae51c9e8",
+        "before.json": "6e362bfe89a7b3d6f37177b1bdc84cb39a4e9a346706d1704e6530733211636b",
+        "after.json": "6e362bfe89a7b3d6f37177b1bdc84cb39a4e9a346706d1704e6530733211636b",
+        "engine-result.json": "97831f342049579d39eb43d561a8a12f7d3202c92e2380ad06b54847a2f0785b"
+      }
+    },
+    {
+      "case": "bag",
+      "version": "4.12",
+      "file_version": "4.12.0.1",
+      "exe": "lsprepost4.12.exe",
+      "exe_sha256_at_audit": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "source_config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "pid": 32092,
+      "job_id": "408970b15dc9475fa71ca3c91e38310f",
+      "status": "succeeded",
+      "check_status": "passed",
+      "checks": [
+        "direct_cp936_open",
+        "matching_response",
+        "source_and_copy_unchanged",
+        "counts_and_parts",
+        "transformed_mesh"
+      ],
+      "response_ok": true,
+      "raw_name": "气囊 装配.k",
+      "open_command_hex": "6f70656e206b6579776f72642022c6f8c4d220d7b0c5e42e6b22",
+      "named_tree_sha256": "d63e5452824bad439c38c25893eb5645a9979033b73d65747064ad8e40dbc691",
+      "receipt_sha256": "567ab8c89ae7f869f929d22f7302b33e7dbc3f65d19c7c87dcbe72afb1a31d27",
+      "raw_file_sha256": {
+        "commands.cfile": "bb657efd2cb8e7bf1d68d1be0bd93a66080bbda8daad8e07470c19bb5b8efec6",
+        "enter.py": "07752da75ff53443e5454404592f3407830ff376f9086ba32308578b46ae7cf1",
+        "bootstrap.py": "9952edf59fe375fce726d80bab98abce7baa923729fdf26eb64287c88dd1af19",
+        "request.json": "43306d84aacf65b50d335e1b8d8fc20efe848736a71ba362a609ae30c5cacb2b",
+        "response.json": "dca9c201c848e515234aa0d35aa401fead97fa25dc27e53af84caca9410ca77b",
+        "lspost.cfile": "a59fc56d6a1e9f7145151b80cdc5fd14fb24e2faca8f77fca2c25c53ff6d1804",
+        "lspost.msg": "0e8b97a6043b38c5f091363c1ee5dd92645ee44ba785d6d8325a134e9fbf22ce",
+        "before.json": "a01913146190d3ddbd889e0bee4ee1866b3de8ce305292f460a1625e02642f04",
+        "after.json": "a01913146190d3ddbd889e0bee4ee1866b3de8ce305292f460a1625e02642f04",
+        "engine-result.json": "266a7bebadec546898ecfb4608d1a320824314f30969e70879e96f0aaf38c64b"
+      }
+    },
+    {
+      "case": "bolt",
+      "version": "4.12",
+      "file_version": "4.12.0.1",
+      "exe": "lsprepost4.12.exe",
+      "exe_sha256_at_audit": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "source_config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "pid": 30052,
+      "job_id": "0926edd6c7ff46e8873eefdf2317b001",
+      "status": "succeeded",
+      "check_status": "passed",
+      "checks": [
+        "direct_cp936_open",
+        "matching_response",
+        "source_and_copy_unchanged",
+        "counts_and_parts"
+      ],
+      "response_ok": true,
+      "raw_name": "螺栓 样例.k",
+      "open_command_hex": "6f70656e206b6579776f72642022c2ddcba820d1f9c0fd2e6b22",
+      "named_tree_sha256": "9d281ffdfffe187de61f688095cf96dcd63c35aa75169aa5234becc6e1f86528",
+      "receipt_sha256": "bb8c6aae6a53083538974ad121e0e86088db0690a3dbea9de9b4e7f70bd4443d",
+      "raw_file_sha256": {
+        "commands.cfile": "ce1ee69776102f2bcf899172bac12b376fadcc4d1bb6d8b553c837c11c8dabe1",
+        "enter.py": "75f4854cd30cf7bdbe093a4713a95821c17decc512d3c2be41b38e541fde1dec",
+        "bootstrap.py": "eb761e0a512c5e1f1c872e4e494bd467486128dd75cd3ca665cf6d4789211a67",
+        "request.json": "37aaca5c56402ee08da7ecd379ba1d3733969181e3d74b3556ffcc646e68656e",
+        "response.json": "2412f936e8fc715fb9c1651fcd449f87b19485693038984a91482c995602991a",
+        "lspost.cfile": "018b71e2a67aae3cba2b2250a471cac03de7029024026e2891bcd385e1528113",
+        "lspost.msg": "a312a9f7eaad04895cb684ef716c457cd125c9a677ef2c548bb7acddc7ebbefc",
+        "before.json": "473286690acc60bb71ee44d290368ceab42223a94d64cbdf1603f55567858073",
+        "after.json": "473286690acc60bb71ee44d290368ceab42223a94d64cbdf1603f55567858073",
+        "engine-result.json": "65a48a4d32b751734cc9f13fec02ed8504d2058f3ca06c19cf4545ca1abfa647"
+      }
+    }
+  ]
+}

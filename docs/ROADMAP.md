@@ -30,7 +30,7 @@
 
 ### 多文件装配的回归范围
 
-现阶段验证磁盘模型的 `save_model`。把装配另存到新目录，再用 LS-PrePost 重开，核对实例位置和 Part 归属。引用缺失、编号冲突或任一项比对失败时保留原件并报告原因。编辑、求解和 GUI 会话各自验收。
+现阶段验证磁盘模型的 `save_model`。把装配另存到新目录，再用 LS-PrePost 重开，核对实例位置和 Part 归属。引用缺失、编号冲突或任一项比对失败时保留原件并报告原因。[中文主文件名读回](decisions/evidence/p11-cp936/report.md)在四版上按原名打开装配副本，限定 Windows 代码页 936 和已核实的命令文件格式。[026 装配归属复核](decisions/evidence/p11-assembly-026/report.md)按单元类型和用户编号区分重号，通过原生节点和整模指纹核对从源卡重组的实例。通用保存工具、编辑、求解和 GUI 会话各自验收。
 
 以[双实例壳板](../examples/native/include_transform/main.k)为最小可复现案例。把同一块板平移一次、旋转一次，保存后仍应只有一份共享子文件，得到 8 个节点、2 个壳单元，分别归属 Part 301 和 601。[验证方法和本机结果](decisions/evidence/i04-transform-batch/report.md)列出手算坐标、错误对照及适用版本。
 
