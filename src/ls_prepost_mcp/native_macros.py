@@ -76,6 +76,7 @@ def bind_line(line, values, number):
 
 def parse_blocks(code):
     blocks, current, start = {}, None, None
+    header = ""
     for number, line in enumerate(code.splitlines(), 1):
         stripped = line.strip()
         if comment(line):
@@ -84,13 +85,18 @@ def parse_blocks(code):
             continue
         if ';' in line or '{{' in line or '}}' in line:
             raise syntax_error(number, 'Bound native macros require one command per line and native & parameters')
+        if re.match(r"\*lsprepost\b", stripped, re.I):
+            if blocks or header or not re.fullmatch(r"\*lsprepost\s+macro\s+command\s+file", stripped, re.I):
+                raise syntax_error(number, 'Expected one LS-PrePost macro file header before all blocks')
+            header = stripped + "\n"
+            continue
         begin = re.fullmatch(r"\*macro\s+begin\s+(.+)", stripped, re.I)
         if begin:
             name = begin[1].strip()
             if current is not None or name in blocks or len(name) > 120 or any(c in name for c in '\x00\r\n'):
                 raise syntax_error(number, 'Nested, duplicate or invalid native macro block')
             current, start = name, number
-            blocks[name] = dict(lines=[], first_line=start)
+            blocks[name] = dict(lines=[], first_line=start, header=header)
         elif re.fullmatch(r"\*macro\s+end", stripped, re.I):
             if current is None:
                 raise syntax_error(number, 'Native macro end without begin')
@@ -105,7 +111,7 @@ def parse_blocks(code):
     return blocks
 
 
-def compile_macro(code, parameters, macro_name=None):
+def compile_macro(code, parameters, macro_name=None, *, bound_picks=()):
     """Bind finite numbers and literal strings to an explicit reviewed cfile."""
     macro_parameters(parameters)
     blocks = parse_blocks(code)
@@ -149,6 +155,11 @@ def compile_macro(code, parameters, macro_name=None):
             if match.end() < len(line) and line[match.end()] == '(':
                 raise syntax_error(number, 'Unsupported native pick suffix')
             key, pick = match[1] or match[2], match[3]
+            if key in bound_picks:
+                prefix, suffix = line[:match.start()], line[match.end():]
+                if (not prefix.strip() or not prefix[-1].isspace() or prefix.count('"') % 2
+                        or suffix and not suffix[0].isspace()):
+                    raise syntax_error(number, 'Selector IDs must occupy complete unquoted arguments')
             reference_lines.setdefault(key, number)
             names.add(key)
             if pick:
@@ -173,7 +184,7 @@ def compile_macro(code, parameters, macro_name=None):
     # Retain those definitions for explicitly declared child cfiles as well.
     definitions = ''.join('parameter ' + key + ' ' + parameter_literal(value) + '\n' for key, value in sorted(values.items()))
     commands = definitions + '\n'.join(bind_line(line, values, number) for number, line in body) + '\n'
-    native = '*macro begin ' + macro_name + '\n'
+    native = block['header'] + '*macro begin ' + macro_name + '\n'
     native += definitions
     native += '\n'.join(line for _, line in body) + '\n*macro end\n'
     metadata = dict(name=macro_name, available_macros=list(blocks), parameters=values,

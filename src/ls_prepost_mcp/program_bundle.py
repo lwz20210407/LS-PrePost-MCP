@@ -60,7 +60,7 @@ def capture_dependencies(settings, dependencies, outputs):
 
 def identity(content, contract):
     source_hash = hashlib.sha256(content).hexdigest()
-    if not contract.get("dependencies") and "python_parameters" not in contract:
+    if not contract.get("dependencies") and "python_parameters" not in contract and "macro_pick_binding" not in contract:
         return source_hash  # Preserve existing single-file execution tokens.
     canonical = dict(source_sha256=source_hash, language=contract["language"],
                      files=[{k:item[k] for k in ("name", "size", "sha256")}
@@ -68,6 +68,9 @@ def identity(content, contract):
                      outputs=contract["outputs"], expected_counts=contract["expected_counts"])
     if "python_parameters" in contract:
         canonical["python_parameters"] = contract["python_parameters"]
+    if "macro_pick_binding" in contract:
+        canonical["macro_pick_binding"] = contract["macro_pick_binding"]
+        canonical["native_macro"] = contract.get("native_macro")
     return hashlib.sha256(json.dumps(canonical, sort_keys=True, separators=(",", ":")).encode("utf8")).hexdigest()
 
 

@@ -34,32 +34,47 @@ def log_result(path, directory, *, source=None, offset=0, encoding=None, lossy=F
 
 
 class ScriptTools:
-    def run_script(self, language: Literal["command", "cfile", "scl", "python"], code: str,
+    def run_script(self, language: Literal["command", "cfile", "scl", "python", "macro"], code: str,
                    context: Literal["batch", "session"] = "batch", session_id: str | None = None,
                    model: str | None = None, file_type: Literal["keyword", "d3plot"] = "keyword",
                    outputs: list[ScriptOutput] | None = None, expected_counts: dict[str, int] | None = None,
                    capture_model: bool = False, initial_node_ids: list[StrictInt] | None = None,
                    parameters: dict | None = None, dependencies: list[ScriptDependency] | None = None,
-                   launch_mode: Literal["c", "runc"] = "c") -> dict:
-        """Run native command/cfile/SCL/embedded Python in batch or the specified session. Return JobResult, request-scoped native log and checked outputs. Python receives PARAMETERS as JSON data and frozen dependency files; arrays return NPZ paths/shape/dtype. Scripts use native permissions."""
+                   launch_mode: Literal["c", "runc"] = "c", macro_name: str | None = None,
+                   macro_pick_jobs: dict[str, str] | None = None) -> dict:
+        """Run trusted command/cfile/SCL/embedded Python or compiled macro in batch or the specified session. For macro code use macro_name for multiple blocks and parameters for literals. In keyword batch, macro_pick_jobs maps (n/e/p) names to successful single-entity query_entities job IDs. The macro runs as a cfile without interactive picking. Return JobResult, native log and checked outputs. Python receives PARAMETERS as JSON data and frozen dependency files. Arrays return NPZ paths/shape/dtype. Scripts use native permissions."""
         request = ScriptRequest(language=language, code=code, context=context, session_id=session_id, model=model,
                                 file_type=file_type, outputs=outputs or [], expected_counts=expected_counts or {},
-                                capture_model=capture_model, initial_node_ids=initial_node_ids, parameters=parameters or {},
-                                dependencies=dependencies or [], launch_mode=launch_mode)
+                                capture_model=capture_model, initial_node_ids=initial_node_ids,
+                                parameters={} if parameters is None else parameters,
+                                dependencies=dependencies or [], launch_mode=launch_mode,
+                                macro_name=macro_name, macro_pick_jobs=macro_pick_jobs)
         declared = output_contract([value.model_dump() for value in request.outputs])
         counts = count_contract(request.expected_counts)
         opened = re.fullmatch(r'\s*(?:open|openc)\s+(keyword|d3plot)\s+(.+?)(?:\s+nodialog)?\s*', code, re.I)
         if context == "session" and opened and (declared or initial_node_ids is not None or capture_model):
             raise ValueError("Open command cannot declare output files, an initial selection or a snapshot")
         rendered = render_cfile(code, request.parameters) if language == "cfile" else code
-        if language in ("cfile", "scl", "python"):
+        macro_info = {}
+        if language in ("cfile", "scl", "python", "macro"):
+            options = {}
+            if language == "macro":
+                options = dict(macro_name=request.macro_name, macro_pick_jobs=request.macro_pick_jobs,
+                               parameters=request.parameters)
             prepared = self.prepare_native_program(language, code=rendered, outputs=declared, expected_counts=counts,
                                                    script_parameters=request.parameters if language == "python" else None,
-                                                   dependencies=[d.model_dump() for d in request.dependencies])
+                                                   dependencies=[d.model_dump() for d in request.dependencies], **options)
+            if language == "macro":
+                rendered = prepared["data"]["rendered_source"]
+                macro_info = dict(prepared_job_id=prepared["job_id"], native_macro=prepared["data"]["native_macro"],
+                                  rendered_source=rendered, transport="compiled_cfile")
+                if request.macro_pick_jobs:
+                    macro_info["macro_pick_binding"] = prepared["data"]["macro_pick_binding"]
+            execution = {"inspect_selection": True} if language == "macro" and context == "batch" else {}
             result = self.execute_native_program(prepared["job_id"], prepared["data"]["sha256"], model=model,
                                                  file_type=file_type, session_id=session_id,
                                                  allow_owned_output_context=context == "session" and language == "cfile",
-                                                 launch_mode=launch_mode)
+                                                 launch_mode=launch_mode, **execution)
             directory = Path(result["job_directory"])
             if context == "session":
                 native_dir = Path(result.get("native_request", {}).get("job_directory", directory))
@@ -100,10 +115,11 @@ class ScriptTools:
                 status, error = "failed", dict(type="NativeDiagnostics", message="Native command reported errors", raw=echo["errors"])
             elif echo["decoding_lossy"] and status != "failed":
                 status, error = "unverified", error or dict(type="UnicodeError", message="Native echo required replacement decoding")
-            extra = {}
-            if language == "cfile":
+            extra = dict(macro_info)
+            if language in ("cfile", "macro"):
                 text = decode(log.read_bytes(), encoding=log_meta.get("encoding"))
-                extra = dict(rendered_source=rendered, diagnostics=cfile_diagnostics(result.get("executed_source", rendered), text))
+                extra.update(rendered_source=rendered,
+                             diagnostics=cfile_diagnostics(result.get("executed_source", rendered), text))
             elif language == "scl":
                 text = decode(log.read_bytes(), encoding=log_meta.get("encoding"))
                 diagnostics = []
@@ -123,16 +139,16 @@ class ScriptTools:
                                 status=status, backend="lsprepost", artifacts=normalized.artifacts,
                                 warnings=normalized.warnings, checks=normalized.checks,
                                 evidence=(*normalized.evidence, artifact), error=error,
-                                data=dict(**normalized.data, language=language, context=context,
+                                data=dict(**(normalized.data | extra), language=language, context=context,
                                           requested_source=code, native_echo=echo,
-                                          command_staging=result.get("command_staging"), **extra),
+                                          command_staging=result.get("command_staging")),
                                 scope="Native completion and explicit file/count contracts; raw command semantics remain caller-verified")
         except (OSError, ValueError, LookupError) as exc:
             outcome = JobResult(operation="run_script", status="failed" if normalized.status == "failed" else "unverified",
                                 job_id=normalized.job_id or result.get("request_id"), backend="lsprepost", artifacts=normalized.artifacts,
                                 warnings=normalized.warnings, checks=normalized.checks,
                                 error=normalized.error or dict(type=type(exc).__name__, message=str(exc)),
-                                data={**normalized.data, "context": context, "language": language,
+                                data={**normalized.data, **macro_info, "context": context, "language": language,
                                       "native_echo_error": str(exc)})
         atomic_json(directory / "script-result.json", outcome.model_dump(mode="json"))
         return outcome.model_dump(mode="json")
