@@ -76,7 +76,7 @@ python -m tools.diagnose_public_corpus --model "$env:MODEL" --output "$env:MODEL
 
 检查带变换的 INCLUDE 模型时，先按[双实例壳板报告](decisions/evidence/i04-transform-batch/report.md)串行运行自有例。入口只需要一个选定的无图形安装与对应配置。外部案例另用 `tests/test_public_corpus_native.py`，与诊断入口共享同一套清单校验。输入根目录以外的文件、漏登记或内容变化均停止运行。
 
-`tests/test_native_acceptance.py` 自动收集当前全部 55 个 tools/run_* 脚本，保留原脚本的工程正反例断言。program_acceptance 的 batch/GUI 和 parameter_study 的 file/GUI 分开，得到 57 个用例。普通 pytest 只收集并跳过它们。先运行 `pytest tests/test_native_acceptance.py --collect-only -q` 查看用例 ID。
+`tests/test_native_acceptance.py` 收集 55 个原生验收脚本（54 个 `run_*_acceptance.py` 和 `run_stale_model_regression.py`）。I09 的 `run_l3.py` 使用独立的场景评测入口，不能填写为原生验收输入。原生套件保留原脚本的工程正反例断言。program_acceptance 的 batch/GUI 和 parameter_study 的 file/GUI 分开，得到 57 个用例。普通 pytest 只收集并跳过它们。先运行 `pytest tests/test_native_acceptance.py --collect-only -q` 查看用例 ID。
 
 在确认的 GUI 时间窗和完整输入配置下，一条命令运行并生成 `<新建的外部目录>/report.md`、report.json 和各用例的 verified.json：
 

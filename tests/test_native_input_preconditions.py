@@ -6,6 +6,7 @@ import pytest
 
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.service import Service
+from tests.native_catalog import acceptance_inputs
 from tools.native_regression import resolve_value
 
 pytestmark = pytest.mark.native
@@ -20,7 +21,7 @@ pytestmark = pytest.mark.native
 def test_native_input_precondition(case, key, kind, counts, pytestconfig, request, tmp_path):
     if not pytestconfig.getoption("--run-native"):
         pytest.skip("Native fixture preflight is opt-in")
-    native_inputs = request.getfixturevalue("native_inputs")
+    native_inputs = acceptance_inputs(request.getfixturevalue("native_inputs"))
     if case not in native_inputs or not pytestconfig.getoption("--native-executable"):
         unavailable = pytest.fail if pytestconfig.getoption("--native-strict") else pytest.skip
         unavailable("Native fixture inputs and executable are required")

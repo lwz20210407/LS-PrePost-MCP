@@ -1,15 +1,22 @@
-"""Every existing tools/run_* acceptance entrypoint is collected here."""
+"""I04 legacy native entrypoints. The I09 scenario evaluator has its own CLI."""
 
 import json
 
 import pytest
 
-from tools.native_regression import cases, run_case
+from tests.native_catalog import acceptance_cases, acceptance_inputs
+from tools.native_regression import run_case
+
+
+@pytest.fixture(scope="session")
+def native_inputs(native_inputs):
+    """Restrict the plugin's validated input map only for this acceptance module."""
+    return acceptance_inputs(native_inputs)
 
 
 @pytest.mark.native
 @pytest.mark.parametrize("acceptance_case", [
-    pytest.param(case, id=case.id, marks=[pytest.mark.gui] if case.gui else []) for case in cases()
+    pytest.param(case, id=case.id, marks=[pytest.mark.gui] if case.gui else []) for case in acceptance_cases()
 ], indirect=True)
 def test_legacy_acceptance(acceptance_case, pytestconfig, request):
     case, argv, directory = acceptance_case

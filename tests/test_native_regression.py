@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from tests.native_catalog import acceptance_cases, acceptance_inputs
 from tools.native_regression import (
     ROOT,
     Case,
@@ -28,12 +29,52 @@ def test_native_evidence_identity_includes_uncommitted_source_bytes(tmp_path):
     assert first["actual_git_head"] is None  # No invented parent-workspace Git identity.
 
 
-def test_every_manual_entrypoint_is_collected_and_gui_variants_are_explicit():
+def test_raw_script_inventory_and_gui_variants_are_explicit():
     catalog = cases()
     assert {case.script for case in catalog} == set((ROOT / "tools").glob("run_*.py"))
     assert len({case.id for case in catalog}) == len(catalog)
     programs = [c for c in catalog if c.script.stem == "run_program_acceptance"]
     assert {(c.variant, c.gui) for c in programs} == {("batch", False), ("gui", True)}
+
+
+def test_i04_catalog_excludes_the_l3_agent_but_keeps_all_legacy_cases():
+    catalog = acceptance_cases()
+    scripts = set((ROOT / "tools").glob("run_*_acceptance.py"))
+    scripts.add(ROOT / "tools/run_stale_model_regression.py")
+    assert {case.script for case in catalog} == scripts
+    assert {case.id for case in cases()} - {case.id for case in catalog} == {"l3.native"}
+    assert {case.id for case in catalog if not case.gui} == {
+        "engineering_unit_acceptance.file", "parameter_study_acceptance.file",
+        "workflow_gate_acceptance.file", "program_acceptance.batch",
+    }
+    assert len(scripts) == 55 and len(catalog) == len({case.id for case in catalog}) == 57
+
+
+def test_i04_pytest_collection_matches_the_selected_catalog(tmp_path):
+    import subprocess
+    import sys
+
+    from tools.native_regression import python_environment
+
+    env = python_environment(tmp_path)
+    env.pop("PYTEST_ADDOPTS", None)
+    env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "--collect-only", "-q",
+         "tests/test_native_acceptance.py"],
+        cwd=ROOT, env=env, capture_output=True, text=True, timeout=60,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    prefix = "tests/test_native_acceptance.py::test_legacy_acceptance["
+    ids = [line[len(prefix):-1] for line in result.stdout.splitlines() if line.startswith(prefix)]
+    assert sorted(ids) == sorted(case.id for case in acceptance_cases())
+
+
+def test_i04_inputs_do_not_accept_or_ignore_l3_options():
+    inputs = {"stale_model_regression.native": {"keyword": "my.k"}}
+    assert acceptance_inputs(inputs) == inputs
+    with pytest.raises(pytest.UsageError, match=r"l3\.native"):
+        acceptance_inputs({**inputs, "l3.native": {"agent": "oracle"}})
 
 
 def test_schema_capture_does_not_run_acceptance_and_handles_loop_flags(tmp_path):
