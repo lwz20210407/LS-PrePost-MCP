@@ -6,14 +6,14 @@ import pytest
 
 from examples.workflows import measure_selection as client
 from examples.workflows.engineering_request import connect
-from tests.test_part_set_recipes import CASES, MODEL
+from tests.test_part_set_recipes import ALL, MODEL
 
 
 @pytest.mark.parametrize("profile", ["compact", "full"])
 def test_measurement_contracts_over_stdio(profile, tmp_path):
     async def check():
         async with connect(tmp_path / "work", profile) as session:
-            contracts = await client.discover(session, profile, {k: v[1] for k, v in CASES.items()})
+            contracts = await client.discover(session, profile, {k: v[1] for k, v in ALL.items()})
             assert contracts.keys() == client.INPUTS.keys()
 
     asyncio.run(check())
@@ -23,7 +23,7 @@ def test_measurement_contracts_over_stdio(profile, tmp_path):
 def test_part_set_reference_has_exact_numbers(recipe, fields):
     if recipe not in ("node_set_stats", "node_set_overlap"):
         pytest.importorskip("ansys.dyna.core")
-    _, params, expected = CASES[recipe]
+    _, params, expected = ALL[recipe]
     assert fields == tuple(params)
     outputs = client.reference(MODEL, recipe, params)
     assert outputs.keys() == expected.keys()

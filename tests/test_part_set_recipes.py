@@ -34,17 +34,33 @@ CASES = {
                         [(31, 35, 4, 4, 2, 6, 2, 2)])}),
 }
 
+INTERFACES = {
+    "part_joint_nodes": ("部件共节点", {"first_id": 7, "second_id": 9}, {
+        "part_joint_nodes.csv": ("node_id,in_first,in_second,shared",
+                                 [(11, 1, 0, 0), (23, 1, 1, 1), (37, 1, 1, 1),
+                                  (41, 1, 0, 0), (53, 0, 1, 0), (67, 0, 1, 0)])}),
+    "node_part_nearest": ("最近部件节点", {"node_id": 11, "part_id": 9}, {
+        "node_part_nearest.csv": ("node_id,part_id,nearest_id,dx,dy,dz,distance", [(11, 9, 23, 1, 0, 0, 1)])}),
+    "shell_edge_metrics": ("壳网格边长", {"part_id": 7}, {
+        "shell_edge_metrics.csv": ("element_id,part_id,edges,min_edge,max_edge,perimeter", [(105, 7, 4, 1, 1, 4)])}),
+    "part_node_valence": ("节点关联单元数", {"part_id": 9}, {
+        "part_node_valence.csv": ("node_id,part_id,incident_elements",
+                                  [(23, 9, 1), (37, 9, 1), (53, 9, 1), (67, 9, 1)])}),
+}
+ALL = CASES | INTERFACES
 
-@pytest.mark.parametrize("recipe", CASES)
+
+@pytest.mark.parametrize("recipe", ALL)
 def test_part_set_contracts(tmp_path, recipe):
-    query, params, files = CASES[recipe]
+    query, params, files = ALL[recipe]
     service = Service(Settings(tmp_path))
     item = service.find_recipe(query, task_id="A08", channel="scl")[0]
     assert item["id"] == item["reference"] == recipe
     assert item["tier"] == "T2" and item["contexts"] == ["batch"] and item["input_kind"] == "keyword"
     spec, code, _, _ = load_recipe(ROOT / recipe / "recipe.yaml")
     assert {o.name for o in spec.outputs} == files.keys() and all(o.kind == "csv" for o in spec.outputs)
-    assert spec.l2_case == f"tests/test_part_set_recipes.py::test_part_set_native[{recipe}]"
+    case = "test_interface_native" if recipe in INTERFACES else "test_part_set_native"
+    assert spec.l2_case == f"tests/test_part_set_recipes.py::{case}[{recipe}]"
     for key in params:
         assert "{{" + key + "}}" in code
         for bad in (False, True, -1, 0, 2.5, 2_000_000_001, "31", "7\nexit", None):
@@ -60,6 +76,16 @@ def test_part_set_contracts(tmp_path, recipe):
 @pytest.mark.native
 @pytest.mark.parametrize("recipe", CASES)
 def test_part_set_native(tmp_path, pytestconfig, recipe):
+    check_native(tmp_path, pytestconfig, recipe)
+
+
+@pytest.mark.native
+@pytest.mark.parametrize("recipe", INTERFACES)
+def test_interface_native(tmp_path, pytestconfig, recipe):
+    check_native(tmp_path, pytestconfig, recipe)
+
+
+def check_native(tmp_path, pytestconfig, recipe):
     if not pytestconfig.getoption("--run-native"):
         pytest.skip("Part and set recipes require --run-native")
     exe = pytestconfig.getoption("--native-executable") or os.environ.get("LSPP_ENGINE_EXECUTABLE")
@@ -67,7 +93,7 @@ def test_part_set_native(tmp_path, pytestconfig, recipe):
         if pytestconfig.getoption("--native-strict"):
             pytest.fail("LS-PrePost executable required")
         pytest.skip("Select an LS-PrePost executable")
-    _, params, files = CASES[recipe]
+    _, params, files = ALL[recipe]
     before = MODEL.read_bytes()
     service = Service(Settings(tmp_path, Path(exe), allowed_roots=(MODEL.parent,)))
     for mode in ("c", "runc"):

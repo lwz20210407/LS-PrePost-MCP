@@ -1,0 +1,38 @@
+schema_version: 1
+id: shell_edge_metrics
+name: 壳网格边长 / Shell edge lengths
+task_id: A08
+channel: scl
+template: template.scl
+description: 逐单元列出线性三角形或四边形的边数、最短边、最长边和周长。 Shell edge lengths.
+parameters:
+  type: object
+  additionalProperties: false
+  properties:
+    part_id: {type: integer, minimum: 1, maximum: 2000000000}
+  required: [part_id]
+outputs:
+  - {name: shell_edge_metrics.csv, kind: csv}
+versions_verified: [4.10.0.1, 4.11.0.1, 4.12.0.1, 4.13.0.1]
+l2_case: tests/test_part_set_recipes.py::test_interface_native[shell_edge_metrics]
+execution_modes:
+  c_nographics:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+    evidence: docs/decisions/evidence/a08-interfaces/report.md
+  runc:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+    evidence: docs/decisions/evidence/a08-interfaces/report.md
+requires_model: true
+contexts: [batch]
+tags: [壳网格边长, Shell edge lengths]
+input_kind: keyword

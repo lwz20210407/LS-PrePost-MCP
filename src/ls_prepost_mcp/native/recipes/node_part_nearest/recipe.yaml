@@ -1,0 +1,39 @@
+schema_version: 1
+id: node_part_nearest
+name: 最近部件节点 / Closest node in a part
+task_id: A08
+channel: scl
+template: template.scl
+description: 查指定节点到部件节点的最短直线距离、最近 ID 与有向差值。等距取较小 ID，允许本身。不是到面的距离。 Closest node in a part.
+parameters:
+  type: object
+  additionalProperties: false
+  properties:
+    node_id: {type: integer, minimum: 1, maximum: 2000000000}
+    part_id: {type: integer, minimum: 1, maximum: 2000000000}
+  required: [node_id, part_id]
+outputs:
+  - {name: node_part_nearest.csv, kind: csv}
+versions_verified: [4.10.0.1, 4.11.0.1, 4.12.0.1, 4.13.0.1]
+l2_case: tests/test_part_set_recipes.py::test_interface_native[node_part_nearest]
+execution_modes:
+  c_nographics:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+    evidence: docs/decisions/evidence/a08-interfaces/report.md
+  runc:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+    evidence: docs/decisions/evidence/a08-interfaces/report.md
+requires_model: true
+contexts: [batch]
+tags: [最近部件节点, Closest node in a part]
+input_kind: keyword

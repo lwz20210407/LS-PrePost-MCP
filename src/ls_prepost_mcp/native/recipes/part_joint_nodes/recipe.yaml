@@ -1,0 +1,39 @@
+schema_version: 1
+id: part_joint_nodes
+name: 部件共节点 / Shared part nodes
+task_id: A08
+channel: scl
+template: template.scl
+description: 按节点用户 ID 列出两个不同部件的并集，分别标出归属和交集。不要用坐标重合代替共节点。 Shared part nodes.
+parameters:
+  type: object
+  additionalProperties: false
+  properties:
+    first_id: {type: integer, minimum: 1, maximum: 2000000000}
+    second_id: {type: integer, minimum: 1, maximum: 2000000000}
+  required: [first_id, second_id]
+outputs:
+  - {name: part_joint_nodes.csv, kind: csv}
+versions_verified: [4.10.0.1, 4.11.0.1, 4.12.0.1, 4.13.0.1]
+l2_case: tests/test_part_set_recipes.py::test_interface_native[part_joint_nodes]
+execution_modes:
+  c_nographics:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+    evidence: docs/decisions/evidence/a08-interfaces/report.md
+  runc:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+    evidence: docs/decisions/evidence/a08-interfaces/report.md
+requires_model: true
+contexts: [batch]
+tags: [部件共节点, Shared part nodes]
+input_kind: keyword

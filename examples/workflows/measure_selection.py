@@ -18,6 +18,10 @@ from ls_prepost_mcp.core.contracts import JobResult
 from ls_prepost_mcp.domain.model.access import root_guard
 
 INPUTS = {
+    "part_joint_nodes": ("first_id", "second_id"),
+    "node_part_nearest": ("node_id", "part_id"),
+    "shell_edge_metrics": ("part_id",),
+    "part_node_valence": ("part_id",),
     "part_bounds": ("part_id",),
     "part_connectivity": ("part_id",),
     "part_set_summary": ("set_id",),

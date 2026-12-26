@@ -1,6 +1,7 @@
 """Independent A08 CSV checks using the project's read-only keyword geometry."""
 import csv
 import math
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +11,10 @@ from ls_prepost_mcp.domain.model.access import confined, root_guard
 from ls_prepost_mcp.domain.model.node_sets import NodeSets
 
 HEADERS = {
+    "part_joint_nodes.csv": "node_id,in_first,in_second,shared",
+    "node_part_nearest.csv": "node_id,part_id,nearest_id,dx,dy,dz,distance",
+    "shell_edge_metrics.csv": "element_id,part_id,edges,min_edge,max_edge,perimeter",
+    "part_node_valence.csv": "node_id,part_id,incident_elements",
     "part_bounds.csv": "part_id,node_count,x_min,y_min,z_min,x_max,y_max,z_max,span_x,span_y,span_z",
     "node_set.csv": "set_id,node_count,mean_x,mean_y,mean_z",
     "nodes.csv": "node_id,x,y,z",
@@ -51,6 +56,45 @@ def part_mesh(deck, node_ids):
     return mesh
 
 
+def interface_rows(mesh, xyz, recipe, params):
+    """Treat node identity separately from geometric proximity."""
+    def connected(pid):
+        require(mesh.get(pid), "Missing or empty part")
+        return {n for row in mesh[pid].values() for n in row}
+
+    if recipe == "part_joint_nodes":
+        a, b = params["first_id"], params["second_id"]
+        require(a != b, "Choose different parts")
+        left, right = connected(a), connected(b)
+        return [(n, int(n in left), int(n in right), int(n in left and n in right))
+                for n in sorted(left | right)]
+    pid = params["part_id"]
+    members = connected(pid)
+    if recipe == "part_node_valence":
+        counts = Counter(n for row in mesh[pid].values() for n in set(row))
+        return [(n, pid, counts[n]) for n in sorted(members)]
+
+    # The SCL data center exposes single-precision coordinates, including at ties.
+    points = {n: np.asarray(xyz[n], dtype=np.float32).astype(float).tolist() for n in members}
+    if recipe == "node_part_nearest":
+        origin = params["node_id"]
+        require(origin in xyz, "Missing reference node")
+        start = np.asarray(xyz[origin], dtype=np.float32).astype(float).tolist()
+        dist, best = min((math.dist(start, points[n]), n) for n in members)
+        delta = [b-a for a, b in zip(start, points[best], strict=True)]
+        return [(origin, pid, best, *delta, dist)]
+    if recipe == "shell_edge_metrics":
+        rows = []
+        for (kind, eid), nodes in mesh[pid].items():
+            require(kind == 2 and len(nodes) == 4, "Expected linear shells")
+            if nodes[3] == nodes[2]:
+                nodes = nodes[:3]
+            edges = [math.dist(points[n], points[nodes[i-1]]) for i, n in enumerate(nodes)]
+            rows.append((eid, pid, len(nodes), min(edges), max(edges), math.fsum(edges)))
+        return rows
+    raise ValueError("Unknown part comparison")
+
+
 def reference(model: Path, recipe: str, params: dict) -> dict:
     """Compute expected CSV rows by user ID. Shell and solid IDs are separate namespaces."""
     root_guard((model.absolute().parent,))(model.absolute())
@@ -80,6 +124,8 @@ def reference(model: Path, recipe: str, params: dict) -> dict:
         return {"node_set.csv": [(sid, len(rows), *mean)], "nodes.csv": rows}
 
     mesh = part_mesh(deck, set(xyz))
+    if recipe in ("part_joint_nodes", "node_part_nearest", "shell_edge_metrics", "part_node_valence"):
+        return {recipe + ".csv": interface_rows(mesh, xyz, recipe, params)}
     if recipe == "shell_set_members":
         selected = list_members(deck, "SHELL", params["set_id"])
         rows = [(eid, pid) for pid, elements in mesh.items() for tp, eid in elements

@@ -1,0 +1,74 @@
+/*LS-SCRIPT*/
+define:
+void main(void){
+  Int n,m,i,j,k,r,ei,tp,pid,u,w,nn,ok=1;
+  Int *ids=NULL,*conn=NULL,*rows=NULL,*seen=NULL;
+  Int q,v;
+  Float *x=NULL,*y=NULL,*z=NULL,*lengths=NULL;
+  Float dx,dy,dz,ell,low,high,total;
+  FILE *fp;
+  pid={{part_id}};
+  nn=SCLGetDataCenterInt("num_nodes");
+  if(nn<1 || nn>1000000)return;
+  n=SCLGetDataCenterInt("num_elements");
+  if(n<1 || n>1000000)return;
+  tp=SCLInquiryPartTypeU(pid);
+  if(tp!=SHELL)return;
+  ids=malloc(n*sizeof(Int));
+  m=SCLGetDataCenterIntArray("elemofpart_ids",&ids,1,pid);
+  if(m<1 || m>n)return;
+  conn=malloc(32*sizeof(Int));rows=malloc(9*m*sizeof(Int));seen=malloc(n*sizeof(Int));
+  for(i=0;i<n;i=i+1)seen[i]=0;
+  for(i=0;i<m;i=i+1){
+    ei=SCLGetInternalID(ids[i],tp);
+    if(ei<0 || ei>=n){ok=0;break;}
+    if(seen[ei] || SCLGetUserId(ei,tp)!=ids[i]){ok=0;break;}
+    seen[ei]=1;
+    if(SCLGetUserPartIDFromUserElementID(ids[i],tp)!=pid){ok=0;break;}
+    r=SCLGetDataCenterIntArray("element_connectivity",&conn,tp,ids[i]);
+    if(r<3 || r>8){ok=0;break;}
+    rows[9*i]=r;
+    for(j=0;j<8;j=j+1){
+      k=0;
+      if(j<r)k=conn[j];
+      rows[9*i+1+j]=k;
+    }
+  }
+  x=malloc(nn*sizeof(Float));y=malloc(nn*sizeof(Float));z=malloc(nn*sizeof(Float));
+  lengths=malloc(3*m*sizeof(Float));
+  if(SCLGetDataCenterFloatArray("node_x",NODE,0,&x)!=nn)ok=0;
+  if(SCLGetDataCenterFloatArray("node_y",NODE,0,&y)!=nn)ok=0;
+  if(SCLGetDataCenterFloatArray("node_z",NODE,0,&z)!=nn)ok=0;
+  if(ok)for(i=0;i<m;i=i+1){
+    r=rows[9*i];
+    if(r==4 && (rows[9*i+4]==0 || rows[9*i+4]==rows[9*i+3]))r=3;
+    if(r<3 || r>4){ok=0;break;}
+    rows[9*i]=r;total=0;
+    for(j=0;j<r;j=j+1){
+      u=rows[9*i+1+j];q=j+1;if(q==r)q=0;
+      v=rows[9*i+1+q];
+      if(u<=0 || v<=0){ok=0;break;}
+      k=SCLGetInternalID(u,NODE);w=SCLGetInternalID(v,NODE);
+      if(k<0 || w<0 || k>=nn || w>=nn){ok=0;break;}
+      if(SCLGetUserId(k,NODE)!=u || SCLGetUserId(w,NODE)!=v){ok=0;break;}
+      dx=x[w]-x[k];dy=y[w]-y[k];dz=z[w]-z[k];
+      ell=sqrt(dx*dx+dy*dy+dz*dz);
+      if(ell!=ell || ell>=1e30){ok=0;break;}
+      if(j==0 || ell<low)low=ell;
+      if(j==0 || ell>high)high=ell;
+      total=total+ell;
+    }
+    if(!ok)break;
+    lengths[3*i]=low;lengths[3*i+1]=high;lengths[3*i+2]=total;
+  }
+  if(ok){
+    fp=fopen("shell_edge_metrics.csv","w");
+    if(fp!=NULL){
+      fprintf(fp,"element_id,part_id,edges,min_edge,max_edge,perimeter\n");
+      for(i=0;i<m;i=i+1)fprintf(fp,"%d,%d,%d,%.10g,%.10g,%.10g\n",ids[i],pid,rows[9*i],lengths[3*i],lengths[3*i+1],lengths[3*i+2]);
+      fclose(fp);
+    }
+  }
+  free(x);free(y);free(z);free(lengths);free(rows);free(seen);free(conn);free(ids);
+}
+main();

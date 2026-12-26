@@ -1,0 +1,38 @@
+schema_version: 1
+id: part_node_valence
+name: 节点关联单元数 / Elements per node
+task_id: A08
+channel: scl
+template: template.scl
+description: 按部件统计每个节点所连的不同单元数，同一单元重复引用只计一次。限壳或实体。 Elements per node.
+parameters:
+  type: object
+  additionalProperties: false
+  properties:
+    part_id: {type: integer, minimum: 1, maximum: 2000000000}
+  required: [part_id]
+outputs:
+  - {name: part_node_valence.csv, kind: csv}
+versions_verified: [4.10.0.1, 4.11.0.1, 4.12.0.1, 4.13.0.1]
+l2_case: tests/test_part_set_recipes.py::test_interface_native[part_node_valence]
+execution_modes:
+  c_nographics:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+    evidence: docs/decisions/evidence/a08-interfaces/report.md
+  runc:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+    evidence: docs/decisions/evidence/a08-interfaces/report.md
+requires_model: true
+contexts: [batch]
+tags: [节点关联单元数, Elements per node]
+input_kind: keyword
