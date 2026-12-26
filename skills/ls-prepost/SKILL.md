@@ -36,7 +36,7 @@ description: Drive LS-PrePost through existing MCP tools for model inspection, b
 | A02 cfile 命令流 | `prepare_native_program`, `execute_native_program` | partial / v0.5 |
 | A03 SCL 脚本 | `prepare_native_program`, `execute_native_program`, `probe_scl` | partial / v0.5 |
 | A04 应用内 Python 脚本 | `prepare_native_program`, `execute_native_program` | partial / v0.5 |
-| A05 原生宏执行 | `prepare_native_program` | partial / v0.5 |
+| A05 原生宏执行 | `query_entities`, `prepare_native_program`, `execute_native_program`, `run_script` | partial / v0.5 |
 | A06 宏安装与快捷键管理 | 未有专用工具；查知识库后评估明确授权的脚本 | todo / v0.6 |
 | A07 命令录制转配方 | `start_session_recording`, `stop_session_recording`, `import_command_recording`, `parameterize_workflow` | partial / v0.5 |
 | A08 配方库 | `create_native_macro`, `run_native_macro`, `list_installation_assets`, `describe_installed_template`, `instantiate_installed_template`, `apply_keyword_filter` | partial / v0.5 |
@@ -49,6 +49,7 @@ description: Drive LS-PrePost through existing MCP tools for model inspection, b
 
 ## 执行规则
 
+- 宏中的节点、单元、部件拾取分别用 `(n)`、`(e)`、`(p)`。先用 `query_entities` 和参考坐标选择器定位唯一实体。无结果或多选时细化条件，不取首项。将查询作业 ID 传给 `macro_pick_jobs`，先预览再按摘要执行，或对已审阅的代码使用 `run_script(language="macro")`。仅用于同一扁平 keyword 模型的批处理，检查实际选择及预期产物。此路径展开为 cfile，详见[宏拾取示例](../../docs/decisions/evidence/a05-macro-picks/report.md)。
 - full 暴露当前工具；compact 用 lspp_find_operations / lspp_describe_operation / lspp_run_operation 按需查询严格 schema。
 - 工具返回 failed 时读 read_job；completed_unverified、prepared、partial 不能当成工程验证通过。
 - 用户 ID 不等于数组下标；状态从 1 开始。时间请求核对实际状态与时间。

@@ -234,7 +234,7 @@ tasks:
       - typed writes源1289重新验证同ce76构建、自有单文件四节点三sets成员仅413单次1进程，实际private配置input与global被动观察分开；旧01a/950/d139对象不改，ADD顺序仍false，不外推Include/其他构建或完整顺序验收
       - 具名完整node_ids与四项internal_id/user_id排序位置及双向回环先闭合，再按该构建已存静态路径验证集合槽位；01a新单次native三成员一致、LIST/Gen顺序一致、ADD顺序false，六own与两版本源配置SHA/size/mtime守卫通过，整体仍partial
       - 内部审阅修复 range 尾项/超字段静默丢弃、Node 消费者有损身份与SID近似匹配/比较；精确 d139 相关515通过/1跳过，公开Include四文件1946节点四定义12成员独立L1核对通过，整体保持partial
-    evidence: [src/ls_prepost_mcp/domain/model/node_sets.py, tests/test_node_set_composition.py, tests/test_node_set_review_boundaries.py, tests/test_selector_identity_exact.py, tools/verify_node_set_composition.py, docs/decisions/evidence/p04-node-composition/report.md, tools/verify_node_set_user_ids.py, tests/test_node_set_native_identity.py, tests/test_node_set_native_membership_evidence.py, docs/decisions/evidence/p04-native-membership/report.md, docs/decisions/evidence/p04-typed-writes-refresh/report.md, docs/decisions/evidence/contact-geometry-refresh/p04-membership/report.md, docs/decisions/evidence/include-transform-source-refresh/p04-membership/report.md, docs/decisions/evidence/include-transform-source-refresh/p04-membership-forces/report.md]
+    evidence: [src/ls_prepost_mcp/domain/model/node_sets.py, tests/test_node_set_composition.py, tests/test_node_set_review_boundaries.py, tests/test_selector_identity_exact.py, tools/verify_node_set_composition.py, docs/decisions/evidence/p04-node-composition/report.md, tools/verify_node_set_user_ids.py, tests/test_node_set_native_identity.py, tests/test_node_set_native_membership_evidence.py, docs/decisions/evidence/p04-native-membership/report.md, docs/decisions/evidence/p04-typed-writes-refresh/report.md, docs/decisions/evidence/contact-geometry-refresh/p04-membership/report.md, docs/decisions/evidence/include-transform-source-refresh/p04-membership/report.md, docs/decisions/evidence/include-transform-source-refresh/p04-membership-forces/report.md, docs/decisions/evidence/include-transform-source-refresh/p04-membership-macro-picks/report.md]
     acceptance:
       - 节点 / 单元 / Part / Segment 集合可由 Selector（ID、Part、盒、球、平面、外表面）生成
       - 集合成员与 Selector 独立计算结果逐 ID 一致
@@ -942,11 +942,11 @@ tasks:
     channel: macro
     depends_on: [G03]
     status: partial
-    existing: [prepare_native_program]
-    evidence: [tests/test_native_macro_transport.py, tests/test_native_macros.py, tests/test_native_macro_parameters.py, tests/test_native_macro_parameters_native.py, tests/test_native_macro_review.py, docs/decisions/0006-native-macro-probe.md, docs/decisions/evidence/a05/report.md]
+    existing: [run_script, prepare_native_program, execute_native_program, query_entities]
+    evidence: [tests/test_native_macro_transport.py, tests/test_native_macros.py, tests/test_native_macro_parameters.py, tests/test_native_macro_parameters_native.py, tests/test_native_macro_review.py, docs/decisions/0006-native-macro-probe.md, docs/decisions/evidence/a05/report.md, src/ls_prepost_mcp/macro_picks.py, examples/workflows/macro_pick.py, examples/native/macro_pick/pick.mac, tests/test_script_macro_picks.py, tests/test_script_macro_native.py, tests/test_macro_pick_workflow.py, docs/decisions/evidence/a05-macro-picks/report.md]
     gaps:
-      - 已支持有界字符串与数值绑定到 cfile；两版原生记录仅作历史证据，审阅修正头未重跑；原生 Macro/Exec 的 batch/session 与五个真实教程宏仍未验收；表达式默认值、interactive 暂停、分号多命令、嵌套宏显式拒绝
-      - 拾取域只接受正整数 ID，不能用选择结果绑定
+      - 支持有界字符串与数值绑定，宏展开为 cfile。仍缺原生 Macro/Exec 的 batch/session 与五个真实教程宏。表达式默认值、interactive 暂停、多命令分号和嵌套宏明确拒绝
+      - 允许将 query_entities 的唯一节点、壳或实体单元、部件作业绑定到 (n/e/p)。只核对同一扁平 keyword 的参考几何，装配和会话选择尚未验证。四个 Windows 版本已读回指定模型的选择
       - create_native_macro / run_native_macro 实为自定义 JSON 模板，名称与原生宏混淆
     acceptance:
       - 用户 .mac 文件（含 *macro begin/end、parameter 默认值、&name / &{name}、多宏块）在 batch 与 session 各运行一次
@@ -1415,6 +1415,7 @@ infrastructure:
       - docs/decisions/evidence/i09-pr151-recovery-refresh/report.md
       - docs/decisions/evidence/i09-include-compatibility-refresh/report.md
       - docs/decisions/evidence/i09-force-history-refresh/report.md
+      - docs/decisions/evidence/i09-macro-picks-refresh/report.md
     notes:
       - "actual clean70aa恢复策略来源变更后，八真实单MCP参考题/8UUID/18产物按同源733快照重放；206Python+8YAML+10fixture前后相同，无自主AI/原生请求，不替代完整20题双Agent验收"
       - "actual clean26dc的206Python+8YAML+10fixture共224项前后相同，八真实单MCP参考解/8UUID/18产物通过；旧de184等记录原值保留。此为主机参考解兼容复验，不是完整20题双Agent验收"

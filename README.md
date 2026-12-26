@@ -4,6 +4,7 @@
 
 **当前为公开开发仓库，版本 v0.4，v0.5 尚未完成。** 各版本的验证范围见[兼容性](docs/COMPATIBILITY.md)。
 
+- [按位置选节点并执行宏](docs/decisions/evidence/a05-macro-picks/report.md)让 AI 先按部件、平面和坐标查询唯一实体，再把查询作业绑定到宏参数。支持命令预览和无图形执行后读回实际选择。
 - [接触力与截面力分析](docs/decisions/evidence/q06-force-history/report.md)按接触侧或截面输出三向力、合力峰值、峰值时刻与有符号冲量。可生成离线交互报告、CSV 和作业摘要，支持用 LS-PrePost 核对 ASCII 三向力。
 - [冲击结果分析](docs/decisions/evidence/i04-public-matrix/report.md)从 d3plot 排除末态已删除的实体单元，找出三轴度峰值，再导出该单元的 von Mises 应力时程。支持 MCP 完整和精简入口。
 - [双实例壳板示例](docs/decisions/evidence/i04-transform-batch/report.md)在 Windows 4.10.11、4.11、4.12 和 4.13 的无图形批处理中验证带变换的 INCLUDE 模型另存、重开和几何比对。

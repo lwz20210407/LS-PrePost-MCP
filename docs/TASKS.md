@@ -553,12 +553,12 @@
 - 不支持的语法（如 interactive 暂停）明确拒绝并给出行号，不静默删除
 - 课程 / 教程中至少 5 个真实宏样例跑通
 
-现有入口：`prepare_native_program`
+现有入口：`run_script`, `prepare_native_program`, `execute_native_program`, `query_entities`
 
 缺口：
 
-- 已支持有界字符串与数值绑定到 cfile；两版原生记录仅作历史证据，审阅修正头未重跑；原生 Macro/Exec 的 batch/session 与五个真实教程宏仍未验收；表达式默认值、interactive 暂停、分号多命令、嵌套宏显式拒绝
-- 拾取域只接受正整数 ID，不能用选择结果绑定
+- 支持有界字符串与数值绑定，宏展开为 cfile。仍缺原生 Macro/Exec 的 batch/session 与五个真实教程宏。表达式默认值、interactive 暂停、多命令分号和嵌套宏明确拒绝
+- 允许将 query_entities 的唯一节点、壳或实体单元、部件作业绑定到 (n/e/p)。只核对同一扁平 keyword 的参考几何，装配和会话选择尚未验证。四个 Windows 版本已读回指定模型的选择
 - create_native_macro / run_native_macro 实为自定义 JSON 模板，名称与原生宏混淆
 
 ### A06 宏安装与快捷键管理
@@ -841,7 +841,7 @@ LSPP 里给 Segment 集加压力的命令怎么写？*CONTACT_ERODING 的 SFS �
 
 状态：partial；验证：L1
 
-证据：[tools/run_l3.py](../tools/run_l3.py), [tests/test_l3_harness.py](../tests/test_l3_harness.py), [docs/decisions/evidence/i09/report.md](../docs/decisions/evidence/i09/report.md), [tools/l3/post_checks.py](../tools/l3/post_checks.py), [tools/l3/post_fixtures.py](../tools/l3/post_fixtures.py), [tests/test_l3_post_harness.py](../tests/test_l3_post_harness.py), [tests/test_l3_post_contract.py](../tests/test_l3_post_contract.py), [tests/test_l3_post_runtime.py](../tests/test_l3_post_runtime.py), [tests/test_l3_post_evidence.py](../tests/test_l3_post_evidence.py), [docs/decisions/evidence/i09-current.json](../docs/decisions/evidence/i09-current.json), [docs/decisions/evidence/i09-postprocessing/report.md](../docs/decisions/evidence/i09-postprocessing/report.md), [docs/decisions/evidence/i09-spc-native-refresh/report.md](../docs/decisions/evidence/i09-spc-native-refresh/report.md), [docs/decisions/evidence/i09-rbdout-refresh/report.md](../docs/decisions/evidence/i09-rbdout-refresh/report.md), [docs/decisions/evidence/i09-nodout-rotation-refresh/report.md](../docs/decisions/evidence/i09-nodout-rotation-refresh/report.md), [docs/decisions/evidence/i09-pr151-recovery-refresh/report.md](../docs/decisions/evidence/i09-pr151-recovery-refresh/report.md), [docs/decisions/evidence/i09-include-compatibility-refresh/report.md](../docs/decisions/evidence/i09-include-compatibility-refresh/report.md), [docs/decisions/evidence/i09-force-history-refresh/report.md](../docs/decisions/evidence/i09-force-history-refresh/report.md)
+证据：[tools/run_l3.py](../tools/run_l3.py), [tests/test_l3_harness.py](../tests/test_l3_harness.py), [docs/decisions/evidence/i09/report.md](../docs/decisions/evidence/i09/report.md), [tools/l3/post_checks.py](../tools/l3/post_checks.py), [tools/l3/post_fixtures.py](../tools/l3/post_fixtures.py), [tests/test_l3_post_harness.py](../tests/test_l3_post_harness.py), [tests/test_l3_post_contract.py](../tests/test_l3_post_contract.py), [tests/test_l3_post_runtime.py](../tests/test_l3_post_runtime.py), [tests/test_l3_post_evidence.py](../tests/test_l3_post_evidence.py), [docs/decisions/evidence/i09-current.json](../docs/decisions/evidence/i09-current.json), [docs/decisions/evidence/i09-postprocessing/report.md](../docs/decisions/evidence/i09-postprocessing/report.md), [docs/decisions/evidence/i09-spc-native-refresh/report.md](../docs/decisions/evidence/i09-spc-native-refresh/report.md), [docs/decisions/evidence/i09-rbdout-refresh/report.md](../docs/decisions/evidence/i09-rbdout-refresh/report.md), [docs/decisions/evidence/i09-nodout-rotation-refresh/report.md](../docs/decisions/evidence/i09-nodout-rotation-refresh/report.md), [docs/decisions/evidence/i09-pr151-recovery-refresh/report.md](../docs/decisions/evidence/i09-pr151-recovery-refresh/report.md), [docs/decisions/evidence/i09-include-compatibility-refresh/report.md](../docs/decisions/evidence/i09-include-compatibility-refresh/report.md), [docs/decisions/evidence/i09-force-history-refresh/report.md](../docs/decisions/evidence/i09-force-history-refresh/report.md), [docs/decisions/evidence/i09-macro-picks-refresh/report.md](../docs/decisions/evidence/i09-macro-picks-refresh/report.md)
 
 - 20 道自然语言任务（后处理 8、前处理 8、自动化 4），Claude 与 Codex 各跑一遍
 - 记录成功率、工具调用次数、失败原因

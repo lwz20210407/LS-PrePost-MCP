@@ -1,0 +1,758 @@
+{
+  "task": "A05",
+  "status": "partial",
+  "scope": "Batch cfile compilation. No native Macro/Exec, GUI session or solver evidence.",
+  "revision": "83f1b0a5a351287f360899f5604ead6b2cd9ece5",
+  "source_snapshot": "ccbd85ac49f747035560ffb4d0a44bc19d27639bee506740d68ab72351ebad7a",
+  "models": {
+    "crashbox": {
+      "case": "crashbox",
+      "file": "tube.k",
+      "sha256": "f3e7216cd4354cf7d94f25f09dc0a76af21a06555a3d1091b072d4f1714f5503",
+      "tree_sha256": "19b86064a2f7aacccb9c9eb8a4b60248b90c0a6bd022dbab0a36cbfbf1195967",
+      "source_page": "https://lsdyna.synopsys.com/crashbox/",
+      "source_url": "https://lsdyna.synopsys.com/wp-content/uploads/dynaexamples/tube.k.zip",
+      "archive_sha256": "da308eb07d93cfa8cb91791d15d893389e8895a53df752c505e53eb2b4845eb6",
+      "counts": {
+        "nodes": 1925,
+        "elements": 1868
+      },
+      "selected": {
+        "entity_id": 1538,
+        "entity_type": "node",
+        "coordinates": [
+          116.0,
+          48.0,
+          272.483
+        ],
+        "part_ids": [
+          2,
+          3
+        ],
+        "material_ids": [
+          1
+        ]
+      },
+      "entity_type": "shell",
+      "node_line": 1260,
+      "part2_member_element_line": 3093,
+      "part2_member_element_id": 1392,
+      "part2_nodes": 518,
+      "top_plane_nodes": 14,
+      "nearest_other_node_on_part2": 7.569000000000017,
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "boolean",
+          "operator": "intersection",
+          "operands": [
+            {
+              "kind": "parts",
+              "ids": [
+                2
+              ]
+            },
+            {
+              "kind": "plane",
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "origin": [
+                0,
+                0,
+                272.483
+              ],
+              "tolerance": 1e-06
+            },
+            {
+              "kind": "sphere",
+              "center": [
+                116.0,
+                48.0,
+                272.483
+              ],
+              "radius": 0.01
+            }
+          ]
+        }
+      }
+    },
+    "contact-eroding-ii": {
+      "case": "contact-eroding-ii",
+      "file": "proj-errod.k",
+      "sha256": "ca690bbcad78c67f006a64a2887da31a1756604d715997ef81e5774e0bdb90ee",
+      "tree_sha256": "dc44439a36f44058c4189338d2a0f1af46edad98168f5dfc316f4dc19d3a6a1b",
+      "source_page": "https://lsdyna.synopsys.com/contact-eroding-ii/",
+      "source_url": "https://lsdyna.synopsys.com/wp-content/uploads/dynaexamples/proj-errod.k.zip",
+      "archive_sha256": "8d7aa826db7b70ac48e8f3fb2595a127d28879b8f4bf2b3044ac14be210457ed",
+      "counts": {
+        "nodes": 7668,
+        "elements": 5664
+      },
+      "selected": {
+        "entity_id": 7668,
+        "entity_type": "node",
+        "coordinates": [
+          23.0,
+          4.8,
+          0.0
+        ],
+        "part_ids": [
+          2
+        ],
+        "material_ids": [
+          2
+        ]
+      },
+      "entity_type": "solid",
+      "node_line": 8084,
+      "part2_member_element_line": 13751,
+      "part2_member_element_id": 5664,
+      "part2_nodes": 5082,
+      "top_plane_nodes": 847,
+      "nearest_other_node_on_part2": 0.128,
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "boolean",
+          "operator": "intersection",
+          "operands": [
+            {
+              "kind": "parts",
+              "ids": [
+                2
+              ]
+            },
+            {
+              "kind": "plane",
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "origin": [
+                0,
+                0,
+                0.0
+              ],
+              "tolerance": 1e-06
+            },
+            {
+              "kind": "sphere",
+              "center": [
+                23.0,
+                4.8,
+                0.0
+              ],
+              "radius": 0.01
+            }
+          ]
+        }
+      }
+    }
+  },
+  "profiles": {
+    "413": {
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "version": "4.13"
+    },
+    "411": {
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "config_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+      "version": "4.11"
+    },
+    "412": {
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "version": "4.12"
+    },
+    "410": {
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "version": "4.10"
+    }
+  },
+  "checks": [
+    {
+      "version": "413",
+      "case": "plate",
+      "profile": null,
+      "operation": "run_script",
+      "name": "pick_node",
+      "pick": "N1",
+      "entity_type": "node",
+      "entity_id": 79,
+      "selected": 79,
+      "query_job_id": "b2a15525a88a45928aab379e557ca58c",
+      "prepared_job_id": "8d9862f3b0cd4d98b2cf955d7623330a",
+      "native_job_id": "e79ce8bfb6024be797d9615dd3ccd99a",
+      "model_sha256": "542413822a475f62798013a1003ea33a824e31dd0f41c6c74be1ca7ab6b40059",
+      "cfile_sha256": "4caef7bc12c9be02ca18607bbfbc6d931cd64ca3033c91263aa67809b354af6c",
+      "execution_sha256": "296bd1b627f681d69ca10a5dac86090415a52fcb3df841ab6daa9b75599163e6",
+      "selection_sha256": "49c39f593d99ac8849204cb7df090d5c34b5ce7aeb47a085de97bb64d31885cf",
+      "export_sha256": "61f4f425e6b1e7e058419eb1012e8015a39f71709caa6c5a9efd49faae045ad9",
+      "counts": {
+        "nodes": 4,
+        "elements": 1,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "413",
+      "case": "plate",
+      "profile": null,
+      "operation": "run_script",
+      "name": "pick_shell",
+      "pick": "E1",
+      "entity_type": "shell",
+      "entity_id": 103,
+      "selected": 103,
+      "query_job_id": "6c73f935b1044b4aa9d2f432813fbd25",
+      "prepared_job_id": "3c1e768fd39c48e686845f0b7cd6f81e",
+      "native_job_id": "863bf541788241cf9d6bf1e3f8811dd7",
+      "model_sha256": "542413822a475f62798013a1003ea33a824e31dd0f41c6c74be1ca7ab6b40059",
+      "cfile_sha256": "6f63ae19ae788254f1e3eb4e4d205afcf777a883b50c45abb19da28ed5a32a5f",
+      "execution_sha256": "090d0085b2dfba607b411e1f1d039409f2d69f1808247e55ac10ad5238c0d8e7",
+      "selection_sha256": "3a6dc05b9c863d5efd820bd35f048ac05b7c42d2f75e9ce4073cb1e6e5dbd1ee",
+      "export_sha256": "c2a394a0ca4cfa949cd2fda13e457d9e8b3141c8ad1e4dadd793fa4f14e310c1",
+      "counts": {
+        "nodes": 4,
+        "elements": 1,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "413",
+      "case": "plate",
+      "profile": null,
+      "operation": "run_script",
+      "name": "shells_of_part",
+      "pick": "P1",
+      "entity_type": "part",
+      "entity_id": 7,
+      "selected": 103,
+      "query_job_id": "0f76675af91d48eb9faa9ad629978324",
+      "prepared_job_id": "5e499e2465434678a71038d202e5c6ff",
+      "native_job_id": "0a5d4b25166e410b86c37dde123a91a4",
+      "model_sha256": "542413822a475f62798013a1003ea33a824e31dd0f41c6c74be1ca7ab6b40059",
+      "cfile_sha256": "c5ff8e6bd16e94d4c1c0cd9c8f5958d8f380ed1881c7557690957ac9fe3b3ac5",
+      "execution_sha256": "4606800912653a847986bbaeb60458169149c6bd53280955d5c2c977829e3443",
+      "selection_sha256": "3a6dc05b9c863d5efd820bd35f048ac05b7c42d2f75e9ce4073cb1e6e5dbd1ee",
+      "export_sha256": "8d0e37e387bf4eeeb6edcf56a23e4cf63f80c307fbeb642d453b696fd517938f",
+      "counts": {
+        "nodes": 4,
+        "elements": 1,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "413",
+      "case": "crashbox",
+      "profile": "compact",
+      "operation": "prepare_execute",
+      "name": "pick_node",
+      "pick": "N1",
+      "entity_type": "node",
+      "entity_id": 1538,
+      "selected": 1538,
+      "query_job_id": "06214303575d4efeb29d1737cce4bea1",
+      "prepared_job_id": "4c18b04e49844b28a6fca48006d431e8",
+      "native_job_id": "ff57b83717f348f481335d75da92322a",
+      "model_sha256": "f3e7216cd4354cf7d94f25f09dc0a76af21a06555a3d1091b072d4f1714f5503",
+      "cfile_sha256": "d2f15fb99c8e0647bc4d5be11299d0fafbf7a886ed9867c10ace95e7c7b866bc",
+      "execution_sha256": "ecb3a3041a559b55aa9c517ec18648a897245a0646d57074266b7e2d49d94272",
+      "selection_sha256": "bb63c8e8de0ec8b37fdef897d7b269fd4989bd2996520a3c0d81a3b2aab46bfd",
+      "export_sha256": "a87500e61d19125fc457b36caf758ee615e164e3b4475c8b42762d5f1d66faef",
+      "counts": {
+        "nodes": 1925,
+        "elements": 1868,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "413",
+      "case": "contact-eroding-ii",
+      "profile": "full",
+      "operation": "prepare_execute",
+      "name": "pick_node",
+      "pick": "N1",
+      "entity_type": "node",
+      "entity_id": 7668,
+      "selected": 7668,
+      "query_job_id": "d34363055e534dbda22c90b6248a1b5c",
+      "prepared_job_id": "329a04082aca4cf6af73a44bd40347d4",
+      "native_job_id": "ff48c911aa86417b9dc28c6cca0bf3f7",
+      "model_sha256": "ca690bbcad78c67f006a64a2887da31a1756604d715997ef81e5774e0bdb90ee",
+      "cfile_sha256": "8c9c4087e0a0078d864b9124ba22ed32a572d6530e420ef3f8f4f3caa231d7f6",
+      "execution_sha256": "4366e13814a2b53d61a7eb7f25a620636ba72218a081964e09be983136adf114",
+      "selection_sha256": "a2bdb948412c7c360bc708ff56e62025c1346e933594d3502a9ffa63d0422b83",
+      "export_sha256": "2d1c8bd4a3f046aecd51dacd610258fd6a3ea2f1f88ef6569352f6abc4d940d2",
+      "counts": {
+        "nodes": 7668,
+        "elements": 5664,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "411",
+      "case": "plate",
+      "profile": null,
+      "operation": "run_script",
+      "name": "pick_node",
+      "pick": "N1",
+      "entity_type": "node",
+      "entity_id": 79,
+      "selected": 79,
+      "query_job_id": "fbce096e18114aa19d356f335f6eb4eb",
+      "prepared_job_id": "35e17e325aa54d74b8dca6a9e433895c",
+      "native_job_id": "ad906c6b970d4b9a8f3fc6f9dbad33e9",
+      "model_sha256": "542413822a475f62798013a1003ea33a824e31dd0f41c6c74be1ca7ab6b40059",
+      "cfile_sha256": "4caef7bc12c9be02ca18607bbfbc6d931cd64ca3033c91263aa67809b354af6c",
+      "execution_sha256": "19e12b9b210a65e3e07a2555d125c51ddfdf3ac334c8c8367453c88523b2dbab",
+      "selection_sha256": "49c39f593d99ac8849204cb7df090d5c34b5ce7aeb47a085de97bb64d31885cf",
+      "export_sha256": "8cdb39a47d846b2304a033fc0ddb0b9373324ed61c05ce0e8a25e4267444a7d1",
+      "counts": {
+        "nodes": 4,
+        "elements": 1,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "411",
+      "case": "plate",
+      "profile": null,
+      "operation": "run_script",
+      "name": "pick_shell",
+      "pick": "E1",
+      "entity_type": "shell",
+      "entity_id": 103,
+      "selected": 103,
+      "query_job_id": "baad21323941473a9d0f2ad29e656ae6",
+      "prepared_job_id": "8b0b519b180243199526056c991390a1",
+      "native_job_id": "9facb8fe8c944147bfe7bb6a05c1d882",
+      "model_sha256": "542413822a475f62798013a1003ea33a824e31dd0f41c6c74be1ca7ab6b40059",
+      "cfile_sha256": "6f63ae19ae788254f1e3eb4e4d205afcf777a883b50c45abb19da28ed5a32a5f",
+      "execution_sha256": "981e65a0c726514488f783ff86e2298191706c7a045bf41c386ec0fc2e70c465",
+      "selection_sha256": "3a6dc05b9c863d5efd820bd35f048ac05b7c42d2f75e9ce4073cb1e6e5dbd1ee",
+      "export_sha256": "5aaae3416dcca75c6cc2c36379e5696317c84b9eaba21f383cf64224f7b0a04e",
+      "counts": {
+        "nodes": 4,
+        "elements": 1,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "411",
+      "case": "plate",
+      "profile": null,
+      "operation": "run_script",
+      "name": "shells_of_part",
+      "pick": "P1",
+      "entity_type": "part",
+      "entity_id": 7,
+      "selected": 103,
+      "query_job_id": "279263b248cd4ad2a878dd96023f1553",
+      "prepared_job_id": "352267182243482bb8f4f7377172fc02",
+      "native_job_id": "204b8d9212c540da920ecc7720d0e6e2",
+      "model_sha256": "542413822a475f62798013a1003ea33a824e31dd0f41c6c74be1ca7ab6b40059",
+      "cfile_sha256": "c5ff8e6bd16e94d4c1c0cd9c8f5958d8f380ed1881c7557690957ac9fe3b3ac5",
+      "execution_sha256": "676485569794c95ccbb965d38c8d8f4d89a2634a8571576200d84c08a3be1a15",
+      "selection_sha256": "3a6dc05b9c863d5efd820bd35f048ac05b7c42d2f75e9ce4073cb1e6e5dbd1ee",
+      "export_sha256": "75c6cf335918eff96758f2e97925fcaf1b5c02056c6eaf89b47de0a3dad52fb9",
+      "counts": {
+        "nodes": 4,
+        "elements": 1,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "411",
+      "case": "crashbox",
+      "profile": "full",
+      "operation": "prepare_execute",
+      "name": "pick_node",
+      "pick": "N1",
+      "entity_type": "node",
+      "entity_id": 1538,
+      "selected": 1538,
+      "query_job_id": "9b31bdcd87f54b7cb992ad05fcaf1aa4",
+      "prepared_job_id": "7ad69c6866264fda9bd5e524fae6a01d",
+      "native_job_id": "85f12192cb3b4f4fba9be67c97fe450a",
+      "model_sha256": "f3e7216cd4354cf7d94f25f09dc0a76af21a06555a3d1091b072d4f1714f5503",
+      "cfile_sha256": "d2f15fb99c8e0647bc4d5be11299d0fafbf7a886ed9867c10ace95e7c7b866bc",
+      "execution_sha256": "c6a8b905416e4881ee6c87eff494c1f9bdb110b30ce139e636b90d7740135296",
+      "selection_sha256": "bb63c8e8de0ec8b37fdef897d7b269fd4989bd2996520a3c0d81a3b2aab46bfd",
+      "export_sha256": "b6e124ee8e124ed76570543d181c48f364700f6c0d126217240e427f30c0bfbe",
+      "counts": {
+        "nodes": 1925,
+        "elements": 1868,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "411",
+      "case": "contact-eroding-ii",
+      "profile": "compact",
+      "operation": "prepare_execute",
+      "name": "pick_node",
+      "pick": "N1",
+      "entity_type": "node",
+      "entity_id": 7668,
+      "selected": 7668,
+      "query_job_id": "e939ec4782a84071829dcc3fd238ebd6",
+      "prepared_job_id": "293e0899fc564c90b85bd1df84ac4182",
+      "native_job_id": "75689a6960484bc8a58aea3702d1407a",
+      "model_sha256": "ca690bbcad78c67f006a64a2887da31a1756604d715997ef81e5774e0bdb90ee",
+      "cfile_sha256": "8c9c4087e0a0078d864b9124ba22ed32a572d6530e420ef3f8f4f3caa231d7f6",
+      "execution_sha256": "848c78e1232cb4d94f4fbedd6a9c649559c75c1de60b6a62e684ae48a345f841",
+      "selection_sha256": "a2bdb948412c7c360bc708ff56e62025c1346e933594d3502a9ffa63d0422b83",
+      "export_sha256": "1074e1110f205ac2c6fdb55ee373029a90a818f432434c581b14cc753215f61c",
+      "counts": {
+        "nodes": 7668,
+        "elements": 5664,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "412",
+      "case": "plate",
+      "profile": null,
+      "operation": "run_script",
+      "name": "pick_node",
+      "pick": "N1",
+      "entity_type": "node",
+      "entity_id": 79,
+      "selected": 79,
+      "query_job_id": "a26c2296a935486b8d1f0b7a8e262a25",
+      "prepared_job_id": "c93ceedb91364df3ab06ccd519fdcfdb",
+      "native_job_id": "ce4493b428704178bf4b12420e0b99e8",
+      "model_sha256": "542413822a475f62798013a1003ea33a824e31dd0f41c6c74be1ca7ab6b40059",
+      "cfile_sha256": "4caef7bc12c9be02ca18607bbfbc6d931cd64ca3033c91263aa67809b354af6c",
+      "execution_sha256": "faacf609e097890713da557c2ae43182e1ee99787ac25e142cbea84ebdc4ebd1",
+      "selection_sha256": "49c39f593d99ac8849204cb7df090d5c34b5ce7aeb47a085de97bb64d31885cf",
+      "export_sha256": "2f1fa8ff50d2ff4cd25dede10868603f9452f3878fefb9ed4c01c7ee11762a36",
+      "counts": {
+        "nodes": 4,
+        "elements": 1,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "412",
+      "case": "plate",
+      "profile": null,
+      "operation": "run_script",
+      "name": "pick_shell",
+      "pick": "E1",
+      "entity_type": "shell",
+      "entity_id": 103,
+      "selected": 103,
+      "query_job_id": "546b86e2d4364be5b2753d4dd470dd5e",
+      "prepared_job_id": "ff48ab8717984a44bce9630abd366eae",
+      "native_job_id": "340713793c054bf298da74d9e46ce6b7",
+      "model_sha256": "542413822a475f62798013a1003ea33a824e31dd0f41c6c74be1ca7ab6b40059",
+      "cfile_sha256": "6f63ae19ae788254f1e3eb4e4d205afcf777a883b50c45abb19da28ed5a32a5f",
+      "execution_sha256": "70b9a3662b8b56476614133d5226da1b02fcdd21f57ecbb684d49a35c43a757f",
+      "selection_sha256": "3a6dc05b9c863d5efd820bd35f048ac05b7c42d2f75e9ce4073cb1e6e5dbd1ee",
+      "export_sha256": "520f1575a9e874b02f6dc83180a8e6680717f655e0b15defe2bd21329e9bd7f8",
+      "counts": {
+        "nodes": 4,
+        "elements": 1,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "412",
+      "case": "plate",
+      "profile": null,
+      "operation": "run_script",
+      "name": "shells_of_part",
+      "pick": "P1",
+      "entity_type": "part",
+      "entity_id": 7,
+      "selected": 103,
+      "query_job_id": "ecb4a561bd9343f5a203fcb688530811",
+      "prepared_job_id": "e227e471ee91425cacc7feb1d2549a04",
+      "native_job_id": "c86454a9b4964ec0901a0fcdd027dff2",
+      "model_sha256": "542413822a475f62798013a1003ea33a824e31dd0f41c6c74be1ca7ab6b40059",
+      "cfile_sha256": "c5ff8e6bd16e94d4c1c0cd9c8f5958d8f380ed1881c7557690957ac9fe3b3ac5",
+      "execution_sha256": "27084c18bb6be0a5436c0c7507dcd5e49a23a88249527c0f4222911f8d2eb658",
+      "selection_sha256": "3a6dc05b9c863d5efd820bd35f048ac05b7c42d2f75e9ce4073cb1e6e5dbd1ee",
+      "export_sha256": "e91ef8b907413bc31d23663c5a39a2fbebae59cd8677d68cbeb56d2f305d1911",
+      "counts": {
+        "nodes": 4,
+        "elements": 1,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "412",
+      "case": "crashbox",
+      "profile": "compact",
+      "operation": "prepare_execute",
+      "name": "pick_node",
+      "pick": "N1",
+      "entity_type": "node",
+      "entity_id": 1538,
+      "selected": 1538,
+      "query_job_id": "887edc62a1ec413db434a7d1f85b7c54",
+      "prepared_job_id": "4d2b21075457469c835049b4e42b142f",
+      "native_job_id": "942a9f5fab094a81b82ccf0592d54d55",
+      "model_sha256": "f3e7216cd4354cf7d94f25f09dc0a76af21a06555a3d1091b072d4f1714f5503",
+      "cfile_sha256": "d2f15fb99c8e0647bc4d5be11299d0fafbf7a886ed9867c10ace95e7c7b866bc",
+      "execution_sha256": "daee79deca32a17c5135e3ad4d7d2e6417b8d4b54b1fe4aa3a533afc017300da",
+      "selection_sha256": "bb63c8e8de0ec8b37fdef897d7b269fd4989bd2996520a3c0d81a3b2aab46bfd",
+      "export_sha256": "108ed92b538c6d2a5ad2ea61d08097d71a12b7a143ffa68cd763bcefc2b7adb4",
+      "counts": {
+        "nodes": 1925,
+        "elements": 1868,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "412",
+      "case": "contact-eroding-ii",
+      "profile": "full",
+      "operation": "prepare_execute",
+      "name": "pick_node",
+      "pick": "N1",
+      "entity_type": "node",
+      "entity_id": 7668,
+      "selected": 7668,
+      "query_job_id": "584283d55559447e8ef3537ca9260e99",
+      "prepared_job_id": "577a661078fe40109e17ba06e34bd562",
+      "native_job_id": "8090ec8b5a9641ea921d91a78fba5989",
+      "model_sha256": "ca690bbcad78c67f006a64a2887da31a1756604d715997ef81e5774e0bdb90ee",
+      "cfile_sha256": "8c9c4087e0a0078d864b9124ba22ed32a572d6530e420ef3f8f4f3caa231d7f6",
+      "execution_sha256": "ef24abc8499ab11c07f4353b1eb4151138d682c9494845238b5f64fdfe854b66",
+      "selection_sha256": "a2bdb948412c7c360bc708ff56e62025c1346e933594d3502a9ffa63d0422b83",
+      "export_sha256": "a718a81920def05e58c224091ad685b733b7614f81de82fd245dc1ea5b79214e",
+      "counts": {
+        "nodes": 7668,
+        "elements": 5664,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "410",
+      "case": "plate",
+      "profile": null,
+      "operation": "run_script",
+      "name": "pick_node",
+      "pick": "N1",
+      "entity_type": "node",
+      "entity_id": 79,
+      "selected": 79,
+      "query_job_id": "4561e44a38f34ba0a94f4bcc27f6a8ba",
+      "prepared_job_id": "0bc79e91b1a846c1a02e51036879d66b",
+      "native_job_id": "0f677b5138f04e62849f9dec5ac04197",
+      "model_sha256": "542413822a475f62798013a1003ea33a824e31dd0f41c6c74be1ca7ab6b40059",
+      "cfile_sha256": "4caef7bc12c9be02ca18607bbfbc6d931cd64ca3033c91263aa67809b354af6c",
+      "execution_sha256": "6382881bc9f58a1042172126d4f719f70686f1a86c11a8a2137cc4e6dcf2cac6",
+      "selection_sha256": "49c39f593d99ac8849204cb7df090d5c34b5ce7aeb47a085de97bb64d31885cf",
+      "export_sha256": "7fdf495f5e5b7ab5dc3393f8d1640d8913c351bcba6f4b92a2177a7fc372f805",
+      "counts": {
+        "nodes": 4,
+        "elements": 1,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "410",
+      "case": "plate",
+      "profile": null,
+      "operation": "run_script",
+      "name": "pick_shell",
+      "pick": "E1",
+      "entity_type": "shell",
+      "entity_id": 103,
+      "selected": 103,
+      "query_job_id": "9b89c53a948b4ad38dc84ab45ffcce23",
+      "prepared_job_id": "5dd06c4ccc874dbb8ca26197fbc829ca",
+      "native_job_id": "2ec14fc5a7654e0bb9704b8dab1da32c",
+      "model_sha256": "542413822a475f62798013a1003ea33a824e31dd0f41c6c74be1ca7ab6b40059",
+      "cfile_sha256": "6f63ae19ae788254f1e3eb4e4d205afcf777a883b50c45abb19da28ed5a32a5f",
+      "execution_sha256": "80c8d40415405b5261d5db922cd967ada876eb70b15931e5b7d28810123c0039",
+      "selection_sha256": "3a6dc05b9c863d5efd820bd35f048ac05b7c42d2f75e9ce4073cb1e6e5dbd1ee",
+      "export_sha256": "2698f388a5c5735a2858e98b45d5c3365ad22affd27b481362d5edcec08eb436",
+      "counts": {
+        "nodes": 4,
+        "elements": 1,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "410",
+      "case": "plate",
+      "profile": null,
+      "operation": "run_script",
+      "name": "shells_of_part",
+      "pick": "P1",
+      "entity_type": "part",
+      "entity_id": 7,
+      "selected": 103,
+      "query_job_id": "1e152ccd3a404e1784cdafe7b5f3485d",
+      "prepared_job_id": "c8313f6e221649c0a627b9e0e4215990",
+      "native_job_id": "c2e18e04b6e94e22a04e55b20eaa9309",
+      "model_sha256": "542413822a475f62798013a1003ea33a824e31dd0f41c6c74be1ca7ab6b40059",
+      "cfile_sha256": "c5ff8e6bd16e94d4c1c0cd9c8f5958d8f380ed1881c7557690957ac9fe3b3ac5",
+      "execution_sha256": "cbff0a5531c3463aa951de1741d9b71ef9d0b2ed9e27bfe906e435afe8ffa4f3",
+      "selection_sha256": "3a6dc05b9c863d5efd820bd35f048ac05b7c42d2f75e9ce4073cb1e6e5dbd1ee",
+      "export_sha256": "7f194fc024fc9dc0666ba861b404095bf1b2d340a2380b719d84b99ef60ada41",
+      "counts": {
+        "nodes": 4,
+        "elements": 1,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "410",
+      "case": "crashbox",
+      "profile": "full",
+      "operation": "prepare_execute",
+      "name": "pick_node",
+      "pick": "N1",
+      "entity_type": "node",
+      "entity_id": 1538,
+      "selected": 1538,
+      "query_job_id": "eae7ecd30d064badb333e11215377f6a",
+      "prepared_job_id": "28bb9d547a634071b4cab1e5c0e3e405",
+      "native_job_id": "9448363ffc25477c86575dad529d0be2",
+      "model_sha256": "f3e7216cd4354cf7d94f25f09dc0a76af21a06555a3d1091b072d4f1714f5503",
+      "cfile_sha256": "d2f15fb99c8e0647bc4d5be11299d0fafbf7a886ed9867c10ace95e7c7b866bc",
+      "execution_sha256": "08fc9699d1ca5fb8b8d23b56b6b2f89b6fadd57c0f65cae713bc98a1e0841a26",
+      "selection_sha256": "bb63c8e8de0ec8b37fdef897d7b269fd4989bd2996520a3c0d81a3b2aab46bfd",
+      "export_sha256": "5657c569fd4ec0298bcd2eb4b1cc8e042e062fd2d24e809fdfa8b1c1e1236cf8",
+      "counts": {
+        "nodes": 1925,
+        "elements": 1868,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "410",
+      "case": "contact-eroding-ii",
+      "profile": "compact",
+      "operation": "prepare_execute",
+      "name": "pick_node",
+      "pick": "N1",
+      "entity_type": "node",
+      "entity_id": 7668,
+      "selected": 7668,
+      "query_job_id": "b98eb41acbf1409a895b82ed55c41ec9",
+      "prepared_job_id": "4b788cec8d104ed8a5755b1d68cce7e7",
+      "native_job_id": "0173906d79984d0898288e6917ef63ce",
+      "model_sha256": "ca690bbcad78c67f006a64a2887da31a1756604d715997ef81e5774e0bdb90ee",
+      "cfile_sha256": "8c9c4087e0a0078d864b9124ba22ed32a572d6530e420ef3f8f4f3caa231d7f6",
+      "execution_sha256": "6aca9a1cfd87921c14e4c5dc64c85ff543e5cdbf46f841de097d3ddc659547d9",
+      "selection_sha256": "a2bdb948412c7c360bc708ff56e62025c1346e933594d3502a9ffa63d0422b83",
+      "export_sha256": "5762044d3e536aafac4845ab5e9bbdcbbbf566b6c654809db0ab4f8c120f1a0e",
+      "counts": {
+        "nodes": 7668,
+        "elements": 5664,
+        "states": 1
+      },
+      "rejected_count": null
+    },
+    {
+      "version": "413",
+      "case": "crashbox",
+      "profile": "compact",
+      "operation": "run_script",
+      "name": "pick_node",
+      "pick": "N1",
+      "entity_type": "node",
+      "entity_id": 1538,
+      "selected": 1538,
+      "query_job_id": "53d0cfb41a524473a9df526c952db4b0",
+      "prepared_job_id": "8906be6e38d44584bfbf49a4d09c2da3",
+      "native_job_id": "f9dcd40b942f41239efb2e7b8777aa13",
+      "model_sha256": "f3e7216cd4354cf7d94f25f09dc0a76af21a06555a3d1091b072d4f1714f5503",
+      "cfile_sha256": "0f0c8feaf90f71524eb9fe74268a4fd2ab1df01471458ffe8558709217b3300a",
+      "execution_sha256": "b3bfda1e984851b914778fcfdfaceb239af66fccea10e6d4a56e10cabcc7cb4e",
+      "selection_sha256": "bb63c8e8de0ec8b37fdef897d7b269fd4989bd2996520a3c0d81a3b2aab46bfd",
+      "export_sha256": "d198ba6811b70c4913814d1f278c4f36eb261a0104dd0ddd0f1820d83203e9c0",
+      "counts": {
+        "nodes": 1925,
+        "elements": 1868,
+        "states": 1
+      },
+      "rejected_count": 14,
+      "rejected_query_job_id": "68ce33d67a964cce979d403d92b4855f",
+      "rejected_before_prepare": true
+    },
+    {
+      "version": "413",
+      "case": "contact-eroding-ii",
+      "profile": "full",
+      "operation": "run_script",
+      "name": "pick_node",
+      "pick": "N1",
+      "entity_type": "node",
+      "entity_id": 7668,
+      "selected": 7668,
+      "query_job_id": "3acab519436c45559b0dc2c23da5377d",
+      "prepared_job_id": "b3cd59bf9373408686531693a7953db4",
+      "native_job_id": "1c304dedbbbd4ee583d6fdaf970249df",
+      "model_sha256": "ca690bbcad78c67f006a64a2887da31a1756604d715997ef81e5774e0bdb90ee",
+      "cfile_sha256": "9d5ae06a4331edd7818c67d7cf5d12d68787209725d75ddb4e8d0fd6deda0ec3",
+      "execution_sha256": "46bbabec83aba304baf5d14d796fc02ca57385acf63092153b247d5ccc327358",
+      "selection_sha256": "a2bdb948412c7c360bc708ff56e62025c1346e933594d3502a9ffa63d0422b83",
+      "export_sha256": "da561bdbb670a118acd4db2f561ff013c76e5ce124ed4543915afe02246fb833",
+      "counts": {
+        "nodes": 7668,
+        "elements": 5664,
+        "states": 1
+      },
+      "rejected_count": 847,
+      "rejected_query_job_id": "edd4b1134bcb437eba35c2f1a79a3148",
+      "rejected_before_prepare": true
+    }
+  ],
+  "captured_files": 751,
+  "verified_conditions": [
+    "private profile source unchanged",
+    "no graphics",
+    "exit zero without timeout",
+    "selector job, prepared execution token and staged keyword match",
+    "selection.txt and reported selection match the expected IDs",
+    "export exists and matches the artifact hash"
+  ],
+  "source_files_lf": {
+    "src/ls_prepost_mcp/core/script_request.py": "58b4d116109bcc73bb6a4e2b8f206e9af9a300a3101888c20189ae102ca88973",
+    "src/ls_prepost_mcp/native_macros.py": "a43735803d757b843e1929b53285acf42dd526336ed621cd1ec71b29bc022eec",
+    "src/ls_prepost_mcp/program_bundle.py": "5e1664538605069991d9f763faf4ce3d68b966a85b4b304cb5249e1a6747d2fc",
+    "src/ls_prepost_mcp/programs.py": "02e11bad2fdb53aa9c6dd208b042b71533c7a236ba765fa9c254bcaf20f6166b",
+    "src/ls_prepost_mcp/script_tools.py": "a4734159522532e0ce54214eb1a701da0458e9063b134d20fafc55b07f273d42",
+    "src/ls_prepost_mcp/macro_picks.py": "9beb918dbf92e1020f33e662829779709e9efcaed3f36bc9ccd6685c15340fbf",
+    "examples/native/macro_pick/node.json": "386ad6b4ccd18200746081f8a46758f3becf8eaf99299a46875752a903d8aa13",
+    "examples/native/macro_pick/pick.mac": "9665325be72315ace8db30c3fe9c69ff7d1ef64908900aa8cc7726cfa8085aff",
+    "examples/native/macro_pick/plate.k": "9690115fb65cc070637c9b1153e501ff145a80f66b55ae0d792c9d9adb0d205e",
+    "examples/workflows/macro_pick.py": "3a382d2e7e158680f8e1da839eb31aae744b15ef9f827af35e9bf49e09554314",
+    "tests/test_macro_pick_workflow.py": "c58aab8d93b924739e4b1fcf580b1e703574ea243d40cd172547af6b3df721e4",
+    "tests/test_script_macro_native.py": "5d4bdeffafeb6e30218b6184b30ef61072561a3ffff2471d9deeca3c9b8a69dd",
+    "tests/test_script_macro_picks.py": "98616e209f8420a2ef96299fa931e09d8c62317f39b46afa77e88511864872a4"
+  }
+}

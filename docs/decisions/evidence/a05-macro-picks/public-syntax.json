@@ -1,0 +1,60 @@
+{
+  "task": "A05",
+  "status": "partial",
+  "scope": "Public PDF illustrations, compile_macro only. No command execution, no native or tutorial passes.",
+  "baseline_git_blob": "131233f77d464e1bfe8098d30949efa5978168b3",
+  "baseline_version": "7839b8b50921f477218a1d172d1c2895240c6ed4",
+  "baseline_lf": "6543cca931678b075e3f5cc6a5c7c77647d6d2f94fe318f20dbfac3f291d84a3",
+  "candidate_lf": "a43735803d757b843e1929b53285acf42dd526336ed621cd1ec71b29bc022eec",
+  "module": "src/ls_prepost_mcp/native_macros.py",
+  "confirmed_native_runs": 0,
+  "confirmed_tutorial_cases": 0,
+  "documents": [
+    {
+      "pages": [
+        72,
+        73
+      ],
+      "source_url": "https://odr.chalmers.se/server/api/core/bitstreams/46a1f0ea-3bfa-4e27-968c-8597b9af9e32/content",
+      "pdf_sha256": "00f651ffb839ef0359a7dfee1227bfa126d4a93b6ae136d9326706c58f0fa624",
+      "text_sha256": "676d19ca2bb0e93d97aa3c0e128261b194930b4f0a1a1e24f317faab4a0cf523",
+      "lines": 81,
+      "commands": 78,
+      "name": "postnodeid",
+      "scope": "Public PDF illustration, not an original .mac download or GUI test",
+      "diagnostic_control_without_header": true,
+      "prior": "line 1: Unexpected directive or executable text outside a native macro block",
+      "current": "accepted",
+      "body_unchanged": true,
+      "bound_header_present": true,
+      "span": [
+        2,
+        81
+      ],
+      "transcription": "Removed page header, footer, blank lines and surrounding line spacing, verified final delimiter spacing against rendered page. ASCII LF."
+    },
+    {
+      "pages": [
+        10
+      ],
+      "source_url": "https://www.4a-engineering.at/downloads/references/ms_development/s3v1_Jilka.pdf",
+      "pdf_sha256": "eafe7881533504a8fe91df01c1cace9ce0a204e672367e9a7b3a432288cf8491",
+      "text_sha256": "f0e4784d397f2e824144e5664c53a0e2072323ce024539cb5239def5ef732fda",
+      "lines": 11,
+      "commands": 8,
+      "name": "ausw",
+      "image_sha256": "b05d04b22efdc4ad6a688c78cbbf92505ab25128a84a4f1570904e514138c8ac",
+      "scope": "Public PDF illustration, not an original .mac download or GUI test",
+      "diagnostic_control_without_header": true,
+      "prior": "line 1: Unexpected directive or executable text outside a native macro block",
+      "current": "accepted",
+      "body_unchanged": true,
+      "bound_header_present": true,
+      "span": [
+        2,
+        11
+      ],
+      "transcription": "Transcribed the original embedded screenshot R118, as the visible slide covers part of two commands. ASCII LF."
+    }
+  ]
+}
