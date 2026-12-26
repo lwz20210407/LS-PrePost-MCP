@@ -1,0 +1,493 @@
+{
+  "scope": "Read-only host selection on explicit pairs, no native execution. No material, section, visibility, deletion, or physical validation.",
+  "sources": {
+    "Bolt_B_Explicit": {
+      "source": "https://github.com/9AE52/editOpeniGame/tree/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit",
+      "model": "mainboltbexpl.k",
+      "keyword_sha256": {
+        "mainboltbexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+        "includes.k": "d768a210f0dae2182eb4fe0ff58df9ff45d8f87a14ac23ad5bb52634cb958de8",
+        "bolted_connection_b.k": "bf4a1d170c679d151964725e5e9433b225dc65b40bd74cb13d54b521bb0a5359",
+        "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f"
+      },
+      "result_files": 103,
+      "result_family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "raw_mismatch_nodes": 0,
+      "raw_max_abs_difference": 0.0,
+      "reference_dtype": "float32",
+      "aligned_max_abs_difference": 0.0,
+      "max_last_state_motion": 8.925534680748342
+    },
+    "PILLARS": {
+      "source": "https://github.com/jascott4427/PILLARS-LSDyna/tree/d1533914f3fe10b3427059f73665adc4996a201c/pillars_v2_airbag_open/keyfiles/100/30",
+      "model": "open_airbag_v136.k",
+      "keyword_sha256": {
+        "open_airbag_v136.k": "edfc35582bce8349c738a68fa9fe573b33e06a68bbe34fa4102c4b48dc8f423a"
+      },
+      "result_files": 2,
+      "result_family_sha256": "935c4131f8f8854a7e955825fa3daab3bc450d6ab0a3541fe0122a8a64f221bd",
+      "raw_mismatch_nodes": 0,
+      "raw_max_abs_difference": 0.0,
+      "reference_dtype": "float64",
+      "aligned_max_abs_difference": 0.0,
+      "max_last_state_motion": 0.0
+    },
+    "HAT": {
+      "source": "https://github.com/Renumics/mesh2vec/tree/4b4b95ea465ea33a853728947fb34d374f5181e9/data/hat",
+      "model": "Hatprofile.k",
+      "keyword_sha256": {
+        "Hatprofile.k": "404c961080c709a56edb026b3526aa4ca04a8c0ba416a8d8c2112d405ef422e5"
+      },
+      "result_files": 2,
+      "result_family_sha256": "226b124848dac591ebc75d0640c87736ad6f6509016f81e0035cfa931340068d",
+      "raw_mismatch_nodes": 3952,
+      "raw_max_abs_difference": 30.000003814697266,
+      "reference_dtype": "float32",
+      "moved_part": 9,
+      "translation": [
+        0,
+        0,
+        30
+      ],
+      "original_plot_name": "HAT.d3plot",
+      "aligned_max_abs_difference": 0.0,
+      "max_last_state_motion": 31.084864854812622
+    }
+  },
+  "runs": [
+    {
+      "case": "Bolt_B_Explicit",
+      "profile": "compact",
+      "selector": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "parts",
+            "ids": [
+              20
+            ]
+          },
+          {
+            "kind": "plane",
+            "origin": [
+              74.0,
+              0.0,
+              0.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "tolerance": 0.0,
+            "side": "positive"
+          }
+        ]
+      },
+      "state": 102,
+      "state_count": 102,
+      "time": 5.00006628036499,
+      "reference": 17,
+      "deformed": 51,
+      "entered": 34,
+      "left": 0,
+      "quantity": "displacement_x",
+      "curves": 51,
+      "samples": 5202,
+      "csv_sha256": "4fcc08f68368f9dd7e10d33121795621f9275d65909e505a362274b5803e14fb",
+      "identify_status": {
+        "keyword": "partial",
+        "reference": "partial",
+        "deformed": "partial"
+      }
+    },
+    {
+      "case": "Bolt_B_Explicit",
+      "profile": "full",
+      "selector": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "parts",
+            "ids": [
+              20
+            ]
+          },
+          {
+            "kind": "plane",
+            "origin": [
+              74.0,
+              0.0,
+              0.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "tolerance": 0.0,
+            "side": "positive"
+          }
+        ]
+      },
+      "state": 102,
+      "state_count": 102,
+      "time": 5.00006628036499,
+      "reference": 17,
+      "deformed": 51,
+      "entered": 34,
+      "left": 0,
+      "quantity": "displacement_x",
+      "curves": 51,
+      "samples": 5202,
+      "csv_sha256": "4fcc08f68368f9dd7e10d33121795621f9275d65909e505a362274b5803e14fb",
+      "identify_status": {
+        "keyword": "partial",
+        "reference": "partial",
+        "deformed": "partial"
+      }
+    },
+    {
+      "case": "Bolt_B_Explicit",
+      "profile": "compact",
+      "selector": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "parts",
+            "ids": [
+              20
+            ]
+          },
+          {
+            "kind": "plane",
+            "origin": [
+              74.0,
+              0.0,
+              0.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "tolerance": 0.0,
+            "side": "positive"
+          }
+        ]
+      },
+      "state": 51,
+      "state_count": 102,
+      "time": 2.4998559951782227,
+      "reference": 17,
+      "deformed": 17,
+      "entered": 0,
+      "left": 0,
+      "quantity": "displacement_x",
+      "curves": 17,
+      "samples": 1734,
+      "csv_sha256": "827af4d11e48061385b1d046a48a6799509b7e769ffe6ca212c33ec1eba41d53",
+      "identify_status": {
+        "keyword": "partial",
+        "reference": "partial",
+        "deformed": "partial"
+      }
+    },
+    {
+      "case": "Bolt_B_Explicit",
+      "profile": "compact",
+      "selector": {
+        "kind": "ids",
+        "ids": [
+          200034,
+          200057
+        ]
+      },
+      "state": 102,
+      "state_count": 102,
+      "time": 5.00006628036499,
+      "reference": 2,
+      "deformed": 2,
+      "entered": 0,
+      "left": 0,
+      "quantity": "displacement_x",
+      "curves": 2,
+      "samples": 204,
+      "csv_sha256": "97b2a1ea81f895b61df3d39646783f0492f8c381241879cbf121d68c4cc80dbc",
+      "identify_status": {
+        "keyword": "partial",
+        "reference": "partial",
+        "deformed": "partial"
+      }
+    },
+    {
+      "case": "Bolt_B_Explicit",
+      "profile": "full",
+      "selector": {
+        "kind": "sets",
+        "ids": [
+          20
+        ],
+        "set_type": "node"
+      },
+      "state": 102,
+      "state_count": 102,
+      "time": 5.00006628036499,
+      "reference": 17,
+      "deformed": 17,
+      "entered": 0,
+      "left": 0,
+      "quantity": "displacement_x",
+      "curves": 17,
+      "samples": 1734,
+      "csv_sha256": "827af4d11e48061385b1d046a48a6799509b7e769ffe6ca212c33ec1eba41d53",
+      "identify_status": {
+        "keyword": "partial",
+        "reference": "partial",
+        "deformed": "partial"
+      }
+    },
+    {
+      "case": "Bolt_B_Explicit",
+      "profile": "full",
+      "selector": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "surface",
+            "part_ids": [
+              10
+            ],
+            "feature_angle_degrees": null
+          },
+          {
+            "kind": "plane",
+            "origin": [
+              0.0,
+              0.0,
+              24.99
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "tolerance": 0.0,
+            "side": "positive"
+          }
+        ]
+      },
+      "state": 102,
+      "state_count": 102,
+      "time": 5.00006628036499,
+      "reference": 87,
+      "deformed": 81,
+      "entered": 0,
+      "left": 6,
+      "quantity": "displacement_z",
+      "curves": 81,
+      "samples": 8262,
+      "csv_sha256": "e695c1c06a9002553220910903b7de092ed99dbccc0daff12ea3264a8ac08552",
+      "identify_status": {
+        "keyword": "partial",
+        "reference": "partial",
+        "deformed": "partial"
+      }
+    },
+    {
+      "case": "PILLARS",
+      "profile": "compact",
+      "selector": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "parts",
+            "ids": [
+              8
+            ]
+          },
+          {
+            "kind": "plane",
+            "origin": [
+              39.5,
+              0.0,
+              0.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "tolerance": 0.0,
+            "side": "positive"
+          }
+        ]
+      },
+      "state": 1,
+      "state_count": 1,
+      "time": 0.0,
+      "reference": 9,
+      "deformed": 9,
+      "entered": 0,
+      "left": 0,
+      "quantity": "displacement_x",
+      "curves": 9,
+      "samples": 9,
+      "csv_sha256": "1299fc9878eb6f2b07631526954ed4acdffeb18a10667c4c082648b07c5be51a",
+      "identify_status": {
+        "keyword": "partial",
+        "reference": "partial",
+        "deformed": "partial"
+      }
+    },
+    {
+      "case": "PILLARS",
+      "profile": "full",
+      "selector": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "parts",
+            "ids": [
+              8
+            ]
+          },
+          {
+            "kind": "plane",
+            "origin": [
+              39.5,
+              0.0,
+              0.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "tolerance": 0.0,
+            "side": "positive"
+          }
+        ]
+      },
+      "state": 1,
+      "state_count": 1,
+      "time": 0.0,
+      "reference": 9,
+      "deformed": 9,
+      "entered": 0,
+      "left": 0,
+      "quantity": "displacement_x",
+      "curves": 9,
+      "samples": 9,
+      "csv_sha256": "1299fc9878eb6f2b07631526954ed4acdffeb18a10667c4c082648b07c5be51a",
+      "identify_status": {
+        "keyword": "partial",
+        "reference": "partial",
+        "deformed": "partial"
+      }
+    },
+    {
+      "case": "HAT",
+      "profile": "compact",
+      "selector": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "parts",
+            "ids": [
+              2
+            ]
+          },
+          {
+            "kind": "sphere",
+            "center": [
+              250.0,
+              0.0,
+              0.0
+            ],
+            "radius": 20.0
+          }
+        ]
+      },
+      "state": 3,
+      "state_count": 3,
+      "time": 1.500611424446106,
+      "reference": 49,
+      "deformed": 21,
+      "entered": 0,
+      "left": 28,
+      "quantity": "displacement_z",
+      "curves": 21,
+      "samples": 63,
+      "csv_sha256": "91a11d9787500f32ee50cab37e11dc661f2e58be5abf37ca7debf11a0c392a8c",
+      "identify_status": {
+        "keyword": "partial",
+        "reference": "partial",
+        "deformed": "partial"
+      }
+    },
+    {
+      "case": "HAT",
+      "profile": "full",
+      "selector": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "parts",
+            "ids": [
+              2
+            ]
+          },
+          {
+            "kind": "sphere",
+            "center": [
+              250.0,
+              0.0,
+              0.0
+            ],
+            "radius": 20.0
+          }
+        ]
+      },
+      "state": 3,
+      "state_count": 3,
+      "time": 1.500611424446106,
+      "reference": 49,
+      "deformed": 21,
+      "entered": 0,
+      "left": 28,
+      "quantity": "displacement_z",
+      "curves": 21,
+      "samples": 63,
+      "csv_sha256": "91a11d9787500f32ee50cab37e11dc661f2e58be5abf37ca7debf11a0c392a8c",
+      "identify_status": {
+        "keyword": "partial",
+        "reference": "partial",
+        "deformed": "partial"
+      }
+    }
+  ],
+  "mismatches": [
+    {
+      "keyword": "Bolt_B_Explicit",
+      "d3plot": "PILLARS",
+      "reason": "Part IDs differ"
+    },
+    {
+      "keyword": "HAT",
+      "d3plot": "Bolt_B_Explicit",
+      "reason": "Part IDs differ"
+    }
+  ],
+  "profile_pairs": 3,
+  "curves": 279,
+  "samples": 22482
+}
