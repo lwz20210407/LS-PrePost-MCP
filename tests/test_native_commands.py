@@ -43,7 +43,7 @@ from ls_prepost_mcp.native.bundle import stage_bridge
     (nc.fringe, (9,), "fringe 9"),
     (nc.plot_fringe, (), "pfringe"),
     (nc.averaging, ("minmax",), "range avgfrng minmax"),
-    (nc.averaging, ("nodal",), "range avgfrng nodal"),
+    (nc.averaging, ("nodal",), "range avgfrng node"),
     (nc.averaging, ("none",), "range avgfrng none"),
     (nc.reverse_signs, (False,), "range reversesigns off"),
     (nc.fringe_bounds, (-1.25, 2.5), "range userdef -1.25 2.5;"),

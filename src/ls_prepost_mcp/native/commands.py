@@ -174,7 +174,9 @@ def plot_fringe():
 
 
 def averaging(value):
-    return "range avgfrng " + choice(value, ("none", "nodal", "minmax"), "averaging")
+    # LS-PrePost accepts the API spelling "nodal" without diagnostics but displays unaveraged data.
+    mode = choice(value, ("none", "nodal", "minmax"), "averaging")
+    return "range avgfrng " + ("node" if mode == "nodal" else mode)
 
 
 def reverse_signs(enabled):
