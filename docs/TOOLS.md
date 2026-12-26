@@ -120,6 +120,7 @@
 | `query_entities` | A05 | path*: string; selector*: union/ref; source_kind: string; state: union/ref; quantity: union/ref; units: union/ref |
 | `read_job` | I08 | job_id*: string |
 | `recover_gui_session` | I08 | session_id*: string |
+| `render_fringe` | Q02 | path*: string; family*: string; quantity*: string; units*: string; time_units*: string; state: union/ref; time: union/ref; part_id: union/ref; view: string; averaging: union/ref; stored_point: union/ref; layer: union/ref; zoom: union/ref |
 | `render_gui_field` | Q02 | session_id*: string; entity_type*: string; field*: string; state*: integer; units*: string; integration_point: string; part_ids: union/ref; color_range: union/ref; averaging: string; validity_policy: string |
 | `render_snapshot` | Q02 | model*: string; file_type: string; view: string; state: union/ref; fringe_code: union/ref; averaging: string |
 | `render_xyplot` | Q08 | curves*: array; title*: string; x_label*: string; y_label*: string; x_unit*: string; y_unit*: string; x_range: union/ref; y_range: union/ref; x_log: boolean; y_log: boolean; legend: boolean; legend_title: union/ref; session_id: union/ref |

@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import StrictFloat
 
 from .core.contracts import Artifact, CheckResult, JobResult
+from .fringe_tools import FringeTools
 from .jobs import fingerprint, now
 from .native import commands as nc
 from .view_state import VIEW_FRAME, PresetBinding, ViewRequest, load_preset, preset_path, save_preset
@@ -23,7 +24,7 @@ def _artifact(item):
                     verification="verified")
 
 
-class ViewTools:
+class ViewTools(FringeTools):
     def _view_presets(self):
         return self.settings.workspace / "view_presets"
 

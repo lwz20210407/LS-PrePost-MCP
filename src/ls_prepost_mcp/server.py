@@ -2,6 +2,7 @@
 import os
 
 from mcp.server.fastmcp import FastMCP
+from mcp.server.fastmcp.utilities.func_metadata import FuncMetadata
 
 from . import knowledge
 from .compact_server import CompactTools
@@ -16,6 +17,12 @@ from .operation_registry import (
 )
 from .registry import SERVICE_TOOLS
 from .service import Service
+
+
+class _FringeMetadata(FuncMetadata):
+    def pre_parse_json(self, data):
+        # In a scalar API the string "null" must not become a missing part_id (whole model).
+        return data
 
 
 def build_server(settings: Settings | None = None, tool_profile: str | None = None) -> FastMCP:
@@ -34,6 +41,14 @@ def build_server(settings: Settings | None = None, tool_profile: str | None = No
         function = bind_alias(getattr(service, name), name)
         server.tool(name=name, description=migration_description(function, name),
                     meta={MIGRATION_META_NAMESPACE: migration_metadata(name)})(function)
+        if name == "render_fringe":
+            # FastMCP otherwise drops unknown arguments such as color_range or session_id.
+            tool = server._tool_manager.get_tool(name)
+            model = tool.fn_metadata.arg_model
+            model.model_config["extra"] = "forbid"
+            model.model_rebuild(force=True)
+            tool.parameters = model.model_json_schema(by_alias=True)
+            tool.fn_metadata = _FringeMetadata(**tool.fn_metadata.model_dump())
     for name in KNOWLEDGE_TOOLS:
         function = bind_alias(getattr(knowledge, name), name)
         server.tool(name=name, description=migration_description(function, name),

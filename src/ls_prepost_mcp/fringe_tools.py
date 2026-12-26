@@ -1,0 +1,139 @@
+"""Q02 public contract for verified batch images. Discovery needs no renderer or reader SDK."""
+
+from dataclasses import dataclass
+from importlib import import_module
+from importlib.metadata import version
+from pathlib import Path
+from typing import TYPE_CHECKING, Literal
+
+from pydantic import validate_call
+
+from .core.contracts import Identifier, JobResult, Number, Text
+from .core.validation import unit_label
+from .native.fringe_layouts import fringe_layout
+from .native.versions import dependency_supported, require_capability
+from .units import Unit
+
+if TYPE_CHECKING:
+    from .domain.results.family import FamilyPlan
+
+
+@dataclass(frozen=True)
+class FringeRequest:
+    path: Path
+    family: str
+    quantity: str
+    units: str
+    time_units: str
+    state: int | None
+    time: float | None
+    part_id: int | None
+    view: str
+    averaging: str
+    executable: Path
+    file_version: str
+    plan: "FamilyPlan"
+    stored_point: int | None = None
+    layer: str | None = None
+    zoom: float | None = None
+
+
+def _label(value, expected):
+    if not value.isprintable():
+        raise ValueError("Unit labels must be printable")
+    label = unit_label(value)
+    try:
+        parsed = Unit.parse(label)
+    except ValueError:
+        return label  # Custom model labels are caller declarations only.
+    if parsed.dimensions != Unit.parse(expected).dimensions:
+        raise ValueError("Unit dimensions disagree with the declared field or time")
+    return label
+
+
+def _require_dependencies():
+    try:
+        if not dependency_supported("lasso-python", version("lasso-python")):
+            raise ValueError("render_fringe requires lasso-python 2.0.4 (results extra)")
+        import_module("lasso.dyna")
+        import_module("PIL.Image")
+    except ImportError as error:
+        raise ValueError("render_fringe requires the results extra (lasso-python 2.0.4) and Pillow") from error
+
+
+class FringeTools:
+    @validate_call
+    def render_fringe(
+        self, path: Text, family: Literal["solid", "shell"],
+        quantity: Literal["von_mises", "stress_x", "stress_y", "stress_z", "stress_xy", "stress_yz",
+                          "stress_zx", "pressure", "mean_stress", "effective_plastic_strain"],
+        units: Text, time_units: Text,
+        state: Identifier | None = None, time: Number | None = None, part_id: Identifier | None = None,
+        view: Literal["isometric", "right"] = "isometric", averaging: Literal["none", "minmax", "nodal"] | None = None,
+        stored_point: Identifier | None = None, layer: Literal["mid", "inner", "outer"] | None = None,
+        zoom: Number | None = None,
+    ) -> dict:
+        """Render a headless LS-PrePost stress or plastic strain PNG and verify values, titles, extrema IDs and legend.
+        Supply a local d3plot and exactly one 1-based state or in-range model time (nearest, earlier on ties).
+        Optional part_id is a stored user ID. Solids require one stored point and no averaging. For shells
+        give both the 1-based stored_point and native layer. Shell MinMax (default) and nodal require a
+        complete visible quadrilateral sheet in isometric view at zoom 1. For a shell part select none.
+        Isometric shell views default to zoom 1 to keep the mesh clear of the legend.
+        Legend limits use raw alive values. Units and time_units label stored values without conversion.
+        The plastic strain channel depends on material. Requires the results extra, known title glyphs and
+        fixed 4.10.0.1 through 4.13.0.1 image layouts. Direct batch only. Returns JobResult/v1.
+        """
+        if (state is None) == (time is None):
+            raise ValueError("Specify exactly one of state or time")
+        if self._native_context.executor is not None:
+            raise ValueError("render_fringe requires direct batch execution outside a GUI session")
+        if zoom is not None and not 0.1 <= zoom <= 10:
+            raise ValueError("Use a zoom factor from 0.1 to 10")
+        if family == "solid":
+            if stored_point is not None or layer is not None or averaging not in (None, "none"):
+                raise ValueError("Solids require a single stored point and unaveraged values")
+            averaging = "none"
+        else:
+            if stored_point is None or layer is None:
+                raise ValueError("Shells require stored_point and layer")
+            averaging = averaging or "minmax"
+            if averaging != "none":
+                if part_id is not None or view != "isometric" or zoom not in (None, 1.0):
+                    raise ValueError("Averaged shell display requires the whole sheet in isometric view at zoom 1")
+            if view == "isometric" and zoom is None:
+                zoom = 1.0
+        if quantity == "effective_plastic_strain" and units not in ("1", "dimensionless", "as_stored"):
+            raise ValueError("Use 1, dimensionless or as_stored for the unscaled plastic strain channel")
+        expected = "1" if quantity == "effective_plastic_strain" else "Pa"
+        units, time_units = _label(units, expected), _label(time_units, "s")
+        try:
+            from .native_results import exceeds_staging_limit, input_family
+            from .result_validity import reject_adaptive_family
+
+            plan = self._result_plan(path)
+            with self._guard():
+                reject_adaptive_family(plan.source)
+                if tuple(input_family(self.settings, plan.source, family=True)) != plan.paths:
+                    raise ValueError("Reader and native d3plot family members differ")
+                if exceeds_staging_limit(plan.paths):
+                    raise ValueError("Native d3plot staging limit is 1000 files / 2 GiB")
+            _require_dependencies()
+            executable = self.settings.native_executable()
+            profile = require_capability(executable, "batch")
+            build = profile["file_version"]
+            if profile["version_source"] != "file_version_resource":
+                raise ValueError("An executable file version resource is required")
+            fringe_layout(build)
+        except (OSError, ValueError, ImportError) as error:
+            return JobResult(operation="render_fringe", status="failed", stage="preparation",
+                             error=dict(type=type(error).__name__, message=str(error).strip() or type(error).__name__),
+                             ).model_dump(mode="json")
+
+        from .fringe_render import render
+
+        request = FringeRequest(plan.source, family, quantity, units, time_units, state, time, part_id,
+                                view, averaging, executable, build, plan, stored_point, layer, zoom)
+        result = JobResult.model_validate(render(self, request))
+        if result.operation != "render_fringe":
+            raise ValueError("Renderer returned a result for another operation")
+        return result.model_dump(mode="json")

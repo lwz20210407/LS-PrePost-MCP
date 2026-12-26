@@ -176,7 +176,9 @@ def test_invalid_sampling_rejected_before_touching_a_model(args):
 
 
 def test_no_part_requires_exactly_the_known_visibility_loop(monkeypatch):
-    generator = client.field_fringe_script
+    from ls_prepost_mcp import fringe_validation
+
+    generator = fringe_validation.field_fringe_script
     for changed in ("extra check", "twice", "wrong family"):
         def modified(*args, **kwargs):
             scl = generator(*args, **kwargs)
@@ -185,7 +187,7 @@ def test_no_part_requires_exactly_the_known_visibility_loop(monkeypatch):
             if changed == "twice":
                 return scl + scl
             return scl.replace("j,SOLID))mask", "j,SHELL))mask")
-        monkeypatch.setattr(client, "field_fringe_script", modified)
+        monkeypatch.setattr(fringe_validation, "field_fringe_script", modified)
         with pytest.raises(ValueError, match="selection code"):
             client.make_program(1, 0., None, 0., 1., "right")
 
