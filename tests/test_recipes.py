@@ -11,7 +11,10 @@ from ls_prepost_mcp.service import Service
 def test_builtin_recipe_schema_and_parameter_rejection(tmp_path, monkeypatch):
     service=Service(Settings(tmp_path))
     found=service.find_recipe(task_id="A08",include_candidates=True)
-    assert len(found)==5
+    assert {r["id"] for r in found} == {
+        "box_mesh", "translate_nodes", "snapshot", "node_coordinates", "model_inventory",
+        "mesh_bounds", "node_distance",
+    }
     assert service.find_recipe("Block Mesher",channel="cfile",include_candidates=True)[0]["id"]=="box_mesh"
     monkeypatch.setattr(service,"run_script",lambda *a,**kw:pytest.fail("Bad parameters must not execute"))
     for values in (dict(width=True),dict(width="2"),dict(width=-1),dict(extra=3)):
