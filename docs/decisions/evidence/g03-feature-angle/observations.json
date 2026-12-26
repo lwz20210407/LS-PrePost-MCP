@@ -1,0 +1,406 @@
+{
+  "scope": "Offline reference shell selection and read-only MCP query_entities by ID",
+  "configuration": "reference",
+  "coordinate_units": "as_stored",
+  "sources": {
+    "anisotropic-d100": {
+      "page": "https://lsdyna.synopsys.com/anisotropic-d100/",
+      "download": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/mat_transversely_anisotropic.cup-draw.k.zip",
+      "zip_sha256": "3250bd512b7ce18162b497e4fee68b1b583d368b0a283df03df0e8b525ebe5b9",
+      "member": "mat_transversely_anisotropic.cup-draw.k",
+      "input_sha256": "bb9b9afb76b0897dbe30548a5844fe44e687eef9e9461c0d46fec97f37c417bf"
+    },
+    "example-20": {
+      "page": "https://lsdyna.synopsys.com/example-20/",
+      "download": "https://lsdyna.synopsys.com/wp-content/uploads/dynaexamples/ex_20_thin_shell_elform_16.k.zip",
+      "zip_sha256": "d5de261d8ad97cacce7040fb7784c2ba686ba3c6ba4747042bd6da45523f655f",
+      "member": "ex_20_thin_shell_elform_16.k",
+      "input_sha256": "106d96fa2564f8940dfd22a7ffc1d28c87ee1da983cf0c8930f6fd947bb52627"
+    },
+    "metal-forming-iv": {
+      "page": "https://lsdyna.synopsys.com/metal-forming-iv/",
+      "download": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/275key2.k.zip",
+      "zip_sha256": "178cf28047d4e63ee57652746ee0a6bb76393d6b8087db4f1efcba0700e33f79",
+      "member": "275key2.k",
+      "input_sha256": "4741966e6b25de39b4f9e4c378a5bfb03c96592de178c7cedfe9958f2bab7f2d"
+    },
+    "preload": {
+      "page": "https://lsdyna.synopsys.com/preload/",
+      "download": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/EXP_SC_PRELOAD.key.zip",
+      "zip_sha256": "211a26f3c2265a4fd01bca2cd5ab37f4d314146e8e1a9ef671eb8f02b9b6f0f6",
+      "member": "EXP_SC_PRELOAD.key",
+      "input_sha256": "bc7e34220e427924fc93a5a843cfe4a2ad0e2a40e7d3717096ba8e404b1cf650"
+    },
+    "shell2solid": {
+      "page": "https://lsdyna.synopsys.com/shell2solid/",
+      "download": "https://lsdyna.synopsys.com/wp-content/uploads/dynaexamples/constrained.shell_solid.dome.k.zip",
+      "zip_sha256": "ad9c0d96cc294c90648e60c3590b27f6977ddc3687d9e52bab2e75240af5b0c5",
+      "member": "constrained.shell_solid.dome.k",
+      "input_sha256": "4c7ecb4a888e6d124dac3e994c57882a254fae430d0bd1c3926761ee987d2705"
+    }
+  },
+  "observations": [
+    {
+      "case": "shell2solid",
+      "seed_id": 1,
+      "feature_angle_degrees": 3,
+      "part_ids": null,
+      "profile": "compact",
+      "shell_count": 60,
+      "node_count": 77,
+      "selected_edges": {
+        "free": 32,
+        "part_cut": 0,
+        "angle_cut": 0,
+        "interior": 104,
+        "inconsistent_interior_winding": 0
+      },
+      "shell_ids_sha256": "5c80d86ae4ed3309111619f517237d709f5cc39b1da5b3d4e4316e47f6c4d9f1",
+      "node_ids_sha256": "b51f2b3c00556ae8f60090b2cbc38a62ccbbe70c7d02136eedd7995d61e68e9f",
+      "geometry_sha256": "a9f4e91878b709f89d4e38f9e11561e2add306a8d40ed0a76a8eb680465a33e9",
+      "jobs": [
+        {
+          "entity_type": "shell",
+          "count": 60,
+          "job_id": "273976aec03e4ba5a2f27d7d2b7847e5",
+          "status": "succeeded"
+        },
+        {
+          "entity_type": "node",
+          "count": 77,
+          "job_id": "bcd2cb3e2a3b478a8baccd06666bb397",
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "case": "anisotropic-d100",
+      "seed_id": 40303,
+      "feature_angle_degrees": 15,
+      "part_ids": [
+        4
+      ],
+      "profile": "full",
+      "shell_count": 178,
+      "node_count": 202,
+      "selected_edges": {
+        "free": 26,
+        "part_cut": 0,
+        "angle_cut": 26,
+        "interior": 327,
+        "inconsistent_interior_winding": 0
+      },
+      "shell_ids_sha256": "b95722b134c90fa768e2978f473a890dbc4e9d8a519f54ab4e0d92ec10764fcf",
+      "node_ids_sha256": "646622a28334bbfcc5fe0301725d6fbdf69427a81de94a88e3bfda3fe176a9e6",
+      "geometry_sha256": "bc3ea9f7646c0e0848c5d88957cd7c0d1066610d4e7976b37e81b610ec226c8b",
+      "jobs": [
+        {
+          "entity_type": "shell",
+          "count": 178,
+          "job_id": "e1faf6a5c349447aa3f3e555cb76d253",
+          "status": "succeeded"
+        },
+        {
+          "entity_type": "node",
+          "count": 202,
+          "job_id": "5b66d5f0b15844539a661a06e1eba041",
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "case": "example-20",
+      "seed_id": 1,
+      "feature_angle_degrees": 0,
+      "part_ids": null,
+      "profile": "compact",
+      "shell_count": 1456,
+      "node_count": 1541,
+      "selected_edges": {
+        "free": 168,
+        "part_cut": 0,
+        "angle_cut": 0,
+        "interior": 2828,
+        "inconsistent_interior_winding": 0
+      },
+      "shell_ids_sha256": "ffdbc6e6ecad7219c0e4f8137fe9178553c8201f5a291fa1a6e3dff76c923a84",
+      "node_ids_sha256": "f34d9d6add33b5ad4285c9f19fbd2dc7e90491491c88ba67edca9a9dbcbce1ef",
+      "geometry_sha256": "74f158b65f1a92a76b0923ea602c7b7739b59df3e41348646210faf0fa07036a",
+      "jobs": [
+        {
+          "entity_type": "shell",
+          "count": 1000,
+          "job_id": "42597b61df014e73b2daebd86762a775",
+          "status": "succeeded"
+        },
+        {
+          "entity_type": "shell",
+          "count": 456,
+          "job_id": "acd49c345f514cefba26455df819e5ef",
+          "status": "succeeded"
+        },
+        {
+          "entity_type": "node",
+          "count": 1000,
+          "job_id": "328a410aaf794e43b91ea8ef1d4f02c9",
+          "status": "succeeded"
+        },
+        {
+          "entity_type": "node",
+          "count": 541,
+          "job_id": "ac3090dc0bb04f6aaa4cb36c97d101cc",
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "case": "example-20",
+      "seed_id": 1,
+      "feature_angle_degrees": 0,
+      "part_ids": [
+        2
+      ],
+      "profile": "full",
+      "shell_count": 432,
+      "node_count": 469,
+      "selected_edges": {
+        "free": 48,
+        "part_cut": 24,
+        "angle_cut": 0,
+        "interior": 828,
+        "inconsistent_interior_winding": 0
+      },
+      "shell_ids_sha256": "8fd8dfc295887cf70b5fb41f7fb5d548400032d22294c761a83f5e637c9e0948",
+      "node_ids_sha256": "d835a345caae7ce20e5b8cb044595fffc62690b9121a8adf3317bc1541fca707",
+      "geometry_sha256": "eade77580b1550b66d6500a9da3e3b1aab6ab043fbc3aadf9ca9669a5d41a195",
+      "jobs": [
+        {
+          "entity_type": "shell",
+          "count": 432,
+          "job_id": "ab7424508f974f3cbb32ad4573bdeae4",
+          "status": "succeeded"
+        },
+        {
+          "entity_type": "node",
+          "count": 469,
+          "job_id": "d4852888ed154bfbb812e190522a3abb",
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "case": "shell2solid",
+      "seed_id": 1,
+      "feature_angle_degrees": 0.01,
+      "part_ids": null,
+      "profile": "full",
+      "shell_count": 1,
+      "node_count": 4,
+      "selected_edges": {
+        "free": 2,
+        "part_cut": 0,
+        "angle_cut": 2,
+        "interior": 0,
+        "inconsistent_interior_winding": 0
+      },
+      "shell_ids_sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+      "node_ids_sha256": "aab4f15ff9dc4e0b879b0978278d0749818e9464adee23b1fc3805b48560d380",
+      "geometry_sha256": "7c609e27af4b58e56fad3ae87e414fe264bf21a9734e868ce589c683c06085fe",
+      "jobs": [
+        {
+          "entity_type": "shell",
+          "count": 1,
+          "job_id": "77a5b16449524458a083205f27ec851a",
+          "status": "succeeded"
+        },
+        {
+          "entity_type": "node",
+          "count": 4,
+          "job_id": "53e51faa85c549028283d430377513c0",
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "case": "anisotropic-d100",
+      "seed_id": 20001,
+      "feature_angle_degrees": 3,
+      "part_ids": [
+        2
+      ],
+      "profile": "compact",
+      "shell_count": 10,
+      "node_count": 22,
+      "selected_edges": {
+        "free": 1,
+        "part_cut": 0,
+        "angle_cut": 21,
+        "interior": 9,
+        "inconsistent_interior_winding": 0
+      },
+      "shell_ids_sha256": "861a6549e4466232566921154430385125e4dd8e94a935c55fe8b7ae960bdeda",
+      "node_ids_sha256": "4f78614a4256adbbfc9aac8c83989955c3cf6f0724f086ff5e872c717dc19932",
+      "geometry_sha256": "4e517eccf66dc530edd0bbb0d81cefd0cfb088d0b50e33be5ff20fa4e62c4bcc",
+      "jobs": [
+        {
+          "entity_type": "shell",
+          "count": 10,
+          "job_id": "30ef388156564882b34f7f760a14305e",
+          "status": "succeeded"
+        },
+        {
+          "entity_type": "node",
+          "count": 22,
+          "job_id": "cb1d7534bb064d48934dc4de1c0007ba",
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "case": "anisotropic-d100",
+      "seed_id": 20001,
+      "feature_angle_degrees": 15,
+      "part_ids": [
+        2
+      ],
+      "profile": "compact",
+      "shell_count": 256,
+      "node_count": 297,
+      "selected_edges": {
+        "free": 48,
+        "part_cut": 0,
+        "angle_cut": 32,
+        "interior": 472,
+        "inconsistent_interior_winding": 0
+      },
+      "shell_ids_sha256": "eac5cbad67fd81462d12a78378dac805c5092bc56eb8ada7dcd278227a6bfc38",
+      "node_ids_sha256": "50ed5a5358551f40817e100c96a6dd48bf4fb326c0937c13ae2d485a1a0af3ec",
+      "geometry_sha256": "7b4fb07c503fe2f09b7f8b564ae39f9b93cea7c0cc8a029c96e4ac7fd98b6a2f",
+      "jobs": [
+        {
+          "entity_type": "shell",
+          "count": 256,
+          "job_id": "5cc03ccc8ea54065b5ec7dcd1c82b922",
+          "status": "succeeded"
+        },
+        {
+          "entity_type": "node",
+          "count": 297,
+          "job_id": "d1cb7d25e01e4647996cb59c1d26a668",
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "case": "anisotropic-d100",
+      "seed_id": 20001,
+      "feature_angle_degrees": 45,
+      "part_ids": [
+        2
+      ],
+      "profile": "compact",
+      "shell_count": 768,
+      "node_count": 825,
+      "selected_edges": {
+        "free": 112,
+        "part_cut": 0,
+        "angle_cut": 0,
+        "interior": 1480,
+        "inconsistent_interior_winding": 0
+      },
+      "shell_ids_sha256": "27072e61f10e8101305b96e5f5768017bf3c6beb49f5ae0989884873f9a9e614",
+      "node_ids_sha256": "301c4566b5c2c45a51980b8a1dd9a438e3116a4c69389597339669f8d5aba488",
+      "geometry_sha256": "fdbb094f58cfc1d905ce54de71d9748d564ea9d0bfdb28bef3c95fe34421078b",
+      "jobs": [
+        {
+          "entity_type": "shell",
+          "count": 768,
+          "job_id": "cb4e8064b8f341f38ef6a855db0da172",
+          "status": "succeeded"
+        },
+        {
+          "entity_type": "node",
+          "count": 825,
+          "job_id": "03b674ae5437421097c0bb4870d62dd5",
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "case": "preload",
+      "seed_id": 253,
+      "feature_angle_degrees": 45,
+      "part_ids": null,
+      "profile": "full",
+      "shell_count": 132,
+      "node_count": 176,
+      "selected_edges": {
+        "free": 0,
+        "part_cut": 0,
+        "angle_cut": 88,
+        "interior": 220,
+        "inconsistent_interior_winding": 0
+      },
+      "shell_ids_sha256": "86b58007518eee4fcbddd298b09999ed696f78e64d5c2d0207ad6c0de6181b9f",
+      "node_ids_sha256": "e6cc156edc8a54f292a1c52b15114c48efbe437df3347ffb6f320a8ccba60ffb",
+      "geometry_sha256": "8a856b08ce478a52c72263b1bdb53dab73aacc2d7d1ba89a96ba12e05cb28c23",
+      "jobs": [
+        {
+          "entity_type": "shell",
+          "count": 132,
+          "job_id": "5feca66c741f4ca5a07ea94a434ad1c3",
+          "status": "succeeded"
+        },
+        {
+          "entity_type": "node",
+          "count": 176,
+          "job_id": "c19f8371bf124018bad3ac8bfd4c26c0",
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "case": "preload",
+      "seed_id": 253,
+      "feature_angle_degrees": 90,
+      "part_ids": null,
+      "profile": "compact",
+      "shell_count": 528,
+      "node_count": 528,
+      "selected_edges": {
+        "free": 0,
+        "part_cut": 0,
+        "angle_cut": 0,
+        "interior": 1056,
+        "inconsistent_interior_winding": 0
+      },
+      "shell_ids_sha256": "6bb8a02270c77e84e73997a09379ec2521058c43a22c792c1cc4598fd63679b7",
+      "node_ids_sha256": "92a52181fa8bfbd4dcd1619372bf74784d45bd62d2c06d233f2a07237cf24771",
+      "geometry_sha256": "301498e1a6a104acb24c1bfc2cafdee3e8fdbb6b37cdaf0598cb8ba6e4d9f9ef",
+      "jobs": [
+        {
+          "entity_type": "shell",
+          "count": 528,
+          "job_id": "9d519640304146c0940edc4fd82a214a",
+          "status": "succeeded"
+        },
+        {
+          "entity_type": "node",
+          "count": 528,
+          "job_id": "344549363afe43e389237824ad5ee6f8",
+          "status": "succeeded"
+        }
+      ]
+    }
+  ],
+  "refusal": {
+    "case": "metal-forming-iv",
+    "seed": 7076,
+    "angle": 15,
+    "parts": [
+      3
+    ],
+    "preflight_error": "Degenerate or folded shell 9406",
+    "input_sha256": "4741966e6b25de39b4f9e4c378a5bfb03c96592de178c7cedfe9958f2bab7f2d"
+  }
+}

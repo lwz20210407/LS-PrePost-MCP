@@ -1120,9 +1120,9 @@ tasks:
     notes:
       - 参考坐标空间Selector与legacy盒选共用Tri3角点归一化，合法N4=N3/0/空白只计三个真实角点；raw连接/输入/引用及quad既有行为保留，未扩展到变形坐标或d3plot一致性验收
       - 手写三角形真质心1,1而旧填充均值0.75,1.5：cleanmain外置一红/quad一绿，legacy另三红/顺序一绿；actual clean2911集成110项通过，后续两版有限网格32job仅验证共享源兼容，不冒作新增Tri3原生选择或完整G03验收
-    evidence: [src/ls_prepost_mcp/domain/model/geometry.py, src/ls_prepost_mcp/domain/model/selectors.py, tests/test_selector_triangle_center.py, tests/test_g03_p09_regression_evidence.py, docs/decisions/evidence/g03-p09-regressions/report.md, examples/workflows/selector_states.py, tests/test_selector_states.py, docs/decisions/evidence/g03-selector-states/report.md, docs/decisions/evidence/a05-state-preview/report.md]
+    evidence: [src/ls_prepost_mcp/domain/model/geometry.py, src/ls_prepost_mcp/domain/model/selectors.py, tests/test_selector_triangle_center.py, tests/test_g03_p09_regression_evidence.py, docs/decisions/evidence/g03-p09-regressions/report.md, examples/workflows/selector_states.py, tests/test_selector_states.py, docs/decisions/evidence/g03-selector-states/report.md, docs/decisions/evidence/a05-state-preview/report.md, examples/workflows/feature_angle.py, tests/test_feature_angle.py, docs/decisions/evidence/g03-feature-angle/README.md]
     gaps:
-      - 独立客户端在三组显式配对网格上用同一节点谓词核对参考与变形选区，接入 Q05 和 A05 单节点预览。结果接口仍只按 ID 回查，尚缺统一入口、特征角传播、显隐回归及其余下游联动
+      - 独立客户端在三组显式配对网格上用同一节点谓词核对参考与变形选区，接入 Q05 和 A05 单节点预览。参考几何的单文件壳网格可按共享边与特征角选区，结果接口仍只按 ID 回查，尚缺统一入口、变形态特征角、显隐回归及其余下游联动
     acceptance:
       - Selector 支持 ID、Part、集合、盒、球、平面、外表面、特征角传播、布尔组合
       - 参考坐标与指定状态的变形坐标两种模式
