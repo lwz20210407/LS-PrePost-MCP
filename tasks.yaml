@@ -502,8 +502,9 @@ tasks:
     depends_on: [G01]
     status: partial
     existing: [render_gui_field, render_snapshot]
+    evidence: [examples/workflows/solid_fringe.py, examples/workflows/fringe_readback.py, tests/test_fringe_readback.py, tests/test_solid_fringe.py, docs/decisions/evidence/q02-solid-fringe/report.md]
     gaps:
-      - 壳层 / 积分点未认证；只有固定色标上下限
+      - 独立示例已验证单存储点实体等效应力和两种原生 PNG 版式。壳层、多积分点、其他变量及逐单元空间颜色对应尚未认证
     acceptance:
       - 按时间或状态号出图；时间请求返回实际匹配状态
       - 标准变量（应力分量、Mises、有效塑性应变、位移、速度、厚度）在实体与壳上各一个用例
