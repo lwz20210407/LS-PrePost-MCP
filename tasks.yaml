@@ -502,9 +502,9 @@ tasks:
     depends_on: [G01]
     status: partial
     existing: [render_gui_field, render_snapshot]
-    evidence: [examples/workflows/solid_fringe.py, examples/workflows/fringe_readback.py, tests/test_fringe_readback.py, tests/test_solid_fringe.py, docs/decisions/evidence/q02-solid-fringe/report.md, examples/workflows/shell_patches.py, examples/workflows/node_fringe.py, tests/test_shell_evidence.py, docs/decisions/evidence/q02-shell-fringe/report.md, examples/workflows/shell_thickness.py, tests/test_shell_thickness.py, tests/test_fringe_integrity.py, docs/decisions/evidence/q02-shell-thickness/report.md, examples/workflows/fringe_titles.py, examples/workflows/fringe_averaging.py, examples/workflows/fringe_averaging_probe.py, tests/test_fringe_averaging.py, tests/test_fringe_titles.py, tests/test_fringe_display_evidence.py, docs/decisions/evidence/q02-fringe-display/report.md]
+    evidence: [examples/workflows/solid_fringe.py, examples/workflows/fringe_readback.py, tests/test_fringe_readback.py, tests/test_solid_fringe.py, docs/decisions/evidence/q02-solid-fringe/report.md, examples/workflows/shell_patches.py, examples/workflows/node_fringe.py, tests/test_shell_evidence.py, docs/decisions/evidence/q02-shell-fringe/report.md, examples/workflows/shell_thickness.py, tests/test_shell_thickness.py, tests/test_fringe_integrity.py, docs/decisions/evidence/q02-shell-thickness/report.md, examples/workflows/fringe_titles.py, examples/workflows/fringe_averaging.py, examples/workflows/fringe_averaging_probe.py, tests/test_fringe_averaging.py, tests/test_fringe_titles.py, tests/test_fringe_display_evidence.py, docs/decisions/evidence/q02-fringe-display/report.md, examples/workflows/render_field.py, examples/workflows/layer_evidence.py, tests/test_render_field.py, tests/test_layer_evidence.py, tests/test_field_entry_evidence.py, docs/decisions/evidence/q02-field-entry/report.md]
     gaps:
-      - 独立示例已核对指定时间、实体与壳标量、两组壳模型三层及单元中心色阶、节点速度、位移及指定部件的壳厚度变化。四版已在同一壳片逐点验证三种平均方式，另核对三种非空标题和空白标题占位。尚缺统一入口、默认平均、通用壳层与多积分点对应及任意遮挡。部分图的零刻度仍与数据不符
+      - 独立示例已核对指定时间、实体与壳标量、两组壳模型三层及单元中心色阶、节点速度、位移及指定部件的壳厚度变化。四版已在同一壳片逐点验证三种平均方式，另核对三种非空标题和空白标题占位。客户端已统一选帧、标题核对、壳片默认 MinMax 和已实测层号联查。尚缺统一 MCP 入口、通用壳层与多积分点对应及任意遮挡。部分图的零刻度仍与数据不符
     acceptance:
       - 按时间或状态号出图；时间请求返回实际匹配状态
       - 标准变量（应力分量、Mises、有效塑性应变、位移、速度、厚度）在实体与壳上各一个用例

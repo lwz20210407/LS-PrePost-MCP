@@ -181,7 +181,13 @@ def resolve_frame(overview, state, requested_time, part_id):
     require(type(requested_time) in (int, float) and math.isfinite(requested_time),
             "Use a finite time in stored model units")
     time_at(overview, 1, part_id)
-    times = overview.data["times"]
+    return nearest_frame(overview.data["times"], requested_time)
+
+
+def nearest_frame(times, requested_time):
+    """Require an ordered time span. Prefer the earlier stored frame on exact ties."""
+    require(type(requested_time) in (int, float) and math.isfinite(requested_time) and len(times),
+            "Use a finite time in stored model units")
     require(all(type(t) in (int, float) and math.isfinite(t) for t in times)
             and all(a < b for a, b in zip(times, times[1:], strict=False)),
             "A strictly increasing finite time axis is required for time matching")
@@ -291,9 +297,14 @@ def make_program(state, time, part_id, low, high, view, *, family="solid", quant
 
 
 def run(source, state, output, native_executable, *, part_id=None, view="isometric",
-        family="solid", quantity=QUANTITY, stored_point=None, layer=None, requested_time=None, zoom=None):
+        family="solid", quantity=QUANTITY, stored_point=None, layer=None, requested_time=None, zoom=None,
+        averaging="none"):
     request = dict(family=family, quantity=quantity, stored_point=stored_point, layer=layer)
     ipt = selector(**request)
+    require(averaging in ("none", "minmax", "nodal"), "Unknown display averaging")
+    if averaging != "none":
+        require(family == "shell" and part_id is None and view == "isometric-fit" and zoom is None,
+                "Averaged readback requires the complete visible shell sheet in isometric-fit")
     reader_quantity = READERS[quantity]
     plan = plan_family(source, guard=root_guard((source.absolute().parent,)))
     source, output = source.resolve(strict=True), output.resolve()
@@ -334,7 +345,13 @@ def run(source, state, output, native_executable, *, part_id=None, view="isometr
         point = reader.data["extrema"][name]
         require(point["state"] == state and live.get(point["id"]) == point["value"] == expected,
                 "Inconsistent reported field extrema")
-    scl, commands = make_program(state, time, part_id, low, high, view, zoom=zoom, **request)
+    if averaging == "none":
+        scl, commands = make_program(state, time, part_id, low, high, view, zoom=zoom, **request)
+    else:
+        from examples.workflows.fringe_averaging import averaging_program
+
+        require(len(live) == len(population), "Cannot check averaging across deleted shells")
+        scl, commands = averaging_program(state, time, [low, high], quantity, layer, stored_point, averaging)
     script = output / "field.scl"
     nc.write_scl(script, scl)
     snapshot.verify()
@@ -367,7 +384,7 @@ def run(source, state, output, native_executable, *, part_id=None, view="isometr
         family_files=len(records), state=state, time=time, part_id=part_id, view=view, units="as_stored",
         family=family, quantity=quantity, reader_quantity=reader_quantity, mask="stored_alive",
         stored_points=reader.data["sampling"]["count"], stored_point=stored_point,
-        layer=layer, native_selector=ipt, averaging="none",
+        layer=layer, native_selector=ipt, averaging=averaging,
         total_in_scope=len(population), alive=len(live), deleted=len(population)-len(live),
         native_rows=len(rows), extrema=reader.data["extrema"], max_abs_error=difference, image=image,
         jobs=dict(overview=overview.job_id, reader=reader.job_id, population=population_job.job_id,
@@ -376,6 +393,24 @@ def run(source, state, output, native_executable, *, part_id=None, view="isometr
                     **{key: digest(path) for key, path in files.items()}),
         scope="IDs and active values plus PNG labels, scale and nonempty color region. No pixel-to-ID mapping.",
     )
+    if averaging != "none":
+        from examples.workflows.fringe_averaging import check
+
+        raw = dict(status="raw_verified", avg_opt=0, averaging=averaging, legacy_spelling=False,
+                   source_sha256=fingerprint, job_id=job.job_id, file_version=version,
+                   quantity=quantity, state=state, time=time, range=[low, high], layer=layer,
+                   stored_point=stored_point, hashes={name: summary["sha256"][name] for name in files})
+        capture = output / "probe.json"
+        with capture.open("x", encoding="utf8") as stream:
+            json.dump(raw, stream, indent=2, allow_nan=False)
+        inspection = check(source, capture)
+        require(json.loads(capture.read_bytes()) == raw and inspection["status"] == "succeeded"
+                and inspection["observed"] == averaging and inspection["job_id"] == job.job_id,
+                "Image does not confirm requested display averaging")
+        summary["display"] = inspection
+        summary["scope"] = "Raw values by ID, PNG labels and averaging at distinct interior patches."
+        snapshot.verify()
+        artifact_paths(job, work, OUTPUTS)
     (output / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False), encoding="utf8")
     return summary
 
