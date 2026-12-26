@@ -1,0 +1,945 @@
+{
+  "schema_version": 1,
+  "source_commit": "2a14d590cf132060ef9278d535a6fa5f024a17b4",
+  "client_sha256_lf": "f8b8894a28ec206dd4b2d6d113aa7ace5c5bfef8724a79e071888ab830628aec",
+  "sdk": "ansys-dyna-core 0.12.1",
+  "sources": {
+    "beam-d4": {
+      "page": "https://lsdyna.synopsys.com/beam-d4/",
+      "download": "https://lsdyna.synopsys.com/wp-content/uploads/dynaexamples/beam.free.k.zip",
+      "zip_sha256": "fdb1a16c4fdbbf4bfa8234396971d9b47807254c1e8cf3ddf5919dde0af0d694",
+      "member": "beam.free.k",
+      "input_sha256": "c03c038542456b18ea21794e093e5aba8a4efd8a75ece10129e8cfe040a98db6",
+      "size_bytes": 7018
+    },
+    "metal-forming-iv": {
+      "page": "https://lsdyna.synopsys.com/metal-forming-iv/",
+      "download": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/275key2.k.zip",
+      "zip_sha256": "178cf28047d4e63ee57652746ee0a6bb76393d6b8087db4f1efcba0700e33f79",
+      "member": "275key2.k",
+      "input_sha256": "4741966e6b25de39b4f9e4c378a5bfb03c96592de178c7cedfe9958f2bab7f2d",
+      "size_bytes": 734327
+    },
+    "spotweld-iii": {
+      "page": "https://lsdyna.synopsys.com/spotweld-iii/",
+      "download": "https://lsdyna.synopsys.com/wp-content/uploads/dynaexamples/plates.spot.k.zip",
+      "zip_sha256": "94b54fdcd8f757e0e79f4a02ba6bab30c7c519eccfeef29650fbcf97f1501660",
+      "member": "plates.spot.k",
+      "input_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+      "size_bytes": 13186
+    }
+  },
+  "runs": [
+    {
+      "name": "beam-compact",
+      "source": "beam-d4",
+      "profile": "compact",
+      "parts": [
+        1
+      ],
+      "units": [
+        "ton",
+        "mm"
+      ],
+      "thickness": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "6.1234567891",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "density": [
+        "2.7e-9",
+        "4.5e-9",
+        "6e-9",
+        "7.85e-9",
+        "8.1e-9"
+      ],
+      "budget": "5e-8",
+      "selection": {
+        "parts": [
+          1
+        ],
+        "secid": 1,
+        "mid": 1,
+        "fields": {
+          "t1": {
+            "line": 104,
+            "offset": 3854,
+            "keyword": "*SECTION_SHELL",
+            "value": "10.0"
+          },
+          "t2": {
+            "line": 104,
+            "offset": 3864,
+            "keyword": "*SECTION_SHELL",
+            "value": "10.0"
+          },
+          "t3": {
+            "line": 104,
+            "offset": 3874,
+            "keyword": "*SECTION_SHELL",
+            "value": "10.0"
+          },
+          "t4": {
+            "line": 104,
+            "offset": 3884,
+            "keyword": "*SECTION_SHELL",
+            "value": "10.0"
+          },
+          "ro": {
+            "line": 97,
+            "offset": 3505,
+            "keyword": "*MAT_ELASTIC",
+            "value": "1e-08"
+          }
+        }
+      },
+      "stopped_after": 17,
+      "observed_process_counts": [
+        3,
+        3,
+        0
+      ],
+      "summary": {
+        "status": "partial",
+        "pending": 0,
+        "failed": 5,
+        "succeeded": 45,
+        "workers": 3,
+        "parts": [
+          1
+        ],
+        "mass_unit": "ton",
+        "length_unit": "mm",
+        "baseline_mass_per_area": "1.00E-7",
+        "budget": "5e-8",
+        "within_budget": 32,
+        "thickest_observed_within_budget": "t10_d01",
+        "model_sha256": "c03c038542456b18ea21794e093e5aba8a4efd8a75ece10129e8cfe040a98db6",
+        "state_sha256": "52e272e20e0e175d84a71f348d789f4738025c0e6c6a2654c4dbfe647e36224d",
+        "csv_sha256": "625befd2b6d30776cf0c40b17fa576d78903d0dc526d8f06aa38c1753aac24d2",
+        "comparison_sha256": "455915f84779ad8c2a1d06a2492544fcc7a72d9c1ead5ebda38c2e63f73d9829",
+        "native_executed": false,
+        "solver_executed": false
+      },
+      "rows": [
+        {
+          "id": "t01_d01",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "bc16bd68e3f3463c877896e0d97a8c6a",
+          "deck_sha256": "b2d0ca861342c7c985c705c595122841e31fd9eb2cc6c49d420c3f23d5d520e4",
+          "job_sha256": "6127e7f8d484c0080259587c49f730487458578f60298a43ccbbc71e6548fc10"
+        },
+        {
+          "id": "t01_d02",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "56ed5af12c5d49a2af6f8d5dbaf61b68",
+          "deck_sha256": "a349eaa88f8b7f7c546368a11dd4869a6a207145869c524abcb5be74231ca600",
+          "job_sha256": "f8053cc1e1ff46d18ea989d3c0bacf22693622b5305d076625c87727c0e35b21"
+        },
+        {
+          "id": "t01_d03",
+          "worker": 3,
+          "status": "succeeded",
+          "job_id": "872975a54af34323aab1909e6e5c7908",
+          "deck_sha256": "d1e2afa95e4207f2210ed009655e8ca83620895a01c62ec9f5e244af460d7b34",
+          "job_sha256": "a11b9f0da5b520dc399db81942805e9711d5ec78083e717f23ce4213b27e7e54"
+        },
+        {
+          "id": "t01_d04",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "2f37102b998741f4a09793f858d911e4",
+          "deck_sha256": "e464a47dabad3cb7b65d4c2fbe45245b04e29965f876082388664e0553805cb5",
+          "job_sha256": "5f7415ecb3315934778dd1f01b5f774bcecce03f8a0d1b501e7e22ae923ba3f5"
+        },
+        {
+          "id": "t01_d05",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "1f7954556acf440b87405b6a200bb800",
+          "deck_sha256": "ff3b042336251ea7fa68e1e18538950f6e195160d026bd919d66cc7f72060bb0",
+          "job_sha256": "382f50b8c98140a6e9a13037df49cfb198bf79d593ea02ecdcc4e5bd9ab384a5"
+        },
+        {
+          "id": "t02_d01",
+          "worker": 3,
+          "status": "succeeded",
+          "job_id": "8dc067d148f84ee9b9f8c2ebcbc4fd47",
+          "deck_sha256": "3cacf72961fccf01ec1170d389fa4120013f04402266056efab719c36cab3fe4",
+          "job_sha256": "862b2121d690b36564ee53304c9aa7fa78cbcd49c4071c5d5143a91b6056ed19"
+        },
+        {
+          "id": "t02_d02",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "61cf19ceb27946ddaeec00705b3964a0",
+          "deck_sha256": "bd510706026af6f8e875593620e1ea57a03b2a7fe10b179a3381caa0f31757f8",
+          "job_sha256": "afdd7eb477cdbc36b7829405cdcd545cf53cf740f03bacf17e15e6e2a4bd707b"
+        },
+        {
+          "id": "t02_d03",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "4974759238bc47f899c8ea78099f7698",
+          "deck_sha256": "36132cae84535409e209164ec14e068d5a6126ff062666f7e783cee70502e186",
+          "job_sha256": "a58b455bb481af166a5dec0e3215b01a0c24116614140352345f0f327a025608"
+        },
+        {
+          "id": "t02_d04",
+          "worker": 3,
+          "status": "succeeded",
+          "job_id": "8cbae5ca2f4c4ac6b74216eb3d432a0c",
+          "deck_sha256": "167d60314549c61a0e042cc23af7d1ebd1e43f74d6d87056191dfc3da013e757",
+          "job_sha256": "f22e59c7d601ad9574c3174c859fceaac08ff9b82ebfbd3c7c09b185b47adc88"
+        },
+        {
+          "id": "t02_d05",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "e55fa78196a042179e68cbbc27a58d00",
+          "deck_sha256": "f66c09d2263f1de4d1848bf2e7501b274b99ac072ee1cc6d9f89df94da53f5f1",
+          "job_sha256": "25936daf99a18bfc55982c81ba3e5c219f72140698cb4fcbc51bfb4ae4592bfd"
+        },
+        {
+          "id": "t03_d01",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "bae61ad2a5844304b67c2122d046324f",
+          "deck_sha256": "7e7e88ca544ee32114baaec2cf951ebd97cc5cc6ea5ea1351ed3e96180df9aa1",
+          "job_sha256": "1d75107d2ef181f564eee2d7811f72e189e0db3cfed9276c8fdadb486f1b0721"
+        },
+        {
+          "id": "t03_d02",
+          "worker": 3,
+          "status": "succeeded",
+          "job_id": "d5ada2053ccc45e19bf6bfbff61ae933",
+          "deck_sha256": "a3cc62e6b670a6669dd0ffd7b56e851d7d8ffb1ed61fcba79451d5a62ed4b80a",
+          "job_sha256": "f7c3d439799e7fd9be3e04350b107034cf4cd8f54033032f1e6c80ca96db90ee"
+        },
+        {
+          "id": "t03_d03",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "29b1452068dd4dd9acd82c692afa1b73",
+          "deck_sha256": "59431939b03895bc5631d2c5c611875a029b583bb226e8eabb5e19933f6d83fe",
+          "job_sha256": "33363feb0774020d8b6e6895a71c85a31fc07ccf3ad2012f72f41f703dc86f3e"
+        },
+        {
+          "id": "t03_d04",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "ba7aa7f542264258bbb79d212dabe01b",
+          "deck_sha256": "0f6537c64dc23223da41d8593846e2181db667a33146fbba9bee7d51f59eb5af",
+          "job_sha256": "a44b2333b89785928f1e7ce5d15999e7e364aa3ab268eca2dd39185d5d63ac0c"
+        },
+        {
+          "id": "t03_d05",
+          "worker": 3,
+          "status": "succeeded",
+          "job_id": "ef19d63ac6f846e38ea741cbfdd9f094",
+          "deck_sha256": "548a5c99c75f986425553d2356dc3f4a3e2152a9bcb7bb0454b3e5bb0c38e225",
+          "job_sha256": "97dd07b32895383b39e240e2fd24bea8cbaef3243a497397a80faad1134830d5"
+        },
+        {
+          "id": "t04_d01",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "c39845b86fab4c9da0c6dcf9f86cbf31",
+          "deck_sha256": "7c7fe1adf8a7b6db6f46ceb38028298a4ea1fa2bd4c719c624890a1450be972b",
+          "job_sha256": "3c9e370b3f0a24ea62da8838b362fa72566416f68458e27633c8c8bfd5a0ab9f"
+        },
+        {
+          "id": "t04_d02",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "47d21ff1a4704811ba1f8a0394967c9c",
+          "deck_sha256": "cb9b4733530e83f596db069ae93badb77985664633e71558090939baefa2d2c5",
+          "job_sha256": "df2f51023c6575fe4960c397e9a5cb32b437f7f689f923c65b015afb3d982c65"
+        },
+        {
+          "id": "t04_d03",
+          "worker": 3,
+          "status": "succeeded",
+          "job_id": "5ef73b81250f40db95f49083eee17264",
+          "deck_sha256": "d241b1f82aed418fbd0b6420dbf5ac6b65fd83fb3796f8c69a3a759f52b03560",
+          "job_sha256": "32c93ed350bdc58ac781551825ba7eb160e61faea0284a2b03f139b04c4df52c"
+        },
+        {
+          "id": "t04_d04",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "cd8ec2d409624135bcd7913b2e6caad8",
+          "deck_sha256": "bfee833c2b45d28435fca25c021dc12d8485c8cd7955bb33d675a969f9f93f8b",
+          "job_sha256": "37f6d69914adb9918177f73ed1b7c22088a32b0c23fe7d0877d278a9b7d3316e"
+        },
+        {
+          "id": "t04_d05",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "b710c7a19f1b4564acb2872e079de521",
+          "deck_sha256": "f8fda1427e30d23cd17e12d55cce1abe1363f07e51d797e8957f3d2d73dfb62f",
+          "job_sha256": "e562b456c7dfd979272be77d30a951e0e37fecfaba3f40b70c66a37bbfabcb70"
+        },
+        {
+          "id": "t05_d01",
+          "worker": 3,
+          "status": "failed",
+          "reason": "inexact ten-column input"
+        },
+        {
+          "id": "t05_d02",
+          "worker": 1,
+          "status": "failed",
+          "reason": "inexact ten-column input"
+        },
+        {
+          "id": "t05_d03",
+          "worker": 2,
+          "status": "failed",
+          "reason": "inexact ten-column input"
+        },
+        {
+          "id": "t05_d04",
+          "worker": 3,
+          "status": "failed",
+          "reason": "inexact ten-column input"
+        },
+        {
+          "id": "t05_d05",
+          "worker": 1,
+          "status": "failed",
+          "reason": "inexact ten-column input"
+        },
+        {
+          "id": "t06_d01",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "a7d80c4fbc584e40af0ad83fe920bb61",
+          "deck_sha256": "060b5dbc4c28655510ed3ab50add7cfafa423c1560e7cace962882f8362c45b4",
+          "job_sha256": "54514ef1f394da88d9182d463eeb1a2b21b2f80a124076ebb3812177f7061a9d"
+        },
+        {
+          "id": "t06_d02",
+          "worker": 3,
+          "status": "succeeded",
+          "job_id": "9c2dacc69bc04348a821c405a10756b6",
+          "deck_sha256": "560cc4daa60c98a8e06b4e2978a85075fe2c6121308aeb8eaceef1bdb2fc505c",
+          "job_sha256": "c5d6913ad171f88784ff348340d43e9a62b34994fa523888fb419bae049ca7b1"
+        },
+        {
+          "id": "t06_d03",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "2f31126307e246a3809a9222a0e48f84",
+          "deck_sha256": "3534d2d54e4cec7a070f372493f20b5866a9507baf084ac4aaa28f8ab9a19bbb",
+          "job_sha256": "3ea0a256ca777215cdd9a22d075ff353eb63a56dd52ab0d586ae94ab17bb59b1"
+        },
+        {
+          "id": "t06_d04",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "5013246e92d64389b710af500cb92579",
+          "deck_sha256": "83e494727d69518807178458f1d56e21161957e86a982624e0cae2e767d8f85e",
+          "job_sha256": "3ac19d1f74d066b9f2e9a93798f63a56fed29e285986155a6ed72a393f80759d"
+        },
+        {
+          "id": "t06_d05",
+          "worker": 3,
+          "status": "succeeded",
+          "job_id": "94dd0f25a8f744699e2f7a483b71367b",
+          "deck_sha256": "0b56f98d45d00ae9635565965aae565a4815ac774dbba4c62b2602357f30ce79",
+          "job_sha256": "7093287c74aab578e6cbdaaae08d8b011a1aa7cdb8e26f9307176a17e5f0a8cd"
+        },
+        {
+          "id": "t07_d01",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "e77943208da748d0927cd4caf8a10eed",
+          "deck_sha256": "9b373f0c742274e99714798df7b2017f568bba1401a0044da43ab5b273e2a1f4",
+          "job_sha256": "b91e08b23b9ddfafa8966016dde16431a619a617a9bf5443aa00ca45d5dad7f2"
+        },
+        {
+          "id": "t07_d02",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "de825965dbce407d839b58658b6a8745",
+          "deck_sha256": "b1b197d929a5b5b1c2bc0e2936573036461cbc74cfee7329b02023eeac7c8931",
+          "job_sha256": "5a5f53a06080dad9d5fb123db2bc3beddc89f551545a8fcd1f4991562b9b0153"
+        },
+        {
+          "id": "t07_d03",
+          "worker": 3,
+          "status": "succeeded",
+          "job_id": "2cab2f86089c4a0b8526d9df7d421fdf",
+          "deck_sha256": "fceaf8f4f88a92f6c6ef65ef5d57fb236ed4107e4334f240e9c43eed11130aee",
+          "job_sha256": "2792821416f5678d60bff68b321d24df917122aada8699c726b895bba3d1cba9"
+        },
+        {
+          "id": "t07_d04",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "1847e7f074ea484c8830d38bb78937d7",
+          "deck_sha256": "7a093a33611ff4731e9cb04c5f0c20151d03e42996220cd144cf64426db55333",
+          "job_sha256": "8af3d86de55be90cab78dd2b62aee4d085588a23f0e97b2fae7d21e1389f2dd0"
+        },
+        {
+          "id": "t07_d05",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "f56428c8240848fab2c3518b1e33eea7",
+          "deck_sha256": "ce841ca48d2456a4cffd4ac77f2d3dac8052ee1c4062b57b09447e03aa03d77c",
+          "job_sha256": "f86098e3eaa4b2d504eddc259ffe690dab6fcb2ed817a88c6bcfea5de7fcb015"
+        },
+        {
+          "id": "t08_d01",
+          "worker": 3,
+          "status": "succeeded",
+          "job_id": "5f7faa51cfee435faa2fbf722e6fb64a",
+          "deck_sha256": "041a010a4768f4e50616b6448289171a9964a133cf5f9387a371e84b8f1ae584",
+          "job_sha256": "ea2622b3bad82e27e38acf16fd239112d30e69eabb9910cb7dbc9d9e792aeb28"
+        },
+        {
+          "id": "t08_d02",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "7ca0016b760243b7ac777849a531c879",
+          "deck_sha256": "65810774673f344a7f9c7e5cc999f53c89e2d79a13547fb940a25d1ed38e1306",
+          "job_sha256": "d15378df9611438be5ab09126626c8de96669202591cf2b91fc9fc7b40f255b0"
+        },
+        {
+          "id": "t08_d03",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "17577ad6a9bd4f75b8814e4dc42e19b4",
+          "deck_sha256": "15f9b100443206390148f6d4192b25afbc861f1eeb3635b8b9395c7db6aac134",
+          "job_sha256": "6c6553a23cd3f85432b62419ad5f9d8521b22ca7f08d787deb66f865681329c7"
+        },
+        {
+          "id": "t08_d04",
+          "worker": 3,
+          "status": "succeeded",
+          "job_id": "b464f8f0492248808e620fed41529221",
+          "deck_sha256": "687ce8ee482fc6dd4812c58a376ad3dc41810e3362e2f87b52bd5ea9b98697a2",
+          "job_sha256": "1c2d88e3493eea5eb00339d231954d971e87b3186903b0423acf367406a6a49f"
+        },
+        {
+          "id": "t08_d05",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "8cac3d8a847c46058b7ba712fe1f38ca",
+          "deck_sha256": "9d02565a50446ce7d3dd0aff1df7e4bb98ebb0448516e725bdcac17b5f99e473",
+          "job_sha256": "5fd7b0610cf3ca94428e4b264ae1c7e5c9a2ebcdc053b33281c882a22fd41199"
+        },
+        {
+          "id": "t09_d01",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "b8f9a396d7d14dc8ae82dea4f12b9557",
+          "deck_sha256": "7247f9ca98064bbb22ef037f7673d2a1d0d746cdf7446575b9c95788c703dc2d",
+          "job_sha256": "93eb516a41c8a03ee122c7e4fd64deeb8ff4b8d8e37c8e58aef3726598a7ce32"
+        },
+        {
+          "id": "t09_d02",
+          "worker": 3,
+          "status": "succeeded",
+          "job_id": "2026e36e644e41a99593ce5f6fe6ed02",
+          "deck_sha256": "81328fa3911ed09f2b6d4a51cd5b4e416fa86380bc1bd58d88e66f45163ad267",
+          "job_sha256": "c59b235b06e6d05b5761ccedeab112af9f2330bebfd7fa3400c36b31cbc6118d"
+        },
+        {
+          "id": "t09_d03",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "e97d54b8f3a44f6cbe9a32d77390c728",
+          "deck_sha256": "c421e77af73e8f5fed676c3bc2e4192e2116c89f4acd6de2ce3355127b7eba37",
+          "job_sha256": "9f159ddf9d1571bcb98256b876c1e061f8ebe990b7a763500a2ee72a38baed4f"
+        },
+        {
+          "id": "t09_d04",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "cc53f92c4f5443769e3e536cc4470199",
+          "deck_sha256": "dcf0623416261aa35457522fcab9c8975c6ef334ec53c0322dff678fd6f85fbf",
+          "job_sha256": "05045fe07a99c8ca8795befbac0439662af1de7f0a2d250c59c24e9815bb60a9"
+        },
+        {
+          "id": "t09_d05",
+          "worker": 3,
+          "status": "succeeded",
+          "job_id": "b8cec518506a4701a831a0dd7c3353ba",
+          "deck_sha256": "79edc9be855625c5a06daa365c8733753534b2b537f19a37b1c3c1c6e96076d5",
+          "job_sha256": "047e30bb17446cc86fe0be54b9ae8daf3640d02d56fbe612ea4d3bd3cc199dfb"
+        },
+        {
+          "id": "t10_d01",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "b025b2fbbcfe4a50b6aca596a9e36449",
+          "deck_sha256": "26e1e683dcabc755543f5d045baee4925f117b819c55edc15c8f1f67064b8bc3",
+          "job_sha256": "4240cf83957668f17c6d73be553bf1104c9ccb8a1fe178f1bdf8096f66d8dbd7"
+        },
+        {
+          "id": "t10_d02",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "210121c7e206404a9d63ffea27637c3f",
+          "deck_sha256": "44f8b6663bddefe3296bf4ef7c21843d2b423f35872f5511b9089baceb1b0654",
+          "job_sha256": "a4966e0ee071b027b524f56647b56b9c8303ca7aadfabe7b13d294d531a65851"
+        },
+        {
+          "id": "t10_d03",
+          "worker": 3,
+          "status": "succeeded",
+          "job_id": "2ab35ca8dab642e0ab7082c53330a884",
+          "deck_sha256": "a26c9045b1ab71d832dbb272568d63e3514865a9c9cc93beb5b561dd16cd3c6c",
+          "job_sha256": "847c7cae66cdcf2174fe16a57082ae1d47ee5c4893b1ce1f40b77fa65afb5055"
+        },
+        {
+          "id": "t10_d04",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "5cc86b2538544debb0c5e310646a7b89",
+          "deck_sha256": "08c6e19a715a1c96fbb68a97b87f9562d6fe8c11630b6b3f6ba92399597828e3",
+          "job_sha256": "82ac2c320cee423465b4206edd4a8c54d7780dbbaee2567a6390bce365643762"
+        },
+        {
+          "id": "t10_d05",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "6a47f16ea06f4ed6ac8a3a283819ba2e",
+          "deck_sha256": "b1240761509f55b8ebf8ff66387af5cd8d3b1a30b40017964548690f3468e373",
+          "job_sha256": "4ea3b51af9eecfe687ae6be6ef1fd2a6b6ac50b18becf546a3fa7ac673c3438b"
+        }
+      ]
+    },
+    {
+      "name": "forming-compact",
+      "source": "metal-forming-iv",
+      "profile": "compact",
+      "parts": [
+        1
+      ],
+      "units": [
+        "g",
+        "mm"
+      ],
+      "thickness": [
+        "1.2",
+        "1.6",
+        "2"
+      ],
+      "density": [
+        "0.0026",
+        "0.0029"
+      ],
+      "budget": "0.0045",
+      "selection": {
+        "parts": [
+          1
+        ],
+        "secid": 1,
+        "mid": 1,
+        "fields": {
+          "t1": {
+            "line": 11520,
+            "offset": 708071,
+            "keyword": "*SECTION_SHELL",
+            "value": "1.6"
+          },
+          "t2": {
+            "line": 11520,
+            "offset": 708081,
+            "keyword": "*SECTION_SHELL",
+            "value": "1.6"
+          },
+          "t3": {
+            "line": 11520,
+            "offset": 708091,
+            "keyword": "*SECTION_SHELL",
+            "value": "1.6"
+          },
+          "t4": {
+            "line": 11520,
+            "offset": 708101,
+            "keyword": "*SECTION_SHELL",
+            "value": "1.6"
+          },
+          "ro": {
+            "line": 11574,
+            "offset": 710686,
+            "keyword": "*MAT_PIECEWISE_LINEAR_PLASTICITY",
+            "value": "0.0027"
+          }
+        }
+      },
+      "stopped_after": 0,
+      "observed_process_counts": [
+        2,
+        0
+      ],
+      "summary": {
+        "status": "succeeded",
+        "pending": 0,
+        "failed": 0,
+        "succeeded": 6,
+        "workers": 2,
+        "parts": [
+          1
+        ],
+        "mass_unit": "g",
+        "length_unit": "mm",
+        "baseline_mass_per_area": "0.00432",
+        "budget": "0.0045",
+        "within_budget": 3,
+        "thickest_observed_within_budget": "t02_d01",
+        "model_sha256": "4741966e6b25de39b4f9e4c378a5bfb03c96592de178c7cedfe9958f2bab7f2d",
+        "state_sha256": "5b612324dc5139fc41d81c69d98e177c0743f4e03c90af663ee88dad714e2974",
+        "csv_sha256": "1185b2e31b5db350c2446935d63f27e7545562e84deb8f0c7e3ceacfdd55d65f",
+        "comparison_sha256": "db0447269fe1aae6a06789426c3f0c93ab08c0bc0f411527c1cd69aa40781598",
+        "native_executed": false,
+        "solver_executed": false
+      },
+      "rows": [
+        {
+          "id": "t01_d01",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "5c662f7ef6c54afbbe88a349e7db9084",
+          "deck_sha256": "352d452038ca53e9a7ef49d3a6a0643bfbd030fa33bdd616053e269497b38d88",
+          "job_sha256": "ca2e357086cfa4043e92c024c84116c33acaab9097f008002f252424b939febc"
+        },
+        {
+          "id": "t01_d02",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "de2d9f7f931b4d11b51d232453ecf383",
+          "deck_sha256": "3dd09213b527fb7dc62d038578c8ca24569f0bd36d2d5108ffca1d6f2949b42b",
+          "job_sha256": "577703201ab709f54e9b061c50421e8476619ccc8a28f1566f69645769203741"
+        },
+        {
+          "id": "t02_d01",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "ac8e6d7690744acea98cdcc2e830c6a0",
+          "deck_sha256": "ab7f5aed6e11c36fba2c4319ffc5348b732e5b978bff0a33f1f49d41e6b4a6b9",
+          "job_sha256": "7c8d4e5f4b50097c23181dbb1fbc594c910322a1ce8d0f068ffe81d778a23e32"
+        },
+        {
+          "id": "t02_d02",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "8b6c852d874f442b9b4e8663a5d50664",
+          "deck_sha256": "c9fdb9ee2c1f75a5eac102277cd5ee32939b8b46574b50f5062e73558764099c",
+          "job_sha256": "85aba2f96ac88590732231e8f6e798f307341553409f71d8bee1645e49e833a6"
+        },
+        {
+          "id": "t03_d01",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "8b8d6ee91a08404592b9dfcc4d0fd799",
+          "deck_sha256": "b488257108a6c33377c4db2e3ec0afc209c1c6e328ce00c66d04d756822521b9",
+          "job_sha256": "2ea06fce4df1d246fdcc82673b75c6665ff1c57751ce15f0f38b225f006a675d"
+        },
+        {
+          "id": "t03_d02",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "2ea6955bbe8842299dd42e0ca880a708",
+          "deck_sha256": "1112fb669967bb39e5bd2d5af9c833c94c73e38ff5c52d3796993ec12bfc14ca",
+          "job_sha256": "eb1d666d099f931451e8752299f3c8f8acbce9f04f971845e9e3a040360f8da4"
+        }
+      ]
+    },
+    {
+      "name": "forming-full",
+      "source": "metal-forming-iv",
+      "profile": "full",
+      "parts": [
+        1
+      ],
+      "units": [
+        "g",
+        "mm"
+      ],
+      "thickness": [
+        "1.2",
+        "1.6",
+        "2"
+      ],
+      "density": [
+        "0.0026",
+        "0.0029"
+      ],
+      "budget": "0.0045",
+      "selection": {
+        "parts": [
+          1
+        ],
+        "secid": 1,
+        "mid": 1,
+        "fields": {
+          "t1": {
+            "line": 11520,
+            "offset": 708071,
+            "keyword": "*SECTION_SHELL",
+            "value": "1.6"
+          },
+          "t2": {
+            "line": 11520,
+            "offset": 708081,
+            "keyword": "*SECTION_SHELL",
+            "value": "1.6"
+          },
+          "t3": {
+            "line": 11520,
+            "offset": 708091,
+            "keyword": "*SECTION_SHELL",
+            "value": "1.6"
+          },
+          "t4": {
+            "line": 11520,
+            "offset": 708101,
+            "keyword": "*SECTION_SHELL",
+            "value": "1.6"
+          },
+          "ro": {
+            "line": 11574,
+            "offset": 710686,
+            "keyword": "*MAT_PIECEWISE_LINEAR_PLASTICITY",
+            "value": "0.0027"
+          }
+        }
+      },
+      "stopped_after": 3,
+      "observed_process_counts": [
+        2,
+        2,
+        0
+      ],
+      "summary": {
+        "status": "succeeded",
+        "pending": 0,
+        "failed": 0,
+        "succeeded": 6,
+        "workers": 2,
+        "parts": [
+          1
+        ],
+        "mass_unit": "g",
+        "length_unit": "mm",
+        "baseline_mass_per_area": "0.00432",
+        "budget": "0.0045",
+        "within_budget": 3,
+        "thickest_observed_within_budget": "t02_d01",
+        "model_sha256": "4741966e6b25de39b4f9e4c378a5bfb03c96592de178c7cedfe9958f2bab7f2d",
+        "state_sha256": "232a0a30c8199742165d0d62805b86dcf22eee41d4cf337c46fb4533620e8722",
+        "csv_sha256": "dabb9045bf8433c679658e72c26bf4f5af415b2dd767b717f6faff44562da4a5",
+        "comparison_sha256": "db0447269fe1aae6a06789426c3f0c93ab08c0bc0f411527c1cd69aa40781598",
+        "native_executed": false,
+        "solver_executed": false
+      },
+      "rows": [
+        {
+          "id": "t01_d01",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "ab219dd9db00431c8d07831d7e95f017",
+          "deck_sha256": "352d452038ca53e9a7ef49d3a6a0643bfbd030fa33bdd616053e269497b38d88",
+          "job_sha256": "473a599e39e9286c17e3fba3707467d5ca0467a32e7cfafd838f31b81f9f5048"
+        },
+        {
+          "id": "t01_d02",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "a6f6172351a3452c8b63a2c4554aa418",
+          "deck_sha256": "3dd09213b527fb7dc62d038578c8ca24569f0bd36d2d5108ffca1d6f2949b42b",
+          "job_sha256": "c3a7f414353f7eb44ab5327c9e73ba69803e2be90d7b4a125dea12172a3b4a51"
+        },
+        {
+          "id": "t02_d01",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "6604d6f7939641b2b32c506c23aa5033",
+          "deck_sha256": "ab7f5aed6e11c36fba2c4319ffc5348b732e5b978bff0a33f1f49d41e6b4a6b9",
+          "job_sha256": "ad971a9507cdec72638ab2a80139b8679e4bf1dc630534a56352b4bcc8caab3a"
+        },
+        {
+          "id": "t02_d02",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "8e57a8dfb25140898e59dac28ed17422",
+          "deck_sha256": "c9fdb9ee2c1f75a5eac102277cd5ee32939b8b46574b50f5062e73558764099c",
+          "job_sha256": "451b10dcbb6f242e8815b8f345b666e71ebe18d356545f97e07f2b4fd1301b69"
+        },
+        {
+          "id": "t03_d01",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "c603c1a3d5c74b3694ea0257513a833f",
+          "deck_sha256": "b488257108a6c33377c4db2e3ec0afc209c1c6e328ce00c66d04d756822521b9",
+          "job_sha256": "28d75c3dd0499ea085c1420b92b73802c589deb53015e71bd200fbbb8c489a64"
+        },
+        {
+          "id": "t03_d02",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "a057ecfd59a642088caf5f593236f251",
+          "deck_sha256": "1112fb669967bb39e5bd2d5af9c833c94c73e38ff5c52d3796993ec12bfc14ca",
+          "job_sha256": "ead44f8fed0d0366d1ee61fc6cdd244fa7f17abcd03ef2b87367fad068e1572d"
+        }
+      ]
+    },
+    {
+      "name": "shared-full",
+      "source": "spotweld-iii",
+      "profile": "full",
+      "parts": [
+        1,
+        2
+      ],
+      "units": [
+        "ton",
+        "mm"
+      ],
+      "thickness": [
+        "1.3",
+        "2.1",
+        "3.4"
+      ],
+      "density": [
+        "2.7e-9",
+        "8.1e-9"
+      ],
+      "budget": "1.5e-8",
+      "selection": {
+        "parts": [
+          1,
+          2
+        ],
+        "secid": 1,
+        "mid": 1,
+        "fields": {
+          "t1": {
+            "line": 102,
+            "offset": 4080,
+            "keyword": "*SECTION_SHELL",
+            "value": "2.0"
+          },
+          "t2": {
+            "line": 102,
+            "offset": 4090,
+            "keyword": "*SECTION_SHELL",
+            "value": "2.0"
+          },
+          "t3": {
+            "line": 102,
+            "offset": 4100,
+            "keyword": "*SECTION_SHELL",
+            "value": "2.0"
+          },
+          "t4": {
+            "line": 102,
+            "offset": 4110,
+            "keyword": "*SECTION_SHELL",
+            "value": "2.0"
+          },
+          "ro": {
+            "line": 95,
+            "offset": 3732,
+            "keyword": "*MAT_ELASTIC",
+            "value": "7.85e-09"
+          }
+        }
+      },
+      "stopped_after": 0,
+      "observed_process_counts": [
+        2,
+        0
+      ],
+      "summary": {
+        "status": "succeeded",
+        "pending": 0,
+        "failed": 0,
+        "succeeded": 6,
+        "workers": 2,
+        "parts": [
+          1,
+          2
+        ],
+        "mass_unit": "ton",
+        "length_unit": "mm",
+        "baseline_mass_per_area": "1.5700E-8",
+        "budget": "1.5e-8",
+        "within_budget": 4,
+        "thickest_observed_within_budget": "t03_d01",
+        "model_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+        "state_sha256": "2260e2d5d6b8153a3eb200bed3107bff3a1b0ad44e2f687c65024c6e7ea7c4ab",
+        "csv_sha256": "73f8051b45f4426f2f74bdc59e54efc84a1bd8a6d84b1f968b3b6b1f312dc482",
+        "comparison_sha256": "d8a9e4e170a980409f33a8bf3595dcc4a5c78dfd2321085065c7948d55f6e0b2",
+        "native_executed": false,
+        "solver_executed": false
+      },
+      "rows": [
+        {
+          "id": "t01_d01",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "64f779d920fe4ab6900da48365b6c681",
+          "deck_sha256": "b483d32b117575dc06a47780825fd2ccddd0f1f4265ce211fba99490d73c4870",
+          "job_sha256": "52422c12ea2763d26490621aac2b9319c8a1bf83cb440c00c133ef1121f1ef66"
+        },
+        {
+          "id": "t01_d02",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "74274d3c524e4fda822c1a42d395a718",
+          "deck_sha256": "8bbdae4b1a837bc2c5ebfb60ed68f48951806b76d32d10d533e41052b7baf1d8",
+          "job_sha256": "6d367cdaf01e924ac97136959f9858500b48d62c2dc2c170866443eda59cc98d"
+        },
+        {
+          "id": "t02_d01",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "180deddce479492f9cca255b41b2d0f5",
+          "deck_sha256": "3920ec701a26f91e6ac8079e30f6dc833116e9b603507a4ab89d4f2ea47f333b",
+          "job_sha256": "b46845cf40be49deafef38adf9dc91e18ba70c7b55f4b0445c36cd77a2b226de"
+        },
+        {
+          "id": "t02_d02",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "6231930e82e6466e9a8744dc7fedc61e",
+          "deck_sha256": "f8b3baabfe2a20fe9c792a03eb405c33275bf51f721263703ac7f610f412ed36",
+          "job_sha256": "70893e3c3426167251b66cdbb59eeabc333d62d24271ba049f4608fe1323c2ce"
+        },
+        {
+          "id": "t03_d01",
+          "worker": 1,
+          "status": "succeeded",
+          "job_id": "819450564bff47fca4462e25c97d60db",
+          "deck_sha256": "fa487b3f869173ec610efcc8945225bbda51cc7b2af82c5fa7997382f7d827ff",
+          "job_sha256": "1e90527b5accbc4b78f6c3a609cab17b3dfd04d833f4a74989aae78620374924"
+        },
+        {
+          "id": "t03_d02",
+          "worker": 2,
+          "status": "succeeded",
+          "job_id": "8ec6835d87e447bf8cf060958985998d",
+          "deck_sha256": "868da572ed7209f2a13772f5fc2523e65231e728072b15e393bdb46e83b54aaf",
+          "job_sha256": "a80fad975d1b1cab92a6b8434d242181e39dcd346cefe0d0286ce531b261bdca"
+        }
+      ]
+    }
+  ],
+  "native_executed": false,
+  "solver_executed": false
+}

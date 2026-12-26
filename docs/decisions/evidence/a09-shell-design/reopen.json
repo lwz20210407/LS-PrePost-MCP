@@ -1,0 +1,926 @@
+{
+  "schema_version": 1,
+  "task": "A09",
+  "runs": [
+    {
+      "version": "4.13.0.1",
+      "mode": "c",
+      "graphics": false,
+      "cases": [
+        {
+          "id": "thin",
+          "model": "decks/001_thin.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "7.85e-9",
+          "thickness": "7.5",
+          "deck_sha256": "c3eea7e406b46ebb40827a117a2fc69cc09ae4665502cdaf4e8b4d6205ccfcc9",
+          "host_job": "4642b455cda94143b041adfc51592c55",
+          "save_job": "15c17b7313774adca8af8e75453b6d46",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "02cef37905974993b0f65e155b12e533",
+              "pid": 33076,
+              "job_sha256": "3ad478be9647dac30dca950a5b7e9204a138813afa27846f830507331d3651c9"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "b384ab3983634c8498091b302569312c",
+              "pid": 6188,
+              "job_sha256": "8bf2db7dd557d1bd263a55703947b9e9ae46d5037dd43ef52098681e69f8ef93"
+            }
+          ],
+          "run": "compact"
+        },
+        {
+          "id": "light",
+          "model": "decks/002_light.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "2.7e-9",
+          "thickness": "8",
+          "deck_sha256": "be1c3b3efacc51cf245b9b238bfbaa4b5292f64f96266167ec1f04e50843ca4c",
+          "host_job": "644e9fdac99a49e494969e82b7fa469e",
+          "save_job": "80ebe6d2640f4ea89aa31cd0ac97ef4f",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "d7744e07e48944879f9bed34df16db60",
+              "pid": 32364,
+              "job_sha256": "3c6d049c7cefff57b811a8d15356287005fcf52375d30c14ab0f8d1f4f9c1830"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "1cf1d483186b438984611927dbf30b89",
+              "pid": 28880,
+              "job_sha256": "9bd78d20ec50c1566d0060fc91d11c0223746c06f84e95073f5ee67dc4fa13e0"
+            }
+          ],
+          "run": "compact"
+        },
+        {
+          "id": "nominal",
+          "model": "decks/003_nominal.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "7.85e-9",
+          "thickness": "10",
+          "deck_sha256": "179206a78ab5f4b2c979578c160156a7d8357ff2b64a4fa61f2d5b3c40470f3f",
+          "host_job": "9cd6edfa8c954c2981ed82fdbe2b405e",
+          "save_job": "f79bb1df2f5c408292f2158e672cbcf2",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "45f6ceb9cfd44a1f8bf71a9242f22218",
+              "pid": 31072,
+              "job_sha256": "5a9a35580982c80242d36457cec39b86cf9cd453be1911de82070688b9bd71d6"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "0cabc97fc9f940f5bf9baf9d7b811330",
+              "pid": 24440,
+              "job_sha256": "2440bd0ef95e9a9963b851f540f0d7729be19c1ed762c9ecf3f6c1a37639753c"
+            }
+          ],
+          "run": "compact"
+        },
+        {
+          "id": "thick",
+          "model": "decks/004_thick.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "7.85e-9",
+          "thickness": "12",
+          "deck_sha256": "4b0f4239bf8815845ba07ae6179864e6e03f581a407d6079cfc6e5a0e6e1c512",
+          "host_job": "e1c5430148e649b49e5abad6da843044",
+          "save_job": "2deb1a91d99648bbbc6949c49a1d4759",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "705b6f68e9a447cc9dcb30909c55181a",
+              "pid": 10160,
+              "job_sha256": "ccbc58b95bc68bf9de55e1f3eee3d12f7f9576d50e14b4272a61446a34de27bf"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "4861e7876cc841fc96d1d3013f9ddc97",
+              "pid": 23028,
+              "job_sha256": "205f5b6972649e7839ed29a995ad25df1ec5cd69c23aaa5c77bb9ef964cd5050"
+            }
+          ],
+          "run": "compact"
+        },
+        {
+          "id": "dense",
+          "model": "decks/005_dense.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "8e-9",
+          "thickness": "15",
+          "deck_sha256": "c69c9d8b6fe66f70ce04017a0d0f6f38ce67764cc4db4b19d47c7a4a271fa188",
+          "host_job": "5bb4c2be34ab4814865e235cb6e9b769",
+          "save_job": "6bafc2303fe240298878f1ad9769e393",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "e95d6544b0654c1dbf4894bd0ca7b77f",
+              "pid": 34272,
+              "job_sha256": "3397c6c2ae788c4120d760cd49205df7c01a3363cf16cf120e0923f4fc729465"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "8783bcfdc7cf4759ac6c3053317825a6",
+              "pid": 8728,
+              "job_sha256": "bb4b8e9cbdc3388abb79ab6090376b3340fb3d28b98243ac975a28a20da5f000"
+            }
+          ],
+          "run": "compact"
+        }
+      ]
+    },
+    {
+      "version": "4.13.0.1",
+      "mode": "c",
+      "graphics": false,
+      "cases": [
+        {
+          "id": "thin",
+          "model": "decks/001_thin.k",
+          "nodes": 70,
+          "parts": [
+            1,
+            2
+          ],
+          "affected": [
+            1,
+            2
+          ],
+          "density": "7.85e-9",
+          "thickness": "7.5",
+          "deck_sha256": "78718bf6c6776ae3ae9e435c6d9bf51e7aec9106ad41c98c33edfbaffc61b0b7",
+          "host_job": "206fc9a753ae4bf49bda2fa8b8de48d8",
+          "save_job": "30907a5ee2604136902945def9ff408d",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "9b14463392044961a73ba6b40ad09a4c",
+              "pid": 32700,
+              "job_sha256": "40353b14aa0086ec2a67ed6a6698f0991956046dadb34a32695e331a28f53a24"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "cfe9a1b64e3b43fc8ad5faec4d3687d4",
+              "pid": 15824,
+              "job_sha256": "d8f3d3968d179e99910d7c7992dca808df0a120e7e7048e72beb2873ffb31551"
+            }
+          ],
+          "run": "shared"
+        },
+        {
+          "id": "light",
+          "model": "decks/002_light.k",
+          "nodes": 70,
+          "parts": [
+            1,
+            2
+          ],
+          "affected": [
+            1,
+            2
+          ],
+          "density": "2.7e-9",
+          "thickness": "8",
+          "deck_sha256": "a679ffa6158ba195db9750824a992c4d920094b621e53a14f2ea0cccbe80129b",
+          "host_job": "1b58ac18b043478da7be7449cd0c18cc",
+          "save_job": "93d924fcc7a741cb869baeda91e86f81",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "c6ff7ce1b6db48b897afa63ef3123f13",
+              "pid": 8092,
+              "job_sha256": "071ac42900dc5ea5d35c94850604df4a1b22a7e8a3df9428d36a5966236a8bd3"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "75cbe8463cd442af85e9d116fac36899",
+              "pid": 18576,
+              "job_sha256": "59fb31b39cec782f917b4347594fe5030901e427babeca17831957bce9e8f5b4"
+            }
+          ],
+          "run": "shared"
+        },
+        {
+          "id": "nominal",
+          "model": "decks/003_nominal.k",
+          "nodes": 70,
+          "parts": [
+            1,
+            2
+          ],
+          "affected": [
+            1,
+            2
+          ],
+          "density": "7.85e-9",
+          "thickness": "10",
+          "deck_sha256": "2e10f55ac596182a5a88bae4b722c31702b517cd893790a793971a1369b7ec48",
+          "host_job": "515ce5316d034c38a571311f04dd6067",
+          "save_job": "d35b725611624f4cb1e3ed3e2d199b40",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "214d4ef7337d4334b95da0950971a40c",
+              "pid": 35052,
+              "job_sha256": "179d835770247e6c2dfc62a5b1f3a536eb33c641a0961696d8977b41c950ff31"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "39018e55646e491592228fcaf9dd12b5",
+              "pid": 31204,
+              "job_sha256": "0126e845f2b9406f94239b9c95a2b84df368ea10ba1377d390587bfa53966b8f"
+            }
+          ],
+          "run": "shared"
+        },
+        {
+          "id": "thick",
+          "model": "decks/004_thick.k",
+          "nodes": 70,
+          "parts": [
+            1,
+            2
+          ],
+          "affected": [
+            1,
+            2
+          ],
+          "density": "7.85e-9",
+          "thickness": "12",
+          "deck_sha256": "ec8ed458ea4fa4d4899095c1e2898143ea915d06350200206c618ce102ed658d",
+          "host_job": "da7ad3fb2b0f4bbeb22233335768a276",
+          "save_job": "ff179071ffdc455e9c55dc878dc7ab9b",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "94d08f36f9654fcaa3dc820d30cebbcc",
+              "pid": 31396,
+              "job_sha256": "9ae0b6463e781806548803a0bda8822449ddd5e7dae8040278dbe4462011b709"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "486bae032abb4a5b9d2cf117f13b9b35",
+              "pid": 30740,
+              "job_sha256": "e2f0be43bf592284936e6eb0c51adfdbcda7967b4691032aa59c98c5ec8b1879"
+            }
+          ],
+          "run": "shared"
+        },
+        {
+          "id": "dense",
+          "model": "decks/005_dense.k",
+          "nodes": 70,
+          "parts": [
+            1,
+            2
+          ],
+          "affected": [
+            1,
+            2
+          ],
+          "density": "8e-9",
+          "thickness": "15",
+          "deck_sha256": "7ee94a855e9bca9bed9ead3dbe6c1458a62ee7e430d190404befaf659040479f",
+          "host_job": "02d8f370e4484f2088ab081882705531",
+          "save_job": "af9d7425b8be46f4814fee4bdeb055ec",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "641ec783c1894b64aab1c579df349b66",
+              "pid": 22060,
+              "job_sha256": "6db680e696d8955d3ec197874ee5027e85242e09a267a3481552e36e8ba2c2b4"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "48670936a1564c9e9457f6f1da72e86e",
+              "pid": 30252,
+              "job_sha256": "887a4fa56802f635976d5fc8d6d853a5bb774c654dad3e188eee8cf562f5cd64"
+            }
+          ],
+          "run": "shared"
+        }
+      ]
+    },
+    {
+      "version": "4.13.0.1",
+      "mode": "c",
+      "graphics": false,
+      "cases": [
+        {
+          "id": "g01",
+          "model": "decks/001_g01.k",
+          "nodes": 22,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "7.85e-9",
+          "thickness": "4",
+          "deck_sha256": "167d60314549c61a0e042cc23af7d1ebd1e43f74d6d87056191dfc3da013e757",
+          "host_job": "04b3486b00454f61bc2a58cf71150ec3",
+          "save_job": "0104cb049dc348c08674fbb824e1e0ce",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "bb0f5356a1544bda991c54424f7eec79",
+              "pid": 36280,
+              "job_sha256": "f20a3ba47222ae6304c50d0c028abdfc702b459c7679109d3db66c1ad988932e"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "d91ad927e6644c749f959a58913d3046",
+              "pid": 34564,
+              "job_sha256": "411c5fe92c74dce0bf732f4953c237244e934b6790e70ce76682e9c4c77e3ff9"
+            }
+          ],
+          "run": "matrix"
+        },
+        {
+          "id": "g18",
+          "model": "decks/018_g18.k",
+          "nodes": 22,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "2.7e-9",
+          "thickness": "8.25",
+          "deck_sha256": "cf187f18676f50d3bb96f77b91414db82dfd9809e62a8a886389df2d8c87e47e",
+          "host_job": "6a0a80202c1d4dfab82acdb532a2d6cf",
+          "save_job": "a75651d2c46942558d58442ca97e2fca",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "5dba4fa0bbd84cc5a349cdd8fd901d22",
+              "pid": 31932,
+              "job_sha256": "3faabdadef13f6edec295a92fcdb4c8044a155f0caba19f3c4334ed076863ade"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "42be5721bfbf4abf80f007fd5366d301",
+              "pid": 29436,
+              "job_sha256": "9f775dbec8ecbe4536d8956e326a2f7b12ef12424d3c51233043b55883112730"
+            }
+          ],
+          "run": "matrix"
+        },
+        {
+          "id": "g50",
+          "model": "decks/050_g50.k",
+          "nodes": 22,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "5e-9",
+          "thickness": "16.25",
+          "deck_sha256": "535099302a962e3eb4f824f3318ab6118391ac5a16c526627633c0aad617ea61",
+          "host_job": "47a567c0b8e84a5db793876e40fcdf6a",
+          "save_job": "e333d4adb5e146fb83ee3fc7798073fd",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "a1734173bbba41c5b8b78538ce0a3dea",
+              "pid": 32844,
+              "job_sha256": "fb32aa0f3421af568a05d2cef576c96690dc4a3738e513bcb1d48cc04ba6f090"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "8df4b78aa5c746928fd7a3569eb019d8",
+              "pid": 35080,
+              "job_sha256": "560d604051d7ebd54574f2892d407b772eea6eaf67fa7c05b6d63171cb216cab"
+            }
+          ],
+          "run": "matrix"
+        }
+      ]
+    },
+    {
+      "version": "4.11.0.1",
+      "mode": "c",
+      "graphics": false,
+      "cases": [
+        {
+          "id": "thin",
+          "model": "decks/001_thin.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "7.85e-9",
+          "thickness": "7.5",
+          "deck_sha256": "c3eea7e406b46ebb40827a117a2fc69cc09ae4665502cdaf4e8b4d6205ccfcc9",
+          "host_job": "4642b455cda94143b041adfc51592c55",
+          "save_job": "85312d347d54491e8c7a40d094d42309",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "4ee94ad54b294d5db9f92cacb192c09b",
+              "pid": 7516,
+              "job_sha256": "7aa821bbeab0100560815e77649ed3cb93e75033839368afa764a72797f641d9"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "b5f32855839e43309c649990101b7b66",
+              "pid": 33984,
+              "job_sha256": "7c8a14959be269ab5be237d0ec1bbb2acc0a96c169cfd2e01ff7e4ca20c9c0fe"
+            }
+          ],
+          "run": "compact"
+        },
+        {
+          "id": "light",
+          "model": "decks/002_light.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "2.7e-9",
+          "thickness": "8",
+          "deck_sha256": "be1c3b3efacc51cf245b9b238bfbaa4b5292f64f96266167ec1f04e50843ca4c",
+          "host_job": "644e9fdac99a49e494969e82b7fa469e",
+          "save_job": "12cc9b78d47444a88f2eb2caec310d62",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "c2042ff2501f45c4bb320411c155bcd3",
+              "pid": 36044,
+              "job_sha256": "10cfccd7aac67f4a7184b5473317b1704751bef40ec85b97a6647990f73b999c"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "e1962bbc21fc4466a0612aef4441c277",
+              "pid": 33812,
+              "job_sha256": "5ab8358a6425f12caa54d1caf75a0ab99f3a6e4a0df971cce2a418adf77d2712"
+            }
+          ],
+          "run": "compact"
+        },
+        {
+          "id": "nominal",
+          "model": "decks/003_nominal.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "7.85e-9",
+          "thickness": "10",
+          "deck_sha256": "179206a78ab5f4b2c979578c160156a7d8357ff2b64a4fa61f2d5b3c40470f3f",
+          "host_job": "9cd6edfa8c954c2981ed82fdbe2b405e",
+          "save_job": "59d4904bc47f400788b9fbfcdc328c5d",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "61af4dfe13124e7faffbf8c4f381f6fd",
+              "pid": 32052,
+              "job_sha256": "02a400c833be8e81de73a45d459342eecada41ae91a20a6f2279812a9a2f2519"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "5f6c99f50b764b87a3cbc96c9c7b8fec",
+              "pid": 36112,
+              "job_sha256": "e91b62c857bc576147f563c6747a7ba6bf77ccf7e5d9239b3c0566e1b06acf8f"
+            }
+          ],
+          "run": "compact"
+        },
+        {
+          "id": "thick",
+          "model": "decks/004_thick.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "7.85e-9",
+          "thickness": "12",
+          "deck_sha256": "4b0f4239bf8815845ba07ae6179864e6e03f581a407d6079cfc6e5a0e6e1c512",
+          "host_job": "e1c5430148e649b49e5abad6da843044",
+          "save_job": "981d1f58ec72478da8821cf3fdff54c6",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "0e1459b51cc14a4c910da6d2c3d7a4ed",
+              "pid": 34224,
+              "job_sha256": "e9ec3f5bcc0ea3c234574a678239ef3bcdd7dc6e238a462428dd2694c91d1de4"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "d19e01796fe84affa121efce4f3efad8",
+              "pid": 35892,
+              "job_sha256": "450b230d8e7c589ae4c600890f3401e6e04848a7550bf8ee8ab2be057050e1a6"
+            }
+          ],
+          "run": "compact"
+        },
+        {
+          "id": "dense",
+          "model": "decks/005_dense.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "8e-9",
+          "thickness": "15",
+          "deck_sha256": "c69c9d8b6fe66f70ce04017a0d0f6f38ce67764cc4db4b19d47c7a4a271fa188",
+          "host_job": "5bb4c2be34ab4814865e235cb6e9b769",
+          "save_job": "6d1a597275954c2f80c973aced8a0abb",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "ac472467adcd4e53a872178bba27683d",
+              "pid": 33976,
+              "job_sha256": "165bd8d10bd6a972334f8f541e24f0901eb3edf87515d2a67852791b05f44b1f"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "12262a314f7743978591e558606299a0",
+              "pid": 21200,
+              "job_sha256": "341a9d83eced7c36acc400dec2bc6b43de4f9124cba6ad0168df0a7854a8f37a"
+            }
+          ],
+          "run": "compact"
+        }
+      ]
+    },
+    {
+      "version": "4.10.0.1",
+      "mode": "c",
+      "graphics": false,
+      "cases": [
+        {
+          "id": "thin",
+          "model": "decks/001_thin.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "7.85e-9",
+          "thickness": "7.5",
+          "deck_sha256": "c3eea7e406b46ebb40827a117a2fc69cc09ae4665502cdaf4e8b4d6205ccfcc9",
+          "host_job": "4642b455cda94143b041adfc51592c55",
+          "save_job": "546569f90dfc4b2083fafa93c0dad309",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "04523fa249e74bae9d41b215e202daf3",
+              "pid": 34316,
+              "job_sha256": "5eb80425da2a2c57b61a04f66ed43e2413b4f88da4862fa91d3558253f4e6284"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "11c698ecdd67488ea4d4196860bf3908",
+              "pid": 15824,
+              "job_sha256": "64f431b6027f10a6bd1b2e774fb5ce0c898478a5c05e8fccf2d89c9688d4867b"
+            }
+          ],
+          "run": "compact"
+        },
+        {
+          "id": "light",
+          "model": "decks/002_light.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "2.7e-9",
+          "thickness": "8",
+          "deck_sha256": "be1c3b3efacc51cf245b9b238bfbaa4b5292f64f96266167ec1f04e50843ca4c",
+          "host_job": "644e9fdac99a49e494969e82b7fa469e",
+          "save_job": "25311344140c4acea4ff8637b8e7f1f1",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "6415cb42d69c4c6eb8469656b37a9f5c",
+              "pid": 32132,
+              "job_sha256": "c8f48cf71d6cd7707d15984c8701312089313031c593156d40d5fa71d59966f6"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "0bda55af0f8d40839c6573187ae495f1",
+              "pid": 26828,
+              "job_sha256": "ca3eb8c43bef3ce6195bc053e924748dfee073935aa44d82552e55d999df8a99"
+            }
+          ],
+          "run": "compact"
+        },
+        {
+          "id": "nominal",
+          "model": "decks/003_nominal.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "7.85e-9",
+          "thickness": "10",
+          "deck_sha256": "179206a78ab5f4b2c979578c160156a7d8357ff2b64a4fa61f2d5b3c40470f3f",
+          "host_job": "9cd6edfa8c954c2981ed82fdbe2b405e",
+          "save_job": "88059723c8984c47a4fb0aee851f4832",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "d35fa0dc6dcc434cabae004851e3f079",
+              "pid": 28944,
+              "job_sha256": "457d402e12ec636015161663f02aab42c31a75cbbb3b3de60600c0e6dd6bf094"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "9c4a24c34a8e4b93a39c69a1496b54ad",
+              "pid": 11632,
+              "job_sha256": "7a01dd99bd9e876b6a892e1a549fed299475c4fa634932c69ad81c9a8999382b"
+            }
+          ],
+          "run": "compact"
+        },
+        {
+          "id": "thick",
+          "model": "decks/004_thick.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "7.85e-9",
+          "thickness": "12",
+          "deck_sha256": "4b0f4239bf8815845ba07ae6179864e6e03f581a407d6079cfc6e5a0e6e1c512",
+          "host_job": "e1c5430148e649b49e5abad6da843044",
+          "save_job": "fae8d9c691b84c0a9ceed39dd3dfc296",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "89b268ec0a074404bf4913da209eb95d",
+              "pid": 35440,
+              "job_sha256": "890d947040a5ff13cbe07fe9bb3383ba0c1de6b3a7e97edc3b411defe5a2afb6"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "f9a909d881774ca69400da3c108dd437",
+              "pid": 33468,
+              "job_sha256": "f5b9e1a9d5ab836e184769ffd7f1e509b4d747b17df7de7998a408a9836183dd"
+            }
+          ],
+          "run": "compact"
+        },
+        {
+          "id": "dense",
+          "model": "decks/005_dense.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "8e-9",
+          "thickness": "15",
+          "deck_sha256": "c69c9d8b6fe66f70ce04017a0d0f6f38ce67764cc4db4b19d47c7a4a271fa188",
+          "host_job": "5bb4c2be34ab4814865e235cb6e9b769",
+          "save_job": "f543f0c3e6954416a277cace76372f1d",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "965d670041d7466c8fcdbcf3e703bcc5",
+              "pid": 31260,
+              "job_sha256": "bb84e9d701490bc2a8f9fde88f63832aee568474535c0a5d1dae87eecd27403a"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "b6b5265e45ef4f719d376ecc8d515220",
+              "pid": 28280,
+              "job_sha256": "d7bf5b122fd13e134ebf6beab5d4acb8f712902096f2f1fb145149e8bb9e521e"
+            }
+          ],
+          "run": "compact"
+        }
+      ]
+    },
+    {
+      "version": "4.12.0.1",
+      "mode": "c",
+      "graphics": false,
+      "cases": [
+        {
+          "id": "thin",
+          "model": "decks/001_thin.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "7.85e-9",
+          "thickness": "7.5",
+          "deck_sha256": "c3eea7e406b46ebb40827a117a2fc69cc09ae4665502cdaf4e8b4d6205ccfcc9",
+          "host_job": "4642b455cda94143b041adfc51592c55",
+          "save_job": "489f9c4048434df59b625f32512f8972",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "46f32f7f1e4a4449a3b424e2d4e435a6",
+              "pid": 29664,
+              "job_sha256": "dc416be2f3517612b41939d790cecbdaffa4f1c211bce82c9fde5a1637e893ec"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "b771c0f8f3524040bf5ab206bd9a7488",
+              "pid": 34788,
+              "job_sha256": "0e04563b8be43c87404292734f44d8af398868b722c681658adf8200a8c45352"
+            }
+          ],
+          "run": "compact"
+        },
+        {
+          "id": "light",
+          "model": "decks/002_light.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "2.7e-9",
+          "thickness": "8",
+          "deck_sha256": "be1c3b3efacc51cf245b9b238bfbaa4b5292f64f96266167ec1f04e50843ca4c",
+          "host_job": "644e9fdac99a49e494969e82b7fa469e",
+          "save_job": "e73eba16abac48e589f703adfc6e9033",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "6570ba6dec8a4527b0775acf6b7eaa68",
+              "pid": 34352,
+              "job_sha256": "64733e25d5079a36ea3cdea4cbe00da596713d606a3dba215479a695240933a9"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "e9e93f85c9b841fd931674d5f40666ad",
+              "pid": 15612,
+              "job_sha256": "c8a4665be0e4758583b7a40b853c05cd6aa380e17714e13bfd160bb9da17692a"
+            }
+          ],
+          "run": "compact"
+        },
+        {
+          "id": "nominal",
+          "model": "decks/003_nominal.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "7.85e-9",
+          "thickness": "10",
+          "deck_sha256": "179206a78ab5f4b2c979578c160156a7d8357ff2b64a4fa61f2d5b3c40470f3f",
+          "host_job": "9cd6edfa8c954c2981ed82fdbe2b405e",
+          "save_job": "4fe6f42726904d358c9e4ebf3ae37c17",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "584ff23e7b50486f9f46e62a7dea36da",
+              "pid": 8700,
+              "job_sha256": "54bb7412d0f5632bafc08ca01cd45bf9cf4d04e9ce15c477cb2ce33c4455ba97"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "bbc81a1bf0984e479825af557eb0c23c",
+              "pid": 34036,
+              "job_sha256": "78ec5fde86a035ef445c2459cf0bcfe55f606eb77bc666810e8331f1a0bce07e"
+            }
+          ],
+          "run": "compact"
+        },
+        {
+          "id": "thick",
+          "model": "decks/004_thick.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "7.85e-9",
+          "thickness": "12",
+          "deck_sha256": "4b0f4239bf8815845ba07ae6179864e6e03f581a407d6079cfc6e5a0e6e1c512",
+          "host_job": "e1c5430148e649b49e5abad6da843044",
+          "save_job": "4fec570444144cf88cdc4248dc3f1798",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "bd335b4ecc2444e2ac88b10e998e2852",
+              "pid": 15196,
+              "job_sha256": "9ab9dab950d6cb65b521717e3ca7a62e5f074a9bc37f61f8c7a163c6ee13a30b"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "81c6a34d85744144a6df1e21c9fa6638",
+              "pid": 10184,
+              "job_sha256": "5c4f6ac2092dbaa687f4c70c7a5e4952cff870bd362afd532f2e96eaa3aec719"
+            }
+          ],
+          "run": "compact"
+        },
+        {
+          "id": "dense",
+          "model": "decks/005_dense.k",
+          "nodes": 6,
+          "parts": [
+            1
+          ],
+          "affected": [
+            1
+          ],
+          "density": "8e-9",
+          "thickness": "15",
+          "deck_sha256": "c69c9d8b6fe66f70ce04017a0d0f6f38ce67764cc4db4b19d47c7a4a271fa188",
+          "host_job": "5bb4c2be34ab4814865e235cb6e9b769",
+          "save_job": "e9a28f0e797a4809857c195935e8b451",
+          "observations": [
+            {
+              "role": "before_save",
+              "job_id": "f7011519dd944bdd8049dc83ac676eb0",
+              "pid": 34388,
+              "job_sha256": "9b89504a996c624b1582dcdc311e85829102ef374436e2b8f265ddebcfae2ed5"
+            },
+            {
+              "role": "after_reopen",
+              "job_id": "997defba644f457381f87d9b6482d35a",
+              "pid": 8092,
+              "job_sha256": "5ded506882416716f6e3ae99115f1f45c2caaf8f255a91f9dedb3b06cb0475f8"
+            }
+          ],
+          "run": "compact"
+        }
+      ]
+    }
+  ]
+}

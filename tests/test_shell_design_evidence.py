@@ -70,3 +70,32 @@ def test_five_save_reopen_pairs():
             assert len(obs["job_sha256"]) == 64 and obs["pid"] > 0
             jobs.add(obs["job_id"])
     assert len(jobs) == 10
+
+
+def test_four_build_reopen_receipts_link_to_original_jobs():
+    runs = json.loads((DATA / "reopen.json").read_bytes())["runs"]
+    original = json.loads((DATA / "observations.json").read_bytes())
+    expected = {(f"4.{v}.0.1", "compact"): (6, [1]) for v in range(10, 14)}
+    expected[("4.13.0.1", "matrix")] = (22, [1])
+    expected[("4.13.0.1", "shared")] = (70, [1, 2])
+    reads, saved = set(), set()
+    for run in runs:
+        cases = run["cases"]
+        name = cases[0]["run"]
+        assert run["mode"] == "c" and run["graphics"] is False
+        nodes, parts = expected.pop((run["version"], name))
+        rows = next(r for r in original["runs"] if r["run"] == name)["rows"]
+        if name == "matrix":
+            rows = [r for r in rows if r["id"] in ("g01", "g18", "g50")]
+        for row, case in zip(rows, cases, strict=True):
+            assert row["status"] == "succeeded" and case["run"] == name
+            assert all(case[key] == row[key] for key in ("id", "thickness", "density"))
+            assert row["job_id"] == case["host_job"] and row["sha256"] == case["deck_sha256"]
+            assert case["model"] == row["deck"] and case["nodes"] == nodes
+            assert case["parts"] == case["affected"] == parts
+            saved.add(case["save_job"])
+            assert [item["role"] for item in case["observations"]] == ["before_save", "after_reopen"]
+            for obs in case["observations"]:
+                assert obs["pid"] > 0 and len(obs["job_sha256"]) == 64
+                reads.add(obs["job_id"])
+    assert not expected and len(saved) == 28 and len(reads) == 56 and not (saved & reads)
