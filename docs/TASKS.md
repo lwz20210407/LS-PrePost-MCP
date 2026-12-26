@@ -651,7 +651,7 @@ LSPP 里给 Segment 集加压力的命令怎么写？*CONTACT_ERODING 的 SFS �
 
 - 查询侧通用中英词表与排序已有；2a14d59 的公开索引历史B集13/24、旧24题14/24（历史16/24，HI02目标KI-052已从当前语料移除）。开发/旧20题为调优集，旧24题已暴露，B调优前独立性未证；不作完成依据
 - holdout B 的独立性未经可复核证明：文件 blob e8d7728b 首次出现在 ecae976，与代码提交 3703de5 同一秒提交，Git 不能证明调优前冻结；以后的留出集须先公布哈希再调优
-- 真实 Scripting API/用户指南来源仍缺（I05 缺口），当前公开索引API文档为0，三套历史题API类0/4、开发集0/5。I05标识符边界已修，真实召回仍须授权来源重建验证；指南PDF抽取断词待处理
+- I05 已用 Rev.11 脚本参考和七页 v271 指南在本机重建外置索引。两种 MCP 模式各 20 个定向探针均在前三命中，不作为独立评测。公开索引 API 文档仍为 0，三套历史题 API 类 0/4、开发集 0/5。待补独立题集和指南 PDF 断词处理
 - 不写关键字名的字段语义问题（holdout B HB09/HB11/HB12）仍未命中；holdout B 有 6 题答案目标与开发集重合，去除后 10/18
 
 ## 通用
@@ -795,7 +795,7 @@ LSPP 里给 Segment 集加压力的命令怎么写？*CONTACT_ERODING 的 SFS �
 
 状态：partial；验证：L1
 
-证据：[src/ls_prepost_mcp/knowledge_index.py](../src/ls_prepost_mcp/knowledge_index.py), [src/ls_prepost_mcp/keyword_documentation.py](../src/ls_prepost_mcp/keyword_documentation.py), [src/ls_prepost_mcp/data/keyword_fieldless_review.json](../src/ls_prepost_mcp/data/keyword_fieldless_review.json), [tools/build_knowledge_index.py](../tools/build_knowledge_index.py), [tests/test_knowledge_index.py](../tests/test_knowledge_index.py), [tests/test_keyword_index_coverage.py](../tests/test_keyword_index_coverage.py), [docs/decisions/evidence/i05-catalog/report.md](../docs/decisions/evidence/i05-catalog/report.md), [docs/decisions/evidence/i05-catalog/fieldless-review.json](../docs/decisions/evidence/i05-catalog/fieldless-review.json), [docs/decisions/evidence/i05-api-identifiers/report.md](../docs/decisions/evidence/i05-api-identifiers/report.md), [tests/test_knowledge_diagnostics.py](../tests/test_knowledge_diagnostics.py), [docs/decisions/evidence/i05-zero-hit-diagnostics/report.md](../docs/decisions/evidence/i05-zero-hit-diagnostics/report.md)
+证据：[src/ls_prepost_mcp/knowledge_index.py](../src/ls_prepost_mcp/knowledge_index.py), [tools/prepare_lspp_references.py](../tools/prepare_lspp_references.py), [tests/test_prepare_lspp_references.py](../tests/test_prepare_lspp_references.py), [docs/decisions/evidence/i05-official-references/report.md](../docs/decisions/evidence/i05-official-references/report.md), [src/ls_prepost_mcp/keyword_documentation.py](../src/ls_prepost_mcp/keyword_documentation.py), [src/ls_prepost_mcp/data/keyword_fieldless_review.json](../src/ls_prepost_mcp/data/keyword_fieldless_review.json), [tools/build_knowledge_index.py](../tools/build_knowledge_index.py), [tests/test_knowledge_index.py](../tests/test_knowledge_index.py), [tests/test_keyword_index_coverage.py](../tests/test_keyword_index_coverage.py), [docs/decisions/evidence/i05-catalog/report.md](../docs/decisions/evidence/i05-catalog/report.md), [docs/decisions/evidence/i05-catalog/fieldless-review.json](../docs/decisions/evidence/i05-catalog/fieldless-review.json), [docs/decisions/evidence/i05-api-identifiers/report.md](../docs/decisions/evidence/i05-api-identifiers/report.md), [tests/test_knowledge_diagnostics.py](../tests/test_knowledge_diagnostics.py), [docs/decisions/evidence/i05-zero-hit-diagnostics/report.md](../docs/decisions/evidence/i05-zero-hit-diagnostics/report.md)
 
 - 命令表、Scripting API、关键字定义、用户指南章节、配方、KNOWN_ISSUES 建立索引
 - 公开部分可入仓库；私有课程资料的索引在仓库外

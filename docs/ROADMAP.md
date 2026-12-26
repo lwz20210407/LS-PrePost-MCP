@@ -8,7 +8,7 @@
 
 | 工程师的问题 | 可交付结果 | 下一项验收 |
 |---|---|---|
-| 用中英文提问，如何确认可用操作和输入？ | [工程请求示例](../examples/workflows/engineering_request.md)从 full 和 compact 查询五种方案，显式选择后核对作业及产物 | A10 补充获准的脚本 API 和指南来源。A08 按独立的 L2 证据扩充可复用配方。方案和查询测试不计入配方数量 |
+| 用中英文提问，如何确认可用操作和输入？ | [工程请求示例](../examples/workflows/engineering_request.md)从 full 和 compact 查询五种方案，显式选择后核对作业及产物 | [外置脚本参考与指南](decisions/evidence/i05-official-references/report.md)已验证 full 和 compact 的查找与默认隐藏，仍需独立评测。A08 按独立的 L2 证据扩充可复用配方。方案和查询测试不计入配方数量 |
 | 如何让 AI 按部件和位置拾取实体，再运行宏？ | [宏拾取示例](decisions/evidence/a05-macro-picks/report.md)先查唯一用户 ID。[指定状态宏预览与回放](decisions/evidence/a05-state-preview/report.md)核对两个坐标空间中的同一节点，按已审阅摘要回放并读回参考模型选择。[自带 .mac 文件](decisions/evidence/a05-user-macro/report.md)通过 full 或 compact 选块、绑定参数并读回选择和导出模型。[节点坐标历程](decisions/evidence/a05-macro-history/report.md)可对照提交的用户 ID、坐标轴、时间序列和原生 CSV | [公开宏回放对照](decisions/evidence/a05-public-replay/report.md)发现乱序用户编号漏选。继续核对原生 Macro/Exec、会话和教程宏。A08/A10 验证从用户问题找到可执行配方、命令和字段依据 |
 | 碰撞结束时哪个存活单元的三轴度最高？ | [末态峰值与部件对照](decisions/evidence/a10-engineering-workflows/report.md)支持按已确认的用户 Part ID 限定范围，再导出该单元的等效应力时程 | 用相同状态、层和单位对照场量与云图。多存储点算例单独验证层对应关系 |
 | 接触力何时达到峰值，各方向的冲量多大？ | [接触力与截面力示例](decisions/evidence/q06-force-history/report.md)按实体和接触侧核对原始样点，输出交互曲线、峰值与冲量 | 真实四分片 binout 已核对接触 2 两侧各 1,000 行。下一步寻找同工况、同时间网格的单机结果做对照。保持截面参考系和力单位可追溯 |
@@ -64,7 +64,7 @@
 
 | 阶段 | 优先交付的用户流程 | 验收重点 |
 |---|---|---|
-| M1 基础能力 | I01/I03/I04 保证批处理失败可定位、会话不误重放。A05 区分原生宏与 cfile 展开。I05/A10 补真实 API、指南检索 | 4.13 主验证、4.12 补充、4.11 无图形和 4.10 子集分列。五个真实宏验证批处理和会话。调优前冻结独立题集，报告 Top-3 命中和出处。A08 已有 30 个配方含各自 L2，见[配方复核](decisions/evidence/a08-base-recheck/report.md) |
+| M1 基础能力 | I01/I03/I04 保证批处理失败可定位、会话不误重放。A05 区分原生宏与 cfile 展开。I05/A10 复核外置 API、指南检索的独立命中率 | 4.13 主验证、4.12 补充、4.11 无图形和 4.10 子集分列。五个真实宏验证批处理和会话。调优前冻结独立题集，报告 Top-3 命中和出处。A08 已有 30 个配方含各自 L2，见[配方复核](decisions/evidence/a08-base-recheck/report.md) |
 | M2 后处理 | Q01 确认结果身份和时间，Q03 提取场量，再以同一状态、层和单位核对 Q02 云图。Q05–Q07、Q12 串起力、位移与能量，[G04 配对单元识别](decisions/evidence/g04-paired-identify/report.md)核对几何与场量。G01、Q09 核对视图和动画 | 数值与原生读回对照，缺失量保留未知。I09 的八个参考解仅供判分，需另做真实 Agent 评测 |
 | M3 前处理 | [参考与变形选区对照](decisions/evidence/g03-selector-states/report.md)可传入 Q05。P01/P09 只读检查 → P02 按字段编辑 → P11 另存重开。再覆盖材料、集合、载荷、接触、网格、控制卡和运动副 | 未改文件逐字节保持，错误引用可定位，验证真实重开后的实体与物理归属。P06 用有穿透和无穿透的模型分别验证 |
 | M4 自动化与发布 | A07 [测距记录转配方](decisions/evidence/a07-recording/report.md)，A09 [50 组串行参数和续跑](decisions/evidence/a09-recipe-sweep/report.md)。A08 发布前保持至少 30 个配方各有原生用例，补齐旧模板迁移 | 批量执行补原生并发与模型改参，保持失败隔离、续跑和逐组可追踪。I09 补四题自动化，按原标准做 20 题双 Agent 评测 |
