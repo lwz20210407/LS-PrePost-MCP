@@ -96,7 +96,10 @@ def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
     assert previous["path"] == "docs/decisions/evidence/spc-policy-source-refresh/p05-boundary/evidence.json"
     assert current["path"] != previous["path"]
     jobs = set()
-    for selection in (previous, current):
+    calibrated = index["previous_current_before_node_display"]["P05"]
+    assert calibrated["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary/evidence.json"
+    assert current["path"] != calibrated["path"]
+    for selection in (previous, calibrated, current):
         path = ROOT / selection["path"]
         assert path.resolve().is_relative_to((ROOT / "docs/decisions/evidence").resolve())
         raw = path.read_bytes().replace(b"\r\n", b"\n")
@@ -111,7 +114,11 @@ def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
         assert len(identifiers) == data["current_context_native_jobs"] == 6
         assert jobs.isdisjoint(identifiers)
         jobs.update(identifiers)
-    assert data["previous_current"] == previous
+        if selection == calibrated:
+            assert data["previous_current"] == previous
+            prior_calibration = data["calibration_history"]
+    assert data["previous_current"] == calibrated
+    assert data["calibration_history"] == prior_calibration
     history = data["calibration_history"]
     assert history["status"] == "failed" and history["current_context_native_jobs"] == 0
     assert history["actual_git_revision"] != data["actual_git_revision"]

@@ -502,9 +502,9 @@ tasks:
     depends_on: [G01]
     status: partial
     existing: [render_gui_field, render_snapshot]
-    evidence: [examples/workflows/solid_fringe.py, examples/workflows/fringe_readback.py, tests/test_fringe_readback.py, tests/test_solid_fringe.py, docs/decisions/evidence/q02-solid-fringe/report.md, examples/workflows/shell_patches.py, examples/workflows/node_fringe.py, tests/test_shell_evidence.py, docs/decisions/evidence/q02-shell-fringe/report.md, examples/workflows/shell_thickness.py, tests/test_shell_thickness.py, tests/test_fringe_integrity.py, docs/decisions/evidence/q02-shell-thickness/report.md]
+    evidence: [examples/workflows/solid_fringe.py, examples/workflows/fringe_readback.py, tests/test_fringe_readback.py, tests/test_solid_fringe.py, docs/decisions/evidence/q02-solid-fringe/report.md, examples/workflows/shell_patches.py, examples/workflows/node_fringe.py, tests/test_shell_evidence.py, docs/decisions/evidence/q02-shell-fringe/report.md, examples/workflows/shell_thickness.py, tests/test_shell_thickness.py, tests/test_fringe_integrity.py, docs/decisions/evidence/q02-shell-thickness/report.md, examples/workflows/fringe_titles.py, examples/workflows/fringe_averaging.py, examples/workflows/fringe_averaging_probe.py, tests/test_fringe_averaging.py, tests/test_fringe_titles.py, tests/test_fringe_display_evidence.py, docs/decisions/evidence/q02-fringe-display/report.md]
     gaps:
-      - 独立示例已核对指定时间、实体与壳标量、两组壳模型三层及单元中心色阶、节点速度、位移及指定部件的壳厚度变化。尚缺统一入口、通用壳层与多积分点对应、可选平均方式和任意遮挡。部分图的零刻度仍与数据不符
+      - 独立示例已核对指定时间、实体与壳标量、两组壳模型三层及单元中心色阶、节点速度、位移及指定部件的壳厚度变化。四版已在同一壳片逐点验证三种平均方式，另核对三种非空标题和空白标题占位。尚缺统一入口、默认平均、通用壳层与多积分点对应及任意遮挡。部分图的零刻度仍与数据不符
     acceptance:
       - 按时间或状态号出图；时间请求返回实际匹配状态
       - 标准变量（应力分量、Mises、有效塑性应变、位移、速度、厚度）在实体与壳上各一个用例
@@ -650,6 +650,7 @@ tasks:
       - tests/test_force_resultant.py
       - docs/decisions/evidence/q06-force-history/report.md
       - docs/decisions/evidence/q06-force-refresh/spcforc-native/report.md
+      - docs/decisions/evidence/q06-commands-refresh/spcforc-native/report.md
       - tests/test_ascii_force_database.py
       - tests/test_ascii_force_corpus.py
       - docs/decisions/evidence/q06-ascii-forces/report.md
@@ -742,7 +743,7 @@ tasks:
       - CSV 若带 alive 列，曲线运算及共享历史运算入口要求所有样本严格为1；deleted/unknown/畸形标记拒绝，不自动丢样本或插值。无 alive 的 CSV 仍按调用者数据处理并在 curve_ops 标为 not_declared，不推断其物理有效性；其他消费者和原生滤波对照仍缺
     notes:
       - 历史8项SAE差异与失败记录保留；显式lsprepost口径已修，默认j211不改。新增BW兼容口径在干净2f3242c上由4.13/4.10各16项整段对照通过，并各回归4项SAE；默认standard数值保持，未放宽容差
-    evidence: [tests/test_results_curves.py, tests/test_curve_ops_tool.py, tests/test_curve_difference.py, tests/test_curve_validity_review02.py, tests/test_curve_filter_native.py, tests/test_sae_native_profile.py, docs/decisions/evidence/q07-relative/report.md, docs/decisions/evidence/q07-validity-review02/report.md, docs/decisions/evidence/q07-native-filter-review02/report.md, docs/decisions/evidence/q07-sae-fix/report.md, tests/test_butterworth_native_profile.py, tests/test_butterworth_filter_native.py, tests/test_butterworth_native_evidence.py, docs/decisions/evidence/q07-butterworth-native/report.md, docs/decisions/evidence/q07-include-compatibility-refresh/report.md]
+    evidence: [tests/test_results_curves.py, tests/test_curve_ops_tool.py, tests/test_curve_difference.py, tests/test_curve_validity_review02.py, tests/test_curve_filter_native.py, tests/test_sae_native_profile.py, docs/decisions/evidence/q07-relative/report.md, docs/decisions/evidence/q07-validity-review02/report.md, docs/decisions/evidence/q07-native-filter-review02/report.md, docs/decisions/evidence/q07-sae-fix/report.md, tests/test_butterworth_native_profile.py, tests/test_butterworth_filter_native.py, tests/test_butterworth_native_evidence.py, docs/decisions/evidence/q07-butterworth-native/report.md, docs/decisions/evidence/q07-include-compatibility-refresh/report.md, docs/decisions/evidence/q07-node-averaging-refresh/report.md]
     acceptance:
       - 单位换算、相对量、力-位移、工程/真应力应变、微分、积分、重采样、SAE/Butterworth 滤波、FFT、Cross Plot 各有 L1 用例（对解析解）
       - 滤波结果与 LSPP XYPlot 同参数滤波对比一致（L2）
@@ -1428,6 +1429,7 @@ infrastructure:
       - docs/decisions/evidence/i09-force-history-refresh/report.md
       - docs/decisions/evidence/i09-macro-picks-refresh/report.md
       - docs/decisions/evidence/i09-workflow-plans-refresh/report.md
+      - docs/decisions/evidence/i09-nodal-averaging-refresh/report.md
     notes:
       - "actual clean70aa恢复策略来源变更后，八真实单MCP参考题/8UUID/18产物按同源733快照重放；206Python+8YAML+10fixture前后相同，无自主AI/原生请求，不替代完整20题双Agent验收"
       - "actual clean26dc的206Python+8YAML+10fixture共224项前后相同，八真实单MCP参考解/8UUID/18产物通过；旧de184等记录原值保留。此为主机参考解兼容复验，不是完整20题双Agent验收"

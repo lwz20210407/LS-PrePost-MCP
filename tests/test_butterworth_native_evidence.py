@@ -8,7 +8,7 @@ import pytest
 
 
 def evidence(root):
-    folder = root / "docs/decisions/evidence/q07-include-compatibility-refresh"
+    folder = root / "docs/decisions/evidence/q07-node-averaging-refresh"
     return folder, json.loads((folder / "evidence.json").read_text(encoding="utf8"))
 
 
@@ -17,10 +17,20 @@ def test_butterworth_native_records_are_complete_and_strict(pytestconfig):
     assert data["native_executed"]
     assert len(data["runs"]) == 2
     prior = data["prior_evidence"]
-    assert prior["path"] == "docs/decisions/evidence/q07-butterworth-native/evidence.json"
+    assert prior["path"] == "docs/decisions/evidence/q07-include-compatibility-refresh/evidence.json"
     raw = (pytestconfig.rootpath / prior["path"]).read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(raw).hexdigest() == prior["git_lf_sha256"]
-    history = json.loads(raw)["runs"]
+    previous = json.loads(raw)
+    history = previous["runs"]
+    baseline = previous["prior_evidence"]
+    assert baseline["path"] == "docs/decisions/evidence/q07-butterworth-native/evidence.json"
+    original = (pytestconfig.rootpath / baseline["path"]).read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(original).hexdigest() == baseline["git_lf_sha256"]
+    keys = [(r["actual_git_revision"], r["executable"]["version"], c["headless_job"]["job_id"])
+            for r in data["runs"] + history for c in r["cases"]]
+    assert len(set(keys)) == len(keys) == 80
+    digests = {c["headless_job"]["engine_receipt_sha256"] for r in data["runs"] for c in r["cases"]}
+    assert len(digests) == 40
     assert {r["executable"]["version"] for r in data["runs"]} == {"4.10", "4.13"}
     expected = set(itertools.product(
         ["short_impulse", "sine_mix", "offset_step", "impact_ringdown"], [60, 600], ["s", "ms"]))

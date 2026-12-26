@@ -113,8 +113,12 @@ def verify_batch(folder, scl, commands=None, *, exe=None):
     echoed = [*expected[:2], "ac", *expected[2:]]
     if commands is not None:
         index = echoed.index(nc.run_script("field.scl", "scl")) + 1
-        field_id = 5101 if "SCLFringeDCToModel(NODE," in scl else 5100
-        echoed[index:index] = [f"{body[0]};fringe {field_id};pfringe;", nc.averaging("none")]
+        imports = re.findall(r"^SCLFringeDCToModel\((NODE|SHELL|SOLID),([01]),n,v,", scl, re.MULTILINE)
+        require(len(imports) == 1, "Ambiguous custom fringe import")
+        domain, avg_opt = imports[0]
+        field_id = 5101 if domain == "NODE" else 5100
+        initial = "range avgfrng node" if avg_opt == "1" else nc.averaging("none")
+        echoed[index:index] = [f"{body[0]};fringe {field_id};pfringe;", initial]
     require(commands_seen == echoed, "Native command echo differs from the staged program")
     return proc["capabilities"]["file_version"]
 

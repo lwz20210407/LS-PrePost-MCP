@@ -1,0 +1,1991 @@
+{
+  "sources": {
+    "bolt": {
+      "source": "https://github.com/9AE52/editOpeniGame/tree/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit",
+      "files": 103,
+      "d3plot_sha256": "4a714925610f4d8dc1e5edbdabec646aa060614d3de1980f72af19916299a4eb",
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b"
+    },
+    "projectile": {
+      "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/result_files/d3plot_projectile/d3plot",
+      "files": 17,
+      "d3plot_sha256": "743d026b2b4e76830079dae0b5e65971a6e90db6254ff595eebca5902790e398",
+      "family_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da"
+    },
+    "ansys-solid": {
+      "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/result_files/d3plot/d3plot",
+      "files": 3,
+      "d3plot_sha256": "cc9285f3d2dff1ac5ee52eeabe5b4fe9d8ec5a8fe3aed83470333c01087ea3c4",
+      "family_sha256": "37e644192e7d55516c8cba73d64cd6aed8a4549283f44685c01485e5a8e33b53"
+    },
+    "solid-int": {
+      "source": "https://raw.githubusercontent.com/open-lasso-python/lasso-python/3ceef6c7a8700afa03c6ffb852dd42d6a12bf676/test/test_data/d3plot_solid_int/d3plot",
+      "files": 23,
+      "d3plot_sha256": "6f9b0f9bdf910809f06d94c11067b0f27225e312c1d6cc553e6554449e350a04",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf"
+    },
+    "uqpy": {
+      "source": "https://raw.githubusercontent.com/chiaraf10/uqpy_test/46f7206dd52c1d60e83e1abc8d81b9a2193bb3f4/dyna_test_2023_03_08_01_53_113621/run_0/InputFiles/d3plot",
+      "files": 3,
+      "d3plot_sha256": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8"
+    }
+  },
+  "runs": [
+    {
+      "file_version": "4.10.0.1",
+      "job_id": "bf99a5917806471ea1019e787fbf8234",
+      "case": "ansys-solid",
+      "quantity": "von_mises",
+      "state": 22,
+      "sha256": "062c97028b169707be9ca921d18b53633dd252a6aa60d2a19a2dbcd5f6095391",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "von_mises",
+        "result_name": "Von Mises stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "37e644192e7d55516c8cba73d64cd6aed8a4549283f44685c01485e5a8e33b53",
+      "collection": "q02-solid-fringe"
+    },
+    {
+      "file_version": "4.10.0.1",
+      "job_id": "f39ab2008fe2491f8615531cf0daa375",
+      "case": "bolt",
+      "quantity": "von_mises",
+      "state": 102,
+      "sha256": "2c4ffe35d856af237f8716f65011d9411ff6b06031f75ef206e18cbd0b13fe55",
+      "labels": {
+        "status": "named",
+        "source": "Bolted Connection Type b",
+        "observed": "Bolted Connection Type b",
+        "quantity": "von_mises",
+        "result_name": "Von Mises stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "projectile",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "collection": "q02-solid-fringe"
+    },
+    {
+      "file_version": "4.10.0.1",
+      "job_id": "eaaf7d25a191404d8656470a74a49f78",
+      "case": "projectile",
+      "quantity": "von_mises",
+      "state": 16,
+      "sha256": "1d1ea51420cbd0303533329cf56a6cd6b4c99cdaf17dc4d1862dacbfbb159a18",
+      "labels": {
+        "status": "named",
+        "source": "Projectile Penetrating Plate",
+        "observed": "Projectile Penetrating Plate",
+        "quantity": "von_mises",
+        "result_name": "Von Mises stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da",
+      "collection": "q02-solid-fringe"
+    },
+    {
+      "file_version": "4.11.0.1",
+      "job_id": "804665db894d4aa18543bc2f80275ab8",
+      "case": "ansys-solid",
+      "quantity": "von_mises",
+      "state": 22,
+      "sha256": "f4780c0ec0d65b700fb511eeafa6e0aa4b90b50dfbb8e0e3b866a5ab4e311e01",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "von_mises",
+        "result_name": "Von Mises stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "37e644192e7d55516c8cba73d64cd6aed8a4549283f44685c01485e5a8e33b53",
+      "collection": "q02-solid-fringe"
+    },
+    {
+      "file_version": "4.11.0.1",
+      "job_id": "93f3811f87514a969f33ab44d0be3e3c",
+      "case": "bolt",
+      "quantity": "von_mises",
+      "state": 102,
+      "sha256": "26af4c181175154026e73921f24fdb017db3c17dfcb85ec6989dd8d32f8e20fa",
+      "labels": {
+        "status": "named",
+        "source": "Bolted Connection Type b",
+        "observed": "Bolted Connection Type b",
+        "quantity": "von_mises",
+        "result_name": "Von Mises stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "projectile",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "collection": "q02-solid-fringe"
+    },
+    {
+      "file_version": "4.11.0.1",
+      "job_id": "48fa3533973d4d1082da34e156cb6f7c",
+      "case": "projectile",
+      "quantity": "von_mises",
+      "state": 16,
+      "sha256": "d10b8f7ba22ad7703dd3537b20ac93a924d88776f9b2e8b1b62a5e6f517bdc00",
+      "labels": {
+        "status": "named",
+        "source": "Projectile Penetrating Plate",
+        "observed": "Projectile Penetrating Plate",
+        "quantity": "von_mises",
+        "result_name": "Von Mises stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da",
+      "collection": "q02-solid-fringe"
+    },
+    {
+      "file_version": "4.12.0.1",
+      "job_id": "b8f87cc904c3496caa131098843f965c",
+      "case": "ansys-solid",
+      "quantity": "von_mises",
+      "state": 22,
+      "sha256": "0a4f4e46be9449da904398938dc39842cbaabd14f85fb1d77f6a474128c37c60",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "von_mises",
+        "result_name": "Von Mises stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "37e644192e7d55516c8cba73d64cd6aed8a4549283f44685c01485e5a8e33b53",
+      "collection": "q02-solid-fringe"
+    },
+    {
+      "file_version": "4.12.0.1",
+      "job_id": "3cb21285fa3341099108bfc101f8c326",
+      "case": "bolt",
+      "quantity": "von_mises",
+      "state": 102,
+      "sha256": "ceb56635d2d305ccee1772922c294907913779d9e4b6d79c63ea25cfcb7afe66",
+      "labels": {
+        "status": "named",
+        "source": "Bolted Connection Type b",
+        "observed": "Bolted Connection Type b",
+        "quantity": "von_mises",
+        "result_name": "Von Mises stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "projectile",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "collection": "q02-solid-fringe"
+    },
+    {
+      "file_version": "4.12.0.1",
+      "job_id": "25bc85662d8441a3b475cc1e718f6492",
+      "case": "projectile",
+      "quantity": "von_mises",
+      "state": 16,
+      "sha256": "801c9587395a911e67f39cb8d170b8b9a299447d486ae054a8eb818235694485",
+      "labels": {
+        "status": "named",
+        "source": "Projectile Penetrating Plate",
+        "observed": "Projectile Penetrating Plate",
+        "quantity": "von_mises",
+        "result_name": "Von Mises stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da",
+      "collection": "q02-solid-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "4260bff2d5b1464e8d6675983c732678",
+      "case": "ansys-solid",
+      "quantity": "von_mises",
+      "state": 22,
+      "sha256": "855a69a977b170964224e4aa60d27fd481ecc5aaf5d654b061916877d5edd901",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "von_mises",
+        "result_name": "Von Mises stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "37e644192e7d55516c8cba73d64cd6aed8a4549283f44685c01485e5a8e33b53",
+      "collection": "q02-solid-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "ae3b6b6f0e00466bbe5146fa6c5ca742",
+      "case": "bolt",
+      "quantity": "von_mises",
+      "state": 102,
+      "sha256": "2ce4d92ca8bf12e680fdebda0dd338dd72cd436ee520587fc8f86f1ec93d3834",
+      "labels": {
+        "status": "named",
+        "source": "Bolted Connection Type b",
+        "observed": "Bolted Connection Type b",
+        "quantity": "von_mises",
+        "result_name": "Von Mises stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "projectile",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "collection": "q02-solid-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "7d8dca084f414449b6b6c62108f5dd54",
+      "case": "bolt",
+      "quantity": "von_mises",
+      "state": 60,
+      "sha256": "4a8c1a4e0d8c8c309806f870f7913b14a3319bfbb51b182c4123af4ba9113666",
+      "labels": {
+        "status": "named",
+        "source": "Bolted Connection Type b",
+        "observed": "Bolted Connection Type b",
+        "quantity": "von_mises",
+        "result_name": "Von Mises stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "projectile",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "collection": "q02-solid-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "73cb59f482694641b1797c5dad7d8ba7",
+      "case": "bolt",
+      "quantity": "von_mises",
+      "state": 76,
+      "sha256": "98846bccc1b0ec0aba5368c5863853642632042d0914811646b63dce39c46282",
+      "labels": {
+        "status": "named",
+        "source": "Bolted Connection Type b",
+        "observed": "Bolted Connection Type b",
+        "quantity": "von_mises",
+        "result_name": "Von Mises stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "projectile",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "collection": "q02-solid-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "67fb1db59a05460ca1efb6a4781e07b4",
+      "case": "projectile",
+      "quantity": "von_mises",
+      "state": 15,
+      "sha256": "a917b0db7a2e3275bd65adc28a6ba330a3ed361e1116d5982d2d50e47d494469",
+      "labels": {
+        "status": "named",
+        "source": "Projectile Penetrating Plate",
+        "observed": "Projectile Penetrating Plate",
+        "quantity": "von_mises",
+        "result_name": "Von Mises stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da",
+      "collection": "q02-solid-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "f9f13d5ce66246a1a6e247b805ad2235",
+      "case": "projectile",
+      "quantity": "von_mises",
+      "state": 16,
+      "sha256": "5353fc547fbb39c8eb1949a4c76b7375382353c857099a1b686605de0ffce852",
+      "labels": {
+        "status": "named",
+        "source": "Projectile Penetrating Plate",
+        "observed": "Projectile Penetrating Plate",
+        "quantity": "von_mises",
+        "result_name": "Von Mises stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da",
+      "collection": "q02-solid-fringe"
+    },
+    {
+      "file_version": "4.11.0.1",
+      "job_id": "9975849c36744def85a8f77f4c57a631",
+      "case": "solid-int",
+      "quantity": "stress_x",
+      "state": 22,
+      "sha256": "a6871aed104c074d714101399bfc455d477978fbefd97266663ef469dd97870e",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.11.0.1",
+      "job_id": "b941c1393f5d43238c3f76b3d1b0e951",
+      "case": "solid-int",
+      "quantity": "stress_x",
+      "state": 22,
+      "sha256": "d66c41c852fadb5f42fb0a72f9cf99aaa7b164ddef7bd27e34d62435be6098f5",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.11.0.1",
+      "job_id": "22096cc7ba52470793ede1fa7838e164",
+      "case": "solid-int",
+      "quantity": "stress_x",
+      "state": 22,
+      "sha256": "847d0350f36273229b5cda54084772193e27cab027f55b68d3ba114a567b1f06",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.12.0.1",
+      "job_id": "0dee6430b0a44854a09ff88062875a5a",
+      "case": "solid-int",
+      "quantity": "stress_x",
+      "state": 22,
+      "sha256": "dddccb97f973d607f234a2c015569ba73ef546661ed4084f26650e130e6a3430",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.12.0.1",
+      "job_id": "7b1a0462e24c4997a9b199bae5495cc9",
+      "case": "solid-int",
+      "quantity": "stress_x",
+      "state": 22,
+      "sha256": "d7e0a91899a96ce37c22e974a39ef24c798484a7aa17a078258799133ef59f36",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.12.0.1",
+      "job_id": "49bca0a2621947128a37dba4bd6076fa",
+      "case": "solid-int",
+      "quantity": "stress_x",
+      "state": 22,
+      "sha256": "27b7c15fa92312e86d6f1acb41a7bacf05b9f5d36521ff3e8d50329ac0f0ea22",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.10.0.1",
+      "job_id": "c3c164b1f60a498eb56db9d265582042",
+      "case": "solid-int",
+      "quantity": "stress_x",
+      "state": 22,
+      "sha256": "cb06805e39e963198ef6f8e29431c4492fec6cb7cfd05a3598d8a2465b7531d2",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.10.0.1",
+      "job_id": "10383affafd643a5918cb0045c2658c8",
+      "case": "solid-int",
+      "quantity": "stress_x",
+      "state": 22,
+      "sha256": "27b04252213bd4b9222ca1c8de51b3e2421582119a7ae0a7ee22f654b5ef7074",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.10.0.1",
+      "job_id": "6ccd82cfd5e1418ab78f50fdd1c3ccfc",
+      "case": "solid-int",
+      "quantity": "stress_x",
+      "state": 22,
+      "sha256": "2e1bb121c9f5b8b6f61e7061ed956479615fc29035ed001a3501ac0bf906bcc4",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.10.0.1",
+      "job_id": "ae9ae96c3307484dbc693407c68ae30c",
+      "case": "uqpy",
+      "quantity": "stress_x",
+      "state": 40,
+      "sha256": "8d94e9978654dcf6ba9847beac40839ec14218682bc9e07ee4e05a3578d30554",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.10.0.1",
+      "job_id": "5979a82ab0c74eaa9b7779b94f7af791",
+      "case": "uqpy",
+      "quantity": "stress_x",
+      "state": 40,
+      "sha256": "a5965100775f4249d198925552c8d369ddc3ed07e3851f06afee5794f757e905",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.10.0.1",
+      "job_id": "ccc0a8987527426ea287330ba5fd5f59",
+      "case": "uqpy",
+      "quantity": "stress_x",
+      "state": 40,
+      "sha256": "b190fadfa881280dcdc8b5c26ec531f562545f3f96c451b116b6918e5cf473d5",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.11.0.1",
+      "job_id": "660cf6a3794841749262414f04a53bba",
+      "case": "uqpy",
+      "quantity": "stress_x",
+      "state": 40,
+      "sha256": "dbaccaaad84fae55e405480b955554ef2f8a1faa80307e2dbd464fc2ba801876",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.11.0.1",
+      "job_id": "23b8f313e1ef4622b1097efc8e0919fb",
+      "case": "uqpy",
+      "quantity": "stress_x",
+      "state": 40,
+      "sha256": "ab1987199da1f2a3a1d5c9e4658632803c9ff5a4c7655e8500256e0b579e8b91",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.11.0.1",
+      "job_id": "89f9903783654e5b9bc0afd5ad5a4f14",
+      "case": "uqpy",
+      "quantity": "stress_x",
+      "state": 40,
+      "sha256": "fc76c6126e49e5e8c2f0d944bcb4a3fbc0efb0ea9b5881eddb89700737b3ef5e",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.12.0.1",
+      "job_id": "3f1e40d1be0b4893b41d1e0882205ebb",
+      "case": "uqpy",
+      "quantity": "stress_x",
+      "state": 40,
+      "sha256": "7e71631f10f364a38f02eea71f36dc903e727c87b27a9df88afb0e168a3647d2",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.12.0.1",
+      "job_id": "73dd44836ebb430286987ae4d0578652",
+      "case": "uqpy",
+      "quantity": "stress_x",
+      "state": 40,
+      "sha256": "965f6268dd41c90f24ff7b83a5b4ef00caf7db7df9ce2b513deb401c84b7a3ae",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.12.0.1",
+      "job_id": "ee7b75e9529d4309b8003fe935672715",
+      "case": "uqpy",
+      "quantity": "stress_x",
+      "state": 40,
+      "sha256": "93c80ae895913347ecd61c47ed526e78149117aca586852782d5b7bdf32c1630",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "cbf1cbebb09947eeadbbecf3850af966",
+      "case": "solid-int",
+      "quantity": "stress_x",
+      "state": 22,
+      "sha256": "b337db0013ae1de16b55bc6908d9a8bd6663b629d8c9b3c088eb7de3e93105b6",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "27075e9f797c4959b016041640e00f23",
+      "case": "solid-int",
+      "quantity": "stress_x",
+      "state": 22,
+      "sha256": "e2ef56cfd4f0bf6c1734a4c89e18f6767a2df870b732d0d8632b3ec9445f115f",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "c2d872d11642472994c74cbf5341ae2f",
+      "case": "solid-int",
+      "quantity": "stress_x",
+      "state": 22,
+      "sha256": "22643c18291950934d58aa1427885e9f2a1a85d2b4abfd1a5628a4f0598571ff",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "d44005540a7641c3ad0906a9fc1afb7c",
+      "case": "uqpy",
+      "quantity": "stress_x",
+      "state": 40,
+      "sha256": "3b86b61028ccb5f8a6eb430089989cc4ef64238ca588b7c55aaa7024dba81f4f",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "822da6e23c0e4f5287063a05fb467eaf",
+      "case": "uqpy",
+      "quantity": "stress_x",
+      "state": 40,
+      "sha256": "a17af69f400b8c3040b33677047d121e3acbbe5e88468c91f7ecc9a442159623",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "34cd0faf445247fbb84e6814cb900fff",
+      "case": "uqpy",
+      "quantity": "stress_x",
+      "state": 40,
+      "sha256": "33ee92ee3b23cc56b2d857d9a888354d97107bc47666cb2b9553f85cc4321032",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "ddd8329806c34f5d97cc931800200838",
+      "case": "solid-int",
+      "quantity": "effective_plastic_strain",
+      "state": 22,
+      "sha256": "5bc8c8e1f08b172a756a7494394d63a88905e60efff05532d28e842bf7e84b70",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "effective_plastic_strain",
+        "result_name": "effective plastic strain",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "5e42443ec9624d56a3eed5487d3a7d9d",
+      "case": "solid-int",
+      "quantity": "effective_plastic_strain",
+      "state": 22,
+      "sha256": "46604462a205e4fb3bc98a70c5225673db1aad0ebfb25bd8394f3ecb30cbcfc2",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "effective_plastic_strain",
+        "result_name": "effective plastic strain",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "146d1f2d368a4edaa422f7c752074837",
+      "case": "solid-int",
+      "quantity": "effective_plastic_strain",
+      "state": 22,
+      "sha256": "690cc7e650e1ae34d8107b2dd5e9dfe6392b4ca57853e57ebee757828c9ada01",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "effective_plastic_strain",
+        "result_name": "effective plastic strain",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "6a4013861c1241b4b34b4249a77dbf5d",
+      "case": "ansys-solid",
+      "quantity": "effective_plastic_strain",
+      "state": 22,
+      "sha256": "bfd7f3790efbc613f0182d52694f97235fb7d7af4db0d2d9574a9ec09068cdb3",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "effective_plastic_strain",
+        "result_name": "effective plastic strain",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "37e644192e7d55516c8cba73d64cd6aed8a4549283f44685c01485e5a8e33b53",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "97a257d440b847dfbe84ea160c636e1f",
+      "case": "ansys-solid",
+      "quantity": "mean_stress",
+      "state": 22,
+      "sha256": "be9f97d94bc5e4b5321baab89f3c722ec77524936b4930c5ec33c2c39b73d6ec",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "mean_stress",
+        "result_name": "mean stress",
+        "result_label_kind": "derived"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "37e644192e7d55516c8cba73d64cd6aed8a4549283f44685c01485e5a8e33b53",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "e28e0843646f472ca9b3df7213928e8d",
+      "case": "ansys-solid",
+      "quantity": "pressure",
+      "state": 22,
+      "sha256": "33c545613025142e05b3109340dae18b52a272fb68fe2b7d72829346ff136625",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "pressure",
+        "result_name": "pressure",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "37e644192e7d55516c8cba73d64cd6aed8a4549283f44685c01485e5a8e33b53",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "f49bb95da1954aa586494adacf91938b",
+      "case": "ansys-solid",
+      "quantity": "stress_x",
+      "state": 22,
+      "sha256": "c25fa47ea4fdca15f0f42566cae3a0275bebd0c822513cc4031851e6cfdad689",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "37e644192e7d55516c8cba73d64cd6aed8a4549283f44685c01485e5a8e33b53",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "67b5f6e0a39447cfbb960c7528c713d7",
+      "case": "ansys-solid",
+      "quantity": "stress_xy",
+      "state": 22,
+      "sha256": "1b26a7de2a25faa7784676730de60281515845758e304819c92b87b33d298ab3",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_xy",
+        "result_name": "xy-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "37e644192e7d55516c8cba73d64cd6aed8a4549283f44685c01485e5a8e33b53",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "e2c4132329354d85aa127a5827722345",
+      "case": "ansys-solid",
+      "quantity": "stress_y",
+      "state": 22,
+      "sha256": "6b6e2970d4a22f20c1ec6d56e7c7f56e2897830a93144ba937f4d43aa5713371",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_y",
+        "result_name": "y-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "37e644192e7d55516c8cba73d64cd6aed8a4549283f44685c01485e5a8e33b53",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "b0950519223a4bc084680e0c62348378",
+      "case": "ansys-solid",
+      "quantity": "stress_yz",
+      "state": 22,
+      "sha256": "f65c3e447c8152c9ca0602961f7f7bb0a25a2e925de940e149e04d0898df2ab6",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_yz",
+        "result_name": "yz-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "37e644192e7d55516c8cba73d64cd6aed8a4549283f44685c01485e5a8e33b53",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "ad557b7f032d4519abeb21ef29455b70",
+      "case": "ansys-solid",
+      "quantity": "stress_z",
+      "state": 22,
+      "sha256": "8645255b136109c2b6a2a8ab5d35ae1d737a8f278ad86b22970d015f69a866e9",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_z",
+        "result_name": "z-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "37e644192e7d55516c8cba73d64cd6aed8a4549283f44685c01485e5a8e33b53",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "ca871f2ffab44ee291ce4fd8e961c18b",
+      "case": "ansys-solid",
+      "quantity": "stress_zx",
+      "state": 22,
+      "sha256": "ae0fcb1488358c66bae0961572af7abf6a7d407665e4f0f6251feae7c24f3b02",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_zx",
+        "result_name": "zx-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "37e644192e7d55516c8cba73d64cd6aed8a4549283f44685c01485e5a8e33b53",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "918ceb4ccba848a8a48c529757675c86",
+      "case": "ansys-solid",
+      "quantity": "von_mises",
+      "state": 22,
+      "sha256": "855a69a977b170964224e4aa60d27fd481ecc5aaf5d654b061916877d5edd901",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "von_mises",
+        "result_name": "Von Mises stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "37e644192e7d55516c8cba73d64cd6aed8a4549283f44685c01485e5a8e33b53",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "6699a5771a6047499ec516f7d694b533",
+      "case": "uqpy",
+      "quantity": "mean_stress",
+      "state": 40,
+      "sha256": "f20bc53543aa0378dd292d53ac05e56074c3b16faffc44a37b2eb112d329385f",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "mean_stress",
+        "result_name": "mean stress",
+        "result_label_kind": "derived"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "c1bcc4a841a64f3f96da592f8d91015a",
+      "case": "uqpy",
+      "quantity": "pressure",
+      "state": 40,
+      "sha256": "6411939a0f6d2f20fe4a338370877ef890947073d3a2161953f5ed87d3f45270",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "pressure",
+        "result_name": "pressure",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "ccb827e3652f4cf69355da0623676555",
+      "case": "uqpy",
+      "quantity": "stress_x",
+      "state": 40,
+      "sha256": "3b86b61028ccb5f8a6eb430089989cc4ef64238ca588b7c55aaa7024dba81f4f",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "12fdaaa6363b4377acf4b2c4c717ee4e",
+      "case": "uqpy",
+      "quantity": "stress_xy",
+      "state": 40,
+      "sha256": "91e951120e522801a12cfe1b9df0411e69ee781eba0b30cc46710b71d005e9fc",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_xy",
+        "result_name": "xy-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "3da62d89f1d44946ac656630e14460fc",
+      "case": "uqpy",
+      "quantity": "stress_y",
+      "state": 40,
+      "sha256": "9c6dbc393db2b28e6913d58eb650ad05db151d0531f61d57af0f4cc35e3b419d",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_y",
+        "result_name": "y-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "3f7ed6aec2754b6bb72ddc03b9805e2c",
+      "case": "uqpy",
+      "quantity": "stress_yz",
+      "state": 40,
+      "sha256": "ecfb77078af4518046b93f0dadb7863b79af064eed5eca8a1318eb445c3f599c",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_yz",
+        "result_name": "yz-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "0b389550882d44799df4d87e8c1d8e23",
+      "case": "uqpy",
+      "quantity": "stress_z",
+      "state": 40,
+      "sha256": "dd1d73c9a7850f378d7dfbe6d85d86abbae32e331f0ea28e5f5af425c222774c",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_z",
+        "result_name": "z-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "d0e831082405426894aa735a66a65986",
+      "case": "uqpy",
+      "quantity": "stress_zx",
+      "state": 40,
+      "sha256": "f2c5fc1a6c1e9ed87e9c84e7fc86a298fcaf48020336139d9b9d1b3b0601ba52",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_zx",
+        "result_name": "zx-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "448d03d21cd040dbb83cf52f574426eb",
+      "case": "uqpy",
+      "quantity": "von_mises",
+      "state": 40,
+      "sha256": "460c442f609e1335560dd9fcd8e16203e1436fbb5969f6123a8b7f753678981e",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "von_mises",
+        "result_name": "Von Mises stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "00d1e13d12304f21a15f4001402e0bca",
+      "case": "uqpy",
+      "quantity": "stress_x",
+      "state": 39,
+      "sha256": "c26e1a8c3731eeba810be6904eb0b75b1a86ba4cca73798418d87a91a646342e",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "c1b8d6794b484555a465873b239e22fe",
+      "case": "uqpy",
+      "quantity": "stress_y",
+      "state": 39,
+      "sha256": "a7622fa3f7a6c700a368225c1273e05473ecc823eef24789164b23e2a7d57d85",
+      "labels": {
+        "status": "empty_source_placeholder",
+        "source": "",
+        "observed": null,
+        "quantity": "stress_y",
+        "result_name": "y-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "solid-int"
+      ],
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.10.0.1",
+      "job_id": "368a2ba27fc44223bf73cf610a219b31",
+      "case": "solid-int",
+      "quantity": "disp_z",
+      "state": 19,
+      "sha256": "22339420324bc6bfa7207069713cac2450f183ce6b750c75389458778a535643",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "disp_z",
+        "result_name": "z-displacement",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.10.0.1",
+      "job_id": "a97515619b0b4a84a4e23d45419b4842",
+      "case": "solid-int",
+      "quantity": "disp_magnitude",
+      "state": 22,
+      "sha256": "5c0aaced066c5a1daed5de715e6f46d06bcb2d709ba53ef7c4781367c2ddc1a4",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "disp_magnitude",
+        "result_name": "result displacement",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.10.0.1",
+      "job_id": "9c912d300e0542fea19e7e06b16179f3",
+      "case": "solid-int",
+      "quantity": "velo_z",
+      "state": 22,
+      "sha256": "92feaf90c55a52101b0957f41a570ca8682cf3c50e09588717cc4734894b58d5",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "velo_z",
+        "result_name": "z-velocity",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.11.0.1",
+      "job_id": "3d9794ad5f3744cfb25de9e772b80a08",
+      "case": "solid-int",
+      "quantity": "disp_z",
+      "state": 19,
+      "sha256": "26216c690868843435da9f7d6758e1c3d40a7f1dc14858ae48ae4c34b5f0ac00",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "disp_z",
+        "result_name": "z-displacement",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.11.0.1",
+      "job_id": "18035c1114ac4210abc2b0ae4bcb523a",
+      "case": "solid-int",
+      "quantity": "disp_magnitude",
+      "state": 22,
+      "sha256": "a92094f41c379bba6abc95848e20678e689c0a73c76cfb6e2551ac51ef836bbf",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "disp_magnitude",
+        "result_name": "result displacement",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.11.0.1",
+      "job_id": "4a389c6eb674481db4342620d9c2d592",
+      "case": "solid-int",
+      "quantity": "velo_z",
+      "state": 22,
+      "sha256": "573144c7be02b7dd2e302296d37c45fa4aa6cca7bbc5329ea9ee38c9b55b4366",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "velo_z",
+        "result_name": "z-velocity",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.12.0.1",
+      "job_id": "fae402fb25764f6ea635a96d46714144",
+      "case": "solid-int",
+      "quantity": "disp_z",
+      "state": 19,
+      "sha256": "273ba5e25068e6d1f52f0cc32be3749e9aa1350261e4030038e54ad8bb9304a6",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "disp_z",
+        "result_name": "z-displacement",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.12.0.1",
+      "job_id": "35314ceff20e49a1bb9dc3aca56ba30b",
+      "case": "solid-int",
+      "quantity": "disp_magnitude",
+      "state": 22,
+      "sha256": "92bb307668bb7707a3714c0fb23876b6a51bfc703ed37f7af4d4d54199651f14",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "disp_magnitude",
+        "result_name": "result displacement",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.12.0.1",
+      "job_id": "03aad2313fa84cbca7f9148b9f021c64",
+      "case": "solid-int",
+      "quantity": "velo_z",
+      "state": 22,
+      "sha256": "6c3689fbda091f111a98627d9c876f82259bccbc596191319c1a8b58e48dfa6e",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "velo_z",
+        "result_name": "z-velocity",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "262eb9d5798e4a708a637966a57c589e",
+      "case": "solid-int",
+      "quantity": "disp_z",
+      "state": 19,
+      "sha256": "de4627005458e1dec8b404b679f5a0fda6fa72c2c3c2580ce24dd6428b4f57d5",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "disp_z",
+        "result_name": "z-displacement",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "8f891cf9cfe34d2e80da9217e9f5f152",
+      "case": "solid-int",
+      "quantity": "disp_magnitude",
+      "state": 22,
+      "sha256": "0891f591f49caec75964d66a0315fef946687902c23ef9e4cb988f559d37fe6b",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "disp_magnitude",
+        "result_name": "result displacement",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "18e149851a8a4c0d83207d1cab536890",
+      "case": "solid-int",
+      "quantity": "velo_z",
+      "state": 22,
+      "sha256": "7802804ef62e7026b753cc8d2a6472a4381a240ab1b4b982df46c7a37576c82b",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "velo_z",
+        "result_name": "z-velocity",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "q02-shell-fringe"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "5920810b68274d8c8bf2060cc8ca85c6",
+      "case": "bolt",
+      "quantity": "thickness",
+      "state": 102,
+      "sha256": "b8af7a82f667bc51e0929907d4a26a89c83e7f33f8b05532e3d3aadb7fe98fd9",
+      "labels": {
+        "status": "named",
+        "source": "Bolted Connection Type b",
+        "observed": "Bolted Connection Type b",
+        "quantity": "thickness",
+        "result_name": "shell thickness",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "projectile",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "collection": "guard"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "a9c0a31df55148609b7f7627da9754a6",
+      "case": "solid-int",
+      "quantity": "velo_z",
+      "state": 22,
+      "sha256": "7802804ef62e7026b753cc8d2a6472a4381a240ab1b4b982df46c7a37576c82b",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "velo_z",
+        "result_name": "z-velocity",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "guard"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "a1bc24c67c114863a8e1f6430ea6cfaf",
+      "case": "solid-int",
+      "quantity": "stress_x",
+      "state": 22,
+      "sha256": "16b494fc4c726a6faaf141d8970ec8f99d2fbbd290c18b2d7f15dc94964b7dce",
+      "labels": {
+        "status": "named",
+        "source": "50 percent rund",
+        "observed": "50 percent rund",
+        "quantity": "stress_x",
+        "result_name": "x-stress",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "bolt",
+        "projectile",
+        "uqpy"
+      ],
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "collection": "guard"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "66fdab03e33c4eb1ae82f81bb76ba408",
+      "case": "bolt",
+      "quantity": "thickness",
+      "state": 102,
+      "sha256": "119e4e5934997daef0e977d99784784cb3fa62d32354976e6ffa3db960b86167",
+      "labels": {
+        "status": "named",
+        "source": "Bolted Connection Type b",
+        "observed": "Bolted Connection Type b",
+        "quantity": "thickness",
+        "result_name": "shell thickness",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "projectile",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "collection": "q02-shell-thickness"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "d7911d02f6d04237b53ed423a68365ec",
+      "case": "bolt",
+      "quantity": "thickness",
+      "state": 102,
+      "sha256": "8521ce096bb8aae1cdf23367cf1ccc0ac939c2c2e70bf1bc60e04a6c903a65de",
+      "labels": {
+        "status": "named",
+        "source": "Bolted Connection Type b",
+        "observed": "Bolted Connection Type b",
+        "quantity": "thickness",
+        "result_name": "shell thickness",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "projectile",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "collection": "q02-shell-thickness"
+    },
+    {
+      "file_version": "4.10.0.1",
+      "job_id": "b7aa24ca02444d4ab6859ac340fe99de",
+      "case": "bolt",
+      "quantity": "thickness",
+      "state": 102,
+      "sha256": "c45890a4cd4b29a48d9c5f06cde0fdaecad0d23a176da45c4082a565a6147241",
+      "labels": {
+        "status": "named",
+        "source": "Bolted Connection Type b",
+        "observed": "Bolted Connection Type b",
+        "quantity": "thickness",
+        "result_name": "shell thickness",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "projectile",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "collection": "q02-shell-thickness"
+    },
+    {
+      "file_version": "4.11.0.1",
+      "job_id": "dcb6c48867b24dec942f09c591a2cf0a",
+      "case": "bolt",
+      "quantity": "thickness",
+      "state": 102,
+      "sha256": "8df12478e24ba19e2cd73c4b4f7673a0c105fdb225d398843e9a2c7977701aed",
+      "labels": {
+        "status": "named",
+        "source": "Bolted Connection Type b",
+        "observed": "Bolted Connection Type b",
+        "quantity": "thickness",
+        "result_name": "shell thickness",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "projectile",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "collection": "q02-shell-thickness"
+    },
+    {
+      "file_version": "4.12.0.1",
+      "job_id": "6bdd0ee6696f4f328b6c9c29f3954ef8",
+      "case": "bolt",
+      "quantity": "thickness",
+      "state": 102,
+      "sha256": "7b86bf3c1ef0fab2b90737c6dd6e6c7100736ba75e85dc4529fcd4f681f0e631",
+      "labels": {
+        "status": "named",
+        "source": "Bolted Connection Type b",
+        "observed": "Bolted Connection Type b",
+        "quantity": "thickness",
+        "result_name": "shell thickness",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "projectile",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "collection": "q02-shell-thickness"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "0f3fa904de8d4a2c85b236cb4fc8f2f1",
+      "case": "bolt",
+      "quantity": "thickness",
+      "state": 102,
+      "sha256": "b8af7a82f667bc51e0929907d4a26a89c83e7f33f8b05532e3d3aadb7fe98fd9",
+      "labels": {
+        "status": "named",
+        "source": "Bolted Connection Type b",
+        "observed": "Bolted Connection Type b",
+        "quantity": "thickness",
+        "result_name": "shell thickness",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "projectile",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "collection": "q02-shell-thickness"
+    },
+    {
+      "file_version": "4.13.0.1",
+      "job_id": "95fe79ad1fe44387a07936f5da156ac3",
+      "case": "bolt",
+      "quantity": "thickness",
+      "state": 77,
+      "sha256": "3861a3ee6283f1b30234e2c546b35366a1dc677b163552e24c65c79005e9c31d",
+      "labels": {
+        "status": "named",
+        "source": "Bolted Connection Type b",
+        "observed": "Bolted Connection Type b",
+        "quantity": "thickness",
+        "result_name": "shell thickness",
+        "result_label_kind": "native"
+      },
+      "refused_wrong_titles": [
+        "projectile",
+        "solid-int",
+        "uqpy"
+      ],
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "collection": "q02-shell-thickness"
+    }
+  ]
+}

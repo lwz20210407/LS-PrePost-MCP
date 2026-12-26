@@ -21,10 +21,10 @@ def test_current_named_native_evidence_binds_recorded_product_and_test_lf():
     assert evidence["current_source_snapshot"]["before_after_equal"] is True
     assert evidence["historical_counts_added_to_current"] is False
     revision = evidence["actual_capture_revision"]
-    assert revision == "7839b8b50921f477218a1d172d1c2895240c6ed4"
+    assert revision == "6101b1989e563b864760452e253db94e09db0b39"
     snapshot = evidence["current_source_snapshot"]
-    assert snapshot["file_count"] == 744
-    assert snapshot["sha256"] == "f9c4569b0c477d0475404160e0bb58438be74a28f6d0d2e8241030a7c1cad392"
+    assert snapshot["file_count"] == 814
+    assert snapshot["sha256"] == "86947fe726fc97f3d6d2ec9bf506fa0b42d2e6f8586d0ff412b35d420426897f"
     assert snapshot["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
     tracked = subprocess.check_output(["git", "ls-tree", "-r", revision], cwd=ROOT, text=True, timeout=15)
     blobs = {path: meta.split()[-1] for meta, path in (row.split("\t", 1) for row in tracked.splitlines())}
@@ -90,7 +90,27 @@ def test_new_spcforc_capture_preserves_the_original_profile_and_job_provenance()
     assert previous["actual_capture_revision"] == "abcf22023311222e9d8dcf0f75d475f5fe6831ae"
     assert previous["current_source_snapshot"]["file_count"] == 741
     assert previous["current_source_snapshot"]["sha256"] == "dcc4c8b6f8e1c2170039b92489b64cb3e8e3f96e56380502656da7c39b4ff2dd"
-    for newer, prior in ((data, previous), (previous, old)):
+    last = read_historical_ascii_evidence(ROOT, "spcforc_native_before_6101b19")
+    assert last["actual_capture_revision"] == "7839b8b50921f477218a1d172d1c2895240c6ed4"
+    assert last["current_source_snapshot"]["file_count"] == 744
+    assert last["current_source_snapshot"]["sha256"] == "f9c4569b0c477d0475404160e0bb58438be74a28f6d0d2e8241030a7c1cad392"
+    link = data["superseded_native_capture"]
+    assert link["path"] == "docs/decisions/evidence/q06-force-refresh/spcforc-native/evidence.json"
+    assert link["sha256_lf"] == "f763c03ecaed9968ff58ad3ebcab0c8f598b42f6a78eed61187aa6793dd41908"
+    for key in ("profile_observations", "public_sources", "tolerances", "historical_test_evidence",
+                "current_host_outcomes", "named_component_mapping", "admission", "owned_reproduction_assets"):
+        assert data[key] == last[key]
+    for field in ("test_source_identity", "supporting_source_identity"):
+        assert {s["path"]: s["sha256_lf"] for s in data[field]} == {s["path"]: s["sha256_lf"] for s in last[field]}
+    before = {s["path"]: s["sha256_lf"] for s in last["product_source_identity"]}
+    now = {s["path"]: s["sha256_lf"] for s in data["product_source_identity"]}
+    assert before.keys() == now.keys()
+    assert {path for path in now if now[path] != before[path]} == {"src/ls_prepost_mcp/native/commands.py"}
+    for current_case, prior_case in zip(data["current_cases"], last["current_cases"], strict=True):
+        for key in ("batch", "profile", "ordinal", "component", "kind", "host_status", "cpp_count",
+                    "printed_node_ids", "corpus_id", "controls", "exact_native_points", "host_error"):
+            assert current_case.get(key) == prior_case.get(key)
+    for newer, prior in ((data, last), (last, previous), (previous, old)):
         assert newer["superseded_native_capture"]["actual_git_revision"] == prior["actual_capture_revision"]
         assert newer["superseded_native_capture"]["included_in_current_counts"] is False
     assert data["profile_observations"] == previous["profile_observations"]
@@ -122,6 +142,9 @@ def test_new_spcforc_capture_preserves_the_original_profile_and_job_provenance()
 
     assert len(ids(data)) == len(ids(old)) == 60 and ids(data).isdisjoint(ids(old))
     assert len(ids(previous)) == 60 and ids(previous).isdisjoint(ids(old) | ids(data))
+    assert len(ids(last)) == 60 and ids(last).isdisjoint(ids(old) | ids(previous) | ids(data))
+    assert data["independent_readback"]["capture_receipt_sha256"] != last["independent_readback"]["capture_receipt_sha256"]
+    assert data["independent_readback"]["raw_file_index_sha256"] != last["independent_readback"]["raw_file_index_sha256"]
 
 
 def test_spcforc_independent_readback_binds_real_outputs_including_wrong_target_rejections():
