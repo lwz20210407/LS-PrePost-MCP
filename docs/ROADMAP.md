@@ -13,7 +13,7 @@
 | 碰撞结束时哪个存活单元的三轴度最高？ | [末态峰值与部件对照](decisions/evidence/a10-engineering-workflows/report.md)支持按已确认的用户 Part ID 限定范围，再导出该单元的等效应力时程 | 用相同状态、层和单位对照场量与云图。多存储点算例单独验证层对应关系 |
 | 接触力何时达到峰值，各方向的冲量多大？ | [接触力与截面力示例](decisions/evidence/q06-force-history/report.md)按实体和接触侧核对原始样点，输出交互曲线、峰值与冲量 | 真实四分片 binout 已核对接触 2 两侧各 1,000 行。下一步寻找同工况、同时间网格的单机结果做对照。保持截面参考系和力单位可追溯 |
 | 如何用一段建模记录生成不同尺寸的网格？ | [圆柱建模记录](decisions/evidence/a07-cylinder/report.md)支持更改半径、长度和网格分段，再核对尺寸、拓扑和朝向 | 从批处理记录扩展到手工录制，保留未识别的命令供复核 |
-| 如何给同一个模型设置一批不同的输出间隔？ | [九组输入](decisions/evidence/a09-output-interval/report.md)可按 CSV 生成、续跑，再[逐组重开和导出](decisions/evidence/a09-output-interval/native-readback.md)核对字段与网格 | [薄壁管初速度](decisions/evidence/a09-tube-speed/report.md)已按两张参数表核对含 INCLUDE 的模型。[壳厚与材料密度](decisions/evidence/a09-shell-design/report.md)支持五个字段联动修改、暂停和续跑。[二维参数矩阵](decisions/evidence/a09-shell-matrix/report.md)支持主机并发和名义面密度筛选。继续验证更多材料和截面 |
+| 如何给同一个模型设置一批不同的输出间隔？ | [九组输入](decisions/evidence/a09-output-interval/report.md)可按 CSV 生成、续跑，再[逐组重开和导出](decisions/evidence/a09-output-interval/native-readback.md)核对字段与网格 | [薄壁管初速度](decisions/evidence/a09-tube-speed/report.md)已按两张参数表核对含 INCLUDE 的模型。[壳厚与材料密度](decisions/evidence/a09-shell-design/report.md)支持五个字段联动修改、暂停和续跑。[二维参数矩阵](decisions/evidence/a09-shell-matrix/report.md)支持主机并发和名义面密度筛选。[控制与输出卡批量扫描](decisions/evidence/a09-model-recipes/report.md)可在同一张表中混用七种配方。继续验证更多材料和截面 |
 | 怎样从一个壳单元选中平滑相连的区域？ | [按特征角选择](decisions/evidence/g03-feature-angle/README.md)沿真实共享边扩展，按部件限定范围，逐批回查节点和单元 | 扩展至变形态并核对显隐和下游操作 |
 | 修改装配中的一张卡，会影响哪些零件？ | P01/P09 定位模型、引用和冲突，P02 按字段编辑，P11 验证副本的几何、引用和 Part 归属 | [共享子件影响范围](decisions/evidence/p11-shared-include/report.md)可查登记主文件和完整引用路径，四版逐根重开。[043、072 改参实测](decisions/evidence/p11-physical/report.md)已核对单元厚度、截面和材料号，待复核材料常数、载荷和接触。保留同类部件重号的拒绝路径 |
 
