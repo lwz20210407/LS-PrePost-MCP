@@ -24,7 +24,7 @@
 | 方向 | 目前可复查 | 下一批如何验收 |
 |---|---|---|
 | A05 原生宏 | [六个输入的单块回放](decisions/evidence/a05-replay/report.md)覆盖选节点、壳和部件，主机选块，原生解释参数 | 收集原件、许可和配套输入齐全的五个教程宏。先以同一文件的两个宏互换顺序，验证指定名称、默认参数、目标实体和副作用。再在安排好的会话窗口复核。保持三种执行路径分别计数 |
-| A08 配方与 A10 检索 | [节点量测](decisions/evidence/a08-measurements/report.md)和[部件与集合查询](decisions/evidence/a08-part-sets/report.md)可从 full、compact 发起。含[部件连接与距离](decisions/evidence/a08-interfaces/report.md)、[有序节点几何量](decisions/evidence/a08-geometry/report.md)、[跨状态量测](decisions/evidence/a08-motion/report.md)和[壳网格质量检查](decisions/evidence/a08-shell-quality/report.md)共 30 个配方有各自的 L2。三个部件查询已在四版[复验无效部件号与退出码](decisions/evidence/a08-part-guards/report.md) | [核对旧 JSON 的实际参数](decisions/evidence/a08-legacy-recipe-check/report.md)与[枚举安装资产](decisions/evidence/a08-installation-audit/report.md)。[基础配方四版复核](decisions/evidence/a08-base-recheck/report.md)已修复节点导出，并在批处理前拒绝有失败记录的启动方式。安装候选未计入 30 个 L2。继续核对其他旧模板和模型参数化 |
+| A08 配方与 A10 检索 | [节点量测](decisions/evidence/a08-measurements/report.md)和[部件与集合查询](decisions/evidence/a08-part-sets/report.md)可从 full、compact 发起。含[部件连接与距离](decisions/evidence/a08-interfaces/report.md)、[有序节点几何量](decisions/evidence/a08-geometry/report.md)、[跨状态量测](decisions/evidence/a08-motion/report.md)和[壳网格质量检查](decisions/evidence/a08-shell-quality/report.md)共 30 个配方有各自的 L2。三个部件查询已在四版[复验无效部件号与退出码](decisions/evidence/a08-part-guards/report.md) | [核对旧 JSON 的实际参数](decisions/evidence/a08-legacy-recipe-check/report.md)与[枚举安装资产](decisions/evidence/a08-installation-audit/report.md)。[基础配方四版复核](decisions/evidence/a08-base-recheck/report.md)已修复节点导出，并在批处理前拒绝有失败记录的启动方式。安装候选未计入 30 个 L2。[迁移旧手册的宽度模板](decisions/evidence/a08-legacy-box/report.md)已在四版生成并核对 mesh.k，继续核对其他旧模板和模型参数化 |
 | Q02 / Q03 / Q04 | [实体等效应力与删除掩码](decisions/evidence/q02-solid-fringe/report.md)和[分层壳、六应力分量及节点量](decisions/evidence/q02-shell-fringe/report.md)逐用户 ID 对照。两组壳结果另核对单元中心色阶和错位反例。用[六分量逐点匹配](decisions/evidence/q03-tensor-sampling/report.md)复核原生选择器，拒绝多解或无解。[八个工程量](decisions/evidence/q04-native-metrics/report.md)按用户编号对照原生张量并核对删除标记 | [壳厚度变化](decisions/evidence/q02-shell-thickness/report.md)已核对指定部件。[三种显示平均和模型标题](decisions/evidence/q02-fringe-display/report.md)已有四版对照。[统一场量出图客户端](decisions/evidence/q02-field-entry/report.md)已联查实测层号与默认 MinMax。继续补 MCP 入口和遮挡场景。核对每个请求的存储点、单位、状态、有效性、图上刻度和极值，保留无法建立对应的案例 |
 
 每批保留可公开的来源、输入摘要、预期值、逐版观测和至少一个可重复的错误对照。确认失败也能被发现后再扩展新变量。安装包、原始结果、PNG、原生日志和个人路径保留在本机。涉及会话的验收等待已安排的窗口，独立的批处理和离线测试继续。
@@ -64,10 +64,10 @@
 
 | 阶段 | 优先交付的用户流程 | 验收重点 |
 |---|---|---|
-| M1 基础能力 | I01/I03/I04 保证批处理失败可定位、会话不误重放。A05 区分原生宏与 cfile 展开。I05/A10 补真实 API、指南检索 | 4.13 主验证、4.12 补充、4.11 无图形和 4.10 子集分列。五个真实宏验证批处理和会话。调优前冻结独立题集，报告 Top-3 命中和出处。A08 有 17 个配方含各自 L2，见[部件与集合查询](decisions/evidence/a08-part-sets/report.md) |
+| M1 基础能力 | I01/I03/I04 保证批处理失败可定位、会话不误重放。A05 区分原生宏与 cfile 展开。I05/A10 补真实 API、指南检索 | 4.13 主验证、4.12 补充、4.11 无图形和 4.10 子集分列。五个真实宏验证批处理和会话。调优前冻结独立题集，报告 Top-3 命中和出处。A08 已有 30 个配方含各自 L2，见[配方复核](decisions/evidence/a08-base-recheck/report.md) |
 | M2 后处理 | Q01 确认结果身份和时间，Q03 提取场量，再以同一状态、层和单位核对 Q02 云图。Q05–Q07、Q12 串起力、位移与能量，[G04 配对单元识别](decisions/evidence/g04-paired-identify/report.md)核对几何与场量。G01、Q09 核对视图和动画 | 数值与原生读回对照，缺失量保留未知。I09 的八个参考解仅供判分，需另做真实 Agent 评测 |
 | M3 前处理 | [参考与变形选区对照](decisions/evidence/g03-selector-states/report.md)可传入 Q05。P01/P09 只读检查 → P02 按字段编辑 → P11 另存重开。再覆盖材料、集合、载荷、接触、网格、控制卡和运动副 | 未改文件逐字节保持，错误引用可定位，验证真实重开后的实体与物理归属。P06 用有穿透和无穿透的模型分别验证 |
-| M4 自动化与发布 | A07 [测距记录转配方](decisions/evidence/a07-recording/report.md)，A09 [50 组串行参数和续跑](decisions/evidence/a09-recipe-sweep/report.md)。A08 发布前补到至少 30 个各有原生用例的配方 | 批量执行补原生并发与模型改参，保持失败隔离、续跑和逐组可追踪。I09 补四题自动化，按原标准做 20 题双 Agent 评测 |
+| M4 自动化与发布 | A07 [测距记录转配方](decisions/evidence/a07-recording/report.md)，A09 [50 组串行参数和续跑](decisions/evidence/a09-recipe-sweep/report.md)。A08 发布前保持至少 30 个配方各有原生用例，补齐旧模板迁移 | 批量执行补原生并发与模型改参，保持失败隔离、续跑和逐组可追踪。I09 补四题自动化，按原标准做 20 题双 Agent 评测 |
 
 每批只针对一个可复现问题，记录旧版本失败、新版本结果和受影响的原生证据。PR 最新提交须通过五项 CI，改为 `done` 前须按项目约定独立审阅。GUI 与远程断开测试留给用户安排的窗口。v0.6 的新工具、R11 专项和自动派发均不列入首批。
 
