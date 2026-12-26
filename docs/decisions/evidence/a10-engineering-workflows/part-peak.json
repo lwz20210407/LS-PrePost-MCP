@@ -1,0 +1,166 @@
+{
+  "workflow_sha256_lf": "f8fd9e13c7842a76fd95d23aa0ee8612a4f9babbcd6973b7f260010d4fbc4329",
+  "host_only": true,
+  "checks": [
+    {
+      "case": "order-all",
+      "profile": "full",
+      "part_ids": null,
+      "state": 7,
+      "stored_points": 8,
+      "count": 16,
+      "part_id_scope": "stored_user_ids",
+      "peak": {
+        "value": 0.5794780667748806,
+        "id": 12,
+        "state": 7
+      },
+      "last_mises": 286.0324881760315,
+      "history": [
+        0.0,
+        8.061901084363202,
+        58.20665008481815,
+        169.50847967356387,
+        248.43716202692394,
+        276.6334586134716,
+        286.0324881760315
+      ],
+      "field_csv": "bd8635004aef413adc6fa2942bf4d4d36fd51a4ab950248ff85ed3475e6acad6",
+      "history_csv": "f36a4f6eb9a1efb9e60201d52208be8f92981ac4100d7f4b8085495a4457c097",
+      "job_ids": [
+        "3dc935e90328400d95b188cd723090d7",
+        "f9e5cfcd0add4f358a8c38a15d39328a",
+        "54c5f7c783e64976b0a31b958700c10a"
+      ]
+    },
+    {
+      "case": "order-1000",
+      "profile": "full",
+      "part_ids": [
+        1000
+      ],
+      "state": 7,
+      "stored_points": 8,
+      "count": 8,
+      "part_id_scope": "stored_user_ids",
+      "peak": {
+        "value": 0.5794780667748806,
+        "id": 12,
+        "state": 7
+      },
+      "last_mises": 286.0324881760315,
+      "history": [
+        0.0,
+        8.061901084363202,
+        58.20665008481815,
+        169.50847967356387,
+        248.43716202692394,
+        276.6334586134716,
+        286.0324881760315
+      ],
+      "field_csv": "0858788d771eb2af2dd725c13af9f9bfde01177ebb1d324a84fbb986f6075de7",
+      "history_csv": "f36a4f6eb9a1efb9e60201d52208be8f92981ac4100d7f4b8085495a4457c097",
+      "job_ids": [
+        "0912007337ec4385900e286731551354",
+        "d6faef588647402ab815d5aef2e2595c",
+        "d23ffe613996417a82d3275b4c31515c"
+      ]
+    },
+    {
+      "case": "order-2000",
+      "profile": "compact",
+      "part_ids": [
+        2000
+      ],
+      "state": 7,
+      "stored_points": 8,
+      "count": 8,
+      "part_id_scope": "stored_user_ids",
+      "peak": {
+        "value": 0.5505620271656808,
+        "id": 14,
+        "state": 7
+      },
+      "last_mises": 409.6946102874356,
+      "history": [
+        0.0,
+        8.066987219247203,
+        58.25684630135795,
+        169.73661592946715,
+        306.99709939744747,
+        375.03705943512256,
+        409.6946102874356
+      ],
+      "field_csv": "e50d1421290a5f07f111aaf9f999d6d3d70758aa72d5053ece946bde40096f89",
+      "history_csv": "1b915d011034be896ac0a97d2960bd5a025269569548e085c8ce6cc2874786b7",
+      "job_ids": [
+        "6c7cf919c90b4e18abfae77c2c29d7cc",
+        "ca46e5fa5c6849c19767803c5a5325ec",
+        "7ce950865880486cb1c4c405df650b4f"
+      ]
+    },
+    {
+      "case": "bolt-10",
+      "profile": "compact",
+      "part_ids": [
+        10
+      ],
+      "state": 102,
+      "stored_points": 1,
+      "count": 784,
+      "part_id_scope": "stored_user_ids",
+      "peak": {
+        "value": 0.7842677404906251,
+        "id": 100058,
+        "state": 102
+      },
+      "last_mises": 0.042837381924150854,
+      "history": null,
+      "field_csv": "b2831d20f02129847cb2766cdc0fab0f949459cd549ab5a30a4ef55eda8328ca",
+      "history_csv": "f0f6f6ab6b4c0db8f3f939fa2a6b5e41bd31005bf34610e3826c91fd1464114c",
+      "job_ids": [
+        "9e4049450f5f45cca068ece1f0ae58b9",
+        "995085dab8c34c09a16cb796eb7d931b",
+        "db0db10423f840aab7740781b81dff69"
+      ]
+    }
+  ],
+  "denials": [
+    {
+      "case": "reject-title",
+      "reason": "Stored user Part IDs required. Title IDs cannot identify a Part",
+      "actions": [
+        "result_info"
+      ]
+    },
+    {
+      "case": "reject-missing",
+      "reason": "Part ID is absent or ambiguous in the result inventory",
+      "actions": [
+        "result_info"
+      ]
+    },
+    {
+      "case": "reject-empty",
+      "reason": "Field extraction failed: {'type': 'ResultsError', 'message': 'Parts [3000] have no solid elements'}",
+      "actions": [
+        "extract_field",
+        "result_info"
+      ]
+    },
+    {
+      "case": "reject-ambiguous",
+      "reason": "Pick requires exactly one node, got 4. Refine the selector.",
+      "actions": [
+        "query_entities"
+      ]
+    },
+    {
+      "case": "reject-undefined",
+      "reason": "x_force unavailable: {'type': 'ValueError', 'message': 'entity_ids not stored in this database: [38]'}",
+      "actions": [
+        "extract_database"
+      ]
+    }
+  ]
+}

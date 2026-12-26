@@ -4,6 +4,7 @@
 
 **当前为公开开发仓库，版本 v0.4，v0.5 尚未完成。** 各版本的验证范围见[兼容性](docs/COMPATIBILITY.md)。
 
+- [从中英文问题找到操作](examples/workflows/engineering_request.md)覆盖宏选点、盒体网格、接触力、截面力和存活实体峰值。先查看所需输入和验收条件，指定方案 ID 后再执行。专用峰值客户端还可按已确认的用户 Part ID 筛选。
 - [按位置选节点并执行宏](docs/decisions/evidence/a05-macro-picks/report.md)让 AI 先按部件、平面和坐标查询唯一实体，再把查询作业绑定到宏参数。支持命令预览和无图形执行后读回实际选择。
 - [接触力与截面力分析](docs/decisions/evidence/q06-force-history/report.md)按接触侧或截面输出三向力、合力峰值、峰值时刻与有符号冲量。可生成离线交互报告、CSV 和作业摘要，支持用 LS-PrePost 核对 ASCII 三向力。
 - [冲击结果分析](docs/decisions/evidence/i04-public-matrix/report.md)从 d3plot 排除末态已删除的实体单元，找出三轴度峰值，再导出该单元的 von Mises 应力时程。支持 MCP 完整和精简入口。
@@ -84,6 +85,8 @@ uv run lspp probe_environment
 在 Agent 中添加 stdio MCP 服务 `uv --directory C:/path/LS-PrePost-MCP run ls-prepost-mcp`，传入上述环境变量；安装配套 [Skill](skills/ls-prepost/SKILL.md)。完整配置、多版本与精简工具模式见 [安装指南](docs/INSTALL.md)。
 
 ## 示例
+
+在仓库根目录运行 `python -m examples.workflows.engineering_request "提取接触力时程并计算峰值和冲量"` 可先预览，默认不会运行 LS-PrePost。见[公开案例和四版验证范围](docs/decisions/evidence/a10-engineering-workflows/report.md)。
 
 - “建立 10×10 mm 的板，划分为 5×5 壳单元，单位 mm-ms-g，保存并重开核对。”
 - “列出这个模型前一百个节点，保留真实节点 ID 和原始坐标。”

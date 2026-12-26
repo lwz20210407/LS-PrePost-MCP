@@ -61,14 +61,24 @@ def _peak(field, rows, state):
     return maximum
 
 
-async def trace(call, source, work, *, native=False):
+async def trace(call, source, work, *, native=False, part_id=None):
     """Follow a user element ID. Only unconfirmed Part identity may be left unresolved."""
+    _require(part_id is None or type(part_id) is int and part_id > 0, "Select a positive user Part ID")
     overview = await call("result_info", path=str(source), native_check=native)
     missing = {c.name for c in overview.checks if c.status in ("failed", "missing")}
     _require(overview.status == "succeeded" or (
         overview.status == "partial" and not overview.error and missing == {"part_identity"}
     ), f"Incomplete result inventory: {overview.error or missing}")
     data = overview.data
+    selection = {}
+    scope = "All active solids at the last stored state"
+    if part_id is not None:
+        _require(data["part_id_scope"] == "stored_user_ids" and "part_identity" not in missing,
+                 "Stored user Part IDs required. Title IDs cannot identify a Part")
+        _require(sum(type(p.get("id")) is int and p["id"] == part_id for p in data["parts"]) == 1,
+                 "Part ID is absent or ambiguous in the result inventory")
+        selection = {"part_ids": [part_id]}
+        scope = f"Active solids in Part {part_id} at the last stored state"
     if native:
         _require(any(c.name == "backends_agree" and c.status == "passed" for c in overview.checks),
                  "Native time axis is unconfirmed")
@@ -76,9 +86,15 @@ async def trace(call, source, work, *, native=False):
     _require(times and len(times) == data["states"] and data["state_index_base"] == 1,
              "This example requires the complete 1-based time axis")
     field = await call("extract_field", path=str(source), family="solid", state=len(times),
-                       quantity="triaxiality", mask="alive", units="dimensionless")
+                       quantity="triaxiality", mask="alive", units="dimensionless", **selection)
     _require(field.status == "succeeded", f"Field extraction failed: {field.error}")
+    parts = field.data.get("part_ids")
+    _require(parts == selection.get("part_ids") and (parts is None or type(parts[0]) is int),
+             "Unexpected field Part scope")
     maximum = _peak(field, _csv_rows(field, work), len(times))
+    if native:
+        _require(field.data["sampling"]["count"] == 1,
+                 "Cannot equate a multi-point average to a native history layer")
     history = await call("extract_history", path=str(source), domain="solid", quantity="von_mises",
                          entity_ids=[maximum["id"]], units="as_stored", time_units="as_stored",
                          native_check=native)
@@ -92,7 +108,7 @@ async def trace(call, source, work, *, native=False):
     for row, time in zip(rows, times, strict=True):
         _require(math.isclose(float(row["time"]), time, rel_tol=1e-7), "History time mismatch")
         _require(row["alive"] in ("0", "1") and math.isfinite(float(row["value"])), "Invalid history row")
-    return dict(scope="All active solids at the last stored state", inventory=overview.status,
+    return dict(scope=scope, **selection, inventory=overview.status,
                 part_id_scope=data["part_id_scope"], states=len(times), final_time=times[-1],
                 total_solids=field.data["element_count"], excluded_deleted=field.data["excluded_by_mask"],
                 active_solids=field.data["row_count"], triaxiality_maximum=maximum,
@@ -106,7 +122,7 @@ async def trace(call, source, work, *, native=False):
                 csv=[dict(path=str(r.artifacts[0].path), sha256=r.artifacts[0].sha256) for r in (field, history)])
 
 
-async def run(path, output, profile="compact", executable=None):
+async def run(path, output, profile="compact", executable=None, *, part_id=None):
     guard = root_guard((path.absolute().parent,))
     plan = plan_family(path, guard=guard)
     source = path.resolve(strict=True)
@@ -136,7 +152,7 @@ async def run(path, output, profile="compact", executable=None):
             _require(result.operation == name, "Unexpected MCP response")
             return result
 
-        summary = await trace(invoke, source, work, native=executable is not None)
+        summary = await trace(invoke, source, work, native=executable is not None, part_id=part_id)
     snapshot.verify()
     summary.update(profile=profile, inputs=list(snapshot.records))
     (output / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False), encoding="utf8")
@@ -148,6 +164,8 @@ if __name__ == "__main__":
     parser.add_argument("d3plot", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--profile", choices=["compact", "full"], default="compact")
+    parser.add_argument("--part-id", type=int, help="Restrict all field counts and the peak to one stored user Part ID")
     parser.add_argument("--native-executable", type=Path, help="Opt in to headless time and history checks")
     args = parser.parse_args()
-    print(asyncio.run(run(args.d3plot, args.output, args.profile, args.native_executable))["triaxiality_maximum"])
+    print(asyncio.run(run(args.d3plot, args.output, args.profile, args.native_executable,
+                          part_id=args.part_id))["triaxiality_maximum"])

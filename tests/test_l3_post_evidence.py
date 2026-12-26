@@ -75,3 +75,28 @@ def test_i09_eight_reference_runs_do_not_claim_autonomous_or_complete_l3():
     invariants = record["invariants"] if "invariants" in record else record
     assert record["outstanding"] and invariants["acceptance_changed"] is False
     assert invariants["release_changed"] is False
+
+
+def test_i09_retains_the_ordered_reference_chain_and_original_reports():
+    context = json.loads(regular("docs/decisions/evidence/i09-current.json").read_bytes())
+    entries = [*context["history"], context["current"]]
+    # Pin the chain through the macro-pick replay. Future replays append one entry.
+    prefix = json.dumps(entries[:9], sort_keys=True).encode()
+    assert hashlib.sha256(prefix).hexdigest() == "472c4623d842e3de58bc164cce8fa921d7b6f5d8003a79a8c30b0eb4d9df7ddc"
+    assert len(entries) == len({item["path"] for item in entries})
+    previous = None
+    for item in entries:
+        path = PurePosixPath(item["path"])
+        assert path.parts[:3] == ("docs", "decisions", "evidence") and path.name == "evidence.json"
+        report = path.with_name("report.md")
+        raw = regular(path).read_bytes().replace(b"\r\n", b"\n")
+        summary = regular(report).read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(raw).hexdigest() == item["evidence_sha256_lf"]
+        assert hashlib.sha256(summary).hexdigest() == item["report_sha256_lf"]
+        record = json.loads(raw)
+        if previous is not None:
+            link, = record["historical_evidence"]
+            assert all(link[key] == value for key, value in previous.items())
+        previous = dict(path=item["path"], report_path=report.as_posix(),
+                        sha256_lf=item["evidence_sha256_lf"], report_sha256_lf=item["report_sha256_lf"],
+                        actual_git_revision=record["current_capture"]["actual_git_revision"])

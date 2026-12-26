@@ -943,7 +943,7 @@ tasks:
     depends_on: [G03]
     status: partial
     existing: [run_script, prepare_native_program, execute_native_program, query_entities]
-    evidence: [tests/test_native_macro_transport.py, tests/test_native_macros.py, tests/test_native_macro_parameters.py, tests/test_native_macro_parameters_native.py, tests/test_native_macro_review.py, docs/decisions/0006-native-macro-probe.md, docs/decisions/evidence/a05/report.md, src/ls_prepost_mcp/macro_picks.py, examples/workflows/macro_pick.py, examples/native/macro_pick/pick.mac, tests/test_script_macro_picks.py, tests/test_script_macro_native.py, tests/test_macro_pick_workflow.py, docs/decisions/evidence/a05-macro-picks/report.md]
+    evidence: [tests/test_native_macro_transport.py, tests/test_native_macros.py, tests/test_native_macro_parameters.py, tests/test_native_macro_parameters_native.py, tests/test_native_macro_review.py, docs/decisions/0006-native-macro-probe.md, docs/decisions/evidence/a05/report.md, src/ls_prepost_mcp/macro_picks.py, examples/workflows/macro_pick.py, examples/native/macro_pick/pick.mac, tests/test_script_macro_picks.py, tests/test_script_macro_native.py, tests/test_macro_pick_workflow.py, docs/decisions/evidence/a05-macro-picks/report.md, docs/decisions/evidence/a10-engineering-workflows/report.md]
     gaps:
       - 支持有界字符串与数值绑定，宏展开为 cfile。仍缺原生 Macro/Exec 的 batch/session 与五个真实教程宏。表达式默认值、interactive 暂停、多命令分号和嵌套宏明确拒绝
       - 允许将 query_entities 的唯一节点、壳或实体单元、部件作业绑定到 (n/e/p)。只核对同一扁平 keyword 的参考几何，装配和会话选择尚未验证。四个 Windows 版本已读回指定模型的选择
@@ -1007,7 +1007,7 @@ tasks:
     existing: [create_native_macro, run_native_macro, list_installation_assets, describe_installed_template, instantiate_installed_template, apply_keyword_filter]
     gaps:
       - M1 五个示范配方已验证；v0.5 发布前仍需至少三十个配方及各自 L2，安装过滤器/模板的全量归并尚未完成
-    evidence: [src/ls_prepost_mcp/automation/recipes.py, tests/test_recipes_native.py, docs/decisions/evidence/a08/report.md]
+    evidence: [src/ls_prepost_mcp/automation/recipes.py, tests/test_recipes_native.py, docs/decisions/evidence/a08/report.md, docs/decisions/evidence/a10-engineering-workflows/report.md]
     acceptance:
       - recipe.yaml 规范：名称、任务 ID、通道、参数 schema、输出合同、versions_verified、L2 用例
       - find_recipe 按关键词 / 任务 ID / 通道检索；run_recipe 校验参数后执行
@@ -1056,7 +1056,7 @@ tasks:
       - 干净a03e4a1重放四冻结集14/20、22/30、15/24、13/24；逐题前三引用/原始BM25/等级与产品/题集/语料blob已登记，源码漂移拒绝与通用词形回归已补，旧结果保留历史
       - clean02b1a9d新增9个keyword/L1/pinned host候选真实来源后，一份公开索引原98题重放仍为14/20、22/30、15/24、13/24；66902生成descriptor/66900去重field分口径，root同库逐条ranks/score/ref核对一致，旧七文件原对象保留
     existing: [search_commands, search_knowledge, search_workflows, list_pydyna_keywords, describe_pydyna_keyword]
-    evidence: [src/ls_prepost_mcp/knowledge.py, src/ls_prepost_mcp/knowledge_index.py, src/ls_prepost_mcp/data/search_glossary.json, tests/test_knowledge_tools.py, tests/test_knowledge_cross_language.py, tests/test_keyword_field_lookup.py, docs/decisions/evidence/a10/report.md, docs/decisions/evidence/a10-field-lookup/report.md, docs/decisions/evidence/a10-cross-language/report.md, docs/decisions/evidence/a10-query-dedup/report.md, tests/test_knowledge_concept_budget_review02.py, docs/decisions/evidence/a10-concept-budget-review02/report.md, docs/decisions/evidence/a10-replay-refresh/report.md, docs/decisions/evidence/a10-model-recipes-refresh/report.md, docs/decisions/evidence/a10-control-recipes-refresh/report.md, tests/test_model_recipe_search_projection.py, tests/test_a10_current_replay_evidence.py, tests/test_knowledge_regular_word_families.py]
+    evidence: [src/ls_prepost_mcp/knowledge.py, src/ls_prepost_mcp/knowledge_index.py, src/ls_prepost_mcp/data/search_glossary.json, tests/test_knowledge_tools.py, tests/test_knowledge_cross_language.py, tests/test_keyword_field_lookup.py, docs/decisions/evidence/a10/report.md, docs/decisions/evidence/a10-field-lookup/report.md, docs/decisions/evidence/a10-cross-language/report.md, docs/decisions/evidence/a10-query-dedup/report.md, tests/test_knowledge_concept_budget_review02.py, docs/decisions/evidence/a10-concept-budget-review02/report.md, docs/decisions/evidence/a10-replay-refresh/report.md, docs/decisions/evidence/a10-model-recipes-refresh/report.md, docs/decisions/evidence/a10-control-recipes-refresh/report.md, tests/test_model_recipe_search_projection.py, tests/test_a10_current_replay_evidence.py, tests/test_knowledge_regular_word_families.py, docs/decisions/evidence/a10-engineering-workflows/report.md, src/ls_prepost_mcp/automation/workflow_plans.py, examples/workflows/engineering_request.py, examples/workflows/engineering_request.md, tests/test_engineering_request.py, tests/test_engineering_evidence.py, docs/decisions/evidence/a10-workflow-plans-refresh/report.md]
     acceptance:
       - 可检索命令手册、Scripting API、关键字字段、用户指南章节、配方、KNOWN_ISSUES 六类
       - 每条结果带来源、版本、证据等级（文档记载 / 有源码实例 / 本机验证）
@@ -1283,6 +1283,11 @@ infrastructure:
       - docs/decisions/evidence/i04-public-matrix/cases.json
       - docs/decisions/evidence/i04-public-matrix/source-diagnostics.json
       - docs/decisions/evidence/i04-public-matrix/solid-peak.json
+      - docs/decisions/evidence/a10-engineering-workflows/report.md
+      - docs/decisions/evidence/a10-engineering-workflows/part-peak.json
+      - tools/check_force_runs.py
+      - tools/verify_macro_models.py
+      - tests/test_check_force_runs.py
       - examples/workflows/solid_peak_history.py
       - tests/test_solid_peak_history.py
       - tools/keyword_diagnostics.py
@@ -1380,6 +1385,7 @@ infrastructure:
     notes:
       - 兼容期限原已由7bd43ba修好；本轮补full工具_meta/描述与compact单项describe的迁移信息，默认163/compact3和签名路由保持；目标注册不承诺等价调用或native支持，不改变既有done/L1
     evidence:
+      - docs/decisions/evidence/a10-engineering-workflows/report.md
       - src/ls_prepost_mcp/operation_registry.py
       - src/ls_prepost_mcp/data/operations.json
       - tests/test_operation_registry.py
@@ -1416,6 +1422,7 @@ infrastructure:
       - docs/decisions/evidence/i09-include-compatibility-refresh/report.md
       - docs/decisions/evidence/i09-force-history-refresh/report.md
       - docs/decisions/evidence/i09-macro-picks-refresh/report.md
+      - docs/decisions/evidence/i09-workflow-plans-refresh/report.md
     notes:
       - "actual clean70aa恢复策略来源变更后，八真实单MCP参考题/8UUID/18产物按同源733快照重放；206Python+8YAML+10fixture前后相同，无自主AI/原生请求，不替代完整20题双Agent验收"
       - "actual clean26dc的206Python+8YAML+10fixture共224项前后相同，八真实单MCP参考解/8UUID/18产物通过；旧de184等记录原值保留。此为主机参考解兼容复验，不是完整20题双Agent验收"

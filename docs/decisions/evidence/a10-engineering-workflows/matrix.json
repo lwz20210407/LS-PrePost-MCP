@@ -1,0 +1,1133 @@
+{
+  "schema_version": 1,
+  "base_commit": "40e7816b8d396dee39346d0017aef55e34b7a1ce",
+  "source_snapshot_sha256": "49268d1de9266b0d1d4af2b85c6214f7f2a526f1ac80424a40b0e6568ac5458b",
+  "command": "c -nographics",
+  "native_jobs": 184,
+  "solid_reference": {
+    "projectile": {
+      "corpus": "result.ansys__example-data.result_files.d3plot_projectile",
+      "states": 16,
+      "active": 5050,
+      "deleted": 614,
+      "finite": 5050,
+      "peak": 3.649946541553872,
+      "user_id": 1681,
+      "history_last": 0.0016240261563714889,
+      "final_time": 70.02789652944806,
+      "files": 17,
+      "family_sha256": "886d8d3b8f26e4276ff00523dea045aa5bea476de1a0ee45ed0298892d6ca12b"
+    },
+    "bolt": {
+      "corpus": "result.hu-shuhan__editOpeniGame.test.Format_Validation_Test.lsdyna.Bolt_B_Explicit",
+      "states": 102,
+      "active": 784,
+      "deleted": 0,
+      "finite": 784,
+      "peak": 0.7842677404906251,
+      "user_id": 100058,
+      "history_last": 0.042837381924150854,
+      "final_time": 5.00006628036499,
+      "files": 103,
+      "family_sha256": "0e9d86ea40034b23aab5868d4756d4fd2d85a806bb44316b869cc9948ff43b4a"
+    }
+  },
+  "versions": {
+    "410": {
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "identity": {
+        "version": "4.10",
+        "file_version": "4.10.0.1",
+        "product_version": "4.10.0.1",
+        "fixed_file_version": "4.9.0.1",
+        "version_source": "file_version_resource",
+        "resource_conflict": true
+      },
+      "native_jobs": 46,
+      "run_receipts_sha256": "bfead081cfb2f0783d0b96382ca9fa7f8b35ffd9112795590fcaea8a9e0d5275",
+      "runs": {
+        "box_mesh": {
+          "profile": "full",
+          "plan": "box_mesh",
+          "query": "box mesh",
+          "summary_sha256": "31ec71ec5b934cbef006bb6fde6389b7a033d191595e1264501cebad516c8665",
+          "native_job_ids": [
+            "aeb2c0b3008c410dbe9797b805885353"
+          ],
+          "parameters": {
+            "width": 5.0,
+            "height": 1.5,
+            "depth": 2.25
+          },
+          "nodes": 8,
+          "solids": 1,
+          "sha256": "eabf8888b780f815bd18962587a942198524336364ff4582c5e5b063a7283376"
+        },
+        "contact-pipes-i": {
+          "profile": "compact",
+          "plan": "macro_pick",
+          "query": "用宏拾取一个节点",
+          "summary_sha256": "95a24fa6d40d191adc6165b8ec00b7e5ea67cb22842be68f3c85ac8e372bbb24",
+          "native_job_ids": [
+            "cac4df3d958640908f6d77ef62eb9e7e"
+          ],
+          "node": 1560,
+          "export_sha256": "396a02c342821bca9da34a697bdab9fbcb85e10b461818277639efb8072b72ea",
+          "bundle_sha256": "8dc42c9a9177d801d0b830aa457028b1b0214a0c039a80fbdcd0d6c52b5aa460"
+        },
+        "two-plates": {
+          "profile": "full",
+          "plan": "macro_pick",
+          "query": "pick a single node",
+          "summary_sha256": "32f760ae99ca09c76aff4bf6f3c37637dfb9a500c97615e98093391f3c1ed993",
+          "native_job_ids": [
+            "1ff9b7335afe4fbeb852bed6587ae945"
+          ],
+          "node": 2034,
+          "export_sha256": "6fddd7be4171d8d9a0ae7f658cd739d0e58111524c649ec7bd27fc4388ad2a0e",
+          "bundle_sha256": "bac7bb9c3b65914ae047d897b36b1d2fec3eefbbccb5758dddf7dd3f2980c008"
+        },
+        "edge": {
+          "profile": "compact",
+          "plan": "macro_pick",
+          "query": "用宏拾取一个节点",
+          "summary_sha256": "5668ae5fa1e7a01adc76f906c6601fb3f946791cf1b79b93e449611d15599452",
+          "native_job_ids": [
+            "b4f153cb34f64859bf5a58006b33f790"
+          ],
+          "node": 124,
+          "export_sha256": "22139ac3495f9313b2e1c066016f3ecc7b3253a38421d4f85f188e681e3c30af",
+          "bundle_sha256": "2f6b4e739a0ae42ef9ae3bb4f4d3d213318574af6f31f5ceb66c12fa2e901cf5"
+        },
+        "contact-friction-ii": {
+          "profile": "full",
+          "plan": "macro_pick",
+          "query": "pick a single node",
+          "summary_sha256": "ac4b40a50308e05516d6480b20f9febfc328014704036d49b0339bae47c21299",
+          "native_job_ids": [
+            "4d6cd4f6611d4959b9ec47554266ffac"
+          ],
+          "node": 256,
+          "export_sha256": "597fd3893a8f344a72b0d8b06322ba693ba99fe23e9be29072126c1e46a70a52",
+          "bundle_sha256": "ca46255be7f7570ed7746242377b7492dcc314b95383d555947de1a4f0af5d8c"
+        },
+        "contact-iv": {
+          "profile": "compact",
+          "plan": "macro_pick",
+          "query": "用宏拾取一个节点",
+          "summary_sha256": "23769e35e208e145aa601723d625696f0d37d8b2e974ac34804fed707e936fe6",
+          "native_job_ids": [
+            "60b61e7ec8c44fc196ebf860e7fc2811"
+          ],
+          "node": 184,
+          "export_sha256": "eec8b38407617a70cf8661fee44d0937678d69ab25e3021bf9df7d54912cb151",
+          "bundle_sha256": "2010d9a282d133cc75ab2efcd61fcabfd72c44bfa90d6fab63968d1c0beab33d"
+        },
+        "projectile": {
+          "profile": "full",
+          "plan": "solid_peak_history",
+          "query": "highest triaxiality in d3plot",
+          "summary_sha256": "962cb3b6e90d61ddbb82fe0088b0784dcca32e508672a2a44d916955a1796092",
+          "native_job_ids": [
+            "9042e59ef7d5408c885a4921c5008381",
+            "bd0cac86d2584495a298d2797a218a83"
+          ],
+          "csv_sha256": [
+            "9aee4f0ab5fef1330b67846e3fd3294e42f09dd852f4b6dfdb72865b9dcb1e98",
+            "ad5c9dfa140fa1d49790aae5dc8080907000a1bc2d9c56eb4a54f6456b20ac21"
+          ],
+          "user_id": 1681,
+          "clock_error": 4.137556942396259e-06,
+          "stress_error": 3.0602320885697587e-09,
+          "max_abs_diff_field": 4.9772519439272855e-09,
+          "max_abs_diff_history": 1.734723475976807e-18
+        },
+        "bolt": {
+          "profile": "compact",
+          "plan": "solid_peak_history",
+          "query": "查末态存活实体的三轴度峰值",
+          "summary_sha256": "a322e32a6d16ce250772d6693d2f1bc043b8b1c50a6d5eec9822d9306c470a62",
+          "native_job_ids": [
+            "8fa7a4a834264197931beabc9ac65b35",
+            "da0e63f8d70e4025ab6e488f8735e594"
+          ],
+          "csv_sha256": [
+            "85d562046c01aa916421bde9c7e1e7b619a02e725ca5f5fd13389eb5251417f8",
+            "f0f6f6ab6b4c0db8f3f939fa2a6b5e41bd31005bf34610e3826c91fd1464114c"
+          ],
+          "user_id": 100058,
+          "clock_error": 0.0,
+          "stress_error": 4.8246256018069644e-09,
+          "max_abs_diff_field": 4.927698915579981e-09,
+          "max_abs_diff_history": 1.3877787807814457e-17
+        },
+        "crash-d12-p13": {
+          "profile": "full",
+          "plan": "contact_force_history",
+          "query": "export interface forces",
+          "summary_sha256": "4a3585bfb9668e50dd6cd81297e8309c37b469702ba6c5d3109c37adfce32946",
+          "native_job_ids": [
+            "034aeec8d79043f4962f20fb11abc0be",
+            "4d906421a48a40e482e4e8272fdaf430",
+            "58218a4e067746ebb88c2e3e9c5d6648",
+            "9620be5b0fe6426397c1fc1d3b65f0b1",
+            "98389db67e344639822d8ad75f7cbe6e",
+            "ad409907a333437a8ad973930f2b27b3"
+          ],
+          "csv_sha256": [
+            "6cb9132227c0ee1556b296698d00af7498ca589ffa405ec1680181c71972e3b0",
+            "f678c8ab0b0eeca8d9052904466e3aadfa841f929f8a5c54eb70421891953bdf"
+          ],
+          "max_time_error": 9.250000002070102e-10,
+          "max_force_error": 0.003125000002910383
+        },
+        "crash-d12-p15": {
+          "profile": "compact",
+          "plan": "contact_force_history",
+          "query": "从RCFORC中找峰值和冲量",
+          "summary_sha256": "22789deee930f9b40cb981d66ef564540932ad3e40f55e00ff16c676614f825c",
+          "native_job_ids": [
+            "22248b7e49a441fcbd4bc1335e5f22ee",
+            "2f000118bc2c4d2c8c23f016b523fbfb",
+            "717b20414eb849659386f840bcb0f958",
+            "a3734831fe2044d1911093084f8bac62",
+            "adb93409e55a4e1b8aea1d7835c903c2",
+            "d51522a69cb141c0b869e7aeb68c8118"
+          ],
+          "csv_sha256": [
+            "505f733c64f109826ea9cec5f2b990e29e9d1d7e02db00238b70cf2cc4d40401",
+            "88039d23ff84eb35eea5ab749ef8713c345780ca724b2a02557db8f6d821b08c"
+          ],
+          "max_time_error": 9.309999993156737e-10,
+          "max_force_error": 0.003125000002910383
+        },
+        "crash-d12-p30": {
+          "profile": "full",
+          "plan": "contact_force_history",
+          "query": "export interface forces",
+          "summary_sha256": "7aed7453fb8abb3c8c2a46515155bc79cfdf96713a7cc54b3f46b5078eafd357",
+          "native_job_ids": [
+            "18442d10296f4611a5960a707b2700dc",
+            "5db2e5c8169c448c9f085e156948effc",
+            "86a75328bc4a4895a21b816d340f9334",
+            "8d939f62f7a94431baa0bd07f1eae81e",
+            "b5817f4dc1e54d229128fc33cbe0a81c",
+            "cf23ad6689cd4dd19f3088651691d2c8"
+          ],
+          "csv_sha256": [
+            "88264f92421f6e3bcc4cab913e80d412992c2f30d6d02ece57d08572e1f23c2f",
+            "a76ae9c5965d6247b51dca398430cce82bc6d6c30369c20fbb49929dcddd54c6"
+          ],
+          "max_time_error": 9.300000006207121e-10,
+          "max_force_error": 0.003125000002910383
+        },
+        "crash-d16-p15": {
+          "profile": "compact",
+          "plan": "contact_force_history",
+          "query": "从RCFORC中找峰值和冲量",
+          "summary_sha256": "ca7134ad0afce1461f4a2c6c08ef1c632c84b92d09472af60955095e8604a812",
+          "native_job_ids": [
+            "1b65f8d2dc6346899e8c4f6f93688a2d",
+            "431d6a0746a9402a9ecd47dbc6fbf6bd",
+            "65d173547ee845b68116a4bb1e5d5bf4",
+            "68ba301d5afb4c42a273c62c73727977",
+            "aba722decaf74601b6859c9ac36b68c3",
+            "c85e80ccf2da4ed3b8b9d69df033fc96"
+          ],
+          "csv_sha256": [
+            "cd605768df767a5dada2e7b576f839aa0b6270eb40163d0b97167f0de8980397",
+            "aed25d54a01df4a4c3f0d7e0baddccb84facb0dc50898fbb551a8da5cbb4ce08"
+          ],
+          "max_time_error": 9.259999989019718e-10,
+          "max_force_error": 0.003125000002910383
+        },
+        "helmet-r2": {
+          "profile": "full",
+          "plan": "section_force_history",
+          "query": "Cross-section force history",
+          "summary_sha256": "6ce32eb767399dd986c03e26499e9282f56fbe6a5afc2bf4dc86473d848be2b9",
+          "native_job_ids": [
+            "890466043683435b8582d57cd41d5876",
+            "c18aafad676c401993563b3f205aa293",
+            "f60856b57f9a4a63b45651cfa985cef2"
+          ],
+          "csv_sha256": [
+            "9100d63513744042d7fe2f89adf9dc2d4d6e435aa57b2e28798a1128479c75c3"
+          ],
+          "max_time_error": 9.28000002176077e-07,
+          "max_force_error": 2.2279999978280784e-07
+        },
+        "helmet-r3": {
+          "profile": "compact",
+          "plan": "section_force_history",
+          "query": "提取截面合力峰值",
+          "summary_sha256": "dedf9f81f618d78e86d67f25a704369d737759ff034c477158f6a934e95dd444",
+          "native_job_ids": [
+            "2be1f476157747159f5d2c12bbc71c96",
+            "63ad5670f8d0458bb4bb18f433a626a5",
+            "8c84b639a69e48e7888d07e8e03318dd"
+          ],
+          "csv_sha256": [
+            "9d3f4ba275edd39229f0e4d2caff669e42ccf85315cfb063cd1a002c49bd6bc5"
+          ],
+          "max_time_error": 9.28000002176077e-07,
+          "max_force_error": 2.3040000041163466e-07
+        },
+        "helmet-r10": {
+          "profile": "full",
+          "plan": "section_force_history",
+          "query": "Cross-section force history",
+          "summary_sha256": "858e22d3d71670dbb7b7ead9659226f1ecf28620c5e30c40bf0d5b1f963a72b9",
+          "native_job_ids": [
+            "2cd2c068224147239bbef7d11ff1fea9",
+            "7b74296b68d849cba488f4b949d251d1",
+            "d33d0b380dcf4c87aa3f19a6f1067249"
+          ],
+          "csv_sha256": [
+            "c8176f4e2fc529708358bd0e11b8b94e581ca00c6016461646b9140676dd0124"
+          ],
+          "max_time_error": 9.249999983751422e-07,
+          "max_force_error": 2.3499999990406195e-07
+        },
+        "helmet-r12": {
+          "profile": "compact",
+          "plan": "section_force_history",
+          "query": "提取截面合力峰值",
+          "summary_sha256": "c1a2225acdc2062d9b7fc73843c6502d3a4f6dcbfe396b2835c63e24b4e72d27",
+          "native_job_ids": [
+            "37088c5328aa4d83a8635cf2b4763634",
+            "8cffd2644d2649ae9d4952df50f1d2cf",
+            "eae0d3a222c14ade846cdb8558a877d7"
+          ],
+          "csv_sha256": [
+            "cfb53f8daeab4e1f8abf312f8c8082939241fec6052cf2a66dbc13ebafbb38cd"
+          ],
+          "max_time_error": 4.6499999939442205e-07,
+          "max_force_error": 1.1789999998512712e-07
+        }
+      }
+    },
+    "411": {
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "identity": {
+        "version": "4.11",
+        "file_version": "4.11.0.1",
+        "product_version": "4.11.0.1",
+        "fixed_file_version": "4.9.0.1",
+        "version_source": "file_version_resource",
+        "resource_conflict": true
+      },
+      "native_jobs": 46,
+      "run_receipts_sha256": "32b8387f5c3b34703a3fba9511b31359d46f1235f78a1284d3225a16a4fdba7b",
+      "runs": {
+        "box_mesh": {
+          "profile": "compact",
+          "plan": "box_mesh",
+          "query": "用 Block Mesher 生成盒体网格",
+          "summary_sha256": "0110993d6d6896050aca45a26560c17c4722742e821bbc68501bec4894e89b1c",
+          "native_job_ids": [
+            "522685ab2900490083af8b8866f3031c"
+          ],
+          "parameters": {
+            "width": 5.0,
+            "height": 1.5,
+            "depth": 2.25
+          },
+          "nodes": 8,
+          "solids": 1,
+          "sha256": "e3a8d816736ff2fe97790e646652f1e0e7f9320abaa9d995d52558912b3abde2"
+        },
+        "contact-pipes-i": {
+          "profile": "full",
+          "plan": "macro_pick",
+          "query": "pick a single node",
+          "summary_sha256": "eeae5b8152a4aa57787737a14924d04826ee34f7b7770b27cb60e209d6c5a694",
+          "native_job_ids": [
+            "f5c2d04f010b4ed9a0f159d2727b1460"
+          ],
+          "node": 1560,
+          "export_sha256": "cc9080417917e093f216abbb66f7f1a245142690ec09bb437e5317c0df208125",
+          "bundle_sha256": "c876640d71bd60969f38f0de10551ad20b6f185f3ed6b2e92b785a02780bfe87"
+        },
+        "two-plates": {
+          "profile": "compact",
+          "plan": "macro_pick",
+          "query": "用宏拾取一个节点",
+          "summary_sha256": "366e1a71502933e74e52698d447d7a5a539370e160cd648e491c77a80f7dd4cf",
+          "native_job_ids": [
+            "57aa206bb3f34d63b4f44ea9a8f7aa31"
+          ],
+          "node": 2034,
+          "export_sha256": "a57be30ddc8648a6cea80943b4f5f1895269464af7cf950c74ba6e26856e4674",
+          "bundle_sha256": "304cd9767e8495b467c0a9c5005f70819e8c15a3db651b75bebf0dd05b259ff6"
+        },
+        "edge": {
+          "profile": "full",
+          "plan": "macro_pick",
+          "query": "pick a single node",
+          "summary_sha256": "f76ede834eb9517985fae7cced270e59de5e38e0217c1c77cbe7e976d4618075",
+          "native_job_ids": [
+            "cb5e417856e749b79332d47167986e3d"
+          ],
+          "node": 124,
+          "export_sha256": "0ceffafcea1d4181a74b10aa1e61a65b97250374dd746a3ee2f7ebafa095c057",
+          "bundle_sha256": "3cd7580b6cbd80ceddab2838f984a2cdd7efa8758cbba712b0a4c8cef2d643bc"
+        },
+        "contact-friction-ii": {
+          "profile": "compact",
+          "plan": "macro_pick",
+          "query": "用宏拾取一个节点",
+          "summary_sha256": "4c4e6d51c6671dfaa74f2d205ed6ad6ad0157b03855146f6fb204efb9be6439e",
+          "native_job_ids": [
+            "6c6a62a8132746699dde3d283e46bed0"
+          ],
+          "node": 256,
+          "export_sha256": "71df043c5a4cddd7058c03e38cdacc7743f073275efac18722bd059211078fad",
+          "bundle_sha256": "02872e38cfe9d9c93c2821d27fe8087efad70d15f0884333a2443b577f6763f6"
+        },
+        "contact-iv": {
+          "profile": "full",
+          "plan": "macro_pick",
+          "query": "pick a single node",
+          "summary_sha256": "7ca71b3836e400b28d815dd44584473a7c76a10084e2f6db616aef97e9378dae",
+          "native_job_ids": [
+            "845ed12cc32a47e5b4fd8002aa0ad73d"
+          ],
+          "node": 184,
+          "export_sha256": "5a5cb5294415301cac93cd8c9b9bae09f9266fb4d2493408e8590577cabe8ec2",
+          "bundle_sha256": "8a47768e27bdd1a024f485945b4e2efacb1d242d5454552f318527db8747fe52"
+        },
+        "projectile": {
+          "profile": "compact",
+          "plan": "solid_peak_history",
+          "query": "查末态存活实体的三轴度峰值",
+          "summary_sha256": "eb88573134e2758102b7f244e1d7e1f6064175cd069ce8f636e0e11c383472a1",
+          "native_job_ids": [
+            "6ac8b1cbb7da48d7b985c60e3043fd6d",
+            "c6b2ea130a5644918750b3690770dad9"
+          ],
+          "csv_sha256": [
+            "9aee4f0ab5fef1330b67846e3fd3294e42f09dd852f4b6dfdb72865b9dcb1e98",
+            "ad5c9dfa140fa1d49790aae5dc8080907000a1bc2d9c56eb4a54f6456b20ac21"
+          ],
+          "user_id": 1681,
+          "clock_error": 4.137556942396259e-06,
+          "stress_error": 3.0602320885697587e-09,
+          "max_abs_diff_field": 4.9772519439272855e-09,
+          "max_abs_diff_history": 1.734723475976807e-18
+        },
+        "bolt": {
+          "profile": "full",
+          "plan": "solid_peak_history",
+          "query": "highest triaxiality in d3plot",
+          "summary_sha256": "6c419fe09638efe8b0ffdd35483ec8303257f929dc8c8b5f8e941bf98c31415c",
+          "native_job_ids": [
+            "79b59864dbcd483d83a17b7360737b83",
+            "c275eeadd4cc48ac98d9d6c9997305f3"
+          ],
+          "csv_sha256": [
+            "85d562046c01aa916421bde9c7e1e7b619a02e725ca5f5fd13389eb5251417f8",
+            "f0f6f6ab6b4c0db8f3f939fa2a6b5e41bd31005bf34610e3826c91fd1464114c"
+          ],
+          "user_id": 100058,
+          "clock_error": 0.0,
+          "stress_error": 4.8246256018069644e-09,
+          "max_abs_diff_field": 4.927698915579981e-09,
+          "max_abs_diff_history": 1.3877787807814457e-17
+        },
+        "crash-d12-p13": {
+          "profile": "compact",
+          "plan": "contact_force_history",
+          "query": "从RCFORC中找峰值和冲量",
+          "summary_sha256": "4d43ef83ec5c89e9a6531f4a6508d7a0511d0d50e73b8e3cda70d11415e23401",
+          "native_job_ids": [
+            "708ef1a9f6674a00972c2e8e86683889",
+            "8fad1ea5e07140688e139509cdd954ca",
+            "92544462000a4ec7a6191fbdcbabaae6",
+            "95d55ffd41844da898bbd6b65b4cff75",
+            "d6c1733ca4374cbeb6656676aabbaaf7",
+            "f849cef22ae741e1966caa291e5b9e29"
+          ],
+          "csv_sha256": [
+            "6cb9132227c0ee1556b296698d00af7498ca589ffa405ec1680181c71972e3b0",
+            "f678c8ab0b0eeca8d9052904466e3aadfa841f929f8a5c54eb70421891953bdf"
+          ],
+          "max_time_error": 9.250000002070102e-10,
+          "max_force_error": 0.003125000002910383
+        },
+        "crash-d12-p15": {
+          "profile": "full",
+          "plan": "contact_force_history",
+          "query": "export interface forces",
+          "summary_sha256": "89d147b0900238693bde32bfcb1e935552987a37f6ee42ae816f6f59184a578a",
+          "native_job_ids": [
+            "02f2aa90f220414cb7948e56fbace84e",
+            "038aaf0d78ee4abaae1076776bfb0a2d",
+            "4f94295d26324664beaef97934b1ba73",
+            "990259638b2041b29e41c9f69aadff10",
+            "c3c554788d5b48ec916974cc2cabcb45",
+            "f3e5286120424925b490c440e4524498"
+          ],
+          "csv_sha256": [
+            "505f733c64f109826ea9cec5f2b990e29e9d1d7e02db00238b70cf2cc4d40401",
+            "88039d23ff84eb35eea5ab749ef8713c345780ca724b2a02557db8f6d821b08c"
+          ],
+          "max_time_error": 9.309999993156737e-10,
+          "max_force_error": 0.003125000002910383
+        },
+        "crash-d12-p30": {
+          "profile": "compact",
+          "plan": "contact_force_history",
+          "query": "从RCFORC中找峰值和冲量",
+          "summary_sha256": "e68b76e2232042152aa5ed63d0c4089e934dda3d54a57c2d96caff2fb3139c4a",
+          "native_job_ids": [
+            "23deeb7961e04db9bea6b7eb3a79841f",
+            "4bbcb3ff6c4a42bb8108a222f7dcb21b",
+            "921b99a582934e99b81d048a0685590e",
+            "ac9b99a981fe4363a93ad6444bf10105",
+            "b289dda9157a465193f7004e70c68389",
+            "b4b0e5a14ac74582a26d77d219a50679"
+          ],
+          "csv_sha256": [
+            "88264f92421f6e3bcc4cab913e80d412992c2f30d6d02ece57d08572e1f23c2f",
+            "a76ae9c5965d6247b51dca398430cce82bc6d6c30369c20fbb49929dcddd54c6"
+          ],
+          "max_time_error": 9.300000006207121e-10,
+          "max_force_error": 0.003125000002910383
+        },
+        "crash-d16-p15": {
+          "profile": "full",
+          "plan": "contact_force_history",
+          "query": "export interface forces",
+          "summary_sha256": "24a4296c3e12c3110d684ca851186ad27766d4f06939578f42a6af955a7b4801",
+          "native_job_ids": [
+            "219476ab262e440abdfdf2a28146fbd6",
+            "26a77e66e2d24309b10941b9cbd5b124",
+            "3c262375b8a04c1da5085105cdb9fc02",
+            "a48a135e96ef4832a75edcde4e076368",
+            "d345562eb9c443e8a4c723519d4680c0",
+            "d9b3e56ccf654858b984bb1f37d3d5eb"
+          ],
+          "csv_sha256": [
+            "cd605768df767a5dada2e7b576f839aa0b6270eb40163d0b97167f0de8980397",
+            "aed25d54a01df4a4c3f0d7e0baddccb84facb0dc50898fbb551a8da5cbb4ce08"
+          ],
+          "max_time_error": 9.259999989019718e-10,
+          "max_force_error": 0.003125000002910383
+        },
+        "helmet-r2": {
+          "profile": "compact",
+          "plan": "section_force_history",
+          "query": "提取截面合力峰值",
+          "summary_sha256": "4532b8ef3004916dc61b04a21b8540a606ce4b15573b9a3c20b748cfcd98f917",
+          "native_job_ids": [
+            "4f72c5579e8345648fdb396cfd32ddec",
+            "98d3fffe81fa4df5993702ecc2279808",
+            "a08658e80d424bd1a231eb5dd414c566"
+          ],
+          "csv_sha256": [
+            "9100d63513744042d7fe2f89adf9dc2d4d6e435aa57b2e28798a1128479c75c3"
+          ],
+          "max_time_error": 9.28000002176077e-07,
+          "max_force_error": 2.2279999978280784e-07
+        },
+        "helmet-r3": {
+          "profile": "full",
+          "plan": "section_force_history",
+          "query": "Cross-section force history",
+          "summary_sha256": "abe00b13506b780c2cc93c3564badb5b431e378c296d78460f2ea65b89f46c5b",
+          "native_job_ids": [
+            "35593aa793cd497595a8dc50b34e4d60",
+            "554a5de0a4c3459aa60b600cb0a1e12d",
+            "a5f48c41735d44e6abbd0991b1585cce"
+          ],
+          "csv_sha256": [
+            "9d3f4ba275edd39229f0e4d2caff669e42ccf85315cfb063cd1a002c49bd6bc5"
+          ],
+          "max_time_error": 9.28000002176077e-07,
+          "max_force_error": 2.3040000041163466e-07
+        },
+        "helmet-r10": {
+          "profile": "compact",
+          "plan": "section_force_history",
+          "query": "提取截面合力峰值",
+          "summary_sha256": "ab2fd989ff14b04b5e4b9bcfe839b4e4ae4a43c883113cb40b1bbcbf82ea8602",
+          "native_job_ids": [
+            "40717ac9be2644859e0b4ee18bb243b6",
+            "8fffa1e9d1fa4078a6e91e36b863de52",
+            "d1fe4888e70c4ad0982916e52f2db952"
+          ],
+          "csv_sha256": [
+            "c8176f4e2fc529708358bd0e11b8b94e581ca00c6016461646b9140676dd0124"
+          ],
+          "max_time_error": 9.249999983751422e-07,
+          "max_force_error": 2.3499999990406195e-07
+        },
+        "helmet-r12": {
+          "profile": "full",
+          "plan": "section_force_history",
+          "query": "Cross-section force history",
+          "summary_sha256": "f93d0a30122d862e7033a64ec20ff863080021d4537681a168e08409faa6224b",
+          "native_job_ids": [
+            "59f9e371c1464c07a9ff1ff9f1402486",
+            "ae4193341e6d4a378cd9a115ae679c84",
+            "c34bdb4915f84e9783d5b73114e3fb22"
+          ],
+          "csv_sha256": [
+            "cfb53f8daeab4e1f8abf312f8c8082939241fec6052cf2a66dbc13ebafbb38cd"
+          ],
+          "max_time_error": 4.6499999939442205e-07,
+          "max_force_error": 1.1789999998512712e-07
+        }
+      }
+    },
+    "412": {
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "identity": {
+        "version": "4.12",
+        "file_version": "4.12.0.1",
+        "product_version": "4.12.0.1",
+        "fixed_file_version": "4.12.0.1",
+        "version_source": "file_version_resource",
+        "resource_conflict": false
+      },
+      "native_jobs": 46,
+      "run_receipts_sha256": "50367f5074d4b0b61b2bb9ac8502458c597848ace0da0a2f5649b61a1f47d2d6",
+      "runs": {
+        "box_mesh": {
+          "profile": "full",
+          "plan": "box_mesh",
+          "query": "box mesh",
+          "summary_sha256": "3eab2db0315867f53715c398fa794f9ee1faf7cce501a340242a84a8bdd0c64a",
+          "native_job_ids": [
+            "8d6b40de1fa74ccc838f1fb8eb454ea5"
+          ],
+          "parameters": {
+            "width": 5.0,
+            "height": 1.5,
+            "depth": 2.25
+          },
+          "nodes": 8,
+          "solids": 1,
+          "sha256": "68f51bd61efe9b5b6bf8cc9f962f9c33ceece5348cb520a00f7d9239175789dc"
+        },
+        "contact-pipes-i": {
+          "profile": "compact",
+          "plan": "macro_pick",
+          "query": "用宏拾取一个节点",
+          "summary_sha256": "7e920b71802c5a99a351381c27adc76584bf7b4bd694a323f8efcf8d0fbbf4fc",
+          "native_job_ids": [
+            "87145cea8ebf4fdca58528d9060dd24a"
+          ],
+          "node": 1560,
+          "export_sha256": "f4102d1a0e292f54ba462f8a53e8b693ee64a751fe3a410de0fe1444fa29da35",
+          "bundle_sha256": "01c3a0a8fbf2c7da6861ef238a614ba473f0c7b9841c45db680fdb9acc388b91"
+        },
+        "two-plates": {
+          "profile": "full",
+          "plan": "macro_pick",
+          "query": "pick a single node",
+          "summary_sha256": "80f13092e280e3ebfb3ceb1a0ffe99e5127da8ca33b3fe85eaf89b7f2a1dff69",
+          "native_job_ids": [
+            "6c726fdc2b9742e0b47ca5d21988c782"
+          ],
+          "node": 2034,
+          "export_sha256": "0ba5e721064f37083a5e0df3720ef718204573b1d7a702039960b7cf9d63025b",
+          "bundle_sha256": "8177f2c6eea89a455e0f9a869e8263bee3e21fc7ae749a1040cb639f48a9a951"
+        },
+        "edge": {
+          "profile": "compact",
+          "plan": "macro_pick",
+          "query": "用宏拾取一个节点",
+          "summary_sha256": "d54ffbeebebe858ebbdaaff45a137dcd2160d2b503bdf92decb677ce07922e27",
+          "native_job_ids": [
+            "720a16a011084422b11747fba8018983"
+          ],
+          "node": 124,
+          "export_sha256": "146d2f50ccff31c70f68bb4bc982c7a8705070df38bf751e59bf38ac6c894e26",
+          "bundle_sha256": "531341979593bbe6eb63d0da64e8bc6e1a1d7231194c99909ec316c2f4500787"
+        },
+        "contact-friction-ii": {
+          "profile": "full",
+          "plan": "macro_pick",
+          "query": "pick a single node",
+          "summary_sha256": "548e7811ac876a2c6e39c846e488739e388528389e35e67bf8668f1f492b4480",
+          "native_job_ids": [
+            "6f3a6e1cc3424b29811a89f140ed039c"
+          ],
+          "node": 256,
+          "export_sha256": "543a3350770bed802340849461360f5b92d96b2e79a24bf2996e4de1cee1f059",
+          "bundle_sha256": "f42d533e3b010fda7dfb83139df81767d51a52b84f4008ebe42f8f31629255be"
+        },
+        "contact-iv": {
+          "profile": "compact",
+          "plan": "macro_pick",
+          "query": "用宏拾取一个节点",
+          "summary_sha256": "68b71850140a091320f5d9a5498230f8c2b1edd8948addaf54287c0243250351",
+          "native_job_ids": [
+            "637e13f1d7da43b6b2f25c75b0dd39d6"
+          ],
+          "node": 184,
+          "export_sha256": "e6fe2dbaf7a7f300d7e48eb83686312e2626f0a67187858864dbbc31478a90a1",
+          "bundle_sha256": "8bcb351f3baa0f24fdcdbec76d4a8001a4ece974fed23887fd01a93764d9188c"
+        },
+        "projectile": {
+          "profile": "full",
+          "plan": "solid_peak_history",
+          "query": "highest triaxiality in d3plot",
+          "summary_sha256": "f5f29fa7265aa1c08d8d6c319b9d6d3d121375de389eaea1e4f9c9b22a801881",
+          "native_job_ids": [
+            "8fb00415201c4d9c8328fa00241412a3",
+            "de5d6036b04b4710a8f3bffb9788f4cd"
+          ],
+          "csv_sha256": [
+            "9aee4f0ab5fef1330b67846e3fd3294e42f09dd852f4b6dfdb72865b9dcb1e98",
+            "ad5c9dfa140fa1d49790aae5dc8080907000a1bc2d9c56eb4a54f6456b20ac21"
+          ],
+          "user_id": 1681,
+          "clock_error": 4.137556942396259e-06,
+          "stress_error": 3.0602320885697587e-09,
+          "max_abs_diff_field": 4.9772519439272855e-09,
+          "max_abs_diff_history": 1.734723475976807e-18
+        },
+        "bolt": {
+          "profile": "compact",
+          "plan": "solid_peak_history",
+          "query": "查末态存活实体的三轴度峰值",
+          "summary_sha256": "288843fc93cd618ca6d0d088a1092784a69d22d20aff982fa1a2ed702b5abe40",
+          "native_job_ids": [
+            "883132b0fd6244e5accdeb2a66064876",
+            "9c358694039d468abc7395a8eef270a9"
+          ],
+          "csv_sha256": [
+            "85d562046c01aa916421bde9c7e1e7b619a02e725ca5f5fd13389eb5251417f8",
+            "f0f6f6ab6b4c0db8f3f939fa2a6b5e41bd31005bf34610e3826c91fd1464114c"
+          ],
+          "user_id": 100058,
+          "clock_error": 0.0,
+          "stress_error": 4.8246256018069644e-09,
+          "max_abs_diff_field": 4.927698915579981e-09,
+          "max_abs_diff_history": 1.3877787807814457e-17
+        },
+        "crash-d12-p13": {
+          "profile": "full",
+          "plan": "contact_force_history",
+          "query": "export interface forces",
+          "summary_sha256": "af78e4fd76b923bebf09029a4575a5b35365e763491c4fba00e163a099879aab",
+          "native_job_ids": [
+            "38bc99b799cf43a99fe63f27acaf24e9",
+            "56cfc78a073741219f254e7f4f301dda",
+            "6e199515d279418586541e0166252f02",
+            "90c15f3c7b3041ab96d34113bd632845",
+            "abfffc94ae184d38845057cc78a086cc",
+            "beea8230b14e4a94b384b7d960d98d9a"
+          ],
+          "csv_sha256": [
+            "6cb9132227c0ee1556b296698d00af7498ca589ffa405ec1680181c71972e3b0",
+            "f678c8ab0b0eeca8d9052904466e3aadfa841f929f8a5c54eb70421891953bdf"
+          ],
+          "max_time_error": 9.250000002070102e-10,
+          "max_force_error": 0.003125000002910383
+        },
+        "crash-d12-p15": {
+          "profile": "compact",
+          "plan": "contact_force_history",
+          "query": "从RCFORC中找峰值和冲量",
+          "summary_sha256": "baf0b6460dac45e64aa930c45ab78ea27e64b600b87c185a6ab18187ae4d2dd0",
+          "native_job_ids": [
+            "1053c18cf24d4bc9b87d5c7de046ed6b",
+            "164c5adf640f4127ba17fd4761c3a825",
+            "8bf4a60baba3426cb59630e02b42ea8f",
+            "96d837a8bfc04a858f3a7c9b03669f05",
+            "d7572ac193e548fc9b4da4036ccbf389",
+            "f04929d396cb4019bb9b475b34439822"
+          ],
+          "csv_sha256": [
+            "505f733c64f109826ea9cec5f2b990e29e9d1d7e02db00238b70cf2cc4d40401",
+            "88039d23ff84eb35eea5ab749ef8713c345780ca724b2a02557db8f6d821b08c"
+          ],
+          "max_time_error": 9.309999993156737e-10,
+          "max_force_error": 0.003125000002910383
+        },
+        "crash-d12-p30": {
+          "profile": "full",
+          "plan": "contact_force_history",
+          "query": "export interface forces",
+          "summary_sha256": "97871e59b49171ec9c20e246de99b6d0b1645c4dec0b60ce15a240c9e1767f4f",
+          "native_job_ids": [
+            "14f5ed9f5cc84b24a018dc531afd417e",
+            "1eb426fa54a745a5bbe19c0b8805176a",
+            "43eaac62880742ecaff223393764dce4",
+            "778881e637794e46a58f692d303c7c2b",
+            "96aa6b8dc5a54c85b9a660ec11b71be1",
+            "cabd8f521c504466bb46bfa9dc2ec967"
+          ],
+          "csv_sha256": [
+            "88264f92421f6e3bcc4cab913e80d412992c2f30d6d02ece57d08572e1f23c2f",
+            "a76ae9c5965d6247b51dca398430cce82bc6d6c30369c20fbb49929dcddd54c6"
+          ],
+          "max_time_error": 9.300000006207121e-10,
+          "max_force_error": 0.003125000002910383
+        },
+        "crash-d16-p15": {
+          "profile": "compact",
+          "plan": "contact_force_history",
+          "query": "从RCFORC中找峰值和冲量",
+          "summary_sha256": "baeb53c5b26eb356cab2501f0af5c1db6527169d24aa1965272d49a6808fcabb",
+          "native_job_ids": [
+            "1ef52634afaf40a991fd5e90400b65a2",
+            "27d54d018d3341d1bbea1a19f052581f",
+            "32885e5f7d4d4b52ab3e1149105df509",
+            "7e86127255144c508fb0689e5138d871",
+            "94572ac865344d2bb9cb5e2876b5977a",
+            "f1d6d9ba92ca4615bdd80c0b1d255f2a"
+          ],
+          "csv_sha256": [
+            "cd605768df767a5dada2e7b576f839aa0b6270eb40163d0b97167f0de8980397",
+            "aed25d54a01df4a4c3f0d7e0baddccb84facb0dc50898fbb551a8da5cbb4ce08"
+          ],
+          "max_time_error": 9.259999989019718e-10,
+          "max_force_error": 0.003125000002910383
+        },
+        "helmet-r2": {
+          "profile": "full",
+          "plan": "section_force_history",
+          "query": "Cross-section force history",
+          "summary_sha256": "1079cf3128ea2ea273f95d9403dbb43191c1894432b2ff5252e315c431b538c3",
+          "native_job_ids": [
+            "973cf78a09d044bea770610f3ff81505",
+            "cbc1739f41fa49b79831009ea20dc562",
+            "ea944794c29c4c1fa81aa22db6f3d678"
+          ],
+          "csv_sha256": [
+            "9100d63513744042d7fe2f89adf9dc2d4d6e435aa57b2e28798a1128479c75c3"
+          ],
+          "max_time_error": 9.28000002176077e-07,
+          "max_force_error": 2.2279999978280784e-07
+        },
+        "helmet-r3": {
+          "profile": "compact",
+          "plan": "section_force_history",
+          "query": "提取截面合力峰值",
+          "summary_sha256": "f71910870ef7ac948cae1baae1c050a21c04740ff010bd80258254c1e6aafc89",
+          "native_job_ids": [
+            "217c48224f8046919ff1c961b4ca77be",
+            "9f37fef10a3644af87bea13dd7cd55b2",
+            "c1217a76cd4c4cf6b91886027537da0f"
+          ],
+          "csv_sha256": [
+            "9d3f4ba275edd39229f0e4d2caff669e42ccf85315cfb063cd1a002c49bd6bc5"
+          ],
+          "max_time_error": 9.28000002176077e-07,
+          "max_force_error": 2.3040000041163466e-07
+        },
+        "helmet-r10": {
+          "profile": "full",
+          "plan": "section_force_history",
+          "query": "Cross-section force history",
+          "summary_sha256": "09559f696033e3d645db94699aebb93db29c1ac5e4548ed00c1203aeb36785d2",
+          "native_job_ids": [
+            "4c21bb4190ad41cdba3892b511d5a0ec",
+            "6c6a99a718744ffab30b2a088c0fa220",
+            "f113ada4513d460d84d6743a2997cb43"
+          ],
+          "csv_sha256": [
+            "c8176f4e2fc529708358bd0e11b8b94e581ca00c6016461646b9140676dd0124"
+          ],
+          "max_time_error": 9.249999983751422e-07,
+          "max_force_error": 2.3499999990406195e-07
+        },
+        "helmet-r12": {
+          "profile": "compact",
+          "plan": "section_force_history",
+          "query": "提取截面合力峰值",
+          "summary_sha256": "0da1ed5cbecfd98184113b4343cdb365134f77c57edb1e9f927814ee2825e270",
+          "native_job_ids": [
+            "18cf23dfbb6b49c2bfda47362fd8b8ae",
+            "47843831583b46c69bf7550918e37a21",
+            "a8c60a5a2ddb4e68aa0b24750334e010"
+          ],
+          "csv_sha256": [
+            "cfb53f8daeab4e1f8abf312f8c8082939241fec6052cf2a66dbc13ebafbb38cd"
+          ],
+          "max_time_error": 4.6499999939442205e-07,
+          "max_force_error": 1.1789999998512712e-07
+        }
+      }
+    },
+    "413": {
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "identity": {
+        "version": "4.13",
+        "file_version": "4.13.0.1",
+        "product_version": "4.13.0.1",
+        "fixed_file_version": "4.13.0.1",
+        "version_source": "file_version_resource",
+        "resource_conflict": false
+      },
+      "native_jobs": 46,
+      "run_receipts_sha256": "809ac4e7f4835ee9d96fbae29aab29230cc30464c63a83e8a6f993545f79b749",
+      "runs": {
+        "box_mesh": {
+          "profile": "compact",
+          "plan": "box_mesh",
+          "query": "用 Block Mesher 生成盒体网格",
+          "summary_sha256": "61af277153e6cc11f2d3f6e5cb6ee53dee464490032e650420a2efd02d232950",
+          "native_job_ids": [
+            "7dbb30b9df0f4765a839f45d1c2fd864"
+          ],
+          "parameters": {
+            "width": 5.0,
+            "height": 1.5,
+            "depth": 2.25
+          },
+          "nodes": 8,
+          "solids": 1,
+          "sha256": "82731b3e2605d95c66518c4784a560d9e740a3dccd05b40e3dbdb229f415b17b"
+        },
+        "contact-pipes-i": {
+          "profile": "full",
+          "plan": "macro_pick",
+          "query": "pick a single node",
+          "summary_sha256": "f3dcd5fcfeb50cbf0cb9c98b3b40c65e5f39eabf2ebc6405e4002975e8208974",
+          "native_job_ids": [
+            "ae9b7071c565484cb194a07038f0691c"
+          ],
+          "node": 1560,
+          "export_sha256": "66d868d3c9adc7b79192c91b6bb5cb2135254ba4faf539d5e1d069cf948f9e03",
+          "bundle_sha256": "341aa50110ae9f09dac21f5227ad66061a0a02c6d24d196a666c582ef90a0597"
+        },
+        "two-plates": {
+          "profile": "compact",
+          "plan": "macro_pick",
+          "query": "用宏拾取一个节点",
+          "summary_sha256": "fd49a3b867b2c2f318cb8eebea7ac7367c94a86cc4bf40a2e2dad0743e1434fb",
+          "native_job_ids": [
+            "ff881b28f5b94e9ea7cc15c8c6605d6f"
+          ],
+          "node": 2034,
+          "export_sha256": "0333dae9552814d3a9c01ba11913069f28d534c7655e12de0d65f773846a8822",
+          "bundle_sha256": "f25a554628e2d5f3b553650cfe9d083ce38298868a79547eac5667f15c316f8d"
+        },
+        "edge": {
+          "profile": "full",
+          "plan": "macro_pick",
+          "query": "pick a single node",
+          "summary_sha256": "05255f28c36e0c3e8a3f878f7f4de3309b6a086ee726ccdaa437d0fbbeb529a2",
+          "native_job_ids": [
+            "28c255dbf196401d96f72cc44146b001"
+          ],
+          "node": 124,
+          "export_sha256": "a27a84d11057ab75977c2f50b45260a259dceb3128ba1972ec14b1344903c2d3",
+          "bundle_sha256": "2103f61f6573d5f70392109bfa232ca608a7924029f43750a11b4bb896bce5b3"
+        },
+        "contact-friction-ii": {
+          "profile": "compact",
+          "plan": "macro_pick",
+          "query": "用宏拾取一个节点",
+          "summary_sha256": "327762d9b66210fd50722b03c47912ae9e97d5f43b719788d300d57378be2dcc",
+          "native_job_ids": [
+            "87fe41f89698498b984a57cf103fcd39"
+          ],
+          "node": 256,
+          "export_sha256": "b6a3722a80eecfc7ef4aeeb844d538d638c50a10989fbbc7609038372e1896cf",
+          "bundle_sha256": "af5be884adbdda1ea3e9bd72449bd39faf3581e3433228382dc9df0c5b5136d2"
+        },
+        "contact-iv": {
+          "profile": "full",
+          "plan": "macro_pick",
+          "query": "pick a single node",
+          "summary_sha256": "ea9976b41306028bd5ccdcee3277a8a33b9f1a944cd9c1ca7a8073608559a985",
+          "native_job_ids": [
+            "45ff32b44c87440fb370d7b97656d4cc"
+          ],
+          "node": 184,
+          "export_sha256": "d356eb548464026d46426b6f63ea8105f439f0b2a5692708dc19eb4c871a8168",
+          "bundle_sha256": "44231a05dc6aed0c2cf46fb922daf84add071b9d70659548446b7a713c753478"
+        },
+        "projectile": {
+          "profile": "compact",
+          "plan": "solid_peak_history",
+          "query": "查末态存活实体的三轴度峰值",
+          "summary_sha256": "a2158585f596d394347d4cbe63fdab2796f9dca1f84009ab47e1bbf5ed065ebd",
+          "native_job_ids": [
+            "34d0fde108ad452fa05626fa23adf8b6",
+            "8df0c313b59a4b1582ff34f76be0ad2e"
+          ],
+          "csv_sha256": [
+            "9aee4f0ab5fef1330b67846e3fd3294e42f09dd852f4b6dfdb72865b9dcb1e98",
+            "ad5c9dfa140fa1d49790aae5dc8080907000a1bc2d9c56eb4a54f6456b20ac21"
+          ],
+          "user_id": 1681,
+          "clock_error": 4.137556942396259e-06,
+          "stress_error": 3.0602320885697587e-09,
+          "max_abs_diff_field": 4.9772519439272855e-09,
+          "max_abs_diff_history": 1.734723475976807e-18
+        },
+        "bolt": {
+          "profile": "full",
+          "plan": "solid_peak_history",
+          "query": "highest triaxiality in d3plot",
+          "summary_sha256": "cf808ba513804285ea56a81eb2b3c04e586ce440e37d15a43f35429d12ee1ea4",
+          "native_job_ids": [
+            "4344b6aefb9b481192a6aeb765dcf437",
+            "bc13f38354354ee9b4ccd4ec8d5e0f7e"
+          ],
+          "csv_sha256": [
+            "85d562046c01aa916421bde9c7e1e7b619a02e725ca5f5fd13389eb5251417f8",
+            "f0f6f6ab6b4c0db8f3f939fa2a6b5e41bd31005bf34610e3826c91fd1464114c"
+          ],
+          "user_id": 100058,
+          "clock_error": 0.0,
+          "stress_error": 4.8246256018069644e-09,
+          "max_abs_diff_field": 4.927698915579981e-09,
+          "max_abs_diff_history": 1.3877787807814457e-17
+        },
+        "crash-d12-p13": {
+          "profile": "compact",
+          "plan": "contact_force_history",
+          "query": "从RCFORC中找峰值和冲量",
+          "summary_sha256": "1649ce09f009a30a8ffc0d91a32a00db03a3b156f0167f3d9f09a561116c116e",
+          "native_job_ids": [
+            "165dc59f4dad49398d35df2f74711c3b",
+            "5733fcc4291540b19feb8e4683ede54c",
+            "871a6bfbbc244e81b211601ec445c32d",
+            "bfb24bfef884401192bef0464d7c37c2",
+            "c40920a08f4f42c39899466dd1e4b68d",
+            "fd9e47ddf400473bb7d9ea02da3d1abe"
+          ],
+          "csv_sha256": [
+            "6cb9132227c0ee1556b296698d00af7498ca589ffa405ec1680181c71972e3b0",
+            "f678c8ab0b0eeca8d9052904466e3aadfa841f929f8a5c54eb70421891953bdf"
+          ],
+          "max_time_error": 9.250000002070102e-10,
+          "max_force_error": 0.003125000002910383
+        },
+        "crash-d12-p15": {
+          "profile": "full",
+          "plan": "contact_force_history",
+          "query": "export interface forces",
+          "summary_sha256": "4bcd914cb5c937d169531b1d14f8c38e704f3fe9fe676c5bc1d2bdf72d64063f",
+          "native_job_ids": [
+            "80adb1bebb0d4778bb38b244701899aa",
+            "9c0d818ff26142cc8c271c439ef81f3f",
+            "c6f1f69b6efa477da1659bb7fda7183e",
+            "dd270a03a3654337b0d05784a3a2908e",
+            "e779474e088b4586bf69036761f46571",
+            "ec979d7e2e3f493c86fe69b0fa35f508"
+          ],
+          "csv_sha256": [
+            "505f733c64f109826ea9cec5f2b990e29e9d1d7e02db00238b70cf2cc4d40401",
+            "88039d23ff84eb35eea5ab749ef8713c345780ca724b2a02557db8f6d821b08c"
+          ],
+          "max_time_error": 9.309999993156737e-10,
+          "max_force_error": 0.003125000002910383
+        },
+        "crash-d12-p30": {
+          "profile": "compact",
+          "plan": "contact_force_history",
+          "query": "从RCFORC中找峰值和冲量",
+          "summary_sha256": "bda3a32c093d8d68824cb6ed9f8b50b684c0977eb817ad0f7faec540bfd383c6",
+          "native_job_ids": [
+            "376956d65e70471aa38d121b3c40d13d",
+            "68a3bdec4f2e40c584c99aa5aca057e3",
+            "8ecd998ad65746b9a6bfba4279e249f0",
+            "a821e288d97b472b9c640d5711ac9d41",
+            "cc8a2802fb2b4711a18c6ea71c0ec155",
+            "edd79228e97d43ea9b9baa3c43819b84"
+          ],
+          "csv_sha256": [
+            "88264f92421f6e3bcc4cab913e80d412992c2f30d6d02ece57d08572e1f23c2f",
+            "a76ae9c5965d6247b51dca398430cce82bc6d6c30369c20fbb49929dcddd54c6"
+          ],
+          "max_time_error": 9.300000006207121e-10,
+          "max_force_error": 0.003125000002910383
+        },
+        "crash-d16-p15": {
+          "profile": "full",
+          "plan": "contact_force_history",
+          "query": "export interface forces",
+          "summary_sha256": "fd242ae461f8503100f3442190be725b39b7bf1d634de1e7d73b73618b557fb3",
+          "native_job_ids": [
+            "07d58b264e584abda8f83c25b49de743",
+            "4b3b149853634565937c081a49661a55",
+            "718c69f155224acd93b02c9fadacd82d",
+            "8c43c6b6f3724a2a9bb376937fb8c94f",
+            "d8bf0c4ac69d4d59a4d6673d25be2c0e",
+            "f245544ad75e40a680a0d6ecea6bde27"
+          ],
+          "csv_sha256": [
+            "cd605768df767a5dada2e7b576f839aa0b6270eb40163d0b97167f0de8980397",
+            "aed25d54a01df4a4c3f0d7e0baddccb84facb0dc50898fbb551a8da5cbb4ce08"
+          ],
+          "max_time_error": 9.259999989019718e-10,
+          "max_force_error": 0.003125000002910383
+        },
+        "helmet-r2": {
+          "profile": "compact",
+          "plan": "section_force_history",
+          "query": "提取截面合力峰值",
+          "summary_sha256": "6f5cdd11566a993c9900914e9cab29fde7fa5f2552b985102eb5eb202b1d0a24",
+          "native_job_ids": [
+            "2acaf2ed03c248478622d4b545ef1db3",
+            "84f11aec6efd419880c64c78bd246a76",
+            "b84ddc3f213241a0b384c572ae31f963"
+          ],
+          "csv_sha256": [
+            "9100d63513744042d7fe2f89adf9dc2d4d6e435aa57b2e28798a1128479c75c3"
+          ],
+          "max_time_error": 9.28000002176077e-07,
+          "max_force_error": 2.2279999978280784e-07
+        },
+        "helmet-r3": {
+          "profile": "full",
+          "plan": "section_force_history",
+          "query": "Cross-section force history",
+          "summary_sha256": "ab7e45107bf3f7e4452eb4faf58231e8a9d53bf7fb3a280741290910b27b3304",
+          "native_job_ids": [
+            "28cec65e5f72439bb3aa42cd4175bf95",
+            "4ee370abfeff4d3fbf62239aae97d382",
+            "e52b5e7b12704284a1d4a4e4f95e2584"
+          ],
+          "csv_sha256": [
+            "9d3f4ba275edd39229f0e4d2caff669e42ccf85315cfb063cd1a002c49bd6bc5"
+          ],
+          "max_time_error": 9.28000002176077e-07,
+          "max_force_error": 2.3040000041163466e-07
+        },
+        "helmet-r10": {
+          "profile": "compact",
+          "plan": "section_force_history",
+          "query": "提取截面合力峰值",
+          "summary_sha256": "ed65c26495881cbc040ada39da1cc37e0ca44a941af5d304458643f898295440",
+          "native_job_ids": [
+            "4487dd82e0bb4987ad77404ca4dbe60d",
+            "bf7f09fa1186428e8c03646455692bd5",
+            "ef3c8e4755ad4f1e9b47f3a332820040"
+          ],
+          "csv_sha256": [
+            "c8176f4e2fc529708358bd0e11b8b94e581ca00c6016461646b9140676dd0124"
+          ],
+          "max_time_error": 9.249999983751422e-07,
+          "max_force_error": 2.3499999990406195e-07
+        },
+        "helmet-r12": {
+          "profile": "full",
+          "plan": "section_force_history",
+          "query": "Cross-section force history",
+          "summary_sha256": "8789407e95c3aa985e6fb803f4e674fc9274740c2013169798c92b9d5eb02683",
+          "native_job_ids": [
+            "30db056dd20c42048ee864b26431419f",
+            "4cc641d13c7540d8be8451457495e190",
+            "c7781eb1e52a488395318b9bda2a51dd"
+          ],
+          "csv_sha256": [
+            "cfb53f8daeab4e1f8abf312f8c8082939241fec6052cf2a66dbc13ebafbb38cd"
+          ],
+          "max_time_error": 4.6499999939442205e-07,
+          "max_force_error": 1.1789999998512712e-07
+        }
+      }
+    }
+  }
+}
