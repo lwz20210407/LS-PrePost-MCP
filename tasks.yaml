@@ -326,14 +326,14 @@ tasks:
     existing: [translate_gui_nodes, rotate_gui_nodes, set_gui_node_coordinates, merge_gui_duplicate_nodes, reverse_gui_shell_normals, renumber_gui_entities, create_gui_nodes, create_gui_elements, replace_gui_node, translate_mesh_nodes, rotate_mesh_nodes, transform_mesh_deck, merge_duplicate_mesh_nodes, move_elements_to_part, mesh_ops]
     gaps:
       - mesh_ops 已覆盖平移 / 旋转 / 镜像 / 复制 / 阵列 / 偏置 / 合并重复节点 / 法向统一 / 按范围重编号 / 删除单元
-      - 30 万单元合并与重编号只在私有语料上测过，记录不在仓库
+      - 公开 Example 20 阵列已在主机端验证 301,392 个壳的节点合并与范围重编号，含编号冲突反例。私有大模型测试无仓内记录，原生大模型尚未验证
       - GUI 与文件后端的近重复工具仍在（I08 别名期内）
     notes:
       - 选择范围回归已修：只传selector时merge_duplicate_nodes与unify_shell_normals复用共享G03选择器，旧main21978同一外置测试两红、fe73两绿；未选实体与引用保持
       - 干净actual8ffc两版各8项、每项typed DataCenter加ordinary keyword export共32个真实headless job通过，非连续user UID/参考坐标/连接/Part归属及未选sentinel逐值核对；不是GUI操作或求解器响应等价
       - source62/完整676文件快照、两readonly profile、指定两global prefs及input目录/原文件/job桥与请求输出守卫前后均通过；只记录指定全局文件被动观测，不宣称整个APPDATA隔离
       - G03/P09共享几何、选择器、质量与Ops变更后，actual clean2911两版八项32job及P04/P05/P12/P10默认31job真实重跑并独立新归档；旧8ffc记录原值保留，不升级大模型性能或完整任务验收
-    evidence: [src/ls_prepost_mcp/domain/model/operations.py, tests/test_mesh_selector_scope.py, tools/verify_p08_mesh_roundtrip.py, tests/data/p08-mesh-roundtrip.json, tests/test_p08_mesh_roundtrip_contract.py, tests/test_p08_mesh_roundtrip_guards.py, tests/test_p08_mesh_roundtrip_native.py, tests/test_p08_mesh_readback_evidence.py, docs/decisions/evidence/p08-mesh-readback/report.md, docs/decisions/evidence/g03-p09-mesh-readback/report.md, docs/decisions/evidence/include-transform-source-refresh/p08-mesh/report.md, docs/decisions/evidence/force-source-refresh/p08-mesh/report.md]
+    evidence: [src/ls_prepost_mcp/domain/model/operations.py, tests/test_mesh_selector_scope.py, tools/verify_p08_mesh_roundtrip.py, tests/data/p08-mesh-roundtrip.json, tests/test_p08_mesh_roundtrip_contract.py, tests/test_p08_mesh_roundtrip_guards.py, tests/test_p08_mesh_roundtrip_native.py, tests/test_p08_mesh_readback_evidence.py, docs/decisions/evidence/p08-mesh-readback/report.md, docs/decisions/evidence/g03-p09-mesh-readback/report.md, docs/decisions/evidence/include-transform-source-refresh/p08-mesh/report.md, docs/decisions/evidence/force-source-refresh/p08-mesh/report.md, examples/workflows/large_plate_mesh.py, tests/test_large_plate_mesh.py, docs/decisions/evidence/p08-large/report.md]
     acceptance:
       - v0.5 范围：平移、旋转、镜像、复制、合并重复节点、法向统一、按范围重编号、删除单元（8 项）各一个 L2 用例
       - 每项：选中实体坐标/连接按预期变化，未选实体逐值不变，引用检查通过

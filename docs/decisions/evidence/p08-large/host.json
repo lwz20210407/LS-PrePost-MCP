@@ -1,0 +1,234 @@
+{
+  "actual_git_head": "a67a31de85ef87a8a75208967d5b7c5092e7c799",
+  "working_tree_dirty": false,
+  "source_snapshot_sha256": "f40f5a88a734c62f2cb5df37d32774f886e0e83131570a8485c0d1642000d39b",
+  "seed": {
+    "case": "example-20",
+    "page": "https://lsdyna.synopsys.com/example-20/",
+    "title": "LSDYNA  Membrane with Hot Spot — Welcome to LS-DYNA Examples",
+    "download": "https://lsdyna.synopsys.com/wp-content/uploads/dynaexamples/ex_20_thin_shell_elform_16.k.zip",
+    "zip_sha256": "d5de261d8ad97cacce7040fb7784c2ba686ba3c6ba4747042bd6da45523f655f",
+    "zip_bytes": 40296,
+    "member": "ex_20_thin_shell_elform_16.k",
+    "input_sha256": "106d96fa2564f8940dfd22a7ffc1d28c87ee1da983cf0c8930f6fd947bb52627",
+    "size_bytes": 185248,
+    "file": "example-20.k"
+  },
+  "scope": "Host Service.mesh_ops on generated copies of public geometry. No LS-PrePost, solver or private deck.",
+  "script_lf_sha256": "7c4feb3685862f5865409fc12c4a748a92f8975ac652c4c143dd6e455d404a40",
+  "python": "3.11.15",
+  "packages": {
+    "numpy": "2.4.6",
+    "ansys-dyna-core": "0.12.1",
+    "psutil": "5.9.8"
+  },
+  "native_processes": 0,
+  "good": {
+    "seed_sha256": "106d96fa2564f8940dfd22a7ffc1d28c87ee1da983cf0c8930f6fd947bb52627",
+    "source_sha256": "b7445274a587d56861e50acaa2d6a74ffdb4b8ac89a8a26e4067a1e4e9b0d004",
+    "size": 33244328,
+    "copies": 207,
+    "clash": false,
+    "before": {
+      "references": {
+        "defined": {
+          "part": 2,
+          "section": 1,
+          "material": 1,
+          "node": 324137,
+          "shell": 301392,
+          "node_set": 1,
+          "shell_set": 1
+        },
+        "dangling": 0,
+        "duplicates": 0,
+        "unverified_dangling": 0,
+        "unverified_kinds": [],
+        "unchecked_blocks": {}
+      },
+      "node_set": [
+        1,
+        1000001,
+        1005150,
+        318987
+      ],
+      "shell_set": [
+        1,
+        301392
+      ]
+    },
+    "operations": [
+      {
+        "op": "merge_duplicate_nodes",
+        "tolerance": 1e-08
+      },
+      {
+        "op": "renumber",
+        "kind": "node",
+        "first": 1542,
+        "last": 318987,
+        "start": 500001
+      }
+    ],
+    "before_memory": {
+      "rss": 282628096,
+      "peak_rss": 607162368,
+      "peak_commit": 595456000
+    },
+    "preparation_s": 27.86645249999856,
+    "mesh_ops_s": 52.39292710000154,
+    "status": "succeeded",
+    "job_id": "954e016acf0a4546bcba1492e1ac696a",
+    "after_edit_memory": {
+      "rss": 607162368,
+      "peak_rss": 798982144,
+      "peak_commit": 779866112
+    },
+    "verdict": "verified",
+    "after": {
+      "references": {
+        "defined": {
+          "part": 2,
+          "section": 1,
+          "material": 1,
+          "node": 318987,
+          "shell": 301392,
+          "node_set": 1,
+          "shell_set": 1
+        },
+        "dangling": 0,
+        "duplicates": 0,
+        "unverified_dangling": 0,
+        "unverified_kinds": [],
+        "unchecked_blocks": {}
+      },
+      "node_set": [
+        1,
+        500001,
+        816236,
+        817446
+      ],
+      "shell_set": [
+        1,
+        301392
+      ]
+    },
+    "edited_sha256": "c9c05d4609aaebfde23988e8caa014a5c0c31ac1f6fef75ad7800b42e25492a3",
+    "summaries": [
+      {
+        "edit": 0,
+        "op": "merge_duplicate_nodes",
+        "merged": 5150,
+        "groups": 5150,
+        "references_changed": 9890,
+        "max_distance": 0.0,
+        "collapsed_elements": 0
+      },
+      {
+        "edit": 1,
+        "op": "renumber",
+        "kind": "node",
+        "renumbered": 317446,
+        "cells_changed": 1517193,
+        "blocks_changed": 3
+      }
+    ],
+    "diff_truncated": true,
+    "total_s": 94.28862929999741,
+    "final_memory": {
+      "rss": 416665600,
+      "peak_rss": 798982144,
+      "peak_commit": 779866112
+    },
+    "ordered_shell_xyz_f64le_sha256": "71743e028c233da81e474058dcaf82ca7bdbe76f6a4c1a57f21d731c4f24387e",
+    "limits": {
+      "worker_exit": 0,
+      "total_s": 97.375,
+      "peak_process_commit": 779866112,
+      "peak_job_commit": 782082048,
+      "commit_limit": 1749999616
+    },
+    "manifest_sha256": "ff59a8bab0ed8a3ce6d3d8341c33863e9176bb843f621ffbb2f9c2b308bd40e5",
+    "receipt_sha256": "aed2a175456343926d686c68225e5a2f0e37692f230cffdda367de3c33e33286"
+  },
+  "collision": {
+    "seed_sha256": "106d96fa2564f8940dfd22a7ffc1d28c87ee1da983cf0c8930f6fd947bb52627",
+    "source_sha256": "b7445274a587d56861e50acaa2d6a74ffdb4b8ac89a8a26e4067a1e4e9b0d004",
+    "size": 33244328,
+    "copies": 207,
+    "clash": true,
+    "before": {
+      "references": {
+        "defined": {
+          "part": 2,
+          "section": 1,
+          "material": 1,
+          "node": 324137,
+          "shell": 301392,
+          "node_set": 1,
+          "shell_set": 1
+        },
+        "dangling": 0,
+        "duplicates": 0,
+        "unverified_dangling": 0,
+        "unverified_kinds": [],
+        "unchecked_blocks": {}
+      },
+      "node_set": [
+        1,
+        1000001,
+        1005150,
+        318987
+      ],
+      "shell_set": [
+        1,
+        301392
+      ]
+    },
+    "operations": [
+      {
+        "op": "merge_duplicate_nodes",
+        "tolerance": 1e-08
+      },
+      {
+        "op": "renumber",
+        "kind": "node",
+        "first": 1542,
+        "last": 318987,
+        "start": 1
+      }
+    ],
+    "before_memory": {
+      "rss": 282636288,
+      "peak_rss": 607145984,
+      "peak_commit": 594608128
+    },
+    "preparation_s": 28.87851959999898,
+    "mesh_ops_s": 26.661867099999654,
+    "status": "failed",
+    "job_id": "ae3f3ade46a941f48642b4704becb7a3",
+    "after_edit_memory": {
+      "rss": 401911808,
+      "peak_rss": 655966208,
+      "peak_commit": 635916288
+    },
+    "verdict": "expected_collision",
+    "failed_edit": 1,
+    "applied_before_failure": 3,
+    "total_s": 55.589169499999116,
+    "final_memory": {
+      "rss": 401911808,
+      "peak_rss": 655966208,
+      "peak_commit": 635916288
+    },
+    "limits": {
+      "worker_exit": 0,
+      "total_s": 58.18799999999828,
+      "peak_process_commit": 635916288,
+      "peak_job_commit": 638132224,
+      "commit_limit": 1749999616
+    },
+    "manifest_sha256": "06d4d31d7187a2ed76cdd045153753dab1fa5d23190f0ac0ed17083622f2dbb9",
+    "receipt_sha256": "5fd784456051cdf0b089e44ebaf2f6855233cc8e0d859c4a4ad7a29bccb49bb5"
+  }
+}
