@@ -28,6 +28,10 @@ ENGLISH_STOPWORDS = frozenset((
     "how", "what", "which", "where", "why", "do", "does", "can", "i", "my", "with", "by", "from", "this", "that"))
 SIBILANT_ENDINGS = ("s", "x", "z", "ch", "sh")
 MAX_QUERY_CONCEPTS = 32
+MAX_ENGLISH_PROSE_TERMS = 12
+PROSE_STOPWORDS = ENGLISH_STOPWORDS | {
+    "me", "we", "us", "you", "your", "our", "he", "she", "him", "her", "his", "they", "them", "their", "when",
+}
 API_TOKENIZATION = "identifier-parts-v2"
 
 
@@ -402,6 +406,39 @@ def _segment(run, entries, stopwords):
     return pieces
 
 
+def _english_prose(query):
+    """Admit short grammatical sentences or longer plain prose, never a clipped prefix."""
+    if (not query.isascii() or len(query) > 256
+            or not re.fullmatch(r"[A-Za-z0-9_,.()\s-]+\??", query.strip())
+            or re.search(r"\w\.\w|--|^\s*-", query)
+            or re.search(r"\b(?:AND|OR|NEAR|ON|On|(?i:true|false|not|no|yes|off|without|[vr]?\d+))\b", query)
+            or re.search(r"\bon\s*\??\s*$", query)):
+        return None
+    tokens = re.findall(r"[A-Za-z0-9_]+", query)
+    words = [word for word in tokens
+             if word.casefold() not in PROSE_STOPWORDS or (len(word) > 1 and word.isupper())]
+    grammatical = len(words) < len(tokens)
+    # Keep code-like tokens mandatory. A repeated spelling (including a case
+    # or inflection variant) cannot count as a second matching concept.
+    required = list(dict.fromkeys(word.casefold() for word in words
+                                  if not word.isalpha() or len(word) <= 2 or word[1:] != word[1:].lower()))
+    seen = {form for key in required for form in _word_forms(key)}
+    optional = []
+    for key in map(str.casefold, words):
+        forms = _word_forms(key)
+        if not seen.intersection(forms):
+            optional.append(_word_expression(key))
+            seen.update(forms)
+    total = len(required) + len(optional)
+    if len(optional) < 2 or not 3 <= total <= MAX_ENGLISH_PROSE_TERMS:
+        return None
+    # Syntax matters more than the position of any word. Short bare token
+    # sequences stay strict, including repeated words and compact commands.
+    if len(optional) < 6 and not (grammatical and (len(tokens) >= 5 or query.rstrip().endswith("?"))):
+        return None
+    return ['"' + key + '"' for key in required], optional
+
+
 def plan_query(query):
     """Translate a query into FTS expressions without executing or rewriting index content.
 
@@ -507,6 +544,26 @@ def _unsearched_results():
         schema_version=None, index_tokenization=None, expected_index_tokenization=API_TOKENIZATION, warnings=[]))
 
 
+def _partial_english_rows(db, prose, filters, params, limit, diagnostics):
+    """Fallback in the same read transaction and visibility scope as the strict lookup."""
+    required, optional = prose
+    total = len(required) + len(optional)
+    minimum = max(len(required) + 1, (total + 1) // 2)
+    diagnostics["english_partial"] = dict(requested_terms=total, minimum_matched_terms=minimum)
+    match = " AND ".join([*required, "(" + " OR ".join(optional) + ")"])
+    # Aggregate only integer FTS rowids. Read document text after the coverage
+    # threshold, preserving the original visibility/category filters before LIMIT.
+    votes = " UNION ALL ".join("SELECT rowid AS rid FROM search_terms WHERE search_terms MATCH ?"
+                               for _ in optional)
+    sql = ("WITH candidates AS MATERIALIZED (SELECT rid, count(*) AS coverage FROM (" + votes + ")"
+           " GROUP BY rid HAVING count(*)>=?)"
+           " SELECT documents.*, bm25(search_terms) AS rank, 0 AS query_priority, candidates.coverage"
+           " FROM search_terms CROSS JOIN candidates ON candidates.rid=search_terms.rowid"
+           " CROSS JOIN documents ON documents.id=search_terms.id"
+           " WHERE search_terms MATCH ?" + filters + " ORDER BY coverage DESC, rank, documents.id LIMIT ?")
+    return db.execute(sql, [*optional, minimum - len(required), match, *params, limit]).fetchall()
+
+
 def search_index(path, query, *, category=None, limit=10, include_private=False, keyword_filter=None):
     if not isinstance(query, str) or not query.strip() or len(query) > 1000 or type(limit) is not int or not 1 <= limit <= 50:
         raise ValueError("Provide a bounded query and limit 1..50")
@@ -603,13 +660,17 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
                      "CASE WHEN json_type(k.card)='integer' THEN 0 ELSE 1 END, "
                      "CAST(k.card AS INTEGER), k.card, coalesce(k.option,''), k.offset, k.width, k.field, documents.id")
             order_params = [prefix]
-        if category:
-            sql += " AND category=?"
-            params.append(category)
+        filters = " AND category=?" if category else ""
+        scope = [category] if category else []
         if not include_private:
-            sql += " AND visibility='public'"
-        sql += " ORDER BY " + order + " LIMIT ?"
-        rows = db.execute(sql, [*params, *order_params, limit]).fetchall()
+            filters += " AND visibility='public'"
+        sql += filters + " ORDER BY " + order + " LIMIT ?"
+        rows = db.execute(sql, [*params, *scope, *order_params, limit]).fetchall()
+        prose = None
+        if not rows and keyword_filter is None and not chinese_expression:
+            prose = _english_prose(query)
+            if prose:
+                rows = _partial_english_rows(db, prose, filters, scope, limit, diagnostics)
         fields = {row["id"]: db.execute("SELECT * FROM keyword_fields WHERE document_id=?", (row["id"],)).fetchone() for row in rows}
     results = []
     for row in rows:
@@ -619,6 +680,9 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
             data.pop(key, None)
         data["query_match"] = (("both", "code_only", "text_only")[priority] if mixed
                                else "code_only" if latin_expression else "text_only")
+        if prose:
+            data.update(query_match="english_partial", matched_terms=len(prose[0]) + row["coverage"],
+                        requested_terms=diagnostics["english_partial"]["requested_terms"])
         text = data.pop("text")
         data["snippet"] = _snippet(text, query, plan["highlights"])
         data["query_expansion"] = plan["expansion"]
