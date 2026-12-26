@@ -943,9 +943,9 @@ tasks:
     depends_on: [G03]
     status: partial
     existing: [run_script, prepare_native_program, execute_native_program, query_entities]
-    evidence: [tests/test_native_macro_transport.py, tests/test_native_macros.py, tests/test_native_macro_parameters.py, tests/test_native_macro_parameters_native.py, tests/test_native_macro_review.py, docs/decisions/0006-native-macro-probe.md, docs/decisions/evidence/a05/report.md, src/ls_prepost_mcp/macro_picks.py, examples/workflows/macro_pick.py, examples/native/macro_pick/pick.mac, tests/test_script_macro_picks.py, tests/test_script_macro_native.py, tests/test_macro_pick_workflow.py, docs/decisions/evidence/a05-macro-picks/report.md, docs/decisions/evidence/a10-engineering-workflows/report.md]
+    evidence: [tests/test_native_macro_transport.py, tests/test_native_macros.py, tests/test_native_macro_parameters.py, tests/test_native_macro_parameters_native.py, tests/test_native_macro_review.py, docs/decisions/0006-native-macro-probe.md, docs/decisions/evidence/a05/report.md, src/ls_prepost_mcp/macro_picks.py, examples/workflows/macro_pick.py, examples/native/macro_pick/pick.mac, tests/test_script_macro_picks.py, tests/test_script_macro_native.py, tests/test_macro_pick_workflow.py, docs/decisions/evidence/a05-macro-picks/report.md, examples/workflows/native_macro_replay.py, tests/test_native_macro_replay.py, docs/decisions/evidence/a05-replay/report.md, docs/decisions/evidence/a10-engineering-workflows/report.md]
     gaps:
-      - 支持有界字符串与数值绑定，宏展开为 cfile。仍缺原生 Macro/Exec 的 batch/session 与五个真实教程宏。表达式默认值、interactive 暂停、多命令分号和嵌套宏明确拒绝
+      - 支持有界字符串与数值绑定，宏展开为 cfile。独立示例已在四版核对单块参数解释和选择，按名选块由主机完成。仍缺原生 Macro/Exec 的 batch/session 与五个真实教程宏。表达式默认值、interactive 暂停、多命令分号和嵌套宏明确拒绝
       - 允许将 query_entities 的唯一节点、壳或实体单元、部件作业绑定到 (n/e/p)。只核对同一扁平 keyword 的参考几何，装配和会话选择尚未验证。四个 Windows 版本已读回指定模型的选择
       - create_native_macro / run_native_macro 实为自定义 JSON 模板，名称与原生宏混淆
     acceptance:
