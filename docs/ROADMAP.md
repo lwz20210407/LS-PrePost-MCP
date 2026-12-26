@@ -22,7 +22,7 @@
 | 方向 | 目前可复查 | 下一批如何验收 |
 |---|---|---|
 | A05 原生宏 | [六个输入的单块回放](decisions/evidence/a05-replay/report.md)覆盖选节点、壳和部件，主机选块，原生解释参数 | 收集原件、许可和配套输入齐全的五个教程宏。先以同一文件的两个宏互换顺序，验证指定名称、默认参数、目标实体和副作用。再在安排好的会话窗口复核。保持三种执行路径分别计数 |
-| A08 配方与 A10 检索 | [节点量测](decisions/evidence/a08-measurements/report.md)和[部件与集合查询](decisions/evidence/a08-part-sets/report.md)可从 full、compact 发起。含[部件连接与距离](decisions/evidence/a08-interfaces/report.md)共 17 个配方有各自的 L2 | 继续补网格质量、运动量测和模型参数化，独立复算预期值，验证中英文检索、实跑、错误输入与产物。逐条累积至至少 30 个。安装资产只在具备相应证据后计入 |
+| A08 配方与 A10 检索 | [节点量测](decisions/evidence/a08-measurements/report.md)和[部件与集合查询](decisions/evidence/a08-part-sets/report.md)可从 full、compact 发起。含[部件连接与距离](decisions/evidence/a08-interfaces/report.md)及[有序节点几何量](decisions/evidence/a08-geometry/report.md)共 21 个配方有各自的 L2 | 继续补网格质量、运动量测和模型参数化，独立复算预期值，验证中英文检索、实跑、错误输入与产物。逐条累积至至少 30 个。安装资产只在具备相应证据后计入 |
 | Q02 / Q03 / Q04 | [实体等效应力与删除掩码](decisions/evidence/q02-solid-fringe/report.md)和[分层壳、六应力分量及节点量](decisions/evidence/q02-shell-fringe/report.md)逐用户 ID 对照。两组壳结果另核对单元中心色阶和错位反例 | [壳厚度变化](decisions/evidence/q02-shell-thickness/report.md)已核对指定部件。扩展可选平均方式和遮挡场景。核对每个请求的存储点、单位、状态、有效性、图上刻度和极值，保留无法建立对应的案例 |
 
 每批保留可公开的来源、输入摘要、预期值、逐版观测和至少一个可重复的错误对照。确认失败也能被发现后再扩展新变量。安装包、原始结果、PNG、原生日志和个人路径保留在本机。涉及会话的验收等待已安排的窗口，独立的批处理和离线测试继续。

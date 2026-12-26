@@ -1,4 +1,4 @@
-"""Run and independently check one part or set measurement over full or compact MCP.
+"""Run and independently check a part, set or ordered node measurement over full or compact MCP.
 
 Only flat keyword inputs with ordinary node, shell and solid cards are supported.
 Example: python -m examples.workflows.measure_selection --model panels.k --recipe
@@ -10,6 +10,7 @@ import json
 import re
 from pathlib import Path
 
+from examples.workflows import geometry_reference
 from examples.workflows.engineering_request import call, require
 from examples.workflows.macro_pick import digest
 from examples.workflows.measure_mesh import checked_inputs, discover, mesh_session
@@ -18,6 +19,7 @@ from ls_prepost_mcp.core.contracts import JobResult
 from ls_prepost_mcp.domain.model.access import root_guard
 
 INPUTS = {
+    **geometry_reference.INPUTS,
     "part_joint_nodes": ("first_id", "second_id"),
     "node_part_nearest": ("node_id", "part_id"),
     "shell_edge_metrics": ("part_id",),
@@ -68,7 +70,8 @@ def check_job(raw, work, model, checksum, name, parameters, identity, mode, exec
                 "Duplicate or invalid CSV")
         files[path.name] = path
         hashes[path.name] = artifact.sha256
-    checks = validate(model, name, parameters, files)
+    verify = geometry_reference.validate if name in geometry_reference.INPUTS else validate
+    checks = verify(model, name, parameters, files)
     require(all(digest(f) == hashes[k] for k, f in files.items()) and digest(model) == checksum,
             "Source or report changed during comparison")
     return dict(status="succeeded", recipe=name, parameters=parameters, job_id=result.job_id,
@@ -102,7 +105,8 @@ async def run(model, recipe, ids, output, executable, profile="compact", launch_
     require(recipe in INPUTS and launch_mode in ("c", "runc"), "Unsupported recipe or launch mode")
     parameters = dict(zip(INPUTS[recipe], ids, strict=True))
     checksum = digest(model)
-    original = reference(model, recipe, parameters)
+    read = geometry_reference.reference if recipe in geometry_reference.INPUTS else reference
+    original = read(model, recipe, parameters)
     require(not diagnose_part_set or recipe == "part_set_summary", "Diagnostic applies only to part sets")
     async with mesh_session(model, output, profile, executable) as (session, work):
         identities = await discover(session, profile, {recipe: parameters})
@@ -134,7 +138,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--recipe", choices=tuple(INPUTS), required=True)
-    parser.add_argument("--ids", type=int, nargs="+", required=True, help="User ID or pair of node set IDs")
+    parser.add_argument("--ids", type=int, nargs="+", required=True, help="Ordered user IDs, e.g. A B C for the angle at B")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--native-executable", dest="executable", type=Path, required=True)
     parser.add_argument("--profile", choices=("compact", "full"), default="compact")

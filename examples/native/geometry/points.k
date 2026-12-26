@@ -1,0 +1,26 @@
+*KEYWORD
+*TITLE
+Ordered probe points for datum plane and tetrahedron measurements
+*NODE
+11,10,-2,3
+23,13,2,3
+37,10,-2,8
+41,14,-5,5
+53,6,1,5
+67,16,6,3
+79,10,-2,3
+*ELEMENT_SHELL
+101,7,11,23,37,37
+102,7,11,37,41,41
+103,7,37,23,53,53
+104,7,23,67,37,37
+105,7,79,53,23,23
+*PART
+Probe faces
+7,1,1
+*SECTION_SHELL
+1,2
+0.1,0.1,0.1,0.1
+*MAT_ELASTIC
+1,1,100,0.3
+*END

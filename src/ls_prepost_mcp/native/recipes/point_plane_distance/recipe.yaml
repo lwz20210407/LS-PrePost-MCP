@@ -1,0 +1,41 @@
+schema_version: 1
+id: point_plane_distance
+name: 点到平面有符号距离 / Signed point-to-plane distance
+task_id: A08
+channel: scl
+template: template.scl
+description: 以 AB 叉乘 AC 为正方向，测量点 P 到 ABC 无限平面的有符号距离与垂足坐标。原模型长度单位。拒绝零边和夹角正弦不超过 1e-6 的基面。 使用不同的节点用户 ID，最多一百万个节点。
+parameters:
+  type: object
+  additionalProperties: false
+  properties:
+    a_id: {type: integer, minimum: 1, maximum: 2000000000}
+    b_id: {type: integer, minimum: 1, maximum: 2000000000}
+    c_id: {type: integer, minimum: 1, maximum: 2000000000}
+    point_id: {type: integer, minimum: 1, maximum: 2000000000}
+  required: [a_id, b_id, c_id, point_id]
+outputs:
+  - {name: point_plane_distance.csv, kind: csv}
+versions_verified: [4.10.0.1, 4.11.0.1, 4.12.0.1, 4.13.0.1]
+l2_case: tests/test_geometry_recipes.py::test_geometry_native[point_plane_distance]
+execution_modes:
+  c_nographics:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+    evidence: docs/decisions/evidence/a08-geometry/report.md
+  runc:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+    evidence: docs/decisions/evidence/a08-geometry/report.md
+requires_model: true
+contexts: [batch]
+tags: [点面距离, 点到平面, 垂足, signed distance]
+input_kind: keyword
