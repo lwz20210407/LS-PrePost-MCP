@@ -1450,6 +1450,12 @@ infrastructure:
       - tests/test_l3_post_contract.py
       - tests/test_l3_post_runtime.py
       - tests/test_l3_post_evidence.py
+      - tools/l3/auto_checks.py
+      - tests/test_l3_auto.py
+      - tests/l3/scenarios/auto/auto01_macro_preparation.yaml
+      - tests/l3/scenarios/auto/auto02_parameterize_recording.yaml
+      - tests/l3/scenarios/auto/auto03_impulse_gates.yaml
+      - tests/l3/scenarios/auto/auto04_tensile_sweep.yaml
       - docs/decisions/evidence/i09-current.json
       - docs/decisions/evidence/i09-postprocessing/report.md
       - docs/decisions/evidence/i09-spc-native-refresh/report.md
@@ -1466,7 +1472,7 @@ infrastructure:
       - "actual clean26dc的206Python+8YAML+10fixture共224项前后相同，八真实单MCP参考解/8UUID/18产物通过；旧de184等记录原值保留。此为主机参考解兼容复验，不是完整20题双Agent验收"
       - "CSV路由与main纯merge后，actual clean de184的206Python+8YAML+10fixture共224项前后相同；八真实单MCP参考解/8UUID/18产物通过，无Native或自主AI。旧575/44bf/7733保原值，非完整20题双Agent验收"
     gaps:
-      - 既有前处理8题参考解与错误控制保留；新增后处理8题离线L1定义、真实单MCP参考解和完整产物判分，初始actual575干净源码8/8；具名原生源码变更并merge main后actual44bf再真实重放8/8，旧575记录保留；运行错误和失败必需检查不能被raw成功掩盖。自动化4题仍未出；完整20题Claude与Codex双Agent真实运行仍未做，不以oracle替代
+      - 既有前处理8题参考解与错误控制保留；新增后处理8题离线L1定义、真实单MCP参考解和完整产物判分，初始actual575干净源码8/8；具名原生源码变更并merge main后actual44bf再真实重放8/8，旧575记录保留；运行错误和失败必需检查不能被raw成功掩盖。自动化4题已定义，分别核查宏准备、录制参数化、冲量门禁和拉伸扫参，覆盖 full 和 compact 的主机参考解。仍需 Claude 与 Codex 各自实际运行完整20题，参考解不计入双 Agent 验收
       - Codex 前处理 8/8（2026-10-06，框架 11f5da0，每题一次）；Claude 的同组运行未做（本机独立 claude CLI 未登录）
       - 运行中暴露的工具问题：编辑 op 缺字段示例导致反复试错（平均 12.75 次调用），旧别名和 GUI 工具被误用，search_docs 未配知识库即失败
     acceptance:

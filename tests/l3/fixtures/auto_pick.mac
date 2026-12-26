@@ -1,0 +1,13 @@
+$ Synthetic L3 macro with two independently scoped node parameters.
+*macro begin inspect_one
+parameter N1 99
+ident node &N1
+*macro end
+*macro begin select_pair
+parameter N1 7
+parameter N10 12
+genselect clear
+genselect target node
+genselect node add node &N1(n)
+genselect node add node &N10(n)
+*macro end

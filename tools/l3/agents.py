@@ -81,16 +81,25 @@ def run_oracle(scenario: Scenario, workspace: Workspace, profile: str = "full") 
     run, start, last = Run("oracle", answer=scenario.oracle_answer), time.monotonic(), None
     server = build_server(Settings(workspace.root), profile)
     for step in scenario.oracle:
+        tool = step.tool
         try:
-            payload = _payload(asyncio.run(server.call_tool(step.tool, _fill(step.args, last))))
+            arguments = _fill(step.args, last)
+            # I09 automation references only use direct host operations. Keep the
+            # original operation in the scenario and record the actual MCP name.
+            if profile == "compact" and scenario.domain == "auto" and tool in {
+                "run_workflow", "parameterize_workflow", "run_workflow_sweep",
+            }:
+                arguments = dict(operation=tool, arguments=arguments, execution="direct")
+                tool = "lspp_run_operation"
+            payload = _payload(asyncio.run(server.call_tool(tool, arguments)))
         except Exception as error:  # noqa: BLE001 - recorded as a failed run
-            run.tool_calls.append({"tool": step.tool, "ok": False, "mcp": True})
-            run.error = f"{step.tool}: {type(error).__name__}: {error}"
+            run.tool_calls.append({"tool": tool, "ok": False, "mcp": True})
+            run.error = f"{tool}: {type(error).__name__}: {error}"
             break
         ok = isinstance(payload, dict) and payload.get("status") == "succeeded"
-        run.tool_calls.append({"tool": step.tool, "ok": ok, "mcp": True})
+        run.tool_calls.append({"tool": tool, "ok": ok, "mcp": True})
         if not ok:
-            run.error = f"{step.tool} returned {str(payload)[:500]}"
+            run.error = f"{tool} returned {str(payload)[:500]}"
             break
         main = (payload.get("data") or {}).get("main")
         last = str(Path(main).relative_to(workspace.root)) if main else last

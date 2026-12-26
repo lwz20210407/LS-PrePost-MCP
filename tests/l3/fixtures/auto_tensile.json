@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "name": "Tensile coupon sensitivity",
+  "defaults": {},
+  "steps": [
+    {
+      "id": "coupon",
+      "action": "build_tensile_curves",
+      "arguments": {
+        "force_curve": "post_force.csv",
+        "displacement_curve": "post_displacement.csv",
+        "area": {"$param": "area"},
+        "gauge_length": {"$param": "gauge"},
+        "force_unit": "kN",
+        "length_unit": "mm",
+        "time_unit": "s"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+schema_version: 1
+id: auto02_parameterize_recording
+domain: auto
+task_ids: [A07]
+title: 壳质量录制模板的双参数改造
+prompt: >-
+  auto_recording.json 是模拟录制的壳质量工作流，含未审核记录。请生成单独的参数化工作流。
+  将 shell 步骤参数 thresholds.warpage 暴露为 warp_deg，
+  同一步骤第 2 条检查的 value 暴露为 max_failed。原值 12.5 度和 3 个单元作为默认值。
+  其余内容包括既有参数、质量策略、待审核行和 GUI 会话要求全部保留。
+  不改原件，不执行工作流，不启动 LS-PrePost。
+fixtures: [auto_recording.json]
+checks:
+  - check: input_unchanged
+  - check: automation_artifacts
+    params:
+      study: recording
+      parameters: {warp_deg: 12.5, max_failed: 3}
+oracle:
+  - tool: parameterize_workflow
+    args:
+      path: auto_recording.json
+      bindings:
+        - {step_id: shell, section: arguments, path: [thresholds, warpage], parameter: warp_deg}
+        - {step_id: shell, section: checks, path: [1, value], parameter: max_failed}

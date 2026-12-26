@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "name": "Force to impulse with quality gates",
+  "defaults": {"peak_limit": 2.5, "minimum_impulse": 4},
+  "steps": [
+    {
+      "id": "impulse",
+      "action": "process_curve",
+      "arguments": {"path": "post_force.csv", "operation": "integrate", "units": "N"},
+      "checks": [
+        {"path": ["data", "summary", "maximum"], "operator": "le", "value": {"$param": "peak_limit"}}
+      ]
+    },
+    {
+      "id": "verify",
+      "action": "process_curve",
+      "arguments": {"path": {"$artifact": "impulse", "index": 0}, "operation": "summary", "units": "N*s"},
+      "checks": [
+        {"path": ["data", "summary", "maximum"], "operator": "ge", "value": {"$param": "minimum_impulse"}}
+      ]
+    }
+  ]
+}

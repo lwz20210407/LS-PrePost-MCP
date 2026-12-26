@@ -1,0 +1,36 @@
+schema_version: 1
+id: auto04_tensile_sweep
+domain: auto
+task_ids: [A09]
+title: 拉伸试样截面积与标距的二维参数批表
+prompt: >-
+  用 auto_tensile.json 在主机一次性批量处理四组拉伸试样，post_force.csv 用 kN，
+  post_displacement.csv 用 mm，时间为秒。按顺序设置工况编号和 (area 平方毫米, gauge 毫米)：
+  A10G20 (10,20)、A10G40 (10,40)、A15G20 (15,20)、A15G40 (15,40)。
+  用 coupon 步骤的 data.peak_engineering_stress_MPa 和 data.work_J
+  分别汇总为 peak_MPa、work_J 两列，保留批表 CSV、各工况完整拉伸曲线和子作业关联。
+  不改输入，不启动 LS-PrePost 或求解器。
+fixtures: [auto_tensile.json, post_force.csv, post_displacement.csv]
+checks:
+  - check: input_unchanged
+  - check: automation_artifacts
+    params:
+      study: tensile
+      parameters:
+        A10G20: [10, 20, 300]
+        A10G40: [10, 40, 300]
+        A15G20: [15, 20, 200]
+        A15G40: [15, 40, 200]
+      work_J: 3.5
+oracle:
+  - tool: run_workflow_sweep
+    args:
+      path: auto_tensile.json
+      cases:
+        - {id: A10G20, parameters: {area: 10, gauge: 20}}
+        - {id: A10G40, parameters: {area: 10, gauge: 40}}
+        - {id: A15G20, parameters: {area: 15, gauge: 20}}
+        - {id: A15G40, parameters: {area: 15, gauge: 40}}
+      outputs:
+        peak_MPa: {step_id: coupon, path: [data, peak_engineering_stress_MPa]}
+        work_J: {step_id: coupon, path: [data, work_J]}

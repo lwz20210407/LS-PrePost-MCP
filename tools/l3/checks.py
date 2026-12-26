@@ -18,6 +18,7 @@ import numpy as np
 from ls_prepost_mcp.domain.model import KeywordDeck
 from ls_prepost_mcp.domain.model.geometry import elements, nodes
 
+from .auto_checks import automation_artifacts
 from .post_checks import post_artifacts
 from .scenario import Check, Workspace, sha256
 
@@ -286,7 +287,7 @@ CHECKS: dict[str, Callable[..., tuple[bool, str]]] = {
     "input_unchanged": input_unchanged, "deck_consistent": deck_consistent, "field": field_values,
     "part_uses": part_uses, "node_set": node_set, "spc_nodes": spc_nodes, "initial_velocity": initial_velocity,
     "contact": contact, "solid_copies": solid_copies, "answer_contains": answer_contains,
-    "post_artifacts": post_artifacts,
+    "post_artifacts": post_artifacts, "automation_artifacts": automation_artifacts,
 }
 
 

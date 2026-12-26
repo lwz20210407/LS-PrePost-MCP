@@ -1,0 +1,24 @@
+schema_version: 1
+id: auto03_impulse_gates
+domain: auto
+task_ids: [A09, Q07]
+title: 力时程积分与两级质量检查
+prompt: >-
+  对 post_force.csv 的正向载荷时程（秒、牛顿），用 auto_impulse.json 完成一次主机工作流。
+  将力峰值上限 peak_limit 设为 3 N，冲量峰值下限 minimum_impulse 设为 3.25 N·s。
+  第二步要读取第一步生成的积分曲线，保留两份完整 CSV 和两步的质量检查记录。
+  不改输入，不启动 LS-PrePost。
+fixtures: [auto_impulse.json, post_force.csv]
+checks:
+  - check: input_unchanged
+  - check: automation_artifacts
+    params:
+      study: impulse
+      parameters: {peak_limit: 3, minimum_impulse: 3.25}
+      observations: [3, 3.5]
+      curve: [[0, 0], [1, 1], [2, 3.5]]
+oracle:
+  - tool: run_workflow
+    args:
+      path: auto_impulse.json
+      parameters: {peak_limit: 3, minimum_impulse: 3.25}
