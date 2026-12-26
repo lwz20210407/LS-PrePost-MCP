@@ -1,0 +1,361 @@
+{
+  "actual_git_head": "abcf22023311222e9d8dcf0f75d475f5fe6831ae",
+  "working_tree_dirty": true,
+  "git_diff_sha256": "07bcc1dc09182ad62ac0bafbf7a08e6bb5822cea86820dcc3baa194becd6e2d0",
+  "source_snapshot_sha256": "4280de4562fa6deb18ed0c2f0b91c4518afdbc5ea19008c4d1a158977742bc1d",
+  "checked_tests": [
+    "tests/test_transform_fault_native.py::test_native_reopen_rejects_equal_counts_with_different_mesh[shell-order]",
+    "tests/test_transform_fault_native.py::test_native_reopen_rejects_equal_counts_with_different_mesh[translation]",
+    "tests/test_transform_roundtrip_native.py::test_owned_include_through_corpus_runner[ordinary]",
+    "tests/test_transform_roundtrip_native.py::test_owned_include_through_corpus_runner[transform]",
+    "tests/test_transform_roundtrip_native.py::test_transform_native_read_save_reopen[fixed]",
+    "tests/test_transform_roundtrip_native.py::test_transform_native_read_save_reopen[free]",
+    "tests/test_transform_roundtrip_native.py::test_transform_rejects_duplicate_section_despite_matching_counts",
+    "tests/test_transform_stdio_native.py::test_transform_stdio_example[compact]",
+    "tests/test_transform_stdio_native.py::test_transform_stdio_example[full]"
+  ],
+  "raw_report_sha256": "5379eb2896d2ed28d951036158d72ca2a44d561b158fe2c8944a45993c4f45e6",
+  "runner_sha256": "4b1edbbfa715f10338a928b1d1563298ce50cd7329e9be014133273e23b9040f",
+  "records": {
+    "connectivity": {
+      "proof_sha256": "956d1c0e35104afc2226e6a7ccffdc85ee90b765326813f0240df91c7309fd50",
+      "status": "failed",
+      "job_id": "47897699b25948bab7a68bea24ce150b",
+      "artifact_count": 0,
+      "differences": [
+        {
+          "phase": "after_reopen",
+          "field": "connectivity",
+          "expected": "faad05df7e53bb8ea6b23847e78020c5c3b47383374bca531d72a4ad41fff83d",
+          "actual": "a1a2918c4708ea92cb01ffc3677b2d1056c255e7239ac39aefc7fb8a9ea487ed"
+        }
+      ]
+    },
+    "coordinates": {
+      "proof_sha256": "caa9fb6c24f08b51f03064cf61164ea5ba9f0f6a51470c7a6cccd8e2fc7e8b33",
+      "status": "failed",
+      "job_id": "453170569d7c4f2b81375dfd5e82ed0a",
+      "artifact_count": 0,
+      "differences": [
+        {
+          "phase": "after_reopen",
+          "field": "coordinates",
+          "expected": "91cf69dba6b3ab75dd0fb1a37b7a3651be89ab916d1a1aa470f3d5337aced13c",
+          "actual": "23d0cddaf86ae6553112ce7708f1822a3892efffb0f50d2ac43cbdd65a79bf5e"
+        }
+      ]
+    },
+    "duplicate-section": {
+      "proof_sha256": "7b28c1f036dd5589024e7ca92591967deac5bf0bedf5afb24ba84026a9b6b58c",
+      "status": "failed",
+      "job_id": "2f31c1b1fdc6453ba734f1d6a82d5caa",
+      "artifact_count": 0,
+      "differences": []
+    },
+    "fixed": {
+      "proof_sha256": "a59e80f1bd6b0b633810744e13f9b583ff1849da3fcd9cc854ee54e2fcf42c56",
+      "status": "succeeded",
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "originals_unchanged": true,
+      "config_unchanged": true,
+      "jobs": [
+        "a73ca8800a2643cda20e779f162ec7f5",
+        "05ec964134a34efe8375f0b63eaa0f78",
+        "657557968c43448d9dd9ae48035dde07",
+        "72563d969067471d917c7f75ff0e81e3"
+      ],
+      "rows": {
+        "before_save": [
+          [
+            101,
+            10.0,
+            -2.0,
+            3.0
+          ],
+          [
+            102,
+            11.0,
+            -2.0,
+            3.0
+          ],
+          [
+            103,
+            11.0,
+            -1.0,
+            3.0
+          ],
+          [
+            104,
+            10.0,
+            -1.0,
+            3.0
+          ],
+          [
+            201,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            202,
+            5.960464477539063e-08,
+            0.9999999403953552,
+            0.0
+          ],
+          [
+            203,
+            -0.9999998807907104,
+            1.0,
+            0.0
+          ],
+          [
+            204,
+            -0.9999999403953552,
+            5.960464477539063e-08,
+            0.0
+          ]
+        ],
+        "after_reopen": [
+          [
+            101,
+            10.0,
+            -2.0,
+            3.0
+          ],
+          [
+            102,
+            11.0,
+            -2.0,
+            3.0
+          ],
+          [
+            103,
+            11.0,
+            -1.0,
+            3.0
+          ],
+          [
+            104,
+            10.0,
+            -1.0,
+            3.0
+          ],
+          [
+            201,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            202,
+            5.960464477539063e-08,
+            0.9999999403953552,
+            0.0
+          ],
+          [
+            203,
+            -0.9999998807907104,
+            1.0,
+            0.0
+          ],
+          [
+            204,
+            -0.9999999403953552,
+            5.960464477539063e-08,
+            0.0
+          ]
+        ]
+      }
+    },
+    "free": {
+      "proof_sha256": "e4601daa423f3685ad054e8c05b1b16466429733dc886835243323cf7e8adbca",
+      "status": "succeeded",
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "originals_unchanged": true,
+      "config_unchanged": true,
+      "jobs": [
+        "feb9e7d53b74427aa75d7b1f2665fb19",
+        "344e0d42e79a49feb06c81bb52686507",
+        "54e2f262a7954c73acefeefab0a5d1a4",
+        "e73247ead81349c5904a5ed5a671c2d0"
+      ],
+      "rows": {
+        "before_save": [
+          [
+            101,
+            10.0,
+            -2.0,
+            3.0
+          ],
+          [
+            102,
+            11.0,
+            -2.0,
+            3.0
+          ],
+          [
+            103,
+            11.0,
+            -1.0,
+            3.0
+          ],
+          [
+            104,
+            10.0,
+            -1.0,
+            3.0
+          ],
+          [
+            201,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            202,
+            5.960464477539063e-08,
+            0.9999999403953552,
+            0.0
+          ],
+          [
+            203,
+            -0.9999998807907104,
+            1.0,
+            0.0
+          ],
+          [
+            204,
+            -0.9999999403953552,
+            5.960464477539063e-08,
+            0.0
+          ]
+        ],
+        "after_reopen": [
+          [
+            101,
+            10.0,
+            -2.0,
+            3.0
+          ],
+          [
+            102,
+            11.0,
+            -2.0,
+            3.0
+          ],
+          [
+            103,
+            11.0,
+            -1.0,
+            3.0
+          ],
+          [
+            104,
+            10.0,
+            -1.0,
+            3.0
+          ],
+          [
+            201,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            202,
+            5.960464477539063e-08,
+            0.9999999403953552,
+            0.0
+          ],
+          [
+            203,
+            -0.9999998807907104,
+            1.0,
+            0.0
+          ],
+          [
+            204,
+            -0.9999999403953552,
+            5.960464477539063e-08,
+            0.0
+          ]
+        ]
+      }
+    },
+    "owned-ordinary": {
+      "proof_sha256": "dd7dd1c149a17b51db73f31e013796cc7b2361934593abc5660db51f77b12b7f",
+      "checks": [
+        {
+          "name": "native_inventory",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "name": "reference_nodes_0",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "name": "save_keyword",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "name": "reopen_inventory",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "name": "reopened_nodes_0",
+          "status": "succeeded",
+          "error": null
+        }
+      ]
+    },
+    "owned-transform": {
+      "proof_sha256": "e155a5be63662981f4bec0c7a43aa53b2dfc40d47c1bc023ee16ddba03e5055d",
+      "checks": [
+        {
+          "name": "native_variant_reference",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "name": "native_inventory",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "name": "reference_nodes_0",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "name": "save_keyword",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "name": "reopen_inventory",
+          "status": "succeeded",
+          "error": null
+        },
+        {
+          "name": "reopened_nodes_0",
+          "status": "succeeded",
+          "error": null
+        }
+      ]
+    },
+    "stdio-compact": {
+      "proof_sha256": "6e9633e5ad4d6f10526211ce1731f18ee8f4666a6c7d3243e1abe9cac2ddbc95",
+      "saved": "succeeded",
+      "rejected": "failed"
+    },
+    "stdio-full": {
+      "proof_sha256": "f5f7c9e99bb97298721c9b1efc80873c886a4100bdd2549777f8cabd3a956cd3",
+      "saved": "succeeded",
+      "rejected": "failed"
+    }
+  }
+}

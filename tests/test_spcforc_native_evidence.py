@@ -1,9 +1,11 @@
 """Named SPCFORC evidence binds real Native receipts and preserves finite scope."""
 import hashlib
+import re
+import subprocess
 from pathlib import Path
 
 from ls_prepost_mcp.domain.results.ascii_spcforc import read
-from tools.current_ascii_evidence import read_current_ascii_evidence
+from tools.current_ascii_evidence import read_current_ascii_evidence, read_historical_ascii_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -18,13 +20,23 @@ def test_current_named_native_evidence_binds_recorded_product_and_test_lf():
     assert evidence["capture_working_tree_dirty"] is False
     assert evidence["current_source_snapshot"]["before_after_equal"] is True
     assert evidence["historical_counts_added_to_current"] is False
-    for group in ("product_source_identity", "test_source_identity", "supporting_source_identity"):
+    revision = evidence["actual_capture_revision"]
+    assert revision == "abcf22023311222e9d8dcf0f75d475f5fe6831ae"
+    snapshot = evidence["current_source_snapshot"]
+    assert snapshot["file_count"] == 741
+    assert snapshot["sha256"] == "dcc4c8b6f8e1c2170039b92489b64cb3e8e3f96e56380502656da7c39b4ff2dd"
+    assert snapshot["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
+    tracked = subprocess.check_output(["git", "ls-tree", "-r", revision], cwd=ROOT, text=True, timeout=15)
+    blobs = {path: meta.split()[-1] for meta, path in (row.split("\t", 1) for row in tracked.splitlines())}
+    groups = {"product_source_identity": 30, "test_source_identity": 1, "supporting_source_identity": 2}
+    for group, count in groups.items():
+        assert len(evidence[group]) == len({row["path"] for row in evidence[group]}) == count
         for source in evidence[group]:
             path = Path(source["path"])
             assert not path.is_absolute() and ".." not in path.parts
             raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
             assert hashlib.sha256(raw).hexdigest() == source["sha256_lf"], source["path"]
-            assert len(source["git_blob_id"]) == 40
+            assert len(source["git_blob_id"]) == 40 and source["git_blob_id"] == blobs[source["path"]]
 
 
 def test_current_native_positives_and_real_rejections_are_not_combined_with_history():
@@ -67,3 +79,62 @@ def test_committed_owned_native_fixture_matches_the_measured_independent_hand_or
             assert [row[index] for row in parsed["values"]] == oracle["candidates"][f"{node}/{component}"]
     assert evidence["admission"]["native_source_max_bytes"] == 64 * 1024**2
     assert evidence["admission"]["host_source_max_bytes"] == 256 * 1024**2
+
+
+def test_new_spcforc_capture_preserves_the_original_profile_and_job_provenance():
+    data = record()
+    old = read_historical_ascii_evidence(ROOT, "spcforc_native_before_abcf220")
+    assert old["actual_capture_revision"] == "26dc4eaff90f7409a2a01b53ffdade7920154c47"
+    assert old["current_source_snapshot"]["file_count"] == 728
+    assert data["superseded_native_capture"]["actual_git_revision"] == old["actual_capture_revision"]
+    assert data["superseded_native_capture"]["included_in_current_counts"] is False
+    assert data["public_sources"] == old["public_sources"]
+    assert data["tolerances"] == old["tolerances"]
+    assert data["historical_test_evidence"] == old["historical_test_evidence"]
+    prior = {p["version"]: p for p in old["profile_observations"]}
+    current = {p["version"]: p for p in data["profile_observations"]}
+    assert set(current) == {"4.10", "4.13"}
+    assert current["4.10"]["executable_sha256"] != prior["4.10"]["executable_sha256"]
+    assert current["4.13"]["executable_sha256"] == prior["4.13"]["executable_sha256"]
+    assert current["4.10"]["policy"] == "regression_subset" and current["4.13"]["policy"] == "primary"
+    assert current["4.10"]["resource_conflict"] is True
+    assert current["4.10"]["fixed_file_version"] == "4.9.0.1"
+    for version, profile in current.items():
+        assert profile["file_version"] == profile["product_version"] == version + ".0.1"
+        assert profile["version_source"] == "file_version_resource" and profile["batch"] is True
+        assert profile["configured_label_conflict"] is profile["resource_string_conflict"] is False
+        assert re.fullmatch("[0-9a-f]{64}", profile["readonly_configuration_sha256"])
+        cases = [case for case in data["current_cases"] if case["profile"] == version]
+        assert len(cases) == 13 and sum(len(case["native_jobs"]) for case in cases) == 17
+
+    def ids(evidence):
+        cases = evidence["current_cases"]
+        return {c["host_job_id"] for c in cases} | {job["job_id"] for c in cases for job in c["native_jobs"]}
+
+    assert len(ids(data)) == len(ids(old)) == 60 and ids(data).isdisjoint(ids(old))
+
+
+def test_spcforc_independent_readback_binds_real_outputs_including_wrong_target_rejections():
+    data = record()
+    audit = data["independent_readback"]
+    assert audit["producer_imported"] is audit["project_imported"] is False
+    assert audit["native_jobs_created"] == 0 and audit["all_readback_checks_passed"] is True
+    assert data["public_numeric_counts"]["nonzero_force_values"] == 1934
+    assert data["public_numeric_counts"]["written_zero_force_values"] == 70
+    assert data["public_numeric_counts"]["max_native_time_absolute_error"] > 0
+    for batch in data["current_batches"]:
+        assert batch["actual_git_revision"] == data["actual_capture_revision"]
+        assert batch["all_final_guards_true"] is True and all(batch["final_guards"].values())
+        assert batch["final_guard_count"] == len(batch["final_guards"]) >= 12
+    for case in data["current_cases"]:
+        assert len(case["native_jobs"]) == case["cpp_count"]
+        assert re.fullmatch("[0-9a-f]{64}", case["host_manifest_sha256"])
+        for job in case["native_jobs"]:
+            assert set(job["output_sha256"]) == {"curve.csv", "curve.xy"}
+            hashes = [job["manifest_sha256"], job["process_receipt_sha256"], job["commands_sha256"]]
+            assert all(re.fullmatch("[0-9a-f]{64}", value) for value in hashes + list(job["output_sha256"].values()))
+        if case["kind"] in ("wrong_code", "wrong_uid"):
+            control, = case["controls"]
+            assert case["exact_native_points"] is True
+            assert (control["code"] != control["requested_code"]) == (case["kind"] == "wrong_code")
+            assert (control["node"] != control["requested_node"]) == (case["kind"] == "wrong_uid")

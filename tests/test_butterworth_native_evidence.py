@@ -8,17 +8,28 @@ import pytest
 
 
 def evidence(root):
-    folder = root / "docs/decisions/evidence/q07-butterworth-native"
+    folder = root / "docs/decisions/evidence/q07-include-compatibility-refresh"
     return folder, json.loads((folder / "evidence.json").read_text(encoding="utf8"))
 
 
 def test_butterworth_native_records_are_complete_and_strict(pytestconfig):
     folder, data = evidence(pytestconfig.rootpath)
     assert data["native_executed"]
+    assert len(data["runs"]) == 2
+    prior = data["prior_evidence"]
+    assert prior["path"] == "docs/decisions/evidence/q07-butterworth-native/evidence.json"
+    raw = (pytestconfig.rootpath / prior["path"]).read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == prior["git_lf_sha256"]
+    history = json.loads(raw)["runs"]
     assert {r["executable"]["version"] for r in data["runs"]} == {"4.10", "4.13"}
     expected = set(itertools.product(
         ["short_impulse", "sine_mix", "offset_step", "impact_ringdown"], [60, 600], ["s", "ms"]))
     for run in data["runs"]:
+        assert run["validity"] == "current" and run["passed"] == 20
+        previous = next(x for x in history if x["executable"]["version"] == run["executable"]["version"])
+        assert set(run["test_ids"]) == set(previous["test_ids"])
+        for section in ("test_source_identity", "product_source_identity"):
+            assert {x["path"] for x in previous[section]} <= {x["path"] for x in run[section]}
         text = (folder / run["report"]).read_text(encoding="utf8")
         assert hashlib.sha256(text.encode()).hexdigest() == run["report_sha256"]
         assert run["passed"] == len(run["cases"]) == len(run["test_ids"])
@@ -28,6 +39,9 @@ def test_butterworth_native_records_are_complete_and_strict(pytestconfig):
         bw = [c for c in run["cases"] if "case" in c]
         assert {(c["case"], c["nominal_frequency_hz"], c["time_unit"]) for c in bw} == expected
         for case in run["cases"]:
+            job = case["headless_job"]
+            assert job["pid"] > 0 and job["returncode"] == 0
+            assert job["timed_out"] is False and job["graphics"] is False
             assert case["actual_git_revision"] == run["actual_git_revision"]
             assert case["executable"] == run["executable"] and case["verdict"] == "agrees"
             comparison = case if "case" in case else case["comparisons"]["lsprepost"]

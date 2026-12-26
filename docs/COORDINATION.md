@@ -2,11 +2,45 @@
 
 2026-10-18 用户确认恢复开发，由 Codex 独立负责实现、测试、审阅和 PR 集成。旧四方分工及持续 AO 派发暂停执行，是否恢复由用户决定；不自动重启其他 AI 或定时任务。任务范围、验收、版本及完成状态仍只取自 [tasks.yaml](../tasks.yaml)。
 
-## 当前工作
+## 当前工作（2026-12-26）
+
+仓库已按用户要求重新公开。当前版本 v0.4，v0.5 验收标准不变。本轮按[验收条件](ROADMAP.md)验证多文件装配另存。当前变更留在本地，历史原生记录未改写。
+
+| 项目 | 已核对的状态 | 后续处理 |
+|---|---|---|
+| I01 / [#151](https://github.com/lwz20210407/LS-PrePost-MCP/pull/151) | 已合入 main `4a859a4`，[五项 CI 通过](https://github.com/lwz20210407/LS-PrePost-MCP/actions/runs/44885786619) | 保留存活进程阻止恢复的策略。忙段观测和会话验证仍待安排 |
+| P02 / [#135](https://github.com/lwz20210407/LS-PrePost-MCP/pull/135) | 按用户决定关闭，未合并。保留分支 `codex/P02-expression-format-review02` 的 `250dca4` | 本机无 R11，此专项停止。若将来重新评估，先核对自引用、超宽固定列、带逗号表达式的位置写入和名称宽度，再补求解器与受影响的原生证据。P02 仍为 partial |
+| I04 / I11 | 验收和诊断已共用完整输入清单比对。恢复的 30 例、99 文件单独建表。006 与 026 均通过四版复验 | 066 保留 ALE 引用警告，010 拒绝未求值参数。见[复验记录](decisions/evidence/i04-transform-batch/report.md) |
+| Q06 / Q07 | [NODOUT](decisions/evidence/q06-profile-refresh/nodout-rotation/report.md) 与 [RBDOUT](decisions/evidence/q06-profile-refresh/rbdout-csv/report.md) 主机复验完成。[SPCFORC](decisions/evidence/q06-profile-refresh/spcforc-native/report.md) 34 次原生进程及[滤波](decisions/evidence/q07-include-compatibility-refresh/report.md) 40 组对照完成 | 仅覆盖已登记分量、实际版本与容差，保留历史结果 |
+| I01 / I03 / P11 | 4.10.11 到 4.13 的双实例壳板均可从 MCP 另存并原生重开，详见[本地测试报告](decisions/evidence/i04-transform-batch/report.md)。4.13 [窗口故障恢复](decisions/evidence/i01-recovery-profile-refresh/report.md)复验通过 | 保留 Apply 忙碌期间的恢复限制，未改变任务完成状态 |
+| P04 / P05 / P08 / P10 / P12 | 按实际源码重新核对[节点集](decisions/evidence/include-transform-source-refresh/p04-membership/report.md)、[边界条件](decisions/evidence/include-transform-source-refresh/p05-boundary/report.md)、[网格](decisions/evidence/include-transform-source-refresh/p08-mesh/report.md)、[控制卡](decisions/evidence/include-transform-source-refresh/p10-control-410/report.md)和[关节](decisions/evidence/include-transform-source-refresh/p12-joint/report.md) | 4.10.11 的有限导出格式单独校准，保留首次失败和未知版本拒绝条件 |
+
+### 当前合并条件
+
+Windows Python 3.11 首轮 6,637 通过、466 跳过、16 失败。16 项均涉及旧证据与当前源码的绑定。保留旧记录，按实际运行环境重新采集后，[原 16 个名称](decisions/evidence/i04-transform-batch/local-regression.json)全部通过。I01 同时检查历史与新记录，展开为 17 个测试。I09 的 8 项参考场景已[独立复验](decisions/evidence/i09-include-compatibility-refresh/report.md)。
+
+本地复验基于 `abcd445` 加尚未提交的证据及测试更新。按测试文件是否包含 evidence 分两组执行，逐一对照独立收集的 7,150 个测试名称，无重复或遗漏。6,682 通过，468 跳过，0 失败。4 条警告涉及本机模板源未设置和 JUnit 格式。单独启用的原生验收、外部样本与默认套件分别记账，跳过项不计为通过。合并前仍需目标提交的五项 CI。
+
+### 改动前的环境基线
+
+在干净的 `4a859a4` 上串行运行自有 4 节点、1 壳单元样例。项目用例来自 [I01 原生读取](../tests/test_keyword_native_snapshot_native.py) 和 [P11 保存重开](../tests/test_save_model_native.py)。下表记录修改前的环境，现行版本范围见 [D3](COMPATIBILITY.md)。
+
+| 版本 | 本次结果 | 建议用途 |
+|---|---|---|
+| 4.13 | SCL 通过。默认内嵌 Python 加载 `_ctypes` 失败，进程退出码仍为 0。临时配置副本改用独立 Python 3.10 后，读取、普通 INCLUDE 另存、编辑后重开及错误计数拒绝均通过 | 主验证。启动前做一次真实读回，确认 Python 响应文件存在且计数正确 |
+| 4.12 | 原配置下，SCL、内嵌 Python 读取及上述三个保存用例均通过 | 本机补充回归，结果单列 |
+| 4.11 | 独立 cfile + 无图形模式读入模型，SCL 和内嵌 Python 均报告 4 个节点，Python 报告 1 个单元。未经过 MCP 路由 | 按用户决定已纳入 D3。后续 MCP 验证见上方测试报告 |
+| 4.8 | SCL 使用搜索路径读取，报告 4 个节点 | 仅记录本次 SCL 结果，Python 路径仍待验证 |
+
+4.13 和 4.12 的两个成功保存用例都从实际保存树重开，读回 4 节点、1 单元和 Part 1。故意将预期节点数设为 5 的对照在保存前被拒绝。四个版本配置目录中抽查的 38 个文件在运行前后摘要一致。原生输出、临时配置和本机路径留在仓库外。外部 100 例、GUI 和远程断开测试均未在本次复跑。
+
+修改前的 Python 3.11 默认测试共 6,563 通过、459 跳过、2 条警告。Python 3.12 仅跑了 80 个任务目录、公共语料和 INCLUDE 相关用例，完整依赖 78 通过、2 跳过，最小依赖 77 通过、3 跳过。以上数字不计入原生验收。
+
+## 2026-11-21 交接记录
 
 截至 2026-11-21，用户要求恢复处理现有 PR 和 Issues。GitHub 核实开放 Issues 为零，优先处理 #151 恢复策略与 #135 表达式分支；Codex 内部 Agent 分工，根代理统一证据、文档、CI 和集成，原生程序串行。仓库已私有，正式五项 CI 门禁保留；外部 AO/四方协作与定时任务仍暂停。
 
-| 跟踪任务 | 当前状态与交付 |
+| 跟踪任务 | 当时状态与交付 |
 |---|---|
 | I01 / #151 | 改为存活原进程的 host-preparation failure 一律 blocked，保留请求/检查点，不依据 WM_NULL 放行。实际 clean70aa相关78通过/1跳，4.13自有GUI真实Apply返回后故障→blocked→显式关闭→新会话重开一致，两进程退出/配置守卫通过；忙段未观测，自动存活恢复仍gap。I09八参考题按新源真实刷新；I01仍partial/L1，[报告](decisions/evidence/i01-recovery-fail-closed-review03/report.md) |
 | P02 / #135 | 已merge最新主线并修带$后缀表达式的编辑丢字节：未验证语法在写入前拒绝，原字节保留；clean250d相关206通过。R11固定/自由格式求解器证据与受影响原生来源仍待补，Draft保留，不把LSPP读回或旧横幅超时当R11通过 |

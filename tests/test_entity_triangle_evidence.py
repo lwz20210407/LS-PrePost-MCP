@@ -4,11 +4,26 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DIRECTORY = ROOT / "docs/decisions/evidence/g04-keyword-triangles"
+DIRECTORY = ROOT / "docs/decisions/evidence/g04-include-compatibility-refresh"
 
 
 def record():
     return json.loads((DIRECTORY / "evidence.json").read_text(encoding="utf8"))
+
+
+def test_triangle_replay_preserves_original_baseline_and_clean_source():
+    old = DIRECTORY.parent / "g04-keyword-triangles"
+    raw = (old / "evidence.json").read_bytes().replace(b"\r\n", b"\n")
+    report = (old / "report.md").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "ffe631a2bc0da86ba8f73083c007279506226cb2e3d51d1d5d1719b59e731d17"
+    assert hashlib.sha256(report).hexdigest() == "8f7f32e3f41caabc8f715d1b9178235f8ff559e60062e533fbd59dbf24b4c088"
+    current = record()
+    assert current["baseline"] == json.loads(raw)["baseline"]
+    for group, passed, skipped in (("clean_run", 46, 1), ("sdk_absence_simulation", 1, 30)):
+        run = current[group]
+        assert run["actual_git_revision"] == current["actual_git_revision"]
+        assert run["before_manifest_sha256"] == run["after_manifest_sha256"]
+        assert (run["passed"], run["skipped"], run["errors"], run["failed"]) == (passed, skipped, 0, 0)
 
 
 def test_triangle_host_record_has_current_portable_product_and_test_sources():

@@ -2,7 +2,7 @@
 
 让支持 MCP 的 AI Agent 通过自然语言操作 LS-PrePost，完成 LS-DYNA 模型检查、有限范围的编辑、结果提取和出图，并返回可核查的产物与日志。
 
-**当前为公开开发仓库，版本 v0.4；v0.5 尚未完成。** 主要原生证据来自 Windows LS-PrePost 4.13.4；4.10/4.8 的已验证子集见 [兼容性](docs/COMPATIBILITY.md)。
+**当前为公开开发仓库，版本 v0.4，v0.5 尚未完成。** 各版本的验证范围见[兼容性](docs/COMPATIBILITY.md)。在 Windows 上使用 4.11、4.12 或 4.13 时，可用[双实例壳板示例](docs/decisions/evidence/i04-transform-batch/report.md)验证带变换的 INCLUDE 模型如何另存并重开。
 
 ## 能做什么
 

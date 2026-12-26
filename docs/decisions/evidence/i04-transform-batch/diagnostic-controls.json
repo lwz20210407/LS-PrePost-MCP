@@ -1,0 +1,62 @@
+{
+  "scope": "Diagnostic copies only. No acceptance of the originals, no inferred physical parameters and no solver run.",
+  "version": "4.13",
+  "revision": "abcd445cfe4ace89ef6d464e67a80e1cb4815080",
+  "source_snapshot_sha256": "5122e753a225df42bfbdcbd4b9ef1b55d76e1471196113370dae81cc768a1314",
+  "working_tree_dirty": false,
+  "controls": [
+    {
+      "case": "066",
+      "diagnostic_change": "Remove only the SALEFAC row referencing MSHID 2 in SET_NODE_GENERAL 1001",
+      "original_file_sha256": "423a457342cea30a6090260b4b2c4b6bf8a00506165513ac131d73fee8ed0ff8",
+      "modified_file_sha256": "65ba691075fce7ba30c4012da328e5daaf5df2359de2dee39ef169674fd8f58d",
+      "source_unchanged": true,
+      "save_job": "befe9a674fcf42cc9343cf18ab1667d2",
+      "status": "succeeded",
+      "checks": {
+        "input_tree_unchanged": "passed",
+        "saved_bytes_verified": "passed",
+        "native_reopen_counts": "passed",
+        "native_reopen_parts": "passed",
+        "native_transform_geometry": "passed"
+      },
+      "native_jobs": [
+        "7af0a1be00b341359f3cd1420582195f",
+        "a1841370ef2f4ffcbe8e9a6f8c901133"
+      ],
+      "counts": {
+        "nodes": 306,
+        "elements": 294,
+        "states": 1
+      },
+      "raw_reopen": true,
+      "raw_record_sha256": "b32a69968c4ab3533e2f5d1685b7c43b32d4eb0635e58a1e15e5c699903a9752"
+    },
+    {
+      "case": "010",
+      "diagnostic_change": "Provide a disposable real parameter stim = 0.5 in the first parameter block",
+      "original_file_sha256": "fc0a0459a0fb4a0c93a1213387d239c71a054997350e88edeaa558ce3552c422",
+      "modified_file_sha256": "8c5b8fc884437d0e04e65710546125f0146bdd2a34455eabc71682def7bee365",
+      "source_unchanged": true,
+      "save_job": "214256ed4fbd4437b9c3bcab9d2882ba",
+      "status": "succeeded",
+      "checks": {
+        "input_tree_unchanged": "passed",
+        "saved_bytes_verified": "passed",
+        "native_reopen_counts": "passed",
+        "native_reopen_parts": "passed"
+      },
+      "native_jobs": [
+        "a325f9db0bb14d62991681e68a1ca840",
+        "2e030ce946c140cb8e0a52d514fd7e15"
+      ],
+      "counts": {
+        "nodes": 2,
+        "elements": 1,
+        "states": 1
+      },
+      "raw_reopen": true,
+      "raw_record_sha256": "a54ff2131fc65592ab2ba36e0109a612b647c00d81bd5b5cfafe615ac4d36813"
+    }
+  ]
+}

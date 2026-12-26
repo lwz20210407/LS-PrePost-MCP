@@ -32,7 +32,7 @@ uv run --extra dev ruff check src tests
 
 普通开发用 uv 默认 dev 依赖组。可选后端测试按实际导入跳过；验证最小安装时以 UV_PROJECT_ENVIRONMENT 指定新的仓库外环境。UV_CACHE_DIR、pytest cache_dir、--basetemp 必须指向本任务目录。不要复用会被 pytest 清空的旧 basetemp。
 
-CI（.github/workflows/tests.yml）只在推到 main、PR（Draft 除外）和手动触发时运行。每次运行包括：Ubuntu 和 Windows × Python 3.11 和 3.12 四个组合的完整检查（pytest、ruff、lint-imports、四个校验脚本、check_doc_links 和文件验收），以及一个只装 dev 依赖的最小依赖 pytest 任务。仓库自 2026-10-07 起公开，Actions 不受额度限制，合并以 PR 的 CI 全部通过为准；临时本地合并关卡（[0010](decisions/0010-local-verification-gate.md)）已停用。
+CI（.github/workflows/tests.yml）只在推到 main、PR（Draft 除外）和手动触发时运行。Ubuntu 和 Windows 各用 Python 3.11 和 3.12 跑完整检查（pytest、ruff、lint-imports、校验脚本和文件验收），另有一个只装 dev 依赖的最小依赖 pytest 任务。仓库于 2026-12-26 重新公开。合并前核对 PR 最新提交的五项 CI 结果，跳过的任务不算通过。[临时本地合并关卡](decisions/0010-local-verification-gate.md)已停用。
 
 tools/gen_docs.py 生成 TASKS、TOOLS、README 能力表和 COMPATIBILITY 的版本策略部分。CI 校验生成物一致性；其他版本实测说明保留人工来源。tasks.yaml 的 ui_entry 已按既有 4.13.4 截图核正到可证实入口，截图身份保存在 ui_entry_audit；面板内子项不据此自动获得验收。
 
@@ -62,6 +62,8 @@ capabilities.json 与 development_plan.json 目前仍被运行时路由读取，
 
 原生错误与规避集中维护在 [KNOWN_ISSUES](KNOWN_ISSUES.md)。不得隐式修改安装配置、UAC、全局快捷键或覆盖用户源模型。
 ## I04 统一验收入口
+
+检查带变换的 INCLUDE 模型时，先按[双实例壳板报告](decisions/evidence/i04-transform-batch/report.md)串行运行自有例。入口只需要一个选定的无图形安装与对应配置。外部案例另用 `tests/test_public_corpus_native.py`，与诊断入口共享同一套清单校验。输入根目录以外的文件、漏登记或内容变化均停止运行。
 
 `tests/test_native_acceptance.py` 自动收集当前全部 55 个 tools/run_* 脚本，保留原脚本的工程正反例断言。program_acceptance 的 batch/GUI 和 parameter_study 的 file/GUI 分开，得到 57 个用例。普通 pytest 只收集并跳过它们。先运行 `pytest tests/test_native_acceptance.py --collect-only -q` 查看用例 ID。
 
@@ -167,7 +169,8 @@ A10 的 keyword_fields 先按关键字前缀与字段/别名过滤，再限制�
 
 两份登记 CSV 的 54 个真实 Service 请求、6,804 个存储值有独立逐值核对，
 原生空样本的拒绝另计。该模式为 L1、Q06 仍 partial；原生 ASCII、物理编号认证和
-更广格式/版本对照仍缺。见 [报告](decisions/evidence/q06-lspp-rbdout-csv/report.md)。
+更广格式/版本对照仍缺。见 [本次复验](decisions/evidence/q06-profile-refresh/rbdout-csv/report.md)
+与[历史报告](decisions/evidence/q06-lspp-rbdout-csv/report.md)。
 
 ## Q06 NODOUT 原始转动分量
 
@@ -190,9 +193,9 @@ raw/unmasked，删除有效性 unknown。原 9 个平动分量及默认行为保
 
 六份登记源的 54 次真实 Service 提取、231,147 个转动值有独立逐值核对，
 其中 22,500 个非零；合成用例另测乱序 ID 和每槽非零映射。NODOUT 转动为 L1，
-不提供 `native_check=True`；同轮 34 次原生进程只复验既有 SPCFORC 兼容。
-更多布局与原生对照仍缺，Q06 保持 partial。见
-[报告](decisions/evidence/q06-ascii-nodout-rotation/report.md)。
+不提供 `native_check=True`。[本次复验](decisions/evidence/q06-profile-refresh/nodout-rotation/report.md)
+只运行主机端提取。[历史报告](decisions/evidence/q06-ascii-nodout-rotation/report.md)
+中的 34 次原生进程只覆盖 SPCFORC。更多布局与原生对照仍缺，Q06 保持 partial。
 
 ## I09 L3 场景评测
 

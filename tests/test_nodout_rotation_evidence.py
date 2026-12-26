@@ -4,7 +4,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from tools.current_ascii_evidence import read_current_ascii_evidence
+from tools.current_ascii_evidence import read_current_ascii_evidence, read_historical_ascii_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCTS = {"src/ls_prepost_mcp/" + name for name in (
@@ -26,7 +26,9 @@ def test_rotation_current_record_keeps_all_nine_products_and_nine_test_oracle_id
     data = record()
     assert data["evidence_role"] == "nodout_rotation" and data["table_kind"] == "rotation"
     assert data["task_status"] == "partial" and data["verification_level"] == "L1"
-    assert data["working_tree_dirty"] is False and data["full_source_file_count"] == 728
+    assert data["working_tree_dirty"] is False and data["full_source_file_count"] == 741
+    assert data["actual_git_revision"] == "abcf22023311222e9d8dcf0f75d475f5fe6831ae"
+    assert data["source_snapshot_sha256"] == "dcc4c8b6f8e1c2170039b92489b64cb3e8e3f96e56380502656da7c39b4ff2dd"
     assert data["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
     for group, expected in (("product_source_identity", PRODUCTS), ("test_source_identity", TESTS)):
         rows = data[group]
@@ -102,3 +104,25 @@ def test_rotation_does_not_relabel_translation_csv_or_historical_regressions():
     assert history["translation_equivalence"]["full_payload_byte_equal"] is True
     assert history["post_merge_related"]["passed"] == 401 and history["oracle_green"]["related_passed"] == 540
     assert history["external_acceptance_review_claimed"] is False
+
+
+def test_rotation_replay_preserves_historical_inputs_and_checks_new_host_jobs():
+    current = record()
+    previous = read_historical_ascii_evidence(ROOT, "nodout_rotation_before_abcf220")
+    assert previous["actual_git_revision"] == "26dc4eaff90f7409a2a01b53ffdade7920154c47"
+    assert previous["full_source_file_count"] == 728
+    assert current["local_regression_context"] == previous["local_regression_context"]
+    old_run, = previous["runs"]
+    run, = current["runs"]
+    assert run["actual_git_revision"] == current["actual_git_revision"]
+    assert run["exact"] is True and run["native_executed"] is False
+    assert {c["corpus_id"]: c for c in run["cases"]} == {c["corpus_id"]: c for c in old_run["cases"]}
+    old_ids = {job["job_id"] for job in previous["positive_host_jobs"]}
+    assert len(old_ids) == 54 and old_ids.isdisjoint(job["job_id"] for job in current["positive_host_jobs"])
+    assert current["raw_capture_proof_sha256"] != previous["raw_capture_proof_sha256"]
+    assert current["source_guard"] == {
+        "source_sha_stat_exact_parent_unchanged": True,
+        "inputs_catalogs_sha_stat_exact_parent_unchanged": True,
+        "frozen_scripts_unchanged": True,
+        "checkpoint_count": 3,
+    }

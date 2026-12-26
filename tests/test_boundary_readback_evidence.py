@@ -10,7 +10,7 @@ import pytest
 
 from tests import test_joint_readback_evidence as joint_gate
 from tools import verify_p05_boundary_roundtrip as verifier
-from tools.contact_geometry_evidence import read_evidence
+from tools.contact_geometry_evidence import INDEX, read_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence/p05-boundary-readback"
@@ -87,6 +87,50 @@ def _active(data, *, current=True):
 
 def test_actual_active_boundary_evidence_matches_all_current_portable_source_blobs():
     _active(read_evidence("P05"))
+
+
+def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
+    index = json.loads(INDEX.read_text(encoding="utf8"))
+    previous = index["previous_current_before_include_transform_native"]["P05"]
+    current = index["current"]["P05"]
+    assert previous["path"] == "docs/decisions/evidence/spc-policy-source-refresh/p05-boundary/evidence.json"
+    assert current["path"] != previous["path"]
+    jobs = set()
+    for selection in (previous, current):
+        path = ROOT / selection["path"]
+        assert path.resolve().is_relative_to((ROOT / "docs/decisions/evidence").resolve())
+        raw = path.read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(raw).hexdigest() == selection["sha256_lf"]
+        data = json.loads(raw)
+        report = path.with_name("report.md").read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(report).hexdigest() == selection["report_sha256_lf"] == data["report_sha256_lf"]
+        assert data["actual_git_revision"] == selection["actual_git_revision"]
+        assert data["source_snapshot_sha256"] == selection["source_snapshot_sha256"]
+        identifiers = {p["job_id"] for r in data["native_captures"] if r["id"] in data["active_run_ids"]
+                       for p in r["processes"]}
+        assert len(identifiers) == data["current_context_native_jobs"] == 6
+        assert jobs.isdisjoint(identifiers)
+        jobs.update(identifiers)
+    assert data["previous_current"] == previous
+    history = data["calibration_history"]
+    assert history["status"] == "failed" and history["current_context_native_jobs"] == 0
+    assert history["actual_git_revision"] != data["actual_git_revision"]
+    attempts = history["attempts"]
+    assert len(attempts) == 2 and {row["profile"] for row in attempts} == {"4.10", "4.13"}
+    for row in attempts:
+        assert row["id"] not in data["active_run_ids"]
+        assert len(set(row["native_job_ids"])) == len(row["native_job_ids"]) == 3
+        assert jobs.isdisjoint(row["native_job_ids"])
+        jobs.update(row["native_job_ids"])
+    failed, = (row for row in attempts if row["profile"] == "4.10")
+    assert failed["status"] == "failed" and failed["uncalibrated"] and failed["observed_forms"] == 0
+    assert failed["comparison_report_sha256"] == "06a73579df13a1a69e35bc29ccc635d391f93f0e6b074c94c397a4fb181a37d3"
+    active, = (row for row in data["native_captures"] if row["profile"]["version"] == "4.10")
+    assert active["executable_sha256"] == failed["executable_sha256"]
+    assert active["selected_configuration_sha256"] == failed["selected_configuration_sha256"]
+    replay = verifier.native_projection_comparison(active["native_definition_projection"], verifier.fixture(),
+                                                   active["native_metadata"], failed["executable_sha256"][:-1] + "5")
+    assert replay["differences"] == failed["semantic_differences"] and len(replay["differences"]) == 22
 
 
 @pytest.mark.parametrize("path", verifier.CAPTURE_SOURCE_PATHS)

@@ -5,7 +5,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from tools.current_ascii_evidence import read_current_ascii_evidence
+from tools.current_ascii_evidence import read_current_ascii_evidence, read_historical_ascii_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCTS = {
@@ -33,7 +33,8 @@ def test_csv_capture_binds_all_twelve_consumed_products_and_six_test_verifier_so
     assert data["status"] == "partial" and data["verification_level"] == "L1"
     assert data["source_kind"] == "lspp_csv_export" and data["source_format"] == "rbdout"
     run, = data["runs"]
-    assert run["working_tree_dirty"] is False and run["complete_source_files"] == 728
+    assert run["working_tree_dirty"] is False and run["complete_source_files"] == 741
+    assert run["actual_git_revision"] == "abcf22023311222e9d8dcf0f75d475f5fe6831ae"
     assert run["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
     for group, expected in (("product_source_identity", PRODUCTS), ("test_source_identity", TESTS)):
         items = data[group]
@@ -67,7 +68,8 @@ def test_current_csv54_positive_and_stub_negative_have_finite_independent_roles(
     failed, = run["negative_cases"]
     assert run["expected_failed_host_requests"] == 1 and failed["status"] == "failed" and failed["artifacts"] == 0
     assert failed["native_parser_supported"] is False
-    assert "aggregate guard only" in failed["captured_stat_namespace_detail"]
+    assert failed["source_stat_unchanged"] is True and failed["source_namespace_unchanged"] is True
+    assert failed["size_bytes"] == 146
     identifiers = [row["job_id"] for row in curves] + [failed["job_id"]]
     assert len(identifiers) == len(set(identifiers)) == run["unique_host_uuids"] == 55
     assert all(re.fullmatch(r"[a-f0-9]{32}", uid) for uid in identifiers)
@@ -114,3 +116,43 @@ def test_current_csv_report_is_lf_sealed_and_contains_no_private_path_or_input_r
     assert len(raw) < 512 * 1024 and hashlib.sha256(report).hexdigest() == data["report_sha256_lf"]
     assert re.search(rb"[A-Za-z]:[\\/]|\\\\[^\\]+\\", raw) is None
     assert b"no historical per-input stat/namespace record" in raw
+
+
+def test_csv_replay_checks_same_members_with_new_manifests_and_retains_earlier_guard_limit():
+    previous = read_historical_ascii_evidence(ROOT, "rbdout_csv_before_abcf220")
+    old, = previous["runs"]
+    run, = record()["runs"]
+    assert old["actual_git_revision"] == "26dc4eaff90f7409a2a01b53ffdade7920154c47"
+    assert old["complete_source_files"] == 728
+    assert "aggregate guard only" in old["negative_cases"][0]["captured_stat_namespace_detail"]
+    for group in ("cases", "negative_cases"):
+        assert {(c["member"], c["size_bytes"], c["sha256"]) for c in old[group]} == {
+            (c["member"], c["size_bytes"], c["sha256"]) for c in run[group]
+        }
+    assert run["source_catalog_sha256"] != old["source_catalog_sha256"]
+    assert run["capture_receipt_sha256"] != old["capture_receipt_sha256"]
+    for key in ("job_id", "manifest_sha256"):
+        prior = {row[key] for case in old["cases"] for row in case["curves"]} | {old["negative_cases"][0][key]}
+        replay = {row[key] for case in run["cases"] for row in case["curves"]} | {run["negative_cases"][0][key]}
+        assert len(prior) == len(replay) == 55 and prior.isdisjoint(replay)
+
+
+def test_csv_and_rotation_share_one_isolated_audit_without_double_counting_jobs():
+    data = record()
+    run, = data["runs"]
+    rotation = read_current_ascii_evidence(ROOT, "nodout_rotation")
+    assert data["shared_capture"] == rotation["shared_capture"]
+    assert data["source_guard"] == rotation["source_guard"]
+    assert data["native_entry_guard"] == rotation["native_entry_guard"]
+    assert run["complete_source_snapshot_sha256"] == rotation["source_snapshot_sha256"]
+    assert run["source_catalog_sha256"] == data["shared_capture"]["source_catalog_sha256"]
+    assert run["capture_receipt_sha256"] == data["raw_capture_proof_sha256"] == rotation["raw_capture_proof_sha256"]
+    audit = data["independent_consumer"]
+    assert audit["status"] == "passed" and audit["new_service_jobs"] == 0
+    assert audit["project_imported"] is False and audit["producer_imported"] is False
+    assert audit["all_source_values_reread"] is True and audit["every_csv_and_manifest_rechecked"] is True
+    assert run["consumer_audit_sha256"] == audit["readback_sha256"] == rotation["independent_consumer"]["readback_sha256"]
+    jobs = rotation["positive_host_jobs"] + [row for case in run["cases"] for row in case["curves"]]
+    assert len(jobs) == data["shared_capture"]["artifacts"] == 108
+    all_ids = {job["job_id"] for job in jobs + run["negative_cases"]}
+    assert len(all_ids) == data["shared_capture"]["host_jobs"] == 109
