@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "model": {
+    "case": "example-14",
+    "page": "https://lsdyna.synopsys.com/example-14/",
+    "source_url": "https://lsdyna.synopsys.com/wp-content/uploads/dynaexamples/ex_14_solid_elform_1.k.zip",
+    "archive_sha256": "645c5d146970ef83ed88c0d75b8b77c075d66641c12e3736a0cd39193d90c2a7",
+    "member": "ex_14_solid_elform_1.k",
+    "sha256": "b2216ba6bb662afda6bf4e87db55015d0e548c224f599e7b7d1ca7b394c4105e",
+    "size_bytes": 43799,
+    "node_count": 324
+  },
+  "recipe": "node_distance",
+  "mode": "c",
+  "graphics": false,
+  "units": "as_stored",
+  "worker_count": 1,
+  "runs": [
+    {
+      "profile": "compact",
+      "cases": "plate50.csv",
+      "cases_sha256": "3500756ade3b372ae80a01976691c2555883647d1041f4c7aca2f4da273c4b58",
+      "plan_sha256": "52fca7fc0da37112805b6aa99c503be39de8e4396af23d68347102f1cd10d60c",
+      "paused_counts": {
+        "succeeded": 3,
+        "pending": 47
+      },
+      "paused_state_sha256": "780edf245ce903248d4a44ef100d48f0436970971b76ef0ffc18fd43876a245b",
+      "status": "succeeded",
+      "counts": {
+        "succeeded": 50
+      },
+      "state_sha256": "61230d771ed0a7d599ae20b1c68290971813747e293c1cfa46854607f04e55ba",
+      "summary_csv_sha256": "1f4a23f3a684901213e002414496a7bc21f16f87738bd60d785e98c3aee45825",
+      "comparison_svg": "compact.svg",
+      "comparison_svg_sha256": "2bb7a892d262df541ef1877664ac19b64749f36db737e7405f3db0adfb01e67f",
+      "repeat_resume_state_sha256": "61230d771ed0a7d599ae20b1c68290971813747e293c1cfa46854607f04e55ba",
+      "max_distance_abs_error": 3.5375329332509864e-09,
+      "unique_jobs": 50
+    },
+    {
+      "profile": "full",
+      "cases": "plate50-one-missing.csv",
+      "cases_sha256": "1ab8f3352288162cee031979289ac05ddba728b88e10d778359d1d61a5d828f1",
+      "plan_sha256": "945e50d7bc9a2b2174528e581e21d901593b719b6089deb43d387e92f0fd2e2c",
+      "paused_counts": {
+        "succeeded": 2,
+        "failed": 1,
+        "pending": 47
+      },
+      "paused_state_sha256": "88d761ed2a8145fc62712efefc6cdbe0073fa7d32e247ff0e5ba6aad12fb1561",
+      "status": "failed",
+      "counts": {
+        "succeeded": 49,
+        "failed": 1
+      },
+      "state_sha256": "a0ee53eab46952a5367388756f044221e7d080097f7d21463a53d53f860c75a8",
+      "summary_csv_sha256": "07b708f70f30ab1214f074950f4735082343c9f3797bfb87e62e565166710966",
+      "comparison_svg": "full.svg",
+      "comparison_svg_sha256": "df48cefe659d9385b616efef12b3f0dfd8e8566cddd89e6ef4b1bc5b26d82847",
+      "max_distance_abs_error": 3.5375329332509864e-09,
+      "unique_jobs": 49
+    }
+  ],
+  "identity": {
+    "file_version": "4.13.0.1",
+    "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+    "definition_sha256": "6f240115b5b6eb2f0700940fed4748b94acb5f4516df5064a559209020d46b05",
+    "template_sha256": "102500d82bafa8d9653bdf0dfd595c41f6307b21df6d5122af17832208283aa1",
+    "client_file_sha256": "660310ab6a092d9a149ee9e30eb316daac2e2470b582814beb8ddedf15d24835"
+  },
+  "runs_csv_sha256": "85ca228ab915abf1d49f8715f9d732c288ae4d59194fe3e848f8d34e28119898"
+}
