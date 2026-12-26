@@ -192,7 +192,7 @@ def test_known_reference_shapes(macro, parameters, expected):
     assert outputs[1]["name"] == "picked.k" and bound.count("*macro begin ") == 1
 
 
-@pytest.mark.parametrize("change", ["none", "bound", "input", "selection", "export"])
+@pytest.mark.parametrize("change", ["none", "bound", "input", "selection", "export", "stale"])
 def test_prepared_identity_and_execution_receipt(monkeypatch, source, tmp_path, change):
     executable = tmp_path / "lsprepost4.13.exe"
     executable.write_bytes(b"test only")
@@ -244,13 +244,18 @@ def test_prepared_identity_and_execution_receipt(monkeypatch, source, tmp_path, 
     monkeypatch.setattr(replay, "call", invoke)
     monkeypatch.setattr(BatchEngine, "run", simulate)
     out = tmp_path / "out"
-    action = replay.run(PLATE, source, "Corner", out, native_executable=executable, launch_mode="runc")
+    def before_execute(summary):
+        if change == "stale":
+            raise ValueError("Stale preview")
+
+    action = replay.run(PLATE, source, "Corner", out, native_executable=executable, launch_mode="runc",
+                        before_execute=before_execute)
     if change == "none":
         summary = asyncio.run(action)
         assert summary["status"] == "succeeded" and summary["export_name"] == "corner.k"
         assert summary["selection"] == {"count": 1, "user_ids": [11]}
     else:
-        with pytest.raises(ValueError, match="bound file|Input changed|Selection readback|geometry"):
+        with pytest.raises(ValueError, match="bound file|Input changed|Selection readback|geometry|Stale preview"):
             asyncio.run(action)
         assert not (out / "summary.json").exists()
-    assert operations.count("execute_native_program") == int(change not in ("bound", "input"))
+    assert operations.count("execute_native_program") == int(change not in ("bound", "input", "stale"))

@@ -33,3 +33,15 @@ python -m examples.workflows.selection_macro_preview --model "$model" --d3plot "
 - 7 次工作流调用在创建 A05 输出前拒绝。分别为错状态、时刻被舍入、球选区变形后由 1 变 0、替换关键字、替换结果族、原始 HAT 部分成功、原始球选区多节点。
 - 在真实作业记录上另测 4 处直接校验，分别替换变形查询为参考查询、替换曲线摘要、传入错误坐标、传入不匹配的输入清单。均失败。
 - 17 个离线回归通过，覆盖空选、多选、ID 替换、错误类型、状态、单位、源文件变化和回执编号。上述 11 项拒绝检查与 17 个回归分别计数。
+
+## 从已核对的预览发起无图形回放
+
+[执行客户端](../../../../examples/workflows/selection_macro_replay.py)要求显式传入预览摘要与 LS-PrePost 可执行文件。保留刚才的预览目录和完整 G03 记录，核对 `a05-c/preview/summary.json` 中单个宏块、目标用户 ID 与 `a05-c/summary.json` 内的状态绑定。将已确认的后一个文件的 SHA-256 记作 `$approved`，以 64 位小写十六进制给出。切换配置时使用对应的预览、G03 记录和摘要。
+
+```powershell
+python -m examples.workflows.selection_macro_replay --model "$model" --d3plot "$plot" --report g03-c/summary.json --source examples/native/macro_pick/pick.mac --reviewed a05-c/summary.json --preview-sha256 "$approved" --profile compact --launch-mode c --native-executable "$exe" --output new-batch
+```
+
+客户端重新计算同一参考节点在两个坐标空间的选择和位移时程，复核原有查询、结果文件族、状态、时刻和宏。原生执行前再次核对程序包、节点、输入和已审阅的预览。执行后读回选择列表和模型节点坐标。摘要用于确认本地文件身份，未签名，也不能替代用户对宏内容的审查。
+
+[四版作业](verified.json)在相同的 HAT 几何副本上均读回单个节点 1001466、18,446 个模型节点和相同的宏回放程序包。4.10 使用 full 与 runc，4.11 使用 compact 与 runc，4.12 使用 full 与 c，4.13 使用 compact 与 c。输出是参考模型的副本，变形状态仅参与主机选区核对。宏块由主机按名选出，单块命令文件交给 LS-PrePost 读入。未调用原生 Macro 面板或会话。

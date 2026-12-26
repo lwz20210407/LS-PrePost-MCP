@@ -295,6 +295,7 @@ async def run(
     profile="compact",
     launch_mode="c",
     native_executable=None,
+    before_execute=None,
 ):
     gate.require(
         profile in ("compact", "full") and launch_mode in ("c", "runc"), "Invalid profile or launch mode"
@@ -343,6 +344,9 @@ async def run(
         gate.require(summary["model_sha256"] == model_sha, "Changed model")
         summary.update(source_sha256=source_sha, launch_mode=launch_mode)
         if exe is not None:
+            if before_execute is not None:
+                before_execute(summary)
+                check_inputs()
             result = await call(
                 session,
                 profile,

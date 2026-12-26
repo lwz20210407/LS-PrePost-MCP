@@ -9,7 +9,7 @@
 | 工程师的问题 | 可交付结果 | 下一项验收 |
 |---|---|---|
 | 用中英文提问，如何确认可用操作和输入？ | [工程请求示例](../examples/workflows/engineering_request.md)从 full 和 compact 查询五种方案，显式选择后核对作业及产物 | A10 补充获准的脚本 API 和指南来源。A08 按独立的 L2 证据扩充可复用配方。方案和查询测试不计入配方数量 |
-| 如何让 AI 按部件和位置拾取实体，再运行宏？ | [宏拾取示例](decisions/evidence/a05-macro-picks/report.md)先查唯一用户 ID。[指定状态宏预览](decisions/evidence/a05-state-preview/report.md)核对参考态与变形态选中的同一节点。[自带 .mac 文件](decisions/evidence/a05-user-macro/report.md)通过 full 或 compact 选块、绑定参数并读回选择和导出模型 | A05 继续核对原生 Macro/Exec、会话和教程宏。A08/A10 验证从用户问题找到可执行配方、命令和字段依据 |
+| 如何让 AI 按部件和位置拾取实体，再运行宏？ | [宏拾取示例](decisions/evidence/a05-macro-picks/report.md)先查唯一用户 ID。[指定状态宏预览与回放](decisions/evidence/a05-state-preview/report.md)核对两个坐标空间中的同一节点，按已审阅摘要回放并读回参考模型选择。[自带 .mac 文件](decisions/evidence/a05-user-macro/report.md)通过 full 或 compact 选块、绑定参数并读回选择和导出模型 | A05 继续核对原生 Macro/Exec、会话和教程宏。A08/A10 验证从用户问题找到可执行配方、命令和字段依据 |
 | 碰撞结束时哪个存活单元的三轴度最高？ | [末态峰值与部件对照](decisions/evidence/a10-engineering-workflows/report.md)支持按已确认的用户 Part ID 限定范围，再导出该单元的等效应力时程 | 用相同状态、层和单位对照场量与云图。多存储点算例单独验证层对应关系 |
 | 接触力何时达到峰值，各方向的冲量多大？ | [接触力与截面力示例](decisions/evidence/q06-force-history/report.md)按实体和接触侧核对原始样点，输出交互曲线、峰值与冲量 | 真实四分片 binout 已核对接触 2 两侧各 1,000 行。下一步寻找同工况、同时间网格的单机结果做对照。保持截面参考系和力单位可追溯 |
 | 如何给同一个模型设置一批不同的输出间隔？ | [九组输入](decisions/evidence/a09-output-interval/report.md)可按 CSV 生成、续跑，再[逐组重开和导出](decisions/evidence/a09-output-interval/native-readback.md)核对字段与网格 | [薄壁管初速度](decisions/evidence/a09-tube-speed/report.md)已按两张参数表核对含 INCLUDE 的模型。继续扩展可复用字段和异常恢复 |
