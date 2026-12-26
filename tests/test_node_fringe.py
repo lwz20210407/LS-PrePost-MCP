@@ -75,7 +75,7 @@ def test_native_node_pid_is_empty_and_every_selected_node_is_checked(tmp_path, m
     files["field-ready.txt"].write_text("106 3\n", encoding="utf8")
     image = dict(quantity="velo_z", time_digits=6, time="0.1", min="-1", max="1", min_id=82, max_id=84,
                  ticks=[f"{k / 5:.3e}" for k in range(5, -6, -1)])
-    monkeypatch.setattr(client, "read_fringe", lambda path, quantity: image)
+    monkeypatch.setattr("ls_prepost_mcp.fringe_nodes.read_fringe", lambda path, quantity: image)
     live = {82: -1., 83: -0.02, 84: 1.}
     text = "state,time,entity_id,part_id,velo_z\n22,0.1,84,,1\n22,0.1,83,,-0.02\n22,0.1,82,,-1\n"
     args = files, 106, 22, .1, "velo_z", live
@@ -90,3 +90,43 @@ def test_native_node_pid_is_empty_and_every_selected_node_is_checked(tmp_path, m
     image["ticks"][5] = "-2.220e-15"
     with pytest.raises(ValueError, match=r"tick\[5\]"):
         client.validate_capture(*args)
+
+
+@pytest.fixture
+def solids(arrays):
+    # Two solids share nodes 0..3. The second solid is deleted at state 2.
+    arrays["element_shell_part_indexes"][:] = 0
+    arrays.update(
+        element_solid_node_indexes=np.array([[0, 1, 2, 3, 4, 4, 4, 4], [0, 1, 2, 3, 4, 5, 6, 7]]),
+        element_solid_part_indexes=np.array([1, 1]), element_solid_is_alive=np.array([[2., 2.], [2., 0.]]),
+    )
+    return arrays
+
+
+def test_solid_connectivity_counts_each_user_node_once_and_tracks_deletion(solids):
+    from ls_prepost_mcp.fringe_nodes import node_population
+
+    assert len(client.connected(solids, 1, 120, "disp_z")) == 8
+    values, elements = node_population(solids, 2, 120, "disp_magnitude")
+    assert set(values) == {19, 80, 81, 5, 41}
+    assert set(values.values()) == {(3., 4., -12.)}
+    assert elements == {"family": "solid", "total": 2, "alive": 1}
+    assert client.connected(solids, 2, 120, "velo_z")[41] == (13., 12., 16.)
+
+
+@pytest.mark.parametrize("problem", ["mixed", "unassigned", "wrong_count", "unknown", "deleted", "bad_code"])
+def test_solid_nodes_require_unambiguous_valid_connectivity(solids, problem):
+    if problem == "mixed":
+        solids["element_shell_part_indexes"][0] = 1
+    elif problem == "unassigned":
+        del solids["element_solid_part_indexes"]
+    elif problem == "wrong_count":
+        solids["element_solid_node_indexes"] = solids["element_solid_node_indexes"][:, :4]
+    elif problem == "unknown":
+        del solids["element_solid_is_alive"]
+    elif problem == "deleted":
+        solids["element_solid_is_alive"][1, :] = 0
+    else:
+        solids["element_solid_is_alive"][1, 0] = .5
+    with pytest.raises(ValueError):
+        client.connected(solids, 2, 120, "velo_z")

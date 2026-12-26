@@ -14,6 +14,7 @@ from .fringe_validation import (
     artifact_paths,
     check_population,
     compare_rows,
+    confirm_staging,
     digest,
     make_program,
     reader_values,
@@ -26,17 +27,6 @@ from .fringe_validation import (
 from .gui_fringe import parse_field
 from .jobs import atomic_json, now
 from .native import commands as nc
-
-
-def confirm_staging(folder, snapshot):
-    """The exact input family must have been copied under its native d3plot names."""
-    base = snapshot.plan.source.name
-    expected = {"d3plot" + Path(row["path"]).name[len(base):]: row["sha256"] for row in snapshot.records}
-    actual = {p.name for p in folder.iterdir() if re.fullmatch("d3plot[0-9]*", p.name, re.I)}
-    require(actual == expected.keys(), "Native input family members differ")
-    for name, checksum in expected.items():
-        path = folder / name
-        require(path.resolve(strict=True) == path and digest(path) == checksum, "Native input bytes differ")
 
 
 def capture(service, source, snapshot, output, exe, state, requested_time, part_id, view, *,
@@ -167,6 +157,34 @@ def publish(directory, summary):
                     verification="verified")
 
 
+def part_field(service, request, snapshot, directory, executable, jobs):
+    """One shell part, with either nodal vectors or first-state thickness as a second record."""
+    from . import fringe_nodes, fringe_thickness
+
+    node = request.family == "node"
+    runner = fringe_nodes.run_frame if node else fringe_thickness.run_frame
+    extra = {"quantity": request.quantity} if node else {}
+    summary = runner(service, snapshot, directory, executable, request.state, request.part_id, request.zoom,
+                     jobs=jobs, requested_time=request.time, expected_version=request.file_version, **extra)
+    require(summary["family"] == request.family and summary["quantity"] == request.quantity
+            and summary["part_id"] == request.part_id and summary["titles"]["quantity"] == request.quantity,
+            "Unexpected part field")
+    summary.update(stored_point=None, layer=None, stored_points=None,
+                   extrema=dict(count=summary["native_rows"], **{
+                       key: dict(id=summary[key + "_id"], value=summary[key], state=summary["state"])
+                       for key in ("min", "max")}), view=request.view)
+    return summary
+
+
+def part_table(directory, summary):
+    name = "nodes.csv" if summary["family"] == "node" else "thickness.csv"
+    table = directory / name
+    checksum = summary["sha256"][name]
+    require(table.resolve(strict=True) == table and digest(table) == checksum, "Changed field table")
+    return Artifact(path=str(table), kind="csv", size_bytes=table.stat().st_size, sha256=checksum,
+                    verification="verified")
+
+
 def render(service, request) -> JobResult:
     params = {name: getattr(request, name) for name in
               ("family", "quantity", "state", "time", "part_id", "view", "units", "time_units", "averaging",
@@ -184,14 +202,21 @@ def render(service, request) -> JobResult:
         require(service.settings.native_executable().resolve(strict=True) == executable,
                 "Native executable changed")
         phase = "field_and_image"
-        summary = capture(service, request.path, snapshot, directory, executable, request.state, request.time,
-                          request.part_id, request.view, expected_version=request.file_version, jobs=jobs,
-                          family=request.family, quantity=request.quantity, averaging=request.averaging,
-                          stored_point=request.stored_point, layer=request.layer, zoom=request.zoom,
-                          averaged=fringe_shell.averaging_program)
+        if request.family == "node" or request.quantity == "thickness":
+            summary = part_field(service, request, snapshot, directory, executable, jobs)
+            common["scope"] = summary["scope"]
+        else:
+            summary = capture(service, request.path, snapshot, directory, executable, request.state, request.time,
+                              request.part_id, request.view, expected_version=request.file_version, jobs=jobs,
+                              family=request.family, quantity=request.quantity, averaging=request.averaging,
+                              stored_point=request.stored_point, layer=request.layer, zoom=request.zoom,
+                              averaged=fringe_shell.averaging_program)
         phase = "output_identity"
         require(digest(executable) == software, "Native executable changed")
         snapshot.verify()
+        tables = ()
+        if request.family == "node" or request.quantity == "thickness":
+            tables = (part_table(directory, summary),)
         artifact = publish(directory, summary)
         summary.update(units=request.units, time_units=request.time_units, units_source="caller",
                        requested_state=request.state, conversion="none", reader_backend="lasso")
@@ -199,7 +224,7 @@ def render(service, request) -> JobResult:
                   "image_titles", "legend_and_extrema", "input_and_output_identity")
         if request.averaging != "none":
             checks += ("display_averaging",)
-        result = JobResult(**common, status="succeeded", data=summary, artifacts=(artifact,),
+        result = JobResult(**common, status="succeeded", data=summary, artifacts=(artifact, *tables),
                            checks=tuple(CheckResult(name=name, status="passed") for name in checks))
     except Exception as error:
         result = JobResult(**common, status="failed", data={"jobs": jobs},

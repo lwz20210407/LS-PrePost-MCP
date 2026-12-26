@@ -1,4 +1,4 @@
-# 从 MCP 导出已核对的应力或塑性应变云图
+# 从 MCP 导出已核对的云图和场值
 
 在安装时启用 results 依赖。服务进程须能读取完整的本地 d3plot 结果族，设置工作区和可执行文件。输入放在工作区内，或将所在目录列入允许读取的根目录。渲染使用独立的无图形批处理，不接受会话 ID。
 
@@ -46,4 +46,44 @@ compact 模式调用 `lspp_run_operation`。下例在 UQPy 的第 40 态选择�
 - 实体仅接受一个存储点，省略 `stored_point` 和 `layer`，使用无平均显示。支持 `isometric` 与 `right` 两种视图和 0.1 至 10 的缩放。等轴测壳图默认缩放 1。
 - 实体和壳可选 `stress_x`、`stress_y`、`stress_z`、`stress_xy`、`stress_yz`、`stress_zx`、`von_mises`、`pressure`、`mean_stress` 或 `effective_plastic_strain`。平均应力使用派生名称。有效塑性应变通道的含义依赖材料，仅接受 `1`、`dimensionless` 或 `as_stored`，不转换为百分数。
 - 图例按存活单元的原始场值确定上下界。校验包括逐 ID 数值、时间、原始模型标题或空白占位、场名、极值编号、11 个刻度与非空着色区。无平均的图像未逐像素建立单元归属。常量场、数据缺失、无法确认删除状态、图例被遮挡、未知字形或布局都会导致失败。
-- 当前布局表覆盖文件版本 4.10.0.1、4.11.0.1、4.12.0.1、4.13.0.1。只接受已实测的 3300 × 2550 字形布局，已知模型标题字符集合很小。结果族最多 1,000 个文件、2 GiB，时间轴需能在结果概览中完整返回。节点场量和厚度目前见[场量示例](../q02-field-entry/report.md)。
+- 当前布局表覆盖文件版本 4.10.0.1、4.11.0.1、4.12.0.1、4.13.0.1。只接受已实测的 3300 × 2550 字形布局，已知模型标题字符集合很小。结果族最多 1,000 个文件、2 GiB，时间轴需能在结果概览中完整返回。独立客户端见[场量示例](../q02-field-entry/report.md)。
+
+## 节点位移、速度与厚度
+
+节点量使用 `family=node` 和 `quantity=disp_z`、`disp_magnitude` 或 `velo_z`。指定只含壳或只含实体的单个用户部件。选取存活单元连接的全部节点，按用户 ID 去重，最多 100,000 个。原生显示节点集合和存储连接不符时拒绝。位移相对于初始几何。以下在 full 模式对 solid-int 请求第 19 态的壳节点 Z 位移。
+
+~~~json
+{
+  "path": "solid-int/d3plot",
+  "family": "node",
+  "quantity": "disp_z",
+  "part_id": 3000,
+  "state": 19,
+  "units": "as_stored",
+  "time_units": "as_stored"
+}
+~~~
+
+成功后使用 `nodes.csv` 中的用户节点号、三分量、幅值与原生分量。节点可能由多个单元共用。`data.elements` 记录部件内的单元类型、总数和存活数，`data.selected` 记录相连节点数。不能用全模型节点总数减去选中节点数来推断失效节点数。
+
+壳厚度是单元标量。部件最多包含 1,000 个壳，必须有存储的厚度和删除标志。目标帧须晚于首帧。以下在 compact 模式比较螺栓模型部件 20 的厚度。
+
+~~~json
+{
+  "operation": "presentation.render_fringe",
+  "execution": "direct",
+  "arguments": {
+    "path": "Bolt_B_Explicit/d3plot",
+    "family": "shell",
+    "quantity": "thickness",
+    "part_id": 20,
+    "time": 5,
+    "units": "as_stored",
+    "time_units": "as_stored"
+  }
+}
+~~~
+
+PNG 表示当前厚度。`thickness.csv` 的 `thinning_percent` 为 100 × (首帧厚度 − 当前厚度) / 首帧厚度，正值表示变薄。首帧厚度取自同一单元的已保存结果，不能推断为输入卡上的名义厚度。
+
+四个量都要求等轴测视图，省略 `layer`、`stored_point` 和 `averaging`。默认不平均，缩放为 1.2。批处理只按请求出图。若文字受干扰，可按[四版测试记录](../q02-part-fields/report.md)另发请求调整缩放。检查返回的 PNG 和 CSV 均为 `verified` 后再使用。

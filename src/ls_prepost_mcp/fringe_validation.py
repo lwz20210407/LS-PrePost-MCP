@@ -282,3 +282,14 @@ def make_program(state, time, part_id, low, high, view, *, family="solid", quant
     commands += [nc.run_script("field.scl", "scl"), nc.averaging("none"), nc.reverse_signs(False),
                  nc.fringe_bounds(low, high), "showlegend 1", "timestamp 1", nc.print_png("fringe.png")]
     return scl, "\n".join(commands)
+
+
+def confirm_staging(folder, snapshot):
+    """The exact input family must have been copied under its native d3plot names."""
+    base = snapshot.plan.source.name
+    expected = {"d3plot" + Path(row["path"]).name[len(base):]: row["sha256"] for row in snapshot.records}
+    actual = {p.name for p in folder.iterdir() if re.fullmatch("d3plot[0-9]*", p.name, re.I)}
+    require(actual == expected.keys(), "Native input family members differ")
+    for name, checksum in expected.items():
+        path = folder / name
+        require(path.resolve(strict=True) == path and digest(path) == checksum, "Native input bytes differ")

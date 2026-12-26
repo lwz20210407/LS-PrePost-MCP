@@ -114,3 +114,49 @@ def test_external_projectile_fringe(tmp_path, pytestconfig):
     artifact, = result.artifacts
     assert renderer.digest(Path(artifact.path)) == artifact.sha256
     assert json.loads((Path(artifact.path).parent / "job.json").read_bytes())["result"] == result.model_dump(mode="json")
+
+
+@pytest.mark.parametrize("channel", ["disp_magnitude", "thickness"])
+@pytest.mark.parametrize("change", [None, "csv", "image", "family", "title", "part", "input"])
+def test_part_publication_requires_matching_csv_image_and_scope(tmp_path, monkeypatch, channel, change):
+    from dataclasses import replace
+
+    from ls_prepost_mcp import fringe_nodes, fringe_thickness
+
+    request, service = fixture(tmp_path)
+    is_node = channel == "disp_magnitude"
+    family = "node" if is_node else "shell"
+    csv_name = "nodes.csv" if is_node else "thickness.csv"
+    request = replace(request, quantity=channel, family=family, units="mm", zoom=1.2, view="isometric")
+    launch = service.jobs.create("run_script", {})[0]
+
+    def run(_service, snapshot, output, exe, state, part_id, zoom, *, jobs, requested_time, expected_version, **more):
+        assert (exe, state, part_id, zoom) == (request.executable, None, 20, 1.2)
+        assert requested_time == .5 and expected_version == "4.13.0.1"
+        assert more == ({"quantity": channel} if is_node else {})
+        jobs["render"] = launch.name
+        image = launch / "fringe.png"
+        csv = output / csv_name
+        image.write_bytes(b"verified PNG")
+        csv.write_bytes(b"verified CSV")
+        hashes = {p.name: renderer.digest(p) for p in (image, csv)}
+        if change in {"csv", "image", "input"}:
+            {"csv": csv, "image": image, "input": snapshot.plan.source}[change].write_bytes(b"changed")
+        return dict(jobs=jobs, sha256=hashes, scope="fixture", family="solid" if change == "family" else family,
+                    quantity=channel, part_id=21 if change == "part" else part_id, native_rows=2, state=11,
+                    titles={"quantity": "stress_x" if change == "title" else channel},
+                    min=1., max=2., min_id=100, max_id=41)
+
+    monkeypatch.setattr(fringe_nodes if is_node else fringe_thickness, "run_frame", run)
+    result = renderer.render(service, request)
+    stored = service.jobs.get(result.job_id)
+    assert stored["result"] == result.model_dump(mode="json")
+    if change:
+        assert result.status == "failed" and not stored["artifacts"] and not result.artifacts
+        assert not (tmp_path / "jobs" / result.job_id / "fringe.png").exists()
+    else:
+        assert result.execution_accepted and result.data["conversion"] == "none"
+        assert result.data["extrema"]["max"] == {"id": 41, "value": 2., "state": 11}
+        assert [Path(a.path).name for a in result.artifacts] == ["fringe.png", csv_name]
+        for artifact in result.artifacts:
+            assert artifact.verification == "verified" and artifact.sha256 == renderer.digest(Path(artifact.path))

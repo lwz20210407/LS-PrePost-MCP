@@ -94,7 +94,7 @@ def test_rendered_rows_must_match_both_part_and_extraction(tmp_path, arrays, mon
     _, rows = client.reference(arrays, 2, 400)
     image = dict(quantity="thickness", time_digits=6, time="3", min="1", min_id=91, max="2", max_id=7,
                  ticks=[f"{v / 10:.3e}" for v in range(20, 9, -1)])
-    monkeypatch.setattr(client, "read_fringe", lambda path, quantity: image)
+    monkeypatch.setattr("ls_prepost_mcp.fringe_thickness.read_fringe", lambda path, quantity: image)
     files["field-ready.txt"].write_text("5 3\n", encoding="utf8")
     data = "state,time,entity_id,part_id,thickness\n2,3,7,400,2\n2,3,82,400,1.5\n2,3,91,400,1\n"
     args = files, 5, 2, 3., 400, rows[2], dict(rows[2])

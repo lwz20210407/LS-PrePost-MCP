@@ -143,6 +143,56 @@ def test_exact_resource_and_user_scope_bound_once(tmp_path, setup_case, monkeypa
     assert part.zoom == 1.0
 
 
+@pytest.mark.parametrize("quantity, family, units", [
+    ("disp_z", "node", "mm"), ("disp_magnitude", "node", "m"), ("velo_z", "node", "mm/ms"),
+    ("thickness", "shell", "mm"),
+])
+def test_part_channels_select_no_averaging(setup_case, monkeypatch, quantity, family, units):
+    build = "4.13.0.1"
+    monkeypatch.setattr(versions, "read_version_resource", lambda _: dict(
+        file_version=build, product_version=build, fixed_file_version=build, product_name="LS-PrePost"))
+    captured = []
+
+    def render(service, request):
+        captured.append(request)
+        return JobResult(operation=NAME, status="failed", error={"message": "mock stop"})
+
+    monkeypatch.setattr(sys.modules["ls_prepost_mcp.fringe_render"], "render", render)
+    args = dict(ARGS, family=family, quantity=quantity, units=units, part_id=20, time=0.5)
+    setup_case.render_fringe(**args)
+    CompactTools(setup_case).lspp_run_operation(ID, dict(args, zoom=0.8), "direct")
+    assert [r.zoom for r in captured] == [1.2, 0.8]
+    for request in captured:
+        assert (request.family, request.quantity, request.time, request.units) == (family, quantity, 0.5, units)
+        assert request.part_id == 20 and request.averaging == "none"
+        assert request.layer is request.stored_point is None
+
+
+@pytest.mark.parametrize("channel", ["disp_z", "velo_z", "disp_magnitude", "thickness"])
+@pytest.mark.parametrize("invalid", [
+    dict(part_id=None), dict(view="right"), dict(stored_point=1), dict(layer="mid"),
+    dict(family="solid"), dict(averaging="nodal"), dict(averaging="minmax"), dict(units="MPa"),
+])
+def test_part_channels_reject_ambiguous_requests_before_io(tmp_path, monkeypatch, channel, invalid):
+    service = Service(Settings(tmp_path))
+    monkeypatch.setattr(service, "_result_plan", lambda _: pytest.fail("unexpected file access"))
+    args = dict(ARGS, state=2, family="shell" if channel == "thickness" else "node", part_id=20,
+                quantity=channel, units="m/s" if channel == "velo_z" else "mm")
+    with pytest.raises(ValueError):
+        service.render_fringe(**(args | invalid))
+
+
+@pytest.mark.parametrize("quantity, family, units", [
+    ("disp_z", "shell", "mm"), ("thickness", "node", "mm"), ("von_mises", "node", "MPa"),
+    ("thickness", "shell", "mm"), ("disp_z", "node", "m/s"), ("velo_z", "node", "mm"),
+])
+def test_inconsistent_part_or_first_thickness_frame(tmp_path, monkeypatch, quantity, family, units):
+    service = Service(Settings(tmp_path))
+    monkeypatch.setattr(service, "_result_plan", lambda _: pytest.fail("unexpected file access"))
+    with pytest.raises(ValueError):
+        service.render_fringe(**dict(ARGS, state=1, part_id=20, family=family, quantity=quantity, units=units))
+
+
 def test_full_rejects_extra_arguments_only_on_render_fringe(tmp_path):
     server = build_server(Settings(tmp_path), "full")
     tool = server._tool_manager.get_tool
@@ -182,6 +232,10 @@ def test_real_stdio_discovery_rejection_and_preflight_without_execution(tmp_path
                 assert any(r["operation_id"] == ID for r in found["operations"])
                 schema = decoded(await client.call_tool("lspp_describe_operation", {"operation": ID}))["input_schema"]
             assert schema["additionalProperties"] is False and set(schema["required"]) == set(ARGS)
+
+            assert "node" in schema["properties"]["family"]["enum"]
+            quantities = schema["properties"]["quantity"]["enum"]
+            assert {"disp_z", "disp_magnitude", "velo_z", "thickness"} <= set(quantities)
 
             async def call(**kwargs):
                 args = dict(ARGS, state=1, **kwargs)

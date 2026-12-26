@@ -64,21 +64,27 @@ def _require_dependencies():
 class FringeTools:
     @validate_call
     def render_fringe(
-        self, path: Text, family: Literal["solid", "shell"],
+        self, path: Text, family: Literal["solid", "shell", "node"],
         quantity: Literal["von_mises", "stress_x", "stress_y", "stress_z", "stress_xy", "stress_yz",
-                          "stress_zx", "pressure", "mean_stress", "effective_plastic_strain"],
+                          "stress_zx", "pressure", "mean_stress", "effective_plastic_strain",
+                          "disp_z", "disp_magnitude", "velo_z", "thickness"],
         units: Text, time_units: Text,
         state: Identifier | None = None, time: Number | None = None, part_id: Identifier | None = None,
         view: Literal["isometric", "right"] = "isometric", averaging: Literal["none", "minmax", "nodal"] | None = None,
         stored_point: Identifier | None = None, layer: Literal["mid", "inner", "outer"] | None = None,
         zoom: Number | None = None,
     ) -> dict:
-        """Render a headless LS-PrePost stress or plastic strain PNG and verify values, titles, extrema IDs and legend.
+        """Render a headless LS-PrePost field PNG and verify values, titles, extrema IDs and legend.
         Supply a local d3plot and exactly one 1-based state or in-range model time (nearest, earlier on ties).
-        Optional part_id is a stored user ID. Solids require one stored point and no averaging. For shells
-        give both the 1-based stored_point and native layer. Shell MinMax (default) and nodal require a
+        Optional part_id is a stored user ID. Solids require one stored point and no averaging. For shell stress
+        or plastic strain give both the 1-based stored_point and native layer. Shell MinMax (default) and nodal require a
         complete visible quadrilateral sheet in isometric view at zoom 1. For a shell part select none.
         Isometric shell views default to zoom 1 to keep the mesh clear of the legend.
+        For node disp_z, disp_magnitude, velo_z specify a shell-only or solid-only part.
+        For shell thickness specify a shell-only part. These four channels require isometric view,
+        no layer or stored_point and averaging none. These return an additional CSV and default to zoom 1.2.
+        Node scope is the unique nodes of live elements. Displacements reference initial geometry.
+        Thickness requires a state after the first, up to 1000 shells, and reports signed thinning from state 1.
         Legend limits use raw alive values. Units and time_units label stored values without conversion.
         The plastic strain channel depends on material. Requires the results extra, known title glyphs and
         fixed 4.10.0.1 through 4.13.0.1 image layouts. Direct batch only. Returns JobResult/v1.
@@ -89,7 +95,19 @@ class FringeTools:
             raise ValueError("render_fringe requires direct batch execution outside a GUI session")
         if zoom is not None and not 0.1 <= zoom <= 10:
             raise ValueError("Use a zoom factor from 0.1 to 10")
-        if family == "solid":
+        node = quantity in ("disp_z", "disp_magnitude", "velo_z")
+        if node != (family == "node") or (quantity == "thickness" and family != "shell"):
+            raise ValueError("Quantity and entity family disagree")
+        if node or quantity == "thickness":
+            if part_id is None or view != "isometric" or averaging not in (None, "none"):
+                raise ValueError("Select one part and unaveraged isometric view")
+            if stored_point is not None or layer is not None:
+                raise ValueError("Nodes and thickness have no layer or stored point")
+            if quantity == "thickness" and state == 1:
+                raise ValueError("Thickness change needs a state after the first")
+            averaging = "none"
+            zoom = 1.2 if zoom is None else zoom
+        elif family == "solid":
             if stored_point is not None or layer is not None or averaging not in (None, "none"):
                 raise ValueError("Solids require a single stored point and unaveraged values")
             averaging = "none"
@@ -105,6 +123,8 @@ class FringeTools:
         if quantity == "effective_plastic_strain" and units not in ("1", "dimensionless", "as_stored"):
             raise ValueError("Use 1, dimensionless or as_stored for the unscaled plastic strain channel")
         expected = "1" if quantity == "effective_plastic_strain" else "Pa"
+        if node or quantity == "thickness":
+            expected = "m/s" if quantity == "velo_z" else "m"
         units, time_units = _label(units, expected), _label(time_units, "s")
         try:
             from .native_results import exceeds_staging_limit, input_family
