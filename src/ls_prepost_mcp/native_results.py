@@ -220,7 +220,13 @@ def native_ascii(settings, jobs, source, database, component, entity_id, units, 
         if database == "secforc":
             label = "Sec-" + label
         elif database == "rcforc":
-            label = ("Sl-" if side == 0 else "Ma-") + label
+            from .domain.results.ascii_forces import contact_side_token
+
+            # The command labels are case sensitive and follow the staged
+            # record's spelling, independently of the LS-PrePost version.
+            token = contact_side_token(directory / "input_data", entity_id, side)
+            prefix = {"slave": "Sl", "master": "Ma", "surfa": "SA", "surfb": "SB"}[token]
+            label = f"{prefix}-{entity_id}"
         selector = str(component) + (" " + label if entity_id is not None else "")
         commands = ["new", 'ascii %s open "input_data" 0' % database,
                     'ascii %s plot %s' % (database, selector), nc.save_xypair("curve.xy"), "exit"]
