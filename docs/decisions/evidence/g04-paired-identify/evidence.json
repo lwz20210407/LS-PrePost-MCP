@@ -1,0 +1,411 @@
+{
+  "sources": {
+    "Bolt_B_Explicit": {
+      "source": "https://github.com/9AE52/editOpeniGame/tree/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit",
+      "model": "mainboltbexpl.k",
+      "keyword_sha256": {
+        "mainboltbexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+        "includes.k": "d768a210f0dae2182eb4fe0ff58df9ff45d8f87a14ac23ad5bb52634cb958de8",
+        "bolted_connection_b.k": "bf4a1d170c679d151964725e5e9433b225dc65b40bd74cb13d54b521bb0a5359",
+        "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f"
+      },
+      "result_files": 103,
+      "result_family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "raw_mismatch_nodes": 0,
+      "raw_max_abs_difference": 0.0,
+      "reference_dtype": "float32",
+      "aligned_max_abs_difference": 0.0,
+      "max_last_state_motion": 8.925534680748342
+    },
+    "HAT": {
+      "source": "https://github.com/Renumics/mesh2vec/tree/4b4b95ea465ea33a853728947fb34d374f5181e9/data/hat",
+      "model": "Hatprofile.k",
+      "keyword_sha256": {
+        "Hatprofile.k": "404c961080c709a56edb026b3526aa4ca04a8c0ba416a8d8c2112d405ef422e5"
+      },
+      "result_files": 2,
+      "result_family_sha256": "226b124848dac591ebc75d0640c87736ad6f6509016f81e0035cfa931340068d",
+      "raw_mismatch_nodes": 3952,
+      "raw_max_abs_difference": 30.000003814697266,
+      "reference_dtype": "float32",
+      "moved_part": 9,
+      "translation": [
+        0,
+        0,
+        30
+      ],
+      "original_plot_name": "HAT.d3plot",
+      "aligned_max_abs_difference": 0.0,
+      "max_last_state_motion": 31.084864854812622
+    }
+  },
+  "rejections": {
+    "other_pair": "Part IDs differ",
+    "missing_point": "shell has 3 stored points; specify stored_point explicitly; an arithmetic point mean is not a shell layer or thickness integral",
+    "rigid_solid": "Rigid/null stress is not admitted"
+  },
+  "cases": [
+    {
+      "source": "Bolt_B_Explicit",
+      "family": "solid",
+      "element_id": 100049,
+      "part_id": 10,
+      "declarations": {
+        "part": {
+          "id": 10,
+          "keyword": "*PART",
+          "line": 149,
+          "file": "bolted_connection_b.k"
+        },
+        "material": {
+          "id": 10,
+          "keyword": "*MAT_PLASTIC_KINEMATIC",
+          "line": 157,
+          "file": "bolted_connection_b.k"
+        },
+        "section": {
+          "id": 10,
+          "keyword": "*SECTION_SOLID",
+          "line": 154,
+          "file": "bolted_connection_b.k"
+        },
+        "source": "keyword declaration only"
+      },
+      "mesh": {
+        "nodes": 2126,
+        "parts": 7,
+        "beams": 70,
+        "part_move": null,
+        "shells": 648,
+        "solids": 784
+      },
+      "node_ids": [
+        100025,
+        100023,
+        100000,
+        100005,
+        100457,
+        101224,
+        100976,
+        100663
+      ],
+      "geometry": {
+        "keyword": {
+          "min_scaled_jacobian": 0.9789881854709366,
+          "aspect_ratio": 2.2019016022371325,
+          "volume": 11.992637676009174
+        },
+        "reference": {
+          "min_scaled_jacobian": 0.9789881472562418,
+          "aspect_ratio": 2.2019017090636495,
+          "volume": 11.992638433944967
+        },
+        "current": {
+          "min_scaled_jacobian": 0.9709462244726202,
+          "aspect_ratio": 2.2260367986157896,
+          "volume": 12.023181976940824
+        }
+      },
+      "state": 102,
+      "time": 5.00006628036499,
+      "units": "as_stored",
+      "sampling": {
+        "kind": "mean_stored_points",
+        "count": 1,
+        "index": null,
+        "native_layer_equivalence": "not inferred"
+      },
+      "active_count": 784,
+      "stress": {
+        "sxx": -0.29459676146507263,
+        "syy": -0.08232495933771133,
+        "szz": -0.17305761575698853,
+        "sxy": 0.011317749507725239,
+        "syz": -0.017760466784238815,
+        "szx": -0.017886703833937645
+      },
+      "von_mises": 0.19058365054338622,
+      "scalar_check": {
+        "value": 0.19058365054338622,
+        "operation": "query_entities"
+      },
+      "jobs": {
+        "keyword": {
+          "status": "partial",
+          "warnings": [
+            "Ownership/bounds cover supported solid/shell connectivity only"
+          ],
+          "csv": []
+        },
+        "d3plot": {
+          "status": "partial",
+          "warnings": [
+            "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+            "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+          ],
+          "csv": []
+        },
+        "field": {
+          "status": "succeeded",
+          "warnings": [],
+          "csv": [
+            "a880147744f9f44ff3479616d1931d29f0a0257e16dad919907c9b1a5eebd43a"
+          ]
+        }
+      }
+    },
+    {
+      "source": "Bolt_B_Explicit",
+      "family": "shell",
+      "element_id": 1200009,
+      "part_id": 120,
+      "declarations": {
+        "part": {
+          "id": 120,
+          "keyword": "*PART_CONTACT",
+          "line": 209,
+          "file": "bolted_connection_b.k"
+        },
+        "material": {
+          "id": 110,
+          "keyword": "*MAT_PLASTIC_KINEMATIC",
+          "line": 222,
+          "file": "bolted_connection_b.k"
+        },
+        "section": {
+          "id": 110,
+          "keyword": "*SECTION_SHELL",
+          "line": 217,
+          "file": "bolted_connection_b.k"
+        },
+        "source": "keyword declaration only"
+      },
+      "mesh": {
+        "nodes": 2126,
+        "parts": 7,
+        "beams": 70,
+        "part_move": null,
+        "shells": 648,
+        "solids": 784
+      },
+      "node_ids": [
+        1200009,
+        1200013,
+        1200000,
+        1200006
+      ],
+      "geometry": {
+        "keyword": {
+          "warpage_deg": 0.0,
+          "min_angle_deg": 85.59562420273772,
+          "max_angle_deg": 98.69975215261185,
+          "aspect_ratio": 1.0771627387843854,
+          "area": 5.0372427589810425
+        },
+        "reference": {
+          "warpage_deg": 0.0,
+          "min_angle_deg": 85.59562099283293,
+          "max_angle_deg": 98.69975626644583,
+          "aspect_ratio": 1.077162745677896,
+          "area": 5.03724263955332
+        },
+        "current": {
+          "warpage_deg": 8.889529836946203,
+          "min_angle_deg": 85.61172228437675,
+          "max_angle_deg": 98.68020178076392,
+          "aspect_ratio": 1.0836537422904287,
+          "area": 5.0498041535554
+        }
+      },
+      "state": 102,
+      "time": 5.00006628036499,
+      "units": "as_stored",
+      "sampling": {
+        "kind": "stored_point",
+        "count": 3,
+        "index": 2,
+        "native_layer_equivalence": "not inferred"
+      },
+      "active_count": 46,
+      "stress": {
+        "sxx": 0.2980244755744934,
+        "syy": 0.163876011967659,
+        "szz": 0.4466926157474518,
+        "sxy": -0.43159255385398865,
+        "syz": -0.3857024610042572,
+        "szx": -0.01973062753677368
+      },
+      "von_mises": 1.0326301780753258,
+      "scalar_check": {
+        "value": 1.0326301780753258,
+        "operation": "extract_history"
+      },
+      "jobs": {
+        "keyword": {
+          "status": "partial",
+          "warnings": [
+            "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+            "Ownership/bounds cover supported solid/shell connectivity only"
+          ],
+          "csv": []
+        },
+        "d3plot": {
+          "status": "partial",
+          "warnings": [
+            "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+            "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+          ],
+          "csv": []
+        },
+        "field": {
+          "status": "succeeded",
+          "warnings": [],
+          "csv": [
+            "91d6d749a24f76f739cd9082952d24db8d5742ceabdf2690cbd78dc9093fc7ce"
+          ]
+        },
+        "history": {
+          "status": "succeeded",
+          "warnings": [],
+          "csv": [
+            "c3d81006d0fe793a6a61bd56213caf4ef1741aeed906072caa9b3673becf164e"
+          ]
+        }
+      }
+    },
+    {
+      "source": "HAT",
+      "family": "shell",
+      "element_id": 4700014,
+      "part_id": 1,
+      "declarations": {
+        "part": {
+          "id": 1,
+          "keyword": "*PART_CONTACT",
+          "line": 250,
+          "file": "Hatprofile.k"
+        },
+        "material": {
+          "id": 81,
+          "keyword": "*MAT_PLASTICITY_WITH_DAMAGE",
+          "line": 258,
+          "file": "Hatprofile.k"
+        },
+        "section": {
+          "id": 1,
+          "keyword": "*SECTION_SHELL_TITLE",
+          "line": 254,
+          "file": "Hatprofile.k"
+        },
+        "source": "keyword declaration only"
+      },
+      "mesh": {
+        "nodes": 18446,
+        "parts": 5,
+        "beams": 0,
+        "part_move": {
+          "part_id": 9,
+          "translation": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node_count": 3952
+        },
+        "shells": 6400,
+        "solids": 9768
+      },
+      "node_ids": [
+        1002626,
+        1002476,
+        1002477,
+        1002625
+      ],
+      "geometry": {
+        "keyword": {
+          "warpage_deg": 0.018783309321207017,
+          "min_angle_deg": 89.97195667584397,
+          "max_angle_deg": 90.0280403681271,
+          "aspect_ratio": 1.3321434443529507,
+          "area": 18.772868083126017
+        },
+        "reference": {
+          "warpage_deg": 0.018760248248684972,
+          "min_angle_deg": 89.97196110788926,
+          "max_angle_deg": 90.02803594333557,
+          "aspect_ratio": 1.332143138618774,
+          "area": 18.77287142263734
+        },
+        "current": {
+          "warpage_deg": 0.7114621225512291,
+          "min_angle_deg": 87.1605609318341,
+          "max_angle_deg": 93.02755515391702,
+          "aspect_ratio": 1.252535674339306,
+          "area": 18.030944295401135
+        }
+      },
+      "state": 3,
+      "time": 1.500611424446106,
+      "units": "as_stored",
+      "sampling": {
+        "kind": "stored_point",
+        "count": 20,
+        "index": 10,
+        "native_layer_equivalence": "not inferred"
+      },
+      "active_count": 3800,
+      "stress": {
+        "sxx": 0.46953943371772766,
+        "syy": 0.9524925947189331,
+        "szz": 0.09732934087514877,
+        "sxy": -0.008089506067335606,
+        "syz": 0.27875766158103943,
+        "szx": 0.08617310971021652
+      },
+      "von_mises": 0.8984071384048706,
+      "scalar_check": {
+        "value": 0.8984071384048706,
+        "operation": "extract_history"
+      },
+      "jobs": {
+        "keyword": {
+          "status": "partial",
+          "warnings": [
+            "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+            "Ownership/bounds cover supported solid/shell connectivity only"
+          ],
+          "csv": []
+        },
+        "d3plot": {
+          "status": "partial",
+          "warnings": [
+            "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+            "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+          ],
+          "csv": []
+        },
+        "field": {
+          "status": "succeeded",
+          "warnings": [],
+          "csv": [
+            "971d08e5585bdcf5a44a99843389a4d44dfe3be5452515017e990775501d1a14"
+          ]
+        },
+        "history": {
+          "status": "succeeded",
+          "warnings": [],
+          "csv": [
+            "869d5fb78819b495f1684240b319da9c18f591fa206e68b6e5b71834999c98fc"
+          ]
+        }
+      }
+    }
+  ],
+  "profiles": [
+    "full",
+    "compact"
+  ],
+  "scope": "Explicit keyword declarations, matched user mesh, as-stored units. P09 geometry, no native comparison.",
+  "total_active_rows": 9260,
+  "total_components": 55560
+}
