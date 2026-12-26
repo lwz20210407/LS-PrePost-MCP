@@ -1,0 +1,119 @@
+/*LS-SCRIPT*/
+define:
+void main(void){
+  Int n,nn,m,i,j,k,pid,tp,ei,r,u,v,q,w,ok=1;
+  Int *ids=NULL,*conn=NULL,*rows=NULL,*seen=NULL;
+  Int li,ri,h,p;
+  Int *pts=NULL;
+  Float *x=NULL,*y=NULL,*z=NULL,*res=NULL;
+  Float *nx=NULL,*ny=NULL,*nz=NULL;
+  Float ux,uy,uz,vx,vy,vz,la,lb,dx,dy,dz,ll;
+  Float sx,sy,sz,tx,ty,tz,ss,tt,rat,sq,angle,lo,hi;
+  Int nparts,nvalid,found=0;
+  Int *valid=NULL;
+  FILE *fp;
+  pid={{part_id}};
+  n=SCLGetDataCenterInt("num_elements");
+  nn=SCLGetDataCenterInt("num_nodes");
+  if(n<1 || n>1000000 || nn<3 || nn>1000000)return;
+  nparts=SCLGetDataCenterInt("num_parts");
+  if(nparts<1 || nparts>1000000)return;
+  valid=malloc(nparts*sizeof(Int));
+  nvalid=SCLGetDataCenterIntArray("validpart_ids",&valid,0,0);
+  if(nvalid>0 && nvalid<=nparts){
+    for(i=0;i<nvalid;i=i+1)if(valid[i]==pid)found=1;
+  }
+  free(valid);
+  if(!found)return;
+  tp=SCLInquiryPartTypeU(pid);
+  if(tp!=SHELL)return;
+  ids=malloc(n*sizeof(Int));
+  m=SCLGetDataCenterIntArray("elemofpart_ids",&ids,1,pid);
+  if(m<1 || m>n || m>100000){free(ids);return;}
+  conn=malloc(32*sizeof(Int));rows=malloc(5*m*sizeof(Int));
+  seen=malloc(n*sizeof(Int));
+  for(i=0;i<n;i=i+1)seen[i]=0;
+  for(i=0;i<m;i=i+1){
+    ei=SCLGetInternalID(ids[i],tp);
+    if(ei<0 || ei>=n){ok=0;break;}
+    if(seen[ei] || SCLGetUserId(ei,tp)!=ids[i]){ok=0;break;}
+    seen[ei]=1;
+    if(SCLGetUserPartIDFromUserElementID(ids[i],tp)!=pid){ok=0;break;}
+    r=SCLGetDataCenterIntArray("element_connectivity",&conn,tp,ids[i]);
+    if(r==4 && (conn[3]==0 || conn[3]==conn[2]))r=3;
+    if(r<3 || r>4){ok=0;break;}
+    rows[5*i]=r;
+    for(j=0;j<r;j=j+1){
+      u=conn[j];k=SCLGetInternalID(u,NODE);
+      if(u<=0 || k<0 || k>=nn){ok=0;break;}
+      if(SCLGetUserId(k,NODE)!=u){ok=0;break;}
+      for(q=0;q<j;q=q+1)if(conn[q]==u)ok=0;
+      rows[5*i+1+j]=u;
+    }
+    if(!ok)break;
+  }
+  x=malloc(nn*sizeof(Float));y=malloc(nn*sizeof(Float));z=malloc(nn*sizeof(Float));
+  pts=malloc(4*sizeof(Int));res=malloc(3*m*sizeof(Float));
+  nx=malloc(4*sizeof(Float));ny=malloc(4*sizeof(Float));nz=malloc(4*sizeof(Float));
+  if(SCLGetDataCenterFloatArray("node_x",NODE,0,&x)!=nn)ok=0;
+  if(SCLGetDataCenterFloatArray("node_y",NODE,0,&y)!=nn)ok=0;
+  if(SCLGetDataCenterFloatArray("node_z",NODE,0,&z)!=nn)ok=0;
+  if(ok)for(i=0;i<m;i=i+1){
+    r=rows[5*i];
+    for(j=0;j<r;j=j+1)pts[j]=SCLGetInternalID(rows[5*i+1+j],NODE);
+    for(j=0;j<r;j=j+1){
+      q=j+1;if(q==r)q=0;ri=pts[q];
+      q=j-1;if(q<0)q=r-1;li=pts[q];
+      h=pts[j];p=h;
+      ux=x[ri]-x[h];uy=y[ri]-y[h];uz=z[ri]-z[h];
+      vx=x[li]-x[p];vy=y[li]-y[p];vz=z[li]-z[p];
+      la=sqrt(ux*ux+uy*uy+uz*uz);
+      lb=sqrt(vx*vx+vy*vy+vz*vz);
+      if(!(la>0 && la<1e30 && lb>0 && lb<1e30)){ok=0;break;}
+      ux=ux/la;uy=uy/la;uz=uz/la;
+      vx=vx/lb;vy=vy/lb;vz=vz/lb;
+      dx=uy*vz-uz*vy;dy=uz*vx-ux*vz;dz=ux*vy-uy*vx;
+      ll=sqrt(dx*dx+dy*dy+dz*dz);
+      if(!(ll>1e-6 && ll<1.001)){ok=0;break;}
+      nx[j]=dx/ll;ny[j]=dy/ll;nz[j]=dz/ll;
+    }
+    if(!ok)break;
+    lo=0;hi=0;
+    if(r==4)for(j=0;j<2;j=j+1){
+      k=1-j;
+      ux=nx[k];uy=ny[k];uz=nz[k];
+      vx=nx[k+2];vy=ny[k+2];vz=nz[k+2];
+      sx=ux-vx;sy=uy-vy;sz=uz-vz;
+      tx=ux+vx;ty=uy+vy;tz=uz+vz;
+      ss=sqrt(sx*sx+sy*sy+sz*sz);
+      tt=sqrt(tx*tx+ty*ty+tz*tz);
+      rat=ss/(2.0+tt);
+      rat=rat/(1.0+sqrt(1.0+rat*rat));
+      rat=rat/(1.0+sqrt(1.0+rat*rat));
+      rat=rat/(1.0+sqrt(1.0+rat*rat));
+      rat=rat/(1.0+sqrt(1.0+rat*rat));
+      sq=rat*rat;
+      angle=1.0-sq*(0.3333333333333333-sq*(0.2-sq/7.0));
+      angle=angle*rat*64.0*57.29577951308232;
+      if(!(angle>=0 && angle<180.001)){ok=0;break;}
+      if(angle>180.0)angle=180.0;
+      if(j==0)lo=angle;
+      if(j==1)hi=angle;
+    }
+    if(!ok)break;
+    res[3*i]=lo;res[3*i+1]=hi;
+    if(hi>lo)lo=hi;
+    res[3*i+2]=lo;
+  }
+  if(ok){
+    fp=fopen("shell_warpage.csv","w");
+    if(fp!=NULL){
+      fprintf(fp,"element_id,part_id,corners,split_13_deg,split_24_deg,warpage_deg\n");
+      for(i=0;i<m;i=i+1)fprintf(fp,"%d,%d,%d,%.10g,%.10g,%.10g\n",ids[i],pid,rows[5*i],res[3*i],res[3*i+1],res[3*i+2]);
+      fclose(fp);
+    }
+  }
+  free(pts);free(res);free(x);free(y);free(z);free(nx);free(ny);free(nz);
+  free(ids);free(conn);free(rows);free(seen);
+}
+main();

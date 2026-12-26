@@ -105,5 +105,10 @@ def test_measurement_recipe(tmp_path, pytestconfig, recipe):
         for other in (137, 1234567):
             rejected = service.run_recipe(recipe, dict(params, end_id=other), str(SOURCE))
             assert rejected["status"] == "failed"
+            negative = service.jobs.get(rejected["job_id"])["process"]
+            assert negative["launch_mode"] == "c" and not negative["graphics"]
+            assert negative["returncode"] == 0 and not negative["timed_out"] and not negative["diagnostics"]
+            assert rejected["error"]["message"] == "Missing or empty artifact: distance.csv"
+            assert not (tmp_path / "jobs" / rejected["job_id"] / "distance.csv").exists()
             assert not any(a["verification"] == "verified" for a in rejected["artifacts"])
     assert SOURCE.read_bytes() == before

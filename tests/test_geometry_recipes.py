@@ -128,6 +128,10 @@ def test_geometry_native(recipe, tmp_path, pytestconfig):
         assert list(checked["measured"].values()) == pytest.approx(expected, rel=2e-6, abs=1e-6)
         rejected = service.run_recipe(recipe, {**params, **degenerate}, str(MODEL), launch_mode=mode)
         assert rejected["status"] == "failed"
+        negative = service.jobs.get(rejected["job_id"])["process"]
+        assert negative["launch_mode"] == mode and not negative["graphics"]
+        assert negative["returncode"] == 0 and not negative["timed_out"] and not negative["diagnostics"]
+        assert rejected["error"]["message"] == "Missing or empty artifact: " + recipe + ".csv"
         assert not any(a["verification"] == "verified" for a in rejected["artifacts"])
         assert not (tmp_path / "jobs" / rejected["job_id"] / (recipe + ".csv")).exists()
         assert MODEL.read_bytes() == before

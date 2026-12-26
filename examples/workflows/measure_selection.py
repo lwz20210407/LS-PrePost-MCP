@@ -1,4 +1,4 @@
-"""Run and independently check a part, set or ordered node measurement over full or compact MCP.
+"""Run and independently check a shell, part, set or ordered node measurement over full or compact MCP.
 
 Only flat keyword inputs with ordinary node, shell and solid cards are supported.
 Example: python -m examples.workflows.measure_selection --model panels.k --recipe
@@ -10,7 +10,7 @@ import json
 import re
 from pathlib import Path
 
-from examples.workflows import geometry_reference
+from examples.workflows import geometry_reference, shell_quality_reference
 from examples.workflows.engineering_request import call, require
 from examples.workflows.macro_pick import digest
 from examples.workflows.measure_mesh import checked_inputs, discover, mesh_session
@@ -20,6 +20,7 @@ from ls_prepost_mcp.domain.model.access import root_guard
 
 INPUTS = {
     **geometry_reference.INPUTS,
+    **{key: ("part_id",) for key in shell_quality_reference.HEADERS},
     "part_joint_nodes": ("first_id", "second_id"),
     "node_part_nearest": ("node_id", "part_id"),
     "shell_edge_metrics": ("part_id",),
@@ -31,6 +32,14 @@ INPUTS = {
     "shell_set_members": ("set_id",),
     "node_set_overlap": ("first_id", "second_id"),
 }
+
+
+def measurement_functions(recipe):
+    if recipe in shell_quality_reference.HEADERS:
+        return shell_quality_reference.reference, shell_quality_reference.validate
+    if recipe in geometry_reference.INPUTS:
+        return geometry_reference.reference, geometry_reference.validate
+    return reference, validate
 
 
 def check_job(raw, work, model, checksum, name, parameters, identity, mode, executable):
@@ -70,7 +79,7 @@ def check_job(raw, work, model, checksum, name, parameters, identity, mode, exec
                 "Duplicate or invalid CSV")
         files[path.name] = path
         hashes[path.name] = artifact.sha256
-    verify = geometry_reference.validate if name in geometry_reference.INPUTS else validate
+    _, verify = measurement_functions(name)
     checks = verify(model, name, parameters, files)
     require(all(digest(f) == hashes[k] for k, f in files.items()) and digest(model) == checksum,
             "Source or report changed during comparison")
@@ -105,7 +114,7 @@ async def run(model, recipe, ids, output, executable, profile="compact", launch_
     require(recipe in INPUTS and launch_mode in ("c", "runc"), "Unsupported recipe or launch mode")
     parameters = dict(zip(INPUTS[recipe], ids, strict=True))
     checksum = digest(model)
-    read = geometry_reference.reference if recipe in geometry_reference.INPUTS else reference
+    read, _ = measurement_functions(recipe)
     original = read(model, recipe, parameters)
     require(not diagnose_part_set or recipe == "part_set_summary", "Diagnostic applies only to part sets")
     async with mesh_session(model, output, profile, executable) as (session, work):

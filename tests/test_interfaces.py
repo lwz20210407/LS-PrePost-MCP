@@ -45,7 +45,12 @@ def test_exact_template_matrix_and_model_hashes():
 
     evidence = read("native.json")
     assert lf(MODEL) == evidence["fixture_lf"]
-    assert evidence["templates_lf"] == {k: lf(ROOT / k / "template.scl") for k in INTERFACES}
+    guards = read("../a08-part-guards/native.json")
+    current = evidence["templates_lf"].copy()
+    for name in ("shell_edge_metrics", "part_node_valence"):
+        assert current[name] == guards["previous_templates_lf"][name]
+        current[name] = guards["templates_lf"][name]
+    assert current == {k: lf(ROOT / k / "template.scl") for k in INTERFACES}
     matrix = {(f"4.{v}.0.1", k, m, s) for v in range(10, 14) for k in INTERFACES
               for m in ("c", "runc") for s in ("failed", "succeeded")}
     assert len({j["job_id"] for j in evidence["jobs"]}) == len(evidence["jobs"]) == len(matrix)

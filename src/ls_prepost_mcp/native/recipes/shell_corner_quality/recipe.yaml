@@ -1,0 +1,38 @@
+schema_version: 1
+id: shell_corner_quality
+name: 壳角点质量 / Shell corner quality
+task_id: A08
+channel: scl
+template: template.scl
+description: 计算壳角点三维小夹角极值和相对中心法向的最小有符号缩放雅可比。三角形与四边形均支持，角度单位度。 限单个线性壳零件，最多十万单元。 Shell corner quality.
+parameters:
+  type: object
+  additionalProperties: false
+  properties:
+    part_id: {type: integer, minimum: 1, maximum: 2000000000}
+  required: [part_id]
+outputs:
+  - {name: shell_corner_quality.csv, kind: csv}
+versions_verified: [4.10.0.1, 4.11.0.1, 4.12.0.1, 4.13.0.1]
+l2_case: tests/test_shell_quality.py::test_shell_quality_native[shell_corner_quality]
+execution_modes:
+  c_nographics:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+    evidence: docs/decisions/evidence/a08-shell-quality/report.md
+  runc:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+    evidence: docs/decisions/evidence/a08-shell-quality/report.md
+requires_model: true
+contexts: [batch]
+tags: [壳角点质量, Shell corner quality]
+input_kind: keyword

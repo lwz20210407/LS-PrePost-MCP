@@ -1,0 +1,42 @@
+schema_version: 1
+id: joint_angle_change
+name: 三节点关节角变化 / Joint angle change
+task_id: A08
+channel: scl
+template: template.scl
+description: 以 B 为顶点，取末态与起始态的无向夹角 ABC 之差，单位度，增大为正。拒绝零长度边。 使用 d3plot 原始存储节点，状态从 1 起算，要求末态晚于起始态，未进行删除筛选。
+parameters:
+  type: object
+  additionalProperties: false
+  properties:
+    a_id: {type: integer, minimum: 1, maximum: 2000000000}
+    b_id: {type: integer, minimum: 1, maximum: 2000000000}
+    c_id: {type: integer, minimum: 1, maximum: 2000000000}
+    start_state: {type: integer, minimum: 1, maximum: 1000000}
+    end_state: {type: integer, minimum: 1, maximum: 1000000}
+  required: [a_id, b_id, c_id, start_state, end_state]
+outputs:
+  - {name: joint_angle_change.csv, kind: csv}
+versions_verified: [4.10.0.1, 4.11.0.1, 4.12.0.1, 4.13.0.1]
+l2_case: tests/test_motion_recipes.py::test_motion_native[joint_angle_change]
+execution_modes:
+  c_nographics:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+    evidence: docs/decisions/evidence/a08-motion/report.md
+  runc:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+    evidence: docs/decisions/evidence/a08-motion/report.md
+requires_model: true
+contexts: [batch]
+tags: [折弯角变化, 关节转角, joint angle]
+input_kind: d3plot

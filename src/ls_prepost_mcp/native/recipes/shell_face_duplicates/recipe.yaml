@@ -1,0 +1,38 @@
+schema_version: 1
+id: shell_face_duplicates
+name: 重复壳面检测 / Duplicate shell faces
+task_id: A08
+channel: scl
+template: template.scl
+description: 按有序环识别完全重合的节点连接，输出最小单元号、组大小及相对环绕方向。不同节点号的空间重合面不合并。 限单个线性壳零件，最多十万单元。 Duplicate shell faces.
+parameters:
+  type: object
+  additionalProperties: false
+  properties:
+    part_id: {type: integer, minimum: 1, maximum: 2000000000}
+  required: [part_id]
+outputs:
+  - {name: shell_face_duplicates.csv, kind: csv}
+versions_verified: [4.10.0.1, 4.11.0.1, 4.12.0.1, 4.13.0.1]
+l2_case: tests/test_shell_quality.py::test_shell_quality_native[shell_face_duplicates]
+execution_modes:
+  c_nographics:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+    evidence: docs/decisions/evidence/a08-shell-quality/report.md
+  runc:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+    evidence: docs/decisions/evidence/a08-shell-quality/report.md
+requires_model: true
+contexts: [batch]
+tags: [重复壳面检测, Duplicate shell faces]
+input_kind: keyword

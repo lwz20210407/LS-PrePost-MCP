@@ -1,0 +1,110 @@
+[
+  {
+    "status": "succeeded",
+    "recipe": "shell_corner_quality",
+    "parameters": {
+      "part_id": 11
+    },
+    "job_id": "31a185b6e8644eadae39f3ddd2a4028f",
+    "model_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+    "file_version": "4.13.0.1",
+    "mode": "c",
+    "units": "as_stored",
+    "checks": {
+      "shell_corner_quality.csv": {
+        "row_count": 9,
+        "sha256": "06a252abd0040b003f4c6bf7a75ae3fa98b4634cc435fe4c65461865e7521504",
+        "reference": {
+          "min_angle_deg": 18.43494882292201,
+          "max_angle_deg": 126.86989764584402,
+          "min_scaled_jacobian": -0.7999999999999998,
+          "nonpositive": 1
+        }
+      }
+    },
+    "sha256": {
+      "shell_corner_quality.csv": "06a252abd0040b003f4c6bf7a75ae3fa98b4634cc435fe4c65461865e7521504"
+    },
+    "profile": "compact"
+  },
+  {
+    "status": "succeeded",
+    "recipe": "shell_edge_topology",
+    "parameters": {
+      "part_id": 11
+    },
+    "job_id": "27353b89277c44d9a1c258fecf493593",
+    "model_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+    "file_version": "4.13.0.1",
+    "mode": "runc",
+    "units": "as_stored",
+    "checks": {
+      "shell_edge_topology.csv": {
+        "row_count": 20,
+        "sha256": "c1749483dcb2b2c37064935400d7ecd2c9360e5a583a100dfaa5bfec6b4b52fe",
+        "reference": {
+          "free_edges": 14,
+          "nonmanifold_edges": 4,
+          "winding_conflicts": 1
+        }
+      }
+    },
+    "sha256": {
+      "shell_edge_topology.csv": "c1749483dcb2b2c37064935400d7ecd2c9360e5a583a100dfaa5bfec6b4b52fe"
+    },
+    "profile": "full"
+  },
+  {
+    "status": "succeeded",
+    "recipe": "shell_face_duplicates",
+    "parameters": {
+      "part_id": 11
+    },
+    "job_id": "c4f11405b1ca44d59d6aec89bd9d141e",
+    "model_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+    "file_version": "4.13.0.1",
+    "mode": "c",
+    "units": "as_stored",
+    "checks": {
+      "shell_face_duplicates.csv": {
+        "row_count": 9,
+        "sha256": "30b1242c2de78db4a453c54a873c8a06aef8029a839da9f107347f935a02b087",
+        "reference": {
+          "duplicate_groups": 1,
+          "surplus_faces": 2,
+          "reversed_faces": 1
+        }
+      }
+    },
+    "sha256": {
+      "shell_face_duplicates.csv": "30b1242c2de78db4a453c54a873c8a06aef8029a839da9f107347f935a02b087"
+    },
+    "profile": "compact"
+  },
+  {
+    "status": "succeeded",
+    "recipe": "shell_warpage",
+    "parameters": {
+      "part_id": 11
+    },
+    "job_id": "7961159f087c492a99aae67541899532",
+    "model_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+    "file_version": "4.13.0.1",
+    "mode": "runc",
+    "units": "as_stored",
+    "checks": {
+      "shell_warpage.csv": {
+        "row_count": 9,
+        "sha256": "12246e00fa698856023386f895cc8688825b769e333507f4219644bdae3ebd22",
+        "reference": {
+          "max_warpage_deg": 180.0,
+          "quadrilaterals": 5
+        }
+      }
+    },
+    "sha256": {
+      "shell_warpage.csv": "12246e00fa698856023386f895cc8688825b769e333507f4219644bdae3ebd22"
+    },
+    "profile": "full"
+  }
+]

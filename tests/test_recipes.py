@@ -17,6 +17,8 @@ def test_builtin_recipe_schema_and_parameter_rejection(tmp_path, monkeypatch):
         "part_bounds", "node_set_stats", "part_set_summary",
         "part_joint_nodes", "node_part_nearest", "shell_edge_metrics", "part_node_valence",
         "node_angle", "triangle_normal", "point_plane_distance", "tetra_signed_volume",
+        "node_motion", "node_speed_peak", "node_travel", "gauge_strain", "joint_angle_change",
+        "shell_corner_quality", "shell_edge_topology", "shell_face_duplicates", "shell_warpage",
         "part_connectivity", "shell_set_members", "node_set_overlap",
     }
     assert service.find_recipe("Block Mesher",channel="cfile",include_candidates=True)[0]["id"]=="box_mesh"

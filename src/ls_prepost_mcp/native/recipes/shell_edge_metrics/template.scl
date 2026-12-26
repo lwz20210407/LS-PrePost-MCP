@@ -6,12 +6,23 @@ void main(void){
   Int q,v;
   Float *x=NULL,*y=NULL,*z=NULL,*lengths=NULL;
   Float dx,dy,dz,ell,low,high,total;
+  Int nparts,nvalid,found=0;
+  Int *valid=NULL;
   FILE *fp;
   pid={{part_id}};
   nn=SCLGetDataCenterInt("num_nodes");
   if(nn<1 || nn>1000000)return;
   n=SCLGetDataCenterInt("num_elements");
   if(n<1 || n>1000000)return;
+  nparts=SCLGetDataCenterInt("num_parts");
+  if(nparts<1 || nparts>1000000)return;
+  valid=malloc(nparts*sizeof(Int));
+  nvalid=SCLGetDataCenterIntArray("validpart_ids",&valid,0,0);
+  if(nvalid>0 && nvalid<=nparts){
+    for(i=0;i<nvalid;i=i+1)if(valid[i]==pid)found=1;
+  }
+  free(valid);
+  if(!found)return;
   tp=SCLInquiryPartTypeU(pid);
   if(tp!=SHELL)return;
   ids=malloc(n*sizeof(Int));

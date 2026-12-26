@@ -59,6 +59,8 @@ def test_part_set_contracts(tmp_path, recipe):
     assert item["tier"] == "T2" and item["contexts"] == ["batch"] and item["input_kind"] == "keyword"
     spec, code, _, _ = load_recipe(ROOT / recipe / "recipe.yaml")
     assert {o.name for o in spec.outputs} == files.keys() and all(o.kind == "csv" for o in spec.outputs)
+    if recipe in {"part_connectivity", "part_node_valence", "shell_edge_metrics"}:
+        assert code.index('"validpart_ids"') < code.index("if(!found)return;") < code.index("SCLInquiryPartTypeU(pid)")
     case = "test_interface_native" if recipe in INTERFACES else "test_part_set_native"
     assert spec.l2_case == f"tests/test_part_set_recipes.py::{case}[{recipe}]"
     for key in params:
@@ -120,6 +122,11 @@ def check_native(tmp_path, pytestconfig, recipe):
         missing = {**params, list(params)[-1]: 999999}
         rejected = service.run_recipe(recipe, missing, str(MODEL), launch_mode=mode)
         assert rejected["status"] == "failed"
+        negative = service.jobs.get(rejected["job_id"])["process"]
+        assert negative["launch_mode"] == mode and not negative["graphics"]
+        assert negative["returncode"] == 0 and not negative["timed_out"] and not negative["diagnostics"]
+        assert rejected["error"]["message"] in {"Missing or empty artifact: " + f for f in set(files)}
+        assert all(not (tmp_path / "jobs" / rejected["job_id"] / f).exists() for f in set(files))
         assert not any(a["verification"] == "verified" for a in rejected["artifacts"])
         assert MODEL.read_bytes() == before
 
@@ -138,7 +145,11 @@ def test_public_matrix_and_control_runs():
     versions = {f"4.{i}.0.1" for i in range(10, 14)}
     native = data("native.json")
     assert native["fixture_lf"] == lf_hash(MODEL)
-    assert native["templates_lf"] == {r: lf_hash(ROOT / r / "template.scl") for r in CASES}
+    guards = data("../a08-part-guards/native.json")
+    historical = native["templates_lf"]
+    assert historical["part_connectivity"] == guards["previous_templates_lf"]["part_connectivity"]
+    current = dict(historical, part_connectivity=guards["templates_lf"]["part_connectivity"])
+    assert current == {r: lf_hash(ROOT / r / "template.scl") for r in CASES}
     assert native["jobs"].keys() == versions
     jobs = set()
     for recipes in native["jobs"].values():
