@@ -10,6 +10,7 @@ import io
 import json
 import re
 import textwrap
+from copy import deepcopy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,7 +29,50 @@ def _external(path):
     return resolved
 
 
-def _scripting(data):
+_SOFT = re.compile(r"(?<![\w.*+:/\\-])[a-z]{2,}(?:[\u00ad\u200b][a-z]{2,})+(?![\w:/\\(-])")
+_PROSE = re.compile(r"[A-Za-z][A-Za-z ,.'?!\u00ad\u200b-]*")
+_WORDS = re.compile(r"(?<![\w-])[a-z]+(?:-[a-z]+)*(?![\w-])")
+
+
+def _soft_words(text):
+    """Remove discretionary breaks only inside ordinary lowercase words."""
+    return _SOFT.sub(lambda m: m[0].replace("\u00ad", "").replace("\u200b", ""), text)
+
+
+def _page_lines(lines, page, repairs):
+    """Keep PDF pages and line counts. Never infer a word from ordinary spaces."""
+    out = [line.rstrip() for line in lines]
+    ordinary = [bool(_PROSE.fullmatch(s)) and "  " not in s and "\t" not in raw for s, raw in zip(out, lines)]
+    words = {word for s, plain in zip(out, ordinary) if plain for word in _WORDS.findall(s)}
+    for i, line in enumerate(out):
+        if not ordinary[i]:
+            continue
+        cleaned = _soft_words(line)
+        if cleaned != line:
+            repairs.append(dict(page=page, line=i + 2, kind="soft_inline"))
+            out[i] = cleaned
+        if i + 1 >= len(out):
+            continue
+        left = re.search(r" ([a-z]{3,})([-\u00ad])$", cleaned)
+        tail = out[i + 1]
+        right = re.match(r"([a-z]{2,})(?=[.,]? [A-Za-z])", tail)
+        if not left or not right or not ordinary[i + 1] or len(cleaned) + len(right[1]) > 3200:
+            continue
+        a, b = left[1], right[1]
+        # A printed dash may be part of a compound. Require independent,
+        # unambiguous evidence on this very page before removing it.
+        if left[2] == "-" and (a + b not in words or a + "-" + b in words or (a in words and b in words)):
+            continue
+        out[i] = cleaned[:-1] + b
+        out[i + 1] = tail[len(b):].lstrip()
+        repairs.append(dict(page=page, line=i + 2, kind="attested_wrap" if left[2] == "-" else "soft_wrap"))
+    return out
+
+
+def _scripting(data, repairs=None):
+    if repairs is None:
+        repairs = []
+
     from pypdf import PdfReader
 
     if not data.startswith(b"%PDF-"):
@@ -46,7 +90,7 @@ def _scripting(data):
             if "LS-PrePost Scripting" not in cover or "Rev.11 May 14, 2024" not in cover:
                 raise ValueError("Unknown scripting reference revision")
         lines.append(f"## LS-PrePost Scripting – PDF p. {number}")
-        lines.extend(row.rstrip() for row in text)
+        lines.extend(_page_lines(text, number, repairs))
     return (
         dict(id="lstc-scripting-r11", category="api", version="Rev.11 (2024-05-14)",
              license="LSTC vendor reference; private local use only"),
@@ -59,34 +103,80 @@ def _flat(element):
     return " ".join(text.split())
 
 
-def _blocks(element):
+def _guide_text(element, repairs, prose):
+    """Keep inline text contiguous. Do not repair tokens inside literal code."""
+    parts, pending = [], []
+
+    def flush():
+        text = "".join(pending)
+        parts.append(_soft_words(text) if prose else text)
+        pending.clear()
+
+    def visit(node):
+        if node.tag in {"pre", "code", "kbd", "samp", "var", "tt", "math"}:
+            flush()
+            parts.extend((" ", " ".join(node.itertext()), " "))
+            return
+        pending.append(node.text or "")
+        for child in node:
+            block = child.tag in {"br", "div", "li", "p", "tr", "th", "td", "sub", "sup"}
+            if block:
+                pending.append(" ")
+            visit(child)
+            if block:
+                pending.append(" ")
+            pending.append(child.tail or "")
+
+    visit(element)
+    flush()
+    result = " ".join("".join(parts).split())
+    if result != " ".join(" ".join(element.itertext()).split()):
+        repairs.append(dict(line=element.sourceline, kind="html_boundaries"))
+    return result
+
+
+def _blocks(element, repairs, prose):
     tag = element.tag
     if tag in ("h2", "h3", "h4", "h5"):
         yield "#" * min(4, int(tag[1])) + " " + _flat(element)
     elif tag == "tr":
-        yield " | ".join(_flat(cell) for cell in element.xpath("./th | ./td"))
+        yield " | ".join(_guide_text(cell, repairs, prose) for cell in element.xpath("./th | ./td"))
     elif tag in ("pre", "p", "dt", "li", "caption"):
-        yield _flat(element)
+        yield _guide_text(element, repairs, prose)
     else:
         for child in element:
-            yield from _blocks(child)
+            yield from _blocks(child, repairs, prose)
 
 
-def _guide(data):
+def _guide(data, repairs=None):
+    if repairs is None:
+        repairs = []
+
     from lxml import html
 
     parser = html.HTMLParser(no_network=True, remove_comments=True)
     doc = html.fromstring(data.decode("utf-8-sig"), parser=parser)
-    for item in doc.xpath("//script | //style | //noscript | //iframe | //object"):
+    excluded = "//script | //style | //noscript | //iframe | //object"
+    hidden = doc.xpath(excluded)
+    # Presentation spacing must never manufacture a valid release, title or section label.
+    metadata = deepcopy(doc) if hidden else doc
+    for item in metadata.xpath(excluded):
+        item.drop_tree()
+    for item in hidden:
+        if item.xpath("ancestor::p | ancestor::td | ancestor::th | ancestor::li | ancestor::pre"):
+            item.tail = " " + (item.tail or "")
+            repairs.append(dict(line=item.sourceline, kind="html_hidden_boundary"))
         item.drop_tree()
     sections = doc.xpath(
         '//div[@id="doc_page"]//div[@class="section" and not(ancestor::div[@class="section"])]'
     )
-    if len(sections) != 1 or "Release 2027 R1" not in _flat(doc):
+    if len(sections) != 1 or "Release 2027 R1" not in _flat(metadata):
         raise ValueError("Expected a single v271 guide section")
-    if not any("LS-PrePost User's Guide" in _flat(a) for a in doc.xpath('//a[@class="book_link"]')):
+    if not any("LS-PrePost User's Guide" in _flat(a) for a in metadata.xpath('//a[@class="book_link"]')):
         raise ValueError("Unexpected guide title")
-    lines = [part for line in _blocks(sections[0])
+    headings = sections[0].xpath(".//h2")
+    prose = bool(headings) and not _flat(headings[0]).startswith("10.4. ")
+    lines = [part for line in _blocks(sections[0], repairs, prose)
              for part in textwrap.wrap(line, width=3000, break_long_words=False, break_on_hyphens=False)]
     match = re.match(r"^## (\d+(?:\.\d+)+)\. ", lines[0]) if lines else None
     if not match or match[1] not in GUIDE_SECTIONS or not any(not line.startswith("#") for line in lines):
@@ -120,7 +210,8 @@ def prepare(output, scripting_pdf=None, guide_pages=()):
         if not source.is_file():
             raise ValueError("Expected a local reference file")
         data = source.read_bytes()
-        record, lines = convert(data)
+        repairs = []
+        record, lines = convert(data, repairs)
         key = record["id"]
         if key in documents:
             raise ValueError(f"Duplicate reference {key}")
@@ -129,6 +220,8 @@ def prepare(output, scripting_pdf=None, guide_pages=()):
         manifest.append({**record, "path": str(dest / (key + ".md"))})
         identities.append(dict(id=key, source_sha256=hashlib.sha256(data).hexdigest(),
                                extracted_sha256=hashlib.sha256(content).hexdigest()))
+        if repairs:
+            identities[-1]["text_repair_v1"] = repairs
     dest.mkdir(parents=True, mode=0o700)
     for key, content in documents.items():
         with (dest / (key + ".md")).open("xb") as stream:

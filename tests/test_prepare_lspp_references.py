@@ -12,7 +12,7 @@ from ls_prepost_mcp.knowledge_index import build_index, chunks, search_index
 from tools import prepare_lspp_references as prepare
 
 
-def fake_reader(monkeypatch, bad_page=None, revised=True):
+def fake_reader(monkeypatch, bad_page=None, revised=True, custom=None):
     class Page:
         def __init__(self, number):
             self.number = number
@@ -22,6 +22,7 @@ def fake_reader(monkeypatch, bad_page=None, revised=True):
                 return "wrong page number"
             label = "Rev.11 May 14, 2024" if revised else "Unexpected edition"
             text = f"LS-PrePost Scripting {label}" if self.number == 1 else f"SyntheticGauge{self.number}"
+            text = (custom or {}).get(self.number, text)
             return f"{self.number}\n{text}"
 
     pages = [Page(i) for i in range(1, 194)]
@@ -125,4 +126,144 @@ def test_html_reject_wrong_layout_or_release(tmp_path, edit):
     page.write_text(synthetic_html("2.1").replace(*edit), encoding="utf8")
     with pytest.raises(ValueError):
         prepare.prepare(tmp_path / "refs", guide_pages=[page])
+    assert not (tmp_path / "refs").exists()
+
+
+def private_index(output, path):
+    rows = json.loads((output / "manifest.private.json").read_bytes())
+    docs = [doc for row in rows for doc in chunks(
+        row["path"], source_id=row["id"], category=row["category"], version=row["version"],
+        license=row["license"], locator="local://" + row["id"])]
+    assert all(doc.visibility == "private" for doc in docs)
+    build_index(path, docs)
+    return docs
+
+
+def test_pdf_wraps_are_conservative_searchable_and_page_bound(tmp_path, monkeypatch):
+    pages = {
+        2: "The fictitious radiomet\u00ad\nrical sample is ready.\nAnother vibra\u00adtion sample.",
+        3: "The plate has a deforma-\ntion field.",
+        4: "A deformation field.\nSee the deforma-\ntion sample.",
+        5: "See the sili\u00ad",
+        6: "cate matrix.",
+    }
+    fake_reader(monkeypatch, custom=pages)
+    source = tmp_path / "example.pdf"
+    raw = b"%PDF-fictional"
+    source.write_bytes(raw)
+    output = tmp_path / "refs"
+    assert prepare.prepare(output, source) == 1
+    assert source.read_bytes() == raw
+    identity, = json.loads((output / "identities.private.json").read_bytes())
+    assert identity["text_repair_v1"] == [
+        dict(page=2, line=2, kind="soft_wrap"), dict(page=2, line=4, kind="soft_inline"),
+        dict(page=4, line=3, kind="attested_wrap")]
+    content = (output / "lstc-scripting-r11.md").read_bytes()
+    assert identity["source_sha256"] == hashlib.sha256(raw).hexdigest()
+    assert identity["extracted_sha256"] == hashlib.sha256(content).hexdigest()
+    path = tmp_path / "probe.sqlite"
+    docs = private_index(output, path)
+    assert len(docs) == 193
+    assert "radiometrical" in docs[1].text and "vibration" in docs[1].text
+    assert "deforma-\ntion" in docs[2].text and docs[3].text.count("deformation") == 2
+    assert "silicate" not in docs[4].text + docs[5].text
+    assert not search_index(path, "radiometrical", category="api")
+    hits = search_index(path, "radiometrical", category="api", include_private=True)
+    assert len(hits) == 1 and hits[0]["title"].endswith("p. 2")
+    assert hits[0]["private"] and hits[0]["locator"] == "local://lstc-scripting-r11"
+
+
+@pytest.mark.parametrize("lines", [
+    ["Load: 1.3e-", "04 strain."],
+    ["Set LS-", "PrePost version."],
+    ["Read SCLGet-", "Data from file."],
+    ["map_raw = part_name\u00ad", "field_map alpha"],
+    ["Page v2.1-", "3.1 complete."],
+    ["Use -select\u00ad", "all options."],
+    ["Read the pass-", "word column.", "A pass-word token.", "The password field."],
+    ["Read the out-", "put field.", "An output value.", "The out and put tokens."],
+    ["See the col-", "", "umn title."],
+    ["This is some-\t", "thing else.", "Inspect something now."],
+    ["This is deforma-", "tion here.", "model.update_deformation(value)"],
+    ["This is a field-", "two cells.", "See fieldtwo(a)."],
+    ["Column  some\u00ad", "thing else."],
+    ["See the spec\u00ad", "  tral region."],
+    ["The row ends here-", "another row starts here."],
+    ["Some ordinary split", "word remains unchanged."],
+])
+def test_pdf_no_guessed_joins_or_cross_block_moves(lines):
+    repairs = []
+    assert prepare._page_lines(lines, 7, repairs) == [line.rstrip() for line in lines]
+    assert not repairs
+
+
+def test_html_retains_inline_words_blocks_and_command_boundaries(tmp_path):
+    pytest.importorskip("lxml.html")
+    source = tmp_path / "page.html"
+    markup = synthetic_html("2.1").replace(
+        "<div class=\"section\"><h3>",
+        "<p>calib<em>ra<b>ti</b></em>on <i>table</i> and in\u00ad<b>ter\u200b</b>polation.</p>"
+        "<p>first<br>second <code>raw\u00adcode</code> <kbd>-save</kbd> 4\u200b13</p>"
+        "<pre>calib-\nration</pre><div class=\"section\"><h3>")
+    source.write_text(markup, encoding="utf8")
+    output = tmp_path / "refs"
+    prepare.prepare(output, guide_pages=[source])
+    row, = json.loads((output / "manifest.private.json").read_bytes())
+    assert set(row) == {"id", "category", "version", "license", "path"}
+    text = Path(row["path"]).read_text(encoding="utf8")
+    assert "calibration table and interpolation." in text and "first second" in text
+    assert "Alpha Beta" in text and "HiddenCode" not in text
+    assert "raw\u00adcode" in text and "4\u200b13" in text and "-save" in text
+    assert "calib- ration" in text and "FictitiousCommand | Sample" in text
+    identity, = json.loads((output / "identities.private.json").read_bytes())
+    assert identity["source_sha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
+    assert all(set(r) == {"line", "kind"} for r in identity["text_repair_v1"])
+    path = tmp_path / "guide.sqlite"
+    private_index(output, path)
+    assert search_index(path, "calibration", category="user_guide") == []
+    hit, = search_index(path, "calibration", category="user_guide", include_private=True)
+    assert hit["private"] and hit["locator"] == "local://ansys-lspp-v271-2-1"
+    assert hit["title"] == "2.1. Synthetic chapter"
+    assert not search_index(path, "firstsecond", category="user_guide", include_private=True)
+    assert not search_index(path, "alphabeta", category="user_guide", include_private=True)
+
+
+def test_command_page_does_not_infer_option_spelling(tmp_path):
+    pytest.importorskip("lxml.html")
+    source = tmp_path / "commands.html"
+    markup = synthetic_html("10.4").replace(
+        "FictitiousCommand", "sample\u00adoption <code>display<br>info</code> "
+        "<samp>-active\u200bgroup</samp> <kbd>read\u00adfile</kbd>")
+    source.write_text(markup, encoding="utf8")
+    output = tmp_path / "refs"
+    prepare.prepare(output, guide_pages=[source])
+    row, = json.loads((output / "manifest.private.json").read_bytes())
+    content = Path(row["path"]).read_text(encoding="utf8")
+    assert row["category"] == "command" and "display info" in content
+    assert "sample\u00adoption" in content and "-active\u200bgroup" in content and "read\u00adfile" in content
+    assert "displayinfo" not in content and "sampleoption" not in content
+
+
+@pytest.mark.parametrize("encrypted, count", [(True, 193), (False, 192), (False, 194)])
+def test_unsupported_pdf_cannot_be_repaired_into_a_supported_edition(tmp_path, monkeypatch, encrypted, count):
+    pdf = SimpleNamespace(is_encrypted=encrypted, pages=[None] * count)
+    monkeypatch.setitem(sys.modules, "pypdf", SimpleNamespace(PdfReader=lambda _: pdf))
+    source = tmp_path / "input.pdf"
+    source.write_bytes(b"%PDF-fictional")
+    with pytest.raises(ValueError, match="Rev.11"):
+        prepare.prepare(tmp_path / "refs", scripting_pdf=source)
+    assert not (tmp_path / "refs").exists()
+
+
+@pytest.mark.parametrize("label, replacement", [
+    ("Release 2027 R1", "Release<script>x</script>2027 R1"),
+    ("LS-PrePost User", "LS-PrePost<style>hidden</style>User"),
+    ("2.1. Synthetic", "2.1.<iframe>ignore</iframe>Synthetic"),
+])
+def test_removed_html_cannot_create_a_valid_release_title_or_heading(tmp_path, label, replacement):
+    pytest.importorskip("lxml.html")
+    source = tmp_path / "page.html"
+    source.write_text(synthetic_html("2.1").replace(label, replacement), encoding="utf8")
+    with pytest.raises(ValueError):
+        prepare.prepare(tmp_path / "refs", guide_pages=[source])
     assert not (tmp_path / "refs").exists()
