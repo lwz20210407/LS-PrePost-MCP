@@ -50,6 +50,7 @@ _NODE_TITLES = {
 }
 _TITLE = {
     **_NODE_TITLES,
+    "thickness": "6b9a8fa5c857b6ba",
     "von_mises": "51bd5f4b3760efc3",
     "stress_x": "0e3c524dfab18c63",
     "stress_y": "3b22553b4c2f4ec3",
@@ -149,7 +150,8 @@ def compare(readback: dict, *, time: float, values: dict[int, float], quantity: 
     if not t.is_finite() or not actual or not all(x.is_finite() for x in actual.values()):
         raise ValueError("Invalid reference field")
     low, high = min(actual.values()), max(actual.values())
-    if low >= high or (quantity in ("von_mises", "disp_magnitude") and low < 0):
+    if (low >= high or (quantity in ("von_mises", "disp_magnitude") and low < 0)
+            or (quantity == "thickness" and low <= 0)):
         raise ValueError("Unsupported reference range")
 
     def matches(label: str, expected: Decimal, digits: int) -> bool:

@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 from examples.workflows.fringe_readback import compare, read_fringe
-from examples.workflows.solid_fringe import artifact_paths, digest, require, time_at
+from examples.workflows.solid_fringe import artifact_paths, digest, require, time_at, verify_batch
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.contracts import JobResult
 from ls_prepost_mcp.domain.model.access import root_guard
@@ -32,28 +32,42 @@ def connected(arrays, state, part_id, quantity):
     """Resolve user IDs through connectivity. Recompute vectors directly from stored arrays."""
     require(type(state) is int and 1 <= state <= len(arrays["timesteps"]), "Unknown state")
     require(type(part_id) is int and 1 <= part_id <= 2_000_000_000, "Invalid Part ID")
+    require(quantity in CHANNELS, "Unsupported nodal quantity")
     parts = np.asarray(arrays["part_ids"])
+    require(parts.ndim == 1 and np.issubdtype(parts.dtype, np.integer), "Invalid user Part IDs")
     indexes = np.flatnonzero(parts == part_id)
     require(len(indexes) == 1, "Expected one stored user Part")
     owner = int(indexes[0])
     for other in ("solid", "beam", "tshell"):
         require(not np.any(np.asarray(arrays.get(f"element_{other}_part_indexes", [])) == owner),
                 "Requested Part also contains non-shell elements")
-    members = arrays["element_shell_part_indexes"] == owner
-    flags = arrays["element_shell_is_alive"][state-1]
-    require(np.isfinite(flags).all(), "Invalid stored deletion mask")
-    cells = arrays["element_shell_node_indexes"][members & (flags != 0)]
+    owners = arrays["element_shell_part_indexes"]
+    flags = arrays["element_shell_is_alive"]
+    conn = arrays["element_shell_node_indexes"]
+    times = arrays["timesteps"]
+    require(owners.ndim == 1 and np.issubdtype(owners.dtype, np.integer)
+            and np.all((owners >= 0) & (owners < len(parts))) and times.ndim == 1
+            and flags.shape == (len(times), len(owners)) and conn.shape == (len(owners), 4),
+            "Unaligned shell ownership, deletion mask or connectivity")
+    mask = flags[state-1]
+    require(np.isfinite(mask).all() and np.all(mask >= 0) and np.all(mask == np.floor(mask)),
+            "Invalid stored deletion mask")
+    cells = conn[(owners == owner) & (mask > 0)]
     ids = arrays["node_ids"]
     require(cells.size and np.issubdtype(cells.dtype, np.integer) and cells.min() >= 0 and cells.max() < len(ids),
             "No usable live shell connectivity")
-    require(len(np.unique(ids)) == len(ids) and np.issubdtype(ids.dtype, np.integer)
+    require(ids.ndim == 1 and len(np.unique(ids)) == len(ids) and np.issubdtype(ids.dtype, np.integer)
             and ids.min() >= 1 and ids.max() <= 2_000_000_000, "Invalid user node IDs")
     selected = np.unique(cells)
     require(len(selected) <= 100_000, "Too many connected nodes for one vector extraction")
-    vectors = arrays["node_" + CHANNELS[quantity]][state-1, selected].astype(float)
+    field = arrays["node_" + CHANNELS[quantity]]
+    require(field.shape == (len(times), len(ids), 3), "Unaligned stored node vectors")
+    vectors = field[state-1, selected].astype(float)
     if CHANNELS[quantity] == "displacement":
         # LASSO node_displacement contains deformed coordinates.
-        vectors -= arrays["node_coordinates"][selected].astype(float)
+        initial = arrays["node_coordinates"]
+        require(initial.shape == (len(ids), 3), "Unaligned initial geometry")
+        vectors -= initial[selected].astype(float)
     require(vectors.shape == (len(selected), 3) and np.isfinite(vectors).all(), "Invalid node vectors")
     return {int(ids[k]): tuple(map(float, row)) for k, row in zip(selected, vectors, strict=True)}
 
@@ -154,13 +168,8 @@ def run(source, state, output, native_executable, *, part_id, quantity, zoom=1.2
         outputs=[dict(name=name, kind=kind) for name, kind in OUTPUTS.items()]))
     files = artifact_paths(job, work, OUTPUTS)
     folder = files["native.txt"].parent
-    record = json.loads((folder / "job.json").read_bytes())
-    proc = record["process"]
-    require(record["job_id"] == job.job_id and job.data["rendered_source"] == commands
-            and digest(folder / "field.scl") == digest(script) and not proc["diagnostics"]
-            and Path(proc["argv"][0]).resolve(strict=True) == exe and proc["graphics"] is False
-            and proc["launch_mode"] == "c" and proc["argv"][2:] == ["-nographics"]
-            and not proc["timed_out"] and proc["returncode"] == 0, "Unexpected native execution")
+    require(job.data["rendered_source"] == commands, "Unexpected rendered source")
+    version = verify_batch(folder, scl, commands, exe=exe)
     native, image = validate_capture(files, total_nodes, state, time, quantity, live)
     snapshot.verify()
     require(digest(vector_file) == artifact["sha256"], "Vector CSV changed during validation")
@@ -173,7 +182,7 @@ def run(source, state, output, native_executable, *, part_id, quantity, zoom=1.2
             writer.writerow([state, time, uid, *vectors[uid], native[uid]])
     records = sorted((Path(r["path"]).name, r["sha256"]) for r in snapshot.records)
     fingerprint = hashlib.sha256("".join(f"{k}\t{v}\n" for k, v in records).encode()).hexdigest()
-    summary = dict(status="succeeded", file_version=proc["capabilities"]["file_version"],
+    summary = dict(status="succeeded", file_version=version,
                    family_sha256=fingerprint, state=state, time=time, quantity=quantity, vector=channel,
                    part_id=part_id, units="as_stored", total_nodes=total_nodes, selected=len(vectors),
                    scope="Unique user nodes referenced by live shells of one stored Part",

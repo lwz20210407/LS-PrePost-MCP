@@ -16,7 +16,14 @@ import numpy as np
 from PIL import Image
 
 from examples.workflows.fringe_readback import compare, read_fringe
-from examples.workflows.solid_fringe import READERS, digest, make_program, resolve_frame, selector
+from examples.workflows.solid_fringe import (
+    READERS,
+    digest,
+    make_program,
+    resolve_frame,
+    selector,
+    verify_batch,
+)
 from ls_prepost_mcp.core.contracts import JobResult
 from ls_prepost_mcp.domain.model.access import root_guard
 from ls_prepost_mcp.domain.results import lasso_backend as lb
@@ -165,6 +172,7 @@ def verify_program(folder, report, values):
         path = folder / name
         require(path.resolve(strict=True) == path and path.read_text(encoding="utf8") == source,
                 "Changed camera or sampling program", "artifact_mismatch")
+    return script, commands
 
 
 def check(source, summary, state):
@@ -228,7 +236,12 @@ def check(source, summary, state):
     require(len(rows) == report["native_rows"] and len(expected) == report["alive"]
             and {r[2] for r in rows} in (set(expected), set(field["ids"])), "Wrong element set", "id_mismatch")
     values = align(ids, expected, observed)
-    verify_program(folder, report, expected.values())
+    script, commands = verify_program(folder, report, expected.values())
+    try:
+        verify_batch(folder, script, commands)
+    except (ValueError, OSError) as exc:
+        raise PatchError("artifact_mismatch", str(exc)) from exc
+    require(decoded == report["image"], "Reported labels differ from image", "artifact_mismatch")
     for source_values in (expected, observed):
         errors = compare(decoded, time=report["time"], values=source_values, quantity=quantity)
         require("time" not in errors, "PNG time differs", "frame_mismatch")

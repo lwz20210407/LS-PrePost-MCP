@@ -13,11 +13,14 @@ import math
 import re
 from pathlib import Path
 
+import numpy as np
+
 from examples.workflows.fringe_readback import compare, read_fringe
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.contracts import JobResult
+from ls_prepost_mcp.core.native_log import decode_with_info
 from ls_prepost_mcp.domain.model.access import root_guard
-from ls_prepost_mcp.domain.results.family import plan_family
+from ls_prepost_mcp.domain.results.family import plan_family, reading_family
 from ls_prepost_mcp.field_contracts import SamplingSpec
 from ls_prepost_mcp.fringe_presentation import result_name
 from ls_prepost_mcp.gui_fringe import field_fringe_script, parse_field
@@ -70,6 +73,80 @@ def artifact_paths(result, workspace, expected):
         found[path.name] = path
     require(found.keys() == expected.keys(), "Incomplete job outputs")
     return found
+
+
+def verify_batch(folder, scl, commands=None, *, exe=None):
+    """Bind the requested program to the launched C-file, SCL dependency and native command echo."""
+    def evidence(name):
+        path = folder / name
+        require(path.resolve(strict=True) == path, f"Redirected batch evidence: {name}")
+        return path
+
+    record = json.loads(evidence("job.json").read_bytes())
+    proc = record["process"]
+    cfile = evidence("commands.cfile")
+    require(record["job_id"] == folder.name and record["status"] == "succeeded"
+            and proc["graphics"] is False and proc["launch_mode"] == "c" and not proc["timed_out"]
+            and not proc["diagnostics"] and proc["returncode"] == 0 and Path(proc["cwd"]) == folder
+            and proc["argv"][1:] == [f"c={cfile}", "-nographics"]
+            and (exe is None or Path(proc["argv"][0]).resolve(strict=True) == exe), "Unexpected native process")
+    if commands is None:
+        script = "extract.scl"
+        body = [nc.run_script(script, "scl")]
+    else:
+        script = "field.scl"
+        require(evidence("program.cfile").read_text(encoding="utf8") == commands, "Changed program source")
+        body = [*commands.splitlines(), nc.run_script("complete.scl", "scl")]
+    expected = ["new", nc.open_model("d3plot", "d3plot", openc=True), *body, "exit"]
+    require(evidence(script).read_text(encoding="utf8") == scl
+            and cfile.read_text(encoding="utf8").splitlines() == expected, "Changed staged native program")
+    text, encoding = decode_with_info(evidence("lspost.msg").read_bytes())
+    lines = text.splitlines()
+    require(not encoding["lossy"] and lines and lines[0] == f'openc command "{cfile}" nodialog',
+            "Missing native command echo")
+    # Native initialization adds an automatic 'ac'. The field SCL invocation also
+    # echoes the current frame and its own averaging command before control returns.
+    commands_seen = [line for line in lines[1:] if line == "exit" or line == "new"
+                     or line in ("ac", "right", "front", "top")
+                     or line.startswith(("openc ", "state ", "m ", "isometric ", "zoom ", "runscript ",
+                                         "range ", "showlegend ", "timestamp ", "print "))]
+    echoed = [*expected[:2], "ac", *expected[2:]]
+    if commands is not None:
+        index = echoed.index(nc.run_script("field.scl", "scl")) + 1
+        field_id = 5101 if "SCLFringeDCToModel(NODE," in scl else 5100
+        echoed[index:index] = [f"{body[0]};fringe {field_id};pfringe;", nc.averaging("none")]
+    require(commands_seen == echoed, "Native command echo differs from the staged program")
+    return proc["capabilities"]["file_version"]
+
+
+def stored_layout(arrays, family, quantity, state, time, part_id, point_count, population):
+    """Check the actual stored dimensions and mask before accepting a reader's sampling label."""
+    key = f"element_{family}_"
+    scalar = quantity == "effective_plastic_strain"
+    field = arrays[key + ("effective_plastic_strain" if scalar else "stress")]
+    ids, times = arrays[key + "ids"], arrays["timesteps"]
+    shape = (len(times), len(ids))
+    expected = shape + (() if scalar else (6,))
+    with_points = shape + (point_count,) + (() if scalar else (6,))
+    require(type(point_count) is int and point_count >= 1 and (family != "solid" or point_count == 1)
+            and (field.shape == with_points or (point_count == 1 and field.shape == expected)),
+            "Stored tensor or scalar dimensions disagree with sampling")
+    flags = arrays[key + "is_alive"]
+    require(times.ndim == ids.ndim == 1 and 1 <= state <= len(times) and float(times[state-1]) == time
+            and np.issubdtype(ids.dtype, np.integer) and len(np.unique(ids)) == len(ids)
+            and flags.shape == shape, "Unaligned times, user IDs or deletion flags")
+    mask = flags[state-1]
+    require(np.isfinite(mask).all() and np.all(mask >= 0) and np.all(mask == np.floor(mask)),
+            "Invalid stored material codes")
+    if part_id is not None:
+        parts, owners = arrays["part_ids"], arrays[key + "part_indexes"]
+        require(np.count_nonzero(parts == part_id) == 1 and owners.shape == ids.shape
+                and np.issubdtype(owners.dtype, np.integer) and owners.min() >= 0
+                and owners.max() < len(parts), "Invalid stored element ownership")
+        keep = parts[owners] == part_id
+        ids, mask = ids[keep], mask[keep]
+    require({int(k): bool(v) for k, v in zip(ids, mask, strict=True)}
+            == {k: value is not None for k, value in population.items()}, "Stored element population differs")
 
 
 def time_at(overview, state, part_id):
@@ -241,6 +318,13 @@ def run(source, state, output, native_executable, *, part_id=None, view="isometr
     require(reader.data["sampling"] == population_job.data["sampling"]
             and reader.data["element_count"] == len(population)
             and reader.data["extrema"]["count"] == len(live), "Inconsistent population or sampling")
+    key = f"element_{family}_"
+    field_key = key + ("effective_plastic_strain" if quantity == "effective_plastic_strain" else "stress")
+    with reading_family(source, snapshot=snapshot) as family_reader:
+        db = family_reader.open(state_array_filter=["timesteps", key + "is_alive", field_key])
+        arrays = {str(getattr(k, "value", k)): v for k, v in db.arrays.items()}
+        stored_layout(arrays, family, quantity, state, time, part_id, reader.data["sampling"]["count"], population)
+        del db, arrays
     low, high = min(live.values()), max(live.values())
     for name, expected in (("min", low), ("max", high)):
         point = reader.data["extrema"][name]
@@ -256,13 +340,8 @@ def run(source, state, output, native_executable, *, part_id=None, view="isometr
         outputs=[dict(name=k, kind=v) for k, v in OUTPUTS.items()]))
     files = artifact_paths(job, work, OUTPUTS)
     folder = files["native.csv"].parent
-    native_job = json.loads((folder / "job.json").read_bytes())
-    proc = native_job["process"]
-    require(native_job["job_id"] == job.job_id and job.data["rendered_source"] == commands
-            and digest(folder / "field.scl") == digest(script) and not proc["diagnostics"]
-            and Path(proc["argv"][0]).resolve(strict=True) == exe and proc["graphics"] is False
-            and proc["launch_mode"] == "c" and proc["argv"][2:] == ["-nographics"]
-            and not proc["timed_out"] and proc["returncode"] == 0, "Unexpected native execution")
+    require(job.data["rendered_source"] == commands, "Unexpected rendered source")
+    version = verify_batch(folder, scl, commands, exe=exe)
     rows, total = parse_field(files["native.csv"], files["field-ready.txt"], family, quantity,
                               state, time, parts or range(1, 2_000_000_001))
     require(total >= len(population) and (parts or total == len(population)), "Unexpected element count")
@@ -272,10 +351,13 @@ def run(source, state, output, native_executable, *, part_id=None, view="isometr
         errors = compare(image, time=time, values=values, quantity=quantity)
         require(not errors, f"Image disagrees with {source_name}: {errors}")
     snapshot.verify()
+    artifact_paths(job, work, OUTPUTS)
+    for completed in (reader, population_job):
+        artifact_paths(completed, work, {f"{family}_{reader_quantity}_state_{state}.csv": "csv"})
     records = sorted((Path(r["path"]).name, r["sha256"]) for r in snapshot.records)
     fingerprint = hashlib.sha256("".join(f"{name}\t{sha}\n" for name, sha in records).encode()).hexdigest()
     summary = dict(
-        status="succeeded", file_version=proc["capabilities"]["file_version"], family_sha256=fingerprint,
+        status="succeeded", file_version=version, family_sha256=fingerprint,
         requested_time=requested_time, time_offset=None if requested_time is None else time-requested_time,
         zoom=1.0 if view == "isometric-fit" else zoom,
         family_files=len(records), state=state, time=time, part_id=part_id, view=view, units="as_stored",

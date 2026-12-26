@@ -33,8 +33,13 @@ def test_four_version_fields_and_negative_controls():
     fields = [r for r in runs if r["matrix"] == "fields"]
     assert {r["file_version"] for r in fields} == {"4.13.0.1"}
     assert sum(r["alive"] for r in fields) == 6179
-    for family in ("solid", "shell"):
-        assert {r["quantity"] for r in fields if r["family"] == family} == solid_fringe.READERS.keys()
+    # Each shell result covers a different subset. Keep the exact matrix behind the report.
+    strain = "effective_plastic_strain"
+    expected = {("ans", "solid", 22, q, None, 548) for q in solid_fringe.READERS}
+    expected.update(("uqpy", "shell", 40, q, "mid", 75) for q in solid_fringe.READERS if q != strain)
+    expected.update(("solid-int", "shell", 22, strain, layer, 8) for layer in POINTS["solid-int"])
+    assert {(r["case"], r["family"], r["state"], r["quantity"], r["layer"], r["alive"])
+            for r in fields} == expected
     assert Counter(r["reason"].split(" glyph")[0] for r in data["rejected"]) == {
         "Native field differs at element 1": 4, "Native field differs at element 1000001": 4,
         "Unrecognized": 6, "Constant or invalid field": 1, "Nodal image disagrees with reader: ['tick[0]']": 4,
@@ -54,6 +59,15 @@ def test_geometry_evidence_is_bound_to_field_job_images_and_rows():
             assert row[field] == run[field]
         assert row["native_sha256"] == run["sha256"]["native.csv"]
         assert row["center_count"] == run["alive"] and row["mesh_samples"] > 0
+        assert row["view"] == run["view"]
+        if row["view"] == "isometric-fit":
+            # Older summaries had no separate zoom argument for this fixed preset.
+            assert row["zoom"] in (None, 1.0) and run["zoom"] == 1.0
+        else:
+            assert row["view"] == "isometric" and row["zoom"] == run["zoom"] == 1.2
+        assert row["mesh_check"] == (
+            "boundary_only" if row["file_version"].startswith(("4.10.", "4.12.")) else "all_edges"
+        )
         assert set(row["negative_controls"]) == {"frame_mismatch", "id_mismatch", "color_mismatch"}
         if row["requested_time"] is None:
             assert row["quantity"] == "stress_x"

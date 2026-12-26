@@ -1,0 +1,534 @@
+{
+  "source": "https://github.com/9AE52/editOpeniGame/tree/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit",
+  "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+  "keyword": "bolted_connection_b.k",
+  "keyword_sha256": "bf4a1d170c679d151964725e5e9433b225dc65b40bd74cb13d54b521bb0a5359",
+  "scope": "Stored shell thickness and first-state changes, native live CSV and PNG checks, headless",
+  "parts": [
+    {
+      "part_id": 20,
+      "part_title": "Plate 2",
+      "part_keyword": "*PART",
+      "shell_section_id": 20,
+      "material_id": 20,
+      "nominal_t1": 1.0,
+      "stored_first": 1.0,
+      "shell_count": 556,
+      "ordered_connectivity": true,
+      "first_id": 200000,
+      "last_id": 200555,
+      "states": [
+        {
+          "state": 77,
+          "time": 3.7998368740081787,
+          "min": 0.9696198105812073,
+          "min_id": 200005,
+          "max": 1.2642492055892944,
+          "max_id": 200009,
+          "thinner": 519,
+          "thicker": 37,
+          "max_thinning_percent": 3.0380189418792725,
+          "max_thickening_percent": 26.424920558929443
+        },
+        {
+          "state": 102,
+          "time": 5.00006628036499,
+          "min": 0.8777551651000977,
+          "min_id": 200018,
+          "max": 1.2588708400726318,
+          "max_id": 200009,
+          "thinner": 518,
+          "thicker": 38,
+          "max_thinning_percent": 12.224483489990234,
+          "max_thickening_percent": 25.887084007263184
+        }
+      ]
+    },
+    {
+      "part_id": 110,
+      "part_title": "Bolt Head",
+      "part_keyword": "*PART_CONTACT",
+      "shell_section_id": 110,
+      "material_id": 110,
+      "nominal_t1": 6.4,
+      "stored_first": 6.400000095367432,
+      "shell_count": 46,
+      "ordered_connectivity": true,
+      "first_id": 1100000,
+      "last_id": 1100045,
+      "states": [
+        {
+          "state": 77,
+          "time": 3.7998368740081787,
+          "min": 6.3830132484436035,
+          "min_id": 1100039,
+          "max": 6.400626182556152,
+          "max_id": 1100016,
+          "thinner": 6,
+          "thicker": 40,
+          "max_thinning_percent": 0.265419479229756,
+          "max_thickening_percent": 0.009782612177988705
+        },
+        {
+          "state": 102,
+          "time": 5.00006628036499,
+          "min": 6.382477283477783,
+          "min_id": 1100001,
+          "max": 6.400700569152832,
+          "max_id": 1100016,
+          "thinner": 6,
+          "thicker": 40,
+          "max_thinning_percent": 0.2737939316959093,
+          "max_thickening_percent": 0.010944902733789343
+        }
+      ]
+    },
+    {
+      "part_id": 120,
+      "part_title": "Bolt Nut",
+      "part_keyword": "*PART_CONTACT",
+      "shell_section_id": 110,
+      "material_id": 110,
+      "nominal_t1": 6.4,
+      "stored_first": 6.400000095367432,
+      "shell_count": 46,
+      "ordered_connectivity": true,
+      "first_id": 1200000,
+      "last_id": 1200045,
+      "states": [
+        {
+          "state": 77,
+          "time": 3.7998368740081787,
+          "min": 6.3850603103637695,
+          "min_id": 1200020,
+          "max": 6.400747299194336,
+          "max_id": 1200023,
+          "thinner": 6,
+          "thicker": 40,
+          "max_thinning_percent": 0.23343413720378076,
+          "max_thickening_percent": 0.011675059621407692
+        },
+        {
+          "state": 102,
+          "time": 5.00006628036499,
+          "min": 6.385141372680664,
+          "min_id": 1200020,
+          "max": 6.400820732116699,
+          "max_id": 1200023,
+          "thinner": 6,
+          "thicker": 40,
+          "max_thinning_percent": 0.2321675385211775,
+          "max_thickening_percent": 0.01282244901623653
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "file_version": "4.13.0.1",
+      "state": 102,
+      "time": 5.00006628036499,
+      "part_id": 110,
+      "live": 46,
+      "min": 6.382477283477783,
+      "max": 6.400700569152832,
+      "min_id": 1100001,
+      "max_id": 1100016,
+      "max_abs_error": 0.0,
+      "thinning": {
+        "thinner": 6,
+        "thicker": 40,
+        "unchanged": 0,
+        "min_percent": -0.010944902733789343,
+        "min_percent_id": 1100016,
+        "max_percent": 0.2737939316959093,
+        "max_percent_id": 1100001
+      },
+      "sha256": {
+        "thickness.csv": "bdeeab65119310ddb33bb0ff36cb00c46ccc5226bd60ea13e8acd2f0f5d63657",
+        "results.csv": "d31580c1c81ca14b5483b9ce86c69997b02d138d881b4dab821743d84ae3c5ce",
+        "field-ready.txt": "f4bec7eceaec14068bd940c0e048ed4108a470c586e565991d53e068f107813c",
+        "native.csv": "a24fd6edf1fcf25b3df76d44381d39e8b86f55cef0007e26cd8f9db29f48b876",
+        "fringe.png": "119e4e5934997daef0e977d99784784cb3fa62d32354976e6ffa3db960b86167"
+      },
+      "other_part_rejected": [
+        20,
+        120
+      ],
+      "png_readback": {
+        "quantity": "thickness",
+        "time_digits": 6,
+        "ticks": [
+          "6.401e+00",
+          "6.399e+00",
+          "6.397e+00",
+          "6.395e+00",
+          "6.393e+00",
+          "6.392e+00",
+          "6.390e+00",
+          "6.388e+00",
+          "6.386e+00",
+          "6.384e+00",
+          "6.382e+00"
+        ],
+        "region_pixels": 1414987,
+        "time": "5.00007",
+        "min": "6.38248",
+        "min_id": 1100001,
+        "max": "6.4007",
+        "max_id": 1100016
+      },
+      "first_min": 6.400000095367432,
+      "first_max": 6.400000095367432,
+      "table_rows": 92
+    },
+    {
+      "file_version": "4.13.0.1",
+      "state": 102,
+      "time": 5.00006628036499,
+      "part_id": 120,
+      "live": 46,
+      "min": 6.385141372680664,
+      "max": 6.400820732116699,
+      "min_id": 1200020,
+      "max_id": 1200023,
+      "max_abs_error": 0.0,
+      "thinning": {
+        "thinner": 6,
+        "thicker": 40,
+        "unchanged": 0,
+        "min_percent": -0.01282244901623653,
+        "min_percent_id": 1200023,
+        "max_percent": 0.2321675385211775,
+        "max_percent_id": 1200020
+      },
+      "sha256": {
+        "thickness.csv": "1170585ca339d596df3b58ddb13b06380127789d8dc4ebc06412d85750410a59",
+        "results.csv": "f379a0351399be50b75baac658d6b69513d31136462fd8adfc8e8976f5d3bae5",
+        "field-ready.txt": "f4bec7eceaec14068bd940c0e048ed4108a470c586e565991d53e068f107813c",
+        "native.csv": "5771e7d632f3285c1c5d4f2d4609d0f80d3970d6e21964c7164c4995c0ed7926",
+        "fringe.png": "8521ce096bb8aae1cdf23367cf1ccc0ac939c2c2e70bf1bc60e04a6c903a65de"
+      },
+      "other_part_rejected": [
+        20,
+        110
+      ],
+      "png_readback": {
+        "quantity": "thickness",
+        "time_digits": 6,
+        "ticks": [
+          "6.401e+00",
+          "6.399e+00",
+          "6.398e+00",
+          "6.396e+00",
+          "6.395e+00",
+          "6.393e+00",
+          "6.391e+00",
+          "6.390e+00",
+          "6.388e+00",
+          "6.387e+00",
+          "6.385e+00"
+        ],
+        "region_pixels": 1431785,
+        "time": "5.00007",
+        "min": "6.38514",
+        "min_id": 1200020,
+        "max": "6.40082",
+        "max_id": 1200023
+      },
+      "first_min": 6.400000095367432,
+      "first_max": 6.400000095367432,
+      "table_rows": 92
+    },
+    {
+      "file_version": "4.10.0.1",
+      "state": 102,
+      "time": 5.00006628036499,
+      "part_id": 20,
+      "live": 556,
+      "min": 0.8777551651000977,
+      "max": 1.2588708400726318,
+      "min_id": 200018,
+      "max_id": 200009,
+      "max_abs_error": 0.0,
+      "thinning": {
+        "thinner": 518,
+        "thicker": 38,
+        "unchanged": 0,
+        "min_percent": -25.887084007263184,
+        "min_percent_id": 200009,
+        "max_percent": 12.224483489990234,
+        "max_percent_id": 200018
+      },
+      "sha256": {
+        "thickness.csv": "32548af095d44b0d61f73e5769e9aa8e6246104beb6710f295f33cb4e01fc548",
+        "results.csv": "c85ff930da01c619642f3b3c33a629df3ebc70d5f225956375221b6096abbe06",
+        "field-ready.txt": "2ba51bf4bafa98f5552bf2c6e8d8dbc1eed53bac8acd293bf9d7cd4fdf043506",
+        "native.csv": "66c248a191e15ffd4f9b8eb3a1a24502ccf8b082347f1de0a4126cfdb114c5a8",
+        "fringe.png": "c45890a4cd4b29a48d9c5f06cde0fdaecad0d23a176da45c4082a565a6147241"
+      },
+      "other_part_rejected": [
+        110,
+        120
+      ],
+      "png_readback": {
+        "quantity": "thickness",
+        "time_digits": 5,
+        "ticks": [
+          "1.259e+00",
+          "1.221e+00",
+          "1.183e+00",
+          "1.145e+00",
+          "1.106e+00",
+          "1.068e+00",
+          "1.030e+00",
+          "9.921e-01",
+          "9.540e-01",
+          "9.159e-01",
+          "8.778e-01"
+        ],
+        "region_pixels": 1081441,
+        "time": "5.0001",
+        "min": "0.877755",
+        "min_id": 200018,
+        "max": "1.25887",
+        "max_id": 200009
+      },
+      "first_min": 1.0,
+      "first_max": 1.0,
+      "table_rows": 1112
+    },
+    {
+      "file_version": "4.11.0.1",
+      "state": 102,
+      "time": 5.00006628036499,
+      "part_id": 20,
+      "live": 556,
+      "min": 0.8777551651000977,
+      "max": 1.2588708400726318,
+      "min_id": 200018,
+      "max_id": 200009,
+      "max_abs_error": 0.0,
+      "thinning": {
+        "thinner": 518,
+        "thicker": 38,
+        "unchanged": 0,
+        "min_percent": -25.887084007263184,
+        "min_percent_id": 200009,
+        "max_percent": 12.224483489990234,
+        "max_percent_id": 200018
+      },
+      "sha256": {
+        "thickness.csv": "32548af095d44b0d61f73e5769e9aa8e6246104beb6710f295f33cb4e01fc548",
+        "results.csv": "c85ff930da01c619642f3b3c33a629df3ebc70d5f225956375221b6096abbe06",
+        "field-ready.txt": "2ba51bf4bafa98f5552bf2c6e8d8dbc1eed53bac8acd293bf9d7cd4fdf043506",
+        "native.csv": "66c248a191e15ffd4f9b8eb3a1a24502ccf8b082347f1de0a4126cfdb114c5a8",
+        "fringe.png": "8df12478e24ba19e2cd73c4b4f7673a0c105fdb225d398843e9a2c7977701aed"
+      },
+      "other_part_rejected": [
+        110,
+        120
+      ],
+      "png_readback": {
+        "quantity": "thickness",
+        "time_digits": 5,
+        "ticks": [
+          "1.259e+00",
+          "1.221e+00",
+          "1.183e+00",
+          "1.145e+00",
+          "1.106e+00",
+          "1.068e+00",
+          "1.030e+00",
+          "9.921e-01",
+          "9.540e-01",
+          "9.159e-01",
+          "8.778e-01"
+        ],
+        "region_pixels": 1035385,
+        "time": "5.0001",
+        "min": "0.877755",
+        "min_id": 200018,
+        "max": "1.25887",
+        "max_id": 200009
+      },
+      "first_min": 1.0,
+      "first_max": 1.0,
+      "table_rows": 1112
+    },
+    {
+      "file_version": "4.12.0.1",
+      "state": 102,
+      "time": 5.00006628036499,
+      "part_id": 20,
+      "live": 556,
+      "min": 0.8777551651000977,
+      "max": 1.2588708400726318,
+      "min_id": 200018,
+      "max_id": 200009,
+      "max_abs_error": 0.0,
+      "thinning": {
+        "thinner": 518,
+        "thicker": 38,
+        "unchanged": 0,
+        "min_percent": -25.887084007263184,
+        "min_percent_id": 200009,
+        "max_percent": 12.224483489990234,
+        "max_percent_id": 200018
+      },
+      "sha256": {
+        "thickness.csv": "32548af095d44b0d61f73e5769e9aa8e6246104beb6710f295f33cb4e01fc548",
+        "results.csv": "c85ff930da01c619642f3b3c33a629df3ebc70d5f225956375221b6096abbe06",
+        "field-ready.txt": "2ba51bf4bafa98f5552bf2c6e8d8dbc1eed53bac8acd293bf9d7cd4fdf043506",
+        "native.csv": "66c248a191e15ffd4f9b8eb3a1a24502ccf8b082347f1de0a4126cfdb114c5a8",
+        "fringe.png": "7b86bf3c1ef0fab2b90737c6dd6e6c7100736ba75e85dc4529fcd4f681f0e631"
+      },
+      "other_part_rejected": [
+        110,
+        120
+      ],
+      "png_readback": {
+        "quantity": "thickness",
+        "time_digits": 5,
+        "ticks": [
+          "1.259e+00",
+          "1.221e+00",
+          "1.183e+00",
+          "1.145e+00",
+          "1.106e+00",
+          "1.068e+00",
+          "1.030e+00",
+          "9.921e-01",
+          "9.540e-01",
+          "9.159e-01",
+          "8.778e-01"
+        ],
+        "region_pixels": 1083861,
+        "time": "5.0001",
+        "min": "0.877755",
+        "min_id": 200018,
+        "max": "1.25887",
+        "max_id": 200009
+      },
+      "first_min": 1.0,
+      "first_max": 1.0,
+      "table_rows": 1112
+    },
+    {
+      "file_version": "4.13.0.1",
+      "state": 102,
+      "time": 5.00006628036499,
+      "part_id": 20,
+      "live": 556,
+      "min": 0.8777551651000977,
+      "max": 1.2588708400726318,
+      "min_id": 200018,
+      "max_id": 200009,
+      "max_abs_error": 0.0,
+      "thinning": {
+        "thinner": 518,
+        "thicker": 38,
+        "unchanged": 0,
+        "min_percent": -25.887084007263184,
+        "min_percent_id": 200009,
+        "max_percent": 12.224483489990234,
+        "max_percent_id": 200018
+      },
+      "sha256": {
+        "thickness.csv": "32548af095d44b0d61f73e5769e9aa8e6246104beb6710f295f33cb4e01fc548",
+        "results.csv": "c85ff930da01c619642f3b3c33a629df3ebc70d5f225956375221b6096abbe06",
+        "field-ready.txt": "2ba51bf4bafa98f5552bf2c6e8d8dbc1eed53bac8acd293bf9d7cd4fdf043506",
+        "native.csv": "66c248a191e15ffd4f9b8eb3a1a24502ccf8b082347f1de0a4126cfdb114c5a8",
+        "fringe.png": "b8af7a82f667bc51e0929907d4a26a89c83e7f33f8b05532e3d3aadb7fe98fd9"
+      },
+      "other_part_rejected": [
+        110,
+        120
+      ],
+      "png_readback": {
+        "quantity": "thickness",
+        "time_digits": 6,
+        "ticks": [
+          "1.259e+00",
+          "1.221e+00",
+          "1.183e+00",
+          "1.145e+00",
+          "1.106e+00",
+          "1.068e+00",
+          "1.030e+00",
+          "9.921e-01",
+          "9.540e-01",
+          "9.159e-01",
+          "8.778e-01"
+        ],
+        "region_pixels": 1035385,
+        "time": "5.00007",
+        "min": "0.877755",
+        "min_id": 200018,
+        "max": "1.25887",
+        "max_id": 200009
+      },
+      "first_min": 1.0,
+      "first_max": 1.0,
+      "table_rows": 1112
+    },
+    {
+      "file_version": "4.13.0.1",
+      "state": 77,
+      "time": 3.7998368740081787,
+      "part_id": 20,
+      "live": 556,
+      "min": 0.9696198105812073,
+      "max": 1.2642492055892944,
+      "min_id": 200005,
+      "max_id": 200009,
+      "max_abs_error": 0.0,
+      "thinning": {
+        "thinner": 519,
+        "thicker": 37,
+        "unchanged": 0,
+        "min_percent": -26.424920558929443,
+        "min_percent_id": 200009,
+        "max_percent": 3.0380189418792725,
+        "max_percent_id": 200005
+      },
+      "sha256": {
+        "thickness.csv": "88de32545a8505b85b58f7eab6bfd9c3af7f02fbb3f47b8fdfc930ccec97c089",
+        "results.csv": "51f2296ec4a4be7433d4facb76855bb7d3b72d35d37f498b277f8210f84e4ab0",
+        "field-ready.txt": "2ba51bf4bafa98f5552bf2c6e8d8dbc1eed53bac8acd293bf9d7cd4fdf043506",
+        "native.csv": "a4a39a3be8097ef380ff5b41ab135194b6b6a4f0f60c09683becc8a26993c054",
+        "fringe.png": "3861a3ee6283f1b30234e2c546b35366a1dc677b163552e24c65c79005e9c31d"
+      },
+      "other_part_rejected": [
+        110,
+        120
+      ],
+      "png_readback": {
+        "quantity": "thickness",
+        "time_digits": 6,
+        "ticks": [
+          "1.264e+00",
+          "1.235e+00",
+          "1.205e+00",
+          "1.176e+00",
+          "1.146e+00",
+          "1.117e+00",
+          "1.087e+00",
+          "1.058e+00",
+          "1.029e+00",
+          "9.991e-01",
+          "9.696e-01"
+        ],
+        "region_pixels": 1001345,
+        "time": "3.79984",
+        "min": "0.96962",
+        "min_id": 200005,
+        "max": "1.26425",
+        "max_id": 200009
+      },
+      "first_min": 1.0,
+      "first_max": 1.0,
+      "table_rows": 1112
+    }
+  ]
+}

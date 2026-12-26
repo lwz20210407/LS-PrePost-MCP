@@ -502,9 +502,9 @@ tasks:
     depends_on: [G01]
     status: partial
     existing: [render_gui_field, render_snapshot]
-    evidence: [examples/workflows/solid_fringe.py, examples/workflows/fringe_readback.py, tests/test_fringe_readback.py, tests/test_solid_fringe.py, docs/decisions/evidence/q02-solid-fringe/report.md, examples/workflows/shell_patches.py, examples/workflows/node_fringe.py, tests/test_shell_evidence.py, docs/decisions/evidence/q02-shell-fringe/report.md]
+    evidence: [examples/workflows/solid_fringe.py, examples/workflows/fringe_readback.py, tests/test_fringe_readback.py, tests/test_solid_fringe.py, docs/decisions/evidence/q02-solid-fringe/report.md, examples/workflows/shell_patches.py, examples/workflows/node_fringe.py, tests/test_shell_evidence.py, docs/decisions/evidence/q02-shell-fringe/report.md, examples/workflows/shell_thickness.py, tests/test_shell_thickness.py, tests/test_fringe_integrity.py, docs/decisions/evidence/q02-shell-thickness/report.md]
     gaps:
-      - 独立示例已核对指定时间、实体与壳标量、两组壳模型三层及单元中心色阶、单一壳部件的节点速度与位移。尚缺统一入口、通用壳层与多积分点对应、厚度、可选平均方式和任意遮挡。部分图的零刻度仍与数据不符
+      - 独立示例已核对指定时间、实体与壳标量、两组壳模型三层及单元中心色阶、节点速度、位移及指定部件的壳厚度变化。尚缺统一入口、通用壳层与多积分点对应、可选平均方式和任意遮挡。部分图的零刻度仍与数据不符
     acceptance:
       - 按时间或状态号出图；时间请求返回实际匹配状态
       - 标准变量（应力分量、Mises、有效塑性应变、位移、速度、厚度）在实体与壳上各一个用例
