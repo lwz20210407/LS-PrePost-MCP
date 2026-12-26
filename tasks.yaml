@@ -999,8 +999,8 @@ tasks:
     status: partial
     existing: [start_session_recording, stop_session_recording, import_command_recording, parameterize_workflow]
     gaps:
-      - 已用批处理生成的原生测距记录验证双节点参数化、生成 L2 骨架及无图形回放。尚缺真实手工 GUI 录制和通用命令处理，未知行保留为 unverified 并停止自动执行
-    evidence: [examples/workflows/record_to_recipe.py, tests/test_record_to_recipe.py, docs/decisions/evidence/a07-recording/report.md]
+      - 已用批处理生成的原生测距记录验证双节点参数化、生成 L2 骨架及无图形回放。圆柱壳教程在四版恢复录制参数、移除视图命令并生成新网格，4.13 实跑生成的测试。尚缺真实手工 GUI 录制和通用命令处理，未知行保留为 unverified 并停止自动执行
+    evidence: [examples/workflows/record_to_recipe.py, tests/test_record_to_recipe.py, docs/decisions/evidence/a07-recording/report.md, examples/workflows/cylinder_recipe.py, tests/test_cylinder_recipe.py, docs/decisions/evidence/a07-cylinder/report.md]
     acceptance:
       - 读取一次 GUI 会话的命令记录，剔除纯视图噪声，生成 cfile 或 .mac 配方
       - 未识别命令原样保留并标记 unverified，不丢弃、不阻止回放
