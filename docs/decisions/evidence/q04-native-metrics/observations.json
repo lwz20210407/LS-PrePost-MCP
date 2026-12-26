@@ -1,0 +1,1963 @@
+{
+  "clean_head": "fa1db102439ef8667906deb3935702b009cbf62c",
+  "scripts": {
+    "check_metrics.py": "f99e2e41eec2dc2cfce8425c5c4c6f26defa1d7742101c07063e043d0d91ae00",
+    "check_solid_metrics.py": "98c9ae0ef91150f295480ee79e21df01ee88878739c6debec0f339a8344b1d5a"
+  },
+  "cases": [
+    {
+      "case": "shot02",
+      "source_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da",
+      "family": "solid",
+      "part_id": null,
+      "state": 16,
+      "time": 70.02789652944806,
+      "selector": "mid",
+      "point": 1,
+      "active": 5050,
+      "deleted": 614,
+      "metrics": {
+        "principal_1": {
+          "max_abs_error": 1.8568385162787138e-09,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.005770912123233404,
+              "id": 1669,
+              "state": 16
+            },
+            "max": {
+              "value": 0.018036787385941368,
+              "id": 1722,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_2": {
+          "max_abs_error": 8.664526318646892e-10,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.008063263537052348,
+              "id": 2912,
+              "state": 16
+            },
+            "max": {
+              "value": 0.010283925719684882,
+              "id": 1561,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_3": {
+          "max_abs_error": 9.234649937100992e-10,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.014397398248279271,
+              "id": 173,
+              "state": 16
+            },
+            "max": {
+              "value": 0.005097463781163598,
+              "id": 1681,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "von_mises": {
+          "max_abs_error": 1.8364546515436952e-09,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": 3.601636143939994e-05,
+              "id": 305,
+              "state": 16
+            },
+            "max": {
+              "value": 0.01781219129349309,
+              "id": 1722,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "triaxiality": {
+          "max_abs_error": 1.073093591763552e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -1.606733225022748,
+              "id": 1255,
+              "state": 16
+            },
+            "max": {
+              "value": 3.649946541553872,
+              "id": 1681,
+              "state": 16
+            }
+          },
+          "units": "1"
+        },
+        "lode_parameter": {
+          "max_abs_error": 1.761027405011717e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.9997364794227424,
+              "id": 1741,
+              "state": 16
+            },
+            "max": {
+              "value": 0.9928578291979994,
+              "id": 497,
+              "state": 16
+            }
+          },
+          "units": "1"
+        },
+        "lode_angle_rad": {
+          "max_abs_error": 8.648075822126344e-08,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": 0.00011411527293641543,
+              "id": 1741,
+              "state": 16
+            },
+            "max": {
+              "value": 1.0440993784956805,
+              "id": 497,
+              "state": 16
+            }
+          },
+          "units": "rad"
+        },
+        "lode_angle_parameter": {
+          "max_abs_error": 1.6516608192240767e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.9940829260011599,
+              "id": 497,
+              "state": 16
+            },
+            "max": {
+              "value": 0.9997820558827587,
+              "id": 1741,
+              "state": 16
+            }
+          },
+          "units": "1"
+        }
+      },
+      "scalar_jobs": [
+        "ca47d06241a94ad1be7c40cacf267470",
+        "a039120a4d534a0a8b5c780d259ebd6d",
+        "c764d1da8028455a8e140a180a863e5f",
+        "da7f10e86f214138ba4584648d3d2f40",
+        "30bbd3a159eb486fac042eb40eb2ce50",
+        "c646699ab23b40e9a854969f04c3c94b",
+        "1b6b7ecec19d4704b9a69e53c4088559",
+        "c8550443d19144888ffaf061a2200f01",
+        "ae1533e6afcf4973a1a44605625ad1ec",
+        "4f2f94da51ec4efa8cf4d1290dd2677f"
+      ],
+      "tensor_jobs": [
+        "28d9526359c3467fa05e85fb741a9e38"
+      ],
+      "native": [
+        {
+          "job_id": "80ec318c14ca46fdafd1026c24e8bc37",
+          "pid": 34848,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "b61002bddbece51daf2a754332cd9c0008cad8e785a7d3b43c8b6eb5a7f32733",
+          "scl_sha256": "3b60c62b76081fb18658161bb40f5684a809eb6b83832b7bd65bfdeb5996cc83",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "max_component_error": 9.185813967110823e-10,
+          "version": "4.13.0.1"
+        },
+        {
+          "job_id": "7f9bd12d2df949929480eceb1aae85e7",
+          "pid": 35000,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "ec305aea995e862c3b6f518f1c43a09cd0e50c3a65bc7874cedc73133651df50",
+          "scl_sha256": "f29d35637846eab460a52656951f5e4627936e1ccf8cc48f9e5df6f9533e1c71",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "max_component_error": 1.7748099517822524e-09,
+          "version": "4.13.0.1"
+        },
+        {
+          "job_id": "06bf305f990b4055ab97f39fea55363c",
+          "pid": 36600,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "7831acbec7a3df910bd9560f452dbf37a9e2eb274827beb07a8a82595b6450c7",
+          "scl_sha256": "1d009061beec7fb1046d5d92b0e48e19d2f40e5ffef44e0622960c8871464c57",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "max_component_error": 9.234512963335328e-10,
+          "version": "4.13.0.1"
+        },
+        {
+          "job_id": "5e94d5441cbe489998d5f63e1d1f4ccd",
+          "pid": 34228,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "272e18a95321e8785463a327e96374fd1ae0d3582ff213f17f566a68520b80bd",
+          "scl_sha256": "dc70fe5daaf2808399c8153a79dbcb9ac3ae4af288cb17a2dfad9fed3710210c",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "max_component_error": 9.237840856851642e-10,
+          "version": "4.13.0.1"
+        },
+        {
+          "job_id": "72f6980ce72d4ac9bfc4efcb8e0a8a0c",
+          "pid": 31076,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "bfcdc467a7adf7dd31339aab498d2fa0aab7a05cf65f6e6723141d1123d7c895",
+          "scl_sha256": "76ff9478db60a11293081d1ec5a6df9800bc3b469d683380b55c4e44115a9733",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "max_component_error": 9.297950482461959e-10,
+          "version": "4.13.0.1"
+        },
+        {
+          "job_id": "649b771706314011bac5d16df41d307c",
+          "pid": 32988,
+          "engine_status": "unverified",
+          "row_count": 50,
+          "raw_sha256": "2b331f0d7286b0b2943c156e4b07c8004e381eec1648b46a19894e9d908e5f1a",
+          "scl_sha256": "4299eb7e3b21b485b5633acbfb43647dd81308672df356e75354d46edb01a344",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "max_component_error": 4.5729255018084336e-10,
+          "version": "4.13.0.1"
+        }
+      ],
+      "report_sha256": "bfcad7079da556a9c410735157e7d8b1203991c2daadbb576d47ec7d89dc1688"
+    },
+    {
+      "case": "shot-410",
+      "source_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da",
+      "family": "solid",
+      "part_id": null,
+      "state": 16,
+      "time": 70.02789652944806,
+      "selector": "mid",
+      "point": 1,
+      "active": 5050,
+      "deleted": 614,
+      "metrics": {
+        "principal_1": {
+          "max_abs_error": 1.8568385162787138e-09,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.005770912123233404,
+              "id": 1669,
+              "state": 16
+            },
+            "max": {
+              "value": 0.018036787385941368,
+              "id": 1722,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_2": {
+          "max_abs_error": 8.664526318646892e-10,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.008063263537052348,
+              "id": 2912,
+              "state": 16
+            },
+            "max": {
+              "value": 0.010283925719684882,
+              "id": 1561,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_3": {
+          "max_abs_error": 9.234649937100992e-10,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.014397398248279271,
+              "id": 173,
+              "state": 16
+            },
+            "max": {
+              "value": 0.005097463781163598,
+              "id": 1681,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "von_mises": {
+          "max_abs_error": 1.8364546515436952e-09,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": 3.601636143939994e-05,
+              "id": 305,
+              "state": 16
+            },
+            "max": {
+              "value": 0.01781219129349309,
+              "id": 1722,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "triaxiality": {
+          "max_abs_error": 1.073093591763552e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -1.606733225022748,
+              "id": 1255,
+              "state": 16
+            },
+            "max": {
+              "value": 3.649946541553872,
+              "id": 1681,
+              "state": 16
+            }
+          },
+          "units": "1"
+        },
+        "lode_parameter": {
+          "max_abs_error": 1.761027405011717e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.9997364794227424,
+              "id": 1741,
+              "state": 16
+            },
+            "max": {
+              "value": 0.9928578291979994,
+              "id": 497,
+              "state": 16
+            }
+          },
+          "units": "1"
+        },
+        "lode_angle_rad": {
+          "max_abs_error": 8.648075822126344e-08,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": 0.00011411527293641543,
+              "id": 1741,
+              "state": 16
+            },
+            "max": {
+              "value": 1.0440993784956805,
+              "id": 497,
+              "state": 16
+            }
+          },
+          "units": "rad"
+        },
+        "lode_angle_parameter": {
+          "max_abs_error": 1.6516608192240767e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.9940829260011599,
+              "id": 497,
+              "state": 16
+            },
+            "max": {
+              "value": 0.9997820558827587,
+              "id": 1741,
+              "state": 16
+            }
+          },
+          "units": "1"
+        }
+      },
+      "scalar_jobs": [
+        "ebb640bf13ec4557940b6f1c751b92b2",
+        "9c6409cc0d3d49978f614bb7b6f88c6c",
+        "b70204085db642929dd965bf3fdf92b7",
+        "bb2c3bf8a6804fc486541b883c5f25f8",
+        "ad32e166b1384f2fa7864b29c9cb0d39",
+        "6a65389f261b4d7c83bfa0c3659117ae",
+        "6cf41d2bbbf14af0a889215ebcdb8244",
+        "380afe795cef44599dbf94fd78509171",
+        "7efd760315a7405fa7162675e9c3f7a6",
+        "2eaf35ca3b004820b6d3c25b37f50dd2"
+      ],
+      "tensor_jobs": [
+        "1efd5694b99f4c068061ab7747cf8c5a"
+      ],
+      "native": [
+        {
+          "job_id": "145ea74f4857417b8da54739805027d2",
+          "pid": 31948,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "b61002bddbece51daf2a754332cd9c0008cad8e785a7d3b43c8b6eb5a7f32733",
+          "scl_sha256": "3b60c62b76081fb18658161bb40f5684a809eb6b83832b7bd65bfdeb5996cc83",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+          "max_component_error": 9.185813967110823e-10,
+          "version": "4.10.0.1"
+        },
+        {
+          "job_id": "b1a367510ca248fca65afe2a2e5d553e",
+          "pid": 30348,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "ec305aea995e862c3b6f518f1c43a09cd0e50c3a65bc7874cedc73133651df50",
+          "scl_sha256": "f29d35637846eab460a52656951f5e4627936e1ccf8cc48f9e5df6f9533e1c71",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+          "max_component_error": 1.7748099517822524e-09,
+          "version": "4.10.0.1"
+        },
+        {
+          "job_id": "03fd7f3d80e2477199cc1096794947ac",
+          "pid": 31100,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "7831acbec7a3df910bd9560f452dbf37a9e2eb274827beb07a8a82595b6450c7",
+          "scl_sha256": "1d009061beec7fb1046d5d92b0e48e19d2f40e5ffef44e0622960c8871464c57",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+          "max_component_error": 9.234512963335328e-10,
+          "version": "4.10.0.1"
+        },
+        {
+          "job_id": "0842c78848fe4ed4b5fe8d5c097f21b7",
+          "pid": 20564,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "272e18a95321e8785463a327e96374fd1ae0d3582ff213f17f566a68520b80bd",
+          "scl_sha256": "dc70fe5daaf2808399c8153a79dbcb9ac3ae4af288cb17a2dfad9fed3710210c",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+          "max_component_error": 9.237840856851642e-10,
+          "version": "4.10.0.1"
+        },
+        {
+          "job_id": "3d9b98a90fa94def87e16d23c2f61455",
+          "pid": 32040,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "bfcdc467a7adf7dd31339aab498d2fa0aab7a05cf65f6e6723141d1123d7c895",
+          "scl_sha256": "76ff9478db60a11293081d1ec5a6df9800bc3b469d683380b55c4e44115a9733",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+          "max_component_error": 9.297950482461959e-10,
+          "version": "4.10.0.1"
+        },
+        {
+          "job_id": "2b3c1bf473aa48ba9403d842ec98b850",
+          "pid": 3892,
+          "engine_status": "unverified",
+          "row_count": 50,
+          "raw_sha256": "2b331f0d7286b0b2943c156e4b07c8004e381eec1648b46a19894e9d908e5f1a",
+          "scl_sha256": "4299eb7e3b21b485b5633acbfb43647dd81308672df356e75354d46edb01a344",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+          "max_component_error": 4.5729255018084336e-10,
+          "version": "4.10.0.1"
+        }
+      ],
+      "report_sha256": "ac92a57050bdff6a511eddb9486a8cfefeeaf8863fc05a63449dd4744ca4dee4"
+    },
+    {
+      "case": "shot-411",
+      "source_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da",
+      "family": "solid",
+      "part_id": null,
+      "state": 16,
+      "time": 70.02789652944806,
+      "selector": "mid",
+      "point": 1,
+      "active": 5050,
+      "deleted": 614,
+      "metrics": {
+        "principal_1": {
+          "max_abs_error": 1.8568385162787138e-09,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.005770912123233404,
+              "id": 1669,
+              "state": 16
+            },
+            "max": {
+              "value": 0.018036787385941368,
+              "id": 1722,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_2": {
+          "max_abs_error": 8.664526318646892e-10,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.008063263537052348,
+              "id": 2912,
+              "state": 16
+            },
+            "max": {
+              "value": 0.010283925719684882,
+              "id": 1561,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_3": {
+          "max_abs_error": 9.234649937100992e-10,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.014397398248279271,
+              "id": 173,
+              "state": 16
+            },
+            "max": {
+              "value": 0.005097463781163598,
+              "id": 1681,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "von_mises": {
+          "max_abs_error": 1.8364546515436952e-09,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": 3.601636143939994e-05,
+              "id": 305,
+              "state": 16
+            },
+            "max": {
+              "value": 0.01781219129349309,
+              "id": 1722,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "triaxiality": {
+          "max_abs_error": 1.073093591763552e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -1.606733225022748,
+              "id": 1255,
+              "state": 16
+            },
+            "max": {
+              "value": 3.649946541553872,
+              "id": 1681,
+              "state": 16
+            }
+          },
+          "units": "1"
+        },
+        "lode_parameter": {
+          "max_abs_error": 1.761027405011717e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.9997364794227424,
+              "id": 1741,
+              "state": 16
+            },
+            "max": {
+              "value": 0.9928578291979994,
+              "id": 497,
+              "state": 16
+            }
+          },
+          "units": "1"
+        },
+        "lode_angle_rad": {
+          "max_abs_error": 8.648075822126344e-08,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": 0.00011411527293641543,
+              "id": 1741,
+              "state": 16
+            },
+            "max": {
+              "value": 1.0440993784956805,
+              "id": 497,
+              "state": 16
+            }
+          },
+          "units": "rad"
+        },
+        "lode_angle_parameter": {
+          "max_abs_error": 1.6516608192240767e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.9940829260011599,
+              "id": 497,
+              "state": 16
+            },
+            "max": {
+              "value": 0.9997820558827587,
+              "id": 1741,
+              "state": 16
+            }
+          },
+          "units": "1"
+        }
+      },
+      "scalar_jobs": [
+        "9a959e5da57c4a4f9295934ec2beebe0",
+        "987342c6568b4d0f94480f73d4c4fa25",
+        "dfdf2ea6bda24b47b44bb45725ba616e",
+        "e5e79f47b9db47b8bd62ee3083201b61",
+        "9df0bbc830f54da9b5bd0a831c673a89",
+        "b32b175cee1d4815bbb8f69037f5e5f8",
+        "e8710b48891d40ec8a948ed2ffa1edd8",
+        "848afa3e5c0f42269adb2175590a3b81",
+        "5cfb8d1fd2884865a1ae4ba3162375b2",
+        "7d4fe8fbdc4f4481a249f8db0c962c21"
+      ],
+      "tensor_jobs": [
+        "75f4b9f6e6424d699d449d22d3201df1"
+      ],
+      "native": [
+        {
+          "job_id": "a1d9dc30644841149fae820dfc5b7c41",
+          "pid": 34404,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "b61002bddbece51daf2a754332cd9c0008cad8e785a7d3b43c8b6eb5a7f32733",
+          "scl_sha256": "3b60c62b76081fb18658161bb40f5684a809eb6b83832b7bd65bfdeb5996cc83",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+          "max_component_error": 9.185813967110823e-10,
+          "version": "4.11.0.1"
+        },
+        {
+          "job_id": "3ff918bb45654c6bbba6ee1f46fffc8f",
+          "pid": 34172,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "ec305aea995e862c3b6f518f1c43a09cd0e50c3a65bc7874cedc73133651df50",
+          "scl_sha256": "f29d35637846eab460a52656951f5e4627936e1ccf8cc48f9e5df6f9533e1c71",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+          "max_component_error": 1.7748099517822524e-09,
+          "version": "4.11.0.1"
+        },
+        {
+          "job_id": "92cab6d45b5f4e99ae9530b5e562193b",
+          "pid": 32024,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "7831acbec7a3df910bd9560f452dbf37a9e2eb274827beb07a8a82595b6450c7",
+          "scl_sha256": "1d009061beec7fb1046d5d92b0e48e19d2f40e5ffef44e0622960c8871464c57",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+          "max_component_error": 9.234512963335328e-10,
+          "version": "4.11.0.1"
+        },
+        {
+          "job_id": "d810e1691d514bf59aaad27c7083f2b0",
+          "pid": 31716,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "272e18a95321e8785463a327e96374fd1ae0d3582ff213f17f566a68520b80bd",
+          "scl_sha256": "dc70fe5daaf2808399c8153a79dbcb9ac3ae4af288cb17a2dfad9fed3710210c",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+          "max_component_error": 9.237840856851642e-10,
+          "version": "4.11.0.1"
+        },
+        {
+          "job_id": "aba3b2b9ffc44c1597b20d96182017b9",
+          "pid": 31832,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "bfcdc467a7adf7dd31339aab498d2fa0aab7a05cf65f6e6723141d1123d7c895",
+          "scl_sha256": "76ff9478db60a11293081d1ec5a6df9800bc3b469d683380b55c4e44115a9733",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+          "max_component_error": 9.297950482461959e-10,
+          "version": "4.11.0.1"
+        },
+        {
+          "job_id": "67e05145ca7e429bb329469e37d1bb5e",
+          "pid": 13332,
+          "engine_status": "unverified",
+          "row_count": 50,
+          "raw_sha256": "2b331f0d7286b0b2943c156e4b07c8004e381eec1648b46a19894e9d908e5f1a",
+          "scl_sha256": "4299eb7e3b21b485b5633acbfb43647dd81308672df356e75354d46edb01a344",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+          "max_component_error": 4.5729255018084336e-10,
+          "version": "4.11.0.1"
+        }
+      ],
+      "report_sha256": "3deed03cf9fa22a597bf031f6c1089e0648305bf47dc8bba9de5515bf3636bd1"
+    },
+    {
+      "case": "shot-412",
+      "source_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da",
+      "family": "solid",
+      "part_id": null,
+      "state": 16,
+      "time": 70.02789652944806,
+      "selector": "mid",
+      "point": 1,
+      "active": 5050,
+      "deleted": 614,
+      "metrics": {
+        "principal_1": {
+          "max_abs_error": 1.8568385162787138e-09,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.005770912123233404,
+              "id": 1669,
+              "state": 16
+            },
+            "max": {
+              "value": 0.018036787385941368,
+              "id": 1722,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_2": {
+          "max_abs_error": 8.664526318646892e-10,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.008063263537052348,
+              "id": 2912,
+              "state": 16
+            },
+            "max": {
+              "value": 0.010283925719684882,
+              "id": 1561,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_3": {
+          "max_abs_error": 9.234649937100992e-10,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.014397398248279271,
+              "id": 173,
+              "state": 16
+            },
+            "max": {
+              "value": 0.005097463781163598,
+              "id": 1681,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "von_mises": {
+          "max_abs_error": 1.8364546515436952e-09,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": 3.601636143939994e-05,
+              "id": 305,
+              "state": 16
+            },
+            "max": {
+              "value": 0.01781219129349309,
+              "id": 1722,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "triaxiality": {
+          "max_abs_error": 1.073093591763552e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -1.606733225022748,
+              "id": 1255,
+              "state": 16
+            },
+            "max": {
+              "value": 3.649946541553872,
+              "id": 1681,
+              "state": 16
+            }
+          },
+          "units": "1"
+        },
+        "lode_parameter": {
+          "max_abs_error": 1.761027405011717e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.9997364794227424,
+              "id": 1741,
+              "state": 16
+            },
+            "max": {
+              "value": 0.9928578291979994,
+              "id": 497,
+              "state": 16
+            }
+          },
+          "units": "1"
+        },
+        "lode_angle_rad": {
+          "max_abs_error": 8.648075822126344e-08,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": 0.00011411527293641543,
+              "id": 1741,
+              "state": 16
+            },
+            "max": {
+              "value": 1.0440993784956805,
+              "id": 497,
+              "state": 16
+            }
+          },
+          "units": "rad"
+        },
+        "lode_angle_parameter": {
+          "max_abs_error": 1.6516608192240767e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.9940829260011599,
+              "id": 497,
+              "state": 16
+            },
+            "max": {
+              "value": 0.9997820558827587,
+              "id": 1741,
+              "state": 16
+            }
+          },
+          "units": "1"
+        }
+      },
+      "scalar_jobs": [
+        "0eaf201e155d45b9a1f17086f31b64c9",
+        "399bcee399b7454aba17a861e9a41257",
+        "ddd019387edc4925947dd976c2a2ce66",
+        "a9532f7420eb4fa8a8547e2077e3a418",
+        "9bdaafad233940efac3029e680ea5c9e",
+        "f53371c1b22a4984a348b311d5a5c12d",
+        "96e89917e5ac4c91a2c441bd19fa4b10",
+        "6f175b5967f045f4be7d1626207d14ef",
+        "037339a8ad28483889df4edb58a34ae1",
+        "969467076181485d9b1b17e42ca2d090"
+      ],
+      "tensor_jobs": [
+        "509069ec10e54e4f9280903e146ad280"
+      ],
+      "native": [
+        {
+          "job_id": "3f0d0c6de09549deb3cf85f02ce2665d",
+          "pid": 4920,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "b61002bddbece51daf2a754332cd9c0008cad8e785a7d3b43c8b6eb5a7f32733",
+          "scl_sha256": "3b60c62b76081fb18658161bb40f5684a809eb6b83832b7bd65bfdeb5996cc83",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+          "max_component_error": 9.185813967110823e-10,
+          "version": "4.12.0.1"
+        },
+        {
+          "job_id": "9ee51e2005114247b907c99b75ea4ed4",
+          "pid": 17688,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "ec305aea995e862c3b6f518f1c43a09cd0e50c3a65bc7874cedc73133651df50",
+          "scl_sha256": "f29d35637846eab460a52656951f5e4627936e1ccf8cc48f9e5df6f9533e1c71",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+          "max_component_error": 1.7748099517822524e-09,
+          "version": "4.12.0.1"
+        },
+        {
+          "job_id": "e1517a82b942436f92b6f4ac6fd779e3",
+          "pid": 35752,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "7831acbec7a3df910bd9560f452dbf37a9e2eb274827beb07a8a82595b6450c7",
+          "scl_sha256": "1d009061beec7fb1046d5d92b0e48e19d2f40e5ffef44e0622960c8871464c57",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+          "max_component_error": 9.234512963335328e-10,
+          "version": "4.12.0.1"
+        },
+        {
+          "job_id": "85fb27e314324c0682fa76d3121ab3a3",
+          "pid": 28804,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "272e18a95321e8785463a327e96374fd1ae0d3582ff213f17f566a68520b80bd",
+          "scl_sha256": "dc70fe5daaf2808399c8153a79dbcb9ac3ae4af288cb17a2dfad9fed3710210c",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+          "max_component_error": 9.237840856851642e-10,
+          "version": "4.12.0.1"
+        },
+        {
+          "job_id": "f0bef16ab80941568b7a8e21ad979ee8",
+          "pid": 32784,
+          "engine_status": "unverified",
+          "row_count": 1000,
+          "raw_sha256": "bfcdc467a7adf7dd31339aab498d2fa0aab7a05cf65f6e6723141d1123d7c895",
+          "scl_sha256": "76ff9478db60a11293081d1ec5a6df9800bc3b469d683380b55c4e44115a9733",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+          "max_component_error": 9.297950482461959e-10,
+          "version": "4.12.0.1"
+        },
+        {
+          "job_id": "ad456af321b74513970caaf013ff488a",
+          "pid": 34904,
+          "engine_status": "unverified",
+          "row_count": 50,
+          "raw_sha256": "2b331f0d7286b0b2943c156e4b07c8004e381eec1648b46a19894e9d908e5f1a",
+          "scl_sha256": "4299eb7e3b21b485b5633acbfb43647dd81308672df356e75354d46edb01a344",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+          "max_component_error": 4.5729255018084336e-10,
+          "version": "4.12.0.1"
+        }
+      ],
+      "report_sha256": "c95d61ea58b1ba3c9dc5abfce9e5feebc0a28ee6c992a4960280212c65076d29"
+    },
+    {
+      "case": "check02",
+      "source_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "family": "shell",
+      "part_id": 3000,
+      "state": 22,
+      "time": 0.10000019520521164,
+      "selector": "outer",
+      "point": 5,
+      "active": 8,
+      "deleted": 0,
+      "metrics": {
+        "principal_1": {
+          "max_abs_error": 1.1368683772161603e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 84.61660456691698,
+              "id": 24,
+              "state": 22
+            },
+            "max": {
+              "value": 405.55575361135357,
+              "id": 26,
+              "state": 22
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_2": {
+          "max_abs_error": 1.7053025658242404e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -2.015970582631625,
+              "id": 24,
+              "state": 22
+            },
+            "max": {
+              "value": 108.0056813109609,
+              "id": 26,
+              "state": 22
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_3": {
+          "max_abs_error": 1.3922196728799463e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -30.727008535242625,
+              "id": 28,
+              "state": 22
+            },
+            "max": {
+              "value": -1.6694940329153916,
+              "id": 17,
+              "state": 22
+            }
+          },
+          "units": "as_stored"
+        },
+        "von_mises": {
+          "max_abs_error": 5.684341886080802e-14,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 89.19235682457766,
+              "id": 24,
+              "state": 22
+            },
+            "max": {
+              "value": 364.9637691244603,
+              "id": 26,
+              "state": 22
+            }
+          },
+          "units": "as_stored"
+        },
+        "triaxiality": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 0.28279123195379907,
+              "id": 24,
+              "state": 22
+            },
+            "max": {
+              "value": 0.4675276205700574,
+              "id": 26,
+              "state": 22
+            }
+          },
+          "units": "1"
+        },
+        "lode_parameter": {
+          "max_abs_error": 2.220446049250313e-15,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -0.8925990382728433,
+              "id": 24,
+              "state": 22
+            },
+            "max": {
+              "value": -0.4613537073079337,
+              "id": 26,
+              "state": 22
+            }
+          },
+          "units": "1"
+        },
+        "lode_angle_rad": {
+          "max_abs_error": 2.4147350785597155e-15,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 0.04775279974348312,
+              "id": 24,
+              "state": 22
+            },
+            "max": {
+              "value": 0.2632802036678406,
+              "id": 26,
+              "state": 22
+            }
+          },
+          "units": "rad"
+        },
+        "lode_angle_parameter": {
+          "max_abs_error": 4.6629367034256575e-15,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 0.4971718500162665,
+              "id": 26,
+              "state": 22
+            },
+            "max": {
+              "value": 0.9087988704921672,
+              "id": 24,
+              "state": 22
+            }
+          },
+          "units": "1"
+        }
+      },
+      "scalar_jobs": [
+        "92438bac1aa645c8a8ba7a9a969cd9a9",
+        "997a8c04f4d24757a50b137e9ebe50d4",
+        "5a2ec52f8bb34c5787713e030d5400ce",
+        "41e0494d5a294810a0164e943102a5c7",
+        "0d25564a53874c2e9715e71228aea252",
+        "18e362fd999042ca8d47691763a0ff17",
+        "e25fe80c9030426992d8425b209dbefe",
+        "978edb4119484eca9509c88d0fb54292",
+        "105ebaae6b0a450a8ca9c5d9c44589ac",
+        "6211d18119ed4556bdb5d8812ae57d54"
+      ],
+      "tensor_jobs": [
+        "6f9e7f377f0449b298a93e0b4b8cf5cc",
+        "3ca34c78927e4bbd81386fefd70cf17e",
+        "abcdcb11d16048ada1024c6563719886",
+        "9433269128c14ce3bd98fb38b73482fa",
+        "f458b3d9d3e64f3996eb10da2edf56c6"
+      ],
+      "native": [
+        {
+          "job_id": "9445fe2600ed4f1596c83b6b22386cf1",
+          "pid": 31192,
+          "engine_status": "unverified",
+          "row_count": 8,
+          "raw_sha256": "25289a716c567e472589dca5822ec138f1c4bd028cd6cd3172a0756ea9b1c7d2",
+          "scl_sha256": "f3b0750e0980ca801fcad522f62a05968b70f6284b40f3c53384aaf4fafe9aad",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "max_component_error": 0.0,
+          "version": "4.13.0.1"
+        }
+      ],
+      "report_sha256": "250fc3937230b738cba9408cbd21c046cd18ef6b269d383cab25fb0e3ab2c9f4"
+    },
+    {
+      "case": "solid02",
+      "source_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "family": "solid",
+      "part_id": 1000,
+      "state": 22,
+      "time": 0.10000019520521164,
+      "selector": "1",
+      "point": 1,
+      "active": 8,
+      "deleted": 0,
+      "metrics": {
+        "principal_1": {
+          "max_abs_error": 1.9895196601282805e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -52.27092468671808,
+              "id": 11,
+              "state": 22
+            },
+            "max": {
+              "value": 407.847632027665,
+              "id": 12,
+              "state": 22
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_2": {
+          "max_abs_error": 1.6342482922482304e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -245.7963051317728,
+              "id": 11,
+              "state": 22
+            },
+            "max": {
+              "value": 189.59536547546517,
+              "id": 12,
+              "state": 22
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_3": {
+          "max_abs_error": 1.1368683772161603e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -415.7468876131499,
+              "id": 11,
+              "state": 22
+            },
+            "max": {
+              "value": 32.60100027472005,
+              "id": 3,
+              "state": 22
+            }
+          },
+          "units": "as_stored"
+        },
+        "von_mises": {
+          "max_abs_error": 5.684341886080802e-14,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 181.346473720081,
+              "id": 8,
+              "state": 22
+            },
+            "max": {
+              "value": 334.6189565148714,
+              "id": 12,
+              "state": 22
+            }
+          },
+          "units": "as_stored"
+        },
+        "triaxiality": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -0.755358761194721,
+              "id": 11,
+              "state": 22
+            },
+            "max": {
+              "value": 0.6176585506607555,
+              "id": 12,
+              "state": 22
+            }
+          },
+          "units": "1"
+        },
+        "lode_parameter": {
+          "max_abs_error": 1.2628786905111156e-15,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -0.5639012838801374,
+              "id": 2,
+              "state": 22
+            },
+            "max": {
+              "value": 0.6493663004208777,
+              "id": 7,
+              "state": 22
+            }
+          },
+          "units": "1"
+        },
+        "lode_angle_rad": {
+          "max_abs_error": 1.1102230246251565e-15,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 0.2088527211826785,
+              "id": 2,
+              "state": 22
+            },
+            "max": {
+              "value": 0.8822921249208745,
+              "id": 7,
+              "state": 22
+            }
+          },
+          "units": "rad"
+        },
+        "lode_angle_parameter": {
+          "max_abs_error": 2.220446049250313e-15,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -0.6850538351865103,
+              "id": 7,
+              "state": 22
+            },
+            "max": {
+              "value": 0.6011206845469999,
+              "id": 2,
+              "state": 22
+            }
+          },
+          "units": "1"
+        }
+      },
+      "scalar_jobs": [
+        "2d42df814ba349eea955989fc8a9c68a",
+        "01965ad297a744b7a9000b525d2e8f5a",
+        "f1fbb757bdab4751be2ec36be38fd021",
+        "eca93fa835d448bbaf90df983ec93389",
+        "d6c74d573fdd468bb44f146172f935ae",
+        "682b3757d9824ba5bdc88377e6f6c2c9",
+        "0b9513725bc24793af4223982ebac3ed",
+        "3cf157771eaa47729609665fff57ca28",
+        "95861233c59348079039046c9e319ef5",
+        "8f88af72b5d94e29a84551b39bb2479e"
+      ],
+      "tensor_jobs": [
+        "4ec30683e5f844cf829d70c545f138e1",
+        "ff73597e36fd4d7a8d97d273a4486f87",
+        "d739400cbb3d43d18816f6307e378c34",
+        "6223c6fa638b4b09bd5cc7740213d7b9",
+        "9fe2a0ab909643398fc63211d0274d08",
+        "b0007d6b7aeb4a47a94f826b0cd85e7c",
+        "4fc9538e3b01441eba35e02b38244165",
+        "022f4411543c4220a006379bfa86860c"
+      ],
+      "native": [
+        {
+          "job_id": "0edd0d4829f04bc7bcf80e13966c0c79",
+          "pid": 34480,
+          "engine_status": "unverified",
+          "row_count": 8,
+          "raw_sha256": "6c70df1abc7ef7de98075eccdedb832feafd0e74607676dd17a33f3f7d502441",
+          "scl_sha256": "08633cdfa27d40070e5ae1c27f4a403ccd1ad79852817d1e081b61f1ee9155fb",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "max_component_error": 0.0,
+          "version": "4.13.0.1"
+        }
+      ],
+      "report_sha256": "e2a7c6d788ba21e22363a1e0026fab45de00e4890e6dfa0c14c96defdfe6f68d"
+    },
+    {
+      "case": "uq02",
+      "source_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "family": "shell",
+      "part_id": null,
+      "state": 40,
+      "time": 38.0006103515625,
+      "selector": "mid",
+      "point": 1,
+      "active": 75,
+      "deleted": 0,
+      "metrics": {
+        "principal_1": {
+          "max_abs_error": 5.3637514351931315e-17,
+          "undefined": 0,
+          "extrema": {
+            "count": 75,
+            "min": {
+              "value": 1.1314177309888807e-06,
+              "id": 71,
+              "state": 40
+            },
+            "max": {
+              "value": 0.005592066905196142,
+              "id": 70,
+              "state": 40
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_2": {
+          "max_abs_error": 5.251434866387211e-17,
+          "undefined": 0,
+          "extrema": {
+            "count": 75,
+            "min": {
+              "value": -0.0012089206075741698,
+              "id": 71,
+              "state": 40
+            },
+            "max": {
+              "value": 0.0025100698703762205,
+              "id": 75,
+              "state": 40
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_3": {
+          "max_abs_error": 8.84980023291293e-18,
+          "undefined": 0,
+          "extrema": {
+            "count": 75,
+            "min": {
+              "value": -0.011416742216855465,
+              "id": 68,
+              "state": 40
+            },
+            "max": {
+              "value": -2.0815241550880748e-05,
+              "id": 5,
+              "state": 40
+            }
+          },
+          "units": "as_stored"
+        },
+        "von_mises": {
+          "max_abs_error": 1.734723475976807e-18,
+          "undefined": 0,
+          "extrema": {
+            "count": 75,
+            "min": {
+              "value": 3.258146484642422e-05,
+              "id": 5,
+              "state": 40
+            },
+            "max": {
+              "value": 0.010927515939384725,
+              "id": 65,
+              "state": 40
+            }
+          },
+          "units": "as_stored"
+        },
+        "triaxiality": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "undefined": 0,
+          "extrema": {
+            "count": 75,
+            "min": {
+              "value": -0.4019193345344589,
+              "id": 71,
+              "state": 40
+            },
+            "max": {
+              "value": 0.32323088120921406,
+              "id": 58,
+              "state": 40
+            }
+          },
+          "units": "1"
+        },
+        "lode_parameter": {
+          "max_abs_error": 4.340972026284362e-14,
+          "undefined": 0,
+          "extrema": {
+            "count": 75,
+            "min": {
+              "value": -0.9708000065517453,
+              "id": 51,
+              "state": 40
+            },
+            "max": {
+              "value": 0.9959588630976844,
+              "id": 47,
+              "state": 40
+            }
+          },
+          "units": "1"
+        },
+        "lode_angle_rad": {
+          "max_abs_error": 1.127986593019159e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 75,
+            "min": {
+              "value": 0.01273625905205921,
+              "id": 51,
+              "state": 40
+            },
+            "max": {
+              "value": 1.045445919731955,
+              "id": 47,
+              "state": 40
+            }
+          },
+          "units": "rad"
+        },
+        "lode_angle_parameter": {
+          "max_abs_error": 2.1538326677728037e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 75,
+            "min": {
+              "value": -0.9966546303271218,
+              "id": 47,
+              "state": 40
+            },
+            "max": {
+              "value": 0.9756755369843906,
+              "id": 51,
+              "state": 40
+            }
+          },
+          "units": "1"
+        }
+      },
+      "scalar_jobs": [
+        "3d1af7096c6a410ca1831fe3c1d9d60d",
+        "d1736b187a04429ab4a6351677d2b38f",
+        "259720835b7e422a85b163ab28ece52c",
+        "4d274cfcfb2f4f6d9d6ad0d5d2170505",
+        "f1339b1f359648b9b0cc77deac1e8e00",
+        "5ae1fc370cc74f26a5c8d440b878164f",
+        "8851c0cf56f7460ca8d3dbf645f98ad5",
+        "e4b23da353ad4038b58cf11981e154e5",
+        "6946d443c0d8450ca3540e24a3da4c52",
+        "f3debeab46a745db835fdc9b40bd455e"
+      ],
+      "tensor_jobs": [
+        "1cc91a9cb1ed4c928fb772f326f97c0e",
+        "296a5c895d234f6e99b874c57fde3e22",
+        "63b08e51f82c4a048feacc2d4839a2e0"
+      ],
+      "native": [
+        {
+          "job_id": "f37d64babd684a5cad46cef89ac11ea7",
+          "pid": 33016,
+          "engine_status": "unverified",
+          "row_count": 75,
+          "raw_sha256": "6e8fa32c27102cfd8f76b56d1155a3e1a110cabaf8cbecab164697728754ee46",
+          "scl_sha256": "b1a1726375ae1fd94ebc99002fdf114abce7478ac4c0ccbf4d723e149e241e76",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "max_component_error": 0.0,
+          "version": "4.13.0.1"
+        }
+      ],
+      "report_sha256": "a1c8b0954475d80eefb3923f808355461b0591410fb98f198b15f8a850413ef1"
+    },
+    {
+      "case": "ord413",
+      "source_sha256": "13ba995317a44c718fa451c0394ee947e2eacef34aa09599258db13e56427749",
+      "family": "shell",
+      "part_id": 3000,
+      "state": 7,
+      "time": 100.0,
+      "selector": "outer",
+      "point": 5,
+      "active": 8,
+      "deleted": 0,
+      "metrics": {
+        "principal_1": {
+          "max_abs_error": 1.1368683772161603e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 70.74872045208679,
+              "id": 24,
+              "state": 7
+            },
+            "max": {
+              "value": 357.98759332833475,
+              "id": 26,
+              "state": 7
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_2": {
+          "max_abs_error": 1.887379141862766e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -1.0155090440569348,
+              "id": 31,
+              "state": 7
+            },
+            "max": {
+              "value": 79.89059865836688,
+              "id": 17,
+              "state": 7
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_3": {
+          "max_abs_error": 1.8474111129762605e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -22.911752645900574,
+              "id": 28,
+              "state": 7
+            },
+            "max": {
+              "value": -1.7304564507248192,
+              "id": 17,
+              "state": 7
+            }
+          },
+          "units": "as_stored"
+        },
+        "von_mises": {
+          "max_abs_error": 5.684341886080802e-14,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 74.1357870518524,
+              "id": 24,
+              "state": 7
+            },
+            "max": {
+              "value": 326.6474039443262,
+              "id": 26,
+              "state": 7
+            }
+          },
+          "units": "as_stored"
+        },
+        "triaxiality": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 0.28858212424352553,
+              "id": 24,
+              "state": 7
+            },
+            "max": {
+              "value": 0.4450750029494154,
+              "id": 17,
+              "state": 7
+            }
+          },
+          "units": "1"
+        },
+        "lode_parameter": {
+          "max_abs_error": 3.6637359812630166e-15,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -0.8967497513746565,
+              "id": 21,
+              "state": 7
+            },
+            "max": {
+              "value": -0.5461941672062822,
+              "id": 26,
+              "state": 7
+            }
+          },
+          "units": "1"
+        },
+        "lode_angle_rad": {
+          "max_abs_error": 5.578870698741412e-15,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 0.045861113188035006,
+              "id": 21,
+              "state": 7
+            },
+            "max": {
+              "value": 0.21812380667096942,
+              "id": 26,
+              "state": 7
+            }
+          },
+          "units": "rad"
+        },
+        "lode_angle_parameter": {
+          "max_abs_error": 1.0658141036401503e-14,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 0.5834142155475314,
+              "id": 26,
+              "state": 7
+            },
+            "max": {
+              "value": 0.9124117256851279,
+              "id": 21,
+              "state": 7
+            }
+          },
+          "units": "1"
+        }
+      },
+      "scalar_jobs": [
+        "880842b06e3b40aeb704cc5d9efed9cf",
+        "ab1ea5413c80430590a5a2a1dcd10c24",
+        "9e688bc6ec7c4e039f45e8f7004a9130",
+        "1d4a4850d64244129f658fd546e3bca6",
+        "b59e29ccdf814ad284ce303c304a5470",
+        "b29925fd92ad41bca86cd774463c2d0c",
+        "a57fe3e311aa4dc092af732a71acd182",
+        "832c4d6b52ec4970b3cf040a6828ac6c",
+        "679a5f83a0024c2c9680cf90edfad576",
+        "b78d0d4a64ec42abbde30ed7dc900327"
+      ],
+      "tensor_jobs": [
+        "b0fb898d3ab14ae983a6bf32132de61d",
+        "194fdeccb3e34abaa888174cf3f137e5",
+        "53f05eac1a954d73aece173c03f2ee1e",
+        "b20c0f401faa499686ee92636bfea073",
+        "e3e7015d78a7427a97631b58b13ba912"
+      ],
+      "native": [
+        {
+          "job_id": "cb5fdc74f71e4e79b00ebe33141be471",
+          "pid": 34040,
+          "engine_status": "unverified",
+          "row_count": 8,
+          "raw_sha256": "f006eb2e5cff059e3fa99f66677ff8a8a76af9b41c54dfa0c3643233b06c243f",
+          "scl_sha256": "9eadecf48642be6133e232a85a59489ec292cf6c1aa944c6075affeefd8465f3",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "max_component_error": 0.0,
+          "version": "4.13.0.1"
+        }
+      ],
+      "report_sha256": "949116d454c62f5f01205aa01767558708d3e48f7b0ace82f1b21ddb6c5a2156"
+    },
+    {
+      "case": "bolt413",
+      "source_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "family": "shell",
+      "part_id": 20,
+      "state": 102,
+      "time": 5.00006628036499,
+      "selector": "mid",
+      "point": 1,
+      "active": 556,
+      "deleted": 0,
+      "metrics": {
+        "principal_1": {
+          "max_abs_error": 5.91107024439097e-16,
+          "undefined": 0,
+          "extrema": {
+            "count": 556,
+            "min": {
+              "value": 0.0015644233673842126,
+              "id": 200408,
+              "state": 102
+            },
+            "max": {
+              "value": 0.3450137967755249,
+              "id": 200018,
+              "state": 102
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_2": {
+          "max_abs_error": 7.87071908434642e-14,
+          "undefined": 0,
+          "extrema": {
+            "count": 556,
+            "min": {
+              "value": -0.012574205323478962,
+              "id": 200414,
+              "state": 102
+            },
+            "max": {
+              "value": 0.04892220996218489,
+              "id": 200543,
+              "state": 102
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_3": {
+          "max_abs_error": 7.864417630380925e-14,
+          "undefined": 0,
+          "extrema": {
+            "count": 556,
+            "min": {
+              "value": -0.24425848682346996,
+              "id": 200009,
+              "state": 102
+            },
+            "max": {
+              "value": -2.526126657632165e-07,
+              "id": 200216,
+              "state": 102
+            }
+          },
+          "units": "as_stored"
+        },
+        "von_mises": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "undefined": 0,
+          "extrema": {
+            "count": 556,
+            "min": {
+              "value": 0.020401441827670456,
+              "id": 200323,
+              "state": 102
+            },
+            "max": {
+              "value": 0.32760301480332144,
+              "id": 200018,
+              "state": 102
+            }
+          },
+          "units": "as_stored"
+        },
+        "triaxiality": {
+          "max_abs_error": 1.6653345369377348e-16,
+          "undefined": 0,
+          "extrema": {
+            "count": 556,
+            "min": {
+              "value": -0.3327997012612954,
+              "id": 200408,
+              "state": 102
+            },
+            "max": {
+              "value": 0.42047521879017974,
+              "id": 200368,
+              "state": 102
+            }
+          },
+          "units": "1"
+        },
+        "lode_parameter": {
+          "max_abs_error": 1.7534862450929722e-12,
+          "undefined": 0,
+          "extrema": {
+            "count": 556,
+            "min": {
+              "value": -0.9998378769685561,
+              "id": 200216,
+              "state": 102
+            },
+            "max": {
+              "value": 0.9730198226380582,
+              "id": 200294,
+              "state": 102
+            }
+          },
+          "units": "1"
+        },
+        "lode_angle_rad": {
+          "max_abs_error": 2.2847222161045955e-12,
+          "undefined": 0,
+          "extrema": {
+            "count": 556,
+            "min": {
+              "value": 7.020417872301297e-05,
+              "id": 200216,
+              "state": 102
+            },
+            "max": {
+              "value": 1.0354359982162882,
+              "id": 200294,
+              "state": 102
+            }
+          },
+          "units": "rad"
+        },
+        "lode_angle_parameter": {
+          "max_abs_error": 4.363509553684253e-12,
+          "undefined": 0,
+          "extrema": {
+            "count": 556,
+            "min": {
+              "value": -0.9775370884569585,
+              "id": 200294,
+              "state": 102
+            },
+            "max": {
+              "value": 0.9998659198951663,
+              "id": 200216,
+              "state": 102
+            }
+          },
+          "units": "1"
+        }
+      },
+      "scalar_jobs": [
+        "02141a9301424cfabaaab7ef477ff358",
+        "266db04d89024010a0f58cbf670c9291",
+        "3154c47ff23345c584e14c99cc531b90",
+        "5e784619aaf54022a53351b49fdc406a",
+        "a0a07e40be4e4ae788620d75cfc92e6a",
+        "83216bfba022400c90be0db144bf961e",
+        "4556342bad9942a6b1a5e5e543a8e181",
+        "bd6dd6d79500400c894649d878241023",
+        "f973671e3c264b2c8cc9a8a71bbdaea5",
+        "eca1118bbebe45e79ebabf909105be15"
+      ],
+      "tensor_jobs": [
+        "dbad807a82bc4dbf8ea5a7daea1a4848",
+        "91101376bb00484989a7862059a3e614",
+        "9ce0621b3de641548c257a1ab373305f"
+      ],
+      "native": [
+        {
+          "job_id": "9f71392771144d50b265750872b0beee",
+          "pid": 36392,
+          "engine_status": "unverified",
+          "row_count": 556,
+          "raw_sha256": "9c3b59c41e24827e2472d878189aed96e46f125010c9b2f06306fe7736d739ee",
+          "scl_sha256": "5e42f04d4d245696613090794914f1f9a1de08077a2883e2cab3e181ee844096",
+          "command_sha256": "60f64464c254d6540379f9f48ad89149c12ea6cd4bd21287dc5c1301a50adad8",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "max_component_error": 0.0,
+          "version": "4.13.0.1"
+        }
+      ],
+      "report_sha256": "3644c439a4094add0efe661666fa69f1e08e23f5272ef57f48e97a63772a29d3"
+    }
+  ],
+  "published_order_only": {
+    "check_solid_metrics.py": "65cee2931540b8afb8c0274dbf568a255a63c67e16a4fc06d748d87e7b308193"
+  }
+}
