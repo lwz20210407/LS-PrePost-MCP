@@ -124,10 +124,33 @@ def execute_prepared(service, prepared, model, file_type, graphics, session_id, 
     return service.execute_native_program(prepared["job_id"],prepared["data"]["sha256"],model,file_type,graphics,launch_mode=launch_mode)
 
 
+def _installed_launch_modes(recipe, installed):
+    """Select exact file-resource observations. Never extrapolate a version or consult the aggregate."""
+    version = installed.get("file_version") if installed.get("version_source") == "file_version_resource" else None
+    modes = {"file_version": version}
+    for launch, key in (("c", "c_nographics"), ("runc", "runc")):
+        observed = recipe.execution_modes[key].get("by_version")
+        state = observed.get(version) if version and isinstance(observed, dict) else None
+        modes[launch] = state if state in ("verified", "failed") else "unverified"
+    return modes
+
+
+def _check_recipe_mode(recipe, installed, launch_mode):
+    modes = _installed_launch_modes(recipe, installed)
+    if launch_mode not in ("c", "runc") or modes[launch_mode] != "failed":
+        return
+    other = "runc" if launch_mode == "c" else "c"
+    message = (f"Recipe {recipe.id} has a recorded failure for LS-PrePost file_version={modes['file_version']}, "
+               f"launch_mode={launch_mode!r}. Native execution was not started.")
+    if modes[other] == "verified":
+        message += f" The verified alternative requires explicitly selecting launch_mode={other!r}."
+    raise ValueError(message)
+
+
 class RecipeTools:
     def find_recipe(self, query: str = "", task_id: str | None = None, channel: str | None = None, limit: StrictInt = 20,
                     include_candidates: bool = False) -> list[dict]:
-        """Find recipes by keyword, task ID or language with exact verification scope. include_candidates also lists installed templates/filters and model: host keyword recipes with real parameter contracts. model: candidates provide a source-version-pinned reference, use channel=keyword/backend=keyword/L1, and make no native-version claim."""
+        """Find recipes by ID, keyword, task ID or language. An exact bundled ID query adds installed_launch_modes with c/runc evidence for the installed file_version only. A failed mode is blocked before launch. include_candidates also lists installed templates/filters and model: host keyword recipes with real parameter contracts. model: candidates provide a source-version-pinned reference, use channel=keyword/backend=keyword/L1, and make no native-version claim."""
         if type(limit) is not int or not 1 <= limit <= 50:
             raise ValueError("Recipe limit must be 1..50")
         if type(include_candidates) is not bool:
@@ -145,10 +168,19 @@ class RecipeTools:
             if task_id and recipe.task_id != task_id or channel and recipe.channel != channel:
                 continue
             score = len(wanted & set(terms(recipe.name + " " + recipe.description + " " + " ".join(recipe.tags))))
+            exact = path.is_relative_to(ROOT) and query.strip().casefold() == recipe.id
+            if exact:
+                score = len(wanted) + 1
             if wanted and not score:
                 continue
             row = recipe.model_dump(mode="json")
             row.update(reference=recipe.id if path.is_relative_to(ROOT) else str(path), tier="T2" if verified else "candidate")
+            if exact:
+                try:
+                    installed = profile(self.settings.executable)
+                except (OSError, ValueError):
+                    installed = {}  # Discovery is also available offline.
+                row["installed_launch_modes"] = _installed_launch_modes(recipe, installed)
             hits.append((score,row))
         if include_candidates:
             from ..model_recipes import candidates as model_candidates
@@ -172,7 +204,7 @@ class RecipeTools:
     def run_recipe(self, recipe: str, parameters: dict | None = None, model: str | None = None,
                    file_type: Literal["keyword", "d3plot"] = "keyword", session_id: str | None = None,
                    launch_mode: Literal["c", "runc"] = "c") -> dict:
-        """Validate and run a bundled ID, authorized YAML/JSON path, installed: reference or model: host recipe. Use a discovered model:id@hash to pin its contract; a bare model:id explicitly selects latest. model: requires explicit units/IDs and a keyword model, rejects sessions/runc/d3plot, and submits one atomic edit_keywords transaction without native execution. Installed templates take values, required units and Boolean native_check (default false); filters require a keyword model and no parameters. Return JobResult with source identity and verification scope."""
+        """Batch mode rejects an exact recorded bundled recipe failure without switching launch modes. Validate and run a bundled ID, authorized YAML/JSON path, installed: reference or model: host recipe. Use a discovered model:id@hash to pin its contract; a bare model:id explicitly selects latest. model: requires explicit units/IDs and a keyword model, rejects sessions/runc/d3plot, and submits one atomic edit_keywords transaction without native execution. Installed templates take values, required units and Boolean native_check (default false); filters require a keyword model and no parameters. Return JobResult with source identity and verification scope."""
         if isinstance(recipe, str) and recipe.startswith("model:"):
             from ..model_recipes import run as run_model_recipe
 
@@ -197,6 +229,8 @@ class RecipeTools:
         if spec.input_kind != "any" and actual_kind != spec.input_kind:
             raise ValueError("Recipe has not been verified for this model kind")
         values = validate_parameters(spec.parameters,parameters)
+        if context == "batch" and (bundled or source.is_relative_to(ROOT)):
+            _check_recipe_mode(spec, profile(self.settings.executable), launch_mode)
         before = identities["definition"]
         template_identity = identities["template"]["sha256"]
         rendered = render_cfile(code,values) if spec.channel == "cfile" else render(code,numeric_parameters(values)) if spec.channel in ("command","scl") else code

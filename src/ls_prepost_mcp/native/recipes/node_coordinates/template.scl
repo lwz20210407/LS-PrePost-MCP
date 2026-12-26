@@ -1,17 +1,40 @@
 /*LS-SCRIPT*/
 define:
 void main(void){
-Int n,i,k; Int *ids=NULL; Float *x=NULL,*y=NULL,*z=NULL,*sums=NULL; FILE *fp;
-n=SCLGetDataCenterInt("num_nodes");
-ids=malloc(n*sizeof(Int)); x=malloc(n*sizeof(Float)); y=malloc(n*sizeof(Float)); z=malloc(n*sizeof(Float));
-sums=malloc(n*sizeof(Float));
-k=SCLGetDataCenterIntArray("node_ids",&ids,0,0);
-k=SCLGetDataCenterFloatArray("node_x",NODE,0,&x);
-k=SCLGetDataCenterFloatArray("node_y",NODE,0,&y);
-k=SCLGetDataCenterFloatArray("node_z",NODE,0,&z);
-fp=fopen("nodes.csv","w"); fprintf(fp,"id,x,y,z,sum\n");
-for(i=0;i<n;i=i+1){sums[i]=x[i]+y[i]+z[i];}
-for(i=0;i<n;i=i+1){fprintf(fp,"%d,%.9g,%.9g,%.9g,%.9g\n",ids[i],x[i],y[i],z[i],sums[i]);}
-fclose(fp); free(ids);free(x);free(y);free(z);free(sums);
+  Int n,i,uid,ok=1;
+  Float *x=NULL,*y=NULL,*z=NULL;
+  Float total;
+  FILE *fp;
+  n=SCLGetDataCenterInt("num_nodes");
+  if(n<1 || n>2147483647/sizeof(Float))return;
+  x=malloc(n*sizeof(Float));y=malloc(n*sizeof(Float));z=malloc(n*sizeof(Float));
+  if(x==NULL || y==NULL || z==NULL)ok=0;
+  if(ok){
+    if(SCLGetDataCenterFloatArray("node_x",NODE,0,&x)!=n)ok=0;
+    if(SCLGetDataCenterFloatArray("node_y",NODE,0,&y)!=n)ok=0;
+    if(SCLGetDataCenterFloatArray("node_z",NODE,0,&z)!=n)ok=0;
+  }
+  if(ok){
+    for(i=0;i<n;i=i+1){
+      uid=SCLGetUserId(i,NODE);
+      total=x[i]+y[i]+z[i];
+      if(uid<=0 || total!=total || total-total!=0)ok=0;
+    }
+  }
+  if(ok){
+    fp=fopen("nodes.csv","w");
+    if(fp!=NULL){
+      fprintf(fp,"id,x,y,z,sum\n");
+      for(i=0;i<n;i=i+1){
+        uid=SCLGetUserId(i,NODE);
+        total=x[i]+y[i]+z[i];
+        fprintf(fp,"%d,%.9g,%.9g,%.9g,%.9g\n",uid,x[i],y[i],z[i],total);
+      }
+      fclose(fp);
+    }
+  }
+  if(x!=NULL)free(x);
+  if(y!=NULL)free(y);
+  if(z!=NULL)free(z);
 }
 main();

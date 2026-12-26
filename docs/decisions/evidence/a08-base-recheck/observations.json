@@ -1,0 +1,2372 @@
+{
+  "schema_version": 1,
+  "fixture": {
+    "d3plot": "08e29edab83a10901589cf5e20714bed8a019cc69a7b93e6cba08d5c231d58c1",
+    "d3plot01": "f928ad97b3293bb3b52d669ad491e4831fbdc1d9681b06ec5883b4aca2dc74b5",
+    "input.k": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43"
+  },
+  "history": {
+    "evidence.json": "e08cfd0916a27b49e389595878b34b5a57816d8dc55709e135da724a38bf6f7e",
+    "report.md": "c4a453b91dd22579eb43ed70411b9c899816fc23e1acb56dfa1a5382bc5e2080"
+  },
+  "original": {
+    "definitions": {
+      "box_mesh": {
+        "template_sha256": "00a5d4cde827ba408c3234409acafdc25bd76f08fe46b4c50d6b14889557c9e7",
+        "template_lf_sha256": "afc24d0289d4c959c8768341943d204755d47a02f4d127a1728505640624debf",
+        "definition_sha256": "0d7acad2270ad042717ca0396686c9a8c783bdf830b8d5537a54d9f853c1c67f",
+        "channel": "cfile"
+      },
+      "model_inventory": {
+        "template_sha256": "540ae26c1ac6c574f9e14ac50bfe49c2f7afb28418a10b64f9a89502ab9cdbf7",
+        "template_lf_sha256": "da931afc62f3a6129710ba4fe036ed8cc312baf5eaaca4cd977a21ec37ec5f2b",
+        "definition_sha256": "bd045a418be0be50e7709eca71188e0d988efeaa93e537ea2ac8ca273430dc4c",
+        "channel": "python"
+      },
+      "node_coordinates": {
+        "template_sha256": "518592dc829eea53172a0e6482ca94d5c2e297e27192aec90622a2cae6fb7316",
+        "template_lf_sha256": "9dde6c2a7dd62cb38a33b92b36d6295c09840f091daec20b04b02b534d7bf052",
+        "definition_sha256": "787de3be8b990562b86a8197cbf255119fd80d3c5f2be426993ae885d49e66f7",
+        "channel": "scl"
+      },
+      "snapshot": {
+        "template_sha256": "bd47b1538c676abc570ab854f30d8083b5d6e11cb468a4dafe0d1ca4984dae8e",
+        "template_lf_sha256": "456829ef94f20fb9645a609110253db053dbd8ebd9e2c58e9a841c95410f243c",
+        "definition_sha256": "44693e8c5390934cff39fcc0cbefc1ee16cf47001bb3c1cc71cb4f48839ef305",
+        "channel": "cfile"
+      },
+      "translate_nodes": {
+        "template_sha256": "50bd65fa28e714013225884c387a290bb522dbe7e3f6d0f2fe2ac1471680955d",
+        "template_lf_sha256": "c2d073677a32f1629867f95177a3d8beb2e86b2035d60557ef420f614edf2d7b",
+        "definition_sha256": "b6280ecadf3f4971ff13c3bea33b601ca09aa113211d61447542f79789cb3ef0",
+        "channel": "cfile"
+      }
+    },
+    "runs": [
+      {
+        "file_version": "4.10.0.1",
+        "product_version": "4.10.0.1",
+        "fixed_file_version": "4.9.0.1",
+        "resource_conflict": true,
+        "configuration_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+        "report_sha256": "9d81a75a0ba8b88f899f1b0e13bd18d9f9a8793b7a458bda38c7b5c079f2785f",
+        "context_sha256": "e357e6f41aac85a110618646da3ea01a0169ba792cc881c7bbefb2b824f357c5",
+        "actual_git_head": "6101b1989e563b864760452e253db94e09db0b39",
+        "working_tree_dirty": false,
+        "source_snapshot_sha256": "86947fe726fc97f3d6d2ec9bf506fa0b42d2e6f8586d0ff412b35d420426897f",
+        "pytest_source_sha256": "b3506bb25b806935d950528e23f5a19e4065a1b5eb94d61ec785d5116c4a2757",
+        "exit_status": 0,
+        "rows": [
+          {
+            "job_id": "9d08d4b8b8ce4f0b93830a9af9676098",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "a7243e5a498ca4a5c685a3f86f44688f4a2fa0a165f6c7b2cdf11aae0f6c0cce",
+            "engine_sha256": "9e87a4bbc66702f9471f12d8a2e7dcde864fabfab03b5ef562ede3c6c850deae",
+            "commands_sha256": "081e6eb4c994a69f2539a73ace11ce9b063a96de3ada158663c56e88ea37b93e",
+            "case": "test_box_recipe_uses_supplied_dimensions",
+            "recipe": "box_mesh",
+            "parameters": {
+              "width": 5,
+              "height": 1.5,
+              "depth": 2.25
+            },
+            "source_sha256": "57c278c36ac39e38a2f536da11c34326dd0a8bf0c81234a32895df899226559a",
+            "recipe_result_sha256": "9310a57799c806e34798afe2964dedc21a7769af278d7a9cc32809990945fa57",
+            "status": "succeeded",
+            "input_sha256": null,
+            "counts": {
+              "nodes": 8,
+              "elements": 1,
+              "states": 1
+            },
+            "artifact": {
+              "name": "box.k",
+              "sha256": "d4b888a6cf0581abd295600e0b2a6c68badba41345c32f828f36ee5e1d5dad58",
+              "size": 1220
+            },
+            "checks": {
+              "corners": 8,
+              "hex8": 1,
+              "dimensions": [
+                5,
+                1.5,
+                2.25
+              ]
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "edc453c9b4784a3dbd572abbdb5fe407",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "55ee2c4ffa74f6f0fa5be701a74d35a25050ae9fa474403e5f15899cd214f994",
+            "engine_sha256": "23d515aaa8c3bd844188b4a2a05f76e052f0a0b991398abd0f0cf1d78158c441",
+            "commands_sha256": "8477783dc0c1cb09eff97f3558430b05a9c36593930a2772d90c31b76bb0f07c",
+            "case": "test_builtin_recipe[box_mesh]",
+            "recipe": "box_mesh",
+            "parameters": {
+              "width": 2,
+              "height": 3,
+              "depth": 4
+            },
+            "source_sha256": "35c95491d95ff8f3b53ef73ccf5c1d17268ba1d64e16b78a125864d9699737a6",
+            "recipe_result_sha256": "6ca290be36f854a2938bb2d493cc4b2d5e79e33803efc5f1767edc12d907b7c4",
+            "status": "succeeded",
+            "input_sha256": null,
+            "counts": {
+              "nodes": 8,
+              "elements": 1,
+              "states": 1
+            },
+            "artifact": {
+              "name": "box.k",
+              "sha256": "b2efded45928742f1268a94760c5aacd273085af29a365ff3d814a05269eda74",
+              "size": 1220
+            },
+            "checks": {
+              "corners": 8,
+              "hex8": 1,
+              "dimensions": [
+                2,
+                3,
+                4
+              ]
+            },
+            "reopen": {
+              "job_id": "ddc05dccb2964fb39aa61d60b7503104",
+              "mode": "c",
+              "returncode": 0,
+              "timed_out": false,
+              "diagnostic_count": 0,
+              "job_sha256": "4dd4ddad74f48593be905080d6f41b8b58aabc94fe3ea7213da11393bb67386e",
+              "engine_sha256": "1076e1770d01806c5f005669f12a4f66672ca5932672d6c77f2039593b33bbb1",
+              "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+              "counts": {
+                "nodes": 8,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "python_version": "3.10.13",
+              "input_sha256": "b2efded45928742f1268a94760c5aacd273085af29a365ff3d814a05269eda74"
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "3a8e2531af0e4c11b140ac469a6a8bc3",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "a9229076ae9bef12bea30b2a42c9d7e37edab674647c9f8ba168c2bda5994893",
+            "engine_sha256": "3780da5a30d059c34c7a46fabe7af8fea67ce54bb2aae05325888dcf89faace6",
+            "commands_sha256": "93d703d8aa3b44457863fe40b71ab0b0de98a23ecfbeb1149bea22e98a266edf",
+            "case": "test_builtin_recipe[model_inventory]",
+            "recipe": "model_inventory",
+            "parameters": {},
+            "source_sha256": "574ec5c4eb2e2d33be745c13036db3430f722b1f9bc6d96eed43dd3cba91b2f3",
+            "recipe_result_sha256": "65c9e78bed0f6d8dbfed08012ed03d3876b11ecf678ee0259ed7d5a16f7254b1",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "inventory.json",
+              "sha256": "45761add4ad77c2f44792c6b14dc76501d3576bb9596fe498bfb7c3c0800f550",
+              "size": 52
+            },
+            "checks": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1,
+              "parts": 2
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "124cd1ff7d014d08ba24b6b7ca1c5327",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "42d68dc92a3317d1706c796e1c9452b2c01a6b8a77310e2182f3c59f68611bd3",
+            "engine_sha256": "7b21a90fc24a9eb842f4523b70e00d8582fd39359bd0b3e353cbd9be905e112f",
+            "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+            "case": "test_builtin_recipe[node_coordinates]",
+            "recipe": "node_coordinates",
+            "parameters": {},
+            "source_sha256": "9dde6c2a7dd62cb38a33b92b36d6295c09840f091daec20b04b02b534d7bf052",
+            "recipe_result_sha256": "c0a68feb33f65724a8458378d6e832e29168f001aa7106fd8e91259793d3c3cf",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "nodes.csv",
+              "sha256": "0b4ba6e8a63003d25503cc47fcef8d8e583886e682c88d1da2bf694c80816be5",
+              "size": 110
+            },
+            "checks": {
+              "rows": 8,
+              "fields": [
+                "id",
+                "x",
+                "y",
+                "z",
+                "sum"
+              ]
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "47b1591259134bfb9375c15ce8e336fa",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "325ac1f6b685a2daa800585a4ca975d438522a2b5bf390cda9b7214d4acef818",
+            "engine_sha256": "7f068dea5738f3b7038fbe409bec9edf8501e5f2b2fb8c71c60cc12cde3b1d6f",
+            "commands_sha256": "f8eae45813a6374f1306d65b7e00ddcdf27d1a765bb8681b3e53537ff1e76d4b",
+            "case": "test_builtin_recipe[snapshot]",
+            "recipe": "snapshot",
+            "parameters": {},
+            "source_sha256": "bd47b1538c676abc570ab854f30d8083b5d6e11cb468a4dafe0d1ca4984dae8e",
+            "recipe_result_sha256": "61f22a7b91b7601f4839c5025979d953e6e719e5c4efc79218b8cb80a988e209",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "image.png",
+              "sha256": "bf7bbbaeb13c2bb1640544c4fbbe2294187242fefa4177d3191825fa5e4fcd1d",
+              "size": 64929
+            },
+            "checks": {
+              "pixels": [
+                3300,
+                2550
+              ],
+              "nonconstant_rgb": true
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "1e7a9db71c2342488ad196b0c99bc91b",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "2a096011847894c0e7b76064be410c6d43bb1a57118ad2208b5b51894c2132be",
+            "engine_sha256": "b4c81210742551023d8db6eae31b123888e0eb10827ee21628c7a294a8071953",
+            "commands_sha256": "56e846d01250d86a1d7d707c2b661452547fea2d46e34db352d80609dfb04d9b",
+            "case": "test_builtin_recipe[translate_nodes]",
+            "recipe": "translate_nodes",
+            "parameters": {
+              "dx": 1,
+              "dy": 2,
+              "dz": 3
+            },
+            "source_sha256": "82fc1f2dc4dbd85a3861985291641db771a88f0b116c0bee29fb0095c2f84164",
+            "recipe_result_sha256": "a3541ef17d63b5bb88dceff31a52328febac3ad9c4aaa0bccc179dda91f96b5c",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "translated.k",
+              "sha256": "aad24d65ebf1380a464f7ad213de9687ed7713e06d262e5ae17d0cf4e9d1d604",
+              "size": 2240
+            },
+            "checks": {
+              "checked_nodes": 8,
+              "checked_shells": 3,
+              "delta": [
+                1,
+                2,
+                3
+              ]
+            },
+            "reopen": {
+              "job_id": "6b8a668c0b524e23ade71e91ae600aac",
+              "mode": "c",
+              "returncode": 0,
+              "timed_out": false,
+              "diagnostic_count": 0,
+              "job_sha256": "28cdea3d20787890595c55d01d595d265f0e174475165968692edfd5ed73ba5e",
+              "engine_sha256": "7b018b8f77fefb50c30ec337513f15269972d528244ecda9bea6454460a430b9",
+              "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+              "counts": {
+                "nodes": 8,
+                "elements": 3,
+                "states": 1
+              },
+              "parts": [
+                7,
+                42
+              ],
+              "python_version": "3.10.13",
+              "input_sha256": "aad24d65ebf1380a464f7ad213de9687ed7713e06d262e5ae17d0cf4e9d1d604"
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "ea561f144deb4567b39a9cc91e00dfa3",
+            "mode": "runc",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "09b9285620a1b83fc2cff70d9a22c66ef5a6ad8084d262a0098106bfe642bb58",
+            "engine_sha256": "7da4f53004efaaa61326c35da0af0b0e29b168b097b276ed1e2edd29f10a713c",
+            "commands_sha256": "8477783dc0c1cb09eff97f3558430b05a9c36593930a2772d90c31b76bb0f07c",
+            "case": "test_recipe_runc_capability[box_mesh]",
+            "recipe": "box_mesh",
+            "parameters": {
+              "width": 2,
+              "height": 3,
+              "depth": 4
+            },
+            "source_sha256": "35c95491d95ff8f3b53ef73ccf5c1d17268ba1d64e16b78a125864d9699737a6",
+            "recipe_result_sha256": "25047bfdb04f5bd5aa84ca26ae074b4552de6c8b5094d89f0b122ebe532273c0",
+            "status": "succeeded",
+            "input_sha256": null,
+            "counts": {
+              "nodes": 8,
+              "elements": 1,
+              "states": 1
+            },
+            "artifact": {
+              "name": "box.k",
+              "sha256": "b2c75edfeb6ce35e9550d96bd02e0f1d1b87c49eb9aa36f560f4ab70b4a3e642",
+              "size": 1220
+            },
+            "checks": {
+              "corners": 8,
+              "hex8": 1,
+              "dimensions": [
+                2,
+                3,
+                4
+              ]
+            },
+            "reopen": {
+              "job_id": "274edb2e437943a3a7b04bfa1c5d61dd",
+              "mode": "c",
+              "returncode": 0,
+              "timed_out": false,
+              "diagnostic_count": 0,
+              "job_sha256": "6fba9a8a4326d7e8ebcafbbf933c5f1b5caf8a742e2baf01b4d4ec2c4c429de3",
+              "engine_sha256": "205c61b27100e1ac616a238d32feea05e42a25c2f8dda283bd762078c85990bd",
+              "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+              "counts": {
+                "nodes": 8,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "python_version": "3.10.13",
+              "input_sha256": "b2c75edfeb6ce35e9550d96bd02e0f1d1b87c49eb9aa36f560f4ab70b4a3e642"
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "7e58e370cace4aceaa17b600ab4b5139",
+            "mode": "runc",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "328786e515f30b9a4c85f752bf4afdd1658121305d2ea01f31d11b81e86a3190",
+            "engine_sha256": "80f1a35c84e616fd485aa888c5d20bccae6ca3af3076f6bf5cd4e52c93fae16f",
+            "commands_sha256": "93d703d8aa3b44457863fe40b71ab0b0de98a23ecfbeb1149bea22e98a266edf",
+            "case": "test_recipe_runc_capability[model_inventory]",
+            "recipe": "model_inventory",
+            "parameters": {},
+            "source_sha256": "574ec5c4eb2e2d33be745c13036db3430f722b1f9bc6d96eed43dd3cba91b2f3",
+            "recipe_result_sha256": "f167b2ac1f4074f6312e2372342c8e0c7be09efc0fa47a48dc673d9a9f83ae30",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "inventory.json",
+              "sha256": "45761add4ad77c2f44792c6b14dc76501d3576bb9596fe498bfb7c3c0800f550",
+              "size": 52
+            },
+            "checks": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1,
+              "parts": 2
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "cdd12af5134e441ab71187d331fcddb9",
+            "mode": "runc",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "6f5e3dc951ba3a02bc2a9fc05c12358635f9f41fb9f47773cd28142602089e3d",
+            "engine_sha256": "08772cf80a3c73efc25c5040424bd2cbf551e87ed96bea87bd59e6976857e6f2",
+            "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+            "case": "test_recipe_runc_capability[node_coordinates]",
+            "recipe": "node_coordinates",
+            "parameters": {},
+            "source_sha256": "9dde6c2a7dd62cb38a33b92b36d6295c09840f091daec20b04b02b534d7bf052",
+            "recipe_result_sha256": "a7b2a3bae470b3d803bf07a37f686cd7e6635b6360833cf91fcf7afad8cadef7",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "nodes.csv",
+              "sha256": "0b4ba6e8a63003d25503cc47fcef8d8e583886e682c88d1da2bf694c80816be5",
+              "size": 110
+            },
+            "checks": {
+              "rows": 8,
+              "fields": [
+                "id",
+                "x",
+                "y",
+                "z",
+                "sum"
+              ]
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "5477f63c73eb49b2b55cdc1f254a8962",
+            "mode": "runc",
+            "returncode": 3221225725,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "eef230465aa3113e44355588ecbd97253e626818203b47dac7da210d441dcab7",
+            "engine_sha256": "5088ca87225b2e7f90d781ea12040ae9e0c974f951ed35cec32e95bde850c586",
+            "commands_sha256": "f8eae45813a6374f1306d65b7e00ddcdf27d1a765bb8681b3e53537ff1e76d4b",
+            "case": "test_recipe_runc_capability[snapshot]",
+            "recipe": "snapshot",
+            "parameters": {},
+            "source_sha256": "bd47b1538c676abc570ab854f30d8083b5d6e11cb468a4dafe0d1ca4984dae8e",
+            "recipe_result_sha256": "4eed71e2683624e53aaf0b49535ca8b6e46e5d10f9f24dfb0ffe17b720e6d4c6",
+            "status": "failed",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "error_type": "RuntimeError",
+            "completion_file": false,
+            "output_file": false,
+            "pytest_status": "evidence_only"
+          },
+          {
+            "job_id": "1bb723e17f6040c7be81104d9cc400c2",
+            "mode": "runc",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "1cc42a973269d5ff340b060370e9dc06e9bc9a243d85cbff99511d21a1bf8517",
+            "engine_sha256": "5defa0eaddf75c38e1513bc3de7b7a903b8f973503ef14ca8ee15243d21d6482",
+            "commands_sha256": "56e846d01250d86a1d7d707c2b661452547fea2d46e34db352d80609dfb04d9b",
+            "case": "test_recipe_runc_capability[translate_nodes]",
+            "recipe": "translate_nodes",
+            "parameters": {
+              "dx": 1,
+              "dy": 2,
+              "dz": 3
+            },
+            "source_sha256": "82fc1f2dc4dbd85a3861985291641db771a88f0b116c0bee29fb0095c2f84164",
+            "recipe_result_sha256": "605df6ef0e877998eff4b63ea6244e70cfd1cba8813d17e849117f8c584091c1",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "translated.k",
+              "sha256": "c95bf55fa8e12ae114bb14f9bad526bbb57e9deb90dbdb457cc9aca346e768ce",
+              "size": 2240
+            },
+            "checks": {
+              "checked_nodes": 8,
+              "checked_shells": 3,
+              "delta": [
+                1,
+                2,
+                3
+              ]
+            },
+            "reopen": {
+              "job_id": "ccd2af7d30964ac58567f6cdd0ca6b8c",
+              "mode": "c",
+              "returncode": 0,
+              "timed_out": false,
+              "diagnostic_count": 0,
+              "job_sha256": "89eb246c3e5154034b4acd2f5001723de1c345f8ad09add0362b0c44bcd85f45",
+              "engine_sha256": "3e7cf1b1408c832b0bd246c92350c68e4a5c7d69157353cb29c98e3a504278e9",
+              "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+              "counts": {
+                "nodes": 8,
+                "elements": 3,
+                "states": 1
+              },
+              "parts": [
+                7,
+                42
+              ],
+              "python_version": "3.10.13",
+              "input_sha256": "c95bf55fa8e12ae114bb14f9bad526bbb57e9deb90dbdb457cc9aca346e768ce"
+            },
+            "pytest_status": "passed"
+          }
+        ]
+      },
+      {
+        "file_version": "4.11.0.1",
+        "product_version": "4.11.0.1",
+        "fixed_file_version": "4.9.0.1",
+        "resource_conflict": true,
+        "configuration_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+        "report_sha256": "bda90fed8d962e55df22399a7fd555985b07d8f7b7ab697d046bcec006ef5de3",
+        "context_sha256": "e357e6f41aac85a110618646da3ea01a0169ba792cc881c7bbefb2b824f357c5",
+        "actual_git_head": "6101b1989e563b864760452e253db94e09db0b39",
+        "working_tree_dirty": false,
+        "source_snapshot_sha256": "86947fe726fc97f3d6d2ec9bf506fa0b42d2e6f8586d0ff412b35d420426897f",
+        "pytest_source_sha256": "b3506bb25b806935d950528e23f5a19e4065a1b5eb94d61ec785d5116c4a2757",
+        "exit_status": 1,
+        "rows": [
+          {
+            "job_id": "4e84f59f14d446f5b05645ca47ff9114",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "7e8c4c92e4589063d7bd1dcdaab2b02e930b37e479e12ae7dab2894aa03cdf51",
+            "engine_sha256": "d067aed74a7b87badcb95eda855a9c79dbf9e4e11baca3ba15c788e7e417c42a",
+            "commands_sha256": "081e6eb4c994a69f2539a73ace11ce9b063a96de3ada158663c56e88ea37b93e",
+            "case": "test_box_recipe_uses_supplied_dimensions",
+            "recipe": "box_mesh",
+            "parameters": {
+              "width": 5,
+              "height": 1.5,
+              "depth": 2.25
+            },
+            "source_sha256": "57c278c36ac39e38a2f536da11c34326dd0a8bf0c81234a32895df899226559a",
+            "recipe_result_sha256": "8232d5ec889d04afc8996b0371f98af0dc2ff21fd26feb45c3ca2ba9f85fc5e8",
+            "status": "succeeded",
+            "input_sha256": null,
+            "counts": {
+              "nodes": 8,
+              "elements": 1,
+              "states": 1
+            },
+            "artifact": {
+              "name": "box.k",
+              "sha256": "6b2075c707e9bbd6eeaa2f719ccb371f0f8acd9a985fa0c08002f2dfd2b0873f",
+              "size": 1227
+            },
+            "checks": {
+              "corners": 8,
+              "hex8": 1,
+              "dimensions": [
+                5,
+                1.5,
+                2.25
+              ]
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "97c368ee5000403e8d408e57cb92d70e",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "e3db29bb201aafa3d14a7e8dd65a94831ee75175ed690ca302d03595a6a1ace2",
+            "engine_sha256": "96cbd2f5c0665a6be8b0de60a2b1261db1135240c278165a166a5cc7436821c9",
+            "commands_sha256": "8477783dc0c1cb09eff97f3558430b05a9c36593930a2772d90c31b76bb0f07c",
+            "case": "test_builtin_recipe[box_mesh]",
+            "recipe": "box_mesh",
+            "parameters": {
+              "width": 2,
+              "height": 3,
+              "depth": 4
+            },
+            "source_sha256": "35c95491d95ff8f3b53ef73ccf5c1d17268ba1d64e16b78a125864d9699737a6",
+            "recipe_result_sha256": "e9a2815c88000f8bfd91900edd6d5e8dac620d884cfcdde66a7cdb388cbea1ec",
+            "status": "succeeded",
+            "input_sha256": null,
+            "counts": {
+              "nodes": 8,
+              "elements": 1,
+              "states": 1
+            },
+            "artifact": {
+              "name": "box.k",
+              "sha256": "f1ccc9df1a8d00c3eda7567d5c133ffe05985bde58fa07899de926682ae9bbc0",
+              "size": 1227
+            },
+            "checks": {
+              "corners": 8,
+              "hex8": 1,
+              "dimensions": [
+                2,
+                3,
+                4
+              ]
+            },
+            "reopen": {
+              "job_id": "391cb0cb6d4343a49d937a3c258d4e09",
+              "mode": "c",
+              "returncode": 0,
+              "timed_out": false,
+              "diagnostic_count": 0,
+              "job_sha256": "6387e4cb35be11d3e25bee3ad4962646d0fdf23d0f6f3e5bd5ff58029c1b24ae",
+              "engine_sha256": "28fa83fe3d950f9c16c4cf376131333331ea4957ee5b4ffda3ad54ecdd293807",
+              "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+              "counts": {
+                "nodes": 8,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "python_version": "3.10.13",
+              "input_sha256": "f1ccc9df1a8d00c3eda7567d5c133ffe05985bde58fa07899de926682ae9bbc0"
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "007da9e899d34c4c825aafefc63d4207",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "8f13b53f1eb262e8fb4a1c3e185e5565fee7e10917a0ed71f8cb8c9182bd0a96",
+            "engine_sha256": "f40a548a46c12b4734bb174fcce8f1c4554fe270e17010f79c5243fddc6c58a4",
+            "commands_sha256": "93d703d8aa3b44457863fe40b71ab0b0de98a23ecfbeb1149bea22e98a266edf",
+            "case": "test_builtin_recipe[model_inventory]",
+            "recipe": "model_inventory",
+            "parameters": {},
+            "source_sha256": "574ec5c4eb2e2d33be745c13036db3430f722b1f9bc6d96eed43dd3cba91b2f3",
+            "recipe_result_sha256": "54f9d41fd04b68911a217fca408f86ace41b091f7fc87dc5707db163024bf9f2",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "inventory.json",
+              "sha256": "45761add4ad77c2f44792c6b14dc76501d3576bb9596fe498bfb7c3c0800f550",
+              "size": 52
+            },
+            "checks": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1,
+              "parts": 2
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "1901df21627c4cdbbe9872f0f2794b88",
+            "mode": "c",
+            "returncode": 3221226356,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "ef8aa4b8c14ecd7c51805605ddd9b3f9cf7cc42c0874a419b9e2552bf8bb3699",
+            "engine_sha256": "0f651145cedf8a6d288d987e6bfc03a4858fc39f8140e7cc37aaa05a30eb67b2",
+            "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+            "case": "test_builtin_recipe[node_coordinates]",
+            "recipe": "node_coordinates",
+            "parameters": {},
+            "source_sha256": "9dde6c2a7dd62cb38a33b92b36d6295c09840f091daec20b04b02b534d7bf052",
+            "recipe_result_sha256": "74463a8609d2ae2b75bafed718d0049518e532b5e64af47fdb3d291edc4b280e",
+            "status": "failed",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "error_type": "RuntimeError",
+            "completion_file": false,
+            "output_file": false,
+            "pytest_status": "failed"
+          },
+          {
+            "job_id": "e14033b163b5432d82de3e332bf9af3a",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "240fab04d542678a1f2f61f5dc730e2cbed691dafa4b58a09b5852e047a565ca",
+            "engine_sha256": "60730a0ae6756368847fb34bced960eacbf3d9edd816287fe60ffcdf91d72fb9",
+            "commands_sha256": "f8eae45813a6374f1306d65b7e00ddcdf27d1a765bb8681b3e53537ff1e76d4b",
+            "case": "test_builtin_recipe[snapshot]",
+            "recipe": "snapshot",
+            "parameters": {},
+            "source_sha256": "bd47b1538c676abc570ab854f30d8083b5d6e11cb468a4dafe0d1ca4984dae8e",
+            "recipe_result_sha256": "5efc2420166f9081d18e762c0e6790b48694d433952c14fc779f3f965e7efcf2",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "image.png",
+              "sha256": "8e676ade7b024ed7f779d2b0d3a5cd0e2bd88c3d817b36ab469b37a90e784a45",
+              "size": 68511
+            },
+            "checks": {
+              "pixels": [
+                3300,
+                2550
+              ],
+              "nonconstant_rgb": true
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "9909d1673f7e4311a42da0e3ecb0acda",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "89052651b91991d6eaf9bb113d90c63f4405a2dbb402806c70d72e777fa3562b",
+            "engine_sha256": "5f8c8b6825261eae0146ba525c0f76300a9b99bc7d3c203237d2bdbb5559658c",
+            "commands_sha256": "56e846d01250d86a1d7d707c2b661452547fea2d46e34db352d80609dfb04d9b",
+            "case": "test_builtin_recipe[translate_nodes]",
+            "recipe": "translate_nodes",
+            "parameters": {
+              "dx": 1,
+              "dy": 2,
+              "dz": 3
+            },
+            "source_sha256": "82fc1f2dc4dbd85a3861985291641db771a88f0b116c0bee29fb0095c2f84164",
+            "recipe_result_sha256": "dbb7c0fcdda093d2dadb031166929bf7b74047bf989090db26e9deda23be6243",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "translated.k",
+              "sha256": "8d7d8476e68d5d69723e72d821743a3a591fa59b0a3223507fd5bd96a2005f2b",
+              "size": 2267
+            },
+            "checks": {
+              "checked_nodes": 8,
+              "checked_shells": 3,
+              "delta": [
+                1,
+                2,
+                3
+              ]
+            },
+            "reopen": {
+              "job_id": "895cb8e479f945d081d1d8380e973fc2",
+              "mode": "c",
+              "returncode": 0,
+              "timed_out": false,
+              "diagnostic_count": 0,
+              "job_sha256": "12dc6cdbcfec729f10de296a86e42079a82f001e124cdf81cb5ec041b8bbd1a4",
+              "engine_sha256": "43bc359cc6eb609dfabd40c8c07b425082876926dceaf1bd6ead08df2c06c072",
+              "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+              "counts": {
+                "nodes": 8,
+                "elements": 3,
+                "states": 1
+              },
+              "parts": [
+                7,
+                42
+              ],
+              "python_version": "3.10.13",
+              "input_sha256": "8d7d8476e68d5d69723e72d821743a3a591fa59b0a3223507fd5bd96a2005f2b"
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "7a3854e1ed834ce2b1dba38d8c85c578",
+            "mode": "runc",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "a95405a4b0d28e5645575b5dbb15ab5e4571493b568d503958692d6ea21bba54",
+            "engine_sha256": "b29648b0b3430e1416b214e152f85f4d11b41d14f77b2e34be2b133112150057",
+            "commands_sha256": "8477783dc0c1cb09eff97f3558430b05a9c36593930a2772d90c31b76bb0f07c",
+            "case": "test_recipe_runc_capability[box_mesh]",
+            "recipe": "box_mesh",
+            "parameters": {
+              "width": 2,
+              "height": 3,
+              "depth": 4
+            },
+            "source_sha256": "35c95491d95ff8f3b53ef73ccf5c1d17268ba1d64e16b78a125864d9699737a6",
+            "recipe_result_sha256": "234192a26febc95808125c38d9c762c359d80c19b542c87c5c7c36c5c3ff2ea4",
+            "status": "succeeded",
+            "input_sha256": null,
+            "counts": {
+              "nodes": 8,
+              "elements": 1,
+              "states": 1
+            },
+            "artifact": {
+              "name": "box.k",
+              "sha256": "052fac87b199c1116c08ba911982507bd195a0f0a0581b41a9f65929e2cce442",
+              "size": 1227
+            },
+            "checks": {
+              "corners": 8,
+              "hex8": 1,
+              "dimensions": [
+                2,
+                3,
+                4
+              ]
+            },
+            "reopen": {
+              "job_id": "d008f799a9dc40cd9aa21bbf30427e5c",
+              "mode": "c",
+              "returncode": 0,
+              "timed_out": false,
+              "diagnostic_count": 0,
+              "job_sha256": "33769e49bfb9d8d9928d3f54fce80cc1e8b23ff5cdd4e1dfc723cf05b17c5eab",
+              "engine_sha256": "08ef8e2219b0680e5b260d2f18d40154433004dd96fae4cc59dea8216fe0c29c",
+              "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+              "counts": {
+                "nodes": 8,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "python_version": "3.10.13",
+              "input_sha256": "052fac87b199c1116c08ba911982507bd195a0f0a0581b41a9f65929e2cce442"
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "327ecb6e4e3144048de307ba32cf4e2c",
+            "mode": "runc",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "3deb5468a47d6675797ce9ea627bd86a129a9bf84db1944f42d1a06f07f90a77",
+            "engine_sha256": "150e686c018aed8b8bf7d573ce5d4e9ad63db09a161efb638bd8fc9efc4a771e",
+            "commands_sha256": "93d703d8aa3b44457863fe40b71ab0b0de98a23ecfbeb1149bea22e98a266edf",
+            "case": "test_recipe_runc_capability[model_inventory]",
+            "recipe": "model_inventory",
+            "parameters": {},
+            "source_sha256": "574ec5c4eb2e2d33be745c13036db3430f722b1f9bc6d96eed43dd3cba91b2f3",
+            "recipe_result_sha256": "19b715d4057cf26b28aa63ba93b308a5492b38a81a888afb11653ec240bb3703",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "inventory.json",
+              "sha256": "45761add4ad77c2f44792c6b14dc76501d3576bb9596fe498bfb7c3c0800f550",
+              "size": 52
+            },
+            "checks": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1,
+              "parts": 2
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "1cf6e16b78ce4a47a2cf4c7b1a9ed223",
+            "mode": "runc",
+            "returncode": 3221226356,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "fc08ed9d278e829d918cec5717f4e2c0bc52c2630b3cb7aa57209dca38698e3e",
+            "engine_sha256": "74354a9863a8746a44b3d61f7555a21629a6bf867204eb630d8822e60ab0e99c",
+            "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+            "case": "test_recipe_runc_capability[node_coordinates]",
+            "recipe": "node_coordinates",
+            "parameters": {},
+            "source_sha256": "9dde6c2a7dd62cb38a33b92b36d6295c09840f091daec20b04b02b534d7bf052",
+            "recipe_result_sha256": "c8f903eb593f60484042f187c20af79f3ade2a370638d2499acf3a853f269e05",
+            "status": "failed",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "error_type": "RuntimeError",
+            "completion_file": false,
+            "output_file": false,
+            "pytest_status": "evidence_only"
+          },
+          {
+            "job_id": "5634ff01e33e44a09bde2e93ef7e0d87",
+            "mode": "runc",
+            "returncode": 3221225725,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "39f3bb63b691614966455fe92226c00e0f102c362a4d41cc372a9a16def8acf0",
+            "engine_sha256": "67e5ae51e100fcfff6556581b0dc14ff08e9b4a354c6e0be9731d8abf696fd6a",
+            "commands_sha256": "f8eae45813a6374f1306d65b7e00ddcdf27d1a765bb8681b3e53537ff1e76d4b",
+            "case": "test_recipe_runc_capability[snapshot]",
+            "recipe": "snapshot",
+            "parameters": {},
+            "source_sha256": "bd47b1538c676abc570ab854f30d8083b5d6e11cb468a4dafe0d1ca4984dae8e",
+            "recipe_result_sha256": "5ad7e006230a28f88fca6bd7df1b5f8ca1239b28531333d3bf79363b0acaee31",
+            "status": "failed",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "error_type": "RuntimeError",
+            "completion_file": false,
+            "output_file": false,
+            "pytest_status": "evidence_only"
+          },
+          {
+            "job_id": "e40ad9f8cc45487fbfe187174918a68e",
+            "mode": "runc",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "cb957a4ee7b326dc172d04f9664311b7ac00a16c78cf4eff7906ec551e07db02",
+            "engine_sha256": "203abf7f3b81c2416d94e5e5fdf44d730989527bfd155c58aea892d4a817aed9",
+            "commands_sha256": "56e846d01250d86a1d7d707c2b661452547fea2d46e34db352d80609dfb04d9b",
+            "case": "test_recipe_runc_capability[translate_nodes]",
+            "recipe": "translate_nodes",
+            "parameters": {
+              "dx": 1,
+              "dy": 2,
+              "dz": 3
+            },
+            "source_sha256": "82fc1f2dc4dbd85a3861985291641db771a88f0b116c0bee29fb0095c2f84164",
+            "recipe_result_sha256": "f2f23e1d76f2e6547654686d50d5aefc9509a910f0483ec27eccb199799d2d2e",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "translated.k",
+              "sha256": "13fe0892dfd56aeccf4e247f453b27fadddeec9444389c60d2639b5c469a45e4",
+              "size": 2267
+            },
+            "checks": {
+              "checked_nodes": 8,
+              "checked_shells": 3,
+              "delta": [
+                1,
+                2,
+                3
+              ]
+            },
+            "reopen": {
+              "job_id": "a317455302ee40ef87e412d8b2d669e7",
+              "mode": "c",
+              "returncode": 0,
+              "timed_out": false,
+              "diagnostic_count": 0,
+              "job_sha256": "bd4aa4db30ea587a77c83311032397c4f18b5199177b92f38144a2236bf4d485",
+              "engine_sha256": "d6d95fccbd9ee82ff00c2e478a872edad7e9b7c9170e82ebe05640556fb32776",
+              "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+              "counts": {
+                "nodes": 8,
+                "elements": 3,
+                "states": 1
+              },
+              "parts": [
+                7,
+                42
+              ],
+              "python_version": "3.10.13",
+              "input_sha256": "13fe0892dfd56aeccf4e247f453b27fadddeec9444389c60d2639b5c469a45e4"
+            },
+            "pytest_status": "passed"
+          }
+        ]
+      },
+      {
+        "file_version": "4.12.0.1",
+        "product_version": "4.12.0.1",
+        "fixed_file_version": "4.12.0.1",
+        "resource_conflict": false,
+        "configuration_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+        "report_sha256": "7bea3410292e845356a8ce86a76c945ef0269edcfe071812ccb2c6073783b10c",
+        "context_sha256": "e357e6f41aac85a110618646da3ea01a0169ba792cc881c7bbefb2b824f357c5",
+        "actual_git_head": "6101b1989e563b864760452e253db94e09db0b39",
+        "working_tree_dirty": false,
+        "source_snapshot_sha256": "86947fe726fc97f3d6d2ec9bf506fa0b42d2e6f8586d0ff412b35d420426897f",
+        "pytest_source_sha256": "b3506bb25b806935d950528e23f5a19e4065a1b5eb94d61ec785d5116c4a2757",
+        "exit_status": 1,
+        "rows": [
+          {
+            "job_id": "315b4631a17d43ad8a5aad803ae189a0",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "8d762807d8bb809918e2fe8340e8c0b9b77832b2c832544a24a512fd5c9fd23e",
+            "engine_sha256": "b9d2ec28bb31d1836825e0ea783014567398e41abc3b40489de8b94fc5708309",
+            "commands_sha256": "081e6eb4c994a69f2539a73ace11ce9b063a96de3ada158663c56e88ea37b93e",
+            "case": "test_box_recipe_uses_supplied_dimensions",
+            "recipe": "box_mesh",
+            "parameters": {
+              "width": 5,
+              "height": 1.5,
+              "depth": 2.25
+            },
+            "source_sha256": "57c278c36ac39e38a2f536da11c34326dd0a8bf0c81234a32895df899226559a",
+            "recipe_result_sha256": "209bb42cb5a89d84819706eb2f29e0741dff801d25831275c1214541a4bf30ab",
+            "status": "succeeded",
+            "input_sha256": null,
+            "counts": {
+              "nodes": 8,
+              "elements": 1,
+              "states": 1
+            },
+            "artifact": {
+              "name": "box.k",
+              "sha256": "b2604299b36165b82dcf43eb673aba2e63e8f9ab45024b4a6875eced66a00158",
+              "size": 1231
+            },
+            "checks": {
+              "corners": 8,
+              "hex8": 1,
+              "dimensions": [
+                5,
+                1.5,
+                2.25
+              ]
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "9888abbb8ddc49f19bf1c9fbcb01fe02",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "d5295688c961e9e6e798558d689fa94c50ea5aa3a9ddc61c923acec4cbec9362",
+            "engine_sha256": "29e14fdac1dcb3ef9c0e1aa96980cdfdd29aba97ade714bd9665a50ee3e81e98",
+            "commands_sha256": "8477783dc0c1cb09eff97f3558430b05a9c36593930a2772d90c31b76bb0f07c",
+            "case": "test_builtin_recipe[box_mesh]",
+            "recipe": "box_mesh",
+            "parameters": {
+              "width": 2,
+              "height": 3,
+              "depth": 4
+            },
+            "source_sha256": "35c95491d95ff8f3b53ef73ccf5c1d17268ba1d64e16b78a125864d9699737a6",
+            "recipe_result_sha256": "6687fef5061a093ac84674a054a70f786746d53d112ac6ea16120e11814e3ce0",
+            "status": "succeeded",
+            "input_sha256": null,
+            "counts": {
+              "nodes": 8,
+              "elements": 1,
+              "states": 1
+            },
+            "artifact": {
+              "name": "box.k",
+              "sha256": "9862fedc8a05ecfe1640a9d272de83b4a8adde5d3928fca139ee0551d4d93183",
+              "size": 1231
+            },
+            "checks": {
+              "corners": 8,
+              "hex8": 1,
+              "dimensions": [
+                2,
+                3,
+                4
+              ]
+            },
+            "reopen": {
+              "job_id": "5e756ce9653941edb2a0fa470b093c1f",
+              "mode": "c",
+              "returncode": 0,
+              "timed_out": false,
+              "diagnostic_count": 0,
+              "job_sha256": "5246b5ef353f349f5ac97baac6bffefe74b0241c5a1e8668020e67421c0bce97",
+              "engine_sha256": "63631602f78e738ad1c18d1be4b01dd29c8f91bced00f1ff553c9f4b6c55a881",
+              "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+              "counts": {
+                "nodes": 8,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "python_version": "3.10.14",
+              "input_sha256": "9862fedc8a05ecfe1640a9d272de83b4a8adde5d3928fca139ee0551d4d93183"
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "46592026a9aa41c595e4a86142c59d64",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "f481ac5510b256cf70c3c5081dd7de26832b0753720ef6383b644d7d5aedb133",
+            "engine_sha256": "220aa23fb5c542c1b7d8701de4b05b4b57cf62ec41ff6b9d0c247f9a5fc10b14",
+            "commands_sha256": "93d703d8aa3b44457863fe40b71ab0b0de98a23ecfbeb1149bea22e98a266edf",
+            "case": "test_builtin_recipe[model_inventory]",
+            "recipe": "model_inventory",
+            "parameters": {},
+            "source_sha256": "574ec5c4eb2e2d33be745c13036db3430f722b1f9bc6d96eed43dd3cba91b2f3",
+            "recipe_result_sha256": "f6e205c3f974162b2aebfc28cb70cde0c3a3904889ca22908381bb2d589abefb",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "inventory.json",
+              "sha256": "45761add4ad77c2f44792c6b14dc76501d3576bb9596fe498bfb7c3c0800f550",
+              "size": 52
+            },
+            "checks": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1,
+              "parts": 2
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "0843dc76d0c74c3d90d6e48b2a553431",
+            "mode": "c",
+            "returncode": 3221226356,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "52ca508a6a73039116c8158f29fdfb8a9be7071d33de6eddbd6f412a127fa27e",
+            "engine_sha256": "f801dfc4d4c5cb79a78d0fee9a4d361e34be2e9f9a0bd12babd7f123d9f2990f",
+            "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+            "case": "test_builtin_recipe[node_coordinates]",
+            "recipe": "node_coordinates",
+            "parameters": {},
+            "source_sha256": "9dde6c2a7dd62cb38a33b92b36d6295c09840f091daec20b04b02b534d7bf052",
+            "recipe_result_sha256": "29b72fb6a3ec7b4dd372a922293c1bf69991bd5e20464c5d8a3019fc11f8d397",
+            "status": "failed",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "error_type": "RuntimeError",
+            "completion_file": false,
+            "output_file": false,
+            "pytest_status": "failed"
+          },
+          {
+            "job_id": "500fec0c84f746dc9a1ab5d42938d533",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "8f426a3a461df83a64b42f9285f3e7639704afa4e68c8fcc962256a6b8aa512f",
+            "engine_sha256": "274235c06f120f0fefab8fabdbeeeba3c15c20f639f0c99b0e2abeef26d36304",
+            "commands_sha256": "f8eae45813a6374f1306d65b7e00ddcdf27d1a765bb8681b3e53537ff1e76d4b",
+            "case": "test_builtin_recipe[snapshot]",
+            "recipe": "snapshot",
+            "parameters": {},
+            "source_sha256": "bd47b1538c676abc570ab854f30d8083b5d6e11cb468a4dafe0d1ca4984dae8e",
+            "recipe_result_sha256": "88af92c1e9763d8cd8a43c8c7c7c77f92a54f78bf9ff5098e4dd586b5b16d339",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "image.png",
+              "sha256": "3fe2eb88bae96a1784075f57736d8354a2c80e1c3d1075048fe0197bc19e5ea6",
+              "size": 56140
+            },
+            "checks": {
+              "pixels": [
+                3300,
+                2550
+              ],
+              "nonconstant_rgb": true
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "65182712483f4fae9e69c8b001de8af3",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "58198c60b15d537b5534c3ed032e37e7f0f079142a7b136c9a40f30c2e826acb",
+            "engine_sha256": "37c0a6274d99a9de363161f7259636a465ba5ef6c0490f991bac81aaf63e8d76",
+            "commands_sha256": "56e846d01250d86a1d7d707c2b661452547fea2d46e34db352d80609dfb04d9b",
+            "case": "test_builtin_recipe[translate_nodes]",
+            "recipe": "translate_nodes",
+            "parameters": {
+              "dx": 1,
+              "dy": 2,
+              "dz": 3
+            },
+            "source_sha256": "82fc1f2dc4dbd85a3861985291641db771a88f0b116c0bee29fb0095c2f84164",
+            "recipe_result_sha256": "d385d2160be37a009189e8b601aab576e6d778806057fe5dc940d3db541730c6",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "translated.k",
+              "sha256": "983047ca07b3d03e19198ac1466a1bc29045d4818a2537a9f753218085628367",
+              "size": 2271
+            },
+            "checks": {
+              "checked_nodes": 8,
+              "checked_shells": 3,
+              "delta": [
+                1,
+                2,
+                3
+              ]
+            },
+            "reopen": {
+              "job_id": "e021e20058f24220b42b66f49be65f5c",
+              "mode": "c",
+              "returncode": 0,
+              "timed_out": false,
+              "diagnostic_count": 0,
+              "job_sha256": "627dd4d3971099df71598ee63db59b20195b9e43d82a8866c4d827f5f90b7b90",
+              "engine_sha256": "d8535eb672f63f0147f973dc9eec09d1899ef9b4a0607befc63243f9b71de685",
+              "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+              "counts": {
+                "nodes": 8,
+                "elements": 3,
+                "states": 1
+              },
+              "parts": [
+                7,
+                42
+              ],
+              "python_version": "3.10.14",
+              "input_sha256": "983047ca07b3d03e19198ac1466a1bc29045d4818a2537a9f753218085628367"
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "0e303f62618249599cc287454270608c",
+            "mode": "runc",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "5db18d0ff7595f6b8a4b6538aff54b319e7883c70aa64201862512b1696324c6",
+            "engine_sha256": "92f9579d2554fe29605de150c78b4817340297f79620617aa73b600df936de35",
+            "commands_sha256": "8477783dc0c1cb09eff97f3558430b05a9c36593930a2772d90c31b76bb0f07c",
+            "case": "test_recipe_runc_capability[box_mesh]",
+            "recipe": "box_mesh",
+            "parameters": {
+              "width": 2,
+              "height": 3,
+              "depth": 4
+            },
+            "source_sha256": "35c95491d95ff8f3b53ef73ccf5c1d17268ba1d64e16b78a125864d9699737a6",
+            "recipe_result_sha256": "271c658e5cccbe9d15ce52b75d7e0c464579c26704886d6051fe26e2dfc68f21",
+            "status": "succeeded",
+            "input_sha256": null,
+            "counts": {
+              "nodes": 8,
+              "elements": 1,
+              "states": 1
+            },
+            "artifact": {
+              "name": "box.k",
+              "sha256": "1c14b0e71d25964aa0999db66d91e82a1b50e42751dc826789763a0bfb25a0a7",
+              "size": 1231
+            },
+            "checks": {
+              "corners": 8,
+              "hex8": 1,
+              "dimensions": [
+                2,
+                3,
+                4
+              ]
+            },
+            "reopen": {
+              "job_id": "aadb0766e72e404e955cb57a9e7e7e92",
+              "mode": "c",
+              "returncode": 0,
+              "timed_out": false,
+              "diagnostic_count": 0,
+              "job_sha256": "76471632a98d48f0d53eb2fe6950e049a69fff6f9eb63ec72b2ae831bbe1cabc",
+              "engine_sha256": "4807680b069fddbda06454af27b28e1537bb4435637265a337b8f68265a87d8e",
+              "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+              "counts": {
+                "nodes": 8,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "python_version": "3.10.14",
+              "input_sha256": "1c14b0e71d25964aa0999db66d91e82a1b50e42751dc826789763a0bfb25a0a7"
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "c142056d6bdf49e78fb3fe07a280fd30",
+            "mode": "runc",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "c13321630354bf3f663cf7c581a555f11b6efa04d10d6e147267062a56778339",
+            "engine_sha256": "3bd215a35fc96f2a5c5e8e9ab722e4507ebade3196ceae340ba762ebf2c73f98",
+            "commands_sha256": "93d703d8aa3b44457863fe40b71ab0b0de98a23ecfbeb1149bea22e98a266edf",
+            "case": "test_recipe_runc_capability[model_inventory]",
+            "recipe": "model_inventory",
+            "parameters": {},
+            "source_sha256": "574ec5c4eb2e2d33be745c13036db3430f722b1f9bc6d96eed43dd3cba91b2f3",
+            "recipe_result_sha256": "208d5ea3e799de6916afb4a85ebc19987fba6abe2dff103fd2daa0a7f790b940",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "inventory.json",
+              "sha256": "45761add4ad77c2f44792c6b14dc76501d3576bb9596fe498bfb7c3c0800f550",
+              "size": 52
+            },
+            "checks": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1,
+              "parts": 2
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "114ab08b2eef490aa4a28c2c908e9a79",
+            "mode": "runc",
+            "returncode": 3221226356,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "f036848e78b6bcd590e354c5076d9ba83d212c47c97ef512850bdf07af7f3c43",
+            "engine_sha256": "afdaba7b1952b4fbef36f7a8ffeb7dd5d801f954a7272654092773c92a8e9c99",
+            "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+            "case": "test_recipe_runc_capability[node_coordinates]",
+            "recipe": "node_coordinates",
+            "parameters": {},
+            "source_sha256": "9dde6c2a7dd62cb38a33b92b36d6295c09840f091daec20b04b02b534d7bf052",
+            "recipe_result_sha256": "ae6466a06933719acac0dd58504dee9b0424d63aae99138ed5a895052378b391",
+            "status": "failed",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "error_type": "RuntimeError",
+            "completion_file": false,
+            "output_file": false,
+            "pytest_status": "evidence_only"
+          },
+          {
+            "job_id": "edd8c52445054781b117215cc7db75b7",
+            "mode": "runc",
+            "returncode": 3221225725,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "3d6b4ccd024bf7750c44f19de9ba7412102f6c57e0771b71f3e2e6f7a445b842",
+            "engine_sha256": "620fadf70b3462dfb907d66d81ead154b34b244e845513161d515eafa4bfea7d",
+            "commands_sha256": "f8eae45813a6374f1306d65b7e00ddcdf27d1a765bb8681b3e53537ff1e76d4b",
+            "case": "test_recipe_runc_capability[snapshot]",
+            "recipe": "snapshot",
+            "parameters": {},
+            "source_sha256": "bd47b1538c676abc570ab854f30d8083b5d6e11cb468a4dafe0d1ca4984dae8e",
+            "recipe_result_sha256": "afc71b2848814c7f56a89569d41dbc9a2500aec60f7b34f476509bb13f40660b",
+            "status": "failed",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "error_type": "RuntimeError",
+            "completion_file": false,
+            "output_file": false,
+            "pytest_status": "evidence_only"
+          },
+          {
+            "job_id": "d596a66a8aff4d6ca77d314c275d13f3",
+            "mode": "runc",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "6bfbeef061cced4834c1b4d67a2044217464a297c7e7678433fc4aeefe028390",
+            "engine_sha256": "0b81a0daa8e8eba4e58e77b55e8505c2b8f85dd81d34639cd97f2d9297e9dd81",
+            "commands_sha256": "56e846d01250d86a1d7d707c2b661452547fea2d46e34db352d80609dfb04d9b",
+            "case": "test_recipe_runc_capability[translate_nodes]",
+            "recipe": "translate_nodes",
+            "parameters": {
+              "dx": 1,
+              "dy": 2,
+              "dz": 3
+            },
+            "source_sha256": "82fc1f2dc4dbd85a3861985291641db771a88f0b116c0bee29fb0095c2f84164",
+            "recipe_result_sha256": "e13455b09d49f40c76b08a7b3e624ff6695dd7ec93cdbafdf677754c5452db7d",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "translated.k",
+              "sha256": "937d8730b785f590b8b079c6996202500234d662cd27876abd8fdd552121144f",
+              "size": 2271
+            },
+            "checks": {
+              "checked_nodes": 8,
+              "checked_shells": 3,
+              "delta": [
+                1,
+                2,
+                3
+              ]
+            },
+            "reopen": {
+              "job_id": "3eb167f6c6234b57952dbc9f234882f4",
+              "mode": "c",
+              "returncode": 0,
+              "timed_out": false,
+              "diagnostic_count": 0,
+              "job_sha256": "c2f6ee88269c2aea45dc7510cea0a40aa77f191074015f9a674ba30dc290a6ff",
+              "engine_sha256": "4fca3a3887ac3f59b68de3a6a9b18e6473077087a95acbb2423f7d8a5a08c12b",
+              "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+              "counts": {
+                "nodes": 8,
+                "elements": 3,
+                "states": 1
+              },
+              "parts": [
+                7,
+                42
+              ],
+              "python_version": "3.10.14",
+              "input_sha256": "937d8730b785f590b8b079c6996202500234d662cd27876abd8fdd552121144f"
+            },
+            "pytest_status": "passed"
+          }
+        ]
+      },
+      {
+        "file_version": "4.13.0.1",
+        "product_version": "4.13.0.1",
+        "fixed_file_version": "4.13.0.1",
+        "resource_conflict": false,
+        "configuration_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+        "report_sha256": "a4b66fb4948f8744a6b22afb944adec393661007ce926263966da3aaa738f140",
+        "context_sha256": "e357e6f41aac85a110618646da3ea01a0169ba792cc881c7bbefb2b824f357c5",
+        "actual_git_head": "6101b1989e563b864760452e253db94e09db0b39",
+        "working_tree_dirty": false,
+        "source_snapshot_sha256": "86947fe726fc97f3d6d2ec9bf506fa0b42d2e6f8586d0ff412b35d420426897f",
+        "pytest_source_sha256": "b3506bb25b806935d950528e23f5a19e4065a1b5eb94d61ec785d5116c4a2757",
+        "exit_status": 0,
+        "rows": [
+          {
+            "job_id": "c0e9d624c4954dd681a44995f84202b6",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "84942a2f704531912fd4367bc18cda9595b5ebdbafe6d0affff905cadcaef78d",
+            "engine_sha256": "b464951e9885f79878ae8b7ff88b0adca754483db00638d73511d369a69e2903",
+            "commands_sha256": "081e6eb4c994a69f2539a73ace11ce9b063a96de3ada158663c56e88ea37b93e",
+            "case": "test_box_recipe_uses_supplied_dimensions",
+            "recipe": "box_mesh",
+            "parameters": {
+              "width": 5,
+              "height": 1.5,
+              "depth": 2.25
+            },
+            "source_sha256": "57c278c36ac39e38a2f536da11c34326dd0a8bf0c81234a32895df899226559a",
+            "recipe_result_sha256": "d4c5d8bccf8006accd9e19fbb593f5dfa6bed6d7670d6beabc9f87cfed48b1a1",
+            "status": "succeeded",
+            "input_sha256": null,
+            "counts": {
+              "nodes": 8,
+              "elements": 1,
+              "states": 1
+            },
+            "artifact": {
+              "name": "box.k",
+              "sha256": "b9d458950f475c780c116bdba444902d7e91cbeeb116f4ece4c738ae2458edf2",
+              "size": 1231
+            },
+            "checks": {
+              "corners": 8,
+              "hex8": 1,
+              "dimensions": [
+                5,
+                1.5,
+                2.25
+              ]
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "d061229f0f6b4b1c851e95f8398f77ea",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "2246e97e8c8a650ece559988e0f581978248e0d34a7f00b90453c3e987f920e6",
+            "engine_sha256": "0795fd692f90f48e533f63e34690c49627876bbb706ff28f30a64dcda6853b4e",
+            "commands_sha256": "8477783dc0c1cb09eff97f3558430b05a9c36593930a2772d90c31b76bb0f07c",
+            "case": "test_builtin_recipe[box_mesh]",
+            "recipe": "box_mesh",
+            "parameters": {
+              "width": 2,
+              "height": 3,
+              "depth": 4
+            },
+            "source_sha256": "35c95491d95ff8f3b53ef73ccf5c1d17268ba1d64e16b78a125864d9699737a6",
+            "recipe_result_sha256": "6d068946c860f0cca719339df4b0cb143ca4bb8f9ce08164d959dd76a3643529",
+            "status": "succeeded",
+            "input_sha256": null,
+            "counts": {
+              "nodes": 8,
+              "elements": 1,
+              "states": 1
+            },
+            "artifact": {
+              "name": "box.k",
+              "sha256": "b00f5700831928a007a9a726e62b8ea0bfd151fdff2934f4e8de8f1aa3afc288",
+              "size": 1231
+            },
+            "checks": {
+              "corners": 8,
+              "hex8": 1,
+              "dimensions": [
+                2,
+                3,
+                4
+              ]
+            },
+            "reopen": {
+              "job_id": "4ab06ea0fcbe42f3b61fd9cc6e49a2c7",
+              "mode": "c",
+              "returncode": 0,
+              "timed_out": false,
+              "diagnostic_count": 0,
+              "job_sha256": "3404bee135fd67e9dfe201c5a3d4ecfd6a8598dd9c4772d156b19f516861671c",
+              "engine_sha256": "2126ad7d4bc86bf5afba1913a65801d5e9e0bd22044a94d436790a6e575b4b0d",
+              "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+              "counts": {
+                "nodes": 8,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "python_version": "3.10.18",
+              "input_sha256": "b00f5700831928a007a9a726e62b8ea0bfd151fdff2934f4e8de8f1aa3afc288"
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "ded50e083a1a45c2b04fed42b37acee9",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "984cfbc594ebe8124282d03a58ecace9f7b5b0236db8462813b8b2a081fa4930",
+            "engine_sha256": "0ee213bcead5436d6761acc362392648d66ecc1fd28a10223351762c1ea89370",
+            "commands_sha256": "93d703d8aa3b44457863fe40b71ab0b0de98a23ecfbeb1149bea22e98a266edf",
+            "case": "test_builtin_recipe[model_inventory]",
+            "recipe": "model_inventory",
+            "parameters": {},
+            "source_sha256": "574ec5c4eb2e2d33be745c13036db3430f722b1f9bc6d96eed43dd3cba91b2f3",
+            "recipe_result_sha256": "259bc02c90080316d0f3421407ea9e45e3b81d2c3ba10204629b801ad107be9a",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "inventory.json",
+              "sha256": "45761add4ad77c2f44792c6b14dc76501d3576bb9596fe498bfb7c3c0800f550",
+              "size": 52
+            },
+            "checks": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1,
+              "parts": 2
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "85306e3e70de407d9a1e9258aeb17b6e",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "6d28983b17d36654d92c6a102a9aebcaea4d8f5630095ed1d93d5a9b806cf0b2",
+            "engine_sha256": "5b3ffc57be9e1d6b33087f2a06fb6159486d218b2a741c2965208e2f1c91d97c",
+            "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+            "case": "test_builtin_recipe[node_coordinates]",
+            "recipe": "node_coordinates",
+            "parameters": {},
+            "source_sha256": "9dde6c2a7dd62cb38a33b92b36d6295c09840f091daec20b04b02b534d7bf052",
+            "recipe_result_sha256": "a0f66d6c8ffb53620d1675ee179328e77bd6320f074eb414169bd274959e5de8",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "nodes.csv",
+              "sha256": "0b4ba6e8a63003d25503cc47fcef8d8e583886e682c88d1da2bf694c80816be5",
+              "size": 110
+            },
+            "checks": {
+              "rows": 8,
+              "fields": [
+                "id",
+                "x",
+                "y",
+                "z",
+                "sum"
+              ]
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "ba53c4bff57d4139ab25111a3828d010",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "8e56c7be0d27b1ad0a697dcf295205a890205ca78143f35b4f7109c2e6590cef",
+            "engine_sha256": "4975716d3cdf5bce1b3826f57530273e03db324af949500aee37348f6344aba2",
+            "commands_sha256": "f8eae45813a6374f1306d65b7e00ddcdf27d1a765bb8681b3e53537ff1e76d4b",
+            "case": "test_builtin_recipe[snapshot]",
+            "recipe": "snapshot",
+            "parameters": {},
+            "source_sha256": "bd47b1538c676abc570ab854f30d8083b5d6e11cb468a4dafe0d1ca4984dae8e",
+            "recipe_result_sha256": "a75c82c5a2365325100d061b1754448c9976653ad78cf1219e0964b1f6efd853",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "image.png",
+              "sha256": "e6a724446981736341495681f766112bd60e7abdd2b0b78aae2e47c2e96547f9",
+              "size": 59854
+            },
+            "checks": {
+              "pixels": [
+                3300,
+                2550
+              ],
+              "nonconstant_rgb": true
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "c928b5d4a91f43539e0d4aebf172d32d",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "8d1aebc4c263f5c04ef842b59d1627a3d19c461b2468a5766bbc5a95932eef9c",
+            "engine_sha256": "3a6b16e73e9e2ce68fea541bf36556934e54ee433359c9ce6a1424208e69cae9",
+            "commands_sha256": "56e846d01250d86a1d7d707c2b661452547fea2d46e34db352d80609dfb04d9b",
+            "case": "test_builtin_recipe[translate_nodes]",
+            "recipe": "translate_nodes",
+            "parameters": {
+              "dx": 1,
+              "dy": 2,
+              "dz": 3
+            },
+            "source_sha256": "82fc1f2dc4dbd85a3861985291641db771a88f0b116c0bee29fb0095c2f84164",
+            "recipe_result_sha256": "50f1c50e0e4406612c3dccd1de3c52f680b61697232cdd5c1d09e3cd97988e6a",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "translated.k",
+              "sha256": "0b88ab0caf603d58b87490c96d3bb063e793af75868b49ef47b17683f73315a9",
+              "size": 2271
+            },
+            "checks": {
+              "checked_nodes": 8,
+              "checked_shells": 3,
+              "delta": [
+                1,
+                2,
+                3
+              ]
+            },
+            "reopen": {
+              "job_id": "9fb44e1b9b6d480fa1ac314d5b730b94",
+              "mode": "c",
+              "returncode": 0,
+              "timed_out": false,
+              "diagnostic_count": 0,
+              "job_sha256": "26f060d9fdb8ff532e4682392bc3efeb5271fbf04d0e0eb568993f0c443d475e",
+              "engine_sha256": "d20e26bc4ff49d5c6d434607b6bdf5367f5495566040cb6b8ac4b4ff9082d24e",
+              "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+              "counts": {
+                "nodes": 8,
+                "elements": 3,
+                "states": 1
+              },
+              "parts": [
+                7,
+                42
+              ],
+              "python_version": "3.10.18",
+              "input_sha256": "0b88ab0caf603d58b87490c96d3bb063e793af75868b49ef47b17683f73315a9"
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "c0d7c1d4948b424b8a24765f7678a929",
+            "mode": "runc",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "69cd61ebc292c8773d92b8bac6223e896e297dae30bf00c9e618d80a86991ace",
+            "engine_sha256": "951215ac2cfdee6464419bf10bd7af0132e14ec4b154e501665cc31fb706f0fa",
+            "commands_sha256": "8477783dc0c1cb09eff97f3558430b05a9c36593930a2772d90c31b76bb0f07c",
+            "case": "test_recipe_runc_capability[box_mesh]",
+            "recipe": "box_mesh",
+            "parameters": {
+              "width": 2,
+              "height": 3,
+              "depth": 4
+            },
+            "source_sha256": "35c95491d95ff8f3b53ef73ccf5c1d17268ba1d64e16b78a125864d9699737a6",
+            "recipe_result_sha256": "41bebe54be4e68238d2b606cf8f7685bc7c047bb729445375616ee903b887ae3",
+            "status": "succeeded",
+            "input_sha256": null,
+            "counts": {
+              "nodes": 8,
+              "elements": 1,
+              "states": 1
+            },
+            "artifact": {
+              "name": "box.k",
+              "sha256": "3a8993733cde4d24fed24a0c8e9f176a9c36102243b178be082a00bae9edd064",
+              "size": 1231
+            },
+            "checks": {
+              "corners": 8,
+              "hex8": 1,
+              "dimensions": [
+                2,
+                3,
+                4
+              ]
+            },
+            "reopen": {
+              "job_id": "3a6f04ff138a46bfaa185b3968b0ba67",
+              "mode": "c",
+              "returncode": 0,
+              "timed_out": false,
+              "diagnostic_count": 0,
+              "job_sha256": "373b9bc10b140a03ec1ead5228e0dc4eda1c9d87e7bca0186b99b0a7b09c3988",
+              "engine_sha256": "22acd5c159aa79a3b6544e653ad3d040e8f77889180565f5e8e06e4bb07a860b",
+              "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+              "counts": {
+                "nodes": 8,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "python_version": "3.10.18",
+              "input_sha256": "3a8993733cde4d24fed24a0c8e9f176a9c36102243b178be082a00bae9edd064"
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "cfdf181e4c6e48aa8dd12375df24fe0b",
+            "mode": "runc",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "362b45b69dbcb727de28cae7222935bb959fe44f23314aa0e120f1d984dc70ff",
+            "engine_sha256": "5f64ef866e92af570687bcc863f86ac01825fae3d739fa5c51feb72e513ebedb",
+            "commands_sha256": "93d703d8aa3b44457863fe40b71ab0b0de98a23ecfbeb1149bea22e98a266edf",
+            "case": "test_recipe_runc_capability[model_inventory]",
+            "recipe": "model_inventory",
+            "parameters": {},
+            "source_sha256": "574ec5c4eb2e2d33be745c13036db3430f722b1f9bc6d96eed43dd3cba91b2f3",
+            "recipe_result_sha256": "4d7fc7a7ed1f458d6fd5a579895fe75dbce7ca08fc6fba782a1166f5c63110e8",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "inventory.json",
+              "sha256": "45761add4ad77c2f44792c6b14dc76501d3576bb9596fe498bfb7c3c0800f550",
+              "size": 52
+            },
+            "checks": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1,
+              "parts": 2
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "425363d3d79f4d60b61723ed5e9f75e7",
+            "mode": "runc",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "c82af43114e3ab3985e3789c7a53a07722b965e98cdce733dc73d7681bbccbb4",
+            "engine_sha256": "f02d6f520a87772cc62f21073d309325f7620f0435d1b3140003aec25db2531e",
+            "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+            "case": "test_recipe_runc_capability[node_coordinates]",
+            "recipe": "node_coordinates",
+            "parameters": {},
+            "source_sha256": "9dde6c2a7dd62cb38a33b92b36d6295c09840f091daec20b04b02b534d7bf052",
+            "recipe_result_sha256": "1b9fac0a762a5568f4ead9718baa92ba2c3f04570d58b8af6d17ef78ea6c96ad",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "nodes.csv",
+              "sha256": "0b4ba6e8a63003d25503cc47fcef8d8e583886e682c88d1da2bf694c80816be5",
+              "size": 110
+            },
+            "checks": {
+              "rows": 8,
+              "fields": [
+                "id",
+                "x",
+                "y",
+                "z",
+                "sum"
+              ]
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "58a78ce9d8f2496780a83a5919b36e11",
+            "mode": "runc",
+            "returncode": 3221225725,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "8fa6afbf7a164313bfdb9feb0ab90f4b8ba8306a3ad0cda975a12d501db6b7e3",
+            "engine_sha256": "1e22c33e442b88063362a6ae9bffcfd6ca1e9c6fe0465a222621fed9f90dce4d",
+            "commands_sha256": "f8eae45813a6374f1306d65b7e00ddcdf27d1a765bb8681b3e53537ff1e76d4b",
+            "case": "test_recipe_runc_capability[snapshot]",
+            "recipe": "snapshot",
+            "parameters": {},
+            "source_sha256": "bd47b1538c676abc570ab854f30d8083b5d6e11cb468a4dafe0d1ca4984dae8e",
+            "recipe_result_sha256": "0a55f4e934c188c896c969b74fc8add8a2d86bb531c1d5e96c3db64a4319c7e0",
+            "status": "failed",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "error_type": "RuntimeError",
+            "completion_file": false,
+            "output_file": false,
+            "pytest_status": "evidence_only"
+          },
+          {
+            "job_id": "0276771fc7ce40f58b42679937f2f37a",
+            "mode": "runc",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "0d6e09c5a69e86c42ebac6ee5529db817d4da7997ab44d383893d677af224d83",
+            "engine_sha256": "d4e2b8e458976cb033476494659181a1ffc27cb062db29dddda275e7b40ecdea",
+            "commands_sha256": "56e846d01250d86a1d7d707c2b661452547fea2d46e34db352d80609dfb04d9b",
+            "case": "test_recipe_runc_capability[translate_nodes]",
+            "recipe": "translate_nodes",
+            "parameters": {
+              "dx": 1,
+              "dy": 2,
+              "dz": 3
+            },
+            "source_sha256": "82fc1f2dc4dbd85a3861985291641db771a88f0b116c0bee29fb0095c2f84164",
+            "recipe_result_sha256": "42f5b863918e7ce42856d45339e166dff3789e725c91312b9f81b3cdf29cfb53",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "translated.k",
+              "sha256": "fc04070bd7a2609984c470806f87d9d121041be3ccdbc895bb94f8097383dc97",
+              "size": 2271
+            },
+            "checks": {
+              "checked_nodes": 8,
+              "checked_shells": 3,
+              "delta": [
+                1,
+                2,
+                3
+              ]
+            },
+            "reopen": {
+              "job_id": "d0af626b7dcd4b9590d59357056ef686",
+              "mode": "c",
+              "returncode": 0,
+              "timed_out": false,
+              "diagnostic_count": 0,
+              "job_sha256": "b976d112d6e575963f6f6db1e1200a7767024dd77dfe0b4fe1f05e401a8a112f",
+              "engine_sha256": "687fa8f63880d3dea5117b18fc3fc6a56f97cd5eee1d7029ee8452804cb6b9cc",
+              "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+              "counts": {
+                "nodes": 8,
+                "elements": 3,
+                "states": 1
+              },
+              "parts": [
+                7,
+                42
+              ],
+              "python_version": "3.10.18",
+              "input_sha256": "fc04070bd7a2609984c470806f87d9d121041be3ccdbc895bb94f8097383dc97"
+            },
+            "pytest_status": "passed"
+          }
+        ]
+      }
+    ]
+  },
+  "coordinates": {
+    "definitions": {
+      "node_coordinates": {
+        "template_sha256": "78e0e28f45810fc347b88196a102ceaa0e3870e26fd4f8fbbd51ded6b3d08131",
+        "template_lf_sha256": "78e0e28f45810fc347b88196a102ceaa0e3870e26fd4f8fbbd51ded6b3d08131",
+        "definition_sha256": "787de3be8b990562b86a8197cbf255119fd80d3c5f2be426993ae885d49e66f7",
+        "channel": "scl"
+      }
+    },
+    "runs": [
+      {
+        "file_version": "4.10.0.1",
+        "product_version": "4.10.0.1",
+        "fixed_file_version": "4.9.0.1",
+        "resource_conflict": true,
+        "configuration_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+        "report_sha256": "01b6fc9eb5f6a16f4a2c3ff03df08138649e078c53947a468dc55085ac0b5d93",
+        "context_sha256": "3bb53e771fbdae9d1387e4bbe2fac14dfc3a161d32c69f793711c4984b8ad8e4",
+        "actual_git_head": null,
+        "working_tree_dirty": null,
+        "source_snapshot_sha256": "ca43e66de1083c1f9e6b51d132013de6873f9bd9f16d14344f2098a3e745cfbe",
+        "pytest_source_sha256": "08d800a76f6048486dbf983f662328aede1d4b1177a3942e66908c96b6ef46ff",
+        "exit_status": 0,
+        "rows": [
+          {
+            "job_id": "abdf0ab74bd744c4916b86622eb9c0e4",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "c643bb79e2aba92b680e6c5e7598ee476527763c8936d5fb2a74faec5f5eaf84",
+            "engine_sha256": "1a19aedb141ee744457c866b09f62cb78c58605fe27b2e2708a847df0e07ceaa",
+            "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+            "case": "test_builtin_recipe[node_coordinates]",
+            "recipe": "node_coordinates",
+            "parameters": {},
+            "source_sha256": "78e0e28f45810fc347b88196a102ceaa0e3870e26fd4f8fbbd51ded6b3d08131",
+            "recipe_result_sha256": "7227265b3b84a7af4194f0ffd13a98c2a28eb14149964e40b599859360652ea6",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "nodes.csv",
+              "sha256": "0b4ba6e8a63003d25503cc47fcef8d8e583886e682c88d1da2bf694c80816be5",
+              "size": 110
+            },
+            "checks": {
+              "rows": 8,
+              "fields": [
+                "id",
+                "x",
+                "y",
+                "z",
+                "sum"
+              ]
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "0168c51d3d274ebe96d82b67a036849f",
+            "mode": "runc",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "3160abf7d3408051de49c783b3a57e7fd47bccd76d21d6178cd8933af82b5cfe",
+            "engine_sha256": "8a9d04a3168aa7312babc43be1da75b7e06c20712f103a2b1b3fd73d64bf1435",
+            "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+            "case": "test_recipe_runc_capability[node_coordinates]",
+            "recipe": "node_coordinates",
+            "parameters": {},
+            "source_sha256": "78e0e28f45810fc347b88196a102ceaa0e3870e26fd4f8fbbd51ded6b3d08131",
+            "recipe_result_sha256": "0fac96fe1f00ec16d312adf1a03986bd86eab91a2252294225ec1d6d8032e707",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "nodes.csv",
+              "sha256": "0b4ba6e8a63003d25503cc47fcef8d8e583886e682c88d1da2bf694c80816be5",
+              "size": 110
+            },
+            "checks": {
+              "rows": 8,
+              "fields": [
+                "id",
+                "x",
+                "y",
+                "z",
+                "sum"
+              ]
+            },
+            "pytest_status": "passed"
+          }
+        ]
+      },
+      {
+        "file_version": "4.11.0.1",
+        "product_version": "4.11.0.1",
+        "fixed_file_version": "4.9.0.1",
+        "resource_conflict": true,
+        "configuration_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+        "report_sha256": "0178077887cdb2957101bf0417827186441ca8b0afce8d1d186e777c607eaa9f",
+        "context_sha256": "3bb53e771fbdae9d1387e4bbe2fac14dfc3a161d32c69f793711c4984b8ad8e4",
+        "actual_git_head": null,
+        "working_tree_dirty": null,
+        "source_snapshot_sha256": "ca43e66de1083c1f9e6b51d132013de6873f9bd9f16d14344f2098a3e745cfbe",
+        "pytest_source_sha256": "08d800a76f6048486dbf983f662328aede1d4b1177a3942e66908c96b6ef46ff",
+        "exit_status": 0,
+        "rows": [
+          {
+            "job_id": "60a6fa6fa1fd47d387c0448aba607272",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "6148d71eff908a09aa568603f7202afeb947be7d6d366604813be61fa8bdafa4",
+            "engine_sha256": "9a8302b72741672d81aba7bcfa89e576d826bd832051e7bdeefa6fe0e8e89761",
+            "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+            "case": "test_builtin_recipe[node_coordinates]",
+            "recipe": "node_coordinates",
+            "parameters": {},
+            "source_sha256": "78e0e28f45810fc347b88196a102ceaa0e3870e26fd4f8fbbd51ded6b3d08131",
+            "recipe_result_sha256": "84b2f0009274ae67e6d7cd4e6c6de85f7e0824cc2709ef567f452c1cb412b895",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "nodes.csv",
+              "sha256": "0b4ba6e8a63003d25503cc47fcef8d8e583886e682c88d1da2bf694c80816be5",
+              "size": 110
+            },
+            "checks": {
+              "rows": 8,
+              "fields": [
+                "id",
+                "x",
+                "y",
+                "z",
+                "sum"
+              ]
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "b9583a2a32594014b479146e754a71ab",
+            "mode": "runc",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "339526ddc8bd3f7ed43cc06761c417d52cc8a74ac6496cadbe28ce5792983814",
+            "engine_sha256": "3d86d65148ae1d43dba5056b1724402671c5f0c3d847e8d07cf874fabd10c627",
+            "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+            "case": "test_recipe_runc_capability[node_coordinates]",
+            "recipe": "node_coordinates",
+            "parameters": {},
+            "source_sha256": "78e0e28f45810fc347b88196a102ceaa0e3870e26fd4f8fbbd51ded6b3d08131",
+            "recipe_result_sha256": "a3801aa342da0acbbf881209e56f92efe5cd7ef7e98c42d29edfe43dfafb5259",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "nodes.csv",
+              "sha256": "0b4ba6e8a63003d25503cc47fcef8d8e583886e682c88d1da2bf694c80816be5",
+              "size": 110
+            },
+            "checks": {
+              "rows": 8,
+              "fields": [
+                "id",
+                "x",
+                "y",
+                "z",
+                "sum"
+              ]
+            },
+            "pytest_status": "passed"
+          }
+        ]
+      },
+      {
+        "file_version": "4.12.0.1",
+        "product_version": "4.12.0.1",
+        "fixed_file_version": "4.12.0.1",
+        "resource_conflict": false,
+        "configuration_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+        "report_sha256": "623f10e93f450c171bb18539ea798c505bf3a4151250278cf6b862b65ac1bfbf",
+        "context_sha256": "3bb53e771fbdae9d1387e4bbe2fac14dfc3a161d32c69f793711c4984b8ad8e4",
+        "actual_git_head": null,
+        "working_tree_dirty": null,
+        "source_snapshot_sha256": "ca43e66de1083c1f9e6b51d132013de6873f9bd9f16d14344f2098a3e745cfbe",
+        "pytest_source_sha256": "08d800a76f6048486dbf983f662328aede1d4b1177a3942e66908c96b6ef46ff",
+        "exit_status": 0,
+        "rows": [
+          {
+            "job_id": "1b9b287fd642448ea7262d7c10efb24c",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "18c6d37f201ee75c03765a0267de069532d3749a681c3c2d39a42147aab171bd",
+            "engine_sha256": "3619e576f7cdb89a9abd8a788d6d616ce669447f6b48fdf1c9ff0de4d5384f8d",
+            "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+            "case": "test_builtin_recipe[node_coordinates]",
+            "recipe": "node_coordinates",
+            "parameters": {},
+            "source_sha256": "78e0e28f45810fc347b88196a102ceaa0e3870e26fd4f8fbbd51ded6b3d08131",
+            "recipe_result_sha256": "5a102307710dfcc46619d0aed4c23cb8a86638b8aa837c5872b27f70040feae2",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "nodes.csv",
+              "sha256": "0b4ba6e8a63003d25503cc47fcef8d8e583886e682c88d1da2bf694c80816be5",
+              "size": 110
+            },
+            "checks": {
+              "rows": 8,
+              "fields": [
+                "id",
+                "x",
+                "y",
+                "z",
+                "sum"
+              ]
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "f7cd36f628e0420abb453c4eb849626d",
+            "mode": "runc",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "a2720927a2b77551741f5e051fe3458929a8a2d0ae0bbcd1ed619e9401716180",
+            "engine_sha256": "3e281463b9d11de09ff5f7431244881f352530c9e812a6a762773289bb49d728",
+            "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+            "case": "test_recipe_runc_capability[node_coordinates]",
+            "recipe": "node_coordinates",
+            "parameters": {},
+            "source_sha256": "78e0e28f45810fc347b88196a102ceaa0e3870e26fd4f8fbbd51ded6b3d08131",
+            "recipe_result_sha256": "4ec8efa92a77851e05afab8fec8e30e264443d69d1d868549d898fc246fd6bd0",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "nodes.csv",
+              "sha256": "0b4ba6e8a63003d25503cc47fcef8d8e583886e682c88d1da2bf694c80816be5",
+              "size": 110
+            },
+            "checks": {
+              "rows": 8,
+              "fields": [
+                "id",
+                "x",
+                "y",
+                "z",
+                "sum"
+              ]
+            },
+            "pytest_status": "passed"
+          }
+        ]
+      },
+      {
+        "file_version": "4.13.0.1",
+        "product_version": "4.13.0.1",
+        "fixed_file_version": "4.13.0.1",
+        "resource_conflict": false,
+        "configuration_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+        "report_sha256": "656f9e1bad0c5e55ecc555513d8c92294f17fb1ba67de90376da0eb0cc7f5bd2",
+        "context_sha256": "3bb53e771fbdae9d1387e4bbe2fac14dfc3a161d32c69f793711c4984b8ad8e4",
+        "actual_git_head": null,
+        "working_tree_dirty": null,
+        "source_snapshot_sha256": "ca43e66de1083c1f9e6b51d132013de6873f9bd9f16d14344f2098a3e745cfbe",
+        "pytest_source_sha256": "08d800a76f6048486dbf983f662328aede1d4b1177a3942e66908c96b6ef46ff",
+        "exit_status": 0,
+        "rows": [
+          {
+            "job_id": "35f16007321d4764a130f1e9f8cd2f39",
+            "mode": "c",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "8d8a29a2a490de86e961b70b3459a9c1a756d4b0bbad0907be7f788039c19f14",
+            "engine_sha256": "c221ea2e925585ebd0063f78c87f0e46c30596dc987ef7898639d7c42efcded0",
+            "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+            "case": "test_builtin_recipe[node_coordinates]",
+            "recipe": "node_coordinates",
+            "parameters": {},
+            "source_sha256": "78e0e28f45810fc347b88196a102ceaa0e3870e26fd4f8fbbd51ded6b3d08131",
+            "recipe_result_sha256": "b5e6a0c519fac47ea5578bdadcaee1634a8e8f126bd4f1086ce0772951e43ebb",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "nodes.csv",
+              "sha256": "0b4ba6e8a63003d25503cc47fcef8d8e583886e682c88d1da2bf694c80816be5",
+              "size": 110
+            },
+            "checks": {
+              "rows": 8,
+              "fields": [
+                "id",
+                "x",
+                "y",
+                "z",
+                "sum"
+              ]
+            },
+            "pytest_status": "passed"
+          },
+          {
+            "job_id": "b631acb9db404bdaa74f1d76d976c1c9",
+            "mode": "runc",
+            "returncode": 0,
+            "timed_out": false,
+            "diagnostic_count": 0,
+            "job_sha256": "33e188979b468ef967cda480584fd9c0ada31b7c28f87b7bc403d1f6106806c5",
+            "engine_sha256": "b1ea11d2ab2f77ab78c8f9207c564b9c182c069233ba1ad402ae6280beb316c7",
+            "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+            "case": "test_recipe_runc_capability[node_coordinates]",
+            "recipe": "node_coordinates",
+            "parameters": {},
+            "source_sha256": "78e0e28f45810fc347b88196a102ceaa0e3870e26fd4f8fbbd51ded6b3d08131",
+            "recipe_result_sha256": "9773761f022209301537d350ef9f96315c44a1397363bd22ae3e38f522d3fa91",
+            "status": "succeeded",
+            "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+            "counts": {
+              "nodes": 8,
+              "elements": 3,
+              "states": 1
+            },
+            "artifact": {
+              "name": "nodes.csv",
+              "sha256": "0b4ba6e8a63003d25503cc47fcef8d8e583886e682c88d1da2bf694c80816be5",
+              "size": 110
+            },
+            "checks": {
+              "rows": 8,
+              "fields": [
+                "id",
+                "x",
+                "y",
+                "z",
+                "sum"
+              ]
+            },
+            "pytest_status": "passed"
+          }
+        ]
+      }
+    ]
+  }
+}
