@@ -11,7 +11,7 @@ import pytest
 from tools.refresh_knowledge_evidence import PRODUCT_PATHS, SETS, check_active_product_sources, validate_suite
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "docs/decisions/evidence/a10-workflow-plans-refresh"
+EVIDENCE = ROOT / "docs/decisions/evidence/a10-recipe-guard-refresh"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
 
 
@@ -24,6 +24,18 @@ def test_previous_control_replay_and_initial_regression_keep_all_eight_files():
     assert len(hashes) == 8 and "first-regression.json" in hashes
     digest = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
     assert digest == "b3fd38ac97b9304919b6e49c36443068d623617247edcd7abe8e8dc54309d6d3"
+
+
+def test_previous_workflow_replay_keeps_all_seven_files():
+    archive = EVIDENCE.parent / "a10-workflow-plans-refresh"
+    hashes = {
+        path.name: hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for path in archive.iterdir() if path.is_file()
+    }
+    assert len(hashes) == 7
+    assert hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest() == (
+        "9195975e8499e7bfd71685d43b2557933f6dcff09377819c573a7738650808d2"
+    )
 
 
 def artifacts():
