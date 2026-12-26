@@ -1034,8 +1034,8 @@ tasks:
     status: partial
     existing: [run_workflow_sweep, create_workflow, run_workflow, inspect_workflow]
     gaps:
-      - 旧工作流支持 1-20 组。配方客户端已验证 50 组串行执行、失败隔离、续跑、CSV 和曲线。另有九组 D3PLOT 输出间隔改参，四版重开和导出。薄壁管初速度两组各九例保持相对 INCLUDE，4.13 已重开。尚缺统一入口、通用模型改参及原生并发
-    evidence: [examples/workflows/recipe_sweep.py, tests/test_recipe_sweep.py, tests/test_recipe_sweep_evidence.py, docs/decisions/evidence/a09-recipe-sweep/report.md, examples/workflows/output_interval_sweep.py, tests/test_output_interval_sweep.py, tests/test_output_interval_evidence.py, docs/decisions/evidence/a09-output-interval/report.md, docs/decisions/evidence/a09-output-interval/native-readback.md, examples/workflows/tube_speed_sweep.py, tests/test_tube_speed_sweep.py, docs/decisions/evidence/a09-tube-speed/report.md]
+      - 旧工作流支持 1-20 组。配方客户端已验证 50 组串行执行、失败隔离、续跑、CSV 和曲线。另有九组 D3PLOT 输出间隔改参，四版重开和导出。薄壁管初速度两组各九例保持相对 INCLUDE，4.13 已重开。已验证三个壳模型的厚度与密度联动修改，包括 50 行参数表中断续跑和共享字段检查。尚缺统一入口、通用模型改参及原生并发
+    evidence: [examples/workflows/recipe_sweep.py, tests/test_recipe_sweep.py, tests/test_recipe_sweep_evidence.py, docs/decisions/evidence/a09-recipe-sweep/report.md, examples/workflows/output_interval_sweep.py, tests/test_output_interval_sweep.py, tests/test_output_interval_evidence.py, docs/decisions/evidence/a09-output-interval/report.md, docs/decisions/evidence/a09-output-interval/native-readback.md, examples/workflows/tube_speed_sweep.py, tests/test_tube_speed_sweep.py, docs/decisions/evidence/a09-tube-speed/report.md, examples/workflows/shell_design_sweep.py, tests/test_shell_design_sweep.py, tests/test_shell_design_evidence.py, docs/decisions/evidence/a09-shell-design/report.md]
     acceptance:
       - 50 组参数表，BatchEngine 并行 N 进程执行，单组失败不影响其他组
       - 中断后续跑不重复执行已完成组
