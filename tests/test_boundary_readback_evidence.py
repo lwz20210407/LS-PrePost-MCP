@@ -118,6 +118,32 @@ def test_boundary_evidence_cannot_hide_input_or_definition_changes(fault):
         _active(data, current=False)
 
 
+def test_archived_410_projection_requires_the_exact_calibrated_build():
+    """Replay recorded fields offline. This does not count as another native run."""
+    path = ROOT / "docs/decisions/evidence/spc-policy-source-refresh/p05-boundary/evidence.json"
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "4d4661915982ec8893270815c684ca9eec37bdc5500e6cf3a578c2515e19639a"
+    archive = json.loads(raw)
+    row, = (run for run in archive["native_captures"]
+            if run["id"] in archive["active_run_ids"] and run["profile"]["version"] == "4.10")
+    assert row["executable_sha256"] == "e24c2d20f5ccae3b125c553f7469cffe9f910ea25a1e38abff7d940298d0087b"
+    build = "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24"
+    args = row["native_definition_projection"], verifier.fixture(), row["native_metadata"]
+    accepted = verifier.native_projection_comparison(*args, build)
+    rejected = verifier.native_projection_comparison(*args, build[:-1] + "5")
+    assert accepted["differences"] == []
+    assert accepted["native_expected_projection"] == row["native_expected_projection"]
+    assert accepted["strict_card_differences"] == rejected["strict_card_differences"] == row["strict_card_differences"]
+    assert accepted["documented_default_writes"] == rejected["documented_default_writes"] == row["documented_default_writes"]
+    observed = accepted["observed_representation"]
+    assert len(observed) == 6 and all(item["build_scope"] == verifier.OBSERVED_EXPORT_BUILDS[build] for item in observed)
+    assert {item["field"] for item in observed} == {item["field"] for item in row["observed_representation"]}
+    assert rejected["observed_representation"] == []
+    fields = {item["field"] for item in rejected["differences"]}
+    assert len(fields) == 22 and set(row["native_metadata"]["set_its"]) <= fields
+    assert "definition.boundaries.keys" in fields
+
+
 def test_failed_first_native_attempt_and_analysis_are_not_promoted_to_success():
     data = json.loads(EVIDENCE.read_text(encoding="utf8"))
     failed = data["failed_history"][0]

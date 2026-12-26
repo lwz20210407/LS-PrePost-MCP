@@ -7,6 +7,7 @@ import csv
 import hashlib
 import json
 import os
+import shutil
 from pathlib import Path
 
 import pytest
@@ -157,6 +158,32 @@ def keyword_round_trip(service, source, record):
     record["scope"] = "Native counts, Part IDs and all reference-node IDs/coordinates through bounded pages; not all keyword card semantics"
 
 
+def _raw_reference_copy(source, tree, paths, root):
+    """4.10 resolves some relative INCLUDEs from the process working directory."""
+    root.mkdir()
+    common = Path(os.path.commonpath([str(plain_path(p).parent) for p in paths]))
+    main = root / plain_path(source).relative_to(common)
+    # A model file must never supply our verifier, a result or a native log.
+    reserved = {"inventory.scl", "commands.cfile", "inventory.json", "job.json",
+                "native-config", "stdout.log", "stderr.log", "stdout.log.raw",
+                "stderr.log.raw", "lspost.cfile", "lspost.msg", "lspost.db"}
+    for path, digest in paths.items():
+        target = root / plain_path(path).relative_to(common)
+        if not target.resolve().is_relative_to(root.resolve()):
+            raise ValueError("Raw reference would escape the temporary tree")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("rb") as original, target.open("xb") as copied:
+            shutil.copyfileobj(original, copied)
+        if sha(target) != digest:
+            raise ValueError("Raw reference source changed during copy")
+    if any(p.name.casefold() in reserved for p in main.parent.iterdir()):
+        raise ValueError("Raw reference conflicts with a reserved job file")
+    copied_tree, copies = input_tree(main, [main], keyword=True, allowed_roots=(root,))
+    if copied_tree != tree:
+        raise ValueError("Raw reference copy changed the INCLUDE tree")
+    return main, {plain_path(p): digest for p, digest in copies.items()}
+
+
 def keyword_variant_reference(service, source, record):
     """Independent raw read only; this does not grant product support to a variant.
 
@@ -168,12 +195,18 @@ def keyword_variant_reference(service, source, record):
     from ls_prepost_mcp.runner import run_batch
 
     source = service.settings.input_path(str(source))
-    current, _ = input_tree(source, [source], keyword=True,
-                            allowed_roots=(service.settings.workspace, *service.settings.allowed_roots))
+    current, paths = input_tree(source, [source], keyword=True,
+                                allowed_roots=(service.settings.workspace, *service.settings.allowed_roots))
     if not current["ok"] or current != record["input_tree"]:
         raise ValueError("Raw native reference requires an unchanged, complete confined input tree")
     directory, manifest = service.jobs.create("public_include_reference", {"source": str(source)})
-    nc.write_scl(directory / "inventory.scl", '''/*LS-SCRIPT*/
+    executable = service.settings.native_executable()
+    work, target, copies = directory, source, {}
+    if profile(executable)["version"] == "4.10":
+        main, copies = _raw_reference_copy(source, current, paths, directory / "reference")
+        work, target = main.parent, main.name
+        record["native_variant_layout"] = "verbatim_copy_main_directory"
+    nc.write_scl(work / "inventory.scl", '''/*LS-SCRIPT*/
 define:
 void main(void){
 FILE *f;
@@ -185,9 +218,9 @@ fclose(f);
 }
 main();
 ''')
-    cfile = directory / "commands.cfile"
-    nc.write_cfile(cfile, [nc.open_model(source), nc.run_script("inventory.scl", "scl"), "exit"])
-    execution = run_batch(service.settings.native_executable(), cfile, directory,
+    cfile = work / "commands.cfile"
+    nc.write_cfile(cfile, [nc.open_model(target), nc.run_script("inventory.scl", "scl"), "exit"])
+    execution = run_batch(executable, cfile, work,
                           timeout=service.settings.timeout, graphics=False, operation=manifest["action"])
     manifest["engine_result"] = execution.model_dump(mode="json")
     record["native_variant_process"] = {key: execution.data.get(key) for key in
@@ -196,7 +229,9 @@ main();
     try:
         if execution.status == "failed" or execution.error:
             raise ValueError((execution.error or {}).get("message") or "Raw native read failed")
-        observation = json.loads((directory / "inventory.json").read_text(encoding="utf8"))
+        if any(sha(p) != digest for p, digest in copies.items()):
+            raise ValueError("Native reference changed an input copy")
+        observation = json.loads((work / "inventory.json").read_text(encoding="utf8"))
         if type(observation.get("nodes")) is not int or observation["nodes"] < 1:
             raise ValueError("Raw native reference did not observe a nonempty nodal model")
         result = {"status": "succeeded", "data": observation, "error": None}

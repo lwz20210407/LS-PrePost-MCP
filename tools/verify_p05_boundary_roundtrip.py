@@ -68,6 +68,8 @@ CURVE_DEFAULTS = dict(sidr=0, sfa=1., sfo=1., offa=0., offo=0., dattyp=0, lcint=
 OBSERVED_EXPORT_BUILDS = {
     "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414": "4.13 observed calibration",
     "e24c2d20f5ccae3b125c553f7469cffe9f910ea25a1e38abff7d940298d0087b": "4.10 transfer check, not an independent default source",
+    # abcf220, 4.10.11 (27 Mar 2024), owned no-include fixture only.
+    "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24": "4.10.11 single-fixture transfer check",
 }
 EXPORT_CALIBRATION = dict(actual_git_revision="8e247c16c05e099b49d31fc6300789f7a4cf7807",
     export_sha256="ca8297369884d2d8d264582a16e580947dbe47132ba2b5c7910ee97534c714fa",
