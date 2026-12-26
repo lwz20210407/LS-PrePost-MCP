@@ -1415,6 +1415,7 @@ infrastructure:
     status: done
     verification_level: L1
     notes:
+      - Q02 注册 render_fringe 后，默认和 full 各 164 个工具，compact 仍为 3 个入口。按名称和操作 ID 逐项检查，render_gui_field 与 render_snapshot 保留原调用方式
       - 兼容期限原已由7bd43ba修好；本轮补full工具_meta/描述与compact单项describe的迁移信息，默认163/compact3和签名路由保持；目标注册不承诺等价调用或native支持，不改变既有done/L1
     evidence:
       - docs/decisions/evidence/a10-engineering-workflows/report.md
@@ -1424,6 +1425,7 @@ infrastructure:
       - tests/test_migration_discovery_metadata.py
       - tests/test_migration_discovery_evidence.py
       - docs/decisions/evidence/i08-client-migration/report.md
+      - docs/decisions/evidence/i08-render-fringe/report.md
       - pyproject.toml
     acceptance:
       - 全部现有工具逐一映射到 T1 工具 / 配方 / 别名 / 废弃

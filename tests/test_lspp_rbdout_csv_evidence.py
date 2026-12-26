@@ -33,8 +33,8 @@ def test_csv_capture_binds_all_twelve_consumed_products_and_six_test_verifier_so
     assert data["status"] == "partial" and data["verification_level"] == "L1"
     assert data["source_kind"] == "lspp_csv_export" and data["source_format"] == "rbdout"
     run, = data["runs"]
-    assert run["working_tree_dirty"] is False and run["complete_source_files"] == 741
-    assert run["actual_git_revision"] == "abcf22023311222e9d8dcf0f75d475f5fe6831ae"
+    assert run["working_tree_dirty"] is False and run["complete_source_files"] == 876
+    assert run["actual_git_revision"] == "a67a31de85ef87a8a75208967d5b7c5092e7c799"
     assert run["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
     for group, expected in (("product_source_identity", PRODUCTS), ("test_source_identity", TESTS)):
         items = data[group]
@@ -137,8 +137,8 @@ def test_csv_replay_checks_same_members_with_new_manifests_and_retains_earlier_g
         assert len(prior) == len(replay) == 55 and prior.isdisjoint(replay)
 
 
-def test_csv_and_rotation_share_one_isolated_audit_without_double_counting_jobs():
-    data = record()
+def test_previous_csv_and_rotation_share_one_isolated_audit_without_double_counting_jobs():
+    data = read_historical_ascii_evidence(ROOT, "rbdout_csv_before_a67a31d")
     run, = data["runs"]
     rotation = read_current_ascii_evidence(ROOT, "nodout_rotation")
     assert data["shared_capture"] == rotation["shared_capture"]
@@ -156,3 +156,46 @@ def test_csv_and_rotation_share_one_isolated_audit_without_double_counting_jobs(
     assert len(jobs) == data["shared_capture"]["artifacts"] == 108
     all_ids = {job["job_id"] for job in jobs + run["negative_cases"]}
     assert len(all_ids) == data["shared_capture"]["host_jobs"] == 109
+
+
+def test_q02_registration_replays_only_rbdout_and_keeps_abcf220_untouched():
+    prior = read_historical_ascii_evidence(ROOT, "rbdout_csv_before_a67a31d")
+    old, = prior["runs"]
+    data = record()
+    run, = data["runs"]
+    assert old["actual_git_revision"] == "abcf22023311222e9d8dcf0f75d475f5fe6831ae"
+    assert old["working_tree_dirty"] is False and old["complete_source_files"] == 741
+    assert old["complete_source_snapshot_sha256"] == "dcc4c8b6f8e1c2170039b92489b64cb3e8e3f96e56380502656da7c39b4ff2dd"
+    assert run["complete_source_snapshot_sha256"] == "f40f5a88a734c62f2cb5df37d32774f886e0e83131570a8485c0d1642000d39b"
+    context = json.loads((ROOT / "docs/decisions/evidence/q06-current.json").read_bytes())
+    assert context["history"]["rbdout_csv_before_a67a31d"]["evidence_sha256_lf"] == "5055b7b2cc956a1bd9182e5b8a13fd773ecc178cdacc6bbb0ecc0b8033e676b2"
+    assert context["current"]["rbdout_csv"]["evidence_sha256_lf"] == "ab1e280ede0310fdc865c28cb19216e2be8f5265cafebfcdfe76d81829f572f2"
+    assert prior["shared_capture"]["roles"] == ["nodout_rotation", "rbdout_csv"]
+    assert data["shared_capture"]["roles"] == ["rbdout_csv"]
+    assert data["shared_capture"]["host_jobs"] == 55 and data["shared_capture"]["artifacts"] == 54
+    assert data["source_guard"] == prior["source_guard"]
+    assert run["source_catalog_sha256"] == old["source_catalog_sha256"] == data["shared_capture"]["source_catalog_sha256"]
+    assert old["capture_receipt_sha256"] != run["capture_receipt_sha256"] == data["raw_capture_proof_sha256"]
+    assert data["native_entry_guard"]["attempts"] == data["native_entry_guard"]["cpp_jobs_started_in_this_capture"] == 0
+    assert data["native_entry_guard"]["installed_inside_child"] is True
+    audit = data["independent_consumer"]
+    assert audit["status"] == "passed" and audit["new_service_jobs"] == 0
+    assert audit["project_imported"] is False and audit["producer_imported"] is False
+    assert audit["all_source_values_reread"] is True and audit["every_csv_and_manifest_rechecked"] is True
+    assert run["consumer_audit_sha256"] == audit["readback_sha256"] != old["consumer_audit_sha256"]
+    for group in ("cases", "negative_cases"):
+        assert {(c["member"], c["size_bytes"], c["sha256"]) for c in old[group]} == {
+            (c["member"], c["size_bytes"], c["sha256"]) for c in run[group]
+        }
+
+    def artifacts(capture):
+        return {(case["member"], curve["component"]): (curve["artifact_sha256"], curve["compared_values"])
+                for case in capture["cases"] for curve in case["curves"]}
+
+    assert len(artifacts(run)) == 54 and artifacts(run) == artifacts(old)
+    rotation = read_current_ascii_evidence(ROOT, "nodout_rotation")
+    for key in ("job_id", "manifest_sha256"):
+        previous = {r[key] for c in old["cases"] for r in c["curves"]} | {old["negative_cases"][0][key]}
+        previous.update(row[key] for row in rotation["positive_host_jobs"])
+        actual = {r[key] for c in run["cases"] for r in c["curves"]} | {run["negative_cases"][0][key]}
+        assert len(previous) == 109 and len(actual) == 55 and actual.isdisjoint(previous)
