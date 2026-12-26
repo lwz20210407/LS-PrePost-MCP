@@ -402,7 +402,7 @@ tasks:
     gaps:
       - 原路径保存重开在干净 e3b42fb 由 4.13/4.10 各12项无图形用例覆盖；新增模板警告保留为 partial/missing，旧 a181aa1 各11项保留历史。before_save 为规范化输入观察，after_reopen 在另存根目录以相对主文件名读取实际树；仅证明登记子集，不替代完整物理检查
       - 主文件 INCLUDE_PATH / INCLUDE_PATH_RELATIVE 与相对空搜索目录已有真实树读回。INCLUDE_TRANSFORM 已验证双实例壳板平移、旋转和编号偏移。AUTO_OFFSET、opaque、参数化文件名与嵌套 INCLUDE_PATH_RELATIVE 仍拒绝。根目录已有 lspost.db 的树在原生启动前拒绝，防止覆盖资产
-      - 已登记的多个主文件可按引用路径查共享子件，在四版逐根保存重开。043 与 072 的属性文件相同，参数和材料不同。未登记装配、参数编辑后的原生材料和截面字段仍需验证
+      - 已登记的多个主文件可按引用路径查共享子件，在四版逐根保存重开。043 与 072 的属性文件相同，参数和材料不同。这两个根在四版的改参前、改参后和保存重开后已逐个核对壳厚度、用户 ID、连接关系与原生导出的材料号和截面字段。未登记装配、材料常数、载荷与接触仍需验证
       - save_model 读取磁盘树而非 GUI 未保存编辑；通用 UTF-8 中文主名读回仍未通过。专用 Windows ACP 936 客户端已在四版按两个中文原名读回模型和引用。GUI、4.8 与其他非 ASCII 文件名仍未验证；没有节点的模型仍被原生读取检查拒绝
     notes:
       - typed writes后的1289私有配置输入新两版各原12断言/23进程，业务仍10success1partial1expectedfailed；只新active指针切换，旧live和失败对象原样；source14与source40批次上下文实际绑定
@@ -417,6 +417,9 @@ tasks:
       - examples/workflows/include_impact.py
       - tests/test_include_impact.py
       - docs/decisions/evidence/p11-shared-include/report.md
+      - examples/workflows/plate_parameters.py
+      - tests/test_plate_parameters.py
+      - docs/decisions/evidence/p11-physical/report.md
       - examples/workflows/assembly_026.py
       - tests/test_assembly_026.py
       - docs/decisions/evidence/p11-assembly-026/report.md
