@@ -65,7 +65,7 @@ def test_cli_reference_exit_codes(tmp_path, monkeypatch, capsys):
     reference.write_text(json.dumps({"time": TIME, "values": VALUES}), encoding="utf-8")
     monkeypatch.setattr(sys, "argv", ["read", "x.png", "--reference", str(reference)])
     for element, status in ((100028, 0), (200000, 1)):
-        monkeypatch.setattr(fringe, "read_fringe", lambda path: dict(DISPLAY, min_id=element))
+        monkeypatch.setattr(fringe, "read_fringe", lambda path, quantity: dict(DISPLAY, min_id=element))
         assert fringe.main() == status
         assert bool(json.loads(capsys.readouterr().out)["mismatches"]) == bool(status)
 
@@ -101,3 +101,51 @@ def test_small_minus_sign_and_scientific_minimum():
     )
     values = {305: 3.601636143939994e-5, 1722: 0.01781219129349309}
     assert fringe.compare(data, time=70.02789652944806, values=values) == []
+
+
+def test_signed_component_crosses_zero_and_rejects_a_lost_minus():
+    data = dict(
+        DISPLAY, quantity="stress_x", time="0.00100016", min="-10209.2", min_id=5,
+        max="67381.4", max_id=438, ticks=[
+            "6.738e+04", "5.962e+04", "5.186e+04", "4.410e+04", "3.635e+04",
+            "2.859e+04", "2.083e+04", "1.307e+04", "5.309e+03", "-2.450e+03", "-1.021e+04",
+        ],
+    )
+    refs = dict(time=0.0010001613991335034, values={5: -10209.208984375, 438: 67381.3671875})
+    assert fringe.compare(data, **refs, quantity="stress_x") == []
+    data["ticks"][9] = "2.450e+03"
+    assert fringe.compare(data, **refs, quantity="stress_x") == ["tick[9]"]
+
+
+def test_material_dependent_stored_strain_channel_preserves_signed_values():
+    data = dict(
+        DISPLAY, quantity="effective_plastic_strain", time="0.00100016",
+        min="-0.188663", min_id=438, max="0.0306041", max_id=5, ticks=[
+            "3.060e-02", "8.677e-03", "-1.325e-02", "-3.518e-02", "-5.710e-02",
+            "-7.903e-02", "-1.010e-01", "-1.229e-01", "-1.448e-01", "-1.667e-01", "-1.887e-01",
+        ],
+    )
+    values = {438: -0.1886627972126007, 5: 0.030604083091020584}
+    assert fringe.compare(data, time=0.0010001613991335034, values=values, quantity=data["quantity"]) == []
+
+
+@pytest.mark.parametrize("quantity", ["pressure", "mean_stress", "stress_xy", "stress_zx", "stress_yz"])
+def test_zero_tick_must_actually_be_zero(quantity):
+    labels = [f"{j / 5:.3e}" for j in range(5, -6, -1)]
+    data = dict(DISPLAY, quantity=quantity, min="-1", max="1", ticks=labels)
+    values = {100028: -1.0, 100248: 1.0}
+    assert fringe.compare(data, time=TIME, values=values, quantity=quantity) == []
+    data["ticks"][5] = "1.000e-30"
+    assert fringe.compare(data, time=TIME, values=values, quantity=quantity) == ["tick[5]"]
+
+
+@pytest.mark.parametrize("other", ["stress_y", "stress_x", "pressure", "mean_stress", "unknown"])
+def test_identical_values_never_authorize_a_different_quantity(other):
+    with pytest.raises(ValueError, match="Unsupported field"):
+        fringe.compare(DISPLAY, time=TIME, values=VALUES, quantity=other)
+    assert len(set(fringe._TITLE.values())) == len(fringe._TITLE)
+
+
+def test_unknown_label_rejected_before_image_io(tmp_path):
+    with pytest.raises(ValueError, match="Unknown fringe quantity"):
+        fringe.read_fringe(tmp_path / "missing.png", quantity="arbitrary")

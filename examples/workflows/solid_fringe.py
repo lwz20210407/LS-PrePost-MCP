@@ -1,7 +1,9 @@
-"""Compare stored and native solid von Mises by user ID, then read the actual PNG.
+"""Compare stored and native solid or shell scalars by user ID, then read the actual PNG.
 
 Requires Lasso, an explicit batch executable and a fresh external output directory.
-Only a single stored point, as-stored units and the two tested PNG layouts are supported.
+Solids require one stored point. Shells require an independent stored point and native
+layer. Agreement applies only to the requested field, elements and state. Values use
+as-stored units, including the material-dependent effective plastic strain channel.
 """
 import argparse
 import csv
@@ -16,18 +18,37 @@ from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.contracts import JobResult
 from ls_prepost_mcp.domain.model.access import root_guard
 from ls_prepost_mcp.domain.results.family import plan_family
+from ls_prepost_mcp.field_contracts import SamplingSpec
 from ls_prepost_mcp.fringe_presentation import result_name
 from ls_prepost_mcp.gui_fringe import field_fringe_script, parse_field
 from ls_prepost_mcp.native import commands as nc
 from ls_prepost_mcp.service import Service
 
 QUANTITY = "von_mises"
+READERS = {
+    "stress_x": "sxx", "stress_y": "syy", "stress_z": "szz",
+    "stress_xy": "sxy", "stress_yz": "syz", "stress_zx": "szx",
+    "mean_stress": "mean_stress", "pressure": "pressure",
+    "effective_plastic_strain": "effective_plastic_strain", "von_mises": "von_mises",
+}
+LAYERS = ("mid", "inner", "outer")
 OUTPUTS = {"field-ready.txt": "text", "native.csv": "csv", "fringe.png": "png"}
 
 
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def selector(family, quantity, stored_point, layer):
+    require(isinstance(quantity, str) and quantity in READERS, "Unknown field quantity")
+    if family == "solid":
+        require(stored_point is None and layer is None, "Solids require the single stored point and default selector")
+        return "0"
+    require(family == "shell", "Unsupported field family")
+    require(type(stored_point) is int and stored_point > 0, "Shells require a positive stored point")
+    require(layer in LAYERS, "Shells require an explicit native layer")
+    return SamplingSpec.native_fields(family, layer, [quantity]).native_selector
 
 
 def digest(path):
@@ -71,11 +92,37 @@ def time_at(overview, state, part_id):
     return times[state - 1]
 
 
-def reader_values(data, path, state, time, part_ids, mask):
-    require(data["state"] == state and data["time"] == time and data["family"] == "solid"
-            and data["quantity"] == QUANTITY and data["units"] == "as_stored"
-            and data["part_ids"] == part_ids and data["mask"] == mask
-            and data["sampling"]["kind"] == "mean_stored_points" and data["sampling"]["count"] == 1
+def resolve_frame(overview, state, requested_time, part_id):
+    """Match within the stored time span. Equidistant frames choose the earlier one."""
+    require((state is None) != (requested_time is None), "Specify exactly one of state and time")
+    if requested_time is None:
+        return state, time_at(overview, state, part_id)
+    require(type(requested_time) in (int, float) and math.isfinite(requested_time),
+            "Use a finite time in stored model units")
+    time_at(overview, 1, part_id)
+    times = overview.data["times"]
+    require(all(type(t) in (int, float) and math.isfinite(t) for t in times)
+            and all(a < b for a, b in zip(times, times[1:], strict=False)),
+            "A strictly increasing finite time axis is required for time matching")
+    require(times[0] <= requested_time <= times[-1], "Time outside the stored interval")
+    index = min(range(len(times)), key=lambda i: abs(times[i] - requested_time))
+    return index + 1, times[index]
+
+
+def reader_values(data, path, state, time, part_ids, mask, *, family="solid", quantity=QUANTITY,
+                  stored_point=None, layer=None):
+    selector(family, quantity, stored_point, layer)
+    sampling = data["sampling"]
+    count, index = sampling.get("count"), sampling.get("index")
+    if family == "solid":
+        require(type(count) is int and count == 1 and index is None
+                and sampling["kind"] == "mean_stored_points", "Solids need exactly one stored point")
+    else:
+        require(sampling["kind"] == "stored_point" and type(index) is int and index == stored_point
+                and type(count) is int and count >= index, "Unexpected shell sampling")
+    require(data["state"] == state and data["time"] == time and data["family"] == family
+            and data["quantity"] == READERS[quantity] and data["units"] == "as_stored"
+            and data["part_ids"] == part_ids and mask in ("alive", "all") and data["mask"] == mask
             and data["mask_policy"]["deletion_status"] == "stored", "Unconfirmed field scope or mask")
     rows = {}
     with path.open(encoding="utf-8-sig", newline="") as stream:
@@ -86,19 +133,22 @@ def reader_values(data, path, state, time, part_ids, mask):
                     and type(alive) is bool and row["alive"] == str(int(alive)) and None not in row
                     and (mask == "all" or alive), "Duplicate, deleted or incorrect element")
             if alive:
-                require(value is not None and math.isfinite(value) and value >= 0
+                require(type(value) in (int, float) and math.isfinite(value)
+                        and (quantity != QUANTITY or value >= 0)
                         and math.isclose(float(row["value"]), value, rel_tol=1e-8),
                         "Invalid or inconsistent live value")
             rows[uid] = value if alive else None
-    require(0 < len(rows) == data["row_count"] == data["element_count"] - data["excluded_by_mask"],
+    require((mask != "all" or data["excluded_by_mask"] == 0)
+            and 0 < len(rows) == data["row_count"] == data["element_count"] - data["excluded_by_mask"],
             "Incomplete field or missing IDs")
     return rows
 
 
-def check_population(live, population):
+def check_population(live, population, quantity=QUANTITY):
     require(live == {uid: v for uid, v in population.items() if v is not None},
             "Stored deletion flags disagree with alive selection")
-    require(0 <= min(live.values()) < max(live.values()), "Constant or invalid field")
+    require(quantity in READERS and live and min(live.values()) < max(live.values())
+            and (quantity != QUANTITY or min(live.values()) >= 0), "Constant or invalid field")
 
 
 def compare_rows(rows, population):
@@ -107,7 +157,8 @@ def compare_rows(rows, population):
     live = {uid: value for uid, value in population.items() if value is not None}
     native = {}
     for _, _, uid, _, value in rows:
-        require(uid not in native and uid in population and math.isfinite(value), "Unexpected native ID or row")
+        require(type(uid) is int and uid not in native and uid in population and math.isfinite(value),
+                "Unexpected native ID or row")
         native[uid] = value
     require(native.keys() == live.keys() or native.keys() == population.keys(),
             "Native population is incomplete or mixes deletion policies")
@@ -117,27 +168,52 @@ def compare_rows(rows, population):
     return active, max(abs(value - live[uid]) for uid, value in active.items())
 
 
-def make_program(state, time, part_id, low, high, view):
-    require(view in ("right", "isometric"), "Unknown camera")
+def all_visible(scl, family):
+    # The GUI generator currently emits an empty PID expression for an empty list.
+    # Only accept the exact element loop we know, preserving the native visibility check.
+    kind = family.upper()
+    prefix = (f"for(j=0;j<n;j=j+1){{uid=SCLGetUserId(j,{kind});"
+              f"pid=SCLGetUserPartIDFromUserElementID(uid,{kind});if(")
+    suffix = f"SCLCheckIfElementisActiveI(j,{kind}))mask[j]=1;}}\n"
+    loop = prefix + "() && " + suffix
+    lines = scl.splitlines(keepends=True)
+    require(lines.count(loop) == 1 and scl.count("if(()") == 1
+            and scl.count("SCLCheckIfElementisActiveI(") == 1, "Unexpected native selection code")
+    lines[lines.index(loop)] = prefix + suffix
+    return "".join(lines)
+
+
+def make_program(state, time, part_id, low, high, view, *, family="solid", quantity=QUANTITY,
+                 stored_point=None, layer=None, zoom=None):
+    ipt = selector(family, quantity, stored_point, layer)
+    require(type(state) is int and state > 0 and type(time) in (float, int) and math.isfinite(time),
+            "Invalid native state or time")
+    require(view in ("right", "isometric", "isometric-fit", "top", "front"), "Unknown camera")
     require(part_id is None or type(part_id) is int and 1 <= part_id <= 2_000_000_000, "Invalid Part")
-    scl = field_fringe_script("solid", QUANTITY, state, time, "0", [part_id] if part_id else [],
-                              Path("native.csv"), result_name(QUANTITY), Path("field-ready.txt"), True)
+    scl = field_fringe_script(family, quantity, state, time, ipt, [part_id] if part_id else [],
+                              Path("native.csv"), result_name(quantity), Path("field-ready.txt"), True)
     if part_id is None:
-        # The existing GUI generator expects a nonempty list of selected parts.
-        # Select all natively without inferring user Part IDs from title records.
-        token = "if(() && SCLCheckIfElementisActiveI(j,SOLID))"
-        require(scl.count(token) == 1, "Unexpected native selection code")
-        scl = scl.replace(token, "if(SCLCheckIfElementisActiveI(j,SOLID))")
+        scl = all_visible(scl, family)
     commands = [nc.state(state)]
     if part_id is not None:
         commands.append(f"m {part_id}")
-    commands += ["right" if view == "right" else "isometric x", "ac",
-                 nc.run_script("field.scl", "scl"), nc.averaging("none"), nc.reverse_signs(False),
+    commands += ["isometric x" if view.startswith("isometric") else view, "ac"]
+    if view == "isometric-fit":
+        require(zoom is None, "isometric-fit already sets zoom")
+        zoom = 1.0
+    if zoom is not None:
+        require(type(zoom) in (int, float) and 0.1 <= zoom <= 10, "Invalid zoom factor")
+        commands.append(f"zoom {float(zoom)}")
+    commands += [nc.run_script("field.scl", "scl"), nc.averaging("none"), nc.reverse_signs(False),
                  nc.fringe_bounds(low, high), "showlegend 1", "timestamp 1", nc.print_png("fringe.png")]
     return scl, "\n".join(commands)
 
 
-def run(source, state, output, native_executable, *, part_id=None, view="isometric"):
+def run(source, state, output, native_executable, *, part_id=None, view="isometric",
+        family="solid", quantity=QUANTITY, stored_point=None, layer=None, requested_time=None, zoom=None):
+    request = dict(family=family, quantity=quantity, stored_point=stored_point, layer=layer)
+    ipt = selector(**request)
+    reader_quantity = READERS[quantity]
     plan = plan_family(source, guard=root_guard((source.absolute().parent,)))
     source, output = source.resolve(strict=True), output.resolve()
     exe = native_executable.resolve(strict=True)
@@ -147,25 +223,30 @@ def run(source, state, output, native_executable, *, part_id=None, view="isometr
     work = output / "work"
     service = Service(Settings(work, exe, allowed_roots=(source.parent, output)))
     overview = JobResult.model_validate(service.result_info(str(source), native_check=True))
-    time = time_at(overview, state, part_id)
+    state, time = resolve_frame(overview, state, requested_time, part_id)
     parts = None if part_id is None else [part_id]
 
     def field(mask):
-        job = JobResult.model_validate(service.extract_field(str(source), "solid", QUANTITY, state=state,
-                                       mask=mask, units="as_stored", part_ids=parts))
-        filename = f"solid_von_mises_state_{state}.csv"
+        job = JobResult.model_validate(service.extract_field(
+            str(source), family, reader_quantity, state=state, mask=mask, units="as_stored", part_ids=parts,
+            stored_point=stored_point,
+        ))
+        filename = f"{family}_{reader_quantity}_state_{state}.csv"
         path = artifact_paths(job, work, {filename: "csv"})[filename]
-        return job, reader_values(job.data, path, state, time, parts, mask)
+        return job, reader_values(job.data, path, state, time, parts, mask, **request)
 
     reader, live = field("alive")
     population_job, population = field("all")
-    check_population(live, population)
+    check_population(live, population, quantity)
+    require(reader.data["sampling"] == population_job.data["sampling"]
+            and reader.data["element_count"] == len(population)
+            and reader.data["extrema"]["count"] == len(live), "Inconsistent population or sampling")
     low, high = min(live.values()), max(live.values())
     for name, expected in (("min", low), ("max", high)):
         point = reader.data["extrema"][name]
         require(point["state"] == state and live.get(point["id"]) == point["value"] == expected,
                 "Inconsistent reported field extrema")
-    scl, commands = make_program(state, time, part_id, low, high, view)
+    scl, commands = make_program(state, time, part_id, low, high, view, zoom=zoom, **request)
     script = output / "field.scl"
     nc.write_scl(script, scl)
     snapshot.verify()
@@ -182,21 +263,25 @@ def run(source, state, output, native_executable, *, part_id=None, view="isometr
             and Path(proc["argv"][0]).resolve(strict=True) == exe and proc["graphics"] is False
             and proc["launch_mode"] == "c" and proc["argv"][2:] == ["-nographics"]
             and not proc["timed_out"] and proc["returncode"] == 0, "Unexpected native execution")
-    rows, total = parse_field(files["native.csv"], files["field-ready.txt"], "solid", QUANTITY,
+    rows, total = parse_field(files["native.csv"], files["field-ready.txt"], family, quantity,
                               state, time, parts or range(1, 2_000_000_001))
-    require(total >= len(population) and (parts or total == len(population)), "Unexpected solid count")
+    require(total >= len(population) and (parts or total == len(population)), "Unexpected element count")
     active, difference = compare_rows(rows, population)
-    image = read_fringe(files["fringe.png"])
+    image = read_fringe(files["fringe.png"], quantity=quantity)
     for source_name, values in (("reader", live), ("native", active)):
-        errors = compare(image, time=time, values=values)
+        errors = compare(image, time=time, values=values, quantity=quantity)
         require(not errors, f"Image disagrees with {source_name}: {errors}")
     snapshot.verify()
-    family = sorted((Path(r["path"]).name, r["sha256"]) for r in snapshot.records)
-    fingerprint = hashlib.sha256("".join(f"{name}\t{sha}\n" for name, sha in family).encode()).hexdigest()
+    records = sorted((Path(r["path"]).name, r["sha256"]) for r in snapshot.records)
+    fingerprint = hashlib.sha256("".join(f"{name}\t{sha}\n" for name, sha in records).encode()).hexdigest()
     summary = dict(
         status="succeeded", file_version=proc["capabilities"]["file_version"], family_sha256=fingerprint,
-        family_files=len(family), state=state, time=time, part_id=part_id, view=view, units="as_stored",
-        family="solid", quantity=QUANTITY, mask="stored_alive", stored_points=1, averaging="none",
+        requested_time=requested_time, time_offset=None if requested_time is None else time-requested_time,
+        zoom=1.0 if view == "isometric-fit" else zoom,
+        family_files=len(records), state=state, time=time, part_id=part_id, view=view, units="as_stored",
+        family=family, quantity=quantity, reader_quantity=reader_quantity, mask="stored_alive",
+        stored_points=reader.data["sampling"]["count"], stored_point=stored_point,
+        layer=layer, native_selector=ipt, averaging="none",
         total_in_scope=len(population), alive=len(live), deleted=len(population)-len(live),
         native_rows=len(rows), extrema=reader.data["extrema"], max_abs_error=difference, image=image,
         jobs=dict(overview=overview.job_id, reader=reader.job_id, population=population_job.job_id,
@@ -212,9 +297,17 @@ def run(source, state, output, native_executable, *, part_id=None, view="isometr
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
-    parser.add_argument("--state", type=int, required=True)
+    frame = parser.add_mutually_exclusive_group(required=True)
+    frame.add_argument("--state", type=int)
+    frame.add_argument("--time", type=float, dest="requested_time",
+                       help="Nearest stored frame in model units. The earlier frame wins ties.")
+    parser.add_argument("--zoom", type=float, help="Explicit camera zoom after auto-centering")
     parser.add_argument("--part-id", type=int)
-    parser.add_argument("--view", choices=["isometric", "right"], default="isometric")
+    parser.add_argument("--family", choices=("solid", "shell"), default="solid")
+    parser.add_argument("--quantity", choices=sorted(READERS), default=QUANTITY)
+    parser.add_argument("--stored-point", type=int, help="Shell storage index, 1-based")
+    parser.add_argument("--layer", choices=LAYERS, help="Shell SCL layer, verified for these rows only")
+    parser.add_argument("--view", choices=["isometric", "right", "isometric-fit", "top", "front"], default="isometric")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--native-executable", type=Path, required=True)
     print(json.dumps(run(**vars(parser.parse_args())), indent=2, allow_nan=False))

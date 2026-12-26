@@ -128,3 +128,127 @@ def test_adjacent_projectile_states_need_time_even_with_equal_extrema():
     ex = after["extrema"]
     values = {ex[k]["id"]: ex[k]["value"] for k in ("min", "max")}
     assert client.compare(before["image"], time=after["time"], values=values) == ["time"]
+
+
+@pytest.mark.parametrize("component,reader", [
+    ("stress_x", "sxx"), ("stress_y", "syy"), ("stress_z", "szz"),
+    ("stress_xy", "sxy"), ("stress_yz", "syz"), ("stress_zx", "szx"),
+    ("effective_plastic_strain", "effective_plastic_strain"),
+    ("mean_stress", "mean_stress"), ("pressure", "pressure"), ("von_mises", "von_mises"),
+])
+def test_channel_keeps_native_name_and_matching_reader_column(component, reader):
+    assert client.READERS[component] == reader
+    bounds = (0, 1) if component == "von_mises" else (-7, 1)
+    scl, program = client.make_program(3, 1., None, *bounds, "right", quantity=component)
+    assert f"range userdef {bounds[0]} 1;" in program
+    assert f"state,time,entity_id,part_id,{component}\\n" in scl
+    if component in ("mean_stress", "pressure"):
+        for axis in "xyz":
+            assert f'SCLGetDataCenterFloatArray("stress_{axis}",SOLID,0,' in scl
+        assert ("v[j]=-(" in scl) == (component == "pressure")
+    else:
+        assert f'SCLGetDataCenterFloatArray("{component}",SOLID,0,' in scl
+
+
+@pytest.mark.parametrize("part_id", [None, 3000])
+@pytest.mark.parametrize("layer", ["inner", "mid", "outer"])
+def test_shell_point_and_native_layer_are_explicit_and_independent(layer, part_id):
+    scl, program = client.make_program(7, 0.25, part_id, -1, 2, "right",
+                                       family="shell", stored_point=3, layer=layer, quantity="stress_xy")
+    assert f'SCLGetDataCenterFloatArray("stress_xy",SHELL,{layer.upper()},&v)' in scl
+    assert "SCLFringeDCToModel(SHELL,0,n,v,7," in scl
+    assert "SCLCheckIfElementisActiveI(j,SHELL)" in scl
+    assert "if(()" not in scl and "SOLID" not in scl
+    assert ("pid==3000" in scl) == ("m 3000" in program) == (part_id is not None)
+
+
+@pytest.mark.parametrize("args", [
+    {"family": "beam"}, {"quantity": "sxx"}, {"layer": "mid"}, {"stored_point": 1},
+    {"family": "shell"}, {"family": "shell", "stored_point": 1},
+    {"family": "shell", "stored_point": 1, "layer": "outer\nexit"},
+    {"family": "shell", "stored_point": 1, "layer": "1"},
+    {"family": "shell", "layer": "mid"}, {"family": "shell", "layer": "mid", "stored_point": 0},
+    {"family": "shell", "layer": "inner", "stored_point": True},
+])
+def test_invalid_sampling_rejected_before_touching_a_model(args):
+    with pytest.raises(ValueError):
+        client.run(None, 2, None, None, **args)
+
+
+def test_no_part_requires_exactly_the_known_visibility_loop(monkeypatch):
+    generator = client.field_fringe_script
+    for changed in ("extra check", "twice", "wrong family"):
+        def modified(*args, **kwargs):
+            scl = generator(*args, **kwargs)
+            if changed == "extra check":
+                return scl.replace("if(()", "if(part_active && ()")
+            if changed == "twice":
+                return scl + scl
+            return scl.replace("j,SOLID))mask", "j,SHELL))mask")
+        monkeypatch.setattr(client, "field_fringe_script", modified)
+        with pytest.raises(ValueError, match="selection code"):
+            client.make_program(1, 0., None, 0., 1., "right")
+
+
+def test_shell_csv_checks_stored_slot_and_native_check_is_per_user_id(tmp_path):
+    data = dict(family="shell", quantity="sxy", units="as_stored", state=7, time=0.25,
+                mask="alive", mask_policy=dict(deletion_status="stored"), part_ids=[3000],
+                sampling=dict(kind="stored_point", count=5, index=2), row_count=3, element_count=3,
+                excluded_by_mask=0, ids=[17, 19, 22], values=[-2., -0.3, 4.], alive=[True]*3)
+    path = tmp_path / "shell_sxy_state_7.csv"
+    path.write_text("id,value,alive\n17,-2,1\n19,-0.3,1\n22,4,1\n", encoding="utf8")
+    selection = dict(family="shell", quantity="stress_xy", stored_point=2, layer="inner")
+    args = (path, 7, .25, [3000], "alive")
+    live = client.reader_values(data, *args, **selection)
+    client.check_population(live, live, "stress_xy")
+    with pytest.raises(ValueError):
+        client.check_population(live, live)
+    for change in (dict(quantity="syz"), dict(family="solid"),
+                   dict(sampling=dict(kind="stored_point", count=1, index=2)),
+                   dict(sampling=dict(kind="stored_point", count=5, index=1)),
+                   dict(sampling=dict(kind="mean_stored_points", count=5, index=2))):
+        with pytest.raises(ValueError):
+            client.reader_values(data | change, *args, **selection)
+    rows = [[7, .25, uid, 3000, value] for uid, value in live.items()]
+    assert client.compare_rows(rows[::-1], live) == (live, 0.)
+    # Another sample can share both extrema and all IDs while failing inside the field.
+    rows[1][-1] = .3
+    with pytest.raises(ValueError, match="element 19"):
+        client.compare_rows(rows, live)
+
+
+
+def test_framing_is_explicit_and_keeps_the_state_and_part():
+    for view in ("top", "front", "isometric-fit"):
+        _, commands = client.make_program(22, 1., 3000, -1, 2, view)
+        camera = ["isometric x", "ac", "zoom 1.0"] if view == "isometric-fit" else [view, "ac"]
+        assert commands.splitlines()[:2 + len(camera)] == ["state 22", "m 3000", *camera]
+    with pytest.raises(ValueError, match="camera"):
+        client.make_program(22, 1., 3000, -1, 2, "top\nexit")
+
+
+def test_time_match_uses_the_real_axis_without_extrapolation():
+    info = SimpleNamespace(operation="result_info", status="succeeded", error=None,
+                           checks=[SimpleNamespace(name="backends_agree", status="passed")],
+                           data=dict(times=[0., .25, 1., 3.], states=4, state_index_base=1))
+    assert client.resolve_frame(info, 3, None, None) == (3, 1.)
+    for t, expected in [(0., 1), (.24, 2), (.25, 2), (1.1, 3), (2., 3), (2.1, 4), (3., 4)]:
+        assert client.resolve_frame(info, None, t, None) == (expected, info.data["times"][expected-1])
+    for state, t in [(2, .1), (None, None), (None, float("nan")), (None, True),
+                     (None, -.1), (None, 3.1)]:
+        with pytest.raises(ValueError):
+            client.resolve_frame(info, state, t, None)
+    for values in ([0., 0., 1., 3.], [0., 1., .25, 3.], [0., float("nan"), 1., 3.]):
+        info.data["times"] = values
+        with pytest.raises(ValueError, match="time axis"):
+            client.resolve_frame(info, None, 1., None)
+
+
+def test_explicit_zoom_is_numeric_and_unambiguous():
+    _, commands = client.make_program(22, 1., 3000, -1, 2, "isometric", zoom=1.2)
+    assert commands.splitlines()[2:5] == ["isometric x", "ac", "zoom 1.2"]
+    for value in (0., 11, float("nan"), "1.0", True):
+        with pytest.raises(ValueError, match="zoom"):
+            client.make_program(22, 1., 3000, -1, 2, "isometric", zoom=value)
+    with pytest.raises(ValueError, match="zoom"):
+        client.make_program(22, 1., 3000, -1, 2, "isometric-fit", zoom=1.2)
