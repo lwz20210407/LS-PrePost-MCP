@@ -33,7 +33,7 @@ class FringeRequest:
     executable: Path
     file_version: str
     plan: "FamilyPlan"
-    stored_point: int | None = None
+    stored_point: int | Literal["auto"] | None = None
     layer: str | None = None
     zoom: float | None = None
 
@@ -71,13 +71,15 @@ class FringeTools:
         units: Text, time_units: Text,
         state: Identifier | None = None, time: Number | None = None, part_id: Identifier | None = None,
         view: Literal["isometric", "right"] = "isometric", averaging: Literal["none", "minmax", "nodal"] | None = None,
-        stored_point: Identifier | None = None, layer: Literal["mid", "inner", "outer"] | None = None,
+        stored_point: Identifier | Literal["auto"] | None = None, layer: Literal["mid", "inner", "outer"] | None = None,
         zoom: Number | None = None,
     ) -> dict:
         """Render a headless LS-PrePost field PNG and verify values, titles, extrema IDs and legend.
         Supply a local d3plot and exactly one 1-based state or in-range model time (nearest, earlier on ties).
         Optional part_id is a stored user ID. Solids require one stored point and no averaging. For shell stress
-        or plastic strain give both the 1-based stored_point and native layer. Shell MinMax (default) and nodal require a
+        or plastic strain give both the 1-based stored_point and native layer. For shell stress only, stored_point="auto"
+        requires exactly one match to all six native stress components for the selected layer, state and live user IDs
+        (2..99 stored points, 1..1000 live shells). No layer order is inferred. Shell MinMax (default) and nodal require a
         complete visible quadrilateral sheet in isometric view at zoom 1. For a shell part select none.
         Isometric shell views default to zoom 1 to keep the mesh clear of the legend.
         For node disp_z, disp_magnitude, velo_z specify a shell-only or solid-only part.
@@ -114,6 +116,8 @@ class FringeTools:
         else:
             if stored_point is None or layer is None:
                 raise ValueError("Shells require stored_point and layer")
+            if stored_point == "auto" and quantity == "effective_plastic_strain":
+                raise ValueError("Automatic stored_point is limited to shell stress fields")
             averaging = averaging or "minmax"
             if averaging != "none":
                 if part_id is not None or view != "isometric" or zoom not in (None, 1.0):

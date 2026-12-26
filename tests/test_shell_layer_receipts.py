@@ -6,13 +6,40 @@ from itertools import product
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PROOF = ROOT / "docs/decisions/evidence/q02-shell-layer/verified.json"
+PROOF = ROOT / "docs/decisions/evidence/q02-shell-layer/verified-auto.json"
 VERSIONS = {f"4.{v}.0.1" for v in range(10, 14)}
+
+
+def lf_sha(path):
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def test_replay_uses_fresh_jobs_and_preserves_numeric_exports():
+    first = json.loads(PROOF.with_name("verified.json").read_bytes())
+    latest = json.loads(PROOF.read_bytes())
+    before = {r[k] for r in first["renders"] for k in ("native_tensor_job", "native_plot_job", "render_job")}
+    after = {r[k] for r in latest["renders"] for k in ("native_tensor_job", "native_plot_job", "render_job")}
+    assert len(before) == len(after) == 24 and before.isdisjoint(after)
+    for a, b in zip(first["renders"], latest["renders"], strict=True):
+        for field in ("version", "state", "part_id", "layer", "stored_point", "csv_sha256",
+                      "family_sha256", "native_plot_sha256", "software_sha256", "extrema"):
+            assert a[field] == b[field]
+        assert a["tensor"]["native_sha256"] == b["tensor"]["native_sha256"]
+    for a, b in zip(first["ambiguous"], latest["ambiguous"], strict=True):
+        assert a["version"] == b["version"] and a["sha256"] == b["sha256"] and a["job"] != b["job"]
 
 
 def test_public_receipts_remain_bound_to_the_executed_files():
     proof = json.loads(PROOF.read_bytes())
-    assert proof["engine_source"] == "b017fa74d917a125c60bd52605eeee14b0807165"
+    assert proof["execution_tree"] == "7c63e0864e03a0c62aee8756871e0007e66a82f2"
+    assert proof["layer_selection_source"] == "b017fa74d917a125c60bd52605eeee14b0807165"
+    assert lf_sha(PROOF) == "f27f470745844e6a8dfa9e866056950a2b643a92b3de3a9a0a56a02f5a51e15b"
+    archive = PROOF.with_name("verified.json")
+    assert lf_sha(archive) == "2dc8a46c6a5aef5e8a00591674b95a38f63988049fcee6f0dcf5c6ebfdf97c98"
+    original = json.loads(archive.read_bytes())
+    assert original["engine_source"] == proof["layer_selection_source"]
+    assert proof["layer_selection"] == original["layer_selection"]
+    assert proof["host_refusals"] == original["host_refusals"]
     assert proof["module_sha256_lf"].keys() == {
         "examples/workflows/shell_layer_fringe.py", "examples/workflows/tensor_sampling.py",
         "src/ls_prepost_mcp/fringe_render.py", "src/ls_prepost_mcp/domain/results/invariants.py",
@@ -36,8 +63,8 @@ def test_bolt_selector_by_tensor_each_build():
 
 def test_native_plots_follow_unique_selection_and_match_legend():
     observations = json.loads(PROOF.read_bytes())["renders"]
-    expected = {"uqpy-mid2": (40, None, "mid", 1, 75, 5, 65),
-                "bolt-outer2": (102, 20, "outer", 3, 556, 200510, 200018)}
+    expected = {"uqpy-auto": (40, None, "mid", 1, 75, 5, 65),
+                "bolt-auto": (102, 20, "outer", 3, 556, 200510, 200018)}
     assert len(observations) == 8
     assert {(r["case"], r["version"]) for r in observations} == set(product(expected, VERSIONS))
     assert sum(r["active"] for r in observations) == 2524

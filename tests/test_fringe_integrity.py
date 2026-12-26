@@ -74,8 +74,9 @@ def test_thickness_rejects_two_native_outputs_with_the_same_wrong_interior_value
         shell_thickness.check_image(files, 3, 2, .5, 20, {7: 1., 8: 1.4, 9: 2.}, {7: 1., 8: 1.5, 9: 2.})
 
 
+@pytest.mark.parametrize("version", ["4.10.0.1", "4.11.0.1", "4.12.0.1", "4.13.0.1", "4.14.0.1"])
 @pytest.mark.parametrize("mode", ["solid", "node", "thickness"])
-def test_batch_verifies_launched_cfile_and_echo_even_with_an_unchanged_program(tmp_path, mode):
+def test_batch_verifies_launched_cfile_and_echo_even_with_an_unchanged_program(tmp_path, mode, version):
     folder = tmp_path.resolve()
     cmdfile = folder / "commands.cfile"
     if mode == "thickness":
@@ -96,18 +97,29 @@ def test_batch_verifies_launched_cfile_and_echo_even_with_an_unchanged_program(t
     launched = f"c={cmdfile}"
     proc = dict(graphics=False, launch_mode="c", timed_out=False, diagnostics=[], returncode=0,
                 cwd=str(folder), argv=["test.exe", launched, "-nographics"],
-                capabilities=dict(file_version="4.13.0.1"))
+                capabilities=dict(file_version=version))
     record = dict(job_id=folder.name, status="succeeded", process=proc)
     manifest = folder / "job.json"
     manifest.write_text(json.dumps(record), encoding="utf8")
-    lines.insert(2, "ac")
+    if version != "4.14.0.1":
+        lines.insert(2, "ac")
     if commands:
         index = lines.index('runscript "field.scl"') + 1
         identifier = 5101 if mode == "node" else 5100
         lines[index:index] = [f"state 2;fringe {identifier};pfringe;", "range avgfrng none"]
     log = folder / "lspost.msg"
     log.write_text("\n".join([f'openc command "{cmdfile}" nodialog', *lines]), encoding="utf8")
-    assert solid_fringe.verify_batch(folder, scl, commands) == "4.13.0.1"
+    assert solid_fringe.verify_batch(folder, scl, commands) == version
+    original_log = log.read_text(encoding="utf8")
+    wrong = lines.copy()
+    if version == "4.14.0.1":
+        wrong.insert(2, "ac")
+    else:
+        wrong.pop(2)
+    log.write_text("\n".join([f'openc command "{cmdfile}" nodialog', *wrong]), encoding="utf8")
+    with pytest.raises(ValueError, match="command echo"):
+        solid_fringe.verify_batch(folder, scl, commands)
+    log.write_text(original_log, encoding="utf8")
     for path, old, new in ((cmdfile, "openc d3plot", "state 3\nopenc d3plot"),
                            (log, "runscript", "m 10\nrunscript"), (folder / script, "main", "altered")):
         original = path.read_text(encoding="utf8")

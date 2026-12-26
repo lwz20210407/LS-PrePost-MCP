@@ -41,7 +41,7 @@ compact 模式调用 `lspp_run_operation`。下例在 UQPy 的第 40 态选择�
 }
 ~~~
 
-- `layer` 是原生选择器，可选 `mid`、`inner`、`outer`。`stored_point` 是从 1 开始的读取位置。每个请求都须独立声明这两个值。相同标量可能出现在多个位置，此时即使单次标量一致，也不足以确立普遍的壳层对应关系。另用[六分量核验](../q03-tensor-sampling/report.md)判断层序。如果只知道壳层名，使用[先判层再导出等效应力图的客户端](../q02-shell-layer/report.md)，可由当前状态的数据自动确定存储点并导出四列数值对照。
+- `layer` 是原生选择器，可选 `mid`、`inner`、`outer`。`stored_point` 可指定从 1 开始的读取位置，壳应力还可传 `"auto"`，按全部存活用户 ID 和[六分量自动判层](../q02-auto-point/report.md)。每个请求都须声明这两个参数。相同标量可能出现在多个位置，此时即使单次标量一致，也不足以确立普遍的壳层对应关系。另用[六分量核验](../q03-tensor-sampling/report.md)判断层序。如果只知道壳层名，使用[先判层再导出等效应力图的客户端](../q02-shell-layer/report.md)，可由当前状态的数据自动确定存储点并导出四列数值对照。
 - 指定壳的 `part_id` 时使用 `"averaging": "none"`。例如 solid-int 的第 22 态，用户部件 3000，`stress_x` 外层与存储点 5。4.11 与 4.12 的这一请求使用 `zoom=1.2`。用户 ID 不能换成部件数组下标。
 - 实体仅接受一个存储点，省略 `stored_point` 和 `layer`，使用无平均显示。支持 `isometric` 与 `right` 两种视图和 0.1 至 10 的缩放。等轴测壳图默认缩放 1。
 - 实体和壳可选 `stress_x`、`stress_y`、`stress_z`、`stress_xy`、`stress_yz`、`stress_zx`、`von_mises`、`pressure`、`mean_stress` 或 `effective_plastic_strain`。平均应力使用派生名称。有效塑性应变通道的含义依赖材料，仅接受 `1`、`dimensionless` 或 `as_stored`，不转换为百分数。

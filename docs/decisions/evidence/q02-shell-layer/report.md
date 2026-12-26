@@ -42,3 +42,9 @@ python -B -m examples.workflows.shell_layer_fringe "$bolt/d3plot" --state 102 --
 
 - [solid-int](https://github.com/open-lasso-python/lasso-python/tree/3ceef6c7a8700afa03c6ffb852dd42d6a12bf676/test/test_data/d3plot_solid_int) 第 1 态部件 3000 的 `mid` 原生应力全部为零，四版都同时命中 5 个存储点，无法唯一选层。使用 `--state 1 --part-id 3000 --layer mid` 复现。
 - 对以下三例用第 1 态、不指定部件、`mid` 验证输入边界。[QD 壳片](https://github.com/qd-cae/qd-cae-python/tree/805e19645c2acaf8725194a0803e2e86fda7201d/test)超过一次原生选择 1,000 个单元的上限。[水球模型](https://github.com/prabhatkumar8453/Modelling-strategies-for-numerical-simulation-of-Water-sphere-FSI./tree/a062c9bbd83020ffe3f6841e5ed620bb64979cfa)未读到时间帧。[鸟撞样本](https://github.com/loumalouomega/meshioplusplus/tree/5ec46b9cf85242ee9aa3a90e4e4fa183ad300d4d/tests/python/meshes/lsdyna_d3plot/dyna/bird_strike)触发读取器壳布局警告，存活标记与部件索引不满足当前校验，未据此推断壳层或物理删除。
+
+## 自动选点功能加入后再次核对
+
+[新版记录](verified-auto.json)采用引入 [MCP 自动选点](../q02-auto-point/report.md)的代码树。上述客户端仍用独立六分量作业判层，调用出图时显式指定匹配到的整数位置。四版各复跑两个正例和一个全零态反例。正例共 2,524 行，全部原生六分量、出图用标量与四列 CSV 均与首轮摘要相同。全零态在四版仍然拒绝，三项主机前置检查重新运行，错误类别均未变化。
+
+这一轮没有重新采集首轮的 12 项螺栓三层选择器对照。记录中这组数据单列为原始来源，4 万余分量不重复计入新增观察。两轮的原始作业号和导出摘要通过[回归测试](../../../../tests/test_shell_layer_receipts.py)相互核对。

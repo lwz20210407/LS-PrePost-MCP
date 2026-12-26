@@ -57,6 +57,12 @@ def test_batch_discovery_never_routes_to_a_session(tmp_path):
     {"state": 1, "quantity": "effective_plastic_strain"}, {"state": 1, "units": "dimensionless"},
     {"state": 1, "family": "shell", "stored_point": 1, "layer": "mid", "part_id": 2},
     {"state": 1, "family": "shell", "stored_point": True, "layer": "mid"},
+    {"state": 1, "family": "shell", "stored_point": "auto"},
+    {"state": 1, "family": "shell", "stored_point": "AUTO", "layer": "mid"},
+    {"state": 1, "family": "shell", "stored_point": "2", "layer": "mid"},
+    {"state": 1, "family": "shell", "stored_point": "auto", "layer": "inner", "units": "1",
+     "quantity": "effective_plastic_strain"},
+    {"state": 1, "stored_point": "auto", "layer": "outer"},
     {"state": 1, "family": "shell", "stored_point": 1, "layer": "mid", "zoom": 1.1},
     {"state": 1, "family": "shell", "stored_point": 1, "layer": "mid", "view": "right"},
     {"state": 1, "family": "shell"}, {"state": 1, "quantity": "stress"}, {"state": 1, "view": "side"},
@@ -141,6 +147,11 @@ def test_exact_resource_and_user_scope_bound_once(tmp_path, setup_case, monkeypa
     part = captured[-1]
     assert (part.averaging, part.part_id, part.layer, part.stored_point) == ("none", 3000, "outer", 5)
     assert part.zoom == 1.0
+    CompactTools(setup_case).lspp_run_operation(
+        ID, dict(ARGS, time=.25, family="shell", quantity="pressure", layer="inner",
+                 stored_point="auto", averaging="none", part_id=20), "direct")
+    auto = captured[-1]
+    assert (auto.time, auto.layer, auto.stored_point, auto.part_id) == (.25, "inner", "auto", 20)
 
 
 @pytest.mark.parametrize("quantity, family, units", [
@@ -170,7 +181,7 @@ def test_part_channels_select_no_averaging(setup_case, monkeypatch, quantity, fa
 
 @pytest.mark.parametrize("channel", ["disp_z", "velo_z", "disp_magnitude", "thickness"])
 @pytest.mark.parametrize("invalid", [
-    dict(part_id=None), dict(view="right"), dict(stored_point=1), dict(layer="mid"),
+    dict(part_id=None), dict(view="right"), dict(stored_point=1), dict(stored_point="auto"), dict(layer="mid"),
     dict(family="solid"), dict(averaging="nodal"), dict(averaging="minmax"), dict(units="MPa"),
 ])
 def test_part_channels_reject_ambiguous_requests_before_io(tmp_path, monkeypatch, channel, invalid):
@@ -234,11 +245,14 @@ def test_real_stdio_discovery_rejection_and_preflight_without_execution(tmp_path
             assert schema["additionalProperties"] is False and set(schema["required"]) == set(ARGS)
 
             assert "node" in schema["properties"]["family"]["enum"]
+            points = schema["properties"]["stored_point"]["anyOf"]
+            assert any(p.get("const") == "auto" for p in points)
+            assert any(p.get("type") == "integer" for p in points)
             quantities = schema["properties"]["quantity"]["enum"]
             assert {"disp_z", "disp_magnitude", "velo_z", "thickness"} <= set(quantities)
 
             async def call(**kwargs):
-                args = dict(ARGS, state=1, **kwargs)
+                args = dict(ARGS, state=1) | kwargs
                 if profile == "full":
                     return await client.call_tool(NAME, args)
                 return await client.call_tool("lspp_run_operation", dict(
@@ -246,6 +260,11 @@ def test_real_stdio_discovery_rejection_and_preflight_without_execution(tmp_path
 
             for bad in (dict(part_id="null"), dict(session_id="existing"), dict(color_range=[0, 1500]), dict(time=0)):
                 assert (await call(**bad)).isError
+            shell = dict(family="shell", stored_point="auto")
+            assert (await call(**shell)).isError
+            assert (await call(**shell, layer="outer", quantity="effective_plastic_strain", units="1")).isError
+            auto = decoded(await call(**shell, layer="mid"))
+            assert auto["status"] == "failed" and auto["stage"] == "preparation" and not auto["job_id"]
             bad_source = decoded(await call())
             assert bad_source["status"] == "failed" and bad_source["stage"] == "preparation"
             assert not bad_source["artifacts"] and not bad_source["job_id"]

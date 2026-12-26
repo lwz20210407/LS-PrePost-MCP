@@ -1,0 +1,1902 @@
+{
+  "tree": "7c63e0864e03a0c62aee8756871e0007e66a82f2",
+  "module_sha256_lf": {
+    "src/ls_prepost_mcp/fringe_render.py": "46fce81c413a7292e6c72e08296180a8ba5885a9a30d0f6ee2ffa2772c1aa7d9",
+    "src/ls_prepost_mcp/fringe_sampling.py": "ad1cb5aec75d6924ce74673165b9e5e12ef0e2a2a2ed995552dad488ffd9e52b",
+    "src/ls_prepost_mcp/fringe_tools.py": "35d87aad7c5fe29f24e6382745e8e94d942573bf5670c37b92228017cdcf2086"
+  },
+  "rows": [
+    {
+      "name": "uq-mid",
+      "profile": "compact",
+      "file_version": "4.10.0.1",
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "request": {
+        "family": "shell",
+        "quantity": "von_mises",
+        "state": 40,
+        "time": null,
+        "part_id": null,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "mid",
+        "zoom": 1.0
+      },
+      "job_id": "f18dd034ea264ad98200f0a3f6d40af5",
+      "status": "succeeded",
+      "state": 40,
+      "time": 38.0006103515625,
+      "active": 75,
+      "candidates": 3,
+      "exact_matches": [
+        1
+      ],
+      "tensor_job": "5956c3ff4a3b4946804cf452b5beb744",
+      "tensor_sha256": "6e8fa32c27102cfd8f76b56d1155a3e1a110cabaf8cbecab164697728754ee46",
+      "source_sha256": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+      "reader_job": "573efffe5119475abed4f725f1387292",
+      "plot_job": "cd9ce85fb05a4760a04c1e5b78bb422e",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "native_layer": "mid",
+      "resolved": 1,
+      "mismatched": [
+        0,
+        75,
+        75
+      ],
+      "scalar_max_abs": 4.899019506038327e-10,
+      "image_sha256": "74cf86095fe0b0c0c0510b1c6a427837b08e2ce6b0338a262799bba98f207c82",
+      "plot_csv_sha256": "720f7169939344c396dbc24d600becf232c38603d6a820105fc977fcdf5e637f",
+      "raw_extrema": {
+        "count": 75,
+        "min": {
+          "value": 3.258146484642422e-05,
+          "id": 5,
+          "state": 40
+        },
+        "max": {
+          "value": 0.010927515939384725,
+          "id": 65,
+          "state": 40
+        }
+      },
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 5,
+        "ticks": [
+          "1.093e-02",
+          "9.838e-03",
+          "8.749e-03",
+          "7.659e-03",
+          "6.570e-03",
+          "5.480e-03",
+          "4.391e-03",
+          "3.301e-03",
+          "2.212e-03",
+          "1.122e-03",
+          "3.258e-05"
+        ],
+        "region_pixels": 230283,
+        "time": "38.001",
+        "min": "3.25815e-05",
+        "min_id": 5,
+        "max": "0.0109275",
+        "max_id": 65
+      },
+      "display": null,
+      "result_name": "Von Mises stress",
+      "reader_csv_sha256": "84305613bcd29d7f669a3856574a28d86648045d2bd7bd1c2ea66a6ed7460c7d"
+    },
+    {
+      "name": "uq-in",
+      "profile": "compact",
+      "file_version": "4.10.0.1",
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "request": {
+        "family": "shell",
+        "quantity": "von_mises",
+        "state": null,
+        "time": 38.0,
+        "part_id": null,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "inner",
+        "zoom": 1.0
+      },
+      "job_id": "48d0dda4b03740ce9ccdb883ce97e906",
+      "status": "succeeded",
+      "state": 39,
+      "time": 37.99950408935547,
+      "active": 75,
+      "candidates": 3,
+      "exact_matches": [
+        2
+      ],
+      "tensor_job": "161330ef7a5e4ddd80588a7fbd16ecfb",
+      "tensor_sha256": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+      "source_sha256": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+      "reader_job": "086d9a0662e8496a9b2cc376a7c1c46e",
+      "plot_job": "a432bec606b84682b9affb44f4d5328b",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "native_layer": "inner",
+      "resolved": 2,
+      "mismatched": [
+        75,
+        0,
+        75
+      ],
+      "scalar_max_abs": 3.848804258632654e-08,
+      "image_sha256": "9a48e3a6bdb287747d401671ac8350c36aede6cbd8083f53fe23d45b5a1c51de",
+      "plot_csv_sha256": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+      "raw_extrema": {
+        "count": 75,
+        "min": {
+          "value": 0.0002760890772364389,
+          "id": 4,
+          "state": 39
+        },
+        "max": {
+          "value": 0.3237669137356302,
+          "id": 74,
+          "state": 39
+        }
+      },
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 5,
+        "ticks": [
+          "3.238e-01",
+          "2.914e-01",
+          "2.591e-01",
+          "2.267e-01",
+          "1.944e-01",
+          "1.620e-01",
+          "1.297e-01",
+          "9.732e-02",
+          "6.497e-02",
+          "3.263e-02",
+          "2.761e-04"
+        ],
+        "region_pixels": 230284,
+        "time": "38",
+        "min": "0.000276089",
+        "min_id": 4,
+        "max": "0.323767",
+        "max_id": 74
+      },
+      "display": null,
+      "result_name": "Von Mises stress",
+      "reader_csv_sha256": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d"
+    },
+    {
+      "name": "uq-out",
+      "profile": "compact",
+      "file_version": "4.10.0.1",
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "request": {
+        "family": "shell",
+        "quantity": "von_mises",
+        "state": 40,
+        "time": null,
+        "part_id": null,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "outer",
+        "zoom": 1.0
+      },
+      "job_id": "9344280b2bd640fbb8242fad37d12bcb",
+      "status": "succeeded",
+      "state": 40,
+      "time": 38.0006103515625,
+      "active": 75,
+      "candidates": 3,
+      "exact_matches": [
+        3
+      ],
+      "tensor_job": "63f90a1e5e154d10a04dd40baf753d5f",
+      "tensor_sha256": "7f337efc49e915a243aa7948ec80d05a04f534fbda8c8789a05b2de7b96cc9fb",
+      "source_sha256": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+      "reader_job": "1a6870eaaece4497b841fb0d2f857d0d",
+      "plot_job": "37b4540b69fe458c9a1141d5d5935053",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "native_layer": "outer",
+      "resolved": 3,
+      "mismatched": [
+        75,
+        75,
+        0
+      ],
+      "scalar_max_abs": 2.745618105093328e-08,
+      "image_sha256": "49d1a8c80b6e7371efb915d2c8da8c365dc95f53fc69099b7220c18543197a56",
+      "plot_csv_sha256": "f2d0dd852ababd75ae1c712cfd2f9c3eea784ed5734ac970b906ecb17c9cd99f",
+      "raw_extrema": {
+        "count": 75,
+        "min": {
+          "value": 0.0002795502980330277,
+          "id": 4,
+          "state": 40
+        },
+        "max": {
+          "value": 0.3233857392033251,
+          "id": 73,
+          "state": 40
+        }
+      },
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 5,
+        "ticks": [
+          "3.234e-01",
+          "2.911e-01",
+          "2.588e-01",
+          "2.265e-01",
+          "1.941e-01",
+          "1.618e-01",
+          "1.295e-01",
+          "9.721e-02",
+          "6.490e-02",
+          "3.259e-02",
+          "2.796e-04"
+        ],
+        "region_pixels": 230283,
+        "time": "38.001",
+        "min": "0.00027955",
+        "min_id": 4,
+        "max": "0.323386",
+        "max_id": 73
+      },
+      "display": null,
+      "result_name": "Von Mises stress",
+      "reader_csv_sha256": "9e92b3c0b4442bd16058c13f9cbe2d943900d80ff417501bc1edb55863f60a0f"
+    },
+    {
+      "name": "uq-avg",
+      "profile": "compact",
+      "file_version": "4.10.0.1",
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "request": {
+        "family": "shell",
+        "quantity": "stress_y",
+        "state": 40,
+        "time": null,
+        "part_id": null,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "minmax",
+        "stored_point": "auto",
+        "layer": "mid",
+        "zoom": 1.0
+      },
+      "job_id": "f9c263056fbb45f4886102bd3c462a98",
+      "status": "succeeded",
+      "state": 40,
+      "time": 38.0006103515625,
+      "active": 75,
+      "candidates": 3,
+      "exact_matches": [
+        1
+      ],
+      "tensor_job": "52830fc01b4d480cb337c7fdbfe99e0f",
+      "tensor_sha256": "6e8fa32c27102cfd8f76b56d1155a3e1a110cabaf8cbecab164697728754ee46",
+      "source_sha256": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+      "reader_job": "16e921efb5f24d5683512e96d54d82a4",
+      "plot_job": "ce8aec74e34f42febc1b89a3c423e629",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "native_layer": "mid",
+      "resolved": 1,
+      "mismatched": [
+        0,
+        75,
+        75
+      ],
+      "scalar_max_abs": 0.0,
+      "image_sha256": "f85dd2cd25b0c598a55f8a49422d0caedcac37a53dc502c9182a825d49807a59",
+      "plot_csv_sha256": "a1cef7ec6095e2bb22070295e1291f7f9b87e2961652552af442cbf1934a4c08",
+      "raw_extrema": {
+        "count": 75,
+        "min": {
+          "value": -0.0012079294538125396,
+          "id": 71,
+          "state": 40
+        },
+        "max": {
+          "value": 8.845840056892484e-05,
+          "id": 56,
+          "state": 40
+        }
+      },
+      "legend": {
+        "quantity": "stress_y",
+        "time_digits": 5,
+        "ticks": [
+          "8.846e-05",
+          "-4.118e-05",
+          "-1.708e-04",
+          "-3.005e-04",
+          "-4.301e-04",
+          "-5.597e-04",
+          "-6.894e-04",
+          "-8.190e-04",
+          "-9.487e-04",
+          "-1.078e-03",
+          "-1.208e-03"
+        ],
+        "region_pixels": 230283,
+        "time": "38.001",
+        "min": "-0.00120793",
+        "min_id": 71,
+        "max": "8.84584e-05",
+        "max_id": 56
+      },
+      "display": {
+        "status": "succeeded",
+        "requested": "minmax",
+        "observed": "minmax",
+        "patches": 1298,
+        "distinct": 34,
+        "mismatches": {
+          "none": 115,
+          "nodal": 41,
+          "minmax": 0
+        },
+        "elements": 75,
+        "nodes": 104,
+        "samples_sha256": "420937c395ade2e2cc585d7d323c5c053987af0b1ac4d4a9e65d7ab3210fb7c9"
+      },
+      "result_name": "y-stress",
+      "reader_csv_sha256": "b0cfcea66c1f70b45831bb6eed787ad9e4f17ae6eee7bcd9d343019697201f17"
+    },
+    {
+      "name": "s-zero",
+      "profile": "compact",
+      "file_version": "4.10.0.1",
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "request": {
+        "family": "shell",
+        "quantity": "stress_x",
+        "state": 1,
+        "time": null,
+        "part_id": 3000,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "mid",
+        "zoom": 1.0
+      },
+      "job_id": "ee9e586cede649979550033d40750851",
+      "status": "failed",
+      "state": 1,
+      "time": 0.0,
+      "active": 8,
+      "candidates": 5,
+      "exact_matches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tensor_job": "7fdaf6785b274dd1a062736562c7104b",
+      "tensor_sha256": "6c8fade3c5ae1cf06577fd3b5ad19809848e2adc8796a5a0c17e3becf92916f5",
+      "source_sha256": "6f9b0f9bdf910809f06d94c11067b0f27225e312c1d6cc553e6554449e350a04",
+      "error": "Expected exactly one six-component shell match, found [1, 2, 3, 4, 5]"
+    },
+    {
+      "name": "s-out",
+      "profile": "compact",
+      "file_version": "4.10.0.1",
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "request": {
+        "family": "shell",
+        "quantity": "stress_x",
+        "state": 22,
+        "time": null,
+        "part_id": 3000,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "outer",
+        "zoom": 1.0
+      },
+      "job_id": "7cf7cb68de9e4e21994d2078eb524c56",
+      "status": "succeeded",
+      "state": 22,
+      "time": 0.10000019520521164,
+      "active": 8,
+      "candidates": 5,
+      "exact_matches": [
+        5
+      ],
+      "tensor_job": "423293781b724c1c887f38db761fbd7e",
+      "tensor_sha256": "25289a716c567e472589dca5822ec138f1c4bd028cd6cd3172a0756ea9b1c7d2",
+      "source_sha256": "6f9b0f9bdf910809f06d94c11067b0f27225e312c1d6cc553e6554449e350a04",
+      "reader_job": "b517e00a45124675b17c9acb70347457",
+      "plot_job": "151dd933c027430a908d0e1f835bee89",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "native_layer": "outer",
+      "resolved": 5,
+      "mismatched": [
+        8,
+        8,
+        8,
+        8,
+        0
+      ],
+      "scalar_max_abs": 0.0,
+      "image_sha256": "2e1bb121c9f5b8b6f61e7061ed956479615fc29035ed001a3501ac0bf906bcc4",
+      "plot_csv_sha256": "15982cf32592088bae052e6aa074e503b351d0c47dd51e753d23fe46870b0dc0",
+      "raw_extrema": {
+        "count": 8,
+        "min": {
+          "value": 55.29883575439453,
+          "id": 24,
+          "state": 22
+        },
+        "max": {
+          "value": 393.4627685546875,
+          "id": 26,
+          "state": 22
+        }
+      },
+      "legend": {
+        "quantity": "stress_x",
+        "time_digits": 5,
+        "ticks": [
+          "3.935e+02",
+          "3.596e+02",
+          "3.258e+02",
+          "2.920e+02",
+          "2.582e+02",
+          "2.244e+02",
+          "1.906e+02",
+          "1.567e+02",
+          "1.229e+02",
+          "8.912e+01",
+          "5.530e+01"
+        ],
+        "region_pixels": 804678,
+        "time": "0.1",
+        "min": "55.2988",
+        "min_id": 24,
+        "max": "393.463",
+        "max_id": 26
+      },
+      "display": null,
+      "result_name": "x-stress",
+      "reader_csv_sha256": "72a33bf2e0992448bf988df390fb1f8ff39ec518d6c6debd66dfe62a61c32a9a"
+    },
+    {
+      "name": "uq-mid",
+      "profile": "full",
+      "file_version": "4.11.0.1",
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "request": {
+        "family": "shell",
+        "quantity": "von_mises",
+        "state": 40,
+        "time": null,
+        "part_id": null,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "mid",
+        "zoom": 1.0
+      },
+      "job_id": "30313f224688420197a242f6fbb20a1f",
+      "status": "succeeded",
+      "state": 40,
+      "time": 38.0006103515625,
+      "active": 75,
+      "candidates": 3,
+      "exact_matches": [
+        1
+      ],
+      "tensor_job": "27ca6e13d6f04977914334ac1ef04a11",
+      "tensor_sha256": "6e8fa32c27102cfd8f76b56d1155a3e1a110cabaf8cbecab164697728754ee46",
+      "source_sha256": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+      "reader_job": "b25b96d2fcff4b26a39a822438b2593b",
+      "plot_job": "97c0c4a2f4764a05a6e3811a00090cbe",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "native_layer": "mid",
+      "resolved": 1,
+      "mismatched": [
+        0,
+        75,
+        75
+      ],
+      "scalar_max_abs": 4.899019506038327e-10,
+      "image_sha256": "5fc25c65812502aa07f981ac57d32510ae748427c880c247f19a36cbe0133681",
+      "plot_csv_sha256": "720f7169939344c396dbc24d600becf232c38603d6a820105fc977fcdf5e637f",
+      "raw_extrema": {
+        "count": 75,
+        "min": {
+          "value": 3.258146484642422e-05,
+          "id": 5,
+          "state": 40
+        },
+        "max": {
+          "value": 0.010927515939384725,
+          "id": 65,
+          "state": 40
+        }
+      },
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 5,
+        "ticks": [
+          "1.093e-02",
+          "9.838e-03",
+          "8.749e-03",
+          "7.659e-03",
+          "6.570e-03",
+          "5.480e-03",
+          "4.391e-03",
+          "3.301e-03",
+          "2.212e-03",
+          "1.122e-03",
+          "3.258e-05"
+        ],
+        "region_pixels": 223115,
+        "time": "38.001",
+        "min": "3.25815e-05",
+        "min_id": 5,
+        "max": "0.0109275",
+        "max_id": 65
+      },
+      "display": null,
+      "result_name": "Von Mises stress",
+      "reader_csv_sha256": "84305613bcd29d7f669a3856574a28d86648045d2bd7bd1c2ea66a6ed7460c7d"
+    },
+    {
+      "name": "uq-in",
+      "profile": "full",
+      "file_version": "4.11.0.1",
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "request": {
+        "family": "shell",
+        "quantity": "von_mises",
+        "state": null,
+        "time": 38.0,
+        "part_id": null,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "inner",
+        "zoom": 1.0
+      },
+      "job_id": "98f242f1a33948e2b21dcef246d2931f",
+      "status": "succeeded",
+      "state": 39,
+      "time": 37.99950408935547,
+      "active": 75,
+      "candidates": 3,
+      "exact_matches": [
+        2
+      ],
+      "tensor_job": "3f3aa30bd2cf42b58248c0ee7e75996b",
+      "tensor_sha256": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+      "source_sha256": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+      "reader_job": "83355034cc15411ba8b3593f30600a6b",
+      "plot_job": "681559d5fecd4666b7a6de9c8d77470b",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "native_layer": "inner",
+      "resolved": 2,
+      "mismatched": [
+        75,
+        0,
+        75
+      ],
+      "scalar_max_abs": 3.848804258632654e-08,
+      "image_sha256": "a4b6311789f74f7a9aac82ffb63ad08f8e9544a10cba84b4541150f00c0d845a",
+      "plot_csv_sha256": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+      "raw_extrema": {
+        "count": 75,
+        "min": {
+          "value": 0.0002760890772364389,
+          "id": 4,
+          "state": 39
+        },
+        "max": {
+          "value": 0.3237669137356302,
+          "id": 74,
+          "state": 39
+        }
+      },
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 5,
+        "ticks": [
+          "3.238e-01",
+          "2.914e-01",
+          "2.591e-01",
+          "2.267e-01",
+          "1.944e-01",
+          "1.620e-01",
+          "1.297e-01",
+          "9.732e-02",
+          "6.497e-02",
+          "3.263e-02",
+          "2.761e-04"
+        ],
+        "region_pixels": 223123,
+        "time": "38",
+        "min": "0.000276089",
+        "min_id": 4,
+        "max": "0.323767",
+        "max_id": 74
+      },
+      "display": null,
+      "result_name": "Von Mises stress",
+      "reader_csv_sha256": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d"
+    },
+    {
+      "name": "uq-out",
+      "profile": "full",
+      "file_version": "4.11.0.1",
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "request": {
+        "family": "shell",
+        "quantity": "von_mises",
+        "state": 40,
+        "time": null,
+        "part_id": null,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "outer",
+        "zoom": 1.0
+      },
+      "job_id": "625ad64e4ade49f58dc9e5976e6b6f67",
+      "status": "succeeded",
+      "state": 40,
+      "time": 38.0006103515625,
+      "active": 75,
+      "candidates": 3,
+      "exact_matches": [
+        3
+      ],
+      "tensor_job": "bfbc3257b02f4f54bd9d05e45131f663",
+      "tensor_sha256": "7f337efc49e915a243aa7948ec80d05a04f534fbda8c8789a05b2de7b96cc9fb",
+      "source_sha256": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+      "reader_job": "2142ed9cd7d4400b8be3de8255f0de11",
+      "plot_job": "6b85053e72fc4743b653a32fcbc11475",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "native_layer": "outer",
+      "resolved": 3,
+      "mismatched": [
+        75,
+        75,
+        0
+      ],
+      "scalar_max_abs": 2.745618105093328e-08,
+      "image_sha256": "46f29646d8932c594041ad96bd57fbcb1f183181c59ec72f17c741a29ea40308",
+      "plot_csv_sha256": "f2d0dd852ababd75ae1c712cfd2f9c3eea784ed5734ac970b906ecb17c9cd99f",
+      "raw_extrema": {
+        "count": 75,
+        "min": {
+          "value": 0.0002795502980330277,
+          "id": 4,
+          "state": 40
+        },
+        "max": {
+          "value": 0.3233857392033251,
+          "id": 73,
+          "state": 40
+        }
+      },
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 5,
+        "ticks": [
+          "3.234e-01",
+          "2.911e-01",
+          "2.588e-01",
+          "2.265e-01",
+          "1.941e-01",
+          "1.618e-01",
+          "1.295e-01",
+          "9.721e-02",
+          "6.490e-02",
+          "3.259e-02",
+          "2.796e-04"
+        ],
+        "region_pixels": 223115,
+        "time": "38.001",
+        "min": "0.00027955",
+        "min_id": 4,
+        "max": "0.323386",
+        "max_id": 73
+      },
+      "display": null,
+      "result_name": "Von Mises stress",
+      "reader_csv_sha256": "9e92b3c0b4442bd16058c13f9cbe2d943900d80ff417501bc1edb55863f60a0f"
+    },
+    {
+      "name": "uq-avg",
+      "profile": "full",
+      "file_version": "4.11.0.1",
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "request": {
+        "family": "shell",
+        "quantity": "stress_y",
+        "state": 40,
+        "time": null,
+        "part_id": null,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "minmax",
+        "stored_point": "auto",
+        "layer": "mid",
+        "zoom": 1.0
+      },
+      "job_id": "0f77b25303424408ae01d9f14915a09e",
+      "status": "succeeded",
+      "state": 40,
+      "time": 38.0006103515625,
+      "active": 75,
+      "candidates": 3,
+      "exact_matches": [
+        1
+      ],
+      "tensor_job": "c0dcac005b0441ac863f1d6b609bd028",
+      "tensor_sha256": "6e8fa32c27102cfd8f76b56d1155a3e1a110cabaf8cbecab164697728754ee46",
+      "source_sha256": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+      "reader_job": "788cf00b0c6c4a958b496e69a018e7ac",
+      "plot_job": "2c84c42e63734ad694182a82ba76538e",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "native_layer": "mid",
+      "resolved": 1,
+      "mismatched": [
+        0,
+        75,
+        75
+      ],
+      "scalar_max_abs": 0.0,
+      "image_sha256": "b9e09c53a7de6953e08d0ffe41d2b5b32d517c9f3a5cb6c94187be2ddc9490a8",
+      "plot_csv_sha256": "a1cef7ec6095e2bb22070295e1291f7f9b87e2961652552af442cbf1934a4c08",
+      "raw_extrema": {
+        "count": 75,
+        "min": {
+          "value": -0.0012079294538125396,
+          "id": 71,
+          "state": 40
+        },
+        "max": {
+          "value": 8.845840056892484e-05,
+          "id": 56,
+          "state": 40
+        }
+      },
+      "legend": {
+        "quantity": "stress_y",
+        "time_digits": 5,
+        "ticks": [
+          "8.846e-05",
+          "-4.118e-05",
+          "-1.708e-04",
+          "-3.005e-04",
+          "-4.301e-04",
+          "-5.597e-04",
+          "-6.894e-04",
+          "-8.190e-04",
+          "-9.487e-04",
+          "-1.078e-03",
+          "-1.208e-03"
+        ],
+        "region_pixels": 223115,
+        "time": "38.001",
+        "min": "-0.00120793",
+        "min_id": 71,
+        "max": "8.84584e-05",
+        "max_id": 56
+      },
+      "display": {
+        "status": "succeeded",
+        "requested": "minmax",
+        "observed": "minmax",
+        "patches": 1298,
+        "distinct": 34,
+        "mismatches": {
+          "none": 115,
+          "nodal": 41,
+          "minmax": 0
+        },
+        "elements": 75,
+        "nodes": 104,
+        "samples_sha256": "420937c395ade2e2cc585d7d323c5c053987af0b1ac4d4a9e65d7ab3210fb7c9"
+      },
+      "result_name": "y-stress",
+      "reader_csv_sha256": "b0cfcea66c1f70b45831bb6eed787ad9e4f17ae6eee7bcd9d343019697201f17"
+    },
+    {
+      "name": "s-zero",
+      "profile": "full",
+      "file_version": "4.11.0.1",
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "request": {
+        "family": "shell",
+        "quantity": "stress_x",
+        "state": 1,
+        "time": null,
+        "part_id": 3000,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "mid",
+        "zoom": 1.0
+      },
+      "job_id": "db81ad8c9fe04111b8ebc4629d7efa7e",
+      "status": "failed",
+      "state": 1,
+      "time": 0.0,
+      "active": 8,
+      "candidates": 5,
+      "exact_matches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tensor_job": "20c4555d819c4369beef66663cc520c1",
+      "tensor_sha256": "6c8fade3c5ae1cf06577fd3b5ad19809848e2adc8796a5a0c17e3becf92916f5",
+      "source_sha256": "6f9b0f9bdf910809f06d94c11067b0f27225e312c1d6cc553e6554449e350a04",
+      "error": "Expected exactly one six-component shell match, found [1, 2, 3, 4, 5]"
+    },
+    {
+      "name": "s-out",
+      "profile": "full",
+      "file_version": "4.11.0.1",
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "request": {
+        "family": "shell",
+        "quantity": "stress_x",
+        "state": 22,
+        "time": null,
+        "part_id": 3000,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "outer",
+        "zoom": 1.2
+      },
+      "job_id": "b3d6ee1910d54edaa78cec882a65a35d",
+      "status": "succeeded",
+      "state": 22,
+      "time": 0.10000019520521164,
+      "active": 8,
+      "candidates": 5,
+      "exact_matches": [
+        5
+      ],
+      "tensor_job": "9e57c1b393754a359d8d505ef0afb2e3",
+      "tensor_sha256": "25289a716c567e472589dca5822ec138f1c4bd028cd6cd3172a0756ea9b1c7d2",
+      "source_sha256": "6f9b0f9bdf910809f06d94c11067b0f27225e312c1d6cc553e6554449e350a04",
+      "reader_job": "b3cce4a34c5144049eebfa00a964914b",
+      "plot_job": "fbacd81488fc45dfab7d5f9e7898576a",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "native_layer": "outer",
+      "resolved": 5,
+      "mismatched": [
+        8,
+        8,
+        8,
+        8,
+        0
+      ],
+      "scalar_max_abs": 0.0,
+      "image_sha256": "519b53551a0cda2d505ce5e5e0ce4d13ef739761a3e42f27525cd3e7648bba4b",
+      "plot_csv_sha256": "15982cf32592088bae052e6aa074e503b351d0c47dd51e753d23fe46870b0dc0",
+      "raw_extrema": {
+        "count": 8,
+        "min": {
+          "value": 55.29883575439453,
+          "id": 24,
+          "state": 22
+        },
+        "max": {
+          "value": 393.4627685546875,
+          "id": 26,
+          "state": 22
+        }
+      },
+      "legend": {
+        "quantity": "stress_x",
+        "time_digits": 5,
+        "ticks": [
+          "3.935e+02",
+          "3.596e+02",
+          "3.258e+02",
+          "2.920e+02",
+          "2.582e+02",
+          "2.244e+02",
+          "1.906e+02",
+          "1.567e+02",
+          "1.229e+02",
+          "8.912e+01",
+          "5.530e+01"
+        ],
+        "region_pixels": 505647,
+        "time": "0.1",
+        "min": "55.2988",
+        "min_id": 24,
+        "max": "393.463",
+        "max_id": 26
+      },
+      "display": null,
+      "result_name": "x-stress",
+      "reader_csv_sha256": "72a33bf2e0992448bf988df390fb1f8ff39ec518d6c6debd66dfe62a61c32a9a"
+    },
+    {
+      "name": "uq-mid",
+      "profile": "compact",
+      "file_version": "4.12.0.1",
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "request": {
+        "family": "shell",
+        "quantity": "von_mises",
+        "state": 40,
+        "time": null,
+        "part_id": null,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "mid",
+        "zoom": 1.0
+      },
+      "job_id": "605f0022b5e54686bd93444c62798f33",
+      "status": "succeeded",
+      "state": 40,
+      "time": 38.0006103515625,
+      "active": 75,
+      "candidates": 3,
+      "exact_matches": [
+        1
+      ],
+      "tensor_job": "3725fb4c1a9f44a59d55a780fa394968",
+      "tensor_sha256": "6e8fa32c27102cfd8f76b56d1155a3e1a110cabaf8cbecab164697728754ee46",
+      "source_sha256": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+      "reader_job": "ee81fca354b947fea5801d0243cd1681",
+      "plot_job": "67586a086eff469384030bc7ff031119",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "native_layer": "mid",
+      "resolved": 1,
+      "mismatched": [
+        0,
+        75,
+        75
+      ],
+      "scalar_max_abs": 4.899019506038327e-10,
+      "image_sha256": "13ce6ad96861e49342faac91fc87584c77ce9a9161e78638708be142df371c79",
+      "plot_csv_sha256": "720f7169939344c396dbc24d600becf232c38603d6a820105fc977fcdf5e637f",
+      "raw_extrema": {
+        "count": 75,
+        "min": {
+          "value": 3.258146484642422e-05,
+          "id": 5,
+          "state": 40
+        },
+        "max": {
+          "value": 0.010927515939384725,
+          "id": 65,
+          "state": 40
+        }
+      },
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 5,
+        "ticks": [
+          "1.093e-02",
+          "9.838e-03",
+          "8.749e-03",
+          "7.659e-03",
+          "6.570e-03",
+          "5.480e-03",
+          "4.391e-03",
+          "3.301e-03",
+          "2.212e-03",
+          "1.122e-03",
+          "3.258e-05"
+        ],
+        "region_pixels": 232056,
+        "time": "38.001",
+        "min": "3.25815e-05",
+        "min_id": 5,
+        "max": "0.0109275",
+        "max_id": 65
+      },
+      "display": null,
+      "result_name": "Von Mises stress",
+      "reader_csv_sha256": "84305613bcd29d7f669a3856574a28d86648045d2bd7bd1c2ea66a6ed7460c7d"
+    },
+    {
+      "name": "uq-in",
+      "profile": "compact",
+      "file_version": "4.12.0.1",
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "request": {
+        "family": "shell",
+        "quantity": "von_mises",
+        "state": null,
+        "time": 38.0,
+        "part_id": null,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "inner",
+        "zoom": 1.0
+      },
+      "job_id": "e01ce3a803a5492dabc31c13d85e4620",
+      "status": "succeeded",
+      "state": 39,
+      "time": 37.99950408935547,
+      "active": 75,
+      "candidates": 3,
+      "exact_matches": [
+        2
+      ],
+      "tensor_job": "aad02b624aa84fb2b43ddfb9fb9df587",
+      "tensor_sha256": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+      "source_sha256": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+      "reader_job": "b19b1e304e01430080ebbf5bcf217c4f",
+      "plot_job": "1c7c6805e4614b9b8391f133cfb626b6",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "native_layer": "inner",
+      "resolved": 2,
+      "mismatched": [
+        75,
+        0,
+        75
+      ],
+      "scalar_max_abs": 3.848804258632654e-08,
+      "image_sha256": "b3c01088722a2bbcddc92552da24330793064a65e44a7308e3596b28ef114706",
+      "plot_csv_sha256": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+      "raw_extrema": {
+        "count": 75,
+        "min": {
+          "value": 0.0002760890772364389,
+          "id": 4,
+          "state": 39
+        },
+        "max": {
+          "value": 0.3237669137356302,
+          "id": 74,
+          "state": 39
+        }
+      },
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 5,
+        "ticks": [
+          "3.238e-01",
+          "2.914e-01",
+          "2.591e-01",
+          "2.267e-01",
+          "1.944e-01",
+          "1.620e-01",
+          "1.297e-01",
+          "9.732e-02",
+          "6.497e-02",
+          "3.263e-02",
+          "2.761e-04"
+        ],
+        "region_pixels": 232062,
+        "time": "38",
+        "min": "0.000276089",
+        "min_id": 4,
+        "max": "0.323767",
+        "max_id": 74
+      },
+      "display": null,
+      "result_name": "Von Mises stress",
+      "reader_csv_sha256": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d"
+    },
+    {
+      "name": "uq-out",
+      "profile": "compact",
+      "file_version": "4.12.0.1",
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "request": {
+        "family": "shell",
+        "quantity": "von_mises",
+        "state": 40,
+        "time": null,
+        "part_id": null,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "outer",
+        "zoom": 1.0
+      },
+      "job_id": "4cec5c37bfde45a0a22fc666d3966eab",
+      "status": "succeeded",
+      "state": 40,
+      "time": 38.0006103515625,
+      "active": 75,
+      "candidates": 3,
+      "exact_matches": [
+        3
+      ],
+      "tensor_job": "e1ae11de7ba34df4824918b7fecccdf6",
+      "tensor_sha256": "7f337efc49e915a243aa7948ec80d05a04f534fbda8c8789a05b2de7b96cc9fb",
+      "source_sha256": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+      "reader_job": "d415c3999eff4be89b74442f0fe06df6",
+      "plot_job": "a64c8e5dee754299ade7902b6df85dda",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "native_layer": "outer",
+      "resolved": 3,
+      "mismatched": [
+        75,
+        75,
+        0
+      ],
+      "scalar_max_abs": 2.745618105093328e-08,
+      "image_sha256": "5b8e90c4e60519f97d0a6fe741368c99c36bc465098a8742c7084eb71d8db296",
+      "plot_csv_sha256": "f2d0dd852ababd75ae1c712cfd2f9c3eea784ed5734ac970b906ecb17c9cd99f",
+      "raw_extrema": {
+        "count": 75,
+        "min": {
+          "value": 0.0002795502980330277,
+          "id": 4,
+          "state": 40
+        },
+        "max": {
+          "value": 0.3233857392033251,
+          "id": 73,
+          "state": 40
+        }
+      },
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 5,
+        "ticks": [
+          "3.234e-01",
+          "2.911e-01",
+          "2.588e-01",
+          "2.265e-01",
+          "1.941e-01",
+          "1.618e-01",
+          "1.295e-01",
+          "9.721e-02",
+          "6.490e-02",
+          "3.259e-02",
+          "2.796e-04"
+        ],
+        "region_pixels": 232056,
+        "time": "38.001",
+        "min": "0.00027955",
+        "min_id": 4,
+        "max": "0.323386",
+        "max_id": 73
+      },
+      "display": null,
+      "result_name": "Von Mises stress",
+      "reader_csv_sha256": "9e92b3c0b4442bd16058c13f9cbe2d943900d80ff417501bc1edb55863f60a0f"
+    },
+    {
+      "name": "uq-avg",
+      "profile": "compact",
+      "file_version": "4.12.0.1",
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "request": {
+        "family": "shell",
+        "quantity": "stress_y",
+        "state": 40,
+        "time": null,
+        "part_id": null,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "minmax",
+        "stored_point": "auto",
+        "layer": "mid",
+        "zoom": 1.0
+      },
+      "job_id": "f2afcb99a4a04e8d9339f053c4b5fb26",
+      "status": "succeeded",
+      "state": 40,
+      "time": 38.0006103515625,
+      "active": 75,
+      "candidates": 3,
+      "exact_matches": [
+        1
+      ],
+      "tensor_job": "5d82050caf8e411c8618937f306c1799",
+      "tensor_sha256": "6e8fa32c27102cfd8f76b56d1155a3e1a110cabaf8cbecab164697728754ee46",
+      "source_sha256": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+      "reader_job": "0ee47521c5db42cba9b2288656f4938f",
+      "plot_job": "74255d79e242491fb9ccc82d6974a446",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "native_layer": "mid",
+      "resolved": 1,
+      "mismatched": [
+        0,
+        75,
+        75
+      ],
+      "scalar_max_abs": 0.0,
+      "image_sha256": "da93532ce675d7aeb5e1f7c95c19f81877a173bbff0d7ea35b5a63f760a915f0",
+      "plot_csv_sha256": "a1cef7ec6095e2bb22070295e1291f7f9b87e2961652552af442cbf1934a4c08",
+      "raw_extrema": {
+        "count": 75,
+        "min": {
+          "value": -0.0012079294538125396,
+          "id": 71,
+          "state": 40
+        },
+        "max": {
+          "value": 8.845840056892484e-05,
+          "id": 56,
+          "state": 40
+        }
+      },
+      "legend": {
+        "quantity": "stress_y",
+        "time_digits": 5,
+        "ticks": [
+          "8.846e-05",
+          "-4.118e-05",
+          "-1.708e-04",
+          "-3.005e-04",
+          "-4.301e-04",
+          "-5.597e-04",
+          "-6.894e-04",
+          "-8.190e-04",
+          "-9.487e-04",
+          "-1.078e-03",
+          "-1.208e-03"
+        ],
+        "region_pixels": 232056,
+        "time": "38.001",
+        "min": "-0.00120793",
+        "min_id": 71,
+        "max": "8.84584e-05",
+        "max_id": 56
+      },
+      "display": {
+        "status": "succeeded",
+        "requested": "minmax",
+        "observed": "minmax",
+        "patches": 1294,
+        "distinct": 33,
+        "mismatches": {
+          "none": 115,
+          "nodal": 41,
+          "minmax": 0
+        },
+        "elements": 75,
+        "nodes": 104,
+        "samples_sha256": "5ec4e11df995a2d5d82b6a5c7205326297636e7cc68df58b9f89d158f9d22b23"
+      },
+      "result_name": "y-stress",
+      "reader_csv_sha256": "b0cfcea66c1f70b45831bb6eed787ad9e4f17ae6eee7bcd9d343019697201f17"
+    },
+    {
+      "name": "s-zero",
+      "profile": "compact",
+      "file_version": "4.12.0.1",
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "request": {
+        "family": "shell",
+        "quantity": "stress_x",
+        "state": 1,
+        "time": null,
+        "part_id": 3000,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "mid",
+        "zoom": 1.0
+      },
+      "job_id": "365d622ef133420381f2b86029fb5891",
+      "status": "failed",
+      "state": 1,
+      "time": 0.0,
+      "active": 8,
+      "candidates": 5,
+      "exact_matches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tensor_job": "0e0e5cf0bb2f4f7a9c5ce4d905f43971",
+      "tensor_sha256": "6c8fade3c5ae1cf06577fd3b5ad19809848e2adc8796a5a0c17e3becf92916f5",
+      "source_sha256": "6f9b0f9bdf910809f06d94c11067b0f27225e312c1d6cc553e6554449e350a04",
+      "error": "Expected exactly one six-component shell match, found [1, 2, 3, 4, 5]"
+    },
+    {
+      "name": "s-out",
+      "profile": "compact",
+      "file_version": "4.12.0.1",
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "request": {
+        "family": "shell",
+        "quantity": "stress_x",
+        "state": 22,
+        "time": null,
+        "part_id": 3000,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "outer",
+        "zoom": 1.2
+      },
+      "job_id": "b256569fe3b542448590ddbf179a34d7",
+      "status": "succeeded",
+      "state": 22,
+      "time": 0.10000019520521164,
+      "active": 8,
+      "candidates": 5,
+      "exact_matches": [
+        5
+      ],
+      "tensor_job": "2ff525166f274e20b665bdb4b212eba0",
+      "tensor_sha256": "25289a716c567e472589dca5822ec138f1c4bd028cd6cd3172a0756ea9b1c7d2",
+      "source_sha256": "6f9b0f9bdf910809f06d94c11067b0f27225e312c1d6cc553e6554449e350a04",
+      "reader_job": "a7e9996127fe4edaaa6b82597022a977",
+      "plot_job": "b590e7529bc44f71a0dea2885aff9a56",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "native_layer": "outer",
+      "resolved": 5,
+      "mismatched": [
+        8,
+        8,
+        8,
+        8,
+        0
+      ],
+      "scalar_max_abs": 0.0,
+      "image_sha256": "27b7c15fa92312e86d6f1acb41a7bacf05b9f5d36521ff3e8d50329ac0f0ea22",
+      "plot_csv_sha256": "15982cf32592088bae052e6aa074e503b351d0c47dd51e753d23fe46870b0dc0",
+      "raw_extrema": {
+        "count": 8,
+        "min": {
+          "value": 55.29883575439453,
+          "id": 24,
+          "state": 22
+        },
+        "max": {
+          "value": 393.4627685546875,
+          "id": 26,
+          "state": 22
+        }
+      },
+      "legend": {
+        "quantity": "stress_x",
+        "time_digits": 5,
+        "ticks": [
+          "3.935e+02",
+          "3.596e+02",
+          "3.258e+02",
+          "2.920e+02",
+          "2.582e+02",
+          "2.244e+02",
+          "1.906e+02",
+          "1.567e+02",
+          "1.229e+02",
+          "8.912e+01",
+          "5.530e+01"
+        ],
+        "region_pixels": 509120,
+        "time": "0.1",
+        "min": "55.2988",
+        "min_id": 24,
+        "max": "393.463",
+        "max_id": 26
+      },
+      "display": null,
+      "result_name": "x-stress",
+      "reader_csv_sha256": "72a33bf2e0992448bf988df390fb1f8ff39ec518d6c6debd66dfe62a61c32a9a"
+    },
+    {
+      "name": "uq-mid",
+      "profile": "compact",
+      "file_version": "4.13.0.1",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "request": {
+        "family": "shell",
+        "quantity": "von_mises",
+        "state": 40,
+        "time": null,
+        "part_id": null,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "mid",
+        "zoom": 1.0
+      },
+      "job_id": "ab39eb7b2cee4f5baafab72eefada6a9",
+      "status": "succeeded",
+      "state": 40,
+      "time": 38.0006103515625,
+      "active": 75,
+      "candidates": 3,
+      "exact_matches": [
+        1
+      ],
+      "tensor_job": "f9e878174d35425e94d5a816ddc188dd",
+      "tensor_sha256": "6e8fa32c27102cfd8f76b56d1155a3e1a110cabaf8cbecab164697728754ee46",
+      "source_sha256": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+      "reader_job": "93589bc0cd4d440bbf547fee38e90c7d",
+      "plot_job": "1ec2ce77539740dc8563660c00938cfa",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "native_layer": "mid",
+      "resolved": 1,
+      "mismatched": [
+        0,
+        75,
+        75
+      ],
+      "scalar_max_abs": 4.899019506038327e-10,
+      "image_sha256": "460c442f609e1335560dd9fcd8e16203e1436fbb5969f6123a8b7f753678981e",
+      "plot_csv_sha256": "720f7169939344c396dbc24d600becf232c38603d6a820105fc977fcdf5e637f",
+      "raw_extrema": {
+        "count": 75,
+        "min": {
+          "value": 3.258146484642422e-05,
+          "id": 5,
+          "state": 40
+        },
+        "max": {
+          "value": 0.010927515939384725,
+          "id": 65,
+          "state": 40
+        }
+      },
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 6,
+        "ticks": [
+          "1.093e-02",
+          "9.838e-03",
+          "8.749e-03",
+          "7.659e-03",
+          "6.570e-03",
+          "5.480e-03",
+          "4.391e-03",
+          "3.301e-03",
+          "2.212e-03",
+          "1.122e-03",
+          "3.258e-05"
+        ],
+        "region_pixels": 223115,
+        "time": "38.0006",
+        "min": "3.25815e-05",
+        "min_id": 5,
+        "max": "0.0109275",
+        "max_id": 65
+      },
+      "display": null,
+      "result_name": "Von Mises stress",
+      "reader_csv_sha256": "84305613bcd29d7f669a3856574a28d86648045d2bd7bd1c2ea66a6ed7460c7d"
+    },
+    {
+      "name": "uq-in",
+      "profile": "compact",
+      "file_version": "4.13.0.1",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "request": {
+        "family": "shell",
+        "quantity": "von_mises",
+        "state": null,
+        "time": 38.0,
+        "part_id": null,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "inner",
+        "zoom": 1.0
+      },
+      "job_id": "13dc6ea16c544abbaa6e73c0c6d9c425",
+      "status": "succeeded",
+      "state": 39,
+      "time": 37.99950408935547,
+      "active": 75,
+      "candidates": 3,
+      "exact_matches": [
+        2
+      ],
+      "tensor_job": "fe40a15d5cab4692b4bf26fd66047553",
+      "tensor_sha256": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+      "source_sha256": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+      "reader_job": "cfa4524149ef4d4a98f580688ede94e0",
+      "plot_job": "ef31bdebe0394638af9fe6cf12ff796f",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "native_layer": "inner",
+      "resolved": 2,
+      "mismatched": [
+        75,
+        0,
+        75
+      ],
+      "scalar_max_abs": 3.848804258632654e-08,
+      "image_sha256": "72d278a8e3fac9ddf87737779b3d3c177c62c71209b9084852ab818ebc89466a",
+      "plot_csv_sha256": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+      "raw_extrema": {
+        "count": 75,
+        "min": {
+          "value": 0.0002760890772364389,
+          "id": 4,
+          "state": 39
+        },
+        "max": {
+          "value": 0.3237669137356302,
+          "id": 74,
+          "state": 39
+        }
+      },
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 6,
+        "ticks": [
+          "3.238e-01",
+          "2.914e-01",
+          "2.591e-01",
+          "2.267e-01",
+          "1.944e-01",
+          "1.620e-01",
+          "1.297e-01",
+          "9.732e-02",
+          "6.497e-02",
+          "3.263e-02",
+          "2.761e-04"
+        ],
+        "region_pixels": 223123,
+        "time": "37.9995",
+        "min": "0.000276089",
+        "min_id": 4,
+        "max": "0.323767",
+        "max_id": 74
+      },
+      "display": null,
+      "result_name": "Von Mises stress",
+      "reader_csv_sha256": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d"
+    },
+    {
+      "name": "uq-out",
+      "profile": "compact",
+      "file_version": "4.13.0.1",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "request": {
+        "family": "shell",
+        "quantity": "von_mises",
+        "state": 40,
+        "time": null,
+        "part_id": null,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "outer",
+        "zoom": 1.0
+      },
+      "job_id": "0d555348470340fb9f68a350e6f1dd15",
+      "status": "succeeded",
+      "state": 40,
+      "time": 38.0006103515625,
+      "active": 75,
+      "candidates": 3,
+      "exact_matches": [
+        3
+      ],
+      "tensor_job": "932297047721472ebce2fef51a1fa735",
+      "tensor_sha256": "7f337efc49e915a243aa7948ec80d05a04f534fbda8c8789a05b2de7b96cc9fb",
+      "source_sha256": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+      "reader_job": "3f3d4d444d4a4acb8fb3a2f6aac6619c",
+      "plot_job": "9d738ed37ce34ec298d83d8fd9089a7c",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "native_layer": "outer",
+      "resolved": 3,
+      "mismatched": [
+        75,
+        75,
+        0
+      ],
+      "scalar_max_abs": 2.745618105093328e-08,
+      "image_sha256": "4984cbe21f7c4c4c07dac9db818c0b0156d0ce669ef8a43825a96b662433de4b",
+      "plot_csv_sha256": "f2d0dd852ababd75ae1c712cfd2f9c3eea784ed5734ac970b906ecb17c9cd99f",
+      "raw_extrema": {
+        "count": 75,
+        "min": {
+          "value": 0.0002795502980330277,
+          "id": 4,
+          "state": 40
+        },
+        "max": {
+          "value": 0.3233857392033251,
+          "id": 73,
+          "state": 40
+        }
+      },
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 6,
+        "ticks": [
+          "3.234e-01",
+          "2.911e-01",
+          "2.588e-01",
+          "2.265e-01",
+          "1.941e-01",
+          "1.618e-01",
+          "1.295e-01",
+          "9.721e-02",
+          "6.490e-02",
+          "3.259e-02",
+          "2.796e-04"
+        ],
+        "region_pixels": 223115,
+        "time": "38.0006",
+        "min": "0.00027955",
+        "min_id": 4,
+        "max": "0.323386",
+        "max_id": 73
+      },
+      "display": null,
+      "result_name": "Von Mises stress",
+      "reader_csv_sha256": "9e92b3c0b4442bd16058c13f9cbe2d943900d80ff417501bc1edb55863f60a0f"
+    },
+    {
+      "name": "uq-avg",
+      "profile": "compact",
+      "file_version": "4.13.0.1",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "request": {
+        "family": "shell",
+        "quantity": "stress_y",
+        "state": 40,
+        "time": null,
+        "part_id": null,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "minmax",
+        "stored_point": "auto",
+        "layer": "mid",
+        "zoom": 1.0
+      },
+      "job_id": "da2182fd75a649c8add1edc13289a2ed",
+      "status": "succeeded",
+      "state": 40,
+      "time": 38.0006103515625,
+      "active": 75,
+      "candidates": 3,
+      "exact_matches": [
+        1
+      ],
+      "tensor_job": "9e4d1de9bcd647b29417cd87da7c5c07",
+      "tensor_sha256": "6e8fa32c27102cfd8f76b56d1155a3e1a110cabaf8cbecab164697728754ee46",
+      "source_sha256": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+      "reader_job": "2d4f7ecede3b41be90ec84dd88ad6fb8",
+      "plot_job": "99f816a09a4a4a1a996ca3cc9626bdc2",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "native_layer": "mid",
+      "resolved": 1,
+      "mismatched": [
+        0,
+        75,
+        75
+      ],
+      "scalar_max_abs": 0.0,
+      "image_sha256": "ec5fcdc04a8799937554d8e5cfc1577562c35e9aee1a7de269aa0bc9bf32f48e",
+      "plot_csv_sha256": "a1cef7ec6095e2bb22070295e1291f7f9b87e2961652552af442cbf1934a4c08",
+      "raw_extrema": {
+        "count": 75,
+        "min": {
+          "value": -0.0012079294538125396,
+          "id": 71,
+          "state": 40
+        },
+        "max": {
+          "value": 8.845840056892484e-05,
+          "id": 56,
+          "state": 40
+        }
+      },
+      "legend": {
+        "quantity": "stress_y",
+        "time_digits": 6,
+        "ticks": [
+          "8.846e-05",
+          "-4.118e-05",
+          "-1.708e-04",
+          "-3.005e-04",
+          "-4.301e-04",
+          "-5.597e-04",
+          "-6.894e-04",
+          "-8.190e-04",
+          "-9.487e-04",
+          "-1.078e-03",
+          "-1.208e-03"
+        ],
+        "region_pixels": 223115,
+        "time": "38.0006",
+        "min": "-0.00120793",
+        "min_id": 71,
+        "max": "8.84584e-05",
+        "max_id": 56
+      },
+      "display": {
+        "status": "succeeded",
+        "requested": "minmax",
+        "observed": "minmax",
+        "patches": 1298,
+        "distinct": 34,
+        "mismatches": {
+          "none": 115,
+          "nodal": 41,
+          "minmax": 0
+        },
+        "elements": 75,
+        "nodes": 104,
+        "samples_sha256": "420937c395ade2e2cc585d7d323c5c053987af0b1ac4d4a9e65d7ab3210fb7c9"
+      },
+      "result_name": "y-stress",
+      "reader_csv_sha256": "b0cfcea66c1f70b45831bb6eed787ad9e4f17ae6eee7bcd9d343019697201f17"
+    },
+    {
+      "name": "s-zero",
+      "profile": "compact",
+      "file_version": "4.13.0.1",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "request": {
+        "family": "shell",
+        "quantity": "stress_x",
+        "state": 1,
+        "time": null,
+        "part_id": 3000,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "mid",
+        "zoom": 1.0
+      },
+      "job_id": "e98f5cb298594c10971cbd0af405b569",
+      "status": "failed",
+      "state": 1,
+      "time": 0.0,
+      "active": 8,
+      "candidates": 5,
+      "exact_matches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tensor_job": "2f197bba44d045efadfdf8f24bd36032",
+      "tensor_sha256": "6c8fade3c5ae1cf06577fd3b5ad19809848e2adc8796a5a0c17e3becf92916f5",
+      "source_sha256": "6f9b0f9bdf910809f06d94c11067b0f27225e312c1d6cc553e6554449e350a04",
+      "error": "Expected exactly one six-component shell match, found [1, 2, 3, 4, 5]"
+    },
+    {
+      "name": "s-out",
+      "profile": "compact",
+      "file_version": "4.13.0.1",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "request": {
+        "family": "shell",
+        "quantity": "stress_x",
+        "state": 22,
+        "time": null,
+        "part_id": 3000,
+        "view": "isometric",
+        "units": "as_stored",
+        "time_units": "as_stored",
+        "averaging": "none",
+        "stored_point": "auto",
+        "layer": "outer",
+        "zoom": 1.0
+      },
+      "job_id": "a5273728af7f4dfa926e6e61ee2746a3",
+      "status": "succeeded",
+      "state": 22,
+      "time": 0.10000019520521164,
+      "active": 8,
+      "candidates": 5,
+      "exact_matches": [
+        5
+      ],
+      "tensor_job": "799236ecd97f44eea1bb24e152c0d7e5",
+      "tensor_sha256": "25289a716c567e472589dca5822ec138f1c4bd028cd6cd3172a0756ea9b1c7d2",
+      "source_sha256": "6f9b0f9bdf910809f06d94c11067b0f27225e312c1d6cc553e6554449e350a04",
+      "reader_job": "276f31c2525f409f90c6e0c5bd62ae45",
+      "plot_job": "7eadf14ad8dc4c91b2db97b5b07ee954",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "native_layer": "outer",
+      "resolved": 5,
+      "mismatched": [
+        8,
+        8,
+        8,
+        8,
+        0
+      ],
+      "scalar_max_abs": 0.0,
+      "image_sha256": "22643c18291950934d58aa1427885e9f2a1a85d2b4abfd1a5628a4f0598571ff",
+      "plot_csv_sha256": "15982cf32592088bae052e6aa074e503b351d0c47dd51e753d23fe46870b0dc0",
+      "raw_extrema": {
+        "count": 8,
+        "min": {
+          "value": 55.29883575439453,
+          "id": 24,
+          "state": 22
+        },
+        "max": {
+          "value": 393.4627685546875,
+          "id": 26,
+          "state": 22
+        }
+      },
+      "legend": {
+        "quantity": "stress_x",
+        "time_digits": 6,
+        "ticks": [
+          "3.935e+02",
+          "3.596e+02",
+          "3.258e+02",
+          "2.920e+02",
+          "2.582e+02",
+          "2.244e+02",
+          "1.906e+02",
+          "1.567e+02",
+          "1.229e+02",
+          "8.912e+01",
+          "5.530e+01"
+        ],
+        "region_pixels": 614560,
+        "time": "0.1",
+        "min": "55.2988",
+        "min_id": 24,
+        "max": "393.463",
+        "max_id": 26
+      },
+      "display": null,
+      "result_name": "x-stress",
+      "reader_csv_sha256": "72a33bf2e0992448bf988df390fb1f8ff39ec518d6c6debd66dfe62a61c32a9a"
+    }
+  ]
+}

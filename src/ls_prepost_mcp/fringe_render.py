@@ -35,13 +35,25 @@ def capture(service, source, snapshot, output, exe, state, requested_time, part_
     """Produce comparable observations. Public tool calls additionally require verified titles."""
     jobs = {} if jobs is None else jobs
     work = service.settings.workspace
-    request = dict(family=family, quantity=quantity, stored_point=stored_point, layer=layer)
-    ipt = selector(**request)
+    automatic = stored_point == "auto"
+    if automatic:
+        require(family == "shell" and quantity in READERS and quantity != "effective_plastic_strain"
+                and layer is not None, "Automatic matching requires shell stress and a layer")
+    else:
+        ipt = selector(family, quantity, stored_point, layer)
     reader_quantity = READERS[quantity]
     overview = JobResult.model_validate(service.result_info(str(source), native_check=True))
     jobs["overview"] = overview.job_id
     state, time = resolve_frame(overview, state, requested_time, part_id)
     parts = None if part_id is None else [part_id]
+    if automatic:
+        from .fringe_sampling import resolve
+
+        point = resolve(service, snapshot, exe, expected_version, state, time, part_id, layer, jobs,
+                        averaged=averaging != "none")
+        stored_point = point.proof["point"]
+        ipt = selector(family, quantity, stored_point, layer)
+    request = dict(family=family, quantity=quantity, stored_point=stored_point, layer=layer)
 
     def field(mask):
         job = JobResult.model_validate(service.extract_field(
@@ -59,6 +71,8 @@ def capture(service, source, snapshot, output, exe, state, requested_time, part_
     require(reader.data["sampling"] == population_job.data["sampling"]
             and reader.data["element_count"] == len(population)
             and reader.data["extrema"]["count"] == len(live), "Inconsistent population or sampling")
+    if automatic:
+        point.verify(live, population, reader.data["sampling"]["count"], quantity)
     key = f"element_{family}_"
     field_key = key + ("effective_plastic_strain" if quantity == "effective_plastic_strain" else "stress")
     with reading_family(source, snapshot=snapshot) as family_reader:
@@ -73,8 +87,8 @@ def capture(service, source, snapshot, output, exe, state, requested_time, part_
         del db, arrays
     low, high = min(live.values()), max(live.values())
     for name, expected in (("min", low), ("max", high)):
-        point = reader.data["extrema"][name]
-        require(point["state"] == state and live.get(point["id"]) == point["value"] == expected,
+        extreme = reader.data["extrema"][name]
+        require(extreme["state"] == state and live.get(extreme["id"]) == extreme["value"] == expected,
                 "Inconsistent reported field extrema")
     if averaging == "none":
         scl, commands = make_program(state, time, part_id, low, high, view, zoom=zoom, **request)
@@ -137,6 +151,9 @@ def capture(service, source, snapshot, output, exe, state, requested_time, part_
             summary["display"] = display
             summary["scope"] = "Raw values by ID and display averaging on visible interior patches."
             artifact_paths(job, work, OUTPUTS)
+    if automatic:
+        point.verify(active, population, summary["stored_points"], quantity, plotted=True)
+        summary.update(requested_stored_point="auto", point_resolution=point.proof)
     return summary
 
 
@@ -222,6 +239,8 @@ def render(service, request) -> JobResult:
                        requested_state=request.state, conversion="none", reader_backend="lasso")
         checks = ("native_time_axis", "stored_population", "field_values_by_user_id",
                   "image_titles", "legend_and_extrema", "input_and_output_identity")
+        if request.stored_point == "auto":
+            checks += ("unique_shell_tensor_match",)
         if request.averaging != "none":
             checks += ("display_averaging",)
         result = JobResult(**common, status="succeeded", data=summary, artifacts=(artifact, *tables),

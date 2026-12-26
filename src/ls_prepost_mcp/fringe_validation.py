@@ -91,13 +91,14 @@ def verify_batch(folder, scl, commands=None, *, exe=None):
     lines = text.splitlines()
     require(not encoding["lossy"] and lines and lines[0] == nc.run_script(cfile, "cfile", style="native"),
             "Missing native command echo")
-    # Native initialization adds an automatic 'ac'. The field SCL invocation also
-    # echoes the current frame and its own averaging command before control returns.
+    # 4.14.0.1 opens the plot without the automatic 'ac' seen on 4.10–4.13.
+    # An explicit 'ac' in the submitted program is still required in both cases.
     commands_seen = [line for line in lines[1:] if line == "exit" or line == "new"
                      or line in ("ac", "right", "front", "top")
                      or line.startswith(("openc ", "state ", "m ", "isometric ", "zoom ", "runscript ",
                                          "range ", "showlegend ", "timestamp ", "print "))]
-    echoed = [*expected[:2], "ac", *expected[2:]]
+    version = proc["capabilities"]["file_version"]
+    echoed = list(expected) if version == "4.14.0.1" else [*expected[:2], "ac", *expected[2:]]
     if commands is not None:
         index = echoed.index(nc.run_script("field.scl", "scl")) + 1
         imports = re.findall(r"^SCLFringeDCToModel\((NODE|SHELL|SOLID),([01]),n,v,", scl, re.MULTILINE)
@@ -107,7 +108,7 @@ def verify_batch(folder, scl, commands=None, *, exe=None):
         initial = nc.averaging("nodal" if avg_opt == "1" else "none")
         echoed[index:index] = [";".join((body[0], nc.fringe(field_id), nc.plot_fringe(), "")), initial]
     require(commands_seen == echoed, "Native command echo differs from the staged program")
-    return proc["capabilities"]["file_version"]
+    return version
 
 
 def stored_layout(arrays, family, quantity, state, time, part_id, point_count, population):
