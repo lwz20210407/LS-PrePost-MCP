@@ -129,7 +129,24 @@ def verify_selection(selection, text, expected):
     )
 
 
-def verify_run(run, summary, work, model, snapshot, reference_data, dependencies, executable):
+def verify_run(
+    run,
+    summary,
+    work,
+    model,
+    snapshot,
+    reference_data,
+    dependencies,
+    executable,
+    *,
+    export_name="picked.k",
+    selection_kind=None,
+):
+    """Recheck the staged command, readbacks and saved model for either replay client."""
+    require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,47}\.k", export_name), "Invalid export name")
+    outputs = [OUTPUTS[0], {"name": export_name, "kind": "keyword"}]
+    kind = summary["macro"] if selection_kind is None else selection_kind
+    require(kind in PARAMETERS, "Unknown selection kind")
     ids, xyz, expected = reference_data
     require(
         run["action"] == "execute_native_program"
@@ -164,7 +181,7 @@ def verify_run(run, summary, work, model, snapshot, reference_data, dependencies
     for name in (
         "input_data",
         "selection.txt",
-        "picked.k",
+        export_name,
         "ready.txt",
         "program.cfile",
         *dependencies,
@@ -185,8 +202,8 @@ def verify_run(run, summary, work, model, snapshot, reference_data, dependencies
         "Invalid initial model or selection",
     )
     verify_selection(run["data"]["selection"], (job / "selection.txt").read_text(), expected)
-    require(len(run["artifacts"]) == len(OUTPUTS), "Unexpected artifacts")
-    for item, artifact in zip(OUTPUTS, run["artifacts"], strict=True):
+    require(len(run["artifacts"]) == len(outputs), "Unexpected artifacts")
+    for item, artifact in zip(outputs, run["artifacts"], strict=True):
         path = job / item["name"]
         require(
             artifact["kind"] == item["kind"]
@@ -199,8 +216,8 @@ def verify_run(run, summary, work, model, snapshot, reference_data, dependencies
             ),
             "Invalid output identity",
         )
-    export = job / "picked.k"
-    exported_ids, exported_xyz, exported_pick = reference(export, summary["macro"], summary["entity_id"])
+    export = job / export_name
+    exported_ids, exported_xyz, exported_pick = reference(export, kind, summary["entity_id"])
     require(
         np.array_equal(exported_ids, ids)
         and np.allclose(exported_xyz, xyz, rtol=5e-6, atol=1e-8)

@@ -557,7 +557,7 @@
 
 缺口：
 
-- 支持有界字符串与数值绑定，宏展开为 cfile。独立示例已在四版核对单块参数解释和选择，按名选块由主机完成。仍缺原生 Macro/Exec 的 batch/session 与五个真实教程宏。表达式默认值、interactive 暂停、多命令分号和嵌套宏明确拒绝
+- 支持有界字符串与数值绑定，宏展开为 cfile。独立示例已在四版核对单块参数解释和选择，按名选块由主机完成。full 和 compact 可预览并执行用户 .mac 中受限的选择导出块。仍缺原生 Macro/Exec 的 batch/session 与五个真实教程宏。表达式默认值、interactive 暂停、多命令分号和嵌套宏明确拒绝
 - 允许将 query_entities 的唯一节点、壳或实体单元、部件作业绑定到 (n/e/p)。只核对同一扁平 keyword 的参考几何，装配和会话选择尚未验证。四个 Windows 版本已读回指定模型的选择
 - create_native_macro / run_native_macro 实为自定义 JSON 模板，名称与原生宏混淆
 

@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "macro_lf_sha256": "14f19a0e27ee94ac0778ff308a231b535291d1d6da4297a787a102f73f45347e",
+  "requests": {
+    "joint": {
+      "case": "spotweld-iii",
+      "macro": "check_joint",
+      "profile": "compact",
+      "mode": "c",
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "boolean",
+          "operator": "intersection",
+          "operands": [
+            {
+              "kind": "parts",
+              "ids": [
+                1
+              ]
+            },
+            {
+              "kind": "sphere",
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "radius": 0.01
+            }
+          ]
+        }
+      }
+    },
+    "panel": {
+      "case": "preload",
+      "macro": "check_panel",
+      "profile": "full",
+      "mode": "runc",
+      "parameters": {
+        "panel": 5
+      }
+    },
+    "facet": {
+      "case": "example-20",
+      "macro": "check_element",
+      "profile": "compact",
+      "mode": "runc",
+      "selector": {
+        "entity_type": "shell",
+        "predicate": {
+          "kind": "ids",
+          "ids": [
+            1
+          ]
+        }
+      }
+    },
+    "spot": {
+      "case": "spotweld-iii",
+      "macro": "check_panel",
+      "profile": "full",
+      "mode": "c",
+      "parameters": {}
+    },
+    "brace": {
+      "case": "beam-d4",
+      "macro": "check_joint",
+      "profile": "full",
+      "mode": "c",
+      "parameters": {
+        "joint": 1,
+        "target": "beam-check.k"
+      }
+    },
+    "big": {
+      "case": "honeycomb",
+      "macro": "check_joint",
+      "profile": "compact",
+      "mode": "runc",
+      "parameters": {
+        "joint": 573667,
+        "target": "honeycomb.k"
+      }
+    }
+  },
+  "runs": [
+    {
+      "request": "joint",
+      "file_version": "4.10.0.1",
+      "selected": 1,
+      "sorted_ids_sha256": "16dc368a89b428b2485484313ba67a3912ca03f2b2b42429174a4f8b3dc84e44",
+      "status": "succeeded",
+      "model_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+      "entity_id": 101,
+      "node_count": 70,
+      "selector_jobs": {
+        "joint": "534da6cd9fd64678bf8dd012c61c0a37"
+      },
+      "macro_job_id": "b647f4f0f2e8451b869037fe75adddc9",
+      "prepared_job_id": "b17153de7f394c3cb2ff9706104f3d56",
+      "native_job_id": "0e0d13d9136e450ba64605a7ff54e35e",
+      "bundle_sha256": "db894d31659bd04e0b7fcc433dff2287444bffb35bdfdad6cd722ee02e759567",
+      "replay_sha256": "8563df5990476350f52635b61833ce0daac46081907b6567fcd68ae0134de746",
+      "export_sha256": "6a012109ce5926a25fb8a85d076336ee0f425e8706f30f12ff9f0aa3c18d33e4",
+      "export_name": "node-check.k"
+    },
+    {
+      "request": "joint",
+      "file_version": "4.11.0.1",
+      "selected": 1,
+      "sorted_ids_sha256": "16dc368a89b428b2485484313ba67a3912ca03f2b2b42429174a4f8b3dc84e44",
+      "status": "succeeded",
+      "model_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+      "entity_id": 101,
+      "node_count": 70,
+      "selector_jobs": {
+        "joint": "c0d00f68aace4f68b04e86d29c43f70b"
+      },
+      "macro_job_id": "e37b5cd601604b13841e86df9e38c1ca",
+      "prepared_job_id": "19f7c0178b064defb459b036ba708f61",
+      "native_job_id": "31dcb2668b3b416e87ec46aaeab3723a",
+      "bundle_sha256": "db894d31659bd04e0b7fcc433dff2287444bffb35bdfdad6cd722ee02e759567",
+      "replay_sha256": "8563df5990476350f52635b61833ce0daac46081907b6567fcd68ae0134de746",
+      "export_sha256": "991cbff11849ce75089e1ee2855a2a0ee159052447b56290f259eeeeaf2681b4",
+      "export_name": "node-check.k"
+    },
+    {
+      "request": "joint",
+      "file_version": "4.12.0.1",
+      "selected": 1,
+      "sorted_ids_sha256": "16dc368a89b428b2485484313ba67a3912ca03f2b2b42429174a4f8b3dc84e44",
+      "status": "succeeded",
+      "model_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+      "entity_id": 101,
+      "node_count": 70,
+      "selector_jobs": {
+        "joint": "254b3006ee50452bb49c335162bd8f85"
+      },
+      "macro_job_id": "82727e968208431fbea7387f219b257f",
+      "prepared_job_id": "694a202c58a745ee90544083b8880044",
+      "native_job_id": "d810f6a84064478bb237ba38f431b14f",
+      "bundle_sha256": "db894d31659bd04e0b7fcc433dff2287444bffb35bdfdad6cd722ee02e759567",
+      "replay_sha256": "8563df5990476350f52635b61833ce0daac46081907b6567fcd68ae0134de746",
+      "export_sha256": "776300e624f913075282cc77c6e79b9c0b8e25a5c2b2140fa07928e1fca9d36c",
+      "export_name": "node-check.k"
+    },
+    {
+      "request": "joint",
+      "file_version": "4.13.0.1",
+      "selected": 1,
+      "sorted_ids_sha256": "16dc368a89b428b2485484313ba67a3912ca03f2b2b42429174a4f8b3dc84e44",
+      "status": "succeeded",
+      "model_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+      "entity_id": 101,
+      "node_count": 70,
+      "selector_jobs": {
+        "joint": "13f34a6230834f638fb6a553d33a013f"
+      },
+      "macro_job_id": "11d6a18001e84609ac52b43f6e9e7953",
+      "prepared_job_id": "22fe8ebde27e4a0da1c8d15e779055dc",
+      "native_job_id": "bcf29a3419c746c68421d99dd6dabf9a",
+      "bundle_sha256": "db894d31659bd04e0b7fcc433dff2287444bffb35bdfdad6cd722ee02e759567",
+      "replay_sha256": "8563df5990476350f52635b61833ce0daac46081907b6567fcd68ae0134de746",
+      "export_sha256": "545b62e2941ede80ac37af79aa00f4c3c9df039b3ad8b593a297eb853c66d597",
+      "export_name": "node-check.k"
+    },
+    {
+      "request": "panel",
+      "file_version": "4.10.0.1",
+      "selected": 670,
+      "sorted_ids_sha256": "ad948c864db5b192de556d4169f8dd3f638fe4f2f3d7da9a0e15e9296ce8c61d",
+      "status": "succeeded",
+      "model_sha256": "bc7e34220e427924fc93a5a843cfe4a2ad0e2a40e7d3717096ba8e404b1cf650",
+      "entity_id": 5,
+      "node_count": 4104,
+      "selector_jobs": null,
+      "macro_job_id": "b7ac04fd989b49218111165f23d3a465",
+      "prepared_job_id": "392ccea416d5470ca122acaa8470dec8",
+      "native_job_id": "26eb6435a223491bbce39ce0e9022cf2",
+      "bundle_sha256": "cc47942d503d438f2a2912cc948e981aa7a2a064c02081aac5329d73e96ddcfe",
+      "replay_sha256": "6b2d764f980c316f079c75de71aa17c9b842d2413742bd4458a114d1b8e4a7a4",
+      "export_sha256": "bdd439d389c7bb72ef768229ef384c4fbeceb2f39be8e1594b6f29b06e60c7ab",
+      "export_name": "panel-check.k"
+    },
+    {
+      "request": "panel",
+      "file_version": "4.11.0.1",
+      "selected": 670,
+      "sorted_ids_sha256": "ad948c864db5b192de556d4169f8dd3f638fe4f2f3d7da9a0e15e9296ce8c61d",
+      "status": "succeeded",
+      "model_sha256": "bc7e34220e427924fc93a5a843cfe4a2ad0e2a40e7d3717096ba8e404b1cf650",
+      "entity_id": 5,
+      "node_count": 4104,
+      "selector_jobs": null,
+      "macro_job_id": "c29a9c8bcae243e196afa09de6ac168e",
+      "prepared_job_id": "d3aa1cba73d9472a8bf73e714dab9a1c",
+      "native_job_id": "386c540f69d34c05b12cfeee4a45d231",
+      "bundle_sha256": "cc47942d503d438f2a2912cc948e981aa7a2a064c02081aac5329d73e96ddcfe",
+      "replay_sha256": "6b2d764f980c316f079c75de71aa17c9b842d2413742bd4458a114d1b8e4a7a4",
+      "export_sha256": "a813078bea56b04bf6aec3bb5952de6608ab8a332e9900ac4afd941e410823c9",
+      "export_name": "panel-check.k"
+    },
+    {
+      "request": "panel",
+      "file_version": "4.12.0.1",
+      "selected": 670,
+      "sorted_ids_sha256": "ad948c864db5b192de556d4169f8dd3f638fe4f2f3d7da9a0e15e9296ce8c61d",
+      "status": "succeeded",
+      "model_sha256": "bc7e34220e427924fc93a5a843cfe4a2ad0e2a40e7d3717096ba8e404b1cf650",
+      "entity_id": 5,
+      "node_count": 4104,
+      "selector_jobs": null,
+      "macro_job_id": "6d58cfba8a584964bd6a1fff43fd4420",
+      "prepared_job_id": "5b1b48d1684644f5b52071d04b24f9d9",
+      "native_job_id": "c1308e49a0a6471486b01e648013719b",
+      "bundle_sha256": "cc47942d503d438f2a2912cc948e981aa7a2a064c02081aac5329d73e96ddcfe",
+      "replay_sha256": "6b2d764f980c316f079c75de71aa17c9b842d2413742bd4458a114d1b8e4a7a4",
+      "export_sha256": "e8d6f904d12926f0491e5d728317da3211ef8ab56fdd18cc2347ff1c1f77ccfe",
+      "export_name": "panel-check.k"
+    },
+    {
+      "request": "panel",
+      "file_version": "4.13.0.1",
+      "selected": 670,
+      "sorted_ids_sha256": "ad948c864db5b192de556d4169f8dd3f638fe4f2f3d7da9a0e15e9296ce8c61d",
+      "status": "succeeded",
+      "model_sha256": "bc7e34220e427924fc93a5a843cfe4a2ad0e2a40e7d3717096ba8e404b1cf650",
+      "entity_id": 5,
+      "node_count": 4104,
+      "selector_jobs": null,
+      "macro_job_id": "df7016d2168e481499b3a9a68b77985e",
+      "prepared_job_id": "d0b304f4fbc443a592db35bbb484fa21",
+      "native_job_id": "c2f89d63273f46ff9606e53c80f87d98",
+      "bundle_sha256": "cc47942d503d438f2a2912cc948e981aa7a2a064c02081aac5329d73e96ddcfe",
+      "replay_sha256": "6b2d764f980c316f079c75de71aa17c9b842d2413742bd4458a114d1b8e4a7a4",
+      "export_sha256": "df0bd254071a343d91b1cb43ba2d54708452d076a5b09bf2a7abbb1ff3dd856e",
+      "export_name": "panel-check.k"
+    },
+    {
+      "request": "facet",
+      "file_version": "4.10.0.1",
+      "selected": 1,
+      "sorted_ids_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "status": "succeeded",
+      "model_sha256": "106d96fa2564f8940dfd22a7ffc1d28c87ee1da983cf0c8930f6fd947bb52627",
+      "entity_id": 1,
+      "node_count": 1541,
+      "selector_jobs": {
+        "facet": "8008f9b1ab67402d9f24dad32de604fe"
+      },
+      "macro_job_id": "c0c79d0dc45344ba89a85e4de678a391",
+      "prepared_job_id": "404691092dd64e25adcc52d8351d382d",
+      "native_job_id": "4b8a5c909b7347e08a559589b2d5929e",
+      "bundle_sha256": "f613827f034a979ac15fba8165357b191cce8d6c4f71a8be002b7b5a912d4ca5",
+      "replay_sha256": "9eddb653e46f7664ab38fd314ec8378cebb56c9431fc01887038267a758626ba",
+      "export_sha256": "b8a545123de07981398fc6d1cf919c847101ca20a326a5d0ecf181da9ad424aa",
+      "export_name": "element-check.k"
+    },
+    {
+      "request": "facet",
+      "file_version": "4.11.0.1",
+      "selected": 1,
+      "sorted_ids_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "status": "succeeded",
+      "model_sha256": "106d96fa2564f8940dfd22a7ffc1d28c87ee1da983cf0c8930f6fd947bb52627",
+      "entity_id": 1,
+      "node_count": 1541,
+      "selector_jobs": {
+        "facet": "568e51eed1254c81b1c6f4f73ebcdf2b"
+      },
+      "macro_job_id": "e8e6a699918044389d06eb71bcffb248",
+      "prepared_job_id": "e001876f16a84c6a9acdf33d3cb2e2a4",
+      "native_job_id": "a93cdfe98af44991bfe2d5c852de3f74",
+      "bundle_sha256": "f613827f034a979ac15fba8165357b191cce8d6c4f71a8be002b7b5a912d4ca5",
+      "replay_sha256": "9eddb653e46f7664ab38fd314ec8378cebb56c9431fc01887038267a758626ba",
+      "export_sha256": "57c05ca850c00df657a0465742ba44d85cdbd61b2d5b3fc42da78c5ae3e0588b",
+      "export_name": "element-check.k"
+    },
+    {
+      "request": "facet",
+      "file_version": "4.12.0.1",
+      "selected": 1,
+      "sorted_ids_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "status": "succeeded",
+      "model_sha256": "106d96fa2564f8940dfd22a7ffc1d28c87ee1da983cf0c8930f6fd947bb52627",
+      "entity_id": 1,
+      "node_count": 1541,
+      "selector_jobs": {
+        "facet": "52e4a696cc1442c48c34f0218a3793e7"
+      },
+      "macro_job_id": "eea95902e48f4e398d4b86707eb190ca",
+      "prepared_job_id": "76928d0546af42929b7ff9b83c3bde4c",
+      "native_job_id": "78e21a7b4a164a44aa431153436ff739",
+      "bundle_sha256": "f613827f034a979ac15fba8165357b191cce8d6c4f71a8be002b7b5a912d4ca5",
+      "replay_sha256": "9eddb653e46f7664ab38fd314ec8378cebb56c9431fc01887038267a758626ba",
+      "export_sha256": "b88fabcb7b694ab551d09e82fdca1bf4a42aa24189c3a5a8d7cbbd9aacdbe9cc",
+      "export_name": "element-check.k"
+    },
+    {
+      "request": "facet",
+      "file_version": "4.13.0.1",
+      "selected": 1,
+      "sorted_ids_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "status": "succeeded",
+      "model_sha256": "106d96fa2564f8940dfd22a7ffc1d28c87ee1da983cf0c8930f6fd947bb52627",
+      "entity_id": 1,
+      "node_count": 1541,
+      "selector_jobs": {
+        "facet": "01dd7bf0ad4a4f8e8c62182aaa55518b"
+      },
+      "macro_job_id": "5605871ac70040b48f0b530952ef344a",
+      "prepared_job_id": "18dd51f5622145d2b3ca743e4c4e796c",
+      "native_job_id": "f2b43dda2c16454b9667b7017a067e55",
+      "bundle_sha256": "f613827f034a979ac15fba8165357b191cce8d6c4f71a8be002b7b5a912d4ca5",
+      "replay_sha256": "9eddb653e46f7664ab38fd314ec8378cebb56c9431fc01887038267a758626ba",
+      "export_sha256": "57ebd0b260fe695b8cb1e3dae13a69741370757569d8f9b29f8cc70f1e0adc99",
+      "export_name": "element-check.k"
+    },
+    {
+      "request": "spot",
+      "file_version": "4.10.0.1",
+      "selected": 24,
+      "sorted_ids_sha256": "dc79edf7dcd977e7a7047df5d6213642bf5c3a2858ecb26c0b14c26a605c690a",
+      "status": "succeeded",
+      "model_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+      "entity_id": 1,
+      "node_count": 70,
+      "selector_jobs": null,
+      "macro_job_id": "b2eb18c3374f455496eb4748fbabed8f",
+      "prepared_job_id": "b5867f65131e427c82f239da39032f29",
+      "native_job_id": "aba23c1c3f3641cea5dbaa11be26f097",
+      "bundle_sha256": "98dc1d707ff46e5c059425f060c6a30d889eec5a50584b6253f2fecdb0c25eff",
+      "replay_sha256": "2426378f78b625fd7ff42a42aaf4a8c026828ffc6c47711ce1f1ab49d908d801",
+      "export_sha256": "9aa69d7b452156ee5bd86f68fe3f8dedf0292897797903c9489645a0d5cc6e9c",
+      "export_name": "panel-check.k"
+    },
+    {
+      "request": "spot",
+      "file_version": "4.11.0.1",
+      "selected": 24,
+      "sorted_ids_sha256": "dc79edf7dcd977e7a7047df5d6213642bf5c3a2858ecb26c0b14c26a605c690a",
+      "status": "succeeded",
+      "model_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+      "entity_id": 1,
+      "node_count": 70,
+      "selector_jobs": null,
+      "macro_job_id": "9ecc563cd26c43658b36a994db1b2c9e",
+      "prepared_job_id": "52eb54e67d9b4b73a1b7ed035c323027",
+      "native_job_id": "b9520311dfaa4b77bb3ee410ef9cab96",
+      "bundle_sha256": "98dc1d707ff46e5c059425f060c6a30d889eec5a50584b6253f2fecdb0c25eff",
+      "replay_sha256": "2426378f78b625fd7ff42a42aaf4a8c026828ffc6c47711ce1f1ab49d908d801",
+      "export_sha256": "9067b9ee8bf12fbfe3a51246a01c22d958598ed25c0fdc058e0c80a4e118dec5",
+      "export_name": "panel-check.k"
+    },
+    {
+      "request": "spot",
+      "file_version": "4.12.0.1",
+      "selected": 24,
+      "sorted_ids_sha256": "dc79edf7dcd977e7a7047df5d6213642bf5c3a2858ecb26c0b14c26a605c690a",
+      "status": "succeeded",
+      "model_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+      "entity_id": 1,
+      "node_count": 70,
+      "selector_jobs": null,
+      "macro_job_id": "e27d407007f84c65acdfd4b3bab86daf",
+      "prepared_job_id": "621e278ce23542d1bd554ac4c30e1a25",
+      "native_job_id": "f39a82a0708547ce9d1787b0363c0a96",
+      "bundle_sha256": "98dc1d707ff46e5c059425f060c6a30d889eec5a50584b6253f2fecdb0c25eff",
+      "replay_sha256": "2426378f78b625fd7ff42a42aaf4a8c026828ffc6c47711ce1f1ab49d908d801",
+      "export_sha256": "caa7d0361dee805851c1b1e3209f6709c64e2d6b6ce66a4b477f62090363b905",
+      "export_name": "panel-check.k"
+    },
+    {
+      "request": "spot",
+      "file_version": "4.13.0.1",
+      "selected": 24,
+      "sorted_ids_sha256": "dc79edf7dcd977e7a7047df5d6213642bf5c3a2858ecb26c0b14c26a605c690a",
+      "status": "succeeded",
+      "model_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+      "entity_id": 1,
+      "node_count": 70,
+      "selector_jobs": null,
+      "macro_job_id": "57288611937843308efd08048ca1dc92",
+      "prepared_job_id": "50a985fa040d4630abdba165aba53d5b",
+      "native_job_id": "2eb48fa92ad74020bf265d4d633b2f90",
+      "bundle_sha256": "98dc1d707ff46e5c059425f060c6a30d889eec5a50584b6253f2fecdb0c25eff",
+      "replay_sha256": "2426378f78b625fd7ff42a42aaf4a8c026828ffc6c47711ce1f1ab49d908d801",
+      "export_sha256": "dbd36046cd02541516fa7c2fc56452dc87e4fa5d0d338729096469917f51a6b0",
+      "export_name": "panel-check.k"
+    },
+    {
+      "request": "brace",
+      "file_version": "4.13.0.1",
+      "selected": 1,
+      "sorted_ids_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "status": "succeeded",
+      "model_sha256": "c03c038542456b18ea21794e093e5aba8a4efd8a75ece10129e8cfe040a98db6",
+      "entity_id": 1,
+      "node_count": 22,
+      "selector_jobs": null,
+      "macro_job_id": "fe1240e829764ba7be2d275b0b898865",
+      "prepared_job_id": "1b834f34ff5b49e18e8271c6a045d65f",
+      "native_job_id": "a7bdb22e025f44cebe476bb64afb49a0",
+      "bundle_sha256": "36c44ed4d2734d88da1d7a0c56a508767f637b9e5d54500d59598cc3abd948c4",
+      "replay_sha256": "80cf446e74aace18b077610981ddb5123e427eceae7fd670d963f5575b00fb4b",
+      "export_sha256": "aa129678804f490ee14086896ec23e585788c5791c7ed973c1cbdb1ff9a21f38",
+      "export_name": "beam-check.k"
+    },
+    {
+      "request": "big",
+      "file_version": "4.13.0.1",
+      "selected": 1,
+      "sorted_ids_sha256": "6a5a0abc46b7c9e1c1bada4dad77476e7e79e5bf47339e0cf8a6ab81c45e5a6c",
+      "status": "succeeded",
+      "model_sha256": "4fbc72616312a9958424b84ed60dc1ea4cc9ef2ee3ed065532518c70e5108f77",
+      "entity_id": 573667,
+      "node_count": 89999,
+      "selector_jobs": null,
+      "macro_job_id": "976a9fe45e7c4e639cdec2a013b9b12a",
+      "prepared_job_id": "b1fb0b79f5e743d5a0c668a87a65808e",
+      "native_job_id": "cb8656bcf35c4746966d33693ee5f755",
+      "bundle_sha256": "f22504246a483d8f5759e6e4e4bd0dfff27b248d5e0340a746d0d65beb8bc2fd",
+      "replay_sha256": "b7e08bc821c22e2017af653b8b8376d845babee14c876d828c808d07821d27f6",
+      "export_sha256": "e27c0274aee7cf3d9515fd30fb37a749b272567ef1743b5556264dd383d3334e",
+      "export_name": "honeycomb.k"
+    }
+  ]
+}
