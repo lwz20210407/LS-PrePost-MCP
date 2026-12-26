@@ -66,7 +66,7 @@
 |---|---|---|
 | M1 基础能力 | I01/I03/I04 保证批处理失败可定位、会话不误重放。A05 区分原生宏与 cfile 展开。I05/A10 已[复验英文自然句与历史题](decisions/evidence/a10-english-prose-refresh/report.md)，继续复核外置 API、指南检索的独立命中率 | 4.13 主验证、4.12 补充、4.11 无图形和 4.10 子集分列。五个真实宏验证批处理和会话。调优前冻结独立题集，报告 Top-3 命中和出处。A08 已有 30 个配方含各自 L2，见[配方复核](decisions/evidence/a08-base-recheck/report.md) |
 | M2 后处理 | Q01 确认结果身份和时间，Q03 提取场量，再以同一状态、层和单位核对 Q02 云图。Q05–Q07、Q12 串起力、位移与能量。[两库能量核对](decisions/evidence/q06-energy-pair/report.md)逐时刻比较 GLSTAT 与 MATSUM 的打印精度区间。[位移与截面力](decisions/evidence/q06-section-relation/report.md)可检查同一算例的输出时间差异并显式选择插值，[G04 配对单元识别](decisions/evidence/g04-paired-identify/report.md)核对几何与场量。G01、Q09 核对视图和动画 | 数值与原生读回对照，缺失量保留未知。I09 的八个参考解仅供判分，需另做真实 Agent 评测 |
-| M3 前处理 | [参考与变形选区对照](decisions/evidence/g03-selector-states/report.md)可传入 Q05。P01/P09 只读检查 → P02 按字段编辑 → P11 另存重开。再覆盖材料、集合、载荷、接触、[大网格节点合并与重编号](decisions/evidence/p08-large/report.md)、控制卡和运动副 | 未改文件逐字节保持，错误引用可定位，验证真实重开后的实体与物理归属。P06 用有穿透和无穿透的模型分别验证 |
+| M3 前处理 | [参考与变形选区对照](decisions/evidence/g03-selector-states/report.md)可传入 Q05。[P01 模型清单和部件定位](decisions/evidence/p01-scale/report.md)、P09 只读检查 → P02 按字段编辑 → P11 另存重开。再覆盖材料、集合、载荷、接触、[大网格节点合并与重编号](decisions/evidence/p08-large/report.md)、控制卡和运动副 | 未改文件逐字节保持，错误引用可定位，验证真实重开后的实体与物理归属。P06 用有穿透和无穿透的模型分别验证 |
 | M4 自动化与发布 | A07 [测距记录转配方](decisions/evidence/a07-recording/report.md)，A09 [50 组串行参数和续跑](decisions/evidence/a09-recipe-sweep/report.md)。A08 发布前保持至少 30 个配方各有原生用例，补齐旧模板迁移 | 批量执行补原生并发与模型改参，保持失败隔离、续跑和逐组可追踪。I09 已有四道[自动化题及判分反例](../tests/test_l3_auto.py)，待按原标准做 20 题双 Agent 评测 |
 
 每批只针对一个可复现问题，记录旧版本失败、新版本结果和受影响的原生证据。PR 最新提交须通过五项 CI，改为 `done` 前须按项目约定独立审阅。GUI 与远程断开测试留给用户安排的窗口。v0.6 的新工具、R11 专项和自动派发均不列入首批。

@@ -1,0 +1,180 @@
+"""Host-only P01 model inventory. The shared face has four nodes in common with the solid."""
+
+import asyncio
+import copy
+import json
+
+import pytest
+
+from examples.workflows import model_inventory as mi
+from ls_prepost_mcp.core.contracts import JobResult
+from ls_prepost_mcp.domain.model.operations import inspect_deck
+
+HEAD = """*KEYWORD
+*PART
+cap
+21,33,45
+*PART
+base
+55,72,45
+*MAT_ELASTIC
+45,1,100,.3
+*SECTION_SHELL
+33,16
+1,1,1,1
+*SECTION_SOLID
+72,1
+*INCLUDE
+mesh.k
+*END
+"""
+
+MESH = """*KEYWORD
+*NODE
+1,0,0,0
+2,2,0,0
+3,2,3,0
+4,0,3,0
+5,0,0,4
+6,2,0,4
+7,2,3,4
+8,0,3,4
+*ELEMENT_SHELL
+101,21,5,6,7,8
+*ELEMENT_SOLID
+203,55,1,2,3,4,5,6,7,8
+*SET_NODE_LIST
+42
+5,6,7,8
+*SET_SHELL_LIST
+42
+101
+*END
+"""
+
+
+@pytest.fixture()
+def deck(tmp_path, monkeypatch):
+    pytest.importorskip("ansys.dyna.core")
+    root = tmp_path / "input"
+    root.mkdir()
+    monkeypatch.setenv("LSPP_ALLOWED_ROOTS", str(root))
+    main = root / "assembly.k"
+    (root / "nested").mkdir()
+    main.write_text("*KEYWORD\n*INCLUDE\nnested/body.k\n*END\n", encoding="ascii")
+    (root / "nested/body.k").write_text(HEAD, encoding="ascii")
+    (root / "nested/mesh.k").write_text(MESH, encoding="ascii")
+    return main
+
+
+def test_real_stdio_with_shared_nodes_and_two_include_levels(deck, tmp_path):
+    output = tmp_path / "out"
+    files = mi.snapshot(deck)
+    result = asyncio.run(mi.inventory(deck, output, "compact"))
+    assert result == json.loads((output / "inventory.json").read_bytes())
+    assert result["inputs"] == files == mi.snapshot(deck)
+    assert [(i["file"], i["level"]) for i in files] == [
+        ("assembly.k", 0),
+        ("nested/body.k", 1),
+        ("nested/mesh.k", 2),
+    ]
+    assert files[2]["via"] == dict(file="nested/body.k", line=15)
+    assert result["model_info"]["payload_bytes"] > 0 and result["query_entities"]["seconds"] > 0
+    gl = result["global_inventory"]
+    assert gl["mesh_checked"] is False and gl["elements"] == {"*ELEMENT_SHELL": 1, "*ELEMENT_SOLID": 1}
+    assert [(s["sid"], s["members"]) for s in gl["sets"]] == [(42, 4), (42, 1)]
+    sel = result["selection"]
+    assert sel["all_parts_selected"] and sel["element_counts"] == {"shell": 1, "solid": 1}
+    assert [(x["entity_id"], x["material_id"], x["section_id"], x["node_count"]) for x in sel["parts"]] == [
+        (21, 45, 33, 4),
+        (55, 45, 72, 8),
+    ]
+    assert [x["bounds"] for x in sel["parts"]] == [[[0, 0, 4], [2, 3, 4]], [[0, 0, 0], [2, 3, 4]]]
+    job = output / "work/jobs" / result["receipt"]["job_id"] / "job.json"
+    original = json.loads(job.read_bytes())
+    selector = mi.select({p["pid"]: p for p in gl["parts"]}, {})
+    for field in ("inputs", "parameters", "result"):
+        tampered = {**original, field: None}
+        if field == "inputs":
+            tampered[field] = original[field][:-1]
+        job.write_text(json.dumps(tampered), encoding="ascii")
+        with pytest.raises(ValueError, match="receipt"):
+            mi.receipt(output / "work", JobResult.model_validate(original["result"]), deck, files, selector)
+
+
+def test_scope_does_not_silently_expand(deck):
+    rows = mi.declarations(inspect_deck(str(deck)), deck, mi.snapshot(deck))
+    filt = mi.select(rows["parts"], dict(mid=45, secid=72))
+    assert filt.predicate.ids == (55,)
+    assert mi.select(rows["parts"], dict(pid=21)).predicate.ids == (21,)
+    for criteria in [dict(mid=333), dict(pid=True), dict(id=21), dict(secid=0), dict(pid=55, secid=33)]:
+        with pytest.raises(ValueError):
+            mi.select(rows["parts"], criteria)
+    with pytest.raises(ValueError, match="1000"):
+        mi.select({i + 1: {} for i in range(1001)}, {})
+
+
+def test_incomplete_summary_or_wiring_never_certified(deck):
+    files = mi.snapshot(deck)
+    summary = inspect_deck(str(deck))
+    for change in [
+        lambda d: d["references"].update(unchecked_blocks={"*PART_CONTACT": 1}),
+        lambda d: d["parts"][0].update(mid=500),
+        lambda d: d["include_tree"]["includes"][0].update(line=22),
+        lambda d: d["sets"].pop(),
+        lambda d: d["references"].update(dangling=[{}]),
+        lambda d: d["sets"][0].update(sid=True),
+        lambda d: d["summary"]["warnings"].append("Incomplete"),
+        lambda d: d["elements"].update({"*ELEMENT_BEAM": 1}),
+    ]:
+        changed = copy.deepcopy(summary)
+        change(changed)
+        with pytest.raises(ValueError):
+            mi.declarations(changed, deck, files)
+
+
+def test_selected_counts_do_not_replace_global_counts():
+    rows = {"parts": {21: dict(pid=21, mid=45, secid=33), 55: dict(pid=55, mid=45, secid=72)}}
+    one = dict(
+        entity_type="part",
+        entity_id=21,
+        material_id=45,
+        section_id=33,
+        node_count=4,
+        element_counts={"shell": 1, "solid": 0},
+        bounds=[[0, 0, 4], [2, 3, 4]],
+    )
+    data = dict(
+        entity_type="part",
+        entities=[one],
+        source_kind="keyword",
+        configuration="reference",
+        coordinate_units="model length",
+        count=1,
+        state=None,
+    )
+    totals = {"*ELEMENT_SOLID": 1, "*ELEMENT_SHELL": 1}
+    assert mi.reconcile(data, rows, (21,), totals)["all_parts_selected"] is False
+    with pytest.raises(ValueError, match="global counts"):
+        mi.reconcile(data, dict(parts={21: rows["parts"][21]}), (21,), totals)
+    for bad in (
+        dict(material_id=3),
+        dict(section_id=True),
+        dict(node_count=0),
+        dict(entity_id=22),
+        dict(bounds=[[0, 0, 4], [2, 3, float("inf")]]),
+        dict(element_counts={"shell": 2, "solid": 0}),
+    ):
+        with pytest.raises(ValueError):
+            mi.reconcile(dict(data, entities=[{**one, **bad}]), rows, (21,), totals)
+
+
+def test_unreadable_tree_and_existing_output(deck, tmp_path):
+    dest = tmp_path / "out"
+    dest.mkdir()
+    with pytest.raises(FileExistsError):
+        asyncio.run(mi.inventory(deck, dest))
+    deck.write_text("*KEYWORD\n*INCLUDE\nmissing.k\n*END\n")
+    with pytest.raises(ValueError):
+        asyncio.run(mi.inventory(deck, tmp_path / "absent"))
+    assert not (tmp_path / "absent").exists()

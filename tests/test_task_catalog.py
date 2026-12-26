@@ -14,7 +14,10 @@ from validate_tasks import validate  # noqa: E402
 @pytest.mark.parametrize(
     "mutation,fragment",
     [
-        (lambda c: c["tasks"][0].update(status="done"), "evidence"),
+        # Provide the defect explicitly. A partial task may already carry evidence.
+        (lambda c: c["tasks"][0].update(status="done", evidence=[]), "done requires evidence path"),
+        (lambda c: (c["tasks"][0].update(status="done"), c["tasks"][0].pop("evidence", None)),
+         "done requires evidence path"),
         (lambda c: c["tasks"][0].update(existing=["not_a_tool"]), "unregistered"),
         (lambda c: c["tasks"][0].update(depends_on=["MISSING"]), "dependency"),
         (lambda c: c["tasks"][0].update(id=c["tasks"][1]["id"]), "unique"),
