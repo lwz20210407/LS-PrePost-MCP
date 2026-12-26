@@ -12,6 +12,7 @@ import math
 import os
 import re
 import sys
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 import numpy as np
@@ -59,7 +60,8 @@ def reference(model, start_id, end_id):
 async def discover(session, profile, params):
     hits = await call(session, profile, "find_recipe", task_id="A08", channel="scl", limit=50)
     identities = {}
-    for name in HEADERS:
+    for name in params:
+        require(re.fullmatch(r"[a-z][a-z0-9_]{0,79}", name), "Expected a bundled recipe ID")
         spec, _, _, identity = load_recipe(RECIPES / name / "recipe.yaml")
         match, = [row for row in hits if row["id"] == name]
         require(match == dict(spec.model_dump(mode="json"), reference=name, tier="T2"),
@@ -114,14 +116,18 @@ def verify(data, name, params, identity, work, ref):
                 file_version=recipe["installed_profile"]["file_version"], row=check_csv(name, raw, ref))
 
 
-async def run(model, start_id, end_id, output, profile, executable):
+def checked_inputs(model, output, profile, executable):
     require(profile in ("full", "compact") and executable and executable.is_file(),
             "Select full or compact and provide --native-executable")
     roots = tuple(Path(v) for v in os.getenv("LSPP_ALLOWED_ROOTS", "").split(os.pathsep) if v)
     root_guard(roots or (model.absolute().parent,))(model.absolute())
     model, output = model.resolve(strict=True), output.resolve()
     require(model.is_file() and os.pathsep not in str(model.parent), "Expected one local keyword model")
-    ref = reference(model, start_id, end_id)
+    return model, output
+
+
+@asynccontextmanager
+async def mesh_session(model, output, profile, executable):
     output.mkdir(parents=True, exist_ok=False)
     work = output / "work"
     env = dict(os.environ, LSPP_WORKSPACE=str(work), LSPP_ALLOWED_ROOTS=str(model.parent),
@@ -130,10 +136,17 @@ async def run(model, start_id, end_id, output, profile, executable):
     env.pop("LSPP_EXECUTABLES", None)
     host = StdioServerParameters(command=sys.executable, args=["-B", "-m", "ls_prepost_mcp.server"],
                                  cwd=str(output), env=env)
-    params = dict(mesh_bounds={}, node_distance=dict(start_id=start_id, end_id=end_id))
-    jobs = {}
     async with stdio_client(host) as (reader, writer), ClientSession(reader, writer) as session:
         await session.initialize()
+        yield session, work
+
+
+async def run(model, start_id, end_id, output, profile, executable):
+    model, output = checked_inputs(model, output, profile, executable)
+    ref = reference(model, start_id, end_id)
+    params = dict(mesh_bounds={}, node_distance=dict(start_id=start_id, end_id=end_id))
+    jobs = {}
+    async with mesh_session(model, output, profile, executable) as (session, work):
         identities = await discover(session, profile, params)
         for name, values in params.items():
             require(digest(model) == ref["model_sha256"], "Keyword model changed")

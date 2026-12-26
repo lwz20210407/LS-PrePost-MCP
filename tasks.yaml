@@ -1007,8 +1007,8 @@ tasks:
     status: partial
     existing: [create_native_macro, run_native_macro, list_installation_assets, describe_installed_template, instantiate_installed_template, apply_keyword_filter]
     gaps:
-      - 七个内置配方有 L2，新增节点包围盒及两点距离。距 v0.5 至少三十个还差二十三个，安装过滤器和模板的全量归并尚未完成
-    evidence: [src/ls_prepost_mcp/automation/recipes.py, tests/test_recipes_native.py, docs/decisions/evidence/a08/report.md, docs/decisions/evidence/a10-engineering-workflows/report.md, tests/test_measure_recipes_native.py, docs/decisions/evidence/a08-measurements/report.md]
+      - 十三个内置配方有 L2，新增六个部件与集合查询。距 v0.5 至少三十个还差十七个，安装过滤器和模板的全量归并尚未完成
+    evidence: [src/ls_prepost_mcp/automation/recipes.py, tests/test_recipes_native.py, docs/decisions/evidence/a08/report.md, docs/decisions/evidence/a10-engineering-workflows/report.md, tests/test_measure_recipes_native.py, docs/decisions/evidence/a08-measurements/report.md, tests/test_part_set_recipes.py, examples/workflows/measure_selection.py, docs/decisions/evidence/a08-part-sets/report.md]
     acceptance:
       - recipe.yaml 规范：名称、任务 ID、通道、参数 schema、输出合同、versions_verified、L2 用例
       - find_recipe 按关键词 / 任务 ID / 通道检索；run_recipe 校验参数后执行

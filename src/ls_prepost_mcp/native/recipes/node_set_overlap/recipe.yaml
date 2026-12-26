@@ -1,0 +1,39 @@
+schema_version: 1
+id: node_set_overlap
+name: 节点集交集 / Node set overlap
+task_id: A08
+channel: scl
+template: template.scl
+description: 比较两个非空节点集，计算交集、并集、各自独有节点数。检查重复约束的候选范围。Node set intersection and union.
+parameters:
+  type: object
+  additionalProperties: false
+  properties:
+    first_id: {type: integer, minimum: 1, maximum: 2000000000}
+    second_id: {type: integer, minimum: 1, maximum: 2000000000}
+  required: [first_id,second_id]
+outputs:
+  - {name: overlap.csv, kind: csv}
+versions_verified: [4.10.0.1, 4.11.0.1, 4.12.0.1, 4.13.0.1]
+l2_case: tests/test_part_set_recipes.py::test_part_set_native[node_set_overlap]
+execution_modes:
+  c_nographics:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+    evidence: docs/decisions/evidence/a08-part-sets/report.md
+  runc:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+    evidence: docs/decisions/evidence/a08-part-sets/report.md
+requires_model: true
+contexts: [batch]
+tags: [intersection, overlap, 节点集交集, 集合重叠, 节点集重叠]
+input_kind: keyword

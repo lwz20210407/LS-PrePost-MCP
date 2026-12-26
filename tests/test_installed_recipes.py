@@ -83,9 +83,10 @@ def test_discovery_schema_filters_defaults_and_all_catalog_items(installed):
     assert values["properties"]["DOUBLE"]["expression"] == "T*2"
     assert values["properties"]["DOUBLE"]["default"] == 20
     assert original["parameters"]["properties"]["native_check"]["default"] is False
-    assert len(service.find_recipe()) == 7
+    bundled = service.find_recipe(limit=50)
+    assert len(bundled) >= 13
     all_rows = service.find_recipe(task_id="A08", include_candidates=True, limit=50)
-    assert len(all_rows) == 15
+    assert len(all_rows) == len(bundled) + 8
     assert not service.find_recipe("installed", task_id="A01", include_candidates=True)
     for channel in ("cfile", "scl", "python", "command"):
         assert not service.find_recipe("installed", channel=channel, include_candidates=True)
@@ -99,12 +100,13 @@ def test_no_installation_keeps_bundled_and_legacy_queries(tmp_path, monkeypatch)
     monkeypatch.delenv("LSPP_TEMPLATE_ROOT", raising=False)
     monkeypatch.setattr(Settings, "native_executable", lambda *a: pytest.fail("must not probe"))
     service = Service(Settings(tmp_path))
-    assert len(service.find_recipe()) == 7
+    expected = {row["id"] for row in service.find_recipe(limit=50)}
+    assert len(expected) >= 13
     with pytest.warns(RuntimeWarning, match="not configured"):
         found = service.find_recipe(include_candidates=True, limit=50)
         bundled = [row for row in found if not row["id"].startswith("model:")]
-        assert len(bundled) == 7
-        assert {row["id"] for row in bundled} == {row["id"] for row in service.find_recipe()}
+        assert len(bundled) == len(expected)
+        assert {row["id"] for row in bundled} == expected
         assert any(row["id"].startswith("model:") and row["backend"] == "keyword" for row in found)
     old = service.create_native_macro("legacy", "cfile", "mesh {{width}}", {"width": 2})
     with pytest.warns(RuntimeWarning, match="not configured"):
@@ -112,7 +114,7 @@ def test_no_installation_keeps_bundled_and_legacy_queries(tmp_path, monkeypatch)
     monkeypatch.setenv("LSPP_TEMPLATE_ROOT", str(tmp_path / "absent"))
     with pytest.warns(RuntimeWarning, match="no supported catalog paths"):
         found = service.find_recipe(include_candidates=True, limit=50)
-        assert len([row for row in found if not row["id"].startswith("model:")]) == 8
+        assert len([row for row in found if not row["id"].startswith("model:")]) == len(expected) + 1
 
 
 @pytest.mark.parametrize("parameters", [
