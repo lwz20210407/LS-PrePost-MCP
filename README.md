@@ -30,11 +30,28 @@
 
 ## 🖼️ 1. 原生图集
 
-**[网格与装配](#mesh)　·　[变形与场量](#contours)　·　[部件筛选](#parts)　·　[时程曲线](#xyplot)**
+**[整车与航空航天](#systems)　·　[网格与装配](#mesh)　·　[变形与场量](#contours)　·　[部件筛选](#parts)　·　[时程曲线](#xyplot)**
+
+<a id="systems"></a>
+
+### 1.1 整车与航空航天
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/yaris.png"><img src="docs/images/gallery/yaris.png" width="100%" alt="Toyota Yaris · NCAC 整车模型，917 个部件"></a><br><sub>Toyota Yaris · NCAC 整车模型，917 个部件</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/airliner.png"><img src="docs/images/gallery/airliner.png" width="100%" alt="双发客机 · 后掠翼、翼梢小翼与发动机短舱"></a><br><sub>双发客机 · 后掠翼、翼梢小翼与发动机短舱</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/satellite.png"><img src="docs/images/gallery/satellite.png" width="100%" alt="通信卫星 · 双侧太阳翼、反射面与馈源"></a><br><sub>通信卫星 · 双侧太阳翼、反射面与馈源</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/turbofan.png"><img src="docs/images/gallery/turbofan.png" width="100%" alt="涡扇发动机 · 剖开机匣查看多级叶栅"></a><br><sub>涡扇发动机 · 剖开机匣查看多级叶栅</sub></td>
+</tr>
+</table>
+
+[整车模型来源](#vehicles)　·　[装配与部件检查](#pre)　·　[按模型批量导图](#native)
 
 <a id="mesh"></a>
 
-### 1.1 网格与装配
+### 1.2 网格与装配
 
 <table>
 <tr>
@@ -56,7 +73,7 @@
 
 <a id="contours"></a>
 
-### 1.2 变形与场量
+### 1.3 变形与场量
 
 左列是模型，右列是对应的 `d3plot` 云图。各算例使用独立色标和原始单位。
 
@@ -77,7 +94,7 @@
 
 <a id="parts"></a>
 
-### 1.3 按部件查看位移和壳厚
+### 1.4 按部件查看位移和壳厚
 
 螺栓搭接算例的第 102 态，哪一个节点的位移最大？哪一个壳单元最薄？
 
@@ -92,7 +109,7 @@ Part 10 的最大合位移约为 **4.02621**，位于节点 **101316**。Part 20
 
 <a id="xyplot"></a>
 
-### 1.4 能量与载荷时程
+### 1.5 能量与载荷时程
 
 双层结构 FE01 压溃时，动能下降，内能上升。对照两面刚性墙的法向力曲线，可以看到两侧开始受力的时刻不同。
 
@@ -108,11 +125,11 @@ Part 10 的最大合位移约为 **4.02621**，位于节点 **101316**。Part 20
 <a id="sources"></a>
 
 <details>
-<summary><b>查看图集的输入文件、来源与导出方式</b></summary>
+<summary><b>查看网格、场量和时程数据的来源</b></summary>
 
 | 图组 | 模型或数据来源 | 原生操作 |
 |---|---|---|
-| 叶轮、减振器、弯管、夹层板 | 为本页编写的四套几何与网格示例，未求解 | 4.13、4.14 · 读取 K 文件，旋转、缩放和导出 PNG |
+| 叶轮、减振器、弯管、夹层板 | 原创网格示例 | 4.13、4.14 · 读取 K 文件，旋转、缩放和导出 PNG |
 | 帽形梁三点弯曲 | [Renumics / mesh2vec · Hatprofile.k 与 HAT.d3plot](https://github.com/Renumics/mesh2vec/tree/4b4b95ea465ea33a853728947fb34d374f5181e9/data/hat) · [MIT](https://github.com/Renumics/mesh2vec/blob/4b4b95ea465ea33a853728947fb34d374f5181e9/LICENSE) © 2023 Renumics | 4.13 · 初始装配、合位移 |
 | 螺栓搭接与部件筛选 | [editOpeniGame · Bolt_B_Explicit](https://github.com/9AE52/editOpeniGame/tree/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit) · [许可](https://github.com/9AE52/editOpeniGame/blob/8e89e01394267a2b18dc314cc3b01461c5735839/LICENSE) | 4.13、4.14 · 装配、应变与壳厚，另有 4.14 开发版 `render_fringe` 分部件场图 |
 | 壳与实体对照 | [lasso-python · d3plot_solid_int](https://github.com/open-lasso-python/lasso-python/tree/3ceef6c7a8700afa03c6ffb852dd42d6a12bf676/test/test_data/d3plot_solid_int) · [许可](https://github.com/open-lasso-python/lasso-python/blob/3ceef6c7a8700afa03c6ffb852dd42d6a12bf676/LICENSE.md) © 2022 lasso-open-source | 4.13 · 变形和 Z 向位移 |
@@ -129,14 +146,18 @@ Part 10 的最大合位移约为 **4.02621**，位于节点 **101316**。Part 20
 LS-PrePost-MCP 是一套面向 LS-DYNA 的本地前后处理工具。通过 [MCP](https://modelcontextprotocol.io/) 接入 AI 助手后，可以用自然语言描述任务，由助手调用关键字工具、结果读取器或本机 LS-PrePost。你可以直接打开生成的 K 文件、CSV、曲线和图像，也可以从命令行重复执行同一操作。
 
 > [!TIP]
-> **只有 K 文件？** 从[双壳板示例](#quick)开始，不安装 LS-PrePost 也能完成第一次模型检查和编辑。
+> **只有 K 文件？** 从[建集示例](#quick)开始，不安装 LS-PrePost 也能完成第一次模型检查和编辑。
 >
 > **已经有结果文件？** 直接看[结果提取](#post)。需要原生视图、脚本或会话时，再[配置 LS-PrePost](#native)。
 
 <table>
 <tr>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/spring-mesh.png"><img src="docs/images/gallery/spring-mesh.png" width="100%" alt="弹簧减振器 · 单独显示螺旋弹簧的实体网格"></a><br><sub>弹簧减振器 · 单独显示螺旋弹簧的实体网格</sub></td>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/core-mesh.png"><img src="docs/images/gallery/core-mesh.png" width="100%" alt="蜂窝夹层板 · 隐藏上下两块面板，查看芯层壳网格"></a><br><sub>蜂窝夹层板 · 隐藏上下两块面板，查看芯层壳网格</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/offshore-wind.png"><img src="docs/images/gallery/offshore-wind.png" width="100%" alt="海上风电场 · 三台风机与导管架基础"></a><br><sub>海上风电场 · 三台风机与导管架基础</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/platform.png"><img src="docs/images/gallery/platform.png" width="100%" alt="半潜式平台 · 井架、甲板与双浮筒"></a><br><sub>半潜式平台 · 井架、甲板与双浮筒</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/radio-telescope.png"><img src="docs/images/gallery/radio-telescope.png" width="100%" alt="射电望远镜 · 反射面与馈源支架"></a><br><sub>射电望远镜 · 反射面与馈源支架</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/cooling-towers.png"><img src="docs/images/gallery/cooling-towers.png" width="100%" alt="电厂 · 双曲线冷却塔与厂房"></a><br><sub>电厂 · 双曲线冷却塔与厂房</sub></td>
 </tr>
 </table>
 
@@ -162,16 +183,20 @@ LS-PrePost-MCP 是一套面向 LS-DYNA 的本地前后处理工具。通过 [MCP
 
 ### 3.1 前处理 · 按几何位置建立节点集
 
-在装配中，先按 Part 分离要检查的几何，再按位置建立节点集。例如，叶轮的轮毂和叶片可以分别查看。
+机身上有多道环框，隧道里有多环管片。只按坐标选点，很容易把相邻部件的节点一并选中。先用 `model_info` 查清部件编号，再限定选点范围。
 
 <table>
 <tr>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/impeller-hub.png"><img src="docs/images/gallery/impeller-hub.png" width="100%" alt="Part 2 · 轮毂的径向网格"></a><br><sub>Part 2 · 轮毂的径向网格</sub></td>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/impeller-vanes.png"><img src="docs/images/gallery/impeller-vanes.png" width="100%" alt="Part 3 · 沿圆周分布的 12 片叶片"></a><br><sub>Part 3 · 沿圆周分布的 12 片叶片</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/fuselage.png"><img src="docs/images/gallery/fuselage.png" width="100%" alt="机身舱段 · 环框、纵梁与地板"></a><br><sub>机身舱段 · 环框、纵梁与地板</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/tunnel.png"><img src="docs/images/gallery/tunnel.png" width="100%" alt="盾构隧道 · 错缝拼装的管片与仰拱"></a><br><sub>盾构隧道 · 错缝拼装的管片与仰拱</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/roller-bearing.png"><img src="docs/images/gallery/roller-bearing.png" width="100%" alt="圆柱滚子轴承 · 内外圈与滚子"></a><br><sub>圆柱滚子轴承 · 内外圈与滚子</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/brake-rotor.png"><img src="docs/images/gallery/brake-rotor.png" width="100%" alt="通风制动盘 · 两侧摩擦面之间的散热通道"></a><br><sub>通风制动盘 · 两侧摩擦面之间的散热通道</sub></td>
 </tr>
 </table>
 
-下面用两块共边壳板演示如何选点和建集。
+**怎样确认选中的是两侧共用的节点？** 下面用一个只有 6 个节点的模型逐项核对。
 
 > 检查这份 K 文件，找到两块壳板在 X = 0 平面上的公共边。把这条边的节点建成 61 号节点集，另存模型，检查集合成员和引用。原文件不要改动。
 
@@ -205,10 +230,12 @@ LS-PrePost-MCP 是一套面向 LS-DYNA 的本地前后处理工具。通过 [MCP
 
 日常后处理常遇到三种输入。`d3plot` 保存各状态的模型与场量，`binout` 和 ASCII 文件保存已请求输出的数据库记录。拿到结果目录时，先确认实际写出了哪些量，再选取实体和分量。
 
+以头盔试验数据为例，跌落工况从 `nodout` 读取测点的三个加速度分量。摆锤工况从两份 `secforc` 读取上颈部截面的合力矩，按各自的时间列绘图。
+
 <table>
 <tr>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/joint-uz.png"><img src="docs/images/gallery/joint-uz.png" width="100%" alt="螺栓搭接 · Part 20 的 Z 向位移"></a><br><sub>螺栓搭接 · Part 20 的 Z 向位移</sub></td>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/joint-plastic.png"><img src="docs/images/gallery/joint-plastic.png" width="100%" alt="同一部件第 102 态 · 孔边等效塑性应变"></a><br><sub>同一部件第 102 态 · 孔边等效塑性应变</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/head-acceleration.png"><img src="docs/images/gallery/head-acceleration.png" width="100%" alt="头模跌落 · X、Y、Z 三向加速度"></a><br><sub>头模跌落 · X、Y、Z 三向加速度</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/neck-moment.png"><img src="docs/images/gallery/neck-moment.png" width="100%" alt="摆锤试验 · 两个工况下的上颈部截面合力矩"></a><br><sub>摆锤试验 · 两个工况下的上颈部截面合力矩</sub></td>
 </tr>
 </table>
 
@@ -255,12 +282,12 @@ LS-PrePost-MCP 是一套面向 LS-DYNA 的本地前后处理工具。通过 [MCP
 
 > 先列出这个脚本需要的模型、参数和输出文件。确认后在独立进程执行，检查导出的文件能否读回。保留命令、日志和失败原因。
 
-例如，保持视角和位移分量不变，把三点弯曲模型的状态号从 2 改成 3，分别导出两张图。比较数值时要看各自的色标。
+例如，给一组 K 文件批量导出装配图。把打开模型、设置背景、调整视角、居中和导出 PNG 写成命令流。每次换模型时重新居中，再按结构的长宽比调整缩放，检查船艏和起重机前臂是否完整。
 
 <table>
 <tr>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/bend-s2.png"><img src="docs/images/gallery/bend-s2.png" width="100%" alt="第 2 态 · 压辊下方的 Z 向位移"></a><br><sub>第 2 态 · 压辊下方的 Z 向位移</sub></td>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/bend-s3.png"><img src="docs/images/gallery/bend-s3.png" width="100%" alt="第 3 态 · 继续下压后的 Z 向位移"></a><br><sub>第 3 态 · 继续下压后的 Z 向位移</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/container-ship.png"><img src="docs/images/gallery/container-ship.png" width="100%" alt="集装箱船 · 船体、货舱与上层建筑"></a><br><sub>集装箱船 · 船体、货舱与上层建筑</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/port-crane.png"><img src="docs/images/gallery/port-crane.png" width="100%" alt="码头岸桥 · 门架、前伸臂与吊具"></a><br><sub>码头岸桥 · 门架、前伸臂与吊具</sub></td>
 </tr>
 </table>
 
@@ -293,14 +320,16 @@ uv run --no-sync lspp probe_scl --json $request
 
 ## 🚀 4. 快速开始
 
-用两块壳板练习从读取模型到建立节点集的完整流程。两块板在 X = 0 处共边，目标是把这条边上的两个节点写入集合 61。
+拿到铁路模型后，可以先列出钢轨、轨枕或轮对所在的部件，再按坐标选择节点。开始编辑前，记下原有的集合编号，给新集合留出独立编号。
 
 <table>
 <tr>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/two-panels.png"><img src="docs/images/gallery/two-panels.png" width="100%" alt="初始模型俯视图 · 左侧为 Part 7，右侧为 Part 9"></a><br><sub>初始模型俯视图 · 左侧为 Part 7，右侧为 Part 9</sub></td>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/panels-identified.png"><img src="docs/images/gallery/panels-identified.png" width="100%" alt="另存并重开 · 公共边端点为节点 23 和 37"></a><br><sub>另存并重开 · 公共边端点为节点 23 和 37</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/rails.png"><img src="docs/images/gallery/rails.png" width="100%" alt="曲线高架轨道 · 钢轨、扣件与轨枕"></a><br><sub>曲线高架轨道 · 钢轨、扣件与轨枕</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/rail-tanker.png"><img src="docs/images/gallery/rail-tanker.png" width="100%" alt="铁路罐车 · 罐体、底架与轮对"></a><br><sub>铁路罐车 · 罐体、底架与轮对</sub></td>
 </tr>
 </table>
+
+以下命令使用可以直接生成的双壳板模型。两块板在 X = 0 处共边，目标是把这条边的两个节点写入集合 61。
 
 只需 Git、Python 3.11+ 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。以下命令在同一个 PowerShell 7.3 或更高版本终端中执行。使用自己的 K 文件时，请按模型实际位置和已有集合编号调整选区与 SID。
 
@@ -410,12 +439,16 @@ $before -eq (Get-FileHash -LiteralPath $model).Hash
 
 ## 🤖 5. 接入 AI 助手
 
-> 打开弯管模型，分别显示弯管本体和两端法兰，保留网格线，按部件名称导出图片。
+> 打开工作目录里的四份装配模型，按部件列出名称、编号和单元数。每份模型各导出一张装配图，图名沿用输入文件名。保留原文件。
 
 <table>
 <tr>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/elbow-body.png"><img src="docs/images/gallery/elbow-body.png" width="100%" alt="Part 1 · 弯管本体"></a><br><sub>Part 1 · 弯管本体</sub></td>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/elbow-flanges.png"><img src="docs/images/gallery/elbow-flanges.png" width="100%" alt="Part 4 · 两端法兰"></a><br><sub>Part 4 · 两端法兰</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/chain-drive.png"><img src="docs/images/gallery/chain-drive.png" width="100%" alt="滚子链传动 · 链轮、销轴与内外链板"></a><br><sub>滚子链传动 · 链轮、销轴与内外链板</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/cranktrain.png"><img src="docs/images/gallery/cranktrain.png" width="100%" alt="四缸曲柄连杆机构 · 活塞、连杆与飞轮"></a><br><sub>四缸曲柄连杆机构 · 活塞、连杆与飞轮</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/universal-joint.png"><img src="docs/images/gallery/universal-joint.png" width="100%" alt="十字轴万向节 · 两根花键轴夹角 24°"></a><br><sub>十字轴万向节 · 两根花键轴夹角 24°</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/lift.png"><img src="docs/images/gallery/lift.png" width="100%" alt="双级剪式升降台 · 液压缸与交叉支臂"></a><br><sub>双级剪式升降台 · 液压缸与交叉支臂</sub></td>
 </tr>
 </table>
 
@@ -475,16 +508,18 @@ $before -eq (Get-FileHash -LiteralPath $model).Hash
 
 <a id="impact"></a>
 
-## 📂 6. 结果复核 · 用 d3plot 核对场量与时程
+## 📂 6. 结果复核 · 能量、场量与时程
 
-同一算例可以按状态比较应力分布，也可以固定一个单元提取时程。下图比较 X 向正应力，后面的命令则用六个应力分量计算 von Mises 等效应力。
+比较不同工况时，先核对时间列和能量项。下图左侧是一次跌落过程中动能、内能与总能量的变化，右侧是三个吸能器工况的内能。两组数据分别来自各自的 `glstat`。
 
 <table>
 <tr>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/sx-s5.png"><img src="docs/images/gallery/sx-s5.png" width="100%" alt="第 5 态 · X 向正应力"></a><br><sub>第 5 态 · X 向正应力</sub></td>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/sx-s16.png"><img src="docs/images/gallery/sx-s16.png" width="100%" alt="第 16 态 · X 向正应力"></a><br><sub>第 16 态 · X 向正应力</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/drop-energy.png"><img src="docs/images/gallery/drop-energy.png" width="100%" alt="刚性块跌落 · 动能、内能和总能量"></a><br><sub>刚性块跌落 · 动能、内能和总能量</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/absorber-energy.png"><img src="docs/images/gallery/absorber-energy.png" width="100%" alt="嵌套式吸能器 · 三个工况的内能"></a><br><sub>嵌套式吸能器 · 三个工况的内能</sub></td>
 </tr>
 </table>
+
+要定位局部峰值，可以从 `d3plot` 提取某一状态的单元场，再按单元编号查时程。下面给出[第 3.2 节](#post)中单元 1722 的复核命令。
 
 <details>
 <summary><b>下载公开样本，运行场数据与时程提取命令</b></summary>
@@ -570,12 +605,13 @@ Get-Content -LiteralPath $curve.artifacts[0].path -Tail 2
 
 主要原生验证环境是 Windows LS-PrePost 4.13.4。4.10 和 4.8 的已验证子集见[兼容性记录](docs/COMPATIBILITY.md)。具体功能的验证范围见各算例记录。
 
-以螺栓搭接模型为例，两个版本都读取了第 102 态的 Part 20 壳厚度。4.14 这次导出没有显示色标，定量复核请查看[带极值标注的部件图](#parts)。
+以下三套模型都在 4.10.11、4.11、4.12、4.13 和 4.14 上完成了 K 文件读取、视图调整与 PNG 导出。**4.11 使用开发分支验证，主分支会在启动前拒绝该版本。** 这组测试只覆盖批处理出图。各版本的默认背景、网格线和色标可能不同。
 
 <table>
 <tr>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/thickness-413.png"><img src="docs/images/gallery/thickness-413.png" width="100%" alt="LS-PrePost 4.13 · 壳厚度与色标"></a><br><sub>LS-PrePost 4.13 · 壳厚度与色标</sub></td>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/thickness-414.png"><img src="docs/images/gallery/thickness-414.png" width="100%" alt="LS-PrePost 4.14 · 同一部件、同一状态"></a><br><sub>LS-PrePost 4.14 · 同一部件、同一状态</sub></td>
+<td width="33%" align="center" valign="top"><a href="docs/images/gallery/helical-gears.png"><img src="docs/images/gallery/helical-gears.png" width="100%" alt="斜齿轮副 · 相反的螺旋方向"></a><br><sub>斜齿轮副 · 相反的螺旋方向</sub></td>
+<td width="33%" align="center" valign="top"><a href="docs/images/gallery/robot.png"><img src="docs/images/gallery/robot.png" width="100%" alt="六轴机械臂 · 回转底座与末端夹爪"></a><br><sub>六轴机械臂 · 回转底座与末端夹爪</sub></td>
+<td width="33%" align="center" valign="top"><a href="docs/images/gallery/dam.png"><img src="docs/images/gallery/dam.png" width="100%" alt="双曲拱坝 · 泄洪通道与消力池"></a><br><sub>双曲拱坝 · 泄洪通道与消力池</sub></td>
 </tr>
 </table>
 
@@ -587,16 +623,26 @@ Get-Content -LiteralPath $curve.artifacts[0].path -Tail 2
 
 ### 8.1 为什么同一位置在两张图里颜色不同？
 
-模型视图里的颜色可以区分部件，云图里的颜色则由所选物理量和色标决定。下面两张图分别显示初始装配和加载后单块板的应力。
+左图按部件着色，右图按第 3 态的合位移着色。要读出某一点的位移，先确认状态号和场量，再用原始节点编号查询。
 
 <table>
 <tr>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/joint-initial.png"><img src="docs/images/gallery/joint-initial.png" width="100%" alt="初始装配 · 按 Part 着色"></a><br><sub>初始装配 · 按 Part 着色</sub></td>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/joint-sx.png"><img src="docs/images/gallery/joint-sx.png" width="100%" alt="第 102 态 · Part 20 按 X 向正应力着色"></a><br><sub>第 102 态 · Part 20 按 X 向正应力着色</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/ventricle.png"><img src="docs/images/gallery/ventricle.png" width="100%" alt="左心室模型 · 初始构形与部件分区"></a><br><sub>左心室模型 · 初始构形与部件分区</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/ventricle-disp.png"><img src="docs/images/gallery/ventricle-disp.png" width="100%" alt="同一模型 · 第 3 态合位移"></a><br><sub>同一模型 · 第 3 态合位移</sub></td>
 </tr>
 </table>
 
-### 8.2 安装、运行与文件保护
+### 8.2 能从位移云图判断总能量的变化吗？
+
+合位移描述节点相对于初始位置的移动。要查看整个模型的能量变化，需读取相应的时程数据库。这个左心室算例同时提供了 `d3plot` 和 `binout`。
+
+<table>
+<tr>
+<td width="100%" align="center" valign="top"><a href="docs/images/gallery/cardiac-energy.png"><img src="docs/images/gallery/cardiac-energy.png" width="100%" alt="左心室模型 · 从 binout 读取的内能和总能量"></a><br><sub>左心室模型 · 从 binout 读取的内能和总能量</sub></td>
+</tr>
+</table>
+
+### 8.3 安装、运行与文件保护
 
 <details>
 <summary><b>哪些任务可以不安装 LS-PrePost？</b></summary>
@@ -637,11 +683,22 @@ Get-Content -LiteralPath $curve.artifacts[0].path -Tail 2
 
 ## 📚 9. 开发文档与进度
 
-从三点弯曲模型的初始构形出发，可以对照[网格和合位移](#contours)，或查看[按状态导图](#native)的操作。
+检查结构模型时，可以从部件清单入手，按节点和单元编号核对连接关系。下表列出了工具参数、工作流示例与验证记录。
 
-<p align="center">
-<a href="docs/images/gallery/bending-initial.png"><img src="docs/images/gallery/bending-initial.png" width="72%" alt="Renumics HAT · 第 1 态的压辊、帽形梁与支承辊"></a><br><sub>Renumics HAT · 第 1 态的压辊、帽形梁与支承辊</sub>
-</p>
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/cable-bridge.png"><img src="docs/images/gallery/cable-bridge.png" width="100%" alt="双塔斜拉桥 · 桥面、索塔与双索面"></a><br><sub>双塔斜拉桥 · 桥面、索塔与双索面</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/piled-road.png"><img src="docs/images/gallery/piled-road.png" width="100%" alt="桩承式路堤 · 路面分层与桩基"></a><br><sub>桩承式路堤 · 路面分层与桩基</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/office-frame.png"><img src="docs/images/gallery/office-frame.png" width="100%" alt="退台式框架 · 楼板、楼梯与电梯井"></a><br><sub>退台式框架 · 楼板、楼梯与电梯井</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/transmission-tower.png"><img src="docs/images/gallery/transmission-tower.png" width="100%" alt="双回路输电塔 · 格构塔身与绝缘子串"></a><br><sub>双回路输电塔 · 格构塔身与绝缘子串</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/dome.png"><img src="docs/images/gallery/dome.png" width="100%" alt="空间网架穹顶 · 环梁与三角网格"></a><br><sub>空间网架穹顶 · 环梁与三角网格</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/observation-wheel.png"><img src="docs/images/gallery/observation-wheel.png" width="100%" alt="摩天轮 · 双环桁架、轮辐与座舱"></a><br><sub>摩天轮 · 双环桁架、轮辐与座舱</sub></td>
+</tr>
+</table>
 
 | 想查的内容 | 入口 |
 | --- | --- |
@@ -711,17 +768,59 @@ uv run --no-sync python -m pytest -q -m 'not native'
 
 ## 📄 10. 来源与许可
 
-[网格、场图和曲线的算例来源](#sources) · [Ansys 算例与复核步骤](#impact)
+<a id="vehicles"></a>
+
+### 10.1 公开整车模型
+
+图集中的 Toyota Yaris v2.g 与以下两款车型由乔治·华盛顿大学国家碰撞分析中心（National Crash Analysis Center, The George Washington University）开发。[NHTSA 车辆模型库](https://www.nhtsa.gov/crash-simulation-vehicle-models) 提供原始文件。
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/silverado.png"><img src="docs/images/gallery/silverado.png" width="100%" alt="Chevrolet Silverado v3a · 720 个部件"></a><br><sub>Chevrolet Silverado v3a · 720 个部件</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/econoline.png"><img src="docs/images/gallery/econoline.png" width="100%" alt="Ford Econoline v0.1e · 400 个部件"></a><br><sub>Ford Econoline v0.1e · 400 个部件</sub></td>
+</tr>
+</table>
+
+[下载 Yaris](https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/pre-2026/Yaris.tar.gz) · [下载 Silverado](https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/pre-2026/Silverado.zip) · [下载 Econoline](https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/pre-2026/Econoline_FEM_2007.zip)
+
+车辆视图由本机 LS-PrePost 读取 NCAC 模型后导出。原始模型不随项目分发，项目的 MIT 许可不涵盖第三方车辆模型。
+
+### 10.2 网格与结果数据
+
+航空航天、海工、电力、机械和土木结构等原创模型用于演示装配与网格检查，未进行求解。场量和曲线取自公开的仿真结果。
+
+| 算例 | 数据文件与来源 | 本页使用的结果 |
+|---|---|---|
+| 弯曲、搭接、壳与实体、双层结构压溃 | [图集来源与数据许可](#sources) | 位移、应变、壳厚、能量与刚性墙载荷 |
+| 左心室 | [Ansys PyAnsys-Heart](https://github.com/ansys/pyansys-heart/tree/24a476c3a4b5348b1ac92365c9a8c7564a45c79d/tests/heart/assets/post/main) | `d3plot` 合位移和 `binout` 能量 |
+| 头模跌落、摆锤 | [Pranav D · 头盔仿真数据](https://github.com/vsk1729/crashmetrics/tree/5c14960351a0c9242c85e3662afbb2405a27c3a8/tests/data/lsdyna/helmet) | `nodout` 加速度和 `secforc` 截面力矩 |
+| 刚性块跌落 | [K-agent · GLSTAT](https://github.com/LLK-LL/K-agent/blob/ef4235c60f0e09619b3005346e5c6a0ec13653f4/skills/lsdyna-kfile/template_build/drop_e2e_full/glstat) | 动能、内能和总能量 |
+| 嵌套式吸能器 | [XiaoZhefu · 三组 GLSTAT](https://github.com/XiaoZhefu/2026-Summer-Course-Design-Postprocessing/tree/7191fd6eac470bbfa03c8cbd656c1bea2f829b9d/raw) | `nested`、`nested_T25` 和 `nested_T30` 的内能 |
+
+### 10.3 许可与致谢
 
 项目代码采用 [MIT 许可](LICENSE)。第三方命令目录的来源及 Apache-2.0 条款见 [NOTICE](NOTICE.md)。公开穿板算例来自 [Ansys Example Data](https://github.com/ansys/example-data/tree/f23145746df5a2711d5144bdcecf2bdca01bcdf4/result_files/d3plot_projectile)。LS-PrePost、LS-DYNA 及相关文档的权利归各自权利人所有，仓库不分发厂商软件、手册或私有模型。
 
 <details>
-<summary>弹丸穿板示例所用 Ansys 数据的 MIT 许可</summary>
+<summary>公开结果数据的 MIT 许可与版权声明</summary>
 
 ```text
 MIT License
 
+Ansys Example Data
 Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
+
+PyAnsys-Heart
+Copyright (c) 2023 - 2026 ANSYS, Inc. and/or its affiliates.
+
+Helmet simulation data
+Copyright (c) 2026 Pranav D
+
+K-agent
+Copyright (c) 2026 K-agent contributors
+
+Nested energy absorbers
+Copyright (c) 2026 XiaoZhefu
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of
 this software and associated documentation files (the "Software"), to deal in
