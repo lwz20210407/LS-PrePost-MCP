@@ -120,7 +120,7 @@
 | `process_curve` | Q07 | path*: string; operation*: string; units*: string; time_column: integer; value_column: integer; delimiter: string; skip_rows: integer |
 | `query_entities` | A05 | path*: string; selector*: union/ref; source_kind: string; state: union/ref; quantity: union/ref; units: union/ref; stored_point: union/ref |
 | `read_job` | I08 | job_id*: string |
-| `record_to_recipe` | I08 | recording*: string; bindings: union/ref; outputs: union/ref; expected_counts: union/ref |
+| `record_to_recipe` | I08 | recording*: string; bindings: union/ref; outputs: union/ref; expected_counts: union/ref; file_type: string |
 | `recover_gui_session` | I08 | session_id*: string |
 | `render_fringe` | Q02 | path*: string; family*: string; quantity*: string; units*: string; time_units*: string; state: union/ref; time: union/ref; part_id: union/ref; view: string; averaging: union/ref; stored_point: union/ref; layer: union/ref; zoom: union/ref; render_mode: string |
 | `render_gui_field` | Q02 | session_id*: string; entity_type*: string; field*: string; state*: integer; units*: string; integration_point: string; part_ids: union/ref; color_range: union/ref; averaging: string; validity_policy: string |
@@ -138,7 +138,7 @@
 | `rotate_mesh_nodes` | P08 | model*: string; node_ids*: array; axis*: string; angle*: number; center*: array; units*: string |
 | `run_native_macro` | A08 | path*: string; parameters: union/ref; model: union/ref; file_type: string; graphics: boolean; session_id: union/ref |
 | `run_on_version` | A01 | version*: string; action*: string; parameters*: object |
-| `run_recipe` | I08 | recipe*: string; parameters: union/ref; model: union/ref; file_type: string; session_id: union/ref; launch_mode: string |
+| `run_recipe` | I08 | recipe*: string; parameters: union/ref; model: union/ref; file_type: string; session_id: union/ref; launch_mode: string; review_sha256: union/ref |
 | `run_script` | A05 | language*: string; code*: string; context: string; session_id: union/ref; model: union/ref; file_type: string; outputs: union/ref; expected_counts: union/ref; capture_model: boolean; initial_node_ids: union/ref; parameters: union/ref; dependencies: union/ref; launch_mode: string; macro_name: union/ref; macro_pick_jobs: union/ref |
 | `run_sweep` | I08 | model*: string; cases*: array; backend*: string; recipe: string; workers: integer; resume_job_id: union/ref; max_cases: union/ref; launch_mode: string |
 | `run_workflow` | A09 | path*: string; parameters: union/ref; session_id: union/ref |
