@@ -197,6 +197,33 @@ class ReferenceReport:
                 for kind, defs in groups.items() for ident, sites in defs.items()
                 if len(sites) > 1 and not all(lists.collected(s.keyword) for s in sites)]
 
+    def pid_conflicts(self) -> dict | None:
+        """Classify the complete PID allocation check before sampling any sites.
+
+        LS-DYNA R16 Vol I 10-147 and 37-5 define the two PID fields. Reuse
+        across them needs review in the consuming context. It does not by
+        itself prove repeated definitions of one entity or a solver failure.
+        """
+        parts = self.definition_sites.get("part", {})
+        bodies = self.definition_sites.get("cnrb", {})
+        ids = {"same_kind": [], "mixed": [], "cross_kind": []}
+        for pid in parts.keys() | bodies.keys():
+            n, m = len(parts.get(pid, ())), len(bodies.get(pid, ()))
+            if n + m > 1:
+                category = "same_kind" if not n or not m else "mixed" if n > 1 or m > 1 else "cross_kind"
+                ids[category].append(pid)
+        counts = {name: len(values) for name, values in ids.items()}
+        if not sum(counts.values()):
+            return None
+        return {
+            "count": sum(counts.values()), "counts": counts,
+            "ids": {name: sorted(values)[:200] for name, values in ids.items()},
+            "ids_truncated": max(counts.values()) > 200,
+            "scope": ("Each PID counted once. same_kind repeats PART or CNRB. mixed repeats a kind "
+                      "and spans both. cross_kind has one PART and one CNRB and requires review."),
+            "solver_validated": False,
+        }
+
     def unused(self, kinds: tuple[str, ...] = ("section", "material", "eos", "hourglass", "curve")) -> dict:
         return {kind: sorted(self.defined.get(kind, set()) - self.referenced.get(kind, set())) for kind in kinds}
 
@@ -207,6 +234,8 @@ class ReferenceReport:
                 "unchecked_blocks": dict(self.unchecked)}
         if self.node_set_cycles:
             result["node_set_cycles"] = len(self.node_set_cycles)
+        if conflicts := self.pid_conflicts():
+            result["pid_conflicts"] = conflicts
         return result
 
 

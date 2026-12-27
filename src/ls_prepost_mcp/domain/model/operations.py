@@ -802,8 +802,9 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
     if report.dangling_count:
         errors.append({"kind": "dangling_references", "count": report.dangling_count, "sample": report.dangling()[:50]})
     duplicates = report.duplicates()
+    duplicate_error = {"kind": "duplicate_ids", "count": len(duplicates), "sample": duplicates[:50]}
     if duplicates:
-        errors.append({"kind": "duplicate_ids", "count": len(duplicates), "sample": duplicates[:50]})
+        errors.append(duplicate_error)
     too_long, sample = solver_rules.long_free_items(deck)
     if too_long:
         errors.append({"kind": "free_format_item_too_long", "count": too_long, "sample": sample,
@@ -827,6 +828,16 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
               "joints": {"checked": len(joint_report["joints"]), "summary": joint_report["joints"][:50],
                          "not_checked": joint_report["not_checked"][:20]}}
     unchecked = [f"References not read: {name} x{count}" for name, count in report.unchecked.items()]
+    conflicts = result["references"].get("pid_conflicts")
+    counts = conflicts["counts"] if conflicts else {}
+    ambiguous = counts.get("cross_kind", 0) + counts.get("mixed", 0)
+    if ambiguous:
+        # Keep the full safety finding, including every site in the existing sample.
+        # A mixed PID has a real same-kind duplicate even when its binding also needs review.
+        duplicate_error.update(ambiguous_only_count=counts["cross_kind"],
+                               confirmed_count=len(duplicates) - counts["cross_kind"])
+        warnings.append(f"{ambiguous} PIDs shared by PART and CNRB require review. "
+                        "Cross-kind reuse alone does not establish a solver error. See references.pid_conflicts.")
     unchecked += unread_parameters
     unchecked += [f"Joint check not verified: {u.get('keyword', '')} {u['reason']}" for u in joint_report["unverified"][:20]]
     quality_complete = True
@@ -891,11 +902,14 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
     result["not_executed"] = not_executed
     result["errors"] = errors
     result["unchecked"] = unchecked
-    result["complete"] = (not unchecked and parameters_complete and geometry_complete
+    result["complete"] = (not unchecked and not ambiguous and parameters_complete and geometry_complete
                           and quality_complete and coincident_complete)
     # ok=True only means no objective defect was found in what was evaluated.
     result["ok"] = not errors
     result["ok_scope"] = "No objective defects in evaluated host checks. Review checks and complete for coverage, limits and findings."
+    if ambiguous:
+        result["ok_scope"] = ("PID allocation safety check failed. Resolve PART/CNRB ambiguity before reuse. "
+                              "Review confirmed_count for actual duplicates and check other findings separately.")
     return result
 
 

@@ -223,7 +223,11 @@ class ModelTargetTools:
         unused = report["references"]["unused"]
         unused_status = ("failed" if any(unused.values()) else
                          "missing" if unused.keys() & set(report["references"]["unverified_kinds"]) else "passed")
-        checks = [CheckResult(name="objective_defects", status="failed" if report["errors"] else "passed", required=False),
+        objective = "failed" if report["errors"] else "passed"
+        unresolved = any("ambiguous_only_count" in issue for issue in report["errors"])
+        if unresolved and not any(issue.get("confirmed_count", 1) for issue in report["errors"]):
+            objective = "missing"
+        checks = [CheckResult(name="objective_defects", status=objective, required=False),
                   CheckResult(name="all_blocks_read", status="missing" if report["unchecked"] else "passed", required=False),
                   CheckResult(name="quality_coverage", status=quality_status, required=False),
                   CheckResult(name="caller_quality_limits", status=limits_status, required=False),
@@ -231,6 +235,9 @@ class ModelTargetTools:
                               source_path=("data", "references", "unused")),
                   coincident_check]
         checks += [CheckResult(name=f"defect:{kind}", status="failed", required=False) for kind in kinds]
+        if unresolved:
+            checks.append(CheckResult(name="part_cnrb_pid_binding", status="missing", required=False,
+                                      source_path=("data", "references", "pid_conflicts")))
         if "contact_geometry" in report:
             checks.append(CheckResult(name="contact_geometry_coverage", required=False,
                                       status=report["contact_geometry"]["coverage"]["status"],
