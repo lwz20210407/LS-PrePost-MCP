@@ -45,6 +45,19 @@ def pair(tmp_path):
         element_shell_stress=np.array([[[[4, 0, 0, 0, 0, 0], [0, 0, 0, 2, 0, 0]]]]))
 
 
+def test_single_part_contact_declared_once_and_collision_refused(pair):
+    path = pair[0].main.path
+    contact = "*PART_CONTACT\nplate\n17,32,48\n0.2,0.1,0,0,0,0,0,0\n"
+    path.write_text(MODEL.replace("*PART\nplate\n17,32,48\n", contact), encoding="ascii")
+    deck = KeywordDeck.load(path)
+    cards = declaration(deck, "shell", 17)
+    assert cards["part"] == {"id": 17, "keyword": "*PART_CONTACT", "line": 7, "file": "plate.k"}
+    assert cards["material"]["id"] == 48 and cards["section"]["id"] == 32
+    path.write_text(MODEL.replace("*END", contact + "*END"), encoding="ascii")
+    with pytest.raises(ValueError, match="(?i)duplicate"):
+        declaration(KeywordDeck.load(path), "shell", 17)
+
+
 def test_resolves_cards_and_selected_stored_point(pair):
     info, ids, selected = reference(*pair, "shell", 97, 9, 2)
     assert ids.tolist() == [97]
@@ -158,3 +171,62 @@ def test_real_user_ids_and_stored_stresses():
         stress = [c["stress"][k] for k in ("sxx", "syy", "szz", "sxy", "syz", "szx")]
         assert math.isclose(mises(stress), c["von_mises"], rel_tol=1e-12)
         assert math.isclose(c["scalar_check"]["value"], c["von_mises"], rel_tol=1e-12)
+
+
+@pytest.mark.parametrize("source,defect", [
+    ("keyword", None), ("keyword", "lost_material"), ("keyword", "wrong_section"),
+    ("keyword", "extra_card"), ("keyword", "undeclared_gap"),
+    ("d3plot", None), ("d3plot", "guess_material"), ("d3plot", "dead"),
+    ("d3plot", "wrong_point"), ("d3plot", "wrong_owner"),
+])
+def test_identify_explicit_source_and_sampling(monkeypatch, source, defect):
+    binary = source == "d3plot"
+    coords = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]]
+    info = dict(family="shell", element_id=42, part_id=900, state=3, time=0.2, sampling={"index": 2},
+                node_ids=[3, 4, 6, 7], coordinates={"keyword": coords, "current": coords},
+                other_element_keywords=["*ELEMENT_MASS_PART"],
+                declarations={"part": {"keyword": "*PART_CONTACT"}, "material": {"id": 87}, "section": {"id": 11}})
+    monkeypatch.setattr(flow.lb, "backend", lambda: "test-reader")
+
+    async def request(session, profile, name, **kwargs):
+        assert name == "query_entities" and kwargs["source_kind"] == source
+        sel = kwargs["selector"]
+        assert sel["entity_type"] == "shell" and sel["predicate"]["ids"] == [42]
+        row = dict(entity_type="shell", entity_id=42, part_id=31 if defect == "wrong_owner" else 900,
+                   node_ids=info["node_ids"], node_coordinates=coords,
+                   material_id=None if binary else 87, section_id=None if binary else 11)
+        data = dict(entities=[row], count=1, read_only=True, source_kind=source,
+                    state=sel["state"], configuration=sel["configuration"], validity=sel["validity"])
+        if binary:
+            assert kwargs["quantity"] == "von_mises" and kwargs["stored_point"] == 2
+            assert sel["state"] == 3 and sel["validity"] == "alive"
+            row["result"] = dict(quantity="von_mises", value=12.5, units="as_stored", state=3,
+                                 time=0.2, alive=defect != "dead", backend="test-reader",
+                                 stored_sampling={"index": 1 if defect == "wrong_point" else 2})
+            if defect == "guess_material":
+                row["material_id"] = 87
+            warning = "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        else:
+            assert "quantity" not in kwargs and "stored_point" not in kwargs
+            data["omitted_element_keywords"] = ["*ELEMENT_MASS_PART"]
+            if defect == "lost_material":
+                row["material_id"] = None
+            if defect == "wrong_section":
+                row["section_id"] = 87
+            if defect == "extra_card":
+                data["omitted_element_keywords"].append("*ELEMENT_SHELL")
+            if defect == "undeclared_gap":
+                data.pop("omitted_element_keywords")
+            warning = "Ownership/bounds omit unsupported element connectivity"
+        return dict(job_id="a" * 32, operation=name, status="partial", data=data, warnings=[warning],
+                    backend="test-reader" if binary else "keyword-engine",
+                    checks=[{"name": "input_bytes_unchanged", "status": "passed"}])
+
+    monkeypatch.setattr(flow, "call", request)
+    call = flow.identify(None, "compact", Path("example"), source, info)
+    if defect:
+        with pytest.raises(ValueError, match="attribution|ownership|scalar context|connectivity gap"):
+            flow.asyncio.run(call)
+    else:
+        job, row = flow.asyncio.run(call)
+        assert job.status == "partial" and row["part_id"] == 900
