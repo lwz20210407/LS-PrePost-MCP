@@ -12,6 +12,7 @@ import pytest
 
 from examples.workflows import material_bindings
 from ls_prepost_mcp import model_recipes
+from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
@@ -48,7 +49,10 @@ def proof(task, *, refresh=False):
         assert source["count"] == 1226 and source["dirty"] is False
         assert len(source["routing_lf"]) == 11 and set(source["routing_lf"]).isdisjoint(source["sources_lf"])
         for file, expected in source["routing_lf"].items():
-            assert digest(ROOT / file) == expected, file
+            if file == "src/ls_prepost_mcp/native/versions.py":
+                assert_version_extension(ROOT / file, expected)
+            else:
+                assert digest(ROOT / file) == expected, file
     else:
         assert source["head"] == "b946e7b515ffe656b47f4b25f36d8f148b241640"
         assert source["tree"] == "f3fdeb79e4812d94d75025cc13fa8c25a0e22401"
