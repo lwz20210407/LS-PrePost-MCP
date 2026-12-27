@@ -144,17 +144,14 @@ def merge(plan, outcome):
                          data={"check_model": host.data, "recipe": data.get("recipe")}, evidence=outcome.evidence,
                          error=dict(type=type(exc).__name__, message=str(exc) or "Unverified model audit"),
                          artifacts=tuple(a.model_copy(update={"verification": "unverified"}) for a in outcome.artifacts))
-    combined = {"coincident_nodes", "caller_quality_limits", "unused_definitions"}
-    host_checks = [check for check in host.checks if check.name not in combined]
-    checks = [*outcome.checks, *host_checks,
-              CheckResult(name="audit_coverage", status="passed" if report["complete"] else "missing", required=False),
-              CheckResult(name="caller_quality_limits", required=False,
-                          status="failed" if report["threshold_violations"] else "missing"
-                          if report["thresholds_not_applied"] else "passed" if plan["thresholds"] else "not_applicable"),
-              CheckResult(name="coincident_nodes", required=False,
-                          status="missing" if report["coincident_nodes"]["count"] is None else
-                          "failed" if report["coincident_nodes"]["count"] else "passed"),
-              CheckResult(name="unused_definitions", required=False,
-                          status="failed" if any(host.data["references"]["unused"].values()) else "passed")]
+    # Preserve every host verdict, including missing coverage, under the nested host payload.
+    checks = list(outcome.checks)
+    for check in host.checks:
+        if check.source_path[:1] == ("data",):
+            path = ("data", "check_model", *check.source_path[1:])
+            check = check.model_copy(update={"source_path": path})
+        checks.append(check)
+    checks.append(CheckResult(name="audit_coverage", status="passed" if report["complete"] else "missing",
+                              required=False, source_path=("data", "model_audit", "complete")))
     return JobResult(**{**outcome.model_dump(), "checks": checks, "scope": report["scope"],
                         "warnings": [*outcome.warnings, *host.warnings], "data": dict(data, model_audit=report)})

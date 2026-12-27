@@ -108,3 +108,30 @@ def test_duplicate_node_ids_block_both_native_entrypoints_before_launch(tmp_path
         service.run_recipe("model_audit", {}, model=str(model))
     assert not list(service.jobs.root.glob("*/job.json"))
     assert model.read_bytes() == original
+
+
+def test_recipe_preserves_host_verdict_for_unread_or_unused_materials(tmp_path, monkeypatch):
+    model = tmp_path / "materials.k"
+    model.write_bytes(deck_bytes([(1, 0.0, 0.0, 1.0)]).replace(
+        b"*END", b"*MAT_ELASTIC\n901,1,1000,.3\n*END"))
+    service = Service(Settings(tmp_path))
+    monkeypatch.setattr(
+        service, "run_script", lambda *args, **kwargs: _fake_keyword_script(
+            service, model, counts=dict(nodes=1, elements=0, states=1),
+        ),
+    )
+    host = JobResult.model_validate(service.check_model(str(model)))
+    recipe = JobResult.model_validate(service.run_recipe("model_audit", {}, model=str(model)))
+    assert recipe.execution_accepted, recipe.error
+    refs = host.data["references"]
+    expected = "missing" if "material" in refs["unverified_kinds"] else "failed"
+    host_unused, = (c for c in host.checks if c.name == "unused_definitions")
+    recipe_unused, = (c for c in recipe.checks if c.name == "unused_definitions")
+    assert recipe_unused.status == host_unused.status == expected
+    assert recipe_unused.source_path == ("data", "check_model", "references", "unused")
+    assert recipe.data["check_model"]["references"] == refs
+    for check in host.checks:
+        merged, = (c for c in recipe.checks if c.name == check.name)
+        assert (merged.status, merged.required) == (check.status, check.required)
+        if check.source_path:
+            assert merged.source_path == ("data", "check_model", *check.source_path[1:])
