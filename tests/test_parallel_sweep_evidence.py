@@ -9,6 +9,8 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+import yaml
+
 from ls_prepost_mcp.automation.sweeps import _plot
 from ls_prepost_mcp.programs import render
 
@@ -58,7 +60,17 @@ def test_archived_parallel_studies():
     data = json.loads(raw)
     assert data["commit"] == "22a2cf04259f352675fc523b18368d308d91ff56"
     assert data["version"] == "4.13.0.1"
-    assert sha(file_lf(RECIPE / "recipe.yaml")) == data["recipe_sha256_lf"]
+    # Keep the 22a2cf0 definition byte-for-byte. Its original run had no 4.14 metadata.
+    archived = file_lf(ROOT / "tests/data/a09-node-distance-413.yaml.txt")
+    assert sha(archived) == data["recipe_sha256_lf"]
+    expected = yaml.safe_load(archived)
+    expected["versions_verified"].append("4.14.0.1")
+    mode = expected["execution_modes"]["c_nographics"]
+    mode["by_version"]["4.14.0.1"] = "verified"
+    mode["evidence_by_version"] = {"4.14.0.1": "docs/decisions/evidence/a08-414/report.md"}
+    active = file_lf(RECIPE / "recipe.yaml")
+    assert sha(active) == "77dd56757dcff3225bae6acaf658f7e6bb7f3043b008f52f9e9a5269c8ee5ca1"
+    assert yaml.safe_load(active) == expected
     template = file_lf(RECIPE / "template.scl")
     assert sha(template) == data["template_sha256_lf"]
     jobs, process_receipts, receipts = set(), set(), set()

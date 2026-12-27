@@ -68,6 +68,7 @@ def test_old_and_revised_native_runs_remain_separate():
 
 def test_base_mode_claims_follow_current_templates_and_exact_versions():
     receipt = json.loads(RECEIPT.read_bytes())
+    extra = json.loads((EVIDENCE.parent / "a08-414/observations.json").read_bytes())
     for name in NAMES:
         batch = receipt["coordinates" if name == CSV else "original"]
         spec, _, path, _ = load_recipe(ROOT / name / "recipe.yaml")
@@ -83,6 +84,11 @@ def test_base_mode_claims_follow_current_templates_and_exact_versions():
             if name != CSV:
                 expected["4.13.4"] = "failed" if mode == "runc" and name == "snapshot" else "verified"
                 expected["4.10.1"] = "failed" if mode == "runc" and name != "box_mesh" else "verified"
+            if mode == "c":
+                observed = extra["recipes"][name]
+                assert observed["l2_status"] == "passed" and observed["positive"]["mode"] == mode
+                assert observed["positive"]["returncode"] == 0 and "runc" not in observed
+                expected[extra["version"]] = "verified"
             assert entry["by_version"] == expected
             states = set(expected.values())
             assert entry["status"] == (states.pop() if len(states) == 1 else "unverified")
