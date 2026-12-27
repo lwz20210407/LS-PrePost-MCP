@@ -1,0 +1,434 @@
+{
+  "task": "P06",
+  "level": "L1",
+  "native_verified": false,
+  "solver_run": false,
+  "source": {
+    "server_revision": "c2c26ff3e1dbb299c0ad536a7e4790727daa1249",
+    "server_dirty": false,
+    "client_external": true,
+    "candidate_lf_sha256": {
+      "examples/workflows/contact_window.py": "3005757d8c000a5ded4c48e1cade2a3bd7017b9eb6fba94741883d634e2ff79c",
+      "tests/test_contact_window.py": "40359e5ad04a6352248ac3991006db49523712619818b5b1e9ec96bb19e874c8"
+    }
+  },
+  "environment": {
+    "os": "Windows",
+    "python": "3.11.15",
+    "mcp": "1.30.0",
+    "pydyna": "0.12.1",
+    "numpy": "2.4.6"
+  },
+  "units": "model_coordinates",
+  "cases": [
+    {
+      "id": "projectile",
+      "source": {
+        "page": "https://lsdyna.synopsys.com/contact-eroding-ii/",
+        "url": "https://lsdyna.synopsys.com/wp-content/uploads/dynaexamples/proj-errod.k.zip",
+        "archive_sha256": "8d7aa826db7b70ac48e8f3fb2595a127d28879b8f4bf2b3044ac14be210457ed"
+      },
+      "profile": "full",
+      "source_sha256": "ca690bbcad78c67f006a64a2887da31a1756604d715997ef81e5774e0bdb90ee",
+      "source_contacts": {
+        "status": "missing",
+        "complete": false,
+        "total": 1,
+        "evaluated": 0,
+        "candidate_count": null,
+        "candidates_observed": 0,
+        "missing": [
+          {
+            "line": 6,
+            "keyword": "*CONTACT_ERODING_SURFACE_TO_SURFACE",
+            "reason": "max_slave_nodes conservative surface expansion budget not admitted"
+          }
+        ]
+      },
+      "slave": 1,
+      "master": 2,
+      "box": [
+        8.5,
+        -1.0,
+        -1.0,
+        10.0,
+        1.0,
+        0.13
+      ],
+      "recipe": "eroding_surface_to_surface",
+      "friction": 0.0,
+      "tolerance": 0.0,
+      "site": {
+        "keyword": "*CONTACT_ERODING_SURFACE_TO_SURFACE",
+        "line": 13770,
+        "sid": 1
+      },
+      "moving_nodes": 2586,
+      "segment_count": 16,
+      "report_sha256": "b461c6b242793a3766c1960dc2af2f5eb9ede67a927d108bc314d695d805d9e6",
+      "nodes": 7668,
+      "solids": 5664,
+      "shells": 0,
+      "selected_nodes": [
+        1,
+        2,
+        4,
+        7,
+        10,
+        11,
+        13,
+        16,
+        19,
+        20,
+        22,
+        25,
+        28,
+        29,
+        31,
+        34,
+        37,
+        38,
+        40,
+        43,
+        46,
+        47,
+        49,
+        55,
+        58,
+        703,
+        705
+      ],
+      "master_faces": 2380,
+      "whole_copy_contact_coverage": {
+        "total": 2,
+        "evaluated": 1,
+        "status": "missing",
+        "candidate_count": null
+      },
+      "frames": [
+        {
+          "job": {
+            "job_id": "2f7919146e2c4db2855894d607a17c89",
+            "sha256": "682297130cccb1e426ee9552f998c8bd401359723b821fb5ddcc880706add92f",
+            "receipt_sha256": "5e59097b847b6e0b405cca75c55f3e9af3cc549b4eb47987c6bc77ceb723d39d"
+          },
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_coordinate_error": 0.0,
+          "candidates": [],
+          "excluded_negative_y": []
+        },
+        {
+          "job": {
+            "job_id": "646c1b3461e9439fb255398493dbf09b",
+            "sha256": "431ea6fa6d0f9332461cfb783977b576f0025a7b862a7f7e850d60a736738b04",
+            "receipt_sha256": "a945f0cd7beb17f9fd2f099a99ec94b20ca6ecb1537f6dc20787841f475b21c7"
+          },
+          "translation": [
+            0.0,
+            0.0,
+            -0.03
+          ],
+          "max_coordinate_error": 4.440892098500626e-16,
+          "candidates": [
+            {
+              "node": 13,
+              "depth": 0.00056723,
+              "master_face": [
+                4995,
+                4996,
+                5056,
+                5055
+              ]
+            }
+          ],
+          "excluded_negative_y": [
+            10,
+            19
+          ]
+        },
+        {
+          "job": {
+            "job_id": "89c72746c6eb45f0997006b838182ddc",
+            "sha256": "f392c5ffa4a15aa5f87c47ad980a170a64f71e2926036d3b8e0a77fc47f173be",
+            "receipt_sha256": "2b98fb26504246ca8a8d6e025a23b6a6cbfc7c82de3ca09717578cb9fd7496d8"
+          },
+          "translation": [
+            0.0,
+            0.1,
+            -0.03
+          ],
+          "max_coordinate_error": 4.440892098500626e-16,
+          "candidates": [
+            {
+              "node": 10,
+              "depth": 0.026719092,
+              "master_face": [
+                4995,
+                4996,
+                5056,
+                5055
+              ]
+            },
+            {
+              "node": 19,
+              "depth": 0.01693255,
+              "master_face": [
+                4994,
+                4995,
+                5055,
+                5054
+              ]
+            },
+            {
+              "node": 13,
+              "depth": 0.00056723,
+              "master_face": [
+                5055,
+                5056,
+                5116,
+                5115
+              ]
+            }
+          ],
+          "excluded_negative_y": []
+        },
+        {
+          "job": {
+            "job_id": "79214283bef446199b90b1558de954b2",
+            "sha256": "dd4e3e0bdc0426fa063933fb6f01a5d2b7702ca44d96e635e8f35bea116bab11",
+            "receipt_sha256": "d9d994fa329b24b535bb285eacd52561ff03fe21e778b5017f87f1dfadae42c8"
+          },
+          "translation": [
+            0.0,
+            0.1,
+            0.03
+          ],
+          "max_coordinate_error": 4.440892098500626e-16,
+          "candidates": [],
+          "excluded_negative_y": []
+        }
+      ]
+    },
+    {
+      "id": "ball",
+      "source": {
+        "page": "https://github.com/jesuscastellano95-max/LS-DYNA-FEM-Portfolio/blob/5a801b05d653b88829b6921683c5ce296ddc3138/01_Ball_Impact_on_Plate/model/ball_impact_plate.k",
+        "url": "https://raw.githubusercontent.com/jesuscastellano95-max/LS-DYNA-FEM-Portfolio/5a801b05d653b88829b6921683c5ce296ddc3138/01_Ball_Impact_on_Plate/model/ball_impact_plate.k",
+        "git_blob": "627a6caee1232245099d630503aae79a03a77931"
+      },
+      "profile": "compact",
+      "source_sha256": "8026b1db9aab4fbb8a890337e6aa64d9fce977346d428451d0ac4f57a6a8da63",
+      "source_contacts": {
+        "status": "missing",
+        "complete": false,
+        "total": 1,
+        "evaluated": 0,
+        "candidate_count": null,
+        "candidates_observed": 0,
+        "missing": [
+          {
+            "line": 71,
+            "keyword": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_ID",
+            "reason": "unsupported or self/single-surface contact"
+          }
+        ]
+      },
+      "slave": 2,
+      "master": 1,
+      "box": [
+        -5.0,
+        -5.0,
+        4.0,
+        5.0,
+        5.0,
+        5.5
+      ],
+      "recipe": "automatic_surface_to_surface",
+      "friction": 0.2,
+      "tolerance": 0.0,
+      "site": {
+        "keyword": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE",
+        "line": 34688,
+        "sid": 1
+      },
+      "moving_nodes": 7351,
+      "segment_count": 4,
+      "report_sha256": "a98dfb870b4a73024b8d5e5211394cd7f2fa3a09e25c89d8019d53b2d1fd47af",
+      "nodes": 17552,
+      "solids": 7000,
+      "shells": 10000,
+      "selected_nodes": [
+        14267,
+        14268,
+        14269,
+        14272,
+        14280,
+        14281,
+        14282,
+        14293,
+        16889
+      ],
+      "master_faces": 10000,
+      "whole_copy_contact_coverage": {
+        "total": 2,
+        "evaluated": 1,
+        "status": "missing",
+        "candidate_count": null
+      },
+      "frames": [
+        {
+          "job": {
+            "job_id": "e91670b706e3445984f7a3329c061f1f",
+            "sha256": "04ba1a9ff4768f47ce64789546c3db517fc78a0b829621be5aa6d3eae0549b38",
+            "receipt_sha256": "982b1ada4a55f5453e20d1ca520615f5dbe37b993a8df7c700d9ce5a174a8d96"
+          },
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_coordinate_error": 0.0,
+          "candidates": [],
+          "excluded_negative_y": []
+        },
+        {
+          "job": {
+            "job_id": "26f94942de3f49f385d746bf94f1bee1",
+            "sha256": "b0a4bb8ab653a22722d592602976ff4694962ac037c747b0e267e89dc6479f0e",
+            "receipt_sha256": "60a83b0c182aff1893186cd9771e9ee3a35acac4a6f089ff4b5581489884ddfc"
+          },
+          "translation": [
+            0.0,
+            0.0,
+            -4.98
+          ],
+          "max_coordinate_error": 3.552713678800501e-15,
+          "candidates": [
+            {
+              "node": 14281,
+              "depth": 0.030000000000000002,
+              "master_face": [
+                5100,
+                5101,
+                5000,
+                4999
+              ]
+            }
+          ],
+          "excluded_negative_y": []
+        },
+        {
+          "job": {
+            "job_id": "8d3cffdac2314ff7af19644ce9d38d66",
+            "sha256": "46b746aa424fcecd4127c4943d9d777acb1b9cb3c5ed6bb5de23c2011b6217a5",
+            "receipt_sha256": "2eecc22ba612ed33e0764b303430eb5e422ace44276aef0ddda996ce50bb52da"
+          },
+          "translation": [
+            0.0,
+            0.0,
+            -5.03
+          ],
+          "max_coordinate_error": 3.552713678800501e-15,
+          "candidates": [
+            {
+              "node": 14281,
+              "depth": 0.020000000000000004,
+              "master_face": [
+                5100,
+                5101,
+                5000,
+                4999
+              ]
+            }
+          ],
+          "excluded_negative_y": []
+        },
+        {
+          "job": {
+            "job_id": "e37a19caa93c4ffd842919049cc61bbd",
+            "sha256": "81c3a69eb9f9b3a442fdc0470c0e2e3f7f6075498166c626046c5fcf9a0a4e23",
+            "receipt_sha256": "b2f1f1fcba3e9f54797a30843903f50180c46494389e933e6969d39dde79121e"
+          },
+          "translation": [
+            0.0,
+            0.0,
+            -5.29129
+          ],
+          "max_coordinate_error": 3.552713678800501e-15,
+          "candidates": [
+            {
+              "node": 14282,
+              "depth": 0.05,
+              "master_face": [
+                5302,
+                5303,
+                5202,
+                5201
+              ]
+            },
+            {
+              "node": 14280,
+              "depth": 0.04999999999999998,
+              "master_face": [
+                5000,
+                5001,
+                4900,
+                4899
+              ]
+            },
+            {
+              "node": 14268,
+              "depth": 0.049999999999999815,
+              "master_face": [
+                5203,
+                5204,
+                5103,
+                5102
+              ]
+            },
+            {
+              "node": 16889,
+              "depth": 0.04999999999999956,
+              "master_face": [
+                5200,
+                5201,
+                5100,
+                5099
+              ]
+            }
+          ],
+          "excluded_negative_y": []
+        }
+      ]
+    }
+  ],
+  "far_field_control": {
+    "id": "projectile",
+    "profile": "compact",
+    "translation": [
+      0,
+      0,
+      100
+    ],
+    "exit": 1,
+    "job_id": "1744ba9dd3c247f4ba8e8f633fd9ea1d",
+    "deck_sha256": "b9d14b5d50d3770dc7803900a6eb2f91a45343d3bd837680bd17256a88f8f9e0",
+    "report_created": false,
+    "log_sha256": "42187b7353ba027698ae6dfeb54ea6a9360068eb320ae134647da2d9f2c8258f",
+    "repeated_check": {
+      "keyword": "*CONTACT_ERODING_SURFACE_TO_SURFACE",
+      "line": 13770,
+      "checked": false,
+      "reason": "near-field search coverage is incomplete",
+      "coverage": {
+        "slave_nodes": 27,
+        "nearest_feature_evaluated": 0,
+        "unsearched_slave_nodes": 27
+      }
+    }
+  }
+}
