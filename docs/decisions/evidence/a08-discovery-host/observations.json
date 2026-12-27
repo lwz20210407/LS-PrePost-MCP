@@ -1,0 +1,633 @@
+{
+  "schema": 1,
+  "task": "A08",
+  "scope": "MCP stdio host staging only",
+  "head": "50c24e30fc6573bd18aa3d175a760423a996d87a",
+  "tree": "6c46502eefb0d1af28ec1aa2c2477b514df33862",
+  "snapshot": "f20a34e6f0bc482e945579fff77dfabaa06231a32bc1b708b1596a7f8ccc87be",
+  "snapshot_files": 1207,
+  "driver": "f8f3f28c3b153bb29cf882f5d8ad3b80e3747a5ef155b60a69adb6237e8b9a04",
+  "auditor": "496dc8399d6d552b6d4b2d2b84148772f20a04e700e1e82bc9e14a1ea2b7ede0",
+  "log": "61b370f93cd30161835165ec94b26baf76eff022edfe2959eb66f1b28dafc934",
+  "private_files": 186,
+  "inventory_sha256": "7df6c4a59faa8342fe77d7ead1c48ea33be65ff50b9e704c1e6e8a993e888b16",
+  "source_lf": {
+    "tools/migrate_legacy_recipe.py": "f471f2946a1918fd7c872e5fed0d53d45a0e801cd7d3b1f306e329c6857db55a",
+    "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+    "examples/workflows/bundle_scale.py": "78f9df21723b721840ceb7de97dd84cb1796f956b2b8172b209d12f185c1cd25",
+    "src/ls_prepost_mcp/automation/recipes.py": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf",
+    "src/ls_prepost_mcp/server.py": "0dc4b29f802fdf9ef64a8a14321040d5a0fffb74b3e25faa19b77a541d9f3dd4",
+    "src/ls_prepost_mcp/compact_server.py": "8b1bf2051503d21e1d2c0a8511b3f20a5631a0386db83efab93f2fbe17df73ee",
+    "src/ls_prepost_mcp/service.py": "28666dc3e52db0a12b3bc72e27eabd1a0300614863149292aaf7160e4487bc6b",
+    "src/ls_prepost_mcp/operation_registry.py": "3d1941556aa6a3aad5a3a4ed4e8fdc88fe6be77a544093b7f79ab6a75ada11a5",
+    "src/ls_prepost_mcp/script_tools.py": "295e22cf0bdc3f47d03e738f6b60d199a7576ba8da62926488dd98d208b7fabe",
+    "src/ls_prepost_mcp/programs.py": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f",
+    "src/ls_prepost_mcp/program_bundle.py": "33889a6cc91ad377654fd0f5a81577b9da17fe33eb861573c0fdd3afdd691aea",
+    "src/ls_prepost_mcp/jobs.py": "c1d442603221cf453911431fa92d84f6cbdac99338f92c7c06a559b8adb5cea2",
+    "src/ls_prepost_mcp/config.py": "7d58190a6aff3175ca2e68614fc4ff8bc0b24b94cb2b8c144dbeba6d199bab56",
+    "src/ls_prepost_mcp/core/contracts.py": "2132feb271dc1b536fa3b1e645dc5e1172f6366359bd057b1fe28b74d36762ca",
+    "src/ls_prepost_mcp/core/script_parameters.py": "3cb4a172552eb983c7fce26012d0a4840501ff97606346cde81e3a3758361639",
+    "src/ls_prepost_mcp/core/script_request.py": "34110d394ffdcb3cf007ccb8f934ce9f35044a95b2592b70a13f45cd26083502",
+    "src/ls_prepost_mcp/native/commands.py": "661a0ef40a43e99077b89c985f3f3b7e95f68c8381236383e188674129535943"
+  },
+  "archives_lf": {
+    "a08-legacy-width/observations.json": "859946906f8c252784c22a4f6ac023faeac02b35a47a3016c96ef649f89aa430",
+    "a08-legacy-yaml/observations.json": "f1e1012113f63cfd3a2fe9f61a1889a1db7d8967ed857a005cda23ab489e9556",
+    "a08-legacy-generators/observations.json": "b49514167c55aad4c658d20d79742a33ca90d8c3c0ab5118e07ca10acd25a73c",
+    "a08-bundle-live/native.json": "1ba24f64474a886b8eddc5d7987d9e6dd695bfb176735a948a4eb7b764e1770e"
+  },
+  "native_executions": 0,
+  "tool_calls": 87,
+  "unknown_parameter_rejections": 18,
+  "changed_asset_rejections": 6,
+  "profiles": {
+    "full": {
+      "inputs": {
+        "width": {
+          "source": "cf389b42137808c95d31bcb4465eb3aa368141b9574bb994d2c5247e54e26a2f",
+          "converted": "e4a6a0f2255b02c6ec8c7a6d070d1d64cbe2b50534638b296474b94c307594b3",
+          "template": "6e0c76bac51a1ce6e9653117423f41698512cd5d530ec3823f75a6eb2061ec65",
+          "candidate": "legacy_cf389b42137808c95d31"
+        },
+        "box": {
+          "source": "65348a5d3178454dcac42e1d510667c3bc7eb92ea4f128ab97564c471ce84025",
+          "converted": "7d3552ede74de81c6494147e1803dcd945b9b16d215dc523dfac6bd33f4a72c1",
+          "template": "6e0c76bac51a1ce6e9653117423f41698512cd5d530ec3823f75a6eb2061ec65",
+          "candidate": "legacy_65348a5d3178454dcac4"
+        },
+        "scale": {
+          "source": "0768781fcedf165b7e911f2d8b8512334de520b97870596daf8ab834f282eb76",
+          "converted": "9b28f160f34e41799eb13b21845df1c32849e3809522dee9f40a1492492f6727",
+          "template": "c0e11c4ea01fa60cb11c4eba4a2d2b15df854c655f68b814b1f32f36b6661763",
+          "candidate": "legacy_0768781fcedf165b7e91"
+        }
+      },
+      "preparations": [
+        {
+          "fixture": "width",
+          "operation": "run_native_macro",
+          "source": "json",
+          "defaults": true,
+          "parameters": {
+            "width": 2
+          },
+          "prepared": "4825b434c8b34e91869f74d5f48e5913",
+          "program_sha256": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+          "token": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+          "contract_sha256": "049d5258dc7ea1a83a20f5fa570fad02965e552b3f246a50c75a800cfcbff9db",
+          "job_sha256": "bd264a8122fa56943620b19587a2aa9bcae1f03510c07212b890211f372d4999",
+          "dependencies": 0
+        },
+        {
+          "fixture": "width",
+          "operation": "run_recipe",
+          "source": "json",
+          "defaults": true,
+          "parameters": {
+            "width": 2
+          },
+          "prepared": "83635cf1fc4a49599ec25a174f411e52",
+          "program_sha256": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+          "token": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+          "contract_sha256": "049d5258dc7ea1a83a20f5fa570fad02965e552b3f246a50c75a800cfcbff9db",
+          "job_sha256": "d1d8c37de109c9063ba1422c13b4a600ba71f60e88bf87189effd81acf07be1e",
+          "dependencies": 0
+        },
+        {
+          "fixture": "width",
+          "operation": "run_recipe",
+          "source": "yaml",
+          "defaults": true,
+          "parameters": {
+            "width": 2
+          },
+          "prepared": "91b9ea920d6541b9898d72c3bb463ea1",
+          "program_sha256": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+          "token": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+          "contract_sha256": "049d5258dc7ea1a83a20f5fa570fad02965e552b3f246a50c75a800cfcbff9db",
+          "job_sha256": "581ace980ebba3e7db82efdc54efb4ac9fb2be9b27bb83d361fd81e376c10832",
+          "dependencies": 0
+        },
+        {
+          "fixture": "width",
+          "operation": "run_native_macro",
+          "source": "json",
+          "defaults": false,
+          "parameters": {
+            "width": 5
+          },
+          "prepared": "1b5e590a95e74736ba6f4e9e177065ca",
+          "program_sha256": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "token": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "contract_sha256": "09e09ab24f45ff40716e240bf6df1f8266616e2a688a6859cbb1da3f5ecec975",
+          "job_sha256": "4a7e40b8202c2b19337e20ed4e4d73ab1e5647caac42f49e561874c3ea43877a",
+          "dependencies": 0
+        },
+        {
+          "fixture": "width",
+          "operation": "run_recipe",
+          "source": "json",
+          "defaults": false,
+          "parameters": {
+            "width": 5
+          },
+          "prepared": "e163006800264d428dc25e141b18944a",
+          "program_sha256": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "token": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "contract_sha256": "09e09ab24f45ff40716e240bf6df1f8266616e2a688a6859cbb1da3f5ecec975",
+          "job_sha256": "781e9c93a047361cf0a6130ec559cae31f140ee9133bd523ade3d3c7cc6efa26",
+          "dependencies": 0
+        },
+        {
+          "fixture": "width",
+          "operation": "run_recipe",
+          "source": "yaml",
+          "defaults": false,
+          "parameters": {
+            "width": 5
+          },
+          "prepared": "1adbfff409374de3ba96df4833609c65",
+          "program_sha256": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "token": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "contract_sha256": "09e09ab24f45ff40716e240bf6df1f8266616e2a688a6859cbb1da3f5ecec975",
+          "job_sha256": "513470b22bd6281b0890c56d9abe0baf07c3305f4d07a460c1545f48e2801f96",
+          "dependencies": 0
+        },
+        {
+          "fixture": "box",
+          "operation": "run_native_macro",
+          "source": "json",
+          "defaults": true,
+          "parameters": {
+            "width": 5
+          },
+          "prepared": "4d26f9ef81254191b0ba603c7d613498",
+          "program_sha256": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "token": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "contract_sha256": "09e09ab24f45ff40716e240bf6df1f8266616e2a688a6859cbb1da3f5ecec975",
+          "job_sha256": "7bccf412bf854c5f1f722a9f6205b0987a68b298d77f30be0eeb48a05ba2b410",
+          "dependencies": 0
+        },
+        {
+          "fixture": "box",
+          "operation": "run_recipe",
+          "source": "json",
+          "defaults": true,
+          "parameters": {
+            "width": 5
+          },
+          "prepared": "9030c5a6498c4b5ebaf2897d41b54e36",
+          "program_sha256": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "token": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "contract_sha256": "09e09ab24f45ff40716e240bf6df1f8266616e2a688a6859cbb1da3f5ecec975",
+          "job_sha256": "946f552ca8fef2c58dfd3198534e44d7af758d67d95f83739d80b82e9b0b0657",
+          "dependencies": 0
+        },
+        {
+          "fixture": "box",
+          "operation": "run_recipe",
+          "source": "yaml",
+          "defaults": true,
+          "parameters": {
+            "width": 5
+          },
+          "prepared": "d89786bca4204479a3acbab3489ad26a",
+          "program_sha256": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "token": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "contract_sha256": "09e09ab24f45ff40716e240bf6df1f8266616e2a688a6859cbb1da3f5ecec975",
+          "job_sha256": "e18d5e34be9ef0838a35a7eb80e158610b3bf55e32cbae1a06dfdda6151211bf",
+          "dependencies": 0
+        },
+        {
+          "fixture": "box",
+          "operation": "run_native_macro",
+          "source": "json",
+          "defaults": false,
+          "parameters": {
+            "width": 7
+          },
+          "prepared": "af8860919fbc4ee49131e0f86a853d95",
+          "program_sha256": "47346ef81408c8e4e19663d0f9323c510f45788e45c409d34374d2e298c6cbb1",
+          "token": "47346ef81408c8e4e19663d0f9323c510f45788e45c409d34374d2e298c6cbb1",
+          "contract_sha256": "44937b9704edea63bd806be2cb6a58ce98d3ba1144934acace50895af321c6ac",
+          "job_sha256": "674ecc076fdd05b0cb81a11854fd769e3e3d91710d387b4f3aae5bba0f19c44b",
+          "dependencies": 0
+        },
+        {
+          "fixture": "box",
+          "operation": "run_recipe",
+          "source": "json",
+          "defaults": false,
+          "parameters": {
+            "width": 7
+          },
+          "prepared": "409a20ef925e4cf4b7a159a79c024f89",
+          "program_sha256": "47346ef81408c8e4e19663d0f9323c510f45788e45c409d34374d2e298c6cbb1",
+          "token": "47346ef81408c8e4e19663d0f9323c510f45788e45c409d34374d2e298c6cbb1",
+          "contract_sha256": "44937b9704edea63bd806be2cb6a58ce98d3ba1144934acace50895af321c6ac",
+          "job_sha256": "b488d3eaa4978750b352d5f408f0d19bd903df11e551c7a503ab69aed2a9f2c8",
+          "dependencies": 0
+        },
+        {
+          "fixture": "box",
+          "operation": "run_recipe",
+          "source": "yaml",
+          "defaults": false,
+          "parameters": {
+            "width": 7
+          },
+          "prepared": "7bf0dddbeb0047f2b5a31f107e2c3e58",
+          "program_sha256": "47346ef81408c8e4e19663d0f9323c510f45788e45c409d34374d2e298c6cbb1",
+          "token": "47346ef81408c8e4e19663d0f9323c510f45788e45c409d34374d2e298c6cbb1",
+          "contract_sha256": "44937b9704edea63bd806be2cb6a58ce98d3ba1144934acace50895af321c6ac",
+          "job_sha256": "7f9e02b46e3cee9009f9233411326620bb9012d9a1fd8343fc77d14f991170b5",
+          "dependencies": 0
+        },
+        {
+          "fixture": "scale",
+          "operation": "run_native_macro",
+          "source": "json",
+          "defaults": true,
+          "parameters": {
+            "factor": 2
+          },
+          "prepared": "837b5513266f4a4ba0398d6730200778",
+          "program_sha256": "6b92af4428148642a962fd4d8599a8fa757addb1be37f904aa0c0c3b7d3738df",
+          "token": "20b2b662aaf4a6004cce3ae6840f8086113a0f361d91a2fc7dc66f0d0af798f9",
+          "contract_sha256": "efa63dbd6992d2ae38a43512016dbcc218f138429c2b3bcec7747d2035188eed",
+          "job_sha256": "dd74fbac91f3c25aa361a762b6be1fdd2e856d34690bb7c6c0d9182ba737b59d",
+          "dependencies": 3
+        },
+        {
+          "fixture": "scale",
+          "operation": "run_recipe",
+          "source": "json",
+          "defaults": true,
+          "parameters": {
+            "factor": 2
+          },
+          "prepared": "5f266aac84ce46469e58aa3ccdae4e63",
+          "program_sha256": "6b92af4428148642a962fd4d8599a8fa757addb1be37f904aa0c0c3b7d3738df",
+          "token": "20b2b662aaf4a6004cce3ae6840f8086113a0f361d91a2fc7dc66f0d0af798f9",
+          "contract_sha256": "efa63dbd6992d2ae38a43512016dbcc218f138429c2b3bcec7747d2035188eed",
+          "job_sha256": "61c4e82bf2b802c6e03645b5f8503c4113e74b0039dbf235c972c80069dd6a89",
+          "dependencies": 3
+        },
+        {
+          "fixture": "scale",
+          "operation": "run_recipe",
+          "source": "yaml",
+          "defaults": true,
+          "parameters": {
+            "factor": 2
+          },
+          "prepared": "6df2aa3dc7de4e7fb7ad49568cd3d4ff",
+          "program_sha256": "990b51c1e3f075cb97267f73742d4e2b96cb475b6c2ac53909c2c35049b743c4",
+          "token": "7ae89df567ea7120973205031bc779b9da935c193b28c50ec7339c95da8ee5c8",
+          "contract_sha256": "088b2dd98075e60fe96690f78c944d9282ce2d2bfd4064408715d3d8c1cde89c",
+          "job_sha256": "f20187443f97906b386b91808459b5e563d34fd59c03c99d4e3d3ecff63c44f6",
+          "dependencies": 3
+        },
+        {
+          "fixture": "scale",
+          "operation": "run_native_macro",
+          "source": "json",
+          "defaults": false,
+          "parameters": {
+            "factor": 4
+          },
+          "prepared": "6ef42eb2bef74f4faead7cc672ecbb0b",
+          "program_sha256": "b2dbcb5148edd0e7f12eaed398ecf46b9fde62158d03fd7496df11211825ce04",
+          "token": "0e6c33f6c1b11249edbc718c29366070a55107f76cb917fdd9241f16028ce9f1",
+          "contract_sha256": "c21f0f6b7a1c906fe31811fbdf3da83b814fa79ca8657bdda9ccd35bf3baaa29",
+          "job_sha256": "dc75d09305b4b5d461994afe94a052c7b56a066b4612d10f294d60a3ca376902",
+          "dependencies": 3
+        },
+        {
+          "fixture": "scale",
+          "operation": "run_recipe",
+          "source": "json",
+          "defaults": false,
+          "parameters": {
+            "factor": 4
+          },
+          "prepared": "79c2fcdf6caa450684eab5ccfdf1ae66",
+          "program_sha256": "b2dbcb5148edd0e7f12eaed398ecf46b9fde62158d03fd7496df11211825ce04",
+          "token": "0e6c33f6c1b11249edbc718c29366070a55107f76cb917fdd9241f16028ce9f1",
+          "contract_sha256": "c21f0f6b7a1c906fe31811fbdf3da83b814fa79ca8657bdda9ccd35bf3baaa29",
+          "job_sha256": "bc27dc3afe29568a003c6d5ba1ba6b0da89c1095403a478ddf78859d2d05d130",
+          "dependencies": 3
+        },
+        {
+          "fixture": "scale",
+          "operation": "run_recipe",
+          "source": "yaml",
+          "defaults": false,
+          "parameters": {
+            "factor": 4
+          },
+          "prepared": "864b547dc493485d8a10d0c2192a37da",
+          "program_sha256": "990b51c1e3f075cb97267f73742d4e2b96cb475b6c2ac53909c2c35049b743c4",
+          "token": "32b63f266fb5e12a4a7c2244f371bb12fb853b4012ba32e192d7837a29d0984f",
+          "contract_sha256": "b306ebd322d986db54ac5d04e934b386ab635a26be480f776cb00746ab2c253d",
+          "job_sha256": "9374b5f7a62ea7d8b30e517dcc1ab4ce7d24bb362667ceab7590c733912b6a21",
+          "dependencies": 3
+        }
+      ]
+    },
+    "compact": {
+      "inputs": {
+        "width": {
+          "source": "cf389b42137808c95d31bcb4465eb3aa368141b9574bb994d2c5247e54e26a2f",
+          "converted": "e4a6a0f2255b02c6ec8c7a6d070d1d64cbe2b50534638b296474b94c307594b3",
+          "template": "6e0c76bac51a1ce6e9653117423f41698512cd5d530ec3823f75a6eb2061ec65",
+          "candidate": "legacy_cf389b42137808c95d31"
+        },
+        "box": {
+          "source": "65348a5d3178454dcac42e1d510667c3bc7eb92ea4f128ab97564c471ce84025",
+          "converted": "7d3552ede74de81c6494147e1803dcd945b9b16d215dc523dfac6bd33f4a72c1",
+          "template": "6e0c76bac51a1ce6e9653117423f41698512cd5d530ec3823f75a6eb2061ec65",
+          "candidate": "legacy_65348a5d3178454dcac4"
+        },
+        "scale": {
+          "source": "0768781fcedf165b7e911f2d8b8512334de520b97870596daf8ab834f282eb76",
+          "converted": "9b28f160f34e41799eb13b21845df1c32849e3809522dee9f40a1492492f6727",
+          "template": "c0e11c4ea01fa60cb11c4eba4a2d2b15df854c655f68b814b1f32f36b6661763",
+          "candidate": "legacy_0768781fcedf165b7e91"
+        }
+      },
+      "preparations": [
+        {
+          "fixture": "width",
+          "operation": "run_native_macro",
+          "source": "json",
+          "defaults": true,
+          "parameters": {
+            "width": 2
+          },
+          "prepared": "3491b21c10144fa0a39bb445ebd905f4",
+          "program_sha256": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+          "token": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+          "contract_sha256": "049d5258dc7ea1a83a20f5fa570fad02965e552b3f246a50c75a800cfcbff9db",
+          "job_sha256": "755edf993d784a6ad9c6e6623f493a6ca7ba331fac3e01471567f744d40a3ce2",
+          "dependencies": 0
+        },
+        {
+          "fixture": "width",
+          "operation": "run_recipe",
+          "source": "json",
+          "defaults": true,
+          "parameters": {
+            "width": 2
+          },
+          "prepared": "f70ed90e4ef741318a59fdb7e134e16a",
+          "program_sha256": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+          "token": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+          "contract_sha256": "049d5258dc7ea1a83a20f5fa570fad02965e552b3f246a50c75a800cfcbff9db",
+          "job_sha256": "366f9fd64b80ac8005b83a962bc3a7302818264db03b002ad227b5cdada3b9c5",
+          "dependencies": 0
+        },
+        {
+          "fixture": "width",
+          "operation": "run_recipe",
+          "source": "yaml",
+          "defaults": true,
+          "parameters": {
+            "width": 2
+          },
+          "prepared": "b064900205c54d22a264c7f73492bc05",
+          "program_sha256": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+          "token": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+          "contract_sha256": "049d5258dc7ea1a83a20f5fa570fad02965e552b3f246a50c75a800cfcbff9db",
+          "job_sha256": "1de9e4aa622a03e0b3507d330288f095421cbdadf7bbdb6e61de310a080a90b3",
+          "dependencies": 0
+        },
+        {
+          "fixture": "width",
+          "operation": "run_native_macro",
+          "source": "json",
+          "defaults": false,
+          "parameters": {
+            "width": 5
+          },
+          "prepared": "16eca6f5b6fe4d0fb5dc3ccfdf6e9f8b",
+          "program_sha256": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "token": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "contract_sha256": "09e09ab24f45ff40716e240bf6df1f8266616e2a688a6859cbb1da3f5ecec975",
+          "job_sha256": "5d14c4465c72f74e1e98ad29c8e7ee408518edc9d5d7986efe971008efd35c06",
+          "dependencies": 0
+        },
+        {
+          "fixture": "width",
+          "operation": "run_recipe",
+          "source": "json",
+          "defaults": false,
+          "parameters": {
+            "width": 5
+          },
+          "prepared": "4adca5aec82b4b30a749162eb8c62ae2",
+          "program_sha256": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "token": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "contract_sha256": "09e09ab24f45ff40716e240bf6df1f8266616e2a688a6859cbb1da3f5ecec975",
+          "job_sha256": "e705632eb319bcc75de3351c84cb0df9dcf010e79f0808fb0c13d971d8b3bf3f",
+          "dependencies": 0
+        },
+        {
+          "fixture": "width",
+          "operation": "run_recipe",
+          "source": "yaml",
+          "defaults": false,
+          "parameters": {
+            "width": 5
+          },
+          "prepared": "bc0866127345464f8562a076a9d311d9",
+          "program_sha256": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "token": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "contract_sha256": "09e09ab24f45ff40716e240bf6df1f8266616e2a688a6859cbb1da3f5ecec975",
+          "job_sha256": "8ec786984d7918d8ed30b0fd5141ecd8c3cbe62a85d4624c8691fac8e25a2678",
+          "dependencies": 0
+        },
+        {
+          "fixture": "box",
+          "operation": "run_native_macro",
+          "source": "json",
+          "defaults": true,
+          "parameters": {
+            "width": 5
+          },
+          "prepared": "a893da1c736c462181b8feb1fa802ff3",
+          "program_sha256": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "token": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "contract_sha256": "09e09ab24f45ff40716e240bf6df1f8266616e2a688a6859cbb1da3f5ecec975",
+          "job_sha256": "c008424797e97c021bcf1a75f403a64b50b13bccd929b4467cc1d4b4d80b41e6",
+          "dependencies": 0
+        },
+        {
+          "fixture": "box",
+          "operation": "run_recipe",
+          "source": "json",
+          "defaults": true,
+          "parameters": {
+            "width": 5
+          },
+          "prepared": "853dbebe4e3f497688c94de1fb0ab995",
+          "program_sha256": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "token": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "contract_sha256": "09e09ab24f45ff40716e240bf6df1f8266616e2a688a6859cbb1da3f5ecec975",
+          "job_sha256": "8259843e0ad0897a1b42a1a35af9b61f0a5de7f681f9ee24ebe2078fd57ca995",
+          "dependencies": 0
+        },
+        {
+          "fixture": "box",
+          "operation": "run_recipe",
+          "source": "yaml",
+          "defaults": true,
+          "parameters": {
+            "width": 5
+          },
+          "prepared": "8b8784040f1244ba8be71dbd24c6e43a",
+          "program_sha256": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "token": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+          "contract_sha256": "09e09ab24f45ff40716e240bf6df1f8266616e2a688a6859cbb1da3f5ecec975",
+          "job_sha256": "a172cb8a61205b87d2f00d752b5a8cf51490547a5f56441276cbe06a415b2d6c",
+          "dependencies": 0
+        },
+        {
+          "fixture": "box",
+          "operation": "run_native_macro",
+          "source": "json",
+          "defaults": false,
+          "parameters": {
+            "width": 7
+          },
+          "prepared": "bb4bf65a47db4bf28b7738a6b009f495",
+          "program_sha256": "47346ef81408c8e4e19663d0f9323c510f45788e45c409d34374d2e298c6cbb1",
+          "token": "47346ef81408c8e4e19663d0f9323c510f45788e45c409d34374d2e298c6cbb1",
+          "contract_sha256": "44937b9704edea63bd806be2cb6a58ce98d3ba1144934acace50895af321c6ac",
+          "job_sha256": "2b9a41f744dfb95ec31871301b2101f8506a9adc4a63333a1b8a2954a678d7bb",
+          "dependencies": 0
+        },
+        {
+          "fixture": "box",
+          "operation": "run_recipe",
+          "source": "json",
+          "defaults": false,
+          "parameters": {
+            "width": 7
+          },
+          "prepared": "acba155aac3b47169c1baff636814af5",
+          "program_sha256": "47346ef81408c8e4e19663d0f9323c510f45788e45c409d34374d2e298c6cbb1",
+          "token": "47346ef81408c8e4e19663d0f9323c510f45788e45c409d34374d2e298c6cbb1",
+          "contract_sha256": "44937b9704edea63bd806be2cb6a58ce98d3ba1144934acace50895af321c6ac",
+          "job_sha256": "399dadba6353a8958f35efb53a959bc6655237b0deea1b2b4bc4449f52157030",
+          "dependencies": 0
+        },
+        {
+          "fixture": "box",
+          "operation": "run_recipe",
+          "source": "yaml",
+          "defaults": false,
+          "parameters": {
+            "width": 7
+          },
+          "prepared": "3c4c9be46e82497385f5e527352940ef",
+          "program_sha256": "47346ef81408c8e4e19663d0f9323c510f45788e45c409d34374d2e298c6cbb1",
+          "token": "47346ef81408c8e4e19663d0f9323c510f45788e45c409d34374d2e298c6cbb1",
+          "contract_sha256": "44937b9704edea63bd806be2cb6a58ce98d3ba1144934acace50895af321c6ac",
+          "job_sha256": "0080b9a6a9abd0d1c1fa05b08fced5139737997cf145760b64f5c048081df55c",
+          "dependencies": 0
+        },
+        {
+          "fixture": "scale",
+          "operation": "run_native_macro",
+          "source": "json",
+          "defaults": true,
+          "parameters": {
+            "factor": 2
+          },
+          "prepared": "9fdb8615547c48178e87702bde0bba68",
+          "program_sha256": "6b92af4428148642a962fd4d8599a8fa757addb1be37f904aa0c0c3b7d3738df",
+          "token": "20b2b662aaf4a6004cce3ae6840f8086113a0f361d91a2fc7dc66f0d0af798f9",
+          "contract_sha256": "f0bba872878c9f9e606c6cb6916c36314d5dd179efe18942477d6e1632e98da9",
+          "job_sha256": "b4d240042d56f90cc87aff40d1069444ff7871674bc007c98f99674d8c1171f2",
+          "dependencies": 3
+        },
+        {
+          "fixture": "scale",
+          "operation": "run_recipe",
+          "source": "json",
+          "defaults": true,
+          "parameters": {
+            "factor": 2
+          },
+          "prepared": "bb03e4e2f1b74088aa0c1fa1d7043c90",
+          "program_sha256": "6b92af4428148642a962fd4d8599a8fa757addb1be37f904aa0c0c3b7d3738df",
+          "token": "20b2b662aaf4a6004cce3ae6840f8086113a0f361d91a2fc7dc66f0d0af798f9",
+          "contract_sha256": "f0bba872878c9f9e606c6cb6916c36314d5dd179efe18942477d6e1632e98da9",
+          "job_sha256": "781d4fd356fbe8309bc9b70df10ee3aa72265e665d9f0cc2b844434b26db06ec",
+          "dependencies": 3
+        },
+        {
+          "fixture": "scale",
+          "operation": "run_recipe",
+          "source": "yaml",
+          "defaults": true,
+          "parameters": {
+            "factor": 2
+          },
+          "prepared": "ba6203cb075549a9b500532541da360d",
+          "program_sha256": "990b51c1e3f075cb97267f73742d4e2b96cb475b6c2ac53909c2c35049b743c4",
+          "token": "7ae89df567ea7120973205031bc779b9da935c193b28c50ec7339c95da8ee5c8",
+          "contract_sha256": "96b6667ff11db558eb740c6e86437f075d9cf6e8cd719876fa29e09e64903e61",
+          "job_sha256": "19021d3d5b01d3d0c87bcd4e98de38acdf41e1b02eeab04f4e3d3828a752afdd",
+          "dependencies": 3
+        },
+        {
+          "fixture": "scale",
+          "operation": "run_native_macro",
+          "source": "json",
+          "defaults": false,
+          "parameters": {
+            "factor": 4
+          },
+          "prepared": "4f488bcbcce14c2ab2b1453360476b62",
+          "program_sha256": "b2dbcb5148edd0e7f12eaed398ecf46b9fde62158d03fd7496df11211825ce04",
+          "token": "0e6c33f6c1b11249edbc718c29366070a55107f76cb917fdd9241f16028ce9f1",
+          "contract_sha256": "7330dc074c49e4641736c9498f5372ca587be7b61aca064604af1fd96bf1ffcb",
+          "job_sha256": "5805b590deedd80cc70cd693a1f79d9c11e90386748444307a8449531747bf0e",
+          "dependencies": 3
+        },
+        {
+          "fixture": "scale",
+          "operation": "run_recipe",
+          "source": "json",
+          "defaults": false,
+          "parameters": {
+            "factor": 4
+          },
+          "prepared": "573726fbafc443108ab0c2f67336d970",
+          "program_sha256": "b2dbcb5148edd0e7f12eaed398ecf46b9fde62158d03fd7496df11211825ce04",
+          "token": "0e6c33f6c1b11249edbc718c29366070a55107f76cb917fdd9241f16028ce9f1",
+          "contract_sha256": "7330dc074c49e4641736c9498f5372ca587be7b61aca064604af1fd96bf1ffcb",
+          "job_sha256": "363117b2370150653f015dcaed1f75fdd223340b2d7f44171283fd84fb8762ea",
+          "dependencies": 3
+        },
+        {
+          "fixture": "scale",
+          "operation": "run_recipe",
+          "source": "yaml",
+          "defaults": false,
+          "parameters": {
+            "factor": 4
+          },
+          "prepared": "14629e2076594ac49af92859c0cf895a",
+          "program_sha256": "990b51c1e3f075cb97267f73742d4e2b96cb475b6c2ac53909c2c35049b743c4",
+          "token": "32b63f266fb5e12a4a7c2244f371bb12fb853b4012ba32e192d7837a29d0984f",
+          "contract_sha256": "5c416e7a40e8e40819f188b6cb9eb2ac60daa3f3e338cce3c1ce8a439722c204",
+          "job_sha256": "2599904344c82eb8d46f4c76a01ac98fea237bff44bb4a61f7a51234c85a151d",
+          "dependencies": 3
+        }
+      ]
+    }
+  }
+}
