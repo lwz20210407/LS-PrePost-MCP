@@ -2,13 +2,15 @@
 
 <div align="center">
 
-# LS-PrePost-MCP · LS-DYNA 前后处理自动化
+<img src="docs/images/lspp-mcp.svg" width="100%" alt="LS-PrePost MCP · 从关键字模型到仿真结果，线框与着色网格示意">
 
-### Model Inspection · Result Extraction · Native LS-PrePost Automation
+# LS-PrePost-MCP · LS-DYNA 通用前后处理
 
-**用自然语言检查 K 文件、提取场量和时程，让 LS-PrePost 出图，再用原始数据核对。**
+### LS-DYNA Preprocessing · Postprocessing · Automation
 
-*Connect an AI assistant to local LS-DYNA models, simulation results and LS-PrePost.*
+**让 AI 助手直接操作本机的 LS-PrePost，检查模型、编辑关键字、读取仿真结果、导出曲线和云图。**
+
+*Build and inspect models, automate LS-PrePost, and trace simulation results back to the source files.*
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-stdio-176B68)
@@ -16,65 +18,169 @@
 ![Package](https://img.shields.io/badge/Package-v0.4.0-49566E)
 [![License](https://img.shields.io/badge/License-MIT-278653)](LICENSE)
 
-**[🚀 跑通第一个模型](#start)　·　[🤖 接入 AI 助手](#mcp)　·　[📈 复算弹丸时程](#impact)　·　[🧰 工具与参数](docs/TOOLS.md)**
+**[🚀 快速开始](#quick)　·　[🤖 接入 AI 助手](#mcp)　·　[📖 工具与参数](docs/TOOLS.md)　·　[🧩 配套 Skill](skills/ls-prepost/SKILL.md)**
+
+[前处理](#pre)　·　[后处理](#post)　·　[原生自动化](#native)　·　[操作演示](#demo)　·　[版本兼容](#versions)　·　[开发进度](#docs)
 
 </div>
 
-LS-PrePost-MCP 是一个在本机运行的 [MCP](https://modelcontextprotocol.io/) 服务。AI 助手可以直接读取 LS-DYNA 模型和计算结果，也可以调用本机的 LS-PrePost 执行原生命令。以下面这组弹丸穿板结果为例。
+**求解前，检查模型里的定义和引用。求解后，把云图上的位置、数据表里的编号和曲线上的时刻对应起来。**
 
-> **弹丸穿板后，最后一帧仍存活的实体单元中，哪个单元的 von Mises 应力最大？它什么时候达到这个值？**
+LS-PrePost-MCP 是一套面向 LS-DYNA 的本地前后处理工具。通过 [MCP](https://modelcontextprotocol.io/) 接入 AI 助手后，可以用自然语言描述任务，由助手调用关键字工具、结果读取器或本机 LS-PrePost。你可以直接打开生成的 K 文件、CSV、曲线和图像，也可以从命令行重复执行同一操作。
+
+> [!TIP]
+> **只有 K 文件？** 从[双壳板示例](#quick)开始，不安装 LS-PrePost 也能完成第一次模型检查和编辑。
+>
+> **已经有结果文件？** 直接看[结果提取](#post)。需要原生视图、脚本或会话时，再[配置 LS-PrePost](#native)。
+
+<a id="features"></a>
+
+## ✨ 能帮你完成哪些工作？
+
+| 工程任务 | 可以直接交给助手的问题 | 主要输出 |
+|:--|:--|:--|
+| 🗂️ **模型清点** | 装配引用了哪些子文件？哪些 Part 共用一种材料？ | Include 树、部件清单 |
+| 🧱 **模型编辑** | 把端面节点建成集合，保留原编号，另存模型。 | K 文件副本、修改记录 |
+| 🔎 **质量检查** | 约束引用的集合存在吗？哪些单元超过给定阈值？ | 异常编号、检查报告 |
+| 🎨 **场量与云图** | 指定状态的等效应力分布如何？峰值在哪里？ | 场数据、极值编号、图像 |
+| 📈 **时程与曲线** | 导出测点位移，放在一张图上对比。 | 多条时程、CSV、曲线图 |
+| ⚖️ **能量分析** | 比较整体动能与内能，再看各部件的贡献。 | 能量时程、缺失项 |
+| ⚙️ **原生自动化** | 重放已核对的命令流，保存每次的执行结果。 | 命令、日志、产物 |
+
+**v0.4.0** 提供两种接入方式。完整模式直接公开 [163 个工具](docs/TOOLS.md)，精简模式通过 **3 个入口**按需查询并执行相同操作。v0.5 的任务及完成情况见[开发进度](#docs)。
+
+<a id="demo"></a>
+
+## 🎬 从一句工程需求到可核对的结果
+
+<table>
+<tr>
+<td width="50%" align="center"><a href="#pre"><b>🧩 前处理 · 几何选点与建集</b></a></td>
+<td width="50%" align="center"><a href="#post"><b>📊 后处理 · 场量与时程</b></a></td>
+</tr>
+<tr>
+<td align="center"><a href="#pre"><img src="docs/images/panel-sets.svg" width="100%" alt="两个壳单元共用一条边，显示 Part、节点与集合编号"></a></td>
+<td align="center"><a href="#post"><img src="docs/images/impact-fringe.png" width="100%" alt="由 LS-PrePost 输出的等效应力云图，保留时间、图例和极值编号"></a></td>
+</tr>
+<tr>
+<td valign="top">输入 <code>*.k</code>，指定几何位置。检查新集合的成员、原模型和输出副本。</td>
+<td valign="top">输入 <code>d3plot</code>，指定状态和物理量。对照场值、实体编号和时程数据。</td>
+</tr>
+</table>
+
+**前处理**从模型副本检查改了什么，**后处理**从原始结果核对读到了什么。两条流程都能在命令行或 MCP 客户端中独立完成。
+
+<a id="pre"></a>
+
+### 1️⃣ 前处理 · 按几何位置建立节点集
+
+> **给 AI 助手的任务**　检查这份 K 文件，找到两块壳板在 X = 0 平面上的公共边。把这条边的节点建成 61 号节点集，另存模型，检查集合成员和引用。原文件不要改动。
+
+<p align="center">
+  <a href="docs/images/panel-sets.svg"><img src="docs/images/panel-sets.svg" width="92%" alt="部件 7 和 9 共用节点 23 和 37，节点集 31 和 35 分布在公共边两侧"></a><br>
+  <sub>图 1　按示例 K 文件的原始坐标和连接关系绘制。左右两块板共用一条边。</sub>
+</p>
+
+**为什么要同时说明实体类型和编号？** 这份模型中，节点集、壳单元集和部件集都用到了编号 31。只说“查看集合 31”，就会得到三个不同的答案。
+
+| 步骤 | MCP 调用 | 这次实际读到的结果 |
+|:--:|:--|:--|
+| ① | `model_info` 清点原模型 | 6 个节点，2 个壳单元，Part 7 和 9 共用截面 1、材料 1 |
+| ② | `create_entities` 按平面选点建集 | 新建 `*SET_NODE_LIST`，SID 为 61，写入作业目录 |
+| ③ | `model_info` 再读副本 | 节点集从 2 个增至 3 个，新集合有 2 个成员 |
+| ④ | `check_model` 核对引用 | 悬空引用 0，重复定义 0，原文件 SHA-256 未变 |
+
+打开副本，可以直接找到这三行。`compact` 和 `full` 两种 MCP 入口得到了相同的节点编号。
+
+```text
+*SET_NODE_LIST
+        61
+        23        37
+```
+
+[生成示例并动手操作](#quick)　·　[关键字编辑参数](docs/TOOLS.md)　·　[模型检查的适用范围](docs/TASKS.md)
+
+<a id="post"></a>
+
+### 2️⃣ 后处理 · 从结果文件到曲线与云图
+
+日常后处理常遇到三种输入。`d3plot` 保存各状态的模型与场量，`binout` 和 ASCII 文件保存已请求输出的数据库记录。拿到结果目录时，先确认实际写出了哪些量，再选取实体和分量。
+
+| 想得到的结果 | 先查看 | 再提取或处理 |
+|---|---|---|
+| 节点位移、速度或加速度 | `result_info` 查看状态和可用变量 | `extract_history` 指定节点编号、分量和单位 |
+| 单元应力、塑性应变和极值 | 确认实体类型、状态、层或积分点 | `extract_field` 读取场数据，保留存活标记 |
+| 数据库曲线 | `inspect_binout` 查看库与分支 | `extract_database` 指定库和分量。ASCII 文件按实际格式选取读取器 |
+| 整体及部件能量 | 核对 GLSTAT 和 MATSUM 的时间轴 | `check_energy` 读入能量项，按给定条件检查 |
+| 曲线计算、绘图和动画 | 检查横坐标、单位与帧范围 | `curve_ops`、`render_xyplot`，或在原生会话中导出图像和动画 |
+
+> **给 AI 助手的任务**　列出结果文件包含的状态、变量和可用数据库。把我关心的节点位移和单元应力分别导出为 CSV，保留实体编号、原始时刻、单位和删除标记。缺少的数据请单列。
+
+<details>
+<summary><b>查看一个后处理实例 · 从原生云图定位单元，导出同一单元的时程</b></summary>
+
+这次只关心末态的存活实体。从公开的弹丸穿板算例读出第 16 态，5,664 个实体中有 614 个已删除。在剩下的 5,050 个单元中查找最大值，就能把图上的极值标注与 CSV 中的用户单元编号对应起来。
 
 <p align="center">
   <a href="docs/images/impact-fringe.png"><img src="docs/images/impact-fringe.png" width="100%" alt="LS-PrePost 4.14 输出的弹丸穿板第 16 态实体等效应力云图，最大值位于单元 1722"></a>
   <br>
-  <sub>图 1　Ansys Projectile Penetrating Plate · LS-PrePost 4.14 原生云图。点击查看完整标题、十段色带和极值编号。</sub>
+  <sub>图 2　Ansys Projectile Penetrating Plate · LS-PrePost 4.14 原生云图。点击查看标题、色标和极值编号。</sub>
 </p>
 
 **末态的最高应力出现在单元 1722。** 把这个单元的 16 个状态连成一条曲线，可以看到它在第 15 态就达到了峰值，第 16 态保持不变。
 
 <p align="center">
-  <a href="docs/images/impact-history.svg"><img src="docs/images/impact-history.svg" width="94%" alt="用户单元 1722 的 16 个等效应力样本，最后两个状态同为最大值"></a>
+  <a href="docs/images/impact-history.svg"><img src="docs/images/impact-history.svg" width="94%" alt="单元 1722 的 16 个等效应力样本，最后两个状态同为最大值"></a>
   <br>
-  <sub>图 2　固定单元 1722，按 d3plot 原始状态顺序绘制。时间和应力均保留模型数值，未指定物理单位。</sub>
+  <sub>图 3　固定单元 1722，按 d3plot 原始状态顺序绘制。时间和应力均保留模型数值，未指定物理单位。</sub>
 </p>
 
-程序用原始应力的六个分量复算了单元 1722 的全部 16 个状态，和时程读取结果的最大绝对差约为 `1.73 × 10⁻¹⁸`。 下面的[复算步骤](#impact)使用主分支已有的 `extract_history` 导出时程。图 1 来自开发版在 LS-PrePost 4.14 上的实测，供对照使用。
+程序用原始应力的六个分量复算了单元 1722 的全部 16 个状态，和时程读取结果的最大绝对差约为 `1.73 × 10⁻¹⁸`。图 2 来自开发版在 LS-PrePost 4.14 上的实测。主分支可用 `extract_field` 和 `extract_history` 独立复核这些数值。
 
-本项目供 LS-DYNA 前后处理使用，不提交求解作业。当前包版本为 `0.4.0`，`v0.5` 仍在开发。各功能的适用范围见[任务目录](docs/TASKS.md)。
+</details>
 
-<table align="center">
-  <tr>
-    <td align="center"><a href="#start">🚀 第一个模型</a></td>
-    <td align="center"><a href="#mcp">🤖 MCP 配置</a></td>
-    <td align="center"><a href="#impact">🎯 弹丸时程复算</a></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="#model">🧩 前处理与重开</a></td>
-    <td align="center"><a href="#results">📊 场量、曲线与云图</a></td>
-    <td align="center"><a href="#automation">⚙️ 脚本与配方</a></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="#versions">🖥️ 版本选择</a></td>
-    <td align="center"><a href="#faq">💡 常见问题</a></td>
-    <td align="center"><a href="#docs">📚 文档与进度</a></td>
-  </tr>
-</table>
+[复算这个公开算例](#impact)　·　[读取 RBDOUT CSV](docs/DEVELOPMENT.md#q06-rbdout-csv-导出读取)　·　[NODOUT 转动分量](docs/DEVELOPMENT.md#q06-nodout-原始转动分量)
 
-<a id="start"></a>
+<a id="native"></a>
 
-## 🚀 从两块相邻的壳板开始
+### 3️⃣ 原生自动化 · 把已有的操作交给 LS-PrePost
 
-先清点一个只有六个节点、两个壳单元的 K 文件，再检查它们共用的边。**这个示例无需安装 LS-PrePost，也无需外部模型或 AI 客户端。**
+如果工程里已经积累了 cfile、SCL 和脚本，可以先把一段操作跑通，明确每次哪些参数会变、需要哪些输入、应该生成哪些文件，再把它整理成配方。
 
-<p align="center">
-  <img src="docs/images/panel-sets.svg" width="92%" alt="两块相邻壳板分别属于部件 7 和 9。节点集 31 与 35 共享节点 23 和 37">
-  <br>
-  <sub>图 3　按 panels.k 原始坐标绘制的俯视示意图。两个壳共用一条边，部件和节点集分别编号。</sub>
-</p>
+> **给 AI 助手的任务**　先列出这个脚本需要的模型、参数和输出文件。确认后在独立进程执行，检查导出的文件能否读回。保留命令、日志和失败原因。
 
-### ① 安装主机环境
+| 已有的工作方式 | 可使用的入口 | 适合的任务 |
+|---|---|---|
+| 命令栏、cfile | `prepare_native_program` → `execute_native_program` | 重放经过检查的操作步骤 |
+| SCL、应用内 Python | `probe_scl`、`probe_environment`、`run_script` | 查询原生数据，执行脚本并导出结果 |
+| 原生宏与录制命令 | `create_native_macro`、`import_command_recording` | 整理可复用命令，检查模型编号、参数和依赖 |
+| 配方库 | `find_recipe` → `run_recipe` | 复用[模型计数](src/ls_prepost_mcp/native/recipes/model_inventory/recipe.yaml)、节点坐标、快照等操作 |
+| 图形会话 | `inspect_gui_mesh`、`set_view`、`export_gui_curve_plot` | 在指定会话中查看模型、定位实体、调整视图和导图 |
 
-准备 Git、[uv](https://docs.astral.sh/uv/getting-started/installation/) 和 Python 3.11 或更高版本。以下命令按 Windows 上的 PowerShell 7.3 或更新版本编写。在同一个终端依次执行。
+<details>
+<summary><b>展开查看本机原生环境检查命令</b></summary>
+
+完成[快速开始](#quick)后，在同一终端把可执行文件路径换成本机安装路径。`probe_environment` 和 `probe_scl` 都会调用本机程序。
+
+```powershell
+$env:LSPP_EXECUTABLE = 'C:\path\to\lsprepost4.13.exe'
+uv run --no-sync lspp probe_environment
+uv run --no-sync lspp probe_scl --json $request
+```
+
+节点计数应与模型中的 6 个节点一致。若内嵌 Python 不可用，先核查安装版本、解释器和配置文件。[安装与排错](docs/INSTALL.md)
+
+</details>
+
+[↑ 回到顶部](#top)
+
+<a id="quick"></a>
+
+## 🚀 快速开始
+
+**最短流程**　安装依赖 → 生成双壳板 → 查看 Part 和集合 → 新建节点集 → 读回副本
+
+只需 Git、Python 3.11+ 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。以下命令在同一个 PowerShell 7.3 或更高版本终端中执行。使用自己的 K 文件时，请按模型实际位置和已有集合编号调整选区与 SID。
 
 ```powershell
 git clone https://github.com/lwz20210407/LS-PrePost-MCP.git
@@ -82,9 +188,10 @@ Set-Location LS-PrePost-MCP
 uv sync --locked --extra results --extra pydyna
 ```
 
-`results` 安装 LASSO 结果读取器，`pydyna` 提供关键字相关能力。只运行下面的模型清点时，`uv sync --locked` 即可。
+`results` 提供 LASSO 结果读取器，`pydyna` 提供关键字相关能力。只运行下面的双壳板示例时，安装基础依赖即可。
 
-### ② 在临时工作目录生成双壳板
+<details>
+<summary><b>① 没有现成模型？展开生成示例 panels.k</b></summary>
 
 以下命令新建工作目录，后续示例继续使用它。两块板共享节点 23 和 37。
 
@@ -133,7 +240,9 @@ Right
 '@ | Set-Content -LiteralPath $model -Encoding ascii
 ```
 
-### ③ 清点部件、材料和集合
+</details>
+
+### ② 清点模型
 
 ```powershell
 $request = @{ model = $model } | ConvertTo-Json -Compress
@@ -148,16 +257,43 @@ $info.data.sets | Format-Table keyword, sid, members
 
 应得到 `succeeded` 和 `keyword-engine`。两个壳单元分别属于部件 **7（Left）** 和 **9（Right）**，共用截面 1 和材料 1。节点集 31、35 各有 4 个成员。文件里还有编号同为 31 的壳集和部件集，查询时要同时说明集合类型。
 
-如已安装并初始化 LS-PrePost，可进一步核对原生程序读到的节点数。将路径改成本机可执行文件。
+### ③ 按平面选择节点，另存并验证
 
 ```powershell
-$env:LSPP_EXECUTABLE = 'C:\path\to\lsprepost4.13.exe'
-uv run --no-sync lspp probe_scl --json $request
+$before = (Get-FileHash -LiteralPath $model).Hash
+$edit = @{
+    model = $model
+    entities = @(
+        @{
+            op = 'create_set'
+            kind = 'node'
+            sid = 61
+            select = @{ plane = @{ point = @(0,0,0); normal = @(1,0,0) } }
+        }
+    )
+} | ConvertTo-Json -Depth 8 -Compress
+$copy = uv run --no-sync lspp create_entities --json $edit | ConvertFrom-Json
+if ($copy.status -ne 'succeeded') { throw ($copy.error | ConvertTo-Json) }
+$next = @{ model = $copy.data.main } | ConvertTo-Json -Compress
+$after = uv run --no-sync lspp model_info --json $next | ConvertFrom-Json
+$after.data.sets | Format-Table keyword, sid, members
+$check = uv run --no-sync lspp check_model --json $next | ConvertFrom-Json
+$check.data.references | Select-Object dangling, duplicates
+$before -eq (Get-FileHash -LiteralPath $model).Hash
 ```
+
+最后一行应为 `True`。查看 `$copy.data.main` 指向的新文件，核对集合 61 中的节点 23、37。[对照操作结果](#pre)
 
 <a id="mcp"></a>
 
 ## 🤖 接入 AI 助手
+
+以“建一个端面节点集”为例，助手需要先找到对应操作，再看参数中如何指定选区和集合编号，最后提交请求。精简模式把这三步分别交给下面三个工具。
+
+| 查找 | 查看参数 | 执行 |
+|:--|:--|:--|
+| `lspp_find_operations` | `lspp_describe_operation` | `lspp_run_operation` |
+| 按需求找到 `create_entities` | 核对模型路径、实体类型和选区 | 返回副本路径、变更及检查结果 |
 
 在支持 MCP 的客户端添加本地 **stdio** 服务。下例使用常见的 `mcpServers` 配置格式。将仓库位置、工作目录、输入根目录和可执行文件替换为本机路径。客户端进程需要能找到 `uv`。
 
@@ -180,11 +316,10 @@ uv run --no-sync lspp probe_scl --json $request
 
 只读 K 文件时可省略 `LSPP_EXECUTABLE`。服务按 `LSPP_WORKSPACE` 解析相对输入路径，绝对路径须位于工作目录或允许的输入根目录内。Windows 用分号分隔多个根目录。Shell 里临时设置的变量未必会传给单独启动的客户端。
 
-**连接后可以直接提出第一个问题。** 将上一步生成的 `panels.k` 复制到配置中的工作目录，或把示例路径换成允许读取的实际文件路径。
+**连接后可以直接提出第一个问题。** 将快速开始中生成的 `panels.k` 复制到配置中的工作目录，或把示例路径换成允许读取的实际文件路径。
 
 > 请用 model_info 查看 D:/lspp-jobs/panels.k。列出每个 Part 的编号、名称、材料号和截面号，再按集合类型列出成员数量。不要修改文件。
 
-- `compact` 只注册 `lspp_find_operations`、`lspp_describe_operation`、`lspp_run_operation` 三个工具，依次查询操作、获取参数、执行请求。
 - `full` 是默认模式，直接注册 `model_info`、`run_recipe` 等工具。两种模式使用同一套实现。
 - 支持 Agent Skills 的客户端还可安装 [ls-prepost](skills/ls-prepost/SKILL.md)。客户端配置和可选后端见[安装指南](docs/INSTALL.md)。
 
@@ -209,7 +344,10 @@ uv run --no-sync lspp probe_scl --json $request
 
 <a id="impact"></a>
 
-## 🎯 弹丸穿板 · 复算单元时程
+## 📂 可选算例 · 用真实 d3plot 复核场量和时程
+
+<details>
+<summary><b>下载公开样本，运行场数据与时程提取命令</b></summary>
 
 使用 Ansys 公开的 [Projectile Penetrating Plate](https://github.com/ansys/example-data/tree/f23145746df5a2711d5144bdcecf2bdca01bcdf4/result_files/d3plot_projectile)。同一目录下需保留主文件 `d3plot` 和续文件 `d3plot01` 至 `d3plot16`，共 **17 个文件、16 个状态**。工具只接收主文件路径。
 
@@ -223,7 +361,7 @@ uv run --no-sync lspp probe_scl --json $request
 <details>
 <summary>从固定版本下载这 17 个公开结果文件</summary>
 
-在上面的 PowerShell 终端内运行。下载位置是工作目录内的新文件夹。也可自行准备完整结果目录，将 `$source` 设为主文件绝对路径。
+在完成[快速开始](#quick)的 PowerShell 终端内运行。文件将保存到工作目录的新子目录中。也可自行准备完整结果目录，将 `$source` 设为主文件绝对路径。
 
 ```powershell
 $base = 'https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/result_files/d3plot_projectile'
@@ -241,14 +379,30 @@ Get-FileHash $source -Algorithm SHA256
 
 </details>
 
-### 用主分支直接读取 16 个状态
+### 找到末态应力最大的存活单元
+
+```powershell
+$field = @{
+    path = $source
+    family = 'solid'
+    quantity = 'von_mises'
+    state = 16
+    mask = 'alive'
+    units = 'as_stored'
+} | ConvertTo-Json -Compress
+$result = uv run --no-sync lspp extract_field --json $field | ConvertFrom-Json
+$result.data.extrema.max
+$result.data.row_count
+```
+
+### 根据单元号读取 16 个状态
 
 ```powershell
 $history = @{
     path = $source
     domain = 'solid'
     quantity = 'von_mises'
-    entity_ids = @(1722)
+    entity_ids = @($result.data.extrema.max.id)
     units = 'as_stored'
     time_units = 'as_stored'
 } | ConvertTo-Json -Depth 4 -Compress
@@ -268,50 +422,33 @@ Get-Content -LiteralPath $curve.artifacts[0].path -Tail 2
 
 单元 1722 在这两帧都存活。仅凭这条曲线可以确认该单元的峰值时刻。要找全模型峰值，还须用 `extract_field` 比较同一状态下的所有存活实体，并保留用户单元编号。
 
-<a id="model"></a>
-
-## 🧩 前处理 · 从检查到重开
-
-| 工程问题 | 调用 | 复核重点 |
-| --- | --- | --- |
-| 模型中有哪些部件和集合？ | `model_info`、`list_nodes` | 部件号、材料号、节点坐标及 Include 树 |
-| 是否有重复节点或质量问题？ | `check_model` | 指明距离容差与质量阈值，核对异常实体编号 |
-| 如何修改卡片或网格？ | `edit_keywords`、`create_entities`、`mesh_ops` | 先核对[支持的参数](docs/TOOLS.md)，再比较副本和原件 |
-| 另存后模型是否完整？ | `save_model` | 核对预期部件号、节点及单元数，检查重开日志 |
-
-> 请检查双壳板模型，按集合类型列出编号 31 的全部定义。列出两个壳单元的节点编号，找出公共边，保留原文件。
-
-<a id="results"></a>
-
-## 📊 后处理 · 选择数据和核对方式
-
-| 工程问题 | 数据与操作 | 复核重点 |
-| --- | --- | --- |
-| 哪些状态和场量可读？ | `d3plot` → `result_info` | 实际时间轴、单元类型和缺失项 |
-| 指定单元的应力是多少？ | `extract_field`、`extract_history` | 用户编号、状态、存储点、删除掩码和单位 |
-| 需要导出视图或云图？ | `render_snapshot` | 视图、状态、变量编号和安装版本。图像导出后仍须核对标题和色标 |
-| 如何读取数据库中的曲线？ | `extract_database` | 数据库、列名和实体范围。见 [RBDOUT CSV](docs/DEVELOPMENT.md#q06-rbdout-csv-导出读取) 和 [NODOUT 转动分量](docs/DEVELOPMENT.md#q06-nodout-原始转动分量) |
-| 如何检查能量？ | `check_energy` | 指定输入格式、整体与部件范围，记录缺失数据和阈值 |
-
-<a id="automation"></a>
-
-## ⚙️ 脚本、配方与工作流
-
-- **运行已有命令。** 用 `prepare_native_program` 查看命令、依赖和预期产物，确认后把准备作业编号和对应摘要交给 `execute_native_program`。
-- **复用原生操作。** 用 `find_recipe` 检索已有配方，核对版本和参数后再用 `run_recipe` 执行。可从[原生模型计数](src/ls_prepost_mcp/native/recipes/model_inventory/recipe.yaml)开始。
-- **查询工程流程。** 用 `search_workflows` 搜索[工作流示例](examples/workflows/)，用 `search_docs` 查看命令与脚本 API 的出处和适用范围。
+</details>
 
 <a id="versions"></a>
 
 ## 🖥️ 选择本机 LS-PrePost 版本
 
-主分支的主要原生验证环境是 Windows LS-PrePost 4.13.4。4.10 和 4.8 的已验证子集见[兼容性记录](docs/COMPATIBILITY.md)。首页的 4.14 图像是单个算例的实测结果，其他版本和操作仍需分别核对。
+主要原生验证环境是 Windows LS-PrePost 4.13.4。4.10 和 4.8 的已验证子集见[兼容性记录](docs/COMPATIBILITY.md)。算例中的 4.14 图像是单个算例的实测结果，其他版本和操作仍需分别核对。
 
 设置 `LSPP_EXECUTABLE` 选择默认程序。多版本并存时可用 `LSPP_EXECUTABLES` 登记多个路径，用 `list_installations` 检查配置，再用 `run_on_version` 在指定版本上执行支持的操作。[多版本配置](docs/INSTALL.md) · [历史版本与兼容范围](docs/COMPATIBILITY.md)
 
 <a id="faq"></a>
 
 ## 💡 常见问题
+
+<details>
+<summary><b>哪些任务可以不安装 LS-PrePost？</b></summary>
+
+模型清点、受支持的关键字编辑和文件级结果提取都可以在主机上运行。读取 d3plot 或 binout 时需要相应读取器。原生脚本、图形会话、原生重开和 LS-PrePost 出图需要本机安装。
+
+</details>
+
+<details>
+<summary><b>能直接提交 LS-DYNA 求解吗？</b></summary>
+
+当前范围是前处理和后处理。可以准备并检查模型、读取已有结果，求解作业沿用你的计算环境和提交流程。
+
+</details>
 
 <details>
 <summary><b>为什么能打开 K 文件，却不能运行应用内 Python？</b></summary>
