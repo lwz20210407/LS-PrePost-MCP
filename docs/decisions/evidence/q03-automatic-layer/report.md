@@ -42,7 +42,9 @@
 }
 ~~~
 
-命名层可指定 `inner`、`mid` 或 `outer`。自动匹配要求多存储点、明确的删除标记和 1 至 1000 个活动壳单元。默认全模型，也可用 `part_ids` 指定一个有可靠编号的零件。原始分量顺序为 `sxx, syy, szz, sxy, syz, szx`，保留原有坐标系和数值。先检查 `JobResult.status`、核对记录及 `artifacts`，再使用返回的 CSV 和 NPZ。不要将下表的点号作为其他模型或时刻的通用层序。
+命名层可指定 `inner`、`mid` 或 `outer`。自动匹配要求多存储点、明确的删除标记和至少一个活动壳单元。默认全模型，也可用 `part_ids` 指定一个有可靠编号的零件。原始分量顺序为 `sxx, syy, szz, sxy, syz, szx`，保留原有坐标系和数值。先检查 `JobResult.status`、核对记录及 `artifacts`，再使用返回的 CSV 和 NPZ。不要将下表的点号作为其他模型或时刻的通用层序。
+
+超过 1,000 个活动壳时，一次直接调用按原始用户 ID 顺序串行处理，每批最多 1,000 个。每批及整体必须唯一匹配同一存储点。每次请求上限为 100,000 个 ID，所有批次输入副本合计上限为 1,000 个文件和 2 GiB。任一批次失败时，可在 `error.native_batches` 查看批次、起止行和已有的原生作业编号。父作业保留诊断，不发布未通过完整检查的预览或数据文件。
 
 ## 五版实测
 
@@ -60,4 +62,4 @@
 
 **歧义对照**使用 [open-lasso 的 50 percent rund 算例](https://github.com/open-lasso-python/lasso-python/tree/3ceef6c7a8700afa03c6ffb852dd42d6a12bf676/test/test_data/d3plot_solid_int) 的 23 卷文件。4.14 full 选 `state=1`、`part_ids=[3000]`、`native_sampling="mid"`。八个活动壳单元的五个候选点全为零，五点同时匹配。请求失败，未交付 CSV 或 NPZ。
 
-[脱敏记录](observations.json)保留原生及导出作业编号、输入和程序散列、每点不一致单元数、导出散列和歧义记录。[记录回归](../../../../tests/test_automatic_layer_receipts.py)与[自动匹配测试](../../../../tests/test_tensor_auto.py)可离线运行。
+[本轮脱敏记录](observations-d23.json)来自干净提交 `76a39ca33175919c4687caa6ad59f5d7af8fdf6f`。六次调用的父作业和原生子作业均重新执行。逐项对照[原始记录](observations.json)，除作业编号外，输入与输出散列、各点不一致单元数、误差和歧义信息全部一致。[记录回归](../../../../tests/test_automatic_layer_receipts.py)与[自动匹配测试](../../../../tests/test_tensor_auto.py)可离线运行。
