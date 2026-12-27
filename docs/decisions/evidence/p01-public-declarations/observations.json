@@ -1,0 +1,643 @@
+{
+  "captures": [
+    {
+      "commit": "c40b085a20d505a2c4aff93dad832347ebdf5f73",
+      "files": 1102,
+      "snapshot": "69ef15a6826304a603ebd17dc74fe3104b5cee1a79f97b728d97689dacb7cd9b"
+    },
+    {
+      "commit": "8ccb9f32e27e9c63289995cb29f37540e9491310",
+      "files": 1104,
+      "snapshot": "e3fae35370e4a0f16a40aca1a07118af86117373a9cee46c3a3cdbcfbeb20f48"
+    }
+  ],
+  "dataset_versions": {
+    "bprm9mpdnb": 1,
+    "zz4k82w7bs": 1
+  },
+  "models": [
+    {
+      "archive_entry": "TRC_cyclic_modelling_data/03_LS-DYNA_input/01_homogenised_solid_MAT273/main.k",
+      "case": "01_homogenised_solid_MAT273",
+      "contacts": 0,
+      "dataset": "zz4k82w7bs",
+      "elapsed_ms": [
+        {
+          "compact": 7403.87,
+          "full": 5789.35
+        },
+        {
+          "compact": 6490.2,
+          "full": 6119.2
+        }
+      ],
+      "elements": {
+        "*ELEMENT_SOLID": 660
+      },
+      "erosion_modifiers": 0,
+      "inputs": {
+        "main.k": "43a1b042f69bee6af32aa9026cf41f6862ccba988441ac3406c58f067c3ec352"
+      },
+      "keyword_blocks": 31,
+      "materials": 1,
+      "parts": 1,
+      "sections": 2,
+      "sets_after": 3,
+      "sets_before": 3
+    },
+    {
+      "archive_entry": "TRC_cyclic_modelling_data/03_LS-DYNA_input/14_sensitivity_checks/01_mesh_20mm/main.k",
+      "case": "01_mesh_20mm",
+      "contacts": 0,
+      "dataset": "zz4k82w7bs",
+      "elapsed_ms": [
+        {
+          "compact": 53.19,
+          "full": 53.21
+        },
+        {
+          "compact": 52.46,
+          "full": 55.67
+        }
+      ],
+      "elements": {
+        "*ELEMENT_BEAM": 220,
+        "*ELEMENT_SOLID": 165
+      },
+      "erosion_modifiers": 1,
+      "inputs": {
+        "main.k": "b579a3e545ca11c46fa388bdd9c1817f8ee5f92b83340066fcaab39164770917"
+      },
+      "keyword_blocks": 36,
+      "materials": 2,
+      "parts": 2,
+      "sections": 2,
+      "sets_after": 3,
+      "sets_before": 3
+    },
+    {
+      "archive_entry": "TRC_cyclic_modelling_data/03_LS-DYNA_input/02_homogenised_shell_MAT172/main.k",
+      "case": "02_homogenised_shell_MAT172",
+      "contacts": 0,
+      "dataset": "zz4k82w7bs",
+      "elapsed_ms": [
+        {
+          "compact": 33.3,
+          "full": 32.55
+        },
+        {
+          "compact": 30.75,
+          "full": 31.55
+        }
+      ],
+      "elements": {
+        "*ELEMENT_SHELL": 660
+      },
+      "erosion_modifiers": 0,
+      "inputs": {
+        "main.k": "714968c7eb909c0796425affbb4e282f0a9cacc2ce0f5fd1936b191e3ea3080d"
+      },
+      "keyword_blocks": 30,
+      "materials": 1,
+      "parts": 1,
+      "sections": 1,
+      "sets_after": 3,
+      "sets_before": 3
+    },
+    {
+      "archive_entry": "TRC_cyclic_modelling_data/03_LS-DYNA_input/14_sensitivity_checks/02_mesh_10mm/main.k",
+      "case": "02_mesh_10mm",
+      "contacts": 0,
+      "dataset": "zz4k82w7bs",
+      "elapsed_ms": [
+        {
+          "compact": 67.18,
+          "full": 56.44
+        },
+        {
+          "compact": 58.93,
+          "full": 53.03
+        }
+      ],
+      "elements": {
+        "*ELEMENT_BEAM": 440,
+        "*ELEMENT_SOLID": 660
+      },
+      "erosion_modifiers": 1,
+      "inputs": {
+        "main.k": "ffe2b35bf85882995b4e2231799ead25a6448f59f39b912bb86bfce435aff8e1"
+      },
+      "keyword_blocks": 36,
+      "materials": 2,
+      "parts": 2,
+      "sections": 2,
+      "sets_after": 3,
+      "sets_before": 3
+    },
+    {
+      "archive_entry": "TRC_cyclic_modelling_data/03_LS-DYNA_input/14_sensitivity_checks/03_mesh_5mm/main.k",
+      "case": "03_mesh_5mm",
+      "contacts": 0,
+      "dataset": "zz4k82w7bs",
+      "elapsed_ms": [
+        {
+          "compact": 72.59,
+          "full": 81.23
+        },
+        {
+          "compact": 69.84,
+          "full": 67.78
+        }
+      ],
+      "elements": {
+        "*ELEMENT_BEAM": 880,
+        "*ELEMENT_SOLID": 5280
+      },
+      "erosion_modifiers": 1,
+      "inputs": {
+        "main.k": "cdfc8e4a9e1d419769b84981318489976f44bfb320a29c3e0cccede4c99f8af6"
+      },
+      "keyword_blocks": 36,
+      "materials": 2,
+      "parts": 2,
+      "sections": 2,
+      "sets_after": 3,
+      "sets_before": 3
+    },
+    {
+      "archive_entry": "TRC_cyclic_modelling_data/03_LS-DYNA_input/03_smeared_Winfrith_RATE1/main.k",
+      "case": "03_smeared_Winfrith_RATE1",
+      "contacts": 0,
+      "dataset": "zz4k82w7bs",
+      "elapsed_ms": [
+        {
+          "compact": 39.89,
+          "full": 34.64
+        },
+        {
+          "compact": 32.97,
+          "full": 33.91
+        }
+      ],
+      "elements": {
+        "*ELEMENT_SOLID": 660
+      },
+      "erosion_modifiers": 0,
+      "inputs": {
+        "main.k": "c4f95ca61f5c3d34d96b59b819ee8fe3c5a1756d85582826c3e0107f9642b807"
+      },
+      "keyword_blocks": 32,
+      "materials": 2,
+      "parts": 1,
+      "sections": 2,
+      "sets_after": 3,
+      "sets_before": 3
+    },
+    {
+      "archive_entry": "TRC_cyclic_modelling_data/03_LS-DYNA_input/14_sensitivity_checks/04_clamps_steel_jaws/main.k",
+      "case": "04_clamps_steel_jaws",
+      "contacts": 0,
+      "dataset": "zz4k82w7bs",
+      "elapsed_ms": [
+        {
+          "compact": 58.14,
+          "full": 60.08
+        },
+        {
+          "compact": 58.91,
+          "full": 57.75
+        }
+      ],
+      "elements": {
+        "*ELEMENT_BEAM": 440,
+        "*ELEMENT_SOLID": 1476
+      },
+      "erosion_modifiers": 1,
+      "inputs": {
+        "main.k": "13b14bce9c90c9285f72f720ca3bce6453df0dd87eae529e6593221301c57a43"
+      },
+      "keyword_blocks": 39,
+      "materials": 3,
+      "parts": 3,
+      "sections": 3,
+      "sets_after": 3,
+      "sets_before": 3
+    },
+    {
+      "archive_entry": "TRC_cyclic_modelling_data/03_LS-DYNA_input/04_smeared_Winfrith_RATE8/main.k",
+      "case": "04_smeared_Winfrith_RATE8",
+      "contacts": 0,
+      "dataset": "zz4k82w7bs",
+      "elapsed_ms": [
+        {
+          "compact": 33.67,
+          "full": 39.85
+        },
+        {
+          "compact": 32.69,
+          "full": 33.07
+        }
+      ],
+      "elements": {
+        "*ELEMENT_SOLID": 660
+      },
+      "erosion_modifiers": 0,
+      "inputs": {
+        "main.k": "5fb0beed59a47a4ba3b3d48c477adf47cb0231a688a691d5582452f1efad6331"
+      },
+      "keyword_blocks": 32,
+      "materials": 2,
+      "parts": 1,
+      "sections": 2,
+      "sets_after": 3,
+      "sets_before": 3
+    },
+    {
+      "archive_entry": "TRC_cyclic_modelling_data/03_LS-DYNA_input/05_discrete_CSCM_perfect_bond/main.k",
+      "case": "05_discrete_CSCM_perfect_bond",
+      "contacts": 0,
+      "dataset": "zz4k82w7bs",
+      "elapsed_ms": [
+        {
+          "compact": 54.56,
+          "full": 63.58
+        },
+        {
+          "compact": 56.54,
+          "full": 53.53
+        }
+      ],
+      "elements": {
+        "*ELEMENT_BEAM": 440,
+        "*ELEMENT_SOLID": 660
+      },
+      "erosion_modifiers": 1,
+      "inputs": {
+        "main.k": "8d883c01762e1b0a2aa13ff375bb63ab9acb1501fe5de21dfb9324d513bdf1a3"
+      },
+      "keyword_blocks": 36,
+      "materials": 2,
+      "parts": 2,
+      "sections": 2,
+      "sets_after": 3,
+      "sets_before": 3
+    },
+    {
+      "archive_entry": "TRC_cyclic_modelling_data/03_LS-DYNA_input/06_discrete_KCC_perfect_bond/main.k",
+      "case": "06_discrete_KCC_perfect_bond",
+      "contacts": 0,
+      "dataset": "zz4k82w7bs",
+      "elapsed_ms": [
+        {
+          "compact": 60.83,
+          "full": 84.61
+        },
+        {
+          "compact": 64.19,
+          "full": 53.24
+        }
+      ],
+      "elements": {
+        "*ELEMENT_BEAM": 440,
+        "*ELEMENT_SOLID": 660
+      },
+      "erosion_modifiers": 1,
+      "inputs": {
+        "main.k": "c9318a68115767f3796957d2b3177b8bbb3662198a3960b018f29208f156ef46"
+      },
+      "keyword_blocks": 37,
+      "materials": 2,
+      "parts": 2,
+      "sections": 2,
+      "sets_after": 3,
+      "sets_before": 3
+    },
+    {
+      "archive_entry": "TRC_cyclic_modelling_data/03_LS-DYNA_input/07_discrete_Winfrith_perfect_bond/main.k",
+      "case": "07_discrete_Winfrith_perfect_bond",
+      "contacts": 0,
+      "dataset": "zz4k82w7bs",
+      "elapsed_ms": [
+        {
+          "compact": 53.43,
+          "full": 57.1
+        },
+        {
+          "compact": 55.09,
+          "full": 52.42
+        }
+      ],
+      "elements": {
+        "*ELEMENT_BEAM": 440,
+        "*ELEMENT_SOLID": 660
+      },
+      "erosion_modifiers": 1,
+      "inputs": {
+        "main.k": "d3c0dcce7e6f1501d7f85ca3855f09d4c62a74d44b63e0686fde9ed56e2f1a7b"
+      },
+      "keyword_blocks": 36,
+      "materials": 2,
+      "parts": 2,
+      "sections": 2,
+      "sets_after": 3,
+      "sets_before": 3
+    },
+    {
+      "archive_entry": "TRC_cyclic_modelling_data/03_LS-DYNA_input/08_discrete_CSCM_bond_slip/main.k",
+      "case": "08_discrete_CSCM_bond_slip",
+      "contacts": 0,
+      "dataset": "zz4k82w7bs",
+      "elapsed_ms": [
+        {
+          "compact": 53.56,
+          "full": 70.42
+        },
+        {
+          "compact": 54.77,
+          "full": 53.84
+        }
+      ],
+      "elements": {
+        "*ELEMENT_BEAM": 440,
+        "*ELEMENT_SOLID": 660
+      },
+      "erosion_modifiers": 1,
+      "inputs": {
+        "main.k": "cc97624b779dd3df22fa596da5700e0d9bd7b273cfd38583b84e9d261c33f535"
+      },
+      "keyword_blocks": 37,
+      "materials": 2,
+      "parts": 2,
+      "sections": 2,
+      "sets_after": 3,
+      "sets_before": 3
+    },
+    {
+      "archive_entry": "TRC_cyclic_modelling_data/03_LS-DYNA_input/09_discrete_KCC_bond_slip/main.k",
+      "case": "09_discrete_KCC_bond_slip",
+      "contacts": 0,
+      "dataset": "zz4k82w7bs",
+      "elapsed_ms": [
+        {
+          "compact": 54.14,
+          "full": 57.16
+        },
+        {
+          "compact": 55.48,
+          "full": 53.27
+        }
+      ],
+      "elements": {
+        "*ELEMENT_BEAM": 440,
+        "*ELEMENT_SOLID": 660
+      },
+      "erosion_modifiers": 1,
+      "inputs": {
+        "main.k": "4106665aac3f9f6814f964a8c142bf68f7e6f20a2f563fb018dd9039eeef9865"
+      },
+      "keyword_blocks": 38,
+      "materials": 2,
+      "parts": 2,
+      "sections": 2,
+      "sets_after": 3,
+      "sets_before": 3
+    },
+    {
+      "archive_entry": "TRC_cyclic_modelling_data/03_LS-DYNA_input/10_discrete_Winfrith_bond_slip/main.k",
+      "case": "10_discrete_Winfrith_bond_slip",
+      "contacts": 0,
+      "dataset": "zz4k82w7bs",
+      "elapsed_ms": [
+        {
+          "compact": 55.54,
+          "full": 58.24
+        },
+        {
+          "compact": 52.29,
+          "full": 53.28
+        }
+      ],
+      "elements": {
+        "*ELEMENT_BEAM": 440,
+        "*ELEMENT_SOLID": 660
+      },
+      "erosion_modifiers": 1,
+      "inputs": {
+        "main.k": "1c1e22a705b355b3571cc928b484e42ad7aa7d6ca2b0871b87aa90ccf60adfbd"
+      },
+      "keyword_blocks": 37,
+      "materials": 2,
+      "parts": 2,
+      "sections": 2,
+      "sets_after": 3,
+      "sets_before": 3
+    },
+    {
+      "archive_entry": "TRC_cyclic_modelling_data/03_LS-DYNA_input/11_single_yarn_pull_out/main.k",
+      "case": "11_single_yarn_pull_out",
+      "contacts": 0,
+      "dataset": "zz4k82w7bs",
+      "elapsed_ms": [
+        {
+          "compact": 42.48,
+          "full": 20.5
+        },
+        {
+          "compact": 17.88,
+          "full": 18.03
+        }
+      ],
+      "elements": {
+        "*ELEMENT_BEAM": 3,
+        "*ELEMENT_SOLID": 8
+      },
+      "erosion_modifiers": 0,
+      "inputs": {
+        "main.k": "1f11dc63acfad6ca47a596b0aa09aea6b22b999f6dde054f30b0d60bda6d0a26"
+      },
+      "keyword_blocks": 27,
+      "materials": 2,
+      "parts": 2,
+      "sections": 2,
+      "sets_after": 1,
+      "sets_before": 1
+    },
+    {
+      "archive_entry": "TRC_cyclic_modelling_data/03_LS-DYNA_input/12_Rampini_monotonic_groupA_CSCM/main.k",
+      "case": "12_Rampini_monotonic_groupA_CSCM",
+      "contacts": 0,
+      "dataset": "zz4k82w7bs",
+      "elapsed_ms": [
+        {
+          "compact": 80.2,
+          "full": 59.41
+        },
+        {
+          "compact": 50.3,
+          "full": 49.27
+        }
+      ],
+      "elements": {
+        "*ELEMENT_BEAM": 80,
+        "*ELEMENT_SOLID": 280
+      },
+      "erosion_modifiers": 1,
+      "inputs": {
+        "main.k": "3b4192ed1fccdf8319bccae5cda52068ad6cbd04f9c9500681526cfedce624a3"
+      },
+      "keyword_blocks": 35,
+      "materials": 2,
+      "parts": 2,
+      "sections": 2,
+      "sets_after": 3,
+      "sets_before": 3
+    },
+    {
+      "archive_entry": "TRC_cyclic_modelling_data/03_LS-DYNA_input/13_Rampini_cyclic_groupF_CSCM/main.k",
+      "case": "13_Rampini_cyclic_groupF_CSCM",
+      "contacts": 0,
+      "dataset": "zz4k82w7bs",
+      "elapsed_ms": [
+        {
+          "compact": 59.57,
+          "full": 52.18
+        },
+        {
+          "compact": 48.87,
+          "full": 51.22
+        }
+      ],
+      "elements": {
+        "*ELEMENT_BEAM": 80,
+        "*ELEMENT_SOLID": 280
+      },
+      "erosion_modifiers": 1,
+      "inputs": {
+        "main.k": "6c99981053cf397bd40de728fe6521c2f87a76d78eeb09b8d7cde9438331a1ab"
+      },
+      "keyword_blocks": 35,
+      "materials": 2,
+      "parts": 2,
+      "sections": 2,
+      "sets_after": 3,
+      "sets_before": 3
+    },
+    {
+      "added": [
+        {
+          "file": "main_compliant.k",
+          "keyword": "*SET_SEGMENT_GENERAL",
+          "line": 145,
+          "member_form": "general",
+          "members": null,
+          "sid": 980
+        },
+        {
+          "file": "main_compliant.k",
+          "keyword": "*SET_SEGMENT_GENERAL",
+          "line": 150,
+          "member_form": "general",
+          "members": null,
+          "sid": 981
+        },
+        {
+          "file": "main_compliant.k",
+          "keyword": "*SET_NODE_GENERAL_TITLE",
+          "line": 156,
+          "member_form": "general",
+          "members": null,
+          "sid": 3355
+        },
+        {
+          "file": "main_compliant.k",
+          "keyword": "*SET_NODE_GENERAL_TITLE",
+          "line": 163,
+          "member_form": "general",
+          "members": null,
+          "sid": 2244
+        },
+        {
+          "file": "topToolAndRing_9p525mm.k",
+          "keyword": "*SET_DISCRETE",
+          "line": 13857,
+          "member_form": "list",
+          "members": 4,
+          "sid": 43
+        },
+        {
+          "file": "topToolAndRing_9p525mm.k",
+          "keyword": "*SET_DISCRETE",
+          "line": 13862,
+          "member_form": "list",
+          "members": 4,
+          "sid": 44
+        },
+        {
+          "file": "botToolAndRing_9p525mm.k",
+          "keyword": "*SET_DISCRETE",
+          "line": 13857,
+          "member_form": "list",
+          "members": 4,
+          "sid": 53
+        },
+        {
+          "file": "botToolAndRing_9p525mm.k",
+          "keyword": "*SET_DISCRETE",
+          "line": 13862,
+          "member_form": "list",
+          "members": 4,
+          "sid": 54
+        }
+      ],
+      "case": "bprm9mpdnb",
+      "contacts": 2,
+      "dataset": "bprm9mpdnb",
+      "elapsed_ms": [
+        {
+          "compact": 1849.84,
+          "full": 1976.29
+        },
+        {
+          "compact": 1683.09,
+          "full": 1673.97
+        }
+      ],
+      "elements": {
+        "*ELEMENT_DISCRETE": 16,
+        "*ELEMENT_SHELL": 12188,
+        "*ELEMENT_SOLID": 352500
+      },
+      "erosion_modifiers": 0,
+      "include_tree": {
+        "botToolAndRing_9p525mm.k": "*INCLUDE_TRANSFORM",
+        "fullFunnel_1000mms_DynaBotTips.k": "*INCLUDE",
+        "fullFunnel_1000mms_DynaOutputTimes.k": "*INCLUDE",
+        "fullFunnel_1000mms_DynaTopTips.k": "*INCLUDE",
+        "materials.k": "*INCLUDE",
+        "sheet200X200mm_0p5mmPolar_6ElThru.k": "*INCLUDE",
+        "topToolAndRing_9p525mm.k": "*INCLUDE_TRANSFORM"
+      },
+      "inputs": {
+        "botToolAndRing_9p525mm.k": "4a23aafd3bdf69e8984a9137f8c32c2110475466848d8375ae4e04ba9eb8ae9c",
+        "fullFunnel_1000mms_DynaBotTips.k": "f15693152eef043405603423e817b086a9557df0b0908b0294e140265af9375a",
+        "fullFunnel_1000mms_DynaOutputTimes.k": "2bc0fa2902cab22e590f0c4c937d509c611fd08043f47ecb3f8ab437805c0c1d",
+        "fullFunnel_1000mms_DynaTopTips.k": "cc483887a0960e37b8426a872024821c3bc186ae1dc918f6307f98e7c1ce0c7d",
+        "main_compliant.k": "b3aa23b3f10a1748dc2790095da23c471b5597839dfcd8923bffcb62703c1844",
+        "materials.k": "5b78ba1cbcbcc96713d25c3a215c10dd1b99c20bb62966f71b0e0ccc4165a441",
+        "sheet200X200mm_0p5mmPolar_6ElThru.k": "558b2482ba20d43d5a71489515f8711a47a23b332b6d00335fd34b89e4a28011",
+        "topToolAndRing_9p525mm.k": "eaf3945c4e22a400e9e140d4c720eb8d3ff0827a51d49b6918febb4b79b39b48"
+      },
+      "keyword_blocks": 123,
+      "materials": 5,
+      "parts": 9,
+      "sections": 4,
+      "sets_after": 26,
+      "sets_before": 18,
+      "unchecked_blocks": {
+        "*SET_NODE_GENERAL_TITLE": 2,
+        "*SET_SEGMENT_GENERAL": 2
+      }
+    }
+  ],
+  "trc_zip_sha256": "e2beb5e30e15de35a5e497a5984974dd9ada4bd866ccb7862f04c553ed51b907"
+}
