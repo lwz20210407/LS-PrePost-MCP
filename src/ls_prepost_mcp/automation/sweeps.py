@@ -114,6 +114,10 @@ def _csv(rows):
     return stream.getvalue().encode("utf8")
 
 
+def _distance_csv(params, expected):
+    return _csv([[*IDS, *COLUMNS], [*(params[key] for key in IDS), *expected]])
+
+
 def _measurement(root, path, params, expected, native):
     _owned(root, path)
     artifact = path.relative_to(root).as_posix()
@@ -121,12 +125,18 @@ def _measurement(root, path, params, expected, native):
     with path.open("rb") as stream:
         raw = stream.read(4097)
     _require(0 < len(raw) <= 4096, f"Missing or excessive measurement in {artifact}")
+    # A quoted newline must never join two fragments into a plausible ID or value.
+    _require(len(raw.splitlines()) == 2, f"Expected two physical CSV lines in {artifact}")
+    if not native:
+        # The host writer is deterministic even if it died before persisting case.json.
+        _require(raw == _distance_csv(params, expected), f"Unexpected host measurement bytes in {artifact}")
     try:
-        header, row = csv.reader(raw.decode("ascii").splitlines(), strict=True)
+        header, row = csv.reader(io.StringIO(raw.decode("ascii"), newline=""), strict=True)
     except (ValueError, csv.Error) as exc:
         raise ValueError(f"Expected one ASCII CSV header and one data row in {artifact}") from exc
     _require(header == [*IDS, *COLUMNS] and len(row) == len(header) and row[:2] == [str(params[key]) for key in IDS],
              f"Measurement columns or IDs changed in {artifact}")
+    _require(all("_" not in x for x in row[2:]), f"Invalid numeric measurement in {artifact}")
     try:
         values = list(map(float, row[2:]))
     except ValueError as exc:
@@ -244,8 +254,7 @@ def _evaluate(service, case_dir, plan, params, nodes, template, *, recover):
             response = child.run_recipe(plan["recipe"], parameters=params, model=str(model),
                                         launch_mode=plan["launch_mode"])
         else:
-            data = _csv([[*IDS, *COLUMNS], [*(params[key] for key in IDS), *expected]])
-            atomic_write(case_dir / "distance.csv", data)
+            atomic_write(case_dir / "distance.csv", _distance_csv(params, expected))
     return _checked_result(case_dir, plan, params, expected, template, response)
 
 
