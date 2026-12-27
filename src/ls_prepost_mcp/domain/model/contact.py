@@ -72,10 +72,6 @@ def _surface_admission(deck, spec, budget, slave=False):
         count = sum(len(deck.layout(block).rows) for block in matches)
         estimate = count * (4 if slave else 2)
     else:
-        if "part_set" in spec:
-            operands = sum(max(0, len(block.lines) - 2) * 8 for block in deck.blocks("*SET_PART*")
-                           if deck.get(block, "sid").value == spec["part_set"])
-            budget.bound("max_slave_nodes" if slave else "max_master_triangles", operands)
         # geometry.elements materializes the whole block before Part filtering.
         # This deliberately conservative upper bound does not invent coverage.
         solids = shells = 0
@@ -88,12 +84,81 @@ def _surface_admission(deck, spec, budget, slave=False):
     budget.bound("max_slave_nodes" if slave else "max_master_triangles", estimate)
 
 
+def _part_members(deck: KeywordDeck, sid: int, budget=None, *, slave=False) -> list[int]:
+    """Expand ADD edges once. LIST entries are PIDs and ADD entries are child SIDs."""
+    definitions = {}
+    for block in deck.blocks("*SET_PART*"):
+        definitions.setdefault(deck.get(block, "sid").value, []).append(block)
+    pending = [(sid, False)]
+    active, done, parts = set(), set(), {}
+    work = 0
+    while pending:
+        child, leaving = pending.pop()
+        if leaving:
+            active.remove(child)
+            done.add(child)
+            continue
+        if child in done:
+            continue
+        if child in active:
+            raise FieldError(f"*SET_PART_ADD cycle at set {child}")
+        blocks = definitions.get(child)
+        if not blocks:
+            raise FieldError(f"*SET_PART {child} not found")
+        if len(blocks) > 1 and not all(lists.collected(b.name) for b in blocks):
+            raise FieldError(f"*SET_PART {child} has conflicting definitions")
+        active.add(child)
+        pending.append((child, True))
+        for block in blocks:
+            base = lists.base_name(block.name)[0]
+            if base not in ("*SET_PART_LIST", "*SET_PART", "*SET_PART_ADD"):
+                raise FieldError(f"{block.name} is not evaluated by the contact estimate")
+            if budget is not None:
+                work += max(0, len(block.lines) - 2) * 8
+                budget.bound("max_slave_nodes" if slave else "max_master_triangles", work)
+            operands = deck.members(block)
+            if not operands or min(operands) <= 0:
+                raise FieldError(f"{block.name} {child} needs positive members")
+            if base == "*SET_PART_ADD":
+                pending.extend((item, False) for item in reversed(operands))
+            else:
+                parts.update(dict.fromkeys(operands))
+    return list(parts)
+
+
+def _non_exempt_parts(deck: KeywordDeck, exempt: list[int]) -> list[int]:
+    """R16 Vol I, CONTACT 11-25. Type 6 excludes the named set and spot-weld parts."""
+    # Only ordinary solid/shell assemblies have an unambiguous domain here.
+    # Do not silently include a weld or drop an unsupported element family.
+    parts = set()
+    for block in deck.iter_blocks():
+        if block.name.startswith(("*MAT_SPOTWELD", "*MAT_100", "*CONSTRAINED_SPOTWELD")):
+            raise FieldError("Exempted Part selection with spot welds is not evaluated")
+        if block.name.startswith("*ELEMENT_") and block.name not in ("*ELEMENT_SOLID", "*ELEMENT_SHELL"):
+            raise FieldError(f"Exempted Part selection does not cover {block.name}")
+        if block.name.startswith("*PART"):
+            if block.name != "*PART":
+                raise FieldError(f"Exempted Part selection does not cover {block.name}")
+            rows = deck.layout(block).rows
+            if not rows:
+                raise FieldError("Exempted Part selection requires readable Part IDs")
+            for pid in rows:
+                if not pid or pid <= 0 or pid in parts:
+                    raise FieldError("Exempted Part selection requires unique positive Part IDs")
+                parts.add(pid)
+    if not set(exempt) <= parts:
+        raise FieldError("Exempted Part set contains undefined Part IDs")
+    return sorted(parts.difference(exempt))
+
+
 def _set_members(deck: KeywordDeck, prefix: str, sid: int) -> list[int]:
     """Members of set ``sid``; ``_COLLECT`` blocks with that SID are merged."""
     if prefix == "*SET_NODE":
         from .node_sets import NodeSets
 
         return NodeSets(deck, allow_collect_lists=True).resolve(sid, check_nodes=False)
+    if prefix == "*SET_PART":
+        return _part_members(deck, sid)
     found = []
     for block in deck.blocks(prefix + "*"):
         try:
@@ -134,14 +199,25 @@ def _surface(deck: KeywordDeck, spec: dict, budget=None, *, slave=False) -> tupl
                 continue
             faces = np.asarray([[int(deck.get(block, f"n{i}", row=key).value or 0) for i in range(1, 5)]
                                 for key in layout.rows], dtype=np.int64).reshape(-1, 4)
-            faces = np.where(faces == 0, faces[:, [2]], faces)
+            if (faces[:, :3] <= 0).any() or (faces[:, 3] < 0).any():
+                raise FieldError("Contact segment has an invalid node ID")
+            faces[:, 3] = np.where(faces[:, 3] == 0, faces[:, 2], faces[:, 3])
             return faces, np.zeros(len(faces)), np.zeros(len(faces), dtype=bool)
         raise FieldError(f"*SET_SEGMENT {sid} not found")
-    parts = [int(p) for p in spec["parts"]] if "parts" in spec else _set_members(deck, "*SET_PART", int(spec["part_set"]))
+    if "parts" in spec:
+        parts = [int(p) for p in spec["parts"]]
+    elif "exempt_part_set" in spec:
+        exempt = _part_members(deck, int(spec["exempt_part_set"]), budget, slave=slave)
+        parts = _non_exempt_parts(deck, exempt)
+    else:
+        parts = _part_members(deck, int(spec["part_set"]), budget, slave=slave)
     solid = exterior_segments(deck, parts=parts)
     _, pids, conn = elements(deck, "*ELEMENT_SHELL", 4)
     keep = np.isin(pids, parts)
-    shells = np.where(conn[keep] == 0, conn[keep][:, [2]], conn[keep])
+    shells = conn[keep]
+    if (shells[:, :3] <= 0).any() or (shells[:, 3] < 0).any():
+        raise FieldError("Contact shell has an invalid node ID")
+    shells[:, 3] = np.where(shells[:, 3] == 0, shells[:, 2], shells[:, 3])
     thickness = np.asarray([_shell_thickness(deck, int(p)) for p in pids[keep]]) if keep.any() else np.zeros(0)
     faces = np.concatenate([solid, shells]) if len(shells) else solid
     return (faces, np.concatenate([np.zeros(len(solid)), thickness]),
@@ -239,7 +315,7 @@ def _closest_points(p: np.ndarray, a: np.ndarray, b: np.ndarray, c: np.ndarray) 
     return q, feature
 
 
-def _pseudonormals(tri: np.ndarray, tri_nodes: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def _pseudonormals(tri: np.ndarray, tri_nodes: np.ndarray):
     """Face normals, edge pseudonormals ``[t, 3, 3]`` (ab, bc, ca) and angle-weighted vertex
     pseudonormals ``[t, 3, 3]`` (Baerentzen and Aanaes 2005): signs are exact for a closed,
     consistently oriented surface."""
@@ -257,12 +333,28 @@ def _pseudonormals(tri: np.ndarray, tri_nodes: np.ndarray) -> tuple[np.ndarray, 
     edge_id = edge_id.reshape(-1, 3)
     edge = np.zeros((int(edge_id.max()) + 1, 3))
     np.add.at(edge, edge_id.ravel(), np.repeat(normal, 3, axis=0))
-    return normal, edge[edge_id], vertex[inverse]
+    boundary_edges = np.bincount(edge_id.ravel())[edge_id] == 1
+    boundary_vertices = np.isin(tri_nodes, pairs[boundary_edges])
+    return normal, edge[edge_id], vertex[inverse], boundary_edges, boundary_vertices
+
+
+def _solid_pair(deck: KeywordDeck, slave: dict, master: dict) -> bool:
+    if set(slave) != {"parts"} or set(master) != {"parts"}:
+        return False
+    if set(slave["parts"]).intersection(master["parts"]):
+        return False
+    return all(block.name == "*ELEMENT_SOLID" for block in deck.blocks("*ELEMENT_*"))
 
 
 def check_penetration(deck: KeywordDeck, slave: dict, master: dict, tolerance: float = 0.0,
-                      max_report: int = 200, *, budget=None) -> dict:
-    """Initial penetrations of ``slave`` nodes into the ``master`` surface (read-only)."""
+                      max_report: int = 200, *, budget=None, exclude_outside_bounds: bool = False) -> dict:
+    """Estimate initial penetrations. Optionally certify unsearched solid nodes outside the master AABB."""
+    if any(b.name in ("*INCLUDE_TRANSFORM", "*INCLUDE_AUTO_OFFSET") for b in deck.iter_blocks()):
+        raise FieldError("Contact geometry cannot evaluate *INCLUDE_TRANSFORM or *INCLUDE_AUTO_OFFSET")
+    if type(exclude_outside_bounds) is not bool:
+        raise FieldError("exclude_outside_bounds must be a boolean")
+    if exclude_outside_bounds and (budget is None or not _solid_pair(deck, slave, master)):
+        raise FieldError("Bounds certification requires a bounded check of distinct solid parts")
     if budget is not None:
         # Existing geometry helpers read the complete node table, including
         # unrelated nodes. Admit that allocation before calling them as well.
@@ -292,19 +384,20 @@ def check_penetration(deck: KeywordDeck, slave: dict, master: dict, tolerance: f
             raise FieldError("Negative shell contact thickness")
         if np.isin(slave_ids, faces).any():
             raise FieldError("Shared-node/self contact is not evaluated by this geometry estimate")
-    if (lookup[np.concatenate([faces.ravel(), slave_ids])] < 0).any():
+    referenced = np.concatenate([faces.ravel(), slave_ids])
+    if referenced.min() <= 0 or referenced.max() >= lookup.size or (lookup[referenced] < 0).any():
         raise FieldError("Contact surfaces use undefined nodes")
     corners = xyz[lookup[faces]]  # [m, 4, 3]
     tri = np.concatenate([corners[:, [0, 1, 2]], corners[:, [0, 2, 3]]])
     tri_nodes = np.concatenate([faces[:, [0, 1, 2]], faces[:, [0, 2, 3]]])
     tri_face = np.concatenate([np.arange(len(faces)), np.arange(len(faces))])
     real = np.linalg.norm(np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1) > 0
+    if not np.all(np.bincount(tri_face[real], minlength=len(faces))):
+        raise FieldError("Degenerate master faces are not evaluated")
     if budget is not None:
-        if not np.all(np.bincount(tri_face[real], minlength=len(faces))):
-            raise FieldError("Degenerate master faces are not evaluated")
         budget.claim("max_master_triangles", int(real.sum()))
     tri, tri_nodes, tri_face = tri[real], tri_nodes[real], tri_face[real]
-    face_normal, edge_normal, vertex_normal = _pseudonormals(tri, tri_nodes)
+    face_normal, edge_normal, vertex_normal, boundary_edges, boundary_vertices = _pseudonormals(tri, tri_nodes)
     if budget is not None and not all(np.isfinite(value).all() for value in (face_normal, edge_normal, vertex_normal)):
         raise FieldError("Non-finite contact pseudonormals")
     reach = float(0.5 * (slave_thickness.max() + master_thickness.max()) + tolerance)
@@ -354,16 +447,39 @@ def check_penetration(deck: KeywordDeck, slave: dict, master: dict, tolerance: f
     if budget is not None and not (np.isfinite(gap).all() and np.isfinite(side).all() and np.isfinite(depth).all()):
         raise FieldError("Non-finite nearest-feature geometry was not evaluated")
     hit = depth > tolerance
+    if "segment_set" in master:
+        # A signed Euclidean distance to the rim is not a normal penetration
+        # into a finite sheet. Keep true edge projections, interior diagonals
+        # and the ordinary pseudonormals of closed surfaces.
+        rim = np.zeros(len(pick), dtype=bool)
+        rim[on_edge] = boundary_edges[tri_index[on_edge], feature[on_edge] - 1]
+        rim[on_vertex] = boundary_vertices[tri_index[on_vertex], feature[on_vertex] - 4]
+        if rim.any():
+            delta = p[pick[rim]] - q[pick[rim]]
+            tangential = np.linalg.norm(np.cross(delta, face_normal[tri_index[rim]]), axis=1)
+            scale = np.maximum(extent[tri_index[rim]], gap[rim])
+            hit[rim] &= tangential <= 64 * np.finfo(float).eps * scale
     found = sorted(zip(depth[hit].tolist(), slave_ids[node_index[hit]].tolist(), face[hit].tolist()), reverse=True)
     result = {**report, "penetrating": len(found), "max_depth": found[0][0] if found else 0.0,
               "nodes": [{"node": n, "depth": d, "master_face": faces[f].tolist()} for d, n, f in found[:max_report]]}
     if budget is not None:
         result["coverage"] = dict(slave_nodes=len(slave_ids), nearest_feature_evaluated=len(pick),
                                   unsearched_slave_nodes=len(slave_ids) - len(pick))
+        missing = count == 0
+        if missing.any() and _solid_pair(deck, slave, master):
+            # Disjoint boxes prove separation, intersecting boxes never prove
+            # penetration. The per-node exclusion is opt-in for corrections.
+            lo, hi = corners.min(axis=(0, 1)), corners.max(axis=(0, 1))
+            separated = (points.max(axis=0) < lo) | (points.min(axis=0) > hi)
+            if exclude_outside_bounds or separated.any():
+                outside = ((points[missing] < lo) | (points[missing] > hi)).any(axis=1)
+                proven = int(outside.sum())
+                result["coverage"]["separated_by_bounds"] = proven
+                result["coverage"]["unsearched_slave_nodes"] -= proven
     return result
 
 
-SURFACE_CODES = {0: "segment_set", 2: "part_set", 3: "parts", 4: "node_set", 6: "part_set"}
+SURFACE_CODES = {0: "segment_set", 2: "part_set", 3: "parts", 4: "node_set", 6: "exempt_part_set"}
 
 
 def _spec(code: int, ident: int, side: str) -> dict | None:
@@ -376,7 +492,7 @@ def _spec(code: int, ident: int, side: str) -> dict | None:
 def contact_checks(deck: KeywordDeck, tolerance: float = 0.0, max_report: int = 50, *, budget=None) -> list[dict]:
     """Penetration check of every *CONTACT block: SURFA (slave) into SURFB (master).
 
-    Surface types 0 (segment set), 2/6 (part set), 3 (part) and 4 (node set, SURFA only) are
+    Surface types 0 (segment set), 2 (part set), 3 (part), 4 (node set, SURFA only), 6 (exempted part set) are
     checked; other types are listed as not checked with the reason.
     """
     results = []

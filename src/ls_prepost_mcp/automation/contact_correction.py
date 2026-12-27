@@ -9,8 +9,9 @@ import numpy as np
 
 from ..core.contracts import Artifact, CheckResult, JobResult
 from ..domain.model import KeywordDeck, SourceFile, geometry
+from ..domain.model import contact as contact_geometry
 from ..jobs import atomic_json, fingerprint, now
-from . import native_contact_audit
+from . import contact_check, native_contact_audit
 
 
 def _require(ok, message):
@@ -53,6 +54,49 @@ def _read(service, path, part):
     return identity, recipe, sides, (ids, eids, parts, cells, mask), xyz
 
 
+def _direction(deck, slave, master):
+    result = contact_geometry.check_penetration(
+        deck, slave, master, budget=contact_geometry.GeometryBudget(contact_geometry.HARD_LIMITS),
+        exclude_outside_bounds=True,
+    )
+    coverage, count = result["coverage"], result["penetrating"]
+    total, searched = coverage["slave_nodes"], coverage["nearest_feature_evaluated"]
+    outside = coverage.get("separated_by_bounds", 0)
+    _require(type(count) is int and 0 <= count <= searched and coverage["unsearched_slave_nodes"] == 0
+             and searched + outside == total and total > 0, "Incomplete directional contact search")
+    return dict(count=count, searched=searched, outside=outside, total=total, max_depth=result["max_depth"])
+
+
+def _verify_vectors(service, job, deck, a, b):
+    """Read every bound vector from the dump, even when the inline preview is shorter."""
+    report = job.data["contact_check"]
+    count = report["native_count"]
+    _require(type(count) is int and count >= 0 and report["nodes_truncated"] is (count > contact_check.INLINE)
+             and len(report["nodes"]) == min(count, contact_check.INLINE), "Invalid contact preview")
+    if not count:
+        _require(not job.artifacts and report["side_counts"] == {"A": 0, "B": 0}, "Unexpected nodal dump")
+        return
+    _require(len(job.artifacts) == 1 and len(report["passes"]) == 2, "Missing penetration dump")
+    artifact = job.artifacts[0]
+    receipt = report["passes"][-1]
+    path = service.jobs.root / job.job_id / contact_check.REPORT
+    _require(receipt["job_id"] == job.job_id and receipt["count"] == count
+             and receipt["max_depth"] == report["max_depth"] and artifact.verification == "verified"
+             and artifact.kind == "text" and Path(artifact.path) == path and path.resolve(strict=True) == path
+             and path.stat().st_nlink == 1, "Unbound penetration dump")
+    raw = contact_check._read(path, contact_check.MAX_RESULT)
+    _require(hashlib.sha256(raw).hexdigest() == artifact.sha256 and len(raw) == artifact.size_bytes,
+             "Penetration dump changed")
+    _, parts, cells = geometry.elements(deck, "*ELEMENT_SOLID", 8)
+    side_a, side_b = (set(cells[parts == side["parts"][0]].ravel().tolist()) for side in (a, b))
+    block, = deck.blocks("*CONTACT_*")
+    plan = contact_check.Input(path, {}, {}, block.name, side_a, side_b, {}, [])
+    rows = contact_check.parse_vectors(raw.decode("ascii"), plan, count, report["max_depth"])
+    n_a = sum(row["side"] == "A" for row in rows)
+    _require(report["nodes"] == rows[:contact_check.INLINE]
+             and report["side_counts"] == {"A": n_a, "B": count - n_a}, "Mismatched contact dump")
+
+
 def _inspect(service, path, ident, recipe, sides, native, output):
     job = JobResult.model_validate(service.check_model(str(path), contact_geometry={"tolerance": 0.},
                                                        native_contact=native))
@@ -60,20 +104,37 @@ def _inspect(service, path, ident, recipe, sides, native, output):
     _require(job.execution_accepted and job.operation == "check_model" and job.data["read_only"]
              and fingerprint(path) == ident, "Contact inspection failed or input changed")
     geo = job.data["contact_geometry"]
-    row, = geo["evaluated"]
-    _require(geo["coverage"]["complete"] and not geo["not_checked"]
-             and row["slave"] == {"parts": [sides["slave_part"]]}
-             and row["master"] == {"parts": [sides["master_part"]]}, "Unverified contact sides")
-    count = row["penetrating"]
-    _require(type(count) is int and count >= 0, "Missing host estimate")
-    report = dict(model_sha256=ident["sha256"], host_a_to_b=count, report=str(output),
+    _require(geo["coverage"]["total_contacts"] == 1, "Expected one contact geometry result")
+    evaluated, unchecked = geo["evaluated"], geo["not_checked"]
+    _require(len(evaluated) == 1 and not unchecked and geo["coverage"]["complete"]
+             or not evaluated and len(unchecked) == 1 and not geo["coverage"]["complete"]
+             and unchecked[0].get("reason") == "near-field search coverage is incomplete",
+             "Contact geometry was not evaluated")
+    a, b = ({"parts": [sides[key]]} for key in ("slave_part", "master_part"))
+    with service._guard(), np.errstate(over="raise", invalid="raise", divide="raise"):
+        deck = KeywordDeck(SourceFile.read(path), [], max_files=1, network=False, max_references=0)
+        _require(hashlib.sha256(deck.main.original).hexdigest() == ident["sha256"], "Changed contact input")
+        forward = _direction(deck, a, b)
+        reverse = _direction(deck, b, a)
+        if native:
+            _verify_vectors(service, job, deck, a, b)
+    if evaluated:
+        row = evaluated[0]
+        _require(row["slave"] == a and row["master"] == b and row["penetrating"] == forward["count"],
+                 "Unverified contact sides or mismatched forward count")
+    else:
+        _require(unchecked[0]["partial_penetrating"] == forward["count"]
+                 and unchecked[0]["coverage"]["unsearched_slave_nodes"] == forward["outside"],
+                 "Could not account for unsearched contact nodes")
+    _require(fingerprint(path) == ident, "Changed contact input")
+    report = dict(model_sha256=ident["sha256"], host_a_to_b=forward["count"], host_b_to_a=reverse["count"],
+                  directions=dict(a_to_b=forward, b_to_a=reverse), report=str(output),
                   report_sha256=hashlib.sha256(output.read_bytes()).hexdigest())
     if native:
         contact = job.data["contact_check"]
         n = contact["native_count"]
         _require(type(n) is int and n >= 0 and contact["model_sha256"] == ident["sha256"]
                  and contact["read_only"] and not contact["repair_performed"] and not contact["solver_validated"]
-                 and not contact["nodes_truncated"] and len(contact["nodes"]) == n
                  and sum(contact["side_counts"].values()) == n and len(contact["passes"]) == 1 + int(n > 0)
                  and job.data["recipe"]["id"] == recipe and job.data["recipe"]["parameters"] == sides,
                  "Unverified native Contact Check")
@@ -115,7 +176,7 @@ def correct(service, model, edit):
         before = _inspect(service, backup, saved, recipe, sides, native, directory / "before.json")
         info["before"] = before
         verify_originals()
-        _require(before.get("native_count", before["host_a_to_b"]) > 0, "No initial penetration to correct")
+        _require(before.get("native_count", before["host_a_to_b"] + before["host_b_to_a"]) > 0, "No initial penetration to correct")
         move = dict(op="transform_nodes", translate=vector, selector=dict(
             entity_type="node", predicate=dict(kind="parts", ids=[part])))
         changed = JobResult.model_validate(service.mesh_ops(str(backup), [move]))
@@ -141,7 +202,7 @@ def correct(service, model, edit):
             jobs = before["native_jobs"] + after["native_jobs"]
             _require(len(set(jobs)) == len(jobs) and before["file_version"] == after["file_version"],
                      "Reused native job or changed build")
-        clear = after["host_a_to_b"] == 0 and after.get("native_count", 0) == 0
+        clear = after["host_a_to_b"] == after["host_b_to_a"] == after.get("native_count", 0) == 0
         info.update(after=after, main=str(candidate), edit_job=changed.job_id, moved_nodes=int(mask.sum()),
                     max_coordinate_error=error, remaining_penetration=not clear)
         backup_file = Artifact(path=str(backup), kind="keyword", sha256=saved["sha256"],
@@ -153,8 +214,8 @@ def correct(service, model, edit):
                                CheckResult(name="rigid_translation", status="passed"),
                                CheckResult(name="initial_penetrations", status="passed" if clear else "failed",
                                            required=False)),
-                           scope="One isolated solid part. Host checks cover side A only. No solver verdict.")
-    except (ValueError, OSError, KeyError, TypeError, OverflowError, RecursionError) as exc:
+                           scope="One isolated solid part. Host checks cover both directions. No solver verdict.")
+    except (ValueError, OSError, LookupError, TypeError, ArithmeticError, RecursionError) as exc:
         result = JobResult(operation="mesh_ops", status="failed", job_id=job_id if directory else None,
                            data=info, error=dict(type=type(exc).__name__, message=str(exc) or type(exc).__name__))
     payload = result.model_dump(mode="json")

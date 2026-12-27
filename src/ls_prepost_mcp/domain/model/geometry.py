@@ -241,7 +241,7 @@ def exterior_segments(deck: KeywordDeck, parts: list[int] | None = None, directi
     if not conn.size:
         return np.empty((0, 4), dtype=np.int64)
     lookup = _index(node_ids)
-    if conn.max() >= lookup.size or (lookup[conn] < 0).any():
+    if conn.min() <= 0 or conn.max() >= lookup.size or (lookup[conn] < 0).any():
         raise FieldError("Solid elements reference nodes that are not defined")
     faces, owner = _faces(conn)
     triangle = faces[:, 2] == faces[:, 3]
