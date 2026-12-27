@@ -10,8 +10,6 @@ from examples.workflows import include_impact as impact
 from examples.workflows.engineering_request import call, connect, require
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.contracts import JobResult
-from ls_prepost_mcp.domain.model import KeywordDeck
-from ls_prepost_mcp.domain.model.access import confined, root_guard
 from ls_prepost_mcp.native.versions import require_capability
 from ls_prepost_mcp.service import Service
 
@@ -24,6 +22,7 @@ SOURCE = {
     "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
 }
 EXPECT = dict(expected_counts=dict(nodes=1946, elements=1341), expected_part_ids=[10, 20, 100])
+UNITS = "kg-mm-ms"  # Declared by this published fixture (stress in GPa).
 PLASTIC = dict(keyword="*MAT_PLASTIC_KINEMATIC", match=dict(mid=10))
 ELASTIC = dict(keyword="*MAT_ELASTIC", fields=dict(mid=901, ro=7.85e-6, e=210.0, pr=0.3))
 
@@ -69,27 +68,52 @@ def verify_edit(old, new, action, yield_gpa):
             "Incorrect inserted material fields")
 
 
-def parameter_fields(main, yield_gpa):
-    """Read the named fields and the source expressions from the shared keyword engine."""
-    with confined(root_guard((main.parent,))):
-        deck = KeywordDeck.load(main)
-        definitions = {p.definition.name: p.definition for p in deck.parameters}
-        rows = []
-        for keyword, field, name, line, text, value in (
-            ("*CONTROL_TERMINATION", "endtim", "tEnd", 82, "5.0", 5.0),
-            ("*DATABASE_BINARY_D3PLOT", "dt", "dtPlot", 135, "TEnd/100.0", 5.0 / 100.0),
-        ):
-            block, = deck.blocks(keyword)
-            param = definitions[name]
-            item = deck.get(block, field)
-            require(item.line == line and item.parameter == name and item.raw.strip() == "&" + name
-                    and item.value == param.value == value and param.raw == text and not param.error
-                    and param.expression == (name == "dtPlot"), "Parameter source or evaluated value changed")
-            rows.append(dict(keyword=keyword, field=field, line=line, token=item.raw.strip(), source=param.raw,
-                             value=item.value, expression=param.expression, units="ms"))
-        (material, row), = deck.find("*MAT_PLASTIC_KINEMATIC", mid=10)
-        require(deck.get(material, "sigy", row=row).value == yield_gpa, "Material field did not round-trip")
-        return rows
+async def parameter_fields(session, profile, main, yield_gpa, log):
+    """Cross-check the model_info inventory and field-level replies from the same MCP session."""
+    async def read(**options):
+        request = dict(model=str(main), **options)
+        raw = await call(session, profile, "model_info", **request)
+        result = JobResult.model_validate(raw)
+        require(result.operation == "model_info" and result.backend == "keyword-engine"
+                and result.status == "succeeded" and not result.error and not result.artifacts
+                and result.data["read_only"] is True and not result.data.get("errors"),
+                "Expected a successful read-only MCP model_info result")
+        log.append(dict(request=request, response=raw))
+        return result.data
+
+    async def field_at(keyword, field, path, match=None):
+        data = await read(keyword=keyword, fields=[field], **({"match": match} if match else {}))
+        require(data["keyword"] == keyword and data["match"] == (match or {}) and data["count"] == 1
+                and len(data["results"]) == 1, "Expected one matching card")
+        row, = data["results"]
+        require(row["keyword"] == keyword and Path(row["file"]) == path and set(row["fields"]) == {field}
+                and not row.get("error") and not row["fields"][field].get("error"),
+                "Unexpected field identity or unresolved reference")
+        return row["fields"][field]
+
+    definitions = (await read())["parameters"]
+    rows = []
+    for keyword, field, name, line, text, value in (
+        ("*CONTROL_TERMINATION", "endtim", "tEnd", 82, "5.0", 5.0),
+        ("*DATABASE_BINARY_D3PLOT", "dt", "dtPlot", 135, "TEnd/100.0", 5.0 / 100.0),
+    ):
+        item = await field_at(keyword, field, main)
+        records = [p for p in definitions if p["name"].casefold() == name.casefold()]
+        require(len(records) == 1, "Missing or ambiguous parameter definition")
+        param, = records
+        require(item["line"] == line and item["parameter"] == param["name"] == name and item["raw"] == "&" + name
+                and item["value"] == param["value"] == value and param["raw"] == text and not param["error"]
+                and param["expression"] is (name == "dtPlot") and not param["local"] and Path(param["file"]) == main,
+                "Parameter source or evaluated value changed")
+        if "definition" in item:
+            require(item["definition"] == {k: param[k] for k in ("name", "raw", "expression", "local", "file", "line")},
+                    "Card definition differs from the parameter inventory")
+        rows.append(dict(keyword=keyword, field=field, line=line, token=item["raw"], source=param["raw"],
+                         value=item["value"], expression=param["expression"], units="ms"))
+    sigy = await field_at(PLASTIC["keyword"], "sigy", main.parent / TARGET, PLASTIC["match"])
+    require(sigy["line"] == 159 and sigy["value"] == yield_gpa and sigy["parameter"] is None,
+            "Material field did not round-trip")
+    return rows
 
 
 def receipt(service, result, request):
@@ -168,14 +192,16 @@ async def run(source, output, yield_gpa, profile="compact", native_executable=No
             stream.write(body)
     main = staged / MAIN
     service = Service(Settings(work, exe))
-    params = parameter_fields(main, 0.18)
-    report = dict(source=SOURCE, profile=profile, yield_gpa=yield_gpa, parameters=params,
+    logs = dict(before=[], after=[])
+    report = dict(source=SOURCE, profile=profile, yield_gpa=yield_gpa, units=UNITS,
                   version=caps["file_version"] if caps else None, edits=[], saves=[])
     snapshots = {staged: original}
     async with connect(work, profile, exe) as session:
+        params = await parameter_fields(session, profile, main, 0.18, logs["before"])
+        report["parameters"] = params
         for op, line in (
             (dict(op="set", **PLASTIC, field="sigy", value=yield_gpa), 159),
-            (dict(op="insert", file=TARGET, before=PLASTIC, card=ELASTIC), 157),
+            (dict(op="insert", file=TARGET, before=PLASTIC, card=ELASTIC, units=UNITS), 157),
             (dict(op="delete", keyword="*MAT_ELASTIC", match=dict(mid=901)), 157),
         ):
             request = dict(model=str(main), edits=[op])
@@ -189,7 +215,8 @@ async def run(source, output, yield_gpa, profile="compact", native_executable=No
             step = dict(operation=op["op"], line=line, job_id=result.job_id, sha256=digests(contents))
             report["edits"].append(step)
             if op["op"] == "delete":
-                require(step["sha256"] == report["edits"][0]["sha256"] and parameter_fields(main, yield_gpa) == params,
+                observed = await parameter_fields(session, profile, main, yield_gpa, logs["after"])
+                require(step["sha256"] == report["edits"][0]["sha256"] and observed == params,
                         "Insert/delete did not restore the field-edited model")
             if exe and op["op"] != "set":
                 report["saves"].append(await reopen(service, session, profile, main, contents, caps))
@@ -201,6 +228,9 @@ async def run(source, output, yield_gpa, profile="compact", native_executable=No
     require(files(source.parent) == original and all(files(path) == content for path, content in snapshots.items()),
             "An input or an earlier job changed")
     report["status"] = "verified" if exe else "host_only"
+    reads = output / "parameter_reads.json"
+    impact._write(reads, logs)
+    report["parameter_reads_sha256"] = hashlib.sha256(reads.read_bytes()).hexdigest()
     impact._write(output / "report.json", report)
     return report
 
