@@ -291,9 +291,11 @@ class RecipeTools:
         rows = [row for _,row in sorted(hits,key=lambda item:(-item[0],item[1]["id"]))[:limit]]
         if skipped:
             message = f"Skipped {len(skipped)} unreadable workspace recipe(s). " + " | ".join(skipped[:5])
+            if not rows:
+                # An empty list would incorrectly suggest that every candidate was searched.
+                raise ValueError("Recipe search is incomplete. " + message)
             warnings.warn(message, RuntimeWarning, stacklevel=2)
-            if rows:
-                rows[0] = dict(rows[0], discovery_warnings=[message])
+            rows[0] = dict(rows[0], discovery_warnings=[message])
         return rows
 
     def run_recipe(self, recipe: str, parameters: dict | None = None, model: str | None = None,

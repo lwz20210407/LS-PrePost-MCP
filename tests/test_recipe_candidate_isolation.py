@@ -111,10 +111,20 @@ def test_broken_recording_is_identified_by_its_job_folder(service):
     assert not service.find_recipe("recorded_" + "0" * 32, include_candidates=True)
 
 
-def test_unreadable_candidate_warning_survives_empty_results(service):
+@pytest.mark.parametrize("query", ["nonesuchlookupterm", "legacy_" + "0" * 20])
+@pytest.mark.parametrize("compact", [False, True])
+def test_empty_results_are_conclusive_only_if_all_candidates_were_read(service, query, compact):
+    def find():
+        request = dict(query=query, include_candidates=True)
+        if compact:
+            return CompactTools(service).lspp_run_operation("find_recipe", request, "direct")
+        return service.find_recipe(**request)
+
+    assert find() == []
     damage(service, "incomplete", "recipe.yaml", b"\xff")
-    with pytest.warns(RuntimeWarning, match=r"incomplete/recipe.yaml"):
-        assert not service.find_recipe("nonesuchlookupterm", include_candidates=True)
+    with pytest.raises(ValueError, match=r"Recipe search is incomplete.*incomplete/recipe.yaml"):
+        find()
+    assert service.find_recipe(query) == []
 
 
 def test_a_damaged_workspace_copy_cannot_hide_the_official_id(service):
