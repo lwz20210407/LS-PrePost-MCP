@@ -310,6 +310,9 @@ def _setup_op(deck: KeywordDeck, edit: dict) -> dict:
         params = {k: v for k, v in edit.items() if k not in ("op", "file")}
         return joints.add_joint(deck, **params, file=_file(deck, edit.get("file")))
     if edit["op"] == "add_contact":
+        unknown = set(edit) - {"op", "recipe", "a", "b", "params", "cid", "title", "file"}
+        if unknown:
+            raise FieldError(f"Unknown add_contact fields: {sorted(unknown)}")
         return contacts.add_contact(deck, edit["recipe"], edit["a"], edit.get("b"), params=edit.get("params"),
                                     cid=edit.get("cid"), title=edit.get("title"), file=_file(deck, edit.get("file")))
     if edit["op"] in PROPERTY_OPS:
