@@ -112,7 +112,7 @@ def test_four_history_modes_match_real_native_curves(installation, pytestconfig,
     for directory in service.jobs.root.iterdir():
         if (directory / "job.json").is_file():
             job = json.loads((directory / "job.json").read_text(encoding="utf8"))
-            if job.get("action") in ("extract_native_fields", "extract_native_binout_curve"):
+            if job.get("action") in ("extract_native_fields", "verify_binout_database"):
                 p = job.get("process", {})
                 jobs.append(
                     {
@@ -128,6 +128,12 @@ def test_four_history_modes_match_real_native_curves(installation, pytestconfig,
     assert result["status"] == "succeeded", result.get("error")
     assert proof["source_unchanged"] and proof["directory_unchanged"]
     assert proof["curve_count"] == (len(ids) if ids else 1) and proof["total_samples"] > 0
+    comparison = result["data"]["native_comparison"]
+    if source_kind == "binout":
+        assert len(comparison["job_ids"]) == len(jobs) == 1
+        assert comparison["samples"] == proof["total_samples"] and comparison["owner"] == source.name
+    if domain in ("node", "part", "global"):
+        assert comparison["native_sampling"] is None
     assert jobs and all(
         j["status"] == "succeeded"
         and j["returncode"] == 0
