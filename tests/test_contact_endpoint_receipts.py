@@ -245,7 +245,14 @@ def check_identified_source(files):
     assert set(active) == set(files) | {
         "src/ls_prepost_mcp/domain/model/contact.py", "src/ls_prepost_mcp/model_target_tools.py"}
     assert len(active) == 18 and {key for key in files if active[key] != files[key]} == {DRIVER, CHECKER}
-    for name, info in active.items():
+    assert active[CHECKER]["sha256_lf"] == "261be07d38f172833d626c5205e043c567afd7b515c8d327fe9988a28f647b3b"
+    # The next capture fixes the CID suffix parser. Keep both measured implementations pinned.
+    options = IDENTIFIED_FILE.with_name("options.json")
+    assert sha(lf(options)) == "64a6b4562c0ca0243fe5cb5dfc11c710af546aeeec312cccf4026dcff0f5967d"
+    current = json.loads(options.read_bytes())["measured_source"]["source_files"]
+    assert {name for name in active if current[name] != active[name]} == {CHECKER}
+    assert current[CHECKER]["sha256_lf"] == "0614f1f6287f5be7c8b32f2c923a75c1412c9fc06db52a9ab52e9cd51645273e"
+    for name, info in current.items():
         assert sha(lf(PROJECT / name)) == info["sha256_lf"]
 
 
