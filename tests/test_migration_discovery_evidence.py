@@ -15,7 +15,8 @@ VELOCITY = ROOT / "docs/decisions/evidence/i08-velocity-sweep/evidence.json"
 SELECTOR = ROOT / "docs/decisions/evidence/i08-selector-discovery/evidence.json"
 STRICT = ROOT / "docs/decisions/evidence/i08-strict-discovery/evidence.json"
 RESULTS = ROOT / "docs/decisions/evidence/i08-result-selector-discovery/evidence.json"
-CURRENT = ROOT / "docs/decisions/evidence/i08-recipe-sweep-discovery/evidence.json"
+RECIPE_SWEEP = ROOT / "docs/decisions/evidence/i08-recipe-sweep-discovery/evidence.json"
+CURRENT = ROOT / "docs/decisions/evidence/i08-keyword-view-discovery/evidence.json"
 RESULT_SOURCES = {"src/ls_prepost_mcp/" + name for name in (
     "field_metrics_tools.py", "history_tools.py", "result_selector.py", "post_tools.py", "automation/sweeps.py"
 )}
@@ -244,15 +245,17 @@ def test_automation_movie_commit_added_three_and_preserved_every_prior_declarati
     assert [r for r in after["operations"] if r["name"] not in ADDED] == before["operations"]
 
 
-@pytest.mark.parametrize("path", [AUTOMATION, RECORDED, VELOCITY, SELECTOR, STRICT, RESULTS, CURRENT],
-                         ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery", "strict-discovery", "result-selector", "recipe-sweep"])
+@pytest.mark.parametrize("path", [AUTOMATION, RECORDED, VELOCITY, SELECTOR, STRICT, RESULTS, RECIPE_SWEEP, CURRENT],
+                         ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery", "strict-discovery", "result-selector", "recipe-sweep", "keyword-view"])
 def test_captured_product_and_suite_bytes_are_bound_to_each_real_execution(path):
     data = json.loads(path.read_bytes())
-    sources = PRODUCTS | SCHEMA_SOURCES if path in (STRICT, SELECTOR, RESULTS, CURRENT) else PRODUCTS
-    if path in (STRICT, RESULTS, CURRENT):
+    sources = PRODUCTS | SCHEMA_SOURCES if path in (STRICT, SELECTOR, RESULTS, RECIPE_SWEEP, CURRENT) else PRODUCTS
+    if path in (STRICT, RESULTS, RECIPE_SWEEP, CURRENT):
         sources |= STRICT_SOURCES
-    if path in (RESULTS, CURRENT):
+    if path in (RESULTS, RECIPE_SWEEP, CURRENT):
         sources |= RESULT_SOURCES
+    if path == CURRENT:
+        sources |= {"src/ls_prepost_mcp/view_tools.py"}
     assert {row["path"] for row in data["product_source_identity"]} == sources
     assert len(data["product_source_identity"]) == len(sources)
     assert len(data["test_source_identity"]) == 4
@@ -561,7 +564,7 @@ def test_current_descriptions_cover_every_name_and_operation_id_without_invoking
     assert sha(tables) == catalog["all_parameter_tables_sha256"]
     assert sha(schemas) == catalog["verified_full_and_compact_schemas_sha256"]
     assert set(delta["additional_options"]["model_info"]) == {"fields", "keyword", "match"}
-    assert set(delta["additional_options"]["check_model"]) == {"native_keyword_check"}
+    assert set(delta["additional_options"]["check_model"]) == {"native_keyword_check", "native_include_snapshot"}
     for name, options in delta["additional_options"].items():
         schema = full[name].inputSchema
         for key, value in options.items():
@@ -641,7 +644,7 @@ def test_results_capture_adds_only_two_optional_selectors_to_the_strict_profile(
 
 def test_recipe_and_sweep_changes_leave_each_wire_profile_identical():
     data, prior = _review_refresh(
-        CURRENT, RESULTS, "841fc51de0e79d283713c65a747e15bfd26623ea5104bf931e93d6832b186df5"
+        RECIPE_SWEEP, RESULTS, "841fc51de0e79d283713c65a747e15bfd26623ea5104bf931e93d6832b186df5"
     )
     assert data["actual_git_revision"] == "50c24e30fc6573bd18aa3d175a760423a996d87a"
     assert data["complete_source_files"] == 1207 and data["verified_archive_blobs"] == 2973
@@ -652,3 +655,46 @@ def test_recipe_and_sweep_changes_leave_each_wire_profile_identical():
     assert data["catalog"] == prior["catalog"]
     assert data["readback"] == prior["readback"]
     assert data["source_snapshot_sha256"] != prior["source_snapshot_sha256"]
+
+
+def test_view_and_keyword_discovery_only_add_optional_fields_and_refresh_four_descriptions():
+    data, prior = _review_refresh(
+        CURRENT, RECIPE_SWEEP, "e52d7bcf902bb7c09cc7060a6e7a89fd3dfc1fcb12af19971c9dfafe94ed144d"
+    )
+    assert data["actual_git_revision"] == "565bf203fb9d52a31c2a74469a995b75749d2b52"
+    assert data["complete_source_files"] == 1226 and data["verified_archive_blobs"] == 3033
+    assert data["previous_evidence"]["changed_bound_sources"] == ["src/ls_prepost_mcp/model_target_tools.py"]
+    assert data["previous_evidence"]["added_bindings"] == ["src/ls_prepost_mcp/view_tools.py"]
+    assert not data["previous_evidence"]["wire_identical"]
+    now, old = data["catalog"], prior["catalog"]
+    assert now["relative_to"] == prior["actual_git_revision"]
+    assert now["prior_raw_sha256"] == old["raw_sha256"]
+    assert all(now["raw_sha256"][k] != old["raw_sha256"][k] for k in ("default", "full", "compact"))
+    assert now["validated_metadata_sha256"] == old["validated_metadata_sha256"]
+    assert now["full_rejects_extra"] == old["full_rejects_extra"]
+    assert now["differences"]["compact_summaries"] == ["mesh_ops"]
+    assert now["differences"]["compact_method_resolutions"] == 0
+    added = {
+        "check_model": ["native_include_snapshot"],
+        "query_entities": ["keyword_model"],
+        "set_view": ["restore_native_view_name", "save_native_view_name"],
+    }
+    assert now["changed_schemas"] == sorted(added)
+    assert now["changed_descriptions"] == sorted(set(added) | {"mesh_ops"})
+    assert set(now["focus"]) == set(old["focus"])
+    for name, previous in old["focus"].items():
+        current = now["focus"][name]
+        if name not in added:
+            assert current == previous
+            continue
+        assert current["parameters"] == sorted(previous["parameters"] + added[name])
+        assert current["required"] == previous["required"]
+        options = now["differences"]["additional_options"][name]
+        for field in added[name]:
+            title = field.replace("_", " ").title()
+            if field == "native_include_snapshot":
+                assert options[field] == {"type": "boolean", "title": title, "default": False}
+            else:
+                assert options[field] == {
+                    "anyOf": [{"type": "string"}, {"type": "null"}], "title": title, "default": None,
+                }
