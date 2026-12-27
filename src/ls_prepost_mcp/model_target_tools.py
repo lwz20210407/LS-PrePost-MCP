@@ -49,13 +49,15 @@ class ModelTargetTools:
 
     def query_entities(self, path: str, selector: Selector, source_kind: Literal["keyword", "d3plot"] = "keyword",
                        state: StrictInt | None = None, quantity: str | None = None, units: str | None = None,
-                       stored_point: Identifier | None = None) -> dict:
+                       stored_point: Identifier | None = None, keyword_model: str | None = None) -> dict:
         """G04: identify nodes, elements and Parts. Report coordinates, connectivity and available links.
 
         Keyword input uses the shared Include and parameter engine and reference coordinates.
         For d3plot, use IDs, confirmed Part filters and Boolean predicates. Spatial filters apply
         to node positions and solid, shell, thick-shell or beam centers, excluding Part entities.
         Beam endpoints are N1/N2. A deformed selector needs a 1-based state.
+        For d3plot sets supply keyword_model explicitly. The complete reference mesh, ordered
+        connectivity and stored Part IDs must match. Only set membership comes from the keyword.
         For scalar results give quantity, state and units. A 1-based stored_point on solid, shell or
         thick-shell quantities selects a stored slot, without inferring its physical integration
         point or shell surface. Unconfirmed Part and material IDs stay null with partial status.
@@ -63,7 +65,7 @@ class ModelTargetTools:
         """
         from .entity_query import query_entities
 
-        return query_entities(self, path, selector, source_kind, state, quantity, units, stored_point)
+        return query_entities(self, path, selector, source_kind, state, quantity, units, stored_point, keyword_model)
 
     def save_model(self, model: str, expected_counts: dict[str, StrictInt] | None = None,
                    expected_part_ids: list[StrictInt] | None = None) -> dict:
@@ -126,7 +128,8 @@ class ModelTargetTools:
 
     def check_model(self, model: str, thresholds: dict | None = None, coincident_tolerance: float | None = None,
                     include_mesh: bool = True, contact_geometry: dict | None = None,
-                    native_contact: StrictBool = False, native_keyword_check: StrictBool = False) -> dict:
+                    native_contact: StrictBool = False, native_keyword_check: StrictBool = False,
+                    native_include_snapshot: StrictBool = False) -> dict:
         """P09: includes, parameters, dangling/duplicate references, exact coincident nodes (or
         within positive coincident_tolerance), element quality against the given thresholds,
         coordinate round-off, free-format field widths and short prescribed-motion curves.
@@ -146,10 +149,22 @@ class ModelTargetTools:
 
         P09 native: native_keyword_check=true explicitly runs headless LS-PrePost Keyword Check on a
         flat keyword file via the bundled keyword_check recipe and merges host/native audit summaries.
-        Requires include_mesh and is mutually exclusive with native_contact. Read-only; fails closed."""
+        Requires include_mesh and is mutually exclusive with native_contact. Read-only; fails closed.
+        Also set native_include_snapshot=true to audit a plain ASCII INCLUDE assembly using one
+        verified, expanded copy. One literal filename per card, no parameters, transforms, search paths,
+        repeated files or alternate formats. data.assembly identifies all originals and the copy.
+        Findings refer to the expanded model. This does not test native path lookup."""
         from .domain.model.operations import check_deck
 
         source = self._input(model)
+        if native_include_snapshot is not False:
+            from .automation.include_audit import run as audit_assembly
+
+            if native_include_snapshot is not True or native_contact is not False:
+                return _result("check_model", "failed", dict(read_only=True, complete=False, ok=False),
+                               error=dict(type="ValueError", message="Expected native_include_snapshot=true without native_contact"))
+            return audit_assembly(self, source, native_keyword_check, thresholds, coincident_tolerance,
+                                  include_mesh, contact_geometry)
         if native_contact is not False and native_keyword_check is not False:
             return _result(
                 "check_model",
@@ -233,9 +248,22 @@ class ModelTargetTools:
 
     def mesh_ops(self, model: str, operations: list[dict]) -> dict:
         """P08: transform / copy / array / offset / renumber / merge duplicate nodes / delete /
-        reverse / unify normals / clean or quantize coordinates, on the deck text."""
+        reverse / unify normals / clean or quantize coordinates, on the deck text.
+
+        P06: an isolated side A solid part can be moved with a single explicit operation
+        {"op": "correct_contact", "part_id": 2, "translate": [0, 0, 0.6], "tolerance": 1e-8}.
+        Supply the vector and coordinate tolerance in model units. Add native_contact=true inside
+        the operation to run native Contact Check before and after. Preserves before.k and returns
+        a separate candidate. Review initial_penetrations even if execution succeeded."""
         from .domain.model.operations import MESH_OPS
 
+        if isinstance(operations, list) and any(
+                isinstance(op, dict) and op.get("op") == "correct_contact" for op in operations):
+            from .automation.contact_correction import correct
+
+            if len(operations) != 1:
+                raise ValueError("correct_contact must be the only operation")
+            return correct(self, model, operations[0])
         return self._edit("mesh_ops", model, operations, MESH_OPS, False)
 
     def _input(self, model: str) -> Path:
