@@ -165,6 +165,9 @@ class ModelTargetTools:
             from .automation.native_keyword_audit import run
 
             return run(self, source, native_keyword_check, thresholds, coincident_tolerance, include_mesh, contact_geometry)
+        # Older callers send zero when skipping mesh analysis. Never pass zero into the proximity kernel.
+        if include_mesh is False and type(coincident_tolerance) in (int, float) and coincident_tolerance == 0:
+            coincident_tolerance = None
         try:
             with self._guard():
                 report = check_deck(str(source), thresholds=thresholds, coincident_tol=coincident_tolerance,
