@@ -1,8 +1,9 @@
-"""Audit six inventory series across five builds, including failed jobs and title probes."""
+"""Audit inventory series across five builds, including failed jobs and title probes."""
 
 import hashlib
 import json
 import re
+import subprocess
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -30,7 +31,8 @@ DIRECT = load("direct.json", "81d3e28251e5f6bf4388353f993265c279497245500af37731
 CENTRAL = load("d32.json", "6e14af9aca0445ba1030987ad232b6d7536daa7c9736fee9b3b48010b7eec48c")
 SHARDS = load("d33.json", "1eb8a4ec2305ff700f30878dfef7a6bc8cf41622403b750937989dd65b9193bd")
 FILES = load("d34.json", "5d03eb34daac0b2ab92cf6f1c03a3b8b74f6c6159184ec626ac7c689bcfe16dd")
-CURRENT = load("current.json", "5f521fafa17abdf549f3602e2bf792927add7a26fefb37856c71f2feebfee7a1")
+CURRENT = load("current.json", "78f8811cd988461bd29b6147c72b72e05aa4453efd514b876b3a86522d916c1e")
+STORED = load("d35b.json", "5f521fafa17abdf549f3602e2bf792927add7a26fefb37856c71f2feebfee7a1")
 
 
 def check_jobs(runs):
@@ -125,10 +127,13 @@ def test_direct_capture_is_separate_and_uses_the_recorded_inventory_sources():
     assert len(DIRECT["source_sha256_lf"]) == 10
     # The archived run used the exact pre-G01 policy. Validate both the old bytes and the current addition.
     policy = "src/ls_prepost_mcp/native/versions.py"
-    assert_version_extension(FOLDER.parents[3] / policy, CURRENT["source_sha256_lf"][policy])
+    assert_version_extension(FOLDER.parents[3] / policy, STORED["source_sha256_lf"][policy])
+    for name, digest in STORED["source_sha256_lf"].items():
+        if digest != CURRENT["source_sha256_lf"][name]:
+            blob = subprocess.check_output(["git", "show", STORED["capture"]["head"] + ":" + name], cwd=FOLDER.parents[3])
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == digest
     for name, digest in CURRENT["source_sha256_lf"].items():
-        if name != policy:
-            assert hashlib.sha256((FOLDER.parents[3] / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == digest
+        assert hashlib.sha256((FOLDER.parents[3] / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == digest
     for version, profile in DIRECT["profiles"].items():
         program = inventory_program.for_version(profile["version"])
         assert hashlib.sha256(program.encode()).hexdigest() == DIRECT["script_sha256_lf"][version]
@@ -295,25 +300,57 @@ def test_file_inventory_rechecks_files_without_treating_sibling_folders_as_data(
 
 
 def test_inventory_rechecks_metadata_free_directories_and_host_routing():
-    assert CURRENT["capture"] == {'dirty': False, 'head': '65c6664aa31bd18ea0d82a476e1b49158b7da6cd', 'source_count': 1188, 'source_snapshot_sha256': '4fe13d201ff17c7627394d750de59fbe4b58796e8fdab86a9abd84b515731937', 'tree': '6361b011f11d0a5d4bbb301c132638fed6a5238c'}
-    assert CURRENT["d33_initial_sha256_lf"] == "1eb8a4ec2305ff700f30878dfef7a6bc8cf41622403b750937989dd65b9193bd"
+    assert STORED["capture"] == {'dirty': False, 'head': '65c6664aa31bd18ea0d82a476e1b49158b7da6cd', 'source_count': 1188, 'source_snapshot_sha256': '4fe13d201ff17c7627394d750de59fbe4b58796e8fdab86a9abd84b515731937', 'tree': '6361b011f11d0a5d4bbb301c132638fed6a5238c'}
+    assert STORED["d33_initial_sha256_lf"] == "1eb8a4ec2305ff700f30878dfef7a6bc8cf41622403b750937989dd65b9193bd"
     for field in ("profiles", "samples", "script_sha256_lf", "scope", "tolerance", "d27_initial_sha256_lf",
                   "d30_initial_sha256_lf"):
-        assert CURRENT[field] == FILES[field]
-    active, previous = CURRENT["source_sha256_lf"], FILES["source_sha256_lf"]
+        assert STORED[field] == FILES[field]
+    active, previous = STORED["source_sha256_lf"], FILES["source_sha256_lf"]
     assert active.keys() == previous.keys()
     assert {k for k in active if active[k] != previous[k]} == {
         "src/ls_prepost_mcp/post_tools.py",
         "src/ls_prepost_mcp/domain/results/mpp_shards.py",
     }
-    ids = check_jobs(CURRENT["runs"])
+    ids = check_jobs(STORED["runs"])
     for earlier in (FILES["runs"], SHARDS["runs"], CENTRAL["runs"], DIRECT["runs"], FIRST["runs"] | FIRST["failed"]):
         assert ids.isdisjoint(check_jobs(earlier))
     assert ids.isdisjoint({r[k] for r in PROBES["records"] for k in ("prepared", "native")})
     assert ids.isdisjoint({j for r in OLDER.values() for j in (r["reader_job"], r["native"]["job_id"])})
-    assert CURRENT["runs"].keys() == FILES["runs"].keys()
-    for key, run in CURRENT["runs"].items():
+    assert STORED["runs"].keys() == FILES["runs"].keys()
+    for key, run in STORED["runs"].items():
         old = FILES["runs"][key]
+        version = STORED["profiles"][key[1:]]["version"]
+        assert requires_scl_part_titles(version) == (key[1:] in LEGACY)
+        for field in ("group", "case", "profile", "title_source", "raw_title_match_413", "python", "checks",
+                      "status", "process_isolation", "graphics", "returncode"):
+            assert run[field] == old[field]
+        for name in ("inventory.json", "program.py", "titles.scl", "titles.tsv"):
+            assert run["sha256"].get(name) == old["sha256"].get(name)
+        assert run["sha256"]["engine-result.json"] != old["sha256"]["engine-result.json"]
+
+
+def test_current_inventory_checks_the_physical_channel_reader():
+    assert CURRENT["capture"] == {'dirty': False, 'head': '9d77ff8f0070e80a7162c399969cc46dbb07ad93', 'source_count': 1276, 'source_snapshot_sha256': 'f1c33484e536f3b282cd8ce597a5df192b0c26d804e8509b6f742794a20d9509', 'tree': 'b039eef489d9815e59a6841618defa14799c9f98'}
+    assert CURRENT["d33_initial_sha256_lf"] == "1eb8a4ec2305ff700f30878dfef7a6bc8cf41622403b750937989dd65b9193bd"
+    for field in ("profiles", "samples", "script_sha256_lf", "scope", "tolerance", "d27_initial_sha256_lf",
+                  "d30_initial_sha256_lf"):
+        assert CURRENT[field] == STORED[field]
+    active, previous = CURRENT["source_sha256_lf"], STORED["source_sha256_lf"]
+    assert CURRENT["d35b_sha256_lf"] == "5f521fafa17abdf549f3602e2bf792927add7a26fefb37856c71f2feebfee7a1"
+    assert CURRENT["plan_sha256"] == "c2db82376b0ee86fdb5ec182ae311bfb5e0a716c93520e60cd2843e4171dccba"
+    assert set(active) == set(previous) | {"src/ls_prepost_mcp/domain/results/physical.py"}
+    assert {k for k in previous if active[k] != previous[k]} == {
+        "src/ls_prepost_mcp/native/versions.py",
+        "src/ls_prepost_mcp/domain/results/lasso_backend.py",
+    }
+    ids = check_jobs(CURRENT["runs"])
+    for earlier in (STORED["runs"], FILES["runs"], SHARDS["runs"], CENTRAL["runs"], DIRECT["runs"], FIRST["runs"] | FIRST["failed"]):
+        assert ids.isdisjoint(check_jobs(earlier))
+    assert ids.isdisjoint({r[k] for r in PROBES["records"] for k in ("prepared", "native")})
+    assert ids.isdisjoint({j for r in OLDER.values() for j in (r["reader_job"], r["native"]["job_id"])})
+    assert CURRENT["runs"].keys() == STORED["runs"].keys()
+    for key, run in CURRENT["runs"].items():
+        old = STORED["runs"][key]
         version = CURRENT["profiles"][key[1:]]["version"]
         assert requires_scl_part_titles(version) == (key[1:] in LEGACY)
         for field in ("group", "case", "profile", "title_source", "raw_title_match_413", "python", "checks",
