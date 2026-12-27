@@ -6,20 +6,34 @@ import json
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic.json_schema import SkipJsonSchema
 
 from ..core.contracts import JobResult
 from ..core.validation import unit_label
 from ..domain.model.contacts import RECIPES
+from ..domain.model.fields import format_value
 from ..jobs import atomic_json
 from ..knowledge_index import terms
 
 ID = Annotated[int, Field(gt=0, le=99_999_999)]
 Members = Annotated[list[ID], Field(min_length=1, max_length=100_000)]
+Omitted = SkipJsonSchema[None]
+
+
+def _omitted():
+    return None
 
 
 class StrictFields(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid", allow_inf_nan=False)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _explicit_fields(cls, fields):
+        if isinstance(fields, dict) and None in fields.values():
+            raise ValueError("Omit optional fields to use defaults, or supply non-null values")
+        return fields
 
 
 class Part(StrictFields):
@@ -55,36 +69,39 @@ Surface = PartSide | Segments | Shells
 
 
 class Friction(StrictFields):
+    """FS, FD and DC must fit their ten-column fields exactly. Omit optional fields for defaults."""
+
     fs: float
-    fd: float | None = None
-    dc: float | None = None
+    fd: float | Omitted = Field(default_factory=_omitted)
+    dc: float | Omitted = Field(default_factory=_omitted)
 
 
 class Contact(StrictFields):
     units: str
-    cid: ID | None = None
-    title: str | None = Field(default=None, min_length=1, max_length=70)
+    cid: ID | Omitted = Field(default_factory=_omitted)
+    title: str | Omitted = Field(default_factory=_omitted, min_length=1, max_length=70,
+                                 description="Printable title. Requires an explicit CID.")
 
 
 class Sliding(Contact):
-    a: Surface
-    b: Surface
+    a: Surface = Field(description="Side A (slave), written as supplied.")
+    b: Surface = Field(description="Side B (master), written as supplied.")
     params: Friction
 
 
 class Single(Contact):
-    a: PartSide | Shells | Literal["all"]
+    a: PartSide | Shells | Literal["all"] = Field(description="Single surface. Omit side B.")
     params: Friction
 
 
 class Tied(Contact):
-    a: Surface
-    b: Surface
+    a: Surface = Field(description="Side A (slave) to tie to side B.")
+    b: Surface = Field(description="Side B (master) target surface.")
 
 
 class NodeToSurface(Contact):
-    a: NodeSet | Nodes | PartSide
-    b: Surface
+    a: NodeSet | Nodes | PartSide = Field(description="Side A (slave) nodes or source parts.")
+    b: Surface = Field(description="Side B (master) target surface.")
     params: Friction
 
 
@@ -103,7 +120,8 @@ def _row(key):
     params = model.model_json_schema()
     root = Path(__file__).resolve().parents[1]
     files = ("automation/contact_recipes.py", "domain/model/contacts.py", "domain/model/operations.py",
-             "domain/model/cards.py", "domain/model/references.py", "domain/model/schema.py")
+             "domain/model/cards.py", "domain/model/references.py", "domain/model/schema.py",
+             "domain/model/fields.py", "domain/model/lists.py", "domain/model/sets.py", "domain/model/node_sets.py")
     sources = {n: hashlib.sha256((root / n).read_bytes().replace(b"\r\n", b"\n")).hexdigest() for n in files}
     pin = hashlib.sha256(json.dumps([ident, params, RECIPES[key], sources], sort_keys=True).encode()).hexdigest()
     return dict(id=ident, name=name, task_id="P06", keyword=RECIPES[key], tier="candidate", channel="keyword",
@@ -144,6 +162,11 @@ def run(service, reference, parameters, model, file_type, session_id, launch_mod
     except (TypeError, ValueError, OverflowError, RecursionError) as exc:
         raise ValueError("Expected finite contact parameters within 1 MiB") from exc
     values = TYPES[key][0].model_validate(parameters).model_dump(exclude_none=True)
+    for field, number in values.get("params", {}).items():
+        # Check the original JSON number too. Binary64 conversion can silently
+        # change a large integer before the fixed-width formatter ever sees it.
+        if number != parameters["params"][field] or not format_value(number, 10, "float")[1]:
+            raise ValueError(f"Contact {field} does not fit exactly in ten columns")
     units = unit_label(values.pop("units"))
     if "title" in values and ("cid" not in values or not values["title"].strip() or not values["title"].isprintable()):
         raise ValueError("A printable contact title requires an explicit contact ID")
