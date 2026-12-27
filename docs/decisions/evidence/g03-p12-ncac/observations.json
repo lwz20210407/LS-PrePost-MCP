@@ -1,0 +1,402 @@
+{
+  "schema": 1,
+  "tasks": [
+    "G03",
+    "P12"
+  ],
+  "native_executed": false,
+  "solver_executed": false,
+  "include_mesh": false,
+  "actual_git_head": "96193f8e751803798e18cda395880a4608af084b",
+  "tree": "58ea13abfe8f2a3662adea94f87533da366a322d",
+  "working_tree_dirty": false,
+  "source_snapshot_sha256": "ed08ff321a57eb7c93a89650eaaa1a4977bca536499a5934aacf1e2fb02b2327",
+  "modules_sha256_lf": {
+    "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+    "tools/native_regression.py": "077c9b7e56daaa028312f1b02fc280c1e724ac5d93e8451a91eb0789716053f1",
+    "src/ls_prepost_mcp/core/contracts.py": "766b9776f4836e6f86ea5940bbc8cdd8b33a481a9526761e2bf36331f5ded293",
+    "src/ls_prepost_mcp/entity_query.py": "1867604abdb337bda87ce11779d72c18c6ff2084f9cb10150da2def45739f38f",
+    "src/ls_prepost_mcp/model_target_tools.py": "94026183359e7edefcdfbe4bc2db1b6b3832677860403e21e66ac0d471781d2f",
+    "src/ls_prepost_mcp/domain/model/deck.py": "154cf1048f84ebab41f0d4f870c1ee319b0b55631a88e099d5633ec90fbe3849",
+    "src/ls_prepost_mcp/domain/model/geometry.py": "2e7a6ace8769d055ba48ebdce4999c354961cfaf2a06cacb75ac78017576ca04",
+    "src/ls_prepost_mcp/domain/model/selectors.py": "ace36f0f4568fa896d6740a3fc0c7867480892d308095be6964bad70ae7e098b",
+    "src/ls_prepost_mcp/domain/model/operations.py": "53ead8118a73f1ee2b3f060372aa2177c0af005a65bb2694a00a436ebb815974",
+    "src/ls_prepost_mcp/domain/model/joint_checks.py": "71ee2c8f1d24d511c8ba656e8b63f91eee8ec224130f1ded733ff5b14e51707d",
+    "src/ls_prepost_mcp/domain/model/layouts.py": "319d26459544dd1f408c080fcd0b0579de9685becc1498b0559031fb30c39f91",
+    "src/ls_prepost_mcp/domain/model/node_sets.py": "fdd182aed4299c8683a03200bcc574dab7bb1b51d315faa0cb239727fa314968",
+    "src/ls_prepost_mcp/domain/model/references.py": "a1a0b4bdde216f3c94980d7df02ff45120c137ee742bab287f1bebb015e93652",
+    "src/ls_prepost_mcp/domain/model/lists.py": "395d00da93e0c47e8650ed1461191d0fca129d3222243733d530aa80d9b54347",
+    "src/ls_prepost_mcp/domain/model/fields.py": "40a11586a724b407802b7df763c3bf439ea2b0becca9439dea19598431e30bfa",
+    "src/ls_prepost_mcp/domain/model/blocks.py": "b4247f7b864ed99c7f448691a00ebdd54d32610516d9b7f5586b2ac4b3c87b18"
+  },
+  "local_audit_scripts_sha256_lf": {
+    "vehicles_mcp.py": "70380eae8230b0bff84dd50926689916d854a3fef861adaf0d4eb94ac897066f",
+    "queryvehicles_mcp.py": "a21f60b6496463d04d31c601a2eaf21b6e5a1b71f38e0beec321ffe92b141f4f",
+    "vehicle_read.py": "e4f19a58e4bf553f7190686517598b00daa620c7911d4534eb1dbfc961220d36",
+    "vehicle_rank.py": "0f60e4db738e703be7f1715202abe400bbe7394097715739c66c98695419584e",
+    "vehicle_query.py": "dba972b1277a4473df124a7c7e965d4c76664e6cdcf0057df132115076253699",
+    "rigid_econoline.py": "f736715028b39f53188ddfc9f9fe0dcd7a93600a1b340102b905044d30bdbc30",
+    "vehicle_review.py": "3c479265c6213bf900fa67e6e6474788576ab3c148bcb32342a3f0d9498c275d",
+    "vehicles_bind.py": "4e4292cf8e9219999127afc790b6d0420d3d7e746e1f510f734ae3f5881e886e"
+  },
+  "cases": {
+    "econoline": {
+      "source": {
+        "model": "Ford Econoline v0.1e (1998 in the model, 1999 in the catalogue)",
+        "publisher": "US National Highway Traffic Safety Administration (NHTSA)",
+        "attribution": "National Crash Analysis Center (NCAC), The George Washington University",
+        "catalogue": "https://www.nhtsa.gov/crash-simulation-vehicle-models",
+        "downloaded_utc": "2026-12-27T06:41:18.588030+00:00",
+        "archive_url": "https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/pre-2026/Econoline_FEM_2007.zip",
+        "archive_bytes": 19571867,
+        "archive_sha256": "fceaccde2a6c11a7fad54f4d44cc4d9dc4aa3cb60ca0a2c590843e843a80b73d",
+        "member": "Econoline_FEM_2007/econoline-0.1e/Econoline.k",
+        "member_bytes": 33394314,
+        "member_sha256": "c499aaece505203ea0895ca21044fd9c52e139e8033d78164aa92987354a56de"
+      },
+      "p12": {
+        "components": 400,
+        "counts": {
+          "*ELEMENT_SOLID": 15952,
+          "*ELEMENT_SHELL": 278523,
+          "*ELEMENT_BEAM": 2,
+          "*ELEMENT_DISCRETE": 6,
+          "*NODE": 295497
+        },
+        "joints": {
+          "SPHERICAL": 28,
+          "REVOLUTE": 28,
+          "UNIVERSAL": 4
+        },
+        "validated_owners": 58,
+        "split_both_sides": 2,
+        "primary_side_errors": 2,
+        "same_body": 2,
+        "nonperpendicular_universal": 4,
+        "all_warnings": 10,
+        "overconstraint_warnings": 4,
+        "node_pairs": 88,
+        "max_pair_separation": 6.157456366761752e-05,
+        "identity_sha256": "f2f17d9f508e008f9a71d3cc5f27b003e83c515bfd064e91a309663bd3cff6b9",
+        "summary_length": 50,
+        "supplemental_record_sha256": "615ba451e59a2bd2403b31cd5d68e432177468dfe69b7fe0cc2f38502ef674a4",
+        "dangling_part_references": 0,
+        "topology_ok": false,
+        "runs": {
+          "full": {
+            "response_sha256": "6b25ffafde93d4d657de9f7db0fb5d95ac43ff4cccde8c358478bcdcd2ee3dd9",
+            "request_sha256": "b5b3f4beff9ec90b740841e50420999d5451f1358020101d6d49b063fd25ade8",
+            "schema_sha256": "0e24a0b5156765c1bf6d5e3e4820cf35870f0c4f53bbc8dda5898835b3bb25ad",
+            "elapsed_seconds": 17.484
+          },
+          "compact": {
+            "response_sha256": "6b25ffafde93d4d657de9f7db0fb5d95ac43ff4cccde8c358478bcdcd2ee3dd9",
+            "request_sha256": "a3057856cd3131e8a355c9cd6bcf9969302960655f6db05ee3d6c27451f95222",
+            "schema_sha256": "fb550df5e44590c2887c80ce30b885edf083d8a54f77a99541e6c3a890933c0f",
+            "elapsed_seconds": 16.406
+          }
+        },
+        "constraints": [
+          {
+            "joints": [
+              "REVOLUTE",
+              "REVOLUTE"
+            ],
+            "rows": 10,
+            "rank": 5,
+            "warned": false,
+            "groups": 13
+          },
+          {
+            "joints": [
+              "SPHERICAL",
+              "SPHERICAL"
+            ],
+            "rows": 6,
+            "rank": 3,
+            "warned": false,
+            "groups": 9
+          },
+          {
+            "joints": [
+              "SPHERICAL",
+              "SPHERICAL",
+              "SPHERICAL",
+              "SPHERICAL"
+            ],
+            "rows": 12,
+            "rank": 5,
+            "warned": true,
+            "groups": 2
+          },
+          {
+            "joints": [
+              "UNIVERSAL",
+              "UNIVERSAL"
+            ],
+            "rows": 8,
+            "rank": 4,
+            "warned": true,
+            "groups": 2
+          }
+        ]
+      },
+      "g03": {
+        "anchor": 4,
+        "split": true,
+        "set_counts": {
+          "total": 12,
+          "sphere": 10,
+          "positive": 5
+        },
+        "mesh": {
+          "solid_count": 88,
+          "nodes": 160,
+          "exterior": 118,
+          "box": 10,
+          "clipped_exterior": 4,
+          "after_removal": 3
+        },
+        "selected": 12,
+        "selection_sha256": "ee507066f051afc7e19782babdb38a7d159db8d239d5af4f01b29955f9912de6",
+        "expected_rows_sha256": "243ff4d9d739b7d882d5a6f07703fa07a4b926d7133dfa252b08ed7ad13ec07d",
+        "selector_sha256": "d5b6d3ee1e4259bbe43678c8c95a49275168e51ddc6c0523f942edcb6035f873",
+        "warnings": [
+          "Ownership/bounds omit unsupported element connectivity"
+        ],
+        "runs": {
+          "full": {
+            "job_id": "266ca403522547a0a928ea473de13ac7",
+            "manifest_sha256": "6224b4e4eeb93c55a294bd8302936a8b29ef9fe695401553d597c8babdd2123d",
+            "schema_sha256": "f4734fff7ec8899d7cc56dd27433a8395202af13ee74730b90070d361c4ac776",
+            "status": "partial",
+            "elapsed_seconds": 15.187,
+            "observed_rows_sha256": "243ff4d9d739b7d882d5a6f07703fa07a4b926d7133dfa252b08ed7ad13ec07d"
+          },
+          "compact": {
+            "job_id": "13e6af2ff5294a028ac9b7e2c05e9a32",
+            "manifest_sha256": "cfff681f333fadcfeecc2509827ac72691357d82c7179f32827be071eb650b73",
+            "schema_sha256": "4ee853f2ce76b0242728378e5de9c98509f800c4aeae4c283c5ddd1a8e556703",
+            "status": "partial",
+            "elapsed_seconds": 15.594,
+            "observed_rows_sha256": "243ff4d9d739b7d882d5a6f07703fa07a4b926d7133dfa252b08ed7ad13ec07d"
+          }
+        }
+      }
+    },
+    "silverado": {
+      "source": {
+        "model": "2007 Chevrolet Silverado v3a",
+        "publisher": "US National Highway Traffic Safety Administration (NHTSA)",
+        "attribution": "National Crash Analysis Center (NCAC), The George Washington University",
+        "catalogue": "https://www.nhtsa.gov/crash-simulation-vehicle-models",
+        "downloaded_utc": "2026-12-27T06:40:52.674246+00:00",
+        "archive_url": "https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/pre-2026/Silverado.zip",
+        "archive_bytes": 27789890,
+        "archive_sha256": "3ad903fa52f0dfe6e67338f5dcf9f827de2ed4cec4f74e85c0da3a1514d3bb6e",
+        "member": "Silverado/SilveradoD_V3a.key",
+        "member_bytes": 105815917,
+        "member_sha256": "efdda40322a75e7d8bbb462f734644f7878b11778ad28146635b381b9e9f6597"
+      },
+      "p12": {
+        "components": 720,
+        "counts": {
+          "*ELEMENT_SOLID": 53289,
+          "*ELEMENT_SHELL": 906877,
+          "*ELEMENT_BEAM": 3087,
+          "*ELEMENT_DISCRETE": 34,
+          "*NODE": 979330
+        },
+        "joints": {
+          "SPHERICAL": 9,
+          "REVOLUTE": 30,
+          "CYLINDRICAL": 1
+        },
+        "validated_owners": 40,
+        "split_both_sides": 0,
+        "primary_side_errors": 0,
+        "same_body": 0,
+        "nonperpendicular_universal": 0,
+        "all_warnings": 0,
+        "overconstraint_warnings": 0,
+        "node_pairs": 71,
+        "max_pair_separation": 0.0,
+        "identity_sha256": "f3f885192e16e6892859e8fe38856b634b91fa1ec8ed15cbd7940ce15aef0029",
+        "summary_length": 40,
+        "supplemental_record_sha256": null,
+        "dangling_part_references": 2,
+        "topology_ok": false,
+        "runs": {
+          "full": {
+            "response_sha256": "19d3485cf4d2e5a308ef377531a042327eb7a4185c4da8107e826c57b5839ff8",
+            "request_sha256": "ed132036bab1bede82715050e4479c09908ca8f188373101ce4241b5e73f465c",
+            "schema_sha256": "0e24a0b5156765c1bf6d5e3e4820cf35870f0c4f53bbc8dda5898835b3bb25ad",
+            "elapsed_seconds": 32.703
+          },
+          "compact": {
+            "response_sha256": "19d3485cf4d2e5a308ef377531a042327eb7a4185c4da8107e826c57b5839ff8",
+            "request_sha256": "d56ba06bae6a6c57f92b5826090f22a8822f4a640b696ab8e031092bb3873a90",
+            "schema_sha256": "fb550df5e44590c2887c80ce30b885edf083d8a54f77a99541e6c3a890933c0f",
+            "elapsed_seconds": 31.078
+          }
+        },
+        "constraints": []
+      },
+      "g03": {
+        "anchor": 4,
+        "split": false,
+        "set_counts": {
+          "total": 11,
+          "sphere": 9,
+          "positive": 4
+        },
+        "mesh": {
+          "solid_count": 8,
+          "nodes": 27,
+          "exterior": 26,
+          "box": 9,
+          "clipped_exterior": 8,
+          "after_removal": 7
+        },
+        "selected": 15,
+        "selection_sha256": "84a75a4280b1631054501cbb56801f562cc4f00d451b3f1d08c92bb0668e172c",
+        "expected_rows_sha256": "184ddfa6bb5b05d1d359ae48ffce93f78ff3125e2ac0d57ee3c6263080472edf",
+        "selector_sha256": "cd3679400196859ccdea9639423cf9205bb36f12968055342dc739100088f848",
+        "warnings": [
+          "Ownership/bounds omit unsupported element connectivity"
+        ],
+        "runs": {
+          "full": {
+            "job_id": "798231ebd3e0459c8f8822a5dc23d3e1",
+            "manifest_sha256": "0b2461d6af67ebed3b44c027e062f9f15059358bb4fe430e0cba51c8a7a00759",
+            "schema_sha256": "f4734fff7ec8899d7cc56dd27433a8395202af13ee74730b90070d361c4ac776",
+            "status": "partial",
+            "elapsed_seconds": 84.812,
+            "observed_rows_sha256": "184ddfa6bb5b05d1d359ae48ffce93f78ff3125e2ac0d57ee3c6263080472edf"
+          },
+          "compact": {
+            "job_id": "4ff830860e714060a4234fbfe962fe5b",
+            "manifest_sha256": "ffb87ca7b82c41e87c7e10febc560db89ec49cd1d7666bffcd60b3d80f70ef77",
+            "schema_sha256": "4ee853f2ce76b0242728378e5de9c98509f800c4aeae4c283c5ddd1a8e556703",
+            "status": "partial",
+            "elapsed_seconds": 84.969,
+            "observed_rows_sha256": "184ddfa6bb5b05d1d359ae48ffce93f78ff3125e2ac0d57ee3c6263080472edf"
+          }
+        }
+      }
+    },
+    "yaris": {
+      "source": {
+        "model": "2010 Toyota Yaris 1100 kg v2.g",
+        "publisher": "US National Highway Traffic Safety Administration (NHTSA)",
+        "attribution": "National Crash Analysis Center (NCAC), The George Washington University",
+        "catalogue": "https://www.nhtsa.gov/crash-simulation-vehicle-models",
+        "downloaded_utc": "2026-12-27T06:38:07.807918+00:00",
+        "archive_url": "https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/pre-2026/Yaris.tar.gz",
+        "archive_bytes": 47597991,
+        "archive_sha256": "11937a5966281d4a68612fe6e43088ab097946a702ff25f42df749a8bd213adf",
+        "member": "Yaris/YarisD_V2g.key",
+        "member_bytes": 168094721,
+        "member_sha256": "9eb0bda9a3299a6d07d2f19f8291e05cc7bb5b05d62c718897adc0ce9619f400"
+      },
+      "p12": {
+        "components": 917,
+        "counts": {
+          "*ELEMENT_SOLID": 258887,
+          "*ELEMENT_SHELL": 1250424,
+          "*ELEMENT_BEAM": 4738,
+          "*ELEMENT_DISCRETE": 19,
+          "*NODE": 1480426
+        },
+        "joints": {
+          "SPHERICAL": 17,
+          "REVOLUTE": 22,
+          "TRANSLATIONAL": 4,
+          "CYLINDRICAL": 1
+        },
+        "validated_owners": 44,
+        "split_both_sides": 0,
+        "primary_side_errors": 0,
+        "same_body": 0,
+        "nonperpendicular_universal": 0,
+        "all_warnings": 0,
+        "overconstraint_warnings": 0,
+        "node_pairs": 75,
+        "max_pair_separation": 6.288950624004052e-05,
+        "identity_sha256": "00baa1e04a2c3fd65ff5d9b61078f311590ad7acbcea12f4842b01605a1e04a7",
+        "summary_length": 44,
+        "supplemental_record_sha256": null,
+        "dangling_part_references": 0,
+        "topology_ok": true,
+        "runs": {
+          "full": {
+            "response_sha256": "906fb2064ade05fb407dc50b4b307f6eb901d41285058facfcff6e3b61659d02",
+            "request_sha256": "eb2886c8ebeb81f8da2931b72fe9b582ab3bd31651445c10fd575b39d78f2db2",
+            "schema_sha256": "0e24a0b5156765c1bf6d5e3e4820cf35870f0c4f53bbc8dda5898835b3bb25ad",
+            "elapsed_seconds": 46.515
+          },
+          "compact": {
+            "response_sha256": "906fb2064ade05fb407dc50b4b307f6eb901d41285058facfcff6e3b61659d02",
+            "request_sha256": "8b3dac729a6161c580fdd868ca7f272618bb6310b2c51d12f9b16b75baae8b5d",
+            "schema_sha256": "fb550df5e44590c2887c80ce30b885edf083d8a54f77a99541e6c3a890933c0f",
+            "elapsed_seconds": 44.953
+          }
+        },
+        "constraints": [
+          {
+            "joints": [
+              "CYLINDRICAL",
+              "SPHERICAL"
+            ],
+            "rows": 7,
+            "rank": 5,
+            "warned": false,
+            "groups": 1
+          }
+        ]
+      },
+      "g03": {
+        "anchor": 4,
+        "split": false,
+        "set_counts": {
+          "total": 15,
+          "sphere": 13,
+          "positive": 7
+        },
+        "mesh": {
+          "solid_count": 100,
+          "nodes": 180,
+          "exterior": 140,
+          "box": 5,
+          "clipped_exterior": 4,
+          "after_removal": 3
+        },
+        "selected": 14,
+        "selection_sha256": "80ef0cf0d38133d39b4a198ae71ba23103bfcdffca3ea1591871aca781128859",
+        "expected_rows_sha256": "7c12a4e3e5bd7434ebfc670e66cdabcf7fbd0a714adc7b0f94e4fe0eabe915cb",
+        "selector_sha256": "389687d997ba071753b503702cdbbb1a2657311562a165d3add03821ae0f2f95",
+        "warnings": [
+          "Ownership/bounds omit unsupported element connectivity"
+        ],
+        "runs": {
+          "full": {
+            "job_id": "b8517a2920524aa88c26683687d90e0c",
+            "manifest_sha256": "8423391020bcd55259b3bb015f601abff81ee0a2732ff779ddbd1669d95adfc8",
+            "schema_sha256": "f4734fff7ec8899d7cc56dd27433a8395202af13ee74730b90070d361c4ac776",
+            "status": "partial",
+            "elapsed_seconds": 124.438,
+            "observed_rows_sha256": "7c12a4e3e5bd7434ebfc670e66cdabcf7fbd0a714adc7b0f94e4fe0eabe915cb"
+          },
+          "compact": {
+            "job_id": "1540ef1d9df74c4bbe282f1188492969",
+            "manifest_sha256": "c3dad7d2e3465a142b09d3e12f0a1f1e6083a583287d0219b2404985dd5d6019",
+            "schema_sha256": "4ee853f2ce76b0242728378e5de9c98509f800c4aeae4c283c5ddd1a8e556703",
+            "status": "partial",
+            "elapsed_seconds": 127.266,
+            "observed_rows_sha256": "7c12a4e3e5bd7434ebfc670e66cdabcf7fbd0a714adc7b0f94e4fe0eabe915cb"
+          }
+        }
+      }
+    }
+  }
+}
