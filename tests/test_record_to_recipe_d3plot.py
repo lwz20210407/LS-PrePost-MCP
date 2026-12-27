@@ -144,6 +144,24 @@ def test_unsupported_result_commands_are_never_rewritten(recorder, extra):
     assert render_cfile(code, dict(state=2, fringe=17)).splitlines()[0] == extra
 
 
+@pytest.mark.parametrize("source", [
+    RAW.replace(b"\r\n", b"\r"),
+    RAW.replace(b"pfringe\r\n", b"pfringe\r"),
+    RAW.replace(b"\r\n", b"\n"),
+])
+def test_view_sensitive_line_endings_retain_camera_and_original_bytes(recorder, source):
+    service, calls = recorder
+    (service.settings.workspace / "view.cfile").write_bytes(source)
+    data = service.record_to_recipe("view.cfile", file_type="d3plot")["data"]
+    assert not calls and data["outputs"] == [IMAGE] and data["removed_view_lines"] == []
+    path = Path(data["recipe"])
+    audit = json.loads((path.parent / "audit.json").read_bytes())
+    assert audit["view_sensitive"] and audit["unverified_lines"] == []
+    assert [row["source_line"] for row in audit["retained"]] == list(range(1, 7))
+    spec, text, _, _ = load_recipe(path, review_sha256=data["review_sha256"])
+    assert render_cfile(text, validate_parameters(spec.parameters, {})).encode() == source
+
+
 def test_compound_print_line_keeps_views_even_when_unverified(recorder):
     service, _ = recorder
     original = b'top\npfringe; print png "example.png" opaque enlisted "OGL1x1"\n'

@@ -199,7 +199,8 @@ def _convert(raw, bindings, file_type="keyword", states=None):
     lines = [_classify(line, file_type, states) for line in original]
     automatic = bindings is None
     bindings, params, edits = _bindings(bindings, lines, file_type)
-    view_sensitive = bool(re.search(r"(?im)(?:^|;)[ \t]*(?:print|movie|anim|save[ \t]+picture)\b", text))
+    # A recording can mix CR, LF and CRLF. Multiline ^ alone misses a bare CR.
+    view_sensitive = bool(re.search(r"(?i)(?:^|[;\r\n])[ \t]*(?:print|movie|anim|save[ \t]+picture)\b", text))
     images = []
     removed, unverified, mapping, result = [], [], [], []
     for number, (line, (kind, fields)) in enumerate(zip(original, lines, strict=True), 1):
