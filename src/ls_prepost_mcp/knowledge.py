@@ -79,10 +79,15 @@ def search_docs(query: str, category: str | None = None, limit: int = 10, includ
 
 def _reference_evidence(results):
     """Use the same attribution rules for text search and structured field lookup."""
+    from .knowledge_api import source_example
+
     for row in results:
         row.setdefault("query_expansion",[])
         row["evidence_level"]="source_example" if row["category"] in ("command","recipe") else "documented"
         row["evidence_scope"]="Reference content; not an execution result"
+        if row["category"] == "api" and source_example(row):
+            row["evidence_level"] = "source_example"
+            row["evidence_scope"] = "Repository call site only. Source hash identifies code, not an LS-PrePost build."
         recipe=row.get("recipe_verification",{})
         verified=recipe.get("versions_verified",[])
         modes=recipe.get("execution_modes",{})

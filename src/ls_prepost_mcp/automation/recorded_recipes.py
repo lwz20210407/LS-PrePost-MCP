@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import re
+from typing import Literal
 
 import yaml
 from pydantic import StrictInt
@@ -11,6 +12,7 @@ from pydantic import StrictInt
 from ..core.contracts import JobResult
 from ..core.script_parameters import PLACEHOLDER, render_cfile
 from ..jobs import atomic_json, now
+from ..native import commands as nc
 from ..programs import count_contract, output_contract
 from .recipes import load_recipe, validate_parameters
 
@@ -19,11 +21,18 @@ VIEWS = frozenset("top bottom left right front back home shad wire hide edge fea
 PAIR = re.compile(r"measure[ \t]+dist[ \t]+N([1-9][0-9]{0,9})[ \t]+N([1-9][0-9]{0,9})", re.I | re.ASCII)
 SCALAR = re.compile(r"parameter[ \t]+[a-zA-Z][a-zA-Z0-9_]{0,63}[ \t]+"
                     r"([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?)", re.I | re.ASCII)
-PICK = re.compile(r"genselect[ \t]+(?:node|shell|solid|beam)[ \t]+add[ \t]+"
-                  r"(?:node|shell|solid|beam|part)[ \t]+([1-9][0-9]{0,9})", re.I | re.ASCII)
+PICK = re.compile(r"genselect[ \t]+[a-z]+[ \t]+add[ \t]+[a-z]+[ \t]+([1-9][0-9]{0,9})", re.I | re.ASCII)
+RESULT = re.compile(r"(state|fringe)[ \t]+([1-9][0-9]{0,9})", re.I | re.ASCII)
+PNG = re.compile(r'print png "([^"\r\n]+\.[Pp][Nn][Gg])" (opaque|nogamma) enlisted "([^"]+)"')
 
-L2 = '''"""Review the template and inputs before explicitly enabling native replay."""
+L2_TEMPLATE = '''"""Review the template and inputs before explicitly enabling native replay.
+
+Set LSPP_RECORDING_MODEL and LSPP_REVIEWED_RECORDING_SHA256 for this run.
+LSPP_RECORDING_PARAMETERS may supply a JSON object of numeric overrides.
+The digest covers the recipe and template only. Review model and overrides separately.
+"""
 import hashlib
+import json
 import os
 from pathlib import Path
 
@@ -41,10 +50,25 @@ def test_recorded_recipe():
     digest = hashlib.sha256(recipe.read_bytes() + b"\\0" + (here / "template.cfile").read_bytes()).hexdigest()
     if os.getenv("LSPP_REVIEWED_RECORDING_SHA256") != digest:
         pytest.skip("Review recipe and cfile together before explicitly enabling this digest")
+
+    def unique(pairs):
+        values = dict(pairs)
+        if len(values) != len(pairs):
+            raise ValueError("Duplicate recording parameter")
+        return values
+
+    params = json.loads(os.getenv("LSPP_RECORDING_PARAMETERS", "{}"), object_pairs_hook=unique)
+    if not isinstance(params, dict):
+        raise ValueError("LSPP_RECORDING_PARAMETERS must be a JSON object")
     service = Service(Settings.from_env())
-    result = JobResult.model_validate(service.run_recipe(str(recipe), model=os.environ["LSPP_RECORDING_MODEL"]))
+    result = JobResult.model_validate(service.run_recipe(
+        str(recipe), parameters=params, model=os.environ["LSPP_RECORDING_MODEL"], {input_mode}review_sha256=digest
+    ))
     assert result.status == "succeeded", result.error
+    assert result.backend == "lsprepost" and not result.data["native_echo"]["decoding_lossy"]
     assert not result.data["native_echo"]["errors"]
+    assert result.data["recipe"]["review_sha256"] == digest
+    assert all(result.data["recipe"]["parameters"][key] == value for key, value in params.items())
     # Add independent domain assertions for each parameter set before claiming L2 evidence.
 '''
 
@@ -53,7 +77,20 @@ def _digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def _classify(raw):
+def _png_output(line):
+    """Infer only the exact native builder syntax and job-local PNG names."""
+    text = line.strip(" \t\r\n")
+    match = PNG.fullmatch(text)
+    if match:
+        try:
+            if nc.print_png(*match.groups()) == text:
+                return output_contract([dict(name=match[1], kind="png")])[0]
+        except ValueError:
+            pass
+    return None
+
+
+def _classify(raw, file_type, states):
     text = raw.strip(" \t\r\n")
     command = re.sub("[ \t]+", " ", text.lower())
     if not text or text.startswith(("$", "#")):
@@ -63,11 +100,34 @@ def _classify(raw):
     if command in {"measure axes set 0", "measure scalefactor 1"}:
         return "measure_setting", {}
     offset = len(raw) - len(raw.lstrip(" \t"))
+    if file_type == "d3plot":
+        if command == nc.plot_fringe():
+            return "plot_fringe", {}
+        match = RESULT.fullmatch(text)
+        if match:
+            kind = match[1].lower()
+            value = int(match[2])
+            maximum = 9999 if kind == "fringe" else 2_000_000_000
+            if value > maximum:
+                return "unverified", {}
+            if kind == "state" and states is not None:
+                maximum = min(states, maximum)
+                if value > maximum:
+                    raise ValueError("Recorded state exceeds the declared state count")
+            schema = dict(type="integer", minimum=1, maximum=maximum, default=value)
+            return kind, {kind: (offset + match.start(2), offset + match.end(2), schema, kind)}
     for pattern, kind, names in ((PAIR, "distance", ("start_id", "end_id")),
                                  (PICK, "selection", ("entity_id",)), (SCALAR, "parameter", ("value",))):
         match = pattern.fullmatch(text)
         if not match:
             continue
+        role = "node" if kind == "distance" else "parameter"
+        if kind == "selection":
+            _, target, _, role, _ = command.split()
+            try:
+                nc.selection_add(target, int(match[1]), role)
+            except ValueError:
+                return "unverified", {}
         fields = {}
         for n, name in enumerate(names, 1):
             value = match[n]
@@ -80,18 +140,26 @@ def _classify(raw):
                 if int(value) > 2_000_000_000:
                     return "unverified", {}
                 schema = dict(type="integer", minimum=1, maximum=2_000_000_000, default=int(value))
-            fields[name] = (offset + match.start(n), offset + match.end(n), schema)
+            fields[name] = (offset + match.start(n), offset + match.end(n), schema, role)
         return kind, fields
     return "unverified", {}
 
 
-def _bindings(bindings, lines):
+def _bindings(bindings, lines, file_type):
+    if bindings is None and file_type == "d3plot":
+        # In a multi-frame recording the intended frame is ambiguous. Require
+        # explicit line numbers rather than silently rebinding the first frame.
+        bindings = []
+        for key in ("state", "fringe"):
+            matches = [n for n, (kind, _) in enumerate(lines, 1) if kind == key]
+            if len(matches) == 1:
+                bindings.append(dict(line=matches[0], field=key, name=key))
     if bindings is None:
         first = next((n for n, (kind, _) in enumerate(lines, 1) if kind == "distance"), None)
         bindings = [dict(line=first, field=k, name=k) for k in ("start_id", "end_id")] if first else []
     if not isinstance(bindings, list) or len(bindings) > 100:
         raise ValueError("Expected at most 100 explicit bindings")
-    params, edits = {}, {}
+    params, roles, edits = {}, {}, {}
     for binding in bindings:
         if not isinstance(binding, dict) or set(binding) != {"line", "field", "name"}:
             raise ValueError("Bindings require line, field and name")
@@ -101,15 +169,22 @@ def _bindings(bindings, lines):
         fields = lines[number-1][1]
         if not isinstance(field, str) or field not in fields or field in edits.get(number, {}):
             raise ValueError(f"Line {number}: unknown or duplicate numeric field")
-        if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,63}", name) or name in params:
-            raise ValueError(f"Line {number}: expected a unique parameter name")
-        start, end, schema = fields[field]
+        if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,63}", name):
+            raise ValueError(f"Line {number}: invalid parameter name")
+        start, end, schema, role = fields[field]
+        # One explicit name can link repeated uses of a recorded value. Never
+        # merge unlike entity kinds or silently change another line's default.
+        if name in params and (params[name] != schema or roles[name] != role):
+            raise ValueError(f"Line {number}: shared parameter requires matching recorded value and kind")
         params[name] = schema
+        roles[name] = role
         edits.setdefault(number, {})[field] = (start, end, "{{" + name + "}}")
     return bindings, params, edits
 
 
-def _convert(raw, bindings):
+def _convert(raw, bindings, file_type="keyword", states=None):
+    if file_type not in ("keyword", "d3plot"):
+        raise ValueError("Recording file_type must be keyword or d3plot")
     if not 0 < len(raw) <= 1024**2 or b"\0" in raw:
         raise ValueError("Expected a nonempty UTF-8 recording up to 1 MiB")
     text = raw.decode("utf-8-sig")
@@ -121,14 +196,19 @@ def _convert(raw, bindings):
     original = text.splitlines(keepends=True)
     if len(original) > 10000:
         raise ValueError("Recording exceeds 10000 lines")
-    lines = [_classify(line) for line in original]
-    bindings, params, edits = _bindings(bindings, lines)
-    view_sensitive = bool(re.search(r"(?im)^[ \t]*(?:print|movie|anim|save[ \t]+picture)\b", text))
+    lines = [_classify(line, file_type, states) for line in original]
+    automatic = bindings is None
+    bindings, params, edits = _bindings(bindings, lines, file_type)
+    view_sensitive = bool(re.search(r"(?im)(?:^|;)[ \t]*(?:print|movie|anim|save[ \t]+picture)\b", text))
+    images = []
     removed, unverified, mapping, result = [], [], [], []
     for number, (line, (kind, fields)) in enumerate(zip(original, lines, strict=True), 1):
         if kind == "view" and not view_sensitive:
             removed.append(number)
             continue
+        if file_type == "d3plot" and kind == "unverified" and (output := _png_output(line)):
+            kind = "print_png"
+            images.append(output)
         if kind == "unverified":
             unverified.append(number)
         mapping.append(dict(source_line=number, template_line=len(result)+1, kind=kind, fields=list(fields)))
@@ -139,6 +219,11 @@ def _convert(raw, bindings):
         raise ValueError("Recording contains no executable non-view commands")
     audit = dict(bindings=bindings, removed_view_lines=removed, unverified_lines=unverified,
                  retained=mapping, source_sha256=_digest(raw), view_sensitive=view_sensitive)
+    if file_type == "d3plot":
+        audit.update(input_kind=file_type, recorded_images=images)
+        if automatic:
+            audit["ambiguous_fields"] = [name for name in ("state", "fringe")
+                                         if sum(kind == name for kind, _ in lines) > 1]
     return "".join(result), dict(type="object", properties=params, additionalProperties=False), audit
 
 
@@ -149,35 +234,50 @@ class RecordingRecipeTools:
         bindings: list[dict] | None = None,
         outputs: list[dict] | None = None,
         expected_counts: dict[str, StrictInt] | None = None,
+        file_type: Literal["keyword", "d3plot"] = "keyword",
     ) -> dict:
-        """Import one UTF-8 GUI .cfile into a candidate keyword batch recipe. Never executes. Remove isolated view noise, preserve unknown commands verbatim as unverified. By default bind start_id and end_id of the first measure dist. Supply [] for literal replay or [{line,field,name}] with 1-based original lines and distance start_id/end_id, selection entity_id or numeric parameter value. Review template and all file effects before explicitly calling run_recipe on a trusted candidate. Native permissions apply. Includes audit and opt-in L2 test skeleton."""
+        """Convert a UTF-8 GUI .cfile to a batch candidate without execution. Preserve unknown lines as unverified and retain views for image capture. Default keyword binds start_id and end_id of the first measure dist. With file_type=d3plot, auto-bind a unique state and a unique fringe code, and infer distinct job-local PNG contracts if outputs is omitted. Use bindings=[] for literal replay or [{line,field,name}] with original 1-based lines. Fields include start_id, end_id, selection entity_id, parameter value, and d3plot state or fringe. Repeat a name only for matching recorded values and kinds. Review commands, model and overrides before run_recipe with the same file_type and review_sha256. Includes audit and opt-in L2 test."""
         source = self.settings.input_path(recording)
         if source.suffix.lower() != ".cfile" or source.stat().st_size > 1024**2:
             raise ValueError("Expected a local .cfile up to 1 MiB")
         raw = source.read_bytes()
-        template, schema, audit = _convert(raw, bindings)
-        declared = output_contract(outputs)
         counts = count_contract(expected_counts)
+        template, schema, audit = _convert(raw, bindings, file_type, counts.get("states"))
+        images = audit.get("recorded_images", [])
+        unique_images = {image["name"].casefold() for image in images}
+        if outputs is None and 0 < len(images) <= 50 and len(images) == len(unique_images):
+            outputs = images
+        declared = output_contract(outputs)
+        if any(item["name"].casefold() in unique_images and item["kind"] != "png" for item in declared):
+            raise ValueError("A recorded PNG output must use the png contract")
+        warnings = []
+        if audit["unverified_lines"]:
+            warnings.append("Unknown commands retained. Review all effects before trusted replay.")
+        if audit.get("ambiguous_fields"):
+            warnings.append("Set explicit line bindings for repeated commands: " + ", ".join(audit["ambiguous_fields"]))
+        if any(item not in declared for item in images):
+            warnings.append("Recorded images lack matching output checks. Review the declared outputs.")
         default = validate_parameters(schema, {})
         render_cfile(template, default)
         if source.read_bytes() != raw:
             raise ValueError("Recording changed while reading")
-        directory, manifest = self.jobs.create("record_to_recipe", dict(recording=str(source),
+        directory, manifest = self.jobs.create("record_to_recipe", dict(recording=str(source), file_type=file_type,
             source_sha256=audit["source_sha256"], bindings=audit["bindings"], outputs=declared, expected_counts=counts))
         definition = dict(schema_version=1, id="recorded_" + directory.name, name="Recorded " + source.stem,
             task_id="A07", channel="cfile", template="template.cfile",
             description="Imported GUI recording. Review audit.json and all commands before trusted batch execution.",
             parameters=schema, outputs=declared, expected_counts=counts, versions_verified=[],
-            contexts=["batch"], input_kind="keyword", requires_model=True, tags=["recording", "candidate"],
+            contexts=["batch"], input_kind=file_type, requires_model=True, tags=["recording", "candidate"],
             execution_modes={k: dict(status="unverified", evidence="audit.json") for k in ("c_nographics", "runc")},
             l2_case="test_recording_l2.py::test_recorded_recipe")
         encoded = yaml.safe_dump(definition, sort_keys=False, allow_unicode=True).encode()
         content = template.encode()
         review = _digest(encoded + b"\0" + content)
         audit.update(review_sha256=review, template_sha256=_digest(content))
+        input_mode = 'file_type="d3plot", ' if file_type == "d3plot" else ""
         files = {"source.cfile": raw, "template.cfile": content, "recipe.yaml": encoded,
                  "audit.json": json.dumps(audit, indent=2, ensure_ascii=False).encode(),
-                 "test_recording_l2.py": L2.encode()}
+                 "test_recording_l2.py": L2_TEMPLATE.replace("{input_mode}", input_mode).encode()}
         artifacts = []
         for name, data in files.items():
             path = directory / name
@@ -193,9 +293,10 @@ class RecordingRecipeTools:
         result = JobResult(operation="record_to_recipe", status="succeeded", job_id=directory.name,
             stage="preparation", backend="host", scope="Converted only. Recipe execution remains unverified.",
             data=dict(recipe=str(recipe), parameters=default, bindings=audit["bindings"],
+                      file_type=file_type, outputs=declared,
                       removed_view_lines=audit["removed_view_lines"], unverified_lines=audit["unverified_lines"],
                       review_sha256=review, executed=False, replay_status="unverified"),
-            warnings=["Unknown commands retained. Review all effects before trusted replay."] if audit["unverified_lines"] else [],
+            warnings=warnings,
             artifacts=artifacts).model_dump(mode="json", exclude={"comparison_data"})
         manifest.update(result, finished_at=now())
         atomic_json(directory / "job.json", manifest)

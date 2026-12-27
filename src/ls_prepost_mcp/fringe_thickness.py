@@ -1,6 +1,6 @@
 """Verify live shell thickness and its change from the first saved state.
 
-Requires Lasso and an explicit headless LS-PrePost executable. This checks a single
+Requires Lasso and an explicit LS-PrePost executable. This checks a single
 stored user Part, not a through-thickness integration point. The PNG shows current
 thickness. Signed thinning in the CSV is relative to each shell's first saved value.
 """
@@ -16,14 +16,16 @@ from .core.contracts import JobResult
 from .domain.results.family import reading_family
 from .field_contracts import SamplingSpec
 from .fringe_image import compare, read_fringe, verify_titles
-from .fringe_presentation import result_name
+from .fringe_presentation import result_name, window_field_id
 from .fringe_validation import (
     OUTPUTS,
     artifact_paths,
     confirm_staging,
     digest,
+    field_commands,
     require,
     resolve_frame,
+    submit_render,
     time_at,
     verify_batch,
 )
@@ -88,7 +90,7 @@ def table_values(path, times, expected):
     return values
 
 
-def program(state, time, part_id, low, high, zoom):
+def program(state, time, part_id, low, high, zoom, *, builtin=None):
     require(type(part_id) is int and 1 <= part_id <= 2_000_000_000 and type(state) is int and state > 1,
             "Invalid Part or state")
     require(all(type(v) in (float, int) and math.isfinite(v) for v in (time, low, high, zoom))
@@ -97,14 +99,15 @@ def program(state, time, part_id, low, high, zoom):
     require(sample.kind == "native_element_scalar" and sample.native_selector == "0",
             "Expected element scalar thickness")
     scl = field_fringe_script("shell", "thickness", state, time, sample.native_selector, [part_id],
-                              Path("native.csv"), result_name("thickness"), Path("field-ready.txt"), True)
+                              Path("native.csv"), result_name("thickness"), Path("field-ready.txt"), True,
+                              export_only=builtin is not None)
     commands = [nc.state(state), f"m {part_id}", "isometric x", "ac", f"zoom {float(zoom)}",
-                nc.run_script("field.scl", "scl"), nc.averaging("none"), nc.reverse_signs(False),
+                *field_commands("shell", "thickness", builtin), nc.averaging("none"), nc.reverse_signs(False),
                 nc.fringe_bounds(low, high), "showlegend 1", "timestamp 1", nc.print_png("fringe.png")]
     return scl, "\n".join(commands)
 
 
-def check_image(files, shell_count, state, time, part_id, expected, table):
+def check_image(files, shell_count, state, time, part_id, expected, table, *, builtin=None):
     rows, total = parse_field(files["native.csv"], files["field-ready.txt"], "shell", "thickness",
                               state, time, [part_id])
     native = {uid: value for _, _, uid, _, value in rows}
@@ -112,7 +115,12 @@ def check_image(files, shell_count, state, time, part_id, expected, table):
     require(native == table and all(value > 0 and math.isclose(value, expected[uid], rel_tol=1e-6)
                                     for uid, value in native.items()),
             "Rendered array, native table and stored thickness differ")
-    image = read_fringe(files["fringe.png"], quantity="thickness")
+    if builtin is None:
+        image = read_fringe(files["fringe.png"], quantity="thickness")
+    else:
+        from .fringe_window_image import read_fringe as window_image
+
+        image = window_image(files["fringe.png"], "thickness", builtin=builtin)
     for name, values in (("stored", expected), ("native", native)):
         errors = compare(image, time=time, values=values, quantity="thickness")
         require(not errors, f"Image disagrees with {name} thickness: {errors}")
@@ -157,7 +165,11 @@ def write_changes(path, state, times, part_id, first, current, native):
 
 
 def run_frame(service, snapshot, output, exe, state, part_id, zoom, *, jobs,
-              requested_time=None, expected_version=None):
+              requested_time=None, expected_version=None, render_mode="headless"):
+    private = render_mode == "private_desktop"
+    builtin = window_field_id("shell", "thickness") if private else None
+    require(render_mode == "headless" or (private and expected_version == "4.14.0.1" and builtin == 67),
+            "Invalid thickness render mode or version")
     source = snapshot.plan.source
     work = service.settings.workspace
     overview = JobResult.model_validate(service.result_info(str(source), native_check=True))
@@ -174,7 +186,7 @@ def run_frame(service, snapshot, output, exe, state, part_id, zoom, *, jobs,
         total = len(arrays["element_shell_ids"])
     current = values[state]
     low, high = min(current.values()), max(current.values())
-    scl, commands = program(state, times[state], part_id, low, high, zoom)
+    scl, commands = program(state, times[state], part_id, low, high, zoom, builtin=builtin)
     require(all(time_at(overview, s, part_id) == t for s, t in times.items()), "Unconfirmed time or Part")
     history = service.extract_native_fields(str(source), "shell", ids, [1, state], ["thickness"],
                                             "mid", "as_stored", validity_policy="alive")
@@ -186,24 +198,22 @@ def run_frame(service, snapshot, output, exe, state, part_id, zoom, *, jobs,
     if expected_version is not None:
         confirm_staging(path.parent, snapshot)
     table = table_values(path, times, values)
-    script = output / "field.scl"
-    nc.write_scl(script, scl)
-    snapshot.verify()
-    job = JobResult.model_validate(service.run_script(
-        "cfile", commands, model=str(source), file_type="d3plot",
-        dependencies=[dict(name=script.name, path=str(script))],
-        outputs=[dict(name=name, kind=kind) for name, kind in OUTPUTS.items()]))
-    jobs["render"] = job.job_id
-    files = artifact_paths(job, work, OUTPUTS)
-    require(verify_batch(files["native.csv"].parent, scl, commands, exe=exe) == version
-            and job.data["rendered_source"] == commands,
-            "Mixed LS-PrePost versions or different native script")
-    image = check_image(files, total, state, times[state], part_id, current, table[state])
+    job, files = submit_render(service, source, snapshot, output / "field.scl", scl, commands,
+                               OUTPUTS, jobs, private=private)
+    require(verify_batch(files["native.csv"].parent, scl, commands, exe=exe,
+                         private_desktop=private, builtin=builtin) == version, "Mixed LS-PrePost versions")
+    image = check_image(files, total, state, times[state], part_id, current, table[state], builtin=builtin)
     labels = None
     if expected_version is not None:
         require(version == expected_version, "Renderer version changed")
         confirm_staging(files["fringe.png"].parent, snapshot)
-        labels, checked = verify_titles(header, files["fringe.png"], version, "thickness", state, "shell", scl)
+        if private:
+            from .fringe_window_image import verify_titles as window_titles
+
+            labels, checked = window_titles(header, files["fringe.png"], version, "thickness", state,
+                                             "shell", scl, builtin=builtin)
+        else:
+            labels, checked = verify_titles(header, files["fringe.png"], version, "thickness", state, "shell", scl)
         require(checked == image, "Image changed during title verification")
     snapshot.verify()
     artifact_paths(job, work, OUTPUTS)
@@ -218,7 +228,7 @@ def run_frame(service, snapshot, output, exe, state, part_id, zoom, *, jobs,
         native_selector="0", averaging="none", mask="stored_alive", state=state, time=times[state],
         reference_state=1, reference_time=times[1], total_shells=total, total_in_scope=len(ids),
         live=len(current), deleted=len(ids)-len(current), native_table_rows=count, zoom=zoom, image=image,
-        min=low, max=high, min_id=min(current, key=current.get), max_id=max(current, key=current.get),
+        min=low, max=high, min_id=image["min_id"], max_id=image["max_id"],
         thinning=changes, max_abs_error=max(abs(v-table[s][k]) for s, d in values.items() for k, v in d.items()),
         jobs=jobs, alive=len(current), native_rows=len(current),
         sha256={"thickness.csv": digest(csv_path), "results.csv": digest(path),

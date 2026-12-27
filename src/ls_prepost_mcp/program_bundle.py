@@ -40,8 +40,13 @@ def capture_dependencies(settings, dependencies, outputs):
     dependencies = dependencies or []
     if not isinstance(dependencies, list) or len(dependencies) > 100:
         raise ValueError("Declare at most100 dependency files")
-    if any(not isinstance(item, dict) or set(item) != {"path", "name"} for item in dependencies):
+    if any(not isinstance(item, dict) or set(item) not in ({"path", "name"}, {"path", "name", "sha256"})
+           for item in dependencies):
         raise ValueError("Dependencies require explicit path and bundle-relative name")
+    for item in dependencies:
+        if "sha256" in item and (not isinstance(item["sha256"], str)
+                                 or not re.fullmatch(r"[0-9a-f]{64}", item["sha256"])):
+            raise ValueError("Dependency sha256 must be a lowercase hexadecimal digest")
     validate_names([item["name"] for item in dependencies], outputs)
     captured, total = [], 0
     for item in dependencies:
@@ -53,8 +58,11 @@ def capture_dependencies(settings, dependencies, outputs):
         total += len(content)
         if total > 64*1024**2:
             raise ValueError("Dependency changed size during preparation")
-        captured.append((dict(name=item["name"], source=str(source), size=len(content),
-                              sha256=hashlib.sha256(content).hexdigest()), content))
+        # Check the bytes actually staged, not a separate stat/read earlier in the request.
+        digest = hashlib.sha256(content).hexdigest()
+        if "sha256" in item and digest != item["sha256"]:
+            raise ValueError("Dependency digest mismatch: " + item["name"])
+        captured.append((dict(name=item["name"], source=str(source), size=len(content), sha256=digest), content))
     return captured
 
 

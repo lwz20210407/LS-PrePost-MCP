@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from ls_prepost_mcp.automation.recipes import ROOT
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.contracts import JobResult
 from ls_prepost_mcp.jobs import fingerprint
@@ -83,15 +84,17 @@ def test_discovery_schema_filters_defaults_and_all_catalog_items(installed):
     assert values["properties"]["DOUBLE"]["expression"] == "T*2"
     assert values["properties"]["DOUBLE"]["default"] == 20
     assert original["parameters"]["properties"]["native_check"]["default"] is False
-    bundled = service.find_recipe(limit=50)
-    assert len(bundled) >= 13
+    bundled = service.find_recipe(task_id="A08", limit=50)
+    assert len(bundled) == 30
     all_rows = service.find_recipe(task_id="A08", include_candidates=True, limit=50)
     assert len(all_rows) == len(bundled) + 8
     assert not service.find_recipe("installed", task_id="A01", include_candidates=True)
     for channel in ("cfile", "scl", "python", "command"):
         assert not service.find_recipe("installed", channel=channel, include_candidates=True)
     assert service.find_recipe("安装 模板", include_candidates=True)
-    assert service.find_recipe(include_candidates=True, limit=2) == all_rows[:2]
+    assert service.find_recipe(task_id="A08", include_candidates=True, limit=2) == all_rows[:2]
+    all_tasks = service.find_recipe(include_candidates=True, limit=50)
+    assert service.find_recipe(include_candidates=True, limit=2) == all_tasks[:2]
     assert row_for(service, "template")["reference"] == original["reference"]
     assert not service.jobs.root.exists()
 
@@ -101,20 +104,30 @@ def test_no_installation_keeps_bundled_and_legacy_queries(tmp_path, monkeypatch)
     monkeypatch.setattr(Settings, "native_executable", lambda *a: pytest.fail("must not probe"))
     service = Service(Settings(tmp_path))
     expected = {row["id"] for row in service.find_recipe(limit=50)}
-    assert len(expected) >= 13
+    catalog = {path.parent.name for path in ROOT.glob("*/recipe.yaml")}
+    assert len(expected) >= 30 and expected <= catalog
     with pytest.warns(RuntimeWarning, match="not configured"):
         found = service.find_recipe(include_candidates=True, limit=50)
         bundled = [row for row in found if not row["id"].startswith("model:")]
-        assert len(bundled) == len(expected)
-        assert {row["id"] for row in bundled} == expected
+        assert len(bundled) == len(catalog)
+        assert {row["id"] for row in bundled} == catalog
+        assert {row["id"] for row in bundled if row["tier"] == "T2"} == expected
+        assert {row["id"] for row in bundled if row["tier"] == "candidate"} == catalog - expected
+        assert sum(row["task_id"] == "A08" and row["tier"] == "T2" for row in bundled) == 30
         assert any(row["id"].startswith("model:") and row["backend"] == "keyword" for row in found)
     old = service.create_native_macro("legacy", "cfile", "mesh {{width}}", {"width": 2})
     with pytest.warns(RuntimeWarning, match="not configured"):
         assert service.find_recipe("legacy", include_candidates=True)[0]["reference"] == old["artifacts"][0]["path"]
     monkeypatch.setenv("LSPP_TEMPLATE_ROOT", str(tmp_path / "absent"))
     with pytest.warns(RuntimeWarning, match="no supported catalog paths"):
-        found = service.find_recipe(include_candidates=True, limit=50)
-        assert len([row for row in found if not row["id"].startswith("model:")]) == len(expected) + 1
+        # Global discovery can now exceed 50 rows. Check the complete A08 catalog and
+        # the user definition in its own task filter, including the exact reference.
+        found = service.find_recipe(task_id="A08", include_candidates=True, limit=50)
+        assert len(found) == 31
+        legacy, = [row for row in found if row["id"].startswith("user-")]
+        assert legacy["reference"] == old["artifacts"][0]["path"]
+        assert {row["id"] for row in found if row["tier"] == "T2"} == {
+            row["id"] for row in bundled if row["task_id"] == "A08"}
 
 
 @pytest.mark.parametrize("parameters", [

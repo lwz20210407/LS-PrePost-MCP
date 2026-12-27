@@ -13,12 +13,14 @@ import re
 import numpy as np
 from PIL import Image
 
-from .fringe_image import _region_pixels, match_title
-from .fringe_presentation import result_name
+from .fringe_image import _region_pixels
+from .fringe_presentation import NODE_CHANNELS, WINDOW_FIELDS, result_name, window_field_id
 from .fringe_validation import require
+from .fringe_window_title import decode_cells, match_title
 
 # SHA256 prefixes of complete observed RGB cells, including the background.
-# The lowercase m extends one pixel into a following a/e/i (A/E/I below).
+# The lowercase m extends one pixel into the next cell (A/E/I/# below).
+# The 'node#' sign has no overlap. Keep its mask distinct until decoding.
 _HEAD = dict(
     zip(
         (
@@ -29,9 +31,12 @@ _HEAD = dict(
             "5056c9acdb0edfaf 9f30ed2a395d2f41 ab4ebdbcd3c5c30a b1eea4d75df39dba aa6604d2fd8b9d46 "
             "75fb295b64f24cb9 a6dacd84d9e66812 1ebb3aa2aa06ff43 4b4121e44911aa07 3cca1872f24110d2 "
             "397af700ecfccd3f aab29e05e38a3f30 594f65a556f779a6 bb9a752e15c7f195 16f909910d1e05d5 "
-            "fcddd6e80014f6de 8fadaca72f0e75ec"
+            "fcddd6e80014f6de 8fadaca72f0e75ec 17f4a7b513a0de3e 1b7ba6fdaa74343e 8a2be90b378247c6 "
+            "f3b6cfcd6c8d5cea f2f824e77da5b91e 58bb8df8d11e592e 5f72047a5f9ef639 e24594eb1fee0d98 "
+            "013c0ddf4954131e 46469c0b997e9db3 8a3d2ae057eba7f7 e578c8bcd4878a8d 867649fd709f825e "
+            "0394716b8d5e531e f912131312c0a786 01dba427c81fd879"
         ).split(),
-        " #,-.0123456789=CMTVaAeEfIilmnorstuxy",
+        " #,-.0123456789=CMTVaAeEfIilmnorstuxyzdpc@vhkZSPRDXY!",
         strict=True,
     )
 )
@@ -62,6 +67,36 @@ _CAPTIONS = {
     "von_mises": "183fe93035353200",
     "stress_x": "cb0f35f3228dadfd",
     "stress_y": "e3180255955c2e67",
+    "stress_z": "4005ba61039fe0c9",
+    "stress_xy": "6cfda219363e6c49",
+    "stress_yz": "c22b8de2dd54ce2b",
+    "stress_zx": "a152aa57e5b509f1",
+    "pressure": "833ce15e19b4b3dd",
+    "mean_stress": "4262bd14b9fefb42",
+    "effective_plastic_strain": "eef1e3237951e88d",
+    "disp_z": "dface40f3f0f4257",
+    "disp_magnitude": "3386746a1aba7263",
+    "velo_z": "148055a422d80184",
+    "thickness": "4cb1057109f83f05",
+}
+# Native Fcomp captions include capitals, and can start at column 1338.
+_BUILTIN_CAPTIONS = {
+    "stress_x": "c46b79c3bf2000ef",
+    "stress_y": "39a890e6c6eb9d83",
+    "stress_z": "22f57a6b08d1d662",
+    "stress_xy": "ea3fc7380ae5d23d",
+    "stress_yz": "f733bb84f0e5c9da",
+    "stress_zx": "bc4eee87fcac9e7b",
+    "pressure": "d92ba07eff9c0118",
+    "effective_plastic_strain": "df366d2c62584b1b",
+    "disp_x": "a7bca8b350c146be",
+    "disp_y": "99af910e69b696cc",
+    "disp_z": "98905c76b8e32c15",
+    "disp_magnitude": "06cda85d4f8bcfef",
+    "velo_x": "5b368a7f29c305b8",
+    "velo_y": "32c4c8cd8f3f09b1",
+    "velo_z": "fda048363fd8b30a",
+    "thickness": "9919c07bc7ac5035",
 }
 # Entire RGB bar, 10 bands, all 11 tick marks and margins. The two observed
 # palettes differ at 4 colors (226/56 or 227/57). Reject hybrids.
@@ -84,11 +119,15 @@ def _line(block, width, table):
         require(token is not None, f"Unrecognized window glyph at column {x // width + 1}")
         if table is _HEAD:
             after_m = bool(letters and letters[-1] == "m")
-            if token in "AEI":
+            if token in "AEI#":
                 require(after_m, "Unexpected glyph overlap")
                 token = token.lower()
             elif after_m:
-                require(token == "#", "Missing glyph overlap")
+                raise ValueError("Missing glyph overlap")
+            elif token == "@":
+                token = "#"
+            elif token == "!":
+                token = "E"
         letters.append(token)
     return "".join(letters)
 
@@ -117,8 +156,7 @@ def decode_title(rgb, file_version):
         and np.all(rgb[24:88, 451:470] == 255),
         "Unexpected title margin or overlap",
     )
-    title = _line(rgb[:23, 19:811], 11, _MODEL).rstrip(" ")
-    return title or None
+    return decode_cells(rgb[:23, 19:811], _key, _MODEL)
 
 
 def _legend(rgb):
@@ -157,26 +195,42 @@ def _check_frame(rgb):
     )
 
 
-def _read(rgb, quantity):
+def _read(rgb, quantity, *, builtin=None):
+    captions = _CAPTIONS if builtin is None else _BUILTIN_CAPTIONS
+    block = rgb[:52, 1380:] if builtin is None else rgb[:42, 1300:]
     require(
-        isinstance(quantity, str) and quantity in _CAPTIONS and _key(rgb[:52, 1380:]) == _CAPTIONS[quantity],
+        isinstance(quantity, str) and quantity in captions and _key(block) == captions[quantity],
         "Unsupported or conflicting legend caption",
     )
+    if builtin is not None:
+        require(np.all(rgb[42:52, 1380:] == 255), "Unexpected ink below the field caption")
+    if builtin is None and quantity == "effective_plastic_strain":
+        require(_key(rgb[:42, 1300:]) == "b49ce7e3b4face00", "Clipped field caption")
     time, caption, low, high = (
         _line(rgb[y : y + 16, 19:451], 9, _HEAD).rstrip(" ") for y in (24, 40, 56, 72)
     )
-    result = _header(quantity, time, caption, low, high)
+    result = _header(quantity, time, caption, low, high, builtin=builtin)
     ticks, palette = _legend(rgb)
     _check_frame(rgb)
     result.update(ticks=ticks, palette=palette, region_pixels=_region_pixels(rgb[154:613, 332:1325]))
     return result
 
 
-def _header(quantity, time, caption, low, high):
-    require(caption == "Contours of " + result_name(quantity), "Unexpected window field title")
+def _name(quantity, builtin):
+    if builtin is None:
+        return result_name(quantity)
+    for (_, field), (code, name) in WINDOW_FIELDS.items():
+        if type(builtin) is int and builtin == code and field == quantity:
+            return name
+    raise ValueError("Unsupported built-in window result")
+
+
+def _header(quantity, time, caption, low, high, *, builtin=None):
+    require(caption == "Contours of " + _name(quantity, builtin), "Unexpected window field title")
     result = dict(quantity=quantity, time_digits=6)
+    entity = "node" if quantity in NODE_CHANNELS else "elem"
     for key, text in (("time", time), ("min", low), ("max", high)):
-        pattern = "Time =" + _NUMBER if key == "time" else f" {key}=" + _NUMBER + r", at elem# ([1-9]\d*)"
+        pattern = "Time =" + _NUMBER if key == "time" else f" {key}=" + _NUMBER + rf", at {entity}# ([1-9]\d*)"
         match = re.fullmatch(pattern, text)
         require(match and format(float(match[1]), ".6g") == match[1], f"Invalid window {key} label")
         result[key] = match[1]
@@ -185,16 +239,16 @@ def _header(quantity, time, caption, low, high):
     return result
 
 
-def read_fringe(path, quantity="von_mises"):
+def read_fringe(path, quantity="von_mises", *, builtin=None):
     rgb = _pixels(path)
     decode_title(rgb, "4.14.0.1")
-    return _read(rgb, quantity)
+    return _read(rgb, quantity, builtin=builtin)
 
 
-def verify_titles(header, png, file_version, quantity, state, family, scl, *, avg_opt=0):
+def verify_titles(header, png, file_version, quantity, state, family, scl, *, avg_opt=0, builtin=None):
     require(
         file_version == "4.14.0.1"
-        and family in ("shell", "solid")
+        and family in ("shell", "solid", "node")
         and type(state) is int
         and state > 0
         and type(avg_opt) is int
@@ -202,16 +256,30 @@ def verify_titles(header, png, file_version, quantity, state, family, scl, *, av
         "Unsupported window result scope",
     )
     require(
-        isinstance(quantity, str) and quantity in _CAPTIONS and isinstance(scl, str),
+        isinstance(quantity, str) and isinstance(scl, str)
+        and (quantity in _CAPTIONS if builtin is None else window_field_id(family, quantity) == builtin)
+        and (family == "node") == (quantity in NODE_CHANNELS)
+        and (quantity != "thickness" or family == "shell"),
         "Unsupported window result",
     )
-    name = result_name(quantity)
-    call = f'SCLFringeDCToModel({family.upper()},0,n,v,{state},"{name}");'
-    require(
-        scl.count("SCLFringeDCToModel(") == 1 and call in scl.splitlines(),
-        "Wrong window result caption, state or entity type",
-    )
+    name = _name(quantity, builtin)
+    if builtin is None:
+        call = f'SCLFringeDCToModel({family.upper()},0,n,v,{state},"{name}");'
+        require(
+            scl.count("SCLFringeDCToModel(") == 1 and call in scl.splitlines(),
+            "Wrong window result caption, state or entity type",
+        )
+    else:
+        require(
+            "SCLFringeDCToModel" not in scl
+            and scl.count("SCLSwitchStateTo(") == 1
+            and f"SCLSwitchStateTo({state});" in scl.splitlines()
+            and f'SCLGetUserId(j,{family.upper()})' in scl
+            and f'entity_id,part_id,{quantity}\\n"' in scl,
+            "Built-in fringe and native table disagree",
+        )
     rgb = _pixels(png)
     labels = match_title(header, decode_title(rgb, file_version))
-    labels.update(quantity=quantity, result_name=name, result_label_kind="native")
-    return labels, _read(rgb, quantity)
+    labels.update(quantity=quantity, result_name=name,
+                  result_label_kind="derived" if quantity == "mean_stress" else "native")
+    return labels, _read(rgb, quantity, builtin=builtin)

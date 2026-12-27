@@ -1,4 +1,4 @@
-"""Shared checks for the owned mm-t-s block / plate fixture and native re-export."""
+"""Owned impact fixture helpers and raw save/re-export checks for standalone keyword decks."""
 
 import hashlib
 from pathlib import Path
@@ -50,24 +50,26 @@ def mesh(path):
                               + rows.tobytes()).hexdigest()
 
 
-async def reopen_export(service, session, profile, model, caps):
+async def reopen_export(service, session, profile, model, caps, expected=None):
     """Bind a before/after raw save pair and a separate native keyword export of the saved copy."""
+    expected = EXPECT if expected is None else expected
+    part_ids = sorted(expected["expected_part_ids"])
     tree = service.settings.native_keyword_report(model)
-    require(tree["reference_count"] == 0 and len(tree["files"]) == 1, "Expected a standalone fixture")
+    require(tree["reference_count"] == 0 and len(tree["files"]) == 1, "Expected a standalone deck")
     row = dict(root=model.name, tree_sha256=tree["tree_sha256"], reference_count=0, file_count=1)
-    result = JobResult.model_validate(await call(session, profile, "save_model", model=str(model), **EXPECT))
+    result = JobResult.model_validate(await call(session, profile, "save_model", model=str(model), **expected))
     require(result.operation == "save_model" and service.jobs.get(result.job_id)["result"]
             == result.model_dump(mode="json"), "Save result differs from the workspace receipt")
     proof = impact._verify(service, model, result, row)
     saved = Path(result.data["main"])
-    require(saved.read_bytes() == model.read_bytes() and sorted(proof["part_ids"]) == [1, 2]
-            and all(proof["counts"][k] == n for k, n in EXPECT["expected_counts"].items()), "Unexpected raw reopen")
+    require(saved.read_bytes() == model.read_bytes() and sorted(proof["part_ids"]) == part_ids
+            and all(proof["counts"][k] == n for k, n in expected["expected_counts"].items()), "Unexpected raw reopen")
     export = await call(session, profile, "export_keyword", model=str(saved))
     manifest = service.jobs.get(export["job_id"])
     require(export["status"] == manifest["status"] == "succeeded" and manifest["action"] == "export_keyword"
             and Path(manifest["input"]["path"]) == saved and manifest["input"]["sha256"] == impact._sha(saved)
             and manifest["data"] == export["data"] and manifest["artifacts"] == export["artifacts"]
-            and sorted(export["data"]["part_ids"]) == [1, 2]
+            and sorted(export["data"]["part_ids"]) == part_ids
             and export["data"]["counts"] == proof["counts"], "Unverified native export")
     jobs = [*proof["native_jobs"], export["job_id"]]
     require(len(set(jobs)) == 3, "Native jobs must be distinct")

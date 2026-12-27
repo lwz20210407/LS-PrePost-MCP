@@ -123,6 +123,8 @@ def compare(path, plan):
             raise ValueError("Invalid SCL energy table header")
         count = 0
         for row in rows:
+            if row == ["ERROR", "unwritten_or_unstable_array"]:
+                raise ValueError("SCLBinout returned an unwritten or unstable energy array")
             count += 1
             if len(row) != len(scl.HEADER) or count > total:
                 raise ValueError("Malformed or surplus SCL energy rows")

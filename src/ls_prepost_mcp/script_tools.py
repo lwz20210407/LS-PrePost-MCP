@@ -42,7 +42,7 @@ class ScriptTools:
                    parameters: dict | None = None, dependencies: list[ScriptDependency] | None = None,
                    launch_mode: Literal["c", "runc"] = "c", macro_name: str | None = None,
                    macro_pick_jobs: dict[str, str] | None = None) -> dict:
-        """Run trusted command/cfile/SCL/embedded Python or compiled macro in batch or the specified session. For macro code use macro_name for multiple blocks and parameters for literals. In keyword batch, macro_pick_jobs maps (n/e/p) names to successful single-entity query_entities job IDs. The macro runs as a cfile without interactive picking. Return JobResult, native log and checked outputs. Python receives PARAMETERS as JSON data and frozen dependency files. Arrays return NPZ paths/shape/dtype. Scripts use native permissions."""
+        """Run trusted command/cfile/SCL/embedded Python or compiled macro in batch or the specified session. For macro code use macro_name for multiple blocks and parameters for literals. In batch, macro_pick_jobs maps (n/e/p) names to single-entity reference query_entities job IDs on the same flat keyword or d3plot family. D3plot rechecks geometry IDs only and preserves metadata warnings. The macro runs as a cfile without interactive picking. Return JobResult, native log and checked outputs. Python receives PARAMETERS as JSON data and frozen dependency files. Arrays return NPZ paths/shape/dtype. Scripts use native permissions."""
         request = ScriptRequest(language=language, code=code, context=context, session_id=session_id, model=model,
                                 file_type=file_type, outputs=outputs or [], expected_counts=expected_counts or {},
                                 capture_model=capture_model, initial_node_ids=initial_node_ids,
@@ -63,7 +63,7 @@ class ScriptTools:
                                parameters=request.parameters)
             prepared = self.prepare_native_program(language, code=rendered, outputs=declared, expected_counts=counts,
                                                    script_parameters=request.parameters if language == "python" else None,
-                                                   dependencies=[d.model_dump() for d in request.dependencies], **options)
+                                                   dependencies=[d.model_dump(exclude_none=True) for d in request.dependencies], **options)
             if language == "macro":
                 rendered = prepared["data"]["rendered_source"]
                 macro_info = dict(prepared_job_id=prepared["job_id"], native_macro=prepared["data"]["native_macro"],

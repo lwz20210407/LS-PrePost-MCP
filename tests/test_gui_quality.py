@@ -83,3 +83,18 @@ def test_keyword_report_separates_findings_without_claiming_solver_validation():
     ]:
         with pytest.raises(ValueError):
             parse_keyword_report(broken)
+
+
+def test_error_first_keyword_report_disambiguates_counts_and_rejects_duplicate_columns():
+    from ls_prepost_mcp.gui_quality import parse_keyword_report
+
+    row = "*NODE (20)  Error(1) Warning(4)  Unreferenced(3) Undefine(2)"
+    source = ("\n".join(("*Model Check Result", "total error 1", "total warning 4", "total unref 3",
+                         "total undefine 2", row, "*NODE", "*Warning", "test message", "*endcheckinfo")))
+    report = parse_keyword_report(source)
+    assert report["categories"] == [dict(keyword="NODE", count=20, warning=4, error=1, unref=3, undefine=2)]
+    assert report["details"] == ["*NODE", "*Warning", "test message"]
+    for altered in (row.replace("Warning", "Error"), row.replace("Error", "Warning"),
+                    row.replace("Error(1)", "Error(-1)"), row + "\n" + row, row.replace("Error(1)", "Error(2)")):
+        with pytest.raises(ValueError):
+            parse_keyword_report(source.replace(row, altered))

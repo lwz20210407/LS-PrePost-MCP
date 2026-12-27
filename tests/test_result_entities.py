@@ -183,7 +183,27 @@ def test_spatial_element_predicates_weight_the_correct_corners(scene):
     rejected(query("tshell", validity="alive"), "No stored deletion flags")
     rejected(query("part", box), "no unambiguous spatial position")
     rejected(query("node", dict(kind="sets", ids=[1], set_type="node")), "explicit paired keyword")
-    rejected(query("node", dict(kind="surface", part_ids=[1])), "explicit paired keyword")
+    rejected(query("node", dict(kind="surface", part_ids=[1])), "Part IDs not in the result")
+    assert partial(query("node", dict(kind="surface", part_ids=[57, 333]))) == []
+
+
+def test_solid_surface_query_uses_all_stored_cells_and_the_requested_coordinate_configuration(scene):
+    db, query = scene
+    db.arrays["element_solid_ids"] = np.array([1024])
+    db.arrays["element_solid_node_indexes"] = np.arange(8)[None]
+    db.arrays["element_solid_part_indexes"] = np.array([0])
+    surface = dict(kind="surface", part_ids=[901])
+    plane = dict(kind="plane", origin=[5, 0, 0], normal=[1, 0, 0], tolerance=0, side="positive")
+    predicate = dict(kind="boolean", operator="intersection", operands=[surface, plane])
+    assert partial(query("node", predicate)) == []
+    result = query("node", predicate, "displacement_x", "mm", configuration="deformed", state=3)
+    records = partial(result)
+    assert [r["entity_id"] for r in records] == [2, 9, 22, 23]
+    assert all(r["result"]["value"] == 5 and r["coordinates"][0] == 7 for r in records)
+    rejected(query("solid", surface), "nodes")
+    rejected(query("node", dict(surface, feature_angle_degrees=30)), "feature angle")
+    db.arrays.pop("part_ids")
+    rejected(query("node", surface), "confirmed")
 
 
 @pytest.mark.parametrize(

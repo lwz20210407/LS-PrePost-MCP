@@ -11,6 +11,7 @@ from pydantic import validate_call
 
 from .core.contracts import Identifier, JobResult, Number, Text
 from .core.validation import unit_label
+from .fringe_presentation import NODE_CHANNELS
 from .native.fringe_layouts import fringe_layout
 from .native.versions import dependency_supported, require_capability
 from .units import Unit
@@ -69,7 +70,7 @@ class FringeTools:
         self, path: Text, family: Literal["solid", "shell", "node"],
         quantity: Literal["von_mises", "stress_x", "stress_y", "stress_z", "stress_xy", "stress_yz",
                           "stress_zx", "pressure", "mean_stress", "effective_plastic_strain",
-                          "disp_z", "disp_magnitude", "velo_z", "thickness"],
+                          "disp_x", "disp_y", "disp_z", "disp_magnitude", "velo_x", "velo_y", "velo_z", "thickness"],
         units: Text, time_units: Text,
         state: Identifier | None = None, time: Number | None = None, part_id: Identifier | None = None,
         view: Literal["isometric", "right"] = "isometric", averaging: Literal["none", "minmax", "nodal"] | None = None,
@@ -85,15 +86,17 @@ class FringeTools:
         (2..99 stored points, 1..1000 live shells). No layer order is inferred. Shell MinMax (default) and nodal require a
         complete visible quadrilateral sheet in isometric view at zoom 1. For a shell part select none.
         Isometric shell views default to zoom 1 to keep the mesh clear of the legend.
-        For node disp_z, disp_magnitude, velo_z specify a shell-only or solid-only part.
-        For shell thickness specify a shell-only part. These four channels require isometric view,
+        For node displacement (x/y/z or magnitude) or velocity (x/y/z) specify a shell-only or solid-only part.
+        For shell thickness specify a shell-only part. These channels require isometric view,
         no layer or stored_point and averaging none. These return an additional CSV and default to zoom 1.2.
         Node scope is the unique nodes of live elements. Displacements reference initial geometry.
         Thickness requires a state after the first, up to 1000 shells, and reports signed thinning from state 1.
-        Legend limits use raw alive values. Units and time_units label stored values without conversion.
+        Legend labels must match raw alive values. A zero endpoint can use a slightly wider display range
+        with the same tick labels. Units and time_units label stored values without conversion.
         The plastic strain channel depends on material. Requires the results extra, known title glyphs and
         fixed 4.10.0.1 through 4.13.0.1 headless layouts. On Windows, for 4.14.0.1 explicitly select
-        render_mode="private_desktop" for solid or shell von_mises, stress_x or stress_y. A separate
+        render_mode="private_desktop". Uses built-in fringe codes for nodal fields, shell thickness,
+        solid stress components, pressure and plastic strain. Other fields use DataCenter. A separate
         graphics process uses a temporary desktop without switching the display. Requires the verified
         1657 x 767 window layout. Solid views default to zoom 0.65 (right) or 1 (isometric).
         The whole shell at isometric zoom 1 requires a fully visible quadrilateral sheet.
@@ -105,7 +108,7 @@ class FringeTools:
             raise ValueError("render_fringe requires direct batch execution outside a GUI session")
         if zoom is not None and not 0.1 <= zoom <= 10:
             raise ValueError("Use a zoom factor from 0.1 to 10")
-        node = quantity in ("disp_z", "disp_magnitude", "velo_z")
+        node = quantity in NODE_CHANNELS
         if node != (family == "node") or (quantity == "thickness" and family != "shell"):
             raise ValueError("Quantity and entity family disagree")
         if node or quantity == "thickness":
@@ -138,7 +141,7 @@ class FringeTools:
             raise ValueError("Use 1, dimensionless or as_stored for the unscaled plastic strain channel")
         expected = "1" if quantity == "effective_plastic_strain" else "Pa"
         if node or quantity == "thickness":
-            expected = "m/s" if quantity == "velo_z" else "m"
+            expected = "m/s" if NODE_CHANNELS.get(quantity) == "velocity" else "m"
         units, time_units = _label(units, expected), _label(time_units, "s")
         try:
             from .native_results import exceeds_staging_limit, input_family
@@ -160,8 +163,6 @@ class FringeTools:
             if render_mode == "private_desktop":
                 if sys.platform != "win32" or build != "4.14.0.1" or profile.get("resource_conflict"):
                     raise ValueError("Private desktop rendering requires an unambiguous Windows 4.14.0.1 installation")
-                if family not in ("solid", "shell") or quantity not in ("von_mises", "stress_x", "stress_y"):
-                    raise ValueError("Unsupported 4.14 window field. Select von_mises, stress_x or stress_y")
             elif build == "4.14.0.1":
                 raise ValueError('4.14.0.1 headless PNGs lack labels. Explicitly select render_mode="private_desktop"')
             else:

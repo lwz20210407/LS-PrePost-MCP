@@ -39,6 +39,12 @@ def source(tmp_path, monkeypatch):
             total_energy=[1.0, 2.0, 3.0],
             external_work=[0.0, 1.0, 2.0],
             sliding_energy=[0.0, 0.0, 0.1],
+            damping_energy=[0.0, 3.0, 2.0],
+            eroded_kinetic_energy=[0.0, 0.2, 0.4],
+            eroded_internal_energy=[0.0, 0.4, 0.5],
+            eroded_hourglass_energy=[0.0, 0.3, 0.2],
+            spring_and_damper_energy=[0.0, 0.01, 0.02],
+            drilling_energy=[1.0, 2.0, 1.0],
         ),
         parts={
             17: dict(time=[0.0, 0.5, 1.0], internal_energy=[4.0, 5.0, 6.0], kinetic_energy=[0.0, 2.0, 4.0]),
@@ -75,7 +81,11 @@ def source(tmp_path, monkeypatch):
             for uid, channels in reversed(list(items.items())):
                 for component in scl.FIELDS[name]:
                     if channels.get(component) is not None:
-                        token = "BINOUT_" + name.upper() + "_" + component.upper()
+                        alias = {
+                            "sliding_energy": "sliding_interface_energy",
+                            "damping_energy": "system_damping_energy",
+                        }
+                        token = "BINOUT_" + name.upper() + "_" + alias.get(component, component).upper()
                         assert token in script
                         for i, (t, y) in enumerate(
                             zip(channels["time"], channels[component], strict=True), 1
@@ -125,15 +135,22 @@ def test_catalog_selects_the_branch_owner_and_preserves_the_whole_family(source)
     summary = payload["data"]
     proof = summary["native_comparison"]
     assert proof["status"] == "verified_subset" and summary["passed"] is None
-    assert proof["file_version"] == "4.13.0.1" and proof["sample_count"] == 24 and proof["series_count"] == 8
+    assert proof["file_version"] == "4.13.0.1" and proof["sample_count"] == 42 and proof["series_count"] == 14
     assert proof["shard_owners"] == {"glstat": "binout0000", "matsum": "binout0000"}
-    assert proof["branches"]["glstat"]["stored_components_not_compared"] == ["sliding_energy"]
+    assert proof["branches"]["glstat"]["stored_components_not_compared"] == ["drilling_energy"]
     assert proof["branches"]["matsum"]["entity_ids"] == [17, 302]
     assert proof["jobs"][0]["max_abs_error"] == proof["jobs"][0]["max_time_error"] == 0
     assert proof["jobs"][0]["input_sha256"] == native.digest(source.files[0])
     assert len(source.runs) == 1 and source.runs[0][0] == "shard 0"
     assert "BINOUT_MATSUM_IDS" in source.runs[0][1] and "p.id=uids[j]" in source.runs[0][1]
-    assert "SLIDING_ENERGY" not in source.runs[0][1] and "HOURGLASS_ENERGY" not in source.runs[0][1]
+    script = source.runs[0][1]
+    assert "GLSTAT_SLIDING_INTERFACE_ENERGY" in script and "GLSTAT_SYSTEM_DAMPING_ENERGY" in script
+    assert "GLSTAT_ERODED_HOURGLASS_ENERGY" in script and "MATSUM_ERODED_HOURGLASS_ENERGY" not in script
+    assert "GLSTAT_HOURGLASS_ENERGY" not in script and "GLSTAT_DRILLING_ENERGY" not in script
+    assert all(
+        "GLSTAT_" + suffix in script
+        for suffix in ("ERODED_INTERNAL_ENERGY", "ERODED_KINETIC_ENERGY", "SPRING_AND_DAMPER_ENERGY")
+    )
     assert len(summary["input_identities"]) == 3
     assert summary["input_identity_policy"] == "full SHA256"
     assert all(i["sha256"] == native.digest(Path(i["path"])) for i in summary["input_identities"])
@@ -142,6 +159,30 @@ def test_catalog_selects_the_branch_owner_and_preserves_the_whole_family(source)
         for r in payload["checks"]
     )
     assert len(payload["artifacts"]) == 3
+
+
+def test_each_native_energy_array_is_observed_twice_with_different_initial_values(source):
+    payload = check(source)
+    assert payload["status"] == "succeeded", payload["error"]
+    script = source.runs[0][1]
+    branches = payload["data"]["native_comparison"]["branches"]
+    count = sum(len(item["components"]) + 1 for item in branches.values())
+    assert script.count("unwritten_or_unstable_array") == count
+    assert script.count("=-987.125;probe[i]=654.25;") == count
+    for db, branch in branches.items():
+        for key in ("X", *branch["components"]):
+            token = scl.GLSTAT_NAMES.get(key, key.upper())
+            enum = f"BINOUT_{db.upper()}_{token}"
+            target = "t" if key == "X" else "v"
+            assert script.count(f"ReadFloatArray(h,{enum},&{target},&p)") == 1
+            assert script.count(f"ReadFloatArray(h,{enum},&probe,&p)") == 1
+    assert "uids[i]=-1;" in script
+    assert "if(p.id!=uids[j])" in script and "if(p.id!=0)" in script
+
+
+def test_unwritten_or_unstable_energy_channel_refuses_the_whole_export(source):
+    source.mutate = lambda _, rows: rows.insert(1, ["ERROR", "unwritten_or_unstable_array"])
+    failure(check(source), "unwritten or unstable energy array")
 
 
 def test_different_branch_owners_are_both_verified_without_joining_the_clocks(source):
@@ -160,7 +201,7 @@ def test_unrequested_parts_are_neither_claimed_nor_used(source):
     payload = check(source, include_parts=False)
     assert payload["status"] == "succeeded", payload["error"]
     proof = payload["data"]["native_comparison"]
-    assert proof["series_count"] == 4 and proof["sample_count"] == 12
+    assert proof["series_count"] == 10 and proof["sample_count"] == 30
     assert set(proof["branches"]) == {"glstat"} and "BINOUT_MATSUM" not in source.runs[0][1]
     assert payload["data"]["part_status"] == "not_requested"
 
@@ -243,7 +284,7 @@ def test_duplicate_or_sparse_times_and_missing_columns_are_not_filled():
     with pytest.raises(ValueError, match="Incomplete"):
         native._branch("matsum", {10: dict(time=[0, 1], kinetic_energy=[1, 2]), 20: dict(time=[0, 1])})
     with pytest.raises(ValueError, match="No supported"):
-        native._branch("glstat", {0: dict(time=[0, 1], sliding_energy=[1, 2])})
+        native._branch("glstat", {0: dict(time=[0, 1], drilling_energy=[1, 2])})
     with pytest.raises(ValueError, match="positive"):
         native._branch("matsum", {True: dict(time=[0, 1], kinetic_energy=[1, 2])})
 
@@ -252,3 +293,32 @@ def test_explicit_engineering_thresholds_are_independent_of_native_column_agreem
     result = check(source, sliding_ratio_limit=0.01)
     assert result["data"]["verdict"] == "exceeded"
     assert result["data"]["native_comparison"]["status"] == "verified_subset"
+
+
+@pytest.mark.parametrize(
+    "component",
+    [
+        "damping_energy",
+        "sliding_energy",
+        "eroded_hourglass_energy",
+        "eroded_internal_energy",
+        "eroded_kinetic_energy",
+        "spring_and_damper_energy",
+    ],
+)
+def test_new_channels_reject_a_different_value_before_any_export(source, component):
+    def corrupt(directory, rows):
+        selected = next(row for row in rows if row[0] == "glstat" and row[2] == component and row[3] == 2)
+        selected[5] += 0.1
+
+    source.mutate = corrupt
+    failure(check(source), f"{component} for 0 native value differs")
+
+
+def test_glstat_deletion_terms_do_not_create_a_fictitious_matsum_column(source):
+    for pid, part in source.parts.items():
+        part["eroded_hourglass_energy"] = [pid, pid, pid]
+    payload = check(source)
+    proof = payload["data"]["native_comparison"]
+    assert proof["branches"]["matsum"]["stored_components_not_compared"] == ["eroded_hourglass_energy"]
+    assert "BINOUT_MATSUM_ERODED_HOURGLASS_ENERGY" not in source.runs[0][1]

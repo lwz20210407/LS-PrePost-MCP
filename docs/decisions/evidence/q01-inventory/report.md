@@ -1,0 +1,35 @@
+# Q01 末态清点与历史变量通道校准
+
+[channels.json](channels.json) 记录 2026-12-27 三次独立 4.13.0.1 无图形作业。输入是自建三态 d3plot，含三个实体和三个壳，每族三个独立历史变量。实体有效塑性应变恒为 0.25，壳恒为 0.5。原生执行均返回 0，第一次和第二次取值错误，保留为数值反例。第三次才得到与原始数组相同的 36 个值。
+
+| DataCenter 查询方式 | 末态结果 |
+|---|---|
+| 使用 `historyvar` 和 `id=1/2/3` | 三个通道均返回有效塑性应变 |
+| 直接拼接数字，如 `historyvar1` | 仍返回有效塑性应变 |
+| 在数字前加分隔符，如 `historyvar 1` | 实体取到 19 至 27，壳取到 104 至 130，逐值相等 |
+
+本样本的 MIDDLE、LOWER、UPPER 依次对应壳存储点 1、2、3。客户端对每个请求在活跃单元全集上重新查找匹配点，报告所有匹配，出现零匹配时拒绝。校准只说明这三条已有通道可读，不推断原生通道上限或通用层序。标题号也不能替代缺失的用户 PID。MCP 客户端还核对有序时间轴、按用户 ID 关联的部件标题、单元族、全模型末态活跃 ID、同目录 binout 分片和 ASCII 文件。
+
+在仓库根目录使用完整结果依赖并把 src 与仓库根加入 PYTHONPATH。前两步只生成输入、读取结果。第三步需明确提供原生程序和已初始化的临时配置，使用新的工作目录。
+
+```text
+python -m examples.workflows.inventory_calibration D:/scratch/inventory-source
+python -m examples.workflows.inventory_readback D:/scratch/inventory-source/d3plot D:/scratch/inventory-reader
+python -m examples.workflows.inventory_readback D:/scratch/inventory-source/d3plot D:/scratch/inventory-native --native-executable <exe>
+```
+
+历史记录中的 source_tree 是执行时集成树，作业标识和摘要均来自当次真实执行。历史校准没有启动求解器，不代表其他版本或整项正式验收。
+
+## 五次独立 MCP 实测
+
+[mcp413.json](mcp413.json) 记录同日 compact 配置下五次独立客户端复测。每组先调用 result_info 读取，再由 run_script 在单独的 LS-PrePost 4.13.0.1 进程中读取同一文件族。客户端逐项核对暂存输入、原生脚本、配置副本、命令回显、可用部件身份、全部状态时间和末态活跃单元集合。此处的时间对照由客户端执行，result_info 内置的时间检查没有重复启动。原始数据留在仓库外。
+
+| 输入 | 状态 | 节点 | 结果 |
+|---|---:|---:|---|
+| [Bolt B](https://github.com/9AE52/editOpeniGame/tree/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit) | 102 | 2126 | 7 个部件标题按用户 ID 一致，784 个实体、648 个壳、70 个梁均活跃。另列出 4 个分片的 10 个数据库及 ASCII glstat |
+| [Projectile](https://github.com/ansys/example-data/tree/f23145746df5a2711d5144bdcecf2bdca01bcdf4/result_files/d3plot_projectile) | 16 | 7668 | 5664 个实体中 614 个已删除。缺少独立用户 PID，保留 part_identity 缺项与 partial |
+| [order_d3plot](https://github.com/open-lasso-python/lasso-python/tree/3ceef6c7a8700afa03c6ffb852dd42d6a12bf676/test/test_data/order_d3plot) | 7 | 106 | 16 个实体的 HSV 同时匹配点 1 和 5，最大差分别为 0 和 4.0233×10⁻⁷。16 个壳的中、下、上层分别匹配 1、2、5 |
+| [d3plot_solid_int](https://github.com/open-lasso-python/lasso-python/tree/3ceef6c7a8700afa03c6ffb852dd42d6a12bf676/test/test_data/d3plot_solid_int) | 22 | 106 | 16 个实体的 HSV 匹配点 1，16 个壳中、下、上层分别匹配 1、2、5，均逐值相等 |
+| 自建校准族 | 3 | 24 | 三通道复测与上表一致 |
+
+Projectile 最大时间差为 4.1376×10⁻⁶，低于按该文件最大绝对时间乘 10⁻⁶ 得到的 7.0028×10⁻⁵。其余四组时间差为零。对照只覆盖表中样本可读的 HSV 和活跃单元，未确定所有构建的通道上限。

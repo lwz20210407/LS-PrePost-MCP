@@ -11,14 +11,14 @@ import yaml
 from jsonschema import Draft202012Validator, validators
 from pydantic import Field, StrictInt
 
-from ..core.contracts import Contract, JobResult, Text
+from ..core.contracts import SHA256, Contract, JobResult, Text
 from ..core.script_parameters import render_cfile
 from ..core.script_request import ScriptOutput
 from ..jobs import atomic_json, check_artifact, fingerprint, now
 from ..knowledge_index import terms
 from ..native.versions import profile
 from ..outcomes import normalize_outcome
-from ..program_bundle import capture_dependencies, checked_dependencies, write_dependencies
+from ..program_bundle import capture_dependencies, checked_dependencies, relative_name, write_dependencies
 from ..programs import LANGUAGES, count_contract, numeric_parameters, output_contract, render
 
 ROOT = Path(__file__).parents[1] / "native/recipes"
@@ -49,7 +49,7 @@ class Recipe(Contract):
     dependencies: list[dict] = Field(default_factory=list)
 
 
-def load_recipe(path):
+def load_recipe(path, *, review_sha256=None):
     path = Path(path).resolve(strict=True)
     if path.stat().st_size > 1024 * 1024:
         raise ValueError("Recipe exceeds 1 MiB")
@@ -66,6 +66,13 @@ def load_recipe(path):
         if entry.get("status") not in ("verified", "failed", "unverified") or not entry.get("evidence"):
             raise ValueError("Execution modes require explicit status and evidence")
     template_bytes = source.read_bytes()
+    if review_sha256 is not None:
+        # Use the bytes actually parsed/rendered below. A second read for this
+        # check could validate a different candidate after a concurrent edit.
+        if recipe.task_id != "A07" or recipe.channel != "cfile" or recipe.dependencies:
+            raise ValueError("review_sha256 is for dependency-free recorded cfile recipes only")
+        if hashlib.sha256(definition_bytes + b"\0" + template_bytes).hexdigest() != review_sha256:
+            raise ValueError("Recorded recipe or template differs from the reviewed SHA-256")
     identities = {name:dict(path=str(file),size=len(content),sha256=hashlib.sha256(content).hexdigest())
                   for name,file,content in (("definition",path,definition_bytes),("template",source,template_bytes))}
     return recipe, template_bytes.decode("utf-8-sig"), path, identities
@@ -150,52 +157,70 @@ def _check_recipe_mode(recipe, installed, launch_mode):
 class RecipeTools:
     def find_recipe(self, query: str = "", task_id: str | None = None, channel: str | None = None, limit: StrictInt = 20,
                     include_candidates: bool = False) -> list[dict]:
-        """Find recipes by ID, keyword, task ID or language. An exact bundled ID query adds installed_launch_modes with c/runc evidence for the installed file_version only. A failed mode is blocked before launch. include_candidates also lists installed templates/filters and model: host keyword recipes with real parameter contracts. model: candidates provide a source-version-pinned reference, use channel=keyword/backend=keyword/L1, and make no native-version claim."""
+        """Find recipes by ID, keyword, task ID or language. Generated recorded_, legacy_ and user- IDs match exactly with include_candidates. Pass the returned reference to run_recipe. An exact bundled ID query adds installed_launch_modes with c/runc evidence for the installed file_version only. A failed mode is blocked before launch. include_candidates also lists installed templates/filters and model: host keyword recipes with real parameter contracts. model: candidates provide a source-version-pinned reference, use channel=keyword/backend=keyword/L1, and make no native-version claim."""
         if type(limit) is not int or not 1 <= limit <= 50:
             raise ValueError("Recipe limit must be 1..50")
         if type(include_candidates) is not bool:
             raise ValueError("include_candidates must be Boolean")
+        key = query.strip().casefold()
+        # Generated IDs identify a specific recording, migration or legacy job.
+        # Tokenizing one as prose would also match every other "recorded" or
+        # "legacy" job, including when the requested candidate has disappeared.
+        generated = re.fullmatch(r"(?:recorded_[a-f0-9]{32}|legacy_[a-f0-9]{20}|user-[a-f0-9]{32})", key)
         wanted = set(terms(query))
         hits = []
         paths = list(ROOT.glob("*/recipe.yaml"))
         if include_candidates:
             paths += list(self.jobs.root.glob("*/recipe.yaml"))
         for path in sorted(paths):
+            if generated and (key.startswith("user-") or (
+                key.startswith("recorded_") and key != "recorded_" + path.parent.name
+            )):
+                continue
             recipe, _, _, _ = load_recipe(path)
+            if generated and key != recipe.id:
+                continue
             verified = path.is_relative_to(ROOT) and bool(recipe.versions_verified and recipe.l2_case)
             if not include_candidates and not verified:
                 continue
             if task_id and recipe.task_id != task_id or channel and recipe.channel != channel:
                 continue
             score = len(wanted & set(terms(recipe.name + " " + recipe.description + " " + " ".join(recipe.tags))))
-            exact = path.is_relative_to(ROOT) and query.strip().casefold() == recipe.id
+            exact = key == recipe.id
+            bundled = path.is_relative_to(ROOT)
             if exact:
-                score = len(wanted) + 1
+                score = len(wanted) + (2 if bundled else 1)
             if wanted and not score:
                 continue
             row = recipe.model_dump(mode="json")
             row.update(reference=recipe.id if path.is_relative_to(ROOT) else str(path), tier="T2" if verified else "candidate")
-            if exact:
+            if exact and bundled:
                 try:
                     installed = profile(self.settings.executable)
                 except (OSError, ValueError):
                     installed = {}  # Discovery is also available offline.
                 row["installed_launch_modes"] = _installed_launch_modes(recipe, installed)
             hits.append((score,row))
-        if include_candidates:
+        if include_candidates and not generated:
             from ..model_recipes import candidates as model_candidates
             from .installed_recipes import candidates
 
             hits.extend(model_candidates(wanted, task_id, channel))
             hits.extend(candidates(self, wanted, task_id, channel))
+        if include_candidates:
             for path in sorted(self.jobs.root.glob("*/macro.json")):
+                identifier = "user-" + path.parent.name
+                if generated and key != identifier:
+                    continue
                 definition = load_legacy(path)
                 if task_id and task_id != "A08" or channel and channel != definition["language"]:
                     continue
                 score = len(wanted & set(terms(definition["name"] + " legacy JSON template")))
+                if key == identifier:
+                    score = len(wanted) + 1
                 if wanted and not score:
                     continue
-                hits.append((score,dict(id="user-"+path.parent.name,name=definition["name"],task_id="A08",
+                hits.append((score,dict(id=identifier,name=definition["name"],task_id="A08",
                                         channel=definition["language"],reference=str(path),tier="candidate",
                                         parameters=definition["defaults"],outputs=definition["outputs"],
                                         versions_verified=[],l2_case=None)))
@@ -203,8 +228,11 @@ class RecipeTools:
 
     def run_recipe(self, recipe: str, parameters: dict | None = None, model: str | None = None,
                    file_type: Literal["keyword", "d3plot"] = "keyword", session_id: str | None = None,
-                   launch_mode: Literal["c", "runc"] = "c") -> dict:
-        """Batch mode rejects an exact recorded bundled recipe failure without switching launch modes. Validate and run a bundled ID, authorized YAML/JSON path, installed: reference or model: host recipe. Use a discovered model:id@hash to pin its contract; a bare model:id explicitly selects latest. model: requires explicit units/IDs and a keyword model, rejects sessions/runc/d3plot, and submits one atomic edit_keywords transaction without native execution. Installed templates take values, required units and Boolean native_check (default false); filters require a keyword model and no parameters. Return JobResult with source identity and verification scope."""
+                   launch_mode: Literal["c", "runc"] = "c", review_sha256: SHA256 | None = None) -> dict:
+        """Validate and run a bundled ID, authorized YAML/JSON path, installed: reference or model: host recipe. For a trusted record_to_recipe candidate, pass review_sha256 after reviewing the YAML and cfile to reject changes before execution. The digest does not cover the model or supplied parameters. Batch mode rejects an exact recorded bundled recipe failure without switching launch modes. Use a discovered model:id@hash to pin its contract; a bare model:id explicitly selects latest. model: requires explicit units/IDs and a keyword model, rejects sessions/runc/d3plot, and submits one atomic edit_keywords transaction without native execution. Installed templates take values, required units and Boolean native_check (default false); filters require a keyword model and no parameters. Return JobResult with source identity and verification scope."""
+        if review_sha256 is not None and (not isinstance(recipe, str) or recipe.startswith(("model:", "installed:"))
+                                          or Path(recipe).suffix.lower() not in (".yaml", ".yml")):
+            raise ValueError("review_sha256 requires a recorded recipe YAML path")
         if isinstance(recipe, str) and recipe.startswith("model:"):
             from ..model_recipes import run as run_model_recipe
 
@@ -221,7 +249,7 @@ class RecipeTools:
                                                            source=result["macro_source"],parameters=result["recipe_parameters"])
             outcome = normalize_outcome("run_recipe", result)
             return outcome.model_dump(mode="json",exclude={"comparison_data"})
-        spec, code, source, identities = load_recipe(path)
+        spec, code, source, identities = load_recipe(path, review_sha256=review_sha256)
         context = "session" if session_id else "batch"
         if context not in spec.contexts or spec.requires_model and context=="batch" and model is None:
             raise ValueError("Recipe needs a supported context and explicit model")
@@ -233,19 +261,39 @@ class RecipeTools:
             _check_recipe_mode(spec, profile(self.settings.executable), launch_mode)
         before = identities["definition"]
         template_identity = identities["template"]["sha256"]
-        rendered = render_cfile(code,values) if spec.channel == "cfile" else render(code,numeric_parameters(values)) if spec.channel in ("command","scl") else code
+        trusted = bundled and recipe == spec.id and source == ROOT / recipe / "recipe.yaml"
+        audit = None
+        if trusted and recipe == "model_audit":
+            from .model_audit import prepare as prepare_audit
+
+            audit = prepare_audit(self, model, values, code)
+        if spec.channel == "cfile":
+            rendered = render_cfile(code, {} if audit is not None else values)
+        elif spec.channel in ("command", "scl"):
+            rendered = render(code, numeric_parameters(values))
+        else:
+            rendered = code
         dependencies=[]
         for item in spec.dependencies:
-            if set(item) != {"path","name"}:
+            if set(item) not in ({"path","name"}, {"path","name","sha256"}):
                 raise ValueError("Recipe dependencies require path and name")
+            if "sha256" in item:
+                relative_name(item["path"])
+                if not isinstance(item["sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", item["sha256"]):
+                    raise ValueError("Recipe dependency sha256 must be a lowercase hexadecimal digest")
             dependency=(source.parent/item["path"]).resolve(strict=True)
             if not dependency.is_relative_to(source.parent):
                 raise ValueError("Recipe dependency escaped its directory")
-            dependencies.append(dict(path=str(dependency),name=item["name"]))
-        result = self.run_script(spec.channel, rendered, context=context, session_id=session_id, model=model,
-                                 file_type=file_type, outputs=[item.model_dump() for item in spec.outputs],
-                                 expected_counts=spec.expected_counts, parameters=values if spec.channel=="python" else None,
-                                 launch_mode=launch_mode, dependencies=dependencies)
+            dependencies.append({**item, "path":str(dependency)})
+        if trusted and recipe in ("contact_check_parts", "contact_check_nodes"):
+            from .contact_check import run as run_contact_check
+
+            result = run_contact_check(self, recipe, model, values, rendered, launch_mode)
+        else:
+            result = self.run_script(spec.channel, rendered, context=context, session_id=session_id, model=model,
+                                     file_type=file_type, outputs=[item.model_dump() for item in spec.outputs],
+                                     expected_counts=spec.expected_counts, parameters=values if spec.channel=="python" else None,
+                                     launch_mode=launch_mode, dependencies=dependencies)
         try:
             unchanged = True
             for identity in identities.values():
@@ -261,7 +309,17 @@ class RecipeTools:
                     template_sha256=template_identity,
                     versions_verified=spec.versions_verified,execution_modes=spec.execution_modes,
                     installed_profile=profile(self.settings.executable),origin="bundled" if bundled else "user_definition_unverified"))
+        if review_sha256 is not None:
+            data["recipe"]["review_sha256"] = review_sha256
         outcome = JobResult(**{**outcome.model_dump(exclude={"comparison_data"}),"data":data})
+        if trusted and recipe in ("keyword_check", "model_audit"):
+            from .keyword_check import interpret
+
+            outcome = interpret(self, outcome, model)
+            if audit is not None:
+                from .model_audit import merge
+
+                outcome = merge(audit, outcome)
         if outcome.evidence:
             directory = Path(outcome.evidence[-1].path).parent
             atomic_json(directory/"recipe-result.json",outcome.model_dump(mode="json"))

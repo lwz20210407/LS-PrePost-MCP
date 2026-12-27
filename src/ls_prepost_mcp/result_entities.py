@@ -10,6 +10,30 @@ from .domain.results import lasso_backend as lb
 WIDTHS = {"solid": 8, "shell": 4, "beam": 5, "tshell": 8}
 
 
+def result_geometry(db, configuration):
+    """One geometry interpretation for G04 identification and A05 ID-only replay."""
+    arrays = lb._reader_arrays(db)
+    node_ids = np.asarray(arrays["node_ids"])
+    lb._index(node_ids, [], "Node")
+    xyz = np.asarray(arrays["node_coordinates"], dtype=float)
+    if configuration == "deformed":
+        if np.shape(arrays.get("node_displacement")) != (1, node_ids.size, 3):
+            raise ValueError("No stored deformed node coordinates; reference fallback is not allowed")
+        xyz = np.asarray(arrays["node_displacement"][0], dtype=float)
+    if xyz.shape != (node_ids.size, 3) or not np.isfinite(xyz).all():
+        raise ValueError("Node coordinates must be finite and aligned with stored user IDs")
+    parts, part_scope, tables = binary_tables(arrays, node_ids, db.header.n_parts)
+    return arrays, node_ids, xyz, parts, part_scope, tables
+
+
+def missing_links(parts):
+    """Describe only unavailable keyword metadata, independent of geometric identity."""
+    warnings = {"d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"}
+    if parts is None:
+        warnings.add("Part user IDs unavailable; no fallback to internal indexes or title ordinals")
+    return warnings
+
+
 def binary_tables(arrays, node_ids, part_count):
     """Map endpoint indexes to user IDs without using title ordinals or guessing Part IDs."""
     stored, part_scope, _ = lb._part_identity(arrays)
@@ -87,6 +111,27 @@ def _spatial(predicate, points):
     raise ValueError(f"{predicate.kind} requires an explicit paired keyword model")
 
 
+def _solid_skin(predicate, node_ids, tables, parts):
+    """All stored solid cells in this Part scope, independent of position or deletion flags."""
+    if predicate.feature_angle_degrees is not None:
+        raise ValueError("A solid skin cannot specify a feature angle or infer a seed face")
+    if parts is None:
+        raise ValueError("Surface filtering requires confirmed Part user IDs")
+    lb._index(parts, list(predicate.part_ids), "Part")
+    _, owners, corners = tables["solid"]
+    scoped = corners[np.isin(owners, predicate.part_ids)]
+    if not scoped.size:
+        return np.zeros(node_ids.size, dtype=bool)
+    faces, _ = geometry._faces(scoped)
+    # As in keyword exterior_segments, triangular faces must share a key
+    # even if the adjacent solid stores a different repeated fourth corner.
+    triangles = faces[:, 2] == faces[:, 3]
+    keys = faces.copy()
+    keys[triangles, 3] = faces[triangles, :3].max(axis=1)
+    _, inverse, counts = np.unique(np.sort(keys, axis=1), axis=0, return_inverse=True, return_counts=True)
+    return np.isin(node_ids, faces[counts[inverse.ravel()] == 1])
+
+
 def select_result(selector, node_ids, xyz, tables, parts):
     """Return sorted user IDs. Validate every operand, even if the intersection is empty."""
     kind = selector.entity_type
@@ -107,6 +152,10 @@ def select_result(selector, node_ids, xyz, tables, parts):
             mask = np.zeros(universe.size, dtype=bool)
             mask[indexes] = True
             return mask
+        if tag == "surface":
+            if kind != "node":
+                raise ValueError("Solid surface predicates select nodes only")
+            return _solid_skin(predicate, node_ids, tables, parts)
         if tag == "parts":
             if parts is None:
                 raise ValueError("Part filtering requires confirmed user IDs")

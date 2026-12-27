@@ -1,0 +1,545 @@
+{
+  "first_trial_sha256": "04a2daa157afa5cdf2839a1354964897c106506ed83a5c8ee8b98c63530d5234",
+  "runs": [
+    {
+      "source": {
+        "source_base": "9ecfe010eb189c69a541de51ebced16958a925e3",
+        "source_files": 300,
+        "changes": {
+          "src/ls_prepost_mcp/knowledge_index.py": "ca641837cec179200ebe216d9bb9e4f71f5da8220a1caa0b420bea8db19023e3",
+          "src/ls_prepost_mcp/knowledge_commands.py": "d84e9c746e45ff87bb5be4342f0792845a8b95ced2159ec84f9c7b461acf8ca8",
+          "examples/native/box.cfile": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+          "examples/native/part_sets/panel_distance.cfile": "a0bd60b370302a3ecbcf643814b8f2d6ac19eaab3cfbbec38f2ea3da4a0e0e97"
+        },
+        "source_sha256": "c1cbeb608dca915c538469f94b1260bdb75904dbcef0854a317474669d93e4b4"
+      },
+      "documents": 68602,
+      "categories": {
+        "api": 193,
+        "command": 1320,
+        "keyword": 66938,
+        "known_issue": 81,
+        "recipe": 56,
+        "user_guide": 14
+      },
+      "rankings_sha256": "605c42e85dbfaa1e876c7c891002d52466d65d66f638c0d4614a9fb0849bf0a5",
+      "smoke": {
+        "queries": 20,
+        "hits": 19,
+        "calls_per_profile": 37,
+        "profiles_equal": true
+      },
+      "history": {
+        "legacy_20": {
+          "queries": 20,
+          "before": 14,
+          "after": 14,
+          "gained": [],
+          "lost": [],
+          "changed_ids": 5,
+          "changed_first_rank": 0
+        },
+        "dev": {
+          "queries": 30,
+          "before": 22,
+          "after": 21,
+          "gained": [],
+          "lost": [
+            "DC05"
+          ],
+          "changed_ids": 1,
+          "changed_first_rank": 1
+        },
+        "holdout_24": {
+          "queries": 24,
+          "before": 14,
+          "after": 14,
+          "gained": [],
+          "lost": [],
+          "changed_ids": 2,
+          "changed_first_rank": 0
+        },
+        "holdout_b": {
+          "queries": 24,
+          "before": 13,
+          "after": 12,
+          "gained": [],
+          "lost": [
+            "HB02"
+          ],
+          "changed_ids": 3,
+          "changed_first_rank": 1
+        }
+      },
+      "changes_from_first": {
+        "public": {
+          "gained": [
+            "A10-H01",
+            "A10-H18"
+          ],
+          "lost": [],
+          "by_language": {
+            "zh": 7,
+            "en": 1
+          }
+        },
+        "with_external": {
+          "gained": [
+            "A10-H01",
+            "A10-H06",
+            "A10-H18"
+          ],
+          "lost": [],
+          "by_language": {
+            "zh": 8,
+            "en": 2
+          }
+        }
+      },
+      "summary": {
+        "index_sha256": "1c307fb70531da9f3faed78a54e78e583c93a497f94029cf61e2c882f38de40e",
+        "cases_sha256": "ef1c08d0d99681852e67dedfb19060dca8080a3d1bb891075600a6cb91ebe651",
+        "evaluator_sha256": "df78172180725c8695f224b8b28a4f4ce58ee3dbb32195181f3176d7af52bf52",
+        "matcher_sha256": "ce5ed56946c0ef98face843a9a3630b0652b9220c6573c2b47cfe5fb88bec97e",
+        "profiles": [
+          "full",
+          "compact"
+        ],
+        "calls_per_profile": 48,
+        "method": "search_docs",
+        "limit": 3,
+        "profiles_agree": true,
+        "modes": {
+          "public": {
+            "queries": 24,
+            "hits_at_3": 8,
+            "hits_at_1": 7,
+            "first_at_2": 1,
+            "first_at_3": 0,
+            "no_results": 13,
+            "unsearched": 0,
+            "references": 32,
+            "private_references": 0,
+            "categories": {
+              "api": {
+                "queries": 4,
+                "hits_at_3": 0,
+                "hits_at_1": 0,
+                "first_at_2": 0,
+                "first_at_3": 0,
+                "no_results": 4,
+                "unsearched": 0,
+                "references": 0,
+                "private_references": 0
+              },
+              "command": {
+                "queries": 4,
+                "hits_at_3": 1,
+                "hits_at_1": 1,
+                "first_at_2": 0,
+                "first_at_3": 0,
+                "no_results": 2,
+                "unsearched": 0,
+                "references": 6,
+                "private_references": 0
+              },
+              "keyword": {
+                "queries": 4,
+                "hits_at_3": 2,
+                "hits_at_1": 2,
+                "first_at_2": 0,
+                "first_at_3": 0,
+                "no_results": 2,
+                "unsearched": 0,
+                "references": 6,
+                "private_references": 0
+              },
+              "known_issue": {
+                "queries": 4,
+                "hits_at_3": 2,
+                "hits_at_1": 1,
+                "first_at_2": 1,
+                "first_at_3": 0,
+                "no_results": 2,
+                "unsearched": 0,
+                "references": 6,
+                "private_references": 0
+              },
+              "recipe": {
+                "queries": 4,
+                "hits_at_3": 3,
+                "hits_at_1": 3,
+                "first_at_2": 0,
+                "first_at_3": 0,
+                "no_results": 1,
+                "unsearched": 0,
+                "references": 9,
+                "private_references": 0
+              },
+              "user_guide": {
+                "queries": 4,
+                "hits_at_3": 0,
+                "hits_at_1": 0,
+                "first_at_2": 0,
+                "first_at_3": 0,
+                "no_results": 2,
+                "unsearched": 0,
+                "references": 5,
+                "private_references": 0
+              }
+            },
+            "ordered_results_sha256": "195c70da052b1ef73494b2147b13223de1766d52c2524a41f31dca7a52aec7d3"
+          },
+          "with_external": {
+            "queries": 24,
+            "hits_at_3": 10,
+            "hits_at_1": 7,
+            "first_at_2": 2,
+            "first_at_3": 1,
+            "no_results": 7,
+            "unsearched": 0,
+            "references": 49,
+            "private_references": 25,
+            "categories": {
+              "api": {
+                "queries": 4,
+                "hits_at_3": 2,
+                "hits_at_1": 0,
+                "first_at_2": 1,
+                "first_at_3": 1,
+                "no_results": 1,
+                "unsearched": 0,
+                "references": 9,
+                "private_references": 9
+              },
+              "command": {
+                "queries": 4,
+                "hits_at_3": 1,
+                "hits_at_1": 1,
+                "first_at_2": 0,
+                "first_at_3": 0,
+                "no_results": 0,
+                "unsearched": 0,
+                "references": 11,
+                "private_references": 10
+              },
+              "keyword": {
+                "queries": 4,
+                "hits_at_3": 2,
+                "hits_at_1": 2,
+                "first_at_2": 0,
+                "first_at_3": 0,
+                "no_results": 2,
+                "unsearched": 0,
+                "references": 6,
+                "private_references": 0
+              },
+              "known_issue": {
+                "queries": 4,
+                "hits_at_3": 2,
+                "hits_at_1": 1,
+                "first_at_2": 1,
+                "first_at_3": 0,
+                "no_results": 2,
+                "unsearched": 0,
+                "references": 6,
+                "private_references": 0
+              },
+              "recipe": {
+                "queries": 4,
+                "hits_at_3": 3,
+                "hits_at_1": 3,
+                "first_at_2": 0,
+                "first_at_3": 0,
+                "no_results": 1,
+                "unsearched": 0,
+                "references": 9,
+                "private_references": 0
+              },
+              "user_guide": {
+                "queries": 4,
+                "hits_at_3": 0,
+                "hits_at_1": 0,
+                "first_at_2": 0,
+                "first_at_3": 0,
+                "no_results": 1,
+                "unsearched": 0,
+                "references": 8,
+                "private_references": 6
+              }
+            },
+            "ordered_results_sha256": "1962b851e39dcd64167b414077f82712d14085b9039505f8d368a23ecd57a5a1"
+          }
+        }
+      }
+    },
+    {
+      "source": {
+        "source_base": "9ecfe010eb189c69a541de51ebced16958a925e3",
+        "source_files": 300,
+        "changes": {
+          "src/ls_prepost_mcp/knowledge_index.py": "1ec9affc844bdf4b121b968d595d88b5b0213c64ce12257864cd9b33205d3b7f",
+          "src/ls_prepost_mcp/knowledge_commands.py": "feef44246b8473ecc43488c7a48adffa2dd3d199c89fea9f385a00ab5ebf1330",
+          "examples/native/box.cfile": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+          "examples/native/part_sets/panel_distance.cfile": "a0bd60b370302a3ecbcf643814b8f2d6ac19eaab3cfbbec38f2ea3da4a0e0e97"
+        },
+        "source_sha256": "1c225bf05aa505f3733c2103bfd8a97d8851842c8e6d3fe7d10e58253cb41437"
+      },
+      "documents": 68572,
+      "categories": {
+        "api": 193,
+        "command": 1290,
+        "keyword": 66938,
+        "known_issue": 81,
+        "recipe": 56,
+        "user_guide": 14
+      },
+      "rankings_sha256": "e8b9e0e1305c9153deeb1bd940e364150b85fb120a76fc843d985beca6e512b3",
+      "smoke": {
+        "queries": 20,
+        "hits": 20,
+        "calls_per_profile": 37,
+        "profiles_equal": true
+      },
+      "history": {
+        "legacy_20": {
+          "queries": 20,
+          "before": 14,
+          "after": 14,
+          "gained": [],
+          "lost": [],
+          "changed_ids": 5,
+          "changed_first_rank": 0
+        },
+        "dev": {
+          "queries": 30,
+          "before": 22,
+          "after": 22,
+          "gained": [],
+          "lost": [],
+          "changed_ids": 0,
+          "changed_first_rank": 0
+        },
+        "holdout_24": {
+          "queries": 24,
+          "before": 14,
+          "after": 14,
+          "gained": [],
+          "lost": [],
+          "changed_ids": 2,
+          "changed_first_rank": 1
+        },
+        "holdout_b": {
+          "queries": 24,
+          "before": 13,
+          "after": 13,
+          "gained": [],
+          "lost": [],
+          "changed_ids": 0,
+          "changed_first_rank": 0
+        }
+      },
+      "changes_from_first": {
+        "public": {
+          "gained": [
+            "A10-H01",
+            "A10-H18"
+          ],
+          "lost": [],
+          "by_language": {
+            "zh": 7,
+            "en": 1
+          }
+        },
+        "with_external": {
+          "gained": [
+            "A10-H01",
+            "A10-H06",
+            "A10-H18"
+          ],
+          "lost": [],
+          "by_language": {
+            "zh": 8,
+            "en": 2
+          }
+        }
+      },
+      "summary": {
+        "index_sha256": "33a6701d41069cc5b5ef5d1e29eb8d4250a05277c9dede719eea79ddc9b95167",
+        "cases_sha256": "ef1c08d0d99681852e67dedfb19060dca8080a3d1bb891075600a6cb91ebe651",
+        "evaluator_sha256": "df78172180725c8695f224b8b28a4f4ce58ee3dbb32195181f3176d7af52bf52",
+        "matcher_sha256": "ce5ed56946c0ef98face843a9a3630b0652b9220c6573c2b47cfe5fb88bec97e",
+        "profiles": [
+          "full",
+          "compact"
+        ],
+        "calls_per_profile": 48,
+        "method": "search_docs",
+        "limit": 3,
+        "profiles_agree": true,
+        "modes": {
+          "public": {
+            "queries": 24,
+            "hits_at_3": 8,
+            "hits_at_1": 7,
+            "first_at_2": 1,
+            "first_at_3": 0,
+            "no_results": 12,
+            "unsearched": 0,
+            "references": 33,
+            "private_references": 0,
+            "categories": {
+              "api": {
+                "queries": 4,
+                "hits_at_3": 0,
+                "hits_at_1": 0,
+                "first_at_2": 0,
+                "first_at_3": 0,
+                "no_results": 4,
+                "unsearched": 0,
+                "references": 0,
+                "private_references": 0
+              },
+              "command": {
+                "queries": 4,
+                "hits_at_3": 1,
+                "hits_at_1": 1,
+                "first_at_2": 0,
+                "first_at_3": 0,
+                "no_results": 1,
+                "unsearched": 0,
+                "references": 7,
+                "private_references": 0
+              },
+              "keyword": {
+                "queries": 4,
+                "hits_at_3": 2,
+                "hits_at_1": 2,
+                "first_at_2": 0,
+                "first_at_3": 0,
+                "no_results": 2,
+                "unsearched": 0,
+                "references": 6,
+                "private_references": 0
+              },
+              "known_issue": {
+                "queries": 4,
+                "hits_at_3": 2,
+                "hits_at_1": 1,
+                "first_at_2": 1,
+                "first_at_3": 0,
+                "no_results": 2,
+                "unsearched": 0,
+                "references": 6,
+                "private_references": 0
+              },
+              "recipe": {
+                "queries": 4,
+                "hits_at_3": 3,
+                "hits_at_1": 3,
+                "first_at_2": 0,
+                "first_at_3": 0,
+                "no_results": 1,
+                "unsearched": 0,
+                "references": 9,
+                "private_references": 0
+              },
+              "user_guide": {
+                "queries": 4,
+                "hits_at_3": 0,
+                "hits_at_1": 0,
+                "first_at_2": 0,
+                "first_at_3": 0,
+                "no_results": 2,
+                "unsearched": 0,
+                "references": 5,
+                "private_references": 0
+              }
+            },
+            "ordered_results_sha256": "c48f03330b92daf8e1770f4567795b59577827fd04e0b61b5eaf85bb100413c9"
+          },
+          "with_external": {
+            "queries": 24,
+            "hits_at_3": 10,
+            "hits_at_1": 7,
+            "first_at_2": 2,
+            "first_at_3": 1,
+            "no_results": 7,
+            "unsearched": 0,
+            "references": 49,
+            "private_references": 24,
+            "categories": {
+              "api": {
+                "queries": 4,
+                "hits_at_3": 2,
+                "hits_at_1": 0,
+                "first_at_2": 1,
+                "first_at_3": 1,
+                "no_results": 1,
+                "unsearched": 0,
+                "references": 9,
+                "private_references": 9
+              },
+              "command": {
+                "queries": 4,
+                "hits_at_3": 1,
+                "hits_at_1": 1,
+                "first_at_2": 0,
+                "first_at_3": 0,
+                "no_results": 0,
+                "unsearched": 0,
+                "references": 11,
+                "private_references": 9
+              },
+              "keyword": {
+                "queries": 4,
+                "hits_at_3": 2,
+                "hits_at_1": 2,
+                "first_at_2": 0,
+                "first_at_3": 0,
+                "no_results": 2,
+                "unsearched": 0,
+                "references": 6,
+                "private_references": 0
+              },
+              "known_issue": {
+                "queries": 4,
+                "hits_at_3": 2,
+                "hits_at_1": 1,
+                "first_at_2": 1,
+                "first_at_3": 0,
+                "no_results": 2,
+                "unsearched": 0,
+                "references": 6,
+                "private_references": 0
+              },
+              "recipe": {
+                "queries": 4,
+                "hits_at_3": 3,
+                "hits_at_1": 3,
+                "first_at_2": 0,
+                "first_at_3": 0,
+                "no_results": 1,
+                "unsearched": 0,
+                "references": 9,
+                "private_references": 0
+              },
+              "user_guide": {
+                "queries": 4,
+                "hits_at_3": 0,
+                "hits_at_1": 0,
+                "first_at_2": 0,
+                "first_at_3": 0,
+                "no_results": 1,
+                "unsearched": 0,
+                "references": 8,
+                "private_references": 6
+              }
+            },
+            "ordered_results_sha256": "1d574bc6f850d0b546d995eeec7aa0bb202ad0e29121c0e9e30031a6ec540eb4"
+          }
+        }
+      }
+    }
+  ]
+}

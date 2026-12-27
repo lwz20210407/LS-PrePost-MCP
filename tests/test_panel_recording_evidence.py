@@ -1,11 +1,15 @@
 """A05, A07, A08. Offline integrity and numerical checks of owned 4.13 native jobs."""
 
+import ast
 import hashlib
 import json
 import math
+import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 from uuid import UUID
+
+import pytest
 
 from ls_prepost_mcp.automation.recipes import validate_parameters
 from ls_prepost_mcp.automation.recorded_recipes import _convert
@@ -17,6 +21,13 @@ from ls_prepost_mcp.service import Service
 ROOT = Path(__file__).resolve().parents[1]
 RAW = (ROOT / "docs/decisions/evidence/a07-panel-recording/observations.json").read_bytes()
 DATA = json.loads(RAW)
+RECORDER = "src/ls_prepost_mcp/automation/recorded_recipes.py"
+ORIGINAL = "574292bc612c9e4a9bc1a85d593f9ff3cf5f8b60"
+ORIGINAL_L2 = (ROOT / "tests/data/recording_l2_v1.py.txt").read_bytes().replace(b"\r\n", b"\n")
+# The historical GUI runs exercised the original generator. Only host conversion
+# and dispatch are tested against this revision of the generator here.
+CURRENT_RECORDER = "9abafaae29eaba9dd922704ad62d5df0b571551d36f75b032d6a00e9628f094e"
+CURRENT_L2 = "8e3cd8d7f2fe1e35ff2751f983afc0006ed5ed92895d4f57ff336250c6d92f4d"
 MODEL = (ROOT / "examples/native/part_sets/panels.k").read_bytes().replace(b"\r\n", b"\n")
 RECORDING = (
     b"top\r\nshad\r\nmeasure axes set 0\r\nmeasure scalefactor 1\r\n"
@@ -49,13 +60,26 @@ def assert_distance(row, start, end):
     assert math.isclose(row["distance"], math.dist(points[start], points[end]), rel_tol=1e-5)
 
 
+def test_original_generator_and_skeleton_match_the_recorded_revision():
+    shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT,
+                             capture_output=True, text=True, timeout=15)
+    if shallow.returncode or shallow.stdout.strip() == "true":
+        pytest.skip("Historical generator source needs complete Git history")
+    original = subprocess.check_output(["git", "show", f"{ORIGINAL}:{RECORDER}"], cwd=ROOT, timeout=15)
+    assert sha(original.replace(b"\r\n", b"\n")) == DATA["source_sha256_lf"][RECORDER]
+    skeleton, = [node.value for node in ast.parse(original).body
+                 if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "L2"]
+    assert ast.literal_eval(skeleton).encode() == ORIGINAL_L2
+
+
 def test_actual_jobs_use_one_model_and_distinct_receipts():
     assert sha(RAW.replace(b"\r\n", b"\n")) == "05dc2c12462226a6f07afb2975c82749f9103ad50ec86dc19b552440be6d856b"
     assert DATA["version"] == "4.13.0.1"
     assert DATA["executable_sha256"] == "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414"
     assert sha(MODEL) == DATA["model_sha256_lf"]
     assert sha(MODEL.replace(b"\n", b"\r\n")) == DATA["model_sha256"]
-    for path, digest in DATA["source_sha256_lf"].items():
+    assert DATA["source_sha256_lf"][RECORDER] == "e7abe0e1cf80e7db906ff1f8ffea916ec799e049a987177080462b2189470a7e"
+    for path, digest in {**DATA["source_sha256_lf"], RECORDER: CURRENT_RECORDER}.items():
         assert sha((ROOT / path).read_bytes().replace(b"\r\n", b"\n")) == digest
     cap, session = DATA["recording"], DATA["session"]
     assert cap["session_id"] == session["session_id"]
@@ -119,7 +143,10 @@ def test_reconstruct_recording_and_reviewed_candidates_without_native(tmp_path, 
         result = service.record_to_recipe(str(path), expected_counts={"nodes": 6, "elements": 2})
         assert result["data"]["executed"] is False and result["data"]["replay_status"] == "unverified"
         assert result["data"]["review_sha256"] == expected["review_sha256"]
-        assert {Path(a["path"]).name: a["sha256"] for a in result["artifacts"]} == expected["artifact_sha256"]
+        artifacts = {Path(a["path"]).name: a["sha256"] for a in result["artifacts"]}
+        assert len(artifacts) == len(result["artifacts"]) == 5
+        assert artifacts["test_recording_l2.py"] == CURRENT_L2
+        assert {**artifacts, "test_recording_l2.py": sha(ORIGINAL_L2)} == expected["artifact_sha256"]
 
 
 def test_raw_command_replay_uses_the_recorded_parameters_and_second_control():

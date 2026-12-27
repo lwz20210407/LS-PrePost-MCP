@@ -1,8 +1,8 @@
 """G03. Compare one node Selector on a keyword deck and an explicitly paired d3plot.
 
-Read-only, full or compact MCP over stdio. The d3plot endpoint currently accepts IDs only.
-Use the existing keyword Selector on in-memory projections of stored coordinates and topology,
-then re-identify the IDs on the actual binary file and send the deformed selection to Q05.
+Read-only, full or compact MCP over stdio. Re-evaluate the original predicate on the binary
+mesh, substituting node-set members only from the verified paired deck. Independent keyword
+projections check the selected IDs before sending the deformed selection to Q05.
 """
 import argparse
 import asyncio
@@ -176,6 +176,25 @@ def selections(deck, arrays, selector, state):
                 state=state, state_count=len(times), time=float(times[state-1]))
 
 
+def result_selector(deck, chosen, state=None):
+    """Keep geometry and Boolean predicates intact. d3plot has no keyword node-set registry."""
+    def translate(predicate):
+        if predicate.kind == "sets":
+            require(predicate.set_type == "node", "Only matched keyword node sets can be substituted")
+            sets = NodeSets(deck)
+            ids = sorted({uid for sid in predicate.ids for uid in sets.resolve(sid)})
+            return dict(kind="ids", ids=ids) if ids else dict(kind="none")
+        if predicate.kind == "boolean":
+            return dict(kind="boolean", operator=predicate.operator,
+                        operands=[translate(child) for child in predicate.operands])
+        return predicate.model_dump(mode="json")
+
+    require(chosen.entity_type == "node" and chosen.configuration == "reference" and chosen.validity == "all",
+            "Pass a reference node Selector with all validity")
+    return Selector(entity_type="node", predicate=translate(chosen.predicate), state=state,
+                    configuration="deformed" if state is not None else "reference")
+
+
 async def identify(session, profile, source, kind, selector, ids, coords):
     payload = await call(session, profile, "query_entities", path=str(source), source_kind=kind,
                          selector=selector.model_dump(mode="json"))
@@ -186,6 +205,7 @@ async def identify(session, profile, source, kind, selector, ids, coords):
             and any(c.name == "input_bytes_unchanged" and c.status == "passed" for c in job.checks),
             f"Identification failed: {job.error}")
     allowed = {"Ownership/bounds cover supported solid/shell connectivity only",
+               "Ownership/bounds omit unsupported element connectivity",
                "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
                "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"}
     require(set(job.warnings) <= allowed and (job.status == "succeeded" or job.warnings),
@@ -194,6 +214,8 @@ async def identify(session, profile, source, kind, selector, ids, coords):
             and data["configuration"] == selector.configuration and data["state"] == selector.state
             and data["validity"] == "all" and data["count"] == len(ids)
             and [r["entity_id"] for r in data["entities"]] == ids, "MCP IDs or coordinate context differ")
+    if kind == "d3plot":
+        require(data["predicate"] == selector.predicate.model_dump(mode="json"), "MCP predicate was changed")
     if ids:
         require(np.array_equal([r["coordinates"] for r in data["entities"]], coords),
                 "MCP coordinates differ")
@@ -279,11 +301,10 @@ async def run(model: Path, d3plot: Path, selector, state, output: Path, profile=
         for context, coords in (("reference", arrays["node_coordinates"]),
                                 ("deformed", arrays["node_displacement"][state-1])):
             ids = summary[context + "_ids"]
-            if ids:
-                request = Selector(entity_type="node", predicate=dict(kind="ids", ids=ids),
-                                   configuration=context, state=state if context == "deformed" else None)
-                indexes = lb._index(arrays["node_ids"], ids, "node")
-                checks[context] = await identify(session, profile, d3plot, "d3plot", request, ids, coords[indexes])
+            request = result_selector(deck, chosen, state if context == "deformed" else None)
+            indexes = lb._index(arrays["node_ids"], ids, "node").astype(np.intp)
+            checks[context] = await identify(session, profile, d3plot, "d3plot", request, ids, coords[indexes])
+            checks[context]["selector"] = request.model_dump(mode="json")
         history_result = await history(session, profile, d3plot, work, summary["deformed_ids"], arrays, axis)
     identity.verify()
     with confined(root_guard((model.parent,))):
@@ -295,8 +316,8 @@ async def run(model: Path, d3plot: Path, selector, state, output: Path, profile=
                    keyword_files={p.relative_to(model.parent).as_posix(): h for p, h in sources.items()},
                    results={Path(f["path"]).name: f["sha256"] for f in identity.records},
                    identification=checks, history=history_result,
-                   scope="Node geometry only. Shared Selector on binary mesh projections. MCP rechecks IDs. "
-                         "Part/surface predicates cover shells/solids. No material, deletion or visibility claims.")
+                   scope="MCP evaluates geometric predicates directly on both sources. Only node-set members "
+                         "are resolved from the paired keyword file. No material, deletion or visibility claims.")
     with (output / "summary.json").open("x", encoding="utf8") as stream:
         json.dump(summary, stream, indent=2, allow_nan=False)
     return summary

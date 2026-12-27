@@ -18,7 +18,7 @@ from .domain.results import lasso_backend as lb
 from .domain.results.family import reading_family
 from .jobs import atomic_json
 from .post_backend import selected_database
-from .result_entities import binary_tables, select_result
+from .result_entities import binary_tables, missing_links, result_geometry, select_result
 from .units import Unit
 
 FAMILIES = {"solid": ("*ELEMENT_SOLID", 8), "shell": ("*ELEMENT_SHELL", 4)}
@@ -306,23 +306,8 @@ def query_entities(service, path, selector, source_kind, state, quantity, units,
                     db, _ = selected_database(source, [state], keys)
                 else:
                     db = reader.open(state_array_filter=["timesteps"], buffered_reading=True)
-                arrays = lb._reader_arrays(db)
-                node_ids = np.asarray(arrays["node_ids"])
-                lb._index(node_ids, [], "Node")
-                xyz = np.asarray(arrays["node_coordinates"], dtype=float)
-                if chosen.configuration == "deformed":
-                    if np.shape(arrays.get("node_displacement")) != (1, node_ids.size, 3):
-                        raise ValueError(
-                            "No stored deformed node coordinates; reference fallback is not allowed"
-                        )
-                    xyz = np.asarray(arrays["node_displacement"][0], dtype=float)
-                if xyz.shape != (node_ids.size, 3) or not np.isfinite(xyz).all():
-                    raise ValueError("Node coordinates must be finite and aligned with stored user IDs")
-                parts, part_scope, tables = binary_tables(arrays, node_ids, db.header.n_parts)
-                if parts is None:
-                    warnings.add(
-                        "Part user IDs unavailable; no fallback to internal indexes or title ordinals"
-                    )
+                arrays, node_ids, xyz, parts, part_scope, tables = result_geometry(db, chosen.configuration)
+                warnings.update(missing_links(parts))
                 selected = select_result(chosen, node_ids, xyz, tables, parts)
                 if chosen.validity != "all":
                     key = lb.FAMILIES[kind][1]
@@ -342,9 +327,6 @@ def query_entities(service, path, selector, source_kind, state, quantity, units,
                     alive = flags[0, positions] != 0
                     selected = selected[alive if chosen.validity == "alive" else ~alive]
                 definitions = {}
-                warnings.add(
-                    "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
-                )
             if selected.size > 1000:
                 raise ValueError("Identify is limited to 1000 selected entities; narrow the Selector")
             lb._index(node_ids, [], "Node")

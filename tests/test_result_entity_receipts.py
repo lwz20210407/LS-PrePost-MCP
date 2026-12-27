@@ -19,8 +19,6 @@ def test_joined_result_probe_uses_the_same_six_public_families():
     assert digest(FILE) == "03a612f03c45b4776c812bf90769aec88cb4cfcc8e3034b99343928f789f6670"
     assert DATA["tree"] == "c42dc609ff49973e1acf546cefd7aec4f41303e0"
     assert DATA["native_executed"] is False and DATA["reader"] == "lasso-python 2.0.4"
-    for name in ("entity_query.py", "result_entities.py"):
-        assert digest(ROOT / "src/ls_prepost_mcp" / name) == DATA["modules_sha256_lf"][name]
     sources = DATA["sources"]
     assert len(sources) == 6 and {row["key"] for row in CASES.values()} == set(sources)
     inputs = json.loads((EV / "q02-fringe-display/titles.json").read_bytes())["sources"]
@@ -33,6 +31,60 @@ def test_joined_result_probe_uses_the_same_six_public_families():
         assert sources[key] == dict(
             family_sha256=hashlib.sha256(lines.encode()).hexdigest(), volumes=len(hashes)
         )
+
+
+def test_macro_pick_geometry_replay_matches_every_historical_observation():
+    file = FILE.with_name("geometry-replay.json")
+    assert digest(file) == "c6e1be328be7c98b5cfb660c1d9ccc21229fb140e97abf1b944893302692ff74"
+    fresh = json.loads(file.read_bytes())
+    assert fresh["tree"] == "ebfa90b6977e020b745367d062428095ebad7598"
+    assert fresh["baseline_sha256_lf"] == digest(FILE)
+    assert fresh["native_executed"] is False
+    assert fresh["sources"] == DATA["sources"] and fresh["reader"] == DATA["reader"]
+    assert fresh["modules_sha256_lf"]["entity_query.py"] == (
+        "061f9e2c1693eccd0ed6896ae0f2d4177553a93d791e536e3f23568b22c27a52")
+    assert fresh["modules_sha256_lf"]["result_entities.py"] == (
+        "17bfe23365bbbcde05ac1d2a5f106e847c3be77ce26b4b9b996b815bf68a3686")
+    actual, previous = set(), set()
+    for new, row in zip(fresh["cases"], DATA["cases"], strict=True):
+        case = json.loads(json.dumps(row))
+        assert new["case"] == case["case"] and set(new["runs"]) == {"full", "compact"}
+        previous.update(case.pop("jobs").values())
+        if "q03" in case:
+            previous.update(case["q03"].pop("jobs").values())
+        payload = json.dumps(case, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+        assert hashlib.sha256(payload).hexdigest() == new["observation_sha256"]
+        for jobs in new["runs"].values():
+            assert set(jobs) == ({"query", "field"} if "q03" in case else {"query"})
+            actual.update(jobs.values())
+    assert len(actual) == len(previous) == 52 and not actual.intersection(previous)
+
+
+def test_direct_surface_support_replayed_every_g04_and_q03_job():
+    path = EV / "g03-result-surface/geometry-replay.json"
+    assert digest(path) == "7ca4272a021180fce9674ac2a824ed66484cdf580bf846ceaeee8dcffc2a2945"
+    fresh = json.loads(path.read_bytes())
+    assert fresh["tree"] == "b19d6a174a5bcec960a3558cdf66d4428c2e85cd"
+    assert fresh["baseline_sha256_lf"] == digest(FILE)
+    prior = FILE.with_name("geometry-replay.json")
+    assert fresh["previous_sha256_lf"] == digest(prior)
+    assert fresh["native_executed"] is False and fresh["sources"] == DATA["sources"]
+    assert fresh["reader"] == DATA["reader"]
+    for name in ("entity_query.py", "result_entities.py"):
+        assert digest(ROOT / "src/ls_prepost_mcp" / name) == fresh["modules_sha256_lf"][name]
+    historical, jobs = set(), set()
+    for row, old, new in zip(DATA["cases"], json.loads(prior.read_bytes())["cases"], fresh["cases"], strict=True):
+        assert set(new["runs"]) == {"full", "compact"}
+        assert row["case"] == old["case"] == new["case"]
+        assert old["observation_sha256"] == new["observation_sha256"]
+        historical.update(row["jobs"].values())
+        if "q03" in row:
+            historical.update(row["q03"]["jobs"].values())
+        for profile, run in new["runs"].items():
+            assert set(run) == ({"query", "field"} if "q03" in row else {"query"})
+            historical.update(old["runs"][profile].values())
+            jobs.update(run.values())
+    assert len(historical) == 104 and len(jobs) == 52 and not jobs.intersection(historical)
 
 
 def test_actual_query_examples_and_q03_counts():

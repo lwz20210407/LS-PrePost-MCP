@@ -42,7 +42,8 @@ def context_script(parts, path):
     )
 
 
-def field_fringe_script(domain, field, state, time_value, ipt, selected_parts, path, label, marker, physical_mask=False):
+def field_fringe_script(domain, field, state, time_value, ipt, selected_parts, path, label, marker, physical_mask=False,
+                        *, export_only=False):
     kind = domain.upper()
     counter = "num_nodes" if domain == "node" else "num_" + domain + "_elements"
     select = " || ".join("pid==%d" % pid for pid in selected_parts)
@@ -124,7 +125,7 @@ for(j=0;j<n;j=j+1)mask[j]=0;
         + '\\n");\nfor(j=0;j<n;j=j+1){'
         + emit
         + "}\nfclose(fp);\nif(written>0){\n"
-        + "SCLFringeDCToModel(%s,0,n,v,%d,%s);\n" % (kind, state, json.dumps(label))
+        + ("" if export_only else "SCLFringeDCToModel(%s,0,n,v,%d,%s);\n" % (kind, state, json.dumps(label)))
         + "fp=fopen("
         + scl_string(marker)
         + ',"w");\nif(fp!=NULL){fprintf(fp,"%d %d\\n",n,written);fclose(fp);}\n}\n}\n}\nfree(v);free(v1);free(v2);free(mask);free(eids);free(conn);\n}\nmain();\n'

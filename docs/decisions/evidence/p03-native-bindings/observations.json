@@ -1,0 +1,771 @@
+{
+  "task": "P03",
+  "sources": {
+    "initial": {
+      "worktree_head": "9ecfe010eb189c69a541de51ebced16958a925e3",
+      "working_tree_dirty": true,
+      "git_tree": "5350e0dc6a5cbfbc91d885fe291e1397d16a6d2f",
+      "lf_sha256": {
+        "examples/workflows/material_bindings.py": "ed2398892a08ed51e81e3b1807c523538975e88fb1fb7777d19a6e5d789b061d",
+        "examples/workflows/fixture_roundtrip.py": "07587daa515b1f48c6420a6e2c40da123d41eb872ee65f1978edbeb2256912ce",
+        "src/ls_prepost_mcp/model_recipes.py": "4d3cc4d6a43bfbf0375485210d14f9aa22aa47c150ed73528e74a0b5f13db6dd",
+        "src/ls_prepost_mcp/data/model_recipes.json": "65c4828c4841d6d15d5f260452863e0bca47b6eae2361807600c1c8a771be9d4",
+        "src/ls_prepost_mcp/model_save.py": "2b4ac028425c53f143350078e4a2cb4f7c048402aa5225e0316f06cf366d5f5e",
+        "src/ls_prepost_mcp/embedded.py": "393209842059ee070c84682019b382b881022f4c6eba95012cf0353c82d4a593"
+      }
+    },
+    "rerun": {
+      "worktree_head": "9ecfe010eb189c69a541de51ebced16958a925e3",
+      "working_tree_dirty": true,
+      "git_tree": "6e7146a7031a7fcf25b4e2c2fec7e447d753a54b",
+      "lf_sha256": {
+        "examples/workflows/material_bindings.py": "f7700fee44eda2c48cfbd8f0c0c6460d0947bc8266cbfd39d3e9fea3e7556080",
+        "examples/workflows/fixture_roundtrip.py": "07587daa515b1f48c6420a6e2c40da123d41eb872ee65f1978edbeb2256912ce",
+        "src/ls_prepost_mcp/model_recipes.py": "4d3cc4d6a43bfbf0375485210d14f9aa22aa47c150ed73528e74a0b5f13db6dd",
+        "src/ls_prepost_mcp/data/model_recipes.json": "65c4828c4841d6d15d5f260452863e0bca47b6eae2361807600c1c8a771be9d4",
+        "src/ls_prepost_mcp/model_save.py": "2b4ac028425c53f143350078e4a2cb4f7c048402aa5225e0316f06cf366d5f5e",
+        "src/ls_prepost_mcp/embedded.py": "393209842059ee070c84682019b382b881022f4c6eba95012cf0353c82d4a593"
+      }
+    }
+  },
+  "fixture_lf_sha256": {
+    "impact.k": "97b990a37dd85f355f891e7176d41bcf44b6839dbb516f0d55a731cd611ca0f8",
+    "impact_mesh.k": "bad263084dbac7fae7f48a2cd1c3f71615f524e12ae6c9bc1955356f394ca13f"
+  },
+  "units": "mm-t-s",
+  "fixture_sha256": "823975c683e1e2875cf72e75c0b65e2ddf2016bd6fcbf54abe958e4d1a6328f2",
+  "mesh_sha256": "1b93ac3b8f1b44b368bb7131c7c453cbe46a1e99966a97afb9e75ce40da0cb7f",
+  "checked_records": {
+    "part_fields": [
+      "pid",
+      "secid",
+      "mid",
+      "eosid"
+    ],
+    "parts": [
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        41,
+        31,
+        51
+      ]
+    ],
+    "cards": [
+      {
+        "keyword": "*MAT_ELASTIC",
+        "key": "mid",
+        "id": 1,
+        "fields": {
+          "ro": 7.85e-09,
+          "e": 210000.0,
+          "pr": 0.3
+        }
+      },
+      {
+        "keyword": "*MAT_ELASTIC",
+        "key": "mid",
+        "id": 2,
+        "fields": {
+          "ro": 7.85e-09,
+          "e": 200000.0,
+          "pr": 0.29
+        }
+      },
+      {
+        "keyword": "*SECTION_SOLID",
+        "key": "secid",
+        "id": 1,
+        "fields": {
+          "elform": 1
+        }
+      },
+      {
+        "keyword": "*MAT_ELASTIC",
+        "key": "mid",
+        "id": 101,
+        "fields": {
+          "ro": 7.8e-09,
+          "e": 210000.0,
+          "pr": 0.3
+        }
+      },
+      {
+        "keyword": "*MAT_PLASTIC_KINEMATIC",
+        "key": "mid",
+        "id": 103,
+        "fields": {
+          "ro": 7.8e-09,
+          "e": 210000.0,
+          "pr": 0.3,
+          "sigy": 350.0,
+          "etan": 1000.0
+        }
+      },
+      {
+        "keyword": "*MAT_JOHNSON_COOK",
+        "key": "mid",
+        "id": 115,
+        "fields": {
+          "ro": 7.83e-09,
+          "g": 77000.0,
+          "a": 792.0,
+          "b": 510.0,
+          "n": 0.26,
+          "c": 0.014,
+          "m": 1.03,
+          "tm": 1793.0,
+          "tr": 293.0,
+          "epso": 1.0,
+          "cp": 477000000.0
+        }
+      },
+      {
+        "keyword": "*MAT_RIGID",
+        "key": "mid",
+        "id": 120,
+        "fields": {
+          "ro": 7.8e-09,
+          "e": 210000.0,
+          "pr": 0.3,
+          "cmo": 1.0,
+          "con1": 7.0,
+          "con2": 7.0
+        }
+      },
+      {
+        "keyword": "*MAT_PIECEWISE_LINEAR_PLASTICITY",
+        "key": "mid",
+        "id": 124,
+        "fields": {
+          "ro": 7.8e-09,
+          "e": 210000.0,
+          "pr": 0.3,
+          "sigy": 350.0,
+          "etan": 1000.0
+        }
+      },
+      {
+        "keyword": "*MAT_SIMPLIFIED_JOHNSON_COOK",
+        "key": "mid",
+        "id": 198,
+        "fields": {
+          "ro": 7.8e-09,
+          "e": 210000.0,
+          "pr": 0.3,
+          "a": 350.0,
+          "b": 275.0,
+          "n": 0.36,
+          "c": 0.022
+        }
+      },
+      {
+        "keyword": "*EOS_LINEAR_POLYNOMIAL",
+        "key": "eosid",
+        "id": 201,
+        "fields": {
+          "c1": 100000.0
+        }
+      },
+      {
+        "keyword": "*EOS_GRUNEISEN",
+        "key": "eosid",
+        "id": 202,
+        "fields": {
+          "c": 4570000.0,
+          "s1": 1.49,
+          "gamao": 1.93
+        }
+      },
+      {
+        "keyword": "*MAT_JOHNSON_COOK",
+        "key": "mid",
+        "id": 31,
+        "fields": {
+          "ro": 7.83e-09,
+          "g": 77000.0,
+          "a": 792.0,
+          "b": 510.0,
+          "n": 0.26,
+          "c": 0.014,
+          "m": 1.03,
+          "tm": 1793.0,
+          "tr": 293.0,
+          "epso": 1.0,
+          "cp": 477000000.0
+        }
+      },
+      {
+        "keyword": "*EOS_GRUNEISEN",
+        "key": "eosid",
+        "id": 51,
+        "fields": {
+          "c": 4570000.0,
+          "s1": 1.49,
+          "gamao": 1.93
+        }
+      },
+      {
+        "keyword": "*SECTION_SOLID",
+        "key": "secid",
+        "id": 41,
+        "fields": {
+          "elform": 1
+        }
+      }
+    ]
+  },
+  "verified_fields": 63,
+  "material_eos_section_headings": 13,
+  "section_records": [
+    [
+      1,
+      1
+    ],
+    [
+      41,
+      1
+    ]
+  ],
+  "runs": [
+    {
+      "profile": "full",
+      "initial": {
+        "file_version": "4.13.0.1",
+        "executable_sha256_post_run": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+        "save_job": "e5b97344cc4d4494a46744e5b1404f5e",
+        "raw_reopen": true,
+        "saved_sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85",
+        "export_sha256": "85393bdf87708a8082873e1b9c295d2f62abce2077367ecad79b69da5fe7f193",
+        "counts": {
+          "nodes": 77,
+          "elements": 24,
+          "states": 1
+        },
+        "part_ids": [
+          1,
+          2
+        ],
+        "processes": [
+          {
+            "job_id": "8c0fd58476364d238ed63116f705b297",
+            "manifest_sha256": "adfcc1783372e336dd2f808ce5690f674fdf061d2bcb8587bd6efcecbe54279d",
+            "input_sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.18",
+            "phase": "before_save"
+          },
+          {
+            "job_id": "a8a76eebd2764d3f8b0be187ddef35af",
+            "manifest_sha256": "220d90b4d11af5d490cc46b3d6a23be73e113f8475c2c6f79a5174228bbb5cbd",
+            "input_sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.18",
+            "phase": "after_reopen"
+          },
+          {
+            "job_id": "41087eae8c634272ac1b5f9b5e098cad",
+            "manifest_sha256": "7f8b857dc2c1299aa15a3f3fc768a6086eb0aa734c4a58d0f3ccc09202170f66",
+            "input_sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.18",
+            "phase": "export"
+          }
+        ],
+        "error": "Unexpected number of material, EOS or section cards",
+        "report_created": false,
+        "checked_again_offline": true,
+        "log_sha256": "411b10da47594dfb47f90b6189f4612802fd45a96b906e4855771343ab6a400b"
+      },
+      "rerun": {
+        "file_version": "4.13.0.1",
+        "executable_sha256_post_run": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+        "save_job": "26f6b19e867d40798787c3687df37df1",
+        "raw_reopen": true,
+        "saved_sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85",
+        "export_sha256": "7c80894c651ac88abc8c6728d2ce9c56b00694c33ca6472cb03d945552b6c3fe",
+        "counts": {
+          "nodes": 77,
+          "elements": 24,
+          "states": 1
+        },
+        "part_ids": [
+          1,
+          2
+        ],
+        "processes": [
+          {
+            "job_id": "1371b7af526b41f48acee6c5893af1e0",
+            "manifest_sha256": "b25e062cc8a211882d5fc339c95132ea155c863f95d55e76a2f1bca9a15051ad",
+            "input_sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.18",
+            "phase": "before_save"
+          },
+          {
+            "job_id": "87f74153cbb14d49a311d18739b3cc0e",
+            "manifest_sha256": "ec1b49fe711fa040255109de59bc0bd95d774f45aae1233ff0d4453e87bd05a3",
+            "input_sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.18",
+            "phase": "after_reopen"
+          },
+          {
+            "job_id": "598f4acb7c2e4602acfcd16cc176ecbe",
+            "manifest_sha256": "016807ecd04451ac37fd9dcc3be03b41e75a9b86228ea8082e3058e662770913",
+            "input_sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.18",
+            "phase": "export"
+          }
+        ]
+      },
+      "report_sha256": "89a670d414c662a390fe18d7035124f8fc3469b864eb245cad0f29ee280db421",
+      "host_recipes": [
+        {
+          "reference": "model:mat-001-elastic@aa82eea5ff9c4a3cde5a6b4a7a14bc31991380ffd37bf336f0f87f824d78dd45",
+          "job_id": "371bdfba76d3420fa45078defb0b49e4",
+          "sha256": "a042a4a4dac896655e884740751a15f0c7e28e3e47a835f5d115713e9d4ec5a7"
+        },
+        {
+          "reference": "model:mat-003-plastic-kinematic@ad36c3a222159bf47233f3dee029297d1f3349f880710367975292675b056ea1",
+          "job_id": "83ec53b452474d158186752715f6f91c",
+          "sha256": "0432149dff96a1816d79a75e4c5a8bef01e7e991b5d6b72966262d0b6f72fad2"
+        },
+        {
+          "reference": "model:mat-015-johnson-cook@7c69e1127eeb0972276488941e843f599cb1e6e2a0d8b004e11bd8464b808fa2",
+          "job_id": "bdbcb5b6d8214ba3a01acc7a19131229",
+          "sha256": "9bab57806d3b73bd3de870a31c805e27bd0c94c39662a244e10dfeb8c5b434f6"
+        },
+        {
+          "reference": "model:mat-020-rigid@e89ab52ef5a0292cc5d0c18ac449c61a1f9583cab26d7b8a8e388929c7c1baed",
+          "job_id": "c1c7f48544c844fc9c9a62cdcbc22ca6",
+          "sha256": "44643b1fd44bb45a2ef4687d2370de26b5e45b8caf8c1e7bdf1b35eca9d4d17c"
+        },
+        {
+          "reference": "model:mat-024-piecewise-linear-plasticity@60097737a038425487e6f92d99bf2ff539c9ec5e5bda68bf250eb0e915ed8a94",
+          "job_id": "0ee9fdebb0294a5c9bdda51112b9cccb",
+          "sha256": "779b3ad2b9a6c54d3a636f163d4c1b365fce670ccd772182ed99e3b01d69ab01"
+        },
+        {
+          "reference": "model:mat-098-simplified-johnson-cook@1c34f57955f7592cd748cd94045378f2ed4793559fd7d59edf8f970c3ac6101a",
+          "job_id": "bd91b3e893a0493f97e7c12270a42b5d",
+          "sha256": "434d0e65a3f509d633ab68724e8fc751d08eb2aa55f2edc0344b777bfdbfd8bb"
+        },
+        {
+          "reference": "model:eos-linear-polynomial@4061fd1ad0210d695447c30f32bdb0fb44c8950685f1b3dc8bdecb64686720ad",
+          "job_id": "0ff0bfe328cc4ced9bd8c9c89d794890",
+          "sha256": "5e00f97d722d6689bcccfa3ee470f291911aa88ff84c45b107c68ed768dca49e"
+        },
+        {
+          "reference": "model:eos-gruneisen@95f61e3ddac5b9271d31e4f6ca1064b018d0e2e4d12edf496a3319e598dfd0c5",
+          "job_id": "573f6fb040274d3fb955c52556713c4d",
+          "sha256": "b9bacc19e2d957b9725790a8601c7c886d796bdc65fde134fa1bb3de736e139b"
+        },
+        {
+          "reference": "model:johnson-cook-solid-part@19f1efad46bbc2ec949b4573a7a6bb0c48514b0250e4ec800cb8722223d9a68a",
+          "job_id": "a02763d5da9f49a5af2917c7e2a0a454",
+          "sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85"
+        }
+      ]
+    },
+    {
+      "profile": "compact",
+      "initial": {
+        "file_version": "4.14.0.1",
+        "executable_sha256_post_run": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+        "save_job": "b07da4977f774221bfc30da8e4b3a0e1",
+        "raw_reopen": true,
+        "saved_sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85",
+        "export_sha256": "1f4b12beb18c1cc413aa2d3e035765d46d7917b567e65624c697f107811b6301",
+        "counts": {
+          "nodes": 77,
+          "elements": 24,
+          "states": 1
+        },
+        "part_ids": [
+          1,
+          2
+        ],
+        "processes": [
+          {
+            "job_id": "e702180f9c5b4e97ab7557f2f4e8eece",
+            "manifest_sha256": "2e8768bc75c7c5356655c7c58dad36fb0f0cb9307531026ee42258b235e264c2",
+            "input_sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.9",
+            "phase": "before_save"
+          },
+          {
+            "job_id": "182d423c17b04205a842af0770efc6f3",
+            "manifest_sha256": "a79f6042e069151476800b5de4641d690236baa8c8e64e8231e4757433d58bb1",
+            "input_sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.9",
+            "phase": "after_reopen"
+          },
+          {
+            "job_id": "9177c7ea7ee2473dbc5a66a1eda45592",
+            "manifest_sha256": "561ac0ff67054b1cbaea4f4669a4f453494a0eb59e491344054f5542c6d1a2d3",
+            "input_sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.9",
+            "phase": "export"
+          }
+        ],
+        "error": "Unexpected number of material, EOS or section cards",
+        "report_created": false,
+        "checked_again_offline": true,
+        "log_sha256": "5b93d5a782730f7a7f457fc125ce76f31fa3c4d970263386fa2252c2fe54300c"
+      },
+      "rerun": {
+        "file_version": "4.14.0.1",
+        "executable_sha256_post_run": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+        "save_job": "cc4650b5126a446db495add41dd6ab92",
+        "raw_reopen": true,
+        "saved_sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85",
+        "export_sha256": "c7694c8427b14fe5003695ad310914be6daf0460f1ec5c3ca14bb664e6b336c9",
+        "counts": {
+          "nodes": 77,
+          "elements": 24,
+          "states": 1
+        },
+        "part_ids": [
+          1,
+          2
+        ],
+        "processes": [
+          {
+            "job_id": "236c14ef761d4d15b7cd1e210e65ab2f",
+            "manifest_sha256": "07b60ce9074799591f35ba606e83bd291fe4e38f9d270ac9521ceadc7c81028e",
+            "input_sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.9",
+            "phase": "before_save"
+          },
+          {
+            "job_id": "5743aa7fca694d089d5232d22ab50998",
+            "manifest_sha256": "49c8d0c4a7feb2c8d6b2c613a963fae50966973e897304375653dfe4b8fe9ec9",
+            "input_sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.9",
+            "phase": "after_reopen"
+          },
+          {
+            "job_id": "9e1c789275e04aec96a53dcb9ca96b0b",
+            "manifest_sha256": "d16165791cc6a0939666587fbfe0caf124bd7aed8f85e29fe535f08a0fecc436",
+            "input_sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.9",
+            "phase": "export"
+          }
+        ]
+      },
+      "report_sha256": "403998a4ae6ec48a2d3b32ef4173bc5a8a256f89aa1791ca513da00acc620366",
+      "host_recipes": [
+        {
+          "reference": "model:mat-001-elastic@aa82eea5ff9c4a3cde5a6b4a7a14bc31991380ffd37bf336f0f87f824d78dd45",
+          "job_id": "f20748daac3544008db2f3add25ae746",
+          "sha256": "a042a4a4dac896655e884740751a15f0c7e28e3e47a835f5d115713e9d4ec5a7"
+        },
+        {
+          "reference": "model:mat-003-plastic-kinematic@ad36c3a222159bf47233f3dee029297d1f3349f880710367975292675b056ea1",
+          "job_id": "310d332edf2347639e3d03057df02b4b",
+          "sha256": "0432149dff96a1816d79a75e4c5a8bef01e7e991b5d6b72966262d0b6f72fad2"
+        },
+        {
+          "reference": "model:mat-015-johnson-cook@7c69e1127eeb0972276488941e843f599cb1e6e2a0d8b004e11bd8464b808fa2",
+          "job_id": "04a5ae04c1764a5a80c9e476440088e4",
+          "sha256": "9bab57806d3b73bd3de870a31c805e27bd0c94c39662a244e10dfeb8c5b434f6"
+        },
+        {
+          "reference": "model:mat-020-rigid@e89ab52ef5a0292cc5d0c18ac449c61a1f9583cab26d7b8a8e388929c7c1baed",
+          "job_id": "bc23c291f67c4a9d9e1bdde9f34dcf62",
+          "sha256": "44643b1fd44bb45a2ef4687d2370de26b5e45b8caf8c1e7bdf1b35eca9d4d17c"
+        },
+        {
+          "reference": "model:mat-024-piecewise-linear-plasticity@60097737a038425487e6f92d99bf2ff539c9ec5e5bda68bf250eb0e915ed8a94",
+          "job_id": "5d0b355808864f3cb0ac58be3d34eb15",
+          "sha256": "779b3ad2b9a6c54d3a636f163d4c1b365fce670ccd772182ed99e3b01d69ab01"
+        },
+        {
+          "reference": "model:mat-098-simplified-johnson-cook@1c34f57955f7592cd748cd94045378f2ed4793559fd7d59edf8f970c3ac6101a",
+          "job_id": "8b8bf0c409d04e26ac397c2384335947",
+          "sha256": "434d0e65a3f509d633ab68724e8fc751d08eb2aa55f2edc0344b777bfdbfd8bb"
+        },
+        {
+          "reference": "model:eos-linear-polynomial@4061fd1ad0210d695447c30f32bdb0fb44c8950685f1b3dc8bdecb64686720ad",
+          "job_id": "df2c50e3888745b8a72342472a56319b",
+          "sha256": "5e00f97d722d6689bcccfa3ee470f291911aa88ff84c45b107c68ed768dca49e"
+        },
+        {
+          "reference": "model:eos-gruneisen@95f61e3ddac5b9271d31e4f6ca1064b018d0e2e4d12edf496a3319e598dfd0c5",
+          "job_id": "09f181c7a73840088b65d45d625e44eb",
+          "sha256": "b9bacc19e2d957b9725790a8601c7c886d796bdc65fde134fa1bb3de736e139b"
+        },
+        {
+          "reference": "model:johnson-cook-solid-part@19f1efad46bbc2ec949b4573a7a6bb0c48514b0250e4ec800cb8722223d9a68a",
+          "job_id": "79ba2495b9c744059b610fd7825230e5",
+          "sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85"
+        }
+      ]
+    }
+  ],
+  "part_data": {
+    "build": "4.13.4",
+    "runs": [
+      {
+        "controller_head": "416606b28ef3892ebc00dad7c7cb814077178f52",
+        "controller_dirty": false,
+        "probe_sha256": "b3a12636a5c04e0c4bffc5b9b92e64caa0c6937f8c6e6ae653f29eada1ee662b",
+        "menu": [
+          "FEM",
+          "Model and Part",
+          "Part Data"
+        ],
+        "exit_code": 0,
+        "closing": "openc command / exit",
+        "cwd_error": 267,
+        "source_unchanged": true,
+        "preferences_unchanged": true,
+        "owner_matched": true,
+        "log_sha256": "ada69eeaeae4fe8aea229689d3ccf3f7d6b9d2ab4f7b3bf2afa00406a992ee07",
+        "receipt_sha256": "16717c1bc616127aac9e6df00d6c2e65d420eb913bfa810790980aeeb9cca59f",
+        "initial_uia_nodes": 25,
+        "uia_field_values": false,
+        "observed": {
+          "num_nodes": 77,
+          "num_elements": 24,
+          "num_shell_elements": 0,
+          "num_solid_elements": 24,
+          "num_beam_elements": 0,
+          "num_parts": 2,
+          "part_ids": [
+            1,
+            2
+          ]
+        },
+        "input_files": {
+          "impact.k": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85"
+        },
+        "source_save_job": "e5b97344cc4d4494a46744e5b1404f5e",
+        "unregistered_pointer_messages": 0
+      },
+      {
+        "controller_head": "416606b28ef3892ebc00dad7c7cb814077178f52",
+        "controller_dirty": false,
+        "probe_sha256": "297462289483ebfde1ff0f333d47bfe85e477a3efed43c76cf50332ea8f5c779",
+        "menu": [
+          "FEM",
+          "Model and Part",
+          "Part Data"
+        ],
+        "exit_code": 0,
+        "closing": "exit",
+        "cwd_error": null,
+        "source_unchanged": true,
+        "preferences_unchanged": true,
+        "owner_matched": true,
+        "log_sha256": "ba9f03ee15c5b718ca9808ed0a4a0ec9f2aa961be10525b5218b407dca765740",
+        "receipt_sha256": "1437b7ab21e87794ead6a3607246b7085ace0271b18b20285a18958c93ee2d8c",
+        "initial_uia_nodes": 25,
+        "uia_field_values": false,
+        "observed": {
+          "num_nodes": 77,
+          "num_elements": 24,
+          "num_shell_elements": 0,
+          "num_solid_elements": 24,
+          "num_beam_elements": 0,
+          "num_parts": 2,
+          "part_ids": [
+            1,
+            2
+          ]
+        },
+        "input_files": {
+          "impact.k": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85"
+        },
+        "source_save_job": "26f6b19e867d40798787c3687df37df1",
+        "unregistered_pointer_messages": 1,
+        "selection": {
+          "show": 1,
+          "total": 2,
+          "selected": 2,
+          "mode": "Show",
+          "button": "All"
+        },
+        "dialog_sha256": "778c99186a40b9975c5285bdd95f3fd45534511b96b82bb921d7398f0a672348",
+        "cleared_before_close": false
+      },
+      {
+        "controller_head": "416606b28ef3892ebc00dad7c7cb814077178f52",
+        "controller_dirty": false,
+        "probe_sha256": "d9e074346afc2c38a41162ca95e7dfeb225a2a86b84c7280392e36b24db514b5",
+        "menu": [
+          "FEM",
+          "Model and Part",
+          "Part Data"
+        ],
+        "exit_code": 0,
+        "closing": "exit",
+        "cwd_error": null,
+        "source_unchanged": true,
+        "preferences_unchanged": true,
+        "owner_matched": true,
+        "log_sha256": "4eb484a2d4cd2441f65820f44656aa5d79e73d60875c7d50b0f4ebc4f5f74295",
+        "receipt_sha256": "68c6b652c2c6c13000d2f904e0a962b21df2a2b9f76c69dda3ba8c1fcd7df993",
+        "initial_uia_nodes": 25,
+        "uia_field_values": false,
+        "observed": {
+          "num_nodes": 77,
+          "num_elements": 24,
+          "num_shell_elements": 0,
+          "num_solid_elements": 24,
+          "num_beam_elements": 0,
+          "num_parts": 2,
+          "part_ids": [
+            1,
+            2
+          ]
+        },
+        "input_files": {
+          "impact.k": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85"
+        },
+        "source_save_job": "26f6b19e867d40798787c3687df37df1",
+        "unregistered_pointer_messages": 1,
+        "selection": {
+          "show": 1,
+          "total": 2,
+          "selected": 2,
+          "mode": "Show",
+          "button": "All"
+        },
+        "dialog_sha256": "778c99186a40b9975c5285bdd95f3fd45534511b96b82bb921d7398f0a672348",
+        "cleared_before_close": true
+      }
+    ],
+    "method": "Manual read of Show / All table, matched to both independent dialog images.",
+    "fields": [
+      "type",
+      "pid",
+      "sid",
+      "mid",
+      "eosid",
+      "hourgid",
+      "elements",
+      "nodes",
+      "min_eid",
+      "max_eid",
+      "min_nid",
+      "max_nid"
+    ],
+    "rows": [
+      [
+        "Solid",
+        1,
+        1,
+        1,
+        0,
+        0,
+        16,
+        50,
+        1,
+        16,
+        1,
+        50
+      ],
+      [
+        "Solid",
+        2,
+        41,
+        31,
+        51,
+        0,
+        8,
+        27,
+        101,
+        108,
+        101,
+        127
+      ]
+    ]
+  },
+  "solver_validated": false
+}
