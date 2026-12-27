@@ -14,9 +14,21 @@ from ls_prepost_mcp.knowledge_index import Document
 from tools.refresh_knowledge_evidence import PRODUCT_PATHS, SETS, check_active_product_sources, validate_suite
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "docs/decisions/evidence/a10-material-identifiers-refresh"
+EVIDENCE = ROOT / "docs/decisions/evidence/a10-recipe-414-refresh"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
 MATERIALS = "src/ls_prepost_mcp/domain/model/materials.py"
+
+
+def test_previous_material_identifiers_replay_keeps_all_six_files():
+    archive = EVIDENCE.parent / "a10-material-identifiers-refresh"
+    hashes = {
+        path.name: hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for path in archive.iterdir() if path.is_file()
+    }
+    assert len(hashes) == 6
+    assert hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest() == (
+        "b95de94c74ec1a6f943113dee479728f9ccdb583a561f76fa7020c3d618677ac"
+    )
 
 
 def test_previous_engineering_terms_replay_keeps_all_six_files():
