@@ -1,6 +1,6 @@
 """M2 result-reading target tools, returning JobResult/v1 over the shared ``domain.results`` backends.
 
-``extract_database`` (tasks.yaml Q06) reads named ASCII GLSTAT/MATSUM/NODOUT/SLEOUT/SPCFORC/RCFORC/SECFORC or a binout database (GLSTAT, MATSUM,
+``extract_database`` (tasks.yaml Q06) reads named ASCII GLSTAT/MATSUM/NODOUT/SLEOUT/SPCFORC/RCFORC/SECFORC/NODFOR/RBDOUT or a binout database (GLSTAT, MATSUM,
 RCFORC, SECFORC, NODOUT, ELOUT, SLEOUT, NODFOR, SPCFORC, RBDOUT, NCFORC, DEFORC and the other
 LSDA families) by its stored column name, merged across every MPP shard beside the input. The
 reading and the merge rules live in :mod:`domain.results.lasso_backend` and
@@ -27,7 +27,8 @@ BACKEND = "lasso-python"
 TOKEN = re.compile(r"[A-Za-z0-9_]+")
 MAX_ROWS = 1_000_000
 MAX_INLINE_EXPORT_SAMPLES = 10_000
-ASCII_DATABASES = frozenset(("glstat", "matsum", "nodout", "sleout", "spcforc", "rcforc", "secforc"))
+ASCII_FORCE_MOTION = frozenset(("nodfor", "rbdout"))
+ASCII_DATABASES = frozenset(("glstat", "matsum", "nodout", "sleout", "spcforc", "rcforc", "secforc")) | ASCII_FORCE_MOTION
 
 
 def _result(status: str, data: dict, **fields: object) -> dict:
@@ -42,7 +43,7 @@ class ResultsTargetTools:
                          branch: str | None = None, shard: str | None = None,
                          entity_ids: list[int] | None = None, time_units: str = "time",
                          native_check: StrictBool = False, source_kind: str | None = None) -> dict:
-        """Q06: named binout components across MPP shards, or explicit ASCII glstat/matsum/nodout/sleout/spcforc/rcforc/secforc.
+        """Q06: named binout components across MPP shards, or explicit ASCII glstat/matsum/nodout/sleout/spcforc/rcforc/secforc/nodfor/rbdout.
 
         ``path`` is one binout file (``binout`` or ``binout0000``); the other shards beside it are
         read and merged with the documented rules (united time samples where the stored entities
@@ -51,7 +52,7 @@ class ResultsTargetTools:
         nested level (``shell``, ``velocity/nodes``); ``component`` is the stored column name, not a
         UI number. ``entity_ids`` keeps only those stored IDs. ``shard`` reads a single named file.
         The CSV holds the time column and the component under its own name; ``units`` / ``time_units``
-        are declarations and nothing is converted. ASCII input must be named glstat/matsum/nodout/sleout/spcforc/rcforc/secforc and
+        are declarations and nothing is converted. ASCII input must be named glstat/matsum/nodout/sleout/spcforc/rcforc/secforc/nodfor/rbdout and
         match database; branch/shard are not applicable. Text components: x_force/y_force/z_force,
         x_moment/y_moment/z_moment; rcforc also mass, secforc also force_magnitude/moment_magnitude,
         x_centroid/y_centroid/z_centroid/area. Written sides, legend titles and original local-frame reference tags are retained;
@@ -84,6 +85,12 @@ class ResultsTargetTools:
         ASCII SPCFORC reads x/y/z_force and x/y/z_moment as printed local vectors, retaining raw
         node IDs, setid references and record kind. The local basis is unidentified; setid is not
         interpreted as a coordinate-system ID. Missing moment records fail rather than becoming zero.
+        R6.1.0 ASCII NODFOR supports x/y/z_force and energy by node ID. The CSV retains a separate
+        set_id for every membership of each selected node. For x/y/z_total or energy_total,
+        entity_ids are set IDs and the result uses the printed totals, without summing node rows.
+        R6.1.0 ASCII RBDOUT uses rigid body IDs, x/y/z_coordinate, global x/y/z or local a/b/c
+        axes for displacement, velocity and acceleration (e.g. z_velocity, c_rotation_velocity).
+        Both require complete records within 64 MiB and one million rows. Neither supports native_check.
         Other modes do not launch LS-PrePost; unsupported native comparisons fail explicitly.
         Explicit source_kind="lspp_csv_export", database="rbdout" reads the registered 27-column
         LS-PrePost CSV export layout, irrespective of filename. This is not native ASCII RBDOUT.
@@ -154,7 +161,9 @@ class ResultsTargetTools:
         directory, manifest = self.jobs.create("extract_database", {"source": str(source), **parameters,
                                                                    "native_check": native_check})
         try:
-            bounded_ascii = not export_csv and source.name in ("glstat", "matsum", "nodout", "sleout", "spcforc")
+            bounded_ascii = not export_csv and (
+                source.name in ("glstat", "matsum", "nodout", "sleout", "spcforc") or source.name in ASCII_FORCE_MOTION
+            )
             max_input_bytes = None
             if export_csv:
                 from .domain.results import lspp_rbdout_csv
@@ -163,7 +172,11 @@ class ResultsTargetTools:
                 if source.stat().st_size > max_input_bytes:
                     raise ValueError("LS-PrePost RBDOUT CSV input exceeds 256 MiB")
             elif bounded_ascii:
-                if source.name == "spcforc":
+                if source.name in ASCII_FORCE_MOTION:
+                    from .domain.results import ascii_force_motion
+
+                    reader = ascii_force_motion
+                elif source.name == "spcforc":
                     from .domain.results import ascii_spcforc
 
                     reader = ascii_spcforc
@@ -212,7 +225,7 @@ class ResultsTargetTools:
         return result
 
     def _database_source(self, path: str, parameters: dict | None = None) -> Path:
-        """Confine explicit ASCII glstat/matsum/nodout/sleout/spcforc/rcforc/secforc or a standard binout family.
+        """Confine explicit ASCII glstat/matsum/nodout/sleout/spcforc/rcforc/secforc/nodfor/rbdout or a standard binout family.
 
         Every binary shard/continuation passes the same allowed-root check. ASCII never
         opens companions or silently substitutes a sibling binout for the requested file.
@@ -232,7 +245,7 @@ class ResultsTargetTools:
             return source
         if not SHARD.fullmatch(source.name):
             raise ValueError("extract_database reads binout files (binout or binoutNNNN); ASCII "
-                             f"input is limited to glstat/matsum/nodout/sleout/spcforc/rcforc/secforc: {source.name}")
+                             f"input is limited to glstat/matsum/nodout/sleout/spcforc/rcforc/secforc/nodfor/rbdout: {source.name}")
         for shard in shards(source):
             for file in lasso_reads(shard):
                 self.settings.input_path(str(file))
@@ -269,6 +282,10 @@ class ResultsTargetTools:
         export_csv = parameters.get("source_kind") == "lspp_csv_export"
         if export_csv:
             from .domain.results.lspp_rbdout_csv import read
+
+            curve = read(source, parameters["component"])
+        elif source.name in ASCII_FORCE_MOTION:
+            from .domain.results.ascii_force_motion import read
 
             curve = read(source, parameters["component"])
         elif source.name == "glstat":
@@ -315,6 +332,8 @@ class ResultsTargetTools:
             values = [row if isinstance(row, list) else [row] for row in values]
         columns, headers = self._columns(ids, values, parameters["entity_ids"], parameters["component"],
                                          entity_metadata)
+        if entity_metadata.get("scope") == "nodal_force_group_member":
+            entity_metadata = {**entity_metadata, "selected_set_ids": [tag[0] for _, _, tag in columns]}
         if len(times) * max(1, len(columns)) > MAX_ROWS:
             raise ValueError("Curve exceeds one million rows; select entity_ids or a narrower branch")
         output = directory / "database.csv"
@@ -365,8 +384,8 @@ class ResultsTargetTools:
 
         Stored IDs need not be unique: RCFORC writes each interface twice (``side`` 0 = secondary,
         1 = main) under one ID. Columns are therefore addressed by stored position, never by an
-        ID-keyed map; repeated IDs add a ``side`` column (or the stored ``column`` index when the
-        database has no side metadata) so no two CSV series share a key."""
+        ID-keyed map. ASCII NODFOR nodes use an additional ``set_id`` key, including unique nodes.
+        Other repeated IDs add a ``side`` column or the stored ``column`` index."""
         if ids is None:
             if entity_ids is not None:
                 raise ValueError(f"{component!r} is a scalar database column; it has no entity IDs")
@@ -380,7 +399,14 @@ class ResultsTargetTools:
                              "inspect the branch before extraction")
         stored = [int(i) for i in ids]
         side = metadata.get("side")
-        if isinstance(side, list) and len(side) == len(stored) and len(set(zip(stored, side))) == len(stored):
+        if metadata.get("scope") == "nodal_force_group_member":
+            sets = metadata.get("set_ids")
+            if (not isinstance(sets, list) or len(sets) != len(stored)
+                    or any(type(i) is not int or i < 1 for i in sets)
+                    or len(set(zip(stored, sets))) != len(stored)):
+                raise ValueError("NODFOR node and set IDs must form complete unique pairs")
+            key, tags = ["set_id"], [(i,) for i in sets]
+        elif isinstance(side, list) and len(side) == len(stored) and len(set(zip(stored, side))) == len(stored):
             key, tags = ["side"], [(int(s),) for s in side]
         elif len(set(stored)) == len(stored):
             key, tags = [], [()] * len(stored)
