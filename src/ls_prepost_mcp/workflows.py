@@ -6,6 +6,7 @@ import re
 import uuid
 from pathlib import Path
 
+from .automation.recorded_recipes import RecordingRecipeTools
 from .core.contracts import JobResult
 from .jobs import atomic_json, check_artifact, now
 from .operation_registry import GUI_ACTIONS as GUI_ACTIONS
@@ -135,7 +136,7 @@ def restore_recording_links(step, links, positions, target_position):
             target[path[-1]] = binding
 
 
-class WorkflowTools:
+class WorkflowTools(RecordingRecipeTools):
     def _recording_workflow_scope(self, session_id, workflow_id, begin):
         """Prevent compiling a recording before its workflow gate annotations arrive."""
         if not session_id or not re.fullmatch(r"[a-f0-9]{32}", session_id):

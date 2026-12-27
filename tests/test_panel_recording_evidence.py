@@ -1,0 +1,138 @@
+"""A05, A07, A08. Offline integrity and numerical checks of owned 4.13 native jobs."""
+
+import hashlib
+import json
+import math
+from pathlib import Path
+from types import SimpleNamespace
+from uuid import UUID
+
+from ls_prepost_mcp.automation.recipes import validate_parameters
+from ls_prepost_mcp.automation.recorded_recipes import _convert
+from ls_prepost_mcp.config import Settings
+from ls_prepost_mcp.core.script_parameters import render_cfile
+from ls_prepost_mcp.native_macros import compile_macro
+from ls_prepost_mcp.service import Service
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = (ROOT / "docs/decisions/evidence/a07-panel-recording/observations.json").read_bytes()
+DATA = json.loads(RAW)
+MODEL = (ROOT / "examples/native/part_sets/panels.k").read_bytes().replace(b"\r\n", b"\n")
+RECORDING = (
+    b"top\r\nshad\r\nmeasure axes set 0\r\nmeasure scalefactor 1\r\n"
+    b"measure dist N11 N23\r\nmeasure dist N37 N11\r\n"
+)
+SOURCE = """*lsprepost macro command file
+*macro begin unused
+measure dist N23 N37
+*macro end
+*macro begin inspect
+parameter mstart 11
+parameter mend 23
+parameter mlabel "panel original"
+measure axes set 0
+measure scalefactor 1
+measure dist N&mstart N&{mend}
+*macro end
+"""
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def assert_distance(row, start, end):
+    # Independent six-node fixture, without reading stored expected values from the job.
+    points = {11: (-1, 0, 2), 23: (0, 0, 2), 37: (0, 1, 2), 41: (-1, 1, 2), 53: (1, 0, 2), 67: (1, 1, 2)}
+    delta = [b - a for a, b in zip(points[start], points[end], strict=True)]
+    assert [row[k] for k in ("dx", "dy", "dz")] == delta
+    assert math.isclose(row["distance"], math.dist(points[start], points[end]), rel_tol=1e-5)
+
+
+def test_actual_jobs_use_one_model_and_distinct_receipts():
+    assert sha(RAW.replace(b"\r\n", b"\n")) == "05dc2c12462226a6f07afb2975c82749f9103ad50ec86dc19b552440be6d856b"
+    assert DATA["version"] == "4.13.0.1"
+    assert DATA["executable_sha256"] == "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414"
+    assert sha(MODEL) == DATA["model_sha256_lf"]
+    assert sha(MODEL.replace(b"\n", b"\r\n")) == DATA["model_sha256"]
+    for path, digest in DATA["source_sha256_lf"].items():
+        assert sha((ROOT / path).read_bytes().replace(b"\r\n", b"\n")) == digest
+    cap, session = DATA["recording"], DATA["session"]
+    assert cap["session_id"] == session["session_id"]
+    assert (session["engine_transport"], session["state"], session["process_alive"]) == (
+        "win32",
+        "closed",
+        False,
+    )
+    jobs = DATA["macro"] + DATA["recipe"] + cap["trials"] + cap["conversions"]
+    assert len(jobs) == len({row["job_id"] for row in jobs}) == 9
+
+
+def test_compiled_and_real_panel_paths_remain_distinct():
+    for key, end in [("macro", 37), ("recipe", 53)]:
+        batch, session = DATA[key]
+        assert (batch["context"], session["context"]) == ("batch", "session")
+        assert batch["contract_sha256"] == session["contract_sha256"]
+        assert batch["measurements"] == session["measurements"]
+        assert_distance(*batch["measurements"], 11, end)
+    for row in DATA["macro"]:
+        assert row["transport"] == "compiled_cfile" and row["source_sha256"] == sha(SOURCE.encode())
+        assert row["parameters"] == dict(mstart=11, mend=37, mlabel="panel bound")
+        code, _, meta = compile_macro(SOURCE, dict(mend=37, mlabel="panel bound"), "inspect")
+        assert row["parameters"] == meta["parameters"] and row["selected"] == meta["name"] == "inspect"
+        assert row["blocks"] == meta["available_macros"] == ["unused", "inspect"]
+        assert "measure dist N11 N37" in code and "measure dist N23 N37" not in code
+    failed, passed = DATA["panel"]["e1"], DATA["panel"]["e2"]
+    assert failed["status"] == "rejected" and "not open" in failed["reason"]
+    assert "output_sha256" not in failed and failed["output"] == "absolute"
+    assert passed["status"] == "succeeded" and passed["output"] == "selected.k"
+    assert (passed["checked_nodes"], passed["checked_shells"]) == (6, 2)
+    assert failed["correlated_receipt_sha256"] != passed["correlated_receipt_sha256"]
+    for row in (failed, passed):
+        assert row["model_sha256"] == DATA["model_sha256"]
+        assert row["source_sha256"] != row["instrumented_mac_sha256"]
+        assert row["controls"] == dict(listbox=10609, exec_button=10615)
+        assert row["blocks"] == ["M0Export", "ZUnused"] and row["selected"] == "M0Export"
+        assert_distance(*row["measurements"], 11, 37)
+
+
+def test_reconstruct_recording_and_reviewed_candidates_without_native(tmp_path, monkeypatch):
+    cap = DATA["recording"]
+    assert cap["managed_steps"] == 0 and cap["native_bytes"] == len(RECORDING) == 98
+    assert cap["source_sha256"] == sha(RECORDING)
+    service = Service(Settings(tmp_path))
+    for expected in cap["conversions"]:
+        extra = expected["label"] == "unknown"
+        raw = RECORDING + (b"genselect clear\r\n" if extra else b"")
+        template, schema, audit = _convert(raw, None)
+        assert audit["removed_view_lines"] == expected["removed_view_lines"] == [1, 2]
+        assert audit["unverified_lines"] == expected["unverified_lines"] == ([7] if extra else [])
+        assert audit["bindings"] == expected["bindings"] == [
+            dict(line=5, field=k, name=k) for k in ("start_id", "end_id")
+        ]
+        assert render_cfile(template, validate_parameters(schema, {})).encode() == raw[11:]
+        # The candidate name and ID are part of both the frozen YAML and review digest.
+        fixed = UUID(hex=expected["job_id"])
+        monkeypatch.setattr("ls_prepost_mcp.jobs.uuid", SimpleNamespace(uuid4=lambda: fixed))
+        path = tmp_path / ("unknown.cfile" if extra else "native.cfile")
+        path.write_bytes(raw)
+        result = service.record_to_recipe(str(path), expected_counts={"nodes": 6, "elements": 2})
+        assert result["data"]["executed"] is False and result["data"]["replay_status"] == "unverified"
+        assert result["data"]["review_sha256"] == expected["review_sha256"]
+        assert {Path(a["path"]).name: a["sha256"] for a in result["artifacts"]} == expected["artifact_sha256"]
+
+
+def test_raw_command_replay_uses_the_recorded_parameters_and_second_control():
+    cap = DATA["recording"]
+    trials = cap["trials"]
+    reviews = {c["label"]: c["review_sha256"] for c in cap["conversions"]}
+    assert set(reviews) == {"captured", "unknown"}
+    assert len({t["process_id"] for t in trials}) == len({t["contract_sha256"] for t in trials}) == 3
+    for row, (a, b), unknown in zip(trials, [(11, 23), (37, 53), (53, 41)], [False, False, True], strict=True):
+        assert row["parameters"] == dict(start_id=a, end_id=b)
+        assert row["context"] == "batch" and row["native_returncode"] == 0
+        assert row["review_sha256"] == reviews["unknown" if unknown else "captured"]
+        assert row["unknown_echoed"] is unknown
+        measured, fixed = row["measurements"]
+        assert_distance(measured, a, b)
+        assert_distance(fixed, 37, 11)

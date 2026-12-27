@@ -1,0 +1,322 @@
+{
+  "version": "4.13.0.1",
+  "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+  "model_sha256_lf": "bb9a077c809e52c1025a7c2c8ff2d34d121c4e8efe053506eda95beff04cb91d",
+  "model_sha256": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+  "session": {
+    "session_id": "b8b45a962f9f4f17961c8471822e53ae",
+    "pid": 13768,
+    "state": "closed",
+    "process_alive": false,
+    "engine_transport": "win32"
+  },
+  "macro": [
+    {
+      "job_id": "4d066cb4682a4705813d8e8027dfdd45",
+      "context": "batch",
+      "contract_sha256": "253b1bdf00d8a2b87c88c861440d980c7cdabbf16895faf26c9b3bb5b925e652",
+      "echo_sha256": "89d9415d976afa20f372cc15e4d3c26038ec4d3aa58e1e6b0c248a3bb45d0874",
+      "measurements": [
+        {
+          "dx": 1.0,
+          "dy": 1.0,
+          "dz": 0.0,
+          "distance": 1.41421
+        }
+      ],
+      "transport": "compiled_cfile",
+      "source_sha256": "6ee164f85e9a44b93e5c063b0c8b5f0d47714eb16beff3384f15284523832907",
+      "selected": "inspect",
+      "blocks": [
+        "unused",
+        "inspect"
+      ],
+      "parameters": {
+        "mstart": 11,
+        "mend": 37,
+        "mlabel": "panel bound"
+      }
+    },
+    {
+      "job_id": "def2fdb34f914b8bb02e49fee835bbf2",
+      "context": "session",
+      "contract_sha256": "253b1bdf00d8a2b87c88c861440d980c7cdabbf16895faf26c9b3bb5b925e652",
+      "echo_sha256": "7d5faa6580ae681c7d15f77e26cd4caeac71607180b64635ea508434e5b137b0",
+      "measurements": [
+        {
+          "dx": 1.0,
+          "dy": 1.0,
+          "dz": 0.0,
+          "distance": 1.41421
+        }
+      ],
+      "transport": "compiled_cfile",
+      "source_sha256": "6ee164f85e9a44b93e5c063b0c8b5f0d47714eb16beff3384f15284523832907",
+      "selected": "inspect",
+      "blocks": [
+        "unused",
+        "inspect"
+      ],
+      "parameters": {
+        "mstart": 11,
+        "mend": 37,
+        "mlabel": "panel bound"
+      }
+    }
+  ],
+  "recipe": [
+    {
+      "job_id": "722c8c1f3fc14de89d3d1db82ab09555",
+      "context": "batch",
+      "contract_sha256": "6b86f5b225eedd9cdb924edab2213453a85872a20d006a8a19f184ce31d49d47",
+      "echo_sha256": "b4deb560ae12afb2f009841ced5d665db5ece895d3eeaf3e4756117bfada9647",
+      "measurements": [
+        {
+          "dx": 2.0,
+          "dy": 0.0,
+          "dz": 0.0,
+          "distance": 2.0
+        }
+      ],
+      "definition_sha256": "c9e85d7252209c57c736525472da021f1a2071e44840e582e0e82b21d46f5a48",
+      "template_sha256": "81596221032828cc2b9bbd9833ae46cf59e89a90c6c3c18f1a4bff863feb3881"
+    },
+    {
+      "job_id": "4bc444bfce7341f7af2a5f461e933b09",
+      "context": "session",
+      "contract_sha256": "6b86f5b225eedd9cdb924edab2213453a85872a20d006a8a19f184ce31d49d47",
+      "echo_sha256": "82fda3cb55851773b3f501fe3565d9942f549b8b62f9181b7f62d8166a47a866",
+      "measurements": [
+        {
+          "dx": 2.0,
+          "dy": 0.0,
+          "dz": 0.0,
+          "distance": 2.0
+        }
+      ],
+      "definition_sha256": "c9e85d7252209c57c736525472da021f1a2071e44840e582e0e82b21d46f5a48",
+      "template_sha256": "81596221032828cc2b9bbd9833ae46cf59e89a90c6c3c18f1a4bff863feb3881"
+    }
+  ],
+  "panel": {
+    "e1": {
+      "source_sha256": "afef86050230145f4a4207228964a8412a395a6f28185b2f40d6b1e8c72607ef",
+      "instrumented_mac_sha256": "9f3e206b52bd62ea81253c6ece57b8047d400fc29ea1e2339536ec11b719dc9e",
+      "model_sha256": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+      "log_sha256": "e53bb0978327e02092d7c146d2bdd7c5881ac13af3cf5cc1ac14cfc5b18d1f61",
+      "correlated_receipt_sha256": "47cfa2f39604e0a6c22a6d0784f8a541ff8caa3d201415f1b2d6ef434c9ec128",
+      "controls": {
+        "listbox": 10609,
+        "exec_button": 10615
+      },
+      "selected": "M0Export",
+      "blocks": [
+        "M0Export",
+        "ZUnused"
+      ],
+      "measurements": [
+        {
+          "dx": 1.0,
+          "dy": 1.0,
+          "dz": 0.0,
+          "distance": 1.41421
+        }
+      ],
+      "status": "rejected",
+      "reason": "Output file templsppfile_<absolute path> not open",
+      "output": "absolute"
+    },
+    "e2": {
+      "source_sha256": "94cb79168cbd78f541077e93a3aae39161ab4793154a9d5831b210635d102faa",
+      "instrumented_mac_sha256": "29e5c161bc5bf7669ab50869f46fd23293b01b1ddb7867d16e03cf6ca8f1acdd",
+      "model_sha256": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+      "log_sha256": "f2ce54bef209450552157a082016a8d2125abacfef9912d3f8ed8c50e8510633",
+      "correlated_receipt_sha256": "38542dc85fad9e652ba818caaf86a0a87c92f7724923072358d2738232a81014",
+      "controls": {
+        "listbox": 10609,
+        "exec_button": 10615
+      },
+      "selected": "M0Export",
+      "blocks": [
+        "M0Export",
+        "ZUnused"
+      ],
+      "measurements": [
+        {
+          "dx": 1.0,
+          "dy": 1.0,
+          "dz": 0.0,
+          "distance": 1.41421
+        }
+      ],
+      "status": "succeeded",
+      "output": "selected.k",
+      "output_sha256": "9af2e5d44dc0dd860a054685404f64fdabc5682427f7bfd1005a0accc2912ae0",
+      "checked_nodes": 6,
+      "checked_shells": 2
+    }
+  },
+  "recording": {
+    "id": "f82b916e25424f45b9d0dc4fbb1e7506",
+    "session_id": "b8b45a962f9f4f17961c8471822e53ae",
+    "source_sha256": "d8050568859c3df36eb596f872c063f58bf8292905596a37849eaaadb49d46ef",
+    "native_bytes": 98,
+    "managed_steps": 0,
+    "conversions": [
+      {
+        "label": "captured",
+        "job_id": "7deafd1907c747cbb05f55d38c8bcb69",
+        "bindings": [
+          {
+            "line": 5,
+            "field": "start_id",
+            "name": "start_id"
+          },
+          {
+            "line": 5,
+            "field": "end_id",
+            "name": "end_id"
+          }
+        ],
+        "removed_view_lines": [
+          1,
+          2
+        ],
+        "unverified_lines": [],
+        "artifact_sha256": {
+          "source.cfile": "d8050568859c3df36eb596f872c063f58bf8292905596a37849eaaadb49d46ef",
+          "template.cfile": "8db2b6388e2d7c8bd0bfd747c332e797cfbb8a70eaaaa7afb3606d2a3f0cd285",
+          "recipe.yaml": "29902789590c4b614bc94743339c9307018d0df9bd66def7d14adfff45f15c65",
+          "audit.json": "1588418950ecee931ceaf61cf4cf43c0d906b8c90631a1707edf972686f8013e",
+          "test_recording_l2.py": "d5698be613a02accef14e6391dd04f7794c05efc7433e8efdbc756898e1bba2f"
+        },
+        "review_sha256": "c64b7904b1c934147b91c96c8903a512b2282eee73e0707e44de1b9c007ad631"
+      },
+      {
+        "label": "unknown",
+        "job_id": "0e5c368938024327a21405b3c4ed5b17",
+        "bindings": [
+          {
+            "line": 5,
+            "field": "start_id",
+            "name": "start_id"
+          },
+          {
+            "line": 5,
+            "field": "end_id",
+            "name": "end_id"
+          }
+        ],
+        "removed_view_lines": [
+          1,
+          2
+        ],
+        "unverified_lines": [
+          7
+        ],
+        "artifact_sha256": {
+          "source.cfile": "0ef3787cde01b4640d6cd9162b465ee89bfbc697dc80fe91f9a93a7e9bf80d14",
+          "template.cfile": "12d7b0758a9f4906ddeda3305ee77456b2d16c0cd0756ba8d9550bfeb099d2de",
+          "recipe.yaml": "518d20e2b9d3e3cc3cd81456e3007392dd28330c06d3bf3cf2cbda568c934027",
+          "audit.json": "837b3c61391fb72ab2e89964022fc0e9fc9293a60b9bc4655bf465b06498db4f",
+          "test_recording_l2.py": "d5698be613a02accef14e6391dd04f7794c05efc7433e8efdbc756898e1bba2f"
+        },
+        "review_sha256": "a9039e810a573e83a5a422a806a912af3281c4a320dc84d11fc066bb3bad1b64"
+      }
+    ],
+    "trials": [
+      {
+        "job_id": "7048557d01a444bba1060343ee4d7972",
+        "context": "batch",
+        "contract_sha256": "15b56c948910e2c7e7194637e655b839738cc56f3cbd6cdfa93480bc328f6629",
+        "echo_sha256": "5d04a47987aca55beea05b4cbcfd6da3bb17f202c31383200ba5fd1e45e1e02a",
+        "measurements": [
+          {
+            "dx": 1.0,
+            "dy": 0.0,
+            "dz": 0.0,
+            "distance": 1.0
+          },
+          {
+            "dx": -1.0,
+            "dy": -1.0,
+            "dz": 0.0,
+            "distance": 1.41421
+          }
+        ],
+        "parameters": {
+          "start_id": 11,
+          "end_id": 23
+        },
+        "process_id": 26656,
+        "native_returncode": 0,
+        "label": "captured",
+        "review_sha256": "c64b7904b1c934147b91c96c8903a512b2282eee73e0707e44de1b9c007ad631",
+        "unknown_echoed": false
+      },
+      {
+        "job_id": "8de290209ce54051a84cc761299cbd55",
+        "context": "batch",
+        "contract_sha256": "2e5c51dd9c0f78661f7a5ba4714b6389dd5e3195f13eae4520be9aa5bf0eb194",
+        "echo_sha256": "ab81b537658f1d2ff60d40cf33dfeb3cc4b2db7ad441c222164351168a12eb43",
+        "measurements": [
+          {
+            "dx": 1.0,
+            "dy": -1.0,
+            "dz": 0.0,
+            "distance": 1.41421
+          },
+          {
+            "dx": -1.0,
+            "dy": -1.0,
+            "dz": 0.0,
+            "distance": 1.41421
+          }
+        ],
+        "parameters": {
+          "start_id": 37,
+          "end_id": 53
+        },
+        "process_id": 16332,
+        "native_returncode": 0,
+        "label": "captured",
+        "review_sha256": "c64b7904b1c934147b91c96c8903a512b2282eee73e0707e44de1b9c007ad631",
+        "unknown_echoed": false
+      },
+      {
+        "job_id": "291594ea50d64e13bc7682603293ff6a",
+        "context": "batch",
+        "contract_sha256": "614d5c976d5e51fa3a4bd67011c08d5ba0a349332b2141a2aabc8f1101a779ce",
+        "echo_sha256": "7208728d6135f080ab7b686b0f4be3b4e2c3b41f23a6d5c8c4beb0aa91e02731",
+        "measurements": [
+          {
+            "dx": -2.0,
+            "dy": 1.0,
+            "dz": 0.0,
+            "distance": 2.23607
+          },
+          {
+            "dx": -1.0,
+            "dy": -1.0,
+            "dz": 0.0,
+            "distance": 1.41421
+          }
+        ],
+        "parameters": {
+          "start_id": 53,
+          "end_id": 41
+        },
+        "process_id": 27756,
+        "native_returncode": 0,
+        "label": "unknown",
+        "review_sha256": "a9039e810a573e83a5a422a806a912af3281c4a320dc84d11fc066bb3bad1b64",
+        "unknown_echoed": true
+      }
+    ]
+  },
+  "source_sha256_lf": {
+    "src/ls_prepost_mcp/automation/recorded_recipes.py": "e7abe0e1cf80e7db906ff1f8ffea916ec799e049a987177080462b2189470a7e",
+    "src/ls_prepost_mcp/native_macros.py": "a43735803d757b843e1929b53285acf42dd526336ed621cd1ec71b29bc022eec",
+    "tools/experiments/macro_probe.py": "9ef49197a5e6860433c68e3066e3f6669b6dfa007f96739a6e9b2f433254da8f"
+  }
+}
