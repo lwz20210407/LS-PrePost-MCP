@@ -12,7 +12,7 @@
 | `check_gui_keywords` | P09 | session_id*: string |
 | `check_gui_shell_quality` | P09 | session_id*: string; thresholds*: object; units*: string |
 | `check_gui_solid_quality` | P09 | session_id*: string; checks*: array; units*: string; capture_failed_ids: boolean |
-| `check_model` | P09, P12 | model*: string; thresholds: union/ref; coincident_tolerance: union/ref; include_mesh: boolean; contact_geometry: union/ref |
+| `check_model` | P09, P12 | model*: string; thresholds: union/ref; coincident_tolerance: union/ref; include_mesh: boolean; contact_geometry: union/ref; native_contact: boolean |
 | `checkpoint_gui_session` | P11 | session_id*: string |
 | `close_gui_session` | I08 | session_id*: string; save_checkpoint: boolean |
 | `combine_gui_selections` | G03 | session_id*: string; entity_type*: string; left_ids*: array; right_ids*: array; operation: string |
@@ -132,7 +132,7 @@
 | `reset_gui_session` | I08 | session_id*: string; save_checkpoint: boolean |
 | `restart_gui_session` | I08 | session_id*: string |
 | `restore_gui_checkpoint` | I08 | session_id*: string; path: union/ref; expected_empty: union/ref |
-| `result_info` | Q01 | path*: string; native_check: boolean |
+| `result_info` | Q01 | path*: string; native_check: boolean; native_scope: string |
 | `reverse_gui_shell_normals` | P08 | session_id*: string; units*: string; shell_ids: union/ref |
 | `rotate_gui_nodes` | P08 | session_id*: string; node_ids*: array; axis*: string; angle*: number; center*: array; units*: string |
 | `rotate_mesh_nodes` | P08 | model*: string; node_ids*: array; axis*: string; angle*: number; center*: array; units*: string |

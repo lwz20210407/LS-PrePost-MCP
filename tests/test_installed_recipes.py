@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from ls_prepost_mcp.automation.recipes import ROOT
+from ls_prepost_mcp.automation.recipes import ROOT, load_recipe
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.contracts import JobResult
 from ls_prepost_mcp.jobs import fingerprint
@@ -104,11 +104,22 @@ def test_no_installation_keeps_bundled_and_legacy_queries(tmp_path, monkeypatch)
     monkeypatch.setattr(Settings, "native_executable", lambda *a: pytest.fail("must not probe"))
     service = Service(Settings(tmp_path))
     expected = {row["id"] for row in service.find_recipe(limit=50)}
-    catalog = {path.parent.name for path in ROOT.glob("*/recipe.yaml")}
+    catalog_files = list(ROOT.glob("*/recipe.yaml"))
+    catalog = {path.parent.name for path in catalog_files}
+    tasks = {load_recipe(path)[0].task_id for path in catalog_files} | {"P03", "P10"}
     assert len(expected) >= 30 and expected <= catalog
     with pytest.warns(RuntimeWarning, match="not configured"):
         found = service.find_recipe(include_candidates=True, limit=50)
-        bundled = [row for row in found if not row["id"].startswith("model:")]
+        # The global ID-ordered page also contains host keyword recipes. Check
+        # its exact contents and independently cover the entire catalog by task.
+        all_rows = []
+        for task in sorted(tasks):
+            rows = service.find_recipe(task_id=task, include_candidates=True, limit=50)
+            assert rows and len(rows) < 50 and all(row["task_id"] == task for row in rows)
+            all_rows.extend(rows)
+        assert len({row["id"] for row in all_rows}) == len(all_rows)
+        assert found == sorted(all_rows, key=lambda row: row["id"])[:50]
+        bundled = [row for row in all_rows if not row["id"].startswith("model:")]
         assert len(bundled) == len(catalog)
         assert {row["id"] for row in bundled} == catalog
         assert {row["id"] for row in bundled if row["tier"] == "T2"} == expected

@@ -19,7 +19,14 @@ from ls_prepost_mcp.jobs import atomic_json, fingerprint
 from ls_prepost_mcp.native import commands as nc
 from ls_prepost_mcp.service import Service
 
-FAMILIES = ("parts", "nodes")
+FAMILIES = ("parts", "nodes", "eroding", "part_sets", "segment_sets")
+FORMS = {
+    "nodes": ("node_set", "master_part", 1, 1, 4, 3, 17),
+    "parts": ("slave_part", "master_part", 2, 1, 3, 3, 19),
+    "eroding": ("slave_part", "master_part", 2, 1, 3, 3, 19),
+    "part_sets": ("slave_part_set", "master_part_set", 1, 2, 2, 2, 19),
+    "segment_sets": ("slave_segment_set", "master_segment_set", 1, 2, 0, 0, 19),
+}
 RENUMBER = [dict(op="renumber", kind="part", mapping={"1": 21, "2": 42})]
 TRANSLATE = [dict(op="transform_nodes", selector=dict(entity_type="node", predicate=dict(kind="parts", ids=[42])),
                   translate=[0, 0, -1.4])]
@@ -32,6 +39,16 @@ def inputs(kind):
     action = fixed.contact("nodes" if kind == "nodes" else "surface")
     action.update(a=dict(node_set=31) if kind == "nodes" else dict(part=42), b=dict(part=21))
     params = dict(node_set=31, master_part=21) if kind == "nodes" else dict(slave_part=42, master_part=21)
+    if kind == "eroding":
+        action.update(recipe="eroding_surface_to_surface")
+    if kind in ("part_sets", "segment_sets"):
+        set_kind = "part" if kind == "part_sets" else "segment"
+        key_a, key_b = FORMS[kind][:2]
+        for sid, pid in ((71, 42), (83, 21)):
+            members = dict(ids=[pid]) if set_kind == "part" else dict(select=dict(parts=[pid]))
+            actions.append(dict(op="create_set", kind=set_kind, sid=sid, **members))
+        action.update(a={set_kind + "_set": 71}, b={set_kind + "_set": 83})
+        params = {key_a: 71, key_b: 83}
     return "contact_check_" + kind, params, [*actions, action]
 
 
@@ -47,15 +64,20 @@ def script(kind):
 @pytest.mark.parametrize("kind", FAMILIES)
 def test_contact_recipe_reproduces_reviewed_program_and_rejects_unknown_ids_before_execution(tmp_path, kind, monkeypatch):
     recipe, params, _ = inputs(kind)
-    old = "nodes" if kind == "nodes" else "surface"
     _, template, *_ = load_recipe(ROOT / recipe / "recipe.yaml")
-    original = dict(node_set=1, master_part=1) if kind == "nodes" else dict(slave_part=2, master_part=1)
-    assert render_cfile(template, original).splitlines() == [*c.SETUP, fixed.CHECKS[old]]
+    key_a, key_b, a, b, ta, tb, code = FORMS[kind]
+    original = {key_a: a, key_b: b}
+    command = f"inipene check contact {a} {b} {ta} {tb} 0 0 1 1 2 0 1 {code} 0 1.025 0 -1 0 0 0 0 1"
+    if kind in ("nodes", "parts"):
+        assert command == fixed.CHECKS["nodes" if kind == "nodes" else "surface"]
+    assert render_cfile(template, original).splitlines() == [*c.SETUP, command]
+    assert c.recipe_for(c.FAMILIES[recipe].keyword, ta, tb) == (recipe, key_a, key_b)
     service = Service(Settings(tmp_path))
     row, = service.find_recipe(recipe, task_id="P06", include_candidates=True, limit=1)
     assert row["reference"] == recipe
     monkeypatch.setattr(service, "run_script", lambda *a, **kw: pytest.fail("Preflight must reject"))
-    for values in (dict(params, fix=True), {}, *(dict(params, master_part=v) for v in (False, 0, "1", -1, 1.1))):
+    bad = [dict(params, **{key: v}) for key in (key_a, key_b) for v in (False, 0, "1", -1, 1.1)]
+    for values in (dict(params, fix=True), {}, *bad):
         with pytest.raises(ValueError):
             service.run_recipe(recipe, values, model="unopened.k")
     for options in (dict(launch_mode="runc"), dict(file_type="d3plot"), dict(session_id="invalid")):
@@ -149,7 +171,14 @@ def test_preflight_is_bound_to_both_sides_and_recognizes_non_fixture_ids(tmp_pat
         assert plan.host["complete"] and plan.counts == dict(nodes=77, elements=24, states=1)
         assert sorted(v["node"] for v in plan.host["candidates"]) == (fixed.NODES if shifted else [])
         assert set(fixed.NODES) <= plan.slave and 38 in plan.master and model.read_bytes() == raw
-    for changed in (dict(params, master_part=22), dict(params, **{next(iter(params)): 30})):
+        if kind != "nodes":
+            assert plan.reverse_host["direction"] == "B_to_A" and not plan.reverse_host["complete"]
+            assert plan.reverse_host["coverage"] == dict(slave_nodes=50, nearest_feature_evaluated=18,
+                                                          unsearched_slave_nodes=32)
+            assert [v["node"] for v in plan.reverse_host["candidates"]] == ([38] if shifted else [])
+        else:
+            assert plan.reverse_host is None
+    for changed in (dict(params, **{key: 30}) for key in params):
         _, template, *_ = load_recipe(ROOT / recipe / "recipe.yaml")
         with pytest.raises(ValueError, match="IDs"):
             c.prepare(service, recipe, str(model), changed, render_cfile(template, changed))
@@ -242,12 +271,14 @@ def test_contact_recipe_serial_count_then_positive_only_dump(tmp_path, models, m
         assert all(a.verification == "unverified" for a in result.artifacts)
 
 
-async def exercise(root, kind, executable):
+async def exercise(root, kind, executable, *, via_check=False):
     work = root / "work"
     work.mkdir()
     source = work / "input.k"
     source.write_bytes(fixture())
-    profile = "full" if kind == "parts" else "compact"
+    profile = "full" if kind in ("parts", "eroding", "segment_sets") else "compact"
+    if via_check:
+        profile = "compact" if profile == "full" else "full"
     recipe, params, items = inputs(kind)
     async with connect(work, profile, executable) as session:
         found, = await call(session, profile, "find_recipe", query=recipe, task_id="P06", limit=1, include_candidates=True)
@@ -260,24 +291,44 @@ async def exercise(root, kind, executable):
         for shifted, result in enumerate((base, moved)):
             path = Path(result["data"]["main"])
             raw = path.read_bytes()
-            reply = await call(session, profile, "run_recipe", recipe=recipe, model=str(path), parameters=params)
+            if via_check:
+                reply = await call(session, profile, "check_model", model=str(path), native_contact=True)
+            else:
+                reply = await call(session, profile, "run_recipe", recipe=recipe, model=str(path), parameters=params)
             atomic_json(root / ("overlap.json" if shifted else "gap.json"), reply)
             job = JobResult.model_validate(reply)
             assert job.execution_accepted, job.error
             assert job.check_status == ("failed" if shifted else "passed")
             row = job.data["contact_check"]
             assert row["model_sha256"] == hashlib.sha256(raw).hexdigest() and path.read_bytes() == raw
-            assert row["native_count"] == (9 + int(kind == "parts") if shifted else 0)
+            assert row["native_count"] == (9 + int(kind != "nodes") if shifted else 0)
             assert row["host"]["complete"] and len(row["passes"]) == 1 + shifted
             assert not row["comparison_a_to_b"]["host_only"] and not row["comparison_a_to_b"]["native_only"]
             assert row["max_depth"] == pytest.approx(.4 if shifted else 0., abs=1.1e-5)
             assert sorted(n["node"] for n in row["nodes"] if n["side"] == "A") == (fixed.NODES if shifted else [])
-            assert [n["node"] for n in row["nodes"] if n["side"] == "B"] == ([38] if shifted and kind == "parts" else [])
+            assert [n["node"] for n in row["nodes"] if n["side"] == "B"] == ([38] if shifted and kind != "nodes" else [])
+            if kind != "nodes":
+                reverse = row["comparison_b_to_a"]
+                assert reverse["complete"] is False and reverse["native_count"] == shifted
+                assert "native_only" not in reverse and "host_only" not in reverse
+                assert row["host_b_to_a"]["coverage"]["unsearched_slave_nodes"] == 32
+                assert [v["node"] for v in reverse["matched"]] == ([38] if shifted else [])
+                assert all(abs(v["native_minus_host"]) <= 1.1e-5 for v in reverse["matched"])
+            else:
+                assert "host_b_to_a" not in row and "comparison_b_to_a" not in row
             for node in row["nodes"]:
                 z = .4 if node["side"] == "B" else -.4
                 assert node["depth"] == pytest.approx(.4, abs=1.1e-5)
                 assert node["vector"] == pytest.approx([0., 0., z], abs=1.1e-5)
-            assert json.loads((work / "jobs" / job.job_id / "recipe-result.json").read_bytes()) == reply
+            saved = json.loads((work / "jobs" / job.job_id / "recipe-result.json").read_bytes())
+            if via_check:
+                assert job.operation == "check_model" and job.data["ok"] == (shifted == 0)
+                assert job.data["mesh_checked"] and job.data["read_only"] and not job.data["errors"]
+                assert job.data["recipe"]["id"] == recipe and job.data["recipe"]["parameters"] == params
+                assert saved["operation"] == "run_recipe" and saved["data"]["contact_check"] == row
+                assert saved["evidence"] == reply["evidence"] and saved["artifacts"] == reply["artifacts"]
+            else:
+                assert saved == reply
             assert len(job.artifacts) == shifted
     assert source.read_bytes() == fixture()
 
@@ -285,12 +336,95 @@ async def exercise(root, kind, executable):
 @pytest.mark.native
 @pytest.mark.parametrize("kind", FAMILIES)
 def test_contact_check_native(pytestconfig, kind):
+    run_contact_case(pytestconfig, kind, via_check=False)
+
+
+@pytest.mark.native
+@pytest.mark.parametrize("kind", FAMILIES)
+def test_check_model_native_contact(pytestconfig, kind):
+    run_contact_case(pytestconfig, kind, via_check=True)
+
+
+def run_contact_case(pytestconfig, kind, *, via_check):
     if not pytestconfig.getoption("--run-native"):
         pytest.skip("P06 requires explicit --run-native")
     executable = pytestconfig.getoption("--native-executable")
     if not executable:
         unavailable = pytest.fail if pytestconfig.getoption("--native-strict") else pytest.skip
         unavailable("Use --native-executable")
-    root = pytestconfig._native_root / ("contact-check-" + kind)
+    root = pytestconfig._native_root / (("check-model-contact-" if via_check else "contact-check-") + kind)
     root.mkdir()
-    asyncio.run(exercise(root, kind, Path(executable)))
+    asyncio.run(exercise(root, kind, Path(executable), via_check=via_check))
+
+
+@pytest.mark.parametrize("fault", [None, "gap", "input_data", "stale", "model", "repeat"])
+def test_integrated_native_contact_results_are_bound_to_checked_input(tmp_path, models, monkeypatch, fault):
+    service = Service(Settings(tmp_path))
+    path = tmp_path / "input.k"
+    raw = models["parts"][int(fault not in ("gap", "stale"))]
+    path.write_bytes(raw)
+    monkeypatch.setattr(Settings, "native_executable", lambda self: Path(__file__).resolve())
+    calls = []
+
+    def execute(language, code, *, model, outputs, expected_counts):
+        assert language == "cfile" and Path(model) == path
+        calls.append(code)
+        return fake_native(service, path, code, outputs, expected_counts, fault)
+
+    monkeypatch.setattr(service, "run_script", execute)
+    baseline = service.check_model(str(path))
+    assert baseline == service.check_model(str(path), native_contact=False)
+    assert not calls
+    result = JobResult.model_validate(service.check_model(str(path), native_contact=True))
+    assert result.operation == "check_model"
+    assert result.data["references"] == baseline["data"]["references"]
+    assert len(calls) == (1 if fault in ("gap", "stale") else 2)
+    if fault not in (None, "gap"):
+        assert result.status == "failed" and result.error
+        assert result.data["ok"] is result.data["complete"] is False
+        assert "contact_check" not in result.data and result.check_status == "failed"
+        assert all(a.verification == "unverified" for a in result.artifacts)
+        return
+    assert result.execution_accepted, result.error
+    assert result.data["ok"] == (fault == "gap")
+    assert result.check_status == ("passed" if fault else "failed")
+    row = result.data["contact_check"]
+    assert result.data["recipe"]["parameters"] == inputs("parts")[1]
+    assert row["native_count"] == (0 if fault else 10)
+    assert row["side_counts"] == (dict(A=0, B=0) if fault else dict(A=9, B=1))
+    assert row["model_sha256"] == hashlib.sha256(raw).hexdigest() and raw == path.read_bytes()
+    assert row["read_only"] and not row["repair_performed"] and not row["solver_validated"]
+    assert len(result.evidence) == len(calls) and result.job_id == row["passes"][-1]["job_id"]
+
+
+@pytest.mark.parametrize("enabled", [None, 0, 1, "false", "true", {}, []])
+def test_native_contact_never_coerces_non_boolean_opt_in(tmp_path, monkeypatch, enabled):
+    service = Service(Settings(tmp_path))
+    path = tmp_path / "empty.k"
+    path.write_bytes(b"*KEYWORD\n*END\n")
+    monkeypatch.setattr(service, "run_recipe", lambda *a, **k: pytest.fail("unrequested launch"))
+    result = service.check_model(str(path), native_contact=enabled)
+    assert result["status"] == "failed" and "native_contact" in result["error"]["message"]
+
+
+def test_native_contact_only_runs_for_one_supported_form_with_checked_inputs(tmp_path, models, monkeypatch):
+    service = Service(Settings(tmp_path))
+    path = tmp_path / "input.k"
+    path.write_bytes(models["nodes"][0])
+    launches = []
+
+    def reject(recipe, parameters, **kwargs):
+        launches.append((recipe, parameters, kwargs))
+        raise ValueError("executable unavailable")
+
+    monkeypatch.setattr(service, "run_recipe", reject)
+    for other in ({"include_mesh": False}, {"contact_geometry": {"invalid": True}}):
+        assert service.check_model(str(path), native_contact=True, **other)["status"] == "failed"
+    assert not launches
+    result = service.check_model(str(path), native_contact=True)
+    assert launches == [(*inputs("nodes")[:2], dict(model=str(path), launch_mode="c"))]
+    assert result["status"] == "failed" and "executable unavailable" in result["error"]["message"]
+    assert "contact_check" not in result["data"]
+    path.write_bytes(fixture())
+    assert service.check_model(str(path), native_contact=True)["status"] == "failed"
+    assert len(launches) == 1

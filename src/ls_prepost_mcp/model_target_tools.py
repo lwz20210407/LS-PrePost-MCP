@@ -15,7 +15,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Literal
 
-from pydantic import StrictInt
+from pydantic import StrictBool, StrictInt
 
 from .core.contracts import Artifact, CheckResult, Identifier, JobResult, Selector
 from .jobs import atomic_json
@@ -91,7 +91,8 @@ class ModelTargetTools:
         return _result("model_info", "succeeded", data, scope="keyword deck and its includes")
 
     def check_model(self, model: str, thresholds: dict | None = None, coincident_tolerance: float | None = None,
-                    include_mesh: bool = True, contact_geometry: dict | None = None) -> dict:
+                    include_mesh: bool = True, contact_geometry: dict | None = None,
+                    native_contact: StrictBool = False) -> dict:
         """P09: includes, parameters, dangling/duplicate references, element quality against the given
         thresholds, coordinate round-off, free-format field widths and short prescribed-motion curves.
         Execution succeeds when the check ran; findings are reported as checks, not as a failure.
@@ -99,10 +100,19 @@ class ModelTargetTools:
         options may lower hard limits or set tolerance. It requires include_mesh=True and does
         not verify native Contact Check or add objective defects. Incomplete requested geometry
         makes data.complete false, with its own optional coverage check; all_blocks_read retains
-        keyword coverage semantics. Zero contacts is not_applicable/complete. None does no geometry work."""
+        keyword coverage semantics. Zero contacts is not_applicable/complete. None skips this estimate.
+
+        P06: native_contact=true explicitly runs headless LS-PrePost Contact Check for one supported
+        solid contact in a flat keyword file. Requires include_mesh. The contact card selects the
+        bundled recipe and both sides. Read data.contact_check for the count, node IDs and depths in
+        model units. A positive count fails the initial_penetrations check. Never repairs the model."""
         from .domain.model.operations import check_deck
 
         source = self._input(model)
+        if native_contact is not False:
+            from .automation.native_contact_audit import run
+
+            return run(self, source, native_contact, thresholds, coincident_tolerance, include_mesh, contact_geometry)
         try:
             with self._guard():
                 report = check_deck(str(source), thresholds=thresholds, coincident_tol=coincident_tolerance,
