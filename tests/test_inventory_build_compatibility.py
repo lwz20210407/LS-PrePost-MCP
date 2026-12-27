@@ -1,4 +1,4 @@
-"""Audit the first five-build inventory series, including failed jobs and title probes."""
+"""Audit both five-build inventory series, including failed jobs and title probes."""
 
 import hashlib
 import json
@@ -7,7 +7,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-from ls_prepost_mcp import inventory_program
+from ls_prepost_mcp import inventory_program, inventory_titles
 
 FOLDER = Path(__file__).resolve().parents[1] / "docs/decisions/evidence/q01-inventory"
 CASES = {"b": "bolt", "c": "synthetic", "s": "shell", "i": "solid-int", "p": "projectile"}
@@ -24,6 +24,7 @@ def load(filename, digest):
 FIRST = load("d27-first.json", "473f3904e3a98427c26613420e1ec1b28d1f5cc90b9df0ed916caf4d61a4d960")
 PROBES = load("d27-probes.json", "d82a9098b7310e8f54ea05777b878d8d8f1efdd5bc9f95505bb19d45457e9450")
 OLDER = load("mcp413.json", "64f9a0cc8b8d847e4bb1b9aaf46e8e039d80cb13f890e6ad24acba161f7597f6")["runs"]
+DIRECT = load("direct.json", "81d3e28251e5f6bf4388353f993265c279497245500af37731a2b72cce057a03")
 
 
 def check_jobs(runs):
@@ -104,3 +105,89 @@ def test_legacy_title_probe_and_missing_entry_point_are_not_direct_inventory_res
             assert row["checked_parts"] == parts[row["group"]]
             assert "titles.tsv" in row["sha256"]
     assert len(ids) == 116
+
+
+def test_direct_capture_is_separate_and_uses_the_recorded_inventory_sources():
+    assert DIRECT["capture"] == {
+        "head": "deaef99a682c7651efaa8f4e4de002248aa2d487",
+        "tree": "8ecbe4314c94ec60f701ddddaa307dddd5cf58b1",
+        "source_snapshot_sha256": "532aae9f53c17ed591fba30477e39aabe790ff95a7b5965ea950cf0bedba0011",
+        "source_count": 1110, "dirty": False,
+    }
+    assert DIRECT["d27_initial_sha256_lf"] == "473f3904e3a98427c26613420e1ec1b28d1f5cc90b9df0ed916caf4d61a4d960"
+    assert DIRECT["profiles"] == FIRST["profiles"] and DIRECT["samples"] == FIRST["samples"]
+    assert len(DIRECT["source_sha256_lf"]) == 10
+    for name, digest in DIRECT["source_sha256_lf"].items():
+        assert hashlib.sha256((FOLDER.parents[3] / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == digest
+    for version, profile in DIRECT["profiles"].items():
+        program = inventory_program.for_version(profile["version"])
+        assert hashlib.sha256(program.encode()).hexdigest() == DIRECT["script_sha256_lf"][version]
+    ids = check_jobs(DIRECT["runs"])
+    assert ids.isdisjoint(check_jobs(FIRST["runs"] | FIRST["failed"]))
+    assert ids.isdisjoint({r[k] for r in PROBES["records"] for k in ("prepared", "native")})
+    assert ids.isdisjoint({j for r in OLDER.values() for j in (r["reader_job"], r["native"]["job_id"])})
+
+
+def test_direct_titles_fix_only_the_confirmed_parts():
+    runs = DIRECT["runs"]
+    scl = hashlib.sha256(inventory_titles.SCL.encode("ascii")).hexdigest()
+    assert Counter(r["status"] for r in runs.values()) == {"succeeded": 20, "partial": 5}
+    for key, run in runs.items():
+        legacy = key[1:] in LEGACY
+        confirmed = key[0] != "p"
+        assert run["group"] == key and run["raw_title_match_413"]
+        assert run["profile"] == ("compact" if ("cisbp".index(key[0]) + int(key[1:])) % 2 else "full")
+        assert run["process_isolation"] == "windows_job" and run["python"] == [3, 10]
+        assert run["status"] == ("succeeded" if confirmed else "partial")
+        checks = dict.fromkeys(("backends_agree", "input_identity", "lasso_overview", "last_state_active_ids",
+                                "native_inventory", "requested_values"), "passed")
+        assert run["checks"] == {**checks, "part_identity": "passed" if confirmed else "missing"}
+        if legacy:
+            assert run["title_source"] == "SCLGetDataCenterString.internal_id_round_trip"
+            assert run["sha256"]["titles.scl"] == scl and "titles.tsv" in run["sha256"]
+        else:
+            assert run["title_source"] == "DataCenter.part_name_by_user_id"
+            assert run["sha256"].keys().isdisjoint({"titles.scl", "titles.tsv"})
+    for label in CASES:
+        for versions in (LEGACY, VERSIONS - LEGACY):
+            assert len({runs[label + v]["sha256"]["inventory.json"] for v in versions}) == 1
+
+
+def test_direct_live_values_reconcile_counts_selectors_and_history_candidates():
+    assert DIRECT["tolerance"] == {"native_peak_scale": 1e-6, "reference_relative": 2e-5, "time_scale": 1e-6}
+    stress = {"stress_x", "stress_y", "stress_z", "stress_xy", "stress_yz", "stress_zx"}
+    selectors = {"shell": {"MIDDLE", "LOWER", "UPPER"}, "solid": {"1"}, "beam": set()}
+    verified = {}
+    for case, sample in DIRECT["samples"].items():
+        confirmed = case != "projectile"
+        assert sample["parts"]["confirmed"] == confirmed
+        assert sample["part_id_scope"] == ("stored_user_ids" if confirmed else "unconfirmed_title_ids")
+        assert 0 <= sample["max_abs_time_difference"] <= sample["time_tolerance"]
+        assert 0 <= sample["largest_matched_error_ratio"] <= 1
+        ambiguous = count = 0
+        for family, element in sample["elements"].items():
+            assert element["count"] == element["active"] + element["deleted"]
+            assert element["deleted"] == (0 if confirmed else 614)
+            assert set(element["selectors"]) == selectors[family]
+            channels = range(1, element["history_variables"] + 1)
+            names = stress | {"effective_plastic_strain"} | {f"historyvar {i}" for i in channels}
+            for label, values in element["selectors"].items():
+                fields = values["fields"]
+                assert set(fields) == names
+                common = set.intersection(*(set(fields[k]["matches"]) for k in stress))
+                assert values["common_stress_points"] == sorted(common)
+                for field in fields.values():
+                    matches = field["matches"]
+                    assert matches and sorted(set(matches)) == matches and matches[0] >= 1
+                    assert len(matches) == len(field["max_abs_error"]) and min(field["max_abs_error"]) >= 0
+                    ambiguous += int(len(matches) > 1)
+                for i in channels:
+                    old = OLDER[case]["comparison"]["elements"][family]["channels"][f"{i}.{label}"]
+                    assert old == {"checked": element["active"], **fields[f"historyvar {i}"]}
+            assert element["compared_values"] == len(names) * len(selectors[family]) * element["active"]
+            count += element["compared_values"]
+        assert ambiguous == sample["nonunique_channels"]
+        assert count == sample["verified_live_scalars"]
+        verified[case] = count
+    assert verified == {"bolt": 19096, "synthetic": 120, "shell": 512, "solid-int": 512, "projectile": 35350}
+    assert sum(verified[r["case"]] for r in DIRECT["runs"].values()) == 277950
