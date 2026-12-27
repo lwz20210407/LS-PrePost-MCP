@@ -1,4 +1,4 @@
-"""Audit both five-build inventory series, including failed jobs and title probes."""
+"""Audit three five-build inventory series, including failed jobs and title probes."""
 
 import hashlib
 import json
@@ -8,6 +8,7 @@ from datetime import datetime
 from pathlib import Path
 
 from ls_prepost_mcp import inventory_program, inventory_titles
+from ls_prepost_mcp.native.versions import requires_scl_part_titles
 
 FOLDER = Path(__file__).resolve().parents[1] / "docs/decisions/evidence/q01-inventory"
 CASES = {"b": "bolt", "c": "synthetic", "s": "shell", "i": "solid-int", "p": "projectile"}
@@ -25,6 +26,7 @@ FIRST = load("d27-first.json", "473f3904e3a98427c26613420e1ec1b28d1f5cc90b9df0ed
 PROBES = load("d27-probes.json", "d82a9098b7310e8f54ea05777b878d8d8f1efdd5bc9f95505bb19d45457e9450")
 OLDER = load("mcp413.json", "64f9a0cc8b8d847e4bb1b9aaf46e8e039d80cb13f890e6ad24acba161f7597f6")["runs"]
 DIRECT = load("direct.json", "81d3e28251e5f6bf4388353f993265c279497245500af37731a2b72cce057a03")
+CURRENT = load("current.json", "6e14af9aca0445ba1030987ad232b6d7536daa7c9736fee9b3b48010b7eec48c")
 
 
 def check_jobs(runs):
@@ -117,7 +119,7 @@ def test_direct_capture_is_separate_and_uses_the_recorded_inventory_sources():
     assert DIRECT["d27_initial_sha256_lf"] == "473f3904e3a98427c26613420e1ec1b28d1f5cc90b9df0ed916caf4d61a4d960"
     assert DIRECT["profiles"] == FIRST["profiles"] and DIRECT["samples"] == FIRST["samples"]
     assert len(DIRECT["source_sha256_lf"]) == 10
-    for name, digest in DIRECT["source_sha256_lf"].items():
+    for name, digest in CURRENT["source_sha256_lf"].items():
         assert hashlib.sha256((FOLDER.parents[3] / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == digest
     for version, profile in DIRECT["profiles"].items():
         program = inventory_program.for_version(profile["version"])
@@ -191,3 +193,37 @@ def test_direct_live_values_reconcile_counts_selectors_and_history_candidates():
         verified[case] = count
     assert verified == {"bolt": 19096, "synthetic": 120, "shell": 512, "solid-int": 512, "projectile": 35350}
     assert sum(verified[r["case"]] for r in DIRECT["runs"].values()) == 277950
+
+
+def test_current_inventory_replays_the_same_titles_and_values_with_centralized_version_selection():
+    assert CURRENT["capture"] == {
+        "head": "28a911eff61df31a071fc56dd2dd4b21bf409e97",
+        "tree": "112f4b8a49984c8589b6c4d49172ceb75af18486",
+        "source_snapshot_sha256": "e8a0121c55aeeca91a478c6f019a9cd41edbdf454276e2679780366fdef11ef6",
+        "source_count": 1122, "dirty": False,
+    }
+    assert CURRENT["d30_initial_sha256_lf"] == "81d3e28251e5f6bf4388353f993265c279497245500af37731a2b72cce057a03"
+    for field in ("profiles", "samples", "script_sha256_lf", "scope", "tolerance", "d27_initial_sha256_lf"):
+        assert CURRENT[field] == DIRECT[field]
+    initial = DIRECT["source_sha256_lf"]
+    active = CURRENT["source_sha256_lf"]
+    assert set(active) == set(initial) | {"src/ls_prepost_mcp/native/versions.py"}
+    assert {path for path in initial if active[path] != initial[path]} == {
+        "src/ls_prepost_mcp/inventory_program.py", "src/ls_prepost_mcp/inventory_titles.py",
+        "tests/test_native_inventory.py",
+    }
+    ids = check_jobs(CURRENT["runs"])
+    assert ids.isdisjoint(check_jobs(DIRECT["runs"]))
+    assert ids.isdisjoint(check_jobs(FIRST["runs"] | FIRST["failed"]))
+    assert ids.isdisjoint({r[k] for r in PROBES["records"] for k in ("prepared", "native")})
+    assert ids.isdisjoint({j for r in OLDER.values() for j in (r["reader_job"], r["native"]["job_id"])})
+    for key, run in CURRENT["runs"].items():
+        previous = DIRECT["runs"][key]
+        version = CURRENT["profiles"][key[1:]]["version"]
+        assert requires_scl_part_titles(version) == (key[1:] in LEGACY)
+        for field in ("group", "case", "profile", "title_source", "raw_title_match_413", "python", "checks",
+                      "status", "process_isolation", "graphics", "returncode"):
+            assert run[field] == previous[field]
+        for file in ("inventory.json", "program.py", "titles.scl", "titles.tsv"):
+            assert run["sha256"].get(file) == previous["sha256"].get(file)
+        assert run["sha256"]["engine-result.json"] != previous["sha256"]["engine-result.json"]
