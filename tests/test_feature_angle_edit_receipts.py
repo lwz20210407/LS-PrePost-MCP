@@ -7,7 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
-EDIT = EV / "g03-feature-angle-edit/observations.json"
+PREVIOUS = EV / "g03-feature-angle-edit/observations.json"
+EDIT = EV / "g03-feature-angle-edit-identity/observations.json"
 STATES = EV / "g03-feature-angle-states/observations.json"
 DATA = json.loads(EDIT.read_bytes())
 PRIOR = json.loads(STATES.read_bytes())
@@ -24,16 +25,43 @@ def lf(path):
 
 
 def test_working_tree_and_upstream_selection_are_explicit():
-    assert lf(EDIT) == "ce29e907a20ba343f253842aa9bb73005780eb8e9c7b9a294c8cd713d09d8d9c"
-    assert DATA["task"] == "G03" and DATA["schema"] == 1
+    previous = json.loads(PREVIOUS.read_bytes())
+    assert lf(PREVIOUS) == "ce29e907a20ba343f253842aa9bb73005780eb8e9c7b9a294c8cd713d09d8d9c"
+    assert previous["task"] == "G03" and previous["schema"] == 1
+    assert previous["native_executed"] is previous["solver_executed"] is False
+    assert previous["tree"] == "6a43671caa7a0ba82075af0516afb123c99fafa1"
+    assert previous["measured_source"]["working_tree_dirty"] is True
+    assert previous["measured_source"]["actual_git_head"] == "96193f8e751803798e18cda395880a4608af084b"
+    assert lf(EDIT) == "50939218d257e620c09b9d045456df39aeb411757d35355e10463bf0477e752b"
+    assert DATA["task"] == "G03" and DATA["schema"] == 2
     assert DATA["native_executed"] is DATA["solver_executed"] is False
-    assert DATA["tree"] == "6a43671caa7a0ba82075af0516afb123c99fafa1"
-    assert DATA["selection_manifest_sha256_lf"] == lf(STATES)
+    assert DATA["tree"] == "72b4c75b528ca42618b9ccb734e2584ddee9688c"
+    assert DATA["selection_manifest_sha256_lf"] == previous["selection_manifest_sha256_lf"] == lf(STATES)
+    assert DATA["previous_observations_sha256_lf"] == lf(PREVIOUS)
+    assert DATA["previous_report_sha256_lf"] == lf(PREVIOUS.with_name("report.md"))
+    assert DATA["report_sha256_lf"] == lf(EDIT.with_name("report.md"))
+    assert DATA["failed_probe"] == previous["failed_probe"]
+    assert DATA["source_before_after_equal"] and DATA["source_file_count"] == 1071
     source = DATA["measured_source"]
-    assert source["working_tree_dirty"] is True
-    assert source["actual_git_head"] == "96193f8e751803798e18cda395880a4608af084b"
-    for name in ["git_diff_sha256", "source_snapshot_sha256"]:
-        assert re.fullmatch("[0-9a-f]{64}", source[name])
+    assert source["working_tree_dirty"] is False and source["git_diff_sha256"] == digest(b"")
+    assert source["actual_git_head"] == "ce81fce07c8b75bfe745ef0b769fbaea2a6fd576"
+    assert source["source_snapshot_sha256"] == "0a3252ab879a43a625939459a7797843544ebe7a38526b65b38ce1012515576a"
+    for key in ["git_diff_sha256", "source_snapshot_sha256"]:
+        assert re.fullmatch("[0-9a-f]{64}", previous["measured_source"][key])
+    for current, prior in zip(DATA["cases"], previous["cases"], strict=True):
+        assert {k: v for k, v in current.items() if k != "runs"} == {k: v for k, v in prior.items() if k != "runs"}
+        for profile, trial in current["runs"].items():
+            assert trial["selection_sha256"] == prior["runs"][profile]["selection_sha256"]
+
+    def ids(record):
+        return {uid for case in record["cases"] for run in case["runs"].values() for uid in run.get("jobs", {}).values()}
+
+    assert len(ids(previous)) == 40 and ids(previous).isdisjoint(ids(DATA))
+    assert set(DATA["modules_sha256_lf"]) == set(previous["modules_sha256_lf"])
+    changed = [p for p, h in DATA["modules_sha256_lf"].items() if h != previous["modules_sha256_lf"][p]]
+    assert sorted(changed) == DATA["changed_sources"] == [
+        f"src/ls_prepost_mcp/domain/model/{name}.py" for name in ("mesh", "operations", "sets")
+    ]
     assert len(DATA["modules_sha256_lf"]) == 18
     for path, sha in DATA["modules_sha256_lf"].items():
         assert lf(ROOT / path) == sha
