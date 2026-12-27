@@ -81,7 +81,11 @@ def prepare(service, model, values, code):
     elif problem:
         pairs = dict(mode="unchecked", tolerance=tolerance, count=None, pairs=[], reason=problem)
     else:
-        pairs = dict(mode="within_tolerance", **result.data["quality"]["coincident_nodes"])
+        host_pairs = result.data["quality"]["coincident_nodes"]
+        if host_pairs.get("count") is None:
+            pairs = {**host_pairs, "mode": "unchecked", "tolerance": tolerance}
+        else:
+            pairs = {**host_pairs, "mode": "within_tolerance"}
     return dict(path=path, identity=identity, thresholds=limits, host=result, coincident_nodes=pairs)
 
 
@@ -188,7 +192,8 @@ def merge(plan, outcome):
                          data={"check_model": host.data, "recipe": data.get("recipe")}, evidence=outcome.evidence,
                          error=dict(type=type(exc).__name__, message=str(exc) or "Unverified model audit"),
                          artifacts=tuple(a.model_copy(update={"verification": "unverified"}) for a in outcome.artifacts))
-    checks = [*outcome.checks, *host.checks,
+    host_checks = [check for check in host.checks if check.name != "coincident_nodes"]
+    checks = [*outcome.checks, *host_checks,
               CheckResult(name="audit_coverage", status="passed" if report["complete"] else "missing", required=False),
               CheckResult(name="caller_quality_limits", required=False,
                           status="failed" if report["threshold_violations"] else "missing"

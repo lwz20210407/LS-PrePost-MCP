@@ -158,12 +158,18 @@ def _check_recipe_mode(recipe, installed, launch_mode):
 class RecipeTools:
     def find_recipe(self, query: str = "", task_id: str | None = None, channel: str | None = None, limit: StrictInt = 20,
                     include_candidates: bool = False) -> list[dict]:
-        """Find recipes by ID, keyword, task ID or language. Generated recorded_, legacy_ and user- IDs match exactly with include_candidates. Pass the returned reference to run_recipe. An exact bundled ID query adds installed_launch_modes with c/runc evidence for the installed file_version only. A failed mode is blocked before launch. include_candidates also lists installed templates/filters and model: host keyword recipes with real parameter contracts. model: candidates provide a source-version-pinned reference, use channel=keyword/backend=keyword/L1, and make no native-version claim."""
+        """Find recipes by ID, keyword, task ID or language. Generated recorded_, legacy_, user- and model: IDs/references match exactly with include_candidates. Pass the returned reference to run_recipe. An exact bundled ID query adds installed_launch_modes with c/runc evidence for the installed file_version only. A failed mode is blocked before launch. include_candidates also lists installed templates/filters and model: host keyword recipes with real parameter contracts. model: candidates provide a source-version-pinned reference, use channel=keyword/backend=keyword/L1, and make no native-version claim."""
         if type(limit) is not int or not 1 <= limit <= 50:
             raise ValueError("Recipe limit must be 1..50")
         if type(include_candidates) is not bool:
             raise ValueError("include_candidates must be Boolean")
         key = query.strip().casefold()
+        if key.startswith("model:"):
+            if not include_candidates:
+                return []
+            from ..model_recipes import candidates as model_candidates
+
+            return [row for _, row in model_candidates(set(terms(query)), task_id, channel, exact_query=key)][:limit]
         # Generated IDs identify a specific recording, migration or legacy job.
         # Tokenizing one as prose would also match every other "recorded" or
         # "legacy" job, including when the requested candidate has disappeared.

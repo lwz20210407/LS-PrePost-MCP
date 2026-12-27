@@ -36,8 +36,8 @@ from .fields import (
     stray_text,
     write_text,
 )
-from .layouts import Column, FieldInfo, Layout, RowMap, Unsupported
-from .parameters import field_expression, resolve_field
+from .layouts import Column, FieldInfo, Layout, ParameterResolutionError, RowMap, Unsupported
+from .parameters import classify_parameter_error, field_expression, reference, resolve_field
 from .text import body, ending, is_blank
 
 logger = logging.getLogger(__name__)
@@ -52,26 +52,70 @@ def _slot(line: str, index: int, offset: int, width: int, token: int) -> FieldSl
     return FieldSlot(index, offset, width, token if is_free_format(line) else None)
 
 
-def _node_layout(block: Block, long: bool = False) -> Layout:
+def _field_error_entry(block: Block, info: FieldInfo | None, cell: str, message: str, line_index: int) -> dict:
+    stripped = cell.strip()
+    ref = reference(stripped)
+    return {
+        "field": info.name if info is not None else "",
+        "raw": stripped,
+        "parameter": ref[1] if ref else stripped,
+        "kind": classify_parameter_error(message),
+        "message": message,
+        "card": info.card if info is not None else None,
+        "line": block.line_number + line_index,
+    }
+
+
+def _row_id(block: Block, line: str, index: int, slot: FieldSlot, field_name: str, card: str,
+            lookup: Mapping[str, object] | None, errors: Mapping[str, str] | None) -> int:
+    raw = read_text(line, slot)
+    if ("&" in raw or "<" in raw) and field_expression(raw) is not None:
+        info = FieldInfo(field_name, "int", slot, card)
+        try:
+            value = resolve_field(raw, lookup or {}, errors)
+        except FieldError as error:
+            raise ParameterResolutionError(
+                f"{block.name} line {index}: {error}",
+                candidate_fields=[info],
+                field_errors=[_field_error_entry(block, info, raw, str(error), index)],
+            ) from error
+        if isinstance(value, float) and value.is_integer():
+            return int(value)
+        if isinstance(value, int) and not isinstance(value, bool):
+            return value
+        msg = f"{block.name} line {index} has no integer {field_name.upper()}"
+        raise ParameterResolutionError(
+            msg,
+            candidate_fields=[info],
+            field_errors=[_field_error_entry(block, info, raw, msg, index)],
+        )
+    try:
+        value = parse_number(raw)
+    except FieldError as error:
+        raise Unsupported(f"{block.name} line {index}: {error}") from error
+    if not isinstance(value, int):
+        raise Unsupported(f"{block.name} line {index} has no integer {field_name.upper()}")
+    return value
+
+
+def _node_layout(block: Block, long: bool = False, lookup: Mapping[str, object] | None = None,
+                 errors: Mapping[str, str] | None = None) -> Layout:
     spans = long_spans([w for _, _, _, w in NODE_FIELDS]) if long else [(o, w) for _, _, o, w in NODE_FIELDS]
     columns = [Column(n, k, o, w) for (n, k, _, _), (o, w) in zip(NODE_FIELDS, spans)]
     rows: dict[int, tuple[int, ...]] = {}
     for index, line in block.data():
         if is_blank(line):
             continue
-        try:
-            nid = parse_number(read_text(line, _slot(line, index, columns[0].offset, columns[0].width, 0)))
-        except FieldError as error:
-            raise Unsupported(f"*NODE line {index}: {error}") from error
-        if not isinstance(nid, int):
-            raise Unsupported(f"*NODE line {index} has no integer node ID")
+        nid = _row_id(block, line, index, _slot(line, index, columns[0].offset, columns[0].width, 0),
+                      "nid", "node", lookup, errors)
         if nid in rows:
             raise Unsupported(f"Duplicate node ID {nid} in one *NODE block")
         rows[nid] = (index,)
     return Layout(block.name, rows=RowMap(block, [columns], ["node"], rows), key="nid", source="builtin")
 
 
-def _part_layout(block: Block, long: bool = False) -> Layout:
+def _part_layout(block: Block, long: bool = False, lookup: Mapping[str, object] | None = None,
+                 errors: Mapping[str, str] | None = None) -> Layout:
     width = 20 if long else 10
     template = [[Column("heading", "str", 0, 80)],
                 [Column(n, k, width * t, width) for t, (n, k) in enumerate(PART_FIELDS)]]
@@ -82,12 +126,8 @@ def _part_layout(block: Block, long: bool = False) -> Layout:
         raise Unsupported("*PART block does not consist of heading/card line pairs")
     rows: dict[int, tuple[int, ...]] = {}
     for (h_index, _), (c_index, line) in zip(data[0::2], data[1::2]):
-        try:
-            pid = parse_number(read_text(line, _slot(line, c_index, 0, width, 0)))
-        except FieldError as error:
-            raise Unsupported(f"*PART line {c_index}: {error}") from error
-        if not isinstance(pid, int):
-            raise Unsupported(f"*PART card line {c_index} has no integer PID")
+        pid = _row_id(block, line, c_index, _slot(line, c_index, 0, width, 0),
+                      "pid", "card1", lookup, errors)
         rows[pid] = (h_index, c_index)
     return Layout(block.name, rows=RowMap(block, template, ["heading", "card1"], rows), key="pid", source="builtin")
 
@@ -206,7 +246,9 @@ def pydyna_title(block: Block, long: bool) -> str:
 
 
 def _substituted_text(block: Block, indices: list[int], lookup: Mapping[str, object],
-                      slots: dict[int, list[FieldSlot]] | None, long: bool = False) -> str:
+                      slots: dict[int, list[FieldInfo]] | None, long: bool = False,
+                      errors: Mapping[str, str] | None = None,
+                      candidate_fields: list[FieldInfo] | None = None) -> str:
     """Text of the selected block lines for PyDYNA.
 
     The keyword line is upper-cased (PyDYNA matches titles case-sensitively) and
@@ -214,6 +256,7 @@ def _substituted_text(block: Block, indices: list[int], lookup: Mapping[str, obj
     result is only parsed, never written back.
     """
     out = []
+    field_errors: list[dict] = []
     for index in indices:
         if index == -1:
             out.append("\n")  # placeholder for an option-only card that the block does not have
@@ -231,19 +274,32 @@ def _substituted_text(block: Block, indices: list[int], lookup: Mapping[str, obj
             out.append(_REF_TOKEN.sub(blank, line))
             continue
         new = line
-        for slot in slots[index]:
+        for info in slots[index]:
+            if info.kind == "str":
+                continue
+            slot = info.slot
             cell = read_text(new, slot)
             if field_expression(cell) is None:
                 continue
             try:
-                value = resolve_field(cell, lookup)
+                value = resolve_field(cell, lookup, errors)
             except FieldError as error:
-                raise Unsupported(f"Parameter expression {cell.strip()!r}: {error}") from error
+                field_errors.append(_field_error_entry(block, info, cell, str(error), index))
+                continue
             if not isinstance(value, (int, float)):
-                raise Unsupported(f"Parameter expression {cell.strip()!r} has no numeric value")
+                field_errors.append(_field_error_entry(
+                    block, info, cell, f"Parameter expression {cell.strip()!r} has no numeric value", index))
+                continue
             text, _ = format_value(value, slot.width if slot.token is None else 40)
             new = write_text(new, slot, text)
         out.append(new)
+    if field_errors:
+        first = field_errors[0]
+        raise ParameterResolutionError(
+            f"Parameter expression {first['raw']!r}: {first['message']}",
+            candidate_fields=candidate_fields or [],
+            field_errors=field_errors,
+        )
     return "".join(out)
 
 
@@ -286,7 +342,8 @@ class _ExtraLines(Unsupported):
 
 def _chunk_fields(cls: type, block: Block, lookup: Mapping[str, object],
                   chunk: list[tuple[int, str]], long: bool = False,
-                  omit: int | None = None) -> tuple[list[FieldInfo], list[str]]:
+                  omit: int | None = None,
+                  errors: Mapping[str, str] | None = None) -> tuple[list[FieldInfo], list[str]]:
     """Fields of one card instance (``chunk`` = its data lines), self-checked against PyDYNA.
 
     ``omit``: index of a PyDYNA card the block does not have (an option-only ID card that
@@ -336,10 +393,11 @@ def _chunk_fields(cls: type, block: Block, lookup: Mapping[str, object],
         return infos, [name for name, _ in cards[len(chunk):]], sources, coverage
 
     first, _, _, _ = build(_load(cls, _substituted_text(block, indices, lookup, None, long)))
-    slots: dict[int, list[FieldSlot]] = {}
+    slots: dict[int, list[FieldInfo]] = {}
     for info in first:
-        slots.setdefault(info.slot.line, []).append(info.slot)
-    infos, missing, sources, coverage = build(_load(cls, _substituted_text(block, indices, lookup, slots, long)))
+        slots.setdefault(info.slot.line, []).append(info)
+    infos, missing, sources, coverage = build(
+        _load(cls, _substituted_text(block, indices, lookup, slots, long, errors=errors, candidate_fields=first)))
     for card_name, index, spans, tolerant in coverage:
         stray = stray_text(block.lines[index], spans, long, tolerant)
         if stray:
@@ -471,7 +529,8 @@ def _check_options(block: Block, cls: type, base: str, long: bool, synthetic: se
         raise Unsupported(f"PyDYNA {base} has no option {'_'.join(unknown)}; its cards would be misplaced")
 
 
-def _pydyna_layout(block: Block, lookup: Mapping[str, object], long: bool = False) -> Layout:
+def _pydyna_layout(block: Block, lookup: Mapping[str, object], long: bool = False,
+                   errors: Mapping[str, str] | None = None) -> Layout:
     cls, base = _pydyna_class(block.name)
     if _TABLE_CARDS & {type(card).__name__ for card in cls()._cards}:
         return tables.table_layout(block, cls, base, long=long, title=pydyna_title(block, long))
@@ -486,7 +545,7 @@ def _pydyna_layout(block: Block, lookup: Mapping[str, object], long: bool = Fals
         data.pop()
     omit = _omitted_id_card(block, cls, base, long)
     try:
-        infos, missing = _chunk_fields(cls, block, lookup, data, long, omit=omit)
+        infos, missing = _chunk_fields(cls, block, lookup, data, long, omit=omit, errors=errors)
         return Layout(block.name, fields=extra_infos + infos, source="pydyna", missing_cards=missing)
     except _ExtraLines as extra:
         size = extra.cards
@@ -503,7 +562,7 @@ def _pydyna_layout(block: Block, lookup: Mapping[str, object], long: bool = Fals
             if fast is not None:
                 result.rows[number] = fast
                 continue
-        infos, missing = _chunk_fields(cls, block, lookup, chunk, long, omit=omit)
+        infos, missing = _chunk_fields(cls, block, lookup, chunk, long, omit=omit, errors=errors)
         if missing:
             raise Unsupported(f"Instance {number} of {block.name} has a different card count")
         if size == 1:
@@ -523,7 +582,7 @@ def _from_template(template: list[FieldInfo] | None, row: tuple[int, str], long:
     if not template:
         return None
     index, line = row
-    if "&" in body(line):
+    if "&" in body(line) or "<" in body(line):
         return None
     spans = [(info.slot.offset, info.slot.width) for info in template]
     if stray_text(line, spans, long, None):
@@ -560,7 +619,8 @@ def _include_layout(block: Block) -> Layout:
     return Layout(block.name, rows={n: [info] for n, info in enumerate(infos, 1)}, key="row", source="builtin-include")
 
 
-def layout(block: Block, lookup: Mapping[str, object], deck_format: str = "standard") -> Layout:
+def layout(block: Block, lookup: Mapping[str, object], deck_format: str = "standard",
+           errors: Mapping[str, str] | None = None) -> Layout:
     """Return the named-field layout of ``block`` or raise :class:`Unsupported`."""
     if block.kind != "keyword" or block.keyword is None:
         raise Unsupported("Not a keyword block")
@@ -571,9 +631,9 @@ def layout(block: Block, lookup: Mapping[str, object], deck_format: str = "stand
         raise Unsupported("i10 format blocks support positional editing only")
     long = fmt == "long"
     if block.name == "*NODE":
-        return _node_layout(block, long)
+        return _node_layout(block, long, lookup, errors)
     if block.name == "*PART":
-        return _part_layout(block, long)
+        return _part_layout(block, long, lookup, errors)
     if block.name == "*TITLE":
         return _title_layout(block)
     if block.name in ("*INCLUDE", "*INCLUDE_TRANSFORM", "*INCLUDE_AUTO_OFFSET"):
@@ -600,7 +660,7 @@ def layout(block: Block, lookup: Mapping[str, object], deck_format: str = "stand
                       source="builtin-list")
     if any(body(line).startswith("&") for _, line in block.data()) and block.name.startswith("*CONTACT"):
         raise Unsupported("MPP continuation cards starting with '&' need positional editing")
-    return _pydyna_layout(block, lookup, long)
+    return _pydyna_layout(block, lookup, long, errors=errors)
 
 
 def block_format(block: Block, deck_format: str = "standard") -> str:
@@ -609,7 +669,8 @@ def block_format(block: Block, deck_format: str = "standard") -> str:
     return {"-": "standard", "+": "long", "%": "i10"}.get(flag, deck_format)
 
 
-__all__ = ["FieldInfo", "Layout", "Unsupported", "block_format", "layout", "pydyna_title", "recognized", "warm_up"]
+__all__ = ["FieldInfo", "Layout", "ParameterResolutionError", "Unsupported", "block_format", "layout", "pydyna_title",
+           "recognized", "warm_up"]
 
 
 def warm_up(background: bool = True) -> threading.Thread | None:

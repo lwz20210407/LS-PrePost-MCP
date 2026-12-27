@@ -208,17 +208,46 @@ def describe(row, types, provider, identity):
                     else "P03 host AST tests; no native Part Data readback"))))
 
 
-def candidates(wanted, task_id, channel):
+def _search_parts(row):
+    parts = [row["id"], row["name"], row["description"], *row["tags"]]
+    if row.get("keyword"):
+        parts.append(row["keyword"])
+    components = row.get("components")
+    if isinstance(components, dict):
+        for key, value in components.items():
+            parts.extend((key, value))
+    elif isinstance(components, list):
+        parts.extend(components)
+    optional = row.get("optional_components")
+    if isinstance(optional, list):
+        parts.extend(optional)
+    return parts
+
+
+def candidates(wanted, task_id, channel, *, exact_query=None):
     if task_id and task_id not in ("P03", "P10") or channel and channel != "keyword":
         return []
+    rows, types, provider, identity = load_registry()
+    if exact_query is not None:
+        normalized = exact_query.strip().casefold()
+        match = VERSIONED_REFERENCE.fullmatch(normalized)
+        if match is None:
+            return []
+        ident, digest = match.groups()
+        row = rows.get(ident)
+        if row is None or (task_id and task_id != _task(row)):
+            return []
+        described = describe(row, types, provider, identity)
+        if digest is not None and described["reference"] != normalized:
+            return []
+        return [(len(wanted) + 1, described)]
     from .knowledge_index import terms
 
-    rows, types, provider, identity = load_registry()
     hits = []
     for row in rows.values():
         if task_id and task_id != _task(row):
             continue
-        score = len(wanted & set(terms(" ".join((row["id"], row["name"], row["description"], *row["tags"])))))
+        score = len(wanted & set(terms(" ".join(_search_parts(row)))))
         if not wanted or score:
             hits.append((score, describe(row, types, provider, identity)))
     return hits

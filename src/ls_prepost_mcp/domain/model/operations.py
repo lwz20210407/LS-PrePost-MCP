@@ -35,13 +35,17 @@ from . import (
     selectors,
     sets,
     solver_rules,
+    text,
 )
 from ._identity import exact_integer, identity_sequence, part_filter
+from .blocks import parse_blocks
 from .deck import Change, KeywordDeck
-from .fields import FieldError, FieldSlot, is_free_format, stray_text
+from .fields import FieldError, FieldSlot, is_free_format, single_line, stray_text
 from .includes import identity
 from .layouts import FieldInfo
-from .schema import Unsupported
+from .matching import scalar_equal
+from .parameters import reference
+from .schema import ParameterResolutionError, Unsupported
 
 MAX_DIFF = 20000
 
@@ -50,16 +54,50 @@ def _site(block: object) -> dict:
     return {"keyword": block.name, "file": str(block.file.path), "line": block.line_number}
 
 
+def _classify_parameter_error(message: str) -> str:
+    low = message.lower()
+    if "cyclic parameter reference" in low:
+        return "cyclic_parameter"
+    if "undefined parameter" in low:
+        return "undefined_parameter"
+    return "parameter_error"
+
+
 def _values(deck: KeywordDeck, block: object, row: int | None, names: Iterable[str] | None = None) -> dict:
     lay = deck.layout(block)
     infos = list(lay.fields) + (list(lay.rows[row]) if row is not None and lay.key else [])
     wanted = {n.lower() for n in names} if names else None
+    records = deck._scopes.visible_records(identity(block.file.path))
     out = {}
     for info in infos:
         if wanted is None or info.name in wanted:
             value = deck._value(block, info)
-            out[info.name] = {"value": value.value, "raw": value.raw.strip(), "parameter": value.parameter,
-                              "card": value.card, "line": value.line}
+            entry: dict[str, object] = {
+                "value": value.value,
+                "raw": value.raw.strip(),
+                "parameter": value.parameter,
+                "card": value.card,
+                "line": value.line,
+            }
+            # Parameter names are case-insensitive and records are keyed in lower case;
+            # the card's spelling (value.parameter) and the definition's own name/raw
+            # text are reported unchanged. Only a direct &name / -&name reference maps
+            # to one definition; an expression field keeps its text without one.
+            ref = reference(value.raw.strip()) if value.parameter else None
+            rec = records.get(ref[1].lower()) if ref else None
+            if rec is not None:
+                entry["definition"] = {
+                    "name": rec.definition.name,
+                    "raw": rec.definition.raw,
+                    "expression": rec.definition.expression,
+                    "local": rec.definition.local,
+                    "file": str(rec.block.file.path),
+                    "line": rec.block.line_number,
+                }
+            if value.error:
+                entry["error"] = value.error
+                entry["error_kind"] = _classify_parameter_error(value.error)
+            out[info.name] = entry
     return out
 
 
@@ -172,17 +210,128 @@ def inspect_loaded_deck(deck: KeywordDeck, include_mesh: bool = False) -> dict:
     }
 
 
+def _candidate_matches(deck: KeywordDeck, block: object, candidate_fields: list[FieldInfo], match: dict) -> bool:
+    if not match:
+        return True
+    by_name: dict[str, list[FieldInfo]] = {}
+    for info in candidate_fields:
+        by_name.setdefault(info.name, []).append(info)
+    for key, wanted in match.items():
+        infos = by_name.get(key.lower())
+        if not infos:
+            return False
+        matched = False
+        for info in infos:
+            fv = deck._value(block, info)
+            if fv.error:
+                matched = True
+                break
+            try:
+                if scalar_equal(fv.value, wanted, info.kind, mode="find"):
+                    matched = True
+                    break
+            except (ValueError, TypeError, FieldError):
+                continue
+        if not matched:
+            return False
+    return True
+
+
 def read_fields(path: str, keyword: str, match: dict | None = None, fields: list[str] | None = None,
                 include_paths: tuple[str, ...] = ()) -> dict:
     """Named fields of every block (and row) matching ``keyword`` and ``match``."""
+    if not isinstance(keyword, str) or not keyword.strip():
+        raise ValueError("keyword must be a non-empty string")
+    if match is not None and not isinstance(match, dict):
+        raise ValueError("match must be a dict or None")
+    if fields is not None:
+        if not isinstance(fields, list) or not fields or not all(isinstance(f, str) and f.strip() for f in fields):
+            raise ValueError("fields must be a non-empty list of non-empty field names")
     deck = KeywordDeck.load(path, include_paths)
-    results = []
-    for block, row in _matching(deck, keyword, match or {}):
+    criteria = dict(match or {})
+    results: list[dict] = []
+    errors: list[dict] = []
+    matched_pairs = list(_matching(deck, keyword, criteria))
+    seen_blocks = {id(block) for block, _ in matched_pairs}
+    for block, row in matched_pairs:
         try:
-            results.append({**_site(block), "row": row, "fields": _values(deck, block, row, fields)})
+            vals = _values(deck, block, row, fields)
+            results.append({**_site(block), "row": row, "fields": vals})
+            for fname, fdata in vals.items():
+                if "error" in fdata:
+                    errors.append({
+                        **_site(block),
+                        "row": row,
+                        "field": fname,
+                        "raw": fdata["raw"],
+                        "parameter": fdata["parameter"],
+                        "kind": fdata["error_kind"],
+                        "message": fdata["error"],
+                    })
+        except ParameterResolutionError as exc:
+            results.append({**_site(block), "row": row, "error": str(exc)})
+            reported = exc.field_errors or [{
+                "field": None,
+                "raw": "",
+                "parameter": None,
+                "kind": _classify_parameter_error(str(exc)),
+                "message": str(exc),
+                "card": None,
+                "line": block.line_number,
+            }]
+            for err in reported:
+                msg = str(err.get("message") or exc)
+                errors.append({
+                    **_site(block),
+                    "row": row,
+                    "field": err.get("field"),
+                    "raw": err.get("raw", ""),
+                    "parameter": err.get("parameter"),
+                    "kind": err.get("kind") or _classify_parameter_error(msg),
+                    "message": msg,
+                })
         except (Unsupported, FieldError, KeyError) as error:
             results.append({**_site(block), "row": row, "error": str(error)})
-    return {"keyword": keyword, "match": match or {}, "count": len(results), "results": results}
+            errors.append({
+                **_site(block),
+                "row": row,
+                "field": None,
+                "raw": "",
+                "parameter": None,
+                "kind": _classify_parameter_error(str(error)),
+                "message": str(error),
+            })
+    for block in deck.blocks(keyword):
+        if id(block) in seen_blocks:
+            continue
+        try:
+            deck.layout(block)
+        except ParameterResolutionError as exc:
+            if _candidate_matches(deck, block, exc.candidate_fields, criteria):
+                reported = exc.field_errors or [{
+                    "field": None,
+                    "raw": "",
+                    "parameter": None,
+                    "kind": _classify_parameter_error(str(exc)),
+                    "message": str(exc),
+                    "card": None,
+                    "line": block.line_number,
+                }]
+                for err in reported:
+                    msg = str(err.get("message") or exc)
+                    errors.append({
+                        **_site(block),
+                        "row": None,
+                        "field": err.get("field"),
+                        "raw": err.get("raw", ""),
+                        "parameter": err.get("parameter"),
+                        "kind": err.get("kind") or _classify_parameter_error(msg),
+                        "message": msg,
+                    })
+        except Unsupported:
+            continue
+    return {"keyword": keyword, "match": criteria, "count": len(results), "results": results,
+            "errors": errors, "read_only": True}
 
 
 def _matching(deck: KeywordDeck, keyword: str, match: dict):
@@ -293,8 +442,30 @@ MESH_OPS = {"transform_nodes", "copy_elements", "array_elements", "offset_shells
             "merge_duplicate_nodes", "delete_elements", "reverse_elements", "unify_shell_normals", "clean_coordinates",
             "quantize_coordinates"}
 PROPERTY_OPS = {"add_material": "material", "add_eos": "eos", "add_section": "section", "add_hourglass": "hourglass"}
+PROPERTY_INSERT_PREFIXES = ("*MAT_", "*EOS_", "*SECTION_")
+_UNITS_ERROR = "Declare the unit system of the values (units); nothing is converted"
 SUMMARY_OPS = MESH_OPS | set(PROPERTY_OPS) | {"add_boundary", "set_control", "add_part", "set_part", "add_contact",
                                              "add_joint"}
+
+
+def _require_units(edit: dict) -> str:
+    units = edit.get("units")
+    if not isinstance(units, str) or not units.strip() or len(units) > 100 or not units.isprintable():
+        raise FieldError(_UNITS_ERROR)
+    return units.strip()
+
+
+def _is_property_keyword(name: str) -> bool:
+    stripped = name.strip()
+    if not stripped:
+        return False
+    if not stripped.startswith("*"):
+        stripped = "*" + stripped
+    try:
+        parsed = text.parse_keyword_line(stripped).name
+    except ValueError:
+        return False
+    return parsed.startswith(PROPERTY_INSERT_PREFIXES)
 
 
 def _setup_op(deck: KeywordDeck, edit: dict) -> dict:
@@ -313,22 +484,20 @@ def _setup_op(deck: KeywordDeck, edit: dict) -> dict:
         return contacts.add_contact(deck, edit["recipe"], edit["a"], edit.get("b"), params=edit.get("params"),
                                     cid=edit.get("cid"), title=edit.get("title"), file=_file(deck, edit.get("file")))
     if edit["op"] in PROPERTY_OPS:
-        if not edit.get("units"):
-            raise FieldError("Declare the unit system of the values (units); nothing is converted")
+        units = _require_units(edit)
         family = PROPERTY_OPS[edit["op"]]
         ident = {"material": "mid", "eos": "eosid", "section": "secid", "hourglass": "hgid"}[family]
         extra = {ident: edit.get(ident), "title": edit.get("title"), "file": _file(deck, edit.get("file"))}
         params = dict(edit.get("params") or {})
         result = (materials.add_hourglass(deck, params, **extra) if family == "hourglass"
                   else materials.KINDS[family](deck, edit["recipe"], params, **extra))
-        return {"units": edit["units"], **result}
-    if not edit.get("units"):
-        raise FieldError("Declare the unit system of the values (units); nothing is converted")
+        return {"units": units, **result}
+    units = _require_units(edit)
     kind = edit["kind"]
     if kind not in loads.KINDS:
         raise FieldError(f"Unknown boundary kind {kind!r}; use one of {sorted(loads.KINDS)}")
     params = {k: v for k, v in edit.items() if k not in ("op", "kind", "units")}
-    return {"units": edit["units"], **loads.KINDS[kind](deck, **params)}
+    return {"units": units, **loads.KINDS[kind](deck, **params)}
 
 
 def _selected(deck: KeywordDeck, value: dict, entity: str) -> list[int]:
@@ -433,7 +602,7 @@ def _mesh_op(deck: KeywordDeck, edit: dict) -> dict:
     raise FieldError(f"Unknown mesh op {op!r}")
 
 
-def _apply(deck: KeywordDeck, edit: dict) -> list[Change]:
+def _apply(deck: KeywordDeck, edit: dict, *, require_property_units: bool = False) -> list[Change]:
     op = edit.get("op")
     if op == "set":
         block, row = _target(deck, edit)
@@ -454,10 +623,32 @@ def _apply(deck: KeywordDeck, edit: dict) -> list[Change]:
         target = _file(deck, edit.get("file")) if edit.get("file") or not (anchor_before or anchor_after) else None
         if "card" in edit:
             card = edit["card"]
-            deck.insert_card(card["keyword"], card.get("fields", {}), options=card.get("options"),
+            if not isinstance(card, dict) or not isinstance(card.get("keyword"), str) or not card["keyword"].strip():
+                raise FieldError("insert card requires a non-empty string 'keyword'")
+            fields = card.get("fields", {})
+            if not isinstance(fields, dict):
+                raise FieldError("insert card 'fields' must be a dict")
+            if require_property_units:
+                for fname, value in fields.items():
+                    if isinstance(value, str):
+                        single_line(value, f"{card['keyword']} {fname}")
+                if _is_property_keyword(card["keyword"]):
+                    _require_units(edit)
+                elif edit.get("units") is not None:
+                    _require_units(edit)
+            deck.insert_card(card["keyword"], fields, options=card.get("options"),
                              file=target, before=anchor_before, after=anchor_after)
         else:
-            deck.insert(edit["text"], file=target, before=anchor_before, after=anchor_after)
+            raw_text = edit.get("text")
+            if not isinstance(raw_text, str):
+                raise FieldError("insert requires 'card' or string 'text'")
+            if require_property_units:
+                parsed_blocks = parse_blocks(raw_text.lstrip("\ufeff"))
+                if any(blk.kind == "keyword" and _is_property_keyword(blk.name) for blk in parsed_blocks):
+                    _require_units(edit)
+                elif edit.get("units") is not None:
+                    _require_units(edit)
+            deck.insert(raw_text, file=target, before=anchor_before, after=anchor_after)
         return deck.changes[before:]
     if op == "create_set":
         return [_create_set(deck, edit)]
@@ -480,7 +671,7 @@ def _needs_mesh_references(edit: dict) -> bool:
 
 def edit_deck(path: str, edits: list[dict], *, output_dir: str | None = None, in_place: bool = False,
               allow_new_dangling: bool = False, include_paths: tuple[str, ...] = (),
-              check_mesh: bool = False) -> dict:
+              check_mesh: bool = False, require_property_units: bool = False) -> dict:
     """Apply ``edits`` atomically; save to ``output_dir`` or in place, or only report (dry run).
 
     The batch fails (nothing written) when any edit fails or, unless ``allow_new_dangling``,
@@ -514,7 +705,7 @@ def edit_deck(path: str, edits: list[dict], *, output_dir: str | None = None, in
                 summaries.append({"edit": number, "op": edit["op"], **run(deck, edit)})
                 changes = deck.changes[before:]
             else:
-                changes = _apply(deck, edit)
+                changes = _apply(deck, edit, require_property_units=require_property_units)
         except (FieldError, Unsupported, KeyError, IndexError, ValueError) as error:
             return {"status": "failed", "failed_edit": number, "error": f"{type(error).__name__}: {error}",
                     "applied_before_failure": len(applied), "written": False}
@@ -556,6 +747,7 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
     keyword/reference/mesh blocks. A zero-contact geometry request is vacuously complete.
     """
     geometry_options = contact_report.options(contact_geometry, include_mesh)
+    validated_tol = quality.validate_coincident_tolerance(coincident_tol)
     deck = KeywordDeck.load(path, include_paths)
     errors = [{"kind": "include", "message": w} for w in deck.warnings
               if w.startswith(("Missing include", "Include cycle"))]
@@ -595,9 +787,12 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
     unchecked = [f"References not read: {name} x{count}" for name, count in report.unchecked.items()]
     unchecked += [f"Joint check not verified: {u.get('keyword', '')} {u['reason']}" for u in joint_report["unverified"][:20]]
     quality_complete = True
+    coincident_complete = True
     if include_mesh:
-        checked = quality.check_quality(deck, thresholds, coincident_tol)
+        checked = quality.check_quality(deck, thresholds, validated_tol)
         quality_complete = checked.get("quality_coverage", {}).get("complete", True)
+        coincident = checked.get("coincident_nodes") or {}
+        coincident_complete = coincident.get("count") is not None and not coincident.get("truncated", False)
         errors += checked["errors"]
         unchecked += [f"Mesh block not read: {item}" for item in checked["unchecked_mesh_blocks"]]
         result["quality"] = {k: v for k, v in checked.items() if k != "errors"}
@@ -616,9 +811,26 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
             warnings.append("Contact geometry estimate found candidate penetrations; native Contact Check is unverified")
         if geometry_report["not_checked"]:
             warnings.append("Contact geometry estimate has unevaluated contacts; see contact_geometry.not_checked")
+    not_executed = [
+        {"check": "native_keyword_check",
+         "reason": "Native LS-PrePost Keyword Check was not requested (pass native_keyword_check=True on check_model)"},
+        {"check": "native_contact_check",
+         "reason": "Native LS-PrePost Contact Check was not requested (pass native_contact=True on check_model)"},
+        {"check": "solver_validation", "reason": "LS-DYNA solver validation is not executed by check_model"},
+    ]
+    if geometry_options is None:
+        not_executed.append({"check": "contact_geometry",
+                             "reason": "Optional keyword contact geometry estimate was not requested (pass contact_geometry={})"})
+    if not include_mesh:
+        not_executed.append({"check": "mesh_quality", "reason": "Mesh quality checks were skipped (include_mesh=False)"})
+        not_executed.append({"check": "coincident_nodes", "reason": "Coincident node check was skipped (include_mesh=False)"})
+    elif validated_tol is None:
+        not_executed.append({"check": "proximity_coincident_nodes",
+                             "reason": "Only exact coincident nodes (distance == 0) were checked; pass coincident_tolerance > 0 for proximity search"})
+    result["not_executed"] = not_executed
     result["errors"] = errors
     result["unchecked"] = unchecked
-    result["complete"] = not unchecked and geometry_complete and quality_complete
+    result["complete"] = not unchecked and geometry_complete and quality_complete and coincident_complete
     # ok=True only means no objective defect was found in what was evaluated.
     result["ok"] = not errors
     return result
