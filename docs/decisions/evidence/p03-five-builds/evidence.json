@@ -1,0 +1,622 @@
+{
+  "commit": "5dc6dfc0af9c0a57d125990c25d2ab9b83e2082b",
+  "snapshot": "eed759cc13b0261e2d522091858df55c576ecc39222fec73ebcad1bde849e381",
+  "working_tree_dirty": false,
+  "units": "mm-t-s",
+  "source": {
+    "impact.k": "97b990a37dd85f355f891e7176d41bcf44b6839dbb516f0d55a731cd611ca0f8",
+    "impact_mesh.k": "bad263084dbac7fae7f48a2cd1c3f71615f524e12ae6c9bc1955356f394ca13f"
+  },
+  "mesh": "1b93ac3b8f1b44b368bb7131c7c453cbe46a1e99966a97afb9e75ce40da0cb7f",
+  "recipes": [
+    {
+      "reference": "model:mat-001-elastic@26ae550aaa8d73aacf08e284eb8c79b1b9a8b0d3e05410068a501084703673e9",
+      "sha256": "a042a4a4dac896655e884740751a15f0c7e28e3e47a835f5d115713e9d4ec5a7"
+    },
+    {
+      "reference": "model:mat-003-plastic-kinematic@f452d1fb412a848acef2b051bab6292849b53db4e15450aa78a97132b463674b",
+      "sha256": "0432149dff96a1816d79a75e4c5a8bef01e7e991b5d6b72966262d0b6f72fad2"
+    },
+    {
+      "reference": "model:mat-015-johnson-cook@e9be62d7e2bd7915b88b73f8f7920ce1536e4e0dfdea75d7768a0093e970194f",
+      "sha256": "9bab57806d3b73bd3de870a31c805e27bd0c94c39662a244e10dfeb8c5b434f6"
+    },
+    {
+      "reference": "model:mat-020-rigid@656b65a08c826257a4a04d0be8ddf6a2dde142c444b73c2763e628c065784517",
+      "sha256": "44643b1fd44bb45a2ef4687d2370de26b5e45b8caf8c1e7bdf1b35eca9d4d17c"
+    },
+    {
+      "reference": "model:mat-024-piecewise-linear-plasticity@f64e26342febbdafb03000a215921e8848502596d8707a5eb5303473f01fd36a",
+      "sha256": "779b3ad2b9a6c54d3a636f163d4c1b365fce670ccd772182ed99e3b01d69ab01"
+    },
+    {
+      "reference": "model:mat-098-simplified-johnson-cook@58db6d403e6b75db6cdf2219341c86a18219ad6feb1b724ed5be2a6efca148b8",
+      "sha256": "434d0e65a3f509d633ab68724e8fc751d08eb2aa55f2edc0344b777bfdbfd8bb"
+    },
+    {
+      "reference": "model:eos-linear-polynomial@fac030a0d022d30e7dde9635e547be18e0d54d92da34477eef2b11ade798d28a",
+      "sha256": "5e00f97d722d6689bcccfa3ee470f291911aa88ff84c45b107c68ed768dca49e"
+    },
+    {
+      "reference": "model:eos-gruneisen@285c71a2b35949d4650b31edc6b8ce6b89c9b45cb0efe61c1d401879d9b22508",
+      "sha256": "b9bacc19e2d957b9725790a8601c7c886d796bdc65fde134fa1bb3de736e139b"
+    },
+    {
+      "reference": "model:johnson-cook-solid-part@8ca83063b3077c384483735ad093cc1cbd3a4f7109c26370169759f848bdae63",
+      "sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85"
+    }
+  ],
+  "checked_records": {
+    "part_fields": [
+      "pid",
+      "secid",
+      "mid",
+      "eosid"
+    ],
+    "parts": [
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        41,
+        31,
+        51
+      ]
+    ],
+    "cards": [
+      {
+        "keyword": "*MAT_ELASTIC",
+        "key": "mid",
+        "id": 1,
+        "fields": {
+          "ro": 7.85e-09,
+          "e": 210000.0,
+          "pr": 0.3
+        }
+      },
+      {
+        "keyword": "*MAT_ELASTIC",
+        "key": "mid",
+        "id": 2,
+        "fields": {
+          "ro": 7.85e-09,
+          "e": 200000.0,
+          "pr": 0.29
+        }
+      },
+      {
+        "keyword": "*SECTION_SOLID",
+        "key": "secid",
+        "id": 1,
+        "fields": {
+          "elform": 1
+        }
+      },
+      {
+        "keyword": "*MAT_ELASTIC",
+        "key": "mid",
+        "id": 101,
+        "fields": {
+          "ro": 7.8e-09,
+          "e": 210000.0,
+          "pr": 0.3
+        }
+      },
+      {
+        "keyword": "*MAT_PLASTIC_KINEMATIC",
+        "key": "mid",
+        "id": 103,
+        "fields": {
+          "ro": 7.8e-09,
+          "e": 210000.0,
+          "pr": 0.3,
+          "sigy": 350.0,
+          "etan": 1000.0
+        }
+      },
+      {
+        "keyword": "*MAT_JOHNSON_COOK",
+        "key": "mid",
+        "id": 115,
+        "fields": {
+          "ro": 7.83e-09,
+          "g": 77000.0,
+          "a": 792.0,
+          "b": 510.0,
+          "n": 0.26,
+          "c": 0.014,
+          "m": 1.03,
+          "tm": 1793.0,
+          "tr": 293.0,
+          "epso": 1.0,
+          "cp": 477000000.0
+        }
+      },
+      {
+        "keyword": "*MAT_RIGID",
+        "key": "mid",
+        "id": 120,
+        "fields": {
+          "ro": 7.8e-09,
+          "e": 210000.0,
+          "pr": 0.3,
+          "cmo": 1.0,
+          "con1": 7.0,
+          "con2": 7.0
+        }
+      },
+      {
+        "keyword": "*MAT_PIECEWISE_LINEAR_PLASTICITY",
+        "key": "mid",
+        "id": 124,
+        "fields": {
+          "ro": 7.8e-09,
+          "e": 210000.0,
+          "pr": 0.3,
+          "sigy": 350.0,
+          "etan": 1000.0
+        }
+      },
+      {
+        "keyword": "*MAT_SIMPLIFIED_JOHNSON_COOK",
+        "key": "mid",
+        "id": 198,
+        "fields": {
+          "ro": 7.8e-09,
+          "e": 210000.0,
+          "pr": 0.3,
+          "a": 350.0,
+          "b": 275.0,
+          "n": 0.36,
+          "c": 0.022
+        }
+      },
+      {
+        "keyword": "*EOS_LINEAR_POLYNOMIAL",
+        "key": "eosid",
+        "id": 201,
+        "fields": {
+          "c1": 100000.0
+        }
+      },
+      {
+        "keyword": "*EOS_GRUNEISEN",
+        "key": "eosid",
+        "id": 202,
+        "fields": {
+          "c": 4570000.0,
+          "s1": 1.49,
+          "gamao": 1.93
+        }
+      },
+      {
+        "keyword": "*MAT_JOHNSON_COOK",
+        "key": "mid",
+        "id": 31,
+        "fields": {
+          "ro": 7.83e-09,
+          "g": 77000.0,
+          "a": 792.0,
+          "b": 510.0,
+          "n": 0.26,
+          "c": 0.014,
+          "m": 1.03,
+          "tm": 1793.0,
+          "tr": 293.0,
+          "epso": 1.0,
+          "cp": 477000000.0
+        }
+      },
+      {
+        "keyword": "*EOS_GRUNEISEN",
+        "key": "eosid",
+        "id": 51,
+        "fields": {
+          "c": 4570000.0,
+          "s1": 1.49,
+          "gamao": 1.93
+        }
+      },
+      {
+        "keyword": "*SECTION_SOLID",
+        "key": "secid",
+        "id": 41,
+        "fields": {
+          "elform": 1
+        }
+      }
+    ]
+  },
+  "solver_validated": false,
+  "runs": [
+    {
+      "build": "413",
+      "version": "4.13.0.1",
+      "profile": "full",
+      "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "report_sha256": "1af2041f3f1fd6ff0ae053a83bba2c5ab699a230648f509234ff7033e2ac231b",
+      "tree": "f0180ec984097ac07592d329cc8719c88b3930b4cc4404ce7ff03915ffd7dbb7",
+      "counts": {
+        "nodes": 77,
+        "elements": 24,
+        "states": 1
+      },
+      "parts": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          41,
+          31,
+          51
+        ]
+      ],
+      "sections": [
+        [
+          1,
+          1
+        ],
+        [
+          41,
+          1
+        ]
+      ],
+      "section_headers": 1,
+      "node_first": true,
+      "export": "80b43058d1316cd59b888c57fb8f138608bc8515fd6618e126621e26caeadd0d",
+      "after_preamble": "971339c40a853f8db114741545c2f29171b9aa47115bae69fcb053b96801c9ba",
+      "save": "55e265df5cb143b782953838f6cab678",
+      "edits": [
+        "8b5026be9e504fbf8586fbe037509b2a",
+        "458866e8514e40f385b6032765cbf977",
+        "bc36515138e9493fb863fc32fdd2b561",
+        "939509f4639841828b712cf303ae7ecf",
+        "863683825a3f4554a7ca61e0178914cf",
+        "7b9d9aaaa6c74de08f8f78027a661f8e",
+        "f8b9b0cc7e00495e9b2b588a6ceb565d",
+        "acc0a311525d4ae69b5d069af1581bd0",
+        "18c831b04dfd4636abf37ca2a81caf1c"
+      ],
+      "native": [
+        {
+          "id": "5f5b70ad3aa949a78184a2668b895e98",
+          "manifest": "007bdb7237b1732d32039214ace5abdcf0532e8e23e0450f3ecdfd5ad9f3d4dd",
+          "started": "2026-12-27T11:02:05.150339+00:00",
+          "ended": "2026-12-27T11:02:07.471242+00:00",
+          "engine": "unverified"
+        },
+        {
+          "id": "0437a07f15ba45509ea9a1e7e6c107ff",
+          "manifest": "9c46283995f3f00b91d5d753de17cd35fc15cd3c45d9146b13ac145fac0e7fa1",
+          "started": "2026-12-27T11:02:07.486481+00:00",
+          "ended": "2026-12-27T11:02:09.695354+00:00",
+          "engine": "unverified"
+        },
+        {
+          "id": "c8e7eb6e1a1c408bb862dc19d14de261",
+          "manifest": "8e69e29a39443ef8ad543384eb525d7efafa95987b57f78bdde556a4fcea3e1f",
+          "started": "2026-12-27T11:02:09.730260+00:00",
+          "ended": "2026-12-27T11:02:11.921380+00:00",
+          "engine": "unverified"
+        }
+      ]
+    },
+    {
+      "build": "410",
+      "version": "4.10.0.1",
+      "profile": "full",
+      "exe_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "report_sha256": "ede75d90db8b0a62924c0204226838d487c34070c9b11bc9e27ff920e3a802a9",
+      "tree": "f0180ec984097ac07592d329cc8719c88b3930b4cc4404ce7ff03915ffd7dbb7",
+      "counts": {
+        "nodes": 77,
+        "elements": 24,
+        "states": 1
+      },
+      "parts": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          41,
+          31,
+          51
+        ]
+      ],
+      "sections": [
+        [
+          1,
+          1
+        ],
+        [
+          41,
+          1
+        ]
+      ],
+      "section_headers": 2,
+      "node_first": false,
+      "export": "b1f99734038acdff266a95047e5d9512a710cfadf387a48c209edaf7b41f2342",
+      "after_preamble": "b15946f992956ae456bb13add36b1a16aafa80c805593b73fb0924422bb5137b",
+      "save": "79aab57c6d7240c69531c46e09061770",
+      "edits": [
+        "bcf449ccf28043f4be4ca3984839c030",
+        "eb2b8acb41134da0829419ebecb5bb55",
+        "a30a4e878c004bc8931b96022c222b8d",
+        "75699faa78b34ebcae911dcf960c7c0e",
+        "c2783446012f4481b7468e8666c44a7e",
+        "4d2456dfe0984f9986f9dd7c8375653f",
+        "760e13d39c7648a1bb0cb959d193671f",
+        "556bfb7abee64397861eb6eb1890f851",
+        "de56eefa6b2946a186d184436a181ceb"
+      ],
+      "native": [
+        {
+          "id": "90f4a2636f674458b31dbf0f70854608",
+          "manifest": "9e2f109c00154313c72ddba183acea483f8826fab81889a3ddb4600ccf7c86b2",
+          "started": "2026-12-27T11:02:33.755351+00:00",
+          "ended": "2026-12-27T11:02:36.316468+00:00",
+          "engine": "unverified"
+        },
+        {
+          "id": "f77f114fa47b41208c5156add0d40568",
+          "manifest": "51a9335df24dacdcdc852ed9197a9ba67bdb6076b52bf9ab5adc64315546ea33",
+          "started": "2026-12-27T11:02:36.344067+00:00",
+          "ended": "2026-12-27T11:02:38.845539+00:00",
+          "engine": "unverified"
+        },
+        {
+          "id": "3cee3513c79443bf9dd08662b97d4e8b",
+          "manifest": "6325509c915f909683423be5d0a25e4f2fcfb8c32a5d3d8f842dfc51a37ddd18",
+          "started": "2026-12-27T11:02:38.940868+00:00",
+          "ended": "2026-12-27T11:02:41.519704+00:00",
+          "engine": "unverified"
+        }
+      ]
+    },
+    {
+      "build": "411",
+      "version": "4.11.0.1",
+      "profile": "compact",
+      "exe_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "config_sha256": "39843ae89cb8faf43b8b891b5d4133629ca011abb5c1dd9b2e47861d20e676f7",
+      "report_sha256": "e66403fc6d5cc4bb122bca0dc9c87b2ac3940909fc7afd64054f78fdf6315ce6",
+      "tree": "f0180ec984097ac07592d329cc8719c88b3930b4cc4404ce7ff03915ffd7dbb7",
+      "counts": {
+        "nodes": 77,
+        "elements": 24,
+        "states": 1
+      },
+      "parts": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          41,
+          31,
+          51
+        ]
+      ],
+      "sections": [
+        [
+          1,
+          1
+        ],
+        [
+          41,
+          1
+        ]
+      ],
+      "section_headers": 2,
+      "node_first": true,
+      "export": "daa798211f73361157c7779549c6ebe7ebebf51219856f1cfbba8c63ea4fc451",
+      "after_preamble": "3fe241f292219c3c256e395e6bc312dfa744b175551e7a5d77a8d3597a17738c",
+      "save": "44d0a93f182741a6a3e99cdd36ed5ba2",
+      "edits": [
+        "2b3c0435d06d45aeaddf22e084cebb80",
+        "369795d86baf42a69c451ca9b73c3859",
+        "9d9b4835dca84da590a2f61f72bc8805",
+        "f5bd7d917765433c8e88e09d5ca0b6fb",
+        "64a2e77c8a01402fba76747bc73edbbc",
+        "b4aac3eea559484eb19180936a84b8ae",
+        "0aafc9d8c6934cbb9f485019d9393af2",
+        "f6f3bcfeca68485d9b27f93a196a2c22",
+        "8b5a188c07f041159f8d992be3ba7eee"
+      ],
+      "native": [
+        {
+          "id": "82eca648b27b41cc81ba64eb7ee39aa0",
+          "manifest": "74d86be77b20df7e6e0d0f4862873c30a83afd4bbf7ea7062fb60362af1137b1",
+          "started": "2026-12-27T11:03:00.456587+00:00",
+          "ended": "2026-12-27T11:03:03.007959+00:00",
+          "engine": "unverified"
+        },
+        {
+          "id": "1ffaeb67cd9b4d1cb96e9f450c40ec16",
+          "manifest": "234c6f9e1f4e2ee6fd3e3deb3760db4eabcaf74a05176cc0dc996b05b4d2d7e5",
+          "started": "2026-12-27T11:03:03.084020+00:00",
+          "ended": "2026-12-27T11:03:07.171315+00:00",
+          "engine": "unverified"
+        },
+        {
+          "id": "9f6f2ec258bd46f4a703d065e45b5a41",
+          "manifest": "faa76cab3792c422d840f7bd681b3dcd2fce00664e9a9b072fa0b164ae2d0845",
+          "started": "2026-12-27T11:03:07.464607+00:00",
+          "ended": "2026-12-27T11:03:10.133093+00:00",
+          "engine": "unverified"
+        }
+      ]
+    },
+    {
+      "build": "412",
+      "version": "4.12.0.1",
+      "profile": "full",
+      "exe_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "report_sha256": "22743baf12fdb4aaabdc910b2b6a2db25421740254d11407afa7e5c17b57ba87",
+      "tree": "f0180ec984097ac07592d329cc8719c88b3930b4cc4404ce7ff03915ffd7dbb7",
+      "counts": {
+        "nodes": 77,
+        "elements": 24,
+        "states": 1
+      },
+      "parts": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          41,
+          31,
+          51
+        ]
+      ],
+      "sections": [
+        [
+          1,
+          1
+        ],
+        [
+          41,
+          1
+        ]
+      ],
+      "section_headers": 2,
+      "node_first": true,
+      "export": "4c08434f2aadb5631479073c705011530a4c086a7d37a0e6bdc88d93552ae234",
+      "after_preamble": "63aa0b14b21578d63301dcc4e25d39e045273ba1fdd768a50ef29c8fa918eeaf",
+      "save": "a936aae0bc554460b9b4f7a5d3915416",
+      "edits": [
+        "fc1d12fba3334be693d402a7b6154775",
+        "db7f82fea0564209bf24caf353da1514",
+        "59fbc8f65d4244f7b2d7a90e968a8c9f",
+        "a6eec3c3ed05478895142b663944fd8a",
+        "c254193fb51545bdbc9abe42397a2c5d",
+        "7be387483ce24a0bbd03b48743fb46bd",
+        "c14e2cf39aff4166876dc4b0a317c8f0",
+        "296e179c23c648e7a42bdc5bf06e47f9",
+        "0496aae6a2434450970b3e4530b9488c"
+      ],
+      "native": [
+        {
+          "id": "a7175e77d4bf4e299f8e5a188f17d875",
+          "manifest": "a15514f3363903665ea159ae1b2ccbd2e246fa39f930e22939d41338e25164c2",
+          "started": "2026-12-27T11:03:27.987727+00:00",
+          "ended": "2026-12-27T11:03:35.030889+00:00",
+          "engine": "unverified"
+        },
+        {
+          "id": "aac8425fbcfb4ab9a9b2b79852767d1d",
+          "manifest": "54a3eee3930a7978798763de9d18154a7c483d062ecec52a01472a78e68251b2",
+          "started": "2026-12-27T11:03:35.243829+00:00",
+          "ended": "2026-12-27T11:03:37.618837+00:00",
+          "engine": "unverified"
+        },
+        {
+          "id": "c9f7ab7df4844ca7a49c0e40a3f73522",
+          "manifest": "231fe2bf429c21da065cb51755305439ec2df292aa5552bf6569c4f15477aa3d",
+          "started": "2026-12-27T11:03:37.835282+00:00",
+          "ended": "2026-12-27T11:03:41.934155+00:00",
+          "engine": "unverified"
+        }
+      ]
+    },
+    {
+      "build": "414",
+      "version": "4.14.0.1",
+      "profile": "compact",
+      "exe_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "report_sha256": "7b1d7a3bd109c086c5c1a5e88b1f3d62f77bd7bcf9cff23eb6573b74722dd5cf",
+      "tree": "f0180ec984097ac07592d329cc8719c88b3930b4cc4404ce7ff03915ffd7dbb7",
+      "counts": {
+        "nodes": 77,
+        "elements": 24,
+        "states": 1
+      },
+      "parts": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          41,
+          31,
+          51
+        ]
+      ],
+      "sections": [
+        [
+          1,
+          1
+        ],
+        [
+          41,
+          1
+        ]
+      ],
+      "section_headers": 1,
+      "node_first": true,
+      "export": "4c8865ab5a44579b17d4e39329d30283a9396fa586a9b571c3a673148a139928",
+      "after_preamble": "971339c40a853f8db114741545c2f29171b9aa47115bae69fcb053b96801c9ba",
+      "save": "18b01bca985e4a0b83d80e9955ccfa60",
+      "edits": [
+        "07d88c248c6343daad8be36b65d74c60",
+        "9ea2951c50db4b71af9ea21078094baf",
+        "24250e08628042d2b0f78cdf5a2dc901",
+        "2f30710372a94a0287f4370b1e07125f",
+        "be7018d257ca4e45a0501e80c8f0c997",
+        "574d62ec1ce049cf97d636bdf9700631",
+        "0e551962dfb34f0ab3bc048d182c490c",
+        "d7ee7068ec5642188d25ede7f093307d",
+        "5126818d60ae4f99aeca0c1ce0099ae1"
+      ],
+      "native": [
+        {
+          "id": "c6a8c6a6f22a40bca199944ac4a7325f",
+          "manifest": "9c6027a953543d1281372906061ce44b4d3785675f62be0f0baf834814f74fed",
+          "started": "2026-12-27T11:04:01.206321+00:00",
+          "ended": "2026-12-27T11:04:04.981074+00:00",
+          "engine": "unverified"
+        },
+        {
+          "id": "16228af456a24b04b298488ff035416f",
+          "manifest": "2e6b622a6f07a12a1bbef5b255995a8ec3163921fbd40d108b6bfeccdc6dee45",
+          "started": "2026-12-27T11:04:05.249305+00:00",
+          "ended": "2026-12-27T11:04:09.069807+00:00",
+          "engine": "unverified"
+        },
+        {
+          "id": "5b8ca420e9a042aab81af2f78850f4f4",
+          "manifest": "bf926ce55d3c89ab0f11785bd7a700a2d844669c1f26d53fa84c79bc5e8e6ee9",
+          "started": "2026-12-27T11:04:09.266734+00:00",
+          "ended": "2026-12-27T11:04:13.695226+00:00",
+          "engine": "unverified"
+        }
+      ]
+    }
+  ]
+}
