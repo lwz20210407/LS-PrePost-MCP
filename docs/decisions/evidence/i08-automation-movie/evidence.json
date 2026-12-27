@@ -1,0 +1,303 @@
+{
+  "schema_version": 3,
+  "task_id": "I08",
+  "verification_level": "L1",
+  "task_status_changed": false,
+  "native_executed": false,
+  "actual_git_revision": "82a17e5e5614b0d562a32cee0574d9772ae04c2a",
+  "git_tree": "22a2cf04259f352675fc523b18368d308d91ff56",
+  "source_unchanged": true,
+  "source_kind": "git archive",
+  "source_snapshot_sha256": "08dad24aa53d43a7e913d7eb53745861023c8dc50691dfca5274b8835e162f5d",
+  "complete_source_files": 970,
+  "verified_archive_blobs": 2000,
+  "crlf_converted_files": 1993,
+  "source_checkpoints": 3,
+  "product_source_identity": [
+    {
+      "path": "src/ls_prepost_mcp/operation_registry.py",
+      "git_blob_id": "bade38b427c77c50c6268d15e556ba4018933477",
+      "sha256_actual": "ebea0bea72737cac592186c95774d6c007637387a2c62c8d253f106a54b056ab",
+      "sha256_lf": "3d1941556aa6a3aad5a3a4ed4e8fdc88fe6be77a544093b7f79ab6a75ada11a5"
+    },
+    {
+      "path": "src/ls_prepost_mcp/server.py",
+      "git_blob_id": "3d9cd2f1a1b8244e4384020fef3cd3f9cd9c59ba",
+      "sha256_actual": "59e09cd41140b2d9c2bdaff4fb46b2aa648df6ae4a8b0a91d251881ce66051ca",
+      "sha256_lf": "7f800807a2a4d3ddbaddaf6ca4d71a0af78b3bcfc8ac1dd934cc5958552c74d9"
+    },
+    {
+      "path": "src/ls_prepost_mcp/compact_server.py",
+      "git_blob_id": "f7d3b70a69e856033f993fce676fa36f83044a66",
+      "sha256_actual": "b3b440d5d13168ab6181c9b4b249a2861e53f48092535edded0f02d74cf144d8",
+      "sha256_lf": "b6fdf59b573ea890addbdbf4ca02d9c5bafac8f9b3637dce6261043004a1f133"
+    },
+    {
+      "path": "src/ls_prepost_mcp/data/operations.json",
+      "git_blob_id": "70dd38c6a475a29b855b2588bb082d8e4bf22bbb",
+      "sha256_actual": "9a79d0ec5508cbad6af151f3da831105a505fc0f4fe956e31f9a85075af65137",
+      "sha256_lf": "10b246ea2c4e42cc1594e60d8e6dc55039e552540a74ca4c40a8ff09b99de7ff"
+    }
+  ],
+  "test_source_identity": [
+    {
+      "path": "tests/test_migration_discovery_metadata.py",
+      "git_blob_id": "c241ebb830447b9e438524e91afea91ccd2722a8",
+      "sha256_actual": "f701909c8fff710e2a2dd12beaf18c47bd9f1d97b71e69116e189e3c6556d443",
+      "sha256_lf": "1972ae1335cc0dd92251adf04c9590a22f81a8f1f8d4da38597a390d08e99bc4"
+    },
+    {
+      "path": "tests/test_operation_registry.py",
+      "git_blob_id": "7b58277ad9f02068d80f3f0be3d28d370f4bdd1d",
+      "sha256_actual": "09d9957f425dc43758a2ce916496b73b65518dbba151bd5e867a410169bebc5d",
+      "sha256_lf": "f722dd4c58ffde60873b334dd186d1bf68ee83eed3cdea1ec7e230380926390a"
+    },
+    {
+      "path": "tests/test_compact_server.py",
+      "git_blob_id": "ae14511aa5c9fd97370339564b647d6182ec7d36",
+      "sha256_actual": "367d8c0dfa44c50f50efb35a374fabcd1996c1211251249fa07ea82aaf9cd9e1",
+      "sha256_lf": "0b42894b71f2d7d5164599cbeeb5634dc7d6a9cf01b7e18e4f061ce8e2d260c1"
+    },
+    {
+      "path": "tests/test_knowledge_diagnostics.py",
+      "git_blob_id": "7dc84a3a06780fb9b00b2dcc1e49fabda89968b1",
+      "sha256_actual": "8be46c401cb4da31515d8b67f688941307cc389162008e4de7b8769e3c74e4fd",
+      "sha256_lf": "aa66538ceb0e2b7c67ef60dd5981806cecf204b70a7755bece0684d2009c17ae"
+    }
+  ],
+  "current_suite": {
+    "passed": 31,
+    "deselected": 0,
+    "stdio_cases": 6,
+    "junit_sha256": "e61c8a164b2914402bd39790160b87bed8faf640d656621ca9c22c79ac3d703a",
+    "log_sha256": "0773d5015f766108ddbf7a6fc0ecf2ea6e7ba9d2bf86559623b23247e03b695d"
+  },
+  "optional_sdk_absence": {
+    "passed": 18,
+    "deselected": 2,
+    "stdio_cases": 0,
+    "junit_sha256": "f94947e954e3c0c5deb6f3f0fc9831ebb785064e0e2d5c53317a598061f7f0ba",
+    "log_sha256": "2f92bdf9590607cee97098ea2d623c230003149d7ebcd59828acf335e470da80"
+  },
+  "catalog": {
+    "registered": 167,
+    "compatibility_names": 142,
+    "canonical": 25,
+    "compatibility_period": "v0.6",
+    "full_default": 167,
+    "full_explicit": 167,
+    "compact_entrypoints": 3,
+    "compact_descriptions": 334,
+    "compact_pages": [
+      50,
+      50,
+      50,
+      17
+    ],
+    "profiles_changed": false,
+    "metadata_namespace": "ls-prepost-mcp",
+    "metadata_fields": [
+      "operation_id",
+      "migration_target",
+      "legacy_until",
+      "compatibility_alias",
+      "migration_target_registered"
+    ],
+    "registration_implies_equivalent_call": false,
+    "registration_implies_native_support": false,
+    "aliases_with_newly_registered_target": [
+      "control_gui_animation",
+      "create_workflow",
+      "export_gui_animation",
+      "export_gui_field_animation",
+      "import_command_recording",
+      "inspect_workflow",
+      "parameterize_workflow",
+      "run_workflow",
+      "run_workflow_sweep",
+      "start_session_recording",
+      "stop_session_recording"
+    ],
+    "new_operations": [
+      "export_movie",
+      "record_to_recipe",
+      "run_sweep"
+    ],
+    "verified_argument_schemas": 167,
+    "full_rejects_extra": [
+      "export_movie",
+      "record_to_recipe",
+      "render_fringe",
+      "run_sweep"
+    ],
+    "focus": {
+      "export_movie": {
+        "parameters": [
+          "averaging",
+          "end_time",
+          "family",
+          "first_state",
+          "format",
+          "fps",
+          "height",
+          "last_state",
+          "layer",
+          "part_id",
+          "path",
+          "quantity",
+          "render_mode",
+          "start_time",
+          "step",
+          "stored_point",
+          "time_units",
+          "units",
+          "view",
+          "width",
+          "zoom"
+        ],
+        "required": [
+          "family",
+          "format",
+          "path",
+          "quantity",
+          "time_units",
+          "units"
+        ],
+        "properties_sha256": "e6bd1e7ad6b18a6fcf4537332e2bb15ce5619331f22fd943d2a07cd665a7bcd7",
+        "full_additional_properties": false
+      },
+      "record_to_recipe": {
+        "parameters": [
+          "bindings",
+          "expected_counts",
+          "outputs",
+          "recording"
+        ],
+        "required": [
+          "recording"
+        ],
+        "properties_sha256": "b7d7ef98c637973d4f6c9f27e734490191fd16c9b673b409a269d086bcc5baa3",
+        "full_additional_properties": false
+      },
+      "render_fringe": {
+        "parameters": [
+          "averaging",
+          "family",
+          "layer",
+          "part_id",
+          "path",
+          "quantity",
+          "render_mode",
+          "state",
+          "stored_point",
+          "time",
+          "time_units",
+          "units",
+          "view",
+          "zoom"
+        ],
+        "required": [
+          "family",
+          "path",
+          "quantity",
+          "time_units",
+          "units"
+        ],
+        "properties_sha256": "5fb67f56a02b383a086201e446c1a8f5ab7e50589743ebd4cf40054ddfb0dfb5",
+        "full_additional_properties": false
+      },
+      "run_recipe": {
+        "parameters": [
+          "file_type",
+          "launch_mode",
+          "model",
+          "parameters",
+          "recipe",
+          "session_id"
+        ],
+        "required": [
+          "recipe"
+        ],
+        "properties_sha256": "40e312345a07788345e75f7e66136621b16517857f5462a6045bf88f13464276",
+        "full_additional_properties": null
+      },
+      "run_script": {
+        "parameters": [
+          "capture_model",
+          "code",
+          "context",
+          "dependencies",
+          "expected_counts",
+          "file_type",
+          "initial_node_ids",
+          "language",
+          "launch_mode",
+          "macro_name",
+          "macro_pick_jobs",
+          "model",
+          "outputs",
+          "parameters",
+          "session_id"
+        ],
+        "required": [
+          "code",
+          "language"
+        ],
+        "properties_sha256": "762c339c5ec67c686d88c782f3f32073569d3b83662a6a153976678099b658c4",
+        "full_additional_properties": null
+      },
+      "run_sweep": {
+        "parameters": [
+          "backend",
+          "cases",
+          "launch_mode",
+          "max_cases",
+          "model",
+          "recipe",
+          "resume_job_id",
+          "workers"
+        ],
+        "required": [
+          "backend",
+          "cases",
+          "model"
+        ],
+        "properties_sha256": "232b07000a3f039466fdd873cdbda62e6f971fe0c32983925726ccc2f87818f8",
+        "full_additional_properties": false
+      }
+    },
+    "all_parameter_tables_sha256": "71fb5ed85620112948e4ec4f26137a55e31594fc3e34820e08bed237f965dc8b",
+    "validated_metadata_sha256": "2f1720abf9f7e38b6c1b6ff95822ef554889c39516c2e6e77f60934f357afd23",
+    "raw_sha256": {
+      "default": "bc69180410af2709d8a491d2b4f1a31d9719fcb1b737d06164ef113ba6edfc94",
+      "full": "bc69180410af2709d8a491d2b4f1a31d9719fcb1b737d06164ef113ba6edfc94",
+      "compact": "04f6dee51ed6f421be1642b505cb20f6972b021bfa617368e32da8190e08ec9c"
+    }
+  },
+  "previous_evidence": {
+    "directory": "docs/decisions/evidence/i08-render-fringe",
+    "original_objects_rewritten": false,
+    "actual_git_revision": "a67a31de85ef87a8a75208967d5b7c5092e7c799",
+    "repository_lf_sha256": {
+      "report.md": "cae32c5930bbe893d3fd113d352b12ef9584e40ba7412b3ffac4bd6eab2f1ea1",
+      "evidence.json": "a96800a848c280b4f7c6e90ed6a22977a98808a09f5166491fd69e52d78ece03"
+    }
+  },
+  "baseline_registration": {
+    "actual_git_revision": "a67a31de85ef87a8a75208967d5b7c5092e7c799",
+    "registered": 164,
+    "git_blob_id": "c1f4ad760624f86c46ebb37da477a65698d88881",
+    "sha256_git": "63c7957eb667f85ec057c519105e92ad1e0a31f80e5ad2066d654a6b0af07dfe"
+  },
+  "support_sha256": {
+    "wire82/i08/client.py": "fd97b2d579f30ef79860cb7b279d1428c539b66ae170055298c98cb807304708",
+    "review_catalog.py": "bee249941bb00807cd0242568f830b0f49586d1803474a88ddfa2e8265dba83f",
+    "capture.py": "6d65e0ec5f006ce6dc4baee51a3f969434636cfc1165623e3e0aedd16407eac2"
+  },
+  "readback": {
+    "imported_project": false,
+    "imported_capture_client": false,
+    "isolated_standard_library": true,
+    "receipt_sha256": "b02cbd052a53132b893e966068f45b81f475ea5aa374a522ec4ef8bee8ceb89f"
+  }
+}

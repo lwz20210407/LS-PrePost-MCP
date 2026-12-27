@@ -6,7 +6,7 @@ from itertools import product
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PROOF = ROOT / "docs/decisions/evidence/q02-shell-layer/verified-auto.json"
+PROOF = ROOT / "docs/decisions/evidence/q02-shell-layer/verified-window.json"
 VERSIONS = {f"4.{v}.0.1" for v in range(10, 14)}
 
 
@@ -15,7 +15,22 @@ def lf_sha(path):
 
 
 def test_replay_uses_fresh_jobs_and_preserves_numeric_exports():
-    first = json.loads(PROOF.with_name("verified.json").read_bytes())
+    _compare_replays("verified.json")
+    _compare_replays("verified-auto.json")
+    original = json.loads(PROOF.with_name("verified.json").read_bytes())
+    previous = json.loads(PROOF.with_name("verified-auto.json").read_bytes())
+    latest = json.loads(PROOF.read_bytes())
+    jobs = [row[key] for data in (original, previous, latest) for row in data["renders"]
+            for key in ("native_tensor_job", "native_plot_job", "render_job")]
+    ties = [row["job"] for data in (original, previous, latest) for row in data["ambiguous"]]
+    assert len(jobs) == 72 and len(ties) == 12 and len(set(jobs + ties)) == 84
+    assert {v["case"] for v in latest["preflight_replays"]} == {"qd", "water", "bird"}
+    assert all(v["layer"] == "mid" and v["state"] == 1 and len(v["log_sha256"]) == 64
+               for v in latest["preflight_replays"])
+
+
+def _compare_replays(previous_file):
+    first = json.loads(PROOF.with_name(previous_file).read_bytes())
     latest = json.loads(PROOF.read_bytes())
     before = {r[k] for r in first["renders"] for k in ("native_tensor_job", "native_plot_job", "render_job")}
     after = {r[k] for r in latest["renders"] for k in ("native_tensor_job", "native_plot_job", "render_job")}
@@ -31,9 +46,12 @@ def test_replay_uses_fresh_jobs_and_preserves_numeric_exports():
 
 def test_public_receipts_remain_bound_to_the_executed_files():
     proof = json.loads(PROOF.read_bytes())
-    assert proof["execution_tree"] == "7c63e0864e03a0c62aee8756871e0007e66a82f2"
+    previous = PROOF.with_name("verified-auto.json")
+    assert proof["execution_tree"] == "77523e46723e4dce1ffa8ff347dd44c5b782a51d"
+    assert json.loads(previous.read_bytes())["execution_tree"] == "7c63e0864e03a0c62aee8756871e0007e66a82f2"
     assert proof["layer_selection_source"] == "b017fa74d917a125c60bd52605eeee14b0807165"
-    assert lf_sha(PROOF) == "f27f470745844e6a8dfa9e866056950a2b643a92b3de3a9a0a56a02f5a51e15b"
+    assert lf_sha(PROOF) == "68db0c9039e50c8f0acd8b1bb17d4e89c65310ffe37227cb698428e3fbbb7eec"
+    assert lf_sha(previous) == proof["prior_sha256_lf"] == "f27f470745844e6a8dfa9e866056950a2b643a92b3de3a9a0a56a02f5a51e15b"
     archive = PROOF.with_name("verified.json")
     assert lf_sha(archive) == "2dc8a46c6a5aef5e8a00591674b95a38f63988049fcee6f0dcf5c6ebfdf97c98"
     original = json.loads(archive.read_bytes())

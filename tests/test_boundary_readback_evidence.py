@@ -99,7 +99,10 @@ def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
     calibrated = index["previous_current_before_node_display"]["P05"]
     assert calibrated["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary/evidence.json"
     assert current["path"] != calibrated["path"]
-    for selection in (previous, calibrated, current):
+    prior = index["previous_current_before_automation_batch"]["P05"]
+    assert prior["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-node-display/evidence.json"
+    assert current["path"] != prior["path"]
+    for selection in (previous, calibrated, prior, current):
         path = ROOT / selection["path"]
         assert path.resolve().is_relative_to((ROOT / "docs/decisions/evidence").resolve())
         raw = path.read_bytes().replace(b"\r\n", b"\n")
@@ -117,7 +120,10 @@ def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
         if selection == calibrated:
             assert data["previous_current"] == previous
             prior_calibration = data["calibration_history"]
-    assert data["previous_current"] == calibrated
+        if selection == prior:
+            assert data["previous_current"] == calibrated
+            assert data["calibration_history"] == prior_calibration
+    assert data["previous_current"] == prior
     assert data["calibration_history"] == prior_calibration
     history = data["calibration_history"]
     assert history["status"] == "failed" and history["current_context_native_jobs"] == 0
