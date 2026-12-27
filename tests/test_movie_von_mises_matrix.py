@@ -119,33 +119,42 @@ def test_replayed_movies_bind_rendering_sources_and_reproduce_every_frame():
     assert fresh["source_snapshot_sha256"] == "4fe13d201ff17c7627394d750de59fbe4b58796e8fdab86a9abd84b515731937"
     modules = fresh.pop("modules_sha256_lf")
     assert len(modules) == 24
-    # Bind the recorded build policy and the subsequent GUI-only addition separately.
-    assert "native/versions.py" in modules
-    for name, expected in modules.items():
-        if name == "native/versions.py":
-            assert_version_extension(ROOT / "src/ls_prepost_mcp" / name, expected)
-        else:
-            assert digest(ROOT / "src/ls_prepost_mcp" / name) == expected, name
-    assert fresh.keys() == DATA.keys()
-    for key in DATA.keys() - {"actual_git_revision", "source_tree", "source_snapshot_sha256", "verified_builds"}:
-        assert fresh[key] == DATA[key]
+    root = ROOT / "src/ls_prepost_mcp"
+    assert_version_extension(root / "native/versions.py", modules["native/versions.py"])
+    path = FOLDER / "von-mises-d56.json"
+    assert digest(path) == "0a951c1dcc283fbf694bc263e762cb7e14f0be8d1e82309426d83a06c9b0a90f"
+    replay = json.loads(path.read_bytes())
+    assert replay["actual_git_revision"] == "9d77ff8f0070e80a7162c399969cc46dbb07ad93"
+    assert replay["source_tree"] == "b039eef489d9815e59a6841618defa14799c9f98"
+    assert replay["source_snapshot_sha256"] == "f1c33484e536f3b282cd8ce597a5df192b0c26d804e8509b6f742794a20d9509"
+    current = replay.pop("modules_sha256_lf")
+    assert current.keys() == modules.keys() | {
+        "server.py", "tensor_field.py", "field_metrics_tools.py", "field_publication.py", "domain/results/physical.py",
+    }
+    assert {k for k in modules if current[k] != modules[k]} == {"native/versions.py", "domain/results/lasso_backend.py"}
+    for name, expected in current.items():
+        assert digest(root / name) == expected, name
+    for record in (fresh, replay):
+        assert record.keys() == DATA.keys()
+        for key in DATA.keys() - {"actual_git_revision", "source_tree", "source_snapshot_sha256", "verified_builds"}:
+            assert record[key] == DATA[key]
     jobs = set()
 
-    def verify(old, new):
+    def verify(old, new, latest):
         if isinstance(old, dict):
-            assert old.keys() == new.keys()
+            assert old.keys() == new.keys() == latest.keys()
             for key, value in old.items():
                 if key in {"job", "render", "tensor"}:
-                    for job in (value, new[key]):
+                    for job in (value, new[key], latest[key]):
                         assert re.fullmatch("[0-9a-f]{32}", job) and job not in jobs
                         jobs.add(job)
                 else:
-                    verify(value, new[key])
+                    verify(value, new[key], latest[key])
         elif isinstance(old, list):
-            for first, second in zip(old, new, strict=True):
-                verify(first, second)
+            for first, second, third in zip(old, new, latest, strict=True):
+                verify(first, second, third)
         else:
-            assert type(old) is type(new) and old == new
+            assert type(old) is type(new) is type(latest) and old == new == latest
 
-    verify(BUILDS, fresh["verified_builds"])
-    assert len(jobs) == 230
+    verify(BUILDS, fresh["verified_builds"], replay["verified_builds"])
+    assert len(jobs) == 345
