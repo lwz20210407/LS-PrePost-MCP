@@ -133,9 +133,9 @@ tasks:
     status: partial
     existing: [inspect_model, inspect_keyword_deck, list_parts, list_nodes, inspect_gui_mesh, model_info]
     gaps:
-      - model_info（关键字引擎）已输出 Include 树与 Part/材料/截面/集合关联；与 LSPP Keyword Manager 的原生读回对比未做
+      - include_contact 的两种 MCP 配置均能直接列出接触部件，五类计数与 4.13 Keyword Manager 归档一致。规则集合只报告声明，未展开成员。指定私有大模型仍缺本轮可复核计时
       - 公开阵列 301,392 个壳的两种模式清单查询均在 15 秒内，支持客户端按部件、材料、截面交集定位。指定私有语料此前 49 万单元 inspect 21.6 s 的记录不在仓库
-    evidence: [examples/workflows/model_inventory.py, tests/test_model_inventory.py, docs/decisions/evidence/p01-scale/report.md, tests/test_contact_inventory_evidence.py, docs/decisions/evidence/p01-contact/report.md]
+    evidence: [examples/workflows/model_inventory.py, tests/test_model_inventory.py, docs/decisions/evidence/p01-scale/report.md, tests/test_contact_inventory_evidence.py, docs/decisions/evidence/p01-contact/report.md, docs/decisions/evidence/p01-keyword-manager/report.md, tests/test_keyword_manager_evidence.py, docs/decisions/evidence/p01-public-declarations/report.md, tests/test_public_set_inventory_evidence.py]
     acceptance:
       - corpus:include_contact 上返回部件/材料/截面/集合/单元类型计数，与 LSPP Keyword Manager 读回一致
       - 返回 Include 树（文件、相对路径、层级），与源文件结构一致
@@ -497,8 +497,8 @@ tasks:
     existing: [result_info, inspect_d3plot_scl, inspect_d3plot_database, inspect_result_fields, inspect_binout, inspect_binout_variable, inspect_lsreader, inspect_dpf_results]
     gaps:
       - 审核02 P0-1 的标题关联已用三份配套关键字树独立核对 16 个 Part；仍缺完整原生属性对照与独立完成审阅，保持 partial。缺 part_ids 时用户 PID 未确认，不把标题序号用于部件过滤/部件历史
-      - 审核02 P1-8：原生对照只覆盖状态数/时间；HSV、部件/标题、删除计数仍需独立核对。4.8 的 result_info 崩溃由 I04 跟踪
-    evidence: [tests/test_result_overview.py, tests/test_result_overview_validity.py, docs/decisions/evidence/q01/report.md, docs/decisions/evidence/q01-validity/report.md, tests/test_result_overview_native.py, docs/decisions/evidence/q01-native-comparison/report.md, docs/decisions/evidence/q01-native-comparison/evidence.json]
+      - 五版在 5 个样本上核对时间、末态存活实体、部件标题及可读历史变量。缺用户部件号的结果保持 partial，须显式提供配套关键字并核验连通性。可读通道数未覆盖所有格式。4.8 的 result_info 崩溃由 I04 跟踪
+    evidence: [tests/test_result_overview.py, tests/test_result_overview_validity.py, docs/decisions/evidence/q01/report.md, docs/decisions/evidence/q01-validity/report.md, tests/test_result_overview_native.py, docs/decisions/evidence/q01-native-comparison/report.md, docs/decisions/evidence/q01-native-comparison/evidence.json, docs/decisions/evidence/q01-inventory/report.md, tests/test_inventory_build_compatibility.py, examples/workflows/paired_inventory.py, docs/decisions/evidence/q01-inventory/paired.md]
     notes:
       - 审核02 标题修复与失效旧断言见 docs/decisions/evidence/q01-title-review02/report.md；产品 blob 绑定，后续改动须刷新或标记证据被取代
     acceptance:
@@ -1029,8 +1029,8 @@ tasks:
     status: partial
     existing: [start_session_recording, stop_session_recording, import_command_recording, parameterize_workflow]
     gaps:
-      - 已用批处理生成的原生测距记录验证双节点参数化、生成 L2 骨架及无图形回放。圆柱壳教程在四版恢复录制参数、移除视图命令并生成新网格，4.13 实跑生成的测试。尚缺真实手工 GUI 录制和通用命令处理，未知行保留为 unverified 并停止自动执行
-    evidence: [examples/workflows/record_to_recipe.py, tests/test_record_to_recipe.py, docs/decisions/evidence/a07-recording/report.md, examples/workflows/cylinder_recipe.py, tests/test_cylinder_recipe.py, docs/decisions/evidence/a07-cylinder/report.md, examples/workflows/recorded_history.py, tests/test_recorded_history.py, docs/decisions/evidence/a07-recorded-history/report.md]
+      - 已用批处理生成的原生测距记录验证双节点参数化、生成 L2 骨架及无图形回放。圆柱壳教程在四版恢复录制参数、移除视图命令并生成新网格，4.13 实跑生成的测试。另在 4.13 自建 GUI 会话完成螺栓出图录制、两种配置转换和两次独立回放。程序驱动的录制尚未覆盖人工交互。未知行保留为 unverified 并停止自动执行，仍需核验人工确认后的回放
+    evidence: [examples/workflows/record_to_recipe.py, tests/test_record_to_recipe.py, docs/decisions/evidence/a07-recording/report.md, examples/workflows/cylinder_recipe.py, tests/test_cylinder_recipe.py, docs/decisions/evidence/a07-cylinder/report.md, examples/workflows/recorded_history.py, tests/test_recorded_history.py, docs/decisions/evidence/a07-recorded-history/report.md, docs/decisions/evidence/a07-gui-bolt/report.md, tests/test_gui_bolt_recording_evidence.py]
     acceptance:
       - 读取一次 GUI 会话的命令记录，剔除纯视图噪声，生成 cfile 或 .mac 配方
       - 未识别命令原样保留并标记 unverified，不丢弃、不阻止回放
