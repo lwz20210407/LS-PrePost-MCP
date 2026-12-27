@@ -24,6 +24,9 @@ ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence"
 OBSERVATIONS = (FOLDER / "a07-gui-capture/observations.json").read_bytes().replace(b"\r\n", b"\n")
 RUN = json.loads(OBSERVATIONS)
+HANDOFF = (FOLDER / "a07-mcp-handoff/observations.json").read_bytes().replace(b"\r\n", b"\n")
+REFRESH = json.loads(HANDOFF)
+BOTH = pytest.mark.parametrize("observed", [RUN, REFRESH], ids=["D24", "D34"])
 HISTORY = (FOLDER / "a07-linked-measurement/observations.json").read_bytes().replace(b"\r\n", b"\n")
 PREVIOUS = json.loads(HISTORY)
 MODEL = (ROOT / "examples/native/part_sets/panels.k").read_bytes().replace(b"\r\n", b"\n")
@@ -60,22 +63,62 @@ def test_gui_report_preserves_the_unknown_command_and_confirms_interactive_sessi
     assert RUN["conversions"]["full"]["id"] != RUN["conversions"]["compact"]["id"]
 
 
-def test_products_match_the_real_capture_commit():
+def test_import_review_stops_partial_workflows_and_freezes_the_original_bytes(tmp_path):
+    assert sha(HANDOFF) == "1695f6fb6a5d1fd0485ed34cd5ad4f96fd3505e1e91cd8b836f36bef495d7656"
+    assert REFRESH["head"] == "c7e5663c553718f81328e42108cf388ac7cf07bf"
+    assert REFRESH["snapshot"] == "82ac3fe02007a027ca8170915a4d91764c22061d2d87b148f4a9a1cc0cb42067"
+    assert REFRESH["full_capture_files"] == 158
+    assert all(REFRESH[k] == RUN[k] for k in ("model", "version", "exe", "bindings"))
+    capture = REFRESH["capture"]
+    assert capture["lines"] == RUN["capture"]["lines"] and capture["source"] == sha(RAW)
+    assert capture["transport"] == "win32" and capture["isolated"] == "windows_job"
+    assert capture["entry"] == "full" and capture["bytes"] == len(RAW) and capture["managed_steps"] == 0
+    assert capture["closed"] == "closed" and not capture["after_alive"] and capture["profile_unchanged"]
+    assert capture["mode"] == ("created" if capture["start_offset"] is None else "append")
+    assert capture["session"] != RUN["capture"]["session"]
+    record = REFRESH["handoff"]
+    assert record["review_required"] and not record["automatic_execution"]
+    assert len({record["typed_job"], *(item["id"] for item in REFRESH["conversions"].values())}) == 3
+    service = Service(Settings(tmp_path))
+    source = tmp_path / "recording.cfile"
+    source.write_bytes(RAW)
+    typed = service.import_command_recording(path=str(source), units="model")
+    assert typed["status"] == record["status"] == "needs_review"
+    data = typed["data"]
+    assert data["unrecognized_commands"] == record["unknown"]
+    assert [item["line"] for item in record["unknown"]] == record["unrecognized"] == [3, 4, 5, 6]
+    workflow = Path(typed["artifacts"][0]["path"])
+    assert json.loads(workflow.read_bytes())["steps"] == record["steps"]
+    inspected = service.inspect_workflow(path=str(workflow))
+    assert inspected["status"] == record["inspection"] == "invalid"
+    assert not inspected["ready"] and not inspected["executed"]
+    assert inspected["errors"] == record["errors"] == [dict(step_id=None, message="Workflow requires review")]
+    batch = data["batch_conversion"]
+    assert batch["available"] and batch["operation"] == "record_to_recipe" and not batch["executed"]
+    assert batch["source_sha256"] == record["frozen"] == sha(RAW)
+    assert batch["arguments"]["bindings"] == [] and batch["unverified_lines"] == record["unverified"] == [7]
+    source.write_bytes(b"exit\r\n")
+    assert Path(batch["arguments"]["recording"]).read_bytes() == RAW
+
+
+@BOTH
+def test_products_match_the_real_capture_commit(observed):
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT, timeout=25)
 
     if git("rev-parse", "--is-shallow-repository").strip() == b"true":
         pytest.skip("Source history needs a complete checkout")
-    assert git("rev-parse", RUN["head"] + "^{tree}").decode().strip() == RUN["tree"]
-    assert len(RUN["sources"]) == 13 and "src/ls_prepost_mcp/workflows.py" in RUN["sources"]
-    for path, expected in RUN["sources"].items():
-        assert sha(git("show", RUN["head"] + ":" + path).replace(b"\r\n", b"\n")) == expected
+    assert git("rev-parse", observed["head"] + "^{tree}").decode().strip() == observed["tree"]
+    assert len(observed["sources"]) == 13 and "src/ls_prepost_mcp/workflows.py" in observed["sources"]
+    for path, expected in observed["sources"].items():
+        assert sha(git("show", observed["head"] + ":" + path).replace(b"\r\n", b"\n")) == expected
 
 
+@BOTH
 @pytest.mark.parametrize("profile", ["full", "compact"])
-def test_original_raw_suffix_produces_the_exact_recipe_template_review_and_l2(profile, tmp_path, monkeypatch):
+def test_original_raw_suffix_produces_the_exact_recipe_template_review_and_l2(observed, profile, tmp_path, monkeypatch):
     service = Service(Settings(tmp_path))
-    sid = RUN["capture"]["session"]
+    sid = observed["capture"]["session"]
     folder = service._session_manager().directory(sid)
     folder.mkdir(parents=True)
     atomic_json(folder / "session.json", dict(process=process_identity(os.getpid()), state="ready",
@@ -86,10 +129,15 @@ def test_original_raw_suffix_produces_the_exact_recipe_template_review_and_l2(pr
     with logfile.open("ab") as stream:
         stream.write(RAW)
     stopped = service.stop_session_recording(sid)
-    assert stopped["native_sha256"] == RUN["capture"]["source"] and stopped["status"] == "succeeded"
-    expected = RUN["conversions"][profile]
+    assert stopped["native_sha256"] == observed["capture"]["source"] and stopped["status"] == "succeeded"
+    recording = stopped["raw_commands"]
+    if observed is REFRESH and profile == "compact":
+        imported = service.import_command_recording(path=recording, units="model")
+        recording = imported["data"]["batch_conversion"]["arguments"]["recording"]
+        assert Path(recording).read_bytes() == RAW and recording != stopped["raw_commands"]
+    expected = observed["conversions"][profile]
     monkeypatch.setattr("ls_prepost_mcp.jobs.uuid", SimpleNamespace(uuid4=lambda: UUID(hex=expected["id"])))
-    result = service.record_to_recipe(stopped["raw_commands"], bindings=RUN["bindings"],
+    result = service.record_to_recipe(recording, bindings=observed["bindings"],
                                       expected_counts={"nodes": 6, "elements": 2})
     data = result["data"]
     assert not data["executed"] and data["review_sha256"] == expected["review"]
@@ -100,19 +148,20 @@ def test_original_raw_suffix_produces_the_exact_recipe_template_review_and_l2(pr
     assert files["test_recording_l2.py"] == PREVIOUS["artifacts"]["test_recording_l2.py"]
     spec, template, _, _ = load_recipe(data["recipe"], review_sha256=expected["review"])
     assert template.endswith("genselect clear\r\n")
-    for trial in RUN["trials"]:
+    for trial in observed["trials"]:
         rendered = render_cfile(template, validate_parameters(spec.parameters, trial["parameters"]))
         assert sha(rendered.encode()) == trial["program_sha256"]
 
 
-def test_each_original_measurement_matches_the_two_shell_geometry():
+@BOTH
+def test_each_original_measurement_matches_the_two_shell_geometry(observed):
     block = MODEL.decode().split("*NODE\n")[1].split("*ELEMENT_SHELL")[0].splitlines()
     points = {int(r.split(",")[0]): tuple(map(float, r.split(",")[1:])) for r in block}
     assert len(points) == 6
-    assert [trial["entry"] for trial in RUN["trials"]] == ["compact.run_recipe", "generated_pytest"]
-    assert len({trial["job"] for trial in RUN["trials"]}) == 2
+    assert [trial["entry"] for trial in observed["trials"]] == ["compact.run_recipe", "generated_pytest"]
+    assert len({trial["job"] for trial in observed["trials"]}) == 2
     last = None
-    for trial, (ref, end), prior in zip(RUN["trials"], [(11, 23), (41, 53)], PREVIOUS["trials"], strict=True):
+    for trial, (ref, end), prior in zip(observed["trials"], [(11, 23), (41, 53)], PREVIOUS["trials"], strict=True):
         start, finish = (datetime.fromisoformat(trial[k]) for k in ("started_at", "finished_at"))
         assert start < finish and (last is None or last <= start)
         last = finish
