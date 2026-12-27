@@ -1,5 +1,6 @@
 """G01 set_view target tool over the existing gui_display session route and prepared batch programs."""
 
+import hashlib
 from typing import Literal
 
 from pydantic import StrictFloat
@@ -12,8 +13,33 @@ from .native import commands as nc
 from .view_state import VIEW_FRAME, PresetBinding, ViewRequest, load_preset, preset_path, save_preset
 
 BACKEND = "lsprepost"
-SELECTOR_CENTERING_GAP = ("Selector centering is unsupported: no verified native command maps a resolved Selector "
-                          "to a camera target or selected-only fit without changing selection or visibility")
+SELECTOR_CENTERING_GAP = ("Selector centering requires a batch keyword model, parallel projection without pan, "
+                          "and a reference part Selector with validity=all. Existing sessions are never isolated.")
+
+
+def _center_parts(source, sha256, selector):
+    """Resolve visible geometry in exactly the flattened bytes bound to this view."""
+    from .domain.model import KeywordDeck, SourceFile
+    from .domain.model.geometry import elements
+    from .domain.model.selectors import ELEMENTS, resolve
+
+    if selector.entity_type != "part":
+        raise ValueError(SELECTOR_CENTERING_GAP)
+    deck = KeywordDeck(SourceFile.read(source), [], max_files=1, network=False, max_references=0)
+    if deck.includes or hashlib.sha256(deck.main.original).hexdigest() != sha256:
+        raise ValueError("Selector centering requires one unchanged flattened keyword file")
+    refs = deck.references(False)
+    if refs.duplicates():
+        raise ValueError("Duplicate definitions prevent unambiguous part centering")
+    parts = resolve(deck, selector).tolist()
+    if not 1 <= len(parts) <= 16 or not set(parts) <= refs.defined.get("part", set()):
+        raise ValueError("Selector must identify 1 to 16 defined parts")
+    missing = set(parts)
+    for keyword, width in ELEMENTS.values():
+        missing.difference_update(elements(deck, keyword, width)[1])
+    if missing:
+        raise ValueError(f"Centering requires shell or solid elements in each selected part: {sorted(missing)}")
+    return parts
 
 
 def _result(status, data, **fields):
@@ -47,7 +73,7 @@ class ViewTools(FringeTools, MovieTools):
         capture: bool = True,
         execute: bool = False,
     ) -> dict:
-        """G01: standard view, projection, incremental global X/Y/Z rotation, fit, then ABSOLUTE native zoom_scale and pan_xy (pan is a native view offset, not a model length; "zoom 2x" needs the absolute value). context=session uses the given existing GUI session (never starts one); context=batch prepares a reviewed cfile/PNG program for the given model and, only with execute=True, runs it once in an isolated c= -nographics process (never a GUI or session) and returns the verified PNG. Named presets store the replayable request (explicit view+projection), bound to the session model generation or batch input bytes, never a captured native camera. center_on (Selector) is validated and rejected as unsupported. Returns JobResult/v1."""
+        """G01: apply a standard view, projection, incremental global XYZ rotation, fit and absolute native zoom and pan. In batch, center_on fits a reference part Selector in a flattened keyword file (1–16 parts with shells or solids, parallel projection, no pan), then shows all parts again. Other parts can occlude the target. Batch prepares a cfile by default. execute=True runs it once in an isolated headless process and returns a PNG. Session uses an existing GUI without starting one. Named presets store requests bound to model and build, never a captured camera. Returns JobResult/v1."""
         if context not in ("batch", "session") or type(capture) is not bool or type(execute) is not bool:
             raise ValueError("context must be batch or session; capture and execute must be Boolean")
         if context == "session" and (not session_id or model is not None or execute):
@@ -60,6 +86,7 @@ class ViewTools(FringeTools, MovieTools):
             raise ValueError("file_type must be keyword or d3plot")
         camera = dict(view=view, projection=projection, rotation_xyz_degrees=rotation_xyz_degrees,
                       zoom_scale=zoom_scale, pan_xy=pan_xy, center_on=center_on)
+        center_parts = ()
         if restore_preset_name is not None:
             if fit or save_preset_name is not None or any(v is not None for v in camera.values()):
                 raise ValueError("Restoring a preset cannot be combined with other view changes or a save")
@@ -67,7 +94,10 @@ class ViewTools(FringeTools, MovieTools):
             request = None
         else:
             request = ViewRequest(fit=fit, **{k: v for k, v in camera.items() if v is not None})
-            if request.center_on is not None:
+            target = request.center_on
+            if target is not None and (context != "batch" or file_type != "keyword" or projection != "parallel"
+                                       or pan_xy is not None or target.entity_type != "part"
+                                       or target.configuration != "reference" or target.validity != "all"):
                 return _result("failed", dict(request=request.model_dump(mode="json"), context=context),
                                error=dict(type="unsupported", message=SELECTOR_CENTERING_GAP),
                                checks=[CheckResult(name="selector_centering", status="missing")])
@@ -112,10 +142,18 @@ class ViewTools(FringeTools, MovieTools):
                 executable = None
             binding = PresetBinding(context="batch", model_kind=file_type, model_sha256=identity["sha256"],
                                     executable_sha256=executable)
+
+            def resolve_center(target):
+                return _center_parts(source, identity["sha256"], target)
+
             preset = None
             if request is None:
-                request, preset = load_preset(self._view_presets(), restore_preset_name, binding)
-            commands = request.commands()
+                request, preset = load_preset(self._view_presets(), restore_preset_name, binding,
+                                              resolve_center=resolve_center)
+                center_parts = preset.get("center_part_ids", ())
+            elif request.center_on is not None:
+                center_parts = resolve_center(request.center_on)
+            commands = request.commands(center_parts=center_parts)
             prepared = self.prepare_native_program("cfile", code="\n".join([*commands, nc.print_png("view.png")]),
                                                    outputs=[dict(name="view.png", kind="png")])
             artifacts, job_id, stage, status = [], prepared["job_id"], "preparation", "unverified"
@@ -148,7 +186,8 @@ class ViewTools(FringeTools, MovieTools):
                 artifacts, job_id, stage, status = [_artifact(png[0])], ran["job_id"], "execution", "succeeded"
         saved = None
         if save_preset_name is not None:
-            path, body = save_preset(self._view_presets(), save_preset_name, request, binding, now())
+            path, body = save_preset(self._view_presets(), save_preset_name, request, binding, now(),
+                                     center_parts=center_parts)
             saved = dict(name=save_preset_name, path=str(path), payload_sha256=body["payload_sha256"])
         data = dict(context=context, request=request.model_dump(mode="json"), commands=commands, frame=VIEW_FRAME,
                     replayable=request.replayable, content_dependent=request.content_dependent,
@@ -157,10 +196,13 @@ class ViewTools(FringeTools, MovieTools):
                     restored_preset=None if preset is None else dict(
                         name=restore_preset_name, kind=preset["kind"], payload_sha256=preset["payload_sha256"]))
         warnings = ["Native camera state is not read back; the request is applied, not verified"]
+        if center_parts:
+            data["center_part_ids"] = list(center_parts)
+            warnings.append("All parts are shown again after fitting. Occlusion and clipping remain possible.")
         if stage == "preparation":
             warnings.append("Batch rendering was prepared only; no native process was started")
         elif context == "batch":
             warnings.append("Each batch execution is a fresh process; the view starts from the opened model, "
                             "not from a previous call")
         return _result(status, data, job_id=job_id, stage=stage, artifacts=artifacts, warnings=warnings,
-                       scope="native view request; camera matrix, named native views and Selector centering are gaps")
+                       scope="native view request without camera matrix readback or named native views")

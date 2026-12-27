@@ -1,0 +1,189 @@
+"""G01 on an asymmetric two-part flattened deck, independent of any GUI session."""
+from pathlib import Path
+
+import pytest
+
+from ls_prepost_mcp.config import Settings
+from ls_prepost_mcp.core.contracts import JobResult
+from ls_prepost_mcp.service import Service
+
+CUBES = """*KEYWORD
+*TITLE
+Two independent solids, left PID 1 and right PID 3
+*NODE
+1,-1.5,-5.5,1.5
+2,-1.5,-2.5,1.5
+3,1.5,-2.5,1.5
+4,1.5,-5.5,1.5
+5,-1.5,-5.5,-1.5
+6,-1.5,-2.5,-1.5
+7,1.5,-2.5,-1.5
+8,1.5,-5.5,-1.5
+9,-1,2,1
+10,-1,4,1
+11,1,4,1
+12,1,2,1
+13,-1,2,-1
+14,-1,4,-1
+15,1,4,-1
+16,1,2,-1
+*ELEMENT_SOLID
+1,1,1,2,3,4,5,6,7,8
+2,3,9,10,11,12,13,14,15,16
+*PART
+Left cube
+1,1,1
+*PART
+Right cube
+3,1,1
+*SECTION_SOLID
+1,1
+*MAT_ELASTIC
+1,7.85E-9,210000,0.3
+*SET_PART_LIST
+17
+3
+*END
+"""
+RIGHT = dict(entity_type="part", predicate=dict(kind="parts", ids=[3]))
+
+
+@pytest.fixture
+def batch(tmp_path, monkeypatch):
+    model = tmp_path / "solids.k"
+    model.write_text(CUBES, encoding="ascii")
+    monkeypatch.setattr(Service, "execute_native_program", lambda *a, **kw: pytest.fail("native dispatch"))
+    return Service(Settings(tmp_path)), dict(model=str(model), view="front", projection="parallel")
+
+
+@pytest.mark.parametrize("predicate", [
+    dict(kind="parts", ids=[3]), dict(kind="ids", ids=[3]),
+    dict(kind="sets", set_type="part", ids=[17]),
+    dict(kind="boolean", operator="difference", operands=[dict(kind="all"), dict(kind="ids", ids=[1])]),
+])
+def test_part_selector_composes_a_single_fit_and_replays_the_same_model(batch, predicate):
+    service, args = batch
+    result = service.set_view(**args, fit=True, center_on=dict(entity_type="part", predicate=predicate),
+                              save_preset_name="part3")
+    job = JobResult.model_validate(result)
+    assert job.status == "unverified" and job.stage == "preparation"
+    data = result["data"]
+    assert data["commands"] == ["front", "parallel", "m 3", "ac", "pall"]
+    assert data["content_dependent"] and data["center_part_ids"] == [3]
+    assert data["native_camera_readback"] is False
+    assert not data["execution"]["native_started"]
+    restored = service.set_view(model=args["model"], restore_preset_name="part3")
+    assert restored["data"]["commands"] == data["commands"]
+    assert restored["data"]["request"] == data["request"]
+    model = Path(args["model"])
+    model.write_text(CUBES.replace("Right cube", "New title"), encoding="ascii")
+    with pytest.raises(ValueError, match="different model"):
+        service.set_view(model=str(model), restore_preset_name="part3")
+
+
+@pytest.mark.parametrize("predicate", [
+    dict(kind="ids", ids=[2]), dict(kind="none"), dict(kind="parts", ids=[1, 3, 5]),
+    dict(kind="sets", set_type="part", ids=[99]),
+])
+def test_invalid_part_never_prepares_program(batch, monkeypatch, predicate):
+    service, args = batch
+    monkeypatch.setattr(Service, "prepare_native_program", lambda *a, **kw: pytest.fail("program written"))
+    with pytest.raises(ValueError):
+        service.set_view(**args, center_on=dict(entity_type="part", predicate=predicate), execute=True)
+
+
+@pytest.mark.parametrize("change", [
+    dict(file_type="d3plot"), dict(projection="perspective"),
+    dict(center_on=dict(entity_type="node", predicate=dict(kind="ids", ids=[1]))),
+    dict(center_on=dict(RIGHT, configuration="deformed", state=1)),
+])
+def test_unsupported_context_never_approximates_selector(batch, change):
+    service, args = batch
+    result = service.set_view(**{**args, "center_on": RIGHT, **change}, execute=True)
+    assert result["status"] == "failed" and result["error"]["type"] == "unsupported"
+
+
+@pytest.mark.parametrize("replace", [
+    ("*END", "*INCLUDE\nmissing.k\n*END"),
+    ("2,3,9,10", "2,1,9,10"),
+    ("*SET_PART_LIST\n17\n3", "*SET_PART_LIST\n17\n4"),
+])
+def test_rejects_includes_empty_parts_and_dangling_set_members(batch, replace):
+    service, args = batch
+    changed = CUBES.replace(*replace)
+    assert changed != CUBES
+    Path(args["model"]).write_text(changed, encoding="ascii")
+    with pytest.raises(ValueError):
+        service.set_view(**args, center_on=dict(entity_type="part",
+                                                predicate=dict(kind="sets", set_type="part", ids=[17])))
+
+
+def test_selected_part_fit_preserves_rotation_and_absolute_zoom_order(batch):
+    service, args = batch
+    result = service.set_view(**args, rotation_xyz_degrees=[0, 0, 30], zoom_scale=2.0, center_on=RIGHT)
+    data = result["data"]
+    assert data["commands"] == ["front", "parallel", "rotang 30", "rz", "m 3", "ac", "pall", "zoom 2"]
+    assert data["content_dependent"] and not data["request"]["fit"]
+
+
+def test_replay_re_resolves_parts_before_accepting_an_inconsistent_preset(batch):
+    import hashlib
+    import json
+
+    from ls_prepost_mcp.view_state import canonical
+
+    service, args = batch
+    result = service.set_view(**args, center_on=RIGHT, save_preset_name="right")
+    path = Path(result["data"]["saved_preset"]["path"])
+    body = json.loads(path.read_bytes())
+    body.pop("payload_sha256")
+    body["center_part_ids"] = [1]
+    body["commands"][2] = "m 1"
+    body["payload_sha256"] = hashlib.sha256(canonical(body).encode()).hexdigest()
+    path.write_text(canonical(body), encoding="utf8")
+    with pytest.raises(ValueError, match="part IDs"):
+        service.set_view(model=args["model"], restore_preset_name="right", execute=True)
+
+
+@pytest.mark.native
+def test_part3_is_centered_and_replayed_pixel_exactly(pytestconfig, tmp_path):
+    import os
+
+    import numpy as np
+    from PIL import Image
+
+    from ls_prepost_mcp.view_state import compare_png_pixels
+
+    executable = pytestconfig.getoption("--native-executable")
+    if not pytestconfig.getoption("--run-native") or os.name != "nt" or not executable:
+        pytest.skip("G01 requires an opted-in Windows LS-PrePost batch executable")
+    model = tmp_path / "solids.k"
+    model.write_text(CUBES, encoding="ascii")
+    service = Service(Settings(tmp_path, Path(executable), (), 120))
+    args = dict(model=str(model), execute=True)
+    camera = dict(view="front", projection="parallel", zoom_scale=2.0)
+    saved = service.set_view(**args, **camera, center_on=RIGHT, save_preset_name="right")
+    other = service.set_view(**args, **camera, center_on=dict(entity_type="part", predicate=dict(kind="ids", ids=[1])))
+    replay = service.set_view(**args, restore_preset_name="right")
+    runs = [saved, other, replay]
+    assert all(r["status"] == "succeeded" for r in runs), [r.get("error") for r in runs]
+    assert len({r["job_id"] for r in runs}) == 3
+    selected, left, restored = [r["artifacts"][0]["path"] for r in runs]
+    assert compare_png_pixels(selected, restored)["identical"]
+    assert not compare_png_pixels(selected, left)["identical"]
+    # The projected faces of these disjoint cubes have side lengths 2 and 3.
+    # At a fixed absolute scale each must be entirely visible and centered.
+    widths = []
+    for path in (selected, left):
+        with Image.open(path) as im:
+            rgb = np.asarray(im.convert("RGB"))
+        height, width = rgb.shape[:2]
+        mask = np.ptp(rgb, axis=2) > 48
+        mask[round(0.88 * height):, :round(0.13 * width)] = False  # axes
+        y, x = np.nonzero(mask)
+        assert len(y) > 0.05 * height * width
+        assert 0 < x.min() < x.max() < width - 1 and 0 < y.min() < y.max() < height - 1
+        assert abs(int(x.max() + x.min()) + 1 - width) <= 2
+        assert abs(int(y.max() + y.min()) + 1 - height) <= 2
+        widths.append(int(x.max() - x.min() + 1))
+    assert abs(3 * widths[0] - 2 * widths[1]) <= 6
