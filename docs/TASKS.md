@@ -208,7 +208,7 @@
 
 ### P11 保存并原生重开验证
 
-状态：done；版本：v0.5；里程碑：M3；层：T1
+状态：partial；版本：v0.5；里程碑：M3；层：T1
 
 保存修改后的模型并确认 LSPP 能正常读回
 
@@ -222,6 +222,7 @@
 
 缺口：
 
+- 第三轮评审发现 full 的 save_model 会忽略错拼的预期参数。服务层重开记录保留，需补齐 full 和 compact 的 stdio 调用和拒绝反例。
 - 适用范围为磁盘文件树。compact 的 execution=gui 请求仍需显式拒绝或独立路由，未据此验证保存 GUI 内存中的未落盘模型。
 - 原路径保存重开在干净 e3b42fb 由 4.13/4.10 各12项无图形用例覆盖；新增模板警告保留为 partial/missing，旧 a181aa1 各11项保留历史。before_save 为规范化输入观察，after_reopen 在另存根目录以相对主文件名读取实际树；仅证明登记子集，不替代完整物理检查
 - 主文件 INCLUDE_PATH / INCLUDE_PATH_RELATIVE 与相对空搜索目录已有真实树读回。INCLUDE_TRANSFORM 已验证双实例壳板平移、旋转和编号偏移。AUTO_OFFSET、opaque、参数化文件名与嵌套 INCLUDE_PATH_RELATIVE 仍拒绝。根目录已有 lspost.db 的树在原生启动前拒绝，防止覆盖资产
