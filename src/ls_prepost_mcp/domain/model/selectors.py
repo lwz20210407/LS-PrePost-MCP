@@ -186,7 +186,11 @@ def _checked_parts(deck: KeywordDeck, parts: np.ndarray) -> np.ndarray:
     missing = sorted(requested.difference(refs.defined.get("part", ())))
     if missing:
         raise FieldError(f"Part IDs not defined in the keyword model: {missing[:10]}")
-    if any(row["kind"] == "part" and row["id"] in requested for row in refs.duplicates()):
+    # The allocation check also flags a nodal rigid body with the same PID.
+    # Only actual Part definitions (including CESE and Part variants) can own
+    # mesh elements. A body alone cannot satisfy the missing-ID check above.
+    definitions = refs.definition_sites.get("part", {})
+    if any(len(definitions.get(pid, ())) != 1 for pid in requested):
         raise FieldError("Duplicate Part IDs make the selection ambiguous")
     return parts
 
