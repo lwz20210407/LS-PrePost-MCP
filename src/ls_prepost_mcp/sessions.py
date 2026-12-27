@@ -176,23 +176,23 @@ class Sessions:
         bootstrap = directory / "initialize.py"
         ready = directory / "ready.json"
         (directory / "initial.k").write_text("*KEYWORD\n*TITLE\nMCP session model\n*END\n", encoding="ascii")
-        bootstrap.write_text(
+        code = (
             "import os,json,builtins,LsPrePost as lp\nos.chdir(" + repr(str(directory)) + ")\n"
             "lp.execute_command(" + repr(nc.open_model(directory / "initial.k")) + ")\n"
             "builtins._lspp_mcp_session=" + repr(ident) + "\n"
-            'json.dump({"session_id":'
-            + repr(ident)
-            + ',"pid":os.getpid()},open('
-            + repr(str(ready))
-            + ',"w"))\n',
-            encoding="utf8",
         )
         if transport == "queue":
             shutil.copyfile(Path(__file__).parent / "engine" / "embedded_queue.py", directory / "queue-bridge.py")
-            code = bootstrap.read_text(encoding="utf8")
-            code = code[:code.index('json.dump(')]
             code += "import runpy\nrunpy.run_path(" + repr(str(directory / "queue-bridge.py")) + ")[\"run\"](" + repr(str(directory)) + "," + repr(ident) + "," + repr(secrets.token_hex(32)) + ")\n"
-            bootstrap.write_text(code, encoding="utf8")
+        else:
+            # The host can poll during json.dump. Publish only after the writer closes.
+            code += (
+                f"ready={str(ready)!r}\n"
+                "with open(ready+'.new','x',encoding='utf8') as stream:\n"
+                "    json.dump({'session_id':builtins._lspp_mcp_session,'pid':os.getpid()},stream)\n"
+                "os.replace(ready+'.new',ready)\n"
+            )
+        bootstrap.write_text(code, encoding="utf8")
         cfile = directory / "initialize.cfile"
         # A fresh process needs no `new`: some GUI builds treat it as Restart
         # and block the startup command file behind a confirmation dialog.
