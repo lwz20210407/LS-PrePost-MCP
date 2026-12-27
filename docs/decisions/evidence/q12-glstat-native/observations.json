@@ -1,0 +1,451 @@
+{
+  "cases": {
+    "al13": {
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "host": {
+        "csv_sha256": "d42ba0024f2c8ce400f8c5196256b516442c769abecb332ffc5d0071318bd2ff",
+        "final_eroded": 34000.0,
+        "final_residual": 240.0,
+        "first_nonzero_state": 26,
+        "first_nonzero_time": 0.00074984,
+        "job_id": "1dc774c6222941d68385395ccc65ef89",
+        "max_abs_residual": 440.0,
+        "nonzero_eroded": 976,
+        "passed": null,
+        "peak_eroded": 34000.0,
+        "verdict": "metrics_only_no_thresholds"
+      },
+      "host_job": "1dc774c6222941d68385395ccc65ef89",
+      "native": {
+        "bundle": "952f6d0dde8382db9d31c54332e457b44ca70016e67eb65bcf3f371d0918463b",
+        "config": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+        "curves": {
+          "damping_energy": {
+            "code": 7,
+            "csv_sha256": "30612e35b9b2526737cd46a4d17c1f3ba08908efc9c2e020f2a982f7509ea562",
+            "label": "Damping Energy",
+            "max_abs_error": 0.0,
+            "nonzero": 0,
+            "xy_sha256": "9bad4812df7ae1bc28ab7a2585adf53993cd8d2145a3d42abf2afd62875e050d"
+          },
+          "eroded_hourglass_energy": {
+            "code": 12,
+            "csv_sha256": "91d1234e79f8272cf2bcb2c2606cbc4d43cb3e3e5480c2778354db46bea541c2",
+            "label": "Eroded HGE",
+            "max_abs_error": 0.0,
+            "nonzero": 0,
+            "xy_sha256": "9bad4812df7ae1bc28ab7a2585adf53993cd8d2145a3d42abf2afd62875e050d"
+          },
+          "eroded_internal_energy": {
+            "code": 11,
+            "csv_sha256": "9411eb43c6f068c25ead74b713f7d547b183692546dc417ae647965efd7735c8",
+            "label": "Eroded IE",
+            "max_abs_error": 0.0003909999977622647,
+            "nonzero": 976,
+            "xy_sha256": "79d18fb3b1a6a6d22792e07237096d36aa30052808dbd2caf97a21a9e8bdc636"
+          },
+          "eroded_kinetic_energy": {
+            "code": 10,
+            "csv_sha256": "429d6f66a32b4ce66535f63fd41870d1656f05f457af457476980c8c140159d6",
+            "label": "Eroded KE",
+            "max_abs_error": 0.0,
+            "nonzero": 0,
+            "xy_sha256": "9bad4812df7ae1bc28ab7a2585adf53993cd8d2145a3d42abf2afd62875e050d"
+          },
+          "external_work": {
+            "code": 9,
+            "csv_sha256": "603f56ad3a10cb2a09bb6b9f4a4497ced33f4146b16800249ad316727d345c38",
+            "label": "External Work",
+            "max_abs_error": 0.0,
+            "nonzero": 0,
+            "xy_sha256": "9bad4812df7ae1bc28ab7a2585adf53993cd8d2145a3d42abf2afd62875e050d"
+          },
+          "hourglass_energy": {
+            "code": 6,
+            "csv_sha256": "e81a756382a75dbdd879b3cba4252b8c8b9fe0317e264fe4740f9ce8f4bd106e",
+            "label": "Hourglass Energy",
+            "max_abs_error": 0.0,
+            "nonzero": 0,
+            "xy_sha256": "9bad4812df7ae1bc28ab7a2585adf53993cd8d2145a3d42abf2afd62875e050d"
+          },
+          "internal_energy": {
+            "code": 2,
+            "csv_sha256": "f9e0467fbc8e97ebc95de138085e21aa989b9fc7ac5bec482f411c7c5c80662c",
+            "label": "Internal Energy",
+            "max_abs_error": 0.0015620000049239025,
+            "nonzero": 1001,
+            "xy_sha256": "6fcff12f9166179bcacb75b261d7220d18f8afac01efd9a9ee0f0dbb3581c7b7"
+          },
+          "kinetic_energy": {
+            "code": 1,
+            "csv_sha256": "26423939684a69198e66fc1a25cfa3e36fc3739f011f1db9878788142f6338d9",
+            "label": "Kinetic Energy",
+            "max_abs_error": 0.003125000002910383,
+            "nonzero": 1001,
+            "xy_sha256": "b818ea2b6f33668bf076e5bcb87c9ef02acad7e284715fc695cde4c9307fbd14"
+          },
+          "reported_energy_ratio": {
+            "code": 4,
+            "csv_sha256": "7721441276f4603171e1208cad5f333b4713169749af96db01dac9858e04cdff",
+            "label": "Energy Ratio",
+            "max_abs_error": 5.430000005191005e-08,
+            "nonzero": 1001,
+            "xy_sha256": "1619dd49f27308a9d94ddf337518f8426a3b4904d541d6a1e76c6dddddf61b2e"
+          },
+          "sliding_energy": {
+            "code": 8,
+            "csv_sha256": "4dfdefb51c3a349ba802e77388840c42c54794c950cd6d69ad054cf6c2fc7994",
+            "label": "Sliding Energy",
+            "max_abs_error": 0.003125000002910383,
+            "nonzero": 994,
+            "xy_sha256": "022619d58bd336f8f337f265abef3dca1c9f89737ed351855915c3f8f2c32ff8"
+          },
+          "spring_and_damper_energy": {
+            "code": 5,
+            "csv_sha256": "8149662b21c35c69c2771a3d01f02f30517aed7a67522357ea45354b370d3e80",
+            "label": "Spring & Damper Energy",
+            "max_abs_error": 3.1729999920062336e-28,
+            "nonzero": 1001,
+            "xy_sha256": "078e6a6f95240ea554a92270fb1f07bc411509a6ced4bf72c1d4a5ae6873c028"
+          },
+          "total_energy": {
+            "code": 3,
+            "csv_sha256": "b4eab2af1a30f04760d4f52dcbb406a3d509714f6b24ece530d9fc0a04be8932",
+            "label": "Total Energy",
+            "max_abs_error": 0.0,
+            "nonzero": 1001,
+            "xy_sha256": "47659fb0e9cf4016fa8066e385a75a68756e200934366415def5b0ce91c2fd6b"
+          }
+        },
+        "echo_sha256": "f3aa8db23f8c6f40668a3d1fcaede24d79d39b03326eb82f87c29124bef7a6d6",
+        "graphics": false,
+        "job_id": "4a6ab69dc4214131a9fed6e31cc0c14d",
+        "max_time_error": 9.250000002070102e-10,
+        "pid": 3920,
+        "precision": "exact binary32 formatted as %.10e",
+        "returncode": 0,
+        "sample_count": 12012,
+        "source_sha256": "4db5e3fb400532ad64f54fe90e04225cab583413fa25bad98f8b9782dcfa233a",
+        "states": 1001,
+        "time_range": [
+          0.0,
+          0.0299997
+        ],
+        "version": "4.13.0.1"
+      },
+      "native_files": {
+        "commands.cfile": "c7d4698facac3a43a22b483ecda8eb1062c6e8211c6c7a0e339abf6d69fd9fe6",
+        "complete.scl": "7dd01b80fa66cf62b00b5b17f893c1c145d0bb934f3d2a57e5b1d50ee8060e6c",
+        "contract.json": "2ec9f8dcf4d57b2451129e1a905ef5912b2745899ef28f81ff0e6f69af7a5d0b",
+        "job.json": "d91a53af0c15b7507a5818f0606b6d26fbbb7a93e86fb8fec2df29272fab1b08",
+        "program.cfile": "c7d905d4ce4e47b39428673e9bbc26d8fe1ab1e5a1ce8378dfcc4ac7e4667544",
+        "script-result.json": "61c03da709ff09352a316e64e42455585271db07f4685f10dd0263f533876183"
+      },
+      "native_job": "4a6ab69dc4214131a9fed6e31cc0c14d",
+      "source": "https://raw.githubusercontent.com/SourishShetty/Aluminium-crashbox-simulation/fa433c12960ccd1f02b6daac2c9918ab97673022/data/D12_Position13_3mm/glstat",
+      "source_sha256": "4db5e3fb400532ad64f54fe90e04225cab583413fa25bad98f8b9782dcfa233a"
+    },
+    "al30": {
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "host": {
+        "csv_sha256": "7268b087449832d5f58c49634b9f6b8249bad5ce171da67e0c772e8958c60eee",
+        "final_eroded": 80547.1,
+        "final_residual": 60.0,
+        "first_nonzero_state": 25,
+        "first_nonzero_time": 0.000719954,
+        "job_id": "e5a5d270cdf64bf29f67682d7f1a8351",
+        "max_abs_residual": 240.0,
+        "nonzero_eroded": 977,
+        "passed": null,
+        "peak_eroded": 80547.1,
+        "verdict": "metrics_only_no_thresholds"
+      },
+      "host_job": "e5a5d270cdf64bf29f67682d7f1a8351",
+      "native": {
+        "bundle": "5580bc27f12fc3455ce24d4b77e4c86e03d855f379e1ccaf3880c36d83874849",
+        "config": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+        "curves": {
+          "damping_energy": {
+            "code": 7,
+            "csv_sha256": "fc2a80f5e49cbb8ade5b92d84e0f2457d7d1131af238c1d6f790f432b73a15ff",
+            "label": "Damping Energy",
+            "max_abs_error": 0.0,
+            "nonzero": 0,
+            "xy_sha256": "8510d91d0a7b7115b9a857ac0f16bde203abb49e1e5f923dabc0a94ca2217977"
+          },
+          "eroded_hourglass_energy": {
+            "code": 12,
+            "csv_sha256": "e6ddf9f8cf83e2d6934c3372ad51a9d5b9d9a55ed2c9f5880da73e6af1cbfea7",
+            "label": "Eroded HGE",
+            "max_abs_error": 0.0,
+            "nonzero": 0,
+            "xy_sha256": "8510d91d0a7b7115b9a857ac0f16bde203abb49e1e5f923dabc0a94ca2217977"
+          },
+          "eroded_internal_energy": {
+            "code": 11,
+            "csv_sha256": "7d892e6110d9401a765337584b21ff3a73073b57174d7c48efd704ac9151d00c",
+            "label": "Eroded IE",
+            "max_abs_error": 0.0015619999903719872,
+            "nonzero": 977,
+            "xy_sha256": "c3f7819f3bb7e9a8265f83d0a8560ef4dee647df4072340f6f463b95e72f79af"
+          },
+          "eroded_kinetic_energy": {
+            "code": 10,
+            "csv_sha256": "68281bef0ecddf4cbe859e2798d0bd2d98568b509ab8c8a4d27a489b41c2904a",
+            "label": "Eroded KE",
+            "max_abs_error": 0.0,
+            "nonzero": 0,
+            "xy_sha256": "8510d91d0a7b7115b9a857ac0f16bde203abb49e1e5f923dabc0a94ca2217977"
+          },
+          "external_work": {
+            "code": 9,
+            "csv_sha256": "d9bd46bcfb9c869424c1f3edf0f290f34cb9e5eeb1418249e6080e46c89e1fe8",
+            "label": "External Work",
+            "max_abs_error": 0.0,
+            "nonzero": 0,
+            "xy_sha256": "8510d91d0a7b7115b9a857ac0f16bde203abb49e1e5f923dabc0a94ca2217977"
+          },
+          "hourglass_energy": {
+            "code": 6,
+            "csv_sha256": "c2551bf6eafeb71fbb4901fa38ef30bbccf41aea6b18a1fe0c806bb896268581",
+            "label": "Hourglass Energy",
+            "max_abs_error": 0.0,
+            "nonzero": 0,
+            "xy_sha256": "8510d91d0a7b7115b9a857ac0f16bde203abb49e1e5f923dabc0a94ca2217977"
+          },
+          "internal_energy": {
+            "code": 2,
+            "csv_sha256": "4af9ad752446d77a6798e8d4075c141d89d5a0b0794b724caf58f1d43bce7400",
+            "label": "Internal Energy",
+            "max_abs_error": 0.0007809999951859936,
+            "nonzero": 1001,
+            "xy_sha256": "e922a92f5fb79fcd8703ee36a45c71a60b5962b420fa47bc5d5852ce5ae6a0d0"
+          },
+          "kinetic_energy": {
+            "code": 1,
+            "csv_sha256": "00fc3dae2e33664dbf769c47ac17870b3af7b0cf3d92fc958aaceb4f60404152",
+            "label": "Kinetic Energy",
+            "max_abs_error": 0.003125000002910383,
+            "nonzero": 1001,
+            "xy_sha256": "8c0e50c69787ed6613787e0f19902a46887499d9a30104afd89ee1fd08c4fd9e"
+          },
+          "reported_energy_ratio": {
+            "code": 4,
+            "csv_sha256": "5579968348cbf71c2cb7e497bfd1bffb19059b958cf6e970a929d4c73387f952",
+            "label": "Energy Ratio",
+            "max_abs_error": 5.430000005191005e-08,
+            "nonzero": 1001,
+            "xy_sha256": "42308be83bdd816a11d8e9ca8870182c08252e1ae8bd257ed348f1e087b98072"
+          },
+          "sliding_energy": {
+            "code": 8,
+            "csv_sha256": "55005644730186d9032e54504ac4a16a7e8a2f66e11c2595feee8b9a4f09e25d",
+            "label": "Sliding Energy",
+            "max_abs_error": 0.003125000002910383,
+            "nonzero": 994,
+            "xy_sha256": "c642ee2493a68f3afefc9d7c80af1eddf7c66c15284829af370123356af7f73d"
+          },
+          "spring_and_damper_energy": {
+            "code": 5,
+            "csv_sha256": "449a3c3222b1217914378d6b05daf9af546532f8d33c14dff2dfbf1171c19d13",
+            "label": "Spring & Damper Energy",
+            "max_abs_error": 3.1729999920062336e-28,
+            "nonzero": 1001,
+            "xy_sha256": "46dbec44f5493b6a65e5e4f25b2b82687a45907fe15e04e138abc021e814248b"
+          },
+          "total_energy": {
+            "code": 3,
+            "csv_sha256": "ad41a701a82f498b93f7b78a3274bc02af01953411a6df6c9324ac88e3626773",
+            "label": "Total Energy",
+            "max_abs_error": 0.0,
+            "nonzero": 1001,
+            "xy_sha256": "b02638c26e3ece35d94667a12ebe4ee14457c31fef0032cd1b87a363557ffd02"
+          }
+        },
+        "echo_sha256": "cf48091e031307d6c67a78e89180d697ea2d6ff3c95dcf58a7385f6fd69e00cc",
+        "graphics": false,
+        "job_id": "f8a75cf4cc0b4bfb8a5bf3a41ee0c1b0",
+        "max_time_error": 9.300000006207121e-10,
+        "pid": 32732,
+        "precision": "exact binary32 formatted as %.10e",
+        "returncode": 0,
+        "sample_count": 12012,
+        "source_sha256": "4f609b54166307347ef0fea77546762c4aa2c40064e94d883272fa70af4f42ea",
+        "states": 1001,
+        "time_range": [
+          0.0,
+          0.0299997
+        ],
+        "version": "4.13.0.1"
+      },
+      "native_files": {
+        "commands.cfile": "c7d4698facac3a43a22b483ecda8eb1062c6e8211c6c7a0e339abf6d69fd9fe6",
+        "complete.scl": "bd9c65fa72205a8466da35dbdb65840d7fd23ca7a012bab99f71e17dab94ddef",
+        "contract.json": "377f12ceb6371cc43b5da8e2ddf5d707228c626869446184463caf646fa7870b",
+        "job.json": "58222c524381346bf0ac10583e1d1eb2e7d1be0a25165b8d84e4cba2d4f6bfa1",
+        "program.cfile": "c7d905d4ce4e47b39428673e9bbc26d8fe1ab1e5a1ce8378dfcc4ac7e4667544",
+        "script-result.json": "6bb7d92f7fd287bc99b938385958cb0ab7413b27db6311da1974ef273269b76a"
+      },
+      "native_job": "f8a75cf4cc0b4bfb8a5bf3a41ee0c1b0",
+      "source": "https://raw.githubusercontent.com/SourishShetty/Aluminium-crashbox-simulation/fa433c12960ccd1f02b6daac2c9918ab97673022/data/D12_Position30_3mm/glstat",
+      "source_sha256": "4f609b54166307347ef0fea77546762c4aa2c40064e94d883272fa70af4f42ea"
+    },
+    "vtk": {
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "host": {
+        "csv_sha256": "e669a0a35622f7cf5cb0754547f31e8758816dfb0df2fc518e1ad69fe96c274d",
+        "final_eroded": 0.0,
+        "final_residual": 0.8450000000000273,
+        "first_nonzero_state": null,
+        "first_nonzero_time": null,
+        "job_id": "0ed5c489a6ac4cd69e18eb134e0b47b8",
+        "max_abs_residual": 0.8559999999999945,
+        "nonzero_eroded": 0,
+        "passed": null,
+        "peak_eroded": 0.0,
+        "verdict": "metrics_only_no_thresholds"
+      },
+      "host_job": "0ed5c489a6ac4cd69e18eb134e0b47b8",
+      "native": {
+        "bundle": "68d05818b06c9cfbc070ff910ebb52359a3ea0cf16c4d94af7c4c19d1298a685",
+        "config": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+        "curves": {
+          "damping_energy": {
+            "code": 7,
+            "csv_sha256": "26438405b5889dc270ada4597996531d71940a5d3f367f163ef10e0b92d96e9c",
+            "label": "Damping Energy",
+            "max_abs_error": 0.0,
+            "nonzero": 0,
+            "xy_sha256": "db370ac5e3dced99eb34ecce01713a4231dc4233ff5a26ceaafdec2376362e82"
+          },
+          "eroded_hourglass_energy": {
+            "code": 12,
+            "csv_sha256": "15a40668981c8a472009fa5f1059d50f1824faf7c62630966a17ffefc8992a1c",
+            "label": "Eroded HGE",
+            "max_abs_error": 0.0,
+            "nonzero": 0,
+            "xy_sha256": "db370ac5e3dced99eb34ecce01713a4231dc4233ff5a26ceaafdec2376362e82"
+          },
+          "eroded_internal_energy": {
+            "code": 11,
+            "csv_sha256": "f266b9d3b67a477d2801f9b037e78cd6c66e85edd5a781a162a5358ade31b0a8",
+            "label": "Eroded IE",
+            "max_abs_error": 0.0,
+            "nonzero": 0,
+            "xy_sha256": "db370ac5e3dced99eb34ecce01713a4231dc4233ff5a26ceaafdec2376362e82"
+          },
+          "eroded_kinetic_energy": {
+            "code": 10,
+            "csv_sha256": "e8358330e2d336d674956eac2a2784c51687f3ec7cf61682f3de66a722b76d41",
+            "label": "Eroded KE",
+            "max_abs_error": 0.0,
+            "nonzero": 0,
+            "xy_sha256": "db370ac5e3dced99eb34ecce01713a4231dc4233ff5a26ceaafdec2376362e82"
+          },
+          "external_work": {
+            "code": 9,
+            "csv_sha256": "744680d4564cdb4a0aa16777d2d4cc1b5a361cdae699631a84a8d4e15189dfb1",
+            "label": "External Work",
+            "max_abs_error": 1.5139999959501438e-05,
+            "nonzero": 120,
+            "xy_sha256": "03d24ade0c146168423375e76ec0c2f04c704103bb10e8de3a9f316e7271422b"
+          },
+          "hourglass_energy": {
+            "code": 6,
+            "csv_sha256": "05d81173accdc52f52ed054b2184b2a93cf0fbda42da5e2916cd454d50c1bd71",
+            "label": "Hourglass Energy",
+            "max_abs_error": 2.933999998511183e-08,
+            "nonzero": 120,
+            "xy_sha256": "6a8aab19bdf2497c80abbef812381300e12335c34909c22e612e580171260513"
+          },
+          "internal_energy": {
+            "code": 2,
+            "csv_sha256": "24d9e9f93dbe33f1057d3bde2a1d7f9599c5e035a5ed2cd93073bca561829547",
+            "label": "Internal Energy",
+            "max_abs_error": 1.4889999988554337e-05,
+            "nonzero": 121,
+            "xy_sha256": "6ed6dc4a4eb5be1b5195c6c4a89605cfd9747448fe1ee92faf2000b2a9894a5a"
+          },
+          "kinetic_energy": {
+            "code": 1,
+            "csv_sha256": "ff0d1080dbc177a65ee44d0694cb065053478171fed383d1fc193b2ff1b3576e",
+            "label": "Kinetic Energy",
+            "max_abs_error": 1.8859999997289378e-06,
+            "nonzero": 120,
+            "xy_sha256": "af9c2a63a008f146300d2ae4e84bc1cd69d7d065dade9316ad3f9077ea33cbe9"
+          },
+          "reported_energy_ratio": {
+            "code": 4,
+            "csv_sha256": "643ba46569c0d08ba0a2e9dadc4cade584cd983594d45b2cb19152a1486fb5c0",
+            "label": "Energy Ratio",
+            "max_abs_error": 5.899999999670058e-08,
+            "nonzero": 121,
+            "xy_sha256": "66be1dd5fc1b62374f9c3ea3763b050acca7353202fe4996c4c6996b4956cea9"
+          },
+          "sliding_energy": {
+            "code": 8,
+            "csv_sha256": "b29ee1a2a2874e8444c86d5bed3414bc95bf2dbda2a7176678698ab2286c117b",
+            "label": "Sliding Energy",
+            "max_abs_error": 3.136999993103018e-06,
+            "nonzero": 120,
+            "xy_sha256": "3a3edf154d0e376bfdab6fe8494eae134adb3a122f69f6c423f319bc6e8e69a9"
+          },
+          "spring_and_damper_energy": {
+            "code": 5,
+            "csv_sha256": "606b83bbef19e2295a9f18722d850bbc0798f68a29f624916e45e6040566f9b6",
+            "label": "Spring & Damper Energy",
+            "max_abs_error": 1.2689999949962999e-27,
+            "nonzero": 121,
+            "xy_sha256": "6c8ec3ae17f09b500cedac2cb7241ffe553649e8e883950b950e796225b79e98"
+          },
+          "total_energy": {
+            "code": 3,
+            "csv_sha256": "08f80c47a9091de0deb3f3e950a25fef81f689a3e7976dd7f2fa453c727d544e",
+            "label": "Total Energy",
+            "max_abs_error": 1.4889999988554337e-05,
+            "nonzero": 121,
+            "xy_sha256": "c33d54b4d9bb5b078712629ed4480c921819a5f96c8291d092cbaeff59614bc7"
+          }
+        },
+        "echo_sha256": "2d9bb0ae033e1a14040b4ec155f90b51e788283bdff5de153ec0a5a3aafbafd5",
+        "graphics": false,
+        "job_id": "42bcf4fb61384603bf455a9a35df2609",
+        "max_time_error": 2.324000005771154e-07,
+        "pid": 6004,
+        "precision": "exact binary32 formatted as %.10e",
+        "returncode": 0,
+        "sample_count": 1452,
+        "source_sha256": "f73682a78cc31c934f50ec6d932671bf8b93a6bccdca9c0b4b6b58a1311f7ce1",
+        "states": 121,
+        "time_range": [
+          0.0,
+          5.99893
+        ],
+        "version": "4.13.0.1"
+      },
+      "native_files": {
+        "commands.cfile": "c7d4698facac3a43a22b483ecda8eb1062c6e8211c6c7a0e339abf6d69fd9fe6",
+        "complete.scl": "9ad9da26f091db40217f790f7d054d50cc7f753c8c4435db197aec3fabe48922",
+        "contract.json": "c54e5ded4343dc54d7acae5f77874a9601fe506d6c8e38d8b9cfedab9629fb09",
+        "job.json": "4cf8e01b7b7d8ed99a731b7018af8d4e2f6ebf54b9bc66a20cbd80dc3a941064",
+        "program.cfile": "c7d905d4ce4e47b39428673e9bbc26d8fe1ab1e5a1ce8378dfcc4ac7e4667544",
+        "script-result.json": "73a1988203e66372c90c6a6013aff37e38a43c74e6b678cf2a2060dbb6291afa"
+      },
+      "native_job": "42bcf4fb61384603bf455a9a35df2609",
+      "source": "https://www.vtk.org/files/ExternalData/SHA512/14a82a9559240f87b7dc5004c867a1ac1d87aba66e2779272cc5f1b6b9d0fc5becd27fe0e3d16b1a33530ce54847ddba69d559f9ad88b44efa48e0b446c2d5e1",
+      "source_sha256": "f73682a78cc31c934f50ec6d932671bf8b93a6bccdca9c0b4b6b58a1311f7ce1"
+    }
+  },
+  "code": "ascii glstat open \"glstat\" 0\nascii glstat plot 1\nxyplot 1 savefile xypair \"gl1.xy\" 1 all\nxyplot 1 savefile ms_csv \"gl1.csv\" 1 all\ndeletewin 1\nascii glstat open \"glstat\" 0\nascii glstat plot 2\nxyplot 1 savefile xypair \"gl2.xy\" 1 all\nxyplot 1 savefile ms_csv \"gl2.csv\" 1 all\ndeletewin 1\nascii glstat open \"glstat\" 0\nascii glstat plot 3\nxyplot 1 savefile xypair \"gl3.xy\" 1 all\nxyplot 1 savefile ms_csv \"gl3.csv\" 1 all\ndeletewin 1\nascii glstat open \"glstat\" 0\nascii glstat plot 4\nxyplot 1 savefile xypair \"gl4.xy\" 1 all\nxyplot 1 savefile ms_csv \"gl4.csv\" 1 all\ndeletewin 1\nascii glstat open \"glstat\" 0\nascii glstat plot 5\nxyplot 1 savefile xypair \"gl5.xy\" 1 all\nxyplot 1 savefile ms_csv \"gl5.csv\" 1 all\ndeletewin 1\nascii glstat open \"glstat\" 0\nascii glstat plot 6\nxyplot 1 savefile xypair \"gl6.xy\" 1 all\nxyplot 1 savefile ms_csv \"gl6.csv\" 1 all\ndeletewin 1\nascii glstat open \"glstat\" 0\nascii glstat plot 7\nxyplot 1 savefile xypair \"gl7.xy\" 1 all\nxyplot 1 savefile ms_csv \"gl7.csv\" 1 all\ndeletewin 1\nascii glstat open \"glstat\" 0\nascii glstat plot 8\nxyplot 1 savefile xypair \"gl8.xy\" 1 all\nxyplot 1 savefile ms_csv \"gl8.csv\" 1 all\ndeletewin 1\nascii glstat open \"glstat\" 0\nascii glstat plot 9\nxyplot 1 savefile xypair \"gl9.xy\" 1 all\nxyplot 1 savefile ms_csv \"gl9.csv\" 1 all\ndeletewin 1\nascii glstat open \"glstat\" 0\nascii glstat plot 10\nxyplot 1 savefile xypair \"gl10.xy\" 1 all\nxyplot 1 savefile ms_csv \"gl10.csv\" 1 all\ndeletewin 1\nascii glstat open \"glstat\" 0\nascii glstat plot 11\nxyplot 1 savefile xypair \"gl11.xy\" 1 all\nxyplot 1 savefile ms_csv \"gl11.csv\" 1 all\ndeletewin 1\nascii glstat open \"glstat\" 0\nascii glstat plot 12\nxyplot 1 savefile xypair \"gl12.xy\" 1 all\nxyplot 1 savefile ms_csv \"gl12.csv\" 1 all\ndeletewin 1",
+  "config": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+  "driver_sha256": "c334b8731bddd1c46497ad8c9ed5bb3be5ac1465ae35765434fcb766ebe4f596",
+  "plan_sha256": "1dee2b295dbc950c8fe323da31258a0b3939661a17af4daae11e3fd146b4b579",
+  "profile": "compact",
+  "readback_sha256_lf": {
+    "examples/workflows/glstat_native.py": "5d46c760dd191a5da3f090c60b01abdb8e8bb4d71c69e13c21b86e8d808f8e84",
+    "src/ls_prepost_mcp/native_glstat.py": "b57f5699ce7350fd52559c2e138e7f8390431ebe9279c22862b207f5c2963c22"
+  },
+  "source_head": "46faa7f5fd99313f903b0250a0740d05c4309f7f",
+  "source_snapshot_sha256": "dfb83761a6d508b1b25195dcc258cdd768d0bc1721d6f5018e374dd1ce454fbe",
+  "source_tree": "0979a0351a9c694ec2bcee7edcd4a0ab33ba11a2"
+}
