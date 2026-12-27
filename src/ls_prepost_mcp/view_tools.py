@@ -136,10 +136,17 @@ class ViewTools(FringeTools, MovieTools):
             identity = fingerprint(source)
             if identity["sha256"] is None:
                 raise ValueError("Batch view presets and programs need a hashable input (64 MiB or less)")
-            try:
-                executable = fingerprint(self.settings.native_executable())["sha256"]
-            except ValueError:
-                executable = None
+            executable = None
+            if save_preset_name is not None or restore_preset_name is not None:
+                try:
+                    binary = self.settings.native_executable()
+                except ValueError:
+                    # Preparation without an installation remains an offline-only binding.
+                    binary = None
+                if binary is not None:
+                    # Most builds exceed the general job fingerprint's 64 MiB limit.
+                    with binary.open("rb") as stream:
+                        executable = hashlib.file_digest(stream, "sha256").hexdigest()
             binding = PresetBinding(context="batch", model_kind=file_type, model_sha256=identity["sha256"],
                                     executable_sha256=executable)
 

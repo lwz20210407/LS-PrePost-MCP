@@ -145,6 +145,25 @@ def test_replay_re_resolves_parts_before_accepting_an_inconsistent_preset(batch)
         service.set_view(model=args["model"], restore_preset_name="right", execute=True)
 
 
+def test_batch_preset_rejects_same_size_different_large_build(batch, monkeypatch, tmp_path):
+    import os
+
+    service, args = batch
+    binary = tmp_path / "large.bin"
+    with binary.open("wb") as stream:
+        stream.seek(64 * 1024 * 1024)
+        stream.write(b"A")
+    before = binary.stat()
+    monkeypatch.setattr(Settings, "native_executable", lambda self: binary)
+    service.set_view(**args, center_on=RIGHT, save_preset_name="buildA")
+    with binary.open("r+b") as stream:
+        stream.seek(-1, os.SEEK_END)
+        stream.write(b"B")
+    os.utime(binary, ns=(before.st_atime_ns, before.st_mtime_ns))
+    with pytest.raises(ValueError, match="different model, session or build"):
+        service.set_view(model=args["model"], restore_preset_name="buildA")
+
+
 @pytest.mark.native
 def test_part3_is_centered_and_replayed_pixel_exactly(pytestconfig, tmp_path):
     import os
