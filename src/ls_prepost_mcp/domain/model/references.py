@@ -8,7 +8,7 @@ read are counted as unchecked, never treated as clean.
 """
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
@@ -143,10 +143,33 @@ class ReferenceReport:
     unverified_sites: list[tuple[str, int, Site]] = field(default_factory=list)
     unverified_count: int = 0
     node_set_cycles: list[list[int]] = field(default_factory=list)
+    dangling_counts: Counter[tuple[str, int]] = field(default_factory=Counter)
 
     def dangling(self) -> list[dict]:
         """Dangling references (locations capped at ``MAX_SITES``; see ``dangling_count``)."""
         return [{"kind": kind, "id": ident, **vars(site)} for kind, ident, site in self.dangling_sites]
+
+    def new_dangling(self, previous: ReferenceReport, limit: int = 200) -> list[dict]:
+        """Report missing IDs whose reference count grew, even beyond the location sample."""
+        extra = self.dangling_counts - previous.dangling_counts
+        if not extra:
+            return []
+        result = []
+        for kind, ident, site in self.dangling_sites:
+            key = kind, ident
+            if extra[key] and not previous.dangling_counts[key]:
+                result.append({"kind": kind, "id": ident, **vars(site)})
+                extra[key] -= 1
+                if len(result) >= limit:
+                    return result
+        # For existing broken IDs the sampled location may be an old reference.
+        # Give the exact increase without attributing it to an unverified line.
+        for (kind, ident), count in extra.items():
+            if count:
+                result.append({"kind": kind, "id": ident, "additional_references": count})
+                if len(result) >= limit:
+                    break
+        return result
 
     def unverified(self) -> list[dict]:
         """References to IDs that may be defined in a block that could not be read."""
@@ -299,6 +322,7 @@ def _refer(report: ReferenceReport, kind: str, ident: int, site: object, track: 
                 report.unverified_sites.append((kind, ident, made))
         elif dangling:
             report.dangling_count += 1
+            report.dangling_counts[kind, ident] += 1
             if len(report.dangling_sites) < MAX_SITES:
                 report.dangling_sites.append((kind, ident, made))
         if (kind, ident) in track:

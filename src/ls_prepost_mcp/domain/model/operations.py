@@ -426,6 +426,17 @@ def _apply(deck: KeywordDeck, edit: dict) -> list[Change]:
     raise FieldError(f"Unknown edit op {op!r}")
 
 
+def _needs_mesh_references(edit: dict) -> bool:
+    """A raw edit can insert or change a mesh link without being a mesh operation."""
+    op = edit.get("op")
+    if op == "create_set":
+        # Typed node sets already verify all resolved IDs in NodeSets.
+        return edit.get("kind") in ("shell", "solid", "segment")
+    if op == "add_boundary":
+        return edit.get("kind") in ("pressure", "non_reflecting")
+    return op in MESH_OPS or op in {"set", "set_parameter", "set_members", "insert", "delete", "add_joint"}
+
+
 def edit_deck(path: str, edits: list[dict], *, output_dir: str | None = None, in_place: bool = False,
               allow_new_dangling: bool = False, include_paths: tuple[str, ...] = (),
               check_mesh: bool = False) -> dict:
@@ -451,9 +462,8 @@ def edit_deck(path: str, edits: list[dict], *, output_dir: str | None = None, in
     if output_dir and in_place:
         raise ValueError("Choose output_dir or in_place, not both")
     deck = KeywordDeck.load(path, include_paths)
-    check_mesh = check_mesh or any(edit.get("op") in MESH_OPS for edit in edits)
+    check_mesh = check_mesh or any(_needs_mesh_references(edit) for edit in edits)
     references_before = deck.references(check_mesh)
-    dangling_before = {(d["kind"], d["id"]) for d in references_before.dangling()}
     applied, summaries = [], []
     for number, edit in enumerate(edits):
         try:
@@ -473,10 +483,10 @@ def edit_deck(path: str, edits: list[dict], *, output_dir: str | None = None, in
     if after.node_set_cycles:
         return {"status": "failed", "written": False,
                 "error": f"Node-set ADD cycles prevent a verified edit: {after.node_set_cycles[:10]}"}
-    new_dangling = [d for d in after.dangling() if (d["kind"], d["id"]) not in dangling_before]
+    new_dangling = after.new_dangling(references_before)
     diff, truncated = persist.diff_preview(deck, MAX_DIFF)
     result = {"status": "succeeded", "changes": applied, "summaries": summaries, "diff": diff,
-              "diff_truncated": truncated, "new_dangling": new_dangling[:200],
+              "diff_truncated": truncated, "new_dangling": new_dangling,
               "modified_files": [str(f.path) for f in deck.modified_files()], "warnings": deck.warnings,
               "written": False}
     if new_dangling and not allow_new_dangling:
