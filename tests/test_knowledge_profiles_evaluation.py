@@ -86,6 +86,16 @@ def test_exact_reference_identifier(cat, expected, good, bad):
     assert not runner.identifier_match(cat, expected, dict(title=bad, snippet=""))
 
 
+def test_qualified_api_requires_the_whole_name():
+    key = "Model.read_part"
+    assert runner.identifier_format("api", key)
+    assert runner.identifier_match("api", key, dict(title="", snippet="Model.read_part(42)"))
+    for bad in ("read_part", "Other.read_part", "ModelXread_part", "Model.read_parts", "OtherModel.read_part"):
+        assert not runner.identifier_match("api", key, dict(title=bad, snippet=""))
+    for malformed in ("Model.", "Model..read", ".read", "Model.1read", "Model.read()", "Model.*"):
+        assert not runner.identifier_format("api", malformed)
+
+
 def test_field_and_recipe_identity():
     field = {"keyword_field": {"entity_key": "*SECTION_ONE", "field": "slot"}}
     assert runner.identifier_match("keyword", "*SECTION_ONE.SLOT", field)

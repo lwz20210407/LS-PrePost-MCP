@@ -85,7 +85,7 @@ def cases_from(data, expected_sha):
 def identifier_format(category, expected):
     patterns = {
         "command": r"[a-zA-Z][a-zA-Z_0-9-]*(?: [a-zA-Z_0-9-]+)*",
-        "api": r"[a-zA-Z_][a-zA-Z_0-9]*",
+        "api": r"[a-zA-Z_][a-zA-Z_0-9]*(?:\.[a-zA-Z_][a-zA-Z_0-9]*)*",
         "keyword": r"\*[A-Za-z0-9_/-]+\.[A-Za-z_][A-Za-z_0-9]*",
         "user_guide": r"[0-9]+(?:\.[0-9]+)+ [^\r\n]+",
         "recipe": r"(?:model:)?[A-Za-z0-9_-]+",
