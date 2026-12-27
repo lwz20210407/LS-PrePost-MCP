@@ -1,0 +1,2753 @@
+{
+  "actual_git_revision": "65c6664aa31bd18ea0d82a476e1b49158b7da6cd",
+  "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+  "modules_sha256_lf": {
+    "domain/results/family.py": "f6c432c1d39e3e146c0195f34a6a9207b4ba521cef0789a4e610494c57213d64",
+    "domain/results/lasso_backend.py": "5cf0ef245b3d65643b138ee8fe0a53e6553dfb0abd3bb65b608ab9fd4d6ef039",
+    "engine/batch.py": "aa3f528a8559c258a80ce4029e9c9066779e973bf846a786c8c8293a648d75df",
+    "field_contracts.py": "d5dc2ce3c5bc6d2a08d1131c7b5ee8d0979eaccff9eb6edbfe4cd7de8e3dca54",
+    "fringe_image.py": "8207c4e8c7a324bc40a29182a24de49b100da54a179d7d94dee671288c0425a6",
+    "fringe_presentation.py": "eff5919cafebe0f58a72fbe9b303c716f54d1488f298275f55e5adbb98276473",
+    "fringe_render.py": "f13fd3484eb2710a93633a30e031daa009db6fd6218fc9644cee116629dfc8f3",
+    "fringe_sampling.py": "ad1cb5aec75d6924ce74673165b9e5e12ef0e2a2a2ed995552dad488ffd9e52b",
+    "fringe_shell.py": "a98c4a3e1812e7b9428fca2fa3ecad1763d190f34a77642d6ac8dc7c06a15b2f",
+    "fringe_tools.py": "c9813b11de9f87f75696075b3ea4fab7079bcc91b94e083f90e0610ab7915773",
+    "fringe_validation.py": "fc2a6948f12d59c6320ad35fe31933f3c5d587e35765560b28777ac9a56eaa5b",
+    "fringe_window_image.py": "7b33a59aee47f671ff7a197525422170e316c378caf7ba8adca911b6ab76e9cd",
+    "fringe_window_shell.py": "63ee4bf33eedffb3ea84ef5400086f5f3c1a378df593dc3b1de8a294dbd9e986",
+    "fringe_window_title.py": "5a2f2ec914bd4ec92a8187af3804914644f7c1710141ac7c272c751679949c12",
+    "gui_field_movie.py": "d16c8a11da7868b2404b106f0a98445b4f9a0ef3ad1e1fb4045f7e3b5860811c",
+    "gui_fringe.py": "0b922581b2b5195b5ce8b078c724808d4c1f262f16fae2663db77c64e2b86708",
+    "media_validation.py": "5de70296504c1f631dab862424c93de822c9c6e6bab2ef4965fa27b7747b7798",
+    "movie_media.py": "578b6b7998dfe1cdb74868665e6743066ca12a75d3b3e7ff9178c8612ff8d818",
+    "movie_tools.py": "8f2b658db41f1e8498852f6219d9f68de0e541234a10e0bf4e95bad8b7aae6b0",
+    "native/commands.py": "661a0ef40a43e99077b89c985f3f3b7e95f68c8381236383e188674129535943",
+    "native/fringe_layouts.py": "577a0ff494c799ea21586624b4d5c4de36b9a8a0767412f075febb65ea2824fa",
+    "native/versions.py": "92c4795d27b0120aaf464b02c8b0c27b57fa46a8aea39586cd08fd9cdeee82a9",
+    "native_results.py": "9f13bca80de15c917f2ac99d4da11f6c6c06c5f979558307bc4c38709f707b0c",
+    "runner.py": "879b3e89756c4064305aecdad4ffa1b17c0063d0b5693a01145c133c74d5cf0b"
+  },
+  "prior_sha256_lf": {
+    "observations.json": "538165d9370d9f54a1e12e18bc1051edbc82755270a5a9651c834d75b84e6bc8",
+    "standalone.json": "9a8b1fa2fd4ca3951b08228a4aa5a6da6742e052fe60889556dafb120065b6cc"
+  },
+  "request": {
+    "averaging": "none",
+    "family": "shell",
+    "layer": "inner",
+    "quantity": "von_mises",
+    "stored_point": "auto",
+    "time_units": "as_stored",
+    "units": "as_stored",
+    "view": "isometric"
+  },
+  "source_files": {
+    "d3plot": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+    "d3plot01": "9ea76b0be37850b10466930bfa144eae906f5185acb633054700182d9f897ca5",
+    "d3plot02": "578c1c9fc0420eb67b5c55c615e08e7909dc94280408ea06da171887a9096026"
+  },
+  "source_snapshot_sha256": "4fe13d201ff17c7627394d750de59fbe4b58796e8fdab86a9abd84b515731937",
+  "source_tree": "6361b011f11d0a5d4bbb301c132638fed6a5238c",
+  "task": "Q09",
+  "times": [
+    35.99999237060547,
+    36.999202728271484,
+    37.99950408935547
+  ],
+  "tool_sha256": {
+    "ffmpeg": "228d7a8556258de907fdb55f36850078ebc7680b84ec30d84ea02e99bec1d1eb",
+    "ffprobe": "0fde260f5abd35c9cafd96f594cc76365a780c1b73a90e35b6a3409ea1db1bf0"
+  },
+  "verified_builds": [
+    {
+      "config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "mode": "headless",
+      "original_config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "static": [
+        {
+          "extrema": {
+            "count": 75,
+            "max": {
+              "id": 74,
+              "state": 37,
+              "value": 0.2622356473251411
+            },
+            "min": {
+              "id": 2,
+              "state": 37,
+              "value": 0.0004158826743671392
+            }
+          },
+          "job": "b324e9ca6b0143f69cb31c1bae1d52e1",
+          "legend": {
+            "max": "0.262236",
+            "max_id": 74,
+            "min": "0.000415883",
+            "min_id": 2,
+            "quantity": "von_mises",
+            "region_pixels": 239999,
+            "ticks": [
+              "2.622e-01",
+              "2.361e-01",
+              "2.099e-01",
+              "1.837e-01",
+              "1.575e-01",
+              "1.313e-01",
+              "1.051e-01",
+              "7.896e-02",
+              "5.278e-02",
+              "2.660e-02",
+              "4.159e-04"
+            ],
+            "time": "36",
+            "time_digits": 5
+          },
+          "max_abs_error": 1.9512215287953438e-08,
+          "mismatched": [
+            75,
+            0,
+            75
+          ],
+          "native_csv": "baadcd440e00afd5a15f3180a1634df9ec27673785696dc1b4b22005e7e2c56a",
+          "png": "d2e73d2ded8b5837fbc6d89482b8e994c779d420ddb580f9c6bb93c8f798bd30",
+          "point": 2,
+          "reader_csv": "157afa0dd89dd3d084f886c256de75d30b8f594e85893bf252299c6a33e59d03",
+          "render": "1bfeccb53ab045b2a5c82f2af0e5800e",
+          "state": 37,
+          "tensor": "02ff799880f043f2a792b2ab35032144",
+          "tensor_csv": "7a56469b284222716b5463007c5a1261aa979aaddbc69125b0edf17fb3d06f97",
+          "time": 35.99999237060547
+        },
+        {
+          "extrema": {
+            "count": 75,
+            "max": {
+              "id": 74,
+              "state": 39,
+              "value": 0.3237669137356302
+            },
+            "min": {
+              "id": 4,
+              "state": 39,
+              "value": 0.0002760890772364389
+            }
+          },
+          "job": "7ac04370c2a6425ebc9e38be8f846221",
+          "legend": {
+            "max": "0.323767",
+            "max_id": 74,
+            "min": "0.000276089",
+            "min_id": 4,
+            "quantity": "von_mises",
+            "region_pixels": 230284,
+            "ticks": [
+              "3.238e-01",
+              "2.914e-01",
+              "2.591e-01",
+              "2.267e-01",
+              "1.944e-01",
+              "1.620e-01",
+              "1.297e-01",
+              "9.732e-02",
+              "6.497e-02",
+              "3.263e-02",
+              "2.761e-04"
+            ],
+            "time": "38",
+            "time_digits": 5
+          },
+          "max_abs_error": 3.848804258632654e-08,
+          "mismatched": [
+            75,
+            0,
+            75
+          ],
+          "native_csv": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+          "png": "9a48e3a6bdb287747d401671ac8350c36aede6cbd8083f53fe23d45b5a1c51de",
+          "point": 2,
+          "reader_csv": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d",
+          "render": "db91d429c61846d5ad5af99e9a03cbf6",
+          "state": 39,
+          "tensor": "45b9012a6c394a3c96601bceddb1dd57",
+          "tensor_csv": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+          "time": 37.99950408935547
+        }
+      ],
+      "version": "4.10.0.1",
+      "videos": [
+        {
+          "audio": false,
+          "frames": [
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 37,
+                  "value": 0.2622356473251411
+                },
+                "min": {
+                  "id": 2,
+                  "state": 37,
+                  "value": 0.0004158826743671392
+                }
+              },
+              "job": "621d3cda61504a6ea14ddb4a3d278efc",
+              "legend": {
+                "max": "0.262236",
+                "max_id": 74,
+                "min": "0.000415883",
+                "min_id": 2,
+                "quantity": "von_mises",
+                "region_pixels": 239999,
+                "ticks": [
+                  "2.622e-01",
+                  "2.361e-01",
+                  "2.099e-01",
+                  "1.837e-01",
+                  "1.575e-01",
+                  "1.313e-01",
+                  "1.051e-01",
+                  "7.896e-02",
+                  "5.278e-02",
+                  "2.660e-02",
+                  "4.159e-04"
+                ],
+                "time": "36",
+                "time_digits": 5
+              },
+              "max_abs_error": 1.9512215287953438e-08,
+              "max_channel_mae": 0.6033256172839506,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "baadcd440e00afd5a15f3180a1634df9ec27673785696dc1b4b22005e7e2c56a",
+              "png": "d2e73d2ded8b5837fbc6d89482b8e994c779d420ddb580f9c6bb93c8f798bd30",
+              "point": 2,
+              "reader_csv": "157afa0dd89dd3d084f886c256de75d30b8f594e85893bf252299c6a33e59d03",
+              "render": "3e3bd65632e44a7ba3a41905ad2ce596",
+              "rgb": "f2d777cb60edfb53ebbc42498d5279ea4bc7e9e850a8b48ca6ac8ba0454daeb1",
+              "state": 37,
+              "tensor": "fc4df91d95b74321b067433aaa17873c",
+              "tensor_csv": "7a56469b284222716b5463007c5a1261aa979aaddbc69125b0edf17fb3d06f97",
+              "time": 35.99999237060547
+            },
+            {
+              "dhash_distance": 1,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 68,
+                  "state": 38,
+                  "value": 0.27442532754983484
+                },
+                "min": {
+                  "id": 4,
+                  "state": 38,
+                  "value": 0.0015548694404223574
+                }
+              },
+              "job": "30f2da0ba69548f5b7e834f86941dd20",
+              "legend": {
+                "max": "0.274425",
+                "max_id": 68,
+                "min": "0.00155487",
+                "min_id": 4,
+                "quantity": "von_mises",
+                "region_pixels": 234419,
+                "ticks": [
+                  "2.744e-01",
+                  "2.471e-01",
+                  "2.199e-01",
+                  "1.926e-01",
+                  "1.653e-01",
+                  "1.380e-01",
+                  "1.107e-01",
+                  "8.342e-02",
+                  "5.613e-02",
+                  "2.884e-02",
+                  "1.555e-03"
+                ],
+                "time": "36.999",
+                "time_digits": 5
+              },
+              "max_abs_error": 2.1801266847365497e-08,
+              "max_channel_mae": 0.6303954475308642,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "5507740653781fc397c626155fa7123a04cb3e6014d24431e42abfeb7210f627",
+              "png": "cb305aeb74212bbb8b4beb30566d2b1fbfd94da1a6d8930098e81a729d7bbba8",
+              "point": 2,
+              "reader_csv": "022f69685b3a6c6b4d4884880d2a5ed2876ddf01a8c0898e0dc2621f365eb63e",
+              "render": "c57622fb403142dc8367a1798937d545",
+              "rgb": "2e11ed94152b01313f1f2d86a1413031a19e15b80fc01f64dc1a6b483160ffb8",
+              "state": 38,
+              "tensor": "d6ccd98b1eb04003973752d44d0f5da0",
+              "tensor_csv": "fe7db799e42a1c248cec52e85a9fcb42567e8c3d2680325704fb0487683d892f",
+              "time": 36.999202728271484
+            },
+            {
+              "dhash_distance": 1,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 39,
+                  "value": 0.3237669137356302
+                },
+                "min": {
+                  "id": 4,
+                  "state": 39,
+                  "value": 0.0002760890772364389
+                }
+              },
+              "job": "4f775e864397423eafaea587e9e7c39b",
+              "legend": {
+                "max": "0.323767",
+                "max_id": 74,
+                "min": "0.000276089",
+                "min_id": 4,
+                "quantity": "von_mises",
+                "region_pixels": 230284,
+                "ticks": [
+                  "3.238e-01",
+                  "2.914e-01",
+                  "2.591e-01",
+                  "2.267e-01",
+                  "1.944e-01",
+                  "1.620e-01",
+                  "1.297e-01",
+                  "9.732e-02",
+                  "6.497e-02",
+                  "3.263e-02",
+                  "2.761e-04"
+                ],
+                "time": "38",
+                "time_digits": 5
+              },
+              "max_abs_error": 3.848804258632654e-08,
+              "max_channel_mae": 0.6007928240740741,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+              "png": "9a48e3a6bdb287747d401671ac8350c36aede6cbd8083f53fe23d45b5a1c51de",
+              "point": 2,
+              "reader_csv": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d",
+              "render": "885c0cff4f0b41e98779947938e17d3c",
+              "rgb": "a3e3522e80ffa5d2cb1bd7e9ddee1071f6dcff8e06cee0fa524ce70a66f1452a",
+              "state": 39,
+              "tensor": "e2e65c605999426b84cd689df6e09c20",
+              "tensor_csv": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+              "time": 37.99950408935547
+            }
+          ],
+          "job": "da6543be40224212bbe27f64e25d2435",
+          "movie_sha256": "779dccb9bcc1c3725af40ff0c0ee20a48bb378f6597db8e526efb21b037a01ea",
+          "profile": "full",
+          "request": {
+            "first_state": 37,
+            "format": "gif",
+            "fps": 25,
+            "height": 540,
+            "last_state": 39,
+            "step": 1,
+            "width": 960
+          },
+          "stream": {
+            "codec_name": "gif",
+            "codec_type": "video",
+            "duration_ts": 12,
+            "height": 540,
+            "pts": [
+              0,
+              4,
+              8
+            ],
+            "r_frame_rate": "25/1",
+            "time_base": "1/100",
+            "width": 960
+          }
+        },
+        {
+          "audio": false,
+          "frames": [
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 37,
+                  "value": 0.2622356473251411
+                },
+                "min": {
+                  "id": 2,
+                  "state": 37,
+                  "value": 0.0004158826743671392
+                }
+              },
+              "job": "583c5e8c6df446529684fee268310bbc",
+              "legend": {
+                "max": "0.262236",
+                "max_id": 74,
+                "min": "0.000415883",
+                "min_id": 2,
+                "quantity": "von_mises",
+                "region_pixels": 239999,
+                "ticks": [
+                  "2.622e-01",
+                  "2.361e-01",
+                  "2.099e-01",
+                  "1.837e-01",
+                  "1.575e-01",
+                  "1.313e-01",
+                  "1.051e-01",
+                  "7.896e-02",
+                  "5.278e-02",
+                  "2.660e-02",
+                  "4.159e-04"
+                ],
+                "time": "36",
+                "time_digits": 5
+              },
+              "max_abs_error": 1.9512215287953438e-08,
+              "max_channel_mae": 0.0,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "baadcd440e00afd5a15f3180a1634df9ec27673785696dc1b4b22005e7e2c56a",
+              "png": "d2e73d2ded8b5837fbc6d89482b8e994c779d420ddb580f9c6bb93c8f798bd30",
+              "point": 2,
+              "reader_csv": "157afa0dd89dd3d084f886c256de75d30b8f594e85893bf252299c6a33e59d03",
+              "render": "936867311cf240ed83015547e29399a5",
+              "rgb": "d55b6a1d8caae9f2574747d4cc3a55ef6c460dc60b6adb4803af0eac34f721c2",
+              "state": 37,
+              "tensor": "de7467134706457eb53850e1d0a94f97",
+              "tensor_csv": "7a56469b284222716b5463007c5a1261aa979aaddbc69125b0edf17fb3d06f97",
+              "time": 35.99999237060547
+            },
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 39,
+                  "value": 0.3237669137356302
+                },
+                "min": {
+                  "id": 4,
+                  "state": 39,
+                  "value": 0.0002760890772364389
+                }
+              },
+              "job": "a2a223eaaf9245a59d7e4776ca849a52",
+              "legend": {
+                "max": "0.323767",
+                "max_id": 74,
+                "min": "0.000276089",
+                "min_id": 4,
+                "quantity": "von_mises",
+                "region_pixels": 230284,
+                "ticks": [
+                  "3.238e-01",
+                  "2.914e-01",
+                  "2.591e-01",
+                  "2.267e-01",
+                  "1.944e-01",
+                  "1.620e-01",
+                  "1.297e-01",
+                  "9.732e-02",
+                  "6.497e-02",
+                  "3.263e-02",
+                  "2.761e-04"
+                ],
+                "time": "38",
+                "time_digits": 5
+              },
+              "max_abs_error": 3.848804258632654e-08,
+              "max_channel_mae": 0.0,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+              "png": "9a48e3a6bdb287747d401671ac8350c36aede6cbd8083f53fe23d45b5a1c51de",
+              "point": 2,
+              "reader_csv": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d",
+              "render": "1401811329ea463a92df29dbc2b05425",
+              "rgb": "9a84a3ba9da2ce03f343b6bcda83ae2c3df3ae0a78388ef7926f26134965e144",
+              "state": 39,
+              "tensor": "d15320bce8cf4c178e89b490716631e9",
+              "tensor_csv": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+              "time": 37.99950408935547
+            }
+          ],
+          "job": "bc6416617f1c45cbba0dcf7fe2a13029",
+          "movie_sha256": "0b7cda1f3921cfc68aad91dd78f925128eb2db41b894642ccbfcdabdc9ca4807",
+          "profile": "compact",
+          "request": {
+            "end_time": 38.0,
+            "format": "mp4",
+            "fps": 20,
+            "height": 720,
+            "start_time": 36.0,
+            "step": 2,
+            "width": 1280
+          },
+          "stream": {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "duration_ts": 1024,
+            "height": 720,
+            "pts": [
+              0,
+              512
+            ],
+            "r_frame_rate": "20/1",
+            "time_base": "1/10240",
+            "width": 1280
+          }
+        }
+      ]
+    },
+    {
+      "config_sha256": "39843ae89cb8faf43b8b891b5d4133629ca011abb5c1dd9b2e47861d20e676f7",
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "mode": "headless",
+      "original_config_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+      "static": [
+        {
+          "extrema": {
+            "count": 75,
+            "max": {
+              "id": 74,
+              "state": 37,
+              "value": 0.2622356473251411
+            },
+            "min": {
+              "id": 2,
+              "state": 37,
+              "value": 0.0004158826743671392
+            }
+          },
+          "job": "c3477c1519a8446291e0abe16fee4646",
+          "legend": {
+            "max": "0.262236",
+            "max_id": 74,
+            "min": "0.000415883",
+            "min_id": 2,
+            "quantity": "von_mises",
+            "region_pixels": 232877,
+            "ticks": [
+              "2.622e-01",
+              "2.361e-01",
+              "2.099e-01",
+              "1.837e-01",
+              "1.575e-01",
+              "1.313e-01",
+              "1.051e-01",
+              "7.896e-02",
+              "5.278e-02",
+              "2.660e-02",
+              "4.159e-04"
+            ],
+            "time": "36",
+            "time_digits": 5
+          },
+          "max_abs_error": 1.9512215287953438e-08,
+          "mismatched": [
+            75,
+            0,
+            75
+          ],
+          "native_csv": "baadcd440e00afd5a15f3180a1634df9ec27673785696dc1b4b22005e7e2c56a",
+          "png": "b2ab0f4e438a0da1441cd5d40fdfe7a5bdff4515a463d8d0a9cd5dea9431fb89",
+          "point": 2,
+          "reader_csv": "157afa0dd89dd3d084f886c256de75d30b8f594e85893bf252299c6a33e59d03",
+          "render": "5d0dee2442604a15a48a649835314957",
+          "state": 37,
+          "tensor": "6f1b0aaae7d44c54ae82291b26e3edb7",
+          "tensor_csv": "7a56469b284222716b5463007c5a1261aa979aaddbc69125b0edf17fb3d06f97",
+          "time": 35.99999237060547
+        },
+        {
+          "extrema": {
+            "count": 75,
+            "max": {
+              "id": 74,
+              "state": 39,
+              "value": 0.3237669137356302
+            },
+            "min": {
+              "id": 4,
+              "state": 39,
+              "value": 0.0002760890772364389
+            }
+          },
+          "job": "1624bc373d8e4e3d9a113c553813a59e",
+          "legend": {
+            "max": "0.323767",
+            "max_id": 74,
+            "min": "0.000276089",
+            "min_id": 4,
+            "quantity": "von_mises",
+            "region_pixels": 223123,
+            "ticks": [
+              "3.238e-01",
+              "2.914e-01",
+              "2.591e-01",
+              "2.267e-01",
+              "1.944e-01",
+              "1.620e-01",
+              "1.297e-01",
+              "9.732e-02",
+              "6.497e-02",
+              "3.263e-02",
+              "2.761e-04"
+            ],
+            "time": "38",
+            "time_digits": 5
+          },
+          "max_abs_error": 3.848804258632654e-08,
+          "mismatched": [
+            75,
+            0,
+            75
+          ],
+          "native_csv": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+          "png": "ef9718445d513224e2f2ec5d677e491d1fb8b0852ef3b7884a383390f23f0495",
+          "point": 2,
+          "reader_csv": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d",
+          "render": "29a38e80b71d4515a43cb78e5f288e06",
+          "state": 39,
+          "tensor": "dfcf452108554c6cbb498070e3f7ec03",
+          "tensor_csv": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+          "time": 37.99950408935547
+        }
+      ],
+      "version": "4.11.0.1",
+      "videos": [
+        {
+          "audio": false,
+          "frames": [
+            {
+              "dhash_distance": 1,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 37,
+                  "value": 0.2622356473251411
+                },
+                "min": {
+                  "id": 2,
+                  "state": 37,
+                  "value": 0.0004158826743671392
+                }
+              },
+              "job": "33814d2e82b545a58c24d3b0afb4a23a",
+              "legend": {
+                "max": "0.262236",
+                "max_id": 74,
+                "min": "0.000415883",
+                "min_id": 2,
+                "quantity": "von_mises",
+                "region_pixels": 232877,
+                "ticks": [
+                  "2.622e-01",
+                  "2.361e-01",
+                  "2.099e-01",
+                  "1.837e-01",
+                  "1.575e-01",
+                  "1.313e-01",
+                  "1.051e-01",
+                  "7.896e-02",
+                  "5.278e-02",
+                  "2.660e-02",
+                  "4.159e-04"
+                ],
+                "time": "36",
+                "time_digits": 5
+              },
+              "max_abs_error": 1.9512215287953438e-08,
+              "max_channel_mae": 0.5660667438271605,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "baadcd440e00afd5a15f3180a1634df9ec27673785696dc1b4b22005e7e2c56a",
+              "png": "b2ab0f4e438a0da1441cd5d40fdfe7a5bdff4515a463d8d0a9cd5dea9431fb89",
+              "point": 2,
+              "reader_csv": "157afa0dd89dd3d084f886c256de75d30b8f594e85893bf252299c6a33e59d03",
+              "render": "5dd99021a6874588af41d1984d042fe4",
+              "rgb": "79dd384b13ca5c09222e0aa6139c870a63d2fb8954b02f3fbf0c57af29d15dc8",
+              "state": 37,
+              "tensor": "5e50106f2ab84bcbbd7e82ef8b3621bd",
+              "tensor_csv": "7a56469b284222716b5463007c5a1261aa979aaddbc69125b0edf17fb3d06f97",
+              "time": 35.99999237060547
+            },
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 68,
+                  "state": 38,
+                  "value": 0.27442532754983484
+                },
+                "min": {
+                  "id": 4,
+                  "state": 38,
+                  "value": 0.0015548694404223574
+                }
+              },
+              "job": "7f6da61721e447af9e3612dec458efad",
+              "legend": {
+                "max": "0.274425",
+                "max_id": 68,
+                "min": "0.00155487",
+                "min_id": 4,
+                "quantity": "von_mises",
+                "region_pixels": 227282,
+                "ticks": [
+                  "2.744e-01",
+                  "2.471e-01",
+                  "2.199e-01",
+                  "1.926e-01",
+                  "1.653e-01",
+                  "1.380e-01",
+                  "1.107e-01",
+                  "8.342e-02",
+                  "5.613e-02",
+                  "2.884e-02",
+                  "1.555e-03"
+                ],
+                "time": "36.999",
+                "time_digits": 5
+              },
+              "max_abs_error": 2.1801266847365497e-08,
+              "max_channel_mae": 0.6149189814814815,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "5507740653781fc397c626155fa7123a04cb3e6014d24431e42abfeb7210f627",
+              "png": "8e79b93a1cf70b1b90a6cf540d390af0db737130e0dc7b1085c8c8a3312cf915",
+              "point": 2,
+              "reader_csv": "022f69685b3a6c6b4d4884880d2a5ed2876ddf01a8c0898e0dc2621f365eb63e",
+              "render": "ba9038c4a3684d75b67cbb410b76c038",
+              "rgb": "56c9c72d09e16f2258fb32a841a93939ca8fd30b55fbc80cf22542d7a3161988",
+              "state": 38,
+              "tensor": "cb7d69df45414c678b7372a5eecbab02",
+              "tensor_csv": "fe7db799e42a1c248cec52e85a9fcb42567e8c3d2680325704fb0487683d892f",
+              "time": 36.999202728271484
+            },
+            {
+              "dhash_distance": 1,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 39,
+                  "value": 0.3237669137356302
+                },
+                "min": {
+                  "id": 4,
+                  "state": 39,
+                  "value": 0.0002760890772364389
+                }
+              },
+              "job": "5192bf6c52e541c5a33f7fced3d56d66",
+              "legend": {
+                "max": "0.323767",
+                "max_id": 74,
+                "min": "0.000276089",
+                "min_id": 4,
+                "quantity": "von_mises",
+                "region_pixels": 223123,
+                "ticks": [
+                  "3.238e-01",
+                  "2.914e-01",
+                  "2.591e-01",
+                  "2.267e-01",
+                  "1.944e-01",
+                  "1.620e-01",
+                  "1.297e-01",
+                  "9.732e-02",
+                  "6.497e-02",
+                  "3.263e-02",
+                  "2.761e-04"
+                ],
+                "time": "38",
+                "time_digits": 5
+              },
+              "max_abs_error": 3.848804258632654e-08,
+              "max_channel_mae": 0.6091878858024692,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+              "png": "ef9718445d513224e2f2ec5d677e491d1fb8b0852ef3b7884a383390f23f0495",
+              "point": 2,
+              "reader_csv": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d",
+              "render": "e3ac1baa9e6a4d9993b9be58fa84f44c",
+              "rgb": "be32755fa7d17b2da142fd145fa8e9a0de64bf34c6468a438579b802e7d00023",
+              "state": 39,
+              "tensor": "c6770a028d864f2ab1b709eaacf1b97c",
+              "tensor_csv": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+              "time": 37.99950408935547
+            }
+          ],
+          "job": "989bd41a8fc84d30b908d8db0ab44911",
+          "movie_sha256": "a2f7db030da447137cc57a1b0e5c2510df8b68b4aacc0b7c9f442786e5847285",
+          "profile": "full",
+          "request": {
+            "first_state": 37,
+            "format": "gif",
+            "fps": 25,
+            "height": 540,
+            "last_state": 39,
+            "step": 1,
+            "width": 960
+          },
+          "stream": {
+            "codec_name": "gif",
+            "codec_type": "video",
+            "duration_ts": 12,
+            "height": 540,
+            "pts": [
+              0,
+              4,
+              8
+            ],
+            "r_frame_rate": "25/1",
+            "time_base": "1/100",
+            "width": 960
+          }
+        },
+        {
+          "audio": false,
+          "frames": [
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 37,
+                  "value": 0.2622356473251411
+                },
+                "min": {
+                  "id": 2,
+                  "state": 37,
+                  "value": 0.0004158826743671392
+                }
+              },
+              "job": "7f943cfe6d9a4bae9e20117dcc42d428",
+              "legend": {
+                "max": "0.262236",
+                "max_id": 74,
+                "min": "0.000415883",
+                "min_id": 2,
+                "quantity": "von_mises",
+                "region_pixels": 232877,
+                "ticks": [
+                  "2.622e-01",
+                  "2.361e-01",
+                  "2.099e-01",
+                  "1.837e-01",
+                  "1.575e-01",
+                  "1.313e-01",
+                  "1.051e-01",
+                  "7.896e-02",
+                  "5.278e-02",
+                  "2.660e-02",
+                  "4.159e-04"
+                ],
+                "time": "36",
+                "time_digits": 5
+              },
+              "max_abs_error": 1.9512215287953438e-08,
+              "max_channel_mae": 0.0,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "baadcd440e00afd5a15f3180a1634df9ec27673785696dc1b4b22005e7e2c56a",
+              "png": "b2ab0f4e438a0da1441cd5d40fdfe7a5bdff4515a463d8d0a9cd5dea9431fb89",
+              "point": 2,
+              "reader_csv": "157afa0dd89dd3d084f886c256de75d30b8f594e85893bf252299c6a33e59d03",
+              "render": "ac18360b45434034819e1601969fc226",
+              "rgb": "ec9c4f048adefc22d970338c1235b9eb1bf4a34b29c3d054d316d996ec7e66e5",
+              "state": 37,
+              "tensor": "a9c422ecd1714dabb2fc24a5951b30f3",
+              "tensor_csv": "7a56469b284222716b5463007c5a1261aa979aaddbc69125b0edf17fb3d06f97",
+              "time": 35.99999237060547
+            },
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 39,
+                  "value": 0.3237669137356302
+                },
+                "min": {
+                  "id": 4,
+                  "state": 39,
+                  "value": 0.0002760890772364389
+                }
+              },
+              "job": "6d761dc2f4cb4f8b95ead80b6c36cc66",
+              "legend": {
+                "max": "0.323767",
+                "max_id": 74,
+                "min": "0.000276089",
+                "min_id": 4,
+                "quantity": "von_mises",
+                "region_pixels": 223123,
+                "ticks": [
+                  "3.238e-01",
+                  "2.914e-01",
+                  "2.591e-01",
+                  "2.267e-01",
+                  "1.944e-01",
+                  "1.620e-01",
+                  "1.297e-01",
+                  "9.732e-02",
+                  "6.497e-02",
+                  "3.263e-02",
+                  "2.761e-04"
+                ],
+                "time": "38",
+                "time_digits": 5
+              },
+              "max_abs_error": 3.848804258632654e-08,
+              "max_channel_mae": 0.0,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+              "png": "ef9718445d513224e2f2ec5d677e491d1fb8b0852ef3b7884a383390f23f0495",
+              "point": 2,
+              "reader_csv": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d",
+              "render": "a3512e47d5854827bae10e0f76d2f522",
+              "rgb": "0b7b9a7a9ec0c55dcfb85c23d2b6ad06dd9493a3b9efb3160a007bfcd379d46b",
+              "state": 39,
+              "tensor": "85a5c2094e624d0ea9d0e69bc4964136",
+              "tensor_csv": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+              "time": 37.99950408935547
+            }
+          ],
+          "job": "848058e4a63e4090abb810d2b80dc550",
+          "movie_sha256": "0d46169dac35fc0ddab854e2767552efb78dc98ff1193b1d6872bb17c586b13a",
+          "profile": "compact",
+          "request": {
+            "end_time": 38.0,
+            "format": "mp4",
+            "fps": 20,
+            "height": 720,
+            "start_time": 36.0,
+            "step": 2,
+            "width": 1280
+          },
+          "stream": {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "duration_ts": 1024,
+            "height": 720,
+            "pts": [
+              0,
+              512
+            ],
+            "r_frame_rate": "20/1",
+            "time_base": "1/10240",
+            "width": 1280
+          }
+        }
+      ]
+    },
+    {
+      "config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "mode": "headless",
+      "original_config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "static": [
+        {
+          "extrema": {
+            "count": 75,
+            "max": {
+              "id": 74,
+              "state": 37,
+              "value": 0.2622356473251411
+            },
+            "min": {
+              "id": 2,
+              "state": 37,
+              "value": 0.0004158826743671392
+            }
+          },
+          "job": "10bb3890b0cc4c72a3a258de9f0b84a8",
+          "legend": {
+            "max": "0.262236",
+            "max_id": 74,
+            "min": "0.000415883",
+            "min_id": 2,
+            "quantity": "von_mises",
+            "region_pixels": 241775,
+            "ticks": [
+              "2.622e-01",
+              "2.361e-01",
+              "2.099e-01",
+              "1.837e-01",
+              "1.575e-01",
+              "1.313e-01",
+              "1.051e-01",
+              "7.896e-02",
+              "5.278e-02",
+              "2.660e-02",
+              "4.159e-04"
+            ],
+            "time": "36",
+            "time_digits": 5
+          },
+          "max_abs_error": 1.9512215287953438e-08,
+          "mismatched": [
+            75,
+            0,
+            75
+          ],
+          "native_csv": "baadcd440e00afd5a15f3180a1634df9ec27673785696dc1b4b22005e7e2c56a",
+          "png": "895bb646539d84fdd4a64f4b223d686f9f092703a5b2197c5a28763bdd6ee192",
+          "point": 2,
+          "reader_csv": "157afa0dd89dd3d084f886c256de75d30b8f594e85893bf252299c6a33e59d03",
+          "render": "8bad5c6f2721499ba9ba540b6195f942",
+          "state": 37,
+          "tensor": "e37343632cef4a3c8a98dbb4668e3603",
+          "tensor_csv": "7a56469b284222716b5463007c5a1261aa979aaddbc69125b0edf17fb3d06f97",
+          "time": 35.99999237060547
+        },
+        {
+          "extrema": {
+            "count": 75,
+            "max": {
+              "id": 74,
+              "state": 39,
+              "value": 0.3237669137356302
+            },
+            "min": {
+              "id": 4,
+              "state": 39,
+              "value": 0.0002760890772364389
+            }
+          },
+          "job": "ce132590142848c6a86c98f53faae0cd",
+          "legend": {
+            "max": "0.323767",
+            "max_id": 74,
+            "min": "0.000276089",
+            "min_id": 4,
+            "quantity": "von_mises",
+            "region_pixels": 232062,
+            "ticks": [
+              "3.238e-01",
+              "2.914e-01",
+              "2.591e-01",
+              "2.267e-01",
+              "1.944e-01",
+              "1.620e-01",
+              "1.297e-01",
+              "9.732e-02",
+              "6.497e-02",
+              "3.263e-02",
+              "2.761e-04"
+            ],
+            "time": "38",
+            "time_digits": 5
+          },
+          "max_abs_error": 3.848804258632654e-08,
+          "mismatched": [
+            75,
+            0,
+            75
+          ],
+          "native_csv": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+          "png": "b3c01088722a2bbcddc92552da24330793064a65e44a7308e3596b28ef114706",
+          "point": 2,
+          "reader_csv": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d",
+          "render": "d75ada5a2eeb48469a652e5088123b89",
+          "state": 39,
+          "tensor": "775fd2940f094e1c8d5d6401966087bb",
+          "tensor_csv": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+          "time": 37.99950408935547
+        }
+      ],
+      "version": "4.12.0.1",
+      "videos": [
+        {
+          "audio": false,
+          "frames": [
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 37,
+                  "value": 0.2622356473251411
+                },
+                "min": {
+                  "id": 2,
+                  "state": 37,
+                  "value": 0.0004158826743671392
+                }
+              },
+              "job": "5912cb19c88c45d188a3726610740207",
+              "legend": {
+                "max": "0.262236",
+                "max_id": 74,
+                "min": "0.000415883",
+                "min_id": 2,
+                "quantity": "von_mises",
+                "region_pixels": 241775,
+                "ticks": [
+                  "2.622e-01",
+                  "2.361e-01",
+                  "2.099e-01",
+                  "1.837e-01",
+                  "1.575e-01",
+                  "1.313e-01",
+                  "1.051e-01",
+                  "7.896e-02",
+                  "5.278e-02",
+                  "2.660e-02",
+                  "4.159e-04"
+                ],
+                "time": "36",
+                "time_digits": 5
+              },
+              "max_abs_error": 1.9512215287953438e-08,
+              "max_channel_mae": 0.07831597222222222,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "baadcd440e00afd5a15f3180a1634df9ec27673785696dc1b4b22005e7e2c56a",
+              "png": "895bb646539d84fdd4a64f4b223d686f9f092703a5b2197c5a28763bdd6ee192",
+              "point": 2,
+              "reader_csv": "157afa0dd89dd3d084f886c256de75d30b8f594e85893bf252299c6a33e59d03",
+              "render": "20caa208cc9d449ba4a00089cdbb0b75",
+              "rgb": "c119668c244f8b978d0d1bd87a65e7d30ee1cf3ec9a6f2e67395c123517ef4ba",
+              "state": 37,
+              "tensor": "f3056e849cef4123b20a417444b7bf25",
+              "tensor_csv": "7a56469b284222716b5463007c5a1261aa979aaddbc69125b0edf17fb3d06f97",
+              "time": 35.99999237060547
+            },
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 68,
+                  "state": 38,
+                  "value": 0.27442532754983484
+                },
+                "min": {
+                  "id": 4,
+                  "state": 38,
+                  "value": 0.0015548694404223574
+                }
+              },
+              "job": "3c2904fe8cd4463abc1c8d04a95ed105",
+              "legend": {
+                "max": "0.274425",
+                "max_id": 68,
+                "min": "0.00155487",
+                "min_id": 4,
+                "quantity": "von_mises",
+                "region_pixels": 236197,
+                "ticks": [
+                  "2.744e-01",
+                  "2.471e-01",
+                  "2.199e-01",
+                  "1.926e-01",
+                  "1.653e-01",
+                  "1.380e-01",
+                  "1.107e-01",
+                  "8.342e-02",
+                  "5.613e-02",
+                  "2.884e-02",
+                  "1.555e-03"
+                ],
+                "time": "36.999",
+                "time_digits": 5
+              },
+              "max_abs_error": 2.1801266847365497e-08,
+              "max_channel_mae": 0.08646412037037036,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "5507740653781fc397c626155fa7123a04cb3e6014d24431e42abfeb7210f627",
+              "png": "ba1b7e53941d2f01863b1df2006a5c1df80d862d563d2a40f3f3a9d6f2bbe504",
+              "point": 2,
+              "reader_csv": "022f69685b3a6c6b4d4884880d2a5ed2876ddf01a8c0898e0dc2621f365eb63e",
+              "render": "120aa8cff57c45a3a1e40e09e9d42ed4",
+              "rgb": "05f3ec7a2ae08f77ce705dc3b26760f18fca270d9aac7b9c32380e95418a7b2c",
+              "state": 38,
+              "tensor": "71e49140096841a3b809205220d92726",
+              "tensor_csv": "fe7db799e42a1c248cec52e85a9fcb42567e8c3d2680325704fb0487683d892f",
+              "time": 36.999202728271484
+            },
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 39,
+                  "value": 0.3237669137356302
+                },
+                "min": {
+                  "id": 4,
+                  "state": 39,
+                  "value": 0.0002760890772364389
+                }
+              },
+              "job": "2f631a19c8b04cfc8ba1615ea1c5c887",
+              "legend": {
+                "max": "0.323767",
+                "max_id": 74,
+                "min": "0.000276089",
+                "min_id": 4,
+                "quantity": "von_mises",
+                "region_pixels": 232062,
+                "ticks": [
+                  "3.238e-01",
+                  "2.914e-01",
+                  "2.591e-01",
+                  "2.267e-01",
+                  "1.944e-01",
+                  "1.620e-01",
+                  "1.297e-01",
+                  "9.732e-02",
+                  "6.497e-02",
+                  "3.263e-02",
+                  "2.761e-04"
+                ],
+                "time": "38",
+                "time_digits": 5
+              },
+              "max_abs_error": 3.848804258632654e-08,
+              "max_channel_mae": 0.0777199074074074,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+              "png": "b3c01088722a2bbcddc92552da24330793064a65e44a7308e3596b28ef114706",
+              "point": 2,
+              "reader_csv": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d",
+              "render": "f00afc63d02e490698b2bfd4ac178ed6",
+              "rgb": "db04b8c9469edbb0eaf8a8177f5da9b48abc11f89686501ce4b39b0988f35738",
+              "state": 39,
+              "tensor": "f5132353a128418fb366c55f76e5aa07",
+              "tensor_csv": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+              "time": 37.99950408935547
+            }
+          ],
+          "job": "b5a00912a1e44cb0b7d75d952d9c5d18",
+          "movie_sha256": "58b72bf6c4dbb8fdab5be018c923dad2b0e4c210a8e746022ae77b315ef60ce7",
+          "profile": "full",
+          "request": {
+            "first_state": 37,
+            "format": "gif",
+            "fps": 25,
+            "height": 540,
+            "last_state": 39,
+            "step": 1,
+            "width": 960
+          },
+          "stream": {
+            "codec_name": "gif",
+            "codec_type": "video",
+            "duration_ts": 12,
+            "height": 540,
+            "pts": [
+              0,
+              4,
+              8
+            ],
+            "r_frame_rate": "25/1",
+            "time_base": "1/100",
+            "width": 960
+          }
+        },
+        {
+          "audio": false,
+          "frames": [
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 37,
+                  "value": 0.2622356473251411
+                },
+                "min": {
+                  "id": 2,
+                  "state": 37,
+                  "value": 0.0004158826743671392
+                }
+              },
+              "job": "f2a14cf362014b0f83f89c0c05d217f2",
+              "legend": {
+                "max": "0.262236",
+                "max_id": 74,
+                "min": "0.000415883",
+                "min_id": 2,
+                "quantity": "von_mises",
+                "region_pixels": 241775,
+                "ticks": [
+                  "2.622e-01",
+                  "2.361e-01",
+                  "2.099e-01",
+                  "1.837e-01",
+                  "1.575e-01",
+                  "1.313e-01",
+                  "1.051e-01",
+                  "7.896e-02",
+                  "5.278e-02",
+                  "2.660e-02",
+                  "4.159e-04"
+                ],
+                "time": "36",
+                "time_digits": 5
+              },
+              "max_abs_error": 1.9512215287953438e-08,
+              "max_channel_mae": 0.0,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "baadcd440e00afd5a15f3180a1634df9ec27673785696dc1b4b22005e7e2c56a",
+              "png": "895bb646539d84fdd4a64f4b223d686f9f092703a5b2197c5a28763bdd6ee192",
+              "point": 2,
+              "reader_csv": "157afa0dd89dd3d084f886c256de75d30b8f594e85893bf252299c6a33e59d03",
+              "render": "7f51a095e87e4058a60f072fcea04ee1",
+              "rgb": "342a1358637ee6ec4abe63c5af1f8fbb82c57ea89419d57b8aecbd553235bc7b",
+              "state": 37,
+              "tensor": "98954d15bb6f47c0b8002eedbe48b018",
+              "tensor_csv": "7a56469b284222716b5463007c5a1261aa979aaddbc69125b0edf17fb3d06f97",
+              "time": 35.99999237060547
+            },
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 39,
+                  "value": 0.3237669137356302
+                },
+                "min": {
+                  "id": 4,
+                  "state": 39,
+                  "value": 0.0002760890772364389
+                }
+              },
+              "job": "236f83b5fe914f3a852138a658efe3aa",
+              "legend": {
+                "max": "0.323767",
+                "max_id": 74,
+                "min": "0.000276089",
+                "min_id": 4,
+                "quantity": "von_mises",
+                "region_pixels": 232062,
+                "ticks": [
+                  "3.238e-01",
+                  "2.914e-01",
+                  "2.591e-01",
+                  "2.267e-01",
+                  "1.944e-01",
+                  "1.620e-01",
+                  "1.297e-01",
+                  "9.732e-02",
+                  "6.497e-02",
+                  "3.263e-02",
+                  "2.761e-04"
+                ],
+                "time": "38",
+                "time_digits": 5
+              },
+              "max_abs_error": 3.848804258632654e-08,
+              "max_channel_mae": 0.0,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+              "png": "b3c01088722a2bbcddc92552da24330793064a65e44a7308e3596b28ef114706",
+              "point": 2,
+              "reader_csv": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d",
+              "render": "d3654ef6719c421bb8af9744cb2cc5b9",
+              "rgb": "a36d2f9681ce1be5e6d6c6fb287954a689c53cd9e9d6549ff07a62f1bba2fda1",
+              "state": 39,
+              "tensor": "081f1db70b51453dbd6c607e78c56d08",
+              "tensor_csv": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+              "time": 37.99950408935547
+            }
+          ],
+          "job": "37d9b83365e744f8b256ae2aa98c44d5",
+          "movie_sha256": "d93f0eb7e58092cc7b9d30bb5d1483fe0bb7d7ec23b48914cec8737948b98936",
+          "profile": "compact",
+          "request": {
+            "end_time": 38.0,
+            "format": "mp4",
+            "fps": 20,
+            "height": 720,
+            "start_time": 36.0,
+            "step": 2,
+            "width": 1280
+          },
+          "stream": {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "duration_ts": 1024,
+            "height": 720,
+            "pts": [
+              0,
+              512
+            ],
+            "r_frame_rate": "20/1",
+            "time_base": "1/10240",
+            "width": 1280
+          }
+        }
+      ]
+    },
+    {
+      "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "mode": "headless",
+      "original_config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "static": [
+        {
+          "extrema": {
+            "count": 75,
+            "max": {
+              "id": 74,
+              "state": 37,
+              "value": 0.2622356473251411
+            },
+            "min": {
+              "id": 2,
+              "state": 37,
+              "value": 0.0004158826743671392
+            }
+          },
+          "job": "93c6e0c5aae4496abca9625da9c3dfc9",
+          "legend": {
+            "max": "0.262236",
+            "max_id": 74,
+            "min": "0.000415883",
+            "min_id": 2,
+            "quantity": "von_mises",
+            "region_pixels": 232877,
+            "ticks": [
+              "2.622e-01",
+              "2.361e-01",
+              "2.099e-01",
+              "1.837e-01",
+              "1.575e-01",
+              "1.313e-01",
+              "1.051e-01",
+              "7.896e-02",
+              "5.278e-02",
+              "2.660e-02",
+              "4.159e-04"
+            ],
+            "time": "36",
+            "time_digits": 6
+          },
+          "max_abs_error": 1.9512215287953438e-08,
+          "mismatched": [
+            75,
+            0,
+            75
+          ],
+          "native_csv": "baadcd440e00afd5a15f3180a1634df9ec27673785696dc1b4b22005e7e2c56a",
+          "png": "92e822a9d3060fdbac88f31cf81791f91f1c33dd94333d6d51b9f4c75d8db84d",
+          "point": 2,
+          "reader_csv": "157afa0dd89dd3d084f886c256de75d30b8f594e85893bf252299c6a33e59d03",
+          "render": "b36205cd3c434b6ab7cc77ac38e3d93b",
+          "state": 37,
+          "tensor": "9194e9e20f19420c91cb599efb12b46f",
+          "tensor_csv": "7a56469b284222716b5463007c5a1261aa979aaddbc69125b0edf17fb3d06f97",
+          "time": 35.99999237060547
+        },
+        {
+          "extrema": {
+            "count": 75,
+            "max": {
+              "id": 74,
+              "state": 39,
+              "value": 0.3237669137356302
+            },
+            "min": {
+              "id": 4,
+              "state": 39,
+              "value": 0.0002760890772364389
+            }
+          },
+          "job": "fdb0e06589fd4ff399e27c47dade389b",
+          "legend": {
+            "max": "0.323767",
+            "max_id": 74,
+            "min": "0.000276089",
+            "min_id": 4,
+            "quantity": "von_mises",
+            "region_pixels": 223123,
+            "ticks": [
+              "3.238e-01",
+              "2.914e-01",
+              "2.591e-01",
+              "2.267e-01",
+              "1.944e-01",
+              "1.620e-01",
+              "1.297e-01",
+              "9.732e-02",
+              "6.497e-02",
+              "3.263e-02",
+              "2.761e-04"
+            ],
+            "time": "37.9995",
+            "time_digits": 6
+          },
+          "max_abs_error": 3.848804258632654e-08,
+          "mismatched": [
+            75,
+            0,
+            75
+          ],
+          "native_csv": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+          "png": "72d278a8e3fac9ddf87737779b3d3c177c62c71209b9084852ab818ebc89466a",
+          "point": 2,
+          "reader_csv": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d",
+          "render": "c431a9bb4b31484f801ecc205fbd53ff",
+          "state": 39,
+          "tensor": "0c1c46b71d9c4c7eb027938978a65c24",
+          "tensor_csv": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+          "time": 37.99950408935547
+        }
+      ],
+      "version": "4.13.0.1",
+      "videos": [
+        {
+          "audio": false,
+          "frames": [
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 37,
+                  "value": 0.2622356473251411
+                },
+                "min": {
+                  "id": 2,
+                  "state": 37,
+                  "value": 0.0004158826743671392
+                }
+              },
+              "job": "f31de4675f604f9bb928b5225ce82cd6",
+              "legend": {
+                "max": "0.262236",
+                "max_id": 74,
+                "min": "0.000415883",
+                "min_id": 2,
+                "quantity": "von_mises",
+                "region_pixels": 232877,
+                "ticks": [
+                  "2.622e-01",
+                  "2.361e-01",
+                  "2.099e-01",
+                  "1.837e-01",
+                  "1.575e-01",
+                  "1.313e-01",
+                  "1.051e-01",
+                  "7.896e-02",
+                  "5.278e-02",
+                  "2.660e-02",
+                  "4.159e-04"
+                ],
+                "time": "36",
+                "time_digits": 6
+              },
+              "max_abs_error": 1.9512215287953438e-08,
+              "max_channel_mae": 0.11776427469135803,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "baadcd440e00afd5a15f3180a1634df9ec27673785696dc1b4b22005e7e2c56a",
+              "png": "92e822a9d3060fdbac88f31cf81791f91f1c33dd94333d6d51b9f4c75d8db84d",
+              "point": 2,
+              "reader_csv": "157afa0dd89dd3d084f886c256de75d30b8f594e85893bf252299c6a33e59d03",
+              "render": "5f4098bd67e3469dbf29a9d2375434fc",
+              "rgb": "ffe158ad122702c420a5c08b84f998617c8caa4a55609293719d24fc8050a99e",
+              "state": 37,
+              "tensor": "f44cdeb2ee584c329fd9f191f4d709dc",
+              "tensor_csv": "7a56469b284222716b5463007c5a1261aa979aaddbc69125b0edf17fb3d06f97",
+              "time": 35.99999237060547
+            },
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 68,
+                  "state": 38,
+                  "value": 0.27442532754983484
+                },
+                "min": {
+                  "id": 4,
+                  "state": 38,
+                  "value": 0.0015548694404223574
+                }
+              },
+              "job": "7c668b2a91284a758e232234e5966584",
+              "legend": {
+                "max": "0.274425",
+                "max_id": 68,
+                "min": "0.00155487",
+                "min_id": 4,
+                "quantity": "von_mises",
+                "region_pixels": 227282,
+                "ticks": [
+                  "2.744e-01",
+                  "2.471e-01",
+                  "2.199e-01",
+                  "1.926e-01",
+                  "1.653e-01",
+                  "1.380e-01",
+                  "1.107e-01",
+                  "8.342e-02",
+                  "5.613e-02",
+                  "2.884e-02",
+                  "1.555e-03"
+                ],
+                "time": "36.9992",
+                "time_digits": 6
+              },
+              "max_abs_error": 2.1801266847365497e-08,
+              "max_channel_mae": 0.08753279320987654,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "5507740653781fc397c626155fa7123a04cb3e6014d24431e42abfeb7210f627",
+              "png": "99c5a08c5edaaddb854f38419ebc2bec42b6049dd3c24c12ea2bb9521e649db9",
+              "point": 2,
+              "reader_csv": "022f69685b3a6c6b4d4884880d2a5ed2876ddf01a8c0898e0dc2621f365eb63e",
+              "render": "237b1084c5e94b518b841849f465f4f2",
+              "rgb": "8be7b0aa5209f5187c328e0206366d895feece346b56c3b68f5aabcaa6c1a837",
+              "state": 38,
+              "tensor": "12fcd105a49844afafddfed87b6d1a4e",
+              "tensor_csv": "fe7db799e42a1c248cec52e85a9fcb42567e8c3d2680325704fb0487683d892f",
+              "time": 36.999202728271484
+            },
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 39,
+                  "value": 0.3237669137356302
+                },
+                "min": {
+                  "id": 4,
+                  "state": 39,
+                  "value": 0.0002760890772364389
+                }
+              },
+              "job": "c8865cd5677e4d0a8349018588abdc1f",
+              "legend": {
+                "max": "0.323767",
+                "max_id": 74,
+                "min": "0.000276089",
+                "min_id": 4,
+                "quantity": "von_mises",
+                "region_pixels": 223123,
+                "ticks": [
+                  "3.238e-01",
+                  "2.914e-01",
+                  "2.591e-01",
+                  "2.267e-01",
+                  "1.944e-01",
+                  "1.620e-01",
+                  "1.297e-01",
+                  "9.732e-02",
+                  "6.497e-02",
+                  "3.263e-02",
+                  "2.761e-04"
+                ],
+                "time": "37.9995",
+                "time_digits": 6
+              },
+              "max_abs_error": 3.848804258632654e-08,
+              "max_channel_mae": 0.08495563271604939,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+              "png": "72d278a8e3fac9ddf87737779b3d3c177c62c71209b9084852ab818ebc89466a",
+              "point": 2,
+              "reader_csv": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d",
+              "render": "b3daab1b939946b486b4e198e19a3831",
+              "rgb": "04b84e3da10db399894f8d2ec226dc5067164fc3f79f84f62264e2c650899575",
+              "state": 39,
+              "tensor": "4275192d6e9e4099bbb08f00484df1ff",
+              "tensor_csv": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+              "time": 37.99950408935547
+            }
+          ],
+          "job": "ef73c96dffb54281a690085150c63d1b",
+          "movie_sha256": "1afbc843334a5c2cd091170b8069017cdca31f23babf258bba3a910e2e27e079",
+          "profile": "full",
+          "request": {
+            "first_state": 37,
+            "format": "gif",
+            "fps": 25,
+            "height": 540,
+            "last_state": 39,
+            "step": 1,
+            "width": 960
+          },
+          "stream": {
+            "codec_name": "gif",
+            "codec_type": "video",
+            "duration_ts": 12,
+            "height": 540,
+            "pts": [
+              0,
+              4,
+              8
+            ],
+            "r_frame_rate": "25/1",
+            "time_base": "1/100",
+            "width": 960
+          }
+        },
+        {
+          "audio": false,
+          "frames": [
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 37,
+                  "value": 0.2622356473251411
+                },
+                "min": {
+                  "id": 2,
+                  "state": 37,
+                  "value": 0.0004158826743671392
+                }
+              },
+              "job": "822b78f28fa5436aa43fdde1d3bcb374",
+              "legend": {
+                "max": "0.262236",
+                "max_id": 74,
+                "min": "0.000415883",
+                "min_id": 2,
+                "quantity": "von_mises",
+                "region_pixels": 232877,
+                "ticks": [
+                  "2.622e-01",
+                  "2.361e-01",
+                  "2.099e-01",
+                  "1.837e-01",
+                  "1.575e-01",
+                  "1.313e-01",
+                  "1.051e-01",
+                  "7.896e-02",
+                  "5.278e-02",
+                  "2.660e-02",
+                  "4.159e-04"
+                ],
+                "time": "36",
+                "time_digits": 6
+              },
+              "max_abs_error": 1.9512215287953438e-08,
+              "max_channel_mae": 0.0,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "baadcd440e00afd5a15f3180a1634df9ec27673785696dc1b4b22005e7e2c56a",
+              "png": "92e822a9d3060fdbac88f31cf81791f91f1c33dd94333d6d51b9f4c75d8db84d",
+              "point": 2,
+              "reader_csv": "157afa0dd89dd3d084f886c256de75d30b8f594e85893bf252299c6a33e59d03",
+              "render": "41cf142b8bc74705918e1e8a8b3e9109",
+              "rgb": "fd6d7ce7e86480adbca3d94d04f6884d3407ff36850c33f76808c414b33bb382",
+              "state": 37,
+              "tensor": "d8f8cf01fae24968bb360dfcc2336903",
+              "tensor_csv": "7a56469b284222716b5463007c5a1261aa979aaddbc69125b0edf17fb3d06f97",
+              "time": 35.99999237060547
+            },
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 39,
+                  "value": 0.3237669137356302
+                },
+                "min": {
+                  "id": 4,
+                  "state": 39,
+                  "value": 0.0002760890772364389
+                }
+              },
+              "job": "272cc69f4f164aa08236879432d32c7b",
+              "legend": {
+                "max": "0.323767",
+                "max_id": 74,
+                "min": "0.000276089",
+                "min_id": 4,
+                "quantity": "von_mises",
+                "region_pixels": 223123,
+                "ticks": [
+                  "3.238e-01",
+                  "2.914e-01",
+                  "2.591e-01",
+                  "2.267e-01",
+                  "1.944e-01",
+                  "1.620e-01",
+                  "1.297e-01",
+                  "9.732e-02",
+                  "6.497e-02",
+                  "3.263e-02",
+                  "2.761e-04"
+                ],
+                "time": "37.9995",
+                "time_digits": 6
+              },
+              "max_abs_error": 3.848804258632654e-08,
+              "max_channel_mae": 0.0,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+              "png": "72d278a8e3fac9ddf87737779b3d3c177c62c71209b9084852ab818ebc89466a",
+              "point": 2,
+              "reader_csv": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d",
+              "render": "1e136a5f88814bb0b072a0b4ba9eda57",
+              "rgb": "c01acaf64fe7aae007045be4181682f98cc787710392011f7c7b145d65bfb579",
+              "state": 39,
+              "tensor": "a007022956644921b4ccfec499445d5f",
+              "tensor_csv": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+              "time": 37.99950408935547
+            }
+          ],
+          "job": "61becbe7082c4699b4b07e5d30a5a68a",
+          "movie_sha256": "753418df51c73fa5d562e5d0c5ae2d1782533a8ad9b0251fcc2d20920230527d",
+          "profile": "compact",
+          "request": {
+            "end_time": 38.0,
+            "format": "mp4",
+            "fps": 20,
+            "height": 720,
+            "start_time": 36.0,
+            "step": 2,
+            "width": 1280
+          },
+          "stream": {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "duration_ts": 1024,
+            "height": 720,
+            "pts": [
+              0,
+              512
+            ],
+            "r_frame_rate": "20/1",
+            "time_base": "1/10240",
+            "width": 1280
+          }
+        }
+      ]
+    },
+    {
+      "config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "mode": "private_desktop",
+      "original_config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "static": [
+        {
+          "extrema": {
+            "count": 75,
+            "max": {
+              "id": 74,
+              "state": 37,
+              "value": 0.2622356473251411
+            },
+            "min": {
+              "id": 2,
+              "state": 37,
+              "value": 0.0004158826743671392
+            }
+          },
+          "job": "783a42f3d56c40f7a9e35487e98b2973",
+          "legend": {
+            "max": "0.262236",
+            "max_id": 74,
+            "min": "0.000415883",
+            "min_id": 2,
+            "palette": [
+              [
+                255,
+                0,
+                0
+              ],
+              [
+                255,
+                113,
+                0
+              ],
+              [
+                255,
+                227,
+                0
+              ],
+              [
+                170,
+                255,
+                0
+              ],
+              [
+                57,
+                255,
+                0
+              ],
+              [
+                0,
+                255,
+                57
+              ],
+              [
+                0,
+                255,
+                170
+              ],
+              [
+                0,
+                227,
+                255
+              ],
+              [
+                0,
+                113,
+                255
+              ],
+              [
+                0,
+                0,
+                255
+              ]
+            ],
+            "quantity": "von_mises",
+            "region_pixels": 19274,
+            "ticks": [
+              "2.622e-01",
+              "2.361e-01",
+              "2.099e-01",
+              "1.837e-01",
+              "1.575e-01",
+              "1.313e-01",
+              "1.051e-01",
+              "7.896e-02",
+              "5.278e-02",
+              "2.660e-02",
+              "4.159e-04"
+            ],
+            "time": "36",
+            "time_digits": 6
+          },
+          "max_abs_error": 1.9512215287953438e-08,
+          "mismatched": [
+            75,
+            0,
+            75
+          ],
+          "native_csv": "baadcd440e00afd5a15f3180a1634df9ec27673785696dc1b4b22005e7e2c56a",
+          "png": "49e9071840b0af6bb1d0d6b7660c1173882893f6f444ee79787cc2680464bb76",
+          "point": 2,
+          "reader_csv": "157afa0dd89dd3d084f886c256de75d30b8f594e85893bf252299c6a33e59d03",
+          "render": "f8a565853b6e42358c8ef924c68a68c6",
+          "state": 37,
+          "tensor": "b91c9cd8b9f54130a9c794154c8df2d4",
+          "tensor_csv": "7a56469b284222716b5463007c5a1261aa979aaddbc69125b0edf17fb3d06f97",
+          "time": 35.99999237060547
+        },
+        {
+          "extrema": {
+            "count": 75,
+            "max": {
+              "id": 74,
+              "state": 39,
+              "value": 0.3237669137356302
+            },
+            "min": {
+              "id": 4,
+              "state": 39,
+              "value": 0.0002760890772364389
+            }
+          },
+          "job": "d8a5b4e551d84e67b53e8685ac98148a",
+          "legend": {
+            "max": "0.323767",
+            "max_id": 74,
+            "min": "0.000276089",
+            "min_id": 4,
+            "palette": [
+              [
+                255,
+                0,
+                0
+              ],
+              [
+                255,
+                113,
+                0
+              ],
+              [
+                255,
+                227,
+                0
+              ],
+              [
+                170,
+                255,
+                0
+              ],
+              [
+                57,
+                255,
+                0
+              ],
+              [
+                0,
+                255,
+                57
+              ],
+              [
+                0,
+                255,
+                170
+              ],
+              [
+                0,
+                227,
+                255
+              ],
+              [
+                0,
+                113,
+                255
+              ],
+              [
+                0,
+                0,
+                255
+              ]
+            ],
+            "quantity": "von_mises",
+            "region_pixels": 18369,
+            "ticks": [
+              "3.238e-01",
+              "2.914e-01",
+              "2.591e-01",
+              "2.267e-01",
+              "1.944e-01",
+              "1.620e-01",
+              "1.297e-01",
+              "9.732e-02",
+              "6.497e-02",
+              "3.263e-02",
+              "2.761e-04"
+            ],
+            "time": "37.9995",
+            "time_digits": 6
+          },
+          "max_abs_error": 3.848804258632654e-08,
+          "mismatched": [
+            75,
+            0,
+            75
+          ],
+          "native_csv": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+          "png": "bbf0145472ed79b10ab072709b035627ea9d4c0c2fc13f5f1ec5c36e073add0c",
+          "point": 2,
+          "reader_csv": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d",
+          "render": "7510342151ad4fe18725b81b03ead266",
+          "state": 39,
+          "tensor": "f7842d020e54494b9492fb55bad1b48f",
+          "tensor_csv": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+          "time": 37.99950408935547
+        }
+      ],
+      "version": "4.14.0.1",
+      "videos": [
+        {
+          "audio": false,
+          "frames": [
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 37,
+                  "value": 0.2622356473251411
+                },
+                "min": {
+                  "id": 2,
+                  "state": 37,
+                  "value": 0.0004158826743671392
+                }
+              },
+              "job": "be99b2f600b34dfeb7c65d50d26c9f92",
+              "legend": {
+                "max": "0.262236",
+                "max_id": 74,
+                "min": "0.000415883",
+                "min_id": 2,
+                "palette": [
+                  [
+                    255,
+                    0,
+                    0
+                  ],
+                  [
+                    255,
+                    113,
+                    0
+                  ],
+                  [
+                    255,
+                    227,
+                    0
+                  ],
+                  [
+                    170,
+                    255,
+                    0
+                  ],
+                  [
+                    57,
+                    255,
+                    0
+                  ],
+                  [
+                    0,
+                    255,
+                    57
+                  ],
+                  [
+                    0,
+                    255,
+                    170
+                  ],
+                  [
+                    0,
+                    227,
+                    255
+                  ],
+                  [
+                    0,
+                    113,
+                    255
+                  ],
+                  [
+                    0,
+                    0,
+                    255
+                  ]
+                ],
+                "quantity": "von_mises",
+                "region_pixels": 19274,
+                "ticks": [
+                  "2.622e-01",
+                  "2.361e-01",
+                  "2.099e-01",
+                  "1.837e-01",
+                  "1.575e-01",
+                  "1.313e-01",
+                  "1.051e-01",
+                  "7.896e-02",
+                  "5.278e-02",
+                  "2.660e-02",
+                  "4.159e-04"
+                ],
+                "time": "36",
+                "time_digits": 6
+              },
+              "max_abs_error": 1.9512215287953438e-08,
+              "max_channel_mae": 0.08659529320987654,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "baadcd440e00afd5a15f3180a1634df9ec27673785696dc1b4b22005e7e2c56a",
+              "png": "49e9071840b0af6bb1d0d6b7660c1173882893f6f444ee79787cc2680464bb76",
+              "point": 2,
+              "reader_csv": "157afa0dd89dd3d084f886c256de75d30b8f594e85893bf252299c6a33e59d03",
+              "render": "1b9a394170ed4cddbfa04c1916718834",
+              "rgb": "4fc85a867d7b59b4f6309c5a8a5b88c62d531529191d0c8e16ce253eaa8764ee",
+              "state": 37,
+              "tensor": "ff0b19814aa649d2911a922c6e142097",
+              "tensor_csv": "7a56469b284222716b5463007c5a1261aa979aaddbc69125b0edf17fb3d06f97",
+              "time": 35.99999237060547
+            },
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 68,
+                  "state": 38,
+                  "value": 0.27442532754983484
+                },
+                "min": {
+                  "id": 4,
+                  "state": 38,
+                  "value": 0.0015548694404223574
+                }
+              },
+              "job": "8d4153df504f4071857a1f56d6c40dd9",
+              "legend": {
+                "max": "0.274425",
+                "max_id": 68,
+                "min": "0.00155487",
+                "min_id": 4,
+                "palette": [
+                  [
+                    255,
+                    0,
+                    0
+                  ],
+                  [
+                    255,
+                    113,
+                    0
+                  ],
+                  [
+                    255,
+                    227,
+                    0
+                  ],
+                  [
+                    170,
+                    255,
+                    0
+                  ],
+                  [
+                    57,
+                    255,
+                    0
+                  ],
+                  [
+                    0,
+                    255,
+                    57
+                  ],
+                  [
+                    0,
+                    255,
+                    170
+                  ],
+                  [
+                    0,
+                    227,
+                    255
+                  ],
+                  [
+                    0,
+                    113,
+                    255
+                  ],
+                  [
+                    0,
+                    0,
+                    255
+                  ]
+                ],
+                "quantity": "von_mises",
+                "region_pixels": 18735,
+                "ticks": [
+                  "2.744e-01",
+                  "2.471e-01",
+                  "2.199e-01",
+                  "1.926e-01",
+                  "1.653e-01",
+                  "1.380e-01",
+                  "1.107e-01",
+                  "8.342e-02",
+                  "5.613e-02",
+                  "2.884e-02",
+                  "1.555e-03"
+                ],
+                "time": "36.9992",
+                "time_digits": 6
+              },
+              "max_abs_error": 2.1801266847365497e-08,
+              "max_channel_mae": 0.08260223765432098,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "5507740653781fc397c626155fa7123a04cb3e6014d24431e42abfeb7210f627",
+              "png": "049158312668cb680981126f81405022a3047d85701b1d9a92d6f7ed056086a6",
+              "point": 2,
+              "reader_csv": "022f69685b3a6c6b4d4884880d2a5ed2876ddf01a8c0898e0dc2621f365eb63e",
+              "render": "5f8dcb331fd44c58b6901fc659b24dea",
+              "rgb": "3f8306f456062090badefa6085347959d595229029ca9a648b34f01026149ce8",
+              "state": 38,
+              "tensor": "98273ad0aba24673ab42357784a2da66",
+              "tensor_csv": "fe7db799e42a1c248cec52e85a9fcb42567e8c3d2680325704fb0487683d892f",
+              "time": 36.999202728271484
+            },
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 39,
+                  "value": 0.3237669137356302
+                },
+                "min": {
+                  "id": 4,
+                  "state": 39,
+                  "value": 0.0002760890772364389
+                }
+              },
+              "job": "e72f753e4153489882c87128c3e39da1",
+              "legend": {
+                "max": "0.323767",
+                "max_id": 74,
+                "min": "0.000276089",
+                "min_id": 4,
+                "palette": [
+                  [
+                    255,
+                    0,
+                    0
+                  ],
+                  [
+                    255,
+                    113,
+                    0
+                  ],
+                  [
+                    255,
+                    227,
+                    0
+                  ],
+                  [
+                    170,
+                    255,
+                    0
+                  ],
+                  [
+                    57,
+                    255,
+                    0
+                  ],
+                  [
+                    0,
+                    255,
+                    57
+                  ],
+                  [
+                    0,
+                    255,
+                    170
+                  ],
+                  [
+                    0,
+                    227,
+                    255
+                  ],
+                  [
+                    0,
+                    113,
+                    255
+                  ],
+                  [
+                    0,
+                    0,
+                    255
+                  ]
+                ],
+                "quantity": "von_mises",
+                "region_pixels": 18369,
+                "ticks": [
+                  "3.238e-01",
+                  "2.914e-01",
+                  "2.591e-01",
+                  "2.267e-01",
+                  "1.944e-01",
+                  "1.620e-01",
+                  "1.297e-01",
+                  "9.732e-02",
+                  "6.497e-02",
+                  "3.263e-02",
+                  "2.761e-04"
+                ],
+                "time": "37.9995",
+                "time_digits": 6
+              },
+              "max_abs_error": 3.848804258632654e-08,
+              "max_channel_mae": 0.08506172839506172,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+              "png": "bbf0145472ed79b10ab072709b035627ea9d4c0c2fc13f5f1ec5c36e073add0c",
+              "point": 2,
+              "reader_csv": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d",
+              "render": "86aba32715214da88ac6a4d922348195",
+              "rgb": "c138509a4f13bc023e8ce41530b4de8e10a24a2cfa65c14204ea4980edbca2b5",
+              "state": 39,
+              "tensor": "0a8f1854dbef4b619f089139ead9d813",
+              "tensor_csv": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+              "time": 37.99950408935547
+            }
+          ],
+          "job": "14003a76a69f4359bbc41810af3f3e3e",
+          "movie_sha256": "b7cf93c9f341bc4258b31f60ded0a0ef8f7d3aead33dab599684c0e6b9dcf88c",
+          "profile": "full",
+          "request": {
+            "first_state": 37,
+            "format": "gif",
+            "fps": 25,
+            "height": 540,
+            "last_state": 39,
+            "step": 1,
+            "width": 960
+          },
+          "stream": {
+            "codec_name": "gif",
+            "codec_type": "video",
+            "duration_ts": 12,
+            "height": 540,
+            "pts": [
+              0,
+              4,
+              8
+            ],
+            "r_frame_rate": "25/1",
+            "time_base": "1/100",
+            "width": 960
+          }
+        },
+        {
+          "audio": false,
+          "frames": [
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 37,
+                  "value": 0.2622356473251411
+                },
+                "min": {
+                  "id": 2,
+                  "state": 37,
+                  "value": 0.0004158826743671392
+                }
+              },
+              "job": "1aeb3ff3010845f8b27239219437e3bd",
+              "legend": {
+                "max": "0.262236",
+                "max_id": 74,
+                "min": "0.000415883",
+                "min_id": 2,
+                "palette": [
+                  [
+                    255,
+                    0,
+                    0
+                  ],
+                  [
+                    255,
+                    113,
+                    0
+                  ],
+                  [
+                    255,
+                    227,
+                    0
+                  ],
+                  [
+                    170,
+                    255,
+                    0
+                  ],
+                  [
+                    57,
+                    255,
+                    0
+                  ],
+                  [
+                    0,
+                    255,
+                    57
+                  ],
+                  [
+                    0,
+                    255,
+                    170
+                  ],
+                  [
+                    0,
+                    227,
+                    255
+                  ],
+                  [
+                    0,
+                    113,
+                    255
+                  ],
+                  [
+                    0,
+                    0,
+                    255
+                  ]
+                ],
+                "quantity": "von_mises",
+                "region_pixels": 19274,
+                "ticks": [
+                  "2.622e-01",
+                  "2.361e-01",
+                  "2.099e-01",
+                  "1.837e-01",
+                  "1.575e-01",
+                  "1.313e-01",
+                  "1.051e-01",
+                  "7.896e-02",
+                  "5.278e-02",
+                  "2.660e-02",
+                  "4.159e-04"
+                ],
+                "time": "36",
+                "time_digits": 6
+              },
+              "max_abs_error": 1.9512215287953438e-08,
+              "max_channel_mae": 0.0,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "baadcd440e00afd5a15f3180a1634df9ec27673785696dc1b4b22005e7e2c56a",
+              "png": "49e9071840b0af6bb1d0d6b7660c1173882893f6f444ee79787cc2680464bb76",
+              "point": 2,
+              "reader_csv": "157afa0dd89dd3d084f886c256de75d30b8f594e85893bf252299c6a33e59d03",
+              "render": "1649ee5fd19d48d2bef411b514817db1",
+              "rgb": "3044142c45b951e47d90d00cc5e5764ee650af7b0243e7d89642db330ec25f40",
+              "state": 37,
+              "tensor": "b1b0a5feea354aef90a91188023e7f98",
+              "tensor_csv": "7a56469b284222716b5463007c5a1261aa979aaddbc69125b0edf17fb3d06f97",
+              "time": 35.99999237060547
+            },
+            {
+              "dhash_distance": 0,
+              "extrema": {
+                "count": 75,
+                "max": {
+                  "id": 74,
+                  "state": 39,
+                  "value": 0.3237669137356302
+                },
+                "min": {
+                  "id": 4,
+                  "state": 39,
+                  "value": 0.0002760890772364389
+                }
+              },
+              "job": "6524cfb7f72e426caf168fae312734fe",
+              "legend": {
+                "max": "0.323767",
+                "max_id": 74,
+                "min": "0.000276089",
+                "min_id": 4,
+                "palette": [
+                  [
+                    255,
+                    0,
+                    0
+                  ],
+                  [
+                    255,
+                    113,
+                    0
+                  ],
+                  [
+                    255,
+                    227,
+                    0
+                  ],
+                  [
+                    170,
+                    255,
+                    0
+                  ],
+                  [
+                    57,
+                    255,
+                    0
+                  ],
+                  [
+                    0,
+                    255,
+                    57
+                  ],
+                  [
+                    0,
+                    255,
+                    170
+                  ],
+                  [
+                    0,
+                    227,
+                    255
+                  ],
+                  [
+                    0,
+                    113,
+                    255
+                  ],
+                  [
+                    0,
+                    0,
+                    255
+                  ]
+                ],
+                "quantity": "von_mises",
+                "region_pixels": 18369,
+                "ticks": [
+                  "3.238e-01",
+                  "2.914e-01",
+                  "2.591e-01",
+                  "2.267e-01",
+                  "1.944e-01",
+                  "1.620e-01",
+                  "1.297e-01",
+                  "9.732e-02",
+                  "6.497e-02",
+                  "3.263e-02",
+                  "2.761e-04"
+                ],
+                "time": "37.9995",
+                "time_digits": 6
+              },
+              "max_abs_error": 3.848804258632654e-08,
+              "max_channel_mae": 0.0,
+              "mismatched": [
+                75,
+                0,
+                75
+              ],
+              "native_csv": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+              "png": "bbf0145472ed79b10ab072709b035627ea9d4c0c2fc13f5f1ec5c36e073add0c",
+              "point": 2,
+              "reader_csv": "6206020a6e6a99b44576d5491b4c4c9f53e14c9ac426465876666b5630d3b43d",
+              "render": "9dc5edc5f54e49d79aa90f6eb67ebf06",
+              "rgb": "04e4786723b13700ce469791ca4987a9a621a3f81e4242d8cb1b05ba6daf1b3c",
+              "state": 39,
+              "tensor": "90f039dc64c64c8eb16e950950bbd3f9",
+              "tensor_csv": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+              "time": 37.99950408935547
+            }
+          ],
+          "job": "71c50010d15f49399781e1eea4c823b6",
+          "movie_sha256": "78c5c5d58bf0b81ed248338a2153f874178e8fe404acec1b436af8190e7196bf",
+          "profile": "compact",
+          "request": {
+            "end_time": 38.0,
+            "format": "mp4",
+            "fps": 20,
+            "height": 720,
+            "start_time": 36.0,
+            "step": 2,
+            "width": 1280
+          },
+          "stream": {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "duration_ts": 1024,
+            "height": 720,
+            "pts": [
+              0,
+              512
+            ],
+            "r_frame_rate": "20/1",
+            "time_base": "1/10240",
+            "width": 1280
+          }
+        }
+      ]
+    }
+  ],
+  "verifier_sha256_lf": "bc5cc9f22d5535abdd2dca81b1886b360068553cb4377a59d9bf6ee2d8c3873f"
+}

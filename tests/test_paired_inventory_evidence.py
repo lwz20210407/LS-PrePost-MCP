@@ -55,7 +55,59 @@ def test_paired_model_and_two_host_profiles_are_explicit_and_bound():
         "src/ls_prepost_mcp/post_tools.py", "src/ls_prepost_mcp/field_metrics_tools.py",
     }
     assert {file for file in after if after[file] != updated[file]} == {"src/ls_prepost_mcp/tensor_field.py"}
-    for file, checksum in updated.items():
+    tensor = record
+    tensor_files = updated
+    record = previous
+    path = FOLDER / "pair-basic.json"
+    assert digest(path) == "8e53cc09c3b975bb162239441a55949167f27370886f3b4bdeeeca1ed95a72bb"
+    record = json.loads(path.read_bytes())
+    assert record["actual_revision"] == "faf8a945da605e8f87d4c8d27cdc8dc8bcc599dd"
+    assert record["capture_tree"] == "507b9368ca3c1ec52d758cbeeed0bd64ab7342b8"
+    assert record["source_snapshot_sha256"] == "87953a212b0105262c45544cc2c081a8b077f83a0b708d601bb4b96e6eff67e2"
+    assert all(record[k] == previous[k] for k in ("inputs", "scope", "result", "reference"))
+    assert all(row["result_info"]["status"] == "partial" for row in previous["calls"])
+    assert all(row["extract_field"]["status"] == "succeeded" for row in previous["calls"])
+    assert len(set(ids + [row[k]["job"] for row in record["calls"] for k in keys])) == 12
+    standard = record["standard_elements_comparison"]
+    assert standard["sha256_mesh_summary_and_eid_map"] == "e5e03b025ed9502caccc4df74c4cd08a3af8a18c245df02fb6165908efa57c95"
+    assert standard["full_test_cases"] == 46
+    updated = record["modules_sha256_lf"]
+    assert set(updated) - set(after) == {
+        "src/ls_prepost_mcp/post_tools.py", "src/ls_prepost_mcp/field_metrics_tools.py",
+        "src/ls_prepost_mcp/domain/model/basic_elements.py", "src/ls_prepost_mcp/domain/model/fields.py",
+        "src/ls_prepost_mcp/domain/model/tables.py", "src/ls_prepost_mcp/domain/model/schema.py",
+        "tests/test_sequential_parts_minimal.py",
+    }
+    assert {file for file in after if after[file] != updated[file]} == {"examples/workflows/sequential_parts.py"}
+    assert len(set(ids + [row[k]["job"] for data in (tensor, record) for row in data["calls"] for k in keys])) == 16
+    assert tensor_files.keys() <= updated.keys()
+    tensor_changes = {
+        "src/ls_prepost_mcp/post_tools.py", "src/ls_prepost_mcp/field_metrics_tools.py",
+        "src/ls_prepost_mcp/tensor_field.py",
+    }
+    assert {key for key in tensor_files if updated[key] != tensor_files[key]} == tensor_changes | {"examples/workflows/sequential_parts.py"}
+    for row in tensor["calls"]:
+        assert row["result_info"]["status"] == "partial" and row["extract_field"]["status"] == "succeeded"
+        assert all(re.fullmatch("[0-9a-f]{64}", row[k]["sha256"]) for k in keys)
+    updated = {**updated, **{file: tensor_files[file] for file in tensor_changes}}
+    ids.extend(row[k]["job"] for data in (tensor, record) for row in data["calls"] for k in keys)
+    basic = record
+    path = FOLDER / "pair-selection.json"
+    assert digest(path) == "4014f17e96b32a9cf2cf80f985ec17d499b1d6df9c4ad8b32d5520e27e6a87ca"
+    record = json.loads(path.read_bytes())
+    assert record["actual_revision"] == "4c0127043e33faf7cd5dab0c10f45aeb9de580e9"
+    assert record["capture_tree"] == "9b52e042ae3f961409b79c5a68822c3cae0a5fd6"
+    assert record["source_snapshot_sha256"] == "b3701ed10dea9bfa74dff7ef0e65046f6b611e335f162c47b56d29c5e41c4be5"
+    assert all(record[k] == basic[k] for k in ("inputs", "scope", "result", "reference"))
+    assert all(row["result_info"]["status"] == "partial" for row in basic["calls"])
+    assert all(row["extract_field"]["status"] == "succeeded" for row in basic["calls"])
+    assert len(set(ids + [row[k]["job"] for row in record["calls"] for k in keys])) == 20
+    repeated = record["standard_elements_comparison"]
+    assert repeated["sha256_mesh_summary_and_eid_map"] == standard["sha256_mesh_summary_and_eid_map"]
+    assert repeated["full_test_cases"] == standard["full_test_cases"] == 46
+    current = record["modules_sha256_lf"]
+    assert current == updated
+    for file, checksum in current.items():
         assert digest(ROOT / file) == checksum
     sources = record["inputs"]
     assert sources["all_published_d3plot_git_blobs_verified"] is True
