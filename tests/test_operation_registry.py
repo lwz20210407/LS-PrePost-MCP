@@ -68,9 +68,9 @@ def test_every_legacy_operation_has_a_unique_runtime_id_and_compatibility_period
                and r.task_id and r.target for r in OPERATIONS)
     # legacy operations keep their alias until v0.6; the target tools themselves (name == target) have none
     assert {r.name for r in OPERATIONS if r.legacy_until is None} == {
-        "run_script", "find_recipe", "run_recipe", "search_docs", "keyword_fields", "command_help",
+        "run_script", "find_recipe", "run_recipe", "run_sweep", "record_to_recipe", "search_docs", "keyword_fields", "command_help",
         "model_info", "edit_keywords", "create_entities", "mesh_ops", "check_model", "curve_ops",
-        "extract_database", "render_fringe", "render_xyplot", "set_view", "result_info", "extract_field", "check_energy", "save_model", "extract_history", "query_entities"}
+        "extract_database", "render_fringe", "export_movie", "render_xyplot", "set_view", "result_info", "extract_field", "check_energy", "save_model", "extract_history", "query_entities"}
     with pytest.raises(ValueError):
         resolve_operation("__dict__")
 
