@@ -1,0 +1,969 @@
+{
+  "task": "P02",
+  "schema": 1,
+  "source": {
+    "head": "b946e7b515ffe656b47f4b25f36d8f148b241640",
+    "tree": "f3fdeb79e4812d94d75025cc13fa8c25a0e22401",
+    "count": 1181,
+    "snapshot": "56e84cec7e53f2d1d6753b0d173b2165d2ae8b1bf536475063dc1daefbe1212b",
+    "dirty": false,
+    "diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sources_lf": {
+      "examples/workflows/include_card_edits.py": "ff137a84411b658406031f5db2ce1c60aa39b38303652cd56e73a3a458471fa9",
+      "src/ls_prepost_mcp/domain/model/cards.py": "ebdbb5a8741359b349ddce005d70d3cfb4e5688000c389b4eaf377ef2b4d984c",
+      "src/ls_prepost_mcp/domain/model/includes.py": "74b49f6702e7c2450d527576fa1df3968e4545623d4c11aefe094283fcf84995",
+      "src/ls_prepost_mcp/domain/model/operations.py": "85faac5197b21233a16d655d675788ce5a639b760daf221d6185caed19fe94ca",
+      "src/ls_prepost_mcp/domain/model/parameters.py": "7f8ba5d35e9fcbd0cf2ccaaf1db71f0101e78c94b7e35021b281fb6455dfe9c9",
+      "src/ls_prepost_mcp/domain/model/persist.py": "abb10c14eb432b8427a4720775de24b128975272c64036ad3ef8635b382e5575"
+    },
+    "plan": "c9d9643ac024cd002f30b12a759fd19c8a3f45306e5a655cd660914123e6eb65"
+  },
+  "previous_sha256_lf": "050a3db2bd207bcc24a2facf7bcca98bb047fc6d81b4f1d858a1d2bcc7625f17",
+  "host": [
+    {
+      "profile": "full",
+      "jobs": [
+        "00b2444ec83b402badeea382b5e4cc53",
+        "63e272b250464f3a8a20cf985c57df77",
+        "86eb2cbf162141238032b379a36c6705",
+        "b364282338e247879fcaa4a3672fe624"
+      ],
+      "raw_report_sha256": "0f30f84fc9183d9108b0c883b06fc2650e1d3ba2efb32d589fa91185bb5fd708",
+      "checks_sha256": "61547a5f562ebe75cfb574759d900c4da0f7ce4e805cc769ff175eb5804e4ebc",
+      "edits": [
+        "00b2444ec83b402badeea382b5e4cc53",
+        "b364282338e247879fcaa4a3672fe624",
+        "63e272b250464f3a8a20cf985c57df77"
+      ],
+      "rejected": {
+        "job_id": "86eb2cbf162141238032b379a36c6705",
+        "status": "failed",
+        "dangling": {
+          "kind": "material",
+          "id": 10,
+          "keyword": "*PART",
+          "file": "bolted_connection_a.k",
+          "line": 153,
+          "field": "mid",
+          "row": 10
+        }
+      },
+      "saves": [],
+      "parameter_reads_sha256": "c191166036584ab510e3cec94837931041ad5f9ddd461c6cc7a924d082a97363",
+      "definitions": [
+        {
+          "definition": {
+            "name": "tEnd",
+            "raw": "5.0",
+            "expression": false,
+            "local": false,
+            "file": "mainboltaexpl.k",
+            "line": 23
+          },
+          "card": "*CONTROL_TERMINATION",
+          "field": "endtim",
+          "line": 82,
+          "raw": "&tEnd",
+          "value": 5.0
+        },
+        {
+          "definition": {
+            "name": "dtPlot",
+            "raw": "TEnd/100.0",
+            "expression": true,
+            "local": false,
+            "file": "mainboltaexpl.k",
+            "line": 36
+          },
+          "card": "*DATABASE_BINARY_D3PLOT",
+          "field": "dt",
+          "line": 135,
+          "raw": "&dtPlot",
+          "value": 0.05
+        }
+      ],
+      "units": "kg-mm-ms",
+      "target_sha256": [
+        "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+        "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+        "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef"
+      ]
+    },
+    {
+      "profile": "compact",
+      "jobs": [
+        "1cf81c20580946aab030d584d17b568a",
+        "65ee998f4b504cbfaf4a05c5edf932a7",
+        "a4ab611597ea4c858ec02f4662b265f8",
+        "c251b4d17b704e65bfa54d4c381a5a55"
+      ],
+      "raw_report_sha256": "e9202fe1fadd3cae78af6e96096a8705ac0b4e9660a0cc110029c881344d9257",
+      "checks_sha256": "d75c01f871849b9fe0ff246fe3a0e5b2691cf8ba7bae3c6659ebf441912952e4",
+      "edits": [
+        "c251b4d17b704e65bfa54d4c381a5a55",
+        "1cf81c20580946aab030d584d17b568a",
+        "65ee998f4b504cbfaf4a05c5edf932a7"
+      ],
+      "rejected": {
+        "job_id": "a4ab611597ea4c858ec02f4662b265f8",
+        "status": "failed",
+        "dangling": {
+          "kind": "material",
+          "id": 10,
+          "keyword": "*PART",
+          "file": "bolted_connection_a.k",
+          "line": 153,
+          "field": "mid",
+          "row": 10
+        }
+      },
+      "saves": [],
+      "parameter_reads_sha256": "bf89e3b90c746b66726f15a59ccc4ea97fa083a08a84af7a82c86e803258079e",
+      "definitions": [
+        {
+          "definition": {
+            "name": "tEnd",
+            "raw": "5.0",
+            "expression": false,
+            "local": false,
+            "file": "mainboltaexpl.k",
+            "line": 23
+          },
+          "card": "*CONTROL_TERMINATION",
+          "field": "endtim",
+          "line": 82,
+          "raw": "&tEnd",
+          "value": 5.0
+        },
+        {
+          "definition": {
+            "name": "dtPlot",
+            "raw": "TEnd/100.0",
+            "expression": true,
+            "local": false,
+            "file": "mainboltaexpl.k",
+            "line": 36
+          },
+          "card": "*DATABASE_BINARY_D3PLOT",
+          "field": "dt",
+          "line": 135,
+          "raw": "&dtPlot",
+          "value": 0.05
+        }
+      ],
+      "units": "kg-mm-ms",
+      "target_sha256": [
+        "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+        "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+        "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "profile": "full",
+      "jobs": [
+        "17e161ebc6d5464c9a9bfc874721696c",
+        "5645f665bf2541c1ba0b4990bc64b7c6",
+        "61796e045048453ca525e6ee6bbeb294",
+        "983bef854136491b99d9815c15270b51",
+        "a7db5af1759c447e9f83250217f0be00",
+        "b0685dd33a6d4dc3b1ce4a46c0ee3224",
+        "c952d974944949b5930a4390270f466b",
+        "ecc8f7908528422196367cee870ee679",
+        "f3466e3a3af44bc1a9eb074ad7ba0e0a",
+        "fc5c7cee8925456f9bd34a08f3e95c4f"
+      ],
+      "raw_report_sha256": "9ba1299ce601d41ce80137e7db7703af258cfaa34933228e2b606c73106b66cb",
+      "checks_sha256": "ae738eaf70d6a871307c19b7d89383d85283ec2d4c0d99a5a32386de671ccefc",
+      "version": "4.13.0.1",
+      "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "cfg_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "log": "bc656976142a1393dc1186271f17ceeda5c3666c770a26090776b5b32acd0f7f",
+      "started": "2026-12-27T15:25:18.977943+00:00",
+      "ended": "2026-12-27T15:25:39.736272+00:00",
+      "native": [
+        {
+          "job": "a7db5af1759c447e9f83250217f0be00",
+          "pid": 34364,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:25:29.593957+00:00",
+          "ended": "2026-12-27T15:25:31.435721+00:00",
+          "manifest": "2152a144c8238611f5683cc4deec0a5881d13a4f7557238e845ff9375dc0b046"
+        },
+        {
+          "job": "b0685dd33a6d4dc3b1ce4a46c0ee3224",
+          "pid": 33240,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:25:31.473792+00:00",
+          "ended": "2026-12-27T15:25:33.347357+00:00",
+          "manifest": "932cde2646a38ea46e360f549c451cee2d5e5b324515e45f9a0eaf5375859b1c"
+        },
+        {
+          "job": "ecc8f7908528422196367cee870ee679",
+          "pid": 18516,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:25:33.726501+00:00",
+          "ended": "2026-12-27T15:25:35.656825+00:00",
+          "manifest": "55a7461919df87466ad6678095c4f796c5b5efc57f8ca4dc3a48f68bfbda461b"
+        },
+        {
+          "job": "c952d974944949b5930a4390270f466b",
+          "pid": 32916,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:25:35.692985+00:00",
+          "ended": "2026-12-27T15:25:37.740612+00:00",
+          "manifest": "c2c56a0e4f2acee00d3250fde2fb78551229f57d054bda2f2107833274dbc3d5"
+        }
+      ],
+      "edits": [
+        "983bef854136491b99d9815c15270b51",
+        "5645f665bf2541c1ba0b4990bc64b7c6",
+        "17e161ebc6d5464c9a9bfc874721696c"
+      ],
+      "rejected": {
+        "job_id": "fc5c7cee8925456f9bd34a08f3e95c4f",
+        "status": "failed",
+        "dangling": {
+          "kind": "material",
+          "id": 10,
+          "keyword": "*PART",
+          "file": "bolted_connection_a.k",
+          "line": 153,
+          "field": "mid",
+          "row": 10
+        }
+      },
+      "saves": [
+        {
+          "root": "mainboltaexpl.k",
+          "save_job": "f3466e3a3af44bc1a9eb074ad7ba0e0a",
+          "native_jobs": [
+            "a7db5af1759c447e9f83250217f0be00",
+            "b0685dd33a6d4dc3b1ce4a46c0ee3224"
+          ],
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ],
+          "tree_sha256": "208b353d1d4e57c31f043cabc74df2d8c94ff5401253bb3750f1fbb24d25c23c",
+          "raw_reopen": true
+        },
+        {
+          "root": "mainboltaexpl.k",
+          "save_job": "61796e045048453ca525e6ee6bbeb294",
+          "native_jobs": [
+            "ecc8f7908528422196367cee870ee679",
+            "c952d974944949b5930a4390270f466b"
+          ],
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ],
+          "tree_sha256": "22d8c5775eeae8f9dac04fffabeb4518fc607bf0cb02794debcd4a16dca7aef8",
+          "raw_reopen": true
+        }
+      ],
+      "parameter_reads_sha256": "45626bb6b8ebc6c4ec698394592861ed43e5af76ab7c956d8e019c5319ca49ec",
+      "definitions": [
+        {
+          "definition": {
+            "name": "tEnd",
+            "raw": "5.0",
+            "expression": false,
+            "local": false,
+            "file": "mainboltaexpl.k",
+            "line": 23
+          },
+          "card": "*CONTROL_TERMINATION",
+          "field": "endtim",
+          "line": 82,
+          "raw": "&tEnd",
+          "value": 5.0
+        },
+        {
+          "definition": {
+            "name": "dtPlot",
+            "raw": "TEnd/100.0",
+            "expression": true,
+            "local": false,
+            "file": "mainboltaexpl.k",
+            "line": 36
+          },
+          "card": "*DATABASE_BINARY_D3PLOT",
+          "field": "dt",
+          "line": 135,
+          "raw": "&dtPlot",
+          "value": 0.05
+        }
+      ],
+      "units": "kg-mm-ms",
+      "target_sha256": [
+        "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+        "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+        "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef"
+      ]
+    },
+    {
+      "profile": "compact",
+      "jobs": [
+        "04db6125fd7244c7a502cac2434f796c",
+        "09b8b56510d84c50a40d0092dd09ed0d",
+        "14d620319ac14736ba6a167ce60bb385",
+        "35d1ccf4c5ef438a8258c705ce0dbc87",
+        "4f3190901b274d8aaaeb1aef95d2f4a0",
+        "5310f8a443714a0c9a45b918f409ff6f",
+        "a0b71786d34e405e8a55f0bf91cb5f3f",
+        "b8673a61b1924938a3f6a1f8b6b3e558",
+        "ce5414795d45407b9691f9087c27d748",
+        "de7caf1a60044c3a830f3d3104f0c3dc"
+      ],
+      "raw_report_sha256": "9725379db97bea8bc33c6fa74e9445abbd7801a69d240b36cfbb6ae4c34b68d0",
+      "checks_sha256": "c58dba276ae151a7a7ef6c256752755ea7751477aeb718d2eaa61f9afe1911cd",
+      "version": "4.14.0.1",
+      "exe_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "cfg_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "log": "f10f0b0fe7c634495b806a9ab843099be14bf12798520b7e27f5951f712e6651",
+      "started": "2026-12-27T15:25:41.245679+00:00",
+      "ended": "2026-12-27T15:26:07.247738+00:00",
+      "native": [
+        {
+          "job": "ce5414795d45407b9691f9087c27d748",
+          "pid": 18612,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:25:51.598393+00:00",
+          "ended": "2026-12-27T15:25:54.832783+00:00",
+          "manifest": "9eb3b82aa5b239a5d272d9d85f7dae619e5c0623a58eb058428ebd90c84648c5"
+        },
+        {
+          "job": "de7caf1a60044c3a830f3d3104f0c3dc",
+          "pid": 33240,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:25:54.869546+00:00",
+          "ended": "2026-12-27T15:25:58.103519+00:00",
+          "manifest": "0b3e8c4f571011afed1d278f5565da452fd54175931c5e2146ddf5c9a4b89f50"
+        },
+        {
+          "job": "04db6125fd7244c7a502cac2434f796c",
+          "pid": 33496,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:25:58.492981+00:00",
+          "ended": "2026-12-27T15:26:01.756431+00:00",
+          "manifest": "2d32437a04b27dc8a62f5a353d85477245ddb48dbb5d37f76a28b91984fb58ea"
+        },
+        {
+          "job": "14d620319ac14736ba6a167ce60bb385",
+          "pid": 36276,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:26:01.795281+00:00",
+          "ended": "2026-12-27T15:26:05.052367+00:00",
+          "manifest": "be86060e3e27c06cd376a8fa00b175780a0f35f503d859c6ebba20709b163fd6"
+        }
+      ],
+      "edits": [
+        "b8673a61b1924938a3f6a1f8b6b3e558",
+        "35d1ccf4c5ef438a8258c705ce0dbc87",
+        "4f3190901b274d8aaaeb1aef95d2f4a0"
+      ],
+      "rejected": {
+        "job_id": "09b8b56510d84c50a40d0092dd09ed0d",
+        "status": "failed",
+        "dangling": {
+          "kind": "material",
+          "id": 10,
+          "keyword": "*PART",
+          "file": "bolted_connection_a.k",
+          "line": 153,
+          "field": "mid",
+          "row": 10
+        }
+      },
+      "saves": [
+        {
+          "root": "mainboltaexpl.k",
+          "save_job": "a0b71786d34e405e8a55f0bf91cb5f3f",
+          "native_jobs": [
+            "ce5414795d45407b9691f9087c27d748",
+            "de7caf1a60044c3a830f3d3104f0c3dc"
+          ],
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ],
+          "tree_sha256": "208b353d1d4e57c31f043cabc74df2d8c94ff5401253bb3750f1fbb24d25c23c",
+          "raw_reopen": true
+        },
+        {
+          "root": "mainboltaexpl.k",
+          "save_job": "5310f8a443714a0c9a45b918f409ff6f",
+          "native_jobs": [
+            "04db6125fd7244c7a502cac2434f796c",
+            "14d620319ac14736ba6a167ce60bb385"
+          ],
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ],
+          "tree_sha256": "22d8c5775eeae8f9dac04fffabeb4518fc607bf0cb02794debcd4a16dca7aef8",
+          "raw_reopen": true
+        }
+      ],
+      "parameter_reads_sha256": "c92815d5a3febf790f1472d3a46c6d30c2410cd47f209bfdb11d0107d1f4f5f1",
+      "definitions": [
+        {
+          "definition": {
+            "name": "tEnd",
+            "raw": "5.0",
+            "expression": false,
+            "local": false,
+            "file": "mainboltaexpl.k",
+            "line": 23
+          },
+          "card": "*CONTROL_TERMINATION",
+          "field": "endtim",
+          "line": 82,
+          "raw": "&tEnd",
+          "value": 5.0
+        },
+        {
+          "definition": {
+            "name": "dtPlot",
+            "raw": "TEnd/100.0",
+            "expression": true,
+            "local": false,
+            "file": "mainboltaexpl.k",
+            "line": 36
+          },
+          "card": "*DATABASE_BINARY_D3PLOT",
+          "field": "dt",
+          "line": 135,
+          "raw": "&dtPlot",
+          "value": 0.05
+        }
+      ],
+      "units": "kg-mm-ms",
+      "target_sha256": [
+        "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+        "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+        "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef"
+      ]
+    },
+    {
+      "profile": "full",
+      "jobs": [
+        "119a2382a674412ebafe907b28a435ff",
+        "372f7ccf34874e6f9aec38e5abc9530e",
+        "50e95e3e65de45cd989d19119201d7b0",
+        "53eb438f9e71416fa29e33bea07b5b1c",
+        "633aa2191279433988dec9e766703d29",
+        "667f9bb2ca824a10af52207195ff7ea4",
+        "a80b9610b57d461b93c6f3620da11352",
+        "b1a6d015e38c4413b104a8d42ca2e3ed",
+        "c6a96a5cbaeb4721adf6a2f2c8d2f282",
+        "d06f6221c6554897b304f01e8c4a03d2"
+      ],
+      "raw_report_sha256": "1e29b164374b16e433bb3ad94a50f4b0959b3b4f3b8a348d57e9d9ab197af913",
+      "checks_sha256": "d856a40d3b61cc15559925def61dac3025823d391046ac11ba956d55cc4ea7e6",
+      "version": "4.10.0.1",
+      "exe_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "cfg_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "log": "b0e61e79384456084eb02849368e9caba708b82d539ce51a8f82bfb99d55f47e",
+      "started": "2026-12-27T15:26:08.479460+00:00",
+      "ended": "2026-12-27T15:26:30.719038+00:00",
+      "native": [
+        {
+          "job": "119a2382a674412ebafe907b28a435ff",
+          "pid": 16352,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:26:18.759848+00:00",
+          "ended": "2026-12-27T15:26:21.105837+00:00",
+          "manifest": "ff7d980f4b8146f8ace6809e3d4e67fe4778e0571210c437d948dc0190b46e80"
+        },
+        {
+          "job": "667f9bb2ca824a10af52207195ff7ea4",
+          "pid": 23696,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:26:21.142707+00:00",
+          "ended": "2026-12-27T15:26:23.524019+00:00",
+          "manifest": "405892ab93d1515c877f3a68d4135d1b22e5fa8ba7a2b006064f035aeac7f1ea"
+        },
+        {
+          "job": "a80b9610b57d461b93c6f3620da11352",
+          "pid": 37004,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:26:23.911716+00:00",
+          "ended": "2026-12-27T15:26:26.303667+00:00",
+          "manifest": "7aec06e4040f22a46e25f8f6ad5f6b7394fe735cc2b76d9793de590247048abb"
+        },
+        {
+          "job": "50e95e3e65de45cd989d19119201d7b0",
+          "pid": 704,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:26:26.340508+00:00",
+          "ended": "2026-12-27T15:26:28.712527+00:00",
+          "manifest": "ef2822627c907f480740d7fbddbef1ea3fac7790f9c34feb32c775e142be1262"
+        }
+      ],
+      "edits": [
+        "372f7ccf34874e6f9aec38e5abc9530e",
+        "633aa2191279433988dec9e766703d29",
+        "b1a6d015e38c4413b104a8d42ca2e3ed"
+      ],
+      "rejected": {
+        "job_id": "53eb438f9e71416fa29e33bea07b5b1c",
+        "status": "failed",
+        "dangling": {
+          "kind": "material",
+          "id": 10,
+          "keyword": "*PART",
+          "file": "bolted_connection_a.k",
+          "line": 153,
+          "field": "mid",
+          "row": 10
+        }
+      },
+      "saves": [
+        {
+          "root": "mainboltaexpl.k",
+          "save_job": "d06f6221c6554897b304f01e8c4a03d2",
+          "native_jobs": [
+            "119a2382a674412ebafe907b28a435ff",
+            "667f9bb2ca824a10af52207195ff7ea4"
+          ],
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ],
+          "tree_sha256": "208b353d1d4e57c31f043cabc74df2d8c94ff5401253bb3750f1fbb24d25c23c",
+          "raw_reopen": true
+        },
+        {
+          "root": "mainboltaexpl.k",
+          "save_job": "c6a96a5cbaeb4721adf6a2f2c8d2f282",
+          "native_jobs": [
+            "a80b9610b57d461b93c6f3620da11352",
+            "50e95e3e65de45cd989d19119201d7b0"
+          ],
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ],
+          "tree_sha256": "22d8c5775eeae8f9dac04fffabeb4518fc607bf0cb02794debcd4a16dca7aef8",
+          "raw_reopen": true
+        }
+      ],
+      "parameter_reads_sha256": "0f8b054db1ce96d50bbd2d4639e6323664a64206f020bb68827e9da5a5d44b4a",
+      "definitions": [
+        {
+          "definition": {
+            "name": "tEnd",
+            "raw": "5.0",
+            "expression": false,
+            "local": false,
+            "file": "mainboltaexpl.k",
+            "line": 23
+          },
+          "card": "*CONTROL_TERMINATION",
+          "field": "endtim",
+          "line": 82,
+          "raw": "&tEnd",
+          "value": 5.0
+        },
+        {
+          "definition": {
+            "name": "dtPlot",
+            "raw": "TEnd/100.0",
+            "expression": true,
+            "local": false,
+            "file": "mainboltaexpl.k",
+            "line": 36
+          },
+          "card": "*DATABASE_BINARY_D3PLOT",
+          "field": "dt",
+          "line": 135,
+          "raw": "&dtPlot",
+          "value": 0.05
+        }
+      ],
+      "units": "kg-mm-ms",
+      "target_sha256": [
+        "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+        "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+        "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef"
+      ]
+    },
+    {
+      "profile": "compact",
+      "jobs": [
+        "02cf4206aef6401eaa02e7345012c901",
+        "1114e2689d124afba01c501ac69db596",
+        "1c77cb68c8d04dfcb743bbf7d86b0f35",
+        "1d716ecc0c1942f8b03d4b72bef32aa3",
+        "2a01af374faa48b2a17bd80548e978d4",
+        "2efd02f3ef364f688b3cc87c4fea75db",
+        "3fd74a2b861249578df3827c15ec313d",
+        "587ab195972e46bf9bd952e7d24aecb6",
+        "65e07564806a4b3b8ace52ad00dea087",
+        "6ac46208c13f453da892c794c19de928"
+      ],
+      "raw_report_sha256": "1f03799b7efb22c1fb4e83e9466115e9d8de5a202c09d38474f7fec584949093",
+      "checks_sha256": "719bb7604406124d802887cfd9676d9c9111b078e2632a1f7f1d696ea0319ef2",
+      "version": "4.11.0.1",
+      "exe_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "cfg_sha256": "39843ae89cb8faf43b8b891b5d4133629ca011abb5c1dd9b2e47861d20e676f7",
+      "log": "ff808b9985f6500e49e59b4f9142b15e3b77cf748bd4c93ba1eb65c87ed41c54",
+      "started": "2026-12-27T15:26:32.021134+00:00",
+      "ended": "2026-12-27T15:26:53.516375+00:00",
+      "native": [
+        {
+          "job": "3fd74a2b861249578df3827c15ec313d",
+          "pid": 8680,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:26:42.643098+00:00",
+          "ended": "2026-12-27T15:26:44.707615+00:00",
+          "manifest": "70e3268cc077e120bfd2519cb65ca343324d3159c1b2e37abd240be3b1b308e4"
+        },
+        {
+          "job": "1d716ecc0c1942f8b03d4b72bef32aa3",
+          "pid": 19476,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:26:44.758061+00:00",
+          "ended": "2026-12-27T15:26:46.898874+00:00",
+          "manifest": "ae9d837fc950d538db2c15cb5d3b24366a7d9f4866c622369282b67703d1c32c"
+        },
+        {
+          "job": "65e07564806a4b3b8ace52ad00dea087",
+          "pid": 34220,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:26:47.336241+00:00",
+          "ended": "2026-12-27T15:26:49.333859+00:00",
+          "manifest": "adaf95042ff7da44307039210819c65d279dc8719d48ff45efe077459c3314d6"
+        },
+        {
+          "job": "1c77cb68c8d04dfcb743bbf7d86b0f35",
+          "pid": 13976,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:26:49.378837+00:00",
+          "ended": "2026-12-27T15:26:51.435034+00:00",
+          "manifest": "021ac5e1c21d7951e96c68e23d38eb1c5475a24928ed6f1ba277b71608e2b185"
+        }
+      ],
+      "edits": [
+        "2efd02f3ef364f688b3cc87c4fea75db",
+        "02cf4206aef6401eaa02e7345012c901",
+        "587ab195972e46bf9bd952e7d24aecb6"
+      ],
+      "rejected": {
+        "job_id": "1114e2689d124afba01c501ac69db596",
+        "status": "failed",
+        "dangling": {
+          "kind": "material",
+          "id": 10,
+          "keyword": "*PART",
+          "file": "bolted_connection_a.k",
+          "line": 153,
+          "field": "mid",
+          "row": 10
+        }
+      },
+      "saves": [
+        {
+          "root": "mainboltaexpl.k",
+          "save_job": "6ac46208c13f453da892c794c19de928",
+          "native_jobs": [
+            "3fd74a2b861249578df3827c15ec313d",
+            "1d716ecc0c1942f8b03d4b72bef32aa3"
+          ],
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ],
+          "tree_sha256": "208b353d1d4e57c31f043cabc74df2d8c94ff5401253bb3750f1fbb24d25c23c",
+          "raw_reopen": true
+        },
+        {
+          "root": "mainboltaexpl.k",
+          "save_job": "2a01af374faa48b2a17bd80548e978d4",
+          "native_jobs": [
+            "65e07564806a4b3b8ace52ad00dea087",
+            "1c77cb68c8d04dfcb743bbf7d86b0f35"
+          ],
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ],
+          "tree_sha256": "22d8c5775eeae8f9dac04fffabeb4518fc607bf0cb02794debcd4a16dca7aef8",
+          "raw_reopen": true
+        }
+      ],
+      "parameter_reads_sha256": "021343f4323844e5ef4d2e8279c3d5bf3e17a7b4c2d606ad62733436ae884a2b",
+      "definitions": [
+        {
+          "definition": {
+            "name": "tEnd",
+            "raw": "5.0",
+            "expression": false,
+            "local": false,
+            "file": "mainboltaexpl.k",
+            "line": 23
+          },
+          "card": "*CONTROL_TERMINATION",
+          "field": "endtim",
+          "line": 82,
+          "raw": "&tEnd",
+          "value": 5.0
+        },
+        {
+          "definition": {
+            "name": "dtPlot",
+            "raw": "TEnd/100.0",
+            "expression": true,
+            "local": false,
+            "file": "mainboltaexpl.k",
+            "line": 36
+          },
+          "card": "*DATABASE_BINARY_D3PLOT",
+          "field": "dt",
+          "line": 135,
+          "raw": "&dtPlot",
+          "value": 0.05
+        }
+      ],
+      "units": "kg-mm-ms",
+      "target_sha256": [
+        "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+        "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+        "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef"
+      ]
+    },
+    {
+      "profile": "full",
+      "jobs": [
+        "0c5983e8ce994e168d66ab45963a9909",
+        "17a0c924345f4eb1bfc9aa90045bc9c5",
+        "36c439a3095a42b0ab05ba3ed40e3494",
+        "47d96e61420447f4970a851152f8b777",
+        "51a1d65e3f4541ab81de8e50dce88257",
+        "5be75946d0f341cca393bb931451627e",
+        "aaabf00ae1344029b0b54325e4dd547b",
+        "aad36a90a4094d49ac8a1a3d9ce3a672",
+        "cd6ca86a450f4134956f14f56aea1731",
+        "e979b2b327f245d08762a3f28a957978"
+      ],
+      "raw_report_sha256": "effdcd2e1b67f654b2fb6d0701d0d33750f6dfe3d507da71dbb784d4499e0808",
+      "checks_sha256": "47334df098ff5cec2a76709d01389845a254fee274e4491c2b36d75587b51d3b",
+      "version": "4.12.0.1",
+      "exe_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "cfg_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "log": "603f9786366c8ff6221b02b1b9a1c512c45f661012de3875310943bc509255a9",
+      "started": "2026-12-27T15:26:54.654221+00:00",
+      "ended": "2026-12-27T15:27:20.247444+00:00",
+      "native": [
+        {
+          "job": "36c439a3095a42b0ab05ba3ed40e3494",
+          "pid": 36908,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:27:05.460576+00:00",
+          "ended": "2026-12-27T15:27:12.279253+00:00",
+          "manifest": "26d9ea37d8ff0221dbfd112b68cff99dff10f0243e27d168fc06d6d9923c91d7"
+        },
+        {
+          "job": "e979b2b327f245d08762a3f28a957978",
+          "pid": 26748,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:27:12.320152+00:00",
+          "ended": "2026-12-27T15:27:14.067320+00:00",
+          "manifest": "4cc06143bfe106764adcfb7f2481aeb5bf53c42add31dcbcb36887d237d31ea6"
+        },
+        {
+          "job": "aad36a90a4094d49ac8a1a3d9ce3a672",
+          "pid": 35820,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:27:14.464805+00:00",
+          "ended": "2026-12-27T15:27:16.254575+00:00",
+          "manifest": "c8fee8c7b7d730352d6a323e9f4a05f3ce12a6b0ca14a2c49a005f53ad1501b8"
+        },
+        {
+          "job": "0c5983e8ce994e168d66ab45963a9909",
+          "pid": 23604,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T15:27:16.299908+00:00",
+          "ended": "2026-12-27T15:27:18.077500+00:00",
+          "manifest": "c3a76e378247441e0a5e20cfb24da52749c4e8e4fbcc6c8ff33ab52b7c9d547e"
+        }
+      ],
+      "edits": [
+        "aaabf00ae1344029b0b54325e4dd547b",
+        "cd6ca86a450f4134956f14f56aea1731",
+        "5be75946d0f341cca393bb931451627e"
+      ],
+      "rejected": {
+        "job_id": "47d96e61420447f4970a851152f8b777",
+        "status": "failed",
+        "dangling": {
+          "kind": "material",
+          "id": 10,
+          "keyword": "*PART",
+          "file": "bolted_connection_a.k",
+          "line": 153,
+          "field": "mid",
+          "row": 10
+        }
+      },
+      "saves": [
+        {
+          "root": "mainboltaexpl.k",
+          "save_job": "51a1d65e3f4541ab81de8e50dce88257",
+          "native_jobs": [
+            "36c439a3095a42b0ab05ba3ed40e3494",
+            "e979b2b327f245d08762a3f28a957978"
+          ],
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ],
+          "tree_sha256": "208b353d1d4e57c31f043cabc74df2d8c94ff5401253bb3750f1fbb24d25c23c",
+          "raw_reopen": true
+        },
+        {
+          "root": "mainboltaexpl.k",
+          "save_job": "17a0c924345f4eb1bfc9aa90045bc9c5",
+          "native_jobs": [
+            "aad36a90a4094d49ac8a1a3d9ce3a672",
+            "0c5983e8ce994e168d66ab45963a9909"
+          ],
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ],
+          "tree_sha256": "22d8c5775eeae8f9dac04fffabeb4518fc607bf0cb02794debcd4a16dca7aef8",
+          "raw_reopen": true
+        }
+      ],
+      "parameter_reads_sha256": "f16206e5655175636a8cb080efac928ee324fb6e759160fd280f4f13485ba695",
+      "definitions": [
+        {
+          "definition": {
+            "name": "tEnd",
+            "raw": "5.0",
+            "expression": false,
+            "local": false,
+            "file": "mainboltaexpl.k",
+            "line": 23
+          },
+          "card": "*CONTROL_TERMINATION",
+          "field": "endtim",
+          "line": 82,
+          "raw": "&tEnd",
+          "value": 5.0
+        },
+        {
+          "definition": {
+            "name": "dtPlot",
+            "raw": "TEnd/100.0",
+            "expression": true,
+            "local": false,
+            "file": "mainboltaexpl.k",
+            "line": 36
+          },
+          "card": "*DATABASE_BINARY_D3PLOT",
+          "field": "dt",
+          "line": 135,
+          "raw": "&dtPlot",
+          "value": 0.05
+        }
+      ],
+      "units": "kg-mm-ms",
+      "target_sha256": [
+        "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+        "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+        "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef"
+      ]
+    }
+  ],
+  "solver_executed": false,
+  "originals_unchanged": true,
+  "job_count": 58,
+  "native_count": 20,
+  "audit": "58efd528c6b9c33dca812b110eef8c36ab502b32ce3bca89dd8a19776a589438"
+}
