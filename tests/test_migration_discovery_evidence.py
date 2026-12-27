@@ -12,7 +12,11 @@ FRINGE = ROOT / "docs/decisions/evidence/i08-render-fringe/evidence.json"
 AUTOMATION = ROOT / "docs/decisions/evidence/i08-automation-movie/evidence.json"
 RECORDED = ROOT / "docs/decisions/evidence/i08-recorded-fringe/evidence.json"
 VELOCITY = ROOT / "docs/decisions/evidence/i08-velocity-sweep/evidence.json"
-CURRENT = ROOT / "docs/decisions/evidence/i08-selector-discovery/evidence.json"
+SELECTOR = ROOT / "docs/decisions/evidence/i08-selector-discovery/evidence.json"
+CURRENT = ROOT / "docs/decisions/evidence/i08-strict-discovery/evidence.json"
+STRICT_SOURCES = {"src/ls_prepost_mcp/" + name for name in (
+    "model_target_tools.py", "automation/recipes.py", "model_recipes.py", "script_tools.py"
+)}
 SCHEMA_SOURCES = {"src/ls_prepost_mcp/core/contracts.py", "src/ls_prepost_mcp/results_target_tools.py"}
 ADDED = {"record_to_recipe", "run_sweep", "export_movie"}
 PRODUCTS = {
@@ -28,6 +32,9 @@ def read():
 def test_migration_evidence_has_current_code_and_registry_data_identities():
     data = json.loads(CURRENT.read_bytes())
     assert PRODUCTS <= {item["path"] for item in data["product_source_identity"]}
+    for item in data["product_source_identity"] + data["test_source_identity"]:
+        content = (ROOT / item["path"]).read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(content).hexdigest() == item["sha256_lf"], item["path"]
     shallow = subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, text=True).strip()
     if shallow == "true":
         pytest.skip("Historical evidence requires full Git objects")
@@ -232,11 +239,13 @@ def test_automation_movie_commit_added_three_and_preserved_every_prior_declarati
     assert [r for r in after["operations"] if r["name"] not in ADDED] == before["operations"]
 
 
-@pytest.mark.parametrize("path", [AUTOMATION, RECORDED, VELOCITY, CURRENT],
-                         ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery"])
+@pytest.mark.parametrize("path", [AUTOMATION, RECORDED, VELOCITY, SELECTOR, CURRENT],
+                         ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery", "strict-discovery"])
 def test_captured_product_and_suite_bytes_are_bound_to_each_real_execution(path):
     data = json.loads(path.read_bytes())
-    sources = PRODUCTS | SCHEMA_SOURCES if path == CURRENT else PRODUCTS
+    sources = PRODUCTS | SCHEMA_SOURCES if path in (CURRENT, SELECTOR) else PRODUCTS
+    if path == CURRENT:
+        sources |= STRICT_SOURCES
     assert {row["path"] for row in data["product_source_identity"]} == sources
     assert len(data["product_source_identity"]) == len(sources)
     assert len(data["test_source_identity"]) == 4
@@ -280,10 +289,19 @@ def test_recorded_fringe_wire_catalog_preserves_metadata_and_reviewed_parameter_
     for name, expected in previous["repository_lf_sha256"].items():
         original = (AUTOMATION.parent / name).read_bytes().replace(b"\r\n", b"\n")
         assert hashlib.sha256(original).hexdigest() == expected
+    # The captured Git blobs are checked for each revision above. Only these two
+    # original product files changed when the strict schemas were published.
+    latest = json.loads(CURRENT.read_bytes())
+    changed = set()
     for group in ("product_source_identity", "test_source_identity"):
+        current_files = {item["path"]: item for item in latest[group]}
         for row in data[group]:
             code = (ROOT / row["path"]).read_bytes().replace(b"\r\n", b"\n")
-            assert hashlib.sha256(code).hexdigest() == row["sha256_lf"]
+            current_row = current_files[row["path"]]
+            assert hashlib.sha256(code).hexdigest() == current_row["sha256_lf"]
+            if row != current_row:
+                changed.add(row["path"])
+    assert changed == {"src/ls_prepost_mcp/server.py", "src/ls_prepost_mcp/compact_server.py"}
     current, old = data["catalog"], prior["catalog"]
     for key, value in old.items():
         if key not in {"focus", "raw_sha256", "full_rejects_extra", "all_parameter_tables_sha256"}:
@@ -367,7 +385,7 @@ def test_velocity_sweep_wire_capture_preserves_prior_metadata_and_strictness():
 
 
 def test_selector_discovery_preserves_top_level_tables_and_pins_nested_schema_delta():
-    raw = CURRENT.read_bytes().replace(b"\r\n", b"\n")
+    raw = SELECTOR.read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(raw).hexdigest() == "bb49ec8bc9131f8dd534c373b88168d3161197a4e1569646c636f718c7e7effe"
     data, prior = json.loads(raw), json.loads(VELOCITY.read_bytes())
     assert data["actual_git_revision"] == "8efc07c5290709cfabffbe11b0b29e7fccf75ac0"
@@ -419,3 +437,125 @@ def test_selector_discovery_preserves_top_level_tables_and_pins_nested_schema_de
         field = feature["properties"][key]
         assert field["type"] == "array" and field["minLength"] == 1 and "minItems" not in field
     assert feature["properties"]["seed_shell_ids"]["maxLength"] == 20_000
+
+
+def test_strict_discovery_preserves_prior_receipts_and_replays_two_real_wire_catalogs():
+    raw = CURRENT.read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "31a00daf8d25f944f12f595dae3a7f0af37d367b4d91a93f40b8567f66fc5810"
+    data, prior = json.loads(raw), json.loads(SELECTOR.read_bytes())
+    assert data["schema_version"] == 6 and data["verification_level"] == "L1"
+    assert not data["task_status_changed"] and not data["native_executed"]
+    assert data["actual_git_revision"] == "b946e7b515ffe656b47f4b25f36d8f148b241640"
+    assert data["git_tree"] == "f3fdeb79e4812d94d75025cc13fa8c25a0e22401"
+    assert data["source_snapshot_sha256"] == "56e84cec7e53f2d1d6753b0d173b2165d2ae8b1bf536475063dc1daefbe1212b"
+    assert data["source_kind"] == "git archive" and data["source_unchanged"]
+    assert data["complete_source_files"] == 1181 and data["verified_archive_blobs"] == 2798
+    initial = data["initial_capture"]
+    assert initial["actual_git_revision"] == "c7e5663c553718f81328e42108cf388ac7cf07bf"
+    assert initial["git_tree"] == "6b55cee8228233ee0e76b9e879975bb0a9be640d"
+    assert initial["source_snapshot_sha256"] == "82ac3fe02007a027ca8170915a4d91764c22061d2d87b148f4a9a1cc0cb42067"
+    assert initial["complete_source_files"] == 1180 and initial["verified_archive_blobs"] == 2797
+    assert initial["same_three_wire_responses"]
+    assert initial["receipt_sha256"] == "5962e4dc3dd62231141d53f7789ff86ef705fd1e60454350444498776bb11ea6"
+    assert data["readback"] == dict(imported_project=False, imported_capture_client=False,
+                                   isolated_standard_library=True, receipt_sha256=initial["receipt_sha256"])
+    for field in ("current_suite", "optional_sdk_absence"):
+        assert initial[field]["junit_sha256"] != data[field]["junit_sha256"]
+        for key in ("passed", "deselected", "stdio_cases"):
+            assert initial[field][key] == data[field][key] == prior[field][key]
+    for field in ("baseline_registration", "test_source_identity"):
+        assert data[field] == prior[field]
+    history = data["previous_evidence"]
+    assert ROOT / history["directory"] == SELECTOR.parent and not history["original_objects_rewritten"]
+    assert history["actual_git_revision"] == prior["actual_git_revision"]
+    assert set(history["repository_lf_sha256"]) == {"evidence.json", "report.md"}
+    for name, digest in history["repository_lf_sha256"].items():
+        assert hashlib.sha256((SELECTOR.parent / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == digest
+    now, old = data["catalog"], prior["catalog"]
+    assert now.keys() == old.keys()
+    assert {key for key in now if now[key] != old[key]} == {
+        "changed_schemas", "changed_descriptions", "verified_full_and_compact_schemas_sha256",
+        "prior_raw_sha256", "differences", "focus", "raw_sha256", "all_parameter_tables_sha256", "full_rejects_extra",
+    }
+    assert now["prior_raw_sha256"] == old["raw_sha256"]
+    assert now["raw_sha256"]["default"] == now["raw_sha256"]["full"]
+    assert all(now["raw_sha256"][k] != old["raw_sha256"][k] for k in ("default", "full", "compact"))
+    assert len(now["changed_schemas"]) == 20
+    assert set(now["changed_schemas"]).isdisjoint(old["full_rejects_extra"])
+    assert set(now["changed_schemas"]) | set(old["full_rejects_extra"]) == set(now["full_rejects_extra"])
+    assert now["changed_descriptions"] == ["check_model", "create_entities", "edit_keywords", "find_recipe", "model_info"]
+    assert now["registered"] == 167 and now["compatibility_names"] == 142
+    assert now["compact_descriptions"] == 334 and now["differences"]["compact_method_resolutions"] == 167
+    assert now["differences"]["compact_summaries"] == ["check_model", "model_info"]
+    assert now["required_fields_unchanged"] and now["ordered_registry_unchanged"]
+    assert not now["registration_implies_native_support"] and not now["registration_implies_equivalent_call"]
+
+
+def test_strict_discovery_execution_diff_is_confined_to_one_method_module_and_its_test():
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=ROOT, text=True, timeout=25).strip()
+
+    data = json.loads(CURRENT.read_bytes())
+    initial = data["initial_capture"]
+    assert initial["subsequent_changes"] == [
+        "src/ls_prepost_mcp/model_target_tools.py", "tests/test_model_check_unused_tolerance.py"
+    ]
+    if git("rev-parse", "--is-shallow-repository") == "true":
+        pytest.skip("Historical evidence requires full Git objects")
+    start, end = initial["actual_git_revision"], data["actual_git_revision"]
+    assert git("rev-parse", start + "^{tree}") == initial["git_tree"]
+    assert git("diff", "--name-only", start, end).splitlines() == initial["subsequent_changes"]
+    assert git("rev-parse", start + ":" + initial["subsequent_changes"][0]) == initial["modified_product_git_blob"]
+
+
+def test_current_descriptions_cover_every_name_and_operation_id_without_invoking_tools(tmp_path):
+    import asyncio
+
+    from ls_prepost_mcp.compact_server import CompactTools
+    from ls_prepost_mcp.config import Settings
+    from ls_prepost_mcp.operation_registry import OPERATIONS
+    from ls_prepost_mcp.server import build_server
+    from ls_prepost_mcp.service import Service
+
+    def sha(value):
+        encoded = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+        return hashlib.sha256(encoded).hexdigest()
+
+    catalog = json.loads(CURRENT.read_bytes())["catalog"]
+    delta = catalog["differences"]
+    settings = Settings(tmp_path)
+    full = {item.name: item for item in asyncio.run(build_server(settings, "full").list_tools())}
+    compact = CompactTools(Service(settings))
+    assert len(full) == catalog["registered"] and len(catalog["focus"]) == 25
+    canonical = {op.name for op in OPERATIONS if op.name == op.target}
+    assert canonical == set(catalog["full_rejects_extra"]) == set(catalog["focus"])
+    for op in OPERATIONS:
+        detail, qualified = [compact.lspp_describe_operation(key) for key in (op.name, op.operation_id)]
+        assert qualified == dict(detail, operation=op.operation_id)
+        assert detail["method"] == op.name and detail["route"] == "direct"
+        assert detail["input_schema"]["additionalProperties"] is False
+        schema = full[op.name].inputSchema
+        assert schema["properties"] == detail["input_schema"]["properties"]
+        assert schema.get("required", []) == detail["input_schema"].get("required", [])
+        assert (schema.get("additionalProperties") is False) == (op.name in canonical)
+        if op.name in canonical:
+            table = catalog["focus"][op.name]
+            assert sorted(schema["properties"]) == table["parameters"]
+            assert sorted(schema.get("required", [])) == table["required"]
+        if op.name in delta["description_sha256"]:
+            assert sha(full[op.name].description) == sha(detail["description"]) == delta["description_sha256"][op.name]
+    assert set(delta["additional_options"]["model_info"]) == {"fields", "keyword", "match"}
+    assert set(delta["additional_options"]["check_model"]) == {"native_keyword_check"}
+    for name, options in delta["additional_options"].items():
+        schema = full[name].inputSchema
+        for key, value in options.items():
+            assert schema["properties"][key] == value and key not in schema.get("required", ())
+    definitions = full["query_entities"].inputSchema["$defs"]
+    assert definitions["FeatureAngleSelection"] == delta["feature_angle"]
+    assert len(delta["selector_array_limits"]) == 7
+    for key, limits in delta["selector_array_limits"].items():
+        typename, name = key.split(".")
+        field = definitions[typename]["properties"][name]
+        assert "minLength" not in field and "maxLength" not in field
+        assert [field["minItems"], field.get("maxItems")] == limits
+    assert not (tmp_path / "jobs").exists()

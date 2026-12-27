@@ -1,0 +1,260 @@
+{
+  "actual_git_revision": "b946e7b515ffe656b47f4b25f36d8f148b241640",
+  "baseline": {
+    "actual_git_revision": "2911adeec75a1f504976d66f8a7bdd999ca29d3a",
+    "deselected": 4,
+    "deselection": "New representation-metadata checks and SDK-absence-only control not part of baseline failure claim",
+    "failed": 8,
+    "junit_sha256": "acf2533f03883e7f7a4df514263bb6a04b381a555fc7ef78ba05388de8793c4e",
+    "log_sha256": "edc9189abbb04eef893ad04f508711e3f22f6065bf74306a8908f24321da555f",
+    "passed": 19,
+    "selected": 27,
+    "source_snapshot_sha256": "a3cd7ff84dc977b5af75577d34add6b70b6da65592f11aa711c3644f911c4c88",
+    "test_sha256": "0cb96d3e29ee9954f6c6a67aec3101767951f71098c1018a1608a2098d44485b",
+    "working_tree_dirty": false
+  },
+  "baseline_provenance": "Unchanged legacy baseline from g04-keyword-triangles, excluded from current counts.",
+  "capture_support_sha256": {
+    "collect.py": "03c8b45bcc03841c5d375a91e008ab0d0b967405ad26ce4c69edd50d085cda79",
+    "g04_pytest.py": "e25390d35ede7293c54c29963da6d54c64c2e07978032a8fdbb3d5b537e7e1ff"
+  },
+  "changed_product_paths_since_previous": [
+    "src/ls_prepost_mcp/core/contracts.py",
+    "src/ls_prepost_mcp/domain/model/deck.py",
+    "src/ls_prepost_mcp/domain/model/geometry.py",
+    "src/ls_prepost_mcp/domain/model/operations.py",
+    "src/ls_prepost_mcp/domain/model/selectors.py"
+  ],
+  "clean_run": {
+    "actual_git_revision": "b946e7b515ffe656b47f4b25f36d8f148b241640",
+    "after_manifest_sha256": "48e66ed9f029f6203c34a2543ceb0a5e4b3e79d8196c130d1fcab4d44c4c5e7f",
+    "before_manifest_sha256": "48e66ed9f029f6203c34a2543ceb0a5e4b3e79d8196c130d1fcab4d44c4c5e7f",
+    "errors": 0,
+    "failed": 0,
+    "junit_sha256": "90af23e9d4ae7c3fa9278cf17f1d93635298c03fa8cb6a510e43f24bc672feeb",
+    "log_sha256": "965f371cc0249463a1bbe49f160778138f558556d349acd173d6bd6cc5f7a00a",
+    "native_dispatch_attempts": 0,
+    "observations_sha256": "b2b97badb1f79016ce19ec9c86037b5204210275f3572fd2932ada3943c16f24",
+    "passed": 46,
+    "pytest_version": "9.1.1",
+    "skip_reason": "Only the SDK-absence control skipped with the SDK present.",
+    "skipped": 1,
+    "source_before_after_equal": true,
+    "source_identity_measurement": "immediately before and after pytest",
+    "source_snapshot_sha256": "56e84cec7e53f2d1d6753b0d173b2165d2ae8b1bf536475063dc1daefbe1212b",
+    "tests": [
+      "tests/test_entity_keyword_triangles.py",
+      "tests/test_entity_query.py",
+      "tests/test_entity_sparse_index.py"
+    ],
+    "working_tree_dirty": false
+  },
+  "git_diff_command": "git -c core.quotepath=true diff HEAD --binary --no-ext-diff --no-color --no-textconv --src-prefix=a/ --dst-prefix=b/ --diff-algorithm=myers --no-renames -U3 --inter-hunk-context=0",
+  "git_diff_scope": {
+    "base": "HEAD",
+    "excluded_paths": [],
+    "included": "All tracked staged and unstaged changes",
+    "untracked_included": false
+  },
+  "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "historical_evidence": [
+    {
+      "actual_git_revision": "8efc07c5290709cfabffbe11b0b29e7fccf75ac0",
+      "current": false,
+      "path": "docs/decisions/evidence/g04-feature-predicate/evidence.json",
+      "report_path": "docs/decisions/evidence/g04-feature-predicate/report.md",
+      "report_sha256_lf": "34a808b033c8496f70203d86d733a82a44edb6b14adcf01b4222631c1dbb5e8a",
+      "sha256_lf": "47dd1d3acdf544fe86a86daa3c7ff2ce413f7edf7a3d23c32b645e41cd52287f",
+      "source_snapshot_sha256": "1669a0fcb2cbe0920f6168fcc19581925b271e0d70bd0d6f9d7e634be4d6423a"
+    },
+    {
+      "actual_git_revision": "612b716bdc6fc79ab7f228a440b8d74fa89a3c64",
+      "current": false,
+      "path": "docs/decisions/evidence/g04-part-scope/evidence.json",
+      "report_path": "docs/decisions/evidence/g04-part-scope/report.md",
+      "report_sha256_lf": "55d37f0c395bd137562f3ea24f1db0e0f87f48cde6d311f723e62cd930857db7",
+      "sha256_lf": "0af42bda01375130e40f15ca9ce05b6269249fa1879ce90cb86c2032f23d3bb3",
+      "source_snapshot_sha256": "85f36d1c03402f719fd277fe48f967d5066e4ff84140e69efca63fed4d9668bb"
+    },
+    {
+      "actual_git_revision": "0e1c2ddb6ad22bdf036c151be5ca2b97acb51a27",
+      "current": false,
+      "path": "docs/decisions/evidence/g04-set-inventory/evidence.json",
+      "report_path": "docs/decisions/evidence/g04-set-inventory/report.md",
+      "report_sha256_lf": "289ff122315ed80371e265f686e5752234210af0f3df836b32fffd767c4d0ccb",
+      "sha256_lf": "3fcf43b892fad9e0a047af52f5e813438557d659b82a021afd9da2424eb00588",
+      "source_snapshot_sha256": "29f755c5d77ae2f93974393747385c033665ee97c4da4a9a92c92545432fe808"
+    },
+    {
+      "actual_git_revision": "76a39ca33175919c4687caa6ad59f5d7af8fdf6f",
+      "current": false,
+      "path": "docs/decisions/evidence/g04-endpoint-owners/evidence.json",
+      "report_path": "docs/decisions/evidence/g04-endpoint-owners/report.md",
+      "report_sha256_lf": "c52e8f701230cacc6c3b68a4691bcaea4bc499c4730c4de4acfd343c0e291c2d",
+      "sha256_lf": "1cd1f1399f1374ebd2b20e81b205ec09c3596c37e4d7202a7c9b9a687387412d",
+      "source_snapshot_sha256": "661546d1b1a26d7c31dd4fd0714c3be929608a397f340b525e379f302bf44638"
+    },
+    {
+      "actual_git_revision": "ce81fce07c8b75bfe745ef0b769fbaea2a6fd576",
+      "current": false,
+      "path": "docs/decisions/evidence/g04-mesh-identity/evidence.json",
+      "report_path": "docs/decisions/evidence/g04-mesh-identity/report.md",
+      "report_sha256_lf": "5fb07164833362ef9e9b8717f33692ceb172689aa45b75c5c8b6d68946c5bf3a",
+      "sha256_lf": "c0ed6bcb131021207e50d02b9fc26528d0345f29be88780e374bec5cb81f5dd3",
+      "source_snapshot_sha256": "0a3252ab879a43a625939459a7797843544ebe7a38526b65b38ce1012515576a"
+    },
+    {
+      "actual_git_revision": "96193f8e751803798e18cda395880a4608af084b",
+      "current": false,
+      "path": "docs/decisions/evidence/g04-result-surface-refresh/evidence.json",
+      "report_path": "docs/decisions/evidence/g04-result-surface-refresh/report.md",
+      "report_sha256_lf": "a4545c2bf5e4a21108719ae3a9647c9b5065bb3d76534c351017dd499a99fcfa",
+      "sha256_lf": "42ab5543c7011f861203fcbb93839b31f3998fcd66f717103dd1aa05936c8325",
+      "source_snapshot_sha256": "ed08ff321a57eb7c93a89650eaaa1a4977bca536499a5934aacf1e2fb02b2327"
+    },
+    {
+      "actual_git_revision": "82a17e5e5614b0d562a32cee0574d9772ae04c2a",
+      "current": false,
+      "path": "docs/decisions/evidence/g04-entity-query-refresh/evidence.json",
+      "report_path": "docs/decisions/evidence/g04-entity-query-refresh/report.md",
+      "report_sha256_lf": "2d5d13ba64bbcd932ad6f8de4c5bb51d53f3113d3ca278fa07b013cdd6e04096",
+      "sha256_lf": "0c64c0157df037ba7501382f5cea99fbd6271686af6928b1f3ff265de432b36d",
+      "source_snapshot_sha256": "08dad24aa53d43a7e913d7eb53745861023c8dc50691dfca5274b8835e162f5d"
+    },
+    {
+      "actual_git_revision": "abcf22023311222e9d8dcf0f75d475f5fe6831ae",
+      "current": false,
+      "path": "docs/decisions/evidence/g04-include-compatibility-refresh/evidence.json",
+      "report_path": "docs/decisions/evidence/g04-include-compatibility-refresh/report.md",
+      "report_sha256_lf": "bba0477f8ae11546182009d31108cc7fe231726edeac17caad702b4a9bf799dc",
+      "sha256_lf": "5d828879137f8ac217240bd2bb6a47822e172f1920b14017a60cf73294cac990",
+      "source_snapshot_sha256": "dcc4c8b6f8e1c2170039b92489b64cb3e8e3f96e56380502656da7c39b4ff2dd"
+    },
+    {
+      "actual_git_revision": "65db8315240e5e953bd4f5b4117de3c364e14410",
+      "current": false,
+      "path": "docs/decisions/evidence/g04-keyword-triangles/evidence.json",
+      "report_path": "docs/decisions/evidence/g04-keyword-triangles/report.md",
+      "report_sha256_lf": "8f7f32e3f41caabc8f715d1b9178235f8ff559e60062e533fbd59dbf24b4c088",
+      "sha256_lf": "ffe631a2bc0da86ba8f73083c007279506226cb2e3d51d1d5d1719b59e731d17",
+      "source_snapshot_sha256": "83c0201bc05aa91e31f4b8fdf0c7ef2c67c3e3ac5499dd14eceb43e0bb8e5cd0"
+    }
+  ],
+  "limitations": [
+    "Finite owned host fixtures; no new native oracle",
+    "Historical native runs keep their original revisions",
+    "BEAM/TSHELL and general result Selector/material mapping remain gaps",
+    "No task completion upgrade or independent external acceptance"
+  ],
+  "native_jobs": 0,
+  "native_verified": false,
+  "newline_identity": "Git blob ID and SHA256 after CRLF-to-LF normalization. Raw SHA256 reflects the actual checkout.",
+  "product_source_identity": {
+    "src/ls_prepost_mcp/config.py": {
+      "captured_raw_sha256": "e8b90b2adf7772827b9fcecff375d38d26901427321c137925783d1734a511b2",
+      "git_blob_id": "88a6e65a584c5f6de01bfaaf58bbc9fa38ed2b8b",
+      "sha256_lf": "7d58190a6aff3175ca2e68614fc4ff8bc0b24b94cb2b8c144dbeba6d199bab56"
+    },
+    "src/ls_prepost_mcp/core/contracts.py": {
+      "captured_raw_sha256": "2c75c79383d2badc73ee65c6fd165b8d9ed6ed8fb2b1140310a25574969345b0",
+      "git_blob_id": "381e8f484afe0b8232910475c27063bf81ac7287",
+      "sha256_lf": "2132feb271dc1b536fa3b1e645dc5e1172f6366359bd057b1fe28b74d36762ca"
+    },
+    "src/ls_prepost_mcp/domain/model/access.py": {
+      "captured_raw_sha256": "74e8646b2d9e556e050f000ba20d9e9ae82722f738a5cc3eef3bab102e2e59f3",
+      "git_blob_id": "a07323c01b32b0fbe282c76873b4c8bc73a4a3ad",
+      "sha256_lf": "69e7b3fcbb4370db720768b88da4a41b8dc45a8e41b5569a78e5d2de6859a44f"
+    },
+    "src/ls_prepost_mcp/domain/model/deck.py": {
+      "captured_raw_sha256": "f383e4ab8e5180bd2230d5cabc5e9742e71dd3c37381c70b74dfedc2f623f253",
+      "git_blob_id": "f961cbe290d720fc5ad1ccd8161ed08337de41c6",
+      "sha256_lf": "469075eea1e0c8a98ea24a2e632bfec7d4fd3bff529fe759f009698a01cc4d89"
+    },
+    "src/ls_prepost_mcp/domain/model/geometry.py": {
+      "captured_raw_sha256": "41e649bd099cbc563bb721154de3b4011623d6f0a6aa1bb1171cfa91c0bdba88",
+      "git_blob_id": "8b6cde6527f5c9946bdb8eb6a061e6a665df0227",
+      "sha256_lf": "54c55bc624f49c98da7937166f24f94da33e6b70c20de325ffedf32760608bd9"
+    },
+    "src/ls_prepost_mcp/domain/model/operations.py": {
+      "captured_raw_sha256": "60fee0708b79441e14546368fe8c77ca6c922211a9594c89a2782dbe7bd776c9",
+      "git_blob_id": "009875d54e63045ab62ab061dafb4094df1d6b92",
+      "sha256_lf": "85faac5197b21233a16d655d675788ce5a639b760daf221d6185caed19fe94ca"
+    },
+    "src/ls_prepost_mcp/domain/model/selectors.py": {
+      "captured_raw_sha256": "0d5e3652dab7d593fef909efd581239f394b94c73f0d9cdc50872a3901713d42",
+      "git_blob_id": "77fa5f8d79638ab015daad128a785b3e4fe25c41",
+      "sha256_lf": "8f76d2ff637bdb34b290f5d92f84e82daf1d378f132512ced42671434e3e3e31"
+    },
+    "src/ls_prepost_mcp/entity_query.py": {
+      "captured_raw_sha256": "1fc3aef5b5cf6c7e30c92e9369119d18953b2c035354b70e6f5bdc2eb576b98e",
+      "git_blob_id": "06b687c5a0462dbf795d3ddd3279a93902e779ee",
+      "sha256_lf": "a566ee1ffa2865d81a5d71711b9751293d27eb155b7e59467a579b56a7a08138"
+    },
+    "src/ls_prepost_mcp/service.py": {
+      "captured_raw_sha256": "8166e8ca94faac5edb41d128b4fd56f71b95505c4e61bfccc77fadf0b8925717",
+      "git_blob_id": "a098e7cb35515e5789cb3e3d1eacc5c87a2e50af",
+      "sha256_lf": "28666dc3e52db0a12b3bc72e27eabd1a0300614863149292aaf7160e4487bc6b"
+    }
+  },
+  "python_version": "3.11.15",
+  "report": "report.md",
+  "report_sha256_lf": "a9917ea5bd474e7f62befab0510dfbc5f7f22d8b074f504d8ee01a69081d7c89",
+  "schema_version": 1,
+  "scope": "keyword Tri3 normalized identity; reference geometry only",
+  "sdk_absence_simulation": {
+    "actual_git_revision": "b946e7b515ffe656b47f4b25f36d8f148b241640",
+    "actual_test_revision": "b946e7b515ffe656b47f4b25f36d8f148b241640",
+    "after_manifest_sha256": "48e66ed9f029f6203c34a2543ceb0a5e4b3e79d8196c130d1fcab4d44c4c5e7f",
+    "before_manifest_sha256": "48e66ed9f029f6203c34a2543ceb0a5e4b3e79d8196c130d1fcab4d44c4c5e7f",
+    "blocked_import_count": 45,
+    "complete_minimal_environment": false,
+    "data_empty": true,
+    "error_type": "Unsupported",
+    "errors": 0,
+    "failed": 0,
+    "job_id": "9d5d15a4ce30408fb2ee0c7dba75b015",
+    "job_manifest_sha256": "a3d164372533537bd8eded3a0f2889bf2a0375b4a66092dd424d2389fa83767b",
+    "junit_sha256": "9c8bab72e2e98b19154a1f8c03e40f7c4d54e42e97367e4b8c18b65f5ebc32f9",
+    "loaded_Ansys_modules": [],
+    "log_sha256": "2cc33db25ea3ec08d4836da6420693eda4ddcb2243d9abed9207a3817fc7da4c",
+    "native_dispatch_attempts": 0,
+    "observations_sha256": "db5dae2797956c67642f7736670f8a1febaf29e57898d4308970813553e9687a",
+    "passed": 1,
+    "product_files_equal_clean_commit": true,
+    "pytest_version": "9.1.1",
+    "query_status": "failed",
+    "skip_reason": "30 SDK-dependent controls skipped under the deliberate import block.",
+    "skipped": 30,
+    "source_before_after_equal": true,
+    "source_identity_measurement": "immediately before and after pytest",
+    "source_snapshot_sha256": "56e84cec7e53f2d1d6753b0d173b2165d2ae8b1bf536475063dc1daefbe1212b",
+    "tests": [
+      "tests/test_entity_keyword_triangles.py"
+    ],
+    "working_tree_dirty": false
+  },
+  "solver_verified": false,
+  "source_files_count": 1181,
+  "source_snapshot_sha256": "56e84cec7e53f2d1d6753b0d173b2165d2ae8b1bf536475063dc1daefbe1212b",
+  "status": "partial",
+  "task": "G04",
+  "test_source_identity": {
+    "tests/test_entity_keyword_triangles.py": {
+      "captured_raw_sha256": "bf1fe9a15f9e8a5db97fd6cdbac053445bfa02a402329f973fde529a9d676139",
+      "git_blob_id": "dea9ac84887e564ccda7005eeae3b42958e7ac83",
+      "sha256_lf": "0cb96d3e29ee9954f6c6a67aec3101767951f71098c1018a1608a2098d44485b"
+    },
+    "tests/test_entity_query.py": {
+      "captured_raw_sha256": "5f2b246bdff4372415e4f108f8483fabae6a64af7b94869b9f00da2035c5f8de",
+      "git_blob_id": "9b71e8203dfdaf62d958b17642456943ff098f2d",
+      "sha256_lf": "de1977a244962e263af8b809f815c0fb198e48e2a4bec8e1ec7b3ada6a6ddea5"
+    },
+    "tests/test_entity_sparse_index.py": {
+      "captured_raw_sha256": "81227478e3dc82ee6a8e382ed9873f3259914b56d4399d1dc1d0f6f078d2aff8",
+      "git_blob_id": "243d718cdc24f5276ad893b79a143daa1d3f4543",
+      "sha256_lf": "53628e664f68a1ad8492eadb4abbd34b17803901f49b6aa4a5959d88dc827b61"
+    }
+  },
+  "verification_level": "L1",
+  "working_tree_dirty": false
+}

@@ -20,7 +20,16 @@ def feature_replay():
     assert digest(path) == "9a5c909b4b2712f34ea3bfa8b8f112e62e3e135c62c4f42e237db990e9fc3ca8"
     replay = json.loads(path.read_bytes())
     assert replay["previous_sha256_lf"] == digest(EV / "g04-part-selector-replay/geometry-replay.json")
-    for name, token in replay["modules_sha256_lf"].items():
+    latest_path = EV / "g04-segment-scope/geometry-replay.json"
+    assert digest(latest_path) == "2175c87c6367c24e6fac046d49955a70e8e409956d988e71f5e8d2d6c8665731"
+    latest = json.loads(latest_path.read_bytes())
+    assert latest["previous_sha256_lf"] == digest(path)
+    now, old = latest["modules_sha256_lf"], replay["modules_sha256_lf"]
+    assert now.keys() == old.keys()
+    assert sorted(k for k in old if old[k] != now[k]) == latest["changed_sources"] == [
+        "domain/results/lasso_backend.py", "model_target_tools.py",
+    ]
+    for name, token in now.items():
         assert digest(ROOT / "src/ls_prepost_mcp" / name) == token
     return replay
 
@@ -227,6 +236,28 @@ def test_target_tools_replay_is_disjoint_and_preserves_result_rows_and_fields():
     assert len(historical) == replayed["history_unique_jobs"] == 312
     jobs = set()
     for row, prior in zip(replayed["cases"], latest["cases"], strict=True):
+        assert row == dict(prior, runs=row["runs"]) and set(row["runs"]) == {"full", "compact"}
+        for profile, run in row["runs"].items():
+            assert run.keys() == prior["runs"][profile].keys()
+            for uid in run.values():
+                assert len(uid) == 32 and bytes.fromhex(uid).hex() == uid and uid not in jobs
+                jobs.add(uid)
+    assert len(jobs) == 52 and jobs.isdisjoint(historical)
+
+    historical.update(jobs)
+    segment = json.loads((EV / "g04-segment-scope/geometry-replay.json").read_bytes())
+    assert len(historical) == segment["history_unique_jobs"] == 364
+    assert segment["tree"] == "f3fdeb79e4812d94d75025cc13fa8c25a0e22401"
+    assert segment["source_file_count"] == 1181 and segment["source_before_after_equal"]
+    assert segment["measured_source"] == dict(
+        actual_git_head="b946e7b515ffe656b47f4b25f36d8f148b241640", working_tree_dirty=False,
+        git_diff_sha256=hashlib.sha256(b"").hexdigest(),
+        source_snapshot_sha256="56e84cec7e53f2d1d6753b0d173b2165d2ae8b1bf536475063dc1daefbe1212b",
+    )
+    for key in ("task", "native_executed", "solver_executed", "reader", "sources", "totals", "baseline_sha256_lf"):
+        assert segment[key] == replayed[key]
+    jobs = set()
+    for row, prior in zip(segment["cases"], replayed["cases"], strict=True):
         assert row == dict(prior, runs=row["runs"]) and set(row["runs"]) == {"full", "compact"}
         for profile, run in row["runs"].items():
             assert run.keys() == prior["runs"][profile].keys()

@@ -32,6 +32,19 @@ FEATURE_SHA = {
 }
 
 
+SEGMENT = EV / "g03-segment-scope"
+SEGMENT_TREE = "f3fdeb79e4812d94d75025cc13fa8c25a0e22401"
+SEGMENT_SOURCE = dict(
+    actual_git_head="b946e7b515ffe656b47f4b25f36d8f148b241640", working_tree_dirty=False,
+    git_diff_sha256=hashlib.sha256(b"").hexdigest(),
+    source_snapshot_sha256="56e84cec7e53f2d1d6753b0d173b2165d2ae8b1bf536475063dc1daefbe1212b",
+)
+SEGMENT_SHA = {
+    "states": "6e26aa2a8e511b2edb0f1dc27227385f273a96c5a8a39eae6c7156fd8b906b99",
+    "surface": "f273182d06fd515cf3db2e3f06adde4bdf70f46da056f4d5484ed01f900903dc",
+}
+
+
 def digest(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
@@ -69,7 +82,7 @@ def check_jobs(kind, prior, data):
     return jobs
 
 
-def check_pairs(kind):
+def check_feature_pairs(kind):
     data, previous_jobs = check_part_pairs(kind)
     path = FEATURE / f"{kind}.json"
     assert digest(path) == FEATURE_SHA[kind]
@@ -83,8 +96,27 @@ def check_pairs(kind):
     new, old = fresh["modules_sha256_lf"], data["modules_sha256_lf"]
     assert new.keys() == old.keys()
     assert {k for k in old if old[k] != new[k]} == {SELECTORS, "src/ls_prepost_mcp/result_entities.py"}
-    for name, sha in new.items():
-        assert sha == digest(ROOT / name)
     jobs = check_jobs(kind, data, fresh)
     assert jobs.isdisjoint(previous_jobs)
     return fresh, jobs
+
+
+def check_pairs(kind):
+    prior, prior_jobs = check_feature_pairs(kind)
+    path = SEGMENT / f"{kind}.json"
+    assert digest(path) == SEGMENT_SHA[kind]
+    data = json.loads(path.read_bytes())
+    assert data["schema"] == 4 and data["source_file_count"] == 1181
+    assert data["tree"] == SEGMENT_TREE and data["measured_source"] == SEGMENT_SOURCE
+    assert data["previous_sha256_lf"] == FEATURE_SHA[kind]
+    varied = {"schema", "source_file_count", "previous_sha256_lf", "tree", "measured_source",
+              "modules_sha256_lf", "cases"}
+    assert {k: v for k, v in data.items() if k not in varied} == {k: v for k, v in prior.items() if k not in varied}
+    new, old = data["modules_sha256_lf"], prior["modules_sha256_lf"]
+    assert new.keys() == old.keys()
+    assert {k for k in old if old[k] != new[k]} == {SELECTORS, "examples/workflows/selector_states.py"}
+    for name, token in new.items():
+        assert digest(ROOT / name) == token
+    jobs = check_jobs(kind, prior, data)
+    assert jobs.isdisjoint(prior_jobs)
+    return data, jobs

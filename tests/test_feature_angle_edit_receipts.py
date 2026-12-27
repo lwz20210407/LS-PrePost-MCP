@@ -179,7 +179,7 @@ def test_set_inventory_change_replays_same_picks_and_preserves_all_previous_jobs
     assert modules.keys() == old.keys() and len(modules) == 18
     assert [k for k in old if old[k] != modules[k]] == fresh["changed_sources"] == [
         "src/ls_prepost_mcp/domain/model/operations.py"]
-    latest = json.loads((EV / "g03-feature-predicate-edit/observations.json").read_bytes())
+    latest = json.loads((EV / "g03-segment-scope-edit/observations.json").read_bytes())
     for name in modules:
         assert lf(ROOT / name) == latest["modules_sha256_lf"][name]
     history = {uid for path in (PREVIOUS, IDENTITY, EDIT, old_file) for row in json.loads(path.read_bytes())["cases"]
@@ -287,7 +287,16 @@ def test_two_independent_profiles_keep_reference_pick_warnings_and_reject_empty_
 
 
 def test_part_scoped_queries_and_edits_bind_fresh_selections_and_checked_modules():
-    from tests.g03_part_scope_checks import FEATURE, FEATURE_SOURCE, SOURCE, check_pairs, check_part_pairs
+    from tests.g03_part_scope_checks import (
+        FEATURE,
+        FEATURE_SOURCE,
+        SEGMENT,
+        SEGMENT_SOURCE,
+        SOURCE,
+        check_feature_pairs,
+        check_pairs,
+        check_part_pairs,
+    )
 
     new = EV / "g03-feature-angle-edit-part-scope/observations.json"
     prior = EV / "g03-feature-angle-edit-sets/observations.json"
@@ -323,7 +332,7 @@ def test_part_scoped_queries_and_edits_bind_fresh_selections_and_checked_modules
 
     active = EV / "g03-feature-predicate-edit/observations.json"
     assert lf(active) == "1d8ccf7c75a7e89d75b7dd98966a1ccaf023c6c1a4a887326bdbf3ad0c63328a"
-    new_states, new_selected = check_pairs("states")
+    new_states, new_selected = check_feature_pairs("states")
     fresh = json.loads(active.read_bytes())
     assert fresh["schema"] == 7 and fresh["tree"] == new_states["tree"]
     assert fresh["previous_observations_sha256_lf"] == lf(new)
@@ -340,11 +349,41 @@ def test_part_scoped_queries_and_edits_bind_fresh_selections_and_checked_modules
     assert sorted(k for k in modules if modules[k] != current[k]) == fresh["changed_sources"] == [
         "src/ls_prepost_mcp/domain/model/selectors.py", "src/ls_prepost_mcp/result_entities.py"]
     for name, token in current.items():
-        assert lf(ROOT / name) == token
         if name in new_states["modules_sha256_lf"]:
             assert token == new_states["modules_sha256_lf"][name]
     direct = {row["job"] for row in json.loads((FEATURE / "direct.json").read_bytes())["rows"]}
-    _check_edit_jobs(fresh, latest, new_states, selected | old_jobs | past | new_selected | direct)
+    prior_jobs = _check_edit_jobs(fresh, latest, new_states, selected | old_jobs | past | new_selected | direct)
+    assert len(past | old_jobs | prior_jobs) == 283
+
+    path = EV / "g03-segment-scope-edit/observations.json"
+    assert lf(path) == "8bd55fc0925ac7d4d1bf3d4d7a5609f9154276b14481149bbb4e4d3514e82c79"
+    states, jobs = check_pairs("states")
+    result = json.loads(path.read_bytes())
+    assert result["schema"] == 8 and result["tree"] == states["tree"]
+    assert result["previous_observations_sha256_lf"] == lf(active)
+    assert result["previous_report_sha256_lf"] == lf(active.with_name("report.md"))
+    assert result["report_sha256_lf"] == lf(path.with_name("report.md"))
+    assert result["source_before_after_equal"] and result["source_file_count"] == 1181
+    assert result["measured_source"] == SEGMENT_SOURCE
+    assert result["selection_manifest_sha256_lf"] == lf(SEGMENT / "states.json")
+    for key in ("task", "native_executed", "solver_executed", "failed_probe", "job_count", "node_set",
+                "shell_set", "translate", "tolerance", "changed_coordinate_rows"):
+        assert result[key] == fresh[key]
+    now = result["modules_sha256_lf"]
+    assert now.keys() == current.keys()
+    assert sorted(k for k in current if current[k] != now[k]) == result["changed_sources"] == [
+        "examples/workflows/selector_states.py", "src/ls_prepost_mcp/domain/model/operations.py",
+        "src/ls_prepost_mcp/domain/model/selectors.py", "src/ls_prepost_mcp/model_target_tools.py",
+    ]
+    for name, token in now.items():
+        assert lf(ROOT / name) == token
+        if name in states["modules_sha256_lf"]:
+            assert token == states["modules_sha256_lf"][name]
+    typed = {row["job"] for row in json.loads((SEGMENT / "direct.json").read_bytes())["rows"]}
+    _, surface = check_pairs("surface")
+    used = selected | old_jobs | past | new_selected | direct | prior_jobs | jobs | typed | surface
+    last_jobs = _check_edit_jobs(result, fresh, states, used)
+    assert len(past | old_jobs | prior_jobs | last_jobs) == 323
 
 
 def _check_edit_jobs(latest, last, state, used_jobs):

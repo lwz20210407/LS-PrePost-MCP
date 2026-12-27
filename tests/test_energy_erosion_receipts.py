@@ -33,8 +33,31 @@ def test_public_glstat_sources_and_current_replay():
     assert CURRENT["archive_sha256_lf"] == digest(FILE)
     before, after = DATA["modules_sha256_lf"], CURRENT["modules_sha256_lf"]
     assert before.keys() == after.keys() and {k for k in before if before[k] != after[k]} == {"energy_tools.py"}
-    for name, expected in after.items():
+    path = FILE.parent.parent / "q12-sliding-ratio/erosion.json"
+    assert digest(path) == "06da4aab1a677f417d62e2bfc80e55cc842523d44d9616dbfef495aeefbcb436"
+    replay = json.loads(path.read_bytes())
+    assert replay["head"] == "c7e5663c553718f81328e42108cf388ac7cf07bf"
+    assert replay["archive_sha256_lf"] == digest(FILE)
+    assert replay["profiles"] == ["full", "compact"] and replay["native_jobs"] == 0
+    current = replay["modules_sha256_lf"]
+    assert current.keys() == after.keys()
+    assert {k for k in current if current[k] != after[k]} == {"energy_tools.py", "domain/results/energy.py"}
+    for name, expected in current.items():
         assert digest(ROOT / "src/ls_prepost_mcp" / name) == expected
+    cases = replay["cases"]
+    assert len(cases) == 72 and sum(row["samples"] for row in cases) == 37341
+    jobs = {r[k] for r in CURRENT["cases"] + cases for k in ("full_job", "compact_job")}
+    assert len(jobs) == 288
+    for archived, fresh in zip(CURRENT["cases"], cases, strict=True):
+        for key in ("match_sha256", "samples", "source", "nonzero"):
+            assert fresh[key] == archived[key]
+        metrics = fresh["series"]
+        assert metrics["prior_columns_sha256"] == archived["csv"]
+        assert metrics["new_sha256"] == fresh["csv"] != archived["csv"]
+        assert metrics["defined"] + sum(metrics["missing"].values()) == fresh["samples"]
+    assert sum(r["series"]["defined"] for r in cases) == 37197
+    assert sum(r["series"]["nonzero"] for r in cases) == 16203
+    assert sum(r["series"]["missing"]["floor"] for r in cases) == 144
     assert DATA["profiles"] == ["full", "compact"]
     assert DATA["input_format"] == "ascii" and not DATA["native_check"] and not DATA["include_parts"]
     assert DATA["units"] == DATA["time_units"] == "as_stored"

@@ -1,0 +1,289 @@
+{
+  "schema": 2,
+  "handoff": {
+    "review_required": true,
+    "unrecognized": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "unverified": [
+      7
+    ],
+    "automatic_execution": false,
+    "receipt": "dcb758f045c83fdf0bb6458c53a9ee895e1866d7eaf416412301a4e7a379e563",
+    "inspected": "414524263b71f57f7b9ae44c79957bc18b79688177ec26d4237cd7fa3ca55dd7",
+    "frozen": "0ef3787cde01b4640d6cd9162b465ee89bfbc697dc80fe91f9a93a7e9bf80d14",
+    "status": "needs_review",
+    "inspection": "invalid",
+    "steps": [
+      {
+        "id": "step1",
+        "action": "set_gui_display",
+        "arguments": {
+          "view": "top",
+          "capture": false
+        }
+      },
+      {
+        "id": "step2",
+        "action": "set_gui_display",
+        "arguments": {
+          "display_mode": "shaded",
+          "capture": false
+        }
+      }
+    ],
+    "errors": [
+      {
+        "step_id": null,
+        "message": "Workflow requires review"
+      }
+    ],
+    "unknown": [
+      {
+        "line": 3,
+        "command": "measure axes set 0",
+        "reason": "No validated typed translation"
+      },
+      {
+        "line": 4,
+        "command": "measure scalefactor 1",
+        "reason": "No validated typed translation"
+      },
+      {
+        "line": 5,
+        "command": "measure dist N11 N23",
+        "reason": "No validated typed translation"
+      },
+      {
+        "line": 6,
+        "command": "measure dist N37 N11",
+        "reason": "No validated typed translation"
+      }
+    ],
+    "typed_job": "1d0868e5c7ed4ec1bd0a4b97b767049b",
+    "workflow": "1b1af6250221b6a03e43c565551ca0da450def9dc56a7fe1e1ec88a0291dcfc9",
+    "request": "512ca57467b78c723dc40c99b2055c6bed9fec507742fd96e6f327a007bf55fe"
+  },
+  "head": "c7e5663c553718f81328e42108cf388ac7cf07bf",
+  "tree": "6b55cee8228233ee0e76b9e879975bb0a9be640d",
+  "snapshot": "82ac3fe02007a027ca8170915a4d91764c22061d2d87b148f4a9a1cc0cb42067",
+  "sources": {
+    "src/ls_prepost_mcp/workflows.py": "d071ced0c3a3cde891c1c031f5d6bdb5a57bb9a5056e171d9e1ab884c7c131e8",
+    "src/ls_prepost_mcp/sessions.py": "3efa073e68a257564272e73f7686794dccaa9085d073edff99eadbdee3d4e0c3",
+    "src/ls_prepost_mcp/windows_transport.py": "477d9bf3f869ceb9590fdace0d9e71d755d7512451c5fb3061dc684390d004d7",
+    "src/ls_prepost_mcp/automation/recorded_recipes.py": "9117297f9e59ca7751364b1b63d76becb9ae97be9b997aaf840c9b1982b05c22",
+    "src/ls_prepost_mcp/automation/recipes.py": "4334cbd6e362236ce4b8becb476a8e67b356e2885ccd8de8f09514e9f5a46b5c",
+    "src/ls_prepost_mcp/core/script_parameters.py": "3cb4a172552eb983c7fce26012d0a4840501ff97606346cde81e3a3758361639",
+    "src/ls_prepost_mcp/programs.py": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f",
+    "src/ls_prepost_mcp/script_tools.py": "295e22cf0bdc3f47d03e738f6b60d199a7576ba8da62926488dd98d208b7fabe",
+    "src/ls_prepost_mcp/server.py": "0dc4b29f802fdf9ef64a8a14321040d5a0fffb74b3e25faa19b77a541d9f3dd4",
+    "src/ls_prepost_mcp/compact_server.py": "8b1bf2051503d21e1d2c0a8511b3f20a5631a0386db83efab93f2fbe17df73ee",
+    "src/ls_prepost_mcp/engine/environment.py": "f87140ba36302e52f6aff1f60f009a9f5f0a20f4e483c26e2af07773d0584611",
+    "src/ls_prepost_mcp/engine/desktop.py": "639460ce2f3b69ef370556a79255f7b808b9e0a7e0fb53f76bd3a78268fb4375",
+    "src/ls_prepost_mcp/engine/processes.py": "5bf97cb28f5e52f69bb46d52f38aa8a7469eaa3ad244e925f76f44a69dee866a"
+  },
+  "producer": "2817a3824f0162fddec6660b6a262b4702f91e3b7cc3e5ae53a0e6d72c10e0ce",
+  "full_capture_files": 158,
+  "full_capture_inventory": "406d2ac538b1941a4e24368def3c03bc3f616a6eacf51577430ccfbc5609acd5",
+  "model": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+  "exe": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+  "version": "4.13.0.1",
+  "capture": {
+    "entry": "full",
+    "source": "0ef3787cde01b4640d6cd9162b465ee89bfbc697dc80fe91f9a93a7e9bf80d14",
+    "bytes": 115,
+    "lines": [
+      {
+        "index": 1,
+        "command": "top",
+        "through_byte": 5,
+        "sha256": "ff34cb21271d16dbf928374f610bb5dd593d293d311036ddae86c4846ff79070",
+        "control_id": 30827
+      },
+      {
+        "index": 2,
+        "command": "shad",
+        "through_byte": 11,
+        "sha256": "999cf53f97375fb8f41c6c714e651aefa3ad0be4af43fd9ca7679a3306cfb597",
+        "control_id": 30827
+      },
+      {
+        "index": 3,
+        "command": "measure axes set 0",
+        "through_byte": 31,
+        "sha256": "f34f1453e733d064a34b53d213e4b2bc2f249e13e4b35a1ddae97c696c312567",
+        "control_id": 30827
+      },
+      {
+        "index": 4,
+        "command": "measure scalefactor 1",
+        "through_byte": 54,
+        "sha256": "d56aea904bcbce8d6c2f52cd7b378a815b477c1986a958e1276e7b1b9f7286fc",
+        "control_id": 30827
+      },
+      {
+        "index": 5,
+        "command": "measure dist N11 N23",
+        "through_byte": 76,
+        "sha256": "b8c8366202d461a95af1e90855dab7e215739dfaebc88dd130d01391f5131af2",
+        "control_id": 30827
+      },
+      {
+        "index": 6,
+        "command": "measure dist N37 N11",
+        "through_byte": 98,
+        "sha256": "d8050568859c3df36eb596f872c063f58bf8292905596a37849eaaadb49d46ef",
+        "control_id": 30827
+      },
+      {
+        "index": 7,
+        "command": "genselect clear",
+        "through_byte": 115,
+        "sha256": "0ef3787cde01b4640d6cd9162b465ee89bfbc697dc80fe91f9a93a7e9bf80d14",
+        "control_id": 30827
+      }
+    ],
+    "start_offset": 1938,
+    "mode": "append",
+    "managed_steps": 0,
+    "transport": "win32",
+    "isolated": "windows_job",
+    "desktop": "b977d5a32d3915349a3453ce761a4a2d95b0b1c60785daee8a385860e86afd83",
+    "session": "3bab7c597744451397d6fc6a2cfe5838",
+    "closed": "closed",
+    "after_alive": false,
+    "report": "5986ac95fa1283d947089f03a14ec443e270f1f663a08062c3f65716dde276df",
+    "profile_unchanged": true
+  },
+  "conversions": {
+    "full": {
+      "id": "2a8ea17c66694b5c85e33248c0be606a",
+      "artifacts": {
+        "source.cfile": "0ef3787cde01b4640d6cd9162b465ee89bfbc697dc80fe91f9a93a7e9bf80d14",
+        "template.cfile": "e60df8f35b97c4e9a68ac4e1d9ebf4c5a53f4b88f0829628e00938c9fa1491dc",
+        "recipe.yaml": "e0e17eda641ae01b1124f29504cbe501e0da87e50a3cdb5d5de8812c82cade26",
+        "audit.json": "478678b54471ca4d5f8ced2f2c9d1284a63ac1300468063abdfec0e95ba895cd",
+        "test_recording_l2.py": "8e3cd8d7f2fe1e35ff2751f983afc0006ed5ed92895d4f57ff336250c6d92f4d"
+      },
+      "review": "f9a357256af3594eb4ceb3539b49a7bdc66819166d29a0628fa3cef7725c2a86"
+    },
+    "compact": {
+      "id": "245c5710f4e949638c6a8d62216c4b91",
+      "artifacts": {
+        "source.cfile": "0ef3787cde01b4640d6cd9162b465ee89bfbc697dc80fe91f9a93a7e9bf80d14",
+        "template.cfile": "e60df8f35b97c4e9a68ac4e1d9ebf4c5a53f4b88f0829628e00938c9fa1491dc",
+        "recipe.yaml": "130cb97f29ab27cd4f2ae5c1edde33a528e7c7706fee6e7c1ddc7e85c5ba2212",
+        "audit.json": "23794c33593308670f22e060cf1fa47afac9fe281ed0b5a56474901c21e3d9b1",
+        "test_recording_l2.py": "8e3cd8d7f2fe1e35ff2751f983afc0006ed5ed92895d4f57ff336250c6d92f4d"
+      },
+      "review": "3e5495ed56ae2c45144be45dbbcf3b36c9eed61b05c49d21e9a07755f83a5442"
+    }
+  },
+  "bindings": [
+    {
+      "line": 5,
+      "field": "start_id",
+      "name": "reference"
+    },
+    {
+      "line": 5,
+      "field": "end_id",
+      "name": "target"
+    },
+    {
+      "line": 6,
+      "field": "end_id",
+      "name": "reference"
+    }
+  ],
+  "trials": [
+    {
+      "job": "cf12d0a887e94c2cae08c48efef31235",
+      "entry": "compact.run_recipe",
+      "echo": "6675a62e0dd19211d68660cf2f6bc2eabcce41ca5860c78e53a7284ca4c18c0d",
+      "contract": "ce30f673ea9e6a75822620fa3bb1ce8f9d3bccb0a5446ff037a8622d69780ccd",
+      "program_sha256": "18cc1b1ecaf691a567e43a2058409043504e7efa84c957f6d1d28f1a04745f64",
+      "parameters": {
+        "reference": 11,
+        "target": 23
+      },
+      "measurements": [
+        {
+          "start": 11,
+          "end": 23,
+          "dx": 1.0,
+          "dy": 0.0,
+          "dz": 0.0,
+          "distance": 1.0
+        },
+        {
+          "start": 37,
+          "end": 11,
+          "dx": -1.0,
+          "dy": -1.0,
+          "dz": 0.0,
+          "distance": 1.41421
+        }
+      ],
+      "counts": {
+        "nodes": 6,
+        "elements": 2,
+        "states": 1
+      },
+      "receipt": "da6d05c78125a5b1b905c0a85cf5780c0579bbc8d7f14a44ffc04cb819208f21",
+      "started_at": "2026-12-27T15:10:08.245407+00:00",
+      "finished_at": "2026-12-27T15:10:11.651567+00:00",
+      "exit": 0,
+      "status": "succeeded",
+      "isolation": "windows_job",
+      "graphics": false,
+      "launch_mode": "c"
+    },
+    {
+      "job": "a0d9c077ee5a48d092b81a8d7b47fb43",
+      "entry": "generated_pytest",
+      "echo": "cf4899040bed6a1d08526031b1e864ccb59c2e47cdbf18413e7f9dc1c7bbcc73",
+      "contract": "8a7a917b889f2f88e2ec8a26182c8d2cb0a3c1023eebccea1b80c7188a4e0f49",
+      "program_sha256": "7acc7843b4aa708053fdd450224e63974186f8ddfbfe751d27c82cceb8418442",
+      "parameters": {
+        "reference": 41,
+        "target": 53
+      },
+      "measurements": [
+        {
+          "start": 41,
+          "end": 53,
+          "dx": 2.0,
+          "dy": -1.0,
+          "dz": 0.0,
+          "distance": 2.23607
+        },
+        {
+          "start": 37,
+          "end": 41,
+          "dx": -1.0,
+          "dy": 0.0,
+          "dz": 0.0,
+          "distance": 1.0
+        }
+      ],
+      "counts": {
+        "nodes": 6,
+        "elements": 2,
+        "states": 1
+      },
+      "receipt": "2349a7f0563dfe581a4c23f069b5e4c844fee2f71fd7909bf3cf8c2f37a8a9ac",
+      "started_at": "2026-12-27T15:11:56.358157+00:00",
+      "finished_at": "2026-12-27T15:11:58.916471+00:00",
+      "exit": 0,
+      "status": "succeeded",
+      "isolation": "windows_job",
+      "graphics": false,
+      "launch_mode": "c"
+    }
+  ],
+  "pytest_log": "e9034de64601d0bd20fe838ab7f2089678b451a488121fee519487605666b9eb"
+}

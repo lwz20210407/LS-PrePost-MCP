@@ -17,13 +17,24 @@ def test_force_source_and_plot_profiles_remain_scoped_to_the_captured_versions()
     assert digest(FILE) == "f4805cb5b2c7f2274d8bb364b83ed8721a6b60a2c5e4765a5480f3a303751587"
     assert DATA["tree"] == "8c6b798b54bf8fca27fa1f3afd51896621b24fc9"
     assert DATA["commit"] == "fa433c12960ccd1f02b6daac2c9918ab97673022"
+    current = FILE.with_name("matrix-d34.json")
+    assert digest(current) == "72aa4246d274b82db8f2ba2f309eb7d99bffa989c35ded6f34df89f8c856d12a"
+    matrix = json.loads(current.read_bytes())
+    assert matrix["actual_git_revision"] == "c7e5663c553718f81328e42108cf388ac7cf07bf"
+    assert matrix["source_tree"] == "6b55cee8228233ee0e76b9e879975bb0a9be640d"
+    assert matrix["prior_sha256_lf"] == digest(FILE)
+    before, after = DATA["modules_sha256_lf"], matrix["modules_sha256_lf"]
+    assert before.keys() == after.keys()
+    assert {m for m in before if before[m] != after[m]} == {"domain/results/curves.py", "results_target_tools.py"}
+    for path, fingerprint in matrix["dependencies"].items():
+        assert digest(ROOT / path) == fingerprint
     for name in (
         "curve_target_tools.py",
         "domain/results/curves.py",
         "domain/results/ascii_forces.py",
         "gui_curves.py",
     ):
-        assert digest(ROOT / "src/ls_prepost_mcp" / name) == DATA["modules_sha256_lf"][name]
+        assert digest(ROOT / "src/ls_prepost_mcp" / name) == after[name]
     assert len({r["source_sha256"] for r in DATA["host"]}) == 5
     assert len({job for r in DATA["host"] for jobs in r["jobs"].values() for job in jobs}) == 20
     for row in DATA["host"]:
@@ -76,3 +87,46 @@ def test_xyplot_keeps_control_samples_and_all_endpoints_in_tolerance():
     assert [r["filtered_sha256"] for r in left["comparisons"]] == [
         r["filtered_sha256"] for r in right["comparisons"]
     ]
+
+
+def test_all_five_xyplot_builds_compare_against_fresh_host_samples_and_original_controls():
+    assert digest(FILE.with_name("comparison-d34.md")) == "c5d050b0dfca9a1ccac45d29979696be1265ae09a487b4af222f75665c713c7e"
+    current = json.loads(FILE.with_name("matrix-d34.json").read_bytes())
+    d14 = json.loads(FILE.with_name("matrix-d14.json").read_bytes())
+    host = json.loads(FILE.with_name("host-d34.json").read_bytes())
+    assert current["source_snapshot_sha256"] == host["source_snapshot_sha256"]
+    assert current["host_execution_tree"] == host["tree"]
+    jobs = {r["case"]: r["jobs"] for r in host["host"]}
+    original = {
+        (run["file_version"], x["case"], x["unit"], x["kind"], x["frequency"]): x
+        for run in DATA["native"] + d14["native"] for x in run["comparisons"]
+    }
+    assert len(original) == 80
+    versions = {f"4.{v}.0.1" for v in range(10, 15)}
+    assert len(current["native"]) == 10
+    assert {(r["file_version"], r["unit"]) for r in current["native"]} == {
+        (version, unit) for version in versions for unit in ("ms", "s")
+    }
+    hashes, echoes, keys, samples = set(), set(), set(), 0
+    previous_hashes = {x["engine_receipt_sha256"] for x in original.values() if "engine_receipt_sha256" in x}
+    for run in current["native"]:
+        build, profile = run["file_version"], run["profile"]
+        assert profile == ("full" if build in {"4.11.0.1", "4.13.0.1"} else "compact")
+        assert len(run["comparisons"]) == 8
+        for x in run["comparisons"]:
+            key = (build, x["case"], x["unit"], x["kind"], x["frequency"])
+            assert key not in keys and x["unit"] == run["unit"]
+            keys.add(key)
+            prior = original[key]
+            assert x["curve_job"] == jobs[x["case"]][profile][1] != prior["curve_job"]
+            for field in DATA["native"][0]["comparisons"][0].keys() - {"curve_job"}:
+                assert x[field] == prior[field]
+            assert x["graphics"] is False and x["returncode"] == 0 and x["pid"] > 0
+            assert x["mismatched"] == 0 and x["first_mismatch"] is None
+            assert 0 <= x["maximum_error_ratio"] <= 1 and 1 <= x["worst_sample"] <= x["samples"]
+            assert len(x["endpoint_errors"]) == 2 and x["samples"] == 1500
+            hashes.add(x["engine_receipt_sha256"])
+            echoes.add(x["command_echo_sha256"])
+            samples += x["samples"]
+    assert samples == 120_000 and keys == original.keys()
+    assert len(hashes) == len(echoes) == 80 and hashes.isdisjoint(previous_hashes)

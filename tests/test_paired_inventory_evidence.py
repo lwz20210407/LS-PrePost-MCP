@@ -18,7 +18,29 @@ def test_paired_model_and_two_host_profiles_are_explicit_and_bound():
     assert digest(path) == "5fe097143ef1490a4fda1074bbe2fa30bde6679056c725d653384ed36024bd03"
     record = json.loads(path.read_bytes())
     assert record["capture_tree"] == "45e5a6cdb8829a5540182a58584e55055439da2b"
-    for file, checksum in record["modules_sha256_lf"].items():
+    prior = record
+    path = FOLDER / "pair-geometry.json"
+    assert digest(path) == "b7a4e09d3d9b2d76b1465d3bcf182e562d8fcb5310bed7e441a4b9d422979c84"
+    record = json.loads(path.read_bytes())
+    assert record["capture_tree"] == "f3fdeb79e4812d94d75025cc13fa8c25a0e22401"
+    assert record["actual_revision"] == "b946e7b515ffe656b47f4b25f36d8f148b241640"
+    assert all(prior[k] == record[k] for k in ("inputs", "scope", "result", "reference"))
+    keys = ("result_info", "extract_field")
+    ids = [row[k]["job"] for data in (prior, record) for row in data["calls"] for k in keys]
+    assert len(set(ids)) == 8
+    assert {row["profile"] for row in prior["calls"]} == {"full", "compact"}
+    for row in prior["calls"]:
+        assert row["result_info"]["status"] == "partial" and row["extract_field"]["status"] == "succeeded"
+        assert all(re.fullmatch("[0-9a-f]{64}", row[k]["sha256"]) for k in keys)
+    before = prior["modules_sha256_lf"]
+    after = record["modules_sha256_lf"]
+    assert before.keys() == after.keys()
+    assert {file for file in before if after[file] != before[file]} == {
+        "src/ls_prepost_mcp/domain/model/geometry.py",
+        "src/ls_prepost_mcp/domain/results/lasso_backend.py",
+        "src/ls_prepost_mcp/result_overview.py",
+    }
+    for file, checksum in after.items():
         assert digest(ROOT / file) == checksum
     sources = record["inputs"]
     assert sources["all_published_d3plot_git_blobs_verified"] is True

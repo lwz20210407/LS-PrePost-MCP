@@ -7,7 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
 PRIOR = EV / "q03-automatic-layer/observations.json"
-RECEIPTS = PRIOR.with_name("observations-d23.json")
+PREVIOUS = PRIOR.with_name("observations-d23.json")
+RECEIPTS = PRIOR.with_name("observations-d34b.json")
 DATA = json.loads(RECEIPTS.read_bytes())
 INPUTS = json.loads((EV / "q02-fringe-display/titles.json").read_bytes())["sources"]
 
@@ -18,18 +19,27 @@ def digest(path):
 
 def test_automatic_tensor_receipts_are_bound_to_reader_and_native_sampling():
     assert digest(PRIOR) == "2d9777432ddbc2d06cfe8da31966d5ef84efcffad9a89c94f27de5f57bf1867b"
-    assert DATA["prior_receipts_sha256_lf"] == digest(PRIOR)
     prior = json.loads(PRIOR.read_bytes())
+    previous = json.loads(PREVIOUS.read_bytes())
     assert prior["tree"] == "02a7f72df8c384595825eb7d9de44cc3e5f028b4"
-    assert digest(RECEIPTS) == "00c4481b2948156f1f4d12b86ca31a67985e2cb9f9535300a2ea4ee0c449af07"
-    assert DATA["head"] == "76a39ca33175919c4687caa6ad59f5d7af8fdf6f"
-    assert DATA["tree"] == "adbb19e41120596e44ecde9ebf22973791783bca"
-    assert DATA["source_snapshot_sha256"] == "661546d1b1a26d7c31dd4fd0714c3be929608a397f340b525e379f302bf44638"
-    assert DATA["source_files"] == 1085
-    for old, current in zip(prior["runs"], DATA["runs"], strict=True):
-        assert old.keys() == current.keys()
-        assert {k for k in old if old[k] != current[k]} == {"job", "native_job"}
-    assert len({r[k] for results in (prior, DATA) for r in results["runs"] for k in ("job", "native_job")}) == 24
+    assert digest(PREVIOUS) == "00c4481b2948156f1f4d12b86ca31a67985e2cb9f9535300a2ea4ee0c449af07"
+    assert previous["head"] == "76a39ca33175919c4687caa6ad59f5d7af8fdf6f"
+    assert previous["tree"] == "adbb19e41120596e44ecde9ebf22973791783bca"
+    assert previous["source_snapshot_sha256"] == "661546d1b1a26d7c31dd4fd0714c3be929608a397f340b525e379f302bf44638"
+    assert previous["source_files"] == 1085
+    assert previous["prior_receipts_sha256_lf"] == digest(PRIOR)
+    assert DATA["prior_receipts_sha256_lf"] == digest(PREVIOUS)
+    assert digest(RECEIPTS) == "73548b65744cd60cc67f9e17d0ba6026abe86d4839233277317325b7bb6b35bc"
+    assert DATA["head"] == "b946e7b515ffe656b47f4b25f36d8f148b241640"
+    assert DATA["tree"] == "f3fdeb79e4812d94d75025cc13fa8c25a0e22401"
+    assert DATA["source_snapshot_sha256"] == "56e84cec7e53f2d1d6753b0d173b2165d2ae8b1bf536475063dc1daefbe1212b"
+    assert DATA["source_files"] == 1181
+    for history in (prior, previous):
+        for old, current in zip(history["runs"], DATA["runs"], strict=True):
+            assert old.keys() == current.keys()
+            assert {k for k in old if old[k] != current[k]} == {"job", "native_job"}
+    jobs = [r[k] for history in (prior, previous, DATA) for r in history["runs"] for k in ("job", "native_job")]
+    assert len(jobs) == len(set(jobs)) == 36
     assert DATA["modules_sha256_lf"].keys() == {
         "field_metrics_tools.py", "tensor_field.py", "fringe_sampling.py",
         "tensor_batches.py", "tensor_batch_shell.py",

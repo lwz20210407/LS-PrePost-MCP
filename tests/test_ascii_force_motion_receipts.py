@@ -47,3 +47,31 @@ def test_honeycomb_originals_both_profiles_and_all_csv_rows():
     assert len(jobs) == len(manifests) == 10 and rows == data["csv_rows_compared"] == 637676
     for a, b in zip(data["profiles"]["full"], data["profiles"]["compact"], strict=True):
         assert a["csv_sha256"] == b["csv_sha256"] and a["labels"] == b["labels"]
+
+
+def test_honeycomb_current_stdio_routing_keeps_every_real_row_and_column():
+    current = FOLDER / "routing.json"
+    assert digest(current) == "23c71652af35b588610922cd1ae59a6b3ec00edaafb102604e0c622ce29ebe1f"
+    assert digest(FOLDER / "routing.md") == "8d8b31ba487318591f7a37d3d291d628295f7e0c55d078bd804f7d3278e85d59"
+    new = json.loads(current.read_bytes())
+    old = json.loads((FOLDER / "observations.json").read_bytes())
+    assert new["actual_git_revision"] == "b946e7b515ffe656b47f4b25f36d8f148b241640"
+    assert new["source_count"] == 1181 and new["source_snapshot_sha256"] == "56e84cec7e53f2d1d6753b0d173b2165d2ae8b1bf536475063dc1daefbe1212b"
+    for key in ("tests", "native_executed", "working_tree_dirty", "source_revision", "source", "license",
+                "license_blob", "csv_rows_compared", "nodfor", "rbdout"):
+        assert new[key] == old[key]
+    modules = new["source_identity"]
+    assert set(modules) - set(old["source_identity"]) == {
+        f"src/ls_prepost_mcp/{name}.py" for name in ("server", "compact_server", "service", "core/contracts")
+    }
+    assert all(modules[k] == v for k, v in old["source_identity"].items())
+    for name, identity in modules.items():
+        assert digest(ROOT / name) == identity["sha256_lf"]
+    assert set(new["profiles"]) == {"full", "compact"}
+    for key, size in (("job_id", 32), ("manifest_sha256", 64)):
+        values = [item[key] for source in (old, new) for group in source["profiles"].values() for item in group]
+        assert len(values) == len(set(values)) == 20
+        assert all(re.fullmatch("[0-9a-f]{%d}" % size, value) for value in values)
+    for profile, records in new["profiles"].items():
+        for previous, current_item in zip(old["profiles"][profile], records, strict=True):
+            assert current_item == dict(previous, job_id=current_item["job_id"], manifest_sha256=current_item["manifest_sha256"])
