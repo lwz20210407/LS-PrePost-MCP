@@ -80,8 +80,33 @@ def test_single_check_energy_call_five_versions_cover_the_same_stored_channels()
     assert SINGLE["head"] == "a4f39922f9941ded1c950ecef9f7f10bb503c3af"
     assert SINGLE["tree"] == "0af9ed8c95a50739616dd7764bd89f04b687660f"
     assert SINGLE["reference_sha256_lf"] == digest(FILE)
-    for name, checksum in SINGLE["modules_sha256_lf"].items():
-        assert digest(ROOT / name) == checksum
+    path = EVIDENCE / "q12-sliding-ratio/direct.json"
+    assert digest(path) == "d9f35103df455bfae80f38d4bb26ef514376abdfdc063c89439a353005c24f6a"
+    replay = json.loads(path.read_bytes())
+    assert replay["head"] == "c7e5663c553718f81328e42108cf388ac7cf07bf"
+    assert replay["reference_sha256_lf"] == digest(FILE)
+    live = replay["modules_sha256_lf"]
+    before = SINGLE["modules_sha256_lf"]
+    assert len(live) == 15 and before.keys() < live.keys()
+    assert {k for k in before if before[k] != live[k]} == {"src/ls_prepost_mcp/energy_tools.py"}
+    for name, checksum in live.items():
+        assert digest(ROOT / name) == checksum, name
+    previous = {(row["version"], row["case"]): row for row in SINGLE["runs"]}
+    cases = replay["runs"]
+    assert len(cases) == 15 and set(previous) == {(r["version"], r["case"]) for r in cases}
+    assert len({k for r in cases + SINGLE["runs"] for k in (r["host_job"], r["child"])}) == 60
+    assert sum(r["samples"] for r in cases) == 116765
+    for row in cases:
+        old = previous[row["version"], row["case"]]
+        for key, value in old.items():
+            if key not in {"host_job", "child", "pid", "echo_sha256", "host_csv", "summary_sha256"}:
+                assert row[key] == value, key
+        assert row["pid"] > 0 and len(row["echo_sha256"]) == len(row["summary_sha256"]) == 64
+        metrics = row["series"]
+        assert metrics["prior_columns_sha256"] == old["host_csv"] and metrics["new_sha256"] == row["host_csv"]
+        expected = (87, 34) if row["case"] == "vtk" else (993, 8)
+        assert (metrics["defined"], metrics["missing"]["floor"]) == expected
+        assert metrics["nonzero"] == metrics["defined"] and metrics["maximum"] > 0
     runs = SINGLE["runs"]
     assert len(runs) == 15 and sum(r["samples"] for r in runs) == 116765
     assert len({k for r in runs for k in (r["host_job"], r["child"])}) == 30

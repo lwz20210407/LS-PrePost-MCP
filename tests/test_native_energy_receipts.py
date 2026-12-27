@@ -32,8 +32,34 @@ def test_q12_jobs_bind_current_code_and_all_known_owners():
     assert AFTER_ASCII["sources"] == GUARDED["sources"]
     before, after = GUARDED["modules_sha256_lf"], AFTER_ASCII["modules_sha256_lf"]
     assert before.keys() == after.keys() and {k for k in before if before[k] != after[k]} == {"energy_tools.py"}
-    for name in ("energy_tools.py", "native_energy.py", "native_energy_scl.py", "native_binout_scl.py"):
-        assert digest(ROOT / "src/ls_prepost_mcp" / name) == after[name]
+    path = EVIDENCE.parent / "q12-sliding-ratio/binary.json"
+    assert digest(path) == "d8da5bd8da289b59f40e3919adbd9da33c421383adaf7aae646e607672c7074a"
+    replay = json.loads(path.read_bytes())
+    assert replay["head"] == "c7e5663c553718f81328e42108cf388ac7cf07bf"
+    assert replay["sources"] == AFTER_ASCII["sources"] and replay["previous_sha256_lf"] == digest(CURRENT)
+    live = replay["modules_sha256_lf"]
+    assert live.keys() == after.keys()
+    assert {k for k in live if live[k] != after[k]} == {
+        "energy_tools.py", "domain/results/energy.py", "domain/results/mpp_shards.py",
+    }
+    for name, checksum in live.items():
+        assert digest(ROOT / "src/ls_prepost_mcp" / name) == checksum, name
+    runs = replay["runs"]
+    assert len(runs) == 4 and sum(r["native"]["jobs"][0]["samples"] for r in runs) == 105524
+    assert sum(r["series"]["part_rows"] for r in runs) == 16576
+    jobs = {j for r in runs + AFTER_ASCII["runs"] for j in (r["job"], r["native"]["jobs"][0]["job_id"])}
+    assert len(jobs) == 16
+    for archived, fresh in zip(AFTER_ASCII["runs"], runs, strict=True):
+        for key in ("case", "profile", "parameters", "status", "verdict", "exact_f32_after_conversion", "max_abs_error"):
+            assert archived[key] == fresh[key]
+        a, b = archived["native"]["jobs"][0], fresh["native"]["jobs"][0]
+        assert all(b[k] == v for k, v in a.items() if k not in {"job_id", "script_sha256"})
+        metrics = fresh["series"]
+        assert archived["artifacts"]["part_energy.csv"] == fresh["artifacts"]["part_energy.csv"]
+        assert archived["artifacts"]["energy_balance.csv"] == metrics["prior_columns_sha256"]
+        assert metrics["new_sha256"] == fresh["artifacts"]["energy_balance.csv"]
+        expected = (161, 0, 0) if fresh["case"] == "heart" else (988, 967, 12)
+        assert (metrics["defined"], metrics["nonzero"], metrics["missing"]["floor"]) == expected
     bolt = DATA["sources"]["bolt"]
     assert set(bolt["sha256"]) == {"binout0000", "binout0004", "binout0005", "binout0007"}
     assert bolt["requested_file"] == "binout0004" and set(bolt["shard_owners"].values()) == {"binout0000"}
