@@ -89,6 +89,19 @@ class Sliding(Contact):
     params: Friction
 
 
+Switch = Annotated[int, Field(ge=0, le=1)]
+
+
+class ErosionOptions(Friction):
+    isym: Switch | Omitted = Field(default_factory=_omitted)
+    erosop: Switch | Omitted = Field(default_factory=_omitted)
+    iadj: Switch | Omitted = Field(default_factory=_omitted)
+
+
+class Eroding(Sliding):
+    params: ErosionOptions
+
+
 class Single(Contact):
     a: PartSide | Shells | Literal["all"] = Field(description="Single surface. Omit side B.")
     params: Friction
@@ -108,7 +121,7 @@ class NodeToSurface(Contact):
 TYPES = {
     "automatic_surface_to_surface": (Sliding, "自动面面接触"),
     "automatic_single_surface": (Single, "自动单面接触"),
-    "eroding_surface_to_surface": (Sliding, "侵蚀面面接触"),
+    "eroding_surface_to_surface": (Eroding, "侵蚀面面接触"),
     "tied_surface_to_surface_offset": (Tied, "偏置绑定面面接触"),
     "automatic_nodes_to_surface": (NodeToSurface, "自动点面接触"),
 }
@@ -163,6 +176,8 @@ def run(service, reference, parameters, model, file_type, session_id, launch_mod
         raise ValueError("Expected finite contact parameters within 1 MiB") from exc
     values = TYPES[key][0].model_validate(parameters).model_dump(exclude_none=True)
     for field, number in values.get("params", {}).items():
+        if field in ("isym", "erosop", "iadj"):
+            continue  # Strict integer switches, not floating-point friction coefficients.
         # Check the original JSON number too. Binary64 conversion can silently
         # change a large integer before the fixed-width formatter ever sees it.
         if number != parameters["params"][field] or not format_value(number, 10, "float")[1]:
