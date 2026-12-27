@@ -236,7 +236,11 @@ def _target_fields(edit: dict, allowed: set[str] | None = None) -> None:
 
 
 def _create_set(deck: KeywordDeck, edit: dict) -> Change:
-    """``{"op": "create_set", "kind": ..., "ids": [...] | "select": {...} | "selector": {...}, "sid"?, ...}``."""
+    """Create a set by ids, geometric select, or a Selector.
+
+    For segment sets a reference node Selector keeps complete faces of the solid
+    assembly exterior. A Part boundary shared by two solids remains internal.
+    """
     kind = edit["kind"]
     representation = edit.get("representation", "list")
     if representation != "list":
@@ -258,9 +262,14 @@ def _create_set(deck: KeywordDeck, edit: dict) -> Change:
         raise FieldError("ranges/set_ids require an explicit compact node-set representation")
     _target_fields(edit, {"kind", "representation", "sid", "title", "file"})
     if "selector" in edit:
-        if kind not in ("node", "shell", "solid", "part"):
+        if kind == "segment":
+            nodes = np.asarray(_selected(deck, edit["selector"], "node"), dtype=np.int64)
+            faces = geometry.exterior_segments(deck)
+            items = faces[np.isin(faces, nodes).all(axis=1)].tolist()
+        elif kind in ("node", "shell", "solid", "part"):
+            items = _selected(deck, edit["selector"], kind)
+        else:
             raise FieldError(f"A Selector cannot define a {kind} set; give ids or select")
-        items = _selected(deck, edit["selector"], kind)
     elif "ids" in edit:
         items = edit["ids"]
     else:
