@@ -108,7 +108,10 @@ def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
     native_log = index["previous_current_before_mesh_identity"]["P05"]
     assert native_log["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-native-log/evidence.json"
     assert current["path"] != native_log["path"]
-    for selection in (previous, calibrated, prior, automation, native_log, current):
+    mesh = index["previous_current_before_native_contact"]["P05"]
+    assert mesh["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-mesh-identity/evidence.json"
+    assert current["path"] != mesh["path"]
+    for selection in (previous, calibrated, prior, automation, native_log, mesh, current):
         path = ROOT / selection["path"]
         assert path.resolve().is_relative_to((ROOT / "docs/decisions/evidence").resolve())
         raw = path.read_bytes().replace(b"\r\n", b"\n")
@@ -135,7 +138,10 @@ def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
         if selection == native_log:
             assert data["previous_current"] == automation
             assert data["calibration_history"] == prior_calibration
-    assert data["previous_current"] == native_log
+        if selection == mesh:
+            assert data["previous_current"] == native_log
+            assert data["calibration_history"] == prior_calibration
+    assert data["previous_current"] == mesh
     assert data["calibration_history"] == prior_calibration
     history = data["calibration_history"]
     assert history["status"] == "failed" and history["current_context_native_jobs"] == 0
