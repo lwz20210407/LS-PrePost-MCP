@@ -7,6 +7,7 @@ from pydantic import StrictFloat
 from .core.contracts import Artifact, CheckResult, JobResult
 from .fringe_tools import FringeTools
 from .jobs import fingerprint, now
+from .movie_tools import MovieTools
 from .native import commands as nc
 from .view_state import VIEW_FRAME, PresetBinding, ViewRequest, load_preset, preset_path, save_preset
 
@@ -24,7 +25,7 @@ def _artifact(item):
                     verification="verified")
 
 
-class ViewTools(FringeTools):
+class ViewTools(FringeTools, MovieTools):
     def _view_presets(self):
         return self.settings.workspace / "view_presets"
 
