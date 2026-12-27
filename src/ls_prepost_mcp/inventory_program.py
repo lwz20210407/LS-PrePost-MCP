@@ -8,6 +8,7 @@ from .core.native_log import decode_with_info
 from .fringe_validation import artifact_paths, confirm_staging, digest, require
 from .jobs import fingerprint
 from .native import commands as nc
+from .native.versions import requires_scl_part_titles
 from .program_bundle import identity, python_wrapper
 
 OUTPUTS = [{"name": "inventory.json", "kind": "json"}]
@@ -77,7 +78,7 @@ SCRIPT = _HEAD + _TITLES + _STATE
 
 
 def for_version(version):
-    if inventory_titles.legacy(version):
+    if requires_scl_part_titles(version):
         return _HEAD + inventory_titles.READ_TITLES + _STATE
     return SCRIPT
 
@@ -134,7 +135,7 @@ def observe(job, workspace, executable, version, config, snapshot, request):
                 nc.run_script("complete.scl", "scl"), "exit"]
     nested = []
     title_source = "DataCenter.part_name_by_user_id"
-    if inventory_titles.legacy(version):
+    if requires_scl_part_titles(version):
         nested = [nc.run_script("titles.scl", "scl")]
         require("parts" not in observed and read("titles.scl") == inventory_titles.SCL.encode("ascii")
                 and (folder / "titles.tsv").stat().st_size <= 2 * 1024 * 1024,

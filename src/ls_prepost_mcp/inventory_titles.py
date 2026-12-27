@@ -39,10 +39,6 @@ out["part_registry"] = pids
 '''
 
 
-def legacy(version):
-    return version in ("4.10.0.1", "4.11.0.1", "4.12.0.1")
-
-
 def parse(raw, registry, count):
     """Use the independent DataCenter user registry. Never assign titles by registry position."""
     require(type(count) is int and 1 <= count <= 10000 and type(registry) is list

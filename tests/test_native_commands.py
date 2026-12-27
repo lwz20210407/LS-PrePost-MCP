@@ -283,6 +283,15 @@ def test_runtime_version_comparisons_stay_in_capability_table():
     assert offenders == []
 
 
+@pytest.mark.parametrize("resource, expected", [
+    ("4.10.0.1", True), ("4.11.0.1", True), ("4.12.0.1", True),
+    ("4.13.0.1", False), ("4.14.0.1", False), ("4.12", False),
+    ("4.10.0.2", False), (None, False),
+])
+def test_part_title_reader_uses_the_calibrated_file_resources_only(resource, expected):
+    assert nv.requires_scl_part_titles(resource) is expected
+
+
 @pytest.mark.parametrize("path,expected", [
     ("/installed/lsprepost4.13.exe", "4.13"),
     ("/Ansys/LS-PrePost-2026R1[4.13]/lsprepost.exe", "4.13"),

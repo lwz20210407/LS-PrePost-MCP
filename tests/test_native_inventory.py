@@ -135,7 +135,7 @@ def _simulate(service, cfg, exe, source, monkeypatch, fault, *, language, code, 
     cfile = folder/"commands.cfile"
     cfile.write_text("\n".join(commands), encoding="utf8")
     echo = [nc.run_script(cfile, "cfile", style="native"), *commands[:3], "state 3", *commands[3:]]
-    if inventory_titles.legacy(version) and fault != "missing_echo":
+    if versions.requires_scl_part_titles(version) and fault != "missing_echo":
         echo.insert(4, 'runscript "titles.scl"')
     for name in ("native-echo.log", "lspost.msg"):
         (folder/name).write_text("\n".join(echo), encoding="utf8")
