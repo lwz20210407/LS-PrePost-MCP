@@ -116,14 +116,24 @@ def _csv(rows):
 
 def _measurement(root, path, params, expected, native):
     _owned(root, path)
-    _require(path.is_file() and 0 < path.stat().st_size <= 4096, "Missing or excessive measurement")
-    header, row = csv.reader(path.read_text(encoding="ascii").splitlines(), strict=True)
-    _require(header == [*IDS, *COLUMNS] and row[:2] == [str(params[key]) for key in IDS],
-             "Measurement columns or IDs changed")
-    values = list(map(float, row[2:]))
+    artifact = path.relative_to(root).as_posix()
+    _require(path.is_file(), f"Missing measurement in {artifact}")
+    with path.open("rb") as stream:
+        raw = stream.read(4097)
+    _require(0 < len(raw) <= 4096, f"Missing or excessive measurement in {artifact}")
+    try:
+        header, row = csv.reader(raw.decode("ascii").splitlines(), strict=True)
+    except (ValueError, csv.Error) as exc:
+        raise ValueError(f"Expected one ASCII CSV header and one data row in {artifact}") from exc
+    _require(header == [*IDS, *COLUMNS] and len(row) == len(header) and row[:2] == [str(params[key]) for key in IDS],
+             f"Measurement columns or IDs changed in {artifact}")
+    try:
+        values = list(map(float, row[2:]))
+    except ValueError as exc:
+        raise ValueError(f"Non-numeric measurement in {artifact}") from exc
     _require(all(math.isclose(x, y, rel_tol=1e-6 if native else 0)
-                 for x, y in zip(values, expected, strict=True)), "Measurement differs from keyword geometry")
-    return dict(artifact=str(path.relative_to(root).as_posix()), sha256=_digest(path),
+                 for x, y in zip(values, expected, strict=True)), f"Measurement differs from keyword geometry in {artifact}")
+    return dict(artifact=artifact, sha256=hashlib.sha256(raw).hexdigest(),
                 values=dict(zip(COLUMNS, values, strict=True)))
 
 
@@ -311,13 +321,17 @@ def _restore(service, directory, plan, nodes, template, manifest):
     for i, case in enumerate(plan["cases"]):
         case_dir = _owned(directory, directory / f"c{i:02}")
         receipt = _owned(directory, case_dir / "case.json")
+        location = f"Sweep case {case['id']} ({case_dir.name}/case.json)"
         if i in committed:
-            _require(receipt.is_file() and _digest(receipt) == committed[i][0], "Completed receipt changed")
+            _require(receipt.is_file() and _digest(receipt) == committed[i][0], f"{location}: Completed receipt changed")
         if receipt.is_file():
-            row = _read(directory, receipt)
-            if i in committed:
-                _require(_hash(row) == _hash(committed[i][1]), "Receipt differs from published checkpoint")
-            _validate_terminal(service, case_dir, plan, nodes, template, case, row)
+            try:
+                row = _read(directory, receipt)
+                if i in committed:
+                    _require(_hash(row) == _hash(committed[i][1]), "Receipt differs from published checkpoint")
+                _validate_terminal(service, case_dir, plan, nodes, template, case, row)
+            except (ValueError, TypeError, KeyError, csv.Error) as exc:
+                raise ValueError(f"{location} failed verification on resume: {exc}") from exc
         else:
             if case_dir.exists():
                 _require(case_dir.is_dir(), "Invalid sweep case directory")
@@ -391,6 +405,122 @@ def _final_receipts(service, directory, manifest, plan, rows, nodes, template):
     return verified
 
 
+def _publication_files(directory, plan, rows, receipts):
+    """Only the receipts, input snapshots and files referenced by terminal rows."""
+    velocity = plan["recipe"] == velocity_sweep.RECIPE
+    if velocity:
+        for name, digest in plan["files"].items():
+            yield directory / "inputs" / name, digest
+    else:
+        yield directory / "model.k", plan["model_sha256"]
+    for i, row in enumerate(rows):
+        if row["status"] == "pending":
+            continue
+        case = directory / f"c{i:02}"
+        yield case / "case.json", receipts[str(i)]
+        if row["status"] != "succeeded":
+            continue
+        if velocity:
+            folder = (directory / row["artifact"]).parent
+            for name, digest in plan["files"].items():
+                path = folder / name
+                yield path, row["edited_sha256"] if path == directory / row["edited_file"] else digest
+        else:
+            yield directory / row["artifact"], row["sha256"]
+        if "job_id" in row:
+            job = case / "jobs" / row["job_id"]
+            yield job / "job.json", row["job_sha256"]
+            if not velocity:
+                yield job / "input_data", plan["model_sha256"]
+                yield job / "recipe-result.json", row["receipt_sha256"]
+                yield job / "program.scl", row["bundle_sha256"]
+
+
+def _stamp(path):
+    stat = path.stat()
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
+
+
+def _check_products(directory, plan, rows, receipts):
+    checked = {}
+    for path, digest in _publication_files(directory, plan, rows, receipts):
+        relative = path.relative_to(directory)
+        name = relative.parts[0]
+        prefix = f"Sweep case {rows[int(name[1:])]['id']}: " if re.fullmatch(r"c\d\d", name) else ""
+        message = f"{prefix}{relative.as_posix()} changed before publication"
+        try:
+            stamp = _stamp(_owned(directory, path))
+            _require(stamp[2] <= 16 * 1024**2 and _digest(path) == digest and _stamp(path) == stamp, message)
+        except OSError as exc:
+            raise ValueError(message) from exc
+        checked[path] = stamp, message
+    return checked
+
+
+def _matches(path, data):
+    return path.is_file() and path.stat().st_size == len(data) and path.read_bytes() == data
+
+
+def _rollback(directory, manifest, written, products, error):
+    # Never overwrite another writer's revision or undo a completed manifest.
+    try:
+        if not written or _hash(_read(directory, directory / "job.json")) != _hash(manifest):
+            return
+    except (ValueError, OSError) as exc:
+        error.add_note(f"Sweep rollback could not confirm the previous checkpoint: {exc}")
+        return
+    for path, prior in reversed(written):
+        try:
+            if not _matches(_owned(directory, path), products[path]):
+                continue
+            if prior is None:
+                path.unlink()
+            else:
+                previous, times = prior
+                atomic_write(path, previous)
+                os.utime(path, ns=times)
+        except (ValueError, OSError) as exc:
+            error.add_note(f"Sweep aggregate rollback failed for {path.name}: {exc}")
+
+
+def _commit(directory, plan, rows, receipts, products, manifest, replacement):
+    """One bounded digest pass, then a metadata check before the manifest commit.
+
+    The sweep lock serializes our writers. External writers can still change a file
+    after its last check. An abrupt process exit can leave uncommitted aggregates.
+    """
+    checkpoint = directory / "job.json"
+    changes = {}
+    for path, raw in products.items():
+        prior = None
+        if path.exists():
+            info = path.stat()
+            _require(path.is_file() and info.st_size <= 8 * 1024**2, "Invalid sweep aggregate")
+            previous = path.read_bytes()
+            if previous == raw:
+                continue
+            prior = (previous, (info.st_atime_ns, info.st_mtime_ns))
+        changes[path] = prior
+
+    checked = _check_products(directory, plan, rows, receipts)
+    _require(_hash(_read(directory, checkpoint)) == _hash(manifest), "Sweep checkpoint changed before publication")
+    written = []
+    try:
+        for path, prior in changes.items():
+            written.append((path, prior))
+            atomic_write(_owned(directory, path), products[path])
+        for path, raw in products.items():
+            _require(_matches(_owned(directory, path), raw), "Sweep artifact readback failed")
+        for path, (stamp, message) in checked.items():
+            _require(path.is_file() and _stamp(path) == stamp, message)
+        _require(_hash(_read(directory, checkpoint)) == _hash(manifest), "Sweep checkpoint changed before publication")
+        if replacement is not None:
+            atomic_json(checkpoint, replacement)
+    except BaseException as error:
+        _rollback(directory, manifest, written, products, error)
+        raise
+
+
 def _publish(directory, manifest, plan, rows, receipts):
     velocity = plan["recipe"] == velocity_sweep.RECIPE
     columns = (["part_id", "vz", "status", "written_vz", "edited_file", "line", "edited_sha256", "files_sha256"]
@@ -403,13 +533,12 @@ def _publish(directory, manifest, plan, rows, receipts):
                       model_sha256=plan["model_sha256"], plan_sha256=plan_hash)
         summary.append([fields.get(k, "") for k in keys])
     artifacts = []
+    products = {}
     chart = "velocity.svg" if velocity else "distance.svg"
     for name, content, kind in (("summary.csv", _csv(summary), "csv"), (chart, _plot(rows, velocity=velocity), "svg")):
         path = _owned(directory, directory / name)
-        if not path.is_file() or path.stat().st_size != len(content) or path.read_bytes() != content:
-            atomic_write(path, content)
-        _require(path.read_bytes() == content, "Sweep artifact readback failed")
-        artifacts.append(dict(path=str(path), kind=kind, size_bytes=len(content), sha256=_digest(path),
+        products[path] = content
+        artifacts.append(dict(path=str(path), kind=kind, size_bytes=len(content), sha256=hashlib.sha256(content).hexdigest(),
                               verification="verified"))
     counts = dict(Counter(row["status"] for row in rows))
     status = _status(counts, len(rows))
@@ -424,9 +553,10 @@ def _publish(directory, manifest, plan, rows, receipts):
         artifacts=artifacts, warnings=[message] if status == "partial" else [],
         error=dict(message="All sweep cases failed; inspect data.cases") if status == "failed" else None,
     ).model_dump(mode="json", exclude={"comparison_data"})
+    replacement = None
     if manifest.get("receipts") != receipts or any(manifest.get(k) != v for k, v in result.items()):
-        manifest.update(result, finished_at=now(), receipts=receipts)
-        atomic_json(directory / "job.json", manifest)
+        replacement = {**manifest, **result, "finished_at": now(), "receipts": receipts}
+    _commit(directory, plan, rows, receipts, products, manifest, replacement)
     return result
 
 

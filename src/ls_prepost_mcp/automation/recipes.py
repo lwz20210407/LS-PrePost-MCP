@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import re
+import warnings
 from pathlib import Path
 from typing import Literal
 
@@ -155,6 +156,47 @@ def _check_recipe_mode(recipe, installed, launch_mode):
     raise ValueError(message)
 
 
+def _requested_yaml(path, key):
+    """Recover identity for diagnostics only. Never use a damaged definition for execution."""
+    if key == "recorded_" + path.parent.name:
+        return True
+    if not re.fullmatch(r"[a-z][a-z0-9_-]{0,79}", key):
+        return False
+    # A migrated folder may have any name. The sidecar retains its ID even if
+    # recipe.yaml is truncated. Only inspect small local files in this folder.
+    for source, field in ((path, "id"), (path.with_name("migration.json"), "recipe_id")):
+        try:
+            if source.resolve(strict=True) != source or not source.is_file():
+                continue
+            with source.open("rb") as stream:
+                raw = stream.read(1024**2 + 1)
+            if len(raw) > 1024**2:
+                continue
+            text = raw.decode("utf-8-sig")
+            try:
+                data = yaml.safe_load(text) if source == path else json.loads(text)
+            except (yaml.YAMLError, ValueError):
+                # Preserve a generated top-level ID when a later line is partial.
+                if re.search(rf"(?m)^{field}:[ \t]+{re.escape(key)}[ \t]*\r?$", text):
+                    return True
+                continue
+            if isinstance(data, dict) and data.get(field) == key:
+                return True
+        except (OSError, UnicodeError, RuntimeError):
+            continue
+    return False
+
+
+def _candidate_issue(path, error, requested):
+    # Parser errors may quote private input lines. Share only a workspace-relative
+    # file name and error class in MCP results and logs.
+    location = path.relative_to(path.parent.parent).as_posix()
+    diagnosis = f"jobs/{location} ({type(error).__name__})"
+    if requested:
+        raise ValueError(f"Cannot read requested recipe candidate {diagnosis}") from error
+    return diagnosis
+
+
 class RecipeTools:
     def find_recipe(self, query: str = "", task_id: str | None = None, channel: str | None = None, limit: StrictInt = 20,
                     include_candidates: bool = False) -> list[dict]:
@@ -176,7 +218,9 @@ class RecipeTools:
         generated = re.fullmatch(r"(?:recorded_[a-f0-9]{32}|legacy_[a-f0-9]{20}|user-[a-f0-9]{32})", key)
         wanted = set(terms(query))
         hits = []
+        skipped = []
         paths = list(ROOT.glob("*/recipe.yaml"))
+        bundled_key = any(item.parent.name == key for item in paths)
         if include_candidates:
             paths += list(self.jobs.root.glob("*/recipe.yaml"))
         for path in sorted(paths):
@@ -184,7 +228,14 @@ class RecipeTools:
                 key.startswith("recorded_") and key != "recorded_" + path.parent.name
             )):
                 continue
-            recipe, _, _, _ = load_recipe(path)
+            try:
+                recipe, _, _, _ = load_recipe(path)
+            except (OSError, ValueError, yaml.YAMLError, RecursionError) as exc:
+                if path.is_relative_to(ROOT):
+                    raise
+                # A damaged user copy cannot mask a bundled ID of the same name.
+                skipped.append(_candidate_issue(path, exc, not bundled_key and _requested_yaml(path, key)))
+                continue
             if generated and key != recipe.id:
                 continue
             verified = path.is_relative_to(ROOT) and bool(recipe.versions_verified and recipe.l2_case)
@@ -219,7 +270,13 @@ class RecipeTools:
                 identifier = "user-" + path.parent.name
                 if generated and key != identifier:
                     continue
-                definition = load_legacy(path)
+                try:
+                    definition = load_legacy(path)
+                    if not isinstance(definition["name"], str) or definition["language"] not in LANGUAGES:
+                        raise ValueError("Invalid legacy metadata")
+                except (OSError, ValueError, KeyError, AttributeError, TypeError, OverflowError, RecursionError) as exc:
+                    skipped.append(_candidate_issue(path, exc, key == identifier))
+                    continue
                 if task_id and task_id != "A08" or channel and channel != definition["language"]:
                     continue
                 score = len(wanted & set(terms(definition["name"] + " legacy JSON template")))
@@ -231,7 +288,15 @@ class RecipeTools:
                                         channel=definition["language"],reference=str(path),tier="candidate",
                                         parameters=definition["defaults"],outputs=definition["outputs"],
                                         versions_verified=[],l2_case=None)))
-        return [row for _,row in sorted(hits,key=lambda item:(-item[0],item[1]["id"]))[:limit]]
+        rows = [row for _,row in sorted(hits,key=lambda item:(-item[0],item[1]["id"]))[:limit]]
+        if skipped:
+            message = f"Skipped {len(skipped)} unreadable workspace recipe(s). " + " | ".join(skipped[:5])
+            if not rows:
+                # An empty list would incorrectly suggest that every candidate was searched.
+                raise ValueError("Recipe search is incomplete. " + message)
+            warnings.warn(message, RuntimeWarning, stacklevel=2)
+            rows[0] = dict(rows[0], discovery_warnings=[message])
+        return rows
 
     def run_recipe(self, recipe: str, parameters: dict | None = None, model: str | None = None,
                    file_type: Literal["keyword", "d3plot"] = "keyword", session_id: str | None = None,
