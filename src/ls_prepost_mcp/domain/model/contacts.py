@@ -11,6 +11,7 @@ other field keeps the LS-DYNA default unless given.
 from __future__ import annotations
 
 from collections.abc import Mapping
+from contextlib import contextmanager
 from copy import copy
 from dataclasses import replace
 from typing import TYPE_CHECKING
@@ -200,12 +201,35 @@ def _plan_side(deck: KeywordDeck, spec: object, allowed: set[str], label: str, r
     return kind, value
 
 
-def _allocate(deck: KeywordDeck, planned: tuple[str, int | list], label: str, created: list[dict]) -> tuple[int, int]:
+@contextmanager
+def _contact_insertions(deck: KeywordDeck, target: SourceFile):
+    """Restore only the insertion site if a side set, card or heading fails verification."""
+    # KeywordDeck.insert appends before *END and may terminate a preceding
+    # line. No existing block is otherwise modified during this transaction.
+    blocks = target.blocks[:]
+    end = next((i for i, block in enumerate(blocks) if block.name == "*END"), len(blocks))
+    previous = blocks[end - 1].lines if end else []
+    last_line = previous[-1] if previous else None
+    start = len(deck.changes)
+    try:
+        yield
+    except Exception:
+        target.blocks[:] = blocks
+        if last_line is not None:
+            previous[-1] = last_line
+        target.invalidate_line_numbers()
+        del deck.changes[start:]
+        deck._layouts.clear()
+        raise
+
+
+def _allocate(deck: KeywordDeck, planned: tuple[str, int | list], label: str, created: list[dict],
+              *, file: SourceFile | None = None) -> tuple[int, int]:
     kind, value = planned
     if kind == "all":
         return 0, 5
     if isinstance(value, list):
-        value = sets.create_set(deck, kind.removesuffix("_set"), value)[0]
+        value = sets.create_set(deck, kind.removesuffix("_set"), value, file=file)[0]
         created.append({"side": label, "kind": kind, "id": value})
     return value, SIDE_TYPES[kind]
 
@@ -331,19 +355,21 @@ def add_contact(deck: KeywordDeck, recipe: str, a: object, b: object = None, *, 
     plan_a = _plan_side(deck, a, allowed_a, "A", report)
     plan_b = _plan_side(deck, b, allowed_b, "B", report) if allowed_b is not None else None
     created: list[dict] = []
-    fields = dict(values)
-    fields[side_a], fields[type_a] = _allocate(deck, plan_a, "A", created)
-    if plan_b is not None:
-        fields[side_b], fields[type_b] = _allocate(deck, plan_b, "B", created)
-    # PyDYNA emits characters, while a keyword file holds one byte per slot.
-    # Route multilingual titles through KeywordDeck's target-file encoder.
-    encoded_title = bool(title and not title.isascii())
-    if cid is not None:
-        heading = "" if encoded_title else title or ""
-        keyword, fields = keyword + "_ID", {"cid": cid, "heading": heading, **fields}
-    block = insert_card(deck, keyword, fields, file=file)[0]
-    if encoded_title:
-        deck.set(block, "heading", title)
+    target = file or deck.main
+    with _contact_insertions(deck, target):
+        fields = dict(values)
+        fields[side_a], fields[type_a] = _allocate(deck, plan_a, "A", created, file=target)
+        if plan_b is not None:
+            fields[side_b], fields[type_b] = _allocate(deck, plan_b, "B", created, file=target)
+        # PyDYNA emits characters, while a keyword file holds one byte per slot.
+        # Route multilingual titles through KeywordDeck's target-file encoder.
+        encoded_title = bool(title and not title.isascii())
+        if cid is not None:
+            heading = "" if encoded_title else title or ""
+            keyword, fields = keyword + "_ID", {"cid": cid, "heading": heading, **fields}
+        block = insert_card(deck, keyword, fields, file=target)[0]
+        if encoded_title:
+            deck.set(block, "heading", title)
     return {"keyword": keyword, "file": str(block.file.path), "line": block.line_number, "created_sets": created,
             "sides": {"a": [fields[side_a], fields[type_a]],
                       "b": [fields[side_b], fields[type_b]] if allowed_b is not None else None}}
