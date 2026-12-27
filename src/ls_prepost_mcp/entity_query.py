@@ -102,6 +102,20 @@ def _endpoint_table(deck, info, definitions, node_ids, family):
     return table[:, 0], table[:, 1], table[:, 2:]
 
 
+def _check_part_scope(predicate, definitions):
+    """Check every Part operand before projection to nodes can discard unknown IDs."""
+    pending = [predicate]
+    while pending:
+        current = pending.pop()
+        if current.kind == "boolean":
+            pending.extend(current.operands)
+        elif current.kind in ("parts", "surface"):
+            ids = current.part_ids if current.kind == "surface" else current.ids
+            missing = sorted(set(ids).difference(definitions))
+            if missing:
+                raise ValueError(f"Part IDs not defined in the keyword model: {missing[:10]}")
+
+
 def _part_node_filter(deck, predicate, tables):
     """Keep read-only Part filters and ownership rows on the same verified connectivity.
 
@@ -289,6 +303,7 @@ def query_entities(service, path, selector, source_kind, state, quantity, units,
                 shell_conn, triangular_shells = geometry._shell_corners(shell_conn)
                 tables["shell"] = shell_ids, shell_parts, shell_conn
                 definitions = {int(row["pid"]): row for row in keyword_part_rows(deck, info)}
+                _check_part_scope(chosen.predicate, definitions)
                 omitted = {
                     name for name in info["summary"]["keywords"]
                     if name.startswith("*ELEMENT_") and not name.startswith(("*ELEMENT_SOLID", "*ELEMENT_SHELL"))
