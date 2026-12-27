@@ -4,8 +4,10 @@ import json
 import re
 from pathlib import Path
 
+from tests.version_policy_evidence import assert_version_extension
+
 ROOT = Path(__file__).resolve().parents[1]
-RECORD = ROOT / "docs/decisions/evidence/p11-save-stdio/observations.json"
+RECORD = ROOT / "docs/decisions/evidence/p11-save-stdio/assembly-entry.json"
 BUILDS = {f"4.{n}.0.1" for n in range(10, 15)}
 TOOLS = {"compact": "lspp_run_operation", "full": "save_model"}
 TYPOS = ["expected_count", "expected_part_id", "output_dir"]
@@ -15,17 +17,23 @@ PARTS = [10, 20, 100]
 
 def read():
     blob = RECORD.read_bytes().replace(b"\r\n", b"\n")
-    assert hashlib.sha256(blob).hexdigest() == "c41a0991821ece0a020ecccf3f7fc2c52b0595a0f780a7444fda766b5da7e3f5"
+    assert hashlib.sha256(blob).hexdigest() == "c5a2a44535c0501cacc45aa5ff8fafbb70d33ed8fcae7b97aa4113ea9bb62a8d"
     return json.loads(blob)
 
 
 def test_save_model_stdio_five_builds_bind_source_and_preserve_previous_failure():
     record = read()
-    assert record["actual_git_revision"] == "b946e7b515ffe656b47f4b25f36d8f148b241640"
-    assert record["source_tree"] == "f3fdeb79e4812d94d75025cc13fa8c25a0e22401"
-    assert record["source_count"] == 1181
+    assert record["actual_git_revision"] == "565bf203fb9d52a31c2a74469a995b75749d2b52"
+    assert record["source_tree"] == "1b8766b823bb8d0c540e29963d7f20186c2da3e8"
+    assert record["source_count"] == 1226
+    assert record["source_snapshot_sha256"] == "1c7846ba41f1a3025375a80cb9d035d254c9bf37e3156708bb9abc7cdcbbeaf4"
     assert len(record["source_identity"]) == 14
+    # The calibrated G01 guard was appended after this five-build capture.
+    policy = "src/ls_prepost_mcp/native/versions.py"
+    assert_version_extension(ROOT / policy, record["source_identity"][policy])
     for path, checksum in record["source_identity"].items():
+        if path == policy:
+            continue
         content = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
         assert hashlib.sha256(content).hexdigest() == checksum, path
     prior = record["prior"]
@@ -99,18 +107,25 @@ def test_before_and_after_model_check_change_are_separate_equivalent_runs():
     before = RECORD.with_name("pre-model-check.json").read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(before).hexdigest() == "717e804d2b743e3a2d64c1d30ffce8e10c4751846904e09d8ded2826115e15f1"
     old, new = json.loads(before), read()
+    previous = RECORD.with_name("observations.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(previous).hexdigest() == "c41a0991821ece0a020ecccf3f7fc2c52b0595a0f780a7444fda766b5da7e3f5"
+    last = json.loads(previous)
+    assert last["actual_git_revision"] == "b946e7b515ffe656b47f4b25f36d8f148b241640"
+    assert last["source_tree"] == "f3fdeb79e4812d94d75025cc13fa8c25a0e22401"
+    assert last["source_count"] == 1181
     assert old["actual_git_revision"] == "c7e5663c553718f81328e42108cf388ac7cf07bf"
     assert old["source_tree"] == "6b55cee8228233ee0e76b9e879975bb0a9be640d"
     assert old["source_count"] == 1180
     for key in ("task", "input_tree", "prior", "auditor_sha256"):
-        assert old[key] == new[key]
-    prior_modules, current_modules = old["source_identity"], new["source_identity"]
-    assert current_modules.keys() == prior_modules.keys()
-    assert {path for path in prior_modules if current_modules[path] != prior_modules[path]} == {
-        "src/ls_prepost_mcp/model_target_tools.py"
-    }
+        assert old[key] == last[key] == new[key]
+    for former, recent in ((old, last), (last, new)):
+        prior_modules, current_modules = former["source_identity"], recent["source_identity"]
+        assert current_modules.keys() == prior_modules.keys()
+        assert {path for path in prior_modules if current_modules[path] != prior_modules[path]} == {
+            "src/ls_prepost_mcp/model_target_tools.py"
+        }
     ids, receipts = [], []
-    for record in (old, new):
+    for record in (old, last, new):
         for group in record["groups"]:
             for request in group["requests"]:
                 ids.append(request.pop("job_id"))
@@ -120,6 +135,6 @@ def test_before_and_after_model_check_change_are_separate_equivalent_runs():
                     receipts.append(check.pop("engine_sha256"))
                     receipts.append(check.pop("reply_sha256"))
                     assert check.pop("pid") > 0
-    assert len(ids) == len(set(ids)) == 140
-    assert len(receipts) == len(set(receipts)) == 220
-    assert old["groups"] == new["groups"]
+    assert len(ids) == len(set(ids)) == 210
+    assert len(receipts) == len(set(receipts)) == 330
+    assert old["groups"] == last["groups"] == new["groups"]
