@@ -40,7 +40,20 @@ def test_selector_handoff_binds_readers_and_real_stdio_methods():
     assert {f"src/ls_prepost_mcp/{n}.py" for n in (
         "field_metrics_tools", "tensor_field", "post_tools", "history_tools", "result_selector", "result_entities"
     )} <= DATA["sources_lf"].keys()
-    for name, token in DATA["sources_lf"].items():
+    active = PATH.with_name("observations-45.json")
+    assert digest(active) == "a6f46fefe28862acb0b65c901376aa4f5dcd45e0293bb9a6abef626152df3c86"
+    measured = json.loads(active.read_bytes())
+    assert measured["head"] == "565bf203fb9d52a31c2a74469a995b75749d2b52" and measured["tree"] == "1b8766b823bb8d0c540e29963d7f20186c2da3e8"
+    assert measured["snapshot"] == "1c7846ba41f1a3025375a80cb9d035d254c9bf37e3156708bb9abc7cdcbbeaf4" and measured["source_file_count"] == 1226
+    changed = {"head", "tree", "snapshot", "source_file_count", "sources_lf", "rows", "probe_sha256_lf"}
+    assert measured.keys() == DATA.keys()
+    assert all(measured[name] == DATA[name] for name in DATA.keys() - changed)
+    before, after = DATA["sources_lf"], measured["sources_lf"]
+    assert before.keys() == after.keys()
+    assert {name for name in before if before[name] != after[name]} == {
+        "src/ls_prepost_mcp/entity_query.py", "src/ls_prepost_mcp/model_target_tools.py",
+    }
+    for name, token in after.items():
         assert digest(ROOT / name) == token
 
 
@@ -103,3 +116,27 @@ def test_scalar_csv_bitwise_counterexample_is_preserved_with_both_artifacts():
     for row in DATA["rows"]:
         if row["tag"] == "tight":
             assert row["entries"]["scalar"]["files"] == [bad["scalar_csv_sha256"], bad["npz_sha256"]]
+
+
+def test_current_handoff_keeps_the_same_selectors_fields_histories_and_failures():
+    current = json.loads(PATH.with_name("observations-45.json").read_bytes())
+    old = {(x["profile"], x["tag"]): x for x in DATA["rows"]}
+    new = {(x["profile"], x["tag"]): x for x in current["rows"]}
+    assert old.keys() == new.keys() and len(new) == len(current["rows"]) == 12
+    archived, jobs = set(), set()
+    for key, actual in new.items():
+        before = old[key]
+        assert actual == dict(before, entries=actual["entries"])
+        assert actual["entries"].keys() == before["entries"].keys()
+        for name, entry in actual["entries"].items():
+            prior = before["entries"][name]
+            if prior["job"] is None:
+                assert actual["tag"] == "empty" and name == "history" and entry == prior
+                continue
+            assert entry == dict(prior, job=entry["job"], reply=entry["reply"], receipt=entry["receipt"])
+            assert re.fullmatch("[0-9a-f]{32}", entry["job"]) and entry["job"] not in jobs
+            for label in ("reply", "receipt"):
+                assert re.fullmatch("[0-9a-f]{64}", entry[label]) and entry[label] != prior[label]
+            jobs.add(entry["job"])
+            archived.add(prior["job"])
+    assert len(jobs) == len(archived) == 46 and jobs.isdisjoint(archived)
