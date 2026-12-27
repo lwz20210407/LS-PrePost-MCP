@@ -13,8 +13,10 @@ PROJECT = Path(__file__).resolve().parents[1]
 EV = PROJECT / "docs/decisions/evidence"
 OBS = EV / "g03-paired-sets/observations.json"
 DATA = json.loads(OBS.read_bytes())
-CURRENT = EV / "g03-paired-selector/observations.json"
+CURRENT = EV / "g03-paired-audit/observations.json"
 REPLAY = json.loads(CURRENT.read_bytes())
+SELECTOR_PATH = EV / "g03-paired-selector/observations.json"
+SELECTOR = json.loads(SELECTOR_PATH.read_bytes())
 SOURCE = "src/ls_prepost_mcp/"
 SCENARIOS = ("keyword", "keyword-plane", "unpaired", "reference", "reference-plane", "deformed",
              "deformed-plane", "reference-mismatch", "owners-mismatch", "ordered-mismatch", "orientation-mismatch")
@@ -41,15 +43,26 @@ def test_bolt_set_pair_provenance_and_all_107_input_digests():
         "domain/model/node_sets.py", "domain/model/geometry.py", "domain/model/_identity.py",
         "domain/results/lasso_backend.py", "domain/results/family.py", "result_entities.py", "core/contracts.py",
     )}
-    assert sha(CURRENT.read_bytes().replace(b"\r\n", b"\n")) == "1aea3d4d10677e5dd241f5a483c3dad44af341bacbb8ef62747c55c362f3adf6"
+    assert sha(CURRENT.read_bytes().replace(b"\r\n", b"\n")) == "c4b08db197d0596e63c625b0f3a8bbc7bed596aab41a320bdf77d44a316901eb"
     assert REPLAY["source"] == dict(
+        head="b01da85d37537780e38dd9ed6b0ebbef50b1a003", tree="b6c8b9bf9fcf1ba85445f0dd9cf2046b42ec1f77",
+        snapshot="e8a4f69b9a48e6a93efd3c418a75587a222155c2be985eaf2e379cc3020b6938", count=1254,
+    )
+    assert REPLAY["files_lf"] == {n: sha((PROJECT / n).read_bytes().replace(b"\r\n", b"\n")) for n in names}
+    assert sha(SELECTOR_PATH.read_bytes().replace(b"\r\n", b"\n")) == "1aea3d4d10677e5dd241f5a483c3dad44af341bacbb8ef62747c55c362f3adf6"
+    assert SELECTOR["source"] == dict(
         head="e2d2d955d80acf9cccbd96d9871aa30ef209c9cc", tree="576dbf519536ddabd1978c8104509c5c2a1095e9",
         snapshot="161e6cceee604cae07299cf59851a2c5bffb7addd3d077eb8d6e87eafa89b5a8", count=1240,
     )
-    assert REPLAY["files_lf"] == {n: sha((PROJECT / n).read_bytes().replace(b"\r\n", b"\n")) for n in names}
-    assert set(DATA["files_lf"]) == names
-    assert {n for n in names if DATA["files_lf"][n] != REPLAY["files_lf"][n]} == {
+    assert set(DATA["files_lf"]) == set(SELECTOR["files_lf"]) == names
+    assert {n for n in names if DATA["files_lf"][n] != SELECTOR["files_lf"][n]} == {
         SOURCE + "domain/model/selectors.py"
+    }
+    assert {n for n in names if SELECTOR["files_lf"][n] != REPLAY["files_lf"][n]} == {
+        SOURCE + "model_target_tools.py", SOURCE + "domain/model/geometry.py"
+    }
+    assert {n for n in names if DATA["files_lf"][n] != REPLAY["files_lf"][n]} == {
+        SOURCE + "model_target_tools.py", SOURCE + "domain/model/geometry.py", SOURCE + "domain/model/selectors.py"
     }
     original = EV / "g03-selector-states"
     src = json.loads((original / "evidence.json").read_bytes())["sources"]["Bolt_B_Explicit"]
@@ -66,7 +79,7 @@ def test_bolt_set_pair_provenance_and_all_107_input_digests():
         results = bolt["result_family_sha256"]
         assert len(results) == src["result_files"] == 103
         assert DATA["result_sha256"] == token(results)
-        assert DATA["inputs"] == REPLAY["inputs"] == token({**src["keyword_sha256"], **results})
+        assert DATA["inputs"] == SELECTOR["inputs"] == REPLAY["inputs"] == token({**src["keyword_sha256"], **results})
 
 
 def test_explicit_pairs_preserve_the_prior_failure_and_reject_four_distinct_wrong_meshes():
@@ -140,11 +153,12 @@ def test_state_intersection_moves_all_seventeen_nodes_without_certifying_materia
             assert any("material/section" in value for value in first["warnings"])
 
 
-def test_paired_set_replay_renews_all_requests_without_changing_a_result_or_pilot():
-    assert DATA.keys() == REPLAY.keys()
-    assert {k for k in DATA if DATA[k] != REPLAY[k]} == {"source", "files_lf", "requests"}
+@pytest.mark.parametrize("capture", [SELECTOR, REPLAY], ids=["selector", "audit"])
+def test_paired_set_replay_renews_all_requests_without_changing_a_result_or_pilot(capture):
+    assert DATA.keys() == capture.keys()
+    assert {k for k in DATA if DATA[k] != capture[k]} == {"source", "files_lf", "requests"}
     fresh = {"job", "receipt_sha256", "exchange_sha256"}
-    first, second = DATA["requests"], REPLAY["requests"]
+    first, second = DATA["requests"], capture["requests"]
     assert len(first) == len(second) == 22
     for before, after in zip(first, second, strict=True):
         assert before.keys() == after.keys()
@@ -154,17 +168,18 @@ def test_paired_set_replay_renews_all_requests_without_changing_a_result_or_pilo
             assert re.fullmatch("[a-f0-9]{64}", after[k])
     for k in fresh:
         assert len({item[k] for item in first + second}) == 44
+        assert len({item[k] for group in (DATA, SELECTOR, REPLAY) for item in group["requests"]}) == 66
     pilot_jobs = {r["job"] for r in DATA["pilot"]["cases"] if "job" in r}
     assert len(pilot_jobs) == 4 and pilot_jobs.isdisjoint(item["job"] for item in second)
 
 
-def test_paired_set_both_source_commits_match_the_public_records():
+def test_paired_set_all_source_commits_match_the_public_records():
     def git(*args):
         return subprocess.check_output(["git", "--no-optional-locks", *args], cwd=PROJECT, timeout=45)
 
     if not (PROJECT / ".git").exists() or git("rev-parse", "--is-shallow-repository").strip() == b"true":
-        pytest.skip("The two historical Git trees require a full checkout")
-    for capture in (DATA, REPLAY):
+        pytest.skip("The historical Git trees require a full checkout")
+    for capture in (DATA, SELECTOR, REPLAY):
         source = capture["source"]
         assert git("rev-parse", source["head"] + "^{tree}").decode().strip() == source["tree"]
         names = list(capture["files_lf"])
