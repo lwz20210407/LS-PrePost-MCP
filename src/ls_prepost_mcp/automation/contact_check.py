@@ -9,6 +9,7 @@ import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from typing import NamedTuple
 
 from ..core.contracts import CheckResult, JobResult
 from ..core.native_log import decode_with_info
@@ -20,14 +21,39 @@ DUMP = "inipene dump  " + nc.quoted_path(REPORT)
 COMPLETE = nc.run_script("complete.scl", "scl")
 SETUP = ["inipene contactoff", "selectentity getalllabel", "edge", "inipene savestate", "inipene display 14;",
          "inipene contactoff", "displayentity Contact General on 1"]
+
+
+class Form(NamedTuple):
+    keyword: str
+    slave: str
+    master: str
+    slave_type: int
+    master_type: int
+    check_type: int
+
+
+SURFACE = "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE"
+ERODING = "*CONTACT_ERODING_SURFACE_TO_SURFACE"
 FAMILIES = {
-    "contact_check_nodes": ("*CONTACT_AUTOMATIC_NODES_TO_SURFACE", "node_set", 4, 17),
-    "contact_check_parts": ("*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE", "slave_part", 3, 19),
+    "contact_check_nodes": Form("*CONTACT_AUTOMATIC_NODES_TO_SURFACE", "node_set", "master_part", 4, 3, 17),
+    "contact_check_parts": Form(SURFACE, "slave_part", "master_part", 3, 3, 19),
+    "contact_check_eroding": Form(ERODING, "slave_part", "master_part", 3, 3, 19),
+    "contact_check_part_sets": Form(SURFACE, "slave_part_set", "master_part_set", 2, 2, 19),
+    "contact_check_segment_sets": Form(SURFACE, "slave_segment_set", "master_segment_set", 0, 0, 19),
 }
 INLINE = 100
 MAX_MODEL = 64 * 1024**2
 MAX_RESULT = 16 * 1024**2
 NUMBER = re.compile(r"[+-]?[0-9]+\.[0-9]{6}")
+
+
+def recipe_for(keyword: str, type_a: int, type_b: int) -> tuple[str, str, str]:
+    """Identify a recorded native form without inferring contact type from the side IDs."""
+    if type(type_a) is int and type(type_b) is int:
+        for name, form in FAMILIES.items():
+            if (keyword, type_a, type_b) == (form.keyword, form.slave_type, form.master_type):
+                return name, form.slave, form.master
+    raise ValueError("No recorded Contact Check recipe for this keyword and pair of surface types")
 
 
 def _require(ok, message):
@@ -55,33 +81,126 @@ class Input:
     master: set[int]
     host: dict
     commands: list[str]
+    reverse_host: dict | None = None
+
+
+def _plain_set(deck, prefix, name, sid):
+    matches = [b for b in deck.blocks(prefix + "*") if deck.get(b, "sid").value == sid]
+    _require(len(matches) == 1 and matches[0].name == name, f"Expected one explicit {name} side")
+    block = matches[0]
+    _require(not deck.get(block, "sid").parameter, "Contact set ID must be explicit")
+    return block
+
+
+def _oriented(face):
+    corners = tuple(face[:3] if face[2] == face[3] else face)
+    _require(len(set(corners)) == len(corners) and min(corners) > 0, "Degenerate contact segment")
+    start = corners.index(min(corners))
+    return corners[start:] + corners[:start]
+
+
+def _segments(deck, sid, exterior):
+    block = _plain_set(deck, "*SET_SEGMENT", "*SET_SEGMENT", sid)
+    defaults = [deck.get(block, f"da{i}") for i in range(1, 5)]
+    _require(all(not x.parameter and x.value in (None, 0) for x in defaults), "Non-default segment header")
+    included = set()
+    nodes = set()
+    for row in deck.layout(block).rows:
+        values = [deck.get(block, f"n{i}", row=row) for i in range(1, 5)]
+        options = [deck.get(block, f"a{i}", row=row) for i in range(1, 5)]
+        _require(all(not x.parameter and x.value in (None, 0) for x in options), "Non-default segment options")
+        _require(all(not x.parameter and type(x.value) is int and x.value > 0 for x in values),
+                 "Each segment needs explicit positive node IDs")
+        face = _oriented([x.value for x in values])
+        _require(face in exterior and face not in included, "Expected unique outward exterior solid segments")
+        included.add(face)
+        nodes.update(face)
+    return nodes
+
+
+def _surface_nodes(deck, code, sid, exterior):
+    from ..domain.model import geometry
+
+    if code == 0:
+        return _segments(deck, sid, exterior)
+    if code == 2:
+        block = _plain_set(deck, "*SET_PART", "*SET_PART_LIST", sid)
+        parts = deck.members(block)
+        solid_parts = set(geometry.elements(deck, "*ELEMENT_SOLID", 8)[1].tolist())
+        _require(parts and len(parts) == len(set(parts)) and set(parts) <= solid_parts,
+                 "Contact Part list must name unique solid Parts")
+    else:
+        _require(code == 3, "Unsupported surface type")
+        parts = [sid]
+    return set(geometry.exterior_segments(deck, parts=parts).ravel().tolist())
+
+
+def _reverse(deck, form, values):
+    """A second, bounded host estimate for two-sided checks. Never infer zero outside its search."""
+    import numpy as np
+
+    from ..domain.model import contact
+    from ..domain.model.fields import FieldError
+    from ..domain.model.layouts import Unsupported
+
+    if form.slave_type == 4:
+        return None
+
+    def side(code, ident):
+        return {0: {"segment_set": ident}, 2: {"part_set": ident}, 3: {"parts": [ident]}}[code]
+
+    estimate = dict(method="keyword_triangle_gap", direction="B_to_A", native_verified=False,
+                    complete=False, candidates=[])
+    try:
+        with np.errstate(over="raise", invalid="raise", divide="raise"):
+            report = contact.check_penetration(
+                deck, side(form.master_type, values[form.master]), side(form.slave_type, values[form.slave]),
+                max_report=contact.HARD_LIMITS["max_report"], budget=contact.GeometryBudget(contact.HARD_LIMITS),
+            )
+    except (FieldError, Unsupported, KeyError, OverflowError, FloatingPointError) as error:
+        return dict(estimate, not_checked=str(error))
+    coverage = report["coverage"]
+    candidates = [dict(node=x["node"], depth=x["depth"]) for x in report["nodes"]]
+    return dict(estimate, coverage=coverage, candidates=candidates, candidates_found=report["penetrating"],
+                complete=coverage["unsearched_slave_nodes"] == 0 and len(candidates) == report["penetrating"])
 
 
 def _contact(deck, recipe, values, rendered):
     """Bind the recorded contact form and both IDs before admitting any native command."""
     from ..domain.model import geometry
 
-    keyword, key, side_type, check_type = FAMILIES[recipe]
-    a, b = values[key], values["master_part"]
-    nc.integer(a, key)
-    nc.integer(b, "master_part")
-    command = f"inipene check contact {a} {b} {side_type} 3 0 0 1 1 2 0 1 {check_type} 0 1.025 0 -1 0 0 0 0 1"
+    form = FAMILIES[recipe]
+    keyword = form.keyword
+    a, b = values[form.slave], values[form.master]
+    nc.integer(a, form.slave)
+    nc.integer(b, form.master)
+    command = (f"inipene check contact {a} {b} {form.slave_type} {form.master_type} 0 0 1 1 2 0 1 "
+               f"{form.check_type} 0 1.025 0 -1 0 0 0 0 1")
     _require(rendered.splitlines() == [*SETUP, command], "Unexpected Contact Check program")
     blocks = deck.blocks("*CONTACT_*")
     _require(len(blocks) == 1 and blocks[0].name == keyword, f"Expected one plain {keyword}")
     fields = deck.fields(blocks[0])
+    # PyDYNA omits blank optional cards. Reject explicit ISYM/EROSOP/IADJ or trailing records.
+    if keyword == ERODING:
+        rows = [s for s in blocks[0].lines[1:] if s.strip() and not s.lstrip().startswith("$")]
+        _require(len(rows) == 3, "Only the recorded default ERODING form is supported")
     # Recorded default geometry/options only. Friction is not edited or applied to initial geometry.
-    expected = dict(surfa=a, surfb=b, surfatyp=side_type, surfbtyp=3, saboxid=None, sbboxid=None, sapr=0, sbpr=0,
+    expected = dict(surfa=a, surfb=b, surfatyp=form.slave_type, surfbtyp=form.master_type,
+                    saboxid=None, sbboxid=None, sapr=0, sbpr=0,
                     dc=0, vc=0, vdc=0, penchk=None, bt=0, dt=1e20, sfsa=1, sfsb=1, sast=None, sbst=None,
                     sfsat=1, sfsbt=1, fsf=1, vsf=1)
     friction = [f.value for f in fields if f.name in ("fs", "fd")]
     _require(len(fields) == len(expected) + 2 and len(friction) == 2
              and all(not f.parameter for f in fields)
+             and all(type(f.value) is int for f in fields if f.name in ("surfa", "surfb", "surfatyp", "surfbtyp"))
              and all(v is None or math.isfinite(v) and v >= 0 for v in friction)
              and {f.name: f.value for f in fields if f.name not in ("fs", "fd")} == expected,
              "Contact IDs, side types or options differ from the supported form")
-    master = set(geometry.exterior_segments(deck, parts=[b]).ravel().tolist())
-    if key == "node_set":
+    exterior = set()
+    if 0 in (form.slave_type, form.master_type):
+        exterior = {_oriented(face) for face in geometry.exterior_segments(deck).tolist()}
+    master = _surface_nodes(deck, form.master_type, b, exterior)
+    if form.slave_type == 4:
         matches = [s for s in deck.blocks("*SET_NODE_LIST") if deck.get(s, "sid").value == a]
         _require(len(matches) == 1 and matches[0].name == "*SET_NODE_LIST", "Expected one explicit node list")
         members = deck.members(matches[0])
@@ -89,7 +208,7 @@ def _contact(deck, recipe, values, rendered):
         _require(len(slave) == len(members) and slave <= set(geometry.nodes(deck)[0].tolist()),
                  "Undefined or duplicate slave node")
     else:
-        slave = set(geometry.exterior_segments(deck, parts=[a]).ravel().tolist())
+        slave = _surface_nodes(deck, form.slave_type, a, exterior)
     _require(slave and master and not slave & master and min(slave | master) > 0, "Empty or shared contact nodes")
     return keyword, slave, master, [*SETUP, command]
 
@@ -108,6 +227,7 @@ def prepare(service, recipe, model, values, rendered):
                  and {b.name for b in deck.blocks("*ELEMENT_*")} == {"*ELEMENT_SOLID"},
                  "Expected a flat solid-only model with no reader warnings")
         keyword, slave, master, commands = _contact(deck, recipe, values, rendered)
+        reverse = _reverse(deck, FAMILIES[recipe], values)
     result = JobResult.model_validate(service.check_model(str(path), contact_geometry={}))
     data = result.data
     _require(result.execution_accepted and data["read_only"] and not data["errors"] and not data["unchecked"]
@@ -122,7 +242,7 @@ def prepare(service, recipe, model, values, rendered):
     host = dict(method=geometry["method"], direction="A_to_B", complete=complete,
                 not_checked=geometry["not_checked"], coverage=coverage,
                 candidates=[dict(node=v["node"], depth=v["depth"]) for v in geometry["candidates"]])
-    return Input(path, identity, counts, keyword, slave, master, host, commands)
+    return Input(path, identity, counts, keyword, slave, master, host, commands, reverse)
 
 
 def parse_log(text, commands, *, dump):
@@ -147,7 +267,8 @@ def parse_log(text, commands, *, dump):
     peak = 0.
     if count:
         peak_line = body[len(steps) + 1] if len(body) > len(steps) + 1 else ""
-        match = re.fullmatch(r"Largest penetration\. dist\.: ([0-9]+\.[0-9]{6})", peak_line)
+        # A segment-set check may print 0.4 for a 0.400000 vector. No exponent or precision extension.
+        match = re.fullmatch(r"Largest penetration\. dist\.: ([0-9]+\.(?:[0-9]{6}|[0-9]{0,4}[1-9]))", peak_line)
         _require(match and math.isfinite(float(match[1])) and float(match[1]) > 0, "Unresolved native maximum")
         peak = float(match[1])
         tails.append(peak_line)
@@ -167,7 +288,7 @@ def parse_vectors(text, plan, count, peak):
         _require(len(fields) == 4 and re.fullmatch("[1-9][0-9]*", fields[0])
                  and all(NUMBER.fullmatch(v) for v in fields[1:]), "Invalid penetration vector")
         node = int(fields[0])
-        reverse = node in plan.master and plan.keyword == FAMILIES["contact_check_parts"][0]
+        reverse = node in plan.master and plan.keyword in (SURFACE, ERODING)
         _require(node not in seen and (node in plan.slave or reverse), "Duplicate or off-contact node")
         seen.add(node)
         vector = [float(v) for v in fields[1:]]
@@ -252,12 +373,24 @@ def _summary(plan, passes, rows):
                           native_only=sorted(native_a.keys() - host_a.keys())[:INLINE],
                           native_only_count=len(native_a.keys() - host_a.keys()),
                           matched=[dict(node=n, native_minus_host=native_a[n] - host_a[n]) for n in matched])
+    reverse = {}
+    if plan.reverse_host is not None:
+        native_b = {r["node"]: r["depth"] for r in rows if r["side"] == "B"}
+        host_b = {r["node"]: r["depth"] for r in plan.reverse_host["candidates"]}
+        common = sorted(host_b.keys() & native_b.keys())
+        comparison_b = dict(complete=plan.reverse_host["complete"], native_count=len(native_b),
+                            matched=[dict(node=n, native_minus_host=native_b[n] - host_b[n]) for n in common])
+        if comparison_b["complete"]:
+            comparison_b.update(host_only=sorted(host_b.keys() - native_b.keys()),
+                                native_only=sorted(native_b.keys() - host_b.keys())[:INLINE],
+                                native_only_count=len(native_b.keys() - host_b.keys()))
+        reverse = dict(host_b_to_a=plan.reverse_host, comparison_b_to_a=comparison_b)
     return dict(keyword=plan.keyword, model_sha256=plan.identity["sha256"], contact_index_1based=1,
                 file_version=last["file_version"], passes=passes, native_count=last["count"],
                 max_depth=last["max_depth"], nodes=rows[:INLINE], nodes_truncated=len(rows) > INLINE,
                 side_counts=dict(A=len(native_a), B=len(rows) - len(native_a)), units="model_coordinates",
                 host=plan.host, comparison_a_to_b=comparison, read_only=True, repair_performed=False,
-                solver_validated=False)
+                solver_validated=False, **reverse)
 
 
 def run(service, recipe, model, values, rendered, launch_mode):
@@ -297,5 +430,5 @@ def run(service, recipe, model, values, rendered, launch_mode):
               CheckResult(name="host_geometry_coverage", status="passed" if plan.host["complete"] else "missing",
                           required=False, source_path=("data", "contact_check", "host", "complete"))]
     return JobResult(**{**result.model_dump(), "evidence": evidence, "checks": [*result.checks, *checks],
-                        "scope": "One native initial solid contact. Host candidates cover A to B only. No repair.",
+                        "scope": "One native initial solid contact. Host coverage is reported by direction. No repair.",
                         "data": dict(result.data, contact_check=report)}).model_dump(mode="json")

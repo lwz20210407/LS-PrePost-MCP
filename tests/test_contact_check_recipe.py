@@ -19,7 +19,14 @@ from ls_prepost_mcp.jobs import atomic_json, fingerprint
 from ls_prepost_mcp.native import commands as nc
 from ls_prepost_mcp.service import Service
 
-FAMILIES = ("parts", "nodes")
+FAMILIES = ("parts", "nodes", "eroding", "part_sets", "segment_sets")
+FORMS = {
+    "nodes": ("node_set", "master_part", 1, 1, 4, 3, 17),
+    "parts": ("slave_part", "master_part", 2, 1, 3, 3, 19),
+    "eroding": ("slave_part", "master_part", 2, 1, 3, 3, 19),
+    "part_sets": ("slave_part_set", "master_part_set", 1, 2, 2, 2, 19),
+    "segment_sets": ("slave_segment_set", "master_segment_set", 1, 2, 0, 0, 19),
+}
 RENUMBER = [dict(op="renumber", kind="part", mapping={"1": 21, "2": 42})]
 TRANSLATE = [dict(op="transform_nodes", selector=dict(entity_type="node", predicate=dict(kind="parts", ids=[42])),
                   translate=[0, 0, -1.4])]
@@ -32,6 +39,16 @@ def inputs(kind):
     action = fixed.contact("nodes" if kind == "nodes" else "surface")
     action.update(a=dict(node_set=31) if kind == "nodes" else dict(part=42), b=dict(part=21))
     params = dict(node_set=31, master_part=21) if kind == "nodes" else dict(slave_part=42, master_part=21)
+    if kind == "eroding":
+        action.update(recipe="eroding_surface_to_surface")
+    if kind in ("part_sets", "segment_sets"):
+        set_kind = "part" if kind == "part_sets" else "segment"
+        key_a, key_b = FORMS[kind][:2]
+        for sid, pid in ((71, 42), (83, 21)):
+            members = dict(ids=[pid]) if set_kind == "part" else dict(select=dict(parts=[pid]))
+            actions.append(dict(op="create_set", kind=set_kind, sid=sid, **members))
+        action.update(a={set_kind + "_set": 71}, b={set_kind + "_set": 83})
+        params = {key_a: 71, key_b: 83}
     return "contact_check_" + kind, params, [*actions, action]
 
 
@@ -47,15 +64,20 @@ def script(kind):
 @pytest.mark.parametrize("kind", FAMILIES)
 def test_contact_recipe_reproduces_reviewed_program_and_rejects_unknown_ids_before_execution(tmp_path, kind, monkeypatch):
     recipe, params, _ = inputs(kind)
-    old = "nodes" if kind == "nodes" else "surface"
     _, template, *_ = load_recipe(ROOT / recipe / "recipe.yaml")
-    original = dict(node_set=1, master_part=1) if kind == "nodes" else dict(slave_part=2, master_part=1)
-    assert render_cfile(template, original).splitlines() == [*c.SETUP, fixed.CHECKS[old]]
+    key_a, key_b, a, b, ta, tb, code = FORMS[kind]
+    original = {key_a: a, key_b: b}
+    command = f"inipene check contact {a} {b} {ta} {tb} 0 0 1 1 2 0 1 {code} 0 1.025 0 -1 0 0 0 0 1"
+    if kind in ("nodes", "parts"):
+        assert command == fixed.CHECKS["nodes" if kind == "nodes" else "surface"]
+    assert render_cfile(template, original).splitlines() == [*c.SETUP, command]
+    assert c.recipe_for(c.FAMILIES[recipe].keyword, ta, tb) == (recipe, key_a, key_b)
     service = Service(Settings(tmp_path))
     row, = service.find_recipe(recipe, task_id="P06", include_candidates=True, limit=1)
     assert row["reference"] == recipe
     monkeypatch.setattr(service, "run_script", lambda *a, **kw: pytest.fail("Preflight must reject"))
-    for values in (dict(params, fix=True), {}, *(dict(params, master_part=v) for v in (False, 0, "1", -1, 1.1))):
+    bad = [dict(params, **{key: v}) for key in (key_a, key_b) for v in (False, 0, "1", -1, 1.1)]
+    for values in (dict(params, fix=True), {}, *bad):
         with pytest.raises(ValueError):
             service.run_recipe(recipe, values, model="unopened.k")
     for options in (dict(launch_mode="runc"), dict(file_type="d3plot"), dict(session_id="invalid")):
@@ -149,7 +171,14 @@ def test_preflight_is_bound_to_both_sides_and_recognizes_non_fixture_ids(tmp_pat
         assert plan.host["complete"] and plan.counts == dict(nodes=77, elements=24, states=1)
         assert sorted(v["node"] for v in plan.host["candidates"]) == (fixed.NODES if shifted else [])
         assert set(fixed.NODES) <= plan.slave and 38 in plan.master and model.read_bytes() == raw
-    for changed in (dict(params, master_part=22), dict(params, **{next(iter(params)): 30})):
+        if kind != "nodes":
+            assert plan.reverse_host["direction"] == "B_to_A" and not plan.reverse_host["complete"]
+            assert plan.reverse_host["coverage"] == dict(slave_nodes=50, nearest_feature_evaluated=18,
+                                                          unsearched_slave_nodes=32)
+            assert [v["node"] for v in plan.reverse_host["candidates"]] == ([38] if shifted else [])
+        else:
+            assert plan.reverse_host is None
+    for changed in (dict(params, **{key: 30}) for key in params):
         _, template, *_ = load_recipe(ROOT / recipe / "recipe.yaml")
         with pytest.raises(ValueError, match="IDs"):
             c.prepare(service, recipe, str(model), changed, render_cfile(template, changed))
@@ -247,7 +276,7 @@ async def exercise(root, kind, executable):
     work.mkdir()
     source = work / "input.k"
     source.write_bytes(fixture())
-    profile = "full" if kind == "parts" else "compact"
+    profile = "full" if kind in ("parts", "eroding", "segment_sets") else "compact"
     recipe, params, items = inputs(kind)
     async with connect(work, profile, executable) as session:
         found, = await call(session, profile, "find_recipe", query=recipe, task_id="P06", limit=1, include_candidates=True)
@@ -267,12 +296,21 @@ async def exercise(root, kind, executable):
             assert job.check_status == ("failed" if shifted else "passed")
             row = job.data["contact_check"]
             assert row["model_sha256"] == hashlib.sha256(raw).hexdigest() and path.read_bytes() == raw
-            assert row["native_count"] == (9 + int(kind == "parts") if shifted else 0)
+            assert row["native_count"] == (9 + int(kind != "nodes") if shifted else 0)
             assert row["host"]["complete"] and len(row["passes"]) == 1 + shifted
             assert not row["comparison_a_to_b"]["host_only"] and not row["comparison_a_to_b"]["native_only"]
             assert row["max_depth"] == pytest.approx(.4 if shifted else 0., abs=1.1e-5)
             assert sorted(n["node"] for n in row["nodes"] if n["side"] == "A") == (fixed.NODES if shifted else [])
-            assert [n["node"] for n in row["nodes"] if n["side"] == "B"] == ([38] if shifted and kind == "parts" else [])
+            assert [n["node"] for n in row["nodes"] if n["side"] == "B"] == ([38] if shifted and kind != "nodes" else [])
+            if kind != "nodes":
+                reverse = row["comparison_b_to_a"]
+                assert reverse["complete"] is False and reverse["native_count"] == shifted
+                assert "native_only" not in reverse and "host_only" not in reverse
+                assert row["host_b_to_a"]["coverage"]["unsearched_slave_nodes"] == 32
+                assert [v["node"] for v in reverse["matched"]] == ([38] if shifted else [])
+                assert all(abs(v["native_minus_host"]) <= 1.1e-5 for v in reverse["matched"])
+            else:
+                assert "host_b_to_a" not in row and "comparison_b_to_a" not in row
             for node in row["nodes"]:
                 z = .4 if node["side"] == "B" else -.4
                 assert node["depth"] == pytest.approx(.4, abs=1.1e-5)

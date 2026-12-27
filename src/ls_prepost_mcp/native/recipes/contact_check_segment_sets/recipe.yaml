@@ -1,0 +1,29 @@
+schema_version: 1
+id: contact_check_segment_sets
+name: 原生 Contact Check 自动接触面片集合对面片集合
+task_id: P06
+channel: cfile
+template: template.cfile
+description: 检查单个平铺实体模型中的 AUTOMATIC_SURFACE_TO_SURFACE，由 slave_segment_set 和 master_segment_set 对应 自动接触面片集合对面片集合。正计数另起串行作业核实双侧节点和向量，主机近场覆盖按方向单列。单位沿用模型，不修复。
+parameters:
+  type: object
+  additionalProperties: false
+  properties:
+    slave_segment_set: {type: integer, minimum: 1, maximum: 2000000000}
+    master_segment_set: {type: integer, minimum: 1, maximum: 2000000000}
+  required: [slave_segment_set, master_segment_set]
+outputs: []
+expected_counts: {states: 1}
+versions_verified: []
+execution_modes:
+  c_nographics:
+    status: unverified
+    evidence: tests/test_contact_check_recipe.py
+  runc:
+    status: unverified
+    evidence: tests/test_contact_check_recipe.py
+l2_case: tests/test_contact_check_recipe.py::test_contact_check_native[segment_sets]
+requires_model: true
+contexts: [batch]
+tags: [contact, check, penetration, segment_sets, 初始穿透, 接触检查, 自动接触面片集合对面片集合]
+input_kind: keyword

@@ -20,6 +20,7 @@ from ..native.versions import profile
 from ..outcomes import normalize_outcome
 from ..program_bundle import capture_dependencies, checked_dependencies, relative_name, write_dependencies
 from ..programs import LANGUAGES, count_contract, numeric_parameters, output_contract, render
+from . import contact_check
 
 ROOT = Path(__file__).parents[1] / "native/recipes"
 ParameterValidator = validators.extend(Draft202012Validator, type_checker=Draft202012Validator.TYPE_CHECKER.redefine_many({
@@ -242,6 +243,8 @@ class RecipeTools:
 
             return run(self, recipe, parameters, model, file_type, session_id, launch_mode)
         bundled = bool(re.fullmatch(r"[a-z][a-z0-9_-]{0,79}", recipe)) and (ROOT/recipe/"recipe.yaml").is_file()
+        if recipe in contact_check.FAMILIES and not bundled:
+            raise ValueError("Bundled Contact Check definition is unavailable")
         path = ROOT/recipe/"recipe.yaml" if bundled else self.settings.input_path(recipe)
         if path.suffix.lower() == ".json":
             result = self._run_recipe_legacy(str(path),parameters,model,file_type,False,session_id,launch_mode)
@@ -262,6 +265,12 @@ class RecipeTools:
         before = identities["definition"]
         template_identity = identities["template"]["sha256"]
         trusted = bundled and recipe == spec.id and source == ROOT / recipe / "recipe.yaml"
+        if bundled and (recipe in contact_check.FAMILIES or spec.id in contact_check.FAMILIES):
+            if (not trusted or source.resolve(strict=True) != source or spec.task_id != "P06"
+                    or spec.channel != "cfile" or spec.input_kind != "keyword" or spec.contexts != ["batch"]
+                    or not spec.requires_model or spec.outputs or spec.dependencies
+                    or Path(identities["template"]["path"]) != source.parent / "template.cfile"):
+                raise ValueError("Bundled Contact Check identity or execution contract mismatch")
         audit = None
         if trusted and recipe == "model_audit":
             from .model_audit import prepare as prepare_audit
@@ -285,10 +294,8 @@ class RecipeTools:
             if not dependency.is_relative_to(source.parent):
                 raise ValueError("Recipe dependency escaped its directory")
             dependencies.append({**item, "path":str(dependency)})
-        if trusted and recipe in ("contact_check_parts", "contact_check_nodes"):
-            from .contact_check import run as run_contact_check
-
-            result = run_contact_check(self, recipe, model, values, rendered, launch_mode)
+        if trusted and recipe in contact_check.FAMILIES:
+            result = contact_check.run(self, recipe, model, values, rendered, launch_mode)
         else:
             result = self.run_script(spec.channel, rendered, context=context, session_id=session_id, model=model,
                                      file_type=file_type, outputs=[item.model_dump() for item in spec.outputs],
