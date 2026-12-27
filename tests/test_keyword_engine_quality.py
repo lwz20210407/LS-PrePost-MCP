@@ -163,8 +163,12 @@ def test_missing_nodes_are_not_graded_when_a_node_block_is_unread(tmp_path: Path
 
 def test_duplicate_element_ids_keep_their_ids(tmp_path: Path) -> None:
     line = f"{7:>8}{1:>8}" + "".join(f"{n:>8}" for n in (1, 2, 3, 4, 5, 6, 7, 8)) + "\n"
-    text = _cube((1, 2, 3, 4, 5, 6, 7, 8)).split("*ELEMENT_SOLID")[0] + "*ELEMENT_SOLID\n" + line + line
-    report = check_quality(_deck(tmp_path, text), thresholds={"aspect_ratio": 0.5})
+    nodes = "*NODE\n" + "".join(_node(i + 1, 2 * x, y, z) for i, (x, y, z) in enumerate(CUBE))
+    deck = _deck(tmp_path, nodes + "*ELEMENT_SOLID\n" + line + line)
+    with pytest.raises(ValueError, match="aspect_ratio"):
+        check_quality(deck, thresholds={"aspect_ratio": 0.5})
+    report = check_quality(deck, thresholds={"aspect_ratio": 1.5})
+    assert report["solids"]["hexahedra"]["aspect_ratio"]["max"] == pytest.approx(2.0)
     assert report["solids"]["hexahedra"]["aspect_ratio"]["failing_ids"] == [7, 7]
 
 

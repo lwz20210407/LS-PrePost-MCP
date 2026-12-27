@@ -27,7 +27,6 @@ DENSE = [(i, 0.0, -0.0 if i % 2 else +0.0, 1.0) for i in range(21, 0, -1)]
         pytest.param(NEAR, None, "exact", 0, False, "passed", id="near-is-not-exact"),
         pytest.param(NEAR, 0.00001, "within_tolerance", 1, False, "failed", id="requested-proximity"),
         pytest.param(SIGNED, 1e-100, "unchecked", None, False, "missing", id="grid-overflow"),
-        pytest.param([SIGNED[0], SIGNED[1], SIGNED[1]], None, "unchecked", None, False, "missing", id="duplicate-id"),
         pytest.param(DENSE, None, "exact", 210, True, "failed", id="truncated"),
         pytest.param(
             DENSE[1:] + [(n, 2.0, 0.0, 1.0) for n in range(22, 27)], None, "exact", 200, False, "failed",
@@ -82,3 +81,30 @@ def test_host_keyword_check_and_recipe_keep_identical_coincidence_diagnostics(
             assert expected["pairs"] == [dict(a=a, b=b, distance=0.0) for a, b in [(1, 2), (1, 3), (2, 3)]]
         if count == 200:
             assert "Coincident node pairs truncated" not in report["coverage_gaps"]
+
+
+@pytest.mark.parametrize("split", [False, True], ids=["same-block", "across-blocks"])
+def test_duplicate_node_ids_block_both_native_entrypoints_before_launch(tmp_path, monkeypatch, split):
+    model = tmp_path / "ambiguous.k"
+    original = deck_bytes([SIGNED[0], SIGNED[1], SIGNED[1]])
+    if split:
+        lines = original.splitlines(keepends=True)
+        lines.insert(-2, b"*NODE\n")
+        original = b"".join(lines)
+    model.write_bytes(original)
+    service = Service(Settings(tmp_path))
+    monkeypatch.setattr(service, "run_script", lambda *a, **kw: pytest.fail("Duplicate IDs reached native"))
+    host = JobResult.model_validate(service.check_model(str(model)))
+    assert host.status == "succeeded" and host.check_status == "failed"
+    assert not host.data["complete"] and not host.data["mesh_checked"]
+    expected = host.data["quality"]["coincident_nodes"]
+    assert expected["mode"] == "unchecked" and expected["count"] is None
+    assert expected["pairs"] == [] and expected["truncated"] is False
+    assert "duplicate" in expected["reason"].lower()
+    t1 = JobResult.model_validate(service.check_model(str(model), native_keyword_check=True))
+    assert not t1.execution_accepted and t1.job_id is None
+    assert t1.data["quality"]["coincident_nodes"] == expected
+    with pytest.raises(ValueError, match="incomplete host operation"):
+        service.run_recipe("model_audit", {}, model=str(model))
+    assert not list(service.jobs.root.glob("*/job.json"))
+    assert model.read_bytes() == original

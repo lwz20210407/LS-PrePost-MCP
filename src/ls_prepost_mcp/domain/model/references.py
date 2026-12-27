@@ -17,7 +17,7 @@ from .blocks import Block
 from .fields import FieldError, parse_number, read_text
 from .layouts import Layout, RowMap, Unsupported
 from .parameters import field_expression, resolve_field
-from .schema import recognized
+from .schema import DuplicateNodeID, recognized
 
 if TYPE_CHECKING:
     from .deck import KeywordDeck
@@ -265,7 +265,13 @@ def _plans(deck: KeywordDeck, include_mesh: bool, report: ReferenceReport) -> li
             continue
         try:
             layout = deck.layout(block)
-        except (Unsupported, FieldError):
+        except (Unsupported, FieldError) as error:
+            if isinstance(error, DuplicateNodeID):
+                # Ambiguous coordinates cannot be used. Keep the conflicting source locations.
+                for nid, positions in error.sites.items():
+                    sites = report.definition_sites["node"].setdefault(nid, [])
+                    sites.extend(Site(block.name, str(block.file.path), block.line_number + line, "nid", nid)
+                                 for line in positions)
             report.unchecked[block.name] += 1
             if definition:
                 report.unverified_kinds.add(definition[1])
@@ -347,6 +353,7 @@ def collect(deck: KeywordDeck, include_mesh: bool = True, track: set[tuple[str, 
     """Scan all blocks. ``include_mesh=False`` skips node/element tables; ``track`` keeps locations."""
     report, track = ReferenceReport(), track or set()
     plans = _plans(deck, include_mesh, report)
+    unread_node_sites = {nid: list(sites) for nid, sites in report.definition_sites.get("node", {}).items()}
     for plan in plans:  # pass 1: definitions
         if not plan.definition:
             continue
@@ -363,6 +370,16 @@ def collect(deck: KeywordDeck, include_mesh: bool = True, track: set[tuple[str, 
                     ident = _ident(read_text(plan.block.lines[info.slot.line], info.slot), lookup)
                     if ident is not None:
                         _define(report, kind, ident, _site(plan, info.slot.line, name, row), track)
+    if sites := report.definition_sites.get("node"):
+        # Only revisit readable node rows for a model with conflicts. Do not keep a Site per node.
+        for nid in sites:
+            sites[nid] = unread_node_sites.get(nid, [])
+        for plan in plans:
+            if plan.definition != ("nid", "node") or not isinstance(plan.layout.rows, RowMap):
+                continue
+            for nid, indices in plan.layout.rows.lines():
+                if nid in sites:
+                    sites[nid].append(_site(plan, indices[0], "nid", nid))
     for plan in plans:  # pass 2: references
         lookup = deck.lookup(plan.block)
         layout = plan.layout

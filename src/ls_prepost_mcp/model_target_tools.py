@@ -174,8 +174,13 @@ class ModelTargetTools:
             )
         if native_contact is not False:
             from .automation.native_contact_audit import run
+            from .domain.model.quality import validate_thresholds
 
-            return run(self, source, native_contact, thresholds, coincident_tolerance, include_mesh, contact_geometry)
+            try:
+                limits = validate_thresholds(thresholds)
+            except ValueError as error:
+                return _result("check_model", "failed", {"model": str(source)}, error=_error(error))
+            return run(self, source, native_contact, limits or None, coincident_tolerance, include_mesh, contact_geometry)
         if native_keyword_check is not False:
             from .automation.native_keyword_audit import run
 
@@ -206,8 +211,22 @@ class ModelTargetTools:
                 required=False,
                 source_path=("data", "quality", "coincident_nodes"),
             )
+        limits_status = "not_applicable"
+        if thresholds:
+            limits_status = ("failed" if report["threshold_violations"] else
+                             "missing" if report["thresholds_not_applied"] else "passed")
+        quality_status = "not_applicable"
+        if include_mesh:
+            quality_status = "passed" if report["quality"]["quality_coverage"]["complete"] else "missing"
+        unused = report["references"]["unused"]
+        unused_status = ("failed" if any(unused.values()) else
+                         "missing" if unused.keys() & set(report["references"]["unverified_kinds"]) else "passed")
         checks = [CheckResult(name="objective_defects", status="failed" if report["errors"] else "passed", required=False),
                   CheckResult(name="all_blocks_read", status="missing" if report["unchecked"] else "passed", required=False),
+                  CheckResult(name="quality_coverage", status=quality_status, required=False),
+                  CheckResult(name="caller_quality_limits", status=limits_status, required=False),
+                  CheckResult(name="unused_definitions", status=unused_status, required=False,
+                              source_path=("data", "references", "unused")),
                   coincident_check]
         checks += [CheckResult(name=f"defect:{kind}", status="failed", required=False) for kind in kinds]
         if "contact_geometry" in report:

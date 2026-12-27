@@ -759,6 +759,9 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
     ``complete`` covers every explicitly requested check; ``unchecked`` only lists unread
     keyword/reference/mesh blocks. A zero-contact geometry request is vacuously complete.
     """
+    limits = quality.validate_thresholds(thresholds)
+    if limits and not include_mesh:
+        raise ValueError("Quality thresholds require include_mesh=True")
     geometry_options = contact_report.options(contact_geometry, include_mesh)
     validated_tol = quality.validate_coincident_tolerance(coincident_tol)
     deck = KeywordDeck.load(path, include_paths)
@@ -801,15 +804,30 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
     unchecked += [f"Joint check not verified: {u.get('keyword', '')} {u['reason']}" for u in joint_report["unverified"][:20]]
     quality_complete = True
     coincident_complete = True
+    duplicate_nodes = any(item["kind"] == "node" for item in duplicates)
     if include_mesh:
-        checked = quality.check_quality(deck, thresholds, validated_tol)
-        quality_complete = checked.get("quality_coverage", {}).get("complete", True)
+        if duplicate_nodes:
+            reason = "Duplicate node IDs prevent unique coordinate lookup"
+            checked = {
+                "definitions": quality.DEFINITIONS, "ok": False, "errors": [],
+                "nodes": len(report.defined.get("node", ())), "unchecked_mesh_blocks": [],
+                "not_graded": [{"kind": "duplicate_ids", "reason": reason}],
+                "coincident_nodes": {"mode": "unchecked", "tolerance": validated_tol, "count": None,
+                                     "pairs": [], "truncated": False, "reason": reason},
+            }
+            result["mesh_checked"] = False
+        else:
+            checked = quality.check_quality(deck, limits, validated_tol)
+        violations, absent, graded = quality.limit_coverage(checked, limits)
+        coverage = checked.setdefault("quality_coverage", {})
+        quality_complete = coverage["complete"] = graded and coverage.get("complete", True)
+        result.update(threshold_violations=violations, thresholds_not_applied=absent)
         coincident = checked.get("coincident_nodes") or {}
         coincident_complete = coincident.get("count") is not None and not coincident.get("truncated", False)
         errors += checked["errors"]
         unchecked += [f"Mesh block not read: {item}" for item in checked["unchecked_mesh_blocks"]]
         result["quality"] = {k: v for k, v in checked.items() if k != "errors"}
-        if not checked["unchecked_mesh_blocks"]:
+        if not duplicate_nodes and not checked["unchecked_mesh_blocks"]:
             noise = coordinates.coordinate_noise(deck)
             result["coordinate_noise"] = noise
             if noise["nodes_affected"]:
@@ -837,6 +855,9 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
     if not include_mesh:
         not_executed.append({"check": "mesh_quality", "reason": "Mesh quality checks were skipped (include_mesh=False)"})
         not_executed.append({"check": "coincident_nodes", "reason": "Coincident node check was skipped (include_mesh=False)"})
+    elif duplicate_nodes:
+        for check in ("mesh_quality", "coincident_nodes", "coordinate_noise"):
+            not_executed.append({"check": check, "reason": reason})
     elif validated_tol is None:
         not_executed.append({"check": "proximity_coincident_nodes",
                              "reason": "Only exact coincident nodes (distance == 0) were checked; pass coincident_tolerance > 0 for proximity search"})
@@ -846,6 +867,7 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
     result["complete"] = not unchecked and geometry_complete and quality_complete and coincident_complete
     # ok=True only means no objective defect was found in what was evaluated.
     result["ok"] = not errors
+    result["ok_scope"] = "No objective defects in evaluated host checks. Review checks and complete for coverage, limits and findings."
     return result
 
 

@@ -98,19 +98,31 @@ def _row_id(block: Block, line: str, index: int, slot: FieldSlot, field_name: st
     return value
 
 
+class DuplicateNodeID(Unsupported):
+    """The block is ambiguous. Preserve the conflicting rows for a read-only audit."""
+
+    def __init__(self, sites: dict[int, list[int]]):
+        super().__init__(f"Duplicate node ID {next(iter(sites))} in one *NODE block")
+        self.sites = sites
+
+
 def _node_layout(block: Block, long: bool = False, lookup: Mapping[str, object] | None = None,
                  errors: Mapping[str, str] | None = None) -> Layout:
     spans = long_spans([w for _, _, _, w in NODE_FIELDS]) if long else [(o, w) for _, _, o, w in NODE_FIELDS]
     columns = [Column(n, k, o, w) for (n, k, _, _), (o, w) in zip(NODE_FIELDS, spans)]
     rows: dict[int, tuple[int, ...]] = {}
+    duplicates: dict[int, list[int]] = {}
     for index, line in block.data():
         if is_blank(line):
             continue
         nid = _row_id(block, line, index, _slot(line, index, columns[0].offset, columns[0].width, 0),
                       "nid", "node", lookup, errors)
         if nid in rows:
-            raise Unsupported(f"Duplicate node ID {nid} in one *NODE block")
-        rows[nid] = (index,)
+            duplicates.setdefault(nid, [rows[nid][0]]).append(index)
+        else:
+            rows[nid] = (index,)
+    if duplicates:
+        raise DuplicateNodeID(duplicates)
     return Layout(block.name, rows=RowMap(block, [columns], ["node"], rows), key="nid", source="builtin")
 
 
