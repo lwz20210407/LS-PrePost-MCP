@@ -10,6 +10,7 @@ from version_policy_evidence import assert_version_extension
 
 from examples.workflows import glstat_native as workflow
 from ls_prepost_mcp import native_glstat as native
+from tests.server_policy_evidence import assert_server_extension
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
@@ -130,7 +131,11 @@ def test_single_check_energy_call_five_versions_cover_the_same_stored_channels()
         assert all(a[k] == b[k] for k in a.keys() - {"host_job", "child", "pid", "echo_sha256", "summary_sha256"})
         assert b["pid"] > 0 and len(b["echo_sha256"]) == len(b["summary_sha256"]) == 64
     for name, checksum in live.items():
-        assert digest(ROOT / name) == checksum, name
+        if name == "src/ls_prepost_mcp/server.py":
+            # Canonical check_energy avoids the legacy parser.
+            assert_server_extension(ROOT / name, checksum)
+        else:
+            assert digest(ROOT / name) == checksum, name
     previous = {(row["version"], row["case"]): row for row in SINGLE["runs"]}
     cases = replay["runs"]
     assert len(cases) == 15 and set(previous) == {(r["version"], r["case"]) for r in cases}

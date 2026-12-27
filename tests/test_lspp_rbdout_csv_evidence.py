@@ -5,6 +5,7 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.server_policy_evidence import assert_server_extension
 from tools.current_ascii_evidence import read_current_ascii_evidence, read_historical_ascii_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,7 +45,11 @@ def test_csv_capture_binds_all_twelve_consumed_products_and_six_test_verifier_so
             path = Path(row["path"])
             assert not path.is_absolute() and ".." not in path.parts
             raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
-            assert hashlib.sha256(raw).hexdigest() == row["sha256_lf"], row["path"]
+            if row["path"] == "src/ls_prepost_mcp/server.py":
+                # Direct Service request avoids the legacy parser.
+                assert_server_extension(ROOT / path, row["sha256_lf"])
+            else:
+                assert hashlib.sha256(raw).hexdigest() == row["sha256_lf"], row["path"]
             blob = subprocess.check_output(["git", "rev-parse", run["actual_git_revision"] + ":" + row["path"]],
                                            cwd=ROOT, text=True, timeout=15).strip()
             assert blob == row["git_blob_id"] and re.fullmatch(r"[a-f0-9]{40}", blob)

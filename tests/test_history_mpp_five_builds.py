@@ -7,6 +7,7 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
+from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -162,7 +163,11 @@ def test_single_volume_and_sharded_histories_reconcile_each_owner_and_all_raw_sa
         "src/ls_prepost_mcp/native/versions.py", "src/ls_prepost_mcp/server.py",
     }
     for name, expected in measured.items():
-        assert digest(ROOT / name) == expected
+        if name == "src/ls_prepost_mcp/server.py":
+            # Canonical extract_history avoids the legacy parser.
+            assert_server_extension(ROOT / name, expected)
+        else:
+            assert digest(ROOT / name) == expected
     previous_ids = set()
     for filename in ("observations.json", "observations-d33.json", "observations-d34.json", "observations-d35b.json"):
         record = json.loads((BASE / filename).read_bytes())

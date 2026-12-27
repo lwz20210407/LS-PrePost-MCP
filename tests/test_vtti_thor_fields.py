@@ -6,6 +6,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.server_policy_evidence import assert_server_extension
+
 BASE = Path(__file__).resolve().parents[1]
 DATA = BASE / "docs/decisions/evidence/q03-vtti-d3plot/measurements.json"
 
@@ -66,7 +68,11 @@ def test_thor_original_family_and_code():
             blob = subprocess.check_output(["git", "show", report["head"] + ":" + rel], cwd=BASE)
             assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == digest
     for rel, digest in current.items():
-        assert sha(BASE / rel) == digest
+        if rel == "src/ls_prepost_mcp/server.py":
+            # Canonical result_info, extract_field, extract_history avoids the legacy parser.
+            assert_server_extension(BASE / rel, digest)
+        else:
+            assert sha(BASE / rel) == digest
     assert len(replay["collections"]) == 4
     names = [case for item in replay["collections"] for case in item["cases"]]
     assert len(names) == len(set(names)) == 13

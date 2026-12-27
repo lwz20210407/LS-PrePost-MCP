@@ -5,6 +5,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.server_policy_evidence import assert_server_extension
+
 ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / "docs/decisions/evidence/q06-vtti-binout/thor.json"
 
@@ -56,7 +58,11 @@ def test_thor_original_shards_and_executed_code():
         if token != observed["modules"][name]:
             blob = subprocess.check_output(["git", "show", earlier["head"] + ":" + name], cwd=ROOT)
             assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == token
-        assert digest(ROOT / name) == observed["modules"][name]
+        if name == "src/ls_prepost_mcp/server.py":
+            # Canonical extract_database avoids the legacy parser.
+            assert_server_extension(ROOT / name, observed["modules"][name])
+        else:
+            assert digest(ROOT / name) == observed["modules"][name]
     assert set(observed["profiles"]) == {"full", "compact"}
     ids, manifests = set(), set()
     for profile in observed["profiles"]:
