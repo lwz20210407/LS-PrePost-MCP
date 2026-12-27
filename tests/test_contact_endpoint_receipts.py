@@ -1,8 +1,10 @@
 """Bind Contact Check to its recorded GUI forms, native passes and directional limits."""
 
+import ast
 import hashlib
 import json
 import re
+import subprocess
 from datetime import datetime
 from pathlib import Path
 
@@ -88,6 +90,40 @@ def test_bound_source_and_promoted_modes(tmp_path):
         assert (PROJECT / row["execution_modes"]["c_nographics"]["evidence"]).is_file()
 
 
+def _method(cls, name):
+    found, = [node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == name]
+    return found
+
+
+def _strip_discovery(module, new):
+    cls, = [n for n in module.body if isinstance(n, ast.ClassDef) and n.name == "RecipeTools"]
+    cls.body.remove(_method(cls, "find_recipe"))
+    helpers = {"_requested_yaml", "_candidate_issue"}
+    if new:
+        warnings, = [node for node in module.body if isinstance(node, ast.Import)
+                     and len(node.names) == 1 and node.names[0].name == "warnings"]
+        module.body.remove(warnings)
+        for helper in helpers:
+            module.body.remove(_method(module, helper))
+    excluded = {"warnings", "find_recipe"} | helpers
+    assert not any((isinstance(n, ast.Name) and n.id in excluded) or
+                   (isinstance(n, ast.Attribute) and n.attr in excluded) for n in ast.walk(module))
+
+
+def check_discovery_delta(path, recorded):
+    """Prove that only discovery changed and keep the original replay bytes pinned."""
+    revision = "697188c77e727eee002844d48a96843b3463853b"
+    raw = subprocess.check_output(["git", "show", f"{revision}:{path}"], cwd=PROJECT, timeout=30)
+    old = raw.replace(b"\r\n", b"\n")
+    active = lf(PROJECT / path)
+    assert sha(old) == recorded == "4334cbd6e362236ce4b8becb476a8e67b356e2885ccd8de8f09514e9f5a46b5c"
+    assert sha(active) == "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+    before, after = map(ast.parse, (old, active))
+    _strip_discovery(before, False)
+    _strip_discovery(after, True)
+    assert ast.dump(before) == ast.dump(after)
+
+
 def check_replay_source(original):
     assert sha(lf(REPLAY)) == "a982562217ccdc65665f5de65063c41e88ab464e68e5b84aa4217dea3f0cd10c"
     assert LATEST["schema"] == 3 and LATEST["previous_sha256_lf"] == sha(lf(ARCHIVE))
@@ -110,7 +146,10 @@ def check_replay_source(original):
     assert {k for k in files if files[k] != original[k]} == set(updated) | promoted | {DRIVER}
     for name, info in files.items():
         path = PROJECT / name
-        assert sha(lf(path)) == info["sha256_lf"]
+        if name == "src/ls_prepost_mcp/automation/recipes.py":
+            check_discovery_delta(name, info["sha256_lf"])
+        else:
+            assert sha(lf(path)) == info["sha256_lf"]
         if name in updated:
             assert original[name]["sha256_lf"] == updated[name]
         elif name != DRIVER:
