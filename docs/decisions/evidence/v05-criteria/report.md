@@ -8,9 +8,9 @@
 |---|---:|---:|---:|---:|---:|---:|
 | M1 | 29 | 16 | 10 | 3 | 0 | 26/29（89.7%） |
 | M2 | 37 | 9 | 19 | 9 | 0 | 28/37（75.7%） |
-| M3 | 47 | 0 | 29 | 16 | 2 | 29/47（61.7%） |
+| M3 | 47 | 0 | 30 | 15 | 2 | 30/47（63.8%） |
 | M4 | 8 | 0 | 7 | 1 | 0 | 7/8（87.5%） |
-| 整体 | 121 | 25 | 65 | 29 | 2 | 90/121（74.4%） |
+| 整体 | 121 | 25 | 66 | 28 | 2 | 91/121（75.2%） |
 
 ## 独立评审与开发自测
 
@@ -22,12 +22,13 @@
 
 ## 优先复核的功能
 
-本轮各条条件均能定位到证据的未验收功能有 P02、P03、P10、P11、Q01、Q03、Q05、Q12、A07、A10。应优先复核这些功能的实际入口、失败反例和原生作业记录，按[路线图](../../../ROADMAP.md)完成独立评审及正式登记。
+本轮各条条件均能定位到证据的未验收功能有 P02、P03、P05、P10、P11、Q01、Q03、Q05、Q12、A07、A10。应优先复核这些功能的实际入口、失败反例和原生作业记录，按[路线图](../../../ROADMAP.md)完成独立评审及正式登记。
 
 | 候选功能 | 评审时建议抽查 | 适用范围与保留的例外 |
 |---|---|---|
 | P02 关键字编辑 | [五版 INCLUDE 与参数读回](../p02-parameter-replay/report.md) | 抽查固定列、完整注释和被引用材料拒绝。每次重开均保留原始引擎标记。 |
 | P03 材料绑定 | [配方和导出](../p03-binding-replay/report.md)、[4.13 原生面板](../p03-binding-replay/part-data.md) | 导出核对覆盖五版。原生表格仅复测 4.13，保留一条内存指针告警。 |
+| P05 载荷与约束 | [九类原生重开](../include-transform-source-refresh/p05-boundary-segment-scope/report.md)、[两种入口的写前拒绝](../p05-cid-pid-guards/report.md) | 双文件 INCLUDE 的关联检查为主机读回。原生重开使用独立单文件样本。 |
 | P11 保存与重开 | [五版两种入口](../p11-save-stdio/report.md)、[两版文件树](../p11-save-contract-refresh/report.md) | 核对保存前后的作业记录和写前拒绝。原始引擎状态为 unverified，另有产物及读回核对。 |
 | A07 录制转配方 | [测距命令](../a07-mcp-handoff/report.md)、[螺栓云图](../a07-bolt-replay/report.md) | 仅在 4.13 自建 GUI 录制。首轮就绪文件读取失败和五个历史反例保留。 |
 | A10 知识检索 | [独立评测复核](../a10-frozen-source-review/report.md)、[当前公开索引](../a10-pid-reservations-refresh/summary.md) | 原始独立样本和已用于调优的历史题集分别统计。命中率记录不构成检索质量保证。 |
@@ -35,7 +36,7 @@
 | P10 控制与输出 | [输出配方](../p10-ascii-native/report.md)、[双版原生重开](../include-transform-source-refresh/p10-control-contact-parts/report.md) | 核验关键字插入、34 种 ASCII 库的适用范围及必填参数拒绝 |
 | Q01 结果概览 | [默认时钟](../q01-native-comparison/time-d34.md)与[模型清点](../q01-inventory/report.md) | 核对五版两类入口的时间轴、部件身份和明确缺失值 |
 | Q03 应力张量 | [原生脚本与存储点](../q03-serial-tensors/d34b.md) | 复核原生选层与实测唯一匹配，抽查首批取值歧义拒绝和次标题警告。 |
-| Q05 历史曲线 | [节点和单元](../q05-d3plot-histories/report.md)及[部件与全局](../q05-native-mpp/comparison-d34.md) | 保留错层的逐项不一致和未发布产物的拒绝记录 |
+| Q05 历史曲线 | [节点和单元](../q05-d3plot-histories/comparison-d34.md)及[部件与全局](../q05-native-mpp/comparison-d34.md) | 保留错层的逐项不一致和未发布产物的拒绝记录 |
 
 下表中的链接指向实测报告、原始记录或断言。部分证据与缺证据行的链接供核对缺口。原表允许后续版本补齐的事项仍保留在分母中。
 
@@ -145,7 +146,7 @@
 
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
-| Q05.1 | 节点、单元、部件、全局四种模式各一个用例 | [证据齐备](../q05-d3plot-histories/report.md) | 节点、实体和壳用五版 d3plot 重新核对，部件和全局量另见 Q05.3。 |
+| Q05.1 | 节点、单元、部件、全局四种模式各一个用例 | [证据齐备](../q05-d3plot-histories/comparison-d34.md) | 五版重测节点、实体与壳，25 组符合容差。5 组错层各 12 个样点超差，拒绝交付。部件与全局见 Q05.3。 |
 | Q05.2 | 一次请求多个实体，返回多条曲线，每条带实体 ID、分量、单位 | [证据齐备](../../../../tests/test_history_tools.py) | 一次多实体请求逐条核验顺序、ID、分量、单位、元数据和 CSV 值，缺实体拒绝。 |
 | Q05.3 | 与 LASSO 读回的同一量一致（容差内） | [证据齐备](../q05-native-mpp/comparison-d34.md) | 五版 46 条部件与全局曲线的 40,828 个值和时刻逐项相同。节点与单元对照见 Q05.1，错层反例保留。 |
 
@@ -247,16 +248,16 @@
 
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
-| P05.1 | SPC、规定运动、节点力、Segment 压力、重力、初速度、刚性墙、CNRB、无反射边界各有一个 L2 用例 | [证据齐备](../include-transform-source-refresh/p05-boundary-contact-parts/report.md) | 九类边界定义均经 4.13 与 4.10.11 双版保存、重开和导出核对。 |
+| P05.1 | SPC、规定运动、节点力、Segment 压力、重力、初速度、刚性墙、CNRB、无反射边界各有一个 L2 用例 | [证据齐备](../include-transform-source-refresh/p05-boundary-segment-scope/report.md) | 4.13 与 4.10.11 双版分别保存、重开、导出九类单文件边界定义。每版 59 项原始差异均有记录，按字段核对后语义差异为零。 |
 | P05.2 | 曲线（DEFINE_CURVE）与载荷引用正确，单位由调用者声明 | [证据齐备](../p05-plate-loads/report.md) | 壳板声明 m-kg-s，规定运动、节点力、体载荷同引曲线 2，四个点与引用均经双版读回。 |
-| P05.3 | 保存重开后卡片字段与预期一致，引用检查通过 | [部分证据](../v05-review-round2/report.md) | 九类标准用例已读回，但多刚体约束重复 PID 和负坐标系编号可能漏报，需修复并补反例。 |
+| P05.3 | 保存重开后卡片字段与预期一致，引用检查通过 | [证据齐备](../p05-cid-pid-guards/report.md) | P05.1 双版原生读回另配两种 MCP 入口的主机引用检查。28 次含重复刚体号、负坐标号等请求均在写前拒绝，2 个合法批次均能读回。 |
 
 ### P06 接触定义与初始穿透检查
 
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
 | P06.1 | AUTOMATIC_SURFACE_TO_SURFACE、AUTOMATIC_SINGLE_SURFACE、ERODING_SURFACE_TO_SURFACE、TIED_SURFACE_TO_SURFACE_OFFSET、AUTOMATIC_NODES_TO_SURFACE 各一个配方 | [部分证据](../v05-review-round3/report.md) | 五种创建逻辑有主机测例，尚缺全部类型的 MCP 创建和原生回读。 |
-| P06.2 | 主从面可用 Part / Part 集 / Segment 集指定，引用检查通过 | [证据齐备](../p06-contact-endpoints/report.md) | 五版检查覆盖 Part、Part 集与 Segment 集双侧引用，主机检查对应实体及集合。 |
+| P06.2 | 主从面可用 Part / Part 集 / Segment 集指定，引用检查通过 | [证据齐备](../p06-contact-t2-replay/report.md) | 五版实测零件、节点集、侵蚀接触、零件集及面片集。每版 15 个原生作业，检查端点和方向，前后配置不变。 |
 | P06.3 | 原生 Contact Check 报告初始穿透：节点 ID、穿透量；人为制造穿透的语料能被检出，无穿透语料报告 0 | [部分证据](../v05-review-round3/report.md) | 现有 77 节点穿透反例可复现，需补充接触关键字变体和当前模块的作业身份。 |
 | P06.4 | 不自动修复；修复动作需显式调用并保留修复前副本 | [部分证据](../v05-review-round3/report.md) | 显式平移已在两版通过，原件和副本不变。仍需复核当前版本的 MCP 执行路径。 |
 
