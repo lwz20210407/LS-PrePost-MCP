@@ -106,7 +106,7 @@ def test_no_installation_keeps_bundled_and_legacy_queries(tmp_path, monkeypatch)
     expected = {row["id"] for row in service.find_recipe(limit=50)}
     catalog_files = list(ROOT.glob("*/recipe.yaml"))
     catalog = {path.parent.name for path in catalog_files}
-    tasks = {load_recipe(path)[0].task_id for path in catalog_files} | {"P03", "P10"}
+    tasks = {load_recipe(path)[0].task_id for path in catalog_files} | {"P03", "P06", "P08", "P10"}
     assert len(expected) >= 30 and expected <= catalog
     with pytest.warns(RuntimeWarning, match="not configured"):
         found = service.find_recipe(include_candidates=True, limit=50)
@@ -119,7 +119,18 @@ def test_no_installation_keeps_bundled_and_legacy_queries(tmp_path, monkeypatch)
             all_rows.extend(rows)
         assert len({row["id"] for row in all_rows}) == len(all_rows)
         assert found == sorted(all_rows, key=lambda row: row["id"])[:50]
-        bundled = [row for row in all_rows if not row["id"].startswith("model:")]
+        hosts = [r for r in all_rows if r["id"].startswith(("contact:", "mesh:"))]
+        assert {r["id"] for r in hosts} == {
+            "mesh:detach_shells", "mesh:smooth_shells", "mesh:offset_shells", "mesh:array_elements",
+            "contact:automatic_single_surface", "contact:automatic_surface_to_surface",
+            "contact:automatic_nodes_to_surface", "contact:tied_surface_to_surface_offset",
+            "contact:eroding_surface_to_surface",
+        }
+        for row in hosts:
+            assert row["tier"] == "candidate" and row["backend"] == row["channel"] == "keyword"
+            assert row["native_executed"] is False and row["versions_verified"] == []
+            assert row["task_id"] == ("P06" if row["id"].startswith("contact:") else "P08")
+        bundled = [row for row in all_rows if not row["id"].startswith(("model:", "contact:", "mesh:"))]
         assert len(bundled) == len(catalog)
         assert {row["id"] for row in bundled} == catalog
         assert {row["id"] for row in bundled if row["tier"] == "T2"} == expected

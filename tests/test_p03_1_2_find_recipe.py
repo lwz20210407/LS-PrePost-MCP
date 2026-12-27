@@ -102,7 +102,14 @@ def test_explicit_task_and_channel_discovery_keeps_l1_candidate_metadata(service
         _assert_honest_l1_candidate(row, "P10")
 
     all_keyword = service.find_recipe(channel="keyword", include_candidates=True, limit=50)
-    assert {row["id"] for row in all_keyword} == ALL_MODEL_IDS
+    assert {row["id"] for row in all_keyword if row["id"].startswith("model:")} == ALL_MODEL_IDS
+    assert {row["id"] for row in all_keyword} == ALL_MODEL_IDS | {
+        "mesh:detach_shells", "mesh:smooth_shells", "mesh:offset_shells", "mesh:array_elements",
+        "contact:automatic_surface_to_surface", "contact:automatic_single_surface",
+        "contact:automatic_nodes_to_surface", "contact:eroding_surface_to_surface",
+        "contact:tied_surface_to_surface_offset",
+    }
+    assert len(all_keyword) == len(ALL_MODEL_IDS) + 9
 
 
 @pytest.mark.parametrize("recipe_id", sorted(ALL_MODEL_IDS))
