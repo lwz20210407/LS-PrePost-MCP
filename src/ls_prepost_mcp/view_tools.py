@@ -74,6 +74,8 @@ class ViewTools(FringeTools, MovieTools):
         restore_preset_name: str | None = None,
         capture: bool = True,
         execute: bool = False,
+        save_native_view_name: str | None = None,
+        restore_native_view_name: str | None = None,
     ) -> dict:
         """G01: apply a standard view, projection, incremental global XYZ rotation, fit and absolute native zoom and pan.
 
@@ -83,7 +85,10 @@ class ViewTools(FringeTools, MovieTools):
         solids, parallel projection, no pan), then shows all parts again. Other parts can occlude the target.
         Batch prepares a cfile by default. execute=True runs it once in an isolated headless process and
         returns a PNG. Session uses an existing GUI without starting one. Named presets store requests
-        bound to model and build, never a captured camera. Returns JobResult/v1.
+        bound to model and build. In an owned 4.13.0.1 Win32 session, save_native_view_name bookmarks the
+        current orientation without new camera instructions. Use restore_native_view_name on its own to
+        apply that orientation and compare the PNG exactly. Leave scene, state and viewport unchanged.
+        Neither command reads the camera matrix or restores color or appearance. Returns JobResult/v1.
         """
         if context not in ("batch", "session") or type(capture) is not bool or type(execute) is not bool:
             raise ValueError("context must be batch or session; capture and execute must be Boolean")
@@ -97,6 +102,29 @@ class ViewTools(FringeTools, MovieTools):
             raise ValueError("file_type must be keyword or d3plot")
         camera = dict(view=view, projection=projection, rotation_xyz_degrees=rotation_xyz_degrees,
                       zoom_scale=zoom_scale, pan_xy=pan_xy, center_on=center_on)
+        if save_native_view_name is not None or restore_native_view_name is not None:
+            from .native_views import named_view
+
+            save = save_native_view_name is not None
+            if (context != "session" or not capture or (save and restore_native_view_name is not None)
+                    or save_preset_name is not None or restore_preset_name is not None
+                    or fit or any(v is not None for v in camera.values())):
+                raise ValueError("Use one native view name alone in a GUI session with capture enabled")
+            name = save_native_view_name if save else restore_native_view_name
+            manager = self._session_manager()
+            with manager.lock(session_id):
+                reply, data = named_view(manager, session_id, name, save=save)
+                manager.journal(session_id, dict(action="set_view", parameters=dict(
+                    save_native_view_name=save_native_view_name, restore_native_view_name=restore_native_view_name,
+                    capture=True), result=reply))
+            if reply["status"] != "succeeded":
+                return _result("failed", data, job_id=reply.get("request_id"), stage="execution",
+                               error=dict(reply.get("error") or {"message": "Native view operation failed"}))
+            warning = ("Confirm the bookmark by restoring it after moving the camera" if save else
+                       "Equal pixels verify the image only. Symmetric or hidden geometry can mask a different orientation")
+            return _result("succeeded", data, job_id=reply["request_id"], stage="execution", warnings=[warning],
+                           artifacts=[_artifact(item) for item in reply["artifacts"]],
+                           scope="session orientation only, without camera matrix readback")
         center_parts = ()
         if restore_preset_name is not None:
             if fit or save_preset_name is not None or any(v is not None for v in camera.values()):
