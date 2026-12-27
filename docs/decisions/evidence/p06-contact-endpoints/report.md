@@ -1,5 +1,17 @@
 # P06 五种单接触形式的原生初始穿透检查
 
+## 直接检查模型
+
+对只含下表中一组接触的实体模型，可直接调用 `check_model(model="assembly.k", native_contact=True)`。程序从卡片读取关键字及两侧类型和编号，在无图形模式下检查初始构型。默认不启动原生检查。多接触、非平铺模型或无法确认的接触形式会明确报错。
+
+读取 `data.contact_check.native_count`、`max_depth` 和 `nodes` 查看穿透数、最大深度和节点向量。深度使用模型坐标单位。若 `nodes_truncated` 为真，完整节点表在本次作业的 `nodal-penetrations.txt` 中。检查执行成功时仍可能存在穿透，此时 `initial_penetrations` 为 `failed`，`data.ok` 为假。检查过程中不修改模型。
+
+在干净提交 `6b5baf01ebd042d0d9962f0a6f2cb607f285869d` 上，使用与下表互换的 full 和 compact 配置，执行 `tests/test_contact_check_recipe.py::test_check_model_native_contact`。每个版本都核对五种输入及各自的间隙、穿透两种位置。[两种入口的对照记录](entry.json)包括 50 对结果和 150 个互不重复的原生作业，其中 75 个来自下文的显式配方记录。输入、命令、计数、峰值和节点表逐对相同。穿透向量分量与预设位移的最大偏差约为 `1.0 × 10⁻⁵`，小于 `1.1 × 10⁻⁵` 的测试限值。
+
+反向几何估算仅搜索了 50 个节点中的 18 个，其余 32 个未搜索。原生双侧报告与主机估算分别保留。可执行文件的完整 SHA-256 在启动前及复验时单独读取，大文件作业清单只记录大小与修改时间。
+
+## 显式选择配方
+
 在 `find_recipe(task_id="P06")` 返回的配方中，按模型中已有的接触关键字、双方集合类型和实际编号选择。下表给出[自建模型](../../../../examples/workflows/fixture_roundtrip.py)的复现输入。模型采用平铺单文件、单接触、实体单元和已记录的默认接触检查选项，单位沿用模型。关键字后的两个数字分别为接触卡中 A、B 的面类型。
 
 | `run_recipe` 的 `recipe` | 关键字末段与面类型 | `parameters` | MCP 配置 | 穿透 A / B 节点数 | 峰值 |

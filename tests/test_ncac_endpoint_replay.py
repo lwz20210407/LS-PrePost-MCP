@@ -1,0 +1,76 @@
+"""Pin the NCAC counterexample and the fresh corrected queries without redistributing models."""
+
+import hashlib
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EV = ROOT / "docs/decisions/evidence"
+FILE = EV / "g03-ncac-endpoints/observations.json"
+OLD = EV / "g03-p12-ncac-d21"
+DATA = json.loads(FILE.read_bytes())
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def test_original_omission_and_driver_failure_remain_explicit():
+    assert digest(FILE) == "c5f36897bf185cd5962cafa65510dfde3318e57ff83d863f537c4bf3f534f50e"
+    assert DATA["previous_sha256_lf"] == digest(OLD / "observations.json")
+    assert DATA["previous_coverage_sha256_lf"] == digest(OLD / "coverage.json")
+    assert DATA["task"] == "G03" and DATA["schema"] == 1
+    assert DATA["read_only"] and DATA["native_executed"] is DATA["solver_executed"] is False
+    assert DATA["initial_audit"]["status"] == "failed" and DATA["initial_audit"]["affected_runs"] == 6
+    assert DATA["independent_audit"]["status"] == "passed"
+    candidate = DATA["contexts"]["candidate"]
+    integrated = DATA["contexts"]["integrated"]
+    assert candidate["git_tree"] == "384ed2bd72e9a4da84f2bd101ba8a37ebbc90811"
+    assert candidate["dirty"] and candidate["files"] == 1078
+    assert integrated["git_head"] == "20131ff2fbde4a017b1e871f561f9405f9fcb234"
+    assert integrated["git_tree"] == "134eed201210514fd38c40a680d7151122ea70fd"
+    assert integrated["source_snapshot_sha256"] == "8aa794538b025f4505905ad3e89b9a03ebfa4a333ae306bd610fc4ce2f6401eb"
+    assert not integrated["dirty"] and integrated["files"] == 1101
+    assert integrated["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
+    for name, token in DATA["modules_sha256_lf"].items():
+        assert digest(ROOT / name) == token
+    assert not re.search(r'(?<!\w)[A-Za-z]:[\\/]|\\\\|/Users/|/home/|/tmp/|@', json.dumps(DATA))
+    for key in ("entity_id", "coordinates", "body_ids", "part_ids", "material_ids", "path", "elements", "nodes"):
+        assert f'"{key}":' not in json.dumps(DATA)
+
+
+def test_yaris_gains_only_the_three_missing_links_in_each_attribute_domain():
+    before = json.loads((OLD / "observations.json").read_bytes())["cases"]
+    coverage = json.loads((OLD / "coverage.json").read_bytes())["cases"]
+    assert DATA["cases"].keys() == before.keys() == coverage.keys()
+    jobs = set()
+    for case, expected in {"econoline": (12, 0), "silverado": (15, 0), "yaris": (14, 1)}.items():
+        current, prior = DATA["cases"][case], before[case]["g03"]
+        assert current["input_sha256"] == before[case]["checked_sha256"]
+        assert (current["selected"], current["changed_rows"]) == expected
+        assert current["selected"] == prior["selected"]
+        assert current["selector_sha256"] == prior["selector_sha256"]
+        assert current["selection_sha256"] == prior["selection_sha256"]
+        assert current["prior_rows_sha256"] == prior["expected_rows_sha256"]
+        assert (current["verified_rows_sha256"] != current["prior_rows_sha256"]) == (case == "yaris")
+        assert current["read_only"] and current["same_nodes"] and current["same_coordinates"]
+        missing = coverage[case]["omitted"]
+        assert current["omitted_element_keywords"] == sorted(set(missing) - {"*ELEMENT_BEAM", "*ELEMENT_DISCRETE"})
+        assert current["changed_rows"] == missing["*ELEMENT_DISCRETE"]["selected_node_hits"]
+        for attribute in ("material", "part"):
+            restored = missing["*ELEMENT_DISCRETE"][f"additional_node_{attribute}_links"]
+            assert current[f"added_{attribute}_links"] == restored == 3 * expected[1]
+        assert current["checks"] == dict(input_bytes_unchanged="passed", requested_properties="missing")
+        assert current["warnings"] == prior["warnings"]
+        assert set(current["runs"]) == {"full", "compact"}
+        for profile, pair in current["runs"].items():
+            assert set(pair) == {"candidate", "integrated"}
+            old = prior["runs"][profile]
+            for run in (old, *pair.values()):
+                assert run["schema_sha256"] == old["schema_sha256"] and run["status"] == "partial"
+                assert re.fullmatch("[0-9a-f]{32}", run["job_id"]) and run["job_id"] not in jobs
+                jobs.add(run["job_id"])
+            for run in pair.values():
+                assert run["observed_rows_sha256"] == current["verified_rows_sha256"]
+    assert len(jobs) == 18

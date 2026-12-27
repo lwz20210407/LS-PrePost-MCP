@@ -1,0 +1,15 @@
+# G03 三车关键词选区的梁与离散单元归属复核
+
+这里复核 [D21 的漏项](../g03-p12-ncac-d21/report.md)。原模型来自 [NHTSA 发布的 NCAC 车辆](https://www.nhtsa.gov/crash-simulation-vehicle-models)，各车版本、署名、来源和成员散列沿用[原始记录](../g03-p12-ncac/observations.json)。在本机只读打开独立原件。归档不含模型、坐标、车辆节点号或刚体编号。
+
+两轮都通过真实 stdio MCP 的 `query_entities`，每车各用 full、compact 查询一次。候选轮在 D21 上增加了端点代码与测试，Git 树为 `384ed2bd72e9a4da84f2bd101ba8a37ebbc90811`。集成轮采用干净提交 `20131ff2fbde4a017b1e871f561f9405f9fcb234`，对应 1,101 份源文件。两轮 `entity_query.py` 及端点测试均与各自 Git 对象按 LF 规范化后相同。[回执](observations.json)记录两轮不同的快照、作业编号及复核摘要。
+
+| 车型 | 选中节点 | 归属变化的节点 | 补入部件 / 材料关系 | 尚未按连接解析的单元关键词后缀 |
+| --- | ---: | ---: | ---: | --- |
+| Econoline | 12 | 0 | 0 / 0 | MASS、SEATBELT_ACCELEROMETER |
+| Silverado | 15 | 0 | 0 / 0 | MASS、MASS_PART |
+| Yaris | 14 | 1 | 3 / 3 | MASS |
+
+原选择谓词、选中节点和参考坐标逐一不变。独立读取器先复现 D21 的壳与实体归属，再按原卡逐行加入普通 BEAM 与 DISCRETE 的 N1、N2。梁方向节点及离散单元向量号不参与归属。Yaris 增加的三个部件和三个材料来自先前遗漏的离散单元端点。两轮与独立参考的全部观测行均相符。其余未覆盖的连接类型明确列出，12 次查询均保留 `partial` 与 `requested_properties=missing`。
+
+集成轮的首次外部比对在读取完毕后未通过，原因是采集脚本直接比较内存中的警告元组和从 JSON 读回的列表。保留该轮失败及日志摘要。另行复核三轮原始请求和清单，统一按 JSON 比较警告，并独立重算目标行，确认并无警告内容差异。此结论仅覆盖上表选区，不替代整车运动副或求解器验证。全程未运行 LS-PrePost 或求解器。
