@@ -13,11 +13,11 @@ def digest(path):
 
 
 def test_default_scope_preserves_unconfirmed_identity_despite_clock_agreement():
-    path = BASE / "time-d33.json"
-    assert digest(path) == "58175e93b8a7c19a4afda70ef2d9be675449eb3565a80674db39fd6d546f3b17"
+    path = BASE / "time-d34.json"
+    assert digest(path) == "10fb2a8cd88ea04da090292b73ccb6dc3f80ad61af9ee7a27b0cd11b9dd1b1ab"
     doc = json.loads(path.read_bytes())
-    assert doc["actual_git_revision"] == "8efc07c5290709cfabffbe11b0b29e7fccf75ac0"
-    assert doc["tree"] == "1ef73e38d2ba8f022492ed380d505181f08f9c09"
+    assert doc["actual_git_revision"] == "c7e5663c553718f81328e42108cf388ac7cf07bf"
+    assert doc["tree"] == "6b55cee8228233ee0e76b9e879975bb0a9be640d"
     assert doc["scope"] == "default" and len(doc["families"]) == 5
     for name, expected in doc["source_identity"].items():
         assert digest(ROOT / name) == expected
@@ -55,3 +55,36 @@ def test_default_scope_preserves_unconfirmed_identity_despite_clock_agreement():
             jobs.update([row["result_info_job_id"], row["native_job_id"]])
             engines.add(row["engine_sha256"])
     assert samples == 20_635 and partial == 10 and len(jobs) == 50 and len(engines) == 25
+
+
+def test_new_capture_preserves_prior_values_and_uses_new_jobs():
+    path = BASE / "time-d33.json"
+    assert digest(path) == "58175e93b8a7c19a4afda70ef2d9be675449eb3565a80674db39fd6d546f3b17"
+    old = json.loads(path.read_bytes())
+    new = json.loads((BASE / "time-d34.json").read_bytes())
+    assert old["actual_git_revision"] == "8efc07c5290709cfabffbe11b0b29e7fccf75ac0"
+    assert new["source_count"] == 1180
+    assert new["source_snapshot_sha256"] == "82ac3fe02007a027ca8170915a4d91764c22061d2d87b148f4a9a1cc0cb42067"
+    assert old["source_identity"].keys() == new["source_identity"].keys()
+    changed = {name for name, value in new["source_identity"].items() if value != old["source_identity"][name]}
+    assert changed == {
+        "src/ls_prepost_mcp/core/contracts.py",
+        "src/ls_prepost_mcp/domain/results/lasso_backend.py",
+        "src/ls_prepost_mcp/domain/results/mpp_shards.py",
+        "src/ls_prepost_mcp/result_overview.py",
+    }
+    jobs, engines = [], []
+
+    assert old["families"] == new["families"]
+    for a, b in zip(old["runs"], new["runs"], strict=True):
+        assert a["version"] == b["version"]
+        assert a["report_sha256"] != b["report_sha256"] and a["junit_sha256"] != b["junit_sha256"]
+        for previous, current in zip(a["cases"], b["cases"], strict=True):
+            for row, parent in ((previous, old), (current, new)):
+                assert row.pop("actual_git_revision") == parent["actual_git_revision"]
+                assert row["native_process"].pop("pid") > 0
+                jobs.extend([row.pop("native_job_id"), row.pop("result_info_job_id")])
+                engines.append(row.pop("engine_sha256"))
+                assert len(row.pop("inspect_response_sha256")) == 64
+            assert previous == current
+    assert len(jobs) == len(set(jobs)) == 100 and len(engines) == len(set(engines)) == 50
