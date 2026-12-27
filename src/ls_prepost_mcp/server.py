@@ -27,7 +27,7 @@ class _ExplicitMetadata(FuncMetadata):
 
 
 def _enforce_explicit_contract(server: FastMCP, name: str) -> None:
-    """Match compact's strict, explicit argument contract on canonical full tools."""
+    """Reject unknown fields and type coercion at the MCP boundary."""
     tool = server._tool_manager.get_tool(name)
     model = tool.fn_metadata.arg_model
     model.model_config["extra"] = "forbid"
@@ -48,6 +48,7 @@ def build_server(settings: Settings | None = None, tool_profile: str | None = No
         for name in ("lspp_find_operations", "lspp_describe_operation", "lspp_run_operation"):
             function = getattr(compact, name)
             server.tool(name=name)(reference_tool(function) if name == "lspp_run_operation" else function)
+            _enforce_explicit_contract(server, name)
         return server
     for name in SERVICE_TOOLS:
         function = bind_alias(getattr(service, name), name)
