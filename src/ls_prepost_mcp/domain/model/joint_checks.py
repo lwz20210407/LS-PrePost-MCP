@@ -12,6 +12,7 @@ and 1e-2 x |N1N3| an error (the joint would snap the bodies together at the firs
 """
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass, field
 
@@ -321,7 +322,8 @@ def check_joints(deck: KeywordDeck) -> dict:
     skipped: list[str] = []  # unreadable *NODE blocks: their nodes count as undefined (joints unverified)
     ids, xyz = nodes(deck, skipped)
     position = dict(zip(ids.tolist(), xyz))
-    size = float(np.linalg.norm(xyz.max(axis=0) - xyz.min(axis=0))) if len(xyz) else 1.0
+    # A finite model span can overflow a squared Euclidean norm.
+    size = math.dist(xyz.max(axis=0), xyz.min(axis=0)) if len(xyz) else 1.0
     out: dict = {"joints": [], "errors": [], "warnings": [], "unverified": [{"reason": f"node block not read: {s}"}
                                                                             for s in skipped], "not_checked": []}
     pairs: dict[frozenset, list[tuple[str, np.ndarray | None, dict]]] = {}
@@ -409,12 +411,14 @@ def _geometry(kind: str, n: dict, required: tuple, coincident: tuple, position: 
     undefined = [n[i] for i in required if n[i] not in position]
     if undefined:  # the reference check reports dangling node IDs; nothing to measure here
         return [("unverified", {**site, "reason": f"nodes {undefined} are not defined in this deck"})]
+    if not math.isfinite(size):
+        return [("unverified", {**site, "reason": "Joint model extent exceeds the finite coordinate range"})]
     p = {i: position[n[i]] for i in required}
-    scale = float(np.linalg.norm(p[3] - p[1])) if 3 in p else size
+    scale = math.dist(p[3], p[1]) if 3 in p else size
     if 3 in p and scale <= 1e-12 * max(size, 1.0):
         return [("errors", {**site, "kind": "joint_zero_axis", "message": "N1 and N3 coincide; the axis is undefined"})]
     for i, j in coincident:
-        gap = float(np.linalg.norm(p[i] - p[j]))
+        gap = math.dist(p[i], p[j])
         if gap > ERROR * scale:
             found.append(("errors", {**site, "kind": "joint_nodes_not_coincident", "pair": [n[i], n[j]], "gap": gap,
                                      "message": f"N{i} and N{j} are {gap:.4g} apart (axis length {scale:.4g})"}))
@@ -423,18 +427,20 @@ def _geometry(kind: str, n: dict, required: tuple, coincident: tuple, position: 
                                        "message": f"N{i} and N{j} are {gap:.4g} apart; the solver warns beyond "
                                                   f"1e-4 x |N1N3| = {WARN * scale:.4g}"}))
     if kind == "UNIVERSAL":
-        u, v = p[3] - p[1], p[4] - p[2]
-        cos = abs(float(u @ v)) / max(float(np.linalg.norm(u) * np.linalg.norm(v)), 1e-300)
+        u, v = (p[3] - p[1]) / scale, p[4] - p[2]
+        length = math.hypot(*v)
+        cos = abs(float(u @ (v / length))) if length else 0.0
         # validated vehicle models (NCAC Econoline) carry |cos| up to 0.005: small deviations are warnings
-        if np.linalg.norm(v) == 0 or cos > UNIVERSAL_ERROR:
+        if not length or cos > UNIVERSAL_ERROR:
             found.append(("errors", {**site, "kind": "universal_axes_not_perpendicular", "cos": cos,
                                      "message": f"N1-N3 and N2-N4 must be perpendicular (|cos| = {cos:.3g})"}))
         elif cos > UNIVERSAL_WARN:
             found.append(("warnings", {**site, "kind": "universal_axes_not_perpendicular", "cos": cos,
                                        "message": f"N1-N3 and N2-N4 deviate from perpendicular (|cos| = {cos:.3g})"}))
     if 5 in p and kind in ("TRANSLATIONAL", "LOCKING", "ROTATIONAL_MOTOR"):
-        u, w = p[3] - p[1], p[5] - p[1]
-        if np.linalg.norm(np.cross(u, w)) <= 1e-6 * np.linalg.norm(u) * max(float(np.linalg.norm(w)), 1e-300):
+        u, w = (p[3] - p[1]) / scale, p[5] - p[1]
+        length = math.hypot(*w)
+        if not length or math.hypot(*np.cross(u, w / length)) <= 1e-6:
             found.append(("errors", {**site, "kind": "joint_collinear_nodes",
                                      "message": "N1, N3 and N5 are collinear; the rotation about N1-N3 is not fixed"}))
     return found
@@ -476,22 +482,31 @@ def _sides(bodies: RigidBodies, a_nodes: list[int], b_nodes: list[int], site: di
     return pick(a), pick(b), None
 
 
+def _axes(joints: list) -> list[tuple[np.ndarray, np.ndarray]]:
+    result = []
+    for kind, axis, point, _ in joints:
+        if kind in ("REVOLUTE", "CYLINDRICAL") and axis is not None:
+            length = math.hypot(*axis)
+            if length:
+                result.append((point, axis / length))
+    return result
+
+
 def _on_one_line(joints: list) -> bool:
     """Revolute / cylindrical axes on one line and spherical points on it: redundant but compatible (a hinge
     with a pin on each side, common in vehicle models), so not reported."""
-    lines = [(point, axis / np.linalg.norm(axis)) for kind, axis, point, _ in joints
-             if kind in ("REVOLUTE", "CYLINDRICAL") and axis is not None and np.linalg.norm(axis) > 0]
+    lines = _axes(joints)
     if not lines or any(kind not in ("REVOLUTE", "CYLINDRICAL", "SPHERICAL") for kind, _, _, _ in joints):
         return False
     origin, direction = lines[0]
-    scale = max(float(np.linalg.norm(p - origin)) for p in [point for _, _, point, _ in joints] + [origin]) or 1.0
+    scale = max(math.dist(point, origin) for _, _, point, _ in joints) or 1.0
 
     def off(point: np.ndarray) -> float:
-        d = point - origin
-        return float(np.linalg.norm(d - (d @ direction) * direction))
+        d = (point - origin) / scale
+        return math.hypot(*(d - (d @ direction) * direction))
 
-    return all(np.linalg.norm(np.cross(direction, u)) <= 1e-3 and off(p) <= 1e-3 * scale for p, u in lines[1:]) and \
-        all(off(point) <= 1e-3 * scale for kind, _, point, _ in joints if kind == "SPHERICAL")
+    return all(np.linalg.norm(np.cross(direction, u)) <= 1e-3 and off(p) <= 1e-3 for p, u in lines[1:]) and \
+        all(off(point) <= 1e-3 for kind, _, point, _ in joints if kind == "SPHERICAL")
 
 
 def _overconstrained(pairs: dict, position: dict) -> list[dict]:
@@ -500,8 +515,7 @@ def _overconstrained(pairs: dict, position: dict) -> list[dict]:
         if len(joints) < 2 or _on_one_line(joints):
             continue
         total = sum(RULES[kind][2] for kind, _, _, _ in joints)
-        axes = [axis / np.linalg.norm(axis) for kind, axis, _, _ in joints
-                if kind in ("REVOLUTE", "CYLINDRICAL") and axis is not None and np.linalg.norm(axis) > 0]
+        axes = [axis for _, axis in _axes(joints)]
         skew = any(np.linalg.norm(np.cross(axes[0], other)) > 1e-3 for other in axes[1:])
         if total > 6 or skew:
             reason = f"{total} relative DOF constrained" if total > 6 else "revolute/cylindrical axes not collinear"
