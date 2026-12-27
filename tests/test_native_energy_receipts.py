@@ -10,6 +10,8 @@ BASE = json.loads((EVIDENCE / "baseline.json").read_bytes())
 RUNS = DATA["runs"]
 CURRENT = EVIDENCE / "guarded.json"
 GUARDED = json.loads(CURRENT.read_bytes())
+REPLAY = EVIDENCE / "replayed.json"
+AFTER_ASCII = json.loads(REPLAY.read_bytes())
 
 
 def test_q12_jobs_bind_current_code_and_all_known_owners():
@@ -23,8 +25,15 @@ def test_q12_jobs_bind_current_code_and_all_known_owners():
     assert GUARDED["sources"] == DATA["sources"]
     changed = {k for k, v in DATA["modules_sha256_lf"].items() if GUARDED["modules_sha256_lf"][k] != v}
     assert changed == {"native_energy.py", "native_energy_scl.py"}
+    assert digest(REPLAY) == "95ff8eb12f12ea078a70035d64430aaa457b315e8bdeceb346b8f2e700bf2632"
+    assert AFTER_ASCII["head"] == "a4f39922f9941ded1c950ecef9f7f10bb503c3af"
+    assert AFTER_ASCII["tree"] == "0af9ed8c95a50739616dd7764bd89f04b687660f"
+    assert AFTER_ASCII["previous_sha256_lf"] == digest(CURRENT)
+    assert AFTER_ASCII["sources"] == GUARDED["sources"]
+    before, after = GUARDED["modules_sha256_lf"], AFTER_ASCII["modules_sha256_lf"]
+    assert before.keys() == after.keys() and {k for k in before if before[k] != after[k]} == {"energy_tools.py"}
     for name in ("energy_tools.py", "native_energy.py", "native_energy_scl.py", "native_binout_scl.py"):
-        assert digest(ROOT / "src/ls_prepost_mcp" / name) == GUARDED["modules_sha256_lf"][name]
+        assert digest(ROOT / "src/ls_prepost_mcp" / name) == after[name]
     bolt = DATA["sources"]["bolt"]
     assert set(bolt["sha256"]) == {"binout0000", "binout0004", "binout0005", "binout0007"}
     assert bolt["requested_file"] == "binout0004" and set(bolt["shard_owners"].values()) == {"binout0000"}
@@ -54,6 +63,34 @@ def test_guarded_replays_use_new_jobs_and_preserve_every_historical_curve_and_bo
         assert audit["guarded_reads"] == (16 if new["case"] == "heart" else 18)
         assert audit["pid"] > 0 and audit["returncode"] == 0 and audit["graphics"] is False
         assert len(audit["echo_sha256"]) == len(audit["source_config_sha256"]) == 64
+
+
+def test_binout_replay_after_ascii_integration_preserves_coverage_and_original_native_program():
+    joined = [*BASE["runs"], *RUNS, *GUARDED["runs"], *AFTER_ASCII["runs"]]
+    ids = [uid for r in joined for uid in (r["job"], r["native"]["jobs"][0]["job_id"])]
+    assert len(ids) == len(set(ids)) == 32
+    for old, new in zip(GUARDED["runs"], AFTER_ASCII["runs"], strict=True):
+        for key in ("case", "profile", "status", "verdict", "parameters", "max_abs_error",
+                    "exact_f32_after_conversion"):
+            assert old[key] == new[key]
+        for name in ("energy_balance.csv", "part_energy.csv"):
+            assert old["artifacts"][name] == new["artifacts"][name]
+        assert {k: v for k, v in old["native"].items() if k != "jobs"} == {
+            k: v for k, v in new["native"].items() if k != "jobs"
+        }
+        assert len(new["native"]["jobs"]) == 1
+        first, second = (r["native"]["jobs"][0] for r in (old, new))
+        for key in ("csv_sha256", "input_sha256", "executable_sha256", "samples", "series",
+                    "max_time_error", "max_abs_error", "shard"):
+            assert first[key] == second[key]
+        audit = new["audit"]
+        assert audit["only_staged_paths_differ"] is True
+        assert audit["previous_script_sha256"] == first["script_sha256"]["energy.scl"]
+        assert first["script_sha256"]["commands.cfile"] == second["script_sha256"]["commands.cfile"]
+        assert audit["guarded_reads"] == (16 if new["case"] == "heart" else 18)
+        assert audit["pid"] > 0 and audit["returncode"] == 0 and audit["graphics"] is False
+        assert len(audit["echo_sha256"]) == len(audit["source_config_sha256"]) == 64
+    assert sum(r["native"]["sample_count"] for r in AFTER_ASCII["runs"]) == 105524
 
 
 def test_both_new_profiles_now_cover_the_old_omissions():
