@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "docs/decisions/evidence/a09-publication-guard"
 DATA = json.loads((HERE / "observations.json").read_bytes())
 CURRENT = json.loads((HERE / "physical-lines.json").read_bytes())
+PERSISTENCE = json.loads((HERE / "persistence-lines.json").read_bytes())
 HEADS = {
     "D34": "c7e5663c553718f81328e42108cf388ac7cf07bf",
     "D35": "455b0de94d1d8b710aef1577393015beb697bf86",
@@ -69,7 +70,28 @@ def test_sources_are_bound_to_measured_checkouts():
         sweep, "src/ls_prepost_mcp/automation/recipes.py", "src/ls_prepost_mcp/server.py",
         "src/ls_prepost_mcp/domain/model/geometry.py",
     }
-    for path, digest in CURRENT["source_lf"].items():
+    replay = lf(HERE / "persistence-lines.json")
+    assert sha(replay) == "8639886c48f8b11db14166c0beac506c28f85f559828e582571acb111f1dfffe"
+    assert not re.search(rb"(?i)[a-z]:[\/]|\\|pythonwoking|appdata", replay)
+    assert PERSISTENCE["schema_version"] == 3 and PERSISTENCE["previous_physical_lines_lf"] == sha(updated)
+    assert PERSISTENCE["previous_archive_lf"] == sha(raw)
+    assert set(PERSISTENCE["controls"]) == set(PERSISTENCE["mcp"]) == {"D59"}
+    assert all(PERSISTENCE[k] == CURRENT[k] for k in (
+        "task", "native_executed", "solver_executed", "acceptance_changed",
+        "model", "model_nodes", "table", "legacy_table_lf", "legacy_native_sources",
+    ))
+    refreshed = PERSISTENCE["controls"]["D59"]
+    assert refreshed["head"] == "648be4db083f78f8b7304190093100e4593787ae"
+    assert refreshed["files"] == 1286 and not refreshed["native"]
+    assert refreshed["snapshot"] == "4cd698456e62e7d08a9dc6a5798407cd0c23349a9f89732956d5642c51e00e47"
+    assert refreshed["sweeps_lf"] == latest["sweeps_lf"]
+    grid = json.loads((HERE.parent / "a09-host-grid/persistence-observations.json").read_bytes())
+    assert PERSISTENCE["source_lf"] == grid["bindings"]
+    assert PERSISTENCE["source_lf"].keys() == CURRENT["source_lf"].keys()
+    assert [k for k, v in PERSISTENCE["source_lf"].items() if CURRENT["source_lf"][k] != v] == [
+        "src/ls_prepost_mcp/domain/model/persist.py",
+    ]
+    for path, digest in PERSISTENCE["source_lf"].items():
         assert sha(lf(ROOT / path)) == digest, path
 
     def git(*args, data=None):
@@ -81,6 +103,8 @@ def test_sources_are_bound_to_measured_checkouts():
     sources.update({HEADS["D37"] + ":" + p: v for p, v in DATA["source_lf"].items()})
     assert git("rev-parse", latest["head"] + "^{tree}").decode().strip() == CURRENT["review_tree"]
     sources.update({latest["head"] + ":" + p: v for p, v in CURRENT["source_lf"].items()})
+    assert git("rev-parse", refreshed["head"] + "^{tree}").decode().strip() == PERSISTENCE["review_tree"]
+    sources.update({refreshed["head"] + ":" + p: v for p, v in PERSISTENCE["source_lf"].items()})
     stream = io.BytesIO(git("cat-file", "--batch", data="".join(f"{ref}\n" for ref in sources).encode()))
     for ref, digest in sources.items():
         _, kind, size = stream.readline().split()
@@ -90,7 +114,7 @@ def test_sources_are_bound_to_measured_checkouts():
 
 
 def test_three_row_controls_preserve_both_original_false_successes():
-    controls = {**DATA["controls"], **CURRENT["controls"]}
+    controls = {**DATA["controls"], **CURRENT["controls"], **PERSISTENCE["controls"]}
     for i, filename in enumerate(("distance.csv", "case.json")):
         old = controls["D34"]["results"][i]
         assert old["false_success"] and old["filename"] == filename
@@ -101,7 +125,7 @@ def test_three_row_controls_preserve_both_original_false_successes():
         else:
             # The old parent accepted the digest of a now-unreadable receipt.
             assert old["receipt_sha256"] == old["damaged_sha256"] != old["original_sha256"]
-        for label in ("D35", "D36", "D37", "D56"):
+        for label in ("D35", "D36", "D37", "D56", "D59"):
             case = controls[label]["results"][i]
             assert all(case[k] == old[k] for k in (
                 "retained_job", "retained_manifest_sha256", "filename", "original_sha256", "damaged_sha256", "input_digest",
@@ -129,9 +153,9 @@ def test_earlier_failure_and_external_change_after_reply_are_distinct():
         assert len(replay["errors"]) == 2 and all("c00/distance.csv" in msg for msg in replay["errors"])
 
 
-@pytest.mark.parametrize("label", ("D35", "D36", "D37", "D56"))
+@pytest.mark.parametrize("label", ("D35", "D36", "D37", "D56", "D59"))
 def test_fifty_row_stdio_study_resumes_only_pending_work(label):
-    study = {**DATA["mcp"], **CURRENT["mcp"]}[label]
+    study = {**DATA["mcp"], **CURRENT["mcp"], **PERSISTENCE["mcp"]}[label]
     assert study["private_files"] == 134
     assert [x[0] for x in study["inventories"].values()] == [44, 74, 74, 104]
     steps = study["steps"]
@@ -147,7 +171,14 @@ def test_fifty_row_stdio_study_resumes_only_pending_work(label):
         assert "not enough values to unpack" in steps[2]["reason"]
     else:
         assert all("c00/distance.csv" in s["reason"] for s in steps[1:4])
-    if label == "D56":
+    if label == "D59":
+        event = study["event"]
+        assert study["case35_ns"] < event["write_start_ns"] <= study["damage_ns"] <= event["write_end_ns"]
+        assert study["damage_ns"] == event["after"][0]
+        assert event["after"][1] == sha(b"Controlled broken distance output\n")
+        assert study["job"] not in {s["job"] for s in (*DATA["mcp"].values(), *CURRENT["mcp"].values())}
+        assert steps[2]["reason"] == CURRENT["mcp"]["D56"]["steps"][2]["reason"]
+    elif label == "D56":
         assert study["case35_ns"] < study["damage_ns"] <= study["event"]["timestamp_ns"]
         assert study["event"]["after"][0] == study["damage_ns"]
         assert study["event"]["after"][1] == sha(b"Controlled broken distance output\n")
@@ -200,7 +231,13 @@ def test_forty_nine_matching_geometries_and_one_chart_gap():
     assert plan["keys"] == ["model", "source"] and plan["old"] != plan["current"]
     assert prior_bytes.count(plan["old"].encode()) == 50
     assert prior_bytes.replace(plan["old"].encode(), plan["current"].encode()) == updated
-    for study in (*DATA["mcp"].values(), *CURRENT["mcp"].values()):
+    refresh = lf(HERE / "persistence-summary.csv")
+    replay = PERSISTENCE["plan_binds_paths"]
+    assert replay["old"] == plan["old"] and replay["normalized"] == plan["normalized"]
+    assert len({plan["old"], plan["current"], replay["current"]}) == 3
+    assert sha(refresh) == PERSISTENCE["mcp"]["D59"]["summary_sha256_lf"]
+    assert updated.replace(plan["current"].encode(), replay["current"].encode()) == refresh
+    for study in (*DATA["mcp"].values(), *CURRENT["mcp"].values(), *PERSISTENCE["mcp"].values()):
         assert stable(numbers) == study["measurements"] and sha(svg) == study["plot_sha256_lf"]
 
 
