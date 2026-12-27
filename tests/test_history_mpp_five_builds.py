@@ -2,6 +2,9 @@
 
 import hashlib
 import json
+import re
+import subprocess
+from datetime import datetime
 from pathlib import Path
 
 from tests.version_policy_evidence import assert_version_extension
@@ -31,7 +34,13 @@ def test_five_build_histories_match_each_prior_curve_with_new_processes():
     assert_version_extension(ROOT / policy, pins[policy])
     for name, signature in pins.items():
         if name != policy:
-            assert digest(ROOT / name) == signature
+            archived = subprocess.check_output(["git", "show", active["head"] + ":" + name], cwd=ROOT)
+            assert hashlib.sha256(archived.replace(b"\r\n", b"\n")).hexdigest() == signature
+            if name not in {
+                "src/ls_prepost_mcp/history_tools.py", "src/ls_prepost_mcp/domain/results/lasso_backend.py",
+                "src/ls_prepost_mcp/server.py",
+            }:
+                assert digest(ROOT / name) == signature
     assert len(record["runs"]) == 5
     keys = {"history_job", "database_job", "native_jobs"}
     extra = {"configuration_sha256", "engine_sha256", "process_isolation"}
@@ -126,3 +135,87 @@ def test_shard_and_route_recheck_retains_inputs_and_every_value():
             assert left == right
         assert a == b
     assert len(jobs) == len(set(jobs)) == 140 and len(engines) == len(set(engines)) == 52
+
+
+def test_single_volume_and_sharded_histories_reconcile_each_owner_and_all_raw_samples():
+    current = BASE / "observations-d56.json"
+    assert digest(current) == "4051317c7bfecdb9d2941702e077afb01faf6cb9a01d5cc6a3e62d0b080a2ae0"
+    data = json.loads(current.read_bytes())
+    prior = BASE / "observations-d35b.json"
+    assert data["prior"] == {"path": "docs/decisions/evidence/q05-native-mpp/observations-d35b.json",
+                             "sha256_lf": digest(prior)}
+    old = json.loads(prior.read_bytes())
+    assert data["task"] == "Q05" and data["source_count"] == 1276
+    assert data["head"] == "9d77ff8f0070e80a7162c399969cc46dbb07ad93"
+    assert data["tree"] == "b039eef489d9815e59a6841618defa14799c9f98"
+    assert data["source_snapshot_sha256"] == "f1c33484e536f3b282cd8ce597a5df192b0c26d804e8509b6f742794a20d9509"
+    assert data["plan_sha256"] == "f5569b96920b7eed119a5e1b6590ed2d2110f4ca5746d61273380e50bffbb1ad"
+    assert data["sources"] == old["sources"]
+    measured = data["source_identity"]
+    assert len(measured) == 18
+    assert measured.keys() - old["source_identity"].keys() == {
+        "src/ls_prepost_mcp/domain/results/physical.py", "src/ls_prepost_mcp/result_validity.py",
+    }
+    changed = {name for name, value in old["source_identity"].items() if measured[name] != value}
+    assert changed == {
+        "src/ls_prepost_mcp/history_tools.py", "src/ls_prepost_mcp/domain/results/lasso_backend.py",
+        "src/ls_prepost_mcp/native/versions.py", "src/ls_prepost_mcp/server.py",
+    }
+    for name, expected in measured.items():
+        assert digest(ROOT / name) == expected
+    previous_ids = set()
+    for filename in ("observations.json", "observations-d33.json", "observations-d34.json", "observations-d35b.json"):
+        record = json.loads((BASE / filename).read_bytes())
+        for group in record["runs"]:
+            for item in group["requests"]:
+                previous_ids.update([item["history_job"], *item["native_jobs"]])
+                if item["database_job"]:
+                    previous_ids.add(item["database_job"])
+    assert len(previous_ids) == 280
+    requests, intervals, engines, jobs = [], [], set(), []
+    assert set(data["independent_host"]) == {"m413", "m414"}
+    for group, before in zip(data["runs"], old["runs"], strict=True):
+        for key in ("version", "file_version", "exe_sha256", "profile"):
+            assert group[key] == before[key]
+        current_rows = group["requests"]
+        tag = "m" + group["version"].replace(".", "")
+        assert len(current_rows) == (8 if tag in ("m413", "m414") else 4)
+        for i, row in enumerate(current_rows):
+            assert row["process_isolation"] == "windows_job" and row["native_sampling"] is None
+            assert len(row["native_jobs"]) == len(row["engine_sha256"]) == len(row["native_csv_sha256"]) == 1
+            engine, = row["engine_sha256"]
+            engines.add(engine)
+            jobs.extend([row["database_job"], row["history_job"], *row["native_jobs"]])
+            intervals.append((datetime.fromisoformat(row["created_at"]), datetime.fromisoformat(row["finished_at"])))
+            for signature in (engine, row["configuration_sha256"], row["database_csv_sha256"],
+                              *row["history_csv_sha256"], *row["native_csv_sha256"]):
+                assert re.fullmatch("[0-9a-f]{64}", signature)
+            assert row["owner"] == ("binout0000" if row["source"] == "bolt" else "binout")
+            assert row["samples"] == row["states"] * len(row["entity_ids"] or [None])
+            assert row["max_abs_error"] == row["max_time_error"] == 0
+            if i < len(before["requests"]):
+                previous = before["requests"][i]
+                for name in ("source", "owner", "requested", "domain", "quantity", "entity_ids", "states", "samples",
+                             "history_csv_sha256", "nonzero_by_curve", "max_abs_error", "max_time_error", "configuration_sha256"):
+                    assert row[name] == previous[name], name
+                if row["source"] == "bolt":
+                    assert row["native_csv_sha256"] == previous["native_csv_sha256"]
+                else:
+                    assert previous["database_job"] is None and row["database_job"]
+            requests.append(row)
+        if tag in ("m413", "m414"):
+            extra_momentum, extra_energy = current_rows[6:]
+            assert extra_momentum["domain"] == "part" and extra_momentum["quantity"] == "x_momentum"
+            assert extra_momentum["entity_ids"] == [4, 3] and extra_momentum["nonzero_by_curve"] == [0, 129]
+            assert extra_energy["domain"] == "global" and extra_energy["quantity"] == "sliding_interface_energy"
+            assert extra_energy["entity_ids"] is None and extra_energy["nonzero_by_curve"] == [131]
+            assert extra_energy["states"] == extra_momentum["states"] == 138
+            for row, control in zip(current_rows, data["independent_host"][tag]["rows"], strict=True):
+                jobs.append(control["uid"])
+                assert control["samples"] == row["samples"] and control["curves"] == row["history_csv_sha256"]
+    assert len(jobs) == len(set(jobs)) == 100 and previous_ids.isdisjoint(jobs)
+    assert all(re.fullmatch("[0-9a-f]{32}", uid) for uid in jobs)
+    assert len(engines) == len(requests) == len(intervals) == 28
+    assert all(a < b <= c < d for (a, b), (c, d) in zip(sorted(intervals), sorted(intervals)[1:]))
+    assert sum(len(r["history_csv_sha256"]) for r in requests) == 52
+    assert sum(r["samples"] for r in requests) == 41_656

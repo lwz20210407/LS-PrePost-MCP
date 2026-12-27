@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +31,13 @@ def test_q05_evidence_is_bound_to_mpp_scope_and_five_executables():
             assert digest(current) == "510e05d3ae940fe150e65cd4f74c8635706f14bc6bedeb5b804421ab8ad232d0"
             record = json.loads(current.read_bytes())
             assert record["prior"]["sha256_lf"] == digest(FILE)
-            assert digest(ROOT / path) == record["source_identity"][path]
+            older = subprocess.check_output(["git", "show", record["head"] + ":" + path], cwd=ROOT)
+            assert hashlib.sha256(older.replace(b"\r\n", b"\n")).hexdigest() == record["source_identity"][path]
+            latest = FILE.with_name("observations-d56.json")
+            assert digest(latest) == "4051317c7bfecdb9d2941702e077afb01faf6cb9a01d5cc6a3e62d0b080a2ae0"
+            verified = json.loads(latest.read_bytes())
+            assert verified["prior"]["sha256_lf"] == digest(current)
+            assert digest(ROOT / path) == verified["source_identity"][path]
             assert DATA["modules_sha256_lf"][name] != record["source_identity"][path]
         else:
             assert digest(ROOT / path) == DATA["modules_sha256_lf"][name]
