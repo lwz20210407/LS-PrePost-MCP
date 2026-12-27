@@ -60,8 +60,11 @@ def check_host_replay(path, expected, original, category):
         "src/ls_prepost_mcp/domain/model/operations.py", "src/ls_prepost_mcp/model_target_tools.py"}
     _sources(previous_head, prior)
     _sources(HEAD, current)
-    for name, value in current.items():
-        assert _digest((ROOT / name).read_bytes()) == value, name
+    if loads:
+        _load_reference_replay(path.with_name("reference-replay.json"), new, original)
+    else:
+        for name, value in current.items():
+            assert _digest((ROOT / name).read_bytes()) == value, name
 
     assert set(new[category]) == {"full", "compact"}
     assert new["native"] is False and new["transport"] == "stdio"
@@ -93,3 +96,72 @@ def check_host_replay(path, expected, original, category):
                 ids.update((call["job_id"], before["job_id"]))
     assert len(requests) == (76 if loads else 340)
     assert len(ids) == len(jobs) == (60 if loads else 204)
+
+
+def _load_reference_replay(path, previous, original):
+    """Check the later duplicate diagnostics on the same 38 host requests."""
+    raw = path.read_bytes()
+    assert _digest(raw) == "66a1fe1f22da3c93a6455058fa597718ecd6758166e8b6827c7e05ce8e8a1dfe"
+    new = json.loads(raw)
+    assert new["schema"] == 2 and new["source_count"] == 1282
+    assert new["head"] == "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd"
+    assert new["tree"] == "44c2ceabddab922de1da85e5093cf109f612443e"
+    assert new["snapshot"] == "c1d1535d233ce516cdb6c4f7da41403715ca8322be6e16b8d8b1044e1c5c260e"
+    assert new.keys() == previous.keys()
+    assert {k for k in new if new[k] != previous[k]} == {
+        "schema", "head", "tree", "snapshot", "source_count", "source_files", "drivers",
+        "context_sha256", "completion_sha256", "profiles",
+    }
+    measured = new["source_files"]
+    assert measured.keys() == previous["source_files"].keys()
+    assert {k for k in measured if measured[k] != previous["source_files"][k]} == {
+        "src/ls_prepost_mcp/domain/model/operations.py",
+        "src/ls_prepost_mcp/domain/model/references.py",
+        "src/ls_prepost_mcp/model_target_tools.py",
+        "src/ls_prepost_mcp/server.py",
+    }
+    _sources(new["head"], measured)
+    for name, value in measured.items():
+        assert _digest((ROOT / name).read_bytes()) == value, name
+
+    other = json.dumps([previous, original])
+    ids, jobs, requests = set(), set(), set()
+    assert new["profiles"].keys() == previous["profiles"].keys()
+    for label, run in new["profiles"].items():
+        older = previous["profiles"][label]
+        assert {**run, "calls": older["calls"], "summary_sha256": older["summary_sha256"]} == older
+        assert run["summary_sha256"] != older["summary_sha256"]
+        assert run["calls"].keys() == older["calls"].keys()
+        for key, item in run["calls"].items():
+            old = older["calls"][key]
+            assert old.keys() <= item.keys()
+            for name in ("request_sha256", "reply_sha256"):
+                assert re.fullmatch("[0-9a-f]{64}", item[name])
+            assert item["request_sha256"] not in other
+            requests.add(item["request_sha256"])
+            changed = {"request_sha256", "reply_sha256"}
+            if "job_id" in old:
+                assert item.keys() == old.keys()
+                changed.update(("job_id", "job_sha256"))
+                assert re.fullmatch("[0-9a-f]{32}", item["job_id"])
+                assert re.fullmatch("[0-9a-f]{64}", item["job_sha256"])
+                assert item["job_id"] not in other and item["job_sha256"] not in other
+                ids.add(item["job_id"])
+                jobs.add(item["job_sha256"])
+            else:
+                # A curve becomes used once the valid load is added. The initial
+                # unused-curve check now fails without an objective input defect.
+                assert item.keys() - old.keys() == {"complete", "unused", "failed_checks"}
+                assert item["complete"] is True and item["ok"] == (key in ("input", "readback"))
+                assert item["unused"] == dict(section=[], material=[], eos=[], hourglass=[],
+                                              curve=[] if key == "readback" else [1])
+                assert item["failed_checks"] == {
+                    "input": ["unused_definitions"], "readback": [],
+                    "collision": ["objective_defects", "unused_definitions", "defect:duplicate_ids"],
+                    "unresolved": ["objective_defects", "unused_definitions", "defect:dangling_references"],
+                }[key]
+                assert item["check_status"] == ("failed" if item["failed_checks"] else "passed")
+                if key == "input":
+                    changed.add("check_status")
+            assert {k for k in old if old[k] != item[k]} == changed, key
+    assert len(ids) == len(jobs) == 30 and len(requests) == 38
