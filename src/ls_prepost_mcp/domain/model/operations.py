@@ -190,8 +190,8 @@ def inspect_loaded_deck(deck: KeywordDeck, include_mesh: bool = False) -> dict:
                 curves.append({**_site(block), **_safe(deck, block, None, ("lcid", "title")),
                                "points": len(deck.points(block))})
             elif base.startswith("*CONTACT_"):
-                contacts.append({**_site(block), **_safe(deck, block, None,
-                                                       ("cid", "surfa", "surfb", "surfatyp", "surfbtyp"))})
+                names = ("cid", "surfa", "surfb", "surfatyp", "surfbtyp", "ssid", "sstyp", "msid", "mstyp")
+                contacts.append({**_site(block), **_safe(deck, block, None, names)})
         except (Unsupported, FieldError) as error:
             deck.warnings.append(f"{block.name} at {_site(block)['file']}:{block.line_number}: {error}")
     report = deck.references(include_mesh)
