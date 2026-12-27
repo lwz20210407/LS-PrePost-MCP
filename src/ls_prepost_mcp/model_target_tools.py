@@ -215,8 +215,9 @@ class ModelTargetTools:
             )
         limits_status = "not_applicable"
         if thresholds:
+            incomplete = report["quality"]["quality_coverage"].get("thresholds_incomplete")
             limits_status = ("failed" if report["threshold_violations"] else
-                             "missing" if report["thresholds_not_applied"] else "passed")
+                             "missing" if report["thresholds_not_applied"] or incomplete else "passed")
         quality_status = "not_applicable"
         if include_mesh:
             quality_status = "passed" if report["quality"]["quality_coverage"]["complete"] else "missing"
