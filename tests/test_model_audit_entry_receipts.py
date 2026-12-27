@@ -4,7 +4,8 @@ import json
 import re
 from datetime import datetime
 
-from tests.test_model_audit_receipts import ARCHIVE, LATEST, PINS, PROJECT, REPLAY, check_program, digest
+from tests.recipe_replay_identity import check_discovery_delta
+from tests.test_model_audit_receipts import ARCHIVE, LATEST, PINS, REPLAY, check_program, digest
 
 ENTRY = REPLAY.parents[1] / "p09-model-audit-t1-replay" / "entry.json"
 DIRECT = json.loads(ENTRY.read_bytes())
@@ -26,7 +27,7 @@ def test_direct_call_has_its_own_measured_entry_and_keyword_check_sources():
         "src/ls_prepost_mcp/native/recipes/keyword_check/recipe.yaml",
     }
     for path, checksum in files.items():
-        assert digest(PROJECT / path) == checksum
+        check_discovery_delta(path, checksum, DIRECT["head"])
     assert LATEST["source_files_lf"].items() <= files.items()
 
 
