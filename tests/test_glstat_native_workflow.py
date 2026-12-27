@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from version_policy_evidence import assert_version_extension
 
 from examples.workflows import glstat_native as workflow
 from ls_prepost_mcp import native_glstat as native
@@ -89,8 +90,29 @@ def test_single_check_energy_call_five_versions_cover_the_same_stored_channels()
     before = SINGLE["modules_sha256_lf"]
     assert len(live) == 15 and before.keys() < live.keys()
     assert {k for k in before if before[k] != live[k]} == {"src/ls_prepost_mcp/energy_tools.py"}
+    latest = path.with_name("direct-d35b.json")
+    assert digest(latest) == "3d0bf0f3898a4b89f54f01a057d7be9f3a1182c30c1e9713aeb709f0b56b134d"
+    new = json.loads(latest.read_bytes())
+    assert new["head"] == "65c6664aa31bd18ea0d82a476e1b49158b7da6cd"
+    assert new["tree"] == "6361b011f11d0a5d4bbb301c132638fed6a5238c"
+    assert new["snapshot"] == "4fe13d201ff17c7627394d750de59fbe4b58796e8fdab86a9abd84b515731937"
+    assert new["reference_sha256_lf"] == replay["reference_sha256_lf"]
+    assert new["modules_sha256_lf"].keys() == live.keys()
+    assert {k for k in live if new["modules_sha256_lf"][k] != live[k]} == {
+        "src/ls_prepost_mcp/domain/results/mpp_shards.py",
+    }
+    live = new["modules_sha256_lf"]
+    assert len({r[k] for d in (new, replay, SINGLE) for r in d["runs"] for k in ("host_job", "child")}) == 90
+    for a, b in zip(replay["runs"], new["runs"], strict=True):
+        assert a.keys() == b.keys()
+        for k in a.keys() - {"host_job", "child", "pid", "echo_sha256", "summary_sha256"}:
+            assert a[k] == b[k]
+    # The archived run used the exact pre-G01 policy. Validate both the old bytes and the current addition.
+    policy = "src/ls_prepost_mcp/native/versions.py"
+    assert_version_extension(ROOT / policy, live[policy])
     for name, checksum in live.items():
-        assert digest(ROOT / name) == checksum, name
+        if name != policy:
+            assert digest(ROOT / name) == checksum, name
     previous = {(row["version"], row["case"]): row for row in SINGLE["runs"]}
     cases = replay["runs"]
     assert len(cases) == 15 and set(previous) == {(r["version"], r["case"]) for r in cases}

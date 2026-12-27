@@ -42,6 +42,20 @@ def test_public_glstat_sources_and_current_replay():
     current = replay["modules_sha256_lf"]
     assert current.keys() == after.keys()
     assert {k for k in current if current[k] != after[k]} == {"energy_tools.py", "domain/results/energy.py"}
+    latest = path.with_name("erosion-d35b.json")
+    assert digest(latest) == "60eeb529354f600603b5e151374de0bf01345072dd5b64a387929ea70eb621d5"
+    new = json.loads(latest.read_bytes())
+    assert new["head"] == "65c6664aa31bd18ea0d82a476e1b49158b7da6cd"
+    assert new["tree"] == "6361b011f11d0a5d4bbb301c132638fed6a5238c"
+    assert new["snapshot"] == "4fe13d201ff17c7627394d750de59fbe4b58796e8fdab86a9abd84b515731937"
+    assert new["modules_sha256_lf"] == current
+    assert new["native_jobs"] == replay["native_jobs"] == 0
+    assert new["archive_sha256_lf"] == replay["archive_sha256_lf"]
+    assert new["profiles"] == replay["profiles"]
+    keys = {"full_job", "compact_job"}
+    for a, b in zip(replay["cases"], new["cases"], strict=True):
+        assert a.keys() == b.keys() and {key for key in a if a[key] != b[key]} == keys
+    assert len({r[k] for data in [CURRENT, replay, new] for r in data["cases"] for k in keys}) == 432
     for name, expected in current.items():
         assert digest(ROOT / "src/ls_prepost_mcp" / name) == expected
     cases = replay["cases"]
