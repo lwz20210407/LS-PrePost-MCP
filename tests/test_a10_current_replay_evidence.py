@@ -15,9 +15,39 @@ from ls_prepost_mcp.knowledge_index import Document, build_index, repository_doc
 from tools.refresh_knowledge_evidence import PRODUCT_PATHS, SETS, check_active_product_sources, validate_suite
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "docs/decisions/evidence/a10-contact-endpoints-refresh"
+EVIDENCE = ROOT / "docs/decisions/evidence/a10-pid-reservations-refresh"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
 MATERIALS = "src/ls_prepost_mcp/domain/model/materials.py"
+
+
+def test_pid_replay_retains_the_contact_suite_and_identifies_all_changed_inputs():
+    archive = EVIDENCE.parent / "a10-contact-endpoints-refresh"
+    hashes = {
+        path.name: hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for path in archive.iterdir() if path.is_file()
+    }
+    assert len(hashes) == 6
+    assert hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest() == (
+        "36fa19477b770a865d738f4ee5f6c451bf9c8af9185d627ee7a5036fc43edd9d"
+    )
+    previous = json.loads((archive / "evidence.json").read_bytes())
+    current, _, _ = artifacts()
+    assert previous["actual_git_revision"] == "c40b085a20d505a2c4aff93dad832347ebdf5f73"
+    assert current["actual_git_revision"] == "c7e5663c553718f81328e42108cf388ac7cf07bf"
+    for old, new, count in (
+        (previous["product_source_identity"], current["product_source_identity"], 15),
+        (previous["index"]["build"]["input_source_identity"], current["index"]["build"]["input_source_identity"], 74),
+    ):
+        prior = {row["path"]: row for row in old}
+        fresh = {row["path"]: row for row in new}
+        assert len(old) == len(new) == len(prior) == len(fresh) == count and prior.keys() == fresh.keys()
+        assert {k for k in fresh if fresh[k] != prior[k]} == {
+            "src/ls_prepost_mcp/automation/recipes.py", "src/ls_prepost_mcp/model_recipes.py", MATERIALS,
+        }
+    assert current["index"]["visibility"] == {"public": 68385}
+    for name in SETS:
+        assert current["sets"][name]["questions"] == previous["sets"][name]["questions"]
+        assert current["sets"][name]["run"] == previous["sets"][name]["run"]
 
 
 def test_previous_recipe_414_replay_keeps_all_six_files():

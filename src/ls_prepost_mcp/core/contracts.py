@@ -27,7 +27,9 @@ def freeze_sequence(value):
     return value
 
 
-Ids = Annotated[tuple[Identifier, ...], BeforeValidator(freeze_sequence), Field(min_length=1)]
+# Keep length bounds on the tuple, inside the before-validator. Outside it,
+# Pydantic can publish string minLength/maxLength for JSON arrays.
+Ids = Annotated[tuple[Identifier, ...], Field(min_length=1), BeforeValidator(freeze_sequence)]
 Vector3 = Annotated[tuple[Number, Number, Number], BeforeValidator(freeze_sequence)]
 Texts = Annotated[tuple[Text, ...], BeforeValidator(freeze_sequence)]
 
@@ -56,7 +58,7 @@ class IncludeRef(Contract):
 
 class ModelRef(Contract):
     kind: Literal["keyword", "d3plot", "binout", "ascii"]
-    files: Annotated[tuple[FileIdentity, ...], BeforeValidator(freeze_sequence), Field(min_length=1)]
+    files: Annotated[tuple[FileIdentity, ...], Field(min_length=1), BeforeValidator(freeze_sequence)]
     units: Text | None = None
     include_tree: Annotated[tuple[IncludeRef, ...], BeforeValidator(freeze_sequence)] = ()
     include_search_paths: Texts = ()
@@ -167,7 +169,9 @@ class FeatureAngleSelection(Contract):
 
     kind: Literal["feature_angle"] = "feature_angle"
     part_ids: Ids
-    seed_shell_ids: Annotated[Ids, Field(max_length=20_000)]
+    seed_shell_ids: Annotated[
+        tuple[Identifier, ...], Field(min_length=1, max_length=20_000), BeforeValidator(freeze_sequence)
+    ]
     feature_angle_degrees: Annotated[Number, Field(ge=0, le=180)]
 
     @model_validator(mode="before")
@@ -190,7 +194,7 @@ class BooleanSelection(Contract):
     kind: Literal["boolean"] = "boolean"
     operator: Literal["union", "intersection", "difference"]
     operands: Annotated[
-        tuple[SelectionPredicate, ...], BeforeValidator(freeze_sequence), Field(min_length=2, max_length=32)
+        tuple[SelectionPredicate, ...], Field(min_length=2, max_length=32), BeforeValidator(freeze_sequence)
     ]
 
     @model_validator(mode="after")
@@ -245,7 +249,7 @@ class Selector(Contract):
 
 class StateIndices(Contract):
     kind: Literal["states"] = "states"
-    indices: Annotated[Ids, Field(min_length=1)]
+    indices: Ids
 
     @model_validator(mode="after")
     def unique_states(self):
@@ -291,7 +295,7 @@ Sampling = Annotated[
 
 class FieldSpec(Contract):
     quantity: Text
-    components: Annotated[Texts, Field(min_length=1)]
+    components: Annotated[tuple[Text, ...], Field(min_length=1), BeforeValidator(freeze_sequence)]
     units: Text
     backend: Literal["lsprepost", "lasso", "lsreader", "dpf"]
     selector: Selector

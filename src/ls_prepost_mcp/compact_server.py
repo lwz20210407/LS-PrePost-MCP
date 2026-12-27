@@ -58,6 +58,10 @@ class CompactTools:
             if not session_id:
                 raise ValueError("GUI execution requires an explicit session_id; no automatic batch fallback")
             route = operation_route(self.service, operation, session_id)
+            if route.kind not in ("session", "session_native"):
+                # A service-only route would run the batch/host implementation, not the GUI session.
+                raise ValueError(f"{operation} has no GUI session route; use execution='direct' "
+                                 "(no automatic batch fallback)")
             function = getattr(self.service, route.method)
             signature = route.signature(self.service)
         else:
@@ -77,7 +81,8 @@ class CompactTools:
         """Return one operation's strict argument schema and explicit execution route. GUI context removes implicit model/session arguments; never falls back to another process."""
         function, route, model = self._resolve(operation, execution, session_id)
         return dict(operation=operation, description=migration_description(function, operation), execution=execution,
-                    route=route.kind if route else "direct", method=route.method if route else operation,
+                    route=route.kind if route else "direct",
+                    method=route.method if route else resolve_operation(operation).name,
                     input_schema=model.model_json_schema(),
                     native_availability="Not established by schema discovery; inspect capabilities/environment/session",
                     **migration_metadata(operation))

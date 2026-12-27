@@ -10,6 +10,10 @@ from tests.g03_part_scope_checks import (
     FEATURE_SOURCE,
     FEATURE_TREE,
     ROOT,
+    SEGMENT,
+    SEGMENT_SOURCE,
+    SEGMENT_TREE,
+    check_feature_pairs,
     check_pairs,
     check_part_pairs,
     digest,
@@ -29,17 +33,48 @@ def test_typed_predicates_are_bound_to_the_checked_shell_implementation():
     assert len(proof["sources"]) == 9
     assert {"src/ls_prepost_mcp/domain/model/shell_propagation.py",
             "src/ls_prepost_mcp/core/contracts.py"} <= proof["sources"].keys()
-    for name, token in proof["sources"].items():
-        assert digest(ROOT / name) == token
+
     assert re.fullmatch("[a-f0-9]{64}", proof["script"])
+
+    path = SEGMENT / "direct.json"
+    assert digest(path) == "68323d4e6c5526a3e1af41f800baf400f1d4031be1a60b27603c3f2fff8f483a"
+    fresh = json.loads(path.read_bytes())
+    assert fresh["schema"] == 1 and fresh["task"] == "G03.1"
+    assert fresh["native_executed"] is fresh["solver_executed"] is False
+    assert fresh["tree"] == SEGMENT_TREE and fresh["measured_source"] == SEGMENT_SOURCE
+    assert fresh["source_before_after_equal"] and fresh["source_file_count"] == 1181
+    assert fresh["previous_sha256_lf"] == digest(FEATURE / "states.json")
+    assert fresh["paired_sha256_lf"] == digest(SEGMENT / "states.json")
+    assert re.fullmatch("[a-f0-9]{64}", fresh["script"])
+    new, old = fresh["sources"], proof["sources"]
+    assert new.keys() == old.keys()
+    assert {k for k in old if old[k] != new[k]} == {
+        "src/ls_prepost_mcp/core/contracts.py", "src/ls_prepost_mcp/domain/model/geometry.py",
+        "src/ls_prepost_mcp/domain/model/selectors.py", "src/ls_prepost_mcp/model_target_tools.py",
+    }
+    for name, token in new.items():
+        assert digest(ROOT / name) == token
 
 
 def test_each_typed_call_reproduces_prior_and_same_source_plans_without_injected_ids():
-    proof = json.loads((FEATURE / "direct.json").read_bytes())
-    previous, older_jobs = check_part_pairs("states")
-    paired, paired_jobs = check_pairs("states")
-    _, older_surface = check_part_pairs("surface")
-    _, surface = check_pairs("surface")
+    prior_rows = _check_direct(FEATURE, check_part_pairs, check_feature_pairs)
+    current = _check_direct(SEGMENT, check_feature_pairs, check_pairs)
+    different = {"previous", "previous_sha256", "job", "receipt_sha256", "paired_job", "paired_sha256"}
+    for key, row in current.items():
+        before = prior_rows[key]
+        assert row["previous"] == before["paired_job"]
+        assert row["previous_sha256"] == before["paired_sha256"]
+        assert row == dict(before, **{k: row[k] for k in different})
+    old_ids = {row[k] for row in prior_rows.values() for k in ("job", "paired_job", "previous")}
+    assert len(old_ids | {row[k] for row in current.values() for k in ("job", "paired_job")}) == 180
+
+
+def _check_direct(folder, older, latest):
+    proof = json.loads((folder / "direct.json").read_bytes())
+    previous, older_jobs = older("states")
+    paired, paired_jobs = latest("states")
+    _, older_surface = older("surface")
+    _, surface = latest("surface")
     prior = {row["tag"]: row for row in previous["cases"]}
     plans = {row["tag"]: row for row in paired["cases"]}
     counts = {"bolt": (556, 24), "tight": (0, 1), "empty": (1, 0), "tri": (46, 42), "air": (9, 9), "hat": (700, 1)}
@@ -89,3 +124,4 @@ def test_each_typed_call_reproduces_prior_and_same_source_plans_without_injected
     assert len(hashes) == len(jobs) == 108
     direct = {row["job"] for row in rows.values()}
     assert len(direct) == 36 and direct.isdisjoint(older_jobs | paired_jobs | older_surface | surface)
+    return rows

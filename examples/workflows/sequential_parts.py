@@ -9,17 +9,21 @@ unused words, an ordinal title, or the position of the Part in a text file.
 import numpy as np
 
 from examples.workflows.engineering_request import require
-from ls_prepost_mcp.domain.model import geometry
+from ls_prepost_mcp.domain.model import basic_elements, geometry
 from ls_prepost_mcp.domain.results import lasso_backend as lb
 
 
-def _declarations(deck):
+def _declarations(deck, *, named_elements):
     require(not deck.includes and not deck.warnings and len(deck.files) == 1, "Expected one complete model")
     for prefix in ("*NODE", "*ELEMENT", "*PART"):
         exact = "*ELEMENT_SOLID" if prefix == "*ELEMENT" else prefix
         cards = deck.blocks(prefix + "*")
         require(cards and all(b.name == exact for b in cards), f"Unsupported {prefix} definition")
         for block in cards:
+            if exact == "*ELEMENT_SOLID" and not named_elements:
+                # The standard reader validates every solid card below. NODE and PART are built in.
+                require(deck.format == "standard" and block.data(), "Expected standard single-line solids")
+                continue
             rows = deck.layout(block).rows
             width = 2 if exact == "*PART" else 1
             require(len(rows) > 0 and len(block.data()) == width * len(rows),
@@ -76,14 +80,20 @@ def _flat_geometry(path, db):
 
 def register(deck, path, db):
     """Verify every stored ID and corner before allowing a deck-scoped Part label."""
-    titles = _declarations(deck)
+    named_elements = basic_elements.named_elements_available()
+    titles = _declarations(deck, named_elements=named_elements)
     nodes, xyz, elements, solids, raw = _flat_geometry(path, db)
     require(set(titles) == set(range(1, db.header.n_parts + 1)), "Keyword Part numbers are not sequential")
     node_ids, coordinates = geometry.nodes(deck)
     require(len(set(node_ids)) == node_ids.size == nodes.size, "Node population differs")
     join = lb._index(nodes, node_ids.tolist(), "node")
     require(np.array_equal(xyz[join], coordinates.astype(xyz.dtype)), "Keyword reference coordinates differ")
-    eids, owners, corners = geometry.elements(deck, "*ELEMENT_SOLID", 8)
+    if named_elements:
+        eids, owners, corners = geometry.elements(deck, "*ELEMENT_SOLID", 8)
+    else:
+        eids, owners, corners = basic_elements.read_standard_elements(deck, "*ELEMENT_SOLID", 8)
+        require(eids.size == sum(len(block.data()) for block in deck.blocks("*ELEMENT_SOLID")),
+                "Every standard solid needs one complete row")
     require(len(set(eids)) == eids.size == elements.size and set(owners.tolist()) == set(titles),
             "Solid population or represented Part set differs")
     order = lb._index(elements, eids.tolist(), "solid")

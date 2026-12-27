@@ -18,7 +18,51 @@ def test_paired_model_and_two_host_profiles_are_explicit_and_bound():
     assert digest(path) == "5fe097143ef1490a4fda1074bbe2fa30bde6679056c725d653384ed36024bd03"
     record = json.loads(path.read_bytes())
     assert record["capture_tree"] == "45e5a6cdb8829a5540182a58584e55055439da2b"
-    for file, checksum in record["modules_sha256_lf"].items():
+    prior = record
+    path = FOLDER / "pair-geometry.json"
+    assert digest(path) == "b7a4e09d3d9b2d76b1465d3bcf182e562d8fcb5310bed7e441a4b9d422979c84"
+    record = json.loads(path.read_bytes())
+    assert record["capture_tree"] == "f3fdeb79e4812d94d75025cc13fa8c25a0e22401"
+    assert record["actual_revision"] == "b946e7b515ffe656b47f4b25f36d8f148b241640"
+    assert all(prior[k] == record[k] for k in ("inputs", "scope", "result", "reference"))
+    keys = ("result_info", "extract_field")
+    ids = [row[k]["job"] for data in (prior, record) for row in data["calls"] for k in keys]
+    assert len(set(ids)) == 8
+    assert {row["profile"] for row in prior["calls"]} == {"full", "compact"}
+    for row in prior["calls"]:
+        assert row["result_info"]["status"] == "partial" and row["extract_field"]["status"] == "succeeded"
+        assert all(re.fullmatch("[0-9a-f]{64}", row[k]["sha256"]) for k in keys)
+    before = prior["modules_sha256_lf"]
+    after = record["modules_sha256_lf"]
+    assert before.keys() == after.keys()
+    assert {file for file in before if after[file] != before[file]} == {
+        "src/ls_prepost_mcp/domain/model/geometry.py",
+        "src/ls_prepost_mcp/domain/results/lasso_backend.py",
+        "src/ls_prepost_mcp/result_overview.py",
+    }
+    previous = record
+    path = FOLDER / "pair-basic.json"
+    assert digest(path) == "8e53cc09c3b975bb162239441a55949167f27370886f3b4bdeeeca1ed95a72bb"
+    record = json.loads(path.read_bytes())
+    assert record["actual_revision"] == "faf8a945da605e8f87d4c8d27cdc8dc8bcc599dd"
+    assert record["capture_tree"] == "507b9368ca3c1ec52d758cbeeed0bd64ab7342b8"
+    assert record["source_snapshot_sha256"] == "87953a212b0105262c45544cc2c081a8b077f83a0b708d601bb4b96e6eff67e2"
+    assert all(record[k] == previous[k] for k in ("inputs", "scope", "result", "reference"))
+    assert all(row["result_info"]["status"] == "partial" for row in previous["calls"])
+    assert all(row["extract_field"]["status"] == "succeeded" for row in previous["calls"])
+    assert len(set(ids + [row[k]["job"] for row in record["calls"] for k in keys])) == 12
+    standard = record["standard_elements_comparison"]
+    assert standard["sha256_mesh_summary_and_eid_map"] == "e5e03b025ed9502caccc4df74c4cd08a3af8a18c245df02fb6165908efa57c95"
+    assert standard["full_test_cases"] == 46
+    updated = record["modules_sha256_lf"]
+    assert set(updated) - set(after) == {
+        "src/ls_prepost_mcp/post_tools.py", "src/ls_prepost_mcp/field_metrics_tools.py",
+        "src/ls_prepost_mcp/domain/model/basic_elements.py", "src/ls_prepost_mcp/domain/model/fields.py",
+        "src/ls_prepost_mcp/domain/model/tables.py", "src/ls_prepost_mcp/domain/model/schema.py",
+        "tests/test_sequential_parts_minimal.py",
+    }
+    assert {file for file in after if after[file] != updated[file]} == {"examples/workflows/sequential_parts.py"}
+    for file, checksum in updated.items():
         assert digest(ROOT / file) == checksum
     sources = record["inputs"]
     assert sources["all_published_d3plot_git_blobs_verified"] is True

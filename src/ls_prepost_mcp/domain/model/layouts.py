@@ -12,6 +12,16 @@ class Unsupported(ValueError):
     """Named-field access is not available for this block; use positional editing."""
 
 
+class ParameterResolutionError(Unsupported):
+    """Named-field layout failed because a parameter reference could not be resolved."""
+
+    def __init__(self, message: str, *, candidate_fields: list[FieldInfo] | None = None,
+                 field_errors: list[dict] | None = None) -> None:
+        super().__init__(message)
+        self.candidate_fields: list[FieldInfo] = list(candidate_fields or [])
+        self.field_errors: list[dict] = list(field_errors or [])
+
+
 @dataclass(frozen=True)
 class FieldInfo:
     name: str

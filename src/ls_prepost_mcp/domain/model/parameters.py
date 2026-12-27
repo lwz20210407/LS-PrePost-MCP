@@ -55,6 +55,66 @@ class ParameterDef:
         return self.name.lower()
 
 
+def expression_references(expression: str) -> list[str]:
+    """Lower-case parameter names referenced by an expression, in source order."""
+    source = _FORTRAN_D.sub("e", expression.strip()).replace("^", "**").replace("&", "")
+    try:
+        tree = ast.parse(source, mode="eval")
+    except SyntaxError:
+        return []
+    found: list[str] = []
+    seen: set[str] = set()
+
+    def walk(node: ast.AST) -> None:
+        if isinstance(node, ast.Expression):
+            walk(node.body)
+        elif isinstance(node, ast.BinOp):
+            walk(node.left)
+            walk(node.right)
+        elif isinstance(node, ast.UnaryOp):
+            walk(node.operand)
+        elif isinstance(node, ast.Call):
+            for arg in node.args:
+                walk(arg)
+        elif isinstance(node, ast.Name):
+            key = node.id.lower()
+            if key not in seen:
+                seen.add(key)
+                found.append(key)
+
+    walk(tree)
+    return found
+
+
+def field_references(text: str) -> list[str]:
+    """Lower-case parameter names referenced by a card field (``&name``, ``-&name``, ``<expr>``)."""
+    ref = reference(text)
+    if ref:
+        return [ref[1].lower()]
+    expression = field_expression(text)
+    return [] if expression is None else expression_references(expression)
+
+
+def definition_references(definition: ParameterDef) -> list[str]:
+    """Lower-case parameter names referenced by a parameter definition."""
+    if definition.type == "character":
+        return []
+    if definition.expression:
+        return expression_references(definition.raw)
+    if reference(definition.raw) is not None:
+        return field_references(definition.raw)
+    return []
+
+
+def classify_parameter_error(message: str) -> str:
+    """Classify a parameter failure as cyclic, undefined, or generic parameter error."""
+    if "Cyclic parameter reference" in message:
+        return "cyclic_parameter"
+    if "Undefined parameter" in message:
+        return "undefined_parameter"
+    return "parameter_error"
+
+
 def evaluate(expression: str, lookup: Mapping[str, float]) -> float:
     """Evaluate an LS-DYNA style arithmetic expression; names are case-insensitive."""
     # Names may be written bare (thick*2) or as references (&thick*2) inside expressions.
@@ -164,9 +224,15 @@ def evaluate_definition(definition: ParameterDef, lookup: Mapping[str, float | i
     try:
         if definition.type == "character":
             definition.value = definition.raw
+            definition.error = None
             return
         if definition.expression:
             number: float | int | None = evaluate(definition.raw, lookup)  # type: ignore[arg-type]
+        elif reference(definition.raw) is not None:
+            resolved = resolve_field(definition.raw, lookup)
+            if isinstance(resolved, str):
+                raise FieldError(f"Character parameter used in numeric parameter {definition.name!r}")
+            number = resolved
         else:
             number = parse_number(definition.raw)
             if number is None:
@@ -195,20 +261,36 @@ def field_expression(text: str) -> str | None:
     return stripped if "&" in stripped else None
 
 
-def resolve_field(text: str, lookup: Mapping[str, object]) -> float | int | str | None:
+def _raise_parameter_error(name: str, reason: str) -> None:
+    if "Cyclic parameter reference" in reason:
+        raise FieldError(reason)
+    raise FieldError(f"Parameter {name!r} has no value ({reason})")
+
+
+def resolve_field(text: str, lookup: Mapping[str, object],
+                  errors: Mapping[str, str] | None = None) -> float | int | str | None:
     """Value of a field written as a parameter reference or expression (None for plain text)."""
     ref = reference(text)
     if ref:
-        value = lookup.get(ref[1].lower())
+        key = ref[1].lower()
+        value = lookup.get(key)
         if value is None:
-            if ref[1].lower() in lookup:
+            if errors and key in errors:
+                _raise_parameter_error(ref[1], errors[key])
+            if key in lookup:
                 raise FieldError(f"Parameter {ref[1]!r} has no value (its definition could not be evaluated)")
             raise FieldError(f"Undefined parameter {ref[1]!r}")
         if isinstance(value, str):
             return value
         return -value if ref[0] else value
     expression = field_expression(text)
-    return None if expression is None else evaluate(expression, lookup)  # type: ignore[arg-type]
+    if expression is None:
+        return None
+    if errors:
+        for name in expression_references(expression):
+            if lookup.get(name) is None and name in errors:
+                _raise_parameter_error(name, errors[name])
+    return evaluate(expression, lookup)  # type: ignore[arg-type]
 
 
 def reference(text: str) -> tuple[bool, str] | None:

@@ -21,6 +21,8 @@ PRIOR = "docs/decisions/evidence/p06-contact-recipes/report.md"
 ARCHIVE = (PROJECT / REPORT).with_name("recipes.json")
 PREVIOUS = (PROJECT / PRIOR).with_name("recipes.json")
 DATA = json.loads(ARCHIVE.read_bytes())
+REPLAY = ARCHIVE.parents[1] / "p06-contact-t2-replay" / "recipes.json"
+LATEST = json.loads(REPLAY.read_bytes())
 VERSIONS = [f"4.{n}.0.1" for n in range(10, 15)]
 OLD = {"contact_check_parts", "contact_check_nodes"}
 FORMS = {
@@ -73,10 +75,7 @@ def test_bound_source_and_promoted_modes(tmp_path):
     assert sha(driver) in {files[DRIVER]["sha256_lf"], "e200efcc0bc7abc6281ee8829ea0a850b3736f7bf4030cd8f9284174118e45a5"}
     assert sha(driver.split(b"async def exercise(")[0]) == "21c8ddb1ceffb3d607ee53a93a88e16c2682090c66ed4b19bcaa28cae384e2bb"
     assert len(files) == 16 and "src/ls_prepost_mcp/automation/contact_check.py" in files
-    for name, info in files.items():
-        if name != DRIVER:
-            path = PROJECT / name
-            assert sha(measured_yaml(path) if path.name == "recipe.yaml" else lf(path)) == info["sha256_lf"]
+    check_replay_source(files)
     found = Service(Settings(tmp_path)).find_recipe(task_id="P06")
     assert {row["reference"] for row in found} == set(contact.FAMILIES) == set(FORMS)
     for row in found:
@@ -87,6 +86,36 @@ def test_bound_source_and_promoted_modes(tmp_path):
         assert row["execution_modes"]["runc"]["status"] == "unverified"
         assert row["l2_case"] == f"{DRIVER}::test_contact_check_native[{name.removeprefix('contact_check_')}]"
         assert (PROJECT / row["execution_modes"]["c_nographics"]["evidence"]).is_file()
+
+
+def check_replay_source(original):
+    assert sha(lf(REPLAY)) == "a982562217ccdc65665f5de65063c41e88ab464e68e5b84aa4217dea3f0cd10c"
+    assert LATEST["schema"] == 3 and LATEST["previous_sha256_lf"] == sha(lf(ARCHIVE))
+    for key in ("task", "read_only", "solver_run", "repair_performed", "fixture_sha256"):
+        assert LATEST[key] == DATA[key]
+    assert LATEST["executable_plan_sha256"] == "3efc79311b508fbaa4e0a9b7b8ae31fe4979c95478b960c5858b9aa0e38e4dfd"
+    context = LATEST["measured_source"]
+    assert context["actual_git_head"] == "b946e7b515ffe656b47f4b25f36d8f148b241640"
+    assert context["git_tree"] == "f3fdeb79e4812d94d75025cc13fa8c25a0e22401"
+    assert context["source_snapshot_sha256"] == "56e84cec7e53f2d1d6753b0d173b2165d2ae8b1bf536475063dc1daefbe1212b"
+    assert context["source_file_count"] == 1181 and context["working_tree_dirty"] is False
+    assert context["git_diff_sha256"] == sha(b"")
+    files = context["source_files"]
+    assert files.keys() == original.keys()
+    updated = {
+        "src/ls_prepost_mcp/automation/recipes.py": "7811e1c5a7725437aa4b680cd03f905ad74949726d9425b1f6c5ce560f2c33af",
+        "src/ls_prepost_mcp/script_tools.py": "9b14932697134b5299bf184ca9a8e9609614e7fedcbe7598cc9ba67f0b3d49eb",
+    }
+    promoted = {f"src/ls_prepost_mcp/native/recipes/{name}/recipe.yaml" for name in set(FORMS) - OLD}
+    assert {k for k in files if files[k] != original[k]} == set(updated) | promoted | {DRIVER}
+    for name, info in files.items():
+        path = PROJECT / name
+        assert sha(lf(path)) == info["sha256_lf"]
+        if name in updated:
+            assert original[name]["sha256_lf"] == updated[name]
+        elif name != DRIVER:
+            before = measured_yaml(path) if path.name == "recipe.yaml" else lf(path)
+            assert sha(before) == original[name]["sha256_lf"]
 
 
 def test_gui_observations_replay_the_recorded_contact_only_with_changed_side_ids():
@@ -172,19 +201,36 @@ def job_ids(rows):
     return set(ids)
 
 
-def test_count_then_dump_across_five_serial_versions():
-    runs = DATA["runs"]
+def test_t2_replay_has_distinct_jobs_and_preserves_all_comparison_results():
+    assert job_ids(LATEST["runs"]).isdisjoint(job_ids(DATA["runs"]))
+    prior = {(r["file_version"], r["recipe"]): r for r in DATA["runs"]}
+    for row in LATEST["runs"]:
+        version = row["file_version"]
+        info = LATEST["versions"][version]
+        assert info["raw_files"] == 469
+        for key in ("raw_inventory_sha256", "pytest_report_sha256", "wrapper_sha256"):
+            assert re.fullmatch("[0-9a-f]{64}", info[key])
+        before = prior[version, row["recipe"]]
+        assert [e["model_sha256"] for e in row["edits"]] == [e["model_sha256"] for e in before["edits"]]
+        for mode in ("gap", "overlap"):
+            assert row[mode].keys() == before[mode].keys()
+            assert {k for k in row[mode] if row[mode][k] != before[mode][k]} == {"recipe_result_sha256", "steps"}
+
+
+@pytest.mark.parametrize("archive", [DATA, LATEST], ids=["original", "replay"])
+def test_count_then_dump_across_five_serial_versions(archive):
+    runs = archive["runs"]
     previous = json.loads(PREVIOUS.read_bytes())["runs"]
     assert len(previous) == 10 and len(runs) == 25
     assert job_ids(runs).isdisjoint(job_ids(previous))
     assert {(r["file_version"], r["recipe"]) for r in runs} == {(v, name) for v in VERSIONS for name in FORMS}
-    assert DATA["executable_sha256_source"] == "audit_readback_after_size_mtime_check"
-    assert set(DATA["versions"]) == set(VERSIONS)
-    assert len({v["executable_sha256"] for v in DATA["versions"].values()}) == 5
+    assert archive["executable_sha256_source"] == "audit_readback_after_size_mtime_check"
+    assert set(archive["versions"]) == set(VERSIONS)
+    assert len({v["executable_sha256"] for v in archive["versions"].values()}) == 5
     times, checksums = [], {}
     for row in runs:
         version, name = row["file_version"], row["recipe"]
-        version_info = DATA["versions"][version]
+        version_info = archive["versions"][version]
         assert version_info["executable_size"] > 64 * 1024**2 and version_info["executable_mtime_ns"] > 0
         earlier = {r["recipe"]: r for r in previous if r["file_version"] == version}
         assert {r["gap"]["steps"][0]["executable_sha256"] for r in earlier.values()} == {version_info["executable_sha256"]}

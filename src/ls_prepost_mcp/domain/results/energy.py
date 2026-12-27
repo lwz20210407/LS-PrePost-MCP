@@ -11,7 +11,10 @@ ENERGIES = ("total_energy", "kinetic_energy", "internal_energy", "hourglass_ener
             "eroded_kinetic_energy", "eroded_internal_energy", "eroded_hourglass_energy")
 PART_FIELDS = ("kinetic_energy", "internal_energy", "hourglass_energy", "eroded_kinetic_energy",
                "eroded_internal_energy", "eroded_hourglass_energy")
-SERIES_HEADER = ("time", *ENERGIES, "balance_residual", "relative_residual", "kinetic_ratio", "hourglass_ratio")
+SERIES_HEADER = (
+    "time", *ENERGIES, "balance_residual", "relative_residual",
+    "kinetic_ratio", "hourglass_ratio", "sliding_ratio",
+)
 PART_HEADER = ("time", "part_id", *PART_FIELDS)
 MAX_ROWS = 1_000_000
 
@@ -144,12 +147,20 @@ def _calculate(energies, parts, units, limits, ratio_floor, relative_floor):
         warnings.append("Negative sliding_energy values recorded; inspect contact behaviour")
     part_summaries, part_rows = {}, []
     missing_parts = {key: [] for key in PART_FIELDS}
+    reversed_parts, duplicate_parts = [], []
     for pid, part in parts.items():
         if type(pid) not in (int, str) or not str(pid).isdigit() or int(pid) < 1:
             raise EnergyBalanceError("MATSUM requires positive stored part IDs")
         pt = np.asarray(part.get("time"), dtype=float)
-        if pt.ndim != 1 or not pt.size or not np.isfinite(pt).all() or not np.all(np.diff(pt) > 0):
+        if pt.ndim != 1 or not pt.size or not np.isfinite(pt).all():
             raise EnergyBalanceError(f"MATSUM part {pid}: invalid time axis")
+        reversals = int(np.count_nonzero(pt[1:] < pt[:-1]))
+        duplicates = int(len(pt) - np.unique(pt).size)
+        part_monotonic = reversals == 0 and duplicates == 0
+        if reversals:
+            reversed_parts.append(str(pid))
+        if duplicates:
+            duplicate_parts.append(str(pid))
         pv = {key: column(part.get(key), len(pt), f"MATSUM {pid} {key}") for key in PART_FIELDS}
         for key, array in pv.items():
             if not np.isfinite(array).all():
@@ -158,16 +169,35 @@ def _calculate(energies, parts, units, limits, ratio_floor, relative_floor):
         part_budget = {"peak_" + key: maximum(array) for key, array in pv.items()}
         part_budget.update({"final_" + key: nullable(array[-1:])[0] for key, array in pv.items()})
         part_summaries[str(pid)] = dict(part_id=int(pid), sample_count=len(pt),
-            time_range=[float(pt[0]), float(pt[-1])], energy_budget=part_budget,
+            time_range=[float(pt[0]), float(pt[-1])], time_monotonic=part_monotonic,
+            time_reversals=reversals, duplicate_time_count=duplicates, energy_budget=part_budget,
             missing_samples={key: int((~np.isfinite(array)).sum()) for key, array in pv.items()},
             max_hourglass_ratio=maximum(pr), ratio_defined=pd)
         part_rows.extend([[float(t), int(pid), *row] for t, row in zip(pt, zip(*(nullable(v) for v in pv.values())))])
+
+    def _part_label(ids):
+        return f"part {ids[0]}" if len(ids) == 1 else f"parts {','.join(ids[:8])} ({len(ids)} total)"
+
+    if reversed_parts:
+        warnings.append(
+            f"MATSUM {_part_label(reversed_parts)}: nonmonotonic time axis (time reversals); "
+            "raw samples preserved without reordering"
+        )
+    if duplicate_parts:
+        warnings.append(
+            f"MATSUM {_part_label(duplicate_parts)}: duplicate timestamps recorded; "
+            "raw samples preserved without deduplication"
+        )
     for key, ids in missing_parts.items():
         if ids:
-            label = f"part {ids[0]}" if len(ids) == 1 else f"parts {','.join(ids[:8])} ({len(ids)} total)"
-            warnings.append(f"MATSUM {label}: {key} missing samples preserved as null")
+            warnings.append(f"MATSUM {_part_label(ids)}: {key} missing samples preserved as null")
+    parts_monotonic = None if not part_summaries else not (reversed_parts or duplicate_parts)
+    global_verdict = None
+    if parts_monotonic is False and verdict == "passed":
+        global_verdict, verdict, passed = "passed", "incomplete", None
     summary = dict(units=units, sample_count=n, time_range=[float(time[0]), float(time[-1])],
         verdict=verdict, passed=passed, checks=checks, warnings=warnings, time_monotonic=monotonic,
+        parts_time_monotonic=parts_monotonic,
         screening_ratios={"max_kinetic_energy_ratio": maximum(ratios["kinetic_energy"]),
                           "max_hourglass_ratio": maximum(ratios["hourglass_energy"]),
                           "max_sliding_energy_ratio": maximum(ratios["sliding_energy"])},
@@ -179,7 +209,9 @@ def _calculate(energies, parts, units, limits, ratio_floor, relative_floor):
         energy_budget=budgets, missing_samples={key: int((~np.isfinite(array)).sum()) for key, array in values.items()},
         peak_policy="algebraic maxima of recorded samples; missing samples are not bounds",
         parts_analyzed=len(part_summaries), parts=part_summaries)
+    if global_verdict is not None:
+        summary["global_verdict"] = global_verdict
     rows = [[float(t), *row] for t, row in zip(time, zip(*(nullable(values[k]) for k in ENERGIES),
                 nullable(residual), nullable(relative), nullable(ratios["kinetic_energy"]),
-                nullable(ratios["hourglass_energy"])))]
+                nullable(ratios["hourglass_energy"]), nullable(ratios["sliding_energy"])))]
     return dict(summary=summary, series_rows=rows, part_series_rows=part_rows, warnings=warnings)

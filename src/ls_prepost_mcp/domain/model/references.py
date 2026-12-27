@@ -25,6 +25,7 @@ if TYPE_CHECKING:
 # (keyword prefix, id field, kind). Longest matching prefix wins.
 DEFINITIONS: list[tuple[str, str, str]] = [
     ("*PART", "pid", "part"), ("*CESE_PART", "pid", "part"),  # CESE meshes refer to CESE parts
+    ("*CONSTRAINED_NODAL_RIGID_BODY", "pid", "cnrb"),
     ("*SECTION_", "secid", "section"), ("*MAT_", "mid", "material"),
     ("*MAT_THERMAL_", "tmid", "thermal_material"), ("*EOS_", "eosid", "eos"), ("*HOURGLASS", "hgid", "hourglass"),
     ("*DEFINE_CURVE", "lcid", "curve"), ("*DEFINE_TABLE", "tbid", "curve"),
@@ -175,10 +176,23 @@ class ReferenceReport:
         """References to IDs that may be defined in a block that could not be read."""
         return [{"kind": kind, "id": ident, **vars(site)} for kind, ident, site in self.unverified_sites]
 
+    def reserved_pids(self) -> set[int]:
+        """IDs unavailable for either a new part or a new nodal rigid body."""
+        if self.unverified_kinds.intersection(("part", "cnrb")):
+            raise FieldError("Cannot verify PID availability in unreadable parts or nodal rigid bodies")
+        return self.defined.get("part", set()) | self.defined.get("cnrb", set())
+
     def duplicates(self) -> list[dict]:
         """IDs defined more than once; ``*SET_..._COLLECT`` blocks sharing a SID are one merged set."""
+        # CNRB and PART share PID allocation. A body alone cannot satisfy an element's
+        # part reference, so combine their sites only for the collision check.
+        groups = self.definition_sites.copy()
+        if bodies := groups.pop("cnrb", None):
+            parts = groups["part"] = groups.get("part", {}).copy()
+            for pid, sites in bodies.items():
+                parts[pid] = [*parts.get(pid, ()), *sites]
         return [{"kind": kind, "id": ident, "sites": [vars(s) for s in sites]}
-                for kind, defs in self.definition_sites.items() for ident, sites in defs.items()
+                for kind, defs in groups.items() for ident, sites in defs.items()
                 if len(sites) > 1 and not all(lists.collected(s.keyword) for s in sites)]
 
     def unused(self, kinds: tuple[str, ...] = ("section", "material", "eos", "hourglass", "curve")) -> dict:

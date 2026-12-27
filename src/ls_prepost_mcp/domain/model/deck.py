@@ -37,6 +37,7 @@ class FieldValue:
     parameter: str | None
     card: str
     line: int  # 1-based line number in the file
+    error: str | None = None
 
 
 @dataclass
@@ -146,6 +147,13 @@ class KeywordDeck:
         """Parameter values visible to ``block`` (lower-case names)."""
         return {k: v for k, v in self._scopes.visible(identity(block.file.path)).items() if v is not None}
 
+    def resolve_parameter_text(self, block: Block, text: str) -> object:
+        """Resolve a parameter reference/expression in ``block`` preserving cycle/failure causes."""
+        if not block.file:
+            return resolve_field(text, {})
+        key = identity(block.file.path)
+        return resolve_field(text, self.lookup(block), self._scopes.visible_errors(key))
+
     def set_parameter(self, name: str, value: object, file: str | None = None) -> Change:
         """Change a ``*PARAMETER`` value or ``*PARAMETER_EXPRESSION`` text; dependents re-evaluate."""
         return scope.set_parameter(self, name, value, file)
@@ -156,27 +164,29 @@ class KeywordDeck:
         cached = self._layouts.get(id(block))
         if cached is not None and cached[0] is block:
             return cached[1]
-        result = block_layout(block, self.lookup(block), self.format)
+        errors = self._scopes.visible_errors(identity(block.file.path)) if block.file else None
+        result = block_layout(block, self.lookup(block), self.format, errors=errors)
         self._layouts[id(block)] = (block, result)
         return result
 
     def _value(self, block: Block, info: FieldInfo) -> FieldValue:
         raw = read_text(block.lines[info.slot.line], info.slot)
-        stripped, parameter, value = raw.strip(), None, None
+        stripped, parameter, value, error = raw.strip(), None, None, None
         if stripped and info.kind != "str" and field_expression(stripped) is not None:
             ref = reference(stripped)
             parameter = ref[1] if ref else stripped
             try:
-                value = resolve_field(stripped, self.lookup(block))
-            except FieldError:
+                value = self.resolve_parameter_text(block, stripped)
+            except FieldError as exc:
                 value = None
+                error = str(exc)
         elif not stripped:
             value = info.default
         elif info.kind == "str":
             value = block.file.from_text(stripped) if block.file else stripped
         else:
             value = parse_number(stripped)
-        return FieldValue(info.name, raw, value, parameter, info.card, block.line_number + info.slot.line)
+        return FieldValue(info.name, raw, value, parameter, info.card, block.line_number + info.slot.line, error)
 
     def get(self, block: Block, name: str, card: str | None = None, row: int | None = None) -> FieldValue:
         """Read one named field. Table keywords (``*NODE``, ``*PART``) need ``row``."""
@@ -216,7 +226,7 @@ class KeywordDeck:
         info = lay.lookup(name, card, row)
         width = info.slot.width if info.slot.token is None else 40
         ref = (isinstance(value, str) and info.kind != "str" and field_expression(value) is not None)
-        numeric = resolve_field(value, self.lookup(block)) if ref else value
+        numeric = self.resolve_parameter_text(block, value) if ref else value
         if info.kind in ("int", "float"):
             blank = isinstance(numeric, str) and not numeric.strip()
             if blank:

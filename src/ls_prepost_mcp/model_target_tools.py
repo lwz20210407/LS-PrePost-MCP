@@ -77,25 +77,62 @@ class ModelTargetTools:
 
         return save_model(self, model, expected_counts, expected_part_ids)
 
-    def model_info(self, model: str) -> dict:
-        """P01: inventory of a keyword deck with its Include tree (parts, materials, sections, sets,
-        element counts, keyword counts, unread blocks). Read-only; no LS-PrePost."""
-        from .domain.model.operations import inspect_deck
+    def model_info(
+        self,
+        model: str,
+        keyword: str | None = None,
+        match: dict | None = None,
+        fields: list[str] | None = None,
+    ) -> dict:
+        """P01/P02: inventory of a keyword deck with its Include tree (parts, materials, sections, sets,
+        element counts, keyword counts, unread blocks), or read named fields of matching keyword cards
+        (reporting both raw text and evaluated *PARAMETER values when keyword is given). Read-only; no LS-PrePost."""
+        from .domain.model.operations import inspect_deck, read_fields
 
         source = self._input(model)
+        if keyword is None:
+            if match is not None or fields is not None:
+                return _result(
+                    "model_info",
+                    "failed",
+                    {"model": str(source), "read_only": True},
+                    error={"type": "ValueError", "message": "match and fields require keyword"},
+                )
+            try:
+                with self._guard():
+                    data = inspect_deck(str(source))
+            except (ValueError, KeyError, TypeError, OSError, RecursionError) as error:
+                return _result("model_info", "failed", {"model": str(source)}, error=_error(error))
+            return _result("model_info", "succeeded", data, scope="keyword deck and its includes")
         try:
             with self._guard():
-                data = inspect_deck(str(source))
+                data = read_fields(str(source), keyword, match=match, fields=fields)
         except (ValueError, KeyError, TypeError, OSError, RecursionError) as error:
-            return _result("model_info", "failed", {"model": str(source)}, error=_error(error))
+            return _result("model_info", "failed", {"model": str(source), "read_only": True}, error=_error(error))
+        if data.get("errors"):
+            first = data["errors"][0]
+            return _result(
+                "model_info",
+                "failed",
+                data,
+                error={
+                    "type": "FieldError",
+                    "kind": first.get("kind", "parameter_error"),
+                    "message": first.get("message", "Parameter resolution failed"),
+                },
+                scope="keyword deck and its includes",
+            )
         return _result("model_info", "succeeded", data, scope="keyword deck and its includes")
 
     def check_model(self, model: str, thresholds: dict | None = None, coincident_tolerance: float | None = None,
                     include_mesh: bool = True, contact_geometry: dict | None = None,
-                    native_contact: StrictBool = False) -> dict:
-        """P09: includes, parameters, dangling/duplicate references, element quality against the given
-        thresholds, coordinate round-off, free-format field widths and short prescribed-motion curves.
-        Execution succeeds when the check ran; findings are reported as checks, not as a failure.
+                    native_contact: StrictBool = False, native_keyword_check: StrictBool = False) -> dict:
+        """P09: includes, parameters, dangling/duplicate references, exact coincident nodes (or
+        within positive coincident_tolerance), element quality against the given thresholds,
+        coordinate round-off, free-format field widths and short prescribed-motion curves.
+        Execution succeeds when the check ran; findings are reported as checks, not as a failure,
+        and data.not_executed lists checks that were not executed (including native Keyword Check
+        unless native_keyword_check=true is explicitly requested).
         Opt-in contact_geometry={} adds bounded keyword geometry candidates in model coordinates;
         options may lower hard limits or set tolerance. It requires include_mesh=True and does
         not verify native Contact Check or add objective defects. Incomplete requested geometry
@@ -105,14 +142,32 @@ class ModelTargetTools:
         P06: native_contact=true explicitly runs headless LS-PrePost Contact Check for one supported
         solid contact in a flat keyword file. Requires include_mesh. The contact card selects the
         bundled recipe and both sides. Read data.contact_check for the count, node IDs and depths in
-        model units. A positive count fails the initial_penetrations check. Never repairs the model."""
+        model units. A positive count fails the initial_penetrations check. Never repairs the model.
+
+        P09 native: native_keyword_check=true explicitly runs headless LS-PrePost Keyword Check on a
+        flat keyword file via the bundled keyword_check recipe and merges host/native audit summaries.
+        Requires include_mesh and is mutually exclusive with native_contact. Read-only; fails closed."""
         from .domain.model.operations import check_deck
 
         source = self._input(model)
+        if native_contact is not False and native_keyword_check is not False:
+            return _result(
+                "check_model",
+                "failed",
+                {"model": str(source), "read_only": True},
+                error={"type": "ValueError", "message": "Choose native_contact or native_keyword_check, not both"},
+            )
         if native_contact is not False:
             from .automation.native_contact_audit import run
 
             return run(self, source, native_contact, thresholds, coincident_tolerance, include_mesh, contact_geometry)
+        if native_keyword_check is not False:
+            from .automation.native_keyword_audit import run
+
+            return run(self, source, native_keyword_check, thresholds, coincident_tolerance, include_mesh, contact_geometry)
+        # Older callers send zero when skipping mesh analysis. Never pass zero into the proximity kernel.
+        if include_mesh is False and type(coincident_tolerance) in (int, float) and coincident_tolerance == 0:
+            coincident_tolerance = None
         try:
             with self._guard():
                 report = check_deck(str(source), thresholds=thresholds, coincident_tol=coincident_tolerance,
@@ -120,8 +175,25 @@ class ModelTargetTools:
         except (ValueError, KeyError, TypeError, OSError, RecursionError) as error:
             return _result("check_model", "failed", {"model": str(source)}, error=_error(error))
         kinds = sorted({e["kind"] for e in report["errors"]})
+        if not include_mesh:
+            coincident_check = CheckResult(name="coincident_nodes", status="not_applicable", required=False)
+        else:
+            cn = report.get("quality", {}).get("coincident_nodes") or {}
+            if cn.get("count") is None:
+                cn_status = "missing"
+            elif cn.get("count", 0) > 0:
+                cn_status = "failed"
+            else:
+                cn_status = "passed"
+            coincident_check = CheckResult(
+                name="coincident_nodes",
+                status=cn_status,
+                required=False,
+                source_path=("data", "quality", "coincident_nodes"),
+            )
         checks = [CheckResult(name="objective_defects", status="failed" if report["errors"] else "passed", required=False),
-                  CheckResult(name="all_blocks_read", status="missing" if report["unchecked"] else "passed", required=False)]
+                  CheckResult(name="all_blocks_read", status="missing" if report["unchecked"] else "passed", required=False),
+                  coincident_check]
         checks += [CheckResult(name=f"defect:{kind}", status="failed", required=False) for kind in kinds]
         if "contact_geometry" in report:
             checks.append(CheckResult(name="contact_geometry_coverage", required=False,
@@ -132,7 +204,8 @@ class ModelTargetTools:
 
     def edit_keywords(self, model: str, edits: list[dict], allow_new_dangling: bool = False) -> dict:
         """P02/P03/P10: apply edits atomically and write the edited deck (Include structure kept) to the
-        job directory. Ops: set, set_parameter, set_members, set_points, insert (card or text),
+        job directory. Ops: set, set_parameter, set_members, set_points, insert (card or text; creating
+        *MAT_*, *EOS_* or *SECTION_* cards also requires an explicit printable unit system in units),
         delete, create_set, every create_entities / mesh_ops op, and card recipes: add_material,
         add_eos, add_section, add_hourglass (units required, no defaults filled in) and set_control
         (termination, timestep, d3plot, ascii, ...). Nothing is written when any edit fails or
@@ -146,6 +219,8 @@ class ModelTargetTools:
         Node create_set also supports representation=generate with [begin,end] ranges,
         generate_increment with {begin,end,increment} rows, or add with child set_ids.
         These are mutually exclusive with materialized ids/select/selector; other set kinds stay lists.
+        A segment set can use a reference node selector. Only assembly-exterior solid faces with
+        every corner selected are retained.
 
         Joint: {"op": "add_joint", "kind": "revolute", "a": {"part": 1}, "b": {"part": 2},
         "origin": [0, 0, 0], "axis": [0, 1, 0]}. kind: spherical, revolute, cylindrical, planar,
@@ -193,7 +268,8 @@ class ModelTargetTools:
         try:
             with self._guard():
                 outcome = edit_deck(str(source), edits, output_dir=str(directory / "deck"),
-                                    allow_new_dangling=allow_new_dangling)
+                                    allow_new_dangling=allow_new_dangling,
+                                    require_property_units=(operation == "edit_keywords"))
                 if outcome["status"] == "succeeded" and outcome.get("written"):
                     outcome["reload_report"] = preflight_includes(outcome["save"]["main"])
         except (ValueError, KeyError, TypeError, OSError, RecursionError) as error:

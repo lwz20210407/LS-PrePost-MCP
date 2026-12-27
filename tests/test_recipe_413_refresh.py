@@ -1,0 +1,173 @@
+"""Audit the two fresh, clean 4.13 A08 batches against all thirty original case IDs."""
+
+import hashlib
+import io
+import json
+import re
+import subprocess
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+
+import pytest
+
+from ls_prepost_mcp.automation import contact_check, recipes
+
+ROOT = Path(__file__).resolve().parents[1]
+HERE = ROOT / "docs/decisions/evidence/a08-413-refresh"
+PREVIOUS = HERE.parent / "a08-413"
+HEAD = "c7e5663c553718f81328e42108cf388ac7cf07bf"
+SNAPSHOT = "82ac3fe02007a027ca8170915a4d91764c22061d2d87b148f4a9a1cc0cb42067"
+DATA = json.loads((HERE / "observations.json").read_bytes())
+HISTORY = json.loads((PREVIOUS / "observations.json").read_bytes())
+CASES = DATA["recipes"]
+SHA = r"[a-f0-9]{64}"
+
+
+def digest(raw):
+    return hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+
+
+def test_fresh_batches_keep_the_failed_collection_and_source_identities():
+    raw = (HERE / "observations.json").read_bytes()
+    assert digest(raw) == "55cf38605c424b192db5c20488d301c4b412055ce5c1a42209714de437ff2b55"
+    assert not re.search(rb"(?i)[a-z]:[\\/]|\\\\|pythonwoking|appdata", raw)
+    assert DATA["schema_version"] == 2 and DATA["task"] == "A08" and DATA["version"] == "4.13.0.1"
+    assert DATA["review_source"] == HEAD and DATA["review_tree"] == "6b55cee8228233ee0e76b9e879975bb0a9be640d"
+    assert DATA["archive_lf"] == digest((PREVIOUS / "observations.json").read_bytes())
+    assert DATA["archive_lf"] == "fe2ac748467f6e1a86ba8cf5944a796eff472b7c67130763f82ece48dd868cc5"
+    assert DATA["executable_sha256"] == "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414"
+    assert DATA["config_sha256"] == "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d"
+    assert DATA["desktops"] == 2 and DATA["input_source_unchanged"] and DATA["excluded"] == []
+    assert DATA["runner"] == "86e8f65d458f00ef620155bec3959c24e9219579ced8091b4c46039eda46d12b"
+    assert DATA["raw_files"] == 3360
+    for key in ("auditor", "inventory_sha256"):
+        assert re.fullmatch(SHA, DATA[key])
+    failed = DATA["failed_preflight"]
+    assert failed["returncodes"] == [4, 4] and failed["executions"] == 0
+    assert failed["snapshot"] == SNAPSHOT and failed["runner"] != DATA["runner"]
+    assert failed["actual_git_head"] is failed["working_tree_dirty"] is failed["git_diff_sha256"] is None
+    assert failed["counts"] == {"k": 25, "m": 5}
+    assert Counter(c["group"] for c in CASES.values()) == failed["counts"]
+    assert len(CASES) == len(set(c["case"] for c in CASES.values())) == 30
+    assert CASES.keys() == HISTORY["recipes"].keys() and set(DATA["sources"]) == {"k", "m"}
+    for group, proof in DATA["sources"].items():
+        assert proof["exit_status"] == 0 and proof["tests"] == failed["counts"][group]
+        assert proof["actual_git_head"] == HEAD and proof["working_tree_dirty"] is False
+        assert proof["source_snapshot_sha256"] == SNAPSHOT and proof["source_files"] == 1180
+        assert proof["git_diff_sha256"] == digest(b"")
+        assert re.fullmatch(SHA, proof["context_sha256"]) and re.fullmatch(SHA, proof["report_sha256"])
+        assert proof["report_sha256"] != failed["report_sha256"][group]
+
+
+def test_replay_sources_cover_dispatch_engines_inputs_and_assertions():
+    bindings = DATA["active_lf"]
+    assert len(bindings) == 98
+    assert Counter(row["input_file"] for row in CASES.values() if "input_file" in row) == {
+        "examples/native/geometry/points.k": 4, "examples/native/part_sets/panels.k": 5,
+        "examples/native/quality/shells.k": 4, "examples/native/macro_pick/plate.k": 2,
+    }
+    review = json.loads((HERE.parent / "a08-413-source-review/sources.json").read_bytes())
+    assert set(review["reviewed_files"]) <= bindings.keys()
+    required = {"src/ls_prepost_mcp/" + name for name in (
+        "engine/batch.py", "engine/desktop.py", "engine/windows_job.py", "engine/processes.py",
+        "engine/environment.py", "automation/recipes.py", "program_bundle.py", "programs.py",
+        "script_tools.py", "runner.py", "service.py", "native/versions.py", "compact_server.py",
+    )}
+    assert required | {"tools/native_regression.py", "tests/conftest.py"} <= bindings.keys()
+    assert sorted(contact_check.FAMILIES) == DATA["contact_families"]
+    assert not set(CASES).intersection(contact_check.FAMILIES)
+    for path, expected in bindings.items():
+        assert digest((ROOT / path).read_bytes()) == expected, path
+
+    def git(*args, data=None):
+        return subprocess.check_output(["git", *args], cwd=ROOT, input=data, timeout=40)
+
+    if git("rev-parse", "--is-shallow-repository").strip() == b"true":
+        pytest.skip("Original Git objects require complete history")
+    assert git("rev-parse", HEAD + "^{tree}").decode().strip() == DATA["review_tree"]
+    request = "".join(f"{HEAD}:{name}\n" for name in bindings).encode()
+    stream = io.BytesIO(git("cat-file", "--batch", data=request))
+    for name, expected in bindings.items():
+        _, kind, size = stream.readline().split()
+        assert kind == b"blob" and digest(stream.read(int(size))) == expected, name
+        assert stream.read(1) == b"\n"
+    assert not stream.read()
+
+
+def test_all_jobs_are_new_serial_and_counted_once():
+    jobs = [job for case in CASES.values() for job in case["runs"]]
+    assert Counter((job["mode"], job["status"]) for job in jobs) == {
+        ("c", "succeeded"): 30, ("c", "failed"): 25, ("runc", "succeeded"): 23, ("runc", "failed"): 23,
+    }
+    opened = [case["reopen"] for case in CASES.values() if "reopen" in case]
+    assert len(opened) == 2
+    history = HISTORY["recipes"].values()
+    previous = {job["job"] for case in history for job in case["runs"]}
+    previous.update(case["reopen"]["job"] for case in history if "reopen" in case)
+    previous.update(job["job"] for job in HISTORY["excluded"])
+    ids = {job["job"] for job in jobs + opened}
+    assert len(previous) == 125 and ids.isdisjoint(previous)
+    assert len(ids) == 103 and all(re.fullmatch(r"[a-f0-9]{32}", key) for key in ids)
+    periods = []
+    for job in jobs + opened:
+        assert job["returncode"] == 0
+        assert all(re.fullmatch(SHA, job[key]) for key in ("engine_sha256", "job_sha256", "commands_sha256"))
+        start, end = (datetime.fromisoformat(job[key]) for key in ("started_at", "finished_at"))
+        assert start.tzinfo and end.tzinfo and start < end
+        periods.append((start, end))
+    periods.sort()
+    assert all(earlier[1] <= later[0] for earlier, later in zip(periods, periods[1:]))
+    assert sum(len(c["csv_rows"]) for c in CASES.values()) == 27
+    assert sum(sum(c["csv_rows"].values()) for c in CASES.values()) == 90
+
+
+@pytest.mark.parametrize("name", sorted(CASES))
+def test_clean_replay_uses_the_same_assertions_parameters_and_domain_outputs(name):
+    case = CASES[name]
+    old = HISTORY["recipes"][name]
+    definition = recipes.ROOT / name / "recipe.yaml"
+    spec, *_ = recipes.load_recipe(definition)
+    assert spec.id == name and spec.task_id == "A08" and DATA["version"] in spec.versions_verified
+    assert case["case"] == old["case"] == spec.l2_case and spec.l2_case.endswith(f"[{name}]")
+    for key in ("counts", "csv_rows"):
+        assert case[key] == old[key]
+    if "input_file" in case:
+        model = (ROOT / case["input_file"]).read_bytes().replace(b"\r\n", b"\n")
+        assert digest(model) == old["input_sha256"] == case["input_lf_sha256"]
+        replay = model.replace(b"\n", b"\r\n")
+        assert hashlib.sha256(replay).hexdigest() == case["input_sha256"] != old["input_sha256"]
+    else:
+        assert case["input_sha256"] == old["input_sha256"]
+    for kind, path in (("definition", definition), ("driver", ROOT / spec.l2_case.split("::")[0]),
+                       ("template", definition.parent / spec.template)):
+        raw = path.read_bytes().replace(b"\r\n", b"\n")
+        expected = DATA["active_lf"][path.relative_to(ROOT).as_posix()]
+        assert case[kind + "_lf"] == old[kind + "_lf"] == digest(raw) == expected
+        assert case[kind + "_original"] in (expected, hashlib.sha256(raw.replace(b"\n", b"\r\n")).hexdigest())
+
+    def key(job):
+        return job["mode"], job["status"], json.dumps(job["parameters"], sort_keys=True)
+
+    before = {key(job): job for job in old["runs"]}
+    assert len(before) == len(case["runs"]) and set(before) == {key(job) for job in case["runs"]}
+    for job in case["runs"]:
+        prior = before[key(job)]
+        for field in ("source", "program", "recipe_sha256", "script_sha256"):
+            assert re.fullmatch(SHA, job[field])
+        if job["status"] == "succeeded":
+            assert set(job["artifacts"]) == {o.name for o in spec.outputs}
+            if name not in {"box_mesh", "translate_nodes", "snapshot"}:
+                assert job["artifacts"] == prior["artifacts"]
+            else:
+                assert all(re.fullmatch(SHA, item) for item in job["artifacts"].values())
+        else:
+            assert job["reason"] == prior["reason"] and "artifacts" not in job
+    if name in {"box_mesh", "translate_nodes"}:
+        assert case["reopen"]["counts"] == case["counts"]
+        assert list(case["runs"][0]["artifacts"].values()) == [case["reopen"]["input_sha256"]]
+
+    lines = (HERE / "report.md").read_text(encoding="utf8").splitlines()
+    line, = [s for s in lines if s.startswith("| `" + name + "` |")]
+    assert case["runs"][0]["job"][:8] in line and case["case"].split("::")[0] in line
+    assert all(output.name in line for output in spec.outputs)

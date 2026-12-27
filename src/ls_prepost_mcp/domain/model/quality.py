@@ -7,6 +7,9 @@ with worst elements and judged only against thresholds the caller provides.
 """
 from __future__ import annotations
 
+import math
+from itertools import combinations, islice
+from numbers import Real
 from typing import TYPE_CHECKING
 
 import numpy as np
@@ -33,6 +36,104 @@ DEFINITIONS = {
     "area": "quad: half the norm of the diagonal cross product; triangle: half the edge cross product",
 }
 WORST = 20
+PAIR_SAMPLE = 200
+PROXIMITY_PAIR_BUDGET = 2_000_000
+
+
+def validate_coincident_tolerance(tolerance: object) -> float | None:
+    """Validate coincident_tolerance: None (exact coordinate equality) or positive finite float."""
+    if tolerance is None:
+        return None
+    try:
+        valid = (
+            not isinstance(tolerance, bool)
+            and isinstance(tolerance, Real)
+            and math.isfinite(float(tolerance))
+            and float(tolerance) > 0.0
+        )
+    except (OverflowError, TypeError, ValueError):
+        valid = False
+    if not valid:
+        raise ValueError("coincident_tolerance must be a positive finite number or None")
+    return float(tolerance)
+
+
+def _exact_coincident_nodes(ids: np.ndarray, xyz: np.ndarray, sample_limit: int = PAIR_SAMPLE) -> dict:
+    """Check exact coordinate equality with linear pair sampling in dense groups."""
+    if len(ids) < 2:
+        return {"mode": "exact", "tolerance": None, "count": 0, "pairs": [], "truncated": False}
+    coords = np.where(xyz == 0.0, 0.0, xyz)
+    _, inverse, sizes = np.unique(coords, axis=0, return_inverse=True, return_counts=True)
+    order = np.argsort(inverse.ravel(), kind="stable")
+    starts = np.cumsum(sizes) - sizes
+    pairs = []
+    for index in np.flatnonzero(sizes > 1):
+        group = sorted(ids[order[starts[index]:starts[index] + sizes[index]]].tolist())
+        for a, b in islice(combinations(group, 2), sample_limit - len(pairs)):
+            pairs.append({"a": int(a), "b": int(b), "distance": 0.0})
+        if len(pairs) == sample_limit:
+            break
+    count = sum(int(n) * (int(n) - 1) // 2 for n in sizes if n > 1)
+    return {"mode": "exact", "tolerance": None, "count": count, "pairs": pairs, "truncated": count > len(pairs)}
+
+
+def _check_coincident_nodes(
+    node_ids: np.ndarray,
+    xyz: np.ndarray,
+    tolerance: float | None,
+    node_gaps: bool,
+    sample_limit: int = PAIR_SAMPLE,
+) -> dict:
+    """Exact or within-tolerance coincident-node check; never claims zero on unread/unbounded inputs."""
+    if node_gaps or not np.isfinite(xyz).all() or len(np.unique(node_ids)) != len(node_ids):
+        return {
+            "mode": "unchecked",
+            "tolerance": tolerance,
+            "count": None,
+            "pairs": [],
+            "truncated": False,
+            "reason": "Node coordinates or node IDs are incomplete, ambiguous or non-finite",
+        }
+    if tolerance is None:
+        return _exact_coincident_nodes(node_ids, xyz, sample_limit=sample_limit)
+    if len(node_ids) < 2:
+        return {
+            "mode": "within_tolerance",
+            "tolerance": tolerance,
+            "count": 0,
+            "pairs": [],
+            "truncated": False,
+        }
+    with np.errstate(over="ignore", invalid="ignore"):
+        grid = np.floor(np.asarray(xyz, dtype=float) / tolerance)
+    if not np.isfinite(grid).all() or (np.abs(grid) >= 2.0**63).any():
+        return {
+            "mode": "unchecked",
+            "tolerance": tolerance,
+            "count": None,
+            "pairs": [],
+            "truncated": False,
+            "reason": "Coordinates exceed the proximity grid range for this tolerance",
+        }
+    _, populations = np.unique(grid, axis=0, return_counts=True)
+    if sum(int(n) ** 2 for n in populations) > PROXIMITY_PAIR_BUDGET:
+        return {
+            "mode": "unchecked",
+            "tolerance": tolerance,
+            "count": None,
+            "pairs": [],
+            "truncated": False,
+            "reason": "Dense proximity grid exceeds the candidate budget",
+        }
+    pairs = coincident_nodes(node_ids, xyz, tolerance)
+    sampled = [{"a": a, "b": b, "distance": d} for a, b, d in pairs[:sample_limit]]
+    return {
+        "mode": "within_tolerance",
+        "tolerance": tolerance,
+        "count": len(pairs),
+        "pairs": sampled,
+        "truncated": len(pairs) > len(sampled),
+    }
 
 
 def _edges_ratio(points: np.ndarray, edges: tuple) -> np.ndarray:
@@ -310,7 +411,8 @@ def _beam_quality(deck, xyz, lookup, report, skipped, thresholds, keep_defined):
 
 
 def check_quality(deck: KeywordDeck, thresholds: dict | None = None, coincident_tol: float | None = None) -> dict:
-    """Element quality distributions, objective errors and optional coincident-node pairs."""
+    """Element quality distributions, objective errors and exact or within-tolerance coincident-node pairs."""
+    tolerance = validate_coincident_tolerance(coincident_tol)
     thresholds = thresholds or {}
     skipped: list[str] = []
     node_ids, xyz = nodes(deck, skipped)
@@ -374,9 +476,6 @@ def check_quality(deck: KeywordDeck, thresholds: dict | None = None, coincident_
     report["unchecked_mesh_blocks"] = skipped
     report["nodes_not_in_solid_or_shell_elements"] = {"count": int(unused.size), "sample": unused[:50].tolist(),
                                                       "note": note}
-    if coincident_tol is not None:
-        pairs = coincident_nodes(node_ids, xyz, coincident_tol)
-        report["coincident_nodes"] = {"tolerance": coincident_tol, "count": len(pairs),
-                                      "pairs": [{"a": a, "b": b, "distance": d} for a, b, d in pairs[:200]]}
+    report["coincident_nodes"] = _check_coincident_nodes(node_ids, xyz, tolerance, node_gaps)
     report["ok"] = not report["errors"]
     return report

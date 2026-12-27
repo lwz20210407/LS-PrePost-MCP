@@ -22,6 +22,7 @@ from .deck import KeywordDeck
 from .fields import FieldError, parse_number
 from .geometry import _number, nodes
 from .layouts import RowMap, Unsupported
+from .schema import block_format
 from .text import body as line_text
 from .text import is_comment
 
@@ -149,7 +150,33 @@ def node_set_blocks(deck: KeywordDeck, unread: list[str] | None = None) -> dict[
     return found
 
 
-def rigid_bodies(deck: KeywordDeck) -> RigidBodies:
+def _basic_nodal_bodies(deck: KeywordDeck, sets: dict, parts: set[int]) -> dict[Body, set[int]]:
+    """Read only the standard PID, zero CID, NSID cards emitted by add_nodal_rigid_body."""
+    result = {}
+    for block in deck.iter_blocks():
+        if not block.name.startswith("*CONSTRAINED_NODAL_RIGID_BODY"):
+            continue
+        if (block.name != "*CONSTRAINED_NODAL_RIGID_BODY" or block.keyword.extra
+                or block_format(block, deck.format) != "standard" or not block.data()
+                or any("BEGIN PGP MESSAGE" in line for line in block.lines)):
+            raise Unsupported("PyDYNA required for nonstandard nodal rigid bodies")
+        for _, raw in block.data():
+            line = line_text(raw).rstrip(" ")
+            fields = line.split(",") if "," in line else [line[i:i + 10] for i in range(0, len(line), 10)]
+            if len(fields) != 3 or any(not re.fullmatch(r" *[0-9]{0,10} *", field) for field in fields):
+                raise Unsupported("Expected exactly three integer fields for PID, CID, NSID")
+            pid, cid, nsid = (int(field.strip() or "0") for field in fields)
+            key = ("cnrb", pid)
+            if cid or not pid or not nsid or key in result or pid in parts:
+                raise Unsupported("Expected an unused positive PID, zero CID and positive NSID")
+            nodes_in_set = set(_set_members(deck, sets, nsid))
+            if not nodes_in_set or min(nodes_in_set) <= 0:
+                raise Unsupported("Expected a nonempty set of positive node IDs")
+            result[key] = nodes_in_set
+    return result
+
+
+def rigid_bodies(deck: KeywordDeck, *, read_only: bool = False) -> RigidBodies:
     found = RigidBodies()
     sets = node_set_blocks(deck, found.unverified)
     rigid_mids = set()
@@ -175,11 +202,25 @@ def rigid_bodies(deck: KeywordDeck) -> RigidBodies:
     if undefined:  # an include fragment: the parts (and whether they are rigid) are defined elsewhere
         found.unverified.append(f"elements refer to parts not defined in this deck: {undefined[:10]}")
     leader: dict[Body, Body] = {}
+    basic_read_attempted = False
     for block in deck.iter_blocks():
         name = block.name
         try:
             if name.startswith("*CONSTRAINED_NODAL_RIGID_BODY"):
-                for row in _rows(deck, block):
+                if basic_read_attempted:
+                    continue
+                try:
+                    rows = _rows(deck, block)
+                except Unsupported as error:
+                    cause = error.__cause__
+                    if (not read_only or not isinstance(cause, ModuleNotFoundError)
+                            or cause.name not in {"ansys", "ansys.dyna", "ansys.dyna.core"}):
+                        raise
+                    # Never retain a partial owner map when a later card is ambiguous.
+                    basic_read_attempted = True
+                    members.update(_basic_nodal_bodies(deck, sets, found.parts | found.element_parts))
+                    continue
+                for row in rows:
                     members[("cnrb", int(row["pid"]))] = set(_set_members(deck, sets, row["nsid"]))
             elif name.startswith("*CONSTRAINED_EXTRA_NODES_SET"):
                 for row in _rows(deck, block):
@@ -276,7 +317,7 @@ def existing_joint_ids(deck: KeywordDeck) -> set[int]:
 
 def check_joints(deck: KeywordDeck) -> dict:
     """Findings for every node-based *CONSTRAINED_JOINT: errors, warnings, unverified and a summary."""
-    bodies = rigid_bodies(deck)
+    bodies = rigid_bodies(deck, read_only=not deck.changes)
     skipped: list[str] = []  # unreadable *NODE blocks: their nodes count as undefined (joints unverified)
     ids, xyz = nodes(deck, skipped)
     position = dict(zip(ids.tolist(), xyz))
@@ -410,10 +451,14 @@ def _sides(bodies: RigidBodies, a_nodes: list[int], b_nodes: list[int], site: di
     b, free_b = common(b_nodes)
     free = free_a + free_b
     if free:
-        level = "unverified" if bodies.unverified else "errors"
-        return None, None, (level, {**site, "kind": "joint_node_not_on_rigid_body", "nodes": free,
-                                    "message": f"nodes {free} belong to no rigid part, extra-node set or nodal "
-                                               "rigid body"})
+        finding = {**site, "kind": "joint_node_not_on_rigid_body", "nodes": free}
+        if bodies.unverified:
+            return None, None, ("unverified", {
+                **finding, "reason": f"cannot determine rigid-body ownership for nodes {free}: {bodies.unverified[0]}"
+            })
+        return None, None, ("errors", {
+            **finding, "message": f"nodes {free} belong to no rigid part, extra-node set or nodal rigid body"
+        })
     if not a or not b:
         side, group = ("odd (A)", a_nodes) if not a else ("even (B)", b_nodes)
         owners = {node: sorted(bodies.of(node)) for node in group}

@@ -19,10 +19,22 @@ from .registry import SERVICE_TOOLS
 from .service import Service
 
 
-class _FringeMetadata(FuncMetadata):
+class _ExplicitMetadata(FuncMetadata):
     def pre_parse_json(self, data):
-        # In a scalar API the string "null" must not become a missing part_id (whole model).
+        # Preserve explicit JSON argument values: "null" must not become None,
+        # and JSON-encoded strings must not be silently coerced into lists/dicts.
         return data
+
+
+def _enforce_explicit_contract(server: FastMCP, name: str) -> None:
+    """Match compact's strict, explicit argument contract on canonical full tools."""
+    tool = server._tool_manager.get_tool(name)
+    model = tool.fn_metadata.arg_model
+    model.model_config["extra"] = "forbid"
+    model.model_config["strict"] = True
+    model.model_rebuild(force=True)
+    tool.parameters = model.model_json_schema(by_alias=True)
+    tool.fn_metadata = _ExplicitMetadata(**tool.fn_metadata.model_dump())
 
 
 def build_server(settings: Settings | None = None, tool_profile: str | None = None) -> FastMCP:
@@ -39,21 +51,20 @@ def build_server(settings: Settings | None = None, tool_profile: str | None = No
         return server
     for name in SERVICE_TOOLS:
         function = bind_alias(getattr(service, name), name)
+        metadata = migration_metadata(name)
         server.tool(name=name, description=migration_description(function, name),
-                    meta={MIGRATION_META_NAMESPACE: migration_metadata(name)})(function)
-        if name in ("render_fringe", "export_movie", "run_sweep", "record_to_recipe", "run_recipe"):
-            # A misspelled review_sha256 must fail before a candidate can execute.
-            # FastMCP otherwise drops unknown arguments such as color_range or session_id.
-            tool = server._tool_manager.get_tool(name)
-            model = tool.fn_metadata.arg_model
-            model.model_config["extra"] = "forbid"
-            model.model_rebuild(force=True)
-            tool.parameters = model.model_json_schema(by_alias=True)
-            tool.fn_metadata = _FringeMetadata(**tool.fn_metadata.model_dump())
+                    meta={MIGRATION_META_NAMESPACE: metadata})(function)
+        if not metadata["compatibility_alias"]:
+            # Canonical target tools share compact's explicit contract: unknown or
+            # misspelled arguments fail and scalar strings are not coerced.
+            _enforce_explicit_contract(server, name)
     for name in KNOWLEDGE_TOOLS:
         function = bind_alias(getattr(knowledge, name), name)
+        metadata = migration_metadata(name)
         server.tool(name=name, description=migration_description(function, name),
-                    meta={MIGRATION_META_NAMESPACE: migration_metadata(name)})(reference_tool(function))
+                    meta={MIGRATION_META_NAMESPACE: metadata})(reference_tool(function))
+        if not metadata["compatibility_alias"]:
+            _enforce_explicit_contract(server, name)
     return server
 
 
