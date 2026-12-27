@@ -1,0 +1,2260 @@
+{
+  "task": "P03",
+  "schema": 3,
+  "source": {
+    "head": "648be4db083f78f8b7304190093100e4593787ae",
+    "tree": "5539dd7f3ac035c7c8cfbe19e358713a4439050a",
+    "snapshot": "4cd698456e62e7d08a9dc6a5798407cd0c23349a9f89732956d5642c51e00e47",
+    "count": 1286,
+    "dirty": false,
+    "diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "plan": "5643c3e95ff2f00b8108ea9d1bcaa66d465c7396b67c9a0cfbd77cd5e6d3ed4f",
+    "sources_lf": {
+      "examples/workflows/fixture_roundtrip.py": "7d293f952a785f8b66fb8588e276bea79d1340c8e251c12f7f833dc20fb05bf6",
+      "examples/workflows/material_bindings.py": "f7700fee44eda2c48cfbd8f0c0c6460d0947bc8266cbfd39d3e9fea3e7556080",
+      "src/ls_prepost_mcp/automation/recipes.py": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759",
+      "src/ls_prepost_mcp/core/validation.py": "ec5675597286ae27923ee42c71a669c728cd0f9b5e706610dd34b0cfccbcde65",
+      "src/ls_prepost_mcp/data/model_recipes.json": "65c4828c4841d6d15d5f260452863e0bca47b6eae2361807600c1c8a771be9d4",
+      "src/ls_prepost_mcp/domain/model/cards.py": "5ea1cf2510a56189aac4c3f605efab260b49d2419103b8d850713cbd3e0689fb",
+      "src/ls_prepost_mcp/domain/model/controls.py": "96e502ca637f26d2fd328d499cca19ec4c6c4e40c7556117510faa92248bd450",
+      "src/ls_prepost_mcp/domain/model/includes.py": "74b49f6702e7c2450d527576fa1df3968e4545623d4c11aefe094283fcf84995",
+      "src/ls_prepost_mcp/domain/model/materials.py": "eae393eec839af4736099e2b3e27fa9be856d2283e50e8b789b37d39009dce3e",
+      "src/ls_prepost_mcp/domain/model/operations.py": "2fe097f42054cf440dc187b99d4f16f38416a6fd0f52bed7ea655f627bb9ea41",
+      "src/ls_prepost_mcp/domain/model/parameters.py": "7f8ba5d35e9fcbd0cf2ccaaf1db71f0101e78c94b7e35021b281fb6455dfe9c9",
+      "src/ls_prepost_mcp/domain/model/persist.py": "dd649132e9850ce9417a8d8bec358e05da036b2d06c83ccb7f9d17aeedf6b0a8",
+      "src/ls_prepost_mcp/model_recipes.py": "fa946adff2880be1e2ee211cc18e4f4d2fc5eac609086efb9366c17cf7b57d9d"
+    },
+    "routing_lf": {
+      "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+      "src/ls_prepost_mcp/compact_server.py": "8b1bf2051503d21e1d2c0a8511b3f20a5631a0386db83efab93f2fbe17df73ee",
+      "src/ls_prepost_mcp/config.py": "7d58190a6aff3175ca2e68614fc4ff8bc0b24b94cb2b8c144dbeba6d199bab56",
+      "src/ls_prepost_mcp/core/contracts.py": "2132feb271dc1b536fa3b1e645dc5e1172f6366359bd057b1fe28b74d36762ca",
+      "src/ls_prepost_mcp/data/operations.json": "10b246ea2c4e42cc1594e60d8e6dc55039e552540a74ca4c40a8ff09b99de7ff",
+      "src/ls_prepost_mcp/model_save.py": "2b4ac028425c53f143350078e4a2cb4f7c048402aa5225e0316f06cf366d5f5e",
+      "src/ls_prepost_mcp/model_target_tools.py": "0db9d74406d0f0101f531e17838bcb4c8545719b9251c78f79b1c5add6b89ba2",
+      "src/ls_prepost_mcp/native/versions.py": "016078254d3910a788c51636f68e323019acffe8ea3140f4dbba358e18ff9284",
+      "src/ls_prepost_mcp/operation_registry.py": "3d1941556aa6a3aad5a3a4ed4e8fdc88fe6be77a544093b7f79ab6a75ada11a5",
+      "src/ls_prepost_mcp/server.py": "ad0e482e0e2e9224e55301e3dee10556be854abcba668d3ec058e228bd1c5a44",
+      "src/ls_prepost_mcp/service.py": "28666dc3e52db0a12b3bc72e27eabd1a0300614863149292aaf7160e4487bc6b",
+      "src/ls_prepost_mcp/domain/model/references.py": "278039fa527c285883b9f9eb4fd9ca1d3352b38782357723fa52c628bea05352"
+    }
+  },
+  "previous_sha256_lf": "5a9fc253012e36b0def5e7897dd93b0756cfc2ab9ebf4e7b652736a490d05327",
+  "superseded_sha256_lf": "2edfb4890f7e7c88ed4bc5b1ed9f86f6aa57174de4ed151701f5e5953a30382d",
+  "host": [
+    {
+      "profile": "full",
+      "jobs": [
+        "07be5dad92074d8d85ac349dd95cc88a",
+        "0e0db9865c9a40eab70e917452c1d604",
+        "307cb31c6658478ea1f904e65c15c5bc",
+        "3f8ce83680214ee2a1315ba91a474b2d",
+        "4d478f09686e4eaf85fd3bbc6833449f",
+        "96f38b2c631d42b7a7fae74609907e1c",
+        "ca6b43e1b0cf458e87f0635b8516d36c",
+        "e5ea5e6ea7704102b9e2fb325c10571c",
+        "e61206b51c7a48b3932b93e3488c577f"
+      ],
+      "raw_report_sha256": "4f2706ef9fb09f17026ec2cfd76dc02689387b941125eb48ee339ab97db876a2",
+      "checks_sha256": "a8af8a34a9c9a3537a2bd48f0c9000114b830e2cca680443e4140ff3e8991809",
+      "recipes": [
+        {
+          "reference": "model:mat-001-elastic@d8f3f2083fefe19324fdfd909f9c91e7a5ae32a6b7be24a53e448d1e9c0d6f7b",
+          "job_id": "e5ea5e6ea7704102b9e2fb325c10571c",
+          "sha256": "a042a4a4dac896655e884740751a15f0c7e28e3e47a835f5d115713e9d4ec5a7"
+        },
+        {
+          "reference": "model:mat-003-plastic-kinematic@9a16532422c98822d017a712eb19d652f2359dabc0bc4885f7de8642df3ad167",
+          "job_id": "96f38b2c631d42b7a7fae74609907e1c",
+          "sha256": "0432149dff96a1816d79a75e4c5a8bef01e7e991b5d6b72966262d0b6f72fad2"
+        },
+        {
+          "reference": "model:mat-015-johnson-cook@ed4a1885deae31c0f84605fc1f45addb5fbac9cb17c366faab65f69a3a78472f",
+          "job_id": "3f8ce83680214ee2a1315ba91a474b2d",
+          "sha256": "9bab57806d3b73bd3de870a31c805e27bd0c94c39662a244e10dfeb8c5b434f6"
+        },
+        {
+          "reference": "model:mat-020-rigid@7cd4e7031222e8a704dcb0ea73f030b03599f67ca9c248f40bc38a718e9744df",
+          "job_id": "ca6b43e1b0cf458e87f0635b8516d36c",
+          "sha256": "44643b1fd44bb45a2ef4687d2370de26b5e45b8caf8c1e7bdf1b35eca9d4d17c"
+        },
+        {
+          "reference": "model:mat-024-piecewise-linear-plasticity@0cbd6634d6b4bb2e10f0e3ee5c3a6c4c5dbb6c4189de34ec479512f5963df599",
+          "job_id": "307cb31c6658478ea1f904e65c15c5bc",
+          "sha256": "779b3ad2b9a6c54d3a636f163d4c1b365fce670ccd772182ed99e3b01d69ab01"
+        },
+        {
+          "reference": "model:mat-098-simplified-johnson-cook@ed47a95de0e2730da374875a58fd64c64548a2362e9e8ed57fd4f76540c4519a",
+          "job_id": "0e0db9865c9a40eab70e917452c1d604",
+          "sha256": "434d0e65a3f509d633ab68724e8fc751d08eb2aa55f2edc0344b777bfdbfd8bb"
+        },
+        {
+          "reference": "model:eos-linear-polynomial@851bf9261e7eea569850d3df835c8f84634e8f904d0c02aee0737ccc197b3635",
+          "job_id": "e61206b51c7a48b3932b93e3488c577f",
+          "sha256": "5e00f97d722d6689bcccfa3ee470f291911aa88ff84c45b107c68ed768dca49e"
+        },
+        {
+          "reference": "model:eos-gruneisen@f56b34746ae368b04bab3ac36fe34e1ce2b4aad009af35ba1f7388215aa7ea05",
+          "job_id": "4d478f09686e4eaf85fd3bbc6833449f",
+          "sha256": "b9bacc19e2d957b9725790a8601c7c886d796bdc65fde134fa1bb3de736e139b"
+        },
+        {
+          "reference": "model:johnson-cook-solid-part@1633fb104b53e174f541453e3f98b2d06a85891cc07755486c946cf53bc62563",
+          "job_id": "07be5dad92074d8d85ac349dd95cc88a",
+          "sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85"
+        }
+      ],
+      "records": {
+        "part_fields": [
+          "pid",
+          "secid",
+          "mid",
+          "eosid"
+        ],
+        "parts": [
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            41,
+            31,
+            51
+          ]
+        ],
+        "cards": [
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 1,
+            "fields": {
+              "ro": 7.85e-09,
+              "e": 210000.0,
+              "pr": 0.3
+            }
+          },
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 2,
+            "fields": {
+              "ro": 7.85e-09,
+              "e": 200000.0,
+              "pr": 0.29
+            }
+          },
+          {
+            "keyword": "*SECTION_SOLID",
+            "key": "secid",
+            "id": 1,
+            "fields": {
+              "elform": 1
+            }
+          },
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 101,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3
+            }
+          },
+          {
+            "keyword": "*MAT_PLASTIC_KINEMATIC",
+            "key": "mid",
+            "id": 103,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "sigy": 350.0,
+              "etan": 1000.0
+            }
+          },
+          {
+            "keyword": "*MAT_JOHNSON_COOK",
+            "key": "mid",
+            "id": 115,
+            "fields": {
+              "ro": 7.83e-09,
+              "g": 77000.0,
+              "a": 792.0,
+              "b": 510.0,
+              "n": 0.26,
+              "c": 0.014,
+              "m": 1.03,
+              "tm": 1793.0,
+              "tr": 293.0,
+              "epso": 1.0,
+              "cp": 477000000.0
+            }
+          },
+          {
+            "keyword": "*MAT_RIGID",
+            "key": "mid",
+            "id": 120,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "cmo": 1.0,
+              "con1": 7.0,
+              "con2": 7.0
+            }
+          },
+          {
+            "keyword": "*MAT_PIECEWISE_LINEAR_PLASTICITY",
+            "key": "mid",
+            "id": 124,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "sigy": 350.0,
+              "etan": 1000.0
+            }
+          },
+          {
+            "keyword": "*MAT_SIMPLIFIED_JOHNSON_COOK",
+            "key": "mid",
+            "id": 198,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "a": 350.0,
+              "b": 275.0,
+              "n": 0.36,
+              "c": 0.022
+            }
+          },
+          {
+            "keyword": "*EOS_LINEAR_POLYNOMIAL",
+            "key": "eosid",
+            "id": 201,
+            "fields": {
+              "c1": 100000.0
+            }
+          },
+          {
+            "keyword": "*EOS_GRUNEISEN",
+            "key": "eosid",
+            "id": 202,
+            "fields": {
+              "c": 4570000.0,
+              "s1": 1.49,
+              "gamao": 1.93
+            }
+          },
+          {
+            "keyword": "*MAT_JOHNSON_COOK",
+            "key": "mid",
+            "id": 31,
+            "fields": {
+              "ro": 7.83e-09,
+              "g": 77000.0,
+              "a": 792.0,
+              "b": 510.0,
+              "n": 0.26,
+              "c": 0.014,
+              "m": 1.03,
+              "tm": 1793.0,
+              "tr": 293.0,
+              "epso": 1.0,
+              "cp": 477000000.0
+            }
+          },
+          {
+            "keyword": "*EOS_GRUNEISEN",
+            "key": "eosid",
+            "id": 51,
+            "fields": {
+              "c": 4570000.0,
+              "s1": 1.49,
+              "gamao": 1.93
+            }
+          },
+          {
+            "keyword": "*SECTION_SOLID",
+            "key": "secid",
+            "id": 41,
+            "fields": {
+              "elform": 1
+            }
+          }
+        ]
+      },
+      "mesh": "1b93ac3b8f1b44b368bb7131c7c453cbe46a1e99966a97afb9e75ce40da0cb7f",
+      "units": "mm-t-s"
+    },
+    {
+      "profile": "compact",
+      "jobs": [
+        "060b1d3e23f14837bd691cb4409b33ad",
+        "0d502aee59d8440a9b3aeedc5e543794",
+        "ac587697cbe04597835f4dae8a6a077f",
+        "b9bebfd4c9214b41b987c2231f317c46",
+        "c5c1411dea964fc6b4ba86cb24ad22f1",
+        "d2d59813ce944fa8a2c09b0101a15493",
+        "f343ddb8e1ea47a8baf66d954f56ad6d",
+        "fdbbf4a9894f423993f58328175f8a74",
+        "fed4a80e6d8c4a6fb849442203c2f4ed"
+      ],
+      "raw_report_sha256": "d35bba9c6d0219df0356d802c51944833dbf47671cd11d0bd0a784bbf9373462",
+      "checks_sha256": "eb755068ab934c3b0a5f982c8c8d8584d88868bf99ddc1ea27f3a038a1273b65",
+      "recipes": [
+        {
+          "reference": "model:mat-001-elastic@d8f3f2083fefe19324fdfd909f9c91e7a5ae32a6b7be24a53e448d1e9c0d6f7b",
+          "job_id": "060b1d3e23f14837bd691cb4409b33ad",
+          "sha256": "a042a4a4dac896655e884740751a15f0c7e28e3e47a835f5d115713e9d4ec5a7"
+        },
+        {
+          "reference": "model:mat-003-plastic-kinematic@9a16532422c98822d017a712eb19d652f2359dabc0bc4885f7de8642df3ad167",
+          "job_id": "d2d59813ce944fa8a2c09b0101a15493",
+          "sha256": "0432149dff96a1816d79a75e4c5a8bef01e7e991b5d6b72966262d0b6f72fad2"
+        },
+        {
+          "reference": "model:mat-015-johnson-cook@ed4a1885deae31c0f84605fc1f45addb5fbac9cb17c366faab65f69a3a78472f",
+          "job_id": "fdbbf4a9894f423993f58328175f8a74",
+          "sha256": "9bab57806d3b73bd3de870a31c805e27bd0c94c39662a244e10dfeb8c5b434f6"
+        },
+        {
+          "reference": "model:mat-020-rigid@7cd4e7031222e8a704dcb0ea73f030b03599f67ca9c248f40bc38a718e9744df",
+          "job_id": "0d502aee59d8440a9b3aeedc5e543794",
+          "sha256": "44643b1fd44bb45a2ef4687d2370de26b5e45b8caf8c1e7bdf1b35eca9d4d17c"
+        },
+        {
+          "reference": "model:mat-024-piecewise-linear-plasticity@0cbd6634d6b4bb2e10f0e3ee5c3a6c4c5dbb6c4189de34ec479512f5963df599",
+          "job_id": "fed4a80e6d8c4a6fb849442203c2f4ed",
+          "sha256": "779b3ad2b9a6c54d3a636f163d4c1b365fce670ccd772182ed99e3b01d69ab01"
+        },
+        {
+          "reference": "model:mat-098-simplified-johnson-cook@ed47a95de0e2730da374875a58fd64c64548a2362e9e8ed57fd4f76540c4519a",
+          "job_id": "ac587697cbe04597835f4dae8a6a077f",
+          "sha256": "434d0e65a3f509d633ab68724e8fc751d08eb2aa55f2edc0344b777bfdbfd8bb"
+        },
+        {
+          "reference": "model:eos-linear-polynomial@851bf9261e7eea569850d3df835c8f84634e8f904d0c02aee0737ccc197b3635",
+          "job_id": "b9bebfd4c9214b41b987c2231f317c46",
+          "sha256": "5e00f97d722d6689bcccfa3ee470f291911aa88ff84c45b107c68ed768dca49e"
+        },
+        {
+          "reference": "model:eos-gruneisen@f56b34746ae368b04bab3ac36fe34e1ce2b4aad009af35ba1f7388215aa7ea05",
+          "job_id": "f343ddb8e1ea47a8baf66d954f56ad6d",
+          "sha256": "b9bacc19e2d957b9725790a8601c7c886d796bdc65fde134fa1bb3de736e139b"
+        },
+        {
+          "reference": "model:johnson-cook-solid-part@1633fb104b53e174f541453e3f98b2d06a85891cc07755486c946cf53bc62563",
+          "job_id": "c5c1411dea964fc6b4ba86cb24ad22f1",
+          "sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85"
+        }
+      ],
+      "records": {
+        "part_fields": [
+          "pid",
+          "secid",
+          "mid",
+          "eosid"
+        ],
+        "parts": [
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            41,
+            31,
+            51
+          ]
+        ],
+        "cards": [
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 1,
+            "fields": {
+              "ro": 7.85e-09,
+              "e": 210000.0,
+              "pr": 0.3
+            }
+          },
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 2,
+            "fields": {
+              "ro": 7.85e-09,
+              "e": 200000.0,
+              "pr": 0.29
+            }
+          },
+          {
+            "keyword": "*SECTION_SOLID",
+            "key": "secid",
+            "id": 1,
+            "fields": {
+              "elform": 1
+            }
+          },
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 101,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3
+            }
+          },
+          {
+            "keyword": "*MAT_PLASTIC_KINEMATIC",
+            "key": "mid",
+            "id": 103,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "sigy": 350.0,
+              "etan": 1000.0
+            }
+          },
+          {
+            "keyword": "*MAT_JOHNSON_COOK",
+            "key": "mid",
+            "id": 115,
+            "fields": {
+              "ro": 7.83e-09,
+              "g": 77000.0,
+              "a": 792.0,
+              "b": 510.0,
+              "n": 0.26,
+              "c": 0.014,
+              "m": 1.03,
+              "tm": 1793.0,
+              "tr": 293.0,
+              "epso": 1.0,
+              "cp": 477000000.0
+            }
+          },
+          {
+            "keyword": "*MAT_RIGID",
+            "key": "mid",
+            "id": 120,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "cmo": 1.0,
+              "con1": 7.0,
+              "con2": 7.0
+            }
+          },
+          {
+            "keyword": "*MAT_PIECEWISE_LINEAR_PLASTICITY",
+            "key": "mid",
+            "id": 124,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "sigy": 350.0,
+              "etan": 1000.0
+            }
+          },
+          {
+            "keyword": "*MAT_SIMPLIFIED_JOHNSON_COOK",
+            "key": "mid",
+            "id": 198,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "a": 350.0,
+              "b": 275.0,
+              "n": 0.36,
+              "c": 0.022
+            }
+          },
+          {
+            "keyword": "*EOS_LINEAR_POLYNOMIAL",
+            "key": "eosid",
+            "id": 201,
+            "fields": {
+              "c1": 100000.0
+            }
+          },
+          {
+            "keyword": "*EOS_GRUNEISEN",
+            "key": "eosid",
+            "id": 202,
+            "fields": {
+              "c": 4570000.0,
+              "s1": 1.49,
+              "gamao": 1.93
+            }
+          },
+          {
+            "keyword": "*MAT_JOHNSON_COOK",
+            "key": "mid",
+            "id": 31,
+            "fields": {
+              "ro": 7.83e-09,
+              "g": 77000.0,
+              "a": 792.0,
+              "b": 510.0,
+              "n": 0.26,
+              "c": 0.014,
+              "m": 1.03,
+              "tm": 1793.0,
+              "tr": 293.0,
+              "epso": 1.0,
+              "cp": 477000000.0
+            }
+          },
+          {
+            "keyword": "*EOS_GRUNEISEN",
+            "key": "eosid",
+            "id": 51,
+            "fields": {
+              "c": 4570000.0,
+              "s1": 1.49,
+              "gamao": 1.93
+            }
+          },
+          {
+            "keyword": "*SECTION_SOLID",
+            "key": "secid",
+            "id": 41,
+            "fields": {
+              "elform": 1
+            }
+          }
+        ]
+      },
+      "mesh": "1b93ac3b8f1b44b368bb7131c7c453cbe46a1e99966a97afb9e75ce40da0cb7f",
+      "units": "mm-t-s"
+    }
+  ],
+  "runs": [
+    {
+      "profile": "full",
+      "jobs": [
+        "0992c79e3a564b6ab9a0b29ac6c8e47f",
+        "2a0fdb12618147cab469ac7af613d47e",
+        "36e70ecddbda40178100e72bacb0a58b",
+        "57f285f3f4b04b78a49164e62adbe4bf",
+        "590c933efe2c47538b463dc583bc37f9",
+        "688e3588e5674468b27e105a201180f8",
+        "6bfc0ef49fa849b2a66fe8545e2e42a2",
+        "8e938d48a596410aa145a29066016242",
+        "9ab7d27208354c8ca373c1649dfaf306",
+        "a5d6c64ef61f4e4e9452fd3b43077aaa",
+        "baf6e4c30dae4a81b049eb74292c37a9",
+        "dc0b16fc9e8049b7acbd9abda5579522",
+        "dde1417ac99844558f298a1ffcb8eb29"
+      ],
+      "raw_report_sha256": "b01fc90500af7f3de6fe1ed446da1f3b74399b778af269145685f943248f4097",
+      "checks_sha256": "40a7aac883c221d3eab10aaf4f7e34af3e2461cfd237a8f4f44c59d9b6abde18",
+      "version": "4.13.0.1",
+      "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "cfg_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "log": "b3eac0209b8d4f54f588d9d968cce6f70a2194d08855d0575d3ce7382b521e95",
+      "started": "2026-12-27T21:51:22.074213+00:00",
+      "ended": "2026-12-27T21:51:57.205623+00:00",
+      "native": [
+        {
+          "job": "baf6e4c30dae4a81b049eb74292c37a9",
+          "pid": 20644,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T21:51:46.905069+00:00",
+          "ended": "2026-12-27T21:51:49.016580+00:00",
+          "manifest": "1a117dbe781c2944c62221ccd012671eccd1e34117cc1dd39376873bcacdb3ae"
+        },
+        {
+          "job": "590c933efe2c47538b463dc583bc37f9",
+          "pid": 23928,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T21:51:49.042658+00:00",
+          "ended": "2026-12-27T21:51:51.364080+00:00",
+          "manifest": "f969b7a5efe0f9c586c99f5968f2a7d411ef8f2fad263ef2fbcbfc31b6c438e7"
+        },
+        {
+          "job": "a5d6c64ef61f4e4e9452fd3b43077aaa",
+          "pid": 32480,
+          "action": "export_keyword",
+          "engine": "unverified",
+          "started": "2026-12-27T21:51:51.398789+00:00",
+          "ended": "2026-12-27T21:51:53.588121+00:00",
+          "manifest": "11880311eb25668657b66e789bd1528243c1e212a617a1666fdf9c2b2bbabe86"
+        }
+      ],
+      "recipes": [
+        {
+          "reference": "model:mat-001-elastic@d8f3f2083fefe19324fdfd909f9c91e7a5ae32a6b7be24a53e448d1e9c0d6f7b",
+          "job_id": "9ab7d27208354c8ca373c1649dfaf306",
+          "sha256": "a042a4a4dac896655e884740751a15f0c7e28e3e47a835f5d115713e9d4ec5a7"
+        },
+        {
+          "reference": "model:mat-003-plastic-kinematic@9a16532422c98822d017a712eb19d652f2359dabc0bc4885f7de8642df3ad167",
+          "job_id": "8e938d48a596410aa145a29066016242",
+          "sha256": "0432149dff96a1816d79a75e4c5a8bef01e7e991b5d6b72966262d0b6f72fad2"
+        },
+        {
+          "reference": "model:mat-015-johnson-cook@ed4a1885deae31c0f84605fc1f45addb5fbac9cb17c366faab65f69a3a78472f",
+          "job_id": "2a0fdb12618147cab469ac7af613d47e",
+          "sha256": "9bab57806d3b73bd3de870a31c805e27bd0c94c39662a244e10dfeb8c5b434f6"
+        },
+        {
+          "reference": "model:mat-020-rigid@7cd4e7031222e8a704dcb0ea73f030b03599f67ca9c248f40bc38a718e9744df",
+          "job_id": "688e3588e5674468b27e105a201180f8",
+          "sha256": "44643b1fd44bb45a2ef4687d2370de26b5e45b8caf8c1e7bdf1b35eca9d4d17c"
+        },
+        {
+          "reference": "model:mat-024-piecewise-linear-plasticity@0cbd6634d6b4bb2e10f0e3ee5c3a6c4c5dbb6c4189de34ec479512f5963df599",
+          "job_id": "36e70ecddbda40178100e72bacb0a58b",
+          "sha256": "779b3ad2b9a6c54d3a636f163d4c1b365fce670ccd772182ed99e3b01d69ab01"
+        },
+        {
+          "reference": "model:mat-098-simplified-johnson-cook@ed47a95de0e2730da374875a58fd64c64548a2362e9e8ed57fd4f76540c4519a",
+          "job_id": "dc0b16fc9e8049b7acbd9abda5579522",
+          "sha256": "434d0e65a3f509d633ab68724e8fc751d08eb2aa55f2edc0344b777bfdbfd8bb"
+        },
+        {
+          "reference": "model:eos-linear-polynomial@851bf9261e7eea569850d3df835c8f84634e8f904d0c02aee0737ccc197b3635",
+          "job_id": "6bfc0ef49fa849b2a66fe8545e2e42a2",
+          "sha256": "5e00f97d722d6689bcccfa3ee470f291911aa88ff84c45b107c68ed768dca49e"
+        },
+        {
+          "reference": "model:eos-gruneisen@f56b34746ae368b04bab3ac36fe34e1ce2b4aad009af35ba1f7388215aa7ea05",
+          "job_id": "57f285f3f4b04b78a49164e62adbe4bf",
+          "sha256": "b9bacc19e2d957b9725790a8601c7c886d796bdc65fde134fa1bb3de736e139b"
+        },
+        {
+          "reference": "model:johnson-cook-solid-part@1633fb104b53e174f541453e3f98b2d06a85891cc07755486c946cf53bc62563",
+          "job_id": "dde1417ac99844558f298a1ffcb8eb29",
+          "sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85"
+        }
+      ],
+      "records": {
+        "part_fields": [
+          "pid",
+          "secid",
+          "mid",
+          "eosid"
+        ],
+        "parts": [
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            41,
+            31,
+            51
+          ]
+        ],
+        "cards": [
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 1,
+            "fields": {
+              "ro": 7.85e-09,
+              "e": 210000.0,
+              "pr": 0.3
+            }
+          },
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 2,
+            "fields": {
+              "ro": 7.85e-09,
+              "e": 200000.0,
+              "pr": 0.29
+            }
+          },
+          {
+            "keyword": "*SECTION_SOLID",
+            "key": "secid",
+            "id": 1,
+            "fields": {
+              "elform": 1
+            }
+          },
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 101,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3
+            }
+          },
+          {
+            "keyword": "*MAT_PLASTIC_KINEMATIC",
+            "key": "mid",
+            "id": 103,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "sigy": 350.0,
+              "etan": 1000.0
+            }
+          },
+          {
+            "keyword": "*MAT_JOHNSON_COOK",
+            "key": "mid",
+            "id": 115,
+            "fields": {
+              "ro": 7.83e-09,
+              "g": 77000.0,
+              "a": 792.0,
+              "b": 510.0,
+              "n": 0.26,
+              "c": 0.014,
+              "m": 1.03,
+              "tm": 1793.0,
+              "tr": 293.0,
+              "epso": 1.0,
+              "cp": 477000000.0
+            }
+          },
+          {
+            "keyword": "*MAT_RIGID",
+            "key": "mid",
+            "id": 120,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "cmo": 1.0,
+              "con1": 7.0,
+              "con2": 7.0
+            }
+          },
+          {
+            "keyword": "*MAT_PIECEWISE_LINEAR_PLASTICITY",
+            "key": "mid",
+            "id": 124,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "sigy": 350.0,
+              "etan": 1000.0
+            }
+          },
+          {
+            "keyword": "*MAT_SIMPLIFIED_JOHNSON_COOK",
+            "key": "mid",
+            "id": 198,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "a": 350.0,
+              "b": 275.0,
+              "n": 0.36,
+              "c": 0.022
+            }
+          },
+          {
+            "keyword": "*EOS_LINEAR_POLYNOMIAL",
+            "key": "eosid",
+            "id": 201,
+            "fields": {
+              "c1": 100000.0
+            }
+          },
+          {
+            "keyword": "*EOS_GRUNEISEN",
+            "key": "eosid",
+            "id": 202,
+            "fields": {
+              "c": 4570000.0,
+              "s1": 1.49,
+              "gamao": 1.93
+            }
+          },
+          {
+            "keyword": "*MAT_JOHNSON_COOK",
+            "key": "mid",
+            "id": 31,
+            "fields": {
+              "ro": 7.83e-09,
+              "g": 77000.0,
+              "a": 792.0,
+              "b": 510.0,
+              "n": 0.26,
+              "c": 0.014,
+              "m": 1.03,
+              "tm": 1793.0,
+              "tr": 293.0,
+              "epso": 1.0,
+              "cp": 477000000.0
+            }
+          },
+          {
+            "keyword": "*EOS_GRUNEISEN",
+            "key": "eosid",
+            "id": 51,
+            "fields": {
+              "c": 4570000.0,
+              "s1": 1.49,
+              "gamao": 1.93
+            }
+          },
+          {
+            "keyword": "*SECTION_SOLID",
+            "key": "secid",
+            "id": 41,
+            "fields": {
+              "elform": 1
+            }
+          }
+        ]
+      },
+      "mesh": "1b93ac3b8f1b44b368bb7131c7c453cbe46a1e99966a97afb9e75ce40da0cb7f",
+      "units": "mm-t-s",
+      "saved": {
+        "root": "impact.k",
+        "save_job": "0992c79e3a564b6ab9a0b29ac6c8e47f",
+        "native_jobs": [
+          "baf6e4c30dae4a81b049eb74292c37a9",
+          "590c933efe2c47538b463dc583bc37f9"
+        ],
+        "counts": {
+          "nodes": 77,
+          "elements": 24,
+          "states": 1
+        },
+        "part_ids": [
+          1,
+          2
+        ],
+        "tree_sha256": "f0180ec984097ac07592d329cc8719c88b3930b4cc4404ce7ff03915ffd7dbb7",
+        "raw_reopen": true,
+        "export_job": "a5d6c64ef61f4e4e9452fd3b43077aaa",
+        "export_sha256": "eabdb3684e85d558dfa9009f82666b3b1e0228fdd75c176225af56d47ba96803",
+        "file_version": "4.13.0.1"
+      },
+      "export": {
+        "section_headers": 1,
+        "node_first": true,
+        "after_preamble": "971339c40a853f8db114741545c2f29171b9aa47115bae69fcb053b96801c9ba",
+        "parts": [
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            41,
+            31,
+            51
+          ]
+        ],
+        "sections": [
+          [
+            1,
+            1
+          ],
+          [
+            41,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "compact",
+      "jobs": [
+        "0d81a82ebac34d82b811d9e7632f712a",
+        "0ee9a89724d74868af9861becc68b8b5",
+        "1b76b3ca93e44d5bbc7d27a6952a5160",
+        "2e40bef953f44c7ab6f1500ed2e7a5bf",
+        "32ecdc78a41e482fba7c5239147cbedd",
+        "4cb7fd26369943909ef6da1d08de8ccf",
+        "5864e868be8d444d8b32337194d43c78",
+        "71ca00ecb8ce4896b7410c2c46c2e28b",
+        "8803fc52310d40458441a18275fb41c3",
+        "d4f360a18b88452eae4041287b8fb7e5",
+        "d8dc5e90187546c28b0a278f775ac8c2",
+        "fa184f2c3aae4e05a898aa8ac2aab06e",
+        "fd6efd487b97480c973db29f86c730d8"
+      ],
+      "raw_report_sha256": "03a1662dfcd45865b16391d3106b7b1e30cda3dfbfaedd62a38930094d01c3a9",
+      "checks_sha256": "5ed9545273193bb4a03472f276379bace5e25aa5a14ff746dcc52743bfb8db91",
+      "version": "4.14.0.1",
+      "exe_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "cfg_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "log": "5cb71d324a99228f11bdf2e6544b795cd485b2d64b2cbddd2becda474dbde161",
+      "started": "2026-12-27T21:52:32.033043+00:00",
+      "ended": "2026-12-27T21:53:06.051124+00:00",
+      "native": [
+        {
+          "job": "32ecdc78a41e482fba7c5239147cbedd",
+          "pid": 29564,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T21:52:50.669606+00:00",
+          "ended": "2026-12-27T21:52:54.254591+00:00",
+          "manifest": "1066a36545b8511ddace6b05992a9fbf8a2364fcbebda923b5c81145f98d61de"
+        },
+        {
+          "job": "1b76b3ca93e44d5bbc7d27a6952a5160",
+          "pid": 34692,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T21:52:54.296047+00:00",
+          "ended": "2026-12-27T21:52:58.112041+00:00",
+          "manifest": "8ec8927d07d9f682a68123523ccc7855f9d52b5810a80d188e2775b2514f43fb"
+        },
+        {
+          "job": "d4f360a18b88452eae4041287b8fb7e5",
+          "pid": 35924,
+          "action": "export_keyword",
+          "engine": "unverified",
+          "started": "2026-12-27T21:52:58.141267+00:00",
+          "ended": "2026-12-27T21:53:01.909337+00:00",
+          "manifest": "909d5ca6c17dff49309f1ceaca1858261ec739112d50c37edbe97c93ba64cfc5"
+        }
+      ],
+      "recipes": [
+        {
+          "reference": "model:mat-001-elastic@d8f3f2083fefe19324fdfd909f9c91e7a5ae32a6b7be24a53e448d1e9c0d6f7b",
+          "job_id": "0ee9a89724d74868af9861becc68b8b5",
+          "sha256": "a042a4a4dac896655e884740751a15f0c7e28e3e47a835f5d115713e9d4ec5a7"
+        },
+        {
+          "reference": "model:mat-003-plastic-kinematic@9a16532422c98822d017a712eb19d652f2359dabc0bc4885f7de8642df3ad167",
+          "job_id": "5864e868be8d444d8b32337194d43c78",
+          "sha256": "0432149dff96a1816d79a75e4c5a8bef01e7e991b5d6b72966262d0b6f72fad2"
+        },
+        {
+          "reference": "model:mat-015-johnson-cook@ed4a1885deae31c0f84605fc1f45addb5fbac9cb17c366faab65f69a3a78472f",
+          "job_id": "4cb7fd26369943909ef6da1d08de8ccf",
+          "sha256": "9bab57806d3b73bd3de870a31c805e27bd0c94c39662a244e10dfeb8c5b434f6"
+        },
+        {
+          "reference": "model:mat-020-rigid@7cd4e7031222e8a704dcb0ea73f030b03599f67ca9c248f40bc38a718e9744df",
+          "job_id": "71ca00ecb8ce4896b7410c2c46c2e28b",
+          "sha256": "44643b1fd44bb45a2ef4687d2370de26b5e45b8caf8c1e7bdf1b35eca9d4d17c"
+        },
+        {
+          "reference": "model:mat-024-piecewise-linear-plasticity@0cbd6634d6b4bb2e10f0e3ee5c3a6c4c5dbb6c4189de34ec479512f5963df599",
+          "job_id": "2e40bef953f44c7ab6f1500ed2e7a5bf",
+          "sha256": "779b3ad2b9a6c54d3a636f163d4c1b365fce670ccd772182ed99e3b01d69ab01"
+        },
+        {
+          "reference": "model:mat-098-simplified-johnson-cook@ed47a95de0e2730da374875a58fd64c64548a2362e9e8ed57fd4f76540c4519a",
+          "job_id": "d8dc5e90187546c28b0a278f775ac8c2",
+          "sha256": "434d0e65a3f509d633ab68724e8fc751d08eb2aa55f2edc0344b777bfdbfd8bb"
+        },
+        {
+          "reference": "model:eos-linear-polynomial@851bf9261e7eea569850d3df835c8f84634e8f904d0c02aee0737ccc197b3635",
+          "job_id": "8803fc52310d40458441a18275fb41c3",
+          "sha256": "5e00f97d722d6689bcccfa3ee470f291911aa88ff84c45b107c68ed768dca49e"
+        },
+        {
+          "reference": "model:eos-gruneisen@f56b34746ae368b04bab3ac36fe34e1ce2b4aad009af35ba1f7388215aa7ea05",
+          "job_id": "0d81a82ebac34d82b811d9e7632f712a",
+          "sha256": "b9bacc19e2d957b9725790a8601c7c886d796bdc65fde134fa1bb3de736e139b"
+        },
+        {
+          "reference": "model:johnson-cook-solid-part@1633fb104b53e174f541453e3f98b2d06a85891cc07755486c946cf53bc62563",
+          "job_id": "fa184f2c3aae4e05a898aa8ac2aab06e",
+          "sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85"
+        }
+      ],
+      "records": {
+        "part_fields": [
+          "pid",
+          "secid",
+          "mid",
+          "eosid"
+        ],
+        "parts": [
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            41,
+            31,
+            51
+          ]
+        ],
+        "cards": [
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 1,
+            "fields": {
+              "ro": 7.85e-09,
+              "e": 210000.0,
+              "pr": 0.3
+            }
+          },
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 2,
+            "fields": {
+              "ro": 7.85e-09,
+              "e": 200000.0,
+              "pr": 0.29
+            }
+          },
+          {
+            "keyword": "*SECTION_SOLID",
+            "key": "secid",
+            "id": 1,
+            "fields": {
+              "elform": 1
+            }
+          },
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 101,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3
+            }
+          },
+          {
+            "keyword": "*MAT_PLASTIC_KINEMATIC",
+            "key": "mid",
+            "id": 103,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "sigy": 350.0,
+              "etan": 1000.0
+            }
+          },
+          {
+            "keyword": "*MAT_JOHNSON_COOK",
+            "key": "mid",
+            "id": 115,
+            "fields": {
+              "ro": 7.83e-09,
+              "g": 77000.0,
+              "a": 792.0,
+              "b": 510.0,
+              "n": 0.26,
+              "c": 0.014,
+              "m": 1.03,
+              "tm": 1793.0,
+              "tr": 293.0,
+              "epso": 1.0,
+              "cp": 477000000.0
+            }
+          },
+          {
+            "keyword": "*MAT_RIGID",
+            "key": "mid",
+            "id": 120,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "cmo": 1.0,
+              "con1": 7.0,
+              "con2": 7.0
+            }
+          },
+          {
+            "keyword": "*MAT_PIECEWISE_LINEAR_PLASTICITY",
+            "key": "mid",
+            "id": 124,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "sigy": 350.0,
+              "etan": 1000.0
+            }
+          },
+          {
+            "keyword": "*MAT_SIMPLIFIED_JOHNSON_COOK",
+            "key": "mid",
+            "id": 198,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "a": 350.0,
+              "b": 275.0,
+              "n": 0.36,
+              "c": 0.022
+            }
+          },
+          {
+            "keyword": "*EOS_LINEAR_POLYNOMIAL",
+            "key": "eosid",
+            "id": 201,
+            "fields": {
+              "c1": 100000.0
+            }
+          },
+          {
+            "keyword": "*EOS_GRUNEISEN",
+            "key": "eosid",
+            "id": 202,
+            "fields": {
+              "c": 4570000.0,
+              "s1": 1.49,
+              "gamao": 1.93
+            }
+          },
+          {
+            "keyword": "*MAT_JOHNSON_COOK",
+            "key": "mid",
+            "id": 31,
+            "fields": {
+              "ro": 7.83e-09,
+              "g": 77000.0,
+              "a": 792.0,
+              "b": 510.0,
+              "n": 0.26,
+              "c": 0.014,
+              "m": 1.03,
+              "tm": 1793.0,
+              "tr": 293.0,
+              "epso": 1.0,
+              "cp": 477000000.0
+            }
+          },
+          {
+            "keyword": "*EOS_GRUNEISEN",
+            "key": "eosid",
+            "id": 51,
+            "fields": {
+              "c": 4570000.0,
+              "s1": 1.49,
+              "gamao": 1.93
+            }
+          },
+          {
+            "keyword": "*SECTION_SOLID",
+            "key": "secid",
+            "id": 41,
+            "fields": {
+              "elform": 1
+            }
+          }
+        ]
+      },
+      "mesh": "1b93ac3b8f1b44b368bb7131c7c453cbe46a1e99966a97afb9e75ce40da0cb7f",
+      "units": "mm-t-s",
+      "saved": {
+        "root": "impact.k",
+        "save_job": "fd6efd487b97480c973db29f86c730d8",
+        "native_jobs": [
+          "32ecdc78a41e482fba7c5239147cbedd",
+          "1b76b3ca93e44d5bbc7d27a6952a5160"
+        ],
+        "counts": {
+          "nodes": 77,
+          "elements": 24,
+          "states": 1
+        },
+        "part_ids": [
+          1,
+          2
+        ],
+        "tree_sha256": "f0180ec984097ac07592d329cc8719c88b3930b4cc4404ce7ff03915ffd7dbb7",
+        "raw_reopen": true,
+        "export_job": "d4f360a18b88452eae4041287b8fb7e5",
+        "export_sha256": "311953b9c5c79705a14f9123761f0b259ba7432216fba3b74fd8ad6c438d5f41",
+        "file_version": "4.14.0.1"
+      },
+      "export": {
+        "section_headers": 1,
+        "node_first": true,
+        "after_preamble": "971339c40a853f8db114741545c2f29171b9aa47115bae69fcb053b96801c9ba",
+        "parts": [
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            41,
+            31,
+            51
+          ]
+        ],
+        "sections": [
+          [
+            1,
+            1
+          ],
+          [
+            41,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "full",
+      "jobs": [
+        "12d8b399cf7c48bb8b6dcb989deb6a90",
+        "3188c64c37154b53a37afa461f5e4d84",
+        "3229393f115c48adbd606cebb967cf88",
+        "4072f14898bf478fb583868d8083548b",
+        "4887c3d1026e49fe8f3b9c6c399eeaba",
+        "6a03030f3b0a41629266fd6f8d894f82",
+        "71572b299a134c1ea273f88e334eea83",
+        "7c0ccc624b1c4dc4a209852c7a8cd280",
+        "7fef6bb5655040f190c27d6ac8daa3f5",
+        "82c0fab733d04df383e86c12de8d343a",
+        "bfffd124207d47f28f883b315213af12",
+        "de578fdbd1ce45ba984fb74ea72fddfe",
+        "fde487d54b0f45faa414812a42913053"
+      ],
+      "raw_report_sha256": "995096ff6d240be88d1b57ccf3aa93bbe653605d452eb346462593970150c557",
+      "checks_sha256": "aff87ed146adad4db54ed0fbece55ea2d7f0460c7dc2c75f024cca27e98c0f08",
+      "version": "4.10.0.1",
+      "exe_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "cfg_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "log": "965cc8a1c7a241bc876dd27262772e077bb883f3fb783207009d9c633099da95",
+      "started": "2026-12-27T21:53:42.443241+00:00",
+      "ended": "2026-12-27T21:54:17.624354+00:00",
+      "native": [
+        {
+          "job": "12d8b399cf7c48bb8b6dcb989deb6a90",
+          "pid": 5280,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T21:54:05.841246+00:00",
+          "ended": "2026-12-27T21:54:08.414613+00:00",
+          "manifest": "e2c60991613b9bc7f97a103c41ea9e25ed8191da6684616ba991a7507207f0c7"
+        },
+        {
+          "job": "7fef6bb5655040f190c27d6ac8daa3f5",
+          "pid": 33120,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T21:54:08.438289+00:00",
+          "ended": "2026-12-27T21:54:10.997247+00:00",
+          "manifest": "9374f4ace4de8037e0f4ccd257a60b8013edcacfc17cfb57ca1335f20885b983"
+        },
+        {
+          "job": "fde487d54b0f45faa414812a42913053",
+          "pid": 40560,
+          "action": "export_keyword",
+          "engine": "unverified",
+          "started": "2026-12-27T21:54:11.027840+00:00",
+          "ended": "2026-12-27T21:54:13.570217+00:00",
+          "manifest": "3877905224006123e16af30f3348077c7c317fd722a56380145c7a7489b7f04a"
+        }
+      ],
+      "recipes": [
+        {
+          "reference": "model:mat-001-elastic@d8f3f2083fefe19324fdfd909f9c91e7a5ae32a6b7be24a53e448d1e9c0d6f7b",
+          "job_id": "6a03030f3b0a41629266fd6f8d894f82",
+          "sha256": "a042a4a4dac896655e884740751a15f0c7e28e3e47a835f5d115713e9d4ec5a7"
+        },
+        {
+          "reference": "model:mat-003-plastic-kinematic@9a16532422c98822d017a712eb19d652f2359dabc0bc4885f7de8642df3ad167",
+          "job_id": "4887c3d1026e49fe8f3b9c6c399eeaba",
+          "sha256": "0432149dff96a1816d79a75e4c5a8bef01e7e991b5d6b72966262d0b6f72fad2"
+        },
+        {
+          "reference": "model:mat-015-johnson-cook@ed4a1885deae31c0f84605fc1f45addb5fbac9cb17c366faab65f69a3a78472f",
+          "job_id": "3229393f115c48adbd606cebb967cf88",
+          "sha256": "9bab57806d3b73bd3de870a31c805e27bd0c94c39662a244e10dfeb8c5b434f6"
+        },
+        {
+          "reference": "model:mat-020-rigid@7cd4e7031222e8a704dcb0ea73f030b03599f67ca9c248f40bc38a718e9744df",
+          "job_id": "4072f14898bf478fb583868d8083548b",
+          "sha256": "44643b1fd44bb45a2ef4687d2370de26b5e45b8caf8c1e7bdf1b35eca9d4d17c"
+        },
+        {
+          "reference": "model:mat-024-piecewise-linear-plasticity@0cbd6634d6b4bb2e10f0e3ee5c3a6c4c5dbb6c4189de34ec479512f5963df599",
+          "job_id": "7c0ccc624b1c4dc4a209852c7a8cd280",
+          "sha256": "779b3ad2b9a6c54d3a636f163d4c1b365fce670ccd772182ed99e3b01d69ab01"
+        },
+        {
+          "reference": "model:mat-098-simplified-johnson-cook@ed47a95de0e2730da374875a58fd64c64548a2362e9e8ed57fd4f76540c4519a",
+          "job_id": "3188c64c37154b53a37afa461f5e4d84",
+          "sha256": "434d0e65a3f509d633ab68724e8fc751d08eb2aa55f2edc0344b777bfdbfd8bb"
+        },
+        {
+          "reference": "model:eos-linear-polynomial@851bf9261e7eea569850d3df835c8f84634e8f904d0c02aee0737ccc197b3635",
+          "job_id": "de578fdbd1ce45ba984fb74ea72fddfe",
+          "sha256": "5e00f97d722d6689bcccfa3ee470f291911aa88ff84c45b107c68ed768dca49e"
+        },
+        {
+          "reference": "model:eos-gruneisen@f56b34746ae368b04bab3ac36fe34e1ce2b4aad009af35ba1f7388215aa7ea05",
+          "job_id": "bfffd124207d47f28f883b315213af12",
+          "sha256": "b9bacc19e2d957b9725790a8601c7c886d796bdc65fde134fa1bb3de736e139b"
+        },
+        {
+          "reference": "model:johnson-cook-solid-part@1633fb104b53e174f541453e3f98b2d06a85891cc07755486c946cf53bc62563",
+          "job_id": "82c0fab733d04df383e86c12de8d343a",
+          "sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85"
+        }
+      ],
+      "records": {
+        "part_fields": [
+          "pid",
+          "secid",
+          "mid",
+          "eosid"
+        ],
+        "parts": [
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            41,
+            31,
+            51
+          ]
+        ],
+        "cards": [
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 1,
+            "fields": {
+              "ro": 7.85e-09,
+              "e": 210000.0,
+              "pr": 0.3
+            }
+          },
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 2,
+            "fields": {
+              "ro": 7.85e-09,
+              "e": 200000.0,
+              "pr": 0.29
+            }
+          },
+          {
+            "keyword": "*SECTION_SOLID",
+            "key": "secid",
+            "id": 1,
+            "fields": {
+              "elform": 1
+            }
+          },
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 101,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3
+            }
+          },
+          {
+            "keyword": "*MAT_PLASTIC_KINEMATIC",
+            "key": "mid",
+            "id": 103,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "sigy": 350.0,
+              "etan": 1000.0
+            }
+          },
+          {
+            "keyword": "*MAT_JOHNSON_COOK",
+            "key": "mid",
+            "id": 115,
+            "fields": {
+              "ro": 7.83e-09,
+              "g": 77000.0,
+              "a": 792.0,
+              "b": 510.0,
+              "n": 0.26,
+              "c": 0.014,
+              "m": 1.03,
+              "tm": 1793.0,
+              "tr": 293.0,
+              "epso": 1.0,
+              "cp": 477000000.0
+            }
+          },
+          {
+            "keyword": "*MAT_RIGID",
+            "key": "mid",
+            "id": 120,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "cmo": 1.0,
+              "con1": 7.0,
+              "con2": 7.0
+            }
+          },
+          {
+            "keyword": "*MAT_PIECEWISE_LINEAR_PLASTICITY",
+            "key": "mid",
+            "id": 124,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "sigy": 350.0,
+              "etan": 1000.0
+            }
+          },
+          {
+            "keyword": "*MAT_SIMPLIFIED_JOHNSON_COOK",
+            "key": "mid",
+            "id": 198,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "a": 350.0,
+              "b": 275.0,
+              "n": 0.36,
+              "c": 0.022
+            }
+          },
+          {
+            "keyword": "*EOS_LINEAR_POLYNOMIAL",
+            "key": "eosid",
+            "id": 201,
+            "fields": {
+              "c1": 100000.0
+            }
+          },
+          {
+            "keyword": "*EOS_GRUNEISEN",
+            "key": "eosid",
+            "id": 202,
+            "fields": {
+              "c": 4570000.0,
+              "s1": 1.49,
+              "gamao": 1.93
+            }
+          },
+          {
+            "keyword": "*MAT_JOHNSON_COOK",
+            "key": "mid",
+            "id": 31,
+            "fields": {
+              "ro": 7.83e-09,
+              "g": 77000.0,
+              "a": 792.0,
+              "b": 510.0,
+              "n": 0.26,
+              "c": 0.014,
+              "m": 1.03,
+              "tm": 1793.0,
+              "tr": 293.0,
+              "epso": 1.0,
+              "cp": 477000000.0
+            }
+          },
+          {
+            "keyword": "*EOS_GRUNEISEN",
+            "key": "eosid",
+            "id": 51,
+            "fields": {
+              "c": 4570000.0,
+              "s1": 1.49,
+              "gamao": 1.93
+            }
+          },
+          {
+            "keyword": "*SECTION_SOLID",
+            "key": "secid",
+            "id": 41,
+            "fields": {
+              "elform": 1
+            }
+          }
+        ]
+      },
+      "mesh": "1b93ac3b8f1b44b368bb7131c7c453cbe46a1e99966a97afb9e75ce40da0cb7f",
+      "units": "mm-t-s",
+      "saved": {
+        "root": "impact.k",
+        "save_job": "71572b299a134c1ea273f88e334eea83",
+        "native_jobs": [
+          "12d8b399cf7c48bb8b6dcb989deb6a90",
+          "7fef6bb5655040f190c27d6ac8daa3f5"
+        ],
+        "counts": {
+          "nodes": 77,
+          "elements": 24,
+          "states": 1
+        },
+        "part_ids": [
+          1,
+          2
+        ],
+        "tree_sha256": "f0180ec984097ac07592d329cc8719c88b3930b4cc4404ce7ff03915ffd7dbb7",
+        "raw_reopen": true,
+        "export_job": "fde487d54b0f45faa414812a42913053",
+        "export_sha256": "a6a19b85cd81418be9b4de8666949f6c83a5aacb7ba4f680d6e6f64373b088ee",
+        "file_version": "4.10.0.1"
+      },
+      "export": {
+        "section_headers": 2,
+        "node_first": false,
+        "after_preamble": "b15946f992956ae456bb13add36b1a16aafa80c805593b73fb0924422bb5137b",
+        "parts": [
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            41,
+            31,
+            51
+          ]
+        ],
+        "sections": [
+          [
+            1,
+            1
+          ],
+          [
+            41,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "compact",
+      "jobs": [
+        "0d8c133d3d5a4254b8a0f8ad64c34ea2",
+        "1ce24a78f18d4b1a8716a9281e5109db",
+        "27b7df440aec470d897358d0c209c0e5",
+        "4f5833fa35d4479f89629e26a30aae10",
+        "6c3dd46cfb7842cc92dfed2b6cfda4cc",
+        "8bc0acc07c9e4f789f9ad242f937c98a",
+        "9b68007b3d864c96beb4545cffae8286",
+        "b0a2c61d98d74d8d9832e3769283369d",
+        "bceefccb3e2b46f7853375120de42769",
+        "cf06f2ca97bc4be68d320aec4315a501",
+        "e00d8fb52f51437ab494db7f2f0b6b25",
+        "f06912e4debe4da2ad58a1b6687d5f70",
+        "fabc2783d62243cc93593e631cfc8d02"
+      ],
+      "raw_report_sha256": "7a587e9243d68732de60b744d2c97fba339e370c69bc3600ee5649d78111d9cb",
+      "checks_sha256": "88a08f129d3445cef3829c40343a8ed19154ffef51105d9b9b005b7732560393",
+      "version": "4.11.0.1",
+      "exe_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "cfg_sha256": "39843ae89cb8faf43b8b891b5d4133629ca011abb5c1dd9b2e47861d20e676f7",
+      "log": "ea9c766f4f50b39c86eeadb3cf28918ab55e05640b2c4b98ef84dadf545a4683",
+      "started": "2026-12-27T21:54:58.002492+00:00",
+      "ended": "2026-12-27T21:55:36.733519+00:00",
+      "native": [
+        {
+          "job": "bceefccb3e2b46f7853375120de42769",
+          "pid": 33624,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T21:55:22.453128+00:00",
+          "ended": "2026-12-27T21:55:24.936485+00:00",
+          "manifest": "c4ec36646a0219cd447a988540ec10e6411e386ecd1505a3f13b7d2d5493e787"
+        },
+        {
+          "job": "8bc0acc07c9e4f789f9ad242f937c98a",
+          "pid": 22828,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T21:55:24.966202+00:00",
+          "ended": "2026-12-27T21:55:27.341897+00:00",
+          "manifest": "9227f0fdaaaea7f77dc13910f79ea8ce2abdb191a27b5c4da56abbe32a48f554"
+        },
+        {
+          "job": "27b7df440aec470d897358d0c209c0e5",
+          "pid": 17068,
+          "action": "export_keyword",
+          "engine": "unverified",
+          "started": "2026-12-27T21:55:27.380519+00:00",
+          "ended": "2026-12-27T21:55:30.163873+00:00",
+          "manifest": "95431f8b904f0475ceffd46b6303e94f9062cd7143a27968060cf41f18e01ce6"
+        }
+      ],
+      "recipes": [
+        {
+          "reference": "model:mat-001-elastic@d8f3f2083fefe19324fdfd909f9c91e7a5ae32a6b7be24a53e448d1e9c0d6f7b",
+          "job_id": "9b68007b3d864c96beb4545cffae8286",
+          "sha256": "a042a4a4dac896655e884740751a15f0c7e28e3e47a835f5d115713e9d4ec5a7"
+        },
+        {
+          "reference": "model:mat-003-plastic-kinematic@9a16532422c98822d017a712eb19d652f2359dabc0bc4885f7de8642df3ad167",
+          "job_id": "cf06f2ca97bc4be68d320aec4315a501",
+          "sha256": "0432149dff96a1816d79a75e4c5a8bef01e7e991b5d6b72966262d0b6f72fad2"
+        },
+        {
+          "reference": "model:mat-015-johnson-cook@ed4a1885deae31c0f84605fc1f45addb5fbac9cb17c366faab65f69a3a78472f",
+          "job_id": "6c3dd46cfb7842cc92dfed2b6cfda4cc",
+          "sha256": "9bab57806d3b73bd3de870a31c805e27bd0c94c39662a244e10dfeb8c5b434f6"
+        },
+        {
+          "reference": "model:mat-020-rigid@7cd4e7031222e8a704dcb0ea73f030b03599f67ca9c248f40bc38a718e9744df",
+          "job_id": "4f5833fa35d4479f89629e26a30aae10",
+          "sha256": "44643b1fd44bb45a2ef4687d2370de26b5e45b8caf8c1e7bdf1b35eca9d4d17c"
+        },
+        {
+          "reference": "model:mat-024-piecewise-linear-plasticity@0cbd6634d6b4bb2e10f0e3ee5c3a6c4c5dbb6c4189de34ec479512f5963df599",
+          "job_id": "b0a2c61d98d74d8d9832e3769283369d",
+          "sha256": "779b3ad2b9a6c54d3a636f163d4c1b365fce670ccd772182ed99e3b01d69ab01"
+        },
+        {
+          "reference": "model:mat-098-simplified-johnson-cook@ed47a95de0e2730da374875a58fd64c64548a2362e9e8ed57fd4f76540c4519a",
+          "job_id": "f06912e4debe4da2ad58a1b6687d5f70",
+          "sha256": "434d0e65a3f509d633ab68724e8fc751d08eb2aa55f2edc0344b777bfdbfd8bb"
+        },
+        {
+          "reference": "model:eos-linear-polynomial@851bf9261e7eea569850d3df835c8f84634e8f904d0c02aee0737ccc197b3635",
+          "job_id": "e00d8fb52f51437ab494db7f2f0b6b25",
+          "sha256": "5e00f97d722d6689bcccfa3ee470f291911aa88ff84c45b107c68ed768dca49e"
+        },
+        {
+          "reference": "model:eos-gruneisen@f56b34746ae368b04bab3ac36fe34e1ce2b4aad009af35ba1f7388215aa7ea05",
+          "job_id": "fabc2783d62243cc93593e631cfc8d02",
+          "sha256": "b9bacc19e2d957b9725790a8601c7c886d796bdc65fde134fa1bb3de736e139b"
+        },
+        {
+          "reference": "model:johnson-cook-solid-part@1633fb104b53e174f541453e3f98b2d06a85891cc07755486c946cf53bc62563",
+          "job_id": "0d8c133d3d5a4254b8a0f8ad64c34ea2",
+          "sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85"
+        }
+      ],
+      "records": {
+        "part_fields": [
+          "pid",
+          "secid",
+          "mid",
+          "eosid"
+        ],
+        "parts": [
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            41,
+            31,
+            51
+          ]
+        ],
+        "cards": [
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 1,
+            "fields": {
+              "ro": 7.85e-09,
+              "e": 210000.0,
+              "pr": 0.3
+            }
+          },
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 2,
+            "fields": {
+              "ro": 7.85e-09,
+              "e": 200000.0,
+              "pr": 0.29
+            }
+          },
+          {
+            "keyword": "*SECTION_SOLID",
+            "key": "secid",
+            "id": 1,
+            "fields": {
+              "elform": 1
+            }
+          },
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 101,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3
+            }
+          },
+          {
+            "keyword": "*MAT_PLASTIC_KINEMATIC",
+            "key": "mid",
+            "id": 103,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "sigy": 350.0,
+              "etan": 1000.0
+            }
+          },
+          {
+            "keyword": "*MAT_JOHNSON_COOK",
+            "key": "mid",
+            "id": 115,
+            "fields": {
+              "ro": 7.83e-09,
+              "g": 77000.0,
+              "a": 792.0,
+              "b": 510.0,
+              "n": 0.26,
+              "c": 0.014,
+              "m": 1.03,
+              "tm": 1793.0,
+              "tr": 293.0,
+              "epso": 1.0,
+              "cp": 477000000.0
+            }
+          },
+          {
+            "keyword": "*MAT_RIGID",
+            "key": "mid",
+            "id": 120,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "cmo": 1.0,
+              "con1": 7.0,
+              "con2": 7.0
+            }
+          },
+          {
+            "keyword": "*MAT_PIECEWISE_LINEAR_PLASTICITY",
+            "key": "mid",
+            "id": 124,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "sigy": 350.0,
+              "etan": 1000.0
+            }
+          },
+          {
+            "keyword": "*MAT_SIMPLIFIED_JOHNSON_COOK",
+            "key": "mid",
+            "id": 198,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "a": 350.0,
+              "b": 275.0,
+              "n": 0.36,
+              "c": 0.022
+            }
+          },
+          {
+            "keyword": "*EOS_LINEAR_POLYNOMIAL",
+            "key": "eosid",
+            "id": 201,
+            "fields": {
+              "c1": 100000.0
+            }
+          },
+          {
+            "keyword": "*EOS_GRUNEISEN",
+            "key": "eosid",
+            "id": 202,
+            "fields": {
+              "c": 4570000.0,
+              "s1": 1.49,
+              "gamao": 1.93
+            }
+          },
+          {
+            "keyword": "*MAT_JOHNSON_COOK",
+            "key": "mid",
+            "id": 31,
+            "fields": {
+              "ro": 7.83e-09,
+              "g": 77000.0,
+              "a": 792.0,
+              "b": 510.0,
+              "n": 0.26,
+              "c": 0.014,
+              "m": 1.03,
+              "tm": 1793.0,
+              "tr": 293.0,
+              "epso": 1.0,
+              "cp": 477000000.0
+            }
+          },
+          {
+            "keyword": "*EOS_GRUNEISEN",
+            "key": "eosid",
+            "id": 51,
+            "fields": {
+              "c": 4570000.0,
+              "s1": 1.49,
+              "gamao": 1.93
+            }
+          },
+          {
+            "keyword": "*SECTION_SOLID",
+            "key": "secid",
+            "id": 41,
+            "fields": {
+              "elform": 1
+            }
+          }
+        ]
+      },
+      "mesh": "1b93ac3b8f1b44b368bb7131c7c453cbe46a1e99966a97afb9e75ce40da0cb7f",
+      "units": "mm-t-s",
+      "saved": {
+        "root": "impact.k",
+        "save_job": "1ce24a78f18d4b1a8716a9281e5109db",
+        "native_jobs": [
+          "bceefccb3e2b46f7853375120de42769",
+          "8bc0acc07c9e4f789f9ad242f937c98a"
+        ],
+        "counts": {
+          "nodes": 77,
+          "elements": 24,
+          "states": 1
+        },
+        "part_ids": [
+          1,
+          2
+        ],
+        "tree_sha256": "f0180ec984097ac07592d329cc8719c88b3930b4cc4404ce7ff03915ffd7dbb7",
+        "raw_reopen": true,
+        "export_job": "27b7df440aec470d897358d0c209c0e5",
+        "export_sha256": "e81ac5e3d7effd666f8ac14ec77705ff340d948f2faa051c3bb85de3addf1203",
+        "file_version": "4.11.0.1"
+      },
+      "export": {
+        "section_headers": 2,
+        "node_first": true,
+        "after_preamble": "3fe241f292219c3c256e395e6bc312dfa744b175551e7a5d77a8d3597a17738c",
+        "parts": [
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            41,
+            31,
+            51
+          ]
+        ],
+        "sections": [
+          [
+            1,
+            1
+          ],
+          [
+            41,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "full",
+      "jobs": [
+        "04ad5faafd2d4d68a0053c7ec9958f62",
+        "4185341e462c497d8797fe54bf12daca",
+        "5c75908368f84352837fd681925118de",
+        "692e6b4fa506404490387b6affa9514b",
+        "6a4eb2eecdfb4f2bbb7820c8df4e64d6",
+        "97d7c5ce2e524f3cb09f6fab5211e9e6",
+        "adc71a28338f44c196b26bfb626fcdbe",
+        "b8098a628088408e926dc227c2b2df66",
+        "b81a900fd2164661aced2924cd8250d2",
+        "c5903ad8156e4a99960835b5df954165",
+        "c65a3ed132634f849685e819c7635c41",
+        "ce84dd5be55b49dfb246e91d867751a6",
+        "d404ac9109b349f99333ca1f7cee3289"
+      ],
+      "raw_report_sha256": "3f339256c80386eec2399dafabd9f0f2a3fada36f7915c098212283e9f7a38f2",
+      "checks_sha256": "ca36b3a67f1f7e1137023716d1abec0dbb3f1377ab92a04221e8cc9580590f77",
+      "version": "4.12.0.1",
+      "exe_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "cfg_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "log": "4f3eca93fd5c9c76ac69edffe98a69206306f68fef6854f2dc53b8435480c5c4",
+      "started": "2026-12-27T21:56:20.895982+00:00",
+      "ended": "2026-12-27T21:56:59.480985+00:00",
+      "native": [
+        {
+          "job": "692e6b4fa506404490387b6affa9514b",
+          "pid": 41020,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T21:56:46.979953+00:00",
+          "ended": "2026-12-27T21:56:49.079018+00:00",
+          "manifest": "e0106f7c10438c97613701ac0b36a3b0615a5983212e045bb9e1a8d54b96ba33"
+        },
+        {
+          "job": "ce84dd5be55b49dfb246e91d867751a6",
+          "pid": 37600,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-27T21:56:49.113968+00:00",
+          "ended": "2026-12-27T21:56:51.266949+00:00",
+          "manifest": "c8665a3088c52f90ce89d234a7dc8848bce82454f084ea891dd2e29843155d82"
+        },
+        {
+          "job": "97d7c5ce2e524f3cb09f6fab5211e9e6",
+          "pid": 39104,
+          "action": "export_keyword",
+          "engine": "unverified",
+          "started": "2026-12-27T21:56:51.299853+00:00",
+          "ended": "2026-12-27T21:56:53.415775+00:00",
+          "manifest": "bb224096be45d39e6c366814493b845e7ad8eebfc9b92e0586919921b40f2322"
+        }
+      ],
+      "recipes": [
+        {
+          "reference": "model:mat-001-elastic@d8f3f2083fefe19324fdfd909f9c91e7a5ae32a6b7be24a53e448d1e9c0d6f7b",
+          "job_id": "adc71a28338f44c196b26bfb626fcdbe",
+          "sha256": "a042a4a4dac896655e884740751a15f0c7e28e3e47a835f5d115713e9d4ec5a7"
+        },
+        {
+          "reference": "model:mat-003-plastic-kinematic@9a16532422c98822d017a712eb19d652f2359dabc0bc4885f7de8642df3ad167",
+          "job_id": "b8098a628088408e926dc227c2b2df66",
+          "sha256": "0432149dff96a1816d79a75e4c5a8bef01e7e991b5d6b72966262d0b6f72fad2"
+        },
+        {
+          "reference": "model:mat-015-johnson-cook@ed4a1885deae31c0f84605fc1f45addb5fbac9cb17c366faab65f69a3a78472f",
+          "job_id": "c5903ad8156e4a99960835b5df954165",
+          "sha256": "9bab57806d3b73bd3de870a31c805e27bd0c94c39662a244e10dfeb8c5b434f6"
+        },
+        {
+          "reference": "model:mat-020-rigid@7cd4e7031222e8a704dcb0ea73f030b03599f67ca9c248f40bc38a718e9744df",
+          "job_id": "b81a900fd2164661aced2924cd8250d2",
+          "sha256": "44643b1fd44bb45a2ef4687d2370de26b5e45b8caf8c1e7bdf1b35eca9d4d17c"
+        },
+        {
+          "reference": "model:mat-024-piecewise-linear-plasticity@0cbd6634d6b4bb2e10f0e3ee5c3a6c4c5dbb6c4189de34ec479512f5963df599",
+          "job_id": "04ad5faafd2d4d68a0053c7ec9958f62",
+          "sha256": "779b3ad2b9a6c54d3a636f163d4c1b365fce670ccd772182ed99e3b01d69ab01"
+        },
+        {
+          "reference": "model:mat-098-simplified-johnson-cook@ed47a95de0e2730da374875a58fd64c64548a2362e9e8ed57fd4f76540c4519a",
+          "job_id": "c65a3ed132634f849685e819c7635c41",
+          "sha256": "434d0e65a3f509d633ab68724e8fc751d08eb2aa55f2edc0344b777bfdbfd8bb"
+        },
+        {
+          "reference": "model:eos-linear-polynomial@851bf9261e7eea569850d3df835c8f84634e8f904d0c02aee0737ccc197b3635",
+          "job_id": "6a4eb2eecdfb4f2bbb7820c8df4e64d6",
+          "sha256": "5e00f97d722d6689bcccfa3ee470f291911aa88ff84c45b107c68ed768dca49e"
+        },
+        {
+          "reference": "model:eos-gruneisen@f56b34746ae368b04bab3ac36fe34e1ce2b4aad009af35ba1f7388215aa7ea05",
+          "job_id": "4185341e462c497d8797fe54bf12daca",
+          "sha256": "b9bacc19e2d957b9725790a8601c7c886d796bdc65fde134fa1bb3de736e139b"
+        },
+        {
+          "reference": "model:johnson-cook-solid-part@1633fb104b53e174f541453e3f98b2d06a85891cc07755486c946cf53bc62563",
+          "job_id": "5c75908368f84352837fd681925118de",
+          "sha256": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85"
+        }
+      ],
+      "records": {
+        "part_fields": [
+          "pid",
+          "secid",
+          "mid",
+          "eosid"
+        ],
+        "parts": [
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            41,
+            31,
+            51
+          ]
+        ],
+        "cards": [
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 1,
+            "fields": {
+              "ro": 7.85e-09,
+              "e": 210000.0,
+              "pr": 0.3
+            }
+          },
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 2,
+            "fields": {
+              "ro": 7.85e-09,
+              "e": 200000.0,
+              "pr": 0.29
+            }
+          },
+          {
+            "keyword": "*SECTION_SOLID",
+            "key": "secid",
+            "id": 1,
+            "fields": {
+              "elform": 1
+            }
+          },
+          {
+            "keyword": "*MAT_ELASTIC",
+            "key": "mid",
+            "id": 101,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3
+            }
+          },
+          {
+            "keyword": "*MAT_PLASTIC_KINEMATIC",
+            "key": "mid",
+            "id": 103,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "sigy": 350.0,
+              "etan": 1000.0
+            }
+          },
+          {
+            "keyword": "*MAT_JOHNSON_COOK",
+            "key": "mid",
+            "id": 115,
+            "fields": {
+              "ro": 7.83e-09,
+              "g": 77000.0,
+              "a": 792.0,
+              "b": 510.0,
+              "n": 0.26,
+              "c": 0.014,
+              "m": 1.03,
+              "tm": 1793.0,
+              "tr": 293.0,
+              "epso": 1.0,
+              "cp": 477000000.0
+            }
+          },
+          {
+            "keyword": "*MAT_RIGID",
+            "key": "mid",
+            "id": 120,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "cmo": 1.0,
+              "con1": 7.0,
+              "con2": 7.0
+            }
+          },
+          {
+            "keyword": "*MAT_PIECEWISE_LINEAR_PLASTICITY",
+            "key": "mid",
+            "id": 124,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "sigy": 350.0,
+              "etan": 1000.0
+            }
+          },
+          {
+            "keyword": "*MAT_SIMPLIFIED_JOHNSON_COOK",
+            "key": "mid",
+            "id": 198,
+            "fields": {
+              "ro": 7.8e-09,
+              "e": 210000.0,
+              "pr": 0.3,
+              "a": 350.0,
+              "b": 275.0,
+              "n": 0.36,
+              "c": 0.022
+            }
+          },
+          {
+            "keyword": "*EOS_LINEAR_POLYNOMIAL",
+            "key": "eosid",
+            "id": 201,
+            "fields": {
+              "c1": 100000.0
+            }
+          },
+          {
+            "keyword": "*EOS_GRUNEISEN",
+            "key": "eosid",
+            "id": 202,
+            "fields": {
+              "c": 4570000.0,
+              "s1": 1.49,
+              "gamao": 1.93
+            }
+          },
+          {
+            "keyword": "*MAT_JOHNSON_COOK",
+            "key": "mid",
+            "id": 31,
+            "fields": {
+              "ro": 7.83e-09,
+              "g": 77000.0,
+              "a": 792.0,
+              "b": 510.0,
+              "n": 0.26,
+              "c": 0.014,
+              "m": 1.03,
+              "tm": 1793.0,
+              "tr": 293.0,
+              "epso": 1.0,
+              "cp": 477000000.0
+            }
+          },
+          {
+            "keyword": "*EOS_GRUNEISEN",
+            "key": "eosid",
+            "id": 51,
+            "fields": {
+              "c": 4570000.0,
+              "s1": 1.49,
+              "gamao": 1.93
+            }
+          },
+          {
+            "keyword": "*SECTION_SOLID",
+            "key": "secid",
+            "id": 41,
+            "fields": {
+              "elform": 1
+            }
+          }
+        ]
+      },
+      "mesh": "1b93ac3b8f1b44b368bb7131c7c453cbe46a1e99966a97afb9e75ce40da0cb7f",
+      "units": "mm-t-s",
+      "saved": {
+        "root": "impact.k",
+        "save_job": "d404ac9109b349f99333ca1f7cee3289",
+        "native_jobs": [
+          "692e6b4fa506404490387b6affa9514b",
+          "ce84dd5be55b49dfb246e91d867751a6"
+        ],
+        "counts": {
+          "nodes": 77,
+          "elements": 24,
+          "states": 1
+        },
+        "part_ids": [
+          1,
+          2
+        ],
+        "tree_sha256": "f0180ec984097ac07592d329cc8719c88b3930b4cc4404ce7ff03915ffd7dbb7",
+        "raw_reopen": true,
+        "export_job": "97d7c5ce2e524f3cb09f6fab5211e9e6",
+        "export_sha256": "6037e771c450af8636882e67461eff4631f6f0d1f65ffe7779e5cf906b98bf9b",
+        "file_version": "4.12.0.1"
+      },
+      "export": {
+        "section_headers": 2,
+        "node_first": true,
+        "after_preamble": "63aa0b14b21578d63301dcc4e25d39e045273ba1fdd768a50ef29c8fa918eeaf",
+        "parts": [
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            41,
+            31,
+            51
+          ]
+        ],
+        "sections": [
+          [
+            1,
+            1
+          ],
+          [
+            41,
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "job_count": 83,
+  "native_count": 15,
+  "solver_executed": false,
+  "originals_unchanged": true,
+  "audit": "37629ed6a51bb93b73f3cc2c50ec5986f477b73dad9c99eca2dd162fd5803493",
+  "keyword_review_sha256_lf": "5705d65e549438fb166a8d000e326c80a3d96161da6bfa6b50cce919d18c84fa",
+  "producer": {
+    "dispatch.py": "1a2afa2040e3ad4cb6f7aa9380d4e9816f0dcd6b18a700bb5cf4615d049ed424",
+    "guard34.py": "814b38b1d06aae29232161cc07c3058c1dc745200c05cc2cd6642c6a45dfa3bb",
+    "gates.py": "ddf89719e3d578fa77f3b5230d019ea6a7162055588b803ecb127cf8649b2087"
+  },
+  "host_review_sha256_lf": "027ac4340470477ced46572278328cd231b5712c8269c2ca9dec9141dd6a8447"
+}
