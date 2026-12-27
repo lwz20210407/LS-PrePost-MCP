@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence/i08-client-migration/evidence.json"
 FRINGE = ROOT / "docs/decisions/evidence/i08-render-fringe/evidence.json"
 AUTOMATION = ROOT / "docs/decisions/evidence/i08-automation-movie/evidence.json"
-CURRENT = ROOT / "docs/decisions/evidence/i08-recorded-fringe/evidence.json"
+RECORDED = ROOT / "docs/decisions/evidence/i08-recorded-fringe/evidence.json"
+CURRENT = ROOT / "docs/decisions/evidence/i08-velocity-sweep/evidence.json"
 ADDED = {"record_to_recipe", "run_sweep", "export_movie"}
 PRODUCTS = {
     "src/ls_prepost_mcp/operation_registry.py", "src/ls_prepost_mcp/data/operations.json",
@@ -229,7 +230,8 @@ def test_automation_movie_commit_added_three_and_preserved_every_prior_declarati
     assert [r for r in after["operations"] if r["name"] not in ADDED] == before["operations"]
 
 
-@pytest.mark.parametrize("path", [AUTOMATION, CURRENT], ids=["automation-movie", "recorded-fringe"])
+@pytest.mark.parametrize("path", [AUTOMATION, RECORDED, CURRENT],
+                         ids=["automation-movie", "recorded-fringe", "velocity-sweep"])
 def test_captured_product_and_suite_bytes_are_bound_to_each_real_execution(path):
     data = json.loads(path.read_bytes())
     assert {row["path"] for row in data["product_source_identity"]} == PRODUCTS
@@ -248,8 +250,8 @@ def test_captured_product_and_suite_bytes_are_bound_to_each_real_execution(path)
             assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == row["sha256_lf"]
 
 
-def test_current_wire_catalog_preserves_metadata_and_reviewed_parameter_changes():
-    raw = CURRENT.read_bytes().replace(b"\r\n", b"\n")
+def test_recorded_fringe_wire_catalog_preserves_metadata_and_reviewed_parameter_changes():
+    raw = RECORDED.read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(raw).hexdigest() == "229e5fbe2c97ded6e4f010ff09aebba13285a74d7c74f0f99f2581ca3ea48f10"
     assert not any(prefix in raw for prefix in (b"F:\\", b"D:\\", b"C:\\"))
     data = json.loads(raw)
@@ -304,3 +306,58 @@ def test_current_wire_catalog_preserves_metadata_and_reviewed_parameter_changes(
         before = old["focus"][name]
         assert row["required"] == before["required"]
         assert row["parameters"] == sorted(before["parameters"] + extra.get(name, []))
+
+
+def test_velocity_sweep_wire_capture_preserves_prior_metadata_and_strictness():
+    raw = CURRENT.read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "b4f8208fced2aa495e3048b4bef0e5ffa706079f50798f87cd84e726a797f0e0"
+    assert not any(prefix in raw for prefix in (b"F:\\", b"D:\\", b"C:\\"))
+    data, prior = json.loads(raw), json.loads(RECORDED.read_bytes())
+    assert data["actual_git_revision"] == "28a911eff61df31a071fc56dd2dd4b21bf409e97"
+    assert data["git_tree"] == "112f4b8a49984c8589b6c4d49172ceb75af18486"
+    assert data["source_snapshot_sha256"] == "e8a0121c55aeeca91a478c6f019a9cd41edbdf454276e2679780366fdef11ef6"
+    assert data["source_kind"] == "git archive" and data["source_unchanged"]
+    assert data["complete_source_files"] == 1122 and data["verified_archive_blobs"] == 2593
+    assert data["crlf_converted_files"] == 2523 and data["source_checkpoints"] == 3
+    assert data["verification_level"] == "L1" and not data["task_status_changed"] and not data["native_executed"]
+    assert data["readback"] == dict(imported_project=False, imported_capture_client=False,
+                                   isolated_standard_library=True,
+                                   receipt_sha256="61d5c28d6fed300e4f5d7ce36a5303ac254566718a8dc883ae22b6a8fc592c1c")
+    for group in ("baseline_registration", "product_source_identity", "test_source_identity"):
+        assert data[group] == prior[group]
+    for key in ("current_suite", "optional_sdk_absence"):
+        for field in ("passed", "deselected", "stdio_cases"):
+            assert data[key][field] == prior[key][field]
+    history = data["previous_evidence"]
+    assert ROOT / history["directory"] == RECORDED.parent and not history["original_objects_rewritten"]
+    assert history["actual_git_revision"] == prior["actual_git_revision"]
+    assert set(history["repository_lf_sha256"]) == {"evidence.json", "report.md"}
+    for name, digest in history["repository_lf_sha256"].items():
+        assert hashlib.sha256((RECORDED.parent / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == digest
+
+    now, old = data["catalog"], prior["catalog"]
+    assert now.keys() == old.keys()
+    assert {k for k in now if now[k] != old[k]} == {
+        "changed_schemas", "changed_descriptions", "verified_full_and_compact_schemas_sha256", "prior_raw_sha256",
+        "differences", "focus", "all_parameter_tables_sha256", "raw_sha256",
+    }
+    assert now["prior_raw_sha256"] == old["raw_sha256"]
+    assert now["raw_sha256"]["default"] == now["raw_sha256"]["full"]
+    assert all(now["raw_sha256"][k] != old["raw_sha256"][k] for k in ("default", "full", "compact"))
+    assert now["ordered_registry_unchanged"] and now["required_fields_unchanged"]
+    assert now["changed_schemas"] == ["check_model", "result_info", "run_sweep"]
+    assert now["changed_descriptions"] == ["check_energy", "check_model", "extract_field", "result_info",
+                                            "run_sweep", "set_view"]
+    assert now["differences"] == {
+        "native_contact": dict(type="boolean", default=False, title="Native Contact"),
+        "native_scope": dict(type="string", default="time", title="Native Scope", enum=["time", "inventory"]),
+        "recipe": dict(type="string", default="node_distance", title="Recipe",
+                       enum=["node_distance", "part_velocity_z"]),
+    }
+    assert set(now["focus"]) == set(old["focus"]) | {"check_model", "result_info"}
+    for name, previous in old["focus"].items():
+        row = now["focus"][name]
+        changed = {field for field in row if row[field] != previous[field]}
+        assert changed == ({"properties_sha256"} if name == "run_sweep" else set())
+    assert now["focus"]["run_sweep"]["required"] == ["backend", "cases", "model"]
+    assert set(now["full_rejects_extra"]) == ADDED | {"render_fringe", "run_recipe"}
