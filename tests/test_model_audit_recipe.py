@@ -6,7 +6,6 @@ import json
 import os
 from pathlib import Path
 
-import numpy as np
 import pytest
 
 from examples.workflows import solid_keyword_audit as public
@@ -109,19 +108,26 @@ def test_model_audit_exact_and_requested_tolerance_are_distinct(tmp_path, distan
         assert pairs["mode"] == "unchecked" and "grid range" in pairs["reason"]
 
 
-def test_model_audit_dense_exact_groups_limit_memory_and_report_truncation(tmp_path, monkeypatch):
-    from ls_prepost_mcp.domain.model import geometry
-
-    path = tmp_path / "empty.k"
-    path.write_bytes(b"*KEYWORD\n*END\n")
-    ids = np.arange(1, 2001)
-    monkeypatch.setattr(geometry, "nodes", lambda *args: (ids, np.zeros((2000, 3))))
+def test_model_audit_dense_exact_groups_limit_memory_and_report_truncation(tmp_path):
+    path = tmp_path / "dense.k"
+    rows = [f"{i:8d}{0.0:16.8f}{-0.0:16.8f}{0.0:16.8f}" for i in range(1, 2001)]
+    raw = ("*KEYWORD\n*NODE\n" + "\n".join(rows) + "\n*END\n").encode("ascii")
+    path.write_bytes(raw)
     service = Service(Settings(tmp_path))
-    pairs, issue = audit._coordinates(service, path, None)
-    assert issue is None and pairs["count"] == 1_999_000 and len(pairs["pairs"]) == audit.PAIR_SAMPLE
+    program = load_recipe(RECIPE)[1]
+    exact = audit.prepare(service, str(path), {}, program)
+    pairs = exact["coincident_nodes"]
+    assert pairs == exact["host"].data["quality"]["coincident_nodes"]
+    assert pairs["mode"] == "exact" and pairs["count"] == 1_999_000
+    assert pairs["truncated"] is True and len(pairs["pairs"]) == 200
     assert pairs["pairs"][0] == dict(a=1, b=2, distance=0)
-    pairs, issue = audit._coordinates(service, path, 1.e-6)
-    assert pairs is None and "budget" in issue
+    close = audit.prepare(service, str(path), {"coincident_tolerance": 1.e-6}, program)
+    problem = close["coincident_nodes"]
+    assert problem == close["host"].data["quality"]["coincident_nodes"]
+    assert problem["mode"] == "unchecked" and problem["tolerance"] == 1.e-6
+    assert problem["count"] is None and not problem["pairs"] and problem["truncated"] is False
+    assert "budget" in problem["reason"] and not close["host"].data["complete"]
+    assert path.read_bytes() == raw
 
 
 @pytest.mark.parametrize("fault", [None, "change", "timeout", "count", "warning", "ungraded", "unknown_limit"])
