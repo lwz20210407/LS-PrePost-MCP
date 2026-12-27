@@ -44,7 +44,8 @@ FAMILIES = {
 INLINE = 100
 MAX_MODEL = 64 * 1024**2
 MAX_RESULT = 16 * 1024**2
-NUMBER = re.compile(r"[+-]?[0-9]+\.[0-9]{6}")
+NUMBER = re.compile(r"([+-]?[0-9]{1,309}\.[0-9]{6})(?:[eE]([+-]?[0-9]{1,3}))?")
+MAXIMUM = re.compile(r"[0-9]{1,309}(?:\.[0-9]{1,16})?(?:[eE][+-]?[0-9]{1,3})?")
 
 
 def recipe_for(keyword: str, type_a: int, type_b: int) -> tuple[str, str, str]:
@@ -114,9 +115,11 @@ def _segments(deck, sid, exterior):
         values = [deck.get(block, f"n{i}", row=row) for i in range(1, 5)]
         options = [deck.get(block, f"a{i}", row=row) for i in range(1, 5)]
         _require(all(not x.parameter and x.value in (None, 0) for x in options), "Non-default segment options")
-        _require(all(not x.parameter and type(x.value) is int and x.value > 0 for x in values),
-                 "Each segment needs explicit positive node IDs")
-        face = _oriented([x.value for x in values])
+        _require(all(not x.parameter and type(x.value) is int and x.value >= 0 for x in values)
+                 and min(x.value for x in values[:3]) > 0, "Each segment needs explicit node IDs")
+        # A triangular segment may repeat n3 or use zero in the fourth slot.
+        n1, n2, n3, n4 = (x.value for x in values)
+        face = _oriented([n1, n2, n3, n4 or n3])
         _require(face in exterior and face not in included, "Expected unique outward exterior solid segments")
         included.add(face)
         nodes.update(face)
@@ -188,7 +191,7 @@ def _contact(deck, recipe, values, rendered):
     block = blocks[0]
     fields = list(deck.fields(block))
     cid = erosop = None
-    rows = [s for s in block.lines[1:] if s.strip() and not s.lstrip().startswith("$")]
+    rows = [s for _, s in block.data()]
     if block.name != keyword:
         # CID is user metadata. Display and report indices refer to the one contact in this deck.
         _require([f.name for f in fields[:2]] == ["cid", "heading"] and not any(f.parameter for f in fields[:2]),
@@ -197,26 +200,45 @@ def _contact(deck, recipe, values, rendered):
         _require(type(cid) is int and cid > 0, "Expected a positive contact ID")
         fields = fields[2:]
         rows = rows[1:]
+    # Blank physical cards are valid defaults. Preserve their positions, so a
+    # missing surface row cannot be replaced by a following options card.
+    while len(rows) > 3 and not rows[-1].strip():
+        rows.pop()
     if keyword == ERODING and len(rows) == 4:
         options = fields[-3:]
         _require([f.name for f in options] == ["isym", "erosop", "iadj"]
                  and all(not f.parameter and type(f.value) is int for f in options)
-                 and [f.value for f in options] == [0, 1, 0],
-                 "Only ISYM=0, EROSOP=1 and IADJ=0 are supported on the fourth eroding card")
-        erosop = 1
+                 and [f.value for f in options] in ([0, 0, 0], [0, 1, 0]),
+                 "Expected ISYM=0, EROSOP=0 or 1 and IADJ=0 on the fourth eroding card")
+        # Preserve the input value, without claiming solver activation.
+        erosop = options[1].value
         fields = fields[:-3]
-    _require(len(rows) == (4 if erosop else 3), "Unexpected contact options or trailing records")
+    _require(len(rows) == (4 if erosop is not None else 3) and rows[0].strip(),
+             "Unexpected contact options or trailing records")
     # Recorded default geometry/options only. Friction is not edited or applied to initial geometry.
     expected = dict(surfa=a, surfb=b, surfatyp=form.slave_type, surfbtyp=form.master_type,
                     saboxid=None, sbboxid=None, sapr=0, sbpr=0,
                     dc=0, vc=0, vdc=0, penchk=None, bt=0, dt=1e20, sfsa=1, sfsb=1, sast=None, sbst=None,
                     sfsat=1, sfsbt=1, fsf=1, vsf=1)
-    friction = [f.value for f in fields if f.name in ("fs", "fd")]
-    _require(len(fields) == len(expected) + 2 and len(friction) == 2
+    actual = {f.name: f.value for f in fields}
+    _require(len(actual) == len(fields), "Duplicate contact fields")
+    # PyDYNA omits trailing blank rows. Only restore a complete row when
+    # it physically exists and is blank. Do not fill holes in a partial row.
+    for row, names in ((rows[1], ("fs", "fd", "dc", "vc", "vdc", "penchk", "bt", "dt")),
+                       (rows[2], ("sfsa", "sfsb", "sast", "sbst", "sfsat", "sfsbt", "fsf", "vsf"))):
+        if not row.strip() and actual.keys().isdisjoint(names):
+            actual.update({key: expected.get(key) for key in names})
+    # Native Save Keyword writes zero into these otherwise blank slots.
+    # Thickness overrides for shells and beams are out of this solid-only path.
+    for key in ("saboxid", "sbboxid", "penchk", "sast", "sbst"):
+        if actual.get(key) == 0:
+            actual[key] = None
+    friction = [actual.pop(name) for name in ("fs", "fd") if name in actual]
+    _require(len(friction) == 2
              and all(not f.parameter for f in fields)
              and all(type(f.value) is int for f in fields if f.name in ("surfa", "surfb", "surfatyp", "surfbtyp"))
              and all(v is None or math.isfinite(v) and v >= 0 for v in friction)
-             and {f.name: f.value for f in fields if f.name not in ("fs", "fd")} == expected,
+             and actual == expected,
              "Contact IDs, side types or options differ from the supported form")
     exterior = set()
     if 0 in (form.slave_type, form.master_type):
@@ -269,6 +291,11 @@ def prepare(service, recipe, model, values, rendered):
 
 def parse_log(text, commands, *, dump, contact_id=None):
     """Require one explicit, ordered count before interpreting a gap as zero."""
+    count, peak, _ = _log_record(text, commands, dump=dump, contact_id=contact_id)
+    return count, peak
+
+
+def _log_record(text, commands, *, dump, contact_id):
     lines = [s.strip() for s in text.splitlines() if s.strip()]
     # LS-PrePost repeats getalllabel once in both log and command echo.
     steps = [commands[0], commands[1], *commands[1:]]
@@ -291,42 +318,79 @@ def parse_log(text, commands, *, dump, contact_id=None):
     count = int(match[1])
     tails = [count_line]
     peak = 0.
+    token = None
     if count:
         peak_line = body[len(steps) + 1] if len(body) > len(steps) + 1 else ""
-        # A segment-set check may print 0.4 for a 0.400000 vector. No exponent or precision extension.
-        match = re.fullmatch(r"Largest penetration\. dist\.: ([0-9]+\.(?:[0-9]{6}|[0-9]{0,4}[1-9]))", peak_line)
-        _require(match and math.isfinite(float(match[1])) and float(match[1]) > 0, "Unresolved native maximum")
-        peak = float(match[1])
+        prefix = "Largest penetration. dist.: "
+        token = peak_line[len(prefix):]
+        _require(peak_line.startswith(prefix) and MAXIMUM.fullmatch(token), "Unresolved native maximum")
+        peak = float(token)
+        _require(math.isfinite(peak) and peak > 0, "Unresolved native maximum")
         tails.append(peak_line)
     if dump:
         _require(count > 0, "Cannot confirm a positive count on the report run")
         tails.extend([DUMP, f"{count} penetrating nodes written to file: {REPORT}"])
     _require(body == [*steps, *tails] and selected == [steps[0], *steps[4:], *tails],
              "Duplicate, missing or unexpected Contact Check diagnostics")
-    return count, peak
+    return count, peak, token
 
 
-def parse_vectors(text, plan, count, peak):
+def _peak_interval(peak, token):
+    """Rounding interval for a six-significant-digit or fixed-decimal maximum."""
+    _require(type(peak) in (float, int) and math.isfinite(peak) and peak > 0, "Invalid native maximum")
+    if token is not None:
+        _require(MAXIMUM.fullmatch(token) and float(token) == peak, "Mismatched native maximum token")
+        if re.fullmatch(r"[0-9]+\.[0-9]{6}", token):
+            return peak - .5e-6, peak + .5e-6
+    # Do not widen a higher-precision observation. At a power of ten the
+    # six-digit interval immediately below is one tenth the width above.
+    if float(format(peak, ".6g")) != peak:
+        return peak, peak
+    exponent = int(format(peak, ".5e").split("e")[1])
+    half = .5 * 10. ** (exponent - 5)
+    lower = half / 10 if peak == 10. ** exponent else half
+    return peak - lower, peak + half
+
+
+def _component(token):
+    match = NUMBER.fullmatch(token)
+    _require(match, "Invalid penetration vector")
+    number = float(token)
+    exponent = int(match[2] or 0)
+    if match[2] is not None:
+        # Reject non-normalized mantissas, overflow and underflow to zero.
+        mantissa = abs(float(match[1]))
+        _require((1 <= mantissa < 10 and number != 0) or (mantissa == 0 and exponent == 0),
+                 "Invalid scientific penetration vector")
+    _require(math.isfinite(number), "Non-finite penetration vector")
+    return number, .5 * 10. ** (exponent - 6)
+
+
+def parse_vectors(text, plan, count, peak, *, peak_token=None):
     """Separate A-to-B and reverse nodes. Lengths use model coordinates and the dump's precision."""
     from ..domain.model.contact import contact_family
 
     two_sided = contact_family(plan.keyword) in (SURFACE, ERODING)
     rows, seen = [], set()
+    peak_low, peak_high = _peak_interval(peak, peak_token)
+    low = high = 0.
     for line in text.splitlines():
         fields = line.split()
-        _require(len(fields) == 4 and re.fullmatch("[1-9][0-9]*", fields[0])
-                 and all(NUMBER.fullmatch(v) for v in fields[1:]), "Invalid penetration vector")
+        _require(len(fields) == 4 and re.fullmatch("[1-9][0-9]*", fields[0]), "Invalid penetration vector")
         node = int(fields[0])
         reverse = node in plan.master and two_sided
         _require(node not in seen and (node in plan.slave or reverse), "Duplicate or off-contact node")
         seen.add(node)
-        vector = [float(v) for v in fields[1:]]
+        components = [_component(v) for v in fields[1:]]
+        vector = [v for v, _ in components]
         depth = math.hypot(*vector)
         _require(math.isfinite(depth) and depth > 0., "Unresolved or non-finite penetration depth")
+        low = max(low, math.hypot(*(max(0., abs(v) - r) for v, r in components)))
+        high = max(high, math.hypot(*(abs(v) + r for v, r in components)))
         rows.append(dict(node=node, side="B" if reverse else "A", vector=vector, depth=depth))
-    # Three rounded components and one rounded logged maximum, each with half a last place.
+    # Bound the longest vector over all rows, including rows beyond the inline limit.
     _require(len(rows) == count and count > 0
-             and abs(max(r["depth"] for r in rows) - peak) <= (math.sqrt(3) + 1) * .5e-6,
+             and low <= math.nextafter(peak_high, math.inf) and high >= math.nextafter(peak_low, -math.inf),
              "Native count or maximum differs from the nodal report")
     return rows
 
@@ -373,7 +437,7 @@ def _verify(service, plan, result, code, outputs):
              and raw == _read(folder / "lspost.msg", MAX_RESULT) and receipt.verification == "verified"
              and Path(receipt.path) == log_path and receipt.sha256 == _sha(raw) and receipt.size_bytes == len(raw),
              "Unreadable or unbound native log")
-    count, peak = parse_log(text, plan.commands, dump=bool(outputs), contact_id=plan.contact_id)
+    count, peak, token_text = _log_record(text, plan.commands, dump=bool(outputs), contact_id=plan.contact_id)
     report = folder / REPORT
     rows = []
     if outputs:
@@ -383,7 +447,7 @@ def _verify(service, plan, result, code, outputs):
                  and artifact.size_bytes == len(raw) and artifact.sha256 == _sha(raw)
                  and job["artifacts"] == [dict(fingerprint(report), kind="text", validated=True)],
                  "Unverified or changed nodal penetration report")
-        rows = parse_vectors(raw.decode("ascii"), plan, count, peak)
+        rows = parse_vectors(raw.decode("ascii"), plan, count, peak, peak_token=token_text)
     else:
         _require(not os.path.lexists(report) and not job["artifacts"] and not result.artifacts,
                  "Unexpected file from the count-only job")
