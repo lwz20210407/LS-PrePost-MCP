@@ -11,16 +11,19 @@ other field keeps the LS-DYNA default unless given.
 from __future__ import annotations
 
 from collections.abc import Mapping
+from copy import copy
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from . import geometry, links, sets
 from ._identity import exact_integer, identity_sequence
+from .blocks import make_blocks
 from .cards import insert_card
 from .fields import FieldError
-from .schema import _pydyna_class
+from .schema import Unsupported, _pydyna_class
 
 if TYPE_CHECKING:
-    from .blocks import SourceFile
+    from .blocks import Block, SourceFile
     from .deck import KeywordDeck
 
 RECIPES = {
@@ -119,6 +122,59 @@ def _side(deck: KeywordDeck, spec: object, allowed: set[str], label: str, create
     return ident, SIDE_TYPES[kind]
 
 
+def _parameters(params: object) -> dict[str, object]:
+    if params is None:
+        return {}
+    if not isinstance(params, Mapping):
+        raise FieldError("Contact params must be an object")
+    values = {}
+    for key, value in params.items():
+        if not isinstance(key, str):
+            raise FieldError("A contact field name must be text")
+        field = key.lower()
+        if field in values:
+            raise FieldError(f"Duplicate contact field {field!r} in params (case-insensitive)")
+        values[field] = value
+    return {k: v for k, v in values.items() if v is not None}
+
+
+def _contact_order(deck: KeywordDeck, file: SourceFile | None) -> list[Block | None]:
+    """Preview the contact insertions in expanded deck order without changing any source."""
+    if file is None or file is deck.main:
+        return [*deck.blocks("*CONTACT_*"), None]
+    # Reuse the deck walker so nested includes, repeated files and cycles follow
+    # the same rules as reading. Only the target's block list needs a new slot.
+    marker, = make_blocks("*CONTACT_AUTOMATIC_SINGLE_SURFACE", "\n")
+    target = replace(file, blocks=[*file.blocks, marker])
+    preview = copy(deck)
+    preview.includes = [replace(ref, parent=target if ref.parent is file else ref.parent,
+                                child=target if ref.child is file else ref.child) for ref in deck.includes]
+    blocks = preview.blocks("*CONTACT_*")
+    if marker not in blocks:
+        raise FieldError("Contact destination is not in the expanded keyword deck")
+    return [None if block is marker else block for block in blocks]
+
+
+def _check_cid(deck: KeywordDeck, cid: int | None, file: SourceFile | None) -> None:
+    """R16 Vol I, CONTACT 11-18. Undefined IDs follow contact order, including explicit-ID cards."""
+    seen = set()
+    for index, block in enumerate(_contact_order(deck, file), start=1):
+        value = None
+        if block is None:
+            value = cid
+        elif "ID" in block.name.split("_") or block.name.endswith("_TITLE"):
+            try:
+                field = deck.get(block, "cid")
+            except (KeyError, Unsupported) as exc:
+                raise FieldError(f"Cannot verify {block.name} CID") from exc
+            if field.raw.strip():
+                value = exact_integer(field.value, f"{block.name} CID")
+        effective = index if value is None else value
+        if effective in seen:
+            raise FieldError(f"Duplicate contact CID {effective} at contact {index} (including sequential IDs)")
+        seen.add(effective)
+
+
 def add_contact(deck: KeywordDeck, recipe: str, a: object, b: object = None, *, params: dict | None = None,
                 cid: int | None = None, title: str | None = None, file: SourceFile | None = None) -> dict:
     """Insert one contact from :data:`RECIPES`; ``params`` are further fields of the default cards."""
@@ -132,10 +188,14 @@ def add_contact(deck: KeywordDeck, recipe: str, a: object, b: object = None, *, 
     # Remaining target-shape, reference and physical checks keep their stages.
     a, b = _identity_spec(a, "A"), _identity_spec(b, "B")
     cid = exact_integer(cid, "Contact CID") if cid is not None else None
+    if cid is not None and cid < 0:
+        raise FieldError("Negative Contact CID is unsupported by add_contact")
+    if cid is None and title:
+        raise FieldError("A contact title needs a contact ID (cid)")
+    values = _parameters(params)
     names = links.field_names(keyword)
     side_a, type_a, side_b, type_b = (("surfa", "surfatyp", "surfb", "surfbtyp") if "surfa" in names
                                       else ("ssid", "sstyp", "msid", "mstyp"))
-    values = {str(k).lower(): v for k, v in (params or {}).items() if v is not None}
     unknown = sorted(set(values) - (_fields_of_default_cards(keyword) - {side_a, type_a, side_b, type_b}))
     if unknown:
         raise FieldError(f"{keyword}: fields {unknown} are not on its default cards (or are set from the sides)")
@@ -147,14 +207,13 @@ def add_contact(deck: KeywordDeck, recipe: str, a: object, b: object = None, *, 
         if values.get(box) and (recipe == "eroding_surface_to_surface" or _code(spec) not in (2, 3, 5, 6)):
             raise FieldError(f"{box.upper()} needs that side as a part, part set or all, and is not "
                              "available for ERODING contacts")
+    _check_cid(deck, cid, file)
     created: list[dict] = []
     fields = dict(values)
     fields[side_a], fields[type_a] = _side(deck, a, allowed_a, "A", created)
     if allowed_b is not None:
         fields[side_b], fields[type_b] = _side(deck, b, allowed_b, "B", created)
-    if cid is not None or title:
-        if cid is None:
-            raise FieldError("A contact title needs a contact ID (cid)")
+    if cid is not None:
         keyword, fields = keyword + "_ID", {"cid": cid, "heading": title or "", **fields}
     block = insert_card(deck, keyword, fields, file=file)[0]
     return {"keyword": keyword, "file": str(block.file.path), "line": block.line_number, "created_sets": created,
