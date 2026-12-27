@@ -109,12 +109,25 @@ def test_completely_separated_solids_have_a_proven_axis_gap(tmp_path):
     assert result["coverage"]["separated_by_bounds"] == 8
 
 
-def test_include_transform_prevents_untransformed_geometry(tmp_path):
+@pytest.mark.parametrize("keyword", ["*INCLUDE_TRANSFORM", "*INCLUDE_AUTO_OFFSET"])
+def test_include_transform_prevents_untransformed_geometry(tmp_path, keyword):
+    from ls_prepost_mcp.config import Settings
+    from ls_prepost_mcp.domain.model import contact_report
+    from ls_prepost_mcp.service import Service
+
     (tmp_path / "piece.k").write_text("*KEYWORD\n*END\n", encoding="ascii")
-    path = save(tmp_path, cubes(SURFACE + "\n20,10,3,3\n*INCLUDE_TRANSFORM\npiece.k\n"))
-    result = estimate(path)
+    path = save(tmp_path, cubes(SURFACE + f"\n20,10,3,3\n{keyword}\npiece.k\n"))
+    before = path.read_bytes()
+    with pytest.raises(ValueError, match="cannot apply"):
+        check_deck(str(path), contact_geometry={})
+    reply = Service(Settings(tmp_path)).check_model(str(path), contact_geometry={})
+    assert reply["status"] == "failed" and keyword in reply["error"]["message"]
+    assert reply["data"]["read_only"] and not reply["data"]["ok"] and not reply["data"]["complete"]
+    # Preserve the independent geometry guard even when a caller has already loaded the deck.
+    result = contact_report.estimate(KeywordDeck.load(path), contact_report.options({}, True))
     assert not result["coverage"]["complete"]
-    assert "INCLUDE_TRANSFORM" in result["not_checked"][0]["reason"]
+    assert keyword in result["not_checked"][0]["reason"]
+    assert not result["evaluated"] and not result["candidates"] and path.read_bytes() == before
 
 
 def test_only_explicit_solid_pair_may_exclude_unsearched_nodes_by_bounds(tmp_path):

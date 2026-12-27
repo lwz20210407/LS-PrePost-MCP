@@ -471,7 +471,10 @@ def check_penetration(deck: KeywordDeck, slave: dict, master: dict, tolerance: f
             # penetration. The per-node exclusion is opt-in for corrections.
             lo, hi = corners.min(axis=(0, 1)), corners.max(axis=(0, 1))
             separated = (points.max(axis=0) < lo) | (points.min(axis=0) > hi)
-            if exclude_outside_bounds or separated.any():
+            # The ordinary estimate must still report a partially searched
+            # direction as incomplete. The all-far exception only applies
+            # when *no* node had a nearby face and the boxes are disjoint.
+            if exclude_outside_bounds or (not count.any() and separated.any()):
                 outside = ((points[missing] < lo) | (points[missing] > hi)).any(axis=1)
                 proven = int(outside.sum())
                 result["coverage"]["separated_by_bounds"] = proven
