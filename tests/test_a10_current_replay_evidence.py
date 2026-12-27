@@ -10,13 +10,26 @@ from pathlib import Path
 import pytest
 
 from ls_prepost_mcp import knowledge_api, knowledge_commands
-from ls_prepost_mcp.knowledge_index import Document
+from ls_prepost_mcp.knowledge import search_docs
+from ls_prepost_mcp.knowledge_index import Document, build_index, repository_documents
 from tools.refresh_knowledge_evidence import PRODUCT_PATHS, SETS, check_active_product_sources, validate_suite
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "docs/decisions/evidence/a10-recipe-414-refresh"
+EVIDENCE = ROOT / "docs/decisions/evidence/a10-contact-endpoints-refresh"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
 MATERIALS = "src/ls_prepost_mcp/domain/model/materials.py"
+
+
+def test_previous_recipe_414_replay_keeps_all_six_files():
+    archive = EVIDENCE.parent / "a10-recipe-414-refresh"
+    hashes = {
+        path.name: hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for path in archive.iterdir() if path.is_file()
+    }
+    assert len(hashes) == 6
+    assert hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest() == (
+        "2015cfd42d7f31a1eabd1cb6b79f88043c1b9dbac26a72c2dad65c58a756d0c4"
+    )
 
 
 def test_previous_material_identifiers_replay_keeps_all_six_files():
@@ -111,6 +124,28 @@ def artifacts():
     markdown = (EVIDENCE / "summary.md").read_text(encoding="utf8")
     tables = {key: (EVIDENCE / (key + "-top3.md")).read_text(encoding="utf8") for key in SETS}
     return evidence, markdown, tables
+
+
+def test_contact_recipe_references_preserve_version_and_mode_scope(tmp_path, monkeypatch):
+    evidence, _, _ = artifacts()
+    docs = [doc for doc in repository_documents() if doc.category == "recipe"]
+    assert len(docs) == evidence["index"]["categories"]["recipe"]
+    path = tmp_path / "bundled.sqlite"
+    build_index(path, docs)
+    monkeypatch.setenv("LSPP_KNOWLEDGE_INDEX", str(path))
+    versions = [f"4.{minor}.0.1" for minor in range(10, 15)]
+    for kind in ("nodes", "parts", "part_sets", "segment_sets", "eroding"):
+        recipe = "contact_check_" + kind
+        row, = search_docs(recipe, category="recipe", limit=1)
+        source = f"src/ls_prepost_mcp/native/recipes/{recipe}/recipe.yaml"
+        assert row["source_id"] == row["verification_attribution"] == source
+        assert row["status"] == "reference_unverified" and row["executable"] is False
+        assert row["evidence_level"] == "native_verified" and row["private"] is False
+        assert row["recipe_verification"] == {
+            "versions_verified": versions,
+            "execution_modes": {"c_nographics": dict.fromkeys(versions, "verified")},
+            "l2_case": f"tests/test_contact_check_recipe.py::test_contact_check_native[{kind}]",
+        }
 
 
 def test_current_public_replay_artifacts_and_frozen_questions_are_consistent():
