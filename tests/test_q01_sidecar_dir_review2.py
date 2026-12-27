@@ -162,13 +162,20 @@ def test_mixed_real_binout_shard_and_same_name_directories(
     assert result.data["ascii_files"] == ["matsum"]
 
 
-def test_mpp_shards_lasso_reads_ignores_continuation_directories_but_keeps_files(tmp_path: Path) -> None:
+@pytest.mark.parametrize("suffix", ["%002", "%003.backup"])
+def test_continuation_directories_rejected_before_opening_any_shard(tmp_path: Path, suffix: str) -> None:
+    base = tmp_path / "binout0000"
+    base.write_bytes(b"must not be opened")
+    (tmp_path / (base.name + suffix)).mkdir()
+    with pytest.raises(lb.ResultsError, match="continuation.*not a regular file"):
+        mpp_shards._open(lambda _: pytest.fail("reader must not run"), base)
+
+
+def test_mpp_shards_lasso_reads_only_accepts_standard_continuations(tmp_path: Path) -> None:
     base = tmp_path / "binout0000"
     cont = tmp_path / "binout0000%001"
     base.write_bytes(b"base")
     cont.write_bytes(b"continuation")
-    (tmp_path / "binout0000%002").mkdir()
-    (tmp_path / "binout0000%003.backup").mkdir()
 
     assert mpp_shards.lasso_reads(base) == [base, cont]
 
@@ -186,7 +193,7 @@ def test_confinement_still_enforced_for_real_binout_files_and_continuations(
     (source.parent / "glstat").mkdir()
     (source.parent / "binout0000").write_bytes(b"x")
     (source.parent / "binout0000%001").write_bytes(b"x")
-    (source.parent / "binout0000%002").mkdir()
+    (source.parent / "binout0000%notes").mkdir()
 
     checked: list[str] = []
     real_input_path = Settings.input_path
@@ -203,7 +210,7 @@ def test_confinement_still_enforced_for_real_binout_files_and_continuations(
     with pytest.raises(ValueError, match="allowed roots"):
         Service(Settings(tmp_path)).result_info("run/d3plot")
     assert {"binout0000", "binout0000%001"} <= set(checked)
-    assert "binout" not in checked and "binout0000%002" not in checked
+    assert "binout" not in checked and "binout0000%notes" not in checked
 
 
 def test_symlinks_keep_security_boundary_and_ignore_directory_links(

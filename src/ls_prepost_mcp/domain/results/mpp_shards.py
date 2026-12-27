@@ -51,7 +51,10 @@ def lasso_reads(file: Path) -> list[Path]:
     pattern = re.compile(re.escape(file.name) + r"%[0-9][0-9]", re.IGNORECASE)
     found = [file]
     for sibling in sorted(file.parent.iterdir()):
-        if sibling.name != file.name and pattern.match(sibling.name) and sibling.is_file():
+        if sibling.name != file.name and pattern.match(sibling.name):
+            # Lsda globs all matching paths, including directories, before it opens the database.
+            if not sibling.is_file():
+                raise ResultsError(f"Binout continuation {sibling.name} is not a regular file; move or rename it")
             if not re.fullmatch(re.escape(file.name) + r"%\d{2,}", sibling.name):
                 raise ResultsError(f"{sibling.name} would be read as a continuation of {file.name} but is not "
                                    "a standard size continuation (name%NN); move or rename it")
