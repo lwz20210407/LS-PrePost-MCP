@@ -175,16 +175,22 @@ def _reverse(deck, form, values):
 
 def _contact(deck, recipe, values, rendered):
     """Bind the recorded contact form and both IDs before admitting any native command."""
-    from ..domain.model import geometry
-
     form = FAMILIES[recipe]
-    keyword = form.keyword
     a, b = values[form.slave], values[form.master]
     nc.integer(a, form.slave)
     nc.integer(b, form.master)
     command = (f"inipene check contact {a} {b} {form.slave_type} {form.master_type} 0 0 1 1 2 0 1 "
                f"{form.check_type} 0 1.025 0 -1 0 0 0 0 1")
     _require(rendered.splitlines() == [*SETUP, command], "Unexpected Contact Check program")
+    name, slave, master, cid, erosop = _model_contact(deck, form, a, b)
+    return name, slave, master, [*SETUP, command], cid, erosop
+
+
+def _model_contact(deck, form, a, b, *, allow_trailing_defaults=False):
+    """Check the physical cards and the two surfaces independently of the native program."""
+    from ..domain.model import geometry
+
+    keyword = form.keyword
     blocks = deck.blocks("*CONTACT_*")
     _require(len(blocks) == 1 and blocks[0].name in (keyword, keyword + "_ID", keyword + "_TITLE"),
              f"Expected one plain or identified {keyword}")
@@ -204,6 +210,10 @@ def _contact(deck, recipe, values, rendered):
     # missing surface row cannot be replaced by a following options card.
     while len(rows) > 3 and not rows[-1].strip():
         rows.pop()
+    if allow_trailing_defaults and 1 <= len(rows) < 3:
+        # A host-only solid check can use omitted trailing defaults. Never
+        # supply missing interior cards or change the native recipe contract.
+        rows.extend([""] * (3 - len(rows)))
     if keyword == ERODING and len(rows) == 4:
         options = fields[-3:]
         _require([f.name for f in options] == ["isym", "erosop", "iadj"]
@@ -254,7 +264,7 @@ def _contact(deck, recipe, values, rendered):
     else:
         slave = _surface_nodes(deck, form.slave_type, a, exterior)
     _require(slave and master and not slave & master and min(slave | master) > 0, "Empty or shared contact nodes")
-    return block.name, slave, master, [*SETUP, command], cid, erosop
+    return block.name, slave, master, cid, erosop
 
 
 def prepare(service, recipe, model, values, rendered):
