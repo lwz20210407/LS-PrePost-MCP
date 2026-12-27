@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from tests.version_policy_evidence import assert_version_extension
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "docs/decisions/evidence/q01-native-comparison"
 
@@ -20,8 +22,12 @@ def test_default_scope_preserves_unconfirmed_identity_despite_clock_agreement():
     assert doc["tree"] == "6b55cee8228233ee0e76b9e879975bb0a9be640d"
     assert doc["scope"] == "default" and len(doc["families"]) == 5
     active = json.loads((BASE / "time-d35b.json").read_bytes())
+    # The archived run used the exact pre-G01 policy. Validate both the old bytes and the current addition.
+    policy = "src/ls_prepost_mcp/native/versions.py"
+    assert_version_extension(ROOT / policy, active["source_identity"][policy])
     for name, expected in active["source_identity"].items():
-        assert digest(ROOT / name) == expected
+        if name != policy:
+            assert digest(ROOT / name) == expected
     assert [r["version"] for r in doc["runs"]] == [f"4.{v}.0.1" for v in range(10, 15)]
     counts = {"projectile": 16, "bolt": 102, "shell": 7, "long": 2001, "long-unconfirmed": 2001}
     samples, partial = 0, 0

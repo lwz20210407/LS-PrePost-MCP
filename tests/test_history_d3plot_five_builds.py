@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from tests.version_policy_evidence import assert_version_extension
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "docs/decisions/evidence/q05-d3plot-histories"
 
@@ -19,8 +21,12 @@ def test_current_public_inputs_and_all_user_ids_are_discriminating():
     assert record["actual_git_revision"] == "c7e5663c553718f81328e42108cf388ac7cf07bf"
     assert record["tree"] == "6b55cee8228233ee0e76b9e879975bb0a9be640d"
     active = json.loads((BASE / "observations-d35b.json").read_bytes())
+    # The archived run used the exact pre-G01 policy. Validate both the old bytes and the current addition.
+    policy = "src/ls_prepost_mcp/native/versions.py"
+    assert_version_extension(ROOT / policy, active["source_identity"][policy])
     for name, signature in active["source_identity"].items():
-        assert digest(ROOT / name) == signature
+        if name != policy:
+            assert digest(ROOT / name) == signature
     assert {k: len(r["hashes"]) for k, r in record["families"].items()} == {"projectile": 17, "shell": 8}
     assert [r["version"] for r in record["runs"]] == [f"4.{i}.0.1" for i in range(10, 15)]
     jobs, engines, passed, refused = set(), set(), [], []

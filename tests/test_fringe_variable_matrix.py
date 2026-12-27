@@ -7,6 +7,8 @@ import re
 from decimal import Decimal
 from pathlib import Path
 
+from tests.version_policy_evidence import assert_version_extension
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
 PATH = EVIDENCE / "q02-variable-matrix/observations.json"
@@ -65,8 +67,12 @@ def test_compact_mcp_uses_the_same_families_and_independent_jobs():
     assert source["tree"] == "6361b011f11d0a5d4bbb301c132638fed6a5238c"
     assert source["snapshot"] == "4fe13d201ff17c7627394d750de59fbe4b58796e8fdab86a9abd84b515731937"
     assert not source["candidate"] and len(source["pins"]) == 36
+    # The archived run used the exact pre-G01 policy. Validate both the old bytes and the current addition.
+    policy = "src/ls_prepost_mcp/native/versions.py"
+    assert_version_extension(ROOT / policy, source["pins"][policy])
     for path, checksum in source["pins"].items():
-        assert sha(ROOT / path) == checksum
+        if path != policy:
+            assert sha(ROOT / path) == checksum
     families = json.loads((EVIDENCE / "q02-fringe-display/titles.json").read_bytes())["sources"]
     assert set(data["sources"]) == {"bolt", "ansys-solid", "uqpy", "solid-int"}
     for name, family in data["sources"].items():

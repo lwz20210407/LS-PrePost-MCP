@@ -9,6 +9,7 @@ from pathlib import Path
 
 from ls_prepost_mcp import inventory_program, inventory_titles
 from ls_prepost_mcp.native.versions import requires_scl_part_titles
+from tests.version_policy_evidence import assert_version_extension
 
 FOLDER = Path(__file__).resolve().parents[1] / "docs/decisions/evidence/q01-inventory"
 CASES = {"b": "bolt", "c": "synthetic", "s": "shell", "i": "solid-int", "p": "projectile"}
@@ -122,8 +123,12 @@ def test_direct_capture_is_separate_and_uses_the_recorded_inventory_sources():
     assert DIRECT["d27_initial_sha256_lf"] == "473f3904e3a98427c26613420e1ec1b28d1f5cc90b9df0ed916caf4d61a4d960"
     assert DIRECT["profiles"] == FIRST["profiles"] and DIRECT["samples"] == FIRST["samples"]
     assert len(DIRECT["source_sha256_lf"]) == 10
+    # The archived run used the exact pre-G01 policy. Validate both the old bytes and the current addition.
+    policy = "src/ls_prepost_mcp/native/versions.py"
+    assert_version_extension(FOLDER.parents[3] / policy, CURRENT["source_sha256_lf"][policy])
     for name, digest in CURRENT["source_sha256_lf"].items():
-        assert hashlib.sha256((FOLDER.parents[3] / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == digest
+        if name != policy:
+            assert hashlib.sha256((FOLDER.parents[3] / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == digest
     for version, profile in DIRECT["profiles"].items():
         program = inventory_program.for_version(profile["version"])
         assert hashlib.sha256(program.encode()).hexdigest() == DIRECT["script_sha256_lf"][version]

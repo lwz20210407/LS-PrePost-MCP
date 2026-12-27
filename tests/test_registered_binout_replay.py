@@ -6,6 +6,8 @@ import re
 from itertools import product
 from pathlib import Path
 
+from tests.version_policy_evidence import assert_version_extension
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
 KEYS = {"ncforc": "ncmcp", "deforc": "rot", "secforc": "sec"}
@@ -29,8 +31,12 @@ def test_registered_binout_input_families_and_current_route_bindings():
     assert record["source_tree"] == "6361b011f11d0a5d4bbb301c132638fed6a5238c"
     assert record["source_count"] == 1188
     assert len(record["source_identity"]) == 19
+    # The archived run used the exact pre-G01 policy. Validate both the old bytes and the current addition.
+    policy = "src/ls_prepost_mcp/native/versions.py"
+    assert_version_extension(ROOT / policy, record["source_identity"][policy])
     for path, sha256 in record["source_identity"].items():
-        assert checksum(ROOT / path) == sha256, path
+        if path != policy:
+            assert checksum(ROOT / path) == sha256, path
     assert checksum(ROOT / "src/ls_prepost_mcp/domain/results/lasso_backend.py") == (
         "5cf0ef245b3d65643b138ee8fe0a53e6553dfb0abd3bb65b608ab9fd4d6ef039"
     )

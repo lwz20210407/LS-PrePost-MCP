@@ -5,6 +5,8 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from tests.version_policy_evidence import assert_version_extension
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
 ORIGINAL = EVIDENCE / "q06-native-binout/observations.json"
@@ -152,8 +154,12 @@ def test_binary_34b_retains_every_verified_column_and_every_typed_refusal():
 
 
 def test_binary_current_host_routing_and_native_owners_are_bound():
+    # The archived run used the exact pre-G01 policy. Validate both the old bytes and the current addition.
+    policy = "src/ls_prepost_mcp/native/versions.py"
+    assert_version_extension(ROOT / policy, ACTIVE["source_identity"][policy])
     for path, expected in ACTIVE["source_identity"].items():
-        assert digest(ROOT / path) == expected
+        if path != policy:
+            assert digest(ROOT / path) == expected
     for path, expected in ACTIVE["modules_sha256_lf"].items():
         assert digest(ROOT / "src/ls_prepost_mcp" / path) == expected
     assert ACTIVE["sources"] == DATA["sources"]

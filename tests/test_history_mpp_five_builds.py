@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from tests.version_policy_evidence import assert_version_extension
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "docs/decisions/evidence/q05-native-mpp"
 
@@ -24,8 +26,12 @@ def test_five_build_histories_match_each_prior_curve_with_new_processes():
     assert record["sources"] == old["sources"]
     active = json.loads((BASE / "observations-d35b.json").read_bytes())
     pins = active["source_identity"]
+    # The archived run used the exact pre-G01 policy. Validate both the old bytes and the current addition.
+    policy = "src/ls_prepost_mcp/native/versions.py"
+    assert_version_extension(ROOT / policy, pins[policy])
     for name, signature in pins.items():
-        assert digest(ROOT / name) == signature
+        if name != policy:
+            assert digest(ROOT / name) == signature
     assert len(record["runs"]) == 5
     keys = {"history_job", "database_job", "native_jobs"}
     extra = {"configuration_sha256", "engine_sha256", "process_isolation"}
