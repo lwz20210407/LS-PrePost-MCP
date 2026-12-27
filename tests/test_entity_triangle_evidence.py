@@ -45,6 +45,13 @@ def test_triangle_host_record_has_current_portable_product_and_test_sources():
                             "29f755c5d77ae2f93974393747385c033665ee97c4da4a9a92c92545432fe808")
     previous = json.loads((owners / "evidence.json").read_bytes())
     assert current["sdk_absence_simulation"]["job_id"] != previous["sdk_absence_simulation"]["job_id"]
+    scope = DIRECTORY.parent / "g04-part-scope"
+    raw = (scope / "evidence.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "0af42bda01375130e40f15ca9ce05b6269249fa1879ce90cb86c2032f23d3bb3"
+    changed = {"src/ls_prepost_mcp/domain/model/operations.py", "src/ls_prepost_mcp/domain/model/selectors.py",
+               "src/ls_prepost_mcp/entity_query.py"}
+    current = _check_replay(scope, inventory, changed, "612b716bdc6fc79ab7f228a440b8d74fa89a3c64", 1116,
+                            "85f36d1c03402f719fd277fe48f967d5066e4ff84140e69efca63fed4d9668bb")
     for group in ("product_source_identity", "test_source_identity"):
         for path, identity in current[group].items():
             raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
@@ -81,7 +88,10 @@ def _check_replay(folder, old_folder, changed_path, commit, count, snapshot):
         assert evidence[group]
         assert evidence[group].keys() == history[group].keys()
         changed = {p for p, r in evidence[group].items() if r["git_blob_id"] != history[group][p]["git_blob_id"]}
-        assert changed == ({changed_path} if group == "product_source_identity" else set())
+        expected = {changed_path} if isinstance(changed_path, str) else changed_path
+        assert changed == (expected if group == "product_source_identity" else set())
+        assert changed == {p for p, r in evidence[group].items() if r["sha256_lf"] != history[group][p]["sha256_lf"]}
+        assert evidence["changed_product_paths_since_previous"] == sorted(expected)
         tree = subprocess.check_output(["git", "ls-tree", "-r", evidence["actual_git_revision"], "--", *evidence[group]],
                                        text=True, cwd=ROOT, timeout=30)
         blobs = {line.split("\t", 1)[1]: line.split("\t", 1)[0].split()[2] for line in tree.splitlines()}

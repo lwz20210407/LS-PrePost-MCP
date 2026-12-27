@@ -84,6 +84,38 @@ def test_g03_p09_host_capture_binds_exact_current_sources_without_done_upgrade()
     active=_source_blobs(fresh)
     assert history.keys()==active.keys()
     assert [p for p in history if history[p]!=active[p]]==['src/ls_prepost_mcp/domain/model/operations.py']
+    inventory=fresh
+    future=FOLDER.parent/'g03-p09-part-scope'/'evidence.json'
+    raw=future.read_bytes().replace(b'\r\n',b'\n')
+    assert hashlib.sha256(raw).hexdigest()=='b186a5f326e826fb3568ed14ba5915143a437622c663f9994a628dbbce632e42'
+    fresh=read(future)
+    assert fresh['previous']==dict(
+        path=latest.relative_to(ROOT).as_posix(),
+        actual_git_revision=inventory['actual_git_revision'],
+        evidence_sha256_lf=hashlib.sha256(latest.read_bytes().replace(b'\r\n',b'\n')).hexdigest(),
+        report_sha256_lf=inventory['report_sha256_lf'],
+    )
+    assert fresh['schema_version']==4 and fresh['historical_individual_tests_available'] is True
+    assert fresh['actual_git_revision']=='612b716bdc6fc79ab7f228a440b8d74fa89a3c64'
+    assert fresh['source_tree']=='24f9fc978db50c05fc3b10eb8f87cb1d0ee93e12'
+    assert fresh['source_snapshot_sha256']=='85f36d1c03402f719fd277fe48f967d5066e4ff84140e69efca63fed4d9668bb'
+    assert fresh['source_file_count']==1116 and future.stat().st_size<512*1024
+    assert hashlib.sha256(future.with_name('report.md').read_bytes().replace(b'\r\n',b'\n')).hexdigest()==fresh['report_sha256_lf']
+    assert all(re.search(r'[A-Za-z]:[\\/]|\\\\[^\\]+\\',value) is None for value in strings(fresh))
+    for key in ('task_ids','status','verification_level','native_executed','solver_executed',
+                'source_before_after_equal','working_tree_dirty','test_modules_sha256_lf'):
+        assert fresh[key]==inventory[key]
+    for suite in ('focused','sdk_absence'):
+        for field in ('cases','passed','skipped'):
+            assert fresh[suite][field]==inventory[suite][field]
+    assert fresh['sdk_absence']['complete_minimal_environment'] is False
+    observation=fresh['sdk_absence']['observation']
+    assert observation['loaded_ansys_dyna_core_modules']==[] and observation['blocked_import_count']>0
+    assert observation['native_executed'] is False and observation['exit_code']==0
+    history,active=active,_source_blobs(fresh)
+    assert history.keys()==active.keys()
+    assert {p for p in history if history[p]!=active[p]}=={
+        'src/ls_prepost_mcp/domain/model/operations.py','src/ls_prepost_mcp/domain/model/selectors.py'}
     paths=list(active)
     current=subprocess.check_output(['git','hash-object','--',*paths],cwd=ROOT,text=True,timeout=30).splitlines()
     assert dict(zip(paths,current,strict=True))==active
