@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "task": "G03.4",
+  "consumer": "A05",
+  "source": {
+    "revision": "303c19be0410f8d78609d80cf772659cb6cea94a",
+    "tree": "e76eb8f43cfd7bb9c2b3338411002ac3f36e5663",
+    "working_tree_dirty": false,
+    "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_snapshot_sha256": "dddd99d22fe91e440790233a310d75098c5948e8bea036fbba91018ebf566ca0",
+    "source_files_count": 1130,
+    "source_lf_sha256": {
+      "examples/workflows/feature_angle_macro.py": "78ea104f343e297c349149e68313aa38550c7077a7b44d2a59a35a332aa44c17",
+      "examples/workflows/feature_angle_states.py": "7e3725f751abb7d1c90826961ab3e5e475fc9a458104aa555d8b5ac39241bfd6",
+      "examples/workflows/feature_angle_edit.py": "937dc4e5de436b3931b5fe1ca162955cd877136dd2b4aae43569ea88fca6dddc",
+      "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+      "src/ls_prepost_mcp/entity_query.py": "a566ee1ffa2865d81a5d71711b9751293d27eb155b7e59467a579b56a7a08138",
+      "src/ls_prepost_mcp/result_entities.py": "9c266f41edeb7fcf96ef1785633d2c2ea5d6575cf066a0b782d617e047120ae7",
+      "src/ls_prepost_mcp/programs.py": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f",
+      "src/ls_prepost_mcp/program_bundle.py": "33889a6cc91ad377654fd0f5a81577b9da17fe33eb861573c0fdd3afdd691aea",
+      "src/ls_prepost_mcp/macro_picks.py": "fe16c49f84b4f01c885452c9a9dce1878f983ccb14a35b534c4ace7fe8af312d",
+      "src/ls_prepost_mcp/result_macro_picks.py": "9abc7ac1fde7686f848756196116f8c7c1e74ecfa6b60313b12ab53c4c851e35",
+      "tests/test_feature_angle_macro.py": "a5650f76bfe3aa6778b30e285e5a4dd0d10d266ec16eea52c7673f3c4eeeda93"
+    },
+    "snapshot_scope": "src, tools, tests and project lock files",
+    "snapshot_time": "post-run checkout audit"
+  },
+  "driver_sha256": "7bbd617ede41f848bb147d484af696a1e4e70fee9478bd87a66b4e58fd25c9c0",
+  "states_sha256": "51bbad5ff04abf73a79bc7d9e93e0a2351793b26d114832b71ed291e30f8f9de",
+  "edits_sha256": "3467c4255e9af081c795573bef0c54b14f0f71802c24a2e99e79a4ac2e047b31",
+  "solver_executed": false,
+  "cases": [
+    {
+      "scenario": "tight",
+      "profile": "full",
+      "state": 102,
+      "shell_id": 200000,
+      "selected_count": 1,
+      "selection_sha256": "71c7801f7c8fbbbc4e630044222b01714f921ca6f9d5807abe53e5e9a21b4fa7",
+      "state_job": "b671665592bf4aa79e3b45b72681feab",
+      "selected_alive": true,
+      "family_count": 103,
+      "family_sha256": "c3d50766c1367165ca28a744fc85a76f8d1255465123856d69e387fbb80111dd",
+      "family_primary_sha256": "4a714925610f4d8dc1e5edbdabec646aa060614d3de1980f72af19916299a4eb",
+      "query": {
+        "job_id": "015fe5a3993c48dd8931aeb42f5d9758",
+        "count": 1,
+        "status": "partial",
+        "warnings": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ]
+      },
+      "query_sha256": "a82bbcef92639ca191124d1935c99471dda13f1c7e656420543e97075d078279",
+      "prepared_job": "3e5dbab1649741f893c6994dd310b938",
+      "prepared_sha256": "11ab59d23b69c6afc2974eca253ebd2d2e42f46117ac7feb2af3064a1ab0a11f",
+      "bundle_sha256": "458b0c4fd9b55b28f9ac4ef735635c4e5d76785fe31eaf6bf50295d1a1668d74",
+      "compiled_sha256": "2f535431f5001b13501c61fc3e1b91cbc498bfe77fbcf60ade5abbc49b39131b",
+      "macro_sha256": "8ab879e7f19c8a81d0f74df6705b48fc148e8d15c5f0cb277a514c14a1c9383b",
+      "summary_sha256": "c4c0d482df32165c93f5a73620553023f799553a5a2e173f53c42546fbca9072",
+      "log_sha256": "be9ef6c4ff2cf57786e0f01a9d02cec21755b741455c362135422de3da569d44",
+      "native": {
+        "job_id": "01337b00b81748ad9ce828b692622a61",
+        "action": "execute_native_program",
+        "pid": 18860,
+        "graphics": false,
+        "timed_out": false,
+        "returncode": 0,
+        "launch_mode": "c",
+        "isolation": "windows_job",
+        "arguments": [
+          "c=commands.cfile",
+          "-nographics"
+        ],
+        "config_unchanged": true,
+        "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+        "file_version": "4.13.0.1",
+        "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+        "manifest_sha256": "78af7595706865bf892b6490043c279db50a3261a9d29d213fd988eb59e1a9cf",
+        "commands_sha256": "c927fe78b8c42087e37da448a65db668b56b94cbc2032a31c18583aacd51505f",
+        "engine_receipt_sha256": "698c25cb2da78c3b264126a57df071034495259ec8aa2b4af7e0ad29e396c5e0",
+        "diagnostics": [],
+        "started_at": "2026-12-27T13:50:37.512435+00:00",
+        "finished_at": "2026-12-27T13:50:44.661029+00:00"
+      },
+      "counts": {
+        "nodes": 2126,
+        "elements": 1502,
+        "states": 102
+      },
+      "selection": {
+        "count": 1,
+        "user_ids": [
+          200000
+        ]
+      },
+      "raw_selection_sha256": "26ff89fc59200bb922b3861d8ac3b051de92cbf1bfb4799bf254011abc867b6d",
+      "selection_text": "1\r\n200000\r\n",
+      "completion_sha256": "43fd406066db66d369cfe7d1f7887513558d4619d65d9cf62e5c98837ef701cc"
+    },
+    {
+      "scenario": "hat",
+      "profile": "compact",
+      "state": 3,
+      "shell_id": 1000001,
+      "selected_count": 1,
+      "selection_sha256": "9dce229afc1068a905de5f38a090b1f4f101a06ca18640e4fe45a4ffb3bc5ec6",
+      "state_job": "37f57542084c406281c3be1ef29a5258",
+      "selected_alive": true,
+      "family_count": 2,
+      "family_sha256": "9de62131367b73e39fa9f8f9eb6daf14b4749fc89e7c8856d668173ef2b20d6a",
+      "family_primary_sha256": "217d8048d5f873e886e951fabdacddccb2a4542d9ea5c46cb247f26ac50d3364",
+      "query": {
+        "job_id": "7c3da965d29f41a093af01ec3bb9e17e",
+        "count": 1,
+        "status": "partial",
+        "warnings": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ]
+      },
+      "query_sha256": "ae3ce7523b05795d1b4b60f503f89a6ccdbebc6ebce30dc0f114db98244bc245",
+      "prepared_job": "dd83e81b78eb4567a69d78bd430fa402",
+      "prepared_sha256": "2fa6f6c96f230735b916b8852a0cb26cce316ebccc90e4cbf9154d067fc0b651",
+      "bundle_sha256": "7fcd899dff16eb81bbfa8c48193b12e28a16ebeb0a46358b769e926e9df70c02",
+      "compiled_sha256": "9b1db8bc7abba176ca4ccf31b655a6dfeed01d2f1eddf5642a4b6cbea7b05b99",
+      "macro_sha256": "8ab879e7f19c8a81d0f74df6705b48fc148e8d15c5f0cb277a514c14a1c9383b",
+      "summary_sha256": "ce41989ca31b0579bc2fa3b4aa0b9e2c51731b4d976fcb7455765b0427bf0518",
+      "log_sha256": "e60795f0d5d6c749bcd24f517994af9badefea32175b9eead6e4a4f840c84f24",
+      "native": {
+        "job_id": "fec0ced6aed34652b7284683339993ad",
+        "action": "execute_native_program",
+        "pid": 6908,
+        "graphics": false,
+        "timed_out": false,
+        "returncode": 0,
+        "launch_mode": "c",
+        "isolation": "windows_job",
+        "arguments": [
+          "c=commands.cfile",
+          "-nographics"
+        ],
+        "config_unchanged": true,
+        "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+        "file_version": "4.13.0.1",
+        "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+        "manifest_sha256": "8698f7077b55d4705de7a125b75234104b9872036ea6f5f6574387104e1477dc",
+        "commands_sha256": "55655fc7ad4870a3e5dfafe0fc283a676de1ee074694867f866540ad3cc6fbda",
+        "engine_receipt_sha256": "4332ccd70d160a6e2611cf45c64c01bc8a9b872ac3e62e58db6d5c80b1d604dc",
+        "diagnostics": [],
+        "started_at": "2026-12-27T13:51:21.533696+00:00",
+        "finished_at": "2026-12-27T13:51:25.427525+00:00"
+      },
+      "counts": {
+        "nodes": 18446,
+        "elements": 16168,
+        "states": 3
+      },
+      "selection": {
+        "count": 1,
+        "user_ids": [
+          1000001
+        ]
+      },
+      "raw_selection_sha256": "dc2c16e0cdf099569e2969dddf956ea3925664e260f481a3140bf58d6c76ef48",
+      "selection_text": "1\r\n1000001\r\n",
+      "completion_sha256": "e10a254c35b6aca5394c0f42f1d26f0a63e0f2f90a4ac658957e441e69387024"
+    }
+  ]
+}
