@@ -82,6 +82,12 @@ def test_triangle_host_record_has_current_portable_product_and_test_sources():
     changed = {"src/ls_prepost_mcp/domain/model/" + name + ".py" for name in ("operations", "selectors")}
     current = _check_replay(pid, paired, changed, "e2d2d955d80acf9cccbd96d9871aa30ef209c9cc", 1240,
                             "161e6cceee604cae07299cf59851a2c5bffb7addd3d077eb8d6e87eafa89b5a8")
+    geometry = DIRECTORY.parent / "g04-connectivity-audit"
+    raw = (geometry / "evidence.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "621585531a7fcd6b74f594c0e22ed47096f529fac2d1683bd460c9749a5d5dac"
+    changed = {"src/ls_prepost_mcp/domain/model/" + name + ".py" for name in ("geometry", "operations")}
+    current = _check_replay(geometry, pid, changed, "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd", 1282,
+                            "c1d1535d233ce516cdb6c4f7da41403715ca8322be6e16b8d8b1044e1c5c260e")
     for group in ("product_source_identity", "test_source_identity"):
         for path, identity in current[group].items():
             raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
