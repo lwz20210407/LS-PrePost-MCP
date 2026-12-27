@@ -62,7 +62,7 @@ def artifact_paths(result, workspace, expected):
     return found
 
 
-def verify_batch(folder, scl, commands=None, *, exe=None):
+def verify_batch(folder, scl, commands=None, *, exe=None, private_desktop=False):
     """Bind the requested program to the launched C-file, SCL dependency and native command echo."""
     def evidence(name):
         path = folder / name
@@ -72,10 +72,14 @@ def verify_batch(folder, scl, commands=None, *, exe=None):
     record = json.loads(evidence("job.json").read_bytes())
     proc = record["process"]
     cfile = evidence("commands.cfile")
+    if private_desktop:
+        require(private_desktop is True and commands is not None and proc.get("process_isolation") == "windows_job"
+                and proc["capabilities"]["file_version"] == "4.14.0.1", "Unexpected private desktop profile")
     require(record["job_id"] == folder.name and record["status"] == "succeeded"
-            and proc["graphics"] is False and proc["launch_mode"] == "c" and not proc["timed_out"]
+            and proc.get("private_desktop", False) is private_desktop
+            and proc["graphics"] is private_desktop and proc["launch_mode"] == "c" and not proc["timed_out"]
             and not proc["diagnostics"] and proc["returncode"] == 0 and Path(proc["cwd"]) == folder
-            and proc["argv"][1:] == [f"c={cfile}", "-nographics"]
+            and proc["argv"][1:] == [f"c={cfile}", "w=1024x768" if private_desktop else "-nographics"]
             and (exe is None or Path(proc["argv"][0]).resolve(strict=True) == exe), "Unexpected native process")
     if commands is None:
         script = "extract.scl"

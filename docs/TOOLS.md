@@ -45,7 +45,7 @@
 | `describe_pydyna_keyword` | A10 | class_name*: string |
 | `edit_keywords` | P02, P03, P10 | model*: string; edits*: array; allow_new_dangling: boolean |
 | `execute_gui_command` | A01 | session_id*: string; command*: string; outputs: union/ref; expected_counts: union/ref; initial_node_ids: union/ref; capture_model: boolean |
-| `execute_native_program` | A01, A02, A03, A04, A05 | prepared_job_id*: string; expected_sha256*: string; model: union/ref; file_type: string; graphics: boolean; session_id: union/ref; capture_model: boolean; inspect_selection: boolean; allow_owned_output_context: boolean; launch_mode: string |
+| `execute_native_program` | A01, A02, A03, A04, A05 | prepared_job_id*: string; expected_sha256*: string; model: union/ref; file_type: string; graphics: boolean; session_id: union/ref; capture_model: boolean; inspect_selection: boolean; allow_owned_output_context: boolean; launch_mode: string; private_desktop: boolean |
 | `export_dpf_result` | Q03 | path*: string; file_type*: string; result*: string; units*: string; states: union/ref; entity_ids: union/ref; label_filter: union/ref; component: union/ref; actunits: union/ref |
 | `export_gui_animation` | Q09 | session_id*: string; last: union/ref; fps: integer; width: integer; height: integer; averaging: string |
 | `export_gui_curve_plot` | Q08 | session_id*: string; path*: string; x_column*: string; y_column*: string; title*: string; x_label*: string; y_label*: string; x_unit*: string; y_unit*: string; curve_label: union/ref; additional_curves: union/ref |
@@ -120,7 +120,7 @@
 | `query_entities` | A05 | path*: string; selector*: union/ref; source_kind: string; state: union/ref; quantity: union/ref; units: union/ref |
 | `read_job` | I08 | job_id*: string |
 | `recover_gui_session` | I08 | session_id*: string |
-| `render_fringe` | Q02 | path*: string; family*: string; quantity*: string; units*: string; time_units*: string; state: union/ref; time: union/ref; part_id: union/ref; view: string; averaging: union/ref; stored_point: union/ref; layer: union/ref; zoom: union/ref |
+| `render_fringe` | Q02 | path*: string; family*: string; quantity*: string; units*: string; time_units*: string; state: union/ref; time: union/ref; part_id: union/ref; view: string; averaging: union/ref; stored_point: union/ref; layer: union/ref; zoom: union/ref; render_mode: string |
 | `render_gui_field` | Q02 | session_id*: string; entity_type*: string; field*: string; state*: integer; units*: string; integration_point: string; part_ids: union/ref; color_range: union/ref; averaging: string; validity_policy: string |
 | `render_snapshot` | Q02 | model*: string; file_type: string; view: string; state: union/ref; fringe_code: union/ref; averaging: string |
 | `render_xyplot` | Q08 | curves*: array; title*: string; x_label*: string; y_label*: string; x_unit*: string; y_unit*: string; x_range: union/ref; y_range: union/ref; x_log: boolean; y_log: boolean; legend: boolean; legend_title: union/ref; session_id: union/ref |

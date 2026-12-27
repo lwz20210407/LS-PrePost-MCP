@@ -1,4 +1,4 @@
-"""Headless rendering with native and reader agreement before publishing an image."""
+"""Direct batch rendering with native and reader agreement before publishing an image."""
 import hashlib
 import re
 from pathlib import Path
@@ -31,10 +31,13 @@ from .native import commands as nc
 
 def capture(service, source, snapshot, output, exe, state, requested_time, part_id, view, *,
             expected_version=None, jobs=None, family="solid", quantity=QUANTITY, stored_point=None,
-            layer=None, averaging="none", zoom=None, averaged=None):
+            layer=None, averaging="none", zoom=None, averaged=None, render_mode="headless"):
     """Produce comparable observations. Public tool calls additionally require verified titles."""
     jobs = {} if jobs is None else jobs
     work = service.settings.workspace
+    private = render_mode == "private_desktop"
+    require(render_mode in ("headless", "private_desktop") and (not private or expected_version == "4.14.0.1"),
+            "Invalid render mode or version")
     automatic = stored_point == "auto"
     if automatic:
         require(family == "shell" and quantity in READERS and quantity != "effective_plastic_strain"
@@ -77,12 +80,14 @@ def capture(service, source, snapshot, output, exe, state, requested_time, part_
     field_key = key + ("effective_plastic_strain" if quantity == "effective_plastic_strain" else "stress")
     with reading_family(source, snapshot=snapshot) as family_reader:
         fields = ["timesteps", key + "is_alive", field_key]
-        if averaging != "none":
+        project = averaging != "none" or (private and family == "shell" and part_id is None
+                                          and view == "isometric" and zoom == 1.0)
+        if project:
             fields.append("node_displacement")
         db = family_reader.open(state_array_filter=fields)
         arrays = {str(getattr(k, "value", k)): v for k, v in db.arrays.items()}
         stored_layout(arrays, family, quantity, state, time, part_id, reader.data["sampling"]["count"], population)
-        mesh = fringe_shell.geometry(arrays, state) if averaging != "none" else None
+        mesh = fringe_shell.geometry(arrays, state) if project else None
         header = db.header
         del db, arrays
     low, high = min(live.values()), max(live.values())
@@ -98,15 +103,25 @@ def capture(service, source, snapshot, output, exe, state, requested_time, part_
     script = output / "field.scl"
     nc.write_scl(script, scl)
     snapshot.verify()
-    job = JobResult.model_validate(service.run_script(
-        "cfile", commands, model=str(source), file_type="d3plot",
-        dependencies=[dict(name=script.name, path=str(script))],
-        outputs=[dict(name=k, kind=v) for k, v in OUTPUTS.items()]))
+    bundle = dict(dependencies=[dict(name=script.name, path=str(script))],
+                  outputs=[dict(name=k, kind=v) for k, v in OUTPUTS.items()])
+    if private:
+        from .outcomes import normalize_outcome
+
+        prepared = service.prepare_native_program("cfile", code=commands, **bundle)
+        result = service.execute_native_program(
+            prepared["job_id"], prepared["data"]["sha256"], model=str(source), file_type="d3plot",
+            graphics=True, private_desktop=True)
+        job = normalize_outcome("execute_native_program", result)
+    else:
+        job = JobResult.model_validate(service.run_script(
+            "cfile", commands, model=str(source), file_type="d3plot", **bundle))
     jobs["render"] = job.job_id
     files = artifact_paths(job, work, OUTPUTS)
     folder = files["native.csv"].parent
-    require(job.data["rendered_source"] == commands, "Unexpected rendered source")
-    version = verify_batch(folder, scl, commands, exe=exe)
+    if not private:
+        require(job.data["rendered_source"] == commands, "Unexpected rendered source")
+    version = verify_batch(folder, scl, commands, exe=exe, private_desktop=private)
     rows, total = parse_field(files["native.csv"], files["field-ready.txt"], family, quantity,
                               state, time, parts or range(1, 2_000_000_001))
     require(total >= len(population) and (parts or total == len(population)), "Unexpected element count")
@@ -117,7 +132,11 @@ def capture(service, source, snapshot, output, exe, state, requested_time, part_
     else:
         require(version == expected_version, "Renderer version changed")
         confirm_staging(folder, snapshot)
-        labels, image = verify_titles(header, files["fringe.png"], version, quantity, state, family, scl)
+        if private:
+            from .fringe_window_image import verify_titles as read_titles
+        else:
+            read_titles = verify_titles
+        labels, image = read_titles(header, files["fringe.png"], version, quantity, state, family, scl)
     for source_name, values in (("reader", live), ("native", active)):
         errors = compare(image, time=time, values=values, quantity=quantity)
         require(not errors, f"Image disagrees with {source_name}: {errors}")
@@ -145,12 +164,18 @@ def capture(service, source, snapshot, output, exe, state, requested_time, part_
     if labels is not None:
         summary["titles"] = labels
         if mesh is not None:
-            display = fringe_shell.inspect_display(files["fringe.png"], image, version, averaging, mesh, live, active)
+            if private:
+                from .fringe_window_shell import inspect_display
+            else:
+                inspect_display = fringe_shell.inspect_display
+            display = inspect_display(files["fringe.png"], image, version, averaging, mesh, live, active)
             require(display["status"] == "succeeded" and display["observed"] == averaging,
                     "Image does not confirm requested display averaging")
             summary["display"] = display
             summary["scope"] = "Raw values by ID and display averaging on visible interior patches."
             artifact_paths(job, work, OUTPUTS)
+    if private:
+        summary.update(render_mode=render_mode, image_size=[1657, 767])
     if automatic:
         point.verify(active, population, summary["stored_points"], quantity, plotted=True)
         summary.update(requested_stored_point="auto", point_resolution=point.proof)
@@ -206,6 +231,8 @@ def render(service, request) -> JobResult:
     params = {name: getattr(request, name) for name in
               ("family", "quantity", "state", "time", "part_id", "view", "units", "time_units", "averaging",
                "stored_point", "layer", "zoom")}
+    if request.render_mode != "headless":
+        params["render_mode"] = request.render_mode
     directory, manifest = service.jobs.create("render_fringe", dict(path=str(request.path), **params))
     jobs = {}
     common = dict(operation="render_fringe", job_id=directory.name, backend="lsprepost",
@@ -227,7 +254,7 @@ def render(service, request) -> JobResult:
                               request.part_id, request.view, expected_version=request.file_version, jobs=jobs,
                               family=request.family, quantity=request.quantity, averaging=request.averaging,
                               stored_point=request.stored_point, layer=request.layer, zoom=request.zoom,
-                              averaged=fringe_shell.averaging_program)
+                              averaged=fringe_shell.averaging_program, render_mode=request.render_mode)
         phase = "output_identity"
         require(digest(executable) == software, "Native executable changed")
         snapshot.verify()
@@ -243,6 +270,10 @@ def render(service, request) -> JobResult:
             checks += ("unique_shell_tensor_match",)
         if request.averaging != "none":
             checks += ("display_averaging",)
+        elif "display" in summary:
+            checks += ("projected_shell_colors",)
+        if request.render_mode == "private_desktop":
+            checks += ("private_desktop_process",)
         result = JobResult(**common, status="succeeded", data=summary, artifacts=(artifact, *tables),
                            checks=tuple(CheckResult(name=name, status="passed") for name in checks))
     except Exception as error:

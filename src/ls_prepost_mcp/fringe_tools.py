@@ -1,5 +1,6 @@
 """Q02 public contract for verified batch images. Discovery needs no renderer or reader SDK."""
 
+import sys
 from dataclasses import dataclass
 from importlib import import_module
 from importlib.metadata import version
@@ -36,6 +37,7 @@ class FringeRequest:
     stored_point: int | Literal["auto"] | None = None
     layer: str | None = None
     zoom: float | None = None
+    render_mode: str = "headless"
 
 
 def _label(value, expected):
@@ -73,8 +75,9 @@ class FringeTools:
         view: Literal["isometric", "right"] = "isometric", averaging: Literal["none", "minmax", "nodal"] | None = None,
         stored_point: Identifier | Literal["auto"] | None = None, layer: Literal["mid", "inner", "outer"] | None = None,
         zoom: Number | None = None,
+        render_mode: Literal["headless", "private_desktop"] = "headless",
     ) -> dict:
-        """Render a headless LS-PrePost field PNG and verify values, titles, extrema IDs and legend.
+        """Render a batch LS-PrePost field PNG and verify values, titles, extrema IDs and legend.
         Supply a local d3plot and exactly one 1-based state or in-range model time (nearest, earlier on ties).
         Optional part_id is a stored user ID. Solids require one stored point and no averaging. For shell stress
         or plastic strain give both the 1-based stored_point and native layer. For shell stress only, stored_point="auto"
@@ -89,7 +92,12 @@ class FringeTools:
         Thickness requires a state after the first, up to 1000 shells, and reports signed thinning from state 1.
         Legend limits use raw alive values. Units and time_units label stored values without conversion.
         The plastic strain channel depends on material. Requires the results extra, known title glyphs and
-        fixed 4.10.0.1 through 4.13.0.1 image layouts. Direct batch only. Returns JobResult/v1.
+        fixed 4.10.0.1 through 4.13.0.1 headless layouts. On Windows, for 4.14.0.1 explicitly select
+        render_mode="private_desktop" for solid or shell von_mises, stress_x or stress_y. A separate
+        graphics process uses a temporary desktop without switching the display. Requires the verified
+        1657 x 767 window layout. Solid views default to zoom 0.65 (right) or 1 (isometric).
+        The whole shell at isometric zoom 1 requires a fully visible quadrilateral sheet.
+        No fallback to the interactive desktop. Direct batch only. Returns JobResult/v1.
         """
         if (state is None) == (time is None):
             raise ValueError("Specify exactly one of state or time")
@@ -113,6 +121,8 @@ class FringeTools:
             if stored_point is not None or layer is not None or averaging not in (None, "none"):
                 raise ValueError("Solids require a single stored point and unaveraged values")
             averaging = "none"
+            if render_mode == "private_desktop" and zoom is None:
+                zoom = 0.65 if view == "right" else 1.0
         else:
             if stored_point is None or layer is None:
                 raise ValueError("Shells require stored_point and layer")
@@ -147,7 +157,15 @@ class FringeTools:
             build = profile["file_version"]
             if profile["version_source"] != "file_version_resource":
                 raise ValueError("An executable file version resource is required")
-            fringe_layout(build)
+            if render_mode == "private_desktop":
+                if sys.platform != "win32" or build != "4.14.0.1" or profile.get("resource_conflict"):
+                    raise ValueError("Private desktop rendering requires an unambiguous Windows 4.14.0.1 installation")
+                if family not in ("solid", "shell") or quantity not in ("von_mises", "stress_x", "stress_y"):
+                    raise ValueError("Unsupported 4.14 window field. Select von_mises, stress_x or stress_y")
+            elif build == "4.14.0.1":
+                raise ValueError('4.14.0.1 headless PNGs lack labels. Explicitly select render_mode="private_desktop"')
+            else:
+                fringe_layout(build)
         except (OSError, ValueError, ImportError) as error:
             return JobResult(operation="render_fringe", status="failed", stage="preparation",
                              error=dict(type=type(error).__name__, message=str(error).strip() or type(error).__name__),
@@ -156,7 +174,7 @@ class FringeTools:
         from .fringe_render import render
 
         request = FringeRequest(plan.source, family, quantity, units, time_units, state, time, part_id,
-                                view, averaging, executable, build, plan, stored_point, layer, zoom)
+                                view, averaging, executable, build, plan, stored_point, layer, zoom, render_mode)
         result = JobResult.model_validate(render(self, request))
         if result.operation != "render_fringe":
             raise ValueError("Renderer returned a result for another operation")

@@ -68,12 +68,19 @@ def _environment_block(env):
     return ctypes.create_unicode_buffer("\0".join(entries) + "\0")
 
 
-def create_in_job(job_handle, executable, command, cwd, env, flags, std_handles, handle_list):
+def create_in_job(job_handle, executable, command, cwd, env, flags, std_handles, handle_list, *, desktop=None):
     """Create the process in its job, or fail without launching any user code."""
     api = _api()
     environment = _environment_block(env)
     startup = _StartupInfoEx()
     startup.startup.cb = ctypes.sizeof(startup)
+    if desktop is not None:
+        if not isinstance(desktop, str) or not desktop.startswith("LSPP_") or len(desktop) != 37 or any(
+                char not in "0123456789abcdef" for char in desktop[5:]):
+            raise ValueError("Expected an isolated job desktop")
+        # Keep this buffer alive through CreateProcessW.
+        desktop_buffer = ctypes.create_unicode_buffer(desktop)
+        startup.startup.desktop = ctypes.cast(desktop_buffer, ctypes.c_void_p)
     attributes = [(0x2000D, (ctypes.c_void_p * 1)(job_handle))]  # JOB_LIST
     if std_handles is not None:
         startup.startup.flags = 0x100  # STARTF_USESTDHANDLES
@@ -112,7 +119,8 @@ class JobPopen(subprocess.Popen):
     exercised on Windows in CI. Unsupported launch options are rejected explicitly.
     """
 
-    def __init__(self, args, *, job_handle, **kwargs):
+    def __init__(self, args, *, job_handle, desktop=None, **kwargs):
+        self._desktop = desktop
         self._job_handle = job_handle
         super().__init__(args, **kwargs)
 
@@ -132,8 +140,9 @@ class JobPopen(subprocess.Popen):
                 p2cread, c2pwrite, errwrite) else None
             handles = self._filter_handle_list(std_handles) if std_handles else []
             sys.audit("subprocess.Popen", executable, args, cwd, env)
+            options = {"desktop": self._desktop} if self._desktop is not None else {}
             info = create_in_job(self._job_handle, executable, args, cwd, env,
-                                 creationflags, std_handles, handles)
+                                 creationflags, std_handles, handles, **options)
             self._handle = subprocess.Handle(info.process)
             self.pid = info.pid
             self._child_created = True

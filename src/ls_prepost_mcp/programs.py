@@ -274,8 +274,12 @@ class ProgramTools:
         inspect_selection: bool = False,
         allow_owned_output_context: bool = False,
         launch_mode: str = "c",
+        private_desktop: bool = False,
     ) -> dict:
-        """Execute a verified prepared source/dependency bundle. Without session_id, use an isolated native process and optional staged model; with session_id, use the current owned GUI and omit model. GUI scripts must retain its model context; keyword baseline is checkpointed, raw effects invalidate cached selections/fringes. Requires the prepared execution SHA256. No declared output/count contract means completed_unverified."""
+        """Execute a verified prepared source/dependency bundle. Without session_id, use an isolated native process and optional staged model; with session_id, use the current owned GUI and omit model. GUI scripts must retain its model context; keyword baseline is checkpointed, raw effects invalidate cached selections/fringes. For Windows graphics=True, private_desktop=True isolates the window on a separate desktop. Requires the prepared execution SHA256. No declared output/count contract means completed_unverified."""
+        if type(private_desktop) is not bool or private_desktop and (
+                session_id is not None or graphics is not True or launch_mode != "c"):
+            raise ValueError("A private desktop requires explicit batch graphics")
         prepared = self.jobs.get(prepared_job_id)
         if type(capture_model) is not bool or capture_model and (file_type != "keyword" or session_id is not None):
             raise ValueError("Model capture requires an explicit keyword batch context")
@@ -390,7 +394,9 @@ class ProgramTools:
             nc.write_cfile(command_file, commands)
             manifest.update(status="running", started_at=now())
             atomic_json(directory / "job.json", manifest)
-            execution = run_batch(exe, command_file, directory, timeout=self.settings.timeout, graphics=graphics, launch_mode=launch_mode, operation=manifest["action"])
+            options = {"private_desktop": True} if private_desktop else {}
+            execution = run_batch(exe, command_file, directory, timeout=self.settings.timeout, graphics=graphics,
+                                  launch_mode=launch_mode, operation=manifest["action"], **options)
             record_batch_result(execution, manifest, directory)
             if language == "python":
                 reply = json.loads((directory / "python-result.json").read_text())

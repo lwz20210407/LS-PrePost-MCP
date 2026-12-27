@@ -2,11 +2,12 @@
 
 import subprocess
 import time
-from contextlib import nullcontext
+from contextlib import ExitStack, nullcontext
 
 from ..core.contracts import JobResult
 from ..core.native_log import LogCursor, decode_with_info, native_errors
 from ..native.versions import require_capability
+from .desktop import private_desktop
 from .environment import native_environment
 from .jobs import BatchJob
 from .processes import OwnedProcess
@@ -38,8 +39,16 @@ class BatchEngine:
                 env, configuration = native_environment(job.executable, job.directory, batch=True, **alias_options)
                 process["configuration"] = configuration
                 cursor = LogCursor.capture(job.directory / "lspost.msg")
-                with OwnedProcess(args, cwd=execution_directory, env=env, stdin=subprocess.DEVNULL,
-                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE) as owned:
+                with ExitStack() as stack:
+                    options = {}
+                    if job.private_desktop:
+                        options["desktop"] = stack.enter_context(private_desktop())
+                        if not options["desktop"]:
+                            raise RuntimeError("Missing private desktop")
+                        process["private_desktop"] = True
+                    owned = stack.enter_context(OwnedProcess(
+                        args, cwd=execution_directory, env=env, stdin=subprocess.DEVNULL,
+                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, **options))
                     proc = owned.process
                     process.update(pid=proc.pid, process_isolation=owned.mechanism)
                     try:
