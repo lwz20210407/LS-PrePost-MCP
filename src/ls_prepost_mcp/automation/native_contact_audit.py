@@ -61,6 +61,8 @@ def run(service, source, enabled, thresholds, tolerance, include_mesh, geometry)
         ))
         if not host.execution_accepted:
             return _failure(host.error or {"message": "Keyword checks failed"}, host, None)
+        if not host.data.get("read_only") or not host.data.get("mesh_checked"):
+            raise ValueError("Native Contact Check requires a readable mesh. Host mesh checks were incomplete.")
         if fingerprint(source) != identity:
             raise ValueError("Contact Check model changed during keyword checks")
         native = JobResult.model_validate(service.run_recipe(recipe, params, model=str(source), launch_mode="c"))
@@ -77,7 +79,8 @@ def run(service, source, enabled, thresholds, tolerance, include_mesh, geometry)
             raise ValueError("Overlapping native and keyword diagnostic fields")
     except (ValueError, LookupError, TypeError, OSError, RecursionError, OverflowError) as exc:
         return _failure({"type": type(exc).__name__, "message": str(exc)}, host, native)
-    data = {**host.data, **native.data, "ok": host.data["ok"] and report["native_count"] == 0}
+    data = {**host.data, **native.data, "ok": host.data["ok"] and report["native_count"] == 0,
+            "ok_scope": "Objective host defects and native penetration count. Review checks and complete for coverage, limits and findings."}
     return JobResult(
         operation="check_model", backend="keyword-engine+lsprepost", status="succeeded",
         scope="Keyword checks and native initial contact on the same input. No repairs or solver run.",
