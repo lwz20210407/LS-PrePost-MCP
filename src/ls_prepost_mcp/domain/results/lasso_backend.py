@@ -157,7 +157,7 @@ def overview(path: str | Path) -> dict:
     warnings = list(dict.fromkeys([*identity_warnings, *title_warnings]))
     folder = Path(path).parent
     binout = {"shards": [], "entries": {}, "split": {}}
-    if any(mpp_shards.SHARD.match(p.name) for p in folder.iterdir()):
+    if any(mpp_shards.SHARD.match(p.name) and p.is_file() for p in folder.iterdir()):
         binout = mpp_shards.catalog(folder)
     return {"backend": backend(), "states": int(times.size),
             "time_range": [float(times[0]), float(times[-1])] if times.size else None,
@@ -166,7 +166,7 @@ def overview(path: str | Path) -> dict:
             "warnings": warnings, "part_id_scope": part_scope, "part_title_mapping": title_source,
             "binout_files": binout["shards"], "binout_databases": sorted({k.split("/")[0] for k in binout["entries"]}),
             "binout_entries": binout["entries"], "binout_split": binout["split"],
-            "ascii_files": sorted(p.name for p in folder.iterdir() if p.name in ASCII)}
+            "ascii_files": sorted(p.name for p in folder.iterdir() if p.name in ASCII and p.is_file())}
 
 
 def header(path: str | Path) -> dict:

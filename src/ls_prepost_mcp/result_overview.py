@@ -113,7 +113,7 @@ def _confine_family(tools, source: Path) -> None:
         family = tools._result_plan(str(source))
         for candidate in family.paths:
             tools.settings.input_path(str(candidate))
-    if any(mpp_shards.SHARD.match(p.name) for p in folder.iterdir()):
+    if any(mpp_shards.SHARD.match(p.name) and p.is_file() for p in folder.iterdir()):
         for shard in mpp_shards.shards(folder):
             for file in mpp_shards.lasso_reads(shard):
                 tools.settings.input_path(str(file))
