@@ -10,7 +10,7 @@ EVIDENCE = Path(__file__).resolve().parents[1] / "docs/decisions/evidence"
 RECEIPT = EVIDENCE / "q06-profile-binout/observations.json"
 COMMIT = "96193f8e751803798e18cda395880a4608af084b"
 TREE = "58ea13abfe8f2a3662adea94f87533da366a322d"
-BUILDS = {f"4.{v}.0.1" for v in range(10, 13)}
+BUILDS = {f"4.{v}.0.1" for v in range(10, 15)}
 CHANNELS = {
     "ncforc": ("y_force", "y_force", 138, 2),
     "deforc": ("resultant_moment", "resultant_force", 1501, 15),
@@ -24,7 +24,15 @@ def read(path, expected):
     return json.loads(body)
 
 
-PROOF = read(RECEIPT, "5408637f963c97ea8d71be4014a7a0247f43ed1d0da1efcef49ca33524e4a450")
+PROOF = read(RECEIPT, "9a8ecccb0e9b9d81a73e476666722c933eb8af783b96542e0ea7ad60c92be71b")
+
+
+def test_two_additional_builds_preserve_all_three_earlier_builds_and_counterexamples():
+    previous = [r for r in PROOF["clean_replays"] if r["version"] not in {"4.13.0.1", "4.14.0.1"}]
+    assert len(previous) == 9
+    prior = dict(PROOF, clean_replays=previous)
+    blob = (json.dumps(prior, indent=2, allow_nan=False) + "\n").encode()
+    assert hashlib.sha256(blob).hexdigest() == "5408637f963c97ea8d71be4014a7a0247f43ed1d0da1efcef49ca33524e4a450"
 
 
 def test_source_and_replayed_channels_are_bound_to_the_historical_input_families():
@@ -58,6 +66,8 @@ def test_source_and_replayed_channels_are_bound_to_the_historical_input_families
             if row["database"] != database:
                 continue
             assert row["staged_sha256"] == spec["staged_sha256"]
+            assert row["job_id"] != old["native"]["job_id"]
+            assert set(row["reader_jobs"].values()).isdisjoint(item["job_id"] for item in readers.values())
             assert row["reader_csv"] == {name: item["csv_sha256"] for name, item in readers.items()}
             for category in ("registry", "samples"):
                 assert row[category + "_sha256"] == old["native"]["sha256"][category + ".csv"]
