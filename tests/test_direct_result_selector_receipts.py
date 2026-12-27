@@ -1,0 +1,105 @@
+"""Real full/compact G03 selectors supplied directly to Q03 and Q05."""
+
+import hashlib
+import json
+import re
+from itertools import product
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EV = ROOT / "docs/decisions/evidence"
+BASE = EV / "g03-feature-predicate/direct.json"
+PATH = EV / "g03-direct-results/observations.json"
+DATA = json.loads(PATH.read_bytes())
+SCENARIOS = {
+    "bolt": (102, "sxx", 2, 24, 102),
+    "tight": (102, "sxx", 2, 1, 102),
+    "empty": (102, "sxx", 2, 0, 102),
+    "tri": (102, "syy", 1, 42, 102),
+    "air": (1, "sxy", 3, 9, 1),
+    "hat": (3, "szz", 10, 1, 3),
+}
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def test_selector_handoff_binds_readers_and_real_stdio_methods():
+    assert digest(PATH) == "d111f98bbf1cd4ba925fb165aca628d20cad4cbe1172f630e61ffd420c7b8859"
+    assert DATA["schema"] == 1 and DATA["task"] == "G03.4"
+    assert DATA["head"] == "455b0de94d1d8b710aef1577393015beb697bf86"
+    assert DATA["tree"] == "d019fd7fe8262453c89342056f47cd15ad5cab8b"
+    assert DATA["snapshot"] == "c9a6b6f4de43fd7fbea1c81c4049471a59d369533c34d4936c09a2b40ef5d277"
+    assert DATA["source_file_count"] == 1187 and DATA["diff"] == hashlib.sha256(b"").hexdigest()
+    assert DATA["source_before_after_equal"] and DATA["input_preserved"]
+    assert DATA["dirty"] is DATA["native_executed"] is DATA["solver_executed"] is False
+    assert DATA["baseline_sha256_lf"] == digest(BASE)
+    assert DATA["previous_sha256_lf"] == "68323d4e6c5526a3e1af41f800baf400f1d4031be1a60b27603c3f2fff8f483a"
+    assert len(DATA["sources_lf"]) == 19
+    assert {f"src/ls_prepost_mcp/{n}.py" for n in (
+        "field_metrics_tools", "tensor_field", "post_tools", "history_tools", "result_selector", "result_entities"
+    )} <= DATA["sources_lf"].keys()
+    for name, token in DATA["sources_lf"].items():
+        assert digest(ROOT / name) == token
+
+
+def test_both_profiles_apply_the_same_geometric_selector_before_exports():
+    rows = {(r["tag"], r["profile"]): r for r in DATA["rows"]}
+    reference = {(r["scenario"], r["profile"]): r for r in json.loads(BASE.read_bytes())["rows"]
+                 if r["frame"] == "deformed"}
+    assert len(rows) == len(DATA["rows"]) == len(reference) == 12
+    assert rows.keys() == reference.keys() == set(product(SCENARIOS, ["full", "compact"]))
+    jobs, prior = set(), {r["source_job"] for r in rows.values()}
+    outputs = scalars = history = calls = 0
+    for key, row in rows.items():
+        tag, _ = key
+        before, full = reference[key], rows[tag, "full"]
+        state, quantity, point, count, frames = SCENARIOS[tag]
+        assert row["count"] == count == before["count"]
+        assert row["state"] == state == before["state"] and row["frames"] == frames
+        assert row["samples"] == frames * count
+        assert row["quantity"] == quantity and row["stored_point"] == point
+        assert row["selector"] == dict(entity_type="shell", configuration="deformed", validity="all", state=state,
+                                       predicate=before["predicate"])
+        assert '"kind": "ids"' not in json.dumps(row["selector"])
+        assert row["ids_sha256"] == before["ids_sha256"] and row["inputs_sha256"] == before["inputs_sha256"]
+        for field in ("scalar_sha256", "tensor_sha256", "history_sha256"):
+            assert re.fullmatch(r"[0-9a-f]{64}", row[field]) and row[field] == full[field]
+        assert set(row["entries"]) == {"query", "scalar", "tensor", "history"}
+        for name, receipt in row["entries"].items():
+            calls += 1
+            assert re.fullmatch("[a-f0-9]{64}", receipt["reply"])
+            if not count and name == "history":
+                assert receipt["status"] == "rejected" and receipt["empty"] and receipt["job"] is None
+                continue
+            uid = receipt["job"]
+            assert re.fullmatch("[a-f0-9]{32}", uid) and uid not in prior | jobs
+            jobs.add(uid)
+            assert re.fullmatch("[a-f0-9]{64}", receipt["receipt"])
+            assert receipt["status"] == ("partial" if name == "query" else "succeeded" if count else "failed")
+            files = receipt.get("files", [])
+            assert files == full["entries"][name].get("files", [])
+            assert len(files) == (0 if name == "query" or not count else count if name == "history" else 2)
+            assert all(re.fullmatch("[a-f0-9]{64}", token) for token in files)
+            outputs += len(files)
+        if count:
+            scalar = row["entries"]["scalar"]
+            assert scalar["scalar_csv_changed_rows"] == count
+            assert scalar["scalar_csv_max_abs_delta"] == full["entries"]["scalar"]["scalar_csv_max_abs_delta"]
+        scalars += count
+        history += row["samples"]
+    assert calls == DATA["calls"] == 48 and outputs == DATA["outputs"] == 194
+    assert len(jobs) == DATA["jobs"] == 46 and len(prior) == 12 and DATA["old_direct_jobs"] == 180
+    assert scalars == 154 and scalars * 6 == 924 and history == 13_692
+
+
+def test_scalar_csv_bitwise_counterexample_is_preserved_with_both_artifacts():
+    bad = DATA["failed_comparison"]
+    assert bad["quantity"] == "sxx" and (bad["shell"], bad["state"], bad["point"]) == (200000, 102, 2)
+    assert bad["full_precision"] == 0.30373892188072205
+    assert bad["scalar_csv"] == float(format(bad["full_precision"], ".9g")) != bad["full_precision"]
+    assert bad["job"] not in {e["job"] for r in DATA["rows"] for e in r["entries"].values()}
+    for row in DATA["rows"]:
+        if row["tag"] == "tight":
+            assert row["entries"]["scalar"]["files"] == [bad["scalar_csv_sha256"], bad["npz_sha256"]]
