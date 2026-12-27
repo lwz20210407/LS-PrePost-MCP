@@ -34,6 +34,8 @@ def card_text(keyword: str, fields: dict[str, object], options: list[str] | None
             except Exception as error:  # PyDYNA raises different types for unknown options
                 raise FieldError(f"{keyword}: unknown option {option!r}") from error
         for name, value in fields.items():
+            if base.startswith("*CONTACT_") and isinstance(value, bool):
+                raise FieldError(f"{keyword} {name} cannot be a boolean")
             if isinstance(value, str):
                 single_line(value, f"{keyword} {name}")
             key = name.lower()

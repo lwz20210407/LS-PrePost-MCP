@@ -134,8 +134,10 @@ def _parameters(params: object) -> dict[str, object]:
         field = key.lower()
         if field in values:
             raise FieldError(f"Duplicate contact field {field!r} in params (case-insensitive)")
+        if isinstance(value, bool):
+            raise FieldError(f"Contact parameter {field} cannot be a boolean")
         values[field] = value
-    return {k: v for k, v in values.items() if v is not None}
+    return values
 
 
 def _contact_order(deck: KeywordDeck, file: SourceFile | None) -> list[Block | None]:
@@ -199,6 +201,7 @@ def add_contact(deck: KeywordDeck, recipe: str, a: object, b: object = None, *, 
     unknown = sorted(set(values) - (_fields_of_default_cards(keyword) - {side_a, type_a, side_b, type_b}))
     if unknown:
         raise FieldError(f"{keyword}: fields {unknown} are not on its default cards (or are set from the sides)")
+    values = {k: v for k, v in values.items() if v is not None}
     if recipe not in NO_FRICTION and "fs" not in values:
         raise FieldError(f"{keyword}: give the static friction coefficient fs (0 is a valid choice)")
     # R17 Vol I 11-25: SABOXID/SBBOXID only with a part, part set or "all" side, never for ERODING

@@ -736,6 +736,9 @@ def edit_deck(path: str, edits: list[dict], *, output_dir: str | None = None, in
         applied.extend({"edit": number, "file": str(c.path), "line": c.line, "keyword": c.keyword,
                         "description": c.description, "exact": c.exact} for c in changes)
     after = deck.references(check_mesh)
+    if after.invalid_contact_count > references_before.invalid_contact_count:
+        return {"status": "failed", "written": False, "error": "Edits introduce invalid contact surfaces",
+                "invalid_contact_surfaces": after.invalid_contact_surfaces}
     if after.node_set_cycles:
         return {"status": "failed", "written": False,
                 "error": f"Node-set ADD cycles prevent a verified edit: {after.node_set_cycles[:10]}"}
@@ -781,6 +784,9 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
     errors += [{"kind": "parameter", "name": r.definition.name, "message": r.definition.error,
                 **_site(r.block)} for r in deck.parameters if r.definition.error]
     report = deck.references(include_mesh)
+    if report.invalid_contact_count:
+        errors.append({"kind": "invalid_contact_surface", "count": report.invalid_contact_count,
+                       "sample": report.invalid_contact_surfaces})
     if report.node_set_cycles:
         errors.append({"kind": "node_set_cycle", "count": len(report.node_set_cycles),
                        "sample": report.node_set_cycles[:20], "message": "Node-set ADD graph contains cycles"})

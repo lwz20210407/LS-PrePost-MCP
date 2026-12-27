@@ -245,8 +245,11 @@ def title_alias(name: str) -> str:
     *CONTACT_..._TITLE is read by LS-DYNA like _ID (first line CID, HEADING): with CID 77 on
     that line the R11 solver reports contact interface ID 77. The manual lists only ID.
     """
-    if name.startswith("*CONTACT_") and name.endswith("_TITLE") and "_ID_" not in name:
-        return name[: -len("_TITLE")] + "_ID"
+    if name.startswith("*CONTACT_") and "_ID_" not in name:
+        if name.endswith("_TITLE"):
+            return name.removesuffix("_TITLE") + "_ID"
+        if name.endswith("_TITLE_MPP"):
+            return name.removesuffix("_TITLE_MPP") + "_ID_MPP"
     return name
 
 
@@ -255,6 +258,19 @@ def pydyna_title(block: Block, long: bool) -> str:
     keyword = block.keyword
     text = title_alias(keyword.name) + ("+" if long else "") + ((" " + keyword.extra) if keyword.extra else "")
     return text + ending(block.lines[0])
+
+
+def _parser_line(block: Block, index: int, long: bool) -> str:
+    """Protect literal commas in CONTACT CID/HEADING without touching the original field cells."""
+    line = block.lines[index]
+    if ("," not in line or not block.name.startswith("*CONTACT_") or
+            not title_alias(block.name).endswith(("_ID", "_ID_MPP")) or block.data()[0][0] != index):
+        return line
+    width = 20 if long else 10
+    # In fixed width only the text after the CID is a heading. In CSV the
+    # first delimiter separates CID from the remainder of the line.
+    start = line.index(",") + 1 if "," in line[:width] else width
+    return line[:start] + line[start:].replace(",", "_")
 
 
 def _substituted_text(block: Block, indices: list[int], lookup: Mapping[str, object],
@@ -273,10 +289,10 @@ def _substituted_text(block: Block, indices: list[int], lookup: Mapping[str, obj
         if index == -1:
             out.append("\n")  # placeholder for an option-only card that the block does not have
             continue
-        line = block.lines[index]
         if index == 0:
             out.append(pydyna_title(block, long))
             continue
+        line = _parser_line(block, index, long)
         if line.startswith("$") or ("&" not in line and "<" not in line):
             out.append(line)
             continue
@@ -375,6 +391,7 @@ def _chunk_fields(cls: type, block: Block, lookup: Mapping[str, object],
             raise _ExtraLines(len(chunk), len(cards))
         infos, sources, coverage = [], [], []
         for (card_name, card), (index, line) in zip(cards, chunk):
+            line = _parser_line(block, index, long)
             if isinstance(card, _SeriesLine):
                 series = card.series
                 width = 20 if long else int(series._element_width)
@@ -400,6 +417,8 @@ def _chunk_fields(cls: type, block: Block, lookup: Mapping[str, object],
                 if seen[name] > 1:
                     name = f"{name}_{seen[name]}"  # PyDYNA repeats some names (x/y/z curve IDs)
                 slot = FieldSlot(index, offset, width) if title_card else _slot(line, index, offset, width, token)
+                if name == "heading" and slot.token == 1 and line != block.lines[index]:
+                    slot = FieldSlot(index, line.index(",") + 1, width)
                 infos.append(FieldInfo(name, _kind(schema.type), slot, card_name, schema.default))
                 sources.append((card, token))
         return infos, [name for name, _ in cards[len(chunk):]], sources, coverage
@@ -411,7 +430,7 @@ def _chunk_fields(cls: type, block: Block, lookup: Mapping[str, object],
     infos, missing, sources, coverage = build(
         _load(cls, _substituted_text(block, indices, lookup, slots, long, errors=errors, candidate_fields=first)))
     for card_name, index, spans, tolerant in coverage:
-        stray = stray_text(block.lines[index], spans, long, tolerant)
+        stray = stray_text(_parser_line(block, index, long), spans, long, tolerant)
         if stray:
             raise Unsupported(f"Text outside the fields of {card_name} on line {index} ({stray[:40]!r}): "
                               "the PyDYNA cards do not match this block")
@@ -420,7 +439,7 @@ def _chunk_fields(cls: type, block: Block, lookup: Mapping[str, object],
             expected = card[position] if position < len(card) else None
         else:
             expected = card._values[position] if position < len(card._values) else None
-        text = read_text(block.lines[info.slot.line], info.slot)
+        text = read_text(_parser_line(block, info.slot.line, long), info.slot)
         if _comma_title(card, text, expected):
             continue  # PyDYNA cuts a title at its first comma; the engine keeps the whole title line
         if not _same(text, expected, info.kind, info.default, lookup):
@@ -670,8 +689,12 @@ def layout(block: Block, lookup: Mapping[str, object], deck_format: str = "stand
             raise Unsupported(str(error)) from error
         return Layout(block.name, fields=[FieldInfo(n, k, slot, card) for n, k, slot, card in headers],
                       source="builtin-list")
-    if any(body(line).startswith("&") for _, line in block.data()) and block.name.startswith("*CONTACT"):
-        raise Unsupported("MPP continuation cards starting with '&' need positional editing")
+    if block.name.startswith("*CONTACT"):
+        for _, line in block.data():
+            if body(line).startswith("&"):
+                first = line.partition(",")[0] if is_free_format(line) else line[:20 if long else 10]
+                if not _REF_TOKEN.fullmatch(first.strip()):
+                    raise Unsupported("MPP continuation cards starting with '&' need positional editing")
     return _pydyna_layout(block, lookup, long, errors=errors)
 
 
