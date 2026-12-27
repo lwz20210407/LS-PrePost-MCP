@@ -11,6 +11,7 @@ from ls_prepost_mcp import native_views
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.contracts import JobResult
 from ls_prepost_mcp.jobs import check_artifact, fingerprint
+from ls_prepost_mcp.native import versions
 from ls_prepost_mcp.service import Service
 from ls_prepost_mcp.sessions import Sessions
 
@@ -30,7 +31,11 @@ def scene(tmp_path, monkeypatch):
     state = dict(session_id=SESSION, state="ready", process_alive=True, engine_transport="win32",
                  process=dict(pid=123), executable=fingerprint(exe), model_generation="first", model_kind="keyword")
     build = dict(file_version="4.13.0.1", version_source="file_version_resource", resource_conflict=False)
-    monkeypatch.setattr(native_views, "require_capability", lambda path, capability: build)
+    def graphics(path, capability):
+        assert path == exe and capability == "visible_graphics"
+        return build
+
+    monkeypatch.setattr(versions, "require_capability", graphics)
     monkeypatch.setattr(service, "_session_manager", lambda: manager)
     monkeypatch.setattr(manager, "read", lambda sid: copy.deepcopy(state))
     monkeypatch.setattr(manager, "save", lambda sid, meta: state.update(meta))
@@ -116,6 +121,8 @@ def test_refuse_unowned_uncertain_or_headless_session(scene, change):
 
 
 @pytest.mark.parametrize("change", [dict(file_version="4.12.0.1"), dict(resource_conflict=True),
+                                     dict(file_version="4.13.0.2"), dict(file_version=None),
+                                     dict(file_version="4.14.0.1"), dict(version_source="path_hint"),
                                      dict(version_source="configured_label")])
 def test_refuse_unverified_build(scene, change):
     invoke, _, calls, _, build = scene
