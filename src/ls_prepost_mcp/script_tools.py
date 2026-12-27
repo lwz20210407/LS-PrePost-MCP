@@ -71,9 +71,12 @@ class ScriptTools:
                 if request.macro_pick_jobs:
                     macro_info["macro_pick_binding"] = prepared["data"]["macro_pick_binding"]
             execution = {"inspect_selection": True} if language == "macro" and context == "batch" else {}
+            # Macros execute as compiled cfiles. GUI adoption still verifies a single declared
+            # keyword artifact and the active native model before changing session ownership.
+            owned_save = context == "session" and language in ("cfile", "macro")
             result = self.execute_native_program(prepared["job_id"], prepared["data"]["sha256"], model=model,
                                                  file_type=file_type, session_id=session_id,
-                                                 allow_owned_output_context=context == "session" and language == "cfile",
+                                                 allow_owned_output_context=owned_save,
                                                  launch_mode=launch_mode, **execution)
             directory = Path(result["job_directory"])
             if context == "session":
