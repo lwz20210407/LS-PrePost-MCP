@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,8 +66,33 @@ def test_honeycomb_current_stdio_routing_keeps_every_real_row_and_column():
         f"src/ls_prepost_mcp/{name}.py" for name in ("server", "compact_server", "service", "core/contracts")
     }
     assert all(modules[k] == v for k, v in old["source_identity"].items())
+    latest = FOLDER / "routing-d58.json"
+    assert digest(latest) == "f15bac80663fba9f5c34a3443db491abfb5cd675673b5bf992d03484bb6a1bed"
+    measured = json.loads(latest.read_bytes())
+    assert measured["actual_git_revision"] == "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd"
+    assert measured["tree"] == "44c2ceabddab922de1da85e5093cf109f612443e"
+    assert measured["source_count"] == 1282 and measured["source_snapshot_sha256"] == "c1d1535d233ce516cdb6c4f7da41403715ca8322be6e16b8d8b1044e1c5c260e"
+    for key in ("tests", "native_executed", "working_tree_dirty", "source_revision", "source", "license",
+                "license_blob", "csv_rows_compared", "nodfor", "rbdout"):
+        assert measured[key] == new[key]
+    bound = measured["source_identity"]
+    assert bound.keys() == modules.keys()
+    assert {k for k in modules if modules[k] != bound[k]} == {"src/ls_prepost_mcp/server.py"}
     for name, identity in modules.items():
-        assert digest(ROOT / name) == identity["sha256_lf"]
+        if bound[name] != identity:
+            path = new["actual_git_revision"] + ":" + name
+            blob = subprocess.check_output(["git", "show", path], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == identity["sha256_lf"]
+        assert digest(ROOT / name) == bound[name]["sha256_lf"]
+    assert set(measured["profiles"]) == {"full", "compact"}
+    for key in ("job_id", "manifest_sha256"):
+        values = [item[key] for run in (old, new, measured) for group in run["profiles"].values() for item in group]
+        assert len(values) == len(set(values)) == 30
+    for profile in ("full", "compact"):
+        for row, before in zip(measured["profiles"][profile], new["profiles"][profile], strict=True):
+            assert row == dict(before, job_id=row["job_id"], manifest_sha256=row["manifest_sha256"])
+            assert re.fullmatch("[0-9a-f]{32}", row["job_id"])
+            assert re.fullmatch("[0-9a-f]{64}", row["manifest_sha256"])
     assert set(new["profiles"]) == {"full", "compact"}
     for key, size in (("job_id", 32), ("manifest_sha256", 64)):
         values = [item[key] for source in (old, new) for group in source["profiles"].values() for item in group]
