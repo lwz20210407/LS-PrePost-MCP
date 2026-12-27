@@ -10,6 +10,8 @@ EV = ROOT / "docs/decisions/evidence"
 FILE = EV / "g03-ncac-endpoints/observations.json"
 OLD = EV / "g03-p12-ncac-d21"
 DATA = json.loads(FILE.read_bytes())
+REPLAY = FILE.with_name("part-scope.json")
+SCOPE = json.loads(REPLAY.read_bytes())
 
 
 def digest(path):
@@ -33,7 +35,7 @@ def test_original_omission_and_driver_failure_remain_explicit():
     assert integrated["source_snapshot_sha256"] == "8aa794538b025f4505905ad3e89b9a03ebfa4a333ae306bd610fc4ce2f6401eb"
     assert not integrated["dirty"] and integrated["files"] == 1101
     assert integrated["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
-    for name, token in DATA["modules_sha256_lf"].items():
+    for name, token in SCOPE["modules_sha256_lf"].items():
         assert digest(ROOT / name) == token
     assert not re.search(r'(?<!\w)[A-Za-z]:[\\/]|\\\\|/Users/|/home/|/tmp/|@', json.dumps(DATA))
     for key in ("entity_id", "coordinates", "body_ids", "part_ids", "material_ids", "path", "elements", "nodes"):
@@ -74,3 +76,36 @@ def test_yaris_gains_only_the_three_missing_links_in_each_attribute_domain():
             for run in pair.values():
                 assert run["observed_rows_sha256"] == current["verified_rows_sha256"]
     assert len(jobs) == 18
+    for case, result in SCOPE["cases"].items():
+        prior = DATA["cases"][case]
+        for key in ("input_sha256", "selector_sha256", "selected", "verified_rows_sha256", "checks", "warnings"):
+            assert result[key] == prior[key]
+        assert result["runs"].keys() == prior["runs"].keys()
+        for profile, item in result["runs"].items():
+            old = prior["runs"][profile]["integrated"]
+            assert item == dict(old, job_id=item["job_id"], manifest_sha256=item["manifest_sha256"])
+            assert re.fullmatch("[0-9a-f]{32}", item["job_id"]) and item["job_id"] not in jobs
+            assert re.fullmatch("[0-9a-f]{64}", item["manifest_sha256"])
+            assert item["manifest_sha256"] != old["manifest_sha256"]
+            jobs.add(item["job_id"])
+    assert len(jobs) == 24
+
+
+def test_part_scope_recheck_keeps_missing_properties_and_does_not_publish_model_rows():
+    assert digest(REPLAY) == "2b5fed4b327178401635cf71f56b07339acecdea79024edc54aca2971ab26cde"
+    assert SCOPE["schema"] == 2 and SCOPE["task"] == "G03" and SCOPE["previous_sha256_lf"] == digest(FILE)
+    assert SCOPE["read_only"] and SCOPE["native_executed"] is SCOPE["solver_executed"] is False
+    context = SCOPE["context"]
+    assert context["git_head"] == "612b716bdc6fc79ab7f228a440b8d74fa89a3c64"
+    assert context["git_tree"] == "24f9fc978db50c05fc3b10eb8f87cb1d0ee93e12"
+    assert context["source_snapshot_sha256"] == "85f36d1c03402f719fd277fe48f967d5066e4ff84140e69efca63fed4d9668bb"
+    assert context["files"] == 1116 and context["dirty"] is False
+    assert context["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
+    modules, previous = SCOPE["modules_sha256_lf"], DATA["modules_sha256_lf"]
+    assert modules.keys() == previous.keys()
+    assert [k for k in modules if modules[k] != previous[k]] == SCOPE["changed_sources"] == [
+        "src/ls_prepost_mcp/entity_query.py"]
+    assert SCOPE["cases"].keys() == DATA["cases"].keys()
+    assert not re.search(r'(?<!\w)[A-Za-z]:[\\/]|\\\\|/Users/|/home/|/tmp/|@', json.dumps(SCOPE))
+    for key in ("entity_id", "coordinates", "body_ids", "part_ids", "material_ids", "path", "elements", "nodes"):
+        assert f'"{key}":' not in json.dumps(SCOPE)
