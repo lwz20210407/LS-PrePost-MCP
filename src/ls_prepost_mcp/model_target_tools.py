@@ -248,9 +248,22 @@ class ModelTargetTools:
 
     def mesh_ops(self, model: str, operations: list[dict]) -> dict:
         """P08: transform / copy / array / offset / renumber / merge duplicate nodes / delete /
-        reverse / unify normals / clean or quantize coordinates, on the deck text."""
+        reverse / unify normals / clean or quantize coordinates, on the deck text.
+
+        P06: an isolated side A solid part can be moved with a single explicit operation
+        {"op": "correct_contact", "part_id": 2, "translate": [0, 0, 0.6], "tolerance": 1e-8}.
+        Supply the vector and coordinate tolerance in model units. Add native_contact=true inside
+        the operation to run native Contact Check before and after. Preserves before.k and returns
+        a separate candidate. Review initial_penetrations even if execution succeeded."""
         from .domain.model.operations import MESH_OPS
 
+        if isinstance(operations, list) and any(
+                isinstance(op, dict) and op.get("op") == "correct_contact" for op in operations):
+            from .automation.contact_correction import correct
+
+            if len(operations) != 1:
+                raise ValueError("correct_contact must be the only operation")
+            return correct(self, model, operations[0])
         return self._edit("mesh_ops", model, operations, MESH_OPS, False)
 
     def _input(self, model: str) -> Path:
