@@ -15,6 +15,16 @@ def digest(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
+def feature_replay():
+    path = EV / "g04-feature-predicate/geometry-replay.json"
+    assert digest(path) == "9a5c909b4b2712f34ea3bfa8b8f112e62e3e135c62c4f42e237db990e9fc3ca8"
+    replay = json.loads(path.read_bytes())
+    assert replay["previous_sha256_lf"] == digest(EV / "g04-part-selector-replay/geometry-replay.json")
+    for name, token in replay["modules_sha256_lf"].items():
+        assert digest(ROOT / "src/ls_prepost_mcp" / name) == token
+    return replay
+
+
 def test_joined_result_probe_uses_the_same_six_public_families():
     assert digest(FILE) == "03a612f03c45b4776c812bf90769aec88cb4cfcc8e3034b99343928f789f6670"
     assert DATA["tree"] == "c42dc609ff49973e1acf546cefd7aec4f41303e0"
@@ -73,7 +83,9 @@ def test_direct_surface_support_replayed_every_g04_and_q03_job():
     assert fresh["modules_sha256_lf"]["entity_query.py"] == (
         "1867604abdb337bda87ce11779d72c18c6ff2084f9cb10150da2def45739f38f"
     )
-    assert digest(ROOT / "src/ls_prepost_mcp/result_entities.py") == fresh["modules_sha256_lf"]["result_entities.py"]
+    assert fresh["modules_sha256_lf"]["result_entities.py"] == (
+        "9c266f41edeb7fcf96ef1785633d2c2ea5d6575cf066a0b782d617e047120ae7")
+    assert feature_replay()["modules_sha256_lf"]["result_entities.py"] != fresh["modules_sha256_lf"]["result_entities.py"]
     historical, jobs = set(), set()
     for row, old, new in zip(DATA["cases"], json.loads(prior.read_bytes())["cases"], fresh["cases"], strict=True):
         assert set(new["runs"]) == {"full", "compact"}
@@ -112,8 +124,9 @@ def test_keyword_endpoint_owners_preserve_all_g04_and_q03_result_observations():
     changed = sorted(k for k, v in modules.items() if prior["modules_sha256_lf"][k] != v)
     assert changed == replay["changed_sources"] == ["entity_query.py"]
     current_source = json.loads((EV / "g04-part-selector-replay/geometry-replay.json").read_bytes())
+    updated = feature_replay()["modules_sha256_lf"]
     for name in ("entity_query.py", "result_entities.py"):
-        assert digest(ROOT / "src/ls_prepost_mcp" / name) == current_source["modules_sha256_lf"][name]
+        assert (updated[name] != current_source["modules_sha256_lf"][name]) == (name == "result_entities.py")
         assert (current_source["modules_sha256_lf"][name] != modules[name]) == (name == "entity_query.py")
     history, current = set(), set()
     for original, earlier, previous, fresh in zip(
@@ -170,8 +183,19 @@ def test_target_tools_replay_is_disjoint_and_preserves_result_rows_and_fields():
     current = latest["modules_sha256_lf"]
     assert current.keys() == new.keys()
     assert [k for k in new if new[k] != current[k]] == latest["changed_sources"] == ["entity_query.py"]
-    for name, token in current.items():
-        assert digest(ROOT / "src/ls_prepost_mcp" / name) == token
+    replayed = feature_replay()
+    assert replayed["tree"] == "1ef73e38d2ba8f022492ed380d505181f08f9c09"
+    assert replayed["source_before_after_equal"] and replayed["source_file_count"] == 1143
+    assert replayed["measured_source"] == dict(
+        actual_git_head="8efc07c5290709cfabffbe11b0b29e7fccf75ac0", working_tree_dirty=False,
+        git_diff_sha256=hashlib.sha256(b"").hexdigest(),
+        source_snapshot_sha256="1669a0fcb2cbe0920f6168fcc19581925b271e0d70bd0d6f9d7e634be4d6423a",
+    )
+    for key in ("task", "native_executed", "solver_executed", "reader", "sources", "totals", "baseline_sha256_lf"):
+        assert replayed[key] == latest[key]
+    active = replayed["modules_sha256_lf"]
+    assert active.keys() == current.keys()
+    assert [k for k in current if active[k] != current[k]] == replayed["changed_sources"] == ["result_entities.py"]
     historical = {uid for row in DATA["cases"] for uid in row["jobs"].values()}
     historical.update(uid for row in DATA["cases"] for uid in row.get("q03", {}).get("jobs", {}).values())
     for archive in (FILE.with_name("geometry-replay.json"), EV / "g03-result-surface/geometry-replay.json",
@@ -192,6 +216,17 @@ def test_target_tools_replay_is_disjoint_and_preserves_result_rows_and_fields():
     assert len(historical) == latest["history_unique_jobs"] == 260
     jobs = set()
     for row, prior in zip(latest["cases"], fresh["cases"], strict=True):
+        assert row == dict(prior, runs=row["runs"]) and set(row["runs"]) == {"full", "compact"}
+        for profile, run in row["runs"].items():
+            assert run.keys() == prior["runs"][profile].keys()
+            for uid in run.values():
+                assert len(uid) == 32 and bytes.fromhex(uid).hex() == uid and uid not in jobs
+                jobs.add(uid)
+    assert len(jobs) == 52 and jobs.isdisjoint(historical)
+    historical.update(jobs)
+    assert len(historical) == replayed["history_unique_jobs"] == 312
+    jobs = set()
+    for row, prior in zip(replayed["cases"], latest["cases"], strict=True):
         assert row == dict(prior, runs=row["runs"]) and set(row["runs"]) == {"full", "compact"}
         for profile, run in row["runs"].items():
             assert run.keys() == prior["runs"][profile].keys()
