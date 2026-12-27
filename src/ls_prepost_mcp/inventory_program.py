@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+from . import inventory_titles
 from .core.native_log import decode_with_info
 from .fringe_validation import artifact_paths, confirm_staging, digest, require
 from .jobs import fingerprint
@@ -12,7 +13,7 @@ from .program_bundle import identity, python_wrapper
 OUTPUTS = [{"name": "inventory.json", "kind": "json"}]
 
 # Parameters contain variable names, selectors and counts only. Never pass reference values or IDs.
-SCRIPT = r'''import json
+_HEAD = r'''import json
 import sys
 import DataCenter as dc
 import LsPrePost as lp
@@ -38,8 +39,9 @@ out = dict(python=list(sys.version_info[:2]), num_states=state, times=copy_vecto
            num_nodes=count("num_nodes", 2000000000), num_elements=count("num_elements", 200000),
            num_parts=count("num_parts", 10000), num_validparts=count("num_validparts", 10000), elements={})
 pids = copy_vector(get("validpart_ids"), out["num_validparts"])
-out["parts"] = [{"id": uid, "title": get("part_name", id=uid)} for uid in pids]
-lp.execute_command("state " + str(state))
+'''
+_TITLES = 'out["parts"] = [{"id": uid, "title": get("part_name", id=uid)} for uid in pids]\n'
+_STATE = r'''lp.execute_command("state " + str(state))
 out["current_state"] = get("current_state")
 if out["current_state"] != state:
     raise ValueError("Could not activate the last state")
@@ -71,6 +73,13 @@ for family in ("solid", "shell", "tshell", "beam"):
 with open("inventory.json", "w") as stream:
     json.dump(out, stream, ensure_ascii=True, allow_nan=False, separators=(",", ":"))
 '''
+SCRIPT = _HEAD + _TITLES + _STATE
+
+
+def for_version(version):
+    if inventory_titles.legacy(version):
+        return _HEAD + inventory_titles.READ_TITLES + _STATE
+    return SCRIPT
 
 
 def observe(job, workspace, executable, version, config, snapshot, request):
@@ -111,29 +120,43 @@ def observe(job, workspace, executable, version, config, snapshot, request):
             and proc["graphics"] is False and proc["launch_mode"] == "c" and not proc["diagnostics"]
             and proc["argv"] == [str(executable), f"c={cfile}", "-nographics"], "Unexpected inventory process")
     program, contract = read("program.py"), json.loads(read("contract.json"))
-    require(program.decode().replace("\r\n", "\n") == SCRIPT and contract["language"] == "python"
+    script = for_version(version)
+    require(program.decode().replace("\r\n", "\n") == script and contract["language"] == "python"
             and not contract["dependencies"] and contract["outputs"] == OUTPUTS
             and contract["python_parameters"] == request and contract["source_sha256"] == digest(folder / "program.py")
             and identity(program, contract) == contract["sha256"] == manifest["parameters"]["sha256"]
-            and contract["sha256"] == job.data["bundle_sha256"] and job.data["requested_source"] == SCRIPT
+            and contract["sha256"] == job.data["bundle_sha256"] and job.data["requested_source"] == script
             and job.data["context"] == "batch" and job.data["declared_contract_verified"] is True
             and job.data["python_result"] == {"ok": True}
             and read("bootstrap.py").decode().splitlines() == python_wrapper(folder, [], request).splitlines(),
             "Changed inventory program or parameters")
     commands = ["new", nc.open_model("d3plot", "d3plot", openc=True), nc.run_script("bootstrap.py"),
                 nc.run_script("complete.scl", "scl"), "exit"]
+    nested = []
+    title_source = "DataCenter.part_name_by_user_id"
+    if inventory_titles.legacy(version):
+        nested = [nc.run_script("titles.scl", "scl")]
+        require("parts" not in observed and read("titles.scl") == inventory_titles.SCL.encode("ascii")
+                and (folder / "titles.tsv").stat().st_size <= 2 * 1024 * 1024,
+                "Changed or oversized legacy Part evidence")
+        observed["parts"] = inventory_titles.parse(
+            read("titles.tsv"), observed["part_registry"], observed["num_validparts"])
+        title_source = "SCLGetDataCenterString.internal_id_round_trip"
     echo, decoded = decode_with_info(read("lspost.msg"))
     lines = echo.splitlines()
     actual = [line for line in lines[1:] if line in ("new", "exit")
               or line.startswith(("openc ", "runpython ", "state ", "runscript "))]
     require(read("commands.cfile").decode().splitlines() == commands and lines and not decoded["lossy"]
             and lines[0] == nc.run_script(cfile, "cfile", style="native")
-            and actual == [*commands[:3], f"state {observed['current_state']}", *commands[3:]]
+            and actual == [*commands[:3], *nested, f"state {observed['current_state']}", *commands[3:]]
             and not any(line.strip().lower().startswith("error:") for line in lines)
             and read("native-echo.log") == read("lspost.msg"), "Native inventory command echo differs")
     for key in ("nodes", "elements", "states"):
         require(job.data["counts"][key] == observed["num_" + key], "Inventory completion marker differs")
     names = ("commands.cfile", "program.py", "inventory.json", "lspost.msg", "bootstrap.py", "contract.json",
              "script-result.json", "job.json", "native-echo.log", "engine-result.json")
+    if nested:
+        names += ("titles.scl", "titles.tsv")
     return observed, dict(job_id=job.job_id, file_version=version, python=observed["python"], pid=proc["pid"],
+                          title_source=title_source,
                           sha256={name: digest(folder / name) for name in names})

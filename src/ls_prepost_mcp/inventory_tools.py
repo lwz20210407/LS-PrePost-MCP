@@ -133,7 +133,8 @@ def full_inventory(service, path):
             require(_siblings(service, source) == nearby, "Result catalogue changed before comparison")
         stage = "native"
         native = JobResult.model_validate(service.run_script(
-            language="python", code=inventory_program.SCRIPT, model=str(source), file_type="d3plot",
+            language="python", code=inventory_program.for_version(cap["file_version"]), model=str(source),
+            file_type="d3plot",
             outputs=inventory_program.OUTPUTS, parameters=request))
         jobs["native"] = native.job_id
         observed, proof = inventory_program.observe(native, work, executable, cap["file_version"],
