@@ -1,0 +1,602 @@
+{
+  "working_tree_dirty": false,
+  "commit": "5dc6dfc0af9c0a57d125990c25d2ab9b83e2082b",
+  "snapshot": "eed759cc13b0261e2d522091858df55c576ecc39222fec73ebcad1bde849e381",
+  "workload": "examples/workflows/include_card_edits.py",
+  "source": {
+    "bolted_connection_a.k": "409f5168355c5f364c87557e70b6ec7076f44d3441450150b11bb8263ae16794",
+    "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+    "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+    "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+  },
+  "field": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+  "insert": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+  "save_trees": [
+    "208b353d1d4e57c31f043cabc74df2d8c94ff5401253bb3750f1fbb24d25c23c",
+    "22d8c5775eeae8f9dac04fffabeb4518fc607bf0cb02794debcd4a16dca7aef8"
+  ],
+  "params": [
+    {
+      "keyword": "*CONTROL_TERMINATION",
+      "field": "endtim",
+      "line": 82,
+      "token": "&tEnd",
+      "source": "5.0",
+      "value": 5.0,
+      "expression": false,
+      "units": "ms"
+    },
+    {
+      "keyword": "*DATABASE_BINARY_D3PLOT",
+      "field": "dt",
+      "line": 135,
+      "token": "&dtPlot",
+      "source": "TEnd/100.0",
+      "value": 0.05,
+      "expression": true,
+      "units": "ms"
+    }
+  ],
+  "runs": [
+    {
+      "build": "413",
+      "profile": "full",
+      "version": "4.13.0.1",
+      "check": [
+        {
+          "job": "23189cde391d49b9b252b444511b24d8",
+          "save": "2c9d4af11a4046068b60396a09d3542d",
+          "started": "2026-12-27T10:46:01.297916+00:00",
+          "ended": "2026-12-27T10:46:03.285790+00:00",
+          "pid": 15288,
+          "manifest": "943b79a7f9c45f10d5856a2c9dd6a14d6213ccf1e14f87a250275835dfc81da2",
+          "engine": "unverified",
+          "raw_reopen": false,
+          "source": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "886440826bda4cdab82ec25814b9780e",
+          "save": "2c9d4af11a4046068b60396a09d3542d",
+          "started": "2026-12-27T10:46:03.371952+00:00",
+          "ended": "2026-12-27T10:46:05.416018+00:00",
+          "pid": 14896,
+          "manifest": "975840883f26d83e3440078ca83017368ae19e634c1cfd912a2a12e24201a422",
+          "engine": "unverified",
+          "raw_reopen": true,
+          "source": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "bc48964a583c4c4e93c330e56d5de2db",
+          "save": "210a86da0f5f4ace80cdf6a43740191e",
+          "started": "2026-12-27T10:46:06.144473+00:00",
+          "ended": "2026-12-27T10:46:08.077969+00:00",
+          "pid": 7880,
+          "manifest": "a04316774ce2246e15b5333a36eb9e1d1f1c26e8988ac1cd5e143c4e07a52e1d",
+          "engine": "unverified",
+          "raw_reopen": false,
+          "source": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "8f7e5cc4ad0b47acad87800890fe4532",
+          "save": "210a86da0f5f4ace80cdf6a43740191e",
+          "started": "2026-12-27T10:46:08.215900+00:00",
+          "ended": "2026-12-27T10:46:10.203150+00:00",
+          "pid": 30008,
+          "manifest": "f2aa3b82491fc56057d1166cf5fac9aca26a4788e58b92e09f4af836eeb6ceb1",
+          "engine": "unverified",
+          "raw_reopen": true,
+          "source": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        }
+      ],
+      "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "raw_report": "a59c2bec2b834ea86c395a6a3e1f6cf45801a33a62326d39b56a723e38365d03",
+      "edits": [
+        "8730dc877518460b8d47fdee9e82ad4b",
+        "dc6c13311bdd47da8d95dfbfcadd838f",
+        "a87da0f2dfb6473bba123dc7cefb53d3"
+      ],
+      "rejected": {
+        "job_id": "37b4a7293e1b43f886c4fbb25c77e6e3",
+        "status": "failed",
+        "dangling": {
+          "kind": "material",
+          "id": 10,
+          "keyword": "*PART",
+          "file": "bolted_connection_a.k",
+          "line": 153,
+          "field": "mid",
+          "row": 10
+        }
+      }
+    },
+    {
+      "build": "410",
+      "profile": "full",
+      "version": "4.10.0.1",
+      "check": [
+        {
+          "job": "8c8e5afa5ddc4d75b14a35da2ca1787e",
+          "save": "35ddc06b8eb8479eb23381be4fed2bf1",
+          "started": "2026-12-27T10:46:44.923949+00:00",
+          "ended": "2026-12-27T10:46:47.516909+00:00",
+          "pid": 1728,
+          "manifest": "f08ed7dcb65579f3f0b5465fa10cc219c460c3f6c5d3f83ba44e013ce2394a40",
+          "engine": "unverified",
+          "raw_reopen": false,
+          "source": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "d6c6d270661844749c72df893423c108",
+          "save": "35ddc06b8eb8479eb23381be4fed2bf1",
+          "started": "2026-12-27T10:46:47.770828+00:00",
+          "ended": "2026-12-27T10:46:50.331877+00:00",
+          "pid": 29808,
+          "manifest": "771aacb42a025e34f25dd44d321761f942961330e3961e65b72919d0c0bcd9b9",
+          "engine": "unverified",
+          "raw_reopen": true,
+          "source": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "6b33a3795884492b8ad67b30a1298e51",
+          "save": "8d2436c8a9904077af1e86b6db90df81",
+          "started": "2026-12-27T10:46:51.041554+00:00",
+          "ended": "2026-12-27T10:46:53.683099+00:00",
+          "pid": 2680,
+          "manifest": "2f50698f2f5469ea68d31ec3bb845830cb74552a85be30747793792d0b4b54c0",
+          "engine": "unverified",
+          "raw_reopen": false,
+          "source": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "5e46180492814664a191886350c65a5c",
+          "save": "8d2436c8a9904077af1e86b6db90df81",
+          "started": "2026-12-27T10:46:53.769853+00:00",
+          "ended": "2026-12-27T10:46:56.237069+00:00",
+          "pid": 31204,
+          "manifest": "64e808cb64a6b3843b8030170d73f8cb405890d4409d626ee384ef0b014f9975",
+          "engine": "unverified",
+          "raw_reopen": true,
+          "source": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        }
+      ],
+      "exe_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "raw_report": "e6e72d3c55f29a81c6d78740efdb9466affc3d8345eafb693e7267b5cbc896b3",
+      "edits": [
+        "3b433cbb17eb40f28dc77f522f9cc4c0",
+        "390843092f8b467799801f7b30cf348c",
+        "6d9b859ea1ce4b7ca7d636b3ee682ce7"
+      ],
+      "rejected": {
+        "job_id": "92fde161658e48b9b4003323177b3d28",
+        "status": "failed",
+        "dangling": {
+          "kind": "material",
+          "id": 10,
+          "keyword": "*PART",
+          "file": "bolted_connection_a.k",
+          "line": 153,
+          "field": "mid",
+          "row": 10
+        }
+      }
+    },
+    {
+      "build": "411",
+      "profile": "compact",
+      "version": "4.11.0.1",
+      "check": [
+        {
+          "job": "0d39c7e5e69b4cd7adf8426a46265776",
+          "save": "ab5decfcb9c1425789eb9963069d9051",
+          "started": "2026-12-27T10:47:30.163123+00:00",
+          "ended": "2026-12-27T10:47:32.195059+00:00",
+          "pid": 7884,
+          "manifest": "7fbf74844f74fad0961f6b76da844617643738d090dd428d49fc4acbc8d6bd03",
+          "engine": "unverified",
+          "raw_reopen": false,
+          "source": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "3e09fb50b6b3420bb6ec34f2ea90386c",
+          "save": "ab5decfcb9c1425789eb9963069d9051",
+          "started": "2026-12-27T10:47:32.280562+00:00",
+          "ended": "2026-12-27T10:47:34.289242+00:00",
+          "pid": 22960,
+          "manifest": "6c8e0475754fef9b432cc562b0b7a355e55bcc4a5aae8e39ef3d7095c5bef3e6",
+          "engine": "unverified",
+          "raw_reopen": true,
+          "source": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "1dfb51178a7f4544a44f7c90ccd6043f",
+          "save": "1fe7df6aa775401baa458ec0eaeddf74",
+          "started": "2026-12-27T10:47:34.977413+00:00",
+          "ended": "2026-12-27T10:47:37.006082+00:00",
+          "pid": 32016,
+          "manifest": "0d475209e1863181327dd82bed3d2a4a88345ea4c4ee06b1afcc189d80d1a285",
+          "engine": "unverified",
+          "raw_reopen": false,
+          "source": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "5d76f2a4b29d4de6ab1eb7842695cc09",
+          "save": "1fe7df6aa775401baa458ec0eaeddf74",
+          "started": "2026-12-27T10:47:37.092355+00:00",
+          "ended": "2026-12-27T10:47:39.081573+00:00",
+          "pid": 9124,
+          "manifest": "0cfaf4c6724f5e0b3fb862e9d0beceb887ac8d7a0f45fee57537b11f4af4f4d8",
+          "engine": "unverified",
+          "raw_reopen": true,
+          "source": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        }
+      ],
+      "exe_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "config_sha256": "39843ae89cb8faf43b8b891b5d4133629ca011abb5c1dd9b2e47861d20e676f7",
+      "raw_report": "68418997e26c7ec2c16ee18fc316a2653330ce5f74cc052adfa6fb68a36bf387",
+      "edits": [
+        "e8cd7263a5a34003b98bcf7a6ef59ead",
+        "2cc09512e1ed4f8b873ac91c450ff465",
+        "59975d0fe7ae489d9794d84e9acd3381"
+      ],
+      "rejected": {
+        "job_id": "af738e71f9964fd592123bcc0ed14b4f",
+        "status": "failed",
+        "dangling": {
+          "kind": "material",
+          "id": 10,
+          "keyword": "*PART",
+          "file": "bolted_connection_a.k",
+          "line": 153,
+          "field": "mid",
+          "row": 10
+        }
+      }
+    },
+    {
+      "build": "412",
+      "profile": "full",
+      "version": "4.12.0.1",
+      "check": [
+        {
+          "job": "80028a0457884eb0b59c2d1958aafcbb",
+          "save": "5feb81cdae1d4f7da365ede5aa205ac9",
+          "started": "2026-12-27T10:48:14.152120+00:00",
+          "ended": "2026-12-27T10:48:20.977883+00:00",
+          "pid": 656,
+          "manifest": "15c750ce4c6749848b90048f476c869e0f8c83851ab887b5fbeca1517bf921b2",
+          "engine": "unverified",
+          "raw_reopen": false,
+          "source": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "f87433e584004104921bfc341a22f56c",
+          "save": "5feb81cdae1d4f7da365ede5aa205ac9",
+          "started": "2026-12-27T10:48:21.061594+00:00",
+          "ended": "2026-12-27T10:48:22.948191+00:00",
+          "pid": 30760,
+          "manifest": "9a01a04866bc82e10f252dd5745c721940f0396e6a7b7d86c864227540e948aa",
+          "engine": "unverified",
+          "raw_reopen": true,
+          "source": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "5bef358e9d1044f5bd836d99beb94a2e",
+          "save": "188d6581a24b4cb79fb46d6daa073874",
+          "started": "2026-12-27T10:48:23.806613+00:00",
+          "ended": "2026-12-27T10:48:26.016462+00:00",
+          "pid": 25688,
+          "manifest": "a71a6f176e1663a4af14cb88874d1396f63e9d1d74390ffdd60f2b581abd3688",
+          "engine": "unverified",
+          "raw_reopen": false,
+          "source": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "0b0c2416ada14e75bc56aa9a46d2eb76",
+          "save": "188d6581a24b4cb79fb46d6daa073874",
+          "started": "2026-12-27T10:48:26.104152+00:00",
+          "ended": "2026-12-27T10:48:28.981781+00:00",
+          "pid": 32636,
+          "manifest": "d2bd61db9793a07f131161e499921eea189a1e8b367f3f01b8cbecd857b2d344",
+          "engine": "unverified",
+          "raw_reopen": true,
+          "source": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        }
+      ],
+      "exe_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "raw_report": "3f9d815a98368ae0e9b38d9d2562f99570b8caf786016d4de80cbbda81eafbca",
+      "edits": [
+        "795b5bf473b24448bc9fa2f137885c5c",
+        "c7f404d5722a44d5b92ea575a88ad68c",
+        "7fde4a44bafc4e1897935c215179f374"
+      ],
+      "rejected": {
+        "job_id": "5d5764c3346d4d188603e5f0a7bdba74",
+        "status": "failed",
+        "dangling": {
+          "kind": "material",
+          "id": 10,
+          "keyword": "*PART",
+          "file": "bolted_connection_a.k",
+          "line": 153,
+          "field": "mid",
+          "row": 10
+        }
+      }
+    },
+    {
+      "build": "414",
+      "profile": "compact",
+      "version": "4.14.0.1",
+      "check": [
+        {
+          "job": "2109023c259e4c098e2ffb7ca533c901",
+          "save": "ff7f9021d7ce49e2b7e6c114c402c299",
+          "started": "2026-12-27T10:49:04.557012+00:00",
+          "ended": "2026-12-27T10:49:08.714676+00:00",
+          "pid": 6848,
+          "manifest": "6fc254f3291ba6009526cf8657408df8510033af8bc2ce4a44598a7f19a50f46",
+          "engine": "unverified",
+          "raw_reopen": false,
+          "source": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "375e32c7f42d41da820c9d2c7fc05221",
+          "save": "ff7f9021d7ce49e2b7e6c114c402c299",
+          "started": "2026-12-27T10:49:08.821193+00:00",
+          "ended": "2026-12-27T10:49:13.849634+00:00",
+          "pid": 13340,
+          "manifest": "666589c06ca43ce927295962c15444e362b16b9351eec2a0d1f6f71fbfb0a078",
+          "engine": "unverified",
+          "raw_reopen": true,
+          "source": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "a87d388b2c4a4774840a9f943f057998",
+          "save": "879d3581332f40c59310ae61514b875d",
+          "started": "2026-12-27T10:49:14.528078+00:00",
+          "ended": "2026-12-27T10:49:18.518751+00:00",
+          "pid": 27728,
+          "manifest": "62383bba7b89ed7ed8dae08b749ab1217ccea157c4e065f948babfa8be614251",
+          "engine": "unverified",
+          "raw_reopen": false,
+          "source": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "3fb1e6f2787a49e9b30935dffdc9e920",
+          "save": "879d3581332f40c59310ae61514b875d",
+          "started": "2026-12-27T10:49:18.612004+00:00",
+          "ended": "2026-12-27T10:49:22.666811+00:00",
+          "pid": 28600,
+          "manifest": "033ea8fed9f4847c9b8b27c4716a756b93466d6f814baf50d4535a9c170f03ae",
+          "engine": "unverified",
+          "raw_reopen": true,
+          "source": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+          "inventory": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ]
+        }
+      ],
+      "exe_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "raw_report": "4472c0a820a035294dbe5f0e694d24b39c05f1bcec46cd99ad360584c929e36a",
+      "edits": [
+        "64dcabfb55a64ec49613b04dfaed2f26",
+        "a3776a81dbde46439f2fadd298526a67",
+        "ab25b732d3d84c6999cb959a7a70de05"
+      ],
+      "rejected": {
+        "job_id": "99632866398b454bab3a7d4d1a3bf918",
+        "status": "failed",
+        "dangling": {
+          "kind": "material",
+          "id": 10,
+          "keyword": "*PART",
+          "file": "bolted_connection_a.k",
+          "line": 153,
+          "field": "mid",
+          "row": 10
+        }
+      }
+    }
+  ]
+}
