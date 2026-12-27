@@ -43,6 +43,9 @@ def _read(service, path, part):
                  and not deck.references(True).dangling(), "Unresolved reference or input changed")
         _require(all(block.name == "*ELEMENT_SOLID" for block in deck.blocks("*ELEMENT_*")),
                  "Correction only supports plain solid elements")
+        _require(not deck.blocks("*CONSTRAINED_*"), "Part isolation cannot be verified with constrained motions")
+        contact_check._model_contact(deck, contact_check.FAMILIES[recipe], part, sides["master_part"],
+                                     allow_trailing_defaults=True)
         ids, xyz = geometry.nodes(deck)
         eids, parts, cells = geometry.elements(deck, "*ELEMENT_SOLID", 8)
         _require(len(set(ids)) == len(ids) and len(set(eids)) == len(eids) and np.isfinite(xyz).all()
@@ -103,6 +106,14 @@ def _inspect(service, path, ident, recipe, sides, native, output):
     atomic_json(output, job.model_dump(mode="json"))
     _require(job.execution_accepted and job.operation == "check_model" and job.data["read_only"]
              and fingerprint(path) == ident, "Contact inspection failed or input changed")
+    # Contact findings themselves are expected before translation. Check the
+    # structural audit separately, even when a near-field search was partial.
+    refs, quality = job.data["references"], job.data["quality"]
+    _require(job.data["mesh_checked"] is True and job.data["errors"] == [] and job.data["unchecked"] == []
+             and refs["unverified"] == [] and refs["unverified_kinds"] == []
+             and not refs["unchecked_blocks"] and not quality["unchecked_mesh_blocks"]
+             and quality["quality_coverage"]["complete"] is True and quality["ok"] is True,
+             "Model contains errors or incomplete mesh or reference checks")
     geo = job.data["contact_geometry"]
     _require(geo["coverage"]["total_contacts"] == 1, "Expected one contact geometry result")
     evaluated, unchecked = geo["evaluated"], geo["not_checked"]
@@ -177,6 +188,10 @@ def correct(service, model, edit):
         info["before"] = before
         verify_originals()
         _require(before.get("native_count", before["host_a_to_b"] + before["host_b_to_a"]) > 0, "No initial penetration to correct")
+        mask = topology[-1]
+        expected = xyz[mask] + vector
+        _require(np.isfinite(expected).all() and np.any(expected != xyz[mask], axis=1).all(),
+                 "Translation is below coordinate precision or outside the numeric range")
         move = dict(op="transform_nodes", translate=vector, selector=dict(
             entity_type="node", predicate=dict(kind="parts", ids=[part])))
         changed = JobResult.model_validate(service.mesh_ops(str(backup), [move]))
@@ -189,11 +204,12 @@ def correct(service, model, edit):
                  and candidate.is_relative_to(service.jobs.root / changed.job_id / "deck")
                  and candidate.stat().st_nlink == 1, "Unexpected translated deck")
         updated, target, contact, after_topology, coords = _read(service, candidate, part)
-        _require(target == recipe and sides == contact and updated["sha256"] == artifact.sha256 != saved["sha256"]
+        _require(target == recipe and sides == contact and updated["sha256"] == artifact.sha256
                  and all(np.array_equal(a, b) for a, b in zip(topology, after_topology, strict=True)),
                  "Contact identity or connectivity changed")
-        mask = topology[-1]
-        error = float(np.abs(coords[mask] - (xyz[mask] + vector)).max())
+        _require(np.any(coords[mask] != xyz[mask], axis=1).all(),
+                 "Translation is below the saved coordinate precision")
+        error = float(np.abs((coords[mask] - xyz[mask]) - vector).max())
         _require(math.isfinite(error) and error <= tolerance and np.array_equal(coords[~mask], xyz[~mask]),
                  "Candidate coordinates differ from the requested rigid translation")
         after = _inspect(service, candidate, updated, recipe, sides, native, directory / "after.json")
