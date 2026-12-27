@@ -834,8 +834,7 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
     for kind in sorted({e["kind"] for e in joint_report["errors"]}):
         found = [e for e in joint_report["errors"] if e["kind"] == kind]
         errors.append({"kind": kind, "count": len(found), "sample": found[:20], "message": found[0]["message"]})
-    warnings += [f"{w.get('keyword', 'joints')} ({w.get('file', '')}:{w.get('line', '')}): {w['message']}"
-                 for w in joint_report["warnings"][:50]]
+    warnings.extend(joint_checks.warning_text(w) for w in joint_report["warnings"][:50])
     for short in solver_rules.short_motion_curves(deck):
         warnings.append(f"{short['keyword']} ({short['file']}:{short['line']}) uses curve {short['lcid']}, which ends "
                         f"at {short['curve_end']:g} but the motion is active until {short['active_until']:g}; past "

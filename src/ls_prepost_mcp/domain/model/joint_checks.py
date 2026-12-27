@@ -82,6 +82,16 @@ class RigidBodies:
     element_parts: set[int] = field(default_factory=set)  # every part an element refers to
     merged: set[int] = field(default_factory=set)  # parts merged into another by *CONSTRAINED_RIGID_BODIES
     unverified: list[str] = field(default_factory=list)
+    # Keep original membership only for bodies participating in an actual merge.
+    merge_members: dict[Body, list[set[int]]] = field(default_factory=dict)
+
+    def joined_by_merge(self, body: Body, side_a: list[int], side_b: list[int]) -> bool:
+        groups = self.merge_members.get(body, ())
+        if not groups or not side_a or not side_b:
+            return False
+        first = {i for i, group in enumerate(groups) if group.issuperset(side_a)}
+        second = {i for i, group in enumerate(groups) if group.issuperset(side_b)}
+        return bool(first and second and first.isdisjoint(second))
 
     def of(self, node: int) -> set[Body]:
         return self.owner.get(node, set())
@@ -244,9 +254,13 @@ def rigid_bodies(deck: KeywordDeck, *, read_only: bool = False) -> RigidBodies:
             body = leader[body]
         return body
 
+    merged_roots = {lead(body) for body in leader}
     for body, ids in members.items():
+        owner = lead(body)
+        if owner in merged_roots:
+            found.merge_members.setdefault(owner, []).append(ids)
         for node in ids:
-            found.owner.setdefault(int(node), set()).add(lead(body))
+            found.owner.setdefault(int(node), set()).add(owner)
     return found
 
 
@@ -474,7 +488,7 @@ def _sides(bodies: RigidBodies, a_nodes: list[int], b_nodes: list[int], site: di
     pick = lambda group: sorted(group)[0] if len(group) == 1 else sorted(group)  # noqa: E731
     if a & b:
         same = sorted(a & b)[0]
-        merged = bool(bodies.merged) and same[0] == "part"
+        merged = bodies.joined_by_merge(same, a_nodes, b_nodes)
         return pick(a), pick(b), ("warnings", {
             **site, "kind": "joint_same_body", "body": same,
             "message": "both sides belong to the same rigid body" + (" (parts merged by *CONSTRAINED_RIGID_BODIES)"
@@ -525,5 +539,17 @@ def _overconstrained(pairs: dict, position: dict) -> list[dict]:
     return found
 
 
+def warning_text(warning: dict) -> str:
+    """Identify individual cards even when a conflict spans several keywords or files."""
+    sites = warning.get("joints") or [warning]
+    locations = []
+    for site in sites[:20]:
+        jid = f" JID {site['jid']}" if site.get("jid") is not None else ""
+        locations.append(f"{site['keyword']}{jid} ({site['file']}:{site['line']})")
+    if len(sites) > 20:
+        locations.append(f"{len(sites) - 20} more joints")
+    return f"{', '.join(locations)}: {warning['message']}"
+
+
 __all__ = ["FREE", "MOTOR_LAG", "RULES", "RigidBodies", "check_joints", "existing_joint_ids", "joint_instances",
-           "joint_kind", "node_set_blocks", "rigid_bodies", "uses_lagrange"]
+           "joint_kind", "node_set_blocks", "rigid_bodies", "uses_lagrange", "warning_text"]

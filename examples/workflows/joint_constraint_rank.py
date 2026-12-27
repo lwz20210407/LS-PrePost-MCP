@@ -188,10 +188,7 @@ def compare(raw, report):
             and combined["not_checked"] == report["not_checked"][:20], "Joint identity differs from MCP")
     errors = report["errors"]
     require(data["ok"] is (not data["errors"]), "Contradictory MCP error indicator")
-    expected_warnings = Counter(
-        f"{w.get('keyword', 'joints')} ({w.get('file', '')}:{w.get('line', '')}): {w['message']}"
-        for w in report["warnings"][:50]
-    )
+    expected_warnings = Counter(joint_checks.warning_text(w) for w in report["warnings"][:50])
     require(not (expected_warnings - Counter(data["warnings"])), "Missing MCP joint diagnostic")
     categories = {item["kind"] for item in data["errors"] if item["kind"].startswith(("joint_", "universal_"))}
     require(categories == {e["kind"] for e in errors}, "Joint error categories differ from MCP")

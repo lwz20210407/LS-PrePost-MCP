@@ -195,3 +195,27 @@ def test_add_joint_through_edit_deck_and_check_deck(tmp_path: Path) -> None:
     failed = edit_deck(str(path), [{"op": "add_joint", "kind": "revolute", "a": {"part": 1}, "b": {"part": 9},
                                     "origin": [0, 0, 0], "axis": [0, 1, 0]}], output_dir=str(tmp_path / "bad"))
     assert failed["status"] == "failed" and not failed.get("written")
+
+
+@pytest.mark.parametrize("leader,dependent", [(2, 3), (1, 2)])
+def test_same_body_is_not_attributed_to_an_unrelated_merge(tmp_path, leader, dependent):
+    pts = _nodes((301, (0, 0, 0)), (302, (0, 0, 0)), (303, (0, 0, 0)), (304, (0, 40, 0)),
+                 (305, (1, 0, 0)), (306, (1, 0, 0)))
+    merge = "*CONSTRAINED_RIGID_BODIES\n" + _row(leader, dependent) + "\n"
+    _joint_deck(tmp_path, pts, JOINT.format(kind="SPHERICAL", nodes=_row(301, 303)), merge)
+    report = check_deck(str(tmp_path / "joints.k"), include_mesh=False)
+    warning, = [row for row in report["warnings"] if "same rigid body" in row]
+    assert "merged by" not in warning
+
+
+def test_multiple_joint_warning_identifies_both_sources(tmp_path):
+    pts = _nodes((301, (0, 0, 0)), (302, (0, 0, 0)), (303, (0, 40, 0)), (304, (0, 40, 0)),
+                 (305, (40, 0, 0)), (306, (40, 0, 0)))
+    joints = ("*CONSTRAINED_JOINT_REVOLUTE_ID\n        71    first\n" + _row(301, 302, 303, 304) + "\n"
+              "        92   second\n" + _row(301, 302, 305, 306) + "\n")
+    _joint_deck(tmp_path, pts, joints)
+    report = check_deck(str(tmp_path / "joints.k"), include_mesh=False)
+    warning, = [row for row in report["warnings"] if "relative DOF" in row]
+    for site in report["joints"]["summary"]:
+        assert f"JID {site['jid']}" in warning and f"joints.k:{site['line']}" in warning
+    assert "(:)" not in warning and "JID 71" in warning and "JID 92" in warning
