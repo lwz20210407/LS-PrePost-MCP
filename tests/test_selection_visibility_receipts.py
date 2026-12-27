@@ -12,6 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / "docs/decisions/evidence/g03-selection-visibility/observations.json"
 DATA = json.loads(FILE.read_bytes())
 RUNS = DATA["runs"]
+REPLAY_FILE = ROOT / "docs/decisions/evidence/g03-selection-visibility-replay/observations.json"
+REPLAY = json.loads(REPLAY_FILE.read_bytes())
+FRESH = REPLAY["runs"]
+ALL_RUNS = RUNS + FRESH
 SHELLS = [101, 102, 103, 104, 105, 106]
 HIDDEN = {102, 103, 106}
 SELECTED = {
@@ -44,29 +48,48 @@ def test_413_build_source_changes_and_separate_closed_sessions():
         "tests/test_selection_visibility_native.py", "examples/workflows/selection_visibility.py"}
     assert {k for k in middle if middle[k] != last[k]} == {
         "src/ls_prepost_mcp/engine/session.py", "src/ls_prepost_mcp/native/versions.py"}
-    for name, token in last.items():
+    fresh = REPLAY_FILE.read_bytes()
+    assert h(fresh.replace(b"\r\n", b"\n")) == "498a79bf426fd58d0ef3d4f2d6491db3c944132b20ceced8d8a4f1afac1aa855"
+    assert not re.search(rb"[A-Za-z]:[\\/]|\\\\|/Users/|/home/", fresh)
+    assert REPLAY["prior_sha256_lf"] == h(raw.replace(b"\r\n", b"\n"))
+    assert REPLAY["schema"] == 2 and REPLAY["task"] == "G03"
+    assert REPLAY["solver"] is False and REPLAY["acceptance_changed"] is False
+    source, = REPLAY["sources"]
+    assert source["head"] == "2a91a89bf9e564de1b195dd596504977e2ff23c8"
+    assert source["tree"] == "bd1e41974920e775540117d5e71dfe08d2fd0cd9"
+    assert source["snapshot"] == "73fee832ebf9d0da33d45e742324b205d192739b3e9d9381b0d41f87367272bd"
+    assert source["source_files"] == 1202
+    current = source["modules_sha256_lf"]
+    assert last.keys() == current.keys()
+    changed = "src/ls_prepost_mcp/sessions.py"
+    assert {name for name in last if last[name] != current[name]} == {changed}
+    assert last[changed] == "3efa073e68a257564272e73f7686794dccaa9085d073edff99eadbdee3d4e0c3"
+    assert current[changed] == "03051d1097a07393307904a9e85f824e582eb59f2081cd2021da0256a797b91a"
+    for name, token in current.items():
         assert token == h((ROOT / name).read_bytes().replace(b"\r\n", b"\n"))
     assert [r["source_index"] for r in RUNS] == [0, 1, 1, 2]
     assert [r["status"] for r in RUNS] == ["failed", "passed", "failed", "passed"]
     assert [r["profile"] for r in RUNS] == ["full", "full", "compact", "compact"]
-    assert len({r["configuration_sha256"] for r in RUNS}) == 1
-    assert all(len({r[k] for r in RUNS}) == 4 for k in ("private_desktop_sha256", "session", "runner_sha256"))
-    assert {r["executable_sha256"] for r in RUNS} == {
+    assert [r["source_index"] for r in FRESH] == [0, 0]
+    assert [r["status"] for r in FRESH] == ["passed", "passed"]
+    assert [r["profile"] for r in FRESH] == ["full", "compact"]
+    assert len({r["configuration_sha256"] for r in ALL_RUNS}) == 1
+    assert all(len({r[k] for r in ALL_RUNS}) == 6 for k in ("private_desktop_sha256", "session", "runner_sha256"))
+    assert {r["executable_sha256"] for r in ALL_RUNS} == {
         "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414"}
-    for r in RUNS:
+    for r in ALL_RUNS:
         assert r["private_desktop"] and r["closed"] and r["configuration_source_unchanged"]
         assert r["process_pid"] > 0 and r["duration_seconds"] > 0
         assert r["version"] == "4.13" and r["file_version"] == r["fixed_file_version"] == "4.13.0.1"
         assert r["pytest_case"].endswith("::test_selection_keeps_blank_and_hidden_part_in_private_gui[" +
                                           r["profile"] + "]")
-    jobs = [j["job"] for r in RUNS for j in r["native_requests"]]
-    assert len(jobs) == len(set(jobs)) == 16 + 37 + 2 + 37
+    jobs = [j["job"] for r in ALL_RUNS for j in r["native_requests"]]
+    assert len(jobs) == len(set(jobs)) == 16 + 37 + 2 + 37 + 2 * 37
 
 
 def test_embedded_selection_does_not_reveal_blank_shell_or_hidden_part():
-    full, compact = RUNS[1::2]
-    assert full["mesh_sha256"] == compact["mesh_sha256"]
-    for run in (full, compact):
+    for run in RUNS[1::2] + FRESH:
+        assert run["mesh_sha256"] == RUNS[1]["mesh_sha256"]
         assert run["host_query"]["model_sha256"] == h(workflow.fixture())
         assert run["host_query"]["selected_ids"] == SELECTED["disk"]
         assert run["readback_order"] == SHELLS and run["current_state"] == 1
@@ -85,6 +108,25 @@ def test_embedded_selection_does_not_reveal_blank_shell_or_hidden_part():
             assert item["job"] == operations[name]["job"]
             assert expected == measured[name + "-baseline"] == measured[name] == item["visibility_sha256"]
             assert item["command_sha256"] == operations[name]["command_sha256"]
+
+
+def test_ready_notification_and_repeated_workflow_observations():
+    native = {j["job"] for r in ALL_RUNS for j in r["native_requests"]}
+    host = {r["host_query"]["job"] for r in RUNS[1::2] + FRESH}
+    assert len(host) == 4 and host.isdisjoint(native)
+    assert set(REPLAY["scripts"]) == {"ledger.py", "ref.py", "visibility35.py"}
+    for key in ("ready_sha256", "initialize_sha256", "capture_sha256"):
+        assert len({r[key] for r in FRESH}) == 2
+        assert all(re.fullmatch("[0-9a-f]{64}", r[key]) for r in FRESH)
+    for old, new in zip(RUNS[1::2], FRESH, strict=True):
+        assert new["ready_pending"] is False
+        ready = json.dumps({"session_id": new["session"], "pid": new["process_pid"]})
+        assert h(ready.encode("ascii")) == new["ready_sha256"]
+        for a, b in zip(old["native_requests"], new["native_requests"], strict=True):
+            assert (a["step"], a["action"]) == (b["step"], b["action"])
+            assert a.get("visibility_sha256") == b.get("visibility_sha256")
+            assert a["command_sha256"] != b["command_sha256"]
+            assert a["reply_sha256"] != b["reply_sha256"]
 
 
 def test_historical_client_argument_and_completion_read_failures_are_not_passes():
