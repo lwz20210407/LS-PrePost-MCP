@@ -6,11 +6,11 @@
 
 | 模块 | 条件总数 | 已验收功能的条件 | 其余功能中证据齐备 | 部分证据 | 缺证据 | 条件证据覆盖 |
 |---|---:|---:|---:|---:|---:|---:|
-| M1 | 29 | 16 | 10 | 3 | 0 | 26/29（89.7%） |
-| M2 | 37 | 6 | 19 | 12 | 0 | 25/37（67.6%） |
-| M3 | 47 | 0 | 26 | 19 | 2 | 26/47（55.3%） |
+| M1 | 29 | 16 | 11 | 2 | 0 | 27/29（93.1%） |
+| M2 | 37 | 6 | 20 | 11 | 0 | 26/37（70.3%） |
+| M3 | 47 | 0 | 29 | 16 | 2 | 29/47（61.7%） |
 | M4 | 8 | 0 | 3 | 5 | 0 | 3/8（37.5%） |
-| 整体 | 121 | 22 | 58 | 39 | 2 | 80/121（66.1%） |
+| 整体 | 121 | 22 | 63 | 34 | 2 | 85/121（70.2%） |
 
 ## 独立评审与开发自测
 
@@ -18,7 +18,7 @@
 
 ## 优先复核的功能
 
-本轮各条条件均能定位到证据的未验收功能有 A08、A10、Q01、Q07、Q12、P05、P10、P11。应优先复核这些功能的实际入口、失败反例和原生作业记录，按[路线图](../../../ROADMAP.md)完成独立评审及正式登记。
+本轮各条条件均能定位到证据的未验收功能有 A08、A10、Q01、Q07、Q12、P05、P06、P10、P11、G03。应优先复核这些功能的实际入口、失败反例和原生作业记录，按[路线图](../../../ROADMAP.md)完成独立评审及正式登记。
 
 | 候选功能 | 评审时建议抽查 | 适用范围与保留的例外 |
 |---|---|---|
@@ -30,6 +30,8 @@
 | Q07 曲线处理 | [原生滤波](../q07-version-selection-refresh/report.md)、[11 组拉伸试验](../q07-fair-train/report.md) | 分别核对滤波采样率、应力应变公式与单位，真应力换算止于首个峰值 |
 | P05 载荷与边界 | [九类卡片](../include-transform-source-refresh/p05-boundary-contact-parts/report.md)、[曲线引用](../p05-plate-loads/report.md) | 抽查 4.10 的墙体和集合写出差异，复核手写预期与装载单位 |
 | P10 控制与输出 | [输出配方](../p10-ascii-native/report.md)、[双版原生重开](../include-transform-source-refresh/p10-control-contact-parts/report.md) | 核验关键字插入、34 种 ASCII 库的适用范围及必填参数拒绝 |
+| P06 接触检查 | [显式修正](../p06-explicit-correction/report.md)及[接触端点](../p06-contact-endpoints/report.md) | 复查未改写输入、修正前备份、穿透消除与零穿透基准 |
+| G03 选择 | [特征角传播](../g03-feature-predicate/report.md)、[编辑与读取](../g03-feature-predicate-edit/report.md)及[宏拾取](../g03-native-shell-pick/report.md) | 核查返回的实体编号、缺失属性与实际拾取是否一致，避免把选区为空当作成功 |
 
 下表中的链接指向实测报告、原始记录或断言。部分证据与缺证据行的链接供核对缺口。原表允许后续版本补齐的事项仍保留在分母中。
 
@@ -75,9 +77,9 @@
 
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
-| A05.1 | 用户 .mac 文件（含 \*macro begin/end、parameter 默认值、&name / &{name}、多宏块）在 batch 与 session 各运行一次 | [部分证据](../a05-public-replay/report.md) | 公开单块宏及按名展开的 CFile 已回放，尚未用同一多块 .mac 证明原生 Macro/Exec 在批处理和会话各完成一次。 |
+| A05.1 | 用户 .mac 文件（含 \*macro begin/end、parameter 默认值、&name / &{name}、多宏块）在 batch 与 session 各运行一次 | [证据齐备](../a05-mcp-contexts/report.md) | 4.13 读取同一双块 .mac，按名选 Inspect。批处理默认值和会话覆盖值的测距与另存模型均已复核。使用命令解释器，未测整文件 Macro/Exec。 |
 | A05.2 | 字符串与数值参数；表达式默认值按 LSPP 语义求值或明确拒绝 | [证据齐备](../../../../tests/test_native_macro_parameters.py) | 支持受限字符串、数值、两种引用，拒绝表达式默认值、不精确数值和危险插值。 |
-| A05.3 | (n/e/p) 拾取参数可由 Selector 结果绑定（拾取绑定验收随 G03 在 M3 完成） | [部分证据](../a05-macro-picks/report.md) | Selector 结果可绑定单一节点、壳或实体单元和零件，已有原生 ID 读回，联动验收依赖的 G03 仍未完成。 |
+| A05.3 | (n/e/p) 拾取参数可由 Selector 结果绑定（拾取绑定验收随 G03 在 M3 完成） | [部分证据](../a05-macro-picks/report.md) | 节点、单元和部件均有拾取读回，另有 G03.4 的两次原生壳单元拾取。联动验收仍待 G03 通过。 |
 | A05.4 | 不支持的语法（如 interactive 暂停）明确拒绝并给出行号，不静默删除 | [证据齐备](../../../../tests/test_native_macros.py) | 交互暂停、未解析引用和多块中的不支持语法均明确报原行号，准备阶段拒绝残缺内容。 |
 | A05.5 | 课程 / 教程中至少 5 个真实宏样例跑通 | [部分证据](../a05-public-replay/report.md) | 有可追溯的公开单块宏与教程转录实测，尚无五份真实课程或教程宏全部跑通的记录。 |
 
@@ -147,7 +149,7 @@
 
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
-| Q06.1 | GLSTAT、MATSUM、RCFORC、SECFORC、NODOUT、ELOUT、SLEOUT、NODFOR、SPCFORC、RBDOUT、NCFORC、DEFORC 各一个用例 | [部分证据](../../../../tests/test_results_target_tools.py) | 十二库有合成 LSDA 读测，真实案例尚缺 NODFOR，RBDOUT 仅有特定原生 CSV 读测。 |
+| Q06.1 | GLSTAT、MATSUM、RCFORC、SECFORC、NODOUT、ELOUT、SLEOUT、NODFOR、SPCFORC、RBDOUT、NCFORC、DEFORC 各一个用例 | [证据齐备](../q06-database-index/report.md) | 已逐库核对七种 Bolt B 输出、三种五版历史输出和蜂窝压溃的两种 ASCII 输出。每库至少一个用例，原生和主机范围分别标注。 |
 | Q06.2 | 按名称指定分量（不用 UI 编号）；返回单位与原始列名 | [证据齐备](../../../../tests/test_results_target_tools.py) | 按分量名请求并逐项核验原始列名、声明单位、实体编号和导出表头。 |
 | Q06.3 | MPP 分片 binout 合并后与单机结果一致（corpus:mpp_binout） | [部分证据](../q06-profile-binout/report.md) | 已核验公开四分片读取，仍缺 corpus:mpp_binout 同工况单机求解原件供等价比对。 |
 | Q06.4 | LSPP 与 LASSO 结果一致（容差内） | [部分证据](../q06-native-binout/report.md) | 已登记多库原生逐值对照，部分旧版 ELOUT、RCFORC、SPCFORC 拒绝，十二库尚未完整覆盖。 |
@@ -196,7 +198,7 @@
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
 | G04.1 | 节点 / 单元 / Part 的 ID、坐标、连接、所属 Part / 材料、指定状态的结果值 | [部分证据](../g04-paired-identify/report.md) | 显式配对可取几何、连接、部件、声明材料及状态应力，独立 d3plot 缺材料身份，尚未覆盖全部节点、单元和 Part 链路。 |
-| G04.2 | 结果值与 Q03 同一量一致 | [证据齐备](../g04-paired-identify/report.md) | 同状态同一存活单元的 Mises 与 Q03 全六分量 CSV 独立复算相对误差不超过 1e-12。 |
+| G04.2 | 结果值与 Q03 同一量一致 | [证据齐备](../g04-feature-predicate/geometry-replay.json) | 六组结果的实体查询与 14 次 Q03 核查在 2,854 个同点数值上一致。模型属性缺失不补值。 |
 
 ## M3 前处理任务包
 
@@ -235,7 +237,7 @@
 | P04.1 | 节点 / 单元 / Part / Segment 集合可由 Selector（ID、Part、盒、球、平面、外表面）生成 | [证据齐备](../p04-026-surface-sets/report.md) | 六类选择条件在 026 上生成节点、实体、部件和 Segment 集，906 直接使用外表面方向筛选。 |
 | P04.2 | 集合成员与 Selector 独立计算结果逐 ID 一致 | [证据齐备](../p04-026-surface-sets/report.md) | 六个集合均在编辑副本与两版重导出件按独立网格布局逐 ID 对照。 |
 | P04.3 | Segment 法向与指定方向一致（随机抽 20 个 segment 核对） | [证据齐备](../p04-026-surface-sets/report.md) | 25 面全量法向正确，另以种子 20261227 从有序摘要对应的两组各抽 20 面复算法向均为 +Z。 |
-| P04.4 | 保存重开后集合 ID、成员、顺序保持 | [部分证据](../p04-026-surface-sets/report.md) | 4.13 与 4.14 列表及 Segment 集 SID 和成员顺序保持，集合标题重排且另有 ADD 顺序不一致反例。 |
+| P04.4 | 保存重开后集合 ID、成员、顺序保持 | [部分证据](../p04-ordered-node-snapshot/report.md) | 显式 LIST 保存重开保持用户指定顺序。ADD 在首次读入时已经重排，保留原反例，不能保证任意定义都保持顺序。 |
 
 ### P05 边界条件与载荷
 
@@ -252,7 +254,7 @@
 | P06.1 | AUTOMATIC_SURFACE_TO_SURFACE、AUTOMATIC_SINGLE_SURFACE、ERODING_SURFACE_TO_SURFACE、TIED_SURFACE_TO_SURFACE_OFFSET、AUTOMATIC_NODES_TO_SURFACE 各一个配方 | [证据齐备](../../../../tests/test_keyword_engine_properties.py) | 五种指定创建配方逐一核对 CID、物理参数与零悬空引用，另有五份逐字节输出对照。 |
 | P06.2 | 主从面可用 Part / Part 集 / Segment 集指定，引用检查通过 | [证据齐备](../p06-contact-endpoints/report.md) | 五版检查覆盖 Part、Part 集与 Segment 集双侧引用，主机检查对应实体及集合。 |
 | P06.3 | 原生 Contact Check 报告初始穿透：节点 ID、穿透量；人为制造穿透的语料能被检出，无穿透语料报告 0 | [证据齐备](../p06-contact-endpoints/report.md) | 五版两种入口对照间隙和穿透模型，间隙为零，穿透复核节点 ID、向量和最大深度。 |
-| P06.4 | 不自动修复；修复动作需显式调用并保留修复前副本 | [部分证据](../p06-contact-window/report.md) | 检查保持输入不变，显式平移保留副本，尚缺专门消除穿透后复查并核对修复前副本的闭环。 |
+| P06.4 | 不自动修复；修复动作需显式调用并保留修复前副本 | [证据齐备](../p06-explicit-correction/report.md) | 显式平移前保存副本。4.13、4.14 核对原件不变，修正前 10 个穿透点，重查为 0。 |
 
 ### P08 网格编辑
 
@@ -301,10 +303,10 @@
 
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
-| G03.1 | Selector 支持 ID、Part、集合、盒、球、平面、外表面、特征角传播、布尔组合 | [部分证据](../../../../examples/workflows/feature_angle_states.py) | 八种选择条件可通过 MCP 组合。特征角目前由客户端传播为 ID，通用 Selector 仍缺直接传播入口。 |
-| G03.2 | 参考坐标与指定状态的变形坐标两种模式 | [证据齐备](../g03-part-scope/report.md) | 三份配对网格复验参考态和指定变形态，含壳片进入及原选区变空两个对照。 |
-| G03.3 | 同一 Selector 在 keyword 与 d3plot 上解析结果一致（同一网格） | [证据齐备](../g03-part-scope/report.md) | full 与 compact 的同网格关键字和 d3plot 逐 ID 复核，配对失败拒绝。 |
-| G03.4 | 选择结果可直接被 P04 / P08 / Q03 / Q05 / A05 使用 | [部分证据](../g03-feature-angle-edit-part-scope/report.md) | 已有现行 P04、P08、Q03、Q05 记录。A05 仅完成准备，还需原生执行及用户编号读回。 |
+| G03.1 | Selector 支持 ID、Part、集合、盒、球、平面、外表面、特征角传播、布尔组合 | [证据齐备](../g03-feature-predicate/report.md) | 两种 MCP 入口直接传入特征角谓词，在共边线性壳上传播。36 个作业按实际选择 ID 核对。材料或截面缺失仍返回 partial。 |
+| G03.2 | 参考坐标与指定状态的变形坐标两种模式 | [证据齐备](../g03-feature-predicate/report.md) | 三份配对网格复验参考态和指定变形态，包含壳片进入与选区变空。 |
+| G03.3 | 同一 Selector 在 keyword 与 d3plot 上解析结果一致（同一网格） | [证据齐备](../g03-feature-predicate/report.md) | full 与 compact 对照同网格的关键字和 d3plot 实体编号。错误配对和无效种子均拒绝。 |
+| G03.4 | 选择结果可直接被 P04 / P08 / Q03 / Q05 / A05 使用 | [证据齐备](../g03-native-shell-pick/report.md) | P04 建集、P08 平移、Q03 读取与 Q05 时程均已联测。A05 在 4.13 用 Bolt B 和 HAT 读回壳编号 200000 与 1000001。 |
 | G03.5 | 选择操作不改变显隐状态（回归：pall 会重置 blank 的已知坑） | [证据齐备](../g03-selection-visibility/report.md) | 4.13 full、compact 各 12 次选择后逐个核对 180 个显隐标志。保留布尔参数冲突及回执文件被占用的两次早期失败。 |
 
 ## M4 自动化与发布
