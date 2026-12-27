@@ -9,7 +9,8 @@ import re
 import unicodedata
 
 NAME = r"[A-Za-z][A-Za-z0-9_]{0,63}"
-REFERENCE = re.compile(r"&(?:\{(" + NAME + r")\}|(" + NAME + r"))(?:\(([nep])\))?")
+# A bare name must end at its lexical boundary. Explicit braces allow a literal suffix.
+REFERENCE = re.compile(r"&(?:\{(" + NAME + r")\}|(" + NAME + r")(?![A-Za-z0-9_]))(?:\(([nep])\))?")
 NUMBER = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?")
 
 
@@ -77,7 +78,10 @@ def bind_line(line, values, number):
 def parse_blocks(code):
     blocks, current, start = {}, None, None
     header = ""
-    for number, line in enumerate(code.splitlines(), 1):
+    # str.splitlines() also promotes Unicode separators inside comments to new commands.
+    for number, line in enumerate(re.split(r"\r\n?|\n", code), 1):
+        if re.search(r"[\v\f\x1c-\x1e\x85\u2028\u2029]", line):
+            raise syntax_error(number, "Unsupported line break in native macro. Use CR, LF or CRLF")
         stripped = line.strip()
         if comment(line):
             if current is not None:
@@ -129,7 +133,7 @@ def compile_macro(code, parameters, macro_name=None, *, bound_picks=()):
             continue
         stripped = line.strip()
         if re.match(r"parameter(?:\s|$)", stripped, re.I):
-            match = re.fullmatch(r"parameter\s+(" + NAME + r")\s+(.+)", stripped, re.I)
+            match = re.fullmatch(r"(?i:parameter)\s+(" + NAME + r")\s+(.+)", stripped)
             if not match or saw_command:
                 raise syntax_error(number, 'Native macro defaults must be literals before commands; expressions/reassignment need explicit native review')
             key, raw = match[1], match[2]

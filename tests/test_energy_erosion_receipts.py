@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -15,16 +16,24 @@ ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / "docs/decisions/evidence/q12-ascii-erosion/observations.json"
 DATA = json.loads(FILE.read_bytes())
 CASES = DATA["cases"]
+REPLAY = FILE.with_name("replayed.json")
+CURRENT = json.loads(REPLAY.read_bytes())
 
 
 def digest(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def test_public_glstat_sources_and_unchanged_product():
+def test_public_glstat_sources_and_current_replay():
     assert digest(FILE) == "f373dabe9156f3b770195a400514e1de4550b792a178a172e7440f011dbe35dd"
     assert DATA["tree"] == "cd4ab932769eafbf6674f4cc09abb89bc15f295d"
-    for name, expected in DATA["modules_sha256_lf"].items():
+    assert digest(REPLAY) == "eb251b9346df982bba8b434ed2ae9714dd17ac06d635d6bf250ed22956284998"
+    assert CURRENT["head"] == "a4f39922f9941ded1c950ecef9f7f10bb503c3af"
+    assert CURRENT["tree"] == "0af9ed8c95a50739616dd7764bd89f04b687660f"
+    assert CURRENT["archive_sha256_lf"] == digest(FILE)
+    before, after = DATA["modules_sha256_lf"], CURRENT["modules_sha256_lf"]
+    assert before.keys() == after.keys() and {k for k in before if before[k] != after[k]} == {"energy_tools.py"}
+    for name, expected in after.items():
         assert digest(ROOT / "src/ls_prepost_mcp" / name) == expected
     assert DATA["profiles"] == ["full", "compact"]
     assert DATA["input_format"] == "ascii" and not DATA["native_check"] and not DATA["include_parts"]
@@ -35,6 +44,25 @@ def test_public_glstat_sources_and_unchanged_product():
     assert len({r["energy_csv_sha256"] for r in CASES}) == 72
     assert len({r[f"{p}_job"] for p in DATA["profiles"] for r in CASES}) == 144
     assert sum(r["states"] for r in CASES) == 37341
+
+
+def test_replay_after_adding_native_comparison_has_new_jobs_and_identical_host_output():
+    assert CURRENT["native_jobs"] == 0 and CURRENT["profiles"] == DATA["profiles"]
+    assert CURRENT["args"] == dict(include_parts=False, native_check=False, input_format="ascii",
+                                   units="as_stored", time_units="as_stored")
+    jobs = set()
+    for old, new in zip(CASES, CURRENT["cases"], strict=True):
+        assert new["source"] == old["source_sha256"] and new["csv"] == old["energy_csv_sha256"]
+        assert new["samples"] == old["states"] and new["nonzero"] == old["nonzero_total"]
+        # Every old result field except the regenerated IDs was independently reproduced.
+        fields = {k: v for k, v in old.items() if k not in ("full_job", "compact_job")}
+        encoded = (json.dumps(fields, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
+        assert new["match_sha256"] == hashlib.sha256(encoded).hexdigest()
+        for row in (old, new):
+            for key in ("full_job", "compact_job"):
+                assert re.fullmatch("[0-9a-f]{32}", row[key]) and row[key] not in jobs
+                jobs.add(row[key])
+    assert len(jobs) == 288
 
 
 def test_nonzero_eroded_internal_energy_and_zero_counterexamples_are_distinct():

@@ -25,7 +25,7 @@ def test_public_measurements_match_both_templates_and_input_coordinates():
     assert len(cases) == 6 and set(report["templates_lf"]) == recipes
     for name in recipes:
         spec, *_ = load_recipe(ROOT / name / "recipe.yaml")
-        assert set(spec.versions_verified) == versions
+        assert set(spec.versions_verified) == versions | {"4.14.0.1"}
         template = (ROOT / name / "template.scl").read_text(encoding="utf8")
         assert hashlib.sha256(template.encode()).hexdigest() == report["templates_lf"][name]
     assert {batch["version"] for batch in report["c_nographics"]} == versions
