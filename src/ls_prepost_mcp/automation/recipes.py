@@ -200,12 +200,18 @@ def _candidate_issue(path, error, requested):
 class RecipeTools:
     def find_recipe(self, query: str = "", task_id: str | None = None, channel: str | None = None, limit: StrictInt = 20,
                     include_candidates: bool = False) -> list[dict]:
-        """Find recipes by ID, keyword, task ID or language. Generated recorded_, legacy_, user-, mesh: and model: IDs/references match exactly with include_candidates. Pass the returned reference to run_recipe. An exact bundled ID query adds installed_launch_modes with c/runc evidence for the installed file_version only. A failed mode is blocked before launch. include_candidates also lists installed templates/filters and model: host keyword recipes with real parameter contracts. model: candidates provide a source-version-pinned reference, use channel=keyword/backend=keyword/L1, and make no native-version claim."""
+        """Find recipes by ID, keyword, task ID or language. Generated recorded_, legacy_, user-, contact:, mesh: and model: IDs/references match exactly with include_candidates. Pass the returned reference to run_recipe. An exact bundled ID query adds installed_launch_modes with c/runc evidence for the installed file_version only. A failed mode is blocked before launch. include_candidates also lists installed templates/filters and model: host keyword recipes with real parameter contracts. model: candidates provide a source-version-pinned reference, use channel=keyword/backend=keyword/L1, and make no native-version claim."""
         if type(limit) is not int or not 1 <= limit <= 50:
             raise ValueError("Recipe limit must be 1..50")
         if type(include_candidates) is not bool:
             raise ValueError("include_candidates must be Boolean")
         key = query.strip().casefold()
+        if key.startswith("contact:"):
+            if not include_candidates:
+                return []
+            from .contact_recipes import candidates as contact_candidates
+
+            return [row for _, row in contact_candidates(set(), task_id, channel, exact=key)][:limit]
         if key.startswith("mesh:"):
             if not include_candidates:
                 return []
@@ -267,9 +273,11 @@ class RecipeTools:
             hits.append((score,row))
         if include_candidates and not generated:
             from ..model_recipes import candidates as model_candidates
+            from .contact_recipes import candidates as contact_candidates
             from .installed_recipes import candidates
             from .mesh_recipes import candidates as mesh_candidates
 
+            hits.extend(contact_candidates(wanted, task_id, channel))
             hits.extend(mesh_candidates(wanted, task_id, channel))
             hits.extend(model_candidates(wanted, task_id, channel))
             hits.extend(candidates(self, wanted, task_id, channel))
@@ -309,10 +317,14 @@ class RecipeTools:
     def run_recipe(self, recipe: str, parameters: dict | None = None, model: str | None = None,
                    file_type: Literal["keyword", "d3plot"] = "keyword", session_id: str | None = None,
                    launch_mode: Literal["c", "runc"] = "c", review_sha256: SHA256 | None = None) -> dict:
-        """Validate and run a bundled ID, authorized YAML/JSON path, installed: reference, model: host recipe or pinned mesh: edit. mesh: requires explicit units and IDs and runs on a keyword copy. For a trusted record_to_recipe candidate, pass review_sha256 after reviewing the YAML and cfile to reject changes before execution. The digest does not cover the model or supplied parameters. Batch mode rejects an exact recorded bundled recipe failure without switching launch modes. Use a discovered model:id@hash to pin its contract; a bare model:id explicitly selects latest. model: requires explicit units/IDs and a keyword model, rejects sessions/runc/d3plot, and submits one atomic edit_keywords transaction without native execution. Installed templates take values, required units and Boolean native_check (default false); filters require a keyword model and no parameters. Return JobResult with source identity and verification scope."""
+        """Validate and run a bundled ID, authorized YAML/JSON path, installed: reference, model: host recipe or pinned mesh: or contact: edit. mesh: requires explicit units and IDs and runs on a keyword copy. For a trusted record_to_recipe candidate, pass review_sha256 after reviewing the YAML and cfile to reject changes before execution. The digest does not cover the model or supplied parameters. Batch mode rejects an exact recorded bundled recipe failure without switching launch modes. Use a discovered model:id@hash to pin its contract; a bare model:id explicitly selects latest. model: requires explicit units/IDs and a keyword model, rejects sessions/runc/d3plot, and submits one atomic edit_keywords transaction without native execution. Installed templates take values, required units and Boolean native_check (default false); filters require a keyword model and no parameters. Return JobResult with source identity and verification scope."""
         if review_sha256 is not None and (not isinstance(recipe, str) or recipe.startswith(("model:", "installed:"))
                                           or Path(recipe).suffix.lower() not in (".yaml", ".yml")):
             raise ValueError("review_sha256 requires a recorded recipe YAML path")
+        if isinstance(recipe, str) and recipe.startswith("contact:"):
+            from .contact_recipes import run as run_contact_recipe
+
+            return run_contact_recipe(self, recipe, parameters, model, file_type, session_id, launch_mode)
         if isinstance(recipe, str) and recipe.startswith("mesh:"):
             from .mesh_recipes import run as run_mesh_recipe
 
