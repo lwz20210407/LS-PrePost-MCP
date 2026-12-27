@@ -1,7 +1,9 @@
 """Check G03 direct feature-angle calls against both explicit-ID replays."""
 
+import hashlib
 import json
 import re
+import subprocess
 from itertools import product
 
 from tests.g03_part_scope_checks import (
@@ -89,8 +91,32 @@ def test_typed_predicates_are_bound_to_the_checked_shell_implementation():
     old, new = new, latest["sources"]
     assert new.keys() == old.keys()
     assert {k for k in old if old[k] != new[k]} == {"src/ls_prepost_mcp/domain/model/selectors.py"}
+    path = PID.parent / "g03-geometry-replay/direct.json"
+    assert digest(path) == "2f7d4c7fa3f1f306d815a7fabcab693e8702af172f8a163ad62d7c05b8a1a1c0"
+    geometry = json.loads(path.read_bytes())
+    assert geometry["schema"] == 1 and geometry["task"] == "G03.1"
+    assert geometry["native_executed"] is geometry["solver_executed"] is False
+    assert geometry["tree"] == "44c2ceabddab922de1da85e5093cf109f612443e"
+    assert geometry["measured_source"] == {
+        "actual_git_head": "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd",
+        "source_snapshot_sha256": "c1d1535d233ce516cdb6c4f7da41403715ca8322be6e16b8d8b1044e1c5c260e",
+        "git_diff_sha256": PID_SOURCE["git_diff_sha256"],
+        "working_tree_dirty": False,
+    }
+    assert geometry["source_before_after_equal"] and geometry["source_file_count"] == 1282
+    assert geometry["previous_sha256_lf"] == digest(PAIRED / "states.json")
+    assert geometry["paired_sha256_lf"] == digest(PID / "states.json")
+    assert re.fullmatch("[a-f0-9]{64}", geometry["script"])
+    changed = geometry["sources"]
+    assert new.keys() == changed.keys()
+    assert {k for k in new if new[k] != changed[k]} == {
+        "src/ls_prepost_mcp/domain/model/geometry.py", "src/ls_prepost_mcp/model_target_tools.py",
+    }
     for name, token in new.items():
-        assert digest(ROOT / name) == token
+        if changed[name] != token:
+            blob = subprocess.check_output(["git", "show", PID_SOURCE["actual_git_head"] + ":" + name], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == token
+        assert digest(ROOT / name) == changed[name]
 
 
 def test_each_typed_call_reproduces_prior_and_same_source_plans_without_injected_ids():
@@ -120,6 +146,13 @@ def test_each_typed_call_reproduces_prior_and_same_source_plans_without_injected
         assert row == dict(before, **{k: row[k] for k in different})
     old_ids.update(row[k] for row in latest.values() for k in ("job", "paired_job"))
     assert len(old_ids | {row[k] for row in current.values() for k in ("job", "paired_job")}) == 324
+
+    # The paired and PID state plans are reused verbatim. Every direct selector call is fresh.
+    old_ids.update(row[k] for row in current.values() for k in ("job", "paired_job"))
+    latest = _check_direct(PID.parent / "g03-geometry-replay", check_paired, check_pairs)
+    for key, row in latest.items():
+        assert row == dict(current[key], job=row["job"], receipt_sha256=row["receipt_sha256"])
+    assert len(old_ids | {row["job"] for row in latest.values()}) == 360
 
 
 def _check_direct(folder, older, latest):
