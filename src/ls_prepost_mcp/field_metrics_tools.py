@@ -10,7 +10,7 @@ from __future__ import annotations
 import math
 import sys
 from contextlib import ExitStack
-from typing import Any
+from typing import Any, Literal
 
 import numpy as np
 from pydantic import StrictBool, StrictInt
@@ -97,7 +97,7 @@ class FieldMetricsTools:
         output_format: str = "csv",
         part_ids: list[StrictInt] | None = None,
         native_check: StrictBool = False,
-        stored_point: StrictInt | None = None,
+        stored_point: StrictInt | Literal["auto"] | None = None,
         native_sampling: str = "mid",
     ) -> dict[str, Any]:
         """Extract an element field or compute stress invariants with failure masking (tasks.yaml Q04).
@@ -117,6 +117,9 @@ class FieldMetricsTools:
           means require one stored point, explicit points require numerical agreement with the native selector.
           native_sampling is the independent native mid/inner/outer or numbered selector; it is never
           inferred from stored_point. A numerical mismatch fails rather than changing either selection.
+          For shell stress, stored_point="auto" with native_check=true and native_sampling mid (default),
+          inner or outer requires exactly one matching point across all six components of every live ID.
+          Use mask=alive and zero or one part_ids entry. No point order carries over to other frames.
           Values remain LASSO-derived, with the native validation backend reported separately.
         state is the 1-based state number (1 = first stored state); -1 or 'last' (default) is the last
         state. Numbers outside 1..n are refused before a job is created.
@@ -155,7 +158,14 @@ class FieldMetricsTools:
         parts = _part_list(part_ids)
         if type(native_check) is not bool:
             raise ValueError("native_check must be true or false")
-        if stored_point is not None and (type(stored_point) is not int or stored_point < 1):
+        if isinstance(stored_point, str) and stored_point == "auto":
+            if (norm_family != "shell" or norm_quantity != "stress" or not native_check or norm_mask != "alive"
+                    or native_sampling not in ("mid", "inner", "outer") or (parts and len(parts) != 1)):
+                raise ValueError("Automatic shell stress requires native_check=true, a named layer, "
+                                 "mask=alive and at most one Part")
+            if self._native_context.executor is not None:
+                raise ValueError("Automatic shell stress requires direct batch execution")
+        elif stored_point is not None and (type(stored_point) is not int or stored_point < 1):
             raise ValueError("stored_point must be a positive 1-based integer")
         if norm_quantity != "stress" and (native_check or native_sampling != "mid"):
             raise ValueError("native_check/native_sampling currently require the six-component stress quantity")

@@ -1,0 +1,383 @@
+{
+  "task": "Q03",
+  "tree": "02a7f72df8c384595825eb7d9de44cc3e5f028b4",
+  "modules_sha256_lf": {
+    "field_metrics_tools.py": "fdd0185151c058a4abfc24d418a920243611e44688751ee090ce7cdda8ad919a",
+    "tensor_field.py": "5a5dd689b2307827fabe8c4d44777fa44f2f5e068ea70a9709288d13b11c12ea",
+    "fringe_sampling.py": "ad1cb5aec75d6924ce74673165b9e5e12ef0e2a2a2ed995552dad488ffd9e52b",
+    "domain/results/lasso_backend.py": "2c50d60777df1092aab94b2ffcb4ff7a15dfa79672981c19bf7f606c380b1000",
+    "domain/results/export.py": "c99e1faa1b2c3c67f25ea3b99aa256d54aa411afb9d11381163bdbc4577ee791"
+  },
+  "runs": [
+    {
+      "version": "4.10.0.1",
+      "profile": "full",
+      "parameters": {
+        "family": "shell",
+        "quantity": "stress",
+        "state": 40,
+        "mask": "alive",
+        "units": "as_stored",
+        "output_format": "both",
+        "part_ids": null,
+        "native_check": true,
+        "stored_point": "auto",
+        "native_sampling": "inner"
+      },
+      "job": "bab76ab72e37447d88585aa7c4ba5203",
+      "native_job": "fc55b4e10fca4fd1bd0f10496119f970",
+      "status": "succeeded",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "volumes": 3,
+      "time": 38.0006103515625,
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "native_csv_sha256": "7906c774c8af75c2a5d153a400e81e13943fc24def0eb7c16e319657bc8fd371",
+      "native_source_sha256": "67529e6650e0763c5af7f8e0771d4a9c297ea781233c532591036d627cedd3a6",
+      "active": 75,
+      "matches": [
+        2
+      ],
+      "mismatched": [
+        75,
+        0,
+        75
+      ],
+      "ordered_tensor_f64le_sha256": "64da6c080a7b48fe0e03cfa7f6d0d01dc371a728540baa0499f7b73c506a3f62",
+      "ordered_ids_i64le_sha256": "8ae235fbc4348c4cb636852c23834e138c1e3226cfd8cf964bd5c8a890a50f40",
+      "max_abs_error": 0,
+      "components": [
+        "sxx",
+        "syy",
+        "szz",
+        "sxy",
+        "syz",
+        "szx"
+      ],
+      "mask_policy": {
+        "mode": "alive",
+        "rule": "rows of elements not deleted at this state (stored deletion flag != 0)",
+        "elements": 75,
+        "rows": 75,
+        "excluded": 0,
+        "deletion_status": "stored"
+      },
+      "sampling": {
+        "kind": "stored_point",
+        "count": 3,
+        "index": 2,
+        "native_layer_equivalence": "unique six-component match for this state and live IDs",
+        "native_layer": "inner",
+        "requested_stored_point": "auto"
+      },
+      "coordinate_system": "as stored",
+      "csv_sha256": "830684a62039477c8903eddd93cd2057a578107e9ecc65728fcb3a3852b5bfa4",
+      "npz_sha256": "a158c717732fb27f83d7ef3c5cb26c8c67fc90ce267c34b8fb099771a5b0fad7",
+      "backend": "lasso-python 2.0.4"
+    },
+    {
+      "version": "4.11.0.1",
+      "profile": "compact",
+      "parameters": {
+        "family": "shell",
+        "quantity": "stress",
+        "state": 40,
+        "mask": "alive",
+        "units": "as_stored",
+        "output_format": "both",
+        "part_ids": null,
+        "native_check": true,
+        "stored_point": "auto",
+        "native_sampling": "mid"
+      },
+      "job": "5ba2d66a8fe348649fdcab68b4e0eeed",
+      "native_job": "cd5e337b079e423a9570012e44679eee",
+      "status": "succeeded",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "volumes": 3,
+      "time": 38.0006103515625,
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "native_csv_sha256": "6e8fa32c27102cfd8f76b56d1155a3e1a110cabaf8cbecab164697728754ee46",
+      "native_source_sha256": "b1a1726375ae1fd94ebc99002fdf114abce7478ac4c0ccbf4d723e149e241e76",
+      "active": 75,
+      "matches": [
+        1
+      ],
+      "mismatched": [
+        0,
+        75,
+        75
+      ],
+      "ordered_tensor_f64le_sha256": "41eaa7c8a7e2714b3af30efb4d8b01205a8fea129afdeafea13b3d6489301cef",
+      "ordered_ids_i64le_sha256": "8ae235fbc4348c4cb636852c23834e138c1e3226cfd8cf964bd5c8a890a50f40",
+      "max_abs_error": 0,
+      "components": [
+        "sxx",
+        "syy",
+        "szz",
+        "sxy",
+        "syz",
+        "szx"
+      ],
+      "mask_policy": {
+        "mode": "alive",
+        "rule": "rows of elements not deleted at this state (stored deletion flag != 0)",
+        "elements": 75,
+        "rows": 75,
+        "excluded": 0,
+        "deletion_status": "stored"
+      },
+      "sampling": {
+        "kind": "stored_point",
+        "count": 3,
+        "index": 1,
+        "native_layer_equivalence": "unique six-component match for this state and live IDs",
+        "native_layer": "mid",
+        "requested_stored_point": "auto"
+      },
+      "coordinate_system": "as stored",
+      "csv_sha256": "9812b2db1b4b744c077a676f44e1405bb7074ed2e66b291c6f3d713eb796ce4a",
+      "npz_sha256": "bc430f3c99472140d34c3244a906eca2c0f5d5abfd0b2f0e3431f58ae1689b10",
+      "backend": "lasso-python 2.0.4"
+    },
+    {
+      "version": "4.12.0.1",
+      "profile": "compact",
+      "parameters": {
+        "family": "shell",
+        "quantity": "stress",
+        "state": 40,
+        "mask": "alive",
+        "units": "as_stored",
+        "output_format": "both",
+        "part_ids": null,
+        "native_check": true,
+        "stored_point": "auto",
+        "native_sampling": "outer"
+      },
+      "job": "34c5412b158b4863a5b09f15d9eb15f7",
+      "native_job": "c940017505b246fc937a2759300c3f61",
+      "status": "succeeded",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "volumes": 3,
+      "time": 38.0006103515625,
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "native_csv_sha256": "7f337efc49e915a243aa7948ec80d05a04f534fbda8c8789a05b2de7b96cc9fb",
+      "native_source_sha256": "910f3fa42d28d83125a6cecd69a3d2ec429bdab16be67e3b6f3aa6ee0010902d",
+      "active": 75,
+      "matches": [
+        3
+      ],
+      "mismatched": [
+        75,
+        75,
+        0
+      ],
+      "ordered_tensor_f64le_sha256": "108ac109c08d9b3b1ff4921e0b6947c48610336d7abc20965995631d909f9a65",
+      "ordered_ids_i64le_sha256": "8ae235fbc4348c4cb636852c23834e138c1e3226cfd8cf964bd5c8a890a50f40",
+      "max_abs_error": 0,
+      "components": [
+        "sxx",
+        "syy",
+        "szz",
+        "sxy",
+        "syz",
+        "szx"
+      ],
+      "mask_policy": {
+        "mode": "alive",
+        "rule": "rows of elements not deleted at this state (stored deletion flag != 0)",
+        "elements": 75,
+        "rows": 75,
+        "excluded": 0,
+        "deletion_status": "stored"
+      },
+      "sampling": {
+        "kind": "stored_point",
+        "count": 3,
+        "index": 3,
+        "native_layer_equivalence": "unique six-component match for this state and live IDs",
+        "native_layer": "outer",
+        "requested_stored_point": "auto"
+      },
+      "coordinate_system": "as stored",
+      "csv_sha256": "0bab976e25e024f0006b26cd916db200033f0daa67a1a60aca0625d58e56efbe",
+      "npz_sha256": "7baf4fb35959443c1430e10c73fa0301def0f6e6d07e933cc688b9a12c39d604",
+      "backend": "lasso-python 2.0.4"
+    },
+    {
+      "version": "4.13.0.1",
+      "profile": "full",
+      "parameters": {
+        "family": "shell",
+        "quantity": "stress",
+        "state": 40,
+        "mask": "alive",
+        "units": "as_stored",
+        "output_format": "both",
+        "part_ids": null,
+        "native_check": true,
+        "stored_point": "auto",
+        "native_sampling": "mid"
+      },
+      "job": "3471a59ee115400dbde09c3c61f1e32f",
+      "native_job": "6528a7a0885943b6af793c68daf99525",
+      "status": "succeeded",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "volumes": 3,
+      "time": 38.0006103515625,
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "native_csv_sha256": "6e8fa32c27102cfd8f76b56d1155a3e1a110cabaf8cbecab164697728754ee46",
+      "native_source_sha256": "b1a1726375ae1fd94ebc99002fdf114abce7478ac4c0ccbf4d723e149e241e76",
+      "active": 75,
+      "matches": [
+        1
+      ],
+      "mismatched": [
+        0,
+        75,
+        75
+      ],
+      "ordered_tensor_f64le_sha256": "41eaa7c8a7e2714b3af30efb4d8b01205a8fea129afdeafea13b3d6489301cef",
+      "ordered_ids_i64le_sha256": "8ae235fbc4348c4cb636852c23834e138c1e3226cfd8cf964bd5c8a890a50f40",
+      "max_abs_error": 0,
+      "components": [
+        "sxx",
+        "syy",
+        "szz",
+        "sxy",
+        "syz",
+        "szx"
+      ],
+      "mask_policy": {
+        "mode": "alive",
+        "rule": "rows of elements not deleted at this state (stored deletion flag != 0)",
+        "elements": 75,
+        "rows": 75,
+        "excluded": 0,
+        "deletion_status": "stored"
+      },
+      "sampling": {
+        "kind": "stored_point",
+        "count": 3,
+        "index": 1,
+        "native_layer_equivalence": "unique six-component match for this state and live IDs",
+        "native_layer": "mid",
+        "requested_stored_point": "auto"
+      },
+      "coordinate_system": "as stored",
+      "csv_sha256": "9812b2db1b4b744c077a676f44e1405bb7074ed2e66b291c6f3d713eb796ce4a",
+      "npz_sha256": "bc430f3c99472140d34c3244a906eca2c0f5d5abfd0b2f0e3431f58ae1689b10",
+      "backend": "lasso-python 2.0.4"
+    },
+    {
+      "version": "4.14.0.1",
+      "profile": "compact",
+      "parameters": {
+        "family": "shell",
+        "quantity": "stress",
+        "state": 40,
+        "mask": "alive",
+        "units": "as_stored",
+        "output_format": "both",
+        "part_ids": null,
+        "native_check": true,
+        "stored_point": "auto",
+        "native_sampling": "outer"
+      },
+      "job": "341c7bd56c1e4344a5b912329115960a",
+      "native_job": "13ea4bc993644efba931e67253c6ec07",
+      "status": "succeeded",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "volumes": 3,
+      "time": 38.0006103515625,
+      "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "native_csv_sha256": "7f337efc49e915a243aa7948ec80d05a04f534fbda8c8789a05b2de7b96cc9fb",
+      "native_source_sha256": "910f3fa42d28d83125a6cecd69a3d2ec429bdab16be67e3b6f3aa6ee0010902d",
+      "active": 75,
+      "matches": [
+        3
+      ],
+      "mismatched": [
+        75,
+        75,
+        0
+      ],
+      "ordered_tensor_f64le_sha256": "108ac109c08d9b3b1ff4921e0b6947c48610336d7abc20965995631d909f9a65",
+      "ordered_ids_i64le_sha256": "8ae235fbc4348c4cb636852c23834e138c1e3226cfd8cf964bd5c8a890a50f40",
+      "max_abs_error": 0,
+      "components": [
+        "sxx",
+        "syy",
+        "szz",
+        "sxy",
+        "syz",
+        "szx"
+      ],
+      "mask_policy": {
+        "mode": "alive",
+        "rule": "rows of elements not deleted at this state (stored deletion flag != 0)",
+        "elements": 75,
+        "rows": 75,
+        "excluded": 0,
+        "deletion_status": "stored"
+      },
+      "sampling": {
+        "kind": "stored_point",
+        "count": 3,
+        "index": 3,
+        "native_layer_equivalence": "unique six-component match for this state and live IDs",
+        "native_layer": "outer",
+        "requested_stored_point": "auto"
+      },
+      "coordinate_system": "as stored",
+      "csv_sha256": "0bab976e25e024f0006b26cd916db200033f0daa67a1a60aca0625d58e56efbe",
+      "npz_sha256": "7baf4fb35959443c1430e10c73fa0301def0f6e6d07e933cc688b9a12c39d604",
+      "backend": "lasso-python 2.0.4"
+    },
+    {
+      "version": "4.14.0.1",
+      "profile": "full",
+      "parameters": {
+        "family": "shell",
+        "quantity": "stress",
+        "state": 1,
+        "mask": "alive",
+        "units": "as_stored",
+        "output_format": "both",
+        "part_ids": [
+          3000
+        ],
+        "native_check": true,
+        "stored_point": "auto",
+        "native_sampling": "mid"
+      },
+      "job": "f983f8f5add840fc865f94a6ef615cee",
+      "native_job": "d080bea5ec2a48a98058947e235e71d7",
+      "status": "failed",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "volumes": 23,
+      "time": 0.0,
+      "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "native_csv_sha256": "6c8fade3c5ae1cf06577fd3b5ad19809848e2adc8796a5a0c17e3becf92916f5",
+      "native_source_sha256": "914dffcf1b395b370b364eabcc5bed626188aca2afb507faba3493e9beae58ba",
+      "active": 8,
+      "matches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "mismatched": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ordered_tensor_f64le_sha256": "a1a4f5721c1c4610af7f71078f3a68c330536d679803b0e0507ee8dc10c5dfca",
+      "ordered_ids_i64le_sha256": "2663b381149116f32d1c79c831e30ea77f26280003259cb10d93c92eae6fb44a",
+      "error": "Expected exactly one six-component shell match, found [1, 2, 3, 4, 5]"
+    }
+  ]
+}
