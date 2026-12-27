@@ -1,0 +1,401 @@
+{
+  "audit_sha256": "74cb106cecfd86406c8e4f69edf7151d6c93397d7c64885ce1d17f8e4d0caeda",
+  "csv_rows_compared": 637676,
+  "junit_sha256": "2d9b63b9d1d69b70bed70b6daa6b77972736a287bfcdcd7bc449e611b483fee0",
+  "license": "CC BY-NC-SA 4.0",
+  "license_blob": "385bca203860b20e60783914c7f463e5d3fa0e28",
+  "native_executed": false,
+  "nodfor": {
+    "clocks": [
+      2.83473e-07,
+      0.00500002
+    ],
+    "groups": [
+      6,
+      7,
+      5
+    ],
+    "member_counts": [
+      314,
+      314,
+      3
+    ],
+    "node_set_pairs": 631,
+    "rounded_member_sum_differences": 1182,
+    "unique_nodes": 317
+  },
+  "profiles": {
+    "compact": [
+      {
+        "checked": 316131,
+        "column_key": [
+          "entity_id",
+          "set_id"
+        ],
+        "component": "z_force",
+        "csv_sha256": "a9cfec5ca82e361d3045e09bafcbc8da3e459a96cb6bdbb2dcd237d73d3653eb",
+        "database": "nodfor",
+        "entities": 631,
+        "job_id": "cb6c34d878d84d86b12886a5df80a912",
+        "labels": {
+          "id": [
+            "nd#",
+            "setid ="
+          ],
+          "time": [
+            "t="
+          ],
+          "value": [
+            "zforce="
+          ]
+        },
+        "manifest_sha256": "b5baec8c4f624a814e81ef2bb16c26f7f6328e0dc9dbe43b7a8534dcaa06fca2",
+        "selection": null,
+        "source_sha256": "ce64a583808fd57248b001449173ab6f79b18115634956e96c629959cba7aa12",
+        "states": 501
+      },
+      {
+        "checked": 1002,
+        "column_key": [
+          "entity_id",
+          "set_id"
+        ],
+        "component": "z_force",
+        "csv_sha256": "c9668752838f5faa601169bc038037e2acb3dff0f48a239d5e0b3ffff9fd6b1d",
+        "database": "nodfor",
+        "entities": 2,
+        "job_id": "4bddc634359c4a6d8d8d7d8756708757",
+        "labels": {
+          "id": [
+            "nd#",
+            "setid ="
+          ],
+          "time": [
+            "t="
+          ],
+          "value": [
+            "zforce="
+          ]
+        },
+        "manifest_sha256": "734cbbae9f62c7aef329986c2466c196f80582fcad30da0a6edc5100992f714e",
+        "selection": [
+          6335
+        ],
+        "source_sha256": "ce64a583808fd57248b001449173ab6f79b18115634956e96c629959cba7aa12",
+        "states": 501
+      },
+      {
+        "checked": 1503,
+        "column_key": [
+          "entity_id"
+        ],
+        "component": "z_total",
+        "csv_sha256": "6c6012a93689ba0e55285916238f5d6f2d87483faae7b77259e701f85c1c7cdb",
+        "database": "nodfor",
+        "entities": 3,
+        "job_id": "b3069f46b1b143f889fc7a7156fd3687",
+        "labels": {
+          "id": [
+            "setid ="
+          ],
+          "time": [
+            "t="
+          ],
+          "value": [
+            "ztotal="
+          ]
+        },
+        "manifest_sha256": "5f0e101b4fe83b6ab023373451bcf7ad59f1a7a5824aa1206ac5b05c00a0e70a",
+        "selection": [
+          6,
+          7,
+          5
+        ],
+        "source_sha256": "ce64a583808fd57248b001449173ab6f79b18115634956e96c629959cba7aa12",
+        "states": 501
+      },
+      {
+        "checked": 101,
+        "column_key": [
+          "entity_id"
+        ],
+        "component": "z_velocity",
+        "csv_sha256": "2e621eee5f9684e8c89a2375b10f503d098bae78fcf76d9f75a9d4462d011525",
+        "database": "rbdout",
+        "entities": 1,
+        "job_id": "1a1bdb63ec5d478faeecae8a84301b04",
+        "labels": {
+          "id": [
+            "rigid body"
+          ],
+          "time": [
+            "time="
+          ],
+          "value": [
+            "velocities:",
+            "z"
+          ]
+        },
+        "manifest_sha256": "4b7ca9cd8ac19fd823c6d91715aadb98330cde11b47b1c6353316cd6d8578cdf",
+        "selection": [
+          3
+        ],
+        "source_sha256": "89a971f6906d5359a5763d03086d9e275689d4da6a43eb7497e51035833598a0",
+        "states": 101
+      },
+      {
+        "checked": 101,
+        "column_key": [
+          "entity_id"
+        ],
+        "component": "c_rotation_acceleration",
+        "csv_sha256": "45b648b28670ec430f62b2214b42bba9660c1ee7148c12fe7dd3d6b4d8583311",
+        "database": "rbdout",
+        "entities": 1,
+        "job_id": "e03231d3a7c04934a53e147c888ffe23",
+        "labels": {
+          "id": [
+            "rigid body"
+          ],
+          "time": [
+            "time="
+          ],
+          "value": [
+            "accelerations:",
+            "c-rot"
+          ]
+        },
+        "manifest_sha256": "455ca6fcf9467dcaaa455529ee18a928a99f0bbea706a485c43280449b15e053",
+        "selection": [
+          3
+        ],
+        "source_sha256": "89a971f6906d5359a5763d03086d9e275689d4da6a43eb7497e51035833598a0",
+        "states": 101
+      }
+    ],
+    "full": [
+      {
+        "checked": 316131,
+        "column_key": [
+          "entity_id",
+          "set_id"
+        ],
+        "component": "z_force",
+        "csv_sha256": "a9cfec5ca82e361d3045e09bafcbc8da3e459a96cb6bdbb2dcd237d73d3653eb",
+        "database": "nodfor",
+        "entities": 631,
+        "job_id": "9d606c33704140938d93d40cdfd55e0a",
+        "labels": {
+          "id": [
+            "nd#",
+            "setid ="
+          ],
+          "time": [
+            "t="
+          ],
+          "value": [
+            "zforce="
+          ]
+        },
+        "manifest_sha256": "df7c2270f0f76147bfce558a5af94cc11ff25ebb07078b299f838aead15c5a3f",
+        "selection": null,
+        "source_sha256": "ce64a583808fd57248b001449173ab6f79b18115634956e96c629959cba7aa12",
+        "states": 501
+      },
+      {
+        "checked": 1002,
+        "column_key": [
+          "entity_id",
+          "set_id"
+        ],
+        "component": "z_force",
+        "csv_sha256": "c9668752838f5faa601169bc038037e2acb3dff0f48a239d5e0b3ffff9fd6b1d",
+        "database": "nodfor",
+        "entities": 2,
+        "job_id": "fcadb2c90b8549b7928161aa9a47613e",
+        "labels": {
+          "id": [
+            "nd#",
+            "setid ="
+          ],
+          "time": [
+            "t="
+          ],
+          "value": [
+            "zforce="
+          ]
+        },
+        "manifest_sha256": "9b9027378afd8e4f6893fdfdfb51c7139c524913252ab3cb095d0941a4e06a6f",
+        "selection": [
+          6335
+        ],
+        "source_sha256": "ce64a583808fd57248b001449173ab6f79b18115634956e96c629959cba7aa12",
+        "states": 501
+      },
+      {
+        "checked": 1503,
+        "column_key": [
+          "entity_id"
+        ],
+        "component": "z_total",
+        "csv_sha256": "6c6012a93689ba0e55285916238f5d6f2d87483faae7b77259e701f85c1c7cdb",
+        "database": "nodfor",
+        "entities": 3,
+        "job_id": "209a84685c194af68cd8ce7fdd17eab4",
+        "labels": {
+          "id": [
+            "setid ="
+          ],
+          "time": [
+            "t="
+          ],
+          "value": [
+            "ztotal="
+          ]
+        },
+        "manifest_sha256": "2fb9b7f579d25a7216fe8cbc5dbfeaf3ebf70667ea9aae364153c71a9b2ec687",
+        "selection": [
+          6,
+          7,
+          5
+        ],
+        "source_sha256": "ce64a583808fd57248b001449173ab6f79b18115634956e96c629959cba7aa12",
+        "states": 501
+      },
+      {
+        "checked": 101,
+        "column_key": [
+          "entity_id"
+        ],
+        "component": "z_velocity",
+        "csv_sha256": "2e621eee5f9684e8c89a2375b10f503d098bae78fcf76d9f75a9d4462d011525",
+        "database": "rbdout",
+        "entities": 1,
+        "job_id": "b18c3923558e424fae6f3e6e1ee77899",
+        "labels": {
+          "id": [
+            "rigid body"
+          ],
+          "time": [
+            "time="
+          ],
+          "value": [
+            "velocities:",
+            "z"
+          ]
+        },
+        "manifest_sha256": "1c3a20d8ef1e61bae63d7d7cac6ea71655e07d40a6193cefcc8874267080806d",
+        "selection": [
+          3
+        ],
+        "source_sha256": "89a971f6906d5359a5763d03086d9e275689d4da6a43eb7497e51035833598a0",
+        "states": 101
+      },
+      {
+        "checked": 101,
+        "column_key": [
+          "entity_id"
+        ],
+        "component": "c_rotation_acceleration",
+        "csv_sha256": "45b648b28670ec430f62b2214b42bba9660c1ee7148c12fe7dd3d6b4d8583311",
+        "database": "rbdout",
+        "entities": 1,
+        "job_id": "7ec11e8ee188472d871bc1a7dec85497",
+        "labels": {
+          "id": [
+            "rigid body"
+          ],
+          "time": [
+            "time="
+          ],
+          "value": [
+            "accelerations:",
+            "c-rot"
+          ]
+        },
+        "manifest_sha256": "b12f34454914bf49d4aaedafac92e7ae07c380d17c9e7d8dbf50f9fe8ce45c35",
+        "selection": [
+          3
+        ],
+        "source_sha256": "89a971f6906d5359a5763d03086d9e275689d4da6a43eb7497e51035833598a0",
+        "states": 101
+      }
+    ]
+  },
+  "raw_receipt_sha256": "fbce96837774740e2fbaa079504ebd5e7199bc22e823c660b3910312f2bdcb35",
+  "rbdout": {
+    "bodies": [
+      3
+    ],
+    "clocks": [
+      0.0,
+      0.00999995
+    ],
+    "reader_columns": 39,
+    "reader_values": 3939
+  },
+  "run_sha256": "a298a82386867eb81a2b32be600a9e69ebe28043a5afb302d9f55e73b5def3c6",
+  "source": {
+    "nodfor": {
+      "blob": "1472abd5881b99bd7e6b503f8f369c057c886f9a",
+      "commit": "4cf0fd7e07d19320a2e9023fcc1de8ab66e848cd",
+      "path": "ls-dyna-model/nodfor",
+      "repo": "trailblazingfive/honeycomb-crushing",
+      "sha256": "ce64a583808fd57248b001449173ab6f79b18115634956e96c629959cba7aa12",
+      "size": 38489779,
+      "url": "https://raw.githubusercontent.com/trailblazingfive/honeycomb-crushing/4cf0fd7e07d19320a2e9023fcc1de8ab66e848cd/ls-dyna-model/nodfor"
+    },
+    "rbdout": {
+      "blob": "fa3304ce5c406db0d484856d2603c7909c4ee988",
+      "commit": "4cf0fd7e07d19320a2e9023fcc1de8ab66e848cd",
+      "path": "ls-dyna-model/rbdout",
+      "repo": "trailblazingfive/honeycomb-crushing",
+      "sha256": "89a971f6906d5359a5763d03086d9e275689d4da6a43eb7497e51035833598a0",
+      "size": 123063,
+      "url": "https://raw.githubusercontent.com/trailblazingfive/honeycomb-crushing/4cf0fd7e07d19320a2e9023fcc1de8ab66e848cd/ls-dyna-model/rbdout"
+    }
+  },
+  "source_revision": "4cf0fd7e07d19320a2e9023fcc1de8ab66e848cd",
+  "task": "Q06",
+  "actual_git_revision": "8efc07c5290709cfabffbe11b0b29e7fccf75ac0",
+  "tree": "1ef73e38d2ba8f022492ed380d505181f08f9c09",
+  "source_snapshot_sha256": "1669a0fcb2cbe0920f6168fcc19581925b271e0d70bd0d6f9d7e634be4d6423a",
+  "source_count": 1143,
+  "working_tree_dirty": false,
+  "source_identity": {
+    "src/ls_prepost_mcp/domain/results/ascii_force_motion.py": {
+      "git_blob_id": "a9c6839d38f7722c92b0894352047d5eedbf7655",
+      "sha256_lf": "1242c3b39d529de85963b2303bf72dd03ded699c264fbb8b1c2802ffebaa2481"
+    },
+    "src/ls_prepost_mcp/domain/results/ascii_records.py": {
+      "git_blob_id": "3fd9c629934fb393c4fb48e5b90a1155a9996496",
+      "sha256_lf": "4ecfadc5948634de747466b7c479ac0223b5a2768f07b897d11ae974077fdc2d"
+    },
+    "src/ls_prepost_mcp/results_target_tools.py": {
+      "git_blob_id": "467193c72eb572b51b89fe6bc71cbead4302c130",
+      "sha256_lf": "b96d67f06013a9ce66be87b8a9520f33c50957aab889c390c4452a3831800e5a"
+    },
+    "tests/test_ascii_force_motion.py": {
+      "git_blob_id": "8f6403fa8f8f97135dbcd228e5fffbcac4c0e5c2",
+      "sha256_lf": "58e31dcf05921121d434e5732708ec09e006d04536b44325119df7cc58415c92"
+    },
+    "tests/test_ascii_force_motion_corpus.py": {
+      "git_blob_id": "d9e2559cd5be8bf614f7ae35b0c191c523477796",
+      "sha256_lf": "e70bc7fd665d067ef1fe23602d199d20fe46193dfb50de2fa260a881a9974ed1"
+    },
+    "tests/test_ascii_force_motion_service.py": {
+      "git_blob_id": "7c1f9b062f7d946c2db1ebbe456664795f6ae087",
+      "sha256_lf": "13586e344e672a5b001f026630a6665635d2950db0c8da8179733bdbc37d53b2"
+    },
+    "tests/test_ascii_force_motion_stdio.py": {
+      "git_blob_id": "617f52a3c53a54dcd67ee62f93727f1db9850187",
+      "sha256_lf": "287ed1e6f59ec5d15c432c668d05477bc7e825a2df9a32db9da07cd297e49cd3"
+    }
+  },
+  "tests": {
+    "passed": 63,
+    "skipped": 0,
+    "failed": 0,
+    "errors": 0
+  }
+}
