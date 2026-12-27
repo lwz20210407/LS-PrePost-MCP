@@ -15,6 +15,8 @@ EVIDENCE = ROOT / "docs/decisions/evidence"
 FILE = EVIDENCE / "q12-glstat-native/observations.json"
 RESULTS = json.loads(FILE.read_bytes())
 CASES = RESULTS["cases"]
+DIRECT = FILE.with_name("direct.json")
+SINGLE = json.loads(DIRECT.read_bytes())
 
 
 def digest(path):
@@ -71,6 +73,53 @@ def test_reuse_and_cross_check_original_check_energy_receipts():
         assert result["first_nonzero_time"] == reference["first_nonzero_time"]
         assert result["nonzero_eroded"] == reference["nonzero_total"] == count
         assert result["peak_eroded"] == result["final_eroded"] == reference["peak_eroded_energy"] == peak
+
+
+def test_single_check_energy_call_five_versions_cover_the_same_stored_channels():
+    assert digest(DIRECT) == "d1f2665ac4c2f4271fb04e265542e7e9029e50904f194611216bfc08bde319c0"
+    assert SINGLE["head"] == "a4f39922f9941ded1c950ecef9f7f10bb503c3af"
+    assert SINGLE["tree"] == "0af9ed8c95a50739616dd7764bd89f04b687660f"
+    assert SINGLE["reference_sha256_lf"] == digest(FILE)
+    for name, checksum in SINGLE["modules_sha256_lf"].items():
+        assert digest(ROOT / name) == checksum
+    runs = SINGLE["runs"]
+    assert len(runs) == 15 and sum(r["samples"] for r in runs) == 116765
+    assert len({k for r in runs for k in (r["host_job"], r["child"])}) == 30
+    assert len({r["exe_sha256"] for r in runs}) == 5
+    codes = [i for i in range(1, 13) if i != 4]
+    code = native.program(Path("glstat"), "0" * 64, codes)["code"]
+    assert {r["program_sha256"] for r in runs} == {hashlib.sha256(code.encode()).hexdigest()}
+    for minor in range(10, 15):
+        version = f"4.{minor}.0.1"
+        group = [r for r in runs if r["version"] == version]
+        assert len(group) == 3 and {r["case"] for r in group} == set(CASES)
+        assert len({r["source_config_sha256"] for r in group}) == len({r["exe_sha256"] for r in group}) == 1
+        assert sum(r["samples"] for r in group) == 23353
+        for row in group:
+            name = row["case"]
+            prior = CASES[name]
+            assert row["profile"] == ("compact" if minor in (10, 12, 14) else "full")
+            assert row["source"] == prior["source_sha256"] and row["host_csv"] == prior["host"]["csv_sha256"]
+            assert row["returncode"] == 0 and row["pid"] > 0 and row["graphics"] is False
+            assert row["max_time_error"] == prior["native"]["max_time_error"]
+            branch = row["branch"]
+            assert not branch["entity_ids"] and branch["states"] == prior["native"]["states"]
+            assert branch["samples"] == row["samples"] == 11 * branch["states"]
+            assert branch["components"] == [native.CHANNELS[i - 1][0] for i in codes]
+            assert branch["stored_components_not_compared"] == [
+                "stonewall_energy" if name == "vtk" else "drilling_energy"]
+            curves = {k: v for k, v in prior["native"]["curves"].items() if k != "reported_energy_ratio"}
+            encoded = (json.dumps(curves, sort_keys=True, indent=2) + "\n").encode()
+            assert row["curves_sha256"] == hashlib.sha256(encoded).hexdigest()
+
+
+def test_documented_single_call_requests_use_direct_execution_and_no_implicit_limits():
+    blocks = FILE.with_name("report.md").read_text(encoding="utf8").split("~~~json")[1:]
+    full, compact = (json.loads(block.split("~~~")[0]) for block in blocks)
+    assert compact["operation"] == "check_energy" and compact["execution"] == "direct"
+    assert full.pop("path") == "hemi.draw/hemi_draw.glstat"
+    assert compact["arguments"].pop("path") == "D12_Position13_3mm/glstat"
+    assert full == compact["arguments"] == {**workflow.HOST_ARGS, "native_check": True}
 
 
 def test_unlabelled_curve_alone_cannot_disambiguate_zero_erosion_channels():
