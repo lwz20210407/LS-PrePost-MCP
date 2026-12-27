@@ -15,7 +15,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = {"local-book", "fangzhen", "deployed_wings"}
-GUIDE_SECTIONS = {"2.1", "2.2", "3.1", "10.1", "10.2", "10.3", "10.4"}
+GUIDE_SECTIONS = {
+    "2.1", "2.2", "3.1", "3.2", "3.3", "3.8", "4.1", "4.2",
+    "6.1", "6.2", "6.3", "6.4", "7.1", "7.2", "7.7", "7.8",
+    "7.9", "7.11", "7.13", "10.1", "10.2", "10.3", "10.4",
+}
 
 
 def _external(path):
@@ -137,15 +141,46 @@ def _guide_text(element, repairs, prose):
 
 def _blocks(element, repairs, prose):
     tag = element.tag
-    if tag in ("h2", "h3", "h4", "h5"):
-        yield "#" * min(4, int(tag[1])) + " " + _flat(element)
+    if tag in ("h2", "h3", "h4", "h5", "h6"):
+        yield int(tag[1]), _flat(element)
     elif tag == "tr":
-        yield " | ".join(_guide_text(cell, repairs, prose) for cell in element.xpath("./th | ./td"))
+        yield 0, " | ".join(_guide_text(cell, repairs, prose) for cell in element.xpath("./th | ./td"))
     elif tag in ("pre", "p", "dt", "li", "caption"):
-        yield _guide_text(element, repairs, prose)
+        yield 0, _guide_text(element, repairs, prose)
     else:
         for child in element:
             yield from _blocks(child, repairs, prose)
+
+
+def _guide_lines(section, repairs, prose):
+    """Preserve numbered parent topics for headings that would lose their context when chunked."""
+    trail = {}
+    seen = set()
+    for level, text in _blocks(section, repairs, prose):
+        if not level:
+            for part in textwrap.wrap(text, width=3000, break_long_words=False, break_on_hyphens=False):
+                # Literal command text must not become a heading in knowledge_index.chunks.
+                yield "\\" + part if re.match(r"^#{1,4}\s", part) else part
+            continue
+        match = re.match(r"^(\d+(?:\.\d+)+)\.\s+\S", text)
+        if level == 2 and (seen or not match):
+            raise ValueError("Expected a single numbered guide chapter")
+        if match:
+            number = match[1]
+            depth = number.count(".") + 1
+            # The guide uses h6 for both sixth and seventh levels.
+            if number in seen or depth > 7 or level != min(depth, 6):
+                raise ValueError("Repeated or misplaced guide heading")
+            trail = {key: value for key, value in trail.items() if key < depth}
+            parent = trail.get(depth - 1)
+            if depth > 2 and (not parent or parent[0] != number.rsplit(".", 1)[0]):
+                raise ValueError("Guide subsection outside the active parent")
+            seen.add(number)
+            trail[depth] = (number, text)
+            # The chapter is already part of the source ID. Keep the numbered subtopics in the title.
+            if depth > 3:
+                text = " > ".join(title for key, (_, title) in trail.items() if key >= 3)
+        yield "#" * min(4, level) + " " + text
 
 
 def _guide(data, repairs=None):
@@ -176,8 +211,7 @@ def _guide(data, repairs=None):
         raise ValueError("Unexpected guide title")
     headings = sections[0].xpath(".//h2")
     prose = bool(headings) and not _flat(headings[0]).startswith("10.4. ")
-    lines = [part for line in _blocks(sections[0], repairs, prose)
-             for part in textwrap.wrap(line, width=3000, break_long_words=False, break_on_hyphens=False)]
+    lines = list(_guide_lines(sections[0], repairs, prose))
     match = re.match(r"^## (\d+(?:\.\d+)+)\. ", lines[0]) if lines else None
     if not match or match[1] not in GUIDE_SECTIONS or not any(not line.startswith("#") for line in lines):
         raise ValueError("Unsupported or empty guide chapter")
@@ -238,7 +272,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="New external directory")
     parser.add_argument("--scripting-pdf", type=Path, help="Authorized local lsppscripting.pdf Rev.11")
-    parser.add_argument("--guide-page", type=Path, action="append", default=[], help="Local v271 HTML; repeat")
+    sections = sorted(GUIDE_SECTIONS, key=lambda s: tuple(map(int, s.split("."))))
+    parser.add_argument("--guide-page", type=Path, action="append", default=[],
+                        help="Local v271 HTML. Repeat for sections " + ", ".join(sections))
     args = parser.parse_args()
     try:
         count = prepare(args.output, args.scripting_pdf, args.guide_page)
