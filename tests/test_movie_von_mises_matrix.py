@@ -107,3 +107,39 @@ def test_decoded_pixels_timestamps_cadence_and_simulation_order_including_interi
         for frame in video["frames"]:
             assert 0 <= frame["dhash_distance"] <= (1 if gif else 0)
             assert 0 <= frame["max_channel_mae"] <= (0.631 if gif else 0)
+
+
+def test_replayed_movies_bind_rendering_sources_and_reproduce_every_frame():
+    path = FOLDER / "von-mises-d35b.json"
+    assert digest(path) == "d9870f310970aa9a33194678e8e8279f5428faa05d7cb294c7a44b1494d8dbc0"
+    fresh = json.loads(path.read_bytes())
+    assert fresh["actual_git_revision"] == "65c6664aa31bd18ea0d82a476e1b49158b7da6cd"
+    assert fresh["source_tree"] == "6361b011f11d0a5d4bbb301c132638fed6a5238c"
+    assert fresh["source_snapshot_sha256"] == "4fe13d201ff17c7627394d750de59fbe4b58796e8fdab86a9abd84b515731937"
+    modules = fresh.pop("modules_sha256_lf")
+    assert len(modules) == 24
+    for name, expected in modules.items():
+        assert digest(ROOT / "src/ls_prepost_mcp" / name) == expected, name
+    assert fresh.keys() == DATA.keys()
+    for key in DATA.keys() - {"actual_git_revision", "source_tree", "source_snapshot_sha256", "verified_builds"}:
+        assert fresh[key] == DATA[key]
+    jobs = set()
+
+    def verify(old, new):
+        if isinstance(old, dict):
+            assert old.keys() == new.keys()
+            for key, value in old.items():
+                if key in {"job", "render", "tensor"}:
+                    for job in (value, new[key]):
+                        assert re.fullmatch("[0-9a-f]{32}", job) and job not in jobs
+                        jobs.add(job)
+                else:
+                    verify(value, new[key])
+        elif isinstance(old, list):
+            for first, second in zip(old, new, strict=True):
+                verify(first, second)
+        else:
+            assert type(old) is type(new) and old == new
+
+    verify(BUILDS, fresh["verified_builds"])
+    assert len(jobs) == 230
