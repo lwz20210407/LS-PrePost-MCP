@@ -293,6 +293,17 @@ def _checkpoint(manifest, plan, directory):
     return committed
 
 
+def _validate_terminal(service, case_dir, plan, nodes, template, case, row):
+    _require(isinstance(row, dict), "Invalid sweep case receipt")
+    if row.get("status") == "succeeded":
+        details = _evaluate(service, case_dir, plan, case["parameters"], nodes, template, recover=True)
+        _require(_hash(row) == _hash(dict(**case, **details)), "Completed case changed")
+    else:
+        _require(row.get("status") == "failed" and isinstance(row.get("error"), str)
+                 and _hash(row) == _hash(dict(**case, status="failed", error=row["error"])),
+                 "Invalid terminal case")
+
+
 def _restore(service, directory, plan, nodes, template, manifest):
     committed = _checkpoint(manifest, plan, directory)
     recover = []
@@ -306,14 +317,7 @@ def _restore(service, directory, plan, nodes, template, manifest):
             row = _read(directory, receipt)
             if i in committed:
                 _require(_hash(row) == _hash(committed[i][1]), "Receipt differs from published checkpoint")
-            _require(isinstance(row, dict), "Invalid sweep case receipt")
-            if row.get("status") == "succeeded":
-                details = _evaluate(service, case_dir, plan, case["parameters"], nodes, template, recover=True)
-                _require(_hash(row) == _hash(dict(**case, **details)), "Completed case changed")
-            else:
-                _require(row.get("status") == "failed" and isinstance(row.get("error"), str)
-                         and _hash(row) == _hash(dict(**case, status="failed", error=row["error"])),
-                         "Invalid terminal case")
+            _validate_terminal(service, case_dir, plan, nodes, template, case, row)
         else:
             if case_dir.exists():
                 _require(case_dir.is_dir(), "Invalid sweep case directory")
@@ -364,7 +368,30 @@ def _plot(rows, *, velocity=False):
     return "\n".join([*parts, "</g></svg>"]).encode("ascii")
 
 
-def _publish(directory, manifest, plan, rows):
+def _final_receipts(service, directory, manifest, plan, rows, nodes, template):
+    """Recheck completed outputs after all workers stop, without repairing or dispatching anything."""
+    previous = manifest.get("receipts", {})
+    verified = {}
+    for i, (case, row) in enumerate(zip(plan["cases"], rows, strict=True)):
+        if row["status"] == "pending":
+            continue
+        try:
+            receipt = _owned(directory, directory / f"c{i:02}" / "case.json")
+            _require(receipt.is_file() and receipt.stat().st_size <= 8 * 1024**2, "Missing or excessive receipt")
+            digest = _digest(receipt)
+            _require(previous.get(str(i), digest) == digest, "Published receipt changed")
+            _require(_hash(_read(directory, receipt)) == _hash(row), "Receipt differs from worker result")
+            _validate_terminal(service, receipt.parent, plan, nodes, template, case, row)
+            _require(_digest(receipt) == digest, "Receipt changed during readback")
+        except (ValueError, OSError, TypeError, KeyError, csv.Error) as exc:
+            raise ValueError(f"Sweep case {case['id']} failed verification before publication: {exc}") from exc
+        verified[str(i)] = digest
+    _require(_hash(_read(directory, directory / "job.json")) == _hash(manifest),
+             "Sweep checkpoint changed before publication")
+    return verified
+
+
+def _publish(directory, manifest, plan, rows, receipts):
     velocity = plan["recipe"] == velocity_sweep.RECIPE
     columns = (["part_id", "vz", "status", "written_vz", "edited_file", "line", "edited_sha256", "files_sha256"]
                if velocity else [*IDS, "status", *COLUMNS])
@@ -379,7 +406,8 @@ def _publish(directory, manifest, plan, rows):
     chart = "velocity.svg" if velocity else "distance.svg"
     for name, content, kind in (("summary.csv", _csv(summary), "csv"), (chart, _plot(rows, velocity=velocity), "svg")):
         path = _owned(directory, directory / name)
-        atomic_write(path, content)
+        if not path.is_file() or path.stat().st_size != len(content) or path.read_bytes() != content:
+            atomic_write(path, content)
         _require(path.read_bytes() == content, "Sweep artifact readback failed")
         artifacts.append(dict(path=str(path), kind=kind, size_bytes=len(content), sha256=_digest(path),
                               verification="verified"))
@@ -396,10 +424,9 @@ def _publish(directory, manifest, plan, rows):
         artifacts=artifacts, warnings=[message] if status == "partial" else [],
         error=dict(message="All sweep cases failed; inspect data.cases") if status == "failed" else None,
     ).model_dump(mode="json", exclude={"comparison_data"})
-    receipts = {str(i): _digest(_owned(directory, directory / f"c{i:02}" / "case.json"))
-                for i, row in enumerate(rows) if row["status"] != "pending"}
-    manifest.update(result, finished_at=now(), receipts=receipts)
-    atomic_json(directory / "job.json", manifest)
+    if manifest.get("receipts") != receipts or any(manifest.get(k) != v for k, v in result.items()):
+        manifest.update(result, finished_at=now(), receipts=receipts)
+        atomic_json(directory / "job.json", manifest)
     return result
 
 
@@ -464,4 +491,5 @@ class RecipeSweepTools:
             if plan["engine"]:
                 _require(_digest(Path(plan["engine"]["path"])) == plan["engine"]["sha256"],
                          "Native executable changed during execution")
-            return _publish(directory, manifest, plan, rows)
+            receipts = _final_receipts(self, directory, manifest, plan, rows, nodes, template)
+            return _publish(directory, manifest, plan, rows, receipts)
