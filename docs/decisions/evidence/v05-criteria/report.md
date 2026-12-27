@@ -8,9 +8,9 @@
 |---|---:|---:|---:|---:|---:|---:|
 | M1 | 29 | 16 | 11 | 2 | 0 | 27/29（93.1%） |
 | M2 | 37 | 9 | 24 | 4 | 0 | 33/37（89.2%） |
-| M3 | 47 | 0 | 29 | 16 | 2 | 29/47（61.7%） |
+| M3 | 47 | 0 | 30 | 15 | 2 | 30/47（63.8%） |
 | M4 | 8 | 0 | 7 | 1 | 0 | 7/8（87.5%） |
-| 整体 | 121 | 25 | 71 | 23 | 2 | 96/121（79.3%） |
+| 整体 | 121 | 25 | 72 | 22 | 2 | 97/121（80.2%） |
 
 ## 独立评审与开发自测
 
@@ -256,8 +256,8 @@
 
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
-| P06.1 | AUTOMATIC_SURFACE_TO_SURFACE、AUTOMATIC_SINGLE_SURFACE、ERODING_SURFACE_TO_SURFACE、TIED_SURFACE_TO_SURFACE_OFFSET、AUTOMATIC_NODES_TO_SURFACE 各一个配方 | [部分证据](../p06-contact-creation/reopen.md) | 五类接触经两个入口创建，五套安装各重开并导出一次，25 个作业的显式字段和网格一致。仍需接入配方检索和执行，另有运行时版本核对限制。 |
-| P06.2 | 主从面可用 Part / Part 集 / Segment 集指定，引用检查通过 | [部分证据](../p06-contact-creation/surface-guards.md) | 双入口已拒绝负编号、非法零值和错误面类型。创建前分别绑定两侧引用，防止新分配集合遮蔽原有悬空引用。复杂集合和未核实分支须复核。 |
+| P06.1 | AUTOMATIC_SURFACE_TO_SURFACE、AUTOMATIC_SINGLE_SURFACE、ERODING_SURFACE_TO_SURFACE、TIED_SURFACE_TO_SURFACE_OFFSET、AUTOMATIC_NODES_TO_SURFACE 各一个配方 | [证据齐备](../p06-contact-creation/recipe-inputs.md) | 五类接触均已在两个入口检索和运行。十份输出与五版共 25 次原生重开的输入逐字节相同。版本核对限制沿用原记录，仍待独立复评。 |
+| P06.2 | 主从面可用 Part / Part 集 / Segment 集指定，引用检查通过 | [部分证据](../p06-contact-creation/report.md) | 双入口各 33 种有效组合和 16 种拒绝已复测。保留混合面原生读回，独立引用检查入口的适用范围仍待核实。 |
 | P06.3 | 原生 Contact Check 报告初始穿透：节点 ID、穿透量；人为制造穿透的语料能被检出，无穿透语料报告 0 | [部分证据](../p06-flared-punch/report.md) | 五版第二套几何独立实测，间隙为零穿透，重叠时核对正反向共 18 个节点和深度。稠密向量及主机几何边界仍在复核。 |
 | P06.4 | 不自动修复；修复动作需显式调用并保留修复前副本 | [部分证据](../p06-bidirectional-replay/report.md) | 双入口五版均保留原件及修复前副本，显式移动 27 个节点后穿透数从 9 加 1 降至 0。反向预查的 32 个未搜索节点已标明，仍须验证大报告修复。 |
 
