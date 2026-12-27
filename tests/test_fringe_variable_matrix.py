@@ -70,9 +70,30 @@ def test_compact_mcp_uses_the_same_families_and_independent_jobs():
     # The archived run used the exact pre-G01 policy. Validate both the old bytes and the current addition.
     policy = "src/ls_prepost_mcp/native/versions.py"
     assert_version_extension(ROOT / policy, source["pins"][policy])
-    for path, checksum in source["pins"].items():
-        if path != policy:
-            assert sha(ROOT / path) == checksum
+    fresh = PATH.with_name("replay-d56.json")
+    assert sha(fresh) == "7a56b67048f9275d55384edccac0d0f80d8d28bee9ac366423e97a9f2f5af570"
+    rerun = json.loads(fresh.read_bytes())
+    latest = rerun["source"]
+    assert latest["head"] == "9d77ff8f0070e80a7162c399969cc46dbb07ad93"
+    assert latest["tree"] == "b039eef489d9815e59a6841618defa14799c9f98"
+    assert latest["snapshot"] == "f1c33484e536f3b282cd8ce597a5df192b0c26d804e8509b6f742794a20d9509" and latest["candidate"] is False
+    assert rerun["material_sha256"] == "dc60e5e627183312b1d4cf5cb5ce9b66e9a1a02295247a05994a6de85c344b8d"
+    assert rerun["captures"]["matrix"]["capture_sha256"] == "ed8ac41f76e276024135a89550d823b5e92fcf44285513b9820cf10c091ca28b"
+    assert rerun["captures"]["material_cases"]["capture_sha256"] == "952e7fe31e0735d54c80891d04a65506a4997e3f7fd085ee6f42022616ece817"
+    for key in ("profile", "profile_hashes", "reader_sha256", "sources"):
+        assert data[key] == rerun[key]
+    before, after = source["pins"], latest["pins"]
+    assert after.keys() == before.keys() | {
+        "src/ls_prepost_mcp/field_publication.py", "src/ls_prepost_mcp/domain/results/physical.py"
+    }
+    assert {k for k in before if after[k] != before[k]} == {
+        "src/ls_prepost_mcp/" + name + ".py"
+        for name in ("domain/results/lasso_backend", "field_metrics_tools", "history_tools", "native/versions",
+                     "result_validity", "server", "tensor_field")
+    }
+    for path, checksum in after.items():
+        assert sha(ROOT / path) == checksum, path
+    _compare_replay(data, rerun)
     families = json.loads((EVIDENCE / "q02-fringe-display/titles.json").read_bytes())["sources"]
     assert set(data["sources"]) == {"bolt", "ansys-solid", "uqpy", "solid-int"}
     for name, family in data["sources"].items():
@@ -174,3 +195,24 @@ def test_plastic_strain_is_backed_by_positive_material_cases():
     assert data["layer"] in layer["layer_selection"]
     assert data["layer"]["selector"] == "mid" and data["layer"]["point"] == 1
     assert data["layer"]["version"] == "4.13.0.1" and data["layer"]["max_abs"] == 0
+
+
+def _compare_replay(previous, rerun):
+    ids = []
+    for section in ("matrix", "material_cases"):
+        assert previous[section].keys() == rerun[section].keys()
+        for key, old in previous[section].items():
+            current = rerun[section][key]
+            if key == "solid-thickness":
+                assert current == old
+                continue
+            verify(current, rerun["sources"])
+            assert current.keys() == old.keys()
+            assert {k for k in old if current[k] != old[k]} == {
+                "job", "jobs", "manifest_sha256", "process_sha256", "engine_sha256"
+            }
+            assert old["jobs"].keys() == current["jobs"].keys()
+            for row in (old, current):
+                ids.extend([row["job"], *row["jobs"].values()])
+    assert len(ids) == len(set(ids)) == 234
+    assert all(re.fullmatch("[a-f0-9]{32}", job) for job in ids)

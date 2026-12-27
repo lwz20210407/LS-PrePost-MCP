@@ -2,7 +2,9 @@
 
 import hashlib
 import json
+import subprocess
 from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
 
 from tests.version_policy_evidence import assert_version_extension
@@ -14,7 +16,8 @@ HISTORY = json.loads(ORIGINAL.read_bytes())
 FILE = EVIDENCE / "q06-native-binout-refresh/observations.json"
 DATA = json.loads(FILE.read_bytes())
 RUNS = DATA["runs"]
-ACTIVE = json.loads(FILE.with_name("binary-35b.json").read_bytes())
+PRIOR = json.loads(FILE.with_name("binary-35b.json").read_bytes())
+ACTIVE = json.loads(FILE.with_name("binary-56.json").read_bytes())
 
 
 def digest(path):
@@ -156,10 +159,12 @@ def test_binary_34b_retains_every_verified_column_and_every_typed_refusal():
 def test_binary_current_host_routing_and_native_owners_are_bound():
     # The archived run used the exact pre-G01 policy. Validate both the old bytes and the current addition.
     policy = "src/ls_prepost_mcp/native/versions.py"
-    assert_version_extension(ROOT / policy, ACTIVE["source_identity"][policy])
+    assert_version_extension(ROOT / policy, PRIOR["source_identity"][policy])
+    for path, expected in PRIOR["source_identity"].items():
+        archived = subprocess.check_output(["git", "show", PRIOR["head"] + ":" + path], cwd=ROOT)
+        assert hashlib.sha256(archived.replace(b"\r\n", b"\n")).hexdigest() == expected
     for path, expected in ACTIVE["source_identity"].items():
-        if path != policy:
-            assert digest(ROOT / path) == expected
+        assert digest(ROOT / path) == expected
     for path, expected in ACTIVE["modules_sha256_lf"].items():
         assert digest(ROOT / "src/ls_prepost_mcp" / path) == expected
     assert ACTIVE["sources"] == DATA["sources"]
@@ -192,3 +197,51 @@ def test_binary_35b_retains_every_verified_column_and_every_typed_refusal():
                 ids.extend((row["call_id"], row["native_id"]))
                 engines.append(row["engine_sha256"])
     assert len(ids) == len(set(ids)) == 300 and len(engines) == len(set(engines)) == 150
+
+
+
+def test_replayed_owner_and_typed_refusals_share_no_identifiers_with_the_four_prior_runs():
+    assert digest(FILE.with_name("binary-56.json")) == "6eb2d52afbed0432aca11510d9597ba775794d83c917b4701de1a3e031c11140"
+    assert ACTIVE["predecessor_sha256_lf"] == digest(FILE.with_name("binary-35b.json"))
+    assert ACTIVE["head"] == "9d77ff8f0070e80a7162c399969cc46dbb07ad93"
+    assert ACTIVE["tree"] == "b039eef489d9815e59a6841618defa14799c9f98"
+    assert ACTIVE["source_snapshot_sha256"] == "f1c33484e536f3b282cd8ce597a5df192b0c26d804e8509b6f742794a20d9509"
+    assert ACTIVE["source_count"] == 1276 and ACTIVE["captured_controls"] is False
+    assert ACTIVE["plan_sha256"] == "b8164974e4b78c8b6196847e24555253e295b648eb16f05560e85d9ea3f00c34"
+    assert ACTIVE["audit_sha256"] == PRIOR["audit_sha256"]
+    pins = ACTIVE["source_identity"]
+    assert len(pins) == 14
+    assert pins.keys() - PRIOR["source_identity"].keys() == {"src/ls_prepost_mcp/domain/results/physical.py"}
+    assert {name for name, value in PRIOR["source_identity"].items() if pins[name] != value} == {
+        "src/ls_prepost_mcp/domain/results/lasso_backend.py", "src/ls_prepost_mcp/server.py",
+        "src/ls_prepost_mcp/native/versions.py",
+    }
+    modules = ACTIVE["modules_sha256_lf"]
+    assert modules.keys() == PRIOR["modules_sha256_lf"].keys()
+    assert {p for p, h in modules.items() if PRIOR["modules_sha256_lf"][p] != h} == {
+        "domain/results/lasso_backend.py",
+    }
+    earlier = json.loads(FILE.with_name("binary-34b.json").read_bytes())
+    ids = [row[k] for doc in (HISTORY, DATA, earlier, PRIOR, ACTIVE) for group in doc["runs"]
+           for row in group["observations"] for k in ("call_id", "native_id")]
+    assert len(ids) == len(set(ids)) == 750
+    rows, engines, windows = [], set(), ACTIVE["native_job_windows"]
+    for prior, fresh in zip(PRIOR["runs"], ACTIVE["runs"], strict=True):
+        assert fresh.keys() == prior.keys()
+        assert all(prior[k] == fresh[k] for k in prior if k != "observations")
+        for old, new in zip(prior["observations"], fresh["observations"], strict=True):
+            assert old.keys() == new.keys()
+            changed = {k for k in old if old[k] != new[k]}
+            assert {"native_id", "call_id", "engine_sha256"} <= changed
+            assert changed <= {"native_id", "call_id", "engine_sha256", "script_sha256"}
+            assert new["process_isolation"] == "windows_job"
+            engines.add(new["engine_sha256"])
+            rows.append(new)
+    assert len(rows) == len(engines) == len(windows) == 75
+    assert set(windows) == {row["native_id"] for row in rows}
+    times = sorted((datetime.fromisoformat(a), datetime.fromisoformat(b)) for a, b in windows.values())
+    assert all(a < b <= c < d for (a, b), (c, d) in zip(times, times[1:]))
+    accepted = [row for row in rows if row["status"] == "verified"]
+    assert len(accepted) == 51 and sum(row["status"] == "refused" for row in rows) == 24
+    assert sum(row["reader_samples"] for row in accepted) == 155_245
+    assert sum(row["curves"] for row in accepted) == 193

@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -140,8 +141,32 @@ def test_paired_model_and_two_host_profiles_are_explicit_and_bound():
     assert main_files.keys() == basic["modules_sha256_lf"].keys() == new_files.keys()
     assert {k for k, v in main_files.items() if v != basic["modules_sha256_lf"][k]} == {"examples/workflows/paired_identify.py"}
     assert {k for k, v in main_files.items() if v != new_files[k]} == tensor_changes
+    previous = record
+    path = FOLDER / "pair-current-geometry.json"
+    assert digest(path) == "d4040e53db531788ed0b3e537b2e799e93f0acd7ca3a49ed680b876aa869e3e9"
+    record = json.loads(path.read_bytes())
+    assert record["actual_revision"] == "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd"
+    assert record["capture_tree"] == "44c2ceabddab922de1da85e5093cf109f612443e"
+    assert record["source_snapshot_sha256"] == "c1d1535d233ce516cdb6c4f7da41403715ca8322be6e16b8d8b1044e1c5c260e"
+    assert all(record[k] == previous[k] for k in ("inputs", "scope", "result", "reference"))
+    assert len(previous["calls"]) == 2 and {r["profile"] for r in previous["calls"]} == {"full", "compact"}
+    assert all(row["result_info"]["status"] == "partial" for row in previous["calls"])
+    assert all(row["extract_field"]["status"] == "succeeded" for row in previous["calls"])
+    assert all(re.fullmatch("[0-9a-f]{64}", row[k]["sha256"]) for row in previous["calls"] for k in keys)
+    all_ids = ids + [row[k]["job"] for run in (direct, previous, record) for row in run["calls"] for k in keys]
+    assert len(all_ids) == len(set(all_ids)) == 32
+    measured = record["modules_sha256_lf"]
+    assert set(measured) == set(new_files)
+    assert {k for k in new_files if new_files[k] != measured[k]} == {
+        "src/ls_prepost_mcp/domain/model/geometry.py", "src/ls_prepost_mcp/domain/model/schema.py",
+        "src/ls_prepost_mcp/domain/results/lasso_backend.py", "src/ls_prepost_mcp/field_metrics_tools.py",
+        "src/ls_prepost_mcp/tensor_field.py",
+    }
     for file, checksum in new_files.items():
-        assert digest(ROOT / file) == checksum
+        if measured[file] != checksum:
+            blob = subprocess.check_output(["git", "show", previous["actual_revision"] + ":" + file], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == checksum
+        assert digest(ROOT / file) == measured[file]
     sources = record["inputs"]
     assert sources["all_published_d3plot_git_blobs_verified"] is True
     assert sources["ansys_revision"] == "f23145746df5a2711d5144bdcecf2bdca01bcdf4"

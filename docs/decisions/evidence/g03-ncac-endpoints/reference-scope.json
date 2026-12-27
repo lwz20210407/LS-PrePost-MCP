@@ -1,0 +1,170 @@
+{
+  "task": "G03",
+  "schema": 5,
+  "read_only": true,
+  "native_executed": false,
+  "solver_executed": false,
+  "previous_sha256_lf": "466b094cacbb1e0db57b76d9afbc2a55bf0041ceb9f9b8fe2fc7fc9379dfa715",
+  "modules_sha256_lf": {
+    "src/ls_prepost_mcp/entity_query.py": "e4ae32d3ea9f34ce37935974c4e89c507ee7bbfb0a364ee84b45f2b52d0c2b9b",
+    "tests/test_entity_endpoint_owners.py": "207fa5ce3e43c636c2ec2091759dcc7d3bd5770335de973a645fb22335c3fe80",
+    "src/ls_prepost_mcp/domain/model/selectors.py": "d5c29027bde59c3fd6ed299d9f8117149cdcf5f463f4b2de5a073d1bd5cce8c3",
+    "src/ls_prepost_mcp/domain/model/references.py": "278039fa527c285883b9f9eb4fd9ca1d3352b38782357723fa52c628bea05352",
+    "src/ls_prepost_mcp/model_target_tools.py": "0db9d74406d0f0101f531e17838bcb4c8545719b9251c78f79b1c5add6b89ba2",
+    "src/ls_prepost_mcp/core/contracts.py": "2132feb271dc1b536fa3b1e645dc5e1172f6366359bd057b1fe28b74d36762ca"
+  },
+  "context": {
+    "git_head": "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd",
+    "git_tree": "44c2ceabddab922de1da85e5093cf109f612443e",
+    "files": 1282,
+    "dirty": false,
+    "source_snapshot_sha256": "c1d1535d233ce516cdb6c4f7da41403715ca8322be6e16b8d8b1044e1c5c260e",
+    "driver_sha256": "72fc31807bcc915d6af1127a0ad94886e5b7c8c8c3719b90a8e0e78aebcb75e7",
+    "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "cases": {
+    "econoline": {
+      "input_sha256": "c499aaece505203ea0895ca21044fd9c52e139e8033d78164aa92987354a56de",
+      "selector_sha256": "d5b6d3ee1e4259bbe43678c8c95a49275168e51ddc6c0523f942edcb6035f873",
+      "counts": {
+        "unique_parts": 400,
+        "unique_bodies": 817,
+        "overlap": 376,
+        "requested_overlap": 1
+      },
+      "runs": {
+        "full": {
+          "job_id": "c4e2838b8645456b857945e5e4fab596",
+          "status": "partial",
+          "manifest_sha256": "4bf033b642fe9e0fe2ab7a1097fc6f17c68e289545aad0528d3856d1bc9d3003",
+          "schema_sha256": "5eff853af1500caad4d6727e30ca603310ca84a7e5d4fc3c493ce6f1c0f94ca0",
+          "observed_rows_sha256": "243ff4d9d739b7d882d5a6f07703fa07a4b926d7133dfa252b08ed7ad13ec07d",
+          "returned": 12,
+          "error": null,
+          "warnings": [
+            "Ownership/bounds omit unsupported element connectivity"
+          ],
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          }
+        },
+        "compact": {
+          "job_id": "e39593d4a877497ebb8fcc58c5289bdc",
+          "status": "partial",
+          "manifest_sha256": "d9e3b74b1a2883499a0a3c4da1124e0effda2cb8321d59b5acb282ed5c18e63d",
+          "schema_sha256": "5774bc19759740c7d70ef9d8b5b8dc974c4e14b9782037fbc11da2515f7b187f",
+          "observed_rows_sha256": "243ff4d9d739b7d882d5a6f07703fa07a4b926d7133dfa252b08ed7ad13ec07d",
+          "returned": 12,
+          "error": null,
+          "warnings": [
+            "Ownership/bounds omit unsupported element connectivity"
+          ],
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          }
+        }
+      }
+    },
+    "silverado": {
+      "input_sha256": "efdda40322a75e7d8bbb462f734644f7878b11778ad28146635b381b9e9f6597",
+      "selector_sha256": "cd3679400196859ccdea9639423cf9205bb36f12968055342dc739100088f848",
+      "counts": {
+        "unique_parts": 720,
+        "unique_bodies": 1,
+        "overlap": 0,
+        "requested_overlap": 0
+      },
+      "runs": {
+        "full": {
+          "job_id": "764919f05174439090836532520106ce",
+          "status": "partial",
+          "manifest_sha256": "9eabd19b3e38b1ff732e3f71ec8918c10ae3ff5959461d735b472974609141e0",
+          "schema_sha256": "5eff853af1500caad4d6727e30ca603310ca84a7e5d4fc3c493ce6f1c0f94ca0",
+          "observed_rows_sha256": "184ddfa6bb5b05d1d359ae48ffce93f78ff3125e2ac0d57ee3c6263080472edf",
+          "returned": 15,
+          "error": null,
+          "warnings": [
+            "Ownership/bounds omit unsupported element connectivity"
+          ],
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          }
+        },
+        "compact": {
+          "job_id": "2c47e4d636c04d1796b5a3dfa22a93da",
+          "status": "partial",
+          "manifest_sha256": "62e062a62a99479397c1a96a4f6f92bf6fc6bccb69ba449d64b26a86b5644972",
+          "schema_sha256": "5774bc19759740c7d70ef9d8b5b8dc974c4e14b9782037fbc11da2515f7b187f",
+          "observed_rows_sha256": "184ddfa6bb5b05d1d359ae48ffce93f78ff3125e2ac0d57ee3c6263080472edf",
+          "returned": 15,
+          "error": null,
+          "warnings": [
+            "Ownership/bounds omit unsupported element connectivity"
+          ],
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          }
+        }
+      }
+    },
+    "yaris": {
+      "input_sha256": "9eb0bda9a3299a6d07d2f19f8291e05cc7bb5b05d62c718897adc0ce9619f400",
+      "selector_sha256": "389687d997ba071753b503702cdbbb1a2657311562a165d3add03821ae0f2f95",
+      "counts": {
+        "unique_parts": 917,
+        "unique_bodies": 731,
+        "overlap": 0,
+        "requested_overlap": 0
+      },
+      "runs": {
+        "full": {
+          "job_id": "4e32410db4fe417ab9e3720f686a2702",
+          "status": "partial",
+          "manifest_sha256": "e3a447ff575ddd220f3f0102b2d5a3800cd63484a9f1e8065e1f75e8e75ef3f0",
+          "schema_sha256": "5eff853af1500caad4d6727e30ca603310ca84a7e5d4fc3c493ce6f1c0f94ca0",
+          "observed_rows_sha256": "e03f2f3f617ea9e0a1f72f921e8e873eea4e0167ce79b12dd4a453135aec195d",
+          "returned": 14,
+          "error": null,
+          "warnings": [
+            "Ownership/bounds omit unsupported element connectivity"
+          ],
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          }
+        },
+        "compact": {
+          "job_id": "e00833185ac343b1b99dd09e8d7d9b8e",
+          "status": "partial",
+          "manifest_sha256": "a6a2f8e418637bd105df2ed73eacddc339476fd5990c7fc80174c314756882c2",
+          "schema_sha256": "5774bc19759740c7d70ef9d8b5b8dc974c4e14b9782037fbc11da2515f7b187f",
+          "observed_rows_sha256": "e03f2f3f617ea9e0a1f72f921e8e873eea4e0167ce79b12dd4a453135aec195d",
+          "returned": 14,
+          "error": null,
+          "warnings": [
+            "Ownership/bounds omit unsupported element connectivity"
+          ],
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          }
+        }
+      }
+    }
+  },
+  "verification": {
+    "host_runs": 6,
+    "prior_jobs": 42,
+    "log_sha256": "1a3dbae2281b7773ce8880cadb9f44c8ab078ae999f7476e86cd530082925a98",
+    "audit_sha256": "5a90ecf41ab6c332d14cefe220a22b682a9af98e03769aa8dfbc8c61b081ae1a",
+    "changed_sources": [
+      "src/ls_prepost_mcp/domain/model/references.py",
+      "src/ls_prepost_mcp/model_target_tools.py"
+    ],
+    "driver_failures": 0
+  }
+}

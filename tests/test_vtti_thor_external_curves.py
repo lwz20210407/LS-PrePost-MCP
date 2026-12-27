@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,8 +24,32 @@ def test_thor_author_curves_have_consecutive_plot_save_commands():
     assert data["head"] == "4c0127043e33faf7cd5dab0c10f45aeb9de580e9"
     assert data["tree"] == "9b52e042ae3f961409b79c5a68822c3cae0a5fd6"
     assert len(data["modules"]) == 7
-    for path, expected in data["modules"].items():
-        assert digest(ROOT / path) == expected
+    path = FILE.with_name("external-curves-d58.json")
+    assert digest(path) == "9ccb4706a3be5430295683a68e068acd4b4f35bab9c18a9b5b588fb584a9e61b"
+    earlier, observed = data, json.loads(path.read_bytes())
+    assert all(observed[k] == earlier[k] for k in ("doi", "license", "archive", "cfile", "source"))
+
+    assert observed["head"] == "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd"
+    assert observed["tree"] == "44c2ceabddab922de1da85e5093cf109f612443e"
+    assert observed["receipt"] != earlier["receipt"]
+    assert observed["modules"].keys() == earlier["modules"].keys()
+    assert {k for k, v in earlier["modules"].items() if observed["modules"][k] != v} == {
+        "src/ls_prepost_mcp/domain/results/lasso_backend.py", "src/ls_prepost_mcp/server.py",
+    }
+    for name, token in earlier["modules"].items():
+        if token != observed["modules"][name]:
+            blob = subprocess.check_output(["git", "show", earlier["head"] + ":" + name], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == token
+        assert digest(ROOT / name) == observed["modules"][name]
+    captures = []
+    for row, prior in zip(observed["curves"], earlier["curves"], strict=True):
+        assert row == dict(prior, profiles=row["profiles"])
+        assert row["profiles"].keys() == prior["profiles"].keys() == {"full", "compact"}
+        for record in (row, prior):
+            captures.extend(record["profiles"].values())
+    for key, width in (("job", 32), ("manifest", 64), ("wire", 64)):
+        assert len({x[key] for x in captures}) == 12
+        assert all(re.fullmatch("[0-9a-f]{%s}" % width, x[key]) for x in captures)
     prefix = "T2_Injury_Risk/TL5CMB2_last/THOR/results/"
     assert data["cfile"]["path"] == prefix + "lspost.cfile"
     assert [m["path"] for m in data["source"]] == [prefix + f"binout{i:04d}" for i in [0, 1, 2, 3, 9]]

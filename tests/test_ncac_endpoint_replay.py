@@ -5,6 +5,8 @@ import json
 import re
 from pathlib import Path
 
+from tests.preprocess_entry_replay import _sources
+
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
 FILE = EV / "g03-ncac-endpoints/observations.json"
@@ -16,6 +18,8 @@ PAIRED = FILE.with_name("paired-scope.json")
 CURRENT = json.loads(PAIRED.read_bytes())
 PID_FILE = FILE.with_name("pid-scope.json")
 LATEST = json.loads(PID_FILE.read_bytes())
+REFERENCE_FILE = FILE.with_name("reference-scope.json")
+REFERENCE = json.loads(REFERENCE_FILE.read_bytes())
 
 
 def digest(path):
@@ -39,7 +43,9 @@ def test_original_omission_and_driver_failure_remain_explicit():
     assert integrated["source_snapshot_sha256"] == "8aa794538b025f4505905ad3e89b9a03ebfa4a333ae306bd610fc4ce2f6401eb"
     assert not integrated["dirty"] and integrated["files"] == 1101
     assert integrated["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
-    for name, token in LATEST["modules_sha256_lf"].items():
+    _sources(LATEST["context"]["git_head"], LATEST["modules_sha256_lf"])
+    _sources(REFERENCE["context"]["git_head"], REFERENCE["modules_sha256_lf"])
+    for name, token in REFERENCE["modules_sha256_lf"].items():
         assert digest(ROOT / name) == token
     assert not re.search(r'(?<!\w)[A-Za-z]:[\\/]|\\\\|/Users/|/home/|/tmp/|@', json.dumps(DATA))
     for key in ("entity_id", "coordinates", "body_ids", "part_ids", "material_ids", "path", "elements", "nodes"):
@@ -213,3 +219,46 @@ def test_part_and_cnrb_overlap_is_not_a_duplicate_part_and_limits_remain_explici
     assert not re.search(r'(?<!\w)[A-Za-z]:[\\/]|\\\\|/Users/|/home/|/tmp/|@', json.dumps(LATEST))
     for key in ("entity_id", "coordinates", "body_ids", "part_ids", "material_ids", "path", "elements", "nodes"):
         assert f'"{key}":' not in json.dumps(LATEST)
+
+
+def test_reference_classification_keeps_all_six_partial_results_and_no_unverified_rows():
+    assert digest(REFERENCE_FILE) == "663a71db3ac3ba82d4645cb597f539e10e167c29d8ea9e199b6817c436262959"
+    assert REFERENCE["previous_sha256_lf"] == digest(PID_FILE)
+    assert REFERENCE["task"] == "G03" and REFERENCE["schema"] == 5
+    assert REFERENCE["read_only"] and REFERENCE["native_executed"] is REFERENCE["solver_executed"] is False
+    context = REFERENCE["context"]
+    assert context["git_head"] == "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd"
+    assert context["git_tree"] == "44c2ceabddab922de1da85e5093cf109f612443e"
+    assert context["source_snapshot_sha256"] == "c1d1535d233ce516cdb6c4f7da41403715ca8322be6e16b8d8b1044e1c5c260e"
+    assert not context["dirty"] and context["files"] == 1282
+    assert context["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
+    audit = REFERENCE["verification"]
+    assert audit["host_runs"] == 6 and audit["prior_jobs"] == 42 and audit["driver_failures"] == 0
+    previous = LATEST["modules_sha256_lf"]
+    modules = REFERENCE["modules_sha256_lf"]
+    assert modules.keys() == previous.keys()
+    changed = {k for k in modules if modules[k] != previous[k]}
+    assert changed == set(audit["changed_sources"]) == {
+        "src/ls_prepost_mcp/domain/model/references.py",
+        "src/ls_prepost_mcp/model_target_tools.py",
+    }
+    assert REFERENCE["cases"].keys() == LATEST["cases"].keys()
+    historical = json.dumps([DATA, SCOPE, CURRENT, LATEST])
+    jobs, manifests = set(), set()
+    for case, sample in REFERENCE["cases"].items():
+        prior = LATEST["cases"][case]
+        assert {**sample, "runs": prior["runs"]} == prior
+        assert set(sample["runs"]) == {"full", "compact"}
+        for profile, row in sample["runs"].items():
+            old = prior["runs"][profile]
+            assert set(old) - set(row) == {"first_job", "first_manifest_sha256"}
+            assert {**old, **row} == {**old, "job_id": row["job_id"], "manifest_sha256": row["manifest_sha256"]}
+            assert re.fullmatch("[a-f0-9]{32}", row["job_id"]) and row["job_id"] not in historical
+            assert re.fullmatch("[a-f0-9]{64}", row["manifest_sha256"]) and row["manifest_sha256"] not in historical
+            jobs.add(row["job_id"])
+            manifests.add(row["manifest_sha256"])
+            assert row["status"] == "partial" and row["checks"]["requested_properties"] == "missing"
+    assert len(jobs) == len(manifests) == 6
+    assert not re.search(r'(?<!\w)[A-Za-z]:[\\/]|\\\\|/Users/|/home/|/tmp/|@', json.dumps(REFERENCE))
+    for key in ("entity_id", "coordinates", "body_ids", "part_ids", "material_ids", "path", "elements", "nodes"):
+        assert f'"{key}":' not in json.dumps(REFERENCE)

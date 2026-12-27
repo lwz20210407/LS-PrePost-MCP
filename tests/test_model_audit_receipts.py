@@ -3,13 +3,13 @@
 import hashlib
 import json
 import re
+import subprocess
 from datetime import datetime
 from pathlib import Path
 
 from examples.workflows import solid_keyword_audit as public
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.service import Service
-from tests.contact_audit_scope import check_source
 from tests.test_model_audit_recipe import LIMITS, mixed
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -20,6 +20,12 @@ REPLAY = FILE.parents[1] / "p09-model-audit-t2-replay" / "recipes.json"
 LATEST = json.loads(REPLAY.read_bytes())
 SOURCES = ARCHIVE["measured_sources"]
 PINS = dict(full=hashlib.sha256(mixed()).hexdigest(), compact=hashlib.sha256(mixed(0.)).hexdigest(), **public.PINS)
+
+
+def check_source(path, checksum, commit=LATEST["head"]):
+    """Check exactly the revision that produced each receipt, including the archived D34b run."""
+    data = subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=PROJECT, timeout=30)
+    assert hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest() == checksum
 
 
 def digest(path):
@@ -40,6 +46,9 @@ def test_model_audit_registration_and_source_identity(tmp_path):
             value = ctx["source_files"][path]["sha256_lf"]
             if path.endswith("/model_audit.py"):
                 assert value == "674f92a8ed0c4ff689a9f28c637fd33e94fcfdae6cb117fb7ab6bf35e071450f"
+            elif path == "tests/test_model_audit_recipe.py":
+                assert value == LATEST["source_files_lf"][path]
+                check_source(path, value)
             else:
                 assert value == digest(PROJECT / path)
     result, = Service(Settings(tmp_path)).find_recipe("model_audit", task_id="P09", limit=1)

@@ -68,7 +68,25 @@ def test_selector_handoff_binds_readers_and_real_stdio_methods():
     assert {name for name in after if after[name] != live[name]} == {
         "src/ls_prepost_mcp/domain/model/selectors.py",
     }
-    for name, token in live.items():
+    latest_file = PATH.with_name("observations-58.json")
+    assert digest(latest_file) == "969a80e3ae2ea9996e6711f37ef4a94e0ce6c9808f5ee427bbc0efb4dc16bc41"
+    observed = json.loads(latest_file.read_bytes())
+    assert observed["head"] == "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd"
+    assert observed["tree"] == "44c2ceabddab922de1da85e5093cf109f612443e"
+    assert observed["snapshot"] == "c1d1535d233ce516cdb6c4f7da41403715ca8322be6e16b8d8b1044e1c5c260e"
+    assert observed["source_file_count"] == 1282
+    assert observed.keys() == latest.keys()
+    assert all(observed[k] == latest[k] for k in latest.keys() - changed)
+    assert observed["probe_sha256_lf"] == latest["probe_sha256_lf"]
+    checked = observed["sources_lf"]
+    assert set(checked) == set(live) | {f"src/ls_prepost_mcp/{k}.py" for k in (
+        "domain/results/physical", "field_publication", "result_validity", "server", "compact_server",
+    )}
+    assert {k for k in live if live[k] != checked[k]} == {f"src/ls_prepost_mcp/{k}.py" for k in (
+        "domain/results/lasso_backend", "domain/model/geometry", "history_tools",
+        "field_metrics_tools", "tensor_field", "model_target_tools",
+    )}
+    for name, token in checked.items():
         assert digest(ROOT / name) == token
 
 
@@ -168,3 +186,15 @@ def _compare_handoffs(previous, current):
             archived.add(prior["job"])
     assert len(jobs) == len(archived) == 46 and jobs.isdisjoint(archived)
     return archived, jobs
+
+
+def test_changed_readers_keep_all_forty_eight_requests_and_earlier_empty_selections():
+    earlier = json.loads(PATH.with_name("observations-49b.json").read_bytes())
+    observed = json.loads(PATH.with_name("observations-58.json").read_bytes())
+    prior, fresh = _compare_handoffs(earlier, observed)
+    for name in ("observations.json", "observations-45.json"):
+        other = json.loads(PATH.with_name(name).read_bytes())
+        ids = {x["job"] for row in other["rows"] for x in row["entries"].values() if x["job"]}
+        assert len(ids) == 46 and not ids & (prior | fresh)
+        prior.update(ids)
+    assert len(prior | fresh) == 184
