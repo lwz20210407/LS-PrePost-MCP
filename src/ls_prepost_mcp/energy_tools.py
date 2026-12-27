@@ -120,7 +120,8 @@ class EnergyTools:
                            input_format=kind, time_units=time_units, input_identities=list(identities.values()),
                            input_identity_policy="full SHA256" if native_check else "SHA256 up to 64 MiB; size/mtime otherwise",
                            parts_time_axis="stored MATSUM times; no interpolation to GLSTAT",
-                           part_status="not_requested" if not include_parts else "unavailable" if part_error else "read")
+                           part_status=("not_requested" if not include_parts else "unavailable" if part_error
+                                        else "incomplete" if summary["parts_time_monotonic"] is False else "read"))
             if any(not identity.get("sha256") for identity in identities.values()):
                 summary["warnings"].append("Large source identities use size/mtime, not full content hashes")
             if part_error:
@@ -156,7 +157,8 @@ class EnergyTools:
                 raise ValueError("Energy input family changed while being read")
             atomic_json(directory / "summary.json", summary)
             artifacts.append(check_artifact(directory / "summary.json", "json"))
-            incomplete = summary["verdict"] == "incomplete" or part_error is not None or not summary["time_monotonic"]
+            incomplete = (summary["verdict"] == "incomplete" or part_error is not None
+                          or not summary["time_monotonic"] or summary["parts_time_monotonic"] is False)
             result = JobResult(operation="check_energy", status="partial" if incomplete else "succeeded",
                 backend=summary["backend"], job_id=manifest["job_id"], data=summary,
                 warnings=summary["warnings"], checks=native_checks + [CheckResult(name=name, status=check["status"], required=False)
