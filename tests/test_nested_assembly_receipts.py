@@ -8,6 +8,7 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
+from tests.p06_p09_replay import assert_after_host
 from tests.test_include_model_audit import assembly
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -116,7 +117,7 @@ def test_nested_replays_use_identical_expansion_and_host_checks_before_dispatch(
                 blob = subprocess.check_output(["git", "show", row["source"]["head"] + ":" + name], cwd=ROOT)
                 assert digest(blob.replace(b"\r\n", b"\n")) == expected
             if row is c:
-                assert digest((ROOT / name).read_bytes().replace(b"\r\n", b"\n")) == expected
+                assert_after_host(name, expected)
         previous = all_paths
     assert set(json.loads(OBS.read_bytes())["source_lf"]).issubset(previous)
 
