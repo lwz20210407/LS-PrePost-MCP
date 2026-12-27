@@ -50,12 +50,27 @@ def observations():
     return result
 
 
+def mesh_replay():
+    proof = lf(OBSERVATIONS.with_name("mesh-replay.json").read_bytes())
+    assert sha(proof) == "f2e2165e4ae59db985fd1f0716599609e0f75f98200a9d24eea3f7570a949af9"
+    result = json.loads(proof)
+    assert result["prior_comparison_sha256_lf"] == sha(lf(OBSERVATIONS.read_bytes()))
+    assert result["previous"] == observations()["current"]
+    assert result["current"]["head"] == "e2d2d955d80acf9cccbd96d9871aa30ef209c9cc"
+    return result
+
+
 def check_source(path, measured):
-    """Every path stays byte-bound. Require both historical and new digests for the two changed modules."""
+    """Bind each recorded module to its own historical and current source."""
     current = sha(lf((ROOT / path).read_bytes()))
     if path in BEFORE:
         assert measured == BEFORE[path] and current == AFTER[path], path
         observations()
+    elif path in {"src/ls_prepost_mcp/domain/model/operations.py", "src/ls_prepost_mcp/domain/model/quality.py"}:
+        data = mesh_replay()
+        digests = data["changed"][path]
+        assert measured == digests["before"] == sha(raw(CURRENT, path))
+        assert current == digests["after"] == sha(raw(data["current"]["head"], path))
     else:
         assert measured == current, path
 
