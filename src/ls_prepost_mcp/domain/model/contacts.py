@@ -233,6 +233,20 @@ def _parameters(params: object) -> dict[str, object]:
     return values
 
 
+def _validate_title(title: object, target: SourceFile) -> None:
+    """Card ID uses ten columns for CID and seventy bytes for the heading."""
+    if title is None:
+        return
+    if not isinstance(title, str) or not title.isprintable():
+        raise FieldError("Contact title must be printable text without control characters")
+    try:
+        encoded = target.to_text(title)
+    except ValueError as exc:
+        raise FieldError(f"Cannot encode contact title in destination file: {exc}") from exc
+    if len(encoded) > 70:
+        raise FieldError("Contact title exceeds 70 bytes in the destination file")
+
+
 def _contact_order(deck: KeywordDeck, file: SourceFile | None) -> list[Block | None]:
     """Preview the contact insertions in expanded deck order without changing any source."""
     if file is None or file is deck.main:
@@ -287,6 +301,8 @@ def add_contact(deck: KeywordDeck, recipe: str, a: object, b: object = None, *, 
         raise FieldError("Negative Contact CID is unsupported by add_contact")
     if cid is None and title:
         raise FieldError("A contact title needs a contact ID (cid)")
+    if title is not None:
+        _validate_title(title, file or deck.main)
     values = _parameters(params)
     names = links.field_names(keyword)
     side_a, type_a, side_b, type_b = (("surfa", "surfatyp", "surfb", "surfbtyp") if "surfa" in names
@@ -299,7 +315,14 @@ def add_contact(deck: KeywordDeck, recipe: str, a: object, b: object = None, *, 
         raise FieldError(f"{keyword}: give the static friction coefficient fs (0 is a valid choice)")
     # R17 Vol I 11-25: SABOXID/SBBOXID only with a part, part set or "all" side, never for ERODING
     # (checked before any set is created, so a refusal leaves the deck unchanged)
-    for box, spec in (("saboxid", a), ("sbboxid", b)):
+    if recipe == "eroding_surface_to_surface":
+        # The SDK raises a bare Exception for out-of-range erosion options.
+        for key in ("isym", "erosop", "iadj"):
+            if key in values:
+                values[key] = exact_integer(values[key], f"Contact {key}")
+                if values[key] not in (0, 1):
+                    raise FieldError(f"Contact {key} must be 0 or 1")
+    for box, spec in (("saboxid", a), ("sbboxid", b), ("sboxid", a), ("mboxid", b)):
         if values.get(box) and (recipe == "eroding_surface_to_surface" or _code(spec) not in (2, 3, 5, 6)):
             raise FieldError(f"{box.upper()} needs that side as a part, part set or all, and is not "
                              "available for ERODING contacts")
@@ -312,9 +335,15 @@ def add_contact(deck: KeywordDeck, recipe: str, a: object, b: object = None, *, 
     fields[side_a], fields[type_a] = _allocate(deck, plan_a, "A", created)
     if plan_b is not None:
         fields[side_b], fields[type_b] = _allocate(deck, plan_b, "B", created)
+    # PyDYNA emits characters, while a keyword file holds one byte per slot.
+    # Route multilingual titles through KeywordDeck's target-file encoder.
+    encoded_title = bool(title and not title.isascii())
     if cid is not None:
-        keyword, fields = keyword + "_ID", {"cid": cid, "heading": title or "", **fields}
+        heading = "" if encoded_title else title or ""
+        keyword, fields = keyword + "_ID", {"cid": cid, "heading": heading, **fields}
     block = insert_card(deck, keyword, fields, file=file)[0]
+    if encoded_title:
+        deck.set(block, "heading", title)
     return {"keyword": keyword, "file": str(block.file.path), "line": block.line_number, "created_sets": created,
             "sides": {"a": [fields[side_a], fields[type_a]],
                       "b": [fields[side_b], fields[type_b]] if allowed_b is not None else None}}
