@@ -261,6 +261,7 @@ def _create_set(deck: KeywordDeck, edit: dict) -> Change:
     if any(key in edit for key in ("ranges", "set_ids")):
         raise FieldError("ranges/set_ids require an explicit compact node-set representation")
     _target_fields(edit, {"kind", "representation", "sid", "title", "file"})
+    select = {}
     if "selector" in edit:
         if kind == "segment":
             nodes = np.asarray(_selected(deck, edit["selector"], "node"), dtype=np.int64)
@@ -288,8 +289,8 @@ def _create_set(deck: KeywordDeck, edit: dict) -> Change:
     change = deck.changes[-1]
     change.description = f"created {blocks[0].name} sid={sid} with {len(items)} items"
     if kind == "segment" and "ids" not in edit:
-        select = dict(edit.get("select") or {})
-        check = geometry.check_segment_normals(deck, blocks[0], select.get("direction"), select.get("angle", 30.0))
+        check = geometry.check_segment_normals(deck, blocks[0], select.get("direction"), select.get("angle", 30.0),
+                                               parts=select.get("parts"))
         if check["failures"]:
             deck.delete(blocks[0], force=True)
             raise FieldError(f"Segment normal check failed on rows {check['failures'][:10]} of the new set")

@@ -266,8 +266,28 @@ def exterior_segments(deck: KeywordDeck, parts: list[int] | None = None, directi
     return faces[keep]
 
 
+def _face_owner(conn: np.ndarray, face: list[int]) -> np.ndarray | None:
+    """Require exactly one matching face, including quad edges and triangular padding."""
+    corners = set(face)
+    if len(corners) != (3 if face[2] == face[3] else 4):
+        return None
+    # A padded tet apex can appear five times. Counting occurrences does not
+    # establish membership, and three corners of a quad do not make a face.
+    nearby = conn[(conn == face[0]).any(axis=1)]
+    faces, owners = _faces(nearby)
+    matches = []
+    for row, owner in zip(faces, owners, strict=True):
+        if set(row) != corners:
+            continue
+        if len(corners) == 4 and row[(row.tolist().index(face[0]) + 2) % 4] != face[2]:
+            continue
+        matches.append(owner)
+    return nearby[matches[0]] if len(matches) == 1 else None
+
+
 def check_segment_normals(deck: KeywordDeck, block: object, direction: list[float] | None = None,
-                          angle: float = 30.0, samples: int = 20, seed: int = 0) -> dict:
+                          angle: float = 30.0, samples: int = 20, seed: int = 0,
+                          *, parts: list[int] | None = None) -> dict:
     """Independent check of a written segment set (tasks.yaml P04): sampled segments, read back.
 
     Each sampled segment's right-hand-rule normal must point away from the solid element whose
@@ -277,19 +297,26 @@ def check_segment_normals(deck: KeywordDeck, block: object, direction: list[floa
     picks = np.random.default_rng(seed).choice(len(rows), size=min(samples, len(rows)), replace=False)
     node_ids, xyz = nodes(deck)
     lookup = _index(node_ids)
-    _, _, conn = elements(deck, "*ELEMENT_SOLID", 8)
+    _, pids, conn = elements(deck, "*ELEMENT_SOLID", 8)
+    if parts is not None:
+        conn = conn[np.isin(pids, parts)]
     unit = None if direction is None else np.asarray(direction, dtype=float) / np.linalg.norm(direction)
     failures, worst, outward = [], 0.0, 0
     for row in (rows[int(i)] for i in picks):
         face = [int(deck.get(block, f"n{i}", row=row).value or 0) for i in range(1, 5)]
+        owner = _face_owner(conn, face)
+        if owner is None or owner.min() <= 0 or owner.max() >= lookup.size or (lookup[owner] < 0).any():
+            failures.append(row)
+            continue
         p = xyz[lookup[np.asarray(face)]]
         normal = np.cross(p[2] - p[0], p[3] - p[1]) if face[2] != face[3] else np.cross(p[1] - p[0], p[2] - p[0])
-        normal /= np.linalg.norm(normal)
-        owners = np.flatnonzero(np.isin(conn, list(set(face))).sum(axis=1) >= len(set(face)))
-        good = bool(owners.size)
-        if owners.size:
-            centroid = xyz[lookup[conn[owners[0]]]].mean(axis=0)
-            good = float(normal @ (p.mean(axis=0) - centroid)) > 0
+        length = np.linalg.norm(normal)
+        if not np.isfinite(length) or length == 0:
+            failures.append(row)
+            continue
+        normal /= length
+        centroid = xyz[lookup[owner]].mean(axis=0)
+        good = float(normal @ (p.mean(axis=0) - centroid)) > 0
         outward += good
         if unit is not None:
             between = float(np.degrees(np.arccos(np.clip(normal @ unit, -1.0, 1.0))))
