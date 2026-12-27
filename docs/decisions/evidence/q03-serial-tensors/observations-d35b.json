@@ -1,0 +1,3959 @@
+{
+  "head": "65c6664aa31bd18ea0d82a476e1b49158b7da6cd",
+  "modules_sha256_lf": {
+    "src/ls_prepost_mcp/domain/results/export.py": "c99e1faa1b2c3c67f25ea3b99aa256d54aa411afb9d11381163bdbc4577ee791",
+    "src/ls_prepost_mcp/domain/results/lasso_backend.py": "5cf0ef245b3d65643b138ee8fe0a53e6553dfb0abd3bb65b608ab9fd4d6ef039",
+    "src/ls_prepost_mcp/field_metrics_tools.py": "f10e302c0dd4c8d2810dbf8250f468ee9969ca49ad0977370a89e0dbbd61ca1e",
+    "src/ls_prepost_mcp/fringe_sampling.py": "ad1cb5aec75d6924ce74673165b9e5e12ef0e2a2a2ed995552dad488ffd9e52b",
+    "src/ls_prepost_mcp/tensor_batch_shell.py": "0c8be3b42da9ba6d694853535cf792153c4c82099e501cfa629384a265762753",
+    "src/ls_prepost_mcp/tensor_batches.py": "e22b88b103404be1de77e0bb193a57ac456b11ae5d2872b4f8c5ec1d2689ce08",
+    "src/ls_prepost_mcp/tensor_field.py": "ed5e7193802490cf6455ace3c51f2249e769909bebda8b86cc02892a9395d917"
+  },
+  "plan_sha256": "73a99246a7a46a29dd88e9359e8229860b69cff25608aa6b5804c99af9692c5b",
+  "reviewer_sha256": "e595ea0f0b43325f8f708d86749e617d72480eca1b9e1350bef0540ee7bcc359",
+  "runs": [
+    {
+      "active": 10200,
+      "backend": "lasso-python 2.0.4",
+      "batches": [
+        {
+          "atol": [
+            82.81749599999999,
+            91.23052,
+            100.83255199999999,
+            44.987956,
+            46.298276,
+            46.012924
+          ],
+          "different_components": 6000,
+          "first_id": 5851,
+          "job": "c1fa8dacf64e4c4388f2af58116e91b3",
+          "last_id": 6850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.947959065437317,
+          "max_error_fraction": 0.005243941654215112,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "3b2bca2b49bce9ea61f84c26ea818dde0e9fee465dec7e542c4efba767a1147e",
+          "native_source_sha256": "292cbbdab56a75397ec019845a58b88a3da234410a6cd17e4327674edb171a58",
+          "normalized_csv_sha256": "3b2bca2b49bce9ea61f84c26ea818dde0e9fee465dec7e542c4efba767a1147e",
+          "ordered_ids_i64le_sha256": "c8d6955cb26e0afd02e2a5004a058e436ee49a97eb3afa92607551a6817f8b53",
+          "ordered_tensor_f64le_sha256": "af053200f7d9f8e5885f0ab8e7b9db247538a491b311848b4a8885c26a84ff95",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            90.567208,
+            95.755208,
+            100.83255199999999,
+            44.987956,
+            45.65904,
+            48.728092
+          ],
+          "different_components": 6000,
+          "first_id": 6851,
+          "job": "5ccbe828cc474e9694d13a9b82bd6a36",
+          "last_id": 7850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.961053431034088,
+          "max_error_fraction": 0.005497629047102967,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "ffee14a0ae64aee89d3fefcfaf1b19d62bfd0d7fd60b299f2971d5b054da052c",
+          "native_source_sha256": "125c1a631b16519af713e71c26b07f03bd8b2eb9c421dc4307340cf0153fd79e",
+          "normalized_csv_sha256": "ffee14a0ae64aee89d3fefcfaf1b19d62bfd0d7fd60b299f2971d5b054da052c",
+          "ordered_ids_i64le_sha256": "ddf7203c2761f748e56a28530aa06c5153ee9a376f559a1652cf2e3556a0e479",
+          "ordered_tensor_f64le_sha256": "c740e7735062c4beb318ca3994c8db46fbcdea982acefe0734cafbd6237f230b",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            84.806,
+            88.946848,
+            90.462728,
+            41.420576,
+            47.31632,
+            43.023176
+          ],
+          "different_components": 6000,
+          "first_id": 7851,
+          "job": "6713b7c1d6794927a28ae1a6a616b36e",
+          "last_id": 8850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.882405549287796,
+          "max_error_fraction": 0.005498967088478966,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "8de01dc7014c07692246dc9f34c2e1526a60fd7dbb8df05e10605ffdda08e155",
+          "native_source_sha256": "56dcc343883d794db289a0e1d53a9494f936f34b181a5ebbcb52af4431cc41e1",
+          "normalized_csv_sha256": "8de01dc7014c07692246dc9f34c2e1526a60fd7dbb8df05e10605ffdda08e155",
+          "ordered_ids_i64le_sha256": "00e1379fbfc43ae134186de0b600500cb67fa4ae773f7c31dc7d6cf976a3ef3f",
+          "ordered_tensor_f64le_sha256": "a31f6fbefee67a549d97f85343678164166270b5db4fcce61172a97f6c033c22",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            91.80659999999999,
+            93.287064,
+            99.47980799999999,
+            48.14058,
+            44.907931999999995,
+            42.005863999999995
+          ],
+          "different_components": 6000,
+          "first_id": 8851,
+          "job": "04acd31719fe420e8fa1553789a5639e",
+          "last_id": 9850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.797564476728439,
+          "max_error_fraction": 0.005247243977595716,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "377065f48dbfc9cd82330cd70b01e75820cf5fb79e282c6e540a8714cf85f597",
+          "native_source_sha256": "e86a1c92792a1be051c82e7f9a3a7ebf755da670936e1aedd3963d65ecfe7a97",
+          "normalized_csv_sha256": "377065f48dbfc9cd82330cd70b01e75820cf5fb79e282c6e540a8714cf85f597",
+          "ordered_ids_i64le_sha256": "e1a81c205f7c0ed3801ff7e3e277ec8709612bc531f46702c841612b398d110f",
+          "ordered_tensor_f64le_sha256": "b63b558e9da69bae10067e7c5a8c9ab959dfc5a1d982611d225e77c473c7113b",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            90.567208,
+            96.20840799999999,
+            98.704216,
+            45.723127999999996,
+            46.207632,
+            48.728092
+          ],
+          "different_components": 6000,
+          "first_id": 9851,
+          "job": "de71f76f649448deb363702ca2ab3d85",
+          "last_id": 10850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.961053565144539,
+          "max_error_fraction": 0.00490160441029639,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "5b7af7e6da19d6549e4eac2b1a9776ea0bb3cf7efa6fd628cc40b6340b3c21e4",
+          "native_source_sha256": "30d031eed12a1eaac63457da842fd3a1147d1f1021afc5894b1a94c381d09996",
+          "normalized_csv_sha256": "5b7af7e6da19d6549e4eac2b1a9776ea0bb3cf7efa6fd628cc40b6340b3c21e4",
+          "ordered_ids_i64le_sha256": "f5e1b813ca6b0038351b84b2e8720bdac7c0fac551f21de3aafb75e685aaaf3a",
+          "ordered_tensor_f64le_sha256": "f5b132f738c30ac79cfc9c9d3c707f83b72c048b4727d513a7597a67b61330b6",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            91.80659999999999,
+            93.140424,
+            101.860224,
+            44.868828,
+            44.91236,
+            42.868795999999996
+          ],
+          "different_components": 6000,
+          "first_id": 10851,
+          "job": "4d15dc2d896f433aadddac7c4f1b586a",
+          "last_id": 11850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.882405579090118,
+          "max_error_fraction": 0.005051939303658611,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "78b62365157ee56379b654d114d7be6b788c792bb17b7819872530821a031f8a",
+          "native_source_sha256": "673ab1201956e88d27746aa48bcc50549fc767b381cc9b5619a899930718e056",
+          "normalized_csv_sha256": "78b62365157ee56379b654d114d7be6b788c792bb17b7819872530821a031f8a",
+          "ordered_ids_i64le_sha256": "ee90a524a80f3cd52068414ccd5d32a857c8b9463c1c8bef886adf957068c13b",
+          "ordered_tensor_f64le_sha256": "6986132c5d9bb4c5ddf824dc606276b870b84254a67f462a23259440a694c7ce",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            96.507392,
+            91.369112,
+            92.737712,
+            45.723127999999996,
+            45.906844,
+            39.543544
+          ],
+          "different_components": 6000,
+          "first_id": 11851,
+          "job": "d9806ad5599d47f08cf336ff38e9f3fb",
+          "last_id": 12850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.81164912879467,
+          "max_error_fraction": 0.0049622656072760354,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "3883ec4f28c6954b33a5fcf9eb3c2c7341d78c7f48df74dad51a26f62ead764f",
+          "native_source_sha256": "1d4ac7b5c2013340d92b523940b449705880a3f022dbcbc726e787bea5fb8af2",
+          "normalized_csv_sha256": "3883ec4f28c6954b33a5fcf9eb3c2c7341d78c7f48df74dad51a26f62ead764f",
+          "ordered_ids_i64le_sha256": "744252648986311fcb0d4828aa7542356a3f7f7d8362cdf9ace85a4a3873d390",
+          "ordered_tensor_f64le_sha256": "c662d1a05ddf55eadb5de9c1b4587df78426894655eb3bd99d3967589820fd9f",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            86.039512,
+            96.20840799999999,
+            87.89846399999999,
+            40.113355999999996,
+            49.754624,
+            45.856548
+          ],
+          "different_components": 6000,
+          "first_id": 12851,
+          "job": "5bf6e7cda0e54bdb908a773d328fec66",
+          "last_id": 13850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.199291929602623,
+          "max_error_fraction": 0.005404622490095571,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "9ac83d7f5c8b0d6760208d456f09fd5fd6786f7e2dcfb1bd250fa05639c08c81",
+          "native_source_sha256": "a512b4aee7f1381926392f296170ef0403e0fc54c564a7dfccade56bbfbe62c5",
+          "normalized_csv_sha256": "9ac83d7f5c8b0d6760208d456f09fd5fd6786f7e2dcfb1bd250fa05639c08c81",
+          "ordered_ids_i64le_sha256": "0458c3cd69d7e09bb675e44b8076577cbf32e743372d840a51287c6ce7a8015e",
+          "ordered_tensor_f64le_sha256": "5ba8434b585328364c36ce9f3a2a2512603678e172310cf8dbe77a6c6fec17f1",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            84.819648,
+            86.780688,
+            101.860224,
+            42.997316,
+            44.91236,
+            45.856548
+          ],
+          "different_components": 6000,
+          "first_id": 13851,
+          "job": "8b881209ed34452c9fea17ca4ae88edd",
+          "last_id": 14850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.950458571314812,
+          "max_error_fraction": 0.005085835602608768,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "988e11857a724c3fa58ab3f755f410c0d87e1dbca780b30b0bd6a8ca8b386b97",
+          "native_source_sha256": "123d3c41e3bd87068d4bd85368040902aaab02241860f8ff3605c8b8ddac979e",
+          "normalized_csv_sha256": "988e11857a724c3fa58ab3f755f410c0d87e1dbca780b30b0bd6a8ca8b386b97",
+          "ordered_ids_i64le_sha256": "3df38aad06badca7281d0c61a7dba643cad624a62c22d9d57b70770f58514a6e",
+          "ordered_tensor_f64le_sha256": "22067386b5c01c8c7a93c8d27a7994dfafa4d1f5a64e42d5ed237f3c6a03b0d3",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            96.507392,
+            93.24292,
+            88.803136,
+            42.930616,
+            42.71472,
+            46.708856
+          ],
+          "different_components": 6000,
+          "first_id": 14851,
+          "job": "1ca5a49f92494c4784d9b182cdfbdcb6",
+          "last_id": 15850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.913924962282181,
+          "max_error_fraction": 0.005517767941629029,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "cf24db0583aa662ecefafafeb7c11c3b36fcc1a0164acc2eb31896582a465269",
+          "native_source_sha256": "a9fb201df564a6f8d468ca2e5ff0fbd112eb871a961f505cb75b5b4f900bfa9d",
+          "normalized_csv_sha256": "cf24db0583aa662ecefafafeb7c11c3b36fcc1a0164acc2eb31896582a465269",
+          "ordered_ids_i64le_sha256": "9f86e68646c3c4435f69f397226964b6cde42b453947460a16548a8256169a32",
+          "ordered_tensor_f64le_sha256": "70a6c3af41cb6c3a014d84d391b8191ade2148ca37493c9e84110d6a992a7ec3",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            81.21692,
+            76.06103999999999,
+            62.693819999999995,
+            41.152164,
+            42.437064,
+            38.590072
+          ],
+          "different_components": 1200,
+          "first_id": 15851,
+          "job": "1438b9fa35094fb7b1b402d84cdb5743",
+          "last_id": 16050,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 5.674874737858772,
+          "max_error_fraction": 0.005242505659031442,
+          "mismatched": [
+            0,
+            200,
+            200
+          ],
+          "native_csv_sha256": "57d8214d6290db5bf00d9e6679abe04f16c56c4907d0f20e1aecf365e47a051b",
+          "native_source_sha256": "471f6dd9a9f0da549d98dc979171538ef7f7b09409894cc1d05049c93d5daba1",
+          "normalized_csv_sha256": "57d8214d6290db5bf00d9e6679abe04f16c56c4907d0f20e1aecf365e47a051b",
+          "ordered_ids_i64le_sha256": "7239b439ebc4129c105d382c7d5509986812b66038ffa218eb0d3ba507cf57b1",
+          "ordered_tensor_f64le_sha256": "8f4e4af19e1ac343c6d10524daee722bbe2046dddb51e61feaf5d944d2447b29",
+          "rows": 200
+        }
+      ],
+      "budget": {
+        "batch_limit": 1000,
+        "entities": 10200,
+        "planned": 11,
+        "staged_bytes": 333504512,
+        "staged_files": 33
+      },
+      "case": "hc",
+      "components": [
+        "sxx",
+        "syy",
+        "szz",
+        "sxy",
+        "syz",
+        "szx"
+      ],
+      "config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "coordinate_system": "as stored",
+      "csv_sha256": "c6604adda2884026b97fa1e94efb4c790a58670d864ce6fb8e3df8934604be82",
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "family_sha256": "32b0863345ad14f337cc6c48c2c395329274868c88a65ce3a8677a63eeee689c",
+      "job": "b83ae553bbbb47b194b20a964f6ddf7d",
+      "mask_policy": {
+        "deletion_status": "stored",
+        "elements": 10200,
+        "excluded": 0,
+        "mode": "alive",
+        "rows": 10200,
+        "rule": "rows of elements not deleted at this state (stored deletion flag != 0)"
+      },
+      "native_tensor_f64le_sha256": "f90dcf22aeceb5fb81e86a4b14b777198ef4ee2fb7dc02c2a73e0071200bbdb7",
+      "npz_sha256": "091c5dc8450c21eeac70333b5a946cccf26c6a9ba4c88af038cb836b1a83bd48",
+      "observed_subset": {
+        "atol": [
+          96.507392,
+          96.20840799999999,
+          101.860224,
+          48.14058,
+          49.754624,
+          48.728092
+        ],
+        "different_components": 61200,
+        "matches": [
+          1
+        ],
+        "max_abs_error": 7.961053565144539,
+        "max_error_fraction": 0.005475045438800245,
+        "mismatched": [
+          0,
+          10200,
+          10200
+        ]
+      },
+      "ordered_ids_i64le_sha256": "bebab61a33abd118b58afeea314c9907825297fd8c434932e0927de71980c7f1",
+      "original_count": 10200,
+      "parameters": {
+        "family": "shell",
+        "mask": "alive",
+        "native_check": true,
+        "native_sampling": "mid",
+        "output_format": "both",
+        "part_ids": [
+          1
+        ],
+        "quantity": "stress",
+        "state": 7,
+        "stored_point": "auto",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "reader_tensor_f64le_sha256": "ff5af7a959aaee4f27064b02de5c4ebe3adee058e815632ad3bbbc008c5b65e8",
+      "reviewed_native_rows": 10200,
+      "sampling": {
+        "count": 3,
+        "index": 1,
+        "kind": "stored_point",
+        "native_layer": "mid",
+        "native_layer_equivalence": "unique six-component match for this state and live IDs",
+        "requested_stored_point": "auto"
+      },
+      "status": "succeeded",
+      "time": 0.005000017587418183,
+      "version": "4.10.0.1",
+      "volumes": 3
+    },
+    {
+      "active": 10200,
+      "backend": "lasso-python 2.0.4",
+      "batches": [
+        {
+          "atol": [
+            82.81749599999999,
+            91.23052,
+            100.83255199999999,
+            44.987956,
+            46.298276,
+            46.012924
+          ],
+          "different_components": 6000,
+          "first_id": 5851,
+          "job": "fd588dfd36db4aeebfd138ccc625253d",
+          "last_id": 6850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.947959065437317,
+          "max_error_fraction": 0.005243941654215112,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "3b2bca2b49bce9ea61f84c26ea818dde0e9fee465dec7e542c4efba767a1147e",
+          "native_source_sha256": "292cbbdab56a75397ec019845a58b88a3da234410a6cd17e4327674edb171a58",
+          "normalized_csv_sha256": "3b2bca2b49bce9ea61f84c26ea818dde0e9fee465dec7e542c4efba767a1147e",
+          "ordered_ids_i64le_sha256": "c8d6955cb26e0afd02e2a5004a058e436ee49a97eb3afa92607551a6817f8b53",
+          "ordered_tensor_f64le_sha256": "af053200f7d9f8e5885f0ab8e7b9db247538a491b311848b4a8885c26a84ff95",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            90.567208,
+            95.755208,
+            100.83255199999999,
+            44.987956,
+            45.65904,
+            48.728092
+          ],
+          "different_components": 6000,
+          "first_id": 6851,
+          "job": "9af22a9d6e914f32b9c6e2b951df311a",
+          "last_id": 7850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.961053431034088,
+          "max_error_fraction": 0.005497629047102967,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "ffee14a0ae64aee89d3fefcfaf1b19d62bfd0d7fd60b299f2971d5b054da052c",
+          "native_source_sha256": "125c1a631b16519af713e71c26b07f03bd8b2eb9c421dc4307340cf0153fd79e",
+          "normalized_csv_sha256": "ffee14a0ae64aee89d3fefcfaf1b19d62bfd0d7fd60b299f2971d5b054da052c",
+          "ordered_ids_i64le_sha256": "ddf7203c2761f748e56a28530aa06c5153ee9a376f559a1652cf2e3556a0e479",
+          "ordered_tensor_f64le_sha256": "c740e7735062c4beb318ca3994c8db46fbcdea982acefe0734cafbd6237f230b",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            84.806,
+            88.946848,
+            90.462728,
+            41.420576,
+            47.31632,
+            43.023176
+          ],
+          "different_components": 6000,
+          "first_id": 7851,
+          "job": "dc72b8a23bf7437c9cb2aa476c98820e",
+          "last_id": 8850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.882405549287796,
+          "max_error_fraction": 0.005498967088478966,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "8de01dc7014c07692246dc9f34c2e1526a60fd7dbb8df05e10605ffdda08e155",
+          "native_source_sha256": "56dcc343883d794db289a0e1d53a9494f936f34b181a5ebbcb52af4431cc41e1",
+          "normalized_csv_sha256": "8de01dc7014c07692246dc9f34c2e1526a60fd7dbb8df05e10605ffdda08e155",
+          "ordered_ids_i64le_sha256": "00e1379fbfc43ae134186de0b600500cb67fa4ae773f7c31dc7d6cf976a3ef3f",
+          "ordered_tensor_f64le_sha256": "a31f6fbefee67a549d97f85343678164166270b5db4fcce61172a97f6c033c22",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            91.80659999999999,
+            93.287064,
+            99.47980799999999,
+            48.14058,
+            44.907931999999995,
+            42.005863999999995
+          ],
+          "different_components": 6000,
+          "first_id": 8851,
+          "job": "fb35603c449f4328bcd2c759055fb872",
+          "last_id": 9850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.797564476728439,
+          "max_error_fraction": 0.005247243977595716,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "377065f48dbfc9cd82330cd70b01e75820cf5fb79e282c6e540a8714cf85f597",
+          "native_source_sha256": "e86a1c92792a1be051c82e7f9a3a7ebf755da670936e1aedd3963d65ecfe7a97",
+          "normalized_csv_sha256": "377065f48dbfc9cd82330cd70b01e75820cf5fb79e282c6e540a8714cf85f597",
+          "ordered_ids_i64le_sha256": "e1a81c205f7c0ed3801ff7e3e277ec8709612bc531f46702c841612b398d110f",
+          "ordered_tensor_f64le_sha256": "b63b558e9da69bae10067e7c5a8c9ab959dfc5a1d982611d225e77c473c7113b",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            90.567208,
+            96.20840799999999,
+            98.704216,
+            45.723127999999996,
+            46.207632,
+            48.728092
+          ],
+          "different_components": 6000,
+          "first_id": 9851,
+          "job": "dd712ab3241c4d649aca149780a792fa",
+          "last_id": 10850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.961053565144539,
+          "max_error_fraction": 0.00490160441029639,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "5b7af7e6da19d6549e4eac2b1a9776ea0bb3cf7efa6fd628cc40b6340b3c21e4",
+          "native_source_sha256": "30d031eed12a1eaac63457da842fd3a1147d1f1021afc5894b1a94c381d09996",
+          "normalized_csv_sha256": "5b7af7e6da19d6549e4eac2b1a9776ea0bb3cf7efa6fd628cc40b6340b3c21e4",
+          "ordered_ids_i64le_sha256": "f5e1b813ca6b0038351b84b2e8720bdac7c0fac551f21de3aafb75e685aaaf3a",
+          "ordered_tensor_f64le_sha256": "f5b132f738c30ac79cfc9c9d3c707f83b72c048b4727d513a7597a67b61330b6",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            91.80659999999999,
+            93.140424,
+            101.860224,
+            44.868828,
+            44.91236,
+            42.868795999999996
+          ],
+          "different_components": 6000,
+          "first_id": 10851,
+          "job": "d37dfb30cf5846d59ab0dd418f2940ba",
+          "last_id": 11850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.882405579090118,
+          "max_error_fraction": 0.005051939303658611,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "78b62365157ee56379b654d114d7be6b788c792bb17b7819872530821a031f8a",
+          "native_source_sha256": "673ab1201956e88d27746aa48bcc50549fc767b381cc9b5619a899930718e056",
+          "normalized_csv_sha256": "78b62365157ee56379b654d114d7be6b788c792bb17b7819872530821a031f8a",
+          "ordered_ids_i64le_sha256": "ee90a524a80f3cd52068414ccd5d32a857c8b9463c1c8bef886adf957068c13b",
+          "ordered_tensor_f64le_sha256": "6986132c5d9bb4c5ddf824dc606276b870b84254a67f462a23259440a694c7ce",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            96.507392,
+            91.369112,
+            92.737712,
+            45.723127999999996,
+            45.906844,
+            39.543544
+          ],
+          "different_components": 6000,
+          "first_id": 11851,
+          "job": "e915edef0efe4a17a9e38c5bbf680f00",
+          "last_id": 12850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.81164912879467,
+          "max_error_fraction": 0.0049622656072760354,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "3883ec4f28c6954b33a5fcf9eb3c2c7341d78c7f48df74dad51a26f62ead764f",
+          "native_source_sha256": "1d4ac7b5c2013340d92b523940b449705880a3f022dbcbc726e787bea5fb8af2",
+          "normalized_csv_sha256": "3883ec4f28c6954b33a5fcf9eb3c2c7341d78c7f48df74dad51a26f62ead764f",
+          "ordered_ids_i64le_sha256": "744252648986311fcb0d4828aa7542356a3f7f7d8362cdf9ace85a4a3873d390",
+          "ordered_tensor_f64le_sha256": "c662d1a05ddf55eadb5de9c1b4587df78426894655eb3bd99d3967589820fd9f",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            86.039512,
+            96.20840799999999,
+            87.89846399999999,
+            40.113355999999996,
+            49.754624,
+            45.856548
+          ],
+          "different_components": 6000,
+          "first_id": 12851,
+          "job": "0beb5f01301d4625922106a44b48ee01",
+          "last_id": 13850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.199291929602623,
+          "max_error_fraction": 0.005404622490095571,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "9ac83d7f5c8b0d6760208d456f09fd5fd6786f7e2dcfb1bd250fa05639c08c81",
+          "native_source_sha256": "a512b4aee7f1381926392f296170ef0403e0fc54c564a7dfccade56bbfbe62c5",
+          "normalized_csv_sha256": "9ac83d7f5c8b0d6760208d456f09fd5fd6786f7e2dcfb1bd250fa05639c08c81",
+          "ordered_ids_i64le_sha256": "0458c3cd69d7e09bb675e44b8076577cbf32e743372d840a51287c6ce7a8015e",
+          "ordered_tensor_f64le_sha256": "5ba8434b585328364c36ce9f3a2a2512603678e172310cf8dbe77a6c6fec17f1",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            84.819648,
+            86.780688,
+            101.860224,
+            42.997316,
+            44.91236,
+            45.856548
+          ],
+          "different_components": 6000,
+          "first_id": 13851,
+          "job": "c220f90fd521457e97d827f640b91370",
+          "last_id": 14850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.950458571314812,
+          "max_error_fraction": 0.005085835602608768,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "988e11857a724c3fa58ab3f755f410c0d87e1dbca780b30b0bd6a8ca8b386b97",
+          "native_source_sha256": "123d3c41e3bd87068d4bd85368040902aaab02241860f8ff3605c8b8ddac979e",
+          "normalized_csv_sha256": "988e11857a724c3fa58ab3f755f410c0d87e1dbca780b30b0bd6a8ca8b386b97",
+          "ordered_ids_i64le_sha256": "3df38aad06badca7281d0c61a7dba643cad624a62c22d9d57b70770f58514a6e",
+          "ordered_tensor_f64le_sha256": "22067386b5c01c8c7a93c8d27a7994dfafa4d1f5a64e42d5ed237f3c6a03b0d3",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            96.507392,
+            93.24292,
+            88.803136,
+            42.930616,
+            42.71472,
+            46.708856
+          ],
+          "different_components": 6000,
+          "first_id": 14851,
+          "job": "304ac5f834564b6182334fd5f05abec6",
+          "last_id": 15850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.913924962282181,
+          "max_error_fraction": 0.005517767941629029,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "cf24db0583aa662ecefafafeb7c11c3b36fcc1a0164acc2eb31896582a465269",
+          "native_source_sha256": "a9fb201df564a6f8d468ca2e5ff0fbd112eb871a961f505cb75b5b4f900bfa9d",
+          "normalized_csv_sha256": "cf24db0583aa662ecefafafeb7c11c3b36fcc1a0164acc2eb31896582a465269",
+          "ordered_ids_i64le_sha256": "9f86e68646c3c4435f69f397226964b6cde42b453947460a16548a8256169a32",
+          "ordered_tensor_f64le_sha256": "70a6c3af41cb6c3a014d84d391b8191ade2148ca37493c9e84110d6a992a7ec3",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            81.21692,
+            76.06103999999999,
+            62.693819999999995,
+            41.152164,
+            42.437064,
+            38.590072
+          ],
+          "different_components": 1200,
+          "first_id": 15851,
+          "job": "311989106a3746318d6b57eaa864b6ed",
+          "last_id": 16050,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 5.674874737858772,
+          "max_error_fraction": 0.005242505659031442,
+          "mismatched": [
+            0,
+            200,
+            200
+          ],
+          "native_csv_sha256": "57d8214d6290db5bf00d9e6679abe04f16c56c4907d0f20e1aecf365e47a051b",
+          "native_source_sha256": "471f6dd9a9f0da549d98dc979171538ef7f7b09409894cc1d05049c93d5daba1",
+          "normalized_csv_sha256": "57d8214d6290db5bf00d9e6679abe04f16c56c4907d0f20e1aecf365e47a051b",
+          "ordered_ids_i64le_sha256": "7239b439ebc4129c105d382c7d5509986812b66038ffa218eb0d3ba507cf57b1",
+          "ordered_tensor_f64le_sha256": "8f4e4af19e1ac343c6d10524daee722bbe2046dddb51e61feaf5d944d2447b29",
+          "rows": 200
+        }
+      ],
+      "budget": {
+        "batch_limit": 1000,
+        "entities": 10200,
+        "planned": 11,
+        "staged_bytes": 333504512,
+        "staged_files": 33
+      },
+      "case": "hc",
+      "components": [
+        "sxx",
+        "syy",
+        "szz",
+        "sxy",
+        "syz",
+        "szx"
+      ],
+      "config_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+      "coordinate_system": "as stored",
+      "csv_sha256": "c6604adda2884026b97fa1e94efb4c790a58670d864ce6fb8e3df8934604be82",
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "family_sha256": "32b0863345ad14f337cc6c48c2c395329274868c88a65ce3a8677a63eeee689c",
+      "job": "4c01f72057cf49c1ad55c7bbc31c4bac",
+      "mask_policy": {
+        "deletion_status": "stored",
+        "elements": 10200,
+        "excluded": 0,
+        "mode": "alive",
+        "rows": 10200,
+        "rule": "rows of elements not deleted at this state (stored deletion flag != 0)"
+      },
+      "native_tensor_f64le_sha256": "f90dcf22aeceb5fb81e86a4b14b777198ef4ee2fb7dc02c2a73e0071200bbdb7",
+      "npz_sha256": "091c5dc8450c21eeac70333b5a946cccf26c6a9ba4c88af038cb836b1a83bd48",
+      "observed_subset": {
+        "atol": [
+          96.507392,
+          96.20840799999999,
+          101.860224,
+          48.14058,
+          49.754624,
+          48.728092
+        ],
+        "different_components": 61200,
+        "matches": [
+          1
+        ],
+        "max_abs_error": 7.961053565144539,
+        "max_error_fraction": 0.005475045438800245,
+        "mismatched": [
+          0,
+          10200,
+          10200
+        ]
+      },
+      "ordered_ids_i64le_sha256": "bebab61a33abd118b58afeea314c9907825297fd8c434932e0927de71980c7f1",
+      "original_count": 10200,
+      "parameters": {
+        "family": "shell",
+        "mask": "alive",
+        "native_check": true,
+        "native_sampling": "mid",
+        "output_format": "both",
+        "part_ids": [
+          1
+        ],
+        "quantity": "stress",
+        "state": 7,
+        "stored_point": "auto",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "reader_tensor_f64le_sha256": "ff5af7a959aaee4f27064b02de5c4ebe3adee058e815632ad3bbbc008c5b65e8",
+      "reviewed_native_rows": 10200,
+      "sampling": {
+        "count": 3,
+        "index": 1,
+        "kind": "stored_point",
+        "native_layer": "mid",
+        "native_layer_equivalence": "unique six-component match for this state and live IDs",
+        "requested_stored_point": "auto"
+      },
+      "status": "succeeded",
+      "time": 0.005000017587418183,
+      "version": "4.11.0.1",
+      "volumes": 3
+    },
+    {
+      "active": 10200,
+      "backend": "lasso-python 2.0.4",
+      "batches": [
+        {
+          "atol": [
+            82.81749599999999,
+            91.23052,
+            100.83255199999999,
+            44.987956,
+            46.298276,
+            46.012924
+          ],
+          "different_components": 6000,
+          "first_id": 5851,
+          "job": "d6e48422d1ab425694b55c6f7845d109",
+          "last_id": 6850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.947959065437317,
+          "max_error_fraction": 0.005243941654215112,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "3b2bca2b49bce9ea61f84c26ea818dde0e9fee465dec7e542c4efba767a1147e",
+          "native_source_sha256": "292cbbdab56a75397ec019845a58b88a3da234410a6cd17e4327674edb171a58",
+          "normalized_csv_sha256": "3b2bca2b49bce9ea61f84c26ea818dde0e9fee465dec7e542c4efba767a1147e",
+          "ordered_ids_i64le_sha256": "c8d6955cb26e0afd02e2a5004a058e436ee49a97eb3afa92607551a6817f8b53",
+          "ordered_tensor_f64le_sha256": "af053200f7d9f8e5885f0ab8e7b9db247538a491b311848b4a8885c26a84ff95",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            90.567208,
+            95.755208,
+            100.83255199999999,
+            44.987956,
+            45.65904,
+            48.728092
+          ],
+          "different_components": 6000,
+          "first_id": 6851,
+          "job": "9c21d161b9e94abf8cb1d2821672e925",
+          "last_id": 7850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.961053431034088,
+          "max_error_fraction": 0.005497629047102967,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "ffee14a0ae64aee89d3fefcfaf1b19d62bfd0d7fd60b299f2971d5b054da052c",
+          "native_source_sha256": "125c1a631b16519af713e71c26b07f03bd8b2eb9c421dc4307340cf0153fd79e",
+          "normalized_csv_sha256": "ffee14a0ae64aee89d3fefcfaf1b19d62bfd0d7fd60b299f2971d5b054da052c",
+          "ordered_ids_i64le_sha256": "ddf7203c2761f748e56a28530aa06c5153ee9a376f559a1652cf2e3556a0e479",
+          "ordered_tensor_f64le_sha256": "c740e7735062c4beb318ca3994c8db46fbcdea982acefe0734cafbd6237f230b",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            84.806,
+            88.946848,
+            90.462728,
+            41.420576,
+            47.31632,
+            43.023176
+          ],
+          "different_components": 6000,
+          "first_id": 7851,
+          "job": "f32c45a3d45f47e6ad8e88b123f19e2a",
+          "last_id": 8850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.882405549287796,
+          "max_error_fraction": 0.005498967088478966,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "8de01dc7014c07692246dc9f34c2e1526a60fd7dbb8df05e10605ffdda08e155",
+          "native_source_sha256": "56dcc343883d794db289a0e1d53a9494f936f34b181a5ebbcb52af4431cc41e1",
+          "normalized_csv_sha256": "8de01dc7014c07692246dc9f34c2e1526a60fd7dbb8df05e10605ffdda08e155",
+          "ordered_ids_i64le_sha256": "00e1379fbfc43ae134186de0b600500cb67fa4ae773f7c31dc7d6cf976a3ef3f",
+          "ordered_tensor_f64le_sha256": "a31f6fbefee67a549d97f85343678164166270b5db4fcce61172a97f6c033c22",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            91.80659999999999,
+            93.287064,
+            99.47980799999999,
+            48.14058,
+            44.907931999999995,
+            42.005863999999995
+          ],
+          "different_components": 6000,
+          "first_id": 8851,
+          "job": "0cb6d19dac5f45f4b898a2d2102e9e81",
+          "last_id": 9850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.797564476728439,
+          "max_error_fraction": 0.005247243977595716,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "377065f48dbfc9cd82330cd70b01e75820cf5fb79e282c6e540a8714cf85f597",
+          "native_source_sha256": "e86a1c92792a1be051c82e7f9a3a7ebf755da670936e1aedd3963d65ecfe7a97",
+          "normalized_csv_sha256": "377065f48dbfc9cd82330cd70b01e75820cf5fb79e282c6e540a8714cf85f597",
+          "ordered_ids_i64le_sha256": "e1a81c205f7c0ed3801ff7e3e277ec8709612bc531f46702c841612b398d110f",
+          "ordered_tensor_f64le_sha256": "b63b558e9da69bae10067e7c5a8c9ab959dfc5a1d982611d225e77c473c7113b",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            90.567208,
+            96.20840799999999,
+            98.704216,
+            45.723127999999996,
+            46.207632,
+            48.728092
+          ],
+          "different_components": 6000,
+          "first_id": 9851,
+          "job": "0060fdfc6dbf4528867b0bb2b0028c5b",
+          "last_id": 10850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.961053565144539,
+          "max_error_fraction": 0.00490160441029639,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "5b7af7e6da19d6549e4eac2b1a9776ea0bb3cf7efa6fd628cc40b6340b3c21e4",
+          "native_source_sha256": "30d031eed12a1eaac63457da842fd3a1147d1f1021afc5894b1a94c381d09996",
+          "normalized_csv_sha256": "5b7af7e6da19d6549e4eac2b1a9776ea0bb3cf7efa6fd628cc40b6340b3c21e4",
+          "ordered_ids_i64le_sha256": "f5e1b813ca6b0038351b84b2e8720bdac7c0fac551f21de3aafb75e685aaaf3a",
+          "ordered_tensor_f64le_sha256": "f5b132f738c30ac79cfc9c9d3c707f83b72c048b4727d513a7597a67b61330b6",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            91.80659999999999,
+            93.140424,
+            101.860224,
+            44.868828,
+            44.91236,
+            42.868795999999996
+          ],
+          "different_components": 6000,
+          "first_id": 10851,
+          "job": "0d95f99e38e34e5988017b9a19f49b14",
+          "last_id": 11850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.882405579090118,
+          "max_error_fraction": 0.005051939303658611,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "78b62365157ee56379b654d114d7be6b788c792bb17b7819872530821a031f8a",
+          "native_source_sha256": "673ab1201956e88d27746aa48bcc50549fc767b381cc9b5619a899930718e056",
+          "normalized_csv_sha256": "78b62365157ee56379b654d114d7be6b788c792bb17b7819872530821a031f8a",
+          "ordered_ids_i64le_sha256": "ee90a524a80f3cd52068414ccd5d32a857c8b9463c1c8bef886adf957068c13b",
+          "ordered_tensor_f64le_sha256": "6986132c5d9bb4c5ddf824dc606276b870b84254a67f462a23259440a694c7ce",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            96.507392,
+            91.369112,
+            92.737712,
+            45.723127999999996,
+            45.906844,
+            39.543544
+          ],
+          "different_components": 6000,
+          "first_id": 11851,
+          "job": "21833b2fc0164f24b0594f0cd568605b",
+          "last_id": 12850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.81164912879467,
+          "max_error_fraction": 0.0049622656072760354,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "3883ec4f28c6954b33a5fcf9eb3c2c7341d78c7f48df74dad51a26f62ead764f",
+          "native_source_sha256": "1d4ac7b5c2013340d92b523940b449705880a3f022dbcbc726e787bea5fb8af2",
+          "normalized_csv_sha256": "3883ec4f28c6954b33a5fcf9eb3c2c7341d78c7f48df74dad51a26f62ead764f",
+          "ordered_ids_i64le_sha256": "744252648986311fcb0d4828aa7542356a3f7f7d8362cdf9ace85a4a3873d390",
+          "ordered_tensor_f64le_sha256": "c662d1a05ddf55eadb5de9c1b4587df78426894655eb3bd99d3967589820fd9f",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            86.039512,
+            96.20840799999999,
+            87.89846399999999,
+            40.113355999999996,
+            49.754624,
+            45.856548
+          ],
+          "different_components": 6000,
+          "first_id": 12851,
+          "job": "bf0de4c8c3d24ae3bcd37177af77e41e",
+          "last_id": 13850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.199291929602623,
+          "max_error_fraction": 0.005404622490095571,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "9ac83d7f5c8b0d6760208d456f09fd5fd6786f7e2dcfb1bd250fa05639c08c81",
+          "native_source_sha256": "a512b4aee7f1381926392f296170ef0403e0fc54c564a7dfccade56bbfbe62c5",
+          "normalized_csv_sha256": "9ac83d7f5c8b0d6760208d456f09fd5fd6786f7e2dcfb1bd250fa05639c08c81",
+          "ordered_ids_i64le_sha256": "0458c3cd69d7e09bb675e44b8076577cbf32e743372d840a51287c6ce7a8015e",
+          "ordered_tensor_f64le_sha256": "5ba8434b585328364c36ce9f3a2a2512603678e172310cf8dbe77a6c6fec17f1",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            84.819648,
+            86.780688,
+            101.860224,
+            42.997316,
+            44.91236,
+            45.856548
+          ],
+          "different_components": 6000,
+          "first_id": 13851,
+          "job": "4339b841b43e4055b530b9673694050c",
+          "last_id": 14850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.950458571314812,
+          "max_error_fraction": 0.005085835602608768,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "988e11857a724c3fa58ab3f755f410c0d87e1dbca780b30b0bd6a8ca8b386b97",
+          "native_source_sha256": "123d3c41e3bd87068d4bd85368040902aaab02241860f8ff3605c8b8ddac979e",
+          "normalized_csv_sha256": "988e11857a724c3fa58ab3f755f410c0d87e1dbca780b30b0bd6a8ca8b386b97",
+          "ordered_ids_i64le_sha256": "3df38aad06badca7281d0c61a7dba643cad624a62c22d9d57b70770f58514a6e",
+          "ordered_tensor_f64le_sha256": "22067386b5c01c8c7a93c8d27a7994dfafa4d1f5a64e42d5ed237f3c6a03b0d3",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            96.507392,
+            93.24292,
+            88.803136,
+            42.930616,
+            42.71472,
+            46.708856
+          ],
+          "different_components": 6000,
+          "first_id": 14851,
+          "job": "f3944d064fb04e0481b31b92fd29e117",
+          "last_id": 15850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.913924962282181,
+          "max_error_fraction": 0.005517767941629029,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "cf24db0583aa662ecefafafeb7c11c3b36fcc1a0164acc2eb31896582a465269",
+          "native_source_sha256": "a9fb201df564a6f8d468ca2e5ff0fbd112eb871a961f505cb75b5b4f900bfa9d",
+          "normalized_csv_sha256": "cf24db0583aa662ecefafafeb7c11c3b36fcc1a0164acc2eb31896582a465269",
+          "ordered_ids_i64le_sha256": "9f86e68646c3c4435f69f397226964b6cde42b453947460a16548a8256169a32",
+          "ordered_tensor_f64le_sha256": "70a6c3af41cb6c3a014d84d391b8191ade2148ca37493c9e84110d6a992a7ec3",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            81.21692,
+            76.06103999999999,
+            62.693819999999995,
+            41.152164,
+            42.437064,
+            38.590072
+          ],
+          "different_components": 1200,
+          "first_id": 15851,
+          "job": "90e910163cd34c4bbda54c2c5b4e833d",
+          "last_id": 16050,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 5.674874737858772,
+          "max_error_fraction": 0.005242505659031442,
+          "mismatched": [
+            0,
+            200,
+            200
+          ],
+          "native_csv_sha256": "57d8214d6290db5bf00d9e6679abe04f16c56c4907d0f20e1aecf365e47a051b",
+          "native_source_sha256": "471f6dd9a9f0da549d98dc979171538ef7f7b09409894cc1d05049c93d5daba1",
+          "normalized_csv_sha256": "57d8214d6290db5bf00d9e6679abe04f16c56c4907d0f20e1aecf365e47a051b",
+          "ordered_ids_i64le_sha256": "7239b439ebc4129c105d382c7d5509986812b66038ffa218eb0d3ba507cf57b1",
+          "ordered_tensor_f64le_sha256": "8f4e4af19e1ac343c6d10524daee722bbe2046dddb51e61feaf5d944d2447b29",
+          "rows": 200
+        }
+      ],
+      "budget": {
+        "batch_limit": 1000,
+        "entities": 10200,
+        "planned": 11,
+        "staged_bytes": 333504512,
+        "staged_files": 33
+      },
+      "case": "hc",
+      "components": [
+        "sxx",
+        "syy",
+        "szz",
+        "sxy",
+        "syz",
+        "szx"
+      ],
+      "config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "coordinate_system": "as stored",
+      "csv_sha256": "c6604adda2884026b97fa1e94efb4c790a58670d864ce6fb8e3df8934604be82",
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "family_sha256": "32b0863345ad14f337cc6c48c2c395329274868c88a65ce3a8677a63eeee689c",
+      "job": "551e0e6f51b249ff8675bd0671aa4b92",
+      "mask_policy": {
+        "deletion_status": "stored",
+        "elements": 10200,
+        "excluded": 0,
+        "mode": "alive",
+        "rows": 10200,
+        "rule": "rows of elements not deleted at this state (stored deletion flag != 0)"
+      },
+      "native_tensor_f64le_sha256": "f90dcf22aeceb5fb81e86a4b14b777198ef4ee2fb7dc02c2a73e0071200bbdb7",
+      "npz_sha256": "091c5dc8450c21eeac70333b5a946cccf26c6a9ba4c88af038cb836b1a83bd48",
+      "observed_subset": {
+        "atol": [
+          96.507392,
+          96.20840799999999,
+          101.860224,
+          48.14058,
+          49.754624,
+          48.728092
+        ],
+        "different_components": 61200,
+        "matches": [
+          1
+        ],
+        "max_abs_error": 7.961053565144539,
+        "max_error_fraction": 0.005475045438800245,
+        "mismatched": [
+          0,
+          10200,
+          10200
+        ]
+      },
+      "ordered_ids_i64le_sha256": "bebab61a33abd118b58afeea314c9907825297fd8c434932e0927de71980c7f1",
+      "original_count": 10200,
+      "parameters": {
+        "family": "shell",
+        "mask": "alive",
+        "native_check": true,
+        "native_sampling": "mid",
+        "output_format": "both",
+        "part_ids": [
+          1
+        ],
+        "quantity": "stress",
+        "state": 7,
+        "stored_point": "auto",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "reader_tensor_f64le_sha256": "ff5af7a959aaee4f27064b02de5c4ebe3adee058e815632ad3bbbc008c5b65e8",
+      "reviewed_native_rows": 10200,
+      "sampling": {
+        "count": 3,
+        "index": 1,
+        "kind": "stored_point",
+        "native_layer": "mid",
+        "native_layer_equivalence": "unique six-component match for this state and live IDs",
+        "requested_stored_point": "auto"
+      },
+      "status": "succeeded",
+      "time": 0.005000017587418183,
+      "version": "4.12.0.1",
+      "volumes": 3
+    },
+    {
+      "active": 10200,
+      "backend": "lasso-python 2.0.4",
+      "batches": [
+        {
+          "atol": [
+            82.81749599999999,
+            91.23052,
+            100.83255199999999,
+            44.987956,
+            46.298276,
+            46.012924
+          ],
+          "different_components": 6000,
+          "first_id": 5851,
+          "job": "d6cbd37eae8340a8ba7241fa2187fc2d",
+          "last_id": 6850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.947959065437317,
+          "max_error_fraction": 0.005243941654215112,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "3b2bca2b49bce9ea61f84c26ea818dde0e9fee465dec7e542c4efba767a1147e",
+          "native_source_sha256": "292cbbdab56a75397ec019845a58b88a3da234410a6cd17e4327674edb171a58",
+          "normalized_csv_sha256": "3b2bca2b49bce9ea61f84c26ea818dde0e9fee465dec7e542c4efba767a1147e",
+          "ordered_ids_i64le_sha256": "c8d6955cb26e0afd02e2a5004a058e436ee49a97eb3afa92607551a6817f8b53",
+          "ordered_tensor_f64le_sha256": "af053200f7d9f8e5885f0ab8e7b9db247538a491b311848b4a8885c26a84ff95",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            90.567208,
+            95.755208,
+            100.83255199999999,
+            44.987956,
+            45.65904,
+            48.728092
+          ],
+          "different_components": 6000,
+          "first_id": 6851,
+          "job": "e3046f9bccd94ed39c72628284964183",
+          "last_id": 7850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.961053431034088,
+          "max_error_fraction": 0.005497629047102967,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "ffee14a0ae64aee89d3fefcfaf1b19d62bfd0d7fd60b299f2971d5b054da052c",
+          "native_source_sha256": "125c1a631b16519af713e71c26b07f03bd8b2eb9c421dc4307340cf0153fd79e",
+          "normalized_csv_sha256": "ffee14a0ae64aee89d3fefcfaf1b19d62bfd0d7fd60b299f2971d5b054da052c",
+          "ordered_ids_i64le_sha256": "ddf7203c2761f748e56a28530aa06c5153ee9a376f559a1652cf2e3556a0e479",
+          "ordered_tensor_f64le_sha256": "c740e7735062c4beb318ca3994c8db46fbcdea982acefe0734cafbd6237f230b",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            84.806,
+            88.946848,
+            90.462728,
+            41.420576,
+            47.31632,
+            43.023176
+          ],
+          "different_components": 6000,
+          "first_id": 7851,
+          "job": "1555d16387734a12906488bdbb6c7f84",
+          "last_id": 8850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.882405549287796,
+          "max_error_fraction": 0.005498967088478966,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "8de01dc7014c07692246dc9f34c2e1526a60fd7dbb8df05e10605ffdda08e155",
+          "native_source_sha256": "56dcc343883d794db289a0e1d53a9494f936f34b181a5ebbcb52af4431cc41e1",
+          "normalized_csv_sha256": "8de01dc7014c07692246dc9f34c2e1526a60fd7dbb8df05e10605ffdda08e155",
+          "ordered_ids_i64le_sha256": "00e1379fbfc43ae134186de0b600500cb67fa4ae773f7c31dc7d6cf976a3ef3f",
+          "ordered_tensor_f64le_sha256": "a31f6fbefee67a549d97f85343678164166270b5db4fcce61172a97f6c033c22",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            91.80659999999999,
+            93.287064,
+            99.47980799999999,
+            48.14058,
+            44.907931999999995,
+            42.005863999999995
+          ],
+          "different_components": 6000,
+          "first_id": 8851,
+          "job": "b4250fa7999d4454b3b599b3bfb7666f",
+          "last_id": 9850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.797564476728439,
+          "max_error_fraction": 0.005247243977595716,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "377065f48dbfc9cd82330cd70b01e75820cf5fb79e282c6e540a8714cf85f597",
+          "native_source_sha256": "e86a1c92792a1be051c82e7f9a3a7ebf755da670936e1aedd3963d65ecfe7a97",
+          "normalized_csv_sha256": "377065f48dbfc9cd82330cd70b01e75820cf5fb79e282c6e540a8714cf85f597",
+          "ordered_ids_i64le_sha256": "e1a81c205f7c0ed3801ff7e3e277ec8709612bc531f46702c841612b398d110f",
+          "ordered_tensor_f64le_sha256": "b63b558e9da69bae10067e7c5a8c9ab959dfc5a1d982611d225e77c473c7113b",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            90.567208,
+            96.20840799999999,
+            98.704216,
+            45.723127999999996,
+            46.207632,
+            48.728092
+          ],
+          "different_components": 6000,
+          "first_id": 9851,
+          "job": "4eecb9f5609946fb9c62a8e2d1580f53",
+          "last_id": 10850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.961053565144539,
+          "max_error_fraction": 0.00490160441029639,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "5b7af7e6da19d6549e4eac2b1a9776ea0bb3cf7efa6fd628cc40b6340b3c21e4",
+          "native_source_sha256": "30d031eed12a1eaac63457da842fd3a1147d1f1021afc5894b1a94c381d09996",
+          "normalized_csv_sha256": "5b7af7e6da19d6549e4eac2b1a9776ea0bb3cf7efa6fd628cc40b6340b3c21e4",
+          "ordered_ids_i64le_sha256": "f5e1b813ca6b0038351b84b2e8720bdac7c0fac551f21de3aafb75e685aaaf3a",
+          "ordered_tensor_f64le_sha256": "f5b132f738c30ac79cfc9c9d3c707f83b72c048b4727d513a7597a67b61330b6",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            91.80659999999999,
+            93.140424,
+            101.860224,
+            44.868828,
+            44.91236,
+            42.868795999999996
+          ],
+          "different_components": 6000,
+          "first_id": 10851,
+          "job": "8a45e182562447dd84839da01b42d265",
+          "last_id": 11850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.882405579090118,
+          "max_error_fraction": 0.005051939303658611,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "78b62365157ee56379b654d114d7be6b788c792bb17b7819872530821a031f8a",
+          "native_source_sha256": "673ab1201956e88d27746aa48bcc50549fc767b381cc9b5619a899930718e056",
+          "normalized_csv_sha256": "78b62365157ee56379b654d114d7be6b788c792bb17b7819872530821a031f8a",
+          "ordered_ids_i64le_sha256": "ee90a524a80f3cd52068414ccd5d32a857c8b9463c1c8bef886adf957068c13b",
+          "ordered_tensor_f64le_sha256": "6986132c5d9bb4c5ddf824dc606276b870b84254a67f462a23259440a694c7ce",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            96.507392,
+            91.369112,
+            92.737712,
+            45.723127999999996,
+            45.906844,
+            39.543544
+          ],
+          "different_components": 6000,
+          "first_id": 11851,
+          "job": "a9eae2c5768640eabe1e08fda96089e5",
+          "last_id": 12850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.81164912879467,
+          "max_error_fraction": 0.0049622656072760354,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "3883ec4f28c6954b33a5fcf9eb3c2c7341d78c7f48df74dad51a26f62ead764f",
+          "native_source_sha256": "1d4ac7b5c2013340d92b523940b449705880a3f022dbcbc726e787bea5fb8af2",
+          "normalized_csv_sha256": "3883ec4f28c6954b33a5fcf9eb3c2c7341d78c7f48df74dad51a26f62ead764f",
+          "ordered_ids_i64le_sha256": "744252648986311fcb0d4828aa7542356a3f7f7d8362cdf9ace85a4a3873d390",
+          "ordered_tensor_f64le_sha256": "c662d1a05ddf55eadb5de9c1b4587df78426894655eb3bd99d3967589820fd9f",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            86.039512,
+            96.20840799999999,
+            87.89846399999999,
+            40.113355999999996,
+            49.754624,
+            45.856548
+          ],
+          "different_components": 6000,
+          "first_id": 12851,
+          "job": "6eba3c0361d14b6db4f093684ece9c74",
+          "last_id": 13850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.199291929602623,
+          "max_error_fraction": 0.005404622490095571,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "9ac83d7f5c8b0d6760208d456f09fd5fd6786f7e2dcfb1bd250fa05639c08c81",
+          "native_source_sha256": "a512b4aee7f1381926392f296170ef0403e0fc54c564a7dfccade56bbfbe62c5",
+          "normalized_csv_sha256": "9ac83d7f5c8b0d6760208d456f09fd5fd6786f7e2dcfb1bd250fa05639c08c81",
+          "ordered_ids_i64le_sha256": "0458c3cd69d7e09bb675e44b8076577cbf32e743372d840a51287c6ce7a8015e",
+          "ordered_tensor_f64le_sha256": "5ba8434b585328364c36ce9f3a2a2512603678e172310cf8dbe77a6c6fec17f1",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            84.819648,
+            86.780688,
+            101.860224,
+            42.997316,
+            44.91236,
+            45.856548
+          ],
+          "different_components": 6000,
+          "first_id": 13851,
+          "job": "25558898cf7f4050852e592ce72a7267",
+          "last_id": 14850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.950458571314812,
+          "max_error_fraction": 0.005085835602608768,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "988e11857a724c3fa58ab3f755f410c0d87e1dbca780b30b0bd6a8ca8b386b97",
+          "native_source_sha256": "123d3c41e3bd87068d4bd85368040902aaab02241860f8ff3605c8b8ddac979e",
+          "normalized_csv_sha256": "988e11857a724c3fa58ab3f755f410c0d87e1dbca780b30b0bd6a8ca8b386b97",
+          "ordered_ids_i64le_sha256": "3df38aad06badca7281d0c61a7dba643cad624a62c22d9d57b70770f58514a6e",
+          "ordered_tensor_f64le_sha256": "22067386b5c01c8c7a93c8d27a7994dfafa4d1f5a64e42d5ed237f3c6a03b0d3",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            96.507392,
+            93.24292,
+            88.803136,
+            42.930616,
+            42.71472,
+            46.708856
+          ],
+          "different_components": 6000,
+          "first_id": 14851,
+          "job": "4cb9073b780e446fab123febbfe5b6b1",
+          "last_id": 15850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.913924962282181,
+          "max_error_fraction": 0.005517767941629029,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "cf24db0583aa662ecefafafeb7c11c3b36fcc1a0164acc2eb31896582a465269",
+          "native_source_sha256": "a9fb201df564a6f8d468ca2e5ff0fbd112eb871a961f505cb75b5b4f900bfa9d",
+          "normalized_csv_sha256": "cf24db0583aa662ecefafafeb7c11c3b36fcc1a0164acc2eb31896582a465269",
+          "ordered_ids_i64le_sha256": "9f86e68646c3c4435f69f397226964b6cde42b453947460a16548a8256169a32",
+          "ordered_tensor_f64le_sha256": "70a6c3af41cb6c3a014d84d391b8191ade2148ca37493c9e84110d6a992a7ec3",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            81.21692,
+            76.06103999999999,
+            62.693819999999995,
+            41.152164,
+            42.437064,
+            38.590072
+          ],
+          "different_components": 1200,
+          "first_id": 15851,
+          "job": "7716fbe7a16343edb16c8ab892d4586b",
+          "last_id": 16050,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 5.674874737858772,
+          "max_error_fraction": 0.005242505659031442,
+          "mismatched": [
+            0,
+            200,
+            200
+          ],
+          "native_csv_sha256": "57d8214d6290db5bf00d9e6679abe04f16c56c4907d0f20e1aecf365e47a051b",
+          "native_source_sha256": "471f6dd9a9f0da549d98dc979171538ef7f7b09409894cc1d05049c93d5daba1",
+          "normalized_csv_sha256": "57d8214d6290db5bf00d9e6679abe04f16c56c4907d0f20e1aecf365e47a051b",
+          "ordered_ids_i64le_sha256": "7239b439ebc4129c105d382c7d5509986812b66038ffa218eb0d3ba507cf57b1",
+          "ordered_tensor_f64le_sha256": "8f4e4af19e1ac343c6d10524daee722bbe2046dddb51e61feaf5d944d2447b29",
+          "rows": 200
+        }
+      ],
+      "budget": {
+        "batch_limit": 1000,
+        "entities": 10200,
+        "planned": 11,
+        "staged_bytes": 333504512,
+        "staged_files": 33
+      },
+      "case": "hc",
+      "components": [
+        "sxx",
+        "syy",
+        "szz",
+        "sxy",
+        "syz",
+        "szx"
+      ],
+      "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "coordinate_system": "as stored",
+      "csv_sha256": "c6604adda2884026b97fa1e94efb4c790a58670d864ce6fb8e3df8934604be82",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "family_sha256": "32b0863345ad14f337cc6c48c2c395329274868c88a65ce3a8677a63eeee689c",
+      "job": "4ad9e84e91c9415a9c73e47f3f9c1fcf",
+      "mask_policy": {
+        "deletion_status": "stored",
+        "elements": 10200,
+        "excluded": 0,
+        "mode": "alive",
+        "rows": 10200,
+        "rule": "rows of elements not deleted at this state (stored deletion flag != 0)"
+      },
+      "native_tensor_f64le_sha256": "f90dcf22aeceb5fb81e86a4b14b777198ef4ee2fb7dc02c2a73e0071200bbdb7",
+      "npz_sha256": "091c5dc8450c21eeac70333b5a946cccf26c6a9ba4c88af038cb836b1a83bd48",
+      "observed_subset": {
+        "atol": [
+          96.507392,
+          96.20840799999999,
+          101.860224,
+          48.14058,
+          49.754624,
+          48.728092
+        ],
+        "different_components": 61200,
+        "matches": [
+          1
+        ],
+        "max_abs_error": 7.961053565144539,
+        "max_error_fraction": 0.005475045438800245,
+        "mismatched": [
+          0,
+          10200,
+          10200
+        ]
+      },
+      "ordered_ids_i64le_sha256": "bebab61a33abd118b58afeea314c9907825297fd8c434932e0927de71980c7f1",
+      "original_count": 10200,
+      "parameters": {
+        "family": "shell",
+        "mask": "alive",
+        "native_check": true,
+        "native_sampling": "mid",
+        "output_format": "both",
+        "part_ids": [
+          1
+        ],
+        "quantity": "stress",
+        "state": 7,
+        "stored_point": "auto",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "reader_tensor_f64le_sha256": "ff5af7a959aaee4f27064b02de5c4ebe3adee058e815632ad3bbbc008c5b65e8",
+      "reviewed_native_rows": 10200,
+      "sampling": {
+        "count": 3,
+        "index": 1,
+        "kind": "stored_point",
+        "native_layer": "mid",
+        "native_layer_equivalence": "unique six-component match for this state and live IDs",
+        "requested_stored_point": "auto"
+      },
+      "status": "succeeded",
+      "time": 0.005000017587418183,
+      "version": "4.13.0.1",
+      "volumes": 3
+    },
+    {
+      "active": 10200,
+      "backend": "lasso-python 2.0.4",
+      "batches": [
+        {
+          "atol": [
+            82.81749599999999,
+            91.23052,
+            100.83255199999999,
+            44.987956,
+            46.298276,
+            46.012924
+          ],
+          "different_components": 6000,
+          "first_id": 5851,
+          "job": "ee8abe691efd47dba1bef87c4b6496ed",
+          "last_id": 6850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.947959065437317,
+          "max_error_fraction": 0.005243941654215112,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "3b2bca2b49bce9ea61f84c26ea818dde0e9fee465dec7e542c4efba767a1147e",
+          "native_source_sha256": "292cbbdab56a75397ec019845a58b88a3da234410a6cd17e4327674edb171a58",
+          "normalized_csv_sha256": "3b2bca2b49bce9ea61f84c26ea818dde0e9fee465dec7e542c4efba767a1147e",
+          "ordered_ids_i64le_sha256": "c8d6955cb26e0afd02e2a5004a058e436ee49a97eb3afa92607551a6817f8b53",
+          "ordered_tensor_f64le_sha256": "af053200f7d9f8e5885f0ab8e7b9db247538a491b311848b4a8885c26a84ff95",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            90.567208,
+            95.755208,
+            100.83255199999999,
+            44.987956,
+            45.65904,
+            48.728092
+          ],
+          "different_components": 6000,
+          "first_id": 6851,
+          "job": "f88e58b6a0874d2c9d05dbfbfcde6727",
+          "last_id": 7850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.961053431034088,
+          "max_error_fraction": 0.005497629047102967,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "ffee14a0ae64aee89d3fefcfaf1b19d62bfd0d7fd60b299f2971d5b054da052c",
+          "native_source_sha256": "125c1a631b16519af713e71c26b07f03bd8b2eb9c421dc4307340cf0153fd79e",
+          "normalized_csv_sha256": "ffee14a0ae64aee89d3fefcfaf1b19d62bfd0d7fd60b299f2971d5b054da052c",
+          "ordered_ids_i64le_sha256": "ddf7203c2761f748e56a28530aa06c5153ee9a376f559a1652cf2e3556a0e479",
+          "ordered_tensor_f64le_sha256": "c740e7735062c4beb318ca3994c8db46fbcdea982acefe0734cafbd6237f230b",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            84.806,
+            88.946848,
+            90.462728,
+            41.420576,
+            47.31632,
+            43.023176
+          ],
+          "different_components": 6000,
+          "first_id": 7851,
+          "job": "452bb3e26a40411fad923addfaeb00ae",
+          "last_id": 8850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.882405549287796,
+          "max_error_fraction": 0.005498967088478966,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "8de01dc7014c07692246dc9f34c2e1526a60fd7dbb8df05e10605ffdda08e155",
+          "native_source_sha256": "56dcc343883d794db289a0e1d53a9494f936f34b181a5ebbcb52af4431cc41e1",
+          "normalized_csv_sha256": "8de01dc7014c07692246dc9f34c2e1526a60fd7dbb8df05e10605ffdda08e155",
+          "ordered_ids_i64le_sha256": "00e1379fbfc43ae134186de0b600500cb67fa4ae773f7c31dc7d6cf976a3ef3f",
+          "ordered_tensor_f64le_sha256": "a31f6fbefee67a549d97f85343678164166270b5db4fcce61172a97f6c033c22",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            91.80659999999999,
+            93.287064,
+            99.47980799999999,
+            48.14058,
+            44.907931999999995,
+            42.005863999999995
+          ],
+          "different_components": 6000,
+          "first_id": 8851,
+          "job": "7891079a47f34820ad3bc00701cebaa2",
+          "last_id": 9850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.797564476728439,
+          "max_error_fraction": 0.005247243977595716,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "377065f48dbfc9cd82330cd70b01e75820cf5fb79e282c6e540a8714cf85f597",
+          "native_source_sha256": "e86a1c92792a1be051c82e7f9a3a7ebf755da670936e1aedd3963d65ecfe7a97",
+          "normalized_csv_sha256": "377065f48dbfc9cd82330cd70b01e75820cf5fb79e282c6e540a8714cf85f597",
+          "ordered_ids_i64le_sha256": "e1a81c205f7c0ed3801ff7e3e277ec8709612bc531f46702c841612b398d110f",
+          "ordered_tensor_f64le_sha256": "b63b558e9da69bae10067e7c5a8c9ab959dfc5a1d982611d225e77c473c7113b",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            90.567208,
+            96.20840799999999,
+            98.704216,
+            45.723127999999996,
+            46.207632,
+            48.728092
+          ],
+          "different_components": 6000,
+          "first_id": 9851,
+          "job": "58d7c591a78b4e929fe31c52c80f378f",
+          "last_id": 10850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.961053565144539,
+          "max_error_fraction": 0.00490160441029639,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "5b7af7e6da19d6549e4eac2b1a9776ea0bb3cf7efa6fd628cc40b6340b3c21e4",
+          "native_source_sha256": "30d031eed12a1eaac63457da842fd3a1147d1f1021afc5894b1a94c381d09996",
+          "normalized_csv_sha256": "5b7af7e6da19d6549e4eac2b1a9776ea0bb3cf7efa6fd628cc40b6340b3c21e4",
+          "ordered_ids_i64le_sha256": "f5e1b813ca6b0038351b84b2e8720bdac7c0fac551f21de3aafb75e685aaaf3a",
+          "ordered_tensor_f64le_sha256": "f5b132f738c30ac79cfc9c9d3c707f83b72c048b4727d513a7597a67b61330b6",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            91.80659999999999,
+            93.140424,
+            101.860224,
+            44.868828,
+            44.91236,
+            42.868795999999996
+          ],
+          "different_components": 6000,
+          "first_id": 10851,
+          "job": "23788be3697f4b8abe2799de87d4c696",
+          "last_id": 11850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.882405579090118,
+          "max_error_fraction": 0.005051939303658611,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "78b62365157ee56379b654d114d7be6b788c792bb17b7819872530821a031f8a",
+          "native_source_sha256": "673ab1201956e88d27746aa48bcc50549fc767b381cc9b5619a899930718e056",
+          "normalized_csv_sha256": "78b62365157ee56379b654d114d7be6b788c792bb17b7819872530821a031f8a",
+          "ordered_ids_i64le_sha256": "ee90a524a80f3cd52068414ccd5d32a857c8b9463c1c8bef886adf957068c13b",
+          "ordered_tensor_f64le_sha256": "6986132c5d9bb4c5ddf824dc606276b870b84254a67f462a23259440a694c7ce",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            96.507392,
+            91.369112,
+            92.737712,
+            45.723127999999996,
+            45.906844,
+            39.543544
+          ],
+          "different_components": 6000,
+          "first_id": 11851,
+          "job": "b87d70c7976c4d10b22fe891fbc4d745",
+          "last_id": 12850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.81164912879467,
+          "max_error_fraction": 0.0049622656072760354,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "3883ec4f28c6954b33a5fcf9eb3c2c7341d78c7f48df74dad51a26f62ead764f",
+          "native_source_sha256": "1d4ac7b5c2013340d92b523940b449705880a3f022dbcbc726e787bea5fb8af2",
+          "normalized_csv_sha256": "3883ec4f28c6954b33a5fcf9eb3c2c7341d78c7f48df74dad51a26f62ead764f",
+          "ordered_ids_i64le_sha256": "744252648986311fcb0d4828aa7542356a3f7f7d8362cdf9ace85a4a3873d390",
+          "ordered_tensor_f64le_sha256": "c662d1a05ddf55eadb5de9c1b4587df78426894655eb3bd99d3967589820fd9f",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            86.039512,
+            96.20840799999999,
+            87.89846399999999,
+            40.113355999999996,
+            49.754624,
+            45.856548
+          ],
+          "different_components": 6000,
+          "first_id": 12851,
+          "job": "dbaba1d5bd7d4b2f901efdcaa96af0a9",
+          "last_id": 13850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.199291929602623,
+          "max_error_fraction": 0.005404622490095571,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "9ac83d7f5c8b0d6760208d456f09fd5fd6786f7e2dcfb1bd250fa05639c08c81",
+          "native_source_sha256": "a512b4aee7f1381926392f296170ef0403e0fc54c564a7dfccade56bbfbe62c5",
+          "normalized_csv_sha256": "9ac83d7f5c8b0d6760208d456f09fd5fd6786f7e2dcfb1bd250fa05639c08c81",
+          "ordered_ids_i64le_sha256": "0458c3cd69d7e09bb675e44b8076577cbf32e743372d840a51287c6ce7a8015e",
+          "ordered_tensor_f64le_sha256": "5ba8434b585328364c36ce9f3a2a2512603678e172310cf8dbe77a6c6fec17f1",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            84.819648,
+            86.780688,
+            101.860224,
+            42.997316,
+            44.91236,
+            45.856548
+          ],
+          "different_components": 6000,
+          "first_id": 13851,
+          "job": "6183b6fbf8de4f1d9571f04e17f4ec32",
+          "last_id": 14850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.950458571314812,
+          "max_error_fraction": 0.005085835602608768,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "988e11857a724c3fa58ab3f755f410c0d87e1dbca780b30b0bd6a8ca8b386b97",
+          "native_source_sha256": "123d3c41e3bd87068d4bd85368040902aaab02241860f8ff3605c8b8ddac979e",
+          "normalized_csv_sha256": "988e11857a724c3fa58ab3f755f410c0d87e1dbca780b30b0bd6a8ca8b386b97",
+          "ordered_ids_i64le_sha256": "3df38aad06badca7281d0c61a7dba643cad624a62c22d9d57b70770f58514a6e",
+          "ordered_tensor_f64le_sha256": "22067386b5c01c8c7a93c8d27a7994dfafa4d1f5a64e42d5ed237f3c6a03b0d3",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            96.507392,
+            93.24292,
+            88.803136,
+            42.930616,
+            42.71472,
+            46.708856
+          ],
+          "different_components": 6000,
+          "first_id": 14851,
+          "job": "5c161e0f1f2e430aa17c4ee9998bbee6",
+          "last_id": 15850,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 7.913924962282181,
+          "max_error_fraction": 0.005517767941629029,
+          "mismatched": [
+            0,
+            1000,
+            1000
+          ],
+          "native_csv_sha256": "cf24db0583aa662ecefafafeb7c11c3b36fcc1a0164acc2eb31896582a465269",
+          "native_source_sha256": "a9fb201df564a6f8d468ca2e5ff0fbd112eb871a961f505cb75b5b4f900bfa9d",
+          "normalized_csv_sha256": "cf24db0583aa662ecefafafeb7c11c3b36fcc1a0164acc2eb31896582a465269",
+          "ordered_ids_i64le_sha256": "9f86e68646c3c4435f69f397226964b6cde42b453947460a16548a8256169a32",
+          "ordered_tensor_f64le_sha256": "70a6c3af41cb6c3a014d84d391b8191ade2148ca37493c9e84110d6a992a7ec3",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            81.21692,
+            76.06103999999999,
+            62.693819999999995,
+            41.152164,
+            42.437064,
+            38.590072
+          ],
+          "different_components": 1200,
+          "first_id": 15851,
+          "job": "bd9e4a6d0567411b919b4caf9617fb09",
+          "last_id": 16050,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 5.674874737858772,
+          "max_error_fraction": 0.005242505659031442,
+          "mismatched": [
+            0,
+            200,
+            200
+          ],
+          "native_csv_sha256": "57d8214d6290db5bf00d9e6679abe04f16c56c4907d0f20e1aecf365e47a051b",
+          "native_source_sha256": "471f6dd9a9f0da549d98dc979171538ef7f7b09409894cc1d05049c93d5daba1",
+          "normalized_csv_sha256": "57d8214d6290db5bf00d9e6679abe04f16c56c4907d0f20e1aecf365e47a051b",
+          "ordered_ids_i64le_sha256": "7239b439ebc4129c105d382c7d5509986812b66038ffa218eb0d3ba507cf57b1",
+          "ordered_tensor_f64le_sha256": "8f4e4af19e1ac343c6d10524daee722bbe2046dddb51e61feaf5d944d2447b29",
+          "rows": 200
+        }
+      ],
+      "budget": {
+        "batch_limit": 1000,
+        "entities": 10200,
+        "planned": 11,
+        "staged_bytes": 333504512,
+        "staged_files": 33
+      },
+      "case": "hc",
+      "components": [
+        "sxx",
+        "syy",
+        "szz",
+        "sxy",
+        "syz",
+        "szx"
+      ],
+      "config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "coordinate_system": "as stored",
+      "csv_sha256": "c6604adda2884026b97fa1e94efb4c790a58670d864ce6fb8e3df8934604be82",
+      "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "family_sha256": "32b0863345ad14f337cc6c48c2c395329274868c88a65ce3a8677a63eeee689c",
+      "job": "e2e8a7ca697349ee9cfd81362798c9a4",
+      "mask_policy": {
+        "deletion_status": "stored",
+        "elements": 10200,
+        "excluded": 0,
+        "mode": "alive",
+        "rows": 10200,
+        "rule": "rows of elements not deleted at this state (stored deletion flag != 0)"
+      },
+      "native_tensor_f64le_sha256": "f90dcf22aeceb5fb81e86a4b14b777198ef4ee2fb7dc02c2a73e0071200bbdb7",
+      "npz_sha256": "091c5dc8450c21eeac70333b5a946cccf26c6a9ba4c88af038cb836b1a83bd48",
+      "observed_subset": {
+        "atol": [
+          96.507392,
+          96.20840799999999,
+          101.860224,
+          48.14058,
+          49.754624,
+          48.728092
+        ],
+        "different_components": 61200,
+        "matches": [
+          1
+        ],
+        "max_abs_error": 7.961053565144539,
+        "max_error_fraction": 0.005475045438800245,
+        "mismatched": [
+          0,
+          10200,
+          10200
+        ]
+      },
+      "ordered_ids_i64le_sha256": "bebab61a33abd118b58afeea314c9907825297fd8c434932e0927de71980c7f1",
+      "original_count": 10200,
+      "parameters": {
+        "family": "shell",
+        "mask": "alive",
+        "native_check": true,
+        "native_sampling": "mid",
+        "output_format": "both",
+        "part_ids": [
+          1
+        ],
+        "quantity": "stress",
+        "state": 7,
+        "stored_point": "auto",
+        "units": "as_stored"
+      },
+      "profile": "compact",
+      "reader_tensor_f64le_sha256": "ff5af7a959aaee4f27064b02de5c4ebe3adee058e815632ad3bbbc008c5b65e8",
+      "reviewed_native_rows": 10200,
+      "sampling": {
+        "count": 3,
+        "index": 1,
+        "kind": "stored_point",
+        "native_layer": "mid",
+        "native_layer_equivalence": "unique six-component match for this state and live IDs",
+        "requested_stored_point": "auto"
+      },
+      "status": "succeeded",
+      "time": 0.005000017587418183,
+      "version": "4.14.0.1",
+      "volumes": 3
+    },
+    {
+      "active": 4696,
+      "batches": [
+        {
+          "atol": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "first_id": 1,
+          "job": "05d96d1a33e941a8a22da351765bfca2",
+          "last_id": 1000,
+          "matches": [
+            1,
+            2,
+            3
+          ],
+          "mismatched": [
+            0,
+            0,
+            0
+          ],
+          "native_csv_sha256": "34ed46ae977171bd3b8625026a41c163ca8d450aa54a34f0ec0c4382bc7e78a3",
+          "native_source_sha256": "93fde4ea0487c72a51f809e663c88096330f5d145987b9f2ac4feeceda9f1512",
+          "normalized_csv_sha256": "34ed46ae977171bd3b8625026a41c163ca8d450aa54a34f0ec0c4382bc7e78a3",
+          "ordered_ids_i64le_sha256": "1f4c8a964567752b9f2357c00ffd86613076563e4e8e075cb37fa97119bf2d61",
+          "ordered_tensor_f64le_sha256": "aeb7f34119bdc6de3aab33acbaa802b68b2fa22c545badd9a7e57fbf4d328410",
+          "rows": 1000
+        }
+      ],
+      "budget": {
+        "batch_limit": 1000,
+        "entities": 4696,
+        "planned": 5,
+        "staged_bytes": 11530240,
+        "staged_files": 10
+      },
+      "case": "qd",
+      "config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "error": "Native tensor batch 1/5: Expected exactly one six-component shell match, found [1, 2, 3]",
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "failure": {
+        "batch": 1,
+        "completed": 0,
+        "first_id": 1,
+        "first_row": 1,
+        "job_id": "05d96d1a33e941a8a22da351765bfca2",
+        "last_id": 1000,
+        "last_row": 1000,
+        "planned": 5,
+        "published": false,
+        "stage": "comparison"
+      },
+      "family_sha256": "db5d48761743bd8db5993f5d294dc3078ea167e20c1b1a5dd06a9ad5133143e1",
+      "job": "c09b5f545274443286149512fdbc7ef3",
+      "native_tensor_f64le_sha256": "aeb7f34119bdc6de3aab33acbaa802b68b2fa22c545badd9a7e57fbf4d328410",
+      "observed_subset": {
+        "atol": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "matches": [
+          1,
+          2,
+          3
+        ],
+        "mismatched": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ordered_ids_i64le_sha256": "5af6f7c7e06a2ee54f4e34d97f1dd4c1baed9ebc12fd4bfc2eb049edfcfbb24f",
+      "original_count": 4696,
+      "parameters": {
+        "family": "shell",
+        "mask": "alive",
+        "native_check": true,
+        "native_sampling": "mid",
+        "output_format": "both",
+        "part_ids": null,
+        "quantity": "stress",
+        "state": 1,
+        "stored_point": "auto",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "reviewed_native_rows": 1000,
+      "status": "failed",
+      "time": 0.0,
+      "version": "4.10.0.1",
+      "volumes": 2
+    },
+    {
+      "active": 4696,
+      "batches": [
+        {
+          "atol": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "first_id": 1,
+          "job": "1c22aa38ddeb457f9893a59f4184f5f4",
+          "last_id": 1000,
+          "matches": [
+            1,
+            2,
+            3
+          ],
+          "mismatched": [
+            0,
+            0,
+            0
+          ],
+          "native_csv_sha256": "34ed46ae977171bd3b8625026a41c163ca8d450aa54a34f0ec0c4382bc7e78a3",
+          "native_source_sha256": "93fde4ea0487c72a51f809e663c88096330f5d145987b9f2ac4feeceda9f1512",
+          "normalized_csv_sha256": "34ed46ae977171bd3b8625026a41c163ca8d450aa54a34f0ec0c4382bc7e78a3",
+          "ordered_ids_i64le_sha256": "1f4c8a964567752b9f2357c00ffd86613076563e4e8e075cb37fa97119bf2d61",
+          "ordered_tensor_f64le_sha256": "aeb7f34119bdc6de3aab33acbaa802b68b2fa22c545badd9a7e57fbf4d328410",
+          "rows": 1000
+        }
+      ],
+      "budget": {
+        "batch_limit": 1000,
+        "entities": 4696,
+        "planned": 5,
+        "staged_bytes": 11530240,
+        "staged_files": 10
+      },
+      "case": "qd",
+      "config_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+      "error": "Native tensor batch 1/5: Expected exactly one six-component shell match, found [1, 2, 3]",
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "failure": {
+        "batch": 1,
+        "completed": 0,
+        "first_id": 1,
+        "first_row": 1,
+        "job_id": "1c22aa38ddeb457f9893a59f4184f5f4",
+        "last_id": 1000,
+        "last_row": 1000,
+        "planned": 5,
+        "published": false,
+        "stage": "comparison"
+      },
+      "family_sha256": "db5d48761743bd8db5993f5d294dc3078ea167e20c1b1a5dd06a9ad5133143e1",
+      "job": "ad713ba64bd544c09b7ed5a0ed150468",
+      "native_tensor_f64le_sha256": "aeb7f34119bdc6de3aab33acbaa802b68b2fa22c545badd9a7e57fbf4d328410",
+      "observed_subset": {
+        "atol": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "matches": [
+          1,
+          2,
+          3
+        ],
+        "mismatched": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ordered_ids_i64le_sha256": "5af6f7c7e06a2ee54f4e34d97f1dd4c1baed9ebc12fd4bfc2eb049edfcfbb24f",
+      "original_count": 4696,
+      "parameters": {
+        "family": "shell",
+        "mask": "alive",
+        "native_check": true,
+        "native_sampling": "mid",
+        "output_format": "both",
+        "part_ids": null,
+        "quantity": "stress",
+        "state": 1,
+        "stored_point": "auto",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "reviewed_native_rows": 1000,
+      "status": "failed",
+      "time": 0.0,
+      "version": "4.11.0.1",
+      "volumes": 2
+    },
+    {
+      "active": 4696,
+      "batches": [
+        {
+          "atol": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "first_id": 1,
+          "job": "2775edc3e8a640048902cb99eb8420e7",
+          "last_id": 1000,
+          "matches": [
+            1,
+            2,
+            3
+          ],
+          "mismatched": [
+            0,
+            0,
+            0
+          ],
+          "native_csv_sha256": "34ed46ae977171bd3b8625026a41c163ca8d450aa54a34f0ec0c4382bc7e78a3",
+          "native_source_sha256": "93fde4ea0487c72a51f809e663c88096330f5d145987b9f2ac4feeceda9f1512",
+          "normalized_csv_sha256": "34ed46ae977171bd3b8625026a41c163ca8d450aa54a34f0ec0c4382bc7e78a3",
+          "ordered_ids_i64le_sha256": "1f4c8a964567752b9f2357c00ffd86613076563e4e8e075cb37fa97119bf2d61",
+          "ordered_tensor_f64le_sha256": "aeb7f34119bdc6de3aab33acbaa802b68b2fa22c545badd9a7e57fbf4d328410",
+          "rows": 1000
+        }
+      ],
+      "budget": {
+        "batch_limit": 1000,
+        "entities": 4696,
+        "planned": 5,
+        "staged_bytes": 11530240,
+        "staged_files": 10
+      },
+      "case": "qd",
+      "config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "error": "Native tensor batch 1/5: Expected exactly one six-component shell match, found [1, 2, 3]",
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "failure": {
+        "batch": 1,
+        "completed": 0,
+        "first_id": 1,
+        "first_row": 1,
+        "job_id": "2775edc3e8a640048902cb99eb8420e7",
+        "last_id": 1000,
+        "last_row": 1000,
+        "planned": 5,
+        "published": false,
+        "stage": "comparison"
+      },
+      "family_sha256": "db5d48761743bd8db5993f5d294dc3078ea167e20c1b1a5dd06a9ad5133143e1",
+      "job": "f671c5e63c4c49198bd0bfc055650538",
+      "native_tensor_f64le_sha256": "aeb7f34119bdc6de3aab33acbaa802b68b2fa22c545badd9a7e57fbf4d328410",
+      "observed_subset": {
+        "atol": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "matches": [
+          1,
+          2,
+          3
+        ],
+        "mismatched": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ordered_ids_i64le_sha256": "5af6f7c7e06a2ee54f4e34d97f1dd4c1baed9ebc12fd4bfc2eb049edfcfbb24f",
+      "original_count": 4696,
+      "parameters": {
+        "family": "shell",
+        "mask": "alive",
+        "native_check": true,
+        "native_sampling": "mid",
+        "output_format": "both",
+        "part_ids": null,
+        "quantity": "stress",
+        "state": 1,
+        "stored_point": "auto",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "reviewed_native_rows": 1000,
+      "status": "failed",
+      "time": 0.0,
+      "version": "4.12.0.1",
+      "volumes": 2
+    },
+    {
+      "active": 4696,
+      "batches": [
+        {
+          "atol": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "first_id": 1,
+          "job": "529d4fc8e0fb41a1a4b7eb4e76fbbafd",
+          "last_id": 1000,
+          "matches": [
+            1,
+            2,
+            3
+          ],
+          "mismatched": [
+            0,
+            0,
+            0
+          ],
+          "native_csv_sha256": "34ed46ae977171bd3b8625026a41c163ca8d450aa54a34f0ec0c4382bc7e78a3",
+          "native_source_sha256": "93fde4ea0487c72a51f809e663c88096330f5d145987b9f2ac4feeceda9f1512",
+          "normalized_csv_sha256": "34ed46ae977171bd3b8625026a41c163ca8d450aa54a34f0ec0c4382bc7e78a3",
+          "ordered_ids_i64le_sha256": "1f4c8a964567752b9f2357c00ffd86613076563e4e8e075cb37fa97119bf2d61",
+          "ordered_tensor_f64le_sha256": "aeb7f34119bdc6de3aab33acbaa802b68b2fa22c545badd9a7e57fbf4d328410",
+          "rows": 1000
+        }
+      ],
+      "budget": {
+        "batch_limit": 1000,
+        "entities": 4696,
+        "planned": 5,
+        "staged_bytes": 11530240,
+        "staged_files": 10
+      },
+      "case": "qd",
+      "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "error": "Native tensor batch 1/5: Expected exactly one six-component shell match, found [1, 2, 3]",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "failure": {
+        "batch": 1,
+        "completed": 0,
+        "first_id": 1,
+        "first_row": 1,
+        "job_id": "529d4fc8e0fb41a1a4b7eb4e76fbbafd",
+        "last_id": 1000,
+        "last_row": 1000,
+        "planned": 5,
+        "published": false,
+        "stage": "comparison"
+      },
+      "family_sha256": "db5d48761743bd8db5993f5d294dc3078ea167e20c1b1a5dd06a9ad5133143e1",
+      "job": "e4160798bcfb4ae5a2ded08649b6a617",
+      "native_tensor_f64le_sha256": "aeb7f34119bdc6de3aab33acbaa802b68b2fa22c545badd9a7e57fbf4d328410",
+      "observed_subset": {
+        "atol": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "matches": [
+          1,
+          2,
+          3
+        ],
+        "mismatched": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ordered_ids_i64le_sha256": "5af6f7c7e06a2ee54f4e34d97f1dd4c1baed9ebc12fd4bfc2eb049edfcfbb24f",
+      "original_count": 4696,
+      "parameters": {
+        "family": "shell",
+        "mask": "alive",
+        "native_check": true,
+        "native_sampling": "mid",
+        "output_format": "both",
+        "part_ids": null,
+        "quantity": "stress",
+        "state": 1,
+        "stored_point": "auto",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "reviewed_native_rows": 1000,
+      "status": "failed",
+      "time": 0.0,
+      "version": "4.13.0.1",
+      "volumes": 2
+    },
+    {
+      "active": 4696,
+      "batches": [
+        {
+          "atol": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "first_id": 1,
+          "job": "84361b6849114a6a8f67b93efcc3fe96",
+          "last_id": 1000,
+          "matches": [
+            1,
+            2,
+            3
+          ],
+          "mismatched": [
+            0,
+            0,
+            0
+          ],
+          "native_csv_sha256": "34ed46ae977171bd3b8625026a41c163ca8d450aa54a34f0ec0c4382bc7e78a3",
+          "native_source_sha256": "93fde4ea0487c72a51f809e663c88096330f5d145987b9f2ac4feeceda9f1512",
+          "normalized_csv_sha256": "34ed46ae977171bd3b8625026a41c163ca8d450aa54a34f0ec0c4382bc7e78a3",
+          "ordered_ids_i64le_sha256": "1f4c8a964567752b9f2357c00ffd86613076563e4e8e075cb37fa97119bf2d61",
+          "ordered_tensor_f64le_sha256": "aeb7f34119bdc6de3aab33acbaa802b68b2fa22c545badd9a7e57fbf4d328410",
+          "rows": 1000
+        }
+      ],
+      "budget": {
+        "batch_limit": 1000,
+        "entities": 4696,
+        "planned": 5,
+        "staged_bytes": 11530240,
+        "staged_files": 10
+      },
+      "case": "qd",
+      "config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "error": "Native tensor batch 1/5: Expected exactly one six-component shell match, found [1, 2, 3]",
+      "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "failure": {
+        "batch": 1,
+        "completed": 0,
+        "first_id": 1,
+        "first_row": 1,
+        "job_id": "84361b6849114a6a8f67b93efcc3fe96",
+        "last_id": 1000,
+        "last_row": 1000,
+        "planned": 5,
+        "published": false,
+        "stage": "comparison"
+      },
+      "family_sha256": "db5d48761743bd8db5993f5d294dc3078ea167e20c1b1a5dd06a9ad5133143e1",
+      "job": "1556891f4cd5417d9b3bc9ab8be5498e",
+      "native_tensor_f64le_sha256": "aeb7f34119bdc6de3aab33acbaa802b68b2fa22c545badd9a7e57fbf4d328410",
+      "observed_subset": {
+        "atol": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "matches": [
+          1,
+          2,
+          3
+        ],
+        "mismatched": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ordered_ids_i64le_sha256": "5af6f7c7e06a2ee54f4e34d97f1dd4c1baed9ebc12fd4bfc2eb049edfcfbb24f",
+      "original_count": 4696,
+      "parameters": {
+        "family": "shell",
+        "mask": "alive",
+        "native_check": true,
+        "native_sampling": "mid",
+        "output_format": "both",
+        "part_ids": null,
+        "quantity": "stress",
+        "state": 1,
+        "stored_point": "auto",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "reviewed_native_rows": 1000,
+      "status": "failed",
+      "time": 0.0,
+      "version": "4.14.0.1",
+      "volumes": 2
+    },
+    {
+      "active": 5050,
+      "backend": "lasso-python 2.0.4",
+      "batches": [
+        {
+          "atol": [
+            1.3219515793025492e-08,
+            1.0569395497441291e-08,
+            1.3425515964627266e-08,
+            3.4349749330431222e-09,
+            7.3811886832118035e-09,
+            4.920924082398414e-09
+          ],
+          "different_components": 6000,
+          "first_id": 69,
+          "job": "a19ebfcdf7034bc8b8cdba124ea331f2",
+          "last_id": 1269,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.185813967110823e-10,
+          "max_error_fraction": 0.005522670930102271,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "b61002bddbece51daf2a754332cd9c0008cad8e785a7d3b43c8b6eb5a7f32733",
+          "native_source_sha256": "3b60c62b76081fb18658161bb40f5684a809eb6b83832b7bd65bfdeb5996cc83",
+          "normalized_csv_sha256": "b61002bddbece51daf2a754332cd9c0008cad8e785a7d3b43c8b6eb5a7f32733",
+          "ordered_ids_i64le_sha256": "9af2f659e1e332cf73a7c12d6d226ebf16bff28bd88e67cb3eb741d4172e8dbe",
+          "ordered_tensor_f64le_sha256": "c91cccd3a465195a4f8e707b2d7c25b126de21a6540de6949fe89626c4f3f662",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            1.650189608335495e-08,
+            1.3032971881330013e-08,
+            9.445799514651299e-09,
+            5.465345922857523e-09,
+            6.2297862023115156e-09,
+            5.07155479863286e-09
+          ],
+          "different_components": 6000,
+          "first_id": 1270,
+          "job": "13ca5b4c995e48f7b6e836ee8b800990",
+          "last_id": 2410,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 1.7748099517822524e-09,
+          "max_error_fraction": 0.005198318423073542,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "ec305aea995e862c3b6f518f1c43a09cd0e50c3a65bc7874cedc73133651df50",
+          "native_source_sha256": "f29d35637846eab460a52656951f5e4627936e1ccf8cc48f9e5df6f9533e1c71",
+          "normalized_csv_sha256": "ec305aea995e862c3b6f518f1c43a09cd0e50c3a65bc7874cedc73133651df50",
+          "ordered_ids_i64le_sha256": "6268061b84a14d76e8db2feb044775ed2f51a4d39100443b146b1f13ca4dfd14",
+          "ordered_tensor_f64le_sha256": "ee3f48ce9f0f1e64ec12f2cd0bb6075442147b9d584c3fb6b8893686ad332f94",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            9.230973199009894e-09,
+            1.242007128894329e-08,
+            5.87178161367774e-09,
+            5.2041471935808654e-09,
+            3.92800522968173e-09,
+            3.562354017049074e-09
+          ],
+          "different_components": 6000,
+          "first_id": 2411,
+          "job": "ce9a096a7d4349d78d8f5a84258f2509",
+          "last_id": 3608,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.234512963335328e-10,
+          "max_error_fraction": 0.005350637308855156,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "7831acbec7a3df910bd9560f452dbf37a9e2eb274827beb07a8a82595b6450c7",
+          "native_source_sha256": "1d009061beec7fb1046d5d92b0e48e19d2f40e5ffef44e0622960c8871464c57",
+          "normalized_csv_sha256": "7831acbec7a3df910bd9560f452dbf37a9e2eb274827beb07a8a82595b6450c7",
+          "ordered_ids_i64le_sha256": "0c4c61c2d69f2ef45fa989485fb24d17bf1e9e8ee726d3ede0403bcd3afaad75",
+          "ordered_tensor_f64le_sha256": "ffe5fe911d13dbb23c3a6b090d45bc0e6d5abfb2b1cebf24d96990966639f609",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            9.189032949507235e-09,
+            1.144435442984104e-08,
+            2.5701811537146566e-09,
+            5.4865707643330095e-09,
+            2.8436228167265654e-09,
+            3.506663953885436e-09
+          ],
+          "different_components": 6000,
+          "first_id": 3609,
+          "job": "ce2468f2386141febd9ba37c6e0ef6c4",
+          "last_id": 4614,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.237840856851642e-10,
+          "max_error_fraction": 0.005158067657000274,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "272e18a95321e8785463a327e96374fd1ae0d3582ff213f17f566a68520b80bd",
+          "native_source_sha256": "dc70fe5daaf2808399c8153a79dbcb9ac3ae4af288cb17a2dfad9fed3710210c",
+          "normalized_csv_sha256": "272e18a95321e8785463a327e96374fd1ae0d3582ff213f17f566a68520b80bd",
+          "ordered_ids_i64le_sha256": "3a7d205c4b2017248f398a6f7625e76c4c3130315d58214d0d53a60623f9dd2f",
+          "ordered_tensor_f64le_sha256": "4e3c150ebb18d81b50ae84f5bdb4f19a0a45d77075596cb2149dad8abf20c1c2",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            1.0828602127730846e-08,
+            1.1804851703345775e-08,
+            1.988076837733388e-09,
+            5.546143744140863e-09,
+            2.9248700011521576e-09,
+            2.1025550086051226e-09
+          ],
+          "different_components": 6000,
+          "first_id": 4615,
+          "job": "4cff6f4330374b0a902381996a19aa6f",
+          "last_id": 5614,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.297950482461959e-10,
+          "max_error_fraction": 0.00539393821143383,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "bfcdc467a7adf7dd31339aab498d2fa0aab7a05cf65f6e6723141d1123d7c895",
+          "native_source_sha256": "76ff9478db60a11293081d1ec5a6df9800bc3b469d683380b55c4e44115a9733",
+          "normalized_csv_sha256": "bfcdc467a7adf7dd31339aab498d2fa0aab7a05cf65f6e6723141d1123d7c895",
+          "ordered_ids_i64le_sha256": "eb4e3f397350feff73936734f8af7f838f3dea28a3f4341865a664a5e7834e46",
+          "ordered_tensor_f64le_sha256": "9fbd40962c4f99154a3273a3422d6b71f0499e363f0a9b7f03b2b96fba2a458f",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            4.990787245333195e-09,
+            2.2126219701021908e-09,
+            7.899810443632305e-10,
+            1.5865027671679854e-09,
+            7.51317711547017e-10,
+            3.7185140536166727e-10
+          ],
+          "different_components": 300,
+          "first_id": 5615,
+          "job": "4af2cb2ecd424fb98f0b2872a29f2dcb",
+          "last_id": 5664,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 4.5729255018084336e-10,
+          "max_error_fraction": 0.0052344541839819715,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "2b331f0d7286b0b2943c156e4b07c8004e381eec1648b46a19894e9d908e5f1a",
+          "native_source_sha256": "4299eb7e3b21b485b5633acbfb43647dd81308672df356e75354d46edb01a344",
+          "normalized_csv_sha256": "2b331f0d7286b0b2943c156e4b07c8004e381eec1648b46a19894e9d908e5f1a",
+          "ordered_ids_i64le_sha256": "a9c311ba6dc19b7a844542e445d503aed0c247a1125d79664633bfec5337b0b3",
+          "ordered_tensor_f64le_sha256": "b4362f5374f20c4855afeb5c8a33f9ff0792401222f23bdb51f2588dd372d5e1",
+          "rows": 50
+        }
+      ],
+      "budget": {
+        "batch_limit": 1000,
+        "entities": 5050,
+        "planned": 6,
+        "staged_bytes": 92282880,
+        "staged_files": 102
+      },
+      "case": "solid",
+      "components": [
+        "sxx",
+        "syy",
+        "szz",
+        "sxy",
+        "syz",
+        "szx"
+      ],
+      "config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "coordinate_system": "as stored",
+      "csv_sha256": "196d68ad5e68c16e2bbe343a88b29f21562a16b8616b46f5af65b90f52af8591",
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "family_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da",
+      "job": "d75cc131dd2c4d2f845ec4bf18c9cc86",
+      "mask_policy": {
+        "deletion_status": "stored",
+        "elements": 5664,
+        "excluded": 614,
+        "mode": "alive",
+        "rows": 5050,
+        "rule": "rows of elements not deleted at this state (stored deletion flag != 0)"
+      },
+      "native_tensor_f64le_sha256": "489e77d108f29519709fb7a0c44ae84694bc2053f7a76712a403bf22c0714a44",
+      "npz_sha256": "0f0a9a8f7d0147a7f1df8c9065cce99a11d9a4de5dab662afdbe43758bd3b4dd",
+      "observed_subset": {
+        "atol": [
+          1.650189608335495e-08,
+          1.3032971881330013e-08,
+          1.3425515964627266e-08,
+          5.546143744140863e-09,
+          7.3811886832118035e-09,
+          5.07155479863286e-09
+        ],
+        "different_components": 30300,
+        "matches": [
+          1
+        ],
+        "max_abs_error": 1.7748099517822524e-09,
+        "max_error_fraction": 0.005512679784392431,
+        "mismatched": [
+          0
+        ]
+      },
+      "ordered_ids_i64le_sha256": "3be59bd9d2b9a214e9e78b39ac795845ce6471661bb0942a000ff14547ba424e",
+      "original_count": 5664,
+      "parameters": {
+        "family": "solid",
+        "mask": "alive",
+        "native_check": true,
+        "native_sampling": "mid",
+        "output_format": "both",
+        "part_ids": null,
+        "quantity": "stress",
+        "state": 16,
+        "stored_point": 1,
+        "units": "as_stored"
+      },
+      "profile": "compact",
+      "reader_tensor_f64le_sha256": "6bf958da0e700f6bd2c740ccd8240a5589254dccfe5ddcb5173652bc688cc367",
+      "reviewed_native_rows": 5050,
+      "sampling": {
+        "count": 1,
+        "index": 1,
+        "kind": "stored_point",
+        "native_layer_equivalence": "not inferred"
+      },
+      "status": "succeeded",
+      "time": 70.02789652944806,
+      "version": "4.10.0.1",
+      "volumes": 17
+    },
+    {
+      "active": 5050,
+      "backend": "lasso-python 2.0.4",
+      "batches": [
+        {
+          "atol": [
+            1.3219515793025492e-08,
+            1.0569395497441291e-08,
+            1.3425515964627266e-08,
+            3.4349749330431222e-09,
+            7.3811886832118035e-09,
+            4.920924082398414e-09
+          ],
+          "different_components": 6000,
+          "first_id": 69,
+          "job": "06d7958864b74ef1a880eadb78566cd6",
+          "last_id": 1269,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.185813967110823e-10,
+          "max_error_fraction": 0.005522670930102271,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "b61002bddbece51daf2a754332cd9c0008cad8e785a7d3b43c8b6eb5a7f32733",
+          "native_source_sha256": "3b60c62b76081fb18658161bb40f5684a809eb6b83832b7bd65bfdeb5996cc83",
+          "normalized_csv_sha256": "b61002bddbece51daf2a754332cd9c0008cad8e785a7d3b43c8b6eb5a7f32733",
+          "ordered_ids_i64le_sha256": "9af2f659e1e332cf73a7c12d6d226ebf16bff28bd88e67cb3eb741d4172e8dbe",
+          "ordered_tensor_f64le_sha256": "c91cccd3a465195a4f8e707b2d7c25b126de21a6540de6949fe89626c4f3f662",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            1.650189608335495e-08,
+            1.3032971881330013e-08,
+            9.445799514651299e-09,
+            5.465345922857523e-09,
+            6.2297862023115156e-09,
+            5.07155479863286e-09
+          ],
+          "different_components": 6000,
+          "first_id": 1270,
+          "job": "5913e0f1552b4b25893b904fb85413c4",
+          "last_id": 2410,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 1.7748099517822524e-09,
+          "max_error_fraction": 0.005198318423073542,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "ec305aea995e862c3b6f518f1c43a09cd0e50c3a65bc7874cedc73133651df50",
+          "native_source_sha256": "f29d35637846eab460a52656951f5e4627936e1ccf8cc48f9e5df6f9533e1c71",
+          "normalized_csv_sha256": "ec305aea995e862c3b6f518f1c43a09cd0e50c3a65bc7874cedc73133651df50",
+          "ordered_ids_i64le_sha256": "6268061b84a14d76e8db2feb044775ed2f51a4d39100443b146b1f13ca4dfd14",
+          "ordered_tensor_f64le_sha256": "ee3f48ce9f0f1e64ec12f2cd0bb6075442147b9d584c3fb6b8893686ad332f94",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            9.230973199009894e-09,
+            1.242007128894329e-08,
+            5.87178161367774e-09,
+            5.2041471935808654e-09,
+            3.92800522968173e-09,
+            3.562354017049074e-09
+          ],
+          "different_components": 6000,
+          "first_id": 2411,
+          "job": "24bf059bbe8b47b3b1edf88214268180",
+          "last_id": 3608,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.234512963335328e-10,
+          "max_error_fraction": 0.005350637308855156,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "7831acbec7a3df910bd9560f452dbf37a9e2eb274827beb07a8a82595b6450c7",
+          "native_source_sha256": "1d009061beec7fb1046d5d92b0e48e19d2f40e5ffef44e0622960c8871464c57",
+          "normalized_csv_sha256": "7831acbec7a3df910bd9560f452dbf37a9e2eb274827beb07a8a82595b6450c7",
+          "ordered_ids_i64le_sha256": "0c4c61c2d69f2ef45fa989485fb24d17bf1e9e8ee726d3ede0403bcd3afaad75",
+          "ordered_tensor_f64le_sha256": "ffe5fe911d13dbb23c3a6b090d45bc0e6d5abfb2b1cebf24d96990966639f609",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            9.189032949507235e-09,
+            1.144435442984104e-08,
+            2.5701811537146566e-09,
+            5.4865707643330095e-09,
+            2.8436228167265654e-09,
+            3.506663953885436e-09
+          ],
+          "different_components": 6000,
+          "first_id": 3609,
+          "job": "0abea7dd21e94fa29134d3a5cce6c681",
+          "last_id": 4614,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.237840856851642e-10,
+          "max_error_fraction": 0.005158067657000274,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "272e18a95321e8785463a327e96374fd1ae0d3582ff213f17f566a68520b80bd",
+          "native_source_sha256": "dc70fe5daaf2808399c8153a79dbcb9ac3ae4af288cb17a2dfad9fed3710210c",
+          "normalized_csv_sha256": "272e18a95321e8785463a327e96374fd1ae0d3582ff213f17f566a68520b80bd",
+          "ordered_ids_i64le_sha256": "3a7d205c4b2017248f398a6f7625e76c4c3130315d58214d0d53a60623f9dd2f",
+          "ordered_tensor_f64le_sha256": "4e3c150ebb18d81b50ae84f5bdb4f19a0a45d77075596cb2149dad8abf20c1c2",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            1.0828602127730846e-08,
+            1.1804851703345775e-08,
+            1.988076837733388e-09,
+            5.546143744140863e-09,
+            2.9248700011521576e-09,
+            2.1025550086051226e-09
+          ],
+          "different_components": 6000,
+          "first_id": 4615,
+          "job": "ae475e9305ba4afe936671ed720d68b3",
+          "last_id": 5614,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.297950482461959e-10,
+          "max_error_fraction": 0.00539393821143383,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "bfcdc467a7adf7dd31339aab498d2fa0aab7a05cf65f6e6723141d1123d7c895",
+          "native_source_sha256": "76ff9478db60a11293081d1ec5a6df9800bc3b469d683380b55c4e44115a9733",
+          "normalized_csv_sha256": "bfcdc467a7adf7dd31339aab498d2fa0aab7a05cf65f6e6723141d1123d7c895",
+          "ordered_ids_i64le_sha256": "eb4e3f397350feff73936734f8af7f838f3dea28a3f4341865a664a5e7834e46",
+          "ordered_tensor_f64le_sha256": "9fbd40962c4f99154a3273a3422d6b71f0499e363f0a9b7f03b2b96fba2a458f",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            4.990787245333195e-09,
+            2.2126219701021908e-09,
+            7.899810443632305e-10,
+            1.5865027671679854e-09,
+            7.51317711547017e-10,
+            3.7185140536166727e-10
+          ],
+          "different_components": 300,
+          "first_id": 5615,
+          "job": "e00cb33083504eee9a6624b359713810",
+          "last_id": 5664,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 4.5729255018084336e-10,
+          "max_error_fraction": 0.0052344541839819715,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "2b331f0d7286b0b2943c156e4b07c8004e381eec1648b46a19894e9d908e5f1a",
+          "native_source_sha256": "4299eb7e3b21b485b5633acbfb43647dd81308672df356e75354d46edb01a344",
+          "normalized_csv_sha256": "2b331f0d7286b0b2943c156e4b07c8004e381eec1648b46a19894e9d908e5f1a",
+          "ordered_ids_i64le_sha256": "a9c311ba6dc19b7a844542e445d503aed0c247a1125d79664633bfec5337b0b3",
+          "ordered_tensor_f64le_sha256": "b4362f5374f20c4855afeb5c8a33f9ff0792401222f23bdb51f2588dd372d5e1",
+          "rows": 50
+        }
+      ],
+      "budget": {
+        "batch_limit": 1000,
+        "entities": 5050,
+        "planned": 6,
+        "staged_bytes": 92282880,
+        "staged_files": 102
+      },
+      "case": "solid",
+      "components": [
+        "sxx",
+        "syy",
+        "szz",
+        "sxy",
+        "syz",
+        "szx"
+      ],
+      "config_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+      "coordinate_system": "as stored",
+      "csv_sha256": "196d68ad5e68c16e2bbe343a88b29f21562a16b8616b46f5af65b90f52af8591",
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "family_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da",
+      "job": "9c59301e5419453b98233684d4205abb",
+      "mask_policy": {
+        "deletion_status": "stored",
+        "elements": 5664,
+        "excluded": 614,
+        "mode": "alive",
+        "rows": 5050,
+        "rule": "rows of elements not deleted at this state (stored deletion flag != 0)"
+      },
+      "native_tensor_f64le_sha256": "489e77d108f29519709fb7a0c44ae84694bc2053f7a76712a403bf22c0714a44",
+      "npz_sha256": "0f0a9a8f7d0147a7f1df8c9065cce99a11d9a4de5dab662afdbe43758bd3b4dd",
+      "observed_subset": {
+        "atol": [
+          1.650189608335495e-08,
+          1.3032971881330013e-08,
+          1.3425515964627266e-08,
+          5.546143744140863e-09,
+          7.3811886832118035e-09,
+          5.07155479863286e-09
+        ],
+        "different_components": 30300,
+        "matches": [
+          1
+        ],
+        "max_abs_error": 1.7748099517822524e-09,
+        "max_error_fraction": 0.005512679784392431,
+        "mismatched": [
+          0
+        ]
+      },
+      "ordered_ids_i64le_sha256": "3be59bd9d2b9a214e9e78b39ac795845ce6471661bb0942a000ff14547ba424e",
+      "original_count": 5664,
+      "parameters": {
+        "family": "solid",
+        "mask": "alive",
+        "native_check": true,
+        "native_sampling": "mid",
+        "output_format": "both",
+        "part_ids": null,
+        "quantity": "stress",
+        "state": 16,
+        "stored_point": 1,
+        "units": "as_stored"
+      },
+      "profile": "compact",
+      "reader_tensor_f64le_sha256": "6bf958da0e700f6bd2c740ccd8240a5589254dccfe5ddcb5173652bc688cc367",
+      "reviewed_native_rows": 5050,
+      "sampling": {
+        "count": 1,
+        "index": 1,
+        "kind": "stored_point",
+        "native_layer_equivalence": "not inferred"
+      },
+      "status": "succeeded",
+      "time": 70.02789652944806,
+      "version": "4.11.0.1",
+      "volumes": 17
+    },
+    {
+      "active": 5050,
+      "backend": "lasso-python 2.0.4",
+      "batches": [
+        {
+          "atol": [
+            1.3219515793025492e-08,
+            1.0569395497441291e-08,
+            1.3425515964627266e-08,
+            3.4349749330431222e-09,
+            7.3811886832118035e-09,
+            4.920924082398414e-09
+          ],
+          "different_components": 6000,
+          "first_id": 69,
+          "job": "6f2a9d42943b414696f4a6fcc43ff4b8",
+          "last_id": 1269,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.185813967110823e-10,
+          "max_error_fraction": 0.005522670930102271,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "b61002bddbece51daf2a754332cd9c0008cad8e785a7d3b43c8b6eb5a7f32733",
+          "native_source_sha256": "3b60c62b76081fb18658161bb40f5684a809eb6b83832b7bd65bfdeb5996cc83",
+          "normalized_csv_sha256": "b61002bddbece51daf2a754332cd9c0008cad8e785a7d3b43c8b6eb5a7f32733",
+          "ordered_ids_i64le_sha256": "9af2f659e1e332cf73a7c12d6d226ebf16bff28bd88e67cb3eb741d4172e8dbe",
+          "ordered_tensor_f64le_sha256": "c91cccd3a465195a4f8e707b2d7c25b126de21a6540de6949fe89626c4f3f662",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            1.650189608335495e-08,
+            1.3032971881330013e-08,
+            9.445799514651299e-09,
+            5.465345922857523e-09,
+            6.2297862023115156e-09,
+            5.07155479863286e-09
+          ],
+          "different_components": 6000,
+          "first_id": 1270,
+          "job": "a2d4334beeca4274b879ae94156bb805",
+          "last_id": 2410,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 1.7748099517822524e-09,
+          "max_error_fraction": 0.005198318423073542,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "ec305aea995e862c3b6f518f1c43a09cd0e50c3a65bc7874cedc73133651df50",
+          "native_source_sha256": "f29d35637846eab460a52656951f5e4627936e1ccf8cc48f9e5df6f9533e1c71",
+          "normalized_csv_sha256": "ec305aea995e862c3b6f518f1c43a09cd0e50c3a65bc7874cedc73133651df50",
+          "ordered_ids_i64le_sha256": "6268061b84a14d76e8db2feb044775ed2f51a4d39100443b146b1f13ca4dfd14",
+          "ordered_tensor_f64le_sha256": "ee3f48ce9f0f1e64ec12f2cd0bb6075442147b9d584c3fb6b8893686ad332f94",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            9.230973199009894e-09,
+            1.242007128894329e-08,
+            5.87178161367774e-09,
+            5.2041471935808654e-09,
+            3.92800522968173e-09,
+            3.562354017049074e-09
+          ],
+          "different_components": 6000,
+          "first_id": 2411,
+          "job": "d2aba10af350451faf26209396cecb49",
+          "last_id": 3608,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.234512963335328e-10,
+          "max_error_fraction": 0.005350637308855156,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "7831acbec7a3df910bd9560f452dbf37a9e2eb274827beb07a8a82595b6450c7",
+          "native_source_sha256": "1d009061beec7fb1046d5d92b0e48e19d2f40e5ffef44e0622960c8871464c57",
+          "normalized_csv_sha256": "7831acbec7a3df910bd9560f452dbf37a9e2eb274827beb07a8a82595b6450c7",
+          "ordered_ids_i64le_sha256": "0c4c61c2d69f2ef45fa989485fb24d17bf1e9e8ee726d3ede0403bcd3afaad75",
+          "ordered_tensor_f64le_sha256": "ffe5fe911d13dbb23c3a6b090d45bc0e6d5abfb2b1cebf24d96990966639f609",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            9.189032949507235e-09,
+            1.144435442984104e-08,
+            2.5701811537146566e-09,
+            5.4865707643330095e-09,
+            2.8436228167265654e-09,
+            3.506663953885436e-09
+          ],
+          "different_components": 6000,
+          "first_id": 3609,
+          "job": "3f9e0caed6b747a68b6c7a345b1462ac",
+          "last_id": 4614,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.237840856851642e-10,
+          "max_error_fraction": 0.005158067657000274,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "272e18a95321e8785463a327e96374fd1ae0d3582ff213f17f566a68520b80bd",
+          "native_source_sha256": "dc70fe5daaf2808399c8153a79dbcb9ac3ae4af288cb17a2dfad9fed3710210c",
+          "normalized_csv_sha256": "272e18a95321e8785463a327e96374fd1ae0d3582ff213f17f566a68520b80bd",
+          "ordered_ids_i64le_sha256": "3a7d205c4b2017248f398a6f7625e76c4c3130315d58214d0d53a60623f9dd2f",
+          "ordered_tensor_f64le_sha256": "4e3c150ebb18d81b50ae84f5bdb4f19a0a45d77075596cb2149dad8abf20c1c2",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            1.0828602127730846e-08,
+            1.1804851703345775e-08,
+            1.988076837733388e-09,
+            5.546143744140863e-09,
+            2.9248700011521576e-09,
+            2.1025550086051226e-09
+          ],
+          "different_components": 6000,
+          "first_id": 4615,
+          "job": "01e7521929ce4349995cb9b7b7ad58c1",
+          "last_id": 5614,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.297950482461959e-10,
+          "max_error_fraction": 0.00539393821143383,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "bfcdc467a7adf7dd31339aab498d2fa0aab7a05cf65f6e6723141d1123d7c895",
+          "native_source_sha256": "76ff9478db60a11293081d1ec5a6df9800bc3b469d683380b55c4e44115a9733",
+          "normalized_csv_sha256": "bfcdc467a7adf7dd31339aab498d2fa0aab7a05cf65f6e6723141d1123d7c895",
+          "ordered_ids_i64le_sha256": "eb4e3f397350feff73936734f8af7f838f3dea28a3f4341865a664a5e7834e46",
+          "ordered_tensor_f64le_sha256": "9fbd40962c4f99154a3273a3422d6b71f0499e363f0a9b7f03b2b96fba2a458f",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            4.990787245333195e-09,
+            2.2126219701021908e-09,
+            7.899810443632305e-10,
+            1.5865027671679854e-09,
+            7.51317711547017e-10,
+            3.7185140536166727e-10
+          ],
+          "different_components": 300,
+          "first_id": 5615,
+          "job": "655a0dc03e234c868220d97bcee49f8c",
+          "last_id": 5664,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 4.5729255018084336e-10,
+          "max_error_fraction": 0.0052344541839819715,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "2b331f0d7286b0b2943c156e4b07c8004e381eec1648b46a19894e9d908e5f1a",
+          "native_source_sha256": "4299eb7e3b21b485b5633acbfb43647dd81308672df356e75354d46edb01a344",
+          "normalized_csv_sha256": "2b331f0d7286b0b2943c156e4b07c8004e381eec1648b46a19894e9d908e5f1a",
+          "ordered_ids_i64le_sha256": "a9c311ba6dc19b7a844542e445d503aed0c247a1125d79664633bfec5337b0b3",
+          "ordered_tensor_f64le_sha256": "b4362f5374f20c4855afeb5c8a33f9ff0792401222f23bdb51f2588dd372d5e1",
+          "rows": 50
+        }
+      ],
+      "budget": {
+        "batch_limit": 1000,
+        "entities": 5050,
+        "planned": 6,
+        "staged_bytes": 92282880,
+        "staged_files": 102
+      },
+      "case": "solid",
+      "components": [
+        "sxx",
+        "syy",
+        "szz",
+        "sxy",
+        "syz",
+        "szx"
+      ],
+      "config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "coordinate_system": "as stored",
+      "csv_sha256": "196d68ad5e68c16e2bbe343a88b29f21562a16b8616b46f5af65b90f52af8591",
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "family_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da",
+      "job": "5bfc10a289f64b70ba93c31acd0805f4",
+      "mask_policy": {
+        "deletion_status": "stored",
+        "elements": 5664,
+        "excluded": 614,
+        "mode": "alive",
+        "rows": 5050,
+        "rule": "rows of elements not deleted at this state (stored deletion flag != 0)"
+      },
+      "native_tensor_f64le_sha256": "489e77d108f29519709fb7a0c44ae84694bc2053f7a76712a403bf22c0714a44",
+      "npz_sha256": "0f0a9a8f7d0147a7f1df8c9065cce99a11d9a4de5dab662afdbe43758bd3b4dd",
+      "observed_subset": {
+        "atol": [
+          1.650189608335495e-08,
+          1.3032971881330013e-08,
+          1.3425515964627266e-08,
+          5.546143744140863e-09,
+          7.3811886832118035e-09,
+          5.07155479863286e-09
+        ],
+        "different_components": 30300,
+        "matches": [
+          1
+        ],
+        "max_abs_error": 1.7748099517822524e-09,
+        "max_error_fraction": 0.005512679784392431,
+        "mismatched": [
+          0
+        ]
+      },
+      "ordered_ids_i64le_sha256": "3be59bd9d2b9a214e9e78b39ac795845ce6471661bb0942a000ff14547ba424e",
+      "original_count": 5664,
+      "parameters": {
+        "family": "solid",
+        "mask": "alive",
+        "native_check": true,
+        "native_sampling": "mid",
+        "output_format": "both",
+        "part_ids": null,
+        "quantity": "stress",
+        "state": 16,
+        "stored_point": 1,
+        "units": "as_stored"
+      },
+      "profile": "compact",
+      "reader_tensor_f64le_sha256": "6bf958da0e700f6bd2c740ccd8240a5589254dccfe5ddcb5173652bc688cc367",
+      "reviewed_native_rows": 5050,
+      "sampling": {
+        "count": 1,
+        "index": 1,
+        "kind": "stored_point",
+        "native_layer_equivalence": "not inferred"
+      },
+      "status": "succeeded",
+      "time": 70.02789652944806,
+      "version": "4.12.0.1",
+      "volumes": 17
+    },
+    {
+      "active": 5050,
+      "backend": "lasso-python 2.0.4",
+      "batches": [
+        {
+          "atol": [
+            1.3219515793025492e-08,
+            1.0569395497441291e-08,
+            1.3425515964627266e-08,
+            3.4349749330431222e-09,
+            7.3811886832118035e-09,
+            4.920924082398414e-09
+          ],
+          "different_components": 6000,
+          "first_id": 69,
+          "job": "0bed2a8fab064e95b81ea68c9dd83c86",
+          "last_id": 1269,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.185813967110823e-10,
+          "max_error_fraction": 0.005522670930102271,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "b61002bddbece51daf2a754332cd9c0008cad8e785a7d3b43c8b6eb5a7f32733",
+          "native_source_sha256": "3b60c62b76081fb18658161bb40f5684a809eb6b83832b7bd65bfdeb5996cc83",
+          "normalized_csv_sha256": "b61002bddbece51daf2a754332cd9c0008cad8e785a7d3b43c8b6eb5a7f32733",
+          "ordered_ids_i64le_sha256": "9af2f659e1e332cf73a7c12d6d226ebf16bff28bd88e67cb3eb741d4172e8dbe",
+          "ordered_tensor_f64le_sha256": "c91cccd3a465195a4f8e707b2d7c25b126de21a6540de6949fe89626c4f3f662",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            1.650189608335495e-08,
+            1.3032971881330013e-08,
+            9.445799514651299e-09,
+            5.465345922857523e-09,
+            6.2297862023115156e-09,
+            5.07155479863286e-09
+          ],
+          "different_components": 6000,
+          "first_id": 1270,
+          "job": "5edd88aec1dd4919975e40e246eebbda",
+          "last_id": 2410,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 1.7748099517822524e-09,
+          "max_error_fraction": 0.005198318423073542,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "ec305aea995e862c3b6f518f1c43a09cd0e50c3a65bc7874cedc73133651df50",
+          "native_source_sha256": "f29d35637846eab460a52656951f5e4627936e1ccf8cc48f9e5df6f9533e1c71",
+          "normalized_csv_sha256": "ec305aea995e862c3b6f518f1c43a09cd0e50c3a65bc7874cedc73133651df50",
+          "ordered_ids_i64le_sha256": "6268061b84a14d76e8db2feb044775ed2f51a4d39100443b146b1f13ca4dfd14",
+          "ordered_tensor_f64le_sha256": "ee3f48ce9f0f1e64ec12f2cd0bb6075442147b9d584c3fb6b8893686ad332f94",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            9.230973199009894e-09,
+            1.242007128894329e-08,
+            5.87178161367774e-09,
+            5.2041471935808654e-09,
+            3.92800522968173e-09,
+            3.562354017049074e-09
+          ],
+          "different_components": 6000,
+          "first_id": 2411,
+          "job": "2d931e6d7c2e4f43a0ec18d2c913a17f",
+          "last_id": 3608,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.234512963335328e-10,
+          "max_error_fraction": 0.005350637308855156,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "7831acbec7a3df910bd9560f452dbf37a9e2eb274827beb07a8a82595b6450c7",
+          "native_source_sha256": "1d009061beec7fb1046d5d92b0e48e19d2f40e5ffef44e0622960c8871464c57",
+          "normalized_csv_sha256": "7831acbec7a3df910bd9560f452dbf37a9e2eb274827beb07a8a82595b6450c7",
+          "ordered_ids_i64le_sha256": "0c4c61c2d69f2ef45fa989485fb24d17bf1e9e8ee726d3ede0403bcd3afaad75",
+          "ordered_tensor_f64le_sha256": "ffe5fe911d13dbb23c3a6b090d45bc0e6d5abfb2b1cebf24d96990966639f609",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            9.189032949507235e-09,
+            1.144435442984104e-08,
+            2.5701811537146566e-09,
+            5.4865707643330095e-09,
+            2.8436228167265654e-09,
+            3.506663953885436e-09
+          ],
+          "different_components": 6000,
+          "first_id": 3609,
+          "job": "04b79e9dee01475d8ca51f5fe85db43d",
+          "last_id": 4614,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.237840856851642e-10,
+          "max_error_fraction": 0.005158067657000274,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "272e18a95321e8785463a327e96374fd1ae0d3582ff213f17f566a68520b80bd",
+          "native_source_sha256": "dc70fe5daaf2808399c8153a79dbcb9ac3ae4af288cb17a2dfad9fed3710210c",
+          "normalized_csv_sha256": "272e18a95321e8785463a327e96374fd1ae0d3582ff213f17f566a68520b80bd",
+          "ordered_ids_i64le_sha256": "3a7d205c4b2017248f398a6f7625e76c4c3130315d58214d0d53a60623f9dd2f",
+          "ordered_tensor_f64le_sha256": "4e3c150ebb18d81b50ae84f5bdb4f19a0a45d77075596cb2149dad8abf20c1c2",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            1.0828602127730846e-08,
+            1.1804851703345775e-08,
+            1.988076837733388e-09,
+            5.546143744140863e-09,
+            2.9248700011521576e-09,
+            2.1025550086051226e-09
+          ],
+          "different_components": 6000,
+          "first_id": 4615,
+          "job": "54592f4298334bbc848ce506a1f4fa03",
+          "last_id": 5614,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.297950482461959e-10,
+          "max_error_fraction": 0.00539393821143383,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "bfcdc467a7adf7dd31339aab498d2fa0aab7a05cf65f6e6723141d1123d7c895",
+          "native_source_sha256": "76ff9478db60a11293081d1ec5a6df9800bc3b469d683380b55c4e44115a9733",
+          "normalized_csv_sha256": "bfcdc467a7adf7dd31339aab498d2fa0aab7a05cf65f6e6723141d1123d7c895",
+          "ordered_ids_i64le_sha256": "eb4e3f397350feff73936734f8af7f838f3dea28a3f4341865a664a5e7834e46",
+          "ordered_tensor_f64le_sha256": "9fbd40962c4f99154a3273a3422d6b71f0499e363f0a9b7f03b2b96fba2a458f",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            4.990787245333195e-09,
+            2.2126219701021908e-09,
+            7.899810443632305e-10,
+            1.5865027671679854e-09,
+            7.51317711547017e-10,
+            3.7185140536166727e-10
+          ],
+          "different_components": 300,
+          "first_id": 5615,
+          "job": "786232363969437d86ae71c17d708108",
+          "last_id": 5664,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 4.5729255018084336e-10,
+          "max_error_fraction": 0.0052344541839819715,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "2b331f0d7286b0b2943c156e4b07c8004e381eec1648b46a19894e9d908e5f1a",
+          "native_source_sha256": "4299eb7e3b21b485b5633acbfb43647dd81308672df356e75354d46edb01a344",
+          "normalized_csv_sha256": "2b331f0d7286b0b2943c156e4b07c8004e381eec1648b46a19894e9d908e5f1a",
+          "ordered_ids_i64le_sha256": "a9c311ba6dc19b7a844542e445d503aed0c247a1125d79664633bfec5337b0b3",
+          "ordered_tensor_f64le_sha256": "b4362f5374f20c4855afeb5c8a33f9ff0792401222f23bdb51f2588dd372d5e1",
+          "rows": 50
+        }
+      ],
+      "budget": {
+        "batch_limit": 1000,
+        "entities": 5050,
+        "planned": 6,
+        "staged_bytes": 92282880,
+        "staged_files": 102
+      },
+      "case": "solid",
+      "components": [
+        "sxx",
+        "syy",
+        "szz",
+        "sxy",
+        "syz",
+        "szx"
+      ],
+      "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "coordinate_system": "as stored",
+      "csv_sha256": "196d68ad5e68c16e2bbe343a88b29f21562a16b8616b46f5af65b90f52af8591",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "family_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da",
+      "job": "bb9ff21b71ba429a92c5116c4e92a7fd",
+      "mask_policy": {
+        "deletion_status": "stored",
+        "elements": 5664,
+        "excluded": 614,
+        "mode": "alive",
+        "rows": 5050,
+        "rule": "rows of elements not deleted at this state (stored deletion flag != 0)"
+      },
+      "native_tensor_f64le_sha256": "489e77d108f29519709fb7a0c44ae84694bc2053f7a76712a403bf22c0714a44",
+      "npz_sha256": "0f0a9a8f7d0147a7f1df8c9065cce99a11d9a4de5dab662afdbe43758bd3b4dd",
+      "observed_subset": {
+        "atol": [
+          1.650189608335495e-08,
+          1.3032971881330013e-08,
+          1.3425515964627266e-08,
+          5.546143744140863e-09,
+          7.3811886832118035e-09,
+          5.07155479863286e-09
+        ],
+        "different_components": 30300,
+        "matches": [
+          1
+        ],
+        "max_abs_error": 1.7748099517822524e-09,
+        "max_error_fraction": 0.005512679784392431,
+        "mismatched": [
+          0
+        ]
+      },
+      "ordered_ids_i64le_sha256": "3be59bd9d2b9a214e9e78b39ac795845ce6471661bb0942a000ff14547ba424e",
+      "original_count": 5664,
+      "parameters": {
+        "family": "solid",
+        "mask": "alive",
+        "native_check": true,
+        "native_sampling": "mid",
+        "output_format": "both",
+        "part_ids": null,
+        "quantity": "stress",
+        "state": 16,
+        "stored_point": 1,
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "reader_tensor_f64le_sha256": "6bf958da0e700f6bd2c740ccd8240a5589254dccfe5ddcb5173652bc688cc367",
+      "reviewed_native_rows": 5050,
+      "sampling": {
+        "count": 1,
+        "index": 1,
+        "kind": "stored_point",
+        "native_layer_equivalence": "not inferred"
+      },
+      "status": "succeeded",
+      "time": 70.02789652944806,
+      "version": "4.13.0.1",
+      "volumes": 17
+    },
+    {
+      "active": 5050,
+      "backend": "lasso-python 2.0.4",
+      "batches": [
+        {
+          "atol": [
+            1.3219515793025492e-08,
+            1.0569395497441291e-08,
+            1.3425515964627266e-08,
+            3.4349749330431222e-09,
+            7.3811886832118035e-09,
+            4.920924082398414e-09
+          ],
+          "different_components": 6000,
+          "first_id": 69,
+          "job": "77a5ca7b22ff4ce98f927a209b6e0981",
+          "last_id": 1269,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.185813967110823e-10,
+          "max_error_fraction": 0.005522670930102271,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "b61002bddbece51daf2a754332cd9c0008cad8e785a7d3b43c8b6eb5a7f32733",
+          "native_source_sha256": "3b60c62b76081fb18658161bb40f5684a809eb6b83832b7bd65bfdeb5996cc83",
+          "normalized_csv_sha256": "b61002bddbece51daf2a754332cd9c0008cad8e785a7d3b43c8b6eb5a7f32733",
+          "ordered_ids_i64le_sha256": "9af2f659e1e332cf73a7c12d6d226ebf16bff28bd88e67cb3eb741d4172e8dbe",
+          "ordered_tensor_f64le_sha256": "c91cccd3a465195a4f8e707b2d7c25b126de21a6540de6949fe89626c4f3f662",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            1.650189608335495e-08,
+            1.3032971881330013e-08,
+            9.445799514651299e-09,
+            5.465345922857523e-09,
+            6.2297862023115156e-09,
+            5.07155479863286e-09
+          ],
+          "different_components": 6000,
+          "first_id": 1270,
+          "job": "5b07ef0521a5487096ba4d33428edd39",
+          "last_id": 2410,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 1.7748099517822524e-09,
+          "max_error_fraction": 0.005198318423073542,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "ec305aea995e862c3b6f518f1c43a09cd0e50c3a65bc7874cedc73133651df50",
+          "native_source_sha256": "f29d35637846eab460a52656951f5e4627936e1ccf8cc48f9e5df6f9533e1c71",
+          "normalized_csv_sha256": "ec305aea995e862c3b6f518f1c43a09cd0e50c3a65bc7874cedc73133651df50",
+          "ordered_ids_i64le_sha256": "6268061b84a14d76e8db2feb044775ed2f51a4d39100443b146b1f13ca4dfd14",
+          "ordered_tensor_f64le_sha256": "ee3f48ce9f0f1e64ec12f2cd0bb6075442147b9d584c3fb6b8893686ad332f94",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            9.230973199009894e-09,
+            1.242007128894329e-08,
+            5.87178161367774e-09,
+            5.2041471935808654e-09,
+            3.92800522968173e-09,
+            3.562354017049074e-09
+          ],
+          "different_components": 6000,
+          "first_id": 2411,
+          "job": "e5317a49982a404389fe6ef43d06d678",
+          "last_id": 3608,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.234512963335328e-10,
+          "max_error_fraction": 0.005350637308855156,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "7831acbec7a3df910bd9560f452dbf37a9e2eb274827beb07a8a82595b6450c7",
+          "native_source_sha256": "1d009061beec7fb1046d5d92b0e48e19d2f40e5ffef44e0622960c8871464c57",
+          "normalized_csv_sha256": "7831acbec7a3df910bd9560f452dbf37a9e2eb274827beb07a8a82595b6450c7",
+          "ordered_ids_i64le_sha256": "0c4c61c2d69f2ef45fa989485fb24d17bf1e9e8ee726d3ede0403bcd3afaad75",
+          "ordered_tensor_f64le_sha256": "ffe5fe911d13dbb23c3a6b090d45bc0e6d5abfb2b1cebf24d96990966639f609",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            9.189032949507235e-09,
+            1.144435442984104e-08,
+            2.5701811537146566e-09,
+            5.4865707643330095e-09,
+            2.8436228167265654e-09,
+            3.506663953885436e-09
+          ],
+          "different_components": 6000,
+          "first_id": 3609,
+          "job": "86343155c8544ef38429cd5959d49b3a",
+          "last_id": 4614,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.237840856851642e-10,
+          "max_error_fraction": 0.005158067657000274,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "272e18a95321e8785463a327e96374fd1ae0d3582ff213f17f566a68520b80bd",
+          "native_source_sha256": "dc70fe5daaf2808399c8153a79dbcb9ac3ae4af288cb17a2dfad9fed3710210c",
+          "normalized_csv_sha256": "272e18a95321e8785463a327e96374fd1ae0d3582ff213f17f566a68520b80bd",
+          "ordered_ids_i64le_sha256": "3a7d205c4b2017248f398a6f7625e76c4c3130315d58214d0d53a60623f9dd2f",
+          "ordered_tensor_f64le_sha256": "4e3c150ebb18d81b50ae84f5bdb4f19a0a45d77075596cb2149dad8abf20c1c2",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            1.0828602127730846e-08,
+            1.1804851703345775e-08,
+            1.988076837733388e-09,
+            5.546143744140863e-09,
+            2.9248700011521576e-09,
+            2.1025550086051226e-09
+          ],
+          "different_components": 6000,
+          "first_id": 4615,
+          "job": "5ad5672437c947fb9baefdbf38e92aca",
+          "last_id": 5614,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 9.297950482461959e-10,
+          "max_error_fraction": 0.00539393821143383,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "bfcdc467a7adf7dd31339aab498d2fa0aab7a05cf65f6e6723141d1123d7c895",
+          "native_source_sha256": "76ff9478db60a11293081d1ec5a6df9800bc3b469d683380b55c4e44115a9733",
+          "normalized_csv_sha256": "bfcdc467a7adf7dd31339aab498d2fa0aab7a05cf65f6e6723141d1123d7c895",
+          "ordered_ids_i64le_sha256": "eb4e3f397350feff73936734f8af7f838f3dea28a3f4341865a664a5e7834e46",
+          "ordered_tensor_f64le_sha256": "9fbd40962c4f99154a3273a3422d6b71f0499e363f0a9b7f03b2b96fba2a458f",
+          "rows": 1000
+        },
+        {
+          "atol": [
+            4.990787245333195e-09,
+            2.2126219701021908e-09,
+            7.899810443632305e-10,
+            1.5865027671679854e-09,
+            7.51317711547017e-10,
+            3.7185140536166727e-10
+          ],
+          "different_components": 300,
+          "first_id": 5615,
+          "job": "c8418ad23e2849fbac5b414a320c756b",
+          "last_id": 5664,
+          "matches": [
+            1
+          ],
+          "max_abs_error": 4.5729255018084336e-10,
+          "max_error_fraction": 0.0052344541839819715,
+          "mismatched": [
+            0
+          ],
+          "native_csv_sha256": "2b331f0d7286b0b2943c156e4b07c8004e381eec1648b46a19894e9d908e5f1a",
+          "native_source_sha256": "4299eb7e3b21b485b5633acbfb43647dd81308672df356e75354d46edb01a344",
+          "normalized_csv_sha256": "2b331f0d7286b0b2943c156e4b07c8004e381eec1648b46a19894e9d908e5f1a",
+          "ordered_ids_i64le_sha256": "a9c311ba6dc19b7a844542e445d503aed0c247a1125d79664633bfec5337b0b3",
+          "ordered_tensor_f64le_sha256": "b4362f5374f20c4855afeb5c8a33f9ff0792401222f23bdb51f2588dd372d5e1",
+          "rows": 50
+        }
+      ],
+      "budget": {
+        "batch_limit": 1000,
+        "entities": 5050,
+        "planned": 6,
+        "staged_bytes": 92282880,
+        "staged_files": 102
+      },
+      "case": "solid",
+      "components": [
+        "sxx",
+        "syy",
+        "szz",
+        "sxy",
+        "syz",
+        "szx"
+      ],
+      "config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "coordinate_system": "as stored",
+      "csv_sha256": "196d68ad5e68c16e2bbe343a88b29f21562a16b8616b46f5af65b90f52af8591",
+      "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "family_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da",
+      "job": "3655469fe17b4a68a83485beede3de19",
+      "mask_policy": {
+        "deletion_status": "stored",
+        "elements": 5664,
+        "excluded": 614,
+        "mode": "alive",
+        "rows": 5050,
+        "rule": "rows of elements not deleted at this state (stored deletion flag != 0)"
+      },
+      "native_tensor_f64le_sha256": "489e77d108f29519709fb7a0c44ae84694bc2053f7a76712a403bf22c0714a44",
+      "npz_sha256": "0f0a9a8f7d0147a7f1df8c9065cce99a11d9a4de5dab662afdbe43758bd3b4dd",
+      "observed_subset": {
+        "atol": [
+          1.650189608335495e-08,
+          1.3032971881330013e-08,
+          1.3425515964627266e-08,
+          5.546143744140863e-09,
+          7.3811886832118035e-09,
+          5.07155479863286e-09
+        ],
+        "different_components": 30300,
+        "matches": [
+          1
+        ],
+        "max_abs_error": 1.7748099517822524e-09,
+        "max_error_fraction": 0.005512679784392431,
+        "mismatched": [
+          0
+        ]
+      },
+      "ordered_ids_i64le_sha256": "3be59bd9d2b9a214e9e78b39ac795845ce6471661bb0942a000ff14547ba424e",
+      "original_count": 5664,
+      "parameters": {
+        "family": "solid",
+        "mask": "alive",
+        "native_check": true,
+        "native_sampling": "mid",
+        "output_format": "both",
+        "part_ids": null,
+        "quantity": "stress",
+        "state": 16,
+        "stored_point": 1,
+        "units": "as_stored"
+      },
+      "profile": "compact",
+      "reader_tensor_f64le_sha256": "6bf958da0e700f6bd2c740ccd8240a5589254dccfe5ddcb5173652bc688cc367",
+      "reviewed_native_rows": 5050,
+      "sampling": {
+        "count": 1,
+        "index": 1,
+        "kind": "stored_point",
+        "native_layer_equivalence": "not inferred"
+      },
+      "status": "succeeded",
+      "time": 70.02789652944806,
+      "version": "4.14.0.1",
+      "volumes": 17
+    }
+  ],
+  "source_files": 1188,
+  "source_snapshot_sha256": "4fe13d201ff17c7627394d750de59fbe4b58796e8fdab86a9abd84b515731937",
+  "sources": {
+    "hc": {
+      "files": {
+        "d3plot": "8ad57354be2c7ef6aead0130f8f06ce7ed1836a14f6f644c55dddfca2cd974c8",
+        "d3plot01": "87458b3962a89429f06b1ae6c17ee329a1311f6c4171653259cbb3d56369937a",
+        "d3plot02": "235f2f8804c67ec7d6f8d4dbc17db826e047c8e910405563f02b4d38a93ff2dc"
+      },
+      "license_url": "https://github.com/trailblazingfive/honeycomb-crushing/blob/4cf0fd7e07d19320a2e9023fcc1de8ab66e848cd/license.txt",
+      "url": "https://github.com/trailblazingfive/honeycomb-crushing/tree/4cf0fd7e07d19320a2e9023fcc1de8ab66e848cd/ls-dyna-model"
+    },
+    "qd": {
+      "files": {
+        "d3plot": "761cddc427de0c91e47d82257ef75abf46f3f9c78ca116317f78788ccbadad34",
+        "d3plot01": "7c126c614b0bfcc9e4397450a3128726c423b332133b3be7ae5cd5cf919c2553"
+      },
+      "license_url": "https://github.com/qd-cae/qd-cae-python/blob/805e19645c2acaf8725194a0803e2e86fda7201d/LICENSE.txt",
+      "url": "https://github.com/qd-cae/qd-cae-python/tree/805e19645c2acaf8725194a0803e2e86fda7201d/test"
+    },
+    "solid": {
+      "files": {
+        "d3plot": "743d026b2b4e76830079dae0b5e65971a6e90db6254ff595eebca5902790e398",
+        "d3plot01": "214361a30424baf5bda8375761f9429d5f2d6311ea631ae1ea3ad68840d23193",
+        "d3plot02": "e1b0e21f310194ef8838bff62bb2b6bb8dc04112502e2c3e866898de30e42158",
+        "d3plot03": "4625cf2f448b473e680caffdf2ddadb9bb4d1c5b324a2f2990c74248bfb3d28d",
+        "d3plot04": "e7d2f8fb78b10bd1ce7c86a94f758caac12d68e27fb627763d5c3bf6c74ec95c",
+        "d3plot05": "e01f3c9d328f8c76cb21060ae4fd843842e93c0f2db3d22f1320eb2f6cc5e2dc",
+        "d3plot06": "8161152eb1db5c6954190eeb1ba2b1fbbe92d93c0460176b8c2ee2eb2b369d9e",
+        "d3plot07": "ae041e1600a98a5404bd7260ddcdac83765d00a7c742f9fec574afcba8111118",
+        "d3plot08": "3e9d2f2f9a0447453a729416358192b171d855917ad6daa15e9f1490901b4f3a",
+        "d3plot09": "d93c03430a63cd81feeaf1e5f613176562cfc5a779a456a8b5fac7733f7c3023",
+        "d3plot10": "3fcc5ef7130697b56893ca64ffff97b17215df42f647d076998fbc8a2525dc9e",
+        "d3plot11": "fdd6e41016998f67690d151036b642e68e666be8a93e1063799c6deb6a0e9aad",
+        "d3plot12": "81b4a684c827676a95230cdd63fac8c718b324b58b6e2099d8f17655c772f642",
+        "d3plot13": "6f9f85dca22c7abef1e7106df5d11cdbb15d73d0cb82983a799140e2541db7cc",
+        "d3plot14": "56c296db9c2c31d9968e02a643a79f6942592100d0051d457dfbbd4a824f0a1b",
+        "d3plot15": "13b0f52d90d1f1ee70e697a89e9812c7e72ee35ca8849d355d3f4a525c6548d2",
+        "d3plot16": "b8f351216b283edbc4739d7795c00e318a0cb3b32a5c6618aee2e182ec53dd17"
+      },
+      "url": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/result_files/d3plot_projectile/d3plot"
+    }
+  },
+  "task": "Q03",
+  "title_warning": {
+    "byte_hex": "bf",
+    "byte_index": 34,
+    "case": "hc",
+    "decoder": "lasso-python 2.0.4",
+    "index_base": 0,
+    "label": "title2",
+    "numeric_user_part_ids": [
+      1,
+      3
+    ],
+    "part_record": 90001,
+    "part_record_offset": 1012456,
+    "part_title_bytes_equal": true,
+    "payload_bytes": 72,
+    "presentation_verified": false,
+    "record_offset": 1012632,
+    "shell_counts": [
+      10200,
+      1443
+    ],
+    "source_record": 90000,
+    "stored_tensor_shape": [
+      7,
+      11643,
+      3,
+      6
+    ],
+    "title_sha256": "9bee7249f291dad1bfe83ffec56c2e12723cbfef668f51abf4bcec522637cfe6",
+    "utf8_decode": "failed",
+    "warning_count": {
+      "h410": 28,
+      "h411": 28,
+      "h412": 28,
+      "h413": 28,
+      "h414": 28
+    }
+  },
+  "tree": "6361b011f11d0a5d4bbb301c132638fed6a5238c"
+}

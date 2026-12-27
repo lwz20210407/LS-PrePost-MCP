@@ -7,9 +7,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
 PREVIOUS = EVIDENCE / "q03-serial-tensors/observations.json"
-RECEIPT = PREVIOUS.with_name("observations-d34b.json")
+LAST = PREVIOUS.with_name("observations-d34b.json")
+RECEIPT = PREVIOUS.with_name("observations-d35b.json")
 DATA = json.loads(RECEIPT.read_bytes())
-PRIOR = json.loads((EVIDENCE / "q03-automatic-layer/observations-d34b.json").read_bytes())
+PRIOR = json.loads((EVIDENCE / "q03-automatic-layer/observations-d35b.json").read_bytes())
 RUNS = DATA["runs"]
 VERSIONS = [f"4.{n}.0.1" for n in range(10, 15)]
 
@@ -19,7 +20,8 @@ def digest(p):
 
 
 def test_native_series_binds_clean_snapshot_and_unchanged_model_families():
-    assert digest(RECEIPT) == "47a20d72e7d1caa13ea37771289d4dc90c20ae643bf32e669f4a6ffb9020a9d3"
+    assert digest(RECEIPT) == "0f1b7825cc3d0b3a69e359b3a2b4416798a4e775424c6195d9b4b4ac2020e3c8"
+    assert digest(LAST) == "47a20d72e7d1caa13ea37771289d4dc90c20ae643bf32e669f4a6ffb9020a9d3"
     assert digest(PREVIOUS) == "13ed8a608a0d54ec9c11142da23cf6cd6a17af557dcbce9bdea49238c2892188"
     for k in ("source_snapshot_sha256", "head", "tree", "source_files", "plan_sha256", "reviewer_sha256"):
         assert DATA[k] == PRIOR[k]
@@ -53,9 +55,19 @@ def test_replay_preserves_native_rows_and_binds_each_ambiguity_to_its_own_batch(
         assert earlier[key] == DATA[key]
     for key in ("head", "tree", "source_files", "plan_sha256", "reviewer_sha256", "source_snapshot_sha256"):
         assert earlier[key] == small[key]
-    before, after = earlier["modules_sha256_lf"], DATA["modules_sha256_lf"]
+    last = json.loads(LAST.read_bytes())
+    last_small = json.loads((EVIDENCE / "q03-automatic-layer/observations-d34b.json").read_bytes())
+    assert last["sources"] == DATA["sources"] and last["title_warning"] == DATA["title_warning"]
+    for key in ("head", "tree", "source_files", "plan_sha256", "reviewer_sha256", "source_snapshot_sha256"):
+        assert last[key] == last_small[key]
+    before, after = earlier["modules_sha256_lf"], last["modules_sha256_lf"]
     assert before.keys() == after.keys()
     assert {k for k in before if before[k] != after[k]} == {"src/ls_prepost_mcp/domain/results/lasso_backend.py"}
+
+    current = DATA["modules_sha256_lf"]
+    assert current.keys() == after.keys()
+    assert {k for k in current if current[k] != after[k]} == {
+        "src/ls_prepost_mcp/field_metrics_tools.py", "src/ls_prepost_mcp/tensor_field.py"}
 
     def jobs(single, serial):
         identifiers = [r[k] for r in single["runs"] for k in ("job", "native_job")]
@@ -63,9 +75,14 @@ def test_replay_preserves_native_rows_and_binds_each_ambiguity_to_its_own_batch(
             identifiers.extend([row["job"], *(item["job"] for item in row["batches"])])
         return identifiers
 
-    all_jobs = jobs(small, earlier) + jobs(PRIOR, DATA)
-    assert len(all_jobs) == len(set(all_jobs)) == 234
-    for x, y in zip(earlier["runs"], RUNS, strict=True):
+    all_jobs = jobs(small, earlier) + jobs(last_small, last) + jobs(PRIOR, DATA)
+    assert len(all_jobs) == len(set(all_jobs)) == 351
+    for historical in (earlier, last):
+        compare_native_runs(historical["runs"], RUNS)
+
+
+def compare_native_runs(previous, current):
+    for x, y in zip(previous, current, strict=True):
         assert x.keys() == y.keys()
         changed = {k for k in x if x[k] != y[k]}
         if x["case"] == "qd":
@@ -163,9 +180,15 @@ def test_documented_full_and_compact_requests_match_the_native_runs():
 
 
 def test_actual_scl_commands_cover_each_user_id_and_the_corresponding_native_point():
-    capture = RECEIPT.with_name("native-d34b.json")
-    assert digest(capture) == "3eb1e8ed2225a881e7f92ffedc9427b44706f22511b24688d3458cbe53425d05"
+    old = RECEIPT.with_name("native-d34b.json")
+    capture = RECEIPT.with_name("native-d35b.json")
+    assert digest(capture) == "ea8f81d5493caf1d26e0ab37f5e6be28f903a02cab52af782f36ba2f20b0aa15"
+    assert digest(old) == "3eb1e8ed2225a881e7f92ffedc9427b44706f22511b24688d3458cbe53425d05"
     proof = json.loads(capture.read_bytes())
+    historic = json.loads(old.read_bytes())
+    assert historic["head"] == json.loads(LAST.read_bytes())["head"]
+    for x, y in zip(historic["batches"], proof["batches"], strict=True):
+        assert x["job"] != y["job"] and dict(x, job=y["job"]) == y
     assert proof["head"] == DATA["head"]
     assert proof["components"] == ["stress_x", "stress_y", "stress_z", "stress_xy", "stress_yz", "stress_zx"]
     assert len(proof["modules_sha256_lf"]) == 9
