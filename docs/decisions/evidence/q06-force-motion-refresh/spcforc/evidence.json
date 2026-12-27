@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "task_id": "Q06",
+  "task_status": "partial",
+  "verification_level": "L1",
+  "components": {
+    "x_force": "x_force",
+    "y_force": "y_force",
+    "z_force": "z_force",
+    "x_moment": "x_moment",
+    "y_moment": "y_moment",
+    "z_moment": "z_moment"
+  },
+  "validity": {
+    "mode": "raw_unmasked",
+    "deletion_validity": "unknown",
+    "alive_mask_available": false
+  },
+  "limits": [
+    "Fixed old-feature host compatibility only",
+    "Default readers only; this host capture does not claim Native/physics/full-library completion",
+    "Old source/capture/posthoc records remain historical and unmodified"
+  ],
+  "native_executed": false,
+  "actual_git_revision": "8efc07c5290709cfabffbe11b0b29e7fccf75ac0",
+  "source_snapshot_sha256": "1669a0fcb2cbe0920f6168fcc19581925b271e0d70bd0d6f9d7e634be4d6423a",
+  "full_source_file_count": 1143,
+  "guarded_input_file_count": 12,
+  "source_input_support_checkpoints": 5,
+  "capture_support": {
+    "base.py": "aecde74acaf74eddb754d6f329d466958212b108f47c54e11fcc08571f081c7a",
+    "default_replay.py": "4c8c3661c6d3e025467b2e9d31f8fdf9c2427a846265e5274b6ad3488a71cd71"
+  },
+  "working_tree_dirty": false,
+  "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Default SPCFORC Service readback after the results_target_tools.py update",
+  "product_source_identity": [
+    {
+      "path": "src/ls_prepost_mcp/domain/results/ascii_spcforc.py",
+      "git_blob_id": "ae385d796d23fcf0c9f527ef9d7a2470e0d16877",
+      "captured_raw_sha256": "a4c59601d3c802e44eb268477bf49eb6385cf11f094741398fb33b7ac167908d",
+      "sha256_lf": "6b9fb55afafa76165a4c371bb460c7ca204f2edb92711eb1a2d1ce2dd450fd7c"
+    },
+    {
+      "path": "src/ls_prepost_mcp/results_target_tools.py",
+      "git_blob_id": "467193c72eb572b51b89fe6bc71cbead4302c130",
+      "captured_raw_sha256": "66d8fc2a610597b670797c42f3247f45ec902c9fc6a076ee05df38f3c3e9f58a",
+      "sha256_lf": "b96d67f06013a9ce66be87b8a9520f33c50957aab889c390c4452a3831800e5a"
+    },
+    {
+      "path": "src/ls_prepost_mcp/domain/results/ascii_records.py",
+      "git_blob_id": "3fd9c629934fb393c4fb48e5b90a1155a9996496",
+      "captured_raw_sha256": "e1179702bdd9613f680eb9b75252ba90ef5094f167b7d3bbfb48d1c8f38d8a1b",
+      "sha256_lf": "4ecfadc5948634de747466b7c479ac0223b5a2768f07b897d11ae974077fdc2d"
+    }
+  ],
+  "test_source_identity": [
+    {
+      "path": "tools/verify_ascii_spcforc_corpus.py",
+      "git_blob_id": "6be14b3cce15e1062941d9ba7820a7c7680e7bc5",
+      "captured_raw_sha256": "c82721ab7944678284e1c72b15e4b8711054d25bfc0a31ae5a6b8667adbac79f",
+      "sha256_lf": "2254bb8e43239b2aafebeefd544c74d0d0bf7f545a83a9896e3133dd1e982b4e"
+    },
+    {
+      "path": "tests/test_ascii_spcforc_parser.py",
+      "git_blob_id": "0829da80b938c358e57dc4276099332677877c6e",
+      "captured_raw_sha256": "d7a3a9a0c7268ca2c25f63f00a5f4b989047aaafb1cfb0fe283f75710eca7284",
+      "sha256_lf": "218127308197cea0f5c8803fe10fb76d722cbd6d0ada9cadca4703ce655b4eac"
+    },
+    {
+      "path": "tests/test_ascii_spcforc_database.py",
+      "git_blob_id": "8684d00f0b7f62ef4e9891ea7667f4ce8104dddd",
+      "captured_raw_sha256": "58d3d391af5712255a411191c0ba0c2c01094dca62830f3c65dce7198659977c",
+      "sha256_lf": "e0567de2e7d13ab5182e1425d23740532b0092fc3e965271785f970e393c571c"
+    },
+    {
+      "path": "tests/test_ascii_spcforc_corpus.py",
+      "git_blob_id": "0ad93f47db0f1dc4318c6874be47d42ec9d8b14a",
+      "captured_raw_sha256": "013b0fd05ad4b6337f3a9abad7405d9a708d3efa820357b29b3c286cb24ef076",
+      "sha256_lf": "5ed73dbba16f8f3781d9baee2405f3c7856c3f2243dad49bc009a8e9e4eb81c6"
+    }
+  ],
+  "runs": [
+    {
+      "actual_git_revision": "8efc07c5290709cfabffbe11b0b29e7fccf75ac0",
+      "working_tree_dirty": false,
+      "native_executed": false,
+      "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_snapshot_sha256": "1669a0fcb2cbe0920f6168fcc19581925b271e0d70bd0d6f9d7e634be4d6423a",
+      "source_count": 2,
+      "curve_count": 9,
+      "compared_values": 270192,
+      "nonzero_values": 130506,
+      "cases": [
+        {
+          "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+          "member": "spcforc",
+          "sha256": "614a8fbc6f4b650e7c6dc68dd5567a92389f1e79b9ef7119323523317e2ef82d",
+          "size_bytes": 8568179,
+          "source_unchanged": true,
+          "source_directory_unchanged": true,
+          "curves": [
+            {
+              "component": "x_force",
+              "frames": 1000,
+              "nodes": 45,
+              "compared_values": 45000,
+              "exact": true,
+              "zero_values": 1530,
+              "nonzero_values": 43470
+            },
+            {
+              "component": "y_force",
+              "frames": 1000,
+              "nodes": 45,
+              "compared_values": 45000,
+              "exact": true,
+              "zero_values": 1530,
+              "nonzero_values": 43470
+            },
+            {
+              "component": "z_force",
+              "frames": 1000,
+              "nodes": 45,
+              "compared_values": 45000,
+              "exact": true,
+              "zero_values": 1530,
+              "nonzero_values": 43470
+            },
+            {
+              "component": "x_moment",
+              "frames": 1000,
+              "nodes": 45,
+              "compared_values": 45000,
+              "exact": true,
+              "zero_values": 45000,
+              "nonzero_values": 0
+            },
+            {
+              "component": "y_moment",
+              "frames": 1000,
+              "nodes": 45,
+              "compared_values": 45000,
+              "exact": true,
+              "zero_values": 45000,
+              "nonzero_values": 0
+            },
+            {
+              "component": "z_moment",
+              "frames": 1000,
+              "nodes": 45,
+              "compared_values": 45000,
+              "exact": true,
+              "zero_values": 45000,
+              "nonzero_values": 0
+            }
+          ],
+          "source_sha256_after": "614a8fbc6f4b650e7c6dc68dd5567a92389f1e79b9ef7119323523317e2ef82d",
+          "source_namespace_sha256": "e7e525ca82a07db05ac7836c6182c4310476b9e10b5b3631df27f7e090c2c82d",
+          "source_namespace_entries": 7,
+          "reader_mode": "service",
+          "unavailable_components_rejected": []
+        },
+        {
+          "corpus_id": "result.node997__dyna_pladebuk.Plade_300_150_4.BB",
+          "member": "spcforc",
+          "sha256": "c6cb30a74e4b40b9bc98cfdc1b4b1082817766782e463f06cf67ad7301c87808",
+          "size_bytes": 6283,
+          "source_unchanged": true,
+          "source_directory_unchanged": true,
+          "curves": [
+            {
+              "component": "x_force",
+              "frames": 2,
+              "nodes": 32,
+              "compared_values": 64,
+              "exact": true,
+              "zero_values": 32,
+              "nonzero_values": 32
+            },
+            {
+              "component": "y_force",
+              "frames": 2,
+              "nodes": 32,
+              "compared_values": 64,
+              "exact": true,
+              "zero_values": 32,
+              "nonzero_values": 32
+            },
+            {
+              "component": "z_force",
+              "frames": 2,
+              "nodes": 32,
+              "compared_values": 64,
+              "exact": true,
+              "zero_values": 32,
+              "nonzero_values": 32
+            }
+          ],
+          "source_sha256_after": "c6cb30a74e4b40b9bc98cfdc1b4b1082817766782e463f06cf67ad7301c87808",
+          "source_namespace_sha256": "a66792882b46dc266d76cace5cee5bfba4ca032bb237a10d81972eab223767bc",
+          "source_namespace_entries": 4,
+          "reader_mode": "service",
+          "unavailable_components_rejected": [
+            "x_moment",
+            "y_moment",
+            "z_moment"
+          ]
+        }
+      ],
+      "verifier_report_sha256_raw": "75c6a77410af6e756f9accef8fee3b45e257d1f21cf6952d158f7787077e2d4f",
+      "complete_source_before_after_equal": true,
+      "source_before_sha256": "e8260532e42621c2dd2d883cb657547f021daf8207e4e70c77c039958213c6bc",
+      "source_after_sha256": "e8260532e42621c2dd2d883cb657547f021daf8207e4e70c77c039958213c6bc",
+      "input_before_sha256": "2cc1838bbde3533215e5a699c62ddf2409b77a9ade0758ca586d95e64f5f64ec",
+      "input_after_sha256": "2cc1838bbde3533215e5a699c62ddf2409b77a9ade0758ca586d95e64f5f64ec",
+      "input_full_sha256_stat_namespace_catalog_unchanged": true,
+      "source_catalog_sha256": "19be2133dfea9875a0ff8b844d9bc8152adc76973be0dc0af4c7f6b5434decfc"
+    }
+  ],
+  "positive_host_jobs": [
+    {
+      "job_id": "0c5d25fa874e4a30a41b3c0b0f58b50d",
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "component": "x_force",
+      "status": "succeeded",
+      "input_sha256": "614a8fbc6f4b650e7c6dc68dd5567a92389f1e79b9ef7119323523317e2ef82d",
+      "manifest_sha256": "d9323bc6bcac99af722524eda18d1929318e3a25c8f88b64bccf184bb0a7696d",
+      "artifact_sha256": "74290469764d28794d2bfecc85269c0ae025b0331b5eadb662915b3e2ac70de4"
+    },
+    {
+      "job_id": "02546500c87d4b95a9f4ef8d72148505",
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "component": "x_moment",
+      "status": "succeeded",
+      "input_sha256": "614a8fbc6f4b650e7c6dc68dd5567a92389f1e79b9ef7119323523317e2ef82d",
+      "manifest_sha256": "2898f2c3807d93864248ccf67036c5a0d588c799232bfeae73d5721fcaf07ed9",
+      "artifact_sha256": "f29ac275b3ea6ef6343cd67c53d0ac0a53815bb2395ee56538b6dc2db2de7e35"
+    },
+    {
+      "job_id": "cfff95ca041b4e72a62d48d38e85edba",
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "component": "y_force",
+      "status": "succeeded",
+      "input_sha256": "614a8fbc6f4b650e7c6dc68dd5567a92389f1e79b9ef7119323523317e2ef82d",
+      "manifest_sha256": "a49251ab3fb3105229bdf35109d48113df718130d47612fe4eba41b30839d5e9",
+      "artifact_sha256": "7ca14b817969f4eee23acb98740c3bc09742cfac0621f3e80da4669aefbcb1a4"
+    },
+    {
+      "job_id": "c986718cb8d043fa86c65bc812a30ef7",
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "component": "y_moment",
+      "status": "succeeded",
+      "input_sha256": "614a8fbc6f4b650e7c6dc68dd5567a92389f1e79b9ef7119323523317e2ef82d",
+      "manifest_sha256": "9378b1b79881b1e1492c8293613ba0032d003670ea9439cf414a444b99c9166b",
+      "artifact_sha256": "eab142dd40111d6aee7d4d2a199d8220cc99ff48911569c0b523b1ed4125a792"
+    },
+    {
+      "job_id": "5b586beffe2642fe84fe9e89fd2e7d76",
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "component": "z_force",
+      "status": "succeeded",
+      "input_sha256": "614a8fbc6f4b650e7c6dc68dd5567a92389f1e79b9ef7119323523317e2ef82d",
+      "manifest_sha256": "47daafa105ce3326b63133a2f6c6464cb2da0a4e77c96bacdce304ea5fb24151",
+      "artifact_sha256": "f300507f24ef9e004836eddfdba32652221e9894e13c579da2d5d74ea86521fe"
+    },
+    {
+      "job_id": "e41237e196cf4b89bf6550586674b8a2",
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "component": "z_moment",
+      "status": "succeeded",
+      "input_sha256": "614a8fbc6f4b650e7c6dc68dd5567a92389f1e79b9ef7119323523317e2ef82d",
+      "manifest_sha256": "28994d37b670f5db4e2967ce5280c520ac46a6dafeab28c542c5fbe9be99beb5",
+      "artifact_sha256": "55bc37a61a4bdce4bba7b68d97bae4899696c7835f0851961682b060ef11a110"
+    },
+    {
+      "job_id": "bec9e296dc054200b773fae511698ae1",
+      "corpus_id": "result.node997__dyna_pladebuk.Plade_300_150_4.BB",
+      "component": "x_force",
+      "status": "succeeded",
+      "input_sha256": "c6cb30a74e4b40b9bc98cfdc1b4b1082817766782e463f06cf67ad7301c87808",
+      "manifest_sha256": "e5cb373bf281aa02b5d305467ee452962e6f3bcf5ca21c008b2ba73975f9f0bc",
+      "artifact_sha256": "8e8268c50ca215a75f301f9f57c09fbf152176f9244a3dc20a5501de28cc6790"
+    },
+    {
+      "job_id": "e72368de183b4fb19c4b679c03043e73",
+      "corpus_id": "result.node997__dyna_pladebuk.Plade_300_150_4.BB",
+      "component": "y_force",
+      "status": "succeeded",
+      "input_sha256": "c6cb30a74e4b40b9bc98cfdc1b4b1082817766782e463f06cf67ad7301c87808",
+      "manifest_sha256": "8b2d3b7e48aa889ec5035a1bff9446c6c328304c2e9a48f605c3391ac58d042e",
+      "artifact_sha256": "b9f8b4c35d77159ddd4fba31311551a5c8f65478e46092dbd629402190d67713"
+    },
+    {
+      "job_id": "a707047fbf9542188f946b6fe8e16723",
+      "corpus_id": "result.node997__dyna_pladebuk.Plade_300_150_4.BB",
+      "component": "z_force",
+      "status": "succeeded",
+      "input_sha256": "c6cb30a74e4b40b9bc98cfdc1b4b1082817766782e463f06cf67ad7301c87808",
+      "manifest_sha256": "436a8769e0315a40d83bafada154552a767aa4222aa5336e621f91e0627b252e",
+      "artifact_sha256": "97bd7da2009d00f31e9555a2ec27ba9789d779c85e81b372b1e769881204ad03"
+    }
+  ],
+  "negative_limits": [
+    {
+      "job_id": "c8dfd30421274de6815910146602af19",
+      "corpus_id": "result.node997__dyna_pladebuk.Plade_300_150_4.BB",
+      "component": "x_moment",
+      "status": "failed",
+      "input_sha256": "c6cb30a74e4b40b9bc98cfdc1b4b1082817766782e463f06cf67ad7301c87808",
+      "manifest_sha256": "29e621fc116a9f327efc6fe0d33d5ecd185d9cf76a2e84bad8cc2a90c99d8f97",
+      "failure_context": {
+        "database": "spcforc",
+        "branch": null,
+        "component": "x_moment",
+        "backend": "ls-dyna-ascii"
+      },
+      "numeric_payload_empty": true,
+      "failure_context_retained": true,
+      "artifacts": 0,
+      "error": "SPCFORC requested moment component is not stored; missing values are unknown"
+    },
+    {
+      "job_id": "1d4cacdd5d194f63bc7521a8552eb24d",
+      "corpus_id": "result.node997__dyna_pladebuk.Plade_300_150_4.BB",
+      "component": "y_moment",
+      "status": "failed",
+      "input_sha256": "c6cb30a74e4b40b9bc98cfdc1b4b1082817766782e463f06cf67ad7301c87808",
+      "manifest_sha256": "c51f91aca2146f72171434bd0daf3b14089dbb6fcb89ae01f0ea8ab666636c51",
+      "failure_context": {
+        "database": "spcforc",
+        "branch": null,
+        "component": "y_moment",
+        "backend": "ls-dyna-ascii"
+      },
+      "numeric_payload_empty": true,
+      "failure_context_retained": true,
+      "artifacts": 0,
+      "error": "SPCFORC requested moment component is not stored; missing values are unknown"
+    },
+    {
+      "job_id": "90a29b3dec9c4192b229cf1c9712f59f",
+      "corpus_id": "result.node997__dyna_pladebuk.Plade_300_150_4.BB",
+      "component": "z_moment",
+      "status": "failed",
+      "input_sha256": "c6cb30a74e4b40b9bc98cfdc1b4b1082817766782e463f06cf67ad7301c87808",
+      "manifest_sha256": "945bcb3dbb3bd21755fdb3acd01aaa721b178c9135b081c3d1414b80a37a24cc",
+      "failure_context": {
+        "database": "spcforc",
+        "branch": null,
+        "component": "z_moment",
+        "backend": "ls-dyna-ascii"
+      },
+      "numeric_payload_empty": true,
+      "failure_context_retained": true,
+      "artifacts": 0,
+      "error": "SPCFORC requested moment component is not stored; missing values are unknown"
+    }
+  ],
+  "global_capture_unique_host_jobs": 74,
+  "global_positive_host_jobs": 69,
+  "global_expected_failed_host_jobs": 5,
+  "native_entry_guard": {
+    "attempts": 0,
+    "entries": [
+      "Service._native",
+      "native_results.run_batch",
+      "runner.run_batch",
+      "BatchEngine.run"
+    ],
+    "scope": "Python native entry points and process launch within this verifier; only Git subprocesses allowed.",
+    "receipt_sha256": "83baf8866f55323cdab8d6bf8a98b99ee472083035ff3e76b28ae7f46dc4af71"
+  },
+  "raw_capture_proof_sha256": "361e1bb19475320cccd97b8f090accc1a4f0fc30de2360f5e989749ffd3ff6ff",
+  "historical_context": {
+    "path": "docs/decisions/evidence/q06-database-refresh/spcforc",
+    "actual_git_revisions": [
+      "96193f8e751803798e18cda395880a4608af084b"
+    ],
+    "sha256_lf": {
+      "evidence.json": "e7650f428c6233bc8245645527ccc92e5a99f0b0b7f0eff4326375a03a948ec8",
+      "report.md": "9d9cad6df8e861cd490cc601a24a7ff4584e9c89627031fb4e2e9146793a1a77"
+    }
+  },
+  "hash_convention": "Captured raw hashes refer to original bytes. LF hashes normalize CRLF before hashing.",
+  "report": "report.md",
+  "report_sha256_raw": "f56ce16ea726ba4941a3b7210630e70c4307402d74a0e72d2131ee674dee28ca",
+  "report_sha256_lf": "f56ce16ea726ba4941a3b7210630e70c4307402d74a0e72d2131ee674dee28ca"
+}
