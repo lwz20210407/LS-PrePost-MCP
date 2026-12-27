@@ -7,6 +7,7 @@ from pathlib import Path
 
 from tests.g03_part_scope_checks import (
     check_feature_pairs,
+    check_paired,
     check_pairs,
     check_part_pairs,
     check_segment_pairs,
@@ -83,9 +84,14 @@ def test_same_three_result_families_and_measured_code():
     assert segment_states.isdisjoint(segment_surface)
     jobs.extend(segment_states | segment_surface)
     assert len(set(jobs)) == len(jobs) == 5 * (62 + 56)
+    _, paired_states = check_paired("states")
+    _, paired_surface = check_paired("surface")
+    assert paired_states.isdisjoint(paired_surface)
+    jobs.extend(paired_states | paired_surface)
+    assert len(set(jobs)) == len(jobs) == 6 * (62 + 56)
     assert new_surface_jobs.isdisjoint(new_state_jobs)
     assert (new_state_jobs | new_surface_jobs).isdisjoint(jobs)
-    assert len(set(jobs) | new_state_jobs | new_surface_jobs) == 6 * (62 + 56)
+    assert len(set(jobs) | new_state_jobs | new_surface_jobs) == 7 * (62 + 56)
 
 
 def test_dual_profile_histories_and_part_fields_remain_bound_to_deformed_ids():

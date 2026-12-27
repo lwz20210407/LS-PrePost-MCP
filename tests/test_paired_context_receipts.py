@@ -87,7 +87,22 @@ def test_context_replay_source_and_prior_counterexamples():
     assert {k for k in bound if bound[k] != restored[k]} == {
         "src/ls_prepost_mcp/entity_query.py", "src/ls_prepost_mcp/model_target_tools.py",
     }
-    for filename, sha in bound.items():
+    latest_path = FOLDER / "context-49b.json"
+    assert digest(latest_path) == "df42ef8d61b9fffbd23a33d0b0adbf36e73a67af6c1ca2180dac173c641206b3"
+    latest = json.loads(latest_path.read_bytes())
+    assert latest["revision"] == "e2d2d955d80acf9cccbd96d9871aa30ef209c9cc"
+    assert latest["tree"] == "576dbf519536ddabd1978c8104509c5c2a1095e9"
+    assert latest["snapshot"] == "161e6cceee604cae07299cf59851a2c5bffb7addd3d077eb8d6e87eafa89b5a8"
+    assert latest["source_count"] == 1240 and latest["native"] is False
+    for name in ("task", "profiles", "baseline_sha256_lf", "counterexamples"):
+        assert latest[name] == recent[name]
+    new = latest["modules"]
+    # The keyword path uses model.selectors.resolve even for explicit ID predicates.
+    assert new.keys() == bound.keys() | {"src/ls_prepost_mcp/domain/model/selectors.py"}
+    assert {k for k in bound if bound[k] != new[k]} == {
+        "src/ls_prepost_mcp/domain/model/operations.py", "src/ls_prepost_mcp/domain/model/quality.py",
+    }
+    for filename, sha in new.items():
         assert digest(ROOT / filename) == sha, filename
     ids = set()
     for before, after in zip(RECORD["cases"], active["cases"], strict=True):
@@ -105,19 +120,10 @@ def test_context_replay_source_and_prior_counterexamples():
                     assert re.fullmatch("[0-9a-f]{64}", job["manifest_sha256"])
                     ids.add(job["job_id"])
     assert len(ids) == 92
-    for baseline, fresh in zip(active["cases"], recent["cases"], strict=True):
-        assert fresh == dict(baseline, jobs=fresh["jobs"])
-        assert fresh["jobs"].keys() == baseline["jobs"].keys() == {"full", "compact"}
-        for profile, rows in fresh["jobs"].items():
-            assert rows.keys() == baseline["jobs"][profile].keys()
-            for role, entry in rows.items():
-                old = baseline["jobs"][profile][role]
-                assert entry == dict(old, job_id=entry["job_id"], manifest_sha256=entry["manifest_sha256"])
-                assert re.fullmatch("[0-9a-f]{32}", entry["job_id"]) and entry["job_id"] not in ids
-                assert re.fullmatch("[0-9a-f]{64}", entry["manifest_sha256"])
-                assert entry["manifest_sha256"] != old["manifest_sha256"]
-                ids.add(entry["job_id"])
+    _compare_replay(active, recent, ids)
     assert len(ids) == 138
+    _compare_replay(recent, latest, ids)
+    assert len(ids) == 184
     assert [(e["pid"], e["unrelated_card"]) for e in RECORD["counterexamples"]] == [
         (120, "*ELEMENT_BEAM"), (1, "*ELEMENT_MASS_PART")]
     for row in RECORD["counterexamples"]:
@@ -174,3 +180,18 @@ def test_corner_nodes_retain_multiple_part_and_material_links():
     shared = cases[1]["context"]["corner_nodes"][0]
     assert shared["node_id"] == 1200000 and shared["part_ids"] == [100, 101, 120]
     assert shared["declared_material_ids"] == [100, 110, 310]
+
+
+def _compare_replay(previous, current, ids):
+    for baseline, fresh in zip(previous["cases"], current["cases"], strict=True):
+        assert fresh == dict(baseline, jobs=fresh["jobs"])
+        assert fresh["jobs"].keys() == baseline["jobs"].keys() == {"full", "compact"}
+        for profile, rows in fresh["jobs"].items():
+            assert rows.keys() == baseline["jobs"][profile].keys()
+            for role, entry in rows.items():
+                old = baseline["jobs"][profile][role]
+                assert entry == dict(old, job_id=entry["job_id"], manifest_sha256=entry["manifest_sha256"])
+                assert re.fullmatch("[0-9a-f]{32}", entry["job_id"]) and entry["job_id"] not in ids
+                assert re.fullmatch("[0-9a-f]{64}", entry["manifest_sha256"])
+                assert entry["manifest_sha256"] != old["manifest_sha256"]
+                ids.add(entry["job_id"])

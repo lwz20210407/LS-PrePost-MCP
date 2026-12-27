@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.version_policy_evidence import assert_version_extension
+
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence/i01-recovery-fail-closed-review03"
 CAPTURE_HEAD = "70aa9bc2efaca351b834bd132ca83ee1e82474e7"
@@ -23,12 +25,16 @@ SESSION_SNAPSHOT = "e8a0121c55aeeca91a478c6f019a9cd41edbdf454276e2679780366fdef1
 READY = ROOT / "docs/decisions/evidence/i01-atomic-ready-refresh"
 READY_HEAD = "455b0de94d1d8b710aef1577393015beb697bf86"
 READY_SNAPSHOT = "c9a6b6f4de43fd7fbea1c81c4049471a59d369533c34d4936c09a2b40ef5d277"
+POLICY = ROOT / "docs/decisions/evidence/i01-view-policy-refresh"
+POLICY_HEAD = "4d79ca460f6dce8b0ed78c5a3ecfb5897a417864"
+POLICY_SNAPSHOT = "91aa7c3cf63053c8399747cf163605b68cd9b92b2e2e391ca94871cc0a426ba0"
 CAPTURES = [
     (FOLDER, CAPTURE_HEAD, CAPTURE_SNAPSHOT, 733),
     (REPLAY, REPLAY_HEAD, REPLAY_SNAPSHOT, 741),
     (CURRENT, CURRENT_HEAD, CURRENT_SNAPSHOT, 1060),
     (SESSION, SESSION_HEAD, SESSION_SNAPSHOT, 1122),
     (READY, READY_HEAD, READY_SNAPSHOT, 1187),
+    (POLICY, POLICY_HEAD, POLICY_SNAPSHOT, 1234),
 ]
 PRODUCTS = {"src/ls_prepost_mcp/" + name for name in (
     "sessions.py", "windows_transport.py", "engine/session.py")}
@@ -61,7 +67,7 @@ def test_capture_preserves_partial_scope_and_actual_clean_source(folder, head, s
     assert current["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
     run = data["l1_run"]
     assert run["actual_git_revision"] == head and run["working_tree_dirty"] is False
-    expected = (80, 1, 0) if folder in (CURRENT, SESSION, READY) else (78, 1, 0)
+    expected = (80, 1, 0) if folder in (CURRENT, SESSION, READY, POLICY) else (78, 1, 0)
     assert (run["passed"], run["skipped"], run["failed"]) == expected
     assert run["source_before_after_equal"] and run["source_snapshot_sha256"] == snapshot
     assert run["source_file_count"] == count and not run["native_executed"] and not run["gui_executed"]
@@ -69,7 +75,7 @@ def test_capture_preserves_partial_scope_and_actual_clean_source(folder, head, s
     assert "tests/" + Path(__file__).name not in TESTS, "Post-capture metadata tests were not run during capture"
 
 
-@pytest.mark.parametrize("folder", [FOLDER, REPLAY, CURRENT, SESSION, READY])
+@pytest.mark.parametrize("folder", [FOLDER, REPLAY, CURRENT, SESSION, READY, POLICY])
 def test_live_host_failure_refusal_does_not_certify_native_quiescence(folder):
     data = evidence(folder)
     behavior = data["behavior"]
@@ -138,12 +144,22 @@ def test_current_product_and_actual_run_tests_bind_git_and_portable_lf_sources(f
     assert {item["path"] for item in current["product_source_identity"]} == PRODUCTS
     assert {item["path"] for item in current["test_source_identity"]} == TESTS
     rows = current["product_source_identity"] + current["test_source_identity"]
-    if folder in (REPLAY, CURRENT, SESSION, READY):
+    if folder in (REPLAY, CURRENT, SESSION, READY, POLICY):
         assert len(current["supporting_source_identity"]) == (8 if folder == REPLAY else 11)
         rows += current["supporting_source_identity"]
     assert len(rows) == len({row["path"] for row in rows})
+
+    def live_identity(item):
+        if folder == POLICY:
+            return True
+        if folder not in (SESSION, READY) or (folder == SESSION and item["path"] == "src/ls_prepost_mcp/sessions.py"):
+            return False
+        return item["path"] != "src/ls_prepost_mcp/native/versions.py"
+
     for item in rows:
-        if folder == READY or (folder == SESSION and item["path"] != "src/ls_prepost_mcp/sessions.py"):
+        if folder in (SESSION, READY) and item["path"] == "src/ls_prepost_mcp/native/versions.py":
+            assert_version_extension(ROOT / item["path"], item["sha256_lf"])
+        if live_identity(item):
             assert digest((ROOT / item["path"]).read_bytes()) == item["sha256_lf"], item["path"]
         assert re.fullmatch(r"[a-f0-9]{64}", item["sha256_raw"]) and item["bytes"] > 0
     shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, capture_output=True, text=True)
@@ -152,14 +168,14 @@ def test_current_product_and_actual_run_tests_bind_git_and_portable_lf_sources(f
     for item in rows:
         recorded = subprocess.check_output(["git", "rev-parse", head + ":" + item["path"]], cwd=ROOT, text=True).strip()
         assert recorded == item["git_blob_id"], item["path"]
-        if folder == READY or (folder == SESSION and item["path"] != "src/ls_prepost_mcp/sessions.py"):
+        if live_identity(item):
             current_blob = subprocess.check_output(["git", "hash-object", item["path"]], cwd=ROOT, text=True).strip()
             assert recorded == current_blob, item["path"]
         blob = subprocess.check_output(["git", "cat-file", "blob", recorded], cwd=ROOT)
         assert digest(blob) == item["sha256_lf"]
 
 
-@pytest.mark.parametrize("folder", [FOLDER, REPLAY, CURRENT, SESSION, READY])
+@pytest.mark.parametrize("folder", [FOLDER, REPLAY, CURRENT, SESSION, READY, POLICY])
 def test_portable_report_and_private_proof_identities_are_separate_from_raw_files(folder):
     data = evidence(folder)
     assert digest((folder / data["report"]).read_bytes()) == data["report_sha256_lf"]
@@ -181,6 +197,10 @@ def test_portable_report_and_private_proof_identities_are_separate_from_raw_file
     if folder == READY:
         required |= {"host-ruff-all.txt", "run_gui.py", "gui-001/private-desktop.json", "offline.py",
                      "native-run.log", "readback.py", "gui-001/gui.exit", "publish35.py", "independent-host.log"}
+    if folder == POLICY:
+        required |= {"host-ruff-all.txt", "run_gui.py", "gui-001/private-desktop.json", "offline.py",
+                     "native-run.log", "readback.py", "gui-001/gui.exit", "publish47.py", "independent-host.log",
+                     "prepare.log", "check-only01.log"}
     assert required <= identities.keys()
     for name, item in identities.items():
         assert not Path(name).is_absolute() and ".." not in Path(name).parts
@@ -191,7 +211,7 @@ def test_portable_report_and_private_proof_identities_are_separate_from_raw_file
 
 @pytest.mark.parametrize("previous,head,current", [
     (FOLDER, CAPTURE_HEAD, REPLAY), (REPLAY, REPLAY_HEAD, CURRENT), (CURRENT, CURRENT_HEAD, SESSION),
-    (SESSION, SESSION_HEAD, READY)])
+    (SESSION, SESSION_HEAD, READY), (READY, READY_HEAD, POLICY)])
 def test_replay_refers_to_prior_gui_capture_without_reusing_its_results(previous, head, current):
     prior = evidence(previous)
     replay = evidence(current)
@@ -243,13 +263,17 @@ def test_dialog_path_replay_keeps_both_archives_and_rechecks_changed_sources():
         for batch in (False, True)
     ]
     assert refresh["previous_junit_sha256"] == previous["private_artifacts"]["identities"]["host-junit.xml"]["sha256_raw"]
-    assert len({item["session_id"] for folder, *_ in CAPTURES
-                for item in evidence(folder)["gui_run"]["owned_processes"]}) == 10
+    previous_ids = {item["session_id"] for folder, *_ in CAPTURES[:-1]
+                    for item in evidence(folder)["gui_run"]["owned_processes"]}
+    new_ids = {item["session_id"] for item in evidence(POLICY)["gui_run"]["owned_processes"]}
+    assert len(previous_ids) == 10 and len(new_ids) == 2
+    assert len(previous_ids | new_ids) == 12
 
 
 @pytest.mark.parametrize("previous,current,elapsed,changed", [
     (CURRENT, SESSION, 22.46, ["src/ls_prepost_mcp/engine/session.py", "src/ls_prepost_mcp/native/versions.py"]),
     (SESSION, READY, 16.69, ["src/ls_prepost_mcp/sessions.py"]),
+    (READY, POLICY, 25.32, ["src/ls_prepost_mcp/native/versions.py"]),
 ])
 def test_session_readback_uses_separate_host_and_gui_receipts_after_contention_fix(previous, current, elapsed, changed):
     assert digest((SESSION / "evidence.json").read_bytes()) == (
@@ -280,11 +304,13 @@ def test_session_readback_uses_separate_host_and_gui_receipts_after_contention_f
     assert fresh["gui_run"]["owned_processes"] != prior["gui_run"]["owned_processes"]
 
 
-def test_win32_ready_markers_match_both_owned_sessions_and_no_temporary_marker_remains():
-    assert digest((READY / "evidence.json").read_bytes()) == (
-        "043eafcef01bcff86f7204804a75c32a296f7b1f064970f76511bcf2d44df8d6"
-    )
-    capture = evidence(READY)
+@pytest.mark.parametrize("folder, expected", [
+    (READY, "043eafcef01bcff86f7204804a75c32a296f7b1f064970f76511bcf2d44df8d6"),
+    (POLICY, "65ed31f5097f9bb1ba5627afd2a411bc7c6fbcbb8eca202a040b197452893768"),
+])
+def test_win32_ready_markers_match_both_owned_sessions_and_no_temporary_marker_remains(folder, expected):
+    assert digest((folder / "evidence.json").read_bytes()) == expected
+    capture = evidence(folder)
     processes = capture["gui_run"]["owned_processes"]
     markers = capture["readiness"]
     assert len(markers) == len({row["bootstrap_sha256"] for row in markers}) == 2
@@ -293,6 +319,21 @@ def test_win32_ready_markers_match_both_owned_sessions_and_no_temporary_marker_r
         assert marker["ready_sha256"] == hashlib.sha256(raw).hexdigest()
         assert marker["session_id"] == process["session_id"] and marker["temp_absent"] is True
         assert re.fullmatch(r"[a-f0-9]{64}", marker["bootstrap_sha256"])
+
+
+def test_version_policy_replays_preserve_prior_captures_and_use_new_processes_and_markers():
+    latest = evidence(POLICY)
+    captured = {p["session_id"] for p in latest["gui_run"]["owned_processes"]}
+    assert len(captured) == 2 and {row["session_id"] for row in latest["readiness"]} == captured
+    for folder, _, _, _ in CAPTURES[:-1]:
+        prior = evidence(folder)
+        assert captured.isdisjoint(p["session_id"] for p in prior["gui_run"]["owned_processes"])
+    for name in ("bootstrap_sha256", "ready_sha256"):
+        prior = {x[name] for x in evidence(READY)["readiness"]}
+        assert prior.isdisjoint(x[name] for x in latest["readiness"])
+    for name in ("native-run.log", "host-junit.xml", "gui-001/gui.log", "gui-001/native/report.json"):
+        old = evidence(READY)["private_artifacts"]["identities"][name]["sha256_raw"]
+        assert latest["private_artifacts"]["identities"][name]["sha256_raw"] != old
 
 
 def test_gui_warning_and_failed_wrapper_remain_distinct_from_independent_readback():

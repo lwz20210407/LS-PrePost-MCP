@@ -1,0 +1,544 @@
+{
+  "schema_version": 1,
+  "task_id": "I01",
+  "task_status": "partial",
+  "verification_level": "L1",
+  "acceptance_changed": false,
+  "release_changed": false,
+  "milestone_changed": false,
+  "scope": "Conservative live host-failure refusal; real Apply-returned/owned-close/fresh-reopen route only",
+  "behavior": {
+    "live_host_failure": "blocked",
+    "reason": "live_host_preparation_outcome_unconfirmed",
+    "diagnostic_error_type": "NativeCompletionUnconfirmed",
+    "original_host_error_preserved": true,
+    "active_request_retained": true,
+    "trusted_checkpoint_preserved": true,
+    "failed_marker_preserved": true,
+    "state": "uncertain",
+    "keyword_dirty": true,
+    "requires_host_validation": true,
+    "recovery_win32_calls": 0,
+    "command_replayed": false,
+    "implicit_close_or_reopen": false,
+    "terminal_release": "Only when original owned process identity is no longer alive",
+    "dispatch_submitted_false_scope": "Subsequent native dispatch/readback not submitted; prior panel Apply may have been sent"
+  },
+  "outstanding": [
+    "No authenticated/correlated live Apply completion or native quiescence handshake",
+    "Actual Apply-busy interval was not observed: busy_apply_observed remains false",
+    "Automatic recovery of a live host-failure session remains blocked by design",
+    "No 4.10 GUI verification or broader I01 acceptance implied"
+  ],
+  "current": {
+    "actual_git_revision": "4d79ca460f6dce8b0ed78c5a3ecfb5897a417864",
+    "working_tree_dirty": false,
+    "source_snapshot_sha256": "91aa7c3cf63053c8399747cf163605b68cd9b92b2e2e391ca94871cc0a426ba0",
+    "source_file_count": 1234,
+    "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_capture": "tools.native_regression.execution_identity with raw source hashes and actual Git status",
+    "source_clean_at_curation_start": true,
+    "source_clean_at_curation_end": true,
+    "product_source_identity": [
+      {
+        "path": "src/ls_prepost_mcp/sessions.py",
+        "git_blob_id": "a129a592c376b5d8ac219d06fd5374d3355ea8ce",
+        "sha256_raw": "cfbea06f97347c06cb20e13cddfe29325ec31eb902732696979984491944e3ed",
+        "sha256_lf": "03051d1097a07393307904a9e85f824e582eb59f2081cd2021da0256a797b91a",
+        "bytes": 55124
+      },
+      {
+        "path": "src/ls_prepost_mcp/windows_transport.py",
+        "git_blob_id": "32cde0c1f0b319298cefadef57a0745e5f69f6b9",
+        "sha256_raw": "b51d3567488953439a79a6bc2355297a3065ece9bf116b29947211581c43d390",
+        "sha256_lf": "477d9bf3f869ceb9590fdace0d9e71d755d7512451c5fb3061dc684390d004d7",
+        "bytes": 22152
+      },
+      {
+        "path": "src/ls_prepost_mcp/engine/session.py",
+        "git_blob_id": "94f9cf634b6ba1a2818eb28fb132da71006e8376",
+        "sha256_raw": "8e108add113d620cd121d0e19e7f8ee22cb775ec7b55dc13184f1ce1f04272f4",
+        "sha256_lf": "dd52d7b9ac2efa753e86e2e406015403091c7a8c237c5a5a9cd161131f2c3563",
+        "bytes": 5746
+      }
+    ],
+    "test_source_identity": [
+      {
+        "path": "tests/test_recovery_fail_closed_review03.py",
+        "git_blob_id": "7d633a4466a88b5c1acbbdc53bfca6cfb702fa1d",
+        "sha256_raw": "ff472e2a633aebbde6fd151f5a5ce70c3e516c5259ea00338f8f9493f85007b5",
+        "sha256_lf": "c4bf90a5a1748017ecb8ea31f5039901d90885345d5f2eec9f7cb9994dc27416",
+        "bytes": 4603
+      },
+      {
+        "path": "tests/test_recovery_idle_gate_review02.py",
+        "git_blob_id": "22083cf4bfd415b5825b56ecd96adac585d8cfe6",
+        "sha256_raw": "441a0919b363778fc7dd99bd47658caaf5057e4a057c59cd99d00977ec68bfa1",
+        "sha256_lf": "a763ef237f0681ed52cc791cd23b64ab3c14dfe7854cdd6a8b65558906e8ba57",
+        "bytes": 5471
+      },
+      {
+        "path": "tests/test_readonly_recovery_probe.py",
+        "git_blob_id": "72af46c81a58058fe7b6bf144010dcec4f44477e",
+        "sha256_raw": "7b0dd9793668bb0748498f4a29167b35fbffd79eef45cfd5eaab54e7f0f54151",
+        "sha256_lf": "b4cb16b93d20e3bd1fd4007190ad334eaf4c94cd79368d93a913528ff0060f3e",
+        "bytes": 1295
+      },
+      {
+        "path": "tests/test_sessions_workflows.py",
+        "git_blob_id": "d3e26bb47c66e6bcd54c3a9240ea9a9551526c9e",
+        "sha256_raw": "c6f3c84c84b2d4abea3293e6173890898efe0e4e197ba9705a5383233e0ed820",
+        "sha256_lf": "d950fe72ec0abdc6a7d59674edd3eb1c77c10c21d236fd4203bd3151173a968e",
+        "bytes": 33155
+      },
+      {
+        "path": "tests/test_host_preparation_identity_review02.py",
+        "git_blob_id": "7d9e230762362508e41594f5128dd0761786eb90",
+        "sha256_raw": "f1158d0e7c50798059451f1edb673bdd7fe2ea1bf2b9fd557102af0b085746ef",
+        "sha256_lf": "ae2ba9a6551aa1d5f41808996a4c6c507fd47a7955f8c5858a6e6ceb1b7fd067",
+        "bytes": 1779
+      },
+      {
+        "path": "tests/test_engines.py",
+        "git_blob_id": "a302ac12cc0fa5550d436062ef757297ac222353",
+        "sha256_raw": "4fc110a6f88317e8798681ed5aa82f7435c3cd37f50a0cd66f652f6de8064b82",
+        "sha256_lf": "06095ec03e2d9de41e8534746132b7beb9e77a1cdae07e9390234f2ca5281cac",
+        "bytes": 11913
+      },
+      {
+        "path": "tests/test_recovery_probe_native.py",
+        "git_blob_id": "6d1ab55b83e28f0df4a1b516e06e4bdffe02d199",
+        "sha256_raw": "efe45ff4847963baaa87b9d55299d78e35161975ccc3a39996fbe1d92b5b8ddc",
+        "sha256_lf": "9afa19053b6e8284c02b93ced09673440e416015137f7478d9798610815cf21e",
+        "bytes": 5254
+      }
+    ],
+    "supporting_source_identity": [
+      {
+        "path": "tools/native_regression.py",
+        "git_blob_id": "1b06f05117672ae473c1309eed30072b0be4a7bf",
+        "sha256_raw": "0d99e0a6e6a48ae1af74200fdd18a87dfa0d3d1ae714944cdb4670dbbf2ff820",
+        "sha256_lf": "077c9b7e56daaa028312f1b02fc280c1e724ac5d93e8451a91eb0789716053f1",
+        "bytes": 20472
+      },
+      {
+        "path": "tests/test_save_model_native.py",
+        "git_blob_id": "9b9f51244935968ac1cf1cb33954746899a7a4ee",
+        "sha256_raw": "1066be8d552063de1246d2e758b4abaf22d6d141c69dfb28666625c4f71d1cf0",
+        "sha256_lf": "d46a5977531ed259f764f4e76e6a6c1dd3db772d34c76d61783f2c3892a78e8d",
+        "bytes": 8411
+      },
+      {
+        "path": "src/ls_prepost_mcp/native/versions.py",
+        "git_blob_id": "14eae2a612a56f394d5ce5acd85cf3c8638aaa68",
+        "sha256_raw": "6f9b55efe39618d81c3d717ab1cf8bf315c1912e42d358a5aa15b6217e53021f",
+        "sha256_lf": "016078254d3910a788c51636f68e323019acffe8ea3140f4dbba358e18ff9284",
+        "bytes": 10933
+      },
+      {
+        "path": "src/ls_prepost_mcp/gui_renumber.py",
+        "git_blob_id": "3ffb2b9c09f873f3cab9165a6d6d6f392039d45b",
+        "sha256_raw": "42d5835f5c77508d11e064dbcd693bb8022457049a9326ef9822958d54df3561",
+        "sha256_lf": "9cf3389cc57b5de5785a333977b48c49297f2c1cf75b43f218de426fd501a82a",
+        "bytes": 9961
+      },
+      {
+        "path": "src/ls_prepost_mcp/gui_mesh.py",
+        "git_blob_id": "69f5e53583a468dcce4d198cd4e385f59441de38",
+        "sha256_raw": "7d53b52d2fe13035cec08e63ce7aaba50e331b92a061af4dd1aae47cc5dd76f0",
+        "sha256_lf": "e23807f9af0e97d82bebe32ced479091b1cd8286066ec133571af5ac0d95f688",
+        "bytes": 39648
+      },
+      {
+        "path": "src/ls_prepost_mcp/engine/environment.py",
+        "git_blob_id": "334d189c0c05d3171835208eec52d04f39498472",
+        "sha256_raw": "62d530aff7bc0c2001fb36adfee82af5f1a8c8eb865749766257cb1871bc4950",
+        "sha256_lf": "f87140ba36302e52f6aff1f60f009a9f5f0a20f4e483c26e2af07773d0584611",
+        "bytes": 4813
+      },
+      {
+        "path": "src/ls_prepost_mcp/service.py",
+        "git_blob_id": "a098e7cb35515e5789cb3e3d1eacc5c87a2e50af",
+        "sha256_raw": "8166e8ca94faac5edb41d128b4fd56f71b95505c4e61bfccc77fadf0b8925717",
+        "sha256_lf": "28666dc3e52db0a12b3bc72e27eabd1a0300614863149292aaf7160e4487bc6b",
+        "bytes": 41606
+      },
+      {
+        "path": "src/ls_prepost_mcp/config.py",
+        "git_blob_id": "88a6e65a584c5f6de01bfaaf58bbc9fa38ed2b8b",
+        "sha256_raw": "e8b90b2adf7772827b9fcecff375d38d26901427321c137925783d1734a511b2",
+        "sha256_lf": "7d58190a6aff3175ca2e68614fc4ff8bc0b24b94cb2b8c144dbeba6d199bab56",
+        "bytes": 10474
+      },
+      {
+        "path": "src/ls_prepost_mcp/engine/desktop.py",
+        "git_blob_id": "9f1f25ae4be268f1bd11b28132028e8d2c16b337",
+        "sha256_raw": "95b888cacb4a0256e82211e10340072b2bee8a158167d5fa188b23a1a218ed3e",
+        "sha256_lf": "639460ce2f3b69ef370556a79255f7b808b9e0a7e0fb53f76bd3a78268fb4375",
+        "bytes": 1234
+      },
+      {
+        "path": "src/ls_prepost_mcp/engine/processes.py",
+        "git_blob_id": "2980ace1e28d2d7b1a536123e76d470dd3f7d2c0",
+        "sha256_raw": "936d17ace5ea4b7f968038c283701bcfc620d3eff726db2464e975cc1157b69f",
+        "sha256_lf": "5bf97cb28f5e52f69bb46d52f38aa8a7469eaa3ad244e925f76f44a69dee866a",
+        "bytes": 4515
+      },
+      {
+        "path": "src/ls_prepost_mcp/engine/windows_job.py",
+        "git_blob_id": "ba973921551e48604211c6580a3efadc2ba3e0c7",
+        "sha256_raw": "c03973c3e02916ceeaf23f03a39243eea301d149482f894d72c65874c75fda18",
+        "sha256_lf": "265943dd2c706a9923bf434d7107a6f54f33aba4b44841489c26b779c5285cc0",
+        "bytes": 7928
+      }
+    ]
+  },
+  "refresh": {
+    "changed_sources": [
+      "src/ls_prepost_mcp/native/versions.py"
+    ],
+    "previous_host_cases": 81,
+    "current_host_cases": 81,
+    "previous_cases_all_present": true,
+    "added_passing_tests": [],
+    "previous_junit_sha256": "d34cfaa6e0a97dde8779b72e74e8f063cfa84918df8df0dd76fec61478b12b07",
+    "historical_counts_reused": false
+  },
+  "history": {
+    "previous_evidence": "docs/decisions/evidence/i01-atomic-ready-refresh/evidence.json",
+    "actual_git_revision": "455b0de94d1d8b710aef1577393015beb697bf86",
+    "evidence_sha256_lf": "043eafcef01bcff86f7204804a75c32a296f7b1f064970f76511bcf2d44df8d6",
+    "report_sha256_lf": "90a9e8b8cc546c22fb738d907d471c53f9e0149dc3acac1a7792eab2897a2881",
+    "contributes_to_current_counts": false,
+    "scope": "PR 151, old failure baselines, earlier probe and original GUI measurements retain their own source identities."
+  },
+  "l1_run": {
+    "actual_git_revision": "4d79ca460f6dce8b0ed78c5a3ecfb5897a417864",
+    "working_tree_dirty": false,
+    "source_snapshot_sha256": "91aa7c3cf63053c8399747cf163605b68cd9b92b2e2e391ca94871cc0a426ba0",
+    "source_file_count": 1234,
+    "passed": 80,
+    "failed": 0,
+    "skipped": 1,
+    "elapsed_seconds": 15.65599999999904,
+    "native_executed": false,
+    "gui_executed": false,
+    "source_before_after_equal": true,
+    "test_files": [
+      "tests/test_recovery_fail_closed_review03.py",
+      "tests/test_recovery_idle_gate_review02.py",
+      "tests/test_readonly_recovery_probe.py",
+      "tests/test_sessions_workflows.py",
+      "tests/test_host_preparation_identity_review02.py",
+      "tests/test_engines.py",
+      "tests/test_recovery_probe_native.py"
+    ],
+    "skipped_case": "test_owned_gui_apply_failure_stays_blocked_then_fresh_checkpoint_reopens",
+    "log": "clean-host.txt",
+    "command": "python -B -m pytest -q -rs -p no:cacheprovider --basetemp <fresh external folder> --junitxml <external XML> <seven test files>",
+    "environment": "Python 3.11, checkout src and root on PYTHONPATH, bytecode disabled, no native opt-in"
+  },
+  "lint": {
+    "tool": "ruff",
+    "result": "passed",
+    "scope": [
+      "src/ls_prepost_mcp/config.py",
+      "src/ls_prepost_mcp/engine/desktop.py",
+      "src/ls_prepost_mcp/engine/environment.py",
+      "src/ls_prepost_mcp/engine/processes.py",
+      "src/ls_prepost_mcp/engine/session.py",
+      "src/ls_prepost_mcp/engine/windows_job.py",
+      "src/ls_prepost_mcp/gui_mesh.py",
+      "src/ls_prepost_mcp/gui_renumber.py",
+      "src/ls_prepost_mcp/native/versions.py",
+      "src/ls_prepost_mcp/service.py",
+      "src/ls_prepost_mcp/sessions.py",
+      "src/ls_prepost_mcp/windows_transport.py",
+      "tests/test_engines.py",
+      "tests/test_host_preparation_identity_review02.py",
+      "tests/test_readonly_recovery_probe.py",
+      "tests/test_recovery_fail_closed_review03.py",
+      "tests/test_recovery_idle_gate_review02.py",
+      "tests/test_recovery_probe_native.py",
+      "tests/test_save_model_native.py",
+      "tests/test_sessions_workflows.py",
+      "tools/native_regression.py"
+    ],
+    "cache_used": false,
+    "execution_phase": "Clean source replay"
+  },
+  "runner_outcome": {
+    "outer_success": true,
+    "pytest_exit": 0,
+    "pytest_passed": 1,
+    "pytest_warnings": 0,
+    "automatic_readback_started": true,
+    "repeated_gui": false,
+    "independent_readback_passed": true,
+    "raw_gui_directory_sha256": "89fddda614892b49ad2189eeba067e5b61aa56b8dfa2aaa0b7e21c6d4a14e0aa"
+  },
+  "gui_run": {
+    "actual_git_revision": "4d79ca460f6dce8b0ed78c5a3ecfb5897a417864",
+    "working_tree_dirty": false,
+    "source_snapshot_sha256": "91aa7c3cf63053c8399747cf163605b68cd9b92b2e2e391ca94871cc0a426ba0",
+    "source_file_count": 1234,
+    "passed": 1,
+    "failed": 0,
+    "elapsed_seconds": 25.32,
+    "native_executed": true,
+    "gui_executed": true,
+    "retried": false,
+    "test": "test_owned_gui_apply_failure_stays_blocked_then_fresh_checkpoint_reopens",
+    "executable": {
+      "name": "lsprepost4.13.exe",
+      "version": "4.13",
+      "sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414"
+    },
+    "private_configuration_source_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+    "private_configuration_modified": false,
+    "fixture": {
+      "owned_synthetic": true,
+      "node_count": 4,
+      "shell_count": 1,
+      "model_data_included": false
+    },
+    "fault_injection": "Host exception after real Renumber Apply BM_CLICK returned",
+    "actual_apply_bm_click_returned": true,
+    "apply_event_count": 1,
+    "recovery_probe": {
+      "status": "blocked",
+      "reason": "live_host_preparation_outcome_unconfirmed",
+      "error": {
+        "type": "NativeCompletionUnconfirmed",
+        "message": "The owned process is alive; no correlated Apply completion is available"
+      }
+    },
+    "checkpoint_sha256": "3017e806a6b370bbe0d1e94c5731ca0f4f9bb67090473ecea79d64ade945812e",
+    "checkpoint_unchanged": true,
+    "reopen_equal_fields": [
+      "nodes",
+      "elements",
+      "part_ids"
+    ],
+    "original_owned_process_confirmed_exited_before_fresh_session": true,
+    "owned_processes": [
+      {
+        "create_time": 1798399815.187984,
+        "executable_name": "lsprepost4.13.exe",
+        "identity_alive": false,
+        "pid": 34028,
+        "session_id": "6a929d05f5c04a108d7db003964831ca",
+        "state": "closed"
+      },
+      {
+        "create_time": 1798399824.8758235,
+        "executable_name": "lsprepost4.13.exe",
+        "identity_alive": false,
+        "pid": 34260,
+        "session_id": "c3d69107796844728222b1665065821c",
+        "state": "closed"
+      }
+    ],
+    "native_inventory_after": [],
+    "cleanup_required": false,
+    "identity_guards": {
+      "source_unchanged": true,
+      "inputs_unchanged": true,
+      "global_preferences_unchanged": true
+    },
+    "global_preferences_observation": {
+      "mode": "passive_read_only_fingerprint",
+      "isolation_proven": false,
+      "trees": [
+        {
+          "after_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "before_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "equal": true,
+          "existed_before": false,
+          "file_count": 0,
+          "kind": "local_lstc"
+        },
+        {
+          "after_sha256": "0e55584f7359bec4554058bb7d2fa1660bbb0371518d5dba16763542c3728e2e",
+          "before_sha256": "0e55584f7359bec4554058bb7d2fa1660bbb0371518d5dba16763542c3728e2e",
+          "equal": true,
+          "existed_before": true,
+          "file_count": 56,
+          "kind": "roaming_lstc"
+        }
+      ]
+    },
+    "busy_apply_observed": false,
+    "scope": "Actual panel Apply returned, host failure retained, explicit owned close and fresh trusted reopen; Apply-busy interval unobserved",
+    "desktop": {
+      "verified_private": true,
+      "input_desktop": "Default",
+      "runner_sha256": "e1c0bbaefd739ae421271dcdbfbd0d9e89d2d44ce6e87fca4c6b332c99354a40",
+      "method": "Owned Python test process in a Windows Job on a newly created private desktop. Desktop identity checked before running pytest."
+    }
+  },
+  "independent_readback": {
+    "project_imported": false,
+    "source_before_after_equal": true,
+    "original_marker_sha256": "d61b6b97ba9ff0a78e7779d322223ba220338bfa7a8ec5f5394cc91fbeed4830",
+    "probe_sha256": "b78965387c8d98658b2c11ace1ea7a40e15844d4404eb0ee22d8fcf3067a550d",
+    "observed_file_count": 140,
+    "started_new_native_processes": 0
+  },
+  "readiness": [
+    {
+      "bootstrap_sha256": "28b595f3da58533840a00d15f84fbc4df44015be7159219a54de5ac7abadf850",
+      "ready_sha256": "26464cb8e0a27aa50c136a3dcad43195be23806320b3d82453efd17aa704bfe4",
+      "session_id": "6a929d05f5c04a108d7db003964831ca",
+      "temp_absent": true
+    },
+    {
+      "bootstrap_sha256": "c9acf0436e73190899515e942fdcfc7efaccafcf2f47fa480f533beb32a0e249",
+      "ready_sha256": "304d9116df608ca42b3f3be8a7aa85ad855716cdd7e52404f62473b5f8d3b1ba",
+      "session_id": "c3d69107796844728222b1665065821c",
+      "temp_absent": true
+    }
+  ],
+  "private_artifacts": {
+    "availability": "Private local replay receipts. No source rows, native logs or absolute paths are published.",
+    "identities": {
+      "native-run.log": {
+        "sha256_raw": "65a7c54546fbbff47159d1d0dbcda804e6560599ca16b273fd30d3af498c3574",
+        "sha256_lf": "caea12baaa1f1b1668cefef7486cc147e55817328e3aa2fc6cdb39c456db0f51",
+        "bytes": 796
+      },
+      "publish47.py": {
+        "sha256_raw": "87f91f24bdda5d27f0d24d4483e874e58db4e0fbfd0de89dbf350e4ddb5733a8",
+        "sha256_lf": "87f91f24bdda5d27f0d24d4483e874e58db4e0fbfd0de89dbf350e4ddb5733a8",
+        "bytes": 16508
+      },
+      "run_gui.py": {
+        "sha256_raw": "e1c0bbaefd739ae421271dcdbfbd0d9e89d2d44ce6e87fca4c6b332c99354a40",
+        "sha256_lf": "e1c0bbaefd739ae421271dcdbfbd0d9e89d2d44ce6e87fca4c6b332c99354a40",
+        "bytes": 6082
+      },
+      "gui-001/private-desktop.json": {
+        "sha256_raw": "0b72044b0a665b94c0235873132e1b3a27cd54700c2d098e67d06758eeec6780",
+        "sha256_lf": "0b72044b0a665b94c0235873132e1b3a27cd54700c2d098e67d06758eeec6780",
+        "bytes": 297
+      },
+      "host-ruff-all.txt": {
+        "sha256_raw": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "sha256_lf": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "bytes": 19
+      },
+      "guard.py": {
+        "sha256_raw": "14a95d589635cde338655210d100b12c65480603cc81e508219241c1db6429fc",
+        "sha256_lf": "14a95d589635cde338655210d100b12c65480603cc81e508219241c1db6429fc",
+        "bytes": 4206
+      },
+      "host.py": {
+        "sha256_raw": "a784ac28e66188a9705d052217e87bfc14665e9292d1d787bfae9d7ff6354e58",
+        "sha256_lf": "a784ac28e66188a9705d052217e87bfc14665e9292d1d787bfae9d7ff6354e58",
+        "bytes": 2520
+      },
+      "readback.py": {
+        "sha256_raw": "fcd6988d8fae05e3fea4bddfe09f99417e2505d7c9e7ee42a39430f460c3ce8f",
+        "sha256_lf": "fcd6988d8fae05e3fea4bddfe09f99417e2505d7c9e7ee42a39430f460c3ce8f",
+        "bytes": 11797
+      },
+      "clean-host.txt": {
+        "sha256_raw": "935d8c87ae6dbd11ae553a7e636c9af9a79829668d1305c706974c94342c9a2f",
+        "sha256_lf": "e84cc5a2c7ae0be9cd305829e31f16fddb55e188807bfba85a7abb13bb279ca8",
+        "bytes": 375
+      },
+      "clean-host-before.json": {
+        "sha256_raw": "d180251b31fa2eb1453e8b67f86767e595df01f8a2afd39c2a205e40a58aad3b",
+        "sha256_lf": "d180251b31fa2eb1453e8b67f86767e595df01f8a2afd39c2a205e40a58aad3b",
+        "bytes": 140376
+      },
+      "clean-host-after.json": {
+        "sha256_raw": "d180251b31fa2eb1453e8b67f86767e595df01f8a2afd39c2a205e40a58aad3b",
+        "sha256_lf": "d180251b31fa2eb1453e8b67f86767e595df01f8a2afd39c2a205e40a58aad3b",
+        "bytes": 140376
+      },
+      "host.json": {
+        "sha256_raw": "ff9207296cc581355837a7e5a7f3e559b5a171c6c0c6802321eb9eeb0b2572a5",
+        "sha256_lf": "ff9207296cc581355837a7e5a7f3e559b5a171c6c0c6802321eb9eeb0b2572a5",
+        "bytes": 1495
+      },
+      "host-junit.xml": {
+        "sha256_raw": "a91309a18439966f34ddc497b2e3ade3d798644fdedbd57373054a9e1c2daaa7",
+        "sha256_lf": "a91309a18439966f34ddc497b2e3ade3d798644fdedbd57373054a9e1c2daaa7",
+        "bytes": 11907
+      },
+      "host-ruff.txt": {
+        "sha256_raw": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "sha256_lf": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "bytes": 19
+      },
+      "gui-001/guard-before.json": {
+        "sha256_raw": "204422d69221d24ca767fa280b53b7f303115f99f20c0242229c43fa3287a7d7",
+        "sha256_lf": "204422d69221d24ca767fa280b53b7f303115f99f20c0242229c43fa3287a7d7",
+        "bytes": 165886
+      },
+      "gui-001/guard-after.json": {
+        "sha256_raw": "038966388f8dbc6c8c8cac946c249b11e2975bfbfe94950378b46db1193d4ad0",
+        "sha256_lf": "038966388f8dbc6c8c8cac946c249b11e2975bfbfe94950378b46db1193d4ad0",
+        "bytes": 165886
+      },
+      "gui-001/gui.log": {
+        "sha256_raw": "9038a691e3b20a28508c1073d06d7fcf4aec19aa1c9ef99a711d57aa1e6cc5df",
+        "sha256_lf": "a484c651cb348b44bdf9ddec1da45fd6b18450b335ff7485760034306b2a0fac",
+        "bytes": 101
+      },
+      "gui-001/gui.exit": {
+        "sha256_raw": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "sha256_lf": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "bytes": 1
+      },
+      "gui-001/owned-postflight.json": {
+        "sha256_raw": "8a7e805e5b47f42e060ace49a7fcb442eedcf2a30f29bfaae751850ab07213b7",
+        "sha256_lf": "8a7e805e5b47f42e060ace49a7fcb442eedcf2a30f29bfaae751850ab07213b7",
+        "bytes": 28621
+      },
+      "gui-001/native/report.json": {
+        "sha256_raw": "a1f14aacddaf4c0b913676df0e8e2218918a0947048a814142b1597b54188f0d",
+        "sha256_lf": "0a1ea198e54e1bb4d2842e5db089263a9e42322464ee441f0bc07db52fc7b46e",
+        "bytes": 1340
+      },
+      "gui-001/native/execution-context.json": {
+        "sha256_raw": "1ab5bce1a68eded3c948b5fe0848176adbb418d7dbef64131744b641b53c6662",
+        "sha256_lf": "95ae17136ac7e8a6b67b60617f64a5284037c70abc5b2445002068ac45c544d4",
+        "bytes": 141642
+      },
+      "gui-001/native/apply-failure-recovery/verified.json": {
+        "sha256_raw": "845d62c4f3470d59d18d91587212c288adaf651bf89f1f979f78ed9a0eeda192",
+        "sha256_lf": "c7eebbf51e3caacde0f52b34d9e28cb6ed9faa2e4341523429497e96997c7c90",
+        "bytes": 1263
+      },
+      "offline.py": {
+        "sha256_raw": "c7a2ab92fae9766ae32cc824d0566c6fb6805f6bc77c42b80792fdef9713c817",
+        "sha256_lf": "c7a2ab92fae9766ae32cc824d0566c6fb6805f6bc77c42b80792fdef9713c817",
+        "bytes": 1522
+      },
+      "independent-host.log": {
+        "sha256_raw": "60c8281bdcd0f02e37c0ed6301f28d39d2d8f7668407125b20cda3d3bc7d7f6b",
+        "sha256_lf": "a4ce8576e70d24e329c5454ceeea0d429908a3698a4084c014a13a061e308c1c",
+        "bytes": 78
+      },
+      "host.log": {
+        "sha256_raw": "238a57fbf3551fb8e1706dd8581ac1c3c963e832832ae14362608bb240ae77f3",
+        "sha256_lf": "b8db72c552ffd14291c3c2500155ba97d4c7a65bf7d12a05ccef5dbe7c6810df",
+        "bytes": 382
+      },
+      "prepare.log": {
+        "sha256_raw": "a37491c90724baa991899726e0c551c74b2a3e807560918f4338d79b6cd1b802",
+        "sha256_lf": "d9dd30c1a505d54b46500f22464a161a3c1d9b4c442d906acd7bb38d813441cc",
+        "bytes": 507
+      },
+      "check-only01.log": {
+        "sha256_raw": "fe9feee4f7aff02895accc84e95381607cd3727c5418fc15c526ddd513fe40d2",
+        "sha256_lf": "090b623173fa3a45e6e27bf02de9b167d55437b683413f1ba1487997a9c3c2ba",
+        "bytes": 253
+      }
+    }
+  },
+  "report": "report.md",
+  "report_sha256_lf": "f63c6aa6c77de16b141c4ec5fc0f6fdbfc5a75c12ed2fe1c7c4a8f627e18039f"
+}

@@ -126,7 +126,12 @@ def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
     segment = index["previous_current_before_paired_sets"]["P05"]
     assert segment["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-segment-scope/evidence.json"
     assert current["path"] != segment["path"]
-    for selection in (previous, calibrated, prior, automation, native_log, mesh, contact, sets, parts, angle, segment, current):
+    paired = index["previous_current_before_version_policy"]["P05"]
+    assert paired["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-paired-sets/evidence.json"
+    policy = index["previous_current_before_node_tolerance"]["P05"]
+    assert policy["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-version-policy/evidence.json"
+    assert current["path"] != policy["path"] != paired["path"]
+    for selection in (previous, calibrated, prior, automation, native_log, mesh, contact, sets, parts, angle, segment, paired, policy, current):
         path = ROOT / selection["path"]
         assert path.resolve().is_relative_to((ROOT / "docs/decisions/evidence").resolve())
         raw = path.read_bytes().replace(b"\r\n", b"\n")
@@ -171,7 +176,13 @@ def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
         if selection == segment:
             assert data["previous_current"] == angle
             assert data["calibration_history"] == prior_calibration
-    assert data["previous_current"] == segment
+        if selection == paired:
+            assert data["previous_current"] == segment
+            assert data["calibration_history"] == prior_calibration
+        if selection == policy:
+            assert data["previous_current"] == paired
+            assert data["calibration_history"] == prior_calibration
+    assert data["previous_current"] == policy
     assert data["calibration_history"] == prior_calibration
     history = data["calibration_history"]
     assert history["status"] == "failed" and history["current_context_native_jobs"] == 0

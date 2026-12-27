@@ -11,6 +11,7 @@ import pytest
 
 from examples.workflows.fixture_roundtrip import fixture
 from ls_prepost_mcp.domain.model.operations import check_deck, edit_deck
+from tests.preprocess_entry_replay import check_host_replay
 
 PROJECT = Path(__file__).resolve().parents[1]
 ARCHIVE = PROJECT / "docs/decisions/evidence/p06-contact-creation/evidence.json"
@@ -36,9 +37,8 @@ def test_capture_is_host_only_and_every_source_response_and_job_is_pinned():
     assert src["tree"] == "6361b011f11d0a5d4bbb301c132638fed6a5238c"
     assert src["snapshot"] == "4fe13d201ff17c7627394d750de59fbe4b58796e8fdab86a9abd84b515731937"
     assert src["count"] == 1188 and src["dirty"] is False
-    for name in ("contacts", "references", "operations", "deck", "geometry", "sets"):
-        path = f"src/ls_prepost_mcp/domain/model/{name}.py"
-        assert sha((PROJECT / path).read_bytes().replace(b"\r\n", b"\n")) == src["files"][path]
+    check_host_replay(ARCHIVE.with_name("replay.json"),
+                      "5f5628e6ca84562b7e7ff7c098c5acc37f9f2924efcc757e21983cf2173b8fb6", DATA, "runs")
     assert len(DATA["cards"]) == 33 and len(DATA["errors"]) == 16
     assert set(DATA["requests"]) == set(DATA["cards"]) | set(DATA["errors"])
     assert set(DATA["runs"]) == {"full", "compact"}

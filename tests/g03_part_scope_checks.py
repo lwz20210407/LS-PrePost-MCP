@@ -58,6 +58,19 @@ PAIRED_SHA = {
 }
 
 
+PID = EV / "g03-pid-scope"
+PID_TREE = "576dbf519536ddabd1978c8104509c5c2a1095e9"
+PID_SOURCE = dict(
+    actual_git_head="e2d2d955d80acf9cccbd96d9871aa30ef209c9cc", working_tree_dirty=False,
+    git_diff_sha256=hashlib.sha256(b"").hexdigest(),
+    source_snapshot_sha256="161e6cceee604cae07299cf59851a2c5bffb7addd3d077eb8d6e87eafa89b5a8",
+)
+PID_SHA = {
+    "states": "7df0c5e009f129a4903a99e63e4f5b291fa1a8f13e30fa28b0e1c6ab4f87de3d",
+    "surface": "dd156e640a77c392af5f7f974642b7faa4884032bf613968ff5b7f3fdbb39f33",
+}
+
+
 def digest(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
@@ -133,7 +146,7 @@ def check_segment_pairs(kind):
     return data, jobs
 
 
-def check_pairs(kind):
+def check_paired(kind):
     prior, prior_jobs = check_segment_pairs(kind)
     path = PAIRED / f"{kind}.json"
     assert digest(path) == PAIRED_SHA[kind]
@@ -147,6 +160,25 @@ def check_pairs(kind):
     new, old = data["modules_sha256_lf"], prior["modules_sha256_lf"]
     assert new.keys() == old.keys()
     assert {k for k in old if old[k] != new[k]} == {ENTITY}
+    jobs = check_jobs(kind, prior, data)
+    assert jobs.isdisjoint(prior_jobs)
+    return data, jobs
+
+
+def check_pairs(kind):
+    prior, prior_jobs = check_paired(kind)
+    path = PID / f"{kind}.json"
+    assert digest(path) == PID_SHA[kind]
+    data = json.loads(path.read_bytes())
+    assert data["schema"] == 6 and data["source_file_count"] == 1240
+    assert data["tree"] == PID_TREE and data["measured_source"] == PID_SOURCE
+    assert data["previous_sha256_lf"] == PAIRED_SHA[kind]
+    varied = {"schema", "source_file_count", "previous_sha256_lf", "tree", "measured_source",
+              "modules_sha256_lf", "cases"}
+    assert {k: v for k, v in data.items() if k not in varied} == {k: v for k, v in prior.items() if k not in varied}
+    new, old = data["modules_sha256_lf"], prior["modules_sha256_lf"]
+    assert new.keys() == old.keys()
+    assert {k for k in old if old[k] != new[k]} == {SELECTORS}
     for name, token in new.items():
         assert digest(ROOT / name) == token
     jobs = check_jobs(kind, prior, data)

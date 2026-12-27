@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from ls_prepost_mcp.domain.model.operations import KeywordDeck, check_deck, edit_deck
+from tests.preprocess_entry_replay import check_host_replay
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "docs/decisions/evidence/p05-cid-pid-guards/evidence.json"
@@ -65,10 +66,8 @@ def test_two_separate_stdio_profiles_and_source_provenance():
     files = RECORD["source_files"]
     delta = {src for src, value in RECORD["precursor_files"].items() if files[src] != value}
     assert delta == {"src/ls_prepost_mcp/domain/model/operations.py"}
-    # The stdio transport and entry points are the historical capture. Replay the engine below.
-    for name in ("loads", "references", "operations", "deck"):
-        path = f"src/ls_prepost_mcp/domain/model/{name}.py"
-        assert digest((ROOT / path).read_bytes().replace(b"\r\n", b"\n")) == files[path]
+    check_host_replay(ARCHIVE.with_name("replay.json"),
+                      "c2f8451949c9ceb6c24f874bfa8cab0d8ff6f3efae293ed1d73fcfba1c262a87", RECORD, "profiles")
     assert set(RECORD["requests"]) == set(GUARDS) | {"valid"}
     assert set(RECORD["profiles"]) == {"full", "compact"}
     ids, jobs, responses = set(), set(), set()
