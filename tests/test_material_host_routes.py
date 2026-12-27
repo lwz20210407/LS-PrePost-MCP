@@ -1,4 +1,4 @@
-"""Recheck three serial pairs of full and compact Bolt A and material workflows."""
+"""Recheck four serial pairs of full and compact Bolt A and material workflows."""
 import hashlib
 import json
 import re
@@ -23,6 +23,8 @@ CASES = {
             "c19bee3bd809ae5f10c792085fd649781e5e19a7f2273a0cb8c1b503c6cfe7d4"),
     "d59": ("648be4db083f78f8b7304190093100e4593787ae", 1286,
             "5705d65e549438fb166a8d000e326c80a3d96161da6bfa6b50cce919d18c84fa"),
+    "d62": ("426616d8770b2c9db0ccd2f9e13104891230b436", 1295,
+            "716890fe3f57a3104050f535f7eae09f81e3269221732a8a6626c92f56ea139a"),
 }
 
 
@@ -37,7 +39,10 @@ def capture(key):
     data = json.loads(raw)
     assert data["head"] == head and data["count"] == count and not data["native"] and not data["solver"]
     assert data["source"] == OPERATIONS
-    assert data["current"] == sha((ROOT / OPERATIONS).read_bytes().replace(b"\r\n", b"\n"))
+    if key == "d62":
+        assert data["current"] == sha((ROOT / OPERATIONS).read_bytes().replace(b"\r\n", b"\n"))
+    else:
+        assert data["current"] == "2fe097f42054cf440dc187b99d4f16f38416a6fd0f52bed7ea655f627bb9ea41"
     assert data["raw_files"] == (113 if key == "d57" else 112)
     if key == "d57":
         assert data["initial_assertion"] == "fc0a4aa6a2a80eb803ae8241fc21ed76ebf062fe05520aaf90a487cf9df578dc"
@@ -57,7 +62,12 @@ def test_all_three_material_routes_preserve_the_same_edits_and_outputs():
     earlier = json.loads((EV / "p03-recipe-discovery-replay/evidence.json").read_bytes())
     final = capture("d59")
     reports = set()
-    for key in CASES:
+    persisted = json.loads((EV / "p03-binding-persistence/evidence.json").read_bytes())
+    identity["parameter_validation"]["sha256_lf"] = persisted["source"]["sources_lf"][VALIDATOR]
+    assert identity["parameter_validation"]["sha256_lf"] == (
+        "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+    )
+    for key in ("d57", "d58", "d59"):
         data = capture(key)
         total = calls = outputs = failed = 0
         for group, reference, current in zip(data["comparison"], previous["comparison"], final["comparison"], strict=True):
@@ -113,10 +123,56 @@ def test_measured_validation_versions_match_their_git_blobs_and_windows_byte_cou
         data = capture(key)
         assert git("rev-parse", data["head"] + "^{tree}").decode().strip() == data["tree"]
         assert sha(git("show", data["head"] + ":" + OPERATIONS)) == data["current"]
-        for field, head in [("validation", data["head"]),
-                            ("earlier_validation", "565bf203fb9d52a31c2a74469a995b75749d2b52")]:
+        prior = CASES["d59"][0] if key == "d62" else "565bf203fb9d52a31c2a74469a995b75749d2b52"
+        for field, head in [("validation", data["head"]), ("earlier_validation", prior)]:
             raw = git("show", head + ":" + VALIDATOR)
             disk = raw.replace(b"\n", b"\r\n")
             expected = dict(bytes=len(disk), sha256=sha(disk), sha256_lf=sha(raw))
             rows = [j for g in data["comparison"] if g["task"] == "p03" for j in g["jobs"]]
             assert len(rows) == 18 and all(j["transition"][field] == expected for j in rows)
+
+
+def test_contact_fields_and_material_reference_changes_preserve_42_keyword_files():
+    prior, active = capture("d59"), capture("d62")
+    assert active["previous"] == prior["current"]
+    assert active["first_comparison"] == "0bda18ef358575eaf664144270ffa90a77ec5f1c7138d1c3de4462064fdb1248"
+    templates, types, provider, identity = model_recipes.load_registry()
+    parameters = dict(material_bindings.parameters("mm-t-s"))
+    case = json.loads((EV / "p02-five-builds/evidence.json").read_bytes())
+    seen = {item["job"] for group in prior["comparison"] for item in group["jobs"]}
+    count = outputs = calls = rejections = 0
+    for before, now in zip(prior["comparison"], active["comparison"], strict=True):
+        assert now["archive"] == CASES["d59"][2]
+        assert now["original_report"] == before["active_report"] != now["active_report"]
+        assert all(now[key] == before[key] for key in ("task", "profile", "units"))
+        if now["task"] == "p02":
+            change = now["contact_fields"]
+            assert change["file_sha256"] == case["source"]["control_explicit.k"]
+            assert change["source"] == "control_explicit.k" and change["line"] == 97
+            assert change["original"] == now["parameter_reads_normalized"]
+            assert change["final"] == before["parameter_reads_normalized"] != change["original"]
+            assert now["normalized_report"] == before["normalized_report"]
+            assert change["validated"] == {"ssid": 10001, "msid": None, "sstyp": 2, "mstyp": None}
+        for previous, current in zip(before["jobs"], now["jobs"], strict=True):
+            assert current["compared"] == previous["job"]
+            assert current["job"] not in seen and re.fullmatch("[a-f0-9]{32}", current["job"])
+            seen.add(current["job"])
+            expected = dict(previous, compared=previous["job"], job=current["job"])
+            if now["task"] == "p03":
+                transition = current["transition"]
+                assert transition["previous"] == previous["reference"] != current["reference"]
+                assert transition["earlier_validation"] == previous["transition"]["validation"]
+                name = current["reference"].split("@")[0]
+                template = templates[name]
+                assert current["reference"] == transition["current"] == model_recipes.pinned_reference(
+                    template, model_recipes.parameter_schema(template, types), provider, identity
+                )
+                assert current["edits"] == model_recipes._operations(template, parameters[name])
+                expected.update(reference=current["reference"], transition=transition,
+                                normalized_packet=current["normalized_packet"])
+            assert current == expected
+            count += 1
+            outputs += len(current["output"])
+            calls += len(current["calls"])
+            rejections += current["status"] == "failed"
+    assert (count, outputs, calls, rejections, len(seen)) == (26, 42, 32, 2, 52)
