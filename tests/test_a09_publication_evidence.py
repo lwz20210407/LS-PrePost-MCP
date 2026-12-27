@@ -1,0 +1,180 @@
+"""Check host-only A09 failure, recovery and post-response modification observations."""
+
+import csv
+import hashlib
+import io
+import json
+import math
+import re
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from ls_prepost_mcp.automation.sweeps import _plot
+
+ROOT = Path(__file__).resolve().parents[1]
+HERE = ROOT / "docs/decisions/evidence/a09-publication-guard"
+DATA = json.loads((HERE / "observations.json").read_bytes())
+HEADS = {
+    "D34": "c7e5663c553718f81328e42108cf388ac7cf07bf",
+    "D35": "455b0de94d1d8b710aef1577393015beb697bf86",
+    "D36": "a02e19b53e43297ac6eacc27922aa5bc47b1c9ac",
+    "D37": "9eb73cf856ccc0a8441763a24fc0b84b3db5443e",
+}
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def lf(path):
+    return path.read_bytes().replace(b"\r\n", b"\n")
+
+
+def stable(value):
+    return sha(json.dumps(value, sort_keys=True, allow_nan=False).encode())
+
+
+def test_sources_are_bound_to_measured_checkouts():
+    raw = lf(HERE / "observations.json")
+    assert sha(raw) == "ea036b9b078ccb1079693374bff7fe57a1c8d74273eb48f61b7d0bb0c3df4aa2"
+    assert not re.search(rb"(?i)[a-z]:[\\/]|\\\\|pythonwoking|appdata", raw)
+    assert DATA["task"] == "A09" and DATA["schema_version"] == 1
+    assert all(DATA[k] is False for k in ("native_executed", "solver_executed", "acceptance_changed"))
+    controls = DATA["controls"]
+    assert {k: c["head"] for k, c in controls.items()} == HEADS
+    assert [c["files"] for c in controls.values()] == [1180, 1187, 1196, 1197]
+    assert controls["D37"]["snapshot"] == "2201175cff5b49d977fbfee05728334346943a9d95998b8072c12f05574a4a9e"
+    assert len(DATA["source_lf"]) == 24
+    assert sha(lf(ROOT / "src/ls_prepost_mcp/automation/sweeps.py")) == controls["D37"]["sweeps_lf"]
+
+    def git(*args, data=None):
+        return subprocess.check_output(["git", *args], cwd=ROOT, input=data, timeout=30)
+
+    if git("rev-parse", "--is-shallow-repository").strip() == b"true":
+        pytest.skip("The original checkout comparison requires complete Git history")
+    sources = {f"{HEADS[k]}:src/ls_prepost_mcp/automation/sweeps.py": c["sweeps_lf"] for k, c in controls.items()}
+    sources.update({HEADS["D37"] + ":" + p: v for p, v in DATA["source_lf"].items()})
+    stream = io.BytesIO(git("cat-file", "--batch", data="".join(f"{ref}\n" for ref in sources).encode()))
+    for ref, digest in sources.items():
+        _, kind, size = stream.readline().split()
+        assert kind == b"blob" and sha(stream.read(int(size)).replace(b"\r\n", b"\n")) == digest, ref
+        assert stream.read(1) == b"\n"
+    assert not stream.read()
+
+
+def test_three_row_controls_preserve_both_original_false_successes():
+    controls = DATA["controls"]
+    for i, filename in enumerate(("distance.csv", "case.json")):
+        old = controls["D34"]["results"][i]
+        assert old["false_success"] and old["filename"] == filename
+        assert old["damaged_sha256"] == sha(b"not a measurement or a receipt\n") != old["original_sha256"]
+        if i == 0:
+            # The old successful row still advertised the original measurement.
+            assert old["csv_sha256"] == old["original_sha256"] != old["damaged_sha256"]
+        else:
+            # The old parent accepted the digest of a now-unreadable receipt.
+            assert old["receipt_sha256"] == old["damaged_sha256"] != old["original_sha256"]
+        for label in ("D35", "D36", "D37"):
+            case = controls[label]["results"][i]
+            assert all(case[k] == old[k] for k in (
+                "retained_job", "retained_manifest_sha256", "filename", "original_sha256", "damaged_sha256", "input_digest",
+            ))
+            assert not case["false_success"] and case["prior_publication_intact"]
+            assert case["restored"] and case["repeat_unchanged"] and case["newly_dispatched"] == [1, 2]
+            first, retry, repeated = case["refusals"]
+            assert "before publication" in first and "C0" in first and retry == repeated
+            if label != "D35":
+                assert "C0" in retry and f"c00/{filename}" in retry
+
+
+def test_earlier_failure_and_external_change_after_reply_are_distinct():
+    for label, case in DATA["counterexamples"].items():
+        assert case["original"] != case["observed"]
+        assert case["returned_counts"] == {"succeeded": 34, "failed": 1, "pending": 15}
+        times = case["mtime_ns"]
+        assert times["summary"] <= times["plot"] <= times["manifest"] <= times["response"]
+        if label == "D36":
+            assert times["last_row"] < times["changed"] < times["summary"]
+        else:
+            assert label == "D37" and times["response"] < times["changed"]
+        replay = case["readonly_recheck"]
+        assert replay["unchanged"] and replay["files"] == 89 and replay["job"] == case["job"]
+        assert len(replay["errors"]) == 2 and all("c00/distance.csv" in msg for msg in replay["errors"])
+
+
+@pytest.mark.parametrize("label", ("D35", "D36", "D37"))
+def test_fifty_row_stdio_study_resumes_only_pending_work(label):
+    study = DATA["mcp"][label]
+    assert study["private_files"] == 134
+    assert [x[0] for x in study["inventories"].values()] == [44, 74, 74, 104]
+    steps = study["steps"]
+    assert [s["profile"] for s in steps] == ["full", *["compact"] * 5, "full"]
+    assert [s["tool"] for s in steps] == ["run_sweep", *["lspp_run_operation"] * 5, "run_sweep"]
+    assert [s["error"] for s in steps] == [False, True, True, True, False, False, False]
+    assert steps[0]["counts"] == {"succeeded": 19, "failed": 1, "pending": 30}
+    assert all(s["counts"] == {"succeeded": 49, "failed": 1} for s in steps[4:])
+    assert "case_00" in steps[1]["reason"] and "before publication" in steps[1]["reason"]
+    assert steps[2]["reason"] == steps[3]["reason"]
+    if label == "D35":
+        assert steps[2]["reason"] == DATA["early_diagnostic_failure"]["old_output"]
+        assert "not enough values to unpack" in steps[2]["reason"]
+    else:
+        assert all("c00/distance.csv" in s["reason"] for s in steps[1:4])
+    if label == "D37":
+        assert study["case35_ns"] < study["event"]["write_start_ns"] <= study["event"]["write_end_ns"]
+        assert study["damage_ns"] > study["case35_ns"]
+    else:
+        assert study["damage_ns"] < study["case35_ns"]
+
+
+def test_forty_nine_matching_geometries_and_one_chart_gap():
+    source = HERE.parent / "a09-parallel/full.csv"
+    assert sha(lf(source)) == DATA["legacy_table_lf"]
+    prior = list(csv.DictReader(lf(source).decode().splitlines(), strict=True))
+    rows = list(csv.DictReader(lf(HERE / "summary.csv").decode().splitlines(), strict=True))
+    assert len(rows) == len(prior) == 50
+    assert sha(lf(HERE / "summary.csv")) == DATA["mcp"]["D37"]["summary_sha256_lf"]
+    numbers, cases, points = [], [], []
+    for i, (row, old) in enumerate(zip(rows, prior, strict=True)):
+        assert row["model_sha256"] == DATA["model"] and not row["job_id"]
+        assert row["id"] == old["id"] == f"case_{i:02}" and row["start_id"] == old["start_id"] == "1"
+        cases.append(dict(id=row["id"], parameters=dict(start_id=1, end_id=int(row["end_id"]))))
+        if i == 17:
+            assert row["end_id"] == "1" and old["end_id"] == "100015"
+            assert row["status"] == "failed" and not row["distance"] and not row["artifact"]
+            points.append(dict(status="failed"))
+            continue
+        assert row["end_id"] == old["end_id"] and row["status"] == old["status"] == "succeeded"
+        assert row["artifact"] == f"c{i:02}/distance.csv"
+        keys = ("dx", "dy", "dz", "distance")
+        vals = [float(row[k]) for k in keys]
+        assert math.isclose(math.hypot(*vals[:3]), vals[-1], rel_tol=1e-14)
+        assert all(math.isclose(v, float(old[k]), rel_tol=1e-6) for k, v in zip(keys, vals, strict=True))
+        points.append(dict(id=row["id"], status="succeeded", values=dict(distance=vals[-1])))
+        numbers.append((i, vals))
+    assert stable(cases) == DATA["table"] and len(numbers) == 49
+    svg = lf(HERE / "distance.svg")
+    assert svg == _plot(points) and svg.count(b"<circle ") == 49 and svg.count(b"<path d=") == 52
+    for study in DATA["mcp"].values():
+        assert stable(numbers) == study["measurements"] and sha(svg) == study["plot_sha256_lf"]
+
+
+def test_read_only_verification_retains_four_native_histories_without_new_launches():
+    for name, digest in DATA["legacy_native_sources"].items():
+        assert sha(lf(HERE.parent / name / "observations.json")) == digest
+    check = DATA["prior_readonly"]
+    assert check["repetitions"] == 2 and check["native_launches"] == check["rewritten_files"] == 0
+    serial, grid, small, large = check["receipts"]
+    for row, name in ((serial, "a09-serial-recovery"), (grid, "a09-serial-grid")):
+        prior = json.loads((HERE.parent / name / "observations.json").read_bytes())
+        assert row["source"] == prior["head"] and row["old_plan_sha256"] == prior["plan"]
+        assert row["parent"] == prior["parent"] and row["real_children"] == prior["native_jobs"]
+    parallel = json.loads((HERE.parent / "a09-parallel/observations.json").read_bytes())
+    for row, key in ((small, "invalid"), (large, "full")):
+        assert row["parent"] == parallel[key]["job_id"] and row["source"] == parallel["commit"]
+        assert row["observed_peak"] == parallel[key]["observed_peak"] == 2
+        assert row["matched_events"] == len(parallel[key]["events"])
+    assert [r["files"] for r in check["receipts"]] == [126, 1476, 126, 1505]
+    assert sum(r["real_children"] for r in check["receipts"]) == 107 and all(r["unchanged"] for r in check["receipts"])

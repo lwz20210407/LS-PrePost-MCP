@@ -1,0 +1,767 @@
+{
+  "schema_version": 1,
+  "task": "A09",
+  "native_executed": false,
+  "solver_executed": false,
+  "acceptance_changed": false,
+  "independent": "Python -I -B -S, standard library only",
+  "reader": "f2b414acd33a430b1fbcb28849ae74177673aa37ac38180dec5aef03ecca4304",
+  "controls": {
+    "D34": {
+      "head": "c7e5663c553718f81328e42108cf388ac7cf07bf",
+      "snapshot": "82ac3fe02007a027ca8170915a4d91764c22061d2d87b148f4a9a1cc0cb42067",
+      "files": 1180,
+      "driver": "2100b8e5b431d34078a33e28b9f45ad0399556c66fba53beca099d2f2eab9e3a",
+      "native": false,
+      "results": [
+        {
+          "input_digest": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+          "job": "9bc1b14b4b184d3a9a149ddfa725da9f",
+          "filename": "distance.csv",
+          "original_sha256": "5328d2021e8695f4e56c7badf4c0c212898c91cd6f1fb59f3142f47c28632ff0",
+          "damaged_sha256": "b8db0cd55a41bae7cd1922708a32020e9640af65dd93259e6982c59990794183",
+          "retained_job": "6cb54233d7c04ab886358f9cf82ab173",
+          "retained_manifest_sha256": "dc90103307f2172e4ee68fd92983d1bd4e6f1187a0306e8e44d948402a05a269",
+          "false_success": true,
+          "receipt_sha256": "4177903f13a6ffa128770399728ff14b746ba9d57233a9156ae6d3e69059cefe",
+          "csv_sha256": "5328d2021e8695f4e56c7badf4c0c212898c91cd6f1fb59f3142f47c28632ff0",
+          "newly_dispatched": [
+            1,
+            2
+          ],
+          "manifest_sha256": "2983a6a5eb771ef249c5fe8d7753ae3ad1a0074be9d742bacbc5e7d39dea40e5"
+        },
+        {
+          "input_digest": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+          "job": "ce1886fab80d4d73a5cfee723f470a49",
+          "filename": "case.json",
+          "original_sha256": "4177903f13a6ffa128770399728ff14b746ba9d57233a9156ae6d3e69059cefe",
+          "damaged_sha256": "b8db0cd55a41bae7cd1922708a32020e9640af65dd93259e6982c59990794183",
+          "retained_job": "bb1cea0aa7534b2ca442917bf8467298",
+          "retained_manifest_sha256": "ad08c4250c3c6c919b7853fb13097c5934008b7ea032e40fe3fb19d46391ab1c",
+          "false_success": true,
+          "receipt_sha256": "b8db0cd55a41bae7cd1922708a32020e9640af65dd93259e6982c59990794183",
+          "csv_sha256": "5328d2021e8695f4e56c7badf4c0c212898c91cd6f1fb59f3142f47c28632ff0",
+          "newly_dispatched": [
+            1,
+            2
+          ],
+          "manifest_sha256": "5de9088508967ba93d0d8a4f3429233251dad09584d79867a063bbea7b02e827"
+        }
+      ],
+      "sweeps_lf": "94501c70e98b56a11cb5bc2e7bf0bde72564124cedb4ed12f7fbae92851a9def",
+      "private_files": 28,
+      "private_snapshot": "6944be45d80aecbe8ce9b040f71342bf369ad0a53474f0702c24915414abe367"
+    },
+    "D35": {
+      "head": "455b0de94d1d8b710aef1577393015beb697bf86",
+      "snapshot": "c9a6b6f4de43fd7fbea1c81c4049471a59d369533c34d4936c09a2b40ef5d277",
+      "files": 1187,
+      "driver": "2100b8e5b431d34078a33e28b9f45ad0399556c66fba53beca099d2f2eab9e3a",
+      "native": false,
+      "results": [
+        {
+          "input_digest": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+          "job": "d7d1b943cbd846c7a700af4070934af5",
+          "filename": "distance.csv",
+          "original_sha256": "5328d2021e8695f4e56c7badf4c0c212898c91cd6f1fb59f3142f47c28632ff0",
+          "damaged_sha256": "b8db0cd55a41bae7cd1922708a32020e9640af65dd93259e6982c59990794183",
+          "retained_job": "6cb54233d7c04ab886358f9cf82ab173",
+          "retained_manifest_sha256": "dc90103307f2172e4ee68fd92983d1bd4e6f1187a0306e8e44d948402a05a269",
+          "false_success": false,
+          "prior_publication_intact": true,
+          "refusals": [
+            "Sweep case C0 failed verification before publication: not enough values to unpack (expected 2, got 1)",
+            "not enough values to unpack (expected 2, got 1)",
+            "not enough values to unpack (expected 2, got 1)"
+          ],
+          "restored": true,
+          "repeat_unchanged": true,
+          "newly_dispatched": [
+            1,
+            2
+          ],
+          "manifest_sha256": "6c002e832907e787a99770b9f44a735b79e2015790dcbf9d9d64c4f70029fa61"
+        },
+        {
+          "input_digest": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+          "job": "26be6c65d9e14c2992d563a41d440599",
+          "filename": "case.json",
+          "original_sha256": "4177903f13a6ffa128770399728ff14b746ba9d57233a9156ae6d3e69059cefe",
+          "damaged_sha256": "b8db0cd55a41bae7cd1922708a32020e9640af65dd93259e6982c59990794183",
+          "retained_job": "bb1cea0aa7534b2ca442917bf8467298",
+          "retained_manifest_sha256": "ad08c4250c3c6c919b7853fb13097c5934008b7ea032e40fe3fb19d46391ab1c",
+          "false_success": false,
+          "prior_publication_intact": true,
+          "refusals": [
+            "Sweep case C0 failed verification before publication: Published receipt changed",
+            "Completed receipt changed",
+            "Completed receipt changed"
+          ],
+          "restored": true,
+          "repeat_unchanged": true,
+          "newly_dispatched": [
+            1,
+            2
+          ],
+          "manifest_sha256": "939e265aade7d8d112c2814e4362aee5769b463df46dd0ac749014ca8c07c816"
+        }
+      ],
+      "sweeps_lf": "983728e22c815b9e2401e99c807a8d523b1308c179a63d2a0f748bb97eb627a1",
+      "private_files": 30,
+      "private_snapshot": "d7c8d824535688152c70dc8ac17da85107336eec6e4cb59a0f389378594e0e17"
+    },
+    "D36": {
+      "head": "a02e19b53e43297ac6eacc27922aa5bc47b1c9ac",
+      "snapshot": "38ffbeebe2240d91651f6848e24c2d515ac94a94dba228f227e482ea5a71a957",
+      "files": 1196,
+      "driver": "5fd477ee49c6700e78419817786e24b207f41bedcb467221b91964c4dcd69085",
+      "native": false,
+      "results": [
+        {
+          "input_digest": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+          "job": "63975bd6116d4f08970b826cce30e6a2",
+          "filename": "distance.csv",
+          "original_sha256": "5328d2021e8695f4e56c7badf4c0c212898c91cd6f1fb59f3142f47c28632ff0",
+          "damaged_sha256": "b8db0cd55a41bae7cd1922708a32020e9640af65dd93259e6982c59990794183",
+          "retained_job": "6cb54233d7c04ab886358f9cf82ab173",
+          "retained_manifest_sha256": "dc90103307f2172e4ee68fd92983d1bd4e6f1187a0306e8e44d948402a05a269",
+          "false_success": false,
+          "prior_publication_intact": true,
+          "refusals": [
+            "Sweep case C0 failed verification before publication: Expected one ASCII CSV header and one data row in c00/distance.csv",
+            "Sweep case C0 (c00/case.json) failed verification on resume: Expected one ASCII CSV header and one data row in c00/distance.csv",
+            "Sweep case C0 (c00/case.json) failed verification on resume: Expected one ASCII CSV header and one data row in c00/distance.csv"
+          ],
+          "restored": true,
+          "repeat_unchanged": true,
+          "newly_dispatched": [
+            1,
+            2
+          ],
+          "manifest_sha256": "724a3a2d001c7b50f694df52e7bbec900862bfe4ce1552393b9620c95abeb445"
+        },
+        {
+          "input_digest": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+          "job": "a031db145c244266b8b7f19a0c982b62",
+          "filename": "case.json",
+          "original_sha256": "4177903f13a6ffa128770399728ff14b746ba9d57233a9156ae6d3e69059cefe",
+          "damaged_sha256": "b8db0cd55a41bae7cd1922708a32020e9640af65dd93259e6982c59990794183",
+          "retained_job": "bb1cea0aa7534b2ca442917bf8467298",
+          "retained_manifest_sha256": "ad08c4250c3c6c919b7853fb13097c5934008b7ea032e40fe3fb19d46391ab1c",
+          "false_success": false,
+          "prior_publication_intact": true,
+          "refusals": [
+            "Sweep case C0 failed verification before publication: Published receipt changed",
+            "Sweep case C0 (c00/case.json): Completed receipt changed",
+            "Sweep case C0 (c00/case.json): Completed receipt changed"
+          ],
+          "restored": true,
+          "repeat_unchanged": true,
+          "newly_dispatched": [
+            1,
+            2
+          ],
+          "manifest_sha256": "2c75d610672a1a8ac4154d797d247b125e4b8df1e3fee66e1afb915b99925d50"
+        }
+      ],
+      "sweeps_lf": "fab9c0f660e5bb48a346cee561e3700d21cb19fb005d1db4811308a7e9f530a0",
+      "private_files": 30,
+      "private_snapshot": "ce8d6fb618a34c4ba30951eff3b47de488295f2432c2436e204dc262ec4b310b"
+    },
+    "D37": {
+      "head": "9eb73cf856ccc0a8441763a24fc0b84b3db5443e",
+      "snapshot": "2201175cff5b49d977fbfee05728334346943a9d95998b8072c12f05574a4a9e",
+      "files": 1197,
+      "driver": "93d7773630e109b6019ace42856a4078f96c56a62335ec8d5eb8971188961066",
+      "native": false,
+      "results": [
+        {
+          "input_digest": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+          "job": "9f330afdc80d4036a690cb008a065e2a",
+          "filename": "distance.csv",
+          "original_sha256": "5328d2021e8695f4e56c7badf4c0c212898c91cd6f1fb59f3142f47c28632ff0",
+          "damaged_sha256": "b8db0cd55a41bae7cd1922708a32020e9640af65dd93259e6982c59990794183",
+          "retained_job": "6cb54233d7c04ab886358f9cf82ab173",
+          "retained_manifest_sha256": "dc90103307f2172e4ee68fd92983d1bd4e6f1187a0306e8e44d948402a05a269",
+          "false_success": false,
+          "prior_publication_intact": true,
+          "refusals": [
+            "Sweep case C0 failed verification before publication: Expected one ASCII CSV header and one data row in c00/distance.csv",
+            "Sweep case C0 (c00/case.json) failed verification on resume: Expected one ASCII CSV header and one data row in c00/distance.csv",
+            "Sweep case C0 (c00/case.json) failed verification on resume: Expected one ASCII CSV header and one data row in c00/distance.csv"
+          ],
+          "restored": true,
+          "repeat_unchanged": true,
+          "newly_dispatched": [
+            1,
+            2
+          ],
+          "manifest_sha256": "64e206cdd355ae5654ac60afb175511b94ec47a8324cedc842539fd250713d0e"
+        },
+        {
+          "input_digest": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+          "job": "32e848ea985346be8a4a9cb02d4f0dff",
+          "filename": "case.json",
+          "original_sha256": "4177903f13a6ffa128770399728ff14b746ba9d57233a9156ae6d3e69059cefe",
+          "damaged_sha256": "b8db0cd55a41bae7cd1922708a32020e9640af65dd93259e6982c59990794183",
+          "retained_job": "bb1cea0aa7534b2ca442917bf8467298",
+          "retained_manifest_sha256": "ad08c4250c3c6c919b7853fb13097c5934008b7ea032e40fe3fb19d46391ab1c",
+          "false_success": false,
+          "prior_publication_intact": true,
+          "refusals": [
+            "Sweep case C0 failed verification before publication: Published receipt changed",
+            "Sweep case C0 (c00/case.json): Completed receipt changed",
+            "Sweep case C0 (c00/case.json): Completed receipt changed"
+          ],
+          "restored": true,
+          "repeat_unchanged": true,
+          "newly_dispatched": [
+            1,
+            2
+          ],
+          "manifest_sha256": "57741d3f2f4abe871508c459148a6f048bc0a03798ac30f8567b580d1790ccc3"
+        }
+      ],
+      "sweeps_lf": "f57c608e5601c0da67b2a7da0d09d62c6a8878b22f2ebe043a6809b9fe175eee",
+      "private_files": 30,
+      "private_snapshot": "a5e6027e57ea23fb4f164ab3ade130075cf804fe7a0f76c68df9a59db69b5238"
+    }
+  },
+  "source_lf": {
+    "src/ls_prepost_mcp/automation/recipes.py": "4334cbd6e362236ce4b8becb476a8e67b356e2885ccd8de8f09514e9f5a46b5c",
+    "src/ls_prepost_mcp/automation/sweep_receipts.py": "3bec691409c68e1620e85dfd4873dc7580b3e45a0bfae979106d5eaa20c06006",
+    "src/ls_prepost_mcp/automation/sweeps.py": "f57c608e5601c0da67b2a7da0d09d62c6a8878b22f2ebe043a6809b9fe175eee",
+    "src/ls_prepost_mcp/automation/velocity_sweep.py": "0fa18ab3fa7190eb5b00aecceaf271e1b081f08d9f999b595994fba307606ef9",
+    "src/ls_prepost_mcp/compact_server.py": "8b1bf2051503d21e1d2c0a8511b3f20a5631a0386db83efab93f2fbe17df73ee",
+    "src/ls_prepost_mcp/config.py": "7d58190a6aff3175ca2e68614fc4ff8bc0b24b94cb2b8c144dbeba6d199bab56",
+    "src/ls_prepost_mcp/domain/model/access.py": "69e7b3fcbb4370db720768b88da4a41b8dc45a8e41b5569a78e5d2de6859a44f",
+    "src/ls_prepost_mcp/domain/model/deck.py": "469075eea1e0c8a98ea24a2e632bfec7d4fd3bff529fe759f009698a01cc4d89",
+    "src/ls_prepost_mcp/domain/model/geometry.py": "54c55bc624f49c98da7937166f24f94da33e6b70c20de325ffedf32760608bd9",
+    "src/ls_prepost_mcp/domain/model/persist.py": "abb10c14eb432b8427a4720775de24b128975272c64036ad3ef8635b382e5575",
+    "src/ls_prepost_mcp/engine/batch.py": "aa3f528a8559c258a80ce4029e9c9066779e973bf846a786c8c8293a648d75df",
+    "src/ls_prepost_mcp/engine/desktop.py": "639460ce2f3b69ef370556a79255f7b808b9e0a7e0fb53f76bd3a78268fb4375",
+    "src/ls_prepost_mcp/engine/environment.py": "f87140ba36302e52f6aff1f60f009a9f5f0a20f4e483c26e2af07773d0584611",
+    "src/ls_prepost_mcp/engine/processes.py": "5bf97cb28f5e52f69bb46d52f38aa8a7469eaa3ad244e925f76f44a69dee866a",
+    "src/ls_prepost_mcp/engine/windows_job.py": "265943dd2c706a9923bf434d7107a6f54f33aba4b44841489c26b779c5285cc0",
+    "src/ls_prepost_mcp/jobs.py": "c1d442603221cf453911431fa92d84f6cbdac99338f92c7c06a559b8adb5cea2",
+    "src/ls_prepost_mcp/native/recipes/node_distance/recipe.yaml": "77dd56757dcff3225bae6acaf658f7e6bb7f3043b008f52f9e9a5269c8ee5ca1",
+    "src/ls_prepost_mcp/native/recipes/node_distance/template.scl": "102500d82bafa8d9653bdf0dfd595c41f6307b21df6d5122af17832208283aa1",
+    "src/ls_prepost_mcp/programs.py": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f",
+    "src/ls_prepost_mcp/server.py": "0dc4b29f802fdf9ef64a8a14321040d5a0fffb74b3e25faa19b77a541d9f3dd4",
+    "src/ls_prepost_mcp/service.py": "28666dc3e52db0a12b3bc72e27eabd1a0300614863149292aaf7160e4487bc6b",
+    "tests/test_sweep_final_commit.py": "1c7c32456e71b1fe6dfb8b4d7457f6fe6053fc33b802585bbe73b126c7b9de17",
+    "tests/test_sweep_publication_integrity.py": "96960f49e7e51aeea47f335a2a1aa2a943e05a7cd7bcf92b9743a8fe3bef2739",
+    "tools/native_regression.py": "077c9b7e56daaa028312f1b02fc280c1e724ac5d93e8451a91eb0789716053f1"
+  },
+  "model": "409f5168355c5f364c87557e70b6ec7076f44d3441450150b11bb8263ae16794",
+  "model_nodes": 1946,
+  "table": "2642351ed99aa16125725acb2b88188f19614ab6930cb6e4b4fe38c4e07de36b",
+  "legacy_table_lf": "6d7244b90cd6c29690f7169b1561bcfb55c9fda795d27c5ece848f463d1f911a",
+  "legacy_native_sources": {
+    "a09-parallel": "79418de3ce35b9bd8f535eecb214b59503857668fc1c5b127b850b2acf10d3ad",
+    "a09-serial-grid": "dc5c0ec687c72c6c1a3e7b506abc5f9dbc4493faa77b71fc15ac0ef2818c9e10",
+    "a09-serial-recovery": "28e324a7fd429559245cb3cf061f1b68d3ae6ad67b129deeadbcbdc27d7abec5"
+  },
+  "mcp": {
+    "D35": {
+      "job": "7e876da564bb4b2a9d8b170e188a7e04",
+      "script": "51af4c139e938b756820b24739f600b2182ff29dbb24d43df9f2e432d159719c",
+      "steps": [
+        {
+          "label": "pause",
+          "profile": "full",
+          "tool": "run_sweep",
+          "error": false,
+          "counts": {
+            "succeeded": 19,
+            "failed": 1,
+            "pending": 30
+          },
+          "request_sha256": "70bac265cdd7f1e1b962caca01269549600bbfd990b81e114ccdb481d1210ecf",
+          "response_sha256": "593479b3ba3661b36fc1f11ece4e2892bbf4733677cf4b891b0ec70be502bcf6"
+        },
+        {
+          "label": "damaged",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": true,
+          "reason": "Error executing tool lspp_run_operation: Sweep case case_00 failed verification before publication: not enough values to unpack (expected 2, got 1)",
+          "request_sha256": "f98f41b0102daa02c508c126f908cbe0eb6dd31e5d9af5da5cfc024475411a08",
+          "response_sha256": "a168c5765d44db38ac17869eaeb0cf4525016e999906c60eb87cb2a68ce12c88"
+        },
+        {
+          "label": "retry1",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": true,
+          "reason": "Error executing tool lspp_run_operation: not enough values to unpack (expected 2, got 1)",
+          "request_sha256": "049472a6d9cb70ed435d108b940237f10c8c34ea87264745523f369ed16cf744",
+          "response_sha256": "5db7f7c78ece434e1ca587fb6f1350ee27f84d47042f18dbfd6a59a4e94632ba"
+        },
+        {
+          "label": "retry2",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": true,
+          "reason": "Error executing tool lspp_run_operation: not enough values to unpack (expected 2, got 1)",
+          "request_sha256": "049472a6d9cb70ed435d108b940237f10c8c34ea87264745523f369ed16cf744",
+          "response_sha256": "5db7f7c78ece434e1ca587fb6f1350ee27f84d47042f18dbfd6a59a4e94632ba"
+        },
+        {
+          "label": "complete",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": false,
+          "counts": {
+            "succeeded": 49,
+            "failed": 1
+          },
+          "request_sha256": "049472a6d9cb70ed435d108b940237f10c8c34ea87264745523f369ed16cf744",
+          "response_sha256": "d7361f6ce954a2b30c875180b1e9faae1d595f317ef1e965a58572be2484e258"
+        },
+        {
+          "label": "idle_compact",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": false,
+          "counts": {
+            "succeeded": 49,
+            "failed": 1
+          },
+          "request_sha256": "049472a6d9cb70ed435d108b940237f10c8c34ea87264745523f369ed16cf744",
+          "response_sha256": "d7361f6ce954a2b30c875180b1e9faae1d595f317ef1e965a58572be2484e258"
+        },
+        {
+          "label": "idle_full",
+          "profile": "full",
+          "tool": "run_sweep",
+          "error": false,
+          "counts": {
+            "succeeded": 49,
+            "failed": 1
+          },
+          "request_sha256": "77665984e2c8c0c6586208ee25bc2e1004d37b8c00c549bd29dc05f8b0e246d1",
+          "response_sha256": "d7361f6ce954a2b30c875180b1e9faae1d595f317ef1e965a58572be2484e258"
+        }
+      ],
+      "inventories": {
+        "pause": [
+          44,
+          "1b44bbffaf1074cbed3ae3204912bab566642a4154ce255c23a34c8f7c41fd52"
+        ],
+        "damaged": [
+          74,
+          "ef347167200302d51a468bcd29dd04b59fa0aca8693e00a6983914bcb4010d10"
+        ],
+        "repaired": [
+          74,
+          "a84100404c1cd9d093d024670d752f4b8f3bc9b4f36041285ea6ca9414fa71c1"
+        ],
+        "complete": [
+          104,
+          "eed4e0d24127cd091e254257be5aff32e7067690803307169c0698bb316145cd"
+        ]
+      },
+      "measurements": "a727e760ee46d6b129f4de7b281eeb3a2afcf623099ac2a14cc933d5ade9ebe9",
+      "case35_ns": 1798387326703587500,
+      "damage_ns": 1798387326678088300,
+      "old_and_rejected_outputs": {
+        "summary.csv": "e1d057b16d57510ff4278a758abb3a2af9971ad37d77fece8ba3551027db912a",
+        "distance.svg": "7a9592c1d74857f5205189c58d7d96eb377bd4afa4630122db6bc0652b6a5ec9",
+        "job.json": "ae2e8c8bed2044b7cb3d2b09a388e533df7baea9d1b55c213fecbe01b82a3172"
+      },
+      "private_files": 134,
+      "private_snapshot": "79a28a6d7bbecf07e4205c4472eafd388d5605ebc70f305022152f4e24076b1c",
+      "event": {
+        "trigger": "c20",
+        "target": "c00/distance.csv",
+        "timestamp_ns": 1798387326679088200,
+        "after": [
+          1798387326678088300,
+          "24622c682c25336ef4bf7bd5bd39a61d066d472c9e098f5af7fb0d3e3c4f409e"
+        ]
+      },
+      "frozen_job_manifest": "c5e4b2754e1966614548398d86cb1157969539109c1c7871554403a34d31ade4",
+      "summary_sha256_lf": "387805823e8dfde76f04bd65bee466359466482fbaac5e9f9607fa12da2c067b",
+      "plot_sha256_lf": "a3c481e94870d9cc44aa6cb596f622ba2ff542413d8e578f8474c447ee28eb06"
+    },
+    "D36": {
+      "job": "1d3af873a6e745c59dc1ed08bdd38961",
+      "script": "c08a5695033101c7fb2f5c897f350e16767729d103932be6ad814d44cb51e072",
+      "steps": [
+        {
+          "label": "pause",
+          "profile": "full",
+          "tool": "run_sweep",
+          "error": false,
+          "counts": {
+            "succeeded": 19,
+            "failed": 1,
+            "pending": 30
+          },
+          "request_sha256": "70bac265cdd7f1e1b962caca01269549600bbfd990b81e114ccdb481d1210ecf",
+          "response_sha256": "d7675cdf081a45c399c5766f1ca45869519506b5f32eb6822ed67e8b5836001b"
+        },
+        {
+          "label": "damaged",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": true,
+          "reason": "Error executing tool lspp_run_operation: Sweep case case_00 failed verification before publication: Expected one ASCII CSV header and one data row in c00/distance.csv",
+          "request_sha256": "ef277f7845f8c2e982c7320bd118105e0683b03065091983f2cf88c1eea6f92b",
+          "response_sha256": "28ab836aca5904304044c819cbea2b0d26b50706d361d0373e864ac1211087a7"
+        },
+        {
+          "label": "retry1",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": true,
+          "reason": "Error executing tool lspp_run_operation: Sweep case case_00 (c00/case.json) failed verification on resume: Expected one ASCII CSV header and one data row in c00/distance.csv",
+          "request_sha256": "6e53bd449daa927a08abe269f13770767e8d9e8ff032c8c794bdd06adb17cd95",
+          "response_sha256": "9e00cef98b09b3e2da12be5b76f74b506795ab854850b441fcb946486e6f300a"
+        },
+        {
+          "label": "retry2",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": true,
+          "reason": "Error executing tool lspp_run_operation: Sweep case case_00 (c00/case.json) failed verification on resume: Expected one ASCII CSV header and one data row in c00/distance.csv",
+          "request_sha256": "6e53bd449daa927a08abe269f13770767e8d9e8ff032c8c794bdd06adb17cd95",
+          "response_sha256": "9e00cef98b09b3e2da12be5b76f74b506795ab854850b441fcb946486e6f300a"
+        },
+        {
+          "label": "complete",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": false,
+          "counts": {
+            "succeeded": 49,
+            "failed": 1
+          },
+          "request_sha256": "6e53bd449daa927a08abe269f13770767e8d9e8ff032c8c794bdd06adb17cd95",
+          "response_sha256": "dcea28e102a2655444f6c9e413bce5ca396595cbb5b3dd991bd8968ffca5a5a0"
+        },
+        {
+          "label": "idle_compact",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": false,
+          "counts": {
+            "succeeded": 49,
+            "failed": 1
+          },
+          "request_sha256": "6e53bd449daa927a08abe269f13770767e8d9e8ff032c8c794bdd06adb17cd95",
+          "response_sha256": "dcea28e102a2655444f6c9e413bce5ca396595cbb5b3dd991bd8968ffca5a5a0"
+        },
+        {
+          "label": "idle_full",
+          "profile": "full",
+          "tool": "run_sweep",
+          "error": false,
+          "counts": {
+            "succeeded": 49,
+            "failed": 1
+          },
+          "request_sha256": "08ee3b7cc560df6d40b82c4ec6db71d91b930bb47e4a0779f43d434f0947607d",
+          "response_sha256": "dcea28e102a2655444f6c9e413bce5ca396595cbb5b3dd991bd8968ffca5a5a0"
+        }
+      ],
+      "inventories": {
+        "pause": [
+          44,
+          "b028457d4cad416c9ae57500dee52eb8cd59b13e9414968582f0eae578819698"
+        ],
+        "damaged": [
+          74,
+          "57c96a8b731f7ba166de5a979627f0a5d960105203dca66b668341bbd5e817c4"
+        ],
+        "repaired": [
+          74,
+          "a64eac22326c89c6e2041431ca368b6468ae084f66b774d5d649ca09e9f1855c"
+        ],
+        "complete": [
+          104,
+          "25cd1de3265a847426516164d8192869d749a21285949a9ae8e211caf3eaec27"
+        ]
+      },
+      "measurements": "a727e760ee46d6b129f4de7b281eeb3a2afcf623099ac2a14cc933d5ade9ebe9",
+      "case35_ns": 1798387787548973800,
+      "damage_ns": 1798387787545959100,
+      "old_and_rejected_outputs": {
+        "summary.csv": "4dd75c98f6078f81cc8c544fed6707661aed2b42bf5d669e2a7c0369108f9195",
+        "distance.svg": "7a9592c1d74857f5205189c58d7d96eb377bd4afa4630122db6bc0652b6a5ec9",
+        "job.json": "87eaf4dac89565ff94ea607671287f5737bda28f395bc0da77db35974850cdc6"
+      },
+      "private_files": 134,
+      "private_snapshot": "fa0e749b287770a5295462f4d245621ee643fc18c69957967ecae3dda015ae22",
+      "event": {
+        "trigger": "c20",
+        "target": "c00/distance.csv",
+        "timestamp_ns": 1798387787545959100,
+        "after": [
+          1798387787545959100,
+          "24622c682c25336ef4bf7bd5bd39a61d066d472c9e098f5af7fb0d3e3c4f409e"
+        ]
+      },
+      "frozen_job_manifest": "6e86819a7735620024888b5f3ed0181bba0c01f5f31e213c959a3b67d3c00fbe",
+      "summary_sha256_lf": "a5c49ed2bf6ea4f29691b05f659aca732bdbfee615d8d18a86b0ef1663733b39",
+      "plot_sha256_lf": "a3c481e94870d9cc44aa6cb596f622ba2ff542413d8e578f8474c447ee28eb06"
+    },
+    "D37": {
+      "job": "365fa8f5e0e347a5b16202ddcdf620fb",
+      "script": "313fddd97aa6d5360c97bae9100e208e6d3609a4c9166131d29d4d560edf62df",
+      "steps": [
+        {
+          "label": "pause",
+          "profile": "full",
+          "tool": "run_sweep",
+          "error": false,
+          "counts": {
+            "succeeded": 19,
+            "failed": 1,
+            "pending": 30
+          },
+          "request_sha256": "70bac265cdd7f1e1b962caca01269549600bbfd990b81e114ccdb481d1210ecf",
+          "response_sha256": "661dbcc34d3c7a624dda480f296ea6b0f5dfe79a825d56f931fb1bfbc70ff37b"
+        },
+        {
+          "label": "damaged",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": true,
+          "reason": "Error executing tool lspp_run_operation: Sweep case case_00: c00/distance.csv changed before publication",
+          "request_sha256": "41e6ced8a6ab8fd6ec4e9fc2fb30724a665d75b2d2a1d29f853365ace7ab41a3",
+          "response_sha256": "1bbc045ff3895900ec668e6e9af0fca65daf2780f9670d6b6f4d066bb4f589d2"
+        },
+        {
+          "label": "retry1",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": true,
+          "reason": "Error executing tool lspp_run_operation: Sweep case case_00 (c00/case.json) failed verification on resume: Expected one ASCII CSV header and one data row in c00/distance.csv",
+          "request_sha256": "bb43cb6dd37ba77b5904eb0c8624a231e066c762ac0536a8e43e2f8d1bbc4512",
+          "response_sha256": "9e00cef98b09b3e2da12be5b76f74b506795ab854850b441fcb946486e6f300a"
+        },
+        {
+          "label": "retry2",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": true,
+          "reason": "Error executing tool lspp_run_operation: Sweep case case_00 (c00/case.json) failed verification on resume: Expected one ASCII CSV header and one data row in c00/distance.csv",
+          "request_sha256": "bb43cb6dd37ba77b5904eb0c8624a231e066c762ac0536a8e43e2f8d1bbc4512",
+          "response_sha256": "9e00cef98b09b3e2da12be5b76f74b506795ab854850b441fcb946486e6f300a"
+        },
+        {
+          "label": "complete",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": false,
+          "counts": {
+            "succeeded": 49,
+            "failed": 1
+          },
+          "request_sha256": "bb43cb6dd37ba77b5904eb0c8624a231e066c762ac0536a8e43e2f8d1bbc4512",
+          "response_sha256": "6208da54395d6468035be24a132ff76dbaf543447cb0a445d68a3123a69a4fe4"
+        },
+        {
+          "label": "idle_compact",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": false,
+          "counts": {
+            "succeeded": 49,
+            "failed": 1
+          },
+          "request_sha256": "bb43cb6dd37ba77b5904eb0c8624a231e066c762ac0536a8e43e2f8d1bbc4512",
+          "response_sha256": "6208da54395d6468035be24a132ff76dbaf543447cb0a445d68a3123a69a4fe4"
+        },
+        {
+          "label": "idle_full",
+          "profile": "full",
+          "tool": "run_sweep",
+          "error": false,
+          "counts": {
+            "succeeded": 49,
+            "failed": 1
+          },
+          "request_sha256": "0c9f93ebe52f8944fb1f7015a80832b55e235583fc78cb4a1124d93ecb724e05",
+          "response_sha256": "6208da54395d6468035be24a132ff76dbaf543447cb0a445d68a3123a69a4fe4"
+        }
+      ],
+      "inventories": {
+        "pause": [
+          44,
+          "fa5c877465812c31526d5ac01dad070b68f1c94dc48632b3b22a77c0b89bd311"
+        ],
+        "damaged": [
+          74,
+          "8d43f8bdc73423fad1637eda0195bd7da988b8e9a422cb0f606886f742c3bcef"
+        ],
+        "repaired": [
+          74,
+          "92f27b18039e1c663e69acb61a3b076d9dc73221ce8e50432d513cc154a5e175"
+        ],
+        "complete": [
+          104,
+          "05552d9f15d23b39e6bf34c64afaa9fdb86fbc1dcc8e4f9c969380e5a738ed1a"
+        ]
+      },
+      "measurements": "a727e760ee46d6b129f4de7b281eeb3a2afcf623099ac2a14cc933d5ade9ebe9",
+      "case35_ns": 1798388502669656200,
+      "damage_ns": 1798388502917477300,
+      "old_and_rejected_outputs": {
+        "summary.csv": "60b644d43c0526d28f7b0bc2a4fcc2507449587d84cf8febe27d5dd37603b5b2",
+        "distance.svg": "7a9592c1d74857f5205189c58d7d96eb377bd4afa4630122db6bc0652b6a5ec9",
+        "job.json": "947fce40b2ed97a56ddb8a71dc5532f8a7f299a84df32b4cda719dbedcb1bef7"
+      },
+      "private_files": 134,
+      "private_snapshot": "5c91b3132a00edef5ebf876a701f1c84e25a3f6514114341b378adfd26934a09",
+      "event": {
+        "trigger": "c34/case.json",
+        "target": "c00/distance.csv",
+        "timestamp_ns": 1798388502918481700,
+        "observed_ns": 1798388502670657900,
+        "write_start_ns": 1798388502689067000,
+        "write_end_ns": 1798388502917477300,
+        "after": [
+          1798388502917477300,
+          "24622c682c25336ef4bf7bd5bd39a61d066d472c9e098f5af7fb0d3e3c4f409e"
+        ]
+      },
+      "frozen_job_manifest": "d52a98ea05b800d54fb3dbf82a0bf13dfaf8153c27f1850b5863a6f724c12122",
+      "summary_sha256_lf": "38492032902b66d345a4cd70ae0f4d04edf67f377c7b6f4da753bc447912f082",
+      "plot_sha256_lf": "a3c481e94870d9cc44aa6cb596f622ba2ff542413d8e578f8474c447ee28eb06"
+    }
+  },
+  "counterexamples": {
+    "D36": {
+      "job": "6ff28ed761d9445795d5adaa8f45a6da",
+      "mtime_ns": {
+        "last_row": 1798387655038330700,
+        "changed": 1798387655060948800,
+        "summary": 1798387655132684200,
+        "plot": 1798387655134388100,
+        "manifest": 1798387655136894800,
+        "response": 1798387655139917200
+      },
+      "returned_counts": {
+        "succeeded": 34,
+        "failed": 1,
+        "pending": 15
+      },
+      "script": "7b525f0dbc4aeb3c5917ec8403bf475390ddaefeff7ca3f9941203209311ba14",
+      "original": "983094b4e4f3847e9e73cc89119971616d1b6b9713e720be051b042647f9914d",
+      "observed": "24622c682c25336ef4bf7bd5bd39a61d066d472c9e098f5af7fb0d3e3c4f409e",
+      "manifest": "295129fd7e6abaf0483b67b4e3972cab4ec05c0de0312f671836f31cbb0e60e1",
+      "response": "aad503ffb4e7b01cdd1c92c9eee4abfaabb4f92212db63f54fa8842faca7b447",
+      "readonly_recheck": {
+        "job": "6ff28ed761d9445795d5adaa8f45a6da",
+        "files": 89,
+        "fingerprint": "d3e4db4f14f8dc992a7fd70dfafb2a62c0e41a3b75191808862c15200826860c",
+        "errors": [
+          "Sweep case case_00 (c00/case.json) failed verification on resume: Expected one ASCII CSV header and one data row in c00/distance.csv",
+          "Sweep case case_00 (c00/case.json) failed verification on resume: Expected one ASCII CSV header and one data row in c00/distance.csv"
+        ],
+        "unchanged": true
+      },
+      "readback": "6f353c81fa1d7ccc35dc9b2009a05cc1711bee6a0bbcead5a1706e0ae6b812bb"
+    },
+    "D37": {
+      "job": "8e87013c3fc5441ca308136af96bc861",
+      "mtime_ns": {
+        "last_row": 1798388459207050900,
+        "changed": 1798388459438854200,
+        "summary": 1798388459375470600,
+        "plot": 1798388459377489400,
+        "manifest": 1798388459389538400,
+        "response": 1798388459393043000
+      },
+      "returned_counts": {
+        "succeeded": 34,
+        "failed": 1,
+        "pending": 15
+      },
+      "script": "52193917b52f8f0a30519fd92d0df702ee34d240ce414279d93179ae4f8a2d7a",
+      "original": "983094b4e4f3847e9e73cc89119971616d1b6b9713e720be051b042647f9914d",
+      "observed": "24622c682c25336ef4bf7bd5bd39a61d066d472c9e098f5af7fb0d3e3c4f409e",
+      "manifest": "40dcaf1a68f49ba4bcbf1557f3d7798d8feba7bdfba01bdbaca227ef67bbba32",
+      "response": "7c9a64919dd8ce6245fba9a8849f3aac6255e88e9d0ba3096de963b80abfc446",
+      "readonly_recheck": {
+        "job": "8e87013c3fc5441ca308136af96bc861",
+        "files": 89,
+        "fingerprint": "99c91bd75541a79429cd42014c60c5c803e33252aa8b08fc6bcdbe97e6009f4f",
+        "errors": [
+          "Sweep case case_00 (c00/case.json) failed verification on resume: Expected one ASCII CSV header and one data row in c00/distance.csv",
+          "Sweep case case_00 (c00/case.json) failed verification on resume: Expected one ASCII CSV header and one data row in c00/distance.csv"
+        ],
+        "unchanged": true
+      },
+      "readback": "6f353c81fa1d7ccc35dc9b2009a05cc1711bee6a0bbcead5a1706e0ae6b812bb"
+    }
+  },
+  "early_diagnostic_failure": {
+    "old_output": "Error executing tool lspp_run_operation: not enough values to unpack (expected 2, got 1)",
+    "finished_calls": 3,
+    "script": "8a687048d116beea471dcc7e6ff9d25481477d358d33e650f415ecb65ab0cc32",
+    "response_sha256": "5db7f7c78ece434e1ca587fb6f1350ee27f84d47042f18dbfd6a59a4e94632ba",
+    "completed": false
+  },
+  "prior_readonly": {
+    "readers": [
+      "16dc91882d0c95b20243f0033e1d9557d4feecbc82985a426ea1080d2be60971",
+      "46c6d5f821b9ecc71df5eb69427e8739a044bf1299c8e51a2a5628f20df66656"
+    ],
+    "reports": [
+      "c3f17ce105949575f06244da77f1e0b25098dbded90da543c7ea4e4a07407b79",
+      "f6092afd744573561f17e4de16eccc19253873f758944e06d9a6e104245a0009"
+    ],
+    "repetitions": 2,
+    "native_launches": 0,
+    "rewritten_files": 0,
+    "receipts": [
+      {
+        "parent": "31b820da7ece4e2f955228240445eab2",
+        "source": "316b4d01a6f2c5885a64ab74412208c3d792b714",
+        "cases": 5,
+        "real_children": 4,
+        "files": 126,
+        "unchanged": true,
+        "old_plan_sha256": "63d6d659cfd868cf57f67540b4ac44e20fc1d2d99a4f3ddb5c20652eba6f6553",
+        "sha256": "a43e19721343e7b063b7c827c6f0118ad2992382be2c270294041e445cc5cb1b"
+      },
+      {
+        "parent": "5926590a84c7480880f707a6e9d386d7",
+        "source": "4cedff287f911db6ce696099990128992cbd60a0",
+        "cases": 50,
+        "real_children": 49,
+        "files": 1476,
+        "unchanged": true,
+        "old_plan_sha256": "ee8430583fb34199ac0f96dfddeb7e5c320b93029c29a6e37301cadde798b15f",
+        "sha256": "96bc5ed3d45e3f1a040bfe8ba9e491a0fd725d4f358daa69167f11a1e5a30abf"
+      },
+      {
+        "parent": "b40c821fec9c4b458167f27c8200b284",
+        "source": "22a2cf04259f352675fc523b18368d308d91ff56",
+        "cases": 5,
+        "real_children": 4,
+        "observed_peak": 2,
+        "matched_events": 5,
+        "files": 126,
+        "unchanged": true,
+        "source_files_sha": "1953531eb7be16f915b8c18c8b7ec106f797e958eef3415564c1c19fcba60cc6"
+      },
+      {
+        "parent": "8eadfdb2dbaa4f79b39a0dfca2ede79b",
+        "source": "22a2cf04259f352675fc523b18368d308d91ff56",
+        "cases": 50,
+        "real_children": 50,
+        "observed_peak": 2,
+        "matched_events": 80,
+        "files": 1505,
+        "unchanged": true,
+        "source_files_sha": "c3a7941864b25c305babad791953268370e6f93d55f3b871822950e214ce0bf9"
+      }
+    ]
+  }
+}
