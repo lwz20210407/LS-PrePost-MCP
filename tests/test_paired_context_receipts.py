@@ -1,0 +1,136 @@
+"""The paired-state example must keep source identity, shared ownership and all scalar checks."""
+
+import hashlib
+import json
+import math
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FOLDER = ROOT / "docs/decisions/evidence/g04-paired-identify"
+FILE = FOLDER / "context-38.json"
+RECORD = json.loads(FILE.read_bytes())
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def test_context_replay_source_and_prior_counterexamples():
+    assert digest(FILE) == "99215894f822adea9180b340f635a1fc862b25796c870e4b093aec7972af8ff0"
+    assert digest(FOLDER / "evidence.json") == RECORD["baseline_sha256_lf"]
+    assert RECORD["revision"] == "9a9983a75954c9d258dae2ac924f8c8a5ee3e972"
+    assert RECORD["tree"] == "7abb4a99d5288fc565b2e04d17c2054a13f9887c"
+    assert RECORD["snapshot"] == "99cb9c8daa19fd984367108a9f46dfd099ca2a07c9f8cd2a74e7a9ebaee415af"
+    assert RECORD["source_count"] == 1200 and RECORD["native"] is False
+    assert set(RECORD["modules"]) == {
+        "examples/workflows/engineering_request.py",
+        "examples/workflows/macro_pick.py",
+        "examples/workflows/paired_context.py",
+        "examples/workflows/paired_identify.py",
+        "examples/workflows/selector_states.py",
+        "src/ls_prepost_mcp/domain/model/deck.py",
+        "src/ls_prepost_mcp/domain/model/geometry.py",
+        "src/ls_prepost_mcp/domain/model/operations.py",
+        "src/ls_prepost_mcp/domain/model/quality.py",
+        "src/ls_prepost_mcp/domain/results/family.py",
+        "src/ls_prepost_mcp/domain/results/lasso_backend.py",
+        "src/ls_prepost_mcp/entity_query.py",
+        "src/ls_prepost_mcp/field_metrics_tools.py",
+        "src/ls_prepost_mcp/history_tools.py",
+        "src/ls_prepost_mcp/model_target_tools.py",
+        "src/ls_prepost_mcp/post_backend.py",
+        "src/ls_prepost_mcp/post_tools.py",
+        "src/ls_prepost_mcp/result_entities.py",
+    }
+    path = FOLDER / "context-40.json"
+    assert digest(path) == "d16c12063fb1df3d699a96cee852fe2896cf833f6062b630c3d7bd97a563972e"
+    active = json.loads(path.read_bytes())
+    assert active["revision"] == "b7f357e49ac83756a7352c510fcbaef76e18eb6d"
+    assert active["tree"] == "3dfa2ba78fbb32966923dc8cb036a4a46ad2773f"
+    assert active["snapshot"] == "9f2b8563c41e0bd9a9791ad0b64a78e23a5f737b38dcefc0e1490486b76f1819"
+    assert active["source_count"] == 1193 and active["native"] is False
+    assert active["baseline_sha256_lf"] == RECORD["baseline_sha256_lf"]
+    prior, current = RECORD["modules"], active["modules"]
+    assert {n for n, h in prior.items() if h != current[n]} == {
+        "src/ls_prepost_mcp/" + n + ".py" for n in ("field_metrics_tools", "history_tools", "post_tools")
+    }
+    assert current.keys() - prior.keys() == {
+        "src/ls_prepost_mcp/" + n + ".py"
+        for n in ("core/contracts", "domain/results/export", "domain/results/invariants",
+                  "tensor_field", "jobs", "service", "server")
+    }
+    for filename, sha in current.items():
+        assert digest(ROOT / filename) == sha, filename
+    ids = set()
+    for before, after in zip(RECORD["cases"], active["cases"], strict=True):
+        assert before.keys() == after.keys()
+        for name in before.keys() - {"jobs"}:
+            assert before[name] == after[name]
+        for profile in ("full", "compact"):
+            left, right = before["jobs"][profile], after["jobs"][profile]
+            assert left.keys() == right.keys()
+            for role in left:
+                for key in ("warnings", "status", "csv"):
+                    assert left[role][key] == right[role][key]
+                for job in (left[role], right[role]):
+                    assert job["job_id"] not in ids and re.fullmatch("[0-9a-f]{32}", job["job_id"])
+                    assert re.fullmatch("[0-9a-f]{64}", job["manifest_sha256"])
+                    ids.add(job["job_id"])
+    assert len(ids) == 92
+    assert [(e["pid"], e["unrelated_card"]) for e in RECORD["counterexamples"]] == [
+        (120, "*ELEMENT_BEAM"), (1, "*ELEMENT_MASS_PART")]
+    for row in RECORD["counterexamples"]:
+        assert row["error"] == f"Missing or duplicate pid {row['pid']}"
+        assert row["previous_revision"] == "4c0127043e33faf7cd5dab0c10f45aeb9de580e9"
+
+
+def test_all_jobs_are_independent_and_paired_values_match_archived_stress():
+    jobs = set()
+    previous = json.loads((FOLDER / "evidence.json").read_bytes())
+    for case, prior in zip(RECORD["cases"], previous["cases"], strict=True):
+        for key in ("source", "family", "element_id", "part_id"):
+            assert case[key] == prior[key]
+        assert case["stored_point"] == prior["sampling"]["index"]
+        assert case["active_rows"] == prior["active_count"]
+        assert case["scalar"]["operation"] == "query_entities"
+        for val in (case["scalar"]["value"], case["from_principal_stress"]):
+            assert math.isclose(val, prior["von_mises"], rel_tol=1e-12)
+        expected = {"keyword", "d3plot", "field", "keyword_node", "keyword_part", "d3plot_node", "d3plot_part"}
+        if case["stored_point"]:
+            expected.add("history")
+            assert case["history"]["value"] == case["scalar"]["value"]
+        a, b = case["jobs"]["full"], case["jobs"]["compact"]
+        assert a.keys() == b.keys() == expected
+        for name in expected:
+            for k in ("csv", "warnings", "status"):
+                assert a[name][k] == b[name][k]
+            for row in (a[name], b[name]):
+                assert re.fullmatch("[0-9a-f]{32}", row["job_id"])
+                assert re.fullmatch("[0-9a-f]{64}", row["manifest_sha256"])
+                assert row["job_id"] not in jobs
+                jobs.add(row["job_id"])
+                if name.startswith("d3plot"):
+                    assert row["status"] == "partial" and row["warnings"]
+                if name in {"history", "field"}:
+                    assert row["status"] == "succeeded" and len(row["csv"]) == 1
+    assert len(jobs) == 46
+    assert sum(c["active_rows"] * 12 for c in RECORD["cases"]) == 55560
+
+
+def test_corner_nodes_retain_multiple_part_and_material_links():
+    cases = RECORD["cases"]
+    assert len(cases) == 3
+    for c, count, energy in zip(cases, (1326, 57, 3939),
+                                (3.8276619911193848, 6.568280220031738, 138.80674743652344), strict=True):
+        ctx = c["context"]
+        part, nodes = ctx["part"], ctx["corner_nodes"]
+        assert part["part_id"] == c["part_id"] and part["node_count"] == count and part["internal_energy"] == energy
+        assert len(nodes) == len({n["node_id"] for n in nodes}) == (8 if c["family"] == "solid" else 4)
+        for n in nodes:
+            assert part["part_id"] in n["part_ids"] and part["material_id"] in n["declared_material_ids"]
+            assert [x-y for x, y in zip(n["current"], n["reference"], strict=True)] == n["displacement"]
+            assert math.isclose(math.dist(n["current"], n["reference"]), n["displacement_magnitude"], rel_tol=1e-14)
+    shared = cases[1]["context"]["corner_nodes"][0]
+    assert shared["node_id"] == 1200000 and shared["part_ids"] == [100, 101, 120]
+    assert shared["declared_material_ids"] == [100, 110, 310]
