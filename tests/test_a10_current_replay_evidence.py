@@ -130,7 +130,8 @@ def test_index_input_declarations_cover_each_actual_model_pin_source(tmp_path):
     pin_sources = {row["locator"].removeprefix("repo://") for row in identity.values()}
     assert "src/ls_prepost_mcp/domain/model/controls.py" in pin_sources
     assert len(pin_sources) == 6 and pin_sources == set(MODEL_RECIPE_INPUT_PATHS)
-    assert len(PRODUCT_PATHS) == len(set(PRODUCT_PATHS)) == 13 and pin_sources <= set(PRODUCT_PATHS)
+    assert len(PRODUCT_PATHS) == len(set(PRODUCT_PATHS)) == 15 and pin_sources <= set(PRODUCT_PATHS)
+    assert {"src/ls_prepost_mcp/knowledge_api.py", "src/ls_prepost_mcp/knowledge_commands.py"} <= set(PRODUCT_PATHS)
     assert PLANS in PRODUCT_PATHS and PLANS not in pin_sources
     declared = index_input_paths(tmp_path)
     assert len(declared) == len(set(declared)) and pin_sources <= set(declared)

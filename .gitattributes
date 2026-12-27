@@ -2,3 +2,6 @@
 tests/l3/fixtures/*.k text eol=lf
 # Owned Native ASCII fixture and hand oracle retain the measured LF bytes.
 tests/data/spcforc-native/* text eol=lf
+# Keep the measured CSV (CRLF) and rendered chart (LF) byte-for-byte.
+docs/decisions/evidence/q05-impact-history/impact-history.csv text eol=crlf
+docs/images/impact-history.svg text eol=lf

@@ -47,7 +47,11 @@ _RGB = (
 )
 _NODE_TITLES = {
     "disp_magnitude": "2159cc7e89ee1a73",
+    "disp_x": "75e45dfbe09dd32c",
+    "disp_y": "3782d78fc371a8c7",
     "disp_z": "2a5862a1483d578d",
+    "velo_x": "4921dac0be2aaee5",
+    "velo_y": "c0fe5855dbeaa957",
     "velo_z": "5ddfec2081925fd8",
 }
 _TITLE = {

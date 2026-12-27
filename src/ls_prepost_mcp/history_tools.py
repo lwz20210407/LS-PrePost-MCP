@@ -78,14 +78,14 @@ def _csv_curve(service, result):
 
 
 def _native(service, source, family, source_kind, domain, quantity, records, units, native_sampling="mid",
-            *, input_sha256=None):
+            *, input_sha256=None, time_units=None):
     expected = {r["entity"]: r for r in records}
     value_atol = {uid: 1e-6 * float(np.max(np.abs(r["values"]))) for uid, r in expected.items()}
     if source_kind == "binout":
         if len(family) != 1:
-            raise ValueError(
-                "Native history comparison supports a single binout file; no shard/continuation fallback"
-            )
+            from .native_history_mpp import verify
+
+            return verify(service, source, family, domain, quantity, records, units, time_units, input_sha256)
         errors, time_errors, jobs = [], [], []
         for record in records:
             result = service.extract_native_binout_curve(
@@ -334,7 +334,7 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
                     warnings.append(f"{domain} {record['entity']}: deletion status unknown; no alive data stored")
         comparison = (
             _native(service, source, family, source_kind, domain, quantity, records, units, native_sampling,
-                    input_sha256=before)
+                    input_sha256=before, time_units=time_units)
             if native_check
             else None
         )

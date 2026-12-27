@@ -1,0 +1,657 @@
+{
+  "modules_sha256_lf": {
+    "examples/workflows/inventory_observation.py": "e4bb48b8518e9ece0de76a902875f525c5ef51668459debac75b26e37ab519ab",
+    "examples/workflows/inventory_readback.py": "f70bbcaec7c064349250ac61107244e786d43ee62fe3c35e534e6269b1421676",
+    "src/ls_prepost_mcp/domain/results/lasso_backend.py": "2c50d60777df1092aab94b2ffcb4ff7a15dfa79672981c19bf7f606c380b1000",
+    "src/ls_prepost_mcp/post_backend.py": "306fdc6c2a758dcd7675aa891c29c73d2fdecda9327fbdc84623f313124ce132",
+    "src/ls_prepost_mcp/result_overview.py": "099a7ba7f82d1b6ac39fb849b2444f136e4a4ebc16facea0c05d8ace6c5e53cb",
+    "src/ls_prepost_mcp/script_tools.py": "9b14932697134b5299bf184ca9a8e9609614e7fedcbe7598cc9ba67f0b3d49eb"
+  },
+  "runs": {
+    "bolt": {
+      "active_sha256": "9fa6219ed09db6bb95a3d9b9bbe79f2d5c673dda90badfa51e364d5d2c647ea8",
+      "ascii_files": [
+        "glstat"
+      ],
+      "binout_databases": [
+        "bndout",
+        "elout",
+        "glstat",
+        "matsum",
+        "nodout",
+        "rbdout",
+        "rcforc",
+        "sleout",
+        "spcforc",
+        "swforc"
+      ],
+      "binout_files": [
+        "binout0000",
+        "binout0004",
+        "binout0005",
+        "binout0007"
+      ],
+      "checks": {
+        "backends_agree": "not_applicable",
+        "lasso_overview": "passed"
+      },
+      "comparison": {
+        "elements": {
+          "beam": {
+            "active": 70,
+            "channels": {},
+            "count": 70,
+            "deleted": 0
+          },
+          "shell": {
+            "active": 648,
+            "channels": {},
+            "count": 648,
+            "deleted": 0
+          },
+          "solid": {
+            "active": 784,
+            "channels": {},
+            "count": 784,
+            "deleted": 0
+          }
+        },
+        "max_abs_time_difference": 0.0,
+        "nodes": 2126,
+        "parts": {
+          "confirmed": true,
+          "mapping": "internal_ordinal",
+          "native_count": 7
+        },
+        "states": 102,
+        "time_tolerance": 5.00006628036499e-06
+      },
+      "configuration_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "family_counts": {
+        "beam": {
+          "count": 70,
+          "deleted_at_last_state": 0,
+          "deletion_meaning": "elements flagged deleted (zero MDLOPT code) at the last state",
+          "header_extra_values_per_point": 0,
+          "history_variables": 0,
+          "history_variables_source": "readable LASSO array (strain tensors excluded)"
+        },
+        "shell": {
+          "count": 648,
+          "deleted_at_last_state": 0,
+          "deletion_meaning": "elements flagged deleted (zero MDLOPT code) at the last state",
+          "header_extra_values_per_point": 0,
+          "history_variables": 0,
+          "history_variables_source": "readable LASSO array (strain tensors excluded)"
+        },
+        "solid": {
+          "count": 784,
+          "deleted_at_last_state": 0,
+          "deletion_meaning": "elements flagged deleted (zero MDLOPT code) at the last state",
+          "header_extra_values_per_point": 0,
+          "history_variables": 0,
+          "history_variables_source": "readable LASSO array (strain tensors excluded)"
+        }
+      },
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "files": 103,
+      "native": {
+        "graphics": false,
+        "job_id": "36d5dfb6cddd4b4d881d95c48af42629",
+        "pid": 24488,
+        "python": [
+          3,
+          10
+        ],
+        "returncode": 0,
+        "sha256": {
+          "bootstrap.py": "723db61a9521e11a3dddc84f16985cd5a85a0bd155dc57142b770e51f94574ad",
+          "commands.cfile": "544b08f8b9dce986b149f0b278fe37adc19b3d3cd9823752c1802d6017b5544c",
+          "contract.json": "dd05554a44bd1aab7c2f8d86b585f1fce5c96c09f5d5095889bb67b6f10c38cd",
+          "inventory.json": "e6a22271b9673bc9b0b3b6f9b609328b4a8a5ba8429ced540a8d768aa6a68b81",
+          "lspost.msg": "d64f6cfa1c6e6883f5bdb29d79833a3549e3d2da56105f0d85c7acee1cf44402",
+          "program.py": "de34bc26a4add37c13d3e43c7443df9d85d130879e9308d2a028408ea9e04082"
+        },
+        "version": "4.13.0.1"
+      },
+      "observed_times_sha256": "6b68cb6a698153f18cdbf80414b16c9a8f14fec57cdc4d20168c1fc1b2947d3a",
+      "origin": "https://github.com/9AE52/editOpeniGame/tree/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit",
+      "part_id_scope": "stored_user_ids",
+      "part_title_mapping": "internal_ordinal",
+      "primary_file_sha256": "4a714925610f4d8dc1e5edbdabec646aa060614d3de1980f72af19916299a4eb",
+      "profile": "compact",
+      "reader_job": "f2d7bea3f9054f1da73b9cfc890d8319",
+      "reader_status": "succeeded",
+      "reader_times_sha256": "6b68cb6a698153f18cdbf80414b16c9a8f14fec57cdc4d20168c1fc1b2947d3a",
+      "siblings_sha256": {
+        "binout0000": "e2d26faa3c290ae805769528851fbeea4c716509c573542a7c9f885e800b35aa",
+        "binout0004": "8baa24f507fbb3318c1e928d3630a59c6ae12f964cb0a411d3f7160dd17a8b84",
+        "binout0005": "8d7190648a73f63e20f47be2fb98c682f72d7d1782e2e6365b96891e4907a7ee",
+        "binout0007": "40cd3deefc6629611dbb5979adc53cdf91c277df0445a71e6875ebcdc798b2c2",
+        "glstat": "b1b95bbab0fc1b5e67c66f08584c1c1e7289787d7d32eddca0db1d74367a9cff"
+      }
+    },
+    "projectile": {
+      "active_sha256": "3b7852befb6d1e93e60e350b388d4af9dd8f59b65033ac06021ee89de626522f",
+      "ascii_files": [],
+      "binout_databases": [],
+      "binout_files": [],
+      "checks": {
+        "backends_agree": "not_applicable",
+        "lasso_overview": "passed",
+        "part_identity": "missing"
+      },
+      "comparison": {
+        "elements": {
+          "solid": {
+            "active": 5050,
+            "channels": {},
+            "count": 5664,
+            "deleted": 614
+          }
+        },
+        "max_abs_time_difference": 4.137556942396259e-06,
+        "nodes": 7668,
+        "parts": {
+          "confirmed": false,
+          "native_count": 2,
+          "reason": "Unconfirmed reader user IDs"
+        },
+        "states": 16,
+        "time_tolerance": 7.002789652944805e-05
+      },
+      "configuration_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "family_counts": {
+        "solid": {
+          "count": 5664,
+          "deleted_at_last_state": 614,
+          "deletion_meaning": "elements flagged deleted (zero MDLOPT code) at the last state",
+          "header_extra_values_per_point": 0,
+          "history_variables": 0,
+          "history_variables_source": "readable LASSO array (strain tensors excluded)"
+        }
+      },
+      "family_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da",
+      "files": 17,
+      "native": {
+        "graphics": false,
+        "job_id": "610b5897d7b14bca888c6da03883d93e",
+        "pid": 35612,
+        "python": [
+          3,
+          10
+        ],
+        "returncode": 0,
+        "sha256": {
+          "bootstrap.py": "8c650b19694b8240e2277497b8ad859647b68b3d66c1385c75aef72b7d63fb10",
+          "commands.cfile": "544b08f8b9dce986b149f0b278fe37adc19b3d3cd9823752c1802d6017b5544c",
+          "contract.json": "dd05554a44bd1aab7c2f8d86b585f1fce5c96c09f5d5095889bb67b6f10c38cd",
+          "inventory.json": "072c83292ea0815cc158f593a57e8cd229a366e67cececefe1a456402f09022b",
+          "lspost.msg": "52119ee4cfc81a7713335e61074c30a9c273c3967015502c01b786891ac42d7d",
+          "program.py": "de34bc26a4add37c13d3e43c7443df9d85d130879e9308d2a028408ea9e04082"
+        },
+        "version": "4.13.0.1"
+      },
+      "observed_times_sha256": "1010feac0e6b7a2a14070f3ae60aed467417ab1646eacf529b1bd8ee734a8ed3",
+      "origin": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/result_files/d3plot_projectile/d3plot",
+      "part_id_scope": "unconfirmed_title_ids",
+      "part_title_mapping": "unconfirmed",
+      "primary_file_sha256": "743d026b2b4e76830079dae0b5e65971a6e90db6254ff595eebca5902790e398",
+      "profile": "compact",
+      "reader_job": "50523afe97604519971a96bbb0c1a141",
+      "reader_status": "partial",
+      "reader_times_sha256": "3157b6da057b28a9e2048dfe9c91654a63166ce7b20d17a0e7f17b7d36e80242",
+      "siblings_sha256": {}
+    },
+    "shell": {
+      "active_sha256": "4d459b563c403474d2f85cbb867d86fd52e6f44fff3cd9448aaa3ff4efb3f2b7",
+      "ascii_files": [],
+      "binout_databases": [],
+      "binout_files": [],
+      "checks": {
+        "backends_agree": "not_applicable",
+        "lasso_overview": "passed"
+      },
+      "comparison": {
+        "elements": {
+          "shell": {
+            "active": 16,
+            "channels": {
+              "1.LOWER": {
+                "checked": 16,
+                "matches": [
+                  2
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              },
+              "1.MIDDLE": {
+                "checked": 16,
+                "matches": [
+                  1
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              },
+              "1.UPPER": {
+                "checked": 16,
+                "matches": [
+                  5
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              }
+            },
+            "count": 16,
+            "deleted": 0
+          },
+          "solid": {
+            "active": 16,
+            "channels": {
+              "1.1": {
+                "checked": 16,
+                "matches": [
+                  1,
+                  5
+                ],
+                "max_abs_error": [
+                  0.0,
+                  4.023313522338867e-07
+                ]
+              }
+            },
+            "count": 16,
+            "deleted": 0
+          }
+        },
+        "max_abs_time_difference": 0.0,
+        "nodes": 106,
+        "parts": {
+          "confirmed": true,
+          "mapping": "stored_user_ids",
+          "native_count": 4
+        },
+        "states": 7,
+        "time_tolerance": 9.999999999999999e-05
+      },
+      "configuration_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "family_counts": {
+        "shell": {
+          "count": 16,
+          "deleted_at_last_state": 0,
+          "deletion_meaning": "elements flagged deleted (zero MDLOPT code) at the last state",
+          "header_extra_values_per_point": 1,
+          "history_variables": 1,
+          "history_variables_source": "readable LASSO array (strain tensors excluded)"
+        },
+        "solid": {
+          "count": 16,
+          "deleted_at_last_state": 0,
+          "deletion_meaning": "elements flagged deleted (zero MDLOPT code) at the last state",
+          "header_extra_values_per_point": 1,
+          "history_variables": 1,
+          "history_variables_source": "readable LASSO array (strain tensors excluded)"
+        }
+      },
+      "family_sha256": "13ba995317a44c718fa451c0394ee947e2eacef34aa09599258db13e56427749",
+      "files": 8,
+      "native": {
+        "graphics": false,
+        "job_id": "23d8e09b04eb4f6e93b0dc54f10fe41c",
+        "pid": 13768,
+        "python": [
+          3,
+          10
+        ],
+        "returncode": 0,
+        "sha256": {
+          "bootstrap.py": "eb6110b0296d083c293349716834fe5e1610ba1b877c12375c4f294b32f517f0",
+          "commands.cfile": "544b08f8b9dce986b149f0b278fe37adc19b3d3cd9823752c1802d6017b5544c",
+          "contract.json": "db1e693205cdb0d1692a2d4a07452cc6103c082b0a2d99727769ab0f1316d214",
+          "inventory.json": "76cfe0849451f59a3aba3765b2c9c4cbceb5c45ec7685642c70435764ad95b9d",
+          "lspost.msg": "24fc2e747e4c3126da4017dc6da1861fd9a42d0b14728ac26527b3f8a793edb2",
+          "program.py": "de34bc26a4add37c13d3e43c7443df9d85d130879e9308d2a028408ea9e04082"
+        },
+        "version": "4.13.0.1"
+      },
+      "observed_times_sha256": "e541b96d275d493eff94e72ce81ff9397f39187587ffabf176f3080b50569c36",
+      "origin": "https://raw.githubusercontent.com/open-lasso-python/lasso-python/3ceef6c7a8700afa03c6ffb852dd42d6a12bf676/test/test_data/order_d3plot/d3plot",
+      "part_id_scope": "stored_user_ids",
+      "part_title_mapping": "stored_user_ids",
+      "primary_file_sha256": "6f9b0f9bdf910809f06d94c11067b0f27225e312c1d6cc553e6554449e350a04",
+      "profile": "compact",
+      "reader_job": "e18e4cbb53a9470397dfffd71eea01ad",
+      "reader_status": "succeeded",
+      "reader_times_sha256": "e541b96d275d493eff94e72ce81ff9397f39187587ffabf176f3080b50569c36",
+      "siblings_sha256": {}
+    },
+    "solid-int": {
+      "active_sha256": "4d459b563c403474d2f85cbb867d86fd52e6f44fff3cd9448aaa3ff4efb3f2b7",
+      "ascii_files": [],
+      "binout_databases": [],
+      "binout_files": [],
+      "checks": {
+        "backends_agree": "not_applicable",
+        "lasso_overview": "passed"
+      },
+      "comparison": {
+        "elements": {
+          "shell": {
+            "active": 16,
+            "channels": {
+              "1.LOWER": {
+                "checked": 16,
+                "matches": [
+                  2
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              },
+              "1.MIDDLE": {
+                "checked": 16,
+                "matches": [
+                  1
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              },
+              "1.UPPER": {
+                "checked": 16,
+                "matches": [
+                  5
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              }
+            },
+            "count": 16,
+            "deleted": 0
+          },
+          "solid": {
+            "active": 16,
+            "channels": {
+              "1.1": {
+                "checked": 16,
+                "matches": [
+                  1
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              }
+            },
+            "count": 16,
+            "deleted": 0
+          }
+        },
+        "max_abs_time_difference": 0.0,
+        "nodes": 106,
+        "parts": {
+          "confirmed": true,
+          "mapping": "stored_user_ids",
+          "native_count": 4
+        },
+        "states": 22,
+        "time_tolerance": 1.0000019520521164e-07
+      },
+      "configuration_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "family_counts": {
+        "shell": {
+          "count": 16,
+          "deleted_at_last_state": 0,
+          "deletion_meaning": "elements flagged deleted (zero MDLOPT code) at the last state",
+          "header_extra_values_per_point": 1,
+          "history_variables": 1,
+          "history_variables_source": "readable LASSO array (strain tensors excluded)"
+        },
+        "solid": {
+          "count": 16,
+          "deleted_at_last_state": 0,
+          "deletion_meaning": "elements flagged deleted (zero MDLOPT code) at the last state",
+          "header_extra_values_per_point": 1,
+          "history_variables": 1,
+          "history_variables_source": "readable LASSO array (strain tensors excluded)"
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "files": 23,
+      "native": {
+        "graphics": false,
+        "job_id": "f146ff80c67143b1a2325f5d3b47f175",
+        "pid": 32612,
+        "python": [
+          3,
+          10
+        ],
+        "returncode": 0,
+        "sha256": {
+          "bootstrap.py": "0939dfc15341b69adb1c8f5f33029aab2f16945965eeac1273175f1287bf1be4",
+          "commands.cfile": "544b08f8b9dce986b149f0b278fe37adc19b3d3cd9823752c1802d6017b5544c",
+          "contract.json": "db1e693205cdb0d1692a2d4a07452cc6103c082b0a2d99727769ab0f1316d214",
+          "inventory.json": "80d4212b35bf0658892e87a7330a3975cfe6690fef2f5c0a7672edcab89da7f1",
+          "lspost.msg": "17a5b1010a410242fd108682e9207fe910bf0b6ceafb237334f9222afe71eb0d",
+          "program.py": "de34bc26a4add37c13d3e43c7443df9d85d130879e9308d2a028408ea9e04082"
+        },
+        "version": "4.13.0.1"
+      },
+      "observed_times_sha256": "7ea2511949fea7912533593c65e0307f999ae517dd2b7156e23563f0eec0b3b5",
+      "origin": "https://raw.githubusercontent.com/open-lasso-python/lasso-python/3ceef6c7a8700afa03c6ffb852dd42d6a12bf676/test/test_data/d3plot_solid_int/d3plot",
+      "part_id_scope": "stored_user_ids",
+      "part_title_mapping": "stored_user_ids",
+      "primary_file_sha256": "6f9b0f9bdf910809f06d94c11067b0f27225e312c1d6cc553e6554449e350a04",
+      "profile": "compact",
+      "reader_job": "58a36e6500164cb7baacee35ad9e99e1",
+      "reader_status": "succeeded",
+      "reader_times_sha256": "7ea2511949fea7912533593c65e0307f999ae517dd2b7156e23563f0eec0b3b5",
+      "siblings_sha256": {}
+    },
+    "synthetic": {
+      "active_sha256": "2f12eebd211e64a3e28af4ac3f1b4d6c01ed5ee480ab8247c1a34cbf9bb8589a",
+      "ascii_files": [],
+      "binout_databases": [],
+      "binout_files": [],
+      "checks": {
+        "backends_agree": "not_applicable",
+        "lasso_overview": "passed"
+      },
+      "comparison": {
+        "elements": {
+          "shell": {
+            "active": 3,
+            "channels": {
+              "1.LOWER": {
+                "checked": 3,
+                "matches": [
+                  2
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              },
+              "1.MIDDLE": {
+                "checked": 3,
+                "matches": [
+                  1
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              },
+              "1.UPPER": {
+                "checked": 3,
+                "matches": [
+                  3
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              },
+              "2.LOWER": {
+                "checked": 3,
+                "matches": [
+                  2
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              },
+              "2.MIDDLE": {
+                "checked": 3,
+                "matches": [
+                  1
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              },
+              "2.UPPER": {
+                "checked": 3,
+                "matches": [
+                  3
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              },
+              "3.LOWER": {
+                "checked": 3,
+                "matches": [
+                  2
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              },
+              "3.MIDDLE": {
+                "checked": 3,
+                "matches": [
+                  1
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              },
+              "3.UPPER": {
+                "checked": 3,
+                "matches": [
+                  3
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              }
+            },
+            "count": 3,
+            "deleted": 0
+          },
+          "solid": {
+            "active": 3,
+            "channels": {
+              "1.1": {
+                "checked": 3,
+                "matches": [
+                  1
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              },
+              "2.1": {
+                "checked": 3,
+                "matches": [
+                  1
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              },
+              "3.1": {
+                "checked": 3,
+                "matches": [
+                  1
+                ],
+                "max_abs_error": [
+                  0.0
+                ]
+              }
+            },
+            "count": 3,
+            "deleted": 0
+          }
+        },
+        "max_abs_time_difference": 0.0,
+        "nodes": 24,
+        "parts": {
+          "confirmed": true,
+          "mapping": "stored_user_ids",
+          "native_count": 2
+        },
+        "states": 3,
+        "time_tolerance": 1.9999999552965164e-08
+      },
+      "configuration_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "family_counts": {
+        "shell": {
+          "count": 3,
+          "deleted_at_last_state": 0,
+          "deletion_meaning": "elements flagged deleted (zero MDLOPT code) at the last state",
+          "header_extra_values_per_point": 3,
+          "history_variables": 3,
+          "history_variables_source": "readable LASSO array (strain tensors excluded)"
+        },
+        "solid": {
+          "count": 3,
+          "deleted_at_last_state": 0,
+          "deletion_meaning": "elements flagged deleted (zero MDLOPT code) at the last state",
+          "header_extra_values_per_point": 3,
+          "history_variables": 3,
+          "history_variables_source": "readable LASSO array (strain tensors excluded)"
+        }
+      },
+      "family_sha256": "a59cef8c2d57eb08cc6f62723c12a388eae8d0a89c99358c67c5c52f67d800bb",
+      "files": 2,
+      "native": {
+        "graphics": false,
+        "job_id": "b9017cecf63745ae9477e5c98cb3d6f4",
+        "pid": 36820,
+        "python": [
+          3,
+          10
+        ],
+        "returncode": 0,
+        "sha256": {
+          "bootstrap.py": "2a9443186e413dc67c7327f9b7aa577c4f9697b5c7cec45efed3bffcf0f65ee7",
+          "commands.cfile": "544b08f8b9dce986b149f0b278fe37adc19b3d3cd9823752c1802d6017b5544c",
+          "contract.json": "5f631f56239385e42e8b7f012e80e283220b404129c478780a2c0107e9438740",
+          "inventory.json": "a12c4d1fd1d268900d8370a7c9d9cadef61faa57548be583c4088f587f2f6372",
+          "lspost.msg": "bb1ab983a6d8b9f961c09b404859e9b8219e977e13f6e68ae0e0aaee38fd4901",
+          "program.py": "de34bc26a4add37c13d3e43c7443df9d85d130879e9308d2a028408ea9e04082"
+        },
+        "version": "4.13.0.1"
+      },
+      "observed_times_sha256": "4820be2b09aecf150739ca59e167bde4140fa01170914eb1110418d0d7dc3d4f",
+      "origin": "examples/workflows/inventory_calibration.py",
+      "part_id_scope": "stored_user_ids",
+      "part_title_mapping": "stored_user_ids",
+      "primary_file_sha256": "a72bffcae2179bd25f288d901b955f71ce274c852c56ee29d5cf370922e146c3",
+      "profile": "compact",
+      "reader_job": "3dff5b116bcb429ba627f7f7d5258bdf",
+      "reader_status": "succeeded",
+      "reader_times_sha256": "4820be2b09aecf150739ca59e167bde4140fa01170914eb1110418d0d7dc3d4f",
+      "siblings_sha256": {}
+    }
+  },
+  "scope": "Independent MCP reader and staged Python DataCenter readback. Synthetic and public inputs.",
+  "tree": "ed4a3c8e4d068683ba6aedcf02f33025c361997e"
+}

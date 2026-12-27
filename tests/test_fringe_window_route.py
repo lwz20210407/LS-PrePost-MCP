@@ -36,7 +36,7 @@ def service(tmp_path, monkeypatch):
 ARGS = dict(path="d3plot", family="solid", state=16, quantity="von_mises", units="Pa", time_units="s")
 
 
-@pytest.mark.parametrize("reason", ["default", "headless", "linux", "unknown", "mixed", "field", "older"])
+@pytest.mark.parametrize("reason", ["default", "headless", "linux", "unknown", "mixed", "older"])
 def test_no_silent_graphics_or_inherited_support(tmp_path, monkeypatch, service, reason):
     params = dict(ARGS, render_mode=PRIVATE)
     if reason == "default":
@@ -45,8 +45,6 @@ def test_no_silent_graphics_or_inherited_support(tmp_path, monkeypatch, service,
         params["render_mode"] = reason
     if reason == "linux":
         monkeypatch.setattr(fringe_tools.sys, "platform", "linux")
-    if reason == "field":
-        params["quantity"] = "pressure"
     if reason in ("older", "unknown", "mixed"):
         version = {"older": "4.13.0.1", "unknown": "4.14.0.2", "mixed": BUILD}[reason]
         monkeypatch.setattr(versions, "read_version_resource", lambda _: dict(
@@ -61,6 +59,10 @@ def test_no_silent_graphics_or_inherited_support(tmp_path, monkeypatch, service,
 @pytest.mark.parametrize("kw,zoom", [
     (dict(view="right"), .65), (dict(view="right", zoom=1.33), 1.33), ({}, 1.),
     (dict(family="shell", layer="mid", stored_point="auto"), 1.),
+    (dict(quantity="pressure"), 1.),
+    (dict(family="node", quantity="disp_x", part_id=10, units="m"), 1.2),
+    (dict(family="node", quantity="velo_y", part_id=10, units="m/s"), 1.2),
+    (dict(family="shell", quantity="thickness", part_id=20, units="m"), 1.2),
 ])
 def test_compact_preserves_native_render_mode(service, monkeypatch, kw, zoom):
     seen = []

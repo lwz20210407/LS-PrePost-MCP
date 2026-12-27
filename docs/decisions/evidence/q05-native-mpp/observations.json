@@ -1,0 +1,785 @@
+{
+  "task": "Q05",
+  "tree": "8c6b798b54bf8fca27fa1f3afd51896621b24fc9",
+  "modules_sha256_lf": {
+    "history_tools.py": "6dd8f77f1e59909116613ba3963ccd4a3c2662696859fea5447c404c03f03dd9",
+    "native_history_mpp.py": "57661cee5dece630357b792ead0067279049928f99565797aee5bc94ac9bcb22",
+    "native_binout_database.py": "b451dcdc0f559ee898d3ac19549e45ab6a95c7b450d8a931e60fb0113d6bd8c2",
+    "native_binout_scl.py": "4c27ee9abe0da211c53432628e61c6a873e886ac94f2c201ba941dda233a1d2d",
+    "native_results.py": "9f13bca80de15c917f2ac99d4da11f6c6c06c5f979558307bc4c38709f707b0c",
+    "results_target_tools.py": "56009379528085dd966e1c7d7712d791ab1fae8496d442c4c9b86fb9fc6d4497",
+    "domain/results/lasso_backend.py": "2c50d60777df1092aab94b2ffcb4ff7a15dfa79672981c19bf7f606c380b1000",
+    "domain/results/mpp_shards.py": "395a7d40e1b29e4261fb2108914396f711966caa0a67af2ef00befb0f957b247"
+  },
+  "sources": {
+    "bolt": {
+      "binout0000": "e2d26faa3c290ae805769528851fbeea4c716509c573542a7c9f885e800b35aa",
+      "binout0004": "8baa24f507fbb3318c1e928d3630a59c6ae12f964cb0a411d3f7160dd17a8b84",
+      "binout0005": "8d7190648a73f63e20f47be2fb98c682f72d7d1782e2e6365b96891e4907a7ee",
+      "binout0007": "40cd3deefc6629611dbb5979adc53cdf91c277df0445a71e6875ebcdc798b2c2"
+    },
+    "plane": {
+      "binout": "bc0ab3a6e7eb088b150e111333611be13a5fca3cf7b433401de5c4fd508ad9d5"
+    }
+  },
+  "runs": [
+    {
+      "version": "4.10",
+      "file_version": "4.10.0.1",
+      "exe_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "profile": "full",
+      "requests": [
+        {
+          "source": "bolt",
+          "requested": "binout0007",
+          "owner": "binout0000",
+          "domain": "part",
+          "quantity": "kinetic_energy",
+          "entity_ids": [
+            120,
+            20,
+            310,
+            10
+          ],
+          "states": 1000,
+          "samples": 4000,
+          "nonzero_by_curve": [
+            999,
+            966,
+            0,
+            967
+          ],
+          "history_job": "27a3efa3f4c242718916f63aea398cb4",
+          "database_job": "90f5f160f2b84c208b207c982e970dbe",
+          "native_jobs": [
+            "40813cf2c97240f0b86ec18431535ca2"
+          ],
+          "history_csv_sha256": [
+            "0b77f14b45bddfa22e012be83cfd438f4406622cf02b5d33c10d5e06183b57ae",
+            "e31baffa350dcaa5a320ebbd6dd28a029363836b8866c291250f13b03af786e8",
+            "8824715b4d99f9f17a9568b0925fddd76bf81250955695394e25bd04c0034d3a",
+            "adf23d5530bb8f78cc1ce9f3da33ef40596e228b3d9b0fa9253acec40be40914"
+          ],
+          "native_csv_sha256": [
+            "cbe28066da6878ef399f93d9b3d42d9510f754d30ce538f434ec34f60fdb0544"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "bolt",
+          "requested": "binout0004",
+          "owner": "binout0000",
+          "domain": "global",
+          "quantity": "total_energy",
+          "entity_ids": null,
+          "states": 1000,
+          "samples": 1000,
+          "nonzero_by_curve": [
+            1000
+          ],
+          "history_job": "ef20aa528a0c4d0e9ba9cde38f0ae267",
+          "database_job": "5bc8b394868542d0a40c632d29c35991",
+          "native_jobs": [
+            "2b1375aa48034eaf872bd95edaf10ac3"
+          ],
+          "history_csv_sha256": [
+            "f3761f5c3a0ab0142efacd0ab41954f4f36895d5cbca731d682ac17aca3fdd04"
+          ],
+          "native_csv_sha256": [
+            "cfca5f8b736ada984575e6f80d8e80e5cb82a510ce6ee00defd0d572ce587ca1"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "bolt",
+          "requested": "binout0005",
+          "owner": "binout0000",
+          "domain": "part",
+          "quantity": "x_momentum",
+          "entity_ids": [
+            20,
+            100
+          ],
+          "states": 1000,
+          "samples": 2000,
+          "nonzero_by_curve": [
+            966,
+            999
+          ],
+          "history_job": "71bd95a4c70446418ca8ffbc9598a57c",
+          "database_job": "59b4c90e3771419ebdb04abdf04e5634",
+          "native_jobs": [
+            "2a5f259ea0574c9586bd7ea811517b8b"
+          ],
+          "history_csv_sha256": [
+            "a54debd3217558dce4256586f8539bb664054d013eb47a4e1153a5f9a4a9d767",
+            "aceb0938915efb02196a09005a86c4567ce9845ea3d282f391bd49a24a21fff7"
+          ],
+          "native_csv_sha256": [
+            "0b3dedc627e832cef049e46b7397fa452feb1e492d356f8828cdb36fac3f3550"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "bolt",
+          "requested": "binout0000",
+          "owner": "binout0000",
+          "domain": "global",
+          "quantity": "sliding_interface_energy",
+          "entity_ids": null,
+          "states": 1000,
+          "samples": 1000,
+          "nonzero_by_curve": [
+            967
+          ],
+          "history_job": "534dc1580a2a4d068827b33eb327dd48",
+          "database_job": "dbd89708ce65408c82bb60cd43ba99b5",
+          "native_jobs": [
+            "55e5ac67bd8c4184af72b460dcec6e67"
+          ],
+          "history_csv_sha256": [
+            "d59bdd3e8dca978be0b661b358c69eb8daca2cfc611a7bf7b42208a808c8128d"
+          ],
+          "native_csv_sha256": [
+            "11bc8d83c61d37da975504693868b51f815e086b7814891d4e73e11f7eebc287"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        }
+      ]
+    },
+    {
+      "version": "4.11",
+      "file_version": "4.11.0.1",
+      "exe_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "profile": "compact",
+      "requests": [
+        {
+          "source": "bolt",
+          "requested": "binout0007",
+          "owner": "binout0000",
+          "domain": "part",
+          "quantity": "kinetic_energy",
+          "entity_ids": [
+            120,
+            20,
+            310,
+            10
+          ],
+          "states": 1000,
+          "samples": 4000,
+          "nonzero_by_curve": [
+            999,
+            966,
+            0,
+            967
+          ],
+          "history_job": "beb41ad1cb36431189737edc510c2bc9",
+          "database_job": "e9e2c2848889418f888c8cb96c710358",
+          "native_jobs": [
+            "6144148f188c40d3aa2ef0ea2c48f82c"
+          ],
+          "history_csv_sha256": [
+            "0b77f14b45bddfa22e012be83cfd438f4406622cf02b5d33c10d5e06183b57ae",
+            "e31baffa350dcaa5a320ebbd6dd28a029363836b8866c291250f13b03af786e8",
+            "8824715b4d99f9f17a9568b0925fddd76bf81250955695394e25bd04c0034d3a",
+            "adf23d5530bb8f78cc1ce9f3da33ef40596e228b3d9b0fa9253acec40be40914"
+          ],
+          "native_csv_sha256": [
+            "cbe28066da6878ef399f93d9b3d42d9510f754d30ce538f434ec34f60fdb0544"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "bolt",
+          "requested": "binout0004",
+          "owner": "binout0000",
+          "domain": "global",
+          "quantity": "total_energy",
+          "entity_ids": null,
+          "states": 1000,
+          "samples": 1000,
+          "nonzero_by_curve": [
+            1000
+          ],
+          "history_job": "358d198008564d5abb372843f07e32d1",
+          "database_job": "2e5297c8f6f344e2905499109a16cc71",
+          "native_jobs": [
+            "7b49d1a6682e43679be5e12aa56e7216"
+          ],
+          "history_csv_sha256": [
+            "f3761f5c3a0ab0142efacd0ab41954f4f36895d5cbca731d682ac17aca3fdd04"
+          ],
+          "native_csv_sha256": [
+            "cfca5f8b736ada984575e6f80d8e80e5cb82a510ce6ee00defd0d572ce587ca1"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "bolt",
+          "requested": "binout0005",
+          "owner": "binout0000",
+          "domain": "part",
+          "quantity": "x_momentum",
+          "entity_ids": [
+            20,
+            100
+          ],
+          "states": 1000,
+          "samples": 2000,
+          "nonzero_by_curve": [
+            966,
+            999
+          ],
+          "history_job": "8f8975799a70411da3650b3efb8a24dc",
+          "database_job": "ce0da23f80584460b6f9698dcc52f656",
+          "native_jobs": [
+            "beb517f1e84f4ba992712e4d6fc64c12"
+          ],
+          "history_csv_sha256": [
+            "a54debd3217558dce4256586f8539bb664054d013eb47a4e1153a5f9a4a9d767",
+            "aceb0938915efb02196a09005a86c4567ce9845ea3d282f391bd49a24a21fff7"
+          ],
+          "native_csv_sha256": [
+            "0b3dedc627e832cef049e46b7397fa452feb1e492d356f8828cdb36fac3f3550"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "bolt",
+          "requested": "binout0000",
+          "owner": "binout0000",
+          "domain": "global",
+          "quantity": "sliding_interface_energy",
+          "entity_ids": null,
+          "states": 1000,
+          "samples": 1000,
+          "nonzero_by_curve": [
+            967
+          ],
+          "history_job": "44b3125ea42c42fb8f8e02d8dcb330ee",
+          "database_job": "90c0d0ce5ef440d195972589e479eee0",
+          "native_jobs": [
+            "4b7987a0af4c4c8e917eed3c54da91ec"
+          ],
+          "history_csv_sha256": [
+            "d59bdd3e8dca978be0b661b358c69eb8daca2cfc611a7bf7b42208a808c8128d"
+          ],
+          "native_csv_sha256": [
+            "11bc8d83c61d37da975504693868b51f815e086b7814891d4e73e11f7eebc287"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        }
+      ]
+    },
+    {
+      "version": "4.12",
+      "file_version": "4.12.0.1",
+      "exe_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "profile": "full",
+      "requests": [
+        {
+          "source": "bolt",
+          "requested": "binout0007",
+          "owner": "binout0000",
+          "domain": "part",
+          "quantity": "kinetic_energy",
+          "entity_ids": [
+            120,
+            20,
+            310,
+            10
+          ],
+          "states": 1000,
+          "samples": 4000,
+          "nonzero_by_curve": [
+            999,
+            966,
+            0,
+            967
+          ],
+          "history_job": "35cbaeab6b5340cda28cb6c5c8ed10b6",
+          "database_job": "a3be04e648054df480b431fde5ebc99b",
+          "native_jobs": [
+            "69b5afbbbb8f4910b2f292ef926b7f5f"
+          ],
+          "history_csv_sha256": [
+            "0b77f14b45bddfa22e012be83cfd438f4406622cf02b5d33c10d5e06183b57ae",
+            "e31baffa350dcaa5a320ebbd6dd28a029363836b8866c291250f13b03af786e8",
+            "8824715b4d99f9f17a9568b0925fddd76bf81250955695394e25bd04c0034d3a",
+            "adf23d5530bb8f78cc1ce9f3da33ef40596e228b3d9b0fa9253acec40be40914"
+          ],
+          "native_csv_sha256": [
+            "cbe28066da6878ef399f93d9b3d42d9510f754d30ce538f434ec34f60fdb0544"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "bolt",
+          "requested": "binout0004",
+          "owner": "binout0000",
+          "domain": "global",
+          "quantity": "total_energy",
+          "entity_ids": null,
+          "states": 1000,
+          "samples": 1000,
+          "nonzero_by_curve": [
+            1000
+          ],
+          "history_job": "d23f882a3c39487aa7a47abe0afc4ad9",
+          "database_job": "5270eb83bdf04fab98df9e6a927bb8aa",
+          "native_jobs": [
+            "bc03a3d6e806453c81e89623e65aab59"
+          ],
+          "history_csv_sha256": [
+            "f3761f5c3a0ab0142efacd0ab41954f4f36895d5cbca731d682ac17aca3fdd04"
+          ],
+          "native_csv_sha256": [
+            "cfca5f8b736ada984575e6f80d8e80e5cb82a510ce6ee00defd0d572ce587ca1"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "bolt",
+          "requested": "binout0005",
+          "owner": "binout0000",
+          "domain": "part",
+          "quantity": "x_momentum",
+          "entity_ids": [
+            20,
+            100
+          ],
+          "states": 1000,
+          "samples": 2000,
+          "nonzero_by_curve": [
+            966,
+            999
+          ],
+          "history_job": "bb0e91f914f24fedac1658cb12f1142f",
+          "database_job": "dccb530e81e043f7be4334529e18678a",
+          "native_jobs": [
+            "cda228dce69c4779be71f4321dd27b3b"
+          ],
+          "history_csv_sha256": [
+            "a54debd3217558dce4256586f8539bb664054d013eb47a4e1153a5f9a4a9d767",
+            "aceb0938915efb02196a09005a86c4567ce9845ea3d282f391bd49a24a21fff7"
+          ],
+          "native_csv_sha256": [
+            "0b3dedc627e832cef049e46b7397fa452feb1e492d356f8828cdb36fac3f3550"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "bolt",
+          "requested": "binout0000",
+          "owner": "binout0000",
+          "domain": "global",
+          "quantity": "sliding_interface_energy",
+          "entity_ids": null,
+          "states": 1000,
+          "samples": 1000,
+          "nonzero_by_curve": [
+            967
+          ],
+          "history_job": "a764457a6b7f448683450db406465693",
+          "database_job": "061c5b98179f4961ac864698dd551415",
+          "native_jobs": [
+            "173348d8535c44ab981bfad7519957b2"
+          ],
+          "history_csv_sha256": [
+            "d59bdd3e8dca978be0b661b358c69eb8daca2cfc611a7bf7b42208a808c8128d"
+          ],
+          "native_csv_sha256": [
+            "11bc8d83c61d37da975504693868b51f815e086b7814891d4e73e11f7eebc287"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        }
+      ]
+    },
+    {
+      "version": "4.13",
+      "file_version": "4.13.0.1",
+      "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "profile": "full",
+      "requests": [
+        {
+          "source": "bolt",
+          "requested": "binout0007",
+          "owner": "binout0000",
+          "domain": "part",
+          "quantity": "kinetic_energy",
+          "entity_ids": [
+            120,
+            20,
+            310,
+            10
+          ],
+          "states": 1000,
+          "samples": 4000,
+          "nonzero_by_curve": [
+            999,
+            966,
+            0,
+            967
+          ],
+          "history_job": "2a8b99d5c6764e3db00d9525fc98f87d",
+          "database_job": "9d96a83cac9b4e779cec54649d1c7452",
+          "native_jobs": [
+            "a22077358073476fa8fc045b6d977cf3"
+          ],
+          "history_csv_sha256": [
+            "0b77f14b45bddfa22e012be83cfd438f4406622cf02b5d33c10d5e06183b57ae",
+            "e31baffa350dcaa5a320ebbd6dd28a029363836b8866c291250f13b03af786e8",
+            "8824715b4d99f9f17a9568b0925fddd76bf81250955695394e25bd04c0034d3a",
+            "adf23d5530bb8f78cc1ce9f3da33ef40596e228b3d9b0fa9253acec40be40914"
+          ],
+          "native_csv_sha256": [
+            "cbe28066da6878ef399f93d9b3d42d9510f754d30ce538f434ec34f60fdb0544"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "bolt",
+          "requested": "binout0004",
+          "owner": "binout0000",
+          "domain": "global",
+          "quantity": "total_energy",
+          "entity_ids": null,
+          "states": 1000,
+          "samples": 1000,
+          "nonzero_by_curve": [
+            1000
+          ],
+          "history_job": "bac6f3478f144190a50d83d0d35547f2",
+          "database_job": "43ac6ab348b3479696b72a3c93145ab0",
+          "native_jobs": [
+            "ec1f335cbb204cd581ce793218797005"
+          ],
+          "history_csv_sha256": [
+            "f3761f5c3a0ab0142efacd0ab41954f4f36895d5cbca731d682ac17aca3fdd04"
+          ],
+          "native_csv_sha256": [
+            "cfca5f8b736ada984575e6f80d8e80e5cb82a510ce6ee00defd0d572ce587ca1"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "bolt",
+          "requested": "binout0005",
+          "owner": "binout0000",
+          "domain": "part",
+          "quantity": "x_momentum",
+          "entity_ids": [
+            20,
+            100
+          ],
+          "states": 1000,
+          "samples": 2000,
+          "nonzero_by_curve": [
+            966,
+            999
+          ],
+          "history_job": "a7a3dde08698443983c89593df4d04b2",
+          "database_job": "0522fa1db3d341b4b3e97553624aab00",
+          "native_jobs": [
+            "b488b541d5b94d9293d6b031d460e068"
+          ],
+          "history_csv_sha256": [
+            "a54debd3217558dce4256586f8539bb664054d013eb47a4e1153a5f9a4a9d767",
+            "aceb0938915efb02196a09005a86c4567ce9845ea3d282f391bd49a24a21fff7"
+          ],
+          "native_csv_sha256": [
+            "0b3dedc627e832cef049e46b7397fa452feb1e492d356f8828cdb36fac3f3550"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "bolt",
+          "requested": "binout0000",
+          "owner": "binout0000",
+          "domain": "global",
+          "quantity": "sliding_interface_energy",
+          "entity_ids": null,
+          "states": 1000,
+          "samples": 1000,
+          "nonzero_by_curve": [
+            967
+          ],
+          "history_job": "3a4d1a17e55b409ba323b5c05b5c4f0b",
+          "database_job": "25043faf7ec74951b72e84af4ca2ab2c",
+          "native_jobs": [
+            "b0baf9bc8afd4e67b7f2876aa784d7ac"
+          ],
+          "history_csv_sha256": [
+            "d59bdd3e8dca978be0b661b358c69eb8daca2cfc611a7bf7b42208a808c8128d"
+          ],
+          "native_csv_sha256": [
+            "11bc8d83c61d37da975504693868b51f815e086b7814891d4e73e11f7eebc287"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "plane",
+          "requested": "binout",
+          "owner": "binout",
+          "domain": "part",
+          "quantity": "kinetic_energy",
+          "entity_ids": [
+            4,
+            3
+          ],
+          "states": 138,
+          "samples": 276,
+          "nonzero_by_curve": [
+            138,
+            130
+          ],
+          "history_job": "8fed5c1f97c34cc0ab895487dd0abb1c",
+          "database_job": null,
+          "native_jobs": [
+            "e6ca37164c9442ee96f462fc63dbc4ce",
+            "f13d3e8432c74b56bde8b3505d110924"
+          ],
+          "history_csv_sha256": [
+            "aafc4c540a5f258afb55d3f7bed8b2f2ef19fe3c7a012b1c5cb83dd09d22e0ad",
+            "5b846162ef519ffc06a325d31fc5a67e25cba16b49bafdeddbbfff6d848c389b"
+          ],
+          "native_csv_sha256": [
+            "03de3756b4b8c8d44f533e03c8334c7e1d4aa64805f4884f4374f82278326d74",
+            "dbaf42274e5735fb027832667e373eb1639f5efd2863faea9fcf302b40a3bba3"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "plane",
+          "requested": "binout",
+          "owner": "binout",
+          "domain": "global",
+          "quantity": "total_energy",
+          "entity_ids": null,
+          "states": 138,
+          "samples": 138,
+          "nonzero_by_curve": [
+            138
+          ],
+          "history_job": "52804e6114c44ed383901e321f7acfbe",
+          "database_job": null,
+          "native_jobs": [
+            "5c4f2f66fef74125baf58d495abf1ee6"
+          ],
+          "history_csv_sha256": [
+            "669732425754a1b0b2801c106593f2f235df27a1e7be5340cd7e575a3478a902"
+          ],
+          "native_csv_sha256": [
+            "bf13aa856611341124fbbcb0a5cef9e3ac68064d15f820f99790287cd4f4006a"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        }
+      ]
+    },
+    {
+      "version": "4.14",
+      "file_version": "4.14.0.1",
+      "exe_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "profile": "compact",
+      "requests": [
+        {
+          "source": "bolt",
+          "requested": "binout0007",
+          "owner": "binout0000",
+          "domain": "part",
+          "quantity": "kinetic_energy",
+          "entity_ids": [
+            120,
+            20,
+            310,
+            10
+          ],
+          "states": 1000,
+          "samples": 4000,
+          "nonzero_by_curve": [
+            999,
+            966,
+            0,
+            967
+          ],
+          "history_job": "9257f6a6c1464d28bb92a7a141f2327a",
+          "database_job": "2e8f96471ba44f88b6163d71b2334756",
+          "native_jobs": [
+            "dbb0921c15694f37b44c6151b60037e1"
+          ],
+          "history_csv_sha256": [
+            "0b77f14b45bddfa22e012be83cfd438f4406622cf02b5d33c10d5e06183b57ae",
+            "e31baffa350dcaa5a320ebbd6dd28a029363836b8866c291250f13b03af786e8",
+            "8824715b4d99f9f17a9568b0925fddd76bf81250955695394e25bd04c0034d3a",
+            "adf23d5530bb8f78cc1ce9f3da33ef40596e228b3d9b0fa9253acec40be40914"
+          ],
+          "native_csv_sha256": [
+            "cbe28066da6878ef399f93d9b3d42d9510f754d30ce538f434ec34f60fdb0544"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "bolt",
+          "requested": "binout0004",
+          "owner": "binout0000",
+          "domain": "global",
+          "quantity": "total_energy",
+          "entity_ids": null,
+          "states": 1000,
+          "samples": 1000,
+          "nonzero_by_curve": [
+            1000
+          ],
+          "history_job": "4a358e18266c4aa6a9c52cb98d610830",
+          "database_job": "190d4e6947ff4c8384a82b48c9e55aa2",
+          "native_jobs": [
+            "17ebcdae2c8e49d48c58939dabf89ab7"
+          ],
+          "history_csv_sha256": [
+            "f3761f5c3a0ab0142efacd0ab41954f4f36895d5cbca731d682ac17aca3fdd04"
+          ],
+          "native_csv_sha256": [
+            "cfca5f8b736ada984575e6f80d8e80e5cb82a510ce6ee00defd0d572ce587ca1"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "bolt",
+          "requested": "binout0005",
+          "owner": "binout0000",
+          "domain": "part",
+          "quantity": "x_momentum",
+          "entity_ids": [
+            20,
+            100
+          ],
+          "states": 1000,
+          "samples": 2000,
+          "nonzero_by_curve": [
+            966,
+            999
+          ],
+          "history_job": "513d7397ec004d0bb35bc7917ead3535",
+          "database_job": "c9264e8864704f43998ef7685ccc993d",
+          "native_jobs": [
+            "d2468f01e835449ba3b97a5fc74043d2"
+          ],
+          "history_csv_sha256": [
+            "a54debd3217558dce4256586f8539bb664054d013eb47a4e1153a5f9a4a9d767",
+            "aceb0938915efb02196a09005a86c4567ce9845ea3d282f391bd49a24a21fff7"
+          ],
+          "native_csv_sha256": [
+            "0b3dedc627e832cef049e46b7397fa452feb1e492d356f8828cdb36fac3f3550"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "bolt",
+          "requested": "binout0000",
+          "owner": "binout0000",
+          "domain": "global",
+          "quantity": "sliding_interface_energy",
+          "entity_ids": null,
+          "states": 1000,
+          "samples": 1000,
+          "nonzero_by_curve": [
+            967
+          ],
+          "history_job": "54412c1406324a049d0b2d1d04d92854",
+          "database_job": "2e494ac56cc3461cbdd570909951d53c",
+          "native_jobs": [
+            "d218af776d444ec8b52ac9ddf3109459"
+          ],
+          "history_csv_sha256": [
+            "d59bdd3e8dca978be0b661b358c69eb8daca2cfc611a7bf7b42208a808c8128d"
+          ],
+          "native_csv_sha256": [
+            "11bc8d83c61d37da975504693868b51f815e086b7814891d4e73e11f7eebc287"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "plane",
+          "requested": "binout",
+          "owner": "binout",
+          "domain": "part",
+          "quantity": "kinetic_energy",
+          "entity_ids": [
+            4,
+            3
+          ],
+          "states": 138,
+          "samples": 276,
+          "nonzero_by_curve": [
+            138,
+            130
+          ],
+          "history_job": "f6db1b4a0ea24249af4439a073af1835",
+          "database_job": null,
+          "native_jobs": [
+            "96b0a4f48761409283a87f56ee02f176",
+            "74137eb45d5a4a9bbebea8f84ee91b07"
+          ],
+          "history_csv_sha256": [
+            "aafc4c540a5f258afb55d3f7bed8b2f2ef19fe3c7a012b1c5cb83dd09d22e0ad",
+            "5b846162ef519ffc06a325d31fc5a67e25cba16b49bafdeddbbfff6d848c389b"
+          ],
+          "native_csv_sha256": [
+            "03de3756b4b8c8d44f533e03c8334c7e1d4aa64805f4884f4374f82278326d74",
+            "dbaf42274e5735fb027832667e373eb1639f5efd2863faea9fcf302b40a3bba3"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        },
+        {
+          "source": "plane",
+          "requested": "binout",
+          "owner": "binout",
+          "domain": "global",
+          "quantity": "total_energy",
+          "entity_ids": null,
+          "states": 138,
+          "samples": 138,
+          "nonzero_by_curve": [
+            138
+          ],
+          "history_job": "1f7120eb1333467997694a4445b57a1d",
+          "database_job": null,
+          "native_jobs": [
+            "90a9d8ba07d7499f90a53b3d9726bd05"
+          ],
+          "history_csv_sha256": [
+            "669732425754a1b0b2801c106593f2f235df27a1e7be5340cd7e575a3478a902"
+          ],
+          "native_csv_sha256": [
+            "bf13aa856611341124fbbcb0a5cef9e3ac68064d15f820f99790287cd4f4006a"
+          ],
+          "max_abs_error": 0.0,
+          "max_time_error": 0.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2122 @@
+{
+  "schema": 1,
+  "source_url": "https://github.com/ansys/pydyna/blob/3286c93226b37541105d5cf385aca45f7ab67f29/tests/testfiles/initial/solution/test_elementary_transform.k",
+  "source_sha256": "c39fe5d5ab1da55f59dd242ac1575cc49e2d95c9b907e8e53d7512c17101a0ba",
+  "program_sha256": "81d7b1f36d974c681303d2a4107a99c71fa7922d0b0ef43edfd9f569e2288a8b",
+  "measured_source": {
+    "worktree_head": "82a17e5e5614b0d562a32cee0574d9772ae04c2a",
+    "working_tree_dirty": true,
+    "git_tree": "2dc1f2067d948216c345b564a636c87497673e0a",
+    "compatibility_probe_sha256": "ee24e398f0ffe833e82df8bf392ad6e409d242d4d6ddc9e314a0b38c3d5a1a2d",
+    "git_lf_sha256": {
+      "examples/workflows/solid_keyword_audit.py": "1ab9fc61f1f080210281efe75639f5ff191b3575f876b7d6590e6b389535e3cb",
+      "examples/workflows/reviewed_cfile.py": "4eef6d681ff7f100d73291fccf07e977966644e93314e6be631a221e61aac0d6",
+      "src/ls_prepost_mcp/gui_quality.py": "5b38b16cba0674fb6935cb808474e81f228e62bc89efb4dc6cf9594752b8071a",
+      "src/ls_prepost_mcp/model_target_tools.py": "94026183359e7edefcdfbe4bc2db1b6b3832677860403e21e66ac0d471781d2f",
+      "src/ls_prepost_mcp/domain/model/operations.py": "53ead8118a73f1ee2b3f060372aa2177c0af005a65bb2694a00a436ebb815974",
+      "src/ls_prepost_mcp/domain/model/quality.py": "d91c0982cadfcf0e920acc8706cb989751ddf09dea7a44778085014c803e2f6e",
+      "src/ls_prepost_mcp/programs.py": "b235eb5afeb6d100fe9b84a04e8ac911c7e57113e7565dcd9bc7724b71d7d99b"
+    }
+  },
+  "original_rejection": {
+    "job_id": "103dac5c4fb247c9a70d85de7c745567",
+    "input_sha256": "c39fe5d5ab1da55f59dd242ac1575cc49e2d95c9b907e8e53d7512c17101a0ba",
+    "file_version": "4.14.0.1",
+    "program_sha256": "81d7b1f36d974c681303d2a4107a99c71fa7922d0b0ef43edfd9f569e2288a8b",
+    "report_sha256": "b5b5abb91a04fec8d2b5c9c3ae82e9bf108d2f34163e26fc33a8d6407fed5a3c",
+    "command_log_sha256": "43fed73810ebc85767629ca70b6b72433d913dd6c515e932f74df30fd3f58bd2",
+    "manifest_sha256": "59d6c0f5c0656326fa161bade3ae843fad950186bb2c5d9ac1d04c1092b29bb9",
+    "exception_log_sha256": "aa60bf5b921172554f9d23a157352cf7a28ef4b2e38a696ec87462413e4e3448",
+    "status": "rejected",
+    "reason": "Different Keyword Check counts or details",
+    "source_tree": "214df4b036f7d3f5fbaf904336874adb82d32e5d"
+  },
+  "runs": [
+    {
+      "version": "4.13.0.1",
+      "profile": "full",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "run_kind": "mcp_audit",
+      "report_sha256": "6268c928efea74f9f4eea5df823e9d2d326cfc89cb3750b18b274255a226c391",
+      "cases": {
+        "clean": {
+          "job_id": "539c032fd3574c019ad1a673685feb61",
+          "prepared": "ff211704b618406bbcd02b8118330a1a",
+          "started_at": "2026-12-27T04:46:27.036787+00:00",
+          "finished_at": "2026-12-27T04:46:30.052146+00:00",
+          "process_id": 30332,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "c39fe5d5ab1da55f59dd242ac1575cc49e2d95c9b907e8e53d7512c17101a0ba",
+          "report_sha256": "5191d28919891077bceee99a61524f2d7f639defb706a02608ab89e3331cc34f",
+          "manifest_sha256": "5435e62c6fdb3364a47ccea45517c80bf80d7a773fc0fb9faf5794bfe5c1afaf",
+          "native_echo_sha256": "4d00daf2cc43bf1a450d80780edb7b07d420723816f3e9b7eb24027cb8b920fe",
+          "native_log_sha256": "c82507bf659c13fe5b2ee2be40a902e985579a1607a6ff8619184cd323ac8f14",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "unused": {
+          "job_id": "cb05bb35ad684df897497abb37d064f0",
+          "prepared": "5891218f57834fbbaa76a17621fdc12d",
+          "started_at": "2026-12-27T04:46:31.016148+00:00",
+          "finished_at": "2026-12-27T04:46:32.907590+00:00",
+          "process_id": 35144,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 1,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 2,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "2e5e0c8b559cc0580acc66c6160f33b6bab86d306a804c10ade37951efe27aac",
+          "report_sha256": "b06d67de487ef775cf54891f20571c9e186473345066073e2088a0b7d46eae55",
+          "manifest_sha256": "6bb23d6bef8e2a336bf0c163900388ef0d0ca74978327c96851c3a5eedf30db4",
+          "native_echo_sha256": "5d83d0333f395a45615340dd6600b8d9559afc60d68cc3f7110b2851818f4493",
+          "native_log_sha256": "81412a73ea1293adaf3265cbf15b90ba5b4c7a8c5ad0364fd3c683bf3cb16f97",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [
+              901
+            ],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "missing_material": {
+          "job_id": "deff399d20604cf588818247b60114a8",
+          "prepared": "0da51e70ea5a440591c5e578b4aecca8",
+          "started_at": "2026-12-27T04:46:33.776312+00:00",
+          "finished_at": "2026-12-27T04:46:35.847369+00:00",
+          "process_id": 31532,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 24,
+            "error": 1,
+            "unref": 1,
+            "undefine": 1
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "34d47d7294c30d69eca954875b946cfc6aa99b9726dab68fc74bb5802c2915aa",
+          "report_sha256": "05d078a4de309499e76a6d8ac2f171847952e5ecb4f324e5ccd648d9ba15dde7",
+          "manifest_sha256": "3c636b7dcc6dd67ec44c4d9758bd45e998f8b511c70d0ca026d2156cb7d1dcad",
+          "native_echo_sha256": "af51a14fa8dc464624f3b71c349bcb09fdf0741f58f1cfc4decb284b5465faa8",
+          "native_log_sha256": "3b1f9c3080beed39d3c11a47b5b8ffa46ec352dba54482fabcaa722ac357cc44",
+          "log_warning_lines": 3,
+          "host": {
+            "ok": false,
+            "errors": [
+              "dangling_references"
+            ],
+            "unused_material_ids": [
+              1
+            ],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "duplicate_material": {
+          "job_id": "abeae1715c6a47be8af84497481a353d",
+          "prepared": "fddb970085af43a8bc049392ca10c807",
+          "started_at": "2026-12-27T04:46:35.912439+00:00",
+          "finished_at": "2026-12-27T04:46:38.049846+00:00",
+          "process_id": 27572,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "81c015d34da004cbf89db256ea867cb2b5ca2e805c9faf763c4ded3e85ad8b12",
+          "report_sha256": "5191d28919891077bceee99a61524f2d7f639defb706a02608ab89e3331cc34f",
+          "manifest_sha256": "c40421e5efef70fefb143f8abc6796f1645fb28f168dc64744056a138b9801aa",
+          "native_echo_sha256": "3b2c55a6c8a495fa232b8827a59819051e5d20bd75106cfbff339a7849afd8a3",
+          "native_log_sha256": "e191fb73b9384f9a8abad82550a4b925e17456d4a1ef4940bcdff18dacc04652",
+          "log_warning_lines": 2,
+          "host": {
+            "ok": false,
+            "errors": [
+              "duplicate_ids"
+            ],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "missing_node": {
+          "job_id": "3e0868ab89334db99b29d72428b2cf8c",
+          "prepared": "1b724c7d29c34453a7f340c5d6ef2e07",
+          "started_at": "2026-12-27T04:46:38.312786+00:00",
+          "finished_at": "2026-12-27T04:46:40.214599+00:00",
+          "process_id": 32764,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 1,
+            "undefine": 1
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+          "report_sha256": "e6bef055dc40b56504f5d4844fcdbd6d1863a30e2643fed1f2d4877c338c7c09",
+          "manifest_sha256": "e28f3a8e6500cbdf60834c3ce3aa7946eeeb38e717866a64fa0f9e1673e7ea0c",
+          "native_echo_sha256": "6a990d88a38d6816f05024390136204c37ef4c3a04c4bd1a32bb1dec58fefd19",
+          "native_log_sha256": "e30b2b46eaeda6c13060204f298102b0ca342eb756f2bebe18c1140d5d6691ca",
+          "log_warning_lines": 2,
+          "host": {
+            "ok": false,
+            "errors": [
+              "dangling_references",
+              "solids_with_undefined_nodes"
+            ],
+            "unused_material_ids": [],
+            "detached_node_ids": [
+              19
+            ],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 4,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "inverted": {
+          "job_id": "c16caf1fc34343f7ba5b63d1a4a68af6",
+          "prepared": "138cc22a6bc147a39f66f1187e55cc8a",
+          "started_at": "2026-12-27T04:46:40.285631+00:00",
+          "finished_at": "2026-12-27T04:46:44.014925+00:00",
+          "process_id": 34036,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 1,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "84e80cb2b70d6f72c60267078fec8b04a71fc59d98cf8611bc0c031c39c5bb76",
+          "report_sha256": "baffef4488086edd0dd5b14d603ced9c7dbe73b28b65d1221e67ca1225fb8c43",
+          "manifest_sha256": "d96828e8feb70617252fabd5ccf6f68ccb2b58c71d0800d42fafe538d2388281",
+          "native_echo_sha256": "80379dd9d32547d380ce336f997d12f8af5517483ebf5baba138f1bf44e15628",
+          "native_log_sha256": "b8bc1c2fc30415cdaa1042f5796291c49dd13d5bcef5e09ba2bb4490f2b44fc4",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": false,
+            "errors": [
+              "inverted_or_degenerate_hexahedra"
+            ],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": -64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "coincident": {
+          "job_id": "c880278307eb422590362bb7df1132c9",
+          "prepared": "456b8554543443f5b174c15b2f384641",
+          "started_at": "2026-12-27T04:46:44.082733+00:00",
+          "finished_at": "2026-12-27T04:46:46.692905+00:00",
+          "process_id": 15060,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 1,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 25,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "72e5c3f71ce04ec52ea526d32e1efe07d25acf00aa7615d1ecb400ee173d72ad",
+          "report_sha256": "ed840e44e9784b19e523ebf9f79045598fb30ef881cee1a41e20e8c917bd3970",
+          "manifest_sha256": "decd5eec604cf70a96a10d56863394f9f823e2baa9c784461faddcd5cca2ef21",
+          "native_echo_sha256": "afda3146a8e913b43422b536c66fa7018f5475ccec8520dd3aa2059e3a629ca2",
+          "native_log_sha256": "a93ecf26f3da47818e432b1d7c13ecba2f7a477f748d589c2374d90b3a15327e",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [],
+            "detached_node_ids": [
+              70
+            ],
+            "coincident_pairs": [
+              {
+                "a": 1,
+                "b": 70,
+                "distance": 0.0
+              }
+            ],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 25,
+            "elements": 5
+          }
+        },
+        "stretched": {
+          "job_id": "99acc93836b84c378574da4b87fb0386",
+          "prepared": "81abd7d773d94335b2d70c27be249a99",
+          "started_at": "2026-12-27T04:46:46.760384+00:00",
+          "finished_at": "2026-12-27T04:46:50.676975+00:00",
+          "process_id": 21636,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "2f738e0a192d6d276a4c5dd108b30d7c399f3df7dc4f4209d3ccdf87488d5cdc",
+          "report_sha256": "5191d28919891077bceee99a61524f2d7f639defb706a02608ab89e3331cc34f",
+          "manifest_sha256": "51713ce30fa23224ab7d66c108178e1ed1b8ba1c701cdb638baa2f5dc5415f3a",
+          "native_echo_sha256": "8418648f7cad3883774b6dee74cf2de1c5870107e0f7a64aea4ea0e84f422764",
+          "native_log_sha256": "74fb6384cf14da916098092316077eba20f80e1aa184dc4a725fc223b4b8ecd3",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [
+              5
+            ],
+            "maximum_aspect_ratio": 4.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        }
+      },
+      "capabilities": {
+        "policy": "primary",
+        "file_version": "4.13.0.1",
+        "fixed_file_version": "4.13.0.1",
+        "version_source": "file_version_resource",
+        "resource_conflict": false,
+        "runtime_verified": false
+      }
+    },
+    {
+      "version": "4.14.0.1",
+      "profile": "compact",
+      "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "run_kind": "mcp_audit",
+      "report_sha256": "44a6935361a0e7e708fa5e0b60408ca34ceed50eedfbb891b1cf43a1099b2c0e",
+      "cases": {
+        "clean": {
+          "job_id": "9d902e933fcc4b50b896d53e299174d5",
+          "prepared": "357c31e61bc04ad5ada34552875130a6",
+          "started_at": "2026-12-27T04:45:42.834522+00:00",
+          "finished_at": "2026-12-27T04:45:46.733312+00:00",
+          "process_id": 692,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "error": 0,
+            "warning": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1
+          },
+          "input_sha256": "c39fe5d5ab1da55f59dd242ac1575cc49e2d95c9b907e8e53d7512c17101a0ba",
+          "report_sha256": "b5b5abb91a04fec8d2b5c9c3ae82e9bf108d2f34163e26fc33a8d6407fed5a3c",
+          "manifest_sha256": "fe270861c3c6f4de6840a88090960b2b2b82f582a34f2f65da682a43a32946b4",
+          "native_echo_sha256": "a084f0d9aa8f7ea13e6ad44ee4f839db3f1f43b222fd25307df4ab9f9fb3066d",
+          "native_log_sha256": "ea87f7fcb7683ff2ea95b5046aa63e394d7f05d41658ef0657b7557934c2f0d4",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "unused": {
+          "job_id": "f8bf97cbf6ff45ed8ea1c5b18c3f5f20",
+          "prepared": "fd8bcb4c47ac433187a8b2707c39d205",
+          "started_at": "2026-12-27T04:45:46.805402+00:00",
+          "finished_at": "2026-12-27T04:45:50.709733+00:00",
+          "process_id": 7764,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "error": 0,
+            "warning": 0,
+            "unref": 1,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 2,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1
+          },
+          "input_sha256": "2e5e0c8b559cc0580acc66c6160f33b6bab86d306a804c10ade37951efe27aac",
+          "report_sha256": "4fe8bb65c9d9ab560a1ee61318cb865095eb601de62d0b51d6a6b2d0fbac52d5",
+          "manifest_sha256": "730189b67b63ab99838e17f8189ab569e9c315defafec545e41ca0c8b4706de5",
+          "native_echo_sha256": "37242707a9901bf447e8f1fea6a924068856f858cba2d39e6bc9c4fe0e49774a",
+          "native_log_sha256": "76b4684f4079d56e45f157230986c746c4c785f3688dcdc8d2045dc016bb1b29",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [
+              901
+            ],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "missing_material": {
+          "job_id": "2530ea1d251940f0a5d8f492cc94d456",
+          "prepared": "4bcf7812a9814545895e3215df6d361d",
+          "started_at": "2026-12-27T04:45:50.785213+00:00",
+          "finished_at": "2026-12-27T04:45:54.697734+00:00",
+          "process_id": 35072,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "error": 0,
+            "warning": 24,
+            "unref": 1,
+            "undefine": 1
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1
+          },
+          "input_sha256": "34d47d7294c30d69eca954875b946cfc6aa99b9726dab68fc74bb5802c2915aa",
+          "report_sha256": "b8352df2953f72c09fd03b1f9b9dee71f9691a4c1298a967921efddb49f3e5b0",
+          "manifest_sha256": "66aad3f0dc41fa964e058f2b7ae382121f0bd291f36668c0c47c46dbdd709665",
+          "native_echo_sha256": "a2d5314fac3a597f68390c63d9b558bb351565b6420147b408671f5020ae3354",
+          "native_log_sha256": "bc2bb187a6985a1b47e085abca6f027ad628f96c66d92c3ffab15fa489434ebe",
+          "log_warning_lines": 3,
+          "host": {
+            "ok": false,
+            "errors": [
+              "dangling_references"
+            ],
+            "unused_material_ids": [
+              1
+            ],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "duplicate_material": {
+          "job_id": "0efe1a97065e49b7bca999ea12720049",
+          "prepared": "afc86876101a4c7685f5f9288f8a19be",
+          "started_at": "2026-12-27T04:45:54.771007+00:00",
+          "finished_at": "2026-12-27T04:45:58.610782+00:00",
+          "process_id": 34948,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "error": 0,
+            "warning": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1
+          },
+          "input_sha256": "81c015d34da004cbf89db256ea867cb2b5ca2e805c9faf763c4ded3e85ad8b12",
+          "report_sha256": "b5b5abb91a04fec8d2b5c9c3ae82e9bf108d2f34163e26fc33a8d6407fed5a3c",
+          "manifest_sha256": "2005631be000ea297e99ca2b7c77da48a56b004f3662fab718081e9c4db3fd89",
+          "native_echo_sha256": "e2c2e123cdd9d42cdd744cc5bce6b62415d7835ee0f9f03eddb78c34388363f1",
+          "native_log_sha256": "02030dd5b969b869a3faf539ba83d335eeaa69d071328500a3784f3efcbdd23e",
+          "log_warning_lines": 2,
+          "host": {
+            "ok": false,
+            "errors": [
+              "duplicate_ids"
+            ],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "missing_node": {
+          "job_id": "194bc23a4fec4cd381652be4a0589b30",
+          "prepared": "9bfe8a54ce3d4f8a99273d6952ad2d12",
+          "started_at": "2026-12-27T04:45:58.678119+00:00",
+          "finished_at": "2026-12-27T04:46:02.515200+00:00",
+          "process_id": 29948,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "error": 0,
+            "warning": 0,
+            "unref": 1,
+            "undefine": 1
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1
+          },
+          "input_sha256": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+          "report_sha256": "b6aa9bf4df1f445b8300bec8f73c7c83619b41fddcb4f89e8355cb105ab4a5cb",
+          "manifest_sha256": "00e77fe8813efce59b95f24fba36be2093b18897571b9852b33f5db9b97dbd43",
+          "native_echo_sha256": "c3a27c9fd4d60772ad2968baf313552a95e82ca8277a4c4fe38b2e09130a0fef",
+          "native_log_sha256": "e35285aa28ad9603bb04a8202daa85bd612e06aa4a318c824fcb0c6b9424f04b",
+          "log_warning_lines": 2,
+          "host": {
+            "ok": false,
+            "errors": [
+              "dangling_references",
+              "solids_with_undefined_nodes"
+            ],
+            "unused_material_ids": [],
+            "detached_node_ids": [
+              19
+            ],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 4,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "inverted": {
+          "job_id": "67b54877e914483ba5f4c9b54f9d77b3",
+          "prepared": "8b14c9ef01ee4eeea5dcda0779ffb1ec",
+          "started_at": "2026-12-27T04:46:02.587764+00:00",
+          "finished_at": "2026-12-27T04:46:06.403259+00:00",
+          "process_id": 23340,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "error": 0,
+            "warning": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1
+          },
+          "input_sha256": "84e80cb2b70d6f72c60267078fec8b04a71fc59d98cf8611bc0c031c39c5bb76",
+          "report_sha256": "b5b5abb91a04fec8d2b5c9c3ae82e9bf108d2f34163e26fc33a8d6407fed5a3c",
+          "manifest_sha256": "56947229070fe7a48c4345982d94d244dbaaed91d14f512ab59b31ce0018d4fe",
+          "native_echo_sha256": "44d5cb103f316d3c878b04748e8ed85d5b75510e2de3a249cccaaa2608c2f082",
+          "native_log_sha256": "2c0d713b7117c65a1b1d8856a2e03175dfe4816c8a5547dd1792a4aea5997f88",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": false,
+            "errors": [
+              "inverted_or_degenerate_hexahedra"
+            ],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": -64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "coincident": {
+          "job_id": "9804b700850744ba90c259d6f30d123b",
+          "prepared": "ac981522368a4f0497ad75f011e0ba0d",
+          "started_at": "2026-12-27T04:46:06.476463+00:00",
+          "finished_at": "2026-12-27T04:46:10.571636+00:00",
+          "process_id": 29996,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "error": 0,
+            "warning": 0,
+            "unref": 1,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 25,
+            "PART": 1,
+            "SECTION": 1
+          },
+          "input_sha256": "72e5c3f71ce04ec52ea526d32e1efe07d25acf00aa7615d1ecb400ee173d72ad",
+          "report_sha256": "910c1acd8ac1c9a5a6dfef6516bd53cca33773cb5ef8817460bf034c05bf826e",
+          "manifest_sha256": "3d8012bab6d568a8601f26869f7dd0fb03a2298c8ad46f71d7747397c91cacd3",
+          "native_echo_sha256": "5c80279bdc20c419a2eeb4fca1deb948888fcfde9ae288effb3520280bfdfa27",
+          "native_log_sha256": "2fa8eaa8e2927ae4a56930c4685e4a6bf566a4541bf31e90419d1e257b9def5a",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [],
+            "detached_node_ids": [
+              70
+            ],
+            "coincident_pairs": [
+              {
+                "a": 1,
+                "b": 70,
+                "distance": 0.0
+              }
+            ],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 25,
+            "elements": 5
+          }
+        },
+        "stretched": {
+          "job_id": "2df769f5164740aaa03368e28bea3619",
+          "prepared": "79a5b1a23f9c4d1fb92265a77eb07870",
+          "started_at": "2026-12-27T04:46:10.614427+00:00",
+          "finished_at": "2026-12-27T04:46:13.839012+00:00",
+          "process_id": 3744,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "error": 0,
+            "warning": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1
+          },
+          "input_sha256": "2f738e0a192d6d276a4c5dd108b30d7c399f3df7dc4f4209d3ccdf87488d5cdc",
+          "report_sha256": "b5b5abb91a04fec8d2b5c9c3ae82e9bf108d2f34163e26fc33a8d6407fed5a3c",
+          "manifest_sha256": "d641a7650c04ab47ab65aa524f69fa86faa924ce47b6e7fea8dfb760e07ae05c",
+          "native_echo_sha256": "a6c38b3a28bcd24eddf7b30953edf6afe6a532d44004f3ae898398ebd6b57e70",
+          "native_log_sha256": "1aa850268e77d8295ae35907a60f24679cf524997f9c618a84aade4fa6840eb9",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [
+              5
+            ],
+            "maximum_aspect_ratio": 4.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        }
+      },
+      "capabilities": {
+        "policy": "best_effort",
+        "file_version": "4.14.0.1",
+        "fixed_file_version": "4.14.0.1",
+        "version_source": "file_version_resource",
+        "resource_conflict": false,
+        "runtime_verified": false
+      }
+    },
+    {
+      "version": "4.10.0.1",
+      "profile": "full",
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "run_kind": "compatibility_probe",
+      "report_sha256": "d630d4ad14cf69fbc0b4ad9668c3552288939f17341bb0fc18c45e17d9503322",
+      "cases": {
+        "clean": {
+          "job_id": "50f92f7147df4bc78a609375a3e790bb",
+          "prepared": "20ddd44aac0a4622a7aae5c086db1866",
+          "started_at": "2026-12-27T04:47:34.569412+00:00",
+          "finished_at": "2026-12-27T04:47:37.256647+00:00",
+          "process_id": 23332,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "c39fe5d5ab1da55f59dd242ac1575cc49e2d95c9b907e8e53d7512c17101a0ba",
+          "report_sha256": "5191d28919891077bceee99a61524f2d7f639defb706a02608ab89e3331cc34f",
+          "manifest_sha256": "3b5edb7927b88f0eebc0c5cb9a80b3b65ba0380ed612522e36f6bb6cc2c54262",
+          "native_echo_sha256": "040dda358fbccce2ff9d299a4c4839c860c88e3f8b1da9392e28a108da76f00e",
+          "native_log_sha256": "ec5410e5d632623c411886c8061b0a5f711207056679446198a1ca518651ddfe",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "unused": {
+          "job_id": "673e6add725d40a390fff49a3982a395",
+          "prepared": "7ef75ed831e04c3c9fb8a7caf20c1fcc",
+          "started_at": "2026-12-27T04:47:44.120835+00:00",
+          "finished_at": "2026-12-27T04:47:48.582356+00:00",
+          "process_id": 35672,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 1,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 2,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "2e5e0c8b559cc0580acc66c6160f33b6bab86d306a804c10ade37951efe27aac",
+          "report_sha256": "b06d67de487ef775cf54891f20571c9e186473345066073e2088a0b7d46eae55",
+          "manifest_sha256": "52fb2f261cbffc6e1a0a0c643e94a1a0826df64f4ab74b432318f74eaaa9e265",
+          "native_echo_sha256": "82719a0cc38e6463597623c6dadf574c398b702537d1e89963867da030293df1",
+          "native_log_sha256": "71fc4aa3d9794f7ca2fa39e667bedf477c53aa900ce9104b06be55c714c73960",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [
+              901
+            ],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "missing_material": {
+          "job_id": "5dd5cf60c9e443499af8734fb6b65854",
+          "prepared": "3465e416dac645cfa3361c10902ae571",
+          "started_at": "2026-12-27T04:47:49.071977+00:00",
+          "finished_at": "2026-12-27T04:47:53.009885+00:00",
+          "process_id": 30000,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 24,
+            "error": 1,
+            "unref": 1,
+            "undefine": 1
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "34d47d7294c30d69eca954875b946cfc6aa99b9726dab68fc74bb5802c2915aa",
+          "report_sha256": "05d078a4de309499e76a6d8ac2f171847952e5ecb4f324e5ccd648d9ba15dde7",
+          "manifest_sha256": "e6f4095f9a152b005514fda8080e404836f508ed48b70a74d5e0e14535dc7523",
+          "native_echo_sha256": "8ce7b769c99b9232170cc706ccd5bfdbf3a81b4614372670c61490efa52de7f8",
+          "native_log_sha256": "8db7a11f6af734b4c3773be2bf31bd34bf8b1af1ba621d1257a9d5fb4a21fe4f",
+          "log_warning_lines": 3,
+          "host": {
+            "ok": false,
+            "errors": [
+              "dangling_references"
+            ],
+            "unused_material_ids": [
+              1
+            ],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "duplicate_material": {
+          "job_id": "c0c9710db4a94090861a8ce5c84e786b",
+          "prepared": "2bc487f6664a4aa08f43da1621ccba91",
+          "started_at": "2026-12-27T04:47:53.253878+00:00",
+          "finished_at": "2026-12-27T04:47:57.002685+00:00",
+          "process_id": 28404,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "81c015d34da004cbf89db256ea867cb2b5ca2e805c9faf763c4ded3e85ad8b12",
+          "report_sha256": "5191d28919891077bceee99a61524f2d7f639defb706a02608ab89e3331cc34f",
+          "manifest_sha256": "52adbd9ad13aab66a1cd7090d5169ab574c4a53c13bcf203b997dc9d7c5658c1",
+          "native_echo_sha256": "ae72e1120cad41c2c1f34fb6e60a5fd7d2a2752fcd3e05078edf4d681fd3e426",
+          "native_log_sha256": "e12c0985c854c88248de6da7475f62c745b985d17942721cb21df2d33a230832",
+          "log_warning_lines": 2,
+          "host": {
+            "ok": false,
+            "errors": [
+              "duplicate_ids"
+            ],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "missing_node": {
+          "job_id": "1a5c00bc48744fc19e978023f84c775d",
+          "prepared": "c413c46d609743afa453ccd9f2ce5c4e",
+          "started_at": "2026-12-27T04:47:57.339444+00:00",
+          "finished_at": "2026-12-27T04:48:00.528871+00:00",
+          "process_id": 35528,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 1,
+            "unref": 1,
+            "undefine": 1
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+          "report_sha256": "71fda4fbf0f93fb3e5c37368950ee36d2db7f2782bc924b3809645cc09babd56",
+          "manifest_sha256": "3cac81f817d31a2cd1260c13c219fde413271b5474c900ac2c1f26d1204d8531",
+          "native_echo_sha256": "5605f267484b2f7570c5fc49c8ee59dd06b6395a6ede137ce346901b78751a42",
+          "native_log_sha256": "0b2aca6c11a4388f4a9e34322eb021293209611763c5078ece46047c34925a77",
+          "log_warning_lines": 2,
+          "host": {
+            "ok": false,
+            "errors": [
+              "dangling_references",
+              "solids_with_undefined_nodes"
+            ],
+            "unused_material_ids": [],
+            "detached_node_ids": [
+              19
+            ],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 4,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "inverted": {
+          "job_id": "9c662dd357ca4f1a9da1c518250bf134",
+          "prepared": "e71c7ee4be444dbf8551fb1a0235bd0e",
+          "started_at": "2026-12-27T04:48:01.050724+00:00",
+          "finished_at": "2026-12-27T04:48:04.601375+00:00",
+          "process_id": 34556,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 1,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "84e80cb2b70d6f72c60267078fec8b04a71fc59d98cf8611bc0c031c39c5bb76",
+          "report_sha256": "baffef4488086edd0dd5b14d603ced9c7dbe73b28b65d1221e67ca1225fb8c43",
+          "manifest_sha256": "40b3733738324bdcad314fa401c210774a67153a2b5f56c6449fb35f62aa235d",
+          "native_echo_sha256": "d798d90dc06ec58e9f05dad369769518eda2cd42ad48684fb8ffa491822cdd66",
+          "native_log_sha256": "4ce9362cfe180f74158fdcf0eedecae7a525a58f597618544355dff3773ce024",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": false,
+            "errors": [
+              "inverted_or_degenerate_hexahedra"
+            ],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": -64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "coincident": {
+          "job_id": "c6c6f18d7eee4412b15e0e34478d6c1c",
+          "prepared": "4495f09ae5ad465bad1cd1c0a83910aa",
+          "started_at": "2026-12-27T04:48:04.690609+00:00",
+          "finished_at": "2026-12-27T04:48:08.826953+00:00",
+          "process_id": 14788,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 1,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 25,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "72e5c3f71ce04ec52ea526d32e1efe07d25acf00aa7615d1ecb400ee173d72ad",
+          "report_sha256": "ed840e44e9784b19e523ebf9f79045598fb30ef881cee1a41e20e8c917bd3970",
+          "manifest_sha256": "dc5f29735a9a0da6f2d5155e71f19cff2fdce93ef1aba4a1879def6004052955",
+          "native_echo_sha256": "1534c7f963c4588aeea8d7f0d757a6d1096f3fa7051f4159c0c39887097222c6",
+          "native_log_sha256": "d0c49ed25ac909b833c148b154dc6688f7de37e6d5a3d19260c735ebba2d1616",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [],
+            "detached_node_ids": [
+              70
+            ],
+            "coincident_pairs": [
+              {
+                "a": 1,
+                "b": 70,
+                "distance": 0.0
+              }
+            ],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 25,
+            "elements": 5
+          }
+        },
+        "stretched": {
+          "job_id": "9bf315ea7c9c4f39a885631a55efe88a",
+          "prepared": "62ef2a5cfb9c48e381836c22bedbb4b5",
+          "started_at": "2026-12-27T04:48:09.129717+00:00",
+          "finished_at": "2026-12-27T04:48:12.942019+00:00",
+          "process_id": 29760,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "2f738e0a192d6d276a4c5dd108b30d7c399f3df7dc4f4209d3ccdf87488d5cdc",
+          "report_sha256": "5191d28919891077bceee99a61524f2d7f639defb706a02608ab89e3331cc34f",
+          "manifest_sha256": "68a7451da5268e24dd1be573acaa77415158e937391db5d6e73833dd57acd5fa",
+          "native_echo_sha256": "effe592f9d34737b0078c9e9ace114efe58e111a58ecebed0ea4cdd3dd4ac582",
+          "native_log_sha256": "8739e79d04ba09598e37eba6e451cb05b62c0da7feca33660422e9dc4f964143",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [
+              5
+            ],
+            "maximum_aspect_ratio": 4.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        }
+      },
+      "capabilities": {
+        "policy": "regression_subset",
+        "file_version": "4.10.0.1",
+        "fixed_file_version": "4.9.0.1",
+        "version_source": "file_version_resource",
+        "resource_conflict": true,
+        "runtime_verified": false
+      }
+    },
+    {
+      "version": "4.11.0.1",
+      "profile": "compact",
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "run_kind": "compatibility_probe",
+      "report_sha256": "2de3df955dcab620a067ec7615c44380f8fc2599abb292185eb980406d0cdcac",
+      "cases": {
+        "clean": {
+          "job_id": "f3bc23b96a674f0b9f1af997987b3d91",
+          "prepared": "287952492ae34bfa96bcc7a7bc0f9f29",
+          "started_at": "2026-12-27T04:48:33.769867+00:00",
+          "finished_at": "2026-12-27T04:48:36.169939+00:00",
+          "process_id": 34456,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "c39fe5d5ab1da55f59dd242ac1575cc49e2d95c9b907e8e53d7512c17101a0ba",
+          "report_sha256": "5191d28919891077bceee99a61524f2d7f639defb706a02608ab89e3331cc34f",
+          "manifest_sha256": "77463278b298d1f8250165ecbce7a8cde4e43e0a1bd46bb9f9380d34d54c4112",
+          "native_echo_sha256": "f17b83a6ca962f28902e46db5b9652c833629d81d9bff64608358e54146d254c",
+          "native_log_sha256": "9860558655ece018c0d988270af05e2e28ebb2d2cf69bb9a9c34b613e326aca3",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "unused": {
+          "job_id": "badb859de3044fd5896b93edca3ef2f3",
+          "prepared": "0c008d664c264d638c776e24cdfeb118",
+          "started_at": "2026-12-27T04:48:36.329629+00:00",
+          "finished_at": "2026-12-27T04:48:39.417357+00:00",
+          "process_id": 4320,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 1,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 2,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "2e5e0c8b559cc0580acc66c6160f33b6bab86d306a804c10ade37951efe27aac",
+          "report_sha256": "b06d67de487ef775cf54891f20571c9e186473345066073e2088a0b7d46eae55",
+          "manifest_sha256": "ad1a73979f8c7f82f3e7bffec1c34f996137faa701e0c0d3184934eb3aefafc2",
+          "native_echo_sha256": "afa21dd3a040c95d3e7b936be30a36408380acc00c4abceca71eeadf8930f76b",
+          "native_log_sha256": "ad27334842dad3fde024667e928ddac3c235cf975d3d6921dc07f5e00397b00d",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [
+              901
+            ],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "missing_material": {
+          "job_id": "b03e1ec6a060453da7a882084b94aa65",
+          "prepared": "abdc71a8beef46c6988263d79743ae8d",
+          "started_at": "2026-12-27T04:48:39.705197+00:00",
+          "finished_at": "2026-12-27T04:48:41.889526+00:00",
+          "process_id": 35184,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 24,
+            "error": 1,
+            "unref": 1,
+            "undefine": 1
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "34d47d7294c30d69eca954875b946cfc6aa99b9726dab68fc74bb5802c2915aa",
+          "report_sha256": "05d078a4de309499e76a6d8ac2f171847952e5ecb4f324e5ccd648d9ba15dde7",
+          "manifest_sha256": "60d5dd74887aab42bd21915351c3cffed44027f998ae6ba899e2ec1c4b659aae",
+          "native_echo_sha256": "5b2309cb9ed8f08fa21893d574bc3365f2e1841f62d3f15ba2e9e5f59fb7adc3",
+          "native_log_sha256": "026f30d4f2ae9c4957ff60ba9e7b22224c89935e240b3af652eb12d878543c5d",
+          "log_warning_lines": 3,
+          "host": {
+            "ok": false,
+            "errors": [
+              "dangling_references"
+            ],
+            "unused_material_ids": [
+              1
+            ],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "duplicate_material": {
+          "job_id": "1b79f15a7bd549eeb63c10650cfcc7c1",
+          "prepared": "1ee45288702746f49680dace9a2b1262",
+          "started_at": "2026-12-27T04:48:41.960685+00:00",
+          "finished_at": "2026-12-27T04:48:44.091075+00:00",
+          "process_id": 31964,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "81c015d34da004cbf89db256ea867cb2b5ca2e805c9faf763c4ded3e85ad8b12",
+          "report_sha256": "5191d28919891077bceee99a61524f2d7f639defb706a02608ab89e3331cc34f",
+          "manifest_sha256": "050de40abe254c9abef54d3e8923693bc6911935a537ccce10b2bf29daa06589",
+          "native_echo_sha256": "92e33ca9dd4439407348a441283d4e6e842711fd8114067a5653443daedf4a82",
+          "native_log_sha256": "95535d06d9a3ebce6aac04709e1e5642b6b4d2a717ef0cf1ef686e3c476740ec",
+          "log_warning_lines": 2,
+          "host": {
+            "ok": false,
+            "errors": [
+              "duplicate_ids"
+            ],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "missing_node": {
+          "job_id": "d17760d30e1f40cb9090802bff3a974e",
+          "prepared": "4f362dfd0dbd44a18d5b5497c765b734",
+          "started_at": "2026-12-27T04:48:44.166400+00:00",
+          "finished_at": "2026-12-27T04:48:47.644354+00:00",
+          "process_id": 2704,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 1,
+            "undefine": 1
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+          "report_sha256": "e6bef055dc40b56504f5d4844fcdbd6d1863a30e2643fed1f2d4877c338c7c09",
+          "manifest_sha256": "b7cedf5b74f41c9522c16b498c0a8e14286e834ba78bec276bd21d77f33b54ff",
+          "native_echo_sha256": "8af900daa9f6fb820055821d4fd6d8a7fd06871bfd614d6a97db5d81a5c1f3bb",
+          "native_log_sha256": "60c4d3c477ac29a71807545556721ba9839728227ece5b2dd98ca2743295e7f8",
+          "log_warning_lines": 2,
+          "host": {
+            "ok": false,
+            "errors": [
+              "dangling_references",
+              "solids_with_undefined_nodes"
+            ],
+            "unused_material_ids": [],
+            "detached_node_ids": [
+              19
+            ],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 4,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "inverted": {
+          "job_id": "60acfb908818412eb766f712bbdc78ba",
+          "prepared": "f6efdd73e5ad4686a7d29a758ec9b3fd",
+          "started_at": "2026-12-27T04:48:47.916323+00:00",
+          "finished_at": "2026-12-27T04:48:50.338656+00:00",
+          "process_id": 31984,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 1,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "84e80cb2b70d6f72c60267078fec8b04a71fc59d98cf8611bc0c031c39c5bb76",
+          "report_sha256": "baffef4488086edd0dd5b14d603ced9c7dbe73b28b65d1221e67ca1225fb8c43",
+          "manifest_sha256": "eb64b81b82cd2d9f260bedae44c3bddb76727202ed4720047e28c7099a55d685",
+          "native_echo_sha256": "853ad15019ed31009424dd841d4b779dccebb81ee83e455dda53c226c701b699",
+          "native_log_sha256": "c6df9ad4e3c1af9e5bf709759d27a7f53e55df2699907f6d09909719349b1e1d",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": false,
+            "errors": [
+              "inverted_or_degenerate_hexahedra"
+            ],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": -64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "coincident": {
+          "job_id": "7d1d7e6c0c164f0b8ecf822b416ab1ea",
+          "prepared": "080db2537e1c47cdba244378c934211a",
+          "started_at": "2026-12-27T04:48:50.524238+00:00",
+          "finished_at": "2026-12-27T04:48:53.239863+00:00",
+          "process_id": 30368,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 1,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 25,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "72e5c3f71ce04ec52ea526d32e1efe07d25acf00aa7615d1ecb400ee173d72ad",
+          "report_sha256": "ed840e44e9784b19e523ebf9f79045598fb30ef881cee1a41e20e8c917bd3970",
+          "manifest_sha256": "4106c80a093c9720de742125bb0ed40c130902745d7e080029619212af4a1941",
+          "native_echo_sha256": "4ebd4ec3240d3d97c95f8f902afa8decae775fc970664554ab4d9f8c8cec6c3b",
+          "native_log_sha256": "eade2d42fc0432fe1ecae2eebf32ef574b033a9d852f68203bf95a070a298d7f",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [],
+            "detached_node_ids": [
+              70
+            ],
+            "coincident_pairs": [
+              {
+                "a": 1,
+                "b": 70,
+                "distance": 0.0
+              }
+            ],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 25,
+            "elements": 5
+          }
+        },
+        "stretched": {
+          "job_id": "15188b74a1c64e39849c59e4ecc8fc76",
+          "prepared": "0fe151ef530a44ed9552527aa713d90e",
+          "started_at": "2026-12-27T04:48:53.436146+00:00",
+          "finished_at": "2026-12-27T04:48:56.464687+00:00",
+          "process_id": 26896,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "2f738e0a192d6d276a4c5dd108b30d7c399f3df7dc4f4209d3ccdf87488d5cdc",
+          "report_sha256": "5191d28919891077bceee99a61524f2d7f639defb706a02608ab89e3331cc34f",
+          "manifest_sha256": "3b8e2c958aedb3a3d545a75c92037ec24a09e367a38ef73d9c7cb4b1cb334ec4",
+          "native_echo_sha256": "8120a7c0a08d7995333fe297ea735498d63396ed6d0fcc258c2a16dbf00a9b49",
+          "native_log_sha256": "8fb1d3e8c737d875e1e3db0c747435060b2992cdf6e6d7afc198d8102c7fdc1a",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [
+              5
+            ],
+            "maximum_aspect_ratio": 4.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        }
+      },
+      "capabilities": {
+        "policy": "regression_subset",
+        "file_version": "4.11.0.1",
+        "fixed_file_version": "4.9.0.1",
+        "version_source": "file_version_resource",
+        "resource_conflict": true,
+        "runtime_verified": false
+      }
+    },
+    {
+      "version": "4.12.0.1",
+      "profile": "full",
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "run_kind": "compatibility_probe",
+      "report_sha256": "76e92b2131d463f15a4281717be5cb310b8aa44300828785520d84a99b44d913",
+      "cases": {
+        "clean": {
+          "job_id": "9cc91bffe43f45f49fd994b29d0351c6",
+          "prepared": "18c6ff0c232f435bb4d7813e1c77cee6",
+          "started_at": "2026-12-27T04:49:13.058249+00:00",
+          "finished_at": "2026-12-27T04:49:20.486335+00:00",
+          "process_id": 32884,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "c39fe5d5ab1da55f59dd242ac1575cc49e2d95c9b907e8e53d7512c17101a0ba",
+          "report_sha256": "5191d28919891077bceee99a61524f2d7f639defb706a02608ab89e3331cc34f",
+          "manifest_sha256": "a56dd73aee1d8dca581eb4376b0f0f713af223e0de95ebaa294b3ef7291196fb",
+          "native_echo_sha256": "b833b5ad387a9ce6d63b6ec38a825fd27af1d358131cde72528fa77b16cbf42e",
+          "native_log_sha256": "f45b9d141c7e46c189ba54fe8eaea2d04758cf5565a8a7342c7cb210a4b99d71",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "unused": {
+          "job_id": "bf50435190144ad5a8f676a34f59dcd3",
+          "prepared": "7daf411dcbcc49e8949e9a1eae10c5a8",
+          "started_at": "2026-12-27T04:49:20.611037+00:00",
+          "finished_at": "2026-12-27T04:49:22.584156+00:00",
+          "process_id": 2892,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 1,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 2,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "2e5e0c8b559cc0580acc66c6160f33b6bab86d306a804c10ade37951efe27aac",
+          "report_sha256": "b06d67de487ef775cf54891f20571c9e186473345066073e2088a0b7d46eae55",
+          "manifest_sha256": "bbf1aee363a40280ad624576268aa6ba972e681f11fa5d9483bb4ca42ab6a04c",
+          "native_echo_sha256": "6a6b570930a1ab3355f9d6a7508ea0b1c4e122a6d5c90896fcab386964535335",
+          "native_log_sha256": "da880202578ebfe4dcbacf475c32cfb8fe4e8e68d93d00378fbfb5562679a82a",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [
+              901
+            ],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "missing_material": {
+          "job_id": "745c7cfc4ea141f49fc32b8d4288c2d4",
+          "prepared": "b34d5129817f41fc803342b2e2e54a71",
+          "started_at": "2026-12-27T04:49:22.833541+00:00",
+          "finished_at": "2026-12-27T04:49:24.629866+00:00",
+          "process_id": 30768,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 24,
+            "error": 1,
+            "unref": 1,
+            "undefine": 1
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "34d47d7294c30d69eca954875b946cfc6aa99b9726dab68fc74bb5802c2915aa",
+          "report_sha256": "05d078a4de309499e76a6d8ac2f171847952e5ecb4f324e5ccd648d9ba15dde7",
+          "manifest_sha256": "bf95a58c52028b05c7e93e000851b41b2c8a6fdc71292c6c4152b8c425c4660e",
+          "native_echo_sha256": "85b3e84ef28dfc4c286be610d96fb2942539f65d03197f5fe12500c533fe07be",
+          "native_log_sha256": "9e102b31dddd6e5727a8a6129a9d3db74b4c2c6ecfefeeda3a9d58d9da093ddf",
+          "log_warning_lines": 3,
+          "host": {
+            "ok": false,
+            "errors": [
+              "dangling_references"
+            ],
+            "unused_material_ids": [
+              1
+            ],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "duplicate_material": {
+          "job_id": "84698c341059400791a7e775f77e6173",
+          "prepared": "c11ee6bfd5414b729ed0f5efa377efb6",
+          "started_at": "2026-12-27T04:49:24.703101+00:00",
+          "finished_at": "2026-12-27T04:49:26.609376+00:00",
+          "process_id": 30452,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "81c015d34da004cbf89db256ea867cb2b5ca2e805c9faf763c4ded3e85ad8b12",
+          "report_sha256": "5191d28919891077bceee99a61524f2d7f639defb706a02608ab89e3331cc34f",
+          "manifest_sha256": "e5906c5654a0ca84c9f942d7fe6e498b0b92217a153f8c188e9413dd79d52f16",
+          "native_echo_sha256": "e9fb800e7816dd06e55f983c6edb97d346492b0a36d9994f0300c71e1aa75de3",
+          "native_log_sha256": "e1246bec3403774ef0319ddd47df96007484bede8de33f145fde606483cfde0c",
+          "log_warning_lines": 2,
+          "host": {
+            "ok": false,
+            "errors": [
+              "duplicate_ids"
+            ],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "missing_node": {
+          "job_id": "cf41ba33b08a40978690d7e128639753",
+          "prepared": "681b13c6624e44148bbec556740c67f7",
+          "started_at": "2026-12-27T04:49:26.766529+00:00",
+          "finished_at": "2026-12-27T04:49:29.000649+00:00",
+          "process_id": 30564,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 1,
+            "unref": 1,
+            "undefine": 1
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+          "report_sha256": "71fda4fbf0f93fb3e5c37368950ee36d2db7f2782bc924b3809645cc09babd56",
+          "manifest_sha256": "823e53b9beb42050943429f5e674e94407d2234b501ca25828583603ce406271",
+          "native_echo_sha256": "22ecf22f92ea4cf9d6fb2a9a8e992685ff87a70960c131a98e521d01edabe02e",
+          "native_log_sha256": "eecf20beff94a1f7aaf92e8ce14a41f8ebf7f60b96d6416c0b3cc9c5a2e6f92e",
+          "log_warning_lines": 2,
+          "host": {
+            "ok": false,
+            "errors": [
+              "dangling_references",
+              "solids_with_undefined_nodes"
+            ],
+            "unused_material_ids": [],
+            "detached_node_ids": [
+              19
+            ],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 4,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "inverted": {
+          "job_id": "16abf3f23f094d26b58e1471be6051cb",
+          "prepared": "86ae9e5dfc83494b83f51f1d5b494ef0",
+          "started_at": "2026-12-27T04:49:29.102797+00:00",
+          "finished_at": "2026-12-27T04:49:31.155512+00:00",
+          "process_id": 28908,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 1,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "84e80cb2b70d6f72c60267078fec8b04a71fc59d98cf8611bc0c031c39c5bb76",
+          "report_sha256": "baffef4488086edd0dd5b14d603ced9c7dbe73b28b65d1221e67ca1225fb8c43",
+          "manifest_sha256": "b409a5d6dfe9534320695c84dd563502381232e52412714ce6e200cdb2e3895a",
+          "native_echo_sha256": "7ec667f14a9458059902f3d03557d55238b0580ae90f6d87358d7fe9632eb13c",
+          "native_log_sha256": "f30cb3495b6b4eec6a80dcc28fff2937e546e7fe66edecd421cfb869e84f489e",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": false,
+            "errors": [
+              "inverted_or_degenerate_hexahedra"
+            ],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": -64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        },
+        "coincident": {
+          "job_id": "461a5ca4290e4d7eb661f369a542e7fc",
+          "prepared": "e3173770d44d4810a6e9e06a1aae4df4",
+          "started_at": "2026-12-27T04:49:31.350350+00:00",
+          "finished_at": "2026-12-27T04:49:33.605790+00:00",
+          "process_id": 20528,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 1,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 25,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "72e5c3f71ce04ec52ea526d32e1efe07d25acf00aa7615d1ecb400ee173d72ad",
+          "report_sha256": "ed840e44e9784b19e523ebf9f79045598fb30ef881cee1a41e20e8c917bd3970",
+          "manifest_sha256": "c11f381d6f34633f6cdb49350ae1db86f5db697f69d648f49125d8da0adc974c",
+          "native_echo_sha256": "739a6a839355996c5f9fdfa2e978cc7d0c67b3757992969514d0eca0f111a2f6",
+          "native_log_sha256": "caafe2ffbba7d040ab5b5755601a43e2ae7b07903026c23f80b53f7599f0f54e",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [],
+            "detached_node_ids": [
+              70
+            ],
+            "coincident_pairs": [
+              {
+                "a": 1,
+                "b": 70,
+                "distance": 0.0
+              }
+            ],
+            "threshold_failed_ids": [],
+            "maximum_aspect_ratio": 1.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 25,
+            "elements": 5
+          }
+        },
+        "stretched": {
+          "job_id": "e27d302f3dc04ed98de07b75405cbd7c",
+          "prepared": "d82495902955441e894295f77fb5f98e",
+          "started_at": "2026-12-27T04:49:33.754520+00:00",
+          "finished_at": "2026-12-27T04:49:36.896719+00:00",
+          "process_id": 8664,
+          "engine_status": "unverified",
+          "returncode": 0,
+          "timed_out": false,
+          "graphics": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "keyword_totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "keyword_categories": {
+            "ELEMENT": 5,
+            "KEYWORD": 1,
+            "MAT": 1,
+            "NODE": 24,
+            "PART": 1,
+            "SECTION": 1,
+            "TITLE": 1
+          },
+          "input_sha256": "2f738e0a192d6d276a4c5dd108b30d7c399f3df7dc4f4209d3ccdf87488d5cdc",
+          "report_sha256": "5191d28919891077bceee99a61524f2d7f639defb706a02608ab89e3331cc34f",
+          "manifest_sha256": "b9f6f6740cfba189560ca596147e0b6a8d16e564f7ddb0d7aff63a2d585a4a42",
+          "native_echo_sha256": "ddf27d4b761ec2cd9c9e05d3f6c45bdc3ede48d850de07794f9ea5cd4a20090a",
+          "native_log_sha256": "c54812374d41ac640913aa57ad0cc9a20a0b6f94ea64133f3fecdbc244c7666d",
+          "log_warning_lines": 0,
+          "host": {
+            "ok": true,
+            "errors": [],
+            "unused_material_ids": [],
+            "detached_node_ids": [],
+            "coincident_pairs": [],
+            "threshold_failed_ids": [
+              5
+            ],
+            "maximum_aspect_ratio": 4.0,
+            "minimum_signed_volume": 64.0,
+            "graded": 5,
+            "nodes": 24,
+            "elements": 5
+          }
+        }
+      },
+      "capabilities": {
+        "policy": "best_effort",
+        "file_version": "4.12.0.1",
+        "fixed_file_version": "4.12.0.1",
+        "version_source": "file_version_resource",
+        "resource_conflict": false,
+        "runtime_verified": false
+      }
+    }
+  ],
+  "solver_run": false,
+  "read_only": true,
+  "coincidence_tolerance": 1e-06,
+  "aspect_limit": 1.5
+}

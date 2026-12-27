@@ -8,8 +8,11 @@ import os
 import sqlite3
 import subprocess
 from collections import Counter
+from dataclasses import asdict
 from pathlib import Path
 
+from ls_prepost_mcp import knowledge_api, knowledge_commands
+from ls_prepost_mcp.knowledge_index import Document, _api_terms
 from tools.evaluate_knowledge import check_artifacts, compare_replays, evaluate, markdown_report
 from tools.native_regression import execution_identity
 
@@ -22,6 +25,7 @@ SETS = {
 }
 PRODUCT_PATHS = [
     "src/ls_prepost_mcp/knowledge_index.py", "src/ls_prepost_mcp/knowledge.py",
+    "src/ls_prepost_mcp/knowledge_commands.py", "src/ls_prepost_mcp/knowledge_api.py",
     "src/ls_prepost_mcp/automation/workflow_plans.py",
     "src/ls_prepost_mcp/knowledge_results.py", "src/ls_prepost_mcp/keyword_documentation.py",
     "src/ls_prepost_mcp/domain/model/keyword_docs.py", "src/ls_prepost_mcp/data/search_glossary.json",
@@ -64,10 +68,31 @@ def index_input_paths(root=ROOT):
     paths = ["src/ls_prepost_mcp/data/commands.tsv", "src/ls_prepost_mcp/native/commands.py",
              "docs/KNOWN_ISSUES.md", "docs/INSTALL.md", "src/ls_prepost_mcp/data/keyword_fieldless_review.json", "uv.lock"]
     paths += list(MODEL_RECIPE_INPUT_PATHS)
+    paths += list(knowledge_api.SOURCES)
+    paths += [relative for relative, _, _ in knowledge_commands.EXAMPLES]
     paths += [path.relative_to(root).as_posix() for folder, pattern in (
         ("examples/workflows", "*.json"), ("src/ls_prepost_mcp/native/recipes", "**/recipe.yaml"))
         for path in sorted((root / folder).glob(pattern))]
     return paths
+
+
+def _check_public_api_examples(db):
+    """Accept exactly the reviewed public call sites, including their search terms."""
+    examples = list(knowledge_api.documents(ROOT, Document))
+    if len(examples) != len(knowledge_api.EXAMPLES):
+        raise ValueError("A reviewed public API source changed or is missing")
+    expected = {}
+    for row in examples:
+        data = asdict(row)
+        key = sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode())
+        expected[key] = (*data.values(), sha256(row.text.encode()), " ".join(_api_terms(row.title + " " + row.text)))
+    observed = db.execute(
+        "SELECT d.*, s.terms FROM documents d LEFT JOIN search_terms s ON s.id=d.id "
+        "WHERE d.category='api' OR d.source_id=?", (knowledge_api.SOURCE_ID,)
+    ).fetchall()
+    if len(expected) != len(examples) or len(observed) != len(expected) or dict(
+            (key, tuple(values)) for key, *values in observed) != expected:
+        raise ValueError("Public API references must match the reviewed repository examples exactly")
 
 
 def index_metadata(path):
@@ -81,8 +106,7 @@ def index_metadata(path):
         if db.execute("SELECT count(*) FROM documents WHERE license NOT IN ('MIT','Apache-2.0')").fetchone()[0]:
             raise ValueError("Index contains a source outside the permitted public reference licenses")
         categories = dict(db.execute("SELECT category,count(*) FROM documents GROUP BY category"))
-        if categories.get("api", 0):
-            raise ValueError("Register and review a real public API source before changing this evidence scope")
+        _check_public_api_examples(db)
         text_rows, source_rows = [], []
         for ident, source, category, locator, title, version, license_, digest in db.execute(
             "SELECT id,source_id,category,locator,title,version,license,sha256 FROM documents ORDER BY source_id,locator,id"
@@ -114,6 +138,9 @@ def suite_markdown(evidence):
         api = [row for row in run["results"] if row["category"] == "api"]
         lines.append(f"| {key} | {record['role']} | {old['hits_at_3']}/{old['queries']} | "
                      f"{run['hits_at_3']}/{run['queries']} | {sum(row['hit_at_3'] for row in api)}/{len(api)} | 登记修订/索引有效 |")
+    if count := evidence["index"]["categories"].get("api", 0):
+        lines += ["", f"公开 API 索引含 {count} 条项目源码中的调用实例（source_example）。"
+                  "行号和版本哈希指向项目文件，不能据此断言厂商文档内容或本机版本可用性。"]
     lines += ["", "## 评分变化", "",
               "| 题集/题号 | 历史命中→当前命中 | 首个正确名次变化 | 稳定引用比较 | 有效性 |",
               "|---|---|---|---|---|"]
@@ -173,7 +200,7 @@ def refresh(index, build_report, destination):
             "tools/evaluate_knowledge.py", "tools/refresh_knowledge_evidence.py")],
         test_source_identity=[file_identity(path, revision) for path in (
             "tests/test_knowledge_evaluation_artifacts.py", "tests/test_knowledge_regular_word_families.py",
-            "tests/test_a10_current_replay_evidence.py")],
+            "tests/test_a10_current_replay_evidence.py", "tests/test_knowledge_api_examples.py")],
         index=index_info, historical_source=dict(path=history_path, revision=history["actual_git_revision"]),
         sets={})
     build_revision = build["actual_git_revision"]

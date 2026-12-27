@@ -162,7 +162,7 @@ class ProgramTools:
         script_parameters: dict | None = None,
         macro_pick_jobs: dict[str, str] | None = None,
     ) -> dict:
-        """Prepare command/cfile/SCL/application-Python or macro without execution. For language=macro select one *macro block with macro_name, bind literal parameters and optionally map (n/e/p) names to single-entity query_entities job IDs in macro_pick_jobs. These jobs require the same flat keyword model in batch. Review rendered_source, source.mac, bound.mac and the execution SHA256. Interactive picks are rejected. Dependencies {path,name} are frozen. Macro execution uses compiled cfile, not native Macro/Exec."""
+        """Prepare command/cfile/SCL/application-Python or macro without execution. For language=macro select one *macro block with macro_name, bind literal parameters and optionally map (n/e/p) names to single-entity query_entities job IDs in macro_pick_jobs. Use reference geometry on one flat keyword or d3plot family in batch. Review rendered_source, source.mac, bound.mac and the execution SHA256. Interactive picks are rejected. Dependencies {path,name} are frozen. Macro execution uses compiled cfile, not native Macro/Exec."""
         if language not in {*LANGUAGES, "macro"} or (code is None) == (path is None):
             raise ValueError("Choose command/cfile/scl/python/macro and exactly one of code/path")
         if language != "macro" and macro_name is not None:
@@ -204,7 +204,9 @@ class ProgramTools:
                 code, params, macro_name, bound_picks=macro_pick_jobs or ())
             if binding:
                 verify_domains(binding, native_macro)
-                native_macro["scope"] = ("Only query-bound IDs were checked against the input keyword. "
+                target = ("reference d3plot geometry only. Missing keyword links remain unverified"
+                          if binding["model"].get("source_kind") == "d3plot" else "the input keyword")
+                native_macro["scope"] = (f"Only query-bound IDs were checked against {target}. "
                                          "Compiled cfile, no native Macro/Exec or interactive picks.")
             language = "cfile"
         elif script_parameters is not None:
@@ -304,9 +306,9 @@ class ProgramTools:
         if binding:
             from .macro_picks import check_model
 
-            if session_id is not None or not model or file_type != "keyword":
-                raise ValueError("Macro pick jobs require their original keyword model in batch")
-            check_model(self.settings.input_path(model), binding["model"])
+            if session_id is not None or not model or file_type != binding["model"].get("source_kind", "keyword"):
+                raise ValueError("Macro pick jobs require their original model and file_type in batch")
+            check_model(self, self.settings.input_path(model), binding["model"])
         outputs, counts = output_contract(contract["outputs"]), count_contract(contract["expected_counts"])
         if capture_model:
             if any(item["name"] == "script-model.k" for item in outputs):
@@ -325,6 +327,8 @@ class ProgramTools:
                                     allow_owned_output_context=allow_owned_output_context)
         if file_type not in ("keyword", "d3plot"):
             raise ValueError("Unsupported input type")
+        if file_type == "d3plot" and any(re.fullmatch(r"d3plot\d+", item["name"], re.I) for item in outputs):
+            raise ValueError("Output cannot overlap a staged d3plot continuation")
         source = self.settings.input_path(model) if model else None
         if source and file_type == "keyword":
             self.settings.check_keyword_includes(source)
@@ -350,8 +354,9 @@ class ProgramTools:
             )
             manifest["inputs"] = before
             if binding:
-                check_model(source, binding["model"])
-                check_model(directory / "input_data", binding["model"], staged=True)
+                staged_model = directory / ("d3plot" if file_type == "d3plot" else "input_data")
+                check_model(self, source, binding["model"])
+                check_model(self, staged_model, binding["model"], staged=True)
                 manifest["macro_pick_binding"] = binding
             (directory / contract["program"]).write_bytes(content)
             write_dependencies(directory, captured)
@@ -422,8 +427,8 @@ class ProgramTools:
             if [fingerprint(p) for p in sources] != before:
                 raise RuntimeError("Original input changed during execution")
             if binding:
-                check_model(source, binding["model"])
-                check_model(directory / "input_data", binding["model"], staged=True)
+                check_model(self, source, binding["model"])
+                check_model(self, staged_model, binding["model"], staged=True)
             checked_dependencies(directory, contract)
             manifest.update(
                 status="succeeded" if outputs or counts else "completed_unverified",

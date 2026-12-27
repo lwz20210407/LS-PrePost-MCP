@@ -36,6 +36,7 @@ def parse_keyword_report(text):
         raise ValueError("Native keyword report is missing its complete envelope")
     totals = {}
     categories = []
+    seen = set()
     details = []
     for line in lines[1:-1]:
         total = re.fullmatch(r"total (warning|error|unref|undefine)\s+(\d+)", line, re.I)
@@ -45,26 +46,37 @@ def parse_keyword_report(text):
                 raise ValueError("Duplicate native keyword summary")
             totals[key] = int(total[2])
             continue
+        # 4.14 puts Error first. Bind to the column names, never to the
+        # historical positions. Keep the diagnostic headings in details.
         row = re.fullmatch(
-            r"\*(\S+)\s+\((\d+)\)\s+Warning\((\d+)\)\s+Error\((\d+)\)\s+Unreferenced\((\d+)\)\s+Undefine\((\d+)\)",
+            r"\*(\S+)\s+\((\d+)\)\s+(warning|error)\((\d+)\)\s+(warning|error)\((\d+)\)"
+            r"\s+Unreferenced\((\d+)\)\s+Undefine\((\d+)\)",
             line,
             re.I,
         )
         if row:
+            fields = {row[3].lower(): int(row[4]), row[5].lower(): int(row[6])}
+            if len(fields) != 2 or row[1].upper() in seen:
+                raise ValueError("Duplicate native keyword category or diagnostic column")
+            seen.add(row[1].upper())
             categories.append(
                 dict(
                     keyword=row[1],
                     count=int(row[2]),
-                    warning=int(row[3]),
-                    error=int(row[4]),
-                    unref=int(row[5]),
-                    undefine=int(row[6]),
+                    warning=fields["warning"],
+                    error=fields["error"],
+                    unref=int(row[7]),
+                    undefine=int(row[8]),
                 )
             )
+        elif re.match(r"\*\S+\s+\(", line):
+            raise ValueError("Malformed native keyword category")
         else:
             details.append(line)
     if set(totals) != {"warning", "error", "unref", "undefine"}:
         raise ValueError("Native keyword report is missing summary counts")
+    if any(sum(row[key] for row in categories) > total for key, total in totals.items()):
+        raise ValueError("Native keyword category counts exceed the summary")
     return dict(
         totals=totals,
         categories=categories,

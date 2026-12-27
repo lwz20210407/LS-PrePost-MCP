@@ -7,9 +7,27 @@ import numpy as np
 import pytest
 
 from ls_prepost_mcp.config import Settings
+from ls_prepost_mcp.core.native_log import native_errors
 from ls_prepost_mcp.jobs import check_artifact
 from ls_prepost_mcp.program_bundle import python_wrapper
 from ls_prepost_mcp.service import Service
+
+
+def test_history_variable_requires_integration_point_even_if_embedded_python_completed(tmp_path, monkeypatch):
+    """4.13 emitted this error twice, but wrote the completion marker and a JSON artifact."""
+    service = Service(Settings(tmp_path))
+    (tmp_path / "python-result.json").write_text('{"ok": true}', encoding="utf8")
+    error = "Error: historyvar needs ipt!"
+    echo = f"state 1\r\n{error}\r\nstate 22\r\n{error}\r\nScript file complete.scl parsed. no error found\r\n"
+    (tmp_path / "lspost.msg").write_bytes(echo.encode())
+    monkeypatch.setattr(service, "prepare_native_program", lambda *a, **kw: dict(job_id="p", data=dict(sha256="h")))
+    monkeypatch.setattr(service, "execute_native_program", lambda *a, **kw: dict(
+        status="succeeded", job_id="j", job_directory=str(tmp_path), data={"counts": {"states": 22}}))
+    result = service.run_script("python", 'dc.get_data("historyvar", type=dc.Type.SHELL, id=1, ist=1)')
+    assert result["status"] == "failed" and result["error"]["type"] == "NativeDiagnostics"
+    assert result["data"]["native_echo"]["errors"] == [error, error]
+    assert result["data"]["python_result"] == {"ok": True}
+    assert native_errors("title Error: historyvar needs ipt!\n$ Error: historyvar needs ipt!") == []
 
 
 def test_python_parameters_are_data_and_change_execution_identity(tmp_path):

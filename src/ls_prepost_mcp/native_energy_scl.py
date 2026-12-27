@@ -3,7 +3,19 @@
 from .native import commands as nc
 
 FIELDS = {
-    "glstat": ("kinetic_energy", "internal_energy", "total_energy", "external_work", "hourglass_energy"),
+    "glstat": (
+        "kinetic_energy",
+        "internal_energy",
+        "total_energy",
+        "external_work",
+        "hourglass_energy",
+        "sliding_energy",
+        "damping_energy",
+        "spring_and_damper_energy",
+        "eroded_kinetic_energy",
+        "eroded_internal_energy",
+        "eroded_hourglass_energy",
+    ),
     "matsum": (
         "kinetic_energy",
         "internal_energy",
@@ -12,6 +24,8 @@ FIELDS = {
         "eroded_internal_energy",
     ),
 }
+# LS-PrePost Scripting R11, SCLBinout GLSTAT. The shared reader normalizes these two names.
+GLSTAT_NAMES = {"sliding_energy": "SLIDING_INTERFACE_ENERGY", "damping_energy": "SYSTEM_DAMPING_ENERGY"}
 HEADER = ("branch", "entity_id", "component", "state", "time", "value")
 
 
@@ -49,8 +63,9 @@ def _branch(branch, spec):
     )
     lines += [f"ok=SCLBinoutReadFloatArray(h,{enum}_X,&t,&p);", fail]
     for key in spec.components:
+        token = GLSTAT_NAMES.get(key, key.upper()) if branch == "glstat" else key.upper()
         lines += [
-            f"ok=SCLBinoutReadFloatArray(h,{enum}_{key.upper()},&v,&p);",
+            f"ok=SCLBinoutReadFloatArray(h,{enum}_{token},&v,&p);",
             fail,
             "for(i=0;i<n;i=i+1){",
             f'fprintf(fp,"{branch},%d,{key},%d,%.17g,%.17g\\n",p.id,i+1,t[i],v[i]);',

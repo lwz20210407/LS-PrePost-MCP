@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import Field, StrictInt, model_validator
 
-from .contracts import Contract, Ids, Text
+from .contracts import SHA256, Contract, Ids, Text
 
 
 class ScriptOutput(Contract):
@@ -15,6 +15,7 @@ class ScriptOutput(Contract):
 class ScriptDependency(Contract):
     path: Text
     name: Text
+    sha256: SHA256 | None = None
 
 
 class ScriptRequest(Contract):
@@ -49,10 +50,8 @@ class ScriptRequest(Contract):
         if self.language == "macro":
             if self.initial_node_ids is not None or self.capture_model:
                 raise ValueError("Macro declares its own selections and output commands")
-            if self.macro_pick_jobs is not None and (
-                self.context != "batch" or not self.model or self.file_type != "keyword"
-            ):
-                raise ValueError("Macro pick jobs require their original keyword model in batch")
+            if self.macro_pick_jobs is not None and (self.context != "batch" or not self.model):
+                raise ValueError("Macro pick jobs require their original model in batch")
             return self
         if self.macro_name is not None or self.macro_pick_jobs is not None:
             raise ValueError("macro_name and macro_pick_jobs require macro source")

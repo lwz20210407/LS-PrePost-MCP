@@ -1,0 +1,426 @@
+{
+  "task": [
+    "P04",
+    "G03"
+  ],
+  "source": {
+    "worktree_head": "9ecfe010eb189c69a541de51ebced16958a925e3",
+    "working_tree_dirty": true,
+    "git_tree": "a43d556b028f4f181e9dd18acb2752bc9146ef31",
+    "lf_sha256": {
+      "examples/workflows/surface_sets.py": "49f580594010b74544c46cd39960f7ec8be7520c75ddca115e2e4cc33260c53f",
+      "examples/workflows/fixture_roundtrip.py": "7d293f952a785f8b66fb8588e276bea79d1340c8e251c12f7f833dc20fb05bf6",
+      "src/ls_prepost_mcp/entity_query.py": "76300dc7e3052149ad1bb1f9beab92cb0361fb87e4740988e5416d7082ad607a",
+      "src/ls_prepost_mcp/model_target_tools.py": "4309acf9fbf0d99128d945cc0eda9bb582a13f1dfdb61bb61e02ef57bb9cbc0f",
+      "src/ls_prepost_mcp/domain/model/geometry.py": "2e7a6ace8769d055ba48ebdce4999c354961cfaf2a06cacb75ac78017576ca04",
+      "src/ls_prepost_mcp/domain/model/operations.py": "53ead8118a73f1ee2b3f060372aa2177c0af005a65bb2694a00a436ebb815974",
+      "src/ls_prepost_mcp/domain/model/selectors.py": "ace36f0f4568fa896d6740a3fc0c7867480892d308095be6964bad70ae7e098b",
+      "src/ls_prepost_mcp/domain/model/sets.py": "c33e0b5380d014687e2156451bace38092be799be5686e2f47ce590725d34358"
+    }
+  },
+  "model": "026:mesh_dummy.k",
+  "assembly_transforms_applied": false,
+  "original_sha256": "33973d254e72eaff84ca0ec6d5117e4f2c9697f1562d4b628d985ad04f63330c",
+  "sets": {
+    "901": {
+      "kind": "node",
+      "count": 36,
+      "ordered_sha256": "bedaf44c60236220db759ff8bcc33e485c92d112e18b7742c23156b3fd5b1862"
+    },
+    "902": {
+      "kind": "solid",
+      "count": 30,
+      "ordered_sha256": "4dbc59e446a6f035ee5f2cc57f784b0f5c19020f4b5ba50c96fac891af602799"
+    },
+    "903": {
+      "kind": "part",
+      "count": 1,
+      "ordered_sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+    },
+    "904": {
+      "kind": "node",
+      "count": 6,
+      "ordered_sha256": "05168eb0f80e32c1d2d4ba641f38ffcfc8b941e11a4254329bfdf2d358dd72aa"
+    },
+    "905": {
+      "kind": "segment",
+      "count": 25,
+      "ordered_sha256": "7c2d2e299b43170081317d0331d1d1e09cc84ababc0d818e9f42164ce69b5fd9"
+    },
+    "906": {
+      "kind": "segment",
+      "count": 25,
+      "ordered_sha256": "7499ff03a093644a8376b911008086c5889003fff3d1191bc35776f14f76dd6f"
+    }
+  },
+  "element_connectivity_sha256": "ad13882a138e4b83722c4682ac203882f3eccedd948c07a1afde199f68c3c102",
+  "selectors": "Reference configuration only",
+  "checked_unique_top_faces": 25,
+  "correct_normals": 25,
+  "set_header_order": [
+    901,
+    902,
+    903,
+    904,
+    905,
+    906
+  ],
+  "runs": [
+    {
+      "profile": "full",
+      "native": {
+        "file_version": "4.13.0.1",
+        "executable_sha256_post_run": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+        "save_job": "60c58966384b4bb1aca8cb5dcd5e2974",
+        "raw_reopen": true,
+        "saved_sha256": "63cca84dd687a9486884a265b71943b73d8ab5ec2c450701ea70dd208e299ce1",
+        "export_sha256": "17f2f72dabeeb49bdd0ef03a2d3aab5a7375903734b93fd7b278fe3617b88f6f",
+        "counts": {
+          "nodes": 180,
+          "elements": 102,
+          "states": 1
+        },
+        "part_ids": [
+          1
+        ],
+        "processes": [
+          {
+            "job_id": "ae2c855a4b48455781d94091c8cb1770",
+            "manifest_sha256": "d9722bb45e1c47b1e6352426c56789a29701d6a0c0179d17c6f9cf8f6b1eb78b",
+            "input_sha256": "63cca84dd687a9486884a265b71943b73d8ab5ec2c450701ea70dd208e299ce1",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.18",
+            "phase": "before_save"
+          },
+          {
+            "job_id": "1c58c7a3d651430bbff68a47939091c6",
+            "manifest_sha256": "86bd0fc900ce2f9a8194ab189905235aee698f27aa671e5e83d9aed51a5c61ee",
+            "input_sha256": "63cca84dd687a9486884a265b71943b73d8ab5ec2c450701ea70dd208e299ce1",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.18",
+            "phase": "after_reopen"
+          },
+          {
+            "job_id": "d96dae84f5ac45c98722f0a3291db11b",
+            "manifest_sha256": "959def7a6c9a20e59a1657abd9b0aa15aff2a21350faa3ef54bb28ae276dea67",
+            "input_sha256": "63cca84dd687a9486884a265b71943b73d8ab5ec2c450701ea70dd208e299ce1",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.18",
+            "phase": "export"
+          }
+        ]
+      },
+      "report_sha256": "6984a09793ac95df260318247ecb3efb13e1af71833119425169f5d194d6323f",
+      "create_job": "266aa2b2a94d42d5ae0a6f8146feabc7",
+      "create_manifest_sha256": "c49aa1eab61b9ef9c795b5e3f34dcf78776a08d4f7e2814032fcfb3291d3e998",
+      "order_preserved": true,
+      "max_coordinate_error": 0.0,
+      "set_header_order": [
+        901,
+        904,
+        903,
+        905,
+        906,
+        902
+      ],
+      "selections": {
+        "901": {
+          "job_id": "c423d4bb3f554bc58bf9d2861d225777",
+          "count": 36,
+          "ordered_sha256": "bedaf44c60236220db759ff8bcc33e485c92d112e18b7742c23156b3fd5b1862",
+          "manifest_sha256": "51c31361f67ceb497df20bfa829ce8e9964b04e6ae138483a1e6171d46a07ebe"
+        },
+        "902": {
+          "job_id": "1768fbc945f648e8b8a74313f77f3ac0",
+          "count": 30,
+          "ordered_sha256": "4dbc59e446a6f035ee5f2cc57f784b0f5c19020f4b5ba50c96fac891af602799",
+          "manifest_sha256": "3cd6fa25086192b296ef75fd66711da4bebcb9e420c5efc18ad71c0f1aa69e79"
+        },
+        "903": {
+          "job_id": "d9aa5bb5f7eb4a018e00647c4ba79e61",
+          "count": 1,
+          "ordered_sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "manifest_sha256": "de34274528fcdef899bbd449baa84d00f39fd3954bb33aedf4e7c2d9e4c66659"
+        },
+        "904": {
+          "job_id": "ed23a034971140849a28c1844fd42087",
+          "count": 6,
+          "ordered_sha256": "05168eb0f80e32c1d2d4ba641f38ffcfc8b941e11a4254329bfdf2d358dd72aa",
+          "manifest_sha256": "3bdd64780848e9a1af20f33c3f371915534e08a87205e02c13d201a1f4532327"
+        }
+      },
+      "created": {
+        "901": {
+          "job_id": "0edfffbe512b4efe889708f7879feb68",
+          "count": 36,
+          "ordered_sha256": "bedaf44c60236220db759ff8bcc33e485c92d112e18b7742c23156b3fd5b1862",
+          "manifest_sha256": "1545e885d9d8f03d745ae517a6fc842176c0452b9632e0e68e18dfe78e5ab9c5"
+        },
+        "902": {
+          "job_id": "c66c0e85787e474a85d475d2e7bb6b28",
+          "count": 30,
+          "ordered_sha256": "4dbc59e446a6f035ee5f2cc57f784b0f5c19020f4b5ba50c96fac891af602799",
+          "manifest_sha256": "a258a548017a0a8463f77f08d5b87af02701022bf298ffefdc491f03fe44e350"
+        },
+        "903": {
+          "job_id": "a4af0cd177364d52b15f5c218a36fe85",
+          "count": 1,
+          "ordered_sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "manifest_sha256": "b45206ec0b4897428d61de7e930f5b38215030dde0a3b4de6cd73aa91c01cfdb"
+        },
+        "904": {
+          "job_id": "b156ee105b3141769b0dd13c7bfe910f",
+          "count": 6,
+          "ordered_sha256": "05168eb0f80e32c1d2d4ba641f38ffcfc8b941e11a4254329bfdf2d358dd72aa",
+          "manifest_sha256": "b1f3b3c1f34a796c4400f00cbfbd179d03141f4f00d436c5bb17466a0d33e05b"
+        },
+        "905": {
+          "job_id": "d95ee7da08c74b928b472ac4f37cf99f",
+          "count": 36,
+          "ordered_sha256": "bedaf44c60236220db759ff8bcc33e485c92d112e18b7742c23156b3fd5b1862",
+          "manifest_sha256": "4320ab82d9b398c39ffb7d00aaeb9e86c33666d25c8d2af42b8339021ca6516b"
+        },
+        "906": {
+          "job_id": "da151e1fb6284a549ea10bc93b82b398",
+          "count": 36,
+          "ordered_sha256": "bedaf44c60236220db759ff8bcc33e485c92d112e18b7742c23156b3fd5b1862",
+          "manifest_sha256": "54321c311cf12a81011b6ee07f635e7f1589f895a75d42b3ad34c76b7c146b3b"
+        }
+      },
+      "exported": {
+        "901": {
+          "job_id": "784f32c0276444d5aaf79753dded6eeb",
+          "count": 36,
+          "ordered_sha256": "bedaf44c60236220db759ff8bcc33e485c92d112e18b7742c23156b3fd5b1862",
+          "manifest_sha256": "6b72482bc50845de328a879f50c54bb65881f00e39e720840a201932090e280a"
+        },
+        "902": {
+          "job_id": "6a2ae545dcc54a97941c9376deaa9050",
+          "count": 30,
+          "ordered_sha256": "4dbc59e446a6f035ee5f2cc57f784b0f5c19020f4b5ba50c96fac891af602799",
+          "manifest_sha256": "75e5d7e587373e67084d8a5cea7701f4f51e1ee1bdf60914949766c386135d58"
+        },
+        "903": {
+          "job_id": "fc8cd9f4f79c45c2b4339daf341afe5d",
+          "count": 1,
+          "ordered_sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "manifest_sha256": "afe02462e112accd4de1a7d82881f72859732649dc90774ba4d8005d21bf31f9"
+        },
+        "904": {
+          "job_id": "a4eb6c532a804b1ab808952ad3d19252",
+          "count": 6,
+          "ordered_sha256": "05168eb0f80e32c1d2d4ba641f38ffcfc8b941e11a4254329bfdf2d358dd72aa",
+          "manifest_sha256": "580091949d4d4894ea3ee6f99dba3b720ef79f19924fbc32a717200a06e392ae"
+        },
+        "905": {
+          "job_id": "d546186d75e1410faa16e3de584d97cb",
+          "count": 36,
+          "ordered_sha256": "bedaf44c60236220db759ff8bcc33e485c92d112e18b7742c23156b3fd5b1862",
+          "manifest_sha256": "9aae99e77d02a62fb3132a183e865776a3f356aa6e50efe17994c59055291987"
+        },
+        "906": {
+          "job_id": "99524a38befd4a5587c3ec84b6274dae",
+          "count": 36,
+          "ordered_sha256": "bedaf44c60236220db759ff8bcc33e485c92d112e18b7742c23156b3fd5b1862",
+          "manifest_sha256": "81f73732f05ff170529806e44e70160dd464c331dfc7e0386c2a7df685c98f75"
+        }
+      }
+    },
+    {
+      "profile": "compact",
+      "native": {
+        "file_version": "4.14.0.1",
+        "executable_sha256_post_run": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+        "save_job": "4582f13af59a486f8281653b0485e0b1",
+        "raw_reopen": true,
+        "saved_sha256": "63cca84dd687a9486884a265b71943b73d8ab5ec2c450701ea70dd208e299ce1",
+        "export_sha256": "db690122afe73c7b48880b34e4fca5840e983f72fb5936747b1c02c88990f823",
+        "counts": {
+          "nodes": 180,
+          "elements": 102,
+          "states": 1
+        },
+        "part_ids": [
+          1
+        ],
+        "processes": [
+          {
+            "job_id": "41056849520649a9b79b9796265b76e8",
+            "manifest_sha256": "93327a2336dd3c5af900bba9b27826cdf18cc1dc8f3ddeef73ccdbbecce88b07",
+            "input_sha256": "63cca84dd687a9486884a265b71943b73d8ab5ec2c450701ea70dd208e299ce1",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.9",
+            "phase": "before_save"
+          },
+          {
+            "job_id": "b9b79da47c244826925387b7f1e03b6f",
+            "manifest_sha256": "1b650182e50258e32c32e392a0c2b3a3b8e312be7931eaa5931f66b01f5a7da9",
+            "input_sha256": "63cca84dd687a9486884a265b71943b73d8ab5ec2c450701ea70dd208e299ce1",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.9",
+            "phase": "after_reopen"
+          },
+          {
+            "job_id": "d31560a670714217be9d0d845ab61f94",
+            "manifest_sha256": "357e929394135b8f1532c33587653e11ab48e59a242daf8d1bc19447d4181e3a",
+            "input_sha256": "63cca84dd687a9486884a265b71943b73d8ab5ec2c450701ea70dd208e299ce1",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.9",
+            "phase": "export"
+          }
+        ]
+      },
+      "report_sha256": "60770df390d35c628a3e47149ade4c86ed2e409631086609af5ce03591de96c7",
+      "create_job": "4ec4893ba306402fb4a7b7216de751ea",
+      "create_manifest_sha256": "6dde0cdf5199a5dac6fcc23a636c6da6e15944da04ee76010ed2e5a9ca0a6329",
+      "order_preserved": true,
+      "max_coordinate_error": 0.0,
+      "set_header_order": [
+        901,
+        904,
+        903,
+        905,
+        906,
+        902
+      ],
+      "selections": {
+        "901": {
+          "job_id": "1468ea17c4f14d04a0141223531e9244",
+          "count": 36,
+          "ordered_sha256": "bedaf44c60236220db759ff8bcc33e485c92d112e18b7742c23156b3fd5b1862",
+          "manifest_sha256": "715b5f59c5aca7454cff7657d82b2950ffb64f67d1442798d3e3ab86fa80211f"
+        },
+        "902": {
+          "job_id": "7a6d1c7ca9f7498c88afb3bace6260e2",
+          "count": 30,
+          "ordered_sha256": "4dbc59e446a6f035ee5f2cc57f784b0f5c19020f4b5ba50c96fac891af602799",
+          "manifest_sha256": "ce818c9ffd5da46998f9bb649025dabd9239e513be87780e19d3ce095079b9c9"
+        },
+        "903": {
+          "job_id": "259bc33c5bbf49fbb016d58a5cdfc552",
+          "count": 1,
+          "ordered_sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "manifest_sha256": "d8e18a077747efdf9a49e930f8e9e7729597f9c94c37fe64e4c918d3ddf319cd"
+        },
+        "904": {
+          "job_id": "2cce45a4534746c3b1cc0601a26f8b1d",
+          "count": 6,
+          "ordered_sha256": "05168eb0f80e32c1d2d4ba641f38ffcfc8b941e11a4254329bfdf2d358dd72aa",
+          "manifest_sha256": "14d8929335174bd340c56d6ea8a311b50acdff497cc0e751e52ffecd704d804b"
+        }
+      },
+      "created": {
+        "901": {
+          "job_id": "4211c416439442dbbd954b121f021c87",
+          "count": 36,
+          "ordered_sha256": "bedaf44c60236220db759ff8bcc33e485c92d112e18b7742c23156b3fd5b1862",
+          "manifest_sha256": "a7f84436ddde0d07133a96e91079b11178e7f5a5e5ac796a0075d4d97af3ab06"
+        },
+        "902": {
+          "job_id": "cb4f5f9c68374d588efcd16f2747cb1e",
+          "count": 30,
+          "ordered_sha256": "4dbc59e446a6f035ee5f2cc57f784b0f5c19020f4b5ba50c96fac891af602799",
+          "manifest_sha256": "1b71a525e248d730afe4cbfcd1d6e1b9953f2a077e610673424a46591cdbc663"
+        },
+        "903": {
+          "job_id": "74fd929d9b9b47ecb3d7460f20ff13d4",
+          "count": 1,
+          "ordered_sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "manifest_sha256": "69bfcbd891cf251ade3e8cc34f00286c3f30500c105f3df5b5d51ed10254228d"
+        },
+        "904": {
+          "job_id": "52024b97103f497689139e6257757705",
+          "count": 6,
+          "ordered_sha256": "05168eb0f80e32c1d2d4ba641f38ffcfc8b941e11a4254329bfdf2d358dd72aa",
+          "manifest_sha256": "a1b269c540f36bb1120f4105e48bd3422fa9cf976f0af4c55a9b5e718f3f7ff2"
+        },
+        "905": {
+          "job_id": "5e7f5e47871047d6bc1af0b0d687dc8b",
+          "count": 36,
+          "ordered_sha256": "bedaf44c60236220db759ff8bcc33e485c92d112e18b7742c23156b3fd5b1862",
+          "manifest_sha256": "cf24faf35a7de56e5c4e7293ff5476e5b5e903239e652970d835cfecb8c6ea62"
+        },
+        "906": {
+          "job_id": "d336b93542f345dabbb080bc2e84ee42",
+          "count": 36,
+          "ordered_sha256": "bedaf44c60236220db759ff8bcc33e485c92d112e18b7742c23156b3fd5b1862",
+          "manifest_sha256": "2fa4938d7e999ac013b426fbcf42fc0e90edcbab466cfe40707a2ecedee32739"
+        }
+      },
+      "exported": {
+        "901": {
+          "job_id": "e4c2d5a2324747b49923285b865f0184",
+          "count": 36,
+          "ordered_sha256": "bedaf44c60236220db759ff8bcc33e485c92d112e18b7742c23156b3fd5b1862",
+          "manifest_sha256": "d047fd76cbe9f93039616a24b6bff64b378d67f4c022a9593b9914747543517a"
+        },
+        "902": {
+          "job_id": "460dff48666c414d9c4f05715c309872",
+          "count": 30,
+          "ordered_sha256": "4dbc59e446a6f035ee5f2cc57f784b0f5c19020f4b5ba50c96fac891af602799",
+          "manifest_sha256": "e5242b01bab61b1a7318a61879426f71cd0b5366546c28447e4a988f721ca401"
+        },
+        "903": {
+          "job_id": "6aacd0db43c84aef94b8046dd61fbd5c",
+          "count": 1,
+          "ordered_sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "manifest_sha256": "8f53e52d22acaaee7d95e70307dc2385e161bbf349658273d02ab1c41a2b5557"
+        },
+        "904": {
+          "job_id": "1fc862f7b7014d6690c434501dced8f4",
+          "count": 6,
+          "ordered_sha256": "05168eb0f80e32c1d2d4ba641f38ffcfc8b941e11a4254329bfdf2d358dd72aa",
+          "manifest_sha256": "be7746bc2cde07eabcc817108c96e323a87726ec9e33b34efd62a3e352911d63"
+        },
+        "905": {
+          "job_id": "97451df9a6084816ba87251eb6bee60e",
+          "count": 36,
+          "ordered_sha256": "bedaf44c60236220db759ff8bcc33e485c92d112e18b7742c23156b3fd5b1862",
+          "manifest_sha256": "7de077fc805d9a21c19a2225afe9dc4387046ab4bb62523240ecc2377c49b1f7"
+        },
+        "906": {
+          "job_id": "0233c3b96446489aa46aa734c3657b8c",
+          "count": 36,
+          "ordered_sha256": "bedaf44c60236220db759ff8bcc33e485c92d112e18b7742c23156b3fd5b1862",
+          "manifest_sha256": "231cad7da584406f717065a039731456aaf3567049fc0d2b5b64b4aa64e5e9be"
+        }
+      }
+    }
+  ]
+}

@@ -35,9 +35,10 @@ class EnergyTools:
         """Q12: GLSTAT energy report plus optional MATSUM decomposition.
 
         No native process by default. native_check=true runs a direct SCLBinout batch on staged
-        copies of uniquely owned binout branches only. Compares the stored kinetic, internal and
-        hourglass columns, plus GLSTAT total energy/external work and MATSUM eroded kinetic/internal
-        if present, across the complete reader population. No interpolation or threshold validation.
+        copies of uniquely owned binout branches only. Compares stored kinetic, internal, hourglass,
+        eroded kinetic and eroded internal energy. GLSTAT additionally covers total energy, external work,
+        sliding, damping, spring/damper and eroded hourglass energy if present. All stored Part IDs are
+        checked when include_parts=true. No interpolation, derived metric or threshold validation.
         Other stored fields are explicitly reported as outside this comparison. Reject split target
         branches, continuations of target branches and more than one million compared scalar values.
 

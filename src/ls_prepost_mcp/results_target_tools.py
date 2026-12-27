@@ -8,7 +8,7 @@ reading and the merge rules live in :mod:`domain.results.lasso_backend` and
 the input path, writes a verified CSV to a job directory and returns a JobResult. Component names
 are the stored column names (no UI component numbers); values stay in the model's own units and
 ``units`` / ``time_units`` are declarations, nothing is converted. LS-PrePost is only launched
-by explicit native_check for supported ASCII force components.
+by explicit native_check for supported ASCII force or named binout components.
 """
 from __future__ import annotations
 
@@ -59,6 +59,10 @@ class ResultsTargetTools:
         exports up to 16 ASCII rcforc/secforc entity/side force curves or SPCFORC printed-node
         raw force/moment curves (4.13/4.10 file-resource profiles; SPC input at most 64 MiB) in
         headless LS-PrePost and compares all times/values. Reader values are never replaced.
+        For binout, native_check compares stored GLSTAT and MATSUM energy channels, NODOUT vectors,
+        RCFORC and SPCFORC forces/moments, selected SLEOUT energies and ELOUT beam scalars with
+        direct staged SCLBinout. Requires a uniquely owned branch with no size continuations,
+        at most 1000 curves and one million samples. No physical unit or coordinate conversion.
         ASCII GLSTAT supports kinetic_energy/internal_energy/total_energy/hourglass_energy/time_step,
         returns a global scalar without entity IDs, and maps these explicit component aliases to
         the original dotted-line labels retained in source_column_names (not binout variable claims).
@@ -124,7 +128,12 @@ class ResultsTargetTools:
                 selected_backend = "ls-dyna-ascii"
             native_profile = None
             native_identity = None
-            if native_check:
+            binary_plan = None
+            if native_check and source.name not in ASCII_DATABASES:
+                from . import native_binout_database
+
+                binary_plan = native_binout_database.prepare(self, source, parameters)
+            elif native_check:
                 from .database_native import (
                     FORCE_COMPONENTS,
                     SPC_COMPONENTS,
@@ -168,8 +177,11 @@ class ResultsTargetTools:
                     reader = {"glstat": ascii_glstat, "matsum": ascii_matsum, "nodout": ascii_nodout}[source.name]
                 reader.validate_size(source)
                 max_input_bytes = reader.MAX_BYTES
-            before = _sha256(source, max_bytes=max_input_bytes) if native_check or bounded_ascii or export_csv else None
-            if before is not None:
+            before = None
+            if binary_plan is not None:
+                manifest["inputs"] = list(binary_plan.files.values())
+            elif native_check or bounded_ascii or export_csv:
+                before = _sha256(source, max_bytes=max_input_bytes)
                 manifest["inputs"] = [{"path": str(source), "sha256": before}]
             result = self._read_database(directory, source, parameters)
             if bounded_ascii or export_csv:
@@ -177,7 +189,9 @@ class ResultsTargetTools:
                     label = "LS-PrePost RBDOUT CSV" if export_csv else f"ASCII {source.name.upper()}"
                     raise ValueError(f"{label} source changed during database extraction")
                 result["data"]["source_sha256"] = before
-            if native_check:
+            if binary_plan is not None:
+                result = native_binout_database.verify(self, source, binary_plan, manifest, result)
+            elif native_check:
                 from .database_native import compare_ascii_forces
 
                 if source.name == "spcforc":
@@ -284,6 +298,10 @@ class ResultsTargetTools:
         else:
             curve = binout_curves(source, parameters["database"], parameters["component"],
                                   parameters["branch"], parameters["shard"])
+            if parameters["database"] in ("spcforc", "elout"):
+                from .native_binout_database import align_stored_ids
+
+                curve = align_stored_ids(curve)
         times = curve["time"]
         ids = curve["ids"]
         values = curve["values"]

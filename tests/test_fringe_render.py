@@ -49,7 +49,7 @@ def test_staged_family_must_match_by_name_and_content(tmp_path, change):
         renderer.confirm_staging(tmp_path, snapshot)
 
 
-@pytest.mark.parametrize("change", ("source", "continuation", "extra", "program", "image", "mismatch", None))
+@pytest.mark.parametrize("change", ("source", "continuation", "extra", "program", "image", "mismatch", "values", None))
 def test_parent_only_publishes_the_checked_bytes(tmp_path, monkeypatch, change):
     request, service = fixture(tmp_path)
     launch = service.jobs.create("run_script", {})[0]
@@ -64,6 +64,8 @@ def test_parent_only_publishes_the_checked_bytes(tmp_path, monkeypatch, change):
         expected = renderer.digest(image)
         if change == "mismatch":
             raise ValueError("Image disagrees with reader")
+        if change == "values":
+            renderer.compare_rows([(16, 70.0, 303, 1, 6.077880243537931e-7)], {303: 6.077872924921726e-7})
         targets = {"program": exe, "source": source, "continuation": source.parent / "result01",
                    "extra": source.parent / "result02", "image": image}
         if change:
@@ -80,6 +82,9 @@ def test_parent_only_publishes_the_checked_bytes(tmp_path, monkeypatch, change):
     if change:
         assert result.status == "failed" and result.error and result.checks[0].status == "failed"
         assert not target.exists() and not result.artifacts and not manifest["artifacts"]
+        if change == "values":
+            assert result.data["field_mismatch"]["worst"]["id"] == 303
+            assert manifest["result"]["data"]["field_mismatch"]["mismatches"] == 1
     else:
         assert result.execution_accepted and all(c.status == "passed" for c in result.checks)
         assert result.data["units"] == "MPa" and result.data["time_units"] == "ms"
@@ -133,7 +138,10 @@ def test_part_publication_requires_matching_csv_image_and_scope(tmp_path, monkey
     def run(_service, snapshot, output, exe, state, part_id, zoom, *, jobs, requested_time, expected_version, **more):
         assert (exe, state, part_id, zoom) == (request.executable, None, 20, 1.2)
         assert requested_time == .5 and expected_version == "4.13.0.1"
-        assert more == ({"quantity": channel} if is_node else {})
+        expected_options = {"render_mode": "headless"}
+        if is_node:
+            expected_options["quantity"] = channel
+        assert more == expected_options
         jobs["render"] = launch.name
         image = launch / "fringe.png"
         csv = output / csv_name
