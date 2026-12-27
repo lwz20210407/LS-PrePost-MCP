@@ -74,6 +74,25 @@ def test_environment_preserves_source_and_isolates_batch_and_session(tmp_path):
     assert paths[0] != paths[1] and source.read_bytes() == original
 
 
+@pytest.mark.parametrize("batch", [True, False])
+def test_native_file_dialog_paths_do_not_follow_previous_session(tmp_path, batch):
+    source = tmp_path / "lsppconf"
+    original = (b"filepath_openform = D:/prior model\r\n"
+                b"  filepath_saveto = D:/old results\r\n"
+                b"filepath_saveto=E:/old results\r\n"
+                b"python_home = preserved\r\nopaque = \xff\r\n")
+    source.write_bytes(original)
+    job = tmp_path / "new job"
+    job.mkdir()
+    native_environment(tmp_path / "lspp", job, {"LSPP_CONFIG_SOURCE": str(source)}, batch=batch)
+    copied = (job / "native-config/lsppconf").read_bytes()
+    assert source.read_bytes() == original
+    assert b"prior model" not in copied and b"old results" not in copied
+    assert b"python_home = preserved\r\nopaque = \xff\r\n" in copied
+    for key in ("filepath_openform", "filepath_saveto"):
+        assert (key + " = " + job.resolve().as_posix()).encode() in copied.splitlines()
+
+
 def test_missing_native_configuration_fails_before_private_config_or_launch(tmp_path):
     with pytest.raises(RuntimeError,match="LSPP_CONFIG_SOURCE"):
         native_environment(tmp_path/"lspp",tmp_path,{})

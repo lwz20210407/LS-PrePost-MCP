@@ -33,8 +33,8 @@ def test_csv_capture_binds_all_twelve_consumed_products_and_six_test_verifier_so
     assert data["status"] == "partial" and data["verification_level"] == "L1"
     assert data["source_kind"] == "lspp_csv_export" and data["source_format"] == "rbdout"
     run, = data["runs"]
-    assert run["working_tree_dirty"] is False and run["complete_source_files"] == 876
-    assert run["actual_git_revision"] == "a67a31de85ef87a8a75208967d5b7c5092e7c799"
+    assert run["working_tree_dirty"] is False and run["complete_source_files"] == 970
+    assert run["actual_git_revision"] == "82a17e5e5614b0d562a32cee0574d9772ae04c2a"
     assert run["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
     for group, expected in (("product_source_identity", PRODUCTS), ("test_source_identity", TESTS)):
         items = data[group]
@@ -161,7 +161,7 @@ def test_previous_csv_and_rotation_share_one_isolated_audit_without_double_count
 def test_q02_registration_replays_only_rbdout_and_keeps_abcf220_untouched():
     prior = read_historical_ascii_evidence(ROOT, "rbdout_csv_before_a67a31d")
     old, = prior["runs"]
-    data = record()
+    data = read_historical_ascii_evidence(ROOT, "rbdout_csv_before_82a17e5")
     run, = data["runs"]
     assert old["actual_git_revision"] == "abcf22023311222e9d8dcf0f75d475f5fe6831ae"
     assert old["working_tree_dirty"] is False and old["complete_source_files"] == 741
@@ -169,8 +169,33 @@ def test_q02_registration_replays_only_rbdout_and_keeps_abcf220_untouched():
     assert run["complete_source_snapshot_sha256"] == "f40f5a88a734c62f2cb5df37d32774f886e0e83131570a8485c0d1642000d39b"
     context = json.loads((ROOT / "docs/decisions/evidence/q06-current.json").read_bytes())
     assert context["history"]["rbdout_csv_before_a67a31d"]["evidence_sha256_lf"] == "5055b7b2cc956a1bd9182e5b8a13fd773ecc178cdacc6bbb0ecc0b8033e676b2"
-    assert context["current"]["rbdout_csv"]["evidence_sha256_lf"] == "ab1e280ede0310fdc865c28cb19216e2be8f5265cafebfcdfe76d81829f572f2"
+    assert context["history"]["rbdout_csv_before_82a17e5"]["evidence_sha256_lf"] == "ab1e280ede0310fdc865c28cb19216e2be8f5265cafebfcdfe76d81829f572f2"
     assert prior["shared_capture"]["roles"] == ["nodout_rotation", "rbdout_csv"]
+
+    assert run["actual_git_revision"] == "a67a31de85ef87a8a75208967d5b7c5092e7c799"
+    assert run["working_tree_dirty"] is False and run["complete_source_files"] == 876
+    _assert_rbdout_replay(prior, data)
+
+
+def test_replay_after_server_change_preserves_every_q02_csv_export_and_rejects_the_same_stub():
+    prior = read_historical_ascii_evidence(ROOT, "rbdout_csv_before_82a17e5")
+    data = record()
+    run, = data["runs"]
+    assert run["complete_source_snapshot_sha256"] == "08dad24aa53d43a7e913d7eb53745861023c8dc50691dfca5274b8835e162f5d"
+    for field, count in (("product_source_identity", 12), ("test_source_identity", 6)):
+        previous = {row["path"]: row for row in prior[field]}
+        current = {row["path"]: row for row in data[field]}
+        assert previous.keys() == current.keys() and len(previous) == count
+        changed = {"src/ls_prepost_mcp/server.py"} if field == "product_source_identity" else set()
+        for key in ("git_blob_id", "sha256_lf"):
+            assert {path for path in current if current[path][key] != previous[path][key]} == changed
+    _assert_rbdout_replay(prior, data)
+    _assert_rbdout_replay(read_historical_ascii_evidence(ROOT, "rbdout_csv_before_a67a31d"), data)
+
+
+def _assert_rbdout_replay(prior, data):
+    old, = prior["runs"]
+    run, = data["runs"]
     assert data["shared_capture"]["roles"] == ["rbdout_csv"]
     assert data["shared_capture"]["host_jobs"] == 55 and data["shared_capture"]["artifacts"] == 54
     assert data["source_guard"] == prior["source_guard"]

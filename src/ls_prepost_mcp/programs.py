@@ -374,10 +374,14 @@ class ProgramTools:
                 wrapper = python_wrapper(directory, [item["name"] for item, _ in captured], contract.get("python_parameters"))
                 (directory / "bootstrap.py").write_text(wrapper, encoding="utf8")
                 commands.append(nc.run_script("bootstrap.py"))
+            # A preceding SCLBinoutOpen can leave the process in the input
+            # directory. Write the completion marker only to this job.
+            marker = nc.scl_string((directory / "complete.txt").absolute())
             nc.write_scl(directory / "complete.scl",
                 "/*LS-SCRIPT*/\ndefine:\nvoid main(void){\nFILE *fp;\nInt n,e,s;\n"
                 'n=SCLGetDataCenterInt("num_nodes");\ne=SCLGetDataCenterInt("num_elements");\n'
-                's=SCLGetDataCenterInt("num_states");\nfp=fopen("complete.txt","w");\n'
+                f's=SCLGetDataCenterInt("num_states");\nfp=fopen({marker},"w");\n'
+                'if(fp==NULL){return;}\n'
                 'fprintf(fp,"%d %d %d\\n",n,e,s);\nfclose(fp);\n}\nmain();\n',
             )
             if capture_model:

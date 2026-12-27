@@ -26,7 +26,7 @@ ORIGINAL = "574292bc612c9e4a9bc1a85d593f9ff3cf5f8b60"
 ORIGINAL_L2 = (ROOT / "tests/data/recording_l2_v1.py.txt").read_bytes().replace(b"\r\n", b"\n")
 # The historical GUI runs exercised the original generator. Only host conversion
 # and dispatch are tested against this revision of the generator here.
-CURRENT_RECORDER = "fefb5f8ffd41427f597ea1f1b03b1f6e621928c41c47716fb6fd45413a4f78d4"
+CURRENT_RECORDER = "9abafaae29eaba9dd922704ad62d5df0b571551d36f75b032d6a00e9628f094e"
 CURRENT_L2 = "8e3cd8d7f2fe1e35ff2751f983afc0006ed5ed92895d4f57ff336250c6d92f4d"
 MODEL = (ROOT / "examples/native/part_sets/panels.k").read_bytes().replace(b"\r\n", b"\n")
 RECORDING = (

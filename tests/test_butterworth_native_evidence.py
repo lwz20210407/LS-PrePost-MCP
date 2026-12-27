@@ -8,7 +8,7 @@ import pytest
 
 
 def evidence(root):
-    folder = root / "docs/decisions/evidence/q07-node-averaging-refresh"
+    folder = root / "docs/decisions/evidence/q07-desktop-batch-refresh"
     return folder, json.loads((folder / "evidence.json").read_text(encoding="utf8"))
 
 
@@ -17,29 +17,49 @@ def test_butterworth_native_records_are_complete_and_strict(pytestconfig):
     assert data["native_executed"]
     assert len(data["runs"]) == 2
     prior = data["prior_evidence"]
+    assert prior["path"] == "docs/decisions/evidence/q07-node-averaging-refresh/evidence.json"
+    raw = (pytestconfig.rootpath / prior["path"]).read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == prior["git_lf_sha256"]
+    latest = json.loads(raw)
+    assert {run["actual_git_revision"] for run in data["runs"]} == {"416606b28ef3892ebc00dad7c7cb814077178f52"}
+    assert len(latest["runs"]) == 2
+    for run in data["runs"]:
+        old, = (r for r in latest["runs"] if r["executable"]["version"] == run["executable"]["version"])
+        assert old["executable"] == run["executable"]
+        assert {c["source_config_sha256"] for c in old["cases"]} == {c["source_config_sha256"] for c in run["cases"]}
+        for field in ("product_source_identity", "test_source_identity"):
+            a = {r["path"]: r["git_blob_id"] for r in run[field]}
+            b = {r["path"]: r["git_blob_id"] for r in old[field]}
+            assert a.keys() == b.keys()
+            changed = {p for p in a if a[p] != b[p]}
+            assert changed == ({"src/ls_prepost_mcp/engine/batch.py"} if field == "product_source_identity" else set())
+    prior = latest["prior_evidence"]
     assert prior["path"] == "docs/decisions/evidence/q07-include-compatibility-refresh/evidence.json"
     raw = (pytestconfig.rootpath / prior["path"]).read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(raw).hexdigest() == prior["git_lf_sha256"]
     previous = json.loads(raw)
-    history = previous["runs"]
+    history = latest["runs"] + previous["runs"]
     baseline = previous["prior_evidence"]
     assert baseline["path"] == "docs/decisions/evidence/q07-butterworth-native/evidence.json"
     original = (pytestconfig.rootpath / baseline["path"]).read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(original).hexdigest() == baseline["git_lf_sha256"]
     keys = [(r["actual_git_revision"], r["executable"]["version"], c["headless_job"]["job_id"])
             for r in data["runs"] + history for c in r["cases"]]
-    assert len(set(keys)) == len(keys) == 80
+    assert len(set(keys)) == len(keys) == 120
     digests = {c["headless_job"]["engine_receipt_sha256"] for r in data["runs"] for c in r["cases"]}
     assert len(digests) == 40
+    assert digests.isdisjoint(c["headless_job"]["engine_receipt_sha256"] for r in latest["runs"] for c in r["cases"])
     assert {r["executable"]["version"] for r in data["runs"]} == {"4.10", "4.13"}
     expected = set(itertools.product(
         ["short_impulse", "sine_mix", "offset_step", "impact_ringdown"], [60, 600], ["s", "ms"]))
     for run in data["runs"]:
         assert run["validity"] == "current" and run["passed"] == 20
-        previous = next(x for x in history if x["executable"]["version"] == run["executable"]["version"])
-        assert set(run["test_ids"]) == set(previous["test_ids"])
-        for section in ("test_source_identity", "product_source_identity"):
-            assert {x["path"] for x in previous[section]} <= {x["path"] for x in run[section]}
+        matching = [x for x in history if x["executable"]["version"] == run["executable"]["version"]]
+        assert len(matching) == 2
+        for previous in matching:
+            assert set(run["test_ids"]) == set(previous["test_ids"])
+            for section in ("test_source_identity", "product_source_identity"):
+                assert {x["path"] for x in previous[section]} <= {x["path"] for x in run[section]}
         text = (folder / run["report"]).read_text(encoding="utf8")
         assert hashlib.sha256(text.encode()).hexdigest() == run["report_sha256"]
         assert run["passed"] == len(run["cases"]) == len(run["test_ids"])

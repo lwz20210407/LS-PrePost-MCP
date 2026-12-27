@@ -1,0 +1,1701 @@
+{
+  "schema_version": 1,
+  "task_id": "Q06",
+  "task_status": "partial",
+  "verification_level": "limited L2",
+  "scope": "Six named raw local per-node force/moment components, two observed file-resource builds; finite owned and two-public-source checks",
+  "named_component_mapping": {
+    "x_force": 1,
+    "y_force": 2,
+    "z_force": 3,
+    "x_moment": 5,
+    "y_moment": 6,
+    "z_moment": 7
+  },
+  "historical_runs": [
+    {
+      "role": "historical_free_format_failure",
+      "actual_git_revision": "a263eeb795facb15dda6afbc19fa3183fba11a7e",
+      "source_snapshot_sha256": "d91b6b349bb8568915e43056b95a32b6ae1e1f23092eaff70d1c10b462f19634",
+      "source_file_count": 699,
+      "status": "failed",
+      "cpp_count": 1,
+      "proof_sha256": "bbf255e6d4ad1f9e5572aaa68e4eec7622c7b02e8626ec6bfcefae4010358fed",
+      "description": "free-format owned fixture rejected; rc0 did not verify a curve",
+      "included_in_current_34_cpp": false,
+      "final_guard_count": 8,
+      "all_final_guards_true": true,
+      "service_status": "failed",
+      "native_curve_exported": false,
+      "native_checks_passed": false,
+      "cpp_returncode": 0,
+      "job_id": "e4ac1db319d74e5cb5fdee293f3128bb",
+      "diagnosis_sha256": "6b5f70bb5c2bbd1e81b4996c35644c49b791a49a05b448dfabf5e32d31f0cd13"
+    },
+    {
+      "role": "historical_fixed_single",
+      "actual_git_revision": "a263eeb795facb15dda6afbc19fa3183fba11a7e",
+      "source_snapshot_sha256": "d91b6b349bb8568915e43056b95a32b6ae1e1f23092eaff70d1c10b462f19634",
+      "source_file_count": 699,
+      "status": "passed_single_probe",
+      "cpp_count": 1,
+      "proof_sha256": "ff76807babd5095aee58bb24f3de41e4f234d0d7d9baecbed408e8c81fb90b00",
+      "description": "fixed-column owned fixture: node13/x_force single success",
+      "included_in_current_34_cpp": false,
+      "final_guard_count": 8,
+      "all_final_guards_true": true,
+      "job_id": "2428fce6f82649bcb720ff587829027f",
+      "samples": 3,
+      "exact_candidate": "13/x_force"
+    },
+    {
+      "role": "historical_numeric_matrix",
+      "actual_git_revision": "a263eeb795facb15dda6afbc19fa3183fba11a7e",
+      "source_snapshot_sha256": "d91b6b349bb8568915e43056b95a32b6ae1e1f23092eaff70d1c10b462f19634",
+      "source_file_count": 699,
+      "status": "passed_matrix",
+      "cpp_count": 24,
+      "proof_sha256": "b602b2eff91154a753f3808527b23623a236ca522c61246c56134cff1a140a5b",
+      "description": "legacy numeric selector mapping only: 6 codes x 2 nodes x 2 profiles",
+      "included_in_current_34_cpp": false,
+      "final_guard_count": 10,
+      "all_final_guards_true": true,
+      "mapping": {
+        "x_force": 1,
+        "y_force": 2,
+        "z_force": 3,
+        "x_moment": 5,
+        "y_moment": 6,
+        "z_moment": 7
+      }
+    }
+  ],
+  "tolerances": {
+    "time": {
+      "rtol": 1e-06,
+      "atol": 0.0
+    },
+    "value": {
+      "rtol": 2e-05,
+      "atol_rule": "1e-6 * max(abs(reader curve)); zero curve has zero atol"
+    },
+    "interpolation": false,
+    "unit_conversion": false,
+    "native_backfill": false
+  },
+  "semantics": {
+    "frame": "local as printed; basis unidentified; no transform",
+    "setid": "raw reference; not a coordinate-system ID",
+    "deletion_validity": "unknown",
+    "alive_mask_available": false,
+    "units": "declarations only; no independent unit verification"
+  },
+  "admission": {
+    "native_check_strict_bool": true,
+    "default_native_check": false,
+    "curve_budget": "1..16 selected node curves",
+    "native_source_max_bytes": 67108864,
+    "host_source_max_bytes": 268435456,
+    "known_file_resource_and_central_batch_policy_required": true,
+    "rejects_unknown_versions_and_path_hints": true,
+    "allows_central_410_fixed_resource_conflict": true,
+    "executable_identity": "Full SHA256/stat/inode sampled before and after; not an atomic binary lock"
+  },
+  "historical_test_evidence": {
+    "clean_committed": {
+      "actual_git_revision": "ff5154421011c60aaa9c642ce1d155f6d2f5f778",
+      "passed": 87,
+      "skipped": 0,
+      "log_sha256": "e165e530917733bdfed2cf70db48e977f8308a050ee58a73514be2bcf239ad62",
+      "test_sha256": "c0ac1a1df1734e69311c52764a52e20a437d3d39a2e50176b24ab5d98472447c"
+    },
+    "real_feature_red": {
+      "actual_git_revision": "a263eeb795facb15dda6afbc19fa3183fba11a7e",
+      "failed": 6,
+      "deselected": 81,
+      "clean": true,
+      "log_sha256": "667eaeeb8bc7d0ec5e9f85506ae3eb98fa2181fc8897fd5b2026074a9783eca6",
+      "test_sha256": "c0ac1a1df1734e69311c52764a52e20a437d3d39a2e50176b24ab5d98472447c"
+    },
+    "wip_related": {
+      "actual_git_revision": "a263eeb795facb15dda6afbc19fa3183fba11a7e",
+      "working_tree_dirty": true,
+      "byte_equal_to_committed_candidate": true,
+      "passed": 350,
+      "skipped": 8,
+      "log_sha256": "791b7ee040eac45e8ce656d8cc3421f3e2901eaac33981bd47f6480600fb3ab6",
+      "not_a_clean_ff515_run": true
+    },
+    "ci_full_optional_minimal": "Pending Root CI; not claimed by this private audit"
+  },
+  "actual_capture_revision": "416606b28ef3892ebc00dad7c7cb814077178f52",
+  "capture_working_tree_dirty": false,
+  "metadata_revision": null,
+  "current_native_cpp_count": 34,
+  "current_host_request_count": 26,
+  "current_host_outcomes": {
+    "positive_succeeded": 18,
+    "expected_failed": 8,
+    "expected_failed_with_real_wrong_native": 4,
+    "expected_failed_missing_moments_zero_cpp": 4
+  },
+  "historical_counts_added_to_current": false,
+  "current_source_snapshot": {
+    "sha256": "ba45c443e8e8ec36b676b7aa91ea3e40841928330bac2a2bd6c92b2047701856",
+    "file_count": 923,
+    "before_after_equal": true,
+    "complete_snapshot_retained_privately": true,
+    "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "current_gate": "Thirty critical products with raw SHA256, LF SHA256 and Git blob IDs at actual capture revision"
+  },
+  "current_cases": [
+    {
+      "batch": "owned_named",
+      "ordinal": 1,
+      "profile": "4.13",
+      "kind": "positive",
+      "component": "x_force",
+      "host_status": "succeeded",
+      "cpp_count": 2,
+      "host_job_id": "110d6c0bf0de48efa363fcba60fb38a4",
+      "host_manifest_sha256": "6bf552ce0cf2793dcd52d87c94b67f633363e2e0bd8151c6172c21d3be8884d2",
+      "native_jobs": [
+        {
+          "job_id": "5637cd0a531d42108fce7f073ae7f76f",
+          "manifest_sha256": "69bf4ba8ede4e09fd5ad2ad0969978509beb5f8ea11b146593e9a6f8232b29aa",
+          "output_sha256": {
+            "curve.csv": "1a711b3d00c764bc59f9c5bb0e6fb187bb109b4e537363113596fe6e6aa38834",
+            "curve.xy": "2ac697bee9a7ea8f56b789957ae2942abf71d555d1f50bdf2d16d0328fc296f0"
+          },
+          "process_receipt_sha256": "55b1b2e8952e73ee2b7fd6b40d80917acd863df14ff05f2cbac6e0773b08fe60",
+          "commands_sha256": "cc47e45ab083f42ac1599d75fabdd6da355f89490655ca953fff0878feb53b83"
+        },
+        {
+          "job_id": "2a89126998eb46bfa318019d3e9f96b0",
+          "manifest_sha256": "6f3c0dbc1721ba953a33add34a8dcc79d3d8c2a5db3d34b732272e4cfa1690ad",
+          "output_sha256": {
+            "curve.csv": "c8d802640b97b7881e8493e11667ed3e7ff3a1244b91264840b50a37a61c9606",
+            "curve.xy": "a6ec626fcf49c93573fb0d9fb1a400c4da13c50f59f8a55be80bf6ab48227e63"
+          },
+          "process_receipt_sha256": "464f4ca2b95c38872e951d85dcd0ce64f27b155e636e9428c101279f6396abb6",
+          "commands_sha256": "d89b96797fd3a021713845cd972b4f02c0c7567827e43272c44de7d842e71362"
+        }
+      ],
+      "entity_count": 2,
+      "printed_node_ids": [
+        13,
+        29
+      ],
+      "samples_per_native_curve": 3,
+      "controls": [
+        {
+          "code": 1,
+          "node": 13,
+          "requested_code": 1,
+          "requested_node": 13
+        },
+        {
+          "code": 1,
+          "node": 29,
+          "requested_code": 1,
+          "requested_node": 29
+        }
+      ],
+      "exact_native_points": true,
+      "reader_csv_sha256": "28e835bc5462a90569d8876835e2c13387a9c0c8c7c5bb79e6afb1285b26dad7"
+    },
+    {
+      "batch": "owned_named",
+      "ordinal": 2,
+      "profile": "4.13",
+      "kind": "positive",
+      "component": "y_force",
+      "host_status": "succeeded",
+      "cpp_count": 2,
+      "host_job_id": "0dfa5160dd624c3598a9242780072b11",
+      "host_manifest_sha256": "1a30760aa2e63e13339e868bd7c88691403caabc8a2bea01eed0ea8cf7936474",
+      "native_jobs": [
+        {
+          "job_id": "56e3e465fe39498d82aee73c7b49ae22",
+          "manifest_sha256": "06626a38e37f49c3161b799cc545ab1cd71c5eeeab81fe30bfad7f83f0313524",
+          "output_sha256": {
+            "curve.csv": "0eb3249e9871d001646225c9217be864e1bada26f8cc45b40fcf43b7a944ec6f",
+            "curve.xy": "b4e1b17628ad9a44b85d70977c919d235531e652cb29ac7b47066a5046a7d6ec"
+          },
+          "process_receipt_sha256": "4844b131ec48cce6c9540020685462202daa12077102b124edeb4e2edad09768",
+          "commands_sha256": "82e73e4ed9dfe551549e5cb47094437aaca7b6fe507ac1beba94e05794bb3cb5"
+        },
+        {
+          "job_id": "471473461edd439eacc41c3e6f85adec",
+          "manifest_sha256": "d7f9ba95df272ec262004cf746d5d34576727b7e7554b4c932687d206f13aac8",
+          "output_sha256": {
+            "curve.csv": "7b97006974cb3e856f124e9c214381edb3b6dfd1d786507d02dba2c58656392d",
+            "curve.xy": "34fa21653cb9e456ba6dcfd530350a719d8702dbe7fc3cfe4924b074b2237355"
+          },
+          "process_receipt_sha256": "2ec1317bf67c072089a266990b4887ce15a9aec181960dcf18cbab987cdabdc4",
+          "commands_sha256": "f05d274584682700e789a9de2c3f8f340d72754a89b2202e03d5dfa2414f9795"
+        }
+      ],
+      "entity_count": 2,
+      "printed_node_ids": [
+        13,
+        29
+      ],
+      "samples_per_native_curve": 3,
+      "controls": [
+        {
+          "code": 2,
+          "node": 13,
+          "requested_code": 2,
+          "requested_node": 13
+        },
+        {
+          "code": 2,
+          "node": 29,
+          "requested_code": 2,
+          "requested_node": 29
+        }
+      ],
+      "exact_native_points": true,
+      "reader_csv_sha256": "f6f953d21cc6dbd4f1a0926568641fd8036707337664f920e5e11e51bb874457"
+    },
+    {
+      "batch": "owned_named",
+      "ordinal": 3,
+      "profile": "4.13",
+      "kind": "positive",
+      "component": "z_force",
+      "host_status": "succeeded",
+      "cpp_count": 2,
+      "host_job_id": "8b4cebf5895a4cc689dc3262b4ef5f2c",
+      "host_manifest_sha256": "31cfb7c5f5058fb23a68d2724b4d261bf02d169ce2ae6c8263216645324c5ce3",
+      "native_jobs": [
+        {
+          "job_id": "a534d8e2d05043abafeb1c9f30a5518d",
+          "manifest_sha256": "224a847636ed9d29030f2116e941ec7da1c3362fe60fd11b05c392997f5be7bc",
+          "output_sha256": {
+            "curve.csv": "dc21a6ca721f2f57a496c68bba219967232a63aa89b727316e01ab5eb8e7c79e",
+            "curve.xy": "65c06b6cfe9fe722bf5d503a95f31a5e7c4b688335deeeaad873656d7ff8f6b6"
+          },
+          "process_receipt_sha256": "b245adc9ece61c0cd8fb013956e230ee0452051652cabf0cdf40d49e30921122",
+          "commands_sha256": "81e439605531d1365324f3cbf66ea29ac16c87ff76fb096070ecf9481ff9dfb6"
+        },
+        {
+          "job_id": "a9d0a21b5de24f488af27aff58faa0a6",
+          "manifest_sha256": "1ab07fbe30b7d080a940609b1d9da8e2cc0ca89fe68d6b779a62bc2cfa1326c1",
+          "output_sha256": {
+            "curve.csv": "4e6733512fab5a7e39071fbb52d301415d9a17e24e379be4291c4dc4647b4623",
+            "curve.xy": "9c2598fc0248abedb882a6b50f54d6eab14f3823241eddd58d50d5e1df8d7003"
+          },
+          "process_receipt_sha256": "64adbf6bab14e9b85a3b4190bb7487d3da44162df5e335b2340bf60c08796c70",
+          "commands_sha256": "b330354a4cb611639918fef2940ee3eb7416a3fa3c73d51e484f81dcff786f6b"
+        }
+      ],
+      "entity_count": 2,
+      "printed_node_ids": [
+        13,
+        29
+      ],
+      "samples_per_native_curve": 3,
+      "controls": [
+        {
+          "code": 3,
+          "node": 13,
+          "requested_code": 3,
+          "requested_node": 13
+        },
+        {
+          "code": 3,
+          "node": 29,
+          "requested_code": 3,
+          "requested_node": 29
+        }
+      ],
+      "exact_native_points": true,
+      "reader_csv_sha256": "e182b164009dfb52a3590e2d676fc8ec4ba6be82a13b31bef2e9a171e5c41c76"
+    },
+    {
+      "batch": "owned_named",
+      "ordinal": 4,
+      "profile": "4.13",
+      "kind": "positive",
+      "component": "x_moment",
+      "host_status": "succeeded",
+      "cpp_count": 2,
+      "host_job_id": "696e7e3065054b798a6ec06bddcf8ed5",
+      "host_manifest_sha256": "504307c9ea432060acf18abc8607cba1c4552f933340742764f376004d05330f",
+      "native_jobs": [
+        {
+          "job_id": "22a88b9d0f1940c5996a03f23b05f90c",
+          "manifest_sha256": "a1c7148fa2b04da1f1dde8787fdb0c21f769e6610b58e78a7da47f45f67807f5",
+          "output_sha256": {
+            "curve.csv": "407d48fecaeafa5e42eff68d17b72cfd74845105a59b78480b0698e869d3cbc5",
+            "curve.xy": "807cf582cd8d663fcdb423a9fcd5f8fe589fb3ed2fe1a05f8f3e29716d194ef8"
+          },
+          "process_receipt_sha256": "bb26264e6ad33939197db997b3fa97989a4b36a73f5d544d49a08f04402c687f",
+          "commands_sha256": "69e3cd56ebdb2e7025dfdec93eeb416496eeb59b8a83eef0a3b8095d5fda107b"
+        },
+        {
+          "job_id": "79cd07346fc94d28a448dcbed477b8ef",
+          "manifest_sha256": "5dc687b690af2ee7cfede535779bede6d0ee3b32d89d8b3b16a7526fd42733e2",
+          "output_sha256": {
+            "curve.csv": "a1b40a1e9ef9a3f5dbd94b3a953157977c923b2f74b988c7855eee613b38277b",
+            "curve.xy": "e95f09b0547c5c22faebd366f9d4c134f9381e7978932c24ce89421b859d0470"
+          },
+          "process_receipt_sha256": "f730cb96239bb90e7f203a051ca699656bd0288087faabc569bf1c6a30f50930",
+          "commands_sha256": "e0b7f7fd95ee4f6faf22999a8e9cb13e51ec880f4f9ba4f97f66cd9eb993eb56"
+        }
+      ],
+      "entity_count": 2,
+      "printed_node_ids": [
+        13,
+        29
+      ],
+      "samples_per_native_curve": 3,
+      "controls": [
+        {
+          "code": 5,
+          "node": 13,
+          "requested_code": 5,
+          "requested_node": 13
+        },
+        {
+          "code": 5,
+          "node": 29,
+          "requested_code": 5,
+          "requested_node": 29
+        }
+      ],
+      "exact_native_points": true,
+      "reader_csv_sha256": "baa024b222f827d1bbfb8bb46a1c270a97c7edf33c750a6b668b387f2e962fb8"
+    },
+    {
+      "batch": "owned_named",
+      "ordinal": 5,
+      "profile": "4.13",
+      "kind": "positive",
+      "component": "y_moment",
+      "host_status": "succeeded",
+      "cpp_count": 2,
+      "host_job_id": "0709dc4c3f544012bc760463282dedb1",
+      "host_manifest_sha256": "a11460ed90684c36d0ba3a121142ad6f700d3b7d9350e5e34cb5ebe2b0b32668",
+      "native_jobs": [
+        {
+          "job_id": "f13213fc1dc847cdb8b233ecb0d345c1",
+          "manifest_sha256": "d20178c0761428c15d6d3aae7f1396fe25acd079058b5168a767cfa4c873771b",
+          "output_sha256": {
+            "curve.csv": "7edb22ef3144077512c1e0f43e8c180ad419795d60ca7487a9ce599db3cc607b",
+            "curve.xy": "3a8812d7191dc245a945d561ab03bed2adb0b6947f247e55e40a03b4421f8712"
+          },
+          "process_receipt_sha256": "e075858b68568c3cf8efa701962e8d4b7526530c37b58fc8297c53c88edd3f2a",
+          "commands_sha256": "4d6ede38e5d996f7c5201a82d0ab0442ad79f91f6e3be8c8ac5e14119890798b"
+        },
+        {
+          "job_id": "7ec83a5ddc164746bed7925854d685dc",
+          "manifest_sha256": "ce9de69fc0e221fd32662474afbb9076a3525ed31185eff3e4e8244c6cdabe9a",
+          "output_sha256": {
+            "curve.csv": "35518256624c73777449623fc6740f8b12763015cc190dc1572daca79e4150a8",
+            "curve.xy": "ba1f0fdca32fccfd4d7d672844e69b94aca55fa5580bed47e2035719e7ea9a9c"
+          },
+          "process_receipt_sha256": "e23195865b7fd99b0ebc766e82dc95f8ccfd841c904e2830a0d829f7bf5dfed1",
+          "commands_sha256": "5f5b0607581e574d52102ee781db0823c927b8a7c0ad9f3f4db56dddc3d71a25"
+        }
+      ],
+      "entity_count": 2,
+      "printed_node_ids": [
+        13,
+        29
+      ],
+      "samples_per_native_curve": 3,
+      "controls": [
+        {
+          "code": 6,
+          "node": 13,
+          "requested_code": 6,
+          "requested_node": 13
+        },
+        {
+          "code": 6,
+          "node": 29,
+          "requested_code": 6,
+          "requested_node": 29
+        }
+      ],
+      "exact_native_points": true,
+      "reader_csv_sha256": "e516c7101c0645bbf474cbb533da6e9a05eec7fc792462fdd9acc11e558cd880"
+    },
+    {
+      "batch": "owned_named",
+      "ordinal": 6,
+      "profile": "4.13",
+      "kind": "positive",
+      "component": "z_moment",
+      "host_status": "succeeded",
+      "cpp_count": 2,
+      "host_job_id": "f27440a14d6040188aca5246ce8c5a42",
+      "host_manifest_sha256": "81c19bb0bff96b0e7a2e9dddf4cc79a915deb0fbede71757a15b179790b93c17",
+      "native_jobs": [
+        {
+          "job_id": "291c0fda714e4cd4a6e81dbd7602f604",
+          "manifest_sha256": "f5c670bf9f24b79d7bdb491edcb785e2883ae47f681a2f2ce64cd95b72808934",
+          "output_sha256": {
+            "curve.csv": "15c47a09873a612e0a78c7a22cd908d1cd7052ee719fb3778ba3f754e4dd51c1",
+            "curve.xy": "51422a28b2ac9a9735c32ea2007fd6eefd2b878794c09a506550a46e279c69ac"
+          },
+          "process_receipt_sha256": "6340c060d58da03bcf98125f90b71fdd09d43086666f99de242625c2c5108b8d",
+          "commands_sha256": "682ef63bcfdf714a2d1f219e8c83a9569b0f5e27c01970ea692cda1497a5e1f1"
+        },
+        {
+          "job_id": "e713e6493f9f4b769af79e7817a41cce",
+          "manifest_sha256": "07d7f4a7150b997797c97612e25558121c8ee7701af92aabc01e5634ab1aa779",
+          "output_sha256": {
+            "curve.csv": "3cf75e1772bb672d8298cba68592544c4a463e420720f28b929d5b71d665548c",
+            "curve.xy": "af4ba79ffc4e6c342fd697fad073a1639afafcab5640ee08bb79d94945d2480a"
+          },
+          "process_receipt_sha256": "0c85099f8c87e095302b28f8a101b62fa7c17eb552c8c30f68601df3fb758459",
+          "commands_sha256": "fcb5ae31afc06aadd3fa232bcb56926fcb5cbad0d5c6ba17b1e1d1693aec93e3"
+        }
+      ],
+      "entity_count": 2,
+      "printed_node_ids": [
+        13,
+        29
+      ],
+      "samples_per_native_curve": 3,
+      "controls": [
+        {
+          "code": 7,
+          "node": 13,
+          "requested_code": 7,
+          "requested_node": 13
+        },
+        {
+          "code": 7,
+          "node": 29,
+          "requested_code": 7,
+          "requested_node": 29
+        }
+      ],
+      "exact_native_points": true,
+      "reader_csv_sha256": "b4e1d5fadc43828731263e859cd1b3696fa8412290fb5aa715f04940f03ce8ba"
+    },
+    {
+      "batch": "owned_named",
+      "ordinal": 7,
+      "profile": "4.13",
+      "kind": "wrong_code",
+      "component": "y_force",
+      "host_status": "failed",
+      "cpp_count": 1,
+      "host_job_id": "5547e219490a47a2b0c65c4ecaa7604f",
+      "host_manifest_sha256": "42c8e606bc218d0beb49c2a551e2719ffe4a4a49d467769af1efe7a629161aab",
+      "native_jobs": [
+        {
+          "job_id": "24e8c2ab3382481ea2205b3871ba144e",
+          "manifest_sha256": "15955493a853751cc9687b9aff73c4293b2ef82842a913edc955d781332aaf86",
+          "output_sha256": {
+            "curve.csv": "1a711b3d00c764bc59f9c5bb0e6fb187bb109b4e537363113596fe6e6aa38834",
+            "curve.xy": "2ac697bee9a7ea8f56b789957ae2942abf71d555d1f50bdf2d16d0328fc296f0"
+          },
+          "process_receipt_sha256": "fb455d3aab191315dff7ff4f457a6d27005af14e607f54be5200f424468ac689",
+          "commands_sha256": "cc47e45ab083f42ac1599d75fabdd6da355f89490655ca953fff0878feb53b83"
+        }
+      ],
+      "entity_count": 1,
+      "printed_node_ids": [
+        13
+      ],
+      "samples_per_native_curve": 3,
+      "controls": [
+        {
+          "code": 1,
+          "node": 13,
+          "requested_code": 2,
+          "requested_node": 13
+        }
+      ],
+      "exact_native_points": true,
+      "host_error": {
+        "type": "ValueError",
+        "message": "SPCFORC native response has a different database/component/node/state count"
+      }
+    },
+    {
+      "batch": "owned_named",
+      "ordinal": 8,
+      "profile": "4.13",
+      "kind": "wrong_uid",
+      "component": "x_force",
+      "host_status": "failed",
+      "cpp_count": 1,
+      "host_job_id": "3a9f56fd081e45f29e61eb0f67152f0d",
+      "host_manifest_sha256": "3b984a08efecd70682687d17af38c6c8e33bef52959b9eeca08c90e184d6edb7",
+      "native_jobs": [
+        {
+          "job_id": "1a9e67d4f090410f8cb0fa19318039fb",
+          "manifest_sha256": "2b66d70dc2cd08615a7bb8b5401c1e4b62ce79cb548d3513906c63b5c5405798",
+          "output_sha256": {
+            "curve.csv": "c8d802640b97b7881e8493e11667ed3e7ff3a1244b91264840b50a37a61c9606",
+            "curve.xy": "a6ec626fcf49c93573fb0d9fb1a400c4da13c50f59f8a55be80bf6ab48227e63"
+          },
+          "process_receipt_sha256": "77a3370f454186659169678c9c9898897f1be1b4ebfb44661aac2182b6eb127b",
+          "commands_sha256": "d89b96797fd3a021713845cd972b4f02c0c7567827e43272c44de7d842e71362"
+        }
+      ],
+      "entity_count": 1,
+      "printed_node_ids": [
+        13
+      ],
+      "samples_per_native_curve": 3,
+      "controls": [
+        {
+          "code": 1,
+          "node": 29,
+          "requested_code": 1,
+          "requested_node": 13
+        }
+      ],
+      "exact_native_points": true,
+      "host_error": {
+        "type": "ValueError",
+        "message": "Native force response belongs to another user ID"
+      }
+    },
+    {
+      "batch": "owned_named",
+      "ordinal": 9,
+      "profile": "4.13",
+      "kind": "missing_moments",
+      "component": "x_moment",
+      "host_status": "failed",
+      "cpp_count": 0,
+      "host_job_id": "857ce65800ae4d7da385bbe47daa9ab3",
+      "host_manifest_sha256": "cf33012a0e4d34f542bca5e0c0dbc69c00dd30339667636cf31b19239e196ef0",
+      "native_jobs": [],
+      "entity_count": 1,
+      "printed_node_ids": [
+        13
+      ],
+      "samples_per_native_curve": 3,
+      "controls": [],
+      "exact_native_points": null,
+      "host_error": {
+        "type": "ResultsError",
+        "message": "SPCFORC requested moment component is not stored; missing values are unknown"
+      }
+    },
+    {
+      "batch": "owned_named",
+      "ordinal": 10,
+      "profile": "4.10",
+      "kind": "positive",
+      "component": "x_force",
+      "host_status": "succeeded",
+      "cpp_count": 2,
+      "host_job_id": "3e1ed04e49394af0b2729f6ac05825c0",
+      "host_manifest_sha256": "1c89b384e3a55b168ad0abfdc9f92fdf054facbf502b2d8487311dcfbc07aeec",
+      "native_jobs": [
+        {
+          "job_id": "69ec13998e8c4fb69ed4c631f9b4c09d",
+          "manifest_sha256": "9804d8b823f474c210d0f527ed489e565265c23cce5b0cfc5ed81daf1d5697d6",
+          "output_sha256": {
+            "curve.csv": "1a711b3d00c764bc59f9c5bb0e6fb187bb109b4e537363113596fe6e6aa38834",
+            "curve.xy": "2ac697bee9a7ea8f56b789957ae2942abf71d555d1f50bdf2d16d0328fc296f0"
+          },
+          "process_receipt_sha256": "72ae7c082a6cfb1418ad833f547316b917cae94c643bcc580c00ff3ff0954f4e",
+          "commands_sha256": "cc47e45ab083f42ac1599d75fabdd6da355f89490655ca953fff0878feb53b83"
+        },
+        {
+          "job_id": "b6a63b4d5d754d89a57e6b1de32ee6c1",
+          "manifest_sha256": "546b91e59c9a6418814afbe0a8e4c5b4e3dc837a2e53d1be2e3fd50f921425d5",
+          "output_sha256": {
+            "curve.csv": "c8d802640b97b7881e8493e11667ed3e7ff3a1244b91264840b50a37a61c9606",
+            "curve.xy": "a6ec626fcf49c93573fb0d9fb1a400c4da13c50f59f8a55be80bf6ab48227e63"
+          },
+          "process_receipt_sha256": "3877c1731c5be424ccaeb40c1d019b6fc5c1762ef1ff7baef33c880ff2f3915d",
+          "commands_sha256": "d89b96797fd3a021713845cd972b4f02c0c7567827e43272c44de7d842e71362"
+        }
+      ],
+      "entity_count": 2,
+      "printed_node_ids": [
+        13,
+        29
+      ],
+      "samples_per_native_curve": 3,
+      "controls": [
+        {
+          "code": 1,
+          "node": 13,
+          "requested_code": 1,
+          "requested_node": 13
+        },
+        {
+          "code": 1,
+          "node": 29,
+          "requested_code": 1,
+          "requested_node": 29
+        }
+      ],
+      "exact_native_points": true,
+      "reader_csv_sha256": "28e835bc5462a90569d8876835e2c13387a9c0c8c7c5bb79e6afb1285b26dad7"
+    },
+    {
+      "batch": "owned_named",
+      "ordinal": 11,
+      "profile": "4.10",
+      "kind": "positive",
+      "component": "y_force",
+      "host_status": "succeeded",
+      "cpp_count": 2,
+      "host_job_id": "84239314515448618e90c43ca5b18c24",
+      "host_manifest_sha256": "82ad1bf44fdf0d103d74fc78e78fc5d22ca76e78b695caea451de36e628e3578",
+      "native_jobs": [
+        {
+          "job_id": "76dc3425272e4daba3046293a5d67cce",
+          "manifest_sha256": "1ea73445e5d422c163815a67902dd55efd5f0bdd1abed43653e0c30bfacbb225",
+          "output_sha256": {
+            "curve.csv": "0eb3249e9871d001646225c9217be864e1bada26f8cc45b40fcf43b7a944ec6f",
+            "curve.xy": "b4e1b17628ad9a44b85d70977c919d235531e652cb29ac7b47066a5046a7d6ec"
+          },
+          "process_receipt_sha256": "dde9d92577768c503bdd584c127b5751084f37396335eb06fefb09b40f98e10c",
+          "commands_sha256": "82e73e4ed9dfe551549e5cb47094437aaca7b6fe507ac1beba94e05794bb3cb5"
+        },
+        {
+          "job_id": "49d41df0577a47a29cacbfa098d982f5",
+          "manifest_sha256": "1c1e5e8060ecc634e159573ecda463ffdd5519d42d767aa1cbbc36d4b127a2c4",
+          "output_sha256": {
+            "curve.csv": "7b97006974cb3e856f124e9c214381edb3b6dfd1d786507d02dba2c58656392d",
+            "curve.xy": "34fa21653cb9e456ba6dcfd530350a719d8702dbe7fc3cfe4924b074b2237355"
+          },
+          "process_receipt_sha256": "8035a15c58a1a26802dfcb6c3dc1d8ee6639aeb1045657380e094253678c488e",
+          "commands_sha256": "f05d274584682700e789a9de2c3f8f340d72754a89b2202e03d5dfa2414f9795"
+        }
+      ],
+      "entity_count": 2,
+      "printed_node_ids": [
+        13,
+        29
+      ],
+      "samples_per_native_curve": 3,
+      "controls": [
+        {
+          "code": 2,
+          "node": 13,
+          "requested_code": 2,
+          "requested_node": 13
+        },
+        {
+          "code": 2,
+          "node": 29,
+          "requested_code": 2,
+          "requested_node": 29
+        }
+      ],
+      "exact_native_points": true,
+      "reader_csv_sha256": "f6f953d21cc6dbd4f1a0926568641fd8036707337664f920e5e11e51bb874457"
+    },
+    {
+      "batch": "owned_named",
+      "ordinal": 12,
+      "profile": "4.10",
+      "kind": "positive",
+      "component": "z_force",
+      "host_status": "succeeded",
+      "cpp_count": 2,
+      "host_job_id": "4775627e456a47599f23efa594b72654",
+      "host_manifest_sha256": "00fb505acfe1f9b4f414964db4a61b71cfc9d069d05cb7e69ac45d2fcdb50211",
+      "native_jobs": [
+        {
+          "job_id": "2a178659456d448194f4cd6b18263c7e",
+          "manifest_sha256": "33fb29f3faebec686b41b5a3676c1a1f04738f97621116222c1cb101b645cc79",
+          "output_sha256": {
+            "curve.csv": "dc21a6ca721f2f57a496c68bba219967232a63aa89b727316e01ab5eb8e7c79e",
+            "curve.xy": "65c06b6cfe9fe722bf5d503a95f31a5e7c4b688335deeeaad873656d7ff8f6b6"
+          },
+          "process_receipt_sha256": "2e683983078759acd0deedb34591afb51c705ffedd2a3128fe0327552324450a",
+          "commands_sha256": "81e439605531d1365324f3cbf66ea29ac16c87ff76fb096070ecf9481ff9dfb6"
+        },
+        {
+          "job_id": "0814307d3df449e389e3ab0b23cb4b7e",
+          "manifest_sha256": "4acdc3ee1da3e02169d00fbbdfa953bfc02e15ec2e8c4f0f1cbc17aa17d2c493",
+          "output_sha256": {
+            "curve.csv": "4e6733512fab5a7e39071fbb52d301415d9a17e24e379be4291c4dc4647b4623",
+            "curve.xy": "9c2598fc0248abedb882a6b50f54d6eab14f3823241eddd58d50d5e1df8d7003"
+          },
+          "process_receipt_sha256": "6b26dc370da0aff09f40232a3668c759ce8fe777df2cd5016bb01bc0ee92e842",
+          "commands_sha256": "b330354a4cb611639918fef2940ee3eb7416a3fa3c73d51e484f81dcff786f6b"
+        }
+      ],
+      "entity_count": 2,
+      "printed_node_ids": [
+        13,
+        29
+      ],
+      "samples_per_native_curve": 3,
+      "controls": [
+        {
+          "code": 3,
+          "node": 13,
+          "requested_code": 3,
+          "requested_node": 13
+        },
+        {
+          "code": 3,
+          "node": 29,
+          "requested_code": 3,
+          "requested_node": 29
+        }
+      ],
+      "exact_native_points": true,
+      "reader_csv_sha256": "e182b164009dfb52a3590e2d676fc8ec4ba6be82a13b31bef2e9a171e5c41c76"
+    },
+    {
+      "batch": "owned_named",
+      "ordinal": 13,
+      "profile": "4.10",
+      "kind": "positive",
+      "component": "x_moment",
+      "host_status": "succeeded",
+      "cpp_count": 2,
+      "host_job_id": "f311d11b008046e7a7246c1134e0f4fa",
+      "host_manifest_sha256": "898531c0e646b5497a0bef0192b18ac9a8daa6164264ef29f172b1a1a7dbe398",
+      "native_jobs": [
+        {
+          "job_id": "5c17f5bb95614f1c9452b2ea9ebcc02a",
+          "manifest_sha256": "470496efbf1c74a31ab33e29db1db1d703ff64df5c2b6ef4c7ec8c81d2854205",
+          "output_sha256": {
+            "curve.csv": "407d48fecaeafa5e42eff68d17b72cfd74845105a59b78480b0698e869d3cbc5",
+            "curve.xy": "807cf582cd8d663fcdb423a9fcd5f8fe589fb3ed2fe1a05f8f3e29716d194ef8"
+          },
+          "process_receipt_sha256": "0e2f968abe7d961711cc0736106fe850d1f115f2684bb4cf8b4dcc52cb8f81eb",
+          "commands_sha256": "69e3cd56ebdb2e7025dfdec93eeb416496eeb59b8a83eef0a3b8095d5fda107b"
+        },
+        {
+          "job_id": "a4f72da2fed640dfad904cc13f3d441a",
+          "manifest_sha256": "af4944d945d703b4c7a963733244354cac452a0d582a5d2da7a876cafae911bc",
+          "output_sha256": {
+            "curve.csv": "a1b40a1e9ef9a3f5dbd94b3a953157977c923b2f74b988c7855eee613b38277b",
+            "curve.xy": "e95f09b0547c5c22faebd366f9d4c134f9381e7978932c24ce89421b859d0470"
+          },
+          "process_receipt_sha256": "29b54e36a6f0fc40405b2d2ae8ab4a8878335ee12364c8f160fdf15abfd3a2f4",
+          "commands_sha256": "e0b7f7fd95ee4f6faf22999a8e9cb13e51ec880f4f9ba4f97f66cd9eb993eb56"
+        }
+      ],
+      "entity_count": 2,
+      "printed_node_ids": [
+        13,
+        29
+      ],
+      "samples_per_native_curve": 3,
+      "controls": [
+        {
+          "code": 5,
+          "node": 13,
+          "requested_code": 5,
+          "requested_node": 13
+        },
+        {
+          "code": 5,
+          "node": 29,
+          "requested_code": 5,
+          "requested_node": 29
+        }
+      ],
+      "exact_native_points": true,
+      "reader_csv_sha256": "baa024b222f827d1bbfb8bb46a1c270a97c7edf33c750a6b668b387f2e962fb8"
+    },
+    {
+      "batch": "owned_named",
+      "ordinal": 14,
+      "profile": "4.10",
+      "kind": "positive",
+      "component": "y_moment",
+      "host_status": "succeeded",
+      "cpp_count": 2,
+      "host_job_id": "da0be95415c54102a3be8c23246345ce",
+      "host_manifest_sha256": "03d52bf06d7f91a5eef3b1a9cb834c73c97833e22c98fb18d4b28b80bec4e5a7",
+      "native_jobs": [
+        {
+          "job_id": "38d0372997214f308bf4699acb1f8fdb",
+          "manifest_sha256": "0a42586b0731ac66d232481bf580d2fd36a1427d178abad580922a24fc7a4bc1",
+          "output_sha256": {
+            "curve.csv": "7edb22ef3144077512c1e0f43e8c180ad419795d60ca7487a9ce599db3cc607b",
+            "curve.xy": "3a8812d7191dc245a945d561ab03bed2adb0b6947f247e55e40a03b4421f8712"
+          },
+          "process_receipt_sha256": "7f6f035632a9a3b87adadb7c0d6b6d5f9700db469e95524442eb7be6c59f5dd8",
+          "commands_sha256": "4d6ede38e5d996f7c5201a82d0ab0442ad79f91f6e3be8c8ac5e14119890798b"
+        },
+        {
+          "job_id": "4c6e40f6d2a145528b42f9a73b6834cb",
+          "manifest_sha256": "58aa1541753d73847d16a46c75e0864b5b590dcb74df7d45bdb7d2a5bdf132f6",
+          "output_sha256": {
+            "curve.csv": "35518256624c73777449623fc6740f8b12763015cc190dc1572daca79e4150a8",
+            "curve.xy": "ba1f0fdca32fccfd4d7d672844e69b94aca55fa5580bed47e2035719e7ea9a9c"
+          },
+          "process_receipt_sha256": "a98742bbfefa8ae16c062d67814e1d8abf9dd83465a011bccd046db890435e4b",
+          "commands_sha256": "5f5b0607581e574d52102ee781db0823c927b8a7c0ad9f3f4db56dddc3d71a25"
+        }
+      ],
+      "entity_count": 2,
+      "printed_node_ids": [
+        13,
+        29
+      ],
+      "samples_per_native_curve": 3,
+      "controls": [
+        {
+          "code": 6,
+          "node": 13,
+          "requested_code": 6,
+          "requested_node": 13
+        },
+        {
+          "code": 6,
+          "node": 29,
+          "requested_code": 6,
+          "requested_node": 29
+        }
+      ],
+      "exact_native_points": true,
+      "reader_csv_sha256": "e516c7101c0645bbf474cbb533da6e9a05eec7fc792462fdd9acc11e558cd880"
+    },
+    {
+      "batch": "owned_named",
+      "ordinal": 15,
+      "profile": "4.10",
+      "kind": "positive",
+      "component": "z_moment",
+      "host_status": "succeeded",
+      "cpp_count": 2,
+      "host_job_id": "6b87d32533bb464aa92de2515c2bea59",
+      "host_manifest_sha256": "f45d9dabea492655cb7f46166f2f85c8b5bf51ef28cd1f2f1df02286deccaeb7",
+      "native_jobs": [
+        {
+          "job_id": "0c981d9576e64c7fb50bd91c945137c2",
+          "manifest_sha256": "ba894f12271a04145fcc24973cca183559b613b829c3102fad0bb878c922daa7",
+          "output_sha256": {
+            "curve.csv": "15c47a09873a612e0a78c7a22cd908d1cd7052ee719fb3778ba3f754e4dd51c1",
+            "curve.xy": "51422a28b2ac9a9735c32ea2007fd6eefd2b878794c09a506550a46e279c69ac"
+          },
+          "process_receipt_sha256": "e5b98d66afa58e32eadcd0d29eaeaba970078818ecd7721b6e47b21e8f03aed5",
+          "commands_sha256": "682ef63bcfdf714a2d1f219e8c83a9569b0f5e27c01970ea692cda1497a5e1f1"
+        },
+        {
+          "job_id": "0b7decab009848bdad106b8053597064",
+          "manifest_sha256": "5cdcd2fdcca6cdb3a6b831f9b378b4f75f42ed67107c86bae19d356011d1f2f2",
+          "output_sha256": {
+            "curve.csv": "3cf75e1772bb672d8298cba68592544c4a463e420720f28b929d5b71d665548c",
+            "curve.xy": "af4ba79ffc4e6c342fd697fad073a1639afafcab5640ee08bb79d94945d2480a"
+          },
+          "process_receipt_sha256": "b4ae3ac175b69ee9e5f694b19ff66354adaee9c391568af7fec67de9801e8b28",
+          "commands_sha256": "fcb5ae31afc06aadd3fa232bcb56926fcb5cbad0d5c6ba17b1e1d1693aec93e3"
+        }
+      ],
+      "entity_count": 2,
+      "printed_node_ids": [
+        13,
+        29
+      ],
+      "samples_per_native_curve": 3,
+      "controls": [
+        {
+          "code": 7,
+          "node": 13,
+          "requested_code": 7,
+          "requested_node": 13
+        },
+        {
+          "code": 7,
+          "node": 29,
+          "requested_code": 7,
+          "requested_node": 29
+        }
+      ],
+      "exact_native_points": true,
+      "reader_csv_sha256": "b4e1d5fadc43828731263e859cd1b3696fa8412290fb5aa715f04940f03ce8ba"
+    },
+    {
+      "batch": "owned_named",
+      "ordinal": 16,
+      "profile": "4.10",
+      "kind": "wrong_code",
+      "component": "y_force",
+      "host_status": "failed",
+      "cpp_count": 1,
+      "host_job_id": "588a0d1cf1a740ecb29b995aeacd1cb6",
+      "host_manifest_sha256": "aa0ef7f6efe678b014340dbdd518176439e5ef3e792356234e3a540c493efc39",
+      "native_jobs": [
+        {
+          "job_id": "b52a88ab71c74b94a12959a4f2ebf3ee",
+          "manifest_sha256": "42a5f27c45a7261be479eb4947794ad8269a5be4041b46204b4df391c0316b41",
+          "output_sha256": {
+            "curve.csv": "1a711b3d00c764bc59f9c5bb0e6fb187bb109b4e537363113596fe6e6aa38834",
+            "curve.xy": "2ac697bee9a7ea8f56b789957ae2942abf71d555d1f50bdf2d16d0328fc296f0"
+          },
+          "process_receipt_sha256": "95d55266a02e495cb4fee978af3e6694bbc9d5686662fab8e465a03b64588657",
+          "commands_sha256": "cc47e45ab083f42ac1599d75fabdd6da355f89490655ca953fff0878feb53b83"
+        }
+      ],
+      "entity_count": 1,
+      "printed_node_ids": [
+        13
+      ],
+      "samples_per_native_curve": 3,
+      "controls": [
+        {
+          "code": 1,
+          "node": 13,
+          "requested_code": 2,
+          "requested_node": 13
+        }
+      ],
+      "exact_native_points": true,
+      "host_error": {
+        "type": "ValueError",
+        "message": "SPCFORC native response has a different database/component/node/state count"
+      }
+    },
+    {
+      "batch": "owned_named",
+      "ordinal": 17,
+      "profile": "4.10",
+      "kind": "wrong_uid",
+      "component": "x_force",
+      "host_status": "failed",
+      "cpp_count": 1,
+      "host_job_id": "86e7ca72aaa64f3cb4dbe43f85892fc0",
+      "host_manifest_sha256": "3fecadafc2dfd27c77df16e7512373f99b2da3453770e5a74e75c6eec614bc58",
+      "native_jobs": [
+        {
+          "job_id": "c8a3d1e2f3a14ada9d5d0170ffaea4c8",
+          "manifest_sha256": "e6dade27d6959c9b4eb96a0bf6f5a8d9fbf24c9cfe0f0caf063c5de6dfd6f855",
+          "output_sha256": {
+            "curve.csv": "c8d802640b97b7881e8493e11667ed3e7ff3a1244b91264840b50a37a61c9606",
+            "curve.xy": "a6ec626fcf49c93573fb0d9fb1a400c4da13c50f59f8a55be80bf6ab48227e63"
+          },
+          "process_receipt_sha256": "8828ca85c30b50caf68da429103c1f908a16538a9ccbb1c0bb18b3c67dcffcb1",
+          "commands_sha256": "d89b96797fd3a021713845cd972b4f02c0c7567827e43272c44de7d842e71362"
+        }
+      ],
+      "entity_count": 1,
+      "printed_node_ids": [
+        13
+      ],
+      "samples_per_native_curve": 3,
+      "controls": [
+        {
+          "code": 1,
+          "node": 29,
+          "requested_code": 1,
+          "requested_node": 13
+        }
+      ],
+      "exact_native_points": true,
+      "host_error": {
+        "type": "ValueError",
+        "message": "Native force response belongs to another user ID"
+      }
+    },
+    {
+      "batch": "owned_named",
+      "ordinal": 18,
+      "profile": "4.10",
+      "kind": "missing_moments",
+      "component": "x_moment",
+      "host_status": "failed",
+      "cpp_count": 0,
+      "host_job_id": "db094183035a4bdeabc4118e899a88a1",
+      "host_manifest_sha256": "eec727e01675f880dc6567f490279e88d429a10d543b3e9b6e33c541186bf80c",
+      "native_jobs": [],
+      "entity_count": 1,
+      "printed_node_ids": [
+        13
+      ],
+      "samples_per_native_curve": 3,
+      "controls": [],
+      "exact_native_points": null,
+      "host_error": {
+        "type": "ResultsError",
+        "message": "SPCFORC requested moment component is not stored; missing values are unknown"
+      }
+    },
+    {
+      "batch": "public_named",
+      "ordinal": 1,
+      "profile": "4.13",
+      "kind": "positive",
+      "component": "x_force",
+      "host_status": "succeeded",
+      "cpp_count": 1,
+      "host_job_id": "4ec638c568314843beabda702af6a7c7",
+      "host_manifest_sha256": "281be97dcc946de02840ac693adb99396a3f7469a91d7ae9b3d4f85859e77477",
+      "native_jobs": [
+        {
+          "job_id": "77068452744549eb8ede220d3c800006",
+          "manifest_sha256": "407aa5046b3822625cc9e53ddf38f3eeac5f64a5589693d7b812ba9cc206c162",
+          "output_sha256": {
+            "curve.csv": "ae1f60a10ee33aff13ae44adda4e65d49f3b18b095a812435c88ed826d3e7c65",
+            "curve.xy": "5b3078e2ccebea6dea154645e786cb1bdb94ffe00a47732fc912d99e6fd95d49"
+          },
+          "process_receipt_sha256": "4b788c18a8abf6e40e808c461c12885ccea6fc713908ae0b6394de1ee4bf6c07",
+          "commands_sha256": "691eab3831a4b6b0946a1c0f03b9da4d76cba972df82533c8ccdd0b42c8bf8ce"
+        }
+      ],
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "member": "spcforc",
+      "node_selection": "First printed node, ID retained in private receipt",
+      "reader_csv_sha256": "f36c8d3ba642bee379df2cae69e073aa0c9bb6a0b26dc6757d48a7f7c7d4db23",
+      "numeric_summary": {
+        "available": true,
+        "samples": 1000,
+        "value_atol": 4.4835e-07,
+        "max_time_absolute_error": 2.373000000943648e-07,
+        "max_value_absolute_error": 1.4739999998347741e-08,
+        "nonzero_values": 966,
+        "zero_values": 34,
+        "exact": false
+      }
+    },
+    {
+      "batch": "public_named",
+      "ordinal": 2,
+      "profile": "4.13",
+      "kind": "positive",
+      "component": "z_moment",
+      "host_status": "succeeded",
+      "cpp_count": 1,
+      "host_job_id": "e1b291706d534493b454baa735888f1d",
+      "host_manifest_sha256": "02755e5ad1c1cffc2b7af9df6cf776ec53fe737aa7ab60c96a2e91ead591a11b",
+      "native_jobs": [
+        {
+          "job_id": "7138bf69858c49138f1e0cb7f2f92e53",
+          "manifest_sha256": "f4d82c770dc53b0b2841b5c1f209e4785e101c313b68c9e9ea65d6d655e3fe9d",
+          "output_sha256": {
+            "curve.csv": "6b93c9a1913d76ab98c27d13c0b1f1f3ed99f3066841a690824298d8db65a3b0",
+            "curve.xy": "b7d64abf7db9971ce9704a935d8cca2ca428c81862d7d113454cba357a0bfb49"
+          },
+          "process_receipt_sha256": "5a7d5d2eaf825f5ca8a956f287cd9389bc5195656f8f56372d4a733292f9efe6",
+          "commands_sha256": "6e4225d138d682acbaa70991e73bbb81fe24c349beba09c9316835aa98a3b832"
+        }
+      ],
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "member": "spcforc",
+      "node_selection": "First printed node, ID retained in private receipt",
+      "reader_csv_sha256": "b024314955c311cf4dd2271251f166d805f6bb50754d755fae9a61e7b4a4b37f",
+      "numeric_summary": {
+        "available": true,
+        "samples": 1000,
+        "value_atol": 0.0,
+        "max_time_absolute_error": 2.373000000943648e-07,
+        "max_value_absolute_error": 0.0,
+        "nonzero_values": 0,
+        "zero_values": 1000,
+        "exact": false
+      }
+    },
+    {
+      "batch": "public_named",
+      "ordinal": 3,
+      "profile": "4.13",
+      "kind": "positive",
+      "component": "y_force",
+      "host_status": "succeeded",
+      "cpp_count": 1,
+      "host_job_id": "5a8ddf0227ac42f69b8bcd2e93f8f6cc",
+      "host_manifest_sha256": "7a34fad601d9664f5adc3f7fbfb317126b4adbf066b32ce4314c5eab126ab54d",
+      "native_jobs": [
+        {
+          "job_id": "745c9c376a1f47fdb848be967aa2c52e",
+          "manifest_sha256": "110c62105117ac7ed58b14d439618be2b781f33c22724806d5646f23f1fe5f44",
+          "output_sha256": {
+            "curve.csv": "64471f72485dd3e60b52dce1dfa6e04f4a650d6e490f1b74883cf4d1f828359f",
+            "curve.xy": "6b34966e46ac553cea18de5ff9412a75e028d525b596c0aca14b4b437a61868b"
+          },
+          "process_receipt_sha256": "b08eab76ff61456824e39da34e3285b9bcc38f9442549c244dee3cda2014af67",
+          "commands_sha256": "38e46315b0a876b11cefc75adc12f1d4f4b40070b50634a77db2925ef903a858"
+        }
+      ],
+      "corpus_id": "result.node997__dyna_pladebuk.Plade_300_150_4.BB",
+      "member": "spcforc",
+      "node_selection": "First printed node, ID retained in private receipt",
+      "reader_csv_sha256": "5afc138ccd296ceddc12152866b687657987c809bd7c6fa172d210a872014366",
+      "numeric_summary": {
+        "available": true,
+        "samples": 2,
+        "value_atol": 8.525199999999999e-07,
+        "max_time_absolute_error": 1.4899999983830625e-09,
+        "max_value_absolute_error": 1.0989999910115955e-08,
+        "nonzero_values": 1,
+        "zero_values": 1,
+        "exact": false
+      }
+    },
+    {
+      "batch": "public_named",
+      "ordinal": 4,
+      "profile": "4.13",
+      "kind": "missing_moments",
+      "component": "x_moment",
+      "host_status": "failed",
+      "cpp_count": 0,
+      "host_job_id": "204babc4f2e745c3a0d73a74260eb37d",
+      "host_manifest_sha256": "b915200119983d36ec65574868ba72e87044ad7f031b383306de40f5b9f3e51a",
+      "native_jobs": [],
+      "corpus_id": "result.node997__dyna_pladebuk.Plade_300_150_4.BB",
+      "member": "spcforc",
+      "node_selection": "First printed node, ID retained in private receipt",
+      "host_error": {
+        "type": "ResultsError",
+        "message": "SPCFORC requested moment component is not stored; missing values are unknown"
+      },
+      "numeric_summary": {
+        "samples": 0,
+        "available": false,
+        "native_jobs": 0
+      }
+    },
+    {
+      "batch": "public_named",
+      "ordinal": 5,
+      "profile": "4.10",
+      "kind": "positive",
+      "component": "x_force",
+      "host_status": "succeeded",
+      "cpp_count": 1,
+      "host_job_id": "4fe48d5f5b37484e83c597f74dcba102",
+      "host_manifest_sha256": "bb75fa80ca5b3bbf104dfab6d1d5eb60288ff57a90886cc074a8ddaaabbc59ef",
+      "native_jobs": [
+        {
+          "job_id": "780723a33fed4773bd6d3b24fd746a25",
+          "manifest_sha256": "6a062d6f7a65b0a83a1a705e7041b03e0490e0fb0458200058c7aa22e05f3d45",
+          "output_sha256": {
+            "curve.csv": "ae1f60a10ee33aff13ae44adda4e65d49f3b18b095a812435c88ed826d3e7c65",
+            "curve.xy": "5b3078e2ccebea6dea154645e786cb1bdb94ffe00a47732fc912d99e6fd95d49"
+          },
+          "process_receipt_sha256": "7384626b9df00f498d3d9a685e2a225eae75405279c336f9dd6e4f8962141c8a",
+          "commands_sha256": "691eab3831a4b6b0946a1c0f03b9da4d76cba972df82533c8ccdd0b42c8bf8ce"
+        }
+      ],
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "member": "spcforc",
+      "node_selection": "First printed node, ID retained in private receipt",
+      "reader_csv_sha256": "f36c8d3ba642bee379df2cae69e073aa0c9bb6a0b26dc6757d48a7f7c7d4db23",
+      "numeric_summary": {
+        "available": true,
+        "samples": 1000,
+        "value_atol": 4.4835e-07,
+        "max_time_absolute_error": 2.373000000943648e-07,
+        "max_value_absolute_error": 1.4739999998347741e-08,
+        "nonzero_values": 966,
+        "zero_values": 34,
+        "exact": false
+      }
+    },
+    {
+      "batch": "public_named",
+      "ordinal": 6,
+      "profile": "4.10",
+      "kind": "positive",
+      "component": "z_moment",
+      "host_status": "succeeded",
+      "cpp_count": 1,
+      "host_job_id": "9d75e254c99f4d799a9f5e98adcced7e",
+      "host_manifest_sha256": "9dc2c7a2dfdb4d24929bf01ab7949a3e8a0e03e11285208bf58df09d01c37f2f",
+      "native_jobs": [
+        {
+          "job_id": "cc330100e25f4fc48664cdcd0063ffbd",
+          "manifest_sha256": "e4472a8d0232515291f1039421fcd0f963fa05c448f21f2063811f282d301bef",
+          "output_sha256": {
+            "curve.csv": "6b93c9a1913d76ab98c27d13c0b1f1f3ed99f3066841a690824298d8db65a3b0",
+            "curve.xy": "b7d64abf7db9971ce9704a935d8cca2ca428c81862d7d113454cba357a0bfb49"
+          },
+          "process_receipt_sha256": "9e01cd2b8a8f56cde71d75f14f5c2b512e9104c20e195a59ce23bc38382f3f86",
+          "commands_sha256": "6e4225d138d682acbaa70991e73bbb81fe24c349beba09c9316835aa98a3b832"
+        }
+      ],
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "member": "spcforc",
+      "node_selection": "First printed node, ID retained in private receipt",
+      "reader_csv_sha256": "b024314955c311cf4dd2271251f166d805f6bb50754d755fae9a61e7b4a4b37f",
+      "numeric_summary": {
+        "available": true,
+        "samples": 1000,
+        "value_atol": 0.0,
+        "max_time_absolute_error": 2.373000000943648e-07,
+        "max_value_absolute_error": 0.0,
+        "nonzero_values": 0,
+        "zero_values": 1000,
+        "exact": false
+      }
+    },
+    {
+      "batch": "public_named",
+      "ordinal": 7,
+      "profile": "4.10",
+      "kind": "positive",
+      "component": "y_force",
+      "host_status": "succeeded",
+      "cpp_count": 1,
+      "host_job_id": "d4290257ef87424f84854f83d7c0a970",
+      "host_manifest_sha256": "2185f28ea8c85434ba5fbba1e50007eb4c0a9cf18a0ac7642315f06c608f2f32",
+      "native_jobs": [
+        {
+          "job_id": "cb444316f9294874a8bfbd6bd53c83d9",
+          "manifest_sha256": "7e0c103324c19466d52a1698d5a789eadbfd4c1312f1988bb0f1281e5757f6d7",
+          "output_sha256": {
+            "curve.csv": "64471f72485dd3e60b52dce1dfa6e04f4a650d6e490f1b74883cf4d1f828359f",
+            "curve.xy": "6b34966e46ac553cea18de5ff9412a75e028d525b596c0aca14b4b437a61868b"
+          },
+          "process_receipt_sha256": "28434111386657fad7cd514d123d30014ff00594443010c19fec80a21006adef",
+          "commands_sha256": "38e46315b0a876b11cefc75adc12f1d4f4b40070b50634a77db2925ef903a858"
+        }
+      ],
+      "corpus_id": "result.node997__dyna_pladebuk.Plade_300_150_4.BB",
+      "member": "spcforc",
+      "node_selection": "First printed node, ID retained in private receipt",
+      "reader_csv_sha256": "5afc138ccd296ceddc12152866b687657987c809bd7c6fa172d210a872014366",
+      "numeric_summary": {
+        "available": true,
+        "samples": 2,
+        "value_atol": 8.525199999999999e-07,
+        "max_time_absolute_error": 1.4899999983830625e-09,
+        "max_value_absolute_error": 1.0989999910115955e-08,
+        "nonzero_values": 1,
+        "zero_values": 1,
+        "exact": false
+      }
+    },
+    {
+      "batch": "public_named",
+      "ordinal": 8,
+      "profile": "4.10",
+      "kind": "missing_moments",
+      "component": "x_moment",
+      "host_status": "failed",
+      "cpp_count": 0,
+      "host_job_id": "09d6082667594ee7995dc40f9ecfc002",
+      "host_manifest_sha256": "99c3a0a8b75883d577872b5897b647e5a9cc1b26ad18a4837feeadb0435dd73a",
+      "native_jobs": [],
+      "corpus_id": "result.node997__dyna_pladebuk.Plade_300_150_4.BB",
+      "member": "spcforc",
+      "node_selection": "First printed node, ID retained in private receipt",
+      "host_error": {
+        "type": "ResultsError",
+        "message": "SPCFORC requested moment component is not stored; missing values are unknown"
+      },
+      "numeric_summary": {
+        "samples": 0,
+        "available": false,
+        "native_jobs": 0
+      }
+    }
+  ],
+  "public_numeric_counts": {
+    "compared_time_value_pairs": 4004,
+    "nonzero_force_values": 1934,
+    "written_zero_force_values": 70,
+    "written_zero_moment_values": 2000,
+    "nonzero_moment_values": 0,
+    "reader_matches_independent_literal_reference_exactly": true,
+    "native_pairs_all_exact": false,
+    "max_native_time_absolute_error": 2.373000000943648e-07,
+    "max_native_force_absolute_error": 1.4739999998347741e-08
+  },
+  "superseded_native_capture": {
+    "path": "docs/decisions/evidence/q06-commands-refresh/spcforc-native/evidence.json",
+    "actual_git_revision": "6101b1989e563b864760452e253db94e09db0b39",
+    "sha256_lf": "4792c901775f2553aafeb68cfd45517b6c4f243a0810868fd9266309eb793544",
+    "included_in_current_counts": false
+  },
+  "product_source_identity": [
+    {
+      "path": "src/ls_prepost_mcp/database_native.py",
+      "git_blob_id": "7b03b8e310255e6e464861ffbef985a2a46d0601",
+      "sha256_raw": "13853799e7b4128466c652757dd6843bde8b19ca75d48ff78d18c8e431fe7276",
+      "sha256_lf": "092cfcdf9839f727bb4941cc6d49bc4b1b6d0144509e67f03806a6b9d210f9c9"
+    },
+    {
+      "path": "src/ls_prepost_mcp/results_target_tools.py",
+      "git_blob_id": "c3c25837bdf4f93c885a4617155cacd9569bf4e6",
+      "sha256_raw": "0fe83f6221412cf2950c1592cbcba9e74a00dd1a83153fb6486946871aa46135",
+      "sha256_lf": "2bf1f406f702c6f1564321809610367e9f04e67975dbdf017c7785acc7c138ec"
+    },
+    {
+      "path": "src/ls_prepost_mcp/domain/results/ascii_spcforc.py",
+      "git_blob_id": "ae385d796d23fcf0c9f527ef9d7a2470e0d16877",
+      "sha256_raw": "a4c59601d3c802e44eb268477bf49eb6385cf11f094741398fb33b7ac167908d",
+      "sha256_lf": "6b9fb55afafa76165a4c371bb460c7ca204f2edb92711eb1a2d1ce2dd450fd7c"
+    },
+    {
+      "path": "src/ls_prepost_mcp/domain/results/ascii_records.py",
+      "git_blob_id": "3fd9c629934fb393c4fb48e5b90a1155a9996496",
+      "sha256_raw": "e1179702bdd9613f680eb9b75252ba90ef5094f167b7d3bbfb48d1c8f38d8a1b",
+      "sha256_lf": "4ecfadc5948634de747466b7c479ac0223b5a2768f07b897d11ae974077fdc2d"
+    },
+    {
+      "path": "src/ls_prepost_mcp/native_results.py",
+      "git_blob_id": "1c9197b4539a5bebf203d783739aab158681c1fa",
+      "sha256_raw": "884059b66f22ebee0ac6a209d85c8a0f3081778b4ccbbe21019895831ab54c65",
+      "sha256_lf": "9f13bca80de15c917f2ac99d4da11f6c6c06c5f979558307bc4c38709f707b0c"
+    },
+    {
+      "path": "src/ls_prepost_mcp/post_tools.py",
+      "git_blob_id": "7b60b49934e4aa66a13ced9ac27e2341a439dcf9",
+      "sha256_raw": "15eca06599b9df42be3c1f24e5dddb79979926fdf4098999c03f6c3e0d2ff366",
+      "sha256_lf": "9600dc712568da587263493045eb1900a2e8d97c30710510b0995d529951fa17"
+    },
+    {
+      "path": "src/ls_prepost_mcp/post_backend.py",
+      "git_blob_id": "e75af0106e8f738ece6cb031c651ace89311c485",
+      "sha256_raw": "e4d0ce76239efd743b80e70059d89f80fb23bb70a74f58c7b9a0009a3ca37be3",
+      "sha256_lf": "306fdc6c2a758dcd7675aa891c29c73d2fdecda9327fbdc84623f313124ce132"
+    },
+    {
+      "path": "src/ls_prepost_mcp/service.py",
+      "git_blob_id": "a098e7cb35515e5789cb3e3d1eacc5c87a2e50af",
+      "sha256_raw": "8166e8ca94faac5edb41d128b4fd56f71b95505c4e61bfccc77fadf0b8925717",
+      "sha256_lf": "28666dc3e52db0a12b3bc72e27eabd1a0300614863149292aaf7160e4487bc6b"
+    },
+    {
+      "path": "src/ls_prepost_mcp/config.py",
+      "git_blob_id": "88a6e65a584c5f6de01bfaaf58bbc9fa38ed2b8b",
+      "sha256_raw": "e8b90b2adf7772827b9fcecff375d38d26901427321c137925783d1734a511b2",
+      "sha256_lf": "7d58190a6aff3175ca2e68614fc4ff8bc0b24b94cb2b8c144dbeba6d199bab56"
+    },
+    {
+      "path": "src/ls_prepost_mcp/jobs.py",
+      "git_blob_id": "edc9de41fe5d444f2c25a3cb09617b6851292732",
+      "sha256_raw": "529f2a4a07308c6cb5f0815e37355de7de1ae871bac55b42a853361fa9e930ce",
+      "sha256_lf": "c1d442603221cf453911431fa92d84f6cbdac99338f92c7c06a559b8adb5cea2"
+    },
+    {
+      "path": "src/ls_prepost_mcp/runner.py",
+      "git_blob_id": "47c373fd48a30efc8705339d2bb8bccf61522f48",
+      "sha256_raw": "e4eb21f5dec36f22521eb72ad6f2e02349f012b0e3920817c39ecae8681066c5",
+      "sha256_lf": "879b3e89756c4064305aecdad4ffa1b17c0063d0b5693a01145c133c74d5cf0b"
+    },
+    {
+      "path": "src/ls_prepost_mcp/core/contracts.py",
+      "git_blob_id": "43126d7c12aa28647d9c0d70e4da1edc37ac5847",
+      "sha256_raw": "1962deab163fae9a2362f006c10baf5ac9d3804d37ca73c3575554583b56a5e9",
+      "sha256_lf": "766b9776f4836e6f86ea5940bbc8cdd8b33a481a9526761e2bf36331f5ded293"
+    },
+    {
+      "path": "src/ls_prepost_mcp/core/native_log.py",
+      "git_blob_id": "0680ed14409bb7e19c2a6c0446857bb8f45859a0",
+      "sha256_raw": "4748ee4015ca9e46d7d0e9094daf8a1e7e356ccae205b8fb212ece6fd9abca32",
+      "sha256_lf": "72e2228765f1b0d6b3485dae5cd7fe70fed2af1b5bdd4059c74a274fdeea9fb6"
+    },
+    {
+      "path": "src/ls_prepost_mcp/core/validation.py",
+      "git_blob_id": "9dfb095e5345bf5c26d1a561624b1205f61e196b",
+      "sha256_raw": "f7eefa428f84802cce1dba12d6b32d61198542055c7ae600a00dee2420988c9c",
+      "sha256_lf": "ec5675597286ae27923ee42c71a669c728cd0f9b5e706610dd34b0cfccbcde65"
+    },
+    {
+      "path": "src/ls_prepost_mcp/native/versions.py",
+      "git_blob_id": "33027d826dba48246cf6abb19494f3e1ee6631ea",
+      "sha256_raw": "19fa093ed466f4fc5b1f7f67fc4cafc31a5ec965b7b186f0e8296bc877f56bae",
+      "sha256_lf": "2f89a38747147f64f9e5dfc1b8237880a7e64a22e06825d916b8fb4a7d28c4d9"
+    },
+    {
+      "path": "src/ls_prepost_mcp/native/_version_resource.py",
+      "git_blob_id": "c37988b044468890d407659ef7e31c9c590058b3",
+      "sha256_raw": "fe54f370c81c200607f40d966eb567564c06787768618105dcf256d4579795a3",
+      "sha256_lf": "37dd457b2750e5c83ac9f70b566c7aba4ae9129fde17eb8e5bd20b18a6597eb5"
+    },
+    {
+      "path": "src/ls_prepost_mcp/native/commands.py",
+      "git_blob_id": "01655d6892802e7a1a542124817cf95b0645ac69",
+      "sha256_raw": "5c67ad99da46ce6632c36370367b3cea0b1668e57e595e4b5ac333be6721aa2e",
+      "sha256_lf": "661a0ef40a43e99077b89c985f3f3b7e95f68c8381236383e188674129535943"
+    },
+    {
+      "path": "src/ls_prepost_mcp/engine/__init__.py",
+      "git_blob_id": "e1644b99c392adcb752628904f9ac4cfda3f0df6",
+      "sha256_raw": "07cd8ae68e2f00d2baf0619e5d2922a2df846e78a99e4b9a23f941abcd07e5ec",
+      "sha256_lf": "fa6a06c3d0282c2674d2126d0c4f47389945bab192a848f3761f3790e7715758"
+    },
+    {
+      "path": "src/ls_prepost_mcp/engine/batch.py",
+      "git_blob_id": "95014a32c2d6d5cc17bc498d8103f89be4abda59",
+      "sha256_raw": "bfeff45a1c448c4a09c3a703fb0e7764867ee67b40356dc45c42fa68e0e6e1dd",
+      "sha256_lf": "aa3f528a8559c258a80ce4029e9c9066779e973bf846a786c8c8293a648d75df"
+    },
+    {
+      "path": "src/ls_prepost_mcp/engine/jobs.py",
+      "git_blob_id": "123a95fd8b2fd42d441ef5c17cfa33e324f8436e",
+      "sha256_raw": "aa38eaaf6c3ee70f79ef9748f03c6006520632d8a17ccc5de047601a59aac6e3",
+      "sha256_lf": "dde118008f398955789c34573ba97123d278d6e6937095c111dd123e52643725"
+    },
+    {
+      "path": "src/ls_prepost_mcp/engine/context.py",
+      "git_blob_id": "adf67daac54abde729d4437fa19d70157b5baf0a",
+      "sha256_raw": "3b3772b8cbb04a4efdf8de37bf9cb6574de0ea0e13af3da4ddf28e7949f7a1b5",
+      "sha256_lf": "65896f1fc4072de09e0950da79b017d2aa65fef75268bc3d30b29d414d6c95cb"
+    },
+    {
+      "path": "src/ls_prepost_mcp/engine/environment.py",
+      "git_blob_id": "82ebbeaac8df434a2fde912e9f90a67729badb60",
+      "sha256_raw": "2474ee8663bf9ff60420267280edcd6dbd67875746956beccbff99a75051ebdd",
+      "sha256_lf": "ccdf115ccc6a1a81892da35d922a93f73b8a9242ced5ec941c657cfa80bd008d"
+    },
+    {
+      "path": "src/ls_prepost_mcp/engine/processes.py",
+      "git_blob_id": "2980ace1e28d2d7b1a536123e76d470dd3f7d2c0",
+      "sha256_raw": "936d17ace5ea4b7f968038c283701bcfc620d3eff726db2464e975cc1157b69f",
+      "sha256_lf": "5bf97cb28f5e52f69bb46d52f38aa8a7469eaa3ad244e925f76f44a69dee866a"
+    },
+    {
+      "path": "src/ls_prepost_mcp/engine/windows_job.py",
+      "git_blob_id": "ba973921551e48604211c6580a3efadc2ba3e0c7",
+      "sha256_raw": "c03973c3e02916ceeaf23f03a39243eea301d149482f894d72c65874c75fda18",
+      "sha256_lf": "265943dd2c706a9923bf434d7107a6f54f33aba4b44841489c26b779c5285cc0"
+    },
+    {
+      "path": "src/ls_prepost_mcp/engine/workspace.py",
+      "git_blob_id": "8dd6ff0ecc9df22146b975f3859983b468541ce3",
+      "sha256_raw": "537b6ae15b27ce6eae03776534b293e6066ac4662c4e35bee49edd1df4efe91c",
+      "sha256_lf": "27f2fb9b9a6446fb3fcebd7e539c4b07463fbb9521ea981db30e384ac3e0a3fe"
+    },
+    {
+      "path": "src/ls_prepost_mcp/domain/model/access.py",
+      "git_blob_id": "a07323c01b32b0fbe282c76873b4c8bc73a4a3ad",
+      "sha256_raw": "74e8646b2d9e556e050f000ba20d9e9ae82722f738a5cc3eef3bab102e2e59f3",
+      "sha256_lf": "69e7b3fcbb4370db720768b88da4a41b8dc45a8e41b5569a78e5d2de6859a44f"
+    },
+    {
+      "path": "src/ls_prepost_mcp/domain/model/includes.py",
+      "git_blob_id": "9d62c28cbdb610a596b275cd0c737482535c0571",
+      "sha256_raw": "02f18328199c51887744157d0e0e933ae45c24ceb6222b105f02dd9a3721891d",
+      "sha256_lf": "74b49f6702e7c2450d527576fa1df3968e4545623d4c11aefe094283fcf84995"
+    },
+    {
+      "path": "src/ls_prepost_mcp/__init__.py",
+      "git_blob_id": "fe98c62bb9b95044a7a852ee43cca2fb7b4efa77",
+      "sha256_raw": "2788353eb134ffd9231c0835061485c5ad5cf09e847d5d5e8c997c7b73f5a69a",
+      "sha256_lf": "c0cecc6f4dafed1f922e70ce88807512ef1957528ac661125d04cc512e35fb32"
+    },
+    {
+      "path": "src/ls_prepost_mcp/core/__init__.py",
+      "git_blob_id": "2ecd212d6382accc360e924ec8a2221cef1a7e2e",
+      "sha256_raw": "9f3a5d9f34af384cb7321cb52da3c828a83edec322bc1b152904c8c7e3f1266b",
+      "sha256_lf": "ed52ab7bca15065401db302f15cd461adfbaa281e202ed2adac48867d2dd8495"
+    },
+    {
+      "path": "src/ls_prepost_mcp/native/__init__.py",
+      "git_blob_id": "d9dde32227de85d9e3bdb874d59933ddc77bcb59",
+      "sha256_raw": "a36143473f8e8f86ddda8e74f77b3be085490b3b42c820c6898864b380371c1b",
+      "sha256_lf": "e8201588b467c9bc75b8cbc7c03ecb74d01a029e6f3148b6f63ac2113cbb470d"
+    }
+  ],
+  "test_source_identity": [
+    {
+      "path": "tests/test_spcforc_native_check.py",
+      "git_blob_id": "1e91ef32f2ed6aa753329132439fe145a90a3021",
+      "sha256_raw": "75851ecd0dc1633269a3300964f0ecb6a6ecfa930c3215047abe3b2c2f4a63c4",
+      "sha256_lf": "c0ac1a1df1734e69311c52764a52e20a437d3d39a2e50176b24ab5d98472447c"
+    }
+  ],
+  "supporting_source_identity": [
+    {
+      "path": "tools/verify_ascii_spcforc_corpus.py",
+      "git_blob_id": "6be14b3cce15e1062941d9ba7820a7c7680e7bc5",
+      "sha256_raw": "c82721ab7944678284e1c72b15e4b8711054d25bfc0a31ae5a6b8667adbac79f",
+      "sha256_lf": "2254bb8e43239b2aafebeefd544c74d0d0bf7f545a83a9896e3133dd1e982b4e"
+    },
+    {
+      "path": "tools/native_regression.py",
+      "git_blob_id": "1b06f05117672ae473c1309eed30072b0be4a7bf",
+      "sha256_raw": "0d99e0a6e6a48ae1af74200fdd18a87dfa0d3d1ae714944cdb4670dbbf2ff820",
+      "sha256_lf": "077c9b7e56daaa028312f1b02fc280c1e724ac5d93e8451a91eb0789716053f1"
+    }
+  ],
+  "profile_observations": [
+    {
+      "version": "4.13",
+      "file_version": "4.13.0.1",
+      "product_version": "4.13.0.1",
+      "fixed_file_version": "4.13.0.1",
+      "version_source": "file_version_resource",
+      "policy": "primary",
+      "batch": true,
+      "resource_conflict": false,
+      "resource_string_conflict": false,
+      "configured_label_conflict": false,
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "readonly_configuration_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d"
+    },
+    {
+      "version": "4.10",
+      "file_version": "4.10.0.1",
+      "product_version": "4.10.0.1",
+      "fixed_file_version": "4.9.0.1",
+      "version_source": "file_version_resource",
+      "policy": "regression_subset",
+      "batch": true,
+      "resource_conflict": true,
+      "resource_string_conflict": false,
+      "configured_label_conflict": false,
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "readonly_configuration_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272"
+    }
+  ],
+  "owned_reproduction_assets": [
+    {
+      "intended_repository_path": "tests/data/spcforc-native/spcforc",
+      "sha256": "7c7c045c48b40d109bb83a45d56c0a4c7af0df18699775730ef0d14d9d776a0f",
+      "bytes": 1454,
+      "status": "delivered; byte-identical LF data to fresh actual owned Native fixture",
+      "repository_path": "tests/data/spcforc-native/spcforc"
+    },
+    {
+      "intended_repository_path": "tests/data/spcforc-native/hand-oracle.json",
+      "sha256": "f60ddc682ee122e7ee8ad1592b870f8694093f77d146004eebf237d871be1ced",
+      "bytes": 721,
+      "status": "delivered; byte-identical LF data to fresh actual owned Native fixture",
+      "repository_path": "tests/data/spcforc-native/hand-oracle.json"
+    }
+  ],
+  "public_sources": [
+    {
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "member": "spcforc",
+      "sha256": "614a8fbc6f4b650e7c6dc68dd5567a92389f1e79b9ef7119323523317e2ef82d",
+      "size_bytes": 8568179,
+      "selected_node_count": 1,
+      "selection": "first printed node from independent Decimal/token scan",
+      "frames": 1000,
+      "source_node_count": 45,
+      "moments_stored": true
+    },
+    {
+      "corpus_id": "result.node997__dyna_pladebuk.Plade_300_150_4.BB",
+      "member": "spcforc",
+      "sha256": "c6cb30a74e4b40b9bc98cfdc1b4b1082817766782e463f06cf67ad7301c87808",
+      "size_bytes": 6283,
+      "selected_node_count": 1,
+      "selection": "first printed node from independent Decimal/token scan",
+      "frames": 2,
+      "source_node_count": 32,
+      "moments_stored": false
+    }
+  ],
+  "public_catalog_sha256": "cabbdbd4909955660a0db8abbc00daa2e983bf01283c2395d1067faab7b8bbe3",
+  "current_batches": [
+    {
+      "role": "owned_named",
+      "actual_git_revision": "416606b28ef3892ebc00dad7c7cb814077178f52",
+      "proof_sha256": "9e51f4090549bc41605ec3579cbb41105a980e00e2b5ca427c671fdfd6f2396c",
+      "host_requests": 18,
+      "cpp_count": 28,
+      "positive_hosts": 12,
+      "wrong_native_parent_rejections": 4,
+      "missing_moment_zero_cpp_hosts": 2,
+      "all_final_guards_true": true,
+      "final_guard_count": 12,
+      "final_guards": {
+        "source_snapshot": true,
+        "source_integrity": true,
+        "input_integrity": true,
+        "profiles": true,
+        "controller_sha256": true,
+        "host_count": true,
+        "native_count": true,
+        "unique_ids": true,
+        "profile_pair": true,
+        "typed_outcomes": true,
+        "missing_moments": true,
+        "native_receipts": true
+      }
+    },
+    {
+      "role": "public_named",
+      "actual_git_revision": "416606b28ef3892ebc00dad7c7cb814077178f52",
+      "proof_sha256": "2942166ebf13a1f09714506e7250fcb4bc1e6a06f5918d13f86c48b5aec8566f",
+      "host_requests": 8,
+      "cpp_count": 6,
+      "positive_hosts": 6,
+      "wrong_native_parent_rejections": 0,
+      "missing_moment_zero_cpp_hosts": 2,
+      "all_final_guards_true": true,
+      "final_guard_count": 13,
+      "final_guards": {
+        "source_snapshot": true,
+        "source_integrity": true,
+        "input_integrity": true,
+        "profiles": true,
+        "controller_sha256": true,
+        "host_count": true,
+        "native_count": true,
+        "unique_ids": true,
+        "profile_pair": true,
+        "typed_outcomes": true,
+        "missing_moments": true,
+        "native_receipts": true,
+        "public_numeric_total": true
+      }
+    }
+  ],
+  "private_producer_identity": [
+    {
+      "role": "source_binding",
+      "basename": "bind_spc.py",
+      "sha256": "4439b6c560aca2c545a2ec135c7035de607b32a425b170b9def3081068a0ea28",
+      "availability": "Private local audit archive"
+    },
+    {
+      "role": "serial_controller",
+      "basename": "capture_spc.py",
+      "sha256": "7761275aa4bf4b50b46a973e8e234238dcbdc62e74113dfc482d4bec3d351c18",
+      "availability": "Private local audit archive"
+    },
+    {
+      "role": "independent_readback",
+      "basename": "audit_spc.py",
+      "sha256": "052bb2e6ad8653d47d67746be3e5b90150e17ab0a87ea72968f268168a8cc85e",
+      "availability": "Private local audit archive"
+    },
+    {
+      "role": "metadata_publisher",
+      "basename": "publish_spc.py",
+      "sha256": "e0279b85f49fdf7d631c7c6961779ca6fb0c4ed0a242a1c80c25a54617eda1aa",
+      "availability": "Private local audit archive"
+    }
+  ],
+  "cleanup": {
+    "measurement": {
+      "audited_staged_file_count": 6,
+      "audited_staged_bytes": 34285282,
+      "deleted_file_count": 0,
+      "original_sources_recoverable": true,
+      "all_native_artifacts_rechecked": true
+    },
+    "plan": {
+      "status": "retained_private",
+      "preserve": "Original inputs, full job receipts, raw logs, CSV and XY files retained locally"
+    },
+    "private_audit_receipt_sha256": "d287905046dc041f93b9d49a5dfcc0190fff282a16e655a4ba6801f47372c563"
+  },
+  "independent_readback": {
+    "producer_imported": false,
+    "project_imported": false,
+    "native_jobs_created": 0,
+    "all_readback_checks_passed": true,
+    "raw_file_count": 730,
+    "raw_file_index_sha256": "9556607fae109a9d72cbaac1a871ded6d92e24fbf275bad30a7f183405672bd9",
+    "capture_receipt_sha256": "c974caac8857fdb1bac7d3b4531bd8a0aa8aff071646ca8dcf9efca3e2e5a0be"
+  },
+  "limitations": [
+    "Q06 remains partial; this is finite L2 numerical agreement, not general database acceptance or physical calibration",
+    "Observed executable hashes only. Installed 4.10.11 differs from the old 4.10 binary. No extrapolation to other builds or 4.11.",
+    "Only six raw per-node local components; no resultants 4/8, sets 9+, repeated node across sets, global basis or frame transform",
+    "Public-source Native check covers one printed node and selected components only; remaining nodes/components are not natively certified",
+    "Real-public Native moments remain written zeros; nonzero moment Native evidence comes from owned synthetic source only",
+    "No solver, GUI, session, continuous CPP creation-time observation, unit calibration, deletion-validity or conservation certification",
+    "Private absolute paths, namespaces, raw logs, vendor excerpts and public-source contents/CSVs are intentionally excluded"
+  ],
+  "publication_transform": "Fresh run at recorded revision. Prior tests and earlier probes remain historical. Public inputs, raw logs and paths are excluded.",
+  "report": "report.md",
+  "report_sha256_lf": "4c8d5e996739097140e7dc13b77b173579eb1e55732b298fa7b151fce1a8c0bf"
+}

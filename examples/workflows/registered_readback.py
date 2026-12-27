@@ -27,6 +27,17 @@ from ls_prepost_mcp.native_results import stage
 OUTPUTS = [{"name": name, "kind": "csv"} for name in ("registry.csv", "samples.csv")]
 
 
+def open_tables(staged):
+    """Open declared outputs before SCLBinoutOpen changes the working directory on older builds."""
+    path = nc.scl_string(staged, style="native")
+    require(len(path.encode("utf8")) <= 200 and all(ord(c) >= 32 for c in str(staged)), "Unsafe SCL file path")
+    return [
+        'fp=fopen("samples.csv","w");', "if(fp==NULL)return;",
+        'reg=fopen("registry.csv","w");', "if(reg==NULL){fclose(fp);return;}",
+        f"h=SCLBinoutOpen({path});", "if(h==NULL){fclose(reg);fclose(fp);return;}",
+    ]
+
+
 def family(source, guard):
     """Hash the complete shard family, including large files and numeric size continuations."""
     guard(source)

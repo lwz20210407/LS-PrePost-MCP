@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from ls_prepost_mcp import fringe_render, fringe_sampling, native_results
+from ls_prepost_mcp import fringe_image, fringe_render, fringe_sampling, native_results
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.contracts import Artifact, JobResult
 from ls_prepost_mcp.fringe_validation import digest
@@ -213,7 +213,7 @@ def test_explicit_auto_uses_one_native_tensor_and_an_explicit_scalar_point(tmp_p
     monkeypatch.setattr(service, "run_script", render_script)
     monkeypatch.setattr(fringe_render, "verify_batch", lambda *a, **kw: build)
     monkeypatch.setattr(fringe_render, "verify_titles", lambda *a, **kw: ({"quantity": "stress_x"}, {}))
-    monkeypatch.setattr(fringe_render, "compare", lambda *a, **kw: [])
+    monkeypatch.setattr(fringe_image, "compare", lambda *a, **kw: [])
     result = JobResult.model_validate(service.render_fringe(
         str(source), family="shell", quantity="stress_x", units="MPa", time_units="s", part_id=55,
         time=.625, stored_point="auto", layer=layer, averaging="none"))

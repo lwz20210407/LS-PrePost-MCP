@@ -3,9 +3,8 @@
 import csv
 
 from examples.workflows.discrete_section import selector
-from examples.workflows.registered_readback import verify_program
+from examples.workflows.registered_readback import open_tables, verify_program
 from ls_prepost_mcp.fringe_validation import require
-from ls_prepost_mcp.native import commands as nc
 from ls_prepost_mcp.native_binout_database import compare
 from ls_prepost_mcp.native_binout_scl import HEADER, _read_array
 
@@ -34,17 +33,13 @@ def program(staged, database, component, record):
     require(1 <= len(ids) <= 1000 and all(type(i) is int for i in ids) and len(set(ids)) == len(ids)
             and set(ids) <= set(groups[group]) and 1 <= states * len(ids) <= 1_000_000,
             "Invalid SCL selection or size")
-    path = nc.scl_string(staged, style="native")
-    require(len(path.encode("utf8")) <= 200 and all(ord(c) >= 32 for c in str(staged)), "Unsafe SCL file path")
     close = "free(wanted);free(t);free(v);free(probe);fclose(reg);fclose(fp);SCLBinoutClose(h);"
     clean = "free(uids);" + close
     lines = [
         "/*LS-SCRIPT*/", "define:", "void main(void){", "char *h;",
         "BINOUT_Parameter p;", "Int i,j,k,n,ok,ni,found;", "Int *uids=NULL;", "Int *wanted=NULL;",
         "Float *t=NULL;", "Float *v=NULL;", "Float *probe=NULL;", "FILE *fp;", "FILE *reg;",
-        f"h=SCLBinoutOpen({path});", "if(h==NULL)return;",
-        'fp=fopen("samples.csv","w");', "if(fp==NULL){SCLBinoutClose(h);return;}",
-        'reg=fopen("registry.csv","w");', "if(reg==NULL){fclose(fp);SCLBinoutClose(h);return;}",
+        *open_tables(staged),
         'fprintf(fp,"' + ",".join(HEADER) + '\\n");', 'fprintf(reg,"group_code,entity_id\\n");',
         f"wanted=malloc({len(ids)}*sizeof(Int));", f"t=malloc({states}*sizeof(Float));",
         f"v=malloc({states}*sizeof(Float));", f"probe=malloc({states}*sizeof(Float));",

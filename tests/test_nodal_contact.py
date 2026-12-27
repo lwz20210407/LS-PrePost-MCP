@@ -105,6 +105,8 @@ def records():
 def test_scl_uses_declared_contact_and_two_independent_buffers():
     script = scl.program(Path("contact-input"), 12, "y_force", records())
     assert 'SCLBinoutOpen("contact-input")' in script
+    for name in ("samples.csv", "registry.csv"):
+        assert script.index(f'fopen("{name}","w")') < script.index("SCLBinoutOpen(")
     assert script.count("p.cid=12;") == 2
     for side in client.SIDES:
         assert f"BINOUT_NCFORC_NUM_{side.upper()}ID" in script

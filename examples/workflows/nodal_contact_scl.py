@@ -5,9 +5,8 @@ import csv
 import numpy as np
 
 from examples.workflows.nodal_contact import COMPONENTS, SIDES
-from examples.workflows.registered_readback import verify_program
+from examples.workflows.registered_readback import open_tables, verify_program
 from ls_prepost_mcp.fringe_validation import require
-from ls_prepost_mcp.native import commands as nc
 from ls_prepost_mcp.native_binout_database import compare
 from ls_prepost_mcp.native_binout_scl import HEADER, _read_array
 
@@ -21,16 +20,12 @@ def program(staged, contact, component, records):
     require(1 <= states <= 1000000 and set(records) == set(SIDES), "Invalid NCFORC state or side selection")
     width = sum(len(item["ids"]) for item in records.values())
     require(width <= 1000 and width * states <= 1000000, "Oversized NCFORC selection")
-    path = nc.scl_string(staged, style="native")
-    require(len(path.encode("utf8")) <= 200 and all(ord(c) >= 32 for c in str(staged)), "Unsafe SCL file path")
     close = "free(wanted);free(t);free(v);free(probe);fclose(reg);fclose(fp);SCLBinoutClose(h);"
     lines = [
         "/*LS-SCRIPT*/", "define:", "void main(void){", "char *h;",
         "BINOUT_Parameter p;", "Int i,j,k,n,ok,ni,found;", "Int *uids=NULL;", "Int *wanted=NULL;",
         "Float *t=NULL;", "Float *v=NULL;", "Float *probe=NULL;", "FILE *fp;", "FILE *reg;",
-        f"h=SCLBinoutOpen({path});", "if(h==NULL)return;",
-        'fp=fopen("samples.csv","w");', "if(fp==NULL){SCLBinoutClose(h);return;}",
-        'reg=fopen("registry.csv","w");', "if(reg==NULL){fclose(fp);SCLBinoutClose(h);return;}",
+        *open_tables(staged),
         'fprintf(fp,"' + ",".join(HEADER) + '\\n");', 'fprintf(reg,"contact,side,node_id\\n");',
         f"wanted=malloc({width}*sizeof(Int));", f"t=malloc({states}*sizeof(Float));",
         f"v=malloc({states}*sizeof(Float));", f"probe=malloc({states}*sizeof(Float));",

@@ -4,24 +4,56 @@ import json
 
 from tests.test_native_energy_baseline import EVIDENCE, EXTRA, ROOT, digest
 
-CURRENT = EVIDENCE / "observations.json"
-DATA = json.loads(CURRENT.read_bytes())
+EXTENDED = EVIDENCE / "observations.json"
+DATA = json.loads(EXTENDED.read_bytes())
 BASE = json.loads((EVIDENCE / "baseline.json").read_bytes())
 RUNS = DATA["runs"]
+CURRENT = EVIDENCE / "guarded.json"
+GUARDED = json.loads(CURRENT.read_bytes())
 
 
 def test_q12_jobs_bind_current_code_and_all_known_owners():
-    assert digest(CURRENT) == "953b8f11223234bd3adb0652f30ce3194f3b040d0664ef2b53361d1a7004bbdc"
+    assert digest(EXTENDED) == "953b8f11223234bd3adb0652f30ce3194f3b040d0664ef2b53361d1a7004bbdc"
     assert DATA["tree"] == "07faa3e25291c56a391a4841edf33cb3a8babb7b"
     assert DATA["sources"] == BASE["sources"]
     changed = {k for k, v in DATA["modules_sha256_lf"].items() if BASE["modules_sha256_lf"][k] != v}
     assert changed == {"energy_tools.py", "native_energy_scl.py"}
-    for name in ("energy_tools.py", "native_energy.py", "native_energy_scl.py"):
-        assert digest(ROOT / "src/ls_prepost_mcp" / name) == DATA["modules_sha256_lf"][name]
+    assert digest(CURRENT) == "83d507575d4892ab7e41b1b20ea1b0986974d0bf5397128a122499b5df325c5c"
+    assert GUARDED["tree"] == "b45ac1313a6de7555af90c128d6cea97217b43fd"
+    assert GUARDED["sources"] == DATA["sources"]
+    changed = {k for k, v in DATA["modules_sha256_lf"].items() if GUARDED["modules_sha256_lf"][k] != v}
+    assert changed == {"native_energy.py", "native_energy_scl.py"}
+    for name in ("energy_tools.py", "native_energy.py", "native_energy_scl.py", "native_binout_scl.py"):
+        assert digest(ROOT / "src/ls_prepost_mcp" / name) == GUARDED["modules_sha256_lf"][name]
     bolt = DATA["sources"]["bolt"]
     assert set(bolt["sha256"]) == {"binout0000", "binout0004", "binout0005", "binout0007"}
     assert bolt["requested_file"] == "binout0004" and set(bolt["shard_owners"].values()) == {"binout0000"}
     assert set(DATA["sources"]["heart"]["sha256"]) == {"binout"}
+
+
+def test_guarded_replays_use_new_jobs_and_preserve_every_historical_curve_and_bound():
+    joined = [*BASE["runs"], *RUNS, *GUARDED["runs"]]
+    ids = [uid for r in joined for uid in (r["job"], r["native"]["jobs"][0]["job_id"])]
+    assert len(ids) == len(set(ids)) == 24
+    for old, new in zip(RUNS, GUARDED["runs"], strict=True):
+        for key in ("case", "profile", "status", "verdict", "parameters", "max_abs_error",
+                    "exact_f32_after_conversion"):
+            assert old[key] == new[key]
+        for name in ("energy_balance.csv", "part_energy.csv"):
+            assert old["artifacts"][name] == new["artifacts"][name]
+        assert {k: v for k, v in old["native"].items() if k != "jobs"} == {
+            k: v for k, v in new["native"].items() if k != "jobs"
+        }
+        first, second = (r["native"]["jobs"][0] for r in (old, new))
+        assert len(new["native"]["jobs"]) == 1
+        for key in ("csv_sha256", "input_sha256", "executable_sha256", "samples", "series",
+                    "max_time_error", "max_abs_error", "shard"):
+            assert first[key] == second[key]
+        assert first["script_sha256"]["energy.scl"] != second["script_sha256"]["energy.scl"]
+        audit = new["audit"]
+        assert audit["guarded_reads"] == (16 if new["case"] == "heart" else 18)
+        assert audit["pid"] > 0 and audit["returncode"] == 0 and audit["graphics"] is False
+        assert len(audit["echo_sha256"]) == len(audit["source_config_sha256"]) == 64
 
 
 def test_both_new_profiles_now_cover_the_old_omissions():

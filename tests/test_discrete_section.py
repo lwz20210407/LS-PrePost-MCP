@@ -106,6 +106,8 @@ def test_no_inferred_rotational_registry(tmp_path, flags):
 ])
 def test_scl_selects_typed_registry_and_named_field(db, component, groups, ids, token):
     script = scl.program(Path("input_data"), db, component, dict(ids=ids, time=TIME, groups=groups))
+    for name in ("samples.csv", "registry.csv"):
+        assert script.index(f'fopen("{name}","w")') < script.index("SCLBinoutOpen(")
     enum = "BINOUT_" + db.upper() + "_"
     for count, key in scl.REGISTRIES[db].values():
         assert enum + count in script and enum + key in script

@@ -8,7 +8,9 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence/i08-client-migration/evidence.json"
-CURRENT = ROOT / "docs/decisions/evidence/i08-render-fringe/evidence.json"
+FRINGE = ROOT / "docs/decisions/evidence/i08-render-fringe/evidence.json"
+CURRENT = ROOT / "docs/decisions/evidence/i08-automation-movie/evidence.json"
+ADDED = {"record_to_recipe", "run_sweep", "export_movie"}
 PRODUCTS = {
     "src/ls_prepost_mcp/operation_registry.py", "src/ls_prepost_mcp/data/operations.json",
     "src/ls_prepost_mcp/server.py", "src/ls_prepost_mcp/compact_server.py",
@@ -68,7 +70,7 @@ def test_new_host_context_keeps_previous_active_typed_write_artifacts_unchanged(
 
 
 def test_new_wire_capture_keeps_legacy_names_and_registers_only_render_fringe():
-    source = CURRENT.read_bytes().replace(b"\r\n", b"\n")
+    source = FRINGE.read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(source).hexdigest() == "a96800a848c280b4f7c6e90ed6a22977a98808a09f5166491fd69e52d78ece03"
     data = json.loads(source)
     assert data["actual_git_revision"] == "a67a31de85ef87a8a75208967d5b7c5092e7c799"
@@ -88,11 +90,9 @@ def test_new_wire_capture_keeps_legacy_names_and_registers_only_render_fringe():
         assert hashlib.sha256((EVIDENCE.parent / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == expected
     for group in ("product_source_identity", "test_source_identity"):
         assert {r["path"] for r in data[group]} == {r["path"] for r in read()[group]}
-        if group == "test_source_identity":
-            continue  # Test blobs are bound to their actual captured revision above.
+        # The archived capture is bound to its source revision in the Git check below.
         for row in data[group]:
-            raw = (ROOT / row["path"]).read_bytes().replace(b"\r\n", b"\n")
-            assert hashlib.sha256(raw).hexdigest() == row["sha256_lf"]
+            assert len(row["git_blob_id"]) == 40 and len(row["sha256_lf"]) == 64
     catalog = data["catalog"]
     assert catalog["full_default"] == catalog["full_explicit"] == catalog["registered"] == 164
     assert (catalog["compatibility_names"], catalog["canonical"]) == (142, 22)
@@ -102,6 +102,7 @@ def test_new_wire_capture_keeps_legacy_names_and_registers_only_render_fringe():
     assert catalog["registration_implies_native_support"] is False
     assert catalog["aliases_with_newly_registered_target"] == ["render_gui_field", "render_snapshot"]
     operations = json.loads((ROOT / "src/ls_prepost_mcp/data/operations.json").read_bytes())["operations"]
+    operations = [row for row in operations if row["name"] not in ADDED]
     names = {row["name"] for row in operations}
     expected = {
         row["name"]: dict(
@@ -119,7 +120,7 @@ def test_new_wire_capture_keeps_legacy_names_and_registers_only_render_fringe():
 
 def test_prior_metadata_git_objects_and_original_registration_rows_are_preserved():
     original = read()
-    data = json.loads(CURRENT.read_bytes())
+    data = json.loads(FRINGE.read_bytes())
     base = data["baseline_registration"]
     assert base["actual_git_revision"] == "2a14d590cf132060ef9278d535a6fa5f024a17b4"
     if subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, text=True).strip() == "true":
@@ -133,8 +134,14 @@ def test_prior_metadata_git_objects_and_original_registration_rows_are_preserved
     body = subprocess.check_output(["git", "show", ref], cwd=ROOT)
     assert hashlib.sha256(body).hexdigest() == base["sha256_git"]
     before = json.loads(body)
-    after = json.loads((ROOT / name).read_bytes())
     revision = data["actual_git_revision"]
+    after = json.loads(subprocess.check_output(["git", "show", revision + ":" + name], cwd=ROOT))
+    for group in ("product_source_identity", "test_source_identity"):
+        for row in data[group]:
+            ref = revision + ":" + row["path"]
+            assert subprocess.check_output(["git", "rev-parse", ref], cwd=ROOT, text=True).strip() == row["git_blob_id"]
+            blob = subprocess.check_output(["git", "show", ref], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == row["sha256_lf"]
     changed = subprocess.check_output(["git", "diff", "--name-only", base["actual_git_revision"], revision,
                                        "--", "src/ls_prepost_mcp/"], cwd=ROOT, text=True).splitlines()
     history = data["historical_change_context"]
@@ -147,3 +154,78 @@ def test_prior_metadata_git_objects_and_original_registration_rows_are_preserved
     assert len(old) == 163 and set(current) - set(old) == {"render_fringe"}
     assert all(row == current[name] for name, row in old.items())
     assert before["workflow_aliases"] == after["workflow_aliases"]
+
+
+
+def test_registered_automation_movie_metadata_and_complete_client_checks():
+    raw = CURRENT.read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "d4a90404237609ccda425505d3010ee6d150ba8cb913da627f46348a22b4479d"
+    data = json.loads(raw)
+    assert data["actual_git_revision"] == "82a17e5e5614b0d562a32cee0574d9772ae04c2a"
+    assert data["git_tree"] == "22a2cf04259f352675fc523b18368d308d91ff56"
+    assert data["source_kind"] == "git archive" and data["source_unchanged"] is True
+    assert data["verified_archive_blobs"] == 2000 and data["complete_source_files"] == 970
+    assert data["source_snapshot_sha256"] == "08dad24aa53d43a7e913d7eb53745861023c8dc50691dfca5274b8835e162f5d"
+    assert data["source_checkpoints"] == 3 and data["verification_level"] == "L1"
+    assert data["task_status_changed"] is False and data["native_executed"] is False
+    assert data["current_suite"]["passed"] == 31 and data["current_suite"]["stdio_cases"] == 6
+    assert data["optional_sdk_absence"]["passed"] == 18 and data["optional_sdk_absence"]["deselected"] == 2
+    assert data["readback"]["isolated_standard_library"] is True
+    assert data["readback"]["imported_project"] is False and data["readback"]["imported_capture_client"] is False
+    previous = data["previous_evidence"]
+    assert previous["original_objects_rewritten"] is False
+    assert previous["actual_git_revision"] == json.loads(FRINGE.read_bytes())["actual_git_revision"]
+    for name, expected in previous["repository_lf_sha256"].items():
+        original = (FRINGE.parent / name).read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(original).hexdigest() == expected
+    for row in data["product_source_identity"]:
+        code = (ROOT / row["path"]).read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(code).hexdigest() == row["sha256_lf"]
+    catalog = data["catalog"]
+    assert catalog["full_default"] == catalog["full_explicit"] == catalog["registered"] == 167
+    assert (catalog["compatibility_names"], catalog["canonical"]) == (142, 25)
+    assert catalog["compact_entrypoints"] == 3 and catalog["compact_descriptions"] == 334
+    assert catalog["compact_pages"] == [50, 50, 50, 17]
+    assert catalog["profiles_changed"] is False and catalog["compatibility_period"] == "v0.6"
+    assert catalog["raw_sha256"]["default"] == catalog["raw_sha256"]["full"]
+    assert catalog["registration_implies_equivalent_call"] is False
+    assert catalog["registration_implies_native_support"] is False
+    assert catalog["verified_argument_schemas"] == 167
+    assert set(catalog["full_rejects_extra"]) == ADDED | {"render_fringe"}
+    assert set(catalog["new_operations"]) == ADDED
+    expected_inputs = {"record_to_recipe": ["recording"], "run_sweep": ["backend", "cases", "model"],
+                       "export_movie": ["family", "format", "path", "quantity", "time_units", "units"]}
+    for key, required in expected_inputs.items():
+        assert catalog["focus"][key]["required"] == required
+    rows = json.loads((ROOT / "src/ls_prepost_mcp/data/operations.json").read_bytes())["operations"]
+    names = {row["name"] for row in rows}
+    expected = {
+        row["name"]: dict(
+            operation_id=row["domain"] + "." + row["name"], migration_target=row["target"],
+            legacy_until=row["legacy_until"], compatibility_alias=row["name"] != row["target"],
+            migration_target_registered=row["target"] in names,
+        ) for row in rows
+    }
+    assert len(rows) == len(expected) == 167
+    changes = sorted(row["name"] for row in rows if row["name"] not in ADDED and row["target"] in ADDED)
+    assert changes == catalog["aliases_with_newly_registered_target"] and len(changes) == 11
+    normalized = json.dumps(expected, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+    assert hashlib.sha256(normalized).hexdigest() == catalog["validated_metadata_sha256"]
+    assert not any(prefix in raw for prefix in (b"F:\\", b"D:\\", b"C:\\"))
+
+
+def test_automation_movie_commit_added_three_and_preserved_every_prior_declaration():
+    data = json.loads(CURRENT.read_bytes())
+    old = data["baseline_registration"]
+    assert old["actual_git_revision"] == json.loads(FRINGE.read_bytes())["actual_git_revision"]
+    if subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, text=True).strip() == "true":
+        pytest.skip("Historical evidence requires full Git objects")
+    path = "src/ls_prepost_mcp/data/operations.json"
+    body = subprocess.check_output(["git", "show", old["actual_git_revision"] + ":" + path], cwd=ROOT)
+    assert hashlib.sha256(body).hexdigest() == old["sha256_git"]
+    tree = subprocess.check_output(["git", "rev-parse", data["actual_git_revision"] + "^{tree}"], cwd=ROOT, text=True)
+    assert tree.strip() == data["git_tree"]
+    before, after = json.loads(body), json.loads((ROOT / path).read_bytes())
+    assert len(before["operations"]) == old["registered"] == 164
+    assert before["workflow_aliases"] == after["workflow_aliases"]
+    assert [r for r in after["operations"] if r["name"] not in ADDED] == before["operations"]
