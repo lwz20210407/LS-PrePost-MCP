@@ -14,3 +14,9 @@
 [本轮回执](observations.json)记录重跑的源文件摘要、原生请求和验证结果。[旧回执](../g03-selection-visibility/observations.json)保持不变，包含客户端参数重名、读取完成通知被拒两次失败及各自的复测。两组记录的桌面、会话和作业标识互不复用。只覆盖上述 4.13 图形会话，不推断其他版本或求解器结果。
 
 复现时按[原生测试](../../../../tests/test_selection_visibility_native.py)的两个参数实例串行运行，分别使用新的输出目录并启用 `--run-native --native-gui --native-strict`。离线可运行 `python -m pytest -q tests/test_selection_visibility_receipts.py` 校验两组记录。
+
+## 完成回执被占用时的行为
+
+[Windows 共享冲突测试](../../../../tests/test_session_sharing_windows.py)先发布一份测试回执，再用 Win32 独占句柄阻止读取。三次均实际触发了 `PermissionError`，错误号为 13。分别在第一次和第四次等待读取时解除占用，原来的回执均通过一次校验。持续占用时，用完四次重试后操作处于未验证状态。三个场景都只提交了一次请求，文件内容保持不变。
+
+该测试仅在 Windows 文件系统上执行，不启动 LS-PrePost。它验证了遇到同类错误时的处理方式。此前会话中具体是哪个进程持有文件，现有记录无法确定。两次新的 GUI 运行均未重现该错误。[超时和错误回执测试](../../../../tests/test_session_completion_contention.py)另核对了已到期、作业号不符、损坏的 JSON 及原生拒绝等情形。
