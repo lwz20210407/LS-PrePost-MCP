@@ -122,6 +122,10 @@ def select_result(deck, selector, nodes, xyz, tables):
     require(xyz.shape == (nodes.size, 3) and np.isfinite(xyz).all(), "Invalid stored coordinates")
     lines = ["*KEYWORD", "*NODE"]
     lines.extend(f"{uid},{x},{y},{z}" for uid, (x, y, z) in zip(nodes.tolist(), xyz.tolist(), strict=True))
+    # The transient view needs the same Part registry as the checked connectivity.
+    # Use stored owner IDs only. No material or section is inferred from the result.
+    for pid in sorted({int(pid) for _, owners, _ in tables.values() for pid in owners}):
+        lines.extend(["*PART", "Result mesh Part", str(pid)])
     for family, (ids, owners, conn) in tables.items():
         if ids.size:
             lines.append(FAMILIES[family][0])

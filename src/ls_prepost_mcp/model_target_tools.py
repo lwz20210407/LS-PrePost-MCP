@@ -216,6 +216,8 @@ class ModelTargetTools:
         Node create_set also supports representation=generate with [begin,end] ranges,
         generate_increment with {begin,end,increment} rows, or add with child set_ids.
         These are mutually exclusive with materialized ids/select/selector; other set kinds stay lists.
+        A segment set can use a reference node selector. Only assembly-exterior solid faces with
+        every corner selected are retained.
 
         Joint: {"op": "add_joint", "kind": "revolute", "a": {"part": 1}, "b": {"part": 2},
         "origin": [0, 0, 0], "axis": [0, 1, 0]}. kind: spherical, revolute, cylindrical, planar,

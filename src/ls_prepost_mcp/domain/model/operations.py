@@ -385,7 +385,11 @@ def _target_fields(edit: dict, allowed: set[str] | None = None) -> None:
 
 
 def _create_set(deck: KeywordDeck, edit: dict) -> Change:
-    """``{"op": "create_set", "kind": ..., "ids": [...] | "select": {...} | "selector": {...}, "sid"?, ...}``."""
+    """Create a set by ids, geometric select, or a Selector.
+
+    For segment sets a reference node Selector keeps complete faces of the solid
+    assembly exterior. A Part boundary shared by two solids remains internal.
+    """
     kind = edit["kind"]
     representation = edit.get("representation", "list")
     if representation != "list":
@@ -406,10 +410,16 @@ def _create_set(deck: KeywordDeck, edit: dict) -> Change:
     if any(key in edit for key in ("ranges", "set_ids")):
         raise FieldError("ranges/set_ids require an explicit compact node-set representation")
     _target_fields(edit, {"kind", "representation", "sid", "title", "file"})
+    select = {}
     if "selector" in edit:
-        if kind not in ("node", "shell", "solid", "part"):
+        if kind == "segment":
+            nodes = np.asarray(_selected(deck, edit["selector"], "node"), dtype=np.int64)
+            faces = geometry.exterior_segments(deck)
+            items = faces[np.isin(faces, nodes).all(axis=1)].tolist()
+        elif kind in ("node", "shell", "solid", "part"):
+            items = _selected(deck, edit["selector"], kind)
+        else:
             raise FieldError(f"A Selector cannot define a {kind} set; give ids or select")
-        items = _selected(deck, edit["selector"], kind)
     elif "ids" in edit:
         items = edit["ids"]
     else:
@@ -428,8 +438,8 @@ def _create_set(deck: KeywordDeck, edit: dict) -> Change:
     change = deck.changes[-1]
     change.description = f"created {blocks[0].name} sid={sid} with {len(items)} items"
     if kind == "segment" and "ids" not in edit:
-        select = dict(edit.get("select") or {})
-        check = geometry.check_segment_normals(deck, blocks[0], select.get("direction"), select.get("angle", 30.0))
+        check = geometry.check_segment_normals(deck, blocks[0], select.get("direction"), select.get("angle", 30.0),
+                                               parts=select.get("parts"))
         if check["failures"]:
             deck.delete(blocks[0], force=True)
             raise FieldError(f"Segment normal check failed on rows {check['failures'][:10]} of the new set")
@@ -481,6 +491,9 @@ def _setup_op(deck: KeywordDeck, edit: dict) -> dict:
         params = {k: v for k, v in edit.items() if k not in ("op", "file")}
         return joints.add_joint(deck, **params, file=_file(deck, edit.get("file")))
     if edit["op"] == "add_contact":
+        unknown = set(edit) - {"op", "recipe", "a", "b", "params", "cid", "title", "file"}
+        if unknown:
+            raise FieldError(f"Unknown add_contact fields: {sorted(unknown)}")
         return contacts.add_contact(deck, edit["recipe"], edit["a"], edit.get("b"), params=edit.get("params"),
                                     cid=edit.get("cid"), title=edit.get("title"), file=_file(deck, edit.get("file")))
     if edit["op"] in PROPERTY_OPS:

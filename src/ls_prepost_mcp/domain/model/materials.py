@@ -169,11 +169,14 @@ def add_part(deck: KeywordDeck, *, title: str, secid: int, mid: int, eosid: int 
     if not title or len(title) > 70:
         raise FieldError("A part needs a heading of at most 70 characters")
     fields = _part_fields(deck, dict(secid=secid, mid=mid, eosid=eosid, hgid=hgid, tmid=tmid))
-    defined = deck.references(False).defined.get("part", set())
+    report = deck.references(False)
+    defined = report.reserved_pids()
     pid = max(defined, default=0) + 1 if pid is None else exact_integer(pid, "Part PID")
-    if pid <= 0:
-        raise FieldError("Part PID must be positive")
+    if not 0 < pid < 10**10:
+        raise FieldError("Part PID must be positive and fit the ten-column field")
     if pid in defined:
+        if pid in report.defined.get("cnrb", ()):
+            raise FieldError(f"Part ID {pid} is already defined by a nodal rigid body")
         raise FieldError(f"Part {pid} is already defined")
     card = [pid, fields["secid"], fields["mid"], fields["eosid"], fields["hgid"], 0, 0, fields["tmid"]]
     block = deck.insert(f"*PART\n{single_line(title, 'Part heading')}\n" + "".join(f"{v:>10}" for v in card) + "\n", file=file)[0]

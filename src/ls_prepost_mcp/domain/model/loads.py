@@ -171,10 +171,16 @@ def _card(deck: KeywordDeck, keyword: str, fields: dict, **ids: int) -> dict:
 @_append_boundary
 def add_spc(deck: KeywordDeck, target: dict, dofs: list[str] | str, cid: int = 0) -> dict:
     """*BOUNDARY_SPC_SET; ``dofs`` from x, y, z, rx, ry, rz or ``"all"``."""
+    if not isinstance(dofs, (list, tuple, str)) or not all(isinstance(d, str) for d in dofs):
+        raise FieldError("SPC dofs must be degree-of-freedom names or 'all'")
     wanted = set(DOFS) if dofs == "all" else {d.lower() for d in dofs}
     if not wanted or wanted - set(DOFS):
         raise FieldError(f"dofs must come from {sorted(DOFS)} or be 'all'")
     cid = exact_integer(cid, "SPC coordinate-system CID")
+    if cid < 0:
+        raise FieldError("SPC CID must be zero (global) or a positive coordinate-system ID")
+    if cid and cid not in deck.references(False).defined.get("coordinate", ()):
+        raise FieldError(f"Coordinate system CID {cid} is not defined")
     nsid = _node_set(deck, target)
     fields = {"nsid": nsid, "cid": cid, **{f"dof{d}": int(d in wanted) for d in DOFS}}
     return _card(deck, "*BOUNDARY_SPC_SET", fields, nsid=nsid)
@@ -267,11 +273,13 @@ def add_rigid_wall(deck: KeywordDeck, point: list[float], normal: list[float], t
 
 @_append_boundary
 def add_nodal_rigid_body(deck: KeywordDeck, target: dict, pid: int | None = None) -> dict:
-    """*CONSTRAINED_NODAL_RIGID_BODY; ``pid`` defaults to the next ID above every part ID."""
-    defined = deck.references(False).defined.get("part", set())
+    """Allocate a PID distinct from all parts and nodal rigid bodies in the loaded deck."""
+    defined = deck.references(False).reserved_pids()
     pid = max(defined, default=0) + 1 if pid is None else exact_integer(pid, "Nodal rigid-body PID")
+    if not 0 < pid < 10**10:
+        raise FieldError("Nodal rigid-body PID must be positive and fit the ten-column field")
     if pid in defined:
-        raise FieldError(f"Part ID {pid} is already used by a part")
+        raise FieldError(f"Part ID {pid} is already used by a part or nodal rigid body")
     nsid = _node_set(deck, target)
     block = deck.insert(f"*CONSTRAINED_NODAL_RIGID_BODY\n{pid:>10}{0:>10}{nsid:>10}\n")[0]
     if deck.get(block, "nsid", row=pid).value != nsid:
