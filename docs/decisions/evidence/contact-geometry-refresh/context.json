@@ -3,13 +3,13 @@
   "purpose": "Per-role actual source refresh selection after G03/P09 shared geometry, selector, quality and operations changes; all previous contexts remain immutable historical captures",
   "current": {
     "P03": {
-      "path": "docs/decisions/evidence/include-transform-source-refresh/p03-host-automation/evidence.json",
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p03-host-recorded-fringe/evidence.json",
       "product_sources": 25,
       "state": "actual_capture_archived",
-      "actual_git_revision": "82a17e5e5614b0d562a32cee0574d9772ae04c2a",
-      "source_snapshot_sha256": "08dad24aa53d43a7e913d7eb53745861023c8dc50691dfca5274b8835e162f5d",
-      "sha256_lf": "bfeac2c15858fd0f513e28dd429428dcf158cce947852fafdd8c2ded5d0a771d",
-      "report_sha256_lf": "b9f2c9da6bdc150238991f9c90b191398e5328faafd38ced7b7ef649a50638d0"
+      "actual_git_revision": "96193f8e751803798e18cda395880a4608af084b",
+      "source_snapshot_sha256": "ed08ff321a57eb7c93a89650eaaa1a4977bca536499a5934aacf1e2fb02b2327",
+      "sha256_lf": "31a71d6129f44b6287bc44c9c31f86d3268bde2175bd0d842fb3d5ddc54823d7",
+      "report_sha256_lf": "303536523b476fcb536509d10de91fa80bc46a2af187336d2e77b20c4d6e2fbc"
     },
     "P05": {
       "path": "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-automation-batch/evidence.json",
@@ -41,13 +41,13 @@
       "report_sha256_lf": "ca0d98286247eacd98564ec183d12c5e4ee8110ca2e656d00f3666c002b71d44"
     },
     "P06_geometry": {
-      "path": "docs/decisions/evidence/include-transform-source-refresh/p06-geometry-automation/evidence.json",
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p06-geometry-recorded-fringe/evidence.json",
       "product_sources": 39,
       "state": "actual_capture_archived",
-      "actual_git_revision": "82a17e5e5614b0d562a32cee0574d9772ae04c2a",
-      "source_snapshot_sha256": "08dad24aa53d43a7e913d7eb53745861023c8dc50691dfca5274b8835e162f5d",
-      "sha256_lf": "cac9fa65b1139105991bc8482af3509bff4008bd6e385b8a1d28c29a5d2b2a18",
-      "report_sha256_lf": "159a8a29e040c26c223089ee61abc0562995655bda764f21f2ffea37c2f53cea"
+      "actual_git_revision": "96193f8e751803798e18cda395880a4608af084b",
+      "source_snapshot_sha256": "ed08ff321a57eb7c93a89650eaaa1a4977bca536499a5934aacf1e2fb02b2327",
+      "sha256_lf": "a2826bad8c801c9793c4c250aa4b7111f007781d396fbbb058f7cf986c242e89",
+      "report_sha256_lf": "fa04bf8d7aaf0be22f6d851f2ee7684b76a3221e01583627179784dd56ad0ecc"
     },
     "P04": {
       "path": "docs/decisions/evidence/include-transform-source-refresh/p04-membership-automation-batch/evidence.json",
@@ -694,5 +694,25 @@
     "report_sha256_lf": "1b9a47a3880b2d7fce2aed92fa4e73d4005b9c52dfd79db17021c3e14845f74b",
     "source_snapshot_sha256": "de9372af428816c650b38258d08e4f5ae51d3a22aa650667bd8de2e3e3484809",
     "test_sources": 4
+  },
+  "previous_current_before_recorded_fringe_host": {
+    "P03": {
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p03-host-automation/evidence.json",
+      "product_sources": 25,
+      "state": "actual_capture_archived",
+      "actual_git_revision": "82a17e5e5614b0d562a32cee0574d9772ae04c2a",
+      "source_snapshot_sha256": "08dad24aa53d43a7e913d7eb53745861023c8dc50691dfca5274b8835e162f5d",
+      "sha256_lf": "bfeac2c15858fd0f513e28dd429428dcf158cce947852fafdd8c2ded5d0a771d",
+      "report_sha256_lf": "b9f2c9da6bdc150238991f9c90b191398e5328faafd38ced7b7ef649a50638d0"
+    },
+    "P06_geometry": {
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p06-geometry-automation/evidence.json",
+      "product_sources": 39,
+      "state": "actual_capture_archived",
+      "actual_git_revision": "82a17e5e5614b0d562a32cee0574d9772ae04c2a",
+      "source_snapshot_sha256": "08dad24aa53d43a7e913d7eb53745861023c8dc50691dfca5274b8835e162f5d",
+      "sha256_lf": "cac9fa65b1139105991bc8482af3509bff4008bd6e385b8a1d28c29a5d2b2a18",
+      "report_sha256_lf": "159a8a29e040c26c223089ee61abc0562995655bda764f21f2ffea37c2f53cea"
+    }
   }
 }

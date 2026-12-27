@@ -9,7 +9,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence/i08-client-migration/evidence.json"
 FRINGE = ROOT / "docs/decisions/evidence/i08-render-fringe/evidence.json"
-CURRENT = ROOT / "docs/decisions/evidence/i08-automation-movie/evidence.json"
+AUTOMATION = ROOT / "docs/decisions/evidence/i08-automation-movie/evidence.json"
+CURRENT = ROOT / "docs/decisions/evidence/i08-recorded-fringe/evidence.json"
 ADDED = {"record_to_recipe", "run_sweep", "export_movie"}
 PRODUCTS = {
     "src/ls_prepost_mcp/operation_registry.py", "src/ls_prepost_mcp/data/operations.json",
@@ -158,7 +159,7 @@ def test_prior_metadata_git_objects_and_original_registration_rows_are_preserved
 
 
 def test_registered_automation_movie_metadata_and_complete_client_checks():
-    raw = CURRENT.read_bytes().replace(b"\r\n", b"\n")
+    raw = AUTOMATION.read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(raw).hexdigest() == "d4a90404237609ccda425505d3010ee6d150ba8cb913da627f46348a22b4479d"
     data = json.loads(raw)
     assert data["actual_git_revision"] == "82a17e5e5614b0d562a32cee0574d9772ae04c2a"
@@ -178,9 +179,6 @@ def test_registered_automation_movie_metadata_and_complete_client_checks():
     for name, expected in previous["repository_lf_sha256"].items():
         original = (FRINGE.parent / name).read_bytes().replace(b"\r\n", b"\n")
         assert hashlib.sha256(original).hexdigest() == expected
-    for row in data["product_source_identity"]:
-        code = (ROOT / row["path"]).read_bytes().replace(b"\r\n", b"\n")
-        assert hashlib.sha256(code).hexdigest() == row["sha256_lf"]
     catalog = data["catalog"]
     assert catalog["full_default"] == catalog["full_explicit"] == catalog["registered"] == 167
     assert (catalog["compatibility_names"], catalog["canonical"]) == (142, 25)
@@ -215,7 +213,7 @@ def test_registered_automation_movie_metadata_and_complete_client_checks():
 
 
 def test_automation_movie_commit_added_three_and_preserved_every_prior_declaration():
-    data = json.loads(CURRENT.read_bytes())
+    data = json.loads(AUTOMATION.read_bytes())
     old = data["baseline_registration"]
     assert old["actual_git_revision"] == json.loads(FRINGE.read_bytes())["actual_git_revision"]
     if subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, text=True).strip() == "true":
@@ -229,3 +227,80 @@ def test_automation_movie_commit_added_three_and_preserved_every_prior_declarati
     assert len(before["operations"]) == old["registered"] == 164
     assert before["workflow_aliases"] == after["workflow_aliases"]
     assert [r for r in after["operations"] if r["name"] not in ADDED] == before["operations"]
+
+
+@pytest.mark.parametrize("path", [AUTOMATION, CURRENT], ids=["automation-movie", "recorded-fringe"])
+def test_captured_product_and_suite_bytes_are_bound_to_each_real_execution(path):
+    data = json.loads(path.read_bytes())
+    assert {row["path"] for row in data["product_source_identity"]} == PRODUCTS
+    assert len(data["product_source_identity"]) == len(PRODUCTS)
+    assert len(data["test_source_identity"]) == 4
+    if subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, text=True).strip() == "true":
+        pytest.skip("Historical evidence requires full Git objects")
+    revision = data["actual_git_revision"]
+    tree = subprocess.check_output(["git", "rev-parse", revision + "^{tree}"], cwd=ROOT, text=True)
+    assert tree.strip() == data["git_tree"]
+    for group in ("product_source_identity", "test_source_identity"):
+        for row in data[group]:
+            ref = revision + ":" + row["path"]
+            assert subprocess.check_output(["git", "rev-parse", ref], cwd=ROOT, text=True).strip() == row["git_blob_id"]
+            blob = subprocess.check_output(["git", "show", ref], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == row["sha256_lf"]
+
+
+def test_current_wire_catalog_preserves_metadata_and_reviewed_parameter_changes():
+    raw = CURRENT.read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "229e5fbe2c97ded6e4f010ff09aebba13285a74d7c74f0f99f2581ca3ea48f10"
+    assert not any(prefix in raw for prefix in (b"F:\\", b"D:\\", b"C:\\"))
+    data = json.loads(raw)
+    assert data["actual_git_revision"] == "96193f8e751803798e18cda395880a4608af084b"
+    assert data["git_tree"] == "58ea13abfe8f2a3662adea94f87533da366a322d"
+    assert data["source_kind"] == "git archive" and data["source_unchanged"] is True
+    assert data["verified_archive_blobs"] == 2217 and data["complete_source_files"] == 1049
+    assert data["source_snapshot_sha256"] == "ed08ff321a57eb7c93a89650eaaa1a4977bca536499a5934aacf1e2fb02b2327"
+    assert data["source_checkpoints"] == 3 and data["verification_level"] == "L1"
+    assert data["task_status_changed"] is False and data["native_executed"] is False
+    assert data["current_suite"]["passed"] == 31 and data["current_suite"]["stdio_cases"] == 6
+    assert data["optional_sdk_absence"]["passed"] == 18 and data["optional_sdk_absence"]["deselected"] == 2
+    assert data["readback"]["isolated_standard_library"] is True
+    assert data["readback"]["imported_project"] is False and data["readback"]["imported_capture_client"] is False
+    prior = json.loads(AUTOMATION.read_bytes())
+    assert data["baseline_registration"] == prior["baseline_registration"]
+    assert data["test_source_identity"] == prior["test_source_identity"]
+    previous = data["previous_evidence"]
+    assert previous["original_objects_rewritten"] is False
+    assert previous["actual_git_revision"] == prior["actual_git_revision"]
+    assert ROOT / previous["directory"] == AUTOMATION.parent
+    assert set(previous["repository_lf_sha256"]) == {"evidence.json", "report.md"}
+    for name, expected in previous["repository_lf_sha256"].items():
+        original = (AUTOMATION.parent / name).read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(original).hexdigest() == expected
+    for group in ("product_source_identity", "test_source_identity"):
+        for row in data[group]:
+            code = (ROOT / row["path"]).read_bytes().replace(b"\r\n", b"\n")
+            assert hashlib.sha256(code).hexdigest() == row["sha256_lf"]
+    current, old = data["catalog"], prior["catalog"]
+    for key, value in old.items():
+        if key not in {"focus", "raw_sha256", "full_rejects_extra", "all_parameter_tables_sha256"}:
+            assert current[key] == value, key
+    assert current["prior_raw_sha256"] == old["raw_sha256"]
+    assert current["ordered_registry_unchanged"] is True and current["required_fields_unchanged"] is True
+    assert current["raw_sha256"]["default"] == current["raw_sha256"]["full"]
+    assert all(current["raw_sha256"][p] != old["raw_sha256"][p] for p in ("default", "full", "compact"))
+    assert current["all_parameter_tables_sha256"] != old["all_parameter_tables_sha256"]
+    assert set(current["full_rejects_extra"]) == ADDED | {"render_fringe", "run_recipe"}
+    assert current["changed_schemas"] == ["record_to_recipe", "render_fringe", "run_recipe", "run_script"]
+    changes = current["differences"]
+    assert changes["new_quantities"] == ["disp_x", "disp_y", "velo_x", "velo_y"]
+    assert changes["file_type"]["enum"] == ["keyword", "d3plot"] and changes["file_type"]["default"] == "keyword"
+    assert changes["script_dependency"]["required"] == ["path", "name"]
+    assert changes["script_dependency"]["additionalProperties"] is False
+    for field in (changes["review_sha256"], changes["script_dependency"]["properties"]["sha256"]):
+        assert field["default"] is None
+        assert field["anyOf"] == [{"pattern": "^[0-9a-f]{64}$", "type": "string"}, {"type": "null"}]
+    assert current["focus"].keys() == old["focus"].keys()
+    extra = {"run_recipe": ["review_sha256"], "record_to_recipe": ["file_type"]}
+    for name, row in current["focus"].items():
+        before = old["focus"][name]
+        assert row["required"] == before["required"]
+        assert row["parameters"] == sorted(before["parameters"] + extra.get(name, []))

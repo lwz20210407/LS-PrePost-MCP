@@ -1,10 +1,12 @@
 """G04 host evidence stays tied to its recorded product code and scope."""
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DIRECTORY = ROOT / "docs/decisions/evidence/g04-entity-query-refresh"
+PREVIOUS = ROOT / "docs/decisions/evidence/g04-entity-query-refresh"
+DIRECTORY = ROOT / "docs/decisions/evidence/g04-result-surface-refresh"
 
 
 def record():
@@ -57,7 +59,7 @@ def test_triangle_host_record_preserves_failure_and_does_not_claim_native_accept
 
 
 def test_triangle_entity_query_replay_keeps_include_compatibility_capture():
-    evidence = record()
+    evidence = json.loads((PREVIOUS / 'evidence.json').read_bytes())
     previous, original = evidence["historical_evidence"]
     assert previous["path"] == "docs/decisions/evidence/g04-include-compatibility-refresh/evidence.json"
     old_raw = (ROOT / previous["path"]).read_bytes().replace(b"\r\n", b"\n")
@@ -80,3 +82,36 @@ def test_triangle_entity_query_replay_keeps_include_compatibility_capture():
         assert {p for p in current if current[p]["git_blob_id"] != prior[p]["git_blob_id"]} == expected
         assert {p for p in current if current[p]["sha256_lf"] != prior[p]["sha256_lf"]} == expected
     assert evidence["changed_product_paths_since_previous"] == ["src/ls_prepost_mcp/entity_query.py"]
+
+
+def test_active_triangle_capture_preserves_automation_baseline_and_measures_consumed_blobs():
+    evidence = record()
+    archived = json.loads((PREVIOUS / "evidence.json").read_bytes())
+    previous, *older = evidence["historical_evidence"]
+    assert previous["path"] == (PREVIOUS / "evidence.json").relative_to(ROOT).as_posix()
+    assert previous["report_path"] == (PREVIOUS / "report.md").relative_to(ROOT).as_posix()
+    for field, name, checksum in (
+        ("sha256_lf", "evidence.json", "0c64c0157df037ba7501382f5cea99fbd6271686af6928b1f3ff265de432b36d"),
+        ("report_sha256_lf", "report.md", "2d5d13ba64bbcd932ad6f8de4c5bb51d53f3113d3ca278fa07b013cdd6e04096"),
+    ):
+        raw = (PREVIOUS / name).read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(raw).hexdigest() == previous[field] == checksum
+    assert previous["current"] is False and older == archived["historical_evidence"]
+    assert previous["actual_git_revision"] == archived["actual_git_revision"]
+    assert previous["source_snapshot_sha256"] == archived["source_snapshot_sha256"]
+    assert evidence["actual_git_revision"] == "96193f8e751803798e18cda395880a4608af084b"
+    assert evidence["source_snapshot_sha256"] == "ed08ff321a57eb7c93a89650eaaa1a4977bca536499a5934aacf1e2fb02b2327"
+    assert evidence["source_files_count"] == 1049
+    assert archived["baseline"] == evidence["baseline"]
+    assert evidence["changed_product_paths_since_previous"] == ["src/ls_prepost_mcp/entity_query.py"]
+    for group, count in (("product_source_identity", 9), ("test_source_identity", 3)):
+        before, current = archived[group], evidence[group]
+        assert before.keys() == current.keys() and len(current) == count
+        expected = {"src/ls_prepost_mcp/entity_query.py"} if group == "product_source_identity" else set()
+        for key in ("sha256_lf", "git_blob_id"):
+            assert {p for p in current if current[p][key] != before[p][key]} == expected
+        tree = subprocess.check_output(["git", "ls-tree", "-r", evidence["actual_git_revision"], "--", *current],
+                                       text=True, cwd=ROOT, timeout=30)
+        blobs = {line.split("\t", 1)[1]: line.split("\t", 1)[0].split()[2] for line in tree.splitlines()}
+        assert blobs == {path: identity["git_blob_id"] for path, identity in current.items()}
+    assert evidence["sdk_absence_simulation"]["job_id"] != archived["sdk_absence_simulation"]["job_id"]
