@@ -122,7 +122,21 @@ def test_context_replay_source_and_prior_counterexamples():
                      "domain/results/lasso_backend", "domain/model/geometry", "domain/model/operations",
                      "domain/model/quality")
     }
-    for filename, sha in modules.items():
+    current_path = FOLDER / "context-58.json"
+    assert digest(current_path) == "27422a758964c85941479cec0aa643443eca25d197e981b2c0389fb67fc58bae"
+    current = json.loads(current_path.read_bytes())
+    assert current["revision"] == "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd"
+    assert current["tree"] == "44c2ceabddab922de1da85e5093cf109f612443e"
+    assert current["snapshot"] == "c1d1535d233ce516cdb6c4f7da41403715ca8322be6e16b8d8b1044e1c5c260e"
+    assert current["source_count"] == 1282 and current["native"] is False
+    for name in ("task", "profiles", "baseline_sha256_lf", "counterexamples"):
+        assert current[name] == candidate[name]
+    final = current["modules"]
+    assert final.keys() == modules.keys()
+    assert {k for k in modules if final[k] != modules[k]} == {
+        "src/ls_prepost_mcp/model_target_tools.py", "src/ls_prepost_mcp/domain/model/quality.py"
+    }
+    for filename, sha in final.items():
         assert digest(ROOT / filename) == sha, filename
     ids = set()
     for before, after in zip(RECORD["cases"], active["cases"], strict=True):
@@ -146,6 +160,8 @@ def test_context_replay_source_and_prior_counterexamples():
     assert len(ids) == 184
     _compare_replay(latest, candidate, ids)
     assert len(ids) == 230
+    _compare_replay(candidate, current, ids)
+    assert len(ids) == 276
     assert [(e["pid"], e["unrelated_card"]) for e in RECORD["counterexamples"]] == [
         (120, "*ELEMENT_BEAM"), (1, "*ELEMENT_MASS_PART")]
     for row in RECORD["counterexamples"]:
