@@ -181,3 +181,38 @@ def test_non_discriminating_patches_need_two_independent_rival_exclusions(mode):
     assert proof["status"] == "succeeded" and proof["observed"] == mode
     assert proof["mismatches"] == {"none": 1, "nodal": 0, "minmax": 0}
     assert proof["distinct"] == 0 and proof["multi_pixel_elements"][mode] == 0
+
+
+def test_mesh_registration_uses_one_common_scale_and_translation():
+    rgb, mesh, _ = sheet()
+    xy, line, fill = fringe_window_shell._project(rgb, mesh[1])
+    assert np.array_equal(xy, fringe_window_shell._register_edges(xy, line))
+    # A rounded outer silhouette can displace opposite sides unequally.
+    center = xy.mean(axis=(0, 1))
+    estimate = center + 0.997 * (xy - center) + [0.03, -0.51]
+    with pytest.raises(fringe_shell.PatchError, match="Shifted shell patch"):
+        fringe_window_shell._interiors(estimate, line, fill)
+    aligned = fringe_window_shell._register_edges(estimate, line)
+    np.testing.assert_allclose(aligned, xy, rtol=0, atol=1e-10)
+    cells = fringe_window_shell._interiors(aligned, line, fill)
+    assert sum(len(pixels) for pixels, _ in cells) == int(fill.sum())
+    fill[217, 557] = False
+    with pytest.raises(fringe_shell.PatchError, match="Hole"):
+        fringe_window_shell._interiors(aligned, line, fill)
+
+
+@pytest.mark.parametrize("kind", ["large", "damaged", "local", "anisotropic"])
+def test_registration_rejects_missing_geometry_and_wrong_strokes(kind):
+    rgb, mesh, _ = sheet()
+    xy, line, _ = fringe_window_shell._project(rgb, mesh[1])
+    estimate = xy + [0.02, -0.6]
+    if kind == "large":
+        estimate = xy - [1.1, 0.1]
+    elif kind == "damaged":
+        line[220, 581] = True
+    elif kind == "local":
+        estimate[2, :, 0] += 1.25
+    else:
+        estimate = (xy - xy.mean(axis=(0, 1))) * [1.018, 0.982] + xy.mean(axis=(0, 1))
+    with pytest.raises(fringe_shell.PatchError, match="registration|strokes"):
+        fringe_window_shell._register_edges(estimate, line)

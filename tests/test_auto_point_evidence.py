@@ -7,7 +7,7 @@ from itertools import product
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FILE = ROOT / "docs/decisions/evidence/q02-auto-point/observations.json"
+FILE = ROOT / "docs/decisions/evidence/q02-auto-point/observations-window.json"
 EVIDENCE = json.loads(FILE.read_bytes())
 ROWS = EVIDENCE["rows"]
 CASES = {
@@ -24,12 +24,34 @@ def lf_sha(path):
 
 
 def test_auto_receipts_and_modules():
-    assert lf_sha(FILE) == "7bcd3a96d0db1f5746b37b4dc9e0b6f9b80df1f7b5f966328a9a0c377be2d1e3"
-    assert EVIDENCE["tree"] == "7c63e0864e03a0c62aee8756871e0007e66a82f2"
+    assert lf_sha(FILE) == "51d0db4954bc34542303ee064d57f60e72b60e8335d35eff1b72152da0349d00"
+    assert EVIDENCE["tree"] == "77523e46723e4dce1ffa8ff347dd44c5b782a51d"
     sources = EVIDENCE["module_sha256_lf"]
     assert sources.keys() == {f"src/ls_prepost_mcp/fringe_{n}.py" for n in ("tools", "render", "sampling")}
     for source, digest in sources.items():
         assert lf_sha(ROOT / source) == digest
+
+
+def test_window_replay_retains_the_original_and_checks_new_native_jobs():
+    original = FILE.with_name("observations.json")
+    assert lf_sha(original) == "7bcd3a96d0db1f5746b37b4dc9e0b6f9b80df1f7b5f966328a9a0c377be2d1e3"
+    prior = json.loads(original.read_bytes())
+    assert prior["tree"] == "7c63e0864e03a0c62aee8756871e0007e66a82f2"
+    keys = {"job_id", "tensor_job", "plot_job", "reader_job"}
+
+    def ids(rows):
+        return {r[k] for r in rows for k in keys if k in r}
+
+    assert ids(ROWS).isdisjoint(ids(prior["rows"]))
+    changed_png = []
+    for before, now in zip(prior["rows"], ROWS, strict=True):
+        excluded = keys | {"image_sha256"}
+        assert {k: v for k, v in before.items() if k not in excluded} == {
+            k: v for k, v in now.items() if k not in excluded
+        }
+        if before.get("image_sha256") != now.get("image_sha256"):
+            changed_png.append(now["file_version"])
+    assert changed_png == ["4.11.0.1"] * 5
 
 
 def test_each_build_and_case_is_present():

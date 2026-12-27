@@ -1,6 +1,28 @@
 # 从 MCP 导出已核对的云图和场值
 
-在安装时启用 results 依赖。服务进程须能读取完整的本地 d3plot 结果族，设置工作区和可执行文件。输入放在工作区内，或将所在目录列入允许读取的根目录。渲染使用独立的无图形批处理，不接受会话 ID。
+在安装时启用 results 依赖。服务进程须能读取完整的本地 d3plot 结果族，设置工作区和可执行文件。输入放在工作区内，或将所在目录列入允许读取的根目录。渲染默认使用独立的无图形批处理，不接受会话 ID。4.14.0.1 使用下述显式图形选项。
+
+## 在 Windows 4.14.0.1 使用独立桌面
+
+该版本的纯无图形模式会缺少原生图例。使用已初始化的 4.14 配置，并在 `render_fringe` 的请求中显式加入 `"render_mode": "private_desktop"`。服务在临时桌面创建独立的图形进程，结束后释放桌面，不切换到用户屏幕。创建失败时直接报错。未指定此选项时继续使用 `headless`。
+
+以下请求已通过 full 与 compact。compact 将同一组参数放入 `lspp_run_operation` 的 `arguments` 并指定 `operation="render_fringe"`、`execution="direct"`。
+
+~~~json
+{
+  "path": "uqpy/d3plot",
+  "render_mode": "private_desktop",
+  "family": "shell",
+  "quantity": "von_mises",
+  "state": 40,
+  "layer": "mid",
+  "stored_point": "auto",
+  "units": "as_stored",
+  "time_units": "as_stored"
+}
+~~~
+
+该请求保留默认 MinMax。请求节点平均时指定 `"averaging": "nodal"`。指定壳部件时设置 `"averaging": "none"`。实体不传层和存储点。独立桌面目前支持实体或壳的 `von_mises`、`stress_x`、`stress_y`，仅接受已验证的 1657 × 767 原生布局。例图数值和限制见[4.14 实测](../q02-window-fringe/report.md)。节点位移、速度和厚度仍使用已验证的旧版入口。
 
 ## 按模型时间选择帧
 

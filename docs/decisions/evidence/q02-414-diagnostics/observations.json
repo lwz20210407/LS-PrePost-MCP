@@ -1,0 +1,440 @@
+{
+  "source_trees": {
+    "live414": "7c63e0864e03a0c62aee8756871e0007e66a82f2",
+    "mapped414": "809a4d8455ea50447fa90b55256bbc2421683d10",
+    "echo414": "a0c289d81adecc2520103d7ea507419c348629cb"
+  },
+  "executable_sha256": {
+    "4.13.0.1": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+    "4.14.0.1": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2"
+  },
+  "auto_ac_after_open": {
+    "live413": true,
+    "mapped414": false,
+    "echo414": false
+  },
+  "renderer": {
+    "live413": "OpenGL 1.1.0",
+    "echo414": "OpenGL 4.6 Mesa 26.2.0"
+  },
+  "reference_tree": "7c63e0864e03a0c62aee8756871e0007e66a82f2",
+  "reference_profile": "compact",
+  "diagnostic_profile": "full",
+  "version": "4.14.0.1",
+  "live414": {
+    "requests": 6,
+    "stage": "preparation",
+    "jobs": 0,
+    "error": "Unsupported LS-PrePost file version for fixed-layout fringe capture profile"
+  },
+  "mapped414": {
+    "requests": 6,
+    "stage": "execution",
+    "images": 0,
+    "error": "Native command echo differs from the staged program"
+  },
+  "echo414": {
+    "requests": 6,
+    "stage": "execution",
+    "images": 5,
+    "published": 0
+  },
+  "cases": [
+    {
+      "name": "uq-mid",
+      "state": 40,
+      "time": 38.0006103515625,
+      "layer": "mid",
+      "point_count": 3,
+      "rows": 75,
+      "matches": [
+        1
+      ],
+      "mismatched_entities": [
+        0,
+        75,
+        75
+      ],
+      "job_ids": {
+        "live413": "ab39eb7b2cee4f5baafab72eefada6a9",
+        "mapped414": "5a12a9f3950c416b986d315602588c11",
+        "echo414": "14b3f7f1f391463d9b59d229c9200665"
+      },
+      "tensor_jobs": {
+        "live413": "f9e878174d35425e94d5a816ddc188dd",
+        "mapped414": "bd805550e68244af88f12b8af18cd685",
+        "echo414": "5d37189f81834b14a0eb3d7d86b831df"
+      },
+      "tensor_csv_sha256": "6e8fa32c27102cfd8f76b56d1155a3e1a110cabaf8cbecab164697728754ee46",
+      "echo414_failure": "Expected 10 discrete color bands",
+      "png": {
+        "job": "e4c497cb88524fba9fe8f3b1aaa73844",
+        "exit_code": 0,
+        "baseline_ink": {
+          "title": 60480,
+          "header": 10243,
+          "bar_72": 19440,
+          "bar_60": 15552
+        },
+        "sha256": "86241f8ddef8de836514ab38e85dcadaf07b2c8da755745880e1034d91a238b8",
+        "plot_csv_sha256": "720f7169939344c396dbc24d600becf232c38603d6a820105fc977fcdf5e637f",
+        "mesh_probes": 638,
+        "width": 3300,
+        "height": 2550,
+        "first_nonwhite_y": 998,
+        "nonwhite_bounds_xyxy": [
+          96,
+          998,
+          2539,
+          2455
+        ],
+        "title": 0,
+        "header": 0,
+        "bar_72": 0,
+        "bar_60": 0,
+        "region": 233840
+      },
+      "source": "uqpy"
+    },
+    {
+      "name": "uq-in",
+      "state": 39,
+      "time": 37.99950408935547,
+      "layer": "inner",
+      "point_count": 3,
+      "rows": 75,
+      "matches": [
+        2
+      ],
+      "mismatched_entities": [
+        75,
+        0,
+        75
+      ],
+      "job_ids": {
+        "live413": "13dc6ea16c544abbaa6e73c0c6d9c425",
+        "mapped414": "eb23459885694d1fa5403c6abd54902f",
+        "echo414": "bb88663c934a4bee84428a87721cab39"
+      },
+      "tensor_jobs": {
+        "live413": "fe40a15d5cab4692b4bf26fd66047553",
+        "mapped414": "72b77599c4ec487a8997f2f799b83ede",
+        "echo414": "f181b854a12244db8bb3c45bcddc5315"
+      },
+      "tensor_csv_sha256": "407de0935ead64be36a5d440d43a9e5e13ea94da87415b89b59f68450d931785",
+      "echo414_failure": "Expected 10 discrete color bands",
+      "png": {
+        "job": "d8863f9e392b46d48fb02b40bab05ae3",
+        "exit_code": 0,
+        "baseline_ink": {
+          "title": 60480,
+          "header": 10190,
+          "bar_72": 19440,
+          "bar_60": 15552
+        },
+        "sha256": "8c1360cfedcd3a7a0592eeaadcfd84d2eb88770772d742720b8cc65ce39d3552",
+        "plot_csv_sha256": "b9248d55308e06033212bba13c9bd223c21d5afc51e908d8af23f2f5b94315de",
+        "mesh_probes": 638,
+        "width": 3300,
+        "height": 2550,
+        "first_nonwhite_y": 998,
+        "nonwhite_bounds_xyxy": [
+          96,
+          998,
+          2539,
+          2455
+        ],
+        "title": 0,
+        "header": 0,
+        "bar_72": 0,
+        "bar_60": 0,
+        "region": 233844
+      },
+      "source": "uqpy"
+    },
+    {
+      "name": "uq-out",
+      "state": 40,
+      "time": 38.0006103515625,
+      "layer": "outer",
+      "point_count": 3,
+      "rows": 75,
+      "matches": [
+        3
+      ],
+      "mismatched_entities": [
+        75,
+        75,
+        0
+      ],
+      "job_ids": {
+        "live413": "0d555348470340fb9f68a350e6f1dd15",
+        "mapped414": "b5ee53fc5e874d2189a8a3806072d816",
+        "echo414": "3d09d271b45b4ac4b6913f98518c5e14"
+      },
+      "tensor_jobs": {
+        "live413": "932297047721472ebce2fef51a1fa735",
+        "mapped414": "01f51680930a4413b6dce3b368e8f4e8",
+        "echo414": "da82cf7e8cd44c06bb6393e3cac0b611"
+      },
+      "tensor_csv_sha256": "7f337efc49e915a243aa7948ec80d05a04f534fbda8c8789a05b2de7b96cc9fb",
+      "echo414_failure": "Expected 10 discrete color bands",
+      "png": {
+        "job": "f5e3526637f94eb5bab2c7b5ab86bfac",
+        "exit_code": 0,
+        "baseline_ink": {
+          "title": 60480,
+          "header": 10163,
+          "bar_72": 19440,
+          "bar_60": 15552
+        },
+        "sha256": "557e8ae3c4ce4d98512db849318cea283cc2937b2100e8b48d8e30aa0aa7cb8a",
+        "plot_csv_sha256": "f2d0dd852ababd75ae1c712cfd2f9c3eea784ed5734ac970b906ecb17c9cd99f",
+        "mesh_probes": 638,
+        "width": 3300,
+        "height": 2550,
+        "first_nonwhite_y": 998,
+        "nonwhite_bounds_xyxy": [
+          96,
+          998,
+          2539,
+          2455
+        ],
+        "title": 0,
+        "header": 0,
+        "bar_72": 0,
+        "bar_60": 0,
+        "region": 233840
+      },
+      "source": "uqpy"
+    },
+    {
+      "name": "uq-avg",
+      "state": 40,
+      "time": 38.0006103515625,
+      "layer": "mid",
+      "point_count": 3,
+      "rows": 75,
+      "matches": [
+        1
+      ],
+      "mismatched_entities": [
+        0,
+        75,
+        75
+      ],
+      "job_ids": {
+        "live413": "da2182fd75a649c8add1edc13289a2ed",
+        "mapped414": "d9d2af3f4be0403c8a96514cdd5b31c2",
+        "echo414": "28d0fefe8fa948ea9018adc16214f941"
+      },
+      "tensor_jobs": {
+        "live413": "9e4d1de9bcd647b29417cd87da7c5c07",
+        "mapped414": "5ae6f1ca0b43458988cb426f43ac1293",
+        "echo414": "49e4fb9d715b46d082386af4689142c7"
+      },
+      "tensor_csv_sha256": "6e8fa32c27102cfd8f76b56d1155a3e1a110cabaf8cbecab164697728754ee46",
+      "echo414_failure": "Expected 10 discrete color bands",
+      "png": {
+        "job": "11e38a451e9143f98319f053d9a160b5",
+        "exit_code": 0,
+        "baseline_ink": {
+          "title": 60480,
+          "header": 9722,
+          "bar_72": 19440,
+          "bar_60": 15552
+        },
+        "sha256": "779d3066f163b11e8313d7a7966ca5f99189fc294bfaf46e94a72012dd763735",
+        "plot_csv_sha256": "a1cef7ec6095e2bb22070295e1291f7f9b87e2961652552af442cbf1934a4c08",
+        "mesh_probes": 638,
+        "width": 3300,
+        "height": 2550,
+        "first_nonwhite_y": 998,
+        "nonwhite_bounds_xyxy": [
+          96,
+          998,
+          2539,
+          2455
+        ],
+        "title": 0,
+        "header": 0,
+        "bar_72": 0,
+        "bar_60": 0,
+        "region": 233840
+      },
+      "source": "uqpy"
+    },
+    {
+      "name": "s-zero",
+      "state": 1,
+      "time": 0.0,
+      "layer": "mid",
+      "point_count": 5,
+      "rows": 8,
+      "matches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "mismatched_entities": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "job_ids": {
+        "live413": "e98f5cb298594c10971cbd0af405b569",
+        "mapped414": "8bc2139f25194e55ae4c105d667d960f",
+        "echo414": "24a06a54a0544e93a2401a9a3094463c"
+      },
+      "tensor_jobs": {
+        "live413": "2f197bba44d045efadfdf8f24bd36032",
+        "mapped414": "532b6848643c49a4b37a357b96d1477d",
+        "echo414": "4417b56b8ece49e18dc9c8f49f9b8a80"
+      },
+      "tensor_csv_sha256": "6c8fade3c5ae1cf06577fd3b5ad19809848e2adc8796a5a0c17e3becf92916f5",
+      "echo414_failure": "Expected exactly one six-component shell match, found [1, 2, 3, 4, 5]",
+      "png": null,
+      "source": "solid-int"
+    },
+    {
+      "name": "s-out",
+      "state": 22,
+      "time": 0.10000019520521164,
+      "layer": "outer",
+      "point_count": 5,
+      "rows": 8,
+      "matches": [
+        5
+      ],
+      "mismatched_entities": [
+        8,
+        8,
+        8,
+        8,
+        0
+      ],
+      "job_ids": {
+        "live413": "a5273728af7f4dfa926e6e61ee2746a3",
+        "mapped414": "c10a6b7db6184e0cb511bc5d4bf45874",
+        "echo414": "e275313f3c704cd48f0d6e4643b94031"
+      },
+      "tensor_jobs": {
+        "live413": "799236ecd97f44eea1bb24e152c0d7e5",
+        "mapped414": "6fc5e39dab734916bf1b2afb9ae7a90f",
+        "echo414": "6bf9c6184a70481fbf9739f0348a8d08"
+      },
+      "tensor_csv_sha256": "25289a716c567e472589dca5822ec138f1c4bd028cd6cd3172a0756ea9b1c7d2",
+      "echo414_failure": "Expected 10 discrete color bands",
+      "png": {
+        "job": "93ead3004a0f4464a638e05abd676e4f",
+        "exit_code": 0,
+        "baseline_ink": {
+          "title": 2182,
+          "header": 8083,
+          "bar_72": 19440,
+          "bar_60": 15552
+        },
+        "sha256": "f5fb1143beaf7256bfc3e28f48fd7309a079f5beace2a15c178c520bae247e1d",
+        "plot_csv_sha256": "15982cf32592088bae052e6aa074e503b351d0c47dd51e753d23fe46870b0dc0",
+        "mesh_probes": null,
+        "width": 3300,
+        "height": 2550,
+        "first_nonwhite_y": 63,
+        "nonwhite_bounds_xyxy": [
+          96,
+          63,
+          2940,
+          2486
+        ],
+        "title": 0,
+        "header": 0,
+        "bar_72": 0,
+        "bar_60": 0,
+        "region": 619368
+      },
+      "source": "solid-int"
+    }
+  ],
+  "controls": {
+    "render2414": {
+      "setting": "new_render",
+      "requested": "2",
+      "persisted": "2",
+      "job": "b68322545eb7482d87ba9514a1a557af",
+      "sha256": "86241f8ddef8de836514ab38e85dcadaf07b2c8da755745880e1034d91a238b8",
+      "error": "Expected 10 discrete color bands"
+    },
+    "modergb414": {
+      "setting": "printopt_printmode",
+      "requested": "RGB",
+      "persisted": "RGB",
+      "job": "955552cef6e04bc39ad2c32b27d2ae05",
+      "sha256": "86241f8ddef8de836514ab38e85dcadaf07b2c8da755745880e1034d91a238b8",
+      "error": "Expected 10 discrete color bands"
+    },
+    "mode0414": {
+      "setting": "new_render",
+      "requested": "0",
+      "persisted": "0",
+      "job": "ed18cf9b2f74403e8e9645a090f439a7",
+      "sha256": "86241f8ddef8de836514ab38e85dcadaf07b2c8da755745880e1034d91a238b8",
+      "error": "Expected 10 discrete color bands"
+    },
+    "modehd414": {
+      "setting": "printopt_hd",
+      "requested": "0",
+      "persisted": "1",
+      "job": "2fe4f00552e8496b97da5a8b20ecc2a4",
+      "sha256": "86241f8ddef8de836514ab38e85dcadaf07b2c8da755745880e1034d91a238b8",
+      "error": "Expected 10 discrete color bands"
+    }
+  },
+  "redraw": {
+    "status": "unverified",
+    "exit_code": 0,
+    "command_sha256": "eb401020d7238b2024644c0d2569701437e341ec9432cd89944e85cdb338113d",
+    "png_sha256": {
+      "baseline": "86241f8ddef8de836514ab38e85dcadaf07b2c8da755745880e1034d91a238b8",
+      "labels": "86241f8ddef8de836514ab38e85dcadaf07b2c8da755745880e1034d91a238b8",
+      "nogamma": "86241f8ddef8de836514ab38e85dcadaf07b2c8da755745880e1034d91a238b8",
+      "palette": "86241f8ddef8de836514ab38e85dcadaf07b2c8da755745880e1034d91a238b8",
+      "redraw": "86241f8ddef8de836514ab38e85dcadaf07b2c8da755745880e1034d91a238b8"
+    }
+  },
+  "source_files_sha256": {
+    "uqpy": {
+      "d3plot": "f175662e23c067d151aec2bfcd67138130b9eadf575efb5a455a39b9bd127503",
+      "d3plot01": "9ea76b0be37850b10466930bfa144eae906f5185acb633054700182d9f897ca5",
+      "d3plot02": "578c1c9fc0420eb67b5c55c615e08e7909dc94280408ea06da171887a9096026"
+    },
+    "solid-int": {
+      "d3plot": "6f9b0f9bdf910809f06d94c11067b0f27225e312c1d6cc553e6554449e350a04",
+      "d3plot01": "4f676b42f009047a8e758a22302c0ed191f7412725bccc79a9ac57972fd7b244",
+      "d3plot02": "7bfeb260fad7a53724b2c2bff97ecd100deacde97edb9568936849ef5fcc7459",
+      "d3plot03": "19d0fb1a0b03677b9ceed1e2d017313fec7d8aabd23bdfb00e3206fa7f3c9cbd",
+      "d3plot04": "cc8a925217d5ef8004049c94953e7a9780cdb9b66434dc0ca168de56d1ce6c65",
+      "d3plot05": "6795670caf4ba3e03454c5f1f20fca1be68d43cba46b0ce3ff0e894497f1094a",
+      "d3plot06": "d4e1b7656926187e12ab16a9d17dc7c1b49e1d09966469ae5273eb9fc1201848",
+      "d3plot07": "6e57578f39f7fd8247fabe4f68732237a1bea8e9ebdcdc401e6d01e57cb579d9",
+      "d3plot08": "4a3ba81d746820fe58c3eaee97d85e4a5754a38073aee763c15ace1b70479763",
+      "d3plot09": "87fb456a330a9cee072c2ec945819f08264aa526d3df577bd66a7b1c69e240c4",
+      "d3plot10": "5e95d94f7f413e53ed0230d4bd7ff4239a32d7c41f08c48230fdbd40a314de47",
+      "d3plot11": "5d1a3e682386f37a8cc2c7c9cc4c85017d51c420446aa12f7c163920cfcec682",
+      "d3plot12": "8a556b5f937696ba33c1f71d21d426e9a37028472064c6bd14e9aa03858735cb",
+      "d3plot13": "4bd6acbb7592836196b6267e29d344fb4c3ada90c5cd29a95fe9281579248534",
+      "d3plot14": "fc3e2923010e1a5f16438543d03f5d8ed5c49b9d6995fff0a526ba679e0a069c",
+      "d3plot15": "9cd8f82c9f149027640f885975b3e452fa35d6179e3fcfc59d9642e1b4f6fb5c",
+      "d3plot16": "c3b39ea1b06207ebb9d183349573a29e2fde713b107e6e302a791459bda5ebd8",
+      "d3plot17": "2bc3ce3792235d5833e8dbde288f62853d2f69401d949fe23dfafddff535500b",
+      "d3plot18": "3980af7b6ffd9daa60e02acc0eeaee78dff186c72ed61fbbde2df2bcfe525ee5",
+      "d3plot19": "e1d1de706e7fe1d48b5a77340c065afd30fcc7a9494ac2c2fe29c18ae5c45709",
+      "d3plot20": "8d08a19cb32f75f462061a08291ba6f714c5ee0729eaa4dbe874830dce8a1bd6",
+      "d3plot21": "031086c889e94dd037e71f0269770a83b9823ca7579b66b0215be4f74c66e03c",
+      "d3plot22": "0945cb70c7fbeb8bc3a86367563ee97e4eaa8ce50dd265bddd29d2e7c0cba23a"
+    }
+  }
+}

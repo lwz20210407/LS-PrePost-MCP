@@ -64,6 +64,55 @@ def _project(rgb, quads):
     return xy, line, fill
 
 
+def _register_edges(xy, line):
+    """Refine only the isotropic scale and translation from black mesh strokes.
+
+    The two outermost raster pixels need not be the projected vertices. Use
+    signed distances to straight edge interiors, excluding junctions. No
+    quantity, requested averaging mode or observed fill color enters the fit.
+    """
+    center = (xy.min(axis=(0, 1)) + xy.max(axis=(0, 1))) / 2
+    edges = np.roll(xy, -1, axis=1) - xy
+    lengths = np.linalg.norm(edges, axis=2)
+    require((lengths > 0).all(), "Degenerate projected edge")
+    require(np.prod(np.ptp(xy, axis=1) + 6, axis=1).sum() <= 8_000_000, "Excessive projected footprint")
+    equations, offsets = [], []
+    for face, sides, widths in zip(xy, edges, lengths, strict=True):
+        for start, side, length in zip(face, sides, widths, strict=True):
+            if length <= 6:
+                continue
+            end = start + side
+            left, top = np.maximum(np.floor(np.minimum(start, end)).astype(int) - 2, 0)
+            right, bottom = np.ceil(np.maximum(start, end)).astype(int) + 3
+            y, x = np.where(line[top:bottom, left:right])
+            relative = np.column_stack((x + left, y + top)) - start
+            tangent = side / length
+            normal = np.array([-tangent[1], tangent[0]])
+            along, distance = relative @ tangent, relative @ normal
+            # One pixel of bounding-box quantization plus half a pixel of ink.
+            part = (along >= 3) & (along <= length - 3) & (np.abs(distance) <= 1.5)
+            if part.any():
+                equation = [(start - center) @ normal, *normal]
+                equations.append(np.broadcast_to(equation, (int(part.sum()), 3)))
+                offsets.append(distance[part])
+    if not offsets:
+        return xy
+    residual = np.concatenate(offsets)
+    if np.max(np.abs(residual)) <= 0.5:
+        return xy
+    matrix = np.vstack(equations)
+    delta, _, rank, _ = np.linalg.lstsq(matrix, residual, rcond=None)
+    require(rank == 3 and np.isfinite(delta).all(), "Ambiguous projected registration")
+    require(np.max(np.abs(matrix @ delta - residual)) <= 0.5, "Inconsistent projected mesh strokes")
+    shift = (xy - center) * delta[0] + delta[1:]
+    require(1 + delta[0] > 0 and np.max(np.abs(shift)) <= 1, "Excessive projected registration")
+    # The complete silhouette, divider, coverage and color checks still follow.
+    adjusted = xy + shift
+    require((adjusted >= 1).all() and (adjusted <= np.array(line.shape[::-1]) - 2).all(),
+            "Clipped registration")
+    return adjusted
+
+
 def _interiors(xy, line, fill):
     edge = np.roll(xy, -1, axis=1) - xy
     normal = edge[:, :, ::-1] * [-1.0, 1.0]
@@ -193,6 +242,7 @@ def inspect_display(png, image, version, mode, mesh, live, native):
     fields = shell.vertex_values(connectivity, stored)
     rgb, palette = _read(png, image)
     xy, line, fill = _project(rgb, quads)
+    xy = _register_edges(xy, line)
     cells = _interiors(xy, line, fill)
     xy += [160, 100]
     low, high = stored.min(), stored.max()
