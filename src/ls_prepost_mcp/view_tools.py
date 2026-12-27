@@ -20,6 +20,7 @@ SELECTOR_CENTERING_GAP = ("Selector centering requires a batch keyword model, pa
 def _center_parts(source, sha256, selector):
     """Resolve visible geometry in exactly the flattened bytes bound to this view."""
     from .domain.model import KeywordDeck, SourceFile
+    from .domain.model.basic_elements import named_elements_available, read_standard_elements
     from .domain.model.geometry import elements
     from .domain.model.selectors import ELEMENTS, resolve
 
@@ -34,9 +35,10 @@ def _center_parts(source, sha256, selector):
     parts = resolve(deck, selector).tolist()
     if not 1 <= len(parts) <= 16 or not set(parts) <= refs.defined.get("part", set()):
         raise ValueError("Selector must identify 1 to 16 defined parts")
+    read_elements = elements if named_elements_available() else read_standard_elements
     missing = set(parts)
     for keyword, width in ELEMENTS.values():
-        missing.difference_update(elements(deck, keyword, width)[1])
+        missing.difference_update(read_elements(deck, keyword, width)[1])
     if missing:
         raise ValueError(f"Centering requires shell or solid elements in each selected part: {sorted(missing)}")
     return parts
