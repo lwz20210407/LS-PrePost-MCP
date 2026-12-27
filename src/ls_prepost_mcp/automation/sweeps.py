@@ -116,14 +116,24 @@ def _csv(rows):
 
 def _measurement(root, path, params, expected, native):
     _owned(root, path)
-    _require(path.is_file() and 0 < path.stat().st_size <= 4096, "Missing or excessive measurement")
-    header, row = csv.reader(path.read_text(encoding="ascii").splitlines(), strict=True)
-    _require(header == [*IDS, *COLUMNS] and row[:2] == [str(params[key]) for key in IDS],
-             "Measurement columns or IDs changed")
-    values = list(map(float, row[2:]))
+    artifact = path.relative_to(root).as_posix()
+    _require(path.is_file(), f"Missing measurement in {artifact}")
+    with path.open("rb") as stream:
+        raw = stream.read(4097)
+    _require(0 < len(raw) <= 4096, f"Missing or excessive measurement in {artifact}")
+    try:
+        header, row = csv.reader(raw.decode("ascii").splitlines(), strict=True)
+    except (ValueError, csv.Error) as exc:
+        raise ValueError(f"Expected one ASCII CSV header and one data row in {artifact}") from exc
+    _require(header == [*IDS, *COLUMNS] and len(row) == len(header) and row[:2] == [str(params[key]) for key in IDS],
+             f"Measurement columns or IDs changed in {artifact}")
+    try:
+        values = list(map(float, row[2:]))
+    except ValueError as exc:
+        raise ValueError(f"Non-numeric measurement in {artifact}") from exc
     _require(all(math.isclose(x, y, rel_tol=1e-6 if native else 0)
-                 for x, y in zip(values, expected, strict=True)), "Measurement differs from keyword geometry")
-    return dict(artifact=str(path.relative_to(root).as_posix()), sha256=_digest(path),
+                 for x, y in zip(values, expected, strict=True)), f"Measurement differs from keyword geometry in {artifact}")
+    return dict(artifact=artifact, sha256=hashlib.sha256(raw).hexdigest(),
                 values=dict(zip(COLUMNS, values, strict=True)))
 
 
@@ -311,13 +321,17 @@ def _restore(service, directory, plan, nodes, template, manifest):
     for i, case in enumerate(plan["cases"]):
         case_dir = _owned(directory, directory / f"c{i:02}")
         receipt = _owned(directory, case_dir / "case.json")
+        location = f"Sweep case {case['id']} ({case_dir.name}/case.json)"
         if i in committed:
-            _require(receipt.is_file() and _digest(receipt) == committed[i][0], "Completed receipt changed")
+            _require(receipt.is_file() and _digest(receipt) == committed[i][0], f"{location}: Completed receipt changed")
         if receipt.is_file():
-            row = _read(directory, receipt)
-            if i in committed:
-                _require(_hash(row) == _hash(committed[i][1]), "Receipt differs from published checkpoint")
-            _validate_terminal(service, case_dir, plan, nodes, template, case, row)
+            try:
+                row = _read(directory, receipt)
+                if i in committed:
+                    _require(_hash(row) == _hash(committed[i][1]), "Receipt differs from published checkpoint")
+                _validate_terminal(service, case_dir, plan, nodes, template, case, row)
+            except (ValueError, TypeError, KeyError, csv.Error) as exc:
+                raise ValueError(f"{location} failed verification on resume: {exc}") from exc
         else:
             if case_dir.exists():
                 _require(case_dir.is_dir(), "Invalid sweep case directory")
