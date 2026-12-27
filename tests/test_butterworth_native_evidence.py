@@ -7,7 +7,7 @@ import subprocess
 import pytest
 
 
-def evidence(root, name="q07-version-selection-refresh"):
+def evidence(root, name="q07-differentiation-refresh"):
     folder = root / "docs/decisions/evidence" / name
     return folder, json.loads((folder / "evidence.json").read_text(encoding="utf8"))
 
@@ -91,6 +91,11 @@ def test_butterworth_native_records_are_complete_and_strict(pytestconfig):
      "224e469b6862736c1a44fa1baa60b91e4c3c5fd0abeb061801ffc9b572bbbbc8",
      "e8a0121c55aeeca91a478c6f019a9cd41edbdf454276e2679780366fdef11ef6",
      "src/ls_prepost_mcp/native/versions.py"),
+    ("q07-differentiation-refresh", "q07-version-selection-refresh",
+     "c7e5663c553718f81328e42108cf388ac7cf07bf",
+     "c65638f45527b4d7662bf3c42db9b827878cf12e2337959272066bcb66a788b7",
+     "82ac3fe02007a027ca8170915a4d91764c22061d2d87b148f4a9a1cc0cb42067",
+     "src/ls_prepost_mcp/domain/results/curves.py"),
 ])
 def test_config_isolation_refresh_preserves_each_input_result_and_mismatch(
         pytestconfig, name, previous_name, revision, checksum, snapshot, changed):
@@ -149,7 +154,15 @@ def test_butterworth_current_evidence_is_bound_to_product_and_test_blobs(pytestc
         pytest.skip("Historical source binding requires a complete Git checkout")
     _, prior = evidence(root, "q07-desktop-batch-refresh")
     _, isolated = evidence(root, "q07-config-isolation-refresh")
-    for run in data["runs"] + isolated["runs"] + prior["runs"]:
+    _, versioned = evidence(root, "q07-version-selection-refresh")
+    units = data["units_identity"]
+    assert units["path"] == "src/ls_prepost_mcp/units.py"
+    blob = (root / units["path"]).read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(blob).hexdigest() == units["sha256_lf"]
+    revision = data["runs"][0]["actual_git_revision"]
+    stored = subprocess.check_output(["git", "rev-parse", revision + ":" + units["path"]], cwd=root, text=True)
+    assert stored.strip() == units["git_blob_id"]
+    for run in data["runs"] + versioned["runs"] + isolated["runs"] + prior["runs"]:
         for source in run["product_source_identity"] + run["test_source_identity"]:
             historical = subprocess.check_output(
                 ["git", "rev-parse", run["actual_git_revision"] + ":" + source["path"]], cwd=root, text=True)
