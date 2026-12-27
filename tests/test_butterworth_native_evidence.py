@@ -7,13 +7,13 @@ import subprocess
 import pytest
 
 
-def evidence(root):
-    folder = root / "docs/decisions/evidence/q07-desktop-batch-refresh"
+def evidence(root, name="q07-config-isolation-refresh"):
+    folder = root / "docs/decisions/evidence" / name
     return folder, json.loads((folder / "evidence.json").read_text(encoding="utf8"))
 
 
 def test_butterworth_native_records_are_complete_and_strict(pytestconfig):
-    folder, data = evidence(pytestconfig.rootpath)
+    folder, data = evidence(pytestconfig.rootpath, "q07-desktop-batch-refresh")
     assert data["native_executed"]
     assert len(data["runs"]) == 2
     prior = data["prior_evidence"]
@@ -80,6 +80,54 @@ def test_butterworth_native_records_are_complete_and_strict(pytestconfig):
         assert run["product_source_identity"] and run["test_source_identity"]
 
 
+def test_config_isolation_refresh_preserves_each_input_result_and_mismatch(pytestconfig):
+    root = pytestconfig.rootpath
+    folder, data = evidence(root)
+    previous, old = evidence(root, "q07-desktop-batch-refresh")
+    revision = "46faa7f5fd99313f903b0250a0740d05c4309f7f"
+
+    def digest(path):
+        return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+    assert digest(folder / "evidence.json") == "b032c4e8a1fcb87755901bb4e551c78e84e57cad3b8b6a71d757d663556cc269"
+    path = previous / "evidence.json"
+    assert data["prior_evidence"] == dict(path=path.relative_to(root).as_posix(), git_lf_sha256=digest(path),
+                                          revision=revision)
+    assert data["native_executed"] and len(data["runs"]) == 2
+    assert {r["executable"]["version"] for r in data["runs"]} == {"4.13", "4.10"}
+    receipts = {c["headless_job"]["engine_receipt_sha256"] for r in old["runs"] for c in r["cases"]}
+    assert len(receipts) == 40
+    for run in data["runs"]:
+        before, = [r for r in old["runs"] if r["executable"] == run["executable"]]
+        assert run["actual_git_revision"] == revision and run["validity"] == "current"
+        assert run["source_snapshot_sha256"] == "dfb83761a6d508b1b25195dcc258cdd768d0bc1721d6f5018e374dd1ce454fbe"
+        assert run["test_ids"] == before["test_ids"] and run["full_record"] and not run["working_tree_dirty"]
+        assert run["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
+        assert run["report_sha256"] == digest(folder / run["report"])
+        assert run["passed"] == len(run["cases"]) == len(run["test_ids"]) == 20
+        assert run["failed"] == run["skipped"] == 0 and sum(c["samples"] for c in run["cases"]) == 68180
+        for field in ("product_source_identity", "test_source_identity"):
+            earlier = {s["path"]: s["git_blob_id"] for s in before[field]}
+            current = {s["path"]: s["git_blob_id"] for s in run[field]}
+            assert earlier.keys() == current.keys() and len(current) == len(run[field])
+            expected = {"src/ls_prepost_mcp/engine/environment.py"} if field == "product_source_identity" else set()
+            assert {p for p in current if current[p] != earlier[p]} == expected
+        for case, prior in zip(run["cases"], before["cases"], strict=True):
+            assert case["actual_git_revision"] == revision and case["verdict"] == "agrees"
+            # All samples, endpoints, coefficients, controls and failed alternative profiles stay comparable.
+            assert dict(case, actual_git_revision=prior["actual_git_revision"], headless_job=prior["headless_job"]) == prior
+            job = case["headless_job"]
+            assert job["job_id"] == prior["headless_job"]["job_id"] and job["pid"] > 0
+            assert not job["timed_out"] and not job["graphics"] and job["returncode"] == 0
+            assert 1 <= job["worst_sample"] <= case["samples"] and 0 <= job["maximum_error_ratio"] <= 0.204391
+            assert job["engine_receipt_sha256"] not in receipts
+            receipts.add(job["engine_receipt_sha256"])
+            if "comparisons" in case:
+                assert case["comparisons"]["lsprepost"]["agrees"]
+                assert all(not case["comparisons"][profile]["agrees"] for profile in ("constant", "odd"))
+    assert len(receipts) == 80
+
+
 def test_butterworth_current_evidence_is_bound_to_product_and_test_blobs(pytestconfig):
     root = pytestconfig.rootpath
     _, data = evidence(root)
@@ -87,12 +135,13 @@ def test_butterworth_current_evidence_is_bound_to_product_and_test_blobs(pytestc
                            capture_output=True, text=True)
     if state.returncode or state.stdout.strip() == "true":
         pytest.skip("Historical source binding requires a complete Git checkout")
-    for run in data["runs"]:
+    _, prior = evidence(root, "q07-desktop-batch-refresh")
+    for run in data["runs"] + prior["runs"]:
         for source in run["product_source_identity"] + run["test_source_identity"]:
             historical = subprocess.check_output(
                 ["git", "rev-parse", run["actual_git_revision"] + ":" + source["path"]], cwd=root, text=True)
             assert historical.strip() == source["git_blob_id"]
-            if run["validity"] == "current":
+            if run in data["runs"]:
                 current = subprocess.run(["git", "hash-object", "--path=" + source["path"], source["path"]],
                                          cwd=root, check=True, capture_output=True, text=True)
                 assert current.stdout.strip() == source["git_blob_id"], source["path"]
