@@ -29,7 +29,8 @@ def test_keyword_check_contract_and_invalid_inputs(tmp_path, monkeypatch):
     assert spec.l2_case == "tests/test_keyword_check_recipe.py::test_keyword_check_native"
     row, = service.find_recipe("keyword_check", task_id="P09", include_candidates=True, limit=1)
     assert row["reference"] == "keyword_check"
-    assert service.find_recipe("keyword_check", task_id="P09") == [row] and row["tier"] == "T2"
+    assert service.find_recipe("keyword_check", task_id="P09", limit=1) == [row] and row["tier"] == "T2"
+    assert {r["reference"] for r in service.find_recipe(task_id="P09")} == {"keyword_check", "model_audit"}
     monkeypatch.setattr(service, "run_script", lambda *a, **kw: pytest.fail("Refuse before native execution"))
     for args in ({}, dict(model="x.k", parameters=dict(repair=True)), dict(session_id="no-session"),
                  dict(model="x.k", file_type="d3plot")):

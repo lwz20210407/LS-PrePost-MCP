@@ -4,15 +4,34 @@ import hashlib
 import json
 import subprocess
 from copy import deepcopy
+from dataclasses import asdict
 from pathlib import Path
 
 import pytest
 
+from ls_prepost_mcp import knowledge_api
+from ls_prepost_mcp.knowledge_index import Document
 from tools.refresh_knowledge_evidence import PRODUCT_PATHS, SETS, check_active_product_sources, validate_suite
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "docs/decisions/evidence/a10-english-prose-refresh"
+EVIDENCE = ROOT / "docs/decisions/evidence/a10-scripting-api-refresh"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
+
+
+def test_previous_english_replay_keeps_all_seven_files_and_original_api_misses():
+    archive = EVIDENCE.parent / "a10-english-prose-refresh"
+    hashes = {
+        path.name: hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for path in archive.iterdir() if path.is_file()
+    }
+    assert len(hashes) == 7
+    assert hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest() == (
+        "e20939c4a2343cd147579eaf99f15374c01457b04313d15ca90d6aa86a480a74"
+    )
+    previous = json.loads((archive / "evidence.json").read_bytes())
+    assert previous["index"]["categories"].get("api", 0) == 0
+    for record in previous["sets"].values():
+        assert record["category_totals"]["api"]["hits_at_3"] == 0
 
 
 def test_previous_control_replay_and_initial_regression_keep_all_eight_files():
@@ -64,13 +83,28 @@ def test_current_public_replay_artifacts_and_frozen_questions_are_consistent():
     assert evidence["working_tree_dirty"] is False
     assert evidence["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
     assert set(evidence["index"]["visibility"]) == {"public"}
-    assert evidence["index"]["categories"].get("api", 0) == 0
+    examples = {
+        hashlib.sha256(json.dumps(asdict(doc), sort_keys=True, ensure_ascii=False).encode()).hexdigest(): doc
+        for doc in knowledge_api.documents(ROOT, Document)
+    }
+    assert evidence["index"]["categories"]["api"] == len(examples) == len(knowledge_api.EXAMPLES)
+    inputs = {entry["path"]: entry["sha256_lf"] for entry in evidence["index"]["build"]["input_source_identity"]}
+    assert all(inputs[path] == digest for path, digest in knowledge_api.SOURCES.items())
     for record in evidence["sets"].values():
         categories = record["category_totals"]
         for category, total in categories.items():
             rows = [row for row in record["run"]["results"] if row["category"] == category]
             assert total == dict(queries=len(rows), hits_at_3=sum(row["hit_at_3"] for row in rows))
-        assert categories["api"]["queries"] > 0 and categories["api"]["hits_at_3"] == 0
+        assert categories["api"]["queries"] > 0
+        for row in record["run"]["results"]:
+            if row["category"] == "api":
+                for hit in row["returned"]:
+                    doc = examples[hit["id"]]
+                    assert hit["evidence_level"] == "source_example" and hit["source_id"] == doc.source_id
+                    assert hit["version"] == doc.version
+                    assert hit["text_sha256"] == hashlib.sha256(doc.text.encode()).hexdigest()
+                    assert hit["reference"] == dict(source_id=doc.source_id, title=doc.title,
+                                                    category="api", locator=doc.locator)
     text = json.dumps(evidence, ensure_ascii=False)
     assert "F:\\" not in text and "C:\\" not in text and "D:\\" not in text
     assert "private_supplement" not in text

@@ -26,11 +26,17 @@ outputs:
 - name: findings.txt
   kind: text
 expected_counts: {}
-versions_verified: []
+versions_verified: [4.10.0.1, 4.11.0.1, 4.12.0.1, 4.13.0.1, 4.14.0.1]
 execution_modes:
   c_nographics:
-    status: unverified
-    evidence: tests/test_model_audit_recipe.py
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+      4.14.0.1: verified
+    evidence: docs/decisions/evidence/p09-model-audit/report.md
   runc:
     status: unverified
     evidence: tests/test_model_audit_recipe.py

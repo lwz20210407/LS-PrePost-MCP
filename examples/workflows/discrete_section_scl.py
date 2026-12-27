@@ -16,6 +16,9 @@ REGISTRIES = {
     },
     "secforc": {"section": ("NUM_ID", "IDS")},
 }
+# run_script CSV artifacts require finite numbers in every body cell.
+# These are local output labels, never LS-PrePost UI or keyword selectors.
+GROUP_CODES = {"translation": 1, "rotation": 2, "section": 3}
 
 
 def program(staged, database, component, record):
@@ -42,7 +45,7 @@ def program(staged, database, component, record):
         f"h=SCLBinoutOpen({path});", "if(h==NULL)return;",
         'fp=fopen("samples.csv","w");', "if(fp==NULL){SCLBinoutClose(h);return;}",
         'reg=fopen("registry.csv","w");', "if(reg==NULL){fclose(fp);SCLBinoutClose(h);return;}",
-        'fprintf(fp,"' + ",".join(HEADER) + '\\n");', 'fprintf(reg,"group,entity_id\\n");',
+        'fprintf(fp,"' + ",".join(HEADER) + '\\n");', 'fprintf(reg,"group_code,entity_id\\n");',
         f"wanted=malloc({len(ids)}*sizeof(Int));", f"t=malloc({states}*sizeof(Float));",
         f"v=malloc({states}*sizeof(Float));", f"probe=malloc({states}*sizeof(Float));",
         *[f"wanted[{k}]={uid};" for k, uid in enumerate(ids)],
@@ -60,7 +63,7 @@ def program(staged, database, component, record):
             "uids=malloc(ni*sizeof(Int));", "for(i=0;i<ni;i=i+1)uids[i]=-1;",
             f"ok=SCLBinoutReadIntArray(h,{enum}{names},&uids,&p);",
             "if(ok==0){" + clean + "return;}",
-            f'for(i=0;i<ni;i=i+1)fprintf(reg,"{kind},%d\\n",uids[i]);',
+            f'for(i=0;i<ni;i=i+1)fprintf(reg,"{GROUP_CODES[kind]},%d\\n",uids[i]);',
         ]
         if kind == group:
             lines += [
@@ -81,10 +84,10 @@ def program(staged, database, component, record):
 
 
 def verify_registry(path, groups):
-    expected = {(group, str(uid)) for group, ids in groups.items() for uid in ids}
+    expected = {(str(GROUP_CODES[group]), str(uid)) for group, ids in groups.items() for uid in ids}
     with path.open("r", encoding="utf-8-sig", newline="") as stream:
         rows = csv.reader(stream, strict=True)
-        require(next(rows, None) == ["group", "entity_id"], "Missing native entity registry header")
+        require(next(rows, None) == ["group_code", "entity_id"], "Missing native entity registry header")
         for row in rows:
             require(tuple(row) in expected, "Wrong native group, unknown ID or repeated registry row")
             expected.remove(tuple(row))
@@ -95,6 +98,8 @@ def verify(job, work, executable, config, code, record):
     def check(paths):
         verify_registry(paths["registry.csv"], record["groups"])
         columns = [(uid, -1) for uid in record["ids"]]
-        return compare(paths["samples.csv"], columns, record["time"], record["values"])
+        result = compare(paths["samples.csv"], columns, record["time"], record["values"])
+        result["registry_group_codes"] = {kind: GROUP_CODES[kind] for kind in record["groups"]}
+        return result
 
     return verify_program(job, work, executable, config, code, check)

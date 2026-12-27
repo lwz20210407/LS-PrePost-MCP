@@ -11,6 +11,7 @@ from pydantic import StrictInt
 from ..core.contracts import JobResult
 from ..core.script_parameters import PLACEHOLDER, render_cfile
 from ..jobs import atomic_json, now
+from ..native import commands as nc
 from ..programs import count_contract, output_contract
 from .recipes import load_recipe, validate_parameters
 
@@ -19,11 +20,16 @@ VIEWS = frozenset("top bottom left right front back home shad wire hide edge fea
 PAIR = re.compile(r"measure[ \t]+dist[ \t]+N([1-9][0-9]{0,9})[ \t]+N([1-9][0-9]{0,9})", re.I | re.ASCII)
 SCALAR = re.compile(r"parameter[ \t]+[a-zA-Z][a-zA-Z0-9_]{0,63}[ \t]+"
                     r"([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?)", re.I | re.ASCII)
-PICK = re.compile(r"genselect[ \t]+(?:node|shell|solid|beam)[ \t]+add[ \t]+"
-                  r"(?:node|shell|solid|beam|part)[ \t]+([1-9][0-9]{0,9})", re.I | re.ASCII)
+PICK = re.compile(r"genselect[ \t]+[a-z]+[ \t]+add[ \t]+[a-z]+[ \t]+([1-9][0-9]{0,9})", re.I | re.ASCII)
 
-L2 = '''"""Review the template and inputs before explicitly enabling native replay."""
+L2 = '''"""Review the template and inputs before explicitly enabling native replay.
+
+Set LSPP_RECORDING_MODEL and LSPP_REVIEWED_RECORDING_SHA256 for this run.
+LSPP_RECORDING_PARAMETERS may supply a JSON object of numeric overrides.
+The digest covers the recipe and template only. Review model and overrides separately.
+"""
 import hashlib
+import json
 import os
 from pathlib import Path
 
@@ -41,10 +47,25 @@ def test_recorded_recipe():
     digest = hashlib.sha256(recipe.read_bytes() + b"\\0" + (here / "template.cfile").read_bytes()).hexdigest()
     if os.getenv("LSPP_REVIEWED_RECORDING_SHA256") != digest:
         pytest.skip("Review recipe and cfile together before explicitly enabling this digest")
+
+    def unique(pairs):
+        values = dict(pairs)
+        if len(values) != len(pairs):
+            raise ValueError("Duplicate recording parameter")
+        return values
+
+    params = json.loads(os.getenv("LSPP_RECORDING_PARAMETERS", "{}"), object_pairs_hook=unique)
+    if not isinstance(params, dict):
+        raise ValueError("LSPP_RECORDING_PARAMETERS must be a JSON object")
     service = Service(Settings.from_env())
-    result = JobResult.model_validate(service.run_recipe(str(recipe), model=os.environ["LSPP_RECORDING_MODEL"]))
+    result = JobResult.model_validate(service.run_recipe(
+        str(recipe), parameters=params, model=os.environ["LSPP_RECORDING_MODEL"], review_sha256=digest
+    ))
     assert result.status == "succeeded", result.error
+    assert result.backend == "lsprepost" and not result.data["native_echo"]["decoding_lossy"]
     assert not result.data["native_echo"]["errors"]
+    assert result.data["recipe"]["review_sha256"] == digest
+    assert all(result.data["recipe"]["parameters"][key] == value for key, value in params.items())
     # Add independent domain assertions for each parameter set before claiming L2 evidence.
 '''
 
@@ -68,6 +89,13 @@ def _classify(raw):
         match = pattern.fullmatch(text)
         if not match:
             continue
+        role = "node" if kind == "distance" else "parameter"
+        if kind == "selection":
+            _, target, _, role, _ = command.split()
+            try:
+                nc.selection_add(target, int(match[1]), role)
+            except ValueError:
+                return "unverified", {}
         fields = {}
         for n, name in enumerate(names, 1):
             value = match[n]
@@ -80,7 +108,7 @@ def _classify(raw):
                 if int(value) > 2_000_000_000:
                     return "unverified", {}
                 schema = dict(type="integer", minimum=1, maximum=2_000_000_000, default=int(value))
-            fields[name] = (offset + match.start(n), offset + match.end(n), schema)
+            fields[name] = (offset + match.start(n), offset + match.end(n), schema, role)
         return kind, fields
     return "unverified", {}
 
@@ -91,7 +119,7 @@ def _bindings(bindings, lines):
         bindings = [dict(line=first, field=k, name=k) for k in ("start_id", "end_id")] if first else []
     if not isinstance(bindings, list) or len(bindings) > 100:
         raise ValueError("Expected at most 100 explicit bindings")
-    params, edits = {}, {}
+    params, roles, edits = {}, {}, {}
     for binding in bindings:
         if not isinstance(binding, dict) or set(binding) != {"line", "field", "name"}:
             raise ValueError("Bindings require line, field and name")
@@ -101,10 +129,15 @@ def _bindings(bindings, lines):
         fields = lines[number-1][1]
         if not isinstance(field, str) or field not in fields or field in edits.get(number, {}):
             raise ValueError(f"Line {number}: unknown or duplicate numeric field")
-        if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,63}", name) or name in params:
-            raise ValueError(f"Line {number}: expected a unique parameter name")
-        start, end, schema = fields[field]
+        if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,63}", name):
+            raise ValueError(f"Line {number}: invalid parameter name")
+        start, end, schema, role = fields[field]
+        # One explicit name can link repeated uses of a recorded value. Never
+        # merge unlike entity kinds or silently change another line's default.
+        if name in params and (params[name] != schema or roles[name] != role):
+            raise ValueError(f"Line {number}: shared parameter requires matching recorded value and kind")
         params[name] = schema
+        roles[name] = role
         edits.setdefault(number, {})[field] = (start, end, "{{" + name + "}}")
     return bindings, params, edits
 

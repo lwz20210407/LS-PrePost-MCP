@@ -2,6 +2,7 @@
 
 import copy
 import csv
+import re
 from pathlib import Path
 
 import numpy as np
@@ -12,6 +13,7 @@ from examples.workflows import discrete_section_scl as scl
 from examples.workflows import registered_readback as shared
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.contracts import JobResult
+from ls_prepost_mcp.jobs import check_artifact
 from ls_prepost_mcp.service import Service
 
 ROT = 1065353216
@@ -130,17 +132,35 @@ def test_scl_rejects_unsupported_or_ambiguous_inputs(change):
         scl.program(**args, record=record)
 
 
-@pytest.mark.parametrize("replacement", [None, ["translation", 51], ["rotation", 31], ["translation", 99]])
+@pytest.mark.parametrize("replacement", [None, [1, 51], [2, 31], [1, 99], [3, 31], ["translation", 31]])
 def test_scl_registry_rejects_partial_duplicate_or_wrong_type(tmp_path, replacement):
     path = tmp_path / "registry.csv"
-    rows = [[kind, uid] for kind, ids in GROUPS.items() for uid in ids]
+    rows = [[1, 31], [1, 51], [2, 11], [2, 21]]
 
     def write(values):
         with path.open("w", newline="", encoding="utf8") as stream:
-            csv.writer(stream).writerows([["group", "entity_id"], *values])
+            csv.writer(stream).writerows([["group_code", "entity_id"], *values])
 
     write(rows[::-1])
     scl.verify_registry(path, GROUPS)
     write(rows[1:] + ([replacement] if replacement else []))
     with pytest.raises(ValueError):
         scl.verify_registry(path, GROUPS)
+
+
+@pytest.mark.parametrize("db,component,groups,ids", [
+    ("deforc", "resultant_force", GROUPS, [31]),
+    ("deforc", "resultant_moment", GROUPS, [11]),
+    ("secforc", "z_force", {"section": [1]}, [1]),
+])
+def test_emitted_registry_passes_real_run_script_csv_validation(tmp_path, db, component, groups, ids):
+    script = scl.program(Path("input_data"), db, component, dict(ids=ids, time=TIME, groups=groups))
+    formats = re.findall(r'fprintf\(reg,"([^"]+)"', script)
+    header, *rows = [item.replace("\\n", "\n") for item in formats]
+    assert len(rows) == len(groups)
+    content = header + "".join(pattern % uid for pattern, selected in zip(rows, groups.values(), strict=True)
+                               for uid in selected)
+    path = tmp_path / "registry.csv"
+    path.write_text(content, encoding="utf8")
+    assert check_artifact(path, "csv")["validated"]
+    scl.verify_registry(path, groups)

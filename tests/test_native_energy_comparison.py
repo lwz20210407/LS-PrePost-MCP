@@ -161,6 +161,30 @@ def test_catalog_selects_the_branch_owner_and_preserves_the_whole_family(source)
     assert len(payload["artifacts"]) == 3
 
 
+def test_each_native_energy_array_is_observed_twice_with_different_initial_values(source):
+    payload = check(source)
+    assert payload["status"] == "succeeded", payload["error"]
+    script = source.runs[0][1]
+    branches = payload["data"]["native_comparison"]["branches"]
+    count = sum(len(item["components"]) + 1 for item in branches.values())
+    assert script.count("unwritten_or_unstable_array") == count
+    assert script.count("=-987.125;probe[i]=654.25;") == count
+    for db, branch in branches.items():
+        for key in ("X", *branch["components"]):
+            token = scl.GLSTAT_NAMES.get(key, key.upper())
+            enum = f"BINOUT_{db.upper()}_{token}"
+            target = "t" if key == "X" else "v"
+            assert script.count(f"ReadFloatArray(h,{enum},&{target},&p)") == 1
+            assert script.count(f"ReadFloatArray(h,{enum},&probe,&p)") == 1
+    assert "uids[i]=-1;" in script
+    assert "if(p.id!=uids[j])" in script and "if(p.id!=0)" in script
+
+
+def test_unwritten_or_unstable_energy_channel_refuses_the_whole_export(source):
+    source.mutate = lambda _, rows: rows.insert(1, ["ERROR", "unwritten_or_unstable_array"])
+    failure(check(source), "unwritten or unstable energy array")
+
+
 def test_different_branch_owners_are_both_verified_without_joining_the_clocks(source):
     source.entries["matsum"] = ["binout0007"]
     payload = check(source)
