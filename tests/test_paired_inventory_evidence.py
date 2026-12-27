@@ -40,7 +40,22 @@ def test_paired_model_and_two_host_profiles_are_explicit_and_bound():
         "src/ls_prepost_mcp/domain/results/lasso_backend.py",
         "src/ls_prepost_mcp/result_overview.py",
     }
-    for file, checksum in after.items():
+    previous = record
+    path = FOLDER / "pair-tensor.json"
+    assert digest(path) == "ddc03ef7685565342775afe36d4d26bac9a908cc242902bd8bf0ced278d618ed"
+    record = json.loads(path.read_bytes())
+    assert record["actual_revision"] == "65c6664aa31bd18ea0d82a476e1b49158b7da6cd"
+    assert record["capture_tree"] == "6361b011f11d0a5d4bbb301c132638fed6a5238c"
+    assert all(record[k] == previous[k] for k in ("inputs", "scope", "result", "reference"))
+    assert all(row["result_info"]["status"] == "partial" for row in previous["calls"])
+    assert all(row["extract_field"]["status"] == "succeeded" for row in previous["calls"])
+    assert len(set(ids + [row[k]["job"] for row in record["calls"] for k in keys])) == 12
+    updated = record["modules_sha256_lf"]
+    assert set(updated) - set(after) == {
+        "src/ls_prepost_mcp/post_tools.py", "src/ls_prepost_mcp/field_metrics_tools.py",
+    }
+    assert {file for file in after if after[file] != updated[file]} == {"src/ls_prepost_mcp/tensor_field.py"}
+    for file, checksum in updated.items():
         assert digest(ROOT / file) == checksum
     sources = record["inputs"]
     assert sources["all_published_d3plot_git_blobs_verified"] is True
