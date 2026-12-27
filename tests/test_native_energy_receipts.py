@@ -70,6 +70,59 @@ def test_q12_jobs_bind_current_code_and_all_known_owners():
         assert x.keys() == y.keys() and all(x[k] == y[k] for k in x if k not in {"job_id", "script_sha256"})
         assert a["audit"].keys() == b["audit"].keys()
         assert all(a["audit"][k] == b["audit"][k] for k in a["audit"] if k not in {"pid", "echo_sha256"})
+    recent = path.with_name("binary-d53.json")
+    assert digest(recent) == "6d2dab06dc45592879676116654dc621aeb1179534f0a9d5a9a85879e4682f54"
+    current_run = json.loads(recent.read_bytes())
+    assert current_run["head"] == "9f9131caea704f8e2629562bbff7d27fdc0e7c52"
+    assert current_run["tree"] == "006a215a59fdcde3463aea4d39f581e7c53f6797"
+    assert current_run["snapshot"] == "8b9b6a7d1bfffef500f2b055c229c6996bad76544a62c20b58dd3ff93c8cfa0f"
+    assert set(current_run["modules_sha256_lf"]) == set(live)
+    assert {k for k, v in live.items() if current_run["modules_sha256_lf"][k] != v} == {"energy_tools.py"}
+    live = current_run["modules_sha256_lf"]
+    assert current_run["previous_sha256_lf"] == digest(CURRENT)
+    assert current_run["plan_sha256"] == "dd9a516fb30b1625888c9eb1c24bc83ff11ec08d82281760fe653587ccf8f3f2"
+    oldest = path.with_name("binary410-d53.json")
+    assert digest(oldest) == "ab54fcf69bc3fb78b0587ef4fbf4a7861292da5758928961ca12e3dfd1f1985e"
+    extra = json.loads(oldest.read_bytes())
+    for key in ("head", "tree", "snapshot", "plan_sha256", "modules_sha256_lf", "sources"):
+        assert current_run[key] == extra[key]
+    assert current_run["sources"] == new["sources"] and extra["previous_sha256_lf"] == digest(latest)
+    assert extra["test_sha256_lf"] == digest(ROOT / "tests/test_check_energy_native.py")
+    assert len(extra["report_sha256"]) == 64
+    direct = json.loads(path.with_name("direct-d53.json").read_bytes())
+    version = "4.10.0.1"
+    old_build = [r for r in direct["runs"] if r["version"] == version]
+    assert len(old_build) == 3 and {r["profile"] for r in old_build} == {"compact"}
+    assert sum(r["native"]["sample_count"] for r in extra["runs"]) == 52762
+    assert sum(r["series"]["part_rows"] for r in extra["runs"]) == 8288
+    for data, reference in [(current_run, new["runs"]), (extra, new["runs"][1::2])]:
+        for a, b in zip(reference, data["runs"], strict=True):
+            ids.update((b["job"], b["native"]["jobs"][0]["job_id"]))
+            assert a.keys() == b.keys()
+            assert all(a[k] == b[k] for k in a.keys() - {"job", "native", "artifacts", "audit"})
+            for name in ("energy_balance.csv", "part_energy.csv"):
+                assert a["artifacts"][name] == b["artifacts"][name]
+            for group, excluded in [
+                ("native", {"jobs"}), ("audit", {"pid", "echo_sha256"}),
+            ]:
+                if data is extra:
+                    excluded |= {"file_version", "executable_sha256"} if group == "native" else {"source_config_sha256"}
+                assert a[group].keys() == b[group].keys()
+                assert all(a[group][k] == b[group][k] for k in a[group].keys() - excluded)
+            x, = a["native"]["jobs"]
+            y, = b["native"]["jobs"]
+            excluded = {"job_id", "script_sha256"}
+            if data is extra:
+                excluded.add("executable_sha256")
+                assert b["native"]["file_version"] == version and b["profile"] == "compact"
+                assert {r["exe_sha256"] for r in old_build} == {y["executable_sha256"]}
+                assert y["executable_sha256"] == b["native"]["executable_sha256"]
+                assert {r["source_config_sha256"] for r in old_build} == {b["audit"]["source_config_sha256"]}
+            assert x.keys() == y.keys() and all(x[k] == y[k] for k in x.keys() - excluded)
+            assert b["audit"]["pid"] > 0 and len(b["audit"]["echo_sha256"]) == 64
+            assert x["script_sha256"]["commands.cfile"] == y["script_sha256"]["commands.cfile"]
+            assert x["script_sha256"]["energy.scl"] != y["script_sha256"]["energy.scl"]
+    assert len(ids) == 36
     for name, checksum in live.items():
         assert digest(ROOT / "src/ls_prepost_mcp" / name) == checksum, name
     runs = replay["runs"]

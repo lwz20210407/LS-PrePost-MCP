@@ -110,9 +110,27 @@ def test_single_check_energy_call_five_versions_cover_the_same_stored_channels()
     # The archived run used the exact pre-G01 policy. Validate both the old bytes and the current addition.
     policy = "src/ls_prepost_mcp/native/versions.py"
     assert_version_extension(ROOT / policy, live[policy])
+    recent = path.with_name("direct-d53.json")
+    assert digest(recent) == "5b715f279ab89b771b303e0c70fe65c5dab8a9a3faad121aba5038478730b401"
+    current_run = json.loads(recent.read_bytes())
+    assert current_run["head"] == "9f9131caea704f8e2629562bbff7d27fdc0e7c52"
+    assert current_run["tree"] == "006a215a59fdcde3463aea4d39f581e7c53f6797"
+    assert current_run["snapshot"] == "8b9b6a7d1bfffef500f2b055c229c6996bad76544a62c20b58dd3ff93c8cfa0f"
+    assert current_run["reference_sha256_lf"] == new["reference_sha256_lf"]
+    assert current_run["plan_sha256"] == "dd9a516fb30b1625888c9eb1c24bc83ff11ec08d82281760fe653587ccf8f3f2"
+    assert current_run["modules_sha256_lf"].keys() == live.keys()
+    assert {k for k in live if live[k] != current_run["modules_sha256_lf"][k]} == {
+        "src/ls_prepost_mcp/energy_tools.py", "src/ls_prepost_mcp/server.py", policy,
+    }
+    live = current_run["modules_sha256_lf"]
+    assert len({r[k] for d in (current_run, new, replay, SINGLE)
+                for r in d["runs"] for k in ("host_job", "child")}) == 120
+    for a, b in zip(new["runs"], current_run["runs"], strict=True):
+        assert a.keys() == b.keys()
+        assert all(a[k] == b[k] for k in a.keys() - {"host_job", "child", "pid", "echo_sha256", "summary_sha256"})
+        assert b["pid"] > 0 and len(b["echo_sha256"]) == len(b["summary_sha256"]) == 64
     for name, checksum in live.items():
-        if name != policy:
-            assert digest(ROOT / name) == checksum, name
+        assert digest(ROOT / name) == checksum, name
     previous = {(row["version"], row["case"]): row for row in SINGLE["runs"]}
     cases = replay["runs"]
     assert len(cases) == 15 and set(previous) == {(r["version"], r["case"]) for r in cases}
