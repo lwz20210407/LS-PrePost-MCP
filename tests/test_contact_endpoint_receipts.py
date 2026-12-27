@@ -14,6 +14,7 @@ from ls_prepost_mcp.automation.recipes import ROOT, load_recipe
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.script_parameters import render_cfile
 from ls_prepost_mcp.service import Service
+from tests.contact_audit_scope import check_source
 
 PROJECT = Path(__file__).resolve().parents[1]
 REPORT = "docs/decisions/evidence/p06-contact-endpoints/report.md"
@@ -121,7 +122,7 @@ def check_replay_source(original):
             assert info["sha256_lf"] == "93b92f8fcdc6578af6683de59b135bc61e49ca61875a39aba62513a1b26fa64a"
             continue
         path = PROJECT / name
-        assert sha(lf(path)) == info["sha256_lf"]
+        check_source(name, info["sha256_lf"])
         if name in updated:
             assert original[name]["sha256_lf"] == updated[name]
         else:
@@ -253,7 +254,7 @@ def check_identified_source(files):
     assert {name for name in active if current[name] != active[name]} == {CHECKER}
     assert current[CHECKER]["sha256_lf"] == "0614f1f6287f5be7c8b32f2c923a75c1412c9fc06db52a9ab52e9cd51645273e"
     for name, info in current.items():
-        assert sha(lf(PROJECT / name)) == info["sha256_lf"]
+        check_source(name, info["sha256_lf"])
 
 
 def test_identified_checker_preserves_the_five_default_cards_and_every_direction():
