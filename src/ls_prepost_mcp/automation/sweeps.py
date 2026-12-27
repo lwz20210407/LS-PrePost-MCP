@@ -1,9 +1,8 @@
-"""A09. Bounded flat-mesh studies with isolated jobs and durable per-case receipts."""
+"""A09. Bounded keyword studies with isolated jobs and durable per-case receipts."""
 
 import csv
 import hashlib
 import io
-import json
 import math
 import os
 import re
@@ -24,37 +23,13 @@ from ..domain.model.persist import atomic_write
 from ..jobs import atomic_json, now
 from ..native.versions import require_capability
 from ..programs import render
+from . import velocity_sweep
 from .recipes import ROOT, _check_recipe_mode, load_recipe, validate_parameters
+from .sweep_receipts import _digest, _hash, _owned, _read, _require
 
 IDS = ("start_id", "end_id")
 COLUMNS = ("dx", "dy", "dz", "distance")
 RECIPE = ROOT / "node_distance" / "recipe.yaml"
-
-
-def _require(condition, message):
-    if not condition:
-        raise ValueError(message)
-
-
-def _digest(path):
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
-
-
-def _hash(obj):
-    return hashlib.sha256(json.dumps(obj, sort_keys=True, allow_nan=False).encode()).hexdigest()
-
-
-def _owned(root, path):
-    root_guard((root,))(path)
-    _require(path.is_relative_to(root) and path.resolve() == path, "Unexpected sweep path or link")
-    return path
-
-
-def _read(root, path):
-    _owned(root, path)
-    _require(path.is_file() and path.stat().st_size <= 8 * 1024**2, "Missing or excessive receipt")
-    return json.loads(path.read_bytes())
 
 
 @contextmanager
@@ -80,16 +55,20 @@ def _exclusive(directory):
 
 
 def _prepare(service, model, cases, backend, recipe, launch_mode):
-    _require(recipe == "node_distance" and backend in ("keyword", "lsprepost"), "Unknown recipe or backend")
+    _require(recipe in ("node_distance", velocity_sweep.RECIPE) and backend in ("keyword", "lsprepost"), "Unknown recipe or backend")
     _require(launch_mode == "c" or backend == "lsprepost" and launch_mode == "runc", "Invalid launch mode")
     _require(isinstance(cases, list) and 1 <= len(cases) <= 50, "Supply 1..50 cases")
-    spec, template, _, source = load_recipe(RECIPE)
     seen = set()
     for case in cases:
         _require(isinstance(case, dict) and set(case) == {"id", "parameters"}
                  and isinstance(case["id"], str) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,47}", case["id"])
                  and case["id"].lower() not in seen, "Case IDs must be unique ASCII identifiers")
         seen.add(case["id"].lower())
+    if recipe == velocity_sweep.RECIPE:
+        plan, files = velocity_sweep.prepare(service, model, cases, backend, launch_mode)
+        return plan, files, None, None
+    spec, template, _, source = load_recipe(RECIPE)
+    for case in cases:
         validate_parameters(spec.parameters, case["parameters"])
     path = service.settings.input_path(model)
     _require(path.suffix.lower() in (".k", ".key", ".dyn") and 0 < path.stat().st_size <= 16 * 1024**2,
@@ -132,7 +111,7 @@ def _reference(nodes, params):
 def _csv(rows):
     stream = io.StringIO()
     csv.writer(stream).writerows(rows)
-    return stream.getvalue().encode("ascii")
+    return stream.getvalue().encode("utf8")
 
 
 def _measurement(root, path, params, expected, native):
@@ -148,26 +127,51 @@ def _measurement(root, path, params, expected, native):
                 values=dict(zip(COLUMNS, values, strict=True)))
 
 
+def _check_native_chain(root, job, record, raw):
+    """Check the engine and script receipts even if the parent died before recording their hashes."""
+    engine = _read(root, job / "engine-result.json")
+    result = JobResult.model_validate(engine)
+    _require(result.job_id == job.name and result.operation == "execute_native_program"
+             and result.backend == "lsprepost" and result.stage == "execution"
+             and result.status in ("unverified", "succeeded") and result.error is None
+             and result.check_status not in ("failed", "missing", "invalid")
+             and _hash(engine) == _hash(record["engine_result"])
+             and _hash(record["process"]) == _hash(dict(engine["data"], engine_status=result.status,
+                                                        engine_error=result.error)),
+             "Native process and engine receipt mismatch")
+    # The bundled node_distance recipe adds only its own identity to run_script data.
+    data = {key: value for key, value in raw["data"].items() if key != "recipe"}
+    script = _read(root, job / "script-result.json")
+    _require(_hash(script) == _hash(dict(raw, operation="run_script", data=data))
+             and data["diagnostics"] == [] and data["native_echo"]["errors"] == []
+             and data["native_echo"]["decoding_lossy"] is False, "Native script or diagnostic mismatch")
+
+
 def _verify_native(case_dir, plan, params, template, response):
     """Bind a child completion to the exact input, launch, rendered program and output."""
     root = case_dir.parent
     jobs = _owned(root, case_dir / "jobs")
     candidates = [_owned(root, p) for p in jobs.iterdir() if re.fullmatch("[a-f0-9]{32}", p.name)]
     receipts = [p for p in candidates if _owned(root, p / "recipe-result.json").is_file()]
-    _require(len(receipts) == 1, "Interrupted dispatch lacks a unique completion receipt; refusing replay")
+    _require(len(candidates) == 2 and len(receipts) == 1,
+             "Interrupted dispatch lacks a unique completion receipt; refusing replay")
     job, = receipts
+    prepared, = [p for p in candidates if p != job]
     raw = _read(root, job / "recipe-result.json")
     result = JobResult.model_validate(raw)
     _require((response is None or _hash(raw) == _hash(response)) and result.operation == "run_recipe"
              and result.job_id == job.name and result.backend == "lsprepost" and result.stage == "execution"
              and result.status == "succeeded", f"Unverified native completion: {result.error}")
     record = _read(root, job / "job.json")
+    _check_native_chain(root, job, record, raw)
     process, engine = record["process"], plan["engine"]
     model, = record["inputs"]
     _require(record["action"] == "execute_native_program" and record["job_id"] == job.name
              and record["status"] == "succeeded" and record["native_channel"] == "scl"
-             and process["launch_mode"] == plan["launch_mode"] and process["returncode"] == 0
-             and not process["graphics"] and not process["timed_out"] and not process["diagnostics"]
+             and process["launch_mode"] == plan["launch_mode"]
+             and type(process["pid"]) is int and process["pid"] > 0
+             and type(process["returncode"]) is int and process["returncode"] == 0
+             and process["graphics"] is False and process["timed_out"] is False and process["diagnostics"] == []
              and Path(process["argv"][0]) == Path(engine["path"])
              and process["capabilities"] == engine["profile"]
              and Path(model["path"]) == root / "model.k" and model["sha256"] == plan["model_sha256"]
@@ -178,6 +182,17 @@ def _verify_native(case_dir, plan, params, template, response):
     # native.commands.write_scl emits LF even on a CRLF checkout. The request stays byte-exact.
     compiled = program.replace("\r\n", "\n").replace("\r", "\n").encode("utf8")
     bundle = hashlib.sha256(compiled).hexdigest()
+    preparation = _read(root, prepared / "job.json")
+    contract = _read(root, prepared / "contract.json")
+    _require(preparation["action"] == "prepare_native_program" and preparation["status"] == "prepared"
+             and preparation["job_id"] == prepared.name == record["parameters"]["prepared_job_id"]
+             and _hash(preparation["data"]) == _hash(dict(contract, rendered_source=program))
+             and _hash(contract) == _hash(_read(root, job / "contract.json"))
+             and contract["language"] == record["parameters"]["language"] == "scl"
+             and contract["program"] == "program.scl" and contract["dependencies"] == []
+             and contract["outputs"] == [{"name": "distance.csv", "kind": "csv"}]
+             and contract["sha256"] == contract["source_sha256"] == bundle
+             == _digest(_owned(root, prepared / "program.scl")), "Native preparation mismatch")
     _require(data["context"] == "batch" and data["language"] == "scl" and data["counts"]["nodes"] == plan["nodes"]
              and data["declared_contract_verified"] is True and data["requested_source"] == program
              and bundle == data["bundle_sha256"] == record["parameters"]["sha256"]
@@ -204,6 +219,26 @@ def _checked_result(case_dir, plan, params, expected, template, response=None):
     return dict(status="succeeded", **measured, **details)
 
 
+def _evaluate(service, case_dir, plan, params, nodes, template, *, recover):
+    if plan["recipe"] == velocity_sweep.RECIPE:
+        return velocity_sweep.evaluate(service, case_dir, plan, params, recover=recover)
+    directory = case_dir.parent
+    response = None
+    expected = _reference(nodes, params)
+    if not recover:
+        if plan["backend"] == "lsprepost":
+            model = _owned(directory, directory / "model.k")
+            _require(_digest(model) == plan["model_sha256"], "Frozen model changed")
+            _require(load_recipe(RECIPE)[3] == plan["source"], "Recipe changed")
+            child = type(service)(replace(service.settings, workspace=case_dir, allowed_roots=(directory,)))
+            response = child.run_recipe(plan["recipe"], parameters=params, model=str(model),
+                                        launch_mode=plan["launch_mode"])
+        else:
+            data = _csv([[*IDS, *COLUMNS], [*(params[key] for key in IDS), *expected]])
+            atomic_write(case_dir / "distance.csv", data)
+    return _checked_result(case_dir, plan, params, expected, template, response)
+
+
 def _case(service, directory, plan, nodes, template, index, *, recover=False):
     """A directory is an exclusive dispatch claim. Never resubmit an existing one."""
     case_dir = _owned(directory, directory / f"c{index:02}")
@@ -212,20 +247,7 @@ def _case(service, directory, plan, nodes, template, index, *, recover=False):
     case = plan["cases"][index]
     params = case["parameters"]
     try:
-        response = None
-        expected = _reference(nodes, params)
-        if not recover:
-            if plan["backend"] == "lsprepost":
-                model = _owned(directory, directory / "model.k")
-                _require(_digest(model) == plan["model_sha256"], "Frozen model changed")
-                _require(load_recipe(RECIPE)[3] == plan["source"], "Recipe changed")
-                child = type(service)(replace(service.settings, workspace=case_dir, allowed_roots=(directory,)))
-                response = child.run_recipe(plan["recipe"], parameters=params, model=str(model),
-                                            launch_mode=plan["launch_mode"])
-            else:
-                data = _csv([[*IDS, *COLUMNS], [*(params[key] for key in IDS), *expected]])
-                atomic_write(case_dir / "distance.csv", data)
-        result = _checked_result(case_dir, plan, params, expected, template, response)
+        result = _evaluate(service, case_dir, plan, params, nodes, template, recover=recover)
     except Exception as exc:
         message = f"{type(exc).__name__}: {exc}"[:500]
         if recover:
@@ -241,13 +263,18 @@ def _status(counts, total):
             "failed" if counts.get("failed") == total else "partial")
 
 
-def _checkpoint(manifest, plan):
+def _checkpoint(manifest, plan, directory):
     """A published terminal case must have a receipt. Pending cases may now have one too."""
     if manifest.get("status") == "created":
-        _require("data" not in manifest and "receipts" not in manifest, "Invalid initial sweep checkpoint")
+        _require(set(manifest) == {"action", "job_id", "status", "created_at", "parameters", "artifacts", "warnings"}
+                 and manifest["artifacts"] == manifest["warnings"] == [], "Invalid initial sweep checkpoint")
         return {}
     data, saved = manifest.get("data"), manifest.get("receipts")
     _require(isinstance(data, dict) and data.get("plan_sha256") == _hash(plan)
+             and manifest.get("operation") == "run_sweep" and manifest.get("backend") == plan["backend"]
+             and data.get("directory") == str(directory) and data.get("recipe") == plan["recipe"]
+             and data.get("model_sha256") == plan["model_sha256"]
+             and "engine" in data and _hash(data["engine"]) == _hash(plan["engine"])
              and isinstance(saved, dict), "Incomplete sweep checkpoint")
     rows = data.get("cases")
     _require(isinstance(rows, list) and len(rows) == len(plan["cases"]), "Incomplete sweep checkpoint rows")
@@ -267,7 +294,7 @@ def _checkpoint(manifest, plan):
 
 
 def _restore(service, directory, plan, nodes, template, manifest):
-    committed = _checkpoint(manifest, plan)
+    committed = _checkpoint(manifest, plan, directory)
     recover = []
     rows = []
     for i, case in enumerate(plan["cases"]):
@@ -281,8 +308,7 @@ def _restore(service, directory, plan, nodes, template, manifest):
                 _require(_hash(row) == _hash(committed[i][1]), "Receipt differs from published checkpoint")
             _require(isinstance(row, dict), "Invalid sweep case receipt")
             if row.get("status") == "succeeded":
-                expected = _reference(nodes, case["parameters"])
-                details = _checked_result(case_dir, plan, case["parameters"], expected, template)
+                details = _evaluate(service, case_dir, plan, case["parameters"], nodes, template, recover=True)
                 _require(_hash(row) == _hash(dict(**case, **details)), "Completed case changed")
             else:
                 _require(row.get("status") == "failed" and isinstance(row.get("error"), str)
@@ -300,17 +326,25 @@ def _restore(service, directory, plan, nodes, template, manifest):
     return rows
 
 
-def _plot(rows):
-    top = max((row["values"]["distance"] for row in rows if row["status"] == "succeeded"), default=0) or 1
+def _plot(rows, *, velocity=False):
+    column = "written_vz" if velocity else "distance"
+    label = "Initial Z velocity" if velocity else "Node distance"
+    values = [row["values"][column] for row in rows if row["status"] == "succeeded"]
+    bottom = min([0, *values])
+    top = max([0, *values])
+    if top == bottom:
+        top = 1
+    scale = max(abs(bottom), abs(top))
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360">',
              '<rect width="920" height="360" fill="white"/>',
              '<g font-family="sans-serif" font-size="13" fill="#18324a">',
-             '<text x="100" y="26" font-size="17">Node distance (model units)</text>',
+             f'<text x="100" y="26" font-size="17">{label} (model units)</text>',
              '<text x="100" y="344">Case number in input order. Gaps indicate missing results.</text>']
     for tick in range(5):
         y = 286 - 58 * tick
         parts.append(f'<path d="M100 {y}h780" stroke="#dce4ea"/>')
-        parts.append(f'<text x="94" y="{y+4}" text-anchor="end">{top*(tick/4):.5g}</text>')
+        level = bottom * (1 - tick / 4) + top * (tick / 4)
+        parts.append(f'<text x="94" y="{y+4}" text-anchor="end">{level:.5g}</text>')
     previous = None
     for i, row in enumerate(rows):
         x = 100 + 780 * i / (len(rows)-1) if len(rows) > 1 else 490
@@ -319,8 +353,9 @@ def _plot(rows):
         if row["status"] != "succeeded":
             previous = None
             continue
-        value = row["values"]["distance"]
-        y = 286 - 232 * (value / top)
+        value = row["values"][column]
+        fraction = (value / scale - bottom / scale) / (top / scale - bottom / scale)
+        y = 286 - 232 * fraction
         if previous:
             parts.append(f'<path d="M{previous}L{x:.2f} {y:.2f}" stroke="#01746c" stroke-width="2"/>')
         previous = f"{x:.2f} {y:.2f}"
@@ -330,7 +365,10 @@ def _plot(rows):
 
 
 def _publish(directory, manifest, plan, rows):
-    keys = ["id", *IDS, "status", *COLUMNS, "job_id", "artifact", "sha256", "model_sha256", "plan_sha256"]
+    velocity = plan["recipe"] == velocity_sweep.RECIPE
+    columns = (["part_id", "vz", "status", "written_vz", "edited_file", "line", "edited_sha256", "files_sha256"]
+               if velocity else [*IDS, "status", *COLUMNS])
+    keys = ["id", *columns, "job_id", "artifact", "sha256", "model_sha256", "plan_sha256"]
     plan_hash = _hash(plan)
     summary = [keys]
     for row in rows:
@@ -338,7 +376,8 @@ def _publish(directory, manifest, plan, rows):
                       model_sha256=plan["model_sha256"], plan_sha256=plan_hash)
         summary.append([fields.get(k, "") for k in keys])
     artifacts = []
-    for name, content, kind in (("summary.csv", _csv(summary), "csv"), ("distance.svg", _plot(rows), "svg")):
+    chart = "velocity.svg" if velocity else "distance.svg"
+    for name, content, kind in (("summary.csv", _csv(summary), "csv"), (chart, _plot(rows, velocity=velocity), "svg")):
         path = _owned(directory, directory / name)
         atomic_write(path, content)
         _require(path.read_bytes() == content, "Sweep artifact readback failed")
@@ -349,7 +388,8 @@ def _publish(directory, manifest, plan, rows):
     message = "Pending cases can be resumed. Failed and completed cases are terminal and never auto-replayed."
     result = JobResult(
         operation="run_sweep", job_id=directory.name, status=status, backend=plan["backend"],
-        scope=("Host keyword geometry only; no native execution" if plan["engine"] is None else
+        scope=("Prepared keyword decks with signed global Z velocities in model units. No solver or native run."
+               if velocity else "Host keyword geometry only; no native execution" if plan["engine"] is None else
                "Headless SCL measurements checked against independent keyword geometry"),
         data=dict(recipe=plan["recipe"], plan_sha256=plan_hash, model_sha256=plan["model_sha256"],
                   engine=plan["engine"], counts=counts, cases=rows, directory=str(directory)),
@@ -369,13 +409,19 @@ class RecipeSweepTools:
         model: str,
         cases: list[dict],
         backend: Literal["keyword", "lsprepost"],
-        recipe: Literal["node_distance"] = "node_distance",
+        recipe: Literal["node_distance", "part_velocity_z"] = "node_distance",
         workers: StrictInt = 1,
         resume_job_id: str | None = None,
         max_cases: StrictInt | None = None,
         launch_mode: Literal["c", "runc"] = "c",
     ) -> dict:
-        """Measure 1..50 flat keyword cases [{id, parameters:{start_id,end_id}}] in model units. Select keyword for host geometry or lsprepost for independent headless recipe jobs (1..8 concurrent processes). max_cases bounds new dispatches. Resume with identical model, cases, recipe, engine and launch mode plus resume_job_id. Never repeat terminal/uncertain dispatches. Return JobResult, per-case evidence, summary CSV and SVG; no session or solver."""
+        """Run 1..50 keyword cases [{id, parameters}] in model units. For recipe=node_distance use
+        {start_id,end_id} on a flat mesh with backend=keyword or lsprepost (independent headless jobs).
+        For part_velocity_z use {part_id,vz} with backend=keyword and the pydyna extra. Supply signed model-unit
+        velocity for an existing fixed-width global axial *INITIAL_VELOCITY_GENERATION (STYP=2). Relative plain
+        INCLUDE files below the source folder are preserved. No unit conversion, session or solver. Use 1..8
+        workers and max_cases to bound new dispatches. Resume with identical inputs plus resume_job_id. Terminal
+        and uncertain cases are never rerun. Returns JobResult with case evidence, summary CSV and SVG."""
         _require(type(workers) is int and 1 <= workers <= 8, "workers must be 1..8")
         _require(max_cases is None or type(max_cases) is int and 1 <= max_cases <= 50, "Invalid max_cases")
         _require(self._native_context.executor is None, "Sweeps require direct execution outside sessions")
@@ -383,7 +429,13 @@ class RecipeSweepTools:
         root = _owned(self.settings.workspace, self.jobs.root)
         if resume_job_id is None:
             directory, _ = self.jobs.create("run_sweep", plan)
-            atomic_write(directory / "model.k", raw)
+            if recipe == velocity_sweep.RECIPE:
+                for name, content in raw.items():
+                    snapshot = _owned(directory, directory / "inputs" / name)
+                    snapshot.parent.mkdir(parents=True, exist_ok=True)
+                    atomic_write(snapshot, content)
+            else:
+                atomic_write(directory / "model.k", raw)
         else:
             _require(isinstance(resume_job_id, str) and re.fullmatch("[a-f0-9]{32}", resume_job_id),
                      "Expected a sweep job ID")
@@ -392,16 +444,23 @@ class RecipeSweepTools:
             manifest = _read(directory, directory / "job.json")
             _require(manifest.get("action") == "run_sweep" and manifest.get("job_id") == directory.name
                      and _hash(manifest["parameters"]) == _hash(plan), "Sweep inputs or engine changed")
-            snapshot = _owned(directory, directory / "model.k")
-            _require(_digest(snapshot) == plan["model_sha256"], "Frozen model changed")
+            if recipe == velocity_sweep.RECIPE:
+                velocity_sweep.verify_inputs(directory, plan)
+            else:
+                snapshot = _owned(directory, directory / "model.k")
+                _require(_digest(snapshot) == plan["model_sha256"], "Frozen model changed")
             rows = _restore(self, directory, plan, nodes, template, manifest)
             pending = [i for i, row in enumerate(rows) if row["status"] == "pending"][:max_cases]
             with ThreadPoolExecutor(max_workers=workers) as pool:
                 jobs = {i: pool.submit(_case, self, directory, plan, nodes, template, i) for i in pending}
                 for i, future in jobs.items():
                     rows[i] = future.result()
-            _require(_digest(snapshot) == _digest(Path(plan["model"])) == plan["model_sha256"]
-                     and load_recipe(RECIPE)[3] == plan["source"], "Sweep inputs changed during execution")
+            if recipe == velocity_sweep.RECIPE:
+                velocity_sweep.verify_inputs(directory, plan)
+                velocity_sweep.verify_inputs(directory, plan, original=True)
+            else:
+                _require(_digest(snapshot) == _digest(Path(plan["model"])) == plan["model_sha256"]
+                         and load_recipe(RECIPE)[3] == plan["source"], "Sweep inputs changed during execution")
             if plan["engine"]:
                 _require(_digest(Path(plan["engine"]["path"])) == plan["engine"]["sha256"],
                          "Native executable changed during execution")

@@ -34,9 +34,24 @@ def test_triangle_host_record_has_current_portable_product_and_test_sources():
     _check_replay(mesh, DIRECTORY, "src/ls_prepost_mcp/domain/model/operations.py",
                   "ce81fce07c8b75bfe745ef0b769fbaea2a6fd576", 1071,
                   "0a3252ab879a43a625939459a7797843544ebe7a38526b65b38ce1012515576a")
-    current = _check_replay(owners, mesh, "src/ls_prepost_mcp/entity_query.py",
-                            "76a39ca33175919c4687caa6ad59f5d7af8fdf6f", 1085,
-                            "661546d1b1a26d7c31dd4fd0714c3be929608a397f340b525e379f302bf44638")
+    _check_replay(owners, mesh, "src/ls_prepost_mcp/entity_query.py",
+                  "76a39ca33175919c4687caa6ad59f5d7af8fdf6f", 1085,
+                  "661546d1b1a26d7c31dd4fd0714c3be929608a397f340b525e379f302bf44638")
+    inventory = DIRECTORY.parent / "g04-set-inventory"
+    raw = (inventory / "evidence.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "3fcf43b892fad9e0a047af52f5e813438557d659b82a021afd9da2424eb00588"
+    current = _check_replay(inventory, owners, "src/ls_prepost_mcp/domain/model/operations.py",
+                            "0e1c2ddb6ad22bdf036c151be5ca2b97acb51a27", 1107,
+                            "29f755c5d77ae2f93974393747385c033665ee97c4da4a9a92c92545432fe808")
+    previous = json.loads((owners / "evidence.json").read_bytes())
+    assert current["sdk_absence_simulation"]["job_id"] != previous["sdk_absence_simulation"]["job_id"]
+    scope = DIRECTORY.parent / "g04-part-scope"
+    raw = (scope / "evidence.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "0af42bda01375130e40f15ca9ce05b6269249fa1879ce90cb86c2032f23d3bb3"
+    changed = {"src/ls_prepost_mcp/domain/model/operations.py", "src/ls_prepost_mcp/domain/model/selectors.py",
+               "src/ls_prepost_mcp/entity_query.py"}
+    current = _check_replay(scope, inventory, changed, "612b716bdc6fc79ab7f228a440b8d74fa89a3c64", 1116,
+                            "85f36d1c03402f719fd277fe48f967d5066e4ff84140e69efca63fed4d9668bb")
     for group in ("product_source_identity", "test_source_identity"):
         for path, identity in current[group].items():
             raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
@@ -73,7 +88,10 @@ def _check_replay(folder, old_folder, changed_path, commit, count, snapshot):
         assert evidence[group]
         assert evidence[group].keys() == history[group].keys()
         changed = {p for p, r in evidence[group].items() if r["git_blob_id"] != history[group][p]["git_blob_id"]}
-        assert changed == ({changed_path} if group == "product_source_identity" else set())
+        expected = {changed_path} if isinstance(changed_path, str) else changed_path
+        assert changed == (expected if group == "product_source_identity" else set())
+        assert changed == {p for p, r in evidence[group].items() if r["sha256_lf"] != history[group][p]["sha256_lf"]}
+        assert evidence["changed_product_paths_since_previous"] == sorted(expected)
         tree = subprocess.check_output(["git", "ls-tree", "-r", evidence["actual_git_revision"], "--", *evidence[group]],
                                        text=True, cwd=ROOT, timeout=30)
         blobs = {line.split("\t", 1)[1]: line.split("\t", 1)[0].split()[2] for line in tree.splitlines()}

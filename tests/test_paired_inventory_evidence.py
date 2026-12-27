@@ -1,0 +1,66 @@
+"""Check the public eroding example as a specific input/result pair, including missing PID behavior."""
+
+import hashlib
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FOLDER = ROOT / "docs/decisions/evidence/q01-inventory"
+
+
+def digest(p):
+    return hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def test_paired_model_and_two_host_profiles_are_explicit_and_bound():
+    path = FOLDER / "pair.json"
+    assert digest(path) == "5fe097143ef1490a4fda1074bbe2fa30bde6679056c725d653384ed36024bd03"
+    record = json.loads(path.read_bytes())
+    assert record["capture_tree"] == "45e5a6cdb8829a5540182a58584e55055439da2b"
+    for file, checksum in record["modules_sha256_lf"].items():
+        assert digest(ROOT / file) == checksum
+    sources = record["inputs"]
+    assert sources["all_published_d3plot_git_blobs_verified"] is True
+    assert sources["ansys_revision"] == "f23145746df5a2711d5144bdcecf2bdca01bcdf4"
+    assert sources["deck_url"] == "https://lsdyna.synopsys.com/wp-content/uploads/2023/01/contact.projectile.k.gz"
+    assert sources["archive_sha256"] == "b4933c1089244436eef041e3af58f2610e1b7f618bb0f9cce37bcffb58889662"
+    assert sources["input_bytes"] == 1022719
+    calls = record["calls"]
+    assert len(calls) == 2 and {r["profile"] for r in calls} == {"compact", "full"}
+    assert len({r[k]["job"] for r in calls for k in ("result_info", "extract_field")}) == 4
+    for row in calls:
+        assert row["result_info"]["status"] == "partial"
+        assert row["extract_field"]["status"] == "succeeded"
+        assert all(re.fullmatch("[0-9a-f]{64}", row[k]["sha256"]) for k in ("result_info", "extract_field"))
+    result = record["result"]
+    assert result["keyword_sha256"] == "1cb05cf9205f4c107d77d7bdda8d5878d5ea10deeac5aa971b413340143a4183"
+    earlier = json.loads((FOLDER / "mcp413.json").read_bytes())["runs"]["projectile"]
+    assert result["input_status"] == earlier["reader_status"] == "partial"
+    files = result["family_sha256"]
+    assert set(files) == {"d3plot", *(f"d3plot{i:02d}" for i in range(1, 17))}
+    index = "".join(f"{name}\t{files[name]}\n" for name in sorted(files))
+    assert hashlib.sha256(index.encode()).hexdigest() == earlier["family_sha256"]
+
+
+def test_complete_sequential_geometry_activity_and_peak_ambiguity():
+    proof = json.loads((FOLDER / "pair.json").read_bytes())
+    result = proof["result"]
+    reference = proof["reference"]
+    assert reference["coordinates"] == 3 * result["nodes"] == 23004
+    assert reference["connectivity_ids"] == 8 * result["solids"] == 45312
+    assert reference["owners"] == result["solids"] == 5664 and reference["max_coordinate_delta"] == 0
+    assert result["state"] == 16 and result["stored_point"] == 1 and result["units"] == "as_stored"
+    assert result["sequential"] == dict(nsort=1, narbs=13348, word_bytes=8, numbering_offset_bytes=592352)
+    groups = result["parts"]
+    assert [(p["declared_pid"], p["keyword_title"], p["active"], p["deleted"]) for p in groups] == [
+        (1, "Projectile", 1491, 373), (2, "Plate", 3559, 241)]
+    assert sum(p["deleted"] for p in groups) == 614
+    assert sum(p["active"] for p in groups) * 6 == reference["stress_components"] == 30300
+    assert result["sha256"] == "b81593f8a4019def00e85dbf83fcd8f6de6aa4d55e72a13b729f9e8ef0239347"
+    for part, eid, tied, near in zip(groups, (1722, 2276), (1, 33), (1, 278), strict=True):
+        peak = part["max_von_mises"]
+        eigen = reference["principal_check"][str(part["declared_pid"])]
+        assert peak["element_id"] == eid and peak["equal_maxima"] == tied
+        assert eigen["absolute_difference"] == abs(peak["value"] - eigen["max_from_principal_values"]) <= 1e-14
+        assert eigen["within_1e_minus_14"] == near

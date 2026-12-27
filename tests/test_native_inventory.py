@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from examples.workflows.inventory_calibration import write
-from ls_prepost_mcp import inventory_checks, inventory_program, result_overview
+from ls_prepost_mcp import inventory_checks, inventory_program, inventory_titles, result_overview
 from ls_prepost_mcp.compact_server import CompactTools
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.contracts import Artifact, JobResult
@@ -49,10 +49,13 @@ def _native_simulator(code, params, folder, monkeypatch, fault):
                   num_solid_elements=3, num_shell_elements=3, num_beam_elements=0, num_tshell_elements=0,
                   num_active_elements=6, active_elements_ids=[11, 21, 31, 101, 201, 301])
 
+    legacy = code != inventory_program.SCRIPT
+
     def get(key, **kw):
         if key in static:
             return static[key]
         if key == "part_name":
+            assert not legacy, "4.10-4.12 cannot query part_name via the Python user ID"
             return {35: "cube", 80: "plate"}[kw["id"]]
         shell = kw["type"] == "SHELL"
         if key == "element_ids":
@@ -67,14 +70,22 @@ def _native_simulator(code, params, folder, monkeypatch, fault):
         return [103+channel+9*i+3*kw["ipt"] if shell else 18+channel+3*i for i in (2, 1, 0)]
 
     commands = []
+
+    def execute(command):
+        commands.append(command)
+        if command == 'runscript "titles.scl"':
+            assert legacy and (folder / "titles.scl").read_bytes() == inventory_titles.SCL.encode("ascii")
+            # The SCL internal ordering differs from Python's list of valid user IDs.
+            (folder / "titles.tsv").write_bytes(b"0\t35\t0\t0\tcube    \r\n1\t80\t1\t0\tplate    \r\n")
+
     fake = SimpleNamespace(get_data=get, Type=SimpleNamespace(SOLID="SOLID", SHELL="SHELL"),
                            Ipt=SimpleNamespace(MIDDLE=0, LOWER=1, UPPER=2))
     with monkeypatch.context() as context:
         context.setitem(sys.modules, "DataCenter", fake)
-        context.setitem(sys.modules, "LsPrePost", SimpleNamespace(execute_command=commands.append))
+        context.setitem(sys.modules, "LsPrePost", SimpleNamespace(execute_command=execute))
         context.chdir(folder)
-        exec(code, {"PARAMETERS": params})
-    assert commands == ["state 3"]
+        exec(code, {"PARAMETERS": params, "__file__": str(folder / "program.py")})
+    assert commands == (['runscript "titles.scl"', "state 3"] if legacy else ["state 3"])
     path = folder / "inventory.json"
     data = json.loads(path.read_bytes())
     shell = data["elements"]["shell"]
@@ -94,12 +105,17 @@ def _native_simulator(code, params, folder, monkeypatch, fault):
         data["active"][-1] = 1002
     elif fault == "duplicate":
         data["active"][-1] = 101
+    elif fault == "legacy_titles":
+        (folder / "titles.tsv").write_bytes(b"0\t35\t0\t0\tplate\n1\t80\t1\t0\tcube\n")
+    elif fault == "extra_parts":
+        data["parts"] = [{"id": 35, "title": "cube"}, {"id": 80, "title": "plate"}]
     atomic_json(path, data)
     return path
 
 
-def _simulate(service, cfg, exe, source, monkeypatch, fault, *, language, code, model, file_type, outputs, parameters):
-    assert language == "python" and code == inventory_program.SCRIPT
+def _simulate(service, cfg, exe, source, monkeypatch, fault, *, language, code, model, file_type, outputs,
+              parameters, version="4.13.0.1"):
+    assert language == "python" and code == inventory_program.for_version(version)
     assert str(source) == model and file_type == "d3plot" and outputs == inventory_program.OUTPUTS
     folder, manifest = service.jobs.create("execute_native_program", {})
     (folder/"native-config").mkdir()
@@ -119,12 +135,14 @@ def _simulate(service, cfg, exe, source, monkeypatch, fault, *, language, code, 
     cfile = folder/"commands.cfile"
     cfile.write_text("\n".join(commands), encoding="utf8")
     echo = [nc.run_script(cfile, "cfile", style="native"), *commands[:3], "state 3", *commands[3:]]
+    if versions.requires_scl_part_titles(version) and fault != "missing_echo":
+        echo.insert(4, 'runscript "titles.scl"')
     for name in ("native-echo.log", "lspost.msg"):
         (folder/name).write_text("\n".join(echo), encoding="utf8")
     conf = dict(source=str(cfg), source_modified=False, source_sha256=digest(cfg), directory=str(folder/"native-config"))
     proc = dict(argv=[str(exe), "c="+str(cfile), "-nographics"], cwd=str(folder), launch_mode="c",
                 pid=1, returncode=0, timed_out=False, graphics=False, configuration=conf, diagnostics=[],
-                capabilities=dict(file_version="4.13.0.1", version_source="file_version_resource"))
+                capabilities=dict(file_version=version, version_source="file_version_resource"))
     manifest.update(status="succeeded", inputs=[fingerprint(p) for p in members], executable=fingerprint(exe),
                     process=proc, parameters=dict(sha256=contract["sha256"]), engine_result=dict(job_id=folder.name))
     if fault == "other_input":
@@ -146,7 +164,8 @@ def _simulate(service, cfg, exe, source, monkeypatch, fault, *, language, code, 
         source.with_name("d3plot77").write_bytes(b"unexpected continuation")
     elif fault == "config":
         cfg.write_bytes(b"changed")
-    elif fault in ("inventory.json", "program.py", "native-echo.log", "d3plot", "engine-result.json"):
+    elif fault in ("inventory.json", "program.py", "native-echo.log", "d3plot", "engine-result.json",
+                   "titles.scl", "titles.tsv"):
         (folder/fault).write_bytes(b"changed")
     return job.model_dump(mode="json")
 
@@ -214,3 +233,56 @@ def test_one_call_complete_inventory_and_evidence_failures(tmp_path, monkeypatch
         assert values["times"] is values["lsprepost"]["times"] is None and len(result["artifacts"]) == 1
     else:
         assert len(values["times"]) == len(values["lsprepost"]["times"]) == 3
+
+
+@pytest.mark.parametrize("version", ["4.10.0.1", "4.11.0.1", "4.12.0.1", "4.13.0.1", "4.14.0.1"])
+def test_bound_build_selects_a_single_title_path_and_preserves_user_ids(tmp_path, monkeypatch, version):
+    legacy = version in ("4.10.0.1", "4.11.0.1", "4.12.0.1")
+    job = _title_call(tmp_path, monkeypatch, version, None)
+    assert job["status"] == "succeeded", job["error"]
+    proof = job["data"]["inventory"]
+    assert proof["parts"]["confirmed"] is True
+    native = proof["native"]
+    assert native["file_version"] == version
+    assert ("titles.tsv" in native["sha256"]) == ("titles.scl" in native["sha256"]) == legacy
+    assert native["title_source"] == (
+        "SCLGetDataCenterString.internal_id_round_trip" if legacy else "DataCenter.part_name_by_user_id")
+
+
+@pytest.mark.parametrize("fault", ["titles.tsv", "titles.scl", "legacy_titles", "extra_parts", "missing_echo"])
+def test_legacy_title_readback_is_mandatory_and_cannot_be_replaced(tmp_path, monkeypatch, fault):
+    job = _title_call(tmp_path, monkeypatch, "4.10.0.1", fault)
+    assert job["status"] == "failed" and not job["data"] and not job["artifacts"]
+    assert job["error"]["stage"] == ("comparison" if fault == "legacy_titles" else "native")
+
+
+def _title_call(tmp_path, monkeypatch, version, fault):
+    pytest.importorskip("lasso.dyna")
+    source = write(tmp_path / "source")
+    cfg, exe = tmp_path / "config", tmp_path / "fixture.exe"
+    cfg.write_bytes(b"initialized")
+    exe.write_bytes(b"offline only")
+    monkeypatch.setenv("LSPP_CONFIG_SOURCE", str(cfg))
+    monkeypatch.setattr(versions, "read_version_resource", lambda _: dict(
+        file_version=version, product_version=version, product_name="LS-PrePost"))
+    service = Service(Settings(tmp_path / "work", exe, allowed_roots=(source.parent,)))
+    calls = []
+
+    def run(**kw):
+        calls.append(kw)
+        return _simulate(service, cfg, exe, source, monkeypatch, fault, version=version, **kw)
+
+    monkeypatch.setattr(service, "run_script", run)
+    result = service.result_info(str(source), **REQUEST)
+    assert len(calls) == 1, result.get("error")
+    return result
+
+
+@pytest.mark.parametrize("bad", [
+    b"0\t35\t0\t0\tcube\n", b"1\t80\t0\t0\tplate\n", b"1\t80\t1\t1\tplate\n",
+    b"1\t80\t1\t0\tplate", b"1\t80\t1\t0\t\xff\n", b"1\t80\t1\t0\tplate\x01\n",
+    b"1\t35\t1\t0\tplate\n", b"1\t81\t1\t0\tplate\n", b"1\t80\t1\t0\tp\tlate\n",
+])
+def test_reject_ambiguous_corrupt_or_incomplete_title_record(bad):
+    with pytest.raises(ValueError):
+        inventory_titles.parse(b"0\t35\t0\t0\tcube\n" + bad, [80, 35], 2)

@@ -12,6 +12,23 @@ class HostPreparationError(RuntimeError):
     """Host callback failed before transport submission; panel effects may remain."""
 
 
+def _read_completion(path, deadline):
+    """Windows may briefly deny opening an already published complete.json."""
+    retries = 4
+    while True:
+        try:
+            return path.read_text(encoding="utf8")
+        except PermissionError as exc:
+            if not retries:
+                raise
+            retries -= 1
+            remaining = deadline - time.monotonic()
+            if remaining > 0:
+                time.sleep(min(0.05, remaining))
+            if time.monotonic() >= deadline:
+                raise TimeoutError("Native receipt unreadable before the session deadline") from exc
+
+
 class SessionEngine:
     def run(self, job: SessionJob) -> JobResult:
         complete = job.directory / "complete.json"
@@ -26,7 +43,7 @@ class SessionEngine:
             deadline = time.monotonic() + job.timeout
             while True:
                 if complete.exists():
-                    reply = json.loads(complete.read_text(encoding="utf8"))
+                    reply = json.loads(_read_completion(complete, deadline))
                     if not isinstance(reply, dict) or reply.get("job_id") != job.directory.name:
                         raise RuntimeError("Native response correlation mismatch")
                     if type(reply.get("ok")) is not bool:

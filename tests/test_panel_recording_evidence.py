@@ -23,12 +23,14 @@ RAW = (ROOT / "docs/decisions/evidence/a07-panel-recording/observations.json").r
 DATA = json.loads(RAW)
 RECORDER = "src/ls_prepost_mcp/automation/recorded_recipes.py"
 COMPILER = "src/ls_prepost_mcp/native_macros.py"
+NUMBERS = "src/ls_prepost_mcp/core/script_parameters.py"
 ORIGINAL = "574292bc612c9e4a9bc1a85d593f9ff3cf5f8b60"
 ORIGINAL_L2 = (ROOT / "tests/data/recording_l2_v1.py.txt").read_bytes().replace(b"\r\n", b"\n")
 # The historical GUI runs exercised the original generator. Only host conversion
 # and dispatch are tested against this revision of the generator here.
-CURRENT_RECORDER = "a1b58c14fa77b556a76b9235dcbfb43c2a261b7de833e0a24f08bca1ef7cbf6b"
-CURRENT_COMPILER = "cbb465c0ee290aa0b7dccf3bed6dc4d257c17f874ebc2ef55392251fd4873000"
+CURRENT_RECORDER = "9117297f9e59ca7751364b1b63d76becb9ae97be9b997aaf840c9b1982b05c22"
+CURRENT_COMPILER = "f35c65706c60f10a682aaa38a06dfdac1671f1a472851e1d2ab4ec7b80bf0ef8"
+CURRENT_NUMBERS = "3cb4a172552eb983c7fce26012d0a4840501ff97606346cde81e3a3758361639"
 CURRENT_L2 = "8e3cd8d7f2fe1e35ff2751f983afc0006ed5ed92895d4f57ff336250c6d92f4d"
 MODEL = (ROOT / "examples/native/part_sets/panels.k").read_bytes().replace(b"\r\n", b"\n")
 RECORDING = (
@@ -79,6 +81,16 @@ def test_original_generator_and_skeleton_match_the_recorded_revision():
         ["git", "show", f"bc6b9683a7d497ff2f9b4b0baee64941e40468e5:{RECORDER}"], cwd=ROOT, timeout=15
     )
     assert sha(cr_fix.replace(b"\r\n", b"\n")) == "fa37534baac4a7391c18fb6da0d5e396585a88ae99e2a58ec959d3b202376053"
+    before_numeric_fix = {
+        RECORDER: "a1b58c14fa77b556a76b9235dcbfb43c2a261b7de833e0a24f08bca1ef7cbf6b",
+        COMPILER: "cbb465c0ee290aa0b7dccf3bed6dc4d257c17f874ebc2ef55392251fd4873000",
+        NUMBERS: "2eec8f194d422391b070d83fee2ef0d72c924bac87fc4b094284cc388120eeb6",
+    }
+    for name, expected in before_numeric_fix.items():
+        previous = subprocess.check_output(
+            ["git", "show", f"c40b085a20d505a2c4aff93dad832347ebdf5f73:{name}"], cwd=ROOT, timeout=15
+        )
+        assert sha(previous.replace(b"\r\n", b"\n")) == expected
     skeleton, = [node.value for node in ast.parse(original).body
                  if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "L2"]
     assert ast.literal_eval(skeleton).encode() == ORIGINAL_L2
@@ -92,7 +104,8 @@ def test_actual_jobs_use_one_model_and_distinct_receipts():
     assert sha(MODEL.replace(b"\n", b"\r\n")) == DATA["model_sha256"]
     assert DATA["source_sha256_lf"][RECORDER] == "e7abe0e1cf80e7db906ff1f8ffea916ec799e049a987177080462b2189470a7e"
     assert DATA["source_sha256_lf"][COMPILER] == "a43735803d757b843e1929b53285acf42dd526336ed621cd1ec71b29bc022eec"
-    current = {**DATA["source_sha256_lf"], RECORDER: CURRENT_RECORDER, COMPILER: CURRENT_COMPILER}
+    current = {**DATA["source_sha256_lf"], RECORDER: CURRENT_RECORDER, COMPILER: CURRENT_COMPILER,
+               NUMBERS: CURRENT_NUMBERS}
     for path, digest in current.items():
         assert sha((ROOT / path).read_bytes().replace(b"\r\n", b"\n")) == digest
     cap, session = DATA["recording"], DATA["session"]

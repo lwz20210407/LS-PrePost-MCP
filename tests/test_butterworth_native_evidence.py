@@ -7,7 +7,7 @@ import subprocess
 import pytest
 
 
-def evidence(root, name="q07-config-isolation-refresh"):
+def evidence(root, name="q07-version-selection-refresh"):
     folder = root / "docs/decisions/evidence" / name
     return folder, json.loads((folder / "evidence.json").read_text(encoding="utf8"))
 
@@ -80,16 +80,28 @@ def test_butterworth_native_records_are_complete_and_strict(pytestconfig):
         assert run["product_source_identity"] and run["test_source_identity"]
 
 
-def test_config_isolation_refresh_preserves_each_input_result_and_mismatch(pytestconfig):
+@pytest.mark.parametrize("name, previous_name, revision, checksum, snapshot, changed", [
+    ("q07-config-isolation-refresh", "q07-desktop-batch-refresh",
+     "46faa7f5fd99313f903b0250a0740d05c4309f7f",
+     "b032c4e8a1fcb87755901bb4e551c78e84e57cad3b8b6a71d757d663556cc269",
+     "dfb83761a6d508b1b25195dcc258cdd768d0bc1721d6f5018e374dd1ce454fbe",
+     "src/ls_prepost_mcp/engine/environment.py"),
+    ("q07-version-selection-refresh", "q07-config-isolation-refresh",
+     "28a911eff61df31a071fc56dd2dd4b21bf409e97",
+     "224e469b6862736c1a44fa1baa60b91e4c3c5fd0abeb061801ffc9b572bbbbc8",
+     "e8a0121c55aeeca91a478c6f019a9cd41edbdf454276e2679780366fdef11ef6",
+     "src/ls_prepost_mcp/native/versions.py"),
+])
+def test_config_isolation_refresh_preserves_each_input_result_and_mismatch(
+        pytestconfig, name, previous_name, revision, checksum, snapshot, changed):
     root = pytestconfig.rootpath
-    folder, data = evidence(root)
-    previous, old = evidence(root, "q07-desktop-batch-refresh")
-    revision = "46faa7f5fd99313f903b0250a0740d05c4309f7f"
+    folder, data = evidence(root, name)
+    previous, old = evidence(root, previous_name)
 
     def digest(path):
         return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
-    assert digest(folder / "evidence.json") == "b032c4e8a1fcb87755901bb4e551c78e84e57cad3b8b6a71d757d663556cc269"
+    assert digest(folder / "evidence.json") == checksum
     path = previous / "evidence.json"
     assert data["prior_evidence"] == dict(path=path.relative_to(root).as_posix(), git_lf_sha256=digest(path),
                                           revision=revision)
@@ -100,7 +112,7 @@ def test_config_isolation_refresh_preserves_each_input_result_and_mismatch(pytes
     for run in data["runs"]:
         before, = [r for r in old["runs"] if r["executable"] == run["executable"]]
         assert run["actual_git_revision"] == revision and run["validity"] == "current"
-        assert run["source_snapshot_sha256"] == "dfb83761a6d508b1b25195dcc258cdd768d0bc1721d6f5018e374dd1ce454fbe"
+        assert run["source_snapshot_sha256"] == snapshot
         assert run["test_ids"] == before["test_ids"] and run["full_record"] and not run["working_tree_dirty"]
         assert run["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
         assert run["report_sha256"] == digest(folder / run["report"])
@@ -110,7 +122,7 @@ def test_config_isolation_refresh_preserves_each_input_result_and_mismatch(pytes
             earlier = {s["path"]: s["git_blob_id"] for s in before[field]}
             current = {s["path"]: s["git_blob_id"] for s in run[field]}
             assert earlier.keys() == current.keys() and len(current) == len(run[field])
-            expected = {"src/ls_prepost_mcp/engine/environment.py"} if field == "product_source_identity" else set()
+            expected = {changed} if field == "product_source_identity" else set()
             assert {p for p in current if current[p] != earlier[p]} == expected
         for case, prior in zip(run["cases"], before["cases"], strict=True):
             assert case["actual_git_revision"] == revision and case["verdict"] == "agrees"
@@ -136,7 +148,8 @@ def test_butterworth_current_evidence_is_bound_to_product_and_test_blobs(pytestc
     if state.returncode or state.stdout.strip() == "true":
         pytest.skip("Historical source binding requires a complete Git checkout")
     _, prior = evidence(root, "q07-desktop-batch-refresh")
-    for run in data["runs"] + prior["runs"]:
+    _, isolated = evidence(root, "q07-config-isolation-refresh")
+    for run in data["runs"] + isolated["runs"] + prior["runs"]:
         for source in run["product_source_identity"] + run["test_source_identity"]:
             historical = subprocess.check_output(
                 ["git", "rev-parse", run["actual_git_revision"] + ":" + source["path"]], cwd=root, text=True)

@@ -71,11 +71,12 @@ code = pytest.main([sys.argv[3], '-q', '-p', 'no:cacheprovider', '--basetemp', s
 Path(sys.argv[5]).write_text(json.dumps(dict(exitcode=int(code), **r.counts)))
 ''', encoding='utf8')
     output = tmp_path / 'counts.json'
-    env = dict(os.environ, PYTHONPATH=str(overlay.parent), PYTHONDONTWRITEBYTECODE='1',
+    # A UTF-8 parent may launch a child that defaults to a local Windows code page.
+    env = dict(os.environ, PYTHONPATH=str(overlay.parent), PYTHONDONTWRITEBYTECODE='1', PYTHONIOENCODING='utf-8',
                OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1')
     result = subprocess.run([sys.executable, str(launcher), str(ROOT / 'src/ls_prepost_mcp'),
                              str(overlay), str(test), str(tmp_path / 'cases'), str(output)],
-                            cwd=tmp_path, env=env, capture_output=True, text=True, timeout=60)
+                            cwd=tmp_path, env=env, capture_output=True, encoding='utf-8', timeout=60)
     assert result.returncode == 0, result.stdout + result.stderr
     counts = json.loads(output.read_text())
     assert counts == dict(exitcode=1, collected=45,

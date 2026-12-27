@@ -38,6 +38,16 @@ DEPENDENCIES = {"lasso-python": "2.0.4", "ansys-dpf-core": "0.16.1"}
 DPF_SERVER_MINIMUM = "7.1"
 MINIMUM_VECTOR_ABI = (3, 10)
 
+# Q01: these exact file resources returned invalid or unrelated strings via
+# Python part_name. SCL plus the internal/user ID round trip is calibrated here.
+SCL_PART_TITLE_BUILDS = frozenset(("4.10.0.1", "4.11.0.1", "4.12.0.1"))
+
+
+def requires_scl_part_titles(file_version):
+    """Select the title reader from a verified file resource, never a filename hint."""
+    return file_version in SCL_PART_TITLE_BUILDS
+
+
 # PR #87: relative dependency names under an ASCII job root, UTF-8 cfile.
 # Keyed by observed file resource, not an executable filename/family guess.
 # True preserves that observation; it does not certify every Unicode filename.

@@ -121,7 +121,6 @@ def test_target_tool_change_replays_edits_on_fresh_endpoint_selections():
     changed = [k for k in original if original[k] != modules[k]]
     assert changed == fresh["changed_sources"] == ["src/ls_prepost_mcp/model_target_tools.py"]
     for name, token in modules.items():
-        assert lf(ROOT / name) == token
         if name in upstream["modules_sha256_lf"]:
             assert token == upstream["modules_sha256_lf"][name]
 
@@ -154,6 +153,61 @@ def test_target_tool_change_replays_edits_on_fresh_endpoint_selections():
     assert len(summaries) == 12 and len(contracts) == 10
     assert len(selections) == upstream["job_count"] == 56
     assert len(results) == 40 and results.isdisjoint(selections | history)
+
+
+def test_set_inventory_change_replays_same_picks_and_preserves_all_previous_jobs():
+    old_file = EV / "g03-feature-angle-edit-targets/observations.json"
+    current = EV / "g03-feature-angle-edit-sets/observations.json"
+    states = EV / "g03-endpoint-replay/states.json"
+    assert lf(current) == "1a948469d36ad1be4d793d30809c1f21987c657d91280eda93331b5ecdd1810f"
+    previous = json.loads(old_file.read_bytes())
+    fresh = json.loads(current.read_bytes())
+    assert fresh["schema"] == 5 and fresh["tree"] == "26e51b090a487ba922a55d5a71fa6b86b1e4325b"
+    assert fresh["previous_observations_sha256_lf"] == lf(old_file)
+    assert fresh["previous_report_sha256_lf"] == lf(old_file.with_name("report.md"))
+    assert fresh["report_sha256_lf"] == lf(current.with_name("report.md"))
+    assert fresh["source_before_after_equal"] and fresh["source_file_count"] == 1107
+    assert fresh["measured_source"] == dict(
+        actual_git_head="0e1c2ddb6ad22bdf036c151be5ca2b97acb51a27", git_diff_sha256=digest(b""),
+        working_tree_dirty=False,
+        source_snapshot_sha256="29f755c5d77ae2f93974393747385c033665ee97c4da4a9a92c92545432fe808",
+    )
+    for key in ("task", "native_executed", "solver_executed", "failed_probe", "job_count", "node_set",
+                "shell_set", "translate", "tolerance", "changed_coordinate_rows", "selection_manifest_sha256_lf"):
+        assert fresh[key] == previous[key]
+    modules, old = fresh["modules_sha256_lf"], previous["modules_sha256_lf"]
+    assert modules.keys() == old.keys() and len(modules) == 18
+    assert [k for k in old if old[k] != modules[k]] == fresh["changed_sources"] == [
+        "src/ls_prepost_mcp/domain/model/operations.py"]
+    latest = json.loads((EV / "g03-feature-angle-edit-part-scope/observations.json").read_bytes())
+    for name in modules:
+        assert lf(ROOT / name) == latest["modules_sha256_lf"][name]
+    history = {uid for path in (PREVIOUS, IDENTITY, EDIT, old_file) for row in json.loads(path.read_bytes())["cases"]
+               for run in row["runs"].values() for uid in run.get("jobs", {}).values()}
+    assert len(history) == 160
+    history.update(job["job_id"] for job in fresh["failed_probe"]["jobs"].values())
+    upstream = json.loads(states.read_bytes())
+    assert fresh["selection_manifest_sha256_lf"] == lf(states)
+    jobs, picks, contracts = set(), set(), set()
+    for prev, row, source in zip(previous["cases"], fresh["cases"], upstream["cases"], strict=True):
+        assert row == dict(prev, runs=row["runs"]) and row["tag"] == source["tag"]
+        assert row["runs"].keys() == prev["runs"].keys() == {"full", "compact"}
+        for profile, run in row["runs"].items():
+            prior = prev["runs"][profile]
+            assert run["selection_jobs"] == prior["selection_jobs"] == source["runs"][profile]
+            picks.update(run["selection_jobs"].values())
+            if row["tag"] == "empty":
+                assert run == prior and run["status"] == "empty_selection_rejected"
+                continue
+            assert run == dict(prior, jobs=run["jobs"], prepared_sha256=run["prepared_sha256"])
+            assert run["jobs"].keys() == {"create", "move", "query", "preview"}
+            assert re.fullmatch("[0-9a-f]{64}", run["prepared_sha256"])
+            contracts.add(run["prepared_sha256"])
+            for uid in run["jobs"].values():
+                assert re.fullmatch("[0-9a-f]{32}", uid) and uid not in jobs
+                jobs.add(uid)
+    assert len(contracts) == 10 and len(picks) == 56
+    assert len(jobs) == 40 and jobs.isdisjoint(history | picks)
 
 
 def test_selection_moves_only_chosen_coordinates_in_the_correct_keyword_file():
@@ -230,6 +284,64 @@ def test_two_independent_profiles_keep_reference_pick_warnings_and_reject_empty_
     assert len(seen) == DATA["job_count"] == 40
     assert len(summaries) == 12 and len(contracts) == 10
     assert seen.isdisjoint(prior) and seen.isdisjoint(job["job_id"] for job in failed.values())
+
+
+def test_part_scoped_queries_and_edits_bind_fresh_selections_and_checked_modules():
+    from tests.g03_part_scope_checks import SOURCE, check_pairs
+
+    new = EV / "g03-feature-angle-edit-part-scope/observations.json"
+    prior = EV / "g03-feature-angle-edit-sets/observations.json"
+    state, selected = check_pairs("states")
+    assert lf(new) == "3467c4255e9af081c795573bef0c54b14f0f71802c24a2e99e79a4ac2e047b31"
+    latest = json.loads(new.read_bytes())
+    last = json.loads(prior.read_bytes())
+    assert latest["schema"] == 6 and latest["tree"] == state["tree"]
+    assert latest["previous_observations_sha256_lf"] == lf(prior)
+    assert latest["previous_report_sha256_lf"] == lf(prior.with_name("report.md"))
+    assert latest["report_sha256_lf"] == lf(new.with_name("report.md"))
+    assert latest["source_before_after_equal"] and latest["source_file_count"] == 1116
+    assert latest["measured_source"] == SOURCE
+    assert latest["selection_manifest_sha256_lf"] == lf(EV / "g03-part-scope/states.json")
+    for key in ("task", "native_executed", "solver_executed", "failed_probe", "job_count", "node_set",
+                "shell_set", "translate", "tolerance", "changed_coordinate_rows"):
+        assert latest[key] == last[key]
+    modules, old = latest["modules_sha256_lf"], last["modules_sha256_lf"]
+    assert modules.keys() == old.keys() and len(modules) == 18
+    assert sorted(k for k in old if old[k] != modules[k]) == latest["changed_sources"] == [
+        "src/ls_prepost_mcp/domain/model/operations.py", "src/ls_prepost_mcp/domain/model/selectors.py",
+        "src/ls_prepost_mcp/entity_query.py"]
+    for name, token in modules.items():
+        assert lf(ROOT / name) == token
+        if name in state["modules_sha256_lf"]:
+            assert token == state["modules_sha256_lf"][name]
+    archives = (PREVIOUS, IDENTITY, EDIT, EV / "g03-feature-angle-edit-targets/observations.json", prior)
+    old_jobs = {uid for path in archives for row in json.loads(path.read_bytes())["cases"]
+                for run in row["runs"].values() for uid in run.get("jobs", {}).values()}
+    old_jobs.update(j["job_id"] for j in last["failed_probe"]["jobs"].values())
+    assert len(old_jobs) == 203
+    jobs, summaries, contracts = set(), set(), set()
+    for row, before, selection in zip(latest["cases"], last["cases"], state["cases"], strict=True):
+        assert row == dict(before, runs=row["runs"]) and row["tag"] == selection["tag"]
+        assert set(row["runs"]) == {"full", "compact"}
+        for profile, run in row["runs"].items():
+            previous = before["runs"][profile]
+            assert run.keys() == previous.keys() and run["status"] == previous["status"]
+            assert run["selection_jobs"] == selection["runs"][profile]
+            assert run["selection_sha256"] != previous["selection_sha256"]
+            assert re.fullmatch("[0-9a-f]{64}", run["selection_sha256"])
+            summaries.add(run["selection_sha256"])
+            if row["tag"] == "empty":
+                assert run["status"] == "empty_selection_rejected" and "jobs" not in run
+                continue
+            assert run["status"] == "host_verified"
+            assert set(run["jobs"]) == {"create", "move", "query", "preview"}
+            assert re.fullmatch("[0-9a-f]{64}", run["prepared_sha256"])
+            contracts.add(run["prepared_sha256"])
+            for uid in run["jobs"].values():
+                assert re.fullmatch("[0-9a-f]{32}", uid) and uid not in jobs
+                jobs.add(uid)
+    assert len(summaries) == 12 and len(contracts) == 10
+    assert len(jobs) == 40 and jobs.isdisjoint(selected | old_jobs)
 
 
 def test_hat_probe_remains_separate_from_the_checked_replay():

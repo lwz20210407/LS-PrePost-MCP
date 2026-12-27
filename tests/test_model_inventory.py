@@ -223,7 +223,7 @@ def test_contact_source_links_in_real_stdio(pin, tmp_path):
     assert [(p["pid"], p["source"]) for p in gl["parts"]] == [
         (21, "model_info"),
         (55, "model_info"),
-        (37, "KeywordDeck.get"),
+        (37, "model_info"),
     ]
     assert gl["parts"][2]["keyword"] == "*PART_CONTACT"
     assert gl["parts"][2]["file"] == "nested/body.k"
@@ -239,7 +239,7 @@ def test_contact_source_links_in_real_stdio(pin, tmp_path):
             section_id=81,
             part_set_ids=[402, 409],
             element_counts=s["element_counts"],
-            source="KeywordDeck.get",
+            source="model_info",
         )
     ]
 
@@ -333,14 +333,31 @@ def test_contact_part_reference_geometry_in_real_stdio(pin, tmp_path):
 def test_upstream_contact_part_returned_once_and_checked_against_the_source(pin):
     deck = mi.KeywordDeck.load(pin)
     info = inspect_deck(str(pin))
+    assert len(info["parts"]) == 3
+    public = info["parts"].pop()
+    assert (public["keyword"], public["heading"], public["pid"], public["mid"], public["secid"]) == (
+        "*PART_CONTACT", "pin", 37, 46, 81,
+    )
+    # A historical inventory with only ordinary Parts still needs the source fallback.
     contact = mi.keyword_part_rows(deck, info)[-1]
     assert contact["pid"] == 37 and contact["source"] == "KeywordDeck.get"
-    info["parts"].append(contact)
+    info["parts"].append(public)
     parts = mi.keyword_part_rows(deck, info)
     assert len(parts) == 3 and parts[-1]["source"] == "model_info"
-    contact["mid"] = 45
+    public["mid"] = 45
     with pytest.raises(ValueError, match="Inconsistent"):
         mi.keyword_part_rows(deck, info)
+
+
+@pytest.mark.parametrize("bad", ["0", "-37", "37.5"])
+def test_bad_contact_pid_never_overwrites_regular_parts(pin, bad):
+    body = pin.parent / "nested/body.k"
+    body.write_bytes(body.read_bytes().replace(b"37,81,46", f"{bad},81,46".encode("ascii")))
+    before = mi.snapshot(pin)
+    info = inspect_deck(str(pin))
+    assert [part["pid"] for part in info["parts"]] == [21, 55]
+    assert any("*PART_CONTACT" in text for text in info["summary"]["warnings"])
+    assert mi.snapshot(pin) == before
 
 
 @pytest.mark.parametrize(

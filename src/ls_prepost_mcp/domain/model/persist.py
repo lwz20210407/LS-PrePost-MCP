@@ -6,8 +6,8 @@ import hashlib
 import os
 import re
 import stat
+import tempfile
 import time
-import uuid
 from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, TypeVar
@@ -277,9 +277,13 @@ def _discard(path: Path) -> bool:
 
 
 def atomic_write(path: Path, data: bytes) -> None:
-    tmp = path.with_name(path.name + "." + uuid.uuid4().hex + ".tmp")
+    # A nested INCLUDE may fit on Windows even when appending a UUID to its name would not.
+    # Reserve an exclusive sibling and close it before the atomic, same-volume replacement.
+    stream = tempfile.NamedTemporaryFile(mode="wb", dir=path.parent, prefix=".", suffix=".tmp", delete=False)
+    tmp = Path(stream.name)
     try:
-        tmp.write_bytes(data)
+        with stream:
+            stream.write(data)
         _retry_sharing(lambda: os.replace(tmp, path))
     except BaseException:
         _discard(tmp)

@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
 EVIDENCE = Path(__file__).resolve().parents[1] / "docs/decisions/evidence"
@@ -51,3 +52,26 @@ def test_manager_counts_match_the_public_include_inventory():
     assert [r["offset"] for r in paged["pages"]["model"]] == [0, 6]
     assert [r["offset"] for r in paged["pages"]["expanded"]] == [0, 11, 22, 33, 44, 52]
     assert len({r["sha256"] for pages in paged["pages"].values() for r in pages}) == 8
+
+
+def test_direct_mcp_contact_inventory_uses_the_same_files_and_manager_counts():
+    base = EVIDENCE / "p01-keyword-manager"
+    raw = (base / "direct-parts.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "ecce1b884f6184058f4a91aaaaf1343f5c1f1ee3d630ef9d3bf53f7303b98b01"
+    live = json.loads(raw)
+    original = (base / "observations.json").read_bytes().replace(b"\r\n", b"\n")
+    assert live["keyword_manager_sha256_lf"] == hashlib.sha256(original).hexdigest()
+    manager = json.loads(original)
+    assert live["models"] == manager["host"]["inputs"]
+    assert live["tool"] == "model_info" and live["profile_data_equal"] and live["read_only"]
+    assert [(r["profile"], r["status"]) for r in live["calls"]] == [
+        ("full", "succeeded"), ("compact", "succeeded")]
+    assert len({r["raw_capture_sha256"] for r in live["calls"]}) == 2
+    groups = {k: dict(Counter(v["keyword"] for v in rows)) for k, rows in live["families"].items()}
+    groups["ELEMENT"] = live["elements"]
+    assert groups == manager["host"]["groups"]
+    assert all(manager["collapsed"][key] == sum(counts.values()) for key, counts in groups.items())
+    parts = live["families"]["PART"]
+    assert [p["pid"] for p in parts] == manager["observations"][-1]["observed"]["part_ids"]
+    assert parts[-1] == dict(file="bolted_connection_a.k", line=181, keyword="*PART_CONTACT",
+                             pid=100, mid=100, secid=100)

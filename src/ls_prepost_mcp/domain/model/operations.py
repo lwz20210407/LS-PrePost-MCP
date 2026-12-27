@@ -38,8 +38,9 @@ from . import (
 )
 from ._identity import exact_integer, identity_sequence, part_filter
 from .deck import Change, KeywordDeck
-from .fields import FieldError
+from .fields import FieldError, FieldSlot, is_free_format, stray_text
 from .includes import identity
+from .layouts import FieldInfo
 from .schema import Unsupported
 
 MAX_DIFF = 20000
@@ -69,6 +70,34 @@ def _safe(deck: KeywordDeck, block: object, row: int | None, names: Iterable[str
         return {"error": str(error)}
 
 
+def _set_declaration(deck: KeywordDeck, block: object, base: str) -> dict:
+    """Read the set header without treating rule operands or segment nodes as member IDs."""
+    title, header, rows = lists.split(block)
+    long = deck._long(block)
+    width = 20 if long else 10
+    first = FieldSlot(header, 0, width, 0 if is_free_format(block.lines[header]) else None)
+    sid = exact_integer(deck._value(block, FieldInfo("sid", "int", first, "card1")).value, "sid")
+    result = {**_site(block), "sid": sid, "members": None, "member_form": "general"}
+    if title is not None:
+        result["title"] = block.file.from_text(block.lines[title].strip())
+    if base == "*SET_DISCRETE":
+        result["member_form"] = "list"
+        try:
+            spans = [(i * width, width) for i in range(8)]
+            if any(stray_text(block.lines[i], spans, long=long, tolerant=False) for i in rows):
+                raise FieldError("Unexpected field after the eighth discrete element ID")
+            ids = lists.members(block, long)
+            if any(n < 1 for n in ids):
+                raise FieldError("Expected positive discrete element IDs")
+            result["members"] = len(ids)
+        except FieldError as error:
+            result["error"] = str(error)
+            deck.warnings.append(f"{block.name} at {result['file']}:{block.line_number}: {error}")
+    elif base == "*SET_SEGMENT":
+        result["member_form"] = "segments"
+    return result
+
+
 def inspect_deck(path: str, include_paths: tuple[str, ...] = (), include_mesh: bool = False) -> dict:
     """Overview of a deck without modifying anything."""
     deck = KeywordDeck.load(path, include_paths)
@@ -89,6 +118,15 @@ def inspect_loaded_deck(deck: KeywordDeck, include_mesh: bool = False) -> dict:
                 for pid in deck.layout(block).rows:
                     parts.append({**_site(block), "pid": pid,
                                   **_safe(deck, block, pid, ("heading", "secid", "mid", "eosid", "hgid"))})
+            elif block.name == "*PART_CONTACT":
+                # Unlike the repeatable *PART layout this card has a title and a single PID.
+                fields = _safe(deck, block, None, ("pid", "title", "secid", "mid", "eosid", "hgid"))
+                if "error" in fields:
+                    raise FieldError(fields["error"])
+                pid = exact_integer(fields.pop("pid", None), "pid")
+                if pid <= 0:
+                    raise FieldError("Expected a positive contact Part ID")
+                parts.append({**_site(block), "pid": pid, "heading": fields.pop("title", None), **fields})
             elif base.startswith("*SECTION_"):
                 sections.append({**_site(block), **_safe(deck, block, None, ("secid", "title"))})
             elif base.startswith("*MAT_") and not base.startswith("*MAT_ADD_"):
@@ -106,6 +144,9 @@ def inspect_loaded_deck(deck: KeywordDeck, include_mesh: bool = False) -> dict:
                 sets.append({**_site(block), **_safe(deck, block, None, ("sid", "title")),
                              "members": None if ranged else len(deck.members(block)),
                              "member_form": "ranges" if ranged else "list"})
+            elif base in {"*SET_DISCRETE", "*SET_SEGMENT", "*SET_SEGMENT_GENERAL", "*SET_NODE_GENERAL",
+                          "*SET_BEAM_GENERAL", "*SET_SHELL_GENERAL", "*SET_SOLID_GENERAL", "*SET_PART_GENERAL"}:
+                sets.append(_set_declaration(deck, block, base))
             elif lists.is_curve(block.name):
                 curves.append({**_site(block), **_safe(deck, block, None, ("lcid", "title")),
                                "points": len(deck.points(block))})

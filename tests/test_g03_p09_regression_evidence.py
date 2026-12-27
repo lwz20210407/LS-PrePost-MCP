@@ -50,15 +50,90 @@ def test_g03_p09_host_capture_binds_exact_current_sources_without_done_upgrade()
     assert data['sdk_absence']['passed']==11 and data['sdk_absence']['skipped']==45
     assert data['sdk_absence']['complete_minimal_environment'] is False
     assert data['sdk_absence']['observation']['loaded_ansys_dyna_core_modules']==[]
+    latest=FOLDER.parent/'g03-p09-set-inventory'/'evidence.json'
+    raw=latest.read_bytes().replace(b'\r\n',b'\n')
+    assert hashlib.sha256(raw).hexdigest()=='561136fb9e3cf1e4a55da7dd026b8cc1b6331aaf63a7a6405dd6c8646070cea3'
+    fresh=read(latest)
+    assert fresh['previous']==dict(
+        path=current_file.relative_to(ROOT).as_posix(),
+        actual_git_revision=data['actual_git_revision'],
+        evidence_sha256_lf=hashlib.sha256(current_file.read_bytes().replace(b'\r\n',b'\n')).hexdigest(),
+        report_sha256_lf=data['report_sha256_lf'],
+    )
+    assert fresh['schema_version']==3 and fresh['historical_individual_tests_available'] is True
+    assert fresh['actual_git_revision']=='0e1c2ddb6ad22bdf036c151be5ca2b97acb51a27'
+    assert fresh['source_tree']=='26e51b090a487ba922a55d5a71fa6b86b1e4325b'
+    assert fresh['source_snapshot_sha256']=='29f755c5d77ae2f93974393747385c033665ee97c4da4a9a92c92545432fe808'
+    assert fresh['source_file_count']==1107 and latest.stat().st_size<512*1024
+    assert all(re.search(r'[A-Za-z]:[\\/]|\\\\[^\\]+\\',value) is None for value in strings(fresh))
+    assert hashlib.sha256((latest.parent/'report.md').read_bytes().replace(b'\r\n',b'\n')).hexdigest()==fresh['report_sha256_lf']
+    for key in ('task_ids','status','verification_level','native_executed','solver_executed',
+                'source_before_after_equal','working_tree_dirty','test_modules_sha256_lf'):
+        assert fresh[key]==data[key]
+    assert len(fresh['test_modules_sha256_lf'])==8
+    for path,token in fresh['test_modules_sha256_lf'].items():
+        assert hashlib.sha256((ROOT/path).read_bytes().replace(b'\r\n',b'\n')).hexdigest()==token
+    for suite in ('focused','sdk_absence'):
+        for field in ('cases','passed','skipped'):
+            assert fresh[suite][field]==data[suite][field]
+    assert fresh['sdk_absence']['complete_minimal_environment'] is False
+    observation=fresh['sdk_absence']['observation']
+    assert observation['loaded_ansys_dyna_core_modules']==[] and observation['blocked_import_count']>0
+    assert observation['native_executed'] is False and observation['exit_code']==0
+    history=_source_blobs(data)
+    active=_source_blobs(fresh)
+    assert history.keys()==active.keys()
+    assert [p for p in history if history[p]!=active[p]]==['src/ls_prepost_mcp/domain/model/operations.py']
+    inventory=fresh
+    future=FOLDER.parent/'g03-p09-part-scope'/'evidence.json'
+    raw=future.read_bytes().replace(b'\r\n',b'\n')
+    assert hashlib.sha256(raw).hexdigest()=='b186a5f326e826fb3568ed14ba5915143a437622c663f9994a628dbbce632e42'
+    fresh=read(future)
+    assert fresh['previous']==dict(
+        path=latest.relative_to(ROOT).as_posix(),
+        actual_git_revision=inventory['actual_git_revision'],
+        evidence_sha256_lf=hashlib.sha256(latest.read_bytes().replace(b'\r\n',b'\n')).hexdigest(),
+        report_sha256_lf=inventory['report_sha256_lf'],
+    )
+    assert fresh['schema_version']==4 and fresh['historical_individual_tests_available'] is True
+    assert fresh['actual_git_revision']=='612b716bdc6fc79ab7f228a440b8d74fa89a3c64'
+    assert fresh['source_tree']=='24f9fc978db50c05fc3b10eb8f87cb1d0ee93e12'
+    assert fresh['source_snapshot_sha256']=='85f36d1c03402f719fd277fe48f967d5066e4ff84140e69efca63fed4d9668bb'
+    assert fresh['source_file_count']==1116 and future.stat().st_size<512*1024
+    assert hashlib.sha256(future.with_name('report.md').read_bytes().replace(b'\r\n',b'\n')).hexdigest()==fresh['report_sha256_lf']
+    assert all(re.search(r'[A-Za-z]:[\\/]|\\\\[^\\]+\\',value) is None for value in strings(fresh))
+    for key in ('task_ids','status','verification_level','native_executed','solver_executed',
+                'source_before_after_equal','working_tree_dirty','test_modules_sha256_lf'):
+        assert fresh[key]==inventory[key]
+    for suite in ('focused','sdk_absence'):
+        for field in ('cases','passed','skipped'):
+            assert fresh[suite][field]==inventory[suite][field]
+    assert fresh['sdk_absence']['complete_minimal_environment'] is False
+    observation=fresh['sdk_absence']['observation']
+    assert observation['loaded_ansys_dyna_core_modules']==[] and observation['blocked_import_count']>0
+    assert observation['native_executed'] is False and observation['exit_code']==0
+    history,active=active,_source_blobs(fresh)
+    assert history.keys()==active.keys()
+    assert {p for p in history if history[p]!=active[p]}=={
+        'src/ls_prepost_mcp/domain/model/operations.py','src/ls_prepost_mcp/domain/model/selectors.py'}
+    paths=list(active)
+    current=subprocess.check_output(['git','hash-object','--',*paths],cwd=ROOT,text=True,timeout=30).splitlines()
+    assert dict(zip(paths,current,strict=True))==active
+    for row in fresh['product_and_test_source_identity']:
+        assert hashlib.sha256((ROOT/row['path']).read_bytes().replace(b'\r\n',b'\n')).hexdigest()==row['sha256_lf']
+
+
+def _source_blobs(data):
     identities=data['product_and_test_source_identity']
     assert len(identities)==len({row['path'] for row in identities})==6
     paths=[row['path'] for row in identities]
-    current=subprocess.check_output(['git','hash-object','--',*paths],cwd=ROOT,text=True,timeout=30).splitlines()
     recorded=subprocess.check_output(['git','ls-tree','-r',data['actual_git_revision'],'--',*paths],cwd=ROOT,text=True,timeout=30).splitlines()
     blobs={row.split('\t',1)[1]:row.split('\t',1)[0].split()[2] for row in recorded}
-    for item,blob in zip(identities,current,strict=True):
-        assert blob==blobs[item['path']]==item['git_blob_id']
-        assert hashlib.sha256((ROOT/item['path']).read_bytes().replace(b'\r\n',b'\n')).hexdigest()==item['sha256_lf']
+    assert blobs=={row['path']:row['git_blob_id'] for row in identities}
+    for item in identities:
+        blob=subprocess.check_output(['git','cat-file','blob',item['git_blob_id']],cwd=ROOT,timeout=30)
+        assert hashlib.sha256(blob.replace(b'\r\n',b'\n')).hexdigest()==item['sha256_lf']
+    return blobs
 
 
 def test_g03_p09_refresh_preserves_the_previous_seven_roles_and_mesh_archive():

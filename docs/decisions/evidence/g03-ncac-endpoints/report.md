@@ -1,5 +1,11 @@
 # G03 三车关键词选区的梁与离散单元归属复核
 
+## 部件筛选变更后复测
+
+在干净提交 `612b716bdc6fc79ab7f228a440b8d74fa89a3c64` 的 1,116 份源码文件快照上，重新用 full、compact 对三份原件执行只读查询。[六份新回执](part-scope.json)中的 Econoline、Silverado、Yaris 依次选中 12、15、14 个节点。逐个对照原件、选择条件、坐标、归属和缺失属性，均与下述集成轮一致。所有作业保留 `partial`，未将其余未知连接计入已核实归属。原件未改动，没有启动原生程序和求解器。
+
+## 端点修复前后
+
 这里复核 [D21 的漏项](../g03-p12-ncac-d21/report.md)。原模型来自 [NHTSA 发布的 NCAC 车辆](https://www.nhtsa.gov/crash-simulation-vehicle-models)，各车版本、署名、来源和成员散列沿用[原始记录](../g03-p12-ncac/observations.json)。在本机只读打开独立原件。归档不含模型、坐标、车辆节点号或刚体编号。
 
 两轮都通过真实 stdio MCP 的 `query_entities`，每车各用 full、compact 查询一次。候选轮在 D21 上增加了端点代码与测试，Git 树为 `384ed2bd72e9a4da84f2bd101ba8a37ebbc90811`。集成轮采用干净提交 `20131ff2fbde4a017b1e871f561f9405f9fcb234`，对应 1,101 份源文件。两轮 `entity_query.py` 及端点测试均与各自 Git 对象按 LF 规范化后相同。[回执](observations.json)记录两轮不同的快照、作业编号及复核摘要。
