@@ -6,7 +6,7 @@ import uuid
 from pathlib import Path
 
 from .jobs import check_artifact, fingerprint
-from .native.versions import require_capability
+from .native.versions import require_named_view
 from .view_state import canonical, compare_png_pixels, preset_path
 
 
@@ -19,9 +19,7 @@ def _binding(meta, session_id):
     path = Path(executable["path"])
     if fingerprint(path) != executable:
         raise ValueError("Session executable changed")
-    build = require_capability(path, "visible_graphics")
-    if build["file_version"] != "4.13.0.1" or build["version_source"] != "file_version_resource" or build["resource_conflict"]:
-        raise ValueError("Native view recall requires the verified 4.13.0.1 Win32 build")
+    require_named_view(path)
     return {key: meta[key] for key in ("session_id", "model_generation", "model_kind", "executable", "process")}
 
 
