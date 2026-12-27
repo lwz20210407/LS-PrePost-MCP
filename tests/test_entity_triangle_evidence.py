@@ -52,6 +52,12 @@ def test_triangle_host_record_has_current_portable_product_and_test_sources():
                "src/ls_prepost_mcp/entity_query.py"}
     current = _check_replay(scope, inventory, changed, "612b716bdc6fc79ab7f228a440b8d74fa89a3c64", 1116,
                             "85f36d1c03402f719fd277fe48f967d5066e4ff84140e69efca63fed4d9668bb")
+    predicate = DIRECTORY.parent / "g04-feature-predicate"
+    raw = (predicate / "evidence.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "47dd1d3acdf544fe86a86daa3c7ff2ce413f7edf7a3d23c32b645e41cd52287f"
+    changed = {"src/ls_prepost_mcp/core/contracts.py", "src/ls_prepost_mcp/domain/model/selectors.py"}
+    current = _check_replay(predicate, scope, changed, "8efc07c5290709cfabffbe11b0b29e7fccf75ac0", 1143,
+                            "1669a0fcb2cbe0920f6168fcc19581925b271e0d70bd0d6f9d7e634be4d6423a")
     for group in ("product_source_identity", "test_source_identity"):
         for path, identity in current[group].items():
             raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
