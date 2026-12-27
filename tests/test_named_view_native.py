@@ -1,5 +1,6 @@
 """G01 regression. Every native request uses its own child desktop and owned session."""
 
+import json
 import os
 import subprocess
 import sys
@@ -65,7 +66,7 @@ def test_native_orientation_recall_in_private_gui(pytestconfig, profile):
         finally:
             assert probe.digest(config.read_bytes()) == before
     assert code == 0, (folder / "worker.log").read_text(encoding="utf8", errors="replace")[-3000:]
-    data = probe.read(folder / "observations.json")
+    data = json.loads((folder / "observations.json").read_bytes())
     assert data["profile"] == profile and data["model_sha256"] == probe.digest(probe.fixture())
     assert data["comparisons"]["pose"]["differing_pixels"] == 0
     assert data["comparisons"]["move"]["differing_pixels"] > 0
