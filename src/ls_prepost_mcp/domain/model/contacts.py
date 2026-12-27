@@ -14,7 +14,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING
 
 from . import geometry, links, sets
-from ._identity import exact_integer
+from ._identity import exact_integer, identity_sequence
 from .cards import insert_card
 from .fields import FieldError
 from .schema import _pydyna_class
@@ -63,16 +63,6 @@ def _code(spec: object) -> int | None:
     return None
 
 
-def _identity_sequence(value: object, label: str) -> list[int]:
-    """Do not interpret scalar text, bytes or mapping keys as several user IDs."""
-    if isinstance(value, (str, bytes, bytearray, memoryview, Mapping)):
-        raise FieldError(f"{label} needs a sequence of integer identities, not text, bytes or a mapping")
-    try:
-        return [exact_integer(item, label) for item in value]
-    except TypeError as error:
-        raise FieldError(f"{label} needs a sequence of integer identities") from error
-
-
 def _identity_spec(spec: object, label: str) -> object:
     """Normalize only identities, without allocating a set or changing physical filters."""
     if not isinstance(spec, dict) or len(spec) != 1:
@@ -81,11 +71,11 @@ def _identity_spec(spec: object, label: str) -> object:
     if key in SIDE_TYPES:
         value = exact_integer(value, f"Side {label}: {key} ID")
     elif key in ("parts", "nodes"):
-        value = _identity_sequence(value, f"Side {label}: {key} member ID")
+        value = identity_sequence(value, f"Side {label}: {key} member ID")
     elif key in ("exterior", "select") and isinstance(value, Mapping):
         value = dict(value)
         if value.get("parts") is not None:
-            value["parts"] = _identity_sequence(value["parts"], f"Side {label}: selected Part ID")
+            value["parts"] = identity_sequence(value["parts"], f"Side {label}: selected Part ID")
     return {key: value}
 
 

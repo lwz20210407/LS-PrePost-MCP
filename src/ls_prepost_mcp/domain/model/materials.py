@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ._identity import exact_integer
 from .cards import insert_card
 from .fields import FieldError, single_line
 
@@ -65,14 +66,19 @@ def _new_id(deck: KeywordDeck, family: str, wanted: int | None) -> int:
     defined = deck.references(False).defined.get(_IDS[family][1], set())
     if wanted is None:
         return max(defined, default=0) + 1
-    if int(wanted) in defined:
+    wanted = exact_integer(wanted, f"{family} ID")
+    if wanted <= 0:
+        raise FieldError(f"{family} ID must be positive")
+    if wanted in defined:
         raise FieldError(f"{family} {wanted} is already defined")
-    return int(wanted)
+    return wanted
 
 
-def _require_defined(deck: KeywordDeck, kind: str, ident: int, field: str) -> None:
-    if ident and int(ident) not in deck.references(False).defined.get(kind, set()):
+def _require_defined(deck: KeywordDeck, kind: str, ident: int, field: str) -> int:
+    ident = exact_integer(ident, field)
+    if ident and ident not in deck.references(False).defined.get(kind, set()):
         raise FieldError(f"{field}={ident}: {kind} {ident} is not defined")
+    return ident
 
 
 def _insert(deck: KeywordDeck, family: str, keyword: str, values: dict, ident: int | None, title: str | None,
@@ -96,8 +102,8 @@ def add_material(deck: KeywordDeck, recipe: str, params: dict, *, mid: int | Non
     if recipe == "piecewise_linear_plasticity" and "sigy" not in values and "lcss" not in values:
         raise FieldError(f"{keyword}: give SIGY (with ETAN) or an LCSS curve")
     for name in ("lcss", "lcsr"):
-        if values.get(name):
-            _require_defined(deck, "curve", values[name], name)
+        if name in values:
+            values[name] = _require_defined(deck, "curve", values[name], name)
     result = _insert(deck, "material", keyword, values, mid, title, file)
     if recipe == "johnson_cook":
         result["note"] = "solid parts with *MAT_JOHNSON_COOK also need an EOS (eosid on the part)"
@@ -113,8 +119,8 @@ def add_eos(deck: KeywordDeck, recipe: str, params: dict, *, eosid: int | None =
     values = _params(params, required, optional, keyword)
     if recipe == "linear_polynomial" and not any(values.get(f"c{i}") for i in range(7)):
         raise FieldError(f"{keyword}: give at least one non-zero coefficient C0..C6")
-    if values.get("lcid"):
-        _require_defined(deck, "curve", values["lcid"], "lcid")
+    if "lcid" in values:
+        values["lcid"] = _require_defined(deck, "curve", values["lcid"], "lcid")
     return _insert(deck, "eos", keyword, values, eosid, title, file)
 
 
@@ -148,18 +154,25 @@ def _part_block(deck: KeywordDeck, pid: int) -> object:
     raise FieldError(f"Part {pid} is not defined in a *PART block")
 
 
+def _part_fields(deck: KeywordDeck, values: dict) -> dict[str, int]:
+    fields = {}
+    for name, value in values.items():
+        fields[name] = _require_defined(deck, PART_REFS[name], value, name)
+        if name in ("secid", "mid") and not fields[name]:
+            raise FieldError(f"A part needs {name}")
+    return fields
+
+
 def add_part(deck: KeywordDeck, *, title: str, secid: int, mid: int, eosid: int = 0, hgid: int = 0, tmid: int = 0,
              pid: int | None = None, file: SourceFile | None = None) -> dict:
     """A *PART that refers to existing definitions; every field is read back."""
     if not title or len(title) > 70:
         raise FieldError("A part needs a heading of at most 70 characters")
-    fields = {"secid": int(secid), "mid": int(mid), "eosid": int(eosid), "hgid": int(hgid), "tmid": int(tmid)}
-    for name, value in fields.items():
-        if name in ("secid", "mid") and not value:
-            raise FieldError(f"A part needs {name}")
-        _require_defined(deck, PART_REFS[name], value, name)
+    fields = _part_fields(deck, dict(secid=secid, mid=mid, eosid=eosid, hgid=hgid, tmid=tmid))
     defined = deck.references(False).defined.get("part", set())
-    pid = max(defined, default=0) + 1 if pid is None else int(pid)
+    pid = max(defined, default=0) + 1 if pid is None else exact_integer(pid, "Part PID")
+    if pid <= 0:
+        raise FieldError("Part PID must be positive")
     if pid in defined:
         raise FieldError(f"Part {pid} is already defined")
     card = [pid, fields["secid"], fields["mid"], fields["eosid"], fields["hgid"], 0, 0, fields["tmid"]]
@@ -176,14 +189,12 @@ def set_part(deck: KeywordDeck, pid: int, **fields: int) -> dict:
     unknown = sorted(set(fields) - set(PART_REFS))
     if unknown or not fields:
         raise FieldError(f"set_part changes {sorted(PART_REFS)}; got {sorted(fields) or 'nothing'}")
-    block = _part_block(deck, int(pid))
+    pid = exact_integer(pid, "Part PID")
+    block = _part_block(deck, pid)
+    fields = _part_fields(deck, fields)
     for name, value in fields.items():
-        if name in ("secid", "mid") and not value:
-            raise FieldError(f"A part needs {name}")
-        _require_defined(deck, PART_REFS[name], int(value), name)
-    for name, value in fields.items():
-        deck.set(block, name, int(value), row=int(pid))
-    return {"keyword": "*PART", "pid": int(pid), "changed": {k: int(v) for k, v in fields.items()}}
+        deck.set(block, name, value, row=pid)
+    return {"keyword": "*PART", "pid": pid, "changed": fields}
 
 
 KINDS = {"material": add_material, "eos": add_eos, "section": add_section, "hourglass": add_hourglass}

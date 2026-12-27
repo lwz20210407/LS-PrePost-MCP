@@ -36,6 +36,7 @@ from . import (
     sets,
     solver_rules,
 )
+from ._identity import exact_integer, identity_sequence
 from .deck import Change, KeywordDeck
 from .fields import FieldError
 from .includes import identity
@@ -180,6 +181,13 @@ def _file(deck: KeywordDeck, name: str | None) -> object:
     raise FieldError(f"{name!r} is not a file of this deck")
 
 
+def _selection(edit: dict) -> dict:
+    select = dict(edit.get("select") or {})
+    if "parts" in select:
+        select["parts"] = identity_sequence(select["parts"], "Selected Part ID")
+    return select
+
+
 def _create_set(deck: KeywordDeck, edit: dict) -> Change:
     """``{"op": "create_set", "kind": ..., "ids": [...] | "select": {...} | "selector": {...}, "sid"?, ...}``."""
     kind = edit["kind"]
@@ -206,9 +214,9 @@ def _create_set(deck: KeywordDeck, edit: dict) -> Change:
             raise FieldError(f"A Selector cannot define a {kind} set; give ids or select")
         items = _selected(deck, edit["selector"], kind)
     elif "ids" in edit:
-        items = list(edit["ids"])
+        items = edit["ids"]
     else:
-        select = dict(edit.get("select") or {})
+        select = _selection(edit)
         if kind == "node":
             items = geometry.select_nodes(deck, **select).tolist()
         elif kind == "segment":
@@ -289,8 +297,8 @@ def _ids(deck: KeywordDeck, edit: dict, kind: str) -> list[int]:
         entity = "node" if kind == "node" else ("shell" if edit["keyword"] == "*ELEMENT_SHELL" else "solid")
         return _selected(deck, edit["selector"], entity)
     if "ids" in edit:
-        return [int(i) for i in edit["ids"]]
-    select = dict(edit.get("select") or {})
+        return identity_sequence(edit["ids"], f"{kind} ID")
+    select = _selection(edit)
     if not select:
         raise FieldError("Give ids or select")
     if kind == "node":
@@ -318,6 +326,8 @@ def _affine(edit: dict) -> tuple[object, object]:
 def _mesh_op(deck: KeywordDeck, edit: dict) -> dict:
     """P08 operations; each returns its own summary (changes are recorded by the deck)."""
     op = edit["op"]
+    if op in ("copy_elements", "array_elements", "offset_shells") and edit.get("part_id") is not None:
+        edit = {**edit, "part_id": exact_integer(edit["part_id"], "Destination Part ID")}
     if op == "clean_coordinates":
         return coordinates.clean_coordinates(deck, edit.get("axes"), edit.get("rel_tol", 1e-9))
     if op == "quantize_coordinates":
@@ -345,8 +355,8 @@ def _mesh_op(deck: KeywordDeck, edit: dict) -> dict:
                                       part_id=edit.get("part_id"))
     if op == "renumber":
         if "mapping" in edit:
-            return renumber.renumber(deck, edit["kind"], {int(a): int(b) for a, b in edit["mapping"].items()})
-        return renumber.renumber_range(deck, edit["kind"], int(edit["first"]), int(edit["last"]), int(edit["start"]))
+            return renumber.renumber(deck, edit["kind"], edit["mapping"])
+        return renumber.renumber_range(deck, edit["kind"], edit["first"], edit["last"], edit["start"])
     if op == "merge_duplicate_nodes":
         ids = _ids(deck, edit, "node") if ("ids" in edit or "select" in edit or "selector" in edit) else None
         return renumber.merge_duplicate_nodes(deck, float(edit["tolerance"]), ids)
@@ -371,12 +381,7 @@ def _apply(deck: KeywordDeck, edit: dict) -> list[Change]:
         return [deck.set_parameter(edit["name"], edit["value"], edit.get("file"))]
     if op == "set_members":
         block, _ = _target(deck, edit)
-        if block.name == "*SET_NODE" or block.name.startswith("*SET_NODE_"):
-            from ._identity import exact_integer
-
-            members = [exact_integer(value, "Node-set member identity") for value in edit["members"]]
-        else:
-            members = [int(i) for i in edit["members"]]
+        members = identity_sequence(edit["members"], f"{block.name} member identity")
         return [deck.set_members(block, members)]
     if op == "set_points":
         block, _ = _target(deck, edit)

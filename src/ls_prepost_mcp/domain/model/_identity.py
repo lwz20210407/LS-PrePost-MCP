@@ -1,5 +1,7 @@
 """Lossless identity-input normalization, not keyword text decoding or range policy."""
 
+from collections.abc import Mapping
+
 import numpy as np
 
 from .fields import FieldError
@@ -21,3 +23,13 @@ def exact_integer(value: object, name: str) -> int:
     if not isinstance(value, str) and value != result:
         raise FieldError(f"{name} must be an integer identity; fractional values cannot select an entity")
     return result
+
+
+def identity_sequence(value: object, label: str) -> list[int]:
+    """Do not interpret scalar text, bytes or mapping keys as several user IDs."""
+    if isinstance(value, (str, bytes, bytearray, memoryview, Mapping)):
+        raise FieldError(f"{label} needs a sequence of integer identities, not text, bytes or a mapping")
+    try:
+        return [exact_integer(item, label) for item in value]
+    except TypeError as error:
+        raise FieldError(f"{label} needs a sequence of integer identities") from error
