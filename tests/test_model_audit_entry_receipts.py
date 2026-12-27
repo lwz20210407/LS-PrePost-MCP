@@ -4,8 +4,7 @@ import json
 import re
 from datetime import datetime
 
-from tests.contact_audit_scope import check_source
-from tests.test_model_audit_receipts import ARCHIVE, LATEST, PINS, REPLAY, check_program, digest
+from tests.test_model_audit_receipts import ARCHIVE, LATEST, PINS, REPLAY, check_program, check_source, digest
 
 ENTRY = REPLAY.parents[1] / "p09-model-audit-t1-replay" / "entry.json"
 DIRECT = json.loads(ENTRY.read_bytes())
