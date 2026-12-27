@@ -183,6 +183,28 @@ def _relocation_plan(deck: KeywordDeck, out_dir: Path) -> tuple[dict[Path, Path]
     return plan, external, directory_plan
 
 
+def _check_destination(dest: Path, inputs: set[str], overwrite: bool, *, directory: bool = False) -> None:
+    """Preflight a whole output path without following links into a different tree."""
+    access.require(dest)
+    path = dest.absolute()
+    for entry in (*reversed(path.parents), path):
+        try:
+            info = entry.lstat()
+        except FileNotFoundError:
+            continue
+        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
+            raise ValueError("save_as refuses an output symlink or junction")
+        if entry != path or directory:
+            if not stat.S_ISDIR(info.st_mode):
+                raise NotADirectoryError(str(entry))
+        elif not stat.S_ISREG(info.st_mode) or info.st_nlink > 1:
+            raise ValueError("save_as expects a regular output file without hard links")
+    if identity(path) in inputs or identity(path.resolve()) in inputs:
+        raise ValueError("Output directory would overwrite the input files; use save_in_place")
+    if not directory and not overwrite and path.exists():
+        raise FileExistsError(f"{dest} exists")
+
+
 def save_as(deck: KeywordDeck, out_dir: str | os.PathLike[str], overwrite: bool = False) -> dict:
     """Write the deck to a new directory keeping relative layout; untouched files are copied verbatim.
 
@@ -192,11 +214,16 @@ def save_as(deck: KeywordDeck, out_dir: str | os.PathLike[str], overwrite: bool 
     out = Path(out_dir)
     plan, external, directories = _relocation_plan(deck, out)
     sources = {identity(f.path): f for f in deck.files.values()}
-    for source, dest in plan.items():
-        if identity(dest) == identity(source):
-            raise ValueError("Output directory would overwrite the input files; use save_in_place")
-        if dest.exists() and not overwrite:
-            raise FileExistsError(f"{dest} exists")
+    # A destination can collide with a *different* input, including an
+    # absolute dependency which has no entry in the relocation plan.
+    inputs = set()
+    for path in {*plan, *(f.path for f in deck.files.values()), *map(Path, external)}:
+        access.require(path)
+        inputs.update((identity(path), identity(path.resolve())))
+    for dest in plan.values():
+        _check_destination(dest, inputs, overwrite)
+    for dest in directories.values():
+        _check_destination(dest, inputs, overwrite, directory=True)
     for dest in directories.values():
         dest.mkdir(parents=True, exist_ok=True)
     written = []
@@ -206,6 +233,7 @@ def save_as(deck: KeywordDeck, out_dir: str | os.PathLike[str], overwrite: bool 
         if item is None:
             access.require(source)  # opaque targets (*INCLUDE_BINARY, ...) are copied unread
         data = item.data() if item is not None else source.read_bytes()
+        _check_destination(dest, inputs, overwrite)
         atomic_write(dest, data)
         written.append({"source": str(source), "dest": str(dest), "modified": bool(item and item.modified),
                         "sha256": hashlib.sha256(data).hexdigest()})
