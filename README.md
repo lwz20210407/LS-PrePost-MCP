@@ -1,3 +1,5 @@
+<div lang="zh-CN">
+
 <a id="top"></a>
 
 <div align="center">
@@ -6,7 +8,7 @@
 
 # LS-PrePost-MCP · LS-DYNA 通用前后处理
 
-### LS-DYNA Preprocessing · Postprocessing · Automation
+**LS-DYNA Preprocessing · Postprocessing · Automation**
 
 **让 AI 助手直接操作本机的 LS-PrePost，检查模型、编辑关键字、读取仿真结果、导出曲线和云图。**
 
@@ -18,23 +20,21 @@
 ![Package](https://img.shields.io/badge/Package-v0.4.0-49566E)
 [![License](https://img.shields.io/badge/License-MIT-278653)](LICENSE)
 
-**[🚀 快速开始](#quick)　·　[🤖 接入 AI 助手](#mcp)　·　[📖 工具与参数](docs/TOOLS.md)　·　[🧩 配套 Skill](skills/ls-prepost/SKILL.md)**
+**[1. 原生图集](#gallery) · [2. 核心功能](#features) · [3. 操作实例](#demo) · [4. 快速开始](#quick) · [5. 接入 AI 助手](#mcp)**
 
-[🖼️ 原生图集](#gallery)　·　[前处理](#pre)　·　[后处理](#post)　·　[原生自动化](#native)　·　[操作演示](#demo)　·　[版本兼容](#versions)　·　[开发进度](#docs)
+[6. 结果复核](#impact) · [7. 版本兼容](#versions) · [8. 常见问题](#faq) · [9. 开发文档](#docs) · [10. 来源与许可](#license)
 
 </div>
 
 <a id="gallery"></a>
 
-## 🖼️ LS-PrePost 原生图集
+## 🖼️ 1. 原生图集
 
 **[网格与装配](#mesh)　·　[变形与场量](#contours)　·　[部件筛选](#parts)　·　[时程曲线](#xyplot)**
 
-点击任意图片查看原始 PNG。以下 16 张图均由本机 LS-PrePost 导出，保留原始像素和画幅。
-
 <a id="mesh"></a>
 
-### 网格与装配
+### 1.1 网格与装配
 
 <table>
 <tr>
@@ -47,8 +47,6 @@
 </tr>
 </table>
 
-> **试着这样问助手**　打开我的 K 文件，列出各 Part 的名称和单元类型。先导出整体装配图，再放大叶轮入口或蜂窝芯交界处，保留网格线和坐标轴。
-
 <table>
 <tr>
 <td width="50%" align="center" valign="top"><a href="docs/images/gallery/hub-detail.png"><img src="docs/images/gallery/hub-detail.png" width="100%" alt="叶轮入口放大，沿叶根查看网格如何过渡到轮毂附近"></a><br><b>叶轮入口放大</b><br><sub>沿叶根查看网格如何过渡到轮毂附近</sub></td>
@@ -56,13 +54,11 @@
 </tr>
 </table>
 
-这四套自建 K 模型用于展示网格和视图操作。颜色区分部件。两张局部图由 LS-PrePost 调整相机后重新导出。
-
 <a id="contours"></a>
 
-### 从装配到变形，从变形到场量
+### 1.2 变形与场量
 
-下列三组来自公开的 LS-DYNA 算例。左列查看几何和网格，右列按指定状态读取 `d3plot`，在变形构形上显示物理量。各图色标独立，单位沿用算例原值。
+左列是模型，右列是对应的 `d3plot` 云图。各算例使用独立色标和原始单位。
 
 <table>
 <tr>
@@ -81,9 +77,9 @@
 
 <a id="parts"></a>
 
-### 只看指定的 Part
+### 1.3 按部件查看位移和壳厚
 
-> **试着这样问助手**　打开螺栓搭接算例的第 102 态。只看 Part 10 的节点合位移，再切换到 Part 20 的壳厚度。导出两张图，告诉我最大位移和最小厚度各在哪里。
+螺栓搭接算例的第 102 态，哪一个节点的位移最大？哪一个壳单元最薄？
 
 <table>
 <tr>
@@ -92,13 +88,13 @@
 </tr>
 </table>
 
-这两张图来自开发版 `render_fringe` 在 LS-PrePost 4.14 的实测。对照原始场数据，节点 **101316** 的合位移约为 **4.02621**，壳单元 **200018** 的厚度约为 **0.877755**。两者分别按节点号和单元号查找。
+Part 10 的最大合位移约为 **4.02621**，位于节点 **101316**。Part 20 的最小壳厚约为 **0.877755**，位于单元 **200018**。
 
 <a id="xyplot"></a>
 
-### 用 XYPlot 比较能量和载荷
+### 1.4 能量与载荷时程
 
-双层结构压溃算例 FE01 同时记录了能量和两面刚性墙的法向力。左图可以看到动能下降、内能上升，右图可以对照两面墙受力的起止时刻。
+双层结构 FE01 压溃时，动能下降，内能上升。对照两面刚性墙的法向力曲线，可以看到两侧开始受力的时刻不同。
 
 <table>
 <tr>
@@ -107,26 +103,28 @@
 </tr>
 </table>
 
-两图使用同一段原始时间轴。能量由 `check_energy` 提取，法向力按 `rwforc` 的时间和墙号整理成 CSV，再交给 `render_xyplot`。共核对 **2,005 个曲线采样点**，未插值、滤波或换算单位。
+用 `check_energy` 提取能量，按时间和墙号整理 `rwforc` 中的法向力，再用 `render_xyplot` 绘图。
+
+<a id="sources"></a>
 
 <details>
 <summary><b>查看图集的输入文件、来源与导出方式</b></summary>
 
 | 图组 | 模型或数据来源 | 原生操作 |
 |---|---|---|
-| 叶轮、减振器、弯管、夹层板 | 为本页编写的四套几何与网格示例，未求解 | 4.13 · 读取 K 文件，旋转、缩放和导出 PNG |
+| 叶轮、减振器、弯管、夹层板 | 为本页编写的四套几何与网格示例，未求解 | 4.13、4.14 · 读取 K 文件，旋转、缩放和导出 PNG |
 | 帽形梁三点弯曲 | [Renumics / mesh2vec · Hatprofile.k 与 HAT.d3plot](https://github.com/Renumics/mesh2vec/tree/4b4b95ea465ea33a853728947fb34d374f5181e9/data/hat) · [MIT](https://github.com/Renumics/mesh2vec/blob/4b4b95ea465ea33a853728947fb34d374f5181e9/LICENSE) © 2023 Renumics | 4.13 · 初始装配、合位移 |
-| 螺栓搭接与部件筛选 | [editOpeniGame · Bolt_B_Explicit](https://github.com/9AE52/editOpeniGame/tree/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit) · [许可](https://github.com/9AE52/editOpeniGame/blob/8e89e01394267a2b18dc314cc3b01461c5735839/LICENSE) | 4.13 · 装配和塑性应变，4.14 · 分部件场图 |
+| 螺栓搭接与部件筛选 | [editOpeniGame · Bolt_B_Explicit](https://github.com/9AE52/editOpeniGame/tree/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit) · [许可](https://github.com/9AE52/editOpeniGame/blob/8e89e01394267a2b18dc314cc3b01461c5735839/LICENSE) | 4.13、4.14 · 装配、应变与壳厚，另有 4.14 开发版 `render_fringe` 分部件场图 |
 | 壳与实体对照 | [lasso-python · d3plot_solid_int](https://github.com/open-lasso-python/lasso-python/tree/3ceef6c7a8700afa03c6ffb852dd42d6a12bf676/test/test_data/d3plot_solid_int) · [许可](https://github.com/open-lasso-python/lasso-python/blob/3ceef6c7a8700afa03c6ffb852dd42d6a12bf676/LICENSE.md) © 2022 lasso-open-source | 4.13 · 变形和 Z 向位移 |
 | 双层结构压溃 | [DenyW / bilayer-crush-wave · FE01 / AB_s1](https://github.com/DenyW/bilayer-crush-wave/tree/a6571b6fdef7707a38af09ce5654e6d07d072480/data/raw/fe/FE01/AB_s1) · [数据许可](https://github.com/DenyW/bilayer-crush-wave/blob/a6571b6fdef7707a38af09ce5654e6d07d072480/LICENSE-DATA) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 4.14 · 从原始 GLSTAT、RWFORC 选列并重绘为原生 XYPlot |
-
-图集只收录原生输出图片。模型、求解结果和各自的许可说明请从源项目获取。图片展示对应输入和版本下的实际输出，完整功能的验收状态见[任务目录](docs/TASKS.md)。
 
 </details>
 
 [↑ 回到顶部](#top)　·　[用自己的文件试一试](#mcp)
 
-**求解前，检查模型里的定义和引用。求解后，把云图上的位置、数据表里的编号和曲线上的时刻对应起来。**
+<a id="features"></a>
+
+## ✨ 2. 核心功能
 
 LS-PrePost-MCP 是一套面向 LS-DYNA 的本地前后处理工具。通过 [MCP](https://modelcontextprotocol.io/) 接入 AI 助手后，可以用自然语言描述任务，由助手调用关键字工具、结果读取器或本机 LS-PrePost。你可以直接打开生成的 K 文件、CSV、曲线和图像，也可以从命令行重复执行同一操作。
 
@@ -135,9 +133,12 @@ LS-PrePost-MCP 是一套面向 LS-DYNA 的本地前后处理工具。通过 [MCP
 >
 > **已经有结果文件？** 直接看[结果提取](#post)。需要原生视图、脚本或会话时，再[配置 LS-PrePost](#native)。
 
-<a id="features"></a>
-
-## ✨ 能帮你完成哪些工作？
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/spring-mesh.png"><img src="docs/images/gallery/spring-mesh.png" width="100%" alt="弹簧减振器 · 单独显示螺旋弹簧的实体网格"></a><br><sub>弹簧减振器 · 单独显示螺旋弹簧的实体网格</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/core-mesh.png"><img src="docs/images/gallery/core-mesh.png" width="100%" alt="蜂窝夹层板 · 隐藏上下两块面板，查看芯层壳网格"></a><br><sub>蜂窝夹层板 · 隐藏上下两块面板，查看芯层壳网格</sub></td>
+</tr>
+</table>
 
 | 工程任务 | 可以直接交给助手的问题 | 主要输出 |
 |:--|:--|:--|
@@ -153,22 +154,33 @@ LS-PrePost-MCP 是一套面向 LS-DYNA 的本地前后处理工具。通过 [MCP
 
 <a id="demo"></a>
 
-## 🎬 从一句工程需求到可核对的结果
+## 🎬 3. 操作实例
 
 [从 K 文件按几何位置建集](#pre)　·　[从结果文件定位单元和导出曲线](#post)　·　[把命令整理成配方](#native)
 
 <a id="pre"></a>
 
-### 1️⃣ 前处理 · 按几何位置建立节点集
+### 3.1 前处理 · 按几何位置建立节点集
 
-> **给 AI 助手的任务**　检查这份 K 文件，找到两块壳板在 X = 0 平面上的公共边。把这条边的节点建成 61 号节点集，另存模型，检查集合成员和引用。原文件不要改动。
+在装配中，先按 Part 分离要检查的几何，再按位置建立节点集。例如，叶轮的轮毂和叶片可以分别查看。
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/impeller-hub.png"><img src="docs/images/gallery/impeller-hub.png" width="100%" alt="Part 2 · 轮毂的径向网格"></a><br><sub>Part 2 · 轮毂的径向网格</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/impeller-vanes.png"><img src="docs/images/gallery/impeller-vanes.png" width="100%" alt="Part 3 · 沿圆周分布的 12 片叶片"></a><br><sub>Part 3 · 沿圆周分布的 12 片叶片</sub></td>
+</tr>
+</table>
+
+下面用两块共边壳板演示如何选点和建集。
+
+> 检查这份 K 文件，找到两块壳板在 X = 0 平面上的公共边。把这条边的节点建成 61 号节点集，另存模型，检查集合成员和引用。原文件不要改动。
 
 <p align="center">
   <a href="docs/images/panel-sets.svg"><img src="docs/images/panel-sets.svg" width="92%" alt="部件 7 和 9 共用节点 23 和 37，节点集 31 和 35 分布在公共边两侧"></a><br>
   <sub>图 1　按示例 K 文件的原始坐标和连接关系绘制。左右两块板共用一条边。</sub>
 </p>
 
-**为什么要同时说明实体类型和编号？** 这份模型中，节点集、壳单元集和部件集都用到了编号 31。只说“查看集合 31”，就会得到三个不同的答案。
+示例中，节点集、壳单元集和部件集都使用了编号 **31**。查询集合时要同时指定类型和编号。
 
 | 步骤 | MCP 调用 | 这次实际读到的结果 |
 |:--:|:--|:--|
@@ -189,9 +201,16 @@ LS-PrePost-MCP 是一套面向 LS-DYNA 的本地前后处理工具。通过 [MCP
 
 <a id="post"></a>
 
-### 2️⃣ 后处理 · 从结果文件到曲线与云图
+### 3.2 后处理 · 提取场量与时程
 
 日常后处理常遇到三种输入。`d3plot` 保存各状态的模型与场量，`binout` 和 ASCII 文件保存已请求输出的数据库记录。拿到结果目录时，先确认实际写出了哪些量，再选取实体和分量。
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/joint-uz.png"><img src="docs/images/gallery/joint-uz.png" width="100%" alt="螺栓搭接 · Part 20 的 Z 向位移"></a><br><sub>螺栓搭接 · Part 20 的 Z 向位移</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/joint-plastic.png"><img src="docs/images/gallery/joint-plastic.png" width="100%" alt="同一部件第 102 态 · 孔边等效塑性应变"></a><br><sub>同一部件第 102 态 · 孔边等效塑性应变</sub></td>
+</tr>
+</table>
 
 | 想得到的结果 | 先查看 | 再提取或处理 |
 |---|---|---|
@@ -201,7 +220,7 @@ LS-PrePost-MCP 是一套面向 LS-DYNA 的本地前后处理工具。通过 [MCP
 | 整体及部件能量 | 核对 GLSTAT 和 MATSUM 的时间轴 | `check_energy` 读入能量项，按给定条件检查 |
 | 曲线计算、绘图和动画 | 检查横坐标、单位与帧范围 | `curve_ops`、`render_xyplot`，或在原生会话中导出图像和动画 |
 
-> **给 AI 助手的任务**　列出结果文件包含的状态、变量和可用数据库。把我关心的节点位移和单元应力分别导出为 CSV，保留实体编号、原始时刻、单位和删除标记。缺少的数据请单列。
+> 列出结果文件包含的状态、变量和可用数据库。把我关心的节点位移和单元应力分别导出为 CSV，保留实体编号、原始时刻、单位和删除标记。缺少的数据请单列。
 
 <details>
 <summary><b>查看一个后处理实例 · 从原生云图定位单元，导出同一单元的时程</b></summary>
@@ -230,11 +249,20 @@ LS-PrePost-MCP 是一套面向 LS-DYNA 的本地前后处理工具。通过 [MCP
 
 <a id="native"></a>
 
-### 3️⃣ 原生自动化 · 把已有的操作交给 LS-PrePost
+### 3.3 原生自动化 · 录制与回放
 
 如果工程里已经积累了 cfile、SCL 和脚本，可以先把一段操作跑通，明确每次哪些参数会变、需要哪些输入、应该生成哪些文件，再把它整理成配方。
 
-> **给 AI 助手的任务**　先列出这个脚本需要的模型、参数和输出文件。确认后在独立进程执行，检查导出的文件能否读回。保留命令、日志和失败原因。
+> 先列出这个脚本需要的模型、参数和输出文件。确认后在独立进程执行，检查导出的文件能否读回。保留命令、日志和失败原因。
+
+例如，保持视角和位移分量不变，把三点弯曲模型的状态号从 2 改成 3，分别导出两张图。比较数值时要看各自的色标。
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/bend-s2.png"><img src="docs/images/gallery/bend-s2.png" width="100%" alt="第 2 态 · 压辊下方的 Z 向位移"></a><br><sub>第 2 态 · 压辊下方的 Z 向位移</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/bend-s3.png"><img src="docs/images/gallery/bend-s3.png" width="100%" alt="第 3 态 · 继续下压后的 Z 向位移"></a><br><sub>第 3 态 · 继续下压后的 Z 向位移</sub></td>
+</tr>
+</table>
 
 | 已有的工作方式 | 可使用的入口 | 适合的任务 |
 |---|---|---|
@@ -263,9 +291,16 @@ uv run --no-sync lspp probe_scl --json $request
 
 <a id="quick"></a>
 
-## 🚀 快速开始
+## 🚀 4. 快速开始
 
-**最短流程**　安装依赖 → 生成双壳板 → 查看 Part 和集合 → 新建节点集 → 读回副本
+用两块壳板练习从读取模型到建立节点集的完整流程。两块板在 X = 0 处共边，目标是把这条边上的两个节点写入集合 61。
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/two-panels.png"><img src="docs/images/gallery/two-panels.png" width="100%" alt="初始模型俯视图 · 左侧为 Part 7，右侧为 Part 9"></a><br><sub>初始模型俯视图 · 左侧为 Part 7，右侧为 Part 9</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/panels-identified.png"><img src="docs/images/gallery/panels-identified.png" width="100%" alt="另存并重开 · 公共边端点为节点 23 和 37"></a><br><sub>另存并重开 · 公共边端点为节点 23 和 37</sub></td>
+</tr>
+</table>
 
 只需 Git、Python 3.11+ 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。以下命令在同一个 PowerShell 7.3 或更高版本终端中执行。使用自己的 K 文件时，请按模型实际位置和已有集合编号调整选区与 SID。
 
@@ -278,7 +313,7 @@ uv sync --locked --extra results --extra pydyna
 `results` 提供 LASSO 结果读取器，`pydyna` 提供关键字相关能力。只运行下面的双壳板示例时，安装基础依赖即可。
 
 <details>
-<summary><b>① 没有现成模型？展开生成示例 panels.k</b></summary>
+<summary><b>4.1 创建双壳板模型 panels.k</b></summary>
 
 以下命令新建工作目录，后续示例继续使用它。两块板共享节点 23 和 37。
 
@@ -329,7 +364,7 @@ Right
 
 </details>
 
-### ② 清点模型
+### 4.2 查看部件、单元和集合
 
 ```powershell
 $request = @{ model = $model } | ConvertTo-Json -Compress
@@ -344,7 +379,7 @@ $info.data.sets | Format-Table keyword, sid, members
 
 应得到 `succeeded` 和 `keyword-engine`。两个壳单元分别属于部件 **7（Left）** 和 **9（Right）**，共用截面 1 和材料 1。节点集 31、35 各有 4 个成员。文件里还有编号同为 31 的壳集和部件集，查询时要同时说明集合类型。
 
-### ③ 按平面选择节点，另存并验证
+### 4.3 按平面选择节点，另存并验证
 
 ```powershell
 $before = (Get-FileHash -LiteralPath $model).Hash
@@ -373,7 +408,16 @@ $before -eq (Get-FileHash -LiteralPath $model).Hash
 
 <a id="mcp"></a>
 
-## 🤖 接入 AI 助手
+## 🤖 5. 接入 AI 助手
+
+> 打开弯管模型，分别显示弯管本体和两端法兰，保留网格线，按部件名称导出图片。
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/elbow-body.png"><img src="docs/images/gallery/elbow-body.png" width="100%" alt="Part 1 · 弯管本体"></a><br><sub>Part 1 · 弯管本体</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/elbow-flanges.png"><img src="docs/images/gallery/elbow-flanges.png" width="100%" alt="Part 4 · 两端法兰"></a><br><sub>Part 4 · 两端法兰</sub></td>
+</tr>
+</table>
 
 以“建一个端面节点集”为例，助手需要先找到对应操作，再看参数中如何指定选区和集合编号，最后提交请求。精简模式把这三步分别交给下面三个工具。
 
@@ -403,11 +447,11 @@ $before -eq (Get-FileHash -LiteralPath $model).Hash
 
 只读 K 文件时可省略 `LSPP_EXECUTABLE`。服务按 `LSPP_WORKSPACE` 解析相对输入路径，绝对路径须位于工作目录或允许的输入根目录内。Windows 用分号分隔多个根目录。Shell 里临时设置的变量未必会传给单独启动的客户端。
 
-**连接后可以直接提出第一个问题。** 将快速开始中生成的 `panels.k` 复制到配置中的工作目录，或把示例路径换成允许读取的实际文件路径。
+将快速开始中生成的 `panels.k` 复制到配置中的工作目录，或把示例路径换成允许读取的实际文件路径。
 
 > 请用 model_info 查看 D:/lspp-jobs/panels.k。列出每个 Part 的编号、名称、材料号和截面号，再按集合类型列出成员数量。不要修改文件。
 
-- `full` 是默认模式，直接注册 `model_info`、`run_recipe` 等工具。两种模式使用同一套实现。
+- `full` 是默认模式，直接注册 `model_info`、`run_recipe` 等工具。两种模式共用一套工具。
 - 支持 Agent Skills 的客户端还可安装 [ls-prepost](skills/ls-prepost/SKILL.md)。客户端配置和可选后端见[安装指南](docs/INSTALL.md)。
 
 <details>
@@ -431,7 +475,16 @@ $before -eq (Get-FileHash -LiteralPath $model).Hash
 
 <a id="impact"></a>
 
-## 📂 可选算例 · 用真实 d3plot 复核场量和时程
+## 📂 6. 结果复核 · 用 d3plot 核对场量与时程
+
+同一算例可以按状态比较应力分布，也可以固定一个单元提取时程。下图比较 X 向正应力，后面的命令则用六个应力分量计算 von Mises 等效应力。
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/sx-s5.png"><img src="docs/images/gallery/sx-s5.png" width="100%" alt="第 5 态 · X 向正应力"></a><br><sub>第 5 态 · X 向正应力</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/sx-s16.png"><img src="docs/images/gallery/sx-s16.png" width="100%" alt="第 16 态 · X 向正应力"></a><br><sub>第 16 态 · X 向正应力</sub></td>
+</tr>
+</table>
 
 <details>
 <summary><b>下载公开样本，运行场数据与时程提取命令</b></summary>
@@ -443,7 +496,7 @@ $before -eq (Get-FileHash -LiteralPath $model).Hash
 | 末态哪里应力最大？ | 第 16 态 | 5,664 个实体中排除已删除的 614 个，比较其余 5,050 个 | 用户单元 **1722**，von Mises 应力约 **0.01781219** |
 | 该单元何时达到最大值？ | 单元 1722 | 16 个原始状态，逐态核对存活标记 | 第 15 态首次达到最大值，模型时刻约 **69.977625**，第 16 态同值 |
 
-请求时刻为 `70.02`，最近的实存时刻是 `70.02789652944806`，对应第 16 态。两图都使用 `as_stored`。模型时间和应力的单位要由原模型说明确定，无法据此标成 ms 或 MPa。
+请求时刻为 `70.02`，最近的实存时刻是 `70.02789652944806`，对应第 16 态。计算时选择 `as_stored`。模型时间和应力的单位要由原模型说明确定，无法据此标成 ms 或 MPa。
 
 <details>
 <summary>从固定版本下载这 17 个公开结果文件</summary>
@@ -466,7 +519,7 @@ Get-FileHash $source -Algorithm SHA256
 
 </details>
 
-### 找到末态应力最大的存活单元
+### 6.1 找到末态应力最大的存活单元
 
 ```powershell
 $field = @{
@@ -482,7 +535,7 @@ $result.data.extrema.max
 $result.data.row_count
 ```
 
-### 根据单元号读取 16 个状态
+### 6.2 根据单元号读取 16 个状态
 
 ```powershell
 $history = @{
@@ -513,15 +566,37 @@ Get-Content -LiteralPath $curve.artifacts[0].path -Tail 2
 
 <a id="versions"></a>
 
-## 🖥️ 选择本机 LS-PrePost 版本
+## 🖥️ 7. 版本兼容
 
-主要原生验证环境是 Windows LS-PrePost 4.13.4。4.10 和 4.8 的已验证子集见[兼容性记录](docs/COMPATIBILITY.md)。图集中的 4.14 图像来自对应算例的实测，其他版本和操作仍需分别核对。
+主要原生验证环境是 Windows LS-PrePost 4.13.4。4.10 和 4.8 的已验证子集见[兼容性记录](docs/COMPATIBILITY.md)。具体功能的验证范围见各算例记录。
+
+以螺栓搭接模型为例，两个版本都读取了第 102 态的 Part 20 壳厚度。4.14 这次导出没有显示色标，定量复核请查看[带极值标注的部件图](#parts)。
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/thickness-413.png"><img src="docs/images/gallery/thickness-413.png" width="100%" alt="LS-PrePost 4.13 · 壳厚度与色标"></a><br><sub>LS-PrePost 4.13 · 壳厚度与色标</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/thickness-414.png"><img src="docs/images/gallery/thickness-414.png" width="100%" alt="LS-PrePost 4.14 · 同一部件、同一状态"></a><br><sub>LS-PrePost 4.14 · 同一部件、同一状态</sub></td>
+</tr>
+</table>
 
 设置 `LSPP_EXECUTABLE` 选择默认程序。多版本并存时可用 `LSPP_EXECUTABLES` 登记多个路径，用 `list_installations` 检查配置，再用 `run_on_version` 在指定版本上执行支持的操作。[多版本配置](docs/INSTALL.md) · [历史版本与兼容范围](docs/COMPATIBILITY.md)
 
 <a id="faq"></a>
 
-## 💡 常见问题
+## 💡 8. 常见问题
+
+### 8.1 为什么同一位置在两张图里颜色不同？
+
+模型视图里的颜色可以区分部件，云图里的颜色则由所选物理量和色标决定。下面两张图分别显示初始装配和加载后单块板的应力。
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/joint-initial.png"><img src="docs/images/gallery/joint-initial.png" width="100%" alt="初始装配 · 按 Part 着色"></a><br><sub>初始装配 · 按 Part 着色</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/joint-sx.png"><img src="docs/images/gallery/joint-sx.png" width="100%" alt="第 102 态 · Part 20 按 X 向正应力着色"></a><br><sub>第 102 态 · Part 20 按 X 向正应力着色</sub></td>
+</tr>
+</table>
+
+### 8.2 安装、运行与文件保护
 
 <details>
 <summary><b>哪些任务可以不安装 LS-PrePost？</b></summary>
@@ -560,7 +635,13 @@ Get-Content -LiteralPath $curve.artifacts[0].path -Tail 2
 
 <a id="docs"></a>
 
-## 📚 文档与进度
+## 📚 9. 开发文档与进度
+
+从三点弯曲模型的初始构形出发，可以对照[网格和合位移](#contours)，或查看[按状态导图](#native)的操作。
+
+<p align="center">
+<a href="docs/images/gallery/bending-initial.png"><img src="docs/images/gallery/bending-initial.png" width="72%" alt="Renumics HAT · 第 1 态的压辊、帽形梁与支承辊"></a><br><sub>Renumics HAT · 第 1 态的压辊、帽形梁与支承辊</sub>
+</p>
 
 | 想查的内容 | 入口 |
 | --- | --- |
@@ -626,7 +707,11 @@ uv run --no-sync python -m pytest -q -m 'not native'
 
 </details>
 
-## 📄 来源与许可
+<a id="license"></a>
+
+## 📄 10. 来源与许可
+
+[网格、场图和曲线的算例来源](#sources) · [Ansys 算例与复核步骤](#impact)
 
 项目代码采用 [MIT 许可](LICENSE)。第三方命令目录的来源及 Apache-2.0 条款见 [NOTICE](NOTICE.md)。公开穿板算例来自 [Ansys Example Data](https://github.com/ansys/example-data/tree/f23145746df5a2711d5144bdcecf2bdca01bcdf4/result_files/d3plot_projectile)。LS-PrePost、LS-DYNA 及相关文档的权利归各自权利人所有，仓库不分发厂商软件、手册或私有模型。
 
@@ -660,3 +745,5 @@ SOFTWARE.
 </details>
 
 [↑ 回到顶部](#top)
+
+</div>
