@@ -15,9 +15,40 @@ from ls_prepost_mcp.knowledge_index import Document, build_index, repository_doc
 from tools.refresh_knowledge_evidence import PRODUCT_PATHS, SETS, check_active_product_sources, validate_suite
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "docs/decisions/evidence/a10-pid-reservations-refresh"
+PID_REPLAY = ROOT / "docs/decisions/evidence/a10-pid-reservations-refresh"
+EVIDENCE = ROOT / "docs/decisions/evidence/a10-recipe-discovery-refresh"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
 MATERIALS = "src/ls_prepost_mcp/domain/model/materials.py"
+
+
+def test_recipe_discovery_replay_changes_one_product_without_touching_prior_records():
+    archive = PID_REPLAY
+    hashes = {
+        path.name: hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for path in archive.iterdir() if path.is_file()
+    }
+    assert len(hashes) == 6
+    assert hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest() == (
+        "f9659945e5554b1e73f9a57d32afba348c1ad43100427c8dc9a8de12195b9fb8"
+    )
+    previous = json.loads((archive / "evidence.json").read_bytes())
+    current, _, _ = artifacts()
+    assert previous["actual_git_revision"] == "c7e5663c553718f81328e42108cf388ac7cf07bf"
+    assert current["actual_git_revision"] == "565bf203fb9d52a31c2a74469a995b75749d2b52"
+    for old, new, count in (
+        (previous["product_source_identity"], current["product_source_identity"], 15),
+        (previous["index"]["build"]["input_source_identity"], current["index"]["build"]["input_source_identity"], 74),
+    ):
+        prior = {row["path"]: row for row in old}
+        fresh = {row["path"]: row for row in new}
+        assert len(old) == len(new) == len(prior) == len(fresh) == count and prior.keys() == fresh.keys()
+        assert {k for k in fresh if fresh[k] != prior[k]} == {
+            "src/ls_prepost_mcp/automation/recipes.py",
+        }
+    assert current["index"]["visibility"] == {"public": 68385}
+    for name in SETS:
+        assert current["sets"][name]["questions"] == previous["sets"][name]["questions"]
+        assert current["sets"][name]["run"] == previous["sets"][name]["run"]
 
 
 def test_pid_replay_retains_the_contact_suite_and_identifies_all_changed_inputs():
@@ -31,7 +62,7 @@ def test_pid_replay_retains_the_contact_suite_and_identifies_all_changed_inputs(
         "36fa19477b770a865d738f4ee5f6c451bf9c8af9185d627ee7a5036fc43edd9d"
     )
     previous = json.loads((archive / "evidence.json").read_bytes())
-    current, _, _ = artifacts()
+    current = json.loads((PID_REPLAY / "evidence.json").read_bytes())
     assert previous["actual_git_revision"] == "c40b085a20d505a2c4aff93dad832347ebdf5f73"
     assert current["actual_git_revision"] == "c7e5663c553718f81328e42108cf388ac7cf07bf"
     for old, new, count in (
