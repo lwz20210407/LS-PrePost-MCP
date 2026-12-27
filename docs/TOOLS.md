@@ -12,7 +12,7 @@
 | `check_gui_keywords` | P09 | session_id*: string |
 | `check_gui_shell_quality` | P09 | session_id*: string; thresholds*: object; units*: string |
 | `check_gui_solid_quality` | P09 | session_id*: string; checks*: array; units*: string; capture_failed_ids: boolean |
-| `check_model` | P09, P12 | model*: string; thresholds: union/ref; coincident_tolerance: union/ref; include_mesh: boolean; contact_geometry: union/ref; native_contact: boolean |
+| `check_model` | P09, P12 | model*: string; thresholds: union/ref; coincident_tolerance: union/ref; include_mesh: boolean; contact_geometry: union/ref; native_contact: boolean; native_keyword_check: boolean |
 | `checkpoint_gui_session` | P11 | session_id*: string |
 | `close_gui_session` | I08 | session_id*: string; save_checkpoint: boolean |
 | `combine_gui_selections` | G03 | session_id*: string; entity_type*: string; left_ids*: array; right_ids*: array; operation: string |
@@ -106,7 +106,7 @@
 | `merge_duplicate_mesh_nodes` | P08 | model*: string; tolerance*: number; units*: string; native_check: boolean |
 | `merge_gui_duplicate_nodes` | P08 | session_id*: string; tolerance*: number; units*: string |
 | `mesh_ops` | P08 | model*: string; operations*: array |
-| `model_info` | P01 | model*: string |
+| `model_info` | P01 | model*: string; keyword: union/ref; match: union/ref; fields: union/ref |
 | `move_elements_to_part` | P03, P08 | model*: string; element_type*: string; element_ids*: array; part_id*: integer |
 | `native_energy_postprocess` | Q12 | path*: string; units*: string; include_hourglass: boolean; include_external_work: boolean |
 | `native_postprocess_case` | I08 | path*: string; units*: string |
