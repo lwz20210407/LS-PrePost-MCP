@@ -91,6 +91,28 @@ def _open(Binout: type, file: Path) -> object:
     return reader
 
 
+def _state_rows(reader: object, location: tuple[str, ...], names: list[str]) -> list:
+    """Recognise a metadata-free LSDA series by its state directories and direct variables.
+
+    With metadata, lasso already lists the variables at the parent. Without it, lasso lists
+    d000001, d000002, ... instead. Directory names alone are insufficient: a real nested
+    branch could also have such a name. LSDA stores variable keys as bytes and folders as str.
+    """
+    if not names or not all(re.fullmatch(r"d[0-9]{6,}", key) for key in names):
+        return []
+    parent = reader.lsda_root
+    for key in location:
+        parent = parent.get(key)
+    if "metadata" in parent.children:
+        return []
+    rows = [parent.get(key).children for key in names]
+    if not any(b"time" in row for row in rows):
+        return []
+    if any(any(isinstance(key, str) for key in row) for row in rows):
+        raise ResultsError(f"{'/'.join(location)} mixes state variables with child directories")
+    return rows
+
+
 def _entries(reader: object) -> dict[str, tuple[str, ...]]:
     """Levels holding variables, by path: ``{"glstat": ("glstat",), "elout/shell": ("elout", "shell"),
     "bndout/velocity/nodes": (...)}``. lasso lists a level either as subdirectories or, when it
@@ -100,7 +122,7 @@ def _entries(reader: object) -> dict[str, tuple[str, ...]]:
     def walk(location: tuple[str, ...]) -> None:
         names = list(reader.read(*location))
         if names and "time" not in names and len(location) < MAX_DEPTH \
-                and isinstance(reader.read(*location, names[0]), list):
+                and not _state_rows(reader, location, names) and isinstance(reader.read(*location, names[0]), list):
             for name in names:
                 walk((*location, name))
         elif names:
@@ -154,6 +176,18 @@ def _rigid_body_ids(reader: object, time: np.ndarray, values: np.ndarray) -> np.
 
 def _piece(name: str, reader: object, location: tuple[str, ...], component: str) -> dict:
     names = reader.read(*location)
+    rows = _state_rows(reader, location, names)
+    if rows:
+        names = sorted({key.decode() for row in rows for key in row if isinstance(key, bytes)})
+        # lasso drops missing variables and independently sorts each series by its time.
+        # Equal lengths would not catch missing values and clocks in different states.
+        key = component.encode()
+        if any(b"time" not in row or row[b"time"].length != 1 or
+               (component in names and key not in row) for row in rows):
+            raise ResultsError(f"{'/'.join(location)} requires one time and {component!r} in every state")
+        identity = _identity(names)
+        if identity and not (location == ("rbdout",) and identity == ["ids"]):
+            raise ResultsError(f"{'/'.join(location)} has state-specific entity metadata without a fixed ID table")
     if component not in names:
         raise MissingComponentError(f"{'/'.join(location)} has no {component!r}; available: {sorted(names)}")
     if "time" not in names:
