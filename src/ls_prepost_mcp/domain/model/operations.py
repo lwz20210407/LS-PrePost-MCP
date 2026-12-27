@@ -38,7 +38,7 @@ from . import (
 )
 from ._identity import exact_integer, identity_sequence, part_filter
 from .deck import Change, KeywordDeck
-from .fields import FieldError, FieldSlot, is_free_format, stray_text
+from .fields import FieldError, FieldSlot, is_free_format, single_line, stray_text
 from .includes import identity
 from .layouts import FieldInfo
 from .schema import Unsupported
@@ -325,8 +325,9 @@ def _setup_op(deck: KeywordDeck, edit: dict) -> dict:
         result = (materials.add_hourglass(deck, params, **extra) if family == "hourglass"
                   else materials.KINDS[family](deck, edit["recipe"], params, **extra))
         return {"units": edit["units"], **result}
-    if not edit.get("units"):
+    if not isinstance(edit.get("units"), str) or not edit["units"].strip():
         raise FieldError("Declare the unit system of the values (units); nothing is converted")
+    single_line(edit["units"], "Boundary units")
     kind = edit["kind"]
     if kind not in loads.KINDS:
         raise FieldError(f"Unknown boundary kind {kind!r}; use one of {sorted(loads.KINDS)}")
