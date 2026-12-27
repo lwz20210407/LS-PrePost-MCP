@@ -133,6 +133,45 @@ def test_keyword_endpoint_owners_preserve_all_g04_and_q03_result_observations():
                                      scalars=4204, fields=14, comparisons=2854)
 
 
+def test_target_tools_replay_is_disjoint_and_preserves_result_rows_and_fields():
+    previous_path = EV / "g04-endpoint-replay/geometry-replay.json"
+    path = EV / "g04-target-replay/geometry-replay.json"
+    assert digest(path) == "43c314ca29f5e2f5ff34db1fd9c31ed67c4f1b6c5bcf5ba0e66202268b73cefd"
+    previous = json.loads(previous_path.read_bytes())
+    fresh = json.loads(path.read_bytes())
+    assert fresh["previous_sha256_lf"] == digest(previous_path)
+    assert fresh["tree"] == "e90a6ad1f8535cfe749e5d3370b72619a7e4952e"
+    assert fresh["measured_source"] == dict(
+        actual_git_head="6b5baf01ebd042d0d9962f0a6f2cb607f285869d", working_tree_dirty=False,
+        git_diff_sha256=hashlib.sha256(b"").hexdigest(),
+        source_snapshot_sha256="9dbae94e0fcf357a399e434f7f8f42916616eddd77be57ef7463f5b5c9434cbd",
+    )
+    assert fresh["source_file_count"] == 1096 and fresh["source_before_after_equal"]
+    for key in ("task", "native_executed", "solver_executed", "reader", "sources", "totals", "baseline_sha256_lf"):
+        assert fresh[key] == previous[key]
+    new, old = fresh["modules_sha256_lf"], previous["modules_sha256_lf"]
+    assert new.keys() == old.keys()
+    assert [k for k in old if old[k] != new[k]] == fresh["changed_sources"] == ["model_target_tools.py"]
+    for name, token in new.items():
+        assert digest(ROOT / "src/ls_prepost_mcp" / name) == token
+    historical = {uid for row in DATA["cases"] for uid in row["jobs"].values()}
+    historical.update(uid for row in DATA["cases"] for uid in row.get("q03", {}).get("jobs", {}).values())
+    for archive in (FILE.with_name("geometry-replay.json"), EV / "g03-result-surface/geometry-replay.json",
+                    previous_path):
+        replay = json.loads(archive.read_bytes())
+        historical.update(uid for row in replay["cases"] for run in row["runs"].values() for uid in run.values())
+    assert len(historical) == fresh["history_unique_jobs"] == 208
+    seen = set()
+    for row, prior in zip(fresh["cases"], previous["cases"], strict=True):
+        assert row == dict(prior, runs=row["runs"]) and set(row["runs"]) == {"full", "compact"}
+        for profile, jobs in row["runs"].items():
+            assert jobs.keys() == prior["runs"][profile].keys()
+            for uid in jobs.values():
+                assert len(uid) == 32 and bytes.fromhex(uid).hex() == uid and uid not in seen
+                seen.add(uid)
+    assert len(seen) == 52 and seen.isdisjoint(historical)
+
+
 def test_actual_query_examples_and_q03_counts():
     blocks = FILE.with_name("report.md").read_text(encoding="utf8").split("~~~json")[1:]
     full, compact = (json.loads(b.split("~~~")[0]) for b in blocks)
