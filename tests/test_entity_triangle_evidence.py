@@ -58,6 +58,18 @@ def test_triangle_host_record_has_current_portable_product_and_test_sources():
     changed = {"src/ls_prepost_mcp/core/contracts.py", "src/ls_prepost_mcp/domain/model/selectors.py"}
     current = _check_replay(predicate, scope, changed, "8efc07c5290709cfabffbe11b0b29e7fccf75ac0", 1143,
                             "1669a0fcb2cbe0920f6168fcc19581925b271e0d70bd0d6f9d7e634be4d6423a")
+    segment = DIRECTORY.parent / "g04-segment-scope"
+    raw = (segment / "evidence.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "d1711d88b0cac8a7cae2e56f2bed82f544bf5123cd09c62c085f31daf634506e"
+    changed = {
+        "src/ls_prepost_mcp/core/contracts.py",
+        "src/ls_prepost_mcp/domain/model/deck.py",
+        "src/ls_prepost_mcp/domain/model/geometry.py",
+        "src/ls_prepost_mcp/domain/model/operations.py",
+        "src/ls_prepost_mcp/domain/model/selectors.py",
+    }
+    current = _check_replay(segment, predicate, changed, "b946e7b515ffe656b47f4b25f36d8f148b241640", 1181,
+                            "56e84cec7e53f2d1d6753b0d173b2165d2ae8b1bf536475063dc1daefbe1212b")
     for group in ("product_source_identity", "test_source_identity"):
         for path, identity in current[group].items():
             raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
