@@ -17,6 +17,7 @@ from mcp.client.stdio import stdio_client
 
 from examples.workflows.engineering_request import ROOT, call, require
 from examples.workflows.macro_pick import digest
+from examples.workflows.paired_context import expected_context, identify_context
 from examples.workflows.selector_states import paired_mesh
 from ls_prepost_mcp.core.contracts import JobResult, Selector
 from ls_prepost_mcp.domain.model import KeywordDeck, geometry, quality
@@ -206,7 +207,7 @@ def history_value(job, work, info):
 
 
 async def run(model: Path, d3plot: Path, family, element_id, state, output: Path,
-              profile="compact", stored_point=None):
+              profile="compact", stored_point=None, with_context=False):
     require(profile in ("compact", "full") and family in ("solid", "shell"), "Unknown profile/family")
     require(all(type(v) is int and v > 0 for v in (element_id, state)), "Expected a positive ID and state")
     roots = tuple(Path(x) for x in os.getenv("LSPP_ALLOWED_ROOTS", "").split(os.pathsep) if x)
@@ -221,10 +222,14 @@ async def run(model: Path, d3plot: Path, family, element_id, state, output: Path
         sources = {f.path: f.original_sha256 for f in deck.files.values()}
         identity = plan_family(d3plot, guard).capture()
         fields = ["node_displacement", lb.FAMILIES[family][1], lb.FAMILIES[family][4]]
+        if with_context:
+            fields.append("part_internal_energy")
         with reading_family(d3plot, snapshot=identity):
             db, _ = selected_database(d3plot, [state], fields)
             arrays = {str(getattr(k, "value", k)): v for k, v in db.arrays.items()}
         info, ids, values = reference(deck, arrays, family, element_id, state, stored_point)
+        if with_context:
+            info["context"] = expected_context(deck, arrays, info)
     output.mkdir(parents=True, exist_ok=False)
     work = output / "work"
     env = dict(os.environ, LSPP_WORKSPACE=str(work), LSPP_TOOL_PROFILE=profile,
@@ -239,6 +244,8 @@ async def run(model: Path, d3plot: Path, family, element_id, state, output: Path
         await session.initialize()
         jobs["keyword"], _ = await identify(session, profile, model, "keyword", info)
         jobs["d3plot"], row = await identify(session, profile, d3plot, "d3plot", info)
+        if with_context:
+            jobs.update(await identify_context(session, profile, model, d3plot, info))
         common = dict(path=str(d3plot), units="as_stored", stored_point=stored_point, native_check=False)
         jobs["field"] = JobResult.model_validate(await call(
             session, profile, "extract_field", **common, family=family, quantity="stress",
@@ -279,6 +286,8 @@ if __name__ == "__main__":
     parser.add_argument("--element-id", type=int, required=True)
     parser.add_argument("--state", type=int, required=True)
     parser.add_argument("--stored-point", type=int)
+    parser.add_argument("--with-context", action="store_true",
+                        help="Also identify all corner displacements, their owners and the Part internal energy")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--profile", choices=["full", "compact"], default="compact")
     print(json.dumps(asyncio.run(run(**vars(parser.parse_args()))), indent=2, allow_nan=False))

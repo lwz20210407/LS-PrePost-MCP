@@ -230,3 +230,71 @@ def test_identify_explicit_source_and_sampling(monkeypatch, source, defect):
     else:
         job, row = flow.asyncio.run(call)
         assert job.status == "partial" and row["part_id"] == 900
+
+
+@pytest.mark.parametrize("change", [None, "missing", "bad_shape", "nonfinite", "bad_corner"])
+def test_paired_context_uses_ids_for_energy_and_motion(pair, change):
+    deck, arrays = pair
+    info, _, _ = reference(deck, arrays, "shell", 97, 9, 2)
+    arrays["part_internal_energy"] = np.array([[2.75]])
+    if change == "missing":
+        arrays.pop("part_internal_energy")
+    if change == "bad_shape":
+        arrays["part_internal_energy"] = np.array([[2.75, 3.]])
+    if change == "nonfinite":
+        arrays["part_internal_energy"][0, 0] = np.nan
+    if change == "bad_corner":
+        info["node_ids"][0] = 220
+    if change:
+        with pytest.raises(ValueError, match="energy|corner ownership"):
+            flow.expected_context(deck, arrays, info)
+        return
+    r = flow.expected_context(deck, arrays, info)
+    assert r["part"] == dict(part_id=17, material_id=48, section_id=32, internal_energy=2.75,
+                             node_count=4, element_counts={"solid": 0, "shell": 1},
+                             keyword_bounds=[[0, 0, 0], [2, 1, 0]], current_bounds=[[0, 0, 0], [3, 1, 0]])
+    assert [n["node_id"] for n in r["corner_nodes"]] == [11, 23, 35, 47]
+    assert [n["displacement_magnitude"] for n in r["corner_nodes"]] == [0., 1., 1., 0.]
+    assert all(n["part_ids"] == [17] and n["declared_material_ids"] == [48] for n in r["corner_nodes"])
+
+
+@pytest.mark.parametrize("change", [None, "time", "pid", "mid", "amount", "count", "bounds", "units", "title_only"])
+def test_paired_part_refuses_foreign_metadata_and_misassociated_values(monkeypatch, change):
+    from examples.workflows.paired_context import verify_rows
+
+    monkeypatch.setattr(flow.lb, "backend", lambda: "reader")
+    part = dict(part_id=17, material_id=48, section_id=32, internal_energy=2.75, node_count=4,
+                element_counts={"solid": 0, "shell": 1}, current_bounds=[[0, 0, 0], [3, 1, 0]])
+    info = {"context": dict(corner_nodes=[], part=part, state=9, time=0.25, units="as_stored")}
+    value = dict(quantity="internal_energy", state=9, time=0.25, backend="reader", units="as_stored", value=2.75)
+    row = dict(entity_id=17, entity_type="part", material_id=None, section_id=None, result=value, node_count=4,
+               element_counts=dict(solid=0, shell=1), bounds=[[0, 0, 0], [3, 1, 0]])
+    data = dict(source_kind="d3plot", entity_type="part", state=9, read_only=True, configuration="deformed",
+                validity="all", count=1, entities=[row], part_id_scope="stored_user_ids", state_time=0.25)
+    job = SimpleNamespace(operation="query_entities", status="partial", backend="reader", error=None,
+                          checks=[SimpleNamespace(name="input_bytes_unchanged", status="passed")],
+                          data=data, warnings=[
+                              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded",
+                              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+                          ])
+    if change is None:
+        verify_rows(job, info, "part", True)
+        return
+    if change == "time":
+        value["time"] = 0.5
+    if change == "pid":
+        row["entity_id"] = 1
+    if change == "mid":
+        row["material_id"] = 48
+    if change == "amount":
+        value["value"] = 1.75
+    if change == "count":
+        row["element_counts"]["shell"] = 2
+    if change == "bounds":
+        row["bounds"][1][0] = 2
+    if change == "units":
+        value["units"] = "J"
+    if change == "title_only":
+        data["part_id_scope"] = "unconfirmed_title_ids"
+    with pytest.raises(ValueError, match="context|user ID|ownership"):
+        verify_rows(job, info, "part", True)
