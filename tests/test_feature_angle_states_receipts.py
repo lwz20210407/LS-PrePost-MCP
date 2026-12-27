@@ -5,7 +5,12 @@ import json
 import re
 from pathlib import Path
 
-from tests.g03_part_scope_checks import check_feature_pairs, check_pairs, check_part_pairs
+from tests.g03_part_scope_checks import (
+    check_feature_pairs,
+    check_pairs,
+    check_part_pairs,
+    check_segment_pairs,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
@@ -73,9 +78,14 @@ def test_same_three_result_families_and_measured_code():
     assert feature_states.isdisjoint(feature_surface)
     jobs.extend(feature_states | feature_surface)
     assert len(set(jobs)) == len(jobs) == 4 * (62 + 56)
+    _, segment_states = check_segment_pairs("states")
+    _, segment_surface = check_segment_pairs("surface")
+    assert segment_states.isdisjoint(segment_surface)
+    jobs.extend(segment_states | segment_surface)
+    assert len(set(jobs)) == len(jobs) == 5 * (62 + 56)
     assert new_surface_jobs.isdisjoint(new_state_jobs)
     assert (new_state_jobs | new_surface_jobs).isdisjoint(jobs)
-    assert len(set(jobs) | new_state_jobs | new_surface_jobs) == 5 * (62 + 56)
+    assert len(set(jobs) | new_state_jobs | new_surface_jobs) == 6 * (62 + 56)
 
 
 def test_dual_profile_histories_and_part_fields_remain_bound_to_deformed_ids():
