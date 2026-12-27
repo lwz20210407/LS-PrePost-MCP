@@ -1,9 +1,12 @@
 """Declarative typed workflows and session/native command recordings."""
 
+import hashlib
 import json
 import os
 import re
+import stat
 import uuid
+from contextlib import contextmanager
 from pathlib import Path
 
 from .automation.recorded_recipes import RecordingRecipeTools
@@ -16,6 +19,96 @@ from .outcomes import describe_outcome, normalize_outcome, result_value
 from .sessions import alive, process_identity
 from .workflow_checks import POLICIES, evaluate_gate, validate_checks
 from .workflow_runtime import compile_workflow, operation_route
+
+
+@contextmanager
+def _recording_log(path):
+    """Read a stable, private session log or leave the active recording available for retry."""
+    try:
+        before = path.lstat()
+    except FileNotFoundError:
+        yield None
+        return
+    if (not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or
+            getattr(before, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)):
+        raise ValueError("Recording requires a regular, unlinked session log")
+    with path.open("rb") as stream:
+        if not os.path.samestat(before, os.fstat(stream.fileno())):
+            raise ValueError("Native command log changed before reading; retry recording request")
+        yield stream, before
+        after = path.lstat()
+        if (not os.path.samestat(before, after) or before.st_size != after.st_size or
+                before.st_mtime_ns != after.st_mtime_ns or after.st_nlink != 1):
+            raise ValueError("Native command log changed while reading; retry recording request")
+
+
+def _recording_prefix(stream, size):
+    digest = hashlib.sha256()
+    remaining, chunk = size, b""
+    while remaining:
+        chunk = stream.read(min(remaining, 64 * 1024))
+        if not chunk:
+            raise ValueError("Native command log shortened while reading; retry recording request")
+        digest.update(chunk)
+        remaining -= len(chunk)
+    boundary = not size or chunk.endswith((b"\r", b"\n")) or (size == 3 and chunk == b"\xef\xbb\xbf")
+    return digest.hexdigest(), boundary
+
+
+def _recording_baseline(path):
+    with _recording_log(path) as opened:
+        if opened is None:
+            return None, None
+        stream, info = opened
+        digest, _ = _recording_prefix(stream, info.st_size)
+        return info.st_size, dict(device=str(info.st_dev), inode=str(info.st_ino), sha256=digest)
+
+
+def _recording_bytes(path, record, reasons):
+    def issue(code, message):
+        reasons.append(dict(native_issue=code, reason=message))
+
+    offset, baseline = record["native_offset"], record.get("native_baseline")
+    if offset is not None and (type(offset) is not int or offset < 0):
+        raise ValueError("Invalid recording byte offset")
+    boundary = True
+    with _recording_log(path) as opened:
+        if opened is None:
+            if offset is None:
+                return b"", "absent"
+            issue("missing", "The recorded native log is no longer present")
+            return b"", "missing"
+        stream, info = opened
+        # A changed log cannot safely be sliced at the original offset. Retain all available
+        # bytes for review and block managed workflow replay, including for legacy offsets.
+        scope = "current_file"
+        if offset is None:
+            scope = "created"
+        elif baseline is None:
+            issue("legacy_offset", "The original native log identity is unavailable")
+        elif (str(info.st_dev), str(info.st_ino)) != (baseline["device"], baseline["inode"]):
+            issue("replaced", "A different native log replaced the original file")
+        elif info.st_size < offset:
+            issue("truncated", "The native log is shorter than its original byte offset")
+        else:
+            digest, boundary = _recording_prefix(stream, offset)
+            if digest != baseline["sha256"]:
+                issue("prefix_changed", "The existing native log prefix was rewritten")
+                stream.seek(0)
+            else:
+                scope = "append"
+        raw = stream.read()
+    if scope == "append" and raw and not boundary and not raw.startswith((b"\r", b"\n")):
+        issue("split_command", "Recording began in the middle of a native command")
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        position = len(raw) - len(exc.object) + exc.start
+        issue("invalid_utf8", f"Native recording is not valid UTF-8 at byte {position}")
+    else:
+        if re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\x85\u2028\u2029]", text):
+            issue("control_character", "Native recording contains an unsupported control character")
+    return raw, scope
 
 
 def validate_steps(steps):
@@ -430,18 +523,22 @@ class WorkflowTools(RecordingRecipeTools):
         journal = root / "journal.jsonl"
         with manager.lock(session_id):
             meta = manager.read(session_id)
+            if meta.get("recording"):
+                raise ValueError("Recording is already active")
+            offset, baseline = _recording_baseline(native)
             record = dict(
                 id=uuid.uuid4().hex,
                 started_at=now(),
                 initial_model=initial,
                 initial_file_type=initial_type,
                 initial_expected_empty=initial_expected_empty,
-                native_offset=native.stat().st_size if native.exists() else None,
+                native_offset=offset,
+                native_baseline=baseline,
                 journal_offset=journal.stat().st_size if journal.exists() else 0,
             )
             meta["recording"] = record
             manager.save(session_id, meta)
-        return dict(session_id=session_id, recording=record, native_available=native.exists())
+        return dict(session_id=session_id, recording=record, native_available=offset is not None)
 
     def stop_session_recording(self, session_id: str) -> dict:
         """Finish a recording, preserving resolved workflow gates and raw cfile. Failed/interrupted records return needs_review and cannot replay. A still-running recorded workflow must finish first."""
@@ -466,7 +563,6 @@ class WorkflowTools(RecordingRecipeTools):
                 )
             root = manager.directory(session_id)
             directory = root / "recordings" / record["id"]
-            directory.mkdir(parents=True)
             journal = root / "journal.jsonl"
             entries = []
             if journal.exists():
@@ -534,15 +630,11 @@ class WorkflowTools(RecordingRecipeTools):
                 requires_gui_session=True,
                 recording_scope="managed_GUI_operations_and_typed_workflow_steps; manual GUI edits retained only in raw cfile",
             )
+            raw, capture = _recording_bytes(root / "lspost.cfile", record, review_reasons)
             if review_reasons:
                 workflow["unrecognized_commands"] = review_reasons
+            directory.mkdir(parents=True)
             atomic_json(directory / "workflow.json", workflow)
-            native = root / "lspost.cfile"
-            raw = b""
-            if record["native_offset"] is not None and native.exists():
-                with native.open("rb") as f:
-                    f.seek(record["native_offset"])
-                    raw = f.read()
             (directory / "native.cfile").write_bytes(raw)
             meta["recording"] = None
             manager.save(session_id, meta)
@@ -552,6 +644,8 @@ class WorkflowTools(RecordingRecipeTools):
                 recording_id=record["id"],
                 managed_steps=len(steps),
                 native_bytes=len(raw),
+                native_capture=capture,
+                native_sha256=hashlib.sha256(raw).hexdigest(),
                 workflow=str(directory / "workflow.json"),
                 raw_commands=str(directory / "native.cfile"),
                 raw_replay_status="Requires command import/review; managed recipe does not claim capture of arbitrary GUI semantics",
