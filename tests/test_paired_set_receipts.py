@@ -13,8 +13,10 @@ PROJECT = Path(__file__).resolve().parents[1]
 EV = PROJECT / "docs/decisions/evidence"
 OBS = EV / "g03-paired-sets/observations.json"
 DATA = json.loads(OBS.read_bytes())
-CURRENT = EV / "g03-paired-audit/observations.json"
-REPLAY = json.loads(CURRENT.read_bytes())
+AUDIT = EV / "g03-paired-audit/observations.json"
+REPLAY = json.loads(AUDIT.read_bytes())
+CURRENT = EV / "g03-paired-physical/observations.json"
+PHYSICAL = json.loads(CURRENT.read_bytes())
 SELECTOR_PATH = EV / "g03-paired-selector/observations.json"
 SELECTOR = json.loads(SELECTOR_PATH.read_bytes())
 SOURCE = "src/ls_prepost_mcp/"
@@ -43,12 +45,21 @@ def test_bolt_set_pair_provenance_and_all_107_input_digests():
         "domain/model/node_sets.py", "domain/model/geometry.py", "domain/model/_identity.py",
         "domain/results/lasso_backend.py", "domain/results/family.py", "result_entities.py", "core/contracts.py",
     )}
-    assert sha(CURRENT.read_bytes().replace(b"\r\n", b"\n")) == "c4b08db197d0596e63c625b0f3a8bbc7bed596aab41a320bdf77d44a316901eb"
+    assert sha(AUDIT.read_bytes().replace(b"\r\n", b"\n")) == "c4b08db197d0596e63c625b0f3a8bbc7bed596aab41a320bdf77d44a316901eb"
     assert REPLAY["source"] == dict(
         head="b01da85d37537780e38dd9ed6b0ebbef50b1a003", tree="b6c8b9bf9fcf1ba85445f0dd9cf2046b42ec1f77",
         snapshot="e8a4f69b9a48e6a93efd3c418a75587a222155c2be985eaf2e379cc3020b6938", count=1254,
     )
-    assert REPLAY["files_lf"] == {n: sha((PROJECT / n).read_bytes().replace(b"\r\n", b"\n")) for n in names}
+    assert sha(CURRENT.read_bytes().replace(b"\r\n", b"\n")) == "17a898050376a8fd3fa55ebc5d2303c790fd815af090ba0186e71f1a5b56e11a"
+    assert PHYSICAL["source"] == dict(
+        head="2b639fafde8049342b796d389fd52a68b3f0bb22", tree="13c19bc59e7451af88adbbf41e32613264735bd2",
+        snapshot="0739c7e7ba92ab87e4c6d74f9044574826856cd4af6dec6ecbdaa9c10ce1c62d", count=1277,
+    )
+    assert PHYSICAL["files_lf"] == {n: sha((PROJECT / n).read_bytes().replace(b"\r\n", b"\n")) for n in names}
+    assert set(REPLAY["files_lf"]) == names
+    assert {n for n in names if PHYSICAL["files_lf"][n] != REPLAY["files_lf"][n]} == {
+        SOURCE + "model_target_tools.py", SOURCE + "domain/results/lasso_backend.py"
+    }
     assert sha(SELECTOR_PATH.read_bytes().replace(b"\r\n", b"\n")) == "1aea3d4d10677e5dd241f5a483c3dad44af341bacbb8ef62747c55c362f3adf6"
     assert SELECTOR["source"] == dict(
         head="e2d2d955d80acf9cccbd96d9871aa30ef209c9cc", tree="576dbf519536ddabd1978c8104509c5c2a1095e9",
@@ -79,7 +90,8 @@ def test_bolt_set_pair_provenance_and_all_107_input_digests():
         results = bolt["result_family_sha256"]
         assert len(results) == src["result_files"] == 103
         assert DATA["result_sha256"] == token(results)
-        assert DATA["inputs"] == SELECTOR["inputs"] == REPLAY["inputs"] == token({**src["keyword_sha256"], **results})
+        assert DATA["inputs"] == SELECTOR["inputs"] == REPLAY["inputs"] == PHYSICAL["inputs"]
+        assert PHYSICAL["inputs"] == token({**src["keyword_sha256"], **results})
 
 
 def test_explicit_pairs_preserve_the_prior_failure_and_reject_four_distinct_wrong_meshes():
@@ -153,7 +165,7 @@ def test_state_intersection_moves_all_seventeen_nodes_without_certifying_materia
             assert any("material/section" in value for value in first["warnings"])
 
 
-@pytest.mark.parametrize("capture", [SELECTOR, REPLAY], ids=["selector", "audit"])
+@pytest.mark.parametrize("capture", [SELECTOR, REPLAY, PHYSICAL], ids=["selector", "audit", "physical"])
 def test_paired_set_replay_renews_all_requests_without_changing_a_result_or_pilot(capture):
     assert DATA.keys() == capture.keys()
     assert {k for k in DATA if DATA[k] != capture[k]} == {"source", "files_lf", "requests"}
@@ -168,7 +180,7 @@ def test_paired_set_replay_renews_all_requests_without_changing_a_result_or_pilo
             assert re.fullmatch("[a-f0-9]{64}", after[k])
     for k in fresh:
         assert len({item[k] for item in first + second}) == 44
-        assert len({item[k] for group in (DATA, SELECTOR, REPLAY) for item in group["requests"]}) == 66
+        assert len({item[k] for group in (DATA, SELECTOR, REPLAY, PHYSICAL) for item in group["requests"]}) == 88
     pilot_jobs = {r["job"] for r in DATA["pilot"]["cases"] if "job" in r}
     assert len(pilot_jobs) == 4 and pilot_jobs.isdisjoint(item["job"] for item in second)
 
@@ -179,7 +191,7 @@ def test_paired_set_all_source_commits_match_the_public_records():
 
     if not (PROJECT / ".git").exists() or git("rev-parse", "--is-shallow-repository").strip() == b"true":
         pytest.skip("The historical Git trees require a full checkout")
-    for capture in (DATA, SELECTOR, REPLAY):
+    for capture in (DATA, SELECTOR, REPLAY, PHYSICAL):
         source = capture["source"]
         assert git("rev-parse", source["head"] + "^{tree}").decode().strip() == source["tree"]
         names = list(capture["files_lf"])
