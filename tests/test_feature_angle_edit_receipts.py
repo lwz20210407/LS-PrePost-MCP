@@ -179,7 +179,7 @@ def test_set_inventory_change_replays_same_picks_and_preserves_all_previous_jobs
     assert modules.keys() == old.keys() and len(modules) == 18
     assert [k for k in old if old[k] != modules[k]] == fresh["changed_sources"] == [
         "src/ls_prepost_mcp/domain/model/operations.py"]
-    latest = json.loads((EV / "g03-feature-angle-edit-part-scope/observations.json").read_bytes())
+    latest = json.loads((EV / "g03-feature-predicate-edit/observations.json").read_bytes())
     for name in modules:
         assert lf(ROOT / name) == latest["modules_sha256_lf"][name]
     history = {uid for path in (PREVIOUS, IDENTITY, EDIT, old_file) for row in json.loads(path.read_bytes())["cases"]
@@ -287,11 +287,11 @@ def test_two_independent_profiles_keep_reference_pick_warnings_and_reject_empty_
 
 
 def test_part_scoped_queries_and_edits_bind_fresh_selections_and_checked_modules():
-    from tests.g03_part_scope_checks import SOURCE, check_pairs
+    from tests.g03_part_scope_checks import FEATURE, FEATURE_SOURCE, SOURCE, check_pairs, check_part_pairs
 
     new = EV / "g03-feature-angle-edit-part-scope/observations.json"
     prior = EV / "g03-feature-angle-edit-sets/observations.json"
-    state, selected = check_pairs("states")
+    state, selected = check_part_pairs("states")
     assert lf(new) == "3467c4255e9af081c795573bef0c54b14f0f71802c24a2e99e79a4ac2e047b31"
     latest = json.loads(new.read_bytes())
     last = json.loads(prior.read_bytes())
@@ -311,7 +311,6 @@ def test_part_scoped_queries_and_edits_bind_fresh_selections_and_checked_modules
         "src/ls_prepost_mcp/domain/model/operations.py", "src/ls_prepost_mcp/domain/model/selectors.py",
         "src/ls_prepost_mcp/entity_query.py"]
     for name, token in modules.items():
-        assert lf(ROOT / name) == token
         if name in state["modules_sha256_lf"]:
             assert token == state["modules_sha256_lf"][name]
     archives = (PREVIOUS, IDENTITY, EDIT, EV / "g03-feature-angle-edit-targets/observations.json", prior)
@@ -319,6 +318,36 @@ def test_part_scoped_queries_and_edits_bind_fresh_selections_and_checked_modules
                 for run in row["runs"].values() for uid in run.get("jobs", {}).values()}
     old_jobs.update(j["job_id"] for j in last["failed_probe"]["jobs"].values())
     assert len(old_jobs) == 203
+    past = _check_edit_jobs(latest, last, state, selected | old_jobs)
+    assert len(past | old_jobs) == 243
+
+    active = EV / "g03-feature-predicate-edit/observations.json"
+    assert lf(active) == "1d8ccf7c75a7e89d75b7dd98966a1ccaf023c6c1a4a887326bdbf3ad0c63328a"
+    new_states, new_selected = check_pairs("states")
+    fresh = json.loads(active.read_bytes())
+    assert fresh["schema"] == 7 and fresh["tree"] == new_states["tree"]
+    assert fresh["previous_observations_sha256_lf"] == lf(new)
+    assert fresh["previous_report_sha256_lf"] == lf(new.with_name("report.md"))
+    assert fresh["report_sha256_lf"] == lf(active.with_name("report.md"))
+    assert fresh["source_before_after_equal"] and fresh["source_file_count"] == 1143
+    assert fresh["measured_source"] == FEATURE_SOURCE
+    assert fresh["selection_manifest_sha256_lf"] == lf(FEATURE / "states.json")
+    for key in ("task", "native_executed", "solver_executed", "failed_probe", "job_count", "node_set",
+                "shell_set", "translate", "tolerance", "changed_coordinate_rows"):
+        assert fresh[key] == latest[key]
+    current = fresh["modules_sha256_lf"]
+    assert current.keys() == modules.keys()
+    assert sorted(k for k in modules if modules[k] != current[k]) == fresh["changed_sources"] == [
+        "src/ls_prepost_mcp/domain/model/selectors.py", "src/ls_prepost_mcp/result_entities.py"]
+    for name, token in current.items():
+        assert lf(ROOT / name) == token
+        if name in new_states["modules_sha256_lf"]:
+            assert token == new_states["modules_sha256_lf"][name]
+    direct = {row["job"] for row in json.loads((FEATURE / "direct.json").read_bytes())["rows"]}
+    _check_edit_jobs(fresh, latest, new_states, selected | old_jobs | past | new_selected | direct)
+
+
+def _check_edit_jobs(latest, last, state, used_jobs):
     jobs, summaries, contracts = set(), set(), set()
     for row, before, selection in zip(latest["cases"], last["cases"], state["cases"], strict=True):
         assert row == dict(before, runs=row["runs"]) and row["tag"] == selection["tag"]
@@ -341,7 +370,8 @@ def test_part_scoped_queries_and_edits_bind_fresh_selections_and_checked_modules
                 assert re.fullmatch("[0-9a-f]{32}", uid) and uid not in jobs
                 jobs.add(uid)
     assert len(summaries) == 12 and len(contracts) == 10
-    assert len(jobs) == 40 and jobs.isdisjoint(selected | old_jobs)
+    assert len(jobs) == 40 and jobs.isdisjoint(used_jobs)
+    return jobs
 
 
 def test_hat_probe_remains_separate_from_the_checked_replay():

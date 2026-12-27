@@ -1,0 +1,1340 @@
+{
+  "schema": 3,
+  "source_file_count": 1143,
+  "previous_sha256_lf": "51bbad5ff04abf73a79bc7d9e93e0a2351793b26d114832b71ed291e30f8f9de",
+  "task": "G03",
+  "native_executed": false,
+  "tree": "1ef73e38d2ba8f022492ed380d505181f08f9c09",
+  "modules_sha256_lf": {
+    "examples/workflows/feature_angle.py": "33b458a29d94e34303b4d7f9dd4e605729835427ef488c6cab6bad9981aa27e1",
+    "examples/workflows/feature_angle_states.py": "7e3725f751abb7d1c90826961ab3e5e475fc9a458104aa555d8b5ac39241bfd6",
+    "examples/workflows/selector_states.py": "5568d8f986d06b0ac4572aef7964d84ed1dd9ebdb03f0591cfda4c5115c80d53",
+    "src/ls_prepost_mcp/embedded.py": "393209842059ee070c84682019b382b881022f4c6eba95012cf0353c82d4a593",
+    "src/ls_prepost_mcp/result_entities.py": "f972a271fea9e13fe72acc18e315ed49bf7c121394270a5b5fd4ae441ca8d345",
+    "src/ls_prepost_mcp/entity_query.py": "a566ee1ffa2865d81a5d71711b9751293d27eb155b7e59467a579b56a7a08138",
+    "src/ls_prepost_mcp/domain/model/selectors.py": "bfcdb21e9a2350f72f75a85275b7b36aa6c4d648331cf0cfa12739b68389fb2f"
+  },
+  "measured_source": {
+    "actual_git_head": "8efc07c5290709cfabffbe11b0b29e7fccf75ac0",
+    "source_snapshot_sha256": "1669a0fcb2cbe0920f6168fcc19581925b271e0d70bd0d6f9d7e634be4d6423a",
+    "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "working_tree_dirty": false
+  },
+  "paired_manifest_sha256_lf": "f5d0920750ce593c5305b8a280cd5525e20e5e700ddccf2cccee48bbbc9734fa",
+  "sources": {
+    "Bolt_B_Explicit": {
+      "source": "https://github.com/9AE52/editOpeniGame/tree/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit",
+      "model": "mainboltbexpl.k",
+      "keyword_sha256": {
+        "mainboltbexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+        "includes.k": "d768a210f0dae2182eb4fe0ff58df9ff45d8f87a14ac23ad5bb52634cb958de8",
+        "bolted_connection_b.k": "bf4a1d170c679d151964725e5e9433b225dc65b40bd74cb13d54b521bb0a5359",
+        "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f"
+      },
+      "result_files": 103,
+      "result_family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "raw_mismatch_nodes": 0,
+      "raw_max_abs_difference": 0.0,
+      "reference_dtype": "float32",
+      "aligned_max_abs_difference": 0.0,
+      "max_last_state_motion": 8.925534680748342
+    },
+    "PILLARS": {
+      "source": "https://github.com/jascott4427/PILLARS-LSDyna/tree/d1533914f3fe10b3427059f73665adc4996a201c/pillars_v2_airbag_open/keyfiles/100/30",
+      "model": "open_airbag_v136.k",
+      "keyword_sha256": {
+        "open_airbag_v136.k": "edfc35582bce8349c738a68fa9fe573b33e06a68bbe34fa4102c4b48dc8f423a"
+      },
+      "result_files": 2,
+      "result_family_sha256": "935c4131f8f8854a7e955825fa3daab3bc450d6ab0a3541fe0122a8a64f221bd",
+      "raw_mismatch_nodes": 0,
+      "raw_max_abs_difference": 0.0,
+      "reference_dtype": "float64",
+      "aligned_max_abs_difference": 0.0,
+      "max_last_state_motion": 0.0
+    },
+    "HAT": {
+      "source": "https://github.com/Renumics/mesh2vec/tree/4b4b95ea465ea33a853728947fb34d374f5181e9/data/hat",
+      "model": "Hatprofile.k",
+      "keyword_sha256": {
+        "Hatprofile.k": "404c961080c709a56edb026b3526aa4ca04a8c0ba416a8d8c2112d405ef422e5"
+      },
+      "result_files": 2,
+      "result_family_sha256": "226b124848dac591ebc75d0640c87736ad6f6509016f81e0035cfa931340068d",
+      "raw_mismatch_nodes": 3952,
+      "raw_max_abs_difference": 30.000003814697266,
+      "reference_dtype": "float32",
+      "moved_part": 9,
+      "translation": [
+        0,
+        0,
+        30
+      ],
+      "original_plot_name": "HAT.d3plot",
+      "aligned_max_abs_difference": 0.0,
+      "max_last_state_motion": 31.084864854812622
+    }
+  },
+  "cases": [
+    {
+      "tag": "bolt",
+      "case": "Bolt_B_Explicit",
+      "state": 102,
+      "state_count": 102,
+      "time": 5.00006628036499,
+      "part_ids": [
+        20
+      ],
+      "seed_id": 200000,
+      "feature_angle_degrees": 2.0,
+      "centroid_box": null,
+      "scope_count": 556,
+      "frames": {
+        "reference": {
+          "grown": {
+            "count": 556,
+            "sha256": "0d5124a96770cdd71bf06b6e9ada82acd32a7e5dc0e43f02fb16f2fda7f1d2de",
+            "ids": null
+          },
+          "edges": {
+            "free": 122,
+            "part_cut": 0,
+            "angle_cut": 0,
+            "interior": 1051,
+            "inconsistent_interior_winding": 0
+          },
+          "shells": {
+            "count": 556,
+            "sha256": "0d5124a96770cdd71bf06b6e9ada82acd32a7e5dc0e43f02fb16f2fda7f1d2de",
+            "ids": null
+          },
+          "nodes": {
+            "count": 617,
+            "sha256": "1bc76e8c9f8c987620eae66f9afa47434e78bb8df01e725c04af0ed6c52bf7d1",
+            "ids": null
+          },
+          "triangles": 0,
+          "unrestricted_grown": 556
+        },
+        "deformed": {
+          "grown": {
+            "count": 24,
+            "sha256": "4234d5edde4de0f5a800dabd3b4a09d5e0ebab5fe754e246552692ce29559b9c",
+            "ids": [
+              200000,
+              200001,
+              200002,
+              200003,
+              200004,
+              200005,
+              200006,
+              200007,
+              200008,
+              200009,
+              200010,
+              200011,
+              200012,
+              200013,
+              200014,
+              200015,
+              200016,
+              200017,
+              200018,
+              200019,
+              200332,
+              200341,
+              200357,
+              200360
+            ]
+          },
+          "edges": {
+            "free": 20,
+            "part_cut": 0,
+            "angle_cut": 22,
+            "interior": 27,
+            "inconsistent_interior_winding": 0
+          },
+          "shells": {
+            "count": 24,
+            "sha256": "4234d5edde4de0f5a800dabd3b4a09d5e0ebab5fe754e246552692ce29559b9c",
+            "ids": [
+              200000,
+              200001,
+              200002,
+              200003,
+              200004,
+              200005,
+              200006,
+              200007,
+              200008,
+              200009,
+              200010,
+              200011,
+              200012,
+              200013,
+              200014,
+              200015,
+              200016,
+              200017,
+              200018,
+              200019,
+              200332,
+              200341,
+              200357,
+              200360
+            ]
+          },
+          "nodes": {
+            "count": 45,
+            "sha256": "288a29d972fac21969ad03bf7e888402b7c50d115cf903cd38e2ee3dee09ec9b",
+            "ids": [
+              200000,
+              200002,
+              200003,
+              200004,
+              200005,
+              200006,
+              200007,
+              200008,
+              200009,
+              200010,
+              200011,
+              200012,
+              200013,
+              200014,
+              200015,
+              200016,
+              200017,
+              200018,
+              200019,
+              200020,
+              200021,
+              200022,
+              200023,
+              200024,
+              200025,
+              200026,
+              200027,
+              200028,
+              200029,
+              200030,
+              200031,
+              200032,
+              200139,
+              200146,
+              200147,
+              200274,
+              200313,
+              200314,
+              200374,
+              200379,
+              200393,
+              200396,
+              200436,
+              200472,
+              200561
+            ]
+          },
+          "triangles": 0,
+          "unrestricted_grown": 24
+        }
+      },
+      "warnings": {
+        "keyword": [
+          "Ownership/bounds omit unsupported element connectivity"
+        ],
+        "reference": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ],
+        "deformed": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ]
+      },
+      "field": {
+        "quantity": "sxx",
+        "stored_point": 2,
+        "slots": 3,
+        "scope_rows": 556,
+        "scope_sha256": "f5d14bf30e70e23c9cf6410549db800ab1db0c5e7e9ad441fef696438a7b0246",
+        "selected_rows": 24,
+        "first": {
+          "shell_id": 200000,
+          "part_id": 20,
+          "value": 0.30373892188072205,
+          "alive": true
+        },
+        "csv_sha256": "4d5f6a4801be8a78b2abfcb21f1017848590228c2ceb55abf63cbf5b5e98212c"
+      },
+      "history": {
+        "quantity": "displacement_z",
+        "samples": 4590,
+        "curves": 45,
+        "csv_sha256": "e4586356f8d382b60a3b1f2a91fcbc00394e9e8c0abc683799213d858dd2013e"
+      },
+      "runs": {
+        "full": {
+          "keyword": "2cab00b596e24ace85b1ab0ff9c2259b",
+          "reference": "7307295d71d0443a92677d89179e15dc",
+          "deformed": "55d1056460024183bb38a99caa2ddc23",
+          "field": "2cf21c16e5274a2faf3cef7a29122b58",
+          "history": "709339c8553c4b9bbdfc2bceae7e7c3c"
+        },
+        "compact": {
+          "keyword": "f1abc1e6eb1a4b349b8205c4d88333ba",
+          "reference": "12794a8ff4ee46bfad8d54e139b5140e",
+          "deformed": "5154fed0c1014b1ba6b551d69c0be972",
+          "field": "88c27b2f06674c01a9844c12a545842e",
+          "history": "585cd62cd5b64c99be73ced52cb89c51"
+        }
+      }
+    },
+    {
+      "tag": "tight",
+      "case": "Bolt_B_Explicit",
+      "state": 102,
+      "state_count": 102,
+      "time": 5.00006628036499,
+      "part_ids": [
+        20
+      ],
+      "seed_id": 200000,
+      "feature_angle_degrees": 2.0,
+      "centroid_box": [
+        8.5,
+        -3.1,
+        -5.1,
+        8.8,
+        -2.8,
+        -4.7
+      ],
+      "scope_count": 556,
+      "frames": {
+        "reference": {
+          "grown": {
+            "count": 556,
+            "sha256": "0d5124a96770cdd71bf06b6e9ada82acd32a7e5dc0e43f02fb16f2fda7f1d2de",
+            "ids": null
+          },
+          "edges": {
+            "free": 122,
+            "part_cut": 0,
+            "angle_cut": 0,
+            "interior": 1051,
+            "inconsistent_interior_winding": 0
+          },
+          "shells": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "ids": []
+          },
+          "nodes": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "ids": []
+          },
+          "triangles": 0,
+          "unrestricted_grown": 556
+        },
+        "deformed": {
+          "grown": {
+            "count": 24,
+            "sha256": "4234d5edde4de0f5a800dabd3b4a09d5e0ebab5fe754e246552692ce29559b9c",
+            "ids": [
+              200000,
+              200001,
+              200002,
+              200003,
+              200004,
+              200005,
+              200006,
+              200007,
+              200008,
+              200009,
+              200010,
+              200011,
+              200012,
+              200013,
+              200014,
+              200015,
+              200016,
+              200017,
+              200018,
+              200019,
+              200332,
+              200341,
+              200357,
+              200360
+            ]
+          },
+          "edges": {
+            "free": 20,
+            "part_cut": 0,
+            "angle_cut": 22,
+            "interior": 27,
+            "inconsistent_interior_winding": 0
+          },
+          "shells": {
+            "count": 1,
+            "sha256": "153b32ca40094bdc7a6b8d2b5076d860f30f009bd8ac13c8a2e5bcf223e2194b",
+            "ids": [
+              200000
+            ]
+          },
+          "nodes": {
+            "count": 4,
+            "sha256": "70ce18cf2ee0e9e731f2d6f90fbf098e525f408161e0fb993a8fa37026b4f566",
+            "ids": [
+              200002,
+              200003,
+              200004,
+              200006
+            ]
+          },
+          "triangles": 0,
+          "unrestricted_grown": 24
+        }
+      },
+      "warnings": {
+        "keyword": [
+          "Ownership/bounds omit unsupported element connectivity"
+        ],
+        "reference": [
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ],
+        "deformed": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ]
+      },
+      "field": {
+        "quantity": "sxx",
+        "stored_point": 2,
+        "slots": 3,
+        "scope_rows": 556,
+        "scope_sha256": "f5d14bf30e70e23c9cf6410549db800ab1db0c5e7e9ad441fef696438a7b0246",
+        "selected_rows": 1,
+        "first": {
+          "shell_id": 200000,
+          "part_id": 20,
+          "value": 0.30373892188072205,
+          "alive": true
+        },
+        "csv_sha256": "a24faa56fac24dfed1c07a9774d06ca3b0d710fde0ba591566cc96b597d3e4fb"
+      },
+      "history": {
+        "quantity": "displacement_z",
+        "samples": 408,
+        "curves": 4,
+        "csv_sha256": "174336c6c0f95c85a0f92479000373b934507aa86586a132dec676d0d86f96ae"
+      },
+      "runs": {
+        "full": {
+          "keyword": "fd11c9e8427244439f6df1e5812f2875",
+          "reference": "49bb5b9a833a438bb402cb4ce157d7a6",
+          "deformed": "e994ed8e87ce4286bbefa669af4262e5",
+          "field": "3665911d47734450bd221e951bc35b4d",
+          "history": "6ed84a0a24724831870edeb771a7d258"
+        },
+        "compact": {
+          "keyword": "8cf9a4ead3714c3ab9294d48dd609a16",
+          "reference": "2fe30c0782eb44b3b48d2ba62aef017e",
+          "deformed": "b70d80b88db34b759a04f78fd50e0438",
+          "field": "02aa56b0b7bc40bbb09c1ef2f3f2e6e6",
+          "history": "942f4706f6344a0e8ffcbf93e9143b97"
+        }
+      }
+    },
+    {
+      "tag": "empty",
+      "case": "Bolt_B_Explicit",
+      "state": 102,
+      "state_count": 102,
+      "time": 5.00006628036499,
+      "part_ids": [
+        20
+      ],
+      "seed_id": 200000,
+      "feature_angle_degrees": 2.0,
+      "centroid_box": [
+        4.5,
+        -0.1,
+        -5.2,
+        4.8,
+        0.1,
+        -5.0
+      ],
+      "scope_count": 556,
+      "frames": {
+        "reference": {
+          "grown": {
+            "count": 556,
+            "sha256": "0d5124a96770cdd71bf06b6e9ada82acd32a7e5dc0e43f02fb16f2fda7f1d2de",
+            "ids": null
+          },
+          "edges": {
+            "free": 122,
+            "part_cut": 0,
+            "angle_cut": 0,
+            "interior": 1051,
+            "inconsistent_interior_winding": 0
+          },
+          "shells": {
+            "count": 1,
+            "sha256": "153b32ca40094bdc7a6b8d2b5076d860f30f009bd8ac13c8a2e5bcf223e2194b",
+            "ids": [
+              200000
+            ]
+          },
+          "nodes": {
+            "count": 4,
+            "sha256": "70ce18cf2ee0e9e731f2d6f90fbf098e525f408161e0fb993a8fa37026b4f566",
+            "ids": [
+              200002,
+              200003,
+              200004,
+              200006
+            ]
+          },
+          "triangles": 0,
+          "unrestricted_grown": 556
+        },
+        "deformed": {
+          "grown": {
+            "count": 24,
+            "sha256": "4234d5edde4de0f5a800dabd3b4a09d5e0ebab5fe754e246552692ce29559b9c",
+            "ids": [
+              200000,
+              200001,
+              200002,
+              200003,
+              200004,
+              200005,
+              200006,
+              200007,
+              200008,
+              200009,
+              200010,
+              200011,
+              200012,
+              200013,
+              200014,
+              200015,
+              200016,
+              200017,
+              200018,
+              200019,
+              200332,
+              200341,
+              200357,
+              200360
+            ]
+          },
+          "edges": {
+            "free": 20,
+            "part_cut": 0,
+            "angle_cut": 22,
+            "interior": 27,
+            "inconsistent_interior_winding": 0
+          },
+          "shells": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "ids": []
+          },
+          "nodes": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "ids": []
+          },
+          "triangles": 0,
+          "unrestricted_grown": 24
+        }
+      },
+      "warnings": {
+        "keyword": [
+          "Ownership/bounds omit unsupported element connectivity"
+        ],
+        "reference": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ],
+        "deformed": [
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ]
+      },
+      "field": {
+        "quantity": "sxx",
+        "stored_point": 2,
+        "slots": 3,
+        "scope_rows": 0,
+        "scope_sha256": null,
+        "selected_rows": 0,
+        "first": null,
+        "csv_sha256": null
+      },
+      "history": {
+        "quantity": "displacement_z",
+        "samples": 0,
+        "curves": 0,
+        "csv_sha256": null
+      },
+      "runs": {
+        "full": {
+          "keyword": "e03d9bebd326456a99c0994c46c66ee8",
+          "reference": "04f66af6a8ce492fbf85c9c575c24f23",
+          "deformed": "d0b8147511fa46aa9263841b585c0c63"
+        },
+        "compact": {
+          "keyword": "08aea7f7781a4a30997a3255658a2bb2",
+          "reference": "bf1660a598d54bd1b71b1696d5e3abdc",
+          "deformed": "2b6c3956356c4552b80a18f5310d9a51"
+        }
+      }
+    },
+    {
+      "tag": "tri",
+      "case": "Bolt_B_Explicit",
+      "state": 102,
+      "state_count": 102,
+      "time": 5.00006628036499,
+      "part_ids": [
+        120
+      ],
+      "seed_id": 1200000,
+      "feature_angle_degrees": 0.5,
+      "centroid_box": null,
+      "scope_count": 46,
+      "frames": {
+        "reference": {
+          "grown": {
+            "count": 46,
+            "sha256": "55f8bfaae0bdc7b424caf31e42a30ad3739dfd755b92ab2581f9463704213f07",
+            "ids": [
+              1200000,
+              1200001,
+              1200002,
+              1200003,
+              1200004,
+              1200005,
+              1200006,
+              1200007,
+              1200008,
+              1200009,
+              1200010,
+              1200011,
+              1200012,
+              1200013,
+              1200014,
+              1200015,
+              1200016,
+              1200017,
+              1200018,
+              1200019,
+              1200020,
+              1200021,
+              1200022,
+              1200023,
+              1200024,
+              1200025,
+              1200026,
+              1200027,
+              1200028,
+              1200029,
+              1200030,
+              1200031,
+              1200032,
+              1200033,
+              1200034,
+              1200035,
+              1200036,
+              1200037,
+              1200038,
+              1200039,
+              1200040,
+              1200041,
+              1200042,
+              1200043,
+              1200044,
+              1200045
+            ]
+          },
+          "edges": {
+            "free": 24,
+            "part_cut": 0,
+            "angle_cut": 0,
+            "interior": 78,
+            "inconsistent_interior_winding": 0
+          },
+          "shells": {
+            "count": 46,
+            "sha256": "55f8bfaae0bdc7b424caf31e42a30ad3739dfd755b92ab2581f9463704213f07",
+            "ids": [
+              1200000,
+              1200001,
+              1200002,
+              1200003,
+              1200004,
+              1200005,
+              1200006,
+              1200007,
+              1200008,
+              1200009,
+              1200010,
+              1200011,
+              1200012,
+              1200013,
+              1200014,
+              1200015,
+              1200016,
+              1200017,
+              1200018,
+              1200019,
+              1200020,
+              1200021,
+              1200022,
+              1200023,
+              1200024,
+              1200025,
+              1200026,
+              1200027,
+              1200028,
+              1200029,
+              1200030,
+              1200031,
+              1200032,
+              1200033,
+              1200034,
+              1200035,
+              1200036,
+              1200037,
+              1200038,
+              1200039,
+              1200040,
+              1200041,
+              1200042,
+              1200043,
+              1200044,
+              1200045
+            ]
+          },
+          "nodes": {
+            "count": 57,
+            "sha256": "60fdbed86459e7695d9eb189d02474bebcfa4297195fdf83fd49866c7c637321",
+            "ids": [
+              1200000,
+              1200001,
+              1200002,
+              1200003,
+              1200004,
+              1200005,
+              1200006,
+              1200007,
+              1200008,
+              1200009,
+              1200010,
+              1200011,
+              1200012,
+              1200013,
+              1200014,
+              1200015,
+              1200016,
+              1200017,
+              1200018,
+              1200019,
+              1200020,
+              1200021,
+              1200022,
+              1200023,
+              1200024,
+              1200025,
+              1200026,
+              1200027,
+              1200028,
+              1200029,
+              1200030,
+              1200031,
+              1200032,
+              1200033,
+              1200034,
+              1200035,
+              1200036,
+              1200037,
+              1200038,
+              1200039,
+              1200040,
+              1200041,
+              1200042,
+              1200043,
+              1200044,
+              1200045,
+              1200046,
+              1200047,
+              1200048,
+              1200049,
+              1200050,
+              1200051,
+              1200052,
+              1200053,
+              1200054,
+              1200055,
+              1200056
+            ]
+          },
+          "triangles": 4,
+          "unrestricted_grown": 46
+        },
+        "deformed": {
+          "grown": {
+            "count": 42,
+            "sha256": "83f1382ed35d2673358f802f97cc512004dbd6c779047dd730b61a85f50ea103",
+            "ids": [
+              1200000,
+              1200001,
+              1200002,
+              1200003,
+              1200004,
+              1200005,
+              1200006,
+              1200007,
+              1200010,
+              1200011,
+              1200012,
+              1200013,
+              1200014,
+              1200015,
+              1200016,
+              1200017,
+              1200019,
+              1200021,
+              1200022,
+              1200023,
+              1200024,
+              1200025,
+              1200026,
+              1200027,
+              1200028,
+              1200029,
+              1200030,
+              1200031,
+              1200032,
+              1200033,
+              1200034,
+              1200035,
+              1200036,
+              1200037,
+              1200038,
+              1200039,
+              1200040,
+              1200041,
+              1200042,
+              1200043,
+              1200044,
+              1200045
+            ]
+          },
+          "edges": {
+            "free": 24,
+            "part_cut": 0,
+            "angle_cut": 8,
+            "interior": 66,
+            "inconsistent_interior_winding": 0
+          },
+          "shells": {
+            "count": 42,
+            "sha256": "83f1382ed35d2673358f802f97cc512004dbd6c779047dd730b61a85f50ea103",
+            "ids": [
+              1200000,
+              1200001,
+              1200002,
+              1200003,
+              1200004,
+              1200005,
+              1200006,
+              1200007,
+              1200010,
+              1200011,
+              1200012,
+              1200013,
+              1200014,
+              1200015,
+              1200016,
+              1200017,
+              1200019,
+              1200021,
+              1200022,
+              1200023,
+              1200024,
+              1200025,
+              1200026,
+              1200027,
+              1200028,
+              1200029,
+              1200030,
+              1200031,
+              1200032,
+              1200033,
+              1200034,
+              1200035,
+              1200036,
+              1200037,
+              1200038,
+              1200039,
+              1200040,
+              1200041,
+              1200042,
+              1200043,
+              1200044,
+              1200045
+            ]
+          },
+          "nodes": {
+            "count": 56,
+            "sha256": "34c80726aac434ae57691cfe3ca73c82e929f29f4072c1aff327dce778f0e4f8",
+            "ids": [
+              1200001,
+              1200002,
+              1200003,
+              1200004,
+              1200005,
+              1200006,
+              1200007,
+              1200008,
+              1200009,
+              1200010,
+              1200011,
+              1200012,
+              1200013,
+              1200014,
+              1200015,
+              1200016,
+              1200017,
+              1200018,
+              1200019,
+              1200020,
+              1200021,
+              1200022,
+              1200023,
+              1200024,
+              1200025,
+              1200026,
+              1200027,
+              1200028,
+              1200029,
+              1200030,
+              1200031,
+              1200032,
+              1200033,
+              1200034,
+              1200035,
+              1200036,
+              1200037,
+              1200038,
+              1200039,
+              1200040,
+              1200041,
+              1200042,
+              1200043,
+              1200044,
+              1200045,
+              1200046,
+              1200047,
+              1200048,
+              1200049,
+              1200050,
+              1200051,
+              1200052,
+              1200053,
+              1200054,
+              1200055,
+              1200056
+            ]
+          },
+          "triangles": 4,
+          "unrestricted_grown": 42
+        }
+      },
+      "warnings": {
+        "keyword": [
+          "Ownership/bounds omit unsupported element connectivity"
+        ],
+        "reference": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ],
+        "deformed": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ]
+      },
+      "field": {
+        "quantity": "syy",
+        "stored_point": 1,
+        "slots": 3,
+        "scope_rows": 46,
+        "scope_sha256": "d82e49730139c6bfc41e912bd1307cf05f1fc255eec94d160eca25f608ea338d",
+        "selected_rows": 42,
+        "first": {
+          "shell_id": 1200000,
+          "part_id": 120,
+          "value": -0.029552293941378593,
+          "alive": true
+        },
+        "csv_sha256": "867b6122178fe1aaa26d765309fb6cf3a57600bf026033c0502af19b83b5d34b"
+      },
+      "history": {
+        "quantity": "displacement_x",
+        "samples": 5712,
+        "curves": 56,
+        "csv_sha256": "083a2d1494208432bd3a0876feec7da95886c2963a5b51891213d62080b274ad"
+      },
+      "runs": {
+        "full": {
+          "keyword": "2c64f20c7c5047de85d6ef43b64d75a4",
+          "reference": "a7f240661da249aaab8a14cb0092b515",
+          "deformed": "32709d9e3b41481caf3e817fea9108ee",
+          "field": "67b684eeb6fc43458e262234a6297bb5",
+          "history": "38f87af9d34c48b7bd10abc53d077a83"
+        },
+        "compact": {
+          "keyword": "9ed909ba0b904884877b040036e19d78",
+          "reference": "7fc83b5d0bb44d468b9d96595776a362",
+          "deformed": "542ce78b930a4549b4fcfb92db0016bb",
+          "field": "aed8433995234c20af13e84b8d427829",
+          "history": "04eedf017f97423abc30bce01c03376f"
+        }
+      }
+    },
+    {
+      "tag": "air",
+      "case": "PILLARS",
+      "state": 1,
+      "state_count": 1,
+      "time": 0.0,
+      "part_ids": [
+        1
+      ],
+      "seed_id": 2,
+      "feature_angle_degrees": 8.0,
+      "centroid_box": null,
+      "scope_count": 2565,
+      "frames": {
+        "reference": {
+          "grown": {
+            "count": 9,
+            "sha256": "21214a533c30e5786256a2b751a4b400bea8fa83610fff72cd9ce43d1e59a89c",
+            "ids": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          "edges": {
+            "free": 0,
+            "part_cut": 10,
+            "angle_cut": 9,
+            "interior": 8,
+            "inconsistent_interior_winding": 0
+          },
+          "shells": {
+            "count": 9,
+            "sha256": "21214a533c30e5786256a2b751a4b400bea8fa83610fff72cd9ce43d1e59a89c",
+            "ids": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          "nodes": {
+            "count": 19,
+            "sha256": "6c5beef23489072ee93d6ddd770e609ee31da0cd506368dcd538fa6920d37439",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          "triangles": 1,
+          "unrestricted_grown": 10
+        },
+        "deformed": {
+          "grown": {
+            "count": 9,
+            "sha256": "21214a533c30e5786256a2b751a4b400bea8fa83610fff72cd9ce43d1e59a89c",
+            "ids": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          "edges": {
+            "free": 0,
+            "part_cut": 10,
+            "angle_cut": 9,
+            "interior": 8,
+            "inconsistent_interior_winding": 0
+          },
+          "shells": {
+            "count": 9,
+            "sha256": "21214a533c30e5786256a2b751a4b400bea8fa83610fff72cd9ce43d1e59a89c",
+            "ids": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          "nodes": {
+            "count": 19,
+            "sha256": "6c5beef23489072ee93d6ddd770e609ee31da0cd506368dcd538fa6920d37439",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          "triangles": 1,
+          "unrestricted_grown": 10
+        }
+      },
+      "warnings": {
+        "keyword": [
+          "Ownership/bounds omit unsupported element connectivity"
+        ],
+        "reference": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ],
+        "deformed": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ]
+      },
+      "field": {
+        "quantity": "sxy",
+        "stored_point": 3,
+        "slots": 3,
+        "scope_rows": 2565,
+        "scope_sha256": "44d3d888eee237bc80af9d4122f264854cd80363966a3d69214e43e002528f17",
+        "selected_rows": 9,
+        "first": {
+          "shell_id": 2,
+          "part_id": 1,
+          "value": 7.770953703173336e-07,
+          "alive": true
+        },
+        "csv_sha256": "fa95037df776a0a9262ba0631bdfbc1f0f448adbe2ef2ee27b14b727de3e5b42"
+      },
+      "history": {
+        "quantity": "displacement_y",
+        "samples": 19,
+        "curves": 19,
+        "csv_sha256": "cb05fd8fa5c73b4449b4b3134639bff9fe33432d7e196cc3289ecf3848a1319b"
+      },
+      "runs": {
+        "full": {
+          "keyword": "abff507be68940ecb07e7b8c9751d297",
+          "reference": "66244033ff9e4a43828bfdbbe958e533",
+          "deformed": "0294e0f5764d4be4ae72e8d064572d32",
+          "field": "5071a82432cf4a8996496a9d8c1f868e",
+          "history": "8b72bd2e2d674e5aa5a1434e236e06ce"
+        },
+        "compact": {
+          "keyword": "45cc3584495b448eac354e848216fed9",
+          "reference": "cf5e02ffff834d9f838455a8a2041fde",
+          "deformed": "ad3dca704569444498973f86bb63dec1",
+          "field": "193f63c258284e5ba33e67937f592d03",
+          "history": "c9b9f23d1db744da81a0821fe0154699"
+        }
+      }
+    },
+    {
+      "tag": "hat",
+      "case": "HAT",
+      "state": 3,
+      "state_count": 3,
+      "time": 1.500611424446106,
+      "part_ids": [
+        1
+      ],
+      "seed_id": 1000001,
+      "feature_angle_degrees": 0.05,
+      "centroid_box": null,
+      "scope_count": 3800,
+      "frames": {
+        "reference": {
+          "grown": {
+            "count": 700,
+            "sha256": "bea50f5cb515a33e7c5a73dcaf949dc9abafd841ecedbb6a81d6a9db899800c9",
+            "ids": null
+          },
+          "edges": {
+            "free": 114,
+            "part_cut": 0,
+            "angle_cut": 100,
+            "interior": 1293,
+            "inconsistent_interior_winding": 0
+          },
+          "shells": {
+            "count": 700,
+            "sha256": "bea50f5cb515a33e7c5a73dcaf949dc9abafd841ecedbb6a81d6a9db899800c9",
+            "ids": null
+          },
+          "nodes": {
+            "count": 808,
+            "sha256": "65df6f753bbf29e21ce7b07d85317497bbf20f614b0860b238fdb5d6e295d1ca",
+            "ids": null
+          },
+          "triangles": 0,
+          "unrestricted_grown": 700
+        },
+        "deformed": {
+          "grown": {
+            "count": 1,
+            "sha256": "1af379343f03ebec84a3cf74003aafc732a85169efc26a05bacf08455c3bc007",
+            "ids": [
+              1000001
+            ]
+          },
+          "edges": {
+            "free": 2,
+            "part_cut": 0,
+            "angle_cut": 2,
+            "interior": 0,
+            "inconsistent_interior_winding": 0
+          },
+          "shells": {
+            "count": 1,
+            "sha256": "1af379343f03ebec84a3cf74003aafc732a85169efc26a05bacf08455c3bc007",
+            "ids": [
+              1000001
+            ]
+          },
+          "nodes": {
+            "count": 4,
+            "sha256": "06e120f86afd28ebe8e1d7682d38498436bb7d3fbd155b07e0a7742b4d5a223a",
+            "ids": [
+              1000002,
+              1000008,
+              1000010,
+              1000215
+            ]
+          },
+          "triangles": 0,
+          "unrestricted_grown": 1
+        }
+      },
+      "warnings": {
+        "keyword": [
+          "Ownership/bounds omit unsupported element connectivity"
+        ],
+        "reference": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ],
+        "deformed": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ]
+      },
+      "field": {
+        "quantity": "szz",
+        "stored_point": 10,
+        "slots": 20,
+        "scope_rows": 3800,
+        "scope_sha256": "f86dd403f5e2b2857ad2d3e3bf9a6c7ebe0341590ffe5204451b4128213aaaeb",
+        "selected_rows": 1,
+        "first": {
+          "shell_id": 1000001,
+          "part_id": 1,
+          "value": 0.0001495719188824296,
+          "alive": true
+        },
+        "csv_sha256": "65edcdc8c5005026511a29688dc259f8dcefd81fde0a8249bb5d715b5f09a330"
+      },
+      "history": {
+        "quantity": "displacement_z",
+        "samples": 12,
+        "curves": 4,
+        "csv_sha256": "c96c76a96bb9b2ed8ccf9a77d85238b03e3fae83725fe6a4e8e6014a882493dd"
+      },
+      "runs": {
+        "full": {
+          "keyword": "6acffcfff4474e70b54bdf750ccd3df4",
+          "reference": "d90c46d2da4b4a1f8a0cb21af4498285",
+          "deformed": "d1619de5eb92465eb6bd63ff2ae32bcd",
+          "field": "f5c80e32c0f44f2586f43b466da579dd",
+          "history": "6fd454c3c4d54c9cbef48b2de530aeff"
+        },
+        "compact": {
+          "keyword": "8661d8f99d794958a586b8ff509e5a97",
+          "reference": "581f652b73574bd0beae9e9c6f40f47e",
+          "deformed": "50b285bd67914b3f86c09e1aaadf70dd",
+          "field": "4c0d14c4389541899285bbac0492bf0a",
+          "history": "ef7e109d00814afdb84b06f673d2fdbe"
+        }
+      }
+    }
+  ],
+  "job_count": 56,
+  "scope_rows": 15046,
+  "selected_rows": 154,
+  "curves": 256,
+  "samples": 21482
+}

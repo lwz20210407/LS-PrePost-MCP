@@ -401,15 +401,19 @@ tasks:
     existing: [export_keyword, checkpoint_gui_session, save_model]
     verification_level: L2
     gaps:
+      - 第三轮评审发现 full 的 save_model 会忽略错拼的预期参数。服务层重开记录保留，需补齐 full 和 compact 的 stdio 调用和拒绝反例。
+      - 适用范围为磁盘文件树。compact 的 execution=gui 请求仍需显式拒绝或独立路由，未据此验证保存 GUI 内存中的未落盘模型。
       - 原路径保存重开在干净 e3b42fb 由 4.13/4.10 各12项无图形用例覆盖；新增模板警告保留为 partial/missing，旧 a181aa1 各11项保留历史。before_save 为规范化输入观察，after_reopen 在另存根目录以相对主文件名读取实际树；仅证明登记子集，不替代完整物理检查
       - 主文件 INCLUDE_PATH / INCLUDE_PATH_RELATIVE 与相对空搜索目录已有真实树读回。INCLUDE_TRANSFORM 已验证双实例壳板平移、旋转和编号偏移。AUTO_OFFSET、opaque、参数化文件名与嵌套 INCLUDE_PATH_RELATIVE 仍拒绝。根目录已有 lspost.db 的树在原生启动前拒绝，防止覆盖资产
       - 已登记的多个主文件可按引用路径查共享子件，在四版逐根保存重开。043 与 072 的属性文件相同，参数和材料不同。这两个根在四版的改参前、改参后和保存重开后已逐个核对壳厚度、用户 ID、连接关系与原生导出的材料号和截面字段。未登记装配、材料常数、载荷与接触仍需验证
       - save_model 读取磁盘树而非 GUI 未保存编辑；通用 UTF-8 中文主名读回仍未通过。专用 Windows ACP 936 客户端已在四版按两个中文原名读回模型和引用。GUI、4.8 与其他非 ASCII 文件名仍未验证；没有节点的模型仍被原生读取检查拒绝
     notes:
+      - 2026-12-27 第二轮评审认可磁盘模型的三条服务层记录。第三轮要求补核实际入口。8efc07c 复验 4.13 与 4.10.11 共 46 个原生进程，58 个文件与上次对应一致。4.14 空类型另有独立记录。
       - typed writes后的1289私有配置输入新两版各原12断言/23进程，业务仍10success1partial1expectedfailed；只新active指针切换，旧live和失败对象原样；source14与source40批次上下文实际绑定
       - typed keyword matcher实际依赖新增matching/_identity，be324干净r2由4.13/4.10各原12项完整复验：10success、1partial、1预期failed，各23真实headless进程；14路径来源只是执行绑定，不代表全模块覆盖
       - r1原batch虽pytest每版12通过但总配置guard=false，永久保留失败；r2基于自然变化后输入新保存字节/stat实测两profile保持，不证明任意全局配置写保护；4.10 fixed4.9/string4.10资源冲突仍保留
     evidence:
+      - docs/decisions/evidence/v05-review-round3/report.md
       - examples/workflows/save_named_tree.py
       - examples/workflows/save_named_tree_936.py
       - tests/test_save_named_tree.py
@@ -444,6 +448,10 @@ tasks:
       - docs/decisions/evidence/p11-raw-review02/report.md
       - docs/decisions/evidence/p11-search-path-save/report.md
       - docs/decisions/evidence/i01-keyword-snapshot/report.md
+      - docs/decisions/evidence/p11-persist-refresh/report.md
+      - docs/decisions/evidence/i04-414-include/report.md
+      - docs/decisions/evidence/p11-selection-contract-refresh/report.md
+      - docs/decisions/evidence/v05-review-round2/report.md
     acceptance:
       - 保存带 Include 的模型：结构保持（同 P02 判据）
       - 保存后自动原生重开，核对实体计数、Part 列表与预期一致，失败时返回差异
@@ -777,14 +785,39 @@ tasks:
     milestone: M2
     layer: T1
     target_tools: [curve_ops]
-    status: partial
+    status: done
+    verification_level: L2
     existing: [curve_ops, process_curve, convert_history_units, combine_history_curves, build_tensile_curves]
     gaps:
-      - 原生兼容 BW 仅登记二阶、60/600 Hz、s/ms 与四类固定合成波形；SAE 仍为固定混合正弦子集。真实工程数据、其他原生版本及独立审阅/证据抽查仍缺，保持partial
+      - 原生对照采用显式 convention=lsprepost 和报告中列出的波形、截止频率及采样率。标准算法默认值不变，未验证任意滤波器阶数或所有输入波形。
       - CSV 若带 alive 列，曲线运算及共享历史运算入口要求所有样本严格为1；deleted/unknown/畸形标记拒绝，不自动丢样本或插值。无 alive 的 CSV 仍按调用者数据处理并在 curve_ops 标为 not_declared，不推断其物理有效性；其他消费者和原生滤波对照仍缺
     notes:
+      - 2026-12-27 独立评审通过三条验收条件。解析解和运算元数据有 L1 用例。显式 lsprepost 滤波在两版核对 136360 点，五版真实碰撞力另核对 120000 点。版本与实测边界见第二轮评审。
       - 历史8项SAE差异与失败记录保留；显式lsprepost口径已修，默认j211不改。新增BW兼容口径在干净2f3242c上由4.13/4.10各16项整段对照通过，并各回归4项SAE；默认standard数值保持，未放宽容差
-    evidence: [tests/test_results_curves.py, tests/test_curve_ops_tool.py, tests/test_curve_difference.py, tests/test_curve_validity_review02.py, tests/test_curve_filter_native.py, tests/test_sae_native_profile.py, docs/decisions/evidence/q07-relative/report.md, docs/decisions/evidence/q07-validity-review02/report.md, docs/decisions/evidence/q07-native-filter-review02/report.md, docs/decisions/evidence/q07-sae-fix/report.md, tests/test_butterworth_native_profile.py, tests/test_butterworth_filter_native.py, tests/test_butterworth_native_evidence.py, docs/decisions/evidence/q07-butterworth-native/report.md, docs/decisions/evidence/q07-include-compatibility-refresh/report.md, docs/decisions/evidence/q07-node-averaging-refresh/report.md]
+    evidence:
+      - tests/test_results_curves.py
+      - tests/test_curve_ops_tool.py
+      - tests/test_curve_difference.py
+      - tests/test_curve_validity_review02.py
+      - tests/test_curve_filter_native.py
+      - tests/test_sae_native_profile.py
+      - docs/decisions/evidence/q07-relative/report.md
+      - docs/decisions/evidence/q07-validity-review02/report.md
+      - docs/decisions/evidence/q07-native-filter-review02/report.md
+      - docs/decisions/evidence/q07-sae-fix/report.md
+      - tests/test_butterworth_native_profile.py
+      - tests/test_butterworth_filter_native.py
+      - tests/test_butterworth_native_evidence.py
+      - docs/decisions/evidence/q07-butterworth-native/report.md
+      - docs/decisions/evidence/q07-include-compatibility-refresh/report.md
+      - docs/decisions/evidence/q07-node-averaging-refresh/report.md
+      - docs/decisions/evidence/q07-version-selection-refresh/report.md
+      - docs/decisions/evidence/q07-public-force/report.md
+      - docs/decisions/evidence/q07-fair-train/report.md
+      - docs/decisions/evidence/q07-public-force/host-d33.md
+      - tests/test_curve_force_host_refresh.py
+      - docs/decisions/evidence/q07-validity-host-refresh/report.md
+      - docs/decisions/evidence/v05-review-round2/report.md
     acceptance:
       - 单位换算、相对量、力-位移、工程/真应力应变、微分、积分、重采样、SAE/Butterworth 滤波、FFT、Cross Plot 各有 L1 用例（对解析解）
       - 滤波结果与 LSPP XYPlot 同参数滤波对比一致（L2）

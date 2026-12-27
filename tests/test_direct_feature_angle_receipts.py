@@ -1,0 +1,91 @@
+"""Check G03 direct feature-angle calls against both explicit-ID replays."""
+
+import json
+import re
+from itertools import product
+
+from tests.g03_part_scope_checks import (
+    CURRENT,
+    FEATURE,
+    FEATURE_SOURCE,
+    FEATURE_TREE,
+    ROOT,
+    check_pairs,
+    check_part_pairs,
+    digest,
+)
+
+
+def test_typed_predicates_are_bound_to_the_checked_shell_implementation():
+    path = FEATURE / "direct.json"
+    assert digest(path) == "a59e6d17df6bab23a97c9e373459f7f2e4d3a21db82e466dcd5f9169b2a1026f"
+    proof = json.loads(path.read_bytes())
+    assert proof["schema"] == 1 and proof["task"] == "G03.1"
+    assert proof["native_executed"] is proof["solver_executed"] is False
+    assert proof["tree"] == FEATURE_TREE and proof["measured_source"] == FEATURE_SOURCE
+    assert proof["source_before_after_equal"] and proof["source_file_count"] == 1143
+    assert proof["previous_sha256_lf"] == digest(CURRENT / "states.json")
+    assert proof["paired_sha256_lf"] == digest(FEATURE / "states.json")
+    assert len(proof["sources"]) == 9
+    assert {"src/ls_prepost_mcp/domain/model/shell_propagation.py",
+            "src/ls_prepost_mcp/core/contracts.py"} <= proof["sources"].keys()
+    for name, token in proof["sources"].items():
+        assert digest(ROOT / name) == token
+    assert re.fullmatch("[a-f0-9]{64}", proof["script"])
+
+
+def test_each_typed_call_reproduces_prior_and_same_source_plans_without_injected_ids():
+    proof = json.loads((FEATURE / "direct.json").read_bytes())
+    previous, older_jobs = check_part_pairs("states")
+    paired, paired_jobs = check_pairs("states")
+    _, older_surface = check_part_pairs("surface")
+    _, surface = check_pairs("surface")
+    prior = {row["tag"]: row for row in previous["cases"]}
+    plans = {row["tag"]: row for row in paired["cases"]}
+    counts = {"bolt": (556, 24), "tight": (0, 1), "empty": (1, 0), "tri": (46, 42), "air": (9, 9), "hat": (700, 1)}
+    assert plans.keys() == prior.keys() == counts.keys()
+    keys = set(product(plans, ("full", "compact"), ("keyword", "reference", "deformed")))
+    rows = {(r["scenario"], r["profile"], r["frame"]): r for r in proof["rows"]}
+    assert len(rows) == len(proof["rows"]) == 36 and set(rows) == keys
+    assert sum(row["count"] for row in rows.values()) == 5402
+    jobs, hashes = set(), set()
+    independent = {"previous", "paired_job", "job", "previous_sha256", "paired_sha256", "receipt_sha256", "profile"}
+    for (tag, profile, name), row in rows.items():
+        plan = plans[tag]
+        deformed = name == "deformed"
+        frame = plan["frames"]["deformed" if deformed else "reference"]
+        assert row["state"] == (plan["state"] if deformed else None)
+        assert row["scope_count"] == plan["scope_count"]
+        assert row["grown"] == frame["grown"]["count"]
+        assert row["count"] == frame["shells"]["count"] == counts[tag][int(deformed)]
+        assert row["ids_sha256"] == frame["shells"]["sha256"]
+        expected = dict(kind="feature_angle", part_ids=plan["part_ids"], seed_shell_ids=[plan["seed_id"]],
+                        feature_angle_degrees=plan["feature_angle_degrees"])
+        box = plan["centroid_box"]
+        if box is not None:
+            expected = dict(kind="boolean", operator="intersection",
+                            operands=[expected, dict(kind="box", minimum=box[:3], maximum=box[3:])])
+        assert row["predicate"] == expected
+        assert row["status"] == "partial" and row["warnings"]
+        if name == "keyword":
+            assert row["warnings"] == ["Ownership/bounds omit unsupported element connectivity"]
+        else:
+            assert row["warnings"][-1].startswith("d3plot does not identify keyword material/section")
+            assert len(row["warnings"]) == (2 if row["count"] else 1)
+        for key in ("inputs_sha256", "entities_sha256", "ids_sha256"):
+            assert re.fullmatch("[a-f0-9]{64}", row[key])
+        assert row["previous"] == prior[tag]["runs"][profile][name]
+        assert row["paired_job"] == plan["runs"][profile][name]
+        for key in ("job", "previous", "paired_job"):
+            assert re.fullmatch("[a-f0-9]{32}", row[key]) and row[key] not in jobs
+            jobs.add(row[key])
+        for key in ("receipt_sha256", "previous_sha256", "paired_sha256"):
+            assert re.fullmatch("[a-f0-9]{64}", row[key]) and row[key] not in hashes
+            hashes.add(row[key])
+        full = rows[tag, "full", name]
+        assert {k: v for k, v in row.items() if k not in independent} == {
+            k: v for k, v in full.items() if k not in independent
+        }
+    assert len(hashes) == len(jobs) == 108
+    direct = {row["job"] for row in rows.values()}
+    assert len(direct) == 36 and direct.isdisjoint(older_jobs | paired_jobs | older_surface | surface)
