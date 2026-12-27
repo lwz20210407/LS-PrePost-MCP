@@ -256,10 +256,10 @@
 
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
-| P06.1 | AUTOMATIC_SURFACE_TO_SURFACE、AUTOMATIC_SINGLE_SURFACE、ERODING_SURFACE_TO_SURFACE、TIED_SURFACE_TO_SURFACE_OFFSET、AUTOMATIC_NODES_TO_SURFACE 各一个配方 | [部分证据](../p06-contact-creation/report.md) | 两种 MCP 入口已创建五类接触，分别验证 33 个组合与 16 个拒绝样本。五类原生重开结果尚待核齐。 |
+| P06.1 | AUTOMATIC_SURFACE_TO_SURFACE、AUTOMATIC_SINGLE_SURFACE、ERODING_SURFACE_TO_SURFACE、TIED_SURFACE_TO_SURFACE_OFFSET、AUTOMATIC_NODES_TO_SURFACE 各一个配方 | [部分证据](../p06-contact-creation/reopen.md) | 五类接触经两个入口创建，五套安装各重开并导出一次，25 个作业的显式字段和网格一致。仍需接入配方检索和执行，另有运行时版本核对限制。 |
 | P06.2 | 主从面可用 Part / Part 集 / Segment 集指定，引用检查通过 | [部分证据](../v05-review-round4/contact-audit.md) | 五版已核对部件、部件集及面片集的正常路径。负编号、双面接触中的零编号和错误面类型未得到可靠诊断。 |
 | P06.3 | 原生 Contact Check 报告初始穿透：节点 ID、穿透量；人为制造穿透的语料能被检出，无穿透语料报告 0 | [部分证据](../p06-identified-contact-replay/options.md) | 已修复带编号的计数解析。五版间隙样本均为 0，重叠样本核对 A 面节点 101 至 109 及适用的 B 面节点 38。待第二套几何独立复核。 |
-| P06.4 | 不自动修复；修复动作需显式调用并保留修复前副本 | [部分证据](../../../../tests/test_explicit_contact_correction.py) | mesh_ops 支持显式指定接触侧、平移量和误差限值，保留修复前副本。两种入口均已验证平移量不足和备份改动，待原生复查。 |
+| P06.4 | 不自动修复；修复动作需显式调用并保留修复前副本 | [部分证据](../p06-direct-translation/report.md) | 五版双入口均保留原件和修复前副本，27 个节点显式平移后原生穿透数从 10 降至 0。双向、超出近场及大报告修复待新版本原生复测。 |
 
 ### P08 网格编辑
 
