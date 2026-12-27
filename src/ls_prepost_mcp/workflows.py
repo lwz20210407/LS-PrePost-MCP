@@ -306,9 +306,8 @@ class WorkflowTools(RecordingRecipeTools):
         from .recording_compiler import compile_commands
 
         source = self.settings.input_path(path)
-        compiled = compile_commands(
-            source.read_text(encoding="utf-8-sig", errors="replace"), units, recorded_model_index
-        )
+        raw = source.read_bytes()
+        compiled = compile_commands(raw.decode("utf-8-sig", errors="replace"), units, recorded_model_index)
         for step in compiled["steps"]:
             if step["action"] == "open_model":
                 step["arguments"]["path"] = str(
@@ -329,8 +328,36 @@ class WorkflowTools(RecordingRecipeTools):
             },
             artifacts=[check_artifact(directory / "workflow.json", "json")],
             job_directory=str(directory),
-            finished_at=now(),
         )
+        if compiled["unrecognized_commands"]:
+            # The typed workflow cannot execute steps it never translated.
+            # Offer a separate literal conversion of the same bytes. Never
+            # rebuild commands from the stripped or replacement-decoded text.
+            from .automation.recorded_recipes import _convert
+
+            conversion = dict(operation="record_to_recipe", available=False, executed=False,
+                              source_sha256=hashlib.sha256(raw).hexdigest())
+            try:
+                _, _, audit = _convert(raw, bindings=[])
+            except ValueError as exc:
+                conversion["reason"] = str(exc)
+            else:
+                snapshot = directory / "source.cfile"
+                with snapshot.open("xb") as stream:
+                    stream.write(raw)
+                artifact = check_artifact(snapshot, "cfile")
+                if artifact["sha256"] != conversion["source_sha256"]:
+                    raise ValueError("Recording snapshot changed during import")
+                manifest["artifacts"].append(artifact)
+                conversion.update(
+                    available=True, arguments=dict(recording=str(snapshot), bindings=[]),
+                    unverified_lines=audit["unverified_lines"],
+                    scope="Typed GUI steps still require review. For batch, choose file_type and bindings, "
+                          "review all commands and model IDs, then explicitly run_recipe with review_sha256. "
+                          "Unverified lines are preserved. No recorded_model_index remapping.",
+                )
+            manifest["data"]["batch_conversion"] = conversion
+        manifest["finished_at"] = now()
         atomic_json(directory / "job.json", manifest)
         return manifest
 
