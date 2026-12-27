@@ -79,7 +79,12 @@ def run(service, source, enabled, thresholds, tolerance, include_mesh, geometry)
             raise ValueError("Overlapping native and keyword diagnostic fields")
     except (ValueError, LookupError, TypeError, OSError, RecursionError, OverflowError) as exc:
         return _failure({"type": type(exc).__name__, "message": str(exc)}, host, native)
-    data = {**host.data, **native.data, "ok": host.data["ok"] and report["native_count"] == 0,
+    pending = [
+        item for item in host.data.get("not_executed", [])
+        if not (isinstance(item, dict) and item.get("check") == "native_contact_check")
+    ]
+    data = {**host.data, **native.data, "not_executed": pending,
+            "ok": host.data["ok"] and report["native_count"] == 0,
             "ok_scope": "Objective host defects and native penetration count. Review checks and complete for coverage, limits and findings."}
     return JobResult(
         operation="check_model", backend="keyword-engine+lsprepost", status="succeeded",
