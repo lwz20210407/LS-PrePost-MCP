@@ -13,7 +13,12 @@ AUTOMATION = ROOT / "docs/decisions/evidence/i08-automation-movie/evidence.json"
 RECORDED = ROOT / "docs/decisions/evidence/i08-recorded-fringe/evidence.json"
 VELOCITY = ROOT / "docs/decisions/evidence/i08-velocity-sweep/evidence.json"
 SELECTOR = ROOT / "docs/decisions/evidence/i08-selector-discovery/evidence.json"
-CURRENT = ROOT / "docs/decisions/evidence/i08-strict-discovery/evidence.json"
+STRICT = ROOT / "docs/decisions/evidence/i08-strict-discovery/evidence.json"
+RESULTS = ROOT / "docs/decisions/evidence/i08-result-selector-discovery/evidence.json"
+CURRENT = RESULTS
+RESULT_SOURCES = {"src/ls_prepost_mcp/" + name for name in (
+    "field_metrics_tools.py", "history_tools.py", "result_selector.py", "post_tools.py", "automation/sweeps.py"
+)}
 STRICT_SOURCES = {"src/ls_prepost_mcp/" + name for name in (
     "model_target_tools.py", "automation/recipes.py", "model_recipes.py", "script_tools.py"
 )}
@@ -239,13 +244,15 @@ def test_automation_movie_commit_added_three_and_preserved_every_prior_declarati
     assert [r for r in after["operations"] if r["name"] not in ADDED] == before["operations"]
 
 
-@pytest.mark.parametrize("path", [AUTOMATION, RECORDED, VELOCITY, SELECTOR, CURRENT],
-                         ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery", "strict-discovery"])
+@pytest.mark.parametrize("path", [AUTOMATION, RECORDED, VELOCITY, SELECTOR, STRICT, RESULTS],
+                         ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery", "strict-discovery", "result-selector"])
 def test_captured_product_and_suite_bytes_are_bound_to_each_real_execution(path):
     data = json.loads(path.read_bytes())
-    sources = PRODUCTS | SCHEMA_SOURCES if path in (CURRENT, SELECTOR) else PRODUCTS
-    if path == CURRENT:
+    sources = PRODUCTS | SCHEMA_SOURCES if path in (STRICT, SELECTOR, RESULTS) else PRODUCTS
+    if path in (STRICT, RESULTS):
         sources |= STRICT_SOURCES
+    if path == RESULTS:
+        sources |= RESULT_SOURCES
     assert {row["path"] for row in data["product_source_identity"]} == sources
     assert len(data["product_source_identity"]) == len(sources)
     assert len(data["test_source_identity"]) == 4
@@ -291,7 +298,7 @@ def test_recorded_fringe_wire_catalog_preserves_metadata_and_reviewed_parameter_
         assert hashlib.sha256(original).hexdigest() == expected
     # The captured Git blobs are checked for each revision above. Only these two
     # original product files changed when the strict schemas were published.
-    latest = json.loads(CURRENT.read_bytes())
+    latest = json.loads(STRICT.read_bytes())
     changed = set()
     for group in ("product_source_identity", "test_source_identity"):
         current_files = {item["path"]: item for item in latest[group]}
@@ -440,7 +447,7 @@ def test_selector_discovery_preserves_top_level_tables_and_pins_nested_schema_de
 
 
 def test_strict_discovery_preserves_prior_receipts_and_replays_two_real_wire_catalogs():
-    raw = CURRENT.read_bytes().replace(b"\r\n", b"\n")
+    raw = STRICT.read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(raw).hexdigest() == "31a00daf8d25f944f12f595dae3a7f0af37d367b4d91a93f40b8567f66fc5810"
     data, prior = json.loads(raw), json.loads(SELECTOR.read_bytes())
     assert data["schema_version"] == 6 and data["verification_level"] == "L1"
@@ -495,7 +502,7 @@ def test_strict_discovery_execution_diff_is_confined_to_one_method_module_and_it
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT, text=True, timeout=25).strip()
 
-    data = json.loads(CURRENT.read_bytes())
+    data = json.loads(STRICT.read_bytes())
     initial = data["initial_capture"]
     assert initial["subsequent_changes"] == [
         "src/ls_prepost_mcp/model_target_tools.py", "tests/test_model_check_unused_tolerance.py"
@@ -529,6 +536,7 @@ def test_current_descriptions_cover_every_name_and_operation_id_without_invoking
     assert len(full) == catalog["registered"] and len(catalog["focus"]) == 25
     canonical = {op.name for op in OPERATIONS if op.name == op.target}
     assert canonical == set(catalog["full_rejects_extra"]) == set(catalog["focus"])
+    tables, schemas = {}, {}
     for op in OPERATIONS:
         detail, qualified = [compact.lspp_describe_operation(key) for key in (op.name, op.operation_id)]
         assert qualified == dict(detail, operation=op.operation_id)
@@ -538,12 +546,20 @@ def test_current_descriptions_cover_every_name_and_operation_id_without_invoking
         assert schema["properties"] == detail["input_schema"]["properties"]
         assert schema.get("required", []) == detail["input_schema"].get("required", [])
         assert (schema.get("additionalProperties") is False) == (op.name in canonical)
+        schemas[op.name] = {"full": schema, "compact": detail["input_schema"]}
+        tables[op.name] = {
+            "parameters": sorted(schema["properties"]), "required": sorted(schema.get("required", [])),
+            "properties_sha256": sha(schema["properties"]),
+            "full_additional_properties": schema.get("additionalProperties"),
+        }
         if op.name in canonical:
             table = catalog["focus"][op.name]
             assert sorted(schema["properties"]) == table["parameters"]
             assert sorted(schema.get("required", [])) == table["required"]
         if op.name in delta["description_sha256"]:
             assert sha(full[op.name].description) == sha(detail["description"]) == delta["description_sha256"][op.name]
+    assert sha(tables) == catalog["all_parameter_tables_sha256"]
+    assert sha(schemas) == catalog["verified_full_and_compact_schemas_sha256"]
     assert set(delta["additional_options"]["model_info"]) == {"fields", "keyword", "match"}
     assert set(delta["additional_options"]["check_model"]) == {"native_keyword_check"}
     for name, options in delta["additional_options"].items():
@@ -551,6 +567,11 @@ def test_current_descriptions_cover_every_name_and_operation_id_without_invoking
         for key, value in options.items():
             assert schema["properties"][key] == value and key not in schema.get("required", ())
     definitions = full["query_entities"].inputSchema["$defs"]
+    assert sorted(definitions) == delta["selector_definitions"]
+    assert len(definitions) == 12 and sha(definitions) == delta["selector_definitions_sha256"]
+    for name in ("extract_field", "extract_history"):
+        detail = compact.lspp_describe_operation(name)
+        assert full[name].inputSchema["$defs"] == detail["input_schema"]["$defs"] == definitions
     assert definitions["FeatureAngleSelection"] == delta["feature_angle"]
     assert len(delta["selector_array_limits"]) == 7
     for key, limits in delta["selector_array_limits"].items():
@@ -559,3 +580,60 @@ def test_current_descriptions_cover_every_name_and_operation_id_without_invoking
         assert "minLength" not in field and "maxLength" not in field
         assert [field["minItems"], field.get("maxItems")] == limits
     assert not (tmp_path / "jobs").exists()
+
+
+def _review_refresh(path, former, digest):
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == digest
+    data, prior = json.loads(raw), json.loads(former.read_bytes())
+    assert data["task_id"] == "I08" and data["verification_level"] == "L1"
+    assert not data["native_executed"] and not data["task_status_changed"]
+    assert data["source_unchanged"] and data["source_checkpoints"] == 3
+    history = data["previous_evidence"]
+    assert ROOT / history["directory"] == former.parent
+    assert not history["original_objects_rewritten"]
+    assert history["actual_git_revision"] == prior["actual_git_revision"]
+    assert history["repository_lf_sha256"] == {
+        name: hashlib.sha256((former.parent / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for name in ("evidence.json", "report.md")
+    }
+    assert data["readback"]["isolated_standard_library"]
+    assert not data["readback"]["imported_project"] and not data["readback"]["imported_capture_client"]
+    assert data["catalog"]["compact_descriptions"] == 334 and data["catalog"]["registered"] == 167
+    assert data["catalog"]["raw_sha256"]["default"] == data["catalog"]["raw_sha256"]["full"]
+    assert data["baseline_registration"] == prior["baseline_registration"]
+    assert data["test_source_identity"] == prior["test_source_identity"]
+    bound = {row["path"]: row for row in data["product_source_identity"]}
+    assert sorted(row["path"] for row in prior["product_source_identity"]
+                  if row != bound[row["path"]]) == history["changed_bound_sources"]
+    return data, prior
+
+
+def test_results_capture_adds_only_two_optional_selectors_to_the_strict_profile():
+    data, previous = _review_refresh(
+        RESULTS, STRICT, "3f016d8fb8acf51163dbcf48855302e3d6ad9c55cfdb2485c6b441b9c7579f2c"
+    )
+    assert data["actual_git_revision"] == "037bf4e6214f077456841d628237456d2977a931"
+    assert data["complete_source_files"] == 1202 and data["verified_archive_blobs"] == 2959
+    assert data["previous_evidence"]["changed_bound_sources"] == []
+    assert not data["previous_evidence"]["wire_identical"]
+    now, old = data["catalog"], previous["catalog"]
+    targets = ["extract_field", "extract_history"]
+    assert now["relative_to"] == previous["actual_git_revision"]
+    assert now["changed_descriptions"] == now["changed_schemas"] == targets
+    assert now["prior_raw_sha256"] == old["raw_sha256"] != now["raw_sha256"]
+    assert now["validated_metadata_sha256"] == old["validated_metadata_sha256"]
+    assert now["full_rejects_extra"] == old["full_rejects_extra"]
+    assert now["differences"]["compact_summaries"] == []
+    assert now["differences"]["compact_method_resolutions"] == 0
+    assert set(old["focus"]) == set(now["focus"])
+    for name, prior in old["focus"].items():
+        table = now["focus"][name]
+        if name not in targets:
+            assert table == prior
+            continue
+        assert table["parameters"] == sorted(prior["parameters"] + ["selector"])
+        assert table["required"] == prior["required"]
+        assert now["differences"]["additional_options"][name] == {
+            "selector": {"anyOf": [{"$ref": "#/$defs/Selector"}, {"type": "null"}], "default": None}
+        }
