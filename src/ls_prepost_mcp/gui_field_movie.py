@@ -20,7 +20,7 @@ from .post_backend import ids
 
 def validate_request(states, color_range, fps, width, height):
     ids(states, "states", 1800)
-    if states != sorted(states):
+    if list(states) != sorted(states):
         raise ValueError("Movie states must be strictly increasing")
     field_range([0], color_range)
     if color_range is None:
@@ -33,6 +33,8 @@ def validate_request(states, color_range, fps, width, height):
 
 
 def encode_frames(directory, count, fps, width, height, validators, timeout):
+    if type(count) is not int or count < 1:
+        raise ValueError("Frame count must be a positive integer")
     output = directory / "animation.mp4"
     command = [validators["ffmpeg"], "-v", "error", "-xerror", "-nostdin", "-y",
                "-framerate", str(fps), "-start_number", "0", "-i", "frame-%06d.png",
@@ -77,7 +79,11 @@ def export_field_movie(service, sid, states, color_range, fps, width, height):
         if ({int(pid) for pid, visible in visible_parts.items() if visible} != set(definition["parts"])
                 or before.get("selection_ids")):
             raise ValueError("Fringe part/selection scope changed; render the field again")
-        if max(states) > before["counts"]["states"] or any(not math.isfinite(before["state_times"][s-1]) for s in states):
+        state_count = before.get("counts", {}).get("states")
+        times = before.get("state_times")
+        if (type(state_count) is not int or max(states) > state_count
+                or not isinstance(times, list) or len(times) < max(states)
+                or any(type(times[s - 1]) not in (int, float) or not math.isfinite(times[s - 1]) for s in states)):
             raise ValueError("Requested movie states exceed the native timeline")
         sampling = definition["sampling"]
         point = str(sampling["value"]) if sampling["kind"] == "native_integration_point" else (
