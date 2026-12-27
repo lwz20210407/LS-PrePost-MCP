@@ -271,7 +271,7 @@ def test_contact_recipe_serial_count_then_positive_only_dump(tmp_path, models, m
         assert all(a.verification == "unverified" for a in result.artifacts)
 
 
-async def exercise(root, kind, executable, *, via_check=False):
+async def exercise(root, kind, executable, *, via_check=False, identifier=None, erosop=False):
     work = root / "work"
     work.mkdir()
     source = work / "input.k"
@@ -280,6 +280,11 @@ async def exercise(root, kind, executable, *, via_check=False):
     if via_check:
         profile = "compact" if profile == "full" else "full"
     recipe, params, items = inputs(kind)
+    if identifier:
+        items[-1].update(cid=17, title="Impact")
+    if erosop:
+        assert kind == "eroding"
+        items[-1]["params"]["erosop"] = 1
     async with connect(work, profile, executable) as session:
         found, = await call(session, profile, "find_recipe", query=recipe, task_id="P06", limit=1, include_candidates=True)
         assert found["reference"] == recipe
@@ -291,6 +296,14 @@ async def exercise(root, kind, executable, *, via_check=False):
         for shifted, result in enumerate((base, moved)):
             path = Path(result["data"]["main"])
             raw = path.read_bytes()
+            if identifier:
+                card = (c.FAMILIES[recipe].keyword + "_ID").encode()
+                assert raw.count(card) == 1
+                if identifier == "TITLE":
+                    # Preserve both outputs from create_entities and mesh_ops as written.
+                    path = work / f"title-{shifted}.k"
+                    raw = raw.replace(card, card[:-2] + b"TITLE")
+                    path.write_bytes(raw)
             if via_check:
                 reply = await call(session, profile, "check_model", model=str(path), native_contact=True)
             else:
@@ -302,6 +315,10 @@ async def exercise(root, kind, executable, *, via_check=False):
             row = job.data["contact_check"]
             assert row["model_sha256"] == hashlib.sha256(raw).hexdigest() and path.read_bytes() == raw
             assert row["native_count"] == (9 + int(kind != "nodes") if shifted else 0)
+            assert row["contact_index_1based"] == 1
+            assert row["keyword"] == c.FAMILIES[recipe].keyword + ("_" + identifier if identifier else "")
+            assert row.get("contact_id") == (17 if identifier else None)
+            assert row.get("erosop") == (1 if erosop else None)
             assert row["host"]["complete"] and len(row["passes"]) == 1 + shifted
             assert not row["comparison_a_to_b"]["host_only"] and not row["comparison_a_to_b"]["native_only"]
             assert row["max_depth"] == pytest.approx(.4 if shifted else 0., abs=1.1e-5)
@@ -345,7 +362,19 @@ def test_check_model_native_contact(pytestconfig, kind):
     run_contact_case(pytestconfig, kind, via_check=True)
 
 
-def run_contact_case(pytestconfig, kind, *, via_check):
+@pytest.mark.native
+@pytest.mark.parametrize("kind,identifier,erosop", [
+    ("parts", "ID", False),
+    ("parts", "TITLE", False),
+    ("nodes", "ID", False),
+    ("eroding", None, True),
+    ("eroding", "ID", True),
+])
+def test_explicit_contact_native(pytestconfig, kind, identifier, erosop):
+    run_contact_case(pytestconfig, kind, via_check=True, identifier=identifier, erosop=erosop)
+
+
+def run_contact_case(pytestconfig, kind, *, via_check, identifier=None, erosop=False):
     if not pytestconfig.getoption("--run-native"):
         pytest.skip("P06 requires explicit --run-native")
     executable = pytestconfig.getoption("--native-executable")
@@ -353,8 +382,10 @@ def run_contact_case(pytestconfig, kind, *, via_check):
         unavailable = pytest.fail if pytestconfig.getoption("--native-strict") else pytest.skip
         unavailable("Use --native-executable")
     root = pytestconfig._native_root / (("check-model-contact-" if via_check else "contact-check-") + kind)
+    if identifier or erosop:
+        root = root.with_name(f"{root.name}-{identifier or 'plain'}-erosop{int(erosop)}")
     root.mkdir()
-    asyncio.run(exercise(root, kind, Path(executable), via_check=via_check))
+    asyncio.run(exercise(root, kind, Path(executable), via_check=via_check, identifier=identifier, erosop=erosop))
 
 
 @pytest.mark.parametrize("fault", [None, "gap", "input_data", "stale", "model", "repeat"])

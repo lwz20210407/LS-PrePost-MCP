@@ -33,6 +33,12 @@ SUPPORTED_CONTACTS = frozenset(("*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE", "*CONTA
     "*CONTACT_ERODING_SURFACE_TO_SURFACE", "*CONTACT_TIED_SURFACE_TO_SURFACE_OFFSET", "*CONTACT_AUTOMATIC_NODES_TO_SURFACE"))
 
 
+def contact_family(keyword: str) -> str:
+    """Remove a single optional contact identity record suffix, retaining all other options."""
+    name, _, suffix = keyword.rpartition("_")
+    return name if suffix in ("ID", "TITLE") and name in SUPPORTED_CONTACTS else keyword
+
+
 class GeometryBudgetError(FieldError):
     """An estimate was not admitted; it is not a zero-penetration result."""
 
@@ -382,7 +388,7 @@ def contact_checks(deck: KeywordDeck, tolerance: float = 0.0, max_report: int = 
                 results.append({"checked": False, "reason": "max_contacts budget not admitted",
                                 "omitted_contacts": len(blocks) - index})
                 break
-            if block.name not in SUPPORTED_CONTACTS or "SINGLE_SURFACE" in block.name:
+            if contact_family(block.name) not in SUPPORTED_CONTACTS or "SINGLE_SURFACE" in block.name:
                 results.append({**entry, "checked": False, "reason": "unsupported or self/single-surface contact"})
                 continue
         try:

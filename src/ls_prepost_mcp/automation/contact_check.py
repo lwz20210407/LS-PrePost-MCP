@@ -49,7 +49,10 @@ NUMBER = re.compile(r"[+-]?[0-9]+\.[0-9]{6}")
 
 def recipe_for(keyword: str, type_a: int, type_b: int) -> tuple[str, str, str]:
     """Identify a recorded native form without inferring contact type from the side IDs."""
+    from ..domain.model.contact import contact_family
+
     if type(type_a) is int and type(type_b) is int:
+        keyword = contact_family(keyword)
         for name, form in FAMILIES.items():
             if (keyword, type_a, type_b) == (form.keyword, form.slave_type, form.master_type):
                 return name, form.slave, form.master
@@ -82,6 +85,8 @@ class Input:
     host: dict
     commands: list[str]
     reverse_host: dict | None = None
+    contact_id: int | None = None
+    erosop: int | None = None
 
 
 def _plain_set(deck, prefix, name, sid):
@@ -178,12 +183,29 @@ def _contact(deck, recipe, values, rendered):
                f"{form.check_type} 0 1.025 0 -1 0 0 0 0 1")
     _require(rendered.splitlines() == [*SETUP, command], "Unexpected Contact Check program")
     blocks = deck.blocks("*CONTACT_*")
-    _require(len(blocks) == 1 and blocks[0].name == keyword, f"Expected one plain {keyword}")
-    fields = deck.fields(blocks[0])
-    # PyDYNA omits blank optional cards. Reject explicit ISYM/EROSOP/IADJ or trailing records.
-    if keyword == ERODING:
-        rows = [s for s in blocks[0].lines[1:] if s.strip() and not s.lstrip().startswith("$")]
-        _require(len(rows) == 3, "Only the recorded default ERODING form is supported")
+    _require(len(blocks) == 1 and blocks[0].name in (keyword, keyword + "_ID", keyword + "_TITLE"),
+             f"Expected one plain or identified {keyword}")
+    block = blocks[0]
+    fields = list(deck.fields(block))
+    cid = erosop = None
+    rows = [s for s in block.lines[1:] if s.strip() and not s.lstrip().startswith("$")]
+    if block.name != keyword:
+        # CID is user metadata. Display and report indices refer to the one contact in this deck.
+        _require([f.name for f in fields[:2]] == ["cid", "heading"] and not any(f.parameter for f in fields[:2]),
+                 "Expected explicit contact ID and heading")
+        cid = fields[0].value
+        _require(type(cid) is int and cid > 0, "Expected a positive contact ID")
+        fields = fields[2:]
+        rows = rows[1:]
+    if keyword == ERODING and len(rows) == 4:
+        options = fields[-3:]
+        _require([f.name for f in options] == ["isym", "erosop", "iadj"]
+                 and all(not f.parameter and type(f.value) is int for f in options)
+                 and [f.value for f in options] == [0, 1, 0],
+                 "Only ISYM=0, EROSOP=1 and IADJ=0 are supported on the fourth eroding card")
+        erosop = 1
+        fields = fields[:-3]
+    _require(len(rows) == (4 if erosop else 3), "Unexpected contact options or trailing records")
     # Recorded default geometry/options only. Friction is not edited or applied to initial geometry.
     expected = dict(surfa=a, surfb=b, surfatyp=form.slave_type, surfbtyp=form.master_type,
                     saboxid=None, sbboxid=None, sapr=0, sbpr=0,
@@ -210,7 +232,7 @@ def _contact(deck, recipe, values, rendered):
     else:
         slave = _surface_nodes(deck, form.slave_type, a, exterior)
     _require(slave and master and not slave & master and min(slave | master) > 0, "Empty or shared contact nodes")
-    return keyword, slave, master, [*SETUP, command]
+    return block.name, slave, master, [*SETUP, command], cid, erosop
 
 
 def prepare(service, recipe, model, values, rendered):
@@ -226,7 +248,7 @@ def prepare(service, recipe, model, values, rendered):
         _require(not deck.warnings and not deck.includes and _sha(deck.main.original) == identity["sha256"]
                  and {b.name for b in deck.blocks("*ELEMENT_*")} == {"*ELEMENT_SOLID"},
                  "Expected a flat solid-only model with no reader warnings")
-        keyword, slave, master, commands = _contact(deck, recipe, values, rendered)
+        keyword, slave, master, commands, cid, erosop = _contact(deck, recipe, values, rendered)
         reverse = _reverse(deck, FAMILIES[recipe], values)
     result = JobResult.model_validate(service.check_model(str(path), contact_geometry={}))
     data = result.data
@@ -242,7 +264,7 @@ def prepare(service, recipe, model, values, rendered):
     host = dict(method=geometry["method"], direction="A_to_B", complete=complete,
                 not_checked=geometry["not_checked"], coverage=coverage,
                 candidates=[dict(node=v["node"], depth=v["depth"]) for v in geometry["candidates"]])
-    return Input(path, identity, counts, keyword, slave, master, host, commands, reverse)
+    return Input(path, identity, counts, keyword, slave, master, host, commands, reverse, cid, erosop)
 
 
 def parse_log(text, commands, *, dump):
@@ -282,13 +304,16 @@ def parse_log(text, commands, *, dump):
 
 def parse_vectors(text, plan, count, peak):
     """Separate A-to-B and reverse nodes. Lengths use model coordinates and the dump's precision."""
+    from ..domain.model.contact import contact_family
+
+    two_sided = contact_family(plan.keyword) in (SURFACE, ERODING)
     rows, seen = [], set()
     for line in text.splitlines():
         fields = line.split()
         _require(len(fields) == 4 and re.fullmatch("[1-9][0-9]*", fields[0])
                  and all(NUMBER.fullmatch(v) for v in fields[1:]), "Invalid penetration vector")
         node = int(fields[0])
-        reverse = node in plan.master and plan.keyword in (SURFACE, ERODING)
+        reverse = node in plan.master and two_sided
         _require(node not in seen and (node in plan.slave or reverse), "Duplicate or off-contact node")
         seen.add(node)
         vector = [float(v) for v in fields[1:]]
@@ -373,7 +398,7 @@ def _summary(plan, passes, rows):
                           native_only=sorted(native_a.keys() - host_a.keys())[:INLINE],
                           native_only_count=len(native_a.keys() - host_a.keys()),
                           matched=[dict(node=n, native_minus_host=native_a[n] - host_a[n]) for n in matched])
-    reverse = {}
+    details = {}
     if plan.reverse_host is not None:
         native_b = {r["node"]: r["depth"] for r in rows if r["side"] == "B"}
         host_b = {r["node"]: r["depth"] for r in plan.reverse_host["candidates"]}
@@ -384,13 +409,17 @@ def _summary(plan, passes, rows):
             comparison_b.update(host_only=sorted(host_b.keys() - native_b.keys()),
                                 native_only=sorted(native_b.keys() - host_b.keys())[:INLINE],
                                 native_only_count=len(native_b.keys() - host_b.keys()))
-        reverse = dict(host_b_to_a=plan.reverse_host, comparison_b_to_a=comparison_b)
+        details = dict(host_b_to_a=plan.reverse_host, comparison_b_to_a=comparison_b)
+    if plan.contact_id is not None:
+        details["contact_id"] = plan.contact_id
+    if plan.erosop is not None:
+        details["erosop"] = plan.erosop
     return dict(keyword=plan.keyword, model_sha256=plan.identity["sha256"], contact_index_1based=1,
                 file_version=last["file_version"], passes=passes, native_count=last["count"],
                 max_depth=last["max_depth"], nodes=rows[:INLINE], nodes_truncated=len(rows) > INLINE,
                 side_counts=dict(A=len(native_a), B=len(rows) - len(native_a)), units="model_coordinates",
                 host=plan.host, comparison_a_to_b=comparison, read_only=True, repair_performed=False,
-                solver_validated=False, **reverse)
+                solver_validated=False, **details)
 
 
 def run(service, recipe, model, values, rendered, launch_mode):
