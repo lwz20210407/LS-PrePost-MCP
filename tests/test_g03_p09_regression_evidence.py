@@ -72,7 +72,8 @@ def test_g03_p09_host_capture_binds_exact_current_sources_without_done_upgrade()
         assert fresh[key]==data[key]
     assert len(fresh['test_modules_sha256_lf'])==8
     for path,token in fresh['test_modules_sha256_lf'].items():
-        assert hashlib.sha256((ROOT/path).read_bytes().replace(b'\r\n',b'\n')).hexdigest()==token
+        historical=subprocess.check_output(['git','show',fresh['actual_git_revision']+':'+path],cwd=ROOT,timeout=30)
+        assert hashlib.sha256(historical.replace(b'\r\n',b'\n')).hexdigest()==token
     for suite in ('focused','sdk_absence'):
         for field in ('cases','passed','skipped'):
             assert fresh[suite][field]==data[suite][field]
@@ -210,6 +211,44 @@ def test_g03_p09_host_capture_binds_exact_current_sources_without_done_upgrade()
     assert history.keys()==active.keys()
     assert {p for p in history if history[p]!=active[p]}=={
         'src/ls_prepost_mcp/domain/model/'+name+'.py' for name in ('operations','quality','selectors')}
+    prior=fresh
+    future=latest
+    latest=FOLDER.parent/'g03-p09-contact-guards'/'evidence.json'
+    raw=latest.read_bytes().replace(b'\r\n',b'\n')
+    assert hashlib.sha256(raw).hexdigest()=='627791d0351803e7321a3cdc2872329e69018be9d255addc853940995252541c'
+    fresh=read(latest)
+    assert fresh['previous']==dict(
+        path=future.relative_to(ROOT).as_posix(),actual_git_revision=prior['actual_git_revision'],
+        evidence_sha256_lf=hashlib.sha256(future.read_bytes().replace(b'\r\n',b'\n')).hexdigest(),
+        report_sha256_lf=prior['report_sha256_lf'],
+    )
+    assert fresh['schema_version']==8 and fresh['historical_individual_tests_available'] is True
+    assert fresh['actual_git_revision']=='2b639fafde8049342b796d389fd52a68b3f0bb22'
+    assert fresh['source_tree']=='13c19bc59e7451af88adbbf41e32613264735bd2'
+    assert fresh['source_snapshot_sha256']=='0739c7e7ba92ab87e4c6d74f9044574826856cd4af6dec6ecbdaa9c10ce1c62d'
+    assert fresh['source_file_count']==1277 and latest.stat().st_size<512*1024
+    assert hashlib.sha256(latest.with_name('report.md').read_bytes().replace(b'\r\n',b'\n')).hexdigest()==fresh['report_sha256_lf']
+    assert all(re.search(r'[A-Za-z]:[\\/]|\\\\[^\\]+\\',value) is None for value in strings(fresh))
+    for key in ('task_ids','status','verification_level','native_executed','solver_executed',
+                'source_before_after_equal','working_tree_dirty'):
+        assert fresh[key]==prior[key]
+    quality='tests/test_keyword_engine_quality.py'
+    assert prior['test_modules_sha256_lf'][quality]=='f9033c767e554deaa8bce3eb42b91cfb926bafbf26fc47d71c03386a97f62dd7'
+    assert fresh['test_modules_sha256_lf']=={
+        **prior['test_modules_sha256_lf'], quality:'a149591f38fd67b94a300caf9db64255f04dfb63a0048ef3bc00e7ca900aecf1'}
+    for name,expected in fresh['test_modules_sha256_lf'].items():
+        assert hashlib.sha256((ROOT/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()==expected
+    for suite in ('focused','sdk_absence'):
+        for field in ('cases','passed','skipped'):
+            assert fresh[suite][field]==prior[suite][field]
+    assert fresh['sdk_absence']['complete_minimal_environment'] is False
+    observation=fresh['sdk_absence']['observation']
+    assert observation['loaded_ansys_dyna_core_modules']==[] and observation['blocked_import_count']>0
+    assert observation['native_executed'] is False and observation['exit_code']==0
+    history,active=active,_source_blobs(fresh)
+    assert history.keys()==active.keys()
+    assert {p for p in history if history[p]!=active[p]}=={
+        'src/ls_prepost_mcp/domain/model/'+name+'.py' for name in ('geometry','operations','quality')}
     paths=list(active)
     current=subprocess.check_output(['git','hash-object','--',*paths],cwd=ROOT,text=True,timeout=30).splitlines()
     assert dict(zip(paths,current,strict=True))==active
