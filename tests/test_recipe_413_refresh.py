@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 
 from ls_prepost_mcp.automation import contact_check, recipes
+from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "docs/decisions/evidence/a08-413-refresh"
@@ -116,7 +117,10 @@ def test_replay_sources_cover_dispatch_engines_inputs_and_assertions(capture, fo
     assert sorted(contact_check.FAMILIES) == capture["contact_families"]
     assert not set(CASES).intersection(contact_check.FAMILIES)
     for path, expected in LATEST["active_lf"].items():
-        assert digest((ROOT / path).read_bytes()) == expected, path
+        if path == "src/ls_prepost_mcp/native/versions.py":
+            assert_version_extension(ROOT / path, expected)
+        else:
+            assert digest((ROOT / path).read_bytes()) == expected, path
 
     def git(*args, data=None):
         return subprocess.check_output(["git", *args], cwd=ROOT, input=data, timeout=40)

@@ -7,7 +7,8 @@ from ls_prepost_mcp.fringe_image import compare
 
 E = Path(__file__).resolve().parents[1] / "docs/decisions/evidence"
 PREVIOUS = E / "q03-serial-tensors/images.json"
-RECEIPT = PREVIOUS.with_name("images-d34b.json")
+LAST = PREVIOUS.with_name("images-d34b.json")
+RECEIPT = PREVIOUS.with_name("images-d35b.json")
 
 
 def read(path):
@@ -19,14 +20,18 @@ def digest(path):
 
 
 def test_displayed_stress_components_and_mises_follow_the_same_live_ids_and_state():
-    assert digest(RECEIPT) == "61aeb81b7b83220ead186c6d5ec3efd44ef342056369189cffa0b229e61523d9"
+    assert digest(RECEIPT) == "ced0d2a71d7cb8d803f748d2523085e4442145380d0f805036506cd86226788d"
+    assert digest(LAST) == "61aeb81b7b83220ead186c6d5ec3efd44ef342056369189cffa0b229e61523d9"
     assert digest(PREVIOUS) == "2514736cf85b93fc240de660010032dc5abacb24269f4d2a6846ac809b23c240"
     proof = read(RECEIPT)
-    large = read(E / "q03-serial-tensors/observations-d34b.json")
-    small = read(E / "q03-automatic-layer/observations-d34b.json")
+    large = read(E / "q03-serial-tensors/observations-d35b.json")
+    small = read(E / "q03-automatic-layer/observations-d35b.json")
     assert proof["readback_head"] == large["head"] == small["head"]
     rows = proof["runs"]
     for old, new in zip(read(PREVIOUS)["runs"], rows, strict=True):
+        assert old["tensor_job"] != new["tensor_job"]
+        assert dict(old, tensor_job=new["tensor_job"]) == new
+    for old, new in zip(read(LAST)["runs"], rows, strict=True):
         assert old["tensor_job"] != new["tensor_job"]
         assert dict(old, tensor_job=new["tensor_job"]) == new
     assert len(rows) == 10

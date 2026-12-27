@@ -29,7 +29,37 @@ def feature_replay():
     assert sorted(k for k in old if old[k] != now[k]) == latest["changed_sources"] == [
         "domain/results/lasso_backend.py", "model_target_tools.py",
     ]
-    for name, token in now.items():
+    current_path = EV / "g04-paired-replay/geometry-replay.json"
+    assert digest(current_path) == "8e1f45300f11df100885d57866c178ad3ab79e08e24ce046b0ca21ad2c1899dc"
+    paired = json.loads(current_path.read_bytes())
+    assert paired["previous_sha256_lf"] == digest(latest_path)
+    assert paired["tree"] == "1b8766b823bb8d0c540e29963d7f20186c2da3e8" and paired["source_file_count"] == 1226
+    assert paired["measured_source"] == dict(
+        actual_git_head="565bf203fb9d52a31c2a74469a995b75749d2b52", working_tree_dirty=False,
+        source_snapshot_sha256="1c7846ba41f1a3025375a80cb9d035d254c9bf37e3156708bb9abc7cdcbbeaf4", git_diff_sha256=hashlib.sha256(b"").hexdigest(),
+    )
+    assert paired["source_before_after_equal"] and paired["history_unique_jobs"] == 416
+    same = ("task", "reader", "sources", "totals", "baseline_sha256_lf", "native_executed", "solver_executed")
+    assert all(paired[key] == latest[key] for key in same)
+    assert not paired["solver_executed"] and not paired["native_executed"]
+    current = paired["modules_sha256_lf"]
+    assert current.keys() == now.keys()
+    assert sorted(k for k in now if current[k] != now[k]) == paired["changed_sources"] == [
+        "entity_query.py", "model_target_tools.py",
+    ]
+    archived, jobs = set(), set()
+    for earlier, row in zip(latest["cases"], paired["cases"], strict=True):
+        assert row == dict(earlier, runs=row["runs"])
+        assert row["runs"].keys() == earlier["runs"].keys() == {"full", "compact"}
+        for profile, ids in row["runs"].items():
+            before = earlier["runs"][profile]
+            assert before.keys() == ids.keys()
+            archived.update(before.values())
+            for uid in ids.values():
+                assert len(uid) == 32 and int(uid, 16) >= 0 and uid not in jobs
+                jobs.add(uid)
+    assert len(jobs) == len(archived) == 52 and jobs.isdisjoint(archived)
+    for name, token in current.items():
         assert digest(ROOT / "src/ls_prepost_mcp" / name) == token
     return replay
 

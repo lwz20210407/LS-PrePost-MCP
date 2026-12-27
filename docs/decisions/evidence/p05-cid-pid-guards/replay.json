@@ -1,0 +1,1193 @@
+{
+  "schema": 1,
+  "head": "e2d2d955d80acf9cccbd96d9871aa30ef209c9cc",
+  "tree": "576dbf519536ddabd1978c8104509c5c2a1095e9",
+  "snapshot": "161e6cceee604cae07299cf59851a2c5bffb7addd3d077eb8d6e87eafa89b5a8",
+  "source_files": {
+    "src/ls_prepost_mcp/domain/model/loads.py": "0b6ab7b557c460592ce5ff8dfd03d5bcc3943452b2fd657aeedc8cb5d66e05e3",
+    "src/ls_prepost_mcp/domain/model/references.py": "5fd2083eb40c14c4d10bc201fc711740b936fb4326d115310dd5c7dd3515b505",
+    "src/ls_prepost_mcp/domain/model/operations.py": "907c32f6ddf0a760b6b7ea66addc313459a96e903e71a6864cbd23f39c08c737",
+    "src/ls_prepost_mcp/domain/model/deck.py": "469075eea1e0c8a98ea24a2e632bfec7d4fd3bff529fe759f009698a01cc4d89",
+    "tests/test_load_pid_boundary.py": "a36ec21ee31394e689b4b7abaab6d4973eab2225034a6239fbabed4b71db3f50",
+    "tests/test_load_identity_inputs.py": "ca7a10caee85ff0b189f7ffbbe4d9b94bad7d4c807f871c576cd4fea6a7280bc",
+    "src/ls_prepost_mcp/model_target_tools.py": "1a17d81b1e51dcd6818cda0bca7ccc26f98e9583ba4e9c7eeee19aa102fe689d",
+    "src/ls_prepost_mcp/server.py": "0dc4b29f802fdf9ef64a8a14321040d5a0fffb74b3e25faa19b77a541d9f3dd4",
+    "src/ls_prepost_mcp/compact_server.py": "8b1bf2051503d21e1d2c0a8511b3f20a5631a0386db83efab93f2fbe17df73ee",
+    "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2"
+  },
+  "precursor": "93218b8cfc4753a68d0b9e75ce1c3e53f45fe0e5",
+  "precursor_files": {
+    "src/ls_prepost_mcp/domain/model/loads.py": "0b6ab7b557c460592ce5ff8dfd03d5bcc3943452b2fd657aeedc8cb5d66e05e3",
+    "src/ls_prepost_mcp/domain/model/references.py": "5fd2083eb40c14c4d10bc201fc711740b936fb4326d115310dd5c7dd3515b505",
+    "src/ls_prepost_mcp/domain/model/operations.py": "ab7819e23ff5bde2ff7767a66ac56e25dcd695034cbc08e8a54e331f21da611c",
+    "tests/test_load_pid_boundary.py": "a36ec21ee31394e689b4b7abaab6d4973eab2225034a6239fbabed4b71db3f50"
+  },
+  "source_count": 1240,
+  "native": false,
+  "transport": "stdio",
+  "backend": "keyword-engine",
+  "drivers": {
+    "capture.py": "56fc189b571753640d9948d795b421917d1cd4f02cb73e87cd062404f44c98bb",
+    "loadguard.py": "0197552b33aef40544413398f2e0020e9b194653c48f6ea79151e591c432bd6e",
+    "auditload05.py": "0a6aa89c224a034dd923022fad4b72d15e34ae09247811f51f6c2ef814cf6461"
+  },
+  "context_sha256": "4da7ad9a7f01a928a88787375d304a59db4604ddc11434accef79b0aced7d5f1",
+  "completion_sha256": "a5d1bf89c99a89b594e40b12623fdbbe099e59f6dafcd5b697b5ba5cad51699d",
+  "requests": {
+    "local-part": [
+      {
+        "op": "add_boundary",
+        "kind": "cnrb",
+        "target": {
+          "nodes": [
+            3,
+            4
+          ]
+        },
+        "units": "mm-ms-kg",
+        "pid": 1
+      }
+    ],
+    "include-part": [
+      {
+        "op": "add_boundary",
+        "kind": "cnrb",
+        "target": {
+          "nodes": [
+            3,
+            4
+          ]
+        },
+        "units": "mm-ms-kg",
+        "pid": 4
+      }
+    ],
+    "include-body": [
+      {
+        "op": "add_boundary",
+        "kind": "cnrb",
+        "target": {
+          "nodes": [
+            3,
+            4
+          ]
+        },
+        "units": "mm-ms-kg",
+        "pid": 7
+      }
+    ],
+    "batch-body": [
+      {
+        "op": "add_boundary",
+        "kind": "cnrb",
+        "target": {
+          "nodes": [
+            3,
+            4
+          ]
+        },
+        "units": "mm-ms-kg",
+        "pid": 8
+      },
+      {
+        "op": "add_boundary",
+        "kind": "cnrb",
+        "target": {
+          "nodes": [
+            5,
+            6
+          ]
+        },
+        "units": "mm-ms-kg",
+        "pid": 8
+      }
+    ],
+    "zero-pid": [
+      {
+        "op": "add_boundary",
+        "kind": "cnrb",
+        "target": {
+          "nodes": [
+            3,
+            4
+          ]
+        },
+        "units": "mm-ms-kg",
+        "pid": 0
+      }
+    ],
+    "negative-pid": [
+      {
+        "op": "add_boundary",
+        "kind": "cnrb",
+        "target": {
+          "nodes": [
+            3,
+            4
+          ]
+        },
+        "units": "mm-ms-kg",
+        "pid": -3
+      }
+    ],
+    "oversize-pid": [
+      {
+        "op": "add_boundary",
+        "kind": "cnrb",
+        "target": {
+          "nodes": [
+            3,
+            4
+          ]
+        },
+        "units": "mm-ms-kg",
+        "pid": 10000000000
+      }
+    ],
+    "negative-cid": [
+      {
+        "op": "add_boundary",
+        "kind": "spc",
+        "target": {
+          "nodes": [
+            7
+          ]
+        },
+        "dofs": "all",
+        "units": "mm-ms-kg",
+        "cid": -1
+      }
+    ],
+    "text-negative-cid": [
+      {
+        "op": "add_boundary",
+        "kind": "spc",
+        "target": {
+          "nodes": [
+            7
+          ]
+        },
+        "dofs": "all",
+        "units": "mm-ms-kg",
+        "cid": "-1"
+      }
+    ],
+    "unknown-cid": [
+      {
+        "op": "add_boundary",
+        "kind": "spc",
+        "target": {
+          "nodes": [
+            7
+          ]
+        },
+        "dofs": "all",
+        "units": "mm-ms-kg",
+        "cid": 44
+      }
+    ],
+    "batch-negative-cid": [
+      {
+        "op": "add_boundary",
+        "kind": "cnrb",
+        "target": {
+          "nodes": [
+            3,
+            4
+          ]
+        },
+        "units": "mm-ms-kg"
+      },
+      {
+        "op": "add_boundary",
+        "kind": "spc",
+        "target": {
+          "nodes": [
+            7
+          ]
+        },
+        "dofs": "all",
+        "units": "mm-ms-kg",
+        "cid": -2.0
+      }
+    ],
+    "bad-dofs": [
+      {
+        "op": "add_boundary",
+        "kind": "spc",
+        "target": {
+          "nodes": [
+            7
+          ]
+        },
+        "dofs": [
+          "x",
+          1
+        ],
+        "units": "mm-ms-kg"
+      }
+    ],
+    "bad-units": [
+      {
+        "op": "add_boundary",
+        "kind": "cnrb",
+        "target": {
+          "nodes": [
+            3,
+            4
+          ]
+        },
+        "units": "mm-ms-kg"
+      },
+      {
+        "op": "add_boundary",
+        "kind": "spc",
+        "target": {
+          "nodes": [
+            7
+          ]
+        },
+        "dofs": "all",
+        "units": "mm\n*END"
+      }
+    ],
+    "absent-curve": [
+      {
+        "op": "add_boundary",
+        "kind": "nodal_load",
+        "units": "mm-ms-kg",
+        "target": {
+          "nodes": [
+            8
+          ]
+        },
+        "curve": {
+          "lcid": 6
+        },
+        "dof": "z",
+        "sf": -3.25
+      }
+    ],
+    "valid": [
+      {
+        "op": "add_boundary",
+        "kind": "cnrb",
+        "target": {
+          "nodes": [
+            3,
+            4
+          ]
+        },
+        "units": "mm-ms-kg"
+      },
+      {
+        "op": "add_boundary",
+        "kind": "cnrb",
+        "target": {
+          "nodes": [
+            5,
+            6
+          ]
+        },
+        "units": "mm-ms-kg"
+      },
+      {
+        "op": "add_boundary",
+        "kind": "spc",
+        "target": {
+          "nodes": [
+            7
+          ]
+        },
+        "dofs": "all",
+        "units": "mm-ms-kg",
+        "cid": "0"
+      },
+      {
+        "op": "add_boundary",
+        "kind": "spc",
+        "target": {
+          "nodes": [
+            8
+          ]
+        },
+        "dofs": [
+          "x",
+          "ry"
+        ],
+        "units": "mm-ms-kg",
+        "cid": 4
+      },
+      {
+        "op": "add_boundary",
+        "kind": "nodal_load",
+        "units": "mm-ms-kg",
+        "target": {
+          "nodes": [
+            8
+          ]
+        },
+        "curve": {
+          "lcid": 1
+        },
+        "dof": "z",
+        "sf": -3.25
+      }
+    ]
+  },
+  "profiles": {
+    "full": {
+      "summary_sha256": "773fb2ec7794ff2e4777ebaeb1f33792071109d1064404dcb2e92c666ba2c6dc",
+      "sources": {
+        "base": {
+          "child.k": "1d48e2635ec84708d51ea19f01f7ddeb81728268560b5c300ee1049550e8f286",
+          "main.k": "1bbaa91d8b05ae112f33e74bab0075da8f693417ca9bd80f4a70a15e212f7a73"
+        },
+        "duplicate": {
+          "child.k": "1d48e2635ec84708d51ea19f01f7ddeb81728268560b5c300ee1049550e8f286",
+          "main.k": "d71c584a7933a0583434f22e1e170c371b17e93da2e7c19b6d1a70116a6601a4"
+        },
+        "dangling": {
+          "child.k": "1d48e2635ec84708d51ea19f01f7ddeb81728268560b5c300ee1049550e8f286",
+          "main.k": "67bad5e7a90cf41f3bfcb7a63542167b113e77841465de1c579e79dbf80946fd"
+        }
+      },
+      "outputs": {
+        "child.k": "1d48e2635ec84708d51ea19f01f7ddeb81728268560b5c300ee1049550e8f286",
+        "main.k": "6378e2883e4c3650d01046472f3908c4cee4a61c9a6b6b4d96e0d048edbd7a24"
+      },
+      "calls": {
+        "input": {
+          "request_sha256": "1fd41e78c4cccf08bf2a99df30706e8e734d579687ba7b0212efb77bdd6cb157",
+          "reply_sha256": "62b7c598b2f88607579f14fd21bb78a4a2f29f14f3d4b386822bdc2ce775f1e8",
+          "operation": "check_model",
+          "status": "succeeded",
+          "check_status": "passed",
+          "ok": true,
+          "references": {
+            "defined": {
+              "part": 2,
+              "section": 1,
+              "material": 1,
+              "node_set": 1,
+              "segment_set": 1,
+              "part_set": 1,
+              "curve": 1,
+              "coordinate": 2,
+              "cnrb": 1
+            },
+            "duplicates": 0,
+            "dangling": 0,
+            "unverified_dangling": 0
+          },
+          "errors": []
+        },
+        "collision": {
+          "request_sha256": "a8eb698b7e31a6b02518075b1c8bd16669414cfcf84c7b0324381930d350ef78",
+          "reply_sha256": "9532bb0f3d40a7c7e81b820e27adc530e0e40667889c897dafa66067aaa051fd",
+          "operation": "check_model",
+          "status": "succeeded",
+          "check_status": "failed",
+          "ok": false,
+          "references": {
+            "defined": {
+              "part": 2,
+              "section": 1,
+              "material": 1,
+              "node_set": 1,
+              "segment_set": 1,
+              "part_set": 1,
+              "curve": 1,
+              "coordinate": 2,
+              "cnrb": 1
+            },
+            "duplicates": 1,
+            "dangling": 0,
+            "unverified_dangling": 0
+          },
+          "errors": [
+            {
+              "kind": "duplicate_ids",
+              "count": 1,
+              "sample": [
+                {
+                  "kind": "part",
+                  "id": 7,
+                  "sites": [
+                    {
+                      "keyword": "*CONSTRAINED_NODAL_RIGID_BODY",
+                      "file": "main.k",
+                      "line": 37,
+                      "field": "pid",
+                      "row": 7
+                    },
+                    {
+                      "keyword": "*CONSTRAINED_NODAL_RIGID_BODY",
+                      "file": "child.k",
+                      "line": 5,
+                      "field": "pid",
+                      "row": 7
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "unresolved": {
+          "request_sha256": "98f01906867f5ab8ffe0d2799f15e23b41f43fb6487fea30384745c0dc4eb914",
+          "reply_sha256": "04eb263d2f65ee98c485cef6d5086468c85c9dcdc9644842bc4b032fabc1c082",
+          "operation": "check_model",
+          "status": "succeeded",
+          "check_status": "failed",
+          "ok": false,
+          "references": {
+            "defined": {
+              "part": 2,
+              "section": 1,
+              "material": 1,
+              "node_set": 1,
+              "segment_set": 1,
+              "part_set": 2,
+              "curve": 1,
+              "coordinate": 2,
+              "cnrb": 1
+            },
+            "duplicates": 0,
+            "dangling": 1,
+            "unverified_dangling": 0
+          },
+          "errors": [
+            {
+              "kind": "dangling_references",
+              "count": 1,
+              "sample": [
+                {
+                  "kind": "part",
+                  "id": 7,
+                  "keyword": "*SET_PART_LIST",
+                  "file": "main.k",
+                  "line": 36,
+                  "field": "members",
+                  "row": null
+                }
+              ]
+            }
+          ]
+        },
+        "local-part": {
+          "request_sha256": "cc3772686b193f94e1806a328f8f95d0927fa91c9c9a02b51d1456567a70f659",
+          "reply_sha256": "33b3a4bf8ea6c8bc14e40a21dbe417e38bd99bc5a09df57895244010ba70a9fe",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "2442b1d1fcb24d4388527b6fabf8dad3",
+          "job_sha256": "9b4426025e7810dc4df1d68b7b33a7a9402130b536cb476f208be6b41fad1743",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Part ID 1 is already used by a part or nodal rigid body",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "include-part": {
+          "request_sha256": "98bdb61433b1e685a374b84ac3b698caade8ff2e7ccdf61a6163c1fe28cdbacc",
+          "reply_sha256": "d7ab4a130e05998fab33d2da0b968ab54a7651310d894c8f8c53050d9345867e",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "4f02fece88cf4979a5cd30168824c42a",
+          "job_sha256": "239a99576416198ce515192a50b08defc2a0bb3dfd81bde26649b9c45fd45949",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Part ID 4 is already used by a part or nodal rigid body",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "include-body": {
+          "request_sha256": "923e8fac880785321eb9cbe52d18103a277547421a91993d1dad5a3621c5b087",
+          "reply_sha256": "6f65b6df37de70c69eae3f6111eb9c6cbb25c51820b80a2c6f11fdd86de9ea4b",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "aaf37ccc00d544e0b2b2bd3b68ad10e8",
+          "job_sha256": "ec5ec1dfc665ded20171a18fb5480bcdcefc5bfe50d5348fea7960d6ccfa726e",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Part ID 7 is already used by a part or nodal rigid body",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "batch-body": {
+          "request_sha256": "7cc6b5e5b641450f9934d2d22c1d133f76cb7e35794e9304c317324b03a15df5",
+          "reply_sha256": "44c26c316cda0d4624c7f621f875c7d030ce631be17455051a843ac2131a20c1",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "7285a57bd712491f86562601ed00d429",
+          "job_sha256": "9cf180ff74bd28cfa59e070daa3162f415f0b91def1d76380a03e026b9477ce3",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Part ID 8 is already used by a part or nodal rigid body",
+          "persistence_attempted": false,
+          "failed_edit": 1,
+          "applied_before_failure": 2
+        },
+        "zero-pid": {
+          "request_sha256": "506dd463cd5c476ee206c5e0682a831d77ccfe9bda603c703b41537b9da26127",
+          "reply_sha256": "4ca082b56d59fe34a62b96e2547933d88d9d25851e987ad9d9aba8325d81a8da",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "269954eb9be141bd809b39f76ac4f314",
+          "job_sha256": "2d4c07c55d06b60c61f78846c08fcbac12e3940b83d20fd22f0d670d7e0ea7b3",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Nodal rigid-body PID must be positive and fit the ten-column field",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "negative-pid": {
+          "request_sha256": "0ac64a03f9d4e1ce295809f86a9562bcb99539063a3ed74764752a18c8349043",
+          "reply_sha256": "eb8a25d1e054f1858a2f993e23fc409a7a7c3fb3c74c8fa8ff105c5c0829562a",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "183e22eb44a44f69973365ac998ac7e5",
+          "job_sha256": "4da9f4f7177260871fc777f60622fa53e1869bfda150ce7c558ed3b8f66947e5",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Nodal rigid-body PID must be positive and fit the ten-column field",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "oversize-pid": {
+          "request_sha256": "add799022e2f5865a894d7ee67744909d39123b507e43d55918c6f221fcfa350",
+          "reply_sha256": "f14b6f8ed2e3e4fc15b7d8bef21962e207af4de3fe83be72654602078dbb47f1",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "b18566210fe54730bdb96a9e90bc18ab",
+          "job_sha256": "496e48384baa7b1ea24f2cd93a9b24b42062fc4401ce2ca801f18b2648d477f8",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Nodal rigid-body PID must be positive and fit the ten-column field",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "negative-cid": {
+          "request_sha256": "d86eaa09e4b139dccb955aecb74a20142707a1f05f4ffe4145f53f11fda202b5",
+          "reply_sha256": "1c7f43a528e1fbc024940c11c0c332d20fad64c43c6be04b4575fbf9182e4f80",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "59d40324cab34a9c85bc55e916bbd96a",
+          "job_sha256": "946c9538d55ef1139353e10e0373cc67d141de2a54214ba0072007e80a5aa08e",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: SPC CID must be zero (global) or a positive coordinate-system ID",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "text-negative-cid": {
+          "request_sha256": "b9b7a798a63faa3ad14492aeda0fe6b3f493bedfb907171c9a9d35b3d3cd5aab",
+          "reply_sha256": "976e08f10184aa9a75aaf56fdc4cb058eda222509387b2da1ca2cfe554fa7676",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "f900230b6e9149a59d47d48dfb073196",
+          "job_sha256": "0fa4dfc9124c8821bfeaaf86a32798c1c7a4940d8998f149433a4448331189c2",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: SPC CID must be zero (global) or a positive coordinate-system ID",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "unknown-cid": {
+          "request_sha256": "5a05c0ff79e4e3be4bbd5610fef8fc99681214e41b7b4a12b0f6a6d8e84e0feb",
+          "reply_sha256": "342b1c31000ce04a2371191cf230bd9f9b4346b16bf947a8ab49036b4da0f4da",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "f9a5b1025d1e41a589f9239f3d1d6d6d",
+          "job_sha256": "3544d9f3ca6920f9fcbd81c844bc05fdd3b935ae1fb482e90cf5d15a322ff730",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Coordinate system CID 44 is not defined",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "batch-negative-cid": {
+          "request_sha256": "bec94043d44959f3ee343600de33145d817dea8a24235b072d8b88cf76f6777f",
+          "reply_sha256": "038410d82accc1197656a01c487d692a2beb584611fdb6cdca4c250a775657d7",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "dc7550a9ae81424595fbee5d400ecc28",
+          "job_sha256": "c6c72112d725d4012308b6a5ea952ddbe41fddd24e6c9cd9288e8525b1b104ad",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: SPC CID must be zero (global) or a positive coordinate-system ID",
+          "persistence_attempted": false,
+          "failed_edit": 1,
+          "applied_before_failure": 2
+        },
+        "bad-dofs": {
+          "request_sha256": "454b6635f00bb0300c29dda211084ddb9d4a63460df39f8a69e730c981f2f2ed",
+          "reply_sha256": "0aded6bf7ec9bfb1f03393cffe4ad30c80ebe7a55866e0902dc51db1061d877e",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "c02dd1299ee7463fa50944651d91ec2b",
+          "job_sha256": "ea2ab3b7c54c0af4e7e0b75f3d732cbe1a3b816a71dd5d7422a554510428f54b",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: SPC dofs must be degree-of-freedom names or 'all'",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "bad-units": {
+          "request_sha256": "fe08ffce30bf86b95c022ef95f2792bd44a48c7e9e77211acf6c54a4de22be70",
+          "reply_sha256": "25b41139cc20b519e151bade4f45f19f22890d6bfe97aecd1fdd3b2d4b5085c5",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "eab42f555a6249e2b9d1c549210a8274",
+          "job_sha256": "a64944cb7dc5c684d8e442a82ec42c764d3953f69cc8dace40d46d43d7ffc140",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Declare the unit system of the values (units); nothing is converted",
+          "persistence_attempted": false,
+          "failed_edit": 1,
+          "applied_before_failure": 2
+        },
+        "absent-curve": {
+          "request_sha256": "515fd27e5d854294661309741f3ff533999515c57cd6f7565f350e48bfda7098",
+          "reply_sha256": "64c9f48c83cf28d380f3586d20fb6d86533c5a7fef1be148d3b87d8aa9b48c5d",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "c77d1e4fcd4648579654464a0b837d05",
+          "job_sha256": "8b313dbd385a2c859bc57207c6aa47b45d07206206643e6a9e10638494544fd8",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Curve 6 is not defined",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "valid": {
+          "request_sha256": "3947e0fca5b8564257a3e241868eb29dd5d0968844c1760afa01776158c85136",
+          "reply_sha256": "d831bb1c53abd4ef61cbde493d22d5691d541b99d72c2c8ebf9defb582bb17a9",
+          "operation": "create_entities",
+          "status": "succeeded",
+          "check_status": "passed",
+          "job_id": "1a8e7763c5ca4387aae366e7cdbf9d2f",
+          "job_sha256": "570da3bcfc01ecd0d37b0993b43db7e9a7cdd0fdb7fb120fa2c1f42d5c03cec3",
+          "job_files": [
+            "deck/child.k",
+            "deck/main.k",
+            "job.json"
+          ],
+          "artifacts": 2,
+          "checks": [
+            "edits_applied",
+            "no_new_dangling_references",
+            "saved_deck_reloads"
+          ]
+        },
+        "readback": {
+          "request_sha256": "cf7c6909b5f3791cf279ae7aaec963478dd456eb73e51f8b27abaef45456ba47",
+          "reply_sha256": "88b15e5add11cbec05c49f5e5371113cf94730ce1efd2a0c2866472592c3e56e",
+          "operation": "check_model",
+          "status": "succeeded",
+          "check_status": "passed",
+          "ok": true,
+          "references": {
+            "defined": {
+              "part": 2,
+              "section": 1,
+              "material": 1,
+              "node_set": 6,
+              "segment_set": 1,
+              "part_set": 1,
+              "curve": 1,
+              "coordinate": 2,
+              "cnrb": 3
+            },
+            "duplicates": 0,
+            "dangling": 0,
+            "unverified_dangling": 0
+          },
+          "errors": []
+        }
+      }
+    },
+    "compact": {
+      "summary_sha256": "ccc1063a48a004ef433f668e55fbecfef398163ec2cdb98d2ca67ea2e719ce81",
+      "sources": {
+        "base": {
+          "child.k": "1d48e2635ec84708d51ea19f01f7ddeb81728268560b5c300ee1049550e8f286",
+          "main.k": "1bbaa91d8b05ae112f33e74bab0075da8f693417ca9bd80f4a70a15e212f7a73"
+        },
+        "duplicate": {
+          "child.k": "1d48e2635ec84708d51ea19f01f7ddeb81728268560b5c300ee1049550e8f286",
+          "main.k": "d71c584a7933a0583434f22e1e170c371b17e93da2e7c19b6d1a70116a6601a4"
+        },
+        "dangling": {
+          "child.k": "1d48e2635ec84708d51ea19f01f7ddeb81728268560b5c300ee1049550e8f286",
+          "main.k": "67bad5e7a90cf41f3bfcb7a63542167b113e77841465de1c579e79dbf80946fd"
+        }
+      },
+      "outputs": {
+        "child.k": "1d48e2635ec84708d51ea19f01f7ddeb81728268560b5c300ee1049550e8f286",
+        "main.k": "6378e2883e4c3650d01046472f3908c4cee4a61c9a6b6b4d96e0d048edbd7a24"
+      },
+      "calls": {
+        "input": {
+          "request_sha256": "0c130b1f96d14836f06581f93c5fc7fedaf289994f966216361a84657f07d85d",
+          "reply_sha256": "62b7c598b2f88607579f14fd21bb78a4a2f29f14f3d4b386822bdc2ce775f1e8",
+          "operation": "check_model",
+          "status": "succeeded",
+          "check_status": "passed",
+          "ok": true,
+          "references": {
+            "defined": {
+              "part": 2,
+              "section": 1,
+              "material": 1,
+              "node_set": 1,
+              "segment_set": 1,
+              "part_set": 1,
+              "curve": 1,
+              "coordinate": 2,
+              "cnrb": 1
+            },
+            "duplicates": 0,
+            "dangling": 0,
+            "unverified_dangling": 0
+          },
+          "errors": []
+        },
+        "collision": {
+          "request_sha256": "0b8f3ce65c2a2d60a3eb091b5d99eb272bcffd81bd203f769affed0c453c6e5e",
+          "reply_sha256": "9dc367311d2a82fae6be3707060dff0c0c885ff13eb7a542693c717fc60703d5",
+          "operation": "check_model",
+          "status": "succeeded",
+          "check_status": "failed",
+          "ok": false,
+          "references": {
+            "defined": {
+              "part": 2,
+              "section": 1,
+              "material": 1,
+              "node_set": 1,
+              "segment_set": 1,
+              "part_set": 1,
+              "curve": 1,
+              "coordinate": 2,
+              "cnrb": 1
+            },
+            "duplicates": 1,
+            "dangling": 0,
+            "unverified_dangling": 0
+          },
+          "errors": [
+            {
+              "kind": "duplicate_ids",
+              "count": 1,
+              "sample": [
+                {
+                  "kind": "part",
+                  "id": 7,
+                  "sites": [
+                    {
+                      "keyword": "*CONSTRAINED_NODAL_RIGID_BODY",
+                      "file": "main.k",
+                      "line": 37,
+                      "field": "pid",
+                      "row": 7
+                    },
+                    {
+                      "keyword": "*CONSTRAINED_NODAL_RIGID_BODY",
+                      "file": "child.k",
+                      "line": 5,
+                      "field": "pid",
+                      "row": 7
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "unresolved": {
+          "request_sha256": "f58724504ec3a302ea45c9f8b9236bf4b3bd2265a0edbc29335031d6c33e2f53",
+          "reply_sha256": "02fe735e795281c17d55d630486a7cc2084e4cfadb955d021e50a258005a9290",
+          "operation": "check_model",
+          "status": "succeeded",
+          "check_status": "failed",
+          "ok": false,
+          "references": {
+            "defined": {
+              "part": 2,
+              "section": 1,
+              "material": 1,
+              "node_set": 1,
+              "segment_set": 1,
+              "part_set": 2,
+              "curve": 1,
+              "coordinate": 2,
+              "cnrb": 1
+            },
+            "duplicates": 0,
+            "dangling": 1,
+            "unverified_dangling": 0
+          },
+          "errors": [
+            {
+              "kind": "dangling_references",
+              "count": 1,
+              "sample": [
+                {
+                  "kind": "part",
+                  "id": 7,
+                  "keyword": "*SET_PART_LIST",
+                  "file": "main.k",
+                  "line": 36,
+                  "field": "members",
+                  "row": null
+                }
+              ]
+            }
+          ]
+        },
+        "local-part": {
+          "request_sha256": "84a81ef07dc29550b94943623c2756abde7d8f9ecf2a3366292f916d2bc0f32c",
+          "reply_sha256": "7c21c0b46d2d1ee22463d6f212b2e2fa506076d5d165c3bb433c352bd6371629",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "664aa47223e34a92b4c16b1164054adc",
+          "job_sha256": "e0a984c3552dffa2f4f97a9248eaafed0eb13bc3a9b3c995d244623557070b76",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Part ID 1 is already used by a part or nodal rigid body",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "include-part": {
+          "request_sha256": "f3fc256638aaa5e8f177c7cbd72b1cee22384563f116fe9e2f6873c345ff0cdd",
+          "reply_sha256": "078b3e999acedb21a325ccfb4c0343b8003c814406355d39a7512b81b4411b9f",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "f9bf983f45454482b25d47cae1cb4c32",
+          "job_sha256": "8ab997aee97ccd587a1aa974db5826a76750e96150727d119d2923f2271ff013",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Part ID 4 is already used by a part or nodal rigid body",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "include-body": {
+          "request_sha256": "0c7b7b518e918eb290a21bc9d576dd8c0d6b35b075bd52bc8c0da5ff6d137f53",
+          "reply_sha256": "edc3c2cf280feecdcfb6593258e755cb331c7924410894f7d096df6c8ada57fe",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "c7e15d554a7344c3aca801931e01a033",
+          "job_sha256": "4c00b3059896653b98272e155b3cbb33a0038c8d0b13bfcc8de6096ae87a802d",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Part ID 7 is already used by a part or nodal rigid body",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "batch-body": {
+          "request_sha256": "c71a4d11393654475fc8873d122115581fde6e5a13b2cdb4e3f724ce2f605c53",
+          "reply_sha256": "bca1ed0e6204a67588c0b1a47c41f3b6960f3bdc66810721f3746da49d74efba",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "e8a4fe33c66845e98605f51233b7413b",
+          "job_sha256": "c2bba9385cada8b5ff3077db093653bfe9dca74741a6ca056cf0535925aefed0",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Part ID 8 is already used by a part or nodal rigid body",
+          "persistence_attempted": false,
+          "failed_edit": 1,
+          "applied_before_failure": 2
+        },
+        "zero-pid": {
+          "request_sha256": "71a64fdefe9fcfb8ba0dd01ab3bd871b50da31e9d1c148bca6c79498fb3a368d",
+          "reply_sha256": "d6b105adff12b3e8bfd038dae2b85f61e4615053ee2e512cc6389a079e705a92",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "5631f8c6f1f542ffb82c7acbdc2be4d5",
+          "job_sha256": "2e6cc8c58629dcfd0af1c6b14855c064fe688d2784d4b9284fb067c68b1805de",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Nodal rigid-body PID must be positive and fit the ten-column field",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "negative-pid": {
+          "request_sha256": "653791d03173739852057109d9ef75cf07ce4f06492b030e76796e8e7ee25887",
+          "reply_sha256": "a0251bae8d954e312761367c3aa53721cb8c124c0682c1b88c6f1524c4a9ff0e",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "0d4c7d4cb0374b5db729e5cb6a6a843d",
+          "job_sha256": "fa0c21345de802394df4c56c57225d821329b8e0d6955776c426a13286dcb33e",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Nodal rigid-body PID must be positive and fit the ten-column field",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "oversize-pid": {
+          "request_sha256": "7b8182813b1169db6ee890c41dcd00663a92776b3e463f70ea142f8ad5f167d5",
+          "reply_sha256": "fb13dcf03cafd5c9abd5c5248a3a6a75133acd5026fe2a898ed59ffda72d95db",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "a772ead4af95451d8cb3b88f68363384",
+          "job_sha256": "22d0649819acfc1c2cd673c973a95ffde83d5c5c5721bfeb800582f6df681626",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Nodal rigid-body PID must be positive and fit the ten-column field",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "negative-cid": {
+          "request_sha256": "28a2d8b8e9535693e01f4d35dd70f42380e6db4f8e5aab5a923a2bd8e6bf2fa3",
+          "reply_sha256": "729d230a7678abe0cc0de8f4bcd66ffad9af95990e1dff962c0958ec4830b200",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "65e6055da43a4dcb94c7b038445777d1",
+          "job_sha256": "078fed081a4b0d6391f46b725af4d90eacaf7e17b94817de8d031410c3e2b6d2",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: SPC CID must be zero (global) or a positive coordinate-system ID",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "text-negative-cid": {
+          "request_sha256": "6ad4058c17945788455762369a0ba6d7eed33a726e447cac84c3b53d2bbcc13f",
+          "reply_sha256": "26be3c1bb074a95da037f45da14b2c850f744e2f2b3fcb0c8c3b21ab5dc6f1db",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "b66c320801ad481cac924777630d4fae",
+          "job_sha256": "e405a8729392f011d18d951f2975f4f2c61f3d4bac1300b2d2124b756ad496e4",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: SPC CID must be zero (global) or a positive coordinate-system ID",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "unknown-cid": {
+          "request_sha256": "70af2ed760091f6eb10a411391471bfd9d7b6410f93266a8fa79d639d0c29a82",
+          "reply_sha256": "7b51ed13eb489c5ef56040f8ea232fc57923366af031ccdf5a92d666e12d2b06",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "5b6dfbf4c2bf44cba6bd02f04e11608d",
+          "job_sha256": "be13390675f6cd56d77c97017f57958751348994826077670efc0ded5d641c91",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Coordinate system CID 44 is not defined",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "batch-negative-cid": {
+          "request_sha256": "42435525fdc0273b5d1ff3fd18e3bd2838e4802f71cb38ef2ceb38d17c9feb41",
+          "reply_sha256": "381dcabf4dd4972489ccac7a7255b61b7cdd4b471deb9407a4368e9ad1950a12",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "4e90f7c332204f218188b1dbe3880361",
+          "job_sha256": "9a88d483038bb098a7c86924458179168c9845bc5a77ae8a1553900c94946a74",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: SPC CID must be zero (global) or a positive coordinate-system ID",
+          "persistence_attempted": false,
+          "failed_edit": 1,
+          "applied_before_failure": 2
+        },
+        "bad-dofs": {
+          "request_sha256": "7ec920bef176cad1c14017060a24567aa6f9fa691aca519c3ef77ae390691ac5",
+          "reply_sha256": "fbb73d1d771605bb4968a4d4be833217d9343599aa5336ef19ca5a6d03caecfb",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "3e61d21329524c378937de0cbe999016",
+          "job_sha256": "a2dda79d29be181649adec91b945f6c858143ff0c0a6beb4749c8190f510de84",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: SPC dofs must be degree-of-freedom names or 'all'",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "bad-units": {
+          "request_sha256": "feb48eb532109e59d45b46ba78f6ba1c6f01739a70df8a52b69fba677b8f8945",
+          "reply_sha256": "a36f90712cdf9cf0441de12dd0164d8eca07d0553eaab92b660738175cb38a25",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "fd0a0db4d1c7458abea7c4f93160f5f9",
+          "job_sha256": "fae746c4cfc6a06fff5a6add46604b9e3d82d3cf326725f1ce96daeaf677956a",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Declare the unit system of the values (units); nothing is converted",
+          "persistence_attempted": false,
+          "failed_edit": 1,
+          "applied_before_failure": 2
+        },
+        "absent-curve": {
+          "request_sha256": "587acc51f7c42eb626bc4fccd284601aec889393c91d9635cceab6d534875387",
+          "reply_sha256": "e1b65abffbbfbcd4b6752691ace4146a8f4ecf6cc3fb6c6d8e82673975212036",
+          "operation": "create_entities",
+          "status": "failed",
+          "check_status": "not_reported",
+          "job_id": "057dcc3c1e5d45a6a74e4e29b0006f46",
+          "job_sha256": "dd8dbdad38ad31643bcb2484e633f0b6d3f08e5928af57bece651062dc58c86c",
+          "job_files": [
+            "job.json"
+          ],
+          "artifacts": 0,
+          "error": "FieldError: Curve 6 is not defined",
+          "persistence_attempted": false,
+          "failed_edit": 0,
+          "applied_before_failure": 0
+        },
+        "valid": {
+          "request_sha256": "eb3127ef86bd6ffb5f458133e9babf1c47e75ce810f013c9790580d19a704e0e",
+          "reply_sha256": "e4eab722913f5cbb8a7cea56a99c24154eca4491f8ded7184f528e61016d257e",
+          "operation": "create_entities",
+          "status": "succeeded",
+          "check_status": "passed",
+          "job_id": "d1512d5beefb4058a68c4af9ed55bffe",
+          "job_sha256": "52b1d05ce4b7c13c1c77d3ba817c602fdc840a52c393a5472253d9a275b0fd7e",
+          "job_files": [
+            "deck/child.k",
+            "deck/main.k",
+            "job.json"
+          ],
+          "artifacts": 2,
+          "checks": [
+            "edits_applied",
+            "no_new_dangling_references",
+            "saved_deck_reloads"
+          ]
+        },
+        "readback": {
+          "request_sha256": "2a23981c2aadb34d12874cf91b282a3b849459fb41a0d6f71943cc3aa5d6edc8",
+          "reply_sha256": "88b15e5add11cbec05c49f5e5371113cf94730ce1efd2a0c2866472592c3e56e",
+          "operation": "check_model",
+          "status": "succeeded",
+          "check_status": "passed",
+          "ok": true,
+          "references": {
+            "defined": {
+              "part": 2,
+              "section": 1,
+              "material": 1,
+              "node_set": 6,
+              "segment_set": 1,
+              "part_set": 1,
+              "curve": 1,
+              "coordinate": 2,
+              "cnrb": 3
+            },
+            "duplicates": 0,
+            "dangling": 0,
+            "unverified_dangling": 0
+          },
+          "errors": []
+        }
+      }
+    }
+  },
+  "fixture": {
+    "main": "*KEYWORD\n*PART\nblock\n         1         1         1\n*SECTION_SOLID\n         1         1\n*MAT_ELASTIC\n         1    7.8e-9  210000.0       0.3\n*NODE\n       1             0.0             0.0             0.0\n       2             1.0             0.0             0.0\n       3             1.0             1.0             0.0\n       4             0.0             1.0             0.0\n       5             0.0             0.0             1.0\n       6             1.0             0.0             1.0\n       7             1.0             1.0             1.0\n       8             0.0             1.0             1.0\n*ELEMENT_SOLID\n       1       1       1       2       3       4       5       6       7       8\n*SET_NODE_LIST\n         1\n         1         2\n*SET_SEGMENT\n         1\n         1         2         3         4\n*SET_PART_LIST\n         1\n         1\n*DEFINE_CURVE\n         1\n                 0.0                 0.0\n                 1.0                 1.0\n*DEFINE_COORDINATE_SYSTEM\n1,0,0,0,1,0,0\n0,1,0\n*INCLUDE\nchild.k\n*END\n",
+    "include": "*PART\nReserved part\n4,1,1\n*CONSTRAINED_NODAL_RIGID_BODY\n7,0,1\n*DEFINE_COORDINATE_SYSTEM\n4,0,0,0,1,0,0\n0,1,0\n",
+    "added": "*SET_NODE_LIST\n         2\n         3         4\n*CONSTRAINED_NODAL_RIGID_BODY\n         8         0         2\n*SET_NODE_LIST\n         3\n         5         6\n*CONSTRAINED_NODAL_RIGID_BODY\n         9         0         3\n*SET_NODE_LIST\n         4\n         7\n*BOUNDARY_SPC_SET\n$#    nsid       cid      dofx      dofy      dofz     dofrx     dofry     dofrz\n         4         0         1         1         1         1         1         1\n*SET_NODE_LIST\n         5\n         8\n*BOUNDARY_SPC_SET\n$#    nsid       cid      dofx      dofy      dofz     dofrx     dofry     dofrz\n         5         4         1         0         0         0         1         0\n*SET_NODE_LIST\n         6\n         8\n*LOAD_NODE_SET\n$#    nsid       dof      lcid        sf       cid        m1        m2        m3\n         6         3         1     -3.25\n"
+  }
+}

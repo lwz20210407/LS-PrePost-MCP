@@ -16,6 +16,7 @@ from .domain.results import invariants as inv
 from .domain.results import lasso_backend as lb
 from .domain.results.family import reading_family
 from .jobs import atomic_json
+from .result_selector import subset_field
 
 
 def _sha(path):
@@ -110,7 +111,7 @@ def _point_comparison(point, raw, population, layer, jobs):
 
 
 def tensor_field(service, path, family, state, mask, units, output_format, parts, native_check, stored_point, native_sampling,
-                 source_identity=None):
+                 source_identity=None, selector=None):
     if not isinstance(units, str) or not units.strip() or len(units) > 100:
         raise ValueError("Six-component stress extraction requires explicit units (up to 100 characters)")
     if native_check:
@@ -127,6 +128,8 @@ def tensor_field(service, path, family, state, mask, units, output_format, parts
     parameters = dict(path=str(source), family=family, quantity="stress", state=state, mask=mask,
                       units=units, output_format=output_format, part_ids=parts, native_check=native_check,
                       stored_point=stored_point, native_sampling=native_sampling)
+    if selector is not None:
+        parameters["selector"] = selector.model_dump(mode="json")
     directory, manifest = service.jobs.create("extract_field", parameters)
     manifest["inputs"] = [{"path": path, "sha256": sha} for path, sha in before.items()]
     artifacts, checks, data = [], [], {}
@@ -143,6 +146,8 @@ def tensor_field(service, path, family, state, mask, units, output_format, parts
         with service._guard():
             raw = lb.field(source, family, "stress", state=-1 if state == -1 else state-1, mask=mask,
                            part_ids=parts, stored_point=stored_point)
+            if selector is not None:
+                raw = subset_field(source, selector, raw)
         ids = np.asarray(raw["ids"])
         values, alive = np.asarray(raw["values"], dtype=float), np.asarray(raw["alive"], dtype=bool)
         if (ids.ndim != 1 or ids.dtype.kind not in "iu" or len(set(map(int, ids))) != ids.size
@@ -177,6 +182,9 @@ def tensor_field(service, path, family, state, mask, units, output_format, parts
                                   "finite_count": "returned rows with all six components finite"},
                     preview={"ids": raw["ids"][:20].tolist(), "values": raw["values"][:20].tolist()},
                     preview_truncated=int(keep.sum()) > 20, full_data="CSV/NPZ artifacts; no full tensor array in MCP")
+        if selector is not None:
+            data["selection"] = raw["selection"]
+            checks.append(CheckResult(name="selector_resolved", status="passed"))
         if native_check:
             if point is None:
                 data["native_comparison"] = _native_agreement(service, source, raw, native_sampling,

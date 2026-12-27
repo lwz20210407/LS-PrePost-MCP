@@ -12,7 +12,7 @@
 | `check_gui_keywords` | P09 | session_id*: string |
 | `check_gui_shell_quality` | P09 | session_id*: string; thresholds*: object; units*: string |
 | `check_gui_solid_quality` | P09 | session_id*: string; checks*: array; units*: string; capture_failed_ids: boolean |
-| `check_model` | P09, P12 | model*: string; thresholds: union/ref; coincident_tolerance: union/ref; include_mesh: boolean; contact_geometry: union/ref; native_contact: boolean; native_keyword_check: boolean |
+| `check_model` | P09, P12 | model*: string; thresholds: union/ref; coincident_tolerance: union/ref; include_mesh: boolean; contact_geometry: union/ref; native_contact: boolean; native_keyword_check: boolean; native_include_snapshot: boolean |
 | `checkpoint_gui_session` | P11 | session_id*: string |
 | `close_gui_session` | I08 | session_id*: string; save_checkpoint: boolean |
 | `combine_gui_selections` | G03 | session_id*: string; entity_type*: string; left_ids*: array; right_ids*: array; operation: string |
@@ -59,8 +59,8 @@
 | `extract_d3plot_nodal` | Q03 | path*: string; node_ids*: array; quantity*: string; states*: array; units*: string |
 | `extract_d3plot_stress` | Q03 | path*: string; element_type*: string; element_ids*: array; states*: array; integration_point*: integer; units*: string; relative_tolerance: number; validity_policy: string |
 | `extract_database` | Q06 | path*: string; database*: string; component*: string; units*: string; branch: union/ref; shard: union/ref; entity_ids: union/ref; time_units: string; native_check: boolean; source_kind: union/ref |
-| `extract_field` | Q03, Q04 | path*: string; family*: string; quantity*: string; state: union/ref; mask: string; units: union/ref; output_format: string; part_ids: union/ref; native_check: boolean; stored_point: union/ref; native_sampling: string |
-| `extract_history` | Q05 | path*: string; domain*: string; quantity*: string; entity_ids: union/ref; units*: string; time_units*: string; source_kind: string; native_check: boolean; stored_point: union/ref; native_sampling: string |
+| `extract_field` | Q03, Q04 | path*: string; family*: string; quantity*: string; state: union/ref; mask: string; units: union/ref; output_format: string; part_ids: union/ref; native_check: boolean; stored_point: union/ref; native_sampling: string; selector: union/ref |
+| `extract_history` | Q05 | path*: string; domain*: string; quantity*: string; entity_ids: union/ref; units*: string; time_units*: string; source_kind: string; native_check: boolean; stored_point: union/ref; native_sampling: string; selector: union/ref |
 | `extract_lsreader_nodal` | Q03 | path*: string; node_ids*: array; quantity*: string; states*: array; units*: string |
 | `extract_native_ascii_curve` | Q06 | path*: string; database*: string; component*: integer; units*: string; entity_id: union/ref; side: union/ref |
 | `extract_native_binout_curve` | Q06 | path*: string; branch*: string; quantity*: string; units*: string; entity_id: union/ref; session_id: union/ref |
@@ -118,7 +118,7 @@
 | `probe_environment` | I08 | 无 |
 | `probe_scl` | A03 | model*: string |
 | `process_curve` | Q07 | path*: string; operation*: string; units*: string; time_column: integer; value_column: integer; delimiter: string; skip_rows: integer |
-| `query_entities` | A05 | path*: string; selector*: union/ref; source_kind: string; state: union/ref; quantity: union/ref; units: union/ref; stored_point: union/ref |
+| `query_entities` | A05 | path*: string; selector*: union/ref; source_kind: string; state: union/ref; quantity: union/ref; units: union/ref; stored_point: union/ref; keyword_model: union/ref |
 | `read_job` | I08 | job_id*: string |
 | `record_to_recipe` | I08 | recording*: string; bindings: union/ref; outputs: union/ref; expected_counts: union/ref; file_type: string |
 | `recover_gui_session` | I08 | session_id*: string |
@@ -158,7 +158,7 @@
 | `set_gui_entity_visibility` | G02 | session_id*: string; entity_type*: string; mode*: string; entity_ids: union/ref; capture: boolean |
 | `set_gui_node_coordinates` | P08 | session_id*: string; nodes*: array; units*: string; tolerance: number |
 | `set_gui_part_visibility` | G02 | session_id*: string; mode*: string; part_ids: union/ref |
-| `set_view` | I08 | context: string; session_id: union/ref; model: union/ref; file_type: string; view: union/ref; projection: union/ref; rotation_xyz_degrees: union/ref; zoom_scale: union/ref; pan_xy: union/ref; fit: boolean; center_on: union/ref; save_preset_name: union/ref; restore_preset_name: union/ref; capture: boolean; execute: boolean |
+| `set_view` | I08 | context: string; session_id: union/ref; model: union/ref; file_type: string; view: union/ref; projection: union/ref; rotation_xyz_degrees: union/ref; zoom_scale: union/ref; pan_xy: union/ref; fit: boolean; center_on: union/ref; save_preset_name: union/ref; restore_preset_name: union/ref; capture: boolean; execute: boolean; save_native_view_name: union/ref; restore_native_view_name: union/ref |
 | `show_gui_session` | I08 | session_id*: string; maximize: boolean; keep_on_top: boolean |
 | `start_gui_session` | I08 | 无 |
 | `start_session_recording` | A07 | session_id*: string |

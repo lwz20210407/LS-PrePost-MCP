@@ -1,0 +1,173 @@
+"""G03 field evidence for the explicit keyword-to-d3plot set path."""
+
+import hashlib
+import json
+import re
+import struct
+import subprocess
+from pathlib import Path
+
+import pytest
+
+PROJECT = Path(__file__).resolve().parents[1]
+EV = PROJECT / "docs/decisions/evidence"
+OBS = EV / "g03-paired-sets/observations.json"
+DATA = json.loads(OBS.read_bytes())
+CURRENT = EV / "g03-paired-selector/observations.json"
+REPLAY = json.loads(CURRENT.read_bytes())
+SOURCE = "src/ls_prepost_mcp/"
+SCENARIOS = ("keyword", "keyword-plane", "unpaired", "reference", "reference-plane", "deformed",
+             "deformed-plane", "reference-mismatch", "owners-mismatch", "ordered-mismatch", "orientation-mismatch")
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def token(value):
+    return sha(json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode())
+
+
+def test_bolt_set_pair_provenance_and_all_107_input_digests():
+    assert sha(OBS.read_bytes().replace(b"\r\n", b"\n")) == "94c2de8fbae9681318c7c822694265f3e8bc1d3b1c32156ae1056413e5dac7b5"
+    assert DATA["task"] == "G03" and DATA["native"] is DATA["solver"] is False
+    assert DATA["source"] == dict(
+        head="d51793f69de4d1d9583213d4cfa2b663af6d2208", tree="16b391224304c4fc7207ba75297a7f4e58b4cd15",
+        snapshot="2b9bbd97f91ad04e5c709dff618d5ebae3e9fd325b534221389f560878666dba", count=1212,
+    )
+    names = {"tests/test_paired_result_sets.py", "examples/workflows/engineering_request.py"}
+    names |= {SOURCE + file for file in (
+        "entity_query.py", "model_target_tools.py", "paired_sets.py", "domain/model/selectors.py",
+        "domain/model/node_sets.py", "domain/model/geometry.py", "domain/model/_identity.py",
+        "domain/results/lasso_backend.py", "domain/results/family.py", "result_entities.py", "core/contracts.py",
+    )}
+    assert sha(CURRENT.read_bytes().replace(b"\r\n", b"\n")) == "1aea3d4d10677e5dd241f5a483c3dad44af341bacbb8ef62747c55c362f3adf6"
+    assert REPLAY["source"] == dict(
+        head="e2d2d955d80acf9cccbd96d9871aa30ef209c9cc", tree="576dbf519536ddabd1978c8104509c5c2a1095e9",
+        snapshot="161e6cceee604cae07299cf59851a2c5bffb7addd3d077eb8d6e87eafa89b5a8", count=1240,
+    )
+    assert REPLAY["files_lf"] == {n: sha((PROJECT / n).read_bytes().replace(b"\r\n", b"\n")) for n in names}
+    assert set(DATA["files_lf"]) == names
+    assert {n for n in names if DATA["files_lf"][n] != REPLAY["files_lf"][n]} == {
+        SOURCE + "domain/model/selectors.py"
+    }
+    original = EV / "g03-selector-states"
+    src = json.loads((original / "evidence.json").read_bytes())["sources"]["Bolt_B_Explicit"]
+    provenance = json.loads((original / "source-check.json").read_bytes())["Bolt_B_Explicit"]
+    assert DATA["upstream"] == src["source"] and provenance["every_blob_matched"] is True
+    assert provenance["commit"] == "8e89e01394267a2b18dc314cc3b01461c5735839"
+    assert DATA["source_keyword_sha256"] == src["keyword_sha256"][src["model"]]
+    assert DATA["file_count"] == provenance["file_count"] == 107 and len(src["keyword_sha256"]) == 4
+    inventory = json.loads((EV / "i01-result-family/evidence.json").read_bytes())
+    assert inventory["title_runs"]
+    for replay in inventory["title_runs"]:
+        bolt, = [r for r in replay["cases"] if r["source_id"].endswith("Bolt_B_Explicit")]
+        assert sorted(bolt["keyword_input_sha256"]) == sorted(src["keyword_sha256"].values())
+        results = bolt["result_family_sha256"]
+        assert len(results) == src["result_files"] == 103
+        assert DATA["result_sha256"] == token(results)
+        assert DATA["inputs"] == REPLAY["inputs"] == token({**src["keyword_sha256"], **results})
+
+
+def test_explicit_pairs_preserve_the_prior_failure_and_reject_four_distinct_wrong_meshes():
+    red = DATA["pilot"]
+    assert red["head"] == "697188c77e727eee002844d48a96843b3463853b"
+    old = red["source_lf"]
+    assert old[SOURCE + "entity_query.py"] != DATA["files_lf"][SOURCE + "entity_query.py"]
+    assert old[SOURCE + "model_target_tools.py"] != DATA["files_lf"][SOURCE + "model_target_tools.py"]
+    assert old[SOURCE + "result_entities.py"] == DATA["files_lf"][SOURCE + "result_entities.py"]
+    assert len(red["cases"]) == 6
+    jobs = [r["job"] for r in red["cases"] if "job" in r] + [r["job"] for r in DATA["requests"]]
+    assert len(set(jobs)) == len(jobs) == 26 and all(re.fullmatch("[a-f0-9]{32}", job) for job in jobs)
+    messages = {
+        "unpaired": "sets requires an explicit paired keyword model",
+        "reference-mismatch": "Paired reference coordinates differ at stored precision",
+        "owners-mismatch": "Paired shell connectivity or ownership differs",
+        "ordered-mismatch": "Paired solid connectivity or ownership differs",
+        "orientation-mismatch": "Paired beam connectivity, orientation or ownership differs",
+    }
+    for profile in ("full", "compact"):
+        baseline = {r["case"]: r for r in red["cases"] if r["profile"] == profile}
+        assert baseline["paired"]["tool_error"] and baseline["paired"]["code"] == "extra_forbidden"
+        assert baseline["keyword"]["status"] == "succeeded" and baseline["keyword"]["count"] == 17
+        assert baseline["unpaired"]["status"] == "failed" and baseline["unpaired"]["message"] == messages["unpaired"]
+        group = {r["scenario"]: r for r in DATA["requests"] if r["profile"] == profile}
+        assert tuple(group) == SCENARIOS
+        for key, message in messages.items():
+            failed = group[key]
+            assert failed["status"] == "failed" and "count" not in failed
+            assert failed["error"] == {"type": "ValueError", "message": message}
+        assert len({group[key]["changed_include_sha256"] for key in messages if key != "unpaired"}) == 4
+
+
+def test_state_intersection_moves_all_seventeen_nodes_without_certifying_material_metadata():
+    frame = DATA["reference_frames"]
+    expected_ids = [200034, 200039, 200044, 200050, 200057, 200065, 200074, 200206, 200211, 200216,
+                    200222, 200229, 200237, 200246, 200435, 200613, 200614]
+    assert frame["ids"] == expected_ids
+    assert frame["state"] == 102 and frame["state_time"] == 5.00006628036499
+    assert frame["keyword"] == json.loads((EV / "g03-selector-states/sets.json").read_bytes())
+    assert frame["keyword"]["predicate"] == dict(kind="sets", set_type="node", ids=[20])
+    plane = dict(kind="plane", normal=[1., 0., 0.], origin=[77.5, 0., 0.], side="positive", tolerance=0.)
+    assert frame["intersection"] == dict(entity_type="node", predicate=dict(
+        kind="boolean", operator="intersection", operands=[frame["keyword"]["predicate"], plane]))
+    assert [point[0] for point in frame["reference"]] == [75.] * 17
+    assert [point[0] for point in frame["deformed"]] == [80.] * 17
+    paired = frame["paired"]
+    assert paired["mesh"] == dict(nodes=2126, parts=7, beams=70, solids=784, shells=648,
+                                  part_move=None, coordinate_dtype="float32")
+    assert paired["files"] == 4 and paired["sha256"] == DATA["source_keyword_sha256"]
+    assert paired["resolved_sets"] == [dict(
+        set_type="node", ids=[20], member_type="node", count=17, ids_sha256=sha(struct.pack("<17q", *expected_ids)))]
+    rows = DATA["requests"]
+    assert len(rows) == 22
+    for first, second in zip(rows[:11], rows[11:], strict=True):
+        assert first["profile"] == "full" and second["profile"] == "compact"
+        assert first.keys() == second.keys()
+        assert {k for k in first if first[k] != second[k]} == {"profile", "job", "receipt_sha256", "exchange_sha256"}
+        if first["status"] == "failed":
+            continue
+        keyword = first["scenario"].startswith("keyword")
+        assert first["status"] == ("succeeded" if keyword else "partial")
+        assert first["count"] == (0 if first["scenario"] in ("keyword-plane", "reference-plane") else 17)
+        assert first["input_count"] == (4 if keyword else 107)
+        assert first["checks"]["input_bytes_unchanged"] == "passed"
+        if keyword:
+            assert first["checks"]["requested_properties"] == "passed" and not first["warnings"]
+        else:
+            assert first["checks"]["paired_reference_mesh"] == "passed"
+            assert first["checks"]["requested_properties"] == "missing"
+            assert any("material/section" in value for value in first["warnings"])
+
+
+def test_paired_set_replay_renews_all_requests_without_changing_a_result_or_pilot():
+    assert DATA.keys() == REPLAY.keys()
+    assert {k for k in DATA if DATA[k] != REPLAY[k]} == {"source", "files_lf", "requests"}
+    fresh = {"job", "receipt_sha256", "exchange_sha256"}
+    first, second = DATA["requests"], REPLAY["requests"]
+    assert len(first) == len(second) == 22
+    for before, after in zip(first, second, strict=True):
+        assert before.keys() == after.keys()
+        assert {k for k in before if before[k] != after[k]} == fresh
+        assert re.fullmatch("[a-f0-9]{32}", after["job"])
+        for k in ("receipt_sha256", "exchange_sha256"):
+            assert re.fullmatch("[a-f0-9]{64}", after[k])
+    for k in fresh:
+        assert len({item[k] for item in first + second}) == 44
+    pilot_jobs = {r["job"] for r in DATA["pilot"]["cases"] if "job" in r}
+    assert len(pilot_jobs) == 4 and pilot_jobs.isdisjoint(item["job"] for item in second)
+
+
+def test_paired_set_both_source_commits_match_the_public_records():
+    def git(*args):
+        return subprocess.check_output(["git", "--no-optional-locks", *args], cwd=PROJECT, timeout=45)
+
+    if not (PROJECT / ".git").exists() or git("rev-parse", "--is-shallow-repository").strip() == b"true":
+        pytest.skip("The two historical Git trees require a full checkout")
+    for capture in (DATA, REPLAY):
+        source = capture["source"]
+        assert git("rev-parse", source["head"] + "^{tree}").decode().strip() == source["tree"]
+        names = list(capture["files_lf"])
+        for name in names:
+            content = git("show", source["head"] + ":" + name)
+            assert sha(content.replace(b"\r\n", b"\n")) == capture["files_lf"][name]

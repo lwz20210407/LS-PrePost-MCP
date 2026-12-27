@@ -24,7 +24,16 @@ def test_q05_evidence_is_bound_to_mpp_scope_and_five_executables():
         "native_binout_database.py",
         "native_binout_scl.py",
     ):
-        assert digest(ROOT / "src/ls_prepost_mcp" / name) == DATA["modules_sha256_lf"][name]
+        path = "src/ls_prepost_mcp/" + name
+        if name == "history_tools.py":
+            current = FILE.with_name("observations-d35b.json")
+            assert digest(current) == "510e05d3ae940fe150e65cd4f74c8635706f14bc6bedeb5b804421ab8ad232d0"
+            record = json.loads(current.read_bytes())
+            assert record["prior"]["sha256_lf"] == digest(FILE)
+            assert digest(ROOT / path) == record["source_identity"][path]
+            assert DATA["modules_sha256_lf"][name] != record["source_identity"][path]
+        else:
+            assert digest(ROOT / path) == DATA["modules_sha256_lf"][name]
     db = json.loads((EVIDENCE / "q06-native-binout/observations.json").read_bytes())
     assert db["sources"]["bolt"] == DATA["sources"]["bolt"]
     assert (

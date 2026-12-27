@@ -4,6 +4,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from version_policy_evidence import assert_version_extension
+
 from ls_prepost_mcp.domain.results.ascii_spcforc import read
 from tools.current_ascii_evidence import read_current_ascii_evidence, read_historical_ascii_evidence
 
@@ -21,10 +23,10 @@ def test_current_named_native_evidence_binds_recorded_product_and_test_lf():
     assert evidence["current_source_snapshot"]["before_after_equal"] is True
     assert evidence["historical_counts_added_to_current"] is False
     revision = evidence["actual_capture_revision"]
-    assert revision == "b946e7b515ffe656b47f4b25f36d8f148b241640"
+    assert revision == "4c0127043e33faf7cd5dab0c10f45aeb9de580e9"
     snapshot = evidence["current_source_snapshot"]
-    assert snapshot["file_count"] == 1181
-    assert snapshot["sha256"] == "56e84cec7e53f2d1d6753b0d173b2165d2ae8b1bf536475063dc1daefbe1212b"
+    assert snapshot["file_count"] == 1200
+    assert snapshot["sha256"] == "b3701ed10dea9bfa74dff7ef0e65046f6b611e335f162c47b56d29c5e41c4be5"
     assert snapshot["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
     tracked = subprocess.check_output(["git", "ls-tree", "-r", revision], cwd=ROOT, text=True, timeout=15)
     blobs = {path: meta.split()[-1] for meta, path in (row.split("\t", 1) for row in tracked.splitlines())}
@@ -35,8 +37,21 @@ def test_current_named_native_evidence_binds_recorded_product_and_test_lf():
             path = Path(source["path"])
             assert not path.is_absolute() and ".." not in path.parts
             raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
-            assert hashlib.sha256(raw).hexdigest() == source["sha256_lf"], source["path"]
             assert len(source["git_blob_id"]) == 40 and source["git_blob_id"] == blobs[source["path"]]
+            original = subprocess.check_output(
+                ["git", "cat-file", "blob", source["git_blob_id"]], cwd=ROOT, timeout=15
+            ).replace(b"\r\n", b"\n")
+            assert hashlib.sha256(original).hexdigest() == source["sha256_lf"], source["path"]
+            if source["path"] == "src/ls_prepost_mcp/native/versions.py":
+                # These receipts predate the unrelated named-view guard. Neither
+                # the original bytes nor the separate addition may change.
+                assert group == "product_source_identity" and raw.startswith(original)
+                assert_version_extension(ROOT / path, source["sha256_lf"])
+            else:
+                assert raw == original, source["path"]
+                assert b"require_named_view" not in raw
+    assert sum(src["path"] == "src/ls_prepost_mcp/native/versions.py"
+               for src in evidence["product_source_identity"]) == 1
 
 
 def test_current_native_positives_and_real_rejections_are_not_combined_with_history():
@@ -214,23 +229,43 @@ def test_new_spcforc_capture_preserves_the_original_profile_and_job_provenance()
         for key in ("batch", "profile", "ordinal", "component", "kind", "host_status", "cpp_count",
                     "printed_node_ids", "corpus_id", "controls", "exact_native_points", "host_error"):
             assert current_case.get(key) == prior_case.get(key)
-    link = data["superseded_native_capture"]
+    routing = read_historical_ascii_evidence(ROOT, "spcforc_native_before_4c01270")
+    assert routing["actual_capture_revision"] == "b946e7b515ffe656b47f4b25f36d8f148b241640"
+    assert routing["current_source_snapshot"]["file_count"] == 1181
+    assert routing["current_source_snapshot"]["sha256"] == "56e84cec7e53f2d1d6753b0d173b2165d2ae8b1bf536475063dc1daefbe1212b"
+    link = routing["superseded_native_capture"]
     assert link["path"] == "docs/decisions/evidence/q06-force-motion-refresh/spcforc-native/evidence.json"
     assert link["sha256_lf"] == "6259e8c4187477033a57b337fc13aea5b02a019766c4665468787aa401a92e12"
     for key in ("profile_observations", "public_sources", "tolerances", "historical_test_evidence",
                 "current_host_outcomes", "named_component_mapping", "admission", "owned_reproduction_assets"):
-        assert data[key] == motion[key]
+        assert routing[key] == motion[key]
     for field in ("test_source_identity", "supporting_source_identity"):
-        assert {s["path"]: s["sha256_lf"] for s in data[field]} == {s["path"]: s["sha256_lf"] for s in motion[field]}
+        assert {s["path"]: s["sha256_lf"] for s in routing[field]} == {s["path"]: s["sha256_lf"] for s in motion[field]}
     before = {s["path"]: s["sha256_lf"] for s in motion["product_source_identity"]}
-    now = {s["path"]: s["sha256_lf"] for s in data["product_source_identity"]}
+    now = {s["path"]: s["sha256_lf"] for s in routing["product_source_identity"]}
     assert before.keys() == now.keys()
     assert {path for path in now if now[path] != before[path]} == {"src/ls_prepost_mcp/core/contracts.py"}
-    for current_case, prior_case in zip(data["current_cases"], motion["current_cases"], strict=True):
+    for current_case, prior_case in zip(routing["current_cases"], motion["current_cases"], strict=True):
         for key in ("batch", "profile", "ordinal", "component", "kind", "host_status", "cpp_count",
                     "printed_node_ids", "corpus_id", "controls", "exact_native_points", "host_error"):
             assert current_case.get(key) == prior_case.get(key)
-    for newer, prior in ((data, motion), (motion, versioned), (versioned, inventory), (inventory, database), (database, desktop), (desktop, retired), (retired, last), (last, previous), (previous, old)):
+    link = data["superseded_native_capture"]
+    assert link["path"] == "docs/decisions/evidence/q06-routing-refresh/spcforc-native/evidence.json"
+    assert link["sha256_lf"] == "ace7d20cc18a933d17bf82d4be382ee444e42d6de66d0784410222264c6bf4b4"
+    for key in ("profile_observations", "public_sources", "tolerances", "historical_test_evidence",
+                "current_host_outcomes", "named_component_mapping", "admission", "owned_reproduction_assets"):
+        assert data[key] == routing[key]
+    for field in ("test_source_identity", "supporting_source_identity"):
+        assert {s["path"]: s["sha256_lf"] for s in data[field]} == {s["path"]: s["sha256_lf"] for s in routing[field]}
+    before = {s["path"]: s["sha256_lf"] for s in routing["product_source_identity"]}
+    now = {s["path"]: s["sha256_lf"] for s in data["product_source_identity"]}
+    assert before.keys() == now.keys()
+    assert {path for path in now if now[path] != before[path]} == {"src/ls_prepost_mcp/post_tools.py"}
+    for current_case, prior_case in zip(data["current_cases"], routing["current_cases"], strict=True):
+        for key in ("batch", "profile", "ordinal", "component", "kind", "host_status", "cpp_count",
+                    "printed_node_ids", "corpus_id", "controls", "exact_native_points", "host_error"):
+            assert current_case.get(key) == prior_case.get(key)
+    for newer, prior in ((data, routing), (routing, motion), (motion, versioned), (versioned, inventory), (inventory, database), (database, desktop), (desktop, retired), (retired, last), (last, previous), (previous, old)):
         assert newer["superseded_native_capture"]["actual_git_revision"] == prior["actual_capture_revision"]
         assert newer["superseded_native_capture"]["included_in_current_counts"] is False
     assert data["profile_observations"] == previous["profile_observations"]
@@ -275,8 +310,10 @@ def test_new_spcforc_capture_preserves_the_original_profile_and_job_provenance()
     assert ids(versioned).isdisjoint(ids(old) | ids(previous) | ids(last) | ids(retired) | ids(desktop) | ids(database) | ids(inventory) | ids(data))
     assert len(ids(motion)) == 60
     assert ids(motion).isdisjoint(ids(old) | ids(previous) | ids(last) | ids(retired) | ids(desktop) | ids(database) | ids(inventory) | ids(versioned) | ids(data))
+    assert len(ids(routing)) == 60
+    assert ids(routing).isdisjoint(ids(old) | ids(previous) | ids(last) | ids(retired) | ids(desktop) | ids(database) | ids(inventory) | ids(versioned) | ids(motion) | ids(data))
     for field in ("capture_receipt_sha256", "raw_file_index_sha256"):
-        assert len({x["independent_readback"][field] for x in (data, motion, versioned, inventory, database, desktop, retired, last)}) == 8
+        assert len({x["independent_readback"][field] for x in (data, routing, motion, versioned, inventory, database, desktop, retired, last)}) == 9
     assert data["independent_readback"]["capture_receipt_sha256"] != last["independent_readback"]["capture_receipt_sha256"]
     assert data["independent_readback"]["raw_file_index_sha256"] != last["independent_readback"]["raw_file_index_sha256"]
 

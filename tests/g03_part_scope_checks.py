@@ -45,6 +45,32 @@ SEGMENT_SHA = {
 }
 
 
+PAIRED = EV / "g03-paired-replay"
+PAIRED_TREE = "1b8766b823bb8d0c540e29963d7f20186c2da3e8"
+PAIRED_SOURCE = dict(
+    actual_git_head="565bf203fb9d52a31c2a74469a995b75749d2b52", working_tree_dirty=False,
+    git_diff_sha256=hashlib.sha256(b"").hexdigest(),
+    source_snapshot_sha256="1c7846ba41f1a3025375a80cb9d035d254c9bf37e3156708bb9abc7cdcbbeaf4",
+)
+PAIRED_SHA = {
+    "states": "51b879bf04e78768f47e5008b5b5b880677cbfccf88a5d67e083f87d35015367",
+    "surface": "eccb00ee73ff3b59ed5c9cac341f4afee19207b5cfdd77411b30ac5594e85489",
+}
+
+
+PID = EV / "g03-pid-scope"
+PID_TREE = "576dbf519536ddabd1978c8104509c5c2a1095e9"
+PID_SOURCE = dict(
+    actual_git_head="e2d2d955d80acf9cccbd96d9871aa30ef209c9cc", working_tree_dirty=False,
+    git_diff_sha256=hashlib.sha256(b"").hexdigest(),
+    source_snapshot_sha256="161e6cceee604cae07299cf59851a2c5bffb7addd3d077eb8d6e87eafa89b5a8",
+)
+PID_SHA = {
+    "states": "7df0c5e009f129a4903a99e63e4f5b291fa1a8f13e30fa28b0e1c6ab4f87de3d",
+    "surface": "dd156e640a77c392af5f7f974642b7faa4884032bf613968ff5b7f3fdbb39f33",
+}
+
+
 def digest(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
@@ -101,7 +127,7 @@ def check_feature_pairs(kind):
     return fresh, jobs
 
 
-def check_pairs(kind):
+def check_segment_pairs(kind):
     prior, prior_jobs = check_feature_pairs(kind)
     path = SEGMENT / f"{kind}.json"
     assert digest(path) == SEGMENT_SHA[kind]
@@ -115,6 +141,44 @@ def check_pairs(kind):
     new, old = data["modules_sha256_lf"], prior["modules_sha256_lf"]
     assert new.keys() == old.keys()
     assert {k for k in old if old[k] != new[k]} == {SELECTORS, "examples/workflows/selector_states.py"}
+    jobs = check_jobs(kind, prior, data)
+    assert jobs.isdisjoint(prior_jobs)
+    return data, jobs
+
+
+def check_paired(kind):
+    prior, prior_jobs = check_segment_pairs(kind)
+    path = PAIRED / f"{kind}.json"
+    assert digest(path) == PAIRED_SHA[kind]
+    data = json.loads(path.read_bytes())
+    assert data["schema"] == 5 and data["source_file_count"] == 1226
+    assert data["tree"] == PAIRED_TREE and data["measured_source"] == PAIRED_SOURCE
+    assert data["previous_sha256_lf"] == SEGMENT_SHA[kind]
+    varied = {"schema", "source_file_count", "previous_sha256_lf", "tree", "measured_source",
+              "modules_sha256_lf", "cases"}
+    assert {k: v for k, v in data.items() if k not in varied} == {k: v for k, v in prior.items() if k not in varied}
+    new, old = data["modules_sha256_lf"], prior["modules_sha256_lf"]
+    assert new.keys() == old.keys()
+    assert {k for k in old if old[k] != new[k]} == {ENTITY}
+    jobs = check_jobs(kind, prior, data)
+    assert jobs.isdisjoint(prior_jobs)
+    return data, jobs
+
+
+def check_pairs(kind):
+    prior, prior_jobs = check_paired(kind)
+    path = PID / f"{kind}.json"
+    assert digest(path) == PID_SHA[kind]
+    data = json.loads(path.read_bytes())
+    assert data["schema"] == 6 and data["source_file_count"] == 1240
+    assert data["tree"] == PID_TREE and data["measured_source"] == PID_SOURCE
+    assert data["previous_sha256_lf"] == PAIRED_SHA[kind]
+    varied = {"schema", "source_file_count", "previous_sha256_lf", "tree", "measured_source",
+              "modules_sha256_lf", "cases"}
+    assert {k: v for k, v in data.items() if k not in varied} == {k: v for k, v in prior.items() if k not in varied}
+    new, old = data["modules_sha256_lf"], prior["modules_sha256_lf"]
+    assert new.keys() == old.keys()
+    assert {k for k in old if old[k] != new[k]} == {SELECTORS}
     for name, token in new.items():
         assert digest(ROOT / name) == token
     jobs = check_jobs(kind, prior, data)

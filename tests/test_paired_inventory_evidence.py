@@ -41,6 +41,23 @@ def test_paired_model_and_two_host_profiles_are_explicit_and_bound():
         "src/ls_prepost_mcp/result_overview.py",
     }
     previous = record
+    path = FOLDER / "pair-tensor.json"
+    assert digest(path) == "ddc03ef7685565342775afe36d4d26bac9a908cc242902bd8bf0ced278d618ed"
+    record = json.loads(path.read_bytes())
+    assert record["actual_revision"] == "65c6664aa31bd18ea0d82a476e1b49158b7da6cd"
+    assert record["capture_tree"] == "6361b011f11d0a5d4bbb301c132638fed6a5238c"
+    assert all(record[k] == previous[k] for k in ("inputs", "scope", "result", "reference"))
+    assert all(row["result_info"]["status"] == "partial" for row in previous["calls"])
+    assert all(row["extract_field"]["status"] == "succeeded" for row in previous["calls"])
+    assert len(set(ids + [row[k]["job"] for row in record["calls"] for k in keys])) == 12
+    updated = record["modules_sha256_lf"]
+    assert set(updated) - set(after) == {
+        "src/ls_prepost_mcp/post_tools.py", "src/ls_prepost_mcp/field_metrics_tools.py",
+    }
+    assert {file for file in after if after[file] != updated[file]} == {"src/ls_prepost_mcp/tensor_field.py"}
+    tensor = record
+    tensor_files = updated
+    record = previous
     path = FOLDER / "pair-basic.json"
     assert digest(path) == "8e53cc09c3b975bb162239441a55949167f27370886f3b4bdeeeca1ed95a72bb"
     record = json.loads(path.read_bytes())
@@ -62,22 +79,67 @@ def test_paired_model_and_two_host_profiles_are_explicit_and_bound():
         "tests/test_sequential_parts_minimal.py",
     }
     assert {file for file in after if after[file] != updated[file]} == {"examples/workflows/sequential_parts.py"}
+    assert len(set(ids + [row[k]["job"] for data in (tensor, record) for row in data["calls"] for k in keys])) == 16
+    assert tensor_files.keys() <= updated.keys()
+    tensor_changes = {
+        "src/ls_prepost_mcp/post_tools.py", "src/ls_prepost_mcp/field_metrics_tools.py",
+        "src/ls_prepost_mcp/tensor_field.py",
+    }
+    assert {key for key in tensor_files if updated[key] != tensor_files[key]} == tensor_changes | {"examples/workflows/sequential_parts.py"}
+    for row in tensor["calls"]:
+        assert row["result_info"]["status"] == "partial" and row["extract_field"]["status"] == "succeeded"
+        assert all(re.fullmatch("[0-9a-f]{64}", row[k]["sha256"]) for k in keys)
+    updated = {**updated, **{file: tensor_files[file] for file in tensor_changes}}
+    ids.extend(row[k]["job"] for data in (tensor, record) for row in data["calls"] for k in keys)
+    basic = record
+    path = FOLDER / "pair-selection.json"
+    assert digest(path) == "4014f17e96b32a9cf2cf80f985ec17d499b1d6df9c4ad8b32d5520e27e6a87ca"
+    record = json.loads(path.read_bytes())
+    assert record["actual_revision"] == "4c0127043e33faf7cd5dab0c10f45aeb9de580e9"
+    assert record["capture_tree"] == "9b52e042ae3f961409b79c5a68822c3cae0a5fd6"
+    assert record["source_snapshot_sha256"] == "b3701ed10dea9bfa74dff7ef0e65046f6b611e335f162c47b56d29c5e41c4be5"
+    assert all(record[k] == basic[k] for k in ("inputs", "scope", "result", "reference"))
+    assert all(row["result_info"]["status"] == "partial" for row in basic["calls"])
+    assert all(row["extract_field"]["status"] == "succeeded" for row in basic["calls"])
+    assert len(set(ids + [row[k]["job"] for row in record["calls"] for k in keys])) == 20
+    repeated = record["standard_elements_comparison"]
+    assert repeated["sha256_mesh_summary_and_eid_map"] == standard["sha256_mesh_summary_and_eid_map"]
+    assert repeated["full_test_cases"] == standard["full_test_cases"] == 46
+    current = record["modules_sha256_lf"]
+    assert current == updated
     earlier_pairs = record
     ids.extend(row[k]["job"] for row in earlier_pairs["calls"] for k in keys)
     assert all(row["result_info"]["status"] == "partial" for row in earlier_pairs["calls"])
     assert all(row["extract_field"]["status"] == "succeeded" for row in earlier_pairs["calls"])
     assert all(re.fullmatch("[0-9a-f]{64}", row[k]["sha256"]) for row in earlier_pairs["calls"] for k in keys)
+    path = FOLDER / "pair-identify-selection.json"
+    assert digest(path) == "7d135c97eb7780ab01b37f874952d0dd3b4658a5d91a0e882742a72ec8a45380"
+    record = json.loads(path.read_bytes())
+    assert record["actual_revision"] == "697188c77e727eee002844d48a96843b3463853b"
+    assert record["capture_tree"] == "cddd01b08ba23c2e20e6b9b12862277afc3830f0"
+    assert record["source_snapshot_sha256"] == "2bec092da6331ab7cd68a85283fe4780d3489958053cc844e0521566cd4fe100"
+    assert all(record[k] == earlier_pairs[k] for k in ("inputs", "scope", "result", "reference"))
+    assert len(set(ids + [row[k]["job"] for row in record["calls"] for k in keys])) == 24
+    new_files = record["modules_sha256_lf"]
+    assert new_files.keys() == current.keys()
+    assert {k for k in new_files if current[k] != new_files[k]} == {"examples/workflows/paired_identify.py"}
     path = FOLDER / "pair-identify-basic.json"
     assert digest(path) == "268a7f166fd17f67e038815859ef787ce0ccf99902d7943b5701c642ebbed2d1"
-    record = json.loads(path.read_bytes())
-    assert record["actual_revision"] == "cd6ec07476e8c17c9c2474297bab990a6a28908e"
-    assert record["capture_tree"] == "f8c6b203dabffcf789904d9b9619e9268af8a4ce"
-    assert record["source_snapshot_sha256"] == "4e5701bc89800dd73da963b4c18acee99a484ff0ce306160d97be2ebfd2f1950"
-    assert all(record[k] == earlier_pairs[k] for k in ("inputs", "scope", "result", "reference"))
-    assert len(set(ids + [row[k]["job"] for row in record["calls"] for k in keys])) == 16
-    new_files = record["modules_sha256_lf"]
-    assert new_files.keys() == updated.keys()
-    assert {k for k in new_files if updated[k] != new_files[k]} == {"examples/workflows/paired_identify.py"}
+    direct = json.loads(path.read_bytes())
+    assert direct["actual_revision"] == "cd6ec07476e8c17c9c2474297bab990a6a28908e"
+    assert direct["capture_tree"] == "f8c6b203dabffcf789904d9b9619e9268af8a4ce"
+    assert direct["source_snapshot_sha256"] == "4e5701bc89800dd73da963b4c18acee99a484ff0ce306160d97be2ebfd2f1950"
+    assert all(direct[k] == basic[k] == record[k] for k in ("inputs", "scope", "result", "reference"))
+    assert {row["profile"] for row in direct["calls"]} == {"full", "compact"}
+    assert len(direct["calls"]) == 2
+    assert all(row["result_info"]["status"] == "partial" for row in direct["calls"])
+    assert all(row["extract_field"]["status"] == "succeeded" for row in direct["calls"])
+    assert all(re.fullmatch("[0-9a-f]{64}", row[k]["sha256"]) for row in direct["calls"] for k in keys)
+    assert len(set(ids + [row[k]["job"] for run in (direct, record) for row in run["calls"] for k in keys])) == 28
+    main_files = direct["modules_sha256_lf"]
+    assert main_files.keys() == basic["modules_sha256_lf"].keys() == new_files.keys()
+    assert {k for k, v in main_files.items() if v != basic["modules_sha256_lf"][k]} == {"examples/workflows/paired_identify.py"}
+    assert {k for k, v in main_files.items() if v != new_files[k]} == tensor_changes
     for file, checksum in new_files.items():
         assert digest(ROOT / file) == checksum
     sources = record["inputs"]

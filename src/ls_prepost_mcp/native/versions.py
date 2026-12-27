@@ -206,3 +206,12 @@ def dependency_supported(name, actual):
     if name not in DEPENDENCIES:
         raise ValueError("Unknown dependency capability")
     return actual == DEPENDENCIES[name]
+
+
+def require_named_view(executable):
+    """G01 orientation recall has been measured only on this exact Win32 build."""
+    build = require_capability(executable, "visible_graphics")
+    if (build["file_version"] != "4.13.0.1"
+            or build["version_source"] != "file_version_resource" or build["resource_conflict"]):
+        raise ValueError("Native view recall requires the verified 4.13.0.1 Win32 build")
+    return build

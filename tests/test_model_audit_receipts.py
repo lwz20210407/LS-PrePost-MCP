@@ -9,7 +9,7 @@ from pathlib import Path
 from examples.workflows import solid_keyword_audit as public
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.service import Service
-from tests.recipe_replay_identity import check_discovery_delta
+from tests.contact_audit_scope import check_source
 from tests.test_model_audit_recipe import LIMITS, mixed
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -158,7 +158,7 @@ def test_the_latest_run_recipe_source_and_model_are_identified():
     }
     assert len(active) == 15
     for path, checksum in active.items():
-        check_discovery_delta(path, checksum, LATEST["head"])
+        check_source(path, checksum)
 
 
 def check_program(program, run, prior, name):

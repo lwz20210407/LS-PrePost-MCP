@@ -12,6 +12,10 @@ OLD = EV / "g03-p12-ncac-d21"
 DATA = json.loads(FILE.read_bytes())
 REPLAY = FILE.with_name("part-scope.json")
 SCOPE = json.loads(REPLAY.read_bytes())
+PAIRED = FILE.with_name("paired-scope.json")
+CURRENT = json.loads(PAIRED.read_bytes())
+PID_FILE = FILE.with_name("pid-scope.json")
+LATEST = json.loads(PID_FILE.read_bytes())
 
 
 def digest(path):
@@ -35,7 +39,7 @@ def test_original_omission_and_driver_failure_remain_explicit():
     assert integrated["source_snapshot_sha256"] == "8aa794538b025f4505905ad3e89b9a03ebfa4a333ae306bd610fc4ce2f6401eb"
     assert not integrated["dirty"] and integrated["files"] == 1101
     assert integrated["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
-    for name, token in SCOPE["modules_sha256_lf"].items():
+    for name, token in LATEST["modules_sha256_lf"].items():
         assert digest(ROOT / name) == token
     assert not re.search(r'(?<!\w)[A-Za-z]:[\\/]|\\\\|/Users/|/home/|/tmp/|@', json.dumps(DATA))
     for key in ("entity_id", "coordinates", "body_ids", "part_ids", "material_ids", "path", "elements", "nodes"):
@@ -109,3 +113,103 @@ def test_part_scope_recheck_keeps_missing_properties_and_does_not_publish_model_
     assert not re.search(r'(?<!\w)[A-Za-z]:[\\/]|\\\\|/Users/|/home/|/tmp/|@', json.dumps(SCOPE))
     for key in ("entity_id", "coordinates", "body_ids", "part_ids", "material_ids", "path", "elements", "nodes"):
         assert f'"{key}":' not in json.dumps(SCOPE)
+
+
+def test_ncac_pair_replay_keeps_real_rejections_and_scope_limits():
+    assert digest(PAIRED) == "6b57bdf29cdc97b0b487e734459f48bc95257d6d45970b4222f5be1e21a925d2"
+    assert CURRENT["schema"] == 3 and CURRENT["task"] == "G03"
+    assert CURRENT["previous_sha256_lf"] == digest(REPLAY)
+    assert CURRENT["read_only"] and CURRENT["native_executed"] is CURRENT["solver_executed"] is False
+    audit = CURRENT["verification"]
+    assert audit["initial_run"] == "failed" and (audit["model_rejections"], audit["schema_mismatch"]) == (2, 4)
+    assert audit["schema_delta"] == ["feature_angle", "keyword_model", "array_bound_keys"]
+    context = CURRENT["context"]
+    assert context["git_head"] == "565bf203fb9d52a31c2a74469a995b75749d2b52"
+    assert context["git_tree"] == "1b8766b823bb8d0c540e29963d7f20186c2da3e8"
+    assert context["source_snapshot_sha256"] == "1c7846ba41f1a3025375a80cb9d035d254c9bf37e3156708bb9abc7cdcbbeaf4"
+    assert context["files"] == 1226 and context["dirty"] is False
+    assert context["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
+    previous = SCOPE["modules_sha256_lf"]
+    modules = CURRENT["modules_sha256_lf"]
+    assert set(modules) == set(previous) | {
+        "src/ls_prepost_mcp/core/contracts.py", "src/ls_prepost_mcp/model_target_tools.py",
+        "src/ls_prepost_mcp/domain/model/references.py", "src/ls_prepost_mcp/domain/model/selectors.py",
+    }
+    assert {name for name in previous if modules[name] != previous[name]} == {"src/ls_prepost_mcp/entity_query.py"}
+    counts = {"econoline": (400, 817, 376, 1), "silverado": (720, 1, 0, 0), "yaris": (917, 731, 0, 0)}
+    assert CURRENT["cases"].keys() == SCOPE["cases"].keys() == counts.keys()
+    active_ids = set()
+    for case, sample in CURRENT["cases"].items():
+        prior = SCOPE["cases"][case]
+        fields = ("unique_parts", "unique_bodies", "overlap", "requested_overlap")
+        assert tuple(sample["counts"][k] for k in fields) == counts[case]
+        for key in ("selector_sha256", "input_sha256"):
+            assert sample[key] == prior[key]
+        assert set(sample["runs"]) == {"full", "compact"}
+        for profile, row in sample["runs"].items():
+            assert row["job_id"] not in active_ids and re.fullmatch("[a-f0-9]{32}", row["job_id"])
+            active_ids.add(row["job_id"])
+            assert row["schema_sha256"] != prior["runs"][profile]["schema_sha256"]
+            for key in ("schema_sha256", "manifest_sha256", "observed_rows_sha256"):
+                assert re.fullmatch("[a-f0-9]{64}", row[key])
+            if case == "econoline":
+                assert row["status"] == "failed" and row["returned"] == 0
+                assert row["error"] == dict(type="FieldError", message="Duplicate Part IDs make the selection ambiguous")
+                assert row["observed_rows_sha256"] == hashlib.sha256(b"[]").hexdigest()
+            else:
+                assert row["status"] == "partial" and row["error"] is None
+                assert row["observed_rows_sha256"] == prior["verified_rows_sha256"]
+                assert row["returned"] == prior["selected"]
+    assert len(active_ids) == 6 and all(uid not in json.dumps(SCOPE) + json.dumps(DATA) for uid in active_ids)
+    assert not re.search(r'(?<!\w)[A-Za-z]:[\\/]|\\\\|/Users/|/home/|/tmp/|@', json.dumps(CURRENT))
+    for key in ("entity_id", "coordinates", "body_ids", "part_ids", "material_ids", "path", "elements", "nodes"):
+        assert f'"{key}":' not in json.dumps(CURRENT)
+
+
+def test_part_and_cnrb_overlap_is_not_a_duplicate_part_and_limits_remain_explicit():
+    assert digest(PID_FILE) == "466b094cacbb1e0db57b76d9afbc2a55bf0041ceb9f9b8fe2fc7fc9379dfa715"
+    assert LATEST["previous_sha256_lf"] == digest(PAIRED)
+    assert LATEST["task"] == "G03" and LATEST["schema"] == 4
+    assert LATEST["read_only"] and LATEST["native_executed"] is LATEST["solver_executed"] is False
+    context = LATEST["context"]
+    assert context["git_head"] == "e2d2d955d80acf9cccbd96d9871aa30ef209c9cc"
+    assert context["git_tree"] == "576dbf519536ddabd1978c8104509c5c2a1095e9"
+    assert context["files"] == 1240 and not context["dirty"]
+    assert context["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
+    assert context["source_snapshot_sha256"] == "161e6cceee604cae07299cf59851a2c5bffb7addd3d077eb8d6e87eafa89b5a8"
+    audit = LATEST["verification"]
+    assert audit["initial_run"] == "failed" and audit["corrected"] == "passed"
+    assert audit["schema_mismatch"] == 6 and audit["model_rejections"] == 0
+    assert audit["schema_delta"] == ["feature_angle", "keyword_model", "array_bound_keys"]
+    assert audit["old_driver"] != context["driver_sha256"]
+    assert audit["log_sha256"] != audit["corrected_log_sha256"]
+    previous = CURRENT["modules_sha256_lf"]
+    modules = LATEST["modules_sha256_lf"]
+    assert modules.keys() == previous.keys()
+    assert {name for name in modules if modules[name] != previous[name]} == {
+        "src/ls_prepost_mcp/domain/model/selectors.py"
+    }
+    assert LATEST["cases"].keys() == CURRENT["cases"].keys()
+    fresh = set()
+    for case, sample in LATEST["cases"].items():
+        prior, historical = CURRENT["cases"][case], SCOPE["cases"][case]
+        for key in ("input_sha256", "selector_sha256", "counts"):
+            assert sample[key] == prior[key]
+        assert set(sample["runs"]) == {"full", "compact"}
+        for profile, row in sample["runs"].items():
+            for field in ("first_job", "job_id"):
+                assert re.fullmatch("[a-f0-9]{32}", row[field]) and row[field] not in fresh
+                fresh.add(row[field])
+            for field in ("first_manifest_sha256", "manifest_sha256"):
+                assert re.fullmatch("[a-f0-9]{64}", row[field])
+            assert row["first_manifest_sha256"] != row["manifest_sha256"]
+            assert row["schema_sha256"] == prior["runs"][profile]["schema_sha256"]
+            assert row["status"] == "partial" and row["error"] is None
+            assert row["warnings"] == ["Ownership/bounds omit unsupported element connectivity"]
+            assert row["checks"] == {"input_bytes_unchanged": "passed", "requested_properties": "missing"}
+            assert row["returned"] == historical["selected"]
+            assert row["observed_rows_sha256"] == historical["verified_rows_sha256"]
+    assert len(fresh) == 12 and all(job not in json.dumps([DATA, SCOPE, CURRENT]) for job in fresh)
+    assert not re.search(r'(?<!\w)[A-Za-z]:[\\/]|\\\\|/Users/|/home/|/tmp/|@', json.dumps(LATEST))
+    for key in ("entity_id", "coordinates", "body_ids", "part_ids", "material_ids", "path", "elements", "nodes"):
+        assert f'"{key}":' not in json.dumps(LATEST)

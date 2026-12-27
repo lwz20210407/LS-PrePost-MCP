@@ -77,6 +77,10 @@ def _exact_coincident_nodes(ids: np.ndarray, xyz: np.ndarray, sample_limit: int 
     return {"mode": "exact", "tolerance": None, "count": count, "pairs": pairs, "truncated": count > len(pairs)}
 
 
+class _ProximityLimit(FieldError):
+    """A complete candidate search cannot be made within the proximity limits."""
+
+
 def _check_coincident_nodes(
     node_ids: np.ndarray,
     xyz: np.ndarray,
@@ -96,36 +100,17 @@ def _check_coincident_nodes(
         }
     if tolerance is None:
         return _exact_coincident_nodes(node_ids, xyz, sample_limit=sample_limit)
-    if len(node_ids) < 2:
-        return {
-            "mode": "within_tolerance",
-            "tolerance": tolerance,
-            "count": 0,
-            "pairs": [],
-            "truncated": False,
-        }
-    with np.errstate(over="ignore", invalid="ignore"):
-        grid = np.floor(np.asarray(xyz, dtype=float) / tolerance)
-    if not np.isfinite(grid).all() or (np.abs(grid) >= 2.0**63).any():
+    try:
+        pairs = coincident_nodes(node_ids, xyz, tolerance)
+    except _ProximityLimit as exc:
         return {
             "mode": "unchecked",
             "tolerance": tolerance,
             "count": None,
             "pairs": [],
             "truncated": False,
-            "reason": "Coordinates exceed the proximity grid range for this tolerance",
+            "reason": str(exc),
         }
-    _, populations = np.unique(grid, axis=0, return_counts=True)
-    if sum(int(n) ** 2 for n in populations) > PROXIMITY_PAIR_BUDGET:
-        return {
-            "mode": "unchecked",
-            "tolerance": tolerance,
-            "count": None,
-            "pairs": [],
-            "truncated": False,
-            "reason": "Dense proximity grid exceeds the candidate budget",
-        }
-    pairs = coincident_nodes(node_ids, xyz, tolerance)
     sampled = [{"a": a, "b": b, "distance": d} for a, b, d in pairs[:sample_limit]]
     return {
         "mode": "within_tolerance",
@@ -236,10 +221,21 @@ def _expand(lengths: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 
 def coincident_nodes(ids: np.ndarray, xyz: np.ndarray, tolerance: float) -> list[tuple[int, int, float]]:
-    """All node pairs closer than ``tolerance`` (exact: cells of size ``tolerance``, 27 neighbours)."""
-    if tolerance <= 0 or len(ids) < 2:
+    """Return all pairs at most ``tolerance`` apart, or reject an incomplete search."""
+    try:
+        limit = validate_coincident_tolerance(tolerance)
+    except ValueError as exc:
+        raise FieldError("Proximity tolerance must be a positive finite number") from exc
+    if limit is None:
+        raise FieldError("Proximity tolerance must be a positive finite number")
+    if len(ids) < 2:
         return []
-    keys = np.floor(np.asarray(xyz, dtype=float) / tolerance).astype(np.int64)
+    xyz = np.asarray(xyz, dtype=float)
+    with np.errstate(over="ignore", invalid="ignore", under="ignore"):
+        grid = np.floor(xyz / limit)
+    if not np.isfinite(grid).all() or (np.abs(grid) >= 2.0**63).any():
+        raise _ProximityLimit("Coordinates exceed the proximity grid range for this tolerance")
+    keys = grid.astype(np.int64)
     cells, inverse, counts = np.unique(keys, axis=0, return_inverse=True, return_counts=True)
     inverse = inverse.ravel()
     members = np.argsort(inverse, kind="stable")  # point indices grouped by cell
@@ -248,17 +244,24 @@ def coincident_nodes(ids: np.ndarray, xyz: np.ndarray, tolerance: float) -> list
     order = np.argsort(codes)
     sorted_codes = codes[order]
     found_a, found_b = [], []
+    remaining = PROXIMITY_PAIR_BUDGET
     for offset in _FORWARD:
         target = cells + offset
         hashes = _cell_hash(target)
         low = np.searchsorted(sorted_codes, hashes, "left")
-        source, rank = _expand(np.searchsorted(sorted_codes, hashes, "right") - low)
+        matches = np.searchsorted(sorted_codes, hashes, "right") - low
+        if int(matches.sum()) > PROXIMITY_PAIR_BUDGET:
+            raise _ProximityLimit("Dense proximity grid exceeds the candidate budget")
+        source, rank = _expand(matches)
         candidate = order[low[source] + rank]  # every cell sharing the hash; exact match below
         match = (cells[candidate] == target[source]).all(axis=1)
         first, second = source[match], candidate[match]
         sizes = counts[first] * counts[second]
         if not sizes.size:
             continue
+        remaining -= int(sizes.sum())
+        if remaining < 0:
+            raise _ProximityLimit("Dense proximity grid exceeds the candidate budget")
         pair, local = _expand(sizes)
         width = counts[second][pair]
         a = members[starts[first][pair] + local // width]
@@ -271,8 +274,10 @@ def coincident_nodes(ids: np.ndarray, xyz: np.ndarray, tolerance: float) -> list
     if not found_a:
         return []
     a, b = np.concatenate(found_a), np.concatenate(found_b)
-    distance = np.linalg.norm(xyz[a] - xyz[b], axis=1)
-    close = distance <= tolerance
+    # Squaring first loses tiny distances and overflows for finite large coordinates.
+    with np.errstate(over="ignore", under="ignore"):
+        distance = np.hypot.reduce(xyz[a] - xyz[b], axis=1)
+    close = distance <= limit
     pairs = {}
     for i, j, d in zip(a[close], b[close], distance[close]):
         low, high = sorted((int(ids[i]), int(ids[j])))

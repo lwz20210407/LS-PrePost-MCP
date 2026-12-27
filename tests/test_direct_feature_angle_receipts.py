@@ -9,13 +9,21 @@ from tests.g03_part_scope_checks import (
     FEATURE,
     FEATURE_SOURCE,
     FEATURE_TREE,
+    PAIRED,
+    PAIRED_SOURCE,
+    PAIRED_TREE,
+    PID,
+    PID_SOURCE,
+    PID_TREE,
     ROOT,
     SEGMENT,
     SEGMENT_SOURCE,
     SEGMENT_TREE,
     check_feature_pairs,
+    check_paired,
     check_pairs,
     check_part_pairs,
+    check_segment_pairs,
     digest,
 )
 
@@ -52,13 +60,42 @@ def test_typed_predicates_are_bound_to_the_checked_shell_implementation():
         "src/ls_prepost_mcp/core/contracts.py", "src/ls_prepost_mcp/domain/model/geometry.py",
         "src/ls_prepost_mcp/domain/model/selectors.py", "src/ls_prepost_mcp/model_target_tools.py",
     }
+    path = PAIRED / "direct.json"
+    assert digest(path) == "f5fa7b6f275aaf505959b391b79e4c3bff55692e5e262ec3794f1d06944c61da"
+    latest = json.loads(path.read_bytes())
+    assert latest["schema"] == 1 and latest["task"] == "G03.1"
+    assert latest["native_executed"] is latest["solver_executed"] is False
+    assert latest["tree"] == PAIRED_TREE and latest["measured_source"] == PAIRED_SOURCE
+    assert latest["source_before_after_equal"] and latest["source_file_count"] == 1226
+    assert latest["previous_sha256_lf"] == digest(SEGMENT / "states.json")
+    assert latest["paired_sha256_lf"] == digest(PAIRED / "states.json")
+    assert re.fullmatch("[a-f0-9]{64}", latest["script"])
+    old, new = new, latest["sources"]
+    assert new.keys() == old.keys()
+    assert {k for k in old if old[k] != new[k]} == {
+        "src/ls_prepost_mcp/entity_query.py", "src/ls_prepost_mcp/model_target_tools.py",
+    }
+
+    path = PID / "direct.json"
+    assert digest(path) == "265b9dd47685f1cdf4f73f2cf7f2cabaffe30b0e5a4147fe9a7c764716dc5b9a"
+    latest = json.loads(path.read_bytes())
+    assert latest["schema"] == 1 and latest["task"] == "G03.1"
+    assert latest["native_executed"] is latest["solver_executed"] is False
+    assert latest["tree"] == PID_TREE and latest["measured_source"] == PID_SOURCE
+    assert latest["source_before_after_equal"] and latest["source_file_count"] == 1240
+    assert latest["previous_sha256_lf"] == digest(PAIRED / "states.json")
+    assert latest["paired_sha256_lf"] == digest(PID / "states.json")
+    assert re.fullmatch("[a-f0-9]{64}", latest["script"])
+    old, new = new, latest["sources"]
+    assert new.keys() == old.keys()
+    assert {k for k in old if old[k] != new[k]} == {"src/ls_prepost_mcp/domain/model/selectors.py"}
     for name, token in new.items():
         assert digest(ROOT / name) == token
 
 
 def test_each_typed_call_reproduces_prior_and_same_source_plans_without_injected_ids():
     prior_rows = _check_direct(FEATURE, check_part_pairs, check_feature_pairs)
-    current = _check_direct(SEGMENT, check_feature_pairs, check_pairs)
+    current = _check_direct(SEGMENT, check_feature_pairs, check_segment_pairs)
     different = {"previous", "previous_sha256", "job", "receipt_sha256", "paired_job", "paired_sha256"}
     for key, row in current.items():
         before = prior_rows[key]
@@ -67,6 +104,22 @@ def test_each_typed_call_reproduces_prior_and_same_source_plans_without_injected
         assert row == dict(before, **{k: row[k] for k in different})
     old_ids = {row[k] for row in prior_rows.values() for k in ("job", "paired_job", "previous")}
     assert len(old_ids | {row[k] for row in current.values() for k in ("job", "paired_job")}) == 180
+    latest = _check_direct(PAIRED, check_segment_pairs, check_paired)
+    for key, row in latest.items():
+        before = current[key]
+        assert row["previous"] == before["paired_job"]
+        assert row["previous_sha256"] == before["paired_sha256"]
+        assert row == dict(before, **{k: row[k] for k in different})
+    old_ids.update(row[k] for row in current.values() for k in ("job", "paired_job"))
+    assert len(old_ids | {row[k] for row in latest.values() for k in ("job", "paired_job")}) == 252
+    current = _check_direct(PID, check_paired, check_pairs)
+    for key, row in current.items():
+        before = latest[key]
+        assert row["previous"] == before["paired_job"]
+        assert row["previous_sha256"] == before["paired_sha256"]
+        assert row == dict(before, **{k: row[k] for k in different})
+    old_ids.update(row[k] for row in latest.values() for k in ("job", "paired_job"))
+    assert len(old_ids | {row[k] for row in current.values() for k in ("job", "paired_job")}) == 324
 
 
 def _check_direct(folder, older, latest):

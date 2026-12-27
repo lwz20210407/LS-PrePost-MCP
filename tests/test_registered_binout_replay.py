@@ -6,11 +6,14 @@ import re
 from itertools import product
 from pathlib import Path
 
+from tests.version_policy_evidence import assert_version_extension
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
 KEYS = {"ncforc": "ncmcp", "deforc": "rot", "secforc": "sec"}
 REFERENCE = json.loads((EVIDENCE / "q06-profile-binout/observations.json").read_bytes())
-CURRENT = EVIDENCE / "q06-registered-replay/observations.json"
+PREVIOUS = EVIDENCE / "q06-registered-replay/observations.json"
+CURRENT = EVIDENCE / "q06-registered-replay/observations-d35b.json"
 
 
 def checksum(file):
@@ -18,18 +21,22 @@ def checksum(file):
 
 
 def read():
-    assert checksum(CURRENT) == "d5f6fa297443c9041fae8cdc64a7a195c7c077bd0ca20ae4ece2bea2d01f1d55"
+    assert checksum(CURRENT) == "dcdb1be522211de316cd3b6ce6ca1163a175ddb1a85f6d5d495f2ef6ec32be0b"
     return json.loads(CURRENT.read_bytes())
 
 
 def test_registered_binout_input_families_and_current_route_bindings():
     record = read()
-    assert record["actual_git_revision"] == "c7e5663c553718f81328e42108cf388ac7cf07bf"
-    assert record["source_tree"] == "6b55cee8228233ee0e76b9e879975bb0a9be640d"
-    assert record["source_count"] == 1180
+    assert record["actual_git_revision"] == "65c6664aa31bd18ea0d82a476e1b49158b7da6cd"
+    assert record["source_tree"] == "6361b011f11d0a5d4bbb301c132638fed6a5238c"
+    assert record["source_count"] == 1188
     assert len(record["source_identity"]) == 19
+    # The archived run used the exact pre-G01 policy. Validate both the old bytes and the current addition.
+    policy = "src/ls_prepost_mcp/native/versions.py"
+    assert_version_extension(ROOT / policy, record["source_identity"][policy])
     for path, sha256 in record["source_identity"].items():
-        assert checksum(ROOT / path) == sha256, path
+        if path != policy:
+            assert checksum(ROOT / path) == sha256, path
     assert checksum(ROOT / "src/ls_prepost_mcp/domain/results/lasso_backend.py") == (
         "5cf0ef245b3d65643b138ee8fe0a53e6553dfb0abd3bb65b608ab9fd4d6ef039"
     )
@@ -65,3 +72,32 @@ def test_registered_channels_survive_all_five_builds_without_reusing_jobs():
             assert value not in ids and re.fullmatch("[0-9a-f]{32}", value)
             ids.add(value)
     assert len(ids) == 85
+
+
+def test_metadata_free_shard_change_preserves_all_registered_samples():
+    assert checksum(PREVIOUS) == "d5f6fa297443c9041fae8cdc64a7a195c7c077bd0ca20ae4ece2bea2d01f1d55"
+    old = json.loads(PREVIOUS.read_bytes())
+    new = read()
+    assert old["actual_git_revision"] == "c7e5663c553718f81328e42108cf388ac7cf07bf"
+    assert old["source_tree"] == "6b55cee8228233ee0e76b9e879975bb0a9be640d" and old["source_count"] == 1180
+    assert new["source_snapshot_sha256"] == "4fe13d201ff17c7627394d750de59fbe4b58796e8fdab86a9abd84b515731937"
+    assert new["sources"] == old["sources"]
+    before, after = old["source_identity"], new["source_identity"]
+    assert before.keys() == after.keys()
+    assert {path for path in before if before[path] != after[path]} == {
+        "src/ls_prepost_mcp/domain/results/mpp_shards.py",
+    }
+    jobs = set()
+    for left, right in zip(old["replays"], new["replays"], strict=True):
+        assert left.keys() == right.keys()
+        changes = {k for k in left if left[k] != right[k]}
+        assert changes <= {
+            "commit", "source_tree", "pid", "prepared_job_id", "job_id", "reader_jobs",
+            "engine_sha256", "manifest_sha256", "script_sha256",
+        }
+        assert {"commit", "source_tree", "prepared_job_id", "job_id", "reader_jobs", "engine_sha256"} <= changes
+        for row in (left, right):
+            for job in (row["prepared_job_id"], row["job_id"], *row["reader_jobs"].values()):
+                assert job not in jobs
+                jobs.add(job)
+    assert len(jobs) == 100

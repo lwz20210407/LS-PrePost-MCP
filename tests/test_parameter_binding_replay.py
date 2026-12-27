@@ -1,7 +1,7 @@
 """Check the Bolt A parameter sources and the nine material references on five builds."""
 
-import ast
 import hashlib
+import inspect
 import json
 import re
 import subprocess
@@ -12,13 +12,16 @@ import pytest
 
 from examples.workflows import material_bindings
 from ls_prepost_mcp import model_recipes
+from ls_prepost_mcp.domain.model import operations
+from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
-PLAN = "c9d9643ac024cd002f30b12a759fd19c8a3f45306e5a655cd660914123e6eb65"
-HOST = EV / "p03-recipe-isolation/host.json"
 VALIDATOR = "src/ls_prepost_mcp/automation/recipes.py"
-CAPTURE = "252b583f2c21a72394e53e62c026f68c8f8605d9"
+OPERATIONS = "src/ls_prepost_mcp/domain/model/operations.py"
+KEYWORD_RUN = EV / "p02-p03-merge-guard/observations.json"
+RENEWED = ("p03-recipe-discovery-replay", "2edfb4890f7e7c88ed4bc5b1ed9f86f6aa57174de4ed151701f5e5953a30382d")
+PLAN = "c9d9643ac024cd002f30b12a759fd19c8a3f45306e5a655cd660914123e6eb65"
 PROOFS = {
     "p02": ("p02-parameter-replay", "e811e180f72a22c7bffeb13e43ad8fa2f8717b4bb659bb7afd41ea2328fd7905"),
     "p03": ("p03-binding-replay", "96088226a41d8f85a4b2e9e092ba1c2dde4cbe8d7f1325b2c6bc94549f26ffd4"),
@@ -29,8 +32,19 @@ def digest(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def proof(task):
-    name, token = PROOFS[task]
+def _assert_keyword_branch_change(expected):
+    assert expected == "85faac5197b21233a16d655d675788ce5a639b760daf221d6185caed19fe94ca"
+    raw = (ROOT / OPERATIONS).read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "907c32f6ddf0a760b6b7ea66addc313459a96e903e71a6864cbd23f39c08c737"
+    call = b'return renumber.merge_duplicate_nodes(deck, edit["tolerance"], ids)'
+    previous = b'return renumber.merge_duplicate_nodes(deck, float(edit["tolerance"]), ids)'
+    assert raw.count(call) == 1 and call in inspect.getsource(operations._mesh_op).encode()
+    assert hashlib.sha256(raw.replace(call, previous)).hexdigest() == expected
+
+
+def proof(task, *, refresh=False):
+    assert not refresh or task == "p03"
+    name, token = RENEWED if refresh else PROOFS[task]
     path = EV / name / "evidence.json"
     previous = EV / f"{task}-five-builds/evidence.json"
     assert digest(path) == token
@@ -38,19 +52,34 @@ def proof(task):
     assert not re.search(r"(?<!\w)[a-zA-Z]:[\\/]|/Users/|/home/|\\\\", raw)
     data = json.loads(raw)
     old = json.loads(previous.read_bytes())
-    assert data["schema"] == 1 and data["task"] == task.upper() and data["previous_sha256_lf"] == digest(previous)
+    assert data["schema"] == (2 if refresh else 1) and data["task"] == task.upper() and data["previous_sha256_lf"] == digest(previous)
     source = data["source"]
-    assert source["head"] == "b946e7b515ffe656b47f4b25f36d8f148b241640"
-    assert source["tree"] == "f3fdeb79e4812d94d75025cc13fa8c25a0e22401"
-    assert source["snapshot"] == "56e84cec7e53f2d1d6753b0d173b2165d2ae8b1bf536475063dc1daefbe1212b"
-    assert source["plan"] == PLAN and source["count"] == 1181 and source["dirty"] is False
+    if refresh:
+        assert source["head"] == "565bf203fb9d52a31c2a74469a995b75749d2b52"
+        assert source["tree"] == "1b8766b823bb8d0c540e29963d7f20186c2da3e8"
+        assert source["snapshot"] == "1c7846ba41f1a3025375a80cb9d035d254c9bf37e3156708bb9abc7cdcbbeaf4"
+        assert source["plan"] == "152109ef7a94f33071d9fa5f7865c7bc25788f889634ec5500cc1c8a7b4340fa"
+        assert source["count"] == 1226 and source["dirty"] is False
+        assert len(source["routing_lf"]) == 11 and set(source["routing_lf"]).isdisjoint(source["sources_lf"])
+        for file, expected in source["routing_lf"].items():
+            if file == "src/ls_prepost_mcp/native/versions.py":
+                assert_version_extension(ROOT / file, expected)
+            else:
+                assert digest(ROOT / file) == expected, file
+    else:
+        assert source["head"] == "b946e7b515ffe656b47f4b25f36d8f148b241640"
+        assert source["tree"] == "f3fdeb79e4812d94d75025cc13fa8c25a0e22401"
+        assert source["snapshot"] == "56e84cec7e53f2d1d6753b0d173b2165d2ae8b1bf536475063dc1daefbe1212b"
+        assert source["plan"] == PLAN and source["count"] == 1181 and source["dirty"] is False
     assert source["diff"] == hashlib.sha256(b"").hexdigest()
     assert data["originals_unchanged"] and not data["solver_executed"]
     for file, expected in source["sources_lf"].items():
-        if task == "p03" and file == VALIDATOR:
+        if file == OPERATIONS:
+            _assert_keyword_branch_change(expected)
+        elif task == "p03" and not refresh and file == VALIDATOR:
             assert expected == "4334cbd6e362236ce4b8becb476a8e67b356e2885ccd8de8f09514e9f5a46b5c"
         else:
-            assert digest(ROOT / file) == expected
+            assert digest(ROOT / file) == expected, file
     assert [r["profile"] for r in data["host"]] == ["full", "compact"]
     assert [r["version"] for r in data["runs"]] == ["4.13.0.1", "4.14.0.1", "4.10.0.1", "4.11.0.1", "4.12.0.1"]
     earlier = {r["version"]: r for r in old["runs"]}
@@ -112,16 +141,18 @@ def test_parameter_and_expression_use_the_definition_and_field_lines_from_bolt_a
         assert sorted(jobs) == row["jobs"]
 
 
-def test_all_nine_archived_references_reproduce_the_same_materials_and_part_links():
-    old, data = proof("p03")
+def test_all_nine_current_references_reproduce_the_same_materials_and_part_links():
+    old, data = proof("p03", refresh=True)
     registry, types, provider, identity = model_recipes.load_registry()
-    # Reconstruct the archived pins with their measured validator, keeping all five original builds.
-    identity["parameter_validation"]["sha256_lf"] = data["source"]["sources_lf"][VALIDATOR]
     refs = [
         model_recipes.pinned_reference(registry[name], model_recipes.parameter_schema(registry[name], types),
                                        provider, identity)
         for name, _ in material_bindings.parameters("mm-t-s")
     ]
+    _assert_material_outputs(old, data, refs)
+
+
+def _assert_material_outputs(old, data, refs):
     assert len(set(refs)) == 9
     for ref, prior in zip(refs, old["recipes"], strict=True):
         assert ref != prior["reference"] and ref.split("@")[0] == prior["reference"].split("@")[0]
@@ -144,86 +175,179 @@ def test_all_nine_archived_references_reproduce_the_same_materials_and_part_link
         assert sorted(jobs) == row["jobs"]
 
 
-def reviewed_host():
-    assert digest(HOST) == "daf4d756f5514605966a5792a12a18fe64508bd72c2843e49051f189e0018fef"
-    data = json.loads(HOST.read_bytes())
-    assert data["measured"] == CAPTURE and data["tree"] == "3e981b7863d325107cd146dd086d150aa6eee5d8"
-    assert data["source"] == "42dd1f008984b888155b416d2864fd0a3c7cb8b642f852f08b84975695505d0d"
-    assert data["source_files"] == 1204 and data["raw_files"] == 110
-    assert data["route"] == ["find_recipe", "run_recipe", "edit_keywords"]
-    assert data["providers_changed"] == ["parameter_validation"]
-    assert not data["solver"] and not data["native"]
-    assert len(data["active_lf"]) == 24
-    for file, expected in data["active_lf"].items():
-        assert digest(ROOT / file) == expected, file
-    return data
-
-
-def test_all_nine_current_references_reproduce_the_same_materials_and_part_links():
-    old, past = proof("p03")
-    host = reviewed_host()
-    assert host["previous"] == past["source"]["head"]
-    assert len(host["transition"]) == 9 and len(host["rows"]) == 18
+def test_consecutive_material_bindings_preserve_old_receipts_and_change_only_the_validator():
+    prior, data = proof("p03")
+    _, current = proof("p03", refresh=True)
+    old, new = data["source"]["sources_lf"], current["source"]["sources_lf"]
+    assert len(old) == len(new) == 13 and old.keys() == new.keys()
+    assert [key for key in old if old[key] != new[key]] == [VALIDATOR]
+    assert new[VALIDATOR] == "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+    assert current["superseded_sha256_lf"] == PROOFS["p03"][1]
     registry, types, provider, identity = model_recipes.load_registry()
-    assert identity["parameter_validation"]["sha256_lf"] == host["active_lf"][VALIDATOR]
-    assert [k for k, v in past["source"]["sources_lf"].items() if v != host["active_lf"][k]] == [VALIDATOR]
-    comparison = host["comparison"]["matched"]
-    assert len(comparison) == len({m["job"] for m in comparison}) == len({m["compared"] for m in comparison}) == 18
-    assert {m["job"] for m in comparison}.isdisjoint(m["compared"] for m in comparison)
-    assert {m["job"] for m in comparison}.isdisjoint(j for row in past["host"] + past["runs"] for j in row["jobs"])
-    for original in past["host"]:
-        profile = original["profile"]
-        receipt = host["profiles"][profile]
-        assert receipt["prior"] == original["raw_report_sha256"] != receipt["current"]
-        assert receipt["fresh_jobs"] == receipt["rejected"] == 9 and receipt["created_by_rejections"] == 0
-        rows = [r for r in host["rows"] if r["profile"] == profile]
-        jobs = [r for r in comparison if r["profile"] == profile]
-        inputs = material_bindings.parameters("mm-t-s")
-        checks = zip(inputs, rows, jobs, original["recipes"], old["recipes"], strict=True)
-        for num, ((name, params), row, job, prior, first) in enumerate(checks, 1):
-            definition = registry[name]
-            schema = model_recipes.parameter_schema(definition, types)
-            current = model_recipes.pinned_reference(definition, schema, provider, identity)
-            assert current == job["recipe"] != prior["reference"]
-            assert host["transition"][name] == [prior["reference"], current, job["sha256"]]
-            assert row["index"] == num and row["recipe"] == name and row["stale"]
-            assert row["old_job"] == prior["job_id"] and row["new_job"] == job["job"]
-            assert job["edits"] == model_recipes._operations(definition, params)
-            assert job["sha256"] == row["keyword"] == first["sha256"] == prior["sha256"]
-            assert re.fullmatch("[a-f0-9]{64}", job["normalized"])
+    assert identity["parameter_validation"]["sha256_lf"] == new[VALIDATOR]
+    identity["parameter_validation"]["sha256_lf"] = old[VALIDATOR]
+    references = [
+        model_recipes.pinned_reference(registry[name], model_recipes.parameter_schema(registry[name], types),
+                                       provider, identity)
+        for name, _ in material_bindings.parameters("mm-t-s")
+    ]
+    _assert_material_outputs(prior, data, references)
+    for a, b in zip(data["host"] + data["runs"], current["host"] + current["runs"], strict=True):
+        assert a["profile"] == b["profile"] and a.get("version") == b.get("version")
+        for before, after in zip(a["recipes"], b["recipes"], strict=True):
+            assert before["reference"] != after["reference"] and before["sha256"] == after["sha256"]
+    archive_jobs = {uid for row in data["host"] + data["runs"] for uid in row["jobs"]}
+    assert all(archive_jobs.isdisjoint(row["jobs"]) for row in current["host"] + current["runs"])
 
 
-def test_development_branch_comparison_is_scoped_to_the_measured_material_dispatch():
-    host = reviewed_host()
-    other = host["comparison"]
-    assert other["previous"] == "565bf203fb9d52a31c2a74469a995b75749d2b52"
-    assert other["evidence_lf"] == "2edfb4890f7e7c88ed4bc5b1ed9f86f6aa57174de4ed151701f5e5953a30382d"
-    target = "src/ls_prepost_mcp/model_target_tools.py"
-    assert other["target"] == target and other["source_lf"].keys() == host["active_lf"].keys()
-    assert [p for p, h in other["source_lf"].items() if host["active_lf"][p] != h] == [target]
-    text = (ROOT / target).read_text(encoding="utf8")
-    cls, = [n for n in ast.parse(text).body if isinstance(n, ast.ClassDef) and n.name == "ModelTargetTools"]
-    methods = {n.name: hashlib.sha256(ast.get_source_segment(text, n).encode()).hexdigest()
-               for n in cls.body if isinstance(n, ast.FunctionDef)}
-    assert methods == other["active_methods"] and methods.keys() == other["observed_methods"].keys()
-    changed = sorted(k for k, v in methods.items() if other["observed_methods"][k] != v)
-    assert changed == other["changed_methods"] == ["check_model", "mesh_ops", "query_entities"]
-    assert {"_edit", "_guard", "_input", "edit_keywords", "save_model"} <= methods.keys() - set(changed)
-
-
-def test_archived_and_current_material_route_bytes_match_their_own_git_objects():
+def test_both_actual_source_commits_keep_their_recorded_product_and_dispatch_bytes():
     def git(*args):
-        return subprocess.check_output(["git", *args], cwd=ROOT, timeout=30)
+        return subprocess.check_output(["git", *args], cwd=ROOT, timeout=40)
 
-    host = reviewed_host()
-    _, old = proof("p03")
     if git("rev-parse", "--is-shallow-repository").strip() == b"true":
-        pytest.skip("Source history requires the recorded Git objects")
-    for revision, tree, sources in [
-        (old["source"]["head"], old["source"]["tree"], old["source"]["sources_lf"]),
-        (CAPTURE, host["tree"], host["active_lf"]),
-    ]:
-        assert git("rev-parse", revision + "^{tree}").decode().strip() == tree
-        for path, expected in sources.items():
-            raw = git("show", f"{revision}:{path}").replace(b"\r\n", b"\n")
-            assert hashlib.sha256(raw).hexdigest() == expected, path
+        pytest.skip("Captured P03 sources require the original Git objects")
+    for refresh in (False, True):
+        _, evidence = proof("p03", refresh=refresh)
+        source = evidence["source"]
+        assert git("rev-parse", source["head"] + "^{tree}").decode().strip() == source["tree"]
+        expected = source["sources_lf"] | source.get("routing_lf", {})
+        for path, sha in expected.items():
+            content = git("show", source["head"] + ":" + path).replace(b"\r\n", b"\n")
+            assert hashlib.sha256(content).hexdigest() == sha
+
+
+def test_dual_profile_receipts_include_all_nine_stale_rejections():
+    _, records = proof("p03", refresh=True)
+    path = EV / RENEWED[0] / "host-review.json"
+    assert digest(path) == records["host_review_sha256_lf"] == (
+        "bd60d0f5dd8929239f8563bd2e9a6b0ac2b323547270e54777ae767ac2254652"
+    )
+    review = json.loads(path.read_bytes())
+    assert review["raw_files"] == 111 and not review["native"] and not review["solver"]
+    assert review["route"] == ["find_recipe", "run_recipe", "edit_keywords"]
+    assert review["providers_changed"] == ["parameter_validation"]
+    previous = json.loads((EV / PROOFS["p03"][0] / "evidence.json").read_bytes())
+    assert review["previous"] == previous["source"]["head"] and review["measured"] == records["source"]["head"]
+    assert review["source"] == records["source"]["snapshot"]
+    assert len(review["rows"]) == 18 and len(review["transition"]) == 9
+    for a, b in zip(previous["host"], records["host"], strict=True):
+        profile = b["profile"]
+        receipt = review["profiles"][profile]
+        assert receipt["fresh_jobs"] == receipt["rejected"] == 9 and receipt["created_by_rejections"] == 0
+        assert receipt["prior"] == a["raw_report_sha256"] and receipt["current"] == b["raw_report_sha256"]
+        rows = [entry for entry in review["rows"] if entry["profile"] == profile]
+        for pos, (old, new, row) in enumerate(zip(a["recipes"], b["recipes"], rows, strict=True), 1):
+            assert row["index"] == pos and row["stale"]
+            assert row["old_job"] == old["job_id"] and row["new_job"] == new["job_id"]
+            assert row["keyword"] == old["sha256"] == new["sha256"]
+            assert review["transition"][row["recipe"]] == [old["reference"], new["reference"], row["keyword"]]
+
+
+@pytest.mark.parametrize("profile", ["full", "compact"])
+def test_both_routes_reject_the_obsolete_material_pins_before_creating_jobs(tmp_path, profile):
+    from ls_prepost_mcp.automation.recipes import RecipeTools
+    from ls_prepost_mcp.compact_server import CompactTools
+    from ls_prepost_mcp.config import Settings
+    from ls_prepost_mcp.model_target_tools import ModelTargetTools
+    from ls_prepost_mcp.server import build_server
+    from ls_prepost_mcp.service import Service
+
+    settings = Settings(tmp_path)
+    if profile == "full":
+        manager = build_server(settings, "full")._tool_manager
+        run = manager.get_tool("run_recipe").fn
+        assert inspect.unwrap(run).__func__ is RecipeTools.run_recipe
+    else:
+        compact = CompactTools(Service(settings))
+        dispatch, context, _ = compact._resolve("run_recipe", "direct", None)
+        assert dispatch.__func__ is RecipeTools.run_recipe and context is None
+
+        def run(**kwargs):
+            return compact.lspp_run_operation(operation="run_recipe", arguments=kwargs, execution="direct")
+
+    assert Service.edit_keywords is ModelTargetTools.edit_keywords
+    model = tmp_path / "impact.k"
+    material = material_bindings.fixture.fixture()
+    model.write_bytes(material)
+    previous = json.loads((EV / PROOFS["p03"][0] / "evidence.json").read_bytes())
+    for (name, params), row in zip(material_bindings.parameters("mm-t-s"), previous["host"][0]["recipes"], strict=True):
+        assert row["reference"].split("@")[0] == name
+        with pytest.raises(ValueError, match="Host model recipe reference is stale"):
+            run(recipe=row["reference"], model=str(model), parameters=params)
+        assert model.read_bytes() == material and not list((tmp_path / "jobs").glob("*"))
+
+
+def test_material_and_bolt_requests_keep_their_actual_non_mesh_routes_and_outputs():
+    assert digest(KEYWORD_RUN) == "c59be88f3afa9fd3015fc0f0bb8046a2012ae367cf2c10952a736143436e7913"
+    run = json.loads(KEYWORD_RUN.read_bytes())
+    assert run["head"] == "e2d2d955d80acf9cccbd96d9871aa30ef209c9cc"
+    assert run["tree"] == "576dbf519536ddabd1978c8104509c5c2a1095e9"
+    assert run["snapshot"] == "161e6cceee604cae07299cf59851a2c5bffb7addd3d077eb8d6e87eafa89b5a8"
+    assert run["count"] == 1240 and run["raw_files"] == 113
+    assert run["source"] == OPERATIONS and run["current"] == digest(ROOT / OPERATIONS)
+    assert not run["native"] and not run["solver"]
+    _assert_keyword_branch_change(run["previous"])
+    for field in ("audit", "manifest", "operator_trace", "initial_assertion", "first_driver", "continuation"):
+        assert re.fullmatch("[a-f0-9]{64}", run[field])
+    old = {"p02": proof("p02")[1], "p03": proof("p03", refresh=True)[1]}
+    assert [(group["task"], group["profile"]) for group in run["comparison"]] == [
+        (task, profile) for task in ("p02", "p03") for profile in ("full", "compact")
+    ]
+    past = {j for entry in old.values() for row in entry["host"] + entry["runs"] for j in row["jobs"]}
+    latest = set()
+    total_calls = total_files = rejected = 0
+    for group in run["comparison"]:
+        task = group["task"]
+        assert group["archive"] == (PROOFS["p02"][1] if task == "p02" else RENEWED[1])
+        prior, = [entry for entry in old[task]["host"] if entry["profile"] == group["profile"]]
+        assert group["original_report"] == prior["raw_report_sha256"] != group["active_report"]
+        items = group["jobs"]
+        assert sorted(e["compared"] for e in items) == prior["jobs"]
+        for item in items:
+            uid = item["job"]
+            assert uid not in past and uid not in latest and re.fullmatch("[a-f0-9]{32}", uid)
+            latest.add(uid)
+            assert re.fullmatch("[a-f0-9]{64}", item["normalized_packet"])
+            edits = [op["op"] for op in item["edits"]]
+            assert operations.MESH_OPS.isdisjoint(edits)
+            path = "_apply" if task == "p02" else "_setup_op"
+            assert all((op in operations.SUMMARY_OPS) == (task == "p03") for op in edits)
+            assert item["calls"] == [[path, op] for op in edits]
+            total_calls += len(item["calls"])
+            total_files += len(item["output"])
+            rejected += item["status"] == "failed"
+        if task == "p02":
+            assert group["units"] == "kg-mm-ms" and len(items) == 4
+            assert [e["edits"][0]["op"] for e in items] == ["set", "insert", "delete", "delete"]
+            assert items[0]["edits"][0]["value"] == 0.19 and items[1]["edits"][0]["card"]["fields"]["mid"] == 901
+            assert items[-1]["edits"][0]["match"] == {"mid": 10}
+            assert items[-1]["status"] == "failed" and not items[-1]["output"]
+            assert all(len(e["output"]) == 4 and e["status"] == "succeeded" for e in items[:3])
+            assert [e["output"]["bolted_connection_a.k"] for e in items[:3]] == prior["target_sha256"]
+        else:
+            assert group["units"] == "mm-t-s" and len(items) == 9
+            registry, *_ = model_recipes.load_registry()
+            inputs = material_bindings.parameters("mm-t-s")
+            for item, previous, (name, params) in zip(items, prior["recipes"], inputs, strict=True):
+                assert item["edits"] == model_recipes._operations(registry[name], params)
+                assert item["status"] == "succeeded" and item["compared"] == previous["job_id"]
+                assert item["reference"] == previous["reference"] and item["output"] == {"impact.k": previous["sha256"]}
+    assert (len(latest), rejected, total_calls, total_files) == (26, 2, 32, 42)
+
+
+def test_recorded_bolt_and_material_edits_keep_the_exact_git_sources_before_and_after_merge_change():
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=ROOT, timeout=40)
+
+    if git("rev-parse", "--is-shallow-repository").strip() == b"true":
+        pytest.skip("Historical and new captures require Git objects")
+    data = json.loads(KEYWORD_RUN.read_bytes())
+    assert git("rev-parse", data["head"] + "^{tree}").decode().strip() == data["tree"]
+    for task in ("p02", "p03"):
+        prior = proof(task, refresh=task == "p03")[1]["source"]
+        for path, expected in prior["sources_lf"].items():
+            previous = git("show", prior["head"] + ":" + path).replace(b"\r\n", b"\n")
+            active = git("show", data["head"] + ":" + path).replace(b"\r\n", b"\n")
+            assert hashlib.sha256(previous).hexdigest() == expected
+            assert hashlib.sha256(active).hexdigest() == digest(ROOT / path)
+            assert (previous != active) == (path == OPERATIONS)

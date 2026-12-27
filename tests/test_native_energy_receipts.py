@@ -42,6 +42,34 @@ def test_q12_jobs_bind_current_code_and_all_known_owners():
     assert {k for k in live if live[k] != after[k]} == {
         "energy_tools.py", "domain/results/energy.py", "domain/results/mpp_shards.py",
     }
+    latest = path.with_name("binary-d35b.json")
+    assert digest(latest) == "fc2192be8cc60f15f12f9c8535f08443c2417c119ea608927ba2190c4ab03e53"
+    new = json.loads(latest.read_bytes())
+    assert new["head"] == "65c6664aa31bd18ea0d82a476e1b49158b7da6cd"
+    assert new["tree"] == "6361b011f11d0a5d4bbb301c132638fed6a5238c"
+    assert new["snapshot"] == "4fe13d201ff17c7627394d750de59fbe4b58796e8fdab86a9abd84b515731937"
+    assert new["sources"] == replay["sources"] and new["previous_sha256_lf"] == digest(CURRENT)
+    assert new["modules_sha256_lf"].keys() == live.keys()
+    assert {k for k in live if live[k] != new["modules_sha256_lf"][k]} == {"domain/results/mpp_shards.py"}
+    live = new["modules_sha256_lf"]
+    ids = set()
+    for data in [new, replay, AFTER_ASCII]:
+        for r in data["runs"]:
+            ids.update((r["job"], r["native"]["jobs"][0]["job_id"]))
+    assert len(ids) == 24
+    for a, b in zip(replay["runs"], new["runs"], strict=True):
+        assert a.keys() == b.keys()
+        for k in a.keys() - {"job", "native", "artifacts", "audit"}:
+            assert a[k] == b[k]
+        for name in ("energy_balance.csv", "part_energy.csv"):
+            assert a["artifacts"][name] == b["artifacts"][name]
+        assert a["native"].keys() == b["native"].keys()
+        assert all(a["native"][k] == b["native"][k] for k in a["native"] if k != "jobs")
+        x, = a["native"]["jobs"]
+        y, = b["native"]["jobs"]
+        assert x.keys() == y.keys() and all(x[k] == y[k] for k in x if k not in {"job_id", "script_sha256"})
+        assert a["audit"].keys() == b["audit"].keys()
+        assert all(a["audit"][k] == b["audit"][k] for k in a["audit"] if k not in {"pid", "echo_sha256"})
     for name, checksum in live.items():
         assert digest(ROOT / "src/ls_prepost_mcp" / name) == checksum, name
     runs = replay["runs"]

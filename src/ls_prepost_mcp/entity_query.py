@@ -18,6 +18,7 @@ from .domain.model.selectors import resolve
 from .domain.results import lasso_backend as lb
 from .domain.results.family import reading_family
 from .jobs import atomic_json
+from .paired_sets import bind_sets, has_sets
 from .post_backend import selected_database
 from .result_entities import binary_tables, missing_links, result_geometry, select_result
 from .units import Unit
@@ -230,7 +231,8 @@ def _describe(kind, selected, node_ids, xyz, tables, parts, definitions, warning
     return entities
 
 
-def query_entities(service, path, selector, source_kind, state, quantity, units, stored_point=None):
+def query_entities(service, path, selector, source_kind, state, quantity, units, stored_point=None,
+                   keyword_model=None):
     chosen = selector if isinstance(selector, Selector) else Selector.model_validate(selector)
     kind = chosen.entity_type
     if stored_point is not None and (
@@ -264,6 +266,11 @@ def query_entities(service, path, selector, source_kind, state, quantity, units,
         raise ValueError("Unknown entity-query source_kind")
     if source_kind == "keyword" and (state is not None or quantity is not None):
         raise ValueError("Keyword identity has reference geometry only; state results require d3plot")
+    companion = None
+    if keyword_model is not None:
+        if source_kind != "d3plot" or not has_sets(chosen.predicate):
+            raise ValueError("keyword_model applies only to d3plot selectors containing sets")
+        companion = service.settings.input_path(keyword_model)
     source = service._result_source(path) if source_kind == "d3plot" else service.settings.input_path(path)
     directory, manifest = service.jobs.create(
         "query_entities",
@@ -275,9 +282,11 @@ def query_entities(service, path, selector, source_kind, state, quantity, units,
             quantity=quantity,
             units=units,
             stored_point=stored_point,
+            **({"keyword_model": str(companion)} if companion is not None else {}),
         ),
     )
     data = {}
+    paired, paired_files = None, []
     reader_scope = ExitStack()
     try:
         warnings = set()
@@ -358,8 +367,21 @@ def query_entities(service, path, selector, source_kind, state, quantity, units,
                 else:
                     db = reader.open(state_array_filter=["timesteps"], buffered_reading=True)
                 arrays, node_ids, xyz, parts, part_scope, tables = result_geometry(db, chosen.configuration)
-                warnings.update(missing_links(parts))
-                selected = select_result(chosen, node_ids, xyz, tables, parts)
+                effective = chosen
+                if companion is not None:
+                    service.settings.native_keyword_report(companion)
+                    deck = KeywordDeck.load(companion)
+                    for file in deck.files.values():
+                        if file.path in files:
+                            raise ValueError("Paired keyword files overlap the d3plot family")
+                        paired_files.append(file.path)
+                        before[str(file.path)] = hashlib.sha256(file.original).hexdigest()
+                    effective, paired = bind_sets(chosen, deck, arrays, node_ids, parts, tables)
+                    paired.update(path=str(companion), files=len(paired_files), sha256=before[str(companion)])
+                    warnings.add("Paired keyword supplies sets only; material/section links remain unconfirmed")
+                else:
+                    warnings.update(missing_links(parts))
+                selected = select_result(effective, node_ids, xyz, tables, parts)
                 if chosen.validity != "all":
                     key = lb.FAMILIES[kind][1]
                     if key not in arrays:
@@ -437,7 +459,7 @@ def query_entities(service, path, selector, source_kind, state, quantity, units,
                         )
             if source_kind == "d3plot":
                 reader_scope.close()
-                after = before
+                after = {**before, **{str(p): _sha(p) for p in paired_files}}
             else:
                 after = {str(p): _sha(p) for p in files}
             if before != after:
@@ -474,6 +496,8 @@ def query_entities(service, path, selector, source_kind, state, quantity, units,
             )
             if "beam" in tables:
                 data["beam_scope"] = "D3plot N1/N2 endpoints only; orientation and auxiliary slots excluded"
+            if paired is not None:
+                data["paired_keyword"] = paired
         if source_kind == "keyword" and "beam" in tables:
             data["beam_scope"] = BEAM_SCOPE
         if source_kind == "keyword" and "discrete" in tables:
@@ -484,6 +508,8 @@ def query_entities(service, path, selector, source_kind, state, quantity, units,
             CheckResult(name="input_bytes_unchanged", status="passed"),
             CheckResult(name="requested_properties", status="missing" if warnings else "passed"),
         ]
+        if paired is not None:
+            checks.append(CheckResult(name="paired_reference_mesh", status="passed"))
         result = JobResult(
             operation="query_entities",
             status="partial" if warnings else "succeeded",

@@ -70,6 +70,18 @@ def test_triangle_host_record_has_current_portable_product_and_test_sources():
     }
     current = _check_replay(segment, predicate, changed, "b946e7b515ffe656b47f4b25f36d8f148b241640", 1181,
                             "56e84cec7e53f2d1d6753b0d173b2165d2ae8b1bf536475063dc1daefbe1212b")
+    paired = DIRECTORY.parent / "g04-paired-sets"
+    raw = (paired / "evidence.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "e3fd931545d2797d711f6646ef6570648affdc819fdee2cd663b592edfc7efe9"
+    current = _check_replay(paired, segment, "src/ls_prepost_mcp/entity_query.py",
+                            "565bf203fb9d52a31c2a74469a995b75749d2b52", 1226,
+                            "1c7846ba41f1a3025375a80cb9d035d254c9bf37e3156708bb9abc7cdcbbeaf4")
+    pid = DIRECTORY.parent / "g04-pid-scope"
+    raw = (pid / "evidence.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "db053837fc9dd189052e6b8c11462c582a3f328534a8686c3898caec5343dcfb"
+    changed = {"src/ls_prepost_mcp/domain/model/" + name + ".py" for name in ("operations", "selectors")}
+    current = _check_replay(pid, paired, changed, "e2d2d955d80acf9cccbd96d9871aa30ef209c9cc", 1240,
+                            "161e6cceee604cae07299cf59851a2c5bffb7addd3d077eb8d6e87eafa89b5a8")
     for group in ("product_source_identity", "test_source_identity"):
         for path, identity in current[group].items():
             raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")

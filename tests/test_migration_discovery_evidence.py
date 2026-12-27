@@ -13,8 +13,13 @@ AUTOMATION = ROOT / "docs/decisions/evidence/i08-automation-movie/evidence.json"
 RECORDED = ROOT / "docs/decisions/evidence/i08-recorded-fringe/evidence.json"
 VELOCITY = ROOT / "docs/decisions/evidence/i08-velocity-sweep/evidence.json"
 SELECTOR = ROOT / "docs/decisions/evidence/i08-selector-discovery/evidence.json"
-CURRENT = ROOT / "docs/decisions/evidence/i08-strict-discovery/evidence.json"
-ISOLATED = ROOT / "docs/decisions/evidence/i08-recipe-isolation/evidence.json"
+STRICT = ROOT / "docs/decisions/evidence/i08-strict-discovery/evidence.json"
+RESULTS = ROOT / "docs/decisions/evidence/i08-result-selector-discovery/evidence.json"
+RECIPE_SWEEP = ROOT / "docs/decisions/evidence/i08-recipe-sweep-discovery/evidence.json"
+CURRENT = ROOT / "docs/decisions/evidence/i08-keyword-view-discovery/evidence.json"
+RESULT_SOURCES = {"src/ls_prepost_mcp/" + name for name in (
+    "field_metrics_tools.py", "history_tools.py", "result_selector.py", "post_tools.py", "automation/sweeps.py"
+)}
 STRICT_SOURCES = {"src/ls_prepost_mcp/" + name for name in (
     "model_target_tools.py", "automation/recipes.py", "model_recipes.py", "script_tools.py"
 )}
@@ -31,7 +36,7 @@ def read():
 
 
 def test_migration_evidence_has_current_code_and_registry_data_identities():
-    data = json.loads(ISOLATED.read_bytes())
+    data = json.loads(CURRENT.read_bytes())
     assert PRODUCTS <= {item["path"] for item in data["product_source_identity"]}
     for item in data["product_source_identity"] + data["test_source_identity"]:
         content = (ROOT / item["path"]).read_bytes().replace(b"\r\n", b"\n")
@@ -240,14 +245,17 @@ def test_automation_movie_commit_added_three_and_preserved_every_prior_declarati
     assert [r for r in after["operations"] if r["name"] not in ADDED] == before["operations"]
 
 
-@pytest.mark.parametrize("path", [AUTOMATION, RECORDED, VELOCITY, SELECTOR, CURRENT, ISOLATED],
-                         ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery", "strict-discovery",
-                              "recipe-isolation"])
+@pytest.mark.parametrize("path", [AUTOMATION, RECORDED, VELOCITY, SELECTOR, STRICT, RESULTS, RECIPE_SWEEP, CURRENT],
+                         ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery", "strict-discovery", "result-selector", "recipe-sweep", "keyword-view"])
 def test_captured_product_and_suite_bytes_are_bound_to_each_real_execution(path):
     data = json.loads(path.read_bytes())
-    sources = PRODUCTS | SCHEMA_SOURCES if path in (CURRENT, SELECTOR, ISOLATED) else PRODUCTS
-    if path in (CURRENT, ISOLATED):
+    sources = PRODUCTS | SCHEMA_SOURCES if path in (STRICT, SELECTOR, RESULTS, RECIPE_SWEEP, CURRENT) else PRODUCTS
+    if path in (STRICT, RESULTS, RECIPE_SWEEP, CURRENT):
         sources |= STRICT_SOURCES
+    if path in (RESULTS, RECIPE_SWEEP, CURRENT):
+        sources |= RESULT_SOURCES
+    if path == CURRENT:
+        sources |= {"src/ls_prepost_mcp/view_tools.py"}
     assert {row["path"] for row in data["product_source_identity"]} == sources
     assert len(data["product_source_identity"]) == len(sources)
     assert len(data["test_source_identity"]) == 4
@@ -293,7 +301,7 @@ def test_recorded_fringe_wire_catalog_preserves_metadata_and_reviewed_parameter_
         assert hashlib.sha256(original).hexdigest() == expected
     # The captured Git blobs are checked for each revision above. Only these two
     # original product files changed when the strict schemas were published.
-    latest = json.loads(CURRENT.read_bytes())
+    latest = json.loads(STRICT.read_bytes())
     changed = set()
     for group in ("product_source_identity", "test_source_identity"):
         current_files = {item["path"]: item for item in latest[group]}
@@ -442,7 +450,7 @@ def test_selector_discovery_preserves_top_level_tables_and_pins_nested_schema_de
 
 
 def test_strict_discovery_preserves_prior_receipts_and_replays_two_real_wire_catalogs():
-    raw = CURRENT.read_bytes().replace(b"\r\n", b"\n")
+    raw = STRICT.read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(raw).hexdigest() == "31a00daf8d25f944f12f595dae3a7f0af37d367b4d91a93f40b8567f66fc5810"
     data, prior = json.loads(raw), json.loads(SELECTOR.read_bytes())
     assert data["schema_version"] == 6 and data["verification_level"] == "L1"
@@ -497,7 +505,7 @@ def test_strict_discovery_execution_diff_is_confined_to_one_method_module_and_it
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT, text=True, timeout=25).strip()
 
-    data = json.loads(CURRENT.read_bytes())
+    data = json.loads(STRICT.read_bytes())
     initial = data["initial_capture"]
     assert initial["subsequent_changes"] == [
         "src/ls_prepost_mcp/model_target_tools.py", "tests/test_model_check_unused_tolerance.py"
@@ -531,6 +539,7 @@ def test_current_descriptions_cover_every_name_and_operation_id_without_invoking
     assert len(full) == catalog["registered"] and len(catalog["focus"]) == 25
     canonical = {op.name for op in OPERATIONS if op.name == op.target}
     assert canonical == set(catalog["full_rejects_extra"]) == set(catalog["focus"])
+    tables, schemas = {}, {}
     for op in OPERATIONS:
         detail, qualified = [compact.lspp_describe_operation(key) for key in (op.name, op.operation_id)]
         assert qualified == dict(detail, operation=op.operation_id)
@@ -540,19 +549,32 @@ def test_current_descriptions_cover_every_name_and_operation_id_without_invoking
         assert schema["properties"] == detail["input_schema"]["properties"]
         assert schema.get("required", []) == detail["input_schema"].get("required", [])
         assert (schema.get("additionalProperties") is False) == (op.name in canonical)
+        schemas[op.name] = {"full": schema, "compact": detail["input_schema"]}
+        tables[op.name] = {
+            "parameters": sorted(schema["properties"]), "required": sorted(schema.get("required", [])),
+            "properties_sha256": sha(schema["properties"]),
+            "full_additional_properties": schema.get("additionalProperties"),
+        }
         if op.name in canonical:
             table = catalog["focus"][op.name]
             assert sorted(schema["properties"]) == table["parameters"]
             assert sorted(schema.get("required", [])) == table["required"]
         if op.name in delta["description_sha256"]:
             assert sha(full[op.name].description) == sha(detail["description"]) == delta["description_sha256"][op.name]
+    assert sha(tables) == catalog["all_parameter_tables_sha256"]
+    assert sha(schemas) == catalog["verified_full_and_compact_schemas_sha256"]
     assert set(delta["additional_options"]["model_info"]) == {"fields", "keyword", "match"}
-    assert set(delta["additional_options"]["check_model"]) == {"native_keyword_check"}
+    assert set(delta["additional_options"]["check_model"]) == {"native_keyword_check", "native_include_snapshot"}
     for name, options in delta["additional_options"].items():
         schema = full[name].inputSchema
         for key, value in options.items():
             assert schema["properties"][key] == value and key not in schema.get("required", ())
     definitions = full["query_entities"].inputSchema["$defs"]
+    assert sorted(definitions) == delta["selector_definitions"]
+    assert len(definitions) == 12 and sha(definitions) == delta["selector_definitions_sha256"]
+    for name in ("extract_field", "extract_history"):
+        detail = compact.lspp_describe_operation(name)
+        assert full[name].inputSchema["$defs"] == detail["input_schema"]["$defs"] == definitions
     assert definitions["FeatureAngleSelection"] == delta["feature_angle"]
     assert len(delta["selector_array_limits"]) == 7
     for key, limits in delta["selector_array_limits"].items():
@@ -563,32 +585,116 @@ def test_current_descriptions_cover_every_name_and_operation_id_without_invoking
     assert not (tmp_path / "jobs").exists()
 
 
-def test_isolated_recipe_refresh_preserves_all_wire_responses_and_suite_inputs():
-    raw = ISOLATED.read_bytes().replace(b"\r\n", b"\n")
-    assert hashlib.sha256(raw).hexdigest() == "f66556a0ceff55d9b2e369864bcf8ce6a7066981bb6b76be774e891ece87103e"
-    prior = json.loads(CURRENT.read_bytes())
-    sample = json.loads(raw)
-    assert sample["actual_git_revision"] == "252b583f2c21a72394e53e62c026f68c8f8605d9"
-    assert sample["git_tree"] == "3e981b7863d325107cd146dd086d150aa6eee5d8"
-    assert sample["source_snapshot_sha256"] == "42dd1f008984b888155b416d2864fd0a3c7cb8b642f852f08b84975695505d0d"
-    assert sample["verified_archive_blobs"] == 2972 and sample["complete_source_files"] == 1204
-    assert sample["source_checkpoints"] == 3 and sample["source_unchanged"]
-    assert not sample["native_executed"] and not sample["task_status_changed"]
-    last = sample["previous_evidence"]
-    assert ROOT / last["path"] == CURRENT and last["actual_git_revision"] == prior["actual_git_revision"]
-    for path, key in [(CURRENT, "sha256_lf"), (CURRENT.with_name("report.md"), "report_sha256_lf")]:
-        assert hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == last[key]
-    old = {entry["path"]: entry for entry in prior["product_source_identity"]}
-    new = {entry["path"]: entry for entry in sample["product_source_identity"]}
-    assert old.keys() == new.keys() and len(new) == 10
-    assert [p for p in old if old[p] != new[p]] == last["changed_bound_sources"] == [
-        "src/ls_prepost_mcp/automation/recipes.py"
+def _review_refresh(path, former, digest):
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == digest
+    data, prior = json.loads(raw), json.loads(former.read_bytes())
+    assert data["task_id"] == "I08" and data["verification_level"] == "L1"
+    assert not data["native_executed"] and not data["task_status_changed"]
+    assert data["source_unchanged"] and data["source_checkpoints"] == 3
+    history = data["previous_evidence"]
+    assert ROOT / history["directory"] == former.parent
+    assert not history["original_objects_rewritten"]
+    assert history["actual_git_revision"] == prior["actual_git_revision"]
+    assert history["repository_lf_sha256"] == {
+        name: hashlib.sha256((former.parent / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for name in ("evidence.json", "report.md")
+    }
+    assert data["readback"]["isolated_standard_library"]
+    assert not data["readback"]["imported_project"] and not data["readback"]["imported_capture_client"]
+    assert data["catalog"]["compact_descriptions"] == 334 and data["catalog"]["registered"] == 167
+    assert data["catalog"]["raw_sha256"]["default"] == data["catalog"]["raw_sha256"]["full"]
+    assert data["baseline_registration"] == prior["baseline_registration"]
+    assert data["test_source_identity"] == prior["test_source_identity"]
+    bound = {row["path"]: row for row in data["product_source_identity"]}
+    assert sorted(row["path"] for row in prior["product_source_identity"]
+                  if row != bound[row["path"]]) == history["changed_bound_sources"]
+    return data, prior
+
+
+def test_results_capture_adds_only_two_optional_selectors_to_the_strict_profile():
+    data, previous = _review_refresh(
+        RESULTS, STRICT, "3f016d8fb8acf51163dbcf48855302e3d6ad9c55cfdb2485c6b441b9c7579f2c"
+    )
+    assert data["actual_git_revision"] == "037bf4e6214f077456841d628237456d2977a931"
+    assert data["complete_source_files"] == 1202 and data["verified_archive_blobs"] == 2959
+    assert data["previous_evidence"]["changed_bound_sources"] == []
+    assert not data["previous_evidence"]["wire_identical"]
+    now, old = data["catalog"], previous["catalog"]
+    targets = ["extract_field", "extract_history"]
+    assert now["relative_to"] == previous["actual_git_revision"]
+    assert now["changed_descriptions"] == now["changed_schemas"] == targets
+    assert now["prior_raw_sha256"] == old["raw_sha256"] != now["raw_sha256"]
+    assert now["validated_metadata_sha256"] == old["validated_metadata_sha256"]
+    assert now["full_rejects_extra"] == old["full_rejects_extra"]
+    assert now["differences"]["compact_summaries"] == []
+    assert now["differences"]["compact_method_resolutions"] == 0
+    assert set(old["focus"]) == set(now["focus"])
+    for name, prior in old["focus"].items():
+        table = now["focus"][name]
+        if name not in targets:
+            assert table == prior
+            continue
+        assert table["parameters"] == sorted(prior["parameters"] + ["selector"])
+        assert table["required"] == prior["required"]
+        assert now["differences"]["additional_options"][name] == {
+            "selector": {"anyOf": [{"$ref": "#/$defs/Selector"}, {"type": "null"}], "default": None}
+        }
+
+
+def test_recipe_and_sweep_changes_leave_each_wire_profile_identical():
+    data, prior = _review_refresh(
+        RECIPE_SWEEP, RESULTS, "841fc51de0e79d283713c65a747e15bfd26623ea5104bf931e93d6832b186df5"
+    )
+    assert data["actual_git_revision"] == "50c24e30fc6573bd18aa3d175a760423a996d87a"
+    assert data["complete_source_files"] == 1207 and data["verified_archive_blobs"] == 2973
+    assert data["previous_evidence"]["changed_bound_sources"] == [
+        "src/ls_prepost_mcp/automation/recipes.py", "src/ls_prepost_mcp/automation/sweeps.py"
     ]
-    assert prior["test_source_identity"] == sample["test_source_identity"]
-    assert sample["catalog"] == prior["catalog"] and sample["all_profiles_byte_identical"]
-    assert sample["readback"] == prior["readback"]
-    assert sample["catalog_comparison_baseline"] == prior["previous_evidence"]["actual_git_revision"]
-    for group, counts in [("current_suite", (31, 0, 6)), ("optional_sdk_absence", (18, 2, 0))]:
-        fresh = sample[group]
-        assert tuple(fresh[k] for k in ("passed", "deselected", "stdio_cases")) == counts
-        assert fresh["junit_sha256"] != prior[group]["junit_sha256"]
+    assert data["previous_evidence"]["wire_identical"]
+    assert data["catalog"] == prior["catalog"]
+    assert data["readback"] == prior["readback"]
+    assert data["source_snapshot_sha256"] != prior["source_snapshot_sha256"]
+
+
+def test_view_and_keyword_discovery_only_add_optional_fields_and_refresh_four_descriptions():
+    data, prior = _review_refresh(
+        CURRENT, RECIPE_SWEEP, "e52d7bcf902bb7c09cc7060a6e7a89fd3dfc1fcb12af19971c9dfafe94ed144d"
+    )
+    assert data["actual_git_revision"] == "565bf203fb9d52a31c2a74469a995b75749d2b52"
+    assert data["complete_source_files"] == 1226 and data["verified_archive_blobs"] == 3033
+    assert data["previous_evidence"]["changed_bound_sources"] == ["src/ls_prepost_mcp/model_target_tools.py"]
+    assert data["previous_evidence"]["added_bindings"] == ["src/ls_prepost_mcp/view_tools.py"]
+    assert not data["previous_evidence"]["wire_identical"]
+    now, old = data["catalog"], prior["catalog"]
+    assert now["relative_to"] == prior["actual_git_revision"]
+    assert now["prior_raw_sha256"] == old["raw_sha256"]
+    assert all(now["raw_sha256"][k] != old["raw_sha256"][k] for k in ("default", "full", "compact"))
+    assert now["validated_metadata_sha256"] == old["validated_metadata_sha256"]
+    assert now["full_rejects_extra"] == old["full_rejects_extra"]
+    assert now["differences"]["compact_summaries"] == ["mesh_ops"]
+    assert now["differences"]["compact_method_resolutions"] == 0
+    added = {
+        "check_model": ["native_include_snapshot"],
+        "query_entities": ["keyword_model"],
+        "set_view": ["restore_native_view_name", "save_native_view_name"],
+    }
+    assert now["changed_schemas"] == sorted(added)
+    assert now["changed_descriptions"] == sorted(set(added) | {"mesh_ops"})
+    assert set(now["focus"]) == set(old["focus"])
+    for name, previous in old["focus"].items():
+        current = now["focus"][name]
+        if name not in added:
+            assert current == previous
+            continue
+        assert current["parameters"] == sorted(previous["parameters"] + added[name])
+        assert current["required"] == previous["required"]
+        options = now["differences"]["additional_options"][name]
+        for field in added[name]:
+            title = field.replace("_", " ").title()
+            if field == "native_include_snapshot":
+                assert options[field] == {"type": "boolean", "title": title, "default": False}
+            else:
+                assert options[field] == {
+                    "anyOf": [{"type": "string"}, {"type": "null"}], "title": title, "default": None,
+                }
