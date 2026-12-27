@@ -123,6 +123,23 @@ def test_paired_model_and_two_host_profiles_are_explicit_and_bound():
     new_files = record["modules_sha256_lf"]
     assert new_files.keys() == current.keys()
     assert {k for k in new_files if current[k] != new_files[k]} == {"examples/workflows/paired_identify.py"}
+    path = FOLDER / "pair-identify-basic.json"
+    assert digest(path) == "268a7f166fd17f67e038815859ef787ce0ccf99902d7943b5701c642ebbed2d1"
+    direct = json.loads(path.read_bytes())
+    assert direct["actual_revision"] == "cd6ec07476e8c17c9c2474297bab990a6a28908e"
+    assert direct["capture_tree"] == "f8c6b203dabffcf789904d9b9619e9268af8a4ce"
+    assert direct["source_snapshot_sha256"] == "4e5701bc89800dd73da963b4c18acee99a484ff0ce306160d97be2ebfd2f1950"
+    assert all(direct[k] == basic[k] == record[k] for k in ("inputs", "scope", "result", "reference"))
+    assert {row["profile"] for row in direct["calls"]} == {"full", "compact"}
+    assert len(direct["calls"]) == 2
+    assert all(row["result_info"]["status"] == "partial" for row in direct["calls"])
+    assert all(row["extract_field"]["status"] == "succeeded" for row in direct["calls"])
+    assert all(re.fullmatch("[0-9a-f]{64}", row[k]["sha256"]) for row in direct["calls"] for k in keys)
+    assert len(set(ids + [row[k]["job"] for run in (direct, record) for row in run["calls"] for k in keys])) == 28
+    main_files = direct["modules_sha256_lf"]
+    assert main_files.keys() == basic["modules_sha256_lf"].keys() == new_files.keys()
+    assert {k for k, v in main_files.items() if v != basic["modules_sha256_lf"][k]} == {"examples/workflows/paired_identify.py"}
+    assert {k for k, v in main_files.items() if v != new_files[k]} == tensor_changes
     for file, checksum in new_files.items():
         assert digest(ROOT / file) == checksum
     sources = record["inputs"]

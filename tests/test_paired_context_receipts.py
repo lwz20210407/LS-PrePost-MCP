@@ -43,8 +43,54 @@ def test_context_replay_source_and_prior_counterexamples():
         "src/ls_prepost_mcp/post_tools.py",
         "src/ls_prepost_mcp/result_entities.py",
     }
-    for path, sha in RECORD["modules"].items():
-        assert digest(ROOT / path) == sha, path
+    path = FOLDER / "context-40.json"
+    assert digest(path) == "d16c12063fb1df3d699a96cee852fe2896cf833f6062b630c3d7bd97a563972e"
+    active = json.loads(path.read_bytes())
+    assert active["revision"] == "b7f357e49ac83756a7352c510fcbaef76e18eb6d"
+    assert active["tree"] == "3dfa2ba78fbb32966923dc8cb036a4a46ad2773f"
+    assert active["snapshot"] == "9f2b8563c41e0bd9a9791ad0b64a78e23a5f737b38dcefc0e1490486b76f1819"
+    assert active["source_count"] == 1193 and active["native"] is False
+    assert active["baseline_sha256_lf"] == RECORD["baseline_sha256_lf"]
+    prior, current = RECORD["modules"], active["modules"]
+    assert {n for n, h in prior.items() if h != current[n]} == {
+        "src/ls_prepost_mcp/" + n + ".py" for n in ("field_metrics_tools", "history_tools", "post_tools")
+    }
+    assert current.keys() - prior.keys() == {
+        "src/ls_prepost_mcp/" + n + ".py"
+        for n in ("core/contracts", "domain/results/export", "domain/results/invariants",
+                  "tensor_field", "jobs", "service", "server")
+    }
+    extra_path = FOLDER / "context-38-bindings.json"
+    assert digest(extra_path) == "1067e2b09a90883aeec9a81095fe676a26abaa7ecec4ed766a5b3dfbbce45529"
+    supplement = json.loads(extra_path.read_bytes())
+    assert supplement["includes_sha256_lf"] == digest(FILE)
+    for key in ("revision", "tree", "snapshot", "source_count"):
+        assert supplement[key] == RECORD[key]
+    additions = supplement["modules_sha256_lf"]
+    assert additions.keys() == current.keys() - prior.keys()
+    restored = {**prior, **additions}
+    assert {n for n, h in restored.items() if current[n] != h} == {
+        "src/ls_prepost_mcp/" + n + ".py"
+        for n in ("field_metrics_tools", "history_tools", "post_tools", "tensor_field")
+    }
+    for filename, sha in restored.items():
+        assert digest(ROOT / filename) == sha, filename
+    ids = set()
+    for before, after in zip(RECORD["cases"], active["cases"], strict=True):
+        assert before.keys() == after.keys()
+        for name in before.keys() - {"jobs"}:
+            assert before[name] == after[name]
+        for profile in ("full", "compact"):
+            left, right = before["jobs"][profile], after["jobs"][profile]
+            assert left.keys() == right.keys()
+            for role in left:
+                for key in ("warnings", "status", "csv"):
+                    assert left[role][key] == right[role][key]
+                for job in (left[role], right[role]):
+                    assert job["job_id"] not in ids and re.fullmatch("[0-9a-f]{32}", job["job_id"])
+                    assert re.fullmatch("[0-9a-f]{64}", job["manifest_sha256"])
+                    ids.add(job["job_id"])
+    assert len(ids) == 92
     assert [(e["pid"], e["unrelated_card"]) for e in RECORD["counterexamples"]] == [
         (120, "*ELEMENT_BEAM"), (1, "*ELEMENT_MASS_PART")]
     for row in RECORD["counterexamples"]:
