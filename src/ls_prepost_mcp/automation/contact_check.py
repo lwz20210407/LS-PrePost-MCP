@@ -267,7 +267,7 @@ def prepare(service, recipe, model, values, rendered):
     return Input(path, identity, counts, keyword, slave, master, host, commands, reverse, cid, erosop)
 
 
-def parse_log(text, commands, *, dump):
+def parse_log(text, commands, *, dump, contact_id=None):
     """Require one explicit, ordered count before interpreting a gap as zero."""
     lines = [s.strip() for s in text.splitlines() if s.strip()]
     # LS-PrePost repeats getalllabel once in both log and command echo.
@@ -282,7 +282,11 @@ def parse_log(text, commands, *, dump):
     body = lines[start:end]
     _require(body[:len(steps)] == steps and len(body) > len(steps), "Incomplete Contact Check sequence")
     count_line = body[len(steps)]
-    match = re.fullmatch(r"(0|[1-9][0-9]*) nodes to surface penetrations for contact 1", count_line)
+    # The sole contact has index 1. LS-PrePost appends the deck CID to that
+    # index for identified cards. Neither part can be supplied by the log.
+    _require(contact_id is None or type(contact_id) is int and contact_id > 0, "Invalid expected contact ID")
+    label = "1" if contact_id is None else f"1({contact_id})"
+    match = re.fullmatch(r"(0|[1-9][0-9]*) nodes to surface penetrations for contact " + re.escape(label), count_line)
     _require(match, "Missing or ambiguous native penetration count")
     count = int(match[1])
     tails = [count_line]
@@ -369,7 +373,7 @@ def _verify(service, plan, result, code, outputs):
              and raw == _read(folder / "lspost.msg", MAX_RESULT) and receipt.verification == "verified"
              and Path(receipt.path) == log_path and receipt.sha256 == _sha(raw) and receipt.size_bytes == len(raw),
              "Unreadable or unbound native log")
-    count, peak = parse_log(text, plan.commands, dump=bool(outputs))
+    count, peak = parse_log(text, plan.commands, dump=bool(outputs), contact_id=plan.contact_id)
     report = folder / REPORT
     rows = []
     if outputs:
