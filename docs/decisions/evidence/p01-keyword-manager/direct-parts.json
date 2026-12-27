@@ -1,0 +1,189 @@
+{
+  "commit": "187dbbdd8dba53558d6e64b94ce406746d027b19",
+  "snapshot": "9450fc33d3036aea3fb93520bebf91841b98e93f7f9e5b927cbdafbcdf5d13c7",
+  "file_count": 1112,
+  "tool": "model_info",
+  "read_only": true,
+  "profile_data_equal": true,
+  "models": [
+    {
+      "file": "mainboltaexpl.k",
+      "level": 0,
+      "via": null,
+      "sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+    },
+    {
+      "file": "includes.k",
+      "level": 1,
+      "via": {
+        "file": "mainboltaexpl.k",
+        "line": 63
+      },
+      "sha256": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+    },
+    {
+      "file": "bolted_connection_a.k",
+      "level": 2,
+      "via": {
+        "file": "includes.k",
+        "line": 2
+      },
+      "sha256": "409f5168355c5f364c87557e70b6ec7076f44d3441450150b11bb8263ae16794"
+    },
+    {
+      "file": "control_explicit.k",
+      "level": 2,
+      "via": {
+        "file": "includes.k",
+        "line": 4
+      },
+      "sha256": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f"
+    }
+  ],
+  "families": {
+    "PART": [
+      {
+        "file": "bolted_connection_a.k",
+        "line": 149,
+        "keyword": "*PART",
+        "pid": 10,
+        "mid": 10,
+        "secid": 10
+      },
+      {
+        "file": "bolted_connection_a.k",
+        "line": 163,
+        "keyword": "*PART",
+        "pid": 20,
+        "mid": 20,
+        "secid": 20
+      },
+      {
+        "file": "bolted_connection_a.k",
+        "line": 181,
+        "keyword": "*PART_CONTACT",
+        "pid": 100,
+        "mid": 100,
+        "secid": 100
+      }
+    ],
+    "SET": [
+      {
+        "file": "bolted_connection_a.k",
+        "line": 50,
+        "keyword": "*SET_PART_LIST",
+        "sid": 10001,
+        "members": 2
+      },
+      {
+        "file": "bolted_connection_a.k",
+        "line": 58,
+        "keyword": "*SET_PART_LIST",
+        "sid": 10013,
+        "members": 1
+      },
+      {
+        "file": "bolted_connection_a.k",
+        "line": 66,
+        "keyword": "*SET_PART_LIST",
+        "sid": 10100,
+        "members": 1
+      },
+      {
+        "file": "bolted_connection_a.k",
+        "line": 83,
+        "keyword": "*SET_BEAM",
+        "sid": 100,
+        "members": 1
+      },
+      {
+        "file": "bolted_connection_a.k",
+        "line": 106,
+        "keyword": "*SET_NODE_LIST_TITLE",
+        "sid": 20,
+        "members": 17
+      },
+      {
+        "file": "bolted_connection_a.k",
+        "line": 128,
+        "keyword": "*SET_NODE_LIST_TITLE",
+        "sid": 10,
+        "members": 45
+      },
+      {
+        "file": "bolted_connection_a.k",
+        "line": 210,
+        "keyword": "*SET_NODE_LIST_TITLE",
+        "sid": 110,
+        "members": 49
+      },
+      {
+        "file": "bolted_connection_a.k",
+        "line": 225,
+        "keyword": "*SET_NODE_LIST_TITLE",
+        "sid": 120,
+        "members": 21
+      }
+    ],
+    "MAT": [
+      {
+        "file": "bolted_connection_a.k",
+        "line": 157,
+        "keyword": "*MAT_PLASTIC_KINEMATIC",
+        "mid": 10
+      },
+      {
+        "file": "bolted_connection_a.k",
+        "line": 173,
+        "keyword": "*MAT_PLASTIC_KINEMATIC",
+        "mid": 20
+      },
+      {
+        "file": "bolted_connection_a.k",
+        "line": 194,
+        "keyword": "*MAT_SPOTWELD",
+        "mid": 100
+      }
+    ],
+    "SECTION": [
+      {
+        "file": "bolted_connection_a.k",
+        "line": 154,
+        "keyword": "*SECTION_SOLID",
+        "secid": 10
+      },
+      {
+        "file": "bolted_connection_a.k",
+        "line": 168,
+        "keyword": "*SECTION_SHELL",
+        "secid": 20
+      },
+      {
+        "file": "bolted_connection_a.k",
+        "line": 188,
+        "keyword": "*SECTION_BEAM",
+        "secid": 100
+      }
+    ]
+  },
+  "elements": {
+    "*ELEMENT_SOLID": 784,
+    "*ELEMENT_SHELL": 556,
+    "*ELEMENT_BEAM": 1
+  },
+  "keyword_manager_sha256_lf": "1866554e5c3bb9ee8fe0b35e3e7029ac2139f08f4b970c1b139d242877aac2a3",
+  "calls": [
+    {
+      "profile": "full",
+      "status": "succeeded",
+      "duration_ms": 11315.97,
+      "raw_capture_sha256": "c5b6a33f914a4400cfa1951f09fe8e7d7da79ea3c64dec452587c02f24fb98fc"
+    },
+    {
+      "profile": "compact",
+      "status": "succeeded",
+      "duration_ms": 12046.34,
+      "raw_capture_sha256": "a5848ab8a39a229d4ac9074e29b47e0077fc6e0d86c4ca5cdc6f4f40f7eaf3a3"
+    }
+  ]
+}
