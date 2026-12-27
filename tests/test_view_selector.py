@@ -158,7 +158,14 @@ def test_part3_is_centered_and_replayed_pixel_exactly(pytestconfig, tmp_path):
     if not pytestconfig.getoption("--run-native") or os.name != "nt" or not executable:
         pytest.skip("G01 requires an opted-in Windows LS-PrePost batch executable")
     model = tmp_path / "solids.k"
-    model.write_text(CUBES, encoding="ascii")
+    # Fit normalizes each selection independently. Give the targets different
+    # silhouettes so that choosing the wrong part cannot pass by matching size.
+    rows = CUBES.splitlines()
+    for index in range(12, 20):
+        node, x, y, z = rows[index].split(",")
+        assert 9 <= int(node) <= 16
+        rows[index] = ",".join([node, x, y, str(1.5 * float(z))])
+    model.write_text("\n".join(rows).replace("Right cube", "Right prism") + "\n", encoding="ascii")
     service = Service(Settings(tmp_path, Path(executable), (), 120))
     args = dict(model=str(model), execute=True)
     camera = dict(view="front", projection="parallel", zoom_scale=2.0)
@@ -171,19 +178,23 @@ def test_part3_is_centered_and_replayed_pixel_exactly(pytestconfig, tmp_path):
     selected, left, restored = [r["artifacts"][0]["path"] for r in runs]
     assert compare_png_pixels(selected, restored)["identical"]
     assert not compare_png_pixels(selected, left)["identical"]
-    # The projected faces of these disjoint cubes have side lengths 2 and 3.
-    # At a fixed absolute scale each must be entirely visible and centered.
-    widths = []
-    for path in (selected, left):
+    # Test the entire uniformly shaded face. 4.10 can use a colored gradient
+    # background, so chroma alone cannot distinguish the face from empty space.
+    colors = []
+    for path, (dy, dz) in ((selected, (2, 3)), (left, (3, 3))):
         with Image.open(path) as im:
             rgb = np.asarray(im.convert("RGB"))
         height, width = rgb.shape[:2]
-        mask = np.ptp(rgb, axis=2) > 48
-        mask[round(0.88 * height):, :round(0.13 * width)] = False  # axes
+        face = rgb[height // 2, width // 2]
+        assert np.ptp(face) > 48
+        colors.append(tuple(face))
+        mask = np.all(rgb == face, axis=2)
         y, x = np.nonzero(mask)
         assert len(y) > 0.05 * height * width
         assert 0 < x.min() < x.max() < width - 1 and 0 < y.min() < y.max() < height - 1
         assert abs(int(x.max() + x.min()) + 1 - width) <= 2
         assert abs(int(y.max() + y.min()) + 1 - height) <= 2
-        widths.append(int(x.max() - x.min() + 1))
-    assert abs(3 * widths[0] - 2 * widths[1]) <= 6
+        w, h = int(x.max() - x.min() + 1), int(y.max() - y.min() + 1)
+        assert len(y) == w * h
+        assert abs(dz * w - dy * h) <= 6
+    assert colors[0] != colors[1]
