@@ -1,4 +1,4 @@
-"""Audit five inventory series across five builds, including failed jobs and title probes."""
+"""Audit six inventory series across five builds, including failed jobs and title probes."""
 
 import hashlib
 import json
@@ -28,7 +28,8 @@ OLDER = load("mcp413.json", "64f9a0cc8b8d847e4bb1b9aaf46e8e039d80cb13f890e6ad24a
 DIRECT = load("direct.json", "81d3e28251e5f6bf4388353f993265c279497245500af37731a2b72cce057a03")
 CENTRAL = load("d32.json", "6e14af9aca0445ba1030987ad232b6d7536daa7c9736fee9b3b48010b7eec48c")
 SHARDS = load("d33.json", "1eb8a4ec2305ff700f30878dfef7a6bc8cf41622403b750937989dd65b9193bd")
-CURRENT = load("current.json", "5d03eb34daac0b2ab92cf6f1c03a3b8b74f6c6159184ec626ac7c689bcfe16dd")
+FILES = load("d34.json", "5d03eb34daac0b2ab92cf6f1c03a3b8b74f6c6159184ec626ac7c689bcfe16dd")
+CURRENT = load("current.json", "5f521fafa17abdf549f3602e2bf792927add7a26fefb37856c71f2feebfee7a1")
 
 
 def check_jobs(runs):
@@ -257,27 +258,57 @@ def test_inventory_rechecks_the_database_family_selection_with_new_independent_r
         assert run["sha256"]["engine-result.json"] != old["sha256"]["engine-result.json"]
 
 
-def test_current_inventory_rechecks_files_without_treating_sibling_folders_as_data():
-    assert CURRENT["capture"] == {'dirty': False, 'head': 'c7e5663c553718f81328e42108cf388ac7cf07bf', 'source_count': 1180, 'source_snapshot_sha256': '82ac3fe02007a027ca8170915a4d91764c22061d2d87b148f4a9a1cc0cb42067', 'tree': '6b55cee8228233ee0e76b9e879975bb0a9be640d'}
-    assert CURRENT["d33_initial_sha256_lf"] == "1eb8a4ec2305ff700f30878dfef7a6bc8cf41622403b750937989dd65b9193bd"
+def test_file_inventory_rechecks_files_without_treating_sibling_folders_as_data():
+    assert FILES["capture"] == {'dirty': False, 'head': 'c7e5663c553718f81328e42108cf388ac7cf07bf', 'source_count': 1180, 'source_snapshot_sha256': '82ac3fe02007a027ca8170915a4d91764c22061d2d87b148f4a9a1cc0cb42067', 'tree': '6b55cee8228233ee0e76b9e879975bb0a9be640d'}
+    assert FILES["d33_initial_sha256_lf"] == "1eb8a4ec2305ff700f30878dfef7a6bc8cf41622403b750937989dd65b9193bd"
     for field in ("profiles", "samples", "script_sha256_lf", "scope", "tolerance", "d27_initial_sha256_lf",
                   "d30_initial_sha256_lf"):
-        assert CURRENT[field] == SHARDS[field]
-    active, previous = CURRENT["source_sha256_lf"], SHARDS["source_sha256_lf"]
+        assert FILES[field] == SHARDS[field]
+    active, previous = FILES["source_sha256_lf"], SHARDS["source_sha256_lf"]
     assert active.keys() == previous.keys()
     assert {k for k in active if active[k] != previous[k]} == {
         "src/ls_prepost_mcp/domain/results/lasso_backend.py",
         "src/ls_prepost_mcp/domain/results/mpp_shards.py",
         "src/ls_prepost_mcp/result_overview.py",
     }
-    ids = check_jobs(CURRENT["runs"])
+    ids = check_jobs(FILES["runs"])
     for earlier in (SHARDS["runs"], CENTRAL["runs"], DIRECT["runs"], FIRST["runs"] | FIRST["failed"]):
         assert ids.isdisjoint(check_jobs(earlier))
     assert ids.isdisjoint({r[k] for r in PROBES["records"] for k in ("prepared", "native")})
     assert ids.isdisjoint({j for r in OLDER.values() for j in (r["reader_job"], r["native"]["job_id"])})
-    assert CURRENT["runs"].keys() == SHARDS["runs"].keys()
-    for key, run in CURRENT["runs"].items():
+    assert FILES["runs"].keys() == SHARDS["runs"].keys()
+    for key, run in FILES["runs"].items():
         old = SHARDS["runs"][key]
+        version = FILES["profiles"][key[1:]]["version"]
+        assert requires_scl_part_titles(version) == (key[1:] in LEGACY)
+        for field in ("group", "case", "profile", "title_source", "raw_title_match_413", "python", "checks",
+                      "status", "process_isolation", "graphics", "returncode"):
+            assert run[field] == old[field]
+        for name in ("inventory.json", "program.py", "titles.scl", "titles.tsv"):
+            assert run["sha256"].get(name) == old["sha256"].get(name)
+        assert run["sha256"]["engine-result.json"] != old["sha256"]["engine-result.json"]
+
+
+def test_inventory_rechecks_metadata_free_directories_and_host_routing():
+    assert CURRENT["capture"] == {'dirty': False, 'head': '65c6664aa31bd18ea0d82a476e1b49158b7da6cd', 'source_count': 1188, 'source_snapshot_sha256': '4fe13d201ff17c7627394d750de59fbe4b58796e8fdab86a9abd84b515731937', 'tree': '6361b011f11d0a5d4bbb301c132638fed6a5238c'}
+    assert CURRENT["d33_initial_sha256_lf"] == "1eb8a4ec2305ff700f30878dfef7a6bc8cf41622403b750937989dd65b9193bd"
+    for field in ("profiles", "samples", "script_sha256_lf", "scope", "tolerance", "d27_initial_sha256_lf",
+                  "d30_initial_sha256_lf"):
+        assert CURRENT[field] == FILES[field]
+    active, previous = CURRENT["source_sha256_lf"], FILES["source_sha256_lf"]
+    assert active.keys() == previous.keys()
+    assert {k for k in active if active[k] != previous[k]} == {
+        "src/ls_prepost_mcp/post_tools.py",
+        "src/ls_prepost_mcp/domain/results/mpp_shards.py",
+    }
+    ids = check_jobs(CURRENT["runs"])
+    for earlier in (FILES["runs"], SHARDS["runs"], CENTRAL["runs"], DIRECT["runs"], FIRST["runs"] | FIRST["failed"]):
+        assert ids.isdisjoint(check_jobs(earlier))
+    assert ids.isdisjoint({r[k] for r in PROBES["records"] for k in ("prepared", "native")})
+    assert ids.isdisjoint({j for r in OLDER.values() for j in (r["reader_job"], r["native"]["job_id"])})
+    assert CURRENT["runs"].keys() == FILES["runs"].keys()
+    for key, run in CURRENT["runs"].items():
+        old = FILES["runs"][key]
         version = CURRENT["profiles"][key[1:]]["version"]
         assert requires_scl_part_titles(version) == (key[1:] in LEGACY)
         for field in ("group", "case", "profile", "title_source", "raw_title_match_413", "python", "checks",

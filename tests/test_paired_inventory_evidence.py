@@ -107,7 +107,40 @@ def test_paired_model_and_two_host_profiles_are_explicit_and_bound():
     assert repeated["full_test_cases"] == standard["full_test_cases"] == 46
     current = record["modules_sha256_lf"]
     assert current == updated
-    for file, checksum in current.items():
+    earlier_pairs = record
+    ids.extend(row[k]["job"] for row in earlier_pairs["calls"] for k in keys)
+    assert all(row["result_info"]["status"] == "partial" for row in earlier_pairs["calls"])
+    assert all(row["extract_field"]["status"] == "succeeded" for row in earlier_pairs["calls"])
+    assert all(re.fullmatch("[0-9a-f]{64}", row[k]["sha256"]) for row in earlier_pairs["calls"] for k in keys)
+    path = FOLDER / "pair-identify-selection.json"
+    assert digest(path) == "7d135c97eb7780ab01b37f874952d0dd3b4658a5d91a0e882742a72ec8a45380"
+    record = json.loads(path.read_bytes())
+    assert record["actual_revision"] == "697188c77e727eee002844d48a96843b3463853b"
+    assert record["capture_tree"] == "cddd01b08ba23c2e20e6b9b12862277afc3830f0"
+    assert record["source_snapshot_sha256"] == "2bec092da6331ab7cd68a85283fe4780d3489958053cc844e0521566cd4fe100"
+    assert all(record[k] == earlier_pairs[k] for k in ("inputs", "scope", "result", "reference"))
+    assert len(set(ids + [row[k]["job"] for row in record["calls"] for k in keys])) == 24
+    new_files = record["modules_sha256_lf"]
+    assert new_files.keys() == current.keys()
+    assert {k for k in new_files if current[k] != new_files[k]} == {"examples/workflows/paired_identify.py"}
+    path = FOLDER / "pair-identify-basic.json"
+    assert digest(path) == "268a7f166fd17f67e038815859ef787ce0ccf99902d7943b5701c642ebbed2d1"
+    direct = json.loads(path.read_bytes())
+    assert direct["actual_revision"] == "cd6ec07476e8c17c9c2474297bab990a6a28908e"
+    assert direct["capture_tree"] == "f8c6b203dabffcf789904d9b9619e9268af8a4ce"
+    assert direct["source_snapshot_sha256"] == "4e5701bc89800dd73da963b4c18acee99a484ff0ce306160d97be2ebfd2f1950"
+    assert all(direct[k] == basic[k] == record[k] for k in ("inputs", "scope", "result", "reference"))
+    assert {row["profile"] for row in direct["calls"]} == {"full", "compact"}
+    assert len(direct["calls"]) == 2
+    assert all(row["result_info"]["status"] == "partial" for row in direct["calls"])
+    assert all(row["extract_field"]["status"] == "succeeded" for row in direct["calls"])
+    assert all(re.fullmatch("[0-9a-f]{64}", row[k]["sha256"]) for row in direct["calls"] for k in keys)
+    assert len(set(ids + [row[k]["job"] for run in (direct, record) for row in run["calls"] for k in keys])) == 28
+    main_files = direct["modules_sha256_lf"]
+    assert main_files.keys() == basic["modules_sha256_lf"].keys() == new_files.keys()
+    assert {k for k, v in main_files.items() if v != basic["modules_sha256_lf"][k]} == {"examples/workflows/paired_identify.py"}
+    assert {k for k, v in main_files.items() if v != new_files[k]} == tensor_changes
+    for file, checksum in new_files.items():
         assert digest(ROOT / file) == checksum
     sources = record["inputs"]
     assert sources["all_published_d3plot_git_blobs_verified"] is True
