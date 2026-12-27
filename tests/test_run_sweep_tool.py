@@ -14,6 +14,7 @@ from ls_prepost_mcp.compact_server import CompactTools
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.contracts import JobResult
 from ls_prepost_mcp.jobs import atomic_json
+from ls_prepost_mcp.runner import record_batch_result
 from ls_prepost_mcp.server import build_server
 from ls_prepost_mcp.service import Service
 
@@ -146,6 +147,31 @@ def test_interruption_during_second_publication_accepts_newer_case_receipts(serv
     assert all((p.stat().st_mtime_ns, p.read_bytes()) == identity for p, identity in saved.items())
 
 
+@pytest.mark.parametrize("change", ["duplicate", "nested_duplicate", "operation", "backend", "directory",
+                                     "model_sha256", "engine", "recipe", "invalid_number"])
+def test_ambiguous_or_unrelated_checkpoint_never_starts_pending_cases(service, change):
+    first = service.run_sweep(**request(), max_cases=1)
+    root = Path(first["data"]["directory"])
+    path = root / "job.json"
+    saved = json.loads(path.read_bytes())
+    if change in ("duplicate", "nested_duplicate", "invalid_number"):
+        raw = json.dumps(saved)
+        if change == "duplicate":
+            raw = '{"status":"failed",' + raw[1:]
+        elif change == "nested_duplicate":
+            raw = raw.replace('"start_id":', '"start_id": 99, "start_id":', 1)
+        else:
+            raw = raw.replace('"warnings":', '"bad":NaN,"warnings":', 1)
+        path.write_bytes(raw.encode())
+    else:
+        (saved if change in ("operation", "backend") else saved["data"])[change] = "unrelated"
+        atomic_json(path, saved)
+    damaged = path.read_bytes()
+    with pytest.raises(ValueError, match="checkpoint|receipt"):
+        service.run_sweep(**request(), resume_job_id=root.name)
+    assert path.read_bytes() == damaged and not (root / "c01").exists() and not (root / "c02").exists()
+
+
 def test_invalid_later_receipt_does_not_finalize_an_earlier_uncertain_case(service, monkeypatch):
     def interrupt(path, value):
         if path.name == "case.json":
@@ -237,15 +263,14 @@ def test_strict_full_and_compact_tools_preserve_legacy_contract(service):
             tool.fn_metadata.arg_model.model_validate(dict(request(), **kwargs))
 
 
-def test_parallel_isolated_native_contract_with_synthetic_receipts(monkeypatch, tmp_path):
-    """Exercise the native dispatch boundary, including reread. This is not an L2 execution."""
+def _synthetic_native(monkeypatch, tmp_path, workers):
     binary = tmp_path / "placeholder"
     binary.write_bytes(b"test-only")
     service = Service(Settings(tmp_path, binary, allowed_roots=(DATA,)))
     monkeypatch.setattr(Settings, "native_executable", lambda self: self.executable)
     monkeypatch.setattr(sweeps, "require_capability", lambda *args: {})
     calls = []
-    barrier = threading.Barrier(3, timeout=15)
+    barrier = threading.Barrier(workers, timeout=15)
 
     def fake_run(child, name, parameters, model, launch_mode):
         calls.append(child.settings.workspace)
@@ -253,14 +278,18 @@ def test_parallel_isolated_native_contract_with_synthetic_receipts(monkeypatch, 
         directory, job = child.jobs.create("execute_native_program", {})
         _, template, _, source = sweeps.load_recipe(sweeps.RECIPE)
         program = sweeps.render(template, parameters)
-        from ls_prepost_mcp.native.commands import write_scl
-
-        write_scl(directory / "program.scl", program)
+        prepared = child.prepare_native_program("scl", code=program, outputs=[dict(name="distance.csv", kind="csv")])
+        for filename in ("program.scl", "contract.json"):
+            shutil.copyfile(Path(prepared["job_directory"]) / filename, directory / filename)
         digest = sweeps._digest(directory / "program.scl")
         (directory / "input_data").write_bytes(Path(model).read_bytes())
         process = dict(argv=[str(binary)], launch_mode=launch_mode, returncode=0, graphics=False,
                        timed_out=False, diagnostics=[], capabilities={}, pid=100)
-        job.update(status="succeeded", native_channel="scl", process=process, parameters=dict(sha256=digest),
+        engine = JobResult(operation=job["action"], job_id=directory.name, backend="lsprepost",
+                           status="unverified", data=process)
+        record_batch_result(engine, job, directory)
+        job.update(status="succeeded", native_channel="scl",
+                   parameters=dict(sha256=digest, prepared_job_id=prepared["job_id"], language="scl"),
                    inputs=[dict(path=model, sha256=sweeps._digest(Path(model)))])
         atomic_json(directory / "job.json", job)
         end = parameters["end_id"]
@@ -273,22 +302,97 @@ def test_parallel_isolated_native_contract_with_synthetic_receipts(monkeypatch, 
                       template_sha256=source["template"]["sha256"], installed_profile={})
         response = JobResult(operation="run_recipe", status="succeeded", backend="lsprepost",
             artifacts=[artifact], job_id=directory.name, data=dict(context="batch", language="scl",
+            diagnostics=[], native_echo=dict(errors=[], decoding_lossy=False),
             recipe=recipe, counts=dict(nodes=6), declared_contract_verified=True, requested_source=program,
             bundle_sha256=digest)).model_dump(mode="json")
+        script_data = {k: v for k, v in response["data"].items() if k != "recipe"}
+        atomic_json(directory / "script-result.json", dict(response, operation="run_script", data=script_data))
         atomic_json(directory / "recipe-result.json", response)
         return response
 
     monkeypatch.setattr(Service, "run_recipe", fake_run)
+    return service, calls
+
+
+def test_parallel_isolated_native_contract_with_synthetic_receipts(monkeypatch, tmp_path):
+    """Exercise the native dispatch boundary, including reread. This is not an L2 execution."""
+    service, calls = _synthetic_native(monkeypatch, tmp_path, 3)
     args = dict(request(), backend="lsprepost", workers=3)
     first = service.run_sweep(**args)
     assert first["status"] == "succeeded", first
     assert len(calls) == len(set(calls)) == 3
     assert service.run_sweep(**args, resume_job_id=first["job_id"]) == first
     assert len(calls) == 3
-    receipt = next(calls[0].glob("jobs/*/job.json"))
+    receipt = next(calls[0].glob("jobs/*/recipe-result.json")).parent / "job.json"
     record = json.loads(receipt.read_bytes())
     record["process"]["graphics"] = True
     atomic_json(receipt, record)
     with pytest.raises(ValueError, match="process"):
         service.run_sweep(**args, resume_job_id=first["job_id"])
     assert len(calls) == 3
+
+
+@pytest.mark.parametrize("change", ["clean", "engine_copy", "engine_error", "process", "pid", "returncode",
+                                     "script", "echo", "lossy", "duplicate", "second_dispatch", "wrong_preparation",
+                                     "different_program", "contract"])
+def test_interrupted_native_reconciliation_never_trusts_a_contradictory_completion(monkeypatch, tmp_path, change):
+    service, calls = _synthetic_native(monkeypatch, tmp_path, 1)
+    args = dict(request(1), backend="lsprepost")
+    with monkeypatch.context() as patch:
+        def interrupt(path, value):
+            if path.name == "case.json":
+                raise OSError("Interrupted before terminal receipt")
+            atomic_json(path, value)
+        patch.setattr(sweeps, "atomic_json", interrupt)
+        with pytest.raises(OSError, match="Interrupted"):
+            service.run_sweep(**args)
+    case, = calls
+    job = next(case.glob("jobs/*/recipe-result.json")).parent
+    record = json.loads((job / "job.json").read_bytes())
+    prepared = job.parent / record["parameters"]["prepared_job_id"]
+    engine = record["engine_result"]
+    if change == "engine_copy":
+        atomic_json(job / "engine-result.json", dict(engine, job_id="0" * 32))
+    if change in ("engine_error", "pid", "returncode"):
+        if change == "engine_error":
+            engine["status"] = record["process"]["engine_status"] = "failed"
+            engine["error"] = record["process"]["engine_error"] = {"message": "Timeout"}
+        else:
+            engine["data"][change] = record["process"][change] = change == "pid"
+        atomic_json(job / "engine-result.json", engine)
+        atomic_json(job / "job.json", record)
+    if change == "process":
+        record["process"]["pid"] += 1
+        atomic_json(job / "job.json", record)
+    if change in ("script", "echo", "lossy"):
+        for filename in ("script-result.json", "recipe-result.json"):
+            receipt = json.loads((job / filename).read_bytes())
+            if change == "script":
+                receipt.update(status="failed", error={"message": "Rejected"})
+            elif change == "echo":
+                receipt["data"]["native_echo"]["errors"] = ["Invalid command"]
+            else:
+                receipt["data"]["native_echo"]["decoding_lossy"] = True
+            atomic_json(job / filename, receipt)
+            if change == "script":
+                break
+    if change == "duplicate":
+        path = job / "recipe-result.json"
+        path.write_bytes(b'{"status":"failed",' + path.read_bytes()[1:])
+    if change == "second_dispatch":
+        (job.parent / ("a" * 32)).mkdir()
+    if change == "wrong_preparation":
+        record["parameters"]["prepared_job_id"] = "0" * 32
+        atomic_json(job / "job.json", record)
+    if change == "different_program":
+        (prepared / "program.scl").write_bytes(b"different input")
+    if change == "contract":
+        atomic_json(job / "contract.json", dict(outputs=[]))
+    before = {p.name: p.read_bytes() for p in job.iterdir()}
+    resumed = service.run_sweep(**args, resume_job_id=case.parent.name)
+    row, = resumed["data"]["cases"]
+    assert resumed["status"] == row["status"] == ("succeeded" if change == "clean" else "failed")
+    if change != "clean":
+        assert "Uncertain dispatch" in row["error"] and "artifact" not in row
+    assert service.run_sweep(**args, resume_job_id=case.parent.name) == resumed
+    assert calls == [case] and before == {p.name: p.read_bytes() for p in job.iterdir()}

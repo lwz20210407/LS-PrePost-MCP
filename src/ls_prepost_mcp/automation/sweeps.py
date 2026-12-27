@@ -52,9 +52,17 @@ def _owned(root, path):
 
 
 def _read(root, path):
+    def unique(pairs):
+        obj = dict(pairs)
+        _require(len(obj) == len(pairs), "Duplicate sweep receipt key")
+        return obj
+
+    def invalid_number(token):
+        raise ValueError(f"Non-finite sweep receipt number: {token}")
+
     _owned(root, path)
     _require(path.is_file() and path.stat().st_size <= 8 * 1024**2, "Missing or excessive receipt")
-    return json.loads(path.read_bytes())
+    return json.loads(path.read_bytes(), object_pairs_hook=unique, parse_constant=invalid_number)
 
 
 @contextmanager
@@ -148,26 +156,51 @@ def _measurement(root, path, params, expected, native):
                 values=dict(zip(COLUMNS, values, strict=True)))
 
 
+def _check_native_chain(root, job, record, raw):
+    """Check the engine and script receipts even if the parent died before recording their hashes."""
+    engine = _read(root, job / "engine-result.json")
+    result = JobResult.model_validate(engine)
+    _require(result.job_id == job.name and result.operation == "execute_native_program"
+             and result.backend == "lsprepost" and result.stage == "execution"
+             and result.status in ("unverified", "succeeded") and result.error is None
+             and result.check_status not in ("failed", "missing", "invalid")
+             and _hash(engine) == _hash(record["engine_result"])
+             and _hash(record["process"]) == _hash(dict(engine["data"], engine_status=result.status,
+                                                        engine_error=result.error)),
+             "Native process and engine receipt mismatch")
+    # The bundled node_distance recipe adds only its own identity to run_script data.
+    data = {key: value for key, value in raw["data"].items() if key != "recipe"}
+    script = _read(root, job / "script-result.json")
+    _require(_hash(script) == _hash(dict(raw, operation="run_script", data=data))
+             and data["diagnostics"] == [] and data["native_echo"]["errors"] == []
+             and data["native_echo"]["decoding_lossy"] is False, "Native script or diagnostic mismatch")
+
+
 def _verify_native(case_dir, plan, params, template, response):
     """Bind a child completion to the exact input, launch, rendered program and output."""
     root = case_dir.parent
     jobs = _owned(root, case_dir / "jobs")
     candidates = [_owned(root, p) for p in jobs.iterdir() if re.fullmatch("[a-f0-9]{32}", p.name)]
     receipts = [p for p in candidates if _owned(root, p / "recipe-result.json").is_file()]
-    _require(len(receipts) == 1, "Interrupted dispatch lacks a unique completion receipt; refusing replay")
+    _require(len(candidates) == 2 and len(receipts) == 1,
+             "Interrupted dispatch lacks a unique completion receipt; refusing replay")
     job, = receipts
+    prepared, = [p for p in candidates if p != job]
     raw = _read(root, job / "recipe-result.json")
     result = JobResult.model_validate(raw)
     _require((response is None or _hash(raw) == _hash(response)) and result.operation == "run_recipe"
              and result.job_id == job.name and result.backend == "lsprepost" and result.stage == "execution"
              and result.status == "succeeded", f"Unverified native completion: {result.error}")
     record = _read(root, job / "job.json")
+    _check_native_chain(root, job, record, raw)
     process, engine = record["process"], plan["engine"]
     model, = record["inputs"]
     _require(record["action"] == "execute_native_program" and record["job_id"] == job.name
              and record["status"] == "succeeded" and record["native_channel"] == "scl"
-             and process["launch_mode"] == plan["launch_mode"] and process["returncode"] == 0
-             and not process["graphics"] and not process["timed_out"] and not process["diagnostics"]
+             and process["launch_mode"] == plan["launch_mode"]
+             and type(process["pid"]) is int and process["pid"] > 0
+             and type(process["returncode"]) is int and process["returncode"] == 0
+             and process["graphics"] is False and process["timed_out"] is False and process["diagnostics"] == []
              and Path(process["argv"][0]) == Path(engine["path"])
              and process["capabilities"] == engine["profile"]
              and Path(model["path"]) == root / "model.k" and model["sha256"] == plan["model_sha256"]
@@ -178,6 +211,17 @@ def _verify_native(case_dir, plan, params, template, response):
     # native.commands.write_scl emits LF even on a CRLF checkout. The request stays byte-exact.
     compiled = program.replace("\r\n", "\n").replace("\r", "\n").encode("utf8")
     bundle = hashlib.sha256(compiled).hexdigest()
+    preparation = _read(root, prepared / "job.json")
+    contract = _read(root, prepared / "contract.json")
+    _require(preparation["action"] == "prepare_native_program" and preparation["status"] == "prepared"
+             and preparation["job_id"] == prepared.name == record["parameters"]["prepared_job_id"]
+             and _hash(preparation["data"]) == _hash(dict(contract, rendered_source=program))
+             and _hash(contract) == _hash(_read(root, job / "contract.json"))
+             and contract["language"] == record["parameters"]["language"] == "scl"
+             and contract["program"] == "program.scl" and contract["dependencies"] == []
+             and contract["outputs"] == [{"name": "distance.csv", "kind": "csv"}]
+             and contract["sha256"] == contract["source_sha256"] == bundle
+             == _digest(_owned(root, prepared / "program.scl")), "Native preparation mismatch")
     _require(data["context"] == "batch" and data["language"] == "scl" and data["counts"]["nodes"] == plan["nodes"]
              and data["declared_contract_verified"] is True and data["requested_source"] == program
              and bundle == data["bundle_sha256"] == record["parameters"]["sha256"]
@@ -241,13 +285,18 @@ def _status(counts, total):
             "failed" if counts.get("failed") == total else "partial")
 
 
-def _checkpoint(manifest, plan):
+def _checkpoint(manifest, plan, directory):
     """A published terminal case must have a receipt. Pending cases may now have one too."""
     if manifest.get("status") == "created":
-        _require("data" not in manifest and "receipts" not in manifest, "Invalid initial sweep checkpoint")
+        _require(set(manifest) == {"action", "job_id", "status", "created_at", "parameters", "artifacts", "warnings"}
+                 and manifest["artifacts"] == manifest["warnings"] == [], "Invalid initial sweep checkpoint")
         return {}
     data, saved = manifest.get("data"), manifest.get("receipts")
     _require(isinstance(data, dict) and data.get("plan_sha256") == _hash(plan)
+             and manifest.get("operation") == "run_sweep" and manifest.get("backend") == plan["backend"]
+             and data.get("directory") == str(directory) and data.get("recipe") == plan["recipe"]
+             and data.get("model_sha256") == plan["model_sha256"]
+             and "engine" in data and _hash(data["engine"]) == _hash(plan["engine"])
              and isinstance(saved, dict), "Incomplete sweep checkpoint")
     rows = data.get("cases")
     _require(isinstance(rows, list) and len(rows) == len(plan["cases"]), "Incomplete sweep checkpoint rows")
@@ -267,7 +316,7 @@ def _checkpoint(manifest, plan):
 
 
 def _restore(service, directory, plan, nodes, template, manifest):
-    committed = _checkpoint(manifest, plan)
+    committed = _checkpoint(manifest, plan, directory)
     recover = []
     rows = []
     for i, case in enumerate(plan["cases"]):
