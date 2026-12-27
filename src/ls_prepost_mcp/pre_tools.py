@@ -104,7 +104,12 @@ class PreTools:
         )
 
     def validate_model_references(self, model: str) -> dict:
-        """Check supported standalone deck IDs/references with PyDYNA; not mesh-quality, physical or solver validation."""
+        """Check supported standalone IDs and references with PyDYNA and the keyword contact reader.
+
+        Inspect valid_within_scope and errors. If contact_references.complete is false, at least
+        one reference could not be verified. Use check_model for mesh and native contact checks.
+        This operation does not check penetration or run a solver.
+        """
         from .model_deck import validate_references
 
         report = validate_references(self.settings.input_path(model))
