@@ -5,16 +5,14 @@ import csv
 import hashlib
 import sys
 from contextlib import ExitStack
-from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from .core.contracts import Artifact, CheckResult, JobResult
-from .domain.results import export as exp
+from .core.contracts import CheckResult, JobResult
 from .domain.results import invariants as inv
 from .domain.results import lasso_backend as lb
 from .domain.results.family import reading_family
+from .field_publication import FieldPublication
 from .jobs import atomic_json
 from .result_selector import subset_field
 
@@ -132,7 +130,7 @@ def tensor_field(service, path, family, state, mask, units, output_format, parts
         parameters["selector"] = selector.model_dump(mode="json")
     directory, manifest = service.jobs.create("extract_field", parameters)
     manifest["inputs"] = [{"path": path, "sha256": sha} for path, sha in before.items()]
-    artifacts, checks, data = [], [], {}
+    checks, data = [], {}
     reader_scope = ExitStack()
     staging = ExitStack()
     try:
@@ -194,32 +192,15 @@ def tensor_field(service, path, family, state, mask, units, output_format, parts
                 data["point_resolution"] = point.proof
                 checks.append(CheckResult(name="unique_shell_tensor_match", status="passed"))
             checks.append(CheckResult(name="native_components_agree", status="passed"))
-        formats = ("csv", "npz") if output_format in ("both", "all") else (() if output_format == "none" else (output_format,))
         progress = manifest.get("native_batches")
-        scratch = destination = directory
         if progress is not None:
             progress.update(stage="export")
-            if formats:
-                scratch = Path(staging.enter_context(TemporaryDirectory(dir=directory)))
-                destination = directory / "tensor"
-        for fmt in formats:
-            output = scratch / ("stress." + fmt)
-            exported = exp.export_field(raw, output, units=units, fmt=fmt)
-            back = exp.read_field(output)
-            if not (np.array_equal(back["ids"], raw["ids"]) and np.array_equal(back["values"], raw["values"])
-                    and np.array_equal(back["alive"], raw["alive"])
-                    and back["meta"]["sampling"] == raw["sampling"]):
-                raise ValueError("Tensor export round trip changed entity IDs, values or validity")
-            artifacts.append(Artifact(path=str(destination / output.name), kind=fmt, sha256=exported["sha256"],
-                                      size_bytes=output.stat().st_size, verification="verified", metadata=exported["meta"]))
+        publication = FieldPublication(staging, directory, "stress", raw, units, output_format,
+                                      batched=progress is not None)
         if progress is not None:
             from .tensor_batches import verify
 
             verify(progress, service.settings.workspace, source_identity)
-            for artifact in artifacts:
-                candidate = scratch / Path(artifact.path).name
-                if candidate.resolve(strict=True) != candidate or _sha(candidate) != artifact.sha256:
-                    raise ValueError("Tensor export changed before publication")
         elif point is not None:
             for name, checksum in point.proof["sha256"].items():
                 evidence = point.folder / name
@@ -229,11 +210,10 @@ def tensor_field(service, path, family, state, mask, units, output_format, parts
             reader_scope.close()
         checks.extend(CheckResult(name=name, status="passed") for name in ("input_family_unchanged", "mask_applied"))
         result = JobResult(operation="extract_field", status="succeeded", backend=lb.backend(),
-                           job_id=manifest["job_id"], data=data, checks=tuple(checks), artifacts=tuple(artifacts),
+                           job_id=manifest["job_id"], data=data, checks=tuple(checks), artifacts=tuple(publication.artifacts),
                            scope="Six stored stress components; explicit sampling/frame in metadata; no coordinate transform")
+        publication.publish()
         if progress is not None:
-            if formats:
-                scratch.rename(destination)
             progress.update(stage="complete")
     except Exception as error:
         with service._guard():
@@ -243,9 +223,8 @@ def tensor_field(service, path, family, state, mask, units, output_format, parts
             from .tensor_batches import failure
 
             failure(manifest["native_batches"], detail)
-            data = {}
         result = JobResult(operation="extract_field", status="failed", backend=lb.backend(),
-                           job_id=manifest["job_id"], data=data, error=detail)
+                           job_id=manifest["job_id"], data={}, error=detail)
     finally:
         staging.close()
         with service._guard():

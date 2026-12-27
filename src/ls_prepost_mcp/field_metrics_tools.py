@@ -16,14 +16,15 @@ import numpy as np
 from pydantic import StrictBool, StrictInt
 
 from .core.contracts import Artifact, CheckResult, JobResult, Selector
-from .domain.results import export as exp
 from .domain.results import invariants as inv
 from .domain.results import lasso_backend as lb
 from .domain.results.family import reading_family
+from .field_publication import FieldPublication
 from .jobs import atomic_json
 from .result_selector import for_domain, subset_field
 
 BACKEND = "lasso-invariants"
+SCALAR_INLINE_ROWS = 8192
 
 QUANTITY_ALIASES: dict[str, str] = {
     "mises": "von_mises",
@@ -133,7 +134,10 @@ class FieldMetricsTools:
         the field. The selector resolves before masking, extrema, output and explicit-point native checks.
         An empty selection is refused. Automatic shell point discovery still requires a whole Part.
         Mask options: 'alive' (default), 'all', 'deleted'.
-        Returned ids/values and CSV/NPZ rows follow the mask; data.mask_policy gives the excluded count.
+        Returned IDs and CSV/NPZ rows follow the mask. data.mask_policy gives the excluded count.
+        Scalar requests return full inline arrays up to 8192 rows. Larger fields return a 20-row
+        preview and complete requested artifacts. With output_format=none only the preview is available.
+        Both formats are independently verified before publication. Single-batch file paths are unchanged.
         Without stored deletion data, mask alive/deleted is refused and mask all reports the deletion status unknown.
         Solid integration points may be averaged before invariants; multiple shell/tshell points require
         stored_point. No arithmetic mean is described as a thickness-direction integral.
@@ -245,6 +249,7 @@ class FieldMetricsTools:
         warnings: list[str] = []
         raw: dict[str, Any] = {}
         reader_scope = ExitStack()
+        staging = ExitStack()
 
         try:
             with self._guard():
@@ -278,34 +283,16 @@ class FieldMetricsTools:
 
             declared_units = units if (units and units.strip()) else "model units, not converted (unit system not declared)"
 
-            if norm_fmt in ("csv", "both", "all"):
-                csv_file = directory / f"{norm_family}_{norm_quantity}_state_{state_out}.csv"
-                exported = exp.export_field(raw, csv_file, units=declared_units, fmt="csv")
-                artifacts.append(
-                    Artifact(
-                        path=str(csv_file),
-                        kind="csv",
-                        sha256=exported["sha256"],
-                        size_bytes=csv_file.stat().st_size,
-                        verification="verified",
-                        metadata=exported["meta"],
-                    )
-                )
-
-            if norm_fmt in ("npz", "both", "all"):
-                npz_file = directory / f"{norm_family}_{norm_quantity}_state_{state_out}.npz"
-                exported = exp.export_field(raw, npz_file, units=declared_units, fmt="npz")
-                artifacts.append(
-                    Artifact(
-                        path=str(npz_file),
-                        kind="npz",
-                        sha256=exported["sha256"],
-                        size_bytes=npz_file.stat().st_size,
-                        verification="verified",
-                        metadata=exported["meta"],
-                    )
-                )
-
+            publication = FieldPublication(
+                staging, directory, f"{norm_family}_{norm_quantity}_state_{state_out}", raw, declared_units, norm_fmt,
+            )
+            artifacts = publication.artifacts
+            limit = None if mask_policy["rows"] <= SCALAR_INLINE_ROWS else 20
+            values = {
+                "ids": [int(i) for i in raw["ids"][:limit]],
+                "values": [float(v) if math.isfinite(v) else "nan" for v in raw["values"][:limit]],
+                "alive": raw["alive"][:limit].tolist() if mask_policy["deletion_status"] == "stored" else None,
+            }
             formula = inv.definition(norm_quantity)
 
             data = {
@@ -337,27 +324,28 @@ class FieldMetricsTools:
                     "finite_count": "finite scalar values among returned rows participating in extrema",
                 },
                 "extrema": extrema,
-                "ids": [int(i) for i in np.asarray(raw["ids"]).reshape(-1)],
-                "values": [float(v) if math.isfinite(v) else "nan" for v in np.asarray(raw["values"], dtype=float).reshape(-1)],
-                "alive": [bool(a) for a in np.asarray(raw["alive"], dtype=bool).reshape(-1)]
-                if mask_policy["deletion_status"] == "stored" else None,
             }
+            if limit is None:
+                data.update(values)
+            else:
+                data.update(preview=values, preview_truncated=True, full_data=(
+                    "CSV/NPZ artifacts contain every selected row" if artifacts else
+                    "Artifacts not requested. Select CSV or NPZ for all rows."
+                ))
 
             if selector is not None:
                 data["selection"] = raw["selection"]
                 checks.append(CheckResult(name="selector_resolved", status="passed"))
             with self._guard():
                 reader_scope.close()
-            unchanged = True
-            checks.append(CheckResult(name="inputs_unchanged", status="passed" if unchanged else "failed"))
+            checks.append(CheckResult(name="inputs_unchanged", status="passed"))
             checks.append(CheckResult(name="mask_policy_applied", status="passed"))
             checks.append(CheckResult(name="extrema_found", status="passed" if extrema["count"] > 0 else "not_applicable"))
             if artifacts:
                 all_verified = all(a.verification == "verified" for a in artifacts)
                 checks.append(CheckResult(name="artifacts_verified", status="passed" if all_verified else "failed"))
 
-            if not unchanged:
-                error = {"type": "RuntimeError", "message": "Input source file changed during field extraction"}
+            publication.publish()
 
         except Exception as exc:
             with self._guard():
@@ -368,6 +356,7 @@ class FieldMetricsTools:
                     "mask": norm_mask, "part_ids": parts}
 
         finally:
+            staging.close()
             with self._guard():
                 reader_scope.__exit__(*sys.exc_info())
         status = "failed" if error else "succeeded"

@@ -80,42 +80,14 @@ def _csv_curve(service, result):
 
 def _native(service, source, family, source_kind, domain, quantity, records, units, native_sampling="mid",
             *, input_sha256=None, time_units=None):
+    if source_kind == "binout":
+        # A lone binout and a rank-owned branch share the same stored names, guarded
+        # reads, and independent Q06 database and native CSV verification.
+        from .native_history_mpp import verify
+
+        return verify(service, source, family, domain, quantity, records, units, time_units, input_sha256)
     expected = {r["entity"]: r for r in records}
     value_atol = {uid: 1e-6 * float(np.max(np.abs(r["values"]))) for uid, r in expected.items()}
-    if source_kind == "binout":
-        if len(family) != 1:
-            from .native_history_mpp import verify
-
-            return verify(service, source, family, domain, quantity, records, units, time_units, input_sha256)
-        errors, time_errors, jobs = [], [], []
-        for record in records:
-            result = service.extract_native_binout_curve(
-                str(source),
-                "matsum" if domain == "part" else "glstat",
-                quantity,
-                units,
-                entity_id=record["entity"],
-            )
-            rows = _csv_curve(service, result)
-            actual = np.asarray([[float(row["time"]), float(row["value"])] for row in rows])
-            wanted = np.column_stack((record["time"], record["values"]))
-            if (
-                actual.shape != wanted.shape
-                or not np.allclose(actual[:, 0], wanted[:, 0], rtol=1e-6, atol=0.0)
-                or not np.allclose(actual[:, 1], wanted[:, 1], rtol=2e-5, atol=value_atol[record["entity"]])
-            ):
-                raise ValueError("Native/LASSO binout history disagreement")
-            errors.append(float(np.max(np.abs(actual[:, 1] - wanted[:, 1]))))
-            time_errors.append(float(np.max(np.abs(actual[:, 0] - wanted[:, 0]))))
-            jobs.append(result["job_id"])
-        return {
-            "backend": "lsprepost",
-            "job_ids": jobs,
-            "max_absolute_error": max(errors),
-            "max_time_absolute_error": max(time_errors),
-            "curves": len(records),
-            "value_atol_by_entity": {str(k): v for k, v in value_atol.items()},
-        }
     beam = domain == "beam"
     if domain not in {"node", "solid", "shell", "tshell", "beam"}:
         raise ValueError("Native Part/global history comparison requires explicit source_kind=binout")
@@ -351,7 +323,9 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
             else None
         )
         if comparison is not None:
-            comparison["native_sampling"] = native_sampling
+            comparison["native_sampling"] = (
+                native_sampling if source_kind == "d3plot" and domain in lb.FAMILIES else None
+            )
             comparison["tolerances"] = {
                 "time": {"rtol": 1e-6, "atol": 0.0, "units": time_units, "reference": "reader time; no time-unit floor"},
                 "value": {"rtol": 2e-5, "atol_rule": "1e-6 * max(abs(reference curve)); zero curve has zero atol",
