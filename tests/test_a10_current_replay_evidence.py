@@ -14,8 +14,21 @@ from ls_prepost_mcp.knowledge_index import Document
 from tools.refresh_knowledge_evidence import PRODUCT_PATHS, SETS, check_active_product_sources, validate_suite
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "docs/decisions/evidence/a10-engineering-terms-refresh"
+EVIDENCE = ROOT / "docs/decisions/evidence/a10-material-identifiers-refresh"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
+MATERIALS = "src/ls_prepost_mcp/domain/model/materials.py"
+
+
+def test_previous_engineering_terms_replay_keeps_all_six_files():
+    archive = EVIDENCE.parent / "a10-engineering-terms-refresh"
+    hashes = {
+        path.name: hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for path in archive.iterdir() if path.is_file()
+    }
+    assert len(hashes) == 6
+    assert hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest() == (
+        "f9e15aea5afa6abfb6a110c4afba50d2175d0e3527dd2b3123f90e53b3d62439"
+    )
 
 
 def test_previous_scripting_replay_keeps_all_six_files():
@@ -146,7 +159,7 @@ def test_evidence_checker_catches_stale_summary_and_reference_tables():
         validate_suite(evidence, markdown, stale)
 
 
-@pytest.mark.parametrize("modified", [PRODUCT_PATHS[0], PLANS])
+@pytest.mark.parametrize("modified", [PRODUCT_PATHS[0], PLANS, MATERIALS])
 def test_active_product_binding_rejects_source_drift_even_with_valid_historical_records(tmp_path, modified):
     identities = []
     for relative in PRODUCT_PATHS:
@@ -163,7 +176,7 @@ def test_active_product_binding_rejects_source_drift_even_with_valid_historical_
         check_active_product_sources(evidence, tmp_path)
 
 
-@pytest.mark.parametrize("missing", ["src/ls_prepost_mcp/domain/model/controls.py", PLANS])
+@pytest.mark.parametrize("missing", ["src/ls_prepost_mcp/domain/model/controls.py", PLANS, MATERIALS])
 def test_active_product_binding_rejects_omitted_product(tmp_path, missing):
     identities = []
     for relative in PRODUCT_PATHS:
