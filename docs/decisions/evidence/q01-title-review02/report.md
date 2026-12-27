@@ -1,5 +1,9 @@
 # Review02 P0-1: Part title identity
 
+## 2026-12-28 复测
+
+在干净版本 `b946e7b515ffe656b47f4b25f36d8f148b241640` 上，重新读取气囊、平面应变冲击和螺栓三组公开数据。按关键字文件中的部件编号和名称核对 d3plot 标题，三组分别有 7、2 和 7 个部件，全部匹配。15 项主机测试通过，输入关键字树和结果文件族均未发生变化。[核对记录](evidence.json)保留了所有历史采集结果。本次验证范围为 KeywordDeck 与 LASSO 读取结果，未启动 LS-PrePost。
+
 The previous title-ID join silently mislabeled real Parts. The fix first distinguishes complete user-ID tables from 1..n internal ordinals; a nonidentity permutation of 1..n Part IDs uses the ordinal rule. Other/malformed associations yield null titles and warnings rather than a false label or a fatal inventory failure. Mapping source and user-ID scope are returned explicitly.
 
 Without part_ids, title IDs are display-only and unconfirmed. They cannot silently drive Part filters or Part histories. Public result_info reports partial with a missing identity check. Positive synthetic fixtures now write real Part-ID tables; a separate title-only refusal regression retains that previously unsafe case.
