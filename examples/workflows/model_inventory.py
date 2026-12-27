@@ -1,9 +1,10 @@
-"""Inventory a shell/solid keyword assembly and follow Part links with two read-only MCP calls."""
+"""Inspect shell/solid geometry via MCP or trace source Part links including beams and PART_CONTACT."""
 
 from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import math
 import os
@@ -14,11 +15,15 @@ from time import perf_counter
 
 from examples.workflows.engineering_request import call, require
 from examples.workflows.include_impact import _local, _sha, _tree, _write
-from examples.workflows.installation_audit import connect_inventory
+from examples.workflows.installation_audit import checksum, connect_inventory
 from ls_prepost_mcp.core.contracts import JobResult, Selector
-from ls_prepost_mcp.domain.model.access import root_guard
+from ls_prepost_mcp.domain.model import KeywordDeck, lists
+from ls_prepost_mcp.domain.model.access import confined, root_guard
+from ls_prepost_mcp.domain.model.operations import inspect_loaded_deck
+from ls_prepost_mcp.domain.model.schema import block_format
 
 FAMILIES = {"shell": "*ELEMENT_SHELL", "solid": "*ELEMENT_SOLID"}
+LINK_FAMILIES = {**FAMILIES, "beam": "*ELEMENT_BEAM"}
 LIMIT = 60
 
 
@@ -42,7 +47,7 @@ def snapshot(model):
     return list(visited.values())
 
 
-def declarations(info, model, files):
+def declarations(info, model, files, *, links_only=False):
     """Refuse partial inventories. Compare resolved Include edges against the preflight, not basename."""
     summary, refs = info["summary"], info["references"]
     paths = {str(model.parent / f["file"]): f["file"] for f in files}
@@ -72,10 +77,11 @@ def declarations(info, model, files):
         list(walk(info["include_tree"])) == [(f["file"], f["via"]) for f in files],
         "INCLUDE edges differ from source",
     )
+    families = LINK_FAMILIES if links_only else FAMILIES
     elements = info["elements"]
     require(
-        elements and set(elements) <= set(FAMILIES.values()) and all(natural(v) for v in elements.values()),
-        "Only ordinary shell and solid elements are covered",
+        elements and set(elements) <= set(families.values()) and all(natural(v) for v in elements.values()),
+        "Unsupported element family for this inventory mode",
     )
     require(sum(elements.values()) > 0, "Expected a nonempty mesh")
     keywords = summary["keywords"]
@@ -128,6 +134,125 @@ def select(parts, filters):
     ids = sorted(pid for pid, row in parts.items() if all(row[k] == v for k, v in filters.items()))
     require(0 < len(ids) <= 1000, "Select between 1 and 1000 declared Parts")
     return Selector.model_validate(dict(entity_type="part", predicate=dict(kind="ids", ids=ids)))
+
+
+def source_links(info, model, files, filters):
+    """Cross-check the MCP inventory against the same confined source tree. No native or geometry claim."""
+    with confined(root_guard((model.parent,))):
+        deck = KeywordDeck.load(model)
+        require(
+            {f.path: hashlib.sha256(f.original).hexdigest() for f in deck.files.values()}
+            == {model.parent / f["file"]: f["sha256"] for f in files},
+            "Source snapshot differs from preflight",
+        )
+        # Both interfaces use the same engine. This binds the response, not an independent native read.
+        require(checksum(inspect_loaded_deck(deck)) == checksum(info), "MCP inventory differs from source")
+        refs = deck.references(include_mesh=True)
+        require(
+            not any(v for k, v in refs.summary().items() if k != "defined"),
+            "Incomplete or ambiguous mesh references",
+        )
+        types = {k for k in info["summary"]["keywords"] if k.startswith("*PART")}
+        require(types <= {"*PART", "*PART_CONTACT"}, "Unsupported Part declaration")
+        parts = [dict(p, source="model_info") for p in info["parts"]]
+        require(all(p["keyword"] == "*PART" for p in parts), "Unexpected Part coverage in model_info")
+        for block in deck.blocks("*PART_CONTACT"):
+            ids = {key: deck.get(block, key).value for key in ("pid", "mid", "secid")}
+            parts.append(
+                dict(
+                    **ids,
+                    keyword=block.name,
+                    heading=deck.get(block, "title").value,
+                    file=str(block.file.path),
+                    line=block.line_number,
+                    source="KeywordDeck.get",
+                )
+            )
+        rows = declarations(dict(info, parts=parts), model, files, links_only=True)
+        for key, family in (("parts", "part"), ("materials", "material"), ("sections", "section")):
+            require(rows[key].keys() == refs.defined[family], f"Missing {key} declarations")
+        selected = select(rows["parts"], filters).predicate.ids
+        counts, sets = ownership(deck, rows, info["elements"], refs)
+        require(not deck.warnings, "Incomplete keyword links")
+    entities = []
+    for pid in selected:
+        part = rows["parts"][pid]
+        entities.append(
+            dict(
+                entity_id=pid,
+                entity_type="part",
+                material_id=part["mid"],
+                section_id=part["secid"],
+                part_set_ids=sorted(sets[pid]),
+                element_counts=counts[pid],
+                source=part["source"],
+            )
+        )
+    return rows, dict(
+        all_parts_selected=len(selected) == len(rows["parts"]),
+        element_counts={k: sum(counts[i][k] for i in selected) for k in LINK_FAMILIES},
+        parts=entities,
+        scope="Keyword declarations, explicit Part lists and element ownership only",
+        ownership_source="KeywordDeck.get, members and references(include_mesh=True)",
+        geometry_verified=False,
+        keyword_manager_verified=False,
+    )
+
+
+def ownership(deck, rows, totals, refs):
+    """Resolve each EID to one declared PID and each explicit Part set to declared members."""
+    parts = rows["parts"]
+    counts = {pid: dict.fromkeys(LINK_FAMILIES, 0) for pid in parts}
+    sets = {pid: set() for pid in parts}
+    for family, keyword in LINK_FAMILIES.items():
+        seen = set()
+        for block in deck.blocks(keyword):
+            for row in deck.layout(block).rows:
+                eid, pid = (deck.get(block, key, row=row).value for key in ("eid", "pid"))
+                require(
+                    natural(eid) and eid > 0 and eid not in seen and natural(pid) and pid in parts,
+                    "Invalid element identity or owner",
+                )
+                section = rows["sections"][parts[pid]["secid"]]["keyword"]
+                require(
+                    section.removesuffix("_TITLE") == "*SECTION_" + family.upper(),
+                    "Element family differs from Part section",
+                )
+                seen.add(eid)
+                counts[pid][family] += 1
+        require(
+            seen == refs.defined[family] and len(seen) == totals.get(keyword, 0),
+            "Incomplete element coverage",
+        )
+    seen = set()
+    for block in deck.blocks("*SET_PART*"):
+        require(
+            block.name.removesuffix("_TITLE") in {"*SET_PART", "*SET_PART_LIST"},
+            "Unsupported Part set representation",
+        )
+        # The list reader accepts eight fields per card. Reject overflow before it can disappear.
+        width = 160 if block_format(block, deck.format) == "long" else 80
+        for i in lists.split(block)[2]:
+            line = block.lines[i]
+            require(
+                line.count(",") < 8 if "," in line else not line[width:].strip(),
+                "Extra Part set member columns",
+            )
+        sid = deck.get(block, "sid").value
+        members = deck.members(block)
+        require(
+            sid not in seen
+            and members
+            and len(set(members)) == len(members)
+            and all(natural(i) and i in parts for i in members)
+            and len(members) == rows["sets"][block.name, sid]["members"],
+            "Incomplete or duplicate Part set membership",
+        )
+        seen.add(sid)
+        for pid in members:
+            sets[pid].add(sid)
+    require(seen == refs.defined["part_set"], "Incomplete Part set coverage")
+    return counts, sets
 
 
 def reconcile(data, rows, ids, totals):
@@ -227,7 +352,8 @@ async def measured(session, profile, operation, **params):
     return result, dict(seconds=elapsed, payload_bytes=size)
 
 
-async def inventory(source, destination, profile="compact", **filters):
+async def inventory(source, destination, profile="compact", *, links_only=False, **filters):
+    require(type(links_only) is bool, "links_only must be boolean")
     start = perf_counter()
     roots = tuple(Path(r) for r in os.getenv("LSPP_ALLOWED_ROOTS", "").split(os.pathsep) if r)
     if roots:
@@ -243,14 +369,20 @@ async def inventory(source, destination, profile="compact", **filters):
         info, first = await measured(session, profile, "model_info", model=str(model))
         first["elapsed_since_entry"] = perf_counter() - start
         first["within_60s"] = first["seconds"] <= LIMIT
-        rows = declarations(info.data, model, inputs)
-        selector = select(rows["parts"], filters)
-        result, second = await measured(
-            session, profile, "query_entities", path=str(model), selector=selector.model_dump(mode="json")
-        )
+        if links_only:
+            first["data_sha256"] = checksum(info.data)
+            rows, selected = source_links(info.data, model, inputs, filters)
+            query = second = None
+        else:
+            rows = declarations(info.data, model, inputs)
+            selector = select(rows["parts"], filters)
+            result, second = await measured(
+                session, profile, "query_entities", path=str(model), selector=selector.model_dump(mode="json")
+            )
     require(snapshot(model) == inputs, "Keyword inputs changed")
-    query = receipt(work, result, model, inputs, selector)
-    selected = reconcile(result.data, rows, selector.predicate.ids, info.data["elements"])
+    if not links_only:
+        query = receipt(work, result, model, inputs, selector)
+        selected = reconcile(result.data, rows, selector.predicate.ids, info.data["elements"])
     overview = {k: list(v.values()) for k, v in rows.items()}
     overview.update(elements=info.data["elements"], mesh_checked=info.data["references"]["mesh_checked"])
     report = dict(
@@ -273,6 +405,11 @@ def main():
     p.add_argument("--model", required=True, type=Path)
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--profile", default="compact", choices=["compact", "full"])
+    p.add_argument(
+        "--links-only",
+        action="store_true",
+        help="Trace Part, material, section, Part set and element ownership without geometry queries",
+    )
     for name in ("pid", "mid", "secid"):
         p.add_argument("--" + name, type=int)
     args = vars(p.parse_args())
@@ -291,6 +428,7 @@ def main():
                 query_entities=report["query_entities"],
                 global_elements=report["global_inventory"]["elements"],
                 selected_elements=report["selection"]["element_counts"],
+                scope=report["selection"].get("scope", "Shell/solid reference geometry"),
             )
         )
     )

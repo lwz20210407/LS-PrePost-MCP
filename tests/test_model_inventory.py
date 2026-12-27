@@ -3,6 +3,7 @@
 import asyncio
 import copy
 import json
+from contextlib import asynccontextmanager
 
 import pytest
 
@@ -178,3 +179,128 @@ def test_unreadable_tree_and_existing_output(deck, tmp_path):
     with pytest.raises(ValueError):
         asyncio.run(mi.inventory(deck, tmp_path / "absent"))
     assert not (tmp_path / "absent").exists()
+
+
+CONTACT = """*PART_CONTACT
+pin
+37,81,46
+0,0
+*MAT_ELASTIC
+46,1,200,.3
+*SECTION_BEAM
+81,9,1,2,1
+10,10
+*SET_PART_LIST
+402
+37,55
+*SET_PART_LIST_TITLE
+Pins
+409
+37
+*ELEMENT_BEAM
+301,37,1,2,3
+"""
+
+
+@pytest.fixture()
+def pin(deck):
+    body = deck.parent / "nested/body.k"
+    body.write_text(HEAD.replace("*INCLUDE", CONTACT + "*INCLUDE"), encoding="ascii")
+    return deck
+
+
+def test_contact_source_links_in_real_stdio(pin, tmp_path):
+    before = mi.snapshot(pin)
+    output = tmp_path / "links"
+    report = asyncio.run(mi.inventory(pin, output, "full", links_only=True, pid=37, mid=46, secid=81))
+    assert report == json.loads((output / "inventory.json").read_bytes())
+    assert report["inputs"] == before == mi.snapshot(pin)
+    assert report["query_entities"] is report["receipt"] is None
+    assert report["model_info"]["data_sha256"] == mi.checksum(inspect_deck(str(pin)))
+    gl = report["global_inventory"]
+    assert gl["mesh_checked"] is False
+    assert gl["elements"] == {"*ELEMENT_BEAM": 1, "*ELEMENT_SOLID": 1, "*ELEMENT_SHELL": 1}
+    assert [(p["pid"], p["source"]) for p in gl["parts"]] == [
+        (21, "model_info"),
+        (55, "model_info"),
+        (37, "KeywordDeck.get"),
+    ]
+    assert gl["parts"][2]["keyword"] == "*PART_CONTACT"
+    assert gl["parts"][2]["file"] == "nested/body.k"
+    assert gl["parts"][2]["heading"] == "pin"
+    s = report["selection"]
+    assert s["keyword_manager_verified"] is s["geometry_verified"] is s["all_parts_selected"] is False
+    assert s["element_counts"] == {"shell": 0, "solid": 0, "beam": 1}
+    assert s["parts"] == [
+        dict(
+            entity_id=37,
+            entity_type="part",
+            material_id=46,
+            section_id=81,
+            part_set_ids=[402, 409],
+            element_counts=s["element_counts"],
+            source="KeywordDeck.get",
+        )
+    ]
+
+
+def test_link_scope_never_fills_a_geometry_query_or_forged_summary(pin):
+    files, info = mi.snapshot(pin), inspect_deck(str(pin))
+    with pytest.raises(ValueError, match="element family"):
+        mi.declarations(info, pin, files)
+    with pytest.raises(ValueError, match="Select between"):
+        mi.source_links(info, pin, files, dict(pid=37, mid=45))
+    with pytest.raises(ValueError, match="differs from source"):
+        mi.source_links(dict(info, parts=info["parts"][:-1]), pin, files, {})
+    with pytest.raises(ValueError, match="snapshot differs"):
+        mi.source_links(info, pin, files[:-1], {})
+    _, selected = mi.source_links(info, pin, files, {})
+    assert selected["all_parts_selected"]
+    assert selected["element_counts"] == {"shell": 1, "solid": 1, "beam": 1}
+    assert [x["part_set_ids"] for x in selected["parts"]] == [[], [402, 409], [402]]
+
+
+@pytest.mark.parametrize(
+    "old,new",
+    [
+        ("37,81,46", "37,81,999"),  # unknown material
+        ("37,81,46", "37,99,46"),  # unknown section
+        ("37,81,46", "37,33,46"),  # beam points to a shell section
+        ("37,81,46", "21,81,46"),  # ambiguous PID
+        ("301,37,1", "301,39,1"),  # unknown owner
+        ("301,37,1", "301,37,11"),  # missing node
+        ("37,55", "37,999"),  # dangling set member
+        ("37,55", "37,55,0,0,0,0,0,0,21"),  # unreported ninth member
+        ("37,55", "37,37"),  # duplicate member
+        ("301,37,1", "301,37.5,1"),  # fractional owner
+        ("37,81,46", "37,81,"),  # missing material
+    ],
+)
+def test_incomplete_links_refused_even_on_unselected_part(pin, old, new):
+    body = pin.parent / "nested/body.k"
+    body.write_text(body.read_text().replace(old, new), encoding="ascii")
+    info = inspect_deck(str(pin))
+    with pytest.raises(ValueError):
+        mi.source_links(info, pin, mi.snapshot(pin), dict(pid=55))
+
+
+def test_empty_or_malformed_links_do_not_publish(pin, tmp_path, monkeypatch):
+    async def inspect(session, profile, operation, **params):
+        assert operation == "model_info"
+        data = inspect_deck(params["model"])
+        return JobResult(operation=operation, status="succeeded", backend="keyword-engine", data=data), {
+            "seconds": 0
+        }
+
+    @asynccontextmanager
+    async def local(*args):
+        yield None
+
+    monkeypatch.setattr(mi, "measured", inspect)
+    monkeypatch.setattr(mi, "connect_inventory", local)
+    dest = tmp_path / "bad"
+    with pytest.raises(ValueError):
+        asyncio.run(mi.inventory(pin, dest, links_only=True, pid=37, mid=45))
+    assert not (dest / "inventory.json").exists()
+    with pytest.raises(ValueError, match="boolean"):
+        asyncio.run(mi.inventory(pin, dest, links_only="yes"))
