@@ -1,0 +1,194 @@
+{
+  "dataset": "NHTSA ISS Seat Simulation Models / 2023-Release / 02_Rearward_Pull_PHASE1",
+  "files": [
+    {
+      "filename": "Rearward_Pull_explicit.key",
+      "url": "https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/Crash-Simulation-Vehicle-Models/ISS_Seat_Simulation_Models/2023-Release/02_Rearward_Pull_PHASE1/Rearward_Pull_explicit.key",
+      "size": 358,
+      "sha256": "d93ab0e732b27b7af1e07d7d1508c7be12dbbcee42cda3a4b526ecdb70fca09d"
+    },
+    {
+      "filename": "Control_Database_Card.k",
+      "url": "https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/Crash-Simulation-Vehicle-Models/ISS_Seat_Simulation_Models/2023-Release/02_Rearward_Pull_PHASE1/Control_Database_Card.k",
+      "size": 3683,
+      "sha256": "9853e9a8b02dd7669900717b68e804e1336b17257d51dff413467352e77b466f"
+    },
+    {
+      "filename": "MAT_Explicit.k",
+      "url": "https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/Crash-Simulation-Vehicle-Models/ISS_Seat_Simulation_Models/2023-Release/02_Rearward_Pull_PHASE1/MAT_Explicit.k",
+      "size": 435463,
+      "sha256": "a38aa03c2b496278c965726e2b04ae0da5ed668f0b565f181731ca78f4cc8eb0"
+    },
+    {
+      "filename": "Rearward_pull_Setup_Explicit.k",
+      "url": "https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/Crash-Simulation-Vehicle-Models/ISS_Seat_Simulation_Models/2023-Release/02_Rearward_Pull_PHASE1/Rearward_pull_Setup_Explicit.k",
+      "size": 79539,
+      "sha256": "8b8fe416f5381a5f235992aded54d7acf98fe216a2c49d609e91cda693d736d2"
+    },
+    {
+      "filename": "Seat_Model_ExplicitPromass_1.k",
+      "url": "https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/Crash-Simulation-Vehicle-Models/ISS_Seat_Simulation_Models/2023-Release/02_Rearward_Pull_PHASE1/Seat_Model_ExplicitPromass_1.k",
+      "size": 4899346,
+      "sha256": "ebefaa84703b660ed40d1bf76328b9999eb6f93fa1ad4824f6952645219f1adb"
+    }
+  ],
+  "includes": [
+    "Seat_Model_ExplicitPromass_1.k",
+    "MAT_Explicit.k",
+    "Rearward_pull_Setup_Explicit.k",
+    "Control_Database_Card.k"
+  ],
+  "nodes": 34867,
+  "coincident_pairs": 105,
+  "parts": 87,
+  "nodal_bodies": 758,
+  "shared_pid": [
+    20000010,
+    20000011,
+    20000012,
+    20000013,
+    20000014,
+    20000015,
+    20000016,
+    20000017,
+    20000018,
+    20000019,
+    20000020,
+    20000021,
+    20000022,
+    20000023,
+    20000024,
+    20000025,
+    20000026,
+    20000027,
+    20000028,
+    20000029,
+    20000030,
+    20000031,
+    20000032,
+    20000033,
+    20000034,
+    20000035,
+    20000036,
+    20000037,
+    20000038,
+    20000039,
+    20000040,
+    20000041,
+    20000042,
+    20000043,
+    20000044,
+    20000045,
+    20000046,
+    20000047,
+    20000048,
+    20000049,
+    20000050,
+    20000051,
+    20000052,
+    20000053,
+    20000054,
+    20000055,
+    20000056,
+    20000058,
+    20000059,
+    20000060,
+    20000061,
+    20000062,
+    20000063,
+    20000064,
+    20000065,
+    20000066,
+    20000067,
+    20000068,
+    20000069,
+    20000070,
+    20000071,
+    20000072,
+    20000073,
+    20000074,
+    20000075,
+    20000076,
+    20000077,
+    20000078,
+    20000079,
+    20000080,
+    20000081,
+    20000082,
+    20000083
+  ],
+  "joint_ids": [
+    11000005,
+    20000057,
+    20000178,
+    20035550,
+    20035551
+  ],
+  "element_counts": {
+    "*ELEMENT_SHELL": 24460,
+    "*ELEMENT_BEAM": 4,
+    "*ELEMENT_BEAM_ORIENTATION": 396,
+    "*ELEMENT_SOLID": 10417
+  },
+  "native": false,
+  "solver": false,
+  "runs": [
+    {
+      "revision": "4e7a4e8ba98d64876c0c11e548e514cc426f6dab",
+      "snapshot": "29adb2120694393eca6a1725fd34fc03d6aad0dd21ce74fc307ad612f24a3872",
+      "source_count": 1272,
+      "checks": {
+        "objective_defects": "failed",
+        "all_blocks_read": "passed",
+        "quality_coverage": "missing",
+        "caller_quality_limits": "not_applicable",
+        "unused_definitions": "failed",
+        "coincident_nodes": "failed",
+        "defect:duplicate_ids": "failed"
+      },
+      "reported_duplicate_count": 73,
+      "confirmed_count": null,
+      "sample": 50,
+      "classified": false,
+      "responses": {
+        "model_info": {
+          "full": "4522d73e64b5c48f22440e622a7f5cae8aaf9a5e4202725734428ee466dfd949",
+          "compact": "4522d73e64b5c48f22440e622a7f5cae8aaf9a5e4202725734428ee466dfd949"
+        },
+        "check_model": {
+          "full": "e55b0e5c974123967044ad3c3e983b845cccf2c2c3bb121cf66b6a61f22f6bf6",
+          "compact": "e55b0e5c974123967044ad3c3e983b845cccf2c2c3bb121cf66b6a61f22f6bf6"
+        }
+      }
+    },
+    {
+      "revision": "2b639fafde8049342b796d389fd52a68b3f0bb22",
+      "snapshot": "0739c7e7ba92ab87e4c6d74f9044574826856cd4af6dec6ecbdaa9c10ce1c62d",
+      "source_count": 1277,
+      "checks": {
+        "objective_defects": "missing",
+        "all_blocks_read": "passed",
+        "quality_coverage": "missing",
+        "caller_quality_limits": "not_applicable",
+        "unused_definitions": "failed",
+        "coincident_nodes": "failed",
+        "defect:duplicate_ids": "failed",
+        "part_cnrb_pid_binding": "missing"
+      },
+      "reported_duplicate_count": 73,
+      "confirmed_count": 0,
+      "sample": 50,
+      "classified": true,
+      "responses": {
+        "model_info": {
+          "full": "4c8b491799930480c8ec99cae2083d754929c96461ba323910bf66882922d0d3",
+          "compact": "4c8b491799930480c8ec99cae2083d754929c96461ba323910bf66882922d0d3"
+        },
+        "check_model": {
+          "full": "e3c758d588dc10289a8c5979525456890085e195db8a6d714537d154af9e74a7",
+          "compact": "e3c758d588dc10289a8c5979525456890085e195db8a6d714537d154af9e74a7"
+        }
+      }
+    }
+  ]
+}
