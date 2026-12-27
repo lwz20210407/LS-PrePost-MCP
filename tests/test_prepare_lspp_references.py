@@ -116,14 +116,20 @@ def test_html_removes_navigation_and_script_and_keeps_rows(tmp_path):
     assert not (tmp_path / "duplicate").exists()
 
 
-def test_fem_and_general_tools_export_all_observed_chapters_to_private_sources(tmp_path):
+@pytest.mark.parametrize("sections", [
+    pytest.param(("3.2", "3.3", "3.8", "4.1", "4.2", "6.1", "6.2", "6.3", "6.4",
+                  "7.1", "7.2", "7.7", "7.8", "7.9", "7.11", "7.13"), id="fem-general-tools"),
+    pytest.param(("2.3", "2.5", "3.10", "3.11", "5.1", "5.2", "5.3", "5.4", "5.5", "6.5", "6.6",
+                  "7.3", "7.4", "7.5", "7.6", "7.10", "7.12", "8.3", "8.4", "8.7", "8.14"),
+                 id="geometry-examples-applications"),
+])
+def test_observed_guide_chapters_have_individual_private_sources(tmp_path, sections):
     pytest.importorskip("lxml.html")
-    sections = ("3.2", "3.3", "3.8", "4.1", "4.2", "6.1", "6.2", "6.3", "6.4",
-                "7.1", "7.2", "7.7", "7.8", "7.9", "7.11", "7.13")
     files = []
     for section in sections:
         page = tmp_path / f"guide_{section}.html"
-        page.write_text(synthetic_html(section), encoding="utf8")
+        probe = "Gauge" + section.replace(".", "q")
+        page.write_text(synthetic_html(section).replace("Sample", probe), encoding="utf8")
         files.append(page)
     output = tmp_path / "converted"
     assert prepare.prepare(output, guide_pages=files) == len(sections)
@@ -134,8 +140,14 @@ def test_fem_and_general_tools_export_all_observed_chapters_to_private_sources(t
         assert row["version"] == "2027 R1 (v271)" and row["category"] == "user_guide"
         assert audit["source_sha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
         assert audit["extracted_sha256"] == hashlib.sha256(Path(row["path"]).read_bytes()).hexdigest()
-    docs = private_index(output, tmp_path / "private.sqlite")
+    index = tmp_path / "private.sqlite"
+    docs = private_index(output, index)
     assert {doc.source_id for doc in docs} == {row["id"] for row in manifest}
+    for section, row in zip(sections, manifest, strict=True):
+        probe = "Gauge" + section.replace(".", "q")
+        assert not search_index(index, probe, category="user_guide")
+        matches = search_index(index, probe, category="user_guide", include_private=True)
+        assert matches[0]["locator"] == "local://" + row["id"]
 
 
 def test_deep_numbered_guide_sections_keep_their_parent_topic_and_private_line_reference(tmp_path):
@@ -190,6 +202,7 @@ def test_foreign_or_ambiguous_numbered_headings_do_not_publish_a_manifest(tmp_pa
 
 @pytest.mark.parametrize("edit", [
     ("2027 R1", "2026 R1"), ("LS-PrePost", "OtherProduct"), ("2.1.", "88.1."),
+    ("2.1.", "8.13."),
     ('id="doc_page"', 'id="login"'),
 ])
 def test_html_reject_wrong_layout_or_release(tmp_path, edit):
