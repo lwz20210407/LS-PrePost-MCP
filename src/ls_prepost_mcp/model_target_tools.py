@@ -193,7 +193,9 @@ class ModelTargetTools:
                 report = check_deck(str(source), thresholds=thresholds, coincident_tol=coincident_tolerance,
                                     include_mesh=include_mesh, contact_geometry=contact_geometry)
         except (ValueError, KeyError, TypeError, OSError, RecursionError) as error:
-            return _result("check_model", "failed", {"model": str(source)}, error=_error(error))
+            return _result("check_model", "failed",
+                           {"model": str(source), "read_only": True, "complete": False, "ok": False},
+                           error=_error(error))
         kinds = sorted({e["kind"] for e in report["errors"]})
         if not include_mesh:
             coincident_check = CheckResult(name="coincident_nodes", status="not_applicable", required=False)

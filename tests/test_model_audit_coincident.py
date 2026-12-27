@@ -135,3 +135,27 @@ def test_recipe_preserves_host_verdict_for_unread_or_unused_materials(tmp_path, 
         assert (merged.status, merged.required) == (check.status, check.required)
         if check.source_path:
             assert merged.source_path == ("data", "check_model", *check.source_path[1:])
+
+
+def test_audit_keeps_parameter_entities_and_omits_unresolved_ids(tmp_path):
+    from ls_prepost_mcp.automation.model_audit import prepare, summarize
+
+    model = tmp_path / "nodes.k"
+    model.write_bytes(deck_bytes([(5, 0.0, 0.0, 1.0)]))
+    plan = prepare(Service(Settings(tmp_path)), str(model), {}, "\n".join(COMMANDS))
+    plan["host"].data["errors"] = [
+        dict(kind="parameter_field", count=3, sample=[
+            dict(kind="undefined_parameter", entity="part", id=10, field="mid"),
+            dict(kind="undefined_parameter", entity="node", id=5, field="x"),
+            dict(kind="undefined_parameter", field="nid"),
+        ]),
+        dict(kind="shell_with_undefined_nodes", count=1, sample=[dict(kind="shell", id=7)]),
+    ]
+    native = dict(issues_truncated=False, log_truncated=False, log_warning_or_error_count=0, issues=[])
+    report = summarize(plan, native, dict(nodes=1, states=1, elements=0))
+    assert [(i["kind"], i["entity"], i["entity_id"]) for i in report["issues"]] == [
+        ("parameter_field", "part", 10), ("parameter_field", "node", 5),
+        ("shell_with_undefined_nodes", "shell", 7),
+    ]
+    assert not report["complete"]
+    assert "No unique entity ID for parameter_field" in report["coverage_gaps"]

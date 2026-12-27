@@ -29,6 +29,7 @@ from . import (
     loads,
     materials,
     mesh,
+    parameter_audit,
     persist,
     quality,
     renumber,
@@ -779,10 +780,18 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
     geometry_options = contact_report.options(contact_geometry, include_mesh)
     validated_tol = quality.validate_coincident_tolerance(coincident_tol)
     deck = KeywordDeck.load(path, include_paths)
+    for block in deck.iter_blocks():
+        if block.name in ("*INCLUDE_TRANSFORM", "*INCLUDE_AUTO_OFFSET"):
+            raise ValueError(f"check_model cannot apply {block.name} instance offsets or coordinate transforms "
+                             f"at {block.file.path}:{block.line_number}. Supply a verified, flattened keyword model.")
     errors = [{"kind": "include", "message": w} for w in deck.warnings
               if w.startswith(("Missing include", "Include cycle"))]
     errors += [{"kind": "parameter", "name": r.definition.name, "message": r.definition.error,
                 **_site(r.block)} for r in deck.parameters if r.definition.error]
+    count, samples, unread_parameters = parameter_audit.audit(deck, include_mesh)
+    if count:
+        errors.append({"kind": "parameter_field", "count": count, "sample": samples})
+    parameters_complete = not count and not any(record.definition.error for record in deck.parameters)
     report = deck.references(include_mesh)
     if report.invalid_contact_count:
         errors.append({"kind": "invalid_contact_surface", "count": report.invalid_contact_count,
@@ -818,6 +827,7 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
               "joints": {"checked": len(joint_report["joints"]), "summary": joint_report["joints"][:50],
                          "not_checked": joint_report["not_checked"][:20]}}
     unchecked = [f"References not read: {name} x{count}" for name, count in report.unchecked.items()]
+    unchecked += unread_parameters
     unchecked += [f"Joint check not verified: {u.get('keyword', '')} {u['reason']}" for u in joint_report["unverified"][:20]]
     quality_complete = True
     coincident_complete = True
@@ -881,7 +891,8 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
     result["not_executed"] = not_executed
     result["errors"] = errors
     result["unchecked"] = unchecked
-    result["complete"] = not unchecked and geometry_complete and quality_complete and coincident_complete
+    result["complete"] = (not unchecked and parameters_complete and geometry_complete
+                          and quality_complete and coincident_complete)
     # ok=True only means no objective defect was found in what was evaluated.
     result["ok"] = not errors
     result["ok_scope"] = "No objective defects in evaluated host checks. Review checks and complete for coverage, limits and findings."

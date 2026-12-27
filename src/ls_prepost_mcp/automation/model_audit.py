@@ -91,8 +91,9 @@ def summarize(plan, native, counts):
             if not isinstance(record, dict) or type(record.get("id")) is not int:
                 omissions.append("No unique entity ID for " + item["kind"])
                 continue
-            issues.append(dict(source="check_model", kind=item["kind"], entity=record.get("kind", "element"),
-                               entity_id=record["id"]))
+            # Parameter samples keep the diagnostic class in "kind" and the entity type in "entity".
+            entity = record.get("entity", record.get("kind", "element"))
+            issues.append(dict(source="check_model", kind=item["kind"], entity=entity, entity_id=record["id"]))
     for kind, ids in refs["unused"].items():
         issues.extend(dict(source="check_model", kind="unused_definition", entity=kind, entity_id=n)
                       for n in ids[:ISSUE_SAMPLE])
