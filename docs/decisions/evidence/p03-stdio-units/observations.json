@@ -1,0 +1,1545 @@
+{
+  "task": "P03.3",
+  "scope": "MCP stdio host checks only",
+  "source_snapshot_sha256": "56e84cec7e53f2d1d6753b0d173b2165d2ae8b1bf536475063dc1daefbe1212b",
+  "actual_git_head": "b946e7b515ffe656b47f4b25f36d8f148b241640",
+  "working_tree_dirty": false,
+  "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "cases": [
+    {
+      "profile": "full",
+      "case": "add_material",
+      "op": "add_material",
+      "declared": false,
+      "job": "3241d4af9c1143d9b20938a41a418799",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "84cc375e102ab411c43c73e60b190261e54ed1c7ee3e1889c925d872275fda7f",
+      "request": {
+        "op": "add_material",
+        "recipe": "elastic",
+        "mid": 2,
+        "params": {
+          "ro": 7.8e-09,
+          "e": 210000.0,
+          "pr": 0.3
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "add_material",
+      "op": "add_material",
+      "declared": true,
+      "job": "adcb9c0faa3a44f7ad26772e0167e303",
+      "status": "succeeded",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "effaa634c085c70f1a82b75264fb3a6383c8cfbe5494ade480a125c5d48cef85",
+      "request": {
+        "op": "add_material",
+        "recipe": "elastic",
+        "mid": 2,
+        "params": {
+          "ro": 7.8e-09,
+          "e": 210000.0,
+          "pr": 0.3
+        },
+        "units": "mm-t-s"
+      },
+      "export": "6bdd8e69a2f9308f190a1794c21013ca5ee7874284a1eaaddf4a90afc8ba8aa3",
+      "keyword": "*MAT_ELASTIC",
+      "units": "mm-t-s"
+    },
+    {
+      "profile": "full",
+      "case": "add_eos",
+      "op": "add_eos",
+      "declared": false,
+      "job": "2bc8b6fa0bce482da2bd75bd4e0b787a",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "328a8fdc422d1484587a8d27e5e3a5968c6c603b07147179297b0acded3d8695",
+      "request": {
+        "op": "add_eos",
+        "recipe": "gruneisen",
+        "eosid": 2,
+        "params": {
+          "c": 4570000.0,
+          "s1": 1.49,
+          "gamao": 1.93
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "add_eos",
+      "op": "add_eos",
+      "declared": true,
+      "job": "5141bec7a65d4c6abe954fcd4e8e6e57",
+      "status": "succeeded",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "a4bf50543575bbcb1d40afe68651fd4c69b26839fa07d23af09112d6671c6aff",
+      "request": {
+        "op": "add_eos",
+        "recipe": "gruneisen",
+        "eosid": 2,
+        "params": {
+          "c": 4570000.0,
+          "s1": 1.49,
+          "gamao": 1.93
+        },
+        "units": "mm-t-s"
+      },
+      "export": "e11a26271fb05fd32a7e80865cb3604d6aadcbaa741393034817f26a8138ecfc",
+      "keyword": "*EOS_GRUNEISEN",
+      "units": "mm-t-s"
+    },
+    {
+      "profile": "full",
+      "case": "add_section",
+      "op": "add_section",
+      "declared": false,
+      "job": "2dba6a04de794cd7ae2d0dcf1aaa6cf2",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "77f82d70eb072cc8bea20ad59af0ac74421a4c4d46ed6d4bf29b445748640e8c",
+      "request": {
+        "op": "add_section",
+        "recipe": "solid",
+        "secid": 2,
+        "params": {
+          "elform": 1
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "add_section",
+      "op": "add_section",
+      "declared": true,
+      "job": "6bb6600da6234502b1a152d1316ca6b7",
+      "status": "succeeded",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "daabc8e79b40869fced5f976788d2440ae7dbc62b1648f7194524a90f195efbf",
+      "request": {
+        "op": "add_section",
+        "recipe": "solid",
+        "secid": 2,
+        "params": {
+          "elform": 1
+        },
+        "units": "mm-t-s"
+      },
+      "export": "6753dd5d0336f4aa751b9abc39870bea6d44fbce48b2c0d93dec693d139932db",
+      "keyword": "*SECTION_SOLID",
+      "units": "mm-t-s"
+    },
+    {
+      "profile": "full",
+      "case": "add_hourglass",
+      "op": "add_hourglass",
+      "declared": false,
+      "job": "897d078c0f8c4d38aca19021bb630708",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "cb1cd06b80bb94729e19053edee16cf550e89944a3bcff5732460d5ea1dbee4d",
+      "request": {
+        "op": "add_hourglass",
+        "hgid": 2,
+        "params": {
+          "ihq": 4,
+          "qm": 0.05
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "add_hourglass",
+      "op": "add_hourglass",
+      "declared": true,
+      "job": "06ce5a5f6c6f4c289ab548982b9f3aa2",
+      "status": "succeeded",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "d0ee93963ca414ad97d3ae1edd81c7cac0423c90232805e53221b6788db526f1",
+      "request": {
+        "op": "add_hourglass",
+        "hgid": 2,
+        "params": {
+          "ihq": 4,
+          "qm": 0.05
+        },
+        "units": "mm-t-s"
+      },
+      "export": "1a2d1669be7d8a7b0162843dc462f07883b2994152c29b4328bae06f2e6b1ee4",
+      "keyword": "*HOURGLASS",
+      "units": "mm-t-s"
+    },
+    {
+      "profile": "full",
+      "case": "mat-elastic",
+      "op": "insert",
+      "declared": false,
+      "job": "03d9d01843f34a26aa50cc550766d25c",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "2ee15c6f899cefcf6fbaff11d411392733e528744f7a8d02100de51d5c96845e",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*MAT_ELASTIC",
+          "fields": {
+            "mid": 2,
+            "ro": 2.7e-09,
+            "e": 70000.0,
+            "pr": 0.33
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "mat-001-numeric-alias",
+      "op": "insert",
+      "declared": false,
+      "job": "20d33d782de74eb9b31f29635d1e7dfb",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "d190273dcbec529fc90b57d4452e7be67fc425a98c655b8e89954cef720b00da",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*MAT_001",
+          "fields": {
+            "mid": 2,
+            "ro": 2.7e-09,
+            "e": 70000.0,
+            "pr": 0.33
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "mat-015-incomplete-defaults",
+      "op": "insert",
+      "declared": false,
+      "job": "3253b4e6c0794db98a107e0b542bd42f",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "0902d658eee7a56925b8ce1d64cb01ddbe947301c99da3d4173dacf9004348b5",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*MAT_015",
+          "fields": {
+            "mid": 2
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "mat-elastic-title",
+      "op": "insert",
+      "declared": false,
+      "job": "52f93ef7db3942aaab5695b268c4cf7f",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "7e99654d530b99cc7890e262ddac422c795ccb08489fa5422b4f710b96cac349",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*MAT_ELASTIC_TITLE",
+          "fields": {
+            "title": "al",
+            "mid": 2,
+            "ro": 2.7e-09,
+            "e": 70000.0,
+            "pr": 0.33
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "mat-peri-nonzero-unit-defaults",
+      "op": "insert",
+      "declared": false,
+      "job": "d751f042830d47838e19b92f1b71808f",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "3f5a71d532cd1fd3499e6eb919fa84d7435f247eeabec1717db820a2c3a1abfe",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*MAT_ELASTIC_PERI",
+          "fields": {
+            "mid": 2,
+            "ro": 2200.0,
+            "e": 1800000000000.0
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "mat-add-erosion",
+      "op": "insert",
+      "declared": false,
+      "job": "92dc3480d6884738a7460b30d524b661",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "ebc7b8c461e699dd7fb05109f5973c4773a2139295844634169a76857ce2a65f",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*MAT_ADD_EROSION",
+          "fields": {
+            "mid": 1
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "mat-lowercase",
+      "op": "insert",
+      "declared": false,
+      "job": "343c267c5ec144f58c58221835c093d8",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "e321bc6d11dd0e67de9c32ee160e12c7d26c0da2af1d78c6cd9a02753521dcef",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*mat_elastic",
+          "fields": {
+            "mid": 2,
+            "ro": 2.7e-09,
+            "e": 70000.0,
+            "pr": 0.33
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "mat-whitespace-and-long-flag",
+      "op": "insert",
+      "declared": false,
+      "job": "8a9383df37a8484a9c723a438e84693a",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "862a18285018341249ecc062223c2eaadae3ee57ce3454beb0c98c03db3aa0cf",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": " *MAT_ELASTIC+ ",
+          "fields": {
+            "mid": 2,
+            "ro": 2.7e-09,
+            "e": 70000.0,
+            "pr": 0.33
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "eos-gruneisen",
+      "op": "insert",
+      "declared": false,
+      "job": "3dba82d0e4ab47458515ecd3ebeb2b8c",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "ebb00876d1077d73eab801725403d05cab0a4f206aa8564822c1d8b03f8e1b7f",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*EOS_GRUNEISEN",
+          "fields": {
+            "eosid": 2,
+            "c": 4570000.0,
+            "s1": 1.49,
+            "gamao": 1.93
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "eos-linear-polynomial",
+      "op": "insert",
+      "declared": false,
+      "job": "72c5799fc19346c9a9195ac12ab22014",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "907f61b57ba429cfcb6474aa5e18fc3898b2cdd5f0634e07025e923155ce13ee",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*EOS_LINEAR_POLYNOMIAL",
+          "fields": {
+            "eosid": 2,
+            "c1": 100000.0
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "eos-004-numeric-alias",
+      "op": "insert",
+      "declared": false,
+      "job": "f8e5b81578db40f0bfb80f9a97db81c9",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "6b9baf69170805bb285ad749b6972d12475ab4630298c17aa0835cad36505b9e",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*EOS_004",
+          "fields": {
+            "eosid": 2,
+            "c": 4570000.0,
+            "s1": 1.49,
+            "gamao": 1.93
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "eos-lowercase-title",
+      "op": "insert",
+      "declared": false,
+      "job": "3fe7e344cccb4dcaaecc8b94499e2c25",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "47f5f13cc29d0edce24754d44e4da15f13749d2193ef530d2153d764f15c51ed",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*eos_gruneisen_title",
+          "fields": {
+            "title": "g",
+            "eosid": 2,
+            "c": 4570000.0,
+            "s1": 1.49,
+            "gamao": 1.93
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "section-solid",
+      "op": "insert",
+      "declared": false,
+      "job": "ef2d6abeefa244f0998f56f7b5472f85",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "765ba4073fd0768ff7c1682b61b16c0e1aa5ed35d1910d1030d2637a81fdf21e",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*SECTION_SOLID",
+          "fields": {
+            "secid": 2,
+            "elform": 1
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "section-shell-defaults",
+      "op": "insert",
+      "declared": false,
+      "job": "87a3f43de7c34f3b9c84fdacc9bad2ab",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "f60731f1c4af11c9af49e7bfbfbb146c4ee05f8d1b324f96382d14e29bc68ee3",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*SECTION_SHELL",
+          "fields": {
+            "secid": 2,
+            "elform": 16,
+            "t1": 2.0
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "section-beam",
+      "op": "insert",
+      "declared": false,
+      "job": "72077e6283274b298a5dd5afdf061c6e",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "d0aeb5ada54b0270fe4ece7098cee651f8c08fef4c081aad9ff872a2a1791cd7",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*SECTION_BEAM",
+          "fields": {
+            "secid": 2,
+            "elform": 1
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "section-lowercase-title",
+      "op": "insert",
+      "declared": false,
+      "job": "db17f85d6db0469bb2eb593ad42cb6d3",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "a20af01888a856f7da5e7ef58a1aa7fa94933cc7302dfad06ebcddec65cacbe0",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*section_solid_title",
+          "fields": {
+            "title": "s",
+            "secid": 2,
+            "elform": 1
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "raw-mat-elastic",
+      "op": "insert",
+      "declared": false,
+      "job": "cbe0f9d7e881472a95c26c5eb41f0f11",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "0be544b4cd0ebc134e05a51d89b4557c0bbfc1ad60268df5c9e6eaf4c5c24478",
+      "request": {
+        "op": "insert",
+        "text": "*MAT_ELASTIC\n         2   2.7e-09   70000.0      0.33\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "raw-eos-gruneisen",
+      "op": "insert",
+      "declared": false,
+      "job": "68bdbb0a9a9241399f647babda543cfa",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "618e75a8cdb6903fba18b704c562a2d7dd27737542aedbbf3521ef4a5e5a88c8",
+      "request": {
+        "op": "insert",
+        "text": "*EOS_GRUNEISEN\n         2   4.57e+6      1.49      1.93\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "raw-section-solid",
+      "op": "insert",
+      "declared": false,
+      "job": "83b8af1028ed4a05bf4fe6bea99a8191",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "ab1975cf75f329828d42e6d792ee98a71f3b31ad0aaae62acecf831d0c83cc33",
+      "request": {
+        "op": "insert",
+        "text": "*SECTION_SOLID\n         2         1\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "raw-section-shell",
+      "op": "insert",
+      "declared": false,
+      "job": "b84a927ba297459bba290b6446c196df",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "69b4a5766afb9574f975fef9d0f794493861bcd79ced222670739601f72b9dc9",
+      "request": {
+        "op": "insert",
+        "text": "*SECTION_SHELL\n         2        16\n       2.0       2.0       2.0       2.0\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "lowercase-mat",
+      "op": "insert",
+      "declared": false,
+      "job": "240b632e07da4b26a9ffbbd64f46cd91",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "2782aca0d2b4eb7a8f42d3abef46f3437d7d554dbca0014942ec86ca77966deb",
+      "request": {
+        "op": "insert",
+        "text": "*mat_elastic\n         2   2.7e-09   70000.0      0.33\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "long-flag-mat",
+      "op": "insert",
+      "declared": false,
+      "job": "e46201b334354e51b2d95fcd161b5499",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "3962421a41b945cdbf11c6769692299178ae7ece22c50473d7d5c9c4a72c4cf1",
+      "request": {
+        "op": "insert",
+        "text": "*MAT_ELASTIC+\n         2   2.7e-09   70000.0      0.33\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "i10-flag-section",
+      "op": "insert",
+      "declared": false,
+      "job": "b46fcf774a3e47bdb8f01314aa3ca897",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "b051477f3a54b53d0ecac168814afd2d982dc946e733f539430cef81df48be42",
+      "request": {
+        "op": "insert",
+        "text": "*SECTION_SHELL%\n         2        16\n       2.0       2.0       2.0       2.0\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "smuggled-after-control-and-comment",
+      "op": "insert",
+      "declared": false,
+      "job": "9f12078f872940edb26a4cba7420f653",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "e8a0330765cdd7fe9a07cb52b7b02821b9122cc4dfd7162103f63d64604eb26a",
+      "request": {
+        "op": "insert",
+        "text": "$ benign header\n*CONTROL_TERMINATION\n    0.0010\n*MAT_ELASTIC\n         2   2.7e-09   70000.0      0.33\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "latin1-utf8-bom-mat",
+      "op": "insert",
+      "declared": false,
+      "job": "eddc0e04c50c47cb8fb09058dcfa1ac6",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "7c34db9c161dbab5385995dc10db2b315cc5e8f15aaebba1e6a961f5e6a4bd4e",
+      "request": {
+        "op": "insert",
+        "text": "ï»¿*MAT_ELASTIC\n         2   2.7e-09   70000.0      0.33\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "full",
+      "case": "unicode-bom-eos",
+      "op": "insert",
+      "declared": false,
+      "job": "4e413161a0c54075aab5e852774cdca9",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "d0b83d084d22bdc5e07b453a54cda81a1c8d52cc9a40fe551922e218423e59cb",
+      "request": {
+        "op": "insert",
+        "text": "﻿*EOS_GRUNEISEN\n         2   4.57e+6      1.49      1.93\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "add_material",
+      "op": "add_material",
+      "declared": false,
+      "job": "8d1769c624584ec1ae20c27dec30cb3c",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "b74e7cadfbb5ec01eecfebd72ed3b0abb3f1ed78acf5c25ece576f8823984e93",
+      "request": {
+        "op": "add_material",
+        "recipe": "elastic",
+        "mid": 2,
+        "params": {
+          "ro": 7.8e-09,
+          "e": 210000.0,
+          "pr": 0.3
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "add_material",
+      "op": "add_material",
+      "declared": true,
+      "job": "ec502b4c95984fdc84a8d79f27cdc578",
+      "status": "succeeded",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "118ec1e64e7c9c284df7ddb82721fccfa0d6daa132ee9354f75f38d58d3d141a",
+      "request": {
+        "op": "add_material",
+        "recipe": "elastic",
+        "mid": 2,
+        "params": {
+          "ro": 7.8e-09,
+          "e": 210000.0,
+          "pr": 0.3
+        },
+        "units": "mm-t-s"
+      },
+      "export": "6bdd8e69a2f9308f190a1794c21013ca5ee7874284a1eaaddf4a90afc8ba8aa3",
+      "keyword": "*MAT_ELASTIC",
+      "units": "mm-t-s"
+    },
+    {
+      "profile": "compact",
+      "case": "add_eos",
+      "op": "add_eos",
+      "declared": false,
+      "job": "4d10c63c1fae4398aca90cef24da6e56",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "b061a4d9c4b33c5a1d5abc3dc927094bcbe3e016b19b7179c7299e0e72c12ac8",
+      "request": {
+        "op": "add_eos",
+        "recipe": "gruneisen",
+        "eosid": 2,
+        "params": {
+          "c": 4570000.0,
+          "s1": 1.49,
+          "gamao": 1.93
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "add_eos",
+      "op": "add_eos",
+      "declared": true,
+      "job": "cd7e661011dd41e8b497356bd445d5a2",
+      "status": "succeeded",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "b4c381703a860cc671d3a35b65046078b9553e90c5686e9eae798fbfcb7c33fc",
+      "request": {
+        "op": "add_eos",
+        "recipe": "gruneisen",
+        "eosid": 2,
+        "params": {
+          "c": 4570000.0,
+          "s1": 1.49,
+          "gamao": 1.93
+        },
+        "units": "mm-t-s"
+      },
+      "export": "e11a26271fb05fd32a7e80865cb3604d6aadcbaa741393034817f26a8138ecfc",
+      "keyword": "*EOS_GRUNEISEN",
+      "units": "mm-t-s"
+    },
+    {
+      "profile": "compact",
+      "case": "add_section",
+      "op": "add_section",
+      "declared": false,
+      "job": "fd7f4819d85742caad313343a9ed681d",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "64ca49c7c69943a5a6dd0b9536f33e2efcc7d374660edf030c58a8b08e2cae2e",
+      "request": {
+        "op": "add_section",
+        "recipe": "solid",
+        "secid": 2,
+        "params": {
+          "elform": 1
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "add_section",
+      "op": "add_section",
+      "declared": true,
+      "job": "83fc255a40c243358cb29d7b3025a13e",
+      "status": "succeeded",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "fa67165881b8fc079e1b991964389b9ac1f6f114e8d37923433f2cfab8f63bc2",
+      "request": {
+        "op": "add_section",
+        "recipe": "solid",
+        "secid": 2,
+        "params": {
+          "elform": 1
+        },
+        "units": "mm-t-s"
+      },
+      "export": "6753dd5d0336f4aa751b9abc39870bea6d44fbce48b2c0d93dec693d139932db",
+      "keyword": "*SECTION_SOLID",
+      "units": "mm-t-s"
+    },
+    {
+      "profile": "compact",
+      "case": "add_hourglass",
+      "op": "add_hourglass",
+      "declared": false,
+      "job": "a145309caa8544f990615e454d42c6a9",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "6cd1f7082b80f1b5af9bee8988c2b3cb7e52a060605e836de1667f87891b1762",
+      "request": {
+        "op": "add_hourglass",
+        "hgid": 2,
+        "params": {
+          "ihq": 4,
+          "qm": 0.05
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "add_hourglass",
+      "op": "add_hourglass",
+      "declared": true,
+      "job": "0d2ca2e120834ef0882a368359f36f61",
+      "status": "succeeded",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "a0b4fbdf96778917d5cdc57b173b82b41cd515d4b419e1065db37e9f63b21769",
+      "request": {
+        "op": "add_hourglass",
+        "hgid": 2,
+        "params": {
+          "ihq": 4,
+          "qm": 0.05
+        },
+        "units": "mm-t-s"
+      },
+      "export": "1a2d1669be7d8a7b0162843dc462f07883b2994152c29b4328bae06f2e6b1ee4",
+      "keyword": "*HOURGLASS",
+      "units": "mm-t-s"
+    },
+    {
+      "profile": "compact",
+      "case": "mat-elastic",
+      "op": "insert",
+      "declared": false,
+      "job": "82771fd78cb74d8799447111bb0aeecf",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "23a275c7d3a27984b902fd1bc23a5ee8b7bfa0a77d7ee5a19850fbebba1bf433",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*MAT_ELASTIC",
+          "fields": {
+            "mid": 2,
+            "ro": 2.7e-09,
+            "e": 70000.0,
+            "pr": 0.33
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "mat-001-numeric-alias",
+      "op": "insert",
+      "declared": false,
+      "job": "407422cd561040c78be43178e4f7e48d",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "551d482dc1ef7bbb6b45dba8eed1f40d9e327471c7e22752760e3d4cfcb0cca3",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*MAT_001",
+          "fields": {
+            "mid": 2,
+            "ro": 2.7e-09,
+            "e": 70000.0,
+            "pr": 0.33
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "mat-015-incomplete-defaults",
+      "op": "insert",
+      "declared": false,
+      "job": "c78dddd198d943f5ae374f0d4170c0bd",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "f25b9b80b63786345bd009ad21f5b29ec3950ffb726267d828ea8acb8458f7d5",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*MAT_015",
+          "fields": {
+            "mid": 2
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "mat-elastic-title",
+      "op": "insert",
+      "declared": false,
+      "job": "7f558946b7ca46dfa0299f41473b6cf0",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "5e1262e09ab31eb2615d32d9bf138f0eff4285ef314574efa914fcc5d169b75d",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*MAT_ELASTIC_TITLE",
+          "fields": {
+            "title": "al",
+            "mid": 2,
+            "ro": 2.7e-09,
+            "e": 70000.0,
+            "pr": 0.33
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "mat-peri-nonzero-unit-defaults",
+      "op": "insert",
+      "declared": false,
+      "job": "d7b18dc7f8024599816c391e97022abf",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "355fd1364caa4097d8e0d3f978882f3dd77cef8a56ff34e6f5dc498d08fde2cc",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*MAT_ELASTIC_PERI",
+          "fields": {
+            "mid": 2,
+            "ro": 2200.0,
+            "e": 1800000000000.0
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "mat-add-erosion",
+      "op": "insert",
+      "declared": false,
+      "job": "c3d361243c994658b3179824ab1ab8c9",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "88942d83b80e70b5567c075044531dc8a0a0bea6f80db71d1b7eaaeee93a5fb3",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*MAT_ADD_EROSION",
+          "fields": {
+            "mid": 1
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "mat-lowercase",
+      "op": "insert",
+      "declared": false,
+      "job": "dfa52f3d50e946039f630520410ea0f2",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "ae52378fe4df385e9b8e88dfc50951223aeaab54c65836852c95a419e8866a75",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*mat_elastic",
+          "fields": {
+            "mid": 2,
+            "ro": 2.7e-09,
+            "e": 70000.0,
+            "pr": 0.33
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "mat-whitespace-and-long-flag",
+      "op": "insert",
+      "declared": false,
+      "job": "579561d6654440c0968365f4271f961c",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "3381ad2abfebb8dc7216bca4a760b887dc4193b049fc86cfa824af0294b6e85f",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": " *MAT_ELASTIC+ ",
+          "fields": {
+            "mid": 2,
+            "ro": 2.7e-09,
+            "e": 70000.0,
+            "pr": 0.33
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "eos-gruneisen",
+      "op": "insert",
+      "declared": false,
+      "job": "59f5a1d18109443ca37ee986751e2bff",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "c5ed7d02f5beb522031f291234c89614670f4c962ce9eb31b9a3c34d6fb0c437",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*EOS_GRUNEISEN",
+          "fields": {
+            "eosid": 2,
+            "c": 4570000.0,
+            "s1": 1.49,
+            "gamao": 1.93
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "eos-linear-polynomial",
+      "op": "insert",
+      "declared": false,
+      "job": "dbb2a2e3f244482ab5d6ac5d77e0106e",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "964b616cd7fc48a6c651f73f105e15f130772d46ed40ec9d06c832fab625869a",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*EOS_LINEAR_POLYNOMIAL",
+          "fields": {
+            "eosid": 2,
+            "c1": 100000.0
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "eos-004-numeric-alias",
+      "op": "insert",
+      "declared": false,
+      "job": "b757961a8ebb47a980a79da62c117e07",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "7bfa203a0621bc7f8c081da197d4d5ccb82362694b5ffd2d9a203c9fb54c62ef",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*EOS_004",
+          "fields": {
+            "eosid": 2,
+            "c": 4570000.0,
+            "s1": 1.49,
+            "gamao": 1.93
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "eos-lowercase-title",
+      "op": "insert",
+      "declared": false,
+      "job": "2b03a3a4f4424b4c8e5fb8308e1d9c66",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "298e9433b84a8e25904484b06d31636534ed7677ee2ad807ce04aac90bec371e",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*eos_gruneisen_title",
+          "fields": {
+            "title": "g",
+            "eosid": 2,
+            "c": 4570000.0,
+            "s1": 1.49,
+            "gamao": 1.93
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "section-solid",
+      "op": "insert",
+      "declared": false,
+      "job": "79b15884507c4a54be15fd7a9573ef3b",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "7899760d61993a28820223053af9e4ce1213fc35123bc31d3acdf76d34f190a3",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*SECTION_SOLID",
+          "fields": {
+            "secid": 2,
+            "elform": 1
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "section-shell-defaults",
+      "op": "insert",
+      "declared": false,
+      "job": "ad840b6c6eff46dbbf80be64dcb76a97",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "6ffe610b41b4809d72e1b071cf4fa62fd7f68d86362becd46da5b5611fdc4bde",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*SECTION_SHELL",
+          "fields": {
+            "secid": 2,
+            "elform": 16,
+            "t1": 2.0
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "section-beam",
+      "op": "insert",
+      "declared": false,
+      "job": "5a204aba07fb4ca48dcfe2d41427b5f1",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "23d3226311eb83d54f0fad1d3eb31d806a1815979a3ff61c0ff4d7e23c88d88f",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*SECTION_BEAM",
+          "fields": {
+            "secid": 2,
+            "elform": 1
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "section-lowercase-title",
+      "op": "insert",
+      "declared": false,
+      "job": "809e3e9198694a1aa2a988e75ea1ccdf",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "4d828d07bd356907490d8ff31dd9a5b0ab62ea3999fad83df7428cab5e45328a",
+      "request": {
+        "op": "insert",
+        "card": {
+          "keyword": "*section_solid_title",
+          "fields": {
+            "title": "s",
+            "secid": 2,
+            "elform": 1
+          }
+        }
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "raw-mat-elastic",
+      "op": "insert",
+      "declared": false,
+      "job": "5a58ef919d82455282e4a3668acb3334",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "ed9af9be986fa4a6f444dd963c033d52bdfc411cfa49ba8404b82a625950c145",
+      "request": {
+        "op": "insert",
+        "text": "*MAT_ELASTIC\n         2   2.7e-09   70000.0      0.33\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "raw-eos-gruneisen",
+      "op": "insert",
+      "declared": false,
+      "job": "b68a74c257654e57b6fc58bb0a84355f",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "c6c388a3a33bc7df99596cec1dbbfa1e638d22292f1e5d68a2aa363f3553bd08",
+      "request": {
+        "op": "insert",
+        "text": "*EOS_GRUNEISEN\n         2   4.57e+6      1.49      1.93\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "raw-section-solid",
+      "op": "insert",
+      "declared": false,
+      "job": "dbf7e9c405ec4684b326e79fcfefc25e",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "5dbaf3cabe16773ce9c85699391351aff72f621948f69e0480f2f83cea088f6b",
+      "request": {
+        "op": "insert",
+        "text": "*SECTION_SOLID\n         2         1\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "raw-section-shell",
+      "op": "insert",
+      "declared": false,
+      "job": "ff21af86bd7d4161b86ca7658c599dc1",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "1a30f43679dfaadcb4db1a03b0f369fe54c7e62a8fdc7c5e6840dbf0300127d8",
+      "request": {
+        "op": "insert",
+        "text": "*SECTION_SHELL\n         2        16\n       2.0       2.0       2.0       2.0\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "lowercase-mat",
+      "op": "insert",
+      "declared": false,
+      "job": "2bca77603fa14f278109e3a930677db4",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "2e6c2a1a2c78bdf03fbc5ada4a0d22322054e9534cd8488a48feb659180cd98c",
+      "request": {
+        "op": "insert",
+        "text": "*mat_elastic\n         2   2.7e-09   70000.0      0.33\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "long-flag-mat",
+      "op": "insert",
+      "declared": false,
+      "job": "682a203e04694d9f8596051e453c2951",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "37290075988eeddf4864c352efa24f1588aec0dfc6667c083970f843706f5e51",
+      "request": {
+        "op": "insert",
+        "text": "*MAT_ELASTIC+\n         2   2.7e-09   70000.0      0.33\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "i10-flag-section",
+      "op": "insert",
+      "declared": false,
+      "job": "c032f055c837406491396e6735f36c49",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "fed507d2304ddc876b1ac97fabf6fa8c7ac3fde665ef68943ff7d00190a6c670",
+      "request": {
+        "op": "insert",
+        "text": "*SECTION_SHELL%\n         2        16\n       2.0       2.0       2.0       2.0\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "smuggled-after-control-and-comment",
+      "op": "insert",
+      "declared": false,
+      "job": "34bf65d48d104e04b4231f1d877f7909",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "b3fcb7f53fec2a0aedd9c54f46f74e12ba430ea08463809c5906943908f7efd7",
+      "request": {
+        "op": "insert",
+        "text": "$ benign header\n*CONTROL_TERMINATION\n    0.0010\n*MAT_ELASTIC\n         2   2.7e-09   70000.0      0.33\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "latin1-utf8-bom-mat",
+      "op": "insert",
+      "declared": false,
+      "job": "af5ba3a29a834b459408ccd81bdc3d3f",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "7fb4c0833556c2fabb626d5774ba383037e533345ed388a3c817c58f9faca1f6",
+      "request": {
+        "op": "insert",
+        "text": "ï»¿*MAT_ELASTIC\n         2   2.7e-09   70000.0      0.33\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    },
+    {
+      "profile": "compact",
+      "case": "unicode-bom-eos",
+      "op": "insert",
+      "declared": false,
+      "job": "7f35d44a959b4920848bf6d3f013c4aa",
+      "status": "failed",
+      "source": "a1a56ea20d4d065f813179ce5f5a34ffdebcd23d173e05d2d66d06fad423cd0a",
+      "record": "bb24c95e830ec7dbefe743eb4c42a82d083a2eed0bef77f01e1a7ff1f1fe9269",
+      "request": {
+        "op": "insert",
+        "text": "﻿*EOS_GRUNEISEN\n         2   4.57e+6      1.49      1.93\n"
+      },
+      "rejection": {
+        "message": "FieldError: Declare the unit system of the values (units); nothing is converted",
+        "failed_edit": 0
+      }
+    }
+  ],
+  "driver": "49198f3158801d2287be6d5e51feed19b59edf103374cd4bea1bed1536788c69"
+}
