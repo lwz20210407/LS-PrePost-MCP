@@ -1,0 +1,170 @@
+"""A07. Verify the original GUI recording and both public D3plot stress replays offline."""
+
+import hashlib
+import json
+import re
+import subprocess
+from datetime import datetime
+from pathlib import Path
+from types import SimpleNamespace
+from uuid import UUID
+
+import pytest
+
+from ls_prepost_mcp.automation.recipes import load_recipe, validate_parameters
+from ls_prepost_mcp.config import Settings
+from ls_prepost_mcp.core.script_parameters import render_cfile
+from ls_prepost_mcp.service import Service
+
+ROOT = Path(__file__).resolve().parents[1]
+FOLDER = ROOT / "docs/decisions/evidence"
+ARCHIVE = (FOLDER / "a07-gui-bolt/observations.json").read_bytes().replace(b"\r\n", b"\n")
+RUN = json.loads(ARCHIVE)
+COUNTS = dict(nodes=2126, elements=1502, states=102)
+RAW = (b"background 1 1 1\r\nstate 52\r\nisometric x\r\nrotang 22\r\nrz\r\nac\r\nfringe 1\r\nrange avgfrng none\r\n"
+       b'showlegend 1\r\ntimestamp 1\r\nprint png "a07bolt.png" opaque enlisted "OGL1x1"\r\n')
+
+
+def sha(value):
+    return hashlib.sha256(value).hexdigest()
+
+
+def test_bolt_capture_confirms_append_ownership_and_complete_log_prefixes():
+    assert sha(ARCHIVE) == "eca217a3d1d8d1ad023b7a603f839627deab2a4327567f6269db21e0ed9c7be0"
+    assert not re.search(rb'(?i)"[A-Z]:[\\/]|\\\\|native-config|APPDATA', ARCHIVE)
+    assert RUN["head"] == "3be03cd9c772762c03c14fcb9b51b1caed88efb5"
+    assert RUN["snapshot"] == "a8222b3803e6f2aa8ec63a1be645e598ad437c90fc8529f2ccea250e5f6f62ae"
+    previous = json.loads((FOLDER / "a07-gui-capture/observations.json").read_bytes())
+    assert RUN["version"] == previous["version"] == "4.13.0.1" and RUN["exe"] == previous["exe"]
+    assert RUN["capture"]["session"] != previous["capture"]["session"]
+    source = json.loads((FOLDER / "q02-fringe-display/titles.json").read_bytes())["sources"]["bolt"]
+    assert source == RUN["source"] and source["files"] == 103
+    assert source["family_sha256"] == "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b"
+    capture = RUN["capture"]
+    assert capture["entry"] == "full" and capture["transport"] == "win32"
+    assert capture["managed_steps"] == 0 and capture["isolated"] == "windows_job"
+    assert capture["closed"] == "closed" and not capture["after_alive"] and capture["profile_unchanged"]
+    assert capture["mode"] == "append" and capture["start_offset"] > 0
+    assert capture["bytes"] == len(RAW) and capture["source"] == sha(RAW)
+    assert len(capture["lines"]) == 11 and len({m["control_id"] for m in capture["lines"]}) == 1
+    prefix = b""
+    for i, (saved, line) in enumerate(zip(capture["lines"], RAW.splitlines(keepends=True), strict=True), 1):
+        prefix += line
+        assert saved["index"] == i and saved["command"] == line.decode().strip()
+        assert saved["through_byte"] == len(prefix) and saved["sha256"] == sha(prefix)
+
+
+def test_d24_product_hashes_belong_to_the_measured_revision():
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=ROOT, timeout=25)
+
+    if git("rev-parse", "--is-shallow-repository").strip() == b"true":
+        pytest.skip("Source objects require full Git history")
+    assert git("rev-parse", RUN["head"] + "^{tree}").decode().strip() == RUN["tree"]
+    assert len(RUN["sources"]) == 15 and "src/ls_prepost_mcp/fringe_image.py" in RUN["sources"]
+    for name, digest in RUN["sources"].items():
+        assert sha(git("show", RUN["head"] + ":" + name).replace(b"\r\n", b"\n")) == digest
+
+
+def test_preserve_missing_zoom_and_obscured_labels_as_failed_runs():
+    missing, obscured = RUN["first_failure"], RUN["failed_fit"]
+    assert missing["exit"] == obscured["exit"] == 1 and missing["closed"] and missing["guard_unchanged"]
+    assert missing["job_count"] == missing["png_count"] == 0 and missing["lines"] == 4
+    assert missing["unconfirmed"] == "zoom 0.82" and missing["reported_at_index"] == 5
+    fit = RAW.replace(b"rotang 22\r\nrz\r\n", b"")
+    assert sha(fit[:missing["bytes"]]) == missing["capture"] and sha(fit) == obscured["capture"]
+    assert obscured["rejection"] == "legend_occluded"
+    assert len(obscured["batch"]) == 2
+    for old, new in zip(obscured["batch"], RUN["trials"], strict=True):
+        assert len(old["occlusion_pixels"]) == 11 and min(old["occlusion_pixels"]) > 0
+        assert old["job"] != new["job"] and old["image"] != new["image"]["image_sha256"]
+        assert old["program"] != new["program_sha256"]
+    assert RUN["probes"]["layer"] == [False, True, True]
+    assert RUN["probes"]["reference"] != RUN["probes"]["occluded"]
+    front, sparse, interrupted = RUN["failed_front"], RUN["failed_top"], RUN["desktop_failure"]
+    assert front["exit"] == sparse["exit"] == interrupted["exit"] == 1
+    assert front["rejection"] == "title_background_overlap" and sparse["rejection"] == "sparse_central_fringe"
+    assert front["capture"] == sha(fit.replace(b"isometric x", b"front"))
+    assert sparse["capture"] == sha(fit.replace(b"isometric x", b"top"))
+    assert [obj["title_margin_nonwhite_pixels"] for obj in front["batch"]] == [409, 200]
+    assert all(obj["clear_tick_boxes"] == 11 for obj in front["batch"])
+    assert [obj["region_pixels"] for obj in sparse["batch"]] == [4534, 41391]
+    assert [obj["passes_region"] for obj in sparse["batch"]] == [False, True]
+    for obj in sparse["batch"]:
+        assert obj["passes_region"] is (obj["region_pixels"] * 200 >= 1530 * 1980)
+    assert interrupted["capture"] == sha(b"background 1 1 1\r\nstate 52\r\n")
+    assert interrupted["rejection"] == "interactive_desktop_unavailable" and interrupted["job_count"] == 0
+    assert interrupted["close_request_failed"] and interrupted["stable_sources"]
+    archives = [missing, obscured, front, sparse, interrupted]
+    assert len({entry["inventory_sha256"] for entry in archives}) == 5
+    assert len({entry["capture"] for entry in archives} | {sha(RAW)}) == 6
+
+
+@pytest.mark.parametrize("profile", ["full", "compact"])
+def test_exact_gui_recording_recreates_template_review_and_generated_test(profile, tmp_path, monkeypatch):
+    original = RUN["conversions"][profile]
+    fixed = UUID(hex=original["job"])
+    monkeypatch.setattr("ls_prepost_mcp.jobs.uuid", SimpleNamespace(uuid4=lambda: fixed))
+    (tmp_path / "native.cfile").write_bytes(RAW)
+    result = Service(Settings(tmp_path)).record_to_recipe("native.cfile", file_type="d3plot", expected_counts=COUNTS)
+    data = result["data"]
+    assert not data["executed"] and data["replay_status"] == "unverified" and result["warnings"]
+    assert data["removed_view_lines"] == [] and data["unverified_lines"] == [1, 4, 5, 8]
+    assert data["parameters"] == {"state": 52, "fringe": 1} and data["bindings"] == RUN["bindings"]
+    assert data["outputs"] == [dict(name="a07bolt.png", kind="png")]
+    assert data["review_sha256"] == original["review"]
+    files = {Path(a["path"]).name: sha(Path(a["path"]).read_bytes()) for a in result["artifacts"]}
+    assert len(files) == 5 and files == original["files"]
+    assert files["test_recording_l2.py"] == "88b4936689e2d4fa0d3c67dee8260aae3c574c052a5b8d9b1bed7a744942e12b"
+    spec, template, _, _ = load_recipe(data["recipe"], review_sha256=original["review"])
+    assert sha(template.encode()) == RUN["template"]
+    assert spec.input_kind == "d3plot" and spec.expected_counts == COUNTS and spec.requires_model
+    for row in RUN["trials"]:
+        code = render_cfile(template, validate_parameters(spec.parameters, row["parameters"]))
+        assert sha(code.encode()) == row["program_sha256"]
+        assert row["echo"] == [s for s in code.splitlines() if s.startswith(("state ", "fringe ", "print "))]
+
+
+def test_serial_batch_jobs_and_independently_calibrated_gui_overlay():
+    jobs = RUN["trials"]
+    assert [row["entry"] for row in jobs] == ["compact.run_recipe", "generated_pytest"]
+    assert len({row["job"] for row in jobs} | {r["job"] for r in RUN["conversions"].values()}) == 4
+    last = None
+    for row in jobs:
+        start, finish = (datetime.fromisoformat(row[k]) for k in ("started_at", "finished_at"))
+        assert start < finish and (last is None or last <= start)
+        last = finish
+        assert row["status"] == "succeeded" and row["exit"] == 0 and row["isolation"] == "windows_job"
+        assert row["launch_mode"] == "c" and not row["graphics"] and row["counts"] == COUNTS
+    assert RUN["different_pixels"] > 0 and jobs[0]["image"]["image_sha256"] != jobs[1]["image"]["image_sha256"]
+    gui = RUN["capture"]["gui_image"]
+    assert gui["gui_overlay_sha256"] == RUN["failed_fit"]["gui_calibration"]["gui_overlay_sha256"]
+    assert gui["expected"] == jobs[0]["image"]["expected"] and gui["labels"] == jobs[0]["image"]["labels"]
+    assert gui["image"]["region_pixels"] > 1000 and not gui["errors"]
+    assert all(jobs[0]["image"]["image"][k] == v for k, v in gui["image"].items() if k != "region_pixels")
+
+
+@pytest.mark.parametrize("index,state,fringe,quantity,low,high", [
+    (0, 52, 1, "stress_x", 100402, 200540),
+    (1, 93, 2, "stress_y", 100534, 1200018),
+])
+def test_bolt_stress_uses_solid_and_shell_extrema_without_artificial_beam_values(index, state, fringe, quantity, low, high):
+    from ls_prepost_mcp.fringe_image import compare
+
+    row = RUN["trials"][index]
+    assert row["parameters"] == dict(state=state, fringe=fringe)
+    reference, observed = row["image"]["expected"], row["image"]["image"]
+    assert row["image"]["labels"] == dict(status="named", source="Bolted Connection Type b", observed="Bolted Connection Type b")
+    solid, shell = (reference["detail"][family] for family in ("solid", "shell"))
+    assert (solid["count"], shell["count"], reference["unavailable_beams"]) == (784, 648, 70)
+    assert reference["available"] == solid["count"] + shell["count"] == 1432
+    assert reference["low"] == solid["minimum"] < shell["minimum"] < 0
+    assert reference["high"] == shell["maximum"] > solid["maximum"] > 0
+    assert reference["low_id"] == solid["low_id"] == observed["min_id"] == low
+    assert reference["high_id"] == shell["high_id"] == observed["max_id"] == high
+    assert reference["quantity"] == observed["quantity"] == quantity
+    assert observed["region_pixels"] * 200 >= 1530 * 1980 and len(observed["ticks"]) == 11
+    args = dict(time=reference["time"], values={low: reference["low"], high: reference["high"]}, quantity=quantity)
+    assert compare(observed, **args) == row["image"]["errors"] == []
+    assert compare(dict(observed, min_id=high), **args) == ["min_id"]
+    assert compare(dict(observed, ticks=["0", *observed["ticks"][1:]]), **args) == ["tick[0]"]
