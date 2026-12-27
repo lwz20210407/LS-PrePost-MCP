@@ -2,7 +2,6 @@
 
 import hashlib
 import json
-import math
 import re
 from typing import Literal
 
@@ -10,7 +9,7 @@ import yaml
 from pydantic import StrictInt
 
 from ..core.contracts import JobResult
-from ..core.script_parameters import PLACEHOLDER, render_cfile
+from ..core.script_parameters import PLACEHOLDER, parse_numeric_default, render_cfile
 from ..jobs import atomic_json, now
 from ..native import commands as nc
 from ..programs import count_contract, output_contract
@@ -134,8 +133,9 @@ def _classify(raw, file_type, states):
         for n, name in enumerate(names, 1):
             value = match[n]
             if kind == "parameter":
-                default = float(value)
-                if not math.isfinite(default):
+                try:
+                    default = parse_numeric_default(value)
+                except ValueError:
                     return "unverified", {}
                 schema = dict(type="number", default=default)
             else:

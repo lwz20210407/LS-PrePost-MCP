@@ -8,6 +8,8 @@ import math
 import re
 import unicodedata
 
+from .core.script_parameters import parse_numeric_default
+
 NAME = r"[A-Za-z][A-Za-z0-9_]{0,63}"
 # A bare name must end at its lexical boundary. Explicit braces allow a literal suffix.
 REFERENCE = re.compile(r"&(?:\{(" + NAME + r")\}|(" + NAME + r")(?![A-Za-z0-9_]))(?:\(([nep])\))?")
@@ -141,7 +143,7 @@ def compile_macro(code, parameters, macro_name=None, *, bound_picks=()):
                 raise syntax_error(number, 'Duplicate native parameter default: ' + key)
             try:
                 if NUMBER.fullmatch(raw):
-                    value = int(raw) if re.fullmatch(r'[+-]?\d+', raw) else float(raw)
+                    value = parse_numeric_default(raw)
                 elif re.fullmatch(r'"[^"]*"', raw):
                     value = raw[1:-1]
                 else:
