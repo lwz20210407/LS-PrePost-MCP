@@ -25,15 +25,14 @@ from ls_prepost_mcp.domain.model.operations import inspect_loaded_deck
 from ls_prepost_mcp.domain.results import lasso_backend as lb
 from ls_prepost_mcp.domain.results.export import read_field
 from ls_prepost_mcp.domain.results.family import plan_family, reading_family
+from ls_prepost_mcp.entity_query import keyword_part_rows
 from ls_prepost_mcp.post_backend import selected_database
 
 
 def declaration(deck, family, part_id):
     """Only attribute material and section IDs to explicitly declared, unique keyword cards."""
     info = inspect_loaded_deck(deck)
-    for b in deck.blocks("*PART_CONTACT"):
-        props = {k: deck.get(b, k).value for k in ("pid", "mid", "secid")}
-        info["parts"].append(dict(keyword=b.name, line=b.line_number, file=b.file.path, **props))
+    info["parts"] = keyword_part_rows(deck, info)
     require(not deck.warnings, "Incomplete keyword declarations")
 
     def find(name, key, uid):
@@ -98,7 +97,10 @@ def reference(deck, arrays, family, eid, state, point):
                reference=arrays["node_coordinates"][loc].astype(float),
                current=arrays["node_displacement"][0, loc].astype(float))
     grades = {k: metrics(family, nodes, v) for k, v in xyz.items()}
+    extras = sorted({b.name for b in deck.blocks("*ELEMENT*")
+                     if b.name not in {"*ELEMENT_SOLID", "*ELEMENT_SHELL"}})
     summary = dict(family=family, element_id=eid, part_id=pid, declarations=cards, mesh=mesh,
+                   other_element_keywords=extras,
                    node_ids=nodes, coordinates={k: v.tolist() for k, v in xyz.items()},
                    displacement=(xyz["current"] - xyz["reference"]).tolist(),
                    geometry=grades, definitions={k: quality.DEFINITIONS[k] for k in grades["reference"]},
@@ -141,16 +143,22 @@ def verify_field(job, work, summary, ids, values):
 
 async def identify(session, profile, path, kind, info):
     binary = kind == "d3plot"
-    scalar = binary and info["sampling"]["index"] is None
     cfg = dict(configuration="deformed", state=info["state"], validity="alive") if binary else {}
     selector = Selector(entity_type=info["family"], predicate=dict(kind="ids", ids=[info["element_id"]]), **cfg)
-    extra = dict(quantity="von_mises", units="as_stored") if scalar else {}
+    extra = dict(quantity="von_mises", units="as_stored", stored_point=info["sampling"]["index"]) if binary else {}
     payload = await call(session, profile, "query_entities", path=str(path), source_kind=kind,
                          selector=selector.model_dump(mode="json"), **extra)
     job = JobResult.model_validate(payload)
-    allowed = {"Ownership/bounds cover supported solid/shell connectivity only",
-               "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+    allowed = {"Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
                "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"}
+    if not binary and not job.error:
+        # The independent mesh comparison checked all beam endpoints. MASS_PART is
+        # scoped to a Part and contributes no shell or solid corner connectivity.
+        extras = info["other_element_keywords"]
+        require(set(extras) <= {"*ELEMENT_BEAM", "*ELEMENT_MASS_PART"}
+                and job.data.get("omitted_element_keywords", []) == extras, "Unexpected connectivity gap")
+        if extras:
+            allowed.add("Ownership/bounds omit unsupported element connectivity")
     require(job.operation == "query_entities" and job.status in ("succeeded", "partial") and not job.error
             and job.backend == (lb.backend() if binary else "keyword-engine")
             and set(job.warnings) <= allowed and (job.status == "succeeded" or job.warnings)
@@ -166,14 +174,14 @@ async def identify(session, profile, path, kind, info):
             and row["node_coordinates"] == info["coordinates"]["current" if binary else "keyword"],
             "MCP geometry/ownership mismatch")
     for name in ("material", "section"):
-        # The existing keyword Identify projection does not list *PART_CONTACT.
         card = info["declarations"]
-        expected = None if binary or card["part"]["keyword"] == "*PART_CONTACT" else card[name]["id"]
+        expected = None if binary else card[name]["id"]
         require(row[name + "_id"] == expected, f"Unexpected {name} attribution")
-    if scalar:
+    if binary:
         result = row["result"]
         require(result["state"] == info["state"] and result["time"] == info["time"]
                 and result["quantity"] == "von_mises" and result["units"] == "as_stored"
+                and result["stored_sampling"] == info["sampling"] and result["alive"] is True
                 and result["backend"] == lb.backend(), "Wrong scalar context")
     return job, row
 
@@ -236,13 +244,14 @@ async def run(model: Path, d3plot: Path, family, element_id, state, output: Path
             session, profile, "extract_field", **common, family=family, quantity="stress",
             state=state, part_ids=[info["part_id"]], mask="alive", output_format="csv"))
         info.update(verify_field(jobs["field"], work, info, ids, values))
-        if stored_point is None:
-            scalar = row["result"]["value"]
-        else:
+        scalar = row["result"]["value"]
+        if stored_point is not None:
             jobs["history"] = JobResult.model_validate(await call(
                 session, profile, "extract_history", **common, domain=family, entity_ids=[element_id],
                 quantity="von_mises", time_units="as_stored", source_kind="d3plot"))
-            scalar = history_value(jobs["history"], work, info)
+            history = history_value(jobs["history"], work, info)
+            require(math.isclose(scalar, history, rel_tol=1e-12), "Q05 history differs from the identified value")
+            info["history_check"] = dict(value=history, operation="extract_history")
     require(math.isfinite(scalar) and math.isclose(scalar, info["von_mises"], rel_tol=1e-12),
             "Von Mises stress differs from the six Q03 components")
     identity.verify()
@@ -250,8 +259,7 @@ async def run(model: Path, d3plot: Path, family, element_id, state, output: Path
         after = KeywordDeck.load(model, max_references=1000)
         require(not after.warnings and sources == {f.path: f.original_sha256 for f in after.files.values()},
                 "Keyword family changed")
-    info.update(profile=profile, scalar_check=dict(value=scalar, operation=(
-        "query_entities" if stored_point is None else "extract_history")),
+    info.update(profile=profile, scalar_check=dict(value=scalar, operation="query_entities"),
         keyword_files={p.relative_to(model.parent).as_posix(): h for p, h in sources.items()},
         results={Path(f["path"]).name: f["sha256"] for f in identity.records},
         jobs={k: dict(job_id=j.job_id, status=j.status, warnings=list(j.warnings),
