@@ -1,0 +1,1158 @@
+{
+  "task": "G04",
+  "revision": "9a9983a75954c9d258dae2ac924f8c8a5ee3e972",
+  "tree": "7abb4a99d5288fc565b2e04d17c2054a13f9887c",
+  "snapshot": "99cb9c8daa19fd984367108a9f46dfd099ca2a07c9f8cd2a74e7a9ebaee415af",
+  "source_count": 1200,
+  "modules": {
+    "examples/workflows/paired_identify.py": "dcef12d6d184f00a245a4d5e50eeff5315ac5d42ad168d19dd1c26cd63147cec",
+    "examples/workflows/paired_context.py": "567fb814569731826e6785bc0bceac5c1ebc09447bf1ae405dae8814bd625ebb",
+    "examples/workflows/selector_states.py": "a186b7caea079cb50e4375ed2a8c84a861d5aeb72abfff8bbf2481649449b087",
+    "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+    "examples/workflows/macro_pick.py": "3a382d2e7e158680f8e1da839eb31aae744b15ef9f827af35e9bf49e09554314",
+    "src/ls_prepost_mcp/entity_query.py": "a566ee1ffa2865d81a5d71711b9751293d27eb155b7e59467a579b56a7a08138",
+    "src/ls_prepost_mcp/result_entities.py": "f972a271fea9e13fe72acc18e315ed49bf7c121394270a5b5fd4ae441ca8d345",
+    "src/ls_prepost_mcp/model_target_tools.py": "24aa211709d72193fbab51c931f82884b6a5a2f3160ddd0446d392a38a2759c4",
+    "src/ls_prepost_mcp/field_metrics_tools.py": "f10e302c0dd4c8d2810dbf8250f468ee9969ca49ad0977370a89e0dbbd61ca1e",
+    "src/ls_prepost_mcp/post_backend.py": "306fdc6c2a758dcd7675aa891c29c73d2fdecda9327fbdc84623f313124ce132",
+    "src/ls_prepost_mcp/history_tools.py": "d6acd6e152abc5c2bc498beaf8862dfd4641340d311cee9cccc6f4e58653c5b1",
+    "src/ls_prepost_mcp/post_tools.py": "059406728bdedea08f29fd5e4afffa33915afd5cb57e812f1e0f3d5fb82ee9e4",
+    "src/ls_prepost_mcp/domain/results/lasso_backend.py": "5cf0ef245b3d65643b138ee8fe0a53e6553dfb0abd3bb65b608ab9fd4d6ef039",
+    "src/ls_prepost_mcp/domain/results/family.py": "f6c432c1d39e3e146c0195f34a6a9207b4ba521cef0789a4e610494c57213d64",
+    "src/ls_prepost_mcp/domain/model/geometry.py": "54c55bc624f49c98da7937166f24f94da33e6b70c20de325ffedf32760608bd9",
+    "src/ls_prepost_mcp/domain/model/operations.py": "85faac5197b21233a16d655d675788ce5a639b760daf221d6185caed19fe94ca",
+    "src/ls_prepost_mcp/domain/model/quality.py": "f6470780c85997a2c0bd1882e6c6d763550e7ddec1c266c608f5f131e75cb6b1",
+    "src/ls_prepost_mcp/domain/model/deck.py": "469075eea1e0c8a98ea24a2e632bfec7d4fd3bff529fe759f009698a01cc4d89"
+  },
+  "baseline_sha256_lf": "e39be45d609d5239e9182b84e8d35cf7b916051620be6c1c8304d0ed23224c2c",
+  "profiles": [
+    "full",
+    "compact"
+  ],
+  "native": false,
+  "cases": [
+    {
+      "source": "Bolt_B_Explicit",
+      "family": "solid",
+      "element_id": 100049,
+      "part_id": 10,
+      "context": {
+        "corner_nodes": [
+          {
+            "node_id": 100000,
+            "part_ids": [
+              10,
+              310
+            ],
+            "declared_material_ids": [
+              10,
+              310
+            ],
+            "keyword": [
+              5.399644,
+              -3.7,
+              -3.349418e-05
+            ],
+            "reference": [
+              5.399643898010254,
+              -3.700000047683716,
+              -3.3494179660920054e-05
+            ],
+            "current": [
+              5.378256797790527,
+              -6.088279724121094,
+              0.0033147099893540144
+            ],
+            "displacement": [
+              -0.021387100219726562,
+              -2.388279676437378,
+              0.0033482041690149345
+            ],
+            "displacement_magnitude": 2.388377782389292
+          },
+          {
+            "node_id": 100005,
+            "part_ids": [
+              10,
+              310
+            ],
+            "declared_material_ids": [
+              10,
+              310
+            ],
+            "keyword": [
+              5.001602,
+              -3.7,
+              2.093082
+            ],
+            "reference": [
+              5.0016021728515625,
+              -3.700000047683716,
+              2.0930819511413574
+            ],
+            "current": [
+              4.9826741218566895,
+              -5.994940757751465,
+              2.113337278366089
+            ],
+            "displacement": [
+              -0.018928050994873047,
+              -2.294940710067749,
+              0.020255327224731445
+            ],
+            "displacement_magnitude": 2.295108148240886
+          },
+          {
+            "node_id": 100023,
+            "part_ids": [
+              10
+            ],
+            "declared_material_ids": [
+              10
+            ],
+            "keyword": [
+              8.401011,
+              -3.699999,
+              0.0002643624
+            ],
+            "reference": [
+              8.40101146697998,
+              -3.6999990940093994,
+              0.00026436240295879543
+            ],
+            "current": [
+              8.301046371459961,
+              -6.263975143432617,
+              -4.363701009424403e-05
+            ],
+            "displacement": [
+              -0.09996509552001953,
+              -2.5639760494232178,
+              -0.00030799941305303946
+            ],
+            "displacement_magnitude": 2.565924063023272
+          },
+          {
+            "node_id": 100025,
+            "part_ids": [
+              10
+            ],
+            "declared_material_ids": [
+              10
+            ],
+            "keyword": [
+              7.772729,
+              -3.699999,
+              3.242809
+            ],
+            "reference": [
+              7.77272891998291,
+              -3.6999990940093994,
+              3.2428090572357178
+            ],
+            "current": [
+              7.656207084655762,
+              -6.2135701179504395,
+              3.2443432807922363
+            ],
+            "displacement": [
+              -0.11652183532714844,
+              -2.51357102394104,
+              0.0015342235565185547
+            ],
+            "displacement_magnitude": 2.516270848765279
+          },
+          {
+            "node_id": 100457,
+            "part_ids": [
+              10
+            ],
+            "declared_material_ids": [
+              10
+            ],
+            "keyword": [
+              7.772729,
+              -2.199999,
+              3.242809
+            ],
+            "reference": [
+              7.77272891998291,
+              -2.1999990940093994,
+              3.2428090572357178
+            ],
+            "current": [
+              7.7976813316345215,
+              -4.726383686065674,
+              3.2572786808013916
+            ],
+            "displacement": [
+              0.024952411651611328,
+              -2.5263845920562744,
+              0.014469623565673828
+            ],
+            "displacement_magnitude": 2.5265492474584206
+          },
+          {
+            "node_id": 100663,
+            "part_ids": [
+              10,
+              310
+            ],
+            "declared_material_ids": [
+              10,
+              310
+            ],
+            "keyword": [
+              5.001601,
+              -2.2,
+              2.093082
+            ],
+            "reference": [
+              5.001601219177246,
+              -2.200000047683716,
+              2.0930819511413574
+            ],
+            "current": [
+              5.055089473724365,
+              -4.474624156951904,
+              2.0855352878570557
+            ],
+            "displacement": [
+              0.05348825454711914,
+              -2.2746241092681885,
+              -0.007546663284301758
+            ],
+            "displacement_magnitude": 2.2752654315409715
+          },
+          {
+            "node_id": 100976,
+            "part_ids": [
+              10,
+              310
+            ],
+            "declared_material_ids": [
+              10,
+              310
+            ],
+            "keyword": [
+              5.399644,
+              -2.2,
+              -3.349418e-05
+            ],
+            "reference": [
+              5.399643898010254,
+              -2.200000047683716,
+              -3.3494179660920054e-05
+            ],
+            "current": [
+              5.572439670562744,
+              -4.475223541259766,
+              -0.004955492448061705
+            ],
+            "displacement": [
+              0.17279577255249023,
+              -2.27522349357605,
+              -0.004921998268400785
+            ],
+            "displacement_magnitude": 2.281781004127997
+          },
+          {
+            "node_id": 101224,
+            "part_ids": [
+              10
+            ],
+            "declared_material_ids": [
+              10
+            ],
+            "keyword": [
+              8.401011,
+              -2.199999,
+              0.0002643624
+            ],
+            "reference": [
+              8.40101146697998,
+              -2.1999990940093994,
+              0.00026436240295879543
+            ],
+            "current": [
+              8.429740905761719,
+              -4.779086112976074,
+              0.0006575273582711816
+            ],
+            "displacement": [
+              0.02872943878173828,
+              -2.579087018966675,
+              0.00039316495531238616
+            ],
+            "displacement_magnitude": 2.5792470580837743
+          }
+        ],
+        "part": {
+          "part_id": 10,
+          "material_id": 10,
+          "section_id": 10,
+          "node_count": 1326,
+          "element_counts": {
+            "solid": 784,
+            "shell": 0,
+            "beam": 0
+          },
+          "keyword_bounds": [
+            [
+              -75.0,
+              -3.700007,
+              -25.0
+            ],
+            [
+              25.0,
+              -0.6999977,
+              25.0
+            ]
+          ],
+          "current_bounds": [
+            [
+              -75.0,
+              -7.716747760772705,
+              -25.017885208129883
+            ],
+            [
+              25.064062118530273,
+              -0.7000070214271545,
+              25.019258499145508
+            ]
+          ],
+          "internal_energy": 3.8276619911193848
+        },
+        "state": 102,
+        "time": 5.00006628036499,
+        "units": "as_stored",
+        "scope": "Mesh ownership includes deleted elements. Beams use N1/N2 only. Materials and sections are keyword declarations. Displacements use stored reference coordinates."
+      },
+      "active_rows": 784,
+      "stored_point": null,
+      "scalar": {
+        "value": 0.19058365054338622,
+        "operation": "query_entities"
+      },
+      "from_principal_stress": 0.19058365054338627,
+      "history": null,
+      "jobs": {
+        "full": {
+          "keyword": {
+            "job_id": "b8783c2286d847809f48cf3355b97040",
+            "status": "partial",
+            "warnings": [
+              "Ownership/bounds omit unsupported element connectivity"
+            ],
+            "csv": [],
+            "manifest_sha256": "790976434d1125e23b5daa688a4ce5e0c4c35ff42147c691593cbd2106b7c914"
+          },
+          "d3plot": {
+            "job_id": "4df039223ab6473cbd49848d2dc7f6e3",
+            "status": "partial",
+            "warnings": [
+              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+            ],
+            "csv": [],
+            "manifest_sha256": "af7f06664256a35f7bb18b7f823bc80588225bcfee25b1b28c6b62599c29ce0b"
+          },
+          "keyword_node": {
+            "job_id": "2fae4e8d893042b98c47702895c64846",
+            "status": "succeeded",
+            "warnings": [],
+            "csv": [],
+            "manifest_sha256": "c3c9fe166ddca9569799e0cfbedfea32db24723cd4b9f46c88391fc04260a2b4"
+          },
+          "keyword_part": {
+            "job_id": "bd27d1e9c3e44e078261b4f3e18ab9f8",
+            "status": "succeeded",
+            "warnings": [],
+            "csv": [],
+            "manifest_sha256": "4bcabf807e00b4af4d973bed927b787e68da5349e51496723b881e567479f491"
+          },
+          "d3plot_node": {
+            "job_id": "3f4149307c254575994e270125ce7aa9",
+            "status": "partial",
+            "warnings": [
+              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+            ],
+            "csv": [],
+            "manifest_sha256": "f988f3f1d5f0f9dd7333af3d25a62fb452f6bece69ae50bd766567186e17dd23"
+          },
+          "d3plot_part": {
+            "job_id": "617f3bdb222d430591c8cb6428747fa8",
+            "status": "partial",
+            "warnings": [
+              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+            ],
+            "csv": [],
+            "manifest_sha256": "685486790667588d60710df7a558abc50de6d5a1a615147325570c012c261d55"
+          },
+          "field": {
+            "job_id": "b065dca556b64325b9022a97c3255799",
+            "status": "succeeded",
+            "warnings": [],
+            "csv": [
+              "a880147744f9f44ff3479616d1931d29f0a0257e16dad919907c9b1a5eebd43a"
+            ],
+            "manifest_sha256": "88cca73959d8a163516e9b79c09e3af0fb77c09ea716216a4214bd745a330e90"
+          }
+        },
+        "compact": {
+          "keyword": {
+            "job_id": "f9f81450d9914b8ab6f6017075ade397",
+            "status": "partial",
+            "warnings": [
+              "Ownership/bounds omit unsupported element connectivity"
+            ],
+            "csv": [],
+            "manifest_sha256": "902ce2581a19db198d5a26ec871fde707a782029987f78af6635dafe31bab7ae"
+          },
+          "d3plot": {
+            "job_id": "c84519135a774b219c4186e00c1331ab",
+            "status": "partial",
+            "warnings": [
+              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+            ],
+            "csv": [],
+            "manifest_sha256": "1b3ce46614b9c56e25b50b7dc67d420557d9dc33d5a3c84d1f42b0a7bb0057a2"
+          },
+          "keyword_node": {
+            "job_id": "54faa4c6cf1c44f7a72f393e9c0c3891",
+            "status": "succeeded",
+            "warnings": [],
+            "csv": [],
+            "manifest_sha256": "65ab90f38f51b8b028b41a349f5c8e0a476914d6efc8a2535667f22ffa87c2c0"
+          },
+          "keyword_part": {
+            "job_id": "6532bd767c4d477daad7a8c236cde1f3",
+            "status": "succeeded",
+            "warnings": [],
+            "csv": [],
+            "manifest_sha256": "88c11306c3506dc9131d57bd4195d38932de9a2032866124aeb981e11d4c5761"
+          },
+          "d3plot_node": {
+            "job_id": "826aefa0be3d4107a8eff9242a4e2b2b",
+            "status": "partial",
+            "warnings": [
+              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+            ],
+            "csv": [],
+            "manifest_sha256": "093ecbb6eafcd3429ac15517e705370c8d383b681c8000260cce14820b725352"
+          },
+          "d3plot_part": {
+            "job_id": "ba3406d03ae542fa92426147cc42073c",
+            "status": "partial",
+            "warnings": [
+              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+            ],
+            "csv": [],
+            "manifest_sha256": "18ec926437c510865cf90ff5a51b13aa120c920c11fb7e53eb6245f8311068a4"
+          },
+          "field": {
+            "job_id": "d1b79e888d7c46eba638f6c15d57fa13",
+            "status": "succeeded",
+            "warnings": [],
+            "csv": [
+              "a880147744f9f44ff3479616d1931d29f0a0257e16dad919907c9b1a5eebd43a"
+            ],
+            "manifest_sha256": "fcd67c38abb98d8a3e40ed093c7bb1d6ff5e8638b19e67f046103d87344a2c9d"
+          }
+        }
+      }
+    },
+    {
+      "source": "Bolt_B_Explicit",
+      "family": "shell",
+      "element_id": 1200009,
+      "part_id": 120,
+      "context": {
+        "corner_nodes": [
+          {
+            "node_id": 1200000,
+            "part_ids": [
+              100,
+              101,
+              120
+            ],
+            "declared_material_ids": [
+              100,
+              110,
+              310
+            ],
+            "keyword": [
+              2.625248e-05,
+              4.7,
+              7.740204e-07
+            ],
+            "reference": [
+              2.625248089316301e-05,
+              4.699999809265137,
+              7.74020406879572e-07
+            ],
+            "current": [
+              0.6094249486923218,
+              0.8724353909492493,
+              -0.0019548533018678427
+            ],
+            "displacement": [
+              0.6093986962114286,
+              -3.8275644183158875,
+              -0.0019556273222747222
+            ],
+            "displacement_magnitude": 3.8757734675520252
+          },
+          {
+            "node_id": 1200006,
+            "part_ids": [
+              120
+            ],
+            "declared_material_ids": [
+              110
+            ],
+            "keyword": [
+              1.416281e-05,
+              4.7,
+              -2.333575
+            ],
+            "reference": [
+              1.4162809748086147e-05,
+              4.699999809265137,
+              -2.3335750102996826
+            ],
+            "current": [
+              0.6307696104049683,
+              1.1325961351394653,
+              -2.3340420722961426
+            ],
+            "displacement": [
+              0.6307554475952202,
+              -3.5674036741256714,
+              -0.00046706199645996094
+            ],
+            "displacement_magnitude": 3.6227367592723727
+          },
+          {
+            "node_id": 1200009,
+            "part_ids": [
+              120
+            ],
+            "declared_material_ids": [
+              110
+            ],
+            "keyword": [
+              -2.159997,
+              4.7,
+              -2.167194
+            ],
+            "reference": [
+              -2.15999698638916,
+              4.699999809265137,
+              -2.16719388961792
+            ],
+            "current": [
+              -1.520864725112915,
+              1.3114018440246582,
+              -2.167060136795044
+            ],
+            "displacement": [
+              0.6391322612762451,
+              -3.3885979652404785,
+              0.00013375282287597656
+            ],
+            "displacement_magnitude": 3.44834543445488
+          },
+          {
+            "node_id": 1200013,
+            "part_ids": [
+              120
+            ],
+            "declared_material_ids": [
+              110
+            ],
+            "keyword": [
+              -2.322762,
+              4.7,
+              4.14484e-07
+            ],
+            "reference": [
+              -2.3227620124816895,
+              4.699999809265137,
+              4.1448399201726716e-07
+            ],
+            "current": [
+              -1.681907057762146,
+              1.3212897777557373,
+              -0.00035756948636844754
+            ],
+            "displacement": [
+              0.6408549547195435,
+              -3.3787100315093994,
+              -0.0003579839703604648
+            ],
+            "displacement_magnitude": 3.4389499383043303
+          }
+        ],
+        "part": {
+          "part_id": 120,
+          "material_id": 110,
+          "section_id": 110,
+          "node_count": 57,
+          "element_counts": {
+            "solid": 0,
+            "shell": 46,
+            "beam": 0
+          },
+          "keyword_bounds": [
+            [
+              -9.814955,
+              4.699999,
+              -8.499999
+            ],
+            [
+              9.815008,
+              4.700143,
+              8.500052
+            ]
+          ],
+          "current_bounds": [
+            [
+              -9.14432144165039,
+              0.3954194486141205,
+              -8.504617691040039
+            ],
+            [
+              10.419520378112793,
+              1.9831109046936035,
+              8.501035690307617
+            ]
+          ],
+          "internal_energy": 6.568280220031738
+        },
+        "state": 102,
+        "time": 5.00006628036499,
+        "units": "as_stored",
+        "scope": "Mesh ownership includes deleted elements. Beams use N1/N2 only. Materials and sections are keyword declarations. Displacements use stored reference coordinates."
+      },
+      "active_rows": 46,
+      "stored_point": 2,
+      "scalar": {
+        "value": 1.0326301780753258,
+        "operation": "query_entities"
+      },
+      "from_principal_stress": 1.032630178075326,
+      "history": {
+        "value": 1.0326301780753258,
+        "operation": "extract_history"
+      },
+      "jobs": {
+        "full": {
+          "keyword": {
+            "job_id": "33a8eb3bf56c410eabc7ed73193cae91",
+            "status": "partial",
+            "warnings": [
+              "Ownership/bounds omit unsupported element connectivity"
+            ],
+            "csv": [],
+            "manifest_sha256": "1df66845a25cdf3d6971604b4505591aad6fdd02446a4ed9869d26c8f7fb0d09"
+          },
+          "d3plot": {
+            "job_id": "bd813c947b9a4d6c83c6f4ac70e10716",
+            "status": "partial",
+            "warnings": [
+              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+            ],
+            "csv": [],
+            "manifest_sha256": "055e4659e26344b498dfb6e84c21c84fdb53efb93c424c651be25fa54957f164"
+          },
+          "keyword_node": {
+            "job_id": "985d59bff3a640b6aaafd2758037dcb0",
+            "status": "succeeded",
+            "warnings": [],
+            "csv": [],
+            "manifest_sha256": "2ee50b8cfcba20e1743739e51a142155015ab6b7d4f5e417b05bf4d14366bf18"
+          },
+          "keyword_part": {
+            "job_id": "68e9e006cef44182a7dd7cbb5d48a27d",
+            "status": "succeeded",
+            "warnings": [],
+            "csv": [],
+            "manifest_sha256": "c981cd53603c5a7730210698e9d6d145934ce49efd84b8503a328ce0550eac2a"
+          },
+          "d3plot_node": {
+            "job_id": "ec9705370f2f49d8a147ecd2b1ee5d8c",
+            "status": "partial",
+            "warnings": [
+              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+            ],
+            "csv": [],
+            "manifest_sha256": "30b6d912c263effcc222511da90a29fb582e9ad5ab1af0a5011f388bffeebf20"
+          },
+          "d3plot_part": {
+            "job_id": "4b34865bcede4056bc3b63415d8f0022",
+            "status": "partial",
+            "warnings": [
+              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+            ],
+            "csv": [],
+            "manifest_sha256": "0369492d3fae6ccf81bab765eea39d415c5abc47c2e9c42ef4658a286c879fa9"
+          },
+          "field": {
+            "job_id": "e8b3eb9c15dd4bcba91f5d663613555d",
+            "status": "succeeded",
+            "warnings": [],
+            "csv": [
+              "91d6d749a24f76f739cd9082952d24db8d5742ceabdf2690cbd78dc9093fc7ce"
+            ],
+            "manifest_sha256": "093002c786e903dffdad24a6134cd3e89cd7f25b2c7cd72e5f33195c030ea027"
+          },
+          "history": {
+            "job_id": "91a28bdfd2fe4d66b1e673d9d00caeb2",
+            "status": "succeeded",
+            "warnings": [],
+            "csv": [
+              "c3d81006d0fe793a6a61bd56213caf4ef1741aeed906072caa9b3673becf164e"
+            ],
+            "manifest_sha256": "1c5ee28a9ee255272118bdb24f679e0f53030b3b93b919b08508f52ac868b717"
+          }
+        },
+        "compact": {
+          "keyword": {
+            "job_id": "3c7f398a30104161881e6b07a92538b8",
+            "status": "partial",
+            "warnings": [
+              "Ownership/bounds omit unsupported element connectivity"
+            ],
+            "csv": [],
+            "manifest_sha256": "72e4338d6ec568f7bbb0dac1a40a4f8942eb2787667e8e41c023f03f85f9c5d6"
+          },
+          "d3plot": {
+            "job_id": "7e9ecdd3d71f44c887dfd41c2e65013f",
+            "status": "partial",
+            "warnings": [
+              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+            ],
+            "csv": [],
+            "manifest_sha256": "81489b020e068d3af1fecdee52cbba3b38790bd022a38743a99f0780d3c7ca33"
+          },
+          "keyword_node": {
+            "job_id": "fcdc67b581e44ece9d25029a54e49eab",
+            "status": "succeeded",
+            "warnings": [],
+            "csv": [],
+            "manifest_sha256": "871c7a6edbc49cdff34c750b69f03880e4186b71586bd5d925539310bc53b983"
+          },
+          "keyword_part": {
+            "job_id": "f7df43fa6a5649cf881b0f62ffa87eee",
+            "status": "succeeded",
+            "warnings": [],
+            "csv": [],
+            "manifest_sha256": "463fe7b28eb972ff8d6dd0aade23f28ecc6cabe717c14fa446bf9ac01fe9a714"
+          },
+          "d3plot_node": {
+            "job_id": "194784e28c8b47ec87d35617a1d6868c",
+            "status": "partial",
+            "warnings": [
+              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+            ],
+            "csv": [],
+            "manifest_sha256": "2bd6c9e80a6dd223d0eafbee2d54c18eb49c1b780dc7e0275b2c9fde6da6ec29"
+          },
+          "d3plot_part": {
+            "job_id": "c0a000322ec7454f856c8c209155f5bc",
+            "status": "partial",
+            "warnings": [
+              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+            ],
+            "csv": [],
+            "manifest_sha256": "85a2b718c204c155e78d358486a1e161c64854939c9000deed3af346398af6e9"
+          },
+          "field": {
+            "job_id": "f88a7656b73a42f783980f3c2f075207",
+            "status": "succeeded",
+            "warnings": [],
+            "csv": [
+              "91d6d749a24f76f739cd9082952d24db8d5742ceabdf2690cbd78dc9093fc7ce"
+            ],
+            "manifest_sha256": "94230b976e029644c265fd24fa5ecfb944bb087689c9829b5c39a377e07a1cee"
+          },
+          "history": {
+            "job_id": "5d79840049b749fb9bc510d00b0b41e6",
+            "status": "succeeded",
+            "warnings": [],
+            "csv": [
+              "c3d81006d0fe793a6a61bd56213caf4ef1741aeed906072caa9b3673becf164e"
+            ],
+            "manifest_sha256": "505eaee52a1613977cb514c8412ff1d01121eb98f4da655966c8f0ecc9346d7f"
+          }
+        }
+      }
+    },
+    {
+      "source": "HAT",
+      "family": "shell",
+      "element_id": 4700014,
+      "part_id": 1,
+      "context": {
+        "corner_nodes": [
+          {
+            "node_id": 1002476,
+            "part_ids": [
+              1
+            ],
+            "declared_material_ids": [
+              81
+            ],
+            "keyword": [
+              250.0,
+              24.46943,
+              27.13088
+            ],
+            "reference": [
+              250.0,
+              24.469430923461914,
+              27.13088035583496
+            ],
+            "current": [
+              249.99932861328125,
+              26.956003189086914,
+              2.77690052986145
+            ],
+            "displacement": [
+              -0.00067138671875,
+              2.486572265625,
+              -24.35397982597351
+            ],
+            "displacement_magnitude": 24.48059181161396
+          },
+          {
+            "node_id": 1002477,
+            "part_ids": [
+              1
+            ],
+            "declared_material_ids": [
+              81
+            ],
+            "keyword": [
+              255.0,
+              24.46943,
+              27.13088
+            ],
+            "reference": [
+              255.0,
+              24.469430923461914,
+              27.13088035583496
+            ],
+            "current": [
+              254.397705078125,
+              26.901582717895508,
+              3.567458152770996
+            ],
+            "displacement": [
+              -0.602294921875,
+              2.4321517944335938,
+              -23.563422203063965
+            ],
+            "displacement_magnitude": 23.696265263621836
+          },
+          {
+            "node_id": 1002625,
+            "part_ids": [
+              1
+            ],
+            "declared_material_ids": [
+              81
+            ],
+            "keyword": [
+              255.0,
+              22.9682,
+              30.5736
+            ],
+            "reference": [
+              255.0,
+              22.96820068359375,
+              30.57360076904297
+            ],
+            "current": [
+              254.75987243652344,
+              23.214279174804688,
+              2.453813076019287
+            ],
+            "displacement": [
+              -0.2401275634765625,
+              0.2460784912109375,
+              -28.11978769302368
+            ],
+            "displacement_magnitude": 28.121889619499328
+          },
+          {
+            "node_id": 1002626,
+            "part_ids": [
+              1
+            ],
+            "declared_material_ids": [
+              81
+            ],
+            "keyword": [
+              250.0,
+              22.97008,
+              30.57175
+            ],
+            "reference": [
+              250.0,
+              22.97007942199707,
+              30.57175064086914
+            ],
+            "current": [
+              249.99832153320312,
+              23.26967430114746,
+              1.5558245182037354
+            ],
+            "displacement": [
+              -0.001678466796875,
+              0.2995948791503906,
+              -29.015926122665405
+            ],
+            "displacement_magnitude": 29.01747281664688
+          }
+        ],
+        "part": {
+          "part_id": 1,
+          "material_id": 81,
+          "section_id": 1,
+          "node_count": 3939,
+          "element_counts": {
+            "solid": 0,
+            "shell": 3800
+          },
+          "keyword_bounds": [
+            [
+              0.0,
+              -65.0,
+              2.0
+            ],
+            [
+              500.0,
+              65.0,
+              32.0
+            ]
+          ],
+          "current_bounds": [
+            [
+              2.0103464126586914,
+              -65.00129699707031,
+              -15.649188041687012
+            ],
+            [
+              497.98663330078125,
+              65.00113677978516,
+              45.46904373168945
+            ]
+          ],
+          "internal_energy": 138.80674743652344
+        },
+        "state": 3,
+        "time": 1.500611424446106,
+        "units": "as_stored",
+        "scope": "Mesh ownership includes deleted elements. Beams use N1/N2 only. Materials and sections are keyword declarations. Displacements use stored reference coordinates."
+      },
+      "active_rows": 3800,
+      "stored_point": 10,
+      "scalar": {
+        "value": 0.8984071384048706,
+        "operation": "query_entities"
+      },
+      "from_principal_stress": 0.8984071384048709,
+      "history": {
+        "value": 0.8984071384048706,
+        "operation": "extract_history"
+      },
+      "jobs": {
+        "full": {
+          "keyword": {
+            "job_id": "27da82ae6c494eea8a5ea206d37a15b7",
+            "status": "partial",
+            "warnings": [
+              "Ownership/bounds omit unsupported element connectivity"
+            ],
+            "csv": [],
+            "manifest_sha256": "b3c1f9f8040834fbf13e6009f8b392dc88a65a36c23b18bb36dde47073bc796a"
+          },
+          "d3plot": {
+            "job_id": "620f399af5864e4eb1a92ed3c5a74216",
+            "status": "partial",
+            "warnings": [
+              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+            ],
+            "csv": [],
+            "manifest_sha256": "ce04a44811ab16b682801f53249b3a5041197d1367d11258371a92c842554c50"
+          },
+          "keyword_node": {
+            "job_id": "5c5e9c6a2d9a4ff183a90fbd5cf0b2db",
+            "status": "partial",
+            "warnings": [
+              "Ownership/bounds omit unsupported element connectivity"
+            ],
+            "csv": [],
+            "manifest_sha256": "f31608fcb1cf9a7f09d2d07833fae8245216df3fb0a11079bde9082885f21230"
+          },
+          "keyword_part": {
+            "job_id": "2a1b872a11e6414e98aa94ee40582bd0",
+            "status": "partial",
+            "warnings": [
+              "Ownership/bounds omit unsupported element connectivity"
+            ],
+            "csv": [],
+            "manifest_sha256": "7548c98762eb29e99fb8dae1ec2ed9e9e5c65bbb71b5bb01abd9874076476325"
+          },
+          "d3plot_node": {
+            "job_id": "b50d3c2fe83444b6a2747f0ffccfd5c1",
+            "status": "partial",
+            "warnings": [
+              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+            ],
+            "csv": [],
+            "manifest_sha256": "074033805eefe34969aa5b431b3dc0a1b2aa37afcd1f35c3dcdeda5d6708bec5"
+          },
+          "d3plot_part": {
+            "job_id": "52d34fbbf3944e4a8e107d3a0d7dee58",
+            "status": "partial",
+            "warnings": [
+              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+            ],
+            "csv": [],
+            "manifest_sha256": "c83627412b303ca7621aa36497f3742641227b7e4ee7934b46a78eed836095d5"
+          },
+          "field": {
+            "job_id": "83db296189ab495591cff83c850f1254",
+            "status": "succeeded",
+            "warnings": [],
+            "csv": [
+              "971d08e5585bdcf5a44a99843389a4d44dfe3be5452515017e990775501d1a14"
+            ],
+            "manifest_sha256": "e81d6f5a5836171b1c4ef69f2801805e2759f7e639c2ba0505a6725220686a2d"
+          },
+          "history": {
+            "job_id": "cd3537d9a0d94a9cb5ed6a01c4acfa6c",
+            "status": "succeeded",
+            "warnings": [],
+            "csv": [
+              "869d5fb78819b495f1684240b319da9c18f591fa206e68b6e5b71834999c98fc"
+            ],
+            "manifest_sha256": "425dd8b52a22ab12907fa7426f2a5de9e73bb98638275ea7bccec04c1f453dfd"
+          }
+        },
+        "compact": {
+          "keyword": {
+            "job_id": "52c4be4ccc824f999b6ae8d09d2ce4a2",
+            "status": "partial",
+            "warnings": [
+              "Ownership/bounds omit unsupported element connectivity"
+            ],
+            "csv": [],
+            "manifest_sha256": "e52bdd1adc68f2bb750cbd27d2f2caae428b441b019b2cf6af2ada5a266cbc2c"
+          },
+          "d3plot": {
+            "job_id": "c559e7096c894dda87408c13afcdf0e1",
+            "status": "partial",
+            "warnings": [
+              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+            ],
+            "csv": [],
+            "manifest_sha256": "dc0b4503b31e1496e2e68da61b3a2d36430843efa0053a44d8583b82d55e7e94"
+          },
+          "keyword_node": {
+            "job_id": "f08ca0d4ff0a4fbba82cbbc39a1e6c74",
+            "status": "partial",
+            "warnings": [
+              "Ownership/bounds omit unsupported element connectivity"
+            ],
+            "csv": [],
+            "manifest_sha256": "0694e2c0e4ba0c69b515a0818653dd6c8caccec4b1647d7cafadb24853d9d0dc"
+          },
+          "keyword_part": {
+            "job_id": "84c11724453d43398ff230cc1d5342d5",
+            "status": "partial",
+            "warnings": [
+              "Ownership/bounds omit unsupported element connectivity"
+            ],
+            "csv": [],
+            "manifest_sha256": "2e17fb852dc01e080ae63f165e73a859b927e1f4cb0da0b0c1d9b4406652930a"
+          },
+          "d3plot_node": {
+            "job_id": "401b39a9212344f4bab3f831bd9d043f",
+            "status": "partial",
+            "warnings": [
+              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+            ],
+            "csv": [],
+            "manifest_sha256": "6c867d25e5e66de676ef6af40ba1ef91a12d44626c58a9da43efcbe88178a15f"
+          },
+          "d3plot_part": {
+            "job_id": "23221cf88c5a4563b0164a9b4b2fe56d",
+            "status": "partial",
+            "warnings": [
+              "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+              "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+            ],
+            "csv": [],
+            "manifest_sha256": "132d98af7db93ab135ac223dff836fd86609702790d1377ca759a1ef42017919"
+          },
+          "field": {
+            "job_id": "c9d0de6bac9843f0ad93e7a0e640f320",
+            "status": "succeeded",
+            "warnings": [],
+            "csv": [
+              "971d08e5585bdcf5a44a99843389a4d44dfe3be5452515017e990775501d1a14"
+            ],
+            "manifest_sha256": "3d8750da8ff78e705c21a3bae2ff899f02dd1f13463946f4e8994e32c9eca0b2"
+          },
+          "history": {
+            "job_id": "17e9644e75f24ea98913e5115b2feaf9",
+            "status": "succeeded",
+            "warnings": [],
+            "csv": [
+              "869d5fb78819b495f1684240b319da9c18f591fa206e68b6e5b71834999c98fc"
+            ],
+            "manifest_sha256": "0e0479c9364013ecd9ba08067b1f2d8bb2337e83255629fb81afda31605372e2"
+          }
+        }
+      }
+    }
+  ],
+  "counterexamples": [
+    {
+      "previous_revision": "4c0127043e33faf7cd5dab0c10f45aeb9de580e9",
+      "pid": 120,
+      "error": "Missing or duplicate pid 120",
+      "trace_sha256": "67ad82e4ca4893149943080c729fefd125a211f2ea31ad4a7f0b970fa97b381c",
+      "intermediate_warning_sha256": "166a327f6dab5fdf02a11a15f85fc33144bbba123a5dfd856c3175ad876af366",
+      "unrelated_card": "*ELEMENT_BEAM"
+    },
+    {
+      "previous_revision": "4c0127043e33faf7cd5dab0c10f45aeb9de580e9",
+      "pid": 1,
+      "error": "Missing or duplicate pid 1",
+      "trace_sha256": "4cc97b9abf177f27a88ce3e09316babb1d89d69de43331e65c81d596c2d3aeaf",
+      "intermediate_warning_sha256": "cccef332683664693986f4e6c319d01474de7f9939834f16c38a5d3688b9e9b7",
+      "unrelated_card": "*ELEMENT_MASS_PART"
+    }
+  ]
+}
