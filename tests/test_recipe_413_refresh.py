@@ -1,4 +1,4 @@
-"""Audit the two fresh, clean 4.13 A08 batches against all thirty original case IDs."""
+"""Audit the two clean 4.13 A08 captures against all thirty original case IDs."""
 
 import hashlib
 import io
@@ -21,6 +21,10 @@ SNAPSHOT = "82ac3fe02007a027ca8170915a4d91764c22061d2d87b148f4a9a1cc0cb42067"
 DATA = json.loads((HERE / "observations.json").read_bytes())
 HISTORY = json.loads((PREVIOUS / "observations.json").read_bytes())
 CASES = DATA["recipes"]
+CANDIDATE_FOLDER = HERE.parent / "a08-413-candidate-isolation"
+LATEST = json.loads((CANDIDATE_FOLDER / "observations.json").read_bytes())
+CAPTURES = pytest.mark.parametrize("capture,folder", [(DATA, HERE), (LATEST, CANDIDATE_FOLDER)],
+                                   ids=["first-clean-capture", "candidate-isolation"])
 SHA = r"[a-f0-9]{64}"
 
 
@@ -60,14 +64,48 @@ def test_fresh_batches_keep_the_failed_collection_and_source_identities():
         assert proof["report_sha256"] != failed["report_sha256"][group]
 
 
-def test_replay_sources_cover_dispatch_engines_inputs_and_assertions():
-    bindings = DATA["active_lf"]
+def test_candidate_isolation_keeps_the_original_inputs_and_failed_preflight():
+    raw = (CANDIDATE_FOLDER / "observations.json").read_bytes()
+    assert digest(raw) == "7f295d04597227df020570a7fd33fbc4a16b5a257233c5bb429a9c24967c9c1e"
+    assert not re.search(rb"(?i)[a-z]:[\\/]|\\\\|pythonwoking|appdata", raw)
+    assert LATEST["schema_version"] == 3 and LATEST["review_source"] == "50c24e30fc6573bd18aa3d175a760423a996d87a"
+    assert LATEST["review_tree"] == "6c46502eefb0d1af28ec1aa2c2477b514df33862"
+    assert LATEST["previous_archive_lf"] == digest((HERE / "observations.json").read_bytes())
+    assert LATEST["previous_failed_preflight"] == DATA["failed_preflight"]
+    assert LATEST["runner"] == "8ac6bce8cd52e194b3513f315b07e3e31f2c62739f6e34ddeb67727cd0f169bd"
+    assert LATEST["auditor"] == "8299f7c6c02d1ebc9e44b92686b9aa81e157e5be233669b1ab82e741a8ca2a3a"
+    assert LATEST["raw_files"] == 3360 and re.fullmatch(SHA, LATEST["inventory_sha256"])
+    assert LATEST["inventory_sha256"] != DATA["inventory_sha256"]
+    for key in ("task", "version", "archive_lf", "contact_families", "config_sha256",
+                "executable_sha256", "desktops", "input_source_unchanged", "excluded"):
+        assert LATEST[key] == DATA[key]
+    assert LATEST["active_lf"].keys() == DATA["active_lf"].keys()
+    changed = {p: v for p, v in LATEST["active_lf"].items() if v != DATA["active_lf"][p]}
+    assert changed == {"src/ls_prepost_mcp/automation/recipes.py": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"}
+    assert LATEST["recipes"].keys() == CASES.keys()
+    for name, new in LATEST["recipes"].items():
+        for key in ("case", "definition_lf", "template_lf", "driver_lf", "csv_rows", "counts", "input_sha256"):
+            assert new[key] == CASES[name][key]
+    counts = Counter(row["group"] for row in LATEST["recipes"].values())
+    assert counts == {"k": 25, "m": 5} and set(LATEST["sources"]) == set(counts)
+    for group, proof in LATEST["sources"].items():
+        assert proof["actual_git_head"] == LATEST["review_source"]
+        assert proof["working_tree_dirty"] is False and proof["git_diff_sha256"] == digest(b"")
+        assert proof["source_snapshot_sha256"] == "f20a34e6f0bc482e945579fff77dfabaa06231a32bc1b708b1596a7f8ccc87be"
+        assert proof["source_files"] == 1207 and proof["tests"] == counts[group] and proof["exit_status"] == 0
+        for key in ("context_sha256", "report_sha256"):
+            assert re.fullmatch(SHA, proof[key]) and proof[key] != DATA["sources"][group][key]
+
+
+@CAPTURES
+def test_replay_sources_cover_dispatch_engines_inputs_and_assertions(capture, folder):
+    bindings = capture["active_lf"]
     assert len(bindings) == 98
-    assert Counter(row["input_file"] for row in CASES.values() if "input_file" in row) == {
+    assert Counter(row["input_file"] for row in capture["recipes"].values() if "input_file" in row) == {
         "examples/native/geometry/points.k": 4, "examples/native/part_sets/panels.k": 5,
         "examples/native/quality/shells.k": 4, "examples/native/macro_pick/plate.k": 2,
     }
-    review = json.loads((HERE.parent / "a08-413-source-review/sources.json").read_bytes())
+    review = json.loads((folder.parent / "a08-413-source-review/sources.json").read_bytes())
     assert set(review["reviewed_files"]) <= bindings.keys()
     required = {"src/ls_prepost_mcp/" + name for name in (
         "engine/batch.py", "engine/desktop.py", "engine/windows_job.py", "engine/processes.py",
@@ -75,9 +113,9 @@ def test_replay_sources_cover_dispatch_engines_inputs_and_assertions():
         "script_tools.py", "runner.py", "service.py", "native/versions.py", "compact_server.py",
     )}
     assert required | {"tools/native_regression.py", "tests/conftest.py"} <= bindings.keys()
-    assert sorted(contact_check.FAMILIES) == DATA["contact_families"]
+    assert sorted(contact_check.FAMILIES) == capture["contact_families"]
     assert not set(CASES).intersection(contact_check.FAMILIES)
-    for path, expected in bindings.items():
+    for path, expected in LATEST["active_lf"].items():
         assert digest((ROOT / path).read_bytes()) == expected, path
 
     def git(*args, data=None):
@@ -85,8 +123,9 @@ def test_replay_sources_cover_dispatch_engines_inputs_and_assertions():
 
     if git("rev-parse", "--is-shallow-repository").strip() == b"true":
         pytest.skip("Original Git objects require complete history")
-    assert git("rev-parse", HEAD + "^{tree}").decode().strip() == DATA["review_tree"]
-    request = "".join(f"{HEAD}:{name}\n" for name in bindings).encode()
+    head = capture["review_source"]
+    assert git("rev-parse", head + "^{tree}").decode().strip() == capture["review_tree"]
+    request = "".join(f"{head}:{name}\n" for name in bindings).encode()
     stream = io.BytesIO(git("cat-file", "--batch", data=request))
     for name, expected in bindings.items():
         _, kind, size = stream.readline().split()
@@ -95,12 +134,14 @@ def test_replay_sources_cover_dispatch_engines_inputs_and_assertions():
     assert not stream.read()
 
 
-def test_all_jobs_are_new_serial_and_counted_once():
-    jobs = [job for case in CASES.values() for job in case["runs"]]
+@CAPTURES
+def test_all_jobs_are_new_serial_and_counted_once(capture, folder):
+    assert len(capture["recipes"]) == 30 and (folder / "report.md").is_file()
+    jobs = [job for case in capture["recipes"].values() for job in case["runs"]]
     assert Counter((job["mode"], job["status"]) for job in jobs) == {
         ("c", "succeeded"): 30, ("c", "failed"): 25, ("runc", "succeeded"): 23, ("runc", "failed"): 23,
     }
-    opened = [case["reopen"] for case in CASES.values() if "reopen" in case]
+    opened = [case["reopen"] for case in capture["recipes"].values() if "reopen" in case]
     assert len(opened) == 2
     history = HISTORY["recipes"].values()
     previous = {job["job"] for case in history for job in case["runs"]}
@@ -108,6 +149,10 @@ def test_all_jobs_are_new_serial_and_counted_once():
     previous.update(job["job"] for job in HISTORY["excluded"])
     ids = {job["job"] for job in jobs + opened}
     assert len(previous) == 125 and ids.isdisjoint(previous)
+    if capture is LATEST:
+        earlier = {j["job"] for row in CASES.values() for j in row["runs"]}
+        earlier.update(row["reopen"]["job"] for row in CASES.values() if "reopen" in row)
+        assert len(earlier) == 103 and ids.isdisjoint(earlier)
     assert len(ids) == 103 and all(re.fullmatch(r"[a-f0-9]{32}", key) for key in ids)
     periods = []
     for job in jobs + opened:
@@ -118,17 +163,18 @@ def test_all_jobs_are_new_serial_and_counted_once():
         periods.append((start, end))
     periods.sort()
     assert all(earlier[1] <= later[0] for earlier, later in zip(periods, periods[1:]))
-    assert sum(len(c["csv_rows"]) for c in CASES.values()) == 27
-    assert sum(sum(c["csv_rows"].values()) for c in CASES.values()) == 90
+    assert sum(len(c["csv_rows"]) for c in capture["recipes"].values()) == 27
+    assert sum(sum(c["csv_rows"].values()) for c in capture["recipes"].values()) == 90
 
 
+@CAPTURES
 @pytest.mark.parametrize("name", sorted(CASES))
-def test_clean_replay_uses_the_same_assertions_parameters_and_domain_outputs(name):
-    case = CASES[name]
+def test_clean_replay_uses_the_same_assertions_parameters_and_domain_outputs(capture, folder, name):
+    case = capture["recipes"][name]
     old = HISTORY["recipes"][name]
     definition = recipes.ROOT / name / "recipe.yaml"
     spec, *_ = recipes.load_recipe(definition)
-    assert spec.id == name and spec.task_id == "A08" and DATA["version"] in spec.versions_verified
+    assert spec.id == name and spec.task_id == "A08" and capture["version"] in spec.versions_verified
     assert case["case"] == old["case"] == spec.l2_case and spec.l2_case.endswith(f"[{name}]")
     for key in ("counts", "csv_rows"):
         assert case[key] == old[key]
@@ -142,7 +188,7 @@ def test_clean_replay_uses_the_same_assertions_parameters_and_domain_outputs(nam
     for kind, path in (("definition", definition), ("driver", ROOT / spec.l2_case.split("::")[0]),
                        ("template", definition.parent / spec.template)):
         raw = path.read_bytes().replace(b"\r\n", b"\n")
-        expected = DATA["active_lf"][path.relative_to(ROOT).as_posix()]
+        expected = capture["active_lf"][path.relative_to(ROOT).as_posix()]
         assert case[kind + "_lf"] == old[kind + "_lf"] == digest(raw) == expected
         assert case[kind + "_original"] in (expected, hashlib.sha256(raw.replace(b"\n", b"\r\n")).hexdigest())
 
@@ -167,7 +213,7 @@ def test_clean_replay_uses_the_same_assertions_parameters_and_domain_outputs(nam
         assert case["reopen"]["counts"] == case["counts"]
         assert list(case["runs"][0]["artifacts"].values()) == [case["reopen"]["input_sha256"]]
 
-    lines = (HERE / "report.md").read_text(encoding="utf8").splitlines()
+    lines = (folder / "report.md").read_text(encoding="utf8").splitlines()
     line, = [s for s in lines if s.startswith("| `" + name + "` |")]
     assert case["runs"][0]["job"][:8] in line and case["case"].split("::")[0] in line
     assert all(output.name in line for output in spec.outputs)

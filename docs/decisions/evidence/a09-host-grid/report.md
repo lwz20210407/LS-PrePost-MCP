@@ -1,6 +1,6 @@
 # A09 两个主机工作线程的 50 行中断恢复
 
-`run_sweep` 在提交 `e4a759614b7c245a4ab585e2f3783d4b28644208` 上使用 `keyword` 后端，设置 `workers=2`。四次独立 MCP stdio 进程按顺序处理同一个父作业。[原始参数表](../a09-serial-grid/observations.json)和公开 Example 14 模型与[上次 4.14 串行原生实测](../a09-serial-grid/report.md)相同。本轮未启动 LS-PrePost 或求解器，主机线程数不能用来证明原生并发。
+`run_sweep` 在提交 `565bf203fb9d52a31c2a74469a995b75749d2b52` 上使用 `keyword` 后端，设置 `workers=2`。四次独立 MCP stdio 进程按顺序处理同一个父作业。[原始参数表](../a09-serial-grid/observations.json)和公开 Example 14 模型与[上次 4.14 串行原生实测](../a09-serial-grid/report.md)相同。本轮未启动 LS-PrePost 或求解器，主机线程数不能用来证明原生并发。
 
 | 阶段 | 客户端 | 退出码 | 已生成文件与断点 |
 | --- | --- | ---: | --- |
@@ -14,3 +14,7 @@
 [本次汇总](summary.csv)按输入次序保留同点反例，因此总体状态为 `partial`。独立复读原始网格的 324 个节点坐标，检查 49 个有效节点对的三项有符号分量及距离。196 个值均与主机输出一致，对照 4.14 原生串行结果最大绝对差小于 4.328 × 10⁻¹⁰。单位沿用模型。[距离图](../a09-serial-grid/distance.svg)与本次生成的 SVG 在统一换行后字节相同，失败行处断开。
 
 运行 `python -m pytest -q tests/test_sweep_host_grid.py tests/test_a09_publication_evidence.py tests/test_sweep_process_recovery.py` 可复查来源、原始参数、四阶段断点和既有损坏反例。
+
+## 两次独立恢复的对照
+
+[上一轮](discovery-before-report.md)和本轮分别使用独立父作业，24 份源码中只有配方检索模块发生变化。[旧表](discovery-before-summary.csv)和[新表](summary.csv)的计划摘要不同。剔除这一列后，50 行中的参数、状态、位移、距离、输出位置和内容摘要逐项相同。两轮都仅运行主机后端。

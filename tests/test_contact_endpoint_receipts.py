@@ -14,6 +14,7 @@ from ls_prepost_mcp.automation.recipes import ROOT, load_recipe
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.script_parameters import render_cfile
 from ls_prepost_mcp.service import Service
+from tests.recipe_replay_identity import check_discovery_delta
 
 PROJECT = Path(__file__).resolve().parents[1]
 REPORT = "docs/decisions/evidence/p06-contact-endpoints/report.md"
@@ -110,7 +111,10 @@ def check_replay_source(original):
     assert {k for k in files if files[k] != original[k]} == set(updated) | promoted | {DRIVER}
     for name, info in files.items():
         path = PROJECT / name
-        assert sha(lf(path)) == info["sha256_lf"]
+        if name == "src/ls_prepost_mcp/automation/recipes.py":
+            check_discovery_delta(name, info["sha256_lf"], "697188c77e727eee002844d48a96843b3463853b")
+        else:
+            assert sha(lf(path)) == info["sha256_lf"]
         if name in updated:
             assert original[name]["sha256_lf"] == updated[name]
         elif name != DRIVER:
