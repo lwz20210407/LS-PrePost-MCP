@@ -17,6 +17,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from ._identity import exact_integer
 from .deck import KeywordDeck
 from .fields import FieldError, parse_number
 from .geometry import _number, nodes
@@ -209,7 +210,7 @@ def rigid_bodies(deck: KeywordDeck) -> RigidBodies:
 
 def _int(text: str) -> int:
     value = parse_number(text)
-    return int(value) if value else 0
+    return exact_integer(value, "Joint ID or node number") if value is not None else 0
 
 
 def _instances(deck: KeywordDeck, block: object, *, all_records: bool = False) -> list[tuple[dict, dict]]:
@@ -217,11 +218,12 @@ def _instances(deck: KeywordDeck, block: object, *, all_records: bool = False) -
     site = {"keyword": block.name, "file": str(block.file.path), "line": block.line_number}
     if not all_records:
         try:
-            n = {i: int(deck.get(block, f"n{i}").value or 0) for i in range(1, 7)}
+            n = {i: exact_integer(deck.get(block, f"n{i}").value or 0, f"Joint N{i}") for i in range(1, 7)}
             if "_ID" in block.name:
-                site["jid"] = deck.get(block, "jid").value
+                jid = deck.get(block, "jid").value
+                site["jid"] = exact_integer(jid, "Joint JID") if jid is not None else None
             return [(site, n)]
-        except (Unsupported, FieldError, KeyError, ValueError):
+        except (Unsupported, FieldError, KeyError, ValueError, OverflowError):
             pass
     data = [(index, line_text(line)) for index, line in enumerate(block.lines[1:], 1)
             if line_text(line).strip() and not is_comment(line)]
@@ -238,7 +240,8 @@ def _instances(deck: KeywordDeck, block: object, *, all_records: bool = False) -
         n = {i: _int(fields[i - 1]) if i - 1 < len(fields) else 0 for i in range(1, 7)}
         here = {**site, "line": block.line_number + chunk[0][0]}
         if "_ID" in block.name:
-            here["jid"] = _int(chunk[0][1][:10])
+            # A free ID may precede a comma; commas in the fixed title are not delimiters.
+            here["jid"] = _int(chunk[0][1][:10].partition(",")[0])
         found.append((here, n))
     return found
 
@@ -254,6 +257,23 @@ def joint_instances(deck: KeywordDeck, block: object) -> list[tuple[dict, dict]]
     return _instances(deck, block, all_records=True)
 
 
+def existing_joint_ids(deck: KeywordDeck) -> set[int]:
+    """Read existing joint labels before allocation, including repeated ID cards."""
+    found = set()
+    for block in deck.iter_blocks():
+        kind = joint_kind(block.name)
+        if not kind or "_ID" not in block.name:
+            continue
+        try:
+            if kind in RULES:
+                found.update(site["jid"] for site, _ in _instances(deck, block) if site["jid"] is not None)
+            else:
+                found.add(exact_integer(deck.get(block, "jid").value, "Joint JID"))
+        except (Unsupported, FieldError, KeyError, ValueError, OverflowError) as error:
+            raise FieldError(f"Cannot verify existing joint IDs at {block.name} line {block.line_number}: {error}") from error
+    return found
+
+
 def check_joints(deck: KeywordDeck) -> dict:
     """Findings for every node-based *CONSTRAINED_JOINT: errors, warnings, unverified and a summary."""
     bodies = rigid_bodies(deck)
@@ -264,6 +284,7 @@ def check_joints(deck: KeywordDeck) -> dict:
     out: dict = {"joints": [], "errors": [], "warnings": [], "unverified": [{"reason": f"node block not read: {s}"}
                                                                             for s in skipped], "not_checked": []}
     pairs: dict[frozenset, list[tuple[str, np.ndarray | None, dict]]] = {}
+    seen: dict[int, dict] = {}
     lagrange = uses_lagrange(deck)
     for block in deck.iter_blocks():
         kind = joint_kind(block.name)
@@ -280,6 +301,13 @@ def check_joints(deck: KeywordDeck) -> dict:
                                       "reason": str(error)})
             continue
         for site, n in instances:
+            jid = site.get("jid")
+            if jid:
+                if jid in seen:
+                    out["errors"].append({**site, "kind": "duplicate_joint_id", "first": seen[jid],
+                                          "message": f"Joint ID {jid} is defined more than once"})
+                else:
+                    seen[jid] = site
             _check_one(kind, site, n, bodies, position, size, out, pairs)
             if kind == "ROTATIONAL_MOTOR" and not lagrange:
                 out["warnings"].append({**site, "kind": "motor_penalty_lag", "message": MOTOR_LAG})
@@ -438,5 +466,5 @@ def _overconstrained(pairs: dict, position: dict) -> list[dict]:
     return found
 
 
-__all__ = ["FREE", "MOTOR_LAG", "RULES", "RigidBodies", "check_joints", "joint_instances", "joint_kind", "node_set_blocks",
-           "rigid_bodies", "uses_lagrange"]
+__all__ = ["FREE", "MOTOR_LAG", "RULES", "RigidBodies", "check_joints", "existing_joint_ids", "joint_instances",
+           "joint_kind", "node_set_blocks", "rigid_bodies", "uses_lagrange"]
