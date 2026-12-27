@@ -47,7 +47,7 @@
 </tr>
 </table>
 
-[整车模型来源](#vehicles)　·　[装配与部件检查](#pre)　·　[按模型批量导图](#native)
+[整车模型来源](#vehicles)　·　[双叶桥网格编辑](#pre)　·　[按模型批量导图](#native)
 
 <a id="mesh"></a>
 
@@ -137,7 +137,7 @@ Part 10 的最大合位移约为 **4.02621**，位于节点 **101316**。Part 20
 
 </details>
 
-[↑ 回到顶部](#top)　·　[用自己的文件试一试](#mcp)
+[↑ 回到顶部](#top)　·　[接入 AI 助手](#mcp)
 
 <a id="features"></a>
 
@@ -177,11 +177,61 @@ LS-PrePost-MCP 是一套面向 LS-DYNA 的本地前后处理工具。通过 [MCP
 
 ## 🎬 3. 操作实例
 
-[从 K 文件按几何位置建集](#pre)　·　[从结果文件定位单元和导出曲线](#post)　·　[把命令整理成配方](#native)
+[转动桥叶并核对网格](#pre)　·　[按位置建集](#sets-demo)　·　[对比梁网测点位移](#post)　·　[把命令整理成配方](#native)
 
 <a id="pre"></a>
 
-### 3.1 前处理 · 按几何位置建立节点集
+### 3.1 前处理 · 将两扇桥叶分别抬起 55°
+
+> 让左右桥叶绕各自的铰轴向上转动 55°。桥塔、引桥和基础保持原位。每一步另存一份 K 文件，检查单元连接和两端的净距。
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top"><a href="docs/images/gallery/bascule-closed.png"><img src="docs/images/gallery/bascule-closed.png" width="100%" alt="① 闭合 · 两个桥端测点相距 0.28 m"></a><br><sub>① 闭合 · 两个桥端测点相距 0.28 m</sub></td>
+<td width="33%" align="center" valign="top"><a href="docs/images/gallery/bascule-west.png"><img src="docs/images/gallery/bascule-west.png" width="100%" alt="② 红色桥叶绕铰轴抬起 55°"></a><br><sub>② 红色桥叶绕铰轴抬起 55°</sub></td>
+<td width="33%" align="center" valign="top"><a href="docs/images/gallery/bascule-open.png"><img src="docs/images/gallery/bascule-open.png" width="100%" alt="③ 蓝色桥叶抬起 · 测点相距 22.335 m"></a><br><sub>③ 蓝色桥叶抬起 · 测点相距 22.335 m</sub></td>
+</tr>
+</table>
+
+这座自建双叶桥包含 **71,800 个节点、34,444 个六面体单元和 14 个部件**。用 `mesh_ops` 依次转动 Part 1 和 Part 2，再用 `check_model` 检查副本。三份 K 文件分别在 LS-PrePost 中重开，视角一致。
+
+| 核对项 | 编辑前 | 双叶展开后 |
+|---|---:|---:|
+| 桥端节点 832、3485 的高度 | 1.000 m | 22.183 m |
+| 两个桥端节点的间距 | 0.280 m | 22.335 m |
+| 两扇桥叶沿 X 方向的最小间隙 | 0.280 m | 19.844 m |
+| 悬空引用、重复定义 | 0、0 | 0、0 |
+
+每扇桥叶选中 2,684 个节点，其中 17 个在铰轴上。两次编辑共改变 5,334 个节点的坐标。其余 66,466 个节点以及全部单元连接保持不变。这是几何编辑，桥叶角度由用户指定。
+
+<details>
+<summary><b>展开查看两次 mesh_ops 的参数和检查结果</b></summary>
+
+两次调用都只传入一项 `operations`。第一次的 `model` 指向闭合桥的 K 文件，第二次使用第一次返回的 `data.main`。以下参数对应这座示例桥，长度单位为米。
+
+| 操作 | Part | 旋转轴方向 | 轴上一点 | 转角 |
+|---|---:|---|---|---:|
+| 第一次 | 1 | `[0, 1, 0]` | `[-26, 0, 1]` | −55° |
+| 第二次 | 2 | `[0, 1, 0]` | `[26, 0, 1]` | +55° |
+
+```json
+{
+  "model": "closed.k",
+  "operations": [{
+    "op": "transform_nodes",
+    "selector": {"entity_type": "node", "predicate": {"kind": "parts", "ids": [1]}},
+    "rotate": {"axis": [0, 1, 0], "center": [-26, 0, 1], "angle_deg": -55}
+  }]
+}
+```
+
+每次写出后，独立按绕轴旋转公式复算选中节点的坐标，逐行比较其余 69,116 个节点。双叶展开后，检查器提示 16 个节点的 X 坐标存在舍入差异。实测最大坐标误差为 `5.01 × 10⁻¹³ m`，保留原始输出，未执行坐标清理。
+
+</details>
+
+<a id="sets-demo"></a>
+
+#### 按几何位置建立节点集
 
 机身上有多道环框，隧道里有多环管片。只按坐标选点，很容易把相邻部件的节点一并选中。先用 `model_info` 查清部件编号，再限定选点范围。
 
@@ -226,7 +276,59 @@ LS-PrePost-MCP 是一套面向 LS-DYNA 的本地前后处理工具。通过 [MCP
 
 <a id="post"></a>
 
-### 3.2 后处理 · 提取场量与时程
+### 3.2 后处理 · 球体冲击梁网，三个测点的位移有多大？
+
+> 打开球体冲击梁网的结果文件。沿着梁网中心线选三个节点，把所有状态的 Z 向位移画在同一张图上，再核对末态的读数。
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top"><a href="docs/images/gallery/beam-grid-start.png"><img src="docs/images/gallery/beam-grid-start.png" width="100%" alt="第 1 态 · 球体与梁网的初始位置"></a><br><sub>第 1 态 · 球体与梁网的初始位置</sub></td>
+<td width="33%" align="center" valign="top"><a href="docs/images/gallery/beam-grid-middle.png"><img src="docs/images/gallery/beam-grid-middle.png" width="100%" alt="第 6 态 · 网心下移 47.254"></a><br><sub>第 6 态 · 网心下移 47.254</sub></td>
+<td width="33%" align="center" valign="top"><a href="docs/images/gallery/beam-grid-end.png"><img src="docs/images/gallery/beam-grid-end.png" width="100%" alt="第 12 态 · 网心下移 81.990"></a><br><sub>第 12 态 · 网心下移 81.990</sub></td>
+</tr>
+</table>
+
+[Ansys 公开算例](https://github.com/ansys/example-data/tree/f23145746df5a2711d5144bdcecf2bdca01bcdf4/result_files/d3plot_beam)用 544 个梁单元构成方形网格，球体由 1,512 个实体单元组成。三个测点均在梁网上，初始 Y、Z 坐标都为零。
+
+<table>
+<tr>
+<td width="100%" align="center" valign="top"><a href="docs/images/gallery/beam-grid-history.png"><img src="docs/images/gallery/beam-grid-history.png" width="100%" alt="沿 X 正向从网心向外选点 · 12 个状态，3 条 Z 向位移曲线"></a><br><sub>沿 X 正向从网心向外选点 · 12 个状态，3 条 Z 向位移曲线</sub></td>
+</tr>
+</table>
+
+| 用户节点号 | 初始 X 坐标 | 第 6 态的 Z 向位移 | 第 12 态的 Z 向位移 |
+|---:|---:|---:|---:|
+| 145 | 0 | -47.2539 | -81.9900 |
+| 213 | 75 | -18.9915 | -36.8142 |
+| 264 | 131.25 | -4.0574 | -8.6064 |
+
+三个测点中，网心节点 **145** 下移最多。第 12 态，它的下移量比节点 **213** 多 **45.1758**。两张云图显示 Z 向位移，各自的色标范围还包括球体。时间和位移沿用模型单位。
+
+<details>
+<summary><b>从 d3plot 到原生 XYPlot 的三步操作</b></summary>
+
+将 `d3plot`、`d3plot01` 和 `d3plot02` 放在同一目录。以下请求中的 `path` 指向主文件。
+
+1. 用 `extract_history` 分节点导出三个 CSV，保留文件中的原始时刻。
+2. 用 `extract_d3plot_nodal` 对同一组节点读取第 1 至 12 态的 `displacement`。按节点号、状态号和时刻，将表中 Z 分量与曲线逐点比较。
+3. 用 `render_xyplot` 读取三个 CSV 的 `time` 和 `value` 列，以节点号作为图例。
+
+```json
+{
+  "path": "d3plot",
+  "domain": "node",
+  "entity_ids": [145, 213, 264],
+  "quantity": "displacement_z",
+  "units": "as_stored",
+  "time_units": "as_stored"
+}
+```
+
+`full` 和 `compact` 两个入口各读取了 36 个样本。逐点复算各状态的 Z 坐标与初始 Z 坐标之差，与节点表、时程 CSV 一致。
+
+</details>
+
+#### 从不同的数据库读取加速度和截面力矩
 
 日常后处理常遇到三种输入。`d3plot` 保存各状态的模型与场量，`binout` 和 ASCII 文件保存已请求输出的数据库记录。拿到结果目录时，先确认实际写出了哪些量，再选取实体和分量。
 
@@ -257,7 +359,7 @@ LS-PrePost-MCP 是一套面向 LS-DYNA 的本地前后处理工具。通过 [MCP
 <p align="center">
   <a href="docs/images/impact-fringe.png"><img src="docs/images/impact-fringe.png" width="100%" alt="LS-PrePost 4.14 输出的弹丸穿板第 16 态实体等效应力云图，最大值位于单元 1722"></a>
   <br>
-  <sub>图 2　Ansys Projectile Penetrating Plate · LS-PrePost 4.14 原生云图。点击查看标题、色标和极值编号。</sub>
+  <sub>图 2　Ansys 弹丸穿板算例 · 第 16 态等效应力</sub>
 </p>
 
 **末态的最高应力出现在单元 1722。** 把这个单元的 16 个状态连成一条曲线，可以看到它在第 15 态就达到了峰值，第 16 态保持不变。
@@ -320,7 +422,7 @@ uv run --no-sync lspp probe_scl --json $request
 
 ## 🚀 4. 快速开始
 
-拿到铁路模型后，可以先列出钢轨、轨枕或轮对所在的部件，再按坐标选择节点。开始编辑前，记下原有的集合编号，给新集合留出独立编号。
+**弯轨端面有 164 个节点，哪些属于钢轨？** 在下图的曲线高架轨道模型中，端面还穿过其他构件。建集前，需把位置条件和部件条件放在一起。
 
 <table>
 <tr>
@@ -329,7 +431,11 @@ uv run --no-sync lspp probe_scl --json $request
 </tr>
 </table>
 
-以下命令使用可以直接生成的双壳板模型。两块板在 X = 0 处共边，目标是把这条边的两个节点写入集合 61。
+1. `model_info` 读出 10 个部件。轨头、轨腰、轨底分别为 Part 1、2、3。
+2. `query_entities` 先按端面选出 164 个节点，再与这三个部件的节点取交集，得到 **82 个节点**，内外两根钢轨各 41 个。
+3. `create_entities` 将结果写入节点集 **8201**。重读副本后逐一核对 82 个编号，原有节点坐标和单元连接保持不变。
+
+**从零复现建集操作**　下面的命令会生成两块在 X = 0 处共边的壳板。用这个小模型可以直接核对集合 61 中的两个节点。
 
 只需 Git、Python 3.11+ 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。以下命令在同一个 PowerShell 7.3 或更高版本终端中执行。使用自己的 K 文件时，请按模型实际位置和已有集合编号调整选区与 SID。
 
@@ -433,7 +539,7 @@ $check.data.references | Select-Object dangling, duplicates
 $before -eq (Get-FileHash -LiteralPath $model).Hash
 ```
 
-最后一行应为 `True`。查看 `$copy.data.main` 指向的新文件，核对集合 61 中的节点 23、37。[对照操作结果](#pre)
+最后一行应为 `True`。查看 `$copy.data.main` 指向的新文件，核对集合 61 中的节点 23、37。[对照操作结果](#sets-demo)
 
 <a id="mcp"></a>
 
@@ -770,7 +876,7 @@ uv run --no-sync python -m pytest -q -m 'not native'
 
 <a id="vehicles"></a>
 
-### 10.1 公开整车模型
+### 10.1 公开整车模型与引用检查
 
 图集中的 Toyota Yaris v2.g 与以下两款车型由乔治·华盛顿大学国家碰撞分析中心（National Crash Analysis Center, The George Washington University）开发。[NHTSA 车辆模型库](https://www.nhtsa.gov/crash-simulation-vehicle-models) 提供原始文件。
 
@@ -780,6 +886,14 @@ uv run --no-sync python -m pytest -q -m 'not native'
 <td width="50%" align="center" valign="top"><a href="docs/images/gallery/econoline.png"><img src="docs/images/gallery/econoline.png" width="100%" alt="Ford Econoline v0.1e · 400 个部件"></a><br><sub>Ford Econoline v0.1e · 400 个部件</sub></td>
 </tr>
 </table>
+
+对三份原始车辆文件运行开发版 `check_model(include_mesh=False)`，两个 MCP 入口给出的诊断一致。这里只检查关键字引用和运动副，未做整车网格质量评估。
+
+| 模型 | 部件数 | 运动副数 | 需要复核的内容 |
+|---|---:|---:|---|
+| Toyota Yaris v2.g | 917 | 44 | 本次检查未报告错误或警告 |
+| Chevrolet Silverado v3a | 720 | 40 | 部件集有 2 个成员引用未解析 |
+| Ford Econoline v0.1e | 400 | 60 | 2 个运动副无法确认同侧节点属于同一刚体，另有 10 条警告 |
 
 [下载 Yaris](https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/pre-2026/Yaris.tar.gz) · [下载 Silverado](https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/pre-2026/Silverado.zip) · [下载 Econoline](https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/pre-2026/Econoline_FEM_2007.zip)
 
@@ -792,6 +906,7 @@ uv run --no-sync python -m pytest -q -m 'not native'
 | 算例 | 数据文件与来源 | 本页使用的结果 |
 |---|---|---|
 | 弯曲、搭接、壳与实体、双层结构压溃 | [图集来源与数据许可](#sources) | 位移、应变、壳厚、能量与刚性墙载荷 |
+| 球体冲击梁网 | [Ansys Example Data · d3plot_beam](https://github.com/ansys/example-data/tree/f23145746df5a2711d5144bdcecf2bdca01bcdf4/result_files/d3plot_beam) | 梁网节点位移与时程 |
 | 左心室 | [Ansys PyAnsys-Heart](https://github.com/ansys/pyansys-heart/tree/24a476c3a4b5348b1ac92365c9a8c7564a45c79d/tests/heart/assets/post/main) | `d3plot` 合位移和 `binout` 能量 |
 | 头模跌落、摆锤 | [Pranav D · 头盔仿真数据](https://github.com/vsk1729/crashmetrics/tree/5c14960351a0c9242c85e3662afbb2405a27c3a8/tests/data/lsdyna/helmet) | `nodout` 加速度和 `secforc` 截面力矩 |
 | 刚性块跌落 | [K-agent · GLSTAT](https://github.com/LLK-LL/K-agent/blob/ef4235c60f0e09619b3005346e5c6a0ec13653f4/skills/lsdyna-kfile/template_build/drop_e2e_full/glstat) | 动能、内能和总能量 |
