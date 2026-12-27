@@ -36,7 +36,7 @@ from . import (
     sets,
     solver_rules,
 )
-from ._identity import exact_integer, identity_sequence
+from ._identity import exact_integer, identity_sequence, part_filter
 from .deck import Change, KeywordDeck
 from .fields import FieldError
 from .includes import identity
@@ -181,11 +181,17 @@ def _file(deck: KeywordDeck, name: str | None) -> object:
     raise FieldError(f"{name!r} is not a file of this deck")
 
 
-def _selection(edit: dict) -> dict:
-    select = dict(edit.get("select") or {})
-    if "parts" in select:
-        select["parts"] = identity_sequence(select["parts"], "Selected Part ID")
-    return select
+_TARGETS = {"ids", "select", "selector"}
+_TRANSFORMS = {"translate", "rotate", "reflect", "matrix"}
+
+
+def _target_fields(edit: dict, allowed: set[str] | None = None) -> None:
+    if len(_TARGETS.intersection(edit)) > 1:
+        raise FieldError("Choose one selection: ids, select or selector")
+    if allowed is not None:
+        unknown = set(edit) - allowed - _TARGETS - {"op"}
+        if unknown:
+            raise FieldError(f"Unknown {edit['op']} fields: {sorted(unknown)}")
 
 
 def _create_set(deck: KeywordDeck, edit: dict) -> Change:
@@ -209,6 +215,7 @@ def _create_set(deck: KeywordDeck, edit: dict) -> Change:
         return change
     if any(key in edit for key in ("ranges", "set_ids")):
         raise FieldError("ranges/set_ids require an explicit compact node-set representation")
+    _target_fields(edit, {"kind", "representation", "sid", "title", "file"})
     if "selector" in edit:
         if kind not in ("node", "shell", "solid", "part"):
             raise FieldError(f"A Selector cannot define a {kind} set; give ids or select")
@@ -216,7 +223,7 @@ def _create_set(deck: KeywordDeck, edit: dict) -> Change:
     elif "ids" in edit:
         items = edit["ids"]
     else:
-        select = _selection(edit)
+        select = part_filter(edit.get("select", {}), "Selected")
         if kind == "node":
             items = geometry.select_nodes(deck, **select).tolist()
         elif kind == "segment":
@@ -298,7 +305,7 @@ def _ids(deck: KeywordDeck, edit: dict, kind: str) -> list[int]:
         return _selected(deck, edit["selector"], entity)
     if "ids" in edit:
         return identity_sequence(edit["ids"], f"{kind} ID")
-    select = _selection(edit)
+    select = part_filter(edit.get("select", {}), "Selected")
     if not select:
         raise FieldError("Give ids or select")
     if kind == "node":
@@ -326,6 +333,18 @@ def _affine(edit: dict) -> tuple[object, object]:
 def _mesh_op(deck: KeywordDeck, edit: dict) -> dict:
     """P08 operations; each returns its own summary (changes are recorded by the deck)."""
     op = edit["op"]
+    if op in ("merge_duplicate_nodes", "unify_shell_normals"):
+        _target_fields(edit, {"tolerance"} if op == "merge_duplicate_nodes" else {"direction"})
+    elif op in ("clean_coordinates", "quantize_coordinates", "renumber"):
+        if _TARGETS.intersection(edit):
+            raise FieldError(f"{op} does not support ids, select or selector")
+    else:
+        _target_fields(edit)
+    if op in ("transform_nodes", "copy_elements", "array_elements"):
+        if len(_TRANSFORMS.intersection(edit)) > 1:
+            raise FieldError("Choose one transform: translate, rotate, reflect or matrix")
+        if "offset" in edit and "matrix" not in edit:
+            raise FieldError("offset requires matrix; use translate for a pure translation")
     if op in ("copy_elements", "array_elements", "offset_shells") and edit.get("part_id") is not None:
         edit = {**edit, "part_id": exact_integer(edit["part_id"], "Destination Part ID")}
     if op == "clean_coordinates":
@@ -341,8 +360,7 @@ def _mesh_op(deck: KeywordDeck, edit: dict) -> dict:
         matrix, offset = _affine(edit)
         return mesh.transform_nodes(deck, ids, matrix, offset)
     if op == "copy_elements":
-        matrix, offset = _affine(edit) if any(k in edit for k in ("translate", "rotate", "reflect", "matrix")) \
-            else (None, None)
+        matrix, offset = _affine(edit) if _TRANSFORMS.intersection(edit) else (None, None)
         return mesh.copy_elements(deck, edit["keyword"], _ids(deck, edit, "element"), matrix=matrix,
                                   offset=offset, part_id=edit.get("part_id"))
     if op == "array_elements":
@@ -355,10 +373,12 @@ def _mesh_op(deck: KeywordDeck, edit: dict) -> dict:
                                       part_id=edit.get("part_id"))
     if op == "renumber":
         if "mapping" in edit:
+            if {"first", "last", "start"}.intersection(edit):
+                raise FieldError("Choose a mapping or a range of IDs for renumbering")
             return renumber.renumber(deck, edit["kind"], edit["mapping"])
         return renumber.renumber_range(deck, edit["kind"], edit["first"], edit["last"], edit["start"])
     if op == "merge_duplicate_nodes":
-        ids = _ids(deck, edit, "node") if ("ids" in edit or "select" in edit or "selector" in edit) else None
+        ids = _ids(deck, edit, "node") if _TARGETS.intersection(edit) else None
         return renumber.merge_duplicate_nodes(deck, float(edit["tolerance"]), ids)
     if op == "delete_elements":
         return renumber.delete_elements(deck, edit["keyword"], _ids(deck, edit, "element"),
@@ -366,8 +386,8 @@ def _mesh_op(deck: KeywordDeck, edit: dict) -> dict:
     if op == "reverse_elements":
         return mesh.reverse_elements(deck, edit["keyword"], _ids(deck, edit, "element"))
     if op == "unify_shell_normals":
-        ids = _ids(deck, {**edit, "keyword": "*ELEMENT_SHELL"}, "element") if ("ids" in edit or "select" in edit or "selector" in edit) \
-            else None
+        ids = (_ids(deck, {**edit, "keyword": "*ELEMENT_SHELL"}, "element")
+               if _TARGETS.intersection(edit) else None)
         return mesh.unify_shell_normals(deck, ids, edit.get("direction"))
     raise FieldError(f"Unknown mesh op {op!r}")
 

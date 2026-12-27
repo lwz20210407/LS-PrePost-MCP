@@ -33,3 +33,13 @@ def identity_sequence(value: object, label: str) -> list[int]:
         return [exact_integer(item, label) for item in value]
     except TypeError as error:
         raise FieldError(f"{label} needs a sequence of integer identities") from error
+
+
+def part_filter(value: object, label: str) -> dict:
+    """Copy a geometric selection and normalize its optional Part IDs."""
+    if not isinstance(value, Mapping):
+        raise FieldError(f"{label} must be a selection mapping")
+    result = dict(value)
+    if "parts" in result:
+        result["parts"] = identity_sequence(result["parts"], f"{label} Part ID")
+    return result

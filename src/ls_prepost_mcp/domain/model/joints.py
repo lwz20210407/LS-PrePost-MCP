@@ -19,7 +19,7 @@ from __future__ import annotations
 import numpy as np
 
 from . import geometry, joint_checks, selectors, sets
-from ._identity import exact_integer
+from ._identity import exact_integer, identity_sequence, part_filter
 from .deck import KeywordDeck
 from .fields import FieldError, format_value, single_line
 from .loads import ensure_curve
@@ -107,13 +107,10 @@ def _side_nodes(deck: KeywordDeck, spec: dict, label: str) -> tuple[str, int | N
                              "deformable part that the joint should hold (nodes / select / selector)")
         return "part", pid, []
     if key == "nodes":
-        ids = [exact_integer(n, f"Side {label} node") for n in value]
+        ids = identity_sequence(value, f"Side {label} node")
     elif key == "select":
-        if not isinstance(value, dict):
-            raise FieldError(f"Side {label}: select must be a selection mapping")
-        for pid in value.get("parts") or []:
-            exact_integer(pid, f"Side {label} selected part")
-        ids = geometry.select_nodes(deck, **value).tolist()
+        select = part_filter(value, f"Side {label}: select")
+        ids = geometry.select_nodes(deck, **select).tolist()
     elif key == "selector":
         chosen = selectors.selector(value)
         if chosen.entity_type != "node":
