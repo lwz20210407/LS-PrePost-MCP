@@ -16,6 +16,36 @@ def snapshot(paths):
     return {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in paths}
 
 
+@pytest.mark.parametrize("filename,corruption", [
+    ("case.json", b"{}"),
+    ("distance.csv", b"damaged\n"),
+    ("distance.csv", b"\xff"),
+    ("distance.csv", b'"broken quoted field'),
+    ("distance.csv", b"start_id,end_id,dx,dy,dz,distance\n11,37,1,1,0\n"),
+    ("distance.csv", b"start_id,end_id,dx,dy,dz,distance\n11,37,private-value,1,0,1\n"),
+    ("distance.csv", b"start_id,end_id,dx,dy,dz,distance\n11,37,1,1,0,NaN\n"),
+])
+def test_resume_identifies_the_case_and_bad_file_before_new_dispatch(tmp_path, filename, corruption):
+    service = Service(Settings(tmp_path, allowed_roots=(MODEL.parent,)))
+    args = dict(model=str(MODEL), backend="keyword",
+                cases=[dict(id=f"N{i}", parameters=dict(start_id=11, end_id=i)) for i in (23, 37, 41)])
+    first = service.run_sweep(**args, max_cases=2)
+    root = Path(first["data"]["directory"])
+    target = root / "c01" / filename
+    original = target.read_bytes()
+    target.write_bytes(corruption)
+    frozen = snapshot(p for p in root.rglob("*") if p.is_file())
+    with pytest.raises(ValueError) as info:
+        service.run_sweep(**args, resume_job_id=first["job_id"])
+    message = str(info.value)
+    assert "N37" in message and f"c01/{filename}" in message
+    assert "private-value" not in message and str(root) not in message
+    assert not (root / "c02").exists() and snapshot(frozen) == frozen
+    target.write_bytes(original)
+    result = service.run_sweep(**args, resume_job_id=first["job_id"])
+    assert result["data"]["counts"] == {"succeeded": 3}
+
+
 @pytest.mark.parametrize("target", ["distance.csv", "case.json", "reformatted", "removed"])
 def test_changed_previously_published_case_blocks_publication_until_restored(tmp_path, monkeypatch, target):
     service = Service(Settings(tmp_path, allowed_roots=(MODEL.parent,)))
