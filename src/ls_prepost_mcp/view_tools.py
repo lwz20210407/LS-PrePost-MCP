@@ -73,7 +73,16 @@ class ViewTools(FringeTools, MovieTools):
         capture: bool = True,
         execute: bool = False,
     ) -> dict:
-        """G01: apply a standard view, projection, incremental global XYZ rotation, fit and absolute native zoom and pan. In batch, center_on fits a reference part Selector in a flattened keyword file (1–16 parts with shells or solids, parallel projection, no pan), then shows all parts again. Other parts can occlude the target. Batch prepares a cfile by default. execute=True runs it once in an isolated headless process and returns a PNG. Session uses an existing GUI without starting one. Named presets store requests bound to model and build, never a captured camera. Returns JobResult/v1."""
+        """G01: apply a standard view, projection, incremental global XYZ rotation, fit and absolute native zoom and pan.
+
+        In batch with parallel projection, fit or center_on defaults to native zoom 1. Larger zoom_scale
+        values show a wider field of view. Explicit zoom and pan can move geometry outside the image.
+        center_on fits a reference part Selector in a flattened keyword file (1–16 parts with shells or
+        solids, parallel projection, no pan), then shows all parts again. Other parts can occlude the target.
+        Batch prepares a cfile by default. execute=True runs it once in an isolated headless process and
+        returns a PNG. Session uses an existing GUI without starting one. Named presets store requests
+        bound to model and build, never a captured camera. Returns JobResult/v1.
+        """
         if context not in ("batch", "session") or type(capture) is not bool or type(execute) is not bool:
             raise ValueError("context must be batch or session; capture and execute must be Boolean")
         if context == "session" and (not session_id or model is not None or execute):
@@ -93,6 +102,10 @@ class ViewTools(FringeTools, MovieTools):
             preset_path(self._view_presets(), restore_preset_name)
             request = None
         else:
+            # In a parallel batch render ac alone can crop both ends of a wide assembly.
+            # Record the absolute scale on new requests so old presets keep their exact commands.
+            if context == "batch" and projection == "parallel" and zoom_scale is None and (fit or center_on is not None):
+                camera["zoom_scale"] = 1.0
             request = ViewRequest(fit=fit, **{k: v for k, v in camera.items() if v is not None})
             target = request.center_on
             if target is not None and (context != "batch" or file_type != "keyword" or projection != "parallel"

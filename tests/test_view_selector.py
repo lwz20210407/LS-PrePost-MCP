@@ -68,7 +68,7 @@ def test_part_selector_composes_a_single_fit_and_replays_the_same_model(batch, p
     job = JobResult.model_validate(result)
     assert job.status == "unverified" and job.stage == "preparation"
     data = result["data"]
-    assert data["commands"] == ["front", "parallel", "m 3", "ac", "pall"]
+    assert data["commands"] == ["front", "parallel", "m 3", "ac", "pall", "zoom 1"]
     assert data["content_dependent"] and data["center_part_ids"] == [3]
     assert data["native_camera_readback"] is False
     assert not data["execution"]["native_started"]
@@ -162,6 +162,97 @@ def test_batch_preset_rejects_same_size_different_large_build(batch, monkeypatch
     os.utime(binary, ns=(before.st_atime_ns, before.st_mtime_ns))
     with pytest.raises(ValueError, match="different model, session or build"):
         service.set_view(model=args["model"], restore_preset_name="buildA")
+
+
+@pytest.mark.parametrize("rotation", [None, [90., 0., 0.]])
+def test_wide_parallel_fit_records_an_absolute_scale_and_replays_it(batch, rotation):
+    service, args = batch
+    saved = service.set_view(**args, fit=True, rotation_xyz_degrees=rotation, save_preset_name="wide")
+    expected = ["front", "parallel"] + (["rotang 90", "rx"] if rotation else []) + ["ac", "zoom 1"]
+    assert saved["data"]["commands"] == expected
+    assert saved["data"]["request"]["zoom_scale"] == 1.
+    replay = service.set_view(model=args["model"], restore_preset_name="wide")
+    assert replay["data"]["commands"] == expected
+    assert saved["data"]["execution"]["prepared_sha256"] == replay["data"]["execution"]["prepared_sha256"]
+
+
+def test_original_parallel_preset_replays_without_injecting_a_new_scale(batch, monkeypatch):
+    import hashlib
+
+    from ls_prepost_mcp.view_state import PresetBinding, ViewRequest, save_preset
+
+    service, args = batch
+
+    def offline(settings):
+        raise ValueError("No binary for this preparation")
+
+    monkeypatch.setattr(Settings, "native_executable", offline)
+    model = Path(args["model"])
+    request = ViewRequest(view="front", projection="parallel", fit=True)
+    binding = PresetBinding(context="batch", model_kind="keyword",
+                            model_sha256=hashlib.sha256(model.read_bytes()).hexdigest())
+    path, _ = save_preset(service._view_presets(), "legacy", request, binding, "2026-11-01T00:00:00Z")
+    before = path.read_bytes()
+    replay = service.set_view(model=str(model), restore_preset_name="legacy")
+    assert replay["data"]["commands"] == ["front", "parallel", "ac"]
+    assert path.read_bytes() == before
+
+
+def test_fit_keeps_explicit_scale_and_pan_and_respects_projection(batch):
+    service, args = batch
+    for extra, suffix in [
+        (dict(fit=True, zoom_scale=.5), ["ac", "zoom 0.5"]),
+        (dict(fit=True, pan_xy=[.25, -.5]), ["ac", "zoom 1", "pan 0.25 -0.5"]),
+        (dict(fit=False), []),
+        (dict(fit=True, projection="perspective"), ["ac"]),
+    ]:
+        updated = {**args, **extra}
+        reply = service.set_view(**updated)
+        assert reply["data"]["commands"] == ["front", updated["projection"], *suffix]
+
+
+@pytest.mark.native
+def test_parallel_fit_keeps_both_distant_parts_inside_the_print_frame(pytestconfig, tmp_path):
+    import os
+
+    import numpy as np
+    from PIL import Image
+
+    from ls_prepost_mcp.view_state import compare_png_pixels
+
+    executable = pytestconfig.getoption("--native-executable")
+    if not pytestconfig.getoption("--run-native") or os.name != "nt" or not executable:
+        pytest.skip("G01 requires an opted-in Windows LS-PrePost batch executable")
+    model = tmp_path / "wide.k"
+    model.write_text(CUBES, encoding="ascii")
+    service = Service(Settings(tmp_path, Path(executable), (), 120))
+    kwargs = dict(model=str(model), execute=True)
+    saved = service.set_view(**kwargs, view="front", projection="parallel", fit=True, save_preset_name="wide")
+    replay = service.set_view(**kwargs, restore_preset_name="wide")
+    assert saved["status"] == replay["status"] == "succeeded"
+    assert saved["job_id"] != replay["job_id"]
+    first, second = (r["artifacts"][0]["path"] for r in (saved, replay))
+    assert compare_png_pixels(first, second)["identical"]
+    with Image.open(first) as im:
+        rgb = np.asarray(im.convert("RGB"))
+    height, width = rgb.shape[:2]
+    # The front view puts positive Y on the left. A 9.5-unit span contains
+    # two square faces of side 2 and 3, separated by 4.5 units of free space.
+    faces = []
+    for col in (width // 4, 3 * width // 4):
+        face = rgb[height // 2, col]
+        assert np.ptp(face) > 48
+        y, x = np.nonzero(np.all(rgb == face, axis=2))
+        x0, y0, x1, y1 = map(int, (x.min(), y.min(), x.max(), y.max()))
+        assert 0 < x0 < x1 < width - 1 and 0 < y0 < y1 < height - 1
+        assert abs(y0 + y1 + 1 - height) <= 2 and abs(x1 - x0 - y1 + y0) <= 2
+        assert len(x) == (x1 - x0 + 1) * (y1 - y0 + 1)
+        faces.append((x0, x1))
+    (left, a), (b, right) = faces
+    assert left < a < b < right and abs(left + right + 1 - width) <= 2
+    unit = (right - left + 1) / 9.5
+    for pixels, expected in ((a - left + 1, 2), (b - a - 1, 4.5), (right - b + 1, 3)):
+        assert abs(pixels - unit * expected) <= 2
 
 
 @pytest.mark.native
