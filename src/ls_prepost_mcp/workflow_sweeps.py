@@ -4,6 +4,7 @@ import csv
 import json
 import re
 
+from .automation.sweeps import RecipeSweepTools
 from .jobs import atomic_json, check_artifact, now
 from .outcomes import result_value
 from .workflow_checks import scalar
@@ -53,7 +54,7 @@ def validate_study(workflow, cases, outputs, session_id):
         )
 
 
-class WorkflowSweepTools:
+class WorkflowSweepTools(RecipeSweepTools):
     def run_workflow_sweep(
         self, path: str, cases: list[dict], outputs: dict | None = None, session_id: str | None = None
     ) -> dict:
