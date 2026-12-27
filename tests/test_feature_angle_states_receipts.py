@@ -9,7 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
 OBS = EV / "g03-feature-angle-states/observations.json"
 PAIRS = EV / "g03-result-surface/observations.json"
-DATA = json.loads(OBS.read_bytes())
+BEFORE = json.loads(OBS.read_bytes())
+REPLAY = EV / "g03-endpoint-replay"
+DATA = json.loads((REPLAY / "states.json").read_bytes())
 CASES = {r["tag"]: r for r in DATA["cases"]}
 
 
@@ -32,14 +34,29 @@ def checked_ids(group):
 def test_same_three_result_families_and_measured_code():
     assert digest(OBS) == "be467ea08109f131e4a52b02720053ee663813134a5a37e7ddb4a3e7b6cab8c3"
     assert DATA["task"] == "G03" and DATA["schema"] == 1 and DATA["native_executed"] is False
-    assert DATA["tree"] == "4c1a1245f9ef72db2c4d14eac61aeb4d3976cf49"
+    assert BEFORE["tree"] == "4c1a1245f9ef72db2c4d14eac61aeb4d3976cf49"
+    assert digest(REPLAY / "states.json") == "412689aeb58053a264e4281b3c23a0816832165079d7a8df22edfb2d6c53e914"
+    assert DATA["tree"] == "58a21f29a4443780a7f45c0491c5b4fffa0f8284"
     assert DATA["paired_manifest_sha256_lf"] == digest(PAIRS)
     prior = json.loads(PAIRS.read_bytes())
-    assert DATA["sources"] == prior["sources"] and len(DATA["sources"]) == 3
+    current = json.loads((REPLAY / "surface.json").read_bytes())
+    assert DATA["tree"] == current["tree"] and DATA["measured_source"] == current["measured_source"]
+    assert DATA["sources"] == current["sources"] == prior["sources"] and len(DATA["sources"]) == 3
+    modules, old = DATA["modules_sha256_lf"], BEFORE["modules_sha256_lf"]
+    assert modules.keys() == old.keys()
+    assert {k for k in modules if modules[k] != old[k]} == {"src/ls_prepost_mcp/entity_query.py"}
     for path, sha in DATA["modules_sha256_lf"].items():
         assert digest(ROOT / path) == sha
         if path in prior["modules_sha256_lf"]:
-            assert prior["modules_sha256_lf"][path] == sha
+            assert prior["modules_sha256_lf"][path] == old[path]
+            assert current["modules_sha256_lf"][path] == sha
+    for key in set(BEFORE) - {"modules_sha256_lf", "tree", "measured_source", "cases"}:
+        assert DATA[key] == BEFORE[key]
+    for previous, row in zip(BEFORE["cases"], DATA["cases"], strict=True):
+        assert row == dict(previous, runs=row["runs"])
+    jobs = [uid for doc in (prior, current, BEFORE, DATA) for case in doc["cases"]
+            for profile in case["runs"].values() for uid in profile.values()]
+    assert len(set(jobs)) == len(jobs) == 2 * (62 + 56)
 
 
 def test_dual_profile_histories_and_part_fields_remain_bound_to_deformed_ids():

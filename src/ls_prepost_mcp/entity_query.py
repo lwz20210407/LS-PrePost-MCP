@@ -9,9 +9,10 @@ from contextlib import ExitStack
 
 import numpy as np
 
-from .core.contracts import CheckResult, JobResult, Selector
+from .core.contracts import CheckResult, IdSelection, JobResult, NoSelection, Selector
 from .core.validation import unit_label
 from .domain.model import KeywordDeck, geometry
+from .domain.model.layouts import Unsupported
 from .domain.model.operations import inspect_loaded_deck
 from .domain.model.selectors import resolve
 from .domain.results import lasso_backend as lb
@@ -23,6 +24,7 @@ from .units import Unit
 
 FAMILIES = {"solid": ("*ELEMENT_SOLID", 8), "shell": ("*ELEMENT_SHELL", 4)}
 BEAM_SCOPE = "Plain *ELEMENT_BEAM N1/N2 endpoints only; no orientation nodes or section geometry"
+DISCRETE_SCOPE = "Plain *ELEMENT_DISCRETE N1/N2 endpoints only; no vector ID, offset or ground inference"
 
 
 def _sha(path):
@@ -70,32 +72,54 @@ def keyword_part_rows(deck, info):
     return parts
 
 
-def _beam_endpoints(deck, info, definitions, node_ids):
+def _endpoint_table(deck, info, definitions, node_ids, family):
     """Read only ordinary two-endpoint connectivity through the shared keyword layouts."""
+    keyword = "*ELEMENT_" + family.upper()
+    section_kind = "*SECTION_" + family.upper()
     rows, seen = [], set()
-    for block in deck.blocks("*ELEMENT_BEAM"):
-        if block.name != "*ELEMENT_BEAM":
-            raise ValueError("Only plain *ELEMENT_BEAM endpoint connectivity is supported")
+    for block in deck.blocks(keyword):
+        if block.name != keyword:
+            raise ValueError(f"Only plain {keyword} endpoint connectivity is supported")
         for row in deck.layout(block).rows:
             values = tuple(_uid(deck.get(block, k, row=row).value) for k in ("eid", "pid", "n1", "n2"))
             eid, pid, _, _ = values
             if None in values or eid in seen or pid not in definitions:
-                raise ValueError("Invalid beam ID, Part or endpoint")
+                raise ValueError(f"Invalid {family} ID, Part or endpoint")
             rows.append(values)
             seen.add(eid)
-    if not rows or len(rows) != info["elements"].get("*ELEMENT_BEAM"):
-        raise ValueError("Incomplete beam endpoint inventory")
+    if not rows or len(rows) != info["elements"].get(keyword):
+        raise ValueError(f"Incomplete {family} endpoint inventory")
     sections = {}
     for section in info["sections"]:
         sections.setdefault(section.get("secid"), []).append(section["keyword"].removesuffix("_TITLE"))
     for pid in {row[1] for row in rows}:
         secid = _uid(definitions[pid].get("secid"))
-        if secid is None or sections.get(secid) != ["*SECTION_BEAM"]:
-            raise ValueError("Beam Part requires a unique beam section")
+        if secid is None or sections.get(secid) != [section_kind]:
+            raise ValueError(f"{family.title()} Part requires a unique {family} section")
     table = np.asarray(rows, dtype=np.int64)
     if not np.isin(table[:, 2:], node_ids).all():
-        raise ValueError("Beam references missing endpoint node")
+        raise ValueError(f"{family.title()} references missing endpoint node")
     return table[:, 0], table[:, 1], table[:, 2:]
+
+
+def _part_node_filter(deck, predicate, tables):
+    """Keep read-only Part filters and ownership rows on the same verified connectivity.
+
+    Apply before resolving Boolean operations so a difference can also remove endpoints.
+    Mesh edits retain the selector adapter's original solid/shell scope.
+    """
+    if predicate.kind == "boolean":
+        operands = tuple(_part_node_filter(deck, sub, tables) for sub in predicate.operands)
+        return predicate.model_copy(update={"operands": operands})
+    if predicate.kind == "parts":
+        parts = predicate.ids
+    elif predicate.kind == "sets" and predicate.set_type == "part":
+        parts = resolve(deck, Selector(entity_type="part", predicate=predicate))
+    else:
+        return predicate
+    used = np.concatenate([conn[np.isin(pids, parts)].ravel() for _, pids, conn in tables.values()])
+    ids = np.unique(used[used > 0]).tolist()
+    return IdSelection(ids=tuple(ids)) if ids else NoSelection()
 
 
 def _binary_tables(arrays, node_ids, parts):
@@ -265,19 +289,31 @@ def query_entities(service, path, selector, source_kind, state, quantity, units,
                 shell_conn, triangular_shells = geometry._shell_corners(shell_conn)
                 tables["shell"] = shell_ids, shell_parts, shell_conn
                 definitions = {int(row["pid"]): row for row in keyword_part_rows(deck, info)}
-                if kind == "part" and "*ELEMENT_BEAM" in info["summary"]["keywords"]:
-                    tables["beam"] = _beam_endpoints(deck, info, definitions, node_ids)
+                omitted = {
+                    name for name in info["summary"]["keywords"]
+                    if name.startswith("*ELEMENT_") and not name.startswith(("*ELEMENT_SOLID", "*ELEMENT_SHELL"))
+                }
+                if kind in ("node", "part"):
+                    for family in ("beam", "discrete"):
+                        keyword = "*ELEMENT_" + family.upper()
+                        if keyword not in omitted:
+                            continue
+                        try:
+                            tables[family] = _endpoint_table(deck, info, definitions, node_ids, family)
+                        except (ValueError, KeyError, Unsupported, OverflowError) as error:
+                            if kind == "part" and family == "beam":
+                                raise
+                            warnings.add(f"{keyword} endpoints unverified: {error}")
+                        else:
+                            omitted.remove(keyword)
                 parts = np.asarray(sorted(definitions), dtype=np.int64)
-                selected = resolve(deck, chosen)
+                selection = chosen
+                if kind == "node" and ("beam" in tables or "discrete" in tables):
+                    predicate = _part_node_filter(deck, chosen.predicate, tables)
+                    selection = chosen.model_copy(update={"predicate": predicate})
+                selected = resolve(deck, selection)
                 warnings.update(deck.warnings)
-                if any(
-                    not (
-                        name.startswith("*ELEMENT_SOLID")
-                        or name.startswith("*ELEMENT_SHELL")
-                        or (name == "*ELEMENT_BEAM" and "beam" in tables)
-                    )
-                    for name in info["elements"]
-                ):
+                if omitted:
                     warnings.add("Ownership/bounds omit unsupported element connectivity")
                 arrays = None
             else:
@@ -425,6 +461,10 @@ def query_entities(service, path, selector, source_kind, state, quantity, units,
                 data["beam_scope"] = "D3plot N1/N2 endpoints only; orientation and auxiliary slots excluded"
         if source_kind == "keyword" and "beam" in tables:
             data["beam_scope"] = BEAM_SCOPE
+        if source_kind == "keyword" and "discrete" in tables:
+            data["discrete_scope"] = DISCRETE_SCOPE
+        if source_kind == "keyword" and omitted:
+            data["omitted_element_keywords"] = sorted(omitted)
         checks = [
             CheckResult(name="input_bytes_unchanged", status="passed"),
             CheckResult(name="requested_properties", status="missing" if warnings else "passed"),

@@ -113,12 +113,15 @@ class FieldMetricsTools:
           Requires explicit units. stored_point selects an explicit 1-based stored point without averaging;
           multiple shell/tshell points require it; solids may omit it for a reported point mean.
           It is not a shell top/mid/bottom label. Scalar quantities use the same explicit point.
-          native_check=true independently checks up to 1000 returned entities against native SCL;
+          native_check=true independently checks all returned entities against native SCL in serial
+          batches of up to 1000. The combined limits are 100000 IDs, 1000 staged files and 2 GiB of
+          staged inputs. Multi-batch jobs need direct execution and publish only after all checks pass.
           means require one stored point, explicit points require numerical agreement with the native selector.
           native_sampling is the independent native mid/inner/outer or numbered selector; it is never
           inferred from stored_point. A numerical mismatch fails rather than changing either selection.
           For shell stress, stored_point="auto" with native_check=true and native_sampling mid (default),
           inner or outer requires exactly one matching point across all six components of every live ID.
+          Each batch and the complete selection must identify the same unique point.
           Use mask=alive and zero or one part_ids entry. No point order carries over to other frames.
           Values remain LASSO-derived, with the native validation backend reported separately.
         state is the 1-based state number (1 = first stored state); -1 or 'last' (default) is the last

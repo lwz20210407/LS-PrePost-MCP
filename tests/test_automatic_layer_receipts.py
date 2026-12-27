@@ -6,7 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
-RECEIPTS = EV / "q03-automatic-layer/observations.json"
+PRIOR = EV / "q03-automatic-layer/observations.json"
+RECEIPTS = PRIOR.with_name("observations-d23.json")
 DATA = json.loads(RECEIPTS.read_bytes())
 INPUTS = json.loads((EV / "q02-fringe-display/titles.json").read_bytes())["sources"]
 
@@ -16,10 +17,22 @@ def digest(path):
 
 
 def test_automatic_tensor_receipts_are_bound_to_reader_and_native_sampling():
-    assert digest(RECEIPTS) == "2d9777432ddbc2d06cfe8da31966d5ef84efcffad9a89c94f27de5f57bf1867b"
-    assert DATA["tree"] == "02a7f72df8c384595825eb7d9de44cc3e5f028b4"
+    assert digest(PRIOR) == "2d9777432ddbc2d06cfe8da31966d5ef84efcffad9a89c94f27de5f57bf1867b"
+    assert DATA["prior_receipts_sha256_lf"] == digest(PRIOR)
+    prior = json.loads(PRIOR.read_bytes())
+    assert prior["tree"] == "02a7f72df8c384595825eb7d9de44cc3e5f028b4"
+    assert digest(RECEIPTS) == "00c4481b2948156f1f4d12b86ca31a67985e2cb9f9535300a2ea4ee0c449af07"
+    assert DATA["head"] == "76a39ca33175919c4687caa6ad59f5d7af8fdf6f"
+    assert DATA["tree"] == "adbb19e41120596e44ecde9ebf22973791783bca"
+    assert DATA["source_snapshot_sha256"] == "661546d1b1a26d7c31dd4fd0714c3be929608a397f340b525e379f302bf44638"
+    assert DATA["source_files"] == 1085
+    for old, current in zip(prior["runs"], DATA["runs"], strict=True):
+        assert old.keys() == current.keys()
+        assert {k for k in old if old[k] != current[k]} == {"job", "native_job"}
+    assert len({r[k] for results in (prior, DATA) for r in results["runs"] for k in ("job", "native_job")}) == 24
     assert DATA["modules_sha256_lf"].keys() == {
         "field_metrics_tools.py", "tensor_field.py", "fringe_sampling.py",
+        "tensor_batches.py", "tensor_batch_shell.py",
         "domain/results/lasso_backend.py", "domain/results/export.py",
     }
     for rel, value in DATA["modules_sha256_lf"].items():

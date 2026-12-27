@@ -1,0 +1,388 @@
+{
+  "schema": 1,
+  "baseline_sha256_lf": "9dacde4b9be592f0d5d317311f4c74071b1f53481caf71cbfe0d8631f48779e4",
+  "original_head": "96193f8e751803798e18cda395880a4608af084b",
+  "head": "a4f39922f9941ded1c950ecef9f7f10bb503c3af",
+  "tree": "0af9ed8c95a50739616dd7764bd89f04b687660f",
+  "snapshot": "803b932f85bd4f3d83ddb7313119a23c33d9ec3baa1451f129ac7934c703f1e4",
+  "source_files": 1077,
+  "dirty": false,
+  "drivers": {
+    "queryvehicles_mcp.py": "85d9ede03c5a8b6ef6656231d4c89957aa821e0df9e468c9cf2a1c6e1411ddcf",
+    "rigid_econoline.py": "22b29d4f7926220961c5f026447440699874a56adc2d262e134aaefb5b17a4b8",
+    "run.py": "a7e17d8675db27555d4ada747f3bad7d070c9c81e666f631028cb8b6e6dd1877",
+    "vehicles_mcp.py": "afe8afdf68cc0531e0140c314bfe2497d7ecc3f5756214234998875d2c37d046",
+    "vehicle_query.py": "dba972b1277a4473df124a7c7e965d4c76664e6cdcf0057df132115076253699",
+    "vehicle_rank.py": "0f60e4db738e703be7f1715202abe400bbe7394097715739c66c98695419584e",
+    "vehicle_read.py": "e4f19a58e4bf553f7190686517598b00daa620c7911d4534eb1dbfc961220d36",
+    "vehicle_review.py": "439768008310d9e0363ec3d708ab57c49b01c44380c1ecdf3fa9dfbe4375df4e"
+  },
+  "auditor": "16f30fb72240cb3e2d171c09a651328760fd72c1f027385fc726418796dc0931",
+  "native_executed": false,
+  "solver_executed": false,
+  "include_mesh": false,
+  "mode": "combined",
+  "cases": {
+    "econoline": {
+      "checked_sha256": "c499aaece505203ea0895ca21044fd9c52e139e8033d78164aa92987354a56de",
+      "source_match": true,
+      "p12": {
+        "components": 400,
+        "counts": {
+          "*ELEMENT_SOLID": 15952,
+          "*ELEMENT_SHELL": 278523,
+          "*ELEMENT_BEAM": 2,
+          "*ELEMENT_DISCRETE": 6,
+          "*NODE": 295497
+        },
+        "joints": {
+          "SPHERICAL": 28,
+          "REVOLUTE": 28,
+          "UNIVERSAL": 4
+        },
+        "validated_owners": 58,
+        "split_both_sides": 2,
+        "primary_side_errors": 2,
+        "same_body": 2,
+        "nonperpendicular_universal": 4,
+        "all_warnings": 10,
+        "overconstraint_warnings": 4,
+        "node_pairs": 88,
+        "max_pair_separation": 6.157456366761752e-05,
+        "identity_sha256": "f2f17d9f508e008f9a71d3cc5f27b003e83c515bfd064e91a309663bd3cff6b9",
+        "summary_length": 50,
+        "supplemental_record_sha256": "615ba451e59a2bd2403b31cd5d68e432177468dfe69b7fe0cc2f38502ef674a4",
+        "dangling_part_references": 0,
+        "topology_ok": false,
+        "runs": {
+          "full": {
+            "response_sha256": "6b25ffafde93d4d657de9f7db0fb5d95ac43ff4cccde8c358478bcdcd2ee3dd9",
+            "request_sha256": "312040a1031515d8291e7a9c42b1d0a4f9c32c51b7fd0dc48bd9efc7cdc1a9cc",
+            "schema_sha256": "0e24a0b5156765c1bf6d5e3e4820cf35870f0c4f53bbc8dda5898835b3bb25ad",
+            "elapsed_seconds": 17.406
+          },
+          "compact": {
+            "response_sha256": "6b25ffafde93d4d657de9f7db0fb5d95ac43ff4cccde8c358478bcdcd2ee3dd9",
+            "request_sha256": "9ba0b3a35787b10a83879dfcd1d33e9de6598642e18570250da895b85a5e01a2",
+            "schema_sha256": "fb550df5e44590c2887c80ce30b885edf083d8a54f77a99541e6c3a890933c0f",
+            "elapsed_seconds": 14.156
+          }
+        },
+        "constraints": [
+          {
+            "joints": [
+              "REVOLUTE",
+              "REVOLUTE"
+            ],
+            "rows": 10,
+            "rank": 5,
+            "warned": false,
+            "groups": 13
+          },
+          {
+            "joints": [
+              "SPHERICAL",
+              "SPHERICAL"
+            ],
+            "rows": 6,
+            "rank": 3,
+            "warned": false,
+            "groups": 9
+          },
+          {
+            "joints": [
+              "SPHERICAL",
+              "SPHERICAL",
+              "SPHERICAL",
+              "SPHERICAL"
+            ],
+            "rows": 12,
+            "rank": 5,
+            "warned": true,
+            "groups": 2
+          },
+          {
+            "joints": [
+              "UNIVERSAL",
+              "UNIVERSAL"
+            ],
+            "rows": 8,
+            "rank": 4,
+            "warned": true,
+            "groups": 2
+          }
+        ]
+      },
+      "analysis": {
+        "positive_distinct_joint_ids": 0,
+        "split_disjoint_owners_both_sides": 2,
+        "checked_rows": 60,
+        "node_pairs": 88,
+        "axes_above_tolerance": 4,
+        "same_body": 2,
+        "kinematic_pairs": 26,
+        "rank_deficient_pairs": 26,
+        "rank_deficient_pairs_without_warning": 22,
+        "new_repeated_id_or_cross_side_warning": false
+      },
+      "g03": {
+        "anchor": 4,
+        "split": true,
+        "set_counts": {
+          "total": 12,
+          "sphere": 10,
+          "positive": 5
+        },
+        "mesh": {
+          "solid_count": 88,
+          "nodes": 160,
+          "exterior": 118,
+          "box": 10,
+          "clipped_exterior": 4,
+          "after_removal": 3
+        },
+        "selected": 12,
+        "selection_sha256": "ee507066f051afc7e19782babdb38a7d159db8d239d5af4f01b29955f9912de6",
+        "expected_rows_sha256": "243ff4d9d739b7d882d5a6f07703fa07a4b926d7133dfa252b08ed7ad13ec07d",
+        "selector_sha256": "d5b6d3ee1e4259bbe43678c8c95a49275168e51ddc6c0523f942edcb6035f873",
+        "warnings": [
+          "Ownership/bounds omit unsupported element connectivity"
+        ],
+        "runs": {
+          "full": {
+            "job_id": "c076d9b87078484e8f82d723d85b839b",
+            "manifest_sha256": "51ca18020a6444a231008b38bbf33bfbbbc292ff638dee51302d154925bc6e4a",
+            "schema_sha256": "f4734fff7ec8899d7cc56dd27433a8395202af13ee74730b90070d361c4ac776",
+            "status": "partial",
+            "elapsed_seconds": 15.016,
+            "observed_rows_sha256": "243ff4d9d739b7d882d5a6f07703fa07a4b926d7133dfa252b08ed7ad13ec07d"
+          },
+          "compact": {
+            "job_id": "8a21b4380cc54d41bef9d580d8afe078",
+            "manifest_sha256": "5bd9bc114a46adc3b631aff2e422f26bd54940aea1edd5937750fe526a00fcb1",
+            "schema_sha256": "4ee853f2ce76b0242728378e5de9c98509f800c4aeae4c283c5ddd1a8e556703",
+            "status": "partial",
+            "elapsed_seconds": 19.203,
+            "observed_rows_sha256": "243ff4d9d739b7d882d5a6f07703fa07a4b926d7133dfa252b08ed7ad13ec07d"
+          }
+        }
+      }
+    },
+    "silverado": {
+      "checked_sha256": "efdda40322a75e7d8bbb462f734644f7878b11778ad28146635b381b9e9f6597",
+      "source_match": true,
+      "p12": {
+        "components": 720,
+        "counts": {
+          "*ELEMENT_SOLID": 53289,
+          "*ELEMENT_SHELL": 906877,
+          "*ELEMENT_BEAM": 3087,
+          "*ELEMENT_DISCRETE": 34,
+          "*NODE": 979330
+        },
+        "joints": {
+          "SPHERICAL": 9,
+          "REVOLUTE": 30,
+          "CYLINDRICAL": 1
+        },
+        "validated_owners": 40,
+        "split_both_sides": 0,
+        "primary_side_errors": 0,
+        "same_body": 0,
+        "nonperpendicular_universal": 0,
+        "all_warnings": 0,
+        "overconstraint_warnings": 0,
+        "node_pairs": 71,
+        "max_pair_separation": 0.0,
+        "identity_sha256": "f3f885192e16e6892859e8fe38856b634b91fa1ec8ed15cbd7940ce15aef0029",
+        "summary_length": 40,
+        "supplemental_record_sha256": null,
+        "dangling_part_references": 2,
+        "topology_ok": false,
+        "runs": {
+          "full": {
+            "response_sha256": "19d3485cf4d2e5a308ef377531a042327eb7a4185c4da8107e826c57b5839ff8",
+            "request_sha256": "5519300055d62ea95bd407128a8eb450a264d04816f5a0b3760cb5cd508beb3c",
+            "schema_sha256": "0e24a0b5156765c1bf6d5e3e4820cf35870f0c4f53bbc8dda5898835b3bb25ad",
+            "elapsed_seconds": 33.953
+          },
+          "compact": {
+            "response_sha256": "19d3485cf4d2e5a308ef377531a042327eb7a4185c4da8107e826c57b5839ff8",
+            "request_sha256": "67690cbd92615d7a0b0c6c1400095dc2bdb962edf9eb338d1d4cacf49203929c",
+            "schema_sha256": "fb550df5e44590c2887c80ce30b885edf083d8a54f77a99541e6c3a890933c0f",
+            "elapsed_seconds": 30.0
+          }
+        },
+        "constraints": []
+      },
+      "analysis": {
+        "positive_distinct_joint_ids": 0,
+        "split_disjoint_owners_both_sides": 0,
+        "checked_rows": 40,
+        "node_pairs": 71,
+        "axes_above_tolerance": 0,
+        "same_body": 0,
+        "kinematic_pairs": 0,
+        "rank_deficient_pairs": 0,
+        "rank_deficient_pairs_without_warning": 0,
+        "new_repeated_id_or_cross_side_warning": false
+      },
+      "g03": {
+        "anchor": 4,
+        "split": false,
+        "set_counts": {
+          "total": 11,
+          "sphere": 9,
+          "positive": 4
+        },
+        "mesh": {
+          "solid_count": 8,
+          "nodes": 27,
+          "exterior": 26,
+          "box": 9,
+          "clipped_exterior": 8,
+          "after_removal": 7
+        },
+        "selected": 15,
+        "selection_sha256": "84a75a4280b1631054501cbb56801f562cc4f00d451b3f1d08c92bb0668e172c",
+        "expected_rows_sha256": "184ddfa6bb5b05d1d359ae48ffce93f78ff3125e2ac0d57ee3c6263080472edf",
+        "selector_sha256": "cd3679400196859ccdea9639423cf9205bb36f12968055342dc739100088f848",
+        "warnings": [
+          "Ownership/bounds omit unsupported element connectivity"
+        ],
+        "runs": {
+          "full": {
+            "job_id": "347a2c66965b4171b5f44fb955e5c3e2",
+            "manifest_sha256": "b3b6219f425a7645bded8ea1f9feb48a7f440d8a254113070f92c2455cbb18a4",
+            "schema_sha256": "f4734fff7ec8899d7cc56dd27433a8395202af13ee74730b90070d361c4ac776",
+            "status": "partial",
+            "elapsed_seconds": 90.703,
+            "observed_rows_sha256": "184ddfa6bb5b05d1d359ae48ffce93f78ff3125e2ac0d57ee3c6263080472edf"
+          },
+          "compact": {
+            "job_id": "4549935088574337b7568c8126f361e7",
+            "manifest_sha256": "bdaeca820feaeca58165500865053dcc8c6d144c8ece4a1a42e7903a75ede8c1",
+            "schema_sha256": "4ee853f2ce76b0242728378e5de9c98509f800c4aeae4c283c5ddd1a8e556703",
+            "status": "partial",
+            "elapsed_seconds": 83.36,
+            "observed_rows_sha256": "184ddfa6bb5b05d1d359ae48ffce93f78ff3125e2ac0d57ee3c6263080472edf"
+          }
+        }
+      }
+    },
+    "yaris": {
+      "checked_sha256": "9eb0bda9a3299a6d07d2f19f8291e05cc7bb5b05d62c718897adc0ce9619f400",
+      "source_match": true,
+      "p12": {
+        "components": 917,
+        "counts": {
+          "*ELEMENT_SOLID": 258887,
+          "*ELEMENT_SHELL": 1250424,
+          "*ELEMENT_BEAM": 4738,
+          "*ELEMENT_DISCRETE": 19,
+          "*NODE": 1480426
+        },
+        "joints": {
+          "SPHERICAL": 17,
+          "REVOLUTE": 22,
+          "TRANSLATIONAL": 4,
+          "CYLINDRICAL": 1
+        },
+        "validated_owners": 44,
+        "split_both_sides": 0,
+        "primary_side_errors": 0,
+        "same_body": 0,
+        "nonperpendicular_universal": 0,
+        "all_warnings": 0,
+        "overconstraint_warnings": 0,
+        "node_pairs": 75,
+        "max_pair_separation": 6.288950624004052e-05,
+        "identity_sha256": "00baa1e04a2c3fd65ff5d9b61078f311590ad7acbcea12f4842b01605a1e04a7",
+        "summary_length": 44,
+        "supplemental_record_sha256": null,
+        "dangling_part_references": 0,
+        "topology_ok": true,
+        "runs": {
+          "full": {
+            "response_sha256": "906fb2064ade05fb407dc50b4b307f6eb901d41285058facfcff6e3b61659d02",
+            "request_sha256": "9cce25eac235b71f928b0096b29b6cd1e36a46db93c21b7a73c7474d013fb635",
+            "schema_sha256": "0e24a0b5156765c1bf6d5e3e4820cf35870f0c4f53bbc8dda5898835b3bb25ad",
+            "elapsed_seconds": 45.266
+          },
+          "compact": {
+            "response_sha256": "906fb2064ade05fb407dc50b4b307f6eb901d41285058facfcff6e3b61659d02",
+            "request_sha256": "ba968e2b0785c8ff588d342c4154412a22bbf6589a743d8735255f1898bbe23a",
+            "schema_sha256": "fb550df5e44590c2887c80ce30b885edf083d8a54f77a99541e6c3a890933c0f",
+            "elapsed_seconds": 43.735
+          }
+        },
+        "constraints": [
+          {
+            "joints": [
+              "CYLINDRICAL",
+              "SPHERICAL"
+            ],
+            "rows": 7,
+            "rank": 5,
+            "warned": false,
+            "groups": 1
+          }
+        ]
+      },
+      "analysis": {
+        "positive_distinct_joint_ids": 44,
+        "split_disjoint_owners_both_sides": 0,
+        "checked_rows": 44,
+        "node_pairs": 75,
+        "axes_above_tolerance": 0,
+        "same_body": 0,
+        "kinematic_pairs": 1,
+        "rank_deficient_pairs": 1,
+        "rank_deficient_pairs_without_warning": 1,
+        "new_repeated_id_or_cross_side_warning": false
+      },
+      "g03": {
+        "anchor": 4,
+        "split": false,
+        "set_counts": {
+          "total": 15,
+          "sphere": 13,
+          "positive": 7
+        },
+        "mesh": {
+          "solid_count": 100,
+          "nodes": 180,
+          "exterior": 140,
+          "box": 5,
+          "clipped_exterior": 4,
+          "after_removal": 3
+        },
+        "selected": 14,
+        "selection_sha256": "80ef0cf0d38133d39b4a198ae71ba23103bfcdffca3ea1591871aca781128859",
+        "expected_rows_sha256": "7c12a4e3e5bd7434ebfc670e66cdabcf7fbd0a714adc7b0f94e4fe0eabe915cb",
+        "selector_sha256": "389687d997ba071753b503702cdbbb1a2657311562a165d3add03821ae0f2f95",
+        "warnings": [
+          "Ownership/bounds omit unsupported element connectivity"
+        ],
+        "runs": {
+          "full": {
+            "job_id": "f6b75f1821094fbcbd995bb641c840c5",
+            "manifest_sha256": "5c809c3ee513b4a4257e022519b5a8063a1f60026736f84f45636708387e8e88",
+            "schema_sha256": "f4734fff7ec8899d7cc56dd27433a8395202af13ee74730b90070d361c4ac776",
+            "status": "partial",
+            "elapsed_seconds": 126.328,
+            "observed_rows_sha256": "7c12a4e3e5bd7434ebfc670e66cdabcf7fbd0a714adc7b0f94e4fe0eabe915cb"
+          },
+          "compact": {
+            "job_id": "b1a90e076ef648f78bc8954f8dae6328",
+            "manifest_sha256": "f247c0f4d854cdf387db56453ebb236a265d5b1f6dca7bb25c065a3dd34fdb99",
+            "schema_sha256": "4ee853f2ce76b0242728378e5de9c98509f800c4aeae4c283c5ddd1a8e556703",
+            "status": "partial",
+            "elapsed_seconds": 123.031,
+            "observed_rows_sha256": "7c12a4e3e5bd7434ebfc670e66cdabcf7fbd0a714adc7b0f94e4fe0eabe915cb"
+          }
+        }
+      }
+    }
+  }
+}

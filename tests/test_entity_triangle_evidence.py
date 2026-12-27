@@ -29,22 +29,36 @@ def test_triangle_replay_preserves_original_baseline_and_clean_source():
 
 
 def test_triangle_host_record_has_current_portable_product_and_test_sources():
-    folder = DIRECTORY.parent / "g04-mesh-identity"
+    mesh = DIRECTORY.parent / "g04-mesh-identity"
+    owners = DIRECTORY.parent / "g04-endpoint-owners"
+    _check_replay(mesh, DIRECTORY, "src/ls_prepost_mcp/domain/model/operations.py",
+                  "ce81fce07c8b75bfe745ef0b769fbaea2a6fd576", 1071,
+                  "0a3252ab879a43a625939459a7797843544ebe7a38526b65b38ce1012515576a")
+    current = _check_replay(owners, mesh, "src/ls_prepost_mcp/entity_query.py",
+                            "76a39ca33175919c4687caa6ad59f5d7af8fdf6f", 1085,
+                            "661546d1b1a26d7c31dd4fd0714c3be929608a397f340b525e379f302bf44638")
+    for group in ("product_source_identity", "test_source_identity"):
+        for path, identity in current[group].items():
+            raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+            assert hashlib.sha256(raw).hexdigest() == identity["sha256_lf"], path
+
+
+def _check_replay(folder, old_folder, changed_path, commit, count, snapshot):
     evidence = json.loads((folder / "evidence.json").read_bytes())
-    history = record()
+    history = json.loads((old_folder / "evidence.json").read_bytes())
     previous, *older = evidence["historical_evidence"]
     assert older == history["historical_evidence"]
     assert previous["current"] is False and previous["actual_git_revision"] == history["actual_git_revision"]
-    assert previous["path"] == (DIRECTORY / "evidence.json").relative_to(ROOT).as_posix()
+    assert previous["path"] == (old_folder / "evidence.json").relative_to(ROOT).as_posix()
     assert previous["sha256_lf"] == hashlib.sha256(
-        (DIRECTORY / "evidence.json").read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        (old_folder / "evidence.json").read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     assert previous["report_sha256_lf"] == history["report_sha256_lf"]
     assert evidence["baseline"] == history["baseline"]
     assert not evidence["working_tree_dirty"] and not evidence["native_verified"] and not evidence["solver_verified"]
     assert evidence["status"] == "partial" and evidence["verification_level"] == "L1"
-    assert evidence["actual_git_revision"] == "ce81fce07c8b75bfe745ef0b769fbaea2a6fd576"
-    assert evidence["source_snapshot_sha256"] == "0a3252ab879a43a625939459a7797843544ebe7a38526b65b38ce1012515576a"
-    assert evidence["source_files_count"] == 1071 and evidence["native_jobs"] == 0
+    assert evidence["actual_git_revision"] == commit
+    assert evidence["source_snapshot_sha256"] == snapshot
+    assert evidence["source_files_count"] == count and evidence["native_jobs"] == 0
     assert evidence["report_sha256_lf"] == hashlib.sha256(
         (folder / "report.md").read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     for group, passed, skipped in (("clean_run", 46, 1), ("sdk_absence_simulation", 1, 30)):
@@ -59,16 +73,18 @@ def test_triangle_host_record_has_current_portable_product_and_test_sources():
         assert evidence[group]
         assert evidence[group].keys() == history[group].keys()
         changed = {p for p, r in evidence[group].items() if r["git_blob_id"] != history[group][p]["git_blob_id"]}
-        assert changed == ({"src/ls_prepost_mcp/domain/model/operations.py"} if group == "product_source_identity" else set())
+        assert changed == ({changed_path} if group == "product_source_identity" else set())
         tree = subprocess.check_output(["git", "ls-tree", "-r", evidence["actual_git_revision"], "--", *evidence[group]],
                                        text=True, cwd=ROOT, timeout=30)
         blobs = {line.split("\t", 1)[1]: line.split("\t", 1)[0].split()[2] for line in tree.splitlines()}
         assert blobs == {path: item["git_blob_id"] for path, item in evidence[group].items()}
         for path, identity in evidence[group].items():
             assert not Path(path).is_absolute() and ".." not in Path(path).parts
-            raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+            raw = subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=ROOT, timeout=30)
+            raw = raw.replace(b"\r\n", b"\n")
             assert hashlib.sha256(raw).hexdigest() == identity["sha256_lf"], path
             assert len(identity["git_blob_id"]) == 40
+    return evidence
 
 
 def test_triangle_host_record_preserves_failure_and_does_not_claim_native_acceptance():
