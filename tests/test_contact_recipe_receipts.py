@@ -3,8 +3,11 @@
 import hashlib
 import json
 import re
+import subprocess
 from datetime import datetime
 from pathlib import Path
+
+import pytest
 
 from examples.workflows.fixture_roundtrip import fixture
 from ls_prepost_mcp.automation import contact_check as contact
@@ -17,10 +20,28 @@ PROJECT = Path(__file__).resolve().parents[1]
 REPORT = "docs/decisions/evidence/p06-contact-recipes/report.md"
 ARCHIVE = (PROJECT / REPORT).with_name("recipes.json")
 VERSIONS = [f"4.{i}.0.1" for i in range(10, 15)]
+ORIGINAL = {"contact_check_nodes", "contact_check_parts"}
+# This commit contains byte-equivalent LF copies of the two original Python files.
+# It is not the dirty checkout recorded by the first native run.
+ARCHIVED_CODE = "40abab685d813671d62a8133e4c0bee7c648ec76"
+ORIGINAL_PYTHON = {
+    "src/ls_prepost_mcp/automation/contact_check.py": "d2beaa1d4f7fb27aced93d46a4ce4752a952aed0dfa36177fb01c4088a7d54b9",
+    "tests/test_contact_check_recipe.py": "1343df32e947381f1038fe263071b586ce562570fc911eb1ef7bb6202adf8fc9",
+}
 
 
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+def test_original_contact_checker_and_driver_match_archived_code():
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=PROJECT, timeout=20)
+
+    if git("rev-parse", "--is-shallow-repository").strip() == b"true":
+        pytest.skip("Original source objects require full Git history")
+    for name, digest in ORIGINAL_PYTHON.items():
+        assert sha(git("show", ARCHIVED_CODE + ":" + name).replace(b"\r\n", b"\n")) == digest
 
 
 def test_bound_source_and_verified_launch_mode(tmp_path):
@@ -30,14 +51,25 @@ def test_bound_source_and_verified_launch_mode(tmp_path):
     assert data["schema"] == 1 and data["fixture_sha256"] == sha(fixture())
     assert data["read_only"] is True and data["solver_run"] is data["repair_performed"] is False
     context = data["measured_source"]
+    assert context["actual_git_head"] == "82a17e5e5614b0d562a32cee0574d9772ae04c2a"
     assert context["git_tree"] == "d154ddb3187377f4a8ab5763c1ff3b9d3c3dd41a"
     assert context["source_file_count"] == 1026 and context["working_tree_dirty"] is True
     source = context["source_files"]
-    for name in ("src/ls_prepost_mcp/automation/contact_check.py", "tests/test_contact_check_recipe.py",
-                 *(f"src/ls_prepost_mcp/native/recipes/{r}/template.cfile" for r in contact.FAMILIES)):
+    assert {name: source[name]["sha256_lf"] for name in ORIGINAL_PYTHON} == ORIGINAL_PYTHON
+    for recipe in ORIGINAL:
+        name = f"src/ls_prepost_mcp/native/recipes/{recipe}/template.cfile"
         assert sha((PROJECT / name).read_bytes().replace(b"\r\n", b"\n")) == source[name]["sha256_lf"]
-    results = Service(Settings(tmp_path)).find_recipe(task_id="P06")
-    assert {row["reference"] for row in results} == set(contact.FAMILIES)
+    assert set(contact.FAMILIES) == ORIGINAL | {
+        "contact_check_eroding", "contact_check_part_sets", "contact_check_segment_sets"}
+    published = Service(Settings(tmp_path)).find_recipe(task_id="P06")
+    expected = set()
+    for recipe in contact.FAMILIES:
+        spec, *_ = load_recipe(ROOT / recipe / "recipe.yaml")
+        if spec.versions_verified and spec.l2_case:
+            expected.add(recipe)
+    assert len(published) == len(expected) and {row["reference"] for row in published} == expected
+    results = [row for row in published if row["reference"] in ORIGINAL]
+    assert len(results) == 2 and {row["reference"] for row in results} == ORIGINAL
     for row in results:
         assert row["tier"] == "T2" and row["versions_verified"] == VERSIONS
         assert row["execution_modes"]["c_nographics"] == dict(
@@ -51,7 +83,7 @@ def test_p06_replays_five_file_versions_each_with_gap_and_overlap():
     runs = data["runs"]
     assert len(runs) == 10
     assert {(r["file_version"], r["recipe"]) for r in runs} == {
-        (v, name) for name in contact.FAMILIES for v in VERSIONS}
+        (v, name) for name in ORIGINAL for v in VERSIONS}
     seen, times, reports, executables = set(), [], {}, {}
 
     def fresh(uid):
