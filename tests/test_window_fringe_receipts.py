@@ -27,7 +27,11 @@ def test_native_desktop_capture_and_offline_registration_reread():
     files = PROOF["module_sha256_lf"].copy()
     edge = "src/ls_prepost_mcp/fringe_window_shell.py"
     assert files[edge] == "e4dd2df2d97eac720cd48f1e3f63833532e7259f7ad20312f17c5606510344b3"
-    files[edge] = "63ee4bf33eedffb3ea84ef5400086f5f3c1a378df593dc3b1de8a294dbd9e986"
+    latest = json.loads(FILE.with_name("observations-d14.json").read_bytes())
+    assert latest["prior_sha256_lf"] == digest(FILE)
+    assert latest["module_sha256_lf"].keys() == files.keys()
+    files = latest["module_sha256_lf"]
+    assert files[edge] == "63ee4bf33eedffb3ea84ef5400086f5f3c1a378df593dc3b1de8a294dbd9e986"
     assert len(files) == 14
     for path, expected in files.items():
         assert digest(ROOT / path) == expected, path

@@ -62,7 +62,10 @@ def test_public_receipts_remain_bound_to_the_executed_files():
         "examples/workflows/shell_layer_fringe.py", "examples/workflows/tensor_sampling.py",
         "src/ls_prepost_mcp/fringe_render.py", "src/ls_prepost_mcp/domain/results/invariants.py",
     }
-    for name, sha in proof["module_sha256_lf"].items():
+    latest = json.loads(PROOF.with_name("verified-d14.json").read_bytes())
+    assert latest["prior_sha256_lf"] == lf_sha(PROOF)
+    assert latest["module_sha256_lf"].keys() == proof["module_sha256_lf"].keys()
+    for name, sha in latest["module_sha256_lf"].items():
         assert hashlib.sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == sha
 
 
