@@ -4,6 +4,8 @@ import json
 import re
 from pathlib import Path
 
+from tests.version_policy_evidence import assert_version_extension
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
 PREVIOUS = EVIDENCE / "q03-serial-tensors/observations.json"
@@ -192,8 +194,13 @@ def test_actual_scl_commands_cover_each_user_id_and_the_corresponding_native_poi
     assert proof["head"] == DATA["head"]
     assert proof["components"] == ["stress_x", "stress_y", "stress_z", "stress_xy", "stress_yz", "stress_zx"]
     assert len(proof["modules_sha256_lf"]) == 9
+    # Bind the recorded build policy and the subsequent GUI-only addition separately.
+    assert "src/ls_prepost_mcp/native/versions.py" in proof["modules_sha256_lf"]
     for name, checksum in proof["modules_sha256_lf"].items():
-        assert digest(ROOT / name) == checksum
+        if name == "src/ls_prepost_mcp/native/versions.py":
+            assert_version_extension(ROOT / name, checksum)
+        else:
+            assert digest(ROOT / name) == checksum
     scripts = {item["job"]: item for item in proof["batches"]}
     assert len(scripts) == len(proof["batches"]) == 96
     counts = dict(succeeded=0, failed=0)

@@ -7,6 +7,7 @@ import struct
 from pathlib import Path
 
 from examples.workflows import selection_visibility as workflow
+from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / "docs/decisions/evidence/g03-selection-visibility/observations.json"
@@ -65,8 +66,13 @@ def test_413_build_source_changes_and_separate_closed_sessions():
     assert {name for name in last if last[name] != current[name]} == {changed}
     assert last[changed] == "3efa073e68a257564272e73f7686794dccaa9085d073edff99eadbdee3d4e0c3"
     assert current[changed] == "03051d1097a07393307904a9e85f824e582eb59f2081cd2021da0256a797b91a"
+    # Bind the recorded build policy and the subsequent GUI-only addition separately.
+    assert "src/ls_prepost_mcp/native/versions.py" in current
     for name, token in current.items():
-        assert token == h((ROOT / name).read_bytes().replace(b"\r\n", b"\n"))
+        if name == "src/ls_prepost_mcp/native/versions.py":
+            assert_version_extension(ROOT / name, token)
+        else:
+            assert token == h((ROOT / name).read_bytes().replace(b"\r\n", b"\n"))
     assert [r["source_index"] for r in RUNS] == [0, 1, 1, 2]
     assert [r["status"] for r in RUNS] == ["failed", "passed", "failed", "passed"]
     assert [r["profile"] for r in RUNS] == ["full", "full", "compact", "compact"]

@@ -7,6 +7,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from ls_prepost_mcp.fringe_image import compare
+from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence/q09-field-movie"
@@ -118,8 +119,13 @@ def test_replayed_movies_bind_rendering_sources_and_reproduce_every_frame():
     assert fresh["source_snapshot_sha256"] == "4fe13d201ff17c7627394d750de59fbe4b58796e8fdab86a9abd84b515731937"
     modules = fresh.pop("modules_sha256_lf")
     assert len(modules) == 24
+    # Bind the recorded build policy and the subsequent GUI-only addition separately.
+    assert "native/versions.py" in modules
     for name, expected in modules.items():
-        assert digest(ROOT / "src/ls_prepost_mcp" / name) == expected, name
+        if name == "native/versions.py":
+            assert_version_extension(ROOT / "src/ls_prepost_mcp" / name, expected)
+        else:
+            assert digest(ROOT / "src/ls_prepost_mcp" / name) == expected, name
     assert fresh.keys() == DATA.keys()
     for key in DATA.keys() - {"actual_git_revision", "source_tree", "source_snapshot_sha256", "verified_builds"}:
         assert fresh[key] == DATA[key]
