@@ -6,7 +6,8 @@ from pathlib import Path
 from ls_prepost_mcp.fringe_image import compare
 
 E = Path(__file__).resolve().parents[1] / "docs/decisions/evidence"
-RECEIPT = E / "q03-serial-tensors/images.json"
+PREVIOUS = E / "q03-serial-tensors/images.json"
+RECEIPT = PREVIOUS.with_name("images-d34b.json")
 
 
 def read(path):
@@ -18,12 +19,16 @@ def digest(path):
 
 
 def test_displayed_stress_components_and_mises_follow_the_same_live_ids_and_state():
-    assert digest(RECEIPT) == "2514736cf85b93fc240de660010032dc5abacb24269f4d2a6846ac809b23c240"
+    assert digest(RECEIPT) == "61aeb81b7b83220ead186c6d5ec3efd44ef342056369189cffa0b229e61523d9"
+    assert digest(PREVIOUS) == "2514736cf85b93fc240de660010032dc5abacb24269f4d2a6846ac809b23c240"
     proof = read(RECEIPT)
-    large = read(E / "q03-serial-tensors/observations.json")
-    small = read(E / "q03-automatic-layer/observations-d23.json")
+    large = read(E / "q03-serial-tensors/observations-d34b.json")
+    small = read(E / "q03-automatic-layer/observations-d34b.json")
     assert proof["readback_head"] == large["head"] == small["head"]
     rows = proof["runs"]
+    for old, new in zip(read(PREVIOUS)["runs"], rows, strict=True):
+        assert old["tensor_job"] != new["tensor_job"]
+        assert dict(old, tensor_job=new["tensor_job"]) == new
     assert len(rows) == 10
     assert {r["group"] for r in rows} == {f"{kind}4{v}" for v in range(10, 15) for kind in ("a", "p")}
     assert len({r[k] for r in rows for k in ("render_job", "tensor_job")}) == 20
