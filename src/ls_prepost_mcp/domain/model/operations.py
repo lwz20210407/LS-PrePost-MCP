@@ -118,6 +118,15 @@ def inspect_loaded_deck(deck: KeywordDeck, include_mesh: bool = False) -> dict:
                 for pid in deck.layout(block).rows:
                     parts.append({**_site(block), "pid": pid,
                                   **_safe(deck, block, pid, ("heading", "secid", "mid", "eosid", "hgid"))})
+            elif block.name == "*PART_CONTACT":
+                # Unlike the repeatable *PART layout this card has a title and a single PID.
+                fields = _safe(deck, block, None, ("pid", "title", "secid", "mid", "eosid", "hgid"))
+                if "error" in fields:
+                    raise FieldError(fields["error"])
+                pid = exact_integer(fields.pop("pid", None), "pid")
+                if pid <= 0:
+                    raise FieldError("Expected a positive contact Part ID")
+                parts.append({**_site(block), "pid": pid, "heading": fields.pop("title", None), **fields})
             elif base.startswith("*SECTION_"):
                 sections.append({**_site(block), **_safe(deck, block, None, ("secid", "title"))})
             elif base.startswith("*MAT_") and not base.startswith("*MAT_ADD_"):
