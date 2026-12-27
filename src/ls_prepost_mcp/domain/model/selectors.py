@@ -12,8 +12,9 @@ Predicates:
 * ``box`` / ``sphere``: nodes by position, elements by centroid;
 * ``plane``: signed distance to the plane through ``origin`` along ``normal``; ``on`` keeps
   |d| <= tolerance, ``positive`` d > tolerance, ``negative`` d < -tolerance;
-* ``surface``: nodes of the exterior faces of the solid elements of ``part_ids`` (a feature
-  angle is not supported and is refused);
+* ``surface``: nodes of the exterior faces of solid elements of ``part_ids``; no seed is inferred;
+* ``feature_angle``: shells reached across shared edges from ``seed_shell_ids`` within
+  ``part_ids``, or the corner nodes of these shells;
 * ``boolean``: union / intersection / difference of resolved operands.
 """
 from __future__ import annotations
@@ -177,6 +178,10 @@ def _predicate(deck: KeywordDeck, entity: str, predicate: object) -> np.ndarray:
             raise FieldError(f"A node set does not select {entity} entities")
         return np.asarray([member for group in _set_members(deck, "node", predicate.ids).values()
                            for member in group], dtype=np.int64)
+    if kind == "feature_angle":
+        from .shell_propagation import select_keyword
+
+        return select_keyword(deck, entity, predicate)
     ids, positions, pids = _universe(deck, entity)
     if kind == "all":
         return ids

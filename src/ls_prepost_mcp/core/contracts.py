@@ -6,6 +6,7 @@ are declarations, never inferred units or implicit conversions.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from typing import Annotated, Literal, Union
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, JsonValue, model_validator
@@ -155,6 +156,36 @@ class SurfaceSelection(Contract):
         return self
 
 
+class FeatureAngleSelection(Contract):
+    """Grow from explicit Tri3/Quad4 shell IDs, within the listed Parts only.
+
+    Follow shared edges between faces whose unoriented normals differ by at
+    most feature_angle_degrees (0..180, inclusive, 1e-7 degree tolerance).
+    A limit >=90 accepts all manifold neighbors. Evaluate in the requested
+    coordinates. Return shell IDs or their incident nodes, with validity=all.
+    """
+
+    kind: Literal["feature_angle"] = "feature_angle"
+    part_ids: Ids
+    seed_shell_ids: Annotated[Ids, Field(max_length=20_000)]
+    feature_angle_degrees: Annotated[Number, Field(ge=0, le=180)]
+
+    @model_validator(mode="before")
+    @classmethod
+    def explicit_inputs(cls, value):
+        # Some keyword adapters accept coercible legacy fields. This new
+        # discriminator always requires exact integer IDs and a number.
+        if isinstance(value, Mapping):
+            for key in ("part_ids", "seed_shell_ids"):
+                ids = value.get(key)
+                if (not isinstance(ids, (list, tuple)) or not ids or any(type(v) is not int for v in ids)
+                        or len(set(ids)) != len(ids)):
+                    raise ValueError(f"Feature angle needs explicit unique integer {key}")
+            if type(value.get("feature_angle_degrees")) not in (int, float):
+                raise ValueError("Feature angle needs a numeric angle in degrees")
+        return value
+
+
 class BooleanSelection(Contract):
     kind: Literal["boolean"] = "boolean"
     operator: Literal["union", "intersection", "difference"]
@@ -180,6 +211,7 @@ SelectionPredicate = Annotated[
         SphereSelection,
         PlaneSelection,
         SurfaceSelection,
+        FeatureAngleSelection,
         BooleanSelection,
     ],
     Field(discriminator="kind"),
@@ -200,6 +232,14 @@ class Selector(Contract):
             raise ValueError("Deformed coordinates require a 1-based state; reference coordinates omit it")
         if self.entity_type == "global" and not isinstance(self.predicate, AllSelection):
             raise ValueError("Global quantities have no entity selection")
+        if self.entity_type not in ("shell", "node") or self.validity != "all":
+            pending = [self.predicate]
+            while pending:
+                item = pending.pop()
+                if isinstance(item, FeatureAngleSelection):
+                    raise ValueError("Feature angle requires shell or node selection with validity=all")
+                if isinstance(item, BooleanSelection):
+                    pending.extend(item.operands)
         return self
 
 

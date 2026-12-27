@@ -156,6 +156,14 @@ def select_result(selector, node_ids, xyz, tables, parts):
             if kind != "node":
                 raise ValueError("Solid surface predicates select nodes only")
             return _solid_skin(predicate, node_ids, tables, parts)
+        if tag == "feature_angle":
+            from .domain.model.shell_propagation import propagate
+
+            if parts is None:
+                raise ValueError("Feature angle requires confirmed Part user IDs")
+            lb._index(parts, list(predicate.part_ids), "Part")
+            selected = propagate(kind, predicate, node_ids, xyz, *tables["shell"])
+            return np.isin(universe, selected)
         if tag == "parts":
             if parts is None:
                 raise ValueError("Part filtering requires confirmed user IDs")
