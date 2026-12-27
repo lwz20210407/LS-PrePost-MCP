@@ -1,0 +1,1115 @@
+{
+  "schema_version": 1,
+  "task_id": "Q06",
+  "task_status": "partial",
+  "verification_level": "L1",
+  "components": {
+    "x_displacement": "x_displacement",
+    "y_displacement": "y_displacement",
+    "z_displacement": "z_displacement",
+    "x_velocity": "x_velocity",
+    "y_velocity": "y_velocity",
+    "z_velocity": "z_velocity",
+    "x_acceleration": "x_acceleration",
+    "y_acceleration": "y_acceleration",
+    "z_acceleration": "z_acceleration"
+  },
+  "validity": {
+    "mode": "raw_unmasked",
+    "deletion_validity": "unknown",
+    "alive_mask_available": false
+  },
+  "limits": [
+    "Fixed old-feature host compatibility only",
+    "Default readers only; this host capture does not claim Native/physics/full-library completion",
+    "Old source/capture/posthoc records remain historical and unmodified"
+  ],
+  "native_executed": false,
+  "actual_git_revision": "96193f8e751803798e18cda395880a4608af084b",
+  "source_snapshot_sha256": "ed08ff321a57eb7c93a89650eaaa1a4977bca536499a5934aacf1e2fb02b2327",
+  "full_source_file_count": 1049,
+  "guarded_input_file_count": 12,
+  "source_input_support_checkpoints": 5,
+  "capture_support": {
+    "base.py": "3d41c10b04b36d2c4e462e95a9440ad2b703f45391772e94a9ec0ab6e4be4319",
+    "default_replay.py": "8925258d3259a276a408787dd91360172457a6d17b672a8e3fbee532cd09ea9e"
+  },
+  "working_tree_dirty": false,
+  "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Default NODOUT Service readback after the results_target_tools.py update",
+  "product_source_identity": [
+    {
+      "path": "src/ls_prepost_mcp/domain/results/ascii_nodout.py",
+      "git_blob_id": "e175da6fbfa4379605da490d97cd73079a362ed1",
+      "captured_raw_sha256": "d0ac57535c8220ed0d97afbf5d936d9c5e40b4bedcf8105b5df3cf2a0c9cd286",
+      "sha256_lf": "887441a70edd07d148ef92c93b7e73a55ba33a52859a7c43bea2b1f52a141e8c"
+    },
+    {
+      "path": "src/ls_prepost_mcp/results_target_tools.py",
+      "git_blob_id": "5aaf469d1b54d453860312b09c22f96a6c41fbec",
+      "captured_raw_sha256": "2e44649f613feed2f011d10cdde623a188b192f9c52ed8f4f27da06b6bab359a",
+      "sha256_lf": "56009379528085dd966e1c7d7712d791ab1fae8496d442c4c9b86fb9fc6d4497"
+    },
+    {
+      "path": "src/ls_prepost_mcp/domain/results/ascii_records.py",
+      "git_blob_id": "3fd9c629934fb393c4fb48e5b90a1155a9996496",
+      "captured_raw_sha256": "e1179702bdd9613f680eb9b75252ba90ef5094f167b7d3bbfb48d1c8f38d8a1b",
+      "sha256_lf": "4ecfadc5948634de747466b7c479ac0223b5a2768f07b897d11ae974077fdc2d"
+    }
+  ],
+  "test_source_identity": [
+    {
+      "path": "tests/test_ascii_nodout_parser.py",
+      "git_blob_id": "03f02d94cfb749412fb5058ff6cdc264df9589bb",
+      "captured_raw_sha256": "0128f5e935abebd4fe0a790eacafe9ac9344c350c7ff5727e1c4af027f940a89",
+      "sha256_lf": "239959a0e5f15c30448a68ba79029a7023bf72531f62b1797f2aafdef5deaff2"
+    },
+    {
+      "path": "tests/test_ascii_nodout_database.py",
+      "git_blob_id": "1ca668f0611d09b9d05dd11557de931e4c237a5c",
+      "captured_raw_sha256": "ad2939cab63b817fa0df2566586df74e78f702969ee338028bf14411360a09d0",
+      "sha256_lf": "53ca562156171adf3b2ce81f14883a75f6ad036ae186bb3edc5a50403b7badae"
+    },
+    {
+      "path": "tests/test_ascii_nodout_corpus.py",
+      "git_blob_id": "92154aefbf21a7504ad194827bd292962aa0cf46",
+      "captured_raw_sha256": "4be2f7c3c9f4750e0522c13dfe23723eba7aea4d8d7744d9443174aed32090b4",
+      "sha256_lf": "3d1793c996325a047d3892dd23b867c7f0028fec2ea1ebbcc0f18ada1f5ac070"
+    },
+    {
+      "path": "tools/verify_ascii_nodout_corpus.py",
+      "git_blob_id": "518089c8be2d2d8c4f4382654c1c4a53d414f924",
+      "captured_raw_sha256": "3c7a116ab3fb65b45b11462090a561e6de758ad41bc9cd87fe6d1e257b2823cd",
+      "sha256_lf": "5c36ddd1a27becd4d720053e0eba5ca4ee1cf5b11cce6f6b3aabb74988a7cbec"
+    }
+  ],
+  "runs": [
+    {
+      "actual_git_revision": "96193f8e751803798e18cda395880a4608af084b",
+      "working_tree_dirty": false,
+      "native_executed": false,
+      "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_snapshot_sha256": "ed08ff321a57eb7c93a89650eaaa1a4977bca536499a5934aacf1e2fb02b2327",
+      "source_count": 6,
+      "curve_count": 54,
+      "compared_values": 231147,
+      "nonzero_values": null,
+      "cases": [
+        {
+          "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+          "member": "nodout",
+          "sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+          "size_bytes": 97584,
+          "source_unchanged": true,
+          "source_directory_unchanged": true,
+          "curves": [
+            {
+              "component": "x_displacement",
+              "frames": 121,
+              "nodes": 1,
+              "compared_values": 121,
+              "exact": true
+            },
+            {
+              "component": "y_displacement",
+              "frames": 121,
+              "nodes": 1,
+              "compared_values": 121,
+              "exact": true
+            },
+            {
+              "component": "z_displacement",
+              "frames": 121,
+              "nodes": 1,
+              "compared_values": 121,
+              "exact": true
+            },
+            {
+              "component": "x_velocity",
+              "frames": 121,
+              "nodes": 1,
+              "compared_values": 121,
+              "exact": true
+            },
+            {
+              "component": "y_velocity",
+              "frames": 121,
+              "nodes": 1,
+              "compared_values": 121,
+              "exact": true
+            },
+            {
+              "component": "z_velocity",
+              "frames": 121,
+              "nodes": 1,
+              "compared_values": 121,
+              "exact": true
+            },
+            {
+              "component": "x_acceleration",
+              "frames": 121,
+              "nodes": 1,
+              "compared_values": 121,
+              "exact": true
+            },
+            {
+              "component": "y_acceleration",
+              "frames": 121,
+              "nodes": 1,
+              "compared_values": 121,
+              "exact": true
+            },
+            {
+              "component": "z_acceleration",
+              "frames": 121,
+              "nodes": 1,
+              "compared_values": 121,
+              "exact": true
+            }
+          ],
+          "deletion_validity": "unknown"
+        },
+        {
+          "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+          "member": "nodout",
+          "sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+          "size_bytes": 1069457,
+          "source_unchanged": true,
+          "source_directory_unchanged": true,
+          "curves": [
+            {
+              "component": "x_displacement",
+              "frames": 1001,
+              "nodes": 2,
+              "compared_values": 2002,
+              "exact": true
+            },
+            {
+              "component": "y_displacement",
+              "frames": 1001,
+              "nodes": 2,
+              "compared_values": 2002,
+              "exact": true
+            },
+            {
+              "component": "z_displacement",
+              "frames": 1001,
+              "nodes": 2,
+              "compared_values": 2002,
+              "exact": true
+            },
+            {
+              "component": "x_velocity",
+              "frames": 1001,
+              "nodes": 2,
+              "compared_values": 2002,
+              "exact": true
+            },
+            {
+              "component": "y_velocity",
+              "frames": 1001,
+              "nodes": 2,
+              "compared_values": 2002,
+              "exact": true
+            },
+            {
+              "component": "z_velocity",
+              "frames": 1001,
+              "nodes": 2,
+              "compared_values": 2002,
+              "exact": true
+            },
+            {
+              "component": "x_acceleration",
+              "frames": 1001,
+              "nodes": 2,
+              "compared_values": 2002,
+              "exact": true
+            },
+            {
+              "component": "y_acceleration",
+              "frames": 1001,
+              "nodes": 2,
+              "compared_values": 2002,
+              "exact": true
+            },
+            {
+              "component": "z_acceleration",
+              "frames": 1001,
+              "nodes": 2,
+              "compared_values": 2002,
+              "exact": true
+            }
+          ],
+          "deletion_validity": "unknown"
+        },
+        {
+          "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+          "member": "nodout",
+          "sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+          "size_bytes": 199588,
+          "source_unchanged": true,
+          "source_directory_unchanged": true,
+          "curves": [
+            {
+              "component": "x_displacement",
+              "frames": 251,
+              "nodes": 1,
+              "compared_values": 251,
+              "exact": true
+            },
+            {
+              "component": "y_displacement",
+              "frames": 251,
+              "nodes": 1,
+              "compared_values": 251,
+              "exact": true
+            },
+            {
+              "component": "z_displacement",
+              "frames": 251,
+              "nodes": 1,
+              "compared_values": 251,
+              "exact": true
+            },
+            {
+              "component": "x_velocity",
+              "frames": 251,
+              "nodes": 1,
+              "compared_values": 251,
+              "exact": true
+            },
+            {
+              "component": "y_velocity",
+              "frames": 251,
+              "nodes": 1,
+              "compared_values": 251,
+              "exact": true
+            },
+            {
+              "component": "z_velocity",
+              "frames": 251,
+              "nodes": 1,
+              "compared_values": 251,
+              "exact": true
+            },
+            {
+              "component": "x_acceleration",
+              "frames": 251,
+              "nodes": 1,
+              "compared_values": 251,
+              "exact": true
+            },
+            {
+              "component": "y_acceleration",
+              "frames": 251,
+              "nodes": 1,
+              "compared_values": 251,
+              "exact": true
+            },
+            {
+              "component": "z_acceleration",
+              "frames": 251,
+              "nodes": 1,
+              "compared_values": 251,
+              "exact": true
+            }
+          ],
+          "deletion_validity": "unknown"
+        },
+        {
+          "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+          "member": "nodout",
+          "sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+          "size_bytes": 199588,
+          "source_unchanged": true,
+          "source_directory_unchanged": true,
+          "curves": [
+            {
+              "component": "x_displacement",
+              "frames": 251,
+              "nodes": 1,
+              "compared_values": 251,
+              "exact": true
+            },
+            {
+              "component": "y_displacement",
+              "frames": 251,
+              "nodes": 1,
+              "compared_values": 251,
+              "exact": true
+            },
+            {
+              "component": "z_displacement",
+              "frames": 251,
+              "nodes": 1,
+              "compared_values": 251,
+              "exact": true
+            },
+            {
+              "component": "x_velocity",
+              "frames": 251,
+              "nodes": 1,
+              "compared_values": 251,
+              "exact": true
+            },
+            {
+              "component": "y_velocity",
+              "frames": 251,
+              "nodes": 1,
+              "compared_values": 251,
+              "exact": true
+            },
+            {
+              "component": "z_velocity",
+              "frames": 251,
+              "nodes": 1,
+              "compared_values": 251,
+              "exact": true
+            },
+            {
+              "component": "x_acceleration",
+              "frames": 251,
+              "nodes": 1,
+              "compared_values": 251,
+              "exact": true
+            },
+            {
+              "component": "y_acceleration",
+              "frames": 251,
+              "nodes": 1,
+              "compared_values": 251,
+              "exact": true
+            },
+            {
+              "component": "z_acceleration",
+              "frames": 251,
+              "nodes": 1,
+              "compared_values": 251,
+              "exact": true
+            }
+          ],
+          "deletion_validity": "unknown"
+        },
+        {
+          "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+          "member": "nodout",
+          "sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+          "size_bytes": 4199500,
+          "source_unchanged": true,
+          "source_directory_unchanged": true,
+          "curves": [
+            {
+              "component": "x_displacement",
+              "frames": 669,
+              "nodes": 21,
+              "compared_values": 14049,
+              "exact": true
+            },
+            {
+              "component": "y_displacement",
+              "frames": 669,
+              "nodes": 21,
+              "compared_values": 14049,
+              "exact": true
+            },
+            {
+              "component": "z_displacement",
+              "frames": 669,
+              "nodes": 21,
+              "compared_values": 14049,
+              "exact": true
+            },
+            {
+              "component": "x_velocity",
+              "frames": 669,
+              "nodes": 21,
+              "compared_values": 14049,
+              "exact": true
+            },
+            {
+              "component": "y_velocity",
+              "frames": 669,
+              "nodes": 21,
+              "compared_values": 14049,
+              "exact": true
+            },
+            {
+              "component": "z_velocity",
+              "frames": 669,
+              "nodes": 21,
+              "compared_values": 14049,
+              "exact": true
+            },
+            {
+              "component": "x_acceleration",
+              "frames": 669,
+              "nodes": 21,
+              "compared_values": 14049,
+              "exact": true
+            },
+            {
+              "component": "y_acceleration",
+              "frames": 669,
+              "nodes": 21,
+              "compared_values": 14049,
+              "exact": true
+            },
+            {
+              "component": "z_acceleration",
+              "frames": 669,
+              "nodes": 21,
+              "compared_values": 14049,
+              "exact": true
+            }
+          ],
+          "deletion_validity": "unknown"
+        },
+        {
+          "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+          "member": "nodout",
+          "sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+          "size_bytes": 2693740,
+          "source_unchanged": true,
+          "source_directory_unchanged": true,
+          "curves": [
+            {
+              "component": "x_displacement",
+              "frames": 429,
+              "nodes": 21,
+              "compared_values": 9009,
+              "exact": true
+            },
+            {
+              "component": "y_displacement",
+              "frames": 429,
+              "nodes": 21,
+              "compared_values": 9009,
+              "exact": true
+            },
+            {
+              "component": "z_displacement",
+              "frames": 429,
+              "nodes": 21,
+              "compared_values": 9009,
+              "exact": true
+            },
+            {
+              "component": "x_velocity",
+              "frames": 429,
+              "nodes": 21,
+              "compared_values": 9009,
+              "exact": true
+            },
+            {
+              "component": "y_velocity",
+              "frames": 429,
+              "nodes": 21,
+              "compared_values": 9009,
+              "exact": true
+            },
+            {
+              "component": "z_velocity",
+              "frames": 429,
+              "nodes": 21,
+              "compared_values": 9009,
+              "exact": true
+            },
+            {
+              "component": "x_acceleration",
+              "frames": 429,
+              "nodes": 21,
+              "compared_values": 9009,
+              "exact": true
+            },
+            {
+              "component": "y_acceleration",
+              "frames": 429,
+              "nodes": 21,
+              "compared_values": 9009,
+              "exact": true
+            },
+            {
+              "component": "z_acceleration",
+              "frames": 429,
+              "nodes": 21,
+              "compared_values": 9009,
+              "exact": true
+            }
+          ],
+          "deletion_validity": "unknown"
+        }
+      ],
+      "verifier_report_sha256_raw": "6b0b643a016b0c8112046060e30fcb4ebef7032c8ce333659b891b68f812f41b",
+      "complete_source_before_after_equal": true,
+      "source_before_sha256": "b62d17c8507768e77cc651a58fc194de9bb277420de77fa6b336d5556da81022",
+      "source_after_sha256": "b62d17c8507768e77cc651a58fc194de9bb277420de77fa6b336d5556da81022",
+      "input_before_sha256": "2cc1838bbde3533215e5a699c62ddf2409b77a9ade0758ca586d95e64f5f64ec",
+      "input_after_sha256": "2cc1838bbde3533215e5a699c62ddf2409b77a9ade0758ca586d95e64f5f64ec",
+      "input_full_sha256_stat_namespace_catalog_unchanged": true,
+      "source_catalog_sha256": "19be2133dfea9875a0ff8b844d9bc8152adc76973be0dc0af4c7f6b5434decfc"
+    }
+  ],
+  "positive_host_jobs": [
+    {
+      "job_id": "7db815564af544da96d019b6327896f0",
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+      "component": "x_acceleration",
+      "status": "succeeded",
+      "input_sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+      "manifest_sha256": "1215d1565766edd6a4ff70e4e8df907929b36322aa6c1e4849e1577c0bcf8dee",
+      "artifact_sha256": "5f06c322f6a676b93749da8e01940feaea83df87d95140ad60186e218211edef"
+    },
+    {
+      "job_id": "a424a7e28c2c4dcc87257cbc302b95e9",
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+      "component": "x_displacement",
+      "status": "succeeded",
+      "input_sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+      "manifest_sha256": "c24a1b0c9d563c4d2deef32d6b97ad708c474372880a947536344d815e3976b6",
+      "artifact_sha256": "2b8c5fa2ed4cafccbd62b5cb71e4d7bc879b971e55e1d3db24b1db44740599a0"
+    },
+    {
+      "job_id": "e69041744ca04bea82503503b8251e3c",
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+      "component": "x_velocity",
+      "status": "succeeded",
+      "input_sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+      "manifest_sha256": "c18982db06c7af26748bb545608ced83d21fda2cda689dfd30fe6d05a7bab3aa",
+      "artifact_sha256": "5049027605bd73ea1a5ef1914d0c241c8e186382314b8146faf0ab4bc0369741"
+    },
+    {
+      "job_id": "2c22d3210f964956bbebfeb6a65b7bfa",
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+      "component": "y_acceleration",
+      "status": "succeeded",
+      "input_sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+      "manifest_sha256": "d970c4bb9eb4cf95e90881237dcdc117bd2750863a16aba6b863c541ad244b2b",
+      "artifact_sha256": "04567fc24111c4f082f5336c5504b49cc48cd52ab1a2b962d9ea91cda6ba6741"
+    },
+    {
+      "job_id": "485686f4ee6947b28d220687e6af23bc",
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+      "component": "y_displacement",
+      "status": "succeeded",
+      "input_sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+      "manifest_sha256": "458f8a6f3fa7a5425409e9a2be503f9a23f5ad2a0b6812945bd9788410a62498",
+      "artifact_sha256": "acd02e2c6afe6bdbf27837da052428dac34e8736765c5225b4cf8e770500edb9"
+    },
+    {
+      "job_id": "18f13d4df6fc416bb0bae1b2cd3c7f72",
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+      "component": "y_velocity",
+      "status": "succeeded",
+      "input_sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+      "manifest_sha256": "9f1b8dcc26fd32dc2dac3a061b0a4dc6aa58761ed6a3daec5ee8fb1fbb4f18d6",
+      "artifact_sha256": "712c5162772274ddab1bc2bb927f6a10cd4655a34bc9ea7a3e9221f73d560926"
+    },
+    {
+      "job_id": "a6a0a9cad53f4e24b5b62b3ad8797f50",
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+      "component": "z_acceleration",
+      "status": "succeeded",
+      "input_sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+      "manifest_sha256": "7d7c1bb3458e7785356b7d65005f9d7351afc9e129bbe07b7e6dd6c292511054",
+      "artifact_sha256": "625c0c537ca9064012d6c85a18be3ad9732ee94afc047b5a52e18cd23e50c9c5"
+    },
+    {
+      "job_id": "34c2d8d8ef0744bfbad0d741754dd5b7",
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+      "component": "z_displacement",
+      "status": "succeeded",
+      "input_sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+      "manifest_sha256": "23a4b4f6f51be87d37f24be3f247a387e4c0e4ca10fb52f5a4277f5452e0a6b7",
+      "artifact_sha256": "cd5e8d4078ecd562075f9877c5ac8fef7667934392d61e6bdf12ee938b617964"
+    },
+    {
+      "job_id": "d7ef3104c9724cae966fd4f3b9ac7b74",
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+      "component": "z_velocity",
+      "status": "succeeded",
+      "input_sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+      "manifest_sha256": "8fbea9d388bff62258fee2b72aca6106b7cc13941192d134d3cbea04b605bca3",
+      "artifact_sha256": "649953d086beb1304dfb1084a5a96d62eafe3dd8fcea0880309d92837c15755e"
+    },
+    {
+      "job_id": "936e54dcdbaf4513b91a76f5128ec288",
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+      "component": "x_acceleration",
+      "status": "succeeded",
+      "input_sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+      "manifest_sha256": "7f9c7ac6b41efa00c87d84b169f08f877d5792e81a9368df723a85cc7a4c6f0b",
+      "artifact_sha256": "fc3c7509b4aca2cfc61b5df68a6e65cdfb7485c3e88da1d73b784e075d64adf0"
+    },
+    {
+      "job_id": "79b7960f73ed45b99608964fa2c3dd52",
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+      "component": "x_displacement",
+      "status": "succeeded",
+      "input_sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+      "manifest_sha256": "597698b8211ecd23355f2699305247965a86c538affcb2ea26981356ee5582b9",
+      "artifact_sha256": "86beebcd9efa1b1a9ce60e233975874c0a6a7fcc3b54afea59714416cd56f428"
+    },
+    {
+      "job_id": "3c65cb7b6cf44352bf0b4c2fe4e4e12d",
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+      "component": "x_velocity",
+      "status": "succeeded",
+      "input_sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+      "manifest_sha256": "66de96b5c7c521932cee8ace93e6405c446a7d85fe1d5b085af3476f903287ea",
+      "artifact_sha256": "a6f791b28df032dd26e1ec093572451a8168739a9c11b52a521ce1a69dc69a30"
+    },
+    {
+      "job_id": "2557af9551864de38877e3336f2f219c",
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+      "component": "y_acceleration",
+      "status": "succeeded",
+      "input_sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+      "manifest_sha256": "587da30a8cdb95fd98a831475f52af60bfc933e7cfcef058f8189491f0edb9d5",
+      "artifact_sha256": "17f18110872aaa7d28b6533c60403e2a40922ad4f31e449f82fe3ac19da7d7d4"
+    },
+    {
+      "job_id": "c27885b878a3402c9fc39d7d9f9a3f66",
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+      "component": "y_displacement",
+      "status": "succeeded",
+      "input_sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+      "manifest_sha256": "9874eb0f528e28a423b4c3fd94b13ef7839257790749b27284ad21e93741ebf9",
+      "artifact_sha256": "9cd2cb48b9296d892207fca9214662c5f812659f624147306859ddf61e7772e7"
+    },
+    {
+      "job_id": "5a97e200ba7b4e2e80a61714eec5ac22",
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+      "component": "y_velocity",
+      "status": "succeeded",
+      "input_sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+      "manifest_sha256": "da875394de361e639964bb3524feceb5996305a0b827655a4bc01f0699638518",
+      "artifact_sha256": "ce981ac6328c8a7bccabdbd396859c53f1e42e2a21fa7b29ace3580c398ac306"
+    },
+    {
+      "job_id": "0968fb4ae06e4e3ea5466f7aa63faafe",
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+      "component": "z_acceleration",
+      "status": "succeeded",
+      "input_sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+      "manifest_sha256": "67d7683c7b993f915e66004cd464fdb2ed3a2913f3918bb5a4fb99bb93c01cce",
+      "artifact_sha256": "17ecc17536790c866bef24587f184d6cef80aca0e9921f8700e52bf021818f63"
+    },
+    {
+      "job_id": "2027ec35df894e51a47dac39d89ea219",
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+      "component": "z_displacement",
+      "status": "succeeded",
+      "input_sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+      "manifest_sha256": "d5a887c90e8110d814ecd657d22591b5567435d5b07a0b719f3026f3026e99b2",
+      "artifact_sha256": "6669ca5dabcceb641245da9eec37b8214f30f72e27e94e31090eb58ccd74d95c"
+    },
+    {
+      "job_id": "13ef56d8f8c94b449320ef15c1d7e5dc",
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+      "component": "z_velocity",
+      "status": "succeeded",
+      "input_sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+      "manifest_sha256": "b04b91a82406a5acf399e550c22f0788a0539540bb57eeb69c08d9ae379c7780",
+      "artifact_sha256": "7f6294c487f910165313b057c59fb429fed580a9af5e0f6231a8ed7757197a02"
+    },
+    {
+      "job_id": "05b28daf380642faa444eb2480bfc570",
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+      "component": "x_acceleration",
+      "status": "succeeded",
+      "input_sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+      "manifest_sha256": "88e646d25b18b21b1ffe5937f43d73f8e746a3bc58ca87f5855e24f00439c334",
+      "artifact_sha256": "a6773291347232bc898a94f094c5f0f8aa815b1ffa2b3efcb2c88f46d624cc02"
+    },
+    {
+      "job_id": "f2b0781bebc84f148b0b1bda28e1b5bc",
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+      "component": "x_displacement",
+      "status": "succeeded",
+      "input_sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+      "manifest_sha256": "947efe68c7f10a61bbf5e016a1a9379b9526eb2f948fbb3fa6a459fb65e44e3a",
+      "artifact_sha256": "15d1c83c28226beb3b7975bbf8d951874d90f99442aff75ef7ccdf6898cad2e9"
+    },
+    {
+      "job_id": "9f531565a26b449ca28d6929d476e5a3",
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+      "component": "x_velocity",
+      "status": "succeeded",
+      "input_sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+      "manifest_sha256": "e63feb97eede4014d0056cc6e0f54397bf4f99155159d74ab1734f603c1923ff",
+      "artifact_sha256": "6ffd595fd9a8eeb6e951b35c6bbf9a1714d55503d68e36bf964868b11408c87e"
+    },
+    {
+      "job_id": "81556e9f43a64be283a00980d59752d1",
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+      "component": "y_acceleration",
+      "status": "succeeded",
+      "input_sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+      "manifest_sha256": "84d6e14302c6513308d2b7d087c682df5cab99d3dff723ad40a0d711e1bbf995",
+      "artifact_sha256": "53943d604772f3a71241161a1b7b70f952a47c9e303e39ac1629dba051b81e57"
+    },
+    {
+      "job_id": "0b712874f97848a1a865dbf7c1396445",
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+      "component": "y_displacement",
+      "status": "succeeded",
+      "input_sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+      "manifest_sha256": "e0e3b19d06bcab05d6bb00c9c722095e3fd079ca938f95a8e77b19c48a5dab8a",
+      "artifact_sha256": "307224ad8421950dfd3e14fc059e6c568d8aeba42b8f6c50624791f76032eea5"
+    },
+    {
+      "job_id": "135964eb038b433cb79addf20f6dab50",
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+      "component": "y_velocity",
+      "status": "succeeded",
+      "input_sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+      "manifest_sha256": "298fb1febe036deaf87f738999867ad0ffd1903f57c5ebee49a7c47be260530c",
+      "artifact_sha256": "ae24e5db346406a8c9b076c2838604f7eb9621b9d4cab227c68a4bab8eef7fee"
+    },
+    {
+      "job_id": "6fcc82320eee4526b4b884b0f8b22612",
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+      "component": "z_acceleration",
+      "status": "succeeded",
+      "input_sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+      "manifest_sha256": "453dea19e57acf8764c2684b100cf73936ba6e63c2e79c90c9bce963a655b6e3",
+      "artifact_sha256": "40855a3a62cdd2d3f65000c297ff4c05226070c823561185be79556675b6e045"
+    },
+    {
+      "job_id": "59105423320047abaee3cd86a03c82e9",
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+      "component": "z_displacement",
+      "status": "succeeded",
+      "input_sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+      "manifest_sha256": "1ad61e5c9e85d575465fdbdb5954699afecdec4cfc8a9b1e54db9bbd679e9392",
+      "artifact_sha256": "8b42eaa170883a14142a5495d5485da43a1fbe3b74cf6b6e36070900769c83d6"
+    },
+    {
+      "job_id": "ee7e1ed6dd7f47b8a094402c6beeb4fb",
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+      "component": "z_velocity",
+      "status": "succeeded",
+      "input_sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+      "manifest_sha256": "2bcf6b0dd007773945579c2548a28238aa4611cd9229a530e8d6f1ffda1f2e0a",
+      "artifact_sha256": "4ced19762d01098da3f81408543c169dbfebd4000d53706e1d1ea38076656446"
+    },
+    {
+      "job_id": "c801d7a1a1e849bc924fe1b7e13f900e",
+      "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+      "component": "x_acceleration",
+      "status": "succeeded",
+      "input_sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+      "manifest_sha256": "3f43b6a2ab9ecc2dd6d3490f04832cc95cb305cef6b37b3586fcb40ffa7ba467",
+      "artifact_sha256": "c27d39be9410c205642c7125fb57335e1dbcc078e4ba05ce3cf97f970ad6de6e"
+    },
+    {
+      "job_id": "8d9bf37320294a0aa0538e13e04b21b2",
+      "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+      "component": "x_displacement",
+      "status": "succeeded",
+      "input_sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+      "manifest_sha256": "63cfa30421bfa0c256bf7b68298641cba7b05e99a1b677a295bb62deef7899d2",
+      "artifact_sha256": "970375287ebe83ba7ae45a5f1eb5d5b6d93333d0c2d2c1c44cbf9752def91333"
+    },
+    {
+      "job_id": "014ff54ce3b34b08a9ef2476b7f0d5c2",
+      "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+      "component": "x_velocity",
+      "status": "succeeded",
+      "input_sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+      "manifest_sha256": "031d9f0ad35ee86e0a1792aba9c1ce6ad5f79a5f487b39e5ae1dc657341ce257",
+      "artifact_sha256": "43e89da7d86eb0666b2bab551ae1f7a8692be33a5325c7dc2392263de39ebd23"
+    },
+    {
+      "job_id": "4171183e4ae648c8b81e6a4ca3209e5d",
+      "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+      "component": "y_acceleration",
+      "status": "succeeded",
+      "input_sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+      "manifest_sha256": "084f2edfffb8e375b7a9dda2d452e7b908660d37ecb6d6a76e0eba3edf6ee15f",
+      "artifact_sha256": "b9175e6bed16ac1927ebdcc77ab3eaa6838aafa13a2b0445b285c5ded096fc44"
+    },
+    {
+      "job_id": "6faa9eaee2334a2f9396bc3dcd158ecd",
+      "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+      "component": "y_displacement",
+      "status": "succeeded",
+      "input_sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+      "manifest_sha256": "5562475403bcfa0ae34e0d74bd315395f2904c3eab6662a4763458e180d64c9b",
+      "artifact_sha256": "fca2772917a52662e3751446942c70af38e7402c60b99e6203bf8716327c7d1b"
+    },
+    {
+      "job_id": "43c62c29b0074f9bba4001a336f43064",
+      "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+      "component": "y_velocity",
+      "status": "succeeded",
+      "input_sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+      "manifest_sha256": "cac757d6e4a6120090b2029a3ed412c064d4d5a5cf6821a47a22843210663f1f",
+      "artifact_sha256": "a25392e011fb4bd48e6ad402115147575aef444c5c4bb34fcc4999f648886b85"
+    },
+    {
+      "job_id": "1b3e3d3b16db4ddcac769eae8b0e4bee",
+      "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+      "component": "z_acceleration",
+      "status": "succeeded",
+      "input_sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+      "manifest_sha256": "136ec7ea528c62a41e59eed89dbe7415b116e8d3b1c0d34c1e4c98f03ec99687",
+      "artifact_sha256": "679acae9d0ec97cbd0079bdd34c7e43a1efbabca5f8627d9db447c52501f12d0"
+    },
+    {
+      "job_id": "edd04a4b42cf45d09ba4ca8ce6d7e32b",
+      "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+      "component": "z_displacement",
+      "status": "succeeded",
+      "input_sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+      "manifest_sha256": "676dc4a9f6e9348c41095e6981527bfeb52b648b68fb3c6e219aa2827a8f9cc3",
+      "artifact_sha256": "21508a2d2d256e084f25e9863371cd457f66bbb10172221240037fdd87b6516f"
+    },
+    {
+      "job_id": "abcc333d18834a47be1acfeb627bbf32",
+      "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+      "component": "z_velocity",
+      "status": "succeeded",
+      "input_sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+      "manifest_sha256": "e98e559d239a945904a6b3b7d5f0d329f2dd2756385f1f774a6d35aa44d52dc4",
+      "artifact_sha256": "e8b758026cbad7c70bd567d1e62ffb80b974c6297c11e4b63eba42a51261b458"
+    },
+    {
+      "job_id": "01d59da8ddc7466885100d2e247ac648",
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "component": "x_acceleration",
+      "status": "succeeded",
+      "input_sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+      "manifest_sha256": "dafdfdfeb03c763b92ec1ebdf3157a70f23f39514ea9484c96fd79aa7c729bda",
+      "artifact_sha256": "a8d7098cc4814255842092227979f3518869ce576043e7ba36655b044db04c6f"
+    },
+    {
+      "job_id": "f38ed1599102438594e30aa7e6be8c63",
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "component": "x_displacement",
+      "status": "succeeded",
+      "input_sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+      "manifest_sha256": "9dd3dea4f898c2e9f3fec9141e515727c6d30091343e6fc9735a2fbcb55dcce2",
+      "artifact_sha256": "6f8f123ead98c7eafc8635f692558788af6144052960140e8f10333383e0d998"
+    },
+    {
+      "job_id": "0a36a13c762346f0b9eff533c92ba09b",
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "component": "x_velocity",
+      "status": "succeeded",
+      "input_sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+      "manifest_sha256": "91533efe49155d68c505c0c808e04393516cdf7bd594f52e664790cb2742d1ed",
+      "artifact_sha256": "28a4b68c823ea6f296e5ec4ff38fb7d589cb3d028e6de5478a0f2e2ceabfa4ec"
+    },
+    {
+      "job_id": "f6afb97620b043389809ff7e9d6c2792",
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "component": "y_acceleration",
+      "status": "succeeded",
+      "input_sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+      "manifest_sha256": "963f08eeb2057fa024a1b75702443543d20d1303da73bfbb37478fd70d07f354",
+      "artifact_sha256": "becc7346cf726160c052440a85e0573a1e2b2cab28509f6a587eda3a20a58fdf"
+    },
+    {
+      "job_id": "3c943f086cae4300899f36332fe01464",
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "component": "y_displacement",
+      "status": "succeeded",
+      "input_sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+      "manifest_sha256": "af41ef93c24d576c820bdff343c299174f7d18b96baab789112108e837caadb5",
+      "artifact_sha256": "5218474abce6083ff3814cdd83861d9e00448bc522a3a431f72df3ac779675cd"
+    },
+    {
+      "job_id": "764c3567440f471a834b8300af78a228",
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "component": "y_velocity",
+      "status": "succeeded",
+      "input_sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+      "manifest_sha256": "54b27690af31f4b0a16e6e29f1d6aa5d35d050d96398623dcd453d076d75c88b",
+      "artifact_sha256": "06eace27dbf14bbdb5f2b2a1a610c0137e989b537b88fc5e74d952b9357bb4a4"
+    },
+    {
+      "job_id": "d50fd8da57d24ae1ac4d497778672a5a",
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "component": "z_acceleration",
+      "status": "succeeded",
+      "input_sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+      "manifest_sha256": "e57c96f1db55c260f4afbc0243be7660ba601b37f2e94d38a1ae4fd469e9b057",
+      "artifact_sha256": "6dce36310512a426dafb9dbd6bdd48c4237004741f38bca3d5651215201ae8a2"
+    },
+    {
+      "job_id": "5753c6545fd64f109e9f562f2031831d",
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "component": "z_displacement",
+      "status": "succeeded",
+      "input_sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+      "manifest_sha256": "da175434fa2a2bbb1ed0c8a1015fc5c703866b8a4975279b0b5485f4572289cf",
+      "artifact_sha256": "8e51a3ae0b7bad54960574df03e46c98a0f3457bfa99673377fd0e25c4e89751"
+    },
+    {
+      "job_id": "d50ade26743441b98100ada41d408057",
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "component": "z_velocity",
+      "status": "succeeded",
+      "input_sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+      "manifest_sha256": "73f556a912a09de3df5c72abff1fe619d7232e2ff891b8ffbfb25e5184a57334",
+      "artifact_sha256": "4d187419b77fd8158d6663f97430befba338667f59d940d421801c4541fc2e33"
+    },
+    {
+      "job_id": "997b9a761ac64507ae7f14e4682dfde6",
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+      "component": "x_acceleration",
+      "status": "succeeded",
+      "input_sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+      "manifest_sha256": "46e0152f3f68d39998bdca6eab838d27fbc924d34883890895d8dd1ba6abe6b7",
+      "artifact_sha256": "bc734494071f6ac91ca91a67d4dfef8ed256a138516680a0c337c99020a4f5cf"
+    },
+    {
+      "job_id": "b1c6690475de41fa80bf85a9dea8de19",
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+      "component": "x_displacement",
+      "status": "succeeded",
+      "input_sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+      "manifest_sha256": "c82eca40efe7c66a75c0f8f87eb9156d429932aa0912dd089cfe77cb33bfee26",
+      "artifact_sha256": "5293912a0b3a199286061d37ed8ec34a1f3565714964d367632fd5d0887bf523"
+    },
+    {
+      "job_id": "684727fe813b433c8bb0d682257be8d1",
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+      "component": "x_velocity",
+      "status": "succeeded",
+      "input_sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+      "manifest_sha256": "718e6db29c381c2fa6bb06fe9727695eeea7d1557074332b5f47b306da4f26b8",
+      "artifact_sha256": "8b0e136684a3ed2cfe4dd94227651bce3a9e712dcef2b639b20c1a16c8de270a"
+    },
+    {
+      "job_id": "6c0683c478604d2a874fb79adb01979c",
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+      "component": "y_acceleration",
+      "status": "succeeded",
+      "input_sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+      "manifest_sha256": "c97e6d0f063178712e1b680961b7ad005e3b96fb5c05a65b653a6961e56ab739",
+      "artifact_sha256": "a439ed070c3e96e9a4d5843276314363d45f002db71441a03982ad9365a95bb7"
+    },
+    {
+      "job_id": "eb42169370d5402baf5bcb58409eae8c",
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+      "component": "y_displacement",
+      "status": "succeeded",
+      "input_sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+      "manifest_sha256": "07d7ee554f8561a99dcbdfc95dfc6e67c08c3105218a3c6072675aff4e1e1691",
+      "artifact_sha256": "4464b4960c48cf5b329d95447458ea9e212186a68a6493b429e5489b23a69ed4"
+    },
+    {
+      "job_id": "e36776b5a66b49cbb109f3b854922fe2",
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+      "component": "y_velocity",
+      "status": "succeeded",
+      "input_sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+      "manifest_sha256": "859494ca19c307645e9588bb8bd7a0b8848c47bdd56ae44957e793ea9f1df2e2",
+      "artifact_sha256": "9b599bd23e4524d6ea7ba922ba5ef4bb1ff927ad2183fc745b50f1b857cf8220"
+    },
+    {
+      "job_id": "88438074f6ea4871b9a45bf54d6d0d58",
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+      "component": "z_acceleration",
+      "status": "succeeded",
+      "input_sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+      "manifest_sha256": "de5d217a2ef11cda143f2b46c0d45d9cd6fb1318f6808d90c44970bb475fc9dc",
+      "artifact_sha256": "16199fadea5530ca50b8d5c7f771d0ea094775f0b5e3ed624c9f988e74781f58"
+    },
+    {
+      "job_id": "538cadf76f3e4b46afb671472592a7b6",
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+      "component": "z_displacement",
+      "status": "succeeded",
+      "input_sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+      "manifest_sha256": "d4712dd5cd1b344b6bd6a904815ccde17e64b0a9a7315460a14fec4194c5837c",
+      "artifact_sha256": "be2838e55a29302ff9f290a1b71154514e5914b430e59f3923f0bb2fa3aa17de"
+    },
+    {
+      "job_id": "3710141ddd804ac69fc8278e13cb19dc",
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+      "component": "z_velocity",
+      "status": "succeeded",
+      "input_sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+      "manifest_sha256": "452d7a202c04e0677d3586e8b5ad056023a8df558b29a3625a9f0a40f59be524",
+      "artifact_sha256": "580c355f841f70a4cac3a1b21bfffd9968583430528083bb9e3e1a6244393ea8"
+    }
+  ],
+  "negative_limits": [
+    {
+      "job_id": "7c24843032c149fcb4b41b53073036c8",
+      "corpus_id": "result.node997__dyna_pladebuk.Plade_300_150_4.BB",
+      "status": "failed",
+      "input_sha256": "18386755b69c62aea70da33eba37d7846c0574c15703b5a3f34208d32bc96bbd",
+      "manifest_sha256": "189c58b775e24cdd2dad3eee00680d11af131fa7ff6f211249d0306d5c5f9dc5",
+      "failure_context": {
+        "database": "nodout",
+        "branch": null,
+        "component": "z_displacement",
+        "backend": "ls-dyna-ascii"
+      },
+      "numeric_payload_empty": true,
+      "failure_context_retained": true,
+      "artifacts": 0,
+      "error": "No NODOUT translation tables",
+      "kind": "no_data"
+    },
+    {
+      "job_id": "3fd234da283a4f32b43cfbb5fe0498e2",
+      "corpus_id": "result.mlp6__fem.tests",
+      "status": "failed",
+      "input_sha256": "468bbcda2045956b7613141d7e4099c32626f8ae28c0e471fdfed1233dc60e91",
+      "manifest_sha256": "d14074f7ef73cf731da64e3b5e6e9c3fcbad1beae989b6560d63d18c2efc5c30",
+      "failure_context": {
+        "database": "nodout",
+        "branch": null,
+        "component": "z_displacement",
+        "backend": "ls-dyna-ascii"
+      },
+      "numeric_payload_empty": true,
+      "failure_context_retained": true,
+      "artifacts": 0,
+      "error": "NODOUT numeric field underflows float64",
+      "kind": "float64_underflow"
+    }
+  ],
+  "global_capture_unique_host_jobs": 74,
+  "global_positive_host_jobs": 69,
+  "global_expected_failed_host_jobs": 5,
+  "native_entry_guard": {
+    "attempts": 0,
+    "entries": [
+      "Service._native",
+      "native_results.run_batch",
+      "runner.run_batch",
+      "BatchEngine.run"
+    ],
+    "scope": "Python native entry points and process launch within this verifier; only Git subprocesses allowed.",
+    "receipt_sha256": "83baf8866f55323cdab8d6bf8a98b99ee472083035ff3e76b28ae7f46dc4af71"
+  },
+  "raw_capture_proof_sha256": "440a2e406f7bec0e78ca439fc2fe3134ffe5876aa285c0443dd0766a3609dc1a",
+  "historical_context": {
+    "path": "docs/decisions/evidence/q06-nodout-rotation-refresh/nodout",
+    "actual_git_revisions": [
+      "26dc4eaff90f7409a2a01b53ffdade7920154c47"
+    ],
+    "sha256_lf": {
+      "evidence.json": "e6463639645ebec4fb23c30b55778b5fc951eaa1a56319ef9f5fde209817b967",
+      "report.md": "3ef125f24f9a9372233c27d9b012f86917a6d4e5b81cf72f7185f326ea08e732"
+    }
+  },
+  "hash_convention": "Captured raw hashes refer to original bytes. LF hashes normalize CRLF before hashing.",
+  "negative_tests": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "junit_sha256": "825c0217da3feb19f8386b2cbeb0341ac6e904de5a5622c188db286f94f36b95"
+  },
+  "report": "report.md",
+  "report_sha256_raw": "ba91bf47d01a347347a1bcd790c128a786a4aaaf1aa4fa2cf9570cb1e822f3fa",
+  "report_sha256_lf": "ba91bf47d01a347347a1bcd790c128a786a4aaaf1aa4fa2cf9570cb1e822f3fa"
+}
