@@ -602,7 +602,7 @@ def _mesh_op(deck: KeywordDeck, edit: dict) -> dict:
         return renumber.renumber_range(deck, edit["kind"], edit["first"], edit["last"], edit["start"])
     if op == "merge_duplicate_nodes":
         ids = _ids(deck, edit, "node") if _TARGETS.intersection(edit) else None
-        return renumber.merge_duplicate_nodes(deck, float(edit["tolerance"]), ids)
+        return renumber.merge_duplicate_nodes(deck, edit["tolerance"], ids)
     if op == "delete_elements":
         return renumber.delete_elements(deck, edit["keyword"], _ids(deck, edit, "element"),
                                         delete_orphan_nodes=bool(edit.get("delete_orphan_nodes", False)))
