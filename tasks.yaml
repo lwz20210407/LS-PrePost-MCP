@@ -358,10 +358,10 @@ tasks:
     notes:
       - 普通ELEMENT_BEAM复用shared AST读EID/PID/N1/N2并报告稳定端点长度；仅显式普通SECTION_BEAM ELFORM1/2/4/5/11/12/13/14分类零长客观缺陷，6/7/8/9及未知/隐式形式保留未评估覆盖，不填默认物理阈值
       - exact clean2911集成相关110项通过，SDK缺席模拟11过45跳非完整minimal；原main四红、未读取节点/歧义身份/非有限数和TSHELL缺口分列，15节点三单元旧完整报告两组字节等价；只读与unchecked原义保持，仍partial/L1
-    evidence: [docs/decisions/evidence/p06-p09-entry-scope/report.md, src/ls_prepost_mcp/automation/native_keyword_audit.py, tests/test_p09_1_check_model_audit.py, tests/test_model_audit_entry_receipts.py, docs/decisions/evidence/p09-model-audit-t1-replay/report.md, tests/test_model_audit_receipts.py, docs/decisions/evidence/p09-model-audit-t2-replay/report.md, src/ls_prepost_mcp/domain/model/quality.py, src/ls_prepost_mcp/domain/model/operations.py, tests/test_beam_quality_contract.py, tests/test_g03_p09_regression_evidence.py, docs/decisions/evidence/g03-p09-regressions/report.md]
+    evidence: [tests/test_nested_assembly_receipts.py, tests/test_include_model_audit.py, tests/test_assembly_audit_native.py, docs/decisions/evidence/p09-nested-check/report.md, docs/decisions/evidence/p06-p09-entry-scope/report.md, src/ls_prepost_mcp/automation/native_keyword_audit.py, tests/test_p09_1_check_model_audit.py, tests/test_model_audit_entry_receipts.py, docs/decisions/evidence/p09-model-audit-t1-replay/report.md, tests/test_model_audit_receipts.py, docs/decisions/evidence/p09-model-audit-t2-replay/report.md, src/ls_prepost_mcp/domain/model/quality.py, src/ls_prepost_mcp/domain/model/operations.py, tests/test_beam_quality_contract.py, tests/test_g03_p09_regression_evidence.py, docs/decisions/evidence/g03-p09-regressions/report.md]
     gaps:
       - check_model 汇总引用 / 重复 / 质量 / 坐标舍入 / 自由格式列宽 / 规定运动曲线长度；普通梁仅新增端点长度与显式普通ELFORM零长缺陷，特殊/未知形式、梁力学与厚壳质量仍未覆盖
-      - 单文件模型已在五版用 check_model 的 native_keyword_check 开关汇总原生与主机检查。尚缺多文件装配的完整核对，4.10 和 4.11 的缺节点输入出现过额外负体积诊断。
+      - 五版完成单文件和普通嵌套 INCLUDE 的主机与原生联合核对。变换和参数替换不在本次装配范围内。4.10 和 4.11 的缺节点输入出现过额外负体积诊断。
     acceptance:
       - 一次调用汇总 Keyword Check、壳/实体/四面体质量、重复节点、未引用对象、悬空引用，每条问题带实体 ID
       - 人为注入的 6 类错误全部检出；干净语料报告 0 个错误
