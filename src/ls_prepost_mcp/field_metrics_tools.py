@@ -15,12 +15,13 @@ from typing import Any, Literal
 import numpy as np
 from pydantic import StrictBool, StrictInt
 
-from .core.contracts import Artifact, CheckResult, JobResult
+from .core.contracts import Artifact, CheckResult, JobResult, Selector
 from .domain.results import export as exp
 from .domain.results import invariants as inv
 from .domain.results import lasso_backend as lb
 from .domain.results.family import reading_family
 from .jobs import atomic_json
+from .result_selector import for_domain, subset_field
 
 BACKEND = "lasso-invariants"
 
@@ -99,6 +100,7 @@ class FieldMetricsTools:
         native_check: StrictBool = False,
         stored_point: StrictInt | Literal["auto"] | None = None,
         native_sampling: str = "mid",
+        selector: Selector | None = None,
     ) -> dict[str, Any]:
         """Extract an element field or compute stress invariants with failure masking (tasks.yaml Q04).
 
@@ -127,6 +129,9 @@ class FieldMetricsTools:
         state is the 1-based state number (1 = first stored state); -1 or 'last' (default) is the last
         state. Numbers outside 1..n are refused before a job is created.
         part_ids (user part IDs) restricts the elements and extrema to those parts, e.g. the target plate.
+        Alternatively pass a d3plot Selector matching family. Deformed selectors use the same state as
+        the field. The selector resolves before masking, extrema, output and explicit-point native checks.
+        An empty selection is refused. Automatic shell point discovery still requires a whole Part.
         Mask options: 'alive' (default), 'all', 'deleted'.
         Returned ids/values and CSV/NPZ rows follow the mask; data.mask_policy gives the excluded count.
         Without stored deletion data, mask alive/deleted is refused and mask all reports the deletion status unknown.
@@ -159,6 +164,16 @@ class FieldMetricsTools:
 
         state_number = _state_number(state)
         parts = _part_list(part_ids)
+        if selector is not None:
+            if parts is not None:
+                raise ValueError("Use either selector or part_ids; combine Part predicates in the selector")
+            if stored_point == "auto":
+                raise ValueError("stored_point=auto requires a whole Part; select an explicit point with selector")
+            selector = for_domain(selector, norm_family)
+            if selector.state is not None and state_number not in (-1, selector.state):
+                raise ValueError("Selector deformed state and field state must agree")
+            if selector.validity != "all" and norm_mask not in ("all", selector.validity):
+                raise ValueError("Field mask conflicts with Selector validity")
         if type(native_check) is not bool:
             raise ValueError("native_check must be true or false")
         if isinstance(stored_point, str) and stored_point == "auto":
@@ -196,11 +211,15 @@ class FieldMetricsTools:
             raise ValueError(f"State {state_number} is out of range; this d3plot has states 1..{state_count}")
         if state_count is not None and state_count == 0:
             raise ValueError("This d3plot has no stored states")
+        if (selector is not None and selector.state is not None and state_number == -1
+                and state_count is not None and selector.state != state_count):
+            raise ValueError("Selector deformed state and last field state must agree")
         if norm_quantity == "stress":
             from .tensor_field import tensor_field
 
             return tensor_field(self, str(source), norm_family, state_number, norm_mask, units, norm_fmt, parts,
-                                native_check, stored_point, native_sampling, source_identity=family_before)
+                                native_check, stored_point, native_sampling, source_identity=family_before,
+                                selector=selector)
         state_index = -1 if state_number == -1 else state_number - 1
 
         parameters = {
@@ -214,6 +233,8 @@ class FieldMetricsTools:
             "part_ids": parts,
             "stored_point": stored_point,
         }
+        if selector is not None:
+            parameters["selector"] = selector.model_dump(mode="json")
         directory, manifest = self.jobs.create("extract_field", parameters)
 
         manifest["inputs"] = list(family_before.records)
@@ -230,6 +251,8 @@ class FieldMetricsTools:
                 reader_scope.enter_context(reading_family(source, snapshot=family_before))
                 raw = lb.field(source, norm_family, norm_quantity, state=state_index, mask=norm_mask,
                                part_ids=parts, stored_point=stored_point)
+                if selector is not None:
+                    raw = subset_field(source, selector, raw)
 
             state_out = int(raw["state"]) + 1  # public 1-based state number
             state_time = float(raw["time"])
@@ -320,6 +343,9 @@ class FieldMetricsTools:
                 if mask_policy["deletion_status"] == "stored" else None,
             }
 
+            if selector is not None:
+                data["selection"] = raw["selection"]
+                checks.append(CheckResult(name="selector_resolved", status="passed"))
             with self._guard():
                 reader_scope.close()
             unchanged = True

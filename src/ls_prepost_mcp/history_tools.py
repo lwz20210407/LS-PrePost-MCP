@@ -16,6 +16,7 @@ from .domain.results import lasso_backend as lb
 from .domain.results.family import reading_family
 from .jobs import atomic_json
 from .post_backend import write_csv
+from .result_selector import for_domain, history_ids
 from .units import Unit
 
 DOMAINS = {"node", "solid", "shell", "tshell", "beam", "part", "global"}
@@ -183,7 +184,7 @@ def _native(service, source, family, source_kind, domain, quantity, records, uni
 
 
 def extract_history(service, path, domain, quantity, ids, units, time_units, source_kind, native_check,
-                    stored_point=None, native_sampling="mid"):
+                    stored_point=None, native_sampling="mid", *, selector=None):
     units, time_units = unit_label(units), unit_label(time_units)
     if not isinstance(domain, str) or domain not in DOMAINS or source_kind not in ("d3plot", "binout"):
         raise ValueError("Unknown history domain/source_kind")
@@ -210,7 +211,13 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
                 unit_validation[key] = "dimension_checked; scale not converted"
     if not isinstance(native_sampling, str) or (native_sampling != "mid" and (not native_check or source_kind != "d3plot" or domain not in lb.FAMILIES)):
         raise ValueError("native_sampling requires native_check on a d3plot element history")
-    if domain == "global":
+    if selector is not None:
+        if source_kind != "d3plot" or domain == "global":
+            raise ValueError("Selector requires d3plot entity histories; global curves have no selection")
+        if ids is not None:
+            raise ValueError("Pass selector or entity_ids, not both")
+        selector = for_domain(selector, domain)
+    elif domain == "global":
         if ids is not None:
             raise ValueError("Global history has no entity IDs; omit entity_ids")
     elif (
@@ -258,6 +265,9 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
         identities = tuple(
             FileIdentity(path=str(p), sha256=before[str(p)], size_bytes=p.stat().st_size) for p in family
         )
+        if selector is not None:
+            with reading_family(source, snapshot=source_identity):
+                ids, selection = history_ids(source, selector)
     spec = CurveSpec(
         source=ModelRef(kind=source_kind, files=identities),
         database=source_kind if source_kind == "d3plot" else ("matsum" if domain == "part" else "glstat"),
@@ -280,6 +290,8 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
         stored_point=stored_point,
         native_sampling=native_sampling,
     )
+    if selector is not None:
+        parameters["selector"] = selector.model_dump(mode="json")
     directory, manifest = service.jobs.create("extract_history", parameters)
     manifest["parameters"]["curve_spec"] = spec.model_dump(mode="json")
     manifest["inputs"] = [{"path": p, "sha256": h} for p, h in before.items()]
@@ -435,6 +447,9 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
             CheckResult(name=n, status="passed")
             for n in ("input_family_unchanged", "output_identity", "entities_complete")
         ]
+        if selector is not None:
+            data["selection"] = selection
+            checks.append(CheckResult(name="selector_resolved", status="passed"))
         if native_check:
             checks.append(CheckResult(name="native_histories_agree", status="passed"))
         result = JobResult(
