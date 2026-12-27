@@ -15,7 +15,7 @@ VELOCITY = ROOT / "docs/decisions/evidence/i08-velocity-sweep/evidence.json"
 SELECTOR = ROOT / "docs/decisions/evidence/i08-selector-discovery/evidence.json"
 STRICT = ROOT / "docs/decisions/evidence/i08-strict-discovery/evidence.json"
 RESULTS = ROOT / "docs/decisions/evidence/i08-result-selector-discovery/evidence.json"
-CURRENT = RESULTS
+CURRENT = ROOT / "docs/decisions/evidence/i08-recipe-sweep-discovery/evidence.json"
 RESULT_SOURCES = {"src/ls_prepost_mcp/" + name for name in (
     "field_metrics_tools.py", "history_tools.py", "result_selector.py", "post_tools.py", "automation/sweeps.py"
 )}
@@ -244,14 +244,14 @@ def test_automation_movie_commit_added_three_and_preserved_every_prior_declarati
     assert [r for r in after["operations"] if r["name"] not in ADDED] == before["operations"]
 
 
-@pytest.mark.parametrize("path", [AUTOMATION, RECORDED, VELOCITY, SELECTOR, STRICT, RESULTS],
-                         ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery", "strict-discovery", "result-selector"])
+@pytest.mark.parametrize("path", [AUTOMATION, RECORDED, VELOCITY, SELECTOR, STRICT, RESULTS, CURRENT],
+                         ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery", "strict-discovery", "result-selector", "recipe-sweep"])
 def test_captured_product_and_suite_bytes_are_bound_to_each_real_execution(path):
     data = json.loads(path.read_bytes())
-    sources = PRODUCTS | SCHEMA_SOURCES if path in (STRICT, SELECTOR, RESULTS) else PRODUCTS
-    if path in (STRICT, RESULTS):
+    sources = PRODUCTS | SCHEMA_SOURCES if path in (STRICT, SELECTOR, RESULTS, CURRENT) else PRODUCTS
+    if path in (STRICT, RESULTS, CURRENT):
         sources |= STRICT_SOURCES
-    if path == RESULTS:
+    if path in (RESULTS, CURRENT):
         sources |= RESULT_SOURCES
     assert {row["path"] for row in data["product_source_identity"]} == sources
     assert len(data["product_source_identity"]) == len(sources)
@@ -637,3 +637,18 @@ def test_results_capture_adds_only_two_optional_selectors_to_the_strict_profile(
         assert now["differences"]["additional_options"][name] == {
             "selector": {"anyOf": [{"$ref": "#/$defs/Selector"}, {"type": "null"}], "default": None}
         }
+
+
+def test_recipe_and_sweep_changes_leave_each_wire_profile_identical():
+    data, prior = _review_refresh(
+        CURRENT, RESULTS, "841fc51de0e79d283713c65a747e15bfd26623ea5104bf931e93d6832b186df5"
+    )
+    assert data["actual_git_revision"] == "50c24e30fc6573bd18aa3d175a760423a996d87a"
+    assert data["complete_source_files"] == 1207 and data["verified_archive_blobs"] == 2973
+    assert data["previous_evidence"]["changed_bound_sources"] == [
+        "src/ls_prepost_mcp/automation/recipes.py", "src/ls_prepost_mcp/automation/sweeps.py"
+    ]
+    assert data["previous_evidence"]["wire_identical"]
+    assert data["catalog"] == prior["catalog"]
+    assert data["readback"] == prior["readback"]
+    assert data["source_snapshot_sha256"] != prior["source_snapshot_sha256"]
