@@ -2,6 +2,7 @@
 import csv
 import hashlib
 import json
+import shutil
 import threading
 from pathlib import Path
 from xml.etree import ElementTree
@@ -81,6 +82,86 @@ def test_unexpected_shutdown_reuses_finished_measurements_and_refuses_uncertain_
     assert "Uncertain dispatch" in completed["data"]["cases"][1]["error"]
     assert initial == measurement.stat().st_mtime_ns
     assert not (directory / "c01/distance.csv").exists()
+
+
+def test_missing_checkpoint_receipt_and_directory_never_redispatch_a_completed_case(service, tmp_path):
+    first = service.run_sweep(**request(), max_cases=1)
+    original = Path(first["data"]["directory"])
+    # Simulate an incomplete restore of the study while preserving every original artifact.
+    restored = Service(Settings(tmp_path / "restored", allowed_roots=(DATA,)))
+    copy = restored.jobs.root / first["job_id"]
+    shutil.copytree(original, copy, ignore=shutil.ignore_patterns("c00"))
+    checkpoint = json.loads((copy / "job.json").read_bytes())
+    assert checkpoint["data"]["cases"][0]["status"] == "succeeded"
+    checkpoint["data"]["directory"] = str(copy)
+    del checkpoint["receipts"]["0"]
+    atomic_json(copy / "job.json", checkpoint)
+    with pytest.raises(ValueError, match="checkpoint"):
+        restored.run_sweep(**request(), resume_job_id=copy.name)
+    assert not list(copy.glob("c??"))
+
+
+@pytest.mark.parametrize("change", ["missing", "extra", "count", "values", "status", "truncated"])
+def test_corrupt_published_checkpoint_refused_before_resume(service, change):
+    first = service.run_sweep(**request(), max_cases=1)
+    root = Path(first["data"]["directory"])
+    checkpoint = json.loads((root / "job.json").read_bytes())
+    if change == "missing":
+        del checkpoint["receipts"]
+    elif change == "extra":
+        checkpoint["receipts"]["5"] = checkpoint["receipts"]["0"]
+    elif change == "count":
+        checkpoint["data"]["counts"]["succeeded"] = 2
+    elif change == "values":
+        checkpoint["data"]["cases"][0]["values"]["distance"] = 12.5
+    elif change == "status":
+        checkpoint["status"] = "succeeded"
+    else:
+        checkpoint["data"]["cases"].pop()
+    atomic_json(root / "job.json", checkpoint)
+    with pytest.raises(ValueError, match="checkpoint"):
+        service.run_sweep(**request(), resume_job_id=root.name)
+    assert not (root / "c01").exists() and not (root / "c02").exists()
+
+
+def test_interruption_during_second_publication_accepts_newer_case_receipts(service, monkeypatch):
+    first = service.run_sweep(**request(), max_cases=1)
+    root = Path(first["data"]["directory"])
+    checkpoint = (root / "job.json").read_bytes()
+
+    def interrupt(path, value):
+        if path == root / "job.json":
+            raise OSError("interrupted after a new receipt")
+        atomic_json(path, value)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(sweeps, "atomic_json", interrupt)
+        with pytest.raises(OSError, match="after a new receipt"):
+            service.run_sweep(**request(), resume_job_id=root.name, max_cases=1)
+    assert (root / "job.json").read_bytes() == checkpoint
+    saved = {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in root.glob("c??/case.json")}
+    assert len(saved) == 2
+    result = service.run_sweep(**request(), resume_job_id=root.name)
+    assert result["data"]["counts"] == {"succeeded": 3}
+    assert all((p.stat().st_mtime_ns, p.read_bytes()) == identity for p, identity in saved.items())
+
+
+def test_invalid_later_receipt_does_not_finalize_an_earlier_uncertain_case(service, monkeypatch):
+    def interrupt(path, value):
+        if path.name == "case.json":
+            raise OSError("interrupted after measurement")
+        atomic_json(path, value)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(sweeps, "atomic_json", interrupt)
+        with pytest.raises(OSError, match="after measurement"):
+            service.run_sweep(**request(), max_cases=1)
+    root, = service.jobs.root.iterdir()
+    (root / "c01").mkdir()
+    atomic_json(root / "c01/case.json", {"status": "failed", "error": "missing case information"})
+    with pytest.raises(ValueError, match="Invalid terminal case"):
+        service.run_sweep(**request(), resume_job_id=root.name)
+    assert not (root / "c00/case.json").exists() and not (root / "c02").exists()
 
 
 @pytest.mark.parametrize("tamper", ["model", "args", "case", "measurement", "outside"])

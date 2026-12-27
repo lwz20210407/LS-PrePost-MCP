@@ -236,15 +236,50 @@ def _case(service, directory, plan, nodes, template, index, *, recover=False):
     return row
 
 
-def _restore(service, directory, plan, nodes, template, saved):
+def _status(counts, total):
+    return ("succeeded" if counts.get("succeeded") == total else
+            "failed" if counts.get("failed") == total else "partial")
+
+
+def _checkpoint(manifest, plan):
+    """A published terminal case must have a receipt. Pending cases may now have one too."""
+    if manifest.get("status") == "created":
+        _require("data" not in manifest and "receipts" not in manifest, "Invalid initial sweep checkpoint")
+        return {}
+    data, saved = manifest.get("data"), manifest.get("receipts")
+    _require(isinstance(data, dict) and data.get("plan_sha256") == _hash(plan)
+             and isinstance(saved, dict), "Incomplete sweep checkpoint")
+    rows = data.get("cases")
+    _require(isinstance(rows, list) and len(rows) == len(plan["cases"]), "Incomplete sweep checkpoint rows")
+    committed, counts = {}, Counter()
+    for i, (case, row) in enumerate(zip(plan["cases"], rows, strict=True)):
+        _require(isinstance(row, dict) and row.get("status") in ("succeeded", "failed", "pending")
+                 and _hash({k: row.get(k) for k in case}) == _hash(case), "Invalid sweep checkpoint row")
+        counts[row["status"]] += 1
+        if row["status"] == "pending":
+            _require(row == dict(**case, status="pending"), "Invalid pending checkpoint row")
+        else:
+            _require(str(i) in saved, "Missing terminal checkpoint receipt")
+            committed[i] = saved[str(i)], row
+    _require(len(saved) == len(committed) and _hash(data.get("counts")) == _hash(dict(counts))
+             and manifest.get("status") == _status(counts, len(rows)), "Inconsistent sweep checkpoint")
+    return committed
+
+
+def _restore(service, directory, plan, nodes, template, manifest):
+    committed = _checkpoint(manifest, plan)
+    recover = []
     rows = []
     for i, case in enumerate(plan["cases"]):
         case_dir = _owned(directory, directory / f"c{i:02}")
         receipt = _owned(directory, case_dir / "case.json")
-        if str(i) in saved:
-            _require(receipt.is_file() and _digest(receipt) == saved[str(i)], "Completed receipt changed")
+        if i in committed:
+            _require(receipt.is_file() and _digest(receipt) == committed[i][0], "Completed receipt changed")
         if receipt.is_file():
             row = _read(directory, receipt)
+            if i in committed:
+                _require(_hash(row) == _hash(committed[i][1]), "Receipt differs from published checkpoint")
+            _require(isinstance(row, dict), "Invalid sweep case receipt")
             if row.get("status") == "succeeded":
                 expected = _reference(nodes, case["parameters"])
                 details = _checked_result(case_dir, plan, case["parameters"], expected, template)
@@ -253,11 +288,15 @@ def _restore(service, directory, plan, nodes, template, saved):
                 _require(row.get("status") == "failed" and isinstance(row.get("error"), str)
                          and _hash(row) == _hash(dict(**case, status="failed", error=row["error"])),
                          "Invalid terminal case")
-        elif case_dir.exists():
-            row = _case(service, directory, plan, nodes, template, i, recover=True)
         else:
+            if case_dir.exists():
+                _require(case_dir.is_dir(), "Invalid sweep case directory")
+                recover.append(i)
             row = dict(**case, status="pending")
         rows.append(row)
+    # Do not write recovery receipts until every existing receipt has passed validation.
+    for i in recover:
+        rows[i] = _case(service, directory, plan, nodes, template, i, recover=True)
     return rows
 
 
@@ -306,8 +345,7 @@ def _publish(directory, manifest, plan, rows):
         artifacts.append(dict(path=str(path), kind=kind, size_bytes=len(content), sha256=_digest(path),
                               verification="verified"))
     counts = dict(Counter(row["status"] for row in rows))
-    status = ("succeeded" if counts.get("succeeded") == len(rows) else
-              "failed" if counts.get("failed") == len(rows) else "partial")
+    status = _status(counts, len(rows))
     message = "Pending cases can be resumed. Failed and completed cases are terminal and never auto-replayed."
     result = JobResult(
         operation="run_sweep", job_id=directory.name, status=status, backend=plan["backend"],
@@ -356,7 +394,7 @@ class RecipeSweepTools:
                      and _hash(manifest["parameters"]) == _hash(plan), "Sweep inputs or engine changed")
             snapshot = _owned(directory, directory / "model.k")
             _require(_digest(snapshot) == plan["model_sha256"], "Frozen model changed")
-            rows = _restore(self, directory, plan, nodes, template, manifest.get("receipts", {}))
+            rows = _restore(self, directory, plan, nodes, template, manifest)
             pending = [i for i, row in enumerate(rows) if row["status"] == "pending"][:max_cases]
             with ThreadPoolExecutor(max_workers=workers) as pool:
                 jobs = {i: pool.submit(_case, self, directory, plan, nodes, template, i) for i in pending}
