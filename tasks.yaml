@@ -877,7 +877,12 @@ tasks:
     status: partial
     existing: [export_gui_animation, export_gui_field_animation, control_gui_animation]
     gaps:
-      - 只能从第 1 个状态、步长 1 导出；没有 GIF
+      - 已完成五版内层等效应力动画与独立首末帧复验，待独立评审。中层极值不一致的请求仍然拒绝，未外推到所有场量和层位。
+    evidence:
+      - tests/test_movie_von_mises_matrix.py
+      - docs/decisions/evidence/q09-field-movie/report.md
+      - docs/decisions/evidence/q09-field-movie/von-mises-d35b.json
+      - docs/decisions/evidence/q09-field-movie/recheck-35b.md
     acceptance:
       - 状态范围、步长、帧率可设；MP4 与 GIF 两种格式
       - 帧数、时间顺序、分辨率与参数一致；文件可解码
