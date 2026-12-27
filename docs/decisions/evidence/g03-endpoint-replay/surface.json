@@ -1,0 +1,1347 @@
+{
+  "schema": 1,
+  "task": "G03",
+  "native_executed": false,
+  "tree": "58a21f29a4443780a7f45c0491c5b4fffa0f8284",
+  "modules_sha256_lf": {
+    "examples/workflows/selector_states.py": "5568d8f986d06b0ac4572aef7964d84ed1dd9ebdb03f0591cfda4c5115c80d53",
+    "src/ls_prepost_mcp/result_entities.py": "9c266f41edeb7fcf96ef1785633d2c2ea5d6575cf066a0b782d617e047120ae7",
+    "src/ls_prepost_mcp/entity_query.py": "46d9ad8262996d2bdf73c554db8ea882474f8dfa1219c9e416e08a9cece43f35"
+  },
+  "measured_source": {
+    "actual_git_head": "fa0ee614dfb3688d7dcf522dc1dac0d32428ed07",
+    "source_snapshot_sha256": "4cdaefd242b3f3c89e2182171d1cad866cc53d01d8a20284e910c633cf84dee9",
+    "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "working_tree_dirty": false
+  },
+  "source_manifest_sha256_lf": "8ea74781a2501e4f9de1657b637a2ff5a3f4a460e159772ae30f07971b0b02d4",
+  "historical_data_sha256_lf": "cb0d90bd5bde5eccb11b766250a17dfd8d1e540630fcc7d20cf72a7486038d04",
+  "sources": {
+    "Bolt_B_Explicit": {
+      "source": "https://github.com/9AE52/editOpeniGame/tree/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit",
+      "model": "mainboltbexpl.k",
+      "keyword_sha256": {
+        "mainboltbexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+        "includes.k": "d768a210f0dae2182eb4fe0ff58df9ff45d8f87a14ac23ad5bb52634cb958de8",
+        "bolted_connection_b.k": "bf4a1d170c679d151964725e5e9433b225dc65b40bd74cb13d54b521bb0a5359",
+        "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f"
+      },
+      "result_files": 103,
+      "result_family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "raw_mismatch_nodes": 0,
+      "raw_max_abs_difference": 0.0,
+      "reference_dtype": "float32",
+      "aligned_max_abs_difference": 0.0,
+      "max_last_state_motion": 8.925534680748342
+    },
+    "PILLARS": {
+      "source": "https://github.com/jascott4427/PILLARS-LSDyna/tree/d1533914f3fe10b3427059f73665adc4996a201c/pillars_v2_airbag_open/keyfiles/100/30",
+      "model": "open_airbag_v136.k",
+      "keyword_sha256": {
+        "open_airbag_v136.k": "edfc35582bce8349c738a68fa9fe573b33e06a68bbe34fa4102c4b48dc8f423a"
+      },
+      "result_files": 2,
+      "result_family_sha256": "935c4131f8f8854a7e955825fa3daab3bc450d6ab0a3541fe0122a8a64f221bd",
+      "raw_mismatch_nodes": 0,
+      "raw_max_abs_difference": 0.0,
+      "reference_dtype": "float64",
+      "aligned_max_abs_difference": 0.0,
+      "max_last_state_motion": 0.0
+    },
+    "HAT": {
+      "source": "https://github.com/Renumics/mesh2vec/tree/4b4b95ea465ea33a853728947fb34d374f5181e9/data/hat",
+      "model": "Hatprofile.k",
+      "keyword_sha256": {
+        "Hatprofile.k": "404c961080c709a56edb026b3526aa4ca04a8c0ba416a8d8c2112d405ef422e5"
+      },
+      "result_files": 2,
+      "result_family_sha256": "226b124848dac591ebc75d0640c87736ad6f6509016f81e0035cfa931340068d",
+      "raw_mismatch_nodes": 3952,
+      "raw_max_abs_difference": 30.000003814697266,
+      "reference_dtype": "float32",
+      "moved_part": 9,
+      "translation": [
+        0,
+        0,
+        30
+      ],
+      "original_plot_name": "HAT.d3plot",
+      "aligned_max_abs_difference": 0.0,
+      "max_last_state_motion": 31.084864854812622
+    }
+  },
+  "mismatches": [
+    {
+      "keyword": "Bolt_B_Explicit",
+      "d3plot": "PILLARS",
+      "reason": "Part IDs differ"
+    },
+    {
+      "keyword": "HAT",
+      "d3plot": "Bolt_B_Explicit",
+      "reason": "Part IDs differ"
+    }
+  ],
+  "cases": [
+    {
+      "case": "Bolt_B_Explicit",
+      "tag": "surface",
+      "state": 102,
+      "state_count": 102,
+      "time": 5.00006628036499,
+      "keyword_selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "boolean",
+          "operator": "intersection",
+          "operands": [
+            {
+              "kind": "surface",
+              "part_ids": [
+                10
+              ],
+              "feature_angle_degrees": null
+            },
+            {
+              "kind": "plane",
+              "origin": [
+                0.0,
+                0.0,
+                24.99
+              ],
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "tolerance": 0.0,
+              "side": "positive"
+            }
+          ]
+        },
+        "configuration": "reference",
+        "state": null,
+        "validity": "all"
+      },
+      "result_predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "surface",
+            "part_ids": [
+              10
+            ],
+            "feature_angle_degrees": null
+          },
+          {
+            "kind": "plane",
+            "origin": [
+              0.0,
+              0.0,
+              24.99
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "tolerance": 0.0,
+            "side": "positive"
+          }
+        ]
+      },
+      "node_sets": [],
+      "reference_ids": [
+        100030,
+        100093,
+        100188,
+        100189,
+        100196,
+        100201,
+        100209,
+        100215,
+        100220,
+        100226,
+        100233,
+        100239,
+        100245,
+        100250,
+        100254,
+        100257,
+        100284,
+        100285,
+        100291,
+        100296,
+        100300,
+        100303,
+        100305,
+        100339,
+        100342,
+        100346,
+        100349,
+        100352,
+        100354,
+        100472,
+        100490,
+        100495,
+        100509,
+        100542,
+        100547,
+        100555,
+        100574,
+        100605,
+        100612,
+        100616,
+        100647,
+        100651,
+        100667,
+        100671,
+        100705,
+        100716,
+        100717,
+        100762,
+        100767,
+        100772,
+        100788,
+        100822,
+        100852,
+        100899,
+        100900,
+        100907,
+        100912,
+        100956,
+        100957,
+        100958,
+        100962,
+        100964,
+        100967,
+        100973,
+        100984,
+        101012,
+        101014,
+        101033,
+        101054,
+        101073,
+        101074,
+        101132,
+        101141,
+        101157,
+        101159,
+        101174,
+        101183,
+        101190,
+        101193,
+        101206,
+        101230,
+        101247,
+        101264,
+        101275,
+        101281,
+        101310,
+        101318
+      ],
+      "deformed_ids": [
+        100030,
+        100093,
+        100188,
+        100189,
+        100196,
+        100201,
+        100209,
+        100215,
+        100220,
+        100226,
+        100233,
+        100239,
+        100245,
+        100250,
+        100254,
+        100257,
+        100303,
+        100305,
+        100339,
+        100342,
+        100346,
+        100349,
+        100352,
+        100472,
+        100490,
+        100495,
+        100509,
+        100542,
+        100547,
+        100555,
+        100574,
+        100605,
+        100612,
+        100616,
+        100647,
+        100651,
+        100667,
+        100671,
+        100705,
+        100716,
+        100717,
+        100762,
+        100767,
+        100772,
+        100788,
+        100822,
+        100852,
+        100899,
+        100900,
+        100907,
+        100912,
+        100956,
+        100957,
+        100958,
+        100962,
+        100964,
+        100967,
+        100973,
+        100984,
+        101012,
+        101014,
+        101033,
+        101054,
+        101073,
+        101074,
+        101132,
+        101141,
+        101157,
+        101159,
+        101174,
+        101183,
+        101190,
+        101193,
+        101206,
+        101230,
+        101247,
+        101264,
+        101275,
+        101281,
+        101310,
+        101318
+      ],
+      "entered": [],
+      "left": [
+        100284,
+        100285,
+        100291,
+        100296,
+        100300,
+        100354
+      ],
+      "quantity": "displacement_z",
+      "samples": 8262,
+      "csv_sha256": "e695c1c06a9002553220910903b7de092ed99dbccc0daff12ea3264a8ac08552",
+      "warnings": {
+        "keyword": [],
+        "reference": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ],
+        "deformed": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ]
+      },
+      "identification_status": {
+        "keyword": "succeeded",
+        "reference": "partial",
+        "deformed": "partial"
+      },
+      "beams": 70,
+      "runs": {
+        "full": {
+          "keyword": "7a47a598564e47b09f62516b9b949d5c",
+          "reference": "dc730d73bcff46c3b2e3e46c4ab5acd4",
+          "deformed": "6477faa6a1f64e52a08ad502ee560f4e",
+          "history": "c9daf5dc80264d2eb2b9ad7f995a1d55"
+        },
+        "compact": {
+          "keyword": "6829c399aed54394a581765db25156cc",
+          "reference": "cba2af0201c846d9b1c3bf05fbf4acbb",
+          "deformed": "9bdcac3e16b046a386fff26a5416a5dc",
+          "history": "0051fc825d9d49bea2a58d1bb0f876ce"
+        }
+      }
+    },
+    {
+      "case": "Bolt_B_Explicit",
+      "tag": "box",
+      "state": 102,
+      "state_count": 102,
+      "time": 5.00006628036499,
+      "keyword_selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "boolean",
+          "operator": "intersection",
+          "operands": [
+            {
+              "kind": "surface",
+              "part_ids": [
+                10
+              ],
+              "feature_angle_degrees": null
+            },
+            {
+              "kind": "box",
+              "minimum": [
+                -0.01,
+                -3.71,
+                24.995
+              ],
+              "maximum": [
+                0.01,
+                -3.69,
+                25.005
+              ]
+            }
+          ]
+        },
+        "configuration": "reference",
+        "state": null,
+        "validity": "all"
+      },
+      "result_predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "surface",
+            "part_ids": [
+              10
+            ],
+            "feature_angle_degrees": null
+          },
+          {
+            "kind": "box",
+            "minimum": [
+              -0.01,
+              -3.71,
+              24.995
+            ],
+            "maximum": [
+              0.01,
+              -3.69,
+              25.005
+            ]
+          }
+        ]
+      },
+      "node_sets": [],
+      "reference_ids": [
+        100284
+      ],
+      "deformed_ids": [],
+      "entered": [],
+      "left": [
+        100284
+      ],
+      "quantity": "displacement_z",
+      "samples": 0,
+      "csv_sha256": null,
+      "warnings": {
+        "keyword": [],
+        "reference": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ],
+        "deformed": [
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ]
+      },
+      "identification_status": {
+        "keyword": "succeeded",
+        "reference": "partial",
+        "deformed": "partial"
+      },
+      "beams": 70,
+      "runs": {
+        "full": {
+          "keyword": "950857d22dbe442386ad4b5fe4b44201",
+          "reference": "2894fc66fad740b6853a2fbf6f042768",
+          "deformed": "6d34aa5a639f4064881101cf892b66ab"
+        },
+        "compact": {
+          "keyword": "21819e28712a4710ba993e1c79939314",
+          "reference": "e4cd195bc4f04674939310882623199f",
+          "deformed": "ace703700df944e496a26e1441d47497"
+        }
+      }
+    },
+    {
+      "case": "Bolt_B_Explicit",
+      "tag": "sets",
+      "state": 102,
+      "state_count": 102,
+      "time": 5.00006628036499,
+      "keyword_selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "sets",
+          "ids": [
+            20
+          ],
+          "set_type": "node"
+        },
+        "configuration": "reference",
+        "state": null,
+        "validity": "all"
+      },
+      "result_predicate": {
+        "kind": "ids",
+        "ids": [
+          200034,
+          200039,
+          200044,
+          200050,
+          200057,
+          200065,
+          200074,
+          200206,
+          200211,
+          200216,
+          200222,
+          200229,
+          200237,
+          200246,
+          200435,
+          200613,
+          200614
+        ]
+      },
+      "node_sets": [
+        20
+      ],
+      "reference_ids": [
+        200034,
+        200039,
+        200044,
+        200050,
+        200057,
+        200065,
+        200074,
+        200206,
+        200211,
+        200216,
+        200222,
+        200229,
+        200237,
+        200246,
+        200435,
+        200613,
+        200614
+      ],
+      "deformed_ids": [
+        200034,
+        200039,
+        200044,
+        200050,
+        200057,
+        200065,
+        200074,
+        200206,
+        200211,
+        200216,
+        200222,
+        200229,
+        200237,
+        200246,
+        200435,
+        200613,
+        200614
+      ],
+      "entered": [],
+      "left": [],
+      "quantity": "displacement_x",
+      "samples": 1734,
+      "csv_sha256": "827af4d11e48061385b1d046a48a6799509b7e769ffe6ca212c33ec1eba41d53",
+      "warnings": {
+        "keyword": [],
+        "reference": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ],
+        "deformed": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ]
+      },
+      "identification_status": {
+        "keyword": "succeeded",
+        "reference": "partial",
+        "deformed": "partial"
+      },
+      "beams": 70,
+      "runs": {
+        "full": {
+          "keyword": "a296143d2d014116bdfc71118578114b",
+          "reference": "883db8665d894984b5b246608bcca342",
+          "deformed": "366a5148fb764a9c9831699c0c8b125c",
+          "history": "875cc30d61e740ea8576b15813d28137"
+        },
+        "compact": {
+          "keyword": "bfc9775e474e44f385dc05bcf2aa5ad1",
+          "reference": "71cf602ab10e4846bfc7cff1eba3cddc",
+          "deformed": "ea264b35e105433983527b11a09d83f3",
+          "history": "95a07dd48cc84bb2b9ab4bc075232ea0"
+        }
+      }
+    },
+    {
+      "case": "PILLARS",
+      "tag": "air",
+      "state": 1,
+      "state_count": 1,
+      "time": 0.0,
+      "keyword_selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "boolean",
+          "operator": "intersection",
+          "operands": [
+            {
+              "kind": "parts",
+              "ids": [
+                8
+              ]
+            },
+            {
+              "kind": "plane",
+              "origin": [
+                39.5,
+                0.0,
+                0.0
+              ],
+              "normal": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "tolerance": 0.0,
+              "side": "positive"
+            }
+          ]
+        },
+        "configuration": "reference",
+        "state": null,
+        "validity": "all"
+      },
+      "result_predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "parts",
+            "ids": [
+              8
+            ]
+          },
+          {
+            "kind": "plane",
+            "origin": [
+              39.5,
+              0.0,
+              0.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "tolerance": 0.0,
+            "side": "positive"
+          }
+        ]
+      },
+      "node_sets": [],
+      "reference_ids": [
+        24525,
+        24526,
+        24527,
+        24531,
+        24532,
+        24533,
+        24537,
+        24538,
+        24539
+      ],
+      "deformed_ids": [
+        24525,
+        24526,
+        24527,
+        24531,
+        24532,
+        24533,
+        24537,
+        24538,
+        24539
+      ],
+      "entered": [],
+      "left": [],
+      "quantity": "displacement_x",
+      "samples": 9,
+      "csv_sha256": "1299fc9878eb6f2b07631526954ed4acdffeb18a10667c4c082648b07c5be51a",
+      "warnings": {
+        "keyword": [],
+        "reference": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ],
+        "deformed": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ]
+      },
+      "identification_status": {
+        "keyword": "succeeded",
+        "reference": "partial",
+        "deformed": "partial"
+      },
+      "beams": 4,
+      "runs": {
+        "full": {
+          "keyword": "46b0ed4e55a245ad99acfa7876eaa382",
+          "reference": "b3a6c873a9f340abaa1cef76485e2a33",
+          "deformed": "b260868f61e347138ba9aa396635064a",
+          "history": "3c1b5718046640ff8e798ce61df457ec"
+        },
+        "compact": {
+          "keyword": "24f785f7065744be9f9dba9fae1af026",
+          "reference": "955362cd6b694190b73d1fcde5a616d9",
+          "deformed": "e5ca1312e9b246d6bb89d964fc960ed6",
+          "history": "e46bd704a2fa4ecd80d327f2a9ca61b4"
+        }
+      }
+    },
+    {
+      "case": "HAT",
+      "tag": "hat",
+      "state": 3,
+      "state_count": 3,
+      "time": 1.500611424446106,
+      "keyword_selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "boolean",
+          "operator": "intersection",
+          "operands": [
+            {
+              "kind": "parts",
+              "ids": [
+                2
+              ]
+            },
+            {
+              "kind": "sphere",
+              "center": [
+                250.0,
+                0.0,
+                0.0
+              ],
+              "radius": 20.0
+            }
+          ]
+        },
+        "configuration": "reference",
+        "state": null,
+        "validity": "all"
+      },
+      "result_predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "parts",
+            "ids": [
+              2
+            ]
+          },
+          {
+            "kind": "sphere",
+            "center": [
+              250.0,
+              0.0,
+              0.0
+            ],
+            "radius": 20.0
+          }
+        ]
+      },
+      "node_sets": [],
+      "reference_ids": [
+        2002119,
+        2002120,
+        2002286,
+        2002287,
+        2002288,
+        2002289,
+        2002290,
+        2002291,
+        2002292,
+        2002293,
+        2002294,
+        2002295,
+        2002448,
+        2002449,
+        2002450,
+        2002451,
+        2002452,
+        2002453,
+        2002454,
+        2002455,
+        2002456,
+        2002457,
+        2002458,
+        2002459,
+        2002460,
+        2002461,
+        2002605,
+        2002606,
+        2002607,
+        2002608,
+        2002609,
+        2002610,
+        2002611,
+        2002612,
+        2002613,
+        2002614,
+        2002615,
+        2002616,
+        2002617,
+        2002618,
+        2002719,
+        2002720,
+        2002721,
+        2002722,
+        2002723,
+        2002724,
+        2002725,
+        2002726,
+        2002727
+      ],
+      "deformed_ids": [
+        2002454,
+        2002455,
+        2002456,
+        2002457,
+        2002458,
+        2002459,
+        2002608,
+        2002609,
+        2002610,
+        2002611,
+        2002612,
+        2002613,
+        2002614,
+        2002615,
+        2002616,
+        2002617,
+        2002723,
+        2002724,
+        2002725,
+        2002726,
+        2002727
+      ],
+      "entered": [],
+      "left": [
+        2002119,
+        2002120,
+        2002286,
+        2002287,
+        2002288,
+        2002289,
+        2002290,
+        2002291,
+        2002292,
+        2002293,
+        2002294,
+        2002295,
+        2002448,
+        2002449,
+        2002450,
+        2002451,
+        2002452,
+        2002453,
+        2002460,
+        2002461,
+        2002605,
+        2002606,
+        2002607,
+        2002618,
+        2002719,
+        2002720,
+        2002721,
+        2002722
+      ],
+      "quantity": "displacement_z",
+      "samples": 63,
+      "csv_sha256": "91a11d9787500f32ee50cab37e11dc661f2e58be5abf37ca7debf11a0c392a8c",
+      "warnings": {
+        "keyword": [
+          "Ownership/bounds omit unsupported element connectivity"
+        ],
+        "reference": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ],
+        "deformed": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ]
+      },
+      "identification_status": {
+        "keyword": "partial",
+        "reference": "partial",
+        "deformed": "partial"
+      },
+      "beams": 0,
+      "runs": {
+        "full": {
+          "keyword": "0288d5953c08405a88cc2b9f9db4b525",
+          "reference": "41eab91708d148a5a146a5cad77172e7",
+          "deformed": "bb86526e40024b928e8c9d13e9c3b524",
+          "history": "972951737d014429b473f5e78a35d32b"
+        },
+        "compact": {
+          "keyword": "59d2f78777bc4480b90e69874dcd767a",
+          "reference": "1dbb429dedc94093b2ec2da61f76c4fb",
+          "deformed": "a7724f78a8af42b7804d84269c7c8a3e",
+          "history": "4bd788e5761543d091198aadd2f6ae0c"
+        }
+      }
+    },
+    {
+      "case": "Bolt_B_Explicit",
+      "tag": "part",
+      "state": 102,
+      "state_count": 102,
+      "time": 5.00006628036499,
+      "keyword_selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "boolean",
+          "operator": "intersection",
+          "operands": [
+            {
+              "kind": "parts",
+              "ids": [
+                20
+              ]
+            },
+            {
+              "kind": "plane",
+              "origin": [
+                74.0,
+                0.0,
+                0.0
+              ],
+              "normal": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "tolerance": 0.0,
+              "side": "positive"
+            }
+          ]
+        },
+        "configuration": "reference",
+        "state": null,
+        "validity": "all"
+      },
+      "result_predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "parts",
+            "ids": [
+              20
+            ]
+          },
+          {
+            "kind": "plane",
+            "origin": [
+              74.0,
+              0.0,
+              0.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "tolerance": 0.0,
+            "side": "positive"
+          }
+        ]
+      },
+      "node_sets": [],
+      "reference_ids": [
+        200034,
+        200039,
+        200044,
+        200050,
+        200057,
+        200065,
+        200074,
+        200206,
+        200211,
+        200216,
+        200222,
+        200229,
+        200237,
+        200246,
+        200435,
+        200613,
+        200614
+      ],
+      "deformed_ids": [
+        200001,
+        200033,
+        200034,
+        200035,
+        200036,
+        200037,
+        200039,
+        200041,
+        200042,
+        200044,
+        200047,
+        200048,
+        200050,
+        200054,
+        200055,
+        200057,
+        200062,
+        200063,
+        200065,
+        200071,
+        200072,
+        200074,
+        200082,
+        200083,
+        200092,
+        200196,
+        200197,
+        200198,
+        200200,
+        200201,
+        200204,
+        200205,
+        200206,
+        200210,
+        200211,
+        200212,
+        200216,
+        200218,
+        200219,
+        200222,
+        200226,
+        200227,
+        200229,
+        200235,
+        200236,
+        200237,
+        200245,
+        200246,
+        200435,
+        200613,
+        200614
+      ],
+      "entered": [
+        200001,
+        200033,
+        200035,
+        200036,
+        200037,
+        200041,
+        200042,
+        200047,
+        200048,
+        200054,
+        200055,
+        200062,
+        200063,
+        200071,
+        200072,
+        200082,
+        200083,
+        200092,
+        200196,
+        200197,
+        200198,
+        200200,
+        200201,
+        200204,
+        200205,
+        200210,
+        200212,
+        200218,
+        200219,
+        200226,
+        200227,
+        200235,
+        200236,
+        200245
+      ],
+      "left": [],
+      "quantity": "displacement_x",
+      "samples": 5202,
+      "csv_sha256": "4fcc08f68368f9dd7e10d33121795621f9275d65909e505a362274b5803e14fb",
+      "warnings": {
+        "keyword": [],
+        "reference": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ],
+        "deformed": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ]
+      },
+      "identification_status": {
+        "keyword": "succeeded",
+        "reference": "partial",
+        "deformed": "partial"
+      },
+      "beams": 70,
+      "runs": {
+        "full": {
+          "keyword": "3d8713bef802453a978fc2407ad6c920",
+          "reference": "c9b52a42e04943d0ad13c08fb53f0367",
+          "deformed": "327a20428e5d4a1eb7d525e056270999",
+          "history": "299fd2bf533a4ad6a976c864c7ca9486"
+        },
+        "compact": {
+          "keyword": "1f08a86d714247f6a01e06eab35630f5",
+          "reference": "ec6190b8104c400e97d7280d22c8d01b",
+          "deformed": "38d74ea72adf48b79b131a8ef1418a95",
+          "history": "9d2d2931808c492990aa66d3a2a74757"
+        }
+      }
+    },
+    {
+      "case": "Bolt_B_Explicit",
+      "tag": "part",
+      "state": 51,
+      "state_count": 102,
+      "time": 2.4998559951782227,
+      "keyword_selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "boolean",
+          "operator": "intersection",
+          "operands": [
+            {
+              "kind": "parts",
+              "ids": [
+                20
+              ]
+            },
+            {
+              "kind": "plane",
+              "origin": [
+                74.0,
+                0.0,
+                0.0
+              ],
+              "normal": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "tolerance": 0.0,
+              "side": "positive"
+            }
+          ]
+        },
+        "configuration": "reference",
+        "state": null,
+        "validity": "all"
+      },
+      "result_predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "parts",
+            "ids": [
+              20
+            ]
+          },
+          {
+            "kind": "plane",
+            "origin": [
+              74.0,
+              0.0,
+              0.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "tolerance": 0.0,
+            "side": "positive"
+          }
+        ]
+      },
+      "node_sets": [],
+      "reference_ids": [
+        200034,
+        200039,
+        200044,
+        200050,
+        200057,
+        200065,
+        200074,
+        200206,
+        200211,
+        200216,
+        200222,
+        200229,
+        200237,
+        200246,
+        200435,
+        200613,
+        200614
+      ],
+      "deformed_ids": [
+        200034,
+        200039,
+        200044,
+        200050,
+        200057,
+        200065,
+        200074,
+        200206,
+        200211,
+        200216,
+        200222,
+        200229,
+        200237,
+        200246,
+        200435,
+        200613,
+        200614
+      ],
+      "entered": [],
+      "left": [],
+      "quantity": "displacement_x",
+      "samples": 1734,
+      "csv_sha256": "827af4d11e48061385b1d046a48a6799509b7e769ffe6ca212c33ec1eba41d53",
+      "warnings": {
+        "keyword": [],
+        "reference": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ],
+        "deformed": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ]
+      },
+      "identification_status": {
+        "keyword": "succeeded",
+        "reference": "partial",
+        "deformed": "partial"
+      },
+      "beams": 70,
+      "runs": {
+        "full": {
+          "keyword": "8afc44b84452402496959193743bf930",
+          "reference": "ece67ce5a233430991249d3dfa04d68c",
+          "deformed": "d1236ed121474e8f96fe1cbaba867e2a",
+          "history": "68a71b01a6de45b9b7681ebf789a849f"
+        },
+        "compact": {
+          "keyword": "d52a1585c1c84908ab6037f5a894b5fd",
+          "reference": "edf923faf7b6405f85e202bf8ab30ed4",
+          "deformed": "f462a3f7e9004d2f99842280374b601c",
+          "history": "a5efb365c55c4f7b9685c30cfa247e61"
+        }
+      }
+    },
+    {
+      "case": "Bolt_B_Explicit",
+      "tag": "ids",
+      "state": 102,
+      "state_count": 102,
+      "time": 5.00006628036499,
+      "keyword_selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "ids",
+          "ids": [
+            200034,
+            200057
+          ]
+        },
+        "configuration": "reference",
+        "state": null,
+        "validity": "all"
+      },
+      "result_predicate": {
+        "kind": "ids",
+        "ids": [
+          200034,
+          200057
+        ]
+      },
+      "node_sets": [],
+      "reference_ids": [
+        200034,
+        200057
+      ],
+      "deformed_ids": [
+        200034,
+        200057
+      ],
+      "entered": [],
+      "left": [],
+      "quantity": "displacement_x",
+      "samples": 204,
+      "csv_sha256": "97b2a1ea81f895b61df3d39646783f0492f8c381241879cbf121d68c4cc80dbc",
+      "warnings": {
+        "keyword": [],
+        "reference": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ],
+        "deformed": [
+          "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+          "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+        ]
+      },
+      "identification_status": {
+        "keyword": "succeeded",
+        "reference": "partial",
+        "deformed": "partial"
+      },
+      "beams": 70,
+      "runs": {
+        "full": {
+          "keyword": "2c1d32e0998343838920bdeb1314f2ae",
+          "reference": "c603f6c3aadb4c9693fc0a683ef5673f",
+          "deformed": "ce4a1e97b5124127a1256f035f2bcf6e",
+          "history": "a8d38dde35cb4f349d6d706dfdfb3512"
+        },
+        "compact": {
+          "keyword": "de9f7a0265f14115ae415d09bee4972c",
+          "reference": "4003e8fb2ec44705ba85c1e790dff7a3",
+          "deformed": "e3214b5047304146ab1b4a3aa18bdc60",
+          "history": "748e10d761f0458daa4c6192b942c248"
+        }
+      }
+    }
+  ],
+  "job_count": 62,
+  "curves": 396,
+  "samples": 34416
+}
