@@ -56,6 +56,14 @@ def session_service(tmp_path):
     return service, sessions
 
 
+def test_parallel_fit_does_not_reset_a_live_sessions_zoom(session_service):
+    service, sessions = session_service
+    reply = service.set_view(context="session", session_id=SESSION, view="front", projection="parallel",
+                             fit=True, capture=False)
+    assert reply["status"] == "succeeded"
+    assert sessions.calls[0][1]["commands"] == ["front", "parallel", "ac"]
+
+
 def test_set_view_is_a_registered_target_tool_with_typed_signature(tmp_path):
     record = resolve_operation("set_view")
     assert (record.target, record.task_id, record.legacy_until) == ("set_view", "G01", None)
