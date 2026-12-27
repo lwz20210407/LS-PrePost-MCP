@@ -110,7 +110,7 @@ def verify_inputs(directory, plan, *, original=False):
         _require(_digest(_owned(root, root / name)) == digest, "Velocity input or frozen INCLUDE changed")
 
 
-def _verify_edit(case_dir, plan, source, edit, target, response):
+def _verify_edit(case_dir, plan, source, edit, target, token, response):
     root = case_dir.parent
     jobs = _owned(root, case_dir / "jobs")
     candidates = [_owned(root, p) for p in jobs.iterdir() if re.fullmatch("[a-f0-9]{32}", p.name)]
@@ -128,9 +128,13 @@ def _verify_edit(case_dir, plan, source, edit, target, response):
                  "edits_applied", "no_new_dangling_references", "saved_deck_reloads"},
              f"Unverified velocity edit: {result.error}")
     changed = str(source.parent / target["file"])
-    change, = result.data["changes"]
-    _require(change["keyword"] == KEY and change["line"] == target["line"] and change["file"] == changed
-             and change["exact"] is True and not result.data["new_dangling"], "Unexpected velocity edit")
+    expected = dict(edit=0, file=changed, line=target["line"], keyword=KEY, description=f"vz={token}", exact=True)
+    # An edit can target the same VZ bytes. The editor marks the target as touched,
+    # but modified_files lists only files whose contents differ from the source.
+    modified = [changed] if token.rjust(target["width"]) != target["raw"] else []
+    _require(_hash(result.data.get("changes")) == _hash([expected])
+             and _hash(result.data.get("modified_files")) == _hash(modified)
+             and not result.data["new_dangling"], "Unexpected velocity edit or modified files")
     dest = _owned(root, job / "deck")
     main = _owned(root, dest / source.name)
     _require(Path(result.data["main"]) == main and len(result.artifacts) == len(plan["files"]),
@@ -142,6 +146,7 @@ def _verify_edit(case_dir, plan, source, edit, target, response):
         _require(name in plan["files"] and name not in hashes and artifact.kind == "keyword"
                  and artifact.verification == "verified" and artifact.size_bytes == file.stat().st_size <= LIMIT
                  and artifact.metadata["source"] == str(source.parent / name)
+                 and artifact.metadata.get("modified") is (name == target["file"])
                  and artifact.sha256 == _digest(file)
                  and (name == target["file"] or artifact.sha256 == plan["files"][name]),
                  "Velocity artifact or untouched INCLUDE changed")
@@ -164,7 +169,7 @@ def evaluate(service, case_dir, plan, params, *, recover):
         verify_inputs(directory, plan)
         child = type(service)(replace(service.settings, workspace=case_dir, allowed_roots=(source.parent,)))
         response = child.edit_keywords(str(source), [edit])
-    main, job_id, job_sha, hashes = _verify_edit(case_dir, plan, source, edit, target, response)
+    main, job_id, job_sha, hashes = _verify_edit(case_dir, plan, source, edit, target, token, response)
     # Reconstruct the one permissible change from the original bytes, including encoding and line endings.
     name = target["file"]
     raw = _owned(directory, source.parent / name).read_bytes()
