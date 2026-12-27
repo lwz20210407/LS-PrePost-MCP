@@ -14,6 +14,7 @@ RECORDED = ROOT / "docs/decisions/evidence/i08-recorded-fringe/evidence.json"
 VELOCITY = ROOT / "docs/decisions/evidence/i08-velocity-sweep/evidence.json"
 SELECTOR = ROOT / "docs/decisions/evidence/i08-selector-discovery/evidence.json"
 CURRENT = ROOT / "docs/decisions/evidence/i08-strict-discovery/evidence.json"
+ISOLATED = ROOT / "docs/decisions/evidence/i08-recipe-isolation/evidence.json"
 STRICT_SOURCES = {"src/ls_prepost_mcp/" + name for name in (
     "model_target_tools.py", "automation/recipes.py", "model_recipes.py", "script_tools.py"
 )}
@@ -30,7 +31,7 @@ def read():
 
 
 def test_migration_evidence_has_current_code_and_registry_data_identities():
-    data = json.loads(CURRENT.read_bytes())
+    data = json.loads(ISOLATED.read_bytes())
     assert PRODUCTS <= {item["path"] for item in data["product_source_identity"]}
     for item in data["product_source_identity"] + data["test_source_identity"]:
         content = (ROOT / item["path"]).read_bytes().replace(b"\r\n", b"\n")
@@ -239,12 +240,13 @@ def test_automation_movie_commit_added_three_and_preserved_every_prior_declarati
     assert [r for r in after["operations"] if r["name"] not in ADDED] == before["operations"]
 
 
-@pytest.mark.parametrize("path", [AUTOMATION, RECORDED, VELOCITY, SELECTOR, CURRENT],
-                         ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery", "strict-discovery"])
+@pytest.mark.parametrize("path", [AUTOMATION, RECORDED, VELOCITY, SELECTOR, CURRENT, ISOLATED],
+                         ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery", "strict-discovery",
+                              "recipe-isolation"])
 def test_captured_product_and_suite_bytes_are_bound_to_each_real_execution(path):
     data = json.loads(path.read_bytes())
-    sources = PRODUCTS | SCHEMA_SOURCES if path in (CURRENT, SELECTOR) else PRODUCTS
-    if path == CURRENT:
+    sources = PRODUCTS | SCHEMA_SOURCES if path in (CURRENT, SELECTOR, ISOLATED) else PRODUCTS
+    if path in (CURRENT, ISOLATED):
         sources |= STRICT_SOURCES
     assert {row["path"] for row in data["product_source_identity"]} == sources
     assert len(data["product_source_identity"]) == len(sources)
@@ -559,3 +561,34 @@ def test_current_descriptions_cover_every_name_and_operation_id_without_invoking
         assert "minLength" not in field and "maxLength" not in field
         assert [field["minItems"], field.get("maxItems")] == limits
     assert not (tmp_path / "jobs").exists()
+
+
+def test_isolated_recipe_refresh_preserves_all_wire_responses_and_suite_inputs():
+    raw = ISOLATED.read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "f66556a0ceff55d9b2e369864bcf8ce6a7066981bb6b76be774e891ece87103e"
+    prior = json.loads(CURRENT.read_bytes())
+    sample = json.loads(raw)
+    assert sample["actual_git_revision"] == "252b583f2c21a72394e53e62c026f68c8f8605d9"
+    assert sample["git_tree"] == "3e981b7863d325107cd146dd086d150aa6eee5d8"
+    assert sample["source_snapshot_sha256"] == "42dd1f008984b888155b416d2864fd0a3c7cb8b642f852f08b84975695505d0d"
+    assert sample["verified_archive_blobs"] == 2972 and sample["complete_source_files"] == 1204
+    assert sample["source_checkpoints"] == 3 and sample["source_unchanged"]
+    assert not sample["native_executed"] and not sample["task_status_changed"]
+    last = sample["previous_evidence"]
+    assert ROOT / last["path"] == CURRENT and last["actual_git_revision"] == prior["actual_git_revision"]
+    for path, key in [(CURRENT, "sha256_lf"), (CURRENT.with_name("report.md"), "report_sha256_lf")]:
+        assert hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == last[key]
+    old = {entry["path"]: entry for entry in prior["product_source_identity"]}
+    new = {entry["path"]: entry for entry in sample["product_source_identity"]}
+    assert old.keys() == new.keys() and len(new) == 10
+    assert [p for p in old if old[p] != new[p]] == last["changed_bound_sources"] == [
+        "src/ls_prepost_mcp/automation/recipes.py"
+    ]
+    assert prior["test_source_identity"] == sample["test_source_identity"]
+    assert sample["catalog"] == prior["catalog"] and sample["all_profiles_byte_identical"]
+    assert sample["readback"] == prior["readback"]
+    assert sample["catalog_comparison_baseline"] == prior["previous_evidence"]["actual_git_revision"]
+    for group, counts in [("current_suite", (31, 0, 6)), ("optional_sdk_absence", (18, 2, 0))]:
+        fresh = sample[group]
+        assert tuple(fresh[k] for k in ("passed", "deselected", "stdio_cases")) == counts
+        assert fresh["junit_sha256"] != prior[group]["junit_sha256"]
