@@ -222,10 +222,12 @@ def scoped_mesh_state(dc, lp, parameters, output_directory=None):
     if geometry_only:
         # Never call the unsafe beam connectivity binding. Require all
         # structural elements to be accounted for by the two supported types.
-        shells, solids = int(get("num_shell_elements")), int(get("num_solid_elements"))
-        mixed_mesh = bool(shells and solids)
-        covered = shells + solids
-        if int(get("num_beam_elements")) or covered != int(get("num_elements")):
+        counts = {label: get("num_" + label + "_elements") for label in ("shell", "solid", "beam")}
+        total = get("num_elements")
+        if any(type(n) is not int or n < 0 for n in list(counts.values()) + [total]):
+            raise ValueError("Invalid native transformed element count")
+        mixed_mesh = bool(counts["shell"] and counts["solid"])
+        if counts["beam"] or counts["shell"] + counts["solid"] != total:
             raise ValueError("Transformed mesh verification covers shell and solid elements only")
     mass_nodes = {row[0] for row in masses.values()}
     if masses and (domain == "element" or topology is not None or normal_scope is not None):
@@ -353,10 +355,15 @@ def scoped_mesh_state(dc, lp, parameters, output_directory=None):
     for label, kind in (("shell", dc.Type.SHELL), ("solid", dc.Type.SOLID), ("beam", dc.Type.BEAM)):
         # Materialize only domain IDs: a new SDK call may invalidate the array.
         # Coordinates/connectivity are never retained for unrequested entities.
-        array = get("element_ids", type=kind)
-        eids = [int(array[i]) for i in range(len(array))]
-        if geometry_only and label == "beam" and eids:
-            raise ValueError("Transformed beam connectivity cannot be verified")
+        # 4.14 can return NULL for an empty registry. Keep its zero-length
+        # digest entry. Every populated registry still requires a complete read.
+        if geometry_only and counts[label] == 0:
+            eids = []
+        else:
+            array = get("element_ids", type=kind)
+            if geometry_only and len(array) != counts[label]:
+                raise ValueError("Transformed " + label + " registry differs from native count")
+            eids = [int(array[i]) for i in range(len(array))]
         hashes["connectivity"].update(label.encode("ascii") + struct.pack("!q", len(eids)))
         if normal_scope is not None:
             hashes["unselected_connectivity"].update(label.encode("ascii") + struct.pack("!q", len(eids)))

@@ -1,0 +1,794 @@
+{
+  "schema_version": 1,
+  "baseline_sha256": "bb04e9c80f4b77a42d12ffbfd03259cc9fac3b3ca14aa4725b7db860ac04f0b1",
+  "source": {
+    "actual_git_head": "99be7d8c3f0c8c6f92f9a45b98e92de5b81505f9",
+    "working_tree_dirty": true,
+    "git_diff_sha256": "864283af5bb09415e71b0aacf2f67890516fe012859eedb94fe54bcf724db3f5",
+    "source_snapshot_sha256": "466b79e885f6f0cd0aec095d16e28ab4f0c26a131b17347f205b7a6b3b2e5954",
+    "python_version": "3.11.15 (main, May 10 2026, 19:31:25) [MSC v.1944 64 bit (AMD64)]",
+    "git_tree": "7308f90d98ce896372fedea9bc563ecadc53b2ee",
+    "source_files": 917,
+    "embedded_sha256": "b6d389487fa951270d6ca6a879e3cf648050e92edd145759c36004bca1e82feb"
+  },
+  "installation": {
+    "runtime": {
+      "policy": "best_effort",
+      "batch": true,
+      "queue_model_identity": false,
+      "evidence": "No verified profile",
+      "version": "4.14",
+      "version_source": "file_version_resource",
+      "runtime_verified": false,
+      "file_version": "4.14.0.1",
+      "product_name": "LS-PrePost",
+      "fixed_file_version": "4.14.0.1",
+      "product_version": "4.14.0.1",
+      "resource_conflict": false,
+      "resource_string_conflict": false,
+      "requested_version": null,
+      "configured_label_conflict": false,
+      "path_hint_version": "4.14",
+      "path_hint_conflict": false
+    },
+    "build": "LS-PrePost(R) 2027 R1 (v4.14) - 06Nov2026",
+    "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+    "launch": "c= -nographics",
+    "source_config_modified": false
+  },
+  "registry_probe": {
+    "checkout": "c2c26ff3e1dbb299c0ad536a7e4790727daa1249",
+    "script_sha256": "101d128a57246ae4d0affeee2fd41571a863e5f571393de10c4578c163263c32",
+    "runs": {
+      "shell": {
+        "answer": {
+          "nodes": 8,
+          "elements": 2,
+          "shell": {
+            "count": 2,
+            "observed": [
+              201,
+              401
+            ]
+          },
+          "solid": {
+            "count": 0,
+            "error": {
+              "type": "SystemError",
+              "message": "<built-in function get_data> returned NULL without setting an exception"
+            }
+          },
+          "beam": {
+            "count": 0,
+            "error": {
+              "type": "SystemError",
+              "message": "<built-in function get_data> returned NULL without setting an exception"
+            }
+          }
+        },
+        "engine_status": "unverified",
+        "inputs": {
+          "main.k": "78b01a5643e36ad34a69a75409b96c86411ea51907ad772408b36b142ee2971a",
+          "plate.k": "7ed659cb0a72cd17612f0e5f146a0252fe314d4a274fa9cd5655408dcc107407"
+        },
+        "sha256": {
+          "run.cfile": "a5b2bc98f9c51b8b8a98efa1e3e3e0b1377ba1896c4a27bb9edbd2eb9ff833ac",
+          "read.py": "7197fec4d96a350702d3fe222e785a84b26eb625f1886eebad1d65d0bf42a12a",
+          "engine.json": "6a49e6c95dc8272bd1d4c4848e7d606067059e83e5a06d9ca396477d3bd5140c",
+          "answer.json": "df14be9284b8a363443db599cc2775883c13d70c3b8087448a8b81ec6c7f7281"
+        }
+      },
+      "solid": {
+        "answer": {
+          "nodes": 8,
+          "elements": 1,
+          "shell": {
+            "count": 0,
+            "error": {
+              "type": "SystemError",
+              "message": "<built-in function get_data> returned NULL without setting an exception"
+            }
+          },
+          "solid": {
+            "count": 1,
+            "observed": [
+              911
+            ]
+          },
+          "beam": {
+            "count": 0,
+            "error": {
+              "type": "SystemError",
+              "message": "<built-in function get_data> returned NULL without setting an exception"
+            }
+          }
+        },
+        "engine_status": "unverified",
+        "inputs": {
+          "main.k": "d369ddf4f7387a767efad88421904462378aa249dfc73f1f1956593b8761a5eb"
+        },
+        "sha256": {
+          "run.cfile": "063faa6f08e7d498e72166a784a403255b7749a02d369f240b6131008155c24b",
+          "read.py": "b65722ca1f3fe121133269c9c7ed4d7d8f19d17f85b402be44d276673e4d1d91",
+          "engine.json": "817fcfd48a9369ee4e7471e0d5bd257792556725a0af1c9ce8cdf30c26b2e507",
+          "answer.json": "1590d5a55cff2566f29f2d7ac4e9463285c41d36d9bcf0167d4584db1a3dfca1"
+        }
+      }
+    }
+  },
+  "rerun": {
+    "exit_status": 0,
+    "seconds": 150.16,
+    "warnings": 2,
+    "report_sha256": "b884c2e6f9de5719353fd064a91441910f7a4d03868b74254dfaf1e6597e878e",
+    "context_sha256": "3ccfd5f3dbda49ecd651566f12e5b3e5156fe525127ddf8df03a252c4539b086",
+    "junit_sha256": "f4693385fb2c7a7fea4ad36a3a0961af8d4855eb15a365c9680c2a1344eb03fd",
+    "action_counts": {
+      "save_model": 11,
+      "inspect_model": 21,
+      "list_nodes": 10,
+      "public_include_reference": 1
+    },
+    "reference_mesh": {
+      "node_ids": "69bf6b417de595ac8595ad0501fa3e7d4c72587b4b333101d6a31330b6152d89",
+      "coordinates": "91cf69dba6b3ab75dd0fb1a37b7a3651be89ab916d1a1aa470f3d5337aced13c",
+      "connectivity": "faad05df7e53bb8ea6b23847e78020c5c3b47383374bca531d72a4ad41fff83d",
+      "part_membership": "03da9310bec2b4bde3c7b84fba3bb3bd3132190178e6409adab5f87adafc511f"
+    },
+    "cases": {
+      "free": {
+        "test": "tests/test_transform_roundtrip_native.py::test_transform_native_read_save_reopen[free]",
+        "status": "passed",
+        "jobs": [
+          {
+            "job_id": "32a29335dfd54967b7c150cdcc09045b",
+            "action": "save_model",
+            "status": "succeeded",
+            "manifest_sha256": "ae0ac56c4c1d7ad3663d56b4288011be4f55e359426975f85be1b136dbf7cb3c",
+            "phases": {
+              "before_save": "e01972d27a3043ec9e41048405ac7e9a",
+              "after_reopen": "7b74465711f344bebaf141f2140d10cc"
+            },
+            "differences": [],
+            "verified_files": 2,
+            "raw_reopen": true
+          },
+          {
+            "job_id": "e01972d27a3043ec9e41048405ac7e9a",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "efc3d049703b4eccfbb7bef59e6b5b7c97b835db13c7c269cf245229626d733e",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ],
+            "mesh_changes": {}
+          },
+          {
+            "job_id": "7b74465711f344bebaf141f2140d10cc",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "4e41e2b07b11f122501205b7b87e45568c2aa5dee65320b44d4bcccfc9475a79",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ],
+            "mesh_changes": {}
+          },
+          {
+            "job_id": "b1b90963bc1048a0b233ee346e1a9be8",
+            "action": "list_nodes",
+            "status": "succeeded",
+            "manifest_sha256": "7534008f9f3807e42c114e89ef904400158b6e55cf49857685f7592239be6a0b",
+            "nodes": 8,
+            "max_abs_coordinate_delta": 1.1920928955078125e-07
+          },
+          {
+            "job_id": "d626950f8112406581b4c019b60ce3d5",
+            "action": "list_nodes",
+            "status": "succeeded",
+            "manifest_sha256": "303e833996e655182266abbfe52b50c5c1c05cdcb147410039e8a24868a264c2",
+            "nodes": 8,
+            "max_abs_coordinate_delta": 1.1920928955078125e-07
+          }
+        ]
+      },
+      "fixed": {
+        "test": "tests/test_transform_roundtrip_native.py::test_transform_native_read_save_reopen[fixed]",
+        "status": "passed",
+        "jobs": [
+          {
+            "job_id": "6d40d01cde1e42f4b81a46b3c8fd7628",
+            "action": "save_model",
+            "status": "succeeded",
+            "manifest_sha256": "0575c3c3116cf8aa6a451899a2728938fbd2c7efe982585f6972daaf5c443675",
+            "phases": {
+              "before_save": "b4d88a6c77a246ceba4a911a3b1dfdce",
+              "after_reopen": "167ba9afa4e745c3aff8bf8d41350703"
+            },
+            "differences": [],
+            "verified_files": 2,
+            "raw_reopen": true
+          },
+          {
+            "job_id": "b4d88a6c77a246ceba4a911a3b1dfdce",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "c4186c96944ff2168af2e1ead48462e214e965e6f40a5a0d07c9c69df3f93e44",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ],
+            "mesh_changes": {}
+          },
+          {
+            "job_id": "167ba9afa4e745c3aff8bf8d41350703",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "2dfe60079ad2162badd98f900746c6f92c3423666fb9114bed7edacbd095bf39",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ],
+            "mesh_changes": {}
+          },
+          {
+            "job_id": "e967a612a642479a9fd0c8ebf0c62ed7",
+            "action": "list_nodes",
+            "status": "succeeded",
+            "manifest_sha256": "b467cf015e30248f2fad7325ad33c8baf45ebebf1e1e6d2b71657629fde56f66",
+            "nodes": 8,
+            "max_abs_coordinate_delta": 1.1920928955078125e-07
+          },
+          {
+            "job_id": "1c70b56f59354b8ba198550cd8778d4c",
+            "action": "list_nodes",
+            "status": "succeeded",
+            "manifest_sha256": "b806f9204203da2e3587e34971aa98b14dadf268bb3845a4a52b621712740925",
+            "nodes": 8,
+            "max_abs_coordinate_delta": 1.1920928955078125e-07
+          }
+        ]
+      },
+      "owned-ordinary": {
+        "test": "tests/test_transform_roundtrip_native.py::test_owned_include_through_corpus_runner[ordinary]",
+        "status": "passed",
+        "jobs": [
+          {
+            "job_id": "1c8eea9c8c5f4199a402318902dc1d68",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "f17e759e7914e02cb4a6a3254b43bfa609c7cfe32ba96c3f73db0eb367410e1f",
+            "counts": {
+              "nodes": 4,
+              "elements": 1,
+              "states": 1
+            },
+            "part_ids": [
+              1
+            ]
+          },
+          {
+            "job_id": "8423489505dd485886045dcede43f4e4",
+            "action": "list_nodes",
+            "status": "succeeded",
+            "manifest_sha256": "e1e3a442fa447e75a9b7e18c79f575a8371a76dbd6fcdd81ca841cc55355a05c",
+            "nodes": 4,
+            "max_abs_coordinate_delta": 0.0
+          },
+          {
+            "job_id": "94771ca657f548d0849668fd84f0d2c6",
+            "action": "save_model",
+            "status": "succeeded",
+            "manifest_sha256": "a05775f62e63cac5e52aef4fd9ecde76e2513512f1fda97a9e50b3cd10dee831",
+            "phases": {
+              "before_save": "c08c520559a84464a79d503bf23d6f8e",
+              "after_reopen": "5f0604fffe254c14a46a7fee5bd392f8"
+            },
+            "differences": [],
+            "verified_files": 2,
+            "raw_reopen": true
+          },
+          {
+            "job_id": "c08c520559a84464a79d503bf23d6f8e",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "80cb7e536fca60220ec8a16c8c599dbe281f4bcc12aa90297f1967a0d23a9736",
+            "counts": {
+              "nodes": 4,
+              "elements": 1,
+              "states": 1
+            },
+            "part_ids": [
+              1
+            ]
+          },
+          {
+            "job_id": "5f0604fffe254c14a46a7fee5bd392f8",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "4bbd993a0ea3c6538ef4482e0fe7fcbaca2f231fd6506078d8fd4901f54eeeef",
+            "counts": {
+              "nodes": 4,
+              "elements": 1,
+              "states": 1
+            },
+            "part_ids": [
+              1
+            ]
+          },
+          {
+            "job_id": "74ed5f28005645d5b9642e5e0a8a2422",
+            "action": "list_nodes",
+            "status": "succeeded",
+            "manifest_sha256": "01fe251f4deac8f773231e1e0df2e1fb4ab5911c52afc5ed48c423c44f2c506b",
+            "nodes": 4,
+            "max_abs_coordinate_delta": 0.0
+          }
+        ]
+      },
+      "owned-transform": {
+        "test": "tests/test_transform_roundtrip_native.py::test_owned_include_through_corpus_runner[transform]",
+        "status": "passed",
+        "jobs": [
+          {
+            "job_id": "1e967f041aa6419cb3707581281b543b",
+            "action": "public_include_reference",
+            "status": "succeeded",
+            "manifest_sha256": "9b7e6b653599e41e66f2d52d0117b5102a7bd5cc4011b61565432e650824b5a6",
+            "nodes": 8
+          },
+          {
+            "job_id": "fe0ecc0976d040c88e7fc729210083a5",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "9a211751ea59763ba2e6151b9a54f53b5c296870d8225239b3f318f6afd76815",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ]
+          },
+          {
+            "job_id": "6da1a58915e74a8285d07e5dd0689096",
+            "action": "list_nodes",
+            "status": "succeeded",
+            "manifest_sha256": "b2537e8cb945c94a15313c06ef21bc7689220960e9513db4b1c46b86fae5e896",
+            "nodes": 8,
+            "max_abs_coordinate_delta": 1.1920928955078125e-07
+          },
+          {
+            "job_id": "b808c1d443b84384a98fc8184c918760",
+            "action": "save_model",
+            "status": "succeeded",
+            "manifest_sha256": "03f1f92df69834ab6a083956f36afa92c10e1f40fc829c49c0bde117ec2b8381",
+            "phases": {
+              "before_save": "58c816f4a8214c149055018901079386",
+              "after_reopen": "7552462334f9401abb1f2eb75c33bad5"
+            },
+            "differences": [],
+            "verified_files": 2,
+            "raw_reopen": true
+          },
+          {
+            "job_id": "58c816f4a8214c149055018901079386",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "60080e47dd5359a79cb489293384077695549d2ddb117465c293b8db86ea46c2",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ],
+            "mesh_changes": {}
+          },
+          {
+            "job_id": "7552462334f9401abb1f2eb75c33bad5",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "94dd7b59ddbfc1ad9eebb47e9af361ce8c582635cfa3408e0bfcf64502ef6816",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ],
+            "mesh_changes": {}
+          },
+          {
+            "job_id": "65291b2016d843e6ba06a9232d328820",
+            "action": "list_nodes",
+            "status": "succeeded",
+            "manifest_sha256": "01e92bc4b260f0057c8e66f22faacc2603bf1c583a7949229bc51d0463fdf7ef",
+            "nodes": 8,
+            "max_abs_coordinate_delta": 1.1920928955078125e-07
+          }
+        ]
+      },
+      "stdio-compact": {
+        "test": "tests/test_transform_stdio_native.py::test_transform_stdio_example[compact]",
+        "status": "passed",
+        "jobs": [
+          {
+            "job_id": "6bec86d350564d338d1e235a5a00e1e4",
+            "action": "save_model",
+            "status": "succeeded",
+            "manifest_sha256": "5acca95508e5a6e9b1207c2b7863ddfd1cbee544ce01cc657761773c5d2b8f61",
+            "phases": {
+              "before_save": "53f9afc483894d889f03cb32c9aebb04",
+              "after_reopen": "7ac2f09d829247d0a5a88863515c3779"
+            },
+            "differences": [],
+            "verified_files": 2,
+            "raw_reopen": true
+          },
+          {
+            "job_id": "53f9afc483894d889f03cb32c9aebb04",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "0300ab264703062cec5ae8e60cf9146038b73edd3b8b20916bc40805b80c0492",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ],
+            "mesh_changes": {}
+          },
+          {
+            "job_id": "7ac2f09d829247d0a5a88863515c3779",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "96f50f924f961f18015e35182dd4f1977da82628b655d98820e9253b05bc139b",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ],
+            "mesh_changes": {}
+          },
+          {
+            "job_id": "5affb3f74c77402d8f69580c42a398b4",
+            "action": "list_nodes",
+            "status": "succeeded",
+            "manifest_sha256": "ad4743107dc72a59371ad9a18f6a81dad659675474d3b3297e72b2d59f482579",
+            "nodes": 8,
+            "max_abs_coordinate_delta": 1.1920928955078125e-07
+          },
+          {
+            "job_id": "0cdd3f76b38f4b45a5ed8693e4c65a7c",
+            "action": "save_model",
+            "status": "failed",
+            "manifest_sha256": "92957dbc3ada9eea7db3a0c9d1901c7001ee78501f33d628ab81a5c9fe404dee",
+            "phases": {
+              "before_save": "9165a7ed1fb24904aa0bd95a3715a51b"
+            },
+            "differences": [
+              {
+                "phase": "before_save",
+                "field": "part_ids",
+                "expected": [
+                  301,
+                  600
+                ],
+                "actual": [
+                  301,
+                  601
+                ]
+              }
+            ],
+            "verified_files": 0
+          },
+          {
+            "job_id": "9165a7ed1fb24904aa0bd95a3715a51b",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "6adb535ddd6bf6c611f930da68e81f0c368ea286fad82a6c548cc1de8ac44c88",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ],
+            "mesh_changes": {}
+          }
+        ]
+      },
+      "stdio-full": {
+        "test": "tests/test_transform_stdio_native.py::test_transform_stdio_example[full]",
+        "status": "passed",
+        "jobs": [
+          {
+            "job_id": "e9a2d27910454974b40a65b4a14de354",
+            "action": "save_model",
+            "status": "succeeded",
+            "manifest_sha256": "f789046a8ebe03591f0d30a9c7f687808d18f27f35e4e107abeb82fe0c33cea6",
+            "phases": {
+              "before_save": "bac8a3f933014cd8a84542862cdc45bf",
+              "after_reopen": "dd88a88486764a1a9139cda183ccde34"
+            },
+            "differences": [],
+            "verified_files": 2,
+            "raw_reopen": true
+          },
+          {
+            "job_id": "bac8a3f933014cd8a84542862cdc45bf",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "77f4c83df1cc2126727913239241ab37b0ca64ff8b827b4f2cdd53a66ca65872",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ],
+            "mesh_changes": {}
+          },
+          {
+            "job_id": "dd88a88486764a1a9139cda183ccde34",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "8710ff4a52337696960fc118ca416e8c2185631abc39f1e11ee54645cf34e6ff",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ],
+            "mesh_changes": {}
+          },
+          {
+            "job_id": "aca2380e6b9e4c1d8ebdb9172ff0e975",
+            "action": "list_nodes",
+            "status": "succeeded",
+            "manifest_sha256": "61588bcb6b5c68bf95bc067dd268beaf9ff9602cc82229d042c7198e6bf3645b",
+            "nodes": 8,
+            "max_abs_coordinate_delta": 1.1920928955078125e-07
+          },
+          {
+            "job_id": "232207e65cbc4f94abb4a969bc54e85d",
+            "action": "save_model",
+            "status": "failed",
+            "manifest_sha256": "4b85ced1d6abae0136433231020233ee890a8cc17557eeea2d53f8d56c2f4280",
+            "phases": {
+              "before_save": "6a4ac53a0c454f9195b087b72cd8fa96"
+            },
+            "differences": [
+              {
+                "phase": "before_save",
+                "field": "part_ids",
+                "expected": [
+                  301,
+                  600
+                ],
+                "actual": [
+                  301,
+                  601
+                ]
+              }
+            ],
+            "verified_files": 0
+          },
+          {
+            "job_id": "6a4ac53a0c454f9195b087b72cd8fa96",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "72ff523701ce3d92b21e2b34b8aee6ec58c12e4ed8323fe31a6835f65e14716d",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ],
+            "mesh_changes": {}
+          }
+        ]
+      },
+      "coordinates": {
+        "test": "tests/test_transform_fault_native.py::test_native_reopen_rejects_equal_counts_with_different_mesh[translation]",
+        "status": "passed",
+        "jobs": [
+          {
+            "job_id": "579501e5bd284eadb740060ada235046",
+            "action": "save_model",
+            "status": "failed",
+            "manifest_sha256": "138bf9d4c55887f1b2df4cc9c69055975503ac8089ec49a30f4c0903bb11ad4c",
+            "phases": {
+              "before_save": "43b5ebafe5ff44e8994a9889bdb832d7",
+              "after_reopen": "c0878b08c4484d15aa4c2d5f28ebd626"
+            },
+            "differences": [
+              {
+                "phase": "after_reopen",
+                "field": "coordinates",
+                "expected": "91cf69dba6b3ab75dd0fb1a37b7a3651be89ab916d1a1aa470f3d5337aced13c",
+                "actual": "23d0cddaf86ae6553112ce7708f1822a3892efffb0f50d2ac43cbdd65a79bf5e"
+              }
+            ],
+            "verified_files": 0,
+            "raw_reopen": true
+          },
+          {
+            "job_id": "43b5ebafe5ff44e8994a9889bdb832d7",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "192876bfeec9b036f6b3991f8cdf31339622e1704dfdc22d16a9097d19e5b0a1",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ],
+            "mesh_changes": {}
+          },
+          {
+            "job_id": "c0878b08c4484d15aa4c2d5f28ebd626",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "884098c403410b2c66b3782303e976d0a8089576caab549f886e07191f822999",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ],
+            "mesh_changes": {
+              "coordinates": "23d0cddaf86ae6553112ce7708f1822a3892efffb0f50d2ac43cbdd65a79bf5e"
+            }
+          }
+        ]
+      },
+      "connectivity": {
+        "test": "tests/test_transform_fault_native.py::test_native_reopen_rejects_equal_counts_with_different_mesh[shell-order]",
+        "status": "passed",
+        "jobs": [
+          {
+            "job_id": "4c8785e75f9b4a76b0da2e1b38b68156",
+            "action": "save_model",
+            "status": "failed",
+            "manifest_sha256": "e3941ef958ce71deb4a44f0f32edaf6233220f0cdd3a35982a9df9bd6de839d6",
+            "phases": {
+              "before_save": "41f256a1bf8644f297562c98a58aae50",
+              "after_reopen": "d6dc59d28a654a6981cde73d004dc198"
+            },
+            "differences": [
+              {
+                "phase": "after_reopen",
+                "field": "connectivity",
+                "expected": "faad05df7e53bb8ea6b23847e78020c5c3b47383374bca531d72a4ad41fff83d",
+                "actual": "a1a2918c4708ea92cb01ffc3677b2d1056c255e7239ac39aefc7fb8a9ea487ed"
+              }
+            ],
+            "verified_files": 0,
+            "raw_reopen": true
+          },
+          {
+            "job_id": "41f256a1bf8644f297562c98a58aae50",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "647e1241caf6428745b064bbe25d048900ba879e3500a405e466d558f8d85416",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ],
+            "mesh_changes": {}
+          },
+          {
+            "job_id": "d6dc59d28a654a6981cde73d004dc198",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "338cf4635273e7fe29205cfb5f80914beaebe3fe7b7345cf93498ac0f126b38c",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ],
+            "mesh_changes": {
+              "connectivity": "a1a2918c4708ea92cb01ffc3677b2d1056c255e7239ac39aefc7fb8a9ea487ed"
+            }
+          }
+        ]
+      },
+      "duplicate-section": {
+        "test": "tests/test_transform_roundtrip_native.py::test_transform_rejects_duplicate_section_despite_matching_counts",
+        "status": "passed",
+        "jobs": [
+          {
+            "job_id": "42830865f2934ad9aac776f65a974299",
+            "action": "save_model",
+            "status": "failed",
+            "manifest_sha256": "d015eac4129d84b1ade0622390a86d4f78ea839c3c575f25b86a6d71a6acbba7",
+            "phases": {
+              "before_save": "cd8da28633224d5caba8ba86f4a8ee51"
+            },
+            "differences": [],
+            "verified_files": 0,
+            "error": "before_save: Native transformed input diagnostic: Warning -Duplicate keyword: SECTION input with ID=1"
+          },
+          {
+            "job_id": "cd8da28633224d5caba8ba86f4a8ee51",
+            "action": "inspect_model",
+            "status": "failed",
+            "manifest_sha256": "c90e4a9979205351e6a976bc85a45b53e318de68be7e1c3f2e3e0677403d91ab",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ],
+            "mesh_changes": {},
+            "error": "Native transformed input diagnostic: Warning -Duplicate keyword: SECTION input with ID=1"
+          }
+        ]
+      }
+    }
+  }
+}
