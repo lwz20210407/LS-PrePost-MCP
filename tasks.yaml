@@ -292,7 +292,7 @@ tasks:
       - clean85c707合main1735后相关87项实际通过，内部Mapping终验4项；身份规范化先于分配，不宣称其他形状/引用/物理失败均已事务化，未改geometry/check_model或原生验收
     evidence: [docs/decisions/evidence/p06-dense-correction/report.md, tests/test_contact_recipe_reopen_inputs.py, docs/decisions/evidence/p06-contact-creation/transaction-replay.json, docs/decisions/evidence/p06-contact-creation/recipe-inputs.md, tests/test_contact_side_resolution.py, tests/test_host_contact_recipe_inputs.py, src/ls_prepost_mcp/automation/contact_recipes.py, docs/decisions/evidence/p06-bidirectional-replay/report.md, docs/decisions/evidence/p06-flared-punch/report.md, docs/decisions/evidence/p06-contact-creation/surface-guards.md, docs/decisions/evidence/p06-direct-translation/report.md, docs/decisions/evidence/p06-contact-creation/reopen.md, docs/decisions/evidence/v05-review-round4/contact-audit.md, docs/decisions/evidence/p06-identified-contact-replay/defaults.md, docs/decisions/evidence/p06-p09-entry-scope/report.md, tests/test_explicit_contact_correction.py, docs/decisions/evidence/p06-identified-contact-replay/options.md, docs/decisions/evidence/p06-contact-creation/report.md, docs/decisions/evidence/p06-contact-t2-replay/report.md, src/ls_prepost_mcp/domain/model/contacts.py, src/ls_prepost_mcp/domain/model/contact.py, src/ls_prepost_mcp/domain/model/contact_report.py, tests/test_contact_target_identities.py, tests/test_contact_identity_evidence.py, tests/test_contact_geometry_report.py, tests/test_contact_geometry_mcp.py, tests/test_contact_geometry_evidence_context.py, tests/test_contact_geometry_refresh_metadata.py, tests/data/p06-contact-identity-golden.json, docs/decisions/evidence/p06-contact-identities/report.md, docs/decisions/evidence/contact-geometry-refresh/geometry-host/report.md, docs/decisions/evidence/contact-geometry-refresh/p06-identity/report.md, docs/decisions/evidence/include-transform-source-refresh/p06-identity/report.md, docs/decisions/evidence/include-transform-source-refresh/p06-geometry/report.md, examples/workflows/contact_window.py, tests/test_contact_window.py, tests/test_contact_window_evidence.py, docs/decisions/evidence/p06-contact-window/report.md]
     gaps:
-      - 五类接触配方经两个入口创建，文件与五版原生重开输入一致。需补核独立引用检查、密集穿透和大报告显式修复。
+      - 五类接触配方已由两种入口创建并核对五版原生输入。稠密案例经显式平移消除 265 个穿透点。独立引用检查、修复前后文件区分及错误参数拒绝仍在复测。
       - 几何估算仅以check_model的contact_geometry opt-in接为只读主机候选；更多几何/真实模型误报、覆盖缺口与原生Contact Check对照仍未覆盖
     acceptance:
       - AUTOMATIC_SURFACE_TO_SURFACE、AUTOMATIC_SINGLE_SURFACE、ERODING_SURFACE_TO_SURFACE、TIED_SURFACE_TO_SURFACE_OFFSET、AUTOMATIC_NODES_TO_SURFACE 各一个配方
@@ -359,7 +359,7 @@ tasks:
     notes:
       - 普通ELEMENT_BEAM复用shared AST读EID/PID/N1/N2并报告稳定端点长度；仅显式普通SECTION_BEAM ELFORM1/2/4/5/11/12/13/14分类零长客观缺陷，6/7/8/9及未知/隐式形式保留未评估覆盖，不填默认物理阈值
       - exact clean2911集成相关110项通过，SDK缺席模拟11过45跳非完整minimal；原main四红、未读取节点/歧义身份/非有限数和TSHELL缺口分列，15节点三单元旧完整报告两组字节等价；只读与unchecked原义保持，仍partial/L1
-    evidence: [docs/decisions/evidence/p01-f250/report.md, docs/decisions/evidence/p09-coverage-audit/quality-replay.json, tests/test_incomplete_cell_quality.py, tests/test_incomplete_cell_limits.py, tests/test_pid_conflict_diagnostics.py, tests/test_nhtsa_seat_pid_receipts.py, tests/test_check_model_host_guard.py, docs/decisions/evidence/p09-nhtsa-seat/report.md, docs/decisions/evidence/v05-review-round4/contact-audit.md, tests/test_nested_assembly_receipts.py, tests/test_include_model_audit.py, tests/test_assembly_audit_native.py, docs/decisions/evidence/p09-nested-check/report.md, docs/decisions/evidence/p06-p09-entry-scope/report.md, src/ls_prepost_mcp/automation/native_keyword_audit.py, tests/test_p09_1_check_model_audit.py, tests/test_model_audit_entry_receipts.py, docs/decisions/evidence/p09-model-audit-t1-replay/report.md, tests/test_model_audit_receipts.py, docs/decisions/evidence/p09-model-audit-t2-replay/report.md, src/ls_prepost_mcp/domain/model/quality.py, src/ls_prepost_mcp/domain/model/operations.py, tests/test_beam_quality_contract.py, tests/test_g03_p09_regression_evidence.py, docs/decisions/evidence/g03-p09-regressions/report.md]
+    evidence: [docs/decisions/evidence/p09-coverage-audit/missing-node.json, docs/decisions/evidence/p09-nested-check/replay-d55.json, docs/decisions/evidence/p09-coverage-audit/limits.md, docs/decisions/evidence/p01-f250/report.md, docs/decisions/evidence/p09-coverage-audit/quality-replay.json, tests/test_incomplete_cell_quality.py, tests/test_incomplete_cell_limits.py, tests/test_pid_conflict_diagnostics.py, tests/test_nhtsa_seat_pid_receipts.py, tests/test_check_model_host_guard.py, docs/decisions/evidence/p09-nhtsa-seat/report.md, docs/decisions/evidence/v05-review-round4/contact-audit.md, tests/test_nested_assembly_receipts.py, tests/test_include_model_audit.py, tests/test_assembly_audit_native.py, docs/decisions/evidence/p09-nested-check/report.md, docs/decisions/evidence/p06-p09-entry-scope/report.md, src/ls_prepost_mcp/automation/native_keyword_audit.py, tests/test_p09_1_check_model_audit.py, tests/test_model_audit_entry_receipts.py, docs/decisions/evidence/p09-model-audit-t1-replay/report.md, tests/test_model_audit_receipts.py, docs/decisions/evidence/p09-model-audit-t2-replay/report.md, src/ls_prepost_mcp/domain/model/quality.py, src/ls_prepost_mcp/domain/model/operations.py, tests/test_beam_quality_contract.py, tests/test_g03_p09_regression_evidence.py, docs/decisions/evidence/g03-p09-regressions/report.md]
     gaps:
       - check_model 汇总引用 / 重复 / 质量 / 坐标舍入 / 自由格式列宽 / 规定运动曲线长度；普通梁仅新增端点长度与显式普通ELFORM零长缺陷，特殊/未知形式、梁力学与厚壳质量仍未覆盖
       - 五版完成单文件和普通嵌套 INCLUDE 的主机与原生联合核对。变换和参数替换不在本次装配范围内。4.10 和 4.11 的缺节点输入出现过额外负体积诊断。
@@ -417,6 +417,8 @@ tasks:
       - typed keyword matcher实际依赖新增matching/_identity，be324干净r2由4.13/4.10各原12项完整复验：10success、1partial、1预期failed，各23真实headless进程；14路径来源只是执行绑定，不代表全模块覆盖
       - r1原batch虽pytest每版12通过但总配置guard=false，永久保留失败；r2基于自然变化后输入新保存字节/stat实测两profile保持，不证明任意全局配置写保护；4.10 fixed4.9/string4.10资源冲突仍保留
     evidence:
+      - docs/decisions/evidence/p11-output-path-refresh/report.md
+      - docs/decisions/evidence/p11-save-stdio/output-guard.json
       - tests/test_p11_model_save_stdio_receipts.py
       - docs/decisions/evidence/p11-save-stdio/report.md
       - docs/decisions/evidence/p11-save-contract-refresh/report.md
@@ -700,6 +702,7 @@ tasks:
       - NODOUT干净cdc1957在6公共正例54曲线231147值逐值一致；双表同step/time按平动/转动区分，转动只验完整性不导出，436相关/9跳过及两拒绝负例分计。无NODOUT原生记录，仍L1
       - 新增严格ASCII GLSTAT全局能量/时间步曲线，输入SHA前后绑定；6公开文件28曲线12123值相等。干净be51589及共享扫描后的0fffdda在4.13已登记样本kinetic/internal全101帧各通过；共享原始扫描保留Q12 nullable/wall策略，102项读取与两策略各4320项词法兼容；仅有限L2，不启用通用native_check
     evidence:
+      - docs/decisions/evidence/q06-native-binout-refresh/recheck-56.md
       - docs/decisions/evidence/q06-vtti-binout/external-curves.md
       - docs/decisions/evidence/q06-native-binout-refresh/recheck-35b.md
       - docs/decisions/evidence/q06-honeycomb-ascii/routing.md
