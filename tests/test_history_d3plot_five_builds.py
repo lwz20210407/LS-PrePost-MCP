@@ -13,11 +13,11 @@ def digest(path):
 
 
 def test_current_public_inputs_and_all_user_ids_are_discriminating():
-    path = BASE / "observations.json"
-    assert digest(path) == "b7f6b74dee1a04dc1f08ee9d51f41887af49542c7885e45aee747f495294dc43"
+    path = BASE / "observations-d34.json"
+    assert digest(path) == "6721c79099fd03dbd6ed1dd92d65133eefc1d64a98e070c851890902cdae68d0"
     record = json.loads(path.read_bytes())
-    assert record["actual_git_revision"] == "8efc07c5290709cfabffbe11b0b29e7fccf75ac0"
-    assert record["tree"] == "1ef73e38d2ba8f022492ed380d505181f08f9c09"
+    assert record["actual_git_revision"] == "c7e5663c553718f81328e42108cf388ac7cf07bf"
+    assert record["tree"] == "6b55cee8228233ee0e76b9e879975bb0a9be640d"
     for name, signature in record["source_identity"].items():
         assert digest(ROOT / name) == signature
     assert {k: len(r["hashes"]) for k, r in record["families"].items()} == {"projectile": 17, "shell": 8}
@@ -59,3 +59,33 @@ def test_current_public_inputs_and_all_user_ids_are_discriminating():
     assert len(jobs) == 60 and len(engines) == 30
     assert len(passed) == 25 and sum(r["compared"] for r in passed) == 530
     assert len(refused) == 5 and sum(r["compared"] for r in refused) == 70
+
+
+def test_new_capture_preserves_prior_values_and_uses_new_jobs():
+    path = BASE / "observations.json"
+    assert digest(path) == "b7f6b74dee1a04dc1f08ee9d51f41887af49542c7885e45aee747f495294dc43"
+    old = json.loads(path.read_bytes())
+    new = json.loads((BASE / "observations-d34.json").read_bytes())
+    assert old["actual_git_revision"] == "8efc07c5290709cfabffbe11b0b29e7fccf75ac0"
+    assert new["source_count"] == 1180
+    assert new["source_snapshot_sha256"] == "82ac3fe02007a027ca8170915a4d91764c22061d2d87b148f4a9a1cc0cb42067"
+    assert old["source_identity"].keys() == new["source_identity"].keys()
+    changed = {name for name, value in new["source_identity"].items() if value != old["source_identity"][name]}
+    assert changed == {
+        "src/ls_prepost_mcp/core/contracts.py",
+        "src/ls_prepost_mcp/domain/results/lasso_backend.py",
+        "src/ls_prepost_mcp/domain/results/mpp_shards.py",
+        "src/ls_prepost_mcp/server.py",
+    }
+    jobs, engines = [], []
+
+    assert old["families"] == new["families"]
+    for a, b in zip(old["runs"], new["runs"], strict=True):
+        for left, right in zip(a["requests"], b["requests"], strict=True):
+            for row in (left, right):
+                jobs.extend([row.pop("history_job"), row.pop("native_job")])
+                engines.append(row.pop("engine_sha256"))
+                assert row["process"].pop("pid") > 0
+            assert left == right
+        assert a == b
+    assert len(jobs) == len(set(jobs)) == 120 and len(engines) == len(set(engines)) == 60
