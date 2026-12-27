@@ -1,0 +1,661 @@
+{
+  "task": "P06.4",
+  "schema": 1,
+  "solver_executed": false,
+  "cases": [
+    {
+      "source": {
+        "revision": "b2056378519bb53c635469c5363f4ce5e91d0440",
+        "tree": "0b01d8398daf52802d279c4c99ee27604e4f013f",
+        "working_tree_dirty": false,
+        "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source_snapshot_sha256": "122cea417379fb9e8df696d1cc0d27d61ade93c449a0fb8fe0b72bb984264ea8",
+        "source_files_count": 1132,
+        "source_lf_sha256": {
+          "examples/workflows/contact_correction.py": "b8c7b10964aa25bd641e3d586dcc6fc9249575393e031573eb74df118d6202b8",
+          "examples/workflows/contact_window.py": "3005757d8c000a5ded4c48e1cade2a3bd7017b9eb6fba94741883d634e2ff79c",
+          "examples/workflows/contact_readback.py": "fe4fa0773a551fb94cffee12084f9cec8b1215a54ff209bc2d7189ae0de78bc8",
+          "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+          "examples/workflows/feature_angle_edit.py": "937dc4e5de436b3931b5fe1ca162955cd877136dd2b4aae43569ea88fca6dddc",
+          "examples/workflows/fixture_roundtrip.py": "7d293f952a785f8b66fb8588e276bea79d1340c8e251c12f7f833dc20fb05bf6",
+          "src/ls_prepost_mcp/model_target_tools.py": "e5d3f88f4ff1199073743b5d4898f810b812cef06faa541218cad18ffa340850",
+          "src/ls_prepost_mcp/domain/model/operations.py": "2a01b8c8cf5258fa1c48a7ab52815ad61476c1c3d6c30f91bed286def7c03dfa",
+          "src/ls_prepost_mcp/domain/model/mesh.py": "b85949fefaefb5ed8e368c41848326e6d7f5637a2a6904983bc919609845c1a9",
+          "src/ls_prepost_mcp/automation/native_contact_audit.py": "4b29711877b0fe5202a3396f5839dbc26e659fbb97a06adac1c705b131b65d9d",
+          "src/ls_prepost_mcp/automation/contact_check.py": "93b92f8fcdc6578af6683de59b135bc61e49ca61875a39aba62513a1b26fa64a",
+          "src/ls_prepost_mcp/automation/recipes.py": "7811e1c5a7725437aa4b680cd03f905ad74949726d9425b1f6c5ce560f2c33af",
+          "src/ls_prepost_mcp/programs.py": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f",
+          "tests/test_contact_correction.py": "2012874bcf4a6547764f504e6cf269ca595080e2a724dee425a335e7897d1798"
+        },
+        "snapshot_scope": "src, tools, tests and project lock files",
+        "context_sha256": "1f866c765e541d489454a2766fd2abc9959533bf9e3fdd83d0890cab141c6949",
+        "report_sha256": "8796d4c437a599ba18fca7014ac73a9e522515b349ece288a5cb18a775dd93cc",
+        "pytest_case": "tests/test_contact_correction.py::test_explicit_correction_rechecks_native_contact[full]",
+        "snapshot_time": "startup"
+      },
+      "profile": "full",
+      "summary_sha256": "a9bd58a9a6519603d83e1710a3c0ef36b413157a2aa5517551dff0800d1dc2a5",
+      "contact": {
+        "recipe": "contact_check_eroding",
+        "slave_part": 2,
+        "master_part": 1,
+        "keyword": "*CONTACT_ERODING_SURFACE_TO_SURFACE"
+      },
+      "source_sha256": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+      "backup_sha256": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+      "non_node_cards_sha256": "1615bf79b211f5512e8584952456db39656fad83277e139009633e086bd3c161",
+      "connectivity_sha256": "95c57dd993442157915ce6659346012864e8016f860eec49b12b7368631147b5",
+      "before": {
+        "input_sha256": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+        "receipt_sha256": "60d061b51dd0634068635dd132b9255ca749c8584b8d64e8a097ac2abdc46cae",
+        "host_a_to_b": 9,
+        "native_count": 10,
+        "side_counts": {
+          "A": 9,
+          "B": 1
+        },
+        "max_depth": 0.399997,
+        "native_jobs": [
+          "7208b98964674ee9bac2c64442652c75",
+          "1745216bbbba4967b50b2212fc5fcb31"
+        ],
+        "file_version": "4.13.0.1"
+      },
+      "after": {
+        "input_sha256": "86762707480d87084203a559b7e126f60baeb2192ee779b91fbfc7fea34d2a30",
+        "receipt_sha256": "d59ca3cd888e2abf2e1d580d34b384b279a4dbda7cef6765cb6d5194e5def373",
+        "host_a_to_b": 0,
+        "native_count": 0,
+        "side_counts": {
+          "A": 0,
+          "B": 0
+        },
+        "max_depth": 0.0,
+        "native_jobs": [
+          "d2f36aa88d0546c2aa460a6baa7bef97"
+        ],
+        "file_version": "4.13.0.1"
+      },
+      "edit": {
+        "job_id": "e78c415fae0b48158df78fc4a5a9a00c",
+        "sha256": "86762707480d87084203a559b7e126f60baeb2192ee779b91fbfc7fea34d2a30",
+        "receipt_sha256": "7c0d83cf979b085accabb4e90de181295e11d0b6a1c62481250c784a41c38c97",
+        "operation": {
+          "op": "transform_nodes",
+          "selector": {
+            "entity_type": "node",
+            "predicate": {
+              "kind": "parts",
+              "ids": [
+                2
+              ]
+            }
+          },
+          "translate": [
+            0.0,
+            0.0,
+            0.6
+          ]
+        },
+        "candidate": "work/jobs/e78c415fae0b48158df78fc4a5a9a00c/deck/before.k",
+        "moved_nodes": 27,
+        "max_coordinate_error": 0.0,
+        "tolerance": 1e-10
+      },
+      "native": [
+        {
+          "job_id": "7208b98964674ee9bac2c64442652c75",
+          "action": "execute_native_program",
+          "pid": 35472,
+          "graphics": false,
+          "timed_out": false,
+          "returncode": 0,
+          "launch_mode": "c",
+          "isolation": "windows_job",
+          "arguments": [
+            "c=commands.cfile",
+            "-nographics"
+          ],
+          "config_unchanged": true,
+          "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+          "file_version": "4.13.0.1",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "manifest_sha256": "a03c25ff2abc5ffd54f0476e74a484595b8d28266663015f0d4bdb1b7c5936ed",
+          "commands_sha256": "be8f80efff25d12f0d76dceee13486985e9f421a1657a72d534db0708462de40",
+          "engine_receipt_sha256": "22faeaa31304723debe8b187025675e97e00d0c8bfa243b13bd778215b76a438",
+          "diagnostics": [],
+          "started_at": "2026-12-27T13:52:38.341416+00:00",
+          "finished_at": "2026-12-27T13:52:40.343448+00:00",
+          "phase": "before",
+          "input_sha256": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "counts": {
+            "nodes": 77,
+            "elements": 24,
+            "states": 1
+          },
+          "echo_sha256": "251ff3bfe06803d8bc2f6c1c2cee59ddbecb5f0e83c52c881c516211e721bc90",
+          "peak": 0.399997,
+          "count": 10,
+          "program_sha256": "67ea20eb33b1045720493c09108ce71583a9feb0741c4e2864079e79b2149f10",
+          "program_lf_sha256": "67ea20eb33b1045720493c09108ce71583a9feb0741c4e2864079e79b2149f10",
+          "preparation": "8e62d84e50e64cb091cbad1d07da7e28"
+        },
+        {
+          "job_id": "1745216bbbba4967b50b2212fc5fcb31",
+          "action": "execute_native_program",
+          "pid": 3160,
+          "graphics": false,
+          "timed_out": false,
+          "returncode": 0,
+          "launch_mode": "c",
+          "isolation": "windows_job",
+          "arguments": [
+            "c=commands.cfile",
+            "-nographics"
+          ],
+          "config_unchanged": true,
+          "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+          "file_version": "4.13.0.1",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "manifest_sha256": "788fa28d490590786b80216e9c69f80e3dbc318c4c514a00474769c585906cbd",
+          "commands_sha256": "32e2283f0e538c64fb71bcb17df6ab1dccace37602a53de202b89d7c2ed0304e",
+          "engine_receipt_sha256": "349f9844a9a2ad7f24355555724a899d509138755b18037585bd6feb6c4c6809",
+          "diagnostics": [],
+          "started_at": "2026-12-27T13:52:40.390341+00:00",
+          "finished_at": "2026-12-27T13:52:42.445382+00:00",
+          "vector_sha256": "be488240a73f8c1d74946024f8b16f3421fde1b0808d01c35ee377349629d7f6",
+          "nodes": [
+            {
+              "node": 38,
+              "side": "B",
+              "vector": [
+                0.0,
+                0.0,
+                0.399994
+              ],
+              "depth": 0.399994
+            },
+            {
+              "node": 101,
+              "side": "A",
+              "vector": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "depth": 0.39999
+            },
+            {
+              "node": 102,
+              "side": "A",
+              "vector": [
+                0.0,
+                -0.0,
+                -0.399996
+              ],
+              "depth": 0.399996
+            },
+            {
+              "node": 103,
+              "side": "A",
+              "vector": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "depth": 0.39999
+            },
+            {
+              "node": 104,
+              "side": "A",
+              "vector": [
+                -0.0,
+                0.0,
+                -0.399996
+              ],
+              "depth": 0.399996
+            },
+            {
+              "node": 105,
+              "side": "A",
+              "vector": [
+                0.0,
+                0.0,
+                -0.399997
+              ],
+              "depth": 0.399997
+            },
+            {
+              "node": 106,
+              "side": "A",
+              "vector": [
+                0.0,
+                0.0,
+                -0.399996
+              ],
+              "depth": 0.399996
+            },
+            {
+              "node": 107,
+              "side": "A",
+              "vector": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "depth": 0.39999
+            },
+            {
+              "node": 108,
+              "side": "A",
+              "vector": [
+                0.0,
+                -0.0,
+                -0.399996
+              ],
+              "depth": 0.399996
+            },
+            {
+              "node": 109,
+              "side": "A",
+              "vector": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "depth": 0.39999
+            }
+          ],
+          "phase": "before",
+          "input_sha256": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "counts": {
+            "nodes": 77,
+            "elements": 24,
+            "states": 1
+          },
+          "echo_sha256": "e760864b702826fc7239b67bf1091ded6368ec8dc3cfab48976b9faf9d4d2335",
+          "peak": 0.399997,
+          "count": 10,
+          "program_sha256": "ea4f7ae376939c3fa752a1db01f545a2c11ca423a7ebaaa6d81184bc70fa1ec7",
+          "program_lf_sha256": "ea4f7ae376939c3fa752a1db01f545a2c11ca423a7ebaaa6d81184bc70fa1ec7",
+          "preparation": "266cb66e0c084efab1bfd87bd2e13cbf"
+        },
+        {
+          "job_id": "d2f36aa88d0546c2aa460a6baa7bef97",
+          "action": "execute_native_program",
+          "pid": 34452,
+          "graphics": false,
+          "timed_out": false,
+          "returncode": 0,
+          "launch_mode": "c",
+          "isolation": "windows_job",
+          "arguments": [
+            "c=commands.cfile",
+            "-nographics"
+          ],
+          "config_unchanged": true,
+          "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+          "file_version": "4.13.0.1",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "manifest_sha256": "6252295f63db543a7b4064cdabf034883293fb9455b7aeccdab3ffc3c16b3420",
+          "commands_sha256": "be8f80efff25d12f0d76dceee13486985e9f421a1657a72d534db0708462de40",
+          "engine_receipt_sha256": "0656bdd52c6d946cde7897785e643ac4ec89a89f2295eca786ce050a40a16ddf",
+          "diagnostics": [],
+          "started_at": "2026-12-27T13:52:42.839078+00:00",
+          "finished_at": "2026-12-27T13:52:44.867712+00:00",
+          "phase": "after",
+          "input_sha256": "86762707480d87084203a559b7e126f60baeb2192ee779b91fbfc7fea34d2a30",
+          "counts": {
+            "nodes": 77,
+            "elements": 24,
+            "states": 1
+          },
+          "echo_sha256": "fcd36e9b52af0303fade90096c0f285a33db1c2095f06228051bde8489294a5c",
+          "peak": 0.0,
+          "count": 0,
+          "program_sha256": "67ea20eb33b1045720493c09108ce71583a9feb0741c4e2864079e79b2149f10",
+          "program_lf_sha256": "67ea20eb33b1045720493c09108ce71583a9feb0741c4e2864079e79b2149f10",
+          "preparation": "110a4238616042aebc2919476c424bcd"
+        }
+      ],
+      "geometry": {
+        "fixed_nodes": 50,
+        "moving_nodes": 27,
+        "unchanged_elements": 24,
+        "plate_top_z": 4.0,
+        "block_low_z_mm": [
+          3.6,
+          4.2
+        ],
+        "clearance_after_mm": 0.2
+      }
+    },
+    {
+      "source": {
+        "revision": "b2056378519bb53c635469c5363f4ce5e91d0440",
+        "tree": "0b01d8398daf52802d279c4c99ee27604e4f013f",
+        "working_tree_dirty": false,
+        "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source_snapshot_sha256": "122cea417379fb9e8df696d1cc0d27d61ade93c449a0fb8fe0b72bb984264ea8",
+        "source_files_count": 1132,
+        "source_lf_sha256": {
+          "examples/workflows/contact_correction.py": "b8c7b10964aa25bd641e3d586dcc6fc9249575393e031573eb74df118d6202b8",
+          "examples/workflows/contact_window.py": "3005757d8c000a5ded4c48e1cade2a3bd7017b9eb6fba94741883d634e2ff79c",
+          "examples/workflows/contact_readback.py": "fe4fa0773a551fb94cffee12084f9cec8b1215a54ff209bc2d7189ae0de78bc8",
+          "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+          "examples/workflows/feature_angle_edit.py": "937dc4e5de436b3931b5fe1ca162955cd877136dd2b4aae43569ea88fca6dddc",
+          "examples/workflows/fixture_roundtrip.py": "7d293f952a785f8b66fb8588e276bea79d1340c8e251c12f7f833dc20fb05bf6",
+          "src/ls_prepost_mcp/model_target_tools.py": "e5d3f88f4ff1199073743b5d4898f810b812cef06faa541218cad18ffa340850",
+          "src/ls_prepost_mcp/domain/model/operations.py": "2a01b8c8cf5258fa1c48a7ab52815ad61476c1c3d6c30f91bed286def7c03dfa",
+          "src/ls_prepost_mcp/domain/model/mesh.py": "b85949fefaefb5ed8e368c41848326e6d7f5637a2a6904983bc919609845c1a9",
+          "src/ls_prepost_mcp/automation/native_contact_audit.py": "4b29711877b0fe5202a3396f5839dbc26e659fbb97a06adac1c705b131b65d9d",
+          "src/ls_prepost_mcp/automation/contact_check.py": "93b92f8fcdc6578af6683de59b135bc61e49ca61875a39aba62513a1b26fa64a",
+          "src/ls_prepost_mcp/automation/recipes.py": "7811e1c5a7725437aa4b680cd03f905ad74949726d9425b1f6c5ce560f2c33af",
+          "src/ls_prepost_mcp/programs.py": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f",
+          "tests/test_contact_correction.py": "2012874bcf4a6547764f504e6cf269ca595080e2a724dee425a335e7897d1798"
+        },
+        "snapshot_scope": "src, tools, tests and project lock files",
+        "context_sha256": "1f866c765e541d489454a2766fd2abc9959533bf9e3fdd83d0890cab141c6949",
+        "report_sha256": "ac0f986c3cee2394ba9cd719e56824e33f794baeafc52dfb2dc96a70de755ddc",
+        "pytest_case": "tests/test_contact_correction.py::test_explicit_correction_rechecks_native_contact[compact]",
+        "snapshot_time": "startup"
+      },
+      "profile": "compact",
+      "summary_sha256": "506ecfd98f4e15640eef81a724552a4179d556bf3f9f83151ef7d306c97c3a95",
+      "contact": {
+        "recipe": "contact_check_eroding",
+        "slave_part": 2,
+        "master_part": 1,
+        "keyword": "*CONTACT_ERODING_SURFACE_TO_SURFACE"
+      },
+      "source_sha256": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+      "backup_sha256": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+      "non_node_cards_sha256": "1615bf79b211f5512e8584952456db39656fad83277e139009633e086bd3c161",
+      "connectivity_sha256": "95c57dd993442157915ce6659346012864e8016f860eec49b12b7368631147b5",
+      "before": {
+        "input_sha256": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+        "receipt_sha256": "345c621a71b6be76614ec54686222d1248053f1fde1cad811f632c1e0c0a464f",
+        "host_a_to_b": 9,
+        "native_count": 10,
+        "side_counts": {
+          "A": 9,
+          "B": 1
+        },
+        "max_depth": 0.399997,
+        "native_jobs": [
+          "2027bd4b9f334ecb9fe5f5f5c7d17669",
+          "64009c2ef8c74baeb432862b133273be"
+        ],
+        "file_version": "4.14.0.1"
+      },
+      "after": {
+        "input_sha256": "86762707480d87084203a559b7e126f60baeb2192ee779b91fbfc7fea34d2a30",
+        "receipt_sha256": "8b45517a0a71356d45d8a65b77940700d705b79a381bfa4057243756b9cbe2b3",
+        "host_a_to_b": 0,
+        "native_count": 0,
+        "side_counts": {
+          "A": 0,
+          "B": 0
+        },
+        "max_depth": 0.0,
+        "native_jobs": [
+          "217171101ce54b44985d72c93289d96c"
+        ],
+        "file_version": "4.14.0.1"
+      },
+      "edit": {
+        "job_id": "57cbd1babfda4e71b5b43267fec3f13b",
+        "sha256": "86762707480d87084203a559b7e126f60baeb2192ee779b91fbfc7fea34d2a30",
+        "receipt_sha256": "448147d0498b4c8346d2f039a52a9b8b97c9d380bec67fd214066465271592fc",
+        "operation": {
+          "op": "transform_nodes",
+          "selector": {
+            "entity_type": "node",
+            "predicate": {
+              "kind": "parts",
+              "ids": [
+                2
+              ]
+            }
+          },
+          "translate": [
+            0.0,
+            0.0,
+            0.6
+          ]
+        },
+        "candidate": "work/jobs/57cbd1babfda4e71b5b43267fec3f13b/deck/before.k",
+        "moved_nodes": 27,
+        "max_coordinate_error": 0.0,
+        "tolerance": 1e-10
+      },
+      "native": [
+        {
+          "job_id": "2027bd4b9f334ecb9fe5f5f5c7d17669",
+          "action": "execute_native_program",
+          "pid": 31728,
+          "graphics": false,
+          "timed_out": false,
+          "returncode": 0,
+          "launch_mode": "c",
+          "isolation": "windows_job",
+          "arguments": [
+            "c=commands.cfile",
+            "-nographics"
+          ],
+          "config_unchanged": true,
+          "config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+          "file_version": "4.14.0.1",
+          "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+          "manifest_sha256": "a8603ba9780943c553464ceace00426fdb51ce90d874b4dab0f801a285ac2d13",
+          "commands_sha256": "be8f80efff25d12f0d76dceee13486985e9f421a1657a72d534db0708462de40",
+          "engine_receipt_sha256": "47a520f2ccc39708141ffd783195442bcaba43dfa8a8a154b5ab6b40d28d693d",
+          "diagnostics": [],
+          "started_at": "2026-12-27T13:53:18.258835+00:00",
+          "finished_at": "2026-12-27T13:53:21.808446+00:00",
+          "phase": "before",
+          "input_sha256": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "counts": {
+            "nodes": 77,
+            "elements": 24,
+            "states": 1
+          },
+          "echo_sha256": "639a9b9b7e34ac3750bab689dbe97af780728ad59d4284958165793fa7bfdb56",
+          "peak": 0.399997,
+          "count": 10,
+          "program_sha256": "67ea20eb33b1045720493c09108ce71583a9feb0741c4e2864079e79b2149f10",
+          "program_lf_sha256": "67ea20eb33b1045720493c09108ce71583a9feb0741c4e2864079e79b2149f10",
+          "preparation": "af169205cb904b5ebf491bcff9c3411f"
+        },
+        {
+          "job_id": "64009c2ef8c74baeb432862b133273be",
+          "action": "execute_native_program",
+          "pid": 6248,
+          "graphics": false,
+          "timed_out": false,
+          "returncode": 0,
+          "launch_mode": "c",
+          "isolation": "windows_job",
+          "arguments": [
+            "c=commands.cfile",
+            "-nographics"
+          ],
+          "config_unchanged": true,
+          "config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+          "file_version": "4.14.0.1",
+          "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+          "manifest_sha256": "9a89ad0bc413c9f1d3bab1688e47740b845ade0d71deb301e47538f99c7da394",
+          "commands_sha256": "32e2283f0e538c64fb71bcb17df6ab1dccace37602a53de202b89d7c2ed0304e",
+          "engine_receipt_sha256": "559e49570faf41d28e9ba762a26a7715ba27bea1a756d5fd7a6f6edf0177932a",
+          "diagnostics": [],
+          "started_at": "2026-12-27T13:53:21.836518+00:00",
+          "finished_at": "2026-12-27T13:53:25.177571+00:00",
+          "vector_sha256": "be488240a73f8c1d74946024f8b16f3421fde1b0808d01c35ee377349629d7f6",
+          "nodes": [
+            {
+              "node": 38,
+              "side": "B",
+              "vector": [
+                0.0,
+                0.0,
+                0.399994
+              ],
+              "depth": 0.399994
+            },
+            {
+              "node": 101,
+              "side": "A",
+              "vector": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "depth": 0.39999
+            },
+            {
+              "node": 102,
+              "side": "A",
+              "vector": [
+                0.0,
+                -0.0,
+                -0.399996
+              ],
+              "depth": 0.399996
+            },
+            {
+              "node": 103,
+              "side": "A",
+              "vector": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "depth": 0.39999
+            },
+            {
+              "node": 104,
+              "side": "A",
+              "vector": [
+                -0.0,
+                0.0,
+                -0.399996
+              ],
+              "depth": 0.399996
+            },
+            {
+              "node": 105,
+              "side": "A",
+              "vector": [
+                0.0,
+                0.0,
+                -0.399997
+              ],
+              "depth": 0.399997
+            },
+            {
+              "node": 106,
+              "side": "A",
+              "vector": [
+                0.0,
+                0.0,
+                -0.399996
+              ],
+              "depth": 0.399996
+            },
+            {
+              "node": 107,
+              "side": "A",
+              "vector": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "depth": 0.39999
+            },
+            {
+              "node": 108,
+              "side": "A",
+              "vector": [
+                0.0,
+                -0.0,
+                -0.399996
+              ],
+              "depth": 0.399996
+            },
+            {
+              "node": 109,
+              "side": "A",
+              "vector": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "depth": 0.39999
+            }
+          ],
+          "phase": "before",
+          "input_sha256": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "counts": {
+            "nodes": 77,
+            "elements": 24,
+            "states": 1
+          },
+          "echo_sha256": "634560043c1f5094f3cfaa817df4a5ec65f96ae6bc919cba9a204b0cf49219de",
+          "peak": 0.399997,
+          "count": 10,
+          "program_sha256": "ea4f7ae376939c3fa752a1db01f545a2c11ca423a7ebaaa6d81184bc70fa1ec7",
+          "program_lf_sha256": "ea4f7ae376939c3fa752a1db01f545a2c11ca423a7ebaaa6d81184bc70fa1ec7",
+          "preparation": "4fac7c02d58d48b2b149c5fc93830368"
+        },
+        {
+          "job_id": "217171101ce54b44985d72c93289d96c",
+          "action": "execute_native_program",
+          "pid": 30148,
+          "graphics": false,
+          "timed_out": false,
+          "returncode": 0,
+          "launch_mode": "c",
+          "isolation": "windows_job",
+          "arguments": [
+            "c=commands.cfile",
+            "-nographics"
+          ],
+          "config_unchanged": true,
+          "config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+          "file_version": "4.14.0.1",
+          "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+          "manifest_sha256": "d5166a7db5c09072e3fa3cbf84bfb3d27e43b3c7c9246fea886698a2c598ece0",
+          "commands_sha256": "be8f80efff25d12f0d76dceee13486985e9f421a1657a72d534db0708462de40",
+          "engine_receipt_sha256": "373c8e34c4bcf14eaafe949e6dfb7e2d9cae2976cf753dc19603a0aaeca17043",
+          "diagnostics": [],
+          "started_at": "2026-12-27T13:53:25.368741+00:00",
+          "finished_at": "2026-12-27T13:53:28.727139+00:00",
+          "phase": "after",
+          "input_sha256": "86762707480d87084203a559b7e126f60baeb2192ee779b91fbfc7fea34d2a30",
+          "counts": {
+            "nodes": 77,
+            "elements": 24,
+            "states": 1
+          },
+          "echo_sha256": "8aeb3d365ac4ee25120f5eeb3318f3a6d35b8e52ef70b121899352c06f4cb026",
+          "peak": 0.0,
+          "count": 0,
+          "program_sha256": "67ea20eb33b1045720493c09108ce71583a9feb0741c4e2864079e79b2149f10",
+          "program_lf_sha256": "67ea20eb33b1045720493c09108ce71583a9feb0741c4e2864079e79b2149f10",
+          "preparation": "c8df89460a424564a133386e32aa1a6f"
+        }
+      ],
+      "geometry": {
+        "fixed_nodes": 50,
+        "moving_nodes": 27,
+        "unchanged_elements": 24,
+        "plate_top_z": 4.0,
+        "block_low_z_mm": [
+          3.6,
+          4.2
+        ],
+        "clearance_after_mm": 0.2
+      }
+    }
+  ]
+}
