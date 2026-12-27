@@ -195,3 +195,113 @@ def test_public_scale_proof_and_collision_use_the_same_mesh():
         assert (
             item["final_memory"]["peak_commit"] <= limits["peak_process_commit"] <= limits["peak_job_commit"]
         )
+
+
+def test_native_projection_compares_user_ids_not_row_positions(pair):
+    from examples.workflows.large_plate_readback import verify_arrays
+
+    sample = arrays(pair)
+    original = verify_arrays(pair, 2, *sample)
+    assert original["nodes"] == 12 and original["shells"] == 4 and original["checked_corners"] == 16
+    assert original["changed_coordinates"] == 0
+    assert verify_arrays(pair, 2, *(array[::-1] for array in sample)) == original
+
+
+@pytest.mark.parametrize("changed", ["duplicate_node", "duplicate_element", "ignored_layer", "renumber",
+                                     "offset", "part", "stale_corner", "normal", "padding", "nan"])
+def test_native_projection_rejects_ordered_damage(pair, changed):
+    from examples.workflows.large_plate_readback import verify_arrays
+
+    nodes, points, ids, owners, conn = arrays(pair)
+    if changed == "duplicate_node":
+        nodes[6] = nodes[5]
+    if changed == "duplicate_element":
+        ids[1] = ids[0]
+    if changed == "ignored_layer":
+        points[0, 1] += .01
+    if changed == "renumber":
+        nodes[-1] += 1
+    if changed == "offset":
+        points[-1, 2] -= .001
+    if changed == "part":
+        owners[1] = 1
+    if changed == "stale_corner":
+        conn[-1, 3] = 1000001
+    if changed == "normal":
+        conn[-1, :4] = conn[-1, :4][::-1]
+    if changed == "padding":
+        conn[0, 5] = 1
+    if changed == "nan":
+        points[-1, 0] = np.nan
+    with pytest.raises(ValueError):
+        verify_arrays(pair, 2, nodes, points, ids, owners, conn)
+
+
+def test_only_exact_expected_decimal_coordinates_are_accepted_on_every_layer(pair):
+    from examples.workflows.large_plate_readback import verify_arrays
+
+    pair[0][1, 0] = .70710677
+    pair[0][2, 0] = 1.20631075
+    sample = arrays(pair)
+    assert verify_arrays(pair, 2, *sample)["changed_coordinates"] == 0
+    for n in (1, 7):
+        sample[1][n, 0] = .7071068
+        sample[1][n + 1, 0] = 1.206311
+    observed = verify_arrays(pair, 2, *sample, native=True)
+    assert observed["changed_coordinates"] == 4
+    assert observed["max_coordinate_error"] == pytest.approx(2.5e-7)
+    assert observed["changed_binary32_components"] > 0
+    with pytest.raises(ValueError):
+        verify_arrays(pair, 2, *sample)
+    sample[1][7, 0] -= 1e-10
+    with pytest.raises(ValueError):
+        verify_arrays(pair, 2, *sample, native=True)
+    sample[1][1, 0] -= 1e-10
+    with pytest.raises(ValueError):
+        verify_arrays(pair, 2, *sample, native=True)
+
+
+def test_projection_requires_binary32_conversion_before_decimal_formatting():
+    from examples.workflows.large_plate_readback import projected_seed
+
+    xyz = np.array([[.74401695, .87585735, 0.]])
+    assert np.array_equal(projected_seed(xyz), [[.7440169, .8758574, 0.]])
+    assert float(format(xyz[0, 0], ".7f")) != projected_seed(xyz)[0, 0]
+    for bad in (np.nan, -1., 11.):
+        xyz[0, 1] = bad
+        with pytest.raises(ValueError):
+            projected_seed(xyz)
+
+
+def test_derive_data_center_digests_from_mesh_in_network_byte_order(pair):
+    import hashlib
+    import struct
+
+    from examples.workflows.large_plate_readback import native_digests
+
+    nodes, xyz, ids, owner, conn = arrays(pair)
+    xyz[1, 0] = xyz[7, 0] = pair[0][1, 0] = .70710677
+    coords = [struct.unpack(">f", struct.pack(">f", v))[0] for v in xyz.T.flat]
+    members = []
+    for pid in (1, 2):
+        active = ids[owner == pid]
+        members.extend([pid, len(active), *active])
+    records = b"".join(struct.pack("!6q", eid, 4, *row[:4]) for eid, row in zip(ids, conn, strict=True))
+    records = b"shell" + struct.pack("!q", 4) + records + b"solid" + bytes(8) + b"beam" + bytes(8)
+
+    def digest(data):
+        return hashlib.sha256(data).hexdigest()
+
+    assert native_digests(pair, 2) == dict(
+        node_ids=digest(struct.pack("!12q", *nodes)), coordinates=digest(struct.pack("!36d", *coords)),
+        part_membership=digest(struct.pack("!8q", *members)), connectivity=digest(records),
+    )
+
+
+def test_prepared_job_identity_cannot_point_outside_the_archive(tmp_path, pair):
+    from examples.workflows.large_plate_readback import prepared
+
+    (tmp_path / "case.k").write_text("fixture")
+    (tmp_path / "receipt.json").write_text('{"job_id":"../unknown"}')
+    with pytest.raises(ValueError, match="receipt"):
+        prepared(tmp_path, pair)

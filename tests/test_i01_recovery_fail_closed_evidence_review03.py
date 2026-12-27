@@ -14,7 +14,14 @@ CAPTURE_SNAPSHOT = "95e201fb34e37eace28514db682ba3bb1847bdd271f90597013bead46a31
 REPLAY = ROOT / "docs/decisions/evidence/i01-recovery-profile-refresh"
 REPLAY_HEAD = "abcf22023311222e9d8dcf0f75d475f5fe6831ae"
 REPLAY_SNAPSHOT = "dcc4c8b6f8e1c2170039b92489b64cb3e8e3f96e56380502656da7c39b4ff2dd"
-CAPTURES = [(FOLDER, CAPTURE_HEAD, CAPTURE_SNAPSHOT, 733), (REPLAY, REPLAY_HEAD, REPLAY_SNAPSHOT, 741)]
+CURRENT = ROOT / "docs/decisions/evidence/i01-dialog-path-refresh"
+CURRENT_HEAD = "8f30959435b045a3f30a8037e7ccd7a3be440b50"
+CURRENT_SNAPSHOT = "a2e1b731ec2e67a3a7f317e9085d0de5b9c8e721d3a33033115b07b94f08b171"
+CAPTURES = [
+    (FOLDER, CAPTURE_HEAD, CAPTURE_SNAPSHOT, 733),
+    (REPLAY, REPLAY_HEAD, REPLAY_SNAPSHOT, 741),
+    (CURRENT, CURRENT_HEAD, CURRENT_SNAPSHOT, 1060),
+]
 PRODUCTS = {"src/ls_prepost_mcp/" + name for name in (
     "sessions.py", "windows_transport.py", "engine/session.py")}
 TESTS = {"tests/" + name for name in (
@@ -46,14 +53,14 @@ def test_capture_preserves_partial_scope_and_actual_clean_source(folder, head, s
     assert current["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
     run = data["l1_run"]
     assert run["actual_git_revision"] == head and run["working_tree_dirty"] is False
-    assert (run["passed"], run["skipped"], run["failed"]) == (78, 1, 0)
+    assert (run["passed"], run["skipped"], run["failed"]) == ((80, 1, 0) if folder == CURRENT else (78, 1, 0))
     assert run["source_before_after_equal"] and run["source_snapshot_sha256"] == snapshot
     assert run["source_file_count"] == count and not run["native_executed"] and not run["gui_executed"]
     assert set(run["test_files"]) == TESTS
     assert "tests/" + Path(__file__).name not in TESTS, "Post-capture metadata tests were not run during capture"
 
 
-@pytest.mark.parametrize("folder", [FOLDER, REPLAY])
+@pytest.mark.parametrize("folder", [FOLDER, REPLAY, CURRENT])
 def test_live_host_failure_refusal_does_not_certify_native_quiescence(folder):
     data = evidence(folder)
     behavior = data["behavior"]
@@ -116,18 +123,18 @@ def test_baseline_failures_and_old_capture_are_preserved_as_history():
     assert history["intermediate_failure"]["failed"] == 1 and not history["intermediate_failure"]["current_pass_evidence"]
 
 
-@pytest.mark.parametrize("folder,head", [(FOLDER, CAPTURE_HEAD), (REPLAY, REPLAY_HEAD)])
+@pytest.mark.parametrize("folder,head", [(folder, head) for folder, head, _, _ in CAPTURES])
 def test_current_product_and_actual_run_tests_bind_git_and_portable_lf_sources(folder, head):
     current = evidence(folder)["current"]
     assert {item["path"] for item in current["product_source_identity"]} == PRODUCTS
     assert {item["path"] for item in current["test_source_identity"]} == TESTS
     rows = current["product_source_identity"] + current["test_source_identity"]
-    if folder == REPLAY:
-        assert len(current["supporting_source_identity"]) == 8
+    if folder in (REPLAY, CURRENT):
+        assert len(current["supporting_source_identity"]) == (11 if folder == CURRENT else 8)
         rows += current["supporting_source_identity"]
     assert len(rows) == len({row["path"] for row in rows})
     for item in rows:
-        if folder == REPLAY:
+        if folder == CURRENT:
             assert digest((ROOT / item["path"]).read_bytes()) == item["sha256_lf"], item["path"]
         assert re.fullmatch(r"[a-f0-9]{64}", item["sha256_raw"]) and item["bytes"] > 0
     shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, capture_output=True, text=True)
@@ -136,25 +143,29 @@ def test_current_product_and_actual_run_tests_bind_git_and_portable_lf_sources(f
     for item in rows:
         recorded = subprocess.check_output(["git", "rev-parse", head + ":" + item["path"]], cwd=ROOT, text=True).strip()
         assert recorded == item["git_blob_id"], item["path"]
-        if folder == REPLAY:
+        if folder == CURRENT:
             current_blob = subprocess.check_output(["git", "hash-object", item["path"]], cwd=ROOT, text=True).strip()
             assert recorded == current_blob, item["path"]
         blob = subprocess.check_output(["git", "cat-file", "blob", recorded], cwd=ROOT)
         assert digest(blob) == item["sha256_lf"]
 
 
-@pytest.mark.parametrize("folder", [FOLDER, REPLAY])
+@pytest.mark.parametrize("folder", [FOLDER, REPLAY, CURRENT])
 def test_portable_report_and_private_proof_identities_are_separate_from_raw_files(folder):
     data = evidence(folder)
     assert digest((folder / data["report"]).read_bytes()) == data["report_sha256_lf"]
     identities = data["private_artifacts"]["identities"]
     required = {"clean-host.txt", "clean-host-before.json", "clean-host-after.json",
-                "gui-001/owned-postflight.json", "gui-001/native/report.json",
+                "gui-001/native/report.json",
                 "gui-001/native/apply-failure-recovery/verified.json"}
+    required.add("owned-postflight.json" if folder == CURRENT else "gui-001/owned-postflight.json")
     if folder == FOLDER:
         required |= {"red-main.txt", "red-old-pr.txt"}
     else:
         required |= {"host-junit.xml", "gui-001/guard-before.json", "gui-001/guard-after.json", "gui-001/gui.log"}
+    if folder == CURRENT:
+        required |= {"host-ruff-all.txt", "run_gui.py", "gui-001/private-desktop.json", "i01-red.log",
+                     "native-run.log", "readback_independent.py", "independent-readback.log", "publish_final.py"}
     assert required <= identities.keys()
     for name, item in identities.items():
         assert not Path(name).is_absolute() and ".." not in Path(name).parts
@@ -163,14 +174,15 @@ def test_portable_report_and_private_proof_identities_are_separate_from_raw_file
     assert re.search(r"[A-Za-z]:[\\/]|\\\\[^\\]+\\", public) is None
 
 
-def test_replay_refers_to_prior_gui_capture_without_reusing_its_results():
-    prior = evidence()
-    replay = evidence(REPLAY)
+@pytest.mark.parametrize("previous,head,current", [(FOLDER, CAPTURE_HEAD, REPLAY), (REPLAY, REPLAY_HEAD, CURRENT)])
+def test_replay_refers_to_prior_gui_capture_without_reusing_its_results(previous, head, current):
+    prior = evidence(previous)
+    replay = evidence(current)
     history = replay["history"]
-    assert history["actual_git_revision"] == CAPTURE_HEAD and history["contributes_to_current_counts"] is False
-    assert ROOT / history["previous_evidence"] == FOLDER / "evidence.json"
-    assert history["evidence_sha256_lf"] == digest((FOLDER / "evidence.json").read_bytes())
-    assert history["report_sha256_lf"] == digest((FOLDER / "report.md").read_bytes())
+    assert history["actual_git_revision"] == head and history["contributes_to_current_counts"] is False
+    assert ROOT / history["previous_evidence"] == previous / "evidence.json"
+    assert history["evidence_sha256_lf"] == digest((previous / "evidence.json").read_bytes())
+    assert history["report_sha256_lf"] == digest((previous / "report.md").read_bytes())
     assert replay["l1_run"]["skipped_case"] == replay["gui_run"]["test"] == prior["gui_run"]["test"]
     previous_ids = {item["session_id"] for item in prior["gui_run"]["owned_processes"]}
     assert previous_ids.isdisjoint(item["session_id"] for item in replay["gui_run"]["owned_processes"])
@@ -180,6 +192,58 @@ def test_replay_refers_to_prior_gui_capture_without_reusing_its_results():
     assert audit["project_imported"] is False and audit["started_new_native_processes"] == 0
     for key in ("original_marker_sha256", "probe_sha256"):
         assert re.fullmatch(r"[a-f0-9]{64}", audit[key])
+
+
+def test_dialog_path_replay_keeps_both_archives_and_rechecks_changed_sources():
+    assert digest((FOLDER / "evidence.json").read_bytes()) == (
+        "5e01b25f6e9c90b095aa0105e4c3d8b2c6ea40e19730258b1525be480699e53d"
+    )
+    assert digest((REPLAY / "evidence.json").read_bytes()) == (
+        "b537ba76400ad8d16d863d48ae597f54f059f437436f54f3df38ea0fa34cdc4f"
+    )
+    assert digest((CURRENT / "evidence.json").read_bytes()) == (
+        "0f57249163696d63b9873fce67f4f2df9f08895a049cad281b33789e5022c26f"
+    )
+
+    def sources(capture):
+        return {row["path"]: row["sha256_lf"] for kind in ("test", "product", "supporting")
+                for row in capture["current"][kind + "_source_identity"]}
+
+    previous, current = evidence(REPLAY), evidence(CURRENT)
+    earlier, fresh = sources(previous), sources(current)
+    refresh = current["refresh"]
+    assert len(earlier) == 18 and len(fresh) == 21 and earlier.keys() <= fresh.keys()
+    assert fresh.keys() - earlier.keys() == {"src/ls_prepost_mcp/engine/" + name for name in
+                                              ("desktop.py", "processes.py", "windows_job.py")}
+    changed = sorted(path for path in earlier if earlier[path] != fresh[path])
+    assert changed == refresh["changed_sources"] == ["src/ls_prepost_mcp/engine/environment.py", "tests/test_engines.py"]
+    assert sorted(fresh) == current["lint"]["scope"] and current["lint"]["result"] == "passed"
+    assert refresh["first_metadata_regression"] == {"failed": 1, "passed": 12}
+    assert refresh["previous_cases_all_present"] and not refresh["historical_counts_reused"]
+    assert (refresh["previous_host_cases"], refresh["current_host_cases"]) == (79, 81)
+    assert refresh["added_passing_tests"] == [
+        f"tests.test_engines.test_native_file_dialog_paths_do_not_follow_previous_session[{batch}]"
+        for batch in (False, True)
+    ]
+    assert refresh["previous_junit_sha256"] == previous["private_artifacts"]["identities"]["host-junit.xml"]["sha256_raw"]
+    assert len({item["session_id"] for folder, *_ in CAPTURES
+                for item in evidence(folder)["gui_run"]["owned_processes"]}) == 6
+
+
+def test_gui_warning_and_failed_wrapper_remain_distinct_from_independent_readback():
+    current = evidence(CURRENT)
+    wrapper, gui = current["runner_outcome"], current["gui_run"]
+    assert wrapper["outer_success"] is False and wrapper["error"] == "AssertionError"
+    assert (wrapper["pytest_exit"], wrapper["pytest_passed"], wrapper["pytest_warnings"]) == (0, 1, 1)
+    assert wrapper["warning_class"] == "PytestAssertRewriteWarning"
+    assert wrapper["warning_module"] == "tools.native_regression"
+    assert wrapper["automatic_readback_started"] is False and not wrapper["repeated_gui"]
+    assert wrapper["independent_readback_passed"] and current["independent_readback"]["observed_file_count"] == 140
+    assert re.fullmatch(r"[a-f0-9]{64}", wrapper["raw_gui_directory_sha256"])
+    assert gui["desktop"]["verified_private"] and gui["desktop"]["input_desktop"] == "Default"
+    files = current["private_artifacts"]["identities"]
+    assert gui["desktop"]["runner_sha256"] == files["run_gui.py"]["sha256_raw"]
+    assert files["gui-001/gui.exit"]["sha256_raw"] == hashlib.sha256(b"0").hexdigest()
 
 
 def test_i09_pr151_reference_keeps_its_actual_source_after_later_replays():

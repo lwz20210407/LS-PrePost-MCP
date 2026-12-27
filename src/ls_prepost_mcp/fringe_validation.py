@@ -8,9 +8,11 @@ from pathlib import Path
 
 import numpy as np
 
+from .core.contracts import JobResult
 from .core.native_log import decode_with_info
 from .field_contracts import SamplingSpec
-from .fringe_presentation import result_name
+from .fringe_diagnostics import check_values
+from .fringe_presentation import WINDOW_FIELDS, result_name, window_field_id
 from .gui_fringe import field_fringe_script
 from .native import commands as nc
 
@@ -62,7 +64,40 @@ def artifact_paths(result, workspace, expected):
     return found
 
 
-def verify_batch(folder, scl, commands=None, *, exe=None, private_desktop=False):
+def submit_render(service, source, snapshot, script, scl, commands, outputs, jobs, *, private):
+    """Execute exactly one staged native program, without changing the requested desktop."""
+    nc.write_scl(script, scl)
+    snapshot.verify()
+    bundle = dict(dependencies=[dict(name=script.name, path=str(script))],
+                  outputs=[dict(name=k, kind=v) for k, v in outputs.items()])
+    if private:
+        from .outcomes import normalize_outcome
+
+        prepared = service.prepare_native_program("cfile", code=commands, **bundle)
+        result = service.execute_native_program(
+            prepared["job_id"], prepared["data"]["sha256"], model=str(source), file_type="d3plot",
+            graphics=True, private_desktop=True)
+        job = normalize_outcome("execute_native_program", result)
+    else:
+        job = JobResult.model_validate(service.run_script(
+            "cfile", commands, model=str(source), file_type="d3plot", **bundle))
+    jobs["render"] = job.job_id
+    files = artifact_paths(job, service.settings.workspace, outputs)
+    if not private:
+        require(job.data["rendered_source"] == commands, "Unexpected rendered source")
+    return job, files
+
+
+def field_commands(family, quantity, builtin):
+    commands = [nc.run_script("field.scl", "scl")]
+    if builtin is not None:
+        require(type(builtin) is int and window_field_id(family, quantity) == builtin,
+                "Unexpected built-in fringe field")
+        commands.append(nc.fringe(builtin))
+    return commands
+
+
+def verify_batch(folder, scl, commands=None, *, exe=None, private_desktop=False, builtin=None):
     """Bind the requested program to the launched C-file, SCL dependency and native command echo."""
     def evidence(name):
         path = folder / name
@@ -98,12 +133,19 @@ def verify_batch(folder, scl, commands=None, *, exe=None, private_desktop=False)
     # 4.14.0.1 opens the plot without the automatic 'ac' seen on 4.10–4.13.
     # An explicit 'ac' in the submitted program is still required in both cases.
     commands_seen = [line for line in lines[1:] if line == "exit" or line == "new"
-                     or line in ("ac", "right", "front", "top")
+                     or line in ("ac", "right", "front", "top", nc.plot_fringe())
                      or line.startswith(("openc ", "state ", "m ", "isometric ", "zoom ", "runscript ",
-                                         "range ", "showlegend ", "timestamp ", "print "))]
+                                         "fringe ", "range ", "showlegend ", "timestamp ", "print "))]
     version = proc["capabilities"]["file_version"]
     echoed = list(expected) if version == "4.14.0.1" else [*expected[:2], "ac", *expected[2:]]
-    if commands is not None:
+    if builtin is not None:
+        require(private_desktop and type(builtin) is int and builtin in {v[0] for v in WINDOW_FIELDS.values()}
+                and "SCLFringeDCToModel" not in scl
+                and [line for line in body if line.startswith("fringe ")] == [nc.fringe(builtin)]
+                and body.count(nc.run_script("field.scl", "scl")) == 1
+                and body.index(nc.fringe(builtin)) == body.index(nc.run_script("field.scl", "scl")) + 1,
+                "Unexpected built-in fringe program")
+    elif commands is not None:
         index = echoed.index(nc.run_script("field.scl", "scl")) + 1
         imports = re.findall(r"^SCLFringeDCToModel\((NODE|SHELL|SOLID),([01]),n,v,", scl, re.MULTILINE)
         require(len(imports) == 1, "Ambiguous custom fringe import")
@@ -243,9 +285,7 @@ def compare_rows(rows, population):
     require(native.keys() == live.keys() or native.keys() == population.keys(),
             "Native population is incomplete or mixes deletion policies")
     active = {uid: native[uid] for uid in live}
-    for uid, value in active.items():
-        require(math.isclose(value, live[uid], rel_tol=1e-6), f"Native field differs at element {uid}")
-    return active, max(abs(value - live[uid]) for uid, value in active.items())
+    return active, check_values(live, active)
 
 
 def all_visible(scl, family):
@@ -264,14 +304,15 @@ def all_visible(scl, family):
 
 
 def make_program(state, time, part_id, low, high, view, *, family="solid", quantity=QUANTITY,
-                 stored_point=None, layer=None, zoom=None):
+                 stored_point=None, layer=None, zoom=None, builtin=None):
     ipt = selector(family, quantity, stored_point, layer)
     require(type(state) is int and state > 0 and type(time) in (float, int) and math.isfinite(time),
             "Invalid native state or time")
     require(view in ("right", "isometric", "isometric-fit", "top", "front"), "Unknown camera")
     require(part_id is None or type(part_id) is int and 1 <= part_id <= 2_000_000_000, "Invalid Part")
     scl = field_fringe_script(family, quantity, state, time, ipt, [part_id] if part_id else [],
-                              Path("native.csv"), result_name(quantity), Path("field-ready.txt"), True)
+                              Path("native.csv"), result_name(quantity), Path("field-ready.txt"), True,
+                              export_only=builtin is not None)
     if part_id is None:
         scl = all_visible(scl, family)
     commands = [nc.state(state)]
@@ -284,7 +325,7 @@ def make_program(state, time, part_id, low, high, view, *, family="solid", quant
     if zoom is not None:
         require(type(zoom) in (int, float) and 0.1 <= zoom <= 10, "Invalid zoom factor")
         commands.append(f"zoom {float(zoom)}")
-    commands += [nc.run_script("field.scl", "scl"), nc.averaging("none"), nc.reverse_signs(False),
+    commands += [*field_commands(family, quantity, builtin), nc.averaging("none"), nc.reverse_signs(False),
                  nc.fringe_bounds(low, high), "showlegend 1", "timestamp 1", nc.print_png("fringe.png")]
     return scl, "\n".join(commands)
 

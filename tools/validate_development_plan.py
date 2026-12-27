@@ -1,4 +1,4 @@
-"""Validate planning traceability without launching native software or reading private data."""
+"""Validate the archived plan and its compatibility aliases without running native tools."""
 
 import ast
 import json
@@ -22,19 +22,37 @@ def unique(items, label):
     return set(counts)
 
 
+def registry_groups():
+    """Partition the runtime registry without importing service or optional SDK modules."""
+    data = read_json("operations.json")
+    if data.get("schema_version") != 1:
+        raise ValueError("Unsupported runtime registry schema")
+    unique((row["name"] for row in data["operations"]), "registered tools")
+    groups = {"service": set(), "knowledge": set(), "current": set()}
+    for row in data["operations"]:
+        name, kind = row["name"], row.get("kind", "service")
+        if kind not in ("service", "knowledge"):
+            raise ValueError(f"Unknown tool kind for {name}")
+        if row["legacy_until"] is None:
+            if row["target"] != name or not row["task_id"]:
+                raise ValueError(f"Unassigned current tool {name}")
+            groups["current"].add(name)
+        else:
+            if not row["legacy_until"]:
+                raise ValueError(f"Missing compatibility period for {name}")
+            groups[kind].add(name)
+    return groups
+
+
 def validate():
     plan = read_json("development_plan.json")
     if plan["schema_version"] != 1:
         raise ValueError("Unsupported development-plan schema")
     sources = unique((item["id"] for item in read_json("sources.json")), "source IDs")
-    tree = ast.parse((ROOT / "src/ls_prepost_mcp/registry.py").read_text(encoding="utf8"))
-    registry = next(
-        ast.literal_eval(node.value)
-        for node in tree.body
-        if isinstance(node, ast.Assign)
-        and any(isinstance(t, ast.Name) and t.id == "SERVICE_TOOLS" for t in node.targets)
-    )
-    tools = unique(registry, "registered service tools")
+    registry = registry_groups()
+    tools = registry["service"]
+    if unique(plan["knowledge_tools"], "knowledge tools") != registry["knowledge"]:
+        raise ValueError("Archived knowledge tool ownership differs from compatibility aliases")
     backlog = (ROOT / plan["backlog_document"]).read_text(encoding="utf8")
     backlog_ids = set(re.findall(r"^\| ([A-H]\d{2}) \|", backlog, re.M))
     if not backlog_ids or not (ROOT / plan["architecture_document"]).is_file():
@@ -128,12 +146,13 @@ def validate():
         source_families=len(families),
         service_tools=len(tools),
         knowledge_tools=len(plan["knowledge_tools"]),
+        current_tools_outside_archived_plan=len(registry["current"]),
         modules=len(module_ids),
         workflows=len(workflow_ids),
         backlog_items=len(backlog_ids),
         work_items=len(tasks),
         delivery_batches=len(batches),
-        note="Traceability validation only; not native or feature-completeness certification",
+        note="Archived plan only. Use validate_tool_migration.py for current task ownership.",
     )
 
 

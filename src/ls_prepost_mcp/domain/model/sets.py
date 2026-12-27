@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ._identity import exact_integer, identity_sequence
 from .blocks import Block, SourceFile
 from .fields import FieldError, format_value, single_line
 
@@ -29,7 +30,7 @@ def set_text(kind: str, sid: int, items: list, title: str | None = None, *, long
         for segment in items:
             if len(segment) != 4:
                 raise FieldError("Segments need 4 node IDs (repeat the third for triangles)")
-            lines.append("".join(f"{int(n):>10}" for n in segment))
+            lines.append("".join(format_value(n, 10, "int")[0].rjust(10) for n in segment))
     else:
         values = [int(i) for i in items]
         lines += ["".join(format_value(v, width, "int")[0].rjust(width) for v in values[k:k + 8])
@@ -42,13 +43,22 @@ def create_set(deck: KeywordDeck, kind: str, items: list, *, sid: int | None = N
     """Insert a new set and verify its members (or segment rows) by reading them back."""
     if kind not in SET_KINDS:
         raise FieldError(f"Unknown set kind {kind!r}; use one of {sorted(SET_KINDS)}")
-    if not len(items):
+    if kind == "segment":
+        items = [identity_sequence(row, "Segment node ID") for row in items]
+    else:
+        items = identity_sequence(items, f"{kind} set member")
+        if any(value <= 0 for value in items):
+            raise FieldError(f"{kind} set members must be positive")
+    if not items:
         raise FieldError("The selection is empty; no set created")
     if kind == "node":
-        from .node_sets import allocate_sid, integer
+        from .node_sets import allocate_sid
 
-        items = [integer(value, "Node-list member", positive=True) for value in items]
         sid = allocate_sid(deck, sid)
+    elif sid is not None:
+        sid = exact_integer(sid, f"{kind} set SID")
+        if sid <= 0:
+            raise FieldError(f"{kind} set SID must be positive")
     existing = deck.references(include_mesh=False).defined.get(SET_KINDS[kind][1], set())
     if sid is None:
         sid = max(existing, default=0) + 1

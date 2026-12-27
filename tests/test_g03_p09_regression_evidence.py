@@ -27,7 +27,23 @@ def strings(value):
 
 
 def test_g03_p09_host_capture_binds_exact_current_sources_without_done_upgrade():
-    data=read(FOLDER/'evidence.json')
+    current_file=FOLDER.parent/'g03-p09-identity-refresh'/'evidence.json'
+    data=read(current_file)
+    assert hashlib.sha256(current_file.read_bytes().replace(b'\r\n',b'\n')).hexdigest()=='112293c216b05e5b04298a0ddb0695aaa634ca685eb4072521a4a5e4c36a560d'
+    old=FOLDER/'evidence.json'
+    assert hashlib.sha256(old.read_bytes().replace(b'\r\n',b'\n')).hexdigest()==data['previous']['evidence_sha256_lf']=='89ce78f9fc5cb493b41e1847c20c76b5d84d5f62202f851e233e92866b411306'
+    assert data['previous']['actual_git_revision']==read(old)['actual_git_revision']!=data['actual_git_revision']
+    assert data['previous']['report_sha256_lf']==read(old)['report_sha256_lf']
+    assert hashlib.sha256((current_file.parent/'report.md').read_bytes().replace(b'\r\n',b'\n')).hexdigest()==data['report_sha256_lf']
+    assert current_file.stat().st_size<512*1024 and data['solver_executed'] is False
+    assert all(re.search(r'[A-Za-z]:[\\/]|\\\\[^\\]+\\',value) is None for value in strings(data))
+    focused,absent=data['focused'],data['sdk_absence']
+    for suite in (focused,absent):
+        cases=suite['cases']
+        assert len(cases)==len({(r['module'],r['name']) for r in cases})==suite['passed']+suite['skipped']
+        assert sum(r['passed'] is True for r in cases)==suite['passed']
+    assert {(r['module'],r['name']) for r in absent['cases']} < {(r['module'],r['name']) for r in focused['cases']}
+    assert absent['observation']['blocked_import_count']>0
     assert data['status']=='partial' and data['verification_level']=='L1' and data['native_executed'] is False
     assert data['working_tree_dirty'] is False and data['source_before_after_equal'] is True
     assert data['focused']['passed']==110 and data['focused']['skipped']==0

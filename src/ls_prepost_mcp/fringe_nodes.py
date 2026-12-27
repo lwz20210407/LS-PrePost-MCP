@@ -13,13 +13,23 @@ import numpy as np
 
 from .core.contracts import JobResult
 from .domain.results.family import reading_family
-from .fringe_image import compare, read_fringe, verify_titles
-from .fringe_presentation import result_name
-from .fringe_validation import artifact_paths, confirm_staging, digest, require, resolve_frame, verify_batch
+from .fringe_image import read_fringe, verify_titles
+from .fringe_node_precision import check_image, extrema_ids, legend_range
+from .fringe_presentation import NODE_CHANNELS as CHANNELS
+from .fringe_presentation import result_name, window_field_id
+from .fringe_validation import (
+    artifact_paths,
+    confirm_staging,
+    digest,
+    field_commands,
+    require,
+    resolve_frame,
+    submit_render,
+    verify_batch,
+)
 from .gui_fringe import field_fringe_script, parse_field
 from .native import commands as nc
 
-CHANNELS = {"velo_z": "velocity", "disp_z": "displacement", "disp_magnitude": "displacement"}
 OUTPUTS = {"field-ready.txt": "text", "native.txt": "text", "fringe.png": "png"}
 
 
@@ -105,7 +115,7 @@ def read_vectors(path, reference, state, time):
     return result
 
 
-def program(state, time, part_id, quantity, low, high, zoom):
+def program(state, time, part_id, quantity, low, high, zoom, *, builtin=None):
     require(quantity in CHANNELS and type(part_id) is int and 1 <= part_id <= 2_000_000_000, "Invalid channel or Part")
     require(type(state) is int and state > 0 and type(time) in (float, int) and math.isfinite(time),
             "Invalid state or time")
@@ -113,29 +123,36 @@ def program(state, time, part_id, quantity, low, high, zoom):
     # Native node rows have no unique Part ID. Keep that column empty, then
     # validate it with the node-specific parser before publishing a typed CSV.
     scl = field_fringe_script("node", quantity, state, time, "0", [part_id], Path("native.txt"),
-                              result_name(quantity), Path("field-ready.txt"), True)
+                              result_name(quantity), Path("field-ready.txt"), True, export_only=builtin is not None)
     commands = [nc.state(state), f"m {part_id}", "isometric x", "ac", f"zoom {float(zoom)}",
-                nc.run_script("field.scl", "scl"), nc.averaging("none"), nc.reverse_signs(False),
+                *field_commands("node", quantity, builtin), nc.averaging("none"), nc.reverse_signs(False),
                 nc.fringe_bounds(low, high), "showlegend 1", "timestamp 1", nc.print_png("fringe.png")]
     return scl, "\n".join(commands)
 
 
-def validate_capture(files, total_nodes, state, time, quantity, live):
+def validate_capture(files, total_nodes, state, time, quantity, live, *, builtin=None):
     rows, total = parse_field(files["native.txt"], files["field-ready.txt"], "node", quantity, state, time, [])
     require(total == total_nodes and all(r[3] is None for r in rows), "Unexpected nodal population or Part ID")
     native = {uid: value for _, _, uid, _, value in rows}
     require(len(rows) == len(native) and live.keys() == native.keys(), "Native and connected node IDs differ")
     for uid, value in native.items():
         require(math.isclose(value, live[uid], rel_tol=1e-6), f"Native result differs at node {uid}")
-    image = read_fringe(files["fringe.png"], quantity=quantity)
-    for source, values in (("reader", live), ("native", native)):
-        errors = compare(image, time=time, values=values, quantity=quantity)
-        require(not errors, f"Nodal image disagrees with {source}: {errors}")
+    if builtin is None:
+        image = read_fringe(files["fringe.png"], quantity=quantity)
+    else:
+        from .fringe_window_image import read_fringe as window_image
+
+        image = window_image(files["fringe.png"], quantity, builtin=builtin)
+    check_image(image, time, live, native, quantity)
     return native, image
 
 
 def run_frame(service, snapshot, output, exe, state, part_id, zoom, quantity, *, jobs,
-              requested_time=None, expected_version=None):
+              requested_time=None, expected_version=None, render_mode="headless"):
+    private = render_mode == "private_desktop"
+    builtin = window_field_id("node", quantity) if private else None
+    require(render_mode == "headless" or (private and expected_version == "4.14.0.1" and builtin is not None),
+            "Invalid node render mode or version")
     source = snapshot.plan.source
     work = service.settings.workspace
     overview = JobResult.model_validate(service.result_info(str(source), native_check=True))
@@ -166,28 +183,28 @@ def run_frame(service, snapshot, output, exe, state, part_id, zoom, quantity, *,
             and Path(artifact["path"]).resolve(strict=True) == vector_file
             and artifact["sha256"] == digest(vector_file), "Invalid vector evidence")
     vectors = read_vectors(vector_file, reference, state, time)
-    index = 3 if quantity == "disp_magnitude" else 2
+    index = 3 if quantity == "disp_magnitude" else "xyz".index(quantity[-1])
     live = {uid: v[index] for uid, v in vectors.items()}
     low, high = min(live.values()), max(live.values())
-    scl, commands = program(state, time, part_id, quantity, low, high, zoom)
-    script = output / "field.scl"
-    nc.write_scl(script, scl)
-    snapshot.verify()
-    job = JobResult.model_validate(service.run_script(
-        "cfile", commands, model=str(source), file_type="d3plot",
-        dependencies=[dict(name=script.name, path=str(script))],
-        outputs=[dict(name=name, kind=kind) for name, kind in OUTPUTS.items()]))
-    jobs["render"] = job.job_id
-    files = artifact_paths(job, work, OUTPUTS)
+    legend = legend_range(quantity, low, high)
+    scl, commands = program(state, time, part_id, quantity, legend["display_min"], legend["display_max"],
+                            zoom, builtin=builtin)
+    job, files = submit_render(service, source, snapshot, output / "field.scl", scl, commands,
+                               OUTPUTS, jobs, private=private)
     folder = files["native.txt"].parent
-    require(job.data["rendered_source"] == commands, "Unexpected rendered source")
-    version = verify_batch(folder, scl, commands, exe=exe)
-    native, image = validate_capture(files, total_nodes, state, time, quantity, live)
+    version = verify_batch(folder, scl, commands, exe=exe, private_desktop=private, builtin=builtin)
+    native, image = validate_capture(files, total_nodes, state, time, quantity, live, builtin=builtin)
     labels = None
     if expected_version is not None:
         require(version == expected_version, "Renderer version changed")
         confirm_staging(files["fringe.png"].parent, snapshot)
-        labels, checked = verify_titles(header, files["fringe.png"], version, quantity, state, "node", scl)
+        if private:
+            from .fringe_window_image import verify_titles as window_titles
+
+            labels, checked = window_titles(header, files["fringe.png"], version, quantity, state, "node", scl,
+                                             builtin=builtin)
+        else:
+            labels, checked = verify_titles(header, files["fringe.png"], version, quantity, state, "node", scl)
         require(checked == image, "Image changed during title verification")
     snapshot.verify()
     require(digest(vector_file) == artifact["sha256"], "Vector CSV changed during validation")
@@ -208,7 +225,8 @@ def run_frame(service, snapshot, output, exe, state, part_id, zoom, quantity, *,
                    jobs=jobs, family="node", family_files=len(records), averaging="none",
                    mask=f"unique_nodes_of_live_{elements['family']}s", elements=elements,
                    native_rows=len(native), native_selector="0",
-                   min=low, max=high, min_id=min(live, key=live.get), max_id=max(live, key=live.get),
+                   min=low, max=high, min_id=image["min_id"], max_id=image["max_id"],
+                   legend=legend, extremum_ids=extrema_ids(image, live, native),
                    displacement_reference=metadata["displacement_reference"],
                    sha256={"nodes.csv": digest(csv_path), "nodal.csv": digest(vector_file),
                            **{k: digest(p) for k, p in files.items()}})

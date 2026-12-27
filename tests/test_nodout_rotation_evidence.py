@@ -26,9 +26,9 @@ def test_rotation_current_record_keeps_all_nine_products_and_nine_test_oracle_id
     data = record()
     assert data["evidence_role"] == "nodout_rotation" and data["table_kind"] == "rotation"
     assert data["task_status"] == "partial" and data["verification_level"] == "L1"
-    assert data["working_tree_dirty"] is False and data["full_source_file_count"] == 741
-    assert data["actual_git_revision"] == "abcf22023311222e9d8dcf0f75d475f5fe6831ae"
-    assert data["source_snapshot_sha256"] == "dcc4c8b6f8e1c2170039b92489b64cb3e8e3f96e56380502656da7c39b4ff2dd"
+    assert data["working_tree_dirty"] is False and data["full_source_file_count"] == 1049
+    assert data["actual_git_revision"] == "96193f8e751803798e18cda395880a4608af084b"
+    assert data["source_snapshot_sha256"] == "ed08ff321a57eb7c93a89650eaaa1a4977bca536499a5934aacf1e2fb02b2327"
     assert data["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
     for group, expected in (("product_source_identity", PRODUCTS), ("test_source_identity", TESTS)):
         rows = data[group]
@@ -126,3 +126,25 @@ def test_rotation_replay_preserves_historical_inputs_and_checks_new_host_jobs():
         "frozen_scripts_unchanged": True,
         "checkpoint_count": 3,
     }
+
+
+def test_database_refresh_retains_the_previous_rotation_run_and_separates_all_job_receipts():
+    previous = read_historical_ascii_evidence(ROOT, "nodout_rotation_before_96193f8")
+    current = record()
+    assert previous["actual_git_revision"] == "abcf22023311222e9d8dcf0f75d475f5fe6831ae"
+    assert previous["full_source_file_count"] == 741
+    assert previous["source_snapshot_sha256"] == "dcc4c8b6f8e1c2170039b92489b64cb3e8e3f96e56380502656da7c39b4ff2dd"
+    assert previous["raw_capture_proof_sha256"] != current["raw_capture_proof_sha256"]
+    assert previous["runs"][0]["cases"] == current["runs"][0]["cases"]
+    assert previous["local_regression_context"] == current["local_regression_context"]
+    for field, changed in (("product_source_identity", {"src/ls_prepost_mcp/results_target_tools.py"}),
+                           ("test_source_identity", set())):
+        before = {row["path"]: row for row in previous[field]}
+        after = {row["path"]: row for row in current[field]}
+        assert before.keys() == after.keys()
+        for key in ("git_blob_id", "sha256_lf"):
+            assert {p for p in before if before[p][key] != after[p][key]} == changed
+    for key in ("job_id", "manifest_sha256"):
+        before = {row[key] for row in previous["positive_host_jobs"]}
+        after = {row[key] for row in current["positive_host_jobs"]}
+        assert len(before) == len(after) == 54 and before.isdisjoint(after)

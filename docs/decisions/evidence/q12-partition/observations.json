@@ -1,0 +1,616 @@
+{
+  "native_tree": "b45ac1313a6de7555af90c128d6cea97217b43fd",
+  "threshold_tree": "0a8ed270f7116d2740232e2c9453ef4ae842f106",
+  "partition_tree": "bc5cab7afc4fbe267de01305954e04a73c884975",
+  "partition_modules_sha256_lf": {
+    "examples/workflows/energy_partition.py": "77f61dc46e436c447127baf5ce3eaa7328acaab6ca66c54b040bf668b38dc33f",
+    "examples/workflows/registered_readback.py": "0747321127a75dd2ea1ea0f15a876eb22df20735ad4d8fa7767a21c7c64e5f29"
+  },
+  "qd_origins": {
+    "binout": {
+      "repo": "qd-cae/qd-cae-python",
+      "commit": "805e19645c2acaf8725194a0803e2e86fda7201d",
+      "url": "https://raw.githubusercontent.com/qd-cae/qd-cae-python/805e19645c2acaf8725194a0803e2e86fda7201d/qd/cae/dyna_cpp/dyna/binout/lsda/binout",
+      "blob": "e49edcae4669b6f9ae5ba2f81c798ccd59a1aa66",
+      "sha256": "fe94935c05b605b50eed8f12b432d1fe5c2540fc9278945cf58702482dd12643",
+      "size": 35301745,
+      "path": "qd/cae/dyna_cpp/dyna/binout/lsda/binout"
+    },
+    "binout0001": {
+      "repo": "qd-cae/qd-cae-python",
+      "commit": "805e19645c2acaf8725194a0803e2e86fda7201d",
+      "url": "https://raw.githubusercontent.com/qd-cae/qd-cae-python/805e19645c2acaf8725194a0803e2e86fda7201d/qd/cae/dyna_cpp/dyna/binout/lsda/binout0001",
+      "blob": "fbdf3e6d66815cfea5affab0e76b4e2f931104bc",
+      "sha256": "1e60426ea8007170e75abf0d79a9017ea536155c03c2819a6347f295e6979da3",
+      "size": 544776,
+      "path": "qd/cae/dyna_cpp/dyna/binout/lsda/binout0001"
+    }
+  },
+  "exports": {
+    "heart": {
+      "energy_balance.csv": "5297783f2eb9bac2eadd22197be7ae12010a5f054ed480edf5c914384ed555ee",
+      "part_energy.csv": "6f12f3ac6936b371ca550291ae9e08da4985128f10ad200970a1b51347f2f5a1"
+    },
+    "bolt": {
+      "energy_balance.csv": "dce04a9d272ac80ee39b55502f12b3318c804f7946a98ee71aa95587425c676d",
+      "part_energy.csv": "89ee1d5ac4fe7cfeaf1bb57f8cd5aa48e5e37d5090cbae1c9066b9c01436d0b3"
+    },
+    "qd": {
+      "energy_balance.csv": "f8c9f94d75fc01173ba51f11fe6858060e699c200336b92a92b7f2ea97171c5e",
+      "part_energy.csv": "579355b46c202f3473e302b07df7a2c0bdea2ded4a286a0fd5a14328db3f15e4"
+    }
+  },
+  "threshold_runs": [
+    {
+      "id": "raw",
+      "job": "5395620ed9ec47d193d29baaff3b37e6",
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds",
+      "passed": null,
+      "units": "as_stored",
+      "time_units": "as_stored",
+      "checks": {
+        "kinetic_energy": {
+          "status": "not_applicable",
+          "passed": null,
+          "limit": null,
+          "maximum": 757.4827489585376
+        },
+        "hourglass_energy": {
+          "status": "not_applicable",
+          "passed": null,
+          "limit": null,
+          "maximum": 0.0
+        },
+        "sliding_energy": {
+          "status": "not_applicable",
+          "passed": null,
+          "limit": null,
+          "maximum": 0.1750128189628984
+        },
+        "energy_balance": {
+          "status": "not_applicable",
+          "passed": null,
+          "limit": null,
+          "maximum": 0.009797178424362507
+        }
+      },
+      "ratio_defined": {
+        "kinetic_energy": {
+          "defined_samples": 3171,
+          "undefined_samples": 30
+        },
+        "hourglass_energy": {
+          "defined_samples": 3171,
+          "undefined_samples": 30
+        },
+        "sliding_energy": {
+          "defined_samples": 3171,
+          "undefined_samples": 30
+        }
+      },
+      "energy_sha256": "f8c9f94d75fc01173ba51f11fe6858060e699c200336b92a92b7f2ea97171c5e",
+      "parts_sha256": "579355b46c202f3473e302b07df7a2c0bdea2ded4a286a0fd5a14328db3f15e4",
+      "summary_sha256": "246c779e137dbb63b8b96a4143303f79532ce5ed52b0125abb978fba619fcb13",
+      "native": true,
+      "profile": "compact"
+    },
+    {
+      "id": "equal",
+      "job": "dfe3046f3a1a4283b9154c29b3876ec3",
+      "status": "succeeded",
+      "verdict": "passed",
+      "passed": true,
+      "units": "as_stored",
+      "time_units": "as_stored",
+      "checks": {
+        "kinetic_energy": {
+          "status": "passed",
+          "passed": true,
+          "limit": 757.4827489585376,
+          "maximum": 757.4827489585376
+        },
+        "hourglass_energy": {
+          "status": "passed",
+          "passed": true,
+          "limit": 0.0,
+          "maximum": 0.0
+        },
+        "sliding_energy": {
+          "status": "passed",
+          "passed": true,
+          "limit": 0.1750128189628984,
+          "maximum": 0.1750128189628984
+        },
+        "energy_balance": {
+          "status": "passed",
+          "passed": true,
+          "limit": 0.009797178424362507,
+          "maximum": 0.009797178424362507
+        }
+      },
+      "ratio_defined": {
+        "kinetic_energy": {
+          "defined_samples": 3171,
+          "undefined_samples": 30
+        },
+        "hourglass_energy": {
+          "defined_samples": 3171,
+          "undefined_samples": 30
+        },
+        "sliding_energy": {
+          "defined_samples": 3171,
+          "undefined_samples": 30
+        }
+      },
+      "energy_sha256": "f8c9f94d75fc01173ba51f11fe6858060e699c200336b92a92b7f2ea97171c5e",
+      "parts_sha256": "579355b46c202f3473e302b07df7a2c0bdea2ded4a286a0fd5a14328db3f15e4",
+      "summary_sha256": "b6c9979025677fd9ec9bc612e26048da251aa6117432d5881a154fcca69962af",
+      "native": false,
+      "profile": "full"
+    },
+    {
+      "id": "lower",
+      "job": "8f7d8d0ed6684b78be0c680c140ea571",
+      "status": "succeeded",
+      "verdict": "exceeded",
+      "passed": false,
+      "units": "as_stored",
+      "time_units": "as_stored",
+      "checks": {
+        "kinetic_energy": {
+          "status": "failed",
+          "passed": false,
+          "limit": 757.4827489585375,
+          "maximum": 757.4827489585376
+        },
+        "hourglass_energy": {
+          "status": "passed",
+          "passed": true,
+          "limit": 0.0,
+          "maximum": 0.0
+        },
+        "sliding_energy": {
+          "status": "failed",
+          "passed": false,
+          "limit": 0.17501281896289836,
+          "maximum": 0.1750128189628984
+        },
+        "energy_balance": {
+          "status": "failed",
+          "passed": false,
+          "limit": 0.009797178424362505,
+          "maximum": 0.009797178424362507
+        }
+      },
+      "ratio_defined": {
+        "kinetic_energy": {
+          "defined_samples": 3171,
+          "undefined_samples": 30
+        },
+        "hourglass_energy": {
+          "defined_samples": 3171,
+          "undefined_samples": 30
+        },
+        "sliding_energy": {
+          "defined_samples": 3171,
+          "undefined_samples": 30
+        }
+      },
+      "energy_sha256": "f8c9f94d75fc01173ba51f11fe6858060e699c200336b92a92b7f2ea97171c5e",
+      "parts_sha256": "579355b46c202f3473e302b07df7a2c0bdea2ded4a286a0fd5a14328db3f15e4",
+      "summary_sha256": "9a267ca3d04369a4693a40b1fd418481d438879b93a0b6786a9e4977ac1add1e",
+      "native": false,
+      "profile": "compact"
+    },
+    {
+      "id": "partition",
+      "job": "fbd3a121f3954bde9a3536884d85b71e",
+      "status": "succeeded",
+      "verdict": "exceeded",
+      "passed": false,
+      "units": "as_stored",
+      "time_units": "as_stored",
+      "checks": {
+        "kinetic_energy": {
+          "status": "not_applicable",
+          "passed": null,
+          "limit": null,
+          "maximum": 757.4827489585376
+        },
+        "hourglass_energy": {
+          "status": "not_applicable",
+          "passed": null,
+          "limit": null,
+          "maximum": 0.0
+        },
+        "sliding_energy": {
+          "status": "not_applicable",
+          "passed": null,
+          "limit": null,
+          "maximum": 0.1750128189628984
+        },
+        "energy_balance": {
+          "status": "failed",
+          "passed": false,
+          "limit": 0.009,
+          "maximum": 0.009797178424362507
+        }
+      },
+      "ratio_defined": {
+        "kinetic_energy": {
+          "defined_samples": 3171,
+          "undefined_samples": 30
+        },
+        "hourglass_energy": {
+          "defined_samples": 3171,
+          "undefined_samples": 30
+        },
+        "sliding_energy": {
+          "defined_samples": 3171,
+          "undefined_samples": 30
+        }
+      },
+      "energy_sha256": "f8c9f94d75fc01173ba51f11fe6858060e699c200336b92a92b7f2ea97171c5e",
+      "parts_sha256": "579355b46c202f3473e302b07df7a2c0bdea2ded4a286a0fd5a14328db3f15e4",
+      "summary_sha256": "40733f761dede6223778565064d02299899df11e4d4b88b71044aa58d955d545",
+      "native": false,
+      "profile": "full"
+    }
+  ],
+  "partition_runs": {
+    "heart": {
+      "job_id": "6e0eaa3ed22e4dbb9a95d1ba72563710",
+      "profile": "compact",
+      "states": 161,
+      "time_range": [
+        0.0,
+        800.0
+      ],
+      "part_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "check_energy_verdict": "metrics_only_no_thresholds",
+      "components": {
+        "kinetic_energy": {
+          "compared": 161,
+          "unavailable": 0,
+          "largest_absolute_gap": {
+            "state": 56,
+            "time": 275.0,
+            "global_value": 1.9304927209405027,
+            "parts_sum": 1.9032685091294363,
+            "difference": 0.02722421181106638
+          }
+        },
+        "internal_energy": {
+          "compared": 161,
+          "unavailable": 0,
+          "largest_absolute_gap": {
+            "state": 46,
+            "time": 225.0,
+            "global_value": -216.3754147687037,
+            "parts_sum": -222.50862012856675,
+            "difference": 6.133205359863041
+          }
+        },
+        "hourglass_energy": {
+          "compared": 0,
+          "unavailable": 161,
+          "largest_absolute_gap": null
+        },
+        "eroded_kinetic_energy": {
+          "compared": 161,
+          "unavailable": 0,
+          "largest_absolute_gap": {
+            "state": 1,
+            "time": 0.0,
+            "global_value": 0.0,
+            "parts_sum": 0.0,
+            "difference": 0.0
+          }
+        },
+        "eroded_internal_energy": {
+          "compared": 161,
+          "unavailable": 0,
+          "largest_absolute_gap": {
+            "state": 1,
+            "time": 0.0,
+            "global_value": 0.0,
+            "parts_sum": 0.0,
+            "difference": 0.0
+          }
+        },
+        "eroded_hourglass_energy": {
+          "compared": 0,
+          "unavailable": 161,
+          "largest_absolute_gap": null
+        }
+      },
+      "csv_sha256": "8379d0f3b0be664317338b73a2be73792e672637e26acc95653b07798b13b6eb",
+      "native_parent": "00ed6a53a3b64dd591157aa903bde862",
+      "clock_sha256": "c6053ab67d53538156d9f63344905822434999ab0978ae73d5b33f35f906cb09",
+      "summary_sha256": "7e8d5978e631bca253bbc1e1e9c945c2ab3486cfb219890122b0fade15a55fde"
+    },
+    "bolt": {
+      "job_id": "3ef9c0e139704c33a9d7b999c1ade664",
+      "profile": "compact",
+      "states": 1000,
+      "time_range": [
+        0.0,
+        4.995064735412598
+      ],
+      "part_ids": [
+        10,
+        20,
+        100,
+        101,
+        110,
+        120,
+        310
+      ],
+      "check_energy_verdict": "metrics_only_no_thresholds",
+      "components": {
+        "kinetic_energy": {
+          "compared": 1000,
+          "unavailable": 0,
+          "largest_absolute_gap": {
+            "state": 34,
+            "time": 0.164833202958107,
+            "global_value": 6.65397310256958,
+            "parts_sum": 4.97650271654129,
+            "difference": 1.6774703860282898
+          }
+        },
+        "internal_energy": {
+          "compared": 1000,
+          "unavailable": 0,
+          "largest_absolute_gap": {
+            "state": 994,
+            "time": 4.965056419372559,
+            "global_value": 68.569580078125,
+            "parts_sum": 68.56958961486816,
+            "difference": -9.5367431640625e-06
+          }
+        },
+        "hourglass_energy": {
+          "compared": 1000,
+          "unavailable": 0,
+          "largest_absolute_gap": {
+            "state": 1,
+            "time": 0.0,
+            "global_value": 0.0,
+            "parts_sum": 0.0,
+            "difference": 0.0
+          }
+        },
+        "eroded_kinetic_energy": {
+          "compared": 1000,
+          "unavailable": 0,
+          "largest_absolute_gap": {
+            "state": 1,
+            "time": 0.0,
+            "global_value": 0.0,
+            "parts_sum": 0.0,
+            "difference": 0.0
+          }
+        },
+        "eroded_internal_energy": {
+          "compared": 1000,
+          "unavailable": 0,
+          "largest_absolute_gap": {
+            "state": 1,
+            "time": 0.0,
+            "global_value": 0.0,
+            "parts_sum": 0.0,
+            "difference": 0.0
+          }
+        },
+        "eroded_hourglass_energy": {
+          "compared": 0,
+          "unavailable": 1000,
+          "largest_absolute_gap": null
+        }
+      },
+      "csv_sha256": "efb4eb6e63bf2fd6c6ab034ee09cfe1e35afd8da1f572ee542ca6c852c59ae97",
+      "native_parent": "58b38e0d45b14ca098bbe33e27a69640",
+      "clock_sha256": "9dbf080805f36a3beb5a5f2e1e1842cc380eb4d2dbcb749336952643251572ac",
+      "summary_sha256": "73da4202231ff3c4e1f699a79bd55ab6ea623014440cde6a3f50efaaaec757b3"
+    },
+    "qd": {
+      "job_id": "fbd3a121f3954bde9a3536884d85b71e",
+      "profile": "full",
+      "states": 3201,
+      "time_range": [
+        0.0,
+        31.999806346101487
+      ],
+      "part_ids": [
+        13,
+        14,
+        15,
+        18,
+        19,
+        24,
+        26,
+        28,
+        29
+      ],
+      "check_energy_verdict": "exceeded",
+      "components": {
+        "kinetic_energy": {
+          "compared": 3201,
+          "unavailable": 0,
+          "largest_absolute_gap": {
+            "state": 103,
+            "time": 1.0198944770756497,
+            "global_value": 4285.876829132115,
+            "parts_sum": 4284.387382566204,
+            "difference": 1.4894465659108391
+          }
+        },
+        "internal_energy": {
+          "compared": 3201,
+          "unavailable": 0,
+          "largest_absolute_gap": {
+            "state": 1935,
+            "time": 19.33991202874757,
+            "global_value": 5243.285433064932,
+            "parts_sum": 5243.285433064928,
+            "difference": 3.637978807091713e-12
+          }
+        },
+        "hourglass_energy": {
+          "compared": 3201,
+          "unavailable": 0,
+          "largest_absolute_gap": {
+            "state": 1,
+            "time": 0.0,
+            "global_value": 0.0,
+            "parts_sum": 0.0,
+            "difference": 0.0
+          }
+        },
+        "eroded_kinetic_energy": {
+          "compared": 3201,
+          "unavailable": 0,
+          "largest_absolute_gap": {
+            "state": 1,
+            "time": 0.0,
+            "global_value": 0.0,
+            "parts_sum": 0.0,
+            "difference": 0.0
+          }
+        },
+        "eroded_internal_energy": {
+          "compared": 3201,
+          "unavailable": 0,
+          "largest_absolute_gap": {
+            "state": 1,
+            "time": 0.0,
+            "global_value": 0.0,
+            "parts_sum": 0.0,
+            "difference": 0.0
+          }
+        },
+        "eroded_hourglass_energy": {
+          "compared": 0,
+          "unavailable": 3201,
+          "largest_absolute_gap": null
+        }
+      },
+      "csv_sha256": "3396933f2c3d57ef69a696674be17daee14dc9263a60eb7e7e66a16fff1ded73",
+      "native_parent": "5395620ed9ec47d193d29baaff3b37e6",
+      "clock_sha256": "bb21ec0ac8b87873e71ec2be6938636b6447603e90d2f6828299cda20e8134e9",
+      "summary_sha256": "2d368b0bab3fd6ebc8f21213d95c93e0b9b3935460d3cb88284b4082fd8656a5"
+    }
+  },
+  "qd_details": {
+    "native": {
+      "status": "verified_subset",
+      "backend": "lsprepost",
+      "file_version": "4.14.0.1",
+      "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "sample_count": 176055,
+      "series_count": 55,
+      "jobs": [
+        {
+          "job_id": "0c1e2b5bd028421c91090ade537854d5",
+          "samples": 176055,
+          "series": 55,
+          "max_abs_error": 0.0002441299575366429,
+          "max_time_error": 9.525297492984919e-07,
+          "script_sha256": {
+            "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+            "energy.scl": "a65bfcf47be829cdf24d86c942e8d50e9e149e93267b77d3fa7fbf06f1f212a7"
+          },
+          "csv_sha256": "cc8fb5a510bce8a7aa14897a52fe65ef20df8d25322f86c64b2b1e72c914437d",
+          "shard": "binout",
+          "input_sha256": "fe94935c05b605b50eed8f12b432d1fe5c2540fc9278945cf58702482dd12643",
+          "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2"
+        }
+      ],
+      "branches": {
+        "glstat": {
+          "entity_ids": [],
+          "components": [
+            "kinetic_energy",
+            "internal_energy",
+            "total_energy",
+            "external_work",
+            "hourglass_energy",
+            "sliding_energy",
+            "damping_energy",
+            "spring_and_damper_energy",
+            "eroded_kinetic_energy",
+            "eroded_internal_energy"
+          ],
+          "samples": 32010,
+          "states": 3201,
+          "stored_components_not_compared": []
+        },
+        "matsum": {
+          "entity_ids": [
+            13,
+            14,
+            15,
+            18,
+            19,
+            24,
+            26,
+            28,
+            29
+          ],
+          "components": [
+            "kinetic_energy",
+            "internal_energy",
+            "hourglass_energy",
+            "eroded_kinetic_energy",
+            "eroded_internal_energy"
+          ],
+          "samples": 144045,
+          "states": 3201,
+          "stored_components_not_compared": []
+        }
+      },
+      "shard_owners": {
+        "glstat": "binout",
+        "matsum": "binout"
+      },
+      "time_rtol": 1e-06,
+      "time_atol": 0.0,
+      "value_rtol": 2e-05,
+      "value_atol_factor": 1e-06,
+      "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+      "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded."
+    },
+    "pid": 2932,
+    "configuration_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+    "echo_sha256": "374a87e30a1b23afdb84b628ce4bde5ec57e8b36c8f5ea2ddfab53dc7e21c283",
+    "exact_f32_after_conversion": true,
+    "missing_erosion_total": 3201,
+    "parts_undefined_hourglass_ratio": [
+      24,
+      26
+    ],
+    "missing_part_eroded_hourglass": 28809,
+    "balance": {
+      "max_absolute_residual": 52.919143313190034,
+      "max_relative_residual": 0.009797178424362507,
+      "final_residual": 52.82051678180778,
+      "residual_denominator": "max(abs(TE0 + (W(t)-W0)), max_t abs(TE))",
+      "formula": "TE(t) - TE(0) - (W(t)-W(0))",
+      "undefined_samples": 0
+    },
+    "peak_state": 1924,
+    "peak_time": 19.22985260979493,
+    "solver_energy_ratio_peak": 1.0098941128129417
+  }
+}

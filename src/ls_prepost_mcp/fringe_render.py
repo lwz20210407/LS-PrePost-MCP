@@ -6,7 +6,9 @@ from pathlib import Path
 from . import fringe_shell
 from .core.contracts import Artifact, CheckResult, JobResult
 from .domain.results.family import reading_family
-from .fringe_image import compare, read_fringe, verify_titles
+from .fringe_diagnostics import FieldMismatch, check_legend
+from .fringe_image import read_fringe, verify_titles
+from .fringe_presentation import window_field_id
 from .fringe_validation import (
     OUTPUTS,
     QUANTITY,
@@ -22,11 +24,11 @@ from .fringe_validation import (
     resolve_frame,
     selector,
     stored_layout,
+    submit_render,
     verify_batch,
 )
 from .gui_fringe import parse_field
 from .jobs import atomic_json, now
-from .native import commands as nc
 
 
 def capture(service, source, snapshot, output, exe, state, requested_time, part_id, view, *,
@@ -95,33 +97,16 @@ def capture(service, source, snapshot, output, exe, state, requested_time, part_
         extreme = reader.data["extrema"][name]
         require(extreme["state"] == state and live.get(extreme["id"]) == extreme["value"] == expected,
                 "Inconsistent reported field extrema")
+    builtin = window_field_id(family, quantity) if private else None
     if averaging == "none":
-        scl, commands = make_program(state, time, part_id, low, high, view, zoom=zoom, **request)
+        scl, commands = make_program(state, time, part_id, low, high, view, zoom=zoom, builtin=builtin, **request)
     else:
         require(len(live) == len(population), "Cannot check averaging across deleted shells")
         scl, commands = averaged(state, time, [low, high], quantity, layer, stored_point, averaging)
-    script = output / "field.scl"
-    nc.write_scl(script, scl)
-    snapshot.verify()
-    bundle = dict(dependencies=[dict(name=script.name, path=str(script))],
-                  outputs=[dict(name=k, kind=v) for k, v in OUTPUTS.items()])
-    if private:
-        from .outcomes import normalize_outcome
-
-        prepared = service.prepare_native_program("cfile", code=commands, **bundle)
-        result = service.execute_native_program(
-            prepared["job_id"], prepared["data"]["sha256"], model=str(source), file_type="d3plot",
-            graphics=True, private_desktop=True)
-        job = normalize_outcome("execute_native_program", result)
-    else:
-        job = JobResult.model_validate(service.run_script(
-            "cfile", commands, model=str(source), file_type="d3plot", **bundle))
-    jobs["render"] = job.job_id
-    files = artifact_paths(job, work, OUTPUTS)
+    job, files = submit_render(service, source, snapshot, output / "field.scl", scl, commands,
+                               OUTPUTS, jobs, private=private)
     folder = files["native.csv"].parent
-    if not private:
-        require(job.data["rendered_source"] == commands, "Unexpected rendered source")
-    version = verify_batch(folder, scl, commands, exe=exe, private_desktop=private)
+    version = verify_batch(folder, scl, commands, exe=exe, private_desktop=private, builtin=builtin)
     rows, total = parse_field(files["native.csv"], files["field-ready.txt"], family, quantity,
                               state, time, parts or range(1, 2_000_000_001))
     require(total >= len(population) and (parts or total == len(population)), "Unexpected element count")
@@ -134,12 +119,12 @@ def capture(service, source, snapshot, output, exe, state, requested_time, part_
         confirm_staging(folder, snapshot)
         if private:
             from .fringe_window_image import verify_titles as read_titles
+
+            labels, image = read_titles(header, files["fringe.png"], version, quantity, state, family,
+                                        scl, builtin=builtin)
         else:
-            read_titles = verify_titles
-        labels, image = read_titles(header, files["fringe.png"], version, quantity, state, family, scl)
-    for source_name, values in (("reader", live), ("native", active)):
-        errors = compare(image, time=time, values=values, quantity=quantity)
-        require(not errors, f"Image disagrees with {source_name}: {errors}")
+            labels, image = verify_titles(header, files["fringe.png"], version, quantity, state, family, scl)
+    check_legend(image, time=time, quantity=quantity, reader=live, native=active)
     snapshot.verify()
     artifact_paths(job, work, OUTPUTS)
     for completed in (reader, population_job):
@@ -175,7 +160,8 @@ def capture(service, source, snapshot, output, exe, state, requested_time, part_
             summary["scope"] = "Raw values by ID and display averaging on visible interior patches."
             artifact_paths(job, work, OUTPUTS)
     if private:
-        summary.update(render_mode=render_mode, image_size=[1657, 767])
+        summary.update(render_mode=render_mode, image_size=[1657, 767],
+                       fringe_method="builtin" if builtin is not None else "data_center", fringe_code=builtin)
     if automatic:
         point.verify(active, population, summary["stored_points"], quantity, plotted=True)
         summary.update(requested_stored_point="auto", point_resolution=point.proof)
@@ -207,7 +193,11 @@ def part_field(service, request, snapshot, directory, executable, jobs):
     runner = fringe_nodes.run_frame if node else fringe_thickness.run_frame
     extra = {"quantity": request.quantity} if node else {}
     summary = runner(service, snapshot, directory, executable, request.state, request.part_id, request.zoom,
-                     jobs=jobs, requested_time=request.time, expected_version=request.file_version, **extra)
+                     jobs=jobs, requested_time=request.time, expected_version=request.file_version,
+                     render_mode=request.render_mode, **extra)
+    if request.render_mode == "private_desktop":
+        summary.update(render_mode=request.render_mode, image_size=[1657, 767],
+                       fringe_method="builtin", fringe_code=window_field_id(request.family, request.quantity))
     require(summary["family"] == request.family and summary["quantity"] == request.quantity
             and summary["part_id"] == request.part_id and summary["titles"]["quantity"] == request.quantity,
             "Unexpected part field")
@@ -277,7 +267,12 @@ def render(service, request) -> JobResult:
         result = JobResult(**common, status="succeeded", data=summary, artifacts=(artifact, *tables),
                            checks=tuple(CheckResult(name=name, status="passed") for name in checks))
     except Exception as error:
-        result = JobResult(**common, status="failed", data={"jobs": jobs},
+        failure = {"jobs": jobs}
+        if hasattr(error, "extremum_diagnostics"):
+            failure["extremum_ids"] = error.extremum_diagnostics
+        if isinstance(error, FieldMismatch):
+            failure["field_mismatch"] = error.details
+        result = JobResult(**common, status="failed", data=failure,
                            checks=(CheckResult(name=phase, status="failed"),),
                            error=dict(type=type(error).__name__, message=str(error).strip() or type(error).__name__))
     payload = result.model_dump(mode="json")

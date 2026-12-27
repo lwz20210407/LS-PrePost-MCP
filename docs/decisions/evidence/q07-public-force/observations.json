@@ -1,0 +1,717 @@
+{
+  "task": "Q07",
+  "tree": "8c6b798b54bf8fca27fa1f3afd51896621b24fc9",
+  "modules_sha256_lf": {
+    "domain/results/curves.py": "d9eee5a0307cab69fa083bf011ce3b560038df9c33076bd4d372a2be2ee39632",
+    "curve_target_tools.py": "5100c45979e6720aca0b34ab4a75aee7f0ea5f5b82d263806ce08d658bf22018",
+    "gui_curves.py": "aa864338c66d014cf25f1a888af7da5e92f821a825ddc92461026b9eefde8f07",
+    "domain/results/ascii_forces.py": "7dee5a9f4e6a90e25c0a8fc7fbca7d057454ec0ec2e00df3ffc761dcaa7c84a6",
+    "results_target_tools.py": "56009379528085dd966e1c7d7712d791ab1fae8496d442c4c9b86fb9fc6d4497",
+    "native/commands.py": "661a0ef40a43e99077b89c985f3f3b7e95f68c8381236383e188674129535943",
+    "engineering.py": "dc35b3d6423f742d950a3b12ff4c0b5f2da8007e9b6b70028f944e7b076afe3e"
+  },
+  "source_repository": "SourishShetty/Aluminium-crashbox-simulation",
+  "commit": "fa433c12960ccd1f02b6daac2c9918ab97673022",
+  "time_step_s": 2e-05,
+  "host": [
+    {
+      "case": "Baseline_5mm",
+      "git_blob": "175ca646e5ea683b94846515dfa58ac4aaa19371",
+      "source_sha256": "49ec3c5204a3454457458ec5e33cad7e928690f222b1a0f0078b1fe039225e01",
+      "raw_csv_sha256": "a827ff3c6910218e97963c6dd7a89f7dd3ee890f58f57604a1892352437c43b9",
+      "selected_sha256": "0f5e6732ec3044064add654c85e9a1657a1b02dc7db50dfa1e164b372eac460b",
+      "rows": 1001,
+      "samples": 1500,
+      "source_end_s": 0.0299996,
+      "grid_end_s": 0.029980000000000003,
+      "min_step_s": 2.9499999999998278e-05,
+      "peak_absolute_N": 187876.0,
+      "xy_pair_sha256": {
+        "s": "54a77099b16c80085c74ba0c07b39bfecc1ac629605eb372479be4d98a1253a3",
+        "ms": "da59dc2add71cc873e618dcd852cd74a497279bc9d0bb0b8fa3d2d60f9ec4045"
+      },
+      "filters": {
+        "bw_60_s": "4e8a911cb2c5fbcae8aefe2c54031c09cdbfcec633a564cf5c6a21173df8bc89",
+        "bw_600_s": "20036edc6818b5cf7f5e7da9730c56b49b8df0332503a4a1a439a207e2f47db2",
+        "sae_60_s": "010f4a3508cecfe939768203d40d46864bfab220785701d0dd15da890313581f",
+        "sae_600_s": "22324c411975f751e7280c6eeb3617fef7d4e2d8293df8a9468a016e6196698e",
+        "bw_60_ms": "3dc559e9205e1479b176f64d76944ad5cab4c580c9d86f79f40adfa86a08a9f8",
+        "bw_600_ms": "5e25342b49ef70387425ca417e287b3dd7ffd2e44cc3b01bde3ddf985cdc0975",
+        "sae_60_ms": "b2e8c15234df76f511f6f174709b8a63ac66a16d07a3febe3575cbb2b124e2ce",
+        "sae_600_ms": "a4b540d2d7a9a312f9aebaf27642feadbc4e8da14eea9a15e55dee54155168c0"
+      },
+      "jobs": {
+        "full": [
+          "43ba6834beae47a2877c1f48762cd305",
+          "95a297070ec64edc91b862b3e150b67a"
+        ],
+        "compact": [
+          "b18c1f4860274009b783fb03b828a2bb",
+          "a62f958da5654117841658adc1dcfb34"
+        ]
+      }
+    },
+    {
+      "case": "D12_Position13_3mm",
+      "git_blob": "df891c007e0e03406673cbfc29034bbaa341f58c",
+      "source_sha256": "4df764abcf851a1e39da16f0f59c5e7a0bdcbcc19fdae9937d5672c794623c23",
+      "raw_csv_sha256": "0ff42b14e0b05cd1b77deac677dcd0b03152bb8c81f5b27d56040556bb4017d7",
+      "selected_sha256": "6cfdf94791a14c401b2509df0d8bfb07ded8de736cb8b7103d85e1e4f89e48d6",
+      "rows": 1001,
+      "samples": 1500,
+      "source_end_s": 0.0299997,
+      "grid_end_s": 0.029980000000000003,
+      "min_step_s": 2.97887e-05,
+      "peak_absolute_N": 174031.0,
+      "xy_pair_sha256": {
+        "s": "d2b5e1037ddce708ecfff39e608619e4f2d0a93408c91542acc6c51cc047ff5b",
+        "ms": "4e61993c914cc38aa0485fe5eae63122143c26aec534bbc6129f3e4edb4e0409"
+      },
+      "filters": {
+        "bw_60_s": "f163bf0ab8030a4ca411a5be50e83732ec4b4b6c45ce4ba53369885da6ae1476",
+        "bw_600_s": "e931a79e524225563bcb815e4c4da46ce9b27cf9825b16094990c12b74cc2740",
+        "sae_60_s": "e27ecbc5e5c853d862619c6a21f2e598847ff2761a2fa93ed6add285b63aa8fa",
+        "sae_600_s": "3a73760b9beca496781061357d0de52578028b328218b7aa59b02ca6d177b498",
+        "bw_60_ms": "2caf9cac368f2eca6fa9c7407f1c92112c56d062c4ddeb712f512ab72e34b5ae",
+        "bw_600_ms": "76a7295c0a9ea0d885d990e2fa5bc66a2d5184b3975cf704b3c90fb84d348126",
+        "sae_60_ms": "c68502e6a518ae4e4399f0cec9df346945c57074fa3f05555cd4bc982d3d3138",
+        "sae_600_ms": "41214e5e4cfe21eed026284536fdda74c960ea79cc3a453b8b7f3b76a479e101"
+      },
+      "jobs": {
+        "full": [
+          "06eb975b6a4343c6b49488f909b79c7a",
+          "7c5aa40d4dab44c2980ed703b8147e92"
+        ],
+        "compact": [
+          "9bcf78cb261d46ed9e1fafa772410f1b",
+          "9a7faa52f5604cdaab37d443c4dc790f"
+        ]
+      }
+    },
+    {
+      "case": "D12_Position15_3mm",
+      "git_blob": "399d1c1bb5336b1f91390ee4e046b8d3471fcf3a",
+      "source_sha256": "ad47c9f39950feb1ba5f5f09f38388bef72d7fa492191c450cc4fcb516d1e0a3",
+      "raw_csv_sha256": "837bb2c6b4b60112786161f0e4bb706386548d482f2dedbed8285d501ebf851f",
+      "selected_sha256": "69b837118c4c9006a0ddd105e53ffaaa0f9b4f0551cdbd6189fea074d7009ddc",
+      "rows": 1001,
+      "samples": 1500,
+      "source_end_s": 0.0299998,
+      "grid_end_s": 0.029980000000000003,
+      "min_step_s": 2.9778000000000053e-05,
+      "peak_absolute_N": 174984.0,
+      "xy_pair_sha256": {
+        "s": "f66a8e534077a3cd4d597da6714da19fc2f236c60657718cb994a597e7213e16",
+        "ms": "9748e0864637a567f03a8a8d7bb92dcd2da2f2806760ab661b49e721217139af"
+      },
+      "filters": {
+        "bw_60_s": "36eb78161961996cae04e60abb13b139e18deae7593b1c6992dd1c173be8c7aa",
+        "bw_600_s": "ac38b212feedecfc9ba8da145f854c7d8c9893399310ccecffa616690f6f8c40",
+        "sae_60_s": "35fe9901c6e68782799159fe6affb228bd9ea1d7b58411027c2ea172ca38fc6d",
+        "sae_600_s": "1f4e0eda74f99f828505e30ece05b886187af53101320a198afae25d3ec36da6",
+        "bw_60_ms": "89406f88e0cb20175112b193a204bd2152021595cf76e20a3f5349ec2ec06667",
+        "bw_600_ms": "66c543fc75d2f088be1d4f846aa362016a43bd1cb2bd74027f4625da181f4835",
+        "sae_60_ms": "3914af2549bc7d83218da122f720f1d1a4e3d5fafd5a2b6e96f2db318189745e",
+        "sae_600_ms": "89b7864f9b6a7e62918f798b0fde2ac39b88bf400513bff0be95ce0bc5d5de57"
+      },
+      "jobs": {
+        "full": [
+          "cf18c69d1cfb4a9c9d8bf57e1d7fcb3c",
+          "15c178c1d78b4565b83d42c17a152474"
+        ],
+        "compact": [
+          "c185d413acd541ad8aed854044cfa4f6",
+          "50f6368c6c6641ca81fabbedd07891fd"
+        ]
+      }
+    },
+    {
+      "case": "D12_Position30_3mm",
+      "git_blob": "dab8d9c8fe8fda1e9458618db200868dd8c1a332",
+      "source_sha256": "8406d21581bacd5cf218d712080daac0b0b5346cccdbe53a1e77f2db40f73ca3",
+      "raw_csv_sha256": "9386c065035a92a793d363ab2935af4fdf820c395a82cfdeed1eeaab6932d733",
+      "selected_sha256": "a3c262a83ca8d514e9c6f7e0728802f2f4bd57c4b425ff9e157a645e07b6e4e9",
+      "rows": 1001,
+      "samples": 1500,
+      "source_end_s": 0.0299997,
+      "grid_end_s": 0.029980000000000003,
+      "min_step_s": 2.9790000000000025e-05,
+      "peak_absolute_N": 175726.0,
+      "xy_pair_sha256": {
+        "s": "20425194eca193f2229d1727df208e26ec00676f61135af62cc3a95bf17baae2",
+        "ms": "6c0db00c4bf512623dfc9a58f93fe914643189fa45a2d3cc7609c6f9ba580647"
+      },
+      "filters": {
+        "bw_60_s": "fad8f58a5d1d714524180657bee3fd86bc4bbcc0dccf3e137dd8dabcb58d4189",
+        "bw_600_s": "c9964f1deaf7b9411ae3ecea7c63d4fddabe79b61a9d69a079f4d77d87ec3d9d",
+        "sae_60_s": "6555715eeca5e3638c3c99e2f787199613f4e0fdf8797d00454e8543c7de1b39",
+        "sae_600_s": "14700cbde2b878fa467f3f89579e062d1394c8204a83883085482f801caab971",
+        "bw_60_ms": "dc6aba69f4446499aadd8a7eeca31d1ab43e969b5c4a0851a629023a2c563874",
+        "bw_600_ms": "7a200fe251ef811641c0dbaadff8bbc38e2322281d182ba83a1a064c6d166211",
+        "sae_60_ms": "abac650680cf40e8c5d5f71c4d3e99f5ce2ad573f3d5b7dd0b4e7fecdafcb513",
+        "sae_600_ms": "89802e899d2254ece3fcb75eaf88fff88c13189236164b9a41a48644ef67b406"
+      },
+      "jobs": {
+        "full": [
+          "340c00cb64a445b096849d07428c8095",
+          "0df8b8cc67f04541871452076581b2d2"
+        ],
+        "compact": [
+          "16b54f61bc0e43a888c77e7ca63d03f6",
+          "9281b6eeb4744b4d8a22a848e11d2b65"
+        ]
+      }
+    },
+    {
+      "case": "D16_Position15_3mm",
+      "git_blob": "3fec1bf5944309f7596725edf51ad93d4914db3d",
+      "source_sha256": "b7a3f58ce5e697a7f4ae7d9d09621eba60d02484919c5f90a2a978873be8d25e",
+      "raw_csv_sha256": "332841c487b493f46f996b3c6f1fec50ad71f70bf7de69886ffe75bd16c3e604",
+      "selected_sha256": "b473bee67ddc8c04307430d1a297c1e608661749523a5657fd415edf520ceda7",
+      "rows": 1001,
+      "samples": 1500,
+      "source_end_s": 0.0299998,
+      "grid_end_s": 0.029980000000000003,
+      "min_step_s": 2.9790000000000025e-05,
+      "peak_absolute_N": 168462.0,
+      "xy_pair_sha256": {
+        "s": "75f130c3dd6cb218f745780871c1898107de924487638981da344b164ce61b86",
+        "ms": "fd5584569f1d7f2995a7b6ed8a593658c897ff6a5cbfafe4b44d141337c4db89"
+      },
+      "filters": {
+        "bw_60_s": "a4396a624e88f3c40272c8b01cdf8930201279aa1ef6e980b74a55b17a768e08",
+        "bw_600_s": "440e7c7f8dc5b8b934e6665d7962937c233da55dc92bebcb20dbf285f3cc3357",
+        "sae_60_s": "48a6fdb6a64542ea44d09e5b03c617b0e1ab31bb6eb7cd97091df681fc1d0be0",
+        "sae_600_s": "5d7d5c8c258bba734003c4f3432b5da392d83210e838783442dd6ecaa6f4ca81",
+        "bw_60_ms": "ec331678b037324cd2bc79ea82deff5995cd3e9ca9a02f497e843f39481a232f",
+        "bw_600_ms": "10d758784c019bc2d35d62fe54ae0d36b93a7c89f49c02ab1ba62d3725c07823",
+        "sae_60_ms": "81fefe3db7d06efc005c59cb7ca089c0fe2e701312307872c4058f4d0a9ba2c1",
+        "sae_600_ms": "c0cf8bed9a8b1b37f3fe79cea518af7624dbb5c244d48e5617ae1ae37e96eb3a"
+      },
+      "jobs": {
+        "full": [
+          "68a597a014dd4abd9d145dd1dcb227dc",
+          "a8396e5e6d9d47d9a6501e8153560932"
+        ],
+        "compact": [
+          "255c5dec21d34d48821f9190af571097",
+          "d4565366392f4e14ae13832ddc7d48e0"
+        ]
+      }
+    }
+  ],
+  "native": [
+    {
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "version": "4.13",
+      "file_version": "4.13.0.1",
+      "profile": "full",
+      "comparisons": [
+        {
+          "case": "Baseline_5mm",
+          "samples": 1500,
+          "unit": "s",
+          "frequency": 60,
+          "kind": "bw",
+          "command": "xyplot 1 filter bw 60 sec 0",
+          "script_sha256": "769c073ca6f043e6f045945e9156689ad4b0f081fe5d530b7372a099e01e4351",
+          "input_xy_sha256": "5bbd38780e66e5da2af35e1f834ce7d37ef4a89d3155e19742de9acaa58c48d7",
+          "curve_job": "95a297070ec64edc91b862b3e150b67a",
+          "control": {
+            "sample_count": 1500,
+            "native_storage_dtype": "float32",
+            "relative_tolerance_to_native_storage": 5e-11,
+            "absolute_tolerance": 0,
+            "maximum_absolute_difference": 0.004755256202770397,
+            "row_order_preserved": true
+          },
+          "control_sha256": "66b34d26ecf03ab5395ce2c3ca02e16f2fe1f379fcf136a59efe31f02adbdaf3",
+          "filtered_sha256": "ea33057ed67c4724fedac32fd0097dda1abce8e91041156613bb130a8f80e60d",
+          "max_absolute_error": 0.005981442187476205,
+          "maximum_error_ratio": 0.08605104194388545,
+          "endpoint_errors": [
+            4.6874902182025835e-08,
+            0.0001220843751070788
+          ],
+          "atol": 0.054107964843749995,
+          "rtol": 2e-05,
+          "mismatched": 0,
+          "first_mismatch": null
+        },
+        {
+          "case": "Baseline_5mm",
+          "samples": 1500,
+          "unit": "s",
+          "frequency": 600,
+          "kind": "bw",
+          "command": "xyplot 1 filter bw 600 sec 0",
+          "script_sha256": "4a47ed43777f4b3b13d65c50e1061465fa7b1de705d0ce2f3947a6ebb97d2003",
+          "input_xy_sha256": "5bbd38780e66e5da2af35e1f834ce7d37ef4a89d3155e19742de9acaa58c48d7",
+          "curve_job": "95a297070ec64edc91b862b3e150b67a",
+          "control": {
+            "sample_count": 1500,
+            "native_storage_dtype": "float32",
+            "relative_tolerance_to_native_storage": 5e-11,
+            "absolute_tolerance": 0,
+            "maximum_absolute_difference": 0.004755256202770397,
+            "row_order_preserved": true
+          },
+          "control_sha256": "66b34d26ecf03ab5395ce2c3ca02e16f2fe1f379fcf136a59efe31f02adbdaf3",
+          "filtered_sha256": "7c37479d51db7c27052f00f8417f88d05908c6415cecab99a1463337ccb61a88",
+          "max_absolute_error": 0.003906500001903623,
+          "maximum_error_ratio": 0.005050185177364977,
+          "endpoint_errors": [
+            3.749992174562067e-07,
+            4.5474519349354746e-13
+          ],
+          "atol": 0.08689896093749999,
+          "rtol": 2e-05,
+          "mismatched": 0,
+          "first_mismatch": null
+        },
+        {
+          "case": "Baseline_5mm",
+          "samples": 1500,
+          "unit": "s",
+          "frequency": 60,
+          "kind": "sae",
+          "command": "xyplot 1 filter sae 60 sec 0",
+          "script_sha256": "dab46ec8a7dfe42ab699ac9c8fb0a06c6798bf78f6a91f56717a0e915b47e1a6",
+          "input_xy_sha256": "5bbd38780e66e5da2af35e1f834ce7d37ef4a89d3155e19742de9acaa58c48d7",
+          "curve_job": "95a297070ec64edc91b862b3e150b67a",
+          "control": {
+            "sample_count": 1500,
+            "native_storage_dtype": "float32",
+            "relative_tolerance_to_native_storage": 5e-11,
+            "absolute_tolerance": 0,
+            "maximum_absolute_difference": 0.004755256202770397,
+            "row_order_preserved": true
+          },
+          "control_sha256": "66b34d26ecf03ab5395ce2c3ca02e16f2fe1f379fcf136a59efe31f02adbdaf3",
+          "filtered_sha256": "514115d1a7e4ea35d186aa28c939d2c248b5e360751ea36faa3cf3693888eeed",
+          "max_absolute_error": 0.21875050000380725,
+          "maximum_error_ratio": 0.2936611214277248,
+          "endpoint_errors": [
+            0.12500025000190362,
+            9.375071385875344e-09
+          ],
+          "atol": 0.06609875,
+          "rtol": 2e-05,
+          "mismatched": 0,
+          "first_mismatch": null
+        },
+        {
+          "case": "Baseline_5mm",
+          "samples": 1500,
+          "unit": "s",
+          "frequency": 600,
+          "kind": "sae",
+          "command": "xyplot 1 filter sae 600 sec 0",
+          "script_sha256": "97fb04029c4027fb016e98214d558014b8de3323bfcda29c43b8330405fa9911",
+          "input_xy_sha256": "5bbd38780e66e5da2af35e1f834ce7d37ef4a89d3155e19742de9acaa58c48d7",
+          "curve_job": "95a297070ec64edc91b862b3e150b67a",
+          "control": {
+            "sample_count": 1500,
+            "native_storage_dtype": "float32",
+            "relative_tolerance_to_native_storage": 5e-11,
+            "absolute_tolerance": 0,
+            "maximum_absolute_difference": 0.004755256202770397,
+            "row_order_preserved": true
+          },
+          "control_sha256": "66b34d26ecf03ab5395ce2c3ca02e16f2fe1f379fcf136a59efe31f02adbdaf3",
+          "filtered_sha256": "a4bbd45573ea3ff8ae0daf499622d39af3b7504bce9ed629357b84351a8ceba6",
+          "max_absolute_error": 0.0034179624999524094,
+          "maximum_error_ratio": 0.01960218776918063,
+          "endpoint_errors": [
+            0.0034179624999524094,
+            4.8849637191821435e-15
+          ],
+          "atol": 0.089460109375,
+          "rtol": 2e-05,
+          "mismatched": 0,
+          "first_mismatch": null
+        },
+        {
+          "case": "D12_Position30_3mm",
+          "samples": 1500,
+          "unit": "s",
+          "frequency": 60,
+          "kind": "bw",
+          "command": "xyplot 1 filter bw 60 sec 0",
+          "script_sha256": "769c073ca6f043e6f045945e9156689ad4b0f081fe5d530b7372a099e01e4351",
+          "input_xy_sha256": "44f87b1f7fc17a096cd384379d79c18980c2e4ecc71508f07c7c07edd208393b",
+          "curve_job": "0df8b8cc67f04541871452076581b2d2",
+          "control": {
+            "sample_count": 1500,
+            "native_storage_dtype": "float32",
+            "relative_tolerance_to_native_storage": 5e-11,
+            "absolute_tolerance": 0,
+            "maximum_absolute_difference": 0.006902898981934413,
+            "row_order_preserved": true
+          },
+          "control_sha256": "ebf1d879fbf5bb401f551286b75c7216622df83c302f7bc4c17d4c11eaa40299",
+          "filtered_sha256": "d312c815f16aee778a3fcfc699ab886f8e2df5ad89e7eb8a0055f3d5a26e98da",
+          "max_absolute_error": 0.003906749996531289,
+          "maximum_error_ratio": 0.005015606593289699,
+          "endpoint_errors": [
+            0.0004883125002379529,
+            0.0
+          ],
+          "atol": 0.04924187109375,
+          "rtol": 2e-05,
+          "mismatched": 0,
+          "first_mismatch": null
+        },
+        {
+          "case": "D12_Position30_3mm",
+          "samples": 1500,
+          "unit": "s",
+          "frequency": 600,
+          "kind": "bw",
+          "command": "xyplot 1 filter bw 600 sec 0",
+          "script_sha256": "4a47ed43777f4b3b13d65c50e1061465fa7b1de705d0ce2f3947a6ebb97d2003",
+          "input_xy_sha256": "44f87b1f7fc17a096cd384379d79c18980c2e4ecc71508f07c7c07edd208393b",
+          "curve_job": "0df8b8cc67f04541871452076581b2d2",
+          "control": {
+            "sample_count": 1500,
+            "native_storage_dtype": "float32",
+            "relative_tolerance_to_native_storage": 5e-11,
+            "absolute_tolerance": 0,
+            "maximum_absolute_difference": 0.006902898981934413,
+            "row_order_preserved": true
+          },
+          "control_sha256": "ebf1d879fbf5bb401f551286b75c7216622df83c302f7bc4c17d4c11eaa40299",
+          "filtered_sha256": "c2d28bafac519ae14ab04e8954563aa327d3a7e92ef8688b40d1197e26549309",
+          "max_absolute_error": 0.003906500001903623,
+          "maximum_error_ratio": 0.003004346958961799,
+          "endpoint_errors": [
+            2.499982656445354e-07,
+            1.489666259790745e-08
+          ],
+          "atol": 0.07946496874999999,
+          "rtol": 2e-05,
+          "mismatched": 0,
+          "first_mismatch": null
+        },
+        {
+          "case": "D12_Position30_3mm",
+          "samples": 1500,
+          "unit": "s",
+          "frequency": 60,
+          "kind": "sae",
+          "command": "xyplot 1 filter sae 60 sec 0",
+          "script_sha256": "dab46ec8a7dfe42ab699ac9c8fb0a06c6798bf78f6a91f56717a0e915b47e1a6",
+          "input_xy_sha256": "44f87b1f7fc17a096cd384379d79c18980c2e4ecc71508f07c7c07edd208393b",
+          "curve_job": "0df8b8cc67f04541871452076581b2d2",
+          "control": {
+            "sample_count": 1500,
+            "native_storage_dtype": "float32",
+            "relative_tolerance_to_native_storage": 5e-11,
+            "absolute_tolerance": 0,
+            "maximum_absolute_difference": 0.006902898981934413,
+            "row_order_preserved": true
+          },
+          "control_sha256": "ebf1d879fbf5bb401f551286b75c7216622df83c302f7bc4c17d4c11eaa40299",
+          "filtered_sha256": "ecacde8b6054ad183d461144029c525bbd1e62d1b0192c9a5978c8cd7868c69e",
+          "max_absolute_error": 5.000001692678779e-07,
+          "maximum_error_ratio": 1.5371143130221368e-06,
+          "endpoint_errors": [
+            2.500019036233425e-07,
+            1.5625118976458907e-09
+          ],
+          "atol": 0.0591885546875,
+          "rtol": 2e-05,
+          "mismatched": 0,
+          "first_mismatch": null
+        },
+        {
+          "case": "D12_Position30_3mm",
+          "samples": 1500,
+          "unit": "s",
+          "frequency": 600,
+          "kind": "sae",
+          "command": "xyplot 1 filter sae 600 sec 0",
+          "script_sha256": "97fb04029c4027fb016e98214d558014b8de3323bfcda29c43b8330405fa9911",
+          "input_xy_sha256": "44f87b1f7fc17a096cd384379d79c18980c2e4ecc71508f07c7c07edd208393b",
+          "curve_job": "0df8b8cc67f04541871452076581b2d2",
+          "control": {
+            "sample_count": 1500,
+            "native_storage_dtype": "float32",
+            "relative_tolerance_to_native_storage": 5e-11,
+            "absolute_tolerance": 0,
+            "maximum_absolute_difference": 0.006902898981934413,
+            "row_order_preserved": true
+          },
+          "control_sha256": "ebf1d879fbf5bb401f551286b75c7216622df83c302f7bc4c17d4c11eaa40299",
+          "filtered_sha256": "efc24315cf3a130e3ad139b4d93d8b364e729145f97880d753eabd3876f107ee",
+          "max_absolute_error": 0.05468799999653129,
+          "maximum_error_ratio": 0.06774899405355975,
+          "endpoint_errors": [
+            1.2500095181167126e-08,
+            9.313079959993864e-10
+          ],
+          "atol": 0.08250769531249999,
+          "rtol": 2e-05,
+          "mismatched": 0,
+          "first_mismatch": null
+        }
+      ]
+    },
+    {
+      "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "version": "4.14",
+      "file_version": "4.14.0.1",
+      "profile": "compact",
+      "comparisons": [
+        {
+          "case": "Baseline_5mm",
+          "samples": 1500,
+          "unit": "s",
+          "frequency": 60,
+          "kind": "bw",
+          "command": "xyplot 1 filter bw 60 sec 0",
+          "script_sha256": "769c073ca6f043e6f045945e9156689ad4b0f081fe5d530b7372a099e01e4351",
+          "input_xy_sha256": "5bbd38780e66e5da2af35e1f834ce7d37ef4a89d3155e19742de9acaa58c48d7",
+          "curve_job": "a62f958da5654117841658adc1dcfb34",
+          "control": {
+            "sample_count": 1500,
+            "native_storage_dtype": "float32",
+            "relative_tolerance_to_native_storage": 5e-11,
+            "absolute_tolerance": 0,
+            "maximum_absolute_difference": 0.004755256202770397,
+            "row_order_preserved": true
+          },
+          "control_sha256": "66b34d26ecf03ab5395ce2c3ca02e16f2fe1f379fcf136a59efe31f02adbdaf3",
+          "filtered_sha256": "ea33057ed67c4724fedac32fd0097dda1abce8e91041156613bb130a8f80e60d",
+          "max_absolute_error": 0.005981442187476205,
+          "maximum_error_ratio": 0.08605104194388545,
+          "endpoint_errors": [
+            4.6874902182025835e-08,
+            0.0001220843751070788
+          ],
+          "atol": 0.054107964843749995,
+          "rtol": 2e-05,
+          "mismatched": 0,
+          "first_mismatch": null
+        },
+        {
+          "case": "Baseline_5mm",
+          "samples": 1500,
+          "unit": "s",
+          "frequency": 600,
+          "kind": "bw",
+          "command": "xyplot 1 filter bw 600 sec 0",
+          "script_sha256": "4a47ed43777f4b3b13d65c50e1061465fa7b1de705d0ce2f3947a6ebb97d2003",
+          "input_xy_sha256": "5bbd38780e66e5da2af35e1f834ce7d37ef4a89d3155e19742de9acaa58c48d7",
+          "curve_job": "a62f958da5654117841658adc1dcfb34",
+          "control": {
+            "sample_count": 1500,
+            "native_storage_dtype": "float32",
+            "relative_tolerance_to_native_storage": 5e-11,
+            "absolute_tolerance": 0,
+            "maximum_absolute_difference": 0.004755256202770397,
+            "row_order_preserved": true
+          },
+          "control_sha256": "66b34d26ecf03ab5395ce2c3ca02e16f2fe1f379fcf136a59efe31f02adbdaf3",
+          "filtered_sha256": "7c37479d51db7c27052f00f8417f88d05908c6415cecab99a1463337ccb61a88",
+          "max_absolute_error": 0.003906500001903623,
+          "maximum_error_ratio": 0.005050185177364977,
+          "endpoint_errors": [
+            3.749992174562067e-07,
+            4.5474519349354746e-13
+          ],
+          "atol": 0.08689896093749999,
+          "rtol": 2e-05,
+          "mismatched": 0,
+          "first_mismatch": null
+        },
+        {
+          "case": "Baseline_5mm",
+          "samples": 1500,
+          "unit": "s",
+          "frequency": 60,
+          "kind": "sae",
+          "command": "xyplot 1 filter sae 60 sec 0",
+          "script_sha256": "dab46ec8a7dfe42ab699ac9c8fb0a06c6798bf78f6a91f56717a0e915b47e1a6",
+          "input_xy_sha256": "5bbd38780e66e5da2af35e1f834ce7d37ef4a89d3155e19742de9acaa58c48d7",
+          "curve_job": "a62f958da5654117841658adc1dcfb34",
+          "control": {
+            "sample_count": 1500,
+            "native_storage_dtype": "float32",
+            "relative_tolerance_to_native_storage": 5e-11,
+            "absolute_tolerance": 0,
+            "maximum_absolute_difference": 0.004755256202770397,
+            "row_order_preserved": true
+          },
+          "control_sha256": "66b34d26ecf03ab5395ce2c3ca02e16f2fe1f379fcf136a59efe31f02adbdaf3",
+          "filtered_sha256": "514115d1a7e4ea35d186aa28c939d2c248b5e360751ea36faa3cf3693888eeed",
+          "max_absolute_error": 0.21875050000380725,
+          "maximum_error_ratio": 0.2936611214277248,
+          "endpoint_errors": [
+            0.12500025000190362,
+            9.375071385875344e-09
+          ],
+          "atol": 0.06609875,
+          "rtol": 2e-05,
+          "mismatched": 0,
+          "first_mismatch": null
+        },
+        {
+          "case": "Baseline_5mm",
+          "samples": 1500,
+          "unit": "s",
+          "frequency": 600,
+          "kind": "sae",
+          "command": "xyplot 1 filter sae 600 sec 0",
+          "script_sha256": "97fb04029c4027fb016e98214d558014b8de3323bfcda29c43b8330405fa9911",
+          "input_xy_sha256": "5bbd38780e66e5da2af35e1f834ce7d37ef4a89d3155e19742de9acaa58c48d7",
+          "curve_job": "a62f958da5654117841658adc1dcfb34",
+          "control": {
+            "sample_count": 1500,
+            "native_storage_dtype": "float32",
+            "relative_tolerance_to_native_storage": 5e-11,
+            "absolute_tolerance": 0,
+            "maximum_absolute_difference": 0.004755256202770397,
+            "row_order_preserved": true
+          },
+          "control_sha256": "66b34d26ecf03ab5395ce2c3ca02e16f2fe1f379fcf136a59efe31f02adbdaf3",
+          "filtered_sha256": "a4bbd45573ea3ff8ae0daf499622d39af3b7504bce9ed629357b84351a8ceba6",
+          "max_absolute_error": 0.0034179624999524094,
+          "maximum_error_ratio": 0.01960218776918063,
+          "endpoint_errors": [
+            0.0034179624999524094,
+            4.8849637191821435e-15
+          ],
+          "atol": 0.089460109375,
+          "rtol": 2e-05,
+          "mismatched": 0,
+          "first_mismatch": null
+        },
+        {
+          "case": "D12_Position30_3mm",
+          "samples": 1500,
+          "unit": "s",
+          "frequency": 60,
+          "kind": "bw",
+          "command": "xyplot 1 filter bw 60 sec 0",
+          "script_sha256": "769c073ca6f043e6f045945e9156689ad4b0f081fe5d530b7372a099e01e4351",
+          "input_xy_sha256": "44f87b1f7fc17a096cd384379d79c18980c2e4ecc71508f07c7c07edd208393b",
+          "curve_job": "9281b6eeb4744b4d8a22a848e11d2b65",
+          "control": {
+            "sample_count": 1500,
+            "native_storage_dtype": "float32",
+            "relative_tolerance_to_native_storage": 5e-11,
+            "absolute_tolerance": 0,
+            "maximum_absolute_difference": 0.006902898981934413,
+            "row_order_preserved": true
+          },
+          "control_sha256": "ebf1d879fbf5bb401f551286b75c7216622df83c302f7bc4c17d4c11eaa40299",
+          "filtered_sha256": "d312c815f16aee778a3fcfc699ab886f8e2df5ad89e7eb8a0055f3d5a26e98da",
+          "max_absolute_error": 0.003906749996531289,
+          "maximum_error_ratio": 0.005015606593289699,
+          "endpoint_errors": [
+            0.0004883125002379529,
+            0.0
+          ],
+          "atol": 0.04924187109375,
+          "rtol": 2e-05,
+          "mismatched": 0,
+          "first_mismatch": null
+        },
+        {
+          "case": "D12_Position30_3mm",
+          "samples": 1500,
+          "unit": "s",
+          "frequency": 600,
+          "kind": "bw",
+          "command": "xyplot 1 filter bw 600 sec 0",
+          "script_sha256": "4a47ed43777f4b3b13d65c50e1061465fa7b1de705d0ce2f3947a6ebb97d2003",
+          "input_xy_sha256": "44f87b1f7fc17a096cd384379d79c18980c2e4ecc71508f07c7c07edd208393b",
+          "curve_job": "9281b6eeb4744b4d8a22a848e11d2b65",
+          "control": {
+            "sample_count": 1500,
+            "native_storage_dtype": "float32",
+            "relative_tolerance_to_native_storage": 5e-11,
+            "absolute_tolerance": 0,
+            "maximum_absolute_difference": 0.006902898981934413,
+            "row_order_preserved": true
+          },
+          "control_sha256": "ebf1d879fbf5bb401f551286b75c7216622df83c302f7bc4c17d4c11eaa40299",
+          "filtered_sha256": "c2d28bafac519ae14ab04e8954563aa327d3a7e92ef8688b40d1197e26549309",
+          "max_absolute_error": 0.003906500001903623,
+          "maximum_error_ratio": 0.003004346958961799,
+          "endpoint_errors": [
+            2.499982656445354e-07,
+            1.489666259790745e-08
+          ],
+          "atol": 0.07946496874999999,
+          "rtol": 2e-05,
+          "mismatched": 0,
+          "first_mismatch": null
+        },
+        {
+          "case": "D12_Position30_3mm",
+          "samples": 1500,
+          "unit": "s",
+          "frequency": 60,
+          "kind": "sae",
+          "command": "xyplot 1 filter sae 60 sec 0",
+          "script_sha256": "dab46ec8a7dfe42ab699ac9c8fb0a06c6798bf78f6a91f56717a0e915b47e1a6",
+          "input_xy_sha256": "44f87b1f7fc17a096cd384379d79c18980c2e4ecc71508f07c7c07edd208393b",
+          "curve_job": "9281b6eeb4744b4d8a22a848e11d2b65",
+          "control": {
+            "sample_count": 1500,
+            "native_storage_dtype": "float32",
+            "relative_tolerance_to_native_storage": 5e-11,
+            "absolute_tolerance": 0,
+            "maximum_absolute_difference": 0.006902898981934413,
+            "row_order_preserved": true
+          },
+          "control_sha256": "ebf1d879fbf5bb401f551286b75c7216622df83c302f7bc4c17d4c11eaa40299",
+          "filtered_sha256": "ecacde8b6054ad183d461144029c525bbd1e62d1b0192c9a5978c8cd7868c69e",
+          "max_absolute_error": 5.000001692678779e-07,
+          "maximum_error_ratio": 1.5371143130221368e-06,
+          "endpoint_errors": [
+            2.500019036233425e-07,
+            1.5625118976458907e-09
+          ],
+          "atol": 0.0591885546875,
+          "rtol": 2e-05,
+          "mismatched": 0,
+          "first_mismatch": null
+        },
+        {
+          "case": "D12_Position30_3mm",
+          "samples": 1500,
+          "unit": "s",
+          "frequency": 600,
+          "kind": "sae",
+          "command": "xyplot 1 filter sae 600 sec 0",
+          "script_sha256": "97fb04029c4027fb016e98214d558014b8de3323bfcda29c43b8330405fa9911",
+          "input_xy_sha256": "44f87b1f7fc17a096cd384379d79c18980c2e4ecc71508f07c7c07edd208393b",
+          "curve_job": "9281b6eeb4744b4d8a22a848e11d2b65",
+          "control": {
+            "sample_count": 1500,
+            "native_storage_dtype": "float32",
+            "relative_tolerance_to_native_storage": 5e-11,
+            "absolute_tolerance": 0,
+            "maximum_absolute_difference": 0.006902898981934413,
+            "row_order_preserved": true
+          },
+          "control_sha256": "ebf1d879fbf5bb401f551286b75c7216622df83c302f7bc4c17d4c11eaa40299",
+          "filtered_sha256": "efc24315cf3a130e3ad139b4d93d8b364e729145f97880d753eabd3876f107ee",
+          "max_absolute_error": 0.05468799999653129,
+          "maximum_error_ratio": 0.06774899405355975,
+          "endpoint_errors": [
+            1.2500095181167126e-08,
+            9.313079959993864e-10
+          ],
+          "atol": 0.08250769531249999,
+          "rtol": 2e-05,
+          "mismatched": 0,
+          "first_mismatch": null
+        }
+      ]
+    }
+  ]
+}

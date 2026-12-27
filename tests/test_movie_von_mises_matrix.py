@@ -1,0 +1,109 @@
+"""Q09 checks for new inner-shell movies and the independent first/last Q02 images."""
+
+import hashlib
+import json
+import re
+from fractions import Fraction
+from pathlib import Path
+
+from ls_prepost_mcp.fringe_image import compare
+
+ROOT = Path(__file__).resolve().parents[1]
+FOLDER = ROOT / "docs/decisions/evidence/q09-field-movie"
+FILE = FOLDER / "von-mises-d14.json"
+DATA = json.loads(FILE.read_bytes())
+BUILDS = DATA["verified_builds"]
+TIMES = {37: 35.99999237060547, 38: 36.999202728271484, 39: 37.99950408935547}
+SELECTORS = {
+    "gif": dict(format="gif", first_state=37, last_state=39, step=1, fps=25, width=960, height=540),
+    "mp4": dict(format="mp4", start_time=36., end_time=38., step=2, fps=20, width=1280, height=720),
+}
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def test_inputs_and_observations_are_distinct_from_the_rejected_mid_layer():
+    assert digest(FILE) == "fb347b73df80a7dc9e266260cae3cad489342b31adbc2c205d269636c03b4ffc"
+    assert DATA["actual_git_revision"] == "96193f8e751803798e18cda395880a4608af084b"
+    assert DATA["source_tree"] == "58ea13abfe8f2a3662adea94f87533da366a322d"
+    assert digest(ROOT / "tools/verify_movie_endpoints.py") == DATA["verifier_sha256_lf"]
+    assert DATA["prior_sha256_lf"] == {n: digest(FOLDER / n) for n in ("observations.json", "standalone.json")}
+    source = json.loads((FOLDER.parent / "q02-fringe-display/titles.json").read_bytes())["sources"]["uqpy"]
+    files = DATA["source_files"]
+    assert set(files) == {"d3plot", "d3plot01", "d3plot02"}
+    assert source["d3plot_sha256"] == files["d3plot"]
+    combined = "".join(f"{name}\t{value}\n" for name, value in sorted(files.items()))
+    assert hashlib.sha256(combined.encode()).hexdigest() == DATA["family_sha256"] == source["family_sha256"]
+    assert DATA["request"] == dict(family="shell", layer="inner", averaging="none", quantity="von_mises",
+                                   stored_point="auto", view="isometric", time_units="as_stored", units="as_stored")
+    assert DATA["times"] == list(TIMES.values())
+    prior = json.loads((FOLDER / "observations.json").read_bytes())
+    rejected = [x for x in prior["refused"] if x["parameters"]["quantity"] == "von_mises"]
+    assert len(rejected) == 4 and len(prior["refused"]) == 6
+    for job in rejected:
+        assert job["parameters"]["layer"] == "mid" and job["status"] == "failed"
+        assert job["error"]["message"] == "Image disagrees with reader: ['min']"
+        assert job["first_frame"]["state"] == 38 and job["first_frame"]["min_id"] == 8
+
+
+def test_independent_endpoints_match_numerically_and_byte_for_byte_across_both_requests():
+    assert [build["version"] for build in BUILDS] == [f"4.{i}.0.1" for i in range(10, 15)]
+    assert len({build["executable_sha256"] for build in BUILDS}) == 5
+    jobs, csvs = [], {}
+    for build in BUILDS:
+        assert build["mode"] == ("private_desktop" if build["version"] == "4.14.0.1" else "headless")
+        assert (build["config_sha256"] != build["original_config_sha256"]) == (build["version"] == "4.11.0.1")
+        static = build["static"]
+        assert [s["state"] for s in static] == [37, 39]
+        assert [v["request"]["format"] for v in build["videos"]] == ["gif", "mp4"]
+        frames = list(static)
+        for video in build["videos"]:
+            jobs.append(video["job"])
+            frames.extend(video["frames"])
+            for original, encoded in zip(static, (video["frames"][0], video["frames"][-1]), strict=True):
+                for key in original.keys() - {"job", "render", "tensor"}:
+                    assert original[key] == encoded[key]
+        for frame in frames:
+            jobs.extend(frame[key] for key in ("job", "render", "tensor"))
+            state = frame["state"]
+            assert frame["time"] == TIMES[state]
+            assert frame["point"] == 2 and frame["mismatched"] == [75, 0, 75]
+            assert 0 < frame["max_abs_error"] < 4e-8
+            extrema = frame["extrema"]
+            assert extrema["count"] == 75 and frame["legend"]["region_pixels"] > 0
+            assert extrema["min"]["state"] == extrema["max"]["state"] == state
+            values = {extrema[key]["id"]: extrema[key]["value"] for key in ("min", "max")}
+            assert not compare(frame["legend"], time=TIMES[state], values=values, quantity="von_mises")
+            if state == 38:
+                assert set(values) == {4, 68}
+            fields = tuple(frame[k] for k in ("reader_csv", "tensor_csv", "native_csv"))
+            assert fields == csvs.setdefault(state, fields)
+    assert len(set(csvs.values())) == len(csvs) == 3
+    assert len(set(jobs)) == len(jobs) == 115 and all(re.fullmatch("[0-9a-f]{32}", j) for j in jobs)
+
+
+def test_decoded_pixels_timestamps_cadence_and_simulation_order_including_interior_frame():
+    assert set(DATA["tool_sha256"]) == {"ffmpeg", "ffprobe"}
+    media = [v for build in BUILDS for v in build["videos"]]
+    assert len(media) == len({v["movie_sha256"] for v in media}) == 10
+    assert len({frame["rgb"] for video in media for frame in video["frames"]}) == 25
+    for video in media:
+        stream, request = video["stream"], video["request"]
+        gif = request["format"] == "gif"
+        assert request == SELECTORS[request["format"]]
+        assert video["profile"] == ("full" if gif else "compact")
+        assert video["audio"] is False and stream["codec_type"] == "video"
+        assert stream["codec_name"] == ("gif" if gif else "h264")
+        assert (stream["width"], stream["height"]) == (request["width"], request["height"])
+        frame_period = Fraction(1, request["fps"])
+        assert Fraction(stream["r_frame_rate"]) * frame_period == 1
+        clock = Fraction(stream["time_base"])
+        states = list(range(37, 40, request["step"]))
+        assert [f["state"] for f in video["frames"]] == states
+        assert [tick * clock for tick in stream["pts"]] == [i * frame_period for i in range(len(states))]
+        assert stream["duration_ts"] * clock == len(states) * frame_period
+        for frame in video["frames"]:
+            assert 0 <= frame["dhash_distance"] <= (1 if gif else 0)
+            assert 0 <= frame["max_channel_mae"] <= (0.631 if gif else 0)

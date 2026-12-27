@@ -29,6 +29,11 @@ ALLOWED = {
 def validate_deck(deck):
     """Fail closed on variants, duplicate row keys and high-order nodes even outside the Part filter."""
     require(not deck.includes and not deck.warnings and len(deck.files) == 1, "Need a flat keyword model")
+    validate_linear_shells(deck)
+
+
+def validate_linear_shells(deck):
+    """Validate the shell layouts after the caller has checked the model's Include scope."""
     for name, key in (("*NODE", "nid"), ("*ELEMENT_SHELL", "eid")):
         for block in deck.blocks(name + "*"):
             require(block.name == name, f"Only plain {name} is supported")

@@ -26,7 +26,10 @@ def lf_sha(path):
 def test_auto_receipts_and_modules():
     assert lf_sha(FILE) == "51d0db4954bc34542303ee064d57f60e72b60e8335d35eff1b72152da0349d00"
     assert EVIDENCE["tree"] == "77523e46723e4dce1ffa8ff347dd44c5b782a51d"
-    sources = EVIDENCE["module_sha256_lf"]
+    latest = json.loads(FILE.with_name("observations-d14.json").read_bytes())
+    assert latest["prior_sha256_lf"] == lf_sha(FILE)
+    sources = latest["module_sha256_lf"]
+    assert sources.keys() == EVIDENCE["module_sha256_lf"].keys()
     assert sources.keys() == {f"src/ls_prepost_mcp/fringe_{n}.py" for n in ("tools", "render", "sampling")}
     for source, digest in sources.items():
         assert lf_sha(ROOT / source) == digest

@@ -4,15 +4,59 @@ import hashlib
 import json
 import subprocess
 from copy import deepcopy
+from dataclasses import asdict
 from pathlib import Path
 
 import pytest
 
+from ls_prepost_mcp import knowledge_api, knowledge_commands
+from ls_prepost_mcp.knowledge_index import Document
 from tools.refresh_knowledge_evidence import PRODUCT_PATHS, SETS, check_active_product_sources, validate_suite
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "docs/decisions/evidence/a10-english-prose-refresh"
+EVIDENCE = ROOT / "docs/decisions/evidence/a10-material-identifiers-refresh"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
+MATERIALS = "src/ls_prepost_mcp/domain/model/materials.py"
+
+
+def test_previous_engineering_terms_replay_keeps_all_six_files():
+    archive = EVIDENCE.parent / "a10-engineering-terms-refresh"
+    hashes = {
+        path.name: hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for path in archive.iterdir() if path.is_file()
+    }
+    assert len(hashes) == 6
+    assert hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest() == (
+        "f9e15aea5afa6abfb6a110c4afba50d2175d0e3527dd2b3123f90e53b3d62439"
+    )
+
+
+def test_previous_scripting_replay_keeps_all_six_files():
+    archive = EVIDENCE.parent / "a10-scripting-api-refresh"
+    hashes = {
+        path.name: hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for path in archive.iterdir() if path.is_file()
+    }
+    assert len(hashes) == 6
+    assert hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest() == (
+        "86ea7ff2fc94810293109f513a6d4356047619b4f132e3ab1edf3be307dfebcd"
+    )
+
+
+def test_previous_english_replay_keeps_all_seven_files_and_original_api_misses():
+    archive = EVIDENCE.parent / "a10-english-prose-refresh"
+    hashes = {
+        path.name: hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for path in archive.iterdir() if path.is_file()
+    }
+    assert len(hashes) == 7
+    assert hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest() == (
+        "e20939c4a2343cd147579eaf99f15374c01457b04313d15ca90d6aa86a480a74"
+    )
+    previous = json.loads((archive / "evidence.json").read_bytes())
+    assert previous["index"]["categories"].get("api", 0) == 0
+    for record in previous["sets"].values():
+        assert record["category_totals"]["api"]["hits_at_3"] == 0
 
 
 def test_previous_control_replay_and_initial_regression_keep_all_eight_files():
@@ -64,13 +108,37 @@ def test_current_public_replay_artifacts_and_frozen_questions_are_consistent():
     assert evidence["working_tree_dirty"] is False
     assert evidence["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
     assert set(evidence["index"]["visibility"]) == {"public"}
-    assert evidence["index"]["categories"].get("api", 0) == 0
+    examples = {
+        hashlib.sha256(json.dumps(asdict(doc), sort_keys=True, ensure_ascii=False).encode()).hexdigest(): doc
+        for doc in knowledge_api.documents(ROOT, Document)
+    }
+    assert evidence["index"]["categories"]["api"] == len(examples) == len(knowledge_api.EXAMPLES)
+    inputs = {entry["path"]: entry["sha256_lf"] for entry in evidence["index"]["build"]["input_source_identity"]}
+    assert all(inputs[path] == digest for path, digest in knowledge_api.SOURCES.items())
+    assert len(inputs) == len(evidence["index"]["build"]["input_source_identity"])
+    assert len(knowledge_commands.IMPORT_SOURCES) == 6 and len(knowledge_commands.IMPORT_CALLS) == 9
+    for name, digest in knowledge_commands.IMPORT_SOURCES.items():
+        relative = "src/ls_prepost_mcp/" + name
+        raw = (ROOT / relative).read_bytes().replace(b"\r\n", b"\n")
+        assert inputs[relative] == digest == hashlib.sha256(raw).hexdigest()
+    assert {"tests/test_knowledge_engineering_terms.py", "tests/test_knowledge_import_commands.py"} <= {
+        item["path"] for item in evidence["test_source_identity"]
+    }
     for record in evidence["sets"].values():
         categories = record["category_totals"]
         for category, total in categories.items():
             rows = [row for row in record["run"]["results"] if row["category"] == category]
             assert total == dict(queries=len(rows), hits_at_3=sum(row["hit_at_3"] for row in rows))
-        assert categories["api"]["queries"] > 0 and categories["api"]["hits_at_3"] == 0
+        assert categories["api"]["queries"] > 0
+        for row in record["run"]["results"]:
+            if row["category"] == "api":
+                for hit in row["returned"]:
+                    doc = examples[hit["id"]]
+                    assert hit["evidence_level"] == "source_example" and hit["source_id"] == doc.source_id
+                    assert hit["version"] == doc.version
+                    assert hit["text_sha256"] == hashlib.sha256(doc.text.encode()).hexdigest()
+                    assert hit["reference"] == dict(source_id=doc.source_id, title=doc.title,
+                                                    category="api", locator=doc.locator)
     text = json.dumps(evidence, ensure_ascii=False)
     assert "F:\\" not in text and "C:\\" not in text and "D:\\" not in text
     assert "private_supplement" not in text
@@ -91,7 +159,7 @@ def test_evidence_checker_catches_stale_summary_and_reference_tables():
         validate_suite(evidence, markdown, stale)
 
 
-@pytest.mark.parametrize("modified", [PRODUCT_PATHS[0], PLANS])
+@pytest.mark.parametrize("modified", [PRODUCT_PATHS[0], PLANS, MATERIALS])
 def test_active_product_binding_rejects_source_drift_even_with_valid_historical_records(tmp_path, modified):
     identities = []
     for relative in PRODUCT_PATHS:
@@ -108,7 +176,7 @@ def test_active_product_binding_rejects_source_drift_even_with_valid_historical_
         check_active_product_sources(evidence, tmp_path)
 
 
-@pytest.mark.parametrize("missing", ["src/ls_prepost_mcp/domain/model/controls.py", PLANS])
+@pytest.mark.parametrize("missing", ["src/ls_prepost_mcp/domain/model/controls.py", PLANS, MATERIALS])
 def test_active_product_binding_rejects_omitted_product(tmp_path, missing):
     identities = []
     for relative in PRODUCT_PATHS:
@@ -130,7 +198,8 @@ def test_index_input_declarations_cover_each_actual_model_pin_source(tmp_path):
     pin_sources = {row["locator"].removeprefix("repo://") for row in identity.values()}
     assert "src/ls_prepost_mcp/domain/model/controls.py" in pin_sources
     assert len(pin_sources) == 6 and pin_sources == set(MODEL_RECIPE_INPUT_PATHS)
-    assert len(PRODUCT_PATHS) == len(set(PRODUCT_PATHS)) == 13 and pin_sources <= set(PRODUCT_PATHS)
+    assert len(PRODUCT_PATHS) == len(set(PRODUCT_PATHS)) == 15 and pin_sources <= set(PRODUCT_PATHS)
+    assert {"src/ls_prepost_mcp/knowledge_api.py", "src/ls_prepost_mcp/knowledge_commands.py"} <= set(PRODUCT_PATHS)
     assert PLANS in PRODUCT_PATHS and PLANS not in pin_sources
     declared = index_input_paths(tmp_path)
     assert len(declared) == len(set(declared)) and pin_sources <= set(declared)

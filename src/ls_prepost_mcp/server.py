@@ -41,7 +41,8 @@ def build_server(settings: Settings | None = None, tool_profile: str | None = No
         function = bind_alias(getattr(service, name), name)
         server.tool(name=name, description=migration_description(function, name),
                     meta={MIGRATION_META_NAMESPACE: migration_metadata(name)})(function)
-        if name in ("render_fringe", "export_movie", "run_sweep", "record_to_recipe"):
+        if name in ("render_fringe", "export_movie", "run_sweep", "record_to_recipe", "run_recipe"):
+            # A misspelled review_sha256 must fail before a candidate can execute.
             # FastMCP otherwise drops unknown arguments such as color_range or session_id.
             tool = server._tool_manager.get_tool(name)
             model = tool.fn_metadata.arg_model

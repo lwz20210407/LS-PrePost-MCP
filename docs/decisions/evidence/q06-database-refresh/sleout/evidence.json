@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "task_id": "Q06",
+  "task_status": "partial",
+  "verification_level": "L1",
+  "components": {
+    "side_a_energy": "side_a_energy",
+    "side_b_energy": "side_b_energy",
+    "frictional_energy": "frictional_energy"
+  },
+  "validity": {
+    "mode": "raw_unmasked",
+    "deletion_validity": "unknown",
+    "alive_mask_available": false
+  },
+  "limits": [
+    "Fixed old-feature host compatibility only",
+    "Default readers only; this host capture does not claim Native/physics/full-library completion",
+    "Old source/capture/posthoc records remain historical and unmodified"
+  ],
+  "native_executed": false,
+  "actual_git_revision": "96193f8e751803798e18cda395880a4608af084b",
+  "source_snapshot_sha256": "ed08ff321a57eb7c93a89650eaaa1a4977bca536499a5934aacf1e2fb02b2327",
+  "full_source_file_count": 1049,
+  "guarded_input_file_count": 12,
+  "source_input_support_checkpoints": 5,
+  "capture_support": {
+    "base.py": "3d41c10b04b36d2c4e462e95a9440ad2b703f45391772e94a9ec0ab6e4be4319",
+    "default_replay.py": "8925258d3259a276a408787dd91360172457a6d17b672a8e3fbee532cd09ea9e"
+  },
+  "working_tree_dirty": false,
+  "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Default SLEOUT Service readback after the results_target_tools.py update",
+  "product_source_identity": [
+    {
+      "path": "src/ls_prepost_mcp/domain/results/ascii_sleout.py",
+      "git_blob_id": "c6d920efc06b0ed19654cf11787e7bd6ad3a5b62",
+      "captured_raw_sha256": "2b9d9c4bf8795b6d62753991229b66f7d41d07f7f29ba20d68eb0c5058703122",
+      "sha256_lf": "64e869599e9e29b51340b5acb4cf33a16e28e597b77670ba6172f5b7b9be7e4a"
+    },
+    {
+      "path": "src/ls_prepost_mcp/results_target_tools.py",
+      "git_blob_id": "5aaf469d1b54d453860312b09c22f96a6c41fbec",
+      "captured_raw_sha256": "2e44649f613feed2f011d10cdde623a188b192f9c52ed8f4f27da06b6bab359a",
+      "sha256_lf": "56009379528085dd966e1c7d7712d791ab1fae8496d442c4c9b86fb9fc6d4497"
+    },
+    {
+      "path": "src/ls_prepost_mcp/domain/results/ascii_records.py",
+      "git_blob_id": "3fd9c629934fb393c4fb48e5b90a1155a9996496",
+      "captured_raw_sha256": "e1179702bdd9613f680eb9b75252ba90ef5094f167b7d3bbfb48d1c8f38d8a1b",
+      "sha256_lf": "4ecfadc5948634de747466b7c479ac0223b5a2768f07b897d11ae974077fdc2d"
+    }
+  ],
+  "test_source_identity": [
+    {
+      "path": "tools/verify_ascii_sleout_corpus.py",
+      "git_blob_id": "e8093be88e8c255ceabbe23c225258842ec665a1",
+      "captured_raw_sha256": "1e1fcb5447ccda77bfd4aaf16eed3bc76c500bfc924380e9411f240ec3c07b03",
+      "sha256_lf": "510ae118e1a8bc1bf774cf21911bdf5e1ebc617e0447e30ae78145773d529541"
+    },
+    {
+      "path": "tests/test_ascii_sleout_parser.py",
+      "git_blob_id": "13168af68f0abb6347b0ac459667a9a167ac9886",
+      "captured_raw_sha256": "031fd497fb9f5e44fb92fee3862090564c56372c8e075d94eb7b0761817fdbcf",
+      "sha256_lf": "0d96b154221f136926fd92fe4f30e1ade3b6c413499919100d82b36b92e3d962"
+    },
+    {
+      "path": "tests/test_ascii_sleout_database.py",
+      "git_blob_id": "167c8a64b4f035670ca10300fc5dc918c18e0da3",
+      "captured_raw_sha256": "09447f689156033afcb35009d41e93279350ec79f33b122b5503ca7c5a503e35",
+      "sha256_lf": "4fe8afe31d0e6777bea27d7b8f60296a66bf1157d62af073aa5afcd70dfbb99e"
+    },
+    {
+      "path": "tests/test_ascii_sleout_corpus.py",
+      "git_blob_id": "97a8e8acc6fdb2df05f4a82f27fcfb54868f3c7c",
+      "captured_raw_sha256": "54565ddd7c120fb67cdc58cfaf7b1c52a70bfe950d6f986d8e89dcc887522c13",
+      "sha256_lf": "10abe5f1fb1dea61fe968de5af8fc21f20d09ac7f401fa0e870f97b782e4b99a"
+    }
+  ],
+  "runs": [
+    {
+      "actual_git_revision": "96193f8e751803798e18cda395880a4608af084b",
+      "working_tree_dirty": false,
+      "native_executed": false,
+      "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_snapshot_sha256": "ed08ff321a57eb7c93a89650eaaa1a4977bca536499a5934aacf1e2fb02b2327",
+      "source_count": 2,
+      "curve_count": 6,
+      "compared_values": 14490,
+      "nonzero_values": 6757,
+      "cases": [
+        {
+          "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+          "member": "sleout",
+          "sha256": "ae1aaeab68ce48f7a4da4d10ebeb49bb99556fcc7444c99f4f5a856754ee56eb",
+          "size_bytes": 544995,
+          "catalog_sha256": "19be2133dfea9875a0ff8b844d9bc8152adc76973be0dc0af4c7f6b5434decfc",
+          "source_unchanged": true,
+          "source_stat_unchanged": true,
+          "source_directory_unchanged": true,
+          "curves": [
+            {
+              "component": "side_a_energy",
+              "frames": 1001,
+              "interfaces": 3,
+              "compared_values": 3003,
+              "nonzero_values": 1934,
+              "exact": true
+            },
+            {
+              "component": "side_b_energy",
+              "frames": 1001,
+              "interfaces": 3,
+              "compared_values": 3003,
+              "nonzero_values": 0,
+              "exact": true
+            },
+            {
+              "component": "frictional_energy",
+              "frames": 1001,
+              "interfaces": 3,
+              "compared_values": 3003,
+              "nonzero_values": 1934,
+              "exact": true
+            }
+          ]
+        },
+        {
+          "corpus_id": "result.praveenvenky110395__LS-DYNA-Crimping-Simulation.results",
+          "member": "sleout",
+          "sha256": "21fb2eda6bdeb55ea43aec6947115a2e2233873b1154803b138850c8e43e3fc9",
+          "size_bytes": 224203,
+          "catalog_sha256": "19be2133dfea9875a0ff8b844d9bc8152adc76973be0dc0af4c7f6b5434decfc",
+          "source_unchanged": true,
+          "source_stat_unchanged": true,
+          "source_directory_unchanged": true,
+          "curves": [
+            {
+              "component": "side_a_energy",
+              "frames": 261,
+              "interfaces": 7,
+              "compared_values": 1827,
+              "nonzero_values": 1178,
+              "exact": true
+            },
+            {
+              "component": "side_b_energy",
+              "frames": 261,
+              "interfaces": 7,
+              "compared_values": 1827,
+              "nonzero_values": 533,
+              "exact": true
+            },
+            {
+              "component": "frictional_energy",
+              "frames": 261,
+              "interfaces": 7,
+              "compared_values": 1827,
+              "nonzero_values": 1178,
+              "exact": true
+            }
+          ]
+        }
+      ],
+      "verifier_report_sha256_raw": "52d10de77d59051700fcc5b44302cb809ef3c8c7d7851eb2cede89d5caa03d19",
+      "complete_source_before_after_equal": true,
+      "source_before_sha256": "b62d17c8507768e77cc651a58fc194de9bb277420de77fa6b336d5556da81022",
+      "source_after_sha256": "b62d17c8507768e77cc651a58fc194de9bb277420de77fa6b336d5556da81022",
+      "input_before_sha256": "2cc1838bbde3533215e5a699c62ddf2409b77a9ade0758ca586d95e64f5f64ec",
+      "input_after_sha256": "2cc1838bbde3533215e5a699c62ddf2409b77a9ade0758ca586d95e64f5f64ec",
+      "input_full_sha256_stat_namespace_catalog_unchanged": true,
+      "source_catalog_sha256": "19be2133dfea9875a0ff8b844d9bc8152adc76973be0dc0af4c7f6b5434decfc"
+    }
+  ],
+  "positive_host_jobs": [
+    {
+      "job_id": "c437dd34529f444496d89396a2b8a363",
+      "corpus_id": "result.praveenvenky110395__LS-DYNA-Crimping-Simulation.results",
+      "component": "frictional_energy",
+      "status": "succeeded",
+      "input_sha256": "21fb2eda6bdeb55ea43aec6947115a2e2233873b1154803b138850c8e43e3fc9",
+      "manifest_sha256": "994097e09c5efb20ae21a6fc35f5803d763bddccfd186d4e9f98884b5f378af0",
+      "artifact_sha256": "c40fee84d7cce0756fd1a6873402dcb3f4806b04a7d09c45d6efc53fc5686092"
+    },
+    {
+      "job_id": "5f2b949109654fb781c030ddd46b8e33",
+      "corpus_id": "result.praveenvenky110395__LS-DYNA-Crimping-Simulation.results",
+      "component": "side_a_energy",
+      "status": "succeeded",
+      "input_sha256": "21fb2eda6bdeb55ea43aec6947115a2e2233873b1154803b138850c8e43e3fc9",
+      "manifest_sha256": "87014f1ae4e178c9486709f5636230ff1bb97914f0e4d6d58523a4f00c1d63f7",
+      "artifact_sha256": "7a40d8fee79a3e6d53cdf5d77346d04dd101a8082c94418b1ac6a6439e7a582d"
+    },
+    {
+      "job_id": "fb9233c3d6354ac0946c41291d2358e8",
+      "corpus_id": "result.praveenvenky110395__LS-DYNA-Crimping-Simulation.results",
+      "component": "side_b_energy",
+      "status": "succeeded",
+      "input_sha256": "21fb2eda6bdeb55ea43aec6947115a2e2233873b1154803b138850c8e43e3fc9",
+      "manifest_sha256": "e4d1db75b143bc11c6a81c02d13f5524da6b0ee4836345d9325672a7fafb0ec0",
+      "artifact_sha256": "0c758399bd77839f553ff44b1e69d130d35333d772252feaa177477cc425ae57"
+    },
+    {
+      "job_id": "32f549c552ff484ab0b66f98b3af8351",
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "component": "frictional_energy",
+      "status": "succeeded",
+      "input_sha256": "ae1aaeab68ce48f7a4da4d10ebeb49bb99556fcc7444c99f4f5a856754ee56eb",
+      "manifest_sha256": "ed89cf2cc1c8748b61905d63121043e3afc74fd554465c4f1fc53170fd417083",
+      "artifact_sha256": "3a96e95fe4d8d7ac6802fa0bfd721dc1ca33653006e5f451688fa7fe953c9b7a"
+    },
+    {
+      "job_id": "c91bf7ea645b490fb00709b84157f555",
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "component": "side_a_energy",
+      "status": "succeeded",
+      "input_sha256": "ae1aaeab68ce48f7a4da4d10ebeb49bb99556fcc7444c99f4f5a856754ee56eb",
+      "manifest_sha256": "b55ef41079f7eb8920838598a2f2137bdbc6f82b4c82b559453e2a5318966874",
+      "artifact_sha256": "e97e20a161a67f112272b5c12b7d958481f935b5179ddeece7608bfe8372d553"
+    },
+    {
+      "job_id": "0832736317ac46d99985616c22720536",
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "component": "side_b_energy",
+      "status": "succeeded",
+      "input_sha256": "ae1aaeab68ce48f7a4da4d10ebeb49bb99556fcc7444c99f4f5a856754ee56eb",
+      "manifest_sha256": "ec2c0e33d7e4513839bfef7d5fa7a25ab04474e3232396e40b129506643d48b5",
+      "artifact_sha256": "3da406dcf0eb006f8c9345bcfce902cfd9ba4949e7956ae1810eb7c5cad4eb4b"
+    }
+  ],
+  "negative_limits": [],
+  "global_capture_unique_host_jobs": 74,
+  "global_positive_host_jobs": 69,
+  "global_expected_failed_host_jobs": 5,
+  "native_entry_guard": {
+    "attempts": 0,
+    "entries": [
+      "Service._native",
+      "native_results.run_batch",
+      "runner.run_batch",
+      "BatchEngine.run"
+    ],
+    "scope": "Python native entry points and process launch within this verifier; only Git subprocesses allowed.",
+    "receipt_sha256": "83baf8866f55323cdab8d6bf8a98b99ee472083035ff3e76b28ae7f46dc4af71"
+  },
+  "raw_capture_proof_sha256": "440a2e406f7bec0e78ca439fc2fe3134ffe5876aa285c0443dd0766a3609dc1a",
+  "historical_context": {
+    "path": "docs/decisions/evidence/q06-nodout-rotation-refresh/sleout",
+    "actual_git_revisions": [
+      "26dc4eaff90f7409a2a01b53ffdade7920154c47"
+    ],
+    "sha256_lf": {
+      "evidence.json": "d1656fa81606464bd7544b70ba2bcc6d9965644c70e126118dddcb1f87bf416f",
+      "report.md": "5c694e17a5ec7d2ab2f2eb9aedbcd5e5c6f5b39e3ad3cb2a93ef581fb264c784"
+    }
+  },
+  "hash_convention": "Captured raw hashes refer to original bytes. LF hashes normalize CRLF before hashing.",
+  "report": "report.md",
+  "report_sha256_raw": "cc6838c9040bdb46b53ab35ac4b912bcd2f47b507a20018b3ec7ea2e7656acb0",
+  "report_sha256_lf": "cc6838c9040bdb46b53ab35ac4b912bcd2f47b507a20018b3ec7ea2e7656acb0"
+}

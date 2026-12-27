@@ -1,0 +1,4001 @@
+{
+  "schema_version": 1,
+  "evidence_role": "nodout_rotation",
+  "task_id": "Q06",
+  "task_status": "partial",
+  "verification_level": "L1",
+  "scope": "Literal ASCII NODOUT rotation table fields from six fixed registered public inputs",
+  "table_kind": "rotation",
+  "semantics": {
+    "node_identity": "printed positive nodal point ID",
+    "column_order": "first translation table",
+    "source_labels": "complete original labels, including multiword velocity/acceleration labels",
+    "solver_steps": "written source steps, independently checked; not sample indices",
+    "frame": "as written; no transform",
+    "rotation_parameterization": "unknown",
+    "angular_units": "unknown",
+    "coordinate_basis": "unknown",
+    "caller_units": "declarations only",
+    "validity": "raw_unmasked",
+    "deletion_validity": "unknown",
+    "alive_mask_available": false,
+    "physical_conversion": false
+  },
+  "local_regression_context": {
+    "feature_red": {
+      "actual_git_head": "7ea0fe1bea15387a284b55d76a2565b11238e208",
+      "working_tree_dirty": false,
+      "failed": 9,
+      "test_sha256": "d6fc5f7f277c24e47e489f7cadbca86ec87f75fab50142e77e1f788787ae074b",
+      "identity_sha256": "5a0bd4166c76f592ac86dcc5a5296194480be137d9042483a5c9ed030ab0b3e3",
+      "log_sha256": "f65902d92499a032288b0ff28da80e62fadc7bdf482ff0bd407ac9e175735791",
+      "reason": "Unsupported rotation components"
+    },
+    "feature_green": {
+      "passed": 9,
+      "test_sha256": "d6fc5f7f277c24e47e489f7cadbca86ec87f75fab50142e77e1f788787ae074b",
+      "working_bytes_subsequently_committed_as": "4d8271ffabd694066452c1f969930fa5b0bbea05",
+      "log_sha256": "efe2a884a197b209730d6950484de349ff7f8232ad404cafad537c478cf6c0aa"
+    },
+    "translation_equivalence": {
+      "baseline_head": "7ea0fe1bea15387a284b55d76a2565b11238e208",
+      "complete_payloads": 18,
+      "full_payload_byte_equal": true,
+      "scope": "Two owned fixtures times nine translation parser components",
+      "proof_sha256": "600c0394d2195bc5e499403e79347eddb61158105608a89e1e83acdfe1ee2d7c"
+    },
+    "post_merge_related": {
+      "passed": 401,
+      "skipped": 14,
+      "mocked_native_and_csv_smoke_passed": 192,
+      "working_bytes_subsequently_committed_as": "38aebf65e1412d50fbfc0cc5917f1473dd2f1c9a",
+      "log_sha256": "14b77599d55420e746cea13fe822663489f9e7ef5d7a59a769fe6a6558152a05",
+      "smoke_log_sha256": "a4b5903af3d61bd231450d700c7ba6c61c74955a4326526b9d19abfdbae6bdb7"
+    },
+    "oracle_red": {
+      "actual_git_head": "38aebf65e1412d50fbfc0cc5917f1473dd2f1c9a",
+      "working_tree_dirty": false,
+      "failed": 2,
+      "test_sha256": "790cd0d40614f6f0fb20b4cd2bd3b45360314e687962492061f57d45e4602038",
+      "identity_sha256": "5563cc0c56bcf6646cac9a6dad351e91e9b10a15159c2ba8f607990baaf2c636",
+      "log_sha256": "855092c096f1ef24f0319be8526cf742e810c39f8d64831bb3d60eac865e4fe8"
+    },
+    "oracle_green": {
+      "selected_passed": 2,
+      "related_passed": 540,
+      "skipped": 14,
+      "prior_related_passed": 401,
+      "new_numeric_regressions_passed": 139,
+      "test_sha256": "790cd0d40614f6f0fb20b4cd2bd3b45360314e687962492061f57d45e4602038",
+      "working_bytes_subsequently_committed_as": "26dc4eaff90f7409a2a01b53ffdade7920154c47",
+      "selected_log_sha256": "d0d927bed52fb014fda0326316e9a08974340ab37191f9f3724d4a0f3f4ce790",
+      "related_log_sha256": "69e919a969ed85fcc1328ddd5f3c21ee3360b1b9b548198b5e5cbb78af4d73cc"
+    },
+    "ruff_passed": true,
+    "internal_peer_review": true,
+    "external_acceptance_review_claimed": false,
+    "preliminary_confinement_setup_failure_excluded_from_feature_red": true
+  },
+  "limits": [
+    "One registered fixed-width paired-table layout; complete T/R pairing is required",
+    "Angular units, basis, rotation parameterization and deletion validity are unknown",
+    "No native NODOUT agreement or physical-rotation certification",
+    "Q06 remains partial/L1; acceptance and release are unchanged",
+    "Historical translation counts, source records and original proofs retain their prior meanings"
+  ],
+  "hash_convention": "Source raw SHA identifies capture bytes; Git blob and LF SHA provide portable source binding",
+  "product_source_identity": [
+    {
+      "path": "src/ls_prepost_mcp/domain/results/ascii_nodout.py",
+      "git_blob_id": "e175da6fbfa4379605da490d97cd73079a362ed1",
+      "captured_raw_sha256": "d0ac57535c8220ed0d97afbf5d936d9c5e40b4bedcf8105b5df3cf2a0c9cd286",
+      "sha256_lf": "887441a70edd07d148ef92c93b7e73a55ba33a52859a7c43bea2b1f52a141e8c"
+    },
+    {
+      "path": "src/ls_prepost_mcp/results_target_tools.py",
+      "git_blob_id": "5aaf469d1b54d453860312b09c22f96a6c41fbec",
+      "captured_raw_sha256": "2e44649f613feed2f011d10cdde623a188b192f9c52ed8f4f27da06b6bab359a",
+      "sha256_lf": "56009379528085dd966e1c7d7712d791ab1fae8496d442c4c9b86fb9fc6d4497"
+    },
+    {
+      "path": "src/ls_prepost_mcp/domain/results/ascii_records.py",
+      "git_blob_id": "3fd9c629934fb393c4fb48e5b90a1155a9996496",
+      "captured_raw_sha256": "e1179702bdd9613f680eb9b75252ba90ef5094f167b7d3bbfb48d1c8f38d8a1b",
+      "sha256_lf": "4ecfadc5948634de747466b7c479ac0223b5a2768f07b897d11ae974077fdc2d"
+    },
+    {
+      "path": "src/ls_prepost_mcp/domain/results/lasso_backend.py",
+      "git_blob_id": "8446e04b7d22996fc9cbf2f0472577a7597cf2df",
+      "captured_raw_sha256": "f432d39bd2b3e50b53472119a501ae7d2372c699e73708f576e6fec8e7277250",
+      "sha256_lf": "2c50d60777df1092aab94b2ffcb4ff7a15dfa79672981c19bf7f606c380b1000"
+    },
+    {
+      "path": "src/ls_prepost_mcp/domain/results/mpp_shards.py",
+      "git_blob_id": "2928a32bc964d688cdca86db497ff3f0fcfc5d47",
+      "captured_raw_sha256": "0175b6d1afc416a1f20c7cc33df1bc5f71c5ae6880fee8d8b4f76c3491249187",
+      "sha256_lf": "395a7d40e1b29e4261fb2108914396f711966caa0a67af2ef00befb0f957b247"
+    },
+    {
+      "path": "src/ls_prepost_mcp/service.py",
+      "git_blob_id": "a098e7cb35515e5789cb3e3d1eacc5c87a2e50af",
+      "captured_raw_sha256": "8166e8ca94faac5edb41d128b4fd56f71b95505c4e61bfccc77fadf0b8925717",
+      "sha256_lf": "28666dc3e52db0a12b3bc72e27eabd1a0300614863149292aaf7160e4487bc6b"
+    },
+    {
+      "path": "src/ls_prepost_mcp/config.py",
+      "git_blob_id": "88a6e65a584c5f6de01bfaaf58bbc9fa38ed2b8b",
+      "captured_raw_sha256": "e8b90b2adf7772827b9fcecff375d38d26901427321c137925783d1734a511b2",
+      "sha256_lf": "7d58190a6aff3175ca2e68614fc4ff8bc0b24b94cb2b8c144dbeba6d199bab56"
+    },
+    {
+      "path": "src/ls_prepost_mcp/jobs.py",
+      "git_blob_id": "edc9de41fe5d444f2c25a3cb09617b6851292732",
+      "captured_raw_sha256": "529f2a4a07308c6cb5f0815e37355de7de1ae871bac55b42a853361fa9e930ce",
+      "sha256_lf": "c1d442603221cf453911431fa92d84f6cbdac99338f92c7c06a559b8adb5cea2"
+    },
+    {
+      "path": "src/ls_prepost_mcp/core/contracts.py",
+      "git_blob_id": "43126d7c12aa28647d9c0d70e4da1edc37ac5847",
+      "captured_raw_sha256": "1962deab163fae9a2362f006c10baf5ac9d3804d37ca73c3575554583b56a5e9",
+      "sha256_lf": "766b9776f4836e6f86ea5940bbc8cdd8b33a481a9526761e2bf36331f5ded293"
+    }
+  ],
+  "test_source_identity": [
+    {
+      "path": "tests/test_ascii_nodout_rotations.py",
+      "git_blob_id": "a7f005007ec72856f984a19d168d081e7701a4fc",
+      "captured_raw_sha256": "19e6bda57bb70663a4e05c9cea28e4e8894066c1fefc8e117f1362b061ea5507",
+      "sha256_lf": "d6fc5f7f277c24e47e489f7cadbca86ec87f75fab50142e77e1f788787ae074b"
+    },
+    {
+      "path": "tests/test_ascii_nodout_parser.py",
+      "git_blob_id": "03f02d94cfb749412fb5058ff6cdc264df9589bb",
+      "captured_raw_sha256": "0128f5e935abebd4fe0a790eacafe9ac9344c350c7ff5727e1c4af027f940a89",
+      "sha256_lf": "239959a0e5f15c30448a68ba79029a7023bf72531f62b1797f2aafdef5deaff2"
+    },
+    {
+      "path": "tests/test_ascii_nodout_database.py",
+      "git_blob_id": "1ca668f0611d09b9d05dd11557de931e4c237a5c",
+      "captured_raw_sha256": "ad2939cab63b817fa0df2566586df74e78f702969ee338028bf14411360a09d0",
+      "sha256_lf": "53ca562156171adf3b2ce81f14883a75f6ad036ae186bb3edc5a50403b7badae"
+    },
+    {
+      "path": "tests/test_ascii_nodout_corpus.py",
+      "git_blob_id": "92154aefbf21a7504ad194827bd292962aa0cf46",
+      "captured_raw_sha256": "4be2f7c3c9f4750e0522c13dfe23723eba7aea4d8d7744d9443174aed32090b4",
+      "sha256_lf": "3d1793c996325a047d3892dd23b867c7f0028fec2ea1ebbcc0f18ada1f5ac070"
+    },
+    {
+      "path": "tests/test_nodout_oracle_numbers.py",
+      "git_blob_id": "c390fdad2b566e160f2bf640ac8c8a26a032e870",
+      "captured_raw_sha256": "8e6fef25762be437cd8013edfb98ce51666d48cb7093221525a76fc145ad9385",
+      "sha256_lf": "790cd0d40614f6f0fb20b4cd2bd3b45360314e687962492061f57d45e4602038"
+    },
+    {
+      "path": "tools/verify_ascii_nodout_corpus.py",
+      "git_blob_id": "518089c8be2d2d8c4f4382654c1c4a53d414f924",
+      "captured_raw_sha256": "3c7a116ab3fb65b45b11462090a561e6de758ad41bc9cd87fe6d1e257b2823cd",
+      "sha256_lf": "5c36ddd1a27becd4d720053e0eba5ca4ee1cf5b11cce6f6b3aabb74988a7cbec"
+    },
+    {
+      "path": "tools/fetch_corpus.py",
+      "git_blob_id": "8188e670602212d406360ecb39102e078b956870",
+      "captured_raw_sha256": "b28f5302986f40e47ec123f46f6da0b259c40ec8a719ff6b84da1e7130c3dd3a",
+      "sha256_lf": "27a6e8b3ad49dcf1eec932fb2ca3c6807b5d43248534e185427468e50303b887"
+    },
+    {
+      "path": "tools/public_corpus_preflight.py",
+      "git_blob_id": "24117a3fb5d30375c4ceedbcd06fd2581a0780ec",
+      "captured_raw_sha256": "a5ef5ad5abd19218dbf2203bb1447283a93f639565b133a9a0eada1ee8562b2a",
+      "sha256_lf": "dddf4279f3369a759346cd8cf19a51b554db0b7dda744ed2fe9da10851900baa"
+    },
+    {
+      "path": "tools/native_regression.py",
+      "git_blob_id": "1b06f05117672ae473c1309eed30072b0be4a7bf",
+      "captured_raw_sha256": "0d99e0a6e6a48ae1af74200fdd18a87dfa0d3d1ae714944cdb4670dbbf2ff820",
+      "sha256_lf": "077c9b7e56daaa028312f1b02fc280c1e724ac5d93e8451a91eb0789716053f1"
+    }
+  ],
+  "capture_support": {
+    "consumer.py": "bff272ddb3f321995952dbe88949b31989550bd4118ddbbd76ff919b62862b76",
+    "driver.py": "a045a7e151d7b6478e8688ae35072baf3b6d1f5efcb29a9d3a13c2d0b3f1f1b9",
+    "producer.py": "3efdf91195840b1bfeff145e79b4d889dda8f195cde8901f0336407130a4d198"
+  },
+  "capture_support_snapshot_sha256": "c3710fc35b5e147f12ad1a38c1a556c004ad2895cd1b31308b045594afa2e2d0",
+  "independent_consumer": {
+    "status": "passed",
+    "implementation": "Isolated Python -I -B -S standard-library consumer",
+    "sha256": "bff272ddb3f321995952dbe88949b31989550bd4118ddbbd76ff919b62862b76",
+    "readback_sha256": "ba1ed49b19ab705548c6578afa5fa45876b987698505ada7535b553b15a5d8f9",
+    "producer_imported": false,
+    "project_imported": false,
+    "new_service_jobs": 0,
+    "all_source_values_reread": true,
+    "every_csv_and_manifest_rechecked": true,
+    "step_metadata_rechecked_against_source": true,
+    "per_component_sign_and_nonzero_counts_recomputed": true
+  },
+  "raw_capture_proof_sha256": "ccf317ada6576747258a670490b65e09854dbc866252156fc5f65f1af2502075",
+  "native_entry_guard": {
+    "attempts": 0,
+    "cpp_jobs_started_in_this_capture": 0,
+    "entries": [
+      "Service._native",
+      "native_results.run_batch",
+      "runner.run_batch",
+      "BatchEngine.run"
+    ],
+    "installed_inside_child": true,
+    "scope": "Four rejected Python entry points and subprocess audit guard in this child only. No OS-wide monitoring.",
+    "receipt_sha256": "c1ba711eb700a5181a3670e51c2772eef2c510de3a7987452362eb020ce465db"
+  },
+  "shared_capture": {
+    "roles": [
+      "nodout_rotation",
+      "rbdout_csv"
+    ],
+    "host_jobs": 109,
+    "artifacts": 108,
+    "checkpoint_sha256": "49322a0114b833ea8a1f5e84b931f98fc46264bbc3d5797da640cf2fa0f681e8",
+    "producer_files_sha256": "32b2ebc75aa45a51628ec7b53d28b1a5b19d171f829f6438d5535956b5095e4f",
+    "source_catalog_sha256": "cabbdbd4909955660a0db8abbc00daa2e983bf01283c2395d1067faab7b8bbe3",
+    "corpus_scope": "Reconstructed public Q06 subset only. Selected member SHA256 and sizes match prior capture. Historical full catalog and parent listings are not claimed."
+  },
+  "source_guard": {
+    "source_sha_stat_exact_parent_unchanged": true,
+    "inputs_catalogs_sha_stat_exact_parent_unchanged": true,
+    "frozen_scripts_unchanged": true,
+    "checkpoint_count": 3
+  },
+  "native_executed": false,
+  "actual_git_revision": "96193f8e751803798e18cda395880a4608af084b",
+  "working_tree_dirty": false,
+  "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "full_source_file_count": 1049,
+  "source_snapshot_sha256": "ed08ff321a57eb7c93a89650eaaa1a4977bca536499a5934aacf1e2fb02b2327",
+  "components": {
+    "x_rotation": "x-rot",
+    "y_rotation": "y-rot",
+    "z_rotation": "z-rot",
+    "x_angular_velocity": "x-rot vel",
+    "y_angular_velocity": "y-rot vel",
+    "z_angular_velocity": "z-rot vel",
+    "x_angular_acceleration": "x-rot acc",
+    "y_angular_acceleration": "y-rot acc",
+    "z_angular_acceleration": "z-rot acc"
+  },
+  "runs": [
+    {
+      "actual_git_revision": "96193f8e751803798e18cda395880a4608af084b",
+      "working_tree_dirty": false,
+      "table_kind": "rotation",
+      "source_count": 6,
+      "curve_count": 54,
+      "compared_values": 231147,
+      "nonzero_values": 22500,
+      "unique_host_jobs": 54,
+      "exact": true,
+      "native_executed": false,
+      "cases": [
+        {
+          "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+          "frames": 121,
+          "nodes": 1,
+          "sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+          "size_bytes": 97584,
+          "printed_node_ids": [
+            1000
+          ],
+          "components": [
+            {
+              "component": "x_rotation",
+              "values": 121,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "y_rotation",
+              "values": 121,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "z_rotation",
+              "values": 121,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "x_angular_velocity",
+              "values": 121,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "y_angular_velocity",
+              "values": 121,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "z_angular_velocity",
+              "values": 121,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "x_angular_acceleration",
+              "values": 121,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "y_angular_acceleration",
+              "values": 121,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "z_angular_acceleration",
+              "values": 121,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            }
+          ]
+        },
+        {
+          "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+          "frames": 1001,
+          "nodes": 2,
+          "sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+          "size_bytes": 1069457,
+          "printed_node_ids": [
+            1100002,
+            1200000
+          ],
+          "components": [
+            {
+              "component": "x_rotation",
+              "values": 2002,
+              "nonzero_values": 2000,
+              "positive_values": 691,
+              "negative_values": 1309
+            },
+            {
+              "component": "y_rotation",
+              "values": 2002,
+              "nonzero_values": 2000,
+              "positive_values": 1831,
+              "negative_values": 169
+            },
+            {
+              "component": "z_rotation",
+              "values": 2002,
+              "nonzero_values": 2000,
+              "positive_values": 195,
+              "negative_values": 1805
+            },
+            {
+              "component": "x_angular_velocity",
+              "values": 2002,
+              "nonzero_values": 2000,
+              "positive_values": 1036,
+              "negative_values": 964
+            },
+            {
+              "component": "y_angular_velocity",
+              "values": 2002,
+              "nonzero_values": 2000,
+              "positive_values": 1217,
+              "negative_values": 783
+            },
+            {
+              "component": "z_angular_velocity",
+              "values": 2002,
+              "nonzero_values": 2000,
+              "positive_values": 530,
+              "negative_values": 1470
+            },
+            {
+              "component": "x_angular_acceleration",
+              "values": 2002,
+              "nonzero_values": 2000,
+              "positive_values": 1010,
+              "negative_values": 990
+            },
+            {
+              "component": "y_angular_acceleration",
+              "values": 2002,
+              "nonzero_values": 2000,
+              "positive_values": 1105,
+              "negative_values": 895
+            },
+            {
+              "component": "z_angular_acceleration",
+              "values": 2002,
+              "nonzero_values": 2000,
+              "positive_values": 1011,
+              "negative_values": 989
+            }
+          ]
+        },
+        {
+          "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+          "frames": 251,
+          "nodes": 1,
+          "sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+          "size_bytes": 199588,
+          "printed_node_ids": [
+            22626
+          ],
+          "components": [
+            {
+              "component": "x_rotation",
+              "values": 251,
+              "nonzero_values": 250,
+              "positive_values": 224,
+              "negative_values": 26
+            },
+            {
+              "component": "y_rotation",
+              "values": 251,
+              "nonzero_values": 250,
+              "positive_values": 231,
+              "negative_values": 19
+            },
+            {
+              "component": "z_rotation",
+              "values": 251,
+              "nonzero_values": 250,
+              "positive_values": 53,
+              "negative_values": 197
+            },
+            {
+              "component": "x_angular_velocity",
+              "values": 251,
+              "nonzero_values": 250,
+              "positive_values": 228,
+              "negative_values": 22
+            },
+            {
+              "component": "y_angular_velocity",
+              "values": 251,
+              "nonzero_values": 250,
+              "positive_values": 228,
+              "negative_values": 22
+            },
+            {
+              "component": "z_angular_velocity",
+              "values": 251,
+              "nonzero_values": 250,
+              "positive_values": 41,
+              "negative_values": 209
+            },
+            {
+              "component": "x_angular_acceleration",
+              "values": 251,
+              "nonzero_values": 250,
+              "positive_values": 161,
+              "negative_values": 89
+            },
+            {
+              "component": "y_angular_acceleration",
+              "values": 251,
+              "nonzero_values": 250,
+              "positive_values": 129,
+              "negative_values": 121
+            },
+            {
+              "component": "z_angular_acceleration",
+              "values": 251,
+              "nonzero_values": 250,
+              "positive_values": 84,
+              "negative_values": 166
+            }
+          ]
+        },
+        {
+          "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+          "frames": 251,
+          "nodes": 1,
+          "sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+          "size_bytes": 199588,
+          "printed_node_ids": [
+            22626
+          ],
+          "components": [
+            {
+              "component": "x_rotation",
+              "values": 251,
+              "nonzero_values": 250,
+              "positive_values": 0,
+              "negative_values": 250
+            },
+            {
+              "component": "y_rotation",
+              "values": 251,
+              "nonzero_values": 250,
+              "positive_values": 137,
+              "negative_values": 113
+            },
+            {
+              "component": "z_rotation",
+              "values": 251,
+              "nonzero_values": 250,
+              "positive_values": 36,
+              "negative_values": 214
+            },
+            {
+              "component": "x_angular_velocity",
+              "values": 251,
+              "nonzero_values": 250,
+              "positive_values": 0,
+              "negative_values": 250
+            },
+            {
+              "component": "y_angular_velocity",
+              "values": 251,
+              "nonzero_values": 250,
+              "positive_values": 136,
+              "negative_values": 114
+            },
+            {
+              "component": "z_angular_velocity",
+              "values": 251,
+              "nonzero_values": 250,
+              "positive_values": 66,
+              "negative_values": 184
+            },
+            {
+              "component": "x_angular_acceleration",
+              "values": 251,
+              "nonzero_values": 250,
+              "positive_values": 43,
+              "negative_values": 207
+            },
+            {
+              "component": "y_angular_acceleration",
+              "values": 251,
+              "nonzero_values": 250,
+              "positive_values": 108,
+              "negative_values": 142
+            },
+            {
+              "component": "z_angular_acceleration",
+              "values": 251,
+              "nonzero_values": 250,
+              "positive_values": 108,
+              "negative_values": 142
+            }
+          ]
+        },
+        {
+          "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+          "frames": 669,
+          "nodes": 21,
+          "sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+          "size_bytes": 4199500,
+          "printed_node_ids": [
+            2,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57
+          ],
+          "components": [
+            {
+              "component": "x_rotation",
+              "values": 14049,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "y_rotation",
+              "values": 14049,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "z_rotation",
+              "values": 14049,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "x_angular_velocity",
+              "values": 14049,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "y_angular_velocity",
+              "values": 14049,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "z_angular_velocity",
+              "values": 14049,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "x_angular_acceleration",
+              "values": 14049,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "y_angular_acceleration",
+              "values": 14049,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "z_angular_acceleration",
+              "values": 14049,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            }
+          ]
+        },
+        {
+          "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+          "frames": 429,
+          "nodes": 21,
+          "sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+          "size_bytes": 2693740,
+          "printed_node_ids": [
+            2,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57
+          ],
+          "components": [
+            {
+              "component": "x_rotation",
+              "values": 9009,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "y_rotation",
+              "values": 9009,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "z_rotation",
+              "values": 9009,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "x_angular_velocity",
+              "values": 9009,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "y_angular_velocity",
+              "values": 9009,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "z_angular_velocity",
+              "values": 9009,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "x_angular_acceleration",
+              "values": 9009,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "y_angular_acceleration",
+              "values": 9009,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            },
+            {
+              "component": "z_angular_acceleration",
+              "values": 9009,
+              "nonzero_values": 0,
+              "positive_values": 0,
+              "negative_values": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "positive_host_jobs": [
+    {
+      "component": "x_rotation",
+      "job_id": "69ef572dfa0f4346951d6613c9670807",
+      "manifest_sha256": "c34f5d69f4c1ea566258b84a7d805314a3c2b299eec9298a734765e45536a746",
+      "artifact_sha256": "3f091cca3de124d25e9b34eede0bba94e503eb2334a895672dccc1c5e3083eb9",
+      "artifact_size_bytes": 2454,
+      "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+      "compared_values": 121,
+      "source_sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        1000
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 121,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          14665
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "x-rot"
+        ]
+      }
+    },
+    {
+      "component": "y_rotation",
+      "job_id": "97ffbf71499441629227341d9f7ba75e",
+      "manifest_sha256": "cca60234b77cd65b9fbbf102183b670ef8faa9b9a355914c51b28ca59194422b",
+      "artifact_sha256": "5d10770e06f6cfa6c07af1ceb631d9e053aa4882cbba772e6db56e10a416ced6",
+      "artifact_size_bytes": 2454,
+      "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+      "compared_values": 121,
+      "source_sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        1000
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 121,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          14665
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "y-rot"
+        ]
+      }
+    },
+    {
+      "component": "z_rotation",
+      "job_id": "76caabd1a3ce4fe295d9d47c94234a44",
+      "manifest_sha256": "78ae52b9bec29b74cc2e88c7947df1ef6fbd05b92e58922eb454f9d6c40a07f8",
+      "artifact_sha256": "9c25330d401f2c7266cca7d2006f2e3eff3ef9edfbaf6c80daee7d06fb6a464b",
+      "artifact_size_bytes": 2454,
+      "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+      "compared_values": 121,
+      "source_sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        1000
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 121,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          14665
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "z-rot"
+        ]
+      }
+    },
+    {
+      "component": "x_angular_velocity",
+      "job_id": "4a29259d88e44669a43f114b45c6de01",
+      "manifest_sha256": "00c952a843a92dafeaaecde65e78936b5a6e2e77902d82b4cc493d9ddc92082a",
+      "artifact_sha256": "cf336a54d8439fcd2bf5400d3d445c0c9b2eb85ce76c06616c7d69ea41c12c23",
+      "artifact_size_bytes": 2462,
+      "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+      "compared_values": 121,
+      "source_sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        1000
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 121,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          14665
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "x-rot vel"
+        ]
+      }
+    },
+    {
+      "component": "y_angular_velocity",
+      "job_id": "7e62d4ca4d624498b21a76375ce53820",
+      "manifest_sha256": "c939d3e1e4df272f1171575aea5ae438909e917a57da78c2f5d4b48eb3a74519",
+      "artifact_sha256": "13ef496ff71250281fa6d62559c5219c43b371c95c604fe1d74f535909ceddb0",
+      "artifact_size_bytes": 2462,
+      "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+      "compared_values": 121,
+      "source_sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        1000
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 121,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          14665
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "y-rot vel"
+        ]
+      }
+    },
+    {
+      "component": "z_angular_velocity",
+      "job_id": "0273a77257c8431f8cbf7a8d73a846e0",
+      "manifest_sha256": "cf73ba532d14001df89b91447c54502e8f569bfb5812a7284d50a13043406687",
+      "artifact_sha256": "046cad1c3e07bb8b05a77925c20b1bcc0f531eeaedcddf193742d80f6a17ca9c",
+      "artifact_size_bytes": 2462,
+      "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+      "compared_values": 121,
+      "source_sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        1000
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 121,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          14665
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "z-rot vel"
+        ]
+      }
+    },
+    {
+      "component": "x_angular_acceleration",
+      "job_id": "26aae44cc6b940beabb0466e17d3ae9d",
+      "manifest_sha256": "e1d3beddfc4c22a11e5b340bae48d8c641ee309f511a8e0c43798839b7153861",
+      "artifact_sha256": "95a65d21f9f76a895d088e010b6137e8746b11f71c977c59f5618923fede0a36",
+      "artifact_size_bytes": 2466,
+      "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+      "compared_values": 121,
+      "source_sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        1000
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 121,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          14665
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "x-rot acc"
+        ]
+      }
+    },
+    {
+      "component": "y_angular_acceleration",
+      "job_id": "5bbfdb4e67404fde8a9ab8f6389069c0",
+      "manifest_sha256": "89d2fa3ddb714dfef9d3d77985be07174931960cdae9a9ba3da485ddb2852878",
+      "artifact_sha256": "dcb9274a2dc0fba1e690a4bef3e91c944825d2f887fd38f7c9ccf3fc23257b7a",
+      "artifact_size_bytes": 2466,
+      "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+      "compared_values": 121,
+      "source_sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        1000
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 121,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          14665
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "y-rot acc"
+        ]
+      }
+    },
+    {
+      "component": "z_angular_acceleration",
+      "job_id": "f628922590b845718a867001f37772aa",
+      "manifest_sha256": "bbcd49454d705abe9d834b807e9c9ff0606d4a97c436c9ca2f04748de576d081",
+      "artifact_sha256": "73ad839f7f61a3d31d49a100978a42d5be9764344101bcde4bb3820536ce77a0",
+      "artifact_size_bytes": 2466,
+      "corpus_id": "result.ansyshelp-ansys-com__doc-assets.4_2_Post_Plot_curve",
+      "compared_values": 121,
+      "source_sha256": "9e316d92ea436a40d5f6d06a76fc10bd1774390ca2c5ab462599364fc1b394da",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        1000
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 121,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          14665
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "z-rot acc"
+        ]
+      }
+    },
+    {
+      "component": "x_rotation",
+      "job_id": "9e1ef63a51ee49bea5e2e79f9ed75325",
+      "manifest_sha256": "756cfccd738075b7cf2528cba65a7ab577d22e96302f4c727d07c2750f54519f",
+      "artifact_sha256": "362b3da51d33dbaa55fe1af59050eb829522f022d89f8f46e19a0281cef1834e",
+      "artifact_size_bytes": 63323,
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "compared_values": 2002,
+      "source_sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+      "source_nonzero_values": 2000,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        1100002,
+        1200000
+      ],
+      "stored_columns": [
+        0,
+        1
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 1001,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          24944
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "x-rot"
+        ]
+      }
+    },
+    {
+      "component": "y_rotation",
+      "job_id": "6f099626d098482c937379b48de8f4f7",
+      "manifest_sha256": "70af25478e206ce083542d2692c240ce0f64d961778b28774e65cdc19cae6581",
+      "artifact_sha256": "fb8741b7ef7133def76725f26c9b823d3364631145fdb43d91b517c8dc79482a",
+      "artifact_size_bytes": 62025,
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "compared_values": 2002,
+      "source_sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+      "source_nonzero_values": 2000,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        1100002,
+        1200000
+      ],
+      "stored_columns": [
+        0,
+        1
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 1001,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          24944
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "y-rot"
+        ]
+      }
+    },
+    {
+      "component": "z_rotation",
+      "job_id": "da3c1397b745489482ed47db2e674f74",
+      "manifest_sha256": "8334ba67d9b244d3d76847313b18fc2a04f97c317ec64babebd852549058e847",
+      "artifact_sha256": "2435c2d694bf68400f71bb718b509e5e6a5c796640d90e623bca43627bb816f5",
+      "artifact_size_bytes": 60897,
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "compared_values": 2002,
+      "source_sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+      "source_nonzero_values": 2000,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        1100002,
+        1200000
+      ],
+      "stored_columns": [
+        0,
+        1
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 1001,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          24944
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "z-rot"
+        ]
+      }
+    },
+    {
+      "component": "x_angular_velocity",
+      "job_id": "2a9b568e41f44df19bd63b803f6dfbf5",
+      "manifest_sha256": "1eec0407db7726934ce6acd35b438a72e11c7fd4ed222c9ee2a17ffd12b85887",
+      "artifact_sha256": "21a2c435bf10da122c3b468fbe7f63e60f9ffc014f7fad9e373a3870b402edcd",
+      "artifact_size_bytes": 62277,
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "compared_values": 2002,
+      "source_sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+      "source_nonzero_values": 2000,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        1100002,
+        1200000
+      ],
+      "stored_columns": [
+        0,
+        1
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 1001,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          24944
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "x-rot vel"
+        ]
+      }
+    },
+    {
+      "component": "y_angular_velocity",
+      "job_id": "13fed19598004c1fac7a8f6dd413ef70",
+      "manifest_sha256": "661672cf7a5a0e90c52f0ce12452eb862c12240c8b4c2a7a63f25fe6fc566235",
+      "artifact_sha256": "dd8598334965e8ef21ce22f6bdd1abaa24a362dec3d788a97e7ce0c5e5dc7792",
+      "artifact_size_bytes": 62392,
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "compared_values": 2002,
+      "source_sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+      "source_nonzero_values": 2000,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        1100002,
+        1200000
+      ],
+      "stored_columns": [
+        0,
+        1
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 1001,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          24944
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "y-rot vel"
+        ]
+      }
+    },
+    {
+      "component": "z_angular_velocity",
+      "job_id": "74c373aa5ec44d7798abd0726afdcc9e",
+      "manifest_sha256": "c3cb0238937841b722922dcbb6d476daa2d03636fff0c9aba8a1b7bad14e8ba7",
+      "artifact_sha256": "9aaec094fcee67a595ada5791a2ad586c4bbd6983f19764210a461de9374e4d3",
+      "artifact_size_bytes": 60009,
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "compared_values": 2002,
+      "source_sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+      "source_nonzero_values": 2000,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        1100002,
+        1200000
+      ],
+      "stored_columns": [
+        0,
+        1
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 1001,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          24944
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "z-rot vel"
+        ]
+      }
+    },
+    {
+      "component": "x_angular_acceleration",
+      "job_id": "0951ae146cb3465ba15fcf18a9839b24",
+      "manifest_sha256": "d688a9d98c24ee31c4d67f0f698da6a9b92f049926661c21424b88732ea9b2f8",
+      "artifact_sha256": "40d9ac4c9e739fe187f3a3dc4147922088e5726c7fe402c1216fad1fa9f102eb",
+      "artifact_size_bytes": 58691,
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "compared_values": 2002,
+      "source_sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+      "source_nonzero_values": 2000,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        1100002,
+        1200000
+      ],
+      "stored_columns": [
+        0,
+        1
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 1001,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          24944
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "x-rot acc"
+        ]
+      }
+    },
+    {
+      "component": "y_angular_acceleration",
+      "job_id": "491f7fe9835341e089a64beda68ad98c",
+      "manifest_sha256": "200e9261bb606975549ea5c36d2684d5be86bfc2dd865ecbaa164474f3eb85bd",
+      "artifact_sha256": "8c6569f1c0d819b4fef9395df6aa6a95d1587aaa0bfd3452b377b707d5cb4240",
+      "artifact_size_bytes": 61065,
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "compared_values": 2002,
+      "source_sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+      "source_nonzero_values": 2000,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        1100002,
+        1200000
+      ],
+      "stored_columns": [
+        0,
+        1
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 1001,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          24944
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "y-rot acc"
+        ]
+      }
+    },
+    {
+      "component": "z_angular_acceleration",
+      "job_id": "d4ef3f73af9049cda363f4af0bc3b2cb",
+      "manifest_sha256": "5931532d52f22dd90a2eeab5a12ee29f6c37dd93f13c137cf8c0bda3fbec8565",
+      "artifact_sha256": "61299ebd24dd70ac5804f3ab87871acf8f028d041a07f5dbdec6a6bc5b1abfd1",
+      "artifact_size_bytes": 56589,
+      "corpus_id": "result.jascott4427__PILLARS-LSDyna.Bolt_B_Explicit",
+      "compared_values": 2002,
+      "source_sha256": "f06bddc5ba9a6d1a3d184ec94764f7d0900d533ab0374b003d1bbd15bb01c1e6",
+      "source_nonzero_values": 2000,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        1100002,
+        1200000
+      ],
+      "stored_columns": [
+        0,
+        1
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 1001,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          24944
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "z-rot acc"
+        ]
+      }
+    },
+    {
+      "component": "x_rotation",
+      "job_id": "99fd53b41512499ab4b233cdb5f68749",
+      "manifest_sha256": "87fc327aa177d9045d7581d44ad7785f95534edfd7f78db296f890a59bb93a54",
+      "artifact_sha256": "4a53b268a66d5fc481cce4db1e837d259837123ed89fac602ab466e02150a347",
+      "artifact_size_bytes": 6836,
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+      "compared_values": 251,
+      "source_sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+      "source_nonzero_values": 250,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        22626
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 251,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          50006
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "x-rot"
+        ]
+      }
+    },
+    {
+      "component": "y_rotation",
+      "job_id": "c9cfb09a9022459c8d43b3dd4a79882a",
+      "manifest_sha256": "4a5af895d4cf7dc5156d65d5419d529bba90938baceba0cf93fa85bbd4d0d12f",
+      "artifact_sha256": "ea5e74749275df924d98eac270ddd680c2b20506ead9093e8eac97fc1bfff69c",
+      "artifact_size_bytes": 6860,
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+      "compared_values": 251,
+      "source_sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+      "source_nonzero_values": 250,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        22626
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 251,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          50006
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "y-rot"
+        ]
+      }
+    },
+    {
+      "component": "z_rotation",
+      "job_id": "a774ba94fcdc468884f931f28cc19666",
+      "manifest_sha256": "a147516e10acd2e5168e56a7b8de1074fd7e85ffcb2c89ea79f6254da8f42416",
+      "artifact_sha256": "4c7b5adf6d0dd762a703a13a1b5420909761c7afe7f0294b41c416746ea0020a",
+      "artifact_size_bytes": 7228,
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+      "compared_values": 251,
+      "source_sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+      "source_nonzero_values": 250,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        22626
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 251,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          50006
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "z-rot"
+        ]
+      }
+    },
+    {
+      "component": "x_angular_velocity",
+      "job_id": "c3ecfb8d46e541f78858dd68f4ea3ecb",
+      "manifest_sha256": "18c38d9f7f627f0e02c9ce7c9f1c0ad4c38cdc60be619d349a3329663a56cc19",
+      "artifact_sha256": "9dc72ccea6bbbfa5c9321d31fa82cdb1a4a2100747910aa3742892ef92ef4822",
+      "artifact_size_bytes": 6945,
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+      "compared_values": 251,
+      "source_sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+      "source_nonzero_values": 250,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        22626
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 251,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          50006
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "x-rot vel"
+        ]
+      }
+    },
+    {
+      "component": "y_angular_velocity",
+      "job_id": "5bff5ddec6164bf8844789192c8fef41",
+      "manifest_sha256": "a4668216d8a9ace4f471bf7812d86ab75a54e6aeb9519cef5b54f3bdb5199edb",
+      "artifact_sha256": "e8e07553f3218b73271bd15a7bfc8a4152d5ec476dd8e85addf366dfe2232a45",
+      "artifact_size_bytes": 7076,
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+      "compared_values": 251,
+      "source_sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+      "source_nonzero_values": 250,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        22626
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 251,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          50006
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "y-rot vel"
+        ]
+      }
+    },
+    {
+      "component": "z_angular_velocity",
+      "job_id": "b4db8757fe1846bfa5e864772bd33205",
+      "manifest_sha256": "d0b99e6432c8a936422f3af51a94f2e7a719db3ac55cf276a5a80ad46a09c298",
+      "artifact_sha256": "9c249bd33108017e5a51805d5449b1f304b19dcad9ae9e905630d56fe10dfbf9",
+      "artifact_size_bytes": 7383,
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+      "compared_values": 251,
+      "source_sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+      "source_nonzero_values": 250,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        22626
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 251,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          50006
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "z-rot vel"
+        ]
+      }
+    },
+    {
+      "component": "x_angular_acceleration",
+      "job_id": "217ac373f644497e9506e543104c40ec",
+      "manifest_sha256": "44297c6f4beeb8ee692d5fc40e560838aedb2c51996d840ebf950780669a123e",
+      "artifact_sha256": "f3933bfc82ed3898aa490cf8feda9d08d93efd1715970a5c9880a3b6b4842a39",
+      "artifact_size_bytes": 7310,
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+      "compared_values": 251,
+      "source_sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+      "source_nonzero_values": 250,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        22626
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 251,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          50006
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "x-rot acc"
+        ]
+      }
+    },
+    {
+      "component": "y_angular_acceleration",
+      "job_id": "842c9051c3734cdebaf8dbc85b9a5132",
+      "manifest_sha256": "c6e7d9710698375b2950bd059f4a1466b7dfd9366f8561e6736c2715d81a4f43",
+      "artifact_sha256": "d20f638fcfebfafe5072e787769a56edf469137d7fb55cbcfe60e9747ce61175",
+      "artifact_size_bytes": 7366,
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+      "compared_values": 251,
+      "source_sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+      "source_nonzero_values": 250,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        22626
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 251,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          50006
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "y-rot acc"
+        ]
+      }
+    },
+    {
+      "component": "z_angular_acceleration",
+      "job_id": "f50ec1e421994661a468baeaac2d4495",
+      "manifest_sha256": "3e5558290ad239f1a728756fbe4bf7922178821774d09934b3a94929aacda7bf",
+      "artifact_sha256": "50db5660e2e21a2b97b1583db88217aed0f6f095e8dd0292f80a5cc2523ab639",
+      "artifact_size_bytes": 7440,
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.drop",
+      "compared_values": 251,
+      "source_sha256": "f9803877c31fb478a938a15e3c2f68aae0d3ac182c9ca54efd70bd783c25f2ed",
+      "source_nonzero_values": 250,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        22626
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 251,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          50006
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "z-rot acc"
+        ]
+      }
+    },
+    {
+      "component": "x_rotation",
+      "job_id": "c5c33767a43e40cabe3ba20a898c619f",
+      "manifest_sha256": "3719efef5c601521cb6a7d4701ff900092b8c77fd78532bec94a9c7eb004269f",
+      "artifact_sha256": "24556fef3b2e7da94a29b160a106e857bbae585ecf543e0aecec181eca6f83eb",
+      "artifact_size_bytes": 7023,
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+      "compared_values": 251,
+      "source_sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+      "source_nonzero_values": 250,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        22626
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 251,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          50006
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "x-rot"
+        ]
+      }
+    },
+    {
+      "component": "y_rotation",
+      "job_id": "7d964cadc01a411fb30e928a1fae1de2",
+      "manifest_sha256": "d608825f8f83c6310c17912dd1c7b1d82490d85095d6ee7b54bc81933d966b81",
+      "artifact_sha256": "9b37a6260adc89ce0b1bfcba00e1033b102b65d8b785edb7c55aeb0815f7cd0b",
+      "artifact_size_bytes": 7315,
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+      "compared_values": 251,
+      "source_sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+      "source_nonzero_values": 250,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        22626
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 251,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          50006
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "y-rot"
+        ]
+      }
+    },
+    {
+      "component": "z_rotation",
+      "job_id": "48b2f92fdddf47ef93676e015e7c7d83",
+      "manifest_sha256": "40d722ffa6a95c1f24f6276ecd8d140194213c774c198cf87cac5b7a76e77894",
+      "artifact_sha256": "84f4e1debccd924a003670a8fd2253951896059d69bdbd8f614c1c7b6fb7e8cd",
+      "artifact_size_bytes": 7352,
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+      "compared_values": 251,
+      "source_sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+      "source_nonzero_values": 250,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        22626
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 251,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          50006
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "z-rot"
+        ]
+      }
+    },
+    {
+      "component": "x_angular_velocity",
+      "job_id": "e916d474249d439e8c4b7134174b9042",
+      "manifest_sha256": "86c0ff9f27e8246783bec8b09bbc54268e11bf44cf9d796819996d199eaf26df",
+      "artifact_sha256": "c7d22c52d831c452b78d81f81081cff8aea381f82cc2cb11dff860ce07348831",
+      "artifact_size_bytes": 7186,
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+      "compared_values": 251,
+      "source_sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+      "source_nonzero_values": 250,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        22626
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 251,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          50006
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "x-rot vel"
+        ]
+      }
+    },
+    {
+      "component": "y_angular_velocity",
+      "job_id": "e1d86b07c9204c9aad1ae284e9d6359a",
+      "manifest_sha256": "af96bd0675dfdfbaf63ee070a802c2a738fde0cd7d79e8a1ab7274dd8f35ff87",
+      "artifact_sha256": "5247c4baef18175c78f175c73911d6fe069401b2f05f7263953a4c6639c0343b",
+      "artifact_size_bytes": 7390,
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+      "compared_values": 251,
+      "source_sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+      "source_nonzero_values": 250,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        22626
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 251,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          50006
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "y-rot vel"
+        ]
+      }
+    },
+    {
+      "component": "z_angular_velocity",
+      "job_id": "4b59d0ad15364939bc60205dba0f1418",
+      "manifest_sha256": "882bb84983735d8952344ff45645849b36473cb0b4d894309368302064771dc7",
+      "artifact_sha256": "0bc8c89c122889ea4438c7a36763f4edbfee7ab06d956417e83ff01d4acca513",
+      "artifact_size_bytes": 7464,
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+      "compared_values": 251,
+      "source_sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+      "source_nonzero_values": 250,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        22626
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 251,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          50006
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "z-rot vel"
+        ]
+      }
+    },
+    {
+      "component": "x_angular_acceleration",
+      "job_id": "d6d5cb4287f54abfac34b39e5e10401c",
+      "manifest_sha256": "e9da6a9b391ee1b1c899ded8a21d40d29cb5db8b5c07f45d2c3bb13171eb68c1",
+      "artifact_sha256": "279416abca27008f3e6f1185542a1b37773ad1d584a5d5249179a9ee6d8c1c13",
+      "artifact_size_bytes": 7368,
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+      "compared_values": 251,
+      "source_sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+      "source_nonzero_values": 250,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        22626
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 251,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          50006
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "x-rot acc"
+        ]
+      }
+    },
+    {
+      "component": "y_angular_acceleration",
+      "job_id": "f25e6b70a73b4a36bdd16372250d6df1",
+      "manifest_sha256": "c47ded3c6e26fc99b9b81c7d8ebdb516eed7af30ceac1893d326b4a2f4a769fa",
+      "artifact_sha256": "5f8f00d81273d4322de79fbb898bdd42fb6b438a54cd1b7849e994523e1e5dd7",
+      "artifact_size_bytes": 7428,
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+      "compared_values": 251,
+      "source_sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+      "source_nonzero_values": 250,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        22626
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 251,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          50006
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "y-rot acc"
+        ]
+      }
+    },
+    {
+      "component": "z_angular_acceleration",
+      "job_id": "b8ae83bb30cd418aa4229c7456337d4f",
+      "manifest_sha256": "27be5aa498ea2d374089991b8b818ae3ca741d8399a05b2de65d0324c7afffc5",
+      "artifact_sha256": "a48ce32a65a260959510d31288c8c10761be4ab9856170d630ce4f215e98a22b",
+      "artifact_size_bytes": 7430,
+      "corpus_id": "result.pranavduraisamy__helmet-fit-bayes-opt.bo-runs.run0.pendulum",
+      "compared_values": 251,
+      "source_sha256": "88ae224d013ce528765b2054a745b6d276e845f54272726506cb9e5a1e839d4d",
+      "source_nonzero_values": 250,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        22626
+      ],
+      "stored_columns": [
+        0
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 251,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          50006
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "z-rot acc"
+        ]
+      }
+    },
+    {
+      "component": "x_rotation",
+      "job_id": "fb5f2f3a1f984e3aa8d4548a8a475842",
+      "manifest_sha256": "0f90d5b3717e63fdad37f1c469942ec88cf79b82ab107f0ff9917e2f0de55d8e",
+      "artifact_sha256": "b431a4973e7438d265719a511d989f7f5ba86bd886319f593f257303e9d5d74c",
+      "artifact_size_bytes": 279855,
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+      "compared_values": 14049,
+      "source_sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        2,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "stored_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 669,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          669
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "x-rot"
+        ]
+      }
+    },
+    {
+      "component": "y_rotation",
+      "job_id": "22a29671c0e54b7cad995ecc01209377",
+      "manifest_sha256": "23aa50824bb40a6a79d1f26bad8c5f23f59580062c251a04aa3aa2f7eb9e365c",
+      "artifact_sha256": "7dd9083a82da9d90771810fef714f088219fbc3252f5abf45cb5699ed8f74f90",
+      "artifact_size_bytes": 279855,
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+      "compared_values": 14049,
+      "source_sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        2,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "stored_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 669,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          669
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "y-rot"
+        ]
+      }
+    },
+    {
+      "component": "z_rotation",
+      "job_id": "882d717e4b514c57b574074135d616e6",
+      "manifest_sha256": "2d186c42a9f0de5f86a27c1de6e9fb53b11b45529c65369fc8b37f5588a30405",
+      "artifact_sha256": "3ed812e8d2ae8407167065da3c74f73d771a296b660de57f9b1447b87e3dcef1",
+      "artifact_size_bytes": 279855,
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+      "compared_values": 14049,
+      "source_sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        2,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "stored_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 669,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          669
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "z-rot"
+        ]
+      }
+    },
+    {
+      "component": "x_angular_velocity",
+      "job_id": "96bc19a3b170489984a2a968387a6d3e",
+      "manifest_sha256": "85b6b710473e89fd31671b95ca49e5adcc404080d7cf1a27cebb7ff5926a0211",
+      "artifact_sha256": "3fe7ea0f09a9247b77a28d0eea9ce631323f5c6aea69c21f8fc0950464e05a5f",
+      "artifact_size_bytes": 279863,
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+      "compared_values": 14049,
+      "source_sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        2,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "stored_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 669,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          669
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "x-rot vel"
+        ]
+      }
+    },
+    {
+      "component": "y_angular_velocity",
+      "job_id": "ca0155978c05490585877345729d593d",
+      "manifest_sha256": "b4f3149ef890d3da7bd32c680cb8bf9be0cc7cefbdf1d31584907fb4dfde703c",
+      "artifact_sha256": "b3b5b9c425974087c62be3ff010adac1495875dd8008bdf05bc1f0ae0cfc138e",
+      "artifact_size_bytes": 279863,
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+      "compared_values": 14049,
+      "source_sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        2,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "stored_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 669,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          669
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "y-rot vel"
+        ]
+      }
+    },
+    {
+      "component": "z_angular_velocity",
+      "job_id": "5082f5be247d4f19914b1165446602b0",
+      "manifest_sha256": "14a37b5c44c5748e9483ce09eee210b9da6f34a86226fb479a3ab6a3a395342d",
+      "artifact_sha256": "7f11bff4f71543d57bd177d94786cd70fd7f19873b8e2823925a79e599d35eb3",
+      "artifact_size_bytes": 279863,
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+      "compared_values": 14049,
+      "source_sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        2,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "stored_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 669,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          669
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "z-rot vel"
+        ]
+      }
+    },
+    {
+      "component": "x_angular_acceleration",
+      "job_id": "5e3accd54d6f4e9e9543ae5bd6f3cbbb",
+      "manifest_sha256": "62f360cb91037e63021d7f9ccc1281f7257c21cee8362ce4197a933923055a87",
+      "artifact_sha256": "ae27a29ba355dbf7b5b56fe70decc7349b06f5c966fc4f3daddbb4bc03831be4",
+      "artifact_size_bytes": 279867,
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+      "compared_values": 14049,
+      "source_sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        2,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "stored_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 669,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          669
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "x-rot acc"
+        ]
+      }
+    },
+    {
+      "component": "y_angular_acceleration",
+      "job_id": "91c5d9e29062472ea45acb6d67bae9dd",
+      "manifest_sha256": "a46cf1d4c9d774b03c8536c25a3780757071a72a02a6d32f130e0f4e420d61e8",
+      "artifact_sha256": "59d6a22e752e37e687226198af380ed43fd6076203dd3d3b8d58810c5194e2aa",
+      "artifact_size_bytes": 279867,
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+      "compared_values": 14049,
+      "source_sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        2,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "stored_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 669,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          669
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "y-rot acc"
+        ]
+      }
+    },
+    {
+      "component": "z_angular_acceleration",
+      "job_id": "3aeb72016a454238b6e12eff780920cd",
+      "manifest_sha256": "0015fa089231f49c7b8fe98e3489d2a4b6b2dda32a3ba96e39a4af1fa75c3ed0",
+      "artifact_sha256": "8b61eba609805fe6bc1a0fabedc641498e9d1a447ced096ba049f421d1041e2a",
+      "artifact_size_bytes": 279867,
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.03_mat_CS_artificial",
+      "compared_values": 14049,
+      "source_sha256": "01f54b86b710e58b0f42fe8b984f1192b5fb14fca5594022152b17fbcd3eb6ee",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        2,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "stored_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 669,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          669
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "z-rot acc"
+        ]
+      }
+    },
+    {
+      "component": "x_rotation",
+      "job_id": "83870cb16b674df5a0268c884b4a2ba8",
+      "manifest_sha256": "8dbff8e11baa8ad46beb1c2925329ba93fafea43957417ed3eb935b010d534e6",
+      "artifact_sha256": "92d322523b00d5dd12d4d8e8e9c38bc435b50b2880f74cae546d75e5493a73d1",
+      "artifact_size_bytes": 180177,
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+      "compared_values": 9009,
+      "source_sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        2,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "stored_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 429,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          429
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "x-rot"
+        ]
+      }
+    },
+    {
+      "component": "y_rotation",
+      "job_id": "af4c79b133124f068f926f1b67e33666",
+      "manifest_sha256": "7497a572c86d438b9f20ee285288bfe15ecd3ae2b411fe8942690457c37562e0",
+      "artifact_sha256": "29fd0752c208ffc54601914a7e37534ddfd1b8cd0939b75d4a0c565de54f36d6",
+      "artifact_size_bytes": 180177,
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+      "compared_values": 9009,
+      "source_sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        2,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "stored_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 429,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          429
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "y-rot"
+        ]
+      }
+    },
+    {
+      "component": "z_rotation",
+      "job_id": "508406677f3649afac071d4108da0a50",
+      "manifest_sha256": "13e2f1d6d2fb65d7dc4af81d99fd0cc9b7f861c47c1efb7f42906def7ac5a7b7",
+      "artifact_sha256": "f47261b422bce8c29226a5db96bdeb44030e25d365cdce51d9c1ae6aee869ea4",
+      "artifact_size_bytes": 180177,
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+      "compared_values": 9009,
+      "source_sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        2,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "stored_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 429,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          429
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "z-rot"
+        ]
+      }
+    },
+    {
+      "component": "x_angular_velocity",
+      "job_id": "74f9bd969b25417cbb90ee6ec373ce46",
+      "manifest_sha256": "b497a86ed22a677b71ac52ef2a727a0c05a536fb55d7ae96950b8f6011d0b977",
+      "artifact_sha256": "a6a3ffca8d7c5034df7b3ac48c13148ebacc800a5f322519be97476ea4a3ad12",
+      "artifact_size_bytes": 180185,
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+      "compared_values": 9009,
+      "source_sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        2,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "stored_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 429,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          429
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "x-rot vel"
+        ]
+      }
+    },
+    {
+      "component": "y_angular_velocity",
+      "job_id": "7ffc719b3a664b938c22756a419d860b",
+      "manifest_sha256": "d4d7da9b83e57489897a8699be2018f7daad62de2292d3f798421ca0aba54581",
+      "artifact_sha256": "94b3a1cc1c9ce047403b1a350e39b841b0c5098e96c982a450710f1e35f3f50b",
+      "artifact_size_bytes": 180185,
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+      "compared_values": 9009,
+      "source_sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        2,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "stored_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 429,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          429
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "y-rot vel"
+        ]
+      }
+    },
+    {
+      "component": "z_angular_velocity",
+      "job_id": "849d5c0fd74345c699f4906e4f73f4de",
+      "manifest_sha256": "10c09bf410bb473fe2d883e463ab353d92b1ac2cc27f06b150c2ddf75537e8b7",
+      "artifact_sha256": "71d975455db6de3c0324fb0cc84ea98db3483b6e168aee155577da10212aa7ad",
+      "artifact_size_bytes": 180185,
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+      "compared_values": 9009,
+      "source_sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        2,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "stored_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 429,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          429
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "z-rot vel"
+        ]
+      }
+    },
+    {
+      "component": "x_angular_acceleration",
+      "job_id": "2f8d2d6c215a4fecb9cd59ca7633cbcc",
+      "manifest_sha256": "1e820ae21737e5cf97adcaf10ee2830ef2ebdf28956d63c182356fed4e9f6260",
+      "artifact_sha256": "779d88ae52ced43bbc0bfe2b364162a33decb7ed0f30359d46bda1ee666aba7f",
+      "artifact_size_bytes": 180189,
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+      "compared_values": 9009,
+      "source_sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        2,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "stored_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 429,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          429
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "x-rot acc"
+        ]
+      }
+    },
+    {
+      "component": "y_angular_acceleration",
+      "job_id": "da3e7b77f2a04ce2bd4e1145cf4b79cd",
+      "manifest_sha256": "7d7698723aa971a62a1f000da5c9439fde323b63fbb8ad72bb34c3f1c1c7dbf2",
+      "artifact_sha256": "34db0e031be556db35cf2ed7714ebaf104dcc7cf5d269adb1398b4f3bd64c169",
+      "artifact_size_bytes": 180189,
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+      "compared_values": 9009,
+      "source_sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        2,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "stored_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 429,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          429
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "y-rot acc"
+        ]
+      }
+    },
+    {
+      "component": "z_angular_acceleration",
+      "job_id": "b889b97e2949440dbc4d6ccecef76d0a",
+      "manifest_sha256": "3229f31a86071a724e2792c3f0212c53b1a3e76f3179d2cf50e693da8834ab38",
+      "artifact_sha256": "cb5df89224c2336fb24b865d9f279292f0839a693f7496154228ef5d3404883e",
+      "artifact_size_bytes": 180189,
+      "corpus_id": "result.zenodo__18598355.FEMU_Taylor.21_mat_JC_real",
+      "compared_values": 9009,
+      "source_sha256": "01ce2badc83c4f799f3e35d8bffa55cf936334059caffb34967c37cf4470a562",
+      "source_nonzero_values": 0,
+      "exact": true,
+      "units": "declared_source_quantity",
+      "time_units": "declared_source_time",
+      "stored_ids": [
+        2,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "stored_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "entity_metadata": {
+        "scope": "per_node",
+        "id_source": "printed nodal point ID",
+        "column_order": "first translation table",
+        "frame": "as written; no transform",
+        "rotation_tables_validated": 429,
+        "rotation_exported": true,
+        "validity": "raw_unmasked",
+        "alive_mask_available": false,
+        "deletion_validity": "unknown",
+        "solver_step_range": [
+          1,
+          429
+        ]
+      },
+      "source_column_names": {
+        "time": [
+          "at time"
+        ],
+        "id": [
+          "nodal point"
+        ],
+        "value": [
+          "z-rot acc"
+        ]
+      }
+    }
+  ],
+  "local_regression_context_origin": "Historical context from the prior 26dc4ea selection. No new regression or review claim in this capture.",
+  "report": "report.md",
+  "report_sha256_lf": "5546f6a60b485c44dbc5eedf2095a620b30b2f4fd6630d34fb5559e686789492"
+}

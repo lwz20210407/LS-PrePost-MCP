@@ -15,7 +15,14 @@ EXEC = 10615
 MENU = ["Misc.", "Launch Macro Interface"]
 
 
-def private_worker(argv):
+def private_worker(argv, *, workflow="macro_panel"):
+    # Fixed imports only. Command-line data is passed as argv, never as Python.
+    if workflow == "macro_panel":
+        entry = "import sys; from examples.workflows.macro_panel import main; main(sys.argv[2:], sys.argv[1])"
+    elif workflow == "shell_component_macro":
+        entry = "import sys; from examples.workflows.shell_component_macro import main; main(sys.argv[2:], sys.argv[1])"
+    else:
+        raise ValueError("Unknown private desktop workflow")
     if os.name != "nt":
         raise RuntimeError("Native Macro/Exec requires Windows")
     from ls_prepost_mcp.engine.desktop import private_desktop
@@ -27,7 +34,7 @@ def private_worker(argv):
             sys.executable,
             "-B",
             "-c",
-            "import sys; from examples.workflows.macro_panel import main; main(sys.argv[2:], sys.argv[1])",
+            entry,
             desktop,
             *argv,
         ]

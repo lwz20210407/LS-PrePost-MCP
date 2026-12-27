@@ -1,0 +1,35 @@
+schema_version: 1
+id: contact_check_parts
+name: 原生 Contact Check 实体部件对实体部件
+task_id: P06
+channel: cfile
+template: template.cfile
+description: 在平铺的单接触实体模型中检查 AUTOMATIC_SURFACE_TO_SURFACE。显式指定 slave_part 和 master_part，读取穿透计数，有穿透时另启串行作业导出节点向量。使用模型坐标，不修复。
+parameters:
+  type: object
+  additionalProperties: false
+  properties:
+    slave_part: {type: integer, minimum: 1, maximum: 2000000000}
+    master_part: {type: integer, minimum: 1, maximum: 2000000000}
+  required: [slave_part, master_part]
+outputs: []
+expected_counts: {states: 1}
+versions_verified: [4.10.0.1, 4.11.0.1, 4.12.0.1, 4.13.0.1, 4.14.0.1]
+execution_modes:
+  c_nographics:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+      4.14.0.1: verified
+    evidence: docs/decisions/evidence/p06-contact-recipes/report.md
+  runc:
+    status: unverified
+    evidence: tests/test_contact_check_recipe.py
+l2_case: tests/test_contact_check_recipe.py::test_contact_check_native[parts]
+requires_model: true
+contexts: [batch]
+tags: [contact, check, penetration, parts, 初始穿透, 接触检查, 实体部件对实体部件]
+input_kind: keyword

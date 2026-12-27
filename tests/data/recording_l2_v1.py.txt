@@ -1,0 +1,24 @@
+"""Review the template and inputs before explicitly enabling native replay."""
+import hashlib
+import os
+from pathlib import Path
+
+import pytest
+
+from ls_prepost_mcp.config import Settings
+from ls_prepost_mcp.core.contracts import JobResult
+from ls_prepost_mcp.service import Service
+
+
+@pytest.mark.native
+def test_recorded_recipe():
+    here = Path(__file__).parent
+    recipe = here / "recipe.yaml"
+    digest = hashlib.sha256(recipe.read_bytes() + b"\0" + (here / "template.cfile").read_bytes()).hexdigest()
+    if os.getenv("LSPP_REVIEWED_RECORDING_SHA256") != digest:
+        pytest.skip("Review recipe and cfile together before explicitly enabling this digest")
+    service = Service(Settings.from_env())
+    result = JobResult.model_validate(service.run_recipe(str(recipe), model=os.environ["LSPP_RECORDING_MODEL"]))
+    assert result.status == "succeeded", result.error
+    assert not result.data["native_echo"]["errors"]
+    # Add independent domain assertions for each parameter set before claiming L2 evidence.

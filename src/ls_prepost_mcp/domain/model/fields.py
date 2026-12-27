@@ -164,12 +164,12 @@ def format_value(value: object, width: int, kind: str = "auto", symmetric: bool 
     if not math.isfinite(number):
         raise FieldError("Non-finite values cannot be written")
     shortest = repr(number)
+    # Reserve the sign column even for an exact spelling. Otherwise a positive
+    # coordinate can fit exactly while its negative has to round one digit sooner.
+    limit = width - 1 if symmetric and not shortest.startswith("-") else width
     for candidate in (shortest, _compact(shortest)):
-        if len(candidate) <= width:
+        if len(candidate) <= limit:
             return candidate, True
-    # With ``symmetric`` (coordinates) a rounded value keeps a column for the sign whatever its
-    # sign, so v and -v get the same digits (otherwise a positive value keeps one digit more and
-    # mirror pairs come out unequal); other fields use the full width.
     sign = "-" if number < 0 else ""
     room = width - 1 if symmetric or sign else width
     for precision in range(room, 0, -1):

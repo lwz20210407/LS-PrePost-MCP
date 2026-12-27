@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "purpose": "Historical G03 and P12 checks only",
+  "native_executed": false,
+  "solver_executed": false,
+  "observations_sha256_lf": "9dacde4b9be592f0d5d317311f4c74071b1f53481caf71cbfe0d8631f48779e4",
+  "observations_source": {
+    "measured_files": 1049,
+    "git_blob_exact": 2,
+    "git_lf_to_crlf_only": 1047
+  },
+  "rank_source": {
+    "actual_git_head": "96193f8e751803798e18cda395880a4608af084b",
+    "working_tree_dirty": true,
+    "measured_tree": "3083d224fe60269341f7f9a154371a4394cfb382",
+    "git_diff_sha256": "be55a46faa1d56146e5c041172ecc1fde757a8b0c23f94292064be3e5897423f",
+    "source_snapshot_sha256": "54571abf6a432f7588517c99ec241d75e1759c25248e9bf58fa7ec67cb57bef3",
+    "measured_files": 1050,
+    "git_blob_exact": 3,
+    "git_lf_to_crlf_only": 1047,
+    "added_sha256_lf": {
+      "examples/workflows/joint_constraint_rank.py": "359227f9f37a1e3120e7e995e29d1d01aa941b22893e92a93e0f1cc7a86655a3",
+      "tests/test_joint_constraint_rank.py": "263ad7500c96eadcdc777622d4f5a4c00ecd65f09ffa6b7e036716d4e75ae0c7"
+    },
+    "local_capture_driver_sha256_lf": "e04a31ee5de5bfc4b69ae4944885e6b30bc93a7cee2ba54b14fe6a2bfcdbff23",
+    "local_auditor_sha256_lf": "a6f586550c1beb84a12f062383653007ca08551c4ee668089e78cf79cea34d7c"
+  },
+  "interrupted_case": "silverado",
+  "restarted_cases": [
+    "silverado",
+    "yaris"
+  ],
+  "cases": {
+    "econoline": {
+      "source_sha256": "c499aaece505203ea0895ca21044fd9c52e139e8033d78164aa92987354a56de",
+      "profile": "compact",
+      "excluded_checked": {
+        "same_body": 2
+      },
+      "joint_errors": {
+        "joint_side_split": 2
+      },
+      "joint_warnings": {
+        "joint_same_body": 2,
+        "universal_axes_not_perpendicular": 4,
+        "joint_overconstrained": 4
+      },
+      "unverified": 0,
+      "not_checked": 0,
+      "tolerances": {
+        "strict": 1e-08,
+        "loose": 0.001
+      },
+      "check_model_ok": false,
+      "check_model_complete": true,
+      "model_errors": {
+        "joint_side_split": 2
+      },
+      "checked": 58,
+      "summary_count": 50,
+      "local_only_count": 8,
+      "warnings_in_full_joint_report": 10,
+      "warnings_compared_to_mcp": 10,
+      "local_rank_result_sha256": "86fb40b14571f083c28516453d2a46275d93bc84c1019d8c849e94e48cd8c9fb",
+      "evaluated_groups": 26,
+      "sensitive_groups": 0,
+      "aggregate_sha256": "ad99e9e44540d2a6cbe4d0a2e4a5ac0fc752879b2c5e34f80db43c9e56e7f1a3",
+      "all_groups_match_independent_ranks": true
+    },
+    "silverado": {
+      "source_sha256": "efdda40322a75e7d8bbb462f734644f7878b11778ad28146635b381b9e9f6597",
+      "profile": "full",
+      "excluded_checked": {
+        "single": 40
+      },
+      "joint_errors": {},
+      "joint_warnings": {},
+      "unverified": 0,
+      "not_checked": 0,
+      "tolerances": {
+        "strict": 1e-08,
+        "loose": 0.001
+      },
+      "check_model_ok": false,
+      "check_model_complete": true,
+      "model_errors": {
+        "dangling_references": 2
+      },
+      "checked": 40,
+      "summary_count": 40,
+      "local_only_count": 0,
+      "warnings_in_full_joint_report": 0,
+      "warnings_compared_to_mcp": 0,
+      "local_rank_result_sha256": "efdacbdb1b81665006c3ca3b392fb8b9c25e97ab2b626300626a9d2cb2a7f5cb",
+      "evaluated_groups": 0,
+      "sensitive_groups": 0,
+      "aggregate_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "all_groups_match_independent_ranks": true
+    },
+    "yaris": {
+      "source_sha256": "9eb0bda9a3299a6d07d2f19f8291e05cc7bb5b05d62c718897adc0ce9619f400",
+      "profile": "compact",
+      "excluded_checked": {
+        "single": 42
+      },
+      "joint_errors": {},
+      "joint_warnings": {},
+      "unverified": 0,
+      "not_checked": 0,
+      "tolerances": {
+        "strict": 1e-08,
+        "loose": 0.001
+      },
+      "check_model_ok": true,
+      "check_model_complete": true,
+      "model_errors": {},
+      "checked": 44,
+      "summary_count": 44,
+      "local_only_count": 0,
+      "warnings_in_full_joint_report": 0,
+      "warnings_compared_to_mcp": 0,
+      "local_rank_result_sha256": "33fb80cca2e831619cb2e7988481b09a7edba7ec5ca853cbee678654af2d96b4",
+      "evaluated_groups": 1,
+      "sensitive_groups": 0,
+      "aggregate_sha256": "7918df19f30e5d6b255d35a3ead87e3aab07339c88c16f29e45a8248fc6e35da",
+      "all_groups_match_independent_ranks": true
+    }
+  }
+}

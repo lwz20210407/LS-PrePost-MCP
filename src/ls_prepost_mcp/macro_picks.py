@@ -7,7 +7,12 @@ from .core.contracts import JobResult, Selector
 from .native_macros import NAME
 
 
-def check_model(path, model, *, staged=False):
+def check_model(service, path, model, *, staged=False):
+    if model.get("source_kind") == "d3plot":
+        from .result_macro_picks import check_family
+
+        check_family(service, path, model, staged=staged)
+        return
     if not staged and str(path) != model["path"]:
         raise ValueError("Macro picks require the same keyword model path used by query_entities")
     with path.open("rb") as source:
@@ -23,28 +28,37 @@ def _receipt(jobs, job_id):
         record = jobs.get(job_id)
         result = JobResult.model_validate(record["result"])
         params = record["parameters"]
-        model, = record["inputs"]
-        source = model["path"]
-        digest = model["sha256"]
+        source = params["path"]
+        source_kind = params["source_kind"]
         selector = Selector.model_validate(params["selector"])
+        if source_kind == "d3plot":
+            from .result_macro_picks import result_identity
+
+            model = result_identity(record, result, selector)
+        else:
+            entry, = record["inputs"]
+            digest = entry["sha256"]
+            if not (source_kind == "keyword" and entry["path"] == source and isinstance(source, str)
+                    and isinstance(digest, str) and re.fullmatch("[a-f0-9]{64}", digest)
+                    and result.status == "succeeded" and result.backend == "keyword-engine"
+                    and not result.warnings
+                    and {c.name for c in result.checks if c.status == "passed"} >=
+                    {"input_bytes_unchanged", "requested_properties"}):
+                raise ValueError("Macro picks require a successful checked keyword query_entities job")
+            model = dict(path=source, sha256=digest)
     except (KeyError, OSError, TypeError, ValueError) as exc:
-        raise ValueError("Expected a query_entities job on one flat keyword model") from exc
+        raise ValueError("Expected a query_entities job on one flat keyword model or d3plot family") from exc
     if not (record.get("action") == result.operation == "query_entities"
             and record.get("job_id") == result.job_id == job_id
-            and record.get("status") == result.status == "succeeded"
-            and result.backend == "keyword-engine" and not result.warnings and result.error is None
-            and params.get("path") == source and isinstance(source, str)
-            and isinstance(digest, str) and re.fullmatch("[a-f0-9]{64}", digest)
-            and {c.name for c in result.checks if c.status == "passed"} >=
-            {"input_bytes_unchanged", "requested_properties"}):
-        raise ValueError("Macro picks require a successful checked keyword query_entities job")
+            and record.get("status") == result.status and result.error is None):
+        raise ValueError("Macro picks require a checked query_entities job")
     data = result.data
-    if not (params.get("source_kind") == data.get("source_kind") == "keyword"
+    if not (source_kind == data.get("source_kind")
             and data.get("configuration") == selector.configuration == "reference"
             and data.get("validity") == selector.validity == "all"
             and params.get("state") is data.get("state") is selector.state is None
-            and params.get("quantity") is None and data.get("read_only") is True):
-        raise ValueError("Macro picks require reference keyword entities")
+            and params.get("quantity") is params.get("stored_point") is None and data.get("read_only") is True):
+        raise ValueError("Macro picks require reference geometry with no state or field")
     rows = data.get("entities")
     if not (type(data.get("count")) is int and data["count"] == 1 and isinstance(rows, list)
             and len(rows) == 1 and isinstance(rows[0], dict)):
@@ -54,7 +68,7 @@ def _receipt(jobs, job_id):
     if not (kind in {"node", "part", "shell", "solid"} and data.get("entity_type") == rows[0].get("entity_type") == kind
             and type(uid) is int and 1 <= uid <= 2_000_000_000):
         raise ValueError("Invalid macro pick entity identity")
-    return dict(path=source, sha256=digest), selector, dict(job_id=job_id, entity_type=kind, entity_id=uid)
+    return model, selector, dict(job_id=job_id, entity_type=kind, entity_id=uid), result
 
 
 def bind_jobs(service, jobs, parameters):
@@ -64,16 +78,20 @@ def bind_jobs(service, jobs, parameters):
 
     if not isinstance(jobs, dict) or not 1 <= len(jobs) <= 100:
         raise ValueError("Expected 1 to 100 named macro pick jobs")
-    model, picks, selectors = None, {}, {}
+    model, picks, selectors, receipts = None, {}, {}, {}
     for name, job_id in jobs.items():
         if not isinstance(name, str) or not re.fullmatch(NAME, name) or name in parameters:
             raise ValueError("Macro pick names must be valid and separate from literal parameters")
-        identity, selectors[name], picks[name] = _receipt(service.jobs, job_id)
+        identity, selectors[name], picks[name], receipts[name] = _receipt(service.jobs, job_id)
         if model is not None and model != identity:
-            raise ValueError("All macro picks must use the same keyword model and revision")
+            raise ValueError("All macro picks must use the same keyword model or d3plot family and revision")
         model = identity
+    if model.get("source_kind") == "d3plot":
+        from .result_macro_picks import recheck
+
+        return recheck(service, model, selectors, picks, receipts)
     path = service.settings.input_path(model["path"])
-    check_model(path, model)
+    check_model(service, path, model)
     service.settings.check_keyword_includes(path)
     deck = KeywordDeck.load(path)
     if deck.includes or len(deck.files) != 1 or hashlib.sha256(deck.main.original).hexdigest() != model["sha256"]:
@@ -81,7 +99,7 @@ def bind_jobs(service, jobs, parameters):
     for name, selector in selectors.items():
         if resolve(deck, selector).tolist() != [picks[name]["entity_id"]]:
             raise ValueError("Macro pick Selector no longer identifies the recorded entity: " + name)
-    check_model(path, model)
+    check_model(service, path, model)
     return dict(model=model, picks=picks)
 
 

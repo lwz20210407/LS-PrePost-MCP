@@ -21,10 +21,10 @@ def test_current_named_native_evidence_binds_recorded_product_and_test_lf():
     assert evidence["current_source_snapshot"]["before_after_equal"] is True
     assert evidence["historical_counts_added_to_current"] is False
     revision = evidence["actual_capture_revision"]
-    assert revision == "416606b28ef3892ebc00dad7c7cb814077178f52"
+    assert revision == "96193f8e751803798e18cda395880a4608af084b"
     snapshot = evidence["current_source_snapshot"]
-    assert snapshot["file_count"] == 923
-    assert snapshot["sha256"] == "ba45c443e8e8ec36b676b7aa91ea3e40841928330bac2a2bd6c92b2047701856"
+    assert snapshot["file_count"] == 1049
+    assert snapshot["sha256"] == "ed08ff321a57eb7c93a89650eaaa1a4977bca536499a5934aacf1e2fb02b2327"
     assert snapshot["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
     tracked = subprocess.check_output(["git", "ls-tree", "-r", revision], cwd=ROOT, text=True, timeout=15)
     blobs = {path: meta.split()[-1] for meta, path in (row.split("\t", 1) for row in tracked.splitlines())}
@@ -114,23 +114,43 @@ def test_new_spcforc_capture_preserves_the_original_profile_and_job_provenance()
         for key in ("batch", "profile", "ordinal", "component", "kind", "host_status", "cpp_count",
                     "printed_node_ids", "corpus_id", "controls", "exact_native_points", "host_error"):
             assert current_case.get(key) == prior_case.get(key)
-    link = data["superseded_native_capture"]
+    desktop = read_historical_ascii_evidence(ROOT, "spcforc_native_before_96193f8")
+    assert desktop["actual_capture_revision"] == "416606b28ef3892ebc00dad7c7cb814077178f52"
+    assert desktop["current_source_snapshot"]["file_count"] == 923
+    assert desktop["current_source_snapshot"]["sha256"] == "ba45c443e8e8ec36b676b7aa91ea3e40841928330bac2a2bd6c92b2047701856"
+    link = desktop["superseded_native_capture"]
     assert link["path"] == "docs/decisions/evidence/q06-commands-refresh/spcforc-native/evidence.json"
     assert link["sha256_lf"] == "4792c901775f2553aafeb68cfd45517b6c4f243a0810868fd9266309eb793544"
     for key in ("profile_observations", "public_sources", "tolerances", "historical_test_evidence",
                 "current_host_outcomes", "named_component_mapping", "admission", "owned_reproduction_assets"):
-        assert data[key] == retired[key]
+        assert desktop[key] == retired[key]
     for field in ("test_source_identity", "supporting_source_identity"):
-        assert {s["path"]: s["sha256_lf"] for s in data[field]} == {s["path"]: s["sha256_lf"] for s in retired[field]}
+        assert {s["path"]: s["sha256_lf"] for s in desktop[field]} == {s["path"]: s["sha256_lf"] for s in retired[field]}
     before = {s["path"]: s["sha256_lf"] for s in retired["product_source_identity"]}
-    now = {s["path"]: s["sha256_lf"] for s in data["product_source_identity"]}
+    now = {s["path"]: s["sha256_lf"] for s in desktop["product_source_identity"]}
     assert before.keys() == now.keys()
     assert {path for path in now if now[path] != before[path]} == {"src/ls_prepost_mcp/engine/batch.py", "src/ls_prepost_mcp/engine/jobs.py", "src/ls_prepost_mcp/engine/windows_job.py", "src/ls_prepost_mcp/runner.py"}
-    for current_case, prior_case in zip(data["current_cases"], retired["current_cases"], strict=True):
+    for current_case, prior_case in zip(desktop["current_cases"], retired["current_cases"], strict=True):
         for key in ("batch", "profile", "ordinal", "component", "kind", "host_status", "cpp_count",
                     "printed_node_ids", "corpus_id", "controls", "exact_native_points", "host_error"):
             assert current_case.get(key) == prior_case.get(key)
-    for newer, prior in ((data, retired), (retired, last), (last, previous), (previous, old)):
+    link = data["superseded_native_capture"]
+    assert link["path"] == "docs/decisions/evidence/q06-desktop-batch-refresh/spcforc-native/evidence.json"
+    assert link["sha256_lf"] == "08d291a76637e07b1ad6f19bc7c368ee4566512d0409478e85ea590b468aa89d"
+    for key in ("profile_observations", "public_sources", "tolerances", "historical_test_evidence",
+                "current_host_outcomes", "named_component_mapping", "admission", "owned_reproduction_assets"):
+        assert data[key] == desktop[key]
+    for field in ("test_source_identity", "supporting_source_identity"):
+        assert {s["path"]: s["sha256_lf"] for s in data[field]} == {s["path"]: s["sha256_lf"] for s in desktop[field]}
+    before = {s["path"]: s["sha256_lf"] for s in desktop["product_source_identity"]}
+    now = {s["path"]: s["sha256_lf"] for s in data["product_source_identity"]}
+    assert before.keys() == now.keys()
+    assert {path for path in now if now[path] != before[path]} == {"src/ls_prepost_mcp/core/native_log.py", "src/ls_prepost_mcp/engine/environment.py", "src/ls_prepost_mcp/results_target_tools.py"}
+    for current_case, prior_case in zip(data["current_cases"], desktop["current_cases"], strict=True):
+        for key in ("batch", "profile", "ordinal", "component", "kind", "host_status", "cpp_count",
+                    "printed_node_ids", "corpus_id", "controls", "exact_native_points", "host_error"):
+            assert current_case.get(key) == prior_case.get(key)
+    for newer, prior in ((data, desktop), (desktop, retired), (retired, last), (last, previous), (previous, old)):
         assert newer["superseded_native_capture"]["actual_git_revision"] == prior["actual_capture_revision"]
         assert newer["superseded_native_capture"]["included_in_current_counts"] is False
     assert data["profile_observations"] == previous["profile_observations"]
@@ -165,8 +185,10 @@ def test_new_spcforc_capture_preserves_the_original_profile_and_job_provenance()
     assert len(ids(last)) == 60 and ids(last).isdisjoint(ids(old) | ids(previous) | ids(data))
     assert len(ids(retired)) == 60
     assert ids(retired).isdisjoint(ids(old) | ids(previous) | ids(last) | ids(data))
+    assert len(ids(desktop)) == 60
+    assert ids(desktop).isdisjoint(ids(old) | ids(previous) | ids(last) | ids(retired) | ids(data))
     for field in ("capture_receipt_sha256", "raw_file_index_sha256"):
-        assert len({x["independent_readback"][field] for x in (data, retired, last)}) == 3
+        assert len({x["independent_readback"][field] for x in (data, desktop, retired, last)}) == 4
     assert data["independent_readback"]["capture_receipt_sha256"] != last["independent_readback"]["capture_receipt_sha256"]
     assert data["independent_readback"]["raw_file_index_sha256"] != last["independent_readback"]["raw_file_index_sha256"]
 

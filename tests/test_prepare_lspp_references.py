@@ -116,8 +116,93 @@ def test_html_removes_navigation_and_script_and_keeps_rows(tmp_path):
     assert not (tmp_path / "duplicate").exists()
 
 
+@pytest.mark.parametrize("sections", [
+    pytest.param(("3.2", "3.3", "3.8", "4.1", "4.2", "6.1", "6.2", "6.3", "6.4",
+                  "7.1", "7.2", "7.7", "7.8", "7.9", "7.11", "7.13"), id="fem-general-tools"),
+    pytest.param(("2.3", "2.5", "3.10", "3.11", "5.1", "5.2", "5.3", "5.4", "5.5", "6.5", "6.6",
+                  "7.3", "7.4", "7.5", "7.6", "7.10", "7.12", "8.3", "8.4", "8.7", "8.14"),
+                 id="geometry-examples-applications"),
+])
+def test_observed_guide_chapters_have_individual_private_sources(tmp_path, sections):
+    pytest.importorskip("lxml.html")
+    files = []
+    for section in sections:
+        page = tmp_path / f"guide_{section}.html"
+        probe = "Gauge" + section.replace(".", "q")
+        page.write_text(synthetic_html(section).replace("Sample", probe), encoding="utf8")
+        files.append(page)
+    output = tmp_path / "converted"
+    assert prepare.prepare(output, guide_pages=files) == len(sections)
+    manifest = json.loads((output / "manifest.private.json").read_bytes())
+    identities = json.loads((output / "identities.private.json").read_bytes())
+    for chapter, source, row, audit in zip(sections, files, manifest, identities, strict=True):
+        assert row["id"] == audit["id"] == "ansys-lspp-v271-" + chapter.replace(".", "-")
+        assert row["version"] == "2027 R1 (v271)" and row["category"] == "user_guide"
+        assert audit["source_sha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
+        assert audit["extracted_sha256"] == hashlib.sha256(Path(row["path"]).read_bytes()).hexdigest()
+    index = tmp_path / "private.sqlite"
+    docs = private_index(output, index)
+    assert {doc.source_id for doc in docs} == {row["id"] for row in manifest}
+    for section, row in zip(sections, manifest, strict=True):
+        probe = "Gauge" + section.replace(".", "q")
+        assert not search_index(index, probe, category="user_guide")
+        matches = search_index(index, probe, category="user_guide", include_private=True)
+        assert matches[0]["locator"] == "local://" + row["id"]
+
+
+def test_deep_numbered_guide_sections_keep_their_parent_topic_and_private_line_reference(tmp_path):
+    pytest.importorskip("lxml.html")
+    sections = (
+        "<h3>6.4.1. Synthetic panel</h3><h4>6.4.1.1. Grid</h4>"
+        "<h5>6.4.1.1.1. Scope</h5><h6>6.4.1.1.1.1. Ruler</h6>"
+        "<h6>6.4.1.1.1.1.1. Gray scale</h6><p>FictionalProbe917.</p>"
+        "<p>## This literal is part of a command example</p>"
+        "<h4>6.4.1.2. Neighbor</h4><p>FictionalProbe918.</p>"
+        "<h3>6.4.2. Different panel</h3><h4>6.4.2.1. Filter</h4><p>FictionalProbe919.</p>"
+    )
+    source = tmp_path / "post.html"
+    source.write_text(synthetic_html("6.4").replace("<h3>Example</h3>", sections), encoding="utf8")
+    output = tmp_path / "out"
+    assert prepare.prepare(output, guide_pages=[source]) == 1
+    index = tmp_path / "guide.sqlite"
+    docs = private_index(output, index)
+    assert not search_index(index, "FictionalProbe917", category="user_guide")
+    by_line = {doc.title: doc for doc in docs}
+    title = ("6.4.1. Synthetic panel > 6.4.1.1. Grid > 6.4.1.1.1. Scope > "
+             "6.4.1.1.1.1. Ruler > 6.4.1.1.1.1.1. Gray scale")
+    assert "FictionalProbe917" in by_line[title].text
+    assert "## This literal" in by_line[title].text
+    assert "FictionalProbe918" in by_line["6.4.1. Synthetic panel > 6.4.1.2. Neighbor"].text
+    assert "FictionalProbe919" in by_line["6.4.2. Different panel > 6.4.2.1. Filter"].text
+    hits = search_index(index, "FictionalProbe917", category="user_guide", include_private=True)
+    assert hits[0]["title"] == title and hits[0]["locator"] == "local://ansys-lspp-v271-6-4"
+    assert hits[0]["line_start"] == by_line[title].line_start
+    assert hits[0]["line_end"] == by_line[title].line_end
+
+
+@pytest.mark.parametrize("broken", [
+    "<h2>6.4. Repeated root</h2>",
+    "<h3>6.3.1. Different root</h3>",
+    "<h4>6.4.1.1. Missing parent</h4>",
+    "<h3>6.4.1. First</h3><h3>6.4.1. Duplicate</h3>",
+    "<h3>6.4.1. First</h3><h3>6.4.2. Second</h3><h4>6.4.1.1. Stale parent</h4>",
+    "<h3>6.4.1. First</h3><h5>6.4.1.1. Wrong heading level</h5>",
+    ("<h3>6.4.1. First</h3><h4>6.4.1.1. Second</h4><h5>6.4.1.1.1. Third</h5>"
+     "<h6>6.4.1.1.1.1. Fourth</h6><h6>6.4.1.1.1.1.1. Fifth</h6><h6>6.4.1.1.1.1.1.1. Too deep</h6>"),
+])
+def test_foreign_or_ambiguous_numbered_headings_do_not_publish_a_manifest(tmp_path, broken):
+    pytest.importorskip("lxml.html")
+    source = tmp_path / "post.html"
+    source.write_text(synthetic_html("6.4").replace("<h3>Example</h3>", broken), encoding="utf8")
+    output = tmp_path / "out"
+    with pytest.raises(ValueError):
+        prepare.prepare(output, guide_pages=[source])
+    assert not output.exists()
+
+
 @pytest.mark.parametrize("edit", [
     ("2027 R1", "2026 R1"), ("LS-PrePost", "OtherProduct"), ("2.1.", "88.1."),
+    ("2.1.", "8.13."),
     ('id="doc_page"', 'id="login"'),
 ])
 def test_html_reject_wrong_layout_or_release(tmp_path, edit):

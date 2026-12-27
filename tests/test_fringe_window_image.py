@@ -78,7 +78,9 @@ def test_scope_and_scl_must_match_before_any_file_access():
             window.verify_titles(header(), None, VERSION, "von_mises", 40, "shell", bad)
     for version, qty, state, family, avg in (
         ("4.14", "von_mises", 40, "shell", 0),
-        (VERSION, "stress_z", 40, "shell", 0),
+        (VERSION, "unmeasured_field", 40, "shell", 0),
+        (VERSION, "thickness", 40, "solid", 0),
+        (VERSION, "disp_z", 40, "shell", 0),
         (VERSION, "von_mises", True, "shell", 0),
         (VERSION, "von_mises", 40, "node", 0),
         (VERSION, "von_mises", 40, "shell", False),
@@ -89,7 +91,7 @@ def test_scope_and_scl_must_match_before_any_file_access():
 
 
 def test_cell_tables_reject_unknown_or_misplaced_ink(blank, monkeypatch):
-    for table, n in ((window._HEAD, 37), (window._MODEL, 18), (window._SCALE, 15)):
+    for table, n in ((window._HEAD, 53), (window._MODEL, 18), (window._SCALE, 15)):
         assert len(table) == len(set(table.values())) == n
     hashes = iter(("ffffffffffffffff", "9f30ed2a395d2f41", "4b4121e44911aa07", "ab4ebdbcd3c5c30a"))
     monkeypatch.setattr(window, "_key", lambda _: next(hashes))

@@ -56,6 +56,11 @@ def isolate_preferences(executable, directory, environ=None, *, batch=False, exe
         # the relative-path experiment caused 4.13 heap corruption on exit.
         "working_directory": native_cwd,
         "filepath_workingdir": native_cwd,
+        # After SCLBinoutOpen, older releases resolve the next runscript
+        # against the saved file-dialog location. The process cwd may now
+        # point at the input directory, so these must be absolute job paths.
+        "filepath_openform": native_directory,
+        "filepath_saveto": native_directory,
         "use_working_directory": "YES",
         "autosave_proj_file_path": native_directory / "tmp",
     }
@@ -64,7 +69,7 @@ def isolate_preferences(executable, directory, environ=None, *, batch=False, exe
         if any(c in text for c in "\r\n\x00"):
             raise ValueError("Native configuration path contains control characters")
         replacement = (key + " = " + text).encode("utf8")
-        pattern = re.compile(rb"(?m)^" + key.encode("ascii") + rb"\s*=[^\r\n]*")
+        pattern = re.compile(rb"(?m)^[ \t]*" + key.encode("ascii") + rb"[ \t]*=[^\r\n]*")
         if pattern.search(content):
             content = pattern.sub(lambda _: replacement, content)
         else:

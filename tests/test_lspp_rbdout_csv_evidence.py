@@ -33,8 +33,8 @@ def test_csv_capture_binds_all_twelve_consumed_products_and_six_test_verifier_so
     assert data["status"] == "partial" and data["verification_level"] == "L1"
     assert data["source_kind"] == "lspp_csv_export" and data["source_format"] == "rbdout"
     run, = data["runs"]
-    assert run["working_tree_dirty"] is False and run["complete_source_files"] == 970
-    assert run["actual_git_revision"] == "82a17e5e5614b0d562a32cee0574d9772ae04c2a"
+    assert run["working_tree_dirty"] is False and run["complete_source_files"] == 1049
+    assert run["actual_git_revision"] == "96193f8e751803798e18cda395880a4608af084b"
     assert run["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
     for group, expected in (("product_source_identity", PRODUCTS), ("test_source_identity", TESTS)):
         items = data[group]
@@ -139,8 +139,12 @@ def test_csv_replay_checks_same_members_with_new_manifests_and_retains_earlier_g
 
 def test_previous_csv_and_rotation_share_one_isolated_audit_without_double_counting_jobs():
     data = read_historical_ascii_evidence(ROOT, "rbdout_csv_before_a67a31d")
+    rotation = read_historical_ascii_evidence(ROOT, "nodout_rotation_before_96193f8")
+    _assert_shared_capture(data, rotation)
+
+
+def _assert_shared_capture(data, rotation):
     run, = data["runs"]
-    rotation = read_current_ascii_evidence(ROOT, "nodout_rotation")
     assert data["shared_capture"] == rotation["shared_capture"]
     assert data["source_guard"] == rotation["source_guard"]
     assert data["native_entry_guard"] == rotation["native_entry_guard"]
@@ -179,7 +183,9 @@ def test_q02_registration_replays_only_rbdout_and_keeps_abcf220_untouched():
 
 def test_replay_after_server_change_preserves_every_q02_csv_export_and_rejects_the_same_stub():
     prior = read_historical_ascii_evidence(ROOT, "rbdout_csv_before_82a17e5")
-    data = record()
+    data = read_historical_ascii_evidence(ROOT, "rbdout_csv_before_96193f8")
+    assert data["runs"][0]["actual_git_revision"] == "82a17e5e5614b0d562a32cee0574d9772ae04c2a"
+    assert data["runs"][0]["complete_source_files"] == 970
     run, = data["runs"]
     assert run["complete_source_snapshot_sha256"] == "08dad24aa53d43a7e913d7eb53745861023c8dc50691dfca5274b8835e162f5d"
     for field, count in (("product_source_identity", 12), ("test_source_identity", 6)):
@@ -193,11 +199,38 @@ def test_replay_after_server_change_preserves_every_q02_csv_export_and_rejects_t
     _assert_rbdout_replay(read_historical_ascii_evidence(ROOT, "rbdout_csv_before_a67a31d"), data)
 
 
-def _assert_rbdout_replay(prior, data):
+def test_replayed_rbdout_and_rotation_share_one_audit_after_the_database_wrapper_change():
+    prior = read_historical_ascii_evidence(ROOT, "rbdout_csv_before_96193f8")
+    data = record()
+    run, = data["runs"]
+    assert run["complete_source_snapshot_sha256"] == "ed08ff321a57eb7c93a89650eaaa1a4977bca536499a5934aacf1e2fb02b2327"
+    ctx = json.loads((ROOT / "docs/decisions/evidence/q06-current.json").read_bytes())
+    assert ctx["history"]["rbdout_csv_before_96193f8"]["evidence_sha256_lf"] == (
+        "b0c778cf95cd4e57b9f81a5602f6a3f82cc392c385e1eac20ac6903ebde3c706"
+    )
+    products = {"src/ls_prepost_mcp/server.py", "src/ls_prepost_mcp/results_target_tools.py"}
+    for field, expected in (("product_source_identity", products), ("test_source_identity", set())):
+        before = {item["path"]: item for item in prior[field]}
+        after = {item["path"]: item for item in data[field]}
+        assert before.keys() == after.keys()
+        for key in ("git_blob_id", "sha256_lf"):
+            assert {p for p in before if before[p][key] != after[p][key]} == expected
+    rotation = read_current_ascii_evidence(ROOT, "nodout_rotation")
+    _assert_shared_capture(data, rotation)
+    for earlier in ("rbdout_csv_before_96193f8", "rbdout_csv_before_82a17e5", "rbdout_csv_before_a67a31d"):
+        _assert_rbdout_replay(read_historical_ascii_evidence(ROOT, earlier), data, paired=True)
+
+
+def _assert_rbdout_replay(prior, data, *, paired=False):
     old, = prior["runs"]
     run, = data["runs"]
-    assert data["shared_capture"]["roles"] == ["rbdout_csv"]
-    assert data["shared_capture"]["host_jobs"] == 55 and data["shared_capture"]["artifacts"] == 54
+    capture = data["shared_capture"]
+    if paired:
+        assert capture["roles"] == ["nodout_rotation", "rbdout_csv"]
+        assert capture["host_jobs"] == 109 and capture["artifacts"] == 108
+    else:
+        assert capture["roles"] == ["rbdout_csv"]
+        assert capture["host_jobs"] == 55 and capture["artifacts"] == 54
     assert data["source_guard"] == prior["source_guard"]
     assert run["source_catalog_sha256"] == old["source_catalog_sha256"] == data["shared_capture"]["source_catalog_sha256"]
     assert old["capture_receipt_sha256"] != run["capture_receipt_sha256"] == data["raw_capture_proof_sha256"]
@@ -218,7 +251,8 @@ def _assert_rbdout_replay(prior, data):
                 for case in capture["cases"] for curve in case["curves"]}
 
     assert len(artifacts(run)) == 54 and artifacts(run) == artifacts(old)
-    rotation = read_current_ascii_evidence(ROOT, "nodout_rotation")
+    rotation = (read_current_ascii_evidence(ROOT, "nodout_rotation") if paired
+                else read_historical_ascii_evidence(ROOT, "nodout_rotation_before_96193f8"))
     for key in ("job_id", "manifest_sha256"):
         previous = {r[key] for c in old["cases"] for r in c["curves"]} | {old["negative_cases"][0][key]}
         previous.update(row[key] for row in rotation["positive_host_jobs"])

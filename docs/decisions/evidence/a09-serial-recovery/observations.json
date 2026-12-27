@@ -1,0 +1,646 @@
+{
+  "schema": 1,
+  "head": "316b4d01a6f2c5885a64ab74412208c3d792b714",
+  "tree": "6a5b0018a0faf7801548c603400dfc959caa9fa4",
+  "source_snapshot": "cbcfaf17d0463b220ed1e8e51dc774e60197d99239558a20363bb22ff9fe3c1c",
+  "source_files": 1058,
+  "product_sources": [
+    {
+      "path": "src/ls_prepost_mcp/automation/sweeps.py",
+      "blob": "ec2c5c9b84fe2c9a5a5f4743f05a984cffa2b906",
+      "sha256_lf": "36439248c28623fd91aa8d9b55b4895e96f1e4ca86a883ab641a69799ff6878d"
+    },
+    {
+      "path": "src/ls_prepost_mcp/automation/recipes.py",
+      "blob": "89c52f7741649de1bbbaa310dc8c8ed449ecc667",
+      "sha256_lf": "584f6d36ffe1277c13b9bdbfdee595e389eee2bd940207a96de99962514f9ed3"
+    },
+    {
+      "path": "src/ls_prepost_mcp/programs.py",
+      "blob": "2082df747f8f48e9c59d4b7a357f7877b6e1e51c",
+      "sha256_lf": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f"
+    },
+    {
+      "path": "src/ls_prepost_mcp/engine/batch.py",
+      "blob": "95014a32c2d6d5cc17bc498d8103f89be4abda59",
+      "sha256_lf": "aa3f528a8559c258a80ce4029e9c9066779e973bf846a786c8c8293a648d75df"
+    },
+    {
+      "path": "src/ls_prepost_mcp/engine/environment.py",
+      "blob": "334d189c0c05d3171835208eec52d04f39498472",
+      "sha256_lf": "f87140ba36302e52f6aff1f60f009a9f5f0a20f4e483c26e2af07773d0584611"
+    },
+    {
+      "path": "src/ls_prepost_mcp/server.py",
+      "blob": "5c24fac6f408288eeb69e269c4d9432dc18610b8",
+      "sha256_lf": "c62c2355987e8ba0505b82bc5852e463ce82e33fb8802a5c28eb87923ce91732"
+    },
+    {
+      "path": "src/ls_prepost_mcp/compact_server.py",
+      "blob": "f7d3b70a69e856033f993fce676fa36f83044a66",
+      "sha256_lf": "b6fdf59b573ea890addbdbf4ca02d9c5bafac8f9b3637dce6261043004a1f133"
+    },
+    {
+      "path": "src/ls_prepost_mcp/native/recipes/node_distance/recipe.yaml",
+      "blob": "c658ba9a22929b8a6f4c6cd4c6e4404afa085d3b",
+      "sha256_lf": "6f240115b5b6eb2f0700940fed4748b94acb5f4516df5064a559209020d46b05"
+    },
+    {
+      "path": "src/ls_prepost_mcp/native/recipes/node_distance/template.scl",
+      "blob": "3cbd96ad2adf057f0489e6b7cb6798a66db1c9cf",
+      "sha256_lf": "102500d82bafa8d9653bdf0dfd595c41f6307b21df6d5122af17832208283aa1"
+    }
+  ],
+  "model": "b2216ba6bb662afda6bf4e87db55015d0e548c224f599e7b7d1ca7b394c4105e",
+  "source_page": "https://lsdyna.synopsys.com/example-14/",
+  "version": "4.13.0.1",
+  "exe": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+  "parent": "31b820da7ece4e2f955228240445eab2",
+  "plan": "63d6d659cfd868cf57f67540b4ac44e20fc1d2d99a4f3ddb5c20652eba6f6553",
+  "workers": 1,
+  "channels": [
+    "full",
+    "compact",
+    "full",
+    "compact"
+  ],
+  "native_jobs": 4,
+  "interruption": "After c01 recipe and measurement verification; before c01/case.json",
+  "status": "partial",
+  "task_status_changed": false,
+  "source_modified": false,
+  "local_artifacts": {
+    "producer": "704c59605c06f37cd8d1119a107b619017360c13f73b634116b2a68da0fb1d1a",
+    "auditor": "66e8d231456ad85a8e4de43cf9b20422e45ceaf3d51ba7ca2efaa95d50a9cac8",
+    "verified": "9aed87ecfc674d22c054f7fa3593019dfb2b27c44bebc606af8a21590f5cebdf",
+    "independent_reread": "f55330295e4127b83988a412fc10d22030457ac8d6a2d2f160c68e1d88e2c2b9"
+  },
+  "cases": [
+    {
+      "id": "thickness",
+      "parameters": {
+        "start_id": 1,
+        "end_id": 4
+      }
+    },
+    {
+      "id": "diagonal",
+      "parameters": {
+        "start_id": 46,
+        "end_id": 324
+      }
+    },
+    {
+      "id": "invalid",
+      "parameters": {
+        "start_id": 1,
+        "end_id": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "parameters": {
+        "start_id": 16,
+        "end_id": 1
+      }
+    },
+    {
+      "id": "across",
+      "parameters": {
+        "start_id": 4,
+        "end_id": 324
+      }
+    }
+  ],
+  "invalid": {
+    "id": "invalid",
+    "parameters": {
+      "start_id": 1,
+      "end_id": 1
+    },
+    "status": "failed",
+    "error": "ValueError: Expected two distinct existing node IDs"
+  },
+  "processes": [
+    {
+      "index": 0,
+      "values": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "expected": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "case_sha256": "c3415927b0b8e6ac32c35f8fdfc88a6934e3163a9e8f2b81e6de9466b6ed292b",
+      "csv_sha256": "3e9e2a7a764b0725df8416bad1b6e1a66ac307794c22bfc41c40f0761cf170ef",
+      "job": "90a63043ff1040cb83695a965417a941",
+      "start": "2026-12-27T10:17:54.902995+00:00",
+      "end": "2026-12-27T10:17:57.635779+00:00",
+      "program": "e4df22a35cd7754c408b2935623d908a0e85c5528e4b260d21205a860c5edc32",
+      "native_job": "bea61dd54065ce1e842fd6243c6c2e7749a82595177486ab79cd5b5a8911012e",
+      "recipe": "68cdbc92b0c0e4b925718ab8ae86df872b555086b80d39a68370d4df86933dba",
+      "launch": "c",
+      "graphics": false,
+      "exit_code": 0,
+      "timed_out": false,
+      "diagnostics": [],
+      "isolation": "windows_job",
+      "preferences_modified": false,
+      "csv_values": [
+        "0",
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "index": 1,
+      "values": [
+        8.75,
+        7.5,
+        0.6666666567,
+        11.54369717
+      ],
+      "expected": [
+        8.75,
+        7.5,
+        0.66666666,
+        11.543697173590251
+      ],
+      "case_sha256": "306b18a80492b819119fe7f61c4fd3b4d801e99dd368a6d09a712c7875bb2da9",
+      "csv_sha256": "25c13735740a2168712594d2031141acd61143cb5f390b6f20124bc1308723cb",
+      "job": "4c452ffb24fe437798b208d241b4c913",
+      "start": "2026-12-27T10:18:02.895437+00:00",
+      "end": "2026-12-27T10:18:06.248213+00:00",
+      "program": "35c5ae368e8e1381a6bde78cc4c3dc51e697716cdc20b28fdea74861a393ac10",
+      "native_job": "b6125a409b82788665b377b2ed1cc2670dd65b2ccef8fcc16c78953472773c93",
+      "recipe": "810b80b21f3d44fd2c1735b4aae48d8b79f10cfa1ec9e43f5f5f05a62446ead0",
+      "launch": "c",
+      "graphics": false,
+      "exit_code": 0,
+      "timed_out": false,
+      "diagnostics": [],
+      "isolation": "windows_job",
+      "preferences_modified": false,
+      "csv_values": [
+        "8.75",
+        "7.5",
+        "0.6666666567",
+        "11.54369717"
+      ]
+    },
+    {
+      "index": 3,
+      "values": [
+        0.0,
+        -3.75,
+        -1.0,
+        3.881043674
+      ],
+      "expected": [
+        0.0,
+        -3.75,
+        -1.0,
+        3.881043674065006
+      ],
+      "case_sha256": "27fddff449e785b2c97d3232047ab5b1320748070af3bfe6952bff5161362092",
+      "csv_sha256": "b8fc6b4a980f31ecc12c3fe4225925640f38d6d250a340f1f284df79f053fb47",
+      "job": "40b88f0f928f431ebc9a50ffad4cb4e7",
+      "start": "2026-12-27T10:18:09.693643+00:00",
+      "end": "2026-12-27T10:18:11.583336+00:00",
+      "program": "0dd9902531aaab943f3473c8f68e83f3b9d6f8738271942bf5fcd41892339397",
+      "native_job": "15e7441fbe6a349b0e7017c81da5c0bacf5b4f1a28ba966a5f77b22e657cb615",
+      "recipe": "27e7025cb991aef305f36eb5e353611196071e38f8e7e0160e3ddf7c47ac6f84",
+      "launch": "c",
+      "graphics": false,
+      "exit_code": 0,
+      "timed_out": false,
+      "diagnostics": [],
+      "isolation": "windows_job",
+      "preferences_modified": false,
+      "csv_values": [
+        "0",
+        "-3.75",
+        "-1",
+        "3.881043674"
+      ]
+    },
+    {
+      "index": 4,
+      "values": [
+        10.0,
+        10.0,
+        0.0,
+        14.14213562
+      ],
+      "expected": [
+        10.0,
+        10.0,
+        0.0,
+        14.142135623730951
+      ],
+      "case_sha256": "c1df45528c19a719351a0477e6bd6580ebc88d81dc86551888c2d06e08422493",
+      "csv_sha256": "9464ac785242faa6ee4700a026cdb24a73538a66792513d70a012fd45d1952e6",
+      "job": "4d6825f5407f40ec9c76c1a8a591766d",
+      "start": "2026-12-27T10:18:11.762583+00:00",
+      "end": "2026-12-27T10:18:13.775072+00:00",
+      "program": "1fb8017012848275a48b17a726f335be8ca2d7c8fc51faa51a589c165cc53b1e",
+      "native_job": "f7f7e4a0ec79cf04cd793268a8ab378f4e7b114abe5604b028ffbe1d66dfdf59",
+      "recipe": "754dd9eeea7a765b96eb7b08508f0da358515dc316e71c814dc47a3da8beb137",
+      "launch": "c",
+      "graphics": false,
+      "exit_code": 0,
+      "timed_out": false,
+      "diagnostics": [],
+      "isolation": "windows_job",
+      "preferences_modified": false,
+      "csv_values": [
+        "10",
+        "10",
+        "0",
+        "14.14213562"
+      ]
+    }
+  ],
+  "initial_counts": {
+    "succeeded": 1,
+    "pending": 4
+  },
+  "counts": {
+    "succeeded": 4,
+    "failed": 1
+  },
+  "profiles": [
+    {
+      "phase": "pause",
+      "profile": "full",
+      "exit": 0,
+      "tool": "run_sweep",
+      "dispatch_limit": 1,
+      "resume": null,
+      "count": 30,
+      "files_sha256": "563ed879badcbc69586e93821d45d006cefbceba3e4e9ac1a949cfac82f729e9",
+      "tracked": {
+        "c00/case.json": [
+          1798366677673462100,
+          "c3415927b0b8e6ac32c35f8fdfc88a6934e3163a9e8f2b81e6de9466b6ed292b"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/distance.csv": [
+          1798366677399326900,
+          "3e9e2a7a764b0725df8416bad1b6e1a66ac307794c22bfc41c40f0761cf170ef"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/input_data": [
+          1798366674899994900,
+          "b2216ba6bb662afda6bf4e87db55015d0e548c224f599e7b7d1ca7b394c4105e"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/job.json": [
+          1798366677639294200,
+          "bea61dd54065ce1e842fd6243c6c2e7749a82595177486ab79cd5b5a8911012e"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/program.scl": [
+          1798366674900987400,
+          "e4df22a35cd7754c408b2935623d908a0e85c5528e4b260d21205a860c5edc32"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/recipe-result.json": [
+          1798366677646820600,
+          "68cdbc92b0c0e4b925718ab8ae86df872b555086b80d39a68370d4df86933dba"
+        ]
+      }
+    },
+    {
+      "phase": "stop",
+      "profile": "compact",
+      "exit": 77,
+      "tool": "lspp_run_operation",
+      "dispatch_limit": 1,
+      "resume": "31b820da7ece4e2f955228240445eab2",
+      "count": 59,
+      "files_sha256": "5558d6d22c2029f3cc3e475951314b6dc506147c6edb273b8f0b220293d0211c",
+      "tracked": {
+        "c00/case.json": [
+          1798366677673462100,
+          "c3415927b0b8e6ac32c35f8fdfc88a6934e3163a9e8f2b81e6de9466b6ed292b"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/distance.csv": [
+          1798366677399326900,
+          "3e9e2a7a764b0725df8416bad1b6e1a66ac307794c22bfc41c40f0761cf170ef"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/input_data": [
+          1798366674899994900,
+          "b2216ba6bb662afda6bf4e87db55015d0e548c224f599e7b7d1ca7b394c4105e"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/job.json": [
+          1798366677639294200,
+          "bea61dd54065ce1e842fd6243c6c2e7749a82595177486ab79cd5b5a8911012e"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/program.scl": [
+          1798366674900987400,
+          "e4df22a35cd7754c408b2935623d908a0e85c5528e4b260d21205a860c5edc32"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/recipe-result.json": [
+          1798366677646820600,
+          "68cdbc92b0c0e4b925718ab8ae86df872b555086b80d39a68370d4df86933dba"
+        ],
+        "c01/jobs/4c452ffb24fe437798b208d241b4c913/distance.csv": [
+          1798366684640209000,
+          "25c13735740a2168712594d2031141acd61143cb5f390b6f20124bc1308723cb"
+        ],
+        "c01/jobs/4c452ffb24fe437798b208d241b4c913/input_data": [
+          1798366682798850600,
+          "b2216ba6bb662afda6bf4e87db55015d0e548c224f599e7b7d1ca7b394c4105e"
+        ],
+        "c01/jobs/4c452ffb24fe437798b208d241b4c913/job.json": [
+          1798366686249722200,
+          "b6125a409b82788665b377b2ed1cc2670dd65b2ccef8fcc16c78953472773c93"
+        ],
+        "c01/jobs/4c452ffb24fe437798b208d241b4c913/program.scl": [
+          1798366682799352100,
+          "35c5ae368e8e1381a6bde78cc4c3dc51e697716cdc20b28fdea74861a393ac10"
+        ],
+        "c01/jobs/4c452ffb24fe437798b208d241b4c913/recipe-result.json": [
+          1798366686256309600,
+          "810b80b21f3d44fd2c1735b4aae48d8b79f10cfa1ec9e43f5f5f05a62446ead0"
+        ]
+      }
+    },
+    {
+      "phase": "resume",
+      "profile": "full",
+      "exit": 0,
+      "tool": "run_sweep",
+      "dispatch_limit": null,
+      "resume": "31b820da7ece4e2f955228240445eab2",
+      "count": 121,
+      "files_sha256": "8dbad43fbcde147d044965a80b6faed7bd59903b2ed576237b03f9c3935ab2b3",
+      "tracked": {
+        "c00/case.json": [
+          1798366677673462100,
+          "c3415927b0b8e6ac32c35f8fdfc88a6934e3163a9e8f2b81e6de9466b6ed292b"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/distance.csv": [
+          1798366677399326900,
+          "3e9e2a7a764b0725df8416bad1b6e1a66ac307794c22bfc41c40f0761cf170ef"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/input_data": [
+          1798366674899994900,
+          "b2216ba6bb662afda6bf4e87db55015d0e548c224f599e7b7d1ca7b394c4105e"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/job.json": [
+          1798366677639294200,
+          "bea61dd54065ce1e842fd6243c6c2e7749a82595177486ab79cd5b5a8911012e"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/program.scl": [
+          1798366674900987400,
+          "e4df22a35cd7754c408b2935623d908a0e85c5528e4b260d21205a860c5edc32"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/recipe-result.json": [
+          1798366677646820600,
+          "68cdbc92b0c0e4b925718ab8ae86df872b555086b80d39a68370d4df86933dba"
+        ],
+        "c01/case.json": [
+          1798366689645196300,
+          "306b18a80492b819119fe7f61c4fd3b4d801e99dd368a6d09a712c7875bb2da9"
+        ],
+        "c01/jobs/4c452ffb24fe437798b208d241b4c913/distance.csv": [
+          1798366684640209000,
+          "25c13735740a2168712594d2031141acd61143cb5f390b6f20124bc1308723cb"
+        ],
+        "c01/jobs/4c452ffb24fe437798b208d241b4c913/input_data": [
+          1798366682798850600,
+          "b2216ba6bb662afda6bf4e87db55015d0e548c224f599e7b7d1ca7b394c4105e"
+        ],
+        "c01/jobs/4c452ffb24fe437798b208d241b4c913/job.json": [
+          1798366686249722200,
+          "b6125a409b82788665b377b2ed1cc2670dd65b2ccef8fcc16c78953472773c93"
+        ],
+        "c01/jobs/4c452ffb24fe437798b208d241b4c913/program.scl": [
+          1798366682799352100,
+          "35c5ae368e8e1381a6bde78cc4c3dc51e697716cdc20b28fdea74861a393ac10"
+        ],
+        "c01/jobs/4c452ffb24fe437798b208d241b4c913/recipe-result.json": [
+          1798366686256309600,
+          "810b80b21f3d44fd2c1735b4aae48d8b79f10cfa1ec9e43f5f5f05a62446ead0"
+        ],
+        "c02/case.json": [
+          1798366689650787000,
+          "96559c433ca613e0132213925bed4215cb0ec4f6ff0da3d566c32192ed87ae48"
+        ],
+        "c03/case.json": [
+          1798366691621533500,
+          "27fddff449e785b2c97d3232047ab5b1320748070af3bfe6952bff5161362092"
+        ],
+        "c03/jobs/40b88f0f928f431ebc9a50ffad4cb4e7/distance.csv": [
+          1798366691455231700,
+          "b8fc6b4a980f31ecc12c3fe4225925640f38d6d250a340f1f284df79f053fb47"
+        ],
+        "c03/jobs/40b88f0f928f431ebc9a50ffad4cb4e7/input_data": [
+          1798366689690113300,
+          "b2216ba6bb662afda6bf4e87db55015d0e548c224f599e7b7d1ca7b394c4105e"
+        ],
+        "c03/jobs/40b88f0f928f431ebc9a50ffad4cb4e7/job.json": [
+          1798366691585389100,
+          "15e7441fbe6a349b0e7017c81da5c0bacf5b4f1a28ba966a5f77b22e657cb615"
+        ],
+        "c03/jobs/40b88f0f928f431ebc9a50ffad4cb4e7/program.scl": [
+          1798366689690113300,
+          "0dd9902531aaab943f3473c8f68e83f3b9d6f8738271942bf5fcd41892339397"
+        ],
+        "c03/jobs/40b88f0f928f431ebc9a50ffad4cb4e7/recipe-result.json": [
+          1798366691591906200,
+          "27e7025cb991aef305f36eb5e353611196071e38f8e7e0160e3ddf7c47ac6f84"
+        ],
+        "c04/case.json": [
+          1798366693807747300,
+          "c1df45528c19a719351a0477e6bd6580ebc88d81dc86551888c2d06e08422493"
+        ],
+        "c04/jobs/4d6825f5407f40ec9c76c1a8a591766d/distance.csv": [
+          1798366693462492600,
+          "9464ac785242faa6ee4700a026cdb24a73538a66792513d70a012fd45d1952e6"
+        ],
+        "c04/jobs/4d6825f5407f40ec9c76c1a8a591766d/input_data": [
+          1798366691757562900,
+          "b2216ba6bb662afda6bf4e87db55015d0e548c224f599e7b7d1ca7b394c4105e"
+        ],
+        "c04/jobs/4d6825f5407f40ec9c76c1a8a591766d/job.json": [
+          1798366693776085600,
+          "f7f7e4a0ec79cf04cd793268a8ab378f4e7b114abe5604b028ffbe1d66dfdf59"
+        ],
+        "c04/jobs/4d6825f5407f40ec9c76c1a8a591766d/program.scl": [
+          1798366691758562300,
+          "1fb8017012848275a48b17a726f335be8ca2d7c8fc51faa51a589c165cc53b1e"
+        ],
+        "c04/jobs/4d6825f5407f40ec9c76c1a8a591766d/recipe-result.json": [
+          1798366693782099300,
+          "754dd9eeea7a765b96eb7b08508f0da358515dc316e71c814dc47a3da8beb137"
+        ]
+      }
+    },
+    {
+      "phase": "repeat",
+      "profile": "compact",
+      "exit": 0,
+      "tool": "lspp_run_operation",
+      "dispatch_limit": null,
+      "resume": "31b820da7ece4e2f955228240445eab2",
+      "count": 121,
+      "files_sha256": "8dbad43fbcde147d044965a80b6faed7bd59903b2ed576237b03f9c3935ab2b3",
+      "tracked": {
+        "c00/case.json": [
+          1798366677673462100,
+          "c3415927b0b8e6ac32c35f8fdfc88a6934e3163a9e8f2b81e6de9466b6ed292b"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/distance.csv": [
+          1798366677399326900,
+          "3e9e2a7a764b0725df8416bad1b6e1a66ac307794c22bfc41c40f0761cf170ef"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/input_data": [
+          1798366674899994900,
+          "b2216ba6bb662afda6bf4e87db55015d0e548c224f599e7b7d1ca7b394c4105e"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/job.json": [
+          1798366677639294200,
+          "bea61dd54065ce1e842fd6243c6c2e7749a82595177486ab79cd5b5a8911012e"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/program.scl": [
+          1798366674900987400,
+          "e4df22a35cd7754c408b2935623d908a0e85c5528e4b260d21205a860c5edc32"
+        ],
+        "c00/jobs/90a63043ff1040cb83695a965417a941/recipe-result.json": [
+          1798366677646820600,
+          "68cdbc92b0c0e4b925718ab8ae86df872b555086b80d39a68370d4df86933dba"
+        ],
+        "c01/case.json": [
+          1798366689645196300,
+          "306b18a80492b819119fe7f61c4fd3b4d801e99dd368a6d09a712c7875bb2da9"
+        ],
+        "c01/jobs/4c452ffb24fe437798b208d241b4c913/distance.csv": [
+          1798366684640209000,
+          "25c13735740a2168712594d2031141acd61143cb5f390b6f20124bc1308723cb"
+        ],
+        "c01/jobs/4c452ffb24fe437798b208d241b4c913/input_data": [
+          1798366682798850600,
+          "b2216ba6bb662afda6bf4e87db55015d0e548c224f599e7b7d1ca7b394c4105e"
+        ],
+        "c01/jobs/4c452ffb24fe437798b208d241b4c913/job.json": [
+          1798366686249722200,
+          "b6125a409b82788665b377b2ed1cc2670dd65b2ccef8fcc16c78953472773c93"
+        ],
+        "c01/jobs/4c452ffb24fe437798b208d241b4c913/program.scl": [
+          1798366682799352100,
+          "35c5ae368e8e1381a6bde78cc4c3dc51e697716cdc20b28fdea74861a393ac10"
+        ],
+        "c01/jobs/4c452ffb24fe437798b208d241b4c913/recipe-result.json": [
+          1798366686256309600,
+          "810b80b21f3d44fd2c1735b4aae48d8b79f10cfa1ec9e43f5f5f05a62446ead0"
+        ],
+        "c02/case.json": [
+          1798366689650787000,
+          "96559c433ca613e0132213925bed4215cb0ec4f6ff0da3d566c32192ed87ae48"
+        ],
+        "c03/case.json": [
+          1798366691621533500,
+          "27fddff449e785b2c97d3232047ab5b1320748070af3bfe6952bff5161362092"
+        ],
+        "c03/jobs/40b88f0f928f431ebc9a50ffad4cb4e7/distance.csv": [
+          1798366691455231700,
+          "b8fc6b4a980f31ecc12c3fe4225925640f38d6d250a340f1f284df79f053fb47"
+        ],
+        "c03/jobs/40b88f0f928f431ebc9a50ffad4cb4e7/input_data": [
+          1798366689690113300,
+          "b2216ba6bb662afda6bf4e87db55015d0e548c224f599e7b7d1ca7b394c4105e"
+        ],
+        "c03/jobs/40b88f0f928f431ebc9a50ffad4cb4e7/job.json": [
+          1798366691585389100,
+          "15e7441fbe6a349b0e7017c81da5c0bacf5b4f1a28ba966a5f77b22e657cb615"
+        ],
+        "c03/jobs/40b88f0f928f431ebc9a50ffad4cb4e7/program.scl": [
+          1798366689690113300,
+          "0dd9902531aaab943f3473c8f68e83f3b9d6f8738271942bf5fcd41892339397"
+        ],
+        "c03/jobs/40b88f0f928f431ebc9a50ffad4cb4e7/recipe-result.json": [
+          1798366691591906200,
+          "27e7025cb991aef305f36eb5e353611196071e38f8e7e0160e3ddf7c47ac6f84"
+        ],
+        "c04/case.json": [
+          1798366693807747300,
+          "c1df45528c19a719351a0477e6bd6580ebc88d81dc86551888c2d06e08422493"
+        ],
+        "c04/jobs/4d6825f5407f40ec9c76c1a8a591766d/distance.csv": [
+          1798366693462492600,
+          "9464ac785242faa6ee4700a026cdb24a73538a66792513d70a012fd45d1952e6"
+        ],
+        "c04/jobs/4d6825f5407f40ec9c76c1a8a591766d/input_data": [
+          1798366691757562900,
+          "b2216ba6bb662afda6bf4e87db55015d0e548c224f599e7b7d1ca7b394c4105e"
+        ],
+        "c04/jobs/4d6825f5407f40ec9c76c1a8a591766d/job.json": [
+          1798366693776085600,
+          "f7f7e4a0ec79cf04cd793268a8ab378f4e7b114abe5604b028ffbe1d66dfdf59"
+        ],
+        "c04/jobs/4d6825f5407f40ec9c76c1a8a591766d/program.scl": [
+          1798366691758562300,
+          "1fb8017012848275a48b17a726f335be8ca2d7c8fc51faa51a589c165cc53b1e"
+        ],
+        "c04/jobs/4d6825f5407f40ec9c76c1a8a591766d/recipe-result.json": [
+          1798366693782099300,
+          "754dd9eeea7a765b96eb7b08508f0da358515dc316e71c814dc47a3da8beb137"
+        ]
+      }
+    }
+  ],
+  "nodes": {
+    "1": {
+      "line": 266,
+      "digest": "710488066445d14c39a6c112dc5bcb079bc7d672c5e7c1014ff14cd08b80fc4b",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "4": {
+      "line": 269,
+      "digest": "0097d55a2c0d540c4aaa35e40990e1ce78a502d93c0df18f1c84ad1f13d36d06",
+      "xyz": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "16": {
+      "line": 281,
+      "digest": "d0672d428910201c074222cd564a4bc3b9dde0114bd29c8f371aeb9faae64b9d",
+      "xyz": [
+        0.0,
+        3.75,
+        1.0
+      ]
+    },
+    "46": {
+      "line": 311,
+      "digest": "8948b4b42149de80e5795b1a12e99eda88e3aa2adf6ecb19d27dce5eb5aa2ee8",
+      "xyz": [
+        1.25,
+        2.5,
+        0.33333334
+      ]
+    },
+    "324": {
+      "line": 589,
+      "digest": "6b13e9f68c623d679f48c2f6df2ee4ae9bea7bca461dd216b8779944fe3abe14",
+      "xyz": [
+        10.0,
+        10.0,
+        1.0
+      ]
+    }
+  },
+  "summary_sha256": "bc7925020eccaf0e8ecd689fdd343bc5a42a64d00fec61c9c72e506a7e6887aa",
+  "svg_sha256": "f5e0ccc4cc84ce50f466fefc25182def04caf2da01fbebab4b3001a1c4402e1d",
+  "recovered_receipt_sha256": "306b18a80492b819119fe7f61c4fd3b4d801e99dd368a6d09a712c7875bb2da9"
+}

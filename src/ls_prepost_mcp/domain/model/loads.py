@@ -12,13 +12,14 @@ is invented. Targets:
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 from functools import wraps
 from typing import TYPE_CHECKING
 
 import numpy as np
 
 from . import geometry, selectors, sets
-from ._identity import exact_integer
+from ._identity import exact_integer, identity_sequence, part_filter
 from .cards import insert_card
 from .fields import FieldError, single_line
 from .text import is_keyword
@@ -68,10 +69,20 @@ def _boundary_title(title, label):
     return title
 
 
+def _one_target(target: dict, *choices: str) -> None:
+    """Never treat a misspelled or conflicting target as an unrestricted selection."""
+    if isinstance(target, Mapping):
+        keys = set(target) - {"title"}
+        if len(keys) == 1 and keys.issubset(choices):
+            return
+    raise FieldError(f"Give exactly one of {', '.join(choices)} and an optional title")
+
+
 def _node_target(deck: KeywordDeck, target: dict) -> dict:
     """Resolve and validate with existing readers before allocating dependencies."""
     from .node_sets import NodeSets, integer
 
+    _one_target(target, "node_set", "nodes", "select", "selector")
     if "node_set" in target:
         sid = integer(target["node_set"], "Node set SID", positive=True)
         if sid not in deck.references(False).defined.get("node_set", set()):
@@ -84,12 +95,13 @@ def _node_target(deck: KeywordDeck, target: dict) -> dict:
         if chosen.entity_type != "node":
             raise FieldError("A load or boundary target Selector must select nodes")
         ids = selectors.resolve(deck, chosen).tolist()
+    elif "nodes" in target:
+        ids = identity_sequence(target["nodes"], "Target node ID")
     else:
-        select = dict(target.get("select") or {})
-        if "parts" in select:
-            select["parts"] = [exact_integer(value, "Selected Part ID") for value in select["parts"]]
-        ids = target["nodes"] if "nodes" in target else geometry.select_nodes(deck, **select).tolist()
-    ids = [integer(value, "Target node ID", positive=True) for value in ids]
+        select = part_filter(target["select"], "Selected")
+        ids = geometry.select_nodes(deck, **select).tolist()
+    if any(n <= 0 for n in ids):
+        raise FieldError("Target node ID must be positive")
     if not ids:
         raise FieldError("The target selects no nodes")
     if np.any(~np.isin(ids, NodeSets(deck).ids)):
@@ -105,18 +117,19 @@ def _node_set(deck: KeywordDeck, target: dict) -> int:
 
 
 def _segment_target(deck: KeywordDeck, target: dict) -> dict:
+    _one_target(target, "segment_set", "segments", "exterior")
     if "segment_set" in target:
         sid = exact_integer(target["segment_set"], "Segment set SID")
         if sid not in deck.references(False).defined.get("segment_set", set()):
             raise FieldError(f"Segment set {sid} is not defined")
         return {"segment_set": sid}
-    exterior = dict(target.get("exterior") or {})
-    if "parts" in exterior:
-        exterior["parts"] = [exact_integer(value, "Exterior Part ID") for value in exterior["parts"]]
-    rows = target["segments"] if "segments" in target else geometry.exterior_segments(deck, **exterior).tolist()
+    if "segments" in target:
+        rows = [identity_sequence(row, "Segment node ID") for row in target["segments"]]
+    else:
+        exterior = part_filter(target["exterior"], "Exterior")
+        rows = geometry.exterior_segments(deck, **exterior).tolist()
     if any(len(row) != 4 for row in rows):
         raise FieldError("Segments need 4 node IDs (repeat the third for triangles)")
-    rows = [[exact_integer(value, "Segment node ID") for value in row] for row in rows]
     if not rows:
         raise FieldError("The segment target selects no segments")
     return {"segments": rows, "title": _boundary_title(target.get("title"), "Segment-set title")}
@@ -132,6 +145,7 @@ def _segment_set(deck: KeywordDeck, target: dict) -> int:
 @_append_boundary
 def ensure_curve(deck: KeywordDeck, spec: dict) -> int:
     """Existing curve ID, or a new *DEFINE_CURVE from ``points`` (next free ID)."""
+    _one_target(spec, "lcid", "points")
     defined = deck.references(False).defined.get("curve", set())
     if "lcid" in spec:
         lcid = exact_integer(spec["lcid"], "Curve LCID")
@@ -172,6 +186,7 @@ def add_prescribed_motion(deck: KeywordDeck, target: dict, dof: str, motion: str
     """*BOUNDARY_PRESCRIBED_MOTION_SET, or _RIGID when ``target`` is ``{"rigid_part": pid}``."""
     fields = {"dof": DOFS[dof.lower()], "vad": MOTION[motion.lower()], "sf": float(sf)}
     if "rigid_part" in target:
+        _one_target(target, "rigid_part")
         pid = exact_integer(target["rigid_part"], "Rigid Part ID")
         if pid not in deck.references(False).defined.get("part", set()):
             raise FieldError(f"Part {pid} is not defined")
@@ -224,6 +239,7 @@ def add_initial_velocity(deck: KeywordDeck, target: dict, velocity: list[float])
     vx, vy, vz = (float(v) for v in velocity)
     defined = deck.references(False).defined
     if "part" in target or "part_set" in target:
+        _one_target(target, "part", "part_set")
         kind, styp = ("part", 2) if "part" in target else ("part_set", 1)
         ident = exact_integer(target[kind], "Initial-velocity " + kind + " ID")
         if ident not in defined.get(kind, set()):
@@ -243,7 +259,7 @@ def add_rigid_wall(deck: KeywordDeck, point: list[float], normal: list[float], t
     if head == tail:
         raise FieldError("normal must not be zero")
     friction = float(friction)
-    nsid = _node_set(deck, target) if target else 0
+    nsid = _node_set(deck, target) if target is not None else 0
     fields = {"nsid": nsid, "xt": tail[0], "yt": tail[1], "zt": tail[2], "xh": head[0], "yh": head[1],
               "zh": head[2], "fric": friction}
     return _card(deck, "*RIGIDWALL_PLANAR", fields, nsid=nsid)
