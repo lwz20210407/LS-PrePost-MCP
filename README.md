@@ -20,9 +20,111 @@
 
 **[🚀 快速开始](#quick)　·　[🤖 接入 AI 助手](#mcp)　·　[📖 工具与参数](docs/TOOLS.md)　·　[🧩 配套 Skill](skills/ls-prepost/SKILL.md)**
 
-[前处理](#pre)　·　[后处理](#post)　·　[原生自动化](#native)　·　[操作演示](#demo)　·　[版本兼容](#versions)　·　[开发进度](#docs)
+[🖼️ 原生图集](#gallery)　·　[前处理](#pre)　·　[后处理](#post)　·　[原生自动化](#native)　·　[操作演示](#demo)　·　[版本兼容](#versions)　·　[开发进度](#docs)
 
 </div>
+
+<a id="gallery"></a>
+
+## 🖼️ LS-PrePost 原生图集
+
+**[网格与装配](#mesh)　·　[变形与场量](#contours)　·　[部件筛选](#parts)　·　[时程曲线](#xyplot)**
+
+点击任意图片查看原始 PNG。以下 16 张图均由本机 LS-PrePost 导出，保留原始像素和画幅。
+
+<a id="mesh"></a>
+
+### 网格与装配
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/impeller.png"><img src="docs/images/gallery/impeller.png" width="100%" alt="离心叶轮 · 叶片与轮毂，12 片弯叶，19,248 个六面体单元"></a><br><b>离心叶轮 · 叶片与轮毂</b><br><sub>12 片弯叶，19,248 个六面体单元</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/coilover.png"><img src="docs/images/gallery/coilover.png" width="100%" alt="弹簧减振器 · 多部件装配，螺旋弹簧、活塞杆、筒体与端座"></a><br><b>弹簧减振器 · 多部件装配</b><br><sub>螺旋弹簧、活塞杆、筒体与端座</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/flanged-elbow.png"><img src="docs/images/gallery/flanged-elbow.png" width="100%" alt="法兰弯管 · 扫掠网格，沿 90° 弯头检查管壁分层和两端法兰"></a><br><b>法兰弯管 · 扫掠网格</b><br><sub>沿 90° 弯头检查管壁分层和两端法兰</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/honeycomb.png"><img src="docs/images/gallery/honeycomb.png" width="100%" alt="蜂窝夹层板 · 壳网格，局部保留上面板，露出蜂窝芯和底板"></a><br><b>蜂窝夹层板 · 壳网格</b><br><sub>局部保留上面板，露出蜂窝芯和底板</sub></td>
+</tr>
+</table>
+
+> **试着这样问助手**　打开我的 K 文件，列出各 Part 的名称和单元类型。先导出整体装配图，再放大叶轮入口或蜂窝芯交界处，保留网格线和坐标轴。
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/hub-detail.png"><img src="docs/images/gallery/hub-detail.png" width="100%" alt="叶轮入口放大，沿叶根查看网格如何过渡到轮毂附近"></a><br><b>叶轮入口放大</b><br><sub>沿叶根查看网格如何过渡到轮毂附近</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/core-detail.png"><img src="docs/images/gallery/core-detail.png" width="100%" alt="蜂窝芯局部放大，查看胞壁交汇处与上面板边缘的网格"></a><br><b>蜂窝芯局部放大</b><br><sub>查看胞壁交汇处与上面板边缘的网格</sub></td>
+</tr>
+</table>
+
+这四套自建 K 模型用于展示网格和视图操作。颜色区分部件。两张局部图由 LS-PrePost 调整相机后重新导出。
+
+<a id="contours"></a>
+
+### 从装配到变形，从变形到场量
+
+下列三组来自公开的 LS-DYNA 算例。左列查看几何和网格，右列按指定状态读取 `d3plot`，在变形构形上显示物理量。各图色标独立，单位沿用算例原值。
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/hat-profile.png"><img src="docs/images/gallery/hat-profile.png" width="100%" alt="三点弯曲 · 初始装配，帽形梁、上压辊与两个支承辊"></a><br><b>三点弯曲 · 初始装配</b><br><sub>帽形梁、上压辊与两个支承辊</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/bending-displacement.png"><img src="docs/images/gallery/bending-displacement.png" width="100%" alt="三点弯曲 · 合位移，第 3 态，观察压辊下方的挠曲和两端翘起"></a><br><b>三点弯曲 · 合位移</b><br><sub>第 3 态，观察压辊下方的挠曲和两端翘起</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/bolt-assembly.png"><img src="docs/images/gallery/bolt-assembly.png" width="100%" alt="螺栓搭接 · 变形构形，第 102 态，查看两块板的相对位置"></a><br><b>螺栓搭接 · 变形构形</b><br><sub>第 102 态，查看两块板的相对位置</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/bolt-plastic-strain.png"><img src="docs/images/gallery/bolt-plastic-strain.png" width="100%" alt="螺栓搭接 · 等效塑性应变，同一状态，查看孔边的局部分布"></a><br><b>螺栓搭接 · 等效塑性应变</b><br><sub>同一状态，查看孔边的局部分布</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/shell-solid.png"><img src="docs/images/gallery/shell-solid.png" width="100%" alt="壳与实体 · 变形构形，第 22 态，并排显示四组网格"></a><br><b>壳与实体 · 变形构形</b><br><sub>第 22 态，并排显示四组网格</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/shell-solid-uz.png"><img src="docs/images/gallery/shell-solid-uz.png" width="100%" alt="壳与实体 · Z 向位移，保留分量正负号，对照两端的位移方向"></a><br><b>壳与实体 · Z 向位移</b><br><sub>保留分量正负号，对照两端的位移方向</sub></td>
+</tr>
+</table>
+
+<a id="parts"></a>
+
+### 只看指定的 Part
+
+> **试着这样问助手**　打开螺栓搭接算例的第 102 态。只看 Part 10 的节点合位移，再切换到 Part 20 的壳厚度。导出两张图，告诉我最大位移和最小厚度各在哪里。
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/part10-displacement.png"><img src="docs/images/gallery/part10-displacement.png" width="100%" alt="Part 10 · 节点合位移，1,326 个节点，最大值位于节点 101316"></a><br><b>Part 10 · 节点合位移</b><br><sub>1,326 个节点，最大值位于节点 101316</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/part20-thickness.png"><img src="docs/images/gallery/part20-thickness.png" width="100%" alt="Part 20 · 壳厚度，556 个壳单元，最薄处为单元 200018"></a><br><b>Part 20 · 壳厚度</b><br><sub>556 个壳单元，最薄处为单元 200018</sub></td>
+</tr>
+</table>
+
+这两张图来自开发版 `render_fringe` 在 LS-PrePost 4.14 的实测。对照原始场数据，节点 **101316** 的合位移约为 **4.02621**，壳单元 **200018** 的厚度约为 **0.877755**。两者分别按节点号和单元号查找。
+
+<a id="xyplot"></a>
+
+### 用 XYPlot 比较能量和载荷
+
+双层结构压溃算例 FE01 同时记录了能量和两面刚性墙的法向力。左图可以看到动能下降、内能上升，右图可以对照两面墙受力的起止时刻。
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/bilayer-energy.png"><img src="docs/images/gallery/bilayer-energy.png" width="100%" alt="GLSTAT · 能量时程，动能、内能与总能，每条曲线 401 点"></a><br><b>GLSTAT · 能量时程</b><br><sub>动能、内能与总能，每条曲线 401 点</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/wall-forces.png"><img src="docs/images/gallery/wall-forces.png" width="100%" alt="RWFORC · 刚性墙法向力，两面刚性墙，每条曲线 401 点，保留原始符号"></a><br><b>RWFORC · 刚性墙法向力</b><br><sub>两面刚性墙，每条曲线 401 点，保留原始符号</sub></td>
+</tr>
+</table>
+
+两图使用同一段原始时间轴。能量由 `check_energy` 提取，法向力按 `rwforc` 的时间和墙号整理成 CSV，再交给 `render_xyplot`。共核对 **2,005 个曲线采样点**，未插值、滤波或换算单位。
+
+<details>
+<summary><b>查看图集的输入文件、来源与导出方式</b></summary>
+
+| 图组 | 模型或数据来源 | 原生操作 |
+|---|---|---|
+| 叶轮、减振器、弯管、夹层板 | 为本页编写的四套几何与网格示例，未求解 | 4.13 · 读取 K 文件，旋转、缩放和导出 PNG |
+| 帽形梁三点弯曲 | [Renumics / mesh2vec · Hatprofile.k 与 HAT.d3plot](https://github.com/Renumics/mesh2vec/tree/4b4b95ea465ea33a853728947fb34d374f5181e9/data/hat) · [MIT](https://github.com/Renumics/mesh2vec/blob/4b4b95ea465ea33a853728947fb34d374f5181e9/LICENSE) © 2023 Renumics | 4.13 · 初始装配、合位移 |
+| 螺栓搭接与部件筛选 | [editOpeniGame · Bolt_B_Explicit](https://github.com/9AE52/editOpeniGame/tree/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit) · [许可](https://github.com/9AE52/editOpeniGame/blob/8e89e01394267a2b18dc314cc3b01461c5735839/LICENSE) | 4.13 · 装配和塑性应变，4.14 · 分部件场图 |
+| 壳与实体对照 | [lasso-python · d3plot_solid_int](https://github.com/open-lasso-python/lasso-python/tree/3ceef6c7a8700afa03c6ffb852dd42d6a12bf676/test/test_data/d3plot_solid_int) · [许可](https://github.com/open-lasso-python/lasso-python/blob/3ceef6c7a8700afa03c6ffb852dd42d6a12bf676/LICENSE.md) © 2022 lasso-open-source | 4.13 · 变形和 Z 向位移 |
+| 双层结构压溃 | [DenyW / bilayer-crush-wave · FE01 / AB_s1](https://github.com/DenyW/bilayer-crush-wave/tree/a6571b6fdef7707a38af09ce5654e6d07d072480/data/raw/fe/FE01/AB_s1) · [数据许可](https://github.com/DenyW/bilayer-crush-wave/blob/a6571b6fdef7707a38af09ce5654e6d07d072480/LICENSE-DATA) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 4.14 · 从原始 GLSTAT、RWFORC 选列并重绘为原生 XYPlot |
+
+图集只收录原生输出图片。模型、求解结果和各自的许可说明请从源项目获取。图片展示对应输入和版本下的实际输出，完整功能的验收状态见[任务目录](docs/TASKS.md)。
+
+</details>
+
+[↑ 回到顶部](#top)　·　[用自己的文件试一试](#mcp)
 
 **求解前，检查模型里的定义和引用。求解后，把云图上的位置、数据表里的编号和曲线上的时刻对应起来。**
 
@@ -53,22 +155,7 @@ LS-PrePost-MCP 是一套面向 LS-DYNA 的本地前后处理工具。通过 [MCP
 
 ## 🎬 从一句工程需求到可核对的结果
 
-<table>
-<tr>
-<td width="50%" align="center"><a href="#pre"><b>🧩 前处理 · 几何选点与建集</b></a></td>
-<td width="50%" align="center"><a href="#post"><b>📊 后处理 · 场量与时程</b></a></td>
-</tr>
-<tr>
-<td align="center"><a href="#pre"><img src="docs/images/panel-sets.svg" width="100%" alt="两个壳单元共用一条边，显示 Part、节点与集合编号"></a></td>
-<td align="center"><a href="#post"><img src="docs/images/impact-fringe.png" width="100%" alt="由 LS-PrePost 输出的等效应力云图，保留时间、图例和极值编号"></a></td>
-</tr>
-<tr>
-<td valign="top">输入 <code>*.k</code>，指定几何位置。检查新集合的成员、原模型和输出副本。</td>
-<td valign="top">输入 <code>d3plot</code>，指定状态和物理量。对照场值、实体编号和时程数据。</td>
-</tr>
-</table>
-
-**前处理**从模型副本检查改了什么，**后处理**从原始结果核对读到了什么。两条流程都能在命令行或 MCP 客户端中独立完成。
+[从 K 文件按几何位置建集](#pre)　·　[从结果文件定位单元和导出曲线](#post)　·　[把命令整理成配方](#native)
 
 <a id="pre"></a>
 
@@ -428,7 +515,7 @@ Get-Content -LiteralPath $curve.artifacts[0].path -Tail 2
 
 ## 🖥️ 选择本机 LS-PrePost 版本
 
-主要原生验证环境是 Windows LS-PrePost 4.13.4。4.10 和 4.8 的已验证子集见[兼容性记录](docs/COMPATIBILITY.md)。算例中的 4.14 图像是单个算例的实测结果，其他版本和操作仍需分别核对。
+主要原生验证环境是 Windows LS-PrePost 4.13.4。4.10 和 4.8 的已验证子集见[兼容性记录](docs/COMPATIBILITY.md)。图集中的 4.14 图像来自对应算例的实测，其他版本和操作仍需分别核对。
 
 设置 `LSPP_EXECUTABLE` 选择默认程序。多版本并存时可用 `LSPP_EXECUTABLES` 登记多个路径，用 `list_installations` 检查配置，再用 `run_on_version` 在指定版本上执行支持的操作。[多版本配置](docs/INSTALL.md) · [历史版本与兼容范围](docs/COMPATIBILITY.md)
 
