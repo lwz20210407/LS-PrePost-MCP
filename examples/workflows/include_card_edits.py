@@ -56,9 +56,14 @@ def verify_edit(old, new, action, yield_gpa):
     require(action in ("insert", "delete"), "Unknown edit")
     if action == "delete":
         a, b = b, a
+    # This fixture pins the complete field guide and all four lexical values.
+    # Do not derive an oracle from the card formatter that produced the edit.
+    names = (b"ro", b"e", b"pr", b"da", b"db", b"unused")
+    comment = b"$#" + b"mid".rjust(8) + b"".join(s.rjust(10) for s in names) + b"\n"
+    fields = b"".join(s.rjust(10) for s in (b"901", b"7.85e-06", b"210.0", b"0.3")) + b"\n"
     require(len(b) == len(a) + 3 and b[:156] == a[:156] and b[159:] == a[156:]
-            and b[156] == b"*MAT_ELASTIC\n" and b[157].startswith(b"$#")
-            and b[158].endswith(b"\n") and len(b[158]) == 41, "Wrong insertion position or width")
+            and b[156:159] == [b"*MAT_ELASTIC\n", comment, fields],
+            "Wrong insertion position, field guide or fixed-column values")
     row = b[158]
     require(int(row[:10]) == 901 and tuple(float(row[i:i+10]) for i in (10, 20, 30)) == (7.85e-6, 210., .3),
             "Incorrect inserted material fields")

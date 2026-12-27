@@ -87,10 +87,13 @@ def test_rejects_off_target_bytes(change):
         edits.verify_edit(old, after, "set", .19)
 
 
-@pytest.mark.parametrize("change", ["wrong_id", "offset", "width", "extra", "duplicate", "bad_title"])
+@pytest.mark.parametrize("change", [
+    "wrong_id", "offset", "width", "extra", "duplicate", "bad_title",
+    "prefix_only", "wrong_column", "shifted_column", "dropped_unused", "comment_crlf", "same_value",
+])
 def test_fixed_width_insert_and_delete_are_exact_inverses(change):
     old = model()
-    header = b"*MAT_ELASTIC\n$#   fields\n"
+    header = b"*MAT_ELASTIC\n$#     mid        ro         e        pr        da        db    unused\n"
     values = b"       901  7.85e-06     210.0       0.3\n"
     new = old[edits.TARGET].replace(b"*MAT_PLASTIC_KINEMATIC", header + values + b"*MAT_PLASTIC_KINEMATIC")
     after = {**old, edits.TARGET: new}
@@ -107,7 +110,20 @@ def test_fixed_width_insert_and_delete_are_exact_inverses(change):
     if change == "duplicate":
         new = new.replace(header, header + values + header)
     if change == "bad_title":
-        new = new.replace(header, b"*MAT_RIGID\n$#   fields\n")
+        new = new.replace(b"*MAT_ELASTIC\n", b"*MAT_RIGID\n")
+    if change == "prefix_only":
+        new = new.replace(header, b"*MAT_ELASTIC\n$#   fields\n")
+    if change == "wrong_column":
+        new = new.replace(header, header.replace(b"ro", b"pr"))
+    if change == "shifted_column":
+        new = new.replace(header, header.replace(b" ro ", b"ro  "))
+    if change == "dropped_unused":
+        new = new.replace(header, header.replace(b"    unused", b""))
+    if change == "comment_crlf":
+        new = new.replace(header, header[:-1] + b"\r\n")
+    if change == "same_value":
+        new = new.replace(values, values.replace(b"210.0", b"  210"))
+    assert new != after[edits.TARGET]
     after[edits.TARGET] = new
     with pytest.raises(ValueError):
         edits.verify_edit(old, after, "insert", .19)
