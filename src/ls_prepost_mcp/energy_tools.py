@@ -34,8 +34,13 @@ class EnergyTools:
                      native_check: StrictBool = False) -> dict:
         """Q12: GLSTAT energy report plus optional MATSUM decomposition.
 
-        No native process by default. native_check=true runs a direct SCLBinout batch on staged
-        copies of uniquely owned binout branches only. Compares stored kinetic, internal, hourglass,
+        No native process by default. native_check=true with include_parts=false also accepts
+        one ASCII GLSTAT up to 64 MiB. Compares every complete supported printed energy column
+        to named CSV and XY exports at native single precision in a single batch. Rejects gaps
+        within a recorded column and times that collapse at native precision. No ASCII MATSUM check.
+
+        For binary input, native_check=true runs a direct SCLBinout batch on staged copies
+        of uniquely owned binout branches. Compares stored kinetic, internal, hourglass,
         eroded kinetic and eroded internal energy. GLSTAT additionally covers total energy, external work,
         sliding, damping, spring/damper and eroded hourglass energy if present. All stored Part IDs are
         checked when include_parts=true. No interpolation, derived metric or threshold validation.
@@ -66,8 +71,12 @@ class EnergyTools:
             kind = input_format
             if kind == "auto":
                 kind = "binout" if source.name.lower().startswith("binout") or _binary(source) else "ascii"
-            if native_check and kind != "binout":
-                raise ValueError("Native energy comparison requires a standard binout family")
+            if native_check and kind == "ascii":
+                if include_parts:
+                    raise ValueError("Native MATSUM comparison requires a standard binout family. "
+                                     "Use include_parts=false for an ASCII GLSTAT comparison.")
+                if source.stat().st_size > 64 * 1024**2:
+                    raise ValueError("Native ASCII energy comparison requires a GLSTAT file up to 64 MiB")
             part_source, sources = None, [source]
             if kind == "binout":
                 if matsum_path is not None:
@@ -123,8 +132,16 @@ class EnergyTools:
             if native_check:
                 if part_error:
                     raise ValueError("Cannot verify the requested MATSUM input: " + part_error)
-                summary["native_comparison"] = native_energy.verify(self, source, data, parts, identities, manifest)
-                native_checks.append(CheckResult(name="native_binout_energy_subset", status="passed"))
+                if kind == "ascii":
+                    from . import native_ascii_energy
+
+                    comparison = native_ascii_energy.verify(self, source, data, identities, manifest)
+                    check_name = "native_ascii_glstat_energy_subset"
+                else:
+                    comparison = native_energy.verify(self, source, data, parts, identities, manifest)
+                    check_name = "native_binout_energy_subset"
+                summary["native_comparison"] = comparison
+                native_checks.append(CheckResult(name=check_name, status="passed"))
             if kind == "binout":
                 current = {self.settings.input_path(str(p))
                            for shard in mpp_shards.shards(source) for p in mpp_shards.lasso_reads(shard)}
