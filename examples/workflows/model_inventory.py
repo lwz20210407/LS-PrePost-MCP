@@ -1,4 +1,4 @@
-"""Inspect shell/solid geometry via MCP or trace source Part links including beams and PART_CONTACT."""
+"""Inspect shell/solid and beam endpoint geometry via MCP or trace source Part links."""
 
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ from ls_prepost_mcp.domain.model import KeywordDeck, lists
 from ls_prepost_mcp.domain.model.access import confined, root_guard
 from ls_prepost_mcp.domain.model.operations import inspect_loaded_deck
 from ls_prepost_mcp.domain.model.schema import block_format
+from ls_prepost_mcp.entity_query import BEAM_SCOPE, keyword_part_rows
 
 FAMILIES = {"shell": "*ELEMENT_SHELL", "solid": "*ELEMENT_SOLID"}
 LINK_FAMILIES = {**FAMILIES, "beam": "*ELEMENT_BEAM"}
@@ -154,20 +155,7 @@ def source_links(info, model, files, filters):
         )
         types = {k for k in info["summary"]["keywords"] if k.startswith("*PART")}
         require(types <= {"*PART", "*PART_CONTACT"}, "Unsupported Part declaration")
-        parts = [dict(p, source="model_info") for p in info["parts"]]
-        require(all(p["keyword"] == "*PART" for p in parts), "Unexpected Part coverage in model_info")
-        for block in deck.blocks("*PART_CONTACT"):
-            ids = {key: deck.get(block, key).value for key in ("pid", "mid", "secid")}
-            parts.append(
-                dict(
-                    **ids,
-                    keyword=block.name,
-                    heading=deck.get(block, "title").value,
-                    file=str(block.file.path),
-                    line=block.line_number,
-                    source="KeywordDeck.get",
-                )
-            )
+        parts = keyword_part_rows(deck, info)
         rows = declarations(dict(info, parts=parts), model, files, links_only=True)
         for key, family in (("parts", "part"), ("materials", "material"), ("sections", "section")):
             require(rows[key].keys() == refs.defined[family], f"Missing {key} declarations")
@@ -267,6 +255,9 @@ def reconcile(data, rows, ids, totals):
         and [r["entity_id"] for r in entities] == list(ids),
         "Unexpected Part selection",
     )
+    families = LINK_FAMILIES if "*ELEMENT_BEAM" in totals else FAMILIES
+    if "beam" in families:
+        require(data.get("beam_scope") == BEAM_SCOPE, "Missing beam endpoint scope")
     counts = Counter()
     for item in entities:
         part = rows["parts"][item["entity_id"]]
@@ -276,7 +267,7 @@ def reconcile(data, rows, ids, totals):
         require(
             item["entity_type"] == "part"
             and natural(n)
-            and ec.keys() == FAMILIES.keys()
+            and ec.keys() == families.keys()
             and all(natural(v) for v in ec.values()),
             "Invalid Part counts",
         )
@@ -294,7 +285,7 @@ def reconcile(data, rows, ids, totals):
             require(n == 0 and box is None, "Empty Part has geometry")
         counts.update(ec)
     whole = len(ids) == len(rows["parts"])
-    for family, keyword in FAMILIES.items():
+    for family, keyword in families.items():
         total = totals.get(keyword, 0)
         require(
             counts[family] == total if whole else counts[family] <= total, "Part and global counts differ"
@@ -304,6 +295,7 @@ def reconcile(data, rows, ids, totals):
         element_counts=dict(counts),
         parts=entities,
         coordinate_units=data["coordinate_units"],
+        **({"beam_scope": BEAM_SCOPE} if "beam" in families else {}),
     )
 
 
@@ -321,6 +313,7 @@ def receipt(work, result, model, files, selector):
         state=None,
         quantity=None,
         units=None,
+        stored_point=None,
     )
     require(
         record["action"] == "query_entities"
@@ -369,12 +362,15 @@ async def inventory(source, destination, profile="compact", *, links_only=False,
         info, first = await measured(session, profile, "model_info", model=str(model))
         first["elapsed_since_entry"] = perf_counter() - start
         first["within_60s"] = first["seconds"] <= LIMIT
-        if links_only:
+        linked = None
+        if links_only or {"*PART_CONTACT", "*ELEMENT_BEAM"}.intersection(info.data["summary"]["keywords"]):
             first["data_sha256"] = checksum(info.data)
-            rows, selected = source_links(info.data, model, inputs, filters)
-            query = second = None
+            rows, linked = source_links(info.data, model, inputs, filters)
         else:
             rows = declarations(info.data, model, inputs)
+        if links_only:
+            selected, query, second = linked, None, None
+        else:
             selector = select(rows["parts"], filters)
             result, second = await measured(
                 session, profile, "query_entities", path=str(model), selector=selector.model_dump(mode="json")
@@ -383,6 +379,14 @@ async def inventory(source, destination, profile="compact", *, links_only=False,
     if not links_only:
         query = receipt(work, result, model, inputs, selector)
         selected = reconcile(result.data, rows, selector.predicate.ids, info.data["elements"])
+        if linked:
+            for entity, expected in zip(selected["parts"], linked["parts"], strict=True):
+                require(
+                    entity["entity_id"] == expected["entity_id"]
+                    and all(expected["element_counts"][k] == v for k, v in entity["element_counts"].items()),
+                    "Part geometry and source ownership differ",
+                )
+            selected["source_links"] = linked
     overview = {k: list(v.values()) for k, v in rows.items()}
     overview.update(elements=info.data["elements"], mesh_checked=info.data["references"]["mesh_checked"])
     report = dict(
@@ -428,7 +432,9 @@ def main():
                 query_entities=report["query_entities"],
                 global_elements=report["global_inventory"]["elements"],
                 selected_elements=report["selection"]["element_counts"],
-                scope=report["selection"].get("scope", "Shell/solid reference geometry"),
+                scope=report["selection"].get(
+                    "scope", report["selection"].get("beam_scope", "Shell/solid reference geometry")
+                ),
             )
         )
     )

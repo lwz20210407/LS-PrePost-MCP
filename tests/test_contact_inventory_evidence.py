@@ -79,3 +79,28 @@ def test_contact_inventory_observations():
         and r["named_tree_sha256"] == proof["tree_sha256"]
         for r in checks
     )
+
+
+def test_contact_geometry_keeps_beam_endpoints_and_original_set_links_separate():
+    folder = PROOFS / "p01-contact"
+    links = json.loads((folder / "observations.json").read_bytes())
+    raw = (folder / "geometry.json").read_text(encoding="utf8")
+    assert not re.search(r"(?<!\w)[a-zA-Z]:[\\/]|/Users/|/home/|\\\\", raw)
+    data = json.loads(raw)
+    assert data["inputs"] == links["inputs"] and data["corpus"] == links["corpus"]
+    assert data["native_run"] is data["keyword_manager_verified"] is data["links_only"] is False
+    assert data["level"] == "L1" and data["runs"].keys() == {"compact", "full"}
+    compact, full = (data["runs"][k] for k in ("compact", "full"))
+    assert compact["receipt"]["job_id"] != full["receipt"]["job_id"]
+    assert compact["model_info"]["data_sha256"] == full["model_info"]["data_sha256"]
+    assert all(run["query_entities"]["seconds"] > 0 for run in (compact, full))
+    selection = data["selection"]
+    assert "N1/N2" in selection["beam_scope"] and selection["all_parts_selected"]
+    assert selection["element_counts"] == {"shell": 556, "solid": 784, "beam": 1}
+    assert [p["node_count"] for p in selection["parts"]] == [1326, 617, 2]
+    assert selection["parts"][-1]["bounds"] == [[0, -2.2, 0], [2.058975e-7, 0, 0]]
+    for src, part, prior in zip(selection["source_links"]["parts"], selection["parts"], links["parts"], strict=True):
+        for key, field in (("entity_id", "pid"), ("section_id", "secid"), ("material_id", "mid")):
+            assert src[key] == part[key] == prior[field]
+        assert src["element_counts"] == part["element_counts"]
+        assert part["element_counts"][prior["element_type"]] == prior["elements"]

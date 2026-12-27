@@ -17,7 +17,7 @@ from typing import Literal
 
 from pydantic import StrictInt
 
-from .core.contracts import Artifact, CheckResult, JobResult, Selector
+from .core.contracts import Artifact, CheckResult, Identifier, JobResult, Selector
 from .jobs import atomic_json
 
 BACKEND = "keyword-engine"
@@ -48,18 +48,22 @@ class ModelTargetTools:
     """Mixed into Service: needs ``self.settings`` (input paths) and ``self.jobs`` (job directories)."""
 
     def query_entities(self, path: str, selector: Selector, source_kind: Literal["keyword", "d3plot"] = "keyword",
-                       state: StrictInt | None = None, quantity: str | None = None, units: str | None = None) -> dict:
-        """G04: identify node/solid/shell/Part IDs, coordinates, connectivity and Part/material links from disk.
+                       state: StrictInt | None = None, quantity: str | None = None, units: str | None = None,
+                       stored_point: Identifier | None = None) -> dict:
+        """G04: identify nodes, elements and Parts. Report coordinates, connectivity and available links.
 
-        Keyword uses the shared Include/parameter engine and reference Selector. d3plot currently
-        requires explicit ID selectors; state is 1-based, deformed selectors use their own explicit state.
-        Optional quantity/state/units gives a shared-reader scalar result. Missing binary material user
-        IDs remain null with partial status, never guessed from MAT type or a neighboring .k file.
+        Keyword input uses the shared Include and parameter engine and reference coordinates.
+        For d3plot, use IDs, confirmed Part filters and Boolean predicates. Spatial filters apply
+        to node positions and solid, shell, thick-shell or beam centers, excluding Part entities.
+        Beam endpoints are N1/N2. A deformed selector needs a 1-based state.
+        For scalar results give quantity, state and units. A 1-based stored_point on solid, shell or
+        thick-shell quantities selects a stored slot, without inferring its physical integration
+        point or shell surface. Unconfirmed Part and material IDs stay null with partial status.
         At most 1000 identified entities; coordinates/quantities stay as stored, no unit/frame transform.
         """
         from .entity_query import query_entities
 
-        return query_entities(self, path, selector, source_kind, state, quantity, units)
+        return query_entities(self, path, selector, source_kind, state, quantity, units, stored_point)
 
     def save_model(self, model: str, expected_counts: dict[str, StrictInt] | None = None,
                    expected_part_ids: list[StrictInt] | None = None) -> dict:

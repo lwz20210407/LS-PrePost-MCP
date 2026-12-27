@@ -1,0 +1,822 @@
+{
+  "task": "G04",
+  "tree": "c42dc609ff49973e1acf546cefd7aec4f41303e0",
+  "native_executed": false,
+  "reader": "lasso-python 2.0.4",
+  "sources": {
+    "beam": {
+      "family_sha256": "854d377e049dadfa1c400a40176a49a6c4037b61aebc7ed541a154f14225c476",
+      "volumes": 3
+    },
+    "beamip": {
+      "family_sha256": "cd8a6f92aa69e60a2ac03387611d9e3803d18fa8f7da351649e437d75acf988e",
+      "volumes": 2
+    },
+    "bolt": {
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "volumes": 103
+    },
+    "projectile": {
+      "family_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da",
+      "volumes": 17
+    },
+    "uqpy": {
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "volumes": 3
+    },
+    "solid-int": {
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "volumes": 23
+    }
+  },
+  "modules_sha256_lf": {
+    "entity_query.py": "24796c590326d968c811de6f9f887cd39db1fa0ae8533038a89347fd287341bc",
+    "result_entities.py": "bfdd6d1f6a957e57b8a372798a7cb968fd476aa5019a8e878c4ac5ea8286ddfe",
+    "model_target_tools.py": "41c1da12cbdf46081e25d9bf747ce128891e957328a2b2deb2c68d9800a7649f",
+    "post_backend.py": "306fdc6c2a758dcd7675aa891c29c73d2fdecda9327fbdc84623f313124ce132",
+    "domain/results/lasso_backend.py": "2c50d60777df1092aab94b2ffcb4ff7a15dfa79672981c19bf7f606c380b1000"
+  },
+  "cases": [
+    {
+      "case": "ansys-axial",
+      "key": "beam",
+      "status": "partial",
+      "parameters": {
+        "selector": {
+          "entity_type": "beam",
+          "predicate": {
+            "kind": "all"
+          },
+          "validity": "all"
+        },
+        "state": 12,
+        "source_kind": "d3plot",
+        "quantity": "axial_force",
+        "units": "as_stored"
+      },
+      "count": 544,
+      "first_id": 1769,
+      "last_id": 2312,
+      "ids_i64le_sha256": "eed133998a80b6cd7ce96e300fe785697a1ad0791cf9b8d9660a8d4143c458ff",
+      "coordinates_sha256": "5975ddfc364137ee9c42ddb1a1c10cdc0757e0b33713967c21055feffb5021bc",
+      "links_sha256": "370a1a3286b8beac62dd4c5e4be043d5e2aedc351c3687fc3a7073f9da57cf2d",
+      "part_id_scope": "unconfirmed_title_ids",
+      "part_links_sha256": "1338593b1981c282a568daa982818851f920f4972c4517072c369ef178c58f9f",
+      "unknown_part_count": 544,
+      "alive": 544,
+      "deleted": 0,
+      "state_time": 10.001173973083496,
+      "scalar_count": 544,
+      "values_f64le_sha256": "bd4ac325a892ffeacb39e1b3eaf64d70848e7530c0277744a22887311839c7ae",
+      "max_abs_error": 0,
+      "entity_rows_sha256": "120ad443da9be92115718c122469167c936def39ec517567e34f59daf648d258",
+      "jobs": {
+        "full": "5552cc3031ff405a844072b3b207c07b",
+        "compact": "15558527d21b43f7818be28cb4feb172"
+      }
+    },
+    {
+      "case": "lasso-axial",
+      "key": "beamip",
+      "status": "partial",
+      "parameters": {
+        "selector": {
+          "entity_type": "beam",
+          "predicate": {
+            "kind": "all"
+          },
+          "validity": "all",
+          "configuration": "deformed",
+          "state": 2
+        },
+        "state": 2,
+        "source_kind": "d3plot",
+        "quantity": "axial_force",
+        "units": "as_stored"
+      },
+      "count": 1,
+      "first_id": 1,
+      "last_id": 1,
+      "ids_i64le_sha256": "7c9fa136d4413fa6173637e883b6998d32e1d675f88cddff9dcbcf331820f4b8",
+      "coordinates_sha256": "a52bc60b64de810083f3cb37601f040a39145cd0e833a7fd4b8d0240d944b7b6",
+      "links_sha256": "12849a365ef01811c2acec26370164969d77976ec5f6ece5096f4d70ff167427",
+      "part_id_scope": "unconfirmed_title_ids",
+      "part_links_sha256": "1d8fc6ceb1f94c6326d6d5483d258fcb2e179e9869325b245d105c2219bf69fd",
+      "unknown_part_count": 1,
+      "alive": 1,
+      "deleted": 0,
+      "state_time": 0.0017400739016011357,
+      "scalar_count": 1,
+      "values_f64le_sha256": "143b2c9cf088a8bb4e6aeb9b8b69b1c100913c5a3c2614a397de47843c1a5703",
+      "max_abs_error": 0,
+      "entity_rows_sha256": "46487c3e7dc9351a9ef062e89f0286d447f84ae2b91dd5dd482f310451283a7d",
+      "jobs": {
+        "full": "af6d55ed10bb4decb6a04c49b50e9eeb",
+        "compact": "8481db925db54926a8144440f66ec715"
+      }
+    },
+    {
+      "case": "bolt-axial",
+      "key": "bolt",
+      "status": "partial",
+      "parameters": {
+        "selector": {
+          "entity_type": "beam",
+          "predicate": {
+            "kind": "all"
+          },
+          "validity": "all",
+          "configuration": "deformed",
+          "state": 102
+        },
+        "state": 102,
+        "source_kind": "d3plot",
+        "quantity": "axial_force",
+        "units": "as_stored"
+      },
+      "count": 70,
+      "first_id": 1000000,
+      "last_id": 3100067,
+      "ids_i64le_sha256": "4a894e81fc562acd52415d5e207c2077ae02d5543da529a9f29dcde3102aa484",
+      "coordinates_sha256": "17f5b67462df355ebf4eea5c3f3044a7ca37d93f49a352cea8827952e0c550da",
+      "links_sha256": "6f46d1837f94b6f9074e03c5c4724a1aac57c343ece6ce4c513709548fba8d88",
+      "part_id_scope": "stored_user_ids",
+      "part_links_sha256": "23259010dea021659738de8a4c3083629f08bfc8b23a2c7e2f2481d83dfcdffa",
+      "unknown_part_count": 0,
+      "alive": 70,
+      "deleted": 0,
+      "state_time": 5.00006628036499,
+      "scalar_count": 70,
+      "values_f64le_sha256": "3f479db0d5b569b8193897ad21a57213e1262e047edcc2f9cabf55325fc1f239",
+      "max_abs_error": 0,
+      "entity_rows_sha256": "b5df94d4d16b367dce067fb6af9fd0b6bdad391bb74d1df9fa1d83614e325a00",
+      "jobs": {
+        "full": "54c50181da8047afae0b1b22698e5db6",
+        "compact": "1597de2d82d54beaa071a9fa548134fa"
+      }
+    },
+    {
+      "case": "bolt-sphere",
+      "key": "bolt",
+      "status": "partial",
+      "parameters": {
+        "selector": {
+          "entity_type": "beam",
+          "predicate": {
+            "kind": "sphere",
+            "center": [
+              2.684209539438598e-05,
+              -1.6000006198883057,
+              7.74020406879572e-07
+            ],
+            "radius": 0.0001
+          },
+          "validity": "all"
+        },
+        "state": 101,
+        "source_kind": "d3plot",
+        "quantity": "axial_force",
+        "units": "as_stored"
+      },
+      "count": 2,
+      "first_id": 1000000,
+      "last_id": 1000001,
+      "ids_i64le_sha256": "2499db1209b102ac7ace789934f69506a22f2f1ee94deaf7bca02b0b6e6f77c7",
+      "coordinates_sha256": "630303e5f9fee33485dfd5f77e5352c5eafa0928b792225cc0b13e0c5d86b7ca",
+      "links_sha256": "811d2628020b0d7e9f2387cc8e58f55eaf9067a45d35cf37729a89b62aa6463d",
+      "part_id_scope": "stored_user_ids",
+      "part_links_sha256": "e6ed5e5ba1ffdb00c5e74bc012817eac783eea305479b95deeb36312d0ee164f",
+      "unknown_part_count": 0,
+      "alive": 2,
+      "deleted": 0,
+      "state_time": 4.9998579025268555,
+      "scalar_count": 2,
+      "values_f64le_sha256": "a7559b958de54f4064149a0030822e283d6e5a5c1835b99ec858425c72da19a7",
+      "max_abs_error": 0,
+      "entity_rows_sha256": "bb6c3be0e358f5aad38c67886f7df5f9d9f8862b726d7ea7f45abe8946e81575",
+      "jobs": {
+        "full": "6d220b9906664aeebf1809a4777d0bcf",
+        "compact": "78e7d327c36b4a959db29d15ab8e8190"
+      }
+    },
+    {
+      "case": "bolt-reference",
+      "key": "bolt",
+      "status": "partial",
+      "parameters": {
+        "selector": {
+          "entity_type": "node",
+          "predicate": {
+            "kind": "boolean",
+            "operator": "intersection",
+            "operands": [
+              {
+                "kind": "parts",
+                "ids": [
+                  20
+                ]
+              },
+              {
+                "kind": "plane",
+                "origin": [
+                  74,
+                  0,
+                  0
+                ],
+                "normal": [
+                  1,
+                  0,
+                  0
+                ],
+                "tolerance": 0,
+                "side": "positive"
+              }
+            ]
+          },
+          "validity": "all"
+        },
+        "state": 102,
+        "source_kind": "d3plot"
+      },
+      "count": 17,
+      "first_id": 200034,
+      "last_id": 200614,
+      "ids_i64le_sha256": "e80358a674d8688552e7d1e5773fc4322dc8cb3f649354894735bb6a1e2eba9d",
+      "coordinates_sha256": "57c5d52686361458e45e1e574bac1417ce5423f11653ae1f2796937893b8fd09",
+      "links_sha256": null,
+      "part_id_scope": "stored_user_ids",
+      "part_links_sha256": "646f5b77cde5043e264b926b525fcf84aaa2e208b238cc009f8e2cdc6951670f",
+      "unknown_part_count": 0,
+      "alive": 0,
+      "deleted": 0,
+      "state_time": 5.00006628036499,
+      "scalar_count": 0,
+      "values_f64le_sha256": null,
+      "max_abs_error": null,
+      "entity_rows_sha256": "fb1c797d84dbfac2888311144593a3248509217741356e2c048094a39c0a0eb6",
+      "jobs": {
+        "full": "c2c73e7187bc4c38b55e42582717ffde",
+        "compact": "bcccdcd3a0594f368b81d355838c99a9"
+      }
+    },
+    {
+      "case": "bolt-deformed",
+      "key": "bolt",
+      "status": "partial",
+      "parameters": {
+        "selector": {
+          "entity_type": "node",
+          "predicate": {
+            "kind": "boolean",
+            "operator": "intersection",
+            "operands": [
+              {
+                "kind": "parts",
+                "ids": [
+                  20
+                ]
+              },
+              {
+                "kind": "plane",
+                "origin": [
+                  74,
+                  0,
+                  0
+                ],
+                "normal": [
+                  1,
+                  0,
+                  0
+                ],
+                "tolerance": 0,
+                "side": "positive"
+              }
+            ]
+          },
+          "validity": "all",
+          "configuration": "deformed",
+          "state": 102
+        },
+        "state": 102,
+        "source_kind": "d3plot",
+        "quantity": "displacement_x",
+        "units": "as_stored"
+      },
+      "count": 51,
+      "first_id": 200001,
+      "last_id": 200614,
+      "ids_i64le_sha256": "8dd90a4e3a5a74f7a2f6124a421a14b32af043fbaf83db896de3960e1de2e66c",
+      "coordinates_sha256": "0f908b4e1910d14acc01be4f57ec1d4aff697826478bb81dace4f515389bc5f7",
+      "links_sha256": null,
+      "part_id_scope": "stored_user_ids",
+      "part_links_sha256": "4db1d337e382f6f2f5b998df66fdfd06429c6a946c3ec1912490910fb2d22e84",
+      "unknown_part_count": 0,
+      "alive": 0,
+      "deleted": 0,
+      "state_time": 5.00006628036499,
+      "scalar_count": 51,
+      "values_f64le_sha256": "64225ed7b91f4fec27c2fdfa3289246d724121d855d1e47e2fe21b90145accd4",
+      "max_abs_error": 0,
+      "entity_rows_sha256": "710fad366a3eb0689cc313c73d2e107b325a79ee8eb5b1618d056e7a60846b8b",
+      "jobs": {
+        "full": "d60c76c4fa11461b8cb47f2e37e1c1dc",
+        "compact": "c341a349bfe44868ba32178c1ad13214"
+      }
+    },
+    {
+      "case": "bolt-parts",
+      "key": "bolt",
+      "status": "partial",
+      "parameters": {
+        "selector": {
+          "entity_type": "part",
+          "predicate": {
+            "kind": "all"
+          },
+          "validity": "all",
+          "configuration": "deformed",
+          "state": 102
+        },
+        "state": 102,
+        "source_kind": "d3plot",
+        "quantity": "kinetic_energy",
+        "units": "as_stored"
+      },
+      "count": 7,
+      "first_id": 10,
+      "last_id": 310,
+      "ids_i64le_sha256": "2db1021eb3c047f5ed19279b898f1c8c032146875be282e86ba2a213942634d2",
+      "coordinates_sha256": "ced5689bedf39c6ef5e0b3d8b125dee424b16c9ccbaa23fb0eec2c5a51c58224",
+      "links_sha256": null,
+      "part_id_scope": "stored_user_ids",
+      "part_links_sha256": null,
+      "unknown_part_count": 0,
+      "alive": 0,
+      "deleted": 0,
+      "state_time": 5.00006628036499,
+      "scalar_count": 7,
+      "values_f64le_sha256": "edba932c0472d3a78984dfb62ec0fe08f15c7c222a46572f2899e9bd78609ea2",
+      "max_abs_error": 0,
+      "entity_rows_sha256": "2e9650db66dee1d1dd5546d7bbefb4287f54fd0773599f6c924898124da55209",
+      "jobs": {
+        "full": "8361f57a0b9a445d8ad866317de9681c",
+        "compact": "22c52a95958c4b22b6ac2472debe2053"
+      }
+    },
+    {
+      "case": "bolt-shell",
+      "key": "bolt",
+      "status": "partial",
+      "parameters": {
+        "selector": {
+          "entity_type": "shell",
+          "predicate": {
+            "kind": "parts",
+            "ids": [
+              20
+            ]
+          },
+          "validity": "all",
+          "configuration": "deformed",
+          "state": 102
+        },
+        "state": 102,
+        "source_kind": "d3plot",
+        "quantity": "sxx",
+        "units": "as_stored",
+        "stored_point": 2
+      },
+      "count": 556,
+      "first_id": 200000,
+      "last_id": 200555,
+      "ids_i64le_sha256": "11c6c19e3c25f74629c45813f6f257a25e491df5b42ff1059387ffca5ba7928b",
+      "coordinates_sha256": "c2ecf777f65df7db73d139934e44a6d7a33f241970063c38abb3b8430ff75df7",
+      "links_sha256": "bce897fe9dbfe94c7642e748a6d6d0e6b9bee534eb6bb1ed9d467aa1d3425bc5",
+      "part_id_scope": "stored_user_ids",
+      "part_links_sha256": "ce211cd348e5f1465beb6121af806e07449c057c4104197a375aed3ab7618d45",
+      "unknown_part_count": 0,
+      "alive": 556,
+      "deleted": 0,
+      "state_time": 5.00006628036499,
+      "scalar_count": 556,
+      "values_f64le_sha256": "7db629623da6765e88eb712a3a115c8b83f354f0081d73566c95621df7fd9b42",
+      "max_abs_error": 0,
+      "entity_rows_sha256": "a1d87af34cb106fe6888bdc3c9b6c804c66deade1aa13a94de3df31dc292a1e8",
+      "jobs": {
+        "full": "d39f6d1905654e6b9926b59a69251637",
+        "compact": "ad20ea26c04947d495454deff2cae53a"
+      },
+      "q03": {
+        "jobs": {
+          "full": "7f19f2e204be43f0bcf33644178a07c0",
+          "compact": "295dcad4dc664772bba2ac0b0eaf2f90"
+        },
+        "count": 556,
+        "max_abs_error": 0
+      }
+    },
+    {
+      "case": "uqpy-1",
+      "key": "uqpy",
+      "status": "partial",
+      "parameters": {
+        "selector": {
+          "entity_type": "shell",
+          "predicate": {
+            "kind": "all"
+          },
+          "validity": "alive",
+          "configuration": "deformed",
+          "state": 40
+        },
+        "state": 40,
+        "source_kind": "d3plot",
+        "quantity": "syy",
+        "units": "as_stored",
+        "stored_point": 1
+      },
+      "count": 75,
+      "first_id": 1,
+      "last_id": 75,
+      "ids_i64le_sha256": "8ae235fbc4348c4cb636852c23834e138c1e3226cfd8cf964bd5c8a890a50f40",
+      "coordinates_sha256": "d5590a63d764a0415dffd95d0dde4e61f2043ccdb2b5809a44c226e22e3c6402",
+      "links_sha256": "b36dc456c5350e0fd3dbfde1808aea3bf1d1dead4beab7a6fd0e954c43f14fd2",
+      "part_id_scope": "unconfirmed_title_ids",
+      "part_links_sha256": "edc0929e239233c14b87bed5975aef9415e9cbde8dd758db1c56fdfce062bf31",
+      "unknown_part_count": 75,
+      "alive": 75,
+      "deleted": 0,
+      "state_time": 38.0006103515625,
+      "scalar_count": 75,
+      "values_f64le_sha256": "b7d770f6a8e0d0390a52b8336a669c4693a0dcc6510ebe978e6050601bf1bc56",
+      "max_abs_error": 0,
+      "entity_rows_sha256": "565f4b2c5834d48cc0cc8e14dc0f7afb8aa01038eab4c0fd8873516afbc1e038",
+      "jobs": {
+        "full": "5cb267bff5f74824b6bf79306b554c77",
+        "compact": "57870e7b828d41aab8b730c35e7507e1"
+      },
+      "q03": {
+        "jobs": {
+          "full": "bab7d81edab14466a6a61bce20fbf34c",
+          "compact": "f00d518f936b4fb1be5f5ef99d4d92d4"
+        },
+        "count": 75,
+        "max_abs_error": 0
+      }
+    },
+    {
+      "case": "uqpy-2",
+      "key": "uqpy",
+      "status": "partial",
+      "parameters": {
+        "selector": {
+          "entity_type": "shell",
+          "predicate": {
+            "kind": "all"
+          },
+          "validity": "alive",
+          "configuration": "deformed",
+          "state": 40
+        },
+        "state": 40,
+        "source_kind": "d3plot",
+        "quantity": "syy",
+        "units": "as_stored",
+        "stored_point": 2
+      },
+      "count": 75,
+      "first_id": 1,
+      "last_id": 75,
+      "ids_i64le_sha256": "8ae235fbc4348c4cb636852c23834e138c1e3226cfd8cf964bd5c8a890a50f40",
+      "coordinates_sha256": "d5590a63d764a0415dffd95d0dde4e61f2043ccdb2b5809a44c226e22e3c6402",
+      "links_sha256": "b36dc456c5350e0fd3dbfde1808aea3bf1d1dead4beab7a6fd0e954c43f14fd2",
+      "part_id_scope": "unconfirmed_title_ids",
+      "part_links_sha256": "edc0929e239233c14b87bed5975aef9415e9cbde8dd758db1c56fdfce062bf31",
+      "unknown_part_count": 75,
+      "alive": 75,
+      "deleted": 0,
+      "state_time": 38.0006103515625,
+      "scalar_count": 75,
+      "values_f64le_sha256": "e44563f02d556336da5765e4bdd7401ab31c361e300e34e091de4cfe7e2973e2",
+      "max_abs_error": 0,
+      "entity_rows_sha256": "92e02aa95a06fa66cbcdef6128b1849aaf44320afee5f5818e482f50c61406b6",
+      "jobs": {
+        "full": "f4992bdf2b9349379a6607f828d87f92",
+        "compact": "d6a6725ef3ef408b91a401678631c5bc"
+      },
+      "q03": {
+        "jobs": {
+          "full": "3a581b4b94a04fe3b44a79c9a772d334",
+          "compact": "67e83d614236465b9e41e358ce5c842f"
+        },
+        "count": 75,
+        "max_abs_error": 0
+      }
+    },
+    {
+      "case": "uqpy-3",
+      "key": "uqpy",
+      "status": "partial",
+      "parameters": {
+        "selector": {
+          "entity_type": "shell",
+          "predicate": {
+            "kind": "all"
+          },
+          "validity": "alive",
+          "configuration": "deformed",
+          "state": 40
+        },
+        "state": 40,
+        "source_kind": "d3plot",
+        "quantity": "syy",
+        "units": "as_stored",
+        "stored_point": 3
+      },
+      "count": 75,
+      "first_id": 1,
+      "last_id": 75,
+      "ids_i64le_sha256": "8ae235fbc4348c4cb636852c23834e138c1e3226cfd8cf964bd5c8a890a50f40",
+      "coordinates_sha256": "d5590a63d764a0415dffd95d0dde4e61f2043ccdb2b5809a44c226e22e3c6402",
+      "links_sha256": "b36dc456c5350e0fd3dbfde1808aea3bf1d1dead4beab7a6fd0e954c43f14fd2",
+      "part_id_scope": "unconfirmed_title_ids",
+      "part_links_sha256": "edc0929e239233c14b87bed5975aef9415e9cbde8dd758db1c56fdfce062bf31",
+      "unknown_part_count": 75,
+      "alive": 75,
+      "deleted": 0,
+      "state_time": 38.0006103515625,
+      "scalar_count": 75,
+      "values_f64le_sha256": "ef295820a6aac93dac78de9a54d8ebd0968d95a6005bb769880070fbe371c2c6",
+      "max_abs_error": 0,
+      "entity_rows_sha256": "22f434bca7633d1941956f1b8c6bc06383badc0e08d5fee00442c2494589e68e",
+      "jobs": {
+        "full": "bb235018c2534458bea4a6b265554c5c",
+        "compact": "bcd34e91bb2a4667aff7438114f63ddf"
+      },
+      "q03": {
+        "jobs": {
+          "full": "dd6aa3a985784603bf812e2b17cda180",
+          "compact": "7e91ed7032ad488c8b79b4da0cb02ce2"
+        },
+        "count": 75,
+        "max_abs_error": 0
+      }
+    },
+    {
+      "case": "rund-solid",
+      "key": "solid-int",
+      "status": "partial",
+      "parameters": {
+        "selector": {
+          "entity_type": "solid",
+          "predicate": {
+            "kind": "all"
+          },
+          "validity": "all"
+        },
+        "state": 14,
+        "source_kind": "d3plot",
+        "quantity": "sxx",
+        "units": "as_stored",
+        "stored_point": 3
+      },
+      "count": 16,
+      "first_id": 1,
+      "last_id": 16,
+      "ids_i64le_sha256": "cb7884f2e00d29beca56adc39ba7d0ad0d3ca9e46e461ef2aeac4e56c872ad5f",
+      "coordinates_sha256": "3629639e07cb8a57dfdea764b571590096138fabdc3b270d8c5ec719fe1a7a27",
+      "links_sha256": "5495ea629ccfdd360ab704d89605d243359a3f18a120dbc16d7b0bcc6b0683b3",
+      "part_id_scope": "stored_user_ids",
+      "part_links_sha256": "85bdb0c50e10e9a9de383bc9ca7f60132b9711057ed751dee62bb87108484f6d",
+      "unknown_part_count": 0,
+      "alive": 16,
+      "deleted": 0,
+      "state_time": 0.06499943882226944,
+      "scalar_count": 16,
+      "values_f64le_sha256": "1becf3a9f310be4e16afa6ad2086adb78578e193bcf730c3a839ccc62c9e4e90",
+      "max_abs_error": 0,
+      "entity_rows_sha256": "9f279c643fcef8d9e35005448ac0b1556a48a772db091a1b45a05477a1168775",
+      "jobs": {
+        "full": "3b5e2661799c4031926b2fe6dfddb7a0",
+        "compact": "9aff9383415643b6b96e6447cfb64845"
+      },
+      "q03": {
+        "jobs": {
+          "full": "77043f025c1348eeb15202c53f661f48",
+          "compact": "c525b8aade7742729e515a2d116c5025"
+        },
+        "count": 16,
+        "max_abs_error": 0
+      }
+    },
+    {
+      "case": "rund-shell",
+      "key": "solid-int",
+      "status": "partial",
+      "parameters": {
+        "selector": {
+          "entity_type": "shell",
+          "predicate": {
+            "kind": "all"
+          },
+          "validity": "all"
+        },
+        "state": 14,
+        "source_kind": "d3plot",
+        "quantity": "sxy",
+        "units": "as_stored",
+        "stored_point": 5
+      },
+      "count": 16,
+      "first_id": 17,
+      "last_id": 32,
+      "ids_i64le_sha256": "5d3eff28cb434b8d12f3bd60658292516cc41d0def120e6a83a24f81b5782d6c",
+      "coordinates_sha256": "33651beff6b68e799b825f3dd73ad2cdaf782f2a50df92d587ea17b4331f8049",
+      "links_sha256": "42cde79f60698d555355c8ef84187fedf65972600852ddcfbc9ad4e1a6d15d58",
+      "part_id_scope": "stored_user_ids",
+      "part_links_sha256": "ef3c889868f9dd33fd8298fd60e91d2546a4af47907b4270b322062cbd8afb84",
+      "unknown_part_count": 0,
+      "alive": 16,
+      "deleted": 0,
+      "state_time": 0.06499943882226944,
+      "scalar_count": 16,
+      "values_f64le_sha256": "656ab4f732625e6c703b47bef525d3ba0ed78f08b7737d3fde2a0369c3f86cef",
+      "max_abs_error": 0,
+      "entity_rows_sha256": "b9a310356e3556daaff447585348d0618d17bc4aeee8cd65d53d17c8831839b6",
+      "jobs": {
+        "full": "6f513d731bf94c8cad4ed3c31333f0c3",
+        "compact": "910999196eef4b82844fcdf94645c5b9"
+      },
+      "q03": {
+        "jobs": {
+          "full": "74b59b8e07004de48b720e82de4cc3d4",
+          "compact": "cfb8d22ad59e4250b481cc6d2da5f791"
+        },
+        "count": 16,
+        "max_abs_error": 0
+      }
+    },
+    {
+      "case": "projectile-deleted",
+      "key": "projectile",
+      "status": "partial",
+      "parameters": {
+        "selector": {
+          "entity_type": "solid",
+          "predicate": {
+            "kind": "all"
+          },
+          "validity": "deleted"
+        },
+        "state": 16,
+        "source_kind": "d3plot",
+        "quantity": "sxy",
+        "units": "as_stored"
+      },
+      "count": 614,
+      "first_id": 1,
+      "last_id": 3619,
+      "ids_i64le_sha256": "88417031436c145792880b8f54070ff54fca903c2dedbf768180653babed11e8",
+      "coordinates_sha256": "a15a9424fc196c79b522877f0f7ffaf07998a02e5098b91600a645cfa467ca41",
+      "links_sha256": "c18f75c2a2b89f428bc0effec499318d6101a977ad1e54ebea74f026fcc6e58e",
+      "part_id_scope": "unconfirmed_title_ids",
+      "part_links_sha256": "37bdaf96c528a120572107bcf09554322146060a2ac94cb4b939f9caf395728f",
+      "unknown_part_count": 614,
+      "alive": 0,
+      "deleted": 614,
+      "state_time": 70.02789652944806,
+      "scalar_count": 614,
+      "values_f64le_sha256": "09d6e6ad88a16a21269e74764a3ca5ad5c6c52d8296e236f042669bc9a620b6e",
+      "max_abs_error": 0,
+      "entity_rows_sha256": "1eb2c4dcd32f1560e832a5f43638e4e3a74b8f4ef02aec960bfa9e4a0510a4ab",
+      "jobs": {
+        "full": "87e745783ec2435ebc53b964432f32d6",
+        "compact": "3f15e8f8633c4721acf06b6324e53303"
+      },
+      "q03": {
+        "jobs": {
+          "full": "6ab1535f3acf41d4acec63f31201a64e",
+          "compact": "078499695846415c807c30206660e2ee"
+        },
+        "count": 614,
+        "max_abs_error": 0
+      }
+    },
+    {
+      "case": "no-ordinal-beam",
+      "key": "beam",
+      "status": "failed",
+      "parameters": {
+        "selector": {
+          "entity_type": "part",
+          "predicate": {
+            "kind": "ids",
+            "ids": [
+              1
+            ]
+          },
+          "validity": "all"
+        },
+        "state": 12,
+        "source_kind": "d3plot"
+      },
+      "error": "Part user IDs are unconfirmed; title ordinals are not identifiers",
+      "jobs": {
+        "full": "022f16cbed5b477782eb717455f527b3",
+        "compact": "1cb2792aa2734f4bb32a14fc958a50c5"
+      }
+    },
+    {
+      "case": "no-ordinal-shell",
+      "key": "uqpy",
+      "status": "failed",
+      "parameters": {
+        "selector": {
+          "entity_type": "shell",
+          "predicate": {
+            "kind": "parts",
+            "ids": [
+              1
+            ]
+          },
+          "validity": "all"
+        },
+        "state": 40,
+        "source_kind": "d3plot"
+      },
+      "error": "Part filtering requires confirmed user IDs",
+      "jobs": {
+        "full": "c043ce1cbeee4652923c003351f265d0",
+        "compact": "81a7146e56ea4a3c8d85e0749c33c985"
+      }
+    },
+    {
+      "case": "no-average",
+      "key": "uqpy",
+      "status": "failed",
+      "parameters": {
+        "selector": {
+          "entity_type": "shell",
+          "predicate": {
+            "kind": "all"
+          },
+          "validity": "all"
+        },
+        "state": 40,
+        "source_kind": "d3plot",
+        "quantity": "syy",
+        "units": "as_stored"
+      },
+      "error": "shell has 3 stored points; specify stored_point explicitly; an arithmetic point mean is not a shell layer or thickness integral",
+      "jobs": {
+        "full": "de1661a338f740cba4d9f38716c680ef",
+        "compact": "408fe88f130e4db89df4ec88f140547d"
+      }
+    },
+    {
+      "case": "outside-stored",
+      "key": "uqpy",
+      "status": "failed",
+      "parameters": {
+        "selector": {
+          "entity_type": "shell",
+          "predicate": {
+            "kind": "all"
+          },
+          "validity": "all"
+        },
+        "state": 40,
+        "source_kind": "d3plot",
+        "quantity": "syy",
+        "units": "as_stored",
+        "stored_point": 4
+      },
+      "error": "stored_point must be a 1-based index within 1..3",
+      "jobs": {
+        "full": "fcd5e8f21f3b4855a7fb8623aeafc2c1",
+        "compact": "06b534709d06408396a4d5491d75a5d3"
+      }
+    },
+    {
+      "case": "no-truncation",
+      "key": "projectile",
+      "status": "failed",
+      "parameters": {
+        "selector": {
+          "entity_type": "solid",
+          "predicate": {
+            "kind": "all"
+          },
+          "validity": "all"
+        },
+        "state": 16,
+        "source_kind": "d3plot"
+      },
+      "error": "Identify is limited to 1000 selected entities; narrow the Selector",
+      "jobs": {
+        "full": "1662ca8e073b412a9c78623501a742ac",
+        "compact": "2acd9db1ce814843931288aa5d5ece3e"
+      }
+    }
+  ]
+}

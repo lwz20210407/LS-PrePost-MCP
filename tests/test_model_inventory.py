@@ -304,3 +304,65 @@ def test_empty_or_malformed_links_do_not_publish(pin, tmp_path, monkeypatch):
     assert not (dest / "inventory.json").exists()
     with pytest.raises(ValueError, match="boolean"):
         asyncio.run(mi.inventory(pin, dest, links_only="yes"))
+
+
+def test_contact_part_reference_geometry_in_real_stdio(pin, tmp_path):
+    before = mi.snapshot(pin)
+    output = tmp_path / "endpoint"
+    report = asyncio.run(mi.inventory(pin, output, "compact", mid=46))
+    assert report == json.loads((output / "inventory.json").read_bytes())
+    assert report["inputs"] == before == mi.snapshot(pin)
+    assert report["receipt"]["job_id"] and report["query_entities"]["seconds"] > 0
+    selected = report["selection"]
+    assert selected["beam_scope"] == mi.BEAM_SCOPE and not selected["all_parts_selected"]
+    assert selected["source_links"]["parts"][0]["part_set_ids"] == [402, 409]
+    assert selected["element_counts"] == {"beam": 1, "solid": 0, "shell": 0}
+    part, = selected["parts"]
+    assert (part["entity_id"], part["material_id"], part["section_id"]) == (37, 46, 81)
+    # N3 has Y=3. It orients the section and must not expand the endpoint bounds.
+    assert part["node_count"] == 2 and part["bounds"] == [[0, 0, 0], [2, 0, 0]]
+    row = json.loads(
+        (output / "work/jobs" / report["receipt"]["job_id"] / "job.json").read_bytes()
+    )["result"]["data"]
+    assert row["entities"] == selected["parts"]
+    row.pop("beam_scope")
+    with pytest.raises(ValueError, match="beam endpoint scope"):
+        mi.reconcile(row, {}, [37], report["global_inventory"]["elements"])
+
+
+def test_upstream_contact_part_returned_once_and_checked_against_the_source(pin):
+    deck = mi.KeywordDeck.load(pin)
+    info = inspect_deck(str(pin))
+    contact = mi.keyword_part_rows(deck, info)[-1]
+    assert contact["pid"] == 37 and contact["source"] == "KeywordDeck.get"
+    info["parts"].append(contact)
+    parts = mi.keyword_part_rows(deck, info)
+    assert len(parts) == 3 and parts[-1]["source"] == "model_info"
+    contact["mid"] = 45
+    with pytest.raises(ValueError, match="Inconsistent"):
+        mi.keyword_part_rows(deck, info)
+
+
+@pytest.mark.parametrize(
+    "old,new",
+    [
+        ("301,37,1,2,3", "301,37,1,2,3\n301,37,2,3,4"),
+        ("301,37,1,2,3", "301,39,1,2,3"),
+        ("301,37,1,2,3", "301,37,1,999,3"),
+        ("301,37,1,2,3", "301,37.5,1,2,3"),
+        ("37,81,46", "37,33,46"),
+        ("37,81,46", "21,81,46"),
+    ],
+)
+def test_query_entities_refuses_bad_beam_or_contact_data(pin, tmp_path, old, new):
+    from ls_prepost_mcp.config import Settings
+    from ls_prepost_mcp.service import Service
+
+    body = pin.parent / "nested/body.k"
+    body.write_text(body.read_text().replace(old, new), encoding="ascii")
+    before = mi.snapshot(pin)
+    service = Service(Settings(tmp_path / "work", allowed_roots=(pin.parent,)))
+    selector = dict(entity_type="part", predicate=dict(kind="ids", ids=[55]))
+    result = service.query_entities(str(pin), selector)
+    assert result["status"] == "failed" and result["error"] and not result["artifacts"]
+    assert before == mi.snapshot(pin)

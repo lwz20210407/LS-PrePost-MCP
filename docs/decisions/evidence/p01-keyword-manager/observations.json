@@ -1,0 +1,319 @@
+{
+  "task": "P01",
+  "corpus": "include_contact",
+  "file_version": "4.13.0.1",
+  "banner": "4.13.4",
+  "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+  "UI_transcription": "Manual reading of owned dialog captures. UI Automation did not expose the row text.",
+  "collapsed": {
+    "BOUNDARY": 2,
+    "CONSTRAINED": 2,
+    "CONTACT": 3,
+    "CONTROL": 13,
+    "DATABASE": 16,
+    "DEFINE": 2,
+    "ELEMENT": 1341,
+    "INCLUDE": 3,
+    "INITIAL": 1,
+    "KEYWORD": 4,
+    "MAT": 3,
+    "NODE": 1946,
+    "PARAMETER": 2,
+    "PART": 3,
+    "SECTION": 3,
+    "SET": 8,
+    "TITLE": 1
+  },
+  "expanded": {
+    "BOUNDARY": {
+      "PRESCRIBED_MOTION_SET": 1,
+      "SPC_SET": 1
+    },
+    "CONSTRAINED": {
+      "NODAL_RIGID_BODY": 2
+    },
+    "CONTACT": {
+      "AUTOMATIC_GENERAL": 1,
+      "AUTOMATIC_SINGLE_SURFACE": 1,
+      "FORCE_TRANSDUCER_PENALTY": 1
+    },
+    "CONTROL": {
+      "ACCURACY": 1,
+      "BULK_VISCOSITY": 1,
+      "CONTACT": 1,
+      "ENERGY": 1,
+      "HOURGLASS": 1,
+      "MPP_IO_NODUMP": 1,
+      "OUTPUT": 1,
+      "RIGID": 1,
+      "SHELL": 1,
+      "SOLID": 1,
+      "SOLUTION": 1,
+      "TERMINATION": 1,
+      "TIMESTEP": 1
+    },
+    "DATABASE": {
+      "ASCII_option": 11,
+      "BINARY_D3PLOT": 1,
+      "EXTENT_BINARY": 1,
+      "FORMAT": 1,
+      "HISTORY_BEAM": 1,
+      "HISTORY_NODE": 1
+    },
+    "DEFINE": {
+      "CURVE": 2
+    },
+    "ELEMENT": {
+      "BEAM": 1,
+      "SHELL": 556,
+      "SOLID": 784
+    },
+    "INCLUDE": {
+      "INCLUDE": 3
+    },
+    "INITIAL": {
+      "AXIAL_FORCE_BEAM": 1
+    },
+    "KEYWORD": {
+      "KEYWORD": 4
+    },
+    "MAT": {
+      "003-PLASTIC_KINEMATIC": 2,
+      "100-SPOTWELD": 1
+    },
+    "NODE": {
+      "NODE": 1946
+    },
+    "PARAMETER": {
+      "EXPRESSION": 1,
+      "PARAMETER": 1
+    },
+    "PART": {
+      "PART": 2,
+      "CONTACT": 1
+    },
+    "SECTION": {
+      "BEAM": 1,
+      "SHELL": 1,
+      "SOLID": 1
+    },
+    "SET": {
+      "BEAM": 1,
+      "NODE_LIST": 4,
+      "PART_LIST": 3
+    },
+    "TITLE": {
+      "TITLE": 1
+    }
+  },
+  "observations": [
+    {
+      "controller_head": "416606b28ef3892ebc00dad7c7cb814077178f52",
+      "controller_dirty": false,
+      "probe_sha256": "ee2c665879774fffcd10cffbfad7b62f9fd24254904e60deb3ebd361cdd5a600",
+      "menu": [
+        "FEM",
+        "Model and Part",
+        "Keyword Manager"
+      ],
+      "exit_code": 0,
+      "closing": "openc command / exit",
+      "cwd_error": 267,
+      "source_unchanged": true,
+      "preferences_unchanged": true,
+      "owner_matched": true,
+      "log_sha256": "bafe9be39a07525f0e95704ec39ddab0c77ad1bd421a117402728874bcfa8d5b",
+      "receipt_sha256": "9b4b5bb0b3ccf30d6c083e164ece124b1f8dfd9f5be00cde9f40e31de3a011a8",
+      "initial_uia_nodes": 31,
+      "uia_field_values": false,
+      "observed": {
+        "num_nodes": 1946,
+        "num_elements": 1341,
+        "num_shell_elements": 556,
+        "num_solid_elements": 784,
+        "num_beam_elements": 1,
+        "num_parts": 3,
+        "part_ids": [
+          10,
+          20,
+          100
+        ]
+      }
+    },
+    {
+      "controller_head": "416606b28ef3892ebc00dad7c7cb814077178f52",
+      "controller_dirty": false,
+      "probe_sha256": "312c43d0ed5fbeb252b344d21dd1fd9b2628fd84288869c05b29f6e966efc32a",
+      "menu": [
+        "FEM",
+        "Model and Part",
+        "Keyword Manager"
+      ],
+      "exit_code": 0,
+      "closing": "openc command / exit",
+      "cwd_error": 267,
+      "source_unchanged": true,
+      "preferences_unchanged": true,
+      "owner_matched": true,
+      "log_sha256": "2374bb81d994194de11735fa398f09c4b38baf1832d95207d0d00fb049856679",
+      "receipt_sha256": "fe2aa36035dfe464c7a745e54df1080e131b029c52a25d5de4aad6619ff7ba2a",
+      "initial_uia_nodes": 31,
+      "uia_field_values": false,
+      "observed": {
+        "num_nodes": 1946,
+        "num_elements": 1341,
+        "num_shell_elements": 556,
+        "num_solid_elements": 784,
+        "num_beam_elements": 1,
+        "num_parts": 3,
+        "part_ids": [
+          10,
+          20,
+          100
+        ]
+      },
+      "pages": {
+        "model": [
+          {
+            "offset": 0,
+            "sha256": "247dd2f8b5fffe5c0638f257269593457fbc32d91b83a75005d037b4a8ddefd6"
+          },
+          {
+            "offset": 6,
+            "sha256": "5f1481c39110c81d70f5f31cc397746fbfcfa8e09bfd5b7857e0c4893e1f165b"
+          }
+        ],
+        "expanded": [
+          {
+            "offset": 0,
+            "sha256": "967c1910fbf2160cb77cafceee0291057453e77c038f2f1a863a1e277cba0129"
+          },
+          {
+            "offset": 11,
+            "sha256": "3a0ff4779050e47205475cb74e8bb26de351acf52538b5724075196e225a1f73"
+          },
+          {
+            "offset": 22,
+            "sha256": "87cef85c8b4946e7c786c77d2179e6cb3ba5a3b0eb507fe1474a9de5422c426b"
+          },
+          {
+            "offset": 33,
+            "sha256": "83650eb593b906a6598196eeabeb48cbedae255aa023bcf34b9ad62f5d8a85e7"
+          },
+          {
+            "offset": 44,
+            "sha256": "321120e945b2d98aa506603b3a803b8a2d9d3ad79f28a90478d6223e3f8e2be2"
+          },
+          {
+            "offset": 52,
+            "sha256": "880aaad8dbd93be5e85d5e5e1c8b708d93b6d5681b3a2f22db3d559f621b61bf"
+          }
+        ]
+      }
+    },
+    {
+      "controller_head": "416606b28ef3892ebc00dad7c7cb814077178f52",
+      "controller_dirty": false,
+      "probe_sha256": "3b9ae66ac15830d565bbc6c047bf74f65cf4e743ce263baac77d8c607127cf05",
+      "menu": [
+        "FEM",
+        "Model and Part",
+        "Keyword Manager"
+      ],
+      "exit_code": 0,
+      "closing": "exit",
+      "cwd_error": null,
+      "source_unchanged": true,
+      "preferences_unchanged": true,
+      "owner_matched": true,
+      "log_sha256": "f72078b7163c8bc5fbad2a64d65bfe912c4984219b4609532fd679efc61a8654",
+      "receipt_sha256": "d7a81b125133f794ae83990ce2250f16f29f56bf49c6917d6ce6627491ba7b85",
+      "initial_uia_nodes": 31,
+      "uia_field_values": false,
+      "observed": {
+        "num_nodes": 1946,
+        "num_elements": 1341,
+        "num_shell_elements": 556,
+        "num_solid_elements": 784,
+        "num_beam_elements": 1,
+        "num_parts": 3,
+        "part_ids": [
+          10,
+          20,
+          100
+        ]
+      },
+      "pages_equal_to_previous": true
+    }
+  ],
+  "host": {
+    "geometry_sha256": "becd4670fa651dae864e00243679e8d5ef587cc9e16f37a6f349365f0cd66e71",
+    "report_sha256": "6c14c0b43e38dfede2b93c0a1355a6f9d960f71047b98768df1fa8680cc65f48",
+    "inputs": [
+      {
+        "file": "mainboltaexpl.k",
+        "level": 0,
+        "via": null,
+        "sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+      },
+      {
+        "file": "includes.k",
+        "level": 1,
+        "via": {
+          "file": "mainboltaexpl.k",
+          "line": 63
+        },
+        "sha256": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+      },
+      {
+        "file": "bolted_connection_a.k",
+        "level": 2,
+        "via": {
+          "file": "includes.k",
+          "line": 2
+        },
+        "sha256": "409f5168355c5f364c87557e70b6ec7076f44d3441450150b11bb8263ae16794"
+      },
+      {
+        "file": "control_explicit.k",
+        "level": 2,
+        "via": {
+          "file": "includes.k",
+          "line": 4
+        },
+        "sha256": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f"
+      }
+    ],
+    "groups": {
+      "PART": {
+        "*PART": 2,
+        "*PART_CONTACT": 1
+      },
+      "SECTION": {
+        "*SECTION_SOLID": 1,
+        "*SECTION_SHELL": 1,
+        "*SECTION_BEAM": 1
+      },
+      "MAT": {
+        "*MAT_PLASTIC_KINEMATIC": 2,
+        "*MAT_SPOTWELD": 1
+      },
+      "SET": {
+        "*SET_PART_LIST": 3,
+        "*SET_BEAM": 1,
+        "*SET_NODE_LIST_TITLE": 4
+      },
+      "ELEMENT": {
+        "*ELEMENT_SOLID": 784,
+        "*ELEMENT_SHELL": 556,
+        "*ELEMENT_BEAM": 1
+      }
+    },
+    "selected": {
+      "solid": 784,
+      "shell": 556,
+      "beam": 1
+    }
+  },
+  "uia_probe_sha256": "47772fbbf0011c7bd13d65969535254d4fb041006098f0437ef5460c8b40e69b"
+}

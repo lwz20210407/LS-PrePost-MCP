@@ -1,6 +1,6 @@
 # P01　按材料和截面追查螺栓所在的部件与集合
 
-[公开 Bolt A Explicit](https://lsdyna.synopsys.com/wp-content/uploads/2022/12/Bolt_A_Explicit.zip) 是已登记的 `include_contact`。它包含四个文件、三条 INCLUDE 边。原 `model_info` 的引用统计识别了三个部件，部件表只列出两个普通 `*PART`。第三个是 `*PART_CONTACT`，在这里定义螺栓。默认几何查询只支持壳与实体，仍会拒绝含梁的模型。
+[公开 Bolt A Explicit](https://lsdyna.synopsys.com/wp-content/uploads/2022/12/Bolt_A_Explicit.zip) 是已登记的 `include_contact`。它包含四个文件、三条 INCLUDE 边。`model_info` 的引用统计识别了三个部件，部件表只列出两个普通 `*PART`。第三个是 `*PART_CONTACT`，在这里定义螺栓。默认几何查询现在支持这个部件和普通梁端点，详见文末复验。
 
 [清单示例](../../../../examples/workflows/model_inventory.py) 增加显式 `--links-only`。它先通过 stdio MCP 调用一次 `model_info`，再用同一个关键字引擎在原目录范围内复读源树，核对文件摘要、INCLUDE 边和原始响应，借助 `KeywordDeck.get` 补读接触部件。两路共享解析引擎。报告逐项注明来源，保留整模声明表，并单列过滤后的部件、关联材料与截面、所属显式部件集和单元数。此模式没有调用 `query_entities`，所以相应计时和作业收据均为空。原清单的 `mesh_checked=false` 保持原义，客户端另外执行了含网格的引用检查。
 
@@ -34,3 +34,15 @@ python -B -m pytest -q tests/test_model_inventory.py tests/test_contact_inventor
 ```
 
 [证据测试](../../../../tests/test_contact_inventory_evidence.py)只核对脱敏记录与既有原生总数。输入模型、运行日志、机器标识和绝对路径均不入库。
+
+## 含梁几何查询复验
+
+省略 `--links-only` 后，清单示例调用 `query_entities` 查询部件。该入口在同一份已加载的模型上读取 `*PART_CONTACT`，将普通 `*ELEMENT_BEAM` 的 N1 和 N2 计入几何范围。N3 方向节点、截面厚度和非标准梁选项不在该范围内。报告把几何查询与集合归属分别保存为 `selection.parts` 和 `selection.source_links`。后者没有执行几何验证。直接调用 `model_info` 仍有上述部件表限制。
+
+[两种入口的复验记录](geometry.json)使用与前述验证完全相同的四份输入。两个过程都未过滤部件，返回相同的部件、材料、截面、单元数和包围盒。部件 10 使用 1,326 个节点，部件 20 使用 617 个节点，部件 100 使用两个梁端点。部件节点数不可直接相加推断整模节点数。本次通过主机复查源文件和两个 MCP 操作，未启动 LS-PrePost，未比对 Keyword Manager。
+
+```powershell
+foreach ($profile in 'compact','full') {
+    python -B -m examples.workflows.model_inventory --model $deck --profile $profile --output "$work/geometry-$profile"
+}
+```

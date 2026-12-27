@@ -18,8 +18,11 @@ from .domain.results import lasso_backend as lb
 from .domain.results.family import reading_family
 from .jobs import atomic_json
 from .post_backend import selected_database
+from .result_entities import binary_tables, select_result
+from .units import Unit
 
 FAMILIES = {"solid": ("*ELEMENT_SOLID", 8), "shell": ("*ELEMENT_SHELL", 4)}
+BEAM_SCOPE = "Plain *ELEMENT_BEAM N1/N2 endpoints only; no orientation nodes or section geometry"
 
 
 def _sha(path):
@@ -35,29 +38,87 @@ def _uid(value):
     )
 
 
-def _binary_tables(arrays, node_ids, parts):
-    tables = {}
-    for family, (_, width) in FAMILIES.items():
-        ids = np.asarray(arrays.get(f"element_{family}_ids", np.empty(0, dtype=np.int64)))
-        if not ids.size:
-            tables[family] = (ids, np.empty(0, dtype=np.int64), np.empty((0, width), dtype=np.int64))
+def keyword_part_rows(deck, info):
+    """Complete the Part inventory from the same loaded snapshot, including explicit PART_CONTACT."""
+    parts = [dict(row, source="model_info") for row in info["parts"]]
+    contacts = {}
+    for block in deck.blocks("*PART_CONTACT"):
+        if block.name != "*PART_CONTACT":
+            raise ValueError("Unsupported *PART_CONTACT variant")
+        ids = {key: _uid(deck.get(block, key).value) for key in ("pid", "mid", "secid")}
+        if None in ids.values() or ids["pid"] in contacts:
+            raise ValueError("Invalid or duplicate *PART_CONTACT identity")
+        contacts[ids["pid"]] = dict(
+            **ids,
+            keyword=block.name,
+            heading=deck.get(block, "title").value,
+            file=str(block.file.path),
+            line=block.line_number,
+            source="KeywordDeck.get",
+        )
+    # If the upstream overview also supplies this card, bind it to the
+    # actual declaration and keep just one copy. Never overwrite a collision.
+    for row in parts:
+        if row["keyword"] != "*PART_CONTACT":
             continue
-        lb._index(ids, [], family)
-        conn = np.asarray(arrays[f"element_{family}_node_indexes"])
-        owners = np.asarray(arrays[f"element_{family}_part_indexes"])
-        if (
-            conn.shape != (ids.size, width)
-            or conn.dtype.kind not in "iu"
-            or np.any(conn < 0)
-            or np.any(conn >= node_ids.size)
-            or owners.shape != ids.shape
-            or owners.dtype.kind not in "iu"
-            or np.any(owners < 0)
-            or np.any(owners >= parts.size)
-        ):
-            raise ValueError("Result connectivity/Part-index axis cannot be matched to stored user IDs")
-        tables[family] = (ids, parts[owners], node_ids[conn])
-    return tables
+        match = contacts.pop(row["pid"], None)
+        if not match or any(row.get(k) != match[k] for k in ("mid", "secid", "file", "line")):
+            raise ValueError("Inconsistent *PART_CONTACT declaration")
+    parts.extend(contacts.values())
+    if len({row["pid"] for row in parts}) != len(parts):
+        raise ValueError("Duplicate Part IDs cannot be identified unambiguously")
+    return parts
+
+
+def _beam_endpoints(deck, info, definitions, node_ids):
+    """Read only ordinary two-endpoint connectivity through the shared keyword layouts."""
+    rows, seen = [], set()
+    for block in deck.blocks("*ELEMENT_BEAM"):
+        if block.name != "*ELEMENT_BEAM":
+            raise ValueError("Only plain *ELEMENT_BEAM endpoint connectivity is supported")
+        for row in deck.layout(block).rows:
+            values = tuple(_uid(deck.get(block, k, row=row).value) for k in ("eid", "pid", "n1", "n2"))
+            eid, pid, _, _ = values
+            if None in values or eid in seen or pid not in definitions:
+                raise ValueError("Invalid beam ID, Part or endpoint")
+            rows.append(values)
+            seen.add(eid)
+    if not rows or len(rows) != info["elements"].get("*ELEMENT_BEAM"):
+        raise ValueError("Incomplete beam endpoint inventory")
+    sections = {}
+    for section in info["sections"]:
+        sections.setdefault(section.get("secid"), []).append(section["keyword"].removesuffix("_TITLE"))
+    for pid in {row[1] for row in rows}:
+        secid = _uid(definitions[pid].get("secid"))
+        if secid is None or sections.get(secid) != ["*SECTION_BEAM"]:
+            raise ValueError("Beam Part requires a unique beam section")
+    table = np.asarray(rows, dtype=np.int64)
+    if not np.isin(table[:, 2:], node_ids).all():
+        raise ValueError("Beam references missing endpoint node")
+    return table[:, 0], table[:, 1], table[:, 2:]
+
+
+def _binary_tables(arrays, node_ids, parts):
+    """Preserve the G03 paired keyword workflow's two shared connectivity families."""
+    certified, _, tables = binary_tables(arrays, node_ids, parts.size)
+    if certified is None or not np.array_equal(certified, parts):
+        raise ValueError("Paired Part registry differs from stored user IDs")
+    return {family: tables[family] for family in FAMILIES}
+
+
+def _element_key(kind, quantity, units, warnings):
+    if kind == "beam":
+        if quantity != "axial_force":
+            raise ValueError("Beam identification supports the stored axial_force scalar only")
+        try:
+            parsed = Unit.parse(units)
+        except ValueError:
+            warnings.add("Beam force unit declared by caller; dimension unverified, no conversion")
+        else:
+            if parsed.dimensions != (1, 1, -2):
+                raise ValueError("Beam axial_force requires a force unit")
+        return lb.BEAM_AXIAL_FORCE
+    return lb.FAMILIES[kind][5 if quantity == "effective_plastic_strain" else 4]
 
 
 def _material(pid, definitions, warnings):
@@ -73,26 +134,33 @@ def _material(pid, definitions, warnings):
 def _describe(kind, selected, node_ids, xyz, tables, parts, definitions, warnings):
     lookup = geometry._index(node_ids)
     entities = []
-    for uid in selected:
+    if kind in tables:
+        indexes = lb._index(tables[kind][0], selected.tolist(), kind)
+    for offset, uid in enumerate(selected):
         uid = int(uid)
         row = {"entity_id": uid, "entity_type": kind}
         if kind == "node":
             row["coordinates"] = xyz[lookup[np.asarray(uid)]].tolist()
-            owners = set()
-            for _, pids, conn in tables.values():
-                owners.update(int(p) for p in pids[(conn == uid).any(axis=1)])
-            row["part_ids"] = sorted(owners)
-            mids = [_material(p, definitions, warnings)[0] for p in sorted(owners)]
-            row["material_ids"] = (
-                sorted({mid for mid in mids if mid is not None}) if all(m is not None for m in mids) else None
-            )
-        elif kind in FAMILIES:
-            ids, pids, conn = tables[kind]
-            index = int(lb._index(ids, [uid], kind)[0])
+            if parts is None:
+                row.update(part_ids=None, material_ids=None)
+            else:
+                owners = set()
+                for _, pids, conn in tables.values():
+                    owners.update(int(p) for p in pids[(conn == uid).any(axis=1)])
+                row["part_ids"] = sorted(owners)
+                mids = [_material(p, definitions, warnings)[0] for p in sorted(owners)]
+                row["material_ids"] = (
+                    sorted({mid for mid in mids if mid is not None})
+                    if all(m is not None for m in mids)
+                    else None
+                )
+        elif kind in tables:
+            _, pids, conn = tables[kind]
+            index = indexes[offset]
             nodes = conn[index]
             if np.any(nodes <= 0) or np.any(nodes >= lookup.size) or np.any(lookup[nodes] < 0):
                 raise ValueError("Element references a missing user node ID")
-            pid = int(pids[index])
+            pid = int(pids[index]) if pids is not None else None
             mid, sid = _material(pid, definitions, warnings)
             row.update(
                 part_id=pid,
@@ -124,11 +192,22 @@ def _describe(kind, selected, node_ids, xyz, tables, parts, definitions, warning
     return entities
 
 
-def query_entities(service, path, selector, source_kind, state, quantity, units):
+def query_entities(service, path, selector, source_kind, state, quantity, units, stored_point=None):
     chosen = selector if isinstance(selector, Selector) else Selector.model_validate(selector)
     kind = chosen.entity_type
-    if kind not in ("node", "solid", "shell", "part"):
-        raise ValueError("Identify currently supports node, solid, shell and Part")
+    if stored_point is not None and (
+        type(stored_point) is not int
+        or not 1 <= stored_point <= 2_000_000_000
+        or source_kind != "d3plot"
+        or kind not in ("solid", "shell", "tshell")
+        or quantity is None
+    ):
+        raise ValueError(
+            "stored_point requires a positive 1-based integer and a solid, shell or tshell d3plot quantity"
+        )
+    families = lb.FAMILIES if source_kind == "d3plot" else FAMILIES
+    if kind not in ("node", "part") and kind not in families:
+        raise ValueError("Identify requires a node, supported element family or Part")
     if state is not None and (type(state) is not int or state < 1):
         raise ValueError("state must be a positive 1-based state number")
     if chosen.state is not None:
@@ -157,6 +236,7 @@ def query_entities(service, path, selector, source_kind, state, quantity, units)
             state=state,
             quantity=quantity,
             units=units,
+            stored_point=stored_point,
         ),
     )
     data = {}
@@ -184,70 +264,78 @@ def query_entities(service, path, selector, source_kind, state, quantity, units)
                 shell_ids, shell_parts, shell_conn = tables["shell"]
                 shell_conn, triangular_shells = geometry._shell_corners(shell_conn)
                 tables["shell"] = shell_ids, shell_parts, shell_conn
-                definitions = {int(row["pid"]): row for row in info["parts"]}
-                if len(definitions) != len(info["parts"]):
-                    raise ValueError("Duplicate Part IDs cannot be identified unambiguously")
+                definitions = {int(row["pid"]): row for row in keyword_part_rows(deck, info)}
+                if kind == "part" and "*ELEMENT_BEAM" in info["summary"]["keywords"]:
+                    tables["beam"] = _beam_endpoints(deck, info, definitions, node_ids)
                 parts = np.asarray(sorted(definitions), dtype=np.int64)
                 selected = resolve(deck, chosen)
                 warnings.update(deck.warnings)
                 if any(
-                    not (name.startswith("*ELEMENT_SOLID") or name.startswith("*ELEMENT_SHELL"))
+                    not (
+                        name.startswith("*ELEMENT_SOLID")
+                        or name.startswith("*ELEMENT_SHELL")
+                        or (name == "*ELEMENT_BEAM" and "beam" in tables)
+                    )
                     for name in info["elements"]
                 ):
-                    warnings.add("Ownership/bounds cover supported solid/shell connectivity only")
+                    warnings.add("Ownership/bounds omit unsupported element connectivity")
                 arrays = None
             else:
                 files = service._result_family(str(source))
                 identity = service._result_plan(str(source)).capture()
                 before = {row["path"]: row["sha256"] for row in identity.records}
-                reader_scope.enter_context(reading_family(source, snapshot=identity))
-                if chosen.predicate.kind != "ids":
-                    raise ValueError(
-                        "Result identification currently requires explicit ID predicates; other predicates belong to G03"
-                    )
-                if chosen.validity != "all" and (kind not in FAMILIES or state is None):
+                reader = reader_scope.enter_context(reading_family(source, snapshot=identity))
+                if chosen.validity != "all" and (kind not in lb.FAMILIES or state is None):
                     raise ValueError("Physical validity needs an element family and explicit state")
                 if state is not None:
-                    keys = ["node_displacement"]
-                    if kind == "node" and quantity is not None and quantity.startswith("velocity_"):
-                        keys.append("node_velocity")
+                    keys = ["node_displacement"] if chosen.configuration == "deformed" else []
+                    if kind == "node" and quantity is not None:
+                        field_key = (
+                            "node_velocity" if quantity.startswith("velocity_") else "node_displacement"
+                        )
+                        if field_key not in keys:
+                            keys.append(field_key)
                     if kind == "part" and quantity is not None:
-                        keys.append(f"part_{quantity}")
-                    if kind in FAMILIES:
+                        field_key = f"part_{quantity}"
+                        keys.append(field_key)
+                    if kind in lb.FAMILIES:
                         keys.append(lb.FAMILIES[kind][1])
                         if quantity is not None:
-                            keys.append(
-                                lb.FAMILIES[kind][5]
-                                if quantity == "effective_plastic_strain"
-                                else lb.FAMILIES[kind][4]
-                            )
+                            field_key = _element_key(kind, quantity, units, warnings)
+                            keys.append(field_key)
                     db, _ = selected_database(source, [state], keys)
-                    arrays = {str(getattr(k, "value", k)): v for k, v in db.arrays.items()}
                 else:
-                    arrays = lb._arrays(source, state_arrays=["timesteps"])
+                    db = reader.open(state_array_filter=["timesteps"], buffered_reading=True)
+                arrays = lb._reader_arrays(db)
                 node_ids = np.asarray(arrays["node_ids"])
                 lb._index(node_ids, [], "Node")
                 xyz = np.asarray(arrays["node_coordinates"], dtype=float)
                 if chosen.configuration == "deformed":
-                    if "node_displacement" not in arrays:
+                    if np.shape(arrays.get("node_displacement")) != (1, node_ids.size, 3):
                         raise ValueError(
                             "No stored deformed node coordinates; reference fallback is not allowed"
                         )
                     xyz = np.asarray(arrays["node_displacement"][0], dtype=float)
-                parts = lb._part_ids(arrays)
-                lb._index(parts, [], "Part")
-                tables = _binary_tables(arrays, node_ids, parts)
-                universe = node_ids if kind == "node" else parts if kind == "part" else tables[kind][0]
-                requested = list(chosen.predicate.ids)
-                lb._index(universe, requested, kind)
-                selected = np.asarray(sorted(requested), dtype=np.int64)
+                if xyz.shape != (node_ids.size, 3) or not np.isfinite(xyz).all():
+                    raise ValueError("Node coordinates must be finite and aligned with stored user IDs")
+                parts, part_scope, tables = binary_tables(arrays, node_ids, db.header.n_parts)
+                if parts is None:
+                    warnings.add(
+                        "Part user IDs unavailable; no fallback to internal indexes or title ordinals"
+                    )
+                selected = select_result(chosen, node_ids, xyz, tables, parts)
                 if chosen.validity != "all":
                     key = lb.FAMILIES[kind][1]
                     if key not in arrays:
                         raise ValueError("No stored deletion flags; validity cannot be inferred")
-                    positions = lb._index(universe, selected.tolist(), kind)
+                    universe = tables[kind][0]
+                    positions = lb._index(universe, selected.tolist(), kind).astype(np.intp)
                     flags = np.asarray(arrays[key])
-                    if flags.shape != (1, universe.size) or not np.isfinite(flags).all():
+                    if (
+                        flags.shape != (1, universe.size)
+                        or flags.dtype.kind not in "biuf"
+                        or not np.isfinite(flags).all()
+                    ):
                         raise ValueError(
                             "Stored deletion flags are invalid or cannot be aligned with geometry IDs"
                         )
@@ -276,19 +364,23 @@ def query_entities(service, path, selector, source_kind, state, quantity, units)
                             "normalized": True,
                             "raw_keyword_connectivity": False,
                         }
-            if quantity is not None and selected.size:
-                if kind in FAMILIES:
-                    key = (
-                        lb.FAMILIES[kind][4]
-                        if quantity != "effective_plastic_strain"
-                        else lb.FAMILIES[kind][5]
+            if quantity is not None:
+                if not selected.size:
+                    raise ValueError("The selection contains no entities for the requested result")
+                shape = np.shape(arrays.get(field_key))
+                if shape[:2] != (1, universe.size):
+                    raise ValueError(
+                        "Result field axis cannot be matched to all geometry IDs; rigid/omitted rows need an explicit adapter"
                     )
-                    if key not in arrays or np.asarray(arrays[key]).shape[1] != tables[kind][0].size:
-                        raise ValueError(
-                            "Result field axis cannot be matched to all geometry IDs; rigid/omitted rows need an explicit adapter"
-                        )
-                records = lb._history_from_arrays(arrays, kind, quantity, selected.tolist())
+                if kind == "node" and shape[2:] != (3,):
+                    raise ValueError("Result node vectors require three stored components")
+                if kind == "part" and len(shape) != 2:
+                    raise ValueError("Part identification requires one scalar per Part and state")
+                records = lb._history_from_arrays(
+                    arrays, kind, quantity, selected.tolist(), stored_point=stored_point
+                )
                 values = {int(r["entity"]): r for r in records}
+                backend = lb.backend()
                 for row in rows:
                     result = values[row["entity_id"]]
                     value = float(result["values"][0])
@@ -300,9 +392,16 @@ def query_entities(service, path, selector, source_kind, state, quantity, units)
                         "state": state,
                         "time": float(result["time"][0]),
                         "units": units,
-                        "backend": lb.backend(),
+                        "backend": backend,
                         "sampling": result.get("note", "as stored"),
                     }
+                    if kind in lb.FAMILIES:
+                        flags = result["alive"]
+                        row["result"].update(
+                            alive=None if flags is None else bool(flags[0]),
+                            deletion_status=result["deletion_status"],
+                            stored_sampling=result["sampling"],
+                        )
             if source_kind == "d3plot":
                 reader_scope.close()
                 after = before
@@ -327,6 +426,23 @@ def query_entities(service, path, selector, source_kind, state, quantity, units)
             if source_kind == "keyword"
             else "unknown keyword user IDs",
         }
+        if source_kind == "d3plot":
+            data.update(
+                part_id_scope=part_scope,
+                stored_point=stored_point,
+                predicate=chosen.predicate.model_dump(mode="json"),
+                state_time=float(lb._times(arrays)[0]) if state is not None else None,
+                position_rule={
+                    "node": "stored node coordinates",
+                    "part": "connectivity bounds",
+                    "beam": "N1/N2 midpoint",
+                    "shell": "corner mean, repeated N4=N3 counted once",
+                }.get(kind, "stored corner slot mean"),
+            )
+            if "beam" in tables:
+                data["beam_scope"] = "D3plot N1/N2 endpoints only; orientation and auxiliary slots excluded"
+        if source_kind == "keyword" and "beam" in tables:
+            data["beam_scope"] = BEAM_SCOPE
         checks = [
             CheckResult(name="input_bytes_unchanged", status="passed"),
             CheckResult(name="requested_properties", status="missing" if warnings else "passed"),
