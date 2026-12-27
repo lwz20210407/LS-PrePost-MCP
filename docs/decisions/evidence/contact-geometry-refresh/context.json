@@ -3,13 +3,13 @@
   "purpose": "Per-role actual source refresh selection after G03/P09 shared geometry, selector, quality and operations changes; all previous contexts remain immutable historical captures",
   "current": {
     "P03": {
-      "path": "docs/decisions/evidence/include-transform-source-refresh/p03-host-mesh-identity/evidence.json",
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p03-host-native-contact/evidence.json",
       "product_sources": 25,
       "state": "actual_capture_archived",
-      "actual_git_revision": "bef512af57451997b5e8d4d7428a240ae78e9236",
-      "source_snapshot_sha256": "e1ebf1d58ce85a8b9ab94f205300158756bfd5b40f8ea3cf75bea2514fcfb3e1",
-      "sha256_lf": "e629b2986102214b0c35594cd4b08f1960ce2e1bd6ae33b1700e9c75d2c16739",
-      "report_sha256_lf": "b3c83cebe85215f9e133619d6cdb35d84cd68eac2a35770f9c91ff9636b6a817"
+      "actual_git_revision": "6b5baf01ebd042d0d9962f0a6f2cb607f285869d",
+      "source_snapshot_sha256": "9dbae94e0fcf357a399e434f7f8f42916616eddd77be57ef7463f5b5c9434cbd",
+      "sha256_lf": "c6e238f891c4895d0af533930059bc0d53cbf9e20838dcdf67309c3f226e4106",
+      "report_sha256_lf": "866db31982e8971628c09bc8dcd5d2cf4a4fc640fe2909e1507253f8f114f108"
     },
     "P05": {
       "path": "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-mesh-identity/evidence.json",
@@ -32,22 +32,22 @@
       "report_sha256_lf": "3fe031ff6ffacafd91dd29a67d0c76a517082786672a85c294c5e530ba6414d6"
     },
     "P06_identity": {
-      "path": "docs/decisions/evidence/include-transform-source-refresh/p06-identity-mesh-identity/evidence.json",
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p06-identity-native-contact/evidence.json",
       "product_sources": 35,
       "state": "actual_capture_archived",
-      "actual_git_revision": "bef512af57451997b5e8d4d7428a240ae78e9236",
-      "source_snapshot_sha256": "e1ebf1d58ce85a8b9ab94f205300158756bfd5b40f8ea3cf75bea2514fcfb3e1",
-      "sha256_lf": "2c9c9fb6093ab5b68ee2be40fbcea453f25cc4f1d2de824cf93b4f46b73474d5",
-      "report_sha256_lf": "a63a3ff21126c02224fbdc2edc0fe8c070ace363e3ce49d754e55d40c1314110"
+      "actual_git_revision": "6b5baf01ebd042d0d9962f0a6f2cb607f285869d",
+      "source_snapshot_sha256": "9dbae94e0fcf357a399e434f7f8f42916616eddd77be57ef7463f5b5c9434cbd",
+      "sha256_lf": "88c960a575015edd6cb4cad99183ff5c5592e8351a2f111e8399b813c7e2b992",
+      "report_sha256_lf": "b525921114a201472a9458780db5d7978d6d162faae8df5d22844aabab241257"
     },
     "P06_geometry": {
-      "path": "docs/decisions/evidence/include-transform-source-refresh/p06-geometry-mesh-identity/evidence.json",
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p06-geometry-native-contact/evidence.json",
       "product_sources": 39,
       "state": "actual_capture_archived",
-      "actual_git_revision": "bef512af57451997b5e8d4d7428a240ae78e9236",
-      "source_snapshot_sha256": "e1ebf1d58ce85a8b9ab94f205300158756bfd5b40f8ea3cf75bea2514fcfb3e1",
-      "sha256_lf": "fba192e967a298c2174182d7532cee2a696c3d86e9155f5887a34cdacec03166",
-      "report_sha256_lf": "fe014384a15ea3ddba2ef456dbfbc55d8fb57cfdc689f5f8ec3641450ad16f1a"
+      "actual_git_revision": "6b5baf01ebd042d0d9962f0a6f2cb607f285869d",
+      "source_snapshot_sha256": "9dbae94e0fcf357a399e434f7f8f42916616eddd77be57ef7463f5b5c9434cbd",
+      "sha256_lf": "1415da3189a17f9a2fae6182775c86d7f821a438eae20b1558b30e64b3062b2d",
+      "report_sha256_lf": "c602e91cd356e87ebab70a887b6254efc76273c8466636870c3e66c60fd81997"
     },
     "P04": {
       "path": "docs/decisions/evidence/include-transform-source-refresh/p04-membership-mesh-identity/evidence.json",
@@ -872,6 +872,35 @@
       "source_snapshot_sha256": "e1ebf1d58ce85a8b9ab94f205300158756bfd5b40f8ea3cf75bea2514fcfb3e1",
       "sha256_lf": "0341e2f840d4029f20979aa33801cceb85e03f08e5cf25e5961e0080e7bff2a4",
       "report_sha256_lf": "b935d49c4dcc772daff3c7f27191d089bf74de609e9c16d23561ef3dd31cbaa4"
+    }
+  },
+  "previous_current_before_native_contact_host": {
+    "P03": {
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p03-host-mesh-identity/evidence.json",
+      "product_sources": 25,
+      "state": "actual_capture_archived",
+      "actual_git_revision": "bef512af57451997b5e8d4d7428a240ae78e9236",
+      "source_snapshot_sha256": "e1ebf1d58ce85a8b9ab94f205300158756bfd5b40f8ea3cf75bea2514fcfb3e1",
+      "sha256_lf": "e629b2986102214b0c35594cd4b08f1960ce2e1bd6ae33b1700e9c75d2c16739",
+      "report_sha256_lf": "b3c83cebe85215f9e133619d6cdb35d84cd68eac2a35770f9c91ff9636b6a817"
+    },
+    "P06_identity": {
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p06-identity-mesh-identity/evidence.json",
+      "product_sources": 35,
+      "state": "actual_capture_archived",
+      "actual_git_revision": "bef512af57451997b5e8d4d7428a240ae78e9236",
+      "source_snapshot_sha256": "e1ebf1d58ce85a8b9ab94f205300158756bfd5b40f8ea3cf75bea2514fcfb3e1",
+      "sha256_lf": "2c9c9fb6093ab5b68ee2be40fbcea453f25cc4f1d2de824cf93b4f46b73474d5",
+      "report_sha256_lf": "a63a3ff21126c02224fbdc2edc0fe8c070ace363e3ce49d754e55d40c1314110"
+    },
+    "P06_geometry": {
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p06-geometry-mesh-identity/evidence.json",
+      "product_sources": 39,
+      "state": "actual_capture_archived",
+      "actual_git_revision": "bef512af57451997b5e8d4d7428a240ae78e9236",
+      "source_snapshot_sha256": "e1ebf1d58ce85a8b9ab94f205300158756bfd5b40f8ea3cf75bea2514fcfb3e1",
+      "sha256_lf": "fba192e967a298c2174182d7532cee2a696c3d86e9155f5887a34cdacec03166",
+      "report_sha256_lf": "fe014384a15ea3ddba2ef456dbfbc55d8fb57cfdc689f5f8ec3641450ad16f1a"
     }
   }
 }
