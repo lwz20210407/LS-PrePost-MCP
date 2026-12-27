@@ -70,8 +70,10 @@ def test_direct_surface_support_replayed_every_g04_and_q03_job():
     assert fresh["previous_sha256_lf"] == digest(prior)
     assert fresh["native_executed"] is False and fresh["sources"] == DATA["sources"]
     assert fresh["reader"] == DATA["reader"]
-    for name in ("entity_query.py", "result_entities.py"):
-        assert digest(ROOT / "src/ls_prepost_mcp" / name) == fresh["modules_sha256_lf"][name]
+    assert fresh["modules_sha256_lf"]["entity_query.py"] == (
+        "1867604abdb337bda87ce11779d72c18c6ff2084f9cb10150da2def45739f38f"
+    )
+    assert digest(ROOT / "src/ls_prepost_mcp/result_entities.py") == fresh["modules_sha256_lf"]["result_entities.py"]
     historical, jobs = set(), set()
     for row, old, new in zip(DATA["cases"], json.loads(prior.read_bytes())["cases"], fresh["cases"], strict=True):
         assert set(new["runs"]) == {"full", "compact"}
@@ -85,6 +87,50 @@ def test_direct_surface_support_replayed_every_g04_and_q03_job():
             historical.update(old["runs"][profile].values())
             jobs.update(run.values())
     assert len(historical) == 104 and len(jobs) == 52 and not jobs.intersection(historical)
+
+
+def test_keyword_endpoint_owners_preserve_all_g04_and_q03_result_observations():
+    path = EV / "g04-endpoint-replay/geometry-replay.json"
+    assert digest(path) == "dbd15c76f016baaa8d6a2bd3c247dcf7060ac73284edd4a7ec1ac77c9318e29e"
+    replay = json.loads(path.read_bytes())
+    last = EV / "g03-result-surface/geometry-replay.json"
+    prior = json.loads(last.read_bytes())
+    older = json.loads(FILE.with_name("geometry-replay.json").read_bytes())
+    assert replay["task"] == "G04" and replay["tree"] == "adbb19e41120596e44ecde9ebf22973791783bca"
+    assert replay["source_before_after_equal"] and replay["source_file_count"] == 1085
+    assert replay["measured_source"] == dict(
+        actual_git_head="76a39ca33175919c4687caa6ad59f5d7af8fdf6f", working_tree_dirty=False,
+        git_diff_sha256=hashlib.sha256(b"").hexdigest(),
+        source_snapshot_sha256="661546d1b1a26d7c31dd4fd0714c3be929608a397f340b525e379f302bf44638",
+    )
+    assert replay["native_executed"] is replay["solver_executed"] is False
+    assert replay["baseline_sha256_lf"] == digest(FILE) and replay["previous_sha256_lf"] == digest(last)
+    assert replay["sources"] == prior["sources"] == DATA["sources"]
+    assert replay["reader"] == prior["reader"] == DATA["reader"]
+    modules = replay["modules_sha256_lf"]
+    assert set(modules) == set(prior["modules_sha256_lf"]) and len(modules) == 5
+    changed = sorted(k for k, v in modules.items() if prior["modules_sha256_lf"][k] != v)
+    assert changed == replay["changed_sources"] == ["entity_query.py"]
+    for name in ("entity_query.py", "result_entities.py"):
+        assert digest(ROOT / "src/ls_prepost_mcp" / name) == modules[name]
+    history, current = set(), set()
+    for original, earlier, previous, fresh in zip(
+        DATA["cases"], older["cases"], prior["cases"], replay["cases"], strict=True
+    ):
+        assert fresh["case"] == previous["case"] == earlier["case"] == original["case"]
+        assert fresh["observation_sha256"] == previous["observation_sha256"] == earlier["observation_sha256"]
+        history.update(original["jobs"].values())
+        history.update(original.get("q03", {}).get("jobs", {}).values())
+        assert set(fresh["runs"]) == {"full", "compact"}
+        for profile, jobs in fresh["runs"].items():
+            assert set(jobs) == ({"query", "field"} if "q03" in original else {"query"})
+            history.update(earlier["runs"][profile].values())
+            history.update(previous["runs"][profile].values())
+            current.update(jobs.values())
+    assert len(history) == replay["history_unique_jobs"] == 156
+    assert len(current) == 52 and history.isdisjoint(current)
+    assert replay["totals"] == dict(query=38, partial=28, rejected=10, rows=4238,
+                                     scalars=4204, fields=14, comparisons=2854)
 
 
 def test_actual_query_examples_and_q03_counts():
