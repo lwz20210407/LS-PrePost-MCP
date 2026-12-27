@@ -448,7 +448,7 @@ def _create_set(deck: KeywordDeck, edit: dict) -> Change:
     return change
 
 
-MESH_OPS = {"transform_nodes", "copy_elements", "array_elements", "offset_shells", "renumber",
+MESH_OPS = {"detach_shells", "smooth_shells", "transform_nodes", "copy_elements", "array_elements", "offset_shells", "renumber",
             "merge_duplicate_nodes", "delete_elements", "reverse_elements", "unify_shell_normals", "clean_coordinates",
             "quantize_coordinates"}
 PROPERTY_OPS = {"add_material": "material", "add_eos": "eos", "add_section": "section", "add_hourglass": "hourglass"}
@@ -556,6 +556,17 @@ def _affine(edit: dict) -> tuple[object, object]:
 def _mesh_op(deck: KeywordDeck, edit: dict) -> dict:
     """P08 operations; each returns its own summary (changes are recorded by the deck)."""
     op = edit["op"]
+    if op in ("detach_shells", "smooth_shells"):
+        from . import shell_patch
+
+        _target_fields(edit, set() if op == "detach_shells" else {"iterations", "relaxation", "fixed_nodes"})
+        selected = _ids(deck, {**edit, "keyword": "*ELEMENT_SHELL"}, "element")
+        if op == "detach_shells":
+            return shell_patch.detach(deck, selected)
+        fixed = edit.get("fixed_nodes", [])
+        if not isinstance(fixed, list):
+            raise FieldError("fixed_nodes must be an array")
+        return shell_patch.smooth(deck, selected, edit.get("iterations", 1), edit.get("relaxation", 0.5), fixed)
     if op in ("merge_duplicate_nodes", "unify_shell_normals"):
         _target_fields(edit, {"tolerance"} if op == "merge_duplicate_nodes" else {"direction"})
     elif op in ("clean_coordinates", "quantize_coordinates", "renumber"):
