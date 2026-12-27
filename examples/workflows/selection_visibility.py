@@ -12,6 +12,7 @@ import os
 import re
 import struct
 import sys
+from functools import partial
 from pathlib import Path
 
 from examples.workflows.engineering_request import call, connect, require
@@ -152,6 +153,15 @@ def require_desktop(name):
             and observed.value == name, "Worker is outside its requested private desktop")
 
 
+async def _invoke(session, profile, sid, directory, label, operation, /, **params):
+    # combine_gui_selections has its own "operation" parameter.
+    print("BEGIN", profile, label, flush=True)
+    raw = await call(session, profile, operation, session_id=sid, **params)
+    save(directory / (label + ".json"), raw)
+    require(raw["status"] == "succeeded", f"{label} failed: {raw.get('error')}")
+    return raw
+
+
 async def exercise(directory, profile, executable, desktop):
     require_desktop(desktop)
     work = directory / "w"
@@ -164,12 +174,7 @@ async def exercise(directory, profile, executable, desktop):
         save(directory / "start.json", opened)
         sid = opened["session_id"]
 
-        async def invoke(label, operation, **params):
-            print("BEGIN", profile, label, flush=True)
-            raw = await call(session, profile, operation, session_id=sid, **params)
-            save(directory / (label + ".json"), raw)
-            require(raw["status"] == "succeeded", f"{label} failed: {raw.get('error')}")
-            return raw
+        invoke = partial(_invoke, session, profile, sid, directory)
 
         try:
             require(opened["state"] == "ready" and opened["engine_transport"] == "win32"

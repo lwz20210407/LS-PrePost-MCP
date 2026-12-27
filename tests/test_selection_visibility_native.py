@@ -48,6 +48,20 @@ def test_disk_fixture_and_gui_request_schemas(tmp_path, profile):
     probe.asyncio.run(inspect())
 
 
+def test_selection_request_forwards_boolean_operation(tmp_path, monkeypatch):
+    calls = []
+
+    async def record(session, profile, operation, /, **params):
+        calls.append((operation, params))
+        return {"status": "succeeded"}
+
+    monkeypatch.setattr(probe, "call", record)
+    label, op, args, _ = next(row for row in probe.plan(probe.TIP) if row[0] == "intersection")
+    probe.asyncio.run(probe._invoke(None, "full", "sid", tmp_path, label, op, **args))
+    assert calls == [("combine_gui_selections", dict(args, session_id="sid"))]
+    assert calls[0][1]["operation"] == "intersection"
+
+
 def test_count_does_not_mask_a_changed_blank_or_hidden_part():
     def state(active):
         raw = b"".join(struct.pack("!BqB", 2, eid, int(eid in active)) for eid in probe.ALL)
