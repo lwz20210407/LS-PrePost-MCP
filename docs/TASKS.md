@@ -126,7 +126,7 @@
 
 缺口：
 
-- 五类接触配方已有（create_entities / add_contact）；原生 Contact Check 初始穿透报告未接
+- 五类接触均经 create_entities 创建并核对引用。check_model 支持显式 native_contact 原生计数与逐节点向量，已核对接触编号、标题及侵蚀选项。仍需复查五类原生回读及独立几何。
 - 几何估算仅以check_model的contact_geometry opt-in接为只读主机候选；更多几何/真实模型误报、覆盖缺口与原生Contact Check对照仍未覆盖
 
 ### P07 规则网格生成
@@ -712,7 +712,7 @@ LSPP 里给 Segment 集加压力的命令怎么写？*CONTACT_ERODING 的 SFS �
 
 缺口：
 
-- 独立客户端在三组配对网格上核对参考与变形选区，4.13 图形会话在 full 和 compact 下复测了选择前后的逐单元显隐标志。仍需核对梁与集合、跨入口的状态坐标一致性、变形态特征角和下游入口直接使用选区的覆盖范围
+- 两种入口可用配对 K 文件解析 d3plot 节点集。已核对 Bolt B 的变形坐标，Q03、Q05 可直接消费选择器。4.13 图形会话已核对逐单元显隐标志。仍需核对其他类型集合、原生变形选区与宏拾取。
 
 ### G04 实体识别 Identify
 
