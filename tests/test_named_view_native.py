@@ -35,6 +35,7 @@ def test_bookmark_schema_in_each_mcp_profile(tmp_path, profile):
     asyncio.run(inspect())
 
 
+@pytest.mark.native
 @pytest.mark.parametrize("profile", ["full", "compact"])
 def test_native_orientation_recall_in_private_gui(pytestconfig, profile):
     if not pytestconfig.getoption("--run-native") or not pytestconfig.getoption("--native-gui"):
