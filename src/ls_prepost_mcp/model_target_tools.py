@@ -126,7 +126,8 @@ class ModelTargetTools:
 
     def check_model(self, model: str, thresholds: dict | None = None, coincident_tolerance: float | None = None,
                     include_mesh: bool = True, contact_geometry: dict | None = None,
-                    native_contact: StrictBool = False, native_keyword_check: StrictBool = False) -> dict:
+                    native_contact: StrictBool = False, native_keyword_check: StrictBool = False,
+                    native_include_snapshot: StrictBool = False) -> dict:
         """P09: includes, parameters, dangling/duplicate references, exact coincident nodes (or
         within positive coincident_tolerance), element quality against the given thresholds,
         coordinate round-off, free-format field widths and short prescribed-motion curves.
@@ -146,10 +147,22 @@ class ModelTargetTools:
 
         P09 native: native_keyword_check=true explicitly runs headless LS-PrePost Keyword Check on a
         flat keyword file via the bundled keyword_check recipe and merges host/native audit summaries.
-        Requires include_mesh and is mutually exclusive with native_contact. Read-only; fails closed."""
+        Requires include_mesh and is mutually exclusive with native_contact. Read-only; fails closed.
+        Also set native_include_snapshot=true to audit a plain ASCII INCLUDE assembly using one
+        verified, expanded copy. One literal filename per card, no parameters, transforms, search paths,
+        repeated files or alternate formats. data.assembly identifies all originals and the copy.
+        Findings refer to the expanded model. This does not test native path lookup."""
         from .domain.model.operations import check_deck
 
         source = self._input(model)
+        if native_include_snapshot is not False:
+            from .automation.include_audit import run as audit_assembly
+
+            if native_include_snapshot is not True or native_contact is not False:
+                return _result("check_model", "failed", dict(read_only=True, complete=False, ok=False),
+                               error=dict(type="ValueError", message="Expected native_include_snapshot=true without native_contact"))
+            return audit_assembly(self, source, native_keyword_check, thresholds, coincident_tolerance,
+                                  include_mesh, contact_geometry)
         if native_contact is not False and native_keyword_check is not False:
             return _result(
                 "check_model",
