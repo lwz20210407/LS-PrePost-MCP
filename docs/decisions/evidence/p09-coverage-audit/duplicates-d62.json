@@ -1,0 +1,376 @@
+{
+  "head": "426616d8770b2c9db0ccd2f9e13104891230b436",
+  "snapshot": "fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7",
+  "native": false,
+  "calls": [
+    {
+      "profile": "full",
+      "case": "clean",
+      "receipt": "b587eb65fee6e3d31981143abec131da9deb083df9126c5c2f02a20cfb143f46"
+    },
+    {
+      "profile": "full",
+      "case": "same",
+      "receipt": "f5e7ebeb9060768a7cca4fee3c4b0326a6f9394b880f084187a3d1af35164882"
+    },
+    {
+      "profile": "full",
+      "case": "split",
+      "receipt": "eaffc72772dac030575c06764597ba079236328640c61d740e7b61648559f82a"
+    },
+    {
+      "profile": "full",
+      "case": "signed",
+      "receipt": "ea726f32fd7239ee52afb047b2622d5a7725d14ffd0656c615295eec791791f1"
+    },
+    {
+      "profile": "full",
+      "case": "tiny",
+      "receipt": "267273f4e9a9278a73c9128341fbac43c57f87110225bfc4950721602af1bcd5"
+    },
+    {
+      "profile": "full",
+      "case": "tolerance",
+      "receipt": "de2aae4123841ec2920447ae416bf43e6ea6cc6efa62c0603d30ab740255080c"
+    },
+    {
+      "profile": "full",
+      "case": "mixed",
+      "receipt": "fdf10ab7d92fd030b196122227d670d992be041b0ce379634f57f39901504541"
+    },
+    {
+      "profile": "compact",
+      "case": "clean",
+      "receipt": "b587eb65fee6e3d31981143abec131da9deb083df9126c5c2f02a20cfb143f46"
+    },
+    {
+      "profile": "compact",
+      "case": "same",
+      "receipt": "7edcbab62ba61c6647eb29f1e984769b5bbf9c8d61c1dc5c2512a755c893adcf"
+    },
+    {
+      "profile": "compact",
+      "case": "split",
+      "receipt": "e79372324330afa5804f119dfa16f4254fca6c056fc6e36c1cc5463eaba6b270"
+    },
+    {
+      "profile": "compact",
+      "case": "signed",
+      "receipt": "ea726f32fd7239ee52afb047b2622d5a7725d14ffd0656c615295eec791791f1"
+    },
+    {
+      "profile": "compact",
+      "case": "tiny",
+      "receipt": "267273f4e9a9278a73c9128341fbac43c57f87110225bfc4950721602af1bcd5"
+    },
+    {
+      "profile": "compact",
+      "case": "tolerance",
+      "receipt": "de2aae4123841ec2920447ae416bf43e6ea6cc6efa62c0603d30ab740255080c"
+    },
+    {
+      "profile": "compact",
+      "case": "mixed",
+      "receipt": "fdf10ab7d92fd030b196122227d670d992be041b0ce379634f57f39901504541"
+    }
+  ],
+  "summary": {
+    "clean": {
+      "input_sha256": "1b9f3d32a56cc0234f5f821361eb15ce205e7a410c159617c56f95c67caa2240",
+      "arguments": {},
+      "ok": true,
+      "complete": true,
+      "duplicates": 0,
+      "duplicate_node": null,
+      "sites": [],
+      "checks": {
+        "objective_defects": "passed",
+        "all_blocks_read": "passed",
+        "quality_coverage": "passed",
+        "caller_quality_limits": "not_applicable",
+        "unused_definitions": "passed",
+        "coincident_nodes": "passed"
+      },
+      "coincident": {
+        "mode": "exact",
+        "tolerance": null,
+        "count": 0,
+        "pairs": [],
+        "truncated": false
+      },
+      "recipe": {
+        "mode": "exact",
+        "tolerance": null,
+        "count": 0,
+        "pairs": [],
+        "truncated": false
+      }
+    },
+    "same": {
+      "input_sha256": "dea51dfc4177ee08f1f7ce7dbf8cef7234d44db058c4f498a583646bb1624695",
+      "arguments": {},
+      "ok": false,
+      "complete": false,
+      "duplicates": 1,
+      "duplicate_node": 1,
+      "sites": [
+        3,
+        11
+      ],
+      "checks": {
+        "objective_defects": "failed",
+        "all_blocks_read": "missing",
+        "quality_coverage": "missing",
+        "caller_quality_limits": "not_applicable",
+        "unused_definitions": "passed",
+        "coincident_nodes": "missing",
+        "defect:duplicate_ids": "failed"
+      },
+      "coincident": {
+        "mode": "unchecked",
+        "tolerance": null,
+        "count": null,
+        "pairs": [],
+        "truncated": false,
+        "reason": "Duplicate node IDs prevent unique coordinate lookup"
+      },
+      "recipe": "Modified input or incomplete host operation"
+    },
+    "split": {
+      "input_sha256": "3dfd51d128ce21b58cff240469a6aa45515315890c8b08d1d7560d49b2b3dcf0",
+      "arguments": {},
+      "ok": false,
+      "complete": false,
+      "duplicates": 1,
+      "duplicate_node": 1,
+      "sites": [
+        3,
+        12
+      ],
+      "checks": {
+        "objective_defects": "failed",
+        "all_blocks_read": "passed",
+        "quality_coverage": "missing",
+        "caller_quality_limits": "not_applicable",
+        "unused_definitions": "passed",
+        "coincident_nodes": "missing",
+        "defect:duplicate_ids": "failed"
+      },
+      "coincident": {
+        "mode": "unchecked",
+        "tolerance": null,
+        "count": null,
+        "pairs": [],
+        "truncated": false,
+        "reason": "Duplicate node IDs prevent unique coordinate lookup"
+      },
+      "recipe": "Modified input or incomplete host operation"
+    },
+    "signed": {
+      "input_sha256": "fdfbcd029a8b990bbd3188a96b008f83dc247357febfd0f8020c7dbf301f9096",
+      "arguments": {},
+      "ok": true,
+      "complete": true,
+      "duplicates": 0,
+      "duplicate_node": null,
+      "sites": [],
+      "checks": {
+        "objective_defects": "passed",
+        "all_blocks_read": "passed",
+        "quality_coverage": "passed",
+        "caller_quality_limits": "not_applicable",
+        "unused_definitions": "passed",
+        "coincident_nodes": "failed"
+      },
+      "coincident": {
+        "mode": "exact",
+        "tolerance": null,
+        "count": 3,
+        "pairs": [
+          {
+            "a": 1,
+            "b": 91,
+            "distance": 0.0
+          },
+          {
+            "a": 1,
+            "b": 92,
+            "distance": 0.0
+          },
+          {
+            "a": 91,
+            "b": 92,
+            "distance": 0.0
+          }
+        ],
+        "truncated": false
+      },
+      "recipe": {
+        "mode": "exact",
+        "tolerance": null,
+        "count": 3,
+        "pairs": [
+          {
+            "a": 1,
+            "b": 91,
+            "distance": 0.0
+          },
+          {
+            "a": 1,
+            "b": 92,
+            "distance": 0.0
+          },
+          {
+            "a": 91,
+            "b": 92,
+            "distance": 0.0
+          }
+        ],
+        "truncated": false
+      }
+    },
+    "tiny": {
+      "input_sha256": "fdfbcd029a8b990bbd3188a96b008f83dc247357febfd0f8020c7dbf301f9096",
+      "arguments": {
+        "coincident_tolerance": 1e-30
+      },
+      "ok": true,
+      "complete": false,
+      "duplicates": 0,
+      "duplicate_node": null,
+      "sites": [],
+      "checks": {
+        "objective_defects": "passed",
+        "all_blocks_read": "passed",
+        "quality_coverage": "passed",
+        "caller_quality_limits": "not_applicable",
+        "unused_definitions": "passed",
+        "coincident_nodes": "missing"
+      },
+      "coincident": {
+        "mode": "unchecked",
+        "tolerance": 1e-30,
+        "count": null,
+        "pairs": [],
+        "truncated": false,
+        "reason": "Coordinates exceed the proximity grid range for this tolerance"
+      },
+      "recipe": {
+        "mode": "unchecked",
+        "tolerance": 1e-30,
+        "count": null,
+        "pairs": [],
+        "truncated": false,
+        "reason": "Coordinates exceed the proximity grid range for this tolerance"
+      }
+    },
+    "tolerance": {
+      "input_sha256": "fdfbcd029a8b990bbd3188a96b008f83dc247357febfd0f8020c7dbf301f9096",
+      "arguments": {
+        "coincident_tolerance": 1e-06
+      },
+      "ok": true,
+      "complete": true,
+      "duplicates": 0,
+      "duplicate_node": null,
+      "sites": [],
+      "checks": {
+        "objective_defects": "passed",
+        "all_blocks_read": "passed",
+        "quality_coverage": "passed",
+        "caller_quality_limits": "not_applicable",
+        "unused_definitions": "passed",
+        "coincident_nodes": "failed"
+      },
+      "coincident": {
+        "mode": "within_tolerance",
+        "tolerance": 1e-06,
+        "count": 3,
+        "pairs": [
+          {
+            "a": 1,
+            "b": 91,
+            "distance": 0.0
+          },
+          {
+            "a": 1,
+            "b": 92,
+            "distance": 0.0
+          },
+          {
+            "a": 91,
+            "b": 92,
+            "distance": 0.0
+          }
+        ],
+        "truncated": false
+      },
+      "recipe": {
+        "mode": "within_tolerance",
+        "tolerance": 1e-06,
+        "count": 3,
+        "pairs": [
+          {
+            "a": 1,
+            "b": 91,
+            "distance": 0.0
+          },
+          {
+            "a": 1,
+            "b": 92,
+            "distance": 0.0
+          },
+          {
+            "a": 91,
+            "b": 92,
+            "distance": 0.0
+          }
+        ],
+        "truncated": false
+      }
+    },
+    "mixed": {
+      "input_sha256": "a6a443ab362e4d706810978e9b263e0db5b666a672a89fa9b2b4bb3ca0d779be",
+      "arguments": {},
+      "ok": true,
+      "complete": true,
+      "duplicates": 0,
+      "duplicate_node": null,
+      "sites": [],
+      "checks": {
+        "objective_defects": "passed",
+        "all_blocks_read": "passed",
+        "quality_coverage": "passed",
+        "caller_quality_limits": "not_applicable",
+        "unused_definitions": "failed",
+        "coincident_nodes": "failed"
+      },
+      "coincident": {
+        "mode": "exact",
+        "tolerance": null,
+        "count": 1,
+        "pairs": [
+          {
+            "a": 301,
+            "b": 701,
+            "distance": 0.0
+          }
+        ],
+        "truncated": false
+      },
+      "recipe": {
+        "mode": "exact",
+        "tolerance": null,
+        "count": 1,
+        "pairs": [
+          {
+            "a": 301,
+            "b": 701,
+            "distance": 0.0
+          }
+        ],
+        "truncated": false
+      }
+    }
+  }
+}
