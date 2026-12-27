@@ -358,7 +358,7 @@ tasks:
     notes:
       - 普通ELEMENT_BEAM复用shared AST读EID/PID/N1/N2并报告稳定端点长度；仅显式普通SECTION_BEAM ELFORM1/2/4/5/11/12/13/14分类零长客观缺陷，6/7/8/9及未知/隐式形式保留未评估覆盖，不填默认物理阈值
       - exact clean2911集成相关110项通过，SDK缺席模拟11过45跳非完整minimal；原main四红、未读取节点/歧义身份/非有限数和TSHELL缺口分列，15节点三单元旧完整报告两组字节等价；只读与unchecked原义保持，仍partial/L1
-    evidence: [src/ls_prepost_mcp/domain/model/quality.py, src/ls_prepost_mcp/domain/model/operations.py, tests/test_beam_quality_contract.py, tests/test_g03_p09_regression_evidence.py, docs/decisions/evidence/g03-p09-regressions/report.md]
+    evidence: [tests/test_model_audit_receipts.py, docs/decisions/evidence/p09-model-audit-t2-replay/report.md, src/ls_prepost_mcp/domain/model/quality.py, src/ls_prepost_mcp/domain/model/operations.py, tests/test_beam_quality_contract.py, tests/test_g03_p09_regression_evidence.py, docs/decisions/evidence/g03-p09-regressions/report.md]
     gaps:
       - check_model 汇总引用 / 重复 / 质量 / 坐标舍入 / 自由格式列宽 / 规定运动曲线长度；普通梁仅新增端点长度与显式普通ELFORM零长缺陷，特殊/未知形式、梁力学与厚壳质量仍未覆盖
       - 与原生 Keyword Check 的交叉核对未做
@@ -489,7 +489,7 @@ tasks:
       - 仅验证普通单文件关键字定义保存/实际重开/导出往返；Include 树、typed Joint 原生对象识别、GUI 会话及其他版本仍未覆盖
       - 当前源码的运动学/R11 与所选变形体节点新建节点刚体的动态算例尚未完成；广泛真实模型误报和过约束仍需相应复核
       - 未做：*CONSTRAINED_JOINT_STIFFNESS（限位、摩擦）的创建；齿轮、齿条、滑轮、螺旋、等速、HARMONIC 只登记，不做几何检查
-    evidence: [src/ls_prepost_mcp/domain/model/joints.py, src/ls_prepost_mcp/domain/model/joint_checks.py, tests/test_joint_identity_inputs.py, tests/test_joint_exact_body_lookup.py, tests/test_joint_instance_reader.py, tests/test_joint_native_format.py, tests/test_joint_source_identity.py, tests/test_joint_native_readback.py, tests/test_joint_readback_evidence.py, tools/verify_p12_joint_roundtrip.py, docs/decisions/evidence/p12-joint-readback/report.md, docs/decisions/evidence/p12/report.md, docs/decisions/evidence/p12-joint-readback/typed-writes-refresh-1289.md, docs/decisions/evidence/contact-geometry-refresh/p12-joint/report.md, docs/decisions/evidence/include-transform-source-refresh/p12-joint/report.md]
+    evidence: [tests/test_joint_ownership_minimal.py, docs/decisions/evidence/include-transform-source-refresh/p12-joint-rank-fallback/report.md, src/ls_prepost_mcp/domain/model/joints.py, src/ls_prepost_mcp/domain/model/joint_checks.py, tests/test_joint_identity_inputs.py, tests/test_joint_exact_body_lookup.py, tests/test_joint_instance_reader.py, tests/test_joint_native_format.py, tests/test_joint_source_identity.py, tests/test_joint_native_readback.py, tests/test_joint_readback_evidence.py, tools/verify_p12_joint_roundtrip.py, docs/decisions/evidence/p12-joint-readback/report.md, docs/decisions/evidence/p12/report.md, docs/decisions/evidence/p12-joint-readback/typed-writes-refresh-1289.md, docs/decisions/evidence/contact-geometry-refresh/p12-joint/report.md, docs/decisions/evidence/include-transform-source-refresh/p12-joint/report.md]
     acceptance:
       - 九类运动副各一个配方，节点对按 R17 Vol I *CONSTRAINED_JOINT 的规则放置，两侧刚体归属正确，引用检查通过
       - 每类运动副的 R11 算例与解析解或官方示例一致，运动学量误差小于 1%
@@ -694,6 +694,7 @@ tasks:
       - NODOUT干净cdc1957在6公共正例54曲线231147值逐值一致；双表同step/time按平动/转动区分，转动只验完整性不导出，436相关/9跳过及两拒绝负例分计。无NODOUT原生记录，仍L1
       - 新增严格ASCII GLSTAT全局能量/时间步曲线，输入SHA前后绑定；6公开文件28曲线12123值相等。干净be51589及共享扫描后的0fffdda在4.13已登记样本kinetic/internal全101帧各通过；共享原始扫描保留Q12 nullable/wall策略，102项读取与两策略各4320项词法兼容；仅有限L2，不启用通用native_check
     evidence:
+      - docs/decisions/evidence/q06-routing-refresh/spcforc-native/report.md
       - docs/decisions/evidence/q06-registered-replay/report.md
       - src/ls_prepost_mcp/domain/results/ascii_forces.py
       - examples/workflows/force_history.py
