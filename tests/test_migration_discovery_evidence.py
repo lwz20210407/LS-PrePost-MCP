@@ -11,7 +11,9 @@ EVIDENCE = ROOT / "docs/decisions/evidence/i08-client-migration/evidence.json"
 FRINGE = ROOT / "docs/decisions/evidence/i08-render-fringe/evidence.json"
 AUTOMATION = ROOT / "docs/decisions/evidence/i08-automation-movie/evidence.json"
 RECORDED = ROOT / "docs/decisions/evidence/i08-recorded-fringe/evidence.json"
-CURRENT = ROOT / "docs/decisions/evidence/i08-velocity-sweep/evidence.json"
+VELOCITY = ROOT / "docs/decisions/evidence/i08-velocity-sweep/evidence.json"
+CURRENT = ROOT / "docs/decisions/evidence/i08-selector-discovery/evidence.json"
+SCHEMA_SOURCES = {"src/ls_prepost_mcp/core/contracts.py", "src/ls_prepost_mcp/results_target_tools.py"}
 ADDED = {"record_to_recipe", "run_sweep", "export_movie"}
 PRODUCTS = {
     "src/ls_prepost_mcp/operation_registry.py", "src/ls_prepost_mcp/data/operations.json",
@@ -230,12 +232,13 @@ def test_automation_movie_commit_added_three_and_preserved_every_prior_declarati
     assert [r for r in after["operations"] if r["name"] not in ADDED] == before["operations"]
 
 
-@pytest.mark.parametrize("path", [AUTOMATION, RECORDED, CURRENT],
-                         ids=["automation-movie", "recorded-fringe", "velocity-sweep"])
+@pytest.mark.parametrize("path", [AUTOMATION, RECORDED, VELOCITY, CURRENT],
+                         ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery"])
 def test_captured_product_and_suite_bytes_are_bound_to_each_real_execution(path):
     data = json.loads(path.read_bytes())
-    assert {row["path"] for row in data["product_source_identity"]} == PRODUCTS
-    assert len(data["product_source_identity"]) == len(PRODUCTS)
+    sources = PRODUCTS | SCHEMA_SOURCES if path == CURRENT else PRODUCTS
+    assert {row["path"] for row in data["product_source_identity"]} == sources
+    assert len(data["product_source_identity"]) == len(sources)
     assert len(data["test_source_identity"]) == 4
     if subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, text=True).strip() == "true":
         pytest.skip("Historical evidence requires full Git objects")
@@ -309,7 +312,7 @@ def test_recorded_fringe_wire_catalog_preserves_metadata_and_reviewed_parameter_
 
 
 def test_velocity_sweep_wire_capture_preserves_prior_metadata_and_strictness():
-    raw = CURRENT.read_bytes().replace(b"\r\n", b"\n")
+    raw = VELOCITY.read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(raw).hexdigest() == "b4f8208fced2aa495e3048b4bef0e5ffa706079f50798f87cd84e726a797f0e0"
     assert not any(prefix in raw for prefix in (b"F:\\", b"D:\\", b"C:\\"))
     data, prior = json.loads(raw), json.loads(RECORDED.read_bytes())
@@ -361,3 +364,58 @@ def test_velocity_sweep_wire_capture_preserves_prior_metadata_and_strictness():
         assert changed == ({"properties_sha256"} if name == "run_sweep" else set())
     assert now["focus"]["run_sweep"]["required"] == ["backend", "cases", "model"]
     assert set(now["full_rejects_extra"]) == ADDED | {"render_fringe", "run_recipe"}
+
+
+def test_selector_discovery_preserves_top_level_tables_and_pins_nested_schema_delta():
+    raw = CURRENT.read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "bb49ec8bc9131f8dd534c373b88168d3161197a4e1569646c636f718c7e7effe"
+    data, prior = json.loads(raw), json.loads(VELOCITY.read_bytes())
+    assert data["actual_git_revision"] == "8efc07c5290709cfabffbe11b0b29e7fccf75ac0"
+    assert data["git_tree"] == "1ef73e38d2ba8f022492ed380d505181f08f9c09"
+    assert data["source_snapshot_sha256"] == "1669a0fcb2cbe0920f6168fcc19581925b271e0d70bd0d6f9d7e634be4d6423a"
+    assert data["source_kind"] == "git archive" and data["source_unchanged"]
+    assert data["complete_source_files"] == 1143 and data["verified_archive_blobs"] == 2680
+    assert data["crlf_converted_files"] == 2610 and data["source_checkpoints"] == 3
+    assert data["verification_level"] == "L1" and not data["task_status_changed"] and not data["native_executed"]
+    assert data["readback"] == dict(imported_project=False, imported_capture_client=False,
+                                   isolated_standard_library=True,
+                                   receipt_sha256="34094ba6c3885275fce96d4caab65de706b1930725457fbf4dd079ea6abbbe14")
+    assert data["product_source_identity"][:-2] == prior["product_source_identity"]
+    assert {row["path"] for row in data["product_source_identity"][-2:]} == SCHEMA_SOURCES
+    for key in ("baseline_registration", "test_source_identity"):
+        assert data[key] == prior[key]
+    for key in ("current_suite", "optional_sdk_absence"):
+        for field in ("passed", "deselected", "stdio_cases"):
+            assert data[key][field] == prior[key][field]
+    history = data["previous_evidence"]
+    assert ROOT / history["directory"] == VELOCITY.parent and not history["original_objects_rewritten"]
+    assert history["actual_git_revision"] == prior["actual_git_revision"]
+    assert set(history["repository_lf_sha256"]) == {"evidence.json", "report.md"}
+    for name, digest in history["repository_lf_sha256"].items():
+        assert hashlib.sha256((VELOCITY.parent / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == digest
+    now, old = data["catalog"], prior["catalog"]
+    assert now.keys() == old.keys()
+    assert {key for key in now if now[key] != old[key]} == {
+        "changed_schemas", "changed_descriptions", "verified_full_and_compact_schemas_sha256",
+        "prior_raw_sha256", "differences", "focus", "raw_sha256",
+    }
+    assert now["prior_raw_sha256"] == old["raw_sha256"]
+    assert now["raw_sha256"]["default"] == now["raw_sha256"]["full"]
+    assert all(now["raw_sha256"][k] != old["raw_sha256"][k] for k in ("default", "full", "compact"))
+    assert now["changed_descriptions"] == ["extract_database"] and now["changed_schemas"] == ["query_entities"]
+    assert set(now["focus"]) == set(old["focus"]) | {"query_entities", "extract_database"}
+    assert all(now["focus"][name] == row for name, row in old["focus"].items())
+    assert now["focus"]["query_entities"]["required"] == ["path", "selector"]
+    assert now["focus"]["extract_database"]["required"] == ["component", "database", "path", "units"]
+    delta = now["differences"]
+    assert delta["selector_variants"] == ["Selector.predicate", "BooleanSelection.operands.items"]
+    feature = delta["feature_angle"]
+    assert feature["required"] == ["part_ids", "seed_shell_ids", "feature_angle_degrees"]
+    assert feature["additionalProperties"] is False and feature["properties"]["kind"]["const"] == "feature_angle"
+    angle = feature["properties"]["feature_angle_degrees"]
+    assert (angle["type"], angle["minimum"], angle["maximum"]) == ("number", 0, 180)
+    # Preserve the observed discovery discrepancy. Runtime checks and JSON Schema are distinct.
+    for key in ("part_ids", "seed_shell_ids"):
+        field = feature["properties"][key]
+        assert field["type"] == "array" and field["minLength"] == 1 and "minItems" not in field
+    assert feature["properties"]["seed_shell_ids"]["maxLength"] == 20_000
