@@ -73,7 +73,21 @@ def test_context_replay_source_and_prior_counterexamples():
         "src/ls_prepost_mcp/" + n + ".py"
         for n in ("field_metrics_tools", "history_tools", "post_tools", "tensor_field")
     }
-    for filename, sha in restored.items():
+    recent_path = FOLDER / "context-45.json"
+    assert digest(recent_path) == "3acee30a20d73a072c813ed9edce998ec2445579777ae5b78ceb9ccb3a4792cf"
+    recent = json.loads(recent_path.read_bytes())
+    assert recent["revision"] == "565bf203fb9d52a31c2a74469a995b75749d2b52"
+    assert recent["tree"] == "1b8766b823bb8d0c540e29963d7f20186c2da3e8"
+    assert recent["snapshot"] == "1c7846ba41f1a3025375a80cb9d035d254c9bf37e3156708bb9abc7cdcbbeaf4"
+    assert recent["source_count"] == 1226 and recent["native"] is False
+    for name in ("task", "profiles", "baseline_sha256_lf", "counterexamples"):
+        assert recent[name] == active[name] == RECORD[name]
+    bound = recent["modules"]
+    assert bound.keys() == restored.keys()
+    assert {k for k in bound if bound[k] != restored[k]} == {
+        "src/ls_prepost_mcp/entity_query.py", "src/ls_prepost_mcp/model_target_tools.py",
+    }
+    for filename, sha in bound.items():
         assert digest(ROOT / filename) == sha, filename
     ids = set()
     for before, after in zip(RECORD["cases"], active["cases"], strict=True):
@@ -91,6 +105,19 @@ def test_context_replay_source_and_prior_counterexamples():
                     assert re.fullmatch("[0-9a-f]{64}", job["manifest_sha256"])
                     ids.add(job["job_id"])
     assert len(ids) == 92
+    for baseline, fresh in zip(active["cases"], recent["cases"], strict=True):
+        assert fresh == dict(baseline, jobs=fresh["jobs"])
+        assert fresh["jobs"].keys() == baseline["jobs"].keys() == {"full", "compact"}
+        for profile, rows in fresh["jobs"].items():
+            assert rows.keys() == baseline["jobs"][profile].keys()
+            for role, entry in rows.items():
+                old = baseline["jobs"][profile][role]
+                assert entry == dict(old, job_id=entry["job_id"], manifest_sha256=entry["manifest_sha256"])
+                assert re.fullmatch("[0-9a-f]{32}", entry["job_id"]) and entry["job_id"] not in ids
+                assert re.fullmatch("[0-9a-f]{64}", entry["manifest_sha256"])
+                assert entry["manifest_sha256"] != old["manifest_sha256"]
+                ids.add(entry["job_id"])
+    assert len(ids) == 138
     assert [(e["pid"], e["unrelated_card"]) for e in RECORD["counterexamples"]] == [
         (120, "*ELEMENT_BEAM"), (1, "*ELEMENT_MASS_PART")]
     for row in RECORD["counterexamples"]:
