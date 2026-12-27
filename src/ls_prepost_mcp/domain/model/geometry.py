@@ -8,6 +8,8 @@ segment sets for loads and boundaries (tasks.yaml G03, P04).
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
+from numbers import Real
 from typing import TYPE_CHECKING
 
 import numpy as np
@@ -328,8 +330,46 @@ def check_segment_normals(deck: KeywordDeck, block: object, direction: list[floa
             "max_angle_deg": round(worst, 3) if unit is not None else None, "failures": failures}
 
 
+_NO_PLANE = object()
+
+
+def _plane_vector(value: object, name: str) -> np.ndarray:
+    if not isinstance(value, (list, tuple, np.ndarray)) or np.shape(value) != (3,) or not all(
+        isinstance(component, Real) and not isinstance(component, bool) for component in value
+    ):
+        raise FieldError(f"select.plane.{name} requires three real components")
+    vector = np.asarray(value, dtype=float)
+    if not np.isfinite(vector).all():
+        raise FieldError(f"select.plane.{name} requires three finite components")
+    return vector
+
+
+def _on_plane(xyz: np.ndarray, plane: object) -> np.ndarray:
+    if not isinstance(plane, Mapping):
+        raise FieldError("select.plane requires an object")
+    unknown = set(plane) - {"point", "normal", "tolerance"}
+    if unknown:
+        raise FieldError(f"Unknown select.plane fields: {sorted(unknown)}")
+    point = _plane_vector(plane.get("point"), "point")
+    normal = _plane_vector(plane.get("normal"), "normal")
+    tolerance = plane.get("tolerance", 1e-6)
+    if (isinstance(tolerance, bool) or not isinstance(tolerance, Real)
+            or not np.isfinite(float(tolerance)) or tolerance < 0):
+        raise FieldError("select.plane.tolerance must be finite and nonnegative")
+    scale = np.max(np.abs(normal))
+    if not scale:
+        raise FieldError("select.plane.normal must be nonzero")
+    # Scale before squaring. A normal's magnitude must not change the selection.
+    direction = normal / scale
+    with np.errstate(over="ignore", invalid="ignore"):
+        distances = (xyz - point) @ (direction / np.linalg.norm(direction))
+    if not np.isfinite(distances).all():
+        raise FieldError("select.plane distances are not finite")
+    return np.abs(distances) <= tolerance
+
+
 def select_nodes(deck: KeywordDeck, *, box: list[float] | None = None, sphere: list[float] | None = None,
-                 plane: dict | None = None, parts: list[int] | None = None) -> np.ndarray:
+                 plane: object = _NO_PLANE, parts: list[int] | None = None) -> np.ndarray:
     """Node IDs satisfying every given criterion (intersection)."""
     ids, xyz = nodes(deck)
     keep = np.ones(ids.size, dtype=bool)
@@ -337,10 +377,8 @@ def select_nodes(deck: KeywordDeck, *, box: list[float] | None = None, sphere: l
         keep &= ((xyz >= np.asarray(box[:3])) & (xyz <= np.asarray(box[3:]))).all(axis=1)
     if sphere is not None:
         keep &= np.linalg.norm(xyz - np.asarray(sphere[:3]), axis=1) <= sphere[3]
-    if plane is not None:
-        normal = np.asarray(plane["normal"], dtype=float)
-        normal /= np.linalg.norm(normal)
-        keep &= np.abs((xyz - np.asarray(plane["point"])) @ normal) <= float(plane.get("tolerance", 1e-6))
+    if plane is not _NO_PLANE:
+        keep &= _on_plane(xyz, plane)
     if parts is not None:
         used: set[int] = set()
         for keyword, width in (("*ELEMENT_SOLID", 8), ("*ELEMENT_SHELL", 4)):

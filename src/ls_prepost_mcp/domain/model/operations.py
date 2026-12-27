@@ -10,7 +10,7 @@ Inputs and outputs are plain JSON types; file paths are strings.
 """
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 
 import numpy as np
@@ -554,6 +554,23 @@ def _affine(edit: dict) -> tuple[object, object]:
     raise FieldError("Give translate, rotate, reflect or matrix")
 
 
+def _transform_options(edit: dict) -> None:
+    """A misspelled pivot or a contact option must not become an ordinary transform."""
+    for name, allowed in (("rotate", {"axis", "angle_deg", "center"}), ("reflect", {"normal", "point"})):
+        if name not in edit:
+            continue
+        spec = edit[name]
+        if not isinstance(spec, Mapping):
+            raise FieldError(f"{name} requires an object")
+        if name == "reflect" and edit["op"] == "transform_nodes":
+            allowed.add("fix_orientation")
+            if not isinstance(spec.get("fix_orientation", True), bool):
+                raise FieldError("reflect.fix_orientation requires a boolean")
+        unknown = set(spec) - allowed
+        if unknown:
+            raise FieldError(f"Unknown {name} fields: {sorted(unknown)}")
+
+
 def _mesh_op(deck: KeywordDeck, edit: dict) -> dict:
     """P08 operations; each returns its own summary (changes are recorded by the deck)."""
     op = edit["op"]
@@ -570,6 +587,8 @@ def _mesh_op(deck: KeywordDeck, edit: dict) -> dict:
         return shell_patch.smooth(deck, selected, edit.get("iterations", 1), edit.get("relaxation", 0.5), fixed)
     if op in ("merge_duplicate_nodes", "unify_shell_normals"):
         _target_fields(edit, {"tolerance"} if op == "merge_duplicate_nodes" else {"direction"})
+    elif op == "transform_nodes":
+        _target_fields(edit, _TRANSFORMS | {"offset"})
     elif op in ("clean_coordinates", "quantize_coordinates", "renumber"):
         if _TARGETS.intersection(edit):
             raise FieldError(f"{op} does not support ids, select or selector")
@@ -580,6 +599,7 @@ def _mesh_op(deck: KeywordDeck, edit: dict) -> dict:
             raise FieldError("Choose one transform: translate, rotate, reflect or matrix")
         if "offset" in edit and "matrix" not in edit:
             raise FieldError("offset requires matrix; use translate for a pure translation")
+        _transform_options(edit)
     if op in ("copy_elements", "array_elements", "offset_shells") and edit.get("part_id") is not None:
         edit = {**edit, "part_id": exact_integer(edit["part_id"], "Destination Part ID")}
     if op == "clean_coordinates":
@@ -591,7 +611,7 @@ def _mesh_op(deck: KeywordDeck, edit: dict) -> dict:
         if "reflect" in edit:
             spec = edit["reflect"]
             return mesh.reflect_nodes(deck, ids, spec["normal"], spec.get("point", (0.0, 0.0, 0.0)),
-                                      fix_orientation=bool(spec.get("fix_orientation", True)))
+                                      fix_orientation=spec.get("fix_orientation", True))
         matrix, offset = _affine(edit)
         return mesh.transform_nodes(deck, ids, matrix, offset)
     if op == "copy_elements":
