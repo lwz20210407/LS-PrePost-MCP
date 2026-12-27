@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 import pytest
@@ -29,6 +30,22 @@ GUARDS = {
     "absent-curve": "Curve 6 is not defined",
 }
 CHECKS = {"input", "collision", "unresolved", "readback"}
+
+
+# Named CNRB and coordinate fields are supplied by the optional pydyna extra.
+# An installed but broken parser must still fail the full replay.
+try:
+    version("ansys-dyna-core")
+except PackageNotFoundError:
+    NAMED_FIELDS = False
+else:
+    NAMED_FIELDS = True
+
+UNREADABLE = "FieldError: Cannot verify PID availability in unreadable parts or nodal rigid bodies"
+REQUIRES_PID = {
+    "local-part", "include-part", "include-body", "batch-body", "zero-pid", "negative-pid",
+    "oversize-pid", "batch-negative-cid", "bad-units",
+}
 
 
 def digest(raw):
@@ -98,18 +115,28 @@ def test_each_bad_batch_fails_before_either_save(tmp_path, monkeypatch, label):
     edits = RECORD["requests"][label]
     result = edit_deck(str(main), edits, output_dir=str(tmp_path / "should-not-exist"))
     assert result["status"] == "failed" and result["written"] is False
-    assert result["error"].startswith("FieldError: " + GUARDS[label])
     index = int(label in {"batch-body", "batch-negative-cid", "bad-units"})
-    assert result["failed_edit"] == index == len(edits) - 1
-    assert result["applied_before_failure"] == 2 * index
+    assert index == len(edits) - 1
+    unavailable = not NAMED_FIELDS and label in REQUIRES_PID
+    if unavailable:
+        assert result["error"] == UNREADABLE
+        assert result["failed_edit"] == result["applied_before_failure"] == 0
+    else:
+        assert result["error"].startswith("FieldError: " + GUARDS[label])
+        assert result["failed_edit"] == index
+        assert result["applied_before_failure"] == 2 * index
     assert hashes(tmp_path) == before
     for run in RECORD["profiles"].values():
         record = run["calls"][label]
         assert before == run["sources"]["base"]
         assert record["persistence_attempted"] is False and record["artifacts"] == 0
         assert record["job_files"] == ["job.json"] and record["check_status"] == "not_reported"
-        for key in ("status", "failed_edit", "applied_before_failure", "error"):
-            assert result[key] == record[key]
+        assert record["error"].startswith("FieldError: " + GUARDS[label])
+        assert record["failed_edit"] == index and record["applied_before_failure"] == 2 * index
+        assert record["status"] == "failed"
+        if not unavailable:
+            for key in ("status", "failed_edit", "applied_before_failure", "error"):
+                assert result[key] == record[key]
 
 
 @pytest.mark.parametrize("label,variant,extra", [
@@ -119,6 +146,25 @@ def test_each_bad_batch_fails_before_either_save(tmp_path, monkeypatch, label):
 ])
 def test_shared_pid_namespace_does_not_make_a_body_a_mesh_part(tmp_path, label, variant, extra):
     result = check_deck(str(source(tmp_path, extra)), include_mesh=False)
+    if not NAMED_FIELDS:
+        refs = result["references"]
+        assert result["complete"] is False and result["read_only"] is True
+        assert refs["unverified_kinds"] == ["cnrb", "coordinate", "material", "section", "segment_set"]
+        assert refs["unverified_dangling"] == 4
+        assert refs["unchecked_blocks"] == {
+            "*CONSTRAINED_NODAL_RIGID_BODY": 1 + int(label == "collision"), "*SECTION_SOLID": 1,
+            "*MAT_ELASTIC": 1, "*SET_SEGMENT": 1, "*DEFINE_COORDINATE_SYSTEM": 2,
+        }
+        assert refs["dangling"] == int(label == "unresolved")
+        assert refs["defined"]["part"] == 2 and "cnrb" not in refs["defined"]
+        if label == "unresolved":
+            assert result["ok"] is False and result["errors"][0]["sample"][0]["id"] == 7
+        for run in RECORD["profiles"].values():
+            assert hashes(tmp_path) == run["sources"][variant]
+            archived = run["calls"][label]["references"]
+            assert archived["duplicates"] == int(label == "collision")
+            assert archived["dangling"] == int(label == "unresolved")
+        return
     assert result["ok"] is (label == "input")
     for error in result["errors"]:
         for row in error["sample"]:
@@ -141,6 +187,12 @@ def test_valid_batch_preserves_input_and_writes_only_the_expected_cards(tmp_path
     before = hashes(base)
     output = tmp_path / "deck"
     result = edit_deck(str(main), RECORD["requests"]["valid"], output_dir=str(output))
+    if not NAMED_FIELDS:
+        assert result["status"] == "failed" and result["written"] is False and not output.exists()
+        assert result["error"] == UNREADABLE
+        assert result["failed_edit"] == result["applied_before_failure"] == 0
+        assert hashes(base) == before
+        return
     assert result["status"] == "succeeded" and result["written"] and not result["new_dangling"]
     assert before == hashes(base)
     assert (output / "child.k").read_bytes() == (base / "child.k").read_bytes()
