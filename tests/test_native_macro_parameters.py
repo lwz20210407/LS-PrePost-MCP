@@ -13,6 +13,34 @@ def macro(body):
     return '*macro begin strings\n' + body + '\n*macro end\n'
 
 
+@pytest.mark.parametrize("separator", ["\v", "\f", "\x1c", "\x1d", "\x1e", "\x85", "\u2028", "\u2029"])
+def test_nonphysical_line_break_cannot_promote_comment_text_to_a_command(tmp_path, separator):
+    source = "*macro begin first\r\nfront\r\n*macro end\r\n" + macro("$ comment" + separator + "top\nfront")
+    path = tmp_path / "unsafe.mac"
+    path.write_bytes(source.encode("utf8"))
+    service = Service(Settings(tmp_path))
+    with pytest.raises(ValueError, match=r"^line 5: .*line break"):
+        service.prepare_native_program("macro", path=str(path), macro_name="strings")
+    assert path.read_bytes() == source.encode("utf8") and not (tmp_path / "jobs").exists()
+
+
+@pytest.mark.parametrize("newline", ["\r\n", "\r", "\n"])
+def test_complete_maximum_length_name_and_braced_suffix_remain_unambiguous(newline):
+    name = "A" + "b" * 63
+    source = macro(f"PARAMETER {name} 17\ncustom &{name} &{{{name}}}suffix").replace("\n", newline)
+    code, native, _ = compile_macro(source, {})
+    assert code == f"parameter {name} 17\ncustom 17 17suffix\n"
+    assert compile_macro(native, {})[0] == code
+    with pytest.raises(ValueError, match=r"^line 3: .*reference"):
+        compile_macro(source.replace(f"&{{{name}}}suffix", f"&{name}suffix"), {})
+
+
+@pytest.mark.parametrize("name", ["ſize", "İd", "ıd", "Key"])
+def test_declarations_obey_the_same_ascii_name_rules_as_bindings(name):
+    with pytest.raises(ValueError, match="^line 2:"):
+        compile_macro(macro(f"parameter {name} 4\nfront"), {})
+
+
 def test_string_defaults_and_overrides_preserve_literal_text_and_numeric_types():
     source = macro('parameter name "output file"\nparameter scale -1.5e2\n'
                    'save keyword &name\ncustom &scale "prefix &{name}.k"')

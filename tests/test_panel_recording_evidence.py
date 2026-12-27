@@ -22,11 +22,13 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = (ROOT / "docs/decisions/evidence/a07-panel-recording/observations.json").read_bytes()
 DATA = json.loads(RAW)
 RECORDER = "src/ls_prepost_mcp/automation/recorded_recipes.py"
+COMPILER = "src/ls_prepost_mcp/native_macros.py"
 ORIGINAL = "574292bc612c9e4a9bc1a85d593f9ff3cf5f8b60"
 ORIGINAL_L2 = (ROOT / "tests/data/recording_l2_v1.py.txt").read_bytes().replace(b"\r\n", b"\n")
 # The historical GUI runs exercised the original generator. Only host conversion
 # and dispatch are tested against this revision of the generator here.
 CURRENT_RECORDER = "a1b58c14fa77b556a76b9235dcbfb43c2a261b7de833e0a24f08bca1ef7cbf6b"
+CURRENT_COMPILER = "cbb465c0ee290aa0b7dccf3bed6dc4d257c17f874ebc2ef55392251fd4873000"
 CURRENT_L2 = "8e3cd8d7f2fe1e35ff2751f983afc0006ed5ed92895d4f57ff336250c6d92f4d"
 MODEL = (ROOT / "examples/native/part_sets/panels.k").read_bytes().replace(b"\r\n", b"\n")
 RECORDING = (
@@ -67,6 +69,8 @@ def test_original_generator_and_skeleton_match_the_recorded_revision():
         pytest.skip("Historical generator source needs complete Git history")
     original = subprocess.check_output(["git", "show", f"{ORIGINAL}:{RECORDER}"], cwd=ROOT, timeout=15)
     assert sha(original.replace(b"\r\n", b"\n")) == DATA["source_sha256_lf"][RECORDER]
+    compiler = subprocess.check_output(["git", "show", f"{ORIGINAL}:{COMPILER}"], cwd=ROOT, timeout=15)
+    assert sha(compiler.replace(b"\r\n", b"\n")) == DATA["source_sha256_lf"][COMPILER]
     previous = subprocess.check_output(
         ["git", "show", f"96193f8e751803798e18cda395880a4608af084b:{RECORDER}"], cwd=ROOT, timeout=15
     )
@@ -87,7 +91,9 @@ def test_actual_jobs_use_one_model_and_distinct_receipts():
     assert sha(MODEL) == DATA["model_sha256_lf"]
     assert sha(MODEL.replace(b"\n", b"\r\n")) == DATA["model_sha256"]
     assert DATA["source_sha256_lf"][RECORDER] == "e7abe0e1cf80e7db906ff1f8ffea916ec799e049a987177080462b2189470a7e"
-    for path, digest in {**DATA["source_sha256_lf"], RECORDER: CURRENT_RECORDER}.items():
+    assert DATA["source_sha256_lf"][COMPILER] == "a43735803d757b843e1929b53285acf42dd526336ed621cd1ec71b29bc022eec"
+    current = {**DATA["source_sha256_lf"], RECORDER: CURRENT_RECORDER, COMPILER: CURRENT_COMPILER}
+    for path, digest in current.items():
         assert sha((ROOT / path).read_bytes().replace(b"\r\n", b"\n")) == digest
     cap, session = DATA["recording"], DATA["session"]
     assert cap["session_id"] == session["session_id"]
@@ -98,6 +104,23 @@ def test_actual_jobs_use_one_model_and_distinct_receipts():
     )
     jobs = DATA["macro"] + DATA["recipe"] + cap["trials"] + cap["conversions"]
     assert len(jobs) == len({row["job_id"] for row in jobs}) == 9
+
+
+def test_current_compiler_prepares_exact_bytes_used_by_both_recorded_transports(tmp_path):
+    prepared = Service(Settings(tmp_path)).prepare_native_program(
+        "macro", code=SOURCE, macro_name="inspect", parameters=dict(mend=37, mlabel="panel bound")
+    )
+    assert prepared["status"] == "prepared"
+    folder = Path(prepared["job_directory"])
+    code = (folder / "program.cfile").read_bytes()
+    assert sha(code) == prepared["data"]["sha256"] == prepared["data"]["source_sha256"]
+    assert sha((folder / "bound.mac").read_bytes().replace(b"\r\n", b"\n")) == (
+        "b8e2022bb0fa5e6572a9c3c3d2e5ef84173a05d3da2bdb6f4df551e2c59fd1a6"
+    )
+    for row in DATA["macro"]:
+        assert row["source_sha256"] == sha((folder / "source.mac").read_bytes().replace(b"\r\n", b"\n"))
+        assert row["contract_sha256"] == sha(code)
+        assert row["parameters"] == prepared["data"]["native_macro"]["parameters"]
 
 
 def test_compiled_and_real_panel_paths_remain_distinct():
