@@ -9,13 +9,25 @@ from pathlib import Path
 
 import pytest
 
-from ls_prepost_mcp import knowledge_api
+from ls_prepost_mcp import knowledge_api, knowledge_commands
 from ls_prepost_mcp.knowledge_index import Document
 from tools.refresh_knowledge_evidence import PRODUCT_PATHS, SETS, check_active_product_sources, validate_suite
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "docs/decisions/evidence/a10-scripting-api-refresh"
+EVIDENCE = ROOT / "docs/decisions/evidence/a10-engineering-terms-refresh"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
+
+
+def test_previous_scripting_replay_keeps_all_six_files():
+    archive = EVIDENCE.parent / "a10-scripting-api-refresh"
+    hashes = {
+        path.name: hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for path in archive.iterdir() if path.is_file()
+    }
+    assert len(hashes) == 6
+    assert hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest() == (
+        "86ea7ff2fc94810293109f513a6d4356047619b4f132e3ab1edf3be307dfebcd"
+    )
 
 
 def test_previous_english_replay_keeps_all_seven_files_and_original_api_misses():
@@ -90,6 +102,15 @@ def test_current_public_replay_artifacts_and_frozen_questions_are_consistent():
     assert evidence["index"]["categories"]["api"] == len(examples) == len(knowledge_api.EXAMPLES)
     inputs = {entry["path"]: entry["sha256_lf"] for entry in evidence["index"]["build"]["input_source_identity"]}
     assert all(inputs[path] == digest for path, digest in knowledge_api.SOURCES.items())
+    assert len(inputs) == len(evidence["index"]["build"]["input_source_identity"])
+    assert len(knowledge_commands.IMPORT_SOURCES) == 6 and len(knowledge_commands.IMPORT_CALLS) == 9
+    for name, digest in knowledge_commands.IMPORT_SOURCES.items():
+        relative = "src/ls_prepost_mcp/" + name
+        raw = (ROOT / relative).read_bytes().replace(b"\r\n", b"\n")
+        assert inputs[relative] == digest == hashlib.sha256(raw).hexdigest()
+    assert {"tests/test_knowledge_engineering_terms.py", "tests/test_knowledge_import_commands.py"} <= {
+        item["path"] for item in evidence["test_source_identity"]
+    }
     for record in evidence["sets"].values():
         categories = record["category_totals"]
         for category, total in categories.items():
