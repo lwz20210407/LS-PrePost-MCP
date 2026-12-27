@@ -5,7 +5,7 @@ import json
 import re
 from pathlib import Path
 
-from tests.g03_part_scope_checks import check_pairs
+from tests.g03_part_scope_checks import check_pairs, check_part_pairs
 
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
@@ -62,6 +62,12 @@ def test_same_three_result_families_and_measured_code():
     jobs = [uid for doc in (prior, current, BEFORE, DATA) for case in doc["cases"]
             for profile in case["runs"].values() for uid in profile.values()]
     assert len(set(jobs)) == len(jobs) == 2 * (62 + 56)
+    _, previous_state_jobs = check_part_pairs("states")
+    _, previous_surface_jobs = check_part_pairs("surface")
+    assert previous_state_jobs.isdisjoint(previous_surface_jobs)
+    assert (previous_state_jobs | previous_surface_jobs).isdisjoint(jobs)
+    jobs.extend(previous_state_jobs | previous_surface_jobs)
+    assert len(set(jobs)) == len(jobs) == 3 * (62 + 56)
     assert new_surface_jobs.isdisjoint(new_state_jobs)
     assert (new_state_jobs | new_surface_jobs).isdisjoint(jobs)
 

@@ -5,10 +5,40 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from task_catalog import read_catalog, registered_tools  # noqa: E402
 from validate_tasks import validate  # noqa: E402
+
+
+@pytest.mark.parametrize("key", ["notes", "evidence"])
+def test_duplicate_task_keys_are_rejected_before_parsing_loses_data(tmp_path, key):
+    source = tmp_path / "tasks.yaml"
+    source.write_text(
+        f'tasks:\n  - id: Q05\n    {key}: [first]\n    "{key}": [second]\n',
+        encoding="utf-8",
+    )
+    with pytest.raises(yaml.constructor.ConstructorError, match=f"duplicate key {key}") as error:
+        read_catalog(source)
+    assert error.value.context_mark.line == 2
+    assert error.value.problem_mark.line == 3
+
+
+def test_catalog_preserves_both_history_notes_and_identify_examples():
+    tasks = {task["id"]: task for task in read_catalog()["tasks"]}
+    notes = tasks["Q05"]["notes"]
+    assert any("axial_force" in item for item in notes)
+    assert any("ModelRef/CurveSpec" in item for item in notes)
+    assert {
+        "examples/workflows/paired_identify.py",
+        "tests/test_paired_identify.py",
+        "docs/decisions/evidence/g04-paired-identify/report.md",
+        "examples/workflows/shell_hotspot.py",
+        "tests/test_shell_hotspot.py",
+        "docs/decisions/evidence/g04-shell-hotspot/report.md",
+        "tests/test_entity_keyword_triangles.py",
+    } <= set(tasks["G04"]["evidence"])
 
 
 @pytest.mark.parametrize(

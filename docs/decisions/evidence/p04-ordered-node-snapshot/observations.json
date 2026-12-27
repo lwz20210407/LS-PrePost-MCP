@@ -1,0 +1,626 @@
+{
+  "task": "P04.4",
+  "schema": 1,
+  "profile": "full",
+  "solver_executed": false,
+  "source": {
+    "revision": "066e31846bfa2294fa32413b4b6578201219ce8b",
+    "tree": "cbecbe96a730210e8060ad41b3f01305dfa90961",
+    "working_tree_dirty": false,
+    "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_snapshot_sha256": "ae1550002f6d4893cab44afbcb2b442a8727bb4f46112bcb7ea3693874a91e64",
+    "source_files_count": 1134,
+    "source_lf_sha256": {
+      "examples/workflows/ordered_node_sets.py": "72ba84a06caa044c55413730ede5dcc53ada613263014b3c422da882fe5afad3",
+      "examples/workflows/contact_window.py": "3005757d8c000a5ded4c48e1cade2a3bd7017b9eb6fba94741883d634e2ff79c",
+      "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+      "examples/workflows/include_impact.py": "70222fb8ee7291dbdf42b406606645a40aea83394edc08656b888a3ad0a5beb2",
+      "src/ls_prepost_mcp/model_target_tools.py": "e5d3f88f4ff1199073743b5d4898f810b812cef06faa541218cad18ffa340850",
+      "src/ls_prepost_mcp/domain/model/operations.py": "2a01b8c8cf5258fa1c48a7ab52815ad61476c1c3d6c30f91bed286def7c03dfa",
+      "src/ls_prepost_mcp/domain/model/sets.py": "71244b7c2a143ef9cf3079804d7b56cb37a248a4a7c2baa303bb45ec4e8424ab",
+      "src/ls_prepost_mcp/domain/model/node_sets.py": "fdd182aed4299c8683a03200bcc574dab7bb1b51d315faa0cb239727fa314968",
+      "src/ls_prepost_mcp/model_save.py": "2b4ac028425c53f143350078e4a2cb4f7c048402aa5225e0316f06cf366d5f5e",
+      "src/ls_prepost_mcp/programs.py": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f",
+      "tests/test_ordered_node_sets.py": "eb6803cf9ef494eb8c4fbc4d5244c8ce702e32c82772e5076cfb80edf296d3e2",
+      "tools/verify_node_set_user_ids.py": "5786f041aecf431994f2a96f33cc5458cde442f68d88f9b83fc02f5667578865"
+    },
+    "snapshot_scope": "src, tools, tests and project lock files",
+    "context_sha256": "aeb615826d6bd7faf73f0583d7a7bd391b33e511b25645bcbc01dbe7233bd163",
+    "report_sha256": "a4bccbec541198eca9b71430cb827e17c223ef8098b732d83bb2779a84c0adcd",
+    "pytest_case": "tests/test_ordered_node_sets.py::test_pinned_node_set_order_roundtrip",
+    "snapshot_time": "startup"
+  },
+  "initial_model_sha256": "ce74672180f3ba250663dd788aef88da74a85c15aafa7df5657ff6caf2a90cd0",
+  "operands": {
+    "job_id": "711ffbf3ac3c4ba08976258dd48d7775",
+    "sha256": "a28c29b2155294a04b6090edce7336e4a89fd09867fc1b3bc5af4242eecbca9f",
+    "receipt_sha256": "760a51fa0939a37640f1b00e6496ade7c273b3ce7ec3076cf956bfe35de9f273"
+  },
+  "comparison_sha256": "ffd588a7c896294e3edf4a17c08fa7f3f91e4ed5e4869e723e311edff64ca0d8",
+  "program_job": "456a8febd1dd4a12887dc93032d1c6b8",
+  "program_lf_sha256": "5967ca69432f5ef27d4df254fcd3f30b2db766859c4ba6b8609c810e0cd90ce1",
+  "bundle_sha256": "196cf5fc467351823b6309d2558c0f25446b9c13ed2d28fa940d1dddce6f3e58",
+  "cases": [
+    {
+      "kind": "*SET_NODE_ADD",
+      "operation": {
+        "op": "create_set",
+        "kind": "node",
+        "sid": 303,
+        "representation": "add",
+        "set_ids": [
+          101,
+          202
+        ]
+      },
+      "edit": {
+        "job_id": "c71d5b7e14b049289fc3c07b4b12a741",
+        "sha256": "d84e8131603b5f661f89c3d922ed36612b7a3bcde8b26a253896dd68b1ed0bc9",
+        "receipt_sha256": "7db11558da9ae10c49afd454851c3ae717819f639394f4d70f2d2ff91f48ce36"
+      },
+      "save": {
+        "root": "source.k",
+        "save_job": "88a405549ee24917b2c0e9900369406b",
+        "native_jobs": [
+          "b5de7a8c90ed4b87a50063ace106d8fc",
+          "040803e36fe04cdb9edee378230447bc"
+        ],
+        "counts": {
+          "nodes": 4,
+          "elements": 0,
+          "states": 1
+        },
+        "part_ids": [],
+        "tree_sha256": "78861ed3de2c2fd16afe62e8bc23c25c3e6ac16cdcdd6d197abbae457efd3d42",
+        "raw_reopen": true
+      },
+      "native": [
+        {
+          "job_id": "ab9bffef8bcb473baa5644b878bc0898",
+          "action": "execute_native_program",
+          "pid": 35484,
+          "graphics": false,
+          "timed_out": false,
+          "returncode": 0,
+          "launch_mode": "c",
+          "isolation": "windows_job",
+          "arguments": [
+            "c=commands.cfile",
+            "-nographics"
+          ],
+          "config_unchanged": true,
+          "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+          "file_version": "4.13.0.1",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "manifest_sha256": "aee6ee202c2e6e02537d032c761acf3519cbca45504cee0346d66ea6522f35c1",
+          "commands_sha256": "93d703d8aa3b44457863fe40b71ab0b0de98a23ecfbeb1149bea22e98a266edf",
+          "engine_receipt_sha256": "ac6ba2e48d3007e99a411f1fd3aea8e83f8e4a7488f941481a68bca23400619e",
+          "diagnostics": [],
+          "started_at": "2026-12-27T13:54:44.831957+00:00",
+          "finished_at": "2026-12-27T13:54:47.058297+00:00",
+          "input_sha256": "d84e8131603b5f661f89c3d922ed36612b7a3bcde8b26a253896dd68b1ed0bc9",
+          "counts": {
+            "nodes": 4,
+            "elements": 0,
+            "states": 1
+          },
+          "phase": "before",
+          "raw_sha256": "4c8bf628bd3f788b57ad877e6b906226aa82baa57c073aa0d944142f2863a964",
+          "observed": {
+            "protocol": "named_node_id_roundtrip_v1",
+            "python_version": [
+              3,
+              10
+            ],
+            "mapping": [
+              {
+                "user_id": 11,
+                "internal_id": 0,
+                "roundtrip_user_id": 11
+              },
+              {
+                "user_id": 37,
+                "internal_id": 1,
+                "roundtrip_user_id": 37
+              },
+              {
+                "user_id": 89,
+                "internal_id": 2,
+                "roundtrip_user_id": 89
+              },
+              {
+                "user_id": 121,
+                "internal_id": 3,
+                "roundtrip_user_id": 121
+              }
+            ],
+            "sets": [
+              {
+                "sid": 101,
+                "raw_ids_inset": [
+                  4,
+                  2
+                ]
+              },
+              {
+                "sid": 202,
+                "raw_ids_inset": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "sid": 303,
+                "raw_ids_inset": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ],
+            "node_ids": [
+              11,
+              37,
+              89,
+              121
+            ]
+          }
+        },
+        {
+          "job_id": "b5de7a8c90ed4b87a50063ace106d8fc",
+          "action": "inspect_model",
+          "pid": 34108,
+          "graphics": false,
+          "timed_out": false,
+          "returncode": 0,
+          "launch_mode": "c",
+          "isolation": "windows_job",
+          "arguments": [
+            "c=commands.cfile",
+            "-nographics"
+          ],
+          "config_unchanged": true,
+          "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+          "file_version": "4.13.0.1",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "manifest_sha256": "e68c86d225619c65b8cb6a9b0e3ad21ffb7cd9d0be4e6284d1920d8c9962bc9a",
+          "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+          "engine_receipt_sha256": "674444ccb33b8e2330d0f458ab7d78ea3c7fe59e1589cb16dd7eba2c823315ac",
+          "diagnostics": [],
+          "started_at": "2026-12-27T13:54:47.100345+00:00",
+          "finished_at": "2026-12-27T13:54:49.227913+00:00",
+          "input_sha256": "d84e8131603b5f661f89c3d922ed36612b7a3bcde8b26a253896dd68b1ed0bc9",
+          "counts": {
+            "nodes": 4,
+            "elements": 0,
+            "states": 1
+          },
+          "phase": "before_save"
+        },
+        {
+          "job_id": "040803e36fe04cdb9edee378230447bc",
+          "action": "inspect_model",
+          "pid": 36308,
+          "graphics": false,
+          "timed_out": false,
+          "returncode": 0,
+          "launch_mode": "c",
+          "isolation": "windows_job",
+          "arguments": [
+            "c=commands.cfile",
+            "-nographics"
+          ],
+          "config_unchanged": true,
+          "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+          "file_version": "4.13.0.1",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "manifest_sha256": "3542850852bdc48c7ca9f4ec67c7cec416108f0b484d1ffd2536f5eb7acb11e6",
+          "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+          "engine_receipt_sha256": "333bb7c8238f4560b0e69d1443513d7e3f690dd1ed6a049e75198fa2be357bdd",
+          "diagnostics": [],
+          "started_at": "2026-12-27T13:54:49.253966+00:00",
+          "finished_at": "2026-12-27T13:54:51.312856+00:00",
+          "input_sha256": "d84e8131603b5f661f89c3d922ed36612b7a3bcde8b26a253896dd68b1ed0bc9",
+          "counts": {
+            "nodes": 4,
+            "elements": 0,
+            "states": 1
+          },
+          "phase": "after_reopen",
+          "raw_reopen": true
+        },
+        {
+          "job_id": "82da6f6a7b9544269e0d4e839bb42420",
+          "action": "execute_native_program",
+          "pid": 33344,
+          "graphics": false,
+          "timed_out": false,
+          "returncode": 0,
+          "launch_mode": "c",
+          "isolation": "windows_job",
+          "arguments": [
+            "c=commands.cfile",
+            "-nographics"
+          ],
+          "config_unchanged": true,
+          "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+          "file_version": "4.13.0.1",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "manifest_sha256": "7d773189feeb171b4eb97658d58193ccd82fdf3804805af783873be807e56dda",
+          "commands_sha256": "93d703d8aa3b44457863fe40b71ab0b0de98a23ecfbeb1149bea22e98a266edf",
+          "engine_receipt_sha256": "d11043be1af869f13ce130f09476110a8e0f7a959171184fc27109a1b2636c73",
+          "diagnostics": [],
+          "started_at": "2026-12-27T13:54:51.343333+00:00",
+          "finished_at": "2026-12-27T13:54:53.418665+00:00",
+          "input_sha256": "d84e8131603b5f661f89c3d922ed36612b7a3bcde8b26a253896dd68b1ed0bc9",
+          "counts": {
+            "nodes": 4,
+            "elements": 0,
+            "states": 1
+          },
+          "phase": "after",
+          "raw_sha256": "4c8bf628bd3f788b57ad877e6b906226aa82baa57c073aa0d944142f2863a964",
+          "observed": {
+            "protocol": "named_node_id_roundtrip_v1",
+            "python_version": [
+              3,
+              10
+            ],
+            "mapping": [
+              {
+                "user_id": 11,
+                "internal_id": 0,
+                "roundtrip_user_id": 11
+              },
+              {
+                "user_id": 37,
+                "internal_id": 1,
+                "roundtrip_user_id": 37
+              },
+              {
+                "user_id": 89,
+                "internal_id": 2,
+                "roundtrip_user_id": 89
+              },
+              {
+                "user_id": 121,
+                "internal_id": 3,
+                "roundtrip_user_id": 121
+              }
+            ],
+            "sets": [
+              {
+                "sid": 101,
+                "raw_ids_inset": [
+                  4,
+                  2
+                ]
+              },
+              {
+                "sid": 202,
+                "raw_ids_inset": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "sid": 303,
+                "raw_ids_inset": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ],
+            "node_ids": [
+              11,
+              37,
+              89,
+              121
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "operation": {
+        "op": "create_set",
+        "kind": "node",
+        "sid": 303,
+        "ids": [
+          121,
+          37,
+          11,
+          89
+        ]
+      },
+      "edit": {
+        "job_id": "cff096b5864549e2ba60ec69e0c4ef29",
+        "sha256": "46a1124702135c3ad4cddf17959f6f27c65a3670f91259806c45c7592dfd9160",
+        "receipt_sha256": "87eb881cab4099cc6249b333c6839ef1b42bee4698f1ad96b40b1163ed2a9e2a",
+        "sid": 303,
+        "set_ids": [
+          101,
+          202
+        ],
+        "member_count": 4,
+        "input_sha256": "a28c29b2155294a04b6090edce7336e4a89fd09867fc1b3bc5af4242eecbca9f",
+        "storage": "LIST",
+        "order": "first occurrence",
+        "updates_with_operands": false
+      },
+      "save": {
+        "root": "source.k",
+        "save_job": "2cbc9581284a4ea5843ad09d86ab5da4",
+        "native_jobs": [
+          "2f0688d785ce48a28a5d427278018aa3",
+          "41930c8c3261457d971aeaf852b18b8a"
+        ],
+        "counts": {
+          "nodes": 4,
+          "elements": 0,
+          "states": 1
+        },
+        "part_ids": [],
+        "tree_sha256": "f854fbd76e840f7d61f2a342e63e599cbf16cbc320d28024719ed41f9838ff71",
+        "raw_reopen": true
+      },
+      "native": [
+        {
+          "job_id": "6c08d8f05fd04c53b0c60e04464d0bc1",
+          "action": "execute_native_program",
+          "pid": 36792,
+          "graphics": false,
+          "timed_out": false,
+          "returncode": 0,
+          "launch_mode": "c",
+          "isolation": "windows_job",
+          "arguments": [
+            "c=commands.cfile",
+            "-nographics"
+          ],
+          "config_unchanged": true,
+          "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+          "file_version": "4.13.0.1",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "manifest_sha256": "9d325fd67672c802d8feefa0fa1046ee678322aa9b6020a252476a396c88c926",
+          "commands_sha256": "93d703d8aa3b44457863fe40b71ab0b0de98a23ecfbeb1149bea22e98a266edf",
+          "engine_receipt_sha256": "e952e39ddf453c23b269f677a0a8d8b43418e6ba0f4894f2e429ddf10083ab07",
+          "diagnostics": [],
+          "started_at": "2026-12-27T13:54:53.505232+00:00",
+          "finished_at": "2026-12-27T13:54:55.520161+00:00",
+          "input_sha256": "46a1124702135c3ad4cddf17959f6f27c65a3670f91259806c45c7592dfd9160",
+          "counts": {
+            "nodes": 4,
+            "elements": 0,
+            "states": 1
+          },
+          "phase": "before",
+          "raw_sha256": "579636e0991049461db20f33dba67eda688cf1b18438f2e4a3b79c77bbba42c7",
+          "observed": {
+            "protocol": "named_node_id_roundtrip_v1",
+            "python_version": [
+              3,
+              10
+            ],
+            "mapping": [
+              {
+                "user_id": 11,
+                "internal_id": 0,
+                "roundtrip_user_id": 11
+              },
+              {
+                "user_id": 37,
+                "internal_id": 1,
+                "roundtrip_user_id": 37
+              },
+              {
+                "user_id": 89,
+                "internal_id": 2,
+                "roundtrip_user_id": 89
+              },
+              {
+                "user_id": 121,
+                "internal_id": 3,
+                "roundtrip_user_id": 121
+              }
+            ],
+            "sets": [
+              {
+                "sid": 101,
+                "raw_ids_inset": [
+                  4,
+                  2
+                ]
+              },
+              {
+                "sid": 202,
+                "raw_ids_inset": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "sid": 303,
+                "raw_ids_inset": [
+                  4,
+                  2,
+                  1,
+                  3
+                ]
+              }
+            ],
+            "node_ids": [
+              11,
+              37,
+              89,
+              121
+            ]
+          }
+        },
+        {
+          "job_id": "2f0688d785ce48a28a5d427278018aa3",
+          "action": "inspect_model",
+          "pid": 36240,
+          "graphics": false,
+          "timed_out": false,
+          "returncode": 0,
+          "launch_mode": "c",
+          "isolation": "windows_job",
+          "arguments": [
+            "c=commands.cfile",
+            "-nographics"
+          ],
+          "config_unchanged": true,
+          "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+          "file_version": "4.13.0.1",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "manifest_sha256": "1b327a1e988c55a61d98021201181f49c26332131d02fb82e6f2a79c973f455c",
+          "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+          "engine_receipt_sha256": "fcfa641ec352d42aefbbf8db7fdaabbe2ab66733e9d43229890b40f019a23c86",
+          "diagnostics": [],
+          "started_at": "2026-12-27T13:54:55.555998+00:00",
+          "finished_at": "2026-12-27T13:54:57.577925+00:00",
+          "input_sha256": "46a1124702135c3ad4cddf17959f6f27c65a3670f91259806c45c7592dfd9160",
+          "counts": {
+            "nodes": 4,
+            "elements": 0,
+            "states": 1
+          },
+          "phase": "before_save"
+        },
+        {
+          "job_id": "41930c8c3261457d971aeaf852b18b8a",
+          "action": "inspect_model",
+          "pid": 35648,
+          "graphics": false,
+          "timed_out": false,
+          "returncode": 0,
+          "launch_mode": "c",
+          "isolation": "windows_job",
+          "arguments": [
+            "c=commands.cfile",
+            "-nographics"
+          ],
+          "config_unchanged": true,
+          "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+          "file_version": "4.13.0.1",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "manifest_sha256": "7717b2609aef8d202be081e00afdff82ae683a19985e26ed25e66819ef43262c",
+          "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+          "engine_receipt_sha256": "17133266b04271db5d8c2658a8dc8c219c1cb99cc4baaa537eec2493f9e3feb0",
+          "diagnostics": [],
+          "started_at": "2026-12-27T13:54:57.598479+00:00",
+          "finished_at": "2026-12-27T13:54:59.526425+00:00",
+          "input_sha256": "46a1124702135c3ad4cddf17959f6f27c65a3670f91259806c45c7592dfd9160",
+          "counts": {
+            "nodes": 4,
+            "elements": 0,
+            "states": 1
+          },
+          "phase": "after_reopen",
+          "raw_reopen": true
+        },
+        {
+          "job_id": "730ef648566442b18c2253cb4e94eb4d",
+          "action": "execute_native_program",
+          "pid": 28584,
+          "graphics": false,
+          "timed_out": false,
+          "returncode": 0,
+          "launch_mode": "c",
+          "isolation": "windows_job",
+          "arguments": [
+            "c=commands.cfile",
+            "-nographics"
+          ],
+          "config_unchanged": true,
+          "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+          "file_version": "4.13.0.1",
+          "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+          "manifest_sha256": "4440bcfdcf7c03914b9723788a46dbf1f7a7b15b6de7419ce7b348d1d589300b",
+          "commands_sha256": "93d703d8aa3b44457863fe40b71ab0b0de98a23ecfbeb1149bea22e98a266edf",
+          "engine_receipt_sha256": "aa48421dcef1b8b7becc297029b4b8ae7cb531b00aeb9581f81808f2e108841d",
+          "diagnostics": [],
+          "started_at": "2026-12-27T13:54:59.550937+00:00",
+          "finished_at": "2026-12-27T13:55:01.499888+00:00",
+          "input_sha256": "46a1124702135c3ad4cddf17959f6f27c65a3670f91259806c45c7592dfd9160",
+          "counts": {
+            "nodes": 4,
+            "elements": 0,
+            "states": 1
+          },
+          "phase": "after",
+          "raw_sha256": "579636e0991049461db20f33dba67eda688cf1b18438f2e4a3b79c77bbba42c7",
+          "observed": {
+            "protocol": "named_node_id_roundtrip_v1",
+            "python_version": [
+              3,
+              10
+            ],
+            "mapping": [
+              {
+                "user_id": 11,
+                "internal_id": 0,
+                "roundtrip_user_id": 11
+              },
+              {
+                "user_id": 37,
+                "internal_id": 1,
+                "roundtrip_user_id": 37
+              },
+              {
+                "user_id": 89,
+                "internal_id": 2,
+                "roundtrip_user_id": 89
+              },
+              {
+                "user_id": 121,
+                "internal_id": 3,
+                "roundtrip_user_id": 121
+              }
+            ],
+            "sets": [
+              {
+                "sid": 101,
+                "raw_ids_inset": [
+                  4,
+                  2
+                ]
+              },
+              {
+                "sid": 202,
+                "raw_ids_inset": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "sid": 303,
+                "raw_ids_inset": [
+                  4,
+                  2,
+                  1,
+                  3
+                ]
+              }
+            ],
+            "node_ids": [
+              11,
+              37,
+              89,
+              121
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

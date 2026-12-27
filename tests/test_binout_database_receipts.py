@@ -7,7 +7,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
-FILE = EVIDENCE / "q06-native-binout/observations.json"
+ORIGINAL = EVIDENCE / "q06-native-binout/observations.json"
+HISTORY = json.loads(ORIGINAL.read_bytes())
+FILE = EVIDENCE / "q06-native-binout-refresh/observations.json"
 DATA = json.loads(FILE.read_bytes())
 RUNS = DATA["runs"]
 
@@ -17,9 +19,16 @@ def digest(path):
 
 
 def test_profiles_inputs_and_scoped_product_match_the_captures():
-    assert digest(FILE) == "abd542596ad26ec7d392f092fdb3ce429ce6ec8afc670e9a6e8db59f86c6885b"
-    assert DATA["tree"] == "cd4ab932769eafbf6674f4cc09abb89bc15f295d"
-    for name in ("native_binout_scl.py", "native_binout_database.py", "results_target_tools.py"):
+    assert digest(ORIGINAL) == "abd542596ad26ec7d392f092fdb3ce429ce6ec8afc670e9a6e8db59f86c6885b"
+    assert HISTORY["tree"] == "cd4ab932769eafbf6674f4cc09abb89bc15f295d"
+    assert digest(FILE) == "08b3348f195b9c77681f01b3cb990208600b400d926d3e4a17c1b545f671e522"
+    assert DATA["tree"] == "1ef73e38d2ba8f022492ed380d505181f08f9c09"
+    assert DATA["head"] == "8efc07c5290709cfabffbe11b0b29e7fccf75ac0"
+    assert DATA["source_snapshot_sha256"] == "1669a0fcb2cbe0920f6168fcc19581925b271e0d70bd0d6f9d7e634be4d6423a"
+    assert DATA["source_count"] == 1143 and DATA["prior"]["sha256_lf"] == digest(ORIGINAL)
+    assert DATA["sources"] == HISTORY["sources"] and DATA["captured_controls"] is False
+    for name in ("native_binout_scl.py", "native_binout_database.py", "results_target_tools.py",
+                 "domain/results/mpp_shards.py", "domain/results/lasso_backend.py"):
         assert digest(ROOT / "src/ls_prepost_mcp" / name) == DATA["modules_sha256_lf"][name]
     energy = json.loads((EVIDENCE / "q12-native-binout/observations.json").read_bytes())
     assert DATA["sources"] == {key: value["sha256"] for key, value in energy["sources"].items()}
@@ -77,7 +86,7 @@ def test_same_fifteen_requests_preserve_reader_results_and_distinguish_typed_fai
 
 
 def test_earlier_bad_values_and_two_independent_unwritten_buffer_controls_are_retained():
-    earlier = DATA["unguarded_refusals"]
+    earlier = HISTORY["unguarded_refusals"]
     assert earlier["tree"] == "afb00c6ffffda8abf8b3954a28b8b9cbfb24f39c"
     assert earlier["version"] == "4.13"
     contact, spc, beam = earlier["observations"]
@@ -88,10 +97,26 @@ def test_earlier_bad_values_and_two_independent_unwritten_buffer_controls_are_re
     )
     assert spc["reason"] == "repeated_near_zero" and (spc["first_column"], spc["first_state"]) == (1, 35)
     assert beam["reason"] == "no_native_rows"
-    controls = DATA["unfilled_controls"]
+    controls = HISTORY["unfilled_controls"]
     assert [c["version"] for c in controls] == ["4.13", "4.14"]
     for row in controls:
         assert row["reason"] == "unwritten_or_unstable_array"
         assert row["inspected_states"] == [38, 46]
         assert row["preserved_buffers"] == [-987.125, 654.25]
         assert row["exe_sha256"] == next(r["exe_sha256"] for r in RUNS if r["version"] == row["version"])
+
+
+def test_force_motion_and_shard_update_preserves_all_prior_csv_hashes_and_issues_new_jobs():
+    assert digest(FILE.with_name("report.md")) == "c7fa501ac1710531ad164ef7daed90abd21506d88f56bff1823dc459e9e5242a"
+    ids, current, engines = set(), set(), set()
+    for old, run in zip(HISTORY["runs"], RUNS, strict=True):
+        for field in ("file_version", "exe_sha256", "profile", "version"):
+            assert old[field] == run[field]
+        for a, b in zip(old["observations"], run["observations"], strict=True):
+            ids.update((a["native_id"], a["call_id"]))
+            current.update((b["native_id"], b["call_id"]))
+            engines.add(b["engine_sha256"])
+            assert b["process_isolation"] == "windows_job" and len(b["configuration_sha256"]) == 64
+            for field in a.keys() - {"script_sha256", "call_id", "native_id"}:
+                assert a[field] == b[field]
+    assert len(engines) == 75 and len(ids) == len(current) == 150 and not ids.intersection(current)

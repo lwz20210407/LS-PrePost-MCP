@@ -7,8 +7,26 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 
 
+class _CatalogLoader(yaml.SafeLoader):
+    """Keep both source locations when a catalog field is declared twice."""
+
+    def construct_mapping(self, node, deep=False):
+        mapping = super().construct_mapping(node, deep=deep)
+        if len(mapping) != len(node.value):
+            marks = {}
+            for key_node, _ in node.value:
+                key = self.construct_object(key_node, deep=deep)
+                if key in marks:
+                    raise yaml.constructor.ConstructorError(
+                        "first declaration", marks[key], f"duplicate key {key}", key_node.start_mark
+                    )
+                marks[key] = key_node.start_mark
+        return mapping
+
+
 def read_catalog(path=None):
-    return yaml.safe_load((path or ROOT / "tasks.yaml").read_text(encoding="utf-8"))
+    with (path or ROOT / "tasks.yaml").open(encoding="utf-8") as stream:
+        return yaml.load(stream, Loader=_CatalogLoader)
 
 
 def registered_tools():

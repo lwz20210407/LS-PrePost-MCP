@@ -117,7 +117,10 @@ def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
     sets = index["previous_current_before_contact_parts"]["P05"]
     assert sets["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-set-inventory/evidence.json"
     assert current["path"] != sets["path"]
-    for selection in (previous, calibrated, prior, automation, native_log, mesh, contact, sets, current):
+    parts = index["previous_current_before_feature_angle"]["P05"]
+    assert parts["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-contact-parts/evidence.json"
+    assert current["path"] != parts["path"]
+    for selection in (previous, calibrated, prior, automation, native_log, mesh, contact, sets, parts, current):
         path = ROOT / selection["path"]
         assert path.resolve().is_relative_to((ROOT / "docs/decisions/evidence").resolve())
         raw = path.read_bytes().replace(b"\r\n", b"\n")
@@ -153,7 +156,10 @@ def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
         if selection == sets:
             assert data["previous_current"] == contact
             assert data["calibration_history"] == prior_calibration
-    assert data["previous_current"] == sets
+        if selection == parts:
+            assert data["previous_current"] == sets
+            assert data["calibration_history"] == prior_calibration
+    assert data["previous_current"] == parts
     assert data["calibration_history"] == prior_calibration
     history = data["calibration_history"]
     assert history["status"] == "failed" and history["current_context_native_jobs"] == 0

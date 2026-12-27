@@ -124,6 +124,31 @@ def _identity(names: list[str]) -> list[str]:
     return sorted(n for n in names if n == "side" or n.endswith("ids"))
 
 
+def _rigid_body_ids(reader: object, time: np.ndarray, values: np.ndarray) -> np.ndarray:
+    """RBDOUT can repeat its ordered IDs in each state. A single body reads as 1-D."""
+    root = reader.lsda_root.get("rbdout")
+    metadata = root.children.get("metadata")
+    fixed = metadata is not None and b"ids" in metadata.children
+    # Mixed storage could hide a changing row because lasso prefers metadata.
+    rows = [state for name, state in root.children.items() if name != "metadata" and b"ids" in state.children]
+    if fixed and rows:
+        raise ResultsError("rbdout has IDs in both metadata and states")
+    if not fixed and (not rows or len(rows) != time.size or any(b"time" not in row.children for row in rows)):
+        raise ResultsError("rbdout requires a complete ID row at every time")
+    try:
+        ids = np.asarray(reader.read("rbdout", "ids"))
+    except (TypeError, ValueError) as error:
+        raise ResultsError("rbdout has inconsistent ID rows") from error
+    if fixed:
+        return ids
+    if ids.dtype.kind not in "iu" or ids.ndim not in (1, 2) or ids.shape != values.shape:
+        raise ResultsError("rbdout state ID rows must be integer and match the component columns")
+    first = np.atleast_1d(ids[0])
+    if not first.size or np.unique(first).size != first.size or not np.all(ids == first):
+        raise ResultsError("rbdout requires unique rigid body IDs in the same order at every time")
+    return first
+
+
 def _piece(name: str, reader: object, location: tuple[str, ...], component: str) -> dict:
     names = reader.read(*location)
     if component not in names:
@@ -137,7 +162,12 @@ def _piece(name: str, reader: object, location: tuple[str, ...], component: str)
         raise ResultsError(f"{component!r} is not a time series (not numeric)") from error
     if values.shape[:1] != time.shape:
         raise ResultsError(f"{component!r} is not a time series ({values.shape} values, {time.size} times)")
-    identity = {key: np.asarray(reader.read(*location, key)) for key in _identity(names)}
+    identity = {}
+    for key in _identity(names):
+        if location == ("rbdout",) and key == "ids":
+            identity[key] = _rigid_body_ids(reader, time, values)
+        else:
+            identity[key] = np.asarray(reader.read(*location, key))
     return {"shard": name, "time": time, "values": values, "identity": identity}
 
 
