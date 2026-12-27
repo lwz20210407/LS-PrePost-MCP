@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,8 +60,54 @@ def feature_replay():
                 assert len(uid) == 32 and int(uid, 16) >= 0 and uid not in jobs
                 jobs.add(uid)
     assert len(jobs) == len(archived) == 52 and jobs.isdisjoint(archived)
+    fresh_path = EV / "g04-geometry-reader/geometry-replay.json"
+    assert digest(fresh_path) == "d3ab0a29f913517febae8797557fb5ebdf7b6c14f2caaa24a66b155d6e58cf11"
+    fresh = json.loads(fresh_path.read_bytes())
+    assert fresh["previous_sha256_lf"] == digest(current_path)
+    assert fresh["tree"] == "44c2ceabddab922de1da85e5093cf109f612443e" and fresh["source_file_count"] == 1282
+    assert fresh["measured_source"] == dict(
+        actual_git_head="a443cb2110d84ec6e51b8ea3cbd551f17d9368cd", working_tree_dirty=False,
+        source_snapshot_sha256="c1d1535d233ce516cdb6c4f7da41403715ca8322be6e16b8d8b1044e1c5c260e",
+        git_diff_sha256=hashlib.sha256(b"").hexdigest(),
+    )
+    assert fresh["source_before_after_equal"] and fresh["history_unique_jobs"] == 468
+    assert all(fresh[key] == paired[key] for key in same)
+    observed = fresh["modules_sha256_lf"]
+    assert observed.keys() == current.keys()
+    assert sorted(k for k in current if current[k] != observed[k]) == fresh["changed_sources"] == [
+        "domain/results/lasso_backend.py", "model_target_tools.py",
+    ]
     for name, token in current.items():
-        assert digest(ROOT / "src/ls_prepost_mcp" / name) == token
+        if token != observed[name]:
+            source = paired["measured_source"]["actual_git_head"] + ":src/ls_prepost_mcp/" + name
+            blob = subprocess.check_output(["git", "show", source], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == token
+        assert digest(ROOT / "src/ls_prepost_mcp" / name) == observed[name]
+    all_jobs = set()
+    baseline = 0
+    for report in [DATA, *(json.loads((EV / folder / "geometry-replay.json").read_bytes()) for folder in (
+            "g04-result-selectors", "g03-result-surface", "g04-endpoint-replay", "g04-target-replay",
+            "g04-part-selector-replay", "g04-feature-predicate", "g04-segment-scope", "g04-paired-replay"))]:
+        for row in report["cases"]:
+            if report is DATA:
+                all_jobs.update(row["jobs"].values())
+                all_jobs.update(row.get("q03", {}).get("jobs", {}).values())
+            else:
+                for ids in row["runs"].values():
+                    all_jobs.update(ids.values())
+        baseline += 52
+        assert len(all_jobs) == baseline
+    assert baseline == fresh["history_unique_jobs"]
+    checked = set()
+    for row, previous in zip(fresh["cases"], paired["cases"], strict=True):
+        assert row == dict(previous, runs=row["runs"])
+        assert row["runs"].keys() == previous["runs"].keys()
+        for profile, entries in row["runs"].items():
+            assert entries.keys() == previous["runs"][profile].keys()
+            for uid in entries.values():
+                assert len(uid) == 32 and int(uid, 16) >= 0 and uid not in checked
+                checked.add(uid)
+    assert len(checked) == 52 and checked.isdisjoint(all_jobs)
     return replay
 
 
