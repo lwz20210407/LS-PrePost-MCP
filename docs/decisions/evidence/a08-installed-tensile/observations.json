@@ -1,0 +1,99 @@
+{
+  "task": "A08",
+  "source_commit": "b017fa74d917a125c60bd52605eeee14b0807165",
+  "client_sha256_lf": "9114901e438f0303f71248566132cffc8c118a17f05e50adb155d96ffa7ae1fa",
+  "asset": "template-c68cce6e99ea8f8b",
+  "grid": {
+    "mode": "offline render_template + KeywordDeck",
+    "count": 240,
+    "unique_models": 240,
+    "failures": 0,
+    "strains_percent": [
+      1,
+      30
+    ],
+    "rates_per_s": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      25,
+      50,
+      100
+    ],
+    "model_table_sha256": "d22c2977d4ba29fca3165e1cbe0ce9e40f34956ca2cd791dcb57c6f377be819f"
+  },
+  "stdio": [
+    {
+      "profile": "compact",
+      "generation": "e10d349413814650a14031b40688b942",
+      "template_sha256": "989c12230d523170a7122fa73805aeac020a0137025de0169d3da3dfcdcdafb7",
+      "usage_sha256": "aa7534083ceca2e574797138f7028297ade637916ec2c2f364937cc483bbd7a9",
+      "strain_percent": 20,
+      "rate_per_s": 10,
+      "units": "mm-ms-kg",
+      "parameters": {
+        "MAXE": 0.2,
+        "SRATE": 0.01,
+        "ENDTIM": 21.0,
+        "ADT": 0.0021,
+        "MATID": 9999,
+        "EOSID": 0,
+        "NPLTC": 40
+      },
+      "model_sha256": "5d7157f6e6cc050b32ae3ca7a412d580491837e656213b90cfbe33dc5d7e00f9",
+      "parameters_sha256": "1b388221ba1a3c3bd8f46afe0de8d5561c717c1b81fa9037f5af148b9b4a3ff2",
+      "host": {
+        "nodes": 769,
+        "shells": 662,
+        "mesh_sha256": "4db3e905c1cdc6c62e43bdf5987330c5871130b6197da9bde11a516703610ac5",
+        "grip_sizes": {
+          "1": 15,
+          "2": 15
+        },
+        "prescribed_travel_mm": 5.3865,
+        "prescribed_opening_mm": 10.773,
+        "end_ms": 21.0,
+        "curve_end_ms": 42.0
+      },
+      "solver_validated": false,
+      "native": null
+    },
+    {
+      "profile": "full",
+      "generation": "9bee2e40af004693947df36692d67d2c",
+      "template_sha256": "989c12230d523170a7122fa73805aeac020a0137025de0169d3da3dfcdcdafb7",
+      "usage_sha256": "aa7534083ceca2e574797138f7028297ade637916ec2c2f364937cc483bbd7a9",
+      "strain_percent": 10,
+      "rate_per_s": 20,
+      "units": "mm-ms-kg",
+      "parameters": {
+        "MAXE": 0.1,
+        "SRATE": 0.02,
+        "ENDTIM": 5.25,
+        "ADT": 0.000525,
+        "MATID": 9999,
+        "EOSID": 0,
+        "NPLTC": 40
+      },
+      "model_sha256": "c444055926d379cac9a547cae1f96c83dfbccb38f829b81b04fd79a02cd0c9cc",
+      "parameters_sha256": "ff45e189941a81f2edfa890f3edaf4461ed38faa6f25d5b9d3e9257a8f0151b9",
+      "host": {
+        "nodes": 769,
+        "shells": 662,
+        "mesh_sha256": "4db3e905c1cdc6c62e43bdf5987330c5871130b6197da9bde11a516703610ac5",
+        "grip_sizes": {
+          "1": 15,
+          "2": 15
+        },
+        "prescribed_travel_mm": 2.69325,
+        "prescribed_opening_mm": 5.3865,
+        "end_ms": 5.25,
+        "curve_end_ms": 10.5
+      },
+      "solver_validated": false,
+      "native": null
+    }
+  ]
+}
