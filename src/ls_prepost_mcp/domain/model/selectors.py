@@ -220,10 +220,17 @@ def _predicate(deck: KeywordDeck, entity: str, predicate: object) -> np.ndarray:
         low, high = np.asarray(predicate.minimum), np.asarray(predicate.maximum)
         return ids[((positions >= low) & (positions <= high)).all(axis=1)]
     if kind == "sphere":
-        return ids[np.linalg.norm(positions - np.asarray(predicate.center), axis=1) <= predicate.radius]
+        # Squaring a finite displacement can overflow or underflow at valid model scales.
+        with np.errstate(over="ignore", under="ignore"):
+            distance = np.hypot.reduce(positions - predicate.center, axis=1)
+        return ids[distance <= predicate.radius]
     if kind == "plane":
         normal = np.asarray(predicate.normal, dtype=float)
-        distance = (positions - np.asarray(predicate.origin)) @ (normal / np.linalg.norm(normal))
+        with np.errstate(over="ignore", under="ignore", invalid="ignore"):
+            normal /= np.max(np.abs(normal))
+            distance = (positions - predicate.origin) @ (normal / np.linalg.norm(normal))
+        if not np.isfinite(distance).all():
+            raise FieldError("Invalid signed distance from selection plane")
         keep = {"on": np.abs(distance) <= predicate.tolerance, "positive": distance > predicate.tolerance,
                 "negative": distance < -predicate.tolerance}[predicate.side]
         return ids[keep]
