@@ -4,6 +4,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from version_policy_evidence import assert_version_extension
+
 from ls_prepost_mcp.domain.results.ascii_spcforc import read
 from tools.current_ascii_evidence import read_current_ascii_evidence, read_historical_ascii_evidence
 
@@ -35,8 +37,21 @@ def test_current_named_native_evidence_binds_recorded_product_and_test_lf():
             path = Path(source["path"])
             assert not path.is_absolute() and ".." not in path.parts
             raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
-            assert hashlib.sha256(raw).hexdigest() == source["sha256_lf"], source["path"]
             assert len(source["git_blob_id"]) == 40 and source["git_blob_id"] == blobs[source["path"]]
+            original = subprocess.check_output(
+                ["git", "cat-file", "blob", source["git_blob_id"]], cwd=ROOT, timeout=15
+            ).replace(b"\r\n", b"\n")
+            assert hashlib.sha256(original).hexdigest() == source["sha256_lf"], source["path"]
+            if source["path"] == "src/ls_prepost_mcp/native/versions.py":
+                # These receipts predate the unrelated named-view guard. Neither
+                # the original bytes nor the separate addition may change.
+                assert group == "product_source_identity" and raw.startswith(original)
+                assert_version_extension(ROOT / path, source["sha256_lf"])
+            else:
+                assert raw == original, source["path"]
+                assert b"require_named_view" not in raw
+    assert sum(src["path"] == "src/ls_prepost_mcp/native/versions.py"
+               for src in evidence["product_source_identity"]) == 1
 
 
 def test_current_native_positives_and_real_rejections_are_not_combined_with_history():
