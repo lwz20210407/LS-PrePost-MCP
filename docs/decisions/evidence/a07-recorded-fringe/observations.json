@@ -1,0 +1,481 @@
+{
+  "tree": "58ea13abfe8f2a3662adea94f87533da366a322d",
+  "head": "96193f8e751803798e18cda395880a4608af084b",
+  "source": {
+    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/result_files/d3plot_projectile/d3plot",
+    "files": 17,
+    "d3plot_sha256": "743d026b2b4e76830079dae0b5e65971a6e90db6254ff595eebca5902790e398",
+    "family_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da"
+  },
+  "recording": "e8bd1ca742802bc0c054cb4f1fa41ae49f84a489aac554de2d53fdf7685e8d74",
+  "template": "79d1b3df0e0f96be32d26965c97d137fd338a0df8764273566565b9219df931f",
+  "producer": "f7a2fe82a2b0b954025ea6e4a58059b7408762f38172f05dd7cf124628cac356",
+  "references": [
+    {
+      "time": 34.988812623471325,
+      "quantity": "stress_x",
+      "alive": 5405,
+      "low": -0.07408946771288932,
+      "high": 0.04971650035546213,
+      "low_id": 682,
+      "high_id": 1605
+    },
+    {
+      "time": 70.02789652944806,
+      "quantity": "stress_y",
+      "alive": 5050,
+      "low": -0.01144435451444196,
+      "high": 0.013032971913764757,
+      "low_id": 4025,
+      "high_id": 1557
+    }
+  ],
+  "native": true,
+  "conversions": {
+    "full": {
+      "job": "2594e8045b5946d49d9e67c59f9f0112",
+      "review": "d442326b194f3a1c80827d900121f77c1fe23ccaa13a53aa521c58e026426477",
+      "files": {
+        "source.cfile": "e8bd1ca742802bc0c054cb4f1fa41ae49f84a489aac554de2d53fdf7685e8d74",
+        "template.cfile": "79d1b3df0e0f96be32d26965c97d137fd338a0df8764273566565b9219df931f",
+        "recipe.yaml": "ed1256c6bf9165cf27e2b8669dde6474b1bee16d11d09c5f458a3a3058f7fdd8",
+        "audit.json": "870ed585df880b92c76ceda5ee143648cc227db7f5d06fcf72f232f7ec2d6130",
+        "test_recording_l2.py": "88b4936689e2d4fa0d3c67dee8260aae3c574c052a5b8d9b1bed7a744942e12b"
+      }
+    },
+    "compact": {
+      "job": "85c3614c62c94f5b91aa16c8f1807b0a",
+      "review": "25f58223bb1ad0e23d0f43e3a0686ffb99e5d7cb3446eb21db3312956bcf3751",
+      "files": {
+        "source.cfile": "e8bd1ca742802bc0c054cb4f1fa41ae49f84a489aac554de2d53fdf7685e8d74",
+        "template.cfile": "79d1b3df0e0f96be32d26965c97d137fd338a0df8764273566565b9219df931f",
+        "recipe.yaml": "bddefec1ba6061c97418767b37becd60247e95ed26d8326ad4a586869c1951a5",
+        "audit.json": "5bfb0abfd6570aa76e2e963c7f0833af47e8ba0c3b35d3d81298ceeb2627887a",
+        "test_recording_l2.py": "88b4936689e2d4fa0d3c67dee8260aae3c574c052a5b8d9b1bed7a744942e12b"
+      }
+    }
+  },
+  "trials": [
+    {
+      "pid": 37316,
+      "job": "32f38c5cf4ad49b3955ee62a3ff070c7",
+      "returncode": 0,
+      "parameters": {
+        "state": 8,
+        "fringe": 1
+      },
+      "expected": {
+        "time": 34.988812623471325,
+        "quantity": "stress_x",
+        "alive": 5405,
+        "low": -0.07408946771288932,
+        "high": 0.04971650035546213,
+        "low_id": 682,
+        "high_id": 1605
+      },
+      "echo": [
+        "state 8",
+        "fringe 1",
+        "print png \"view.png\" opaque enlisted \"OGL1x1\""
+      ],
+      "receipt": "7bf5c5b3442f01d9b21efa7a96516697c482e02fdf4f2d5b99f8fa21a61f340d",
+      "program": "e8bd1ca742802bc0c054cb4f1fa41ae49f84a489aac554de2d53fdf7685e8d74",
+      "image_sha256": "e8f27db4b7a9ad0d7df09916b75d8df4c0513a795b23e85149768bf8f402b9c2",
+      "image": {
+        "quantity": "stress_x",
+        "time_digits": 6,
+        "ticks": [
+          "4.972e-02",
+          "3.734e-02",
+          "2.496e-02",
+          "1.257e-02",
+          "1.941e-04",
+          "-1.219e-02",
+          "-2.457e-02",
+          "-3.695e-02",
+          "-4.933e-02",
+          "-6.171e-02",
+          "-7.409e-02"
+        ],
+        "region_pixels": 784133,
+        "time": "34.9888",
+        "min": "-0.0740895",
+        "min_id": 682,
+        "max": "0.0497165",
+        "max_id": 1605
+      },
+      "labels": {
+        "status": "named",
+        "source": "Projectile Penetrating Plate",
+        "observed": "Projectile Penetrating Plate"
+      },
+      "errors": [],
+      "start": "2026-12-27T06:40:58.769582+00:00",
+      "end": "2026-12-27T06:41:00.919731+00:00",
+      "manifest": "420d319200d7701a1e210795fd3081955ca7541a650ce8cc7f9f451e0b3a350e",
+      "native_echo_sha256": "88498ede0d616195f9f0d9440821f10193856118a193c2908ed8e51a3b104a24"
+    },
+    {
+      "pid": 34120,
+      "job": "3cac892fd61d484ebae427f3b6cb806e",
+      "returncode": 0,
+      "parameters": {
+        "state": 16,
+        "fringe": 2
+      },
+      "expected": {
+        "time": 70.02789652944806,
+        "quantity": "stress_y",
+        "alive": 5050,
+        "low": -0.01144435451444196,
+        "high": 0.013032971913764757,
+        "low_id": 4025,
+        "high_id": 1557
+      },
+      "echo": [
+        "state 16",
+        "fringe 2",
+        "print png \"view.png\" opaque enlisted \"OGL1x1\""
+      ],
+      "receipt": "a0dc91ab6d510cbc5006cfc14b73991066396a0be0de27ef121498accd0763e3",
+      "program": "74a2785e04942ea0299da93d648812efa00118c3211d5c3e728cbd7f8fbd7dd5",
+      "image_sha256": "99ee4aa03c7b817321036b95ce4d32bca088576d119d9829cc01371c367a55f3",
+      "image": {
+        "quantity": "stress_y",
+        "time_digits": 6,
+        "ticks": [
+          "1.303e-02",
+          "1.059e-02",
+          "8.138e-03",
+          "5.690e-03",
+          "3.242e-03",
+          "7.943e-04",
+          "-1.653e-03",
+          "-4.101e-03",
+          "-6.549e-03",
+          "-8.997e-03",
+          "-1.144e-02"
+        ],
+        "region_pixels": 760257,
+        "time": "70.0279",
+        "min": "-0.0114444",
+        "min_id": 4025,
+        "max": "0.013033",
+        "max_id": 1557
+      },
+      "labels": {
+        "status": "named",
+        "source": "Projectile Penetrating Plate",
+        "observed": "Projectile Penetrating Plate"
+      },
+      "errors": [],
+      "start": "2026-12-27T06:41:02.910364+00:00",
+      "end": "2026-12-27T06:41:05.156631+00:00",
+      "manifest": "260c99b433325ce228e68066b77a820cec0ee79da343da33a53b513de30fe390",
+      "native_echo_sha256": "1389c5ef48c9dab17f949281c472a36eaaafbe7ecc54babecf33f44f71851860"
+    }
+  ],
+  "failures": [],
+  "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+  "version": "4.13.0.1",
+  "pytest_code": 0,
+  "different_pixels": 1226422,
+  "raw_receipts": {
+    "audit": "16685f76632194b4a4678948134bb615a17a68401d7906a9da43b10a79894f10",
+    "pytest_log": "83d7f8a84d678bd426332a250266d03867a4b70dab687e5b2d98f41edf8a166d",
+    "mcp": "dedfd54b8816670cdfa282586bb3ac099a897c1f650e52a5ad897c54b8961842",
+    "verified": "16685f76632194b4a4678948134bb615a17a68401d7906a9da43b10a79894f10",
+    "reviewed": "c660d10a8c4a405d514c72a281e6bb90d60618afb102953123737fad03844c34",
+    "profiles": {
+      "full": "599bed2ba12171dacf050753b7d47807eebfd2e1a773bbc5731a7dd09837aa3a",
+      "compact": "4326299886e07b53adc7bc4bebb87c32ee2f69bbc89ca541bf6727db10bb8557"
+    }
+  },
+  "negative_controls": [
+    {
+      "job": "32f38c5cf4ad49b3955ee62a3ff070c7",
+      "mismatched_quantity": "stress_y",
+      "rejected": true
+    },
+    {
+      "job": "3cac892fd61d484ebae427f3b6cb806e",
+      "mismatched_quantity": "stress_x",
+      "rejected": true
+    }
+  ],
+  "failed_attempts": [
+    {
+      "tree": "b491ccc0c340c5ca1b06822c64be2369c908dd4c",
+      "head": "82a17e5e5614b0d562a32cee0574d9772ae04c2a",
+      "recording": "04615f540c1d145fa4e0708cd63911a839e1dc1fbbb81b8c23096a1ed0adda32",
+      "template": "0422da4ec5b537e0d51fe34759ba1707e2e1a6a6d6d6a4996c986b5ae7ded826",
+      "producer": "72f5b7d86427a3f9e4697ae320dab99a71782566edd04c39ec58160816784f99",
+      "version": "4.13.0.1",
+      "native": true,
+      "pytest_code": 0,
+      "different_pixels": 2677438,
+      "conversions": {
+        "full": {
+          "job": "f812f422ed7049d3bfad5cce18522bad",
+          "review": "31546a470f6a5ab9187c01f604f6075d35030c9ecd498977620ff5f7088a70d0",
+          "files": {
+            "source.cfile": "04615f540c1d145fa4e0708cd63911a839e1dc1fbbb81b8c23096a1ed0adda32",
+            "template.cfile": "0422da4ec5b537e0d51fe34759ba1707e2e1a6a6d6d6a4996c986b5ae7ded826",
+            "recipe.yaml": "7a12c9a914126895f012be316322597d64391475e9c483439809ced6995d4b2a",
+            "audit.json": "75dd2f8bdc716d74ff7b2a5611cf8738917a8d37e78ae32ce7809baa2060fa3b",
+            "test_recording_l2.py": "88b4936689e2d4fa0d3c67dee8260aae3c574c052a5b8d9b1bed7a744942e12b"
+          }
+        },
+        "compact": {
+          "job": "bd461bd8aa8843ed89bb3ad9231e05e3",
+          "review": "9a36b463ee601257d35674ffb67478f828a19ee9ae012f4697e7b2f47bf191a5",
+          "files": {
+            "source.cfile": "04615f540c1d145fa4e0708cd63911a839e1dc1fbbb81b8c23096a1ed0adda32",
+            "template.cfile": "0422da4ec5b537e0d51fe34759ba1707e2e1a6a6d6d6a4996c986b5ae7ded826",
+            "recipe.yaml": "1904fccd79c4ff42bb2172491874e14a00c2b64d3fe4f48fb7ad06a4e4f8fd6b",
+            "audit.json": "ad02e0802b747d651af8c3900c3dbd38f996bae5a946ed8622dc7c4c1f467e02",
+            "test_recording_l2.py": "88b4936689e2d4fa0d3c67dee8260aae3c574c052a5b8d9b1bed7a744942e12b"
+          }
+        }
+      },
+      "raw_receipts": {
+        "audit": "3fbe22681d9bfc55b0f60081fb2a028e4eb1800b50f773ff92d7d80d3e7722f1",
+        "pytest_log": "e7c96cbf8643fb358467d26b067d6c1a813c605a78776ade8803019775135628",
+        "mcp": "973f67acfd8a1410c5c796b45a2068eab0a63b72a31297357365571bd953f3b0"
+      },
+      "rejected": [
+        {
+          "pid": 33752,
+          "job": "f7daeb3f45544fd79bd63bf6096a217d",
+          "returncode": 0,
+          "parameters": {
+            "state": 8,
+            "fringe": 1
+          },
+          "expected": {
+            "time": 34.988812623471325,
+            "quantity": "stress_x",
+            "alive": 5405,
+            "low": -0.07408946771288932,
+            "high": 0.04971650035546213,
+            "low_id": 682,
+            "high_id": 1605
+          },
+          "echo": [
+            "state 8",
+            "fringe 1",
+            "pfringe",
+            "print png \"view.png\" opaque enlisted \"OGL1x1\""
+          ],
+          "receipt": "f6c3694caa4044216dbaed4cf521bf7a33d2bfcb078638a57633dd7241110176",
+          "program": "04615f540c1d145fa4e0708cd63911a839e1dc1fbbb81b8c23096a1ed0adda32",
+          "image_sha256": "6ce8d86abf3e711bac0f32ffd88368ca1460675e3e482f11a08dc611354bc2ec",
+          "start": "2026-12-27T06:06:50.977157+00:00",
+          "end": "2026-12-27T06:06:53.604201+00:00",
+          "manifest": "1472179b72e7541c934a495d50f211c8ddd964dfe02a235697dd5824266a505a",
+          "native_echo_sha256": "a9ff945325d8bc75b72fe99808bfd98de2a76a4e792d8a4e0ef33af1481c359e",
+          "error": "ValueError('Unexpected field title')",
+          "strict_readback": "Geometry overlaps legend label 3"
+        },
+        {
+          "pid": 34948,
+          "job": "f25de361712a43d68c74752bf5fb14de",
+          "returncode": 0,
+          "parameters": {
+            "state": 16,
+            "fringe": 2
+          },
+          "expected": {
+            "time": 70.02789652944806,
+            "quantity": "stress_y",
+            "alive": 5050,
+            "low": -0.01144435451444196,
+            "high": 0.013032971913764757,
+            "low_id": 4025,
+            "high_id": 1557
+          },
+          "echo": [
+            "state 16",
+            "fringe 2",
+            "pfringe",
+            "print png \"view.png\" opaque enlisted \"OGL1x1\""
+          ],
+          "receipt": "2da3c93826ea93bf5267815099993f161b843abef273708eb77e1fd6c46838c7",
+          "program": "d125e5b0970e103184c744e1d71a02bfc842f63da708907be2041c92655a0a6f",
+          "image_sha256": "0f9d488bfe56a0d96d2c7cc2b9ba59b2d5c83d39569b8a07f35f2f1dce315e52",
+          "start": "2026-12-27T06:06:55.991569+00:00",
+          "end": "2026-12-27T06:06:58.701918+00:00",
+          "manifest": "6a424cd66337d6560465f5090acc1d71432db61b4078b437f707b0ef6eaad6c1",
+          "native_echo_sha256": "9634b4c23f91bb69130e50dc25a6c1aa9fd78d9d083517d9616c58db8d06d984",
+          "error": "ValueError('Unexpected field title')",
+          "strict_readback": "Geometry overlaps legend label 1"
+        }
+      ]
+    },
+    {
+      "tree": "b491ccc0c340c5ca1b06822c64be2369c908dd4c",
+      "head": "82a17e5e5614b0d562a32cee0574d9772ae04c2a",
+      "recording": "69333035152a03235af2671da6e552beda1236f99657472efd1124c1cde6b03e",
+      "template": "db04de1fb419876e7be357fbdc2bfa64db4221b269df1319ca31066e2721c34c",
+      "producer": "a830b383704addad9850575ffa890e568f17757329e412aa8eee184e91dac1c1",
+      "version": "4.13.0.1",
+      "native": true,
+      "pytest_code": 0,
+      "different_pixels": 2836505,
+      "conversions": {
+        "full": {
+          "job": "d194edb545904b57b64eb11dc2b8fc00",
+          "review": "dd89c9d0daf07ca2c023504c8b76e98beafdf71c23bc59fb0abdd44664e92e9e",
+          "files": {
+            "source.cfile": "69333035152a03235af2671da6e552beda1236f99657472efd1124c1cde6b03e",
+            "template.cfile": "db04de1fb419876e7be357fbdc2bfa64db4221b269df1319ca31066e2721c34c",
+            "recipe.yaml": "1bf3f8294b49c9e2310a8377fe167409c12632aa1b76cf8cf63d0c24e87e6014",
+            "audit.json": "b1dc8039ba9f0cd178c0b72f68a26f8b9e9f1f30fc8609e9b6d0ed98cb6ed3b4",
+            "test_recording_l2.py": "88b4936689e2d4fa0d3c67dee8260aae3c574c052a5b8d9b1bed7a744942e12b"
+          }
+        },
+        "compact": {
+          "job": "ef1ff82f3d0c4618a9cc9772f9422cbd",
+          "review": "3a802b1aebf5f7c3f5507d0dd461082f28e598fa7d074863777ee0440f2f4241",
+          "files": {
+            "source.cfile": "69333035152a03235af2671da6e552beda1236f99657472efd1124c1cde6b03e",
+            "template.cfile": "db04de1fb419876e7be357fbdc2bfa64db4221b269df1319ca31066e2721c34c",
+            "recipe.yaml": "418f817918dcfc5de539a0134f6d64eacc52a5a34af890c4f029e77e4a4977c3",
+            "audit.json": "c70f7465ada0082a9cdf24e8cf28603ebe5fe1bf1cb4890e0e1fe4b16d8bb2bf",
+            "test_recording_l2.py": "88b4936689e2d4fa0d3c67dee8260aae3c574c052a5b8d9b1bed7a744942e12b"
+          }
+        }
+      },
+      "raw_receipts": {
+        "audit": "b214dfef6b6a2054cb16c2dff7d75c6f5d50bbf38bf48724c0a2238cc9bcb7e8",
+        "pytest_log": "d705cecd85d337fb9638e791a656daa1c601e34753ef3b2e64fea9ef2712c31f",
+        "mcp": "0d894503cd1f51a8edcf5c508decf58a6ef1dd8d23200d752241a18a6b248993"
+      },
+      "rejected": [
+        {
+          "pid": 15044,
+          "job": "f37691443ea0478d9f874bbf5131e840",
+          "returncode": 0,
+          "parameters": {
+            "state": 8,
+            "fringe": 1
+          },
+          "expected": {
+            "time": 34.988812623471325,
+            "quantity": "stress_x",
+            "alive": 5405,
+            "low": -0.07408946771288932,
+            "high": 0.04971650035546213,
+            "low_id": 682,
+            "high_id": 1605
+          },
+          "echo": [
+            "state 8",
+            "fringe 1",
+            "pfringe",
+            "print png \"view.png\" opaque enlisted \"OGL1x1\""
+          ],
+          "receipt": "327db048811e6580f9180d6365f8e36db47b8aa7394effdc070830b0869ae766",
+          "program": "69333035152a03235af2671da6e552beda1236f99657472efd1124c1cde6b03e",
+          "image_sha256": "60c572d16262a2e5e469a08b461d3f1270a61365d0fc90e6ba8cf83bfa01f458",
+          "start": "2026-12-27T06:10:17.470479+00:00",
+          "end": "2026-12-27T06:10:19.898274+00:00",
+          "manifest": "738a4fbc2b802a1067600bfd5c3c33498279e5fabbd9c4776c3fe456eed4d0e8",
+          "native_echo_sha256": "ce7bbf641577950c74a3ad20b51a4840ba3b27a332b46f835478d10975400472",
+          "error": "ValueError('geometry overlaps legend label 2')",
+          "strict_readback": "Geometry overlaps legend label 2"
+        },
+        {
+          "pid": 8820,
+          "job": "5ef836cceaaa46b5aa25508ce58e0a4a",
+          "returncode": 0,
+          "parameters": {
+            "state": 16,
+            "fringe": 2
+          },
+          "expected": {
+            "time": 70.02789652944806,
+            "quantity": "stress_y",
+            "alive": 5050,
+            "low": -0.01144435451444196,
+            "high": 0.013032971913764757,
+            "low_id": 4025,
+            "high_id": 1557
+          },
+          "echo": [
+            "state 16",
+            "fringe 2",
+            "pfringe",
+            "print png \"view.png\" opaque enlisted \"OGL1x1\""
+          ],
+          "receipt": "9b5c3561d1b1bc2c39c32b7d97f73e196b4b97cb5ef79e6c2b6aa1f48d0c15cc",
+          "program": "abebfd15cdfeed5e31ddec99fe081ae0ee6aceb82240c57ee8f0cd8b374bc139",
+          "image_sha256": "185e8d0557d874a33a7682e3728b696d9653c827e2f8c7bd82b926bd24f2d5ed",
+          "start": "2026-12-27T06:10:23.489679+00:00",
+          "end": "2026-12-27T06:10:25.859147+00:00",
+          "manifest": "6d6461c6668b2d17f81ebf0048f7b0a871c3c2ffe29ecf47d4276ed7c262785a",
+          "native_echo_sha256": "b85298d77c7d8863b2e0e82b4a343db30e4e3d23167996f815a480911ec32b6c",
+          "error": "ValueError('geometry overlaps legend label 0')",
+          "strict_readback": "Geometry overlaps legend label 0"
+        }
+      ]
+    }
+  ],
+  "task": "A07",
+  "task_status_changed": false,
+  "manual_gui_capture": false,
+  "verification_level": "L2",
+  "counts": {
+    "nodes": 7668,
+    "elements": 5664,
+    "states": 16
+  },
+  "product_sources": [
+    {
+      "path": "src/ls_prepost_mcp/automation/recorded_recipes.py",
+      "git_blob_id": "6ce97d48b2faf8b692b7c704b8f88edcd40049f4",
+      "sha256_lf": "9abafaae29eaba9dd922704ad62d5df0b571551d36f75b032d6a00e9628f094e"
+    },
+    {
+      "path": "src/ls_prepost_mcp/automation/recipes.py",
+      "git_blob_id": "89c52f7741649de1bbbaa310dc8c8ed449ecc667",
+      "sha256_lf": "584f6d36ffe1277c13b9bdbfdee595e389eee2bd940207a96de99962514f9ed3"
+    },
+    {
+      "path": "src/ls_prepost_mcp/core/script_parameters.py",
+      "git_blob_id": "b22e89510379d84de51ea582ca19bfb68f5249df",
+      "sha256_lf": "2eec8f194d422391b070d83fee2ef0d72c924bac87fc4b094284cc388120eeb6"
+    },
+    {
+      "path": "src/ls_prepost_mcp/programs.py",
+      "git_blob_id": "2082df747f8f48e9c59d4b7a357f7877b6e1e51c",
+      "sha256_lf": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f"
+    },
+    {
+      "path": "src/ls_prepost_mcp/fringe_image.py",
+      "git_blob_id": "5addbec157906b88cb7c3b262bd929b5ef01c118",
+      "sha256_lf": "8207c4e8c7a324bc40a29182a24de49b100da54a179d7d94dee671288c0425a6"
+    },
+    {
+      "path": "src/ls_prepost_mcp/view_state.py",
+      "git_blob_id": "8afb7c0589ec1f3350d42a27ebd606d624748aa9",
+      "sha256_lf": "967f0f332e2465ef383539dccb48f3a19615527e7e4e454581a9f1aba1e470d0"
+    },
+    {
+      "path": "src/ls_prepost_mcp/server.py",
+      "git_blob_id": "5c24fac6f408288eeb69e269c4d9432dc18610b8",
+      "sha256_lf": "c62c2355987e8ba0505b82bc5852e463ce82e33fb8802a5c28eb87923ce91732"
+    },
+    {
+      "path": "src/ls_prepost_mcp/compact_server.py",
+      "git_blob_id": "f7d3b70a69e856033f993fce676fa36f83044a66",
+      "sha256_lf": "b6fdf59b573ea890addbdbf4ca02d9c5bafac8f9b3637dce6261043004a1f133"
+    },
+    {
+      "path": "examples/workflows/engineering_request.py",
+      "git_blob_id": "d391435d6ba942d993c931e7483ded42902e1aca",
+      "sha256_lf": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2"
+    }
+  ],
+  "offline_replay_example_sha256_lf": "ce9b8666b363734206f50748e50a74d0576b5a4f972571ea36d439e03074fdf1"
+}
