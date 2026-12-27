@@ -34,6 +34,17 @@ def recorder(tmp_path, monkeypatch):
     return Service(Settings(tmp_path)), calls
 
 
+@pytest.mark.parametrize("mode,window", [("opaque", "OGL1x1"), ("nogamma", "PlotWindow-1")])
+def test_png_recognition_requires_the_native_builders_exact_syntax(mode, window):
+    from ls_prepost_mcp.automation.recorded_recipes import _png_output
+
+    line = nc.print_png("result.png", mode, window)
+    assert _png_output(" \t" + line + "\r\n") == IMAGE
+    for invalid in (line.replace(mode, "typo"), line.replace(window, "other"), line + " extra",
+                    line.replace("png ", "png  "), line.replace("result.png", "result.txt")):
+        assert _png_output(invalid) is None
+
+
 def test_d3plot_dispatch_binds_state_and_component_with_image_contract(recorder):
     service, calls = recorder
     response = service.record_to_recipe("view.cfile", file_type="d3plot", expected_counts={"states": 24})

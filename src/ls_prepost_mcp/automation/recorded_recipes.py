@@ -23,7 +23,7 @@ SCALAR = re.compile(r"parameter[ \t]+[a-zA-Z][a-zA-Z0-9_]{0,63}[ \t]+"
                     r"([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?)", re.I | re.ASCII)
 PICK = re.compile(r"genselect[ \t]+[a-z]+[ \t]+add[ \t]+[a-z]+[ \t]+([1-9][0-9]{0,9})", re.I | re.ASCII)
 RESULT = re.compile(r"(state|fringe)[ \t]+([1-9][0-9]{0,9})", re.I | re.ASCII)
-PNG = re.compile(r'print png "([^"\r\n]+\.[Pp][Nn][Gg])" (opaque|nogamma) enlisted "([^"]+)"')
+PNG_ARGUMENTS = re.compile(r'"([^"\r\n]+\.[Pp][Nn][Gg])" (\w+) enlisted "([^"]+)"')
 
 L2_TEMPLATE = '''"""Review the template and inputs before explicitly enabling native replay.
 
@@ -80,7 +80,9 @@ def _digest(raw):
 def _png_output(line):
     """Infer only the exact native builder syntax and job-local PNG names."""
     text = line.strip(" \t\r\n")
-    match = PNG.fullmatch(text)
+    if not text.startswith("print png "):
+        return None
+    match = PNG_ARGUMENTS.fullmatch(text.split(" ", 2)[2])
     if match:
         try:
             if nc.print_png(*match.groups()) == text:
