@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "head": "3be03cd9c772762c03c14fcb9b51b1caed88efb5",
+  "tree": "b5011a6ebc64986d4c7d64519966a4a148250beb",
+  "snapshot": "a8222b3803e6f2aa8ec63a1be645e598ad437c90fc8529f2ccea250e5f6f62ae",
+  "sources": {
+    "src/ls_prepost_mcp/workflows.py": "4304e59ce4ecd08636f93c08cffad4674a8867554f738e25132db12b6efc0bcf",
+    "src/ls_prepost_mcp/sessions.py": "3efa073e68a257564272e73f7686794dccaa9085d073edff99eadbdee3d4e0c3",
+    "src/ls_prepost_mcp/windows_transport.py": "477d9bf3f869ceb9590fdace0d9e71d755d7512451c5fb3061dc684390d004d7",
+    "src/ls_prepost_mcp/automation/recorded_recipes.py": "a1b58c14fa77b556a76b9235dcbfb43c2a261b7de833e0a24f08bca1ef7cbf6b",
+    "src/ls_prepost_mcp/automation/recipes.py": "584f6d36ffe1277c13b9bdbfdee595e389eee2bd940207a96de99962514f9ed3",
+    "src/ls_prepost_mcp/core/script_parameters.py": "2eec8f194d422391b070d83fee2ef0d72c924bac87fc4b094284cc388120eeb6",
+    "src/ls_prepost_mcp/programs.py": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f",
+    "src/ls_prepost_mcp/script_tools.py": "9b14932697134b5299bf184ca9a8e9609614e7fedcbe7598cc9ba67f0b3d49eb",
+    "src/ls_prepost_mcp/server.py": "c62c2355987e8ba0505b82bc5852e463ce82e33fb8802a5c28eb87923ce91732",
+    "src/ls_prepost_mcp/compact_server.py": "b6fdf59b573ea890addbdbf4ca02d9c5bafac8f9b3637dce6261043004a1f133",
+    "src/ls_prepost_mcp/engine/environment.py": "f87140ba36302e52f6aff1f60f009a9f5f0a20f4e483c26e2af07773d0584611",
+    "src/ls_prepost_mcp/engine/desktop.py": "639460ce2f3b69ef370556a79255f7b808b9e0a7e0fb53f76bd3a78268fb4375",
+    "src/ls_prepost_mcp/engine/processes.py": "5bf97cb28f5e52f69bb46d52f38aa8a7469eaa3ad244e925f76f44a69dee866a"
+  },
+  "producer": "3907f5e0e42084e77e8088e85d8e84496b8a5ee88f78b7cfbeb51f99952274b5",
+  "full_capture_files": 152,
+  "full_capture_inventory": "89828568fda34ea402db9de18a678f2f28d6862c074dbd56c4cbe626b84be4bb",
+  "model": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+  "exe": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+  "version": "4.13.0.1",
+  "capture": {
+    "entry": "full",
+    "source": "0ef3787cde01b4640d6cd9162b465ee89bfbc697dc80fe91f9a93a7e9bf80d14",
+    "bytes": 115,
+    "lines": [
+      {
+        "index": 1,
+        "command": "top",
+        "through_byte": 5,
+        "sha256": "ff34cb21271d16dbf928374f610bb5dd593d293d311036ddae86c4846ff79070",
+        "control_id": 30827
+      },
+      {
+        "index": 2,
+        "command": "shad",
+        "through_byte": 11,
+        "sha256": "999cf53f97375fb8f41c6c714e651aefa3ad0be4af43fd9ca7679a3306cfb597",
+        "control_id": 30827
+      },
+      {
+        "index": 3,
+        "command": "measure axes set 0",
+        "through_byte": 31,
+        "sha256": "f34f1453e733d064a34b53d213e4b2bc2f249e13e4b35a1ddae97c696c312567",
+        "control_id": 30827
+      },
+      {
+        "index": 4,
+        "command": "measure scalefactor 1",
+        "through_byte": 54,
+        "sha256": "d56aea904bcbce8d6c2f52cd7b378a815b477c1986a958e1276e7b1b9f7286fc",
+        "control_id": 30827
+      },
+      {
+        "index": 5,
+        "command": "measure dist N11 N23",
+        "through_byte": 76,
+        "sha256": "b8c8366202d461a95af1e90855dab7e215739dfaebc88dd130d01391f5131af2",
+        "control_id": 30827
+      },
+      {
+        "index": 6,
+        "command": "measure dist N37 N11",
+        "through_byte": 98,
+        "sha256": "d8050568859c3df36eb596f872c063f58bf8292905596a37849eaaadb49d46ef",
+        "control_id": 30827
+      },
+      {
+        "index": 7,
+        "command": "genselect clear",
+        "through_byte": 115,
+        "sha256": "0ef3787cde01b4640d6cd9162b465ee89bfbc697dc80fe91f9a93a7e9bf80d14",
+        "control_id": 30827
+      }
+    ],
+    "start_offset": 1938,
+    "mode": "append",
+    "managed_steps": 0,
+    "transport": "win32",
+    "isolated": "windows_job",
+    "desktop": "f7d8aef90244ab9ae8a77c1ba6b730a524a14a5b0d534e22e243bddb5c518ae2",
+    "session": "ec217768c2a8450eada744f7fceabc11",
+    "closed": "closed",
+    "after_alive": false,
+    "report": "2769d267bb76a5b0e5b31f9a4443b4ecedb3bf923a4ce1f91ce97eed3c091056",
+    "profile_unchanged": true
+  },
+  "conversions": {
+    "full": {
+      "id": "b18f0076b4ac4c6b97aa6bc5ce7adcf6",
+      "artifacts": {
+        "source.cfile": "0ef3787cde01b4640d6cd9162b465ee89bfbc697dc80fe91f9a93a7e9bf80d14",
+        "template.cfile": "e60df8f35b97c4e9a68ac4e1d9ebf4c5a53f4b88f0829628e00938c9fa1491dc",
+        "recipe.yaml": "c1ce4a3a5770ea9153d5391e5479a4f9d399977bfd18923adb8e087754a007cc",
+        "audit.json": "1fb4e539db07c60ea5a0506539fc2becec18379f12e11ab2add99e865afa9cef",
+        "test_recording_l2.py": "8e3cd8d7f2fe1e35ff2751f983afc0006ed5ed92895d4f57ff336250c6d92f4d"
+      },
+      "review": "4b2f62e139c2216f2cb28aae3610838d65c05256a040677fe768dcb08ed5d1d9"
+    },
+    "compact": {
+      "id": "6b13953699f146cf903f32ee92ffd847",
+      "artifacts": {
+        "source.cfile": "0ef3787cde01b4640d6cd9162b465ee89bfbc697dc80fe91f9a93a7e9bf80d14",
+        "template.cfile": "e60df8f35b97c4e9a68ac4e1d9ebf4c5a53f4b88f0829628e00938c9fa1491dc",
+        "recipe.yaml": "2f6d35a246728b9289d44eda0cbef22f6a13d86227b925b8666b7f1a7136b51b",
+        "audit.json": "3c01250327c4cdbfb5fd1e0027e1a4055d37d9c2fc92529efba2e64ec99571f2",
+        "test_recording_l2.py": "8e3cd8d7f2fe1e35ff2751f983afc0006ed5ed92895d4f57ff336250c6d92f4d"
+      },
+      "review": "1e548be5329ec87ad40d641e7ad65ab37bc7a8f2aae7fa868fca3e0997834eb3"
+    }
+  },
+  "bindings": [
+    {
+      "line": 5,
+      "field": "start_id",
+      "name": "reference"
+    },
+    {
+      "line": 5,
+      "field": "end_id",
+      "name": "target"
+    },
+    {
+      "line": 6,
+      "field": "end_id",
+      "name": "reference"
+    }
+  ],
+  "trials": [
+    {
+      "job": "86a8c294fc024fd6bb39941adf353cd2",
+      "entry": "compact.run_recipe",
+      "echo": "72d0a291809fdf7a6934f85fe7cbffb060e5321d4d787e2219b778d07ff27d15",
+      "contract": "ce30f673ea9e6a75822620fa3bb1ce8f9d3bccb0a5446ff037a8622d69780ccd",
+      "program_sha256": "18cc1b1ecaf691a567e43a2058409043504e7efa84c957f6d1d28f1a04745f64",
+      "parameters": {
+        "reference": 11,
+        "target": 23
+      },
+      "measurements": [
+        {
+          "start": 11,
+          "end": 23,
+          "dx": 1.0,
+          "dy": 0.0,
+          "dz": 0.0,
+          "distance": 1.0
+        },
+        {
+          "start": 37,
+          "end": 11,
+          "dx": -1.0,
+          "dy": -1.0,
+          "dz": 0.0,
+          "distance": 1.41421
+        }
+      ],
+      "counts": {
+        "nodes": 6,
+        "elements": 2,
+        "states": 1
+      },
+      "receipt": "30df376610cc3324ef508eb59134fb7ff3449caf89ee8da2c53834efb558ab9c",
+      "started_at": "2026-12-27T11:46:23.385141+00:00",
+      "finished_at": "2026-12-27T11:46:25.221627+00:00",
+      "exit": 0,
+      "status": "succeeded",
+      "isolation": "windows_job",
+      "graphics": false,
+      "launch_mode": "c"
+    },
+    {
+      "job": "ecbbf391715b4036a4a6835f08828a78",
+      "entry": "generated_pytest",
+      "echo": "68dbd133322d9fe9569ff55c855d493f56bb50ae843f434daffad3daa31c5f7b",
+      "contract": "8a7a917b889f2f88e2ec8a26182c8d2cb0a3c1023eebccea1b80c7188a4e0f49",
+      "program_sha256": "7acc7843b4aa708053fdd450224e63974186f8ddfbfe751d27c82cceb8418442",
+      "parameters": {
+        "reference": 41,
+        "target": 53
+      },
+      "measurements": [
+        {
+          "start": 41,
+          "end": 53,
+          "dx": 2.0,
+          "dy": -1.0,
+          "dz": 0.0,
+          "distance": 2.23607
+        },
+        {
+          "start": 37,
+          "end": 41,
+          "dx": -1.0,
+          "dy": 0.0,
+          "dz": 0.0,
+          "distance": 1.0
+        }
+      ],
+      "counts": {
+        "nodes": 6,
+        "elements": 2,
+        "states": 1
+      },
+      "receipt": "ee88d0ba00d7dc9969c2ff40a191c9f07a41e0e1cf44a2af64a88084d2e0499e",
+      "started_at": "2026-12-27T11:46:31.212392+00:00",
+      "finished_at": "2026-12-27T11:46:33.143398+00:00",
+      "exit": 0,
+      "status": "succeeded",
+      "isolation": "windows_job",
+      "graphics": false,
+      "launch_mode": "c"
+    }
+  ],
+  "pytest_log": "b78a28bc13ab76361297181cf7b06aaf4d60eb24ab44fca949d5ece1251e26b2"
+}
