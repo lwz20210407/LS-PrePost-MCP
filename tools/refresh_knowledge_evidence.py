@@ -12,7 +12,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from ls_prepost_mcp import knowledge_api, knowledge_commands
-from ls_prepost_mcp.knowledge_index import Document, _api_terms
+from ls_prepost_mcp.knowledge_index import Document, _api_terms, terms
 from tools.evaluate_knowledge import check_artifacts, compare_replays, evaluate, markdown_report
 from tools.native_regression import execution_identity
 
@@ -69,6 +69,7 @@ def index_input_paths(root=ROOT):
              "docs/KNOWN_ISSUES.md", "docs/INSTALL.md", "src/ls_prepost_mcp/data/keyword_fieldless_review.json", "uv.lock"]
     paths += list(MODEL_RECIPE_INPUT_PATHS)
     paths += list(knowledge_api.SOURCES)
+    paths += ["src/ls_prepost_mcp/" + name for name in knowledge_commands.IMPORT_SOURCES]
     paths += [relative for relative, _, _ in knowledge_commands.EXAMPLES]
     paths += [path.relative_to(root).as_posix() for folder, pattern in (
         ("examples/workflows", "*.json"), ("src/ls_prepost_mcp/native/recipes", "**/recipe.yaml"))
@@ -95,7 +96,26 @@ def _check_public_api_examples(db):
         raise ValueError("Public API references must match the reviewed repository examples exactly")
 
 
-def index_metadata(path):
+def _check_import_command(db, root=ROOT):
+    """The published example, its indexed terms and every reviewed call must agree."""
+    locator = "repo://src/ls_prepost_mcp/native/commands.py#import_keyword"
+    row, = (doc for doc in knowledge_commands.documents(root, Document) if doc.locator == locator)
+    for name, start, end, filename, operation, topic in knowledge_commands.IMPORT_CALLS:
+        context = f'{topic} · {operation} ({name}:{start}-{end})\nimport keyword "{filename}"'
+        if context not in row.text:
+            raise ValueError("Reviewed import command source missing or changed: " + name)
+    data = asdict(row)
+    key = sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode())
+    expected = (key, *data.values(), sha256(row.text.encode()), " ".join(terms(row.title + " " + row.text)))
+    observed = db.execute(
+        "SELECT d.*, s.terms FROM documents d LEFT JOIN search_terms s ON s.id=d.id WHERE d.locator=?",
+        (locator,),
+    ).fetchall()
+    if observed != [expected]:
+        raise ValueError("Indexed import command disagrees with reviewed source examples")
+
+
+def index_metadata(path, *, require_imports=False):
     """Read one SQLite snapshot; publish no text, private references or absolute paths."""
     lookup = {}
     with sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True) as db:
@@ -107,6 +127,8 @@ def index_metadata(path):
             raise ValueError("Index contains a source outside the permitted public reference licenses")
         categories = dict(db.execute("SELECT category,count(*) FROM documents GROUP BY category"))
         _check_public_api_examples(db)
+        if require_imports:
+            _check_import_command(db)
         text_rows, source_rows = [], []
         for ident, source, category, locator, title, version, license_, digest in db.execute(
             "SELECT id,source_id,category,locator,title,version,license,sha256 FROM documents ORDER BY source_id,locator,id"
@@ -184,7 +206,7 @@ def refresh(index, build_report, destination):
         raise ValueError("Use a fresh output directory; never overwrite historical evidence")
     revision = identity["actual_git_head"]
     build = json.loads(build_report.read_text(encoding="utf8"))
-    index_info, lookup = index_metadata(index)
+    index_info, lookup = index_metadata(index, require_imports=True)
     if (index_info["sha256"] != build["index_sha256"] or build["working_tree_dirty"]
             or index_info["source_and_text_manifest_sha256"] != build["document_text_manifest_sha256"]):
         raise ValueError("Index bytes/build identity mismatch")
@@ -200,7 +222,8 @@ def refresh(index, build_report, destination):
             "tools/evaluate_knowledge.py", "tools/refresh_knowledge_evidence.py")],
         test_source_identity=[file_identity(path, revision) for path in (
             "tests/test_knowledge_evaluation_artifacts.py", "tests/test_knowledge_regular_word_families.py",
-            "tests/test_a10_current_replay_evidence.py", "tests/test_knowledge_api_examples.py")],
+            "tests/test_a10_current_replay_evidence.py", "tests/test_knowledge_api_examples.py",
+            "tests/test_knowledge_engineering_terms.py", "tests/test_knowledge_import_commands.py")],
         index=index_info, historical_source=dict(path=history_path, revision=history["actual_git_revision"]),
         sets={})
     build_revision = build["actual_git_revision"]

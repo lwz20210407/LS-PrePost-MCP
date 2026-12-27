@@ -73,7 +73,50 @@ EXAMPLES = (
 )
 
 
+# These GUI operations all write a keyword fragment before importing it. Keep the
+# checked call sites together under the one command builder. No source text is copied.
+IMPORT_SOURCES = {
+    "gui_boundaries.py": "7e58e7e380d4466c7859f4307cadf3c81f6b391856c3152acf4147848036285a",
+    "gui_entities.py": "198301c504a79e6f1aba350e40a829589de90eeb6f2055f2b6a961a10b76390b",
+    "gui_mesh.py": "e23807f9af0e97d82bebe32ced479091b1cd8286066ec133571af5ac0d95f688",
+    "gui_motion.py": "abeb9b1ff68e06d5fdcc2fe80ef981062f97049880c9d00d2a5908da6cdbda5f",
+    "gui_nodal_loads.py": "ff394889da73c69bcd1aae1658c9ae25039ad7b9fe226fdaa5c0fe18f30f6ab7",
+    "gui_segments.py": "7252523e637b3a3b910a3fbd10f0b7a25809dbf93597a6727bd07592aa5ae527",
+}
+IMPORT_CALLS = (
+    ("gui_boundaries.py", 101, 107, "pressure.k", "create_gui_segment_pressure",
+     "段集压力曲线 Segment set pressure: *DEFINE_CURVE + *LOAD_SEGMENT_SET"),
+    ("gui_boundaries.py", 207, 212, "nonreflecting.k", "create_gui_nonreflecting_boundary",
+     "无反射边界 Nonreflecting boundary: *BOUNDARY_NON_REFLECTING"),
+    ("gui_entities.py", 139, 144, "entity-set.k", "create_gui_entity_set", "实体集合 Entity set"),
+    ("gui_entities.py", 274, 276, "entity-spc.k", "create_gui_spc", "单点约束 Single point constraint"),
+    ("gui_mesh.py", 652, 659, "import-nodes.k", "create_gui_nodes", "节点坐标 Node coordinates"),
+    ("gui_mesh.py", 721, 728, "import-elements.k", "create_gui_elements", "单元连接 Element connectivity"),
+    ("gui_motion.py", 213, 215, "prescribed-motion.k", "create_gui_prescribed_motion",
+     "规定运动 Prescribed motion"),
+    ("gui_nodal_loads.py", 200, 202, "nodal-load.k", "create_gui_nodal_load", "节点载荷 Nodal load"),
+    ("gui_segments.py", 88, 94, "segment-set.k", "create_gui_segment_set", "面段集合 Segment set"),
+)
+
+
+def _fragment_examples(root):
+    approved = set()
+    for name, expected in IMPORT_SOURCES.items():
+        path = root / "src/ls_prepost_mcp" / name
+        if path.resolve() == path and path.is_file() and path.stat().st_size <= 1024 * 1024:
+            if hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == expected:
+                approved.add(name)
+    if approved:
+        yield "LS-PrePost (LSPP) GUI 命令导入预先生成的卡片。Import an existing deck fragment."
+        yield "MCP call sites in src/ls_prepost_mcp:"
+    for name, start, end, filename, operation, topic in IMPORT_CALLS:
+        if name in approved:
+            yield f"{topic} · {operation} ({name}:{start}-{end})"
+            yield cmd.import_keyword(filename)
+
+
 def documents(root, document):
+    root = Path(root).resolve()
     revision = "sha256:" + hashlib.sha256(Path(cmd.__file__).read_bytes()).hexdigest()
     # Keep variants from the same function together. A broad request should
     # never spend all three result slots on the same command signature.
@@ -89,6 +132,8 @@ def documents(root, document):
             if description not in lines:
                 lines.append(description)
             lines.append(line)
+        if builder is cmd.import_keyword:
+            lines.extend(_fragment_examples(root))
         title = variants[0][0] if len(variants) == 1 else verb + " / " + builder.__name__
         yield document(
             "native-command-builders",
@@ -102,7 +147,6 @@ def documents(root, document):
             start,
             start + len(source) - 1,
         )
-    root = Path(root).resolve()
     for relative, digest, description in EXAMPLES:
         path = root / relative
         if path.resolve() != path or not path.is_file() or path.stat().st_size > 4096:

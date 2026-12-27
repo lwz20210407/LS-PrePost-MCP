@@ -83,6 +83,13 @@ def _reference_evidence(results):
 
     for row in results:
         row.setdefault("query_expansion",[])
+        # A private text manifest supplies a category, not an authenticated execution record.
+        # Structured provider fields have their own scoped attribution below.
+        if row["visibility"] == "private" and "keyword_field" not in row:
+            row.pop("recipe_verification", None)
+            row["evidence_level"] = "documented"
+            row["evidence_scope"] = "External reference only. No project source or native run was verified."
+            continue
         row["evidence_level"]="source_example" if row["category"] in ("command","recipe") else "documented"
         row["evidence_scope"]="Reference content; not an execution result"
         if row["category"] == "api" and source_example(row):
