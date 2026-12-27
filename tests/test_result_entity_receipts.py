@@ -111,8 +111,10 @@ def test_keyword_endpoint_owners_preserve_all_g04_and_q03_result_observations():
     assert set(modules) == set(prior["modules_sha256_lf"]) and len(modules) == 5
     changed = sorted(k for k, v in modules.items() if prior["modules_sha256_lf"][k] != v)
     assert changed == replay["changed_sources"] == ["entity_query.py"]
+    current_source = json.loads((EV / "g04-part-selector-replay/geometry-replay.json").read_bytes())
     for name in ("entity_query.py", "result_entities.py"):
-        assert digest(ROOT / "src/ls_prepost_mcp" / name) == modules[name]
+        assert digest(ROOT / "src/ls_prepost_mcp" / name) == current_source["modules_sha256_lf"][name]
+        assert (current_source["modules_sha256_lf"][name] != modules[name]) == (name == "entity_query.py")
     history, current = set(), set()
     for original, earlier, previous, fresh in zip(
         DATA["cases"], older["cases"], prior["cases"], replay["cases"], strict=True
@@ -152,7 +154,23 @@ def test_target_tools_replay_is_disjoint_and_preserves_result_rows_and_fields():
     new, old = fresh["modules_sha256_lf"], previous["modules_sha256_lf"]
     assert new.keys() == old.keys()
     assert [k for k in old if old[k] != new[k]] == fresh["changed_sources"] == ["model_target_tools.py"]
-    for name, token in new.items():
+    scope = EV / "g04-part-selector-replay/geometry-replay.json"
+    assert digest(scope) == "da72bf38fa732960ad3afbea5a6c2fed5f5136068ee1b4860721d42b5f8ef320"
+    latest = json.loads(scope.read_bytes())
+    assert latest["previous_sha256_lf"] == digest(path)
+    assert latest["tree"] == "24f9fc978db50c05fc3b10eb8f87cb1d0ee93e12"
+    assert latest["source_file_count"] == 1116 and latest["source_before_after_equal"]
+    assert latest["measured_source"] == dict(
+        actual_git_head="612b716bdc6fc79ab7f228a440b8d74fa89a3c64", working_tree_dirty=False,
+        git_diff_sha256=hashlib.sha256(b"").hexdigest(),
+        source_snapshot_sha256="85f36d1c03402f719fd277fe48f967d5066e4ff84140e69efca63fed4d9668bb",
+    )
+    for key in ("task", "native_executed", "solver_executed", "reader", "sources", "totals", "baseline_sha256_lf"):
+        assert latest[key] == fresh[key]
+    current = latest["modules_sha256_lf"]
+    assert current.keys() == new.keys()
+    assert [k for k in new if new[k] != current[k]] == latest["changed_sources"] == ["entity_query.py"]
+    for name, token in current.items():
         assert digest(ROOT / "src/ls_prepost_mcp" / name) == token
     historical = {uid for row in DATA["cases"] for uid in row["jobs"].values()}
     historical.update(uid for row in DATA["cases"] for uid in row.get("q03", {}).get("jobs", {}).values())
@@ -170,6 +188,17 @@ def test_target_tools_replay_is_disjoint_and_preserves_result_rows_and_fields():
                 assert len(uid) == 32 and bytes.fromhex(uid).hex() == uid and uid not in seen
                 seen.add(uid)
     assert len(seen) == 52 and seen.isdisjoint(historical)
+    historical.update(seen)
+    assert len(historical) == latest["history_unique_jobs"] == 260
+    jobs = set()
+    for row, prior in zip(latest["cases"], fresh["cases"], strict=True):
+        assert row == dict(prior, runs=row["runs"]) and set(row["runs"]) == {"full", "compact"}
+        for profile, run in row["runs"].items():
+            assert run.keys() == prior["runs"][profile].keys()
+            for uid in run.values():
+                assert len(uid) == 32 and bytes.fromhex(uid).hex() == uid and uid not in jobs
+                jobs.add(uid)
+    assert len(jobs) == 52 and jobs.isdisjoint(historical)
 
 
 def test_actual_query_examples_and_q03_counts():

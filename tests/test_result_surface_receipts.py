@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 from ls_prepost_mcp.core.contracts import Selector
+from tests.g03_part_scope_checks import check_pairs
 
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
@@ -42,8 +43,9 @@ def test_paired_queries_bind_three_public_sources_and_same_result_geometry():
     previous = BEFORE["modules_sha256_lf"]
     assert modules.keys() == previous.keys()
     assert {k for k in modules if modules[k] != previous[k]} == {"src/ls_prepost_mcp/entity_query.py"}
+    surfaces, _ = check_pairs("surface")
     for name, binding in modules.items():
-        assert binding == digest(ROOT / name)
+        assert surfaces["modules_sha256_lf"][name] == digest(ROOT / name)
         if name.startswith("src/"):
             assert previous[name] == replay["modules_sha256_lf"][Path(name).name]
             assert binding == endpoint["modules_sha256_lf"][Path(name).name]

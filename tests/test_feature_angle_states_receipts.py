@@ -5,6 +5,8 @@ import json
 import re
 from pathlib import Path
 
+from tests.g03_part_scope_checks import check_pairs
+
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
 OBS = EV / "g03-feature-angle-states/observations.json"
@@ -45,8 +47,11 @@ def test_same_three_result_families_and_measured_code():
     modules, old = DATA["modules_sha256_lf"], BEFORE["modules_sha256_lf"]
     assert modules.keys() == old.keys()
     assert {k for k in modules if modules[k] != old[k]} == {"src/ls_prepost_mcp/entity_query.py"}
+    states, new_state_jobs = check_pairs("states")
+    surfaces, new_surface_jobs = check_pairs("surface")
+    assert states["sources"] == surfaces["sources"] == DATA["sources"]
     for path, sha in DATA["modules_sha256_lf"].items():
-        assert digest(ROOT / path) == sha
+        assert states["modules_sha256_lf"][path] == digest(ROOT / path)
         if path in prior["modules_sha256_lf"]:
             assert prior["modules_sha256_lf"][path] == old[path]
             assert current["modules_sha256_lf"][path] == sha
@@ -57,6 +62,8 @@ def test_same_three_result_families_and_measured_code():
     jobs = [uid for doc in (prior, current, BEFORE, DATA) for case in doc["cases"]
             for profile in case["runs"].values() for uid in profile.values()]
     assert len(set(jobs)) == len(jobs) == 2 * (62 + 56)
+    assert new_surface_jobs.isdisjoint(new_state_jobs)
+    assert (new_state_jobs | new_surface_jobs).isdisjoint(jobs)
 
 
 def test_dual_profile_histories_and_part_fields_remain_bound_to_deformed_ids():
