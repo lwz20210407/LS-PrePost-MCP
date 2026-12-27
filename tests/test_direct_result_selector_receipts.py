@@ -53,7 +53,22 @@ def test_selector_handoff_binds_readers_and_real_stdio_methods():
     assert {name for name in before if before[name] != after[name]} == {
         "src/ls_prepost_mcp/entity_query.py", "src/ls_prepost_mcp/model_target_tools.py",
     }
-    for name, token in after.items():
+    latest_path = PATH.with_name("observations-49b.json")
+    assert digest(latest_path) == "03d499f08a558ba4570d8232903ff0fe7a1511f4c4306bcba1aaf6c597beadf8"
+    latest = json.loads(latest_path.read_bytes())
+    assert latest["head"] == "e2d2d955d80acf9cccbd96d9871aa30ef209c9cc"
+    assert latest["tree"] == "576dbf519536ddabd1978c8104509c5c2a1095e9"
+    assert latest["snapshot"] == "161e6cceee604cae07299cf59851a2c5bffb7addd3d077eb8d6e87eafa89b5a8"
+    assert latest["source_file_count"] == 1240
+    assert latest.keys() == measured.keys()
+    assert all(latest[k] == measured[k] for k in measured.keys() - changed)
+    assert latest["probe_sha256_lf"] == measured["probe_sha256_lf"]
+    live = latest["sources_lf"]
+    assert live.keys() == after.keys()
+    assert {name for name in after if after[name] != live[name]} == {
+        "src/ls_prepost_mcp/domain/model/selectors.py",
+    }
+    for name, token in live.items():
         assert digest(ROOT / name) == token
 
 
@@ -120,7 +135,19 @@ def test_scalar_csv_bitwise_counterexample_is_preserved_with_both_artifacts():
 
 def test_current_handoff_keeps_the_same_selectors_fields_histories_and_failures():
     current = json.loads(PATH.with_name("observations-45.json").read_bytes())
-    old = {(x["profile"], x["tag"]): x for x in DATA["rows"]}
+    _compare_handoffs(DATA, current)
+
+
+def test_pid_selector_change_preserves_the_two_profile_results_and_no_job_rejections():
+    recent = json.loads(PATH.with_name("observations-45.json").read_bytes())
+    current = json.loads(PATH.with_name("observations-49b.json").read_bytes())
+    archived, jobs = _compare_handoffs(recent, current)
+    first = {x["job"] for row in DATA["rows"] for x in row["entries"].values() if x["job"]}
+    assert len(first) == 46 and first.isdisjoint(jobs | archived)
+
+
+def _compare_handoffs(previous, current):
+    old = {(x["profile"], x["tag"]): x for x in previous["rows"]}
     new = {(x["profile"], x["tag"]): x for x in current["rows"]}
     assert old.keys() == new.keys() and len(new) == len(current["rows"]) == 12
     archived, jobs = set(), set()
@@ -140,3 +167,4 @@ def test_current_handoff_keeps_the_same_selectors_fields_histories_and_failures(
             jobs.add(entry["job"])
             archived.add(prior["job"])
     assert len(jobs) == len(archived) == 46 and jobs.isdisjoint(archived)
+    return archived, jobs
