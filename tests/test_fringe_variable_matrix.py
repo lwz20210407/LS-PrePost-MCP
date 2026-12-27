@@ -1,0 +1,170 @@
+"""Bind the compact MCP calls to the exact input families and the printed native scales."""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from decimal import Decimal
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EVIDENCE = ROOT / "docs/decisions/evidence"
+PATH = EVIDENCE / "q02-variable-matrix/observations.json"
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def load():
+    assert sha(PATH) == "58e518b53f24bbd280e182ded3ef13123da45f1d6e8381c2c5aa9479fdfe88d8"
+    return json.loads(PATH.read_bytes())
+
+
+def check_print(label, expected, digits):
+    if expected.is_zero():
+        assert Decimal(label).is_zero()
+    else:
+        step = Decimal(1).scaleb(expected.adjusted() + 1 - digits)
+        assert abs(Decimal(label) - expected) <= step / 2
+
+
+def verify(row, families):
+    args = row["arguments"]
+    assert row["family_sha256"] == families[row["source"]]["family_sha256"]
+    assert row["status"] == "succeeded" and row["version"] == "4.13.0.1"
+    assert row["state"] == args["state"] and row["rows"] > 0 and row["colored_pixels"] > 0
+    assert row["backend"] == "lsprepost" and args["averaging"] == "none"
+    assert args["view"] == "isometric" and args["units"] == args["time_units"] == "as_stored"
+    assert row["titles"]["quantity"] == args["quantity"]
+    assert row["titles"]["result_label_kind"] == "native" and row["titles"]["result_name"]
+    if row["titles"]["source"]:
+        assert row["titles"]["status"] == "named"
+        assert row["titles"]["observed"] == row["titles"]["source"]
+    else:
+        assert row["titles"]["status"] == "empty_source_placeholder" and row["titles"]["observed"] is None
+    for key in ("manifest", "program", "commands", "process", "engine", "source_table", "native", "png", "values"):
+        assert re.fullmatch("[a-f0-9]{64}", row[key + "_sha256"])
+    assert row["time_digits"] in (5, 6)
+    check_print(row["image_time"], Decimal(str(row["time"])), row["time_digits"])
+    low, high = (Decimal(str(row["field_" + k])) for k in ("min", "max"))
+    assert low < high and len(row["ticks"]) == 11
+    for label, value in (("min", low), ("max", high)):
+        assert row[label + "_id"] in row[label + "_at"]
+        check_print(row[label + "_display"], value, 6)
+    for index, tick in enumerate(row["ticks"]):
+        check_print(tick, ((10 - index) * high + index * low) / 10, 4)
+    for key in ("max_abs_native", "max_abs_table"):
+        assert 0 <= row[key] <= 1.000002e-6 * max(abs(float(low)), abs(float(high)))
+
+
+def test_compact_mcp_uses_the_same_families_and_independent_jobs():
+    data = load()
+    source = data["source"]
+    assert source["head"] == "65c6664aa31bd18ea0d82a476e1b49158b7da6cd"
+    assert source["tree"] == "6361b011f11d0a5d4bbb301c132638fed6a5238c"
+    assert source["snapshot"] == "4fe13d201ff17c7627394d750de59fbe4b58796e8fdab86a9abd84b515731937"
+    assert not source["candidate"] and len(source["pins"]) == 36
+    for path, checksum in source["pins"].items():
+        assert sha(ROOT / path) == checksum
+    families = json.loads((EVIDENCE / "q02-fringe-display/titles.json").read_bytes())["sources"]
+    assert set(data["sources"]) == {"bolt", "ansys-solid", "uqpy", "solid-int"}
+    for name, family in data["sources"].items():
+        assert family == families[name]
+    assert data["profile"] == "compact" and data["profile_hashes"]["version"] == "4.13.0.1"
+    jobs = []
+    for section in ("matrix", "material_cases"):
+        for key, row in data[section].items():
+            if key == "solid-thickness":
+                assert section == "matrix"
+                continue
+            verify(row, families)
+            jobs.extend((row["job"], row["jobs"]["render"]))
+    assert all(re.fullmatch("[a-f0-9]{32}", job) for job in jobs)
+    assert len(set(jobs)) == len(jobs) == 46
+    old = {item["render"] for item in data["comparison"].values() if "render" in item}
+    assert len(old) == 21 and old.isdisjoint(jobs)
+
+
+def test_matrix_covers_stored_fields_and_preserves_the_solid_thickness_refusal():
+    data = load()
+    rows = data["matrix"]
+    fields = {
+        "stress_x", "stress_y", "stress_z", "stress_xy", "stress_yz", "stress_zx", "von_mises",
+        "effective_plastic_strain", "disp_z", "velo_z", "thickness",
+    }
+    assert set(rows) == {mesh + "-" + q for mesh in ("solid", "shell") for q in fields}
+    assert sum(row.get("rows", 0) for row in rows.values()) == 5563
+    for key, row in rows.items():
+        mesh, quantity = key.split("-", 1)
+        args = row["arguments"]
+        assert args["quantity"] == quantity
+        if quantity in ("disp_z", "velo_z"):
+            assert args["family"] == "node" and row["source"] == "solid-int" and args["state"] == 22
+            assert (args["part_id"], row["rows"]) == ((1000, 30) if mesh == "solid" else (3000, 15))
+            continue
+        assert args["family"] == mesh
+        if key == "solid-thickness":
+            assert row["source"] == "solid-int" and args["part_id"] == 1000
+            assert row["status"] == "unsupported_no_job" and not row["physical_channel"]
+            assert row["reason"] == "Quantity and entity family disagree"
+            assert {"job", "jobs", "png_sha256", "rows"}.isdisjoint(row)
+        elif key == "shell-thickness":
+            assert row["source"] == "bolt" and args["part_id"] == 20
+            assert args["state"] == 102 and row["field_min"] > 0 and row["rows"] == 556
+        elif mesh == "solid":
+            assert row["source"] == "ansys-solid" and row["rows"] == 548 and row["state"] == 22
+        elif quantity == "effective_plastic_strain":
+            assert row["source"] == "solid-int" and args["part_id"] == 3000 and row["rows"] == 8
+            assert args["layer"] == "mid" and args["stored_point"] == 1
+        else:
+            assert row["source"] == "uqpy" and row["rows"] == 75 and row["state"] == 40
+            assert args["layer"] == "mid" and args["stored_point"] == "auto" and row["point"] == 1
+
+
+def test_original_render_records_are_distinct_from_current_measurements():
+    data = load()
+    assert set(data["comparison"]) == set(data["matrix"])
+    for key, old in data["comparison"].items():
+        if key == "solid-thickness":
+            assert not old["available"]
+            continue
+        path = ROOT / old["file"]
+        assert sha(path) == old["sha256_lf"]
+        field, index = old["pointer"][1:].split("/")
+        record = json.loads(path.read_bytes())[field][int(index)]
+        row = data["matrix"][key]
+        assert old["input"] == {"source": row["source"], "arguments": row["arguments"]}
+        assert row["time"] == old["time"] and row["rows"] == old["native_rows"]
+        for bound in ("min", "max"):
+            assert row["field_" + bound] == old[bound]
+        assert record["jobs"]["render"] == old["render"]
+        assert record["family_sha256"] == row["family_sha256"]
+        hashes = record.get("hashes", record.get("sha256"))
+        native = "native.txt" if row["arguments"]["family"] == "node" else "native.csv"
+        assert hashes[native] == old["data_sha256"] and hashes["fringe.png"] == old["png_sha256"]
+
+
+def test_plastic_strain_is_backed_by_positive_material_cases():
+    data = load()
+    counterexample = data["matrix"]["solid-effective_plastic_strain"]
+    assert counterexample["negative_stored"] == 542 and counterexample["field_min"] < 0
+    proof = data["material"]
+    assert proof["keyword_sha256"] == "bf4a1d170c679d151964725e5e9433b225dc65b40bd74cb13d54b521bb0a5359"
+    assert proof["nodes"] == 2126 and proof["coordinates"] == 6378 and proof["blank_coordinates_checked_zero"] == 8
+    assert set(data["material_cases"]) == {"solid-effective_plastic_strain", "shell-effective_plastic_strain"}
+    for mesh, pid, cells, nodes_per_cell, nonzero in [("solid", 10, 784, 8, 744), ("shell", 20, 556, 4, 535)]:
+        row = data["material_cases"][mesh + "-effective_plastic_strain"]
+        part = proof["parts"][mesh]
+        assert row["source"] == "bolt" and row["arguments"]["family"] == mesh and row["state"] == 102
+        assert part["part"] == part["material_id"] == row["arguments"]["part_id"] == pid
+        assert part["section"] == "*SECTION_" + mesh.upper() and part["material"] == "*MAT_PLASTIC_KINEMATIC"
+        assert part["elements"] == row["rows"] == cells and part["ordered_corners"] == cells * nodes_per_cell
+        assert part["positions"] == 102 * cells and part["nonzero_last"] == nonzero
+        assert part["first_max"] == part["minimum_step"] == part["decreases"] == row["negative_stored"] == 0
+        assert row["field_min"] == part["last_min"] == 0 and row["field_max"] == part["last_max"] > 0
+    assert data["material_cases"]["shell-effective_plastic_strain"]["arguments"]["layer"] == "mid"
+    layer = json.loads((EVIDENCE / "q02-shell-layer/verified-d14.json").read_bytes())
+    assert data["layer"] in layer["layer_selection"]
+    assert data["layer"]["selector"] == "mid" and data["layer"]["point"] == 1
+    assert data["layer"]["version"] == "4.13.0.1" and data["layer"]["max_abs"] == 0
