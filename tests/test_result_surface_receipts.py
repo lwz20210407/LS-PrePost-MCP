@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
 OLD = EV / "g03-selector-states"
 NEW = EV / "g03-result-surface"
-DATA = json.loads((NEW / "observations.json").read_bytes())
+BEFORE = json.loads((NEW / "observations.json").read_bytes())
+CURRENT = EV / "g03-endpoint-replay/surface.json"
+DATA = json.loads(CURRENT.read_bytes())
 
 
 def digest(file):
@@ -20,7 +22,14 @@ def digest(file):
 
 def test_paired_queries_bind_three_public_sources_and_same_result_geometry():
     assert digest(NEW / "observations.json") == "f5d0920750ce593c5305b8a280cd5525e20e5e700ddccf2cccee48bbbc9734fa"
-    assert DATA["tree"] == "5423e1bcb0a65f936ce89e823dd099b25649ede7"
+    assert BEFORE["tree"] == "5423e1bcb0a65f936ce89e823dd099b25649ede7"
+    assert digest(CURRENT) == "38e1c90cc30320af776a192a02a161b25a2655d020e33a31db136623d8fcd4c1"
+    assert DATA["tree"] == "58a21f29a4443780a7f45c0491c5b4fffa0f8284"
+    assert DATA["measured_source"] == dict(
+        actual_git_head="fa0ee614dfb3688d7dcf522dc1dac0d32428ed07",
+        source_snapshot_sha256="4cdaefd242b3f3c89e2182171d1cad866cc53d01d8a20284e910c633cf84dee9",
+        git_diff_sha256=hashlib.sha256(b"").hexdigest(), working_tree_dirty=False,
+    )
     assert DATA["task"] == "G03" and DATA["schema"] == 1 and DATA["native_executed"] is False
     assert DATA["source_manifest_sha256_lf"] == digest(OLD / "source-check.json")
     assert DATA["historical_data_sha256_lf"] == digest(OLD / "evidence.json")
@@ -28,10 +37,32 @@ def test_paired_queries_bind_three_public_sources_and_same_result_geometry():
     assert DATA["sources"] == original["sources"] and len(DATA["sources"]) == 3
     assert DATA["mismatches"] == original["mismatches"] and len(DATA["mismatches"]) == 2
     replay = json.loads((NEW / "geometry-replay.json").read_bytes())
-    for name, binding in DATA["modules_sha256_lf"].items():
+    endpoint = json.loads((EV / "g04-endpoint-replay/geometry-replay.json").read_bytes())
+    modules = DATA["modules_sha256_lf"]
+    previous = BEFORE["modules_sha256_lf"]
+    assert modules.keys() == previous.keys()
+    assert {k for k in modules if modules[k] != previous[k]} == {"src/ls_prepost_mcp/entity_query.py"}
+    for name, binding in modules.items():
         assert binding == digest(ROOT / name)
         if name.startswith("src/"):
-            assert binding == replay["modules_sha256_lf"][Path(name).name]
+            assert previous[name] == replay["modules_sha256_lf"][Path(name).name]
+            assert binding == endpoint["modules_sha256_lf"][Path(name).name]
+
+
+def test_endpoint_ownership_removes_only_the_warning_for_supported_keyword_nodes():
+    for key in set(BEFORE) - {"modules_sha256_lf", "tree", "measured_source", "cases"}:
+        assert DATA[key] == BEFORE[key]
+    old_jobs, new_jobs = set(), set()
+    for prior, row in zip(BEFORE["cases"], DATA["cases"], strict=True):
+        beams = {"Bolt_B_Explicit": 70, "PILLARS": 4, "HAT": 0}[prior["case"]]
+        assert prior["warnings"]["keyword"] == ["Ownership/bounds omit unsupported element connectivity"]
+        expected = dict(prior["warnings"], keyword=[] if beams else prior["warnings"]["keyword"])
+        status = dict(keyword="succeeded" if beams else "partial", reference="partial", deformed="partial")
+        assert row == dict(prior, beams=beams, warnings=expected, identification_status=status, runs=row["runs"])
+        for profile in ("full", "compact"):
+            old_jobs.update(prior["runs"][profile].values())
+            new_jobs.update(row["runs"][profile].values())
+    assert len(old_jobs) == len(new_jobs) == 62 and old_jobs.isdisjoint(new_jobs)
 
 
 def test_node_selection_pairs_recheck_original_members_and_skip_empty_histories():
@@ -55,7 +86,8 @@ def test_node_selection_pairs_recheck_original_members_and_skip_empty_histories(
         else:
             assert row["node_sets"] == [] and row["result_predicate"] == expected["predicate"]
         assert set(row["warnings"]) == {"keyword", "reference", "deformed"}
-        assert all(row["warnings"].values())
+        assert row["warnings"]["reference"] and row["warnings"]["deformed"]
+        assert bool(row["warnings"]["keyword"]) == (tag == "hat")
         assert row["samples"] == len(current) * row["state_count"]
         if tag == "box":
             assert state == 102 and reference == [100284] and not current and row["csv_sha256"] is None
