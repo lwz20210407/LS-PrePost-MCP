@@ -12,7 +12,7 @@ HISTORY = json.loads(ORIGINAL.read_bytes())
 FILE = EVIDENCE / "q06-native-binout-refresh/observations.json"
 DATA = json.loads(FILE.read_bytes())
 RUNS = DATA["runs"]
-ACTIVE = json.loads(FILE.with_name("binary-34b.json").read_bytes())
+ACTIVE = json.loads(FILE.with_name("binary-35b.json").read_bytes())
 
 
 def digest(path):
@@ -158,3 +158,31 @@ def test_binary_current_host_routing_and_native_owners_are_bound():
         assert digest(ROOT / "src/ls_prepost_mcp" / path) == expected
     assert ACTIVE["sources"] == DATA["sources"]
     assert ACTIVE["prior"] == DATA["prior"]
+
+
+def test_binary_35b_retains_every_verified_column_and_every_typed_refusal():
+    path = FILE.with_name("binary-35b.json")
+    assert digest(path) == "7e665e4a4edb394689add185982b02f49a9f33a794d396933de12d5f8ac1ac2d"
+    assert digest(FILE.with_name("recheck-35b.md")) == "2e1f4bc35950862c68e19168198f98b1b89d7bbb5767f6f81babae4832ccf556"
+    fresh = json.loads(path.read_bytes())
+    previous = FILE.with_name("binary-34b.json")
+    assert digest(previous) == fresh["predecessor_sha256_lf"] == "306b861559e893417da9ad41e4040f06463d56539067de99084dc685081bbd45"
+    old = json.loads(previous.read_bytes())
+    assert fresh["head"] == "65c6664aa31bd18ea0d82a476e1b49158b7da6cd" and fresh["tree"] == "6361b011f11d0a5d4bbb301c132638fed6a5238c"
+    assert fresh["source_snapshot_sha256"] == "4fe13d201ff17c7627394d750de59fbe4b58796e8fdab86a9abd84b515731937" and fresh["source_count"] == 1188
+    assert fresh["captured_controls"] is False and fresh["sources"] == old["sources"]
+    prior_modules, current_modules = old["modules_sha256_lf"], fresh["modules_sha256_lf"]
+    assert prior_modules.keys() == current_modules.keys()
+    assert {f for f, v in prior_modules.items() if current_modules[f] != v} == {"domain/results/mpp_shards.py"}
+    ids, engines = [], []
+    for prior, current in zip(old["runs"], fresh["runs"], strict=True):
+        for key in ("version", "exe_sha256", "file_version", "profile"):
+            assert prior[key] == current[key]
+        for a, b in zip(prior["observations"], current["observations"], strict=True):
+            assert a.keys() == b.keys()
+            for field in a.keys() - {"engine_sha256", "call_id", "native_id", "script_sha256"}:
+                assert a[field] == b[field]
+            for row in (a, b):
+                ids.extend((row["call_id"], row["native_id"]))
+                engines.append(row["engine_sha256"])
+    assert len(ids) == len(set(ids)) == 300 and len(engines) == len(set(engines)) == 150
