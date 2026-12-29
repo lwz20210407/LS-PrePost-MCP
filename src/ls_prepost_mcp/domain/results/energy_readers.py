@@ -109,16 +109,13 @@ def read_ascii_glstat(path):
 
 
 def read_ascii_matsum(path):
-    """Read each material record including its HG continuation lines, skipping legends."""
+    """Reject damaged records before a continuation can attach to the preceding part."""
+    # Titles may be encoded in a local code page. Validate the data records separately.
     return _matsum_records(_lines(path))
 
 
 def read_ascii_matsum_details(path, *, max_record_chars=None, max_bytes=None):
-    """Expose raw block/field identity for Q06; keep Q12's nullable wrapper unchanged.
-
-    The material-record parsing and numeric conversion are shared. Observations
-    about empty blocks, legends and lexical identity do not impose a Q12 policy.
-    """
+    """Collect block identities and parser diagnostics for Q06."""
     details = {"blocks": [], "source_column_names": {"time": [], "id": []}, "issues": []}
     details["parts"] = _matsum_records(_lines(path, errors="strict", max_record_chars=max_record_chars,
                                              max_bytes=max_bytes), details)
@@ -130,7 +127,9 @@ def _matsum_records(lines, details=None):
     block = None
 
     def issue(message):
-        if details is not None and len(details["issues"]) < 16:
+        if details is None:
+            raise EnergyBalanceError(message)
+        if len(details["issues"]) < 16:
             details["issues"].append(message)
 
     def label(key, value):
@@ -143,11 +142,10 @@ def _matsum_records(lines, details=None):
                     names.append(value)
 
     def numeric_token(key, token, value):
-        if details is not None:
-            if not re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eEdD][+-]?\d+)?", token):
-                issue(f"Invalid MATSUM numeric token for {key}")
-            elif value == 0 and re.search("[1-9]", re.split("[eEdD]", token)[0]):
-                issue(f"MATSUM numeric token underflows float64 for {key}")
+        if not re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eEdD][+-]?\d+)?", token):
+            issue(f"Invalid MATSUM numeric token for {key}")
+        elif value == 0 and re.search("[1-9]", re.split("[eEdD]", token)[0]):
+            issue(f"MATSUM numeric token underflows float64 for {key}")
 
     def strict_record(line):
         """Validate complete assignment identities without changing the legacy numeric loop."""
@@ -214,8 +212,7 @@ def _matsum_records(lines, details=None):
             continue
         if legend:
             continue
-        if details is not None:
-            strict_record(line)
+        strict_record(line)
         tm = re.match(r"\s*(time)\s*=\s*(\S+)", line, re.I)
         if tm:
             time, current = _number(tm[2], "matsum time"), None

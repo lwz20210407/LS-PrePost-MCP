@@ -114,16 +114,20 @@ class EnergyTools:
                     else:
                         raise ValueError("ASCII MATSUM companion not supplied or present")
                 except (ValueError, OSError, KeyError, IndexError) as error:
+                    if matsum_path is not None:
+                        raise ValueError(f"Cannot read explicitly requested MATSUM: {error}") from error
                     part_error = str(error) or type(error).__name__
             report = energy.calculate_energy_balance(data, parts, units, kinetic_ratio_limit,
                 hourglass_ratio_limit, residual_ratio_limit, sliding_ratio_limit, ratio_floor, relative_floor)
             summary = report["summary"]
+            incomplete_parts = (summary["parts_time_monotonic"] is False
+                                or summary["parts_overlap_global_time"] is False)
             summary.update(backend=reader_backend() if kind == "binout" else "lsdyna-ascii",
                            input_format=kind, time_units=time_units, input_identities=list(identities.values()),
                            input_identity_policy="full SHA256" if native_check else "SHA256 up to 64 MiB; size/mtime otherwise",
                            parts_time_axis="stored MATSUM times; no interpolation to GLSTAT",
                            part_status=("not_requested" if not include_parts else "unavailable" if part_error
-                                        else "incomplete" if summary["parts_time_monotonic"] is False else "read"))
+                                        else "incomplete" if incomplete_parts else "read"))
             if any(not identity.get("sha256") for identity in identities.values()):
                 summary["warnings"].append("Large source identities use size/mtime, not full content hashes")
             if part_error:
@@ -160,7 +164,7 @@ class EnergyTools:
             atomic_json(directory / "summary.json", summary)
             artifacts.append(check_artifact(directory / "summary.json", "json"))
             incomplete = (summary["verdict"] == "incomplete" or part_error is not None
-                          or not summary["time_monotonic"] or summary["parts_time_monotonic"] is False)
+                          or not summary["time_monotonic"] or incomplete_parts)
             result = JobResult(operation="check_energy", status="partial" if incomplete else "succeeded",
                 backend=summary["backend"], job_id=manifest["job_id"], data=summary,
                 warnings=summary["warnings"], checks=native_checks + [CheckResult(name=name, status=check["status"], required=False)
