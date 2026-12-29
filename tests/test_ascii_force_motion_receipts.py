@@ -5,6 +5,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.server_policy_evidence import assert_server_extension
+
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence/q06-honeycomb-ascii"
 
@@ -83,7 +85,11 @@ def test_honeycomb_current_stdio_routing_keeps_every_real_row_and_column():
             path = new["actual_git_revision"] + ":" + name
             blob = subprocess.check_output(["git", "show", path], cwd=ROOT)
             assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == identity["sha256_lf"]
-        assert digest(ROOT / name) == bound[name]["sha256_lf"]
+        if name == "src/ls_prepost_mcp/server.py":
+            # Canonical extract_database avoids the legacy parser.
+            assert_server_extension(ROOT / name, bound[name]["sha256_lf"])
+        else:
+            assert digest(ROOT / name) == bound[name]["sha256_lf"]
     assert set(measured["profiles"]) == {"full", "compact"}
     for key in ("job_id", "manifest_sha256"):
         values = [item[key] for run in (old, new, measured) for group in run["profiles"].values() for item in group]

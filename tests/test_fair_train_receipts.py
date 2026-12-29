@@ -9,6 +9,7 @@ from pathlib import Path
 
 from examples.workflows import fair_train_data as source
 from examples.workflows.fair_train import OUTPUTS
+from tests.server_policy_evidence import assert_server_extension
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence/q07-fair-train"
@@ -67,7 +68,11 @@ def test_published_pre_peak_data_and_both_interfaces():
     assert len(captures) == len({x["job"] for x in captures}) == len({x["manifest_sha256"] for x in captures}) == 66
     assert len(set(historical["summaries_sha256"].values())) == 2
     for name, checksum in proof["source_sha256_lf"].items():
-        assert digest(ROOT / name) == checksum
+        if name == "src/ls_prepost_mcp/server.py":
+            # Canonical curve_ops avoids the legacy parser.
+            assert_server_extension(ROOT / name, checksum)
+        else:
+            assert digest(ROOT / name) == checksum
     rows = proof["specimens"]
     assert tuple(row["number"] for row in rows) == source.SPECIMENS
     assert sum(row["full_samples"] for row in rows) == 70571

@@ -71,3 +71,36 @@ def test_all_five_versions_and_distinct_sequential_checks():
     assert len(timings) == len(ids) == 42
     assert all(a < b for a, b in timings)
     assert all(first[1] <= second[0] for first, second in zip(timings, timings[1:]))
+
+
+def test_delivered_files_have_distinct_names_and_match_the_verified_geometry():
+    old = load()
+    raw = ARCHIVE.with_name("explicit-d62.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "7d452c192740c40508ff29736718fede7072da40ce716e497403b9ebbb1ed7fb"
+    current = json.loads(raw)
+    assert current["head"] == "426616d8770b2c9db0ccd2f9e13104891230b436"
+    assert current["snapshot"] == "fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7"
+    assert current["versions"] == old["versions"] and current["vectors"] == old["vectors"]
+    baseline = [r for r in old["observations"] if not r["workflow"]]
+    jobs = {p["job_id"] for row in old["observations"] for stage in row["stages"].values() for p in stage["passes"]}
+    timings = []
+    assert len(baseline) == len(current["observations"]) == 10
+    for row, previous in zip(current["observations"], baseline, strict=True):
+        assert row["separate_names"] and not row["workflow"]
+        for name in ("profile", "version", "source", "output", "move", "reported_max_error"):
+            assert row[name] == previous[name]
+        for step, count in (("before", 10), ("after", 0)):
+            stage = row["stages"][step]
+            assert stage["count"] == count
+            assert [p["program_sha256"] for p in stage["passes"]] == (PROGRAMS if count else PROGRAMS[:1])
+            for run in stage["passes"]:
+                assert run["job_id"] not in jobs and re.fullmatch("[0-9a-f]{32}", run["job_id"])
+                jobs.add(run["job_id"])
+                assert run["file_version"] == row["version"] and run["count"] == count
+                assert run["max_depth"] == (0.399997 if count else 0)
+                for name in ("manifest", "log_sha256", "commands"):
+                    assert re.fullmatch(r"[0-9a-f]{64}", run[name])
+                timings.append((datetime.fromisoformat(run["start"]), datetime.fromisoformat(run["end"])))
+    timings.sort()
+    assert len(jobs) == 72 and len(timings) == 30 and all(a < b for a, b in timings)
+    assert all(a[1] <= b[0] for a, b in zip(timings, timings[1:]))

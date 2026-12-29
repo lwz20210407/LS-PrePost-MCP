@@ -123,8 +123,7 @@ def _load_reference_replay(path, previous, original):
         "src/ls_prepost_mcp/server.py",
     }
     _sources(new["head"], measured)
-    for name, value in measured.items():
-        assert _digest((ROOT / name).read_bytes()) == value, name
+    _check_argument_replay(path.with_name("argument-replay.json"), new, previous, original)
 
     other = json.dumps([previous, original])
     ids, jobs, requests = set(), set(), set()
@@ -192,8 +191,7 @@ def _contact_transaction_replay(path, previous, original):
         "src/ls_prepost_mcp/server.py",
     }
     _sources(new["source"]["head"], measured)
-    for name, value in measured.items():
-        assert _digest((ROOT / name).read_bytes()) == value, name
+    _typed_contact_replay(path.with_name("typed-replay.json"), new, original, previous)
     details = path.with_name("transaction-checks.json").read_bytes()
     assert _digest(details) == "f7e3a3b769d1d35d6f4fddb6e2af2370c542cd6c29f4b7ebbc531384cad54e7a"
     summary = json.loads(details)
@@ -207,3 +205,85 @@ def _contact_transaction_replay(path, previous, original):
     for earlier in (original, previous):
         _check_calls(new, earlier, "runs", False, "manifest_sha256", "response_sha256", added_checks=True)
     assert len(new["cards"]) == 33 and len(new["errors"]) == 16
+
+
+def _typed_contact_replay(path, previous, first, second):
+    """Recreate each target with strict transform and selection handling in force."""
+    from tests import p06_p09_replay as audit
+
+    proof = audit.replay()
+    assert proof["old_five"] == _digest(path.with_name("transaction-replay.json").read_bytes())
+    raw = path.read_bytes()
+    assert _digest(raw) == proof["five"] == "fa095b73a98b8cc144a216d191d7b2eb021de39a3ddd7e38d91d8716773c5865"
+    latest = json.loads(raw)
+    assert latest.keys() == previous.keys()
+    assert {k for k in previous if previous[k] != latest[k]} == {"source", "completion_sha256", "runs"}
+    current = latest["source"]["files"]
+    assert latest["source"] == dict(head=audit.HEAD, tree=audit.TREE, snapshot=audit.SNAPSHOT,
+                                    count=1295, dirty=False, files=current)
+    prior = previous["source"]["files"]
+    assert current.keys() == prior.keys()
+    assert {k for k in prior if current[k] != prior[k]} == {
+        "src/ls_prepost_mcp/domain/model/geometry.py", "src/ls_prepost_mcp/domain/model/operations.py",
+        "src/ls_prepost_mcp/model_target_tools.py", "src/ls_prepost_mcp/server.py",
+    }
+    _sources(audit.HEAD, current)
+    for name, token in prior.items():
+        audit.assert_after_host(name, token)
+        assert _digest((ROOT / name).read_bytes()) == current[name], name
+    for earlier in (first, second, previous):
+        _check_calls(latest, earlier, "runs", False, "manifest_sha256", "response_sha256",
+                     added_checks=earlier is not previous)
+
+
+def _check_argument_replay(path, baseline, previous, original):
+    """Compare every call after argument validation with its recorded D58 counterpart."""
+    raw = path.read_bytes()
+    assert _digest(raw) == "3f3baf8de33758f09e60542697e6ab212e98156cfb6e5bb1b5fa493f76c4aebf"
+    current = json.loads(raw)
+    assert current["schema"] == 3 and current["source_count"] == 1295
+    assert current["head"] == "426616d8770b2c9db0ccd2f9e13104891230b436"
+    assert current["tree"] == "84fa9528b71db30271b98daa337c49fe61ac10dc"
+    assert current["snapshot"] == "fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7"
+    assert current.keys() == baseline.keys()
+    assert {k for k in current if current[k] != baseline[k]} == {
+        "schema", "head", "tree", "snapshot", "source_count", "source_files", "drivers",
+        "context_sha256", "completion_sha256", "profiles",
+    }
+    measured = current["source_files"]
+    assert measured.keys() == baseline["source_files"].keys()
+    assert {k for k in measured if measured[k] != baseline["source_files"][k]} == {
+        "src/ls_prepost_mcp/domain/model/operations.py",
+        "src/ls_prepost_mcp/model_target_tools.py",
+        "src/ls_prepost_mcp/server.py",
+    }
+    _sources(current["head"], measured)
+    for name, value in measured.items():
+        assert _digest((ROOT / name).read_bytes()) == value, name
+
+    history = json.dumps([original, previous, baseline])
+    requests, ids, jobs = set(), set(), set()
+    assert current["profiles"].keys() == baseline["profiles"].keys()
+    for profile, run in current["profiles"].items():
+        prior = baseline["profiles"][profile]
+        assert {**run, "summary_sha256": prior["summary_sha256"], "calls": prior["calls"]} == prior
+        assert run["summary_sha256"] != prior["summary_sha256"]
+        assert run["calls"].keys() == prior["calls"].keys()
+        for key, item in run["calls"].items():
+            old = prior["calls"][key]
+            assert old.keys() == item.keys()
+            changed = {"request_sha256"}
+            if key not in ("input", "readback"):
+                changed.add("reply_sha256")
+            if "job_id" in old:
+                changed.update(("job_id", "job_sha256"))
+                assert re.fullmatch("[0-9a-f]{32}", item["job_id"])
+                assert re.fullmatch("[0-9a-f]{64}", item["job_sha256"])
+                assert item["job_id"] not in history and item["job_sha256"] not in history
+                ids.add(item["job_id"])
+                jobs.add(item["job_sha256"])
+            assert {k for k in item if item[k] != old[k]} == changed
+            assert all(re.fullmatch("[0-9a-f]{64}", item[k]) for k in ("request_sha256", "reply_sha256"))
+            assert item["request_sha256"] not in history
+            requests.add(item["request_sha256"])
+    assert len(requests) == 38 and len(ids) == len(jobs) == 30

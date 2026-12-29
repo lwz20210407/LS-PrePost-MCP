@@ -2,6 +2,7 @@
 
 import hashlib
 import math
+import shutil
 import uuid
 from pathlib import Path
 
@@ -199,12 +200,23 @@ def correct(service, model, edit):
         _require(changed.operation == "mesh_ops" and changed.execution_accepted and changed.check_status == "passed",
                  "Candidate translation was not verified")
         artifact, = changed.artifacts
-        candidate = service._input(changed.data["main"])
-        _require(artifact.verification == "verified" and artifact.kind == "keyword" and Path(artifact.path) == candidate
-                 and candidate.is_relative_to(service.jobs.root / changed.job_id / "deck")
-                 and candidate.stat().st_nlink == 1, "Unexpected translated deck")
+        translated = service._input(changed.data["main"])
+        _require(artifact.verification == "verified" and artifact.kind == "keyword" and Path(artifact.path) == translated
+                 and translated.is_relative_to(service.jobs.root / changed.job_id / "deck")
+                 and translated.stat().st_nlink == 1, "Unexpected translated deck")
+        child = fingerprint(translated)
+        _require(child["sha256"] == artifact.sha256 and child["size"] == artifact.size_bytes,
+                 "Translated deck no longer matches the edit job")
+        # mesh_ops preserves the input basename. Leave that child job and its
+        # manifest intact, and inspect the actual after.k returned to the caller.
+        candidate = directory / "after.k"
+        with translated.open("rb") as stream, candidate.open("xb") as out:
+            shutil.copyfileobj(stream, out)
+        _require(candidate.resolve(strict=True) == candidate and candidate.stat().st_nlink == 1,
+                 "Expected an independent post-correction deck")
         updated, target, contact, after_topology, coords = _read(service, candidate, part)
         _require(target == recipe and sides == contact and updated["sha256"] == artifact.sha256
+                 and updated["size"] == artifact.size_bytes
                  and all(np.array_equal(a, b) for a, b in zip(topology, after_topology, strict=True)),
                  "Contact identity or connectivity changed")
         _require(np.any(coords[mask] != xyz[mask], axis=1).all(),
@@ -214,6 +226,10 @@ def correct(service, model, edit):
                  "Candidate coordinates differ from the requested rigid translation")
         after = _inspect(service, candidate, updated, recipe, sides, native, directory / "after.json")
         verify_originals()
+        _require(fingerprint(translated) == child and translated.resolve(strict=True) == translated
+                 and translated.stat().st_nlink == 1 and fingerprint(candidate) == updated
+                 and candidate.resolve(strict=True) == candidate and candidate.stat().st_nlink == 1,
+                 "Translated deck or post-correction output changed")
         if native:
             jobs = before["native_jobs"] + after["native_jobs"]
             _require(len(set(jobs)) == len(jobs) and before["file_version"] == after["file_version"],
@@ -223,9 +239,12 @@ def correct(service, model, edit):
                     max_coordinate_error=error, remaining_penetration=not clear)
         backup_file = Artifact(path=str(backup), kind="keyword", sha256=saved["sha256"],
                                size_bytes=saved["size"], verification="verified", metadata=dict(role="before"))
+        after_file = Artifact(path=str(candidate), kind="keyword", sha256=updated["sha256"],
+                              size_bytes=updated["size"], verification="verified",
+                              metadata={**artifact.metadata, "role": "after"})
         result = JobResult(operation="mesh_ops", status="succeeded", job_id=job_id, data=info,
                            backend="keyword-engine+lsprepost" if native else "keyword-engine",
-                           artifacts=(backup_file, artifact), checks=(
+                           artifacts=(backup_file, after_file), checks=(
                                CheckResult(name="source_and_backup", status="passed"),
                                CheckResult(name="rigid_translation", status="passed"),
                                CheckResult(name="initial_penetrations", status="passed" if clear else "failed",

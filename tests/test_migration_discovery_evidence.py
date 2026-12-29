@@ -21,7 +21,8 @@ MESH = ROOT / "docs/decisions/evidence/i08-compact-mesh-discovery/evidence.json"
 CONTACT_FIELD = ROOT / "docs/decisions/evidence/i08-contact-field-discovery/evidence.json"
 PID = ROOT / "docs/decisions/evidence/i08-pid-discovery/evidence.json"
 QUALITY = ROOT / "docs/decisions/evidence/i08-quality-discovery/evidence.json"
-CURRENT = ROOT / "docs/decisions/evidence/i08-erosion-discovery/evidence.json"
+EROSION = ROOT / "docs/decisions/evidence/i08-erosion-discovery/evidence.json"
+CURRENT = ROOT / "docs/decisions/evidence/i08-contact-guidance/evidence.json"
 RESULT_SOURCES = {"src/ls_prepost_mcp/" + name for name in (
     "field_metrics_tools.py", "history_tools.py", "result_selector.py", "post_tools.py", "automation/sweeps.py"
 )}
@@ -252,23 +253,25 @@ def test_automation_movie_commit_added_three_and_preserved_every_prior_declarati
 
 @pytest.mark.parametrize(
     "path", [AUTOMATION, RECORDED, VELOCITY, SELECTOR, STRICT, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW,
-             MESH, CONTACT_FIELD, PID, QUALITY, CURRENT],
+             MESH, CONTACT_FIELD, PID, QUALITY, EROSION, CURRENT],
     ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery", "strict-discovery",
-         "result-selector", "recipe-sweep", "keyword-view", "compact-mesh", "contact-field", "pid", "quality", "erosion"],
+         "result-selector", "recipe-sweep", "keyword-view", "compact-mesh", "contact-field", "pid", "quality", "erosion", "contact-guidance"],
 )
 def test_captured_product_and_suite_bytes_are_bound_to_each_real_execution(path):
     data = json.loads(path.read_bytes())
-    sources = PRODUCTS | SCHEMA_SOURCES if path in (STRICT, SELECTOR, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, CURRENT) else PRODUCTS
-    if path in (STRICT, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, CURRENT):
+    sources = PRODUCTS | SCHEMA_SOURCES if path in (STRICT, SELECTOR, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, CURRENT) else PRODUCTS
+    if path in (STRICT, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, CURRENT):
         sources |= STRICT_SOURCES
-    if path in (RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, CURRENT):
+    if path in (RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, CURRENT):
         sources |= RESULT_SOURCES
-    if path in (KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, CURRENT):
+    if path in (KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, CURRENT):
         sources |= {"src/ls_prepost_mcp/view_tools.py"}
-    if path in (MESH, CONTACT_FIELD, PID, QUALITY, CURRENT):
+    if path in (MESH, CONTACT_FIELD, PID, QUALITY, EROSION, CURRENT):
         sources |= {"src/ls_prepost_mcp/automation/mesh_recipes.py"}
-    if path in (CONTACT_FIELD, PID, QUALITY, CURRENT):
+    if path in (CONTACT_FIELD, PID, QUALITY, EROSION, CURRENT):
         sources |= {"src/ls_prepost_mcp/automation/contact_recipes.py"}
+    if path == CURRENT:
+        sources |= {"src/ls_prepost_mcp/pre_tools.py"}
     assert {row["path"] for row in data["product_source_identity"]} == sources
     assert len(data["product_source_identity"]) == len(sources)
     assert len(data["test_source_identity"]) == 4
@@ -811,7 +814,7 @@ def test_quality_coverage_update_retains_the_pid_capture_and_wire_bytes():
 
 def test_contact_switches_update_keeps_stable_tool_signatures_and_previous_discovery():
     record, previous = _review_refresh(
-        CURRENT, QUALITY, "219f574da81a02d898365e0ee06747d342fe32849cdbcd305e78bd4639f2ee99"
+        EROSION, QUALITY, "219f574da81a02d898365e0ee06747d342fe32849cdbcd305e78bd4639f2ee99"
     )
     assert record["schema_version"] == 14
     assert record["actual_git_revision"] == "30f363f00baa08c38dd398f96190c5188e34c8d3"
@@ -820,3 +823,41 @@ def test_contact_switches_update_keeps_stable_tool_signatures_and_previous_disco
     assert history["changed_bound_sources"] == ["src/ls_prepost_mcp/automation/contact_recipes.py"]
     assert history["added_bindings"] == [] and history["wire_identical"] is True
     assert record["catalog"] == dict(previous["catalog"], relative_to=previous["actual_git_revision"])
+
+
+def test_contact_guidance_changes_five_summaries_and_preserves_the_parameter_tables():
+    record, previous = _review_refresh(
+        CURRENT, EROSION, "56844d5ba323dd9b2f6dc00195cad56a6bccf37c859abaf17f275c3077c70080"
+    )
+    assert record["schema_version"] == 15
+    assert record["actual_git_revision"] == "426616d8770b2c9db0ccd2f9e13104891230b436"
+    assert record["complete_source_files"] == 1295 and record["verified_archive_blobs"] == 3310
+    history = record["previous_evidence"]
+    assert history["changed_bound_sources"] == [
+        "src/ls_prepost_mcp/automation/recipes.py",
+        "src/ls_prepost_mcp/model_target_tools.py",
+        "src/ls_prepost_mcp/server.py",
+    ]
+    assert history["added_bindings"] == ["src/ls_prepost_mcp/pre_tools.py"]
+    assert history["wire_identical"] is False
+    now, old = record["catalog"], previous["catalog"]
+    assert now["relative_to"] == previous["actual_git_revision"]
+    assert now["prior_raw_sha256"] == old["raw_sha256"]
+    assert all(now["raw_sha256"][name] != old["raw_sha256"][name] for name in ("default", "full", "compact"))
+    assert {key for key in now if now[key] != old[key]} == {
+        "relative_to", "raw_sha256", "changed_descriptions", "differences",
+    }
+    assert now["changed_descriptions"] == [
+        "check_model", "create_entities", "find_recipe", "mesh_ops", "validate_model_references",
+    ]
+    delta, before = now["differences"], old["differences"]
+    assert delta["compact_summaries"] == now["changed_descriptions"]
+    assert delta["compact_method_resolutions"] == 10
+    assert {key for key in delta if delta[key] != before[key]} == {
+        "compact_summaries", "compact_method_resolutions", "description_sha256",
+    }
+    descriptions = delta["description_sha256"]
+    assert set(descriptions) == set(before["description_sha256"]) | {"validate_model_references"}
+    assert sorted(key for key in descriptions if descriptions[key] != before["description_sha256"].get(key)) == (
+        now["changed_descriptions"]
+    )

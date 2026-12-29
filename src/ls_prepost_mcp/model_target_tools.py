@@ -130,7 +130,10 @@ class ModelTargetTools:
                     include_mesh: bool = True, contact_geometry: dict | None = None,
                     native_contact: StrictBool = False, native_keyword_check: StrictBool = False,
                     native_include_snapshot: StrictBool = False) -> dict:
-        """P09: includes, parameters, dangling/duplicate references, exact coincident nodes (or
+        """Check mesh quality and references (P09) or add native_contact=true for a read-only
+        LS-PrePost Contact Check (P06). No automatic repair.
+
+        Check includes, parameters, dangling/duplicate references, exact coincident nodes (or
         within positive coincident_tolerance), element quality against the given thresholds,
         coordinate round-off, free-format field widths and short prescribed-motion curves.
         Execution succeeds when the check ran; findings are reported as checks, not as a failure,
@@ -257,8 +260,23 @@ class ModelTargetTools:
         return self._edit("edit_keywords", model, edits, None, allow_new_dangling)
 
     def create_entities(self, model: str, entities: list[dict]) -> dict:
-        """P04-P06, P12: sets (ids / select / selector), boundary conditions and loads (add_boundary with a
-        declared unit system), contacts (add_contact recipes), parts (add_part / set_part) and joints.
+        """Create sets, loads, contacts (add_contact), parts and joints on a keyword copy (P04-P06, P12).
+
+        Use ids, select or selector for sets, add_boundary with a declared unit system for
+        boundary conditions and loads, and add_part or set_part for parts.
+
+        For example, create one contact with
+        {"op":"add_contact","recipe":"automatic_surface_to_surface","a":{"part":2},
+        "b":{"part_set":7},"params":{"fs":0.15}}.
+        Side A (slave) and side B (master) are written in the supplied order. Use one of
+        {"part":2}, {"part_set":7}, {"segment_set":8}, {"shell_set":9} or {"parts":[2,3]}
+        per surface. Supply params.fs explicitly (0 is valid) except for tied contacts.
+        automatic_surface_to_surface and eroding_surface_to_surface use two surfaces.
+        For automatic_single_surface omit side B, omit segment_set and allow "all" as a.
+        For automatic_nodes_to_surface use node_set, nodes, part, part_set or parts for a,
+        and a surface for b. tied_surface_to_surface_offset uses two surfaces without friction.
+        Pass the bare family in recipe. For a pinned contact: recipe with units and a full
+        parameter schema, call find_recipe with the family and include_candidates=true.
 
         Node create_set also supports representation=generate with [begin,end] ranges,
         generate_increment with {begin,end,increment} rows, or add with child set_ids.
@@ -276,7 +294,10 @@ class ModelTargetTools:
         return self._edit("create_entities", model, entities, CREATE_OPS, False)
 
     def mesh_ops(self, model: str, operations: list[dict]) -> dict:
-        """P08: transform / copy / array / offset / renumber / merge duplicate nodes / delete /
+        """Edit mesh coordinates and connectivity (P08) or explicitly move one contact side using
+        correct_contact (P06). Supply native_contact=true inside correct_contact for native checks.
+
+        P08: transform / copy / array / offset / renumber / merge duplicate nodes / delete /
         reverse / unify normals / clean or quantize coordinates, on the deck text.
 
         P06: an isolated side A solid part can be moved with a single explicit operation

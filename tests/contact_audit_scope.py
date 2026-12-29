@@ -5,6 +5,8 @@ import json
 import subprocess
 from pathlib import Path
 
+from tests.p06_p09_replay import assert_after_host
+
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
 OBSERVATIONS = EV / "p06-p09-entry-scope/observations.json"
@@ -76,15 +78,15 @@ def contact_replay():
 
 def check_source(path, measured):
     """Bind each recorded module to its own historical and current source."""
-    current = sha(lf((ROOT / path).read_bytes()))
     proof = contact_replay()
     if path not in proof["changed"]:
-        assert measured == current, path
+        assert_after_host(path, measured)
         return
     update = proof["changed"][path]
     assert measured == update["measured"] == sha(raw(COMMITS["P06"], path)), path
     assert update["before"] == sha(raw(proof["previous"]["head"], path)), path
-    assert update["after"] == current == sha(raw(proof["current"]["head"], path)), path
+    assert update["after"] == sha(raw(proof["current"]["head"], path)), path
+    assert_after_host(path, update["after"])
     if path in BEFORE:
         assert measured == BEFORE[path] and update["before"] == AFTER[path], path
         observations()

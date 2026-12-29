@@ -17,6 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
 OBSERVED = EVIDENCE / "a08-contact-keyword-discovery/observations.json"
 DATA = json.loads(OBSERVED.read_bytes())
+REPLAY = OBSERVED.with_name("replay-d62.json")
+CURRENT = json.loads(REPLAY.read_bytes())
+ACTIVE = CURRENT["source"]["new"]
 REOPEN = EVIDENCE / "p06-contact-creation"
 NATIVE = json.loads((REOPEN / "reopen.json").read_bytes())
 FLAGS = ("isym", "erosop", "iadj")
@@ -42,10 +45,25 @@ def test_registered_contact_recipes_bind_the_measured_keyword_sources():
     assert old["route_lf"] == new["route_lf"] and len(new["route_lf"]) == 10
     assert old["pins_lf"].keys() == new["pins_lf"].keys() and len(new["pins_lf"]) == 10
     assert [p for p, v in old["pins_lf"].items() if new["pins_lf"][p] != v] == ["automation/contact_recipes.py"]
-    for path, token in new["route_lf"].items():
+    assert digest(REPLAY.read_bytes()) == "a475bae9c97291f21cc85b1acaafb65910885312a86df8e60d1028386728cef8"
+    assert CURRENT["previous_lf"] == digest(OBSERVED.read_bytes())
+    assert (CURRENT["task"], CURRENT["related"], CURRENT["level"]) == ("A08", "P06", "L1")
+    assert not any(CURRENT[key] for key in ("acceptance_changed", "native_executed", "solver_executed"))
+    assert ACTIVE["head"] == "426616d8770b2c9db0ccd2f9e13104891230b436"
+    assert ACTIVE["snapshot"] == "fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7"
+    assert (ACTIVE["count"], ACTIVE["raw_files"], ACTIVE["dirty"]) == (1295, 168, False)
+    assert new["route_lf"].keys() == ACTIVE["route_lf"].keys()
+    assert new["pins_lf"].keys() == ACTIVE["pins_lf"].keys()
+    assert {p for p, v in new["route_lf"].items() if ACTIVE["route_lf"][p] != v} == {
+        "src/ls_prepost_mcp/server.py", "src/ls_prepost_mcp/model_target_tools.py",
+        "src/ls_prepost_mcp/automation/recipes.py",
+    }
+    assert {p for p, v in new["pins_lf"].items() if ACTIVE["pins_lf"][p] != v} == {"domain/model/operations.py"}
+    for path, token in ACTIVE["route_lf"].items():
         assert digest((ROOT / path).read_bytes()) == token, path
-    for path, token in new["pins_lf"].items():
+    for path, token in ACTIVE["pins_lf"].items():
         assert digest((ROOT / "src/ls_prepost_mcp" / path).read_bytes()) == token, path
+    assert CURRENT["provenance"] == DATA["provenance"] and CURRENT["protected"] == DATA["protected"]
     assert DATA["provenance"] == {name: digest((REOPEN / name).read_bytes()) for name in ("evidence.json", "reopen.json")}
 
 
@@ -60,6 +78,21 @@ def test_historical_candidate_code_is_available_at_each_measured_revision():
         assert digest(git("show", source["head"] + ":" + path)) == source["pins_lf"]["automation/contact_recipes.py"]
     old, new = DATA["source"]["old"], DATA["source"]["new"]
     assert git("diff", "--name-only", old["head"], new["head"], "--", "src", "examples").decode().splitlines() == [path]
+    for source in (new, ACTIVE):
+        paths = dict(source["route_lf"])
+        paths.update({"src/ls_prepost_mcp/" + p: v for p, v in source["pins_lf"].items()})
+        data = subprocess.check_output(
+            ["git", "cat-file", "--batch"], cwd=ROOT, timeout=40,
+            input="".join(f"{source['head']}:{p}\n" for p in paths).encode(),
+        )
+        for name, token in paths.items():
+            heading, data = data.split(b"\n", 1)
+            _, kind, size = heading.split()
+            assert kind == b"blob"
+            end = int(size)
+            assert digest(data[:end]) == token and data[end:end + 1] == b"\n", name
+            data = data[end+1:]
+        assert not data
 
 
 def test_only_erosion_schema_changed_and_all_five_exact_references_rotated(tmp_path):
@@ -73,15 +106,22 @@ def test_only_erosion_schema_changed_and_all_five_exact_references_rotated(tmp_p
         previous = old["headers"][short]
         name = header["reference"].split("@")[0]
         row = rows[name]
-        assert row["reference"] == header["reference"] != previous["reference"]
+        current = ACTIVE["headers"][short]
+        assert row["reference"] == current["reference"]
+        assert len({current["reference"], header["reference"], previous["reference"]}) == 3
+        assert current["keyword"] == header["keyword"] and current["schema"] == header["schema"]
         assert row["keyword"] == header["keyword"] == previous["keyword"]
-        assert row["source_sha256_lf"] == new["pins_lf"]
+        assert row["source_sha256_lf"] == ACTIVE["pins_lf"]
         assert row["tier"] == "candidate" and row["verification_level"] == "L1"
         assert not row["native_executed"] and not row["versions_verified"]
         assert service.find_recipe(row["reference"], include_candidates=True) == [row]
         assert not service.find_recipe(previous["reference"], include_candidates=True)
+        assert not service.find_recipe(header["reference"], include_candidates=True)
+        for query in (name.removeprefix("contact:"), row["keyword"]):
+            assert not service.find_recipe(query)
+            assert service.find_recipe(query, include_candidates=True) == [row]
         assert (previous["schema"] != header["schema"]) == (short == "eroding")
-        for source in (old, new):
+        for source in (old, new, ACTIVE):
             # The earlier erosion candidate used the sliding schema, excluding all three switches.
             use_sliding = source is old and short == "eroding"
             params = rows["contact:automatic_surface_to_surface"]["parameters"] if use_sliding else row["parameters"]
@@ -120,6 +160,20 @@ def test_rejections_and_generated_inputs_agree_with_archived_five_build_reopen_b
             assert item["switches"] == ([None, 1, None] if short == "eroding" else None)
             assert all(run["cases"][short]["model"] == item["model"] for run in NATIVE["observations"])
     assert len(seen) == 14 and len(set(models.values())) == 7
+    for profile in ("full", "compact"):
+        previous = DATA["observations"]["new"][profile]
+        active = CURRENT["observations"]["new"][profile]
+        # New capture also queried each bare name twice and its keyword once.
+        assert active["calls"] == previous["calls"] + 3 * len(NATIVE["cases"]) == 57
+        assert active["created_by_declined"] == 0
+        assert active["declined"].keys() == previous["declined"].keys()
+        assert active["created"].keys() == previous["created"].keys()
+        for key, item in active["created"].items():
+            assert item["model"] == previous["created"][key]["model"] == models[key]
+            assert item["switches"] == previous["created"][key]["switches"]
+            assert re.fullmatch("[0-9a-f]{32}", item["job"]) and item["job"] not in seen
+            seen.add(item["job"])
+    assert len(seen) == 28
 
 
 @pytest.mark.parametrize("profile", ["full", "compact"])
@@ -131,13 +185,13 @@ def test_expired_pins_and_invalid_switches_then_successful_mixed_switches(tmp_pa
 
     async def probe():
         async with connect(tmp_path, profile) as session:
-            for prior in DATA["source"]["old"]["headers"].values():
+            for prior in [row for source in DATA["source"].values() for row in source["headers"].values()]:
                 with pytest.raises(ValueError, match="current pinned contact reference"):
                     await call(session, profile, "run_recipe", recipe=prior["reference"],
                                parameters=params, model=str(source))
             row, = await call(session, profile, "find_recipe", query="contact:eroding_surface_to_surface",
                               include_candidates=True)
-            assert row["reference"] == DATA["source"]["new"]["headers"]["eroding"]["reference"]
+            assert row["reference"] == ACTIVE["headers"]["eroding"]["reference"]
 
             async def create(**flags):
                 request = dict(params, params=dict(fs=.15, **flags))

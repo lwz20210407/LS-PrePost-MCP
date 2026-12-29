@@ -7,6 +7,7 @@ import subprocess
 from itertools import product
 from pathlib import Path
 
+from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -123,7 +124,11 @@ def test_current_server_and_reader_match_all_registered_native_samples():
         "src/ls_prepost_mcp/native/versions.py", "src/ls_prepost_mcp/server.py",
     }
     for file, token in after.items():
-        assert checksum(ROOT / file) == token, file
+        if file == "src/ls_prepost_mcp/server.py":
+            # Canonical extract_database avoids the legacy parser.
+            assert_server_extension(ROOT / file, token)
+        else:
+            assert checksum(ROOT / file) == token, file
     assert checksum(ROOT / "src/ls_prepost_mcp/domain/results/lasso_backend.py") == current["reader_sha256_lf"]
     original = json.loads(PREVIOUS.read_bytes())
     jobs = {i for row in REFERENCE["clean_replays"] for i in (row["job_id"], *row["reader_jobs"].values())}

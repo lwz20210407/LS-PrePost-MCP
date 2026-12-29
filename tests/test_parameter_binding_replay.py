@@ -48,7 +48,19 @@ PAST_DISPATCH = {
     "src/ls_prepost_mcp/server.py": "0dc4b29f802fdf9ef64a8a14321040d5a0fffb74b3e25faa19b77a541d9f3dd4",
 }
 PRIOR_VALIDATOR = "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
-ACTIVE_VALIDATOR = "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+ACTIVE_VALIDATOR = "12cf42f82ce429b3af93316b603b00b95686cedc3d1f074bf360b58919ad5bd2"
+PERSISTED = {
+    OPERATIONS: "2fe097f42054cf440dc187b99d4f16f38416a6fd0f52bed7ea655f627bb9ea41",
+    VALIDATOR: "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759",
+    "src/ls_prepost_mcp/model_target_tools.py": "0db9d74406d0f0101f531e17838bcb4c8545719b9251c78f79b1c5add6b89ba2",
+    "src/ls_prepost_mcp/server.py": "ad0e482e0e2e9224e55301e3dee10556be854abcba668d3ec058e228bd1c5a44",
+}
+CONTACT = {
+    "p02": ("p02-parameter-contact", "552e921d983f12a4e27268fa4feca08ce185b280465c0b625c82a5584813a9c2"),
+    "p03": ("p03-binding-contact", "f0587f0b7d29f2ccde8ccdad5ccfeda864ba9bc60352c885f38050155e38b610"),
+}
+ARCHIVES = {"original": PROOFS, "discovery": {"p03": RENEWED}, "persistence": MEASURED, "contact": CONTACT}
+CONTACT_REVIEW = EV / "p02-p03-material-routing/d62.json"
 HOST_REVIEW = EV / "p02-p03-material-routing/d59.json"
 
 
@@ -61,9 +73,8 @@ def _assert_keyword_branch_change(expected, raw):
     assert hashlib.sha256(raw.replace(call, previous)).hexdigest() == expected
 
 
-def proof(task, *, refresh=False, latest=False):
-    assert not refresh or (task == "p03" and not latest)
-    name, token = MEASURED[task] if latest else RENEWED if refresh else PROOFS[task]
+def proof(task, revision="original"):
+    name, token = ARCHIVES[revision][task]
     path = EV / name / "evidence.json"
     previous = EV / f"{task}-five-builds/evidence.json"
     assert digest(path) == token
@@ -71,10 +82,29 @@ def proof(task, *, refresh=False, latest=False):
     assert not re.search(r"(?<!\w)[a-zA-Z]:[\\/]|/Users/|/home/|\\\\", raw)
     data = json.loads(raw)
     old = json.loads(previous.read_bytes())
-    assert data["schema"] == (3 if latest else 2 if refresh else 1)
+    assert data["schema"] == {"original": 1, "discovery": 2, "persistence": 3, "contact": 4}[revision]
     assert data["task"] == task.upper() and data["previous_sha256_lf"] == digest(previous)
     source = data["source"]
-    if latest:
+    if revision == "contact":
+        assert source["head"] == "426616d8770b2c9db0ccd2f9e13104891230b436"
+        assert source["tree"] == "84fa9528b71db30271b98daa337c49fe61ac10dc"
+        assert source["snapshot"] == "fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7"
+        assert source["plan"] == "aae1a7fbef9d9bdbdc66ae8654fbcc95e9e721a92c19685bb607b743e24c777a"
+        assert source["count"] == 1295 and source["dirty"] is False
+        assert len(source["sources_lf"]) == (6 if task == "p02" else 13)
+        assert len(source["routing_lf"]) == 12 and set(source["routing_lf"]).isdisjoint(source["sources_lf"])
+        assert all(digest(ROOT / path) == expected for path, expected in source["routing_lf"].items())
+        assert data["superseded_sha256_lf"] == MEASURED[task][1]
+        assert data["keyword_review_sha256_lf"] == digest(CONTACT_REVIEW) == (
+            "716890fe3f57a3104050f535f7eae09f81e3269221732a8a6626c92f56ea139a"
+        )
+        assert data["producer"] == {
+            "dispatch.py": "04ab9f979b412d3e03bd86d5b8ebc9aef1dcaafe88b3c81d2bcb62c0d5fbefac",
+            "guard34.py": "bb162325486eb366c4102fbb19ffc62b541195feeeb4d8bf2cb8987f1446c420",
+            "gates.py": "70c9feb8c07bba7a67b59fa9bbab4e1b63ce5663c936b31bc17b4765fb3f73d1",
+        }
+        assert data["audit"] == "0f7fd11d598972e95bc26efb1e97cf434cd8dbb2b63010c77507d9e251f69c16"
+    elif revision == "persistence":
         assert source["head"] == "648be4db083f78f8b7304190093100e4593787ae"
         assert source["tree"] == "5539dd7f3ac035c7c8cfbe19e358713a4439050a"
         assert source["snapshot"] == "4cd698456e62e7d08a9dc6a5798407cd0c23349a9f89732956d5642c51e00e47"
@@ -83,7 +113,7 @@ def proof(task, *, refresh=False, latest=False):
         assert len(source["sources_lf"]) == (6 if task == "p02" else 13)
         assert len(source["routing_lf"]) == 12 and set(source["routing_lf"]).isdisjoint(source["sources_lf"])
         for file, expected in source["routing_lf"].items():
-            assert digest(ROOT / file) == expected, file
+            assert expected == (PERSISTED[file] if file in PERSISTED else digest(ROOT / file)), file
         assert data["superseded_sha256_lf"] == (PROOFS[task][1] if task == "p02" else RENEWED[1])
         assert data["keyword_review_sha256_lf"] == digest(HOST_REVIEW) == (
             "5705d65e549438fb166a8d000e326c80a3d96161da6bfa6b50cce919d18c84fa"
@@ -94,7 +124,7 @@ def proof(task, *, refresh=False, latest=False):
             "gates.py": "ddf89719e3d578fa77f3b5230d019ea6a7162055588b803ecb127cf8649b2087",
         }
         assert data["audit"] == "37629ed6a51bb93b73f3cc2c50ec5986f477b73dad9c99eca2dd162fd5803493"
-    elif refresh:
+    elif revision == "discovery":
         assert source["head"] == "565bf203fb9d52a31c2a74469a995b75749d2b52"
         assert source["tree"] == "1b8766b823bb8d0c540e29963d7f20186c2da3e8"
         assert source["snapshot"] == "1c7846ba41f1a3025375a80cb9d035d254c9bf37e3156708bb9abc7cdcbbeaf4"
@@ -116,10 +146,12 @@ def proof(task, *, refresh=False, latest=False):
     assert source["diff"] == hashlib.sha256(b"").hexdigest()
     assert data["originals_unchanged"] and not data["solver_executed"]
     for file, expected in source["sources_lf"].items():
-        if not latest and file in PAST_SOURCES:
+        if revision == "persistence" and file in PERSISTED:
+            assert expected == PERSISTED[file], file
+        elif revision in ("original", "discovery") and file in PAST_SOURCES:
             assert expected == PAST_SOURCES[file]
-        elif not latest and task == "p03" and file == VALIDATOR:
-            assert expected == (PRIOR_VALIDATOR if refresh else
+        elif revision in ("original", "discovery") and task == "p03" and file == VALIDATOR:
+            assert expected == (PRIOR_VALIDATOR if revision == "discovery" else
                                 "4334cbd6e362236ce4b8becb476a8e67b356e2885ccd8de8f09514e9f5a46b5c")
         else:
             assert digest(ROOT / file) == expected, file
@@ -155,12 +187,18 @@ def proof(task, *, refresh=False, latest=False):
     return old, data
 
 
-@pytest.mark.parametrize("latest", [False, True], ids=["original", "persistence"])
-def test_parameter_and_expression_use_the_definition_and_field_lines_from_bolt_a(latest):
-    old, data = proof("p02", latest=latest)
+@pytest.mark.parametrize("revision", ["original", "persistence", "contact"])
+def test_parameter_and_expression_use_the_definition_and_field_lines_from_bolt_a(revision):
+    old, data = proof("p02", revision)
     for row in data["host"] + data["runs"]:
         assert row["units"] == "kg-mm-ms" and re.fullmatch("[0-9a-f]{64}", row["parameter_reads_sha256"])
         assert len(row["edits"]) == 3
+        if revision == "contact":
+            assert row["contact"] == dict(
+                source="control_explicit.k", keyword="*CONTACT_AUTOMATIC_SINGLE_SURFACE_ID", line=92,
+                cid=10001, fields_line=97, file_sha256=old["source"]["control_explicit.k"],
+                values=dict(ssid=10001, msid=None, sstyp=2, mstyp=None),
+            )
         assert row["target_sha256"] == [old["field"], old["insert"], old["field"]]
         for field, param, line in zip(row["definitions"], old["params"], (23, 36), strict=True):
             assert field == dict(
@@ -186,7 +224,7 @@ def test_parameter_and_expression_use_the_definition_and_field_lines_from_bolt_a
 
 
 def test_all_nine_current_references_reproduce_the_same_materials_and_part_links():
-    old, data = proof("p03", latest=True)
+    old, data = proof("p03", "contact")
     registry, types, provider, identity = model_recipes.load_registry()
     assert identity["parameter_validation"]["sha256_lf"] == data["source"]["sources_lf"][VALIDATOR] == ACTIVE_VALIDATOR
     refs = [
@@ -222,7 +260,7 @@ def _assert_material_outputs(old, data, refs):
 
 def test_consecutive_material_bindings_preserve_old_receipts_and_change_only_the_validator():
     prior, data = proof("p03")
-    _, current = proof("p03", refresh=True)
+    _, current = proof("p03", "discovery")
     old, new = data["source"]["sources_lf"], current["source"]["sources_lf"]
     assert len(old) == len(new) == 13 and old.keys() == new.keys()
     assert [key for key in old if old[key] != new[key]] == [VALIDATOR]
@@ -230,6 +268,14 @@ def test_consecutive_material_bindings_preserve_old_receipts_and_change_only_the
     assert current["superseded_sha256_lf"] == PROOFS["p03"][1]
     registry, types, provider, identity = model_recipes.load_registry()
     assert identity["parameter_validation"]["sha256_lf"] == ACTIVE_VALIDATOR
+    _, persisted = proof("p03", "persistence")
+    identity["parameter_validation"]["sha256_lf"] = persisted["source"]["sources_lf"][VALIDATOR]
+    persisted_references = [
+        model_recipes.pinned_reference(registry[name], model_recipes.parameter_schema(registry[name], types),
+                                       provider, identity)
+        for name, _ in material_bindings.parameters("mm-t-s")
+    ]
+    _assert_material_outputs(prior, persisted, persisted_references)
     identity["parameter_validation"]["sha256_lf"] = new[VALIDATOR]
     renewed_references = [
         model_recipes.pinned_reference(registry[name], model_recipes.parameter_schema(registry[name], types),
@@ -259,9 +305,8 @@ def test_both_actual_source_commits_keep_their_recorded_product_and_dispatch_byt
     if git("rev-parse", "--is-shallow-repository").strip() == b"true":
         pytest.skip("Captured P03 sources require the original Git objects")
     checked = {}
-    for task, refresh, latest in (("p02", False, False), ("p03", False, False), ("p03", True, False),
-                                  ("p02", False, True), ("p03", False, True)):
-        _, evidence = proof(task, refresh=refresh, latest=latest)
+    for revision, task in [(name, key) for name, records in ARCHIVES.items() for key in records]:
+        _, evidence = proof(task, revision)
         source = evidence["source"]
         head = source["head"]
         assert git("rev-parse", head + "^{tree}").decode().strip() == source["tree"]
@@ -280,19 +325,23 @@ def test_both_actual_source_commits_keep_their_recorded_product_and_dispatch_byt
     assert stream.read() == b""
 
 
-@pytest.mark.parametrize("latest", [False, True], ids=["discovery", "persistence"])
-def test_dual_profile_receipts_include_all_nine_stale_rejections(latest):
-    _, records = proof("p03", refresh=not latest, latest=latest)
-    path = EV / (MEASURED["p03"] if latest else RENEWED)[0] / "host-review.json"
-    assert digest(path) == records["host_review_sha256_lf"] == (
-        "027ac4340470477ced46572278328cd231b5712c8269c2ca9dec9141dd6a8447" if latest else
-        "bd60d0f5dd8929239f8563bd2e9a6b0ac2b323547270e54777ae767ac2254652"
-    )
+@pytest.mark.parametrize(
+    "revision,prior,files,checksum",
+    [
+        ("discovery", "original", 111, "bd60d0f5dd8929239f8563bd2e9a6b0ac2b323547270e54777ae767ac2254652"),
+        ("persistence", "discovery", 157, "027ac4340470477ced46572278328cd231b5712c8269c2ca9dec9141dd6a8447"),
+        ("contact", "persistence", 157, "0460d74748bbfb00cc56bcb46ed0f04660f49a8fb9109762fe3214cabd65c434"),
+    ],
+)
+def test_dual_profile_receipts_include_all_nine_stale_rejections(revision, prior, files, checksum):
+    _, records = proof("p03", revision)
+    path = EV / ARCHIVES[revision]["p03"][0] / "host-review.json"
+    assert digest(path) == records["host_review_sha256_lf"] == checksum
     review = json.loads(path.read_bytes())
-    assert review["raw_files"] == (157 if latest else 111) and not review["native"] and not review["solver"]
+    assert review["raw_files"] == files and not review["native"] and not review["solver"]
     assert review["route"] == ["find_recipe", "run_recipe", "edit_keywords"]
     assert review["providers_changed"] == ["parameter_validation"]
-    previous = proof("p03", refresh=latest)[1]
+    previous = proof("p03", prior)[1]
     assert review["previous"] == previous["source"]["head"] and review["measured"] == records["source"]["head"]
     assert review["source"] == records["source"]["snapshot"]
     assert len(review["rows"]) == 18 and len(review["transition"]) == 9
@@ -310,8 +359,8 @@ def test_dual_profile_receipts_include_all_nine_stale_rejections(latest):
 
 
 @pytest.mark.parametrize("profile", ["full", "compact"])
-@pytest.mark.parametrize("latest", [False, True], ids=["original", "discovery"])
-def test_both_routes_reject_the_obsolete_material_pins_before_creating_jobs(tmp_path, profile, latest):
+@pytest.mark.parametrize("revision", ["original", "discovery", "persistence"])
+def test_both_routes_reject_the_obsolete_material_pins_before_creating_jobs(tmp_path, profile, revision):
     from ls_prepost_mcp.automation.recipes import RecipeTools
     from ls_prepost_mcp.compact_server import CompactTools
     from ls_prepost_mcp.config import Settings
@@ -336,7 +385,7 @@ def test_both_routes_reject_the_obsolete_material_pins_before_creating_jobs(tmp_
     model = tmp_path / "impact.k"
     material = material_bindings.fixture.fixture()
     model.write_bytes(material)
-    previous = proof("p03", refresh=latest)[1]
+    previous = proof("p03", revision)[1]
     for (name, params), row in zip(material_bindings.parameters("mm-t-s"), previous["host"][0]["recipes"], strict=True):
         assert row["reference"].split("@")[0] == name
         with pytest.raises(ValueError, match="Host model recipe reference is stale"):
@@ -356,7 +405,7 @@ def test_material_and_bolt_requests_keep_their_actual_non_mesh_routes_and_output
     assert run["previous"] == PAST_SOURCES[OPERATIONS]
     for field in ("audit", "manifest", "operator_trace", "initial_assertion", "first_driver", "continuation"):
         assert re.fullmatch("[a-f0-9]{64}", run[field])
-    old = {"p02": proof("p02")[1], "p03": proof("p03", refresh=True)[1]}
+    old = {"p02": proof("p02")[1], "p03": proof("p03", "discovery")[1]}
     assert [(group["task"], group["profile"]) for group in run["comparison"]] == [
         (task, profile) for task in ("p02", "p03") for profile in ("full", "compact")
     ]
@@ -411,7 +460,7 @@ def test_recorded_bolt_and_material_edits_keep_the_exact_git_sources_before_and_
     data = json.loads(KEYWORD_RUN.read_bytes())
     assert git("rev-parse", data["head"] + "^{tree}").decode().strip() == data["tree"]
     for task in ("p02", "p03"):
-        prior = proof(task, refresh=task == "p03")[1]["source"]
+        prior = proof(task, "discovery" if task == "p03" else "original")[1]["source"]
         for path, expected in prior["sources_lf"].items():
             previous = git("show", prior["head"] + ":" + path).replace(b"\r\n", b"\n")
             active = git("show", data["head"] + ":" + path).replace(b"\r\n", b"\n")
@@ -424,13 +473,13 @@ def test_recorded_bolt_and_material_edits_keep_the_exact_git_sources_before_and_
 
 
 def test_five_build_persistence_runs_are_disjoint_and_bound_to_the_new_host_jobs():
-    dispatch = proof("p03", refresh=True)[1]["source"]["routing_lf"]
+    dispatch = proof("p03", "discovery")[1]["source"]["routing_lf"]
     host = json.loads(HOST_REVIEW.read_bytes())
     jobs = set()
     times = []
     for task in ("p02", "p03"):
-        before = proof(task, refresh=task == "p03")[1]
-        after = proof(task, latest=True)[1]
+        before = proof(task, "discovery" if task == "p03" else "original")[1]
+        after = proof(task, "persistence")[1]
         previous, current = before["source"]["sources_lf"], after["source"]["sources_lf"]
         changed = set(PAST_SOURCES) | ({VALIDATOR} if task == "p03" else set())
         assert previous.keys() == current.keys()
@@ -461,3 +510,43 @@ def test_five_build_persistence_runs_are_disjoint_and_bound_to_the_new_host_jobs
     assert len(jobs) == 141 and len(times) == 35
     times.sort()
     assert all(a < b <= c < d for (a, b), (c, d) in zip(times, times[1:]))
+
+
+def test_five_build_contact_replay_keeps_material_outputs_and_uses_fresh_native_jobs():
+    host = json.loads(CONTACT_REVIEW.read_bytes())
+    jobs = set()
+    earlier = set()
+    intervals = []
+    for task in ("p02", "p03"):
+        before, after = (proof(task, key)[1] for key in ("persistence", "contact"))
+        previous = before["source"]["sources_lf"] | before["source"]["routing_lf"]
+        current = after["source"]["sources_lf"] | after["source"]["routing_lf"]
+        assert current.keys() == previous.keys()
+        changed = set(PERSISTED) - ({VALIDATOR} if task == "p02" else set())
+        assert {path for path in current if previous[path] != current[path]} == changed
+        for revision, records in ARCHIVES.items():
+            if revision != "contact" and task in records:
+                history = proof(task, revision)[1]
+                earlier.update(uid for row in history["host"] + history["runs"] for uid in row["jobs"])
+        for a, b in zip(before["host"] + before["runs"], after["host"] + after["runs"], strict=True):
+            assert a["profile"] == b["profile"] and a.get("version") == b.get("version")
+            assert jobs.isdisjoint(b["jobs"])
+            jobs.update(b["jobs"])
+            if "version" in b:
+                intervals.extend((datetime.fromisoformat(job["started"]), datetime.fromisoformat(job["ended"]))
+                                 for job in b["native"])
+            else:
+                receipt, = [r for r in host["comparison"] if r["task"] == task and r["profile"] == b["profile"]]
+                assert receipt["original_report"] == a["raw_report_sha256"]
+                assert receipt["active_report"] == b["raw_report_sha256"]
+                assert sorted(j["job"] for j in receipt["jobs"]) == b["jobs"]
+                if task == "p02":
+                    assert receipt["contact_fields"]["validated"] == b["contact"]["values"]
+            if task == "p02":
+                assert a["target_sha256"] == b["target_sha256"] and a["definitions"] == b["definitions"]
+            else:
+                for old, new in zip(a["recipes"], b["recipes"], strict=True):
+                    assert old["reference"] != new["reference"] and old["sha256"] == new["sha256"]
+    assert jobs.isdisjoint(earlier) and len(jobs) == 141 and len(intervals) == 35
+    intervals.sort()
+    assert all(a < b <= c < d for (a, b), (c, d) in zip(intervals, intervals[1:]))

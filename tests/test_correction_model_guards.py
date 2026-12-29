@@ -64,7 +64,8 @@ def test_correction_rechecks_after_translation_without_claiming_success(tmp_path
 
     def observe(path, **kwargs):
         reply = check(path, **kwargs)
-        if Path(path).parent.name == "deck":
+        visited.append(Path(path))
+        if Path(path).name == "after.k":
             data = reply["data"]
             if problem == "errors":
                 data["errors"].append({"kind": "inverted_or_degenerate_hexahedra", "ids": [1]})
@@ -74,12 +75,15 @@ def test_correction_rechecks_after_translation_without_claiming_success(tmp_path
                 data["quality"]["quality_coverage"]["complete"] = False
             else:
                 data["references"]["unverified_kinds"].append("node")
-            visited.append(path)
         return reply
 
     monkeypatch.setattr(service, "check_model", observe)
     result = service.mesh_ops(str(source), [MOVE])
-    assert visited and result["status"] == "failed" and not result["artifacts"]
+    backup = Path(result["data"]["backup"])
+    assert visited == [backup, backup.with_name("after.k")]
+    assert backup.name == "before.k" and visited[1].read_bytes() != raw
+    assert result["status"] == "failed" and not result["artifacts"]
+    assert result["error"]["message"] == "Model contains errors or incomplete mesh or reference checks"
     assert "main" not in result["data"] and "remaining_penetration" not in result["data"]
     assert Path(result["data"]["backup"]).read_bytes() == raw == source.read_bytes()
     assert result["data"]["source_sha256"] == hashlib.sha256(raw).hexdigest()

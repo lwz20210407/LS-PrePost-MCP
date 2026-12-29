@@ -1,0 +1,308 @@
+{
+  "task": "G04",
+  "tree": "84fa9528b71db30271b98daa337c49fe61ac10dc",
+  "native_executed": false,
+  "solver_executed": false,
+  "reader": "lasso-python 2.0.4",
+  "sources": {
+    "beam": {
+      "family_sha256": "854d377e049dadfa1c400a40176a49a6c4037b61aebc7ed541a154f14225c476",
+      "volumes": 3
+    },
+    "beamip": {
+      "family_sha256": "cd8a6f92aa69e60a2ac03387611d9e3803d18fa8f7da351649e437d75acf988e",
+      "volumes": 2
+    },
+    "bolt": {
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "volumes": 103
+    },
+    "projectile": {
+      "family_sha256": "2892505469e226bce7befdbaec2de459d118d4650ae12d28a57c7bb56726a4da",
+      "volumes": 17
+    },
+    "uqpy": {
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "volumes": 3
+    },
+    "solid-int": {
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "volumes": 23
+    }
+  },
+  "modules_sha256_lf": {
+    "entity_query.py": "e4ae32d3ea9f34ce37935974c4e89c507ee7bbfb0a364ee84b45f2b52d0c2b9b",
+    "result_entities.py": "f972a271fea9e13fe72acc18e315ed49bf7c121394270a5b5fd4ae441ca8d345",
+    "model_target_tools.py": "55da875f57854c63ef6683b8ee482973a3c32b0c09f7aa0829fa03799dafa353",
+    "post_backend.py": "306fdc6c2a758dcd7675aa891c29c73d2fdecda9327fbdc84623f313124ce132",
+    "domain/results/lasso_backend.py": "0d12a8b01b1f58c02f908ba742daba46858d169da97159b6cdd832a16cff8869"
+  },
+  "changed_sources": [
+    "model_target_tools.py"
+  ],
+  "measured_source": {
+    "actual_git_head": "426616d8770b2c9db0ccd2f9e13104891230b436",
+    "working_tree_dirty": false,
+    "source_snapshot_sha256": "fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7",
+    "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_file_count": 1295,
+  "baseline_sha256_lf": "03a612f03c45b4776c812bf90769aec88cb4cfcc8e3034b99343928f789f6670",
+  "previous_sha256_lf": "d3ab0a29f913517febae8797557fb5ebdf7b6c14f2caaa24a66b155d6e58cf11",
+  "probe_sha256_lf": "7a74eb781e6d713dac9af9cf03571a2371474cc447394215a0c5d8a0129bd534",
+  "source_before_after_equal": true,
+  "history_unique_jobs": 520,
+  "totals": {
+    "query": 38,
+    "partial": 28,
+    "rejected": 10,
+    "rows": 4238,
+    "scalars": 4204,
+    "fields": 14,
+    "comparisons": 2854
+  },
+  "cases": [
+    {
+      "case": "ansys-axial",
+      "observation_sha256": "9b9209d9bfcec8fd0ea5b2074f0cc18db51916e2a17979d3ea48c085802941f6",
+      "runs": {
+        "full": {
+          "query": "8b6932f32ab34842b1321599c3b9d7ff"
+        },
+        "compact": {
+          "query": "af24fdff9fb94bb788cd3beedb492a9c"
+        }
+      }
+    },
+    {
+      "case": "lasso-axial",
+      "observation_sha256": "5a11bfb40db83189a719f1278b3cf318ef8608738455e501362b88021dbb70a3",
+      "runs": {
+        "full": {
+          "query": "8899a1fb125b47f3aa4584870a3defe2"
+        },
+        "compact": {
+          "query": "2571b5bac07f40f1add61a9cd1306694"
+        }
+      }
+    },
+    {
+      "case": "bolt-axial",
+      "observation_sha256": "661bd3b3f691a697dff6a29d0e446d914c8b5aa36e1975ce0e8cad55497322d4",
+      "runs": {
+        "full": {
+          "query": "f0759b9bcf174336bb5387933ded1ed7"
+        },
+        "compact": {
+          "query": "cb34abe8d0534e4ab22dff5ab6ca3ca1"
+        }
+      }
+    },
+    {
+      "case": "bolt-sphere",
+      "observation_sha256": "d1fa2d8bf0b34b37b95ec4ff3e1a4e6e7765d7871543d192c76019901b93c257",
+      "runs": {
+        "full": {
+          "query": "163537f7b27d4dd5b39dc9667c09b087"
+        },
+        "compact": {
+          "query": "86c10d7d5e0240569b4f4f28fea8198f"
+        }
+      }
+    },
+    {
+      "case": "bolt-reference",
+      "observation_sha256": "f48fcd927bf71e39ff8f06f8d675e3d648ad94207e76450e985ca3ce8a6d48af",
+      "runs": {
+        "full": {
+          "query": "108b1444ff9c4e469f77d0cece44c41f"
+        },
+        "compact": {
+          "query": "bb0dc288f642460a8b7c2a42594468c9"
+        }
+      }
+    },
+    {
+      "case": "bolt-deformed",
+      "observation_sha256": "aaf297127908c9cae4fa88c1cfa20a672b864920b6ac7865ca8db5f93bd763f6",
+      "runs": {
+        "full": {
+          "query": "6539d703f619468395b7d474e97e532c"
+        },
+        "compact": {
+          "query": "5373f568c13e48e5a751d88ee2e94a58"
+        }
+      }
+    },
+    {
+      "case": "bolt-parts",
+      "observation_sha256": "8cac7e2fa1bed26b9b80646b21158d0b5b2ab3bc23ce7cf44fa604091e636ef7",
+      "runs": {
+        "full": {
+          "query": "03fa04c9e25046378d614bf0efa5b960"
+        },
+        "compact": {
+          "query": "0c30e20b2cc34c33ab6e3aed0fe5cc8d"
+        }
+      }
+    },
+    {
+      "case": "bolt-shell",
+      "observation_sha256": "a5b5a60a3ab2999e4615f2961d8d016a0bb0991d70058a0ff456d22a0429b4b7",
+      "runs": {
+        "full": {
+          "query": "e4e07622565c4a1a8ff02ce5331f1d75",
+          "field": "15b52a95c9cf466a8c110039b60187ad"
+        },
+        "compact": {
+          "query": "9c3d5a01471840688f6c78f3f6530605",
+          "field": "541127466d9f420cb16484f63b7a58bf"
+        }
+      }
+    },
+    {
+      "case": "uqpy-1",
+      "observation_sha256": "f32c21f8554046d4d0326be95cf1ea84212f7adf15528fe66e3d9514d302a80b",
+      "runs": {
+        "full": {
+          "query": "71b8cba55b714b4e8bf1b7e5490b4479",
+          "field": "992d5d1aeb034fab87b4cbbf53933dda"
+        },
+        "compact": {
+          "query": "3715a1deef3c465a97b8e786374f0216",
+          "field": "f93164dcfd4f4ac7b92e07a9508d2aba"
+        }
+      }
+    },
+    {
+      "case": "uqpy-2",
+      "observation_sha256": "b8d2483c02df2db96d732c0f010e7ad46d8cdfca6e9a333119fe981b8fda9dca",
+      "runs": {
+        "full": {
+          "query": "3ddc1dbdf2c043b0a44f5653ddad882c",
+          "field": "c2f5c214273f40f8b6733d4eb7a97a3b"
+        },
+        "compact": {
+          "query": "3ad2433636fb41698d7eae9d4b13f8e9",
+          "field": "fe6c4a49347c4590a5cffc7d6587e22e"
+        }
+      }
+    },
+    {
+      "case": "uqpy-3",
+      "observation_sha256": "e9e65c0f264159347e87eb54ddb562ab0c3f691a824b1b28c39997753166d825",
+      "runs": {
+        "full": {
+          "query": "9e7ba7ec9d4042279b2c47e540bcc24a",
+          "field": "f1987ca63ed1487ba55095dc2dc1dbe1"
+        },
+        "compact": {
+          "query": "c6140147340c4667b64642ffea552f20",
+          "field": "b80d370ce7534c34bcf65b11365aeb04"
+        }
+      }
+    },
+    {
+      "case": "rund-solid",
+      "observation_sha256": "2444975f4d5d08104c72f71c97df0a1870015ddd0dcd2390a3b3d6af0d739400",
+      "runs": {
+        "full": {
+          "query": "fb7116d950314ec28ac33d2eeedd1fa9",
+          "field": "a76991d7d1fe4864b767febc98f30393"
+        },
+        "compact": {
+          "query": "5a2269a1995e40eb863225a6a4e21227",
+          "field": "67c9d27c3a1c42838cc33805af3fe779"
+        }
+      }
+    },
+    {
+      "case": "rund-shell",
+      "observation_sha256": "1309f9990bcd49ee93d90a4b91403883e6fc5d4a09c500c400e2e88d2045ae9d",
+      "runs": {
+        "full": {
+          "query": "ceffbf4bc9e84ccfbade4c1794bd8567",
+          "field": "c9af09108bfb4d628ee7f4c5b5a52476"
+        },
+        "compact": {
+          "query": "0092ccb8c2774ae6a33cb71eb3612e02",
+          "field": "b721e0307c7d4ce6b34fffc7c66199af"
+        }
+      }
+    },
+    {
+      "case": "projectile-deleted",
+      "observation_sha256": "9904694d73d4be4883f8551c21c6707bd466eb0c33247e1d011eb8167d5a51d8",
+      "runs": {
+        "full": {
+          "query": "9b574b8e4d8c410d8cb164d465d1872e",
+          "field": "a911de989d8641e5bbcf39112e5ca0ba"
+        },
+        "compact": {
+          "query": "91acc09675374093addde3b09be68641",
+          "field": "50f220c94d0d43e487b56b7f14feddce"
+        }
+      }
+    },
+    {
+      "case": "no-ordinal-beam",
+      "observation_sha256": "f824c6f6fb3112dcb0dcc1d2684410b33ee94163fb8465685e1d0985a7bfb835",
+      "runs": {
+        "full": {
+          "query": "d862333ea03f449f85c3e1f7a7d69a47"
+        },
+        "compact": {
+          "query": "2b96c0b2d7ff4f0abfe8d860283c25d5"
+        }
+      }
+    },
+    {
+      "case": "no-ordinal-shell",
+      "observation_sha256": "4ca2a61541dcc633240c5e678d56bd8dbc213e4de1404079203a74768791864a",
+      "runs": {
+        "full": {
+          "query": "690cc3d4d0584fdf861dc9e57f1f546c"
+        },
+        "compact": {
+          "query": "947ddb78339c4c1ea4a5c92f0d7f6ee6"
+        }
+      }
+    },
+    {
+      "case": "no-average",
+      "observation_sha256": "6d535fff2b8a5177b9a12c29d8272855548798f2c4276c5f20877d0f0de1c8c1",
+      "runs": {
+        "full": {
+          "query": "29c94a769c7544328875a8860d72f624"
+        },
+        "compact": {
+          "query": "561b75b1d3694c3891ca7b0cd726ce0b"
+        }
+      }
+    },
+    {
+      "case": "outside-stored",
+      "observation_sha256": "0c75f778640fe7807488a1a09bbed19c70719197e389ac4367e35a5dffcc7f3c",
+      "runs": {
+        "full": {
+          "query": "5fe0875bb43b4f9db54e547ea99f9ab4"
+        },
+        "compact": {
+          "query": "ee6cf9fc0b6a4b4391b62ab5c5083258"
+        }
+      }
+    },
+    {
+      "case": "no-truncation",
+      "observation_sha256": "6ac3c0b3d1f52d615da698f3800c750307c2df8fb0dd4e6f70598b95948fde48",
+      "runs": {
+        "full": {
+          "query": "c404263648024fd2871696dd0b0c53f8"
+        },
+        "compact": {
+          "query": "cd2f118272634c178cad1a5cbbb911c3"
+        }
+      }
+    }
+  ]
+}

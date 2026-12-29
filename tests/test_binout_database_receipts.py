@@ -7,6 +7,7 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
+from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -164,7 +165,11 @@ def test_binary_current_host_routing_and_native_owners_are_bound():
         archived = subprocess.check_output(["git", "show", PRIOR["head"] + ":" + path], cwd=ROOT)
         assert hashlib.sha256(archived.replace(b"\r\n", b"\n")).hexdigest() == expected
     for path, expected in ACTIVE["source_identity"].items():
-        assert digest(ROOT / path) == expected
+        if path == "src/ls_prepost_mcp/server.py":
+            # Canonical extract_database avoids the legacy parser.
+            assert_server_extension(ROOT / path, expected)
+        else:
+            assert digest(ROOT / path) == expected
     for path, expected in ACTIVE["modules_sha256_lf"].items():
         assert digest(ROOT / "src/ls_prepost_mcp" / path) == expected
     assert ACTIVE["sources"] == DATA["sources"]

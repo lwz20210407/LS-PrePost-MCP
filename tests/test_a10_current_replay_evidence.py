@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PID_REPLAY = ROOT / "docs/decisions/evidence/a10-pid-reservations-refresh"
 RECIPE_REPLAY = ROOT / "docs/decisions/evidence/a10-recipe-discovery-refresh"
 MESH_REPLAY = ROOT / "docs/decisions/evidence/a10-compact-mesh-discovery"
-EVIDENCE = ROOT / "docs/decisions/evidence/a10-contact-routing"
+ROUTING_REPLAY = ROOT / "docs/decisions/evidence/a10-contact-routing"
+EVIDENCE = ROOT / "docs/decisions/evidence/a10-contact-discovery"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
 MATERIALS = "src/ls_prepost_mcp/domain/model/materials.py"
 
@@ -68,9 +69,26 @@ def test_contact_routing_replay_changes_one_product_without_touching_prior_recor
         "2ababc25fc7ead28d0a24b2cf7b90f15d6f6fca7b5522e242e77b69afd85e4de"
     )
     previous = json.loads((archive / "evidence.json").read_bytes())
-    current, _, _ = artifacts()
+    current = json.loads((ROUTING_REPLAY / "evidence.json").read_bytes())
     assert previous["actual_git_revision"] == "b01da85d37537780e38dd9ed6b0ebbef50b1a003"
     assert current["actual_git_revision"] == "9d77ff8f0070e80a7162c399969cc46dbb07ad93"
+    _assert_runner_and_recipe_changes(previous, current)
+
+
+def test_contact_discovery_replay_changes_one_product_without_touching_prior_records():
+    archive = ROUTING_REPLAY
+    hashes = {
+        path.name: hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for path in archive.iterdir() if path.is_file()
+    }
+    assert len(hashes) == 6
+    assert hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest() == (
+        "ccc0f5dfb79c69c2b8032390a6af7b14b39db443598e1627aaf39944b18a1cb8"
+    )
+    previous = json.loads((archive / "evidence.json").read_bytes())
+    current, _, _ = artifacts()
+    assert previous["actual_git_revision"] == "9d77ff8f0070e80a7162c399969cc46dbb07ad93"
+    assert current["actual_git_revision"] == "426616d8770b2c9db0ccd2f9e13104891230b436"
     _assert_runner_and_recipe_changes(previous, current)
 
 

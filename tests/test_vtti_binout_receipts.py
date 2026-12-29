@@ -5,6 +5,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.server_policy_evidence import assert_server_extension
+
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence/q06-vtti-binout"
 
@@ -54,7 +56,11 @@ def test_vtti_keeps_the_clock_only_branch_and_prior_catalogue_error():
         if checksum != fresh["modules"][name]:
             blob = subprocess.check_output(["git", "show", current["head"] + ":" + name], cwd=ROOT)
             assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == checksum
-        assert digest(ROOT / name) == fresh["modules"][name]
+        if name == "src/ls_prepost_mcp/server.py":
+            # Canonical extract_database avoids the legacy parser.
+            assert_server_extension(ROOT / name, fresh["modules"][name])
+        else:
+            assert digest(ROOT / name) == fresh["modules"][name]
     assert fresh["catalog_count"] == 14 and set(fresh["profiles"]) == {"full", "compact"}
     ids, signatures = set(), set()
     for report in (old, current, fresh):

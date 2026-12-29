@@ -166,7 +166,28 @@ def test_paired_model_and_two_host_profiles_are_explicit_and_bound():
         if measured[file] != checksum:
             blob = subprocess.check_output(["git", "show", previous["actual_revision"] + ":" + file], cwd=ROOT)
             assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == checksum
-        assert digest(ROOT / file) == measured[file]
+    fresh = FOLDER / "pair-contact-geometry.json"
+    assert digest(fresh) == "55b447204651f376d275597dea956a328752d3f80da3c0a6e6b81d151028d4f1"
+    current = json.loads(fresh.read_bytes())
+    assert current["actual_revision"] == "426616d8770b2c9db0ccd2f9e13104891230b436"
+    assert current["capture_tree"] == "84fa9528b71db30271b98daa337c49fe61ac10dc"
+    assert current["source_snapshot_sha256"] == "fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7"
+    assert all(current[k] == record[k] for k in ("inputs", "scope", "result", "reference"))
+    for batch in (record, current):
+        assert len(batch["calls"]) == 2 and {r["profile"] for r in batch["calls"]} == {"full", "compact"}
+        assert all(row["result_info"]["status"] == "partial" for row in batch["calls"])
+        assert all(row["extract_field"]["status"] == "succeeded" for row in batch["calls"])
+        assert all(re.fullmatch("[0-9a-f]{64}", row[k]["sha256"]) for row in batch["calls"] for k in keys)
+    additional = [row[k]["job"] for row in current["calls"] for k in keys]
+    assert len(set(all_ids + additional)) == 36
+    live = current["modules_sha256_lf"]
+    assert measured.keys() == live.keys()
+    assert [k for k in measured if measured[k] != live[k]] == ["src/ls_prepost_mcp/domain/model/geometry.py"]
+    for file, checksum in live.items():
+        if measured[file] != checksum:
+            blob = subprocess.check_output(["git", "show", record["actual_revision"] + ":" + file], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == measured[file]
+        assert digest(ROOT / file) == checksum
     sources = record["inputs"]
     assert sources["all_published_d3plot_git_blobs_verified"] is True
     assert sources["ansys_revision"] == "f23145746df5a2711d5144bdcecf2bdca01bcdf4"

@@ -200,18 +200,40 @@ def _candidate_issue(path, error, requested):
 class RecipeTools:
     def find_recipe(self, query: str = "", task_id: str | None = None, channel: str | None = None, limit: StrictInt = 20,
                     include_candidates: bool = False) -> list[dict]:
-        """Find recipes by ID, keyword, task ID or language. Generated recorded_, legacy_, user-, contact:, mesh: and model: IDs/references match exactly with include_candidates. Pass the returned reference to run_recipe. An exact bundled ID query adds installed_launch_modes with c/runc evidence for the installed file_version only. A failed mode is blocked before launch. include_candidates also lists installed templates/filters and model: host keyword recipes with real parameter contracts. model: candidates provide a source-version-pinned reference, use channel=keyword/backend=keyword/L1, and make no native-version claim."""
+        """Find verified recipes or set include_candidates=true for contact: creation and other candidates. Search
+        by ID, keyword, task or language. Candidates also include mesh: edits, model: keyword
+        recipes, recordings and installed templates.
+
+        To create a contact, query the exact family (e.g. automatic_single_surface), its
+        *CONTACT keyword or contact: ID with include_candidates=true. These keyword candidates
+        require units and a model. Pass the returned pinned reference and parameters to run_recipe.
+        For a read-only native check, search for contact_check instead.
+
+        Generated recorded_, legacy_, user-, contact:, mesh: and model: IDs/references match
+        exactly with include_candidates. Pass the returned reference to run_recipe. An exact
+        bundled ID query adds installed_launch_modes with c/runc evidence for the installed
+        file_version only. A failed mode is blocked before launch. Installed templates/filters
+        and model: host keyword recipes expose their parameter contracts. model: candidates
+        provide a source-version-pinned reference, use channel=keyword/backend=keyword/L1, and
+        make no native-version claim."""
         if type(limit) is not int or not 1 <= limit <= 50:
             raise ValueError("Recipe limit must be 1..50")
         if type(include_candidates) is not bool:
             raise ValueError("include_candidates must be Boolean")
+        from . import contact_recipes
+
         key = query.strip().casefold()
+        # A precise creation request must not be tokenized into loose matches
+        # on "surface" and suggest unrelated native penetration checks.
+        family, marker, pin = key.partition("@")
+        for name, keyword in contact_recipes.RECIPES.items():
+            if family in (name, keyword.casefold(), keyword.lstrip("*").casefold()):
+                key = "contact:" + name + marker + pin
+                break
         if key.startswith("contact:"):
             if not include_candidates:
                 return []
-            from .contact_recipes import candidates as contact_candidates
-
-            return [row for _, row in contact_candidates(set(), task_id, channel, exact=key)][:limit]
+            return [row for _, row in contact_recipes.candidates(set(), task_id, channel, exact=key)][:limit]
         if key.startswith("mesh:"):
             if not include_candidates:
                 return []
@@ -273,11 +295,10 @@ class RecipeTools:
             hits.append((score,row))
         if include_candidates and not generated:
             from ..model_recipes import candidates as model_candidates
-            from .contact_recipes import candidates as contact_candidates
             from .installed_recipes import candidates
             from .mesh_recipes import candidates as mesh_candidates
 
-            hits.extend(contact_candidates(wanted, task_id, channel))
+            hits.extend(contact_recipes.candidates(wanted, task_id, channel))
             hits.extend(mesh_candidates(wanted, task_id, channel))
             hits.extend(model_candidates(wanted, task_id, channel))
             hits.extend(candidates(self, wanted, task_id, channel))

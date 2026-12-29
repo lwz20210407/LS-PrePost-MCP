@@ -6,6 +6,7 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
+from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -158,7 +159,11 @@ def test_rechecked_histories_and_counterexamples_after_physical_reader_change():
         "tests/test_history_native.py",
     }
     for name, expected in after.items():
-        assert digest(ROOT / name) == expected
+        if name == "src/ls_prepost_mcp/server.py":
+            # Canonical calls use the strict parser on both builds.
+            assert_server_extension(ROOT / name, expected)
+        else:
+            assert digest(ROOT / name) == expected
     for a, b in zip(old["runs"], new["runs"], strict=True):
         assert dict(a, requests=b["requests"]) == b
         for left, right in zip(a["requests"], b["requests"], strict=True):

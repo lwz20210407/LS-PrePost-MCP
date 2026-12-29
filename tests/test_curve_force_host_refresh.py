@@ -97,7 +97,8 @@ def test_server_change_preserves_five_real_force_cases_and_all_formula_outputs()
     assert before.keys() == after.keys()
     assert {name for name in before if before[name] != after[name]} == {"src/ls_prepost_mcp/server.py"}
     for name, expected in after.items():
-        assert digest(ROOT / name) == expected
+        blob = subprocess.check_output(["git", "show", fresh["actual_git_revision"] + ":" + name], cwd=ROOT)
+        assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == expected
     assert fresh["matched_csv_files"] == 120
     ids = set()
     for name in ("observations.json", "host-d33.json", "host-d34.json", "host-d56.json"):
@@ -107,6 +108,45 @@ def test_server_change_preserves_five_real_force_cases_and_all_formula_outputs()
                 assert len(jobs) == 2 and ids.isdisjoint(jobs)
                 ids.update(jobs)
     assert len(ids) == 80
+    for prior, row in zip(previous["host"], fresh["host"], strict=True):
+        assert row == dict(prior, jobs=row["jobs"]) and row["samples"] == 1500
+        assert len(row["filters"]) == 8 and set(row["xy_pair_sha256"]) == {"s", "ms"}
+    mapping = {(item["case"], profile): pair[1] for item in fresh["host"] for profile, pair in item["jobs"].items()}
+    assert len(mapping) == len(fresh["formulas"]) == 10
+    for prior, formula in zip(previous["formulas"], fresh["formulas"], strict=True):
+        assert formula["job_id"] == mapping.pop((formula["case"], formula["profile"]))
+        assert formula == dict(prior, job_id=formula["job_id"]) and formula["formula_count"] == 10
+    assert not mapping
+
+
+def test_alias_argument_guard_preserves_all_real_force_samples_and_filters():
+    record = BASE / "host-d62.json"
+    assert digest(record) == "2dcc8f2fcea4265e039fca9c9da9bcb5d60f7d21d426627624de84bc78de1fd9"
+    fresh = json.loads(record.read_bytes())
+    previous = json.loads((BASE / "host-d56.json").read_bytes())
+    assert fresh["actual_git_revision"] == "426616d8770b2c9db0ccd2f9e13104891230b436"
+    assert fresh["tree"] == "84fa9528b71db30271b98daa337c49fe61ac10dc"
+    assert fresh["source_snapshot_sha256"] == "fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7"
+    assert fresh["source_count"] == 1295 and fresh["fresh_native_execution"] is False
+    assert fresh.keys() == previous.keys()
+    changed = {name for name in previous if previous[name] != fresh[name]}
+    assert changed == {"actual_git_revision", "tree", "source_snapshot_sha256", "source_count",
+                       "source_identity", "formulas", "host", "units_git_blobs"}
+    assert set(previous["units_git_blobs"].values()) == set(fresh["units_git_blobs"].values())
+    before, after = previous["source_identity"], fresh["source_identity"]
+    assert before.keys() == after.keys()
+    assert {name for name in before if before[name] != after[name]} == {"src/ls_prepost_mcp/server.py"}
+    for name, expected in after.items():
+        assert digest(ROOT / name) == expected
+    assert fresh["matched_csv_files"] == 120
+    ids = set()
+    for name in ("observations.json", "host-d33.json", "host-d34.json", "host-d56.json", "host-d62.json"):
+        for row in json.loads((BASE / name).read_bytes())["host"]:
+            assert set(row["jobs"]) == {"full", "compact"}
+            for jobs in row["jobs"].values():
+                assert len(jobs) == 2 and ids.isdisjoint(jobs)
+                ids.update(jobs)
+    assert len(ids) == 100
     for prior, row in zip(previous["host"], fresh["host"], strict=True):
         assert row == dict(prior, jobs=row["jobs"]) and row["samples"] == 1500
         assert len(row["filters"]) == 8 and set(row["xy_pair_sha256"]) == {"s", "ms"}

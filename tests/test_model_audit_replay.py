@@ -5,6 +5,7 @@ import json
 import re
 from datetime import datetime
 
+from tests.p06_p09_replay import assert_after_host
 from tests.test_model_audit_entry_receipts import DIRECT, ENTRY
 from tests.test_model_audit_receipts import (
     ARCHIVE,
@@ -232,7 +233,7 @@ def test_missing_corner_changes_only_the_affected_coverage_and_limit_checks():
             check_source(name, amended[name], coverage["head"])
         if token != amended[name]:
             check_source(name, token, latest["head"])
-        assert digest(PROJECT / name) == token
+        assert_after_host(name, token)
     assert set(proof["related_tests"]) == {"tests/test_incomplete_cell_quality.py", "tests/test_incomplete_cell_limits.py"}
     for name, token in proof["related_tests"].items():
         check_source(name, token, coverage["head"])

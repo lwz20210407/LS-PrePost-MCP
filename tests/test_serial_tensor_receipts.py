@@ -6,6 +6,7 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
+from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -242,7 +243,11 @@ def test_each_d56_history_is_disjoint_and_every_default_and_compact_tensor_is_un
                        "src/ls_prepost_mcp/tensor_field.py"}
     assert len(replay["source_identity"]) == 27
     for name, expected in replay["source_identity"].items():
-        assert digest(ROOT / name) == expected
+        if name == "src/ls_prepost_mcp/server.py":
+            # Canonical calls use the strict parser on both builds.
+            assert_server_extension(ROOT / name, expected)
+        else:
+            assert digest(ROOT / name) == expected
     title = replay["title_warning"]
     assert title == dict(DATA["title_warning"], warning_count=dict(DATA["title_warning"]["warning_count"], ch413=28))
     assert title["utf8_decode"] == "failed" and not title["presentation_verified"]
