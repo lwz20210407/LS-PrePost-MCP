@@ -50,5 +50,29 @@ def test_the_same_nine_files_recheck_current_curve_and_history_validity():
     }
     for key in ("passed", "failed", "errors", "skipped", "tests", "counts", "case_set_sha256"):
         assert fresh["cases"][key] == data["cases"][key]
-    for item in fresh["product_source_identity"] + fresh["test_source_identity"]:
+    path = FOLDER / "sweep-trace.json"
+    assert digest(path) == "d76a4c9ab75131798f87fc474f933564d0fe74ea023d42ed123df6cb4c7ce228"
+    current = json.loads(path.read_bytes())
+    assert current["actual_git_revision"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert current["source_snapshot_sha256"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
+    assert current["prior_sha256_lf"] == digest(FOLDER / "differentiation.json")
+    assert current["working_tree_dirty"] is current["native_executed"] is False
+    assert current["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
+    assert current["product_source_identity"] == fresh["product_source_identity"]
+    before, after = fresh["test_source_identity"], current["test_source_identity"]
+    assert [x["path"] for x in before] == [x["path"] for x in after] == fresh["cases"]["tests"]
+    sweep = "tests/test_workflow_sweeps.py"
+    assert [a["path"] for a, b in zip(before, after, strict=True) if a != b] == [sweep]
+    assert current["retained_case_set_sha256"] == fresh["cases"]["case_set_sha256"]
+    assert current["additional_tests"] == [
+        ["tests.test_workflow_sweeps", "test_case_trace_round_trips_nested_values_and_quoted_text"]
+    ]
+    result = current["cases"]
+    assert result["case_set_sha256"] == "b47c35b7f79fec49d0b877a2bca583de81495e718f9e151d6cabff8219c2f362"
+    assert result["tests"] == fresh["cases"]["tests"]
+    counts = dict(fresh["cases"]["counts"])
+    counts[sweep] += 1
+    assert result["counts"] == counts and result["passed"] == sum(counts.values()) == 130
+    assert result["failed"] == result["errors"] == result["skipped"] == 0
+    for item in current["product_source_identity"] + after:
         assert digest(ROOT / item["path"]) == item["sha256_lf"]
