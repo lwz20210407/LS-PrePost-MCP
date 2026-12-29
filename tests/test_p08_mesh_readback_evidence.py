@@ -6,6 +6,7 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.part_endpoint_evidence import SELECTORS, check_endpoint_source
 from tests.quality_source_evidence import QUALITY, check_after_d75
 from tools.verify_p08_mesh_roundtrip import CAPTURE_SOURCE_PATHS, CASE_IDS, case_spec, compare_typed
 
@@ -48,11 +49,16 @@ def test_actual_mesh_matrix_is_finite_source_bound_and_preserves_scope():
     for path, blob in zip(paths, current, strict=True):
         identity = identities[path]
         assert blobs[path] == identity["git_blob_id"], path
-        if path == QUALITY and data["actual_git_revision"] == "a6dde2a55e0040b92b77af25596cbc47468134ff":
-            # D75 observed these 32 jobs. D78 only added IDs to the unsupported-solid diagnostic.
-            assert blobs[path] == "3c390ffab88494e9b6dc48288b8057dfac081521"
-            assert blob == "dcc8378f1b951f581d8df46a5146b6babd1588b6"
-            check_after_d75(path, identity["git_lf_sha256"])
+        if path in (QUALITY, SELECTORS) and data["actual_git_revision"] == "a6dde2a55e0040b92b77af25596cbc47468134ff":
+            # These 32 archived jobs predate D78's solid diagnostic and D79's beam endpoint ownership.
+            if path == QUALITY:
+                assert blobs[path] == "3c390ffab88494e9b6dc48288b8057dfac081521"
+                assert blob == "dcc8378f1b951f581d8df46a5146b6babd1588b6"
+                check_after_d75(path, identity["git_lf_sha256"])
+            else:
+                assert blobs[path] == "d81982c6fff4853bc8a2e6121d1f2f418d6d0f0f"
+                assert blob == "b9fdddcd3be56c991a0cd40efae72e475caf9a54"
+                check_endpoint_source(path, identity["git_lf_sha256"])
             raw_lf = subprocess.check_output(["git", "cat-file", "blob", blobs[path]], cwd=ROOT, timeout=30)
         else:
             assert blob == blobs[path], path
