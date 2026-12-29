@@ -22,7 +22,8 @@ MESH_REPLAY = ROOT / "docs/decisions/evidence/a10-compact-mesh-discovery"
 ROUTING_REPLAY = ROOT / "docs/decisions/evidence/a10-contact-routing"
 DISCOVERY = ROOT / "docs/decisions/evidence/a10-contact-discovery"
 ATTRIBUTED = DISCOVERY.parent / "a10-attributed-search"
-EVIDENCE = DISCOVERY.parent / "a10-boundary-sets"
+BOUNDARY = DISCOVERY.parent / "a10-boundary-sets"
+EVIDENCE = BOUNDARY.parent / "a10-api-identifiers"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
 DECK = "src/ls_prepost_mcp/domain/model/deck.py"
 MATERIALS = "src/ls_prepost_mcp/domain/model/materials.py"
@@ -153,7 +154,7 @@ def _check_scope_changes(old, new):
 
 def test_boundary_and_set_replay_preserves_all_frozen_results_and_source_bindings():
     old = _check_replay_files(ATTRIBUTED, "e40050d91c913a4e7fc8f36dc32891f21f7590d9ac9f0b53a3381c908428bd5f")
-    new = _check_replay_files(EVIDENCE, "40a2be03459b16c77500a7d0a2b30301c5dbb596ad56ea1e6a8a83c94d21654f")
+    new = _check_replay_files(BOUNDARY, "40a2be03459b16c77500a7d0a2b30301c5dbb596ad56ea1e6a8a83c94d21654f")
     assert new["actual_git_revision"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
     assert old["sets"] == new["sets"]
     assert old["runner_source_identity"] == new["runner_source_identity"]
@@ -172,6 +173,29 @@ def test_boundary_and_set_replay_preserves_all_frozen_results_and_source_binding
         }
     tests = zip(old["test_source_identity"], new["test_source_identity"], strict=True)
     assert [(a["path"], b["path"]) for a, b in tests if a != b] == [
+        ("tests/test_a10_current_replay_evidence.py", "tests/test_a10_current_replay_evidence.py")
+    ]
+
+
+def test_api_ranking_refresh_keeps_all_public_top_three_rows_including_misses():
+    old = _check_replay_files(BOUNDARY, "40a2be03459b16c77500a7d0a2b30301c5dbb596ad56ea1e6a8a83c94d21654f")
+    new = _check_replay_files(EVIDENCE, "d0373046d3f901edba2e72b6ab65d1162daa4eaef3d843eb3a1f176a735f2e2e")
+    assert new["actual_git_revision"] == "5e3412a86e86a682b83b30334c798104d2e32ad5"
+    assert old["sets"] == new["sets"] and new["index"]["visibility"] == {"public": 68385}
+    assert sum(s["run"]["queries"] for s in new["sets"].values()) == 98
+    assert old["runner_source_identity"] == new["runner_source_identity"]
+    models = {"src/ls_prepost_mcp/model_recipes.py", "src/ls_prepost_mcp/model_target_tools.py"}
+    for first, second, count, changes in (
+        (old["product_source_identity"], new["product_source_identity"], 33,
+         models | {"src/ls_prepost_mcp/knowledge_index.py"}),
+        (old["index"]["build"]["input_source_identity"], new["index"]["build"]["input_source_identity"], 93, models),
+    ):
+        previous, current = ({r["path"]: r for r in rows} for rows in (first, second))
+        assert len(previous) == len(current) == len(first) == len(second) == count
+        assert previous.keys() == current.keys()
+        assert {path for path in previous if previous[path] != current[path]} == changes
+    cases = zip(old["test_source_identity"], new["test_source_identity"], strict=True)
+    assert [(a["path"], b["path"]) for a, b in cases if a != b] == [
         ("tests/test_a10_current_replay_evidence.py", "tests/test_a10_current_replay_evidence.py")
     ]
 

@@ -12,6 +12,7 @@ from examples.workflows.engineering_request import call, connect
 from examples.workflows.fixture_roundtrip import fixture
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.service import Service
+from tests.p06_p09_replay import check_after_d72
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
@@ -28,7 +29,10 @@ SETS = json.loads(SET_FILE.read_bytes())
 D69 = SETS["source"]["new"]
 REFERENCE_FILE = OBSERVED.with_name("replay-d69r.json")
 REFERENCES = json.loads(REFERENCE_FILE.read_bytes())
-ACTIVE = REFERENCES["source"]["new"]
+D69R = REFERENCES["source"]["new"]
+PROPERTY_FILE = OBSERVED.with_name("replay-d72.json")
+PROPERTIES = json.loads(PROPERTY_FILE.read_bytes())
+ACTIVE = PROPERTIES["source"]["new"]
 REOPEN = EVIDENCE / "p06-contact-creation"
 NATIVE = json.loads((REOPEN / "reopen.json").read_bytes())
 FLAGS = ("isym", "erosop", "iadj")
@@ -105,20 +109,34 @@ def test_registered_contact_recipes_bind_the_measured_keyword_sources():
     for key in ("schema", "task", "related", "level", "provenance", "protected"):
         assert REFERENCES[key] == SETS[key]
     assert not any(REFERENCES[key] for key in ("acceptance_changed", "native_executed", "solver_executed"))
-    assert ACTIVE["head"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
-    assert ACTIVE["snapshot"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
-    assert (ACTIVE["count"], ACTIVE["raw_files"], ACTIVE["dirty"]) == (1349, 168, False)
-    assert ACTIVE["route_lf"] == D69["route_lf"] and ACTIVE["pins_lf"].keys() == D69["pins_lf"].keys()
-    assert [p for p, v in D69["pins_lf"].items() if ACTIVE["pins_lf"][p] != v] == ["domain/model/references.py"]
+    assert D69R["head"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert D69R["snapshot"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
+    assert (D69R["count"], D69R["raw_files"], D69R["dirty"]) == (1349, 168, False)
+    assert D69R["route_lf"] == D69["route_lf"] and D69R["pins_lf"].keys() == D69["pins_lf"].keys()
+    assert [p for p, v in D69["pins_lf"].items() if D69R["pins_lf"][p] != v] == ["domain/model/references.py"]
+    assert digest(PROPERTY_FILE.read_bytes()) == "d15199a4c0f8238c6816ad3173f77e6ac2e545c5355ee583b9e3818759c5b735"
+    assert PROPERTIES["previous_lf"] == digest(SET_FILE.read_bytes())
+    assert PROPERTIES["previous_route_lf"] == digest(REFERENCE_FILE.read_bytes())
+    for key in ("schema", "task", "related", "level", "provenance", "protected"):
+        assert PROPERTIES[key] == REFERENCES[key]
+    assert not any(PROPERTIES[key] for key in ("acceptance_changed", "native_executed", "solver_executed"))
+    assert ACTIVE["head"] == "2d5d432e0bab94fb94d7b771a25aef5d08738874"
+    assert ACTIVE["snapshot"] == "d80d00a2951fc179ad88442faa4878a2594b1b4d1c5c97dd47a239badc6c11d5"
+    assert (ACTIVE["count"], ACTIVE["raw_files"], ACTIVE["dirty"]) == (1353, 168, False)
+    assert ACTIVE["headers"] == D69R["headers"] and ACTIVE["pins_lf"] == D69R["pins_lf"]
+    assert ACTIVE["route_lf"].keys() == D69R["route_lf"].keys()
+    assert [p for p, v in D69R["route_lf"].items() if ACTIVE["route_lf"][p] != v] == [
+        "src/ls_prepost_mcp/model_target_tools.py",
+    ]
     note = OBSERVED.with_name("replay-d69-log.json").read_bytes()
     assert digest(note) == "29596b0e20d5682d3c306fdc3a9ebf67de635e246eea7cbe9bec6d4b149b4361"
     fixed = json.loads(note)
     assert fixed["rechecked"] and fixed["previous_lf"] == REFERENCES["previous_lf"]
     assert fixed["inventory"] == D69["inventory"] and fixed["raw_files"] == D69["raw_files"]
     assert D69["log"] == digest(b"") and fixed["log_bytes"] == 18839
-    assert len({fixed["log"], D69["log"], ACTIVE["log"]}) == 3
+    assert len({fixed["log"], D69["log"], D69R["log"], ACTIVE["log"]}) == 4
     for path, token in ACTIVE["route_lf"].items():
-        assert digest((ROOT / path).read_bytes()) == token, path
+        check_after_d72(path, token)
     for path, token in ACTIVE["pins_lf"].items():
         assert digest((ROOT / "src/ls_prepost_mcp" / path).read_bytes()) == token, path
     assert CURRENT["provenance"] == DATA["provenance"] and CURRENT["protected"] == DATA["protected"]
@@ -136,7 +154,7 @@ def test_historical_candidate_code_is_available_at_each_measured_revision():
         assert digest(git("show", source["head"] + ":" + path)) == source["pins_lf"]["automation/contact_recipes.py"]
     old, new = DATA["source"]["old"], DATA["source"]["new"]
     assert git("diff", "--name-only", old["head"], new["head"], "--", "src", "examples").decode().splitlines() == [path]
-    for source in (new, D62, D68, D69, ACTIVE):
+    for source in (new, D62, D68, D69, D69R, ACTIVE):
         paths = dict(source["route_lf"])
         paths.update({"src/ls_prepost_mcp/" + p: v for p, v in source["pins_lf"].items()})
         data = subprocess.check_output(
@@ -189,7 +207,7 @@ def test_only_erosion_schema_changed_and_all_five_exact_references_rotated(tmp_p
             assert not service.find_recipe(query)
             assert service.find_recipe(query, include_candidates=True) == [row]
         assert (previous["schema"] != header["schema"]) == (short == "eroding")
-        for source in (old, new, D62, D68, D69, ACTIVE):
+        for source in (old, new, D62, D68, D69, D69R, ACTIVE):
             # The earlier erosion candidate used the sliding schema, excluding all three switches.
             use_sliding = source is old and short == "eroding"
             params = rows["contact:automatic_surface_to_surface"]["parameters"] if use_sliding else row["parameters"]
@@ -256,7 +274,7 @@ def test_rejections_and_generated_inputs_agree_with_archived_five_build_reopen_b
             assert item["receipt"] != previous["created"][key]["receipt"]
             seen.add(item["job"])
     assert len(seen) == 42
-    for before, after, total in ((CARDS, SETS, 56), (SETS, REFERENCES, 70)):
+    for before, after, total in ((CARDS, SETS, 56), (SETS, REFERENCES, 70), (REFERENCES, PROPERTIES, 84)):
         for profile in ("full", "compact"):
             previous = before["observations"]["new"][profile]
             active = after["observations"]["new"][profile]

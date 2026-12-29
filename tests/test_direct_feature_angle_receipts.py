@@ -28,6 +28,7 @@ from tests.g03_part_scope_checks import (
     check_segment_pairs,
     digest,
 )
+from tests.save_schema_evidence import assert_save_schema_extension
 
 
 def test_typed_predicates_are_bound_to_the_checked_shell_implementation():
@@ -159,8 +160,27 @@ def test_typed_predicates_are_bound_to_the_checked_shell_implementation():
     assert {k for k in latest["sources"] if latest["sources"][k] != repeat["sources"][k]} == {
         "src/ls_prepost_mcp/domain/model/geometry.py",
     }
-    for name, token in latest["sources"].items():
-        assert digest(ROOT / name) == token
+    refreshed_path = PID.parent / "g03-property-validation-edit/direct.json"
+    assert digest(refreshed_path) == "96070f276b005a0b43630587df2d908e4628fa027b96b3c4abcd30eaf2520b27"
+    refreshed = json.loads(refreshed_path.read_bytes())
+    assert refreshed.keys() == latest.keys()
+    assert {k for k in refreshed if refreshed[k] != latest[k]} == {
+        "source_file_count", "tree", "measured_source", "sources", "rows",
+    }
+    assert refreshed["tree"] == "256242729c50f184b4c1bdc64b631ebfb2a61b85" and refreshed["source_file_count"] == 1353
+    assert refreshed["measured_source"] == dict(
+        latest["measured_source"], actual_git_head="2d5d432e0bab94fb94d7b771a25aef5d08738874",
+        source_snapshot_sha256="d80d00a2951fc179ad88442faa4878a2594b1b4d1c5c97dd47a239badc6c11d5",
+    )
+    assert refreshed["sources"].keys() == latest["sources"].keys()
+    assert {k for k in refreshed["sources"] if refreshed["sources"][k] != latest["sources"][k]} == {
+        "src/ls_prepost_mcp/model_target_tools.py",
+    }
+    for name, token in refreshed["sources"].items():
+        if name == "src/ls_prepost_mcp/model_target_tools.py":
+            assert_save_schema_extension(ROOT / name, token)
+        else:
+            assert digest(ROOT / name) == token
 
 
 def test_each_typed_call_reproduces_prior_and_same_source_plans_without_injected_ids():
@@ -212,6 +232,11 @@ def test_each_typed_call_reproduces_prior_and_same_source_plans_without_injected
     for key, row in latest.items():
         assert row == dict(repeat[key], job=row["job"], receipt_sha256=row["receipt_sha256"])
     assert len(old_ids | {row["job"] for row in latest.values()}) == 468
+    old_ids.update(row["job"] for row in latest.values())
+    refreshed = _check_direct(PID.parent / "g03-property-validation-edit", check_paired, check_pairs)
+    for key, row in refreshed.items():
+        assert row == dict(latest[key], job=row["job"], receipt_sha256=row["receipt_sha256"])
+    assert len(old_ids | {row["job"] for row in refreshed.values()}) == 504
 
 
 def _check_direct(folder, older, latest):

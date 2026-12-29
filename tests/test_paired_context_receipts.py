@@ -185,7 +185,20 @@ def test_context_replay_source_and_prior_counterexamples():
     assert {k for k in modules if modules[k] != checked[k]} == {
         "src/ls_prepost_mcp/domain/model/" + name + ".py" for name in ("geometry", "operations", "references")
     }
-    for filename, sha in modules.items():
+    path = FOLDER / "context-74.json"
+    assert digest(path) == "268aaaae2069b260a76e37054df55f0bac5a565cc81f69016fd6ac7807b179af"
+    saved = json.loads(path.read_bytes())
+    assert saved["revision"] == "5e3412a86e86a682b83b30334c798104d2e32ad5"
+    assert saved["tree"] == "75dc6a763e2188c69f6e2e7442d1053b79d3720c"
+    assert saved["snapshot"] == "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82"
+    assert saved["source_count"] == 1367 and saved["native"] is False
+    assert saved.keys() == refreshed.keys()
+    assert {k for k in refreshed if saved[k] != refreshed[k]} == {
+        "revision", "tree", "snapshot", "modules", "cases", "source_count",
+    }
+    assert saved["modules"].keys() == modules.keys()
+    assert {k for k in modules if modules[k] != saved["modules"][k]} == {"src/ls_prepost_mcp/model_target_tools.py"}
+    for filename, sha in saved["modules"].items():
         assert digest(ROOT / filename) == sha, filename
     ids = set()
     for before, after in zip(RECORD["cases"], active["cases"], strict=True):
@@ -225,6 +238,8 @@ def test_context_replay_source_and_prior_counterexamples():
     assert len(ids) == 368
     _compare_replay(new, refreshed, ids)
     assert len(ids) == 414
+    _compare_replay(refreshed, saved, ids)
+    assert len(ids) == 460
     assert [(e["pid"], e["unrelated_card"]) for e in RECORD["counterexamples"]] == [
         (120, "*ELEMENT_BEAM"), (1, "*ELEMENT_MASS_PART")]
     for row in RECORD["counterexamples"]:

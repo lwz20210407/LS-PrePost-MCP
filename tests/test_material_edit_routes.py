@@ -18,8 +18,10 @@ from tests.material_contract_history import (
     SOURCE,
     boundary_route,
     contact_contracts,
+    control_route,
     digest,
     intermediate_route,
+    property_route,
     read_route,
     reference_route,
 )
@@ -34,7 +36,8 @@ def stable(data):
 
 
 @pytest.mark.parametrize(("load", "count", "changed_count"), [
-    (read_route, 1333, 11), (boundary_route, 1344, 14), (reference_route, 1349, 14),
+    (read_route, 1333, 11), (boundary_route, 1344, 14), (reference_route, 1349, 14), (property_route, 1353, 15),
+    (control_route, 1367, 15),
 ])
 def test_source_and_profile_receipts_cover_the_same_host_transaction(load, count, changed_count):
     data = load()
@@ -44,7 +47,7 @@ def test_source_and_profile_receipts_cover_the_same_host_transaction(load, count
     assert prior["current"] == data["previous"] != data["current"] == data["sources_lf"][data["source"]]
     sources, old_sources = data["sources_lf"], data["prior_sources_lf"]
     assert len(sources) == 38 and len(old_sources) == 26
-    active = reference_route()["sources_lf"]
+    active = control_route()["sources_lf"]
     assert active.keys() == sources.keys()
     assert active == {p: digest(ROOT / p) for p in active}
     assert len(data["changed"]) == changed_count
@@ -108,7 +111,7 @@ def test_source_and_profile_receipts_cover_the_same_host_transaction(load, count
 
 def test_material_output_diff_only_removes_unrequested_dimensional_values(tmp_path):
     pytest.importorskip("ansys.dyna.core")
-    data = reference_route()
+    data = control_route()
     prior = json.loads((HERE / "d62.json").read_bytes())
     service = Service(Settings(tmp_path / "work", allowed_roots=(tmp_path,)))
     source = tmp_path / "impact.k"
@@ -133,7 +136,7 @@ def test_material_output_diff_only_removes_unrequested_dimensional_values(tmp_pa
     assert material_bindings.check_bindings(source)["parts"] == [[1, 1, 1, 0], [2, 41, 31, 51]]
 
 
-def test_both_revisions_match_the_archived_git_content():
+def test_all_revisions_match_the_archived_git_content():
     def git(*args, **kwargs):
         return subprocess.check_output(["git", *args], cwd=ROOT, timeout=45, **kwargs)
 
@@ -141,7 +144,11 @@ def test_both_revisions_match_the_archived_git_content():
         pytest.skip("Historical routing captures require their Git objects")
     data = read_route()
     latest = boundary_route()
-    active = reference_route()
+    reference = reference_route()
+    assert git("rev-parse", reference["head"] + "^{tree}").decode().strip() == reference["tree"]
+    properties = property_route()
+    assert git("rev-parse", properties["head"] + "^{tree}").decode().strip() == properties["tree"]
+    active = control_route()
     assert git("rev-parse", active["head"] + "^{tree}").decode().strip() == active["tree"]
     assert git("rev-parse", latest["head"] + "^{tree}").decode().strip() == latest["tree"]
     intermediate = intermediate_route()
@@ -149,6 +156,7 @@ def test_both_revisions_match_the_archived_git_content():
     assert git("rev-parse", data["head"] + "^{tree}").decode().strip() == data["tree"]
     for head, files in [(SOURCE, data["prior_sources_lf"]), (data["head"], data["sources_lf"]),
                         (intermediate["head"], intermediate["sources_lf"]), (latest["head"], latest["sources_lf"]),
+                        (reference["head"], reference["sources_lf"]), (properties["head"], properties["sources_lf"]),
                         (active["head"], active["sources_lf"])]:
         request = "".join(f"{head}:{path}\n" for path in files).encode()
         stream = io.BytesIO(git("cat-file", "--batch", input=request))
@@ -211,6 +219,26 @@ def test_reference_validation_rotates_all_pins_and_rejects_four_revisions():
         "src/ls_prepost_mcp/domain/model/references.py",
     }
     _check_rebinding(active, previous, {"62", "65", "68", "69"})
+
+
+def test_property_validation_rotates_all_pins_and_rejects_five_revisions():
+    active = property_route()
+    previous = reference_route()
+    assert active["prior_sources_lf"] == previous["prior_sources_lf"]
+    assert {n for n, v in active["sources_lf"].items() if previous["sources_lf"][n] != v} == {
+        "src/ls_prepost_mcp/model_recipes.py", "src/ls_prepost_mcp/model_target_tools.py",
+    }
+    _check_rebinding(active, previous, {"62", "65", "68", "69", "69r"})
+
+
+def test_control_and_save_checks_rotate_all_pins_and_reject_six_revisions():
+    active = control_route()
+    previous = property_route()
+    assert active["prior_sources_lf"] == previous["prior_sources_lf"]
+    assert {n for n, v in active["sources_lf"].items() if previous["sources_lf"][n] != v} == {
+        "src/ls_prepost_mcp/model_recipes.py", "src/ls_prepost_mcp/model_target_tools.py",
+    }
+    _check_rebinding(active, previous, {"62", "65", "68", "69", "69r", "72"})
 
 
 def _check_rebinding(active, previous, revisions):

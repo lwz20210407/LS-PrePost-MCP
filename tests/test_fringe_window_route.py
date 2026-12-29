@@ -59,6 +59,7 @@ def test_no_silent_graphics_or_inherited_support(tmp_path, monkeypatch, service,
 @pytest.mark.parametrize("kw,zoom", [
     (dict(view="right"), .65), (dict(view="right", zoom=1.33), 1.33), ({}, 1.),
     (dict(family="shell", layer="mid", stored_point="auto"), 1.),
+    (dict(family="shell", part_id=20, layer="mid", stored_point="auto"), 1.2),
     (dict(quantity="pressure"), 1.),
     (dict(family="node", quantity="disp_x", part_id=10, units="m"), 1.2),
     (dict(family="node", quantity="velo_y", part_id=10, units="m/s"), 1.2),

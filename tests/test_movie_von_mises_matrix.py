@@ -8,6 +8,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from ls_prepost_mcp.fringe_image import compare
+from tests.fringe_archive_evidence import assert_archive_module
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
@@ -153,7 +154,7 @@ def test_replayed_movies_bind_rendering_sources_and_reproduce_every_frame():
             previous = replay["actual_git_revision"] + ":src/ls_prepost_mcp/" + name
             blob = subprocess.check_output(["git", "show", previous], cwd=ROOT)
             assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == expected
-        assert digest(root / name) == active[name], name
+        assert_archive_module(root / name, active[name])
     for record in (fresh, replay, exact):
         assert record.keys() == DATA.keys()
         for key in DATA.keys() - {"actual_git_revision", "source_tree", "source_snapshot_sha256", "verified_builds"}:

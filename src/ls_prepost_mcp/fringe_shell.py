@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 import numpy as np
 from PIL import Image
 
-from .fringe_presentation import result_name
+from .fringe_presentation import averaged_shell_zoom, result_name
 from .fringe_validation import make_program
 from .native import commands as nc
 from .native.fringe_layouts import fringe_layout
@@ -215,11 +215,12 @@ def classify(expected, observed, requested):
                 observed=matches[0], patches=len(expected), distinct=distinct, mismatches=errors)
 
 
-def averaging_program(s, time, bounds, quantity, layer, point, mode, *, avg_opt=0):
+def averaging_program(s, time, bounds, quantity, layer, point, mode, *, avg_opt=0, part_id=None, zoom=None):
     require(type(avg_opt) is int and avg_opt in (0, 1), "Unknown SCL averaging option")
     require(mode in (*MODES, "default"), "Unknown averaging mode")
-    scl, commands = make_program(s, time, None, *bounds, "isometric-fit", family="shell",
-                                 quantity=quantity, stored_point=point, layer=layer)
+    zoom = averaged_shell_zoom(part_id, zoom)
+    scl, commands = make_program(s, time, part_id, *bounds, "isometric", family="shell",
+                                 quantity=quantity, stored_point=point, layer=layer, zoom=zoom)
     # The CSV must be closed before native display averaging is requested.
     tag = f'SCLFringeDCToModel(SHELL,0,n,v,{s},"{result_name(quantity)}");'
     require(scl.count(tag) == 1 and scl.count("SCLFringeDCToModel(") == 1
@@ -236,12 +237,18 @@ def averaging_program(s, time, bounds, quantity, layer, point, mode, *, avg_opt=
     return scl, "\n".join(lines)
 
 
-def geometry(a, state):
+def geometry(a, state, *, selected_ids=None):
     ids = a["element_shell_ids"]
     nodes, conn = a["node_ids"], a["element_shell_node_indexes"]
     require(nodes.ndim == 1 and len(nodes) == len(np.unique(nodes)) and conn.shape == (len(ids), 4)
             and np.issubdtype(conn.dtype, np.integer) and conn.min() >= 0 and conn.max() < len(nodes),
             "Missing or ambiguous shell connectivity")
+    if selected_ids is not None:
+        # Keep the model's ordering, even when the reader CSV uses a different row order.
+        keep = np.isin(ids, list(selected_ids))
+        ids, conn = ids[keep], conn[keep]
+        require(len(ids) > 0 and len(ids) == len(selected_ids) and set(ids) == set(selected_ids),
+                "Invalid shell selection for projected averaging")
     coord = a["node_displacement"][state-1]
     require(coord.shape == (len(nodes), 3), "Invalid deformed coordinates")
     quads, connectivity = coord[conn].astype(float), nodes[conn]

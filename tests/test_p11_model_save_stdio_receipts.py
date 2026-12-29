@@ -14,6 +14,18 @@ TOOLS = {"compact": "lspp_run_operation", "full": "save_model"}
 TYPOS = ["expected_count", "expected_part_id", "output_dir"]
 COUNTS = {"nodes": 1946, "elements": 1341}
 PARTS = [10, 20, 100]
+TARGET = "src/ls_prepost_mcp/model_target_tools.py"
+BEFORE = "55da875f57854c63ef6683b8ee482973a3c32b0c09f7aa0829fa03799dafa353"
+
+
+def _digest(path):
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def _current():
+    path = RECORD.with_name("save-schema.json")
+    assert _digest(path) == "1468cf7eaee808219ac13b93065e37a6eadf9c46676621484ef558f893a21130"
+    return json.loads(path.read_bytes())
 
 
 def read():
@@ -33,6 +45,10 @@ def test_save_model_stdio_five_builds_bind_source_and_preserve_previous_failure(
     for path, checksum in record["source_identity"].items():
         if path == "src/ls_prepost_mcp/compact_server.py":
             assert_compact_direct_extension(ROOT / path, checksum)
+            continue
+        if path == TARGET:
+            assert checksum == BEFORE
+            assert _current()["source_identity"][path] == _digest(ROOT / path)
             continue
         content = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
         assert hashlib.sha256(content).hexdigest() == checksum, path
@@ -125,7 +141,11 @@ def test_zero_count_and_empty_part_expectations_are_preserved_and_checked_before
     assert after.keys() - before.keys() == {"src/ls_prepost_mcp/domain/model/tree.py"}
     assert {key for key in before if before[key] != after[key]} == {"src/ls_prepost_mcp/compact_server.py"}
     for name, expected in after.items():
-        assert hashlib.sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == expected
+        if name == TARGET:
+            assert expected == BEFORE
+            assert _current()["source_identity"][name] == _digest(ROOT / name)
+        else:
+            assert _digest(ROOT / name) == expected
     prior = {(g["version"], g["profile"]): g for g in old["groups"]}
     for group in latest["groups"]:
         first = prior.pop((group["version"], group["profile"]))
@@ -216,3 +236,48 @@ def test_before_and_after_model_check_change_are_separate_equivalent_runs():
     assert len(ids) == len(set(ids)) == 420
     assert len(receipts) == len(set(receipts)) == 660
     assert old["groups"] == last["groups"] == assembly["groups"] == output["groups"] == arguments["groups"] == new["groups"]
+
+
+def test_both_save_schemas_preserve_reopen_diagnostics_across_the_five_builds():
+    current = _current()
+    previous = json.loads(RECORD.with_name("zero-counts.json").read_bytes())
+    assert current["actual_git_revision"] == "5e3412a86e86a682b83b30334c798104d2e32ad5"
+    assert current["source_tree"] == "75dc6a763e2188c69f6e2e7442d1053b79d3720c"
+    assert current["source_count"] == 1367 and current["source_snapshot_sha256"] == (
+        "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82"
+    )
+    assert current["plan_sha256"] == "bca5ee10ce50cb30fd8d9eda8950c127a59acc4546d3aad19108e5a0408e5a77"
+    assert current["auditor_sha256"] == "eb85c91536be903e101813991df03114efde9f0b70953fcbd4adc9f16d0d9c4b"
+    assert current["prior"] == previous["prior"] and current["input_tree"] == previous["input_tree"]
+    before, after = previous["source_identity"], current["source_identity"]
+    assert len(after) == 19 and after.keys() - before.keys() == {
+        "src/ls_prepost_mcp/" + n for n in (
+            "operation_registry.py", "domain/model/includes.py", "data/operations.json", "workflow_runtime.py",
+        )
+    }
+    assert {k for k in before if before[k] != after[k]} == {TARGET}
+    for name, token in after.items():
+        assert _digest(ROOT / name) == token, name
+    _check_unknown_arguments(current)
+    ids, engines = _verify_native_counts(current, dict(nodes=0, elements=0), [])
+    for old, wrong, parts in ((previous, dict(nodes=0, elements=0), []), (read(), dict(COUNTS, nodes=1947), [10, 20, 101])):
+        prior_ids, prior_engines = _verify_native_counts(old, wrong, parts)
+        assert ids.isdisjoint(prior_ids) and engines.isdisjoint(prior_engines)
+    old_groups = {(g["version"], g["profile"]): g for g in previous["groups"]}
+    assert len({g["schema_sha256"] for g in current["groups"]}) == 2
+    for group in current["groups"]:
+        prior = old_groups.pop((group["version"], group["profile"]))
+        assert group["schema_sha256"] != prior["schema_sha256"]
+        for key in ("config_sha256", "executable_sha256"):
+            assert group[key] == prior[key]
+        for row in group["requests"]:
+            folder = f"jobs/{row['job_id']}/deck"
+            assert row["source_unchanged"] is True
+            assert row["output"] == (folder + "/mainboltaexpl.k" if row["case"] == "valid" else None)
+            for obs in row["observations"]:
+                assert obs["elapsed_seconds"] > 0
+                reopened = obs["phase"] == "after_reopen"
+                assert obs["raw_reopen"] is reopened
+                expected = dict(cwd=folder, load_name="mainboltaexpl.k", normalized=False)
+                assert obs["input_open"] == (expected if reopened else None)
+    assert not old_groups

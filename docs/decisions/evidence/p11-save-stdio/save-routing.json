@@ -1,0 +1,728 @@
+{
+  "complete_sha256": "9386e44bdba088c0600878468e9962e5ded1ae8f21f93bb51721608f0e446ecd",
+  "driver": "0d1f8ced682645394a438174f4a3af0e840c5f77969079050693e146d7f2c94a",
+  "input_tree_unchanged": true,
+  "inputs": {
+    "bolted_connection_a.k": "409f5168355c5f364c87557e70b6ec7076f44d3441450150b11bb8263ae16794",
+    "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+    "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+    "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+  },
+  "jobs": 0,
+  "native": false,
+  "outputs": 0,
+  "pin": {
+    "count": 1367,
+    "head": "5e3412a86e86a682b83b30334c798104d2e32ad5",
+    "name": "cont27-captureD74",
+    "snapshot": "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82",
+    "tree": "75dc6a763e2188c69f6e2e7442d1053b79d3720c"
+  },
+  "rows": {
+    "compact": [
+      {
+        "case": "export_keyword",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\noutput_dir\n  Extra inputs are not permitted [type=extra_forbidden, input_value='should_not_exist', input_type=str]",
+        "error": true,
+        "hash": "14fdcef09c99a295336876bcc34e8b1185e35a8a5f4f2a906c25dfe73ddf2e2c",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "model": "mainboltaexpl.k",
+            "output_dir": "should_not_exist"
+          },
+          "execution": "direct",
+          "operation": "export_keyword"
+        }
+      },
+      {
+        "case": "checkpoint_gui_session",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\noutput_dir\n  Extra inputs are not permitted [type=extra_forbidden, input_value='should_not_exist', input_type=str]",
+        "error": true,
+        "hash": "c56b64c0b8484def61d223f1d99d772f4b1aacb0f581cef29793df120e30c0ea",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "output_dir": "should_not_exist",
+            "session_id": "offline"
+          },
+          "execution": "direct",
+          "operation": "checkpoint_gui_session"
+        }
+      },
+      {
+        "case": "save_model-gui-describe",
+        "diagnostic": "Error executing tool lspp_describe_operation: save_model has no GUI session route; use execution='direct' (no automatic batch fallback)",
+        "error": true,
+        "hash": "1a7225f2bb1f6b4464751ef7b7338e30e54106d23e0354a2eff6c048d88c1e1a",
+        "name": "lspp_describe_operation",
+        "request": {
+          "execution": "gui",
+          "operation": "save_model",
+          "session_id": "not-an-owned-session"
+        }
+      },
+      {
+        "case": "save_model-gui-preview",
+        "diagnostic": "Error executing tool lspp_run_operation: save_model has no GUI session route; use execution='direct' (no automatic batch fallback)",
+        "error": true,
+        "hash": "ae7a621e72491e81fad6e4e3c707b954cca5f0fc9707ddcf19c5298079a46632",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "gui",
+          "operation": "save_model",
+          "preview": true,
+          "session_id": "not-an-owned-session"
+        }
+      },
+      {
+        "case": "save_model-gui-execute",
+        "diagnostic": "Error executing tool lspp_run_operation: save_model has no GUI session route; use execution='direct' (no automatic batch fallback)",
+        "error": true,
+        "hash": "2f727aeb5d0f210ebb8a25effef1a2dad8e7a88f07625bf800067babaa986c3f",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "gui",
+          "operation": "save_model",
+          "preview": false,
+          "session_id": "not-an-owned-session"
+        }
+      },
+      {
+        "case": "save_model-typo-execute",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_counts.node.[key]\n  Input should be 'nodes' or 'elements' [type=literal_error, input_value='node', input_type=str]",
+        "error": true,
+        "hash": "ad25307164d96377a050f3f9137c5ba9007378581d205216a21024fef50d6940",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_counts": {
+              "node": 1
+            },
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "save_model",
+          "preview": false
+        }
+      },
+      {
+        "case": "save_model-typo-preview",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_counts.node.[key]\n  Input should be 'nodes' or 'elements' [type=literal_error, input_value='node', input_type=str]",
+        "error": true,
+        "hash": "be722646ece8018b147819f1a8861c75257214ad2d04946bb0aaee70e2621850",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_counts": {
+              "node": 1
+            },
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "save_model",
+          "preview": true
+        }
+      },
+      {
+        "case": "save_model-negative-execute",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_counts.nodes\n  Input should be greater than or equal to 0 [type=greater_than_equal, input_value=-1, input_type=int]",
+        "error": true,
+        "hash": "52b567676b0c8f196d3b451b0d31d51f0c2b632f4f2cd310797d084cdab27808",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_counts": {
+              "nodes": -1
+            },
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "save_model",
+          "preview": false
+        }
+      },
+      {
+        "case": "save_model-negative-preview",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_counts.nodes\n  Input should be greater than or equal to 0 [type=greater_than_equal, input_value=-1, input_type=int]",
+        "error": true,
+        "hash": "69e94e77dd3d2e5752e8fe696055965de5323f5094a416dc391a1fe79ff41c18",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_counts": {
+              "nodes": -1
+            },
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "save_model",
+          "preview": true
+        }
+      },
+      {
+        "case": "save_model-empty-execute",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_counts\n  Dictionary should have at least 1 item after validation, not 0 [type=too_short, input_value={}, input_type=dict]",
+        "error": true,
+        "hash": "c05a40413573043a4fe8a4d0ebda5c8b316267b3219039b71103447233889c11",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_counts": {},
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "save_model",
+          "preview": false
+        }
+      },
+      {
+        "case": "save_model-empty-preview",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_counts\n  Dictionary should have at least 1 item after validation, not 0 [type=too_short, input_value={}, input_type=dict]",
+        "error": true,
+        "hash": "1e1c2034faaa6ab42d867b825f8d84e89db64553dd4e8aa22f6531eb51a87eed",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_counts": {},
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "save_model",
+          "preview": true
+        }
+      },
+      {
+        "case": "save_model-zero-id-execute",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_part_ids.0\n  Input should be greater than or equal to 1 [type=greater_than_equal, input_value=0, input_type=int]",
+        "error": true,
+        "hash": "dbb2199a5e6ff9e39fb6b869080cb1591c4e54022f5e925339da12eda7792489",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_part_ids": [
+              0
+            ],
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "save_model",
+          "preview": false
+        }
+      },
+      {
+        "case": "save_model-zero-id-preview",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_part_ids.0\n  Input should be greater than or equal to 1 [type=greater_than_equal, input_value=0, input_type=int]",
+        "error": true,
+        "hash": "c30864b7e7bc7e39e627c73b1caedd63503d3737731c1b548f17a70dc8062aea",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_part_ids": [
+              0
+            ],
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "save_model",
+          "preview": true
+        }
+      },
+      {
+        "case": "save_model-duplicate-execute",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_part_ids\n  Value error, expected_part_ids requires unique positive integer IDs [type=value_error, input_value=[1, 1], input_type=list]",
+        "error": true,
+        "hash": "ae7c418e4dec7ff8588a8828d636bff2778e31220147c600ded25da9cc47826c",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_part_ids": [
+              1,
+              1
+            ],
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "save_model",
+          "preview": false
+        }
+      },
+      {
+        "case": "save_model-duplicate-preview",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_part_ids\n  Value error, expected_part_ids requires unique positive integer IDs [type=value_error, input_value=[1, 1], input_type=list]",
+        "error": true,
+        "hash": "8de653b0b4ee7cbbf0fcca381df4cb58fee001ddad7c1c90754d2b276fa85a3e",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_part_ids": [
+              1,
+              1
+            ],
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "save_model",
+          "preview": true
+        }
+      },
+      {
+        "case": "save_model-path-execute",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\noutput_dir\n  Extra inputs are not permitted [type=extra_forbidden, input_value='should_not_exist', input_type=str]",
+        "error": true,
+        "hash": "41bc6a2ba8c475011c9a0dbaa2f3c621ff6ee40cc858620e5bd3d6c28644e0be",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "model": "mainboltaexpl.k",
+            "output_dir": "should_not_exist"
+          },
+          "execution": "direct",
+          "operation": "save_model",
+          "preview": false
+        }
+      },
+      {
+        "case": "save_model-path-preview",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\noutput_dir\n  Extra inputs are not permitted [type=extra_forbidden, input_value='should_not_exist', input_type=str]",
+        "error": true,
+        "hash": "d4f5604a48ae036b7401d107d920edefa289db0a4a663688b6fd9f9cb247ba42",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "model": "mainboltaexpl.k",
+            "output_dir": "should_not_exist"
+          },
+          "execution": "direct",
+          "operation": "save_model",
+          "preview": true
+        }
+      },
+      {
+        "case": "save_model-recovery",
+        "error": false,
+        "hash": "449795141d35e95b3f76b002e36a4977c43629c4840042debe29e2d854f25482",
+        "name": "lspp_run_operation",
+        "preview": {
+          "arguments_valid": true,
+          "executed": false,
+          "execution": "direct",
+          "note": "Composition only; native readiness and engineering checks not performed",
+          "operation": "save_model",
+          "route": "direct",
+          "status": "planned"
+        },
+        "request": {
+          "arguments": {
+            "expected_counts": {
+              "elements": 0,
+              "nodes": 0
+            },
+            "expected_part_ids": [],
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "save_model",
+          "preview": true
+        }
+      },
+      {
+        "case": "model.save_model-gui-describe",
+        "diagnostic": "Error executing tool lspp_describe_operation: save_model has no GUI session route; use execution='direct' (no automatic batch fallback)",
+        "error": true,
+        "hash": "23b37b0536bb0d07836394ad3c7d7a837860cae51420f27b3bc0cc0a6e263d54",
+        "name": "lspp_describe_operation",
+        "request": {
+          "execution": "gui",
+          "operation": "model.save_model",
+          "session_id": "not-an-owned-session"
+        }
+      },
+      {
+        "case": "model.save_model-gui-preview",
+        "diagnostic": "Error executing tool lspp_run_operation: save_model has no GUI session route; use execution='direct' (no automatic batch fallback)",
+        "error": true,
+        "hash": "75fce95b201be6bed0b4a9574268b77222a0755b2a86e9b6279392725e92a353",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "gui",
+          "operation": "model.save_model",
+          "preview": true,
+          "session_id": "not-an-owned-session"
+        }
+      },
+      {
+        "case": "model.save_model-gui-execute",
+        "diagnostic": "Error executing tool lspp_run_operation: save_model has no GUI session route; use execution='direct' (no automatic batch fallback)",
+        "error": true,
+        "hash": "b865be3b939aef48b3b277e6649f88cc8220453aea9858bb5063eedb83dd6ca1",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "gui",
+          "operation": "model.save_model",
+          "preview": false,
+          "session_id": "not-an-owned-session"
+        }
+      },
+      {
+        "case": "model.save_model-typo-execute",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_counts.node.[key]\n  Input should be 'nodes' or 'elements' [type=literal_error, input_value='node', input_type=str]",
+        "error": true,
+        "hash": "6af6d38654e8c0b1c1f10b64d874ec29f3fdd53834ba4cb5692e3d8fe44a78e5",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_counts": {
+              "node": 1
+            },
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "model.save_model",
+          "preview": false
+        }
+      },
+      {
+        "case": "model.save_model-typo-preview",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_counts.node.[key]\n  Input should be 'nodes' or 'elements' [type=literal_error, input_value='node', input_type=str]",
+        "error": true,
+        "hash": "2190354702fdf9a522b14574abede571e4ba71fc4744812d8d97e49c55ed7098",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_counts": {
+              "node": 1
+            },
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "model.save_model",
+          "preview": true
+        }
+      },
+      {
+        "case": "model.save_model-negative-execute",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_counts.nodes\n  Input should be greater than or equal to 0 [type=greater_than_equal, input_value=-1, input_type=int]",
+        "error": true,
+        "hash": "2d9a0f23d1b436c2dec0dc785b1581ecd44ab861c30044c19660238991f1cbda",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_counts": {
+              "nodes": -1
+            },
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "model.save_model",
+          "preview": false
+        }
+      },
+      {
+        "case": "model.save_model-negative-preview",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_counts.nodes\n  Input should be greater than or equal to 0 [type=greater_than_equal, input_value=-1, input_type=int]",
+        "error": true,
+        "hash": "cb42db7a0a0f369e6ef870aa1f0682aac116ab9ae043ca0ba5ead77525382984",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_counts": {
+              "nodes": -1
+            },
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "model.save_model",
+          "preview": true
+        }
+      },
+      {
+        "case": "model.save_model-empty-execute",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_counts\n  Dictionary should have at least 1 item after validation, not 0 [type=too_short, input_value={}, input_type=dict]",
+        "error": true,
+        "hash": "408fc6d85ea0624d8e29f8325260443138073f56b26a4bfc333092fd73c3a6c7",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_counts": {},
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "model.save_model",
+          "preview": false
+        }
+      },
+      {
+        "case": "model.save_model-empty-preview",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_counts\n  Dictionary should have at least 1 item after validation, not 0 [type=too_short, input_value={}, input_type=dict]",
+        "error": true,
+        "hash": "c1a2d4da24e2a53ca4fe238735f1503ab7f32b10ddb0ad82f00793f5cba60a89",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_counts": {},
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "model.save_model",
+          "preview": true
+        }
+      },
+      {
+        "case": "model.save_model-zero-id-execute",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_part_ids.0\n  Input should be greater than or equal to 1 [type=greater_than_equal, input_value=0, input_type=int]",
+        "error": true,
+        "hash": "4bc7cc91332183c654a4c365838c922cd0c2ffbd6441a293a535aa68e0c7237a",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_part_ids": [
+              0
+            ],
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "model.save_model",
+          "preview": false
+        }
+      },
+      {
+        "case": "model.save_model-zero-id-preview",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_part_ids.0\n  Input should be greater than or equal to 1 [type=greater_than_equal, input_value=0, input_type=int]",
+        "error": true,
+        "hash": "882ec4359e5c090570ffb7e8553a6a451edf1d16992548b121e8259dfc04f07e",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_part_ids": [
+              0
+            ],
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "model.save_model",
+          "preview": true
+        }
+      },
+      {
+        "case": "model.save_model-duplicate-execute",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_part_ids\n  Value error, expected_part_ids requires unique positive integer IDs [type=value_error, input_value=[1, 1], input_type=list]",
+        "error": true,
+        "hash": "c0be25332fb27ba0804f84f5f5ab4de893559c6f083925f6b692ad75a1c626ab",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_part_ids": [
+              1,
+              1
+            ],
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "model.save_model",
+          "preview": false
+        }
+      },
+      {
+        "case": "model.save_model-duplicate-preview",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\nexpected_part_ids\n  Value error, expected_part_ids requires unique positive integer IDs [type=value_error, input_value=[1, 1], input_type=list]",
+        "error": true,
+        "hash": "a15c396e59926bb46b19c6115e4da3301a43df3e636d13d116b44928027447e7",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "expected_part_ids": [
+              1,
+              1
+            ],
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "model.save_model",
+          "preview": true
+        }
+      },
+      {
+        "case": "model.save_model-path-execute",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\noutput_dir\n  Extra inputs are not permitted [type=extra_forbidden, input_value='should_not_exist', input_type=str]",
+        "error": true,
+        "hash": "81f6665ba3ff70fc1b1d317f1b27616dfb4298f03b323f3d79d6eecd06889f09",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "model": "mainboltaexpl.k",
+            "output_dir": "should_not_exist"
+          },
+          "execution": "direct",
+          "operation": "model.save_model",
+          "preview": false
+        }
+      },
+      {
+        "case": "model.save_model-path-preview",
+        "diagnostic": "Error executing tool lspp_run_operation: 1 validation error for OperationArguments\noutput_dir\n  Extra inputs are not permitted [type=extra_forbidden, input_value='should_not_exist', input_type=str]",
+        "error": true,
+        "hash": "463c9ca33b5fb6492a26fc8c5aaf51f4dbecf8921c58726c77f14f7324c52493",
+        "name": "lspp_run_operation",
+        "request": {
+          "arguments": {
+            "model": "mainboltaexpl.k",
+            "output_dir": "should_not_exist"
+          },
+          "execution": "direct",
+          "operation": "model.save_model",
+          "preview": true
+        }
+      },
+      {
+        "case": "model.save_model-recovery",
+        "error": false,
+        "hash": "065e25f7b2fa8cfd67bbbb2534d8f03be1348519d0e1ebe5648d201617c7c25b",
+        "name": "lspp_run_operation",
+        "preview": {
+          "arguments_valid": true,
+          "executed": false,
+          "execution": "direct",
+          "note": "Composition only; native readiness and engineering checks not performed",
+          "operation": "model.save_model",
+          "route": "direct",
+          "status": "planned"
+        },
+        "request": {
+          "arguments": {
+            "expected_counts": {
+              "elements": 0,
+              "nodes": 0
+            },
+            "expected_part_ids": [],
+            "model": "mainboltaexpl.k"
+          },
+          "execution": "direct",
+          "operation": "model.save_model",
+          "preview": true
+        }
+      }
+    ],
+    "full": [
+      {
+        "case": "export_keyword",
+        "diagnostic": "Error executing tool export_keyword: Unknown compatibility arguments: ['output_dir']",
+        "error": true,
+        "hash": "bf897e34ba85abfd1c933222b9d5c68b3839d056f5e471e977a5a5545b34bb3d",
+        "name": "export_keyword",
+        "request": {
+          "model": "mainboltaexpl.k",
+          "output_dir": "should_not_exist"
+        }
+      },
+      {
+        "case": "checkpoint_gui_session",
+        "diagnostic": "Error executing tool checkpoint_gui_session: Unknown compatibility arguments: ['output_dir']",
+        "error": true,
+        "hash": "42f8e3d092164415c034055ab3926b048c38b6725a6265bd52db69c3af419ace",
+        "name": "checkpoint_gui_session",
+        "request": {
+          "output_dir": "should_not_exist",
+          "session_id": "offline"
+        }
+      },
+      {
+        "case": "typo-execute",
+        "diagnostic": "Error executing tool save_model: 1 validation error for save_modelArguments\nexpected_counts.node.[key]\n  Input should be 'nodes' or 'elements' [type=literal_error, input_value='node', input_type=str]",
+        "error": true,
+        "hash": "f6ad5e5c268d7a899304232f457e02742a6b42048b7ff80243f11e71862091c1",
+        "name": "save_model",
+        "request": {
+          "expected_counts": {
+            "node": 1
+          },
+          "model": "mainboltaexpl.k"
+        }
+      },
+      {
+        "case": "negative-execute",
+        "diagnostic": "Error executing tool save_model: 1 validation error for save_modelArguments\nexpected_counts.nodes\n  Input should be greater than or equal to 0 [type=greater_than_equal, input_value=-1, input_type=int]",
+        "error": true,
+        "hash": "8ba0e6edcdea0fa84e3f5c9497ccbd89c2bff384307f9646557d1e584100779b",
+        "name": "save_model",
+        "request": {
+          "expected_counts": {
+            "nodes": -1
+          },
+          "model": "mainboltaexpl.k"
+        }
+      },
+      {
+        "case": "empty-execute",
+        "diagnostic": "Error executing tool save_model: 1 validation error for save_modelArguments\nexpected_counts\n  Dictionary should have at least 1 item after validation, not 0 [type=too_short, input_value={}, input_type=dict]",
+        "error": true,
+        "hash": "dcde9a651339b4f7067a59ce661658c81a91c832321e502746087411c63385fb",
+        "name": "save_model",
+        "request": {
+          "expected_counts": {},
+          "model": "mainboltaexpl.k"
+        }
+      },
+      {
+        "case": "zero-id-execute",
+        "diagnostic": "Error executing tool save_model: 1 validation error for save_modelArguments\nexpected_part_ids.0\n  Input should be greater than or equal to 1 [type=greater_than_equal, input_value=0, input_type=int]",
+        "error": true,
+        "hash": "62535ccb083432ba458549cf96aea887543facc25ddc78120510c943b91733e0",
+        "name": "save_model",
+        "request": {
+          "expected_part_ids": [
+            0
+          ],
+          "model": "mainboltaexpl.k"
+        }
+      },
+      {
+        "case": "duplicate-execute",
+        "diagnostic": "Error executing tool save_model: 1 validation error for save_modelArguments\nexpected_part_ids\n  Value error, expected_part_ids requires unique positive integer IDs [type=value_error, input_value=[1, 1], input_type=list]",
+        "error": true,
+        "hash": "dcb7ee9ce1b9e6ee5168b6dc1f85b2d19fa437b2c8bcbf82933595edf515d61a",
+        "name": "save_model",
+        "request": {
+          "expected_part_ids": [
+            1,
+            1
+          ],
+          "model": "mainboltaexpl.k"
+        }
+      },
+      {
+        "case": "path-execute",
+        "diagnostic": "Error executing tool save_model: 1 validation error for save_modelArguments\noutput_dir\n  Extra inputs are not permitted [type=extra_forbidden, input_value='should_not_exist', input_type=str]",
+        "error": true,
+        "hash": "a99fc37bc02f776a20a17b8b86383d0f7e82436fba8fa65911a70e81a1b3169a",
+        "name": "save_model",
+        "request": {
+          "model": "mainboltaexpl.k",
+          "output_dir": "should_not_exist"
+        }
+      }
+    ]
+  },
+  "source_lf": {
+    "src/ls_prepost_mcp/compact_server.py": "2c633280ca209a7e3621b80c09acb0640bc72ad33df30d82becac8330c5e640c",
+    "src/ls_prepost_mcp/data/operations.json": "db3602262952b78e1fe63141122ec97edac90bcc3daa47010fc143277c80f946",
+    "src/ls_prepost_mcp/model_save.py": "fa4fe491b2ea2889a0085879db5c84f077af268f11f08cdb635725f4676b24b8",
+    "src/ls_prepost_mcp/model_target_tools.py": "b90cb0c214562bba0e330fd825177d8314e5f42c52f159399d7ddf069e4b6165",
+    "src/ls_prepost_mcp/operation_registry.py": "be4a481391e6d299fd38ea08c42dbd6c7043d791b940075eee6227a1e99bac8a",
+    "src/ls_prepost_mcp/server.py": "71b954884d081c281fb98918f8a2adc58fc9a03683847bfda621fbf0012cd640",
+    "src/ls_prepost_mcp/service.py": "f87a8d8ab09ba47b98afa8c16df8945a98672d251c54b60faa74fe91c62352ab",
+    "src/ls_prepost_mcp/workflow_runtime.py": "03bb5a6b07836f4696991222114fcb41cd9fbd1f26dadc70aeb92b6a419cd885"
+  }
+}

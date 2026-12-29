@@ -13,9 +13,9 @@ from __future__ import annotations
 import math
 from collections.abc import Callable
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import StrictBool, StrictInt
+from pydantic import AfterValidator, Field, StrictBool, StrictInt
 
 from .core.contracts import Artifact, CheckResult, Identifier, JobResult, Selector
 from .jobs import atomic_json
@@ -44,6 +44,24 @@ def _result(operation: str, status: str, data: dict, **fields: object) -> dict:
         mode="json")
 
 
+def _unique_save_parts(ids: list[int]) -> list[int]:
+    if len(set(ids)) != len(ids):
+        raise ValueError("expected_part_ids requires unique positive integer IDs")
+    return ids
+
+
+# Also expose the constraints to FastMCP and the compact preview, which does not call save_model.
+SaveCounts = Annotated[
+    dict[Literal["nodes", "elements"], Annotated[StrictInt, Field(ge=0)]],
+    Field(min_length=1),
+]
+SavePartIds = Annotated[
+    list[Annotated[StrictInt, Field(ge=1)]],
+    AfterValidator(_unique_save_parts),
+    Field(json_schema_extra={"uniqueItems": True}),
+]
+
+
 class ModelTargetTools:
     """Mixed into Service: needs ``self.settings`` (input paths) and ``self.jobs`` (job directories)."""
 
@@ -67,8 +85,8 @@ class ModelTargetTools:
 
         return query_entities(self, path, selector, source_kind, state, quantity, units, stored_point, keyword_model)
 
-    def save_model(self, model: str, expected_counts: dict[str, StrictInt] | None = None,
-                   expected_part_ids: list[StrictInt] | None = None) -> dict:
+    def save_model(self, model: str, expected_counts: SaveCounts | None = None,
+                   expected_part_ids: SavePartIds | None = None) -> dict:
         """P11: copy a keyword/Include tree into an owned job without reformatting, then reopen
         it in a fresh headless LS-PrePost and compare node/element counts and Part IDs. Expected
         values default to a native observation of the input; explicit counts/Part IDs must also
@@ -334,9 +352,11 @@ class ModelTargetTools:
               allow_new_dangling: bool) -> dict:
         from .domain.model import preflight_includes
         from .domain.model.operations import edit_deck
+        from .model_recipes import invalid_property_edit
 
-        if not isinstance(edits, list) or not edits or not all(isinstance(e, dict) and "op" in e for e in edits):
-            raise ValueError("Give a non-empty list of edits, each with an 'op'")
+        if not isinstance(edits, list) or not edits or not all(
+                isinstance(e, dict) and isinstance(e.get("op"), str) and e["op"].strip() for e in edits):
+            raise ValueError("Give a non-empty list of edits, each with a non-empty string 'op'")
         if allowed is not None:
             other = sorted({e["op"] for e in edits} - allowed)
             if other:
@@ -345,9 +365,11 @@ class ModelTargetTools:
         directory, manifest = self.jobs.create(operation, {"model": str(source), "edits": _jsonable(edits)})
         try:
             with self._guard():
-                outcome = edit_deck(str(source), edits, output_dir=str(directory / "deck"),
-                                    allow_new_dangling=allow_new_dangling,
-                                    require_property_units=(operation == "edit_keywords"))
+                outcome = invalid_property_edit(edits)
+                if outcome is None:
+                    outcome = edit_deck(str(source), edits, output_dir=str(directory / "deck"),
+                                        allow_new_dangling=allow_new_dangling,
+                                        require_property_units=(operation == "edit_keywords"))
                 if outcome["status"] == "succeeded" and outcome.get("written"):
                     outcome["reload_report"] = preflight_includes(outcome["save"]["main"])
         except (ValueError, KeyError, TypeError, OSError, RecursionError) as error:

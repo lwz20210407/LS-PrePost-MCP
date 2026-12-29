@@ -6,6 +6,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.save_schema_evidence import assert_save_schema_extension
+
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
 PREVIOUS = EV / "g03-feature-angle-edit/observations.json"
@@ -180,9 +182,12 @@ def test_set_inventory_change_replays_same_picks_and_preserves_all_previous_jobs
     assert modules.keys() == old.keys() and len(modules) == 18
     assert [k for k in old if old[k] != modules[k]] == fresh["changed_sources"] == [
         "src/ls_prepost_mcp/domain/model/operations.py"]
-    latest = json.loads((EV / "g03-set-validation-edit/observations.json").read_bytes())
+    latest = json.loads((EV / "g03-property-validation-edit/observations.json").read_bytes())
     for name in modules:
-        assert lf(ROOT / name) == latest["modules_sha256_lf"][name]
+        if name == "src/ls_prepost_mcp/model_target_tools.py":
+            assert_save_schema_extension(ROOT / name, latest["modules_sha256_lf"][name])
+        else:
+            assert lf(ROOT / name) == latest["modules_sha256_lf"][name]
     history = {uid for path in (PREVIOUS, IDENTITY, EDIT, old_file) for row in json.loads(path.read_bytes())["cases"]
                for run in row["runs"].values() for uid in run.get("jobs", {}).values()}
     assert len(history) == 160
@@ -569,8 +574,6 @@ def test_part_scoped_queries_and_edits_bind_fresh_selections_and_checked_modules
     assert sorted(k for k in modules if checked[k] != modules[k]) == latest["changed_sources"] == [
         "src/ls_prepost_mcp/domain/model/operations.py", "src/ls_prepost_mcp/domain/model/sets.py",
     ]
-    for name, token in modules.items():
-        assert lf(ROOT / name) == token
     for row, prior_row in zip(latest["cases"], replay["cases"], strict=True):
         assert row == dict(prior_row, runs=row["runs"])
         for profile, run in row["runs"].items():
@@ -581,6 +584,43 @@ def test_part_scoped_queries_and_edits_bind_fresh_selections_and_checked_modules
                 assert run["prepared_sha256"] != before["prepared_sha256"]
     edits = _check_edit_jobs(latest, fresh, states, used | history | added)
     assert len(history | added | edits) == 563
+
+    evidence = EV / "g03-property-validation-edit/observations.json"
+    assert lf(evidence) == "4c4bdac0b9c54d9b90147c89a77a279f02a94225896403746ec8c756117a73b4"
+    current = json.loads(evidence.read_bytes())
+    assert current["schema"] == 15 and current["tree"] == "256242729c50f184b4c1bdc64b631ebfb2a61b85"
+    assert current["source_before_after_equal"] and current["source_file_count"] == 1353
+    assert current["measured_source"] == dict(
+        latest["measured_source"],
+        actual_git_head="2d5d432e0bab94fb94d7b771a25aef5d08738874",
+        source_snapshot_sha256="d80d00a2951fc179ad88442faa4878a2594b1b4d1c5c97dd47a239badc6c11d5",
+    )
+    assert current["previous_observations_sha256_lf"] == lf(update)
+    assert current["previous_report_sha256_lf"] == lf(update.with_name("report.md"))
+    assert current["report_sha256_lf"] == lf(evidence.with_name("report.md"))
+    for key in ("task", "native_executed", "solver_executed", "failed_probe", "job_count", "node_set", "shell_set",
+                "translate", "tolerance", "changed_coordinate_rows", "selection_manifest_sha256_lf"):
+        assert current[key] == latest[key]
+    sources = current["modules_sha256_lf"]
+    assert sources.keys() == modules.keys()
+    assert sorted(k for k in sources if sources[k] != modules[k]) == current["changed_sources"] == [
+        "src/ls_prepost_mcp/model_target_tools.py",
+    ]
+    for name, token in sources.items():
+        if name == "src/ls_prepost_mcp/model_target_tools.py":
+            assert_save_schema_extension(ROOT / name, token)
+        else:
+            assert lf(ROOT / name) == token
+    for row, prior_row in zip(current["cases"], latest["cases"], strict=True):
+        assert row == dict(prior_row, runs=row["runs"])
+        for profile, run in row["runs"].items():
+            before = prior_row["runs"][profile]
+            assert run["selection_sha256"] == before["selection_sha256"]
+            assert run["selection_jobs"] == before["selection_jobs"]
+            if "jobs" in run:
+                assert run["prepared_sha256"] != before["prepared_sha256"]
+    new_jobs = _check_edit_jobs(current, fresh, states, used | history | added | edits)
+    assert len(history | added | edits | new_jobs) == 603
 
 
 def _check_edit_jobs(latest, last, state, used_jobs):

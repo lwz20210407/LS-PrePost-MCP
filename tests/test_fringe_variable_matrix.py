@@ -8,6 +8,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from tests.compact_policy_evidence import assert_compact_direct_extension
+from tests.fringe_archive_evidence import assert_archive_module
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
@@ -312,7 +313,7 @@ def _check_current_source(before):
             # The measured render_fringe requests used direct dispatch in engineering_request.call.
             assert_compact_direct_extension(ROOT / name, checksum)
         else:
-            assert sha(ROOT / name) == checksum, name
+            assert_archive_module(ROOT / name, checksum)
     return report
 
 

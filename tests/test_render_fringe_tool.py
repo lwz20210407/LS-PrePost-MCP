@@ -55,7 +55,8 @@ def test_batch_discovery_never_routes_to_a_session(tmp_path):
     {"state": 1, "layer": "outer"}, {"state": 1, "stored_point": 1},
     {"state": 1, "zoom": True}, {"state": 1, "zoom": .01}, {"state": 1, "zoom": 11},
     {"state": 1, "quantity": "effective_plastic_strain"}, {"state": 1, "units": "dimensionless"},
-    {"state": 1, "family": "shell", "stored_point": 1, "layer": "mid", "part_id": 2},
+    {"state": 1, "family": "shell", "stored_point": 1, "layer": "mid", "part_id": 2, "view": "right"},
+    {"state": 1, "family": "shell", "stored_point": 1, "layer": "mid", "part_id": 2, "zoom": 1.1},
     {"state": 1, "family": "shell", "stored_point": True, "layer": "mid"},
     {"state": 1, "family": "shell", "stored_point": "auto"},
     {"state": 1, "family": "shell", "stored_point": "AUTO", "layer": "mid"},
@@ -147,6 +148,14 @@ def test_exact_resource_and_user_scope_bound_once(tmp_path, setup_case, monkeypa
     part = captured[-1]
     assert (part.averaging, part.part_id, part.layer, part.stored_point) == ("none", 3000, "outer", 5)
     assert part.zoom == 1.0
+    selected = dict(ARGS, state=1, family="shell", stored_point=1, layer="mid", part_id=2)
+    setup_case.render_fringe(**selected)
+    shell = captured[-1]
+    assert (shell.part_id, shell.averaging, shell.zoom) == (2, "minmax", 1.2)
+    CompactTools(setup_case).lspp_run_operation(
+        ID, dict(selected, averaging="nodal", stored_point="auto", zoom=1.), "direct")
+    shell = captured[-1]
+    assert (shell.part_id, shell.averaging, shell.zoom, shell.stored_point) == (2, "nodal", 1., "auto")
     CompactTools(setup_case).lspp_run_operation(
         ID, dict(ARGS, time=.25, family="shell", quantity="pressure", layer="inner",
                  stored_point="auto", averaging="none", part_id=20), "direct")

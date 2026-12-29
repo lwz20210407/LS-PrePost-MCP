@@ -124,6 +124,26 @@ def feature_replay():
             old_blob = live["tree"] + ":src/ls_prepost_mcp/" + name
             blob = subprocess.check_output(["git", "show", old_blob], cwd=ROOT)
             assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == sources[name]
+    current_path = EV / "g04-save-schema/geometry-replay.json"
+    assert digest(current_path) == "814feae80c22552b17a7cc3cb14f4b4f9b39728ae6800e97bd90cb8c2b3de792"
+    current_run = json.loads(current_path.read_bytes())
+    assert current_run["previous_sha256_lf"] == digest(reader_path)
+    assert current_run["tree"] == "75dc6a763e2188c69f6e2e7442d1053b79d3720c" and current_run["source_file_count"] == 1367
+    assert current_run["measured_source"] == dict(
+        actual_git_head="5e3412a86e86a682b83b30334c798104d2e32ad5", working_tree_dirty=False,
+        source_snapshot_sha256="d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82",
+        git_diff_sha256=hashlib.sha256(b"").hexdigest(),
+    )
+    assert current_run["source_before_after_equal"] and current_run["history_unique_jobs"] == 624
+    assert all(current_run[k] == reader[k] for k in same)
+    bound = current_run["modules_sha256_lf"]
+    assert bound.keys() == modules.keys()
+    assert [k for k in bound if bound[k] != modules[k]] == current_run["changed_sources"] == ["model_target_tools.py"]
+    for name, token in bound.items():
+        if modules[name] != token:
+            old_blob = reader["tree"] + ":src/ls_prepost_mcp/" + name
+            blob = subprocess.check_output(["git", "show", old_blob], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == modules[name]
         assert digest(ROOT / "src/ls_prepost_mcp" / name) == token
     all_jobs = set()
     baseline = 0
@@ -170,6 +190,16 @@ def feature_replay():
                 assert len(uid) == 32 and int(uid, 16) >= 0 and uid not in measured
                 measured.add(uid)
     assert len(measured) == 52 and measured.isdisjoint(history)
+    history |= measured
+    assert len(history) == current_run["history_unique_jobs"]
+    for row, prior in zip(current_run["cases"], reader["cases"], strict=True):
+        assert row == dict(prior, runs=row["runs"]) and row["runs"].keys() == prior["runs"].keys()
+        for profile, entries in row["runs"].items():
+            assert entries.keys() == prior["runs"][profile].keys()
+            for uid in entries.values():
+                assert len(uid) == 32 and int(uid, 16) >= 0 and uid not in history
+                history.add(uid)
+    assert len(history) == 676
     return replay
 
 

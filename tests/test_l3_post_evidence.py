@@ -85,6 +85,8 @@ def test_i09_retains_the_ordered_reference_chain_and_original_reports():
     assert hashlib.sha256(prefix).hexdigest() == "472c4623d842e3de58bc164cce8fa921d7b6f5d8003a79a8c30b0eb4d9df7ddc"
     assert len(entries) == len({item["path"] for item in entries})
     previous = None
+    link_corrections = []
+    correction_report_seen = False
     for item in entries:
         path = PurePosixPath(item["path"])
         assert path.parts[:3] == ("docs", "decisions", "evidence") and path.name == "evidence.json"
@@ -97,6 +99,22 @@ def test_i09_retains_the_ordered_reference_chain_and_original_reports():
         if previous is not None:
             link, = record["historical_evidence"]
             assert all(link[key] == value for key, value in previous.items())
+            predecessor = PurePosixPath(link["path"]).parent.name
+            slug = path.parent.name
+            if slug == "i09-energy-header-review":
+                assert len(link_corrections) == 7
+                assert all(correction.encode() in summary for correction in link_corrections)
+                correction_report_seen = True
+            if slug == "i09-energy-header-review" or (correction_report_seen and b"[previous report](" in summary):
+                assert f"[previous report](../{predecessor}/report.md)".encode() in summary
+                assert f"[its evidence](../{predecessor}/evidence.json)".encode() in summary
+            elif (not correction_report_seen and predecessor != "i09-named-view-policy"
+                  and b"[previous report](../i09-named-view-policy/report.md)" in summary):
+                link_corrections.append(
+                    f"| [{slug}](../{slug}/report.md) | [{predecessor}](../{predecessor}/report.md)"
+                    f" | [Evidence](../{predecessor}/evidence.json) |"
+                )
         previous = dict(path=item["path"], report_path=report.as_posix(),
                         sha256_lf=item["evidence_sha256_lf"], report_sha256_lf=item["report_sha256_lf"],
                         actual_git_revision=record["current_capture"]["actual_git_revision"])
+    assert correction_report_seen

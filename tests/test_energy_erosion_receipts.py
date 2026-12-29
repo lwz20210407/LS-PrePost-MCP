@@ -88,6 +88,45 @@ def test_public_glstat_sources_and_current_replay():
         assert all(re.fullmatch("[0-9a-f]{32}", b[key]) for key in keys)
     captures = (CURRENT, replay, new, current_run, reviewed)
     assert len({r[k] for data in captures for r in data["cases"] for k in keys}) == 720
+    path72 = path.with_name("erosion-d72.json")
+    assert digest(path72) == "5b0dabf77d599807c7bfc2c1f19b3659da9f734cb4a7be4105157f016b26bd2b"
+    recent = json.loads(path72.read_bytes())
+    assert recent["head"] == "2d5d432e0bab94fb94d7b771a25aef5d08738874"
+    assert recent["tree"] == "256242729c50f184b4c1bdc64b631ebfb2a61b85"
+    assert recent["snapshot"] == "d80d00a2951fc179ad88442faa4878a2594b1b4d1c5c97dd47a239badc6c11d5"
+    latest_modules = recent["modules_sha256_lf"]
+    assert latest_modules.keys() == current.keys()
+    assert {name for name in current if latest_modules[name] != current[name]} == {
+        "energy_tools.py", "domain/results/energy.py", "domain/results/energy_readers.py",
+    }
+    changed = {"head", "tree", "snapshot", "modules_sha256_lf", "cases"}
+    assert recent.keys() == reviewed.keys()
+    assert {name for name in recent if recent[name] != reviewed[name]} == changed
+    for a, b in zip(reviewed["cases"], recent["cases"], strict=True):
+        assert a.keys() == b.keys() and {key for key in a if a[key] != b[key]} == keys
+        assert all(re.fullmatch("[0-9a-f]{32}", b[key]) for key in keys)
+    assert sum(r["samples"] for r in recent["cases"]) == 37341
+    assert sum(r["nonzero"] for r in recent["cases"]) == 3903
+    assert len({r[k] for data in (*captures, recent) for r in data["cases"] for k in keys}) == 864
+    path73 = path.with_name("erosion-d73.json")
+    assert digest(path73) == "c1016c383915aa509b06bb5d997934fda364dbe7cf50a9e35e81f14c35c86366"
+    updated = json.loads(path73.read_bytes())
+    assert updated["head"] == "ba182e30b012c56ef535c30b470acdff5d34b6f4"
+    assert updated["tree"] == "8de3022db51e3a2f284f25aa7a69631fb86cc5f7"
+    assert updated["snapshot"] == "ca2a1cb4751a29c6a445f87741d628ccd6113d9221e9f440872cb59fdddec40a"
+    current = updated["modules_sha256_lf"]
+    assert current.keys() == latest_modules.keys()
+    assert {name for name, value in current.items() if latest_modules[name] != value} == {
+        "domain/results/energy_readers.py",
+    }
+    assert updated.keys() == recent.keys()
+    assert {name for name in updated if updated[name] != recent[name]} == changed
+    for a, b in zip(recent["cases"], updated["cases"], strict=True):
+        assert a.keys() == b.keys() and {key for key in a if a[key] != b[key]} == keys
+        assert all(re.fullmatch("[0-9a-f]{32}", b[key]) for key in keys)
+    assert len({r[k] for data in (*captures, recent, updated) for r in data["cases"] for k in keys}) == 1008
+    assert sum(r["samples"] for r in updated["cases"]) == 37341
+    assert sum(r["nonzero"] for r in updated["cases"]) == 3903
     for name, expected in current.items():
         assert digest(ROOT / "src/ls_prepost_mcp" / name) == expected
     cases = replay["cases"]

@@ -19,7 +19,10 @@ from tests.p06_p09_replay import (
     check_after_d62,
     check_after_d68,
     check_after_d69,
+    check_after_d69r,
+    check_after_d72,
     digest,
+    property_fields,
     reference_validation,
     replay,
     set_edits,
@@ -141,7 +144,7 @@ def test_service_and_mcp_observe_the_same_raw_model_script_and_options():
                 assert observed[field] == ref[field]
 
 
-@pytest.mark.parametrize("load,expected", [(card_edits, 43), (set_edits, 13), (reference_validation, 3)])
+@pytest.mark.parametrize("load,expected", [(card_edits, 43), (set_edits, 13), (reference_validation, 3), (property_fields, 9)])
 def test_every_measured_source_from_the_card_edit_replay(load, expected):
     data = load()
     assert _git("rev-parse", data["head"] + "^{tree}").decode().strip() == data["tree"]
@@ -162,6 +165,7 @@ def test_every_measured_source_from_the_card_edit_replay(load, expected):
 
 @pytest.mark.parametrize("before,load,tag", [
     (replay, card_edits, "D68"), (card_edits, set_edits, "D69"), (set_edits, reference_validation, "D69r"),
+    (reference_validation, property_fields, "D72"),
 ])
 def test_card_edit_routes_and_contact_readback(before, load, tag):
     old = before()
@@ -187,8 +191,10 @@ def test_card_edit_routes_and_contact_readback(before, load, tag):
             check_after_d68(path, value)
         elif tag == "D69":
             check_after_d69(path, value)
+        elif tag == "D69r":
+            check_after_d69r(path, value)
         else:
-            assert digest((ROOT / path).read_bytes()) == value
+            check_after_d72(path, value)
     for group, name in [("flat", "p09-coverage-audit/quality-replay.json"),
                         ("nested", "p09-nested-check/replay-d55.json")]:
         records = json.loads((EVIDENCE / name).read_bytes())
@@ -216,7 +222,7 @@ def test_log_peaks_preserve_native_display_precision_for_all_five_versions():
     latest = card_edits()
     raw = (HERE / "peaks-d68.json").read_bytes()
     assert digest(raw) == latest["logs"]["peaks"] == set_edits()["logs"]["peaks"]
-    assert digest(raw) == reference_validation()["logs"]["peaks"]
+    assert digest(raw) == reference_validation()["logs"]["peaks"] == property_fields()["logs"]["peaks"]
     record = json.loads(raw)
     historical = json.loads((HERE / "contact-logs.json").read_bytes())
     expected = {}

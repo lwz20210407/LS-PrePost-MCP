@@ -4,6 +4,8 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from tests.save_schema_evidence import assert_save_schema_extension
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
 HERE = EVIDENCE / "p06-p09-entry-scope"
@@ -83,6 +85,21 @@ def reference_validation():
     return item
 
 
+@lru_cache
+def property_fields():
+    blob = (HERE / "stdio-d72.json").read_bytes()
+    assert digest(blob) == "2be60290d49eec420ab0abecfce4dbfcccd54c730040689975b2feee17c5b6ac"
+    item = json.loads(blob)
+    assert item["head"] == "2d5d432e0bab94fb94d7b771a25aef5d08738874"
+    assert item["tree"] == "256242729c50f184b4c1bdc64b631ebfb2a61b85"
+    assert item["snapshot"] == "d80d00a2951fc179ad88442faa4878a2594b1b4d1c5c97dd47a239badc6c11d5"
+    assert item["schema"] == 3 and item["count"] == 1353
+    assert item["previous"] == reference_validation()["head"]
+    assert item["previous_digest"] == digest((HERE / "stdio-d69r.json").read_bytes())
+    assert not item["native_executed"] and not item["solver_executed"]
+    return item
+
+
 def check_after_d68(path, measured):
     delta = set_edits()["changed"].get(path)
     if delta:
@@ -96,7 +113,23 @@ def check_after_d69(path, measured):
     if delta:
         assert measured == delta["before"] != delta["after"], path
         measured = delta["after"]
-    assert digest((ROOT / path).read_bytes()) == measured, path
+    check_after_d69r(path, measured)
+
+
+def check_after_d69r(path, measured):
+    delta = property_fields()["changed"].get(path)
+    if delta:
+        assert measured == delta["before"] != delta["after"], path
+        measured = delta["after"]
+    check_after_d72(path, measured)
+
+
+def check_after_d72(path, measured):
+    """Contact, audit, load and selection receipts predate the save_model parameter schema."""
+    if path == "src/ls_prepost_mcp/model_target_tools.py":
+        assert_save_schema_extension(ROOT / path, measured)
+    else:
+        assert digest((ROOT / path).read_bytes()) == measured, path
 
 
 def check_after_d62(path, measured):

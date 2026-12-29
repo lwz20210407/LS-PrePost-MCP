@@ -1,5 +1,6 @@
 """Audit the six clean 4.13 A08 captures against all thirty original case IDs."""
 
+import ast
 import hashlib
 import io
 import json
@@ -11,7 +12,11 @@ from pathlib import Path
 
 import pytest
 
+from ls_prepost_mcp import knowledge_index
 from ls_prepost_mcp.automation import contact_check, recipes
+from ls_prepost_mcp.config import Settings
+from ls_prepost_mcp.program_bundle import identity
+from ls_prepost_mcp.service import Service
 from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -263,6 +268,59 @@ def test_script_route_refresh_replays_each_previous_recipe_on_the_same_inputs():
             assert re.fullmatch(SHA, proof[key]) and proof[key] not in {x["sources"][group][key] for x in prior}
 
 
+def _check_search_only_delta(raw, original):
+    # The D74 API ranking insertion is inside search_index. Pin the entire current
+    # file and restore the exact D69r bytes, including terms used by find_recipe.
+    assert digest(raw) == "678f2d9365ad4960f7c91ec0b4c81e74fdf9e739d5462eb7e8acedd750e86a44"
+    lines = raw.replace(b"\r\n", b"\n").splitlines(keepends=True)
+    fn, = [n for n in ast.parse(raw).body if isinstance(n, ast.FunctionDef) and n.name == "search_index"]
+    assert fn.lineno < 703 <= 709 < fn.end_lineno
+    assert digest(b"".join(lines[702:709])) == "275099267c1039a8acaa1e4c8fb5e5772bfe49cdaf8317e98ef85eadf59dc280"
+    assert digest(b"".join(lines[:702] + lines[709:])) == original
+
+
+def test_search_ranking_is_unused_by_all_recorded_a08_programs(monkeypatch, tmp_path):
+    """Exercise discovery and validation only. Include unsuccessful historical dispatches."""
+    def no_search(*args, **kwargs):
+        pytest.fail("Recipe discovery or rendering invoked document ranking")
+
+    class Captured(Exception):
+        pass
+
+    def intercept(language, code, **options):
+        raise Captured(language, code, options)
+
+    monkeypatch.setattr(knowledge_index, "search_index", no_search)
+    service = Service(Settings(tmp_path))
+    monkeypatch.setattr(service, "run_script", intercept)
+    found = {row["id"]: row for row in service.find_recipe(task_id="A08", limit=50)}
+    assert found.keys() == SCRIPT_ROUTE["recipes"].keys()
+    channels = Counter()
+    for name, case in SCRIPT_ROUTE["recipes"].items():
+        spec = found[name]
+        model = case.get("input_file", "input_data") if spec["requires_model"] else None
+        for run in case["runs"]:
+            with pytest.raises(Captured) as saved:
+                service.run_recipe(name, run["parameters"], model, file_type=spec["input_kind"], launch_mode=run["mode"])
+            language, code, options = saved.value.args
+            assert language == spec["channel"] and options["launch_mode"] == run["mode"]
+            assert options["context"] == "batch" and options["model"] == model
+            assert not options["dependencies"]
+            channels[language] += 1
+            # Reproduce the original Windows checkout and the three distinct writers.
+            # SCL uses LF, cfile preserves template CRLF, Python text mode translates LF again.
+            body = code.encode().replace(b"\r\n", b"\n")
+            if language in ("cfile", "python"):
+                body = body.replace(b"\n", b"\r\n")
+            contract = dict(language=language, outputs=options["outputs"], expected_counts=options["expected_counts"])
+            if language == "python":
+                body = body.replace(b"\n", b"\r\n")
+                contract["python_parameters"] = options["parameters"]
+            assert hashlib.sha256(body).hexdigest() == run["source"]
+            assert identity(body, contract) == run["program"]
+    assert channels == {"scl": 97, "cfile": 3, "python": 1}
+
+
 @CAPTURES
 def test_replay_sources_cover_dispatch_engines_inputs_and_assertions(capture, folder):
     bindings = capture["active_lf"]
@@ -283,14 +341,22 @@ def test_replay_sources_cover_dispatch_engines_inputs_and_assertions(capture, fo
     assert not set(CASES).intersection(contact_check.FAMILIES)
     policy = "src/ls_prepost_mcp/native/versions.py"
     assert_version_extension(ROOT / policy, CANDIDATE["active_lf"][policy])
+    ranking = "src/ls_prepost_mcp/knowledge_index.py"
+    assert ranking in SCRIPT_ROUTE["active_lf"]
     for path, expected in SCRIPT_ROUTE["active_lf"].items():
-        assert digest((ROOT / path).read_bytes()) == expected, path
+        raw = (ROOT / path).read_bytes()
+        if path == ranking:
+            _check_search_only_delta(raw, expected)
+        else:
+            assert digest(raw) == expected, path
 
     def git(*args, data=None):
         return subprocess.check_output(["git", *args], cwd=ROOT, input=data, timeout=40)
 
     if git("rev-parse", "--is-shallow-repository").strip() == b"true":
         pytest.skip("Original Git objects require complete history")
+    ranked = git("show", "5e3412a86e86a682b83b30334c798104d2e32ad5:" + ranking)
+    assert digest(ranked) == digest((ROOT / ranking).read_bytes())
     head = capture["review_source"]
     assert git("rev-parse", head + "^{tree}").decode().strip() == capture["review_tree"]
     request = "".join(f"{head}:{name}\n" for name in bindings).encode()

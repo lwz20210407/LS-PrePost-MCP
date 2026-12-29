@@ -11,7 +11,7 @@ from pydantic import validate_call
 
 from .core.contracts import Identifier, JobResult, Number, Text
 from .core.validation import unit_label
-from .fringe_presentation import NODE_CHANNELS
+from .fringe_presentation import NODE_CHANNELS, averaged_shell_zoom
 from .native.fringe_layouts import fringe_layout
 from .native.versions import dependency_supported, require_capability
 from .units import Unit
@@ -84,8 +84,9 @@ class FringeTools:
         or plastic strain give both the 1-based stored_point and native layer. For shell stress only, stored_point="auto"
         requires exactly one match to all six native stress components for the selected layer, state and live user IDs
         (2..99 stored points, 1..1000 live shells). No layer order is inferred. Shell MinMax (default) and nodal require a
-        complete visible quadrilateral sheet in isometric view at zoom 1. For a shell part select none.
-        Isometric shell views default to zoom 1 to keep the mesh clear of the legend.
+        visible quadrilateral sheet in isometric view. Averaging uses the selected part only.
+        Averaged shell parts default to zoom 1.2 and also support 1.0. Whole sheets require zoom 1.
+        Nonaveraged isometric shell views default to zoom 1.
         For node displacement (x/y/z or magnitude) or velocity (x/y/z) specify a shell-only or solid-only part.
         For shell thickness specify a shell-only part. These channels require isometric view,
         no layer or stored_point and averaging none. These return an additional CSV and default to zoom 1.2.
@@ -133,8 +134,9 @@ class FringeTools:
                 raise ValueError("Automatic stored_point is limited to shell stress fields")
             averaging = averaging or "minmax"
             if averaging != "none":
-                if part_id is not None or view != "isometric" or zoom not in (None, 1.0):
-                    raise ValueError("Averaged shell display requires the whole sheet in isometric view at zoom 1")
+                if view != "isometric":
+                    raise ValueError("Averaged shell display requires an isometric view")
+                zoom = averaged_shell_zoom(part_id, zoom)
             if view == "isometric" and zoom is None:
                 zoom = 1.0
         if quantity == "effective_plastic_strain" and units not in ("1", "dimensionless", "as_stored"):

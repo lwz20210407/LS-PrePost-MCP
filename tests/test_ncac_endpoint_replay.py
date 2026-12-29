@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 
+from tests.p06_p09_replay import check_after_d72
 from tests.preprocess_entry_replay import _sources
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,10 +53,12 @@ def test_original_omission_and_driver_failure_remain_explicit():
     _sources(card["context"]["git_head"], card["modules_sha256_lf"])
     boundary = json.loads(FILE.with_name("boundary-scope.json").read_bytes())
     _sources(boundary["context"]["git_head"], boundary["modules_sha256_lf"])
-    current = json.loads(FILE.with_name("reference-validation.json").read_bytes())
+    validated = json.loads(FILE.with_name("reference-validation.json").read_bytes())
+    _sources(validated["context"]["git_head"], validated["modules_sha256_lf"])
+    current = json.loads(FILE.with_name("property-fields.json").read_bytes())
     _sources(current["context"]["git_head"], current["modules_sha256_lf"])
     for name, token in current["modules_sha256_lf"].items():
-        assert digest(ROOT / name) == token
+        check_after_d72(name, token)
     assert not re.search(r'(?<!\w)[A-Za-z]:[\\/]|\\\\|/Users/|/home/|/tmp/|@', json.dumps(DATA))
     for key in ("entity_id", "coordinates", "body_ids", "part_ids", "material_ids", "path", "elements", "nodes"):
         assert f'"{key}":' not in json.dumps(DATA)
@@ -376,6 +379,37 @@ def test_reference_validation_rechecks_every_endpoint_in_both_profiles():
         "src/ls_prepost_mcp/domain/model/references.py"
     ]
     _verify_rows(current, previous_run, [DATA, SCOPE, CURRENT, LATEST, REFERENCE, ARGUMENT, cards, previous_run])
+
+
+def test_property_validation_preserves_all_six_partial_endpoint_reports():
+    path = FILE.with_name("property-fields.json")
+    older = FILE.with_name("reference-validation.json")
+    boundary = json.loads(FILE.with_name("boundary-scope.json").read_bytes())
+    cards = json.loads(FILE.with_name("card-scope.json").read_bytes())
+    previous_run = json.loads(older.read_bytes())
+    assert digest(path) == "bfff983a687910000fc45fe606bd26832d4df398fc3c739d99bc8a58c09af6b3"
+    current = json.loads(path.read_bytes())
+    assert current["previous_sha256_lf"] == digest(older)
+    assert current["task"] == "G03" and current["schema"] == 10
+    assert current["read_only"] and current["native_executed"] is current["solver_executed"] is False
+    context = current["context"]
+    assert context["git_head"] == "2d5d432e0bab94fb94d7b771a25aef5d08738874"
+    assert context["git_tree"] == "256242729c50f184b4c1bdc64b631ebfb2a61b85"
+    assert context["source_snapshot_sha256"] == "d80d00a2951fc179ad88442faa4878a2594b1b4d1c5c97dd47a239badc6c11d5"
+    assert not context["dirty"] and context["files"] == 1353
+    assert context["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
+    audit = current["verification"]
+    assert audit["host_runs"] == 6 and audit["prior_jobs"] == 72 and audit["driver_failures"] == 0
+    keys = ("audit_sha256", "log_sha256")
+    assert all(re.fullmatch("[0-9a-f]{64}", audit[key]) for key in keys)
+    assert len({audit[key] for key in keys}) == len(keys)
+    previous = previous_run["modules_sha256_lf"]
+    modules = current["modules_sha256_lf"]
+    assert modules.keys() == previous.keys()
+    assert [k for k in modules if modules[k] != previous[k]] == audit["changed_sources"] == [
+        "src/ls_prepost_mcp/model_target_tools.py"
+    ]
+    _verify_rows(current, previous_run, [DATA, SCOPE, CURRENT, LATEST, REFERENCE, ARGUMENT, cards, boundary, previous_run])
 
 
 def _verify_rows(current, prior_scope, previous):

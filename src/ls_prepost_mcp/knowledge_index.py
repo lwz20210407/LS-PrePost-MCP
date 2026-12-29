@@ -700,6 +700,13 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
                     priority += ("CASE WHEN lower(documents.title)=? THEN 0 "
                                  "WHEN substr(lower(documents.title),-?)=? THEN 1 ELSE 2 END, ")
                     order_params += [name, len(name) + 1, "." + name]
+                    # FTS also finds separate identifier parts. For a bare compound name,
+                    # prefer its full spelling in a reference over coincidental word matches.
+                    # GLOB treats underscores literally. Padding covers both end positions.
+                    if query.strip().casefold() == name and len(_identifier_parts(identifiers[0])) > 1:
+                        priority += ("CASE WHEN (' ' || lower(documents.title) || ' ' || lower(documents.text) || ' ')"
+                                     " GLOB ? THEN 0 ELSE 1 END, ")
+                        order_params.append(f"*[^a-z0-9_]{name}[^a-z0-9_]*")
                 # Bilingual captions have an advantage over single-language manuals
                 # in BM25. For equal concept coverage, prefer the actual reference
                 # over a project call site that happens to use the same words.

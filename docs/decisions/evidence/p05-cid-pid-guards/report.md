@@ -42,3 +42,7 @@
 ## 引用校验复验
 
 在 `b4574709761d16d133ba3e86a6c622023f97fef5` 上通过 full 和 compact 各提交 19 次 MCP 请求。两种入口的[主机回执](reference-validation.json)与[此前记录](boundary-replay.json)逐项比对，检查引用目标、失败后的文件状态和重新读入结果。未启动原生程序或求解器。
+
+## 材料与截面参数检查后的载荷复验
+
+在提交 `2d5d432e0bab94fb94d7b771a25aef5d08738874` 上，使用 full 和 compact 接口各发出 19 次 MCP 请求。检查集合、刚体、约束和载荷定义，并核对写入前后的主文件和子文件。两种接口的[本轮输出](property-fields.json)与[上轮记录](reference-validation.json)一致。未启动 LS-PrePost 或求解器。

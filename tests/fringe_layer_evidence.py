@@ -5,6 +5,8 @@ import json
 import subprocess
 from pathlib import Path
 
+from tests.fringe_archive_evidence import assert_archive_module
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
 
@@ -34,7 +36,7 @@ def verify_layers(sources):
     old = subprocess.check_output(["git", "show", auto["actual_git_revision"] + ":" + module], cwd=ROOT)
     assert hashlib.sha256(old.replace(b"\r\n", b"\n")).hexdigest() == before[module]
     for name, token in after.items():
-        assert digest(ROOT / name) == token, name
+        assert_archive_module(ROOT / name, token)
 
     jobs = {row["job_id"]: (row, row["tensor_job"]) for row in auto["rows"]}
     for row in gui["cases"].values():

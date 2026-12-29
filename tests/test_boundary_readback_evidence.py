@@ -142,7 +142,10 @@ def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
     cards = index["previous_current_before_set_edits"]["P05"]
     assert cards["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-card-edits/evidence.json"
     assert current["path"] != cards["path"] != argument["path"]
-    for selection in (previous, calibrated, prior, automation, native_log, mesh, contact, sets, parts, angle, segment, paired, policy, tolerance, safe_save, argument, cards, current):
+    set_edits = index["previous_current_before_control_fields"]["P05"]
+    assert set_edits["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-set-edits/evidence.json"
+    assert current["path"] != set_edits["path"] != cards["path"]
+    for selection in (previous, calibrated, prior, automation, native_log, mesh, contact, sets, parts, angle, segment, paired, policy, tolerance, safe_save, argument, cards, set_edits, current):
         path = ROOT / selection["path"]
         assert path.resolve().is_relative_to((ROOT / "docs/decisions/evidence").resolve())
         raw = path.read_bytes().replace(b"\r\n", b"\n")
@@ -206,7 +209,10 @@ def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
         if selection == cards:
             assert data["previous_current"] == argument
             assert data["calibration_history"] == prior_calibration
-    assert data["previous_current"] == cards
+        if selection == set_edits:
+            assert data["previous_current"] == cards
+            assert data["calibration_history"] == prior_calibration
+    assert data["previous_current"] == set_edits
     assert data["calibration_history"] == prior_calibration
     history = data["calibration_history"]
     assert history["status"] == "failed" and history["current_context_native_jobs"] == 0
