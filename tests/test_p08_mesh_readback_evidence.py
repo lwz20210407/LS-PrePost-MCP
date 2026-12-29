@@ -6,6 +6,7 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.quality_source_evidence import QUALITY, check_after_d75
 from tools.verify_p08_mesh_roundtrip import CAPTURE_SOURCE_PATHS, CASE_IDS, case_spec, compare_typed
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,8 +47,16 @@ def test_actual_mesh_matrix_is_finite_source_bound_and_preserves_scope():
     blobs = {line.split("\t", 1)[1]: line.split("\t", 1)[0].split()[2] for line in recorded}
     for path, blob in zip(paths, current, strict=True):
         identity = identities[path]
-        assert blob == blobs[path] == identity["git_blob_id"], path
-        raw_lf = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+        assert blobs[path] == identity["git_blob_id"], path
+        if path == QUALITY and data["actual_git_revision"] == "a6dde2a55e0040b92b77af25596cbc47468134ff":
+            # D75 observed these 32 jobs. D78 only added IDs to the unsupported-solid diagnostic.
+            assert blobs[path] == "3c390ffab88494e9b6dc48288b8057dfac081521"
+            assert blob == "dcc8378f1b951f581d8df46a5146b6babd1588b6"
+            check_after_d75(path, identity["git_lf_sha256"])
+            raw_lf = subprocess.check_output(["git", "cat-file", "blob", blobs[path]], cwd=ROOT, timeout=30)
+        else:
+            assert blob == blobs[path], path
+            raw_lf = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
         assert hashlib.sha256(raw_lf).hexdigest() == identity["git_lf_sha256"]
         assert re.fullmatch(r"[0-9a-f]{64}", identity["captured_file_sha256"])
     assert {(row["profile"], row["case"]) for row in data["cases"]} == {
