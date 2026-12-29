@@ -133,8 +133,10 @@ def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
     assert current["path"] != policy["path"] != paired["path"]
     tolerance = index["previous_current_before_safe_save"]["P05"]
     assert tolerance["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-node-tolerance/evidence.json"
-    assert current["path"] != tolerance["path"]
-    for selection in (previous, calibrated, prior, automation, native_log, mesh, contact, sets, parts, angle, segment, paired, policy, tolerance, current):
+    safe_save = index["previous_current_before_argument_validation"]["P05"]
+    assert safe_save["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-safe-save/evidence.json"
+    assert current["path"] != safe_save["path"] != tolerance["path"]
+    for selection in (previous, calibrated, prior, automation, native_log, mesh, contact, sets, parts, angle, segment, paired, policy, tolerance, safe_save, current):
         path = ROOT / selection["path"]
         assert path.resolve().is_relative_to((ROOT / "docs/decisions/evidence").resolve())
         raw = path.read_bytes().replace(b"\r\n", b"\n")
@@ -188,6 +190,10 @@ def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
         if selection == tolerance:
             assert data["previous_current"] == policy
             assert data["calibration_history"] == prior_calibration
+        if selection == safe_save:
+            assert data["previous_current"] == tolerance
+            assert data["calibration_history"] == prior_calibration
+    # Both branches ran against the same archived tolerance baseline.
     assert data["previous_current"] == tolerance
     assert data["calibration_history"] == prior_calibration
     history = data["calibration_history"]
