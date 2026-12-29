@@ -64,7 +64,8 @@ class ResultsTargetTools:
         RCFORC and SPCFORC forces/moments, selected SLEOUT energies and ELOUT beam scalars with
         staged LS-PrePost. On file versions 4.10.0.1, 4.11.0.1, 4.12.0.1 and 4.13.0.1,
         binaski plot checks SPCFORC x_force and x_moment stored in binout or binout0000,
-        and RCFORC y_force and x_moment stored in binout0000 by contact ID and side.
+        RCFORC y_force and x_moment stored in binout0000 by contact ID and side, and
+        ELOUT beam axial and moment_s in binout0004 with one fixed beam at every state.
         Other supported binout checks use SCLBinout. One owning shard, no size continuations,
         at most 1000 curves and one million samples. No physical unit or coordinate conversion.
         ASCII GLSTAT supports kinetic_energy/internal_energy/total_energy/hourglass_energy/time_step,

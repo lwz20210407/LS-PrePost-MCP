@@ -7,6 +7,7 @@ from pathlib import Path
 
 from . import native_binout_xy as xy
 from .native import commands
+from .native.versions import uses_binout_xy
 
 _FIELDS = {"y_force", "x_moment"}
 
@@ -71,7 +72,7 @@ def title(owner, request, positions):
 
 def select(plan, data, columns):
     if (
-        plan.file_version not in xy.LEGACY
+        not uses_binout_xy(plan.file_version)
         or plan.owner.name != "binout0000"
         or data["database"] != "rcforc"
         or data["branch"] is not None

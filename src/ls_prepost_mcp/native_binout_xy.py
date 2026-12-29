@@ -8,14 +8,12 @@ from .domain.results import mpp_shards
 from .domain.results.lasso_backend import _lasso
 from .native_numbers import parse_native_number
 
-LEGACY = {"4.10.0.1", "4.11.0.1", "4.12.0.1", "4.13.0.1"}
-
 
 def metadata(owner: Path, database: str, names):
     _, binout, _ = _lasso()
     reader = mpp_shards._open(binout, owner)
     try:
-        return {name: reader.read(database, name) for name in names}
+        return {name: reader.read(*database.split("/"), name) for name in names}
     finally:
         reader.lsda.close()
 

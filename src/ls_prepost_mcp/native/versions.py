@@ -48,6 +48,16 @@ def requires_scl_part_titles(file_version):
     return file_version in SCL_PART_TITLE_BUILDS
 
 
+# Q06: ID-sensitive SCLBinout selectors failed on these exact file resources.
+# Each XY reader must also check its recorded database, column and owner layout.
+BINOUT_XY_BUILDS = frozenset(("4.10.0.1", "4.11.0.1", "4.12.0.1", "4.13.0.1"))
+
+
+def uses_binout_xy(file_version):
+    """Permit calibrated binaski XY routes only for identified LS-PrePost builds."""
+    return file_version in BINOUT_XY_BUILDS
+
+
 # PR #87: relative dependency names under an ASCII job root, UTF-8 cfile.
 # Keyed by observed file resource, not an executable filename/family guess.
 # True preserves that observation; it does not certify every Unicode filename.

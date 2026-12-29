@@ -11,6 +11,7 @@ import numpy as np
 
 from . import native_binout_scl as scl
 from . import native_binout_xy as xy
+from . import native_elout_xy as beam
 from . import native_rcforc_xy as rc
 from . import native_spcforc_xy as spc
 from .core.contracts import JobResult
@@ -250,9 +251,10 @@ def verify(service, source, plan, manifest, result):
     native_options = {
         key: params[key] for key in ("database", "branch", "component", "units", "time_units", "entity_ids")
     }
-    request = spc.select(plan, data) or rc.select(plan, data, columns)
+    request = spc.select(plan, data) or rc.select(plan, data, columns) or beam.select(plan, data)
     method = "command_file" if request else "scl"
-    symbol = f"{data['database']}/{request.component}" if request else plan.symbol
+    group = "elout/beam" if isinstance(request, beam.Request) else data["database"]
+    symbol = f"{group}/{request.component}" if request else plan.symbol
     native_options.update(shard=owner.name, symbol=symbol, states=len(times))
     files = {}
 
@@ -296,6 +298,9 @@ def verify(service, source, plan, manifest, result):
             if isinstance(request, rc.Request):
                 title = rc.title(staged, request, data["stored_columns"])
                 registry = dict(contact_columns=[list(pair) for pair in columns])
+            elif isinstance(request, beam.Request):
+                title = beam.title(staged, request, len(times))
+                registry = dict(beam_id=request.beam_id, beam_id_states=len(times))
             else:
                 title = spc.title(staged)
                 registry = dict(node_registry=data["entity_metadata"]["entity_id_source"])

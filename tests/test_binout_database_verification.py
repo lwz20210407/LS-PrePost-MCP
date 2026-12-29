@@ -31,6 +31,7 @@ def scene(tmp_path, monkeypatch):
         service=Service(Settings(tmp_path / "work", binary_path, (folder,))),
         entries={},
         runs=[],
+        version="4.13.0.1",
         mutate=None,
         expected=None,
         curve=None,
@@ -39,7 +40,7 @@ def scene(tmp_path, monkeypatch):
     monkeypatch.setattr(
         binary,
         "require_capability",
-        lambda *_: dict(file_version="4.13.0.1", version_source="file_version_resource"),
+        lambda *_: dict(file_version=state.version, version_source="file_version_resource"),
     )
     monkeypatch.setattr(
         binary.mpp_shards, "catalog", lambda _: dict(entries=state.entries, shards=[owner.name, source.name])
@@ -176,6 +177,7 @@ def test_spcforc_reads_the_component_specific_stored_registry(scene, component, 
 
 
 def test_constant_elout_beam_ids_are_read_once_only_after_all_states_agree(scene):
+    scene.version = "4.14.0.1"  # The reference SCLBinout path for this exact layout.
     curve = dict(ids=[1000000] * 3, values=[0.0, -2.0, 4.0], entity_metadata={})
     result = run(
         scene, "elout", "axial", branch="beam", curve=curve, expected={(1000000, -1): [0.0, -2.0, 4.0]}
@@ -329,6 +331,7 @@ def test_reject_illegal_native_numbers_even_when_float_would_match(scene, databa
     curve = dict(ids=[33], values=[0.0, 2.0, 3.0], entity_metadata={})
     field, branch, side = "x_force", None, -1
     if database == "elout":
+        scene.version = "4.14.0.1"
         field, branch = "axial", "beam"
         curve.update(ids=[33] * 3)
     elif database == "rcforc":

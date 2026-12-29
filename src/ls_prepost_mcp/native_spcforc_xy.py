@@ -7,6 +7,7 @@ from pathlib import Path
 
 from . import native_binout_xy as xy
 from .native import commands
+from .native.versions import uses_binout_xy
 
 # T and R are the distinct LS-PrePost labels for translations and rotations.
 _FIELDS = {"x_force": ("force_ids", "T"), "x_moment": ("moment_ids", "R")}
@@ -60,7 +61,7 @@ def read_xy(path: Path, request: Request, expected_title: str, states: int):
 def select(plan, data):
     """Choose one native route before launch. Never retry a failed comparison."""
     if (
-        plan.file_version not in xy.LEGACY
+        not uses_binout_xy(plan.file_version)
         or plan.owner.name not in _OWNERS
         or data["database"] != "spcforc"
         or data["branch"] is not None
