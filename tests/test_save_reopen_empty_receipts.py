@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
 from tests.version_policy_evidence import before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,7 +50,10 @@ def test_actual_empty_reopen_preserves_the_failed_native_read_and_the_zero_node_
     assert before[persist] == "6cff650411a689c48f1d9b041dbb93cb195143f276e560ba5e206ff865b02fc1"
     assert {p for p in after if before[p] != after[p]} == {persist}
     for path, expected in after.items():
-        assert _sha(ROOT / path) == expected, path
+        if path == SERVICE_NAME:
+            check_nonexport_service(ROOT / path, expected)
+        else:
+            assert _sha(ROOT / path) == expected, path
     for old, new in zip(data["runs"], current["runs"], strict=True):
         for key in ("binary_sha256", "config_sha256", "version"):
             assert old[key] == new[key]

@@ -2,6 +2,7 @@
 import hashlib
 from pathlib import Path
 
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
 from tests.shell_segment_evidence import before_shell_segments
 from tests.version_policy_evidence import before_binout_policy
 
@@ -13,6 +14,8 @@ AFTER = "be9cc19552be0cd6976dc130f0eb7ece428b0cbfbb726fd5ec922020ea613f69"
 
 def check_assembly_source(path, measured):
     """Reverse only the extracted mesh guard and its two call sites for the older source check."""
+    if path == SERVICE_NAME:
+        return check_nonexport_service(ROOT / path, measured)
     raw = before_binout_policy(ROOT / path)
     if path == OPERATIONS:
         raw = before_shell_segments(path)

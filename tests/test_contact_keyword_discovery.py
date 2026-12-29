@@ -12,6 +12,7 @@ from examples.workflows.engineering_request import call, connect
 from examples.workflows.fixture_roundtrip import fixture
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.service import Service
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
 from tests.p06_p09_replay import check_after_d72
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -175,7 +176,10 @@ def test_registered_contact_recipes_bind_the_measured_keyword_sources():
     for path, token in D72["route_lf"].items():
         check_after_d72(path, token)
     for path, token in ACTIVE["route_lf"].items():
-        assert digest((ROOT / path).read_bytes()) == token, path
+        if path == SERVICE_NAME:
+            check_nonexport_service(ROOT / path, token)
+        else:
+            assert digest((ROOT / path).read_bytes()) == token, path
     for path, token in ACTIVE["pins_lf"].items():
         assert digest((ROOT / "src/ls_prepost_mcp" / path).read_bytes()) == token, path
     assert CURRENT["provenance"] == DATA["provenance"] and CURRENT["protected"] == DATA["protected"]

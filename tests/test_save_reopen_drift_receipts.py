@@ -7,6 +7,7 @@ from itertools import product
 from pathlib import Path
 
 from tests.compact_policy_evidence import assert_compact_direct_extension
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
 from tests.version_policy_evidence import before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,7 +67,10 @@ def _exclusive(data):
     assert {p for p in after if before[p] != after[p]} == {persist, compact}
     assert_compact_direct_extension(ROOT / compact, before[compact])
     for path, expected in after.items():
-        assert _digest(ROOT / path) == expected, path
+        if path == SERVICE_NAME:
+            check_nonexport_service(ROOT / path, expected)
+        else:
+            assert _digest(ROOT / path) == expected, path
     for old, new in zip(data["runs"], current["runs"], strict=True):
         for key in ("binary_sha256", "config_sha256", "version"):
             assert old[key] == new[key]

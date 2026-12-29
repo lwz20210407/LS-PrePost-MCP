@@ -5,6 +5,12 @@ import re
 from pathlib import Path
 
 from tests.compact_policy_evidence import assert_compact_direct_extension
+from tests.export_notice_evidence import (
+    SERVICE_NAME,
+    SERVICE_PATH,
+    check_nonexport_service,
+    service_before_notice,
+)
 from tests.version_policy_evidence import assert_version_extension, before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +27,8 @@ BEFORE = "55da875f57854c63ef6683b8ee482973a3c32b0c09f7aa0829fa03799dafa353"
 
 
 def _digest(path):
+    if path == SERVICE_PATH:
+        return hashlib.sha256(service_before_notice(path)).hexdigest()
     return hashlib.sha256(before_binout_policy(path)).hexdigest()
 
 
@@ -61,6 +69,9 @@ def test_save_model_stdio_five_builds_bind_source_and_preserve_previous_failure(
         if path == TARGET:
             assert checksum == BEFORE
             assert _current()["source_identity"][path] == _digest(ROOT / path)
+            continue
+        if path == SERVICE_NAME:
+            check_nonexport_service(ROOT / path, checksum)
             continue
         content = before_binout_policy(ROOT / path)
         assert hashlib.sha256(content).hexdigest() == checksum, path

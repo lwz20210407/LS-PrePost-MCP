@@ -7,6 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 from tests.compact_policy_evidence import assert_compact_direct_extension
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service, service_before_notice
 from tests.fringe_archive_evidence import assert_current_sampling
 from tests.history_columns_evidence import check_history_source, check_tensor_batches
 from tests.server_policy_evidence import assert_server_extension
@@ -331,6 +332,9 @@ def _historical_module(head, name, token):
 
 
 def _check_script_module(head, name, token):
+    if name == SERVICE_NAME:
+        assert _historical_module(head, name, token) == service_before_notice(ROOT / name)
+        return
     if name == "src/ls_prepost_mcp/native_results.py":
         _historical_module(head, name, token)
         return check_history_source(ROOT / name, token)
@@ -396,6 +400,8 @@ def test_d65_jobs_preserve_all_tensor_rows_and_refuse_nonunique_assignments():
                 assert updated.count(extra) == 1
                 updated = updated.replace(extra, b"")
             assert updated == original
+        elif name == SERVICE_NAME:
+            check_nonexport_service(ROOT / name, token)
         else:
             assert digest(ROOT / name) == token, name
     assert command["components"] == prior_script["components"]

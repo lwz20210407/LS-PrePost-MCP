@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
 from tests.fringe_archive_evidence import assert_current_sampling, assert_current_window_reader
 from tests.history_columns_evidence import check_history_source
 from tests.version_policy_evidence import before_binout_policy
@@ -156,7 +157,9 @@ def test_new_desktop_runs_bind_measurements_to_the_repaired_source():
     for name, checksum in modules.items():
         path = ROOT / name
         assert path.resolve(strict=True) == path
-        if name == "src/ls_prepost_mcp/fringe_sampling.py":
+        if name == SERVICE_NAME:
+            check_nonexport_service(path, checksum)
+        elif name == "src/ls_prepost_mcp/fringe_sampling.py":
             assert_current_sampling(path, checksum)
         elif name == "src/ls_prepost_mcp/fringe_window_image.py":
             assert_current_window_reader(path, checksum)

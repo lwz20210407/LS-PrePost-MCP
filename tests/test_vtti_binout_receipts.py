@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 from tests.compact_policy_evidence import assert_compact_direct_extension
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
 from tests.results_help_evidence import check_entry_source
 from tests.server_policy_evidence import assert_server_extension
 
@@ -88,6 +89,8 @@ def test_vtti_keeps_the_clock_only_branch_and_prior_catalogue_error():
             blob = subprocess.check_output(["git", "show", last["head"] + ":" + name], cwd=ROOT)
             assert hashlib.sha256(blob).hexdigest() == token
             check_entry_source(ROOT / name, token)
+        elif name == SERVICE_NAME:
+            check_nonexport_service(ROOT / name, token)
         else:
             assert digest(ROOT / name) == token
     for profile, rows in last["profiles"].items():

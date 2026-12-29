@@ -3,6 +3,8 @@
 import hashlib
 from pathlib import Path
 
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
+
 ROOT = Path(__file__).resolve().parents[1]
 SWEEP = "src/ls_prepost_mcp/automation/sweeps.py"
 MEASURED = "690c68d14eb295620880254703373d6df865f6c26c5b2f64cf0a40bbd9ee20bc"
@@ -13,6 +15,9 @@ def check_sweep_sources(bindings):
     """Only reverse the pinned original-input readback, including its one call before commit."""
     assert bindings[SWEEP] == MEASURED
     for path, digest in bindings.items():
+        if path == SERVICE_NAME:
+            check_nonexport_service(ROOT / path, digest)
+            continue
         raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
         if path == SWEEP:
             assert hashlib.sha256(raw).hexdigest() == CURRENT

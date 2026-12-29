@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
 from tests.version_policy_evidence import before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,7 +125,10 @@ def test_reopen_of_both_edited_bolt_trees_matches_the_four_files_and_the_edit_ma
     assert measured.keys() == current.keys()
     assert {p for p in measured if measured[p] != current[p]} == {"src/ls_prepost_mcp/domain/model/persist.py"}
     for name, token in measured.items():
-        assert _sha(ROOT / name) == token, name
+        if name == SERVICE_NAME:
+            check_nonexport_service(ROOT / name, token)
+        else:
+            assert _sha(ROOT / name) == token, name
     _compare_saves(capture, latest)
     _compare_saves(latest, exclusive)
 

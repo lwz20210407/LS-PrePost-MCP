@@ -11,6 +11,7 @@ import pytest
 from examples.workflows.paired_shell_colors import measure_pair
 from ls_prepost_mcp import fringe_shell as shell
 from ls_prepost_mcp.fringe_image import _RGB, compare
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
 from tests.fringe_archive_evidence import (
     assert_current_render,
     assert_current_sampling,
@@ -76,6 +77,8 @@ def test_capture_and_additional_reader_sources_are_bound():
             assert_current_window_reader(ROOT / name, expected)
         elif name in {"src/ls_prepost_mcp/native_results.py", "src/ls_prepost_mcp/history_tools.py"}:
             check_history_source(ROOT / name, expected)
+        elif name == SERVICE_NAME:
+            check_nonexport_service(ROOT / name, expected)
         else:
             assert sha(before_binout_policy(ROOT / name)) == expected, name
     layers = _record("q02-shell-layer/verified-d14")["layer_selection"]

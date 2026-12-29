@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service, service_before_notice
 from tests.version_policy_evidence import assert_version_extension, before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -155,6 +156,9 @@ def test_current_product_and_actual_run_tests_bind_git_and_portable_lf_sources(f
 
     def live_identity(item):
         if folder == SERVICE:
+            if item["path"] == SERVICE_NAME:
+                check_nonexport_service(ROOT / item["path"], item["sha256_lf"])
+                return False
             return True
         if folder in (SESSION, READY, POLICY) and item["path"] == "src/ls_prepost_mcp/service.py":
             assert item["sha256_lf"] == "28666dc3e52db0a12b3bc72e27eabd1a0300614863149292aaf7160e4487bc6b"
@@ -177,6 +181,9 @@ def test_current_product_and_actual_run_tests_bind_git_and_portable_lf_sources(f
     for item in rows:
         recorded = subprocess.check_output(["git", "rev-parse", head + ":" + item["path"]], cwd=ROOT, text=True).strip()
         assert recorded == item["git_blob_id"], item["path"]
+        if folder == SERVICE and item["path"] == SERVICE_NAME:
+            original = subprocess.check_output(["git", "cat-file", "blob", recorded], cwd=ROOT)
+            assert original == service_before_notice(ROOT / item["path"])
         if live_identity(item):
             if item["path"] == "src/ls_prepost_mcp/native/versions.py":
                 expected = subprocess.check_output(["git", "cat-file", "blob", recorded], cwd=ROOT)
