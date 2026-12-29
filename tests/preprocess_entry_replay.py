@@ -292,9 +292,32 @@ def _check_argument_replay(path, baseline, previous, original):
         "src/ls_prepost_mcp/domain/model/deck.py",
     }
     _sources(latest["head"], files)
-    for name, value in files.items():
-        assert _digest((ROOT / name).read_bytes()) == value, name
     _compare_load_profiles(latest, current, [original, previous, baseline, current])
+    guard_path = path.with_name("boundary-replay.json")
+    raw = guard_path.read_bytes()
+    assert _digest(raw) == "a0226e293018defb7d8c28053f50458ca97cecb2df1229c600d54771d619524e"
+    candidate = json.loads(raw)
+    assert candidate["schema"] == 3 and candidate["source_count"] == 1344
+    assert candidate["head"] == "ac0032ef9c150d93397ac839c71ffc1e3eca97bd"
+    assert candidate["tree"] == "b77cbf08fe1f0ac16a634a42beba4bbe55911771"
+    assert candidate["snapshot"] == "1e487e37ee5e92e11a436e41ffcedf6373bd71af8962f143fe9b47a6ddb82723"
+    assert candidate.keys() == latest.keys()
+    assert {k for k in candidate if candidate[k] != latest[k]} == {
+        "head", "tree", "snapshot", "source_count", "source_files", "drivers",
+        "context_sha256", "completion_sha256", "profiles",
+    }
+    active = candidate["source_files"]
+    assert active.keys() == files.keys()
+    assert {k for k in files if files[k] != active[k]} == {
+        "src/ls_prepost_mcp/domain/model/operations.py",
+        "src/ls_prepost_mcp/domain/model/references.py",
+        "src/ls_prepost_mcp/domain/model/loads.py",
+        "src/ls_prepost_mcp/compact_server.py",
+    }
+    _sources(candidate["head"], active)
+    for name, value in active.items():
+        assert _digest((ROOT / name).read_bytes()) == value, name
+    _compare_load_profiles(candidate, latest, [original, previous, baseline, current, latest])
 
 
 def _compare_load_profiles(current, baseline, earlier):
