@@ -64,9 +64,44 @@ def assert_current_render(path, expected):
     assert path.read_bytes().replace(b"\r\n", b"\n") == original.replace(marker, replacement)
 
 
+@lru_cache(maxsize=1)
+def _tensor_history():
+    """Only the numeric reader in _table may differ from the D65–D79 sources."""
+    path = "src/ls_prepost_mcp/fringe_sampling.py"
+    sources = (
+        "bbd99685d45173795822b1aff599f5c12858c045",  # D65
+        "ee5d35c810e1eec60c47a9795940f082dfe33741",  # D68
+        AFTER,  # D70
+        "1eaed4d067d96b1bd1e193b4f7d521990288713e",  # D76
+        "ecfc14c6f4c1d07c3f37e2a2da76cbe507d22858",  # D79
+    )
+    blobs = {
+        subprocess.check_output(["git", "--no-optional-locks", "show", rev + ":" + path], cwd=ROOT)
+        for rev in sources
+    }
+    original, = blobs
+    assert _digest(original) == "8ae32b0aedc6b77bc381e1c84429266cac332b4664cbf7fbbd1096d369f9da41"
+    return original
+
+
+def assert_current_sampling(path, expected):
+    assert path == PACKAGE / "fringe_sampling.py" and path.resolve(strict=True) == path
+    original = _tensor_history()
+    assert _digest(original) == expected
+    current = path.read_bytes().replace(b"\r\n", b"\n")
+    assert _digest(current) == "ca6177344417cbe320876d04861dacf247ad04c8deb51632eb27aeeae8f96e36"
+    start = current.index(b"def _native_number(token):")
+    end = current.index(b"def _table(", start)
+    restored = current[:start] + current[end:]
+    assert restored.count(b"_native_number(") == 2
+    assert restored.replace(b"_native_number(", b"float(") == original
+
+
 def assert_archive_module(path, expected):
     """Match every module exactly, including both revisions of the four projection files."""
     assert path.resolve(strict=True) == path
+    if path == PACKAGE / "fringe_sampling.py":
+        return assert_current_sampling(path, expected)
     if path.parent == PACKAGE and path.name in MEASURED:
         _history()
         assert expected == MEASURED[path.name]

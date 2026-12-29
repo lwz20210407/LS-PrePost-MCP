@@ -5,6 +5,8 @@ import json
 import subprocess
 from pathlib import Path
 
+from tests.fringe_archive_evidence import assert_current_sampling
+
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
 PRIOR = EV / "q03-automatic-layer/observations.json"
@@ -61,7 +63,10 @@ def test_automatic_tensor_receipts_are_bound_to_reader_and_native_sampling():
         name = "src/ls_prepost_mcp/" + rel
         historical = subprocess.check_output(["git", "show", DATA["head"] + ":" + name], cwd=ROOT)
         assert hashlib.sha256(historical.replace(b"\r\n", b"\n")).hexdigest() == value
-        assert digest(ROOT / name) == identity[name]
+        if rel == "fringe_sampling.py":
+            assert_current_sampling(ROOT / name, identity[name])
+        else:
+            assert digest(ROOT / name) == identity[name]
 
 
 def test_registered_automatic_layer_roundtrips_cover_each_build_and_all_selectors():

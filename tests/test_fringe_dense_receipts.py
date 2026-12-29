@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from tests.fringe_archive_evidence import assert_current_sampling
+
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence/q02-part-averaging"
 MODES = ("none", "nodal", "minmax")
@@ -152,7 +154,10 @@ def test_new_desktop_runs_bind_measurements_to_the_repaired_source():
     for name, checksum in modules.items():
         path = ROOT / name
         assert path.resolve(strict=True) == path
-        assert hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == checksum
+        if name == "src/ls_prepost_mcp/fringe_sampling.py":
+            assert_current_sampling(path, checksum)
+        else:
+            assert hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == checksum
     assert set(receipt["measurements"]) == {"default", "nodal"}
     old_control = thickness_receipt()
     jobs = set()
