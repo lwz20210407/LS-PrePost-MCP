@@ -7,7 +7,7 @@ import subprocess
 import pytest
 
 
-def evidence(root, name="q07-named-view-refresh"):
+def evidence(root, name="q07-filter-commands"):
     folder = root / "docs/decisions/evidence" / name
     return folder, json.loads((folder / "evidence.json").read_text(encoding="utf8"))
 
@@ -101,6 +101,11 @@ def test_butterworth_native_records_are_complete_and_strict(pytestconfig):
      "d7afc5a1435e03b0a9a96de3b530af77dd2c79ca97fba47d0028eb1a0cb047cb",
      "91aa7c3cf63053c8399747cf163605b68cd9b92b2e2e391ca94871cc0a426ba0",
      "src/ls_prepost_mcp/native/versions.py"),
+    ("q07-filter-commands", "q07-named-view-refresh",
+     "ee5d35c810e1eec60c47a9795940f082dfe33741",
+     "4e700921418cf2a1a4cd843ed5ca185ea16a685e3da2985b2d0431393b453548",
+     "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1",
+     "src/ls_prepost_mcp/native/commands.py"),
 ])
 def test_config_isolation_refresh_preserves_each_input_result_and_mismatch(
         pytestconfig, name, previous_name, revision, checksum, snapshot, changed):
@@ -168,7 +173,8 @@ def test_butterworth_current_evidence_is_bound_to_product_and_test_blobs(pytestc
     revision = data["runs"][0]["actual_git_revision"]
     stored = subprocess.check_output(["git", "rev-parse", revision + ":" + units["path"]], cwd=root, text=True)
     assert stored.strip() == units["git_blob_id"]
-    history = differential["runs"] + versioned["runs"] + isolated["runs"] + prior["runs"]
+    _, named = evidence(root, "q07-named-view-refresh")
+    history = named["runs"] + differential["runs"] + versioned["runs"] + isolated["runs"] + prior["runs"]
     for run in data["runs"] + history:
         for source in run["product_source_identity"] + run["test_source_identity"]:
             historical = subprocess.check_output(
