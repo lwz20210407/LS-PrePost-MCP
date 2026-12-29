@@ -27,6 +27,7 @@ from tests.material_contract_history import (
     reference_route,
     save_output_route,
 )
+from tests.material_enum_evidence import BEFORE, CARDS_PATH, before_enum_setter
 
 
 def sha(raw):
@@ -139,6 +140,29 @@ def shell_segment_replay(guard):
     return verified_runs(current)
 
 
+def enum_field_replay(previous):
+    path = HERE / "enum-fields.json"
+    assert digest(path) == "8b62787facf32fe043ae421b1a35f26aa1d043866335c952ad7176164683177d"
+    current = json.loads(path.read_bytes())
+    assert current["previous"] == previous["pin"]["head"]
+    assert current["pin"] == dict(
+        head="081ffd6a2a36467ff82427853b5eeefcf9b36db4", tree="f1c4db05226f5e9c797067fe95b97f3868fd13c0",
+        snapshot="f9f61a82334c974916da6aba0c3342b48f31255bdaac6b4e08daaba1016d1254",
+        count=1484, name="cont27-captureD97",
+    )
+    return verified_runs(current)
+
+
+def test_enum_history_rejects_any_other_source_change(tmp_path):
+    raw = (ROOT / CARDS_PATH).read_bytes()
+    path = tmp_path / "cards.py"
+    path.write_bytes(raw)
+    assert sha(before_enum_setter(path)) == BEFORE
+    path.write_bytes(raw + b"\n")
+    with pytest.raises(AssertionError):
+        before_enum_setter(path)
+
+
 def verified_runs(current):
     assert set(current["runs"]) == {"full", "compact"}
     assert current["unchanged"] and not current["native"] and not current["solver"]
@@ -157,7 +181,15 @@ def verified_runs(current):
 
 def test_shell_segment_pins_keep_all_material_outputs_and_bindings():
     guard = mesh_guard_replay()
-    current = shell_segment_replay(guard)
+    assert_same_material_outputs(guard, shell_segment_replay(guard))
+
+
+def test_enum_pins_keep_all_material_outputs_and_bindings():
+    guard = shell_segment_replay(mesh_guard_replay())
+    assert_same_material_outputs(guard, enum_field_replay(guard))
+
+
+def assert_same_material_outputs(guard, current):
     for profile, run in current["runs"].items():
         prior = guard["runs"][profile]
         assert run["bindings"] == prior["bindings"]
@@ -188,6 +220,7 @@ def test_material_output_diff_only_removes_unrequested_dimensional_values(tmp_pa
             assert fresh["input"] == archived["input"] and fresh["output"] == archived["output"]["impact.k"]
             assert fresh["stale"] == archived["reference"] != fresh["reference"]
     latest = shell_segment_replay(current)
+    fixed = enum_field_replay(latest)
     line = b"     350.0     275.0      0.36     0.022     1e+17"
     for i, (key, values) in enumerate(material_bindings.parameters("mm-t-s")):
         record = pairs[0]["jobs"][i]
@@ -202,7 +235,12 @@ def test_material_output_diff_only_removes_unrequested_dimensional_values(tmp_pa
         fresh = latest["runs"]["full"]["rows"][i]
         assert fresh["reference"] == latest["runs"]["compact"]["rows"][i]["reference"]
         assert fresh["stale"] == full["reference"] and fresh["input"] == record["input"]
-        result = service.run_recipe(fresh["reference"], values, str(source))
+        with pytest.raises(ValueError, match="Host model recipe reference is stale"):
+            service.run_recipe(fresh["reference"], values, str(source))
+        active = fixed["runs"]["full"]["rows"][i]
+        assert active["reference"] == fixed["runs"]["compact"]["rows"][i]["reference"]
+        assert active["stale"] == fresh["reference"] and active["input"] == record["input"]
+        result = service.run_recipe(active["reference"], values, str(source))
         assert result["status"] == "succeeded" and sha(source.read_bytes()) == record["input"]
         source = Path(result["data"]["main"])
         raw = source.read_bytes()

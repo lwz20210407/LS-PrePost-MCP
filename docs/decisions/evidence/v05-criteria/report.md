@@ -8,9 +8,9 @@
 |---|---:|---:|---:|---:|---:|---:|
 | M1 | 29 | 16 | 11 | 2 | 0 | 27/29（93.1%） |
 | M2 | 37 | 9 | 23 | 5 | 0 | 32/37（86.5%） |
-| M3 | 47 | 0 | 36 | 9 | 2 | 36/47（76.6%） |
+| M3 | 47 | 0 | 39 | 6 | 2 | 39/47（83.0%） |
 | M4 | 8 | 0 | 7 | 1 | 0 | 7/8（87.5%） |
-| 整体 | 121 | 25 | 77 | 17 | 2 | 102/121（84.3%） |
+| 整体 | 121 | 25 | 80 | 14 | 2 | 105/121（86.8%） |
 
 ## 独立评审与开发自测
 
@@ -235,7 +235,7 @@
 
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
-| P03.1 | 常用材料族 MAT_001/003/015/020/024/098 及 EOS 至少各一个配方，字段名来自关键字定义 | [部分证据](../p03-binding-replay/report.md) | 通过 find_recipe 显式启用候选，解析 6 种材料、2 种 EOS 和 1 个装配配方。重算全部引用与字段定义，五版保存重开及导出核对通过。候选仍标 L1。 [第五轮复核](../v05-review-round5/report.md)仍有缺口。 |
+| P03.1 | 常用材料族 MAT_001/003/015/020/024/098 及 EOS 至少各一个配方，字段名来自关键字定义 | [证据齐备](../p03-field-sources/report.md) | 两种 MCP 入口均可通过 `find_recipe(include_candidates=true)` 获取六个材料配方、两个 EOS 配方和一个装配配方。逐列核对 119 个参数和 16 个编号或标题，保留 7 个枚举赋值失败反例。[连续编辑的九份输出](../p02-p03-material-routing/native-d74.md)与此前五版原生重开的输入逐字节一致。配方仍为 L1 候选。 |
 | P03.2 | Part 关联修改后引用检查通过，原生重开后 Part Data 读回一致 | [证据齐备](../p03-binding-replay/part-data-d72.md) | 4.13 的 Part Data 两行共 24 格与预期相同，保留一条指针告警。[五版重开及导出](../p02-p03-material-routing/native-d74.md)与面板使用相同模型字节。双入口另核对[重复 PID 拒绝与接触属性保留](../p02-p03-material-routing/stdio-d74.md)。 |
 | P03.3 | 单位制由调用者声明；缺少单位时拒绝生成需要单位的默认值 | [证据齐备](../p02-p03-material-routing/stdio-d74.md) | [两种入口原有的 68 次请求](../p03-stdio-units/report.md)覆盖材料、状态方程、截面和沙漏控制。复测结构化及原文插入的单位拒绝，MAT_098 未填可选字段，区分保存原文与[原生导出时补入的数值](../p02-p03-material-routing/native-d74.md)。 |
 
@@ -243,8 +243,8 @@
 
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
-| P04.1 | 节点 / 单元 / Part / Segment 集合可由 Selector（ID、Part、盒、球、平面、外表面）生成 | [部分证据](../p04-026-surface-sets/report.md) | 保留 026 上六类选择的实验，待核对非节点集和装配选择范围。 [第六轮复核](../v05-review-round6/report.md)。 |
-| P04.2 | 集合成员与 Selector 独立计算结果逐 ID 一致 | [部分证据](../p04-026-surface-sets/report.md) | 原样本逐 ID 一致。需复核长格式写读宽度和变换后的成员编号。 [第六轮复核](../v05-review-round6/report.md)。 |
+| P04.1 | 节点 / 单元 / Part / Segment 集合可由 Selector（ID、Part、盒、球、平面、外表面）生成 | [证据齐备](../p04-long-selectors/report.md) | 通过 full、compact 两种入口使用 ID、部件、盒、球、平面和外表面选区，写出节点、壳、实体、部件和 Segment 集合，覆盖两种长格式。另见[公开 026 模型](../p04-026-surface-sets/report.md)和[多实例装配](../p04-assembly-sets/report.md)。 |
+| P04.2 | 集合成员与 Selector 独立计算结果逐 ID 一致 | [证据齐备](../p04-long-selectors/report.md) | 从原始固定列坐标和连接独立计算七组选区，逐 ID 对比查询和写出成员，另核对 Segment 的角点顺序。[装配节点](../p04-assembly-nodes/report.md)和[装配非节点集](../p04-assembly-sets/report.md)按平移和旋转后的实例编号复查。原生内部集合槽位未检查，导出顺序见 P04.4。 |
 | P04.3 | Segment 法向与指定方向一致（随机抽 20 个 segment 核对） | [证据齐备](../p05-boundary-readback/stdio-d74.md) | 双入口各用三种方式选取 25 个面，指定负 Z，每组随机抽 20 个面独立求叉积。零向量、方向超出角度容差与重复角点均被拒绝。另见[正 Z 抽样](../p04-026-surface-sets/report.md)。 |
 | P04.4 | 保存重开后集合 ID、成员、顺序保持 | [部分证据](../p04-ordered-node-snapshot/report.md) | 显式 LIST 保存重开保持用户指定顺序。ADD 在首次读入时已经重排，保留原反例，不能保证任意定义都保持顺序。[节点次序检查](../p04-native-order-guard/report.md)在失序时拒绝保存。[混合五类集合](../p04-mixed-exports/report.md)原样保存后 10 个集合顺序不变，原生导出会重排部件集合 114。 |
 
