@@ -127,3 +127,61 @@ def test_control_is_the_same_public_part_frame_and_build():
     assert control["family_sha256"] == D70["input_data"]["family_sha256"]
     assert control["png_sha256"] == NEGATIVE["reference_sha256"]
     assert control["render_mode"] == "private_desktop" and control["image_size"] == [1657, 767]
+
+
+def test_new_desktop_runs_bind_measurements_to_the_repaired_source():
+    raw = checked("dense-native-d76.json", "e9963a0ab17cf4ce946fba06e57abf56360612d001a1ceaf33a89b3806195a87")
+    receipt = json.loads(raw)
+    source = receipt["source"]
+    assert source["head"] == "1eaed4d067d96b1bd1e193b4f7d521990288713e" and source["candidate"] is False
+    assert source["tree"] == "51f8c56cac6be8cbe7407841b4ee5c80a1d28a68"
+    assert source["snapshot"] == "2acd5571d228cffa8b8bce3c259ede891498a4d8141f9e54e7be4fdfc5b5c61e"
+    assert receipt["plan_sha256"] == "722f8111304935e24933537e02bc9297a01cc6500fa47e552e86e784ee972214"
+    assert receipt["readback_sha256"] == "b557200917894c5eac3363ecf3781bce15701628c02f03977054379fd23fbc9a"
+    assert receipt["independent_sha256"] == "26d477c579a5ac8ce8ab2f77f947db5478140fa019746a2cc82acea50c6587a5"
+    assert receipt["independent"] == PAIRED and receipt["geometry"] == D70["geometry"]
+    assert receipt["input_sha256"] == D70["input_sha256"]
+    previous = D70["source"]["pins"] | D70["additional_checks"]
+    modules = source["pins"]
+    assert len(modules) == 46
+    assert modules.keys() - previous.keys() == {
+        "src/ls_prepost_mcp/fringe_dense_control.py", "src/ls_prepost_mcp/fringe_dense_projection.py",
+        "src/ls_prepost_mcp/fringe_dense_window.py",
+    }
+    assert {k for k in previous if previous[k] != modules[k]} == {"src/ls_prepost_mcp/fringe_render.py"}
+    for name, checksum in modules.items():
+        path = ROOT / name
+        assert path.resolve(strict=True) == path
+        assert hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == checksum
+    assert set(receipt["measurements"]) == {"default", "nodal"}
+    old_control = thickness_receipt()
+    jobs = set()
+    for name, mode in (("default", "minmax"), ("nodal", "nodal")):
+        before = WINDOW[name]
+        now = receipt["measurements"][name]
+        assert before["published"] is False and before["status"] == "failed"
+        assert now["version"] == "4.14.0.1" and now["private_desktop"] is True and now["profile"] == "full"
+        assert now["proof"] == PAIRED["proofs"][mode] and now["maximum_error"] == 0
+        assert now["requested_time"] == (5.0 if name == "nodal" else None)
+        assert now["time_offset"] == (now["matched_time"] - 5.0 if name == "nodal" else None)
+        for key in ("args", "mode", "program_sha256", "script_sha256", "native_csv_sha256", "live_csv_sha256",
+                    "all_csv_sha256", "image_sha256", "exe_sha256", "config_sha256", "matched_time",
+                    "state_times_sha256", "state", "image", "titles"):
+            assert before[key] == now[key]
+        control, meta = now["control"], now["control_meta"]
+        assert control["quantity"] == "thickness" and control["averaging"] == "none"
+        assert control["live"] == 556 and control["max_abs_error"] == 0
+        assert control["family_sha256"] == old_control["family_sha256"]
+        assert control["state"] == now["state"] == 102 and control["time"] == now["matched_time"]
+        assert control["part_id"] == 20 and control["zoom"] == 1.2
+        assert control["sha256"]["fringe.png"] == old_control["png_sha256"]
+        assert control["sha256"]["native.csv"] == old_control["native_sha256"]
+        assert control["titles"] == old_control["titles"]
+        for role in ("history", "overview", "render"):
+            assert control["jobs"][role] == now["jobs"]["control_" + role] != old_control["jobs"][role]
+        fresh = {now["job"], now["prepared"], now["overview_native"], meta["prepared"],
+                 meta["overview_native"], *now["jobs"].values()}
+        assert len(fresh) == 12 and fresh.isdisjoint(jobs)
+        assert fresh.isdisjoint({before["job"], before["prepared"], before["overview_native"], *before["jobs"].values()})
+        jobs.update(fresh)
+    assert len(jobs) == 24
