@@ -77,6 +77,32 @@ def test_d87_deleted_value_rule_preserves_raw_d81_tensor_and_layer_outputs():
     for name, value in new["modules"].items():
         key = "src/ls_prepost_mcp/" + name
         blob = subprocess.check_output(["git", "show", new["source"]["head"] + ":" + key], cwd=ROOT)
+        assert hashlib.sha256(blob).hexdigest() == value
+        if key == FIELD_TABLE:
+            assert value == "f36cf9b57c10700c31defa53ca045f10d914e6e652b7087eb13a9066c6984408"
+        else:
+            assert value == stamp(ROOT / key)
+
+
+def test_d88_rejects_bad_clock_syntax_without_changing_either_raw_corpus():
+    old = json.loads((DIRECTORY / "columns-d87.json").read_bytes())
+    path = DIRECTORY / "columns-d88.json"
+    assert stamp(path) == "9a908a7ca4f4ac29d871c52ab54f8149c00d779ae45063a8468614d07c92eb23"
+    new = json.loads(path.read_bytes())
+    assert new["source"] == {
+        "head": "8d347529ab5bb0f3a8c945791396e19cd263d5f5",
+        "tree": "95ef8a989160443b20a71636855f0183eb29a328",
+        "snapshot": "08ddb644e0b6aed8bb87dd572a314b05c06cb6b8d3d66959ebff0dbdf84b7164",
+        "count": 1450,
+    }
+    assert new["native_executed"] is False
+    assert new["audit"] == "41111d6eca7a91bd9512318bee08b840dc015d56d8da9e6d49da0ab1b437e893"
+    assert all(new[key] == old[key] for key in ("Q02", "Q03", "prior"))
+    assert new["modules"].keys() == old["modules"].keys() | {"tensor_batches.py"}
+    assert {k for k, v in old["modules"].items() if v != new["modules"][k]} == {"native_field_table.py"}
+    for name, value in new["modules"].items():
+        key = "src/ls_prepost_mcp/" + name
+        blob = subprocess.check_output(["git", "show", new["source"]["head"] + ":" + key], cwd=ROOT)
         assert hashlib.sha256(blob).hexdigest() == value == stamp(ROOT / key)
 
 

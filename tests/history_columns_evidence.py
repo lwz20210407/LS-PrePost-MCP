@@ -1,4 +1,4 @@
-"""Check D87 readers and recover the exact D81 and pre-validation field modules."""
+"""Check D88 readers and recover the exact D81 and pre-validation field modules."""
 import hashlib
 import subprocess
 from functools import lru_cache
@@ -22,7 +22,7 @@ FIELD_TABLE = "src/ls_prepost_mcp/native_field_table.py"
 CURRENT = {
     **D81,
     TABLES: "059bb2bda5ab9f10fc628c5b7d209199ba604db60e2c7989f5dd7eeff4a63c23",
-    FIELD_TABLE: "f36cf9b57c10700c31defa53ca045f10d914e6e652b7087eb13a9066c6984408",
+    FIELD_TABLE: "07d6933011462f8606a9956259bbbceffa3e957eb9ce32f302789ba36ba677de",
 }
 
 
@@ -63,3 +63,28 @@ def check_history_source(path, measured):
     else:
         raw = raw.replace(b"read_native_fields(f, fields)", b"list(csv.DictReader(f))")
     assert hashlib.sha256(raw).hexdigest() == measured, name
+
+
+def check_tensor_batches(head, measured):
+    """D88 records the evidence stage on clock failure. No data path changed."""
+    name = "src/ls_prepost_mcp/tensor_batches.py"
+    assert head in {"bbd99685d45173795822b1aff599f5c12858c045", "ee5d35c810e1eec60c47a9795940f082dfe33741"}
+    historical = subprocess.check_output(["git", "show", head + ":" + name], cwd=ROOT)
+    assert hashlib.sha256(historical).hexdigest() == measured == (
+        "2e1d94cabf8c99126133d3512ee297857311ac62bfc946da39678bd50a027b63"
+    )
+    current = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(current).hexdigest() == "0434edf8c20fc8acf92e8ab197f0e2d4cc78a48d0007c1848cfd2cfb36d25857"
+    extra = (
+        b'from .native_field_table import NativeFieldTimeError\n',
+        b'        # The raw clock may be rejected before the child publishes its CSV.\n'
+        b'        # Classify that failure alongside other state-time evidence checks.\n'
+        b'        error = job.get("error")\n'
+        b'        if isinstance(error, dict) and error.get("type") == NativeFieldTimeError.__name__:\n'
+        b'            progress.update(stage="evidence")\n',
+    )
+    for block in extra:
+        assert current.count(block) == 1
+        current = current.replace(block, b"")
+    assert current == historical
+    assert hashlib.sha256((ROOT / FIELD_TABLE).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == CURRENT[FIELD_TABLE]

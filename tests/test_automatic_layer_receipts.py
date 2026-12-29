@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 from tests.fringe_archive_evidence import assert_current_sampling
+from tests.history_columns_evidence import check_tensor_batches
 
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
@@ -65,6 +66,8 @@ def test_automatic_tensor_receipts_are_bound_to_reader_and_native_sampling():
         assert hashlib.sha256(historical.replace(b"\r\n", b"\n")).hexdigest() == value
         if rel == "fringe_sampling.py":
             assert_current_sampling(ROOT / name, identity[name])
+        elif rel == "tensor_batches.py":
+            check_tensor_batches(json.loads(current.read_bytes())["head"], identity[name])
         else:
             assert digest(ROOT / name) == identity[name]
 
