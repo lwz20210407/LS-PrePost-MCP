@@ -1,0 +1,1822 @@
+{
+  "head": "a6dde2a55e0040b92b77af25596cbc47468134ff",
+  "tree": "be2ab9229f102e3fc7f9c220a7ad6f9c835c8a5b",
+  "snapshot": "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734",
+  "count": 1381,
+  "native": false,
+  "solver": false,
+  "prior_workflow_failure": "2e8e35bc13596fb90b494b887bcbd8336eca5dbc05a9a6939678ccd3d6b4e8ab",
+  "workflow_failure_check": "missing_node",
+  "sources": {
+    "src/ls_prepost_mcp/domain/model/quality.py": "d113924c7aa56df6595c6d7d6059c53b69d0958ab4fe48279888cef038f9bd43",
+    "src/ls_prepost_mcp/domain/model/geometry.py": "9123450e1ce1765e64f385e233b0796fdc20c6fe45337139794ecd7476582963",
+    "src/ls_prepost_mcp/domain/model/operations.py": "26ccf7465d197412f73904f5eb0abf7844c7eab00ab8238ebeb1189fd0f7e34f",
+    "src/ls_prepost_mcp/domain/model/references.py": "0ef4367b81f8666345ad4d43a28f70a35be6ae1cff6f730242cd845a1c845f4f",
+    "src/ls_prepost_mcp/model_target_tools.py": "b90cb0c214562bba0e330fd825177d8314e5f42c52f159399d7ddf069e4b6165",
+    "src/ls_prepost_mcp/automation/model_audit.py": "8daf2dc77a2c2befddb175a22c1bc315a4d379d18afbb02e290e5d8b2ff528c1",
+    "examples/workflows/solid_keyword_audit.py": "b6463294b842de0625f52acc153963d52df55d00afae2e773787fb59868cc222",
+    "tests/test_model_audit_recipe.py": "a723c56580f24af08bc7023dd68056c9b5bc590cc79ebd10c80631a55f3e375d"
+  },
+  "drivers": [
+    "baaba8bd850e6d1bacd53b3e8b3647a638aca203a0dd6a7e6ddb649071a562e3",
+    "fa38c98f19af3d6f4c0aa8e356cf0b744a71ccfc614fee6e279bfb93f586ce3d"
+  ],
+  "mixed": {
+    "clean_none": {
+      "result": {
+        "input": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+        "thresholds": null,
+        "status": "succeeded",
+        "ok": true,
+        "complete": true,
+        "overall": "passed",
+        "quality": "passed",
+        "limits": "not_applicable",
+        "absent": [],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ]
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "d2512e78d989d5665d2c797ee9a4961c9a131ae004670a00555f6bfad3ad9b52",
+          "response": "65ecd305bf2d90617d59645ed7a52253c372d14d1548371b76b5fa74148aec7b"
+        },
+        "compact": {
+          "request": "d20a948bb2f457484a7f78c5d67fcfec2f23f066e45ce11acc515c6916ab97f1",
+          "response": "65ecd305bf2d90617d59645ed7a52253c372d14d1548371b76b5fa74148aec7b"
+        }
+      }
+    },
+    "clean_empty": {
+      "result": {
+        "input": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+        "thresholds": {},
+        "status": "succeeded",
+        "ok": true,
+        "complete": true,
+        "overall": "passed",
+        "quality": "passed",
+        "limits": "not_applicable",
+        "absent": [],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ]
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "13062d0db9dd5f599d0f6959fa61de9a69bf699e343848e3396a64f4ae0e127a",
+          "response": "65ecd305bf2d90617d59645ed7a52253c372d14d1548371b76b5fa74148aec7b"
+        },
+        "compact": {
+          "request": "4c667176357be80442e7f8dffbacda36f9de40c4989cf383292313104f30b00e",
+          "response": "65ecd305bf2d90617d59645ed7a52253c372d14d1548371b76b5fa74148aec7b"
+        }
+      }
+    },
+    "clean_pass": {
+      "result": {
+        "input": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+        "thresholds": {
+          "area": 1,
+          "volume": 0.1
+        },
+        "status": "succeeded",
+        "ok": true,
+        "complete": true,
+        "overall": "passed",
+        "quality": "passed",
+        "limits": "passed",
+        "absent": [],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 1.0,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ],
+          "threshold": 0.1,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "d395338cb00e6b38e467be2f78d8ec699d63b86b5730282c2d14907ef8aea742",
+          "response": "bbfee9a74208426fa2bfce259dbd40600f6bbe903709dbab77c0c57ba6bdbe02"
+        },
+        "compact": {
+          "request": "da3f7d9890759721e7d42dac662cd8a9e6174439aff348644ad6921075cf7bd8",
+          "response": "bbfee9a74208426fa2bfce259dbd40600f6bbe903709dbab77c0c57ba6bdbe02"
+        }
+      }
+    },
+    "clean_fail": {
+      "result": {
+        "input": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+        "thresholds": {
+          "area": 1.5,
+          "volume": 0.5
+        },
+        "status": "succeeded",
+        "ok": true,
+        "complete": true,
+        "overall": "failed",
+        "quality": "passed",
+        "limits": "failed",
+        "absent": [],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 1.5,
+          "failing": 1,
+          "failing_ids": [
+            501
+          ]
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ],
+          "threshold": 0.5,
+          "failing": 1,
+          "failing_ids": [
+            601
+          ]
+        },
+        "pairs": 0,
+        "violations": 2,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "5d6228da699132837190f6440f1a5b46d4b540f5847ed206f7899e9db2520871",
+          "response": "fb90b5c86d0f46b6fb5397983624930dc54cfeb8a686fc1a5af2ac006b77b2dc"
+        },
+        "compact": {
+          "request": "a96b6cdc89d890a3963ef1ec42131787701ae9fe231c6c2003b40d55c1b921bf",
+          "response": "fb90b5c86d0f46b6fb5397983624930dc54cfeb8a686fc1a5af2ac006b77b2dc"
+        }
+      }
+    },
+    "invalid_key": {
+      "result": {
+        "input": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+        "thresholds": {
+          "misspelled": 0.02
+        },
+        "status": "failed",
+        "ok": false,
+        "complete": false,
+        "overall": "not_reported",
+        "quality": null,
+        "limits": null,
+        "absent": null,
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": null,
+        "area": null,
+        "volume": null,
+        "pairs": null,
+        "violations": null,
+        "reason": "Unknown quality thresholds: ['misspelled']"
+      },
+      "receipts": {
+        "full": {
+          "request": "3fbcc03de6779389a789b9f5976d443ac9ccf44e1f7a2abfc449bd70e873bba6",
+          "response": "354a4ed9492ee23a5d26abda02f207006e26b55b223332f077f1455f9a82511e"
+        },
+        "compact": {
+          "request": "7f6b68377c58b2aaab802e7c2d52063cf9656498585dc757772fbce9a8586886",
+          "response": "f1e0a8e2f7c088f97ec8f8c6433c1570889ee509a9f1409e64c566a88065ae01"
+        }
+      }
+    },
+    "invalid_bool": {
+      "result": {
+        "input": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+        "thresholds": {
+          "area": true
+        },
+        "status": "failed",
+        "ok": false,
+        "complete": false,
+        "overall": "not_reported",
+        "quality": null,
+        "limits": null,
+        "absent": null,
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": null,
+        "area": null,
+        "volume": null,
+        "pairs": null,
+        "violations": null,
+        "reason": "Quality area threshold must be a finite number"
+      },
+      "receipts": {
+        "full": {
+          "request": "b0ff8f2f31d951038ea3e1a32f29f797e45d1aa52534b7b3d56bc536a582dae9",
+          "response": "a31f50058e1a42cb05fcd5b09b258c78f4636a05b3573b283437dce77064402d"
+        },
+        "compact": {
+          "request": "10b831b6d66a771e5b9c8158abb509fc7fc7dd6b7a95045228128e835f35bd79",
+          "response": "b0bfae6516ec60eba544ba32de87c453c45b340c5d7520b1783ae6914a76f1f5"
+        }
+      }
+    },
+    "absent_family": {
+      "result": {
+        "input": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+        "thresholds": {
+          "length": 1
+        },
+        "status": "succeeded",
+        "ok": true,
+        "complete": false,
+        "overall": "missing",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [
+          "length"
+        ],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ]
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "d72fcee2d04578280a1d8bc89e6f00beaa44f85c61aaaeabd4304c1c5f2896df",
+          "response": "309e86761b783912ef017734ca2dda54c0be4005b58b15a76174331b9c835bee"
+        },
+        "compact": {
+          "request": "8961f5e32ee7e9cbc4064de8aa9418d532cfa7606fcf35fc813d2495ba311091",
+          "response": "309e86761b783912ef017734ca2dda54c0be4005b58b15a76174331b9c835bee"
+        }
+      }
+    },
+    "zero1": {
+      "result": {
+        "input": "708fbca435936dedf1a0c01ec0ede3221350b2cfa5e891f4882a634754292b3c",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [
+          "area"
+        ],
+        "incomplete": [
+          "area"
+        ],
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_SHELL",
+            "count": 1,
+            "ids": [
+              501
+            ],
+            "ids_truncated": false,
+            "reason": "undefined node references"
+          }
+        ],
+        "errors": {
+          "shells_with_undefined_nodes": [
+            501
+          ]
+        },
+        "shells": null,
+        "area": null,
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "3fd0e18b9a988fd4f394be6b9d3c0f6072e7bbf3bb048df91a75ccb30852caa6",
+          "response": "28748d3dc48922a858dff7b0861e60ea4d2d74d587ffd811ecdb26cfc68177cb"
+        },
+        "compact": {
+          "request": "9c213207b1eee3b69dd360db39916af2117c88498924c185998aacc86044f326",
+          "response": "28748d3dc48922a858dff7b0861e60ea4d2d74d587ffd811ecdb26cfc68177cb"
+        }
+      }
+    },
+    "mixed_zero1": {
+      "result": {
+        "input": "18bbea4104491cac7cdd8a98a4863d46d573ca274fdab3b14dac4cd0123401b8",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [],
+        "incomplete": [
+          "area"
+        ],
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_SHELL",
+            "count": 1,
+            "ids": [
+              502
+            ],
+            "ids_truncated": false,
+            "reason": "undefined node references"
+          }
+        ],
+        "errors": {
+          "shells_with_undefined_nodes": [
+            502
+          ]
+        },
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 0.01,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "5d975b8fd3077aeea80c256a72e87cd7805c3b7bad645b46ef49cf23202cd942",
+          "response": "4c95e9bdf35821b7b257ddaeb1459f148e9980186235dddfc0cc334eb222fd30"
+        },
+        "compact": {
+          "request": "7a5cd9d0acb7fe73eb8c1e645e8528f85dc57e9beff3071d0310ddb6cc42699c",
+          "response": "4c95e9bdf35821b7b257ddaeb1459f148e9980186235dddfc0cc334eb222fd30"
+        }
+      }
+    },
+    "zero2": {
+      "result": {
+        "input": "598506996aac6df4db2407c6a3185ebff8c0d0fa546b2aeeb61cd62aa36108f4",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [
+          "area"
+        ],
+        "incomplete": [
+          "area"
+        ],
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_SHELL",
+            "count": 1,
+            "ids": [
+              501
+            ],
+            "ids_truncated": false,
+            "reason": "undefined node references"
+          }
+        ],
+        "errors": {
+          "shells_with_undefined_nodes": [
+            501
+          ]
+        },
+        "shells": null,
+        "area": null,
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "5bfc08e9828a7536e42fe4c96ef7b94ae82836c34d0a92cab4c433d4113512a7",
+          "response": "b0edcb7556786182a20da798e61f9a5a074622a03de45002f9acac049578a6f8"
+        },
+        "compact": {
+          "request": "ed09a2d01d3afe5fdd70060b63760cc0ee5d1c1dc3d7dab241c31f7bb4fda40a",
+          "response": "b0edcb7556786182a20da798e61f9a5a074622a03de45002f9acac049578a6f8"
+        }
+      }
+    },
+    "mixed_zero2": {
+      "result": {
+        "input": "bd399f7c8383f0698f407661e9b4a31b927c62f3672733f0d37ffae8c5e8aa77",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [],
+        "incomplete": [
+          "area"
+        ],
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_SHELL",
+            "count": 1,
+            "ids": [
+              502
+            ],
+            "ids_truncated": false,
+            "reason": "undefined node references"
+          }
+        ],
+        "errors": {
+          "shells_with_undefined_nodes": [
+            502
+          ]
+        },
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 0.01,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "3a373c8865cd5e0e1ee7b5392b4500c012716e5b3faba89e7c804231407c29a0",
+          "response": "4c95e9bdf35821b7b257ddaeb1459f148e9980186235dddfc0cc334eb222fd30"
+        },
+        "compact": {
+          "request": "23a3990a4de83dc3d2900b46ebace5fa0e0a7172328c8326a7efc7b41ac11d1f",
+          "response": "4c95e9bdf35821b7b257ddaeb1459f148e9980186235dddfc0cc334eb222fd30"
+        }
+      }
+    },
+    "zero3": {
+      "result": {
+        "input": "093b87ea03b7a105d5c3d7623567b9072698a503461873c0d6305bd81e73d6a4",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [
+          "area"
+        ],
+        "incomplete": [
+          "area"
+        ],
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_SHELL",
+            "count": 1,
+            "ids": [
+              501
+            ],
+            "ids_truncated": false,
+            "reason": "undefined node references"
+          }
+        ],
+        "errors": {
+          "shells_with_undefined_nodes": [
+            501
+          ]
+        },
+        "shells": null,
+        "area": null,
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "4762df4f2ae56ef2e954201eff68ea42943a98e8a2ce417fcaab2eb6cb480a58",
+          "response": "cb93e8bd4425db4d5d5dba8750173be8306ae94fb333253b333fc9b376d27abb"
+        },
+        "compact": {
+          "request": "e94a6e82c17af029278a191e2fa05cbc271c0a1a4a97318ab80c477272e8b173",
+          "response": "cb93e8bd4425db4d5d5dba8750173be8306ae94fb333253b333fc9b376d27abb"
+        }
+      }
+    },
+    "mixed_zero3": {
+      "result": {
+        "input": "3b1eaccde2e89605ca66439149e1cd2d0746bea3c14d526fa6a1305e97add40c",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [],
+        "incomplete": [
+          "area"
+        ],
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_SHELL",
+            "count": 1,
+            "ids": [
+              502
+            ],
+            "ids_truncated": false,
+            "reason": "undefined node references"
+          }
+        ],
+        "errors": {
+          "shells_with_undefined_nodes": [
+            502
+          ]
+        },
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 0.01,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "007de9390e64636a1b3c8e291f3e8b271b528ad68afb5eac0e975a1c9b0cfd0e",
+          "response": "4c95e9bdf35821b7b257ddaeb1459f148e9980186235dddfc0cc334eb222fd30"
+        },
+        "compact": {
+          "request": "c15a71b1dc4fec474326ff8df5f544f3981f5429b272c9c67458b469bed81449",
+          "response": "4c95e9bdf35821b7b257ddaeb1459f148e9980186235dddfc0cc334eb222fd30"
+        }
+      }
+    },
+    "zero4": {
+      "result": {
+        "input": "2e2c9b34e00e5fe7b87e7d8b2f7bc3c572fe9226fc843a0be0ebd7ed103997ea",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": true,
+        "complete": true,
+        "overall": "passed",
+        "quality": "passed",
+        "limits": "passed",
+        "absent": [],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 0.5,
+          "max": 0.5,
+          "mean": 0.5,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 0.5
+            }
+          ],
+          "threshold": 0.01,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "a098ba04da20e7a52cdb68827075808746b3f2c70a284fb3ea6043c12e604422",
+          "response": "14d53ad7a07e5ab0d4929e8a66891aa921b0d2ad7b252ac7914920d4056e5dbb"
+        },
+        "compact": {
+          "request": "bcf31080b3d4ddcf48754f47e511a9a80801d959b21065e8ec36bbc42cf3c6ea",
+          "response": "14d53ad7a07e5ab0d4929e8a66891aa921b0d2ad7b252ac7914920d4056e5dbb"
+        }
+      }
+    },
+    "mixed_zero4": {
+      "result": {
+        "input": "5af72ad0c6e22ea34ed67da3e2d6b8b9d8c62ef0939e8f7729575ccefc27dd22",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": true,
+        "complete": true,
+        "overall": "passed",
+        "quality": "passed",
+        "limits": "passed",
+        "absent": [],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": 2,
+        "area": {
+          "min": 0.5,
+          "max": 1.0,
+          "mean": 0.75,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 502,
+              "value": 0.5
+            },
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 0.01,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "036f4b57af263766925ce292ca1589c7232b474260a583282429f79d26103356",
+          "response": "5351abfee6c6e0a30295b442f4b8dfca4acbbaedea0acee87905e5e98deb97a0"
+        },
+        "compact": {
+          "request": "9c099284860d827783bec9511def9eb495f730d9458285ba78c454f5c1410348",
+          "response": "5351abfee6c6e0a30295b442f4b8dfca4acbbaedea0acee87905e5e98deb97a0"
+        }
+      }
+    },
+    "missing": {
+      "result": {
+        "input": "6fe277f647ddb3c0ee24c8d5eb3aab61fa4afca62fc1a8fbb1b57714a0e94ac0",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [],
+        "incomplete": [
+          "area"
+        ],
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_SHELL",
+            "count": 1,
+            "ids": [
+              502
+            ],
+            "ids_truncated": false,
+            "reason": "undefined node references"
+          }
+        ],
+        "errors": {
+          "dangling_references": [
+            399
+          ],
+          "shells_with_undefined_nodes": [
+            502
+          ]
+        },
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 0.01,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "f220f6e8588aa656ebece5adca4f0683e2fad77216d1ee22c30ff5d2062336db",
+          "response": "87bf5e0b57541fbb1f30f9a40e6eab141f30b531e5c9f7878c818974f18deeed"
+        },
+        "compact": {
+          "request": "cf1b9e58bc16d3a23e59521bdad0db831e40fc96de255a17c355c3f0c3b905fc",
+          "response": "be7a32280d8b3ee2c13a0eb0d5f2a82d22e9d2dadbe69715458906e695b3f4d6"
+        }
+      }
+    },
+    "missing_fail": {
+      "result": {
+        "input": "6fe277f647ddb3c0ee24c8d5eb3aab61fa4afca62fc1a8fbb1b57714a0e94ac0",
+        "thresholds": {
+          "area": 1.5
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "failed",
+        "absent": [],
+        "incomplete": [
+          "area"
+        ],
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_SHELL",
+            "count": 1,
+            "ids": [
+              502
+            ],
+            "ids_truncated": false,
+            "reason": "undefined node references"
+          }
+        ],
+        "errors": {
+          "dangling_references": [
+            399
+          ],
+          "shells_with_undefined_nodes": [
+            502
+          ]
+        },
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 1.5,
+          "failing": 1,
+          "failing_ids": [
+            501
+          ]
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 1,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "bcabeb2fab8a241db02402cb792ae338c7393189295fff55d07d3f44dde1966d",
+          "response": "d360e6ef89a70b8d831027d947649ccb3e42501a94b2b8ec995d7bdba396bc19"
+        },
+        "compact": {
+          "request": "c504e66f918a9eb75aba47d141b5fde31a105eaa9bcdb0c315e21cc08fa93c3d",
+          "response": "fde157ca5e855a1bd67b2864d66241c621fbdf3433919790e4665fd022cd9200"
+        }
+      }
+    },
+    "mixed_repeated": {
+      "result": {
+        "input": "ae459ec5177fb7703260e488e018a3afcea476dc58f041c0b39a6bdbaba31209",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": true,
+        "complete": false,
+        "overall": "missing",
+        "quality": "missing",
+        "limits": "passed",
+        "absent": [],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": 2,
+        "area": {
+          "min": 0.5,
+          "max": 1.0,
+          "mean": 0.75,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 502,
+              "value": 0.5
+            },
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 0.01,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "e9fc278179b432b744cc30a30f1ce7cf5745d6550146c02c563ff34db82283ff",
+          "response": "91ff7e29d86a41f20af438a7c4248a312d8821c042e1444a3528ce0b80a66a83"
+        },
+        "compact": {
+          "request": "24c9112d732b84df031c4b8740ce1de247c492868d5b1c5b40174da1f477adbd",
+          "response": "91ff7e29d86a41f20af438a7c4248a312d8821c042e1444a3528ce0b80a66a83"
+        }
+      }
+    },
+    "ungraded_solid": {
+      "result": {
+        "input": "73a41ebaadef2dfad9594042b804f489a9186140ed04dcb7736ea371a0384b67",
+        "thresholds": {
+          "volume": 0.01
+        },
+        "status": "succeeded",
+        "ok": true,
+        "complete": false,
+        "overall": "missing",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [],
+        "incomplete": [
+          "volume"
+        ],
+        "excluded": [],
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ]
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ],
+          "threshold": 0.01,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "c87f743a44c911c89b914535b35d9f7a129ccc9025996e58dbdf36fca6835c7c",
+          "response": "09d003e6827301339a46271d478c67d1340c2f66ae2d8d781ca644ace4c47633"
+        },
+        "compact": {
+          "request": "adac8d7898d1cf92e3ef08b662fb0af0f176c6d0f35f11480829e71b58e2f7bb",
+          "response": "09d003e6827301339a46271d478c67d1340c2f66ae2d8d781ca644ace4c47633"
+        }
+      }
+    },
+    "duplicate_inblock": {
+      "result": {
+        "input": "c0db2e95d4d39c1f5b5d759490576a656ed7d9630bf9f31a5d55d63869b85f88",
+        "thresholds": {
+          "area": 0.1
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [
+          "area"
+        ],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {
+          "duplicate_ids": [
+            701
+          ]
+        },
+        "shells": null,
+        "area": null,
+        "volume": null,
+        "pairs": null,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "73917e60a5e3a7bd0f94f3a9ae4aaf2cf334d02e17fabde6a07249358926d0fc",
+          "response": "ba76230e52c91dd9e7f316df5d87d53a7dd694454f828a1f6cc085ceea619c13"
+        },
+        "compact": {
+          "request": "0c12ea678536af3ae8611cd77c4104e8e3666c9cb4b298c6dfc65289c21731ad",
+          "response": "762222ee78cd2965021958f942658f8bb658e0f3697b9f111d11c132af04a791"
+        }
+      }
+    },
+    "duplicate_otherblock": {
+      "result": {
+        "input": "305ca4a5ffdb75b2b9c6a0ef59cf01b4b4d31af321ae426e354c6effad1066ff",
+        "thresholds": {
+          "area": 0.1
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [
+          "area"
+        ],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {
+          "duplicate_ids": [
+            301
+          ]
+        },
+        "shells": null,
+        "area": null,
+        "volume": null,
+        "pairs": null,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "c3e98cb0c3f2450faa6693b619f40d06756b7477094917a1d208685450ec2a55",
+          "response": "694fe2bc39dea3db6f663c3ea2bcf84e3baa1a69fcb987df48e7e4675e7321c2"
+        },
+        "compact": {
+          "request": "65e14dda9915ad1a7f2b38b5988c41094b0dca84c7fef092f55c0abc9b96c3ac",
+          "response": "177d29602c1414ca24efa2a9a302dee5b4940d13418f0ce52c2f1615cf616fde"
+        }
+      }
+    },
+    "malformed": {
+      "result": {
+        "input": "ee843d17bc51fa3ab5ebba728609a377482e29411db7f6bd1c1928c04b4bac88",
+        "thresholds": {
+          "area": 0.1
+        },
+        "status": "succeeded",
+        "ok": true,
+        "complete": false,
+        "overall": "missing",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [],
+        "incomplete": [
+          "area"
+        ],
+        "excluded": [],
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 0.1,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "044e97e8a1bfa86f95f4599f0f2101ef1a26cac7b2caabac5a3362343f64a967",
+          "response": "83145c064c944ace8e983d3c1e9f82b11c0e71825d203181236166f296ac423c"
+        },
+        "compact": {
+          "request": "84f51c2ab7bb45120d7c3c7c1edff2ccfa5ae8ce1cb2f87524d94ae116543145",
+          "response": "83145c064c944ace8e983d3c1e9f82b11c0e71825d203181236166f296ac423c"
+        }
+      }
+    },
+    "crossed_shell": {
+      "result": {
+        "input": "da2698c47c46ef736ce42b534a3942105cf6b9647dae7f0bf5c65a5a7fc2b46f",
+        "thresholds": {
+          "area": 0.1
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": true,
+        "overall": "failed",
+        "quality": "passed",
+        "limits": "failed",
+        "absent": [],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {
+          "zero_area_shells": [
+            501
+          ]
+        },
+        "shells": 1,
+        "area": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 0.0
+            }
+          ],
+          "threshold": 0.1,
+          "failing": 1,
+          "failing_ids": [
+            501
+          ]
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 1,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "3f6ffe3a10b029be63ac3f75458584481446b91e290ad9c684652949d2660e33",
+          "response": "eeed893320bc6bbe2c21059abed2901c96624262cce2396741605a574eb64f26"
+        },
+        "compact": {
+          "request": "88fe68f9cbd8b790b948a709bc9c15e8960c063b5380ff0ce91d68954f4825fb",
+          "response": "eeed893320bc6bbe2c21059abed2901c96624262cce2396741605a574eb64f26"
+        }
+      }
+    },
+    "duplicate_coord": {
+      "result": {
+        "input": "a6a443ab362e4d706810978e9b263e0db5b666a672a89fa9b2b4bb3ca0d779be",
+        "thresholds": null,
+        "status": "succeeded",
+        "ok": true,
+        "complete": true,
+        "overall": "failed",
+        "quality": "passed",
+        "limits": "not_applicable",
+        "absent": [],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ]
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 1,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "0305082bcaaa84fbec02a4776b9a3916a7a11c4cb41a60f03249a1ec31043e2e",
+          "response": "9b503b52e3abe05cd4d5f087b6f0f5dc962d551ca92cc42aa0326b47f02f0e12"
+        },
+        "compact": {
+          "request": "386da5fb63ac8ae87effe5357f36984c7cbc5da0badd59401f00fe60110ed6c9",
+          "response": "9b503b52e3abe05cd4d5f087b6f0f5dc962d551ca92cc42aa0326b47f02f0e12"
+        }
+      }
+    },
+    "ungraded_beam": {
+      "result": {
+        "input": "3d57153f5d096183ed250f0230bee5a957d497a809fbee5e3d79d7d8820a1093",
+        "thresholds": {
+          "length": 0.001
+        },
+        "status": "succeeded",
+        "ok": true,
+        "complete": false,
+        "overall": "missing",
+        "quality": "missing",
+        "limits": "passed",
+        "absent": [],
+        "incomplete": null,
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_BEAM",
+            "ids": [
+              901
+            ],
+            "reason": "zero-length defect classification not assessed for special/unknown/blank section ELFORM"
+          }
+        ],
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ]
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "6318d58edeb7f0a87b2fa9b38f5ae210953e9a4ab911182e4ffabf49fc392372",
+          "response": "f19e68fc1701878c67e9a7d9e8fa32ec2737c2111c2e2019638c9b2e3d684d82"
+        },
+        "compact": {
+          "request": "f5eca9975e8ce1a094050d9881a314ab9ab801955da9aba3d6a406a6c25dbe48",
+          "response": "f19e68fc1701878c67e9a7d9e8fa32ec2737c2111c2e2019638c9b2e3d684d82"
+        }
+      }
+    },
+    "zero_with_node0": {
+      "result": {
+        "input": "92cf2293ccf0e573710f2488b479d36c61d1d483472b7b4e3c91f6b7ecaed2b3",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "failed",
+        "ok": false,
+        "complete": false,
+        "overall": "not_reported",
+        "quality": null,
+        "limits": null,
+        "absent": null,
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": null,
+        "area": null,
+        "volume": null,
+        "pairs": null,
+        "violations": null,
+        "reason": "Node IDs must be unique positive stored integers"
+      },
+      "receipts": {
+        "full": {
+          "request": "4ff4ea2e2bd172824cb5d09a337b44d7bfd2ee8bf89b86aebf82dcc3f4b6553b",
+          "response": "37a911f26fa827b4cd14f0b7a07964b52ead8e4c2b0660d6c330203b008ff1fb"
+        },
+        "compact": {
+          "request": "b3e763bd2ecd061716fdf3ca97b6d75725d41153037c20f9d04b24a191104925",
+          "response": "27755a97c249ea348c54e59a76c33322897468181a94573ee46cc88f241a4a1b"
+        }
+      }
+    }
+  },
+  "public": {
+    "clean": {
+      "result": {
+        "input": "c39fe5d5ab1da55f59dd242ac1575cc49e2d95c9b907e8e53d7512c17101a0ba",
+        "errors": {},
+        "quality": "passed",
+        "limits": "passed",
+        "coverage": {
+          "complete": true
+        },
+        "complete": true,
+        "unused": [],
+        "coincident": [],
+        "failing": [],
+        "threshold": 1.5
+      },
+      "receipts": {
+        "full": {
+          "request": "ce90a35125aede4a4d0f4ea3c9ff8200f912e68bd8eb09cc73616a7716d1609e",
+          "response": "152f999c2b878940a41be6ef64cd51ac60cf74039d276bf03a7ad819277947be"
+        },
+        "compact": {
+          "request": "ec765213a2213828bfdfcceb40417e8f7d58ecab6df67fb2532f44621f26feb6",
+          "response": "152f999c2b878940a41be6ef64cd51ac60cf74039d276bf03a7ad819277947be"
+        }
+      }
+    },
+    "unused": {
+      "result": {
+        "input": "2e5e0c8b559cc0580acc66c6160f33b6bab86d306a804c10ade37951efe27aac",
+        "errors": {},
+        "quality": "passed",
+        "limits": "passed",
+        "coverage": {
+          "complete": true
+        },
+        "complete": true,
+        "unused": [
+          901
+        ],
+        "coincident": [],
+        "failing": [],
+        "threshold": 1.5
+      },
+      "receipts": {
+        "full": {
+          "request": "69014eb214ca80f6c556b2f9938c9da0f9b9bac24081729e7d9aee07f5e342a1",
+          "response": "55d779b0ee00a0590ee17949862f2954cee3c4a0d6293648caecaa626190407a"
+        },
+        "compact": {
+          "request": "01d83cf756b821bbfd2c59a0f536508af7a77e0641bb29dc3fcac2c1e4dbce39",
+          "response": "55d779b0ee00a0590ee17949862f2954cee3c4a0d6293648caecaa626190407a"
+        }
+      }
+    },
+    "missing_material": {
+      "result": {
+        "input": "34d47d7294c30d69eca954875b946cfc6aa99b9726dab68fc74bb5802c2915aa",
+        "errors": {
+          "dangling_references": [
+            902
+          ]
+        },
+        "quality": "passed",
+        "limits": "passed",
+        "coverage": {
+          "complete": true
+        },
+        "complete": true,
+        "unused": [
+          1
+        ],
+        "coincident": [],
+        "failing": [],
+        "threshold": 1.5
+      },
+      "receipts": {
+        "full": {
+          "request": "57de2f51ff4304e855eea07c94b321300aa96846c789cb86de29b0be51cd1a68",
+          "response": "2fd957d859572267521671d6161008af413c56677f49f00571b05acad39c943a"
+        },
+        "compact": {
+          "request": "7388881631909928e478371a425151025b56ff632eb15d929e4981aebab804c8",
+          "response": "9fb20daa189bfb2a81b5a4bdaa8c348f7bea23d70182106a0f9013089f3c0bed"
+        }
+      }
+    },
+    "duplicate_material": {
+      "result": {
+        "input": "81c015d34da004cbf89db256ea867cb2b5ca2e805c9faf763c4ded3e85ad8b12",
+        "errors": {
+          "duplicate_ids": [
+            1
+          ]
+        },
+        "quality": "passed",
+        "limits": "passed",
+        "coverage": {
+          "complete": true
+        },
+        "complete": true,
+        "unused": [],
+        "coincident": [],
+        "failing": [],
+        "threshold": 1.5
+      },
+      "receipts": {
+        "full": {
+          "request": "31bc1ec0b96c036f1166e4dc4cf4ab6fddd88a7648be3d90d9e84291616156c8",
+          "response": "8da5c0333b70876bf934fde8fb69bde3ab93098b8f98bd0ff3c2601811908b0e"
+        },
+        "compact": {
+          "request": "08831eaa602bff38002e8da14791c1e5f8c8382d8a2e747c2b3ebc940f8fd1fd",
+          "response": "c0c1de4634bc3106522892ba1fcffb34f9331cf5918008a433f4c28e7534b197"
+        }
+      }
+    },
+    "missing_node": {
+      "result": {
+        "input": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+        "errors": {
+          "dangling_references": [
+            90
+          ],
+          "solids_with_undefined_nodes": [
+            1
+          ]
+        },
+        "quality": "missing",
+        "limits": "missing",
+        "coverage": {
+          "complete": false,
+          "not_evaluated": [
+            {
+              "keyword": "*ELEMENT_SOLID",
+              "count": 1,
+              "ids": [
+                1
+              ],
+              "ids_truncated": false,
+              "reason": "undefined node references"
+            }
+          ],
+          "thresholds_incomplete": [
+            "aspect_ratio"
+          ]
+        },
+        "complete": false,
+        "unused": [],
+        "coincident": [],
+        "failing": [],
+        "threshold": 1.5
+      },
+      "receipts": {
+        "full": {
+          "request": "890cb447e470d4e1f4ebe62ac651fa7f6883fdd7478d0067e71b0226ed84365e",
+          "response": "c859cc3bd643e47a3f1b59cdd499c857879e5b44efc8f22ad1fd8343231b9f75"
+        },
+        "compact": {
+          "request": "b136ab6a5b71dea8f3066599426a67aad1c1ca20406078aa41625314eec18564",
+          "response": "212b03932a778f5398a68da1d03f9ebe86f508d39047dd978bc5cd2dcd2f6197"
+        }
+      }
+    },
+    "inverted": {
+      "result": {
+        "input": "84e80cb2b70d6f72c60267078fec8b04a71fc59d98cf8611bc0c031c39c5bb76",
+        "errors": {
+          "inverted_or_degenerate_hexahedra": [
+            1
+          ]
+        },
+        "quality": "passed",
+        "limits": "passed",
+        "coverage": {
+          "complete": true
+        },
+        "complete": true,
+        "unused": [],
+        "coincident": [],
+        "failing": [],
+        "threshold": 1.5
+      },
+      "receipts": {
+        "full": {
+          "request": "e5927f2fabb672b2e7b4937742eaa3a1a50c6c26e8551f2f33bdc69dadd52f09",
+          "response": "e95233ef746b17b45233dcbbc8281bf354e3d38e01cf22cfbb82026e722c3ad4"
+        },
+        "compact": {
+          "request": "f3455384ec55802a1d0cca4db9fea72e311b75c6a74111827e6c654a313e941d",
+          "response": "e95233ef746b17b45233dcbbc8281bf354e3d38e01cf22cfbb82026e722c3ad4"
+        }
+      }
+    },
+    "coincident": {
+      "result": {
+        "input": "72e5c3f71ce04ec52ea526d32e1efe07d25acf00aa7615d1ecb400ee173d72ad",
+        "errors": {},
+        "quality": "passed",
+        "limits": "passed",
+        "coverage": {
+          "complete": true
+        },
+        "complete": true,
+        "unused": [],
+        "coincident": [
+          {
+            "a": 1,
+            "b": 70,
+            "distance": 0.0
+          }
+        ],
+        "failing": [],
+        "threshold": 1.5
+      },
+      "receipts": {
+        "full": {
+          "request": "929afda5e1b737fab54567fa3748c80be870eca0de70ef4bd9cc24d45dcf0b12",
+          "response": "1a7eb7c189b7230f2cf6cd40a77ab7e6dc3f3e9affc98d90e2bf8238d7af48d8"
+        },
+        "compact": {
+          "request": "706a2f2be56958a5cf319f3e705384665b0626b86df5e4d44c910e646cc1dfbb",
+          "response": "1a7eb7c189b7230f2cf6cd40a77ab7e6dc3f3e9affc98d90e2bf8238d7af48d8"
+        }
+      }
+    },
+    "stretched": {
+      "result": {
+        "input": "2f738e0a192d6d276a4c5dd108b30d7c399f3df7dc4f4209d3ccdf87488d5cdc",
+        "errors": {},
+        "quality": "passed",
+        "limits": "failed",
+        "coverage": {
+          "complete": true
+        },
+        "complete": true,
+        "unused": [],
+        "coincident": [],
+        "failing": [
+          5
+        ],
+        "threshold": 1.5
+      },
+      "receipts": {
+        "full": {
+          "request": "8911be18b1342fee114f10f2a057c3255429bfda87736410fe41ab8fc98b8168",
+          "response": "46bc6f3a1bee638378e19cb3fbd2bcabe38d20f45a9a42dd304d3397e16bf098"
+        },
+        "compact": {
+          "request": "2a938ef1560ca2bcd7c2c3fb0c1100c566508bc487fcea2bc7b45a1d5816271e",
+          "response": "46bc6f3a1bee638378e19cb3fbd2bcabe38d20f45a9a42dd304d3397e16bf098"
+        }
+      }
+    }
+  },
+  "requests": 68
+}

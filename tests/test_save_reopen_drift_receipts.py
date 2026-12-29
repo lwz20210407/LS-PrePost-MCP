@@ -44,17 +44,46 @@ def test_reopen_capture_identifies_both_tools_and_the_measured_product():
         "src/ls_prepost_mcp/domain/model/persist.py",
         "src/ls_prepost_mcp/compact_server.py",
     } <= data["files_lf"].keys()
-    for path, expected in data["files_lf"].items():
-        if path == "src/ls_prepost_mcp/compact_server.py":
-            assert_compact_direct_extension(ROOT / path, expected)
-        else:
-            assert _digest(ROOT / path) == expected, path
+    _exclusive(data)
+
+
+def _exclusive(data):
+    source = EVIDENCE / "p11-reopen-drift/drift-75.json"
+    assert _digest(source) == "3d221ec6de3336314f129f8e75c7e8039168834dcd717073228eda258aa9836b"
+    current = json.loads(source.read_bytes())
+    assert [g["version"] for g in current["runs"]] == [f"4.{v}.0.1" for v in (13, 10, 11, 12, 14)]
+    current["runs"].sort(key=lambda g: g["version"])
+    assert current["task"] == "P11"
+    assert current["head"] == "a6dde2a55e0040b92b77af25596cbc47468134ff"
+    assert current["tree"] == "be2ab9229f102e3fc7f9c220a7ad6f9c835c8a5b"
+    assert current["snapshot"] == "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734"
+    before, after = data["files_lf"], current["files_lf"]
+    assert before.keys() == after.keys()
+    persist = "src/ls_prepost_mcp/domain/model/persist.py"
+    assert before[persist] == "6cff650411a689c48f1d9b041dbb93cb195143f276e560ba5e206ff865b02fc1"
+    compact = "src/ls_prepost_mcp/compact_server.py"
+    assert {p for p in after if before[p] != after[p]} == {persist, compact}
+    assert_compact_direct_extension(ROOT / compact, before[compact])
+    for path, expected in after.items():
+        assert _digest(ROOT / path) == expected, path
+    for old, new in zip(data["runs"], current["runs"], strict=True):
+        for key in ("binary_sha256", "config_sha256", "version"):
+            assert old[key] == new[key]
+    return current
 
 
 def test_five_versions_report_the_exact_after_reopen_difference_without_artifacts():
+    data = _record()
+    first_jobs, first_hashes = _validate_drift(data)
+    next_jobs, next_hashes = _validate_drift(_exclusive(data))
+    assert first_jobs.isdisjoint(next_jobs)
+    assert first_hashes.isdisjoint(next_hashes)
+
+
+def _validate_drift(data):
     baseline = json.loads((EVIDENCE / "p11-save-stdio/reopen-guard.json").read_bytes())
     apps = {(g["version"], g["profile"]): g["executable_sha256"] for g in baseline["groups"]}
-    groups = _record()["runs"]
+    groups = data["runs"]
     assert [g["version"] for g in groups] == [f"4.{v}.0.1" for v in range(10, 15)]
     ids, hashes = set(), set()
     for group in groups:
@@ -92,3 +121,4 @@ def test_five_versions_report_the_exact_after_reopen_difference_without_artifact
                 hashes.update((obs["engine_sha256"], obs["reply_sha256"]))
     assert len(ids) == 90 and all(re.fullmatch("[a-f0-9]{32}", uid) for uid in ids)
     assert len(hashes) == 150 and all(re.fullmatch("[a-f0-9]{64}", h) for h in hashes)
+    return ids, hashes

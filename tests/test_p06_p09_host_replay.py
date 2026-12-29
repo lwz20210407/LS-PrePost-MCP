@@ -25,6 +25,7 @@ from tests.p06_p09_replay import (
     property_fields,
     reference_validation,
     replay,
+    save_output,
     set_edits,
 )
 
@@ -144,7 +145,8 @@ def test_service_and_mcp_observe_the_same_raw_model_script_and_options():
                 assert observed[field] == ref[field]
 
 
-@pytest.mark.parametrize("load,expected", [(card_edits, 43), (set_edits, 13), (reference_validation, 3), (property_fields, 9)])
+@pytest.mark.parametrize("load,expected", [(card_edits, 43), (set_edits, 13), (reference_validation, 3), (property_fields, 9),
+                                           (save_output, 6)])
 def test_every_measured_source_from_the_card_edit_replay(load, expected):
     data = load()
     assert _git("rev-parse", data["head"] + "^{tree}").decode().strip() == data["tree"]
@@ -165,7 +167,7 @@ def test_every_measured_source_from_the_card_edit_replay(load, expected):
 
 @pytest.mark.parametrize("before,load,tag", [
     (replay, card_edits, "D68"), (card_edits, set_edits, "D69"), (set_edits, reference_validation, "D69r"),
-    (reference_validation, property_fields, "D72"),
+    (reference_validation, property_fields, "D72"), (property_fields, save_output, "D75"),
 ])
 def test_card_edit_routes_and_contact_readback(before, load, tag):
     old = before()
@@ -193,8 +195,16 @@ def test_card_edit_routes_and_contact_readback(before, load, tag):
             check_after_d69(path, value)
         elif tag == "D69r":
             check_after_d69r(path, value)
-        else:
+        elif tag == "D72":
             check_after_d72(path, value)
+        else:
+            assert tag == "D75"
+            assert digest((ROOT / path).read_bytes()) == value, path
+            prior = old["p09"]["modules"][path]
+            if path in item["changed"]:
+                assert item["changed"][path] == {"before": prior, "after": value}
+            else:
+                assert prior == value
     for group, name in [("flat", "p09-coverage-audit/quality-replay.json"),
                         ("nested", "p09-nested-check/replay-d55.json")]:
         records = json.loads((EVIDENCE / name).read_bytes())
@@ -216,6 +226,30 @@ def test_card_edit_routes_and_contact_readback(before, load, tag):
             assert all(re.fullmatch("[0-9a-f]{64}", rec[k]) for k in ("request", "reply"))
 
 
+def test_save_output_retains_contact_card_content_for_both_profiles():
+    entry = save_output()
+    blob = (HERE / "contact-creation-d75.json").read_bytes()
+    assert digest(blob) == entry["five"]
+    proof = json.loads(blob)
+    source = proof["source"]
+    for key in ("head", "tree", "snapshot", "count"):
+        assert source[key] == entry[key]
+    assert source["dirty"] is False
+    assert all(digest((ROOT / path).read_bytes()) == token for path, token in source["files"].items())
+    previous = (EVIDENCE / "p06-contact-creation/transaction-replay.json").read_bytes()
+    assert digest(previous) == entry["old_five"]
+    old = json.loads(previous)
+    assert {key for key in proof if proof[key] != old[key]} == {"source", "runs", "completion_sha256"}
+    assert proof["runs"].keys() == old["runs"].keys() == {"full", "compact"}
+    for profile, group in proof["runs"].items():
+        before = old["runs"][profile]["calls"]
+        calls = group["calls"]
+        assert len(calls) == 85 and calls.keys() == before.keys()
+        for key, row in calls.items():
+            assert row.get("saved_sha256") == before[key].get("saved_sha256")
+        assert sum(row["response_sha256"] == before[k]["response_sha256"] for k, row in calls.items()) == 34
+
+
 def test_log_peaks_preserve_native_display_precision_for_all_five_versions():
     from collections import Counter
 
@@ -223,6 +257,7 @@ def test_log_peaks_preserve_native_display_precision_for_all_five_versions():
     raw = (HERE / "peaks-d68.json").read_bytes()
     assert digest(raw) == latest["logs"]["peaks"] == set_edits()["logs"]["peaks"]
     assert digest(raw) == reference_validation()["logs"]["peaks"] == property_fields()["logs"]["peaks"]
+    assert digest(raw) == save_output()["logs"]["peaks"]
     record = json.loads(raw)
     historical = json.loads((HERE / "contact-logs.json").read_bytes())
     expected = {}
