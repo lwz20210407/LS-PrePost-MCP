@@ -22,7 +22,7 @@ def syntax_error(line, message):
 
 def comment(line):
     stripped = line.strip()
-    return not stripped or stripped.startswith('$') or stripped.lower() == 'c' or stripped.lower().startswith('c ')
+    return not stripped or stripped.startswith('$') or re.match(r"c(?:[ \t]|$)", stripped, re.I) is not None
 
 
 def parameter_literal(value):
@@ -59,9 +59,15 @@ def bind_line(line, values, number):
     def replace(match):
         value = values[match[1] or match[2]]
         literal = parameter_literal(value)
-        if type(value) is not str:
-            return literal
         prefix, suffix = line[:match.start()], line[match.end():]
+        if type(value) is not str:
+            # A literal suffix such as &{node}-R or N&node is supported.
+            # Evaluating arithmetic in a compiled cfile would need a parser.
+            if prefix.count('"') % 2 == 0 and (
+                    re.search(r"(?:^|\s|[\d.)])[+*/^-]$", prefix)
+                    or re.match(r"[+*/^-](?:[.\d&(+\-])", suffix)):
+                raise syntax_error(number, "Inline arithmetic expressions are unsupported")
+            return literal
         # Data may occupy an argument, never the command verb. A quoted string
         # is inserted without a second pair of quotes only inside source quotes.
         if not re.match(r'^\s*[^\s"&]+\s', prefix):
@@ -89,7 +95,9 @@ def parse_blocks(code):
             if current is not None:
                 blocks[current]['lines'].append(line)
             continue
-        if ';' in line or '{{' in line or '}}' in line:
+        # Parse structural delimiters globally. Check executable syntax only
+        # in the explicitly selected block, after resolving its name.
+        if (current is None or stripped.startswith("*")) and any(token in line for token in (";", "{{", "}}")):
             raise syntax_error(number, 'Bound native macros require one command per line and native & parameters')
         if re.match(r"\*lsprepost\b", stripped, re.I):
             if blocks or header or not re.fullmatch(r"\*lsprepost\s+macro\s+command\s+file", stripped, re.I):
@@ -128,12 +136,14 @@ def compile_macro(code, parameters, macro_name=None, *, bound_picks=()):
     if macro_name not in blocks:
         raise ValueError('Unknown native macro_name')
     block, defaults, picks, names, body = blocks[macro_name], {}, {}, set(), []
-    saw_command, reference_lines = False, {}
+    saw_command, reference_lines, parameter_lines = False, {}, {}
     for number, line in enumerate(block['lines'], block['first_line'] + 1):
         if comment(line):
             body.append((number, line))
             continue
         stripped = line.strip()
+        if any(token in line for token in (";", "{{", "}}")):
+            raise syntax_error(number, 'Bound native macros require one command per line and native & parameters')
         if re.match(r"parameter(?:\s|$)", stripped, re.I):
             match = re.fullmatch(r"(?i:parameter)\s+(" + NAME + r")\s+(.+)", stripped)
             if not match or saw_command:
@@ -152,9 +162,12 @@ def compile_macro(code, parameters, macro_name=None, *, bound_picks=()):
             except ValueError as exc:
                 raise syntax_error(number, str(exc)) from exc
             defaults[key] = value
+            parameter_lines[key] = number
             names.add(key)
             continue
-        if re.match(r'interactive(?:\s|$)', stripped, re.I):
+        if re.match(r'openc?\s+macro(?:\s|$)', stripped, re.I):
+            raise syntax_error(number, 'Loading a nested native macro is unsupported')
+        if re.match(r'(?:interactive|pause)(?:\s|$)', stripped, re.I):
             raise syntax_error(number, 'Interactive native macro requires a pause/resume controller; not a bound cfile')
         saw_command = True
         for match in REFERENCE.finditer(line):
@@ -184,8 +197,8 @@ def compile_macro(code, parameters, macro_name=None, *, bound_picks=()):
     if missing:
         raise syntax_error(min(reference_lines[key] for key in missing), 'Missing native macro parameters/picks: ' + ', '.join(sorted(missing)))
     for key in picks:
-        if type(values[key]) is not int or values[key] <= 0:
-            raise syntax_error(reference_lines[key], 'Picked node/element/part parameters require positive integer user IDs: ' + key)
+        if type(values[key]) is not int or not 1 <= values[key] <= 2_000_000_000:
+            raise syntax_error(reference_lines[key], 'Picked node/element/part parameters require positive integer user IDs up to 2000000000: ' + key)
     # Native Macro/Exec sets parameters before dispatching its resolved commands.
     # Retain those definitions for explicitly declared child cfiles as well.
     definitions = ''.join('parameter ' + key + ' ' + parameter_literal(value) + '\n' for key, value in sorted(values.items()))
@@ -193,7 +206,9 @@ def compile_macro(code, parameters, macro_name=None, *, bound_picks=()):
     native = block['header'] + '*macro begin ' + macro_name + '\n'
     native += definitions
     native += '\n'.join(line for _, line in body) + '\n*macro end\n'
-    metadata = dict(name=macro_name, available_macros=list(blocks), parameters=values,
+    source_lines = [parameter_lines.get(key) or reference_lines[key] for key in sorted(values)]
+    source_lines.extend(number for number, _ in body)
+    metadata = dict(name=macro_name, available_macros=list(blocks), parameters=values, source_lines=source_lines,
                     pick_domains={key:dict(n='node', e='element', p='part')[value] for key, value in picks.items()},
                     first_line=block['first_line'], last_line=block['last_line'],
                     scope='Literal string/numeric native macro binding to cfile; user IDs are not existence-checked; no native Macro/Exec, interactive pick, toolbar, shortcut or pause/resume certification')

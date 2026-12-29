@@ -123,6 +123,11 @@ class ScriptTools:
                 text = decode(log.read_bytes(), encoding=log_meta.get("encoding"))
                 extra.update(rendered_source=rendered,
                              diagnostics=cfile_diagnostics(result.get("executed_source", rendered), text))
+                if language == "macro":
+                    source_lines = macro_info["native_macro"]["source_lines"]
+                    for issue in extra["diagnostics"]:
+                        line = issue["compiled_line"] = issue["line"]
+                        issue["line"] = source_lines[line - 1] if line and line <= len(source_lines) else None
             elif language == "scl":
                 text = decode(log.read_bytes(), encoding=log_meta.get("encoding"))
                 diagnostics = []

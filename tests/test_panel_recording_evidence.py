@@ -30,7 +30,7 @@ ORIGINAL_L2 = (ROOT / "tests/data/recording_l2_v1.py.txt").read_bytes().replace(
 # The historical GUI runs exercised the original generator. Only host conversion
 # and dispatch are tested against this revision of the generator here.
 CURRENT_RECORDER = "9717863c0ab4dc4b6be0be9a2449d92558e21a8e915f1c9d3351cb2c5e78ee9e"
-CURRENT_COMPILER = "f35c65706c60f10a682aaa38a06dfdac1671f1a472851e1d2ab4ec7b80bf0ef8"
+CURRENT_COMPILER = "4ad155641335cce11ad7493f8c1b9ef44871b9e6a146dc135d07899e98f35140"
 CURRENT_NUMBERS = "3cb4a172552eb983c7fce26012d0a4840501ff97606346cde81e3a3758361639"
 MODEL = (ROOT / "examples/native/part_sets/panels.k").read_bytes().replace(b"\r\n", b"\n")
 RECORDING = (
@@ -98,6 +98,10 @@ def test_original_generator_and_skeleton_match_the_recorded_revision():
         ["git", "show", f"97f83b905d349531c569ebd2d4477267d9933a98:{RECORDER}"], cwd=ROOT, timeout=15
     )
     assert sha(prior.replace(b"\r\n", b"\n")) == "9117297f9e59ca7751364b1b63d76becb9ae97be9b997aaf840c9b1982b05c22"
+    prior_compiler = subprocess.check_output(
+        ["git", "show", f"bbd99685d45173795822b1aff599f5c12858c045:{COMPILER}"], cwd=ROOT, timeout=15
+    )
+    assert sha(prior_compiler.replace(b"\r\n", b"\n")) == "f35c65706c60f10a682aaa38a06dfdac1671f1a472851e1d2ab4ec7b80bf0ef8"
     before, = [ast.literal_eval(node.value) for node in ast.parse(prior).body
                if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "L2_TEMPLATE"]
     assert sha(before.replace("{input_mode}", "").encode()) == OLD_KEYWORD_L2
