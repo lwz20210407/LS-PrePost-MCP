@@ -6,6 +6,7 @@ import shutil
 from .field_contracts import ELEMENT_SCALARS, FieldSpec, ResultSelection, SamplingSpec
 from .jobs import atomic_json, fingerprint, now
 from .native import commands as nc
+from .native_field_table import read_native_fields
 from .post_backend import ids, write_csv
 from .result_validity import load_physical_validity, reject_adaptive_family, scalar_statistics, validity_scope
 from .runner import record_batch_result, run_batch
@@ -150,7 +151,7 @@ def native_fields(settings, jobs, source, domain, entity_ids, states, fields, in
             if f.readline().startswith('ERROR_SOLID_POINT_UNAVAILABLE'):
                 raise ValueError('Numbered solid points are unavailable in this native database; use the native default or output fully-integrated results')
             f.seek(0)
-            rows = list(csv.DictReader(f))
+            rows = read_native_fields(f, fields)
         expected = {(s, uid) for s in states for uid in entity_ids}
         actual = [(int(r["state"]), int(r["entity_id"])) for r in rows]
         mask = validity.get("mask")
