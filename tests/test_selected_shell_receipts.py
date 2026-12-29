@@ -244,3 +244,36 @@ def test_window_mode_retains_both_rejections_and_the_unaveraged_publication():
             assert row["status"] == "failed" and not row["published"]
             assert row["error"] == {"type": "PatchError", "message": proof["error"]}
     assert len(seen) == 21
+
+
+def test_window_unaveraged_time_matches_state_without_promoting_either_failed_mode():
+    # Keep this separate from the initial series and its two public failures.
+    blob = (FOLDER / "window-time-d70.json").read_bytes().replace(b"\r\n", b"\n")
+    assert sha(blob) == "a970fa522258af0141da30885802996422064af2687fd998873e949f6fc6b222"
+    trace = json.loads(blob)
+    assert trace["attempt"] == "ft" and trace["version"] == "4.14.0.1"
+    assert trace["plan_sha256"] == "d7c92e30ba0ed6ca1c5a7e72df9ad2bb5eb67ce7083eafa3a778e1444e9c3991"
+    assert trace["measurements"].keys() == {"none_time"}
+    measured = trace["measurements"]["none_time"]
+    data = _proof()
+    prior = data["window_attempt"]["measurements"]["none"]
+    assert trace["requested_time"] == 5.0 and trace["time_offset"] == data["times"][-1] - 5.0
+    assert measured["state"] == 102 and measured["matched_time"] == data["times"][-1]
+    assert measured["args"] == {k: v for k, v in prior["args"].items() if k != "state"} | {"time": 5.0}
+    assert measured.keys() == prior.keys()
+    assert {k for k in measured if measured[k] != prior[k]} == {
+        "args", "engine_sha256", "field_checks", "job", "jobs", "overview_native", "prepared", "receipt_sha256"
+    }
+    for key, field in prior["field_checks"].items():
+        fresh = measured["field_checks"][key]
+        assert {k for k in field if field[k] != fresh[k]} == {"manifest_sha256"}
+    assert measured["published"] and measured["status"] == "succeeded"
+    assert measured["proof"]["status"] == "failed"
+    assert all(data["window_attempt"]["measurements"][key]["published"] is False for key in ("default", "nodal"))
+
+    def jobs(record):
+        return {record["job"], record["overview_native"], record["prepared"], *record["jobs"].values()}
+
+    old = [r for capture in [*data["versions"].values(), data["window_attempt"]]
+           for r in capture["measurements"].values()]
+    assert len(set.union(*(jobs(row) for row in old), jobs(measured))) == 16 * 7

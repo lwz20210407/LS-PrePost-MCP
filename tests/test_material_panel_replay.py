@@ -124,3 +124,17 @@ def test_part_data_reads_back_the_deck_after_property_validation():
         assert row["returncode"] == 0 and row["isolation"] == "windows_job"
         assert not row["graphics"] and not row["timed_out"] and not row["source_modified"]
         assert row["part_ids"] == saved["parts"] and row["evidence_counts"] == saved["counts"]
+
+
+def test_five_new_property_saves_match_the_model_opened_in_the_part_data_panel():
+    panel = json.loads((ROOT / "panel-d72.json").read_bytes())["panel"]["source"]
+    path = EV / "p02-p03-material-routing/native-d74.json"
+    assert digest(path) == "84db2aa2ba8e068373818b815b115e169c1cc72499bd87b564654513462ada3e"
+    runs = json.loads(path.read_bytes())["runs"]["p03"]
+    assert len(runs) == 5 and {run["build"] for run in runs} == {"410", "411", "412", "413", "414"}
+    for run in runs:
+        saved, = run["saves"]
+        assert saved["main_sha256"] == panel["model_sha256"]
+        assert saved["save"] != panel["source_save_job"]
+        assert run["readback"]["parts"] == run["export_layout"]["parts"] == panel["parts"]
+        assert saved["counts"] == {"nodes": 77, "elements": 24, "states": 1}

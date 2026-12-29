@@ -6,8 +6,6 @@ import re
 import subprocess
 from itertools import product
 
-from tests.save_schema_evidence import assert_save_schema_extension
-
 from tests.g03_part_scope_checks import (
     CURRENT,
     FEATURE,
@@ -30,6 +28,7 @@ from tests.g03_part_scope_checks import (
     check_segment_pairs,
     digest,
 )
+from tests.save_schema_evidence import assert_save_schema_extension
 
 
 def test_typed_predicates_are_bound_to_the_checked_shell_implementation():
