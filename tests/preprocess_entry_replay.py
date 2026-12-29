@@ -244,8 +244,28 @@ def _typed_contact_replay(path, previous, first, second):
     assert sealed["source"]["files"].keys() == current.keys()
     _sources(record["head"], sealed["source"]["files"])
     for name, token in sealed["source"]["files"].items():
-        assert _digest((ROOT / name).read_bytes()) == token
+        audit.check_after_d68(name, token)
     _check_calls(sealed, latest, "runs", False, "manifest_sha256", "response_sha256")
+
+    sets = audit.set_edits()
+    body = path.with_name("set-edits-replay.json").read_bytes()
+    assert _digest(body) == sets["five"] == "e1d6982d8fd7995ad5a6cce3ae209dc446e2f4c1193abe79eb200dc1a15b4445"
+    updated = json.loads(body)
+    assert updated.keys() == sealed.keys()
+    assert {k for k in sealed if sealed[k] != updated[k]} == {"source", "completion_sha256", "runs"}
+    active = updated["source"]["files"]
+    assert updated["source"] == dict(head=sets["head"], tree=sets["tree"], count=sets["count"],
+                                     snapshot=sets["snapshot"], dirty=False, files=active)
+    assert active.keys() == sealed["source"]["files"].keys()
+    assert {n for n, v in active.items() if v != sealed["source"]["files"][n]} == {
+        "src/ls_prepost_mcp/compact_server.py", "src/ls_prepost_mcp/domain/model/geometry.py",
+        "src/ls_prepost_mcp/domain/model/operations.py", "src/ls_prepost_mcp/domain/model/references.py",
+        "src/ls_prepost_mcp/domain/model/sets.py",
+    }
+    _sources(sets["head"], active)
+    for name, token in active.items():
+        assert _digest((ROOT / name).read_bytes()) == token
+    _check_calls(updated, sealed, "runs", False, "manifest_sha256", "response_sha256")
 
 
 def _check_argument_replay(path, baseline, previous, original):
