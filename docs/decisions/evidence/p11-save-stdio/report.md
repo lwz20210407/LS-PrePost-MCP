@@ -45,3 +45,13 @@
 [第六轮记录](reopen-guard.json)来自提交 `ee5d35c8`。五个版本各通过两种 MCP 入口保存并重新打开 Bolt A。十次重开都读出 1,946 个节点、1,341 个单元和部件 10、20、100。二十次故意填错节点数或部件号的请求在保存前停止，另有三十次参数名拼写错误，均未创建作业。
 
 [回归测试](../../../../tests/test_p11_model_save_stdio_receipts.py)核对六轮的 420 个独立作业编号、660 份回执摘要和各组读数。原生引擎的验证状态仍为 `unverified`。本组保存前拦截不能证明文件写出后才发生的差异能被发现。
+
+## 保存预览与实际提交使用同一组参数限制
+
+在提交 `5e3412a8` 上通过真实 MCP 标准输入输出发送 [42 个请求](save-routing.json)。full 入口 8 个，compact 入口 34 个。输入是公开 Bolt A 模型的四文件树。检查每次响应后，输入文件均保持原样，作业数和输出文件数均为零。
+
+- 节点与单元计数只接受 `nodes`、`elements` 和非负整数。空字典、未知键和负数均被拒绝。部件号要求正整数且不能重复。
+- 两个 compact 操作名 `save_model`、`model.save_model` 在描述、预览和提交时均拒绝 `execution=gui`。即使提供会话编号，也不会自动转入后台运行。
+- 旧入口 `export_keyword`、`checkpoint_gui_session` 和保存入口都拒绝未知参数 `output_dir`。两次合法预览使用零计数和空部件列表，返回 `planned`，未执行保存。
+
+[逐项复核](../../../../tests/test_save_routing_evidence.py)保留每次请求、诊断和原始交换摘要。路径用模型文件名代替。这里验证的是写入前的行为，原生读回另见[编辑后另存与重开](../p11-edited-include/report.md)。
