@@ -1,4 +1,4 @@
-"""Audit the three clean 4.13 A08 captures against all thirty original case IDs."""
+"""Audit the four clean 4.13 A08 captures against all thirty original case IDs."""
 
 import hashlib
 import io
@@ -25,10 +25,13 @@ CASES = DATA["recipes"]
 CANDIDATE_FOLDER = HERE.parent / "a08-413-candidate-isolation"
 CANDIDATE = json.loads((CANDIDATE_FOLDER / "observations.json").read_bytes())
 ROUTING_FOLDER = HERE.parent / "a08-413-contact-routing"
-LATEST = json.loads((ROUTING_FOLDER / "observations.json").read_bytes())
+ROUTING = json.loads((ROUTING_FOLDER / "observations.json").read_bytes())
+DISCOVERY_FOLDER = HERE.parent / "a08-413-contact-discovery"
+LATEST = json.loads((DISCOVERY_FOLDER / "observations.json").read_bytes())
 CAPTURES = pytest.mark.parametrize(
-    "capture,folder", [(DATA, HERE), (CANDIDATE, CANDIDATE_FOLDER), (LATEST, ROUTING_FOLDER)],
-    ids=["first-clean-capture", "candidate-isolation", "contact-routing"],
+    "capture,folder", [(DATA, HERE), (CANDIDATE, CANDIDATE_FOLDER), (ROUTING, ROUTING_FOLDER),
+                        (LATEST, DISCOVERY_FOLDER)],
+    ids=["first-clean-capture", "candidate-isolation", "contact-routing", "contact-discovery"],
 )
 SHA = r"[a-f0-9]{64}"
 
@@ -106,41 +109,78 @@ def test_contact_routing_keeps_the_original_inputs_and_failed_preflight():
     raw = (ROUTING_FOLDER / "observations.json").read_bytes()
     assert digest(raw) == "312f1db5fa28bc4e4fe189245051eab20e63b1966b3ca4730c3865f761e26e70"
     assert not re.search(rb"(?i)[a-z]:[\\/]|\\\\|pythonwoking|appdata", raw)
-    assert LATEST["schema_version"] == 4 and LATEST["review_source"] == "9d77ff8f0070e80a7162c399969cc46dbb07ad93"
-    assert LATEST["review_tree"] == "b039eef489d9815e59a6841618defa14799c9f98"
-    assert LATEST["previous_archive_lf"] == digest((CANDIDATE_FOLDER / "observations.json").read_bytes())
-    assert LATEST["previous_failed_preflight"] == DATA["failed_preflight"]
-    assert LATEST["runner"] == "0fc495e1c2bdc9049be03f6d24e7eef33777f20a2fb746cad7bc201d8d96587c"
-    assert LATEST["auditor"] == "9067ffee21e72c46cdfbaf7ade1298f8a70027e4c23e7aa1f9e1008bf5cf7149"
-    assert LATEST["raw_files"] == 3360 and re.fullmatch(SHA, LATEST["inventory_sha256"])
-    assert LATEST["inventory_sha256"] not in {DATA["inventory_sha256"], CANDIDATE["inventory_sha256"]}
+    assert ROUTING["schema_version"] == 4 and ROUTING["review_source"] == "9d77ff8f0070e80a7162c399969cc46dbb07ad93"
+    assert ROUTING["review_tree"] == "b039eef489d9815e59a6841618defa14799c9f98"
+    assert ROUTING["previous_archive_lf"] == digest((CANDIDATE_FOLDER / "observations.json").read_bytes())
+    assert ROUTING["previous_failed_preflight"] == DATA["failed_preflight"]
+    assert ROUTING["runner"] == "0fc495e1c2bdc9049be03f6d24e7eef33777f20a2fb746cad7bc201d8d96587c"
+    assert ROUTING["auditor"] == "9067ffee21e72c46cdfbaf7ade1298f8a70027e4c23e7aa1f9e1008bf5cf7149"
+    assert ROUTING["raw_files"] == 3360 and re.fullmatch(SHA, ROUTING["inventory_sha256"])
+    assert ROUTING["inventory_sha256"] not in {DATA["inventory_sha256"], CANDIDATE["inventory_sha256"]}
     for key in ("task", "version", "archive_lf", "contact_families", "config_sha256",
                 "executable_sha256", "desktops", "input_source_unchanged", "excluded"):
-        assert LATEST[key] == DATA[key]
-    assert LATEST["active_lf"].keys() == CANDIDATE["active_lf"].keys()
-    changed = {p: v for p, v in LATEST["active_lf"].items() if v != CANDIDATE["active_lf"][p]}
+        assert ROUTING[key] == DATA[key]
+    assert ROUTING["active_lf"].keys() == CANDIDATE["active_lf"].keys()
+    changed = {p: v for p, v in ROUTING["active_lf"].items() if v != CANDIDATE["active_lf"][p]}
     assert changed == {
         "src/ls_prepost_mcp/automation/recipes.py": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759",
         "src/ls_prepost_mcp/native/versions.py": "016078254d3910a788c51636f68e323019acffe8ea3140f4dbba358e18ff9284",
         "src/ls_prepost_mcp/server.py": "ad0e482e0e2e9224e55301e3dee10556be854abcba668d3ec058e228bd1c5a44",
     }
-    assert LATEST["recipes"].keys() == CASES.keys()
-    assert LATEST["rejected_check"] == {
+    assert ROUTING["recipes"].keys() == CASES.keys()
+    assert ROUTING["rejected_check"] == {
         "log_sha256": "5cf4b060aa9950dd4a2df74c6b5a75e39de2673b9fbe1ec4617b84446bfa3e6a",
         "runner": "36cc30d41dc82a1f0e459eb28a5fae3b228639fa14af6134768bde9af1839433", "jobs": 0,
     }
-    for name, new in LATEST["recipes"].items():
+    for name, new in ROUTING["recipes"].items():
         for key in ("case", "definition_lf", "template_lf", "driver_lf", "csv_rows", "counts", "input_sha256"):
             assert new[key] == CASES[name][key]
-    counts = Counter(row["group"] for row in LATEST["recipes"].values())
-    assert counts == {"k": 25, "m": 5} and set(LATEST["sources"]) == set(counts)
-    for group, proof in LATEST["sources"].items():
-        assert proof["actual_git_head"] == LATEST["review_source"]
+    counts = Counter(row["group"] for row in ROUTING["recipes"].values())
+    assert counts == {"k": 25, "m": 5} and set(ROUTING["sources"]) == set(counts)
+    for group, proof in ROUTING["sources"].items():
+        assert proof["actual_git_head"] == ROUTING["review_source"]
         assert proof["working_tree_dirty"] is False and proof["git_diff_sha256"] == digest(b"")
         assert proof["source_snapshot_sha256"] == "f1c33484e536f3b282cd8ce597a5df192b0c26d804e8509b6f742794a20d9509"
         assert proof["source_files"] == 1276 and proof["tests"] == counts[group] and proof["exit_status"] == 0
         for key in ("context_sha256", "report_sha256"):
             assert re.fullmatch(SHA, proof[key]) and proof[key] not in {DATA["sources"][group][key], CANDIDATE["sources"][group][key]}
+
+
+def test_contact_discovery_replays_both_input_families_without_reusing_old_jobs():
+    raw = (DISCOVERY_FOLDER / "observations.json").read_bytes()
+    assert digest(raw) == "7329c123965623d8ac4a73be7f49dfc73bc4001ba3155c083fb394ddceb958e6"
+    assert not re.search(rb"(?i)[a-z]:[\\/]|\\\\|pythonwoking|appdata", raw)
+    assert LATEST["schema_version"] == 5 and LATEST["review_source"] == "426616d8770b2c9db0ccd2f9e13104891230b436"
+    assert LATEST["review_tree"] == "84fa9528b71db30271b98daa337c49fe61ac10dc"
+    assert LATEST["previous_archive_lf"] == digest((ROUTING_FOLDER / "observations.json").read_bytes())
+    assert LATEST["previous_failed_preflight"] == DATA["failed_preflight"]
+    assert LATEST["previous_rejected_check"] == ROUTING["rejected_check"]
+    assert LATEST["runner"] == "577cf13447ddbe42b0f922baaa982c8b5874b962cb4d956faaa19b43e28246b6"
+    assert LATEST["auditor"] == "40c2b5c97e256c7c3e4ddcef074472be263cd8e6b858bc2cc7e4b77ccaf61ede"
+    assert LATEST["raw_files"] == 3360 and re.fullmatch(SHA, LATEST["inventory_sha256"])
+    prior = (DATA, CANDIDATE, ROUTING)
+    assert LATEST["inventory_sha256"] not in {item["inventory_sha256"] for item in prior}
+    for key in ("task", "version", "archive_lf", "contact_families", "config_sha256",
+                "executable_sha256", "desktops", "input_source_unchanged", "excluded"):
+        assert LATEST[key] == ROUTING[key]
+    assert LATEST["active_lf"].keys() == ROUTING["active_lf"].keys()
+    assert {p: v for p, v in LATEST["active_lf"].items() if v != ROUTING["active_lf"][p]} == {
+        "src/ls_prepost_mcp/automation/recipes.py": "12cf42f82ce429b3af93316b603b00b95686cedc3d1f074bf360b58919ad5bd2",
+        "src/ls_prepost_mcp/server.py": "71b954884d081c281fb98918f8a2adc58fc9a03683847bfda621fbf0012cd640",
+    }
+    assert LATEST["recipes"].keys() == CASES.keys()
+    for name, new in LATEST["recipes"].items():
+        for key in ("case", "definition_lf", "template_lf", "driver_lf", "csv_rows", "counts", "input_sha256"):
+            assert new[key] == ROUTING["recipes"][name][key]
+    counts = Counter(row["group"] for row in LATEST["recipes"].values())
+    assert counts == {"k": 25, "m": 5} and set(LATEST["sources"]) == set(counts)
+    for group, proof in LATEST["sources"].items():
+        assert proof["actual_git_head"] == LATEST["review_source"]
+        assert proof["working_tree_dirty"] is False and proof["git_diff_sha256"] == digest(b"")
+        assert proof["source_snapshot_sha256"] == "fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7"
+        assert proof["source_files"] == 1295 and proof["tests"] == counts[group] and proof["exit_status"] == 0
+        for key in ("context_sha256", "report_sha256"):
+            assert re.fullmatch(SHA, proof[key]) and proof[key] not in {item["sources"][group][key] for item in prior}
 
 
 @CAPTURES
@@ -197,13 +237,11 @@ def test_all_jobs_are_new_serial_and_counted_once(capture, folder):
     previous.update(job["job"] for job in HISTORY["excluded"])
     ids = {job["job"] for job in jobs + opened}
     assert len(previous) == 125 and ids.isdisjoint(previous)
-    if capture is LATEST:
-        earlier = {j["job"] for row in CANDIDATE["recipes"].values() for j in row["runs"]}
-        earlier.update(row["reopen"]["job"] for row in CANDIDATE["recipes"].values() if "reopen" in row)
-        assert len(earlier) == 103 and ids.isdisjoint(earlier)
-    if capture is not DATA:
-        earlier = {j["job"] for row in CASES.values() for j in row["runs"]}
-        earlier.update(row["reopen"]["job"] for row in CASES.values() if "reopen" in row)
+    for past in (DATA, CANDIDATE, ROUTING, LATEST):
+        if past is capture:
+            continue
+        earlier = {j["job"] for row in past["recipes"].values() for j in row["runs"]}
+        earlier.update(row["reopen"]["job"] for row in past["recipes"].values() if "reopen" in row)
         assert len(earlier) == 103 and ids.isdisjoint(earlier)
     assert len(ids) == 103 and all(re.fullmatch(r"[a-f0-9]{32}", key) for key in ids)
     periods = []
