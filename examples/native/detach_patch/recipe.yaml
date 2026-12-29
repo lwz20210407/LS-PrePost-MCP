@@ -1,0 +1,24 @@
+schema_version: 1
+id: detach_patch_shell
+name: Detach one four-node shell on a plain shell patch
+task_id: P08
+channel: cfile
+template: template.cfile
+description: Use examples.workflows.detach_patch to preflight the seam and check every exported node and shell.
+requires_model: true
+input_kind: keyword
+contexts: [batch]
+parameters:
+  type: object
+  properties:
+    shell_id: {type: integer, minimum: 1, maximum: 99999999}
+    first_node: {type: integer, minimum: 1, maximum: 99999999}
+  required: [shell_id, first_node]
+  additionalProperties: false
+outputs:
+  - name: detached.k
+    kind: keyword
+versions_verified: []
+execution_modes:
+  c_nographics: {status: unverified, evidence: "External recipe. Requires per-model verification."}
+  runc: {status: unverified, evidence: "Not tested"}
