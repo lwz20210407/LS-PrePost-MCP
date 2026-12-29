@@ -86,7 +86,28 @@ def test_selector_handoff_binds_readers_and_real_stdio_methods():
         "domain/results/lasso_backend", "domain/model/geometry", "history_tools",
         "field_metrics_tools", "tensor_field", "model_target_tools",
     )}
-    for name, token in checked.items():
+    active = PATH.with_name("observations-62.json")
+    assert digest(active) == "37a6a216be111357dfddba74763cc1ff6a9c4fccc01635f1c43e9275bd6d426c"
+    current = json.loads(active.read_bytes())
+    assert current["head"] == "426616d8770b2c9db0ccd2f9e13104891230b436"
+    assert current["tree"] == "84fa9528b71db30271b98daa337c49fe61ac10dc"
+    assert current["snapshot"] == "fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7"
+    assert current["source_file_count"] == 1295
+    assert current.keys() == observed.keys()
+    assert {k for k in current if current[k] != observed[k]} == {
+        "head", "tree", "snapshot", "sources_lf", "source_file_count", "rows",
+    }
+    sources = current["sources_lf"]
+    assert sources.keys() == checked.keys()
+    assert {name for name in sources if sources[name] != checked[name]} == {
+        "src/ls_prepost_mcp/" + x + ".py" for x in ("domain/model/geometry", "model_target_tools", "server")
+    }
+    history, jobs = _compare_handoffs(observed, current)
+    for filename in ("observations.json", "observations-45.json", "observations-49b.json"):
+        other = json.loads(PATH.with_name(filename).read_bytes())
+        history.update(e["job"] for row in other["rows"] for e in row["entries"].values() if e["job"])
+    assert len(history) == 184 and history.isdisjoint(jobs)
+    for name, token in sources.items():
         assert digest(ROOT / name) == token
 
 

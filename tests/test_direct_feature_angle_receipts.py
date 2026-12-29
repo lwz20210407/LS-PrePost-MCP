@@ -116,7 +116,25 @@ def test_typed_predicates_are_bound_to_the_checked_shell_implementation():
         if changed[name] != token:
             blob = subprocess.check_output(["git", "show", PID_SOURCE["actual_git_head"] + ":" + name], cwd=ROOT)
             assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == token
-        assert digest(ROOT / name) == changed[name]
+    current_file = PID.parent / "g03-contact-geometry/direct.json"
+    assert digest(current_file) == "f67fedd230358f64de5d6634505f4677fcbf809fc2bc57203d14348021d00169"
+    current = json.loads(current_file.read_bytes())
+    assert current["tree"] == "84fa9528b71db30271b98daa337c49fe61ac10dc" and current["source_file_count"] == 1295
+    assert current["measured_source"] == dict(
+        geometry["measured_source"],
+        actual_git_head="426616d8770b2c9db0ccd2f9e13104891230b436",
+        source_snapshot_sha256="fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7",
+    )
+    assert geometry.keys() == current.keys()
+    assert {key for key in current if current[key] != geometry[key]} == {
+        "measured_source", "source_file_count", "tree", "sources", "rows",
+    }
+    assert current["sources"].keys() == changed.keys()
+    assert {k for k in changed if changed[k] != current["sources"][k]} == {
+        "src/ls_prepost_mcp/domain/model/geometry.py", "src/ls_prepost_mcp/model_target_tools.py",
+    }
+    for name, token in current["sources"].items():
+        assert digest(ROOT / name) == token
 
 
 def test_each_typed_call_reproduces_prior_and_same_source_plans_without_injected_ids():
@@ -153,6 +171,11 @@ def test_each_typed_call_reproduces_prior_and_same_source_plans_without_injected
     for key, row in latest.items():
         assert row == dict(current[key], job=row["job"], receipt_sha256=row["receipt_sha256"])
     assert len(old_ids | {row["job"] for row in latest.values()}) == 360
+    old_ids.update(row["job"] for row in latest.values())
+    fresh = _check_direct(PID.parent / "g03-contact-geometry", check_paired, check_pairs)
+    for key, row in fresh.items():
+        assert row == dict(latest[key], job=row["job"], receipt_sha256=row["receipt_sha256"])
+    assert len(old_ids | {row["job"] for row in fresh.values()}) == 396
 
 
 def _check_direct(folder, older, latest):

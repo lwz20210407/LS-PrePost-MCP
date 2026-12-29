@@ -180,7 +180,7 @@ def test_set_inventory_change_replays_same_picks_and_preserves_all_previous_jobs
     assert modules.keys() == old.keys() and len(modules) == 18
     assert [k for k in old if old[k] != modules[k]] == fresh["changed_sources"] == [
         "src/ls_prepost_mcp/domain/model/operations.py"]
-    latest = json.loads((EV / "g03-geometry-replay-edit/observations.json").read_bytes())
+    latest = json.loads((EV / "g03-contact-geometry-edit/observations.json").read_bytes())
     for name in modules:
         assert lf(ROOT / name) == latest["modules_sha256_lf"][name]
     history = {uid for path in (PREVIOUS, IDENTITY, EDIT, old_file) for row in json.loads(path.read_bytes())["cases"]
@@ -477,7 +477,9 @@ def test_part_scoped_queries_and_edits_bind_fresh_selections_and_checked_modules
         "src/ls_prepost_mcp/domain/model/operations.py", "src/ls_prepost_mcp/model_target_tools.py",
     ]
     for name, token in measured.items():
-        assert lf(ROOT / name) == token
+        if name in geometry["changed_sources"]:
+            blob = subprocess.check_output(["git", "show", geometry["tree"] + ":" + name], cwd=ROOT)
+            assert digest(blob.replace(b"\r\n", b"\n")) == token
         if name in states["modules_sha256_lf"]:
             assert token == states["modules_sha256_lf"][name]
     # Only the downstream edit calls were repeated. The PID selection receipts stay immutable.
@@ -489,6 +491,30 @@ def test_part_scoped_queries_and_edits_bind_fresh_selections_and_checked_modules
     # Compare both sets of edits with the same predecessor of the PID state plan.
     geometry_jobs = _check_edit_jobs(geometry, fresh, states, used | pid_jobs)
     assert len(past | old_jobs | prior_jobs | last_jobs | latest_jobs | pid_jobs | geometry_jobs) == 443
+
+    updated = EV / "g03-contact-geometry-edit/observations.json"
+    assert lf(updated) == "b005a2759ba261e726c5ca49ec30d8d8d71b7609cf3748eae0b349a988a5dfeb"
+    current = json.loads(updated.read_bytes())
+    assert current["schema"] == 12 and current["tree"] == "84fa9528b71db30271b98daa337c49fe61ac10dc"
+    assert current["source_before_after_equal"] and current["source_file_count"] == 1295
+    assert current["measured_source"] == dict(
+        geometry["measured_source"],
+        actual_git_head="426616d8770b2c9db0ccd2f9e13104891230b436",
+        source_snapshot_sha256="fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7",
+    )
+    assert current["previous_observations_sha256_lf"] == lf(path)
+    assert current["previous_report_sha256_lf"] == lf(path.with_name("report.md"))
+    assert current["report_sha256_lf"] == lf(updated.with_name("report.md"))
+    for key in ("task", "native_executed", "solver_executed", "failed_probe", "job_count", "node_set", "shell_set",
+                "translate", "tolerance", "changed_coordinate_rows", "selection_manifest_sha256_lf", "changed_sources"):
+        assert current[key] == geometry[key]
+    live = current["modules_sha256_lf"]
+    assert measured.keys() == live.keys()
+    assert sorted(k for k in live if live[k] != measured[k]) == geometry["changed_sources"]
+    for name, token in live.items():
+        assert lf(ROOT / name) == token
+    current_jobs = _check_edit_jobs(current, fresh, states, used | pid_jobs | geometry_jobs)
+    assert len(past | old_jobs | prior_jobs | last_jobs | latest_jobs | pid_jobs | geometry_jobs | current_jobs) == 483
 
 
 def _check_edit_jobs(latest, last, state, used_jobs):
