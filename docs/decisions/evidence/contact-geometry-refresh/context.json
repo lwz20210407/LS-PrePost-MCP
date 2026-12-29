@@ -22,14 +22,14 @@
       "report_sha256_lf": "6990757cfbdb27604ecd14def6f36828677c8a4ba496780ea077478f34fc4f90"
     },
     "P12": {
-      "path": "docs/decisions/evidence/include-transform-source-refresh/p12-joint-set-edits/evidence.json",
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p12-joint-control-fields/evidence.json",
       "product_sources": 34,
       "state": "actual_capture_archived",
       "capture_sources": 43,
-      "actual_git_revision": "b4574709761d16d133ba3e86a6c622023f97fef5",
-      "source_snapshot_sha256": "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496",
-      "sha256_lf": "09aa8d174b5fd0c9939a6a6812c1fa6181ffc826126eeecdb833c8b12491eac7",
-      "report_sha256_lf": "90cafee2410f9ebc6dfa90264b57f18b03864cb03a0b9ac887143dfaaf0161c7"
+      "actual_git_revision": "5e3412a86e86a682b83b30334c798104d2e32ad5",
+      "source_snapshot_sha256": "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82",
+      "sha256_lf": "b42a4cf16dacb98f667c8af05c66b20dfdfe6e6c76294e318751e677af565ac4",
+      "report_sha256_lf": "ff54e3afa966db774f814756e970a654e88aee2e833a94eb26a1b02e478a73aa"
     },
     "P06_identity": {
       "path": "docs/decisions/evidence/include-transform-source-refresh/p06-identity-control-fields/evidence.json",
@@ -225,12 +225,12 @@
     }
   },
   "current_mesh_readback": {
-    "path": "docs/decisions/evidence/set-edits-source-refresh/p08-mesh",
-    "actual_git_revision": "b4574709761d16d133ba3e86a6c622023f97fef5",
-    "source_snapshot_sha256": "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496",
+    "path": "docs/decisions/evidence/control-fields-source-refresh/p08-mesh",
+    "actual_git_revision": "5e3412a86e86a682b83b30334c798104d2e32ad5",
+    "source_snapshot_sha256": "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82",
     "selected_sources": 62,
-    "evidence_sha256_lf": "2d90bc1eac921d607a43d565fb717f0768bed18a57a3f960bc296c75d56fa151",
-    "report_sha256_lf": "11898c6d4dcf1f4f3e315075f8f6848c61e095def4fed75edda24da7ce3181b9"
+    "evidence_sha256_lf": "9fd21c32e4c37d80b16afd62deea8a778e7c2154a937dc8b1975bdcd48b35e20",
+    "report_sha256_lf": "bc892a948e610b33349209680c4f1264d7870a9c0ef20ed68b58da1916e6d499"
   },
   "previous_mesh_readback_before_force": {
     "path": "docs/decisions/evidence/include-transform-source-refresh/p08-mesh",
@@ -2116,6 +2116,16 @@
       "source_snapshot_sha256": "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496",
       "sha256_lf": "b19408856d3ff75c06473ab509ef62c55e815f03c2ebabe806ea395993d71271",
       "report_sha256_lf": "1e1a9e42cfc15f33eeecf61a4f5d53f283690d8130a2a46f06055a3d51d5b91b"
+    },
+    "P12": {
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p12-joint-set-edits/evidence.json",
+      "product_sources": 34,
+      "state": "actual_capture_archived",
+      "capture_sources": 43,
+      "actual_git_revision": "b4574709761d16d133ba3e86a6c622023f97fef5",
+      "source_snapshot_sha256": "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496",
+      "sha256_lf": "09aa8d174b5fd0c9939a6a6812c1fa6181ffc826126eeecdb833c8b12491eac7",
+      "report_sha256_lf": "90cafee2410f9ebc6dfa90264b57f18b03864cb03a0b9ac887143dfaaf0161c7"
     }
   },
   "previous_P10_host_replay_before_control_fields": {
@@ -2127,5 +2137,13 @@
     "report_sha256_lf": "3ef5d60a8d7bb0a0bf67cea13a9cf12e43f304e0fd568698f22288cef40cd163",
     "source_snapshot_sha256": "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496",
     "test_sources": 4
+  },
+  "previous_mesh_readback_before_control_fields": {
+    "path": "docs/decisions/evidence/set-edits-source-refresh/p08-mesh",
+    "actual_git_revision": "b4574709761d16d133ba3e86a6c622023f97fef5",
+    "source_snapshot_sha256": "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496",
+    "selected_sources": 62,
+    "evidence_sha256_lf": "2d90bc1eac921d607a43d565fb717f0768bed18a57a3f960bc296c75d56fa151",
+    "report_sha256_lf": "11898c6d4dcf1f4f3e315075f8f6848c61e095def4fed75edda24da7ce3181b9"
   }
 }
