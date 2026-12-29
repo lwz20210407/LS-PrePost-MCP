@@ -91,6 +91,14 @@ def _shape(block: Block, keyword_class: type, base: str) -> tuple[int, object, l
     return position, top[position], head
 
 
+def _solid_one_line(line: str, long: bool) -> bool:
+    """A free-format node list starts after EID,PID even in a long-width deck."""
+    if is_free_format(line):
+        return len(body(line).rstrip(" ,").split(",")) > 2
+    beyond_pid = FieldSlot(0, 40, 160) if long else FieldSlot(0, 16, 64)
+    return bool(read_text(line, beyond_pid).strip())
+
+
 def table_layout(block: Block, keyword_class: type, base: str, long: bool = False,
                  title: str | None = None) -> Layout:
     """Header fields plus a :class:`RowMap` of rows, or :class:`Unsupported`."""
@@ -109,10 +117,9 @@ def table_layout(block: Block, keyword_class: type, base: str, long: bool = Fals
                 fields.append(FieldInfo(column.name, column.kind, slot, "header", column.default))
     row_lines = [i for i, _ in data[len(head_cards):]]
 
-    beyond_pid = FieldSlot(0, 40, 160) if long else FieldSlot(0, 16, 64)
     if type(table).__name__ == "TableCard":
         group = [_columns(table._schema, long)]
-    elif block.name == "*ELEMENT_SOLID" and row_lines and read_text(block.lines[row_lines[0]], beyond_pid).strip():
+    elif block.name == "*ELEMENT_SOLID" and row_lines and _solid_one_line(block.lines[row_lines[0]], long):
         group = [_widen(_SOLID_ONE_LINE) if long else _SOLID_ONE_LINE]  # LS-PrePost one-line solid format
     else:
         conditional = [getattr(sub, "_active_func", None) is not None for sub in table._cards]
@@ -208,13 +215,26 @@ def _self_check(block: Block, keyword_class: type, position: int, head: list, ke
             stray = stray_text(block.lines[index], [(c.offset, c.width) for c in columns], long)
             if stray:
                 raise Unsupported(f"{block.name}: text outside the row fields on line {index} ({stray[:40]!r})")
+    if block.name == "*ELEMENT_SOLID" and long and len(rows.template) == 1:
+        # PyDYNA's legacy single-line parser uses fixed eight-column fields
+        # even with a "+" title. Transcode only the sample, then cross-check
+        # every parsed value against the original long/free tokens below.
+        title = "*ELEMENT_SOLID\n"
+        sample = []
+        for key in picks:
+            values = [read_text(block.lines[info.slot.line], info.slot).strip() for info in rows[key]]
+            if any(len(value) > 8 for value in values):
+                raise Unsupported("Long solid row exceeds PyDYNA's legacy eight-column validation width")
+            sample.append("".join(value.rjust(8) for value in values) + "\n")
+    else:
+        sample = [_fixed(block.lines[i], spans[i]) if i in spans and is_free_format(block.lines[i])
+                  else block.lines[i] for i in lines]
     keyword = keyword_class()
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         try:
             # PyDYNA cannot parse comma rows; the comparison below still reads the rows as written
-            keyword.loads(title + "".join(_fixed(block.lines[i], spans[i]) if i in spans and is_free_format(
-                block.lines[i]) else block.lines[i] for i in lines))
+            keyword.loads(title + "".join(sample))
         except Exception as error:  # PyDYNA raises many exception types on malformed input
             raise Unsupported(f"PyDYNA could not parse a sample of {block.name}: {error}") from error
     frame = keyword._cards[position].table

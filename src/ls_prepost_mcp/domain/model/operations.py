@@ -390,6 +390,8 @@ def _create_set(deck: KeywordDeck, edit: dict) -> Change:
 
     For segment sets a reference node Selector keeps complete faces of the solid
     assembly exterior. A Part boundary shared by two solids remains internal.
+    select.direction filters outward faces. Top-level direction and angle orient
+    every chosen face, including faces whose outward normals point the other way.
     """
     kind = edit["kind"]
     representation = edit.get("representation", "list")
@@ -410,7 +412,14 @@ def _create_set(deck: KeywordDeck, edit: dict) -> Change:
         return change
     if any(key in edit for key in ("ranges", "set_ids")):
         raise FieldError("ranges/set_ids require an explicit compact node-set representation")
-    _target_fields(edit, {"kind", "representation", "sid", "title", "file"})
+    allowed = {"kind", "representation", "sid", "title", "file"}
+    if kind == "segment":
+        allowed.update({"direction", "angle"})
+    _target_fields(edit, allowed)
+    sets.require_assembly_ids(deck)
+    directed = "direction" in edit
+    if "angle" in edit and not directed:
+        raise FieldError("Segment angle needs a direction")
     select = {}
     if "selector" in edit:
         if kind == "segment":
@@ -434,18 +443,29 @@ def _create_set(deck: KeywordDeck, edit: dict) -> Change:
             items = geometry.select_elements(deck, keyword, **select).tolist()
         else:
             raise FieldError(f"Give explicit ids for a {kind} set")
+    if kind == "segment" and "ids" in edit:
+        items = sets.segment_rows(items)
+    if directed:
+        items = geometry.orient_segments(deck, items, edit["direction"], edit.get("angle", 30.0))
     sid, blocks = sets.create_set(deck, kind, items, sid=edit.get("sid"), title=edit.get("title"),
                                   file=_file(deck, edit.get("file")))
     change = deck.changes[-1]
     change.description = f"created {blocks[0].name} sid={sid} with {len(items)} items"
-    if kind == "segment" and "ids" not in edit:
-        check = geometry.check_segment_normals(deck, blocks[0], select.get("direction"), select.get("angle", 30.0),
-                                               parts=select.get("parts"))
+    if kind == "segment":
+        target = edit if directed else select
+        check = geometry.check_segment_normals(deck, blocks[0], target.get("direction"), target.get("angle", 30.0),
+                                               parts=select.get("parts"), require_outward=not directed,
+                                               allow_unowned="ids" in edit and not directed)
         if check["failures"]:
             deck.delete(blocks[0], force=True)
             raise FieldError(f"Segment normal check failed on rows {check['failures'][:10]} of the new set")
-        change.description += (f"; normals checked on {check['sampled']} sampled segments: all outward"
-                               + (f", within {check['max_angle_deg']} deg" if select.get("direction") else ""))
+        if check.get("unowned"):
+            change.description += f"; no unique solid owner for {check['unowned']} sampled faces"
+        if not check["sampled"]:
+            return change
+        side = "requested direction" if directed else "all outward"
+        change.description += (f"; normals checked on {check['sampled']} sampled segments: {side}"
+                               + (f", within {check['max_angle_deg']} deg" if target.get("direction") else ""))
     return change
 
 
