@@ -569,11 +569,18 @@ def _aggregate_products(directory, plan, rows):
     columns = (["part_id", "vz", "status", "written_vz", "edited_file", "line", "edited_sha256", "files_sha256"]
                if velocity else [*IDS, "status", *COLUMNS])
     keys = ["id", *columns, "job_id", "artifact", "sha256", "model_sha256", "plan_sha256"]
+    if plan.get("summary_schema") == 2:
+        keys.append("error")
     plan_hash = _hash(plan)
     summary = [keys]
     for row in rows:
         fields = dict(**row, **row["parameters"], **row.get("values", {}),
                       model_sha256=plan["model_sha256"], plan_sha256=plan_hash)
+        # A recovered failure can contain text from a pre-existing receipt.
+        # Keep spreadsheet programs from evaluating that cell as a formula.
+        error = fields.get("error", "")
+        if error.lstrip().startswith(("=", "+", "-", "@")):
+            fields["error"] = "'" + error
         summary.append([fields.get(k, "") for k in keys])
     artifacts = []
     products = {}
@@ -664,6 +671,7 @@ class RecipeSweepTools:
         plan, raw, nodes, template = _prepare(self, model, cases, backend, recipe, launch_mode)
         root = _owned(self.settings.workspace, self.jobs.root)
         if resume_job_id is None:
+            plan["summary_schema"] = 2
             directory, _ = self.jobs.create("run_sweep", plan)
             if recipe == velocity_sweep.RECIPE:
                 for name, content in raw.items():
@@ -678,6 +686,11 @@ class RecipeSweepTools:
             directory = _owned(root, root / resume_job_id)
         with _exclusive(directory):
             manifest = _read(directory, directory / "job.json")
+            # Keep the exact plan and aggregate bytes for pre-column checkpoints.
+            # A versioned checkpoint must match the supported format, not a user-supplied version.
+            saved = manifest.get("parameters")
+            if resume_job_id is not None and isinstance(saved, dict) and "summary_schema" in saved:
+                plan["summary_schema"] = 2
             _require(manifest.get("action") == "run_sweep" and manifest.get("job_id") == directory.name
                      and _hash(manifest["parameters"]) == _hash(plan), "Sweep inputs or engine changed")
             if recipe == velocity_sweep.RECIPE:
