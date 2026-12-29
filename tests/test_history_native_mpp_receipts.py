@@ -5,6 +5,8 @@ import json
 import subprocess
 from pathlib import Path
 
+from tests.history_columns_evidence import check_history_source
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
 FILE = EVIDENCE / "q05-native-mpp/observations.json"
@@ -37,7 +39,7 @@ def test_q05_evidence_is_bound_to_mpp_scope_and_five_executables():
             assert digest(latest) == "4051317c7bfecdb9d2941702e077afb01faf6cb9a01d5cc6a3e62d0b080a2ae0"
             verified = json.loads(latest.read_bytes())
             assert verified["prior"]["sha256_lf"] == digest(current)
-            assert digest(ROOT / path) == verified["source_identity"][path]
+            check_history_source(path, verified["source_identity"][path])
             assert DATA["modules_sha256_lf"][name] != record["source_identity"][path]
         else:
             assert digest(ROOT / path) == DATA["modules_sha256_lf"][name]

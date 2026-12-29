@@ -7,6 +7,7 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
+from tests.history_columns_evidence import PRIOR, check_history_source
 from tests.history_host_evidence import READER, check_host
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
@@ -42,7 +43,10 @@ def test_five_build_histories_match_each_prior_curve_with_new_processes():
                 "src/ls_prepost_mcp/history_tools.py", "src/ls_prepost_mcp/domain/results/lasso_backend.py",
                 "src/ls_prepost_mcp/server.py",
             }:
-                assert digest(ROOT / name) == signature
+                if name in PRIOR:
+                    check_history_source(name, signature)
+                else:
+                    assert digest(ROOT / name) == signature
     assert len(record["runs"]) == 5
     keys = {"history_job", "database_job", "native_jobs"}
     extra = {"configuration_sha256", "engine_sha256", "process_isolation"}
@@ -170,6 +174,8 @@ def test_single_volume_and_sharded_histories_reconcile_each_owner_and_all_raw_sa
             assert_server_extension(ROOT / name, expected)
         elif name == READER:
             assert digest(ROOT / name) == current_reader
+        elif name in PRIOR:
+            check_history_source(name, expected)
         else:
             assert digest(ROOT / name) == expected
     previous_ids = set()

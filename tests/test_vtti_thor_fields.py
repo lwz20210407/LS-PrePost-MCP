@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 from tests.compact_policy_evidence import assert_compact_direct_extension
+from tests.history_columns_evidence import check_history_source
 from tests.server_policy_evidence import assert_server_extension
 
 BASE = Path(__file__).resolve().parents[1]
@@ -99,6 +100,8 @@ def test_thor_original_family_and_code():
         if rel == "src/ls_prepost_mcp/compact_server.py":
             # The compact field and history requests used direct dispatch.
             assert_compact_direct_extension(BASE / rel, token)
+        elif rel == "src/ls_prepost_mcp/history_tools.py":
+            check_history_source(BASE / rel, token)
         else:
             assert sha(BASE / rel) == token, rel
     assert len(fresh["collections"]) == 4 and fresh["jobs"].keys() == replay["jobs"].keys()

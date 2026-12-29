@@ -1,0 +1,68 @@
+"""Check all archived raw native field tables used in the D81 parser replay."""
+
+import hashlib
+import json
+import subprocess
+from pathlib import Path
+
+from tests.history_columns_evidence import PRIOR, TABLES, check_history_source
+
+ROOT = Path(__file__).resolve().parents[1]
+EV = ROOT / "docs/decisions/evidence"
+DIRECTORY = EV / "q03-serial-tensors"
+
+
+def stamp(p):
+    return hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def encode(rows):
+    payload = (json.dumps(sorted(rows), indent=2) + "\n").encode()
+    return hashlib.sha256(payload).hexdigest()
+
+
+def load():
+    path = DIRECTORY / "columns-d81.json"
+    assert stamp(path) == "6e510a9ebbd1d1006562e12af35e40ff4cb6fb416802373810420586afcbb025"
+    data = json.loads(path.read_bytes())
+    assert data["audit"] == "3c06b0c250660b8d0f0b12f9003fa90e90252727635773d8708b14a394ca1fad"
+    assert data["native_executed"] is False and data["prior"] == stamp(DIRECTORY / "numeric-d80.json")
+    return data
+
+
+def test_replay_uses_the_verified_raw_field_parser():
+    report = load()
+    source = report["source"]
+    assert source["head"] == "76d4aff0815fcca9292c0b0eeda88cc1c5389560"
+    assert source["tree"] == "51ad174a6f1248a015d1743a34d9b63bbb04b678" and source["count"] == 1416
+    assert source["snapshot"] == "61597f3e923a58ab6efbd2334ed4ba0672b389fb6824a7b3b53e0bdc37405ef4"
+    assert report["modules"].keys() == {
+        "native_field_table.py", "native_numbers.py", "native_results.py", "fringe_sampling.py",
+    }
+    check_history_source(TABLES, PRIOR[TABLES])
+    for name, digest in report["modules"].items():
+        path = "src/ls_prepost_mcp/" + name
+        blob = subprocess.check_output(["git", "show", source["head"] + ":" + path], cwd=ROOT)
+        assert hashlib.sha256(blob).hexdigest() == digest == stamp(ROOT / path)
+
+
+def test_replay_covers_every_raw_layer_and_tensor_job_including_ambiguities():
+    report = load()
+    archive = json.loads((EV / "q02-auto-point/host-d68.json").read_bytes())
+    layers = [[r["tensor"], r["rows"], r["sha256"]] for r in archive["records"] if r["tensor"]]
+    assert report["Q02"]["jobs"] == len(layers) == 42
+    assert report["Q02"]["rows"] == sum(row[1] for row in layers) == 2346
+    assert report["Q02"]["raw"] == encode(layers)
+
+    rows, tensors = [], []
+    observations = json.loads((DIRECTORY / "observations-d65.json").read_bytes())
+    for obs in observations["measurements"].values():
+        for batch in obs.get("batches", [obs]):
+            uid = batch["job"] if "batches" in obs else obs["native_job"]
+            rows.append([uid, batch.get("rows", obs["active"]), batch["native_csv_sha256"]])
+            tensors.append([uid, batch["ordered_tensor_f64le_sha256"]])
+    assert len({row[0] for row in [*layers, *rows]}) == 157
+    assert report["Q03"]["jobs"] == len(rows) == 115
+    assert report["Q03"]["rows"] == sum(row[1] for row in rows) == 97958
+    assert report["Q03"]["raw"] == encode(rows)
+    assert report["Q03"]["values"] == encode(tensors)

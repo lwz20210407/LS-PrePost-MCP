@@ -10,6 +10,8 @@ import subprocess
 from functools import lru_cache
 from pathlib import Path
 
+from tests.history_columns_evidence import check_history_source
+
 ROOT = Path(__file__).resolve().parents[1]
 BEFORE = "ac0032ef9c150d93397ac839c71ffc1e3eca97bd"
 AFTER = "bb06f980b681093288a4f177687020adc46d2e6e"
@@ -100,6 +102,8 @@ def assert_current_sampling(path, expected):
 def assert_archive_module(path, expected):
     """Match every module exactly, including both revisions of the four projection files."""
     assert path.resolve(strict=True) == path
+    if path in {PACKAGE / "history_tools.py", PACKAGE / "native_results.py"}:
+        return check_history_source(path, expected)
     if path == PACKAGE / "fringe_sampling.py":
         return assert_current_sampling(path, expected)
     if path.parent == PACKAGE and path.name in MEASURED:
