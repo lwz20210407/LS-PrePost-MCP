@@ -55,3 +55,9 @@
 - 旧入口 `export_keyword`、`checkpoint_gui_session` 和保存入口都拒绝未知参数 `output_dir`。两次合法预览使用零计数和空部件列表，返回 `planned`，未执行保存。
 
 [逐项复核](../../../../tests/test_save_routing_evidence.py)保留每次请求、诊断和原始交换摘要。路径用模型文件名代替。这里验证的是写入前的行为，原生读回另见[编辑后另存与重开](../p11-edited-include/report.md)。
+
+## 两种接口的五版另存与重开
+
+在同一提交上，用 [full 和 compact 分别运行五版](save-schema.json)。10 组有效请求各写出独立的四文件树，在输出目录直接重开 `mainboltaexpl.k`。每次均重读到 1,946 个节点、1,341 个单元和部件 10、20、100。预期计数为零或部件列表为空时，20 组请求逐项返回实际差异并在保存前停止。另有 30 次未知字段请求在创建作业前被拒绝。
+
+[回归测试](../../../../tests/test_p11_model_save_stdio_receipts.py)核对 19 个来源、两份新接口定义、70 个独立作业和 40 份原生进程结果。原始引擎状态保留为 `unverified`。写出后模型发生变化的反例另见[重开差异](../p11-reopen-drift/report.md)。
