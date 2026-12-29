@@ -1,0 +1,780 @@
+{
+  "honeycomb": [
+    {
+      "member": "ls-dyna-model/1.k",
+      "reference": "https://github.com/trailblazingfive/honeycomb-crushing/blob/4cf0fd7e07d19320a2e9023fcc1de8ab66e848cd/ls-dyna-model/1.k",
+      "sha256": "f6f74c9477bc4a0627f13a9f76ac5f156029a1ed65af5dce04e1613ac3651fd9",
+      "size": 2023031
+    },
+    {
+      "member": "ls-dyna-model/d3hsp",
+      "reference": "https://github.com/trailblazingfive/honeycomb-crushing/blob/4cf0fd7e07d19320a2e9023fcc1de8ab66e848cd/ls-dyna-model/d3hsp",
+      "sha256": "2952543643315363b2bde02e006bc093082d8e7ba5427d7b8373f797fb145820",
+      "size": 5001772
+    },
+    {
+      "member": "ls-dyna-model/nodfor",
+      "reference": "https://github.com/trailblazingfive/honeycomb-crushing/blob/4cf0fd7e07d19320a2e9023fcc1de8ab66e848cd/ls-dyna-model/nodfor",
+      "sha256": "ce64a583808fd57248b001449173ab6f79b18115634956e96c629959cba7aa12",
+      "size": 38489779
+    }
+  ],
+  "input_cards": [
+    {
+      "group": false,
+      "member": "share/data/model_01.dyn",
+      "reference": "https://github.com/chptx/piper/blob/7961ab0a207dd857470ff207139ece46a1a54931/share/data/model_01.dyn",
+      "sha256": "21d4a82cbcdfc17347acbdd34a30d750bb11291f4f9a31b5f77cf05a0211a2e8",
+      "size": 9768
+    },
+    {
+      "group": false,
+      "member": "share/data/model_01_separator.dyn",
+      "reference": "https://github.com/chptx/piper/blob/7961ab0a207dd857470ff207139ece46a1a54931/share/data/model_01_separator.dyn",
+      "sha256": "0627caf0afb866234b3ce4fec8853271aad632c9d30f8228351c880d91be2748",
+      "size": 2258
+    },
+    {
+      "group": false,
+      "member": "example/test_project/base_000/LSTC.50thRigidFE.PostFeb28.WithBeltVehicleModelTemplate.k",
+      "reference": "https://github.com/dynapy/dynakit/blob/c2b116dd0ac4245cd420b02eb806459e5dd990c9/example/test_project/base_000/LSTC.50thRigidFE.PostFeb28.WithBeltVehicleModelTemplate.k",
+      "sha256": "5d89a14d2e23b81dc8fb7301bc3cb5c079186331b6b3f3cc38be0e8d50bf41a0",
+      "size": 1134453
+    },
+    {
+      "group": true,
+      "member": "plate/includes/plate_config.k",
+      "reference": "https://github.com/evtodorov/rfsmodels/blob/5847f51ba22bf67fc20233cbe2eb7695cf0b9b89/plate/includes/plate_config.k",
+      "sha256": "d25c80ed81ca7d1109a8e6526b092f8db12be204760538374c06ecd2ea48f6b3",
+      "size": 2788
+    },
+    {
+      "group": false,
+      "member": "INCLUDE_FILES/database_cards_static.key",
+      "reference": "https://lsdyna.synopsys.com/wp-content/uploads/2024/08/bolts001.zip",
+      "sha256": "811384740f48e2076d99b3c16b43adeb3ea5595ba19399d4adb0e81b5c03ad7f",
+      "size": 1748
+    }
+  ],
+  "nodfor_binout_matches": 0,
+  "raw_binout": [
+    {
+      "branches": [
+        "glstat",
+        "matsum",
+        "rbdout",
+        "rcforc",
+        "sleout",
+        "spcforc"
+      ],
+      "member": "test/Format Validation Test/lsdyna/Bolt_B_Explicit/binout0000",
+      "reference": "https://github.com/9AE52/editOpeniGame/blob/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit/binout0000",
+      "sha256": "e2d26faa3c290ae805769528851fbeea4c716509c573542a7c9f885e800b35aa",
+      "size": 9532854,
+      "source": "9AE52/editOpeniGame"
+    },
+    {
+      "branches": [
+        "elout",
+        "swforc"
+      ],
+      "member": "test/Format Validation Test/lsdyna/Bolt_B_Explicit/binout0004",
+      "reference": "https://github.com/9AE52/editOpeniGame/blob/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit/binout0004",
+      "sha256": "8baa24f507fbb3318c1e928d3630a59c6ae12f964cb0a411d3f7160dd17a8b84",
+      "size": 1611187,
+      "source": "9AE52/editOpeniGame"
+    },
+    {
+      "branches": [
+        "nodout"
+      ],
+      "member": "test/Format Validation Test/lsdyna/Bolt_B_Explicit/binout0005",
+      "reference": "https://github.com/9AE52/editOpeniGame/blob/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit/binout0005",
+      "sha256": "8d7190648a73f63e20f47be2fb98c682f72d7d1782e2e6365b96891e4907a7ee",
+      "size": 1664803,
+      "source": "9AE52/editOpeniGame"
+    },
+    {
+      "branches": [
+        "bndout"
+      ],
+      "member": "test/Format Validation Test/lsdyna/Bolt_B_Explicit/binout0007",
+      "reference": "https://github.com/9AE52/editOpeniGame/blob/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit/binout0007",
+      "sha256": "40cd3deefc6629611dbb5979adc53cdf91c277df0445a71e6875ebcdc798b2c2",
+      "size": 1574532,
+      "source": "9AE52/editOpeniGame"
+    },
+    {
+      "blob": "ac3cb6cce0ea488a6aeb2f2d8fd1e695700252ee",
+      "branches": [
+        "nodout"
+      ],
+      "member": "input/T1-F1-C2Z2-Vf52-M0-SL0_results/binout",
+      "reference": "https://github.com/DIKol1/PP_DISK/blob/1ab9ac307a16cbba630d8e80be26e77c47dfa621/input/T1-F1-C2Z2-Vf52-M0-SL0_results/binout",
+      "sha256": "7b7e8837bda19258ad03ba5c38377b37df8892de3e8ccde556dbc913f4f7c84c",
+      "size": 10550886,
+      "source": "DIKol1/PP_DISK"
+    },
+    {
+      "blob": "cbe082712ef9e61a7782d4a46fcd6b9744140e9e",
+      "branches": [
+        "nodout"
+      ],
+      "member": "input/T1-F1-C2Z2-Vf52-M0-SL1_results/binout",
+      "reference": "https://github.com/DIKol1/PP_DISK/blob/1ab9ac307a16cbba630d8e80be26e77c47dfa621/input/T1-F1-C2Z2-Vf52-M0-SL1_results/binout",
+      "sha256": "a4ae83bad4547e9b99153467b39b7575d6081f61e1a78657dea5d13701ad611e",
+      "size": 8578686,
+      "source": "DIKol1/PP_DISK"
+    },
+    {
+      "blob": "ab4507f6ef7f1b2a96454ee6fcd7bbff52329cc6",
+      "branches": [
+        "nodout"
+      ],
+      "member": "input/T1-F1-C2Z2-Vf64-M0-SL0_results/binout",
+      "reference": "https://github.com/DIKol1/PP_DISK/blob/1ab9ac307a16cbba630d8e80be26e77c47dfa621/input/T1-F1-C2Z2-Vf64-M0-SL0_results/binout",
+      "sha256": "782d30785129213ce558c8b4dd9b273f00cbedad20906a697a1bd695888408a3",
+      "size": 10501581,
+      "source": "DIKol1/PP_DISK"
+    },
+    {
+      "blob": "83224a17f8cb26936789612eeae61630841a5319",
+      "branches": [
+        "nodout"
+      ],
+      "member": "input/T1-F1-C2Z2-Vf64-M0-SL1_results/binout",
+      "reference": "https://github.com/DIKol1/PP_DISK/blob/1ab9ac307a16cbba630d8e80be26e77c47dfa621/input/T1-F1-C2Z2-Vf64-M0-SL1_results/binout",
+      "sha256": "2f5f71148f50f16e125fe75320a1b0ca34aa705d8baf681064b643de4144e268",
+      "size": 9121041,
+      "source": "DIKol1/PP_DISK"
+    },
+    {
+      "blob": "176d7da414c146e3c9983dc02e1046ca491bc576",
+      "branches": [
+        "nodout"
+      ],
+      "member": "input/T1-F2-01-Vf52-M0-SL0_results/binout",
+      "reference": "https://github.com/DIKol1/PP_DISK/blob/1ab9ac307a16cbba630d8e80be26e77c47dfa621/input/T1-F2-01-Vf52-M0-SL0_results/binout",
+      "sha256": "907732bf13a25bf36ee6398fb41c6c984c527a4f467688477b9f5d9756f7e1ea",
+      "size": 10501581,
+      "source": "DIKol1/PP_DISK"
+    },
+    {
+      "blob": "d48b9ad8309b10dbb038fc23ba92381fe51b7255",
+      "branches": [
+        "nodout"
+      ],
+      "member": "input/T1-F2-01-Vf52-M0-SL1_results/binout",
+      "reference": "https://github.com/DIKol1/PP_DISK/blob/1ab9ac307a16cbba630d8e80be26e77c47dfa621/input/T1-F2-01-Vf52-M0-SL1_results/binout",
+      "sha256": "f714cece31c748a87c8fbdfc1da3a15f0ae8c16d0a4e95d1e4eb160134debd22",
+      "size": 11043936,
+      "source": "DIKol1/PP_DISK"
+    },
+    {
+      "blob": "99ca6c5682d84543e1419298b37b53364be7ad4f",
+      "branches": [
+        "nodout"
+      ],
+      "member": "input/T1-F2-01-Vf64-M0-SL0_results/binout",
+      "reference": "https://github.com/DIKol1/PP_DISK/blob/1ab9ac307a16cbba630d8e80be26e77c47dfa621/input/T1-F2-01-Vf64-M0-SL0_results/binout",
+      "sha256": "2d36a2da782dd54a5b285ef9fc2c22fc3ab887cfb6015f6a4f431c40ad18f047",
+      "size": 10304361,
+      "source": "DIKol1/PP_DISK"
+    },
+    {
+      "blob": "0f1f0790ddd11e9631d79bf78530e8a9ebf57b0b",
+      "branches": [
+        "nodout"
+      ],
+      "member": "input/T1-F2-01-Vf64-M0-SL1_results/binout",
+      "reference": "https://github.com/DIKol1/PP_DISK/blob/1ab9ac307a16cbba630d8e80be26e77c47dfa621/input/T1-F2-01-Vf64-M0-SL1_results/binout",
+      "sha256": "17f001ea6973f244092d65c31ace0a7df9868f73f152e311062c42fb74d3bfd8",
+      "size": 10402971,
+      "source": "DIKol1/PP_DISK"
+    },
+    {
+      "blob": "7891c9561e1d12162ab732844c608a20a1359394",
+      "branches": [
+        "nodout",
+        "rcforc",
+        "secforc"
+      ],
+      "member": "ring_T1-F1-C2Z2-Vf52-M0-SL0/binout",
+      "reference": "https://github.com/DIKol1/PP_DISK/blob/1ab9ac307a16cbba630d8e80be26e77c47dfa621/ring_T1-F1-C2Z2-Vf52-M0-SL0/binout",
+      "sha256": "ff4fa8b774a5e60ec63fee057d951ddca4034520e9dae2d038669c1591a55e93",
+      "size": 312653,
+      "source": "DIKol1/PP_DISK"
+    },
+    {
+      "blob": "fb91aa19d4b301d7c7ba0c640d7e10b947b507e3",
+      "branches": [
+        "nodout",
+        "rcforc",
+        "secforc"
+      ],
+      "member": "ring_T1-F1-C2Z2-Vf52-M0-SL1/binout",
+      "reference": "https://github.com/DIKol1/PP_DISK/blob/1ab9ac307a16cbba630d8e80be26e77c47dfa621/ring_T1-F1-C2Z2-Vf52-M0-SL1/binout",
+      "sha256": "fc7ec52270b3e798e87ee2bc3066325abac52909418a3e0c393bee0053d8254f",
+      "size": 309642,
+      "source": "DIKol1/PP_DISK"
+    },
+    {
+      "blob": "2b3722605e9ca822ef7c3c42a1d47681355d0c9b",
+      "branches": [
+        "nodout",
+        "rcforc",
+        "secforc"
+      ],
+      "member": "ring_T1-F1-C2Z2-Vf64-M0-SL0/binout",
+      "reference": "https://github.com/DIKol1/PP_DISK/blob/1ab9ac307a16cbba630d8e80be26e77c47dfa621/ring_T1-F1-C2Z2-Vf64-M0-SL0/binout",
+      "sha256": "079627dbc8f84d36327d1ff000b143b524db6eb77f7e121d26579e93bfb77a99",
+      "size": 312653,
+      "source": "DIKol1/PP_DISK"
+    },
+    {
+      "blob": "4ac81b5e55d32a4f1e222476ca492849b37a7971",
+      "branches": [
+        "nodout",
+        "rcforc",
+        "secforc"
+      ],
+      "member": "ring_T1-F1-C2Z2-Vf64-M0-SL1/binout",
+      "reference": "https://github.com/DIKol1/PP_DISK/blob/1ab9ac307a16cbba630d8e80be26e77c47dfa621/ring_T1-F1-C2Z2-Vf64-M0-SL1/binout",
+      "sha256": "62bc874551b8617083b428e7fbf9ccc7ecab6717843aa7c85db966e789000377",
+      "size": 309642,
+      "source": "DIKol1/PP_DISK"
+    },
+    {
+      "blob": "e990b16323bb492d9305480e322d2defce429f6f",
+      "branches": [
+        "nodout",
+        "rcforc",
+        "secforc"
+      ],
+      "member": "ring_T1-F2-01-Vf52-M0-SL0/binout",
+      "reference": "https://github.com/DIKol1/PP_DISK/blob/1ab9ac307a16cbba630d8e80be26e77c47dfa621/ring_T1-F2-01-Vf52-M0-SL0/binout",
+      "sha256": "a8c6a82dd62ae1cf36061829000a05dc9a9096f1b95f91a40e910901a78f5dce",
+      "size": 309642,
+      "source": "DIKol1/PP_DISK"
+    },
+    {
+      "blob": "caed94f0fa46dec752f327b8e004807a528635ef",
+      "branches": [
+        "nodout",
+        "rcforc",
+        "secforc"
+      ],
+      "member": "ring_T1-F2-01-Vf52-M0-SL1/binout",
+      "reference": "https://github.com/DIKol1/PP_DISK/blob/1ab9ac307a16cbba630d8e80be26e77c47dfa621/ring_T1-F2-01-Vf52-M0-SL1/binout",
+      "sha256": "5b1b9bebbb8b1e78b41b4ddfaf1c5ac20fa3d1b31ce84ea8731f6a7c327c56ab",
+      "size": 309642,
+      "source": "DIKol1/PP_DISK"
+    },
+    {
+      "blob": "84f9ee46c2c17e09511d2bfcc8741936a2fdccda",
+      "branches": [
+        "nodout",
+        "rcforc",
+        "secforc"
+      ],
+      "member": "ring_T1-F2-01-Vf64-M0-SL0/binout",
+      "reference": "https://github.com/DIKol1/PP_DISK/blob/1ab9ac307a16cbba630d8e80be26e77c47dfa621/ring_T1-F2-01-Vf64-M0-SL0/binout",
+      "sha256": "7c2f74a2cb6cb9e92d90a238a33bf4b0a44b43f7b8454e5f118e3ebc6f17ec24",
+      "size": 315664,
+      "source": "DIKol1/PP_DISK"
+    },
+    {
+      "blob": "fce3a1c0e8608112607f92d9434e12ebb3346e37",
+      "branches": [
+        "nodout",
+        "rcforc",
+        "secforc"
+      ],
+      "member": "ring_T1-F2-01-Vf64-M0-SL1/binout",
+      "reference": "https://github.com/DIKol1/PP_DISK/blob/1ab9ac307a16cbba630d8e80be26e77c47dfa621/ring_T1-F2-01-Vf64-M0-SL1/binout",
+      "sha256": "610e5447a617e7eaca505de5b4d468ac3678c1583ebc8210eb5cf160d0e33081",
+      "size": 312653,
+      "source": "DIKol1/PP_DISK"
+    },
+    {
+      "branches": [
+        "bndout",
+        "glstat",
+        "matsum",
+        "rbdout",
+        "rcforc",
+        "sleout",
+        "spcforc"
+      ],
+      "crc32": 3990087143,
+      "member": "V01-XX/V01-01/binout",
+      "reference": "https://doi.org/10.5281/zenodo.18400421",
+      "sha256": "bd61adee2b9ed07d6ed18cc192f9c7cf0234e0786aafe4d1be999d0a29523387",
+      "size": 104315871,
+      "source": "Data4Collar"
+    },
+    {
+      "branches": [
+        "nodout"
+      ],
+      "crc32": 3915972198,
+      "member": "FEMU_Taylor/03_mat_CS_artificial/binout",
+      "reference": "https://doi.org/10.5281/zenodo.18598355",
+      "sha256": "8b5e1cdb718580746ef528fade3116b60705c6dabb1aab8a29f85ee64ec5d464",
+      "size": 2183483,
+      "source": "FEMU Taylor"
+    },
+    {
+      "branches": [
+        "nodout"
+      ],
+      "crc32": 606946225,
+      "member": "FEMU_Taylor/04_mat_JC_artificial/binout",
+      "reference": "https://doi.org/10.5281/zenodo.18598355",
+      "sha256": "c03e6cd8161442022ada38d116d77825fd3f9012f56fd3bf3893717e62813bba",
+      "size": 1606463,
+      "source": "FEMU Taylor"
+    },
+    {
+      "branches": [
+        "nodout"
+      ],
+      "crc32": 363295248,
+      "member": "FEMU_Taylor/11_mat_CS_real/binout",
+      "reference": "https://doi.org/10.5281/zenodo.18598355",
+      "sha256": "025eb1b300f8fe2200eea1e0587b407d7cd36aa19fef5511ef43c6878c8dc17b",
+      "size": 348103,
+      "source": "FEMU Taylor"
+    },
+    {
+      "branches": [
+        "nodout"
+      ],
+      "crc32": 3355170112,
+      "member": "FEMU_Taylor/12_mat_CS_real_GA_misfit/binout",
+      "reference": "https://doi.org/10.5281/zenodo.18598355",
+      "sha256": "919d45f432a2c54911e805bd3dcce472db391a8060206606d534f6f9e307d1ed",
+      "size": 3259283,
+      "source": "FEMU Taylor"
+    },
+    {
+      "branches": [
+        "nodout"
+      ],
+      "crc32": 2659304252,
+      "member": "FEMU_Taylor/21_mat_JC_real/binout",
+      "reference": "https://doi.org/10.5281/zenodo.18598355",
+      "sha256": "893a9e2d56b8010570ac970aa54b1afc74e0c4e85344cb5bff43f36e62e34ad2",
+      "size": 1401083,
+      "source": "FEMU Taylor"
+    },
+    {
+      "blob": "5689fc22b09c464067f050ace065b04960d3b82d",
+      "branches": [
+        "swforc"
+      ],
+      "member": "binout0001",
+      "reference": "https://github.com/PallavME/binout-extraction-lassodyna/blob/f419f2541d6e5a046807bb8230c7b1c57fc3b427/binout0001",
+      "sha256": "1543233fc0583289f3e3ec74bc48e322a92e5bf0d36c027034351c2dd995e547",
+      "size": 1498336,
+      "source": "PallavME/binout-extraction-lassodyna"
+    },
+    {
+      "blob": "c37948de93f4d47978a38900589df665a601e42c",
+      "branches": [
+        "jntforc"
+      ],
+      "member": "binout0002",
+      "reference": "https://github.com/PallavME/binout-extraction-lassodyna/blob/f419f2541d6e5a046807bb8230c7b1c57fc3b427/binout0002",
+      "sha256": "b2e4d79ab170afd08cd4d7b9a320dbab34c2e64166a3d8005bdb64794a270057",
+      "size": 7761915,
+      "source": "PallavME/binout-extraction-lassodyna"
+    },
+    {
+      "blob": "9cf8f9b8cd796306500a38118e2352127efc0102",
+      "branches": [
+        "jntforc"
+      ],
+      "member": "binout0003",
+      "reference": "https://github.com/PallavME/binout-extraction-lassodyna/blob/f419f2541d6e5a046807bb8230c7b1c57fc3b427/binout0003",
+      "sha256": "e9fa6e751501606fde83d1762eaf1700075363a7db3969f8b83e5b8c67baad95",
+      "size": 6273,
+      "source": "PallavME/binout-extraction-lassodyna"
+    },
+    {
+      "blob": "a3bb57431c890683dc644384fc2aa0a56447726f",
+      "branches": [
+        "deforc"
+      ],
+      "member": "binout0005",
+      "reference": "https://github.com/PallavME/binout-extraction-lassodyna/blob/f419f2541d6e5a046807bb8230c7b1c57fc3b427/binout0005",
+      "sha256": "3c43c50f666fc4528ee810c1f72cee685c24da6f9f0f01f54cb3f5e30b2e204f",
+      "size": 1412613,
+      "source": "PallavME/binout-extraction-lassodyna"
+    },
+    {
+      "blob": "66b681ab184a12f44490dfeb7fa36e3adb8de392",
+      "branches": [
+        "jntforc"
+      ],
+      "member": "binout0006",
+      "reference": "https://github.com/PallavME/binout-extraction-lassodyna/blob/f419f2541d6e5a046807bb8230c7b1c57fc3b427/binout0006",
+      "sha256": "540697f6c48578dc93142b4351f7308ec37e378a8f7ee1394bf72f552047098e",
+      "size": 4597773,
+      "source": "PallavME/binout-extraction-lassodyna"
+    },
+    {
+      "blob": "c2f04debd2bbd76ee65674898fe748f5017707d1",
+      "branches": [
+        "abstat"
+      ],
+      "member": "binout0010",
+      "reference": "https://github.com/PallavME/binout-extraction-lassodyna/blob/f419f2541d6e5a046807bb8230c7b1c57fc3b427/binout0010",
+      "sha256": "d1d0889208670193bcff1ce2249f07bd0e804f1ae42029af196056e233d620e7",
+      "size": 1643098,
+      "source": "PallavME/binout-extraction-lassodyna"
+    },
+    {
+      "blob": "aa266a1240a4557db1f89cedad05b38957ea8e68",
+      "branches": [
+        "elout",
+        "eloutdet"
+      ],
+      "member": "data/hat/HAT.binout0000",
+      "reference": "https://github.com/Renumics/mesh2vec/blob/4b4b95ea465ea33a853728947fb34d374f5181e9/data/hat/HAT.binout0000",
+      "sha256": "17eb2af0f88d13351954101d3befe0c336db8ffd3bd0dd18db33f3200c1e4903",
+      "size": 892610,
+      "source": "Renumics/mesh2vec"
+    },
+    {
+      "branches": [
+        "elout",
+        "eloutdet",
+        "glstat",
+        "jntforc",
+        "matsum",
+        "nodout",
+        "rbdout",
+        "rcforc",
+        "sleout"
+      ],
+      "crc32": 957216673,
+      "member": "2022_hello_world/Kroell_1971/dyna/50F_4.3/binout0000",
+      "reference": "https://doi.org/10.5281/zenodo.7780499",
+      "sha256": "c46e116424fc59114bcf8590f194927257874c6f84f27c07c871125cc3543e05",
+      "size": 66609005,
+      "source": "VIVA+"
+    },
+    {
+      "branches": [
+        "disbout",
+        "elout"
+      ],
+      "crc32": 1762959945,
+      "member": "2022_hello_world/Kroell_1971/dyna/50F_4.3/binout0005",
+      "reference": "https://doi.org/10.5281/zenodo.7780499",
+      "sha256": "a5c888302f45030a886e735f1a51db921ac16b0fa3395f3f9fec96f50c39849a",
+      "size": 2373298,
+      "source": "VIVA+"
+    },
+    {
+      "branches": [
+        "deforc"
+      ],
+      "crc32": 3361774589,
+      "member": "2022_hello_world/Kroell_1971/dyna/50F_4.3/binout0012",
+      "reference": "https://doi.org/10.5281/zenodo.7780499",
+      "sha256": "51ca5a7c5f07d58259b5492570455ff1dd348fab29aa7f3c25636edbbcc695ed",
+      "size": 844171,
+      "source": "VIVA+"
+    },
+    {
+      "branches": [
+        "jntforc"
+      ],
+      "crc32": 175919977,
+      "member": "2022_hello_world/Kroell_1971/dyna/50F_4.3/binout0031",
+      "reference": "https://doi.org/10.5281/zenodo.7780499",
+      "sha256": "7c4082ff41dd4fe804a4304a334bfc47c61f04e72153270c2fa032cb298da0cd",
+      "size": 1834111,
+      "source": "VIVA+"
+    },
+    {
+      "branches": [
+        "elout",
+        "eloutdet"
+      ],
+      "crc32": 367785199,
+      "member": "2022_hello_world/Viano_1989/dyna/50F/Abdomen_LS/binout0008",
+      "reference": "https://doi.org/10.5281/zenodo.7780499",
+      "sha256": "c90f5db7df7f939094de1d814140f19622444b190e9b629dd3e22bf65758b18d",
+      "size": 30226648,
+      "source": "VIVA+"
+    },
+    {
+      "branches": [
+        "glstat",
+        "jntforc",
+        "matsum",
+        "nodout",
+        "rcforc",
+        "rwforc",
+        "sleout"
+      ],
+      "crc32": 3470416638,
+      "member": "T2_Injury_Risk/TL5CMB2_last/Hyrbid-III/results/binout0000",
+      "reference": "https://doi.org/10.15787/VTT1/D9UA9N",
+      "sha256": "8fc910ea637fc4dd795047769fe2a51f7f5ef873cd5e69cd7a65f0bdbc0000e0",
+      "size": 60142219,
+      "source": "VTTI"
+    },
+    {
+      "branches": [
+        "jntforc",
+        "sbtout"
+      ],
+      "crc32": 829471649,
+      "member": "T2_Injury_Risk/TL5CMB2_last/Hyrbid-III/results/binout0001",
+      "reference": "https://doi.org/10.15787/VTT1/D9UA9N",
+      "sha256": "12cfbc53e934735bd826558b68211af4de4715ed24b2eec6e891b422d720a2f2",
+      "size": 28798760,
+      "source": "VTTI"
+    },
+    {
+      "branches": [
+        "deforc",
+        "elout",
+        "secforc"
+      ],
+      "crc32": 162849129,
+      "member": "T2_Injury_Risk/TL5CMB2_last/Hyrbid-III/results/binout0003",
+      "reference": "https://doi.org/10.15787/VTT1/D9UA9N",
+      "sha256": "c75cc0733272a2f7d02e9d5d4e350816b4c5ac83f2d93bf34a1761c1601c644a",
+      "size": 9255242,
+      "source": "VTTI"
+    },
+    {
+      "branches": [
+        "jntforc"
+      ],
+      "crc32": 1549829140,
+      "member": "T2_Injury_Risk/TL5CMB2_last/Hyrbid-III/results/binout0025",
+      "reference": "https://doi.org/10.15787/VTT1/D9UA9N",
+      "sha256": "1fa378c0cfc38fd3cad84e63f77c4b068b8dfb68230f9d5093843465d64d7ac9",
+      "size": 926881,
+      "source": "VTTI"
+    },
+    {
+      "branches": [
+        "glstat",
+        "jntforc",
+        "matsum",
+        "nodout",
+        "rcforc",
+        "rwforc",
+        "sleout"
+      ],
+      "crc32": 1964034081,
+      "member": "T2_Injury_Risk/TL5CMB2_last/THOR/results/binout0000",
+      "reference": "https://doi.org/10.15787/VTT1/D9UA9N",
+      "sha256": "6f455df509efe79eaca290828c02e1a8c16c0fc434be2960f25a54825454ad71",
+      "size": 117474815,
+      "source": "VTTI"
+    },
+    {
+      "branches": [
+        "sbtout"
+      ],
+      "crc32": 3017520774,
+      "member": "T2_Injury_Risk/TL5CMB2_last/THOR/results/binout0001",
+      "reference": "https://doi.org/10.15787/VTT1/D9UA9N",
+      "sha256": "2b13dd0f802829d59a6a4d7db5c628924735fb52b54af5a5539a43a43ac70859",
+      "size": 47157186,
+      "source": "VTTI"
+    },
+    {
+      "branches": [
+        "elout"
+      ],
+      "crc32": 714561135,
+      "member": "T2_Injury_Risk/TL5CMB2_last/THOR/results/binout0002",
+      "reference": "https://doi.org/10.15787/VTT1/D9UA9N",
+      "sha256": "63d18b763742bb14790a0302737d70f27d61b29ba9b6a623ece82ee156153b16",
+      "size": 9147787,
+      "source": "VTTI"
+    },
+    {
+      "branches": [
+        "deforc"
+      ],
+      "crc32": 1463303810,
+      "member": "T2_Injury_Risk/TL5CMB2_last/THOR/results/binout0003",
+      "reference": "https://doi.org/10.15787/VTT1/D9UA9N",
+      "sha256": "f82c380f51943cbfbc52fe9eeb04df09f767ea37d637227f5c6a564d68505e5c",
+      "size": 395483,
+      "source": "VTTI"
+    },
+    {
+      "branches": [
+        "jntforc"
+      ],
+      "crc32": 1789320175,
+      "member": "T2_Injury_Risk/TL5CMB2_last/THOR/results/binout0009",
+      "reference": "https://doi.org/10.15787/VTT1/D9UA9N",
+      "sha256": "6f4869d97f8f88fa61a5ee48ca2d10f8c43d87e4da8e3e1ac8e017ab408d883a",
+      "size": 1821803,
+      "source": "VTTI"
+    },
+    {
+      "branches": [
+        "glstat",
+        "icvout",
+        "matsum"
+      ],
+      "member": "tests/heart/assets/post/main/binout",
+      "reference": "https://github.com/ansys/pyansys-heart/blob/24a476c3a4b5348b1ac92365c9a8c7564a45c79d/tests/heart/assets/post/main/binout",
+      "sha256": "e13cd17038c44532f6e48e51078d0724db38ef0476a63ad6ffc0f96e4d559595",
+      "size": 668177,
+      "source": "ansys/pyansys-heart"
+    },
+    {
+      "blob": "e49edcae4669b6f9ae5ba2f81c798ccd59a1aa66",
+      "branches": [
+        "glstat",
+        "matsum",
+        "rcforc",
+        "secforc",
+        "sleout",
+        "spcforc",
+        "sprforc"
+      ],
+      "member": "qd/cae/dyna_cpp/dyna/binout/lsda/binout",
+      "reference": "https://github.com/qd-cae/qd-cae-python/blob/805e19645c2acaf8725194a0803e2e86fda7201d/qd/cae/dyna_cpp/dyna/binout/lsda/binout",
+      "sha256": "fe94935c05b605b50eed8f12b432d1fe5c2540fc9278945cf58702482dd12643",
+      "size": 35301745,
+      "source": "qd-cae/qd-cae-python"
+    },
+    {
+      "blob": "fbdf3e6d66815cfea5affab0e76b4e2f931104bc",
+      "branches": [
+        "swforc"
+      ],
+      "member": "qd/cae/dyna_cpp/dyna/binout/lsda/binout0001",
+      "reference": "https://github.com/qd-cae/qd-cae-python/blob/805e19645c2acaf8725194a0803e2e86fda7201d/qd/cae/dyna_cpp/dyna/binout/lsda/binout0001",
+      "sha256": "1e60426ea8007170e75abf0d79a9017ea536155c03c2819a6347f295e6979da3",
+      "size": 544776,
+      "source": "qd-cae/qd-cae-python"
+    },
+    {
+      "blob": "fbdf3e6d66815cfea5affab0e76b4e2f931104bc",
+      "branches": [
+        "swforc"
+      ],
+      "member": "test/binout",
+      "reference": "https://github.com/qd-cae/qd-cae-python/blob/805e19645c2acaf8725194a0803e2e86fda7201d/test/binout",
+      "sha256": "1e60426ea8007170e75abf0d79a9017ea536155c03c2819a6347f295e6979da3",
+      "size": 544776,
+      "source": "qd-cae/qd-cae-python"
+    },
+    {
+      "blob": "1230a993be585ec2caafd7cf25439b6189dac5f2",
+      "branches": [
+        "elout",
+        "glstat",
+        "matsum",
+        "ncforc",
+        "nodout"
+      ],
+      "member": "LS-DYNA-sample/binout",
+      "reference": "https://github.com/saudbinayed/binout/blob/345d6997514059baf0c4e1f0608dafef9c43ee7d/LS-DYNA-sample/binout",
+      "sha256": "bc0ab3a6e7eb088b150e111333611be13a5fca3cf7b433401de5c4fd508ad9d5",
+      "size": 81205008,
+      "source": "saudbinayed/binout"
+    },
+    {
+      "blob": "4e1a4482b18a1c223e2f15fe5733a8ce814b0669",
+      "branches": [
+        "glstat",
+        "matsum",
+        "rcforc",
+        "spcforc",
+        "tprint"
+      ],
+      "member": "tests/data/lsdyna/pladebuk/binout",
+      "reference": "https://github.com/vsk1729/crashmetrics/blob/5c14960351a0c9242c85e3662afbb2405a27c3a8/tests/data/lsdyna/pladebuk/binout",
+      "sha256": "68621cb180fe04cffcc5dcbe1dd7f6d04b9fcb82ac3eeff61edd38e030123993",
+      "size": 827147,
+      "source": "vsk1729/crashmetrics"
+    }
+  ],
+  "viva_controls": [
+    {
+      "crc32": 2012420150,
+      "member": "2022_hello_world/Compigne-2004-Shoulder-side-impact/dyna/1-5_50F/run.key",
+      "sha256": "e4d614bfe2c9966fecbc5766e0e453e40b1d67956cf5c518d1a66703c0875fe5",
+      "size": 3701
+    },
+    {
+      "crc32": 3196259269,
+      "member": "2022_hello_world/vivaplus/model/common/vivaplus-92-output-settings.k",
+      "sha256": "a40d5c36271e8ca0066303d1499114f83d4a551d3d807bc4b4029acab88f898f",
+      "size": 2397
+    },
+    {
+      "crc32": 3268423838,
+      "member": "2022_hello_world/Viano_2001-Back-impact/dyna/T1-4.4-m-s_50F/run.key",
+      "sha256": "99a434fdf2cfef409bf1b3f25ae2202763dcf152c0d38cba871efc7740c3a018",
+      "size": 4029
+    },
+    {
+      "crc32": 3274828900,
+      "member": "2022_hello_world/vivaplus/model/recommended_control_cards/vivaplus-recommended-control-cards.k",
+      "sha256": "436d89cb43cfe6a7e532d464be1b7bfae3d7007e02ea86e2d072f8bd96323a16",
+      "size": 3818
+    },
+    {
+      "crc32": 3334965358,
+      "member": "2022_hello_world/Kroell_1971/dyna/_env/99_VIVA_OpenHBM_LGPL_F50_Control_20160912.key",
+      "sha256": "7b1f01eebb08be24dfc32c64cea8138276f6e2517e7599a16754d75e19b16682",
+      "size": 4636
+    },
+    {
+      "crc32": 4102037828,
+      "member": "2022_hello_world/Kroell_1971/dyna/50F_4.3/run.key",
+      "sha256": "6dcfcd3078905056caddc295500dfa0c202a5f9dc761b64e8fbbcc824b141a4a",
+      "size": 3948
+    },
+    {
+      "crc32": 652541104,
+      "member": "2022_hello_world/Hardy_2001_Bar_impact/dyna/Bar_6.3ms_50F/run.key",
+      "sha256": "63f545751ccde936b9a4f687ac2de7c6d90917df59047ece67ab446fcefcc1db",
+      "size": 1232
+    },
+    {
+      "crc32": 795762655,
+      "member": "2022_hello_world/Viano_1989/dyna/50F/Abdomen_LS/run.key",
+      "sha256": "08f7dbfc393a647aef429a76976f11c8e7a4660060af2c7513e2d47c919e1eed",
+      "size": 6191
+    },
+    {
+      "crc32": 835916658,
+      "member": "2022_hello_world/Forman_2015-Back-impact/dyna/1.5_50F/run.key",
+      "sha256": "a9456d8b2ab6d492df5ad23899e427eac38133019fe965e32f6667198165fa4e",
+      "size": 4039
+    }
+  ],
+  "viva_index": {
+    "archive": "2022_hello_world.zip",
+    "binout_members": 153,
+    "tail_sha256": "561dbd54b26eb40aa49eca4bb52e0e0a33cffec7cb87b3ebf6e4633079d9a1b9",
+    "tail_start": 7834548541,
+    "zip_bytes": 7835072829
+  },
+  "vtti_control": {
+    "crc32": 4122580127,
+    "member": "T2_Injury_Risk/Manitoba_1st/Hybrid-III/Control.k",
+    "reference": "https://doi.org/10.15787/VTT1/D9UA9N",
+    "sha256": "b419e71e603a2a581590b705d1dc0ff7fcba6dcef2cd0af1308a358abeb7619b",
+    "size": 5903
+  }
+}
