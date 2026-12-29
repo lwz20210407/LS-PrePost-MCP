@@ -23,7 +23,8 @@ ROUTING_REPLAY = ROOT / "docs/decisions/evidence/a10-contact-routing"
 DISCOVERY = ROOT / "docs/decisions/evidence/a10-contact-discovery"
 ATTRIBUTED = DISCOVERY.parent / "a10-attributed-search"
 BOUNDARY = DISCOVERY.parent / "a10-boundary-sets"
-EVIDENCE = BOUNDARY.parent / "a10-api-identifiers"
+API_REPLAY = BOUNDARY.parent / "a10-api-identifiers"
+EVIDENCE = API_REPLAY.parent / "a10-recipe-validation"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
 DECK = "src/ls_prepost_mcp/domain/model/deck.py"
 MATERIALS = "src/ls_prepost_mcp/domain/model/materials.py"
@@ -179,7 +180,7 @@ def test_boundary_and_set_replay_preserves_all_frozen_results_and_source_binding
 
 def test_api_ranking_refresh_keeps_all_public_top_three_rows_including_misses():
     old = _check_replay_files(BOUNDARY, "40a2be03459b16c77500a7d0a2b30301c5dbb596ad56ea1e6a8a83c94d21654f")
-    new = _check_replay_files(EVIDENCE, "d0373046d3f901edba2e72b6ab65d1162daa4eaef3d843eb3a1f176a735f2e2e")
+    new = _check_replay_files(API_REPLAY, "d0373046d3f901edba2e72b6ab65d1162daa4eaef3d843eb3a1f176a735f2e2e")
     assert new["actual_git_revision"] == "5e3412a86e86a682b83b30334c798104d2e32ad5"
     assert old["sets"] == new["sets"] and new["index"]["visibility"] == {"public": 68385}
     assert sum(s["run"]["queries"] for s in new["sets"].values()) == 98
@@ -198,6 +199,29 @@ def test_api_ranking_refresh_keeps_all_public_top_three_rows_including_misses():
     assert [(a["path"], b["path"]) for a, b in cases if a != b] == [
         ("tests/test_a10_current_replay_evidence.py", "tests/test_a10_current_replay_evidence.py")
     ]
+
+
+def test_recipe_validation_rebuild_preserves_each_public_query_answer_and_score():
+    old = _check_replay_files(API_REPLAY, "d0373046d3f901edba2e72b6ab65d1162daa4eaef3d843eb3a1f176a735f2e2e")
+    new = _check_replay_files(EVIDENCE, "235c70965f812b84fde52df536ab08811b8456590708644e74458c5655e0e4c0")
+    assert new["actual_git_revision"] == "a6dde2a55e0040b92b77af25596cbc47468134ff"
+    assert new["index"]["build"]["actual_git_revision"] == new["actual_git_revision"]
+    assert old["sets"] == new["sets"] and sum(row["run"]["queries"] for row in new["sets"].values()) == 98
+    assert old["runner_source_identity"] == new["runner_source_identity"]
+    assert old["index"]["visibility"] == new["index"]["visibility"] == {"public": 68385}
+    assert old["index"]["sha256"] != new["index"]["sha256"]
+    assert new["index"]["sha256"] == "e32e1d966acba1710b2ed5a00c53a677fa53ba403fc6204bc0f72e0a3e665465"
+    affected = {"src/ls_prepost_mcp/automation/recipes.py", "src/ls_prepost_mcp/domain/model/persist.py"}
+    for first, second, count, changes in (
+        (old["product_source_identity"], new["product_source_identity"], 33, affected),
+        (old["index"]["build"]["input_source_identity"], new["index"]["build"]["input_source_identity"], 93, affected),
+        (old["test_source_identity"], new["test_source_identity"], len(old["test_source_identity"]),
+         {"tests/test_a10_current_replay_evidence.py"}),
+    ):
+        previous, current = ({r["path"]: r for r in rows} for rows in (first, second))
+        assert len(previous) == len(current) == len(first) == len(second) == count
+        assert previous.keys() == current.keys()
+        assert {path for path in previous if previous[path] != current[path]} == changes
 
 
 def _assert_runner_and_recipe_changes(previous, current):
