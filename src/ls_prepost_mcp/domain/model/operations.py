@@ -453,7 +453,7 @@ MESH_OPS = {"detach_shells", "smooth_shells", "transform_nodes", "copy_elements"
             "merge_duplicate_nodes", "delete_elements", "reverse_elements", "unify_shell_normals", "clean_coordinates",
             "quantize_coordinates"}
 PROPERTY_OPS = {"add_material": "material", "add_eos": "eos", "add_section": "section", "add_hourglass": "hourglass"}
-PROPERTY_INSERT_PREFIXES = ("*MAT_", "*EOS_", "*SECTION_")
+PROPERTY_INSERT_PREFIXES = ("*MAT_", "*EOS_", "*SECTION_", "*HOURGLASS")
 _UNITS_ERROR = "Declare the unit system of the values (units); nothing is converted"
 SUMMARY_OPS = MESH_OPS | set(PROPERTY_OPS) | {"add_boundary", "set_control", "add_part", "set_part", "add_contact",
                                              "add_joint"}

@@ -115,7 +115,7 @@ class PostTools(CurveTargetTools):
         from .domain.results.family import reading_family
 
         units = parameters.get("units", "")
-        if not isinstance(units, str) or not units.strip() or len(units) > 100:
+        if not isinstance(units, str) or not units.strip() or len(units) > 100 or not units.isprintable():
             raise ValueError("Explicit unit-system label required")
         directory, manifest = self.jobs.create(action, parameters)
         result_family = action in {"inspect_result_validity", "extract_d3plot_field", "extract_d3plot_stress"}

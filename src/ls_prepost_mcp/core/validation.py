@@ -19,7 +19,7 @@ def numbers(values, length: int, name: str, positive: bool = False) -> list[floa
 
 
 def unit_label(units: str) -> str:
-    if not isinstance(units, str) or not units.strip() or len(units) > 100:
+    if not isinstance(units, str) or not units.strip() or len(units) > 100 or not units.isprintable():
         raise ValueError("An explicit unit-system label is required; no units are inferred")
     return units.strip()
 
