@@ -12,6 +12,7 @@ from types import SimpleNamespace
 from uuid import UUID
 
 import pytest
+from recording_replay_identity import compare_generation
 
 from ls_prepost_mcp.automation.recipes import load_recipe, validate_parameters
 from ls_prepost_mcp.config import Settings
@@ -116,7 +117,7 @@ def test_products_match_the_real_capture_commit(observed):
 
 @BOTH
 @pytest.mark.parametrize("profile", ["full", "compact"])
-def test_original_raw_suffix_produces_the_exact_recipe_template_review_and_l2(observed, profile, tmp_path, monkeypatch):
+def test_original_raw_suffix_recreates_the_recipe_template_and_review_with_new_l2(observed, profile, tmp_path, monkeypatch):
     service = Service(Settings(tmp_path))
     sid = observed["capture"]["session"]
     folder = service._session_manager().directory(sid)
@@ -143,9 +144,8 @@ def test_original_raw_suffix_produces_the_exact_recipe_template_review_and_l2(ob
     assert not data["executed"] and data["review_sha256"] == expected["review"]
     assert data["removed_view_lines"] == [1, 2] and data["unverified_lines"] == [7]
     assert data["replay_status"] == "unverified" and result["warnings"]
-    files = {Path(row["path"]).name: sha(Path(row["path"]).read_bytes()) for row in result["artifacts"]}
-    assert len(files) == 5 and files == expected["artifacts"]
-    assert files["test_recording_l2.py"] == PREVIOUS["artifacts"]["test_recording_l2.py"]
+    compare_generation(result, expected["artifacts"])
+    assert expected["artifacts"]["test_recording_l2.py"] == PREVIOUS["artifacts"]["test_recording_l2.py"]
     spec, template, _, _ = load_recipe(data["recipe"], review_sha256=expected["review"])
     assert template.endswith("genselect clear\r\n")
     for trial in observed["trials"]:

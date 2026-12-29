@@ -10,6 +10,7 @@ from types import SimpleNamespace
 from uuid import UUID
 
 import pytest
+from recording_replay_identity import compare_generation
 
 from ls_prepost_mcp.automation.recipes import load_recipe, validate_parameters
 from ls_prepost_mcp.config import Settings
@@ -136,7 +137,7 @@ def test_preserve_missing_zoom_and_obscured_labels_as_failed_runs():
 
 @BOTH
 @pytest.mark.parametrize("profile", ["full", "compact"])
-def test_exact_gui_recording_recreates_template_review_and_generated_test(observed_run, profile, tmp_path, monkeypatch):
+def test_exact_gui_recording_recreates_template_and_review_with_new_l2(observed_run, profile, tmp_path, monkeypatch):
     original = observed_run["conversions"][profile]
     fixed = UUID(hex=original["job"])
     monkeypatch.setattr("ls_prepost_mcp.jobs.uuid", SimpleNamespace(uuid4=lambda: fixed))
@@ -144,13 +145,11 @@ def test_exact_gui_recording_recreates_template_review_and_generated_test(observ
     result = Service(Settings(tmp_path)).record_to_recipe("native.cfile", file_type="d3plot", expected_counts=COUNTS)
     data = result["data"]
     assert not data["executed"] and data["replay_status"] == "unverified" and result["warnings"]
-    assert data["removed_view_lines"] == [] and data["unverified_lines"] == [1, 4, 5, 8]
+    assert data["removed_view_lines"] == [] and data["unverified_lines"] == [8]
     assert data["parameters"] == {"state": 52, "fringe": 1} and data["bindings"] == observed_run["bindings"]
     assert data["outputs"] == [dict(name="a07bolt.png", kind="png")]
     assert data["review_sha256"] == original["review"]
-    files = {Path(a["path"]).name: sha(Path(a["path"]).read_bytes()) for a in result["artifacts"]}
-    assert len(files) == 5 and files == original["files"]
-    assert files["test_recording_l2.py"] == "88b4936689e2d4fa0d3c67dee8260aae3c574c052a5b8d9b1bed7a744942e12b"
+    compare_generation(result, original["files"], recognized_views=(1, 4, 5))
     spec, template, _, _ = load_recipe(data["recipe"], review_sha256=original["review"])
     assert sha(template.encode()) == observed_run["template"]
     assert spec.input_kind == "d3plot" and spec.expected_counts == COUNTS and spec.requires_model
