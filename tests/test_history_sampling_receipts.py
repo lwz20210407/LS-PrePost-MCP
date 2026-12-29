@@ -6,6 +6,7 @@ import re
 from tests.history_columns_evidence import D81, FIELD_TABLE, TABLES, check_field_reader
 from tests.history_host_evidence import ROOT, digest
 from tests.nonfield_reader_evidence import BINOUT, assert_binout_source
+from tests.results_help_evidence import check_entry_source
 
 D3 = ROOT / "docs/decisions/evidence/q05-d3plot-histories"
 MPP = D3.parent / "q05-native-mpp"
@@ -31,7 +32,7 @@ def replay(folder, checksum, job_ids):
         elif filename in {TABLES, FIELD_TABLE}:
             check_field_reader(SOURCE, filename, sha)
         else:
-            assert digest(ROOT / filename) == sha, filename
+            check_entry_source(ROOT / filename, sha)
     assert data["groups"].keys() == previous["groups"].keys()
     for key, group in data["groups"].items():
         prior = previous["groups"][key]

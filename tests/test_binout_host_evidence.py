@@ -16,6 +16,7 @@ from tests.nonfield_reader_evidence import (
     assert_binout_source,
     assert_nonfield_reader,
 )
+from tests.results_help_evidence import check_entry_source
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
@@ -55,7 +56,7 @@ def test_database_host_calls_cover_the_verified_samples_and_preserve_native_refu
         elif file == BINOUT:
             assert_binout_source(ROOT / file, token)
         else:
-            assert digest(ROOT / file) == token, file
+            check_entry_source(ROOT / file, token)
 
     expected, archived, native = {}, set(), {}
     for i, group in enumerate(old["runs"]):

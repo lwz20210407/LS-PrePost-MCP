@@ -9,6 +9,7 @@ from pathlib import Path
 from tests.history_columns_evidence import PRIOR, check_history_source
 from tests.history_host_evidence import READER, check_host
 from tests.nonfield_reader_evidence import BINOUT, assert_binout_source
+from tests.results_help_evidence import check_entry_source
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
@@ -173,7 +174,7 @@ def test_rechecked_histories_and_counterexamples_after_physical_reader_change():
         elif name in PRIOR:
             check_history_source(name, expected)
         else:
-            assert digest(ROOT / name) == expected
+            check_entry_source(ROOT / name, expected)
     for a, b in zip(old["runs"], new["runs"], strict=True):
         assert dict(a, requests=b["requests"]) == b
         for left, right in zip(a["requests"], b["requests"], strict=True):

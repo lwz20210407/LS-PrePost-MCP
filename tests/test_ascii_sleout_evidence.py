@@ -2,6 +2,7 @@
 import hashlib
 from pathlib import Path
 
+from tests.results_help_evidence import checked_source
 from tools.current_ascii_evidence import read_current_ascii_evidence, read_historical_ascii_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,7 +24,7 @@ def test_sleout_capture_matches_current_product_and_verifier_lf_sources():
         for identity in evidence[group]:
             path = identity["path"]
             assert not Path(path).is_absolute() and ".." not in Path(path).parts
-            current = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+            current = checked_source(ROOT / path)
             assert hashlib.sha256(current).hexdigest() == identity["sha256_lf"], path
             assert len(identity["git_blob_id"]) == 40
 

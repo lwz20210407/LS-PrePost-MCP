@@ -2,6 +2,7 @@
 import hashlib
 from pathlib import Path
 
+from tests.results_help_evidence import checked_source
 from tools.current_ascii_evidence import read_current_ascii_evidence, read_historical_ascii_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,7 +19,7 @@ def test_spcforc_product_test_and_support_sources_match_recorded_lf():
         for identity in evidence[group]:
             path = identity["path"]
             assert not Path(path).is_absolute() and ".." not in Path(path).parts
-            raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+            raw = checked_source(ROOT / path)
             assert hashlib.sha256(raw).hexdigest() == identity["sha256_lf"], path
             assert len(identity["git_blob_id"]) == 40
 

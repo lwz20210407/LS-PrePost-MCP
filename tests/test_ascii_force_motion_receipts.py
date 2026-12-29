@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 from tests.compact_policy_evidence import assert_compact_direct_extension
+from tests.results_help_evidence import check_entry_source
 from tests.server_policy_evidence import assert_server_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,7 +27,7 @@ def test_honeycomb_originals_both_profiles_and_all_csv_rows():
     assert data["license"] == "CC BY-NC-SA 4.0" and data["source_revision"] == "4cf0fd7e07d19320a2e9023fcc1de8ab66e848cd"
     assert len(data["source_identity"]) == 7
     for filename, record in data["source_identity"].items():
-        assert digest(ROOT / filename) == record["sha256_lf"]
+        check_entry_source(ROOT / filename, record["sha256_lf"])
     assert {name: source["size"] for name, source in data["source"].items()} == {"nodfor": 38489779, "rbdout": 123063}
     groups = data["nodfor"]
     assert groups["groups"] == [6, 7, 5] and groups["member_counts"] == [314, 314, 3]
@@ -111,7 +112,7 @@ def test_honeycomb_current_stdio_routing_keeps_every_real_row_and_column():
             # test_ascii_force_motion_stdio requests direct execution.
             assert_compact_direct_extension(ROOT / name, token["sha256_lf"])
         else:
-            assert digest(ROOT / name) == token["sha256_lf"]
+            check_entry_source(ROOT / name, token["sha256_lf"])
     assert fresh["profiles"].keys() == measured["profiles"].keys()
     for profile, results in fresh["profiles"].items():
         for row, previous in zip(results, measured["profiles"][profile], strict=True):

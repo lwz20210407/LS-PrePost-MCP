@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 from tests.compact_policy_evidence import assert_compact_direct_extension
+from tests.results_help_evidence import check_entry_source
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "docs/decisions/evidence/q07-public-force"
@@ -145,7 +146,7 @@ def test_alias_argument_guard_preserves_all_real_force_samples_and_filters():
             raw = subprocess.check_output(["git", "show", fresh["tree"] + ":" + name], cwd=ROOT)
             assert hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest() == expected
         else:
-            assert digest(ROOT / name) == expected
+            check_entry_source(ROOT / name, expected)
     assert fresh["matched_csv_files"] == 120
     ids = set()
     for name in ("observations.json", "host-d33.json", "host-d34.json", "host-d56.json", "host-d62.json"):
@@ -189,7 +190,7 @@ def test_native_command_change_preserves_the_two_profile_force_inputs_and_all_ex
         if name == "src/ls_prepost_mcp/compact_server.py":
             assert_compact_direct_extension(ROOT / name, expected)
         else:
-            assert digest(ROOT / name) == expected
+            check_entry_source(ROOT / name, expected)
     _assert_fresh_exports(fresh, latest, ("host-d68.json",))
 
 
@@ -212,7 +213,7 @@ def test_new_compact_route_replays_both_profiles_on_all_five_real_inputs():
     assert before.keys() == after.keys()
     assert {key for key in before if before[key] != after[key]} == {"src/ls_prepost_mcp/compact_server.py"}
     for name, expected in after.items():
-        assert digest(ROOT / name) == expected
+        check_entry_source(ROOT / name, expected)
     _assert_fresh_exports(previous, latest, ("host-d68.json", "host-d69r.json"))
 
 

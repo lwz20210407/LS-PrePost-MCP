@@ -6,6 +6,7 @@ from pathlib import Path
 
 from tests.history_columns_evidence import check_history_source
 from tests.native_numeric_evidence import PINS, assert_energy_comparison_source
+from tests.results_help_evidence import check_entry_source
 
 ROOT = Path(__file__).resolve().parents[1]
 READER = "src/ls_prepost_mcp/domain/results/lasso_backend.py"
@@ -90,4 +91,4 @@ def assert_nonfield_module(path, expected):
     elif path == ROOT / "src/ls_prepost_mcp/native_results.py":
         check_history_source(path, expected)
     else:
-        assert hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == expected, path
+        check_entry_source(path, expected)

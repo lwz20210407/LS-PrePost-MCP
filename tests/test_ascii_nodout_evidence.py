@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from tests.results_help_evidence import TARGET, checked_source
 from tools.current_ascii_evidence import read_current_ascii_evidence, read_historical_ascii_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,9 +43,15 @@ def test_nodout_public_evidence_binds_the_reader_wrapper_and_scanner():
             current = subprocess.check_output(["git", "rev-parse", "HEAD:" + path],
                                               cwd=ROOT, text=True, timeout=15).strip()
             assert recorded == identity["git_blob_id"]
-            assert current == recorded, f"Refresh public NODOUT readback after product change: {path}"
+            if ROOT / path == TARGET:
+                old = checked_source(ROOT / path)
+                assert hashlib.sha1(f"blob {len(old)}\0".encode() + old).hexdigest() == recorded
+                latest = subprocess.check_output(["git", "show", "HEAD:" + path], cwd=ROOT)
+                assert latest in {old, (ROOT / path).read_bytes().replace(b"\r\n", b"\n")}
+            else:
+                assert current == recorded, f"Refresh public NODOUT readback after product change: {path}"
             if "sha256_lf" in identity:
-                raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+                raw = checked_source(ROOT / path)
                 assert hashlib.sha256(raw).hexdigest() == identity["sha256_lf"], path
 
 

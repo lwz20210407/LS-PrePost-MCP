@@ -9,6 +9,7 @@ from pathlib import Path
 
 from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.nonfield_reader_evidence import BINOUT, assert_binout_source, assert_nonfield_module
+from tests.results_help_evidence import check_entry_source
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
@@ -135,7 +136,7 @@ def test_current_server_and_reader_match_all_registered_native_samples():
         elif file == BINOUT:
             assert_binout_source(ROOT / file, token)
         else:
-            assert checksum(ROOT / file) == token, file
+            check_entry_source(ROOT / file, token)
     assert_nonfield_module(ROOT / "src/ls_prepost_mcp/domain/results/lasso_backend.py", current["reader_sha256_lf"])
     original = json.loads(PREVIOUS.read_bytes())
     jobs = {i for row in REFERENCE["clean_replays"] for i in (row["job_id"], *row["reader_jobs"].values())}
