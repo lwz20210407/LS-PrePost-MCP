@@ -6,6 +6,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.save_schema_evidence import assert_save_schema_extension
+
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
 PREVIOUS = EV / "g03-feature-angle-edit/observations.json"
@@ -182,7 +184,10 @@ def test_set_inventory_change_replays_same_picks_and_preserves_all_previous_jobs
         "src/ls_prepost_mcp/domain/model/operations.py"]
     latest = json.loads((EV / "g03-property-validation-edit/observations.json").read_bytes())
     for name in modules:
-        assert lf(ROOT / name) == latest["modules_sha256_lf"][name]
+        if name == "src/ls_prepost_mcp/model_target_tools.py":
+            assert_save_schema_extension(ROOT / name, latest["modules_sha256_lf"][name])
+        else:
+            assert lf(ROOT / name) == latest["modules_sha256_lf"][name]
     history = {uid for path in (PREVIOUS, IDENTITY, EDIT, old_file) for row in json.loads(path.read_bytes())["cases"]
                for run in row["runs"].values() for uid in run.get("jobs", {}).values()}
     assert len(history) == 160
@@ -602,7 +607,10 @@ def test_part_scoped_queries_and_edits_bind_fresh_selections_and_checked_modules
         "src/ls_prepost_mcp/model_target_tools.py",
     ]
     for name, token in sources.items():
-        assert lf(ROOT / name) == token
+        if name == "src/ls_prepost_mcp/model_target_tools.py":
+            assert_save_schema_extension(ROOT / name, token)
+        else:
+            assert lf(ROOT / name) == token
     for row, prior_row in zip(current["cases"], latest["cases"], strict=True):
         assert row == dict(prior_row, runs=row["runs"])
         for profile, run in row["runs"].items():

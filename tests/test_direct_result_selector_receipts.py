@@ -6,6 +6,8 @@ import re
 from itertools import product
 from pathlib import Path
 
+from tests.save_schema_evidence import assert_save_schema_extension
+
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
 BASE = EV / "g03-feature-predicate/direct.json"
@@ -163,7 +165,10 @@ def test_selector_handoff_binds_readers_and_real_stdio_methods():
         "src/ls_prepost_mcp/model_target_tools.py",
     }
     for name, token in sources.items():
-        assert digest(ROOT / name) == token
+        if name == "src/ls_prepost_mcp/model_target_tools.py":
+            assert_save_schema_extension(ROOT / name, token)
+        else:
+            assert digest(ROOT / name) == token
     same, fresh = _compare_handoffs(latest, observed)
     assert same == renewed and len(history | jobs | preceding | renewed | fresh) == 368
 

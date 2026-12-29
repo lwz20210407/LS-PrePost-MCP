@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 
+from tests.p06_p09_replay import check_after_d72
 from tests.preprocess_entry_replay import _sources
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,7 +58,7 @@ def test_original_omission_and_driver_failure_remain_explicit():
     current = json.loads(FILE.with_name("property-fields.json").read_bytes())
     _sources(current["context"]["git_head"], current["modules_sha256_lf"])
     for name, token in current["modules_sha256_lf"].items():
-        assert digest(ROOT / name) == token
+        check_after_d72(name, token)
     assert not re.search(r'(?<!\w)[A-Za-z]:[\\/]|\\\\|/Users/|/home/|/tmp/|@', json.dumps(DATA))
     for key in ("entity_id", "coordinates", "body_ids", "part_ids", "material_ids", "path", "elements", "nodes"):
         assert f'"{key}":' not in json.dumps(DATA)

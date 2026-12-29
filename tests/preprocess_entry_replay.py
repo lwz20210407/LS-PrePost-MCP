@@ -6,6 +6,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.p06_p09_replay import check_after_d72
+
 ROOT = Path(__file__).resolve().parents[1]
 HEAD = "e2d2d955d80acf9cccbd96d9871aa30ef209c9cc"
 TREE = "576dbf519536ddabd1978c8104509c5c2a1095e9"
@@ -292,7 +294,7 @@ def _typed_contact_replay(path, previous, first, second):
     assert [n for n, v in current.items() if v != files[n]] == ["src/ls_prepost_mcp/model_target_tools.py"]
     _sources(properties["head"], current)
     for name, token in current.items():
-        assert _digest((ROOT / name).read_bytes()) == token
+        check_after_d72(name, token)
     _check_calls(latest, fresh, "runs", False, "manifest_sha256", "response_sha256")
 
 
@@ -396,7 +398,7 @@ def _check_argument_replay(path, baseline, previous, original):
     assert [k for k in bound if bound[k] != files[k]] == ["src/ls_prepost_mcp/model_target_tools.py"]
     _sources(properties["head"], files)
     for name, value in files.items():
-        assert _digest((ROOT / name).read_bytes()) == value, name
+        check_after_d72(name, value)
     _compare_load_profiles(properties, fresh, [original, previous, baseline, current, latest, candidate, fresh])
 
 

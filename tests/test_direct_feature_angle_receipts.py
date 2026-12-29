@@ -6,6 +6,8 @@ import re
 import subprocess
 from itertools import product
 
+from tests.save_schema_evidence import assert_save_schema_extension
+
 from tests.g03_part_scope_checks import (
     CURRENT,
     FEATURE,
@@ -176,7 +178,10 @@ def test_typed_predicates_are_bound_to_the_checked_shell_implementation():
         "src/ls_prepost_mcp/model_target_tools.py",
     }
     for name, token in refreshed["sources"].items():
-        assert digest(ROOT / name) == token
+        if name == "src/ls_prepost_mcp/model_target_tools.py":
+            assert_save_schema_extension(ROOT / name, token)
+        else:
+            assert digest(ROOT / name) == token
 
 
 def test_each_typed_call_reproduces_prior_and_same_source_plans_without_injected_ids():

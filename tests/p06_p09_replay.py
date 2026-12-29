@@ -4,6 +4,8 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from tests.save_schema_evidence import assert_save_schema_extension
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
 HERE = EVIDENCE / "p06-p09-entry-scope"
@@ -119,7 +121,15 @@ def check_after_d69r(path, measured):
     if delta:
         assert measured == delta["before"] != delta["after"], path
         measured = delta["after"]
-    assert digest((ROOT / path).read_bytes()) == measured, path
+    check_after_d72(path, measured)
+
+
+def check_after_d72(path, measured):
+    """Contact, audit, load and selection receipts predate the save_model parameter schema."""
+    if path == "src/ls_prepost_mcp/model_target_tools.py":
+        assert_save_schema_extension(ROOT / path, measured)
+    else:
+        assert digest((ROOT / path).read_bytes()) == measured, path
 
 
 def check_after_d62(path, measured):

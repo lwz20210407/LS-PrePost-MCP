@@ -20,6 +20,7 @@ from tests.p06_p09_replay import (
     check_after_d68,
     check_after_d69,
     check_after_d69r,
+    check_after_d72,
     digest,
     property_fields,
     reference_validation,
@@ -193,7 +194,7 @@ def test_card_edit_routes_and_contact_readback(before, load, tag):
         elif tag == "D69r":
             check_after_d69r(path, value)
         else:
-            assert digest((ROOT / path).read_bytes()) == value
+            check_after_d72(path, value)
     for group, name in [("flat", "p09-coverage-audit/quality-replay.json"),
                         ("nested", "p09-nested-check/replay-d55.json")]:
         records = json.loads((EVIDENCE / name).read_bytes())

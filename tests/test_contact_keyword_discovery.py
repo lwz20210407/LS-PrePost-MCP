@@ -12,6 +12,7 @@ from examples.workflows.engineering_request import call, connect
 from examples.workflows.fixture_roundtrip import fixture
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.service import Service
+from tests.p06_p09_replay import check_after_d72
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
@@ -135,7 +136,7 @@ def test_registered_contact_recipes_bind_the_measured_keyword_sources():
     assert D69["log"] == digest(b"") and fixed["log_bytes"] == 18839
     assert len({fixed["log"], D69["log"], D69R["log"], ACTIVE["log"]}) == 4
     for path, token in ACTIVE["route_lf"].items():
-        assert digest((ROOT / path).read_bytes()) == token, path
+        check_after_d72(path, token)
     for path, token in ACTIVE["pins_lf"].items():
         assert digest((ROOT / "src/ls_prepost_mcp" / path).read_bytes()) == token, path
     assert CURRENT["provenance"] == DATA["provenance"] and CURRENT["protected"] == DATA["protected"]
