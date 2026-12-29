@@ -8,9 +8,9 @@
 |---|---:|---:|---:|---:|---:|---:|
 | M1 | 29 | 16 | 11 | 2 | 0 | 27/29（93.1%） |
 | M2 | 37 | 9 | 23 | 5 | 0 | 32/37（86.5%） |
-| M3 | 47 | 0 | 36 | 9 | 2 | 36/47（76.6%） |
+| M3 | 47 | 0 | 40 | 5 | 2 | 40/47（85.1%） |
 | M4 | 8 | 0 | 7 | 1 | 0 | 7/8（87.5%） |
-| 整体 | 121 | 25 | 77 | 17 | 2 | 102/121（84.3%） |
+| 整体 | 121 | 25 | 81 | 13 | 2 | 106/121（87.6%） |
 
 ## 独立评审与开发自测
 
@@ -105,10 +105,10 @@
 
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
-| A10.1 | 可检索命令手册、Scripting API、关键字字段、用户指南章节、配方、KNOWN_ISSUES 六类 | [证据齐备](../a10-external-coverage/report.md) | [第六轮复核](../v05-review-round6/report.md)后重验外置索引。两种入口均命中六类来源，逐条核对定位。20 个定向探针各有 19 个在前三命中，get_data 的目标页排第七。 |
+| A10.1 | 可检索命令手册、Scripting API、关键字字段、用户指南章节、配方、KNOWN_ISSUES 六类 | [证据齐备](../a10-external-coverage/report.md) | [第六轮复核](../v05-review-round6/report.md)后重验外置索引。两种入口均命中六类来源，逐条核对定位。早期 20 个定向探针有 19 个在前三命中，get_data 的目标页排第七。[当前外部索引](../a10-external-material/evidence.json)恢复 25 个公开接口示例后，两种入口均逐项核对 20 个目标，全部进入前三。保留早期未命中，外部探针与公开题库分开统计。 |
 | A10.2 | 每条结果带来源、版本、证据等级（文档记载 / 有源码实例 / 本机验证） | [证据齐备](../a10-reference-review/report.md) | 逐条核对 264 条结果，区分命令目录、源码示例与本机验证。内容摘要只标识文本。 |
 | A10.3 | 私有资料索引放在仓库外，由环境变量指定路径 | [证据齐备](../a10-reference-review/report.md) | 用 LSPP_KNOWLEDGE_INDEX 指定仓外 SQLite，未授权默认隐藏私有条目。移入仓库的私有索引在读取时拒绝。 |
-| A10.4 | 20 条典型查询的命中率评测（前 3 条结果含正确答案的比例）记录在案 | [证据齐备](../a10-attributed-search/summary.md) | 相同历史 20 题在当前公开库前三命中 18 题。属于已用于调试的题集，未作为独立留出集。 |
+| A10.4 | 20 条典型查询的命中率评测（前 3 条结果含正确答案的比例）记录在案 | [证据齐备](../a10-material-visibility/summary.md) | 相同历史 20 题在公开库前三命中 18 题，属于已用于调试的题集。补回六个脚本调用示例后，[逐条复核](../../../../tests/test_a10_material_visibility.py)四组 98 题。相对[前次完整重放](../a10-segment-validation/summary.md)，结果顺序与命中情况不变。保留 264 处分值变化，另核对示例和已知问题的来源变化。 |
 
 ## M2 后处理任务包
 
@@ -160,8 +160,8 @@
 |---|---|---|---|
 | Q06.1 | GLSTAT、MATSUM、RCFORC、SECFORC、NODOUT、ELOUT、SLEOUT、NODFOR、SPCFORC、RBDOUT、NCFORC、DEFORC 各一个用例 | [证据齐备](../q06-database-index/report.md) | 十二库逐一核对原件和用户请求。十库有 4.14 原生结果作对照，NODFOR 和 RBDOUT 使用蜂窝压溃原始 ASCII，在两种 MCP 配置下逐值核验。 |
 | Q06.2 | 按名称指定分量（不用 UI 编号）；返回单位与原始列名 | [证据齐备](../../../../tests/test_results_target_tools.py) | 按分量名请求并逐项核验原始列名、声明单位、实体编号和导出表头。 |
-| Q06.3 | MPP 分片 binout 合并后与单机结果一致（corpus:mpp_binout） | [部分证据](../q06-profile-binout/report.md) | 已核验公开四分片读取，仍缺 corpus:mpp_binout 同工况单机求解原件供等价比对。 |
-| Q06.4 | LSPP 与 LASSO 结果一致（容差内） | [部分证据](../q06-native-binout-refresh/recheck-56.md) | 五版核对 193 条曲线的 155,245 个样点。[D84 复读](../q06-native-binout-refresh/numbers-d84.md)保留 51 份成功与 24 份 ID 类型无法核实的拒绝，后者涉及 4.10.11 至 4.13 的 RCFORC、ELOUT、SPCFORC。 |
+| Q06.3 | MPP 分片 binout 合并后与单机结果一致（corpus:mpp_binout） | [部分证据](../q06-profile-binout/report.md) | 已核验公开四分片读取，仍缺 corpus:mpp_binout 同工况单机求解原件供等价比对。[求解来源核对](../q06-native-binout-refresh/bolt-pair-source.md)确认这组 Bolt B 输出来自 8 个 MPP 进程。官方压缩包只有输入文件。 |
+| Q06.4 | LSPP 与 LASSO 结果一致（容差内） | [部分证据](../q06-native-binout-refresh/recheck-56.md) | 五版核对 193 条曲线的 155,245 个样点。[D84 复读](../q06-native-binout-refresh/numbers-d84.md)保留 51 份成功与 24 份 ID 类型无法核实的拒绝，后者涉及 4.10.11 至 4.13 的 RCFORC、ELOUT、SPCFORC。[后续分项复测](../q06-native-binout-refresh/elout-xy-d94.md)已逐条对上 24 份拒绝，核对 212,000 个样点。其他库另有[独立对照](../q06-registered-replay/report.md)，[冲孔翻边刚体](../q06-native-binout-refresh/rbdout-xy-d100.md)在五版各核对 10,001 个全局 Y 位移值，保留两次表头校验失败。已检查[53 个公开 binout 成员](../q06-native-binout-refresh/nodfor-sources-d100.md)，仍缺 NODFOR 的同等核验。 |
 
 ### Q07 曲线运算
 
@@ -199,7 +199,7 @@
 
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
-| G01.1 | 标准视图、缩放、平移、绕轴旋转、fit、居中到 Selector、命名视图保存 / 恢复 | [部分证据](../g01-native-views/report.md) | 4.13 双入口在原生会话内保存、改变并恢复命名视图，恢复图逐像素一致。仍缺多类选择居中与透视适配的完整验证。 |
+| G01.1 | 标准视图、缩放、平移、绕轴旋转、fit、居中到 Selector、命名视图保存 / 恢复 | [部分证据](../g01-native-views/report.md) | 4.13 双入口在原生会话内保存、改变并恢复命名视图，恢复图逐像素一致。仍缺多类选择居中与透视适配的完整验证。[新一轮命名视图](../g01-native-views/after-fit.json)复测通过。五版[批处理取景](../g01/coverage.md)已核对覆盖完整部件的选区和两个透视视向。4.14 透视图模型区空白，保留图片并报告未验证。 |
 | G01.2 | 同一视图参数两次出图像素一致 | [证据齐备](../g01/coverage.md) | 五版各自重复相同视图参数时整幅图逐像素相同，4.13 另有改变参数的差异对照。 |
 
 ### G04 实体识别 Identify
@@ -235,7 +235,7 @@
 
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
-| P03.1 | 常用材料族 MAT_001/003/015/020/024/098 及 EOS 至少各一个配方，字段名来自关键字定义 | [部分证据](../p03-binding-replay/report.md) | 通过 find_recipe 显式启用候选，解析 6 种材料、2 种 EOS 和 1 个装配配方。重算全部引用与字段定义，五版保存重开及导出核对通过。候选仍标 L1。 [第五轮复核](../v05-review-round5/report.md)仍有缺口。 |
+| P03.1 | 常用材料族 MAT_001/003/015/020/024/098 及 EOS 至少各一个配方，字段名来自关键字定义 | [证据齐备](../p03-field-sources/report.md) | 两种 MCP 入口均可通过 `find_recipe(include_candidates=true)` 获取六个材料配方、两个 EOS 配方和一个装配配方。逐列核对 119 个参数和 16 个编号或标题，保留 7 个枚举赋值失败反例。[连续编辑的九份输出](../p02-p03-material-routing/native-d74.md)与此前五版原生重开的输入逐字节一致。配方仍为 L1 候选。 |
 | P03.2 | Part 关联修改后引用检查通过，原生重开后 Part Data 读回一致 | [证据齐备](../p03-binding-replay/part-data-d72.md) | 4.13 的 Part Data 两行共 24 格与预期相同，保留一条指针告警。[五版重开及导出](../p02-p03-material-routing/native-d74.md)与面板使用相同模型字节。双入口另核对[重复 PID 拒绝与接触属性保留](../p02-p03-material-routing/stdio-d74.md)。 |
 | P03.3 | 单位制由调用者声明；缺少单位时拒绝生成需要单位的默认值 | [证据齐备](../p02-p03-material-routing/stdio-d74.md) | [两种入口原有的 68 次请求](../p03-stdio-units/report.md)覆盖材料、状态方程、截面和沙漏控制。复测结构化及原文插入的单位拒绝，MAT_098 未填可选字段，区分保存原文与[原生导出时补入的数值](../p02-p03-material-routing/native-d74.md)。 |
 
@@ -243,10 +243,10 @@
 
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
-| P04.1 | 节点 / 单元 / Part / Segment 集合可由 Selector（ID、Part、盒、球、平面、外表面）生成 | [部分证据](../p04-026-surface-sets/report.md) | 保留 026 上六类选择的实验，待核对非节点集和装配选择范围。 [第六轮复核](../v05-review-round6/report.md)。 |
-| P04.2 | 集合成员与 Selector 独立计算结果逐 ID 一致 | [部分证据](../p04-026-surface-sets/report.md) | 原样本逐 ID 一致。需复核长格式写读宽度和变换后的成员编号。 [第六轮复核](../v05-review-round6/report.md)。 |
+| P04.1 | 节点 / 单元 / Part / Segment 集合可由 Selector（ID、Part、盒、球、平面、外表面）生成 | [证据齐备](../p04-long-selectors/report.md) | 通过 full、compact 两种入口使用 ID、部件、盒、球、平面和外表面选区，写出节点、壳、实体、部件和 Segment 集合，覆盖两种长格式。另见[公开 026 模型](../p04-026-surface-sets/report.md)和[多实例装配](../p04-assembly-sets/report.md)。 |
+| P04.2 | 集合成员与 Selector 独立计算结果逐 ID 一致 | [证据齐备](../p04-long-selectors/report.md) | 从原始固定列坐标和连接独立计算七组选区，逐 ID 对比查询和写出成员，另核对 Segment 的角点顺序。[装配节点](../p04-assembly-nodes/report.md)和[装配非节点集](../p04-assembly-sets/report.md)按平移和旋转后的实例编号复查。原生内部集合槽位未检查，导出顺序见 P04.4。 |
 | P04.3 | Segment 法向与指定方向一致（随机抽 20 个 segment 核对） | [证据齐备](../p05-boundary-readback/stdio-d74.md) | 双入口各用三种方式选取 25 个面，指定负 Z，每组随机抽 20 个面独立求叉积。零向量、方向超出角度容差与重复角点均被拒绝。另见[正 Z 抽样](../p04-026-surface-sets/report.md)。 |
-| P04.4 | 保存重开后集合 ID、成员、顺序保持 | [部分证据](../p04-ordered-node-snapshot/report.md) | 显式 LIST 保存重开保持用户指定顺序。ADD 在首次读入时已经重排，保留原反例，不能保证任意定义都保持顺序。 |
+| P04.4 | 保存重开后集合 ID、成员、顺序保持 | [部分证据](../p04-ordered-node-snapshot/report.md) | 显式 LIST 保存重开保持用户指定顺序。ADD 在首次读入时已经重排，保留原反例，不能保证任意定义都保持顺序。[节点次序检查](../p04-native-order-guard/report.md)在失序时拒绝保存。[混合五类集合](../p04-mixed-exports/report.md)原样保存后 10 个集合顺序不变，原生导出会重排部件集合 114。 |
 
 ### P05 边界条件与载荷
 
@@ -272,7 +272,7 @@
 | P08.1 | v0.5 范围：平移、旋转、镜像、复制、合并重复节点、法向统一、按范围重编号、删除单元（8 项）各一个 L2 用例 | [证据齐备](../contact-parts-source-refresh/p08-mesh/report.md) | 八项网格操作在两版分别执行当前网格读回和独立导出，共 16 例。 |
 | P08.2 | 每项：选中实体坐标/连接按预期变化，未选实体逐值不变，引用检查通过 | [证据齐备](../contact-parts-source-refresh/p08-mesh/report.md) | 逐编号核对节点坐标、连接、未操作部件对照和集合、约束等引用。 |
 | P08.3 | 合并与重编号在超过 30 万单元模型上完成（私有语料） | [缺证据](../p08-large/report.md) | 公开阵列已有 301,392 个壳的合并及重编号，仍缺指定私有语料。 |
-| P08.4 | 偏置、阵列、Detach、Smooth 走 T2 配方，可在 v0.6 补齐 | [部分证据](../p08-shell-replay/report.md) | 四种配方均在五版两个入口独立导出核对，坐标与有序连接均符合预期。配方分级仍为候选。 |
+| P08.4 | 偏置、阵列、Detach、Smooth 走 T2 配方，可在 v0.6 补齐 | [部分证据](../p08-shell-replay/report.md) | 四种配方均在五版两个入口独立导出核对，坐标与有序连接均符合预期。配方分级仍为候选。另有 [4.13 单壳分离样例](../p08-detach-gui/report.md)，以实际 GUI 操作比对命令和连接。 |
 
 ### P09 模型检查
 
@@ -316,7 +316,7 @@
 | G03.2 | 参考坐标与指定状态的变形坐标两种模式 | [证据齐备](../g03-paired-sets/states.md) | Bolt B 节点集 20 与 X 大于 77.5 取交集。五版逐一核对 255 行原生坐标，参考位置、状态 1 和 52 均为空，状态 102 选中全部 17 个节点。 |
 | G03.3 | 同一 Selector 在 keyword 与 d3plot 上解析结果一致（同一网格） | [证据齐备](../g03-paired-sets/typed-75.md) | 对同一公开网格的 18 条选择条件，两个 stdio 入口分别读取 K 文件与 d3plot。入选 ID、连接和单精度坐标逐项一致。额外集合仅在配对副本中增加，网格未改。另保留[错配拒绝](../g03-paired-sets/report.md)和[状态坐标复核](../g03-paired-sets/states.md)。 |
 | G03.4 | 选择结果可直接被 P04 / P08 / Q03 / Q05 / A05 使用 | [证据齐备](../g03-direct-keyword/report.md) | 双入口在 Bolt A 原件展开后，用同一个球形选择器建集和移动单个节点，宏按查询作业号读回节点 200004。另有[Q03 与 Q05 联测](../g03-direct-results/report.md)，核对场值及 13,692 个时程点。仍保留参数未定义时的拒绝。 |
-| G03.5 | 选择操作不改变显隐状态（回归：pall 会重置 blank 的已知坑） | [部分证据](../g03-selection-visibility-replay/report.md) | 4.13 的 full 和 compact 均逐项核对隐藏部件、单元标志及选择结果。每次执行 12 次选择，另在 Windows 上实测回执占用与有限重试，未重复提交。 [第五轮复核](../v05-review-round5/report.md)仍有缺口。 |
+| G03.5 | 选择操作不改变显隐状态（回归：pall 会重置 blank 的已知坑） | [证据齐备](../g03-selection-visibility-replay/report.md) | 4.13、4.14 的 full 和 compact 各执行 12 次选择，逐次核对六个单元的显隐标志、两个部件的显示状态以及选中编号。保留 4.14 的两次失败。4.10.11 与 4.12 在选择前因来源校验失败，4.11 未覆盖该 GUI 路径。 |
 
 ## M4 自动化与发布
 

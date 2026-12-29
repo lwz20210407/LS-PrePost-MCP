@@ -7,6 +7,7 @@ import struct
 from pathlib import Path
 
 from examples.workflows import selection_visibility as workflow
+from tests.embedded_registry_evidence import before_registry_guards
 from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -91,7 +92,7 @@ def test_413_build_source_changes_and_separate_closed_sessions():
     policy = "src/ls_prepost_mcp/native/versions.py"
     assert_version_extension(ROOT / policy, current[policy])
     for name, token in modules.items():
-        assert token == h((ROOT / name).read_bytes().replace(b"\r\n", b"\n"))
+        assert token == h(before_registry_guards(ROOT / name))
     assert [r["source_index"] for r in LATEST] == [0, 0]
     assert [r["status"] for r in LATEST] == ["passed", "passed"]
     assert [r["profile"] for r in LATEST] == ["full", "compact"]

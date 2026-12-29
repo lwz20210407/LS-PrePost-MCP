@@ -154,8 +154,14 @@ def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
     assembly = index["previous_current_before_shell_segments"]["P05"]
     assert assembly["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-assembly-guard/evidence.json"
     assert current["path"] != assembly["path"] != saved["path"]
+    shells = index["previous_current_before_card_validation"]["P05"]
+    assert shells["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-shell-segments/evidence.json"
+    assert current["path"] != shells["path"] != assembly["path"]
+    validated = index["previous_current_before_rbdout_order"]["P05"]
+    assert validated["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-card-validation/evidence.json"
+    assert current["path"] != validated["path"] != shells["path"]
     for selection in (previous, calibrated, prior, automation, native_log, mesh, contact, sets, parts, angle, segment,
-                      paired, policy, tolerance, safe_save, argument, cards, set_edits, controls, saved, assembly, current):
+                      paired, policy, tolerance, safe_save, argument, cards, set_edits, controls, saved, assembly, shells, validated, current):
         path = ROOT / selection["path"]
         assert path.resolve().is_relative_to((ROOT / "docs/decisions/evidence").resolve())
         raw = path.read_bytes().replace(b"\r\n", b"\n")
@@ -232,7 +238,13 @@ def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
         if selection == assembly:
             assert data["previous_current"] == saved
             assert data["calibration_history"] == prior_calibration
-    assert data["previous_current"] == assembly
+        if selection == shells:
+            assert data["previous_current"] == assembly
+            assert data["calibration_history"] == prior_calibration
+        if selection == validated:
+            assert data["previous_current"] == shells
+            assert data["calibration_history"] == prior_calibration
+    assert data["previous_current"] == validated
     assert data["calibration_history"] == prior_calibration
     history = data["calibration_history"]
     assert history["status"] == "failed" and history["current_context_native_jobs"] == 0

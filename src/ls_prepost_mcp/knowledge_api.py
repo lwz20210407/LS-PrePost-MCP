@@ -24,7 +24,7 @@ SOURCES = {
     INVENTORY: "da931afc62f3a6129710ba4fe036ed8cc312baf5eaaca4cd977a21ec37ec5f2b",
     BINOUT: "4c27ee9abe0da211c53432628e61c6a873e886ac94f2c201ba941dda233a1d2d",
     FRINGE: "0b922581b2b5195b5ce8b078c724808d4c1f262f16fae2663db77c64e2b86708",
-    EMBEDDED: "bf8b03e605128a874c46c9afe1834b2e788440e2066dc5044fb1582c675b9512",
+    EMBEDDED: "3b8a47fef3975a0ad35f1de8abfabdb1d6b6c847b8b94af1bca75bf35701a179",
 }
 
 # One entry per operation. The Chinese and English annotations describe the
@@ -68,17 +68,17 @@ EXAMPLES = (
      "用场值数组、状态号和标签生成模型云图。 Display a scalar array as a fringe contour with a state and label."),
     (INVENTORY, 3, 5, "DataCenter.get_data",
      "读取节点、单元、状态和部件数量。 Read counts for nodes, elements, states and parts."),
-    (EMBEDDED, 242, 242, "LsPrePost.check_if_part_is_active_u",
+    (EMBEDDED, 267, 267, "LsPrePost.check_if_part_is_active_u",
      "按用户部件编号检查显隐。 Check if a part is visible by user PID, not internal index."),
-    (EMBEDDED, 395, 395, "LsPrePost.check_if_element_is_active_u",
+    (EMBEDDED, 420, 420, "LsPrePost.check_if_element_is_active_u",
      "按用户编号和类型检查单元显示状态。 Query element visibility by user ID and type."),
-    (EMBEDDED, 657, 658, "LsPrePost.switch_state",
+    (EMBEDDED, 686, 687, "LsPrePost.switch_state",
      "校验状态号后切换结果状态。 Validate the requested state before switching."),
-    (EMBEDDED, 1193, 1194, "LsPrePost.execute_command",
+    (EMBEDDED, 1222, 1223, "LsPrePost.execute_command",
      "执行测量查询命令。 Execute a measurement command."),
-    (EMBEDDED, 1194, 1195, "LsPrePost.cmd_result_get_value_count",
+    (EMBEDDED, 1223, 1224, "LsPrePost.cmd_result_get_value_count",
      "查询上一条测量命令返回的数值个数。 Count numeric values returned by a measurement command."),
-    (EMBEDDED, 1195, 1197, "LsPrePost.cmd_result_get_value",
+    (EMBEDDED, 1224, 1226, "LsPrePost.cmd_result_get_value",
      "按索引读取命令结果并检查有限数值。 Read command results by index and check for finite numbers."),
 )
 

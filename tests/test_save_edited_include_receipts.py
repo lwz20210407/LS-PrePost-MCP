@@ -5,6 +5,9 @@ import json
 import re
 from pathlib import Path
 
+from tests.embedded_registry_evidence import before_registry_guards
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
 SUBJECT = "bolted_connection_a.k"
@@ -14,7 +17,7 @@ ADDED = "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48"
 
 
 def _sha(path):
-    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    return hashlib.sha256(before_registry_guards(path)).hexdigest()
 
 
 def _load(tag, checksum):
@@ -122,7 +125,10 @@ def test_reopen_of_both_edited_bolt_trees_matches_the_four_files_and_the_edit_ma
     assert measured.keys() == current.keys()
     assert {p for p in measured if measured[p] != current[p]} == {"src/ls_prepost_mcp/domain/model/persist.py"}
     for name, token in measured.items():
-        assert _sha(ROOT / name) == token, name
+        if name == SERVICE_NAME:
+            check_nonexport_service(ROOT / name, token)
+        else:
+            assert _sha(ROOT / name) == token, name
     _compare_saves(capture, latest)
     _compare_saves(latest, exclusive)
 

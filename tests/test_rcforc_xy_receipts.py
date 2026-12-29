@@ -6,6 +6,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.native_xy_evidence import checked_d93_source
+
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence/q06-native-binout-refresh"
 
@@ -34,7 +36,7 @@ def test_contact_evidence_keeps_the_original_selector_mistakes_and_source():
         relative = "src/ls_prepost_mcp/" + name
         original = subprocess.check_output(["git", "show", proof["source"]["head"] + ":" + relative], cwd=ROOT)
         assert hashlib.sha256(original).hexdigest() == digest
-        assert original == (ROOT / relative).read_bytes().replace(b"\r\n", b"\n")
+        assert original == checked_d93_source(ROOT / relative)
     assert proof["dialog"]["selectors"] == ["S-2: Contact Force Between Sheets", "M-2: Contact Force Between Sheets"]
     assert proof["dialog"]["files"]["visible.json"] == (
         "edb05e0b9eb3e8d53c52c26d8222d40082fa4f8dc9895f7dac51fa556efdd426"

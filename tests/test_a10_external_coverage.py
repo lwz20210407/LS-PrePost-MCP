@@ -255,6 +255,116 @@ def check_selection_replay(old, new):
             assert receipts["count"] == count and re.fullmatch("[a-f0-9]{64}", receipts["sha256"])
 
 
+def material_capture():
+    path = EVIDENCE / "a10-external-material/evidence.json"
+    assert sha(path) == "98ad6c4ba6228e74f8843d67ec234951be62c5c79767747afde84d5ee1c9e527"
+    assert not re.search(rb'(?i)pythonwoking|appdata|[a-z]:[\\/]|local://|private.json|"snippet"|"text"|"help"|"license"',
+                         path.read_bytes())
+    return read(path)
+
+
+def test_external_material_and_embedded_replay_checks_exact_score_and_location_deltas():
+    old, new = segments_capture(), material_capture()
+    assert new["schema"] == 4 and new["files"] == 130
+    assert new["previous_lf"] == sha(EVIDENCE / "a10-external-segments/evidence.json")
+    assert new["snapshot"] == "aced5324aa7f8d0decead298d4051ae912a17180c60c296e2dbcfe1d499621c4"
+    assert new["source_files"] == 1497 and new["products"] == 33 and new["inputs"] == 93
+    for key in ("task", "status", "verification", "native", "solver", "accepted", "independent_evaluation",
+                "inputs", "products", "origin_lf", "docs", "plan_sha256", "groups", "controls", "source_lf",
+                "preceding", "same_diagnostic_rows", "files", "ranking_changed", "changed_target"):
+        assert new[key] == old[key], key
+    for key in ("importer", "verifier", "index_sha256", "inventory_sha256"):
+        assert re.fullmatch("[a-f0-9]{64}", new[key]) and new[key] != old[key]
+    assert new["changed_documents"] == {"api": 6, "known_issue": 33, "recipe": 16}
+    assert len(new["probes"]) == 20 and all(1 <= item["rank"] <= 3 for item in new["probes"])
+    assert new["probes"][9]["rank"] == new["broader"]["rank"] == 2
+    changed = [0, 1, 2, 3, 5, 7, 9, 11, 13, 14, 15, 16, 17, 18, 19, 21, 23, 25, 27, 29, 30, 31, 32, 34, 35, 43, 44]
+    assert new["comparison"] == {
+        "calls01": dict(changed_calls=changed, changed_anchor_rows=[[16, 0], [16, 1], [17, 0], [17, 2]]),
+        "calls02": dict(changed_calls=[0, 1], changed_anchor_rows=[]),
+    }
+    # Keep exact target rank, ordered label, source, location, snippet digest and request limits.
+    for a, b in zip(old["probes"] + [old["broader"]], new["probes"] + [new["broader"]], strict=True):
+        assert dict(a, result_sha256=b["result_sha256"]) == b
+        assert (a["result_sha256"] != b["result_sha256"]) == (b["limit"] == 50 or b["position"] in changed)
+    control = new["score_control"]
+    assert control["trigger"] == "KI-048" and control["matching_terms_after"] == sum(new["groups"].values()) == 68604
+    assert re.fullmatch("[a-f0-9]{64}", control["driver"])
+    assert len(new["raw_comparisons"]) == len({r["sha256"] for r in new["raw_comparisons"].values()}) == 4
+    for batch_name, count, rows, changed_scores in (("calls01", 48, 67, 55), ("calls02", 2, 24, 24)):
+        report, prior = new["reports"][batch_name], old["reports"][batch_name]
+        assert report["calls"] == count and report["rows_checked"] == rows
+        for key in ("producer", "profile_summary_sha256"):
+            assert re.fullmatch("[a-f0-9]{64}", report[key]) and report[key] != prior[key]
+        assert report == dict(prior, producer=report["producer"], profile_summary_sha256=report["profile_summary_sha256"])
+        measured = control["modes"][batch_name]
+        assert measured["rows"] == rows and measured["changed_scores"] == changed_scores
+        assert measured["reject"] == len(report["rejected"])
+        # All results retain their positions. A copy with only KI-048's old tokens restores every old BM25 score.
+        scores = measured["score_vectors"]
+        assert scores["trial"] == scores["old"] != scores["new"]
+        assert all(re.fullmatch("[a-f0-9]{64}", value) for value in scores.values())
+        for profile in ("full", "compact"):
+            key = batch_name + "-" + profile
+            item = new["raw_comparisons"][key]
+            assert item["count"] == count and re.fullmatch("[a-f0-9]{64}", item["sha256"])
+            assert item != old["raw_comparisons"][key]
+
+
+def test_six_embedded_examples_recompute_both_ids_with_the_same_excerpt():
+    from dataclasses import asdict
+
+    from ls_prepost_mcp import knowledge_api
+    from ls_prepost_mcp.knowledge_index import Document
+
+    def identifier(fields):
+        return hashlib.sha256(json.dumps(fields, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+    old_hash = "bf8b03e605128a874c46c9afe1834b2e788440e2066dc5044fb1582c675b9512"
+    new_hash = "3b8a47fef3975a0ad35f1de8abfabdb1d6b6c847b8b94af1bca75bf35701a179"
+    assert knowledge_api.SOURCES[knowledge_api.EMBEDDED] == new_hash
+    examples = [item for item in knowledge_api.documents(ROOT, Document)
+                if item.locator == "repo://" + knowledge_api.EMBEDDED]
+    assert len(examples) == 6
+    for item, saved in zip(examples, material_capture()["api_examples"], strict=True):
+        assert [item.line_start, item.line_end] == saved["new"]
+        assert [a - b for a, b in zip(saved["new"], saved["old"], strict=True)] == [25 if item.line_start < 600 else 29] * 2
+        assert hashlib.sha256(item.text.encode()).hexdigest() == saved["content_sha256"]
+        assert item.version == "sha256:" + new_hash
+        body = asdict(item)
+        assert identifier(body) == saved["after_id"]
+        earlier = dict(body, version="sha256:" + old_hash, line_start=saved["old"][0], line_end=saved["old"][1])
+        assert identifier(earlier) == saved["before_id"] != saved["after_id"]
+
+
+def check_material_sources(before):
+    new = material_capture()
+    path = EVIDENCE / "a10-material-visibility/evidence.json"
+    assert sha(path) == new["public_lf"]
+    after = read(path)
+    assert after["actual_git_revision"] == new["head"] == "6cbe9745386fc71ff5f40dfc85f983bf87920988"
+    assert after["index"]["sha256"] == new["public_index_sha256"]
+    assert {k + ":public": v for k, v in after["index"]["categories"].items()} == {
+        k: v for k, v in new["groups"].items() if k.endswith(":public")}
+    card = "src/ls_prepost_mcp/domain/model/cards.py"
+    api = "src/ls_prepost_mcp/knowledge_api.py"
+    embedded = "src/ls_prepost_mcp/embedded.py"
+    for key, get_rows, changed in (
+        ("inputs", lambda data: data["index"]["build"]["input_source_identity"], {card, embedded, "docs/KNOWN_ISSUES.md"}),
+        ("products", lambda data: data["product_source_identity"], {card, api}),
+    ):
+        previous, current = ({r["path"]: r["sha256_lf"] for r in get_rows(data)} for data in (before, after))
+        assert len(current) == new[key] and current.keys() == previous.keys()
+        assert {name for name in current if previous[name] != current[name]} == changed
+        digest = hashlib.sha256(json.dumps(current, sort_keys=True).encode()).hexdigest()
+        assert new["source_checks"][key] == dict(changed=sorted(changed), sha256=digest)
+        for name in changed:
+            raw = subprocess.check_output(["git", "show", before["actual_git_revision"] + ":" + name], cwd=ROOT, timeout=30)
+            assert hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest() == previous[name]
+        assert all(sha(ROOT / name) == expected for name, expected in current.items())
+    return {row["path"]: row["sha256_lf"] for row in after["product_source_identity"]}
+
+
 def check_source_versions(old, prior):
     new = current_capture()
     public = EVIDENCE / "a10-api-identifiers/evidence.json"
@@ -301,6 +411,7 @@ def check_source_versions(old, prior):
         ["git", "--no-optional-locks", "show", selection["head"] + ":" + operation], cwd=ROOT, timeout=30,
     )
     assert hashlib.sha256(archived.replace(b"\r\n", b"\n")).hexdigest() == updated[operation]
+    active = check_material_sources(replay)
     for name, checksum in sources.items():
         assert sha(ROOT / name) == active[name], name
         if name in affected:

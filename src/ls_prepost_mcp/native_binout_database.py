@@ -11,12 +11,14 @@ import numpy as np
 
 from . import native_binout_scl as scl
 from . import native_binout_xy as xy
+from . import native_elout_xy as beam
+from . import native_rbdout_xy as rbd
 from . import native_rcforc_xy as rc
 from . import native_spcforc_xy as spc
 from .core.contracts import JobResult
 from .domain.results import mpp_shards
 from .jobs import fingerprint
-from .native.versions import require_capability
+from .native.versions import require_capability, require_rbdout_xy
 from .native_energy import ATOL_FACTOR, RTOL, TIME_RTOL, digest, identity
 from .native_numbers import parse_native_number
 from .native_results import finish_native
@@ -83,7 +85,10 @@ def prepare(service, source, options):
     if service._native_context.executor is not None:
         raise ValueError("Native binout comparison requires direct batch execution")
     name, branch = options["database"], options["branch"]
-    symbol = scl.symbol(name, branch, options["component"])
+    if name == "rbdout" and branch is None and options["component"] == "global_dy":
+        symbol = rbd.SYMBOL
+    else:
+        symbol = scl.symbol(name, branch, options["component"])
     key = name if branch is None else name + "/" + branch
     files = _family(service, source)
     catalog = mpp_shards.catalog(source)
@@ -97,6 +102,8 @@ def prepare(service, source, options):
     profile = require_capability(executable, "batch")
     if profile["version_source"] != "file_version_resource" or not profile["file_version"]:
         raise ValueError("Native binout comparison requires executable file version evidence")
+    if name == "rbdout":
+        require_rbdout_xy(profile)
     return InputPlan(files, owner, identity(executable), profile["file_version"], symbol)
 
 
@@ -250,9 +257,14 @@ def verify(service, source, plan, manifest, result):
     native_options = {
         key: params[key] for key in ("database", "branch", "component", "units", "time_units", "entity_ids")
     }
-    request = spc.select(plan, data) or rc.select(plan, data, columns)
+    if data["database"] == "rbdout":
+        request = rbd.select(plan, data)
+        source_registry = rbd.registry(owner, request, len(times))
+    else:
+        request = spc.select(plan, data) or rc.select(plan, data, columns) or beam.select(plan, data)
     method = "command_file" if request else "scl"
-    symbol = f"{data['database']}/{request.component}" if request else plan.symbol
+    group = "elout/beam" if isinstance(request, beam.Request) else data["database"]
+    symbol = f"{group}/{request.component}" if request else plan.symbol
     native_options.update(shard=owner.name, symbol=symbol, states=len(times))
     files = {}
 
@@ -293,13 +305,19 @@ def verify(service, source, plan, manifest, result):
         stamp = identity(path)
         if request:
             staged = checked_copy(directory)
-            if isinstance(request, rc.Request):
-                title = rc.title(staged, request, data["stored_columns"])
-                registry = dict(contact_columns=[list(pair) for pair in columns])
+            if isinstance(request, rbd.Request):
+                x, y, registry = rbd.read_xy(path, request, len(times), source_registry)
             else:
-                title = spc.title(staged)
-                registry = dict(node_registry=data["entity_metadata"]["entity_id_source"])
-            x, y = xy.read_xy(path, request, title, len(times), len(columns))
+                if isinstance(request, rc.Request):
+                    title = rc.title(staged, request, data["stored_columns"])
+                    registry = dict(contact_columns=[list(pair) for pair in columns])
+                elif isinstance(request, beam.Request):
+                    title = beam.title(staged, request, len(times))
+                    registry = dict(beam_id=request.beam_id, beam_id_states=len(times))
+                else:
+                    title = spc.title(staged)
+                    registry = dict(node_registry=data["entity_metadata"]["entity_id_source"])
+                x, y = xy.read_xy(path, request, title, len(times), len(columns))
             compared = _agreement(columns, times, values, x, y)
             compared.update(native_method="binaski plot", **registry)
             checked_copy(directory)

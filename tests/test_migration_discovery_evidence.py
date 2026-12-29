@@ -34,7 +34,10 @@ PART_VIEW = ROOT / "docs/decisions/evidence/i08-complete-part-view/evidence.json
 SPCFORC_HELP = ROOT / "docs/decisions/evidence/i08-spcforc-description/evidence.json"
 FRAME_HELP = ROOT / "docs/decisions/evidence/i08-view-frame-help/evidence.json"
 BLANK_VIEW = ROOT / "docs/decisions/evidence/i08-blank-view/evidence.json"
-CURRENT = ROOT / "docs/decisions/evidence/i08-rcforc-description/evidence.json"
+RCFORC_HELP = ROOT / "docs/decisions/evidence/i08-rcforc-description/evidence.json"
+ELOUT_HELP = ROOT / "docs/decisions/evidence/i08-elout-description/evidence.json"
+RBDOUT_HELP = ROOT / "docs/decisions/evidence/i08-rbdout-description/evidence.json"
+CURRENT = ROOT / "docs/decisions/evidence/i08-rbdout-414-description/evidence.json"
 RESULT_SOURCES = {"src/ls_prepost_mcp/" + name for name in (
     "field_metrics_tools.py", "history_tools.py", "result_selector.py", "post_tools.py", "automation/sweeps.py"
 )}
@@ -271,30 +274,30 @@ def test_automation_movie_commit_added_three_and_preserved_every_prior_declarati
 
 @pytest.mark.parametrize(
     "path", [AUTOMATION, RECORDED, VELOCITY, SELECTOR, STRICT, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW,
-             MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, CURRENT],
+             MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, RCFORC_HELP, ELOUT_HELP, RBDOUT_HELP, CURRENT],
     ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery", "strict-discovery",
-         "result-selector", "recipe-sweep", "keyword-view", "compact-mesh", "contact-field", "pid", "quality", "erosion", "contact-guidance", "field-recording", "command-help", "script-session", "save-contract", "legacy-validation", "history-columns", "recorder-sweep", "complete-part-view", "spcforc-description", "view-frame-help", "blank-view", "rcforc-description"],
+         "result-selector", "recipe-sweep", "keyword-view", "compact-mesh", "contact-field", "pid", "quality", "erosion", "contact-guidance", "field-recording", "command-help", "script-session", "save-contract", "legacy-validation", "history-columns", "recorder-sweep", "complete-part-view", "spcforc-description", "view-frame-help", "blank-view", "rcforc-description", "elout-description", "rbdout-description", "rbdout-414-description"],
 )
 def test_captured_product_and_suite_bytes_are_bound_to_each_real_execution(path):
     data = json.loads(path.read_bytes())
-    sources = PRODUCTS | SCHEMA_SOURCES if path in (STRICT, SELECTOR, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, CURRENT) else PRODUCTS
-    if path in (STRICT, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, CURRENT):
+    sources = PRODUCTS | SCHEMA_SOURCES if path in (STRICT, SELECTOR, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, RCFORC_HELP, ELOUT_HELP, RBDOUT_HELP, CURRENT) else PRODUCTS
+    if path in (STRICT, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, RCFORC_HELP, ELOUT_HELP, RBDOUT_HELP, CURRENT):
         sources |= STRICT_SOURCES
-    if path in (RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, CURRENT):
+    if path in (RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, RCFORC_HELP, ELOUT_HELP, RBDOUT_HELP, CURRENT):
         sources |= RESULT_SOURCES
-    if path in (KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, CURRENT):
+    if path in (KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, RCFORC_HELP, ELOUT_HELP, RBDOUT_HELP, CURRENT):
         sources |= {"src/ls_prepost_mcp/view_tools.py"}
-    if path in (MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, CURRENT):
+    if path in (MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, RCFORC_HELP, ELOUT_HELP, RBDOUT_HELP, CURRENT):
         sources |= {"src/ls_prepost_mcp/automation/mesh_recipes.py"}
-    if path in (CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, CURRENT):
+    if path in (CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, RCFORC_HELP, ELOUT_HELP, RBDOUT_HELP, CURRENT):
         sources |= {"src/ls_prepost_mcp/automation/contact_recipes.py"}
-    if path in (GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, CURRENT):
+    if path in (GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, RCFORC_HELP, ELOUT_HELP, RBDOUT_HELP, CURRENT):
         sources |= {"src/ls_prepost_mcp/pre_tools.py"}
-    if path in (COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, CURRENT):
+    if path in (COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, RCFORC_HELP, ELOUT_HELP, RBDOUT_HELP, CURRENT):
         sources |= {"src/ls_prepost_mcp/knowledge.py"}
-    if path in (FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, CURRENT):
+    if path in (FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, RCFORC_HELP, ELOUT_HELP, RBDOUT_HELP, CURRENT):
         sources |= {"src/ls_prepost_mcp/automation/recorded_recipes.py"}
-    if path in (SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, CURRENT):
+    if path in (SAVE_CONTRACT, LEGACY, HISTORY_COLUMNS, RECORDER_SWEEP, PART_VIEW, SPCFORC_HELP, FRAME_HELP, BLANK_VIEW, RCFORC_HELP, ELOUT_HELP, RBDOUT_HELP, CURRENT):
         sources |= {"src/ls_prepost_mcp/fringe_tools.py"}
     assert {row["path"] for row in data["product_source_identity"]} == sources
     assert len(data["product_source_identity"]) == len(sources)
@@ -1177,7 +1180,7 @@ def test_empty_perspective_guard_preserves_every_discovery_response():
 
 def test_rcforc_native_routes_change_only_the_database_description_in_all_profiles():
     result, previous = _review_refresh(
-        CURRENT, BLANK_VIEW, "42036ee98884f109e531cb649103e4583a06f1b32ae6c1bc46fe6f9f615b98f0"
+        RCFORC_HELP, BLANK_VIEW, "42036ee98884f109e531cb649103e4583a06f1b32ae6c1bc46fe6f9f615b98f0"
     )
     assert result["schema_version"] == 27
     assert result["actual_git_revision"] == "3c0f23f734e02362c47e6c15b6b65d5889f37034"
@@ -1192,6 +1195,106 @@ def test_rcforc_native_routes_change_only_the_database_description_in_all_profil
     old = before["differences"]["description_sha256"]
     assert old["extract_database"] == "2910fe68320f197d9e55bdf314f339c9163b701b525f2dfa50079a29642f5629"
     updated = dict(old, extract_database="adb55021e2485f37e00657460273842925d7f834c3a8e3c888896532cc1facb5")
+    assert after["raw_sha256"].keys() == before["raw_sha256"].keys() == {"default", "full", "compact"}
+    assert all(before["raw_sha256"][k] != after["raw_sha256"][k] for k in after["raw_sha256"])
+    assert after == dict(
+        before, relative_to=previous["actual_git_revision"], changed_descriptions=["extract_database"],
+        prior_raw_sha256=before["raw_sha256"], raw_sha256=after["raw_sha256"],
+        differences=dict(before["differences"], description_sha256=updated, compact_method_resolutions=2),
+    )
+
+
+def test_elout_native_routes_change_only_the_database_description_in_all_profiles():
+    result, previous = _review_refresh(
+        ELOUT_HELP, RCFORC_HELP, "23812d4e0917c36abf7db935672e876910449c785ab016281122e0a5240d2040"
+    )
+    assert result["schema_version"] == 28
+    assert result["actual_git_revision"] == "00c2391e4b2ce3ef3d72e3106aa9ded392ade36f"
+    assert result["git_tree"] == "76cb1c14258e7721e52a2b685f21e9e4ac0384b9"
+    assert result["complete_source_files"] == 1477 and result["verified_archive_blobs"] == 4339
+    assert result["source_snapshot_sha256"] == "3a6275efe72f2cb80d7b6f09b17504497ffff42263ef203148dc7d1c2c585df1"
+    history = result["previous_evidence"]
+    assert not history["wire_identical"] and not history["added_bindings"]
+    assert history["changed_bound_sources"] == ["src/ls_prepost_mcp/results_target_tools.py"]
+    assert len(result["product_source_identity"]) == 22
+    before, after = previous["catalog"], result["catalog"]
+    old = before["differences"]["description_sha256"]
+    assert old["extract_database"] == "adb55021e2485f37e00657460273842925d7f834c3a8e3c888896532cc1facb5"
+    updated = dict(old, extract_database="4da1fffcd9a4b9edf3796191621f4a54e6be7e3b05c7b72be7d3fb68dc5818e7")
+    assert after["raw_sha256"].keys() == before["raw_sha256"].keys() == {"default", "full", "compact"}
+    assert all(before["raw_sha256"][k] != after["raw_sha256"][k] for k in after["raw_sha256"])
+    assert after == dict(
+        before, relative_to=previous["actual_git_revision"], changed_descriptions=["extract_database"],
+        prior_raw_sha256=before["raw_sha256"], raw_sha256=after["raw_sha256"],
+        differences=dict(before["differences"], description_sha256=updated, compact_method_resolutions=2),
+    )
+
+
+def test_rbdout_native_routes_change_only_the_database_description_in_all_profiles():
+    result, previous = _review_refresh(
+        RBDOUT_HELP, ELOUT_HELP, "49daba45a442e7cf0d0cabbf46d36e7b09a72522dcfdf4caf9217aa404bf59fe"
+    )
+    assert result["schema_version"] == 29
+    assert result["actual_git_revision"] == "0921b3a6335e1921d3d1ad03c870603c2a3d8a10"
+    assert result["git_tree"] == "5684670199ae2e341219bf2c8487a5c6b11ead5a"
+    assert result["complete_source_files"] == 1492 and result["verified_archive_blobs"] == 4395
+    assert result["source_snapshot_sha256"] == "673c358f5bab536d77d9bc98e55e755ca965cb5bebff408233aeaa47d2c00547"
+    history = result["previous_evidence"]
+    assert not history["wire_identical"] and not history["added_bindings"]
+    assert history["changed_bound_sources"] == ["src/ls_prepost_mcp/results_target_tools.py"]
+    assert len(result["product_source_identity"]) == 22
+    before, after = previous["catalog"], result["catalog"]
+    old = before["differences"]["description_sha256"]
+    assert old["extract_database"] == "4da1fffcd9a4b9edf3796191621f4a54e6be7e3b05c7b72be7d3fb68dc5818e7"
+    updated = dict(old, extract_database="dd872f967920b6facb53c75c35761df9b118a581ccd47278ad1c807b057a3674")
+    assert after["raw_sha256"].keys() == before["raw_sha256"].keys() == {"default", "full", "compact"}
+    assert all(before["raw_sha256"][k] != after["raw_sha256"][k] for k in after["raw_sha256"])
+    assert after == dict(
+        before, relative_to=previous["actual_git_revision"], changed_descriptions=["extract_database"],
+        prior_raw_sha256=before["raw_sha256"], raw_sha256=after["raw_sha256"],
+        differences=dict(before["differences"], description_sha256=updated, compact_method_resolutions=2),
+    )
+    assert result["comparison_capture"] == dict(
+        actual_git_revision="9e8f162e3f2ff48338015cde91cf2e191a518966",
+        git_tree="169b89297b60b8b4b39bd617793328114528f31f",
+        source_snapshot_sha256="5ca6b90fbbedac91621beb7ab5f05dc3d7b1b44883fc6e3e2263a44760c899fd",
+        complete_source_files=1488, verified_archive_blobs=4377, source_checkpoints=3,
+        source_kind="git archive", raw_sha256=before["raw_sha256"],
+    )
+
+
+def test_rbdout_control_capture_keeps_all_previous_discovery_sources():
+    if subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, text=True).strip() == "true":
+        pytest.skip("Historical evidence requires full Git objects")
+    control = json.loads(RBDOUT_HELP.read_bytes())["comparison_capture"]
+    saved = json.loads(ELOUT_HELP.read_bytes())
+    revision = control["actual_git_revision"]
+    tree = subprocess.check_output(["git", "rev-parse", revision + "^{tree}"], cwd=ROOT, text=True)
+    assert tree.strip() == control["git_tree"]
+    raw = subprocess.check_output(["git", "ls-tree", "-rz", revision], cwd=ROOT)
+    files = {row.split(b"\t", 1)[1].decode(): row.split()[2].decode() for row in raw.split(b"\0") if row}
+    assert len(files) == control["verified_archive_blobs"]
+    for item in saved["product_source_identity"] + saved["test_source_identity"]:
+        assert files[item["path"]] == item["git_blob_id"]
+
+
+def test_rbdout_414_native_routes_change_only_the_database_description_in_all_profiles():
+    result, previous = _review_refresh(
+        CURRENT, RBDOUT_HELP, "35dc513ef5914d2f98d574768286d4c4978ee8736e69589e4953c3a806a56318"
+    )
+    assert result["schema_version"] == 30
+    assert result["actual_git_revision"] == "d694781810934979c9b577628a641c2eea14635c"
+    assert result["git_tree"] == "46f05716af35b79d6dcf01458351269b31a83cd0"
+    assert result["complete_source_files"] == 1496 and result["verified_archive_blobs"] == 4418
+    assert result["source_snapshot_sha256"] == "828442cd191640049863302379cafbc2a8b9e551460b322849bf9113683279c4"
+    history = result["previous_evidence"]
+    assert not history["wire_identical"] and not history["added_bindings"]
+    assert history["changed_bound_sources"] == ["src/ls_prepost_mcp/results_target_tools.py"]
+    assert len(result["product_source_identity"]) == 22
+    before, after = previous["catalog"], result["catalog"]
+    old = before["differences"]["description_sha256"]
+    assert old["extract_database"] == "dd872f967920b6facb53c75c35761df9b118a581ccd47278ad1c807b057a3674"
+    updated = dict(old, extract_database="0c178c8411dcaaabef7820f080a9f72dd2ece4d5160ce8078fb074a49c979d69")
     assert after["raw_sha256"].keys() == before["raw_sha256"].keys() == {"default", "full", "compact"}
     assert all(before["raw_sha256"][k] != after["raw_sha256"][k] for k in after["raw_sha256"])
     assert after == dict(

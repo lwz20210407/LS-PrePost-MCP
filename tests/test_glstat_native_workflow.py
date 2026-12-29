@@ -14,6 +14,7 @@ from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.energy_reader_evidence import NUMERIC_MODULES, assert_native_energy_reader, verify_d77
 from tests.native_numeric_evidence import assert_energy_comparison_source
 from tests.server_policy_evidence import assert_server_extension
+from tests.version_policy_evidence import before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
@@ -25,7 +26,7 @@ SINGLE = json.loads(DIRECT.read_bytes())
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    return hashlib.sha256(before_binout_policy(path)).hexdigest()
 
 
 def test_native_glstat_twelve_channel_plan_and_scope():

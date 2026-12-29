@@ -68,7 +68,24 @@ class BeamSafeDataCenter:
     def __init__(self, dc, directory):
         self.original = dc
         self.Type = dc.Type
-        expected = {int(v) for v in dc.get_data("element_ids", type=dc.Type.BEAM)}
+        with open(os.path.join(directory, "beam-count.json")) as stream:
+            count = json.load(stream)
+        if type(count) is not int or not 0 <= count <= 1000000:
+            raise ValueError("Invalid native beam count")
+        # 4.14 raises SystemError for some empty ID arrays. Confirm an empty
+        # export against the live model before omitting the native array read.
+        if count:
+            ids = dc.get_data("element_ids", type=dc.Type.BEAM)
+            if len(ids) != count:
+                raise ValueError("Native beam registry count mismatch")
+            expected = {int(v) for v in ids}
+            if len(expected) != count:
+                raise ValueError("Native beam registry count mismatch")
+        else:
+            live = dc.get_data("num_beam_elements")
+            if type(live) is not int or live != 0:
+                raise ValueError("Native beam count changed since export")
+            expected = set()
         self.beams = {}
         self.masses = {}
         mass_path = os.path.join(directory, "mass-count.json")
@@ -82,10 +99,6 @@ class BeamSafeDataCenter:
                     raise ValueError("Native mass count changed since export")
                 if mass_count:
                     self.masses = read_native_masses(os.path.join(directory, "beam-connectivity.k"), mass_count)
-        with open(os.path.join(directory, "beam-count.json")) as stream:
-            count = json.load(stream)
-        if type(count) is not int or not 0 <= count <= 1000000 or count != len(expected):
-            raise ValueError("Native beam registry count mismatch")
         if count:
             keyword = None
             with open(os.path.join(directory, "beam-connectivity.k"), encoding="utf8", errors="replace") as stream:
@@ -108,6 +121,18 @@ class BeamSafeDataCenter:
 
     def get_data(self, key, *args, **kwargs):
         kind = kwargs.get("type", args[0] if args else None)
+        if key == "element_ids" and not args and set(kwargs) == {"type"}:
+            for label in ("shell", "solid", "beam"):
+                if kind is not None and kind == getattr(self.Type, label.upper(), None):
+                    count = self.original.get_data("num_" + label + "_elements")
+                    if type(count) is not int or count < 0:
+                        raise ValueError("Invalid native " + label + " count")
+                    if count == 0:
+                        return []
+                    ids = self.original.get_data(key, type=kind)
+                    if len(ids) != count:
+                        raise ValueError("Native " + label + " registry count mismatch")
+                    return ids
         if key == "element_connectivity" and kind == self.Type.BEAM:
             if len(args) > 1 or "id" not in kwargs:
                 raise ValueError("Safe beam connectivity requires an explicit id keyword")
@@ -522,9 +547,13 @@ def scoped_mesh_state(dc, lp, parameters, output_directory=None):
     if not query and not registry_query and topology is None:
         if len(matched) != len(set(matched)) or (set(matched) != wanted_ids and parameters.get("allow_missing_entity_ids") is not True):
             raise ValueError("Requested IDs are absent or duplicated in the native entity registry")
-    selection_count = int(get("num_selection"))
-    selected = None
-    if selection_count <= selection_limit:
+    selection_count = get("num_selection")
+    if type(selection_count) is not int or selection_count < 0:
+        raise ValueError("Invalid native selection count")
+    # LS-PrePost 4.14 can return NULL for an empty selection. Only a verified
+    # zero is empty. Over-budget selections still have unknown membership.
+    selected = [] if selection_count == 0 else None
+    if 0 < selection_count <= selection_limit:
         array = get("selection_ids", type=0)
         selected = [int(array[i]) for i in range(len(array))]
         if len(selected) != selection_count:

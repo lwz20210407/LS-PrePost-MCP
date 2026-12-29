@@ -236,6 +236,24 @@ class Service(EnergyTools, FieldMetricsTools, RecipeTools, ScriptTools, PostTool
             if keyword_snapshot is not None:
                 with self._guard():
                     keyword_snapshot.verify(self.settings)
+            if source and action == "export_keyword":
+                # Compare this job's staged bytes and actual export, never reparse a mutable source path.
+                # Export success records native execution; order proof has a separate status.
+                try:
+                    from .export_order import compare, warning
+
+                    artifact, = manifest["artifacts"]
+                    assessment = compare(directory / "input_data", directory / "model.k",
+                                         manifest["input"]["sha256"], artifact["sha256"])
+                    notice = warning(assessment)
+                except Exception:
+                    # A diagnostic failure must neither certify member order nor invalidate the raw artifact.
+                    assessment = dict(status="unverified", reason="set order comparison failed")
+                    notice = "Exported set member order unverified: comparison failed"
+                if assessment["status"] != "absent":
+                    manifest["set_order"] = assessment
+                if notice:
+                    manifest["warnings"].append(notice)
             manifest["status"] = "succeeded"
         except Exception as exc:
             message = str(exc)

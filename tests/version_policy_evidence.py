@@ -1,8 +1,10 @@
-"""Check an archived version policy against the one exact, additive G01 change."""
+"""Check an archived version policy through exact additive G01 and Q06 changes."""
 
 import ast
 import hashlib
 from pathlib import Path
+
+from tests.native_xy_evidence import checked_d93_source
 
 MODULE = Path(__file__).resolve().parents[1] / "src/ls_prepost_mcp/native/versions.py"
 MEASURED = "92c4795d27b0120aaf464b02c8b0c27b57fa46a8aea39586cd08fd9cdeee82a9"
@@ -14,7 +16,7 @@ def assert_version_extension(path: Path, expected: str) -> None:
     """Confirm the measured bytes and the separate G01 function, without claiming a new run."""
     assert path.absolute() == MODULE and path.resolve(strict=True) == MODULE, path
     assert expected == MEASURED
-    current = path.read_bytes().replace(b"\r\n", b"\n")
+    current = checked_d93_source(path)
     measured, extra = current[:10283], current[10283:]
     assert len(measured) == 10283 and len(extra) == 433
     assert hashlib.sha256(measured).hexdigest() == expected
@@ -30,3 +32,10 @@ def assert_version_extension(path: Path, expected: str) -> None:
     assert not added.decorator_list and not added.args.defaults and added.returns is None
     assert [arg.arg for arg in added.args.args] == ["executable"]
     assert added.args.args[0].annotation is None and b"require_named_view" not in measured
+
+
+def before_binout_policy(path: Path) -> bytes:
+    """Check the current Q06 policy against D93 before comparing older, unrelated measurements."""
+    if path == MODULE:
+        return checked_d93_source(path)
+    return path.read_bytes().replace(b"\r\n", b"\n")

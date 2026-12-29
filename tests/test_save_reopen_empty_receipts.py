@@ -5,6 +5,9 @@ import json
 import re
 from pathlib import Path
 
+from tests.embedded_registry_evidence import before_registry_guards
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
 SOURCE = "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e"
@@ -12,7 +15,7 @@ EMPTY = "6644b32b48c95facd2082e680ee61b61f012e6c670f1bbd29852fa391f046f04"
 
 
 def _sha(path):
-    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    return hashlib.sha256(before_registry_guards(path)).hexdigest()
 
 
 def test_actual_empty_reopen_preserves_the_failed_native_read_and_the_zero_node_difference():
@@ -47,7 +50,10 @@ def test_actual_empty_reopen_preserves_the_failed_native_read_and_the_zero_node_
     assert before[persist] == "6cff650411a689c48f1d9b041dbb93cb195143f276e560ba5e206ff865b02fc1"
     assert {p for p in after if before[p] != after[p]} == {persist}
     for path, expected in after.items():
-        assert _sha(ROOT / path) == expected, path
+        if path == SERVICE_NAME:
+            check_nonexport_service(ROOT / path, expected)
+        else:
+            assert _sha(ROOT / path) == expected, path
     for old, new in zip(data["runs"], current["runs"], strict=True):
         for key in ("binary_sha256", "config_sha256", "version"):
             assert old[key] == new[key]

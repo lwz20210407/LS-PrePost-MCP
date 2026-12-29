@@ -3,6 +3,7 @@ import hashlib
 from pathlib import Path
 
 from tests.assembly_source_evidence import OPERATIONS, check_assembly_source
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
 from tests.history_columns_evidence import HISTORY, check_history_source
 from tests.result_macro_pick_evidence import RESULT_PICKS, check_result_macro_source
 from tests.shell_segment_evidence import PROPAGATION, before_shell_segments
@@ -35,6 +36,8 @@ def digest(path):
 
 def check_endpoint_source(path, measured):
     """Keep the measured digest and independently verify the post-change modules."""
+    if path == SERVICE_NAME:
+        return check_nonexport_service(ROOT / path, measured)
     if path == HISTORY:
         check_history_source(path, measured)
         return

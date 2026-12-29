@@ -8,14 +8,12 @@ from .domain.results import mpp_shards
 from .domain.results.lasso_backend import _lasso
 from .native_numbers import parse_native_number
 
-LEGACY = {"4.10.0.1", "4.11.0.1", "4.12.0.1", "4.13.0.1"}
-
 
 def metadata(owner: Path, database: str, names):
     _, binout, _ = _lasso()
     reader = mpp_shards._open(binout, owner)
     try:
-        return {name: reader.read(database, name) for name in names}
+        return {name: reader.read(*database.split("/"), name) for name in names}
     finally:
         reader.lsda.close()
 
@@ -28,19 +26,24 @@ def format_title(source: str) -> str:
 
 def read_xy(path: Path, request, expected_title: str, states: int, width: int):
     """Keep entity identity, layout and clock independent of numerical agreement."""
+    if "," in expected_title or len(expected_title) != 60 or not expected_title.isascii() or not expected_title.isprintable():
+        raise ValueError("Invalid source title width or characters")
+    return read_table(path, f"{expected_title},{request.component}", request.header, states, width)
+
+
+def read_table(path: Path, title_line: str, header: str, states: int, width: int):
+    """Both header lines must match the complete layout specified by the selected reader."""
     if (
         type(width) is not int or not 1 <= width <= 1000
         or type(states) is not int or not 1 <= states * width <= 1_000_000
     ):
         raise ValueError("Invalid binout XY matrix size")
-    if "," in expected_title or len(expected_title) != 60 or not expected_title.isascii() or not expected_title.isprintable():
-        raise ValueError("Invalid source title width or characters")
     times = np.empty(states)
     values = np.empty((width, states))
     with path.open("r", encoding="ascii", newline=None) as stream:
-        if stream.readline() != f"{expected_title},{request.component}\n":
+        if stream.readline() != title_line + "\n":
             raise ValueError("Unexpected binout XY title or component")
-        if stream.readline() != request.header + "\n":
+        if stream.readline() != header + "\n":
             raise ValueError("Unexpected binout XY time label, axis, entity IDs or ordering")
         for index in range(states):
             fields = stream.readline().removesuffix("\n").split(",")

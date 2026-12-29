@@ -12,6 +12,7 @@ from examples.workflows.engineering_request import call, connect
 from examples.workflows.fixture_roundtrip import fixture
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.service import Service
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
 from tests.p06_p09_replay import check_after_d72
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,7 +39,10 @@ OPERATIONS = json.loads(OPERATIONS_FILE.read_bytes())
 D80 = OPERATIONS["source"]["new"]
 SEGMENTS_FILE = OBSERVED.with_name("replay-d86.json")
 SEGMENTS = json.loads(SEGMENTS_FILE.read_bytes())
-ACTIVE = SEGMENTS["source"]["new"]
+D86 = SEGMENTS["source"]["new"]
+ENUM_FILE = OBSERVED.with_name("replay-d97.json")
+ENUMS = json.loads(ENUM_FILE.read_bytes())
+ACTIVE = ENUMS["source"]["new"]
 REOPEN = EVIDENCE / "p06-contact-creation"
 NATIVE = json.loads((REOPEN / "reopen.json").read_bytes())
 FLAGS = ("isym", "erosop", "iadj")
@@ -164,16 +168,35 @@ def test_registered_contact_recipes_bind_the_measured_keyword_sources():
     for key in ("schema", "task", "related", "level", "provenance", "protected"):
         assert SEGMENTS[key] == OPERATIONS[key]
     assert not any(SEGMENTS[key] for key in ("acceptance_changed", "native_executed", "solver_executed"))
-    assert ACTIVE["head"] == "95f7e356d56f1896468b786e1fdaf83bcbaf603b"
-    assert ACTIVE["snapshot"] == "b61f3dfbb2c0321bacc78f42577568bffd13661bd5d1119ccbca2e2c19f3bb2d"
-    assert (ACTIVE["count"], ACTIVE["raw_files"], ACTIVE["dirty"]) == (1444, 168, False)
-    assert ACTIVE["log"] not in {D80["log"], digest(b"")}
-    assert ACTIVE["inventory"] != D80["inventory"]
-    assert ACTIVE["route_lf"] == D80["route_lf"]
-    assert ACTIVE["pins_lf"].keys() == D80["pins_lf"].keys()
-    assert [p for p, v in D80["pins_lf"].items() if ACTIVE["pins_lf"][p] != v] == ["domain/model/operations.py"]
+    assert D86["head"] == "95f7e356d56f1896468b786e1fdaf83bcbaf603b"
+    assert D86["snapshot"] == "b61f3dfbb2c0321bacc78f42577568bffd13661bd5d1119ccbca2e2c19f3bb2d"
+    assert (D86["count"], D86["raw_files"], D86["dirty"]) == (1444, 168, False)
+    assert D86["log"] not in {D80["log"], digest(b"")}
+    assert D86["inventory"] != D80["inventory"]
+    assert D86["route_lf"] == D80["route_lf"]
+    assert D86["pins_lf"].keys() == D80["pins_lf"].keys()
+    assert [p for p, v in D80["pins_lf"].items() if D86["pins_lf"][p] != v] == ["domain/model/operations.py"]
     for path, token in D72["route_lf"].items():
         check_after_d72(path, token)
+    for path, token in D86["route_lf"].items():
+        if path == SERVICE_NAME:
+            check_nonexport_service(ROOT / path, token)
+        else:
+            assert digest((ROOT / path).read_bytes()) == token, path
+    assert digest(ENUM_FILE.read_bytes()) == "09d4a39ee9534fa738f52d0fe7a769755aa1becc307b3349eab6593b413e80a1"
+    assert ENUMS["previous_lf"] == digest(SEGMENTS_FILE.read_bytes())
+    for key in ("schema", "task", "related", "level", "provenance", "protected"):
+        assert ENUMS[key] == SEGMENTS[key]
+    assert not any(ENUMS[key] for key in ("acceptance_changed", "native_executed", "solver_executed"))
+    assert ACTIVE["head"] == "081ffd6a2a36467ff82427853b5eeefcf9b36db4"
+    assert ACTIVE["snapshot"] == "f9f61a82334c974916da6aba0c3342b48f31255bdaac6b4e08daaba1016d1254"
+    assert (ACTIVE["count"], ACTIVE["raw_files"], ACTIVE["dirty"]) == (1484, 168, False)
+    assert ACTIVE["log"] not in {D86["log"], digest(b"")}
+    assert ACTIVE["inventory"] != D86["inventory"]
+    assert ACTIVE["route_lf"].keys() == D86["route_lf"].keys()
+    assert [p for p, v in D86["route_lf"].items() if ACTIVE["route_lf"][p] != v] == [SERVICE_NAME]
+    assert ACTIVE["pins_lf"].keys() == D86["pins_lf"].keys()
+    assert [p for p, v in D86["pins_lf"].items() if ACTIVE["pins_lf"][p] != v] == ["domain/model/cards.py"]
     for path, token in ACTIVE["route_lf"].items():
         assert digest((ROOT / path).read_bytes()) == token, path
     for path, token in ACTIVE["pins_lf"].items():
@@ -193,7 +216,7 @@ def test_historical_candidate_code_is_available_at_each_measured_revision():
         assert digest(git("show", source["head"] + ":" + path)) == source["pins_lf"]["automation/contact_recipes.py"]
     old, new = DATA["source"]["old"], DATA["source"]["new"]
     assert git("diff", "--name-only", old["head"], new["head"], "--", "src", "examples").decode().splitlines() == [path]
-    for source in (new, D62, D68, D69, D69R, D72, D80, ACTIVE):
+    for source in (new, D62, D68, D69, D69R, D72, D80, D86, ACTIVE):
         paths = dict(source["route_lf"])
         paths.update({"src/ls_prepost_mcp/" + p: v for p, v in source["pins_lf"].items()})
         data = subprocess.check_output(
@@ -223,7 +246,11 @@ def test_only_erosion_schema_changed_and_all_five_exact_references_rotated(tmp_p
         row = rows[name]
         current = ACTIVE["headers"][short]
         assert row["reference"] == current["reference"]
+        segment = D86["headers"][short]
+        assert current == dict(segment, reference=current["reference"]) and current != segment
+        assert not service.find_recipe(segment["reference"], include_candidates=True)
         superseded = D80["headers"][short]
+        assert segment == dict(superseded, reference=segment["reference"]) and segment != superseded
         material = D72["headers"][short]
         assert superseded == dict(material, reference=superseded["reference"])
         assert not service.find_recipe(material["reference"], include_candidates=True)
@@ -253,7 +280,7 @@ def test_only_erosion_schema_changed_and_all_five_exact_references_rotated(tmp_p
             assert not service.find_recipe(query)
             assert service.find_recipe(query, include_candidates=True) == [row]
         assert (previous["schema"] != header["schema"]) == (short == "eroding")
-        for source in (old, new, D62, D68, D69, D69R, D72, D80, ACTIVE):
+        for source in (old, new, D62, D68, D69, D69R, D72, D80, D86, ACTIVE):
             # The earlier erosion candidate used the sliding schema, excluding all three switches.
             use_sliding = source is old and short == "eroding"
             params = rows["contact:automatic_surface_to_surface"]["parameters"] if use_sliding else row["parameters"]
@@ -322,7 +349,7 @@ def test_rejections_and_generated_inputs_agree_with_archived_five_build_reopen_b
     assert len(seen) == 42
     for before, after, total in (
         (CARDS, SETS, 56), (SETS, REFERENCES, 70), (REFERENCES, PROPERTIES, 84), (PROPERTIES, OPERATIONS, 98),
-        (OPERATIONS, SEGMENTS, 112),
+        (OPERATIONS, SEGMENTS, 112), (SEGMENTS, ENUMS, 126),
     ):
         for profile in ("full", "compact"):
             previous = before["observations"]["new"][profile]
@@ -349,7 +376,7 @@ def test_expired_pins_and_invalid_switches_then_successful_mixed_switches(tmp_pa
 
     async def probe():
         async with connect(tmp_path, profile) as session:
-            historical = [*DATA["source"].values(), D62, D68, D69, D72, D80]
+            historical = [*DATA["source"].values(), D62, D68, D69, D69R, D72, D80, D86]
             for prior in [row for source in historical for row in source["headers"].values()]:
                 with pytest.raises(ValueError, match="current pinned contact reference"):
                     await call(session, profile, "run_recipe", recipe=prior["reference"],

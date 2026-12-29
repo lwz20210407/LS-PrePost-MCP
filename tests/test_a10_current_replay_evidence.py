@@ -26,7 +26,8 @@ BOUNDARY = DISCOVERY.parent / "a10-boundary-sets"
 API_REPLAY = BOUNDARY.parent / "a10-api-identifiers"
 VALIDATION = API_REPLAY.parent / "a10-recipe-validation"
 SELECTION = VALIDATION.parent / "a10-selection-validation"
-EVIDENCE = SELECTION.parent / "a10-segment-validation"
+SEGMENT = SELECTION.parent / "a10-segment-validation"
+EVIDENCE = SEGMENT.parent / "a10-material-visibility"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
 DECK = "src/ls_prepost_mcp/domain/model/deck.py"
 MATERIALS = "src/ls_prepost_mcp/domain/model/materials.py"
@@ -237,7 +238,7 @@ def test_recipe_validation_rebuild_preserves_each_public_query_answer_and_score(
             "8d8339c6ef5ed5709a771768658f80476d7cc7f577d45e3b820c37615684ff10",
         ),
         (
-            SELECTION, EVIDENCE,
+            SELECTION, SEGMENT,
             "20565cb250dea4d069b88206a1ad3b6f82b53df2e02532d19f5274bdc8a3958a",
             "20fb59e9800b2092a07351f1ab85eb8c07211a258cf2e3a3d4bfd239d1fa83d0",
             "95f7e356d56f1896468b786e1fdaf83bcbaf603b",

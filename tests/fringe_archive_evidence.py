@@ -10,7 +10,9 @@ import subprocess
 from functools import lru_cache
 from pathlib import Path
 
+from tests.export_notice_evidence import SERVICE_PATH, check_nonexport_service
 from tests.history_columns_evidence import check_history_source
+from tests.version_policy_evidence import before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 BEFORE = "ac0032ef9c150d93397ac839c71ffc1e3eca97bd"
@@ -145,4 +147,6 @@ def assert_archive_module(path, expected):
         expected = UPDATED[path.name]
         if path.name == "fringe_render.py":
             return assert_current_render(path, expected)
-    assert _digest(path.read_bytes()) == expected, path
+    if path == SERVICE_PATH:
+        return check_nonexport_service(path, expected)
+    assert _digest(before_binout_policy(path)) == expected, path

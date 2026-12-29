@@ -6,6 +6,7 @@ from pathlib import Path
 
 from tests.history_columns_evidence import check_history_source
 from tests.native_numeric_evidence import PINS, assert_energy_comparison_source
+from tests.native_xy_evidence import checked_d93_source
 from tests.results_help_evidence import check_entry_source
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,7 +55,7 @@ def checked_d90_binout():
     }.items():
         source = folder / name
         assert source.resolve(strict=True) == source
-        current[name] = source.read_bytes().replace(b"\r\n", b"\n")
+        current[name] = checked_d93_source(source)
         assert hashlib.sha256(current[name]).hexdigest() == expected
     marker = b'    if "," in expected_title'
     prior = old["native_spcforc_xy.py"].split(marker)[1].split(b"def select(")[0].rstrip()
@@ -121,6 +122,8 @@ def assert_nonfield_module(path, expected):
         assert_binout_source(path, expected)
     elif path.resolve() == ROOT / READER:
         assert_nonfield_reader(path, expected)
+    elif path == ROOT / "src/ls_prepost_mcp/native/versions.py":
+        assert hashlib.sha256(checked_d93_source(path)).hexdigest() == expected
     elif path == ROOT / "src/ls_prepost_mcp/native_energy.py":
         assert_energy_comparison_source(path, expected)
     elif path == ROOT / "src/ls_prepost_mcp/native_results.py":
