@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import subprocess
 from collections import Counter
 from pathlib import Path
 
@@ -54,8 +55,7 @@ def test_external_index_binds_sources_without_redistributing_private_material():
     archive = read(public)
     assert data["head"] == archive["actual_git_revision"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
     assert len(archive["product_source_identity"]) == data["products"] == 33
-    for record in archive["product_source_identity"]:
-        assert sha(ROOT / record["path"]) == record["sha256_lf"], record["path"]
+    check_source_versions(data, archive)
     for path, checksum in data["source_lf"].items():
         assert sha(ROOT / path) == checksum, path
     public_counts = {f"{k}:public": v for k, v in archive["index"]["categories"].items()}
@@ -161,3 +161,83 @@ def test_get_data_missed_page_180_and_remains_outside_the_top_three():
         assert entry["path"].startswith("src/ls_prepost_mcp/")
         begin, end = entry["lines"]
         assert 1 <= begin <= end <= len((ROOT / entry["path"]).read_text(encoding="utf8").splitlines())
+
+
+CURRENT = EVIDENCE / "a10-external-identifiers"
+
+
+def current_capture():
+    path = CURRENT / "evidence.json"
+    assert sha(path) == "b949707ddb4cce27804dfda7dff5961ac90683324dbab5d6a267a19c2a3e6bf1"
+    return read(path)
+
+
+def check_source_versions(old, prior):
+    new = current_capture()
+    public = EVIDENCE / "a10-api-identifiers/evidence.json"
+    assert sha(public) == new["public_lf"]
+    archive = read(public)
+    assert new["head"] == archive["actual_git_revision"] == "5e3412a86e86a682b83b30334c798104d2e32ad5"
+    originals = {r["path"]: r["sha256_lf"] for r in prior["product_source_identity"]}
+    sources = {r["path"]: r["sha256_lf"] for r in archive["product_source_identity"]}
+    assert sources.keys() == originals.keys() and len(sources) == new["products"] == 33
+    changed = {path for path in originals if originals[path] != sources[path]}
+    assert changed == {"src/ls_prepost_mcp/" + name + ".py"
+                       for name in ("knowledge_index", "model_recipes", "model_target_tools")}
+    for name, checksum in sources.items():
+        assert sha(ROOT / name) == checksum, name
+        if name in changed:
+            original = subprocess.check_output(
+                ["git", "--no-optional-locks", "show", old["head"] + ":" + name], cwd=ROOT, timeout=30,
+            )
+            assert hashlib.sha256(original.replace(b"\r\n", b"\n")).hexdigest() == originals[name]
+        else:
+            assert checksum == originals[name]
+
+
+def test_rebuilt_external_index_promotes_intact_api_names_without_rewriting_old_results():
+    old, new = capture(), current_capture()
+    assert new["previous_lf"] == sha(HERE / "evidence.json")
+    assert new["ranking_changed"] is True and new["changed_target"] == "python-data"
+    for key in ("task", "status", "verification", "native", "solver", "accepted", "independent_evaluation",
+                "inputs", "products", "origin_lf", "docs", "plan_sha256", "groups", "controls", "source_lf"):
+        assert new[key] == old[key], key
+    assert old["index_sha256"] != new["index_sha256"] and new["files"] == old["files"] == 130
+    assert old["probes"][9]["rank"] is None and old["broader"]["rank"] == 7
+    assert new["probes"][9]["rank"] == new["broader"]["rank"] == 2
+    assert new["probes"][9]["location"] == new["broader"]["location"] == old["broader"]["location"]
+    assert new["preceding"] == old["preceding"][:1] and new["same_diagnostic_rows"] == 21
+    assert [row["label"] for row, prev in zip(new["probes"], old["probes"], strict=True)
+            if row != prev] == ["python-data"]
+    assert all(1 <= row["rank"] <= row["limit"] == 3 for row in new["probes"])
+    changes = read(CURRENT / "changes.json")
+    assert set(changes) == {"calls01", "calls02"}
+    for name, positions in (("calls01", [19]), ("calls02", [0, 1])):
+        report, prior = new["reports"][name], old["reports"][name]
+        for key in ("calls", "rows_checked", "by_category", "hidden_checks", "rejected", "empty", "request_plan_sha256"):
+            assert report[key] == prior[key]
+        requests, responses = zip(*batch(name), strict=True)
+        rows = list(responses)
+        assert [change["position"] for change in changes[name]] == positions
+        for change in changes[name]:
+            index, result = change["position"], change["result"]
+            assert result["label"] == requests[index]["label"] == "python-data"
+            assert result["type"] == "target" and result["rank"] == 2 and rows[index] != result
+            rows[index] = result
+        encoded = json.dumps(rows, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        assert hashlib.sha256(encoded.encode()).hexdigest() == report["profile_summary_sha256"]
+    assert changes["calls01"][0]["result"] == changes["calls02"][0]["result"]
+    assert changes["calls02"][1]["result"]["count"] == 21
+
+
+def test_development_probe_overlap_is_retained():
+    probes = {label: (query, detail) for label, _, query, _, detail in read(HERE / "queries.json")}
+    profiles = read(EVIDENCE / "a10-api-identifiers/evidence.json")["sets"]
+    assert not any(p["independent_holdout"] for p in profiles.values())
+    records = {case["id"]: case for p in profiles.values() for case in read(ROOT / p["questions"]["path"])}
+    for label, key in (("python-data", "A06"), ("scl-data", "A07"), ("scl-state", "DA06")):
+        assert probes[label][0] == records[key]["text"]
+    keyword, field = probes["keyword-public"]
+    assert records["HK01"]["locator"] == keyword and records["HK01"]["field"] == field.lower()
+    assert all(keyword in records[k]["query"] for k in ("K09", "K10"))
+    assert probes["guide-cfile"][0].casefold().rstrip("s") == records["G14"]["query"].casefold()
