@@ -20,6 +20,8 @@ PID_FILE = FILE.with_name("pid-scope.json")
 LATEST = json.loads(PID_FILE.read_bytes())
 REFERENCE_FILE = FILE.with_name("reference-scope.json")
 REFERENCE = json.loads(REFERENCE_FILE.read_bytes())
+ARGUMENT_FILE = FILE.with_name("argument-scope.json")
+ARGUMENT = json.loads(ARGUMENT_FILE.read_bytes())
 
 
 def digest(path):
@@ -45,7 +47,8 @@ def test_original_omission_and_driver_failure_remain_explicit():
     assert integrated["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
     _sources(LATEST["context"]["git_head"], LATEST["modules_sha256_lf"])
     _sources(REFERENCE["context"]["git_head"], REFERENCE["modules_sha256_lf"])
-    for name, token in REFERENCE["modules_sha256_lf"].items():
+    _sources(ARGUMENT["context"]["git_head"], ARGUMENT["modules_sha256_lf"])
+    for name, token in ARGUMENT["modules_sha256_lf"].items():
         assert digest(ROOT / name) == token
     assert not re.search(r'(?<!\w)[A-Za-z]:[\\/]|\\\\|/Users/|/home/|/tmp/|@', json.dumps(DATA))
     for key in ("entity_id", "coordinates", "body_ids", "part_ids", "material_ids", "path", "elements", "nodes"):
@@ -262,3 +265,42 @@ def test_reference_classification_keeps_all_six_partial_results_and_no_unverifie
     assert not re.search(r'(?<!\w)[A-Za-z]:[\\/]|\\\\|/Users/|/home/|/tmp/|@', json.dumps(REFERENCE))
     for key in ("entity_id", "coordinates", "body_ids", "part_ids", "material_ids", "path", "elements", "nodes"):
         assert f'"{key}":' not in json.dumps(REFERENCE)
+
+
+def test_argument_validation_replay_preserves_the_rows_and_the_partial_scope():
+    assert digest(ARGUMENT_FILE) == "1d6528a9a2bdc61c2b2d72667cbcd3da019307337ea62e22820c6c3b4958e061"
+    assert ARGUMENT["previous_sha256_lf"] == digest(REFERENCE_FILE)
+    assert ARGUMENT["task"] == "G03" and ARGUMENT["schema"] == 6
+    assert ARGUMENT["read_only"] and ARGUMENT["native_executed"] is ARGUMENT["solver_executed"] is False
+    context = ARGUMENT["context"]
+    assert context["git_head"] == "426616d8770b2c9db0ccd2f9e13104891230b436"
+    assert context["git_tree"] == "84fa9528b71db30271b98daa337c49fe61ac10dc"
+    assert context["source_snapshot_sha256"] == "fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7"
+    assert not context["dirty"] and context["files"] == 1295
+    assert context["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
+    audit = ARGUMENT["verification"]
+    assert audit["host_runs"] == 6 and audit["prior_jobs"] == 48 and audit["driver_failures"] == 0
+    previous = REFERENCE["modules_sha256_lf"]
+    modules = ARGUMENT["modules_sha256_lf"]
+    assert modules.keys() == previous.keys()
+    changed = [k for k in modules if modules[k] != previous[k]]
+    assert changed == audit["changed_sources"] == ["src/ls_prepost_mcp/model_target_tools.py"]
+    assert ARGUMENT["cases"].keys() == REFERENCE["cases"].keys()
+    historical = json.dumps([DATA, SCOPE, CURRENT, LATEST, REFERENCE])
+    jobs, manifests = set(), set()
+    for case, sample in ARGUMENT["cases"].items():
+        prior = REFERENCE["cases"][case]
+        assert {**sample, "runs": prior["runs"]} == prior
+        assert set(sample["runs"]) == {"full", "compact"}
+        for profile, row in sample["runs"].items():
+            old = prior["runs"][profile]
+            assert row == dict(old, job_id=row["job_id"], manifest_sha256=row["manifest_sha256"])
+            assert re.fullmatch("[a-f0-9]{32}", row["job_id"]) and row["job_id"] not in historical
+            assert re.fullmatch("[a-f0-9]{64}", row["manifest_sha256"]) and row["manifest_sha256"] not in historical
+            jobs.add(row["job_id"])
+            manifests.add(row["manifest_sha256"])
+            assert row["status"] == "partial" and row["checks"]["requested_properties"] == "missing"
+    assert len(jobs) == len(manifests) == 6
+    assert not re.search(r'(?<!\w)[A-Za-z]:[\\/]|\\\\|/Users/|/home/|/tmp/|@', json.dumps(ARGUMENT))
+    for key in ("entity_id", "coordinates", "body_ids", "part_ids", "material_ids", "path", "elements", "nodes"):
+        assert f'"{key}":' not in json.dumps(ARGUMENT)
