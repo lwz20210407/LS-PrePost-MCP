@@ -18,6 +18,7 @@ from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.script_parameters import render_cfile
 from ls_prepost_mcp.native_macros import compile_macro
 from ls_prepost_mcp.service import Service
+from tests.node_history_macro_checks import check_compiler_extension
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = (ROOT / "docs/decisions/evidence/a07-panel-recording/observations.json").read_bytes()
@@ -124,6 +125,9 @@ def test_actual_jobs_use_one_model_and_distinct_receipts():
     current = {**DATA["source_sha256_lf"], RECORDER: CURRENT_RECORDER, COMPILER: CURRENT_COMPILER,
                NUMBERS: CURRENT_NUMBERS}
     for path, digest in current.items():
+        if path == "src/ls_prepost_mcp/native_macros.py":
+            check_compiler_extension(path, digest)
+            continue
         assert sha((ROOT / path).read_bytes().replace(b"\r\n", b"\n")) == digest
     cap, session = DATA["recording"], DATA["session"]
     assert cap["session_id"] == session["session_id"]

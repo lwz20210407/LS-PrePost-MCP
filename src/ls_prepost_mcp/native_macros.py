@@ -50,6 +50,12 @@ def macro_parameters(values):
     return values
 
 
+def _history_node_argument(prefix, suffix):
+    """Only this exact command accepts a node ID followed by the literal /0."""
+    return (re.fullmatch(r"[ \t]*genselect[ \t]+node[ \t]+add[ \t]+node[ \t]+", prefix, re.I | re.ASCII)
+            and re.fullmatch(r"/0[ \t]*", suffix))
+
+
 def bind_line(line, values, number):
     if comment(line):
         return line
@@ -62,8 +68,7 @@ def bind_line(line, values, number):
         prefix, suffix = line[:match.start()], line[match.end():]
         # The recorded node-history command uses an exact ID/0 selector.
         # Treat a slash anywhere else as a possible arithmetic operator.
-        if (re.fullmatch(r"[ \t]*genselect[ \t]+node[ \t]+add[ \t]+node[ \t]+", prefix, re.I | re.ASCII)
-                and re.fullmatch(r"/0[ \t]*", suffix)):
+        if _history_node_argument(prefix, suffix):
             if match[3] not in (None, "n") or type(value) is not int or not 1 <= value <= 2_000_000_000:
                 raise syntax_error(number, "Expected a positive node ID in the ID/0 selector")
             return literal
@@ -184,8 +189,9 @@ def compile_macro(code, parameters, macro_name=None, *, bound_picks=()):
             key, pick = match[1] or match[2], match[3]
             if key in bound_picks:
                 prefix, suffix = line[:match.start()], line[match.end():]
+                node_slot = pick == "n" and _history_node_argument(prefix, suffix)
                 if (not prefix.strip() or not prefix[-1].isspace() or prefix.count('"') % 2
-                        or suffix and not suffix[0].isspace()):
+                        or suffix and not suffix[0].isspace() and not node_slot):
                     raise syntax_error(number, 'Selector IDs must occupy complete unquoted arguments')
             reference_lines.setdefault(key, number)
             names.add(key)
