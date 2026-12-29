@@ -172,6 +172,37 @@ def current_capture():
     return read(path)
 
 
+def validation_capture():
+    path = EVIDENCE / "a10-external-validation/evidence.json"
+    assert sha(path) == "9f1ac33f60944d0eaa406c85c7561c078e5eabcc84af0cd52fb1ce707e323ef9"
+    assert not re.search(rb'(?i)pythonwoking|appdata|[a-z]:[\/]|local://|private.json|"snippet"|"text"', path.read_bytes())
+    return read(path)
+
+
+def test_external_validation_replays_both_profiles_and_keeps_prior_rankings():
+    old, new = current_capture(), validation_capture()
+    assert new["schema"] == 3 and new["previous_lf"] == sha(CURRENT / "evidence.json")
+    assert new["changed_target"] is None and new["ranking_changed"] is False
+    assert new["snapshot"] == "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734"
+    assert new["source_files"] == 1381 and new["files"] == 130
+    for key in ("task", "status", "verification", "native", "solver", "accepted", "independent_evaluation",
+                "inputs", "products", "origin_lf", "docs", "plan_sha256", "groups", "controls", "source_lf",
+                "probes", "broader", "preceding", "same_diagnostic_rows", "files"):
+        assert new[key] == old[key], key
+    for key in ("importer", "verifier", "index_sha256", "inventory_sha256"):
+        assert re.fullmatch("[a-f0-9]{64}", new[key]) and new[key] != old[key]
+    compared = new["raw_comparisons"]
+    assert len(compared) == len({row["sha256"] for row in compared.values()}) == 4
+    for batch_name, count, rows in (("calls01", 48, 67), ("calls02", 2, 24)):
+        report = new["reports"][batch_name]
+        prior = old["reports"][batch_name]
+        assert report["calls"] == count and report["rows_checked"] == rows
+        assert report == dict(prior, producer=report["producer"]) and report["producer"] != prior["producer"]
+        for profile in ("full", "compact"):
+            receipts = compared[batch_name + "-" + profile]
+            assert receipts["count"] == count and re.fullmatch("[a-f0-9]{64}", receipts["sha256"])
+
+
 def check_source_versions(old, prior):
     new = current_capture()
     public = EVIDENCE / "a10-api-identifiers/evidence.json"
@@ -184,8 +215,24 @@ def check_source_versions(old, prior):
     changed = {path for path in originals if originals[path] != sources[path]}
     assert changed == {"src/ls_prepost_mcp/" + name + ".py"
                        for name in ("knowledge_index", "model_recipes", "model_target_tools")}
+    latest = validation_capture()
+    active = EVIDENCE / "a10-recipe-validation/evidence.json"
+    assert sha(active) == latest["public_lf"]
+    refreshed = read(active)
+    assert refreshed["actual_git_revision"] == latest["head"] == "a6dde2a55e0040b92b77af25596cbc47468134ff"
+    current = {r["path"]: r["sha256_lf"] for r in refreshed["product_source_identity"]}
+    assert current.keys() == sources.keys() and latest["products"] == len(current)
+    affected = {p for p, checksum in current.items() if checksum != sources[p]}
+    assert affected == {"src/ls_prepost_mcp/automation/recipes.py", "src/ls_prepost_mcp/domain/model/persist.py"}
     for name, checksum in sources.items():
-        assert sha(ROOT / name) == checksum, name
+        assert sha(ROOT / name) == current[name], name
+        if name in affected:
+            original = subprocess.check_output(
+                ["git", "--no-optional-locks", "show", new["head"] + ":" + name], cwd=ROOT, timeout=30,
+            )
+            assert hashlib.sha256(original.replace(b"\r\n", b"\n")).hexdigest() == checksum, name
+        else:
+            assert current[name] == checksum
         if name in changed:
             original = subprocess.check_output(
                 ["git", "--no-optional-locks", "show", old["head"] + ":" + name], cwd=ROOT, timeout=30,
