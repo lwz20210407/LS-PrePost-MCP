@@ -82,7 +82,27 @@ def feature_replay():
             source = paired["measured_source"]["actual_git_head"] + ":src/ls_prepost_mcp/" + name
             blob = subprocess.check_output(["git", "show", source], cwd=ROOT)
             assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == token
-        assert digest(ROOT / "src/ls_prepost_mcp" / name) == observed[name]
+    live_path = EV / "g04-contact-geometry-recheck/geometry-replay.json"
+    assert digest(live_path) == "22fca70267000e8ac56bc5707732ac02cf5857950f04cbf3d95cd89f9744250a"
+    live = json.loads(live_path.read_bytes())
+    assert live["previous_sha256_lf"] == digest(fresh_path)
+    assert live["tree"] == "84fa9528b71db30271b98daa337c49fe61ac10dc" and live["source_file_count"] == 1295
+    assert live["measured_source"] == dict(
+        actual_git_head="426616d8770b2c9db0ccd2f9e13104891230b436", working_tree_dirty=False,
+        source_snapshot_sha256="fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7",
+        git_diff_sha256=hashlib.sha256(b"").hexdigest(),
+    )
+    assert live["source_before_after_equal"] and live["history_unique_jobs"] == 520
+    assert all(live[k] == fresh[k] for k in same)
+    sources = live["modules_sha256_lf"]
+    assert sources.keys() == observed.keys()
+    assert [k for k in observed if sources[k] != observed[k]] == live["changed_sources"] == ["model_target_tools.py"]
+    for name, token in sources.items():
+        if observed[name] != token:
+            old_blob = fresh["tree"] + ":src/ls_prepost_mcp/" + name
+            blob = subprocess.check_output(["git", "show", old_blob], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == observed[name]
+        assert digest(ROOT / "src/ls_prepost_mcp" / name) == token
     all_jobs = set()
     baseline = 0
     for report in [DATA, *(json.loads((EV / folder / "geometry-replay.json").read_bytes()) for folder in (
@@ -108,6 +128,15 @@ def feature_replay():
                 assert len(uid) == 32 and int(uid, 16) >= 0 and uid not in checked
                 checked.add(uid)
     assert len(checked) == 52 and checked.isdisjoint(all_jobs)
+    new = set()
+    for row, prior in zip(live["cases"], fresh["cases"], strict=True):
+        assert row == dict(prior, runs=row["runs"]) and row["runs"].keys() == prior["runs"].keys()
+        for profile, entries in row["runs"].items():
+            assert entries.keys() == prior["runs"][profile].keys()
+            for uid in entries.values():
+                assert len(uid) == 32 and int(uid, 16) >= 0 and uid not in new
+                new.add(uid)
+    assert len(new) == 52 and new.isdisjoint(checked | all_jobs)
     return replay
 
 
