@@ -27,6 +27,9 @@ SEARCH = json.loads((COMMANDS / "diagnostics.json").read_bytes())
 SESSION = HERE.parent / "a08-discovery-session"
 ROUTE = json.loads((SESSION / "observations.json").read_bytes())
 DIRECT = json.loads((SESSION / "diagnostics.json").read_bytes())
+VALIDATION = HERE.parent / "a08-discovery-validation"
+LEGACY = json.loads((VALIDATION / "observations.json").read_bytes())
+VALIDATED = json.loads((VALIDATION / "diagnostics.json").read_bytes())
 
 
 def sha(data):
@@ -118,15 +121,33 @@ def test_both_runs_bind_the_candidate_reader_and_the_prior_host_observations():
     assert {p for p, v in PROGRAM["source_lf"].items() if ROUTE["source_lf"][p] != v} == {
         "src/ls_prepost_mcp/operation_registry.py", "src/ls_prepost_mcp/compact_server.py",
     }
-    assert all(sha(lf(ROOT / p)) == v for p, v in ROUTE["source_lf"].items())
+    assert sha(lf(VALIDATION / "observations.json")) == "af238ed891d7ce7dbfcb82bcfc26d2d0358fd7313d0106c6217027f3b6ec7641"
+    assert sha(lf(VALIDATION / "diagnostics.json")) == "2cb4472792f05a259691c9e53eedcb6412f08f336721b32b1bb189eb16b75770"
+    assert VALIDATED["prior_lf"] == sha(lf(SESSION / "observations.json"))
+    assert VALIDATED["prior_diagnostics_lf"] == sha(lf(SESSION / "diagnostics.json"))
+    assert LEGACY["head"] == VALIDATED["head"] == "a6dde2a55e0040b92b77af25596cbc47468134ff"
+    assert LEGACY["snapshot"] == "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734"
+    assert LEGACY["snapshot_files"] == 1381 and LEGACY["tree"] == "be2ab9229f102e3fc7f9c220a7ad6f9c835c8a5b"
+    for key in ("private_files", "archives_lf", "native_executions", "tool_calls",
+                "unknown_parameter_rejections", "changed_asset_rejections"):
+        assert LEGACY[key] == ROUTE[key]
+    assert LEGACY["inventory_sha256"] not in {r["inventory_sha256"] for r in (DATA, UPDATED, CURRENT, PROGRAM, ROUTE)}
+    assert VALIDATED["raw_requests"] == 16 and VALIDATED["native_executed"] is False
+    assert VALIDATED["diagnostics"]["profiles"] == DIRECT["diagnostics"]["profiles"]
+    assert LEGACY["source_lf"].keys() == ROUTE["source_lf"].keys()
+    assert {p for p, v in LEGACY["source_lf"].items() if ROUTE["source_lf"][p] != v} == {READER}
+    assert all(sha(lf(ROOT / p)) == v for p, v in LEGACY["source_lf"].items())
 
 
 @pytest.mark.parametrize("folder,observed,diagnostics", [(HERE, DATA, PROBE), (ROUTING, UPDATED, DIAGNOSTICS),
                                                           (CONTACT, CURRENT, REQUESTS),
-                                                          (COMMANDS, PROGRAM, SEARCH), (SESSION, ROUTE, DIRECT)],
-                         ids=["isolation", "contact-routing", "contact-discovery", "native-commands", "session-route"])
+                                                          (COMMANDS, PROGRAM, SEARCH), (SESSION, ROUTE, DIRECT),
+                                                          (VALIDATION, LEGACY, VALIDATED)],
+                         ids=["isolation", "contact-routing", "contact-discovery", "native-commands", "session-route", "validation"])
 def test_both_real_git_sources_match_the_captured_files(folder, observed, diagnostics):
     if folder in (CONTACT, COMMANDS, SESSION):
+        assert diagnostics["diagnostics"]["source"] == "3764b99aaee6be0cfc1df3076f1d676cc283fa0a763c3d21752349d3d12afe7d"
+    if folder == VALIDATION:
         assert sha(lf(ROOT / READER).replace(b"\n", b"\r\n")) == diagnostics["diagnostics"]["source"]
     for path in folder.glob("*.json"):
         assert not re.search(rb"(?i)pythonwoking|appdata|[a-z]:[\\/]|DO_NOT_ECHO", path.read_bytes())
@@ -152,8 +173,9 @@ def test_both_real_git_sources_match_the_captured_files(folder, observed, diagno
 
 @pytest.mark.parametrize(
     "record,prior_record,proof", [(DATA, HISTORY, PROBE), (UPDATED, DATA, DIAGNOSTICS),
-                                    (CURRENT, UPDATED, REQUESTS), (PROGRAM, CURRENT, SEARCH), (ROUTE, PROGRAM, DIRECT)],
-    ids=["isolation", "contact-routing", "contact-discovery", "native-commands", "session-route"],
+                                    (CURRENT, UPDATED, REQUESTS), (PROGRAM, CURRENT, SEARCH), (ROUTE, PROGRAM, DIRECT),
+                                    (LEGACY, ROUTE, VALIDATED)],
+    ids=["isolation", "contact-routing", "contact-discovery", "native-commands", "session-route", "validation"],
 )
 def test_36_new_jobs_reproduce_the_prior_programs_and_review_tokens(record, prior_record, proof):
     seen, previous = set(), set()
@@ -177,12 +199,13 @@ def test_36_new_jobs_reproduce_the_prior_programs_and_review_tokens(record, prio
     assert 36 - changes == proof["raw_contracts_equal"] == 24
 
 
-@pytest.mark.parametrize("record,proof", [(UPDATED, DIAGNOSTICS), (CURRENT, REQUESTS), (PROGRAM, SEARCH), (ROUTE, DIRECT)],
-                         ids=["contact-routing", "contact-discovery", "native-commands", "session-route"])
-def test_six_archives_keep_distinct_preparations_and_dependency_paths(record, proof):
-    ids = [job["prepared"] for item in (HISTORY, DATA, UPDATED, CURRENT, PROGRAM, ROUTE) for profile in ("full", "compact")
+@pytest.mark.parametrize("record,proof", [(UPDATED, DIAGNOSTICS), (CURRENT, REQUESTS), (PROGRAM, SEARCH), (ROUTE, DIRECT),
+                                         (LEGACY, VALIDATED)],
+                         ids=["contact-routing", "contact-discovery", "native-commands", "session-route", "validation"])
+def test_seven_archives_keep_distinct_preparations_and_dependency_paths(record, proof):
+    ids = [job["prepared"] for item in (HISTORY, DATA, UPDATED, CURRENT, PROGRAM, ROUTE, LEGACY) for profile in ("full", "compact")
            for job in item["profiles"][profile]["preparations"]]
-    assert len(ids) == len(set(ids)) == 216
+    assert len(ids) == len(set(ids)) == 252
     rows = proof["comparisons"]
     assert len(rows) == 36 and sum(row["equal"] for row in rows) == 24
     for i, row in enumerate(rows):
@@ -193,12 +216,15 @@ def test_six_archives_keep_distinct_preparations_and_dependency_paths(record, pr
         assert re.fullmatch(r"[a-f0-9]{64}", row["normalized_contract"])
         if row["equal"]:
             assert row["normalized_contract"] == job["contract_sha256"]
+        if record is LEGACY:
+            assert row["equal"] is (job["contract_sha256"] == ROUTE["profiles"][profile]["preparations"][i % 18]["contract_sha256"])
 
 
 @pytest.mark.parametrize("profile,tool", (("full", "find_recipe"), ("compact", "lspp_run_operation")))
 @pytest.mark.parametrize("record,proof", [(DATA, PROBE), (UPDATED, DIAGNOSTICS),
-                                         (CURRENT, REQUESTS), (PROGRAM, SEARCH), (ROUTE, DIRECT)],
-                         ids=["isolation", "contact-routing", "contact-discovery", "native-commands", "session-route"])
+                                         (CURRENT, REQUESTS), (PROGRAM, SEARCH), (ROUTE, DIRECT),
+                                         (LEGACY, VALIDATED)],
+                         ids=["isolation", "contact-routing", "contact-discovery", "native-commands", "session-route", "validation"])
 def test_stdio_clients_distinguish_empty_incomplete_and_invalid_target(profile, tool, record, proof):
     current = proof["diagnostics"]["profiles"][profile]
     assert len(current) == 8
