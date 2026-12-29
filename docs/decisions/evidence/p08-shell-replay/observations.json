@@ -1,0 +1,2572 @@
+{
+  "410": {
+    "context": [
+      "b01da85d37537780e38dd9ed6b0ebbef50b1a003",
+      "b6c8b9bf9fcf1ba85445f0dd9cf2046b42ec1f77",
+      "e8a4f69b9a48e6a93efd3c418a75587a222155c2be985eaf2e379cc3020b6938",
+      1254
+    ],
+    "driver": "b55e138a01b139ddc91063ce6adb872a0e1528eff85a34af9065842f952ea4da",
+    "native": true,
+    "build": "410",
+    "exe": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+    "profiles": {
+      "full": {
+        "detach_shells": {
+          "profile": "full",
+          "operation": "detach_shells",
+          "reference": "mesh:detach_shells@fd29274353ca4576f808276398e193880a7336d50db038a202f17b038afe3b4f",
+          "parameters": {
+            "ids": [
+              101,
+              103
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "2947ffed0ed14acc8bbcaa0c6f5e0e7a",
+          "output": "5508d1f3de8e1687741c9aa53f89861e4e683b5027caba91e7fc99356ef6e3c1",
+          "verified": {
+            "nodes": 12,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {
+              "101": [
+                1,
+                10,
+                11,
+                4
+              ],
+              "103": [
+                4,
+                11,
+                12,
+                7
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "d63820bfade340699b52945dc63361ef",
+            "pid": 15260,
+            "start": "2026-12-29T02:02:13.790515+00:00",
+            "end": "2026-12-29T02:02:16.488700+00:00",
+            "artifact": "244db495f71fb7c3293509d5ee393d2b13de8c36756e51584ec723ccc91301a9",
+            "manifest": "e2b01218ddf4d1d16551313ee335552e1af2b4afbb111986ea79b74ff733a36f",
+            "verified": {
+              "nodes": 12,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {
+                "101": [
+                  1,
+                  10,
+                  11,
+                  4
+                ],
+                "103": [
+                  4,
+                  11,
+                  12,
+                  7
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "a2a4cf192451e35941fc19851b0757287362a8bb1e72bdb16fa0772378dcf757"
+        },
+        "smooth_shells": {
+          "profile": "full",
+          "operation": "smooth_shells",
+          "reference": "mesh:smooth_shells@6f201e3f2d22f6b2a132c63a30aaff06444fb1c2b513caf622aca9f7af1bf997",
+          "parameters": {
+            "ids": [
+              101,
+              102,
+              103,
+              104
+            ],
+            "iterations": 1,
+            "relaxation": 0.5,
+            "fixed_nodes": [
+              1
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "eb7003dc6de6450dadebe407f21ed351",
+          "output": "dc0c7bbfa59f577d601e0ffe2c4bd141a1f857d3e52742dabe41342cea91027d",
+          "verified": {
+            "nodes": 9,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {},
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "3de8ef988a6445ed90cec596b37e75eb",
+            "pid": 17504,
+            "start": "2026-12-29T02:02:17.810410+00:00",
+            "end": "2026-12-29T02:02:20.600597+00:00",
+            "artifact": "7ecd45244cea7bd682cc6b8355dbcb6c5123190e68f1e06c3161d3d07ed75170",
+            "manifest": "0e2d20799d5bbd3d06a9edcee1199df435d59f77878520c8c482cadada012887",
+            "verified": {
+              "nodes": 9,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {},
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "bdbc2f28f6b5451198935b5cbcc0fa954fc5ecf6f96136f49218082217294e0d"
+        },
+        "array_elements": {
+          "profile": "full",
+          "operation": "array_elements",
+          "reference": "mesh:array_elements@fb379f5a7765f001f15f358b1deeff63d798af761b9e5c4d6bb8c65f37c3322f",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "count": 2,
+            "translate": [
+              0.0,
+              0.0,
+              3.0
+            ],
+            "keyword": "*ELEMENT_SHELL",
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "0f9b3ca610274a8a8aa369ede713988f",
+          "output": "7ea6b23ac7aa8cd53d58cfcf061d96d919542be4c1c72e720b82efa4fb28d1cd",
+          "verified": {
+            "nodes": 17,
+            "shells": 6,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ],
+              "106": [
+                14,
+                15,
+                17,
+                16
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "535a5c82553b42b99086539c258a976b",
+            "pid": 31724,
+            "start": "2026-12-29T02:02:21.664449+00:00",
+            "end": "2026-12-29T02:02:24.316385+00:00",
+            "artifact": "c0e55a8fe980705e6719e417008adc8fa6161b011b98131f263e410745f09b30",
+            "manifest": "2aa198226a98c8e4987859320cd4b1d6ba1cf259ce56ac08221278635ab48ed3",
+            "verified": {
+              "nodes": 17,
+              "shells": 6,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ],
+                "106": [
+                  14,
+                  15,
+                  17,
+                  16
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "96862fec339bc0d82d3fd2232741e86d0e8ef33e2c66b031541ef25cbe396075"
+        },
+        "offset_shells": {
+          "profile": "full",
+          "operation": "offset_shells",
+          "reference": "mesh:offset_shells@8125f8b1bf26108bda1ac9d2d54e097114223308bfadc72ad667ed664ec34d7d",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "distance": 0.75,
+            "copy": true,
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "9454972dcaa045e3ace0ce16ac40fde2",
+          "output": "7ebd003a7febaf3a74c8c239e460b0566a9cd76aa564fafec0a2970b7b9d699f",
+          "verified": {
+            "nodes": 13,
+            "shells": 5,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "2e5c0eeca8aa4d999dd624e8d113337f",
+            "pid": 30696,
+            "start": "2026-12-29T02:02:25.583960+00:00",
+            "end": "2026-12-29T02:02:28.168031+00:00",
+            "artifact": "36f86c45cc643d6aac53b5376b1769e71439da54064999fcccc920929c29bf2b",
+            "manifest": "979c0d4dcb3c4ba451db9b72ead729e3829a64d75d72e5e5ddbd92d03afc48e5",
+            "verified": {
+              "nodes": 13,
+              "shells": 5,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "7da21d9cc8d535ecece1df11e2cf0f604c5829371bd808113c7226242aaee1e3"
+        }
+      },
+      "compact": {
+        "detach_shells": {
+          "profile": "compact",
+          "operation": "detach_shells",
+          "reference": "mesh:detach_shells@fd29274353ca4576f808276398e193880a7336d50db038a202f17b038afe3b4f",
+          "parameters": {
+            "ids": [
+              101,
+              103
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "7795f3c5339848258572b6ffc9ee7c26",
+          "output": "5508d1f3de8e1687741c9aa53f89861e4e683b5027caba91e7fc99356ef6e3c1",
+          "verified": {
+            "nodes": 12,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {
+              "101": [
+                1,
+                10,
+                11,
+                4
+              ],
+              "103": [
+                4,
+                11,
+                12,
+                7
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "a1fa40c992fe436f91651d97712d13dc",
+            "pid": 17352,
+            "start": "2026-12-29T02:02:40.917408+00:00",
+            "end": "2026-12-29T02:02:44.040385+00:00",
+            "artifact": "e899eeb46f9c07f43823caa4be064add2e9a5902195bdb6d94ec09be11bf25c2",
+            "manifest": "12543a255b3be95c83c2d7d2814839b4a3b4c30baeb39d628c73b518897902e4",
+            "verified": {
+              "nodes": 12,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {
+                "101": [
+                  1,
+                  10,
+                  11,
+                  4
+                ],
+                "103": [
+                  4,
+                  11,
+                  12,
+                  7
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "40fcf37045ee158fbcf790ce6a8a608a2e6899dfabb134e79cbf8a6689210fb9"
+        },
+        "smooth_shells": {
+          "profile": "compact",
+          "operation": "smooth_shells",
+          "reference": "mesh:smooth_shells@6f201e3f2d22f6b2a132c63a30aaff06444fb1c2b513caf622aca9f7af1bf997",
+          "parameters": {
+            "ids": [
+              101,
+              102,
+              103,
+              104
+            ],
+            "iterations": 1,
+            "relaxation": 0.5,
+            "fixed_nodes": [
+              1
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "f9cbc08e08424ce9b2cddb58674a78a4",
+          "output": "dc0c7bbfa59f577d601e0ffe2c4bd141a1f857d3e52742dabe41342cea91027d",
+          "verified": {
+            "nodes": 9,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {},
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "0c009f80255c46e99e28bf3b610d6f4c",
+            "pid": 3128,
+            "start": "2026-12-29T02:02:45.849973+00:00",
+            "end": "2026-12-29T02:02:49.062443+00:00",
+            "artifact": "fdeb17614af528dbc770880dc5dba2275b293bd4168dbe4d939b0501b47163c7",
+            "manifest": "4e68b9f36c26e04a298525d1e0eb9d82b01bb25d2acc9a9642dfe95d4ad3e631",
+            "verified": {
+              "nodes": 9,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {},
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "15911f7cdc3e2122d61e3b98904c9501eeb160baa2d48b70915102b49b4ce5f9"
+        },
+        "array_elements": {
+          "profile": "compact",
+          "operation": "array_elements",
+          "reference": "mesh:array_elements@fb379f5a7765f001f15f358b1deeff63d798af761b9e5c4d6bb8c65f37c3322f",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "count": 2,
+            "translate": [
+              0.0,
+              0.0,
+              3.0
+            ],
+            "keyword": "*ELEMENT_SHELL",
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "94ab3bc1c8624d22ba5a209e15f12a88",
+          "output": "7ea6b23ac7aa8cd53d58cfcf061d96d919542be4c1c72e720b82efa4fb28d1cd",
+          "verified": {
+            "nodes": 17,
+            "shells": 6,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ],
+              "106": [
+                14,
+                15,
+                17,
+                16
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "df5cd03b12594d4482f9af34e6508c96",
+            "pid": 31984,
+            "start": "2026-12-29T02:02:50.693405+00:00",
+            "end": "2026-12-29T02:02:53.971980+00:00",
+            "artifact": "ec40d78769cbd25a2ae85cbdf87236f09e70512e864e3be29574adc15d0682b1",
+            "manifest": "5ed6d35c6751e69f34036826659bbc583141447018c52d7a06ce30b9311ae760",
+            "verified": {
+              "nodes": 17,
+              "shells": 6,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ],
+                "106": [
+                  14,
+                  15,
+                  17,
+                  16
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "f39605e49e08242c5f227cc6c793e755767058c56332aca9e53f5735ad82b584"
+        },
+        "offset_shells": {
+          "profile": "compact",
+          "operation": "offset_shells",
+          "reference": "mesh:offset_shells@8125f8b1bf26108bda1ac9d2d54e097114223308bfadc72ad667ed664ec34d7d",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "distance": 0.75,
+            "copy": true,
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "44da65e2aa47415b86446775541af942",
+          "output": "7ebd003a7febaf3a74c8c239e460b0566a9cd76aa564fafec0a2970b7b9d699f",
+          "verified": {
+            "nodes": 13,
+            "shells": 5,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "4f148396bec443409f63aa06a9c9546d",
+            "pid": 4220,
+            "start": "2026-12-29T02:02:56.149961+00:00",
+            "end": "2026-12-29T02:03:00.188821+00:00",
+            "artifact": "15ac6df5d3bc079301680c682c8c89ff7bc3b61f23f40a5faee7615eb8718cdc",
+            "manifest": "3b375812920dfe6959da95a866df89abffccff487d068df45bccf565da01b42c",
+            "verified": {
+              "nodes": 13,
+              "shells": 5,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "185c4730f5e0c120155b126f6c62616d80285354d68bdf4295b6702b1a71fb5f"
+        }
+      }
+    }
+  },
+  "411": {
+    "context": [
+      "b01da85d37537780e38dd9ed6b0ebbef50b1a003",
+      "b6c8b9bf9fcf1ba85445f0dd9cf2046b42ec1f77",
+      "e8a4f69b9a48e6a93efd3c418a75587a222155c2be985eaf2e379cc3020b6938",
+      1254
+    ],
+    "driver": "b55e138a01b139ddc91063ce6adb872a0e1528eff85a34af9065842f952ea4da",
+    "native": true,
+    "build": "411",
+    "exe": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+    "profiles": {
+      "full": {
+        "detach_shells": {
+          "profile": "full",
+          "operation": "detach_shells",
+          "reference": "mesh:detach_shells@fd29274353ca4576f808276398e193880a7336d50db038a202f17b038afe3b4f",
+          "parameters": {
+            "ids": [
+              101,
+              103
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "b6ab218a24cf4aa5ac949326b9ff62b6",
+          "output": "5508d1f3de8e1687741c9aa53f89861e4e683b5027caba91e7fc99356ef6e3c1",
+          "verified": {
+            "nodes": 12,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {
+              "101": [
+                1,
+                10,
+                11,
+                4
+              ],
+              "103": [
+                4,
+                11,
+                12,
+                7
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "ef09373cf2ca422a8f27acdbfd6e5aa2",
+            "pid": 4028,
+            "start": "2026-12-29T02:03:33.393729+00:00",
+            "end": "2026-12-29T02:03:36.411813+00:00",
+            "artifact": "c5ad56ca6394784656acfcb02793321b8b441335ad1e102d49127f7e4fe3238a",
+            "manifest": "656bba7fd88644badb1fba83092d6a88def88d738065def709e8d16bba906621",
+            "verified": {
+              "nodes": 12,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {
+                "101": [
+                  1,
+                  10,
+                  11,
+                  4
+                ],
+                "103": [
+                  4,
+                  11,
+                  12,
+                  7
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "5fbb12f714ef83915ac94f7f7104cc7abf8c8a1f8b1dd75cdf405f8f14d0ff26"
+        },
+        "smooth_shells": {
+          "profile": "full",
+          "operation": "smooth_shells",
+          "reference": "mesh:smooth_shells@6f201e3f2d22f6b2a132c63a30aaff06444fb1c2b513caf622aca9f7af1bf997",
+          "parameters": {
+            "ids": [
+              101,
+              102,
+              103,
+              104
+            ],
+            "iterations": 1,
+            "relaxation": 0.5,
+            "fixed_nodes": [
+              1
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "055b01d4ce8942a09cb59e6c5e52d720",
+          "output": "dc0c7bbfa59f577d601e0ffe2c4bd141a1f857d3e52742dabe41342cea91027d",
+          "verified": {
+            "nodes": 9,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {},
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "b087a52022fd4c448972fc7c108dd116",
+            "pid": 15936,
+            "start": "2026-12-29T02:03:37.794485+00:00",
+            "end": "2026-12-29T02:03:40.461446+00:00",
+            "artifact": "d0f52b845641a250ba6d877e487e6dde02c4948935ac348e6a5d9861910f0c7c",
+            "manifest": "c9493459229a0aa10fb6de13f3b25ca092353dc09ec90937332616da733c5174",
+            "verified": {
+              "nodes": 9,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {},
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "fbe74a511017034754d9535ef12625a5ba7ef6be72d8e9e286a43525ce97e823"
+        },
+        "array_elements": {
+          "profile": "full",
+          "operation": "array_elements",
+          "reference": "mesh:array_elements@fb379f5a7765f001f15f358b1deeff63d798af761b9e5c4d6bb8c65f37c3322f",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "count": 2,
+            "translate": [
+              0.0,
+              0.0,
+              3.0
+            ],
+            "keyword": "*ELEMENT_SHELL",
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "1d05b0619f0142f586094b6771187f4f",
+          "output": "7ea6b23ac7aa8cd53d58cfcf061d96d919542be4c1c72e720b82efa4fb28d1cd",
+          "verified": {
+            "nodes": 17,
+            "shells": 6,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ],
+              "106": [
+                14,
+                15,
+                17,
+                16
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "8108b8fb0507462db4be533a8263bc93",
+            "pid": 2908,
+            "start": "2026-12-29T02:03:42.182318+00:00",
+            "end": "2026-12-29T02:03:44.398943+00:00",
+            "artifact": "14c9a720543456cc9fdbdcc1d99c672edbcfb00225701717863c78afe55143bb",
+            "manifest": "66cfc0ac563cc1859f7b20d29249173c7025a56a50bc3f6e4448b4072f2a8255",
+            "verified": {
+              "nodes": 17,
+              "shells": 6,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ],
+                "106": [
+                  14,
+                  15,
+                  17,
+                  16
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "76a899b45bff4aacc3b4f521f4833a3cf7dc376f8c38566d3cf5c1c930b9ce18"
+        },
+        "offset_shells": {
+          "profile": "full",
+          "operation": "offset_shells",
+          "reference": "mesh:offset_shells@8125f8b1bf26108bda1ac9d2d54e097114223308bfadc72ad667ed664ec34d7d",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "distance": 0.75,
+            "copy": true,
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "e34c7856a56948788db6ade2fe6fc01e",
+          "output": "7ebd003a7febaf3a74c8c239e460b0566a9cd76aa564fafec0a2970b7b9d699f",
+          "verified": {
+            "nodes": 13,
+            "shells": 5,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "7a45efc30b5243b7b3a7ea59dcb5b707",
+            "pid": 13180,
+            "start": "2026-12-29T02:03:45.936712+00:00",
+            "end": "2026-12-29T02:03:48.662608+00:00",
+            "artifact": "881aa245ae1db14449f25233f9d1befc0336249023e5ef15bdac98de67913342",
+            "manifest": "f75b65521cb21b098939392e628830b8c3ce876c990f8310c9beb96671e57c59",
+            "verified": {
+              "nodes": 13,
+              "shells": 5,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "26dd6900fc6a48e0952c6d53a2ef7a58d66d9bfd4ef91e07671b304bf3044c6b"
+        }
+      },
+      "compact": {
+        "detach_shells": {
+          "profile": "compact",
+          "operation": "detach_shells",
+          "reference": "mesh:detach_shells@fd29274353ca4576f808276398e193880a7336d50db038a202f17b038afe3b4f",
+          "parameters": {
+            "ids": [
+              101,
+              103
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "ccf6667cdf3d4c979ca6631d2021ab2c",
+          "output": "5508d1f3de8e1687741c9aa53f89861e4e683b5027caba91e7fc99356ef6e3c1",
+          "verified": {
+            "nodes": 12,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {
+              "101": [
+                1,
+                10,
+                11,
+                4
+              ],
+              "103": [
+                4,
+                11,
+                12,
+                7
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "9b83d3845cbe4fe09b9db61d4d574f91",
+            "pid": 31280,
+            "start": "2026-12-29T02:04:02.741527+00:00",
+            "end": "2026-12-29T02:04:04.958441+00:00",
+            "artifact": "ea2f8200f4a2927b66a9e9d3d7379bffd924b3418e5cd275be03d57c89e86523",
+            "manifest": "51dfd12156b20f6791945ef774a275bdcf7d6d8d98dcad2180a55278fc5a8916",
+            "verified": {
+              "nodes": 12,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {
+                "101": [
+                  1,
+                  10,
+                  11,
+                  4
+                ],
+                "103": [
+                  4,
+                  11,
+                  12,
+                  7
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "a935c64b47ffdb17ce96880b79de2e1a432890037505a8fd48fc74dac33cb662"
+        },
+        "smooth_shells": {
+          "profile": "compact",
+          "operation": "smooth_shells",
+          "reference": "mesh:smooth_shells@6f201e3f2d22f6b2a132c63a30aaff06444fb1c2b513caf622aca9f7af1bf997",
+          "parameters": {
+            "ids": [
+              101,
+              102,
+              103,
+              104
+            ],
+            "iterations": 1,
+            "relaxation": 0.5,
+            "fixed_nodes": [
+              1
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "91715b9b8d054aa586a99f107ed15872",
+          "output": "dc0c7bbfa59f577d601e0ffe2c4bd141a1f857d3e52742dabe41342cea91027d",
+          "verified": {
+            "nodes": 9,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {},
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "f2a2743ca861455c95ccb087901f1f38",
+            "pid": 19808,
+            "start": "2026-12-29T02:04:07.049238+00:00",
+            "end": "2026-12-29T02:04:09.304693+00:00",
+            "artifact": "3db9e264e0499ecf97ce058ae354cf378093da748df3f3ea43a36fc632042b09",
+            "manifest": "c9c35fd013e34377725a606c7419e285cbe3fb7251f425f79b291be25368a62a",
+            "verified": {
+              "nodes": 9,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {},
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "ffc29be3e2c742f584c5825d1fc84e0fb1c335a812dad65f26b8865e0d2e646d"
+        },
+        "array_elements": {
+          "profile": "compact",
+          "operation": "array_elements",
+          "reference": "mesh:array_elements@fb379f5a7765f001f15f358b1deeff63d798af761b9e5c4d6bb8c65f37c3322f",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "count": 2,
+            "translate": [
+              0.0,
+              0.0,
+              3.0
+            ],
+            "keyword": "*ELEMENT_SHELL",
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "c1df965f0b2344c7a17b62ca7b8975e0",
+          "output": "7ea6b23ac7aa8cd53d58cfcf061d96d919542be4c1c72e720b82efa4fb28d1cd",
+          "verified": {
+            "nodes": 17,
+            "shells": 6,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ],
+              "106": [
+                14,
+                15,
+                17,
+                16
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "a1dfec9eea244e86a77002eb2ab91c1b",
+            "pid": 3484,
+            "start": "2026-12-29T02:04:11.393132+00:00",
+            "end": "2026-12-29T02:04:13.638899+00:00",
+            "artifact": "886aa46ace76df4f1a3f27a393d1ea32daf14c15e30dcb635daa28870aa6c0a9",
+            "manifest": "44261c608d642b7090e9d2481a23a3894f4d58f26d66c1332d8724e3b661df23",
+            "verified": {
+              "nodes": 17,
+              "shells": 6,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ],
+                "106": [
+                  14,
+                  15,
+                  17,
+                  16
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "d3dea1635156117e71b59bb3ac8c168e8b31d4fce7dc5e62ecd2020691213ae0"
+        },
+        "offset_shells": {
+          "profile": "compact",
+          "operation": "offset_shells",
+          "reference": "mesh:offset_shells@8125f8b1bf26108bda1ac9d2d54e097114223308bfadc72ad667ed664ec34d7d",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "distance": 0.75,
+            "copy": true,
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "a9e9f9fdbe174f698da3370426247601",
+          "output": "7ebd003a7febaf3a74c8c239e460b0566a9cd76aa564fafec0a2970b7b9d699f",
+          "verified": {
+            "nodes": 13,
+            "shells": 5,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "4201350672244d1e972d7eba16322b8d",
+            "pid": 3432,
+            "start": "2026-12-29T02:04:16.162449+00:00",
+            "end": "2026-12-29T02:04:18.553247+00:00",
+            "artifact": "02918a52cce10b80ab9b1c715f7f088b27035189de41c8c3cd81a4e1bce902c6",
+            "manifest": "3b139233a87f29bc798aa3c4a1b9ff8e3d54517be65b52fb7fecce4b89d30029",
+            "verified": {
+              "nodes": 13,
+              "shells": 5,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "80a23042baad31a32e2120fdc013ce2d0942aa5f54ef81d92016b899f2499fa4"
+        }
+      }
+    }
+  },
+  "412": {
+    "context": [
+      "b01da85d37537780e38dd9ed6b0ebbef50b1a003",
+      "b6c8b9bf9fcf1ba85445f0dd9cf2046b42ec1f77",
+      "e8a4f69b9a48e6a93efd3c418a75587a222155c2be985eaf2e379cc3020b6938",
+      1254
+    ],
+    "driver": "b55e138a01b139ddc91063ce6adb872a0e1528eff85a34af9065842f952ea4da",
+    "native": true,
+    "build": "412",
+    "exe": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+    "profiles": {
+      "full": {
+        "detach_shells": {
+          "profile": "full",
+          "operation": "detach_shells",
+          "reference": "mesh:detach_shells@fd29274353ca4576f808276398e193880a7336d50db038a202f17b038afe3b4f",
+          "parameters": {
+            "ids": [
+              101,
+              103
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "254fa14deee7461e96cc9c243178cf07",
+          "output": "5508d1f3de8e1687741c9aa53f89861e4e683b5027caba91e7fc99356ef6e3c1",
+          "verified": {
+            "nodes": 12,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {
+              "101": [
+                1,
+                10,
+                11,
+                4
+              ],
+              "103": [
+                4,
+                11,
+                12,
+                7
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "fd6f2316467a421db680bd981d18db97",
+            "pid": 31564,
+            "start": "2026-12-29T02:04:56.642443+00:00",
+            "end": "2026-12-29T02:05:03.930017+00:00",
+            "artifact": "63d60757659448eaeb0ad56f1fb4a927830c5cff3928084a63b86c3db53d3167",
+            "manifest": "738821e033c4a1cdf14a866a5ec096a0e3407c5be3e5ffdc10d5fdb4f1a8d4a2",
+            "verified": {
+              "nodes": 12,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {
+                "101": [
+                  1,
+                  10,
+                  11,
+                  4
+                ],
+                "103": [
+                  4,
+                  11,
+                  12,
+                  7
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "12974390c5f0bc21ddd97d0e7172f0592ed876bd1b0a1edb2822727b367bf967"
+        },
+        "smooth_shells": {
+          "profile": "full",
+          "operation": "smooth_shells",
+          "reference": "mesh:smooth_shells@6f201e3f2d22f6b2a132c63a30aaff06444fb1c2b513caf622aca9f7af1bf997",
+          "parameters": {
+            "ids": [
+              101,
+              102,
+              103,
+              104
+            ],
+            "iterations": 1,
+            "relaxation": 0.5,
+            "fixed_nodes": [
+              1
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "c5bdac7df5fb4199ae32ffd4d8454ca1",
+          "output": "dc0c7bbfa59f577d601e0ffe2c4bd141a1f857d3e52742dabe41342cea91027d",
+          "verified": {
+            "nodes": 9,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {},
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "5b80d41769734f2e938f64a599358b09",
+            "pid": 6072,
+            "start": "2026-12-29T02:05:05.786564+00:00",
+            "end": "2026-12-29T02:05:07.846720+00:00",
+            "artifact": "bfee0ce01a761fd034c935b945fc98b05863d9f3c2d30bb602dce44eb59cceed",
+            "manifest": "fcbefd451d318a95b026256c55c23dbfea5a9b998d40ec2ffabdb7eb7253662f",
+            "verified": {
+              "nodes": 9,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {},
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "720aec310e70c9b169cda455ad767a337013bec3c930a34e29e74e07a3cc5bbf"
+        },
+        "array_elements": {
+          "profile": "full",
+          "operation": "array_elements",
+          "reference": "mesh:array_elements@fb379f5a7765f001f15f358b1deeff63d798af761b9e5c4d6bb8c65f37c3322f",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "count": 2,
+            "translate": [
+              0.0,
+              0.0,
+              3.0
+            ],
+            "keyword": "*ELEMENT_SHELL",
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "2278c0bc867e490aa15dc4ad5a8b4506",
+          "output": "7ea6b23ac7aa8cd53d58cfcf061d96d919542be4c1c72e720b82efa4fb28d1cd",
+          "verified": {
+            "nodes": 17,
+            "shells": 6,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ],
+              "106": [
+                14,
+                15,
+                17,
+                16
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "cc0963692da646cdaab51c5607e8f4d2",
+            "pid": 3628,
+            "start": "2026-12-29T02:05:09.439334+00:00",
+            "end": "2026-12-29T02:05:12.088049+00:00",
+            "artifact": "0184f9db2fcec0a2145122d1c68741d8b968bc4b8e9a767c81dff434279bb381",
+            "manifest": "bb0f092499b3f03d59e4b44549ace813a2564a1f66383f63f6b21b75d9747f28",
+            "verified": {
+              "nodes": 17,
+              "shells": 6,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ],
+                "106": [
+                  14,
+                  15,
+                  17,
+                  16
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "2987686a7bf632233247982f3b75b4d965c7ccaf8aa8a435aa3b0799d132cf36"
+        },
+        "offset_shells": {
+          "profile": "full",
+          "operation": "offset_shells",
+          "reference": "mesh:offset_shells@8125f8b1bf26108bda1ac9d2d54e097114223308bfadc72ad667ed664ec34d7d",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "distance": 0.75,
+            "copy": true,
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "f2eaceccc2fd41779b8a45b5c53d2a9e",
+          "output": "7ebd003a7febaf3a74c8c239e460b0566a9cd76aa564fafec0a2970b7b9d699f",
+          "verified": {
+            "nodes": 13,
+            "shells": 5,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "14f907d13fa4443d922192de34445afe",
+            "pid": 22968,
+            "start": "2026-12-29T02:05:13.677782+00:00",
+            "end": "2026-12-29T02:05:16.182734+00:00",
+            "artifact": "1eb5a1a80f52606484d9a8fea2391415856307ee23267e0b5a1507bccf71cfc1",
+            "manifest": "9622c96300227bc221ac5c6fa2584e2bc0d5d86bb83277db0c7dbd7f3067da80",
+            "verified": {
+              "nodes": 13,
+              "shells": 5,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "49ad5cb20ab4aa140fdd62dc9bfd3943712426141546289acfe8f42b43c4c3c3"
+        }
+      },
+      "compact": {
+        "detach_shells": {
+          "profile": "compact",
+          "operation": "detach_shells",
+          "reference": "mesh:detach_shells@fd29274353ca4576f808276398e193880a7336d50db038a202f17b038afe3b4f",
+          "parameters": {
+            "ids": [
+              101,
+              103
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "f952f417499d447c86c3fb33079a414c",
+          "output": "5508d1f3de8e1687741c9aa53f89861e4e683b5027caba91e7fc99356ef6e3c1",
+          "verified": {
+            "nodes": 12,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {
+              "101": [
+                1,
+                10,
+                11,
+                4
+              ],
+              "103": [
+                4,
+                11,
+                12,
+                7
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "cccad121c73445a78710bb8af1ea0a90",
+            "pid": 31496,
+            "start": "2026-12-29T02:05:32.507139+00:00",
+            "end": "2026-12-29T02:05:34.941497+00:00",
+            "artifact": "502618af91a51d5baedeae03302b4c391864d1654893556c51236e7d911a508d",
+            "manifest": "9fc7ff21f2cbe6cf750d73b7e1763d4bf0e6fb694a3cba7d4498b3310692ee4f",
+            "verified": {
+              "nodes": 12,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {
+                "101": [
+                  1,
+                  10,
+                  11,
+                  4
+                ],
+                "103": [
+                  4,
+                  11,
+                  12,
+                  7
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "846030de8ed5aea43d8be6dd356f7a17bb79af5a67edb55778604fc5538bea03"
+        },
+        "smooth_shells": {
+          "profile": "compact",
+          "operation": "smooth_shells",
+          "reference": "mesh:smooth_shells@6f201e3f2d22f6b2a132c63a30aaff06444fb1c2b513caf622aca9f7af1bf997",
+          "parameters": {
+            "ids": [
+              101,
+              102,
+              103,
+              104
+            ],
+            "iterations": 1,
+            "relaxation": 0.5,
+            "fixed_nodes": [
+              1
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "7354062aed5f4e6a92f3b80d4b0bdb82",
+          "output": "dc0c7bbfa59f577d601e0ffe2c4bd141a1f857d3e52742dabe41342cea91027d",
+          "verified": {
+            "nodes": 9,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {},
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "979fae0eef474ab4ada032e24d046635",
+            "pid": 31780,
+            "start": "2026-12-29T02:05:36.575860+00:00",
+            "end": "2026-12-29T02:05:38.592185+00:00",
+            "artifact": "4619a2d890914dc84a781eb41f6d0abf8ac441853542d769883e9574d71e6592",
+            "manifest": "153b21012bf3d71a2c1535788c7cb513fed973cddf7ca87855f766f4abfa7cd0",
+            "verified": {
+              "nodes": 9,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {},
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "7aa2eb41bb6fda562d9f45adbff6722f4940d976bdd037591045b80acaf45676"
+        },
+        "array_elements": {
+          "profile": "compact",
+          "operation": "array_elements",
+          "reference": "mesh:array_elements@fb379f5a7765f001f15f358b1deeff63d798af761b9e5c4d6bb8c65f37c3322f",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "count": 2,
+            "translate": [
+              0.0,
+              0.0,
+              3.0
+            ],
+            "keyword": "*ELEMENT_SHELL",
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "8acab091913748c08335249b9fceb7d8",
+          "output": "7ea6b23ac7aa8cd53d58cfcf061d96d919542be4c1c72e720b82efa4fb28d1cd",
+          "verified": {
+            "nodes": 17,
+            "shells": 6,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ],
+              "106": [
+                14,
+                15,
+                17,
+                16
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "a9d31ca9a53348deb77a9f96bae58f0c",
+            "pid": 30816,
+            "start": "2026-12-29T02:05:40.098587+00:00",
+            "end": "2026-12-29T02:05:42.078980+00:00",
+            "artifact": "1c42f8dfa9a6ff500933e42bf59234b24dae44d87038bd94daa7cbe00aad9ac8",
+            "manifest": "854da6f121973fe0d8c332a5e618effa5efce0a18484ef7fb22596bfffad01cb",
+            "verified": {
+              "nodes": 17,
+              "shells": 6,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ],
+                "106": [
+                  14,
+                  15,
+                  17,
+                  16
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "613ae2678bd5e1524d2d8de11c78505a02a9e7bb36072f41be421f1383faf0cb"
+        },
+        "offset_shells": {
+          "profile": "compact",
+          "operation": "offset_shells",
+          "reference": "mesh:offset_shells@8125f8b1bf26108bda1ac9d2d54e097114223308bfadc72ad667ed664ec34d7d",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "distance": 0.75,
+            "copy": true,
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "8922843bb50e4bc196ad5300a304f574",
+          "output": "7ebd003a7febaf3a74c8c239e460b0566a9cd76aa564fafec0a2970b7b9d699f",
+          "verified": {
+            "nodes": 13,
+            "shells": 5,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "0e56f190c6e24a589140d9059e244999",
+            "pid": 12596,
+            "start": "2026-12-29T02:05:43.896586+00:00",
+            "end": "2026-12-29T02:05:45.935647+00:00",
+            "artifact": "bcde52995ec1cd8feb546fced5833a4b80f9c3b3f92699fdd0c5f8d846ce82bf",
+            "manifest": "5debb523fef82ef23477e410c2717ac59e0816068ee8349ad6a6a6f7badbe17e",
+            "verified": {
+              "nodes": 13,
+              "shells": 5,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "dc314e2e0ed188f3edbd07f86cde485e11ba26170119edd03dffc60ab991b919"
+        }
+      }
+    }
+  },
+  "413": {
+    "context": [
+      "b01da85d37537780e38dd9ed6b0ebbef50b1a003",
+      "b6c8b9bf9fcf1ba85445f0dd9cf2046b42ec1f77",
+      "e8a4f69b9a48e6a93efd3c418a75587a222155c2be985eaf2e379cc3020b6938",
+      1254
+    ],
+    "driver": "b55e138a01b139ddc91063ce6adb872a0e1528eff85a34af9065842f952ea4da",
+    "native": true,
+    "build": "413",
+    "exe": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+    "profiles": {
+      "full": {
+        "detach_shells": {
+          "profile": "full",
+          "operation": "detach_shells",
+          "reference": "mesh:detach_shells@fd29274353ca4576f808276398e193880a7336d50db038a202f17b038afe3b4f",
+          "parameters": {
+            "ids": [
+              101,
+              103
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "dd595d05ebd44e88a4451648b479d95e",
+          "output": "5508d1f3de8e1687741c9aa53f89861e4e683b5027caba91e7fc99356ef6e3c1",
+          "verified": {
+            "nodes": 12,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {
+              "101": [
+                1,
+                10,
+                11,
+                4
+              ],
+              "103": [
+                4,
+                11,
+                12,
+                7
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "24d53ef9e4274370834b761830a0da99",
+            "pid": 39524,
+            "start": "2026-12-27T22:26:30.509183+00:00",
+            "end": "2026-12-27T22:26:32.478129+00:00",
+            "artifact": "0e5334c730e833fdd4b4e8be6fb50ed3afe4dc1e043190e3f11daa741fda5393",
+            "manifest": "153f2f78e7666ecc702a72ce127dbd6f750a389a55dbe1dd146d63535f829824",
+            "verified": {
+              "nodes": 12,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {
+                "101": [
+                  1,
+                  10,
+                  11,
+                  4
+                ],
+                "103": [
+                  4,
+                  11,
+                  12,
+                  7
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "4f85a809eaaf17f073d2651bfef7a70807e95821159d530201d95ca5c8aa4dd6"
+        },
+        "smooth_shells": {
+          "profile": "full",
+          "operation": "smooth_shells",
+          "reference": "mesh:smooth_shells@6f201e3f2d22f6b2a132c63a30aaff06444fb1c2b513caf622aca9f7af1bf997",
+          "parameters": {
+            "ids": [
+              101,
+              102,
+              103,
+              104
+            ],
+            "iterations": 1,
+            "relaxation": 0.5,
+            "fixed_nodes": [
+              1
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "348ed33d876d4505812c8a577f83a1f7",
+          "output": "dc0c7bbfa59f577d601e0ffe2c4bd141a1f857d3e52742dabe41342cea91027d",
+          "verified": {
+            "nodes": 9,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {},
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "b64ba23ad3404a2a8537a5c147dfbf22",
+            "pid": 32984,
+            "start": "2026-12-27T22:26:33.508325+00:00",
+            "end": "2026-12-27T22:26:35.392833+00:00",
+            "artifact": "1e3c3156f8880c31ecf05d821de1d5973e98d8cff273f46c3ba37458004a2bed",
+            "manifest": "1f46e90849906620ffd2df5856f195ecd9552fb6105cdef5aa049eca5a2c092a",
+            "verified": {
+              "nodes": 9,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {},
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "aae798c82c606673086d3985b7907b976eabb36c449aaee3f000d59d2eb5f4cf"
+        },
+        "array_elements": {
+          "profile": "full",
+          "operation": "array_elements",
+          "reference": "mesh:array_elements@fb379f5a7765f001f15f358b1deeff63d798af761b9e5c4d6bb8c65f37c3322f",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "count": 2,
+            "translate": [
+              0.0,
+              0.0,
+              3.0
+            ],
+            "keyword": "*ELEMENT_SHELL",
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "8d0f0093f0554d37b19e4c1980219427",
+          "output": "7ea6b23ac7aa8cd53d58cfcf061d96d919542be4c1c72e720b82efa4fb28d1cd",
+          "verified": {
+            "nodes": 17,
+            "shells": 6,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ],
+              "106": [
+                14,
+                15,
+                17,
+                16
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "45084b345b794e2287bc3e1ce39264a9",
+            "pid": 41504,
+            "start": "2026-12-27T22:26:36.446277+00:00",
+            "end": "2026-12-27T22:26:38.337993+00:00",
+            "artifact": "2ae90e365c2084857127b60eec7654598439a81f9370ccaaca13c3ed1fe92e6f",
+            "manifest": "03c3ef73e9e619faab25cf79cd36049aaaf5e8f2d1255ca45c76ed1c30462c81",
+            "verified": {
+              "nodes": 17,
+              "shells": 6,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ],
+                "106": [
+                  14,
+                  15,
+                  17,
+                  16
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "cb1e8c52bbb611fa3ee0e2ada6d6184fe44716c9992dce1fd1d3523c0ae5f1d6"
+        },
+        "offset_shells": {
+          "profile": "full",
+          "operation": "offset_shells",
+          "reference": "mesh:offset_shells@8125f8b1bf26108bda1ac9d2d54e097114223308bfadc72ad667ed664ec34d7d",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "distance": 0.75,
+            "copy": true,
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "b6531092df71425394be599db67a3023",
+          "output": "7ebd003a7febaf3a74c8c239e460b0566a9cd76aa564fafec0a2970b7b9d699f",
+          "verified": {
+            "nodes": 13,
+            "shells": 5,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "d318aff1f6944eb5b4a0f86a20b96e86",
+            "pid": 22480,
+            "start": "2026-12-27T22:26:39.389070+00:00",
+            "end": "2026-12-27T22:26:41.302356+00:00",
+            "artifact": "061564d3ec79305a3f06cc2d0baf1e26a373dd687a7257bd391f9e118fce8a82",
+            "manifest": "f43a7e3665287108669882f650e95b1166b05f33526ff7f3ebd312b53e4b39dd",
+            "verified": {
+              "nodes": 13,
+              "shells": 5,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "e7951f1ed0616020c56a16f8ef93881cc20314df188e3c24fb99fab60773bc0c"
+        }
+      },
+      "compact": {
+        "detach_shells": {
+          "profile": "compact",
+          "operation": "detach_shells",
+          "reference": "mesh:detach_shells@fd29274353ca4576f808276398e193880a7336d50db038a202f17b038afe3b4f",
+          "parameters": {
+            "ids": [
+              101,
+              103
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "7066fe3324fa4997a1a26a211e1373cf",
+          "output": "5508d1f3de8e1687741c9aa53f89861e4e683b5027caba91e7fc99356ef6e3c1",
+          "verified": {
+            "nodes": 12,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {
+              "101": [
+                1,
+                10,
+                11,
+                4
+              ],
+              "103": [
+                4,
+                11,
+                12,
+                7
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "f6064a3d8fbd4e528dc82537c8561c72",
+            "pid": 38612,
+            "start": "2026-12-27T22:26:51.327583+00:00",
+            "end": "2026-12-27T22:26:53.247878+00:00",
+            "artifact": "d56c9a5f2bfc3755025bf374b14afe37016cf677ba9186c8532b67d232a3854d",
+            "manifest": "53d9a19836bd3c47042c62efddd8f76768b40d9b7546b6388b4aecd1e2c1f5bc",
+            "verified": {
+              "nodes": 12,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {
+                "101": [
+                  1,
+                  10,
+                  11,
+                  4
+                ],
+                "103": [
+                  4,
+                  11,
+                  12,
+                  7
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "ffaf5e2fae698d65ca9af4d9779c52935d3e778cdbcf5c2833c91e0624863962"
+        },
+        "smooth_shells": {
+          "profile": "compact",
+          "operation": "smooth_shells",
+          "reference": "mesh:smooth_shells@6f201e3f2d22f6b2a132c63a30aaff06444fb1c2b513caf622aca9f7af1bf997",
+          "parameters": {
+            "ids": [
+              101,
+              102,
+              103,
+              104
+            ],
+            "iterations": 1,
+            "relaxation": 0.5,
+            "fixed_nodes": [
+              1
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "160023f293c2419189acc6fdf7c0647b",
+          "output": "dc0c7bbfa59f577d601e0ffe2c4bd141a1f857d3e52742dabe41342cea91027d",
+          "verified": {
+            "nodes": 9,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {},
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "66e27b30a922449e82729b61c65bc7e8",
+            "pid": 16108,
+            "start": "2026-12-27T22:26:54.292288+00:00",
+            "end": "2026-12-27T22:26:56.191270+00:00",
+            "artifact": "0c5439f1888ac8d768eb8461fe49953cf0cc7149c0e660a678a5185eb2f5fe8e",
+            "manifest": "53562920206e6d7c34f18f209c8b2c7a8f2e70b3c8f814642399fa978d506807",
+            "verified": {
+              "nodes": 9,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {},
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "6967a6837b3436fd2ce509623bd07a12b6c52dda093ba70653b268174653059c"
+        },
+        "array_elements": {
+          "profile": "compact",
+          "operation": "array_elements",
+          "reference": "mesh:array_elements@fb379f5a7765f001f15f358b1deeff63d798af761b9e5c4d6bb8c65f37c3322f",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "count": 2,
+            "translate": [
+              0.0,
+              0.0,
+              3.0
+            ],
+            "keyword": "*ELEMENT_SHELL",
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "cbb54a10ebc94cee95cc579c1567675d",
+          "output": "7ea6b23ac7aa8cd53d58cfcf061d96d919542be4c1c72e720b82efa4fb28d1cd",
+          "verified": {
+            "nodes": 17,
+            "shells": 6,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ],
+              "106": [
+                14,
+                15,
+                17,
+                16
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "a1592688dfd14bef80d741b41838b7d8",
+            "pid": 41024,
+            "start": "2026-12-27T22:26:57.274789+00:00",
+            "end": "2026-12-27T22:26:59.158690+00:00",
+            "artifact": "2e17e2ccd2d582982806526d61d30e0ac7bcf33ffff57faf42d75b3b713b888f",
+            "manifest": "b58d6f9a8614b8ace4a7a4e8c0cd6835c4919abf230fb5abecf9b5fd4a4975ad",
+            "verified": {
+              "nodes": 17,
+              "shells": 6,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ],
+                "106": [
+                  14,
+                  15,
+                  17,
+                  16
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "4a7e7de3712ebabdeeed1dbf3fb0763231fcac826806200f5024841a0ac95252"
+        },
+        "offset_shells": {
+          "profile": "compact",
+          "operation": "offset_shells",
+          "reference": "mesh:offset_shells@8125f8b1bf26108bda1ac9d2d54e097114223308bfadc72ad667ed664ec34d7d",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "distance": 0.75,
+            "copy": true,
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "e7434856f45d40d890239b592d2dad67",
+          "output": "7ebd003a7febaf3a74c8c239e460b0566a9cd76aa564fafec0a2970b7b9d699f",
+          "verified": {
+            "nodes": 13,
+            "shells": 5,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "bbaa2f15fcf0478e808d2a24b63ddf8d",
+            "pid": 23788,
+            "start": "2026-12-27T22:27:00.215146+00:00",
+            "end": "2026-12-27T22:27:02.103903+00:00",
+            "artifact": "4b87c61bef9fca95f8c30344951f4e63b796148a97ab8558645e42e912760f22",
+            "manifest": "cab3c67ed614ef476cd6762f63c6eb6d390865adaee3c44bb9b4ee97cbcbd89f",
+            "verified": {
+              "nodes": 13,
+              "shells": 5,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "f8b046ba1d5a8407e81191f7de95d7510a30ced9edba6b132d22a6f83bf88ca5"
+        }
+      }
+    }
+  },
+  "414": {
+    "context": [
+      "b01da85d37537780e38dd9ed6b0ebbef50b1a003",
+      "b6c8b9bf9fcf1ba85445f0dd9cf2046b42ec1f77",
+      "e8a4f69b9a48e6a93efd3c418a75587a222155c2be985eaf2e379cc3020b6938",
+      1254
+    ],
+    "driver": "b55e138a01b139ddc91063ce6adb872a0e1528eff85a34af9065842f952ea4da",
+    "native": true,
+    "build": "414",
+    "exe": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+    "profiles": {
+      "full": {
+        "detach_shells": {
+          "profile": "full",
+          "operation": "detach_shells",
+          "reference": "mesh:detach_shells@fd29274353ca4576f808276398e193880a7336d50db038a202f17b038afe3b4f",
+          "parameters": {
+            "ids": [
+              101,
+              103
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "3e50b899468a4e1ebd4c3212ab403275",
+          "output": "5508d1f3de8e1687741c9aa53f89861e4e683b5027caba91e7fc99356ef6e3c1",
+          "verified": {
+            "nodes": 12,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {
+              "101": [
+                1,
+                10,
+                11,
+                4
+              ],
+              "103": [
+                4,
+                11,
+                12,
+                7
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "0430f7c027a043a1b2401ed866915335",
+            "pid": 2716,
+            "start": "2026-12-29T02:06:17.966731+00:00",
+            "end": "2026-12-29T02:06:21.939588+00:00",
+            "artifact": "a707b917a73ad5fed85588d990289363aa75b086016fd6fef956b38a4e64b464",
+            "manifest": "e479b62fdeae16262038833208a4e0244fc989114018028f37fcd121497d05a2",
+            "verified": {
+              "nodes": 12,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {
+                "101": [
+                  1,
+                  10,
+                  11,
+                  4
+                ],
+                "103": [
+                  4,
+                  11,
+                  12,
+                  7
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "3e5ae220701dedeaf1e7fa6663a89110d2f9bfd06b8deca52e54d551b87a6eb3"
+        },
+        "smooth_shells": {
+          "profile": "full",
+          "operation": "smooth_shells",
+          "reference": "mesh:smooth_shells@6f201e3f2d22f6b2a132c63a30aaff06444fb1c2b513caf622aca9f7af1bf997",
+          "parameters": {
+            "ids": [
+              101,
+              102,
+              103,
+              104
+            ],
+            "iterations": 1,
+            "relaxation": 0.5,
+            "fixed_nodes": [
+              1
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "4d574ac386f74adf9af55f48813db07e",
+          "output": "dc0c7bbfa59f577d601e0ffe2c4bd141a1f857d3e52742dabe41342cea91027d",
+          "verified": {
+            "nodes": 9,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {},
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "1ee4a0772acb4cfa8cb0160317f1950d",
+            "pid": 8884,
+            "start": "2026-12-29T02:06:23.420839+00:00",
+            "end": "2026-12-29T02:06:27.084826+00:00",
+            "artifact": "43756528d912773dbdefbe94a0301afb07ca40cabc7524c85f92658291c39e95",
+            "manifest": "2c5b5d50ed5b2860f16e5947690ce25fd89980641b8e91066a8902499e24acd6",
+            "verified": {
+              "nodes": 9,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {},
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "6a80d6bfeb6894d0e3d25be045ad13c1b0db3fc35b03a19d025b1ef9e380e432"
+        },
+        "array_elements": {
+          "profile": "full",
+          "operation": "array_elements",
+          "reference": "mesh:array_elements@fb379f5a7765f001f15f358b1deeff63d798af761b9e5c4d6bb8c65f37c3322f",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "count": 2,
+            "translate": [
+              0.0,
+              0.0,
+              3.0
+            ],
+            "keyword": "*ELEMENT_SHELL",
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "bf00e3438a0841d39e602cea677b5406",
+          "output": "7ea6b23ac7aa8cd53d58cfcf061d96d919542be4c1c72e720b82efa4fb28d1cd",
+          "verified": {
+            "nodes": 17,
+            "shells": 6,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ],
+              "106": [
+                14,
+                15,
+                17,
+                16
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "6fc8930b1d55460589c33304de401e53",
+            "pid": 28316,
+            "start": "2026-12-29T02:06:28.794566+00:00",
+            "end": "2026-12-29T02:06:32.684011+00:00",
+            "artifact": "54d108ea770c940d92afc8ce42a8e84fa1219c01bfdcc29adca7be4af7d5b169",
+            "manifest": "4e15fdb30b434fd54c45eb31eec1535e928d0336d9a84f1ebe39f24156764cbe",
+            "verified": {
+              "nodes": 17,
+              "shells": 6,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ],
+                "106": [
+                  14,
+                  15,
+                  17,
+                  16
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "7a4023300898e5fa362cd6caadcce68dcaf1eca55c8b36100c7db40e56fa3786"
+        },
+        "offset_shells": {
+          "profile": "full",
+          "operation": "offset_shells",
+          "reference": "mesh:offset_shells@8125f8b1bf26108bda1ac9d2d54e097114223308bfadc72ad667ed664ec34d7d",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "distance": 0.75,
+            "copy": true,
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "e9814696f6cf489aacf395f87837c7d0",
+          "output": "7ebd003a7febaf3a74c8c239e460b0566a9cd76aa564fafec0a2970b7b9d699f",
+          "verified": {
+            "nodes": 13,
+            "shells": 5,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "94098573f6144ff7a8b6515870f854fc",
+            "pid": 33016,
+            "start": "2026-12-29T02:06:34.169356+00:00",
+            "end": "2026-12-29T02:06:37.817676+00:00",
+            "artifact": "d64a5e8fa2053ebc91dbd849594f94fd093e0adcc2ea0d6d5ad3cb37a5e041a2",
+            "manifest": "c215a2d95169e60c5e88b80f22acd268b83342afe21f9b6278cfe77779d958da",
+            "verified": {
+              "nodes": 13,
+              "shells": 5,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "cbf98ec090f7e070d8c894514fdbe0aee375b56ae6c0048fbb3952550832949f"
+        }
+      },
+      "compact": {
+        "detach_shells": {
+          "profile": "compact",
+          "operation": "detach_shells",
+          "reference": "mesh:detach_shells@fd29274353ca4576f808276398e193880a7336d50db038a202f17b038afe3b4f",
+          "parameters": {
+            "ids": [
+              101,
+              103
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "f53a4c8b2cc6499d9c559b953a9e5fe5",
+          "output": "5508d1f3de8e1687741c9aa53f89861e4e683b5027caba91e7fc99356ef6e3c1",
+          "verified": {
+            "nodes": 12,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {
+              "101": [
+                1,
+                10,
+                11,
+                4
+              ],
+              "103": [
+                4,
+                11,
+                12,
+                7
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "172823f4c6d74241af5a2b2772d766b6",
+            "pid": 13196,
+            "start": "2026-12-29T02:06:49.128846+00:00",
+            "end": "2026-12-29T02:06:52.605152+00:00",
+            "artifact": "045bbc5777b2f6fe5afb109eecb5d14cdcf1ca403c1c0e95c9a48a31a01029a1",
+            "manifest": "936695ae82004dd26fd017d0ba6fb65158cfadb44c2f268c996492bbf3d90467",
+            "verified": {
+              "nodes": 12,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {
+                "101": [
+                  1,
+                  10,
+                  11,
+                  4
+                ],
+                "103": [
+                  4,
+                  11,
+                  12,
+                  7
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "9328eaccaff273701793e4650e54e339edc3dad4f57c4cc06b98b2fb422b074e"
+        },
+        "smooth_shells": {
+          "profile": "compact",
+          "operation": "smooth_shells",
+          "reference": "mesh:smooth_shells@6f201e3f2d22f6b2a132c63a30aaff06444fb1c2b513caf622aca9f7af1bf997",
+          "parameters": {
+            "ids": [
+              101,
+              102,
+              103,
+              104
+            ],
+            "iterations": 1,
+            "relaxation": 0.5,
+            "fixed_nodes": [
+              1
+            ],
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "8b59e88c1cb74430addf6642d293a184",
+          "output": "dc0c7bbfa59f577d601e0ffe2c4bd141a1f857d3e52742dabe41342cea91027d",
+          "verified": {
+            "nodes": 9,
+            "shells": 4,
+            "max_error": 0.0,
+            "changed_elements": {},
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "2402797f42ec4c05af743794344644b2",
+            "pid": 17148,
+            "start": "2026-12-29T02:06:54.075563+00:00",
+            "end": "2026-12-29T02:06:57.608246+00:00",
+            "artifact": "c3b9988551729413442047983abc458bcaca115c3e7ed2e09ad1242483515b44",
+            "manifest": "dc47fb524f558929f8a8d8f0693a5939b0e9e4fdae7d0839bfb8606b95d45815",
+            "verified": {
+              "nodes": 9,
+              "shells": 4,
+              "max_error": 0.0,
+              "changed_elements": {},
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "ac3adc350ec28afe786225767ad4c288faf0957cb1d7f1a047dddb43ebc8f3af"
+        },
+        "array_elements": {
+          "profile": "compact",
+          "operation": "array_elements",
+          "reference": "mesh:array_elements@fb379f5a7765f001f15f358b1deeff63d798af761b9e5c4d6bb8c65f37c3322f",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "count": 2,
+            "translate": [
+              0.0,
+              0.0,
+              3.0
+            ],
+            "keyword": "*ELEMENT_SHELL",
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "043493d9d72b48419001c5a29c04c0e5",
+          "output": "7ea6b23ac7aa8cd53d58cfcf061d96d919542be4c1c72e720b82efa4fb28d1cd",
+          "verified": {
+            "nodes": 17,
+            "shells": 6,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ],
+              "106": [
+                14,
+                15,
+                17,
+                16
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "f2d05f778a7a4ced8c06997be5a51dd7",
+            "pid": 5164,
+            "start": "2026-12-29T02:06:59.115059+00:00",
+            "end": "2026-12-29T02:07:02.715943+00:00",
+            "artifact": "513d51dffef34d3b0b7a8dd362484dc1ee1637423b0d76da339fd4b0989830b4",
+            "manifest": "9f93644758f5a364e450d6ff9484635d35f55e8fe339ca6b7e07b19a3ed73f72",
+            "verified": {
+              "nodes": 17,
+              "shells": 6,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ],
+                "106": [
+                  14,
+                  15,
+                  17,
+                  16
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "290734ea9f5d1410773c948c30c70468d2f60c343dbc1f85929e57bb104c61b2"
+        },
+        "offset_shells": {
+          "profile": "compact",
+          "operation": "offset_shells",
+          "reference": "mesh:offset_shells@8125f8b1bf26108bda1ac9d2d54e097114223308bfadc72ad667ed664ec34d7d",
+          "parameters": {
+            "ids": [
+              101
+            ],
+            "distance": 0.75,
+            "copy": true,
+            "units": "mm"
+          },
+          "model": "69258d4af37d855fc535a93481198cedd41cc9946255266df66a9e9aabf5b46a",
+          "host": "84bf6c3ca7354efaacb72c1c0528b9f4",
+          "output": "7ebd003a7febaf3a74c8c239e460b0566a9cd76aa564fafec0a2970b7b9d699f",
+          "verified": {
+            "nodes": 13,
+            "shells": 5,
+            "max_error": 0.0,
+            "changed_elements": {
+              "105": [
+                10,
+                11,
+                13,
+                12
+              ]
+            },
+            "dangling": false
+          },
+          "export": {
+            "engine_status": "unverified",
+            "validated": true,
+            "job": "6457ef6040fc47fca51d8c0bffa1a8f2",
+            "pid": 14396,
+            "start": "2026-12-29T02:07:03.944286+00:00",
+            "end": "2026-12-29T02:07:07.683745+00:00",
+            "artifact": "e287159f947764563c84242e1c5cce950de3a199e1656223745aa3b99c5c037a",
+            "manifest": "683829d6ce15a48fee5f7300c735e98be1decc839b7dafda42f15bbd1fb34612",
+            "verified": {
+              "nodes": 13,
+              "shells": 5,
+              "max_error": 0.0,
+              "changed_elements": {
+                "105": [
+                  10,
+                  11,
+                  13,
+                  12
+                ]
+              },
+              "dangling": false
+            },
+            "exit_code": 0,
+            "source_modified": false
+          },
+          "recipe_receipt": "258ef4257f1ec8e918ba05a6785fc4b16cf4b63e523fa9af72b03034ebde1dc8"
+        }
+      }
+    }
+  }
+}
