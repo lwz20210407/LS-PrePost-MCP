@@ -8,6 +8,10 @@ from typing import TextIO
 from .native_numbers import parse_native_number
 
 
+class NativeFieldTimeError(ValueError):
+    """A native field table contains an invalid state time."""
+
+
 def read_native_fields(
     stream: TextIO, fields: Sequence[str], *, deleted: Set[tuple[int, int]] = frozenset(),
 ) -> list[dict[str, str]]:
@@ -25,7 +29,10 @@ def read_native_fields(
         for name in ("state", "entity_id"):
             if not re.fullmatch(r"[1-9][0-9]*", row[name]):
                 raise ValueError(f"Invalid native {name}")
-        parse_native_number(row["time"])
+        try:
+            parse_native_number(row["time"])
+        except ValueError as exc:
+            raise NativeFieldTimeError(f"Invalid field time at row {reader.line_num}: {exc}") from exc
         # A deleted element may have no field values. Keep its row for ID, time
         # and duplicate checks, then let the caller remove it before tensor math.
         inactive = (int(row["state"]), int(row["entity_id"])) in deleted

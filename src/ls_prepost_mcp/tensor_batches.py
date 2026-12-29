@@ -14,6 +14,7 @@ from .fringe_sampling import RTOL, TIME_RTOL, _table, _verified_export
 from .fringe_validation import confirm_staging, digest, require, verify_batch
 from .jobs import fingerprint
 from .native.versions import require_capability
+from .native_field_table import NativeFieldTimeError
 from .native_results import STAGING_BYTE_LIMIT, STAGING_FILE_LIMIT, STRESS_KEYS, field_script
 
 BATCH_SIZE = 1000
@@ -123,6 +124,11 @@ def run(service, snapshot, manifest, family, ids, state, time, layer, units, *, 
         require(isinstance(uid, str) and re.fullmatch("[0-9a-f]{32}", uid) and uid not in jobs,
                 "Missing or repeated native tensor job ID")
         jobs.append(uid)
+        # The raw clock may be rejected before the child publishes its CSV.
+        # Classify that failure alongside other state-time evidence checks.
+        error = job.get("error")
+        if isinstance(error, dict) and error.get("type") == NativeFieldTimeError.__name__:
+            progress.update(stage="evidence")
         require(job["status"] == "succeeded" and job["action"] == "extract_native_fields",
                 f"Native tensor child failed: {job.get('error')}")
         progress.update(stage="evidence")
