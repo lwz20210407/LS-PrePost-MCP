@@ -1,0 +1,24 @@
+schema_version: 1
+id: detach_one_shell
+name: Detach the interior shell in the isolated 3 by 3 grid
+task_id: P08
+channel: cfile
+template: template.cfile
+description: Temporary GUI-derived candidate for the nine-shell fixture only. Check exported connectivity before use.
+requires_model: true
+input_kind: keyword
+contexts: [batch]
+parameters:
+  type: object
+  properties:
+    shell_id: {type: integer, minimum: 1, maximum: 99999999}
+    first_node: {type: integer, minimum: 1, maximum: 99999999}
+  required: [shell_id, first_node]
+  additionalProperties: false
+outputs:
+  - name: detached.k
+    kind: keyword
+versions_verified: []
+execution_modes:
+  c_nographics: {status: unverified, evidence: "Pending independent cfile replay"}
+  runc: {status: unverified, evidence: "Not tested"}
