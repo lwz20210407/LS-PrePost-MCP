@@ -47,9 +47,21 @@ def boundary_route():
     return data
 
 
+def reference_route():
+    path = HERE / "d69r.json"
+    assert digest(path) == "4b1182cfe2e144fb7589265422a537f5d540fcf5ed92b370b8273981324551b0"
+    data = json.loads(path.read_bytes())
+    assert data["head"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert data["tree"] == "a65b482710788d1c2250d84d62d5384235b52ff0"
+    assert data["snapshot"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
+    assert data["previous_route_lf"] == digest(HERE / "d69.json")
+    assert data["intermediate_lf"] == digest(HERE / "d65.json")
+    return data
+
+
 def contact_source(path):
     """Check the live source as well as the earlier contact replay's binding."""
-    data = boundary_route()
+    data = reference_route()
     assert digest(ROOT / path) == data["sources_lf"][path], path
     return data["prior_sources_lf"][path]
 
