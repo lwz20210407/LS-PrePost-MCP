@@ -14,6 +14,8 @@ TOOLS = {"compact": "lspp_run_operation", "full": "save_model"}
 TYPOS = ["expected_count", "expected_part_id", "output_dir"]
 COUNTS = {"nodes": 1946, "elements": 1341}
 PARTS = [10, 20, 100]
+PERSIST = "src/ls_prepost_mcp/domain/model/persist.py"
+OLD_SAVE = "6cff650411a689c48f1d9b041dbb93cb195143f276e560ba5e206ff865b02fc1"
 TARGET = "src/ls_prepost_mcp/model_target_tools.py"
 BEFORE = "55da875f57854c63ef6683b8ee482973a3c32b0c09f7aa0829fa03799dafa353"
 
@@ -23,6 +25,12 @@ def _digest(path):
 
 
 def _current():
+    path = RECORD.with_name("exclusive-save.json")
+    assert _digest(path) == "40a66d93b9f53a86ad7ee61a7ef56785c63e0ae3a8cc38d38014deb7fbf6865d"
+    return json.loads(path.read_bytes())
+
+
+def _schema():
     path = RECORD.with_name("save-schema.json")
     assert _digest(path) == "1468cf7eaee808219ac13b93065e37a6eadf9c46676621484ef558f893a21130"
     return json.loads(path.read_bytes())
@@ -45,6 +53,10 @@ def test_save_model_stdio_five_builds_bind_source_and_preserve_previous_failure(
     for path, checksum in record["source_identity"].items():
         if path == "src/ls_prepost_mcp/compact_server.py":
             assert_compact_direct_extension(ROOT / path, checksum)
+            continue
+        if path == PERSIST:
+            assert checksum == OLD_SAVE == _schema()["source_identity"][path]
+            assert _current()["source_identity"][path] == _digest(ROOT / path)
             continue
         if path == TARGET:
             assert checksum == BEFORE
@@ -141,7 +153,10 @@ def test_zero_count_and_empty_part_expectations_are_preserved_and_checked_before
     assert after.keys() - before.keys() == {"src/ls_prepost_mcp/domain/model/tree.py"}
     assert {key for key in before if before[key] != after[key]} == {"src/ls_prepost_mcp/compact_server.py"}
     for name, expected in after.items():
-        if name == TARGET:
+        if name == PERSIST:
+            assert expected == OLD_SAVE == _schema()["source_identity"][name]
+            assert _current()["source_identity"][name] == _digest(ROOT / name)
+        elif name == TARGET:
             assert expected == BEFORE
             assert _current()["source_identity"][name] == _digest(ROOT / name)
         else:
@@ -239,7 +254,7 @@ def test_before_and_after_model_check_change_are_separate_equivalent_runs():
 
 
 def test_both_save_schemas_preserve_reopen_diagnostics_across_the_five_builds():
-    current = _current()
+    current = _schema()
     previous = json.loads(RECORD.with_name("zero-counts.json").read_bytes())
     assert current["actual_git_revision"] == "5e3412a86e86a682b83b30334c798104d2e32ad5"
     assert current["source_tree"] == "75dc6a763e2188c69f6e2e7442d1053b79d3720c"
@@ -257,17 +272,22 @@ def test_both_save_schemas_preserve_reopen_diagnostics_across_the_five_builds():
     }
     assert {k for k in before if before[k] != after[k]} == {TARGET}
     for name, token in after.items():
-        assert _digest(ROOT / name) == token, name
+        assert (OLD_SAVE if name == PERSIST else _digest(ROOT / name)) == token, name
     _check_unknown_arguments(current)
     ids, engines = _verify_native_counts(current, dict(nodes=0, elements=0), [])
     for old, wrong, parts in ((previous, dict(nodes=0, elements=0), []), (read(), dict(COUNTS, nodes=1947), [10, 20, 101])):
         prior_ids, prior_engines = _verify_native_counts(old, wrong, parts)
         assert ids.isdisjoint(prior_ids) and engines.isdisjoint(prior_engines)
+    _check_output_and_groups(previous, current, schema_changed=True)
+
+
+def _check_output_and_groups(previous, current, *, schema_changed):
     old_groups = {(g["version"], g["profile"]): g for g in previous["groups"]}
+    assert len(old_groups) == 10
     assert len({g["schema_sha256"] for g in current["groups"]}) == 2
     for group in current["groups"]:
         prior = old_groups.pop((group["version"], group["profile"]))
-        assert group["schema_sha256"] != prior["schema_sha256"]
+        assert (group["schema_sha256"] != prior["schema_sha256"]) is schema_changed
         for key in ("config_sha256", "executable_sha256"):
             assert group[key] == prior[key]
         for row in group["requests"]:
@@ -281,3 +301,30 @@ def test_both_save_schemas_preserve_reopen_diagnostics_across_the_five_builds():
                 expected = dict(cwd=folder, load_name="mainboltaexpl.k", normalized=False)
                 assert obs["input_open"] == (expected if reopened else None)
     assert not old_groups
+
+
+def test_exclusive_publish_preserves_both_save_interfaces_and_five_builds():
+    current, previous = _current(), _schema()
+    assert current["actual_git_revision"] == "a6dde2a55e0040b92b77af25596cbc47468134ff"
+    assert current["source_tree"] == "be2ab9229f102e3fc7f9c220a7ad6f9c835c8a5b"
+    assert current["source_count"] == 1381 and current["source_snapshot_sha256"] == (
+        "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734"
+    )
+    assert current["plan_sha256"] == "ef6668138e1e8f8e94ee451c0ae850a803c0036ebf7d4ba398ad7f7d98e2cf23"
+    for key in ("input_tree", "task", "auditor_sha256", "prior"):
+        assert current[key] == previous[key]
+    before, after = previous["source_identity"], current["source_identity"]
+    assert len(after) == 19 and before.keys() == after.keys()
+    assert {name for name in after if after[name] != before[name]} == {PERSIST}
+    assert before[PERSIST] == OLD_SAVE
+    for name, token in after.items():
+        assert _digest(ROOT / name) == token, name
+    _check_unknown_arguments(current)
+    _check_output_and_groups(previous, current, schema_changed=False)
+    ids, engines = _verify_native_counts(current, dict(nodes=0, elements=0), [])
+    zero = json.loads(RECORD.with_name("zero-counts.json").read_bytes())
+    for old in (previous, zero, read()):
+        counts = dict(COUNTS, nodes=1947) if old["source_count"] == 1333 else dict(nodes=0, elements=0)
+        parts = [10, 20, 101] if old["source_count"] == 1333 else []
+        prior_ids, prior_engines = _verify_native_counts(old, counts, parts)
+        assert ids.isdisjoint(prior_ids) and engines.isdisjoint(prior_engines)
