@@ -1,4 +1,4 @@
-"""D34 real stdio run_script(language="macro") in the two execution contexts."""
+"""Real stdio run_script(language="macro") in the two execution contexts."""
 
 import hashlib
 import json
@@ -21,6 +21,13 @@ HERE = ROOT / "docs/decisions/evidence/a05-direct-macro"
 RAW = (HERE / "observations.json").read_bytes().replace(b"\r\n", b"\n")
 RUN = json.loads(RAW)
 BATCH, SESSION = RUN["runs"]
+CURRENT = HERE.parent / "a05-compact-session"
+SESSION_RAW = (CURRENT / "observations.json").read_bytes().replace(b"\r\n", b"\n")
+REFRESH = json.loads(SESSION_RAW)
+MEASUREMENTS = pytest.mark.parametrize(
+    "row", [*RUN["runs"], *REFRESH["runs"]],
+    ids=["batch", "session", "full-batch", "compact-gui"],
+)
 MAC = ROOT / "examples/native/part_sets/panel.mac"
 MODEL = MAC.with_name("panels.k")
 
@@ -57,6 +64,36 @@ def test_two_serial_mcp_macro_requests_enter_bound_cfiles():
     assert BATCH["output_sha256"] != SESSION["output_sha256"]  # Generated timestamps differ.
 
 
+def test_explicit_compact_gui_session_uses_the_same_macro_and_geometry():
+    assert digest(SESSION_RAW) == "b3db2bcb9c302f61e166194e1428a05232f51d153da836ac8c1a030b294b6fa4"
+    assert REFRESH["actual_git_revision"] == "89cbcc18cd8690277f0d57c24bec17aa853609e3"
+    assert REFRESH["tree"] == "83e8b5b0697af9f41b461cd89900068ebf8a78fd"
+    assert REFRESH["source_snapshot_sha256"] == "62c3ea926a2637c7e0d4c541c610a42b81ba338dadf4a2bab0dc4bbed359e109"
+    assert REFRESH["source_files"] == 1344 and REFRESH["raw"]["n01"]["file_count"] == 161
+    assert REFRESH["private_desktops"] == 1 and REFRESH["serial_processes"] == 2
+    assert REFRESH["fixed_file_version"] == REFRESH["file_version"] == "4.13.0.1"
+    for key in ("source_macro_sha256", "source_model_sha256", "geometry", "output_body_lf_sha256", "selection",
+                "dispatch", "native_macro_exec", "whole_file_dispatched", "automatic_task_promotion",
+                "protected_user_settings_unchanged", "version_source", "exe_sha256", "config_sha256"):
+        assert REFRESH[key] == RUN[key]
+    batch, session = REFRESH["runs"]
+    assert batch["route"] == {"tool": "run_script", "execution": "batch"}
+    assert batch["engine_status"] == "unverified" and batch["returncode"] == 0 and not batch["graphics"]
+    assert session["route"]["tool"] == "lspp_run_operation" and session["route"]["execution"] == "gui"
+    assert session["route"]["route"] == "session" and session["route"]["rejected"] == "context"
+    assert session["session_closed"] and session["input_identity_verified"] and session["output_adopted"]
+    assert session["active_directory"] == "output_job"
+    assert datetime.fromisoformat(batch["finished_at"]) < datetime.fromisoformat(session["started_at"])
+    assert len({x[key] for x in (*RUN["runs"], *REFRESH["runs"])
+                for key in ("job", "actual_preparation", "prepared_macro")}) == 12
+    for old, current in zip(RUN["runs"], REFRESH["runs"], strict=True):
+        assert datetime.fromisoformat(current["started_at"]) < datetime.fromisoformat(current["finished_at"])
+        for key in ("context", "profile", "bindings", "overrides", "bound", "bound_sha256", "bundle_sha256",
+                    "status", "error", "verified_artifacts", "counts", "program_sha256", "native_trace",
+                    "distance_printed", "distance_reference", "delta", "transport"):
+            assert old[key] == current[key]
+
+
 def test_direct_macro_products_belong_to_the_observed_revision():
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT, timeout=25)
@@ -64,15 +101,23 @@ def test_direct_macro_products_belong_to_the_observed_revision():
     assert len(RUN["source_lf"]) == 15
     for path in (MAC, MODEL):
         assert digest(path.read_bytes().replace(b"\r\n", b"\n")) == RUN["source_lf"][path.relative_to(ROOT).as_posix()]
+    assert len(REFRESH["source_lf"]) == 18
+    assert REFRESH["source_lf"].keys() == RUN["source_lf"].keys() | {
+        "src/ls_prepost_mcp/operation_registry.py", "src/ls_prepost_mcp/data/operations.json",
+        "src/ls_prepost_mcp/native/versions.py",
+    }
+    for path, expected in REFRESH["source_lf"].items():
+        assert digest((ROOT / path).read_bytes().replace(b"\r\n", b"\n")) == expected, path
     if git("rev-parse", "--is-shallow-repository").strip() == b"true":
         pytest.skip("Historical source verification needs a complete checkout")
-    revision = RUN["actual_git_revision"]
-    assert git("rev-parse", revision + "^{tree}").decode().strip() == RUN["tree"]
-    for path, expected in RUN["source_lf"].items():
-        assert digest(git("show", revision + ":" + path).replace(b"\r\n", b"\n")) == expected
+    for record in (RUN, REFRESH):
+        revision = record["actual_git_revision"]
+        assert git("rev-parse", revision + "^{tree}").decode().strip() == record["tree"]
+        for path, expected in record["source_lf"].items():
+            assert digest(git("show", revision + ":" + path).replace(b"\r\n", b"\n")) == expected
 
 
-@pytest.mark.parametrize("row", RUN["runs"], ids=["batch", "session"])
+@MEASUREMENTS
 def test_prepare_macro_and_reconstruct_both_expanded_output_lines(tmp_path, row):
     service = Service(Settings(tmp_path))
     target = row["bindings"]["dst"]
@@ -91,14 +136,14 @@ def test_prepare_macro_and_reconstruct_both_expanded_output_lines(tmp_path, row)
     assert digest(block.replace("\n", "\r\n").encode()) == row["bound_sha256"]
     assert data["source_sha256"] == row["program_sha256"] == data["sha256"] == row["bundle_sha256"]
     commands = (folder / "program.cfile").read_text(encoding="ascii").splitlines()
-    if row is SESSION:
+    if row["context"] == "session":
         commands = [bind_output_paths(line, [target], "$JOB") for line in commands]
         assert commands[0] == 'parameter dst "$JOB/diagonal.k"'
         assert commands[-1] == 'save keyword "$JOB/diagonal.k"'
     assert commands == row["native_trace"][:6] + row["native_trace"][-1:]
 
 
-@pytest.mark.parametrize("row", RUN["runs"], ids=["batch", "session"])
+@MEASUREMENTS
 def test_direct_macro_measurements_match_the_source_and_exported_geometry(tmp_path, row):
     nodes, shells = _mesh(MODEL)
     mesh = RUN["geometry"]
