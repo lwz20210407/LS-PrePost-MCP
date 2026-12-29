@@ -11,6 +11,7 @@ import pytest
 
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.service import Service
+from tests.energy_reader_evidence import TIME_SHA, verify_d75
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / "docs/decisions/evidence/q12-ascii-erosion/observations.json"
@@ -127,7 +128,20 @@ def test_public_glstat_sources_and_current_replay():
     assert len({r[k] for data in (*captures, recent, updated) for r in data["cases"] for k in keys}) == 1008
     assert sum(r["samples"] for r in updated["cases"]) == 37341
     assert sum(r["nonzero"] for r in updated["cases"]) == 3903
-    for name, expected in current.items():
+    path75 = path.with_name("erosion-d75.json")
+    assert digest(path75) == "cf1f8b7420399afc8adda9775b908d76c087d22a66f3065774c201ff3030d45e"
+    fixed = json.loads(path75.read_bytes())
+    verify_d75(fixed)
+    reader = "domain/results/energy_readers.py"
+    assert fixed["modules_sha256_lf"] == current | {reader: TIME_SHA}
+    assert fixed.keys() == updated.keys()
+    assert {name for name in fixed if fixed[name] != updated[name]} == changed
+    for a, b in zip(updated["cases"], fixed["cases"], strict=True):
+        assert a.keys() == b.keys() and {key for key in a if a[key] != b[key]} == keys
+        assert all(re.fullmatch("[0-9a-f]{32}", b[key]) for key in keys)
+    runs = (*captures, recent, updated, fixed)
+    assert len({r[k] for data in runs for r in data["cases"] for k in keys}) == 1152
+    for name, expected in fixed["modules_sha256_lf"].items():
         assert digest(ROOT / "src/ls_prepost_mcp" / name) == expected
     cases = replay["cases"]
     assert len(cases) == 72 and sum(row["samples"] for row in cases) == 37341

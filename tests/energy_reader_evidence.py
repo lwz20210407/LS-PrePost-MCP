@@ -1,4 +1,4 @@
-"""D72 native inputs bypass the D73 ASCII MATSUM fix. No other edit is admitted."""
+"""D72 native inputs bypass both later ASCII MATSUM fixes. No other edit is admitted."""
 import hashlib
 import json
 import subprocess
@@ -12,6 +12,32 @@ TOOL = "src/ls_prepost_mcp/energy_tools.py"
 MEASURED = "19b44033320b16c0619cdd2f4e996d09c7761f671ea17ad0c3bc87d8aa721dde"
 CURRENT = "7a4a54754df30ec3e0c73abf61bf445b626efb7b2f00555f15955e130eb845f6"
 DISPATCH = "aced8022cce584c70b31d29ce66b079293f6eb5e0f25e5f47a6ab7c737ee19ad"
+
+
+TIME_FIX = "a6dde2a55e0040b92b77af25596cbc47468134ff"
+TIME_SHA = "b61504ba1879617e8343aa6133be6ce32ad39dfa8af14f7793d859adcd626ddc"
+
+
+def _verify_time_delta(original: str, current: str):
+    changes = (
+        ("MAX_RECORD_CHARS = 16_384\n",
+         "# An unsupported MATSUM time delimiter must not silently reuse the last time.\n"
+         r'MALFORMED_TIME = re.compile(r"\s*time\s*(?:[,:;]|\.+(?!\.))\s*(?:[+\-.\d]|\S+\s*$|$)", re.I)' "\n"),
+        ("        # A header starts a new part even if the marker or ID is damaged.\n",
+         """        if time is not None and MALFORMED_TIME.match(line):
+            raise EnergyBalanceError("Malformed MATSUM time record: expected '='")
+"""),
+    )
+    for marker, insertion in changes:
+        assert original.count(marker) == 1
+        original = original.replace(marker, insertion + marker)
+    assert original == current
+
+
+def verify_d75(data):
+    assert data["head"] == TIME_FIX
+    assert data["tree"] == "be2ab9229f102e3fc7f9c220a7ad6f9c835c8a5b"
+    assert data["snapshot"] == "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734"
 
 
 def _verify_matsum_delta(original: str, current: str):
@@ -73,7 +99,10 @@ def assert_native_energy_reader(path: Path, expected: str, archive: dict, kind: 
     current = git("show", AFTER + ":" + MODULE)
     assert hashlib.sha256(original).hexdigest() == MEASURED
     assert hashlib.sha256(current).hexdigest() == CURRENT
-    assert current == path.read_bytes().replace(b"\r\n", b"\n")
+    fixed = git("show", TIME_FIX + ":" + MODULE)
+    assert hashlib.sha256(fixed).hexdigest() == TIME_SHA
+    _verify_time_delta(current.decode(), fixed.decode())
+    assert fixed == path.read_bytes().replace(b"\r\n", b"\n")
     _verify_matsum_delta(original.decode(), current.decode())
     # This exact dispatch rejects include_parts=True for a direct native ASCII check.
     dispatch = git("show", BEFORE + ":" + TOOL)
@@ -92,6 +121,12 @@ def assert_native_energy_reader(path: Path, expected: str, archive: dict, kind: 
     assert proof["source"]["head"] == AFTER and proof["source"]["tree"] == "8de3022db51e3a2f284f25aa7a69631fb86cc5f7"
     assert proof["source"]["snapshot"] == "ca2a1cb4751a29c6a445f87741d628ccd6113d9221e9f440872cb59fdddec40a"
     assert set(proof["runs"]) == {kind}
+    body75 = (evidence / "offline-d75.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(body75).hexdigest() == "dd93a8087487b4c609700b11182583e60c90f2f6704ba532852460fcf45daa72"
+    fresh = json.loads(body75)
+    verify_d75(fresh["source"])
+    assert fresh["native_executed"] is False and fresh["archive"] == BEFORE
+    assert set(fresh["runs"]) == {"ascii", "binout"} and fresh["runs"][kind] == proof["runs"][kind]
     lookup = {r["host"]: r for r in proof["runs"][kind]}
     assert len(lookup) == len(proof["runs"][kind]) == len(archive["runs"])
     for row in archive["runs"]:
