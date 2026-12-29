@@ -16,7 +16,7 @@ import numpy as np
 
 from ._identity import exact_integer
 from .fields import FieldError
-from .geometry import _index, elements, nodes
+from .geometry import _index, _shell_corners, elements, nodes
 from .layouts import Unsupported
 
 if TYPE_CHECKING:
@@ -485,6 +485,11 @@ def check_quality(deck: KeywordDeck, thresholds: dict | None = None, coincident_
     used: set[int] = set()
     excluded = []
     incomplete_limits: set[str] = set()
+    family_metrics = {
+        "shells": {"warpage_deg", "min_angle_deg", "max_angle_deg", "aspect_ratio", "area"},
+        "solids": {"min_scaled_jacobian", "aspect_ratio", "volume"},
+        "beams": {"length"},
+    }
 
     def keep_defined(kind: str, eids: np.ndarray, conn: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         ok = _defined(conn, lookup)
@@ -501,15 +506,17 @@ def check_quality(deck: KeywordDeck, thresholds: dict | None = None, coincident_
                 excluded.append(dict(keyword=keyword, count=entry["count"], ids=entry["ids"],
                                      ids_truncated=entry["count"] > len(entry["ids"]),
                                      reason="unread node blocks" if node_gaps else "undefined node references"))
-            metrics = {
-                "shells": {"warpage_deg", "min_angle_deg", "max_angle_deg", "aspect_ratio", "area"},
-                "solids": {"min_scaled_jacobian", "aspect_ratio", "volume"},
-                "beams": {"length"},
-            }
-            incomplete_limits.update(thresholds.keys() & metrics[kind])
+            incomplete_limits.update(thresholds.keys() & family_metrics[kind])
         return eids[ok], conn[ok]
 
-    eids, _, conn = elements(deck, "*ELEMENT_SOLID", 8, skipped)
+    def read_cells(kind: str, keyword: str, width: int):
+        previous = len(skipped)
+        eids, _, conn = elements(deck, keyword, width, skipped)
+        if len(skipped) != previous:
+            incomplete_limits.update(thresholds.keys() & family_metrics[kind])
+        return eids, conn
+
+    eids, conn = read_cells("solids", "*ELEMENT_SOLID", 8)
     used.update(np.unique(conn).tolist())
     eids, conn = keep_defined("solids", eids, conn)
     if eids.size:
@@ -531,14 +538,19 @@ def check_quality(deck: KeywordDeck, thresholds: dict | None = None, coincident_
                                          "ids": eids[mask][bad][:200].tolist()})
         other = ~hexa & ~tet
         if other.any():
+            incomplete_limits.update(thresholds.keys() & family_metrics["solids"])
+            insufficient = distinct < 4
+            if insufficient.any():
+                report["errors"].append(dict(kind="insufficient_solid_nodes", count=int(insufficient.sum()),
+                                             ids=eids[insufficient][:200].tolist()))
             solids["other_degenerate_solids"] = {"count": int(other.sum()), "note": "pentahedra/pyramids not graded"}
         report["solids"] = solids
-    eids, _, conn = elements(deck, "*ELEMENT_SHELL", 4, skipped)
-    triangle = (conn[:, 3] == conn[:, 2]) | (conn[:, 3] == 0) if eids.size else np.zeros(0, dtype=bool)
-    conn = np.where(conn == 0, conn[:, [2]], conn) if eids.size else conn
+    eids, conn = read_cells("shells", "*ELEMENT_SHELL", 4)
+    # Only the optional fourth corner may use zero for a padded triangle.
+    conn, _ = _shell_corners(conn)
     used.update(np.unique(conn).tolist())
-    ok = _defined(conn, lookup) if eids.size else np.zeros(0, dtype=bool)
-    eids, conn, triangle = keep_defined("shells", eids, conn)[0], conn[ok], triangle[ok]
+    eids, conn = keep_defined("shells", eids, conn)
+    triangle = conn[:, 3] == conn[:, 2]
     if eids.size:
         values = _shell_metrics(xyz[lookup[conn]], triangle)
         report["shells"] = {"count": int(eids.size), "triangles": int(triangle.sum()),
@@ -546,7 +558,15 @@ def check_quality(deck: KeywordDeck, thresholds: dict | None = None, coincident_
         bad = values["area"] <= 0
         if bad.any():
             report["errors"].append({"kind": "zero_area_shells", "count": int(bad.sum()), "ids": eids[bad][:200].tolist()})
+    previous = len(skipped)
     _beam_quality(deck, xyz, lookup, report, skipped, thresholds, keep_defined)
+    beams = report.get("beams", {})
+    if len(skipped) != previous or beams.get("total_read") != beams.get("count"):
+        incomplete_limits.update(thresholds.keys() & family_metrics["beams"])
+    for group in [*report.get("solids", {}).values(), report.get("shells", {}), beams]:
+        for name in thresholds:
+            if group.get(name, {}).get("non_finite"):
+                incomplete_limits.add(name)
     if excluded or incomplete_limits:
         coverage = report.setdefault("quality_coverage", {})
         coverage["complete"] = False
