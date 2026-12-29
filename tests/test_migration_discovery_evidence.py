@@ -26,7 +26,8 @@ GUIDANCE = ROOT / "docs/decisions/evidence/i08-contact-guidance/evidence.json"
 FIELD_RECORDING = ROOT / "docs/decisions/evidence/i08-field-recording/evidence.json"
 COMMAND_HELP = ROOT / "docs/decisions/evidence/i08-command-help/evidence.json"
 SCRIPT_SESSION = ROOT / "docs/decisions/evidence/i08-script-session/evidence.json"
-CURRENT = ROOT / "docs/decisions/evidence/i08-save-contract/evidence.json"
+SAVE_CONTRACT = ROOT / "docs/decisions/evidence/i08-save-contract/evidence.json"
+CURRENT = ROOT / "docs/decisions/evidence/i08-legacy-validation/evidence.json"
 RESULT_SOURCES = {"src/ls_prepost_mcp/" + name for name in (
     "field_metrics_tools.py", "history_tools.py", "result_selector.py", "post_tools.py", "automation/sweeps.py"
 )}
@@ -263,30 +264,30 @@ def test_automation_movie_commit_added_three_and_preserved_every_prior_declarati
 
 @pytest.mark.parametrize(
     "path", [AUTOMATION, RECORDED, VELOCITY, SELECTOR, STRICT, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW,
-             MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, CURRENT],
+             MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, CURRENT],
     ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery", "strict-discovery",
-         "result-selector", "recipe-sweep", "keyword-view", "compact-mesh", "contact-field", "pid", "quality", "erosion", "contact-guidance", "field-recording", "command-help", "script-session", "save-contract"],
+         "result-selector", "recipe-sweep", "keyword-view", "compact-mesh", "contact-field", "pid", "quality", "erosion", "contact-guidance", "field-recording", "command-help", "script-session", "save-contract", "legacy-validation"],
 )
 def test_captured_product_and_suite_bytes_are_bound_to_each_real_execution(path):
     data = json.loads(path.read_bytes())
-    sources = PRODUCTS | SCHEMA_SOURCES if path in (STRICT, SELECTOR, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, CURRENT) else PRODUCTS
-    if path in (STRICT, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, CURRENT):
+    sources = PRODUCTS | SCHEMA_SOURCES if path in (STRICT, SELECTOR, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, CURRENT) else PRODUCTS
+    if path in (STRICT, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, CURRENT):
         sources |= STRICT_SOURCES
-    if path in (RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, CURRENT):
+    if path in (RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, CURRENT):
         sources |= RESULT_SOURCES
-    if path in (KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, CURRENT):
+    if path in (KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, CURRENT):
         sources |= {"src/ls_prepost_mcp/view_tools.py"}
-    if path in (MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, CURRENT):
+    if path in (MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, CURRENT):
         sources |= {"src/ls_prepost_mcp/automation/mesh_recipes.py"}
-    if path in (CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, CURRENT):
+    if path in (CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, CURRENT):
         sources |= {"src/ls_prepost_mcp/automation/contact_recipes.py"}
-    if path in (GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, CURRENT):
+    if path in (GUIDANCE, FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, CURRENT):
         sources |= {"src/ls_prepost_mcp/pre_tools.py"}
-    if path in (COMMAND_HELP, SCRIPT_SESSION, CURRENT):
+    if path in (COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, CURRENT):
         sources |= {"src/ls_prepost_mcp/knowledge.py"}
-    if path in (FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, CURRENT):
+    if path in (FIELD_RECORDING, COMMAND_HELP, SCRIPT_SESSION, SAVE_CONTRACT, CURRENT):
         sources |= {"src/ls_prepost_mcp/automation/recorded_recipes.py"}
-    if path == CURRENT:
+    if path in (SAVE_CONTRACT, CURRENT):
         sources |= {"src/ls_prepost_mcp/fringe_tools.py"}
     assert {row["path"] for row in data["product_source_identity"]} == sources
     assert len(data["product_source_identity"]) == len(sources)
@@ -565,9 +566,9 @@ def test_strict_discovery_execution_diff_is_confined_to_one_method_module_and_it
 
 def test_save_schema_and_fringe_description_are_the_only_wire_changes():
     result, previous = _review_refresh(
-        CURRENT, SCRIPT_SESSION, "ca02c8e74ce38a86d7aeb8c382a9f8cf008c7e47e1026edb32c125fb45e2ce0f"
+        SAVE_CONTRACT, SCRIPT_SESSION, "ca02c8e74ce38a86d7aeb8c382a9f8cf008c7e47e1026edb32c125fb45e2ce0f"
     )
-    assert not any(prefix in CURRENT.read_bytes() for prefix in (b"F:\\", b"D:\\", b"C:\\"))
+    assert not any(prefix in SAVE_CONTRACT.read_bytes() for prefix in (b"F:\\", b"D:\\", b"C:\\"))
     assert result["schema_version"] == 19
     assert result["actual_git_revision"] == "5e3412a86e86a682b83b30334c798104d2e32ad5"
     assert result["source_snapshot_sha256"] == "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82"
@@ -1011,4 +1012,22 @@ def test_script_session_route_keeps_direct_client_metadata_and_schemas_byte_iden
     assert record["catalog"] == dict(
         old, relative_to=previous["actual_git_revision"], prior_raw_sha256=old["raw_sha256"], changed_schemas=[],
         differences=dict(old["differences"], compact_method_resolutions=0),
+    )
+
+
+def test_legacy_validation_preserves_the_entire_discovery_catalog():
+    result, previous = _review_refresh(
+        CURRENT, SAVE_CONTRACT, "89861d7e27f289ad87a91b843d9daff7c4bf67b52ecfec19d6fa823d338785c8"
+    )
+    assert result["schema_version"] == 20
+    assert result["actual_git_revision"] == "a6dde2a55e0040b92b77af25596cbc47468134ff"
+    assert result["complete_source_files"] == 1381 and result["verified_archive_blobs"] == 3946
+    assert result["source_snapshot_sha256"] == "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734"
+    history = result["previous_evidence"]
+    assert history["wire_identical"] and not history["added_bindings"]
+    assert history["changed_bound_sources"] == ["src/ls_prepost_mcp/automation/recipes.py"]
+    old = previous["catalog"]
+    assert result["catalog"] == dict(
+        old, relative_to=previous["actual_git_revision"], prior_raw_sha256=old["raw_sha256"],
+        changed_schemas=[], changed_descriptions=[], differences=dict(old["differences"], compact_method_resolutions=0),
     )

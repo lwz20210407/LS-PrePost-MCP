@@ -9,8 +9,10 @@ from tests.energy_reader_evidence import (
     BEFORE,
     MODULE,
     ROOT,
+    TIME_FIX,
     _verify_matsum_delta,
     _verify_native_request,
+    _verify_time_delta,
 )
 
 
@@ -30,6 +32,20 @@ def test_exact_ascii_matsum_delta_rejects_changes_outside_or_inside_the_repair(m
         _verify_matsum_delta(old, current.replace(marker, marker + "  # unmeasured"))
     with pytest.raises(AssertionError):
         _verify_matsum_delta(old, current + "\n")
+
+
+@pytest.mark.parametrize("marker", [
+    "def read_ascii_glstat(path):", "def read_binout_glstat(path):", "def read_binout_matsum(path):",
+    "        mat = MATERIAL.match(line)", "        if time is not None and MALFORMED_TIME.match(line):",
+])
+def test_time_delta_rejects_any_extra_reader_changes(marker):
+    old, current = source(AFTER), source(TIME_FIX)
+    _verify_time_delta(old, current)
+    assert current.count(marker) == 1
+    with pytest.raises(AssertionError):
+        _verify_time_delta(old, current.replace(marker, marker + "  # unmeasured"))
+    with pytest.raises(AssertionError):
+        _verify_time_delta(old, current + "\n")
 
 
 @pytest.mark.parametrize("change", [

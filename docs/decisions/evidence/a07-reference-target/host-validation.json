@@ -1,0 +1,129 @@
+{
+  "task": "A07.3",
+  "native_executed": false,
+  "formal_acceptance": false,
+  "driver": "b20c9af1c024b4c00ee33a570e3a75b46a7c4523e7bb5fa10cf8065d0489f74c",
+  "source_sha256": "0ef3787cde01b4640d6cd9162b465ee89bfbc697dc80fe91f9a93a7e9bf80d14",
+  "head": "a6dde2a55e0040b92b77af25596cbc47468134ff",
+  "snapshot": "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734",
+  "tree": "be2ab9229f102e3fc7f9c220a7ad6f9c835c8a5b",
+  "source_files": 1381,
+  "baseline": "7d2f3f8b5924d8d6ac9ebbe3b2a834566fda7239c51a2dbf5aa7b1cc358a27ac",
+  "source_lf": {
+    "src/ls_prepost_mcp/workflows.py": "d071ced0c3a3cde891c1c031f5d6bdb5a57bb9a5056e171d9e1ab884c7c131e8",
+    "src/ls_prepost_mcp/sessions.py": "03051d1097a07393307904a9e85f824e582eb59f2081cd2021da0256a797b91a",
+    "src/ls_prepost_mcp/windows_transport.py": "477d9bf3f869ceb9590fdace0d9e71d755d7512451c5fb3061dc684390d004d7",
+    "src/ls_prepost_mcp/automation/recorded_recipes.py": "9717863c0ab4dc4b6be0be9a2449d92558e21a8e915f1c9d3351cb2c5e78ee9e",
+    "src/ls_prepost_mcp/automation/recipes.py": "36614cecc5be83e1d190cf8bfc196ebfe51f120c74769915a442fbb05fa53383",
+    "src/ls_prepost_mcp/core/script_parameters.py": "3cb4a172552eb983c7fce26012d0a4840501ff97606346cde81e3a3758361639",
+    "src/ls_prepost_mcp/programs.py": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f",
+    "src/ls_prepost_mcp/script_tools.py": "120f46f9a127a2752ca51b83dea7d016f6940131a3d3eb7ec2e07eac775d0984",
+    "src/ls_prepost_mcp/server.py": "71b954884d081c281fb98918f8a2adc58fc9a03683847bfda621fbf0012cd640",
+    "src/ls_prepost_mcp/compact_server.py": "2c633280ca209a7e3621b80c09acb0640bc72ad33df30d82becac8330c5e640c",
+    "src/ls_prepost_mcp/engine/environment.py": "f87140ba36302e52f6aff1f60f009a9f5f0a20f4e483c26e2af07773d0584611",
+    "src/ls_prepost_mcp/engine/desktop.py": "639460ce2f3b69ef370556a79255f7b808b9e0a7e0fb53f76bd3a78268fb4375",
+    "src/ls_prepost_mcp/engine/processes.py": "5bf97cb28f5e52f69bb46d52f38aa8a7469eaa3ad244e925f76f44a69dee866a"
+  },
+  "checks": {
+    "c01": {
+      "job": "3714d89ec03147c4872f5ccda2b4d46e",
+      "review": "4c047a6c34f2e7b38da3d97084e8bc1e36a35789425904d6edc273aaca9f05ec",
+      "artifacts": {
+        "source.cfile": "0ef3787cde01b4640d6cd9162b465ee89bfbc697dc80fe91f9a93a7e9bf80d14",
+        "template.cfile": "e60df8f35b97c4e9a68ac4e1d9ebf4c5a53f4b88f0829628e00938c9fa1491dc",
+        "recipe.yaml": "7b13ffffdfec45468b0375de2ae63f5b847b05cc2419aba603fefb5fa5d47d6d",
+        "audit.json": "720923c9749fce1281d33433bcf8fee2e5873b39ff9a3afc3d6e6e5a85f6770f",
+        "test_recording_l2.py": "ecf7b30df60e2aa57b012a11fc572201e56d12742b483e692dfa380119c7cb00"
+      },
+      "programs": [
+        {
+          "params": {
+            "reference": 11,
+            "target": 23
+          },
+          "rendered": "18cc1b1ecaf691a567e43a2058409043504e7efa84c957f6d1d28f1a04745f64",
+          "commands": "0a49ab192f462447180556e8639bae94e1d1b492658c5aebf22168d37a0824f8"
+        },
+        {
+          "params": {
+            "reference": 11,
+            "target": 53
+          },
+          "rendered": "d9b6b34ea1ba9857b3ab5e1a7534e694bf254916a3221d63742f79097a0b1d93",
+          "commands": "75b7d096d59702309a39fab55a1503e391ef372b749f662f13c7b2a6a56a319c"
+        },
+        {
+          "params": {
+            "reference": 41,
+            "target": 53
+          },
+          "rendered": "7acc7843b4aa708053fdd450224e63974186f8ddfbfe751d27c82cceb8418442",
+          "commands": "8a2b04d94666b94d9a22a73f865e30859bafb832d7f6c459aa71baea57a0674e"
+        },
+        {
+          "params": {
+            "reference": 41,
+            "target": 23
+          },
+          "rendered": "0ad0d8240b49b38f6804620b399fdc28bc1a52cad9c10c1a85240e53686aa8ab",
+          "commands": "ec220f8d1596866dff174db0dd8f6a033b40dd6e375089da6d9e85a9bfb216d3"
+        }
+      ],
+      "files": 15,
+      "inventory_sha256": "c8f11db33464fcb30c1876e4cb9af8688a3e8c450744dc7485bed54f352c0817"
+    },
+    "n01": {
+      "job": "e3527757239d473cb38bb55801219b01",
+      "review": "7521084e9c57e788c71b5d51b95b3413851281eaab6e4b680f26f96a32aba654",
+      "artifacts": {
+        "source.cfile": "0ef3787cde01b4640d6cd9162b465ee89bfbc697dc80fe91f9a93a7e9bf80d14",
+        "template.cfile": "e60df8f35b97c4e9a68ac4e1d9ebf4c5a53f4b88f0829628e00938c9fa1491dc",
+        "recipe.yaml": "64200790acfff75bd8e05ac26efec75aaf073f88ea17d81a55fd217df4c7332a",
+        "audit.json": "a0828e1ee5658528d9429e0d9209b71cf209aecc006d91b61a1e00968039d686",
+        "test_recording_l2.py": "ecf7b30df60e2aa57b012a11fc572201e56d12742b483e692dfa380119c7cb00"
+      },
+      "programs": [
+        {
+          "params": {
+            "reference": 11,
+            "target": 23
+          },
+          "rendered": "18cc1b1ecaf691a567e43a2058409043504e7efa84c957f6d1d28f1a04745f64",
+          "commands": "0a49ab192f462447180556e8639bae94e1d1b492658c5aebf22168d37a0824f8"
+        },
+        {
+          "params": {
+            "reference": 11,
+            "target": 53
+          },
+          "rendered": "d9b6b34ea1ba9857b3ab5e1a7534e694bf254916a3221d63742f79097a0b1d93",
+          "commands": "75b7d096d59702309a39fab55a1503e391ef372b749f662f13c7b2a6a56a319c"
+        },
+        {
+          "params": {
+            "reference": 41,
+            "target": 53
+          },
+          "rendered": "7acc7843b4aa708053fdd450224e63974186f8ddfbfe751d27c82cceb8418442",
+          "commands": "8a2b04d94666b94d9a22a73f865e30859bafb832d7f6c459aa71baea57a0674e"
+        },
+        {
+          "params": {
+            "reference": 41,
+            "target": 23
+          },
+          "rendered": "0ad0d8240b49b38f6804620b399fdc28bc1a52cad9c10c1a85240e53686aa8ab",
+          "commands": "ec220f8d1596866dff174db0dd8f6a033b40dd6e375089da6d9e85a9bfb216d3"
+        }
+      ],
+      "files": 15,
+      "inventory_sha256": "34ef2f2d2c107f73e099c86f30db4e28eac6e0bbb94a3f9a666d795ed9cc6ba1"
+    }
+  },
+  "prelaunch_guard": {
+    "label": "n01",
+    "reason": "Another native process is active",
+    "count": 8,
+    "sha256": "602d8a291826b3ecdc82381f74dc95455929ffc281a7e5a902b0a03960fb6bfe"
+  }
+}

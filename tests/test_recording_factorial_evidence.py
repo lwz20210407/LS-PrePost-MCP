@@ -4,10 +4,13 @@ import hashlib
 import json
 import math
 import re
+import subprocess
 from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
 from uuid import UUID
+
+import pytest
 
 from ls_prepost_mcp.automation.recipes import load_recipe, validate_parameters
 from ls_prepost_mcp.config import Settings
@@ -26,6 +29,19 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def host_checks():
+    raw = (HERE / "host-validation.json").read_bytes().replace(b"\r\n", b"\n")
+    assert digest(raw) == "6a71b354139c2bc44668036210ef45798fe9d186c2cb67fbada73eb90252188b"
+    assert not re.search(rb"(?i)pythonwoking|appdata|[a-z]:[\/]|native-config", raw)
+    record = json.loads(raw)
+    assert record["task"] == "A07.3" and not record["native_executed"] and not record["formal_acceptance"]
+    assert record["head"] == "a6dde2a55e0040b92b77af25596cbc47468134ff"
+    assert record["tree"] == "be2ab9229f102e3fc7f9c220a7ad6f9c835c8a5b"
+    assert record["snapshot"] == "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734"
+    assert record["source_files"] == 1381
+    return record
+
+
 def checked():
     raw = (HERE / "observations.json").read_bytes().replace(b"\r\n", b"\n")
     assert digest(raw) == "7d2f3f8b5924d8d6ac9ebbe3b2a834566fda7239c51a2dbf5aa7b1cc358a27ac"
@@ -42,13 +58,52 @@ def checked():
     assert (data["profile"], data["operation"], data["execution"]) == ("compact", "run_recipe", "direct")
     assert data["batch"] == "c_nographics" and data["serial_processes"] == len(data["runs"]) == 4
     assert len(data["source_lf"]) == 13
-    for name, checksum in data["source_lf"].items():
+    host = host_checks()
+    assert host["baseline"] == digest(raw) and host["source_sha256"] == data["gui_source"]
+    assert host["source_lf"].keys() == data["source_lf"].keys()
+    changed = {path: v for path, v in host["source_lf"].items() if v != data["source_lf"][path]}
+    assert changed == {
+        "src/ls_prepost_mcp/automation/recipes.py": "36614cecc5be83e1d190cf8bfc196ebfe51f120c74769915a442fbb05fa53383",
+    }
+    for name, checksum in host["source_lf"].items():
         assert digest((ROOT / name).read_bytes().replace(b"\r\n", b"\n")) == checksum, name
     return data, capture
 
 
-def test_reproduce_the_one_reviewed_candidate_and_all_four_commands(tmp_path, monkeypatch):
+def test_changed_recipe_code_is_pinned_to_both_recorded_trees():
+    def git(*args):
+        return subprocess.check_output(["git", "--no-optional-locks", *args], cwd=ROOT, timeout=35)
+
+    if git("rev-parse", "--is-shallow-repository").strip() == b"true":
+        pytest.skip("Both historical revisions require full history")
+    original, _ = checked()
+    for record in (original, host_checks()):
+        path = "src/ls_prepost_mcp/automation/recipes.py"
+        assert git("rev-parse", record["head"] + "^{tree}").decode().strip() == record["tree"]
+        assert digest(git("show", record["head"] + ":" + path)) == record["source_lf"][path]
+
+
+def test_prelaunch_guard_preserves_the_rejected_attempt_without_counting_it_as_native():
+    host = host_checks()
+    historical, _ = checked()
+    check, blocked = host["checks"]["c01"], host["checks"]["n01"]
+    assert check["files"] == blocked["files"] == 15 and check["inventory_sha256"] != blocked["inventory_sha256"]
+    assert len({check["job"], blocked["job"], historical["conversion"]}) == 3
+    assert len({check["review"], blocked["review"], historical["review"]}) == 3
+    guard = host["prelaunch_guard"]
+    assert guard["label"] == "n01" and guard["reason"] == "Another native process is active"
+    assert guard["count"] == 8 and re.fullmatch("[a-f0-9]{64}", guard["sha256"])
+    assert check["programs"] == blocked["programs"] == [
+        {"params": r["parameters"], "rendered": r["rendered"], "commands": r["commands"]} for r in historical["runs"]
+    ]
+
+
+@pytest.mark.parametrize("label", ["historical", "c01", "n01"])
+def test_reproduce_the_one_reviewed_candidate_and_all_four_commands(tmp_path, monkeypatch, label):
     data, capture = checked()
+    if label != "historical":
+        attempt = host_checks()["checks"][label]
+        data = dict(data, conversion=attempt["job"], artifacts=attempt["artifacts"], review=attempt["review"])
     raw = b"".join((r["command"] + "\r\n").encode() for r in capture["capture"]["lines"])
     assert digest(raw) == data["gui_source"] and len(raw) == 115
     (tmp_path / "gui.cfile").write_bytes(raw)

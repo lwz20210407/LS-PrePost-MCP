@@ -1,0 +1,481 @@
+{
+  "task": "P11",
+  "head": "a6dde2a55e0040b92b77af25596cbc47468134ff",
+  "snapshot": "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734",
+  "material_receipt_sha256": "7902ce8bc84ea8915e5557b24ad67655ed07bfd90960a8042664a395bfb4ec78",
+  "modules_lf": {
+    "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+    "src/ls_prepost_mcp/compact_server.py": "2c633280ca209a7e3621b80c09acb0640bc72ad33df30d82becac8330c5e640c",
+    "src/ls_prepost_mcp/core/contracts.py": "2132feb271dc1b536fa3b1e645dc5e1172f6366359bd057b1fe28b74d36762ca",
+    "src/ls_prepost_mcp/domain/model/deck.py": "979f6636c13f103285bbb521ea2cc75ba2017fb3d45596cd92f7eb941c029156",
+    "src/ls_prepost_mcp/domain/model/persist.py": "a9865c23103af80470c36a654e422bb459c5b75703c1f2b8cd5fb60ca8b75f43",
+    "src/ls_prepost_mcp/domain/model/tree.py": "c0ef86c9bfd45473b77766235f035b4247cf4732a4f82a13a1f2a63032574f53",
+    "src/ls_prepost_mcp/embedded.py": "bf8b03e605128a874c46c9afe1834b2e788440e2066dc5044fb1582c675b9512",
+    "src/ls_prepost_mcp/engine/environment.py": "f87140ba36302e52f6aff1f60f009a9f5f0a20f4e483c26e2af07773d0584611",
+    "src/ls_prepost_mcp/engine/session.py": "dd52d7b9ac2efa753e86e2e406015403091c7a8c237c5a5a9cd161131f2c3563",
+    "src/ls_prepost_mcp/model_save.py": "fa4fe491b2ea2889a0085879db5c84f077af268f11f08cdb635725f4676b24b8",
+    "src/ls_prepost_mcp/model_target_tools.py": "b90cb0c214562bba0e330fd825177d8314e5f42c52f159399d7ddf069e4b6165",
+    "src/ls_prepost_mcp/native/versions.py": "016078254d3910a788c51636f68e323019acffe8ea3140f4dbba358e18ff9284",
+    "src/ls_prepost_mcp/server.py": "71b954884d081c281fb98918f8a2adc58fc9a03683847bfda621fbf0012cd640",
+    "src/ls_prepost_mcp/service.py": "f87a8d8ab09ba47b98afa8c16df8945a98672d251c54b60faa74fe91c62352ab",
+    "tests/test_save_model_native.py": "d46a5977531ed259f764f4e76e6a6c1dd3db772d34c76d61783f2c3892a78e8d",
+    "examples/workflows/include_card_edits.py": "ff137a84411b658406031f5db2ce1c60aa39b38303652cd56e73a3a458471fa9",
+    "examples/workflows/include_impact.py": "70222fb8ee7291dbdf42b406606645a40aea83394edc08656b888a3ad0a5beb2",
+    "src/ls_prepost_mcp/operation_registry.py": "be4a481391e6d299fd38ea08c42dbd6c7043d791b940075eee6227a1e99bac8a",
+    "src/ls_prepost_mcp/workflow_runtime.py": "03bb5a6b07836f4696991222114fcb41cd9fbd1f26dadc70aeb92b6a419cd885",
+    "src/ls_prepost_mcp/data/operations.json": "db3602262952b78e1fe63141122ec97edac90bcc3daa47010fc143277c80f946"
+  },
+  "insert_sha256": "f1a3fcc203f6faf8998c9a7b7af875bab6d5d2d9661ea45fd21cd0b692968540",
+  "runs": [
+    {
+      "build": "413",
+      "profile": "full",
+      "source": {
+        "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+        "bolted_connection_a.k": "409f5168355c5f364c87557e70b6ec7076f44d3441450150b11bb8263ae16794",
+        "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+        "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+      },
+      "saves": [
+        {
+          "job": "74c8760c8fea4ff39165b498e8be1117",
+          "from_job": "6018c004a1df4833a0d233dc6c545b8a",
+          "output": "jobs/74c8760c8fea4ff39165b498e8be1117/deck/mainboltaexpl.k",
+          "checks": [
+            "input_tree_unchanged",
+            "saved_bytes_verified",
+            "native_reopen_counts",
+            "native_reopen_parts"
+          ],
+          "manifest_sha256": "dcccb9f14a03cd2b10b7a7be22ea875e22aa4d93e8f4d919a0a1b71612bdff99",
+          "saved_sha256": {
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          },
+          "readbacks": [
+            {
+              "job": "43a3bec5e5434cdb9cc7a553c187d95f",
+              "raw": false,
+              "manifest_sha256": "0bdf968b97f68787f6de7ccdfdb821647ae19fafec593f8064deeedac71cbde4",
+              "response_sha256": "9fd844fc788db5bc645ff683f2ac5daf0e4b6e2dea2decac68b780c9c484eb24"
+            },
+            {
+              "job": "241adf547a264dc489cf2f6a187974a8",
+              "raw": true,
+              "manifest_sha256": "bfb06ceb30ff5ac7c623726db115c8f6c85ad0b7d1be717dc88419c5a5fadefa",
+              "response_sha256": "0e3b47050bd2fbdb87f192bc3dfb89dc71c06817c5adf57cc6367abc1daf0d4d"
+            }
+          ],
+          "source_unchanged": true,
+          "distinct_files": true,
+          "input_open": {
+            "normalized": false,
+            "load_name": "mainboltaexpl.k",
+            "cwd": "jobs/74c8760c8fea4ff39165b498e8be1117/deck"
+          }
+        },
+        {
+          "job": "ddf1365e75eb4acabd94911884589251",
+          "from_job": "3cdc076ddc2f4d69819c4fb53af29845",
+          "output": "jobs/ddf1365e75eb4acabd94911884589251/deck/mainboltaexpl.k",
+          "checks": [
+            "input_tree_unchanged",
+            "saved_bytes_verified",
+            "native_reopen_counts",
+            "native_reopen_parts"
+          ],
+          "manifest_sha256": "924287d003ce9630cb59e069a1a8251baf5ce97c9b09dfb78058ff89b64047ee",
+          "saved_sha256": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          },
+          "readbacks": [
+            {
+              "job": "4f9894e5bf604c559faeec138dfb12d8",
+              "raw": false,
+              "manifest_sha256": "cefa4ea66bc111bd246da6308646f8675e3e8f1dcdf4ff2d9d123ceaa67ce244",
+              "response_sha256": "b5d80b708dd4c0269e4ac2e9b88fdb016b8ce0ec1795e1e5ad5655091e3dea9a"
+            },
+            {
+              "job": "4249dff7675a45a6a6e41fd2f045bc8e",
+              "raw": true,
+              "manifest_sha256": "1b2c01ceba1112f7bfd1f49b20507ab0846a47a3fe8c11007ef78ebca09a2a31",
+              "response_sha256": "b753e3856b9543676bbc500ce8a635a5e48c34880c5fb02af01944aec87ba764"
+            }
+          ],
+          "source_unchanged": true,
+          "distinct_files": true,
+          "input_open": {
+            "normalized": false,
+            "load_name": "mainboltaexpl.k",
+            "cwd": "jobs/ddf1365e75eb4acabd94911884589251/deck"
+          }
+        }
+      ]
+    },
+    {
+      "build": "414",
+      "profile": "compact",
+      "source": {
+        "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+        "bolted_connection_a.k": "409f5168355c5f364c87557e70b6ec7076f44d3441450150b11bb8263ae16794",
+        "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+        "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+      },
+      "saves": [
+        {
+          "job": "3ea3f88235ab4d00a57debb0e6dcfe82",
+          "from_job": "ed471308a04d46fb8a2f475fd625f6a4",
+          "output": "jobs/3ea3f88235ab4d00a57debb0e6dcfe82/deck/mainboltaexpl.k",
+          "checks": [
+            "input_tree_unchanged",
+            "saved_bytes_verified",
+            "native_reopen_counts",
+            "native_reopen_parts"
+          ],
+          "manifest_sha256": "e110df5f0c114d7f100a2a160789042efc980009a1b912208b526b7b1d385612",
+          "saved_sha256": {
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          },
+          "readbacks": [
+            {
+              "job": "0ffde0666ca0433f971e569c195e202c",
+              "raw": false,
+              "manifest_sha256": "fc0279f7ab70b103a963b64bcdf1c3d47d5663c511731ce797679bf8fd040202",
+              "response_sha256": "598f9bcf1518e7fa50b4be3a27bf531d412115ebe15fd3c43d6b85969ce7bf19"
+            },
+            {
+              "job": "79150b7e3919432690a26531411fdaca",
+              "raw": true,
+              "manifest_sha256": "2978d1515f1bbaecfaf2a113daa74e37a00ba56832b68e1498d267b596a6e4fd",
+              "response_sha256": "c1fbde9fbb7d95736db945109ae7c754b484041020f8303076f38c7eee42b31a"
+            }
+          ],
+          "source_unchanged": true,
+          "distinct_files": true,
+          "input_open": {
+            "normalized": false,
+            "load_name": "mainboltaexpl.k",
+            "cwd": "jobs/3ea3f88235ab4d00a57debb0e6dcfe82/deck"
+          }
+        },
+        {
+          "job": "ce85ac9d4f734cfa86d489b2dd8cbb70",
+          "from_job": "509ae386282447c6a94b67f69409071e",
+          "output": "jobs/ce85ac9d4f734cfa86d489b2dd8cbb70/deck/mainboltaexpl.k",
+          "checks": [
+            "input_tree_unchanged",
+            "saved_bytes_verified",
+            "native_reopen_counts",
+            "native_reopen_parts"
+          ],
+          "manifest_sha256": "a4ab8c5c51f6e9a7a81c715cfe5d8095a8d0cb7c441b911c645efe0c249975a5",
+          "saved_sha256": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          },
+          "readbacks": [
+            {
+              "job": "7cc1679e73104458ae6811f12a4ef2e5",
+              "raw": false,
+              "manifest_sha256": "bed2b4030aaba122af8f5f82affbc7c340e06ba8ed07622fb320876b91d46e0e",
+              "response_sha256": "4c89753972a82ed187d80114872245614f23dd2becbdcea810bd12d176472987"
+            },
+            {
+              "job": "881a4f4b039441d58452984b5223643a",
+              "raw": true,
+              "manifest_sha256": "1b5b1f99b27a45419cb864165fc2cb57e4db7d0e9a95a6daabb97fbb86d43004",
+              "response_sha256": "2521f0c457c976f5e73e555f89dd7fc870e99a147a86f0b46cb2b582041f7eac"
+            }
+          ],
+          "source_unchanged": true,
+          "distinct_files": true,
+          "input_open": {
+            "normalized": false,
+            "load_name": "mainboltaexpl.k",
+            "cwd": "jobs/ce85ac9d4f734cfa86d489b2dd8cbb70/deck"
+          }
+        }
+      ]
+    },
+    {
+      "build": "410",
+      "profile": "full",
+      "source": {
+        "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+        "bolted_connection_a.k": "409f5168355c5f364c87557e70b6ec7076f44d3441450150b11bb8263ae16794",
+        "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+        "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+      },
+      "saves": [
+        {
+          "job": "dece9ff8c5cc47fcadf2f8243a343778",
+          "from_job": "2995a5c015fd4b7496f271dc838280b5",
+          "output": "jobs/dece9ff8c5cc47fcadf2f8243a343778/deck/mainboltaexpl.k",
+          "checks": [
+            "input_tree_unchanged",
+            "saved_bytes_verified",
+            "native_reopen_counts",
+            "native_reopen_parts"
+          ],
+          "manifest_sha256": "68e07dd021b46dc13427f763a54ce0726575788e7e7aaa8e872b6b2694393743",
+          "saved_sha256": {
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          },
+          "readbacks": [
+            {
+              "job": "6807bac7e05a4c3189eb90e8b7caeebd",
+              "raw": false,
+              "manifest_sha256": "b9a5d97ec1b8ee878ec26108d2a70cb5548fc6d0ff59017602365e7a32fec251",
+              "response_sha256": "4943be9e990d04452ecb19c01e7bd5cfb7587d96682a4442ffcb0a9e43a12b43"
+            },
+            {
+              "job": "8978e0c9b94745fb96e0675e4fea2457",
+              "raw": true,
+              "manifest_sha256": "ab811ffe8e248695db0ea0fdc911cb9447258b3656e0394ed63d143849e8cbd9",
+              "response_sha256": "ec1e55a53379bb416e10d864617291151b59ce314b8107f7e84dbe213b38d640"
+            }
+          ],
+          "source_unchanged": true,
+          "distinct_files": true,
+          "input_open": {
+            "normalized": false,
+            "load_name": "mainboltaexpl.k",
+            "cwd": "jobs/dece9ff8c5cc47fcadf2f8243a343778/deck"
+          }
+        },
+        {
+          "job": "14a007566b624e7f8e2df17c272cf54f",
+          "from_job": "74cd64b113294b0caf45ebb5e2116e7c",
+          "output": "jobs/14a007566b624e7f8e2df17c272cf54f/deck/mainboltaexpl.k",
+          "checks": [
+            "input_tree_unchanged",
+            "saved_bytes_verified",
+            "native_reopen_counts",
+            "native_reopen_parts"
+          ],
+          "manifest_sha256": "91b4f7fb27fd75b07d1c14003853fda9641153646650f95cc9c5f2c4ee86f0df",
+          "saved_sha256": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          },
+          "readbacks": [
+            {
+              "job": "1402162e97ad4de09e1a0fb55be67c3e",
+              "raw": false,
+              "manifest_sha256": "60e80b0626149140163092c90b3816733765ba80a904ebd40752738ccdc2e3ef",
+              "response_sha256": "3e04f08aa7cf78d779f55a6543def1f83c6f7fec5e6a4ffe2958fbf817a7b75b"
+            },
+            {
+              "job": "250f7928b8a54fdbb1a4952a22bd13dd",
+              "raw": true,
+              "manifest_sha256": "e8e51d205ab0f3f1392b92614bbb8ba9c051b9d1c3147c6705f60da64acedb3b",
+              "response_sha256": "276788c96383a96e1bff7b38cfcab94752f6da5094782bcae1b3c75312e48880"
+            }
+          ],
+          "source_unchanged": true,
+          "distinct_files": true,
+          "input_open": {
+            "normalized": false,
+            "load_name": "mainboltaexpl.k",
+            "cwd": "jobs/14a007566b624e7f8e2df17c272cf54f/deck"
+          }
+        }
+      ]
+    },
+    {
+      "build": "411",
+      "profile": "compact",
+      "source": {
+        "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+        "bolted_connection_a.k": "409f5168355c5f364c87557e70b6ec7076f44d3441450150b11bb8263ae16794",
+        "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+        "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+      },
+      "saves": [
+        {
+          "job": "cc53e83221b049bd8abbadfefd683ba6",
+          "from_job": "f0dfd47d38504351b60a0ec4a58263a4",
+          "output": "jobs/cc53e83221b049bd8abbadfefd683ba6/deck/mainboltaexpl.k",
+          "checks": [
+            "input_tree_unchanged",
+            "saved_bytes_verified",
+            "native_reopen_counts",
+            "native_reopen_parts"
+          ],
+          "manifest_sha256": "928acd95e42476ff019ada0307879a7cf751b0a7d1a6d70f9125facfb2699d31",
+          "saved_sha256": {
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          },
+          "readbacks": [
+            {
+              "job": "6882df9cdc064c3fbf903cd85a6798c0",
+              "raw": false,
+              "manifest_sha256": "79865f193ecb4eae55c7e8f9a9fbc67bbe5d01a12a329e58844c60285aa51ab1",
+              "response_sha256": "f7a7141f39956bd308be0e72dba0ff470f80a7e86e8b6962da1ae09ff25d52cc"
+            },
+            {
+              "job": "b7b94c8de2214cf9bed5e36622984bda",
+              "raw": true,
+              "manifest_sha256": "00f175bf7c969abad3af21ec8c2e22d3d62885e39d46bba8e38d4b225d68a236",
+              "response_sha256": "d6670f25dd1a9e424ae4dc055f34dc7b6c2f400a4279840c4218a62a53a232d0"
+            }
+          ],
+          "source_unchanged": true,
+          "distinct_files": true,
+          "input_open": {
+            "normalized": false,
+            "load_name": "mainboltaexpl.k",
+            "cwd": "jobs/cc53e83221b049bd8abbadfefd683ba6/deck"
+          }
+        },
+        {
+          "job": "62cb97f22bbb44f69b67ee2c18f7d596",
+          "from_job": "82882f01dc7e44bda5f6a845c48d6d3b",
+          "output": "jobs/62cb97f22bbb44f69b67ee2c18f7d596/deck/mainboltaexpl.k",
+          "checks": [
+            "input_tree_unchanged",
+            "saved_bytes_verified",
+            "native_reopen_counts",
+            "native_reopen_parts"
+          ],
+          "manifest_sha256": "f432b73adaf20df117d83f488e60df040a175d5de70bb647a680f217de6050b1",
+          "saved_sha256": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          },
+          "readbacks": [
+            {
+              "job": "d227da64c00645eeacdb6340e0ac911f",
+              "raw": false,
+              "manifest_sha256": "cb2d0f2d41956ccb7629b5259e415f931b20e30c51c4941d543dea608b29bbf7",
+              "response_sha256": "73080b1cbd27c4d7d0fe37e715b11d9ca6594bb774524d89f3ddf1a932858b8d"
+            },
+            {
+              "job": "f35ebf6d8ac4457981a58da98a526361",
+              "raw": true,
+              "manifest_sha256": "f0420193f25d25956ffeffb659b8993a07fcb2d928656902052aea9119c83b16",
+              "response_sha256": "2fff7a5d40f88253a44f133cb748324769b4d8fb49ad672837898774ed95c1b7"
+            }
+          ],
+          "source_unchanged": true,
+          "distinct_files": true,
+          "input_open": {
+            "normalized": false,
+            "load_name": "mainboltaexpl.k",
+            "cwd": "jobs/62cb97f22bbb44f69b67ee2c18f7d596/deck"
+          }
+        }
+      ]
+    },
+    {
+      "build": "412",
+      "profile": "full",
+      "source": {
+        "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+        "bolted_connection_a.k": "409f5168355c5f364c87557e70b6ec7076f44d3441450150b11bb8263ae16794",
+        "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+        "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+      },
+      "saves": [
+        {
+          "job": "d937d908e75a42ecad713fa3b164fff8",
+          "from_job": "52057cf52e124f3c902cac6e30f4f248",
+          "output": "jobs/d937d908e75a42ecad713fa3b164fff8/deck/mainboltaexpl.k",
+          "checks": [
+            "input_tree_unchanged",
+            "saved_bytes_verified",
+            "native_reopen_counts",
+            "native_reopen_parts"
+          ],
+          "manifest_sha256": "4430c29681724379d8648826e83f58ac043d985a354d461cffc4809cebe934b8",
+          "saved_sha256": {
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          },
+          "readbacks": [
+            {
+              "job": "67e907985ee745568ced14f47d93e08f",
+              "raw": false,
+              "manifest_sha256": "8a2324b78fb8ee8762f857a2e9bd8441aa95fcc7cd15c4886d206e1a603f9ae6",
+              "response_sha256": "5620e3005970e03a22765349ffe660e29f12a547d7d7e98a39b7f552ea1a432f"
+            },
+            {
+              "job": "c1797f8270cb4bd7b827487dca3a6185",
+              "raw": true,
+              "manifest_sha256": "c13c9f51beeb8f8e054a636c89af7d38c4c61893a33b8635474bdd4ef16058d8",
+              "response_sha256": "d323070675ee435f2129aea48993acf6c967572370f0cfe1aed45c83b74d454e"
+            }
+          ],
+          "source_unchanged": true,
+          "distinct_files": true,
+          "input_open": {
+            "normalized": false,
+            "load_name": "mainboltaexpl.k",
+            "cwd": "jobs/d937d908e75a42ecad713fa3b164fff8/deck"
+          }
+        },
+        {
+          "job": "de40796771ae4e4b9c50bd2f2144e20e",
+          "from_job": "16bb66f9e0b046579b71a0f76e17b887",
+          "output": "jobs/de40796771ae4e4b9c50bd2f2144e20e/deck/mainboltaexpl.k",
+          "checks": [
+            "input_tree_unchanged",
+            "saved_bytes_verified",
+            "native_reopen_counts",
+            "native_reopen_parts"
+          ],
+          "manifest_sha256": "8edc86b3ea44dc652e71f5eb2e298654bd7883ced3eddb09e5bb4ae511f51373",
+          "saved_sha256": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          },
+          "readbacks": [
+            {
+              "job": "98abd32c05074ed18e6ae8b5c96b6937",
+              "raw": false,
+              "manifest_sha256": "961ad7c8d1912a4ae47f2063c5b974f85c84d9f2d67ab9eaa448eb52c850fa80",
+              "response_sha256": "1ec67e8f2db2d609fdc27518391c1fa33f431d7163753cbe9983ecd172988c1a"
+            },
+            {
+              "job": "e1bfd60e590f4cbeb4435aca0ba9f03e",
+              "raw": true,
+              "manifest_sha256": "60ea4e9d2bb815e9c7055fd0796ed86086a0ecb038606e9327bb422c8248ede7",
+              "response_sha256": "cb092f1f960c796df78ec27551838ac609317f1a1aed1129f57a9405ef0c1a26"
+            }
+          ],
+          "source_unchanged": true,
+          "distinct_files": true,
+          "input_open": {
+            "normalized": false,
+            "load_name": "mainboltaexpl.k",
+            "cwd": "jobs/de40796771ae4e4b9c50bd2f2144e20e/deck"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -37,10 +37,14 @@ COMMAND_FOLDER = HERE.parent / "a08-413-commands"
 COMMAND = json.loads((COMMAND_FOLDER / "observations.json").read_bytes())
 SCRIPT_FOLDER = HERE.parent / "a08-413-script-route"
 SCRIPT_ROUTE = json.loads((SCRIPT_FOLDER / "observations.json").read_bytes())
+VALIDATION_FOLDER = HERE.parent / "a08-413-validation"
+VALIDATION = json.loads((VALIDATION_FOLDER / "observations.json").read_bytes())
 CAPTURES = pytest.mark.parametrize(
     "capture,folder", [(DATA, HERE), (CANDIDATE, CANDIDATE_FOLDER), (ROUTING, ROUTING_FOLDER),
-                        (LATEST, DISCOVERY_FOLDER), (COMMAND, COMMAND_FOLDER), (SCRIPT_ROUTE, SCRIPT_FOLDER)],
-    ids=["first-clean-capture", "candidate-isolation", "contact-routing", "contact-discovery", "command-binding", "script-route"],
+                        (LATEST, DISCOVERY_FOLDER), (COMMAND, COMMAND_FOLDER), (SCRIPT_ROUTE, SCRIPT_FOLDER),
+                        (VALIDATION, VALIDATION_FOLDER)],
+    ids=["first-clean-capture", "candidate-isolation", "contact-routing", "contact-discovery", "command-binding",
+         "script-route", "validation"],
 )
 SHA = r"[a-f0-9]{64}"
 
@@ -268,6 +272,42 @@ def test_script_route_refresh_replays_each_previous_recipe_on_the_same_inputs():
             assert re.fullmatch(SHA, proof[key]) and proof[key] not in {x["sources"][group][key] for x in prior}
 
 
+def test_recipe_validation_refresh_replays_each_previous_recipe_on_the_same_inputs():
+    raw = (VALIDATION_FOLDER / "observations.json").read_bytes()
+    assert digest(raw) == "529d8e6dd23d1b89ee3ca13f6d8b1deeced627ff64d1a539bb4deba8e81e03df"
+    assert not re.search(rb"(?i)[a-z]:[\\/]|\\\\|pythonwoking|appdata", raw)
+    record = VALIDATION
+    assert record["schema_version"] == 8 and record["review_source"] == "a6dde2a55e0040b92b77af25596cbc47468134ff"
+    assert record["review_tree"] == "be2ab9229f102e3fc7f9c220a7ad6f9c835c8a5b"
+    assert record["runner"] == "c93644e1098bd037049aa5558282901a61e1e40b1b91016b22729bb21bf34c73"
+    assert record["auditor"] == "227d746ecce0186089e85a866f072b73c60a6222b7350fde6b3a27c97012b7de"
+    assert record["previous_archive_lf"] == digest((SCRIPT_FOLDER / "observations.json").read_bytes())
+    prior = (DATA, CANDIDATE, ROUTING, LATEST, COMMAND, SCRIPT_ROUTE)
+    assert record["raw_files"] == 3360 and re.fullmatch(SHA, record["inventory_sha256"])
+    assert record["inventory_sha256"] not in {x["inventory_sha256"] for x in prior}
+    for key in ("task", "version", "archive_lf", "contact_families", "config_sha256", "previous_failed_preflight",
+                "previous_rejected_check", "executable_sha256", "desktops", "input_source_unchanged", "excluded"):
+        assert record[key] == SCRIPT_ROUTE[key]
+    assert record["active_lf"].keys() == SCRIPT_ROUTE["active_lf"].keys()
+    assert {p: v for p, v in record["active_lf"].items() if v != SCRIPT_ROUTE["active_lf"][p]} == {
+        "src/ls_prepost_mcp/automation/recipes.py": "36614cecc5be83e1d190cf8bfc196ebfe51f120c74769915a442fbb05fa53383",
+        "src/ls_prepost_mcp/knowledge_index.py": "678f2d9365ad4960f7c91ec0b4c81e74fdf9e739d5462eb7e8acedd750e86a44",
+    }
+    assert record["recipes"].keys() == CASES.keys()
+    for name, fresh in record["recipes"].items():
+        for key in ("case", "definition_lf", "template_lf", "driver_lf", "csv_rows", "counts", "input_sha256"):
+            assert fresh[key] == SCRIPT_ROUTE["recipes"][name][key]
+    counts = Counter(row["group"] for row in record["recipes"].values())
+    assert counts == {"k": 25, "m": 5} and set(record["sources"]) == set(counts)
+    for group, proof in record["sources"].items():
+        assert proof["actual_git_head"] == record["review_source"]
+        assert proof["working_tree_dirty"] is False and proof["git_diff_sha256"] == digest(b"")
+        assert proof["source_snapshot_sha256"] == "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734"
+        assert proof["source_files"] == 1381 and proof["tests"] == counts[group] and proof["exit_status"] == 0
+        for key in ("context_sha256", "report_sha256"):
+            assert re.fullmatch(SHA, proof[key]) and proof[key] not in {x["sources"][group][key] for x in prior}
+
+
 def _check_search_only_delta(raw, original):
     # The D74 API ranking insertion is inside search_index. Pin the entire current
     # file and restore the exact D69r bytes, including terms used by find_recipe.
@@ -343,12 +383,9 @@ def test_replay_sources_cover_dispatch_engines_inputs_and_assertions(capture, fo
     assert_version_extension(ROOT / policy, CANDIDATE["active_lf"][policy])
     ranking = "src/ls_prepost_mcp/knowledge_index.py"
     assert ranking in SCRIPT_ROUTE["active_lf"]
-    for path, expected in SCRIPT_ROUTE["active_lf"].items():
-        raw = (ROOT / path).read_bytes()
-        if path == ranking:
-            _check_search_only_delta(raw, expected)
-        else:
-            assert digest(raw) == expected, path
+    _check_search_only_delta((ROOT / ranking).read_bytes(), SCRIPT_ROUTE["active_lf"][ranking])
+    for path, expected in VALIDATION["active_lf"].items():
+        assert digest((ROOT / path).read_bytes()) == expected, path
 
     def git(*args, data=None):
         return subprocess.check_output(["git", *args], cwd=ROOT, input=data, timeout=40)
@@ -383,7 +420,7 @@ def test_all_jobs_are_new_serial_and_counted_once(capture, folder):
     previous.update(job["job"] for job in HISTORY["excluded"])
     ids = {job["job"] for job in jobs + opened}
     assert len(previous) == 125 and ids.isdisjoint(previous)
-    for past in (DATA, CANDIDATE, ROUTING, LATEST, COMMAND, SCRIPT_ROUTE):
+    for past in (DATA, CANDIDATE, ROUTING, LATEST, COMMAND, SCRIPT_ROUTE, VALIDATION):
         if past is capture:
             continue
         earlier = {j["job"] for row in past["recipes"].values() for j in row["runs"]}

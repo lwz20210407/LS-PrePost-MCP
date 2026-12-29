@@ -8,7 +8,8 @@ import re
 import stat
 import tempfile
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import TYPE_CHECKING, TypeVar
 
@@ -208,11 +209,71 @@ def _check_destination(dest: Path, inputs: set[str], overwrite: bool, *, directo
         raise FileExistsError(f"{dest} exists")
 
 
+def _remove_unchanged(path: Path, expected: os.stat_result, digest: str) -> None:
+    # A sharing denial can outlast our ownership. Check the identity and contents on each retry.
+    def remove() -> None:
+        if not expected.st_ino or not os.path.samestat(path.lstat(), expected):
+            return
+        if hashlib.sha256(path.read_bytes()).hexdigest() == digest and os.path.samestat(path.lstat(), expected):
+            path.unlink()
+
+    _retry_sharing(remove)
+
+
+class _NewOutputs:
+    """Keep identities of this save's new files and directories until the deck reloads."""
+
+    def __init__(self) -> None:
+        self.files: list[tuple[Path, os.stat_result, str]] = []
+        self.folders: list[tuple[Path, os.stat_result]] = []
+
+    def mkdir(self, directory: Path) -> None:
+        missing = []
+        for folder in (directory, *directory.parents):
+            if folder.exists():
+                break
+            missing.append(folder)
+        for folder in reversed(missing):
+            try:
+                folder.mkdir()
+            except FileExistsError:
+                if not folder.is_dir():
+                    raise
+            else:
+                self.folders.append((folder, folder.lstat()))
+
+    def rollback(self) -> None:
+        # Never recurse. An edited or replaced output, a link, and unrelated siblings stay put.
+        for path, expected, digest in reversed(self.files):
+            try:
+                _remove_unchanged(path, expected, digest)
+            except OSError:
+                continue
+        for folder, expected in reversed(self.folders):
+            try:
+                if expected.st_ino and os.path.samestat(folder.lstat(), expected):
+                    folder.rmdir()
+            except OSError:
+                continue
+
+
+@contextmanager
+def _save_attempt() -> Iterator[_NewOutputs]:
+    created = _NewOutputs()
+    try:
+        yield created
+    except BaseException:
+        created.rollback()
+        raise
+
+
 def save_as(deck: KeywordDeck, out_dir: str | os.PathLike[str], overwrite: bool = False) -> dict:
     """Write the deck to a new directory keeping relative layout; untouched files are copied verbatim.
 
     Nothing is written if any destination exists (unless ``overwrite``) or would be an input file.
-    The written deck is reloaded as a check.
+    The written deck is reloaded as a check. When overwrite is false, failures during writing
+    or reloading trigger best-effort removal of this attempt's unchanged files and empty folders.
+    Explicit overwrites are not transactional.
     """
     out = Path(out_dir)
     plan, external, directories = _relocation_plan(deck, out)
@@ -227,21 +288,25 @@ def save_as(deck: KeywordDeck, out_dir: str | os.PathLike[str], overwrite: bool 
         _check_destination(dest, inputs, overwrite)
     for dest in directories.values():
         _check_destination(dest, inputs, overwrite, directory=True)
-    for dest in directories.values():
-        dest.mkdir(parents=True, exist_ok=True)
-    written = []
-    for source, dest in plan.items():
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        item = sources.get(identity(source))
-        if item is None:
-            access.require(source)  # opaque targets (*INCLUDE_BINARY, ...) are copied unread
-        data = item.data() if item is not None else source.read_bytes()
-        _check_destination(dest, inputs, overwrite)
-        atomic_write(dest, data)
-        written.append({"source": str(source), "dest": str(dest), "modified": bool(item and item.modified),
-                        "sha256": hashlib.sha256(data).hexdigest()})
-    main_dest = plan[deck.main.path]
-    reloaded = type(deck).load(main_dest)
+    with _save_attempt() as created:
+        for dest in directories.values():
+            created.mkdir(dest)
+        written = []
+        for source, dest in plan.items():
+            created.mkdir(dest.parent)
+            item = sources.get(identity(source))
+            if item is None:
+                access.require(source)  # opaque targets (*INCLUDE_BINARY, ...) are copied unread
+            data = item.data() if item is not None else source.read_bytes()
+            _check_destination(dest, inputs, overwrite)
+            checksum = hashlib.sha256(data).hexdigest()
+            published = atomic_write(dest, data, overwrite=overwrite)
+            if not overwrite:
+                created.files.append((dest, published, checksum))
+            written.append({"source": str(source), "dest": str(dest), "modified": bool(item and item.modified),
+                            "sha256": checksum})
+        main_dest = plan[deck.main.path]
+        reloaded = type(deck).load(main_dest)
     planned = {identity(source) for source in plan}
     skipped = [str(f.path) for k, f in deck.files.items() if f.modified and k not in planned
                and str(f.path) not in external]
@@ -307,7 +372,7 @@ def _discard(path: Path) -> bool:
     return True
 
 
-def atomic_write(path: Path, data: bytes) -> None:
+def atomic_write(path: Path, data: bytes, *, overwrite: bool = True) -> os.stat_result:
     # A nested INCLUDE may fit on Windows even when appending a UUID to its name would not.
     # Reserve an exclusive sibling and close it before the atomic, same-volume replacement.
     stream = tempfile.NamedTemporaryFile(mode="wb", dir=path.parent, prefix=".", suffix=".tmp", delete=False)
@@ -315,7 +380,17 @@ def atomic_write(path: Path, data: bytes) -> None:
     try:
         with stream:
             stream.write(data)
-        _retry_sharing(lambda: os.replace(tmp, path))
+        identity = tmp.stat()
+        if overwrite:
+            _retry_sharing(lambda: os.replace(tmp, path))
+        elif os.name == "nt":
+            # Windows rename fails atomically when the destination already exists.
+            _retry_sharing(lambda: os.rename(tmp, path))
+        else:
+            # POSIX rename replaces an existing file. Link the complete sibling exclusively.
+            os.link(tmp, path)
+            _discard(tmp)
+        return identity
     except BaseException:
         _discard(tmp)
         raise

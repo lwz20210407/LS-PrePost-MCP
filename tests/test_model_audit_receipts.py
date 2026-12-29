@@ -38,7 +38,16 @@ def test_model_audit_registration_and_source_identity(tmp_path):
     assert ARCHIVE["source_sha256"] == public.PINS["clean"] and ARCHIVE["source_url"] == public.SOURCE
     assert SOURCES["a"]["git_tree"] == "13213cf9d79c264e5c8cc51e02b189b3e8c662db"
     assert SOURCES["b"]["git_tree"] == "0da68d0389b61fd7e5b34ab6c14f5f51221fdaf0"
-    assert SOURCES["b"]["case_verifier_sha256_lf"] == digest(PROJECT / "examples/workflows/solid_keyword_audit.py")
+    verifier = "examples/workflows/solid_keyword_audit.py"
+    archived = subprocess.check_output(["git", "show", f"{LATEST['head']}:{verifier}"], cwd=PROJECT, timeout=30)
+    assert SOURCES["b"]["case_verifier_sha256_lf"] == LATEST["source_files_lf"][verifier] == hashlib.sha256(
+        archived.replace(b"\r\n", b"\n")
+    ).hexdigest()
+    # The public workflow now checks the ungraded solid separately. Preserve all native parsing and fixtures.
+    current = (PROJECT / verifier).read_text(encoding="utf8")
+    previous = archived.decode("utf8").replace("\r\n", "\n")
+    assert current.split("def _host_coverage(")[0] == previous.split("def host_findings(")[0]
+    assert current.split("def expected_details(")[1] == previous.split("def expected_details(")[1]
     assert SOURCES["a"]["case_verifier_sha256_lf"] != SOURCES["b"]["case_verifier_sha256_lf"]
     for path in ("src/ls_prepost_mcp/automation/model_audit.py", "src/ls_prepost_mcp/automation/keyword_check.py",
                  "src/ls_prepost_mcp/native/recipes/model_audit/template.cfile", "tests/test_model_audit_recipe.py"):

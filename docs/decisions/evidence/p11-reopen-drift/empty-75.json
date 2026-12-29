@@ -1,0 +1,544 @@
+{
+  "task": "P11",
+  "head": "a6dde2a55e0040b92b77af25596cbc47468134ff",
+  "tree": "be2ab9229f102e3fc7f9c220a7ad6f9c835c8a5b",
+  "snapshot": "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734",
+  "launcher": "defd90619f3859525801af8de85a0226f664d44af25fb6bd90354c6d7980cf0d",
+  "auditor": "704c0e96c66a900ef20d4be438e277acbd59c4e92db59ebc84b378e786f8bba0",
+  "files_lf": {
+    "tests/test_save_reopen_empty_native.py": "062ea414acf9455e14b05b13b727111816476d2ad9cedd7c041bca9faea827f4",
+    "tests/conftest.py": "e1dc764887f02a55513d932e87b078d8481e938410e11342862e6aa0e00a1868",
+    "src/ls_prepost_mcp/model_save.py": "fa4fe491b2ea2889a0085879db5c84f077af268f11f08cdb635725f4676b24b8",
+    "src/ls_prepost_mcp/service.py": "f87a8d8ab09ba47b98afa8c16df8945a98672d251c54b60faa74fe91c62352ab",
+    "src/ls_prepost_mcp/embedded.py": "bf8b03e605128a874c46c9afe1834b2e788440e2066dc5044fb1582c675b9512",
+    "src/ls_prepost_mcp/server.py": "71b954884d081c281fb98918f8a2adc58fc9a03683847bfda621fbf0012cd640",
+    "src/ls_prepost_mcp/compact_server.py": "2c633280ca209a7e3621b80c09acb0640bc72ad33df30d82becac8330c5e640c",
+    "src/ls_prepost_mcp/domain/model/deck.py": "979f6636c13f103285bbb521ea2cc75ba2017fb3d45596cd92f7eb941c029156",
+    "src/ls_prepost_mcp/domain/model/persist.py": "a9865c23103af80470c36a654e422bb459c5b75703c1f2b8cd5fb60ca8b75f43",
+    "src/ls_prepost_mcp/engine/batch.py": "aa3f528a8559c258a80ce4029e9c9066779e973bf846a786c8c8293a648d75df",
+    "src/ls_prepost_mcp/native/commands.py": "75e680294fd880c6898fd3aba8ec8d8351d9fc74625430e311ac2b8c733d1fcf",
+    "src/ls_prepost_mcp/native/versions.py": "016078254d3910a788c51636f68e323019acffe8ea3140f4dbba358e18ff9284"
+  },
+  "runs": [
+    {
+      "version": "4.13.0.1",
+      "binary_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "report_sha256": "390261d2487f52bf5f8f42b4e643abbe3658e9a3f7161e60fb5ad8e92c8f24f0",
+      "cases": [
+        {
+          "profile": "full",
+          "job": "74f546627c304ce7bb0b6e667c1796e9",
+          "status": "failed",
+          "artifacts": 0,
+          "source_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "empty_sha256": "6644b32b48c95facd2082e680ee61b61f012e6c670f1bbd29852fa391f046f04",
+          "restored_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "observations": {
+            "before_save": {
+              "job": "57c88c83e8854d9d95f1777ca342d189",
+              "status": "succeeded",
+              "pid": 32560,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 2,
+                "elements": 0,
+                "states": 1
+              },
+              "parts": [],
+              "engine_sha256": "c625fba8cf902c39260ea2799d0bd717723794e96b5f24a234d6bd76bca9e114",
+              "reply_sha256": "9a758c9257d41144028cde2a96872a8698ae67c46ec071cad73529089af30a5a"
+            },
+            "after_reopen": {
+              "job": "cb0021f1fab842478f8a0bf3cafb0796",
+              "status": "failed",
+              "pid": 3508,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 0
+              },
+              "parts": null,
+              "engine_sha256": "95975f955018266982195a2b17d6a03c304ceca9e6f8bb54e01edb81e3710822",
+              "reply_sha256": "807d58201c922379b66f3e97780d7d0979017e4eb66a64bbccdb3ad1059d7b90"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "nodes",
+              "expected": 2,
+              "actual": 0
+            }
+          ],
+          "reply_sha256": "db007a69b72ef3f6c5e740ed3497d371740f6e83de2c5aee3320fbc56a4dd796"
+        },
+        {
+          "profile": "compact",
+          "job": "7ab11c32ea1a4aa4a3e9ad35212fe6bb",
+          "status": "failed",
+          "artifacts": 0,
+          "source_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "empty_sha256": "6644b32b48c95facd2082e680ee61b61f012e6c670f1bbd29852fa391f046f04",
+          "restored_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "observations": {
+            "before_save": {
+              "job": "0e8b90c5b27941d38dfa014bbafa7b2f",
+              "status": "succeeded",
+              "pid": 35360,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 2,
+                "elements": 0,
+                "states": 1
+              },
+              "parts": [],
+              "engine_sha256": "ee9bc69a2627626ee7221ef84f98481a8851dd31fd417637ba5be72672e08dd1",
+              "reply_sha256": "6122ad030720304078c02a7a8d7a55ffa84085f283a8d2d1ce2600f3f5c74a44"
+            },
+            "after_reopen": {
+              "job": "351b4fd7d3964b36b408b584bb70be2d",
+              "status": "failed",
+              "pid": 33568,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 0
+              },
+              "parts": null,
+              "engine_sha256": "6def37360dc36d84ba642a98745a3e39798a3aac3d5bb9762a32dca3eae00491",
+              "reply_sha256": "529fbf15d9b026bfe777328475e8e4734fa4666782b8952b10a9d318dff03a1e"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "nodes",
+              "expected": 2,
+              "actual": 0
+            }
+          ],
+          "reply_sha256": "651819122cfa8af3d568d4fda146d8550d5c77161c7bb1e10b3804b6dbf90612"
+        }
+      ]
+    },
+    {
+      "version": "4.10.0.1",
+      "binary_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "report_sha256": "2d14d8550b81a2511ef817d8d22a651fa88e76d8a1f32a8cd61b1d81215e9bc7",
+      "cases": [
+        {
+          "profile": "full",
+          "job": "28db3640ae5f4312b18cb8a9374ffd92",
+          "status": "failed",
+          "artifacts": 0,
+          "source_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "empty_sha256": "6644b32b48c95facd2082e680ee61b61f012e6c670f1bbd29852fa391f046f04",
+          "restored_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "observations": {
+            "before_save": {
+              "job": "759319e909fd482bb6e241e2ad2226be",
+              "status": "succeeded",
+              "pid": 12556,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 2,
+                "elements": 0,
+                "states": 1
+              },
+              "parts": [],
+              "engine_sha256": "3193a6f59c7d594cf148ef1226a43cf2f46bb9a13ba14cb0e44ff52c7ede7e9e",
+              "reply_sha256": "8a6b0f6076bd8d335d4dff611700d39efcfd74d7c42cc2068159f83ba33acc29"
+            },
+            "after_reopen": {
+              "job": "e905ea46b4064c76a9ee4b717ceaa9b3",
+              "status": "failed",
+              "pid": 34768,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 0
+              },
+              "parts": null,
+              "engine_sha256": "b072fd1506b20ddf161b9db83b9af178fbf29d9858218d997c1e5f632e7d325a",
+              "reply_sha256": "215fb413dd73f3022ba4ad3220bb23403d3d01d18f239503ab36bf8032b49cb8"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "nodes",
+              "expected": 2,
+              "actual": 0
+            }
+          ],
+          "reply_sha256": "717d647ad8fd6fe6ee345e02a13d21ac4382bd5a12014399a2b3a1c106632e79"
+        },
+        {
+          "profile": "compact",
+          "job": "2655d4a49e264cdab61d894eec6d37b0",
+          "status": "failed",
+          "artifacts": 0,
+          "source_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "empty_sha256": "6644b32b48c95facd2082e680ee61b61f012e6c670f1bbd29852fa391f046f04",
+          "restored_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "observations": {
+            "before_save": {
+              "job": "cb121f9d92724c929e621ab621e5bbfb",
+              "status": "succeeded",
+              "pid": 748,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 2,
+                "elements": 0,
+                "states": 1
+              },
+              "parts": [],
+              "engine_sha256": "5ac18767e94a6af8d37ba8d746ea230af2bb262fbad68fb415a59bcfb4250dfa",
+              "reply_sha256": "28a1faf5254b660670dfa4f3c3d2c2c1fda0adbb5d43cee43d28a71c70d33103"
+            },
+            "after_reopen": {
+              "job": "a6a7bb82c23a4979b6c4f82f5068b830",
+              "status": "failed",
+              "pid": 35288,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 0
+              },
+              "parts": null,
+              "engine_sha256": "8830477819fa57bcd4fbaad2b8cdd67dae508d51f00c3646edfab01332403cd9",
+              "reply_sha256": "c703afad2b6582e9aba7bc4c3138359e69f36640e362eea5346625accc4d14dc"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "nodes",
+              "expected": 2,
+              "actual": 0
+            }
+          ],
+          "reply_sha256": "6d5d6819641755afec6e7a4d16ad87bdb60c439e0844eab173f2fc39c2a8d30a"
+        }
+      ]
+    },
+    {
+      "version": "4.11.0.1",
+      "binary_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "config_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+      "report_sha256": "0379710b6c8c966a22cb136b41bb0cc34c8126868c79928ea6233f80cd90d61e",
+      "cases": [
+        {
+          "profile": "full",
+          "job": "f47261f5fbbc47fc872b5bc1a2195c7f",
+          "status": "failed",
+          "artifacts": 0,
+          "source_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "empty_sha256": "6644b32b48c95facd2082e680ee61b61f012e6c670f1bbd29852fa391f046f04",
+          "restored_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "observations": {
+            "before_save": {
+              "job": "d3577d0ba7dc4e428d7b770f72149271",
+              "status": "succeeded",
+              "pid": 32772,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 2,
+                "elements": 0,
+                "states": 1
+              },
+              "parts": [],
+              "engine_sha256": "7e5f537298ff3a10aa8ea76967e69e140ccb9ea7434ed107d6c3ff08c59cc2b6",
+              "reply_sha256": "c091af065ca1d8318064a801f6b4f6304d52f38a28705cea54748fbf48f62eeb"
+            },
+            "after_reopen": {
+              "job": "9de325240c2f4e109fc58bc80b5e8c1e",
+              "status": "failed",
+              "pid": 14284,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 0
+              },
+              "parts": null,
+              "engine_sha256": "7ead71905c5675765bb27718a1f94c1afc56a7ad607b507ee720c64ae904bb98",
+              "reply_sha256": "61e68380e0e2fc2b8d77fc21709861196eea76d5cfa41f284430b1ce4e96a459"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "nodes",
+              "expected": 2,
+              "actual": 0
+            }
+          ],
+          "reply_sha256": "d42a7692baa2ba8adfbc842d7ba5c959fb0565f54cd7571d18db3e37f9f17a11"
+        },
+        {
+          "profile": "compact",
+          "job": "428470c7846542cc8eba064eaae7f471",
+          "status": "failed",
+          "artifacts": 0,
+          "source_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "empty_sha256": "6644b32b48c95facd2082e680ee61b61f012e6c670f1bbd29852fa391f046f04",
+          "restored_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "observations": {
+            "before_save": {
+              "job": "e22f5121685045c78124d4ff159effd2",
+              "status": "succeeded",
+              "pid": 28324,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 2,
+                "elements": 0,
+                "states": 1
+              },
+              "parts": [],
+              "engine_sha256": "05e1e23a806119773888ff155fdf7ceff3ebcca0dd5bcc396eada75bc4f18e1b",
+              "reply_sha256": "5ab3f31401a21e6d139d19f404c9ce60f7480cd418636725e3a6ca1f5ba27b20"
+            },
+            "after_reopen": {
+              "job": "2925f960f68f43b291d318ae351e8cf0",
+              "status": "failed",
+              "pid": 21128,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 0
+              },
+              "parts": null,
+              "engine_sha256": "16e6ce9cb78acf6eefa63d442a08b988c714d00f8522de910e66b26ada348fe2",
+              "reply_sha256": "65e909847a5c4535acbe572e3e276a5db11172ded12b9a124bdce864bb6d703e"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "nodes",
+              "expected": 2,
+              "actual": 0
+            }
+          ],
+          "reply_sha256": "82918ff644b487f45c581df8d16a0071dc647b9640c0674f29f567f4c52451eb"
+        }
+      ]
+    },
+    {
+      "version": "4.12.0.1",
+      "binary_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "report_sha256": "0a2eca56b0ab493a762bbc881cec418a7b6df4540ec069fb448a3f16eba7daf5",
+      "cases": [
+        {
+          "profile": "full",
+          "job": "e599f96c37b24c8581ef488a9b703c27",
+          "status": "failed",
+          "artifacts": 0,
+          "source_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "empty_sha256": "6644b32b48c95facd2082e680ee61b61f012e6c670f1bbd29852fa391f046f04",
+          "restored_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "observations": {
+            "before_save": {
+              "job": "e1cb4f271e7b415aa8806d6d53b26a4d",
+              "status": "succeeded",
+              "pid": 25920,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 2,
+                "elements": 0,
+                "states": 1
+              },
+              "parts": [],
+              "engine_sha256": "ebbddeb00f258b0ad7329189b8eb53c5e18fbfa9b940427478a10f8c7c94a1bf",
+              "reply_sha256": "97dae2abced0ad841e404702b09f51443f9dbe8b3c08729fe3108482b1975f49"
+            },
+            "after_reopen": {
+              "job": "100f4754e67d40a7981f7391e63a2a85",
+              "status": "failed",
+              "pid": 18960,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 0
+              },
+              "parts": null,
+              "engine_sha256": "7842c64d37334a5ab9b226f2fdbb5b09c31526db1c647e85dcb4c726554c42d8",
+              "reply_sha256": "52c78d5a7c9fbadcb52232cc072be6c381859db2974d1d1ce23444ac92541696"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "nodes",
+              "expected": 2,
+              "actual": 0
+            }
+          ],
+          "reply_sha256": "39e4af3f77a1bcda31ec14d11c6bd9186b84ed6f00eeeff0a5c6f4c8fcf64ec3"
+        },
+        {
+          "profile": "compact",
+          "job": "de17e50f26fc4882b6ef94e7459cbef6",
+          "status": "failed",
+          "artifacts": 0,
+          "source_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "empty_sha256": "6644b32b48c95facd2082e680ee61b61f012e6c670f1bbd29852fa391f046f04",
+          "restored_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "observations": {
+            "before_save": {
+              "job": "95ffd06ebd924370bc22fc94df289b43",
+              "status": "succeeded",
+              "pid": 3756,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 2,
+                "elements": 0,
+                "states": 1
+              },
+              "parts": [],
+              "engine_sha256": "8a422258cabf1e06b33b2bfac1e6f6a97a0bf894c340672eeaf0d700b8140d7c",
+              "reply_sha256": "29ca490063a1521feff7457b95a778d234f7005e4c6ff1f9f7cb0f8926b03a36"
+            },
+            "after_reopen": {
+              "job": "9ae48ebfed5b462699e462d28d8042b3",
+              "status": "failed",
+              "pid": 29144,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 0
+              },
+              "parts": null,
+              "engine_sha256": "9ca2136e1ccc2a0b590d00461c34690b2722fad3a8b975d3ffc7325fd6f93020",
+              "reply_sha256": "c5df98e209ca0b656d3ece30bb6e8c6093c8f92c789c5e6dd2279352d8ea7f6f"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "nodes",
+              "expected": 2,
+              "actual": 0
+            }
+          ],
+          "reply_sha256": "d52d426ebb05c6aab355f7d80fa73c65deb14c888ab986be75347ea782b5dee2"
+        }
+      ]
+    },
+    {
+      "version": "4.14.0.1",
+      "binary_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "report_sha256": "b93df50c598496e49ba5d783a5e5fb760514d4033315556b45a930dfcc3817ef",
+      "cases": [
+        {
+          "profile": "full",
+          "job": "8016f89e1a7d41b8814d96875992552d",
+          "status": "failed",
+          "artifacts": 0,
+          "source_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "empty_sha256": "6644b32b48c95facd2082e680ee61b61f012e6c670f1bbd29852fa391f046f04",
+          "restored_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "observations": {
+            "before_save": {
+              "job": "c6b927610bcb4778bf47d90950cc73d7",
+              "status": "succeeded",
+              "pid": 22136,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 2,
+                "elements": 0,
+                "states": 1
+              },
+              "parts": [],
+              "engine_sha256": "32a34838b55974696ee09e566cdcd41d3f6536aa85f5313c380a965e23421af5",
+              "reply_sha256": "e1ac9907e07324e530bd3b42713fbf83e21f78860ef7e512a556ae107fd1f010"
+            },
+            "after_reopen": {
+              "job": "e924ecafd1c741ffb72264c211f695aa",
+              "status": "failed",
+              "pid": 30908,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 0
+              },
+              "parts": null,
+              "engine_sha256": "91dea5e9186451f0976375eb13baab213b99478fc11db9221b48775eb0575c06",
+              "reply_sha256": "0293503a00bb1251a319d7a42096cfb650eb0e88a90259e2d1b23d27c75b6e33"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "nodes",
+              "expected": 2,
+              "actual": 0
+            }
+          ],
+          "reply_sha256": "b91e40c7876ff1c7c5a780f054a54dbae90f1e9aa7860eeec0752ec5e90c3269"
+        },
+        {
+          "profile": "compact",
+          "job": "f916bd2dbbe34021967673899a4cc882",
+          "status": "failed",
+          "artifacts": 0,
+          "source_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "empty_sha256": "6644b32b48c95facd2082e680ee61b61f012e6c670f1bbd29852fa391f046f04",
+          "restored_sha256": "2c9e3274ed16836a9d3efd2cbe1ab8a24e91477ba0bff7e66791bc9f710be33e",
+          "observations": {
+            "before_save": {
+              "job": "577b66992d36437db0239888df2b4372",
+              "status": "succeeded",
+              "pid": 2228,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 2,
+                "elements": 0,
+                "states": 1
+              },
+              "parts": [],
+              "engine_sha256": "485ca9ced585f7b672cb3d9b975ac973316ffb32c6850b6f17899d061cadb400",
+              "reply_sha256": "7795edbe2dc52dec7f82c62f34643c8cea35438e3cb122816f0006fc67a485e7"
+            },
+            "after_reopen": {
+              "job": "2ece5698fcbf448b98eae17416842888",
+              "status": "failed",
+              "pid": 32348,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 0
+              },
+              "parts": null,
+              "engine_sha256": "02a87addcf1d801dfeb0a6e48294f51c6f4f9ed70f3c3159622de22ac00c563e",
+              "reply_sha256": "682e7107450a04cc9fdc91859b7a4fcace181ee4e8e6bd394ba95040e1f64953"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "nodes",
+              "expected": 2,
+              "actual": 0
+            }
+          ],
+          "reply_sha256": "75ee9fb45aa3b6aced0121a18bc2c0e903a7397c7828ecee2c80b6262f9be28f"
+        }
+      ]
+    }
+  ]
+}

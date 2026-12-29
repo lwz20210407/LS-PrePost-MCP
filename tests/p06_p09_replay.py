@@ -1,9 +1,10 @@
-"""Check source identities across the D59, D62, D68 and D69 offline replays."""
+"""Check source identities across successive offline replays from D59 through D75."""
 import hashlib
 import json
 from functools import lru_cache
 from pathlib import Path
 
+from tests.quality_source_evidence import check_after_d75
 from tests.save_schema_evidence import assert_save_schema_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,6 +101,21 @@ def property_fields():
     return item
 
 
+@lru_cache
+def save_output():
+    blob = (HERE / "stdio-d75.json").read_bytes()
+    assert digest(blob) == "43ab14ef0d786e0db15ea749db913bae656812ab9badfefbfb7c344a911872d5"
+    item = json.loads(blob)
+    assert item["head"] == "a6dde2a55e0040b92b77af25596cbc47468134ff"
+    assert item["tree"] == "be2ab9229f102e3fc7f9c220a7ad6f9c835c8a5b"
+    assert item["snapshot"] == "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734"
+    assert item["schema"] == 3 and item["count"] == 1381
+    assert item["previous"] == property_fields()["head"]
+    assert item["previous_digest"] == digest((HERE / "stdio-d72.json").read_bytes())
+    assert not item["native_executed"] and not item["solver_executed"]
+    return item
+
+
 def check_after_d68(path, measured):
     delta = set_edits()["changed"].get(path)
     if delta:
@@ -125,11 +141,15 @@ def check_after_d69r(path, measured):
 
 
 def check_after_d72(path, measured):
-    """Contact, audit, load and selection receipts predate the save_model parameter schema."""
+    """Keep both measured source hashes when checking pre-save receipts."""
     if path == "src/ls_prepost_mcp/model_target_tools.py":
         assert_save_schema_extension(ROOT / path, measured)
-    else:
-        assert digest((ROOT / path).read_bytes()) == measured, path
+    if path in {"src/ls_prepost_mcp/model_target_tools.py", "src/ls_prepost_mcp/automation/recipes.py",
+                "src/ls_prepost_mcp/domain/model/persist.py"}:
+        delta = save_output()["changed"][path]
+        assert measured == delta["before"] != delta["after"], path
+        measured = delta["after"]
+    check_after_d75(path, measured)
 
 
 def check_after_d62(path, measured):

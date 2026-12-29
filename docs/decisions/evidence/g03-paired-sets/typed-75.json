@@ -1,0 +1,1620 @@
+{
+  "cases": {
+    "beam": {
+      "count": 2,
+      "geometry": "4a05be6623a493810e731796c84a3992dab85224701e7de6c3edb4638a7a5346",
+      "ids": "61f7048efa3daac762a954e5c1b6962303d5138163f73e750a612508f2451c32",
+      "members": [
+        1100002,
+        1200000
+      ],
+      "runs": [
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "1e35f2266021432d9c928d41643966ae",
+          "profile": "full",
+          "sets": null,
+          "sha": "28bfb92f09b6c16058eceac5847e4d32fe0ef105064f3f4efb04b2c8d33740cc",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "93951ff240004ccd89467c0d2acb9a32",
+          "profile": "full",
+          "sets": [
+            {
+              "count": 2,
+              "ids": [
+                100
+              ],
+              "ids_sha256": "61f7048efa3daac762a954e5c1b6962303d5138163f73e750a612508f2451c32",
+              "member_type": "node",
+              "set_type": "beam"
+            }
+          ],
+          "sha": "804749ab3ea4c1b6f1aa3918813817c81f24f0783c8ce23ad4f22bf73912cf14",
+          "source": "d3plot",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "ac78cff47be142669c3be152a3310ce0",
+          "profile": "compact",
+          "sets": null,
+          "sha": "af896d8edfbea8d7060eb2fb7943f3f498c2952a36e3c511a70f6bc1d22d51c6",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "f424c3cd271c45479b78aaf4dc2d2546",
+          "profile": "compact",
+          "sets": [
+            {
+              "count": 2,
+              "ids": [
+                100
+              ],
+              "ids_sha256": "61f7048efa3daac762a954e5c1b6962303d5138163f73e750a612508f2451c32",
+              "member_type": "node",
+              "set_type": "beam"
+            }
+          ],
+          "sha": "95ef3237fd7e99d6814b05d796c5af66010976cc41920dc6db009987f5af96f6",
+          "source": "d3plot",
+          "status": "partial"
+        }
+      ],
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "ids": [
+            100
+          ],
+          "kind": "sets",
+          "set_type": "beam"
+        }
+      },
+      "source": "original"
+    },
+    "both": {
+      "count": 1,
+      "geometry": "046587ebd6d136d58e53a61ad10f5561c5f0f34687fee868084053ce72134c02",
+      "ids": "95f6201e0f486c67736d6ab133464143d4eedc0106072f53b5b1622a97d829b3",
+      "members": [
+        100284
+      ],
+      "runs": [
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "14c7ff32e74444bb86add5176e631a9b",
+          "profile": "full",
+          "sets": null,
+          "sha": "3c34c9b74692f4b1e64395fa98af842a5a9d08c328468483c687b7263a7987c2",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "8309b098c51c40a18daaf3245a8cd28c",
+          "profile": "full",
+          "sets": null,
+          "sha": "e72947cae952a15ce7db8ba0c7a169be96083221bccae51454514fccbad28da7",
+          "source": "d3plot",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "ad61428ed9d84299b2c4138e7be17a7f",
+          "profile": "compact",
+          "sets": null,
+          "sha": "e2efb0dd51d403aa8320187cc1c50ff8fc807c64b6ddc964f6220fb64103cc20",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "868d5f7645ba404685a41a9235fc3656",
+          "profile": "compact",
+          "sets": null,
+          "sha": "2c9b683bd52266b680f9925e9778173f46704ed009ac882078b384f53c29f668",
+          "source": "d3plot",
+          "status": "partial"
+        }
+      ],
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "boolean",
+          "operands": [
+            {
+              "kind": "surface",
+              "part_ids": [
+                10
+              ]
+            },
+            {
+              "kind": "box",
+              "maximum": [
+                0.01,
+                -3.69,
+                25.005
+              ],
+              "minimum": [
+                -0.01,
+                -3.71,
+                24.995
+              ]
+            }
+          ],
+          "operator": "intersection"
+        }
+      },
+      "source": "original"
+    },
+    "box": {
+      "count": 1,
+      "geometry": "046587ebd6d136d58e53a61ad10f5561c5f0f34687fee868084053ce72134c02",
+      "ids": "95f6201e0f486c67736d6ab133464143d4eedc0106072f53b5b1622a97d829b3",
+      "members": [
+        100284
+      ],
+      "runs": [
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "7868d93edd2b4c2c8ee130fcda8e5d60",
+          "profile": "full",
+          "sets": null,
+          "sha": "5f4f7a688455e7d5acee88ac6065af925c721b80d1a70c246e4224b4b828c8d0",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "fbc9e86d5d2f43d98cf3843d45f90816",
+          "profile": "full",
+          "sets": null,
+          "sha": "b46f4d294c576b00d3d8f24cd9d277801443de5b5a262d87136ac55e24c03e39",
+          "source": "d3plot",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "c3302e71b5e04af897aa91bd228679cd",
+          "profile": "compact",
+          "sets": null,
+          "sha": "68c1d31b0b51aa4569a8dedac761141efa37a5efd57e0a7b48efec404b0a5ba3",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "4ce2b645cc4042acb47da047acbe031f",
+          "profile": "compact",
+          "sets": null,
+          "sha": "6850347c9e6a96e10082275d1bbc4c7859102ea130107c8f1eaf7c4038883afd",
+          "source": "d3plot",
+          "status": "partial"
+        }
+      ],
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "box",
+          "maximum": [
+            0.01,
+            -3.69,
+            25.005
+          ],
+          "minimum": [
+            -0.01,
+            -3.71,
+            24.995
+          ]
+        }
+      },
+      "source": "original"
+    },
+    "feature": {
+      "count": 556,
+      "geometry": "aca9c514b6df205e683dc529ed95ccdc9b09fccbadd2c2ddcef338792ea776ac",
+      "ids": "11c6c19e3c25f74629c45813f6f257a25e491df5b42ff1059387ffca5ba7928b",
+      "runs": [
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "387eecf630c74cae9c5d4a2ff52e6a76",
+          "profile": "full",
+          "sets": null,
+          "sha": "16137373d59ef32b5983fe6795e41a3cda79091eca2415284555527b95fcf9b6",
+          "source": "keyword",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "8ae37277be38417d8b7dd888b44723be",
+          "profile": "full",
+          "sets": null,
+          "sha": "1d4d118502b9ddc9734bb32f150d2c6884fd31306f5961b3478c8c7024890bda",
+          "source": "d3plot",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "6af2cf33f5db4a1dade9b4cf081f7c21",
+          "profile": "compact",
+          "sets": null,
+          "sha": "1241f73060b3beaaf46bc6db19cf3c5ab4b2b703527603d7958f9382906443f4",
+          "source": "keyword",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "c9fa5e60d1dc41fc95462e06e1dfa777",
+          "profile": "compact",
+          "sets": null,
+          "sha": "10e50b0e8fbd0b3f672025720e8103c8a72c300a7549203e96b7ae5616e2ba05",
+          "source": "d3plot",
+          "status": "partial"
+        }
+      ],
+      "selector": {
+        "entity_type": "shell",
+        "predicate": {
+          "feature_angle_degrees": 90.0,
+          "kind": "feature_angle",
+          "part_ids": [
+            20
+          ],
+          "seed_shell_ids": [
+            200000
+          ]
+        }
+      },
+      "source": "original"
+    },
+    "ids": {
+      "count": 2,
+      "geometry": "4a05be6623a493810e731796c84a3992dab85224701e7de6c3edb4638a7a5346",
+      "ids": "61f7048efa3daac762a954e5c1b6962303d5138163f73e750a612508f2451c32",
+      "members": [
+        1100002,
+        1200000
+      ],
+      "runs": [
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "8a50e0292c1149de9f883aff5466ac2c",
+          "profile": "full",
+          "sets": null,
+          "sha": "b1b885a0a2783d7a07c22056d771b8d8bf85229f99fec404a050a008593ba1e7",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "eaab2438469a4c12b70d68fdd2cdf422",
+          "profile": "full",
+          "sets": null,
+          "sha": "39b40a57df8ac02075d0352999c88e33b361571a853877b4d9c91e667f5cdc02",
+          "source": "d3plot",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "16aeb63b1c954c93ad813d77dd070087",
+          "profile": "compact",
+          "sets": null,
+          "sha": "4b0cfb88bef43286ec5f9ec403a123c8a688eaad77ea68638799ce317863fcdb",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "fbe223a465f344aa8bc743221e1a6216",
+          "profile": "compact",
+          "sets": null,
+          "sha": "293045e786c8c63bb375d219a7728c6032758558ebfb1390c09b4b45f9bd7870",
+          "source": "d3plot",
+          "status": "partial"
+        }
+      ],
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "ids": [
+            1200000,
+            1100002
+          ],
+          "kind": "ids"
+        }
+      },
+      "source": "original"
+    },
+    "node_set": {
+      "count": 17,
+      "geometry": "17670e2ca81baba5e06a5f347c48c43759afca681cf5169fbcb16bb685fbed37",
+      "ids": "e80358a674d8688552e7d1e5773fc4322dc8cb3f649354894735bb6a1e2eba9d",
+      "members": [
+        200034,
+        200039,
+        200044,
+        200050,
+        200057,
+        200065,
+        200074,
+        200206,
+        200211,
+        200216,
+        200222,
+        200229,
+        200237,
+        200246,
+        200435,
+        200613,
+        200614
+      ],
+      "runs": [
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "9ea936cfe5c249a898d83d3998d78b26",
+          "profile": "full",
+          "sets": null,
+          "sha": "02617334d0fba810973a72defb2561fa65bbe3e58020484478301492ffd1008f",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "12abd02e6c5349babf8ce82dfc3d0d72",
+          "profile": "full",
+          "sets": [
+            {
+              "count": 17,
+              "ids": [
+                20
+              ],
+              "ids_sha256": "e80358a674d8688552e7d1e5773fc4322dc8cb3f649354894735bb6a1e2eba9d",
+              "member_type": "node",
+              "set_type": "node"
+            }
+          ],
+          "sha": "af1f765c9b22a4e0d6cad612beeae91b1b5b17b2e9b3e1620b47a35ca8da9bd6",
+          "source": "d3plot",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "739bd0ff780d42da85f80565469a8a9a",
+          "profile": "compact",
+          "sets": null,
+          "sha": "777f174de3f62b4f4fea5b9ce2984221fa55d9e260eccfd03cdcca53b57a49b1",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "d943568677e549b6a350fe31944fb3c9",
+          "profile": "compact",
+          "sets": [
+            {
+              "count": 17,
+              "ids": [
+                20
+              ],
+              "ids_sha256": "e80358a674d8688552e7d1e5773fc4322dc8cb3f649354894735bb6a1e2eba9d",
+              "member_type": "node",
+              "set_type": "node"
+            }
+          ],
+          "sha": "43fcb0a80b4d8eb39c312c2baa15aba2ff36cf1a9c76c76b5b118efba869c515",
+          "source": "d3plot",
+          "status": "partial"
+        }
+      ],
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "ids": [
+            20
+          ],
+          "kind": "sets",
+          "set_type": "node"
+        }
+      },
+      "source": "original"
+    },
+    "orientation": {
+      "count": 1,
+      "geometry": "155f0daabb89b67dfa5eb56b27247d3a4d49fde00f579ee9ab5527e287bdfcfd",
+      "ids": "b176a68bf3c6db6360c49bb7d7477617b280e229b4b47cd5f00a9aab5e454561",
+      "members": [
+        1200057
+      ],
+      "runs": [
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "d2b95d82e52b4c85a352542af0f7938c",
+          "profile": "full",
+          "sets": null,
+          "sha": "dcac5da7dfaad494c3dbe735f5610dd1508f3b53249607aef80fd8369be00ea2",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "6b33d8c8cfca4bb293eaf1569f5d4595",
+          "profile": "full",
+          "sets": [
+            {
+              "count": 2,
+              "ids": [
+                100
+              ],
+              "ids_sha256": "61f7048efa3daac762a954e5c1b6962303d5138163f73e750a612508f2451c32",
+              "member_type": "node",
+              "set_type": "beam"
+            }
+          ],
+          "sha": "e73d28fe46885dc0e0c984e5bba0c5b9d4c01833e3dd4131a960425d9979f3d5",
+          "source": "d3plot",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "3f915aea522c45d0b830344c7a45af80",
+          "profile": "compact",
+          "sets": null,
+          "sha": "ed1cefb3a91a1fed5e919ed8fab94ccde28e1369c0a3ac9d87f3e84d96d5d761",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "ee10b7f4e4d9456b838680b6d41709ad",
+          "profile": "compact",
+          "sets": [
+            {
+              "count": 2,
+              "ids": [
+                100
+              ],
+              "ids_sha256": "61f7048efa3daac762a954e5c1b6962303d5138163f73e750a612508f2451c32",
+              "member_type": "node",
+              "set_type": "beam"
+            }
+          ],
+          "sha": "40631f30803c47c25155328fca5bfe0fc16fb8e2d1d7fcf31a3b1c35a5c5979b",
+          "source": "d3plot",
+          "status": "partial"
+        }
+      ],
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "boolean",
+          "operands": [
+            {
+              "ids": [
+                1100002,
+                1200000,
+                1200057
+              ],
+              "kind": "ids"
+            },
+            {
+              "ids": [
+                100
+              ],
+              "kind": "sets",
+              "set_type": "beam"
+            }
+          ],
+          "operator": "difference"
+        }
+      },
+      "source": "original"
+    },
+    "outer": {
+      "count": 984,
+      "geometry": "89f723292ac7d67498600ecf70b126866ad8bc9eefadd763f2798f75081aea6d",
+      "ids": "b5471b8b86592cfb78bec801d5d7bf9823ab7314bf4e8bb875769e759441886f",
+      "runs": [
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "d1c3805eb32b49fa9cb625d7c73764c4",
+          "profile": "full",
+          "sets": null,
+          "sha": "915b47c57ba082ca15a539ace79f7c492f7462c97e6cb44f987d3fac9a590951",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "f1894c9c55aa417bab989d3e03c8ca1d",
+          "profile": "full",
+          "sets": null,
+          "sha": "bb947abebab34361633b8bfee64941a3b62e1ddae38958c60258189d626f858f",
+          "source": "d3plot",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "162c18a165724e03ae2b18a56f2ce600",
+          "profile": "compact",
+          "sets": null,
+          "sha": "780387794548168f91b6435cb49063a8976757f68b375229e89c40f150cf028a",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "09da155af5a648d88441e08c13bd2528",
+          "profile": "compact",
+          "sets": null,
+          "sha": "c9e441a29069f735a71204712641b56491431f673ccf8fcdbc41281381c6081f",
+          "source": "d3plot",
+          "status": "partial"
+        }
+      ],
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "surface",
+          "part_ids": [
+            10
+          ]
+        }
+      },
+      "source": "original"
+    },
+    "part": {
+      "count": 2,
+      "geometry": "4a05be6623a493810e731796c84a3992dab85224701e7de6c3edb4638a7a5346",
+      "ids": "61f7048efa3daac762a954e5c1b6962303d5138163f73e750a612508f2451c32",
+      "members": [
+        1100002,
+        1200000
+      ],
+      "runs": [
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "c90043c454a1462cb5dada0a24816588",
+          "profile": "full",
+          "sets": null,
+          "sha": "47c107923535b5385a05989e8f5859bc564f647cc438ee468168d568ca3bbaac",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "92b2a50e5505463eb91af339f67ff609",
+          "profile": "full",
+          "sets": null,
+          "sha": "fe2b2ae298296c72aadba8e79901cf09193df32bdae79549659a73a708fb5102",
+          "source": "d3plot",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "4fec5700d0fa4c6a8768dd5cf97214d2",
+          "profile": "compact",
+          "sets": null,
+          "sha": "3950a5f15aaf0edf212703413af708a67275f8b3d0da4f8154714815dcc497eb",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "b9fed8cab677456bb584526db5d72811",
+          "profile": "compact",
+          "sets": null,
+          "sha": "a2dc15a338540344573d4c0b4a0e435b029a7abe73b7eb8f3014b8a1cadb91e9",
+          "source": "d3plot",
+          "status": "partial"
+        }
+      ],
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "ids": [
+            100
+          ],
+          "kind": "parts"
+        }
+      },
+      "source": "original"
+    },
+    "part_id": {
+      "count": 2,
+      "geometry": "9d3a11110af965751a85b22aa022201c7eede63935dcc6847b8ad8b589ad4ad5",
+      "ids": "ecac6ac953c7ced355a0b5b983ea91f7267cf9fc1fd9194627360d2e7c6e57c5",
+      "members": [
+        100,
+        310
+      ],
+      "runs": [
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "7cc98d61d346490fbe56393df219a9e4",
+          "profile": "full",
+          "sets": null,
+          "sha": "3a78662880e02331951e83218d0d8dd833e42a9f37b2bdcb0d24949f83f63d7b",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "47bcdff489c74f81a074c5c9c8176f41",
+          "profile": "full",
+          "sets": [
+            {
+              "count": 2,
+              "ids": [
+                10013
+              ],
+              "ids_sha256": "ecac6ac953c7ced355a0b5b983ea91f7267cf9fc1fd9194627360d2e7c6e57c5",
+              "member_type": "part",
+              "set_type": "part"
+            }
+          ],
+          "sha": "a70ad8d437c405925c7593d0c2579ef48028ec36b58c2c1fbabd9de1c09142da",
+          "source": "d3plot",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "f7ce0c973a0b43c9ae29169a35714d2f",
+          "profile": "compact",
+          "sets": null,
+          "sha": "f5f1d169da166eabf21c955ff7fd1693f01b1e85ff55d06efb14b7d2c1b27e15",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "faadf8bfd8734e60a57155b408cf1679",
+          "profile": "compact",
+          "sets": [
+            {
+              "count": 2,
+              "ids": [
+                10013
+              ],
+              "ids_sha256": "ecac6ac953c7ced355a0b5b983ea91f7267cf9fc1fd9194627360d2e7c6e57c5",
+              "member_type": "part",
+              "set_type": "part"
+            }
+          ],
+          "sha": "862167017973a2a43fe5933f191b0580c28def07496cca7bc729ef320abf9d4a",
+          "source": "d3plot",
+          "status": "partial"
+        }
+      ],
+      "selector": {
+        "entity_type": "part",
+        "predicate": {
+          "ids": [
+            10013
+          ],
+          "kind": "sets",
+          "set_type": "part"
+        }
+      },
+      "source": "original"
+    },
+    "part_set": {
+      "count": 2,
+      "geometry": "4a05be6623a493810e731796c84a3992dab85224701e7de6c3edb4638a7a5346",
+      "ids": "61f7048efa3daac762a954e5c1b6962303d5138163f73e750a612508f2451c32",
+      "members": [
+        1100002,
+        1200000
+      ],
+      "runs": [
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "4e803eef21524bd79206810de0b196aa",
+          "profile": "full",
+          "sets": null,
+          "sha": "32e3d91300201b37643775e1024f88c4019173c8706e91bab1e99a15fbd38c65",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "1fd340c36e02423c84323d0290a08003",
+          "profile": "full",
+          "sets": [
+            {
+              "count": 1,
+              "ids": [
+                10100
+              ],
+              "ids_sha256": "26ab39150b6330152576e4c7fa7e0caa804b5e9db0476a3e48e6b53f1cda8279",
+              "member_type": "part",
+              "set_type": "part"
+            }
+          ],
+          "sha": "482556bba4f7c7823f0b72e0e6b88e69e8da0d7a54daa81b49259a4bd94a1562",
+          "source": "d3plot",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "45e64777a2f841e783adebefc60d19af",
+          "profile": "compact",
+          "sets": null,
+          "sha": "9cd9bcf1431ed086f922b2dedb3b581a89b4d916c1f597b483b81fb5ee034f8a",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "a2b135062a90453ba7b41906adba1cdc",
+          "profile": "compact",
+          "sets": [
+            {
+              "count": 1,
+              "ids": [
+                10100
+              ],
+              "ids_sha256": "26ab39150b6330152576e4c7fa7e0caa804b5e9db0476a3e48e6b53f1cda8279",
+              "member_type": "part",
+              "set_type": "part"
+            }
+          ],
+          "sha": "88698edbe589b007eb7b2932b9e484335c2b5a79b24b64aae6223dbc61bd1354",
+          "source": "d3plot",
+          "status": "partial"
+        }
+      ],
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "ids": [
+            10100
+          ],
+          "kind": "sets",
+          "set_type": "part"
+        }
+      },
+      "source": "original"
+    },
+    "plane": {
+      "count": 17,
+      "geometry": "17670e2ca81baba5e06a5f347c48c43759afca681cf5169fbcb16bb685fbed37",
+      "ids": "e80358a674d8688552e7d1e5773fc4322dc8cb3f649354894735bb6a1e2eba9d",
+      "members": [
+        200034,
+        200039,
+        200044,
+        200050,
+        200057,
+        200065,
+        200074,
+        200206,
+        200211,
+        200216,
+        200222,
+        200229,
+        200237,
+        200246,
+        200435,
+        200613,
+        200614
+      ],
+      "runs": [
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "b7307884483242f9a717a86e7fa01b4b",
+          "profile": "full",
+          "sets": null,
+          "sha": "87f49d395d0cc2f90aea289d119a48a51e5be997d5e5e562c617243b6218cc15",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "d126e749ca1e4f81bd8d72e9b6918cdf",
+          "profile": "full",
+          "sets": null,
+          "sha": "9cec9b020be2858e4656c62d4c91e81c588430f41e48b801e90293fc1f88cea9",
+          "source": "d3plot",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "d40e4b66b2b44f36a6ee856b23384d98",
+          "profile": "compact",
+          "sets": null,
+          "sha": "de929b0b8508b8ad5999ba72a0b81da7238c2441db1aa70d9a790d57a0421905",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "fc49766125674754a0891a0582202ebd",
+          "profile": "compact",
+          "sets": null,
+          "sha": "b4791867f0d86e21be4600c54599f000983beb713c63341ca9b907edc5f5fd80",
+          "source": "d3plot",
+          "status": "partial"
+        }
+      ],
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "origin": [
+            74.0,
+            0.0,
+            0.0
+          ],
+          "side": "positive",
+          "tolerance": 0.0
+        }
+      },
+      "source": "original"
+    },
+    "segment": {
+      "count": 4,
+      "geometry": "41bf1f2fd8cbf4e3426f1a6df370a24a358259184cd0a190c75ebc1e4ee9c85f",
+      "ids": "38bd1543abacb0f044e3ac8060f469b1686861228f455832071e356029bcbcbf",
+      "members": [
+        200002,
+        200003,
+        200004,
+        200006
+      ],
+      "runs": [
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "27d13a713ca54b71b83fbf25d1c0fabe",
+          "profile": "full",
+          "sets": null,
+          "sha": "2ca48b4c1d509367ac1dbfc3ece4cea22159ebd40f4689ea3f492217bd06b390",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "42832d73ddfd40788e4e5eb6358c2bd8",
+          "profile": "full",
+          "sets": [
+            {
+              "count": 4,
+              "ids": [
+                704
+              ],
+              "ids_sha256": "38bd1543abacb0f044e3ac8060f469b1686861228f455832071e356029bcbcbf",
+              "member_type": "node",
+              "set_type": "segment"
+            }
+          ],
+          "sha": "395017c22a8c91e6285a954f856691ec0f9822d748a16156f0c6f2a668f8c178",
+          "source": "d3plot",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "450887d3114540e08666425b79a5a4df",
+          "profile": "compact",
+          "sets": null,
+          "sha": "f008d41b23b8c51d9e6f798bbbca6b602bcb00b4661bc838f94debc0a0af5b38",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "5a2cb776c2d54a48974c5b94fea1a000",
+          "profile": "compact",
+          "sets": [
+            {
+              "count": 4,
+              "ids": [
+                704
+              ],
+              "ids_sha256": "38bd1543abacb0f044e3ac8060f469b1686861228f455832071e356029bcbcbf",
+              "member_type": "node",
+              "set_type": "segment"
+            }
+          ],
+          "sha": "2e9d2d5eb2a8e90b259941cca8646b6542568349586a96cff499615b3ab56ea8",
+          "source": "d3plot",
+          "status": "partial"
+        }
+      ],
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "ids": [
+            704
+          ],
+          "kind": "sets",
+          "set_type": "segment"
+        }
+      },
+      "source": "supplement"
+    },
+    "shell": {
+      "count": 6,
+      "geometry": "6efdc9d109f5c1381c05101c3d035ec2eea475239963e18f9edba4c573e98880",
+      "ids": "eec0fa492f42370f6c4d0fdbfc2aa25817e07890e48af2523f987a5ec5db4108",
+      "members": [
+        200002,
+        200003,
+        200004,
+        200005,
+        200006,
+        200032
+      ],
+      "runs": [
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "e741a6b118bc4d95bfc763b245d00ec9",
+          "profile": "full",
+          "sets": null,
+          "sha": "afe956ba296c78a471d72d9e3049a51e7b9d3d6c7612fff5c2df883198685b82",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "924c36475ca0459b86948b098fda5364",
+          "profile": "full",
+          "sets": [
+            {
+              "count": 6,
+              "ids": [
+                702
+              ],
+              "ids_sha256": "eec0fa492f42370f6c4d0fdbfc2aa25817e07890e48af2523f987a5ec5db4108",
+              "member_type": "node",
+              "set_type": "shell"
+            }
+          ],
+          "sha": "974de8e0ad776e9632b793e47cd9c2cd35d62a7971fa8bda909ae2da9c58f7c6",
+          "source": "d3plot",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "558aface160c4292a6c4febe78636479",
+          "profile": "compact",
+          "sets": null,
+          "sha": "0392663918204614f66ea0c253d2e0881ca9aab748c7f35b4937b16c6355826e",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "1d4d1e2e62b2414eb18b41b68924de9d",
+          "profile": "compact",
+          "sets": [
+            {
+              "count": 6,
+              "ids": [
+                702
+              ],
+              "ids_sha256": "eec0fa492f42370f6c4d0fdbfc2aa25817e07890e48af2523f987a5ec5db4108",
+              "member_type": "node",
+              "set_type": "shell"
+            }
+          ],
+          "sha": "fe972d8a0527cfac3aa919effceb54c991627d6581122414fe5ab40fbcda9cdd",
+          "source": "d3plot",
+          "status": "partial"
+        }
+      ],
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "ids": [
+            702
+          ],
+          "kind": "sets",
+          "set_type": "shell"
+        }
+      },
+      "source": "supplement"
+    },
+    "shell_element": {
+      "count": 2,
+      "geometry": "90d936f54b44f5de481da130fb241ae05c79feacd498433a528b03f7e2adbed8",
+      "ids": "7979f811efd84746f926bca5d2311c6d7d9116609f9dbf896921387305ac9d51",
+      "members": [
+        200000,
+        200002
+      ],
+      "runs": [
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "d1b62dc2ea754716afa8446053792c5a",
+          "profile": "full",
+          "sets": null,
+          "sha": "40d1762ef9765414edc951d3bd38b845706d78b58845ad684e1d13ae23448a19",
+          "source": "keyword",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "fb4604f97549415c957a21ea1e4e657d",
+          "profile": "full",
+          "sets": [
+            {
+              "count": 2,
+              "ids": [
+                702
+              ],
+              "ids_sha256": "7979f811efd84746f926bca5d2311c6d7d9116609f9dbf896921387305ac9d51",
+              "member_type": "shell",
+              "set_type": "shell"
+            }
+          ],
+          "sha": "7860a8a837aebf05b4bf24da817af87b37e76e29958907187ff26ddff6e48a8d",
+          "source": "d3plot",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "76e93113940d4c2b85aa0e3a09872ce1",
+          "profile": "compact",
+          "sets": null,
+          "sha": "5373d4a11883b1029a9ef2492b4c64de3bfe134db4b29531b5d2a01932b3b31e",
+          "source": "keyword",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "4a6343a306654955bd10b2deddc61f01",
+          "profile": "compact",
+          "sets": [
+            {
+              "count": 2,
+              "ids": [
+                702
+              ],
+              "ids_sha256": "7979f811efd84746f926bca5d2311c6d7d9116609f9dbf896921387305ac9d51",
+              "member_type": "shell",
+              "set_type": "shell"
+            }
+          ],
+          "sha": "41f14c812f3a841e1e98144cfc34e252f676d9fe4fbd8cc65bcb60e31e3a4879",
+          "source": "d3plot",
+          "status": "partial"
+        }
+      ],
+      "selector": {
+        "entity_type": "shell",
+        "predicate": {
+          "ids": [
+            702
+          ],
+          "kind": "sets",
+          "set_type": "shell"
+        }
+      },
+      "source": "supplement"
+    },
+    "solid": {
+      "count": 8,
+      "geometry": "9cafa2b94986a99922352746a9e75443bd1ead1c4a1435ee00be7c03d3fdede0",
+      "ids": "09a6a36b9963df73462cc513b07506411f3d7a537149fd9913680139fe64d467",
+      "members": [
+        100011,
+        100012,
+        100024,
+        100029,
+        100532,
+        100859,
+        100888,
+        101129
+      ],
+      "runs": [
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "3b5952d7b03a46f28d0121c8c4dbca0e",
+          "profile": "full",
+          "sets": null,
+          "sha": "424927d55e446900bcb134e3a4c951fcdf70b5feb238813be3f7d42c67b6e7ff",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "388aefc1687f4cc58cc8d1988fcfd9ae",
+          "profile": "full",
+          "sets": [
+            {
+              "count": 8,
+              "ids": [
+                703
+              ],
+              "ids_sha256": "09a6a36b9963df73462cc513b07506411f3d7a537149fd9913680139fe64d467",
+              "member_type": "node",
+              "set_type": "solid"
+            }
+          ],
+          "sha": "5ce4af80e9dc59bd25d03f5ba8c7836bff52a30624d635ef8f0ce947c4d4a74d",
+          "source": "d3plot",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "832d3f29e23a4f2b8e93a690311c65d4",
+          "profile": "compact",
+          "sets": null,
+          "sha": "12cdca8c08feec33d6584fdd8a52bdd85e17bc3271b116b7b132613ca6f6e681",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "1decd388cf4d473fb6830f5c2aceb8b4",
+          "profile": "compact",
+          "sets": [
+            {
+              "count": 8,
+              "ids": [
+                703
+              ],
+              "ids_sha256": "09a6a36b9963df73462cc513b07506411f3d7a537149fd9913680139fe64d467",
+              "member_type": "node",
+              "set_type": "solid"
+            }
+          ],
+          "sha": "d363965ad0f940b132ebc63d4617cc38fbfd55bfad4e9a9427a16b4625dec19c",
+          "source": "d3plot",
+          "status": "partial"
+        }
+      ],
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "ids": [
+            703
+          ],
+          "kind": "sets",
+          "set_type": "solid"
+        }
+      },
+      "source": "supplement"
+    },
+    "solid_element": {
+      "count": 1,
+      "geometry": "6121b5281bbe27a6e3f2df83eec7ae44ffb8a8117b1cafa5a778277ea6d5f0b1",
+      "ids": "184c0ede118ec8cd31f699524bae48a81ed01ded5f8d08f2f4ff4286b33b0270",
+      "members": [
+        100000
+      ],
+      "runs": [
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "886d198004e74106a1039bbf4e936b7a",
+          "profile": "full",
+          "sets": null,
+          "sha": "de9e800832abe365f9261a12a9ef54cfd52c379c6e8ef923f460e29f3f170ad2",
+          "source": "keyword",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "119e7e1f61934647b9fc4e9f8afbfabe",
+          "profile": "full",
+          "sets": [
+            {
+              "count": 1,
+              "ids": [
+                703
+              ],
+              "ids_sha256": "184c0ede118ec8cd31f699524bae48a81ed01ded5f8d08f2f4ff4286b33b0270",
+              "member_type": "solid",
+              "set_type": "solid"
+            }
+          ],
+          "sha": "43bedbbcafddfe2c2e8c1cfd84f3506687ee697e7ba8ebd64ee91c7159153721",
+          "source": "d3plot",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "b14faa358c7e4de5ac4944d7f4e990b2",
+          "profile": "compact",
+          "sets": null,
+          "sha": "511514982d774517df58ec1bf42f4f44bec856afdbb4a3b9b8137a21e982780f",
+          "source": "keyword",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "paired_reference_mesh": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "ce92337bcf914aa99db0f82e2a18b0e2",
+          "profile": "compact",
+          "sets": [
+            {
+              "count": 1,
+              "ids": [
+                703
+              ],
+              "ids_sha256": "184c0ede118ec8cd31f699524bae48a81ed01ded5f8d08f2f4ff4286b33b0270",
+              "member_type": "solid",
+              "set_type": "solid"
+            }
+          ],
+          "sha": "2149fe0a366d960f8ef36ebacdb96d2dbc4bc0d40f6bcf3bbc16d223da7f9cd6",
+          "source": "d3plot",
+          "status": "partial"
+        }
+      ],
+      "selector": {
+        "entity_type": "solid",
+        "predicate": {
+          "ids": [
+            703
+          ],
+          "kind": "sets",
+          "set_type": "solid"
+        }
+      },
+      "source": "supplement"
+    },
+    "sphere": {
+      "count": 27,
+      "geometry": "0417bad1061f8f6be0d811cf28ecf204fa846d2f324e1a790a20350dc3b09bd6",
+      "ids": "c8fa74e5b80e05fe88eb7290f5dfc9889de294a1550ba0198fc5f984648b8b97",
+      "members": [
+        100017,
+        100018,
+        100469,
+        100554,
+        100560,
+        100804,
+        101065,
+        101078,
+        101124,
+        101178,
+        101184,
+        101229,
+        101268,
+        200000,
+        200002,
+        200003,
+        200004,
+        200006,
+        200007,
+        200589,
+        200593,
+        200594,
+        1002100,
+        1002103,
+        1002105,
+        1002106,
+        1002107
+      ],
+      "runs": [
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "66f08194b2744c56a8a473ac5f596ddf",
+          "profile": "full",
+          "sets": null,
+          "sha": "66f8a742673b6d0dd49b2ca19a3ca8984a344de6140fa92ebe8b37384b481995",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "045aa72e5ed94c27922bcb6501a9ca4f",
+          "profile": "full",
+          "sets": null,
+          "sha": "f13a0aff51b7d960200ca38d44a722f1fb34a7f32eec37e899782b558becf64a",
+          "source": "d3plot",
+          "status": "partial"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "passed"
+          },
+          "job": "73eddb9e2b454786822bc73e1ede5f00",
+          "profile": "compact",
+          "sets": null,
+          "sha": "2b12cde74714536a340c40712525ebea48525b3cfad0655dbfdbcb18856a3b5e",
+          "source": "keyword",
+          "status": "succeeded"
+        },
+        {
+          "checks": {
+            "input_bytes_unchanged": "passed",
+            "requested_properties": "missing"
+          },
+          "job": "1f7ad88edb3f4b489cba571dae8342f0",
+          "profile": "compact",
+          "sets": null,
+          "sha": "20236d6b94593c4a5d59f1cdb1815fe13edd7262859675df261a5aa2bf47d136",
+          "source": "d3plot",
+          "status": "partial"
+        }
+      ],
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "center": [
+            4.369087,
+            0,
+            -7.277787
+          ],
+          "kind": "sphere",
+          "radius": 4.5123
+        }
+      },
+      "source": "original"
+    }
+  },
+  "code": {
+    "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+    "src/ls_prepost_mcp/compact_server.py": "2c633280ca209a7e3621b80c09acb0640bc72ad33df30d82becac8330c5e640c",
+    "src/ls_prepost_mcp/core/contracts.py": "2132feb271dc1b536fa3b1e645dc5e1172f6366359bd057b1fe28b74d36762ca",
+    "src/ls_prepost_mcp/domain/model/geometry.py": "9123450e1ce1765e64f385e233b0796fdc20c6fe45337139794ecd7476582963",
+    "src/ls_prepost_mcp/domain/model/node_sets.py": "fdd182aed4299c8683a03200bcc574dab7bb1b51d315faa0cb239727fa314968",
+    "src/ls_prepost_mcp/domain/model/selectors.py": "d5c29027bde59c3fd6ed299d9f8117149cdcf5f463f4b2de5a073d1bd5cce8c3",
+    "src/ls_prepost_mcp/domain/model/shell_propagation.py": "ccb0b09fd59b37ec3b0d4a91a6ddcffbc7b66b8a5344e0810da8d0d583e72b93",
+    "src/ls_prepost_mcp/domain/results/lasso_backend.py": "bd887ee0dff227d2c7c436a87d941b4b4310b7b14a6a7f12354e9c03d946a344",
+    "src/ls_prepost_mcp/entity_query.py": "e4ae32d3ea9f34ce37935974c4e89c507ee7bbfb0a364ee84b45f2b52d0c2b9b",
+    "src/ls_prepost_mcp/model_target_tools.py": "b90cb0c214562bba0e330fd825177d8314e5f42c52f159399d7ddf069e4b6165",
+    "src/ls_prepost_mcp/result_selector.py": "a2e80fdbafde1a7b505d09e5f8839218c4ef74f42d119bd0afd910ac7752a49f",
+    "src/ls_prepost_mcp/server.py": "71b954884d081c281fb98918f8a2adc58fc9a03683847bfda621fbf0012cd640"
+  },
+  "count": 1381,
+  "family": "c3d50766c1367165ca28a744fc85a76f8d1255465123856d69e387fbb80111dd",
+  "head": "a6dde2a55e0040b92b77af25596cbc47468134ff",
+  "scripts": {
+    "75a": "be4db3037635640b249ee2f65801af06f6ac0c4d9ada4c8a65674dd9d80cacfa",
+    "75c": "f40077af327718ba5c10ea08ec56781393e527551b45879ac498d2fbbf1db97e"
+  },
+  "snapshot": "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734",
+  "source_files": {
+    "bolted_connection_b.k": "bf4a1d170c679d151964725e5e9433b225dc65b40bd74cb13d54b521bb0a5359",
+    "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+    "includes.k": "d768a210f0dae2182eb4fe0ff58df9ff45d8f87a14ac23ad5bb52634cb958de8",
+    "mainboltbexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+  },
+  "source_id": "result.hu-shuhan__editOpeniGame.test.Format_Validation_Test.lsdyna.Bolt_B_Explicit",
+  "supplement": "*SET_SHELL_LIST\n702\n200000,200002\n*SET_SOLID_LIST\n703\n100000\n*SET_SEGMENT\n704\n200004,200002,200003,200006\n*SET_SHELL_LIST_GENERATE_TITLE\nOther shells\n4700000\n    200001    200002\n",
+  "supplemented": "2400f1976fc87b416100a596a62a88b07198c28d039702a70bed5380c8b2d482",
+  "tree": "be2ab9229f102e3fc7f9c220a7ad6f9c835c8a5b"
+}
