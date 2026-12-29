@@ -1,0 +1,739 @@
+{
+  "head": "7fd277db18e96c12f0dc126fcb75edd2b3420b36",
+  "snapshot": "be8531ddaadf3848329302e54a9d13321ccef4f9097d6e57372187a9532b24cc",
+  "count": 1459,
+  "files_lf": {
+    "examples/workflows/assembly_sets.py": "c2a6b20e439c1f0621808aadb8101b00492f2721dc36a0bd424d6279485e18f7",
+    "examples/workflows/assembly_sets.md": "41993e8bdef0399cc3186b67ecb523b0923bdf999091ad6caec28f9f73db6681",
+    "tests/test_assembly_sets.py": "66a00da6bbba712a0001b93b6cf11f5ad4d968089463c8fef4f72e1edc2f1f84",
+    "tests/test_assembly_sets_native.py": "dc18ba48cd55b254a661a3ce68b15663229aa91367bedf53f57f89776545a750"
+  },
+  "version": "4.13",
+  "executable": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+  "configuration": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+  "audit": "ad97c9bbebc0ae57437c6a519aaaf2b3109f3ab42528e55646da6110e1c0fec7",
+  "native_set_slots_checked": false,
+  "solver_executed": false,
+  "cases": [
+    {
+      "kind": "shell",
+      "profile": "full",
+      "selector": {
+        "entity_type": "shell",
+        "predicate": {
+          "kind": "parts",
+          "ids": [
+            301
+          ]
+        }
+      },
+      "selected": [
+        201
+      ],
+      "sid": 902,
+      "members": [
+        201
+      ],
+      "inputs": {
+        "main.k": "78b01a5643e36ad34a69a75409b96c86411ea51907ad772408b36b142ee2971a",
+        "plate.k": "7ed659cb0a72cd17612f0e5f146a0252fe314d4a274fa9cd5655408dcc107407"
+      },
+      "outputs": {
+        "assembly-sets.k": "2ad96de79803023857fdcc3b27c9bea33b8c6dff682c267563a6417d62436a63",
+        "main.k": "737dfad1bcac2f40008f462f10d350d94281560544b0844ee03ff3697ab78bc3",
+        "plate.k": "7ed659cb0a72cd17612f0e5f146a0252fe314d4a274fa9cd5655408dcc107407"
+      },
+      "identity": {
+        "node_ids": "69bf6b417de595ac8595ad0501fa3e7d4c72587b4b333101d6a31330b6152d89",
+        "coordinates": "91cf69dba6b3ab75dd0fb1a37b7a3651be89ab916d1a1aa470f3d5337aced13c",
+        "connectivity": "faad05df7e53bb8ea6b23847e78020c5c3b47383374bca531d72a4ad41fff83d",
+        "part_membership": "03da9310bec2b4bde3c7b84fba3bb3bd3132190178e6409adab5f87adafc511f"
+      },
+      "inventory": {
+        "counts": {
+          "nodes": 8,
+          "elements": 2
+        },
+        "part_ids": [
+          301,
+          601
+        ]
+      },
+      "maximum_coordinate_difference": 1.1920928955078125e-07,
+      "operations": [
+        {
+          "action": "save_model",
+          "status": "succeeded",
+          "job": "1ea1e2c83348417e91cf445cb2f55040",
+          "manifest": "41d81a56ed7a0c98b6e0a162a49984af3acf8607130f47cad6086bdc4ba79706"
+        },
+        {
+          "action": "query_entities",
+          "status": "partial",
+          "job": "b610c79602314b3fa10cc3a393601ca2",
+          "manifest": "dd2ab88cf4b9bfd5353191a6049b20a5784ce47ba50b6e0e08172686577af549"
+        },
+        {
+          "action": "create_entities",
+          "status": "succeeded",
+          "job": "7194d3d3f5854d009c6eb15dc11c1154",
+          "manifest": "43141ed6b01e8e6896e158bb093bac68d0b2eae67d93c774b88ad122e4c0d411"
+        },
+        {
+          "action": "save_model",
+          "status": "succeeded",
+          "job": "d7a0ad6857054f8c81862871a78898f7",
+          "manifest": "c6e5d0a7476055681282dc0f88c6f2c3d556e782d7b1c39475de33e8fa7e7c12"
+        },
+        {
+          "action": "query_entities",
+          "status": "partial",
+          "job": "5f80e64f6ce64f93ac851a3b3b8b08f8",
+          "manifest": "1790f4e1959a81d2bcf73978639a5709d849ec9fa044738e8b2087b25f792f27"
+        }
+      ],
+      "native": [
+        {
+          "job": "9d95819db6a8463dbc04d2ec52e1a0df",
+          "manifest": "79e1526b61c500fb375ecd5725579552bfb8676cdfee4799754e5d08a4aeb9dc",
+          "action": "inspect_model",
+          "input": "78b01a5643e36ad34a69a75409b96c86411ea51907ad772408b36b142ee2971a"
+        },
+        {
+          "job": "7b8df4ae1be94bfb8e6ea9f9ba08e2b8",
+          "manifest": "85942a1e2c28108813e65e0adbb7963b916359e69714d48dd23f3284f805b8cc",
+          "action": "inspect_model",
+          "input": "78b01a5643e36ad34a69a75409b96c86411ea51907ad772408b36b142ee2971a"
+        },
+        {
+          "job": "d2adef87bb024148839235f7a886db8c",
+          "manifest": "a4cf4829cd02fc28975f32fc78dabdfb7ddce867220fd2e2d38273769e560195",
+          "action": "list_nodes",
+          "input": "78b01a5643e36ad34a69a75409b96c86411ea51907ad772408b36b142ee2971a"
+        },
+        {
+          "job": "a9cd9e4b670a407f937d72799397578e",
+          "manifest": "b4ef3df2d312ebe7e2f47b95d880bcac7ed96e72758fd22fd90aa82e2ef7b329",
+          "action": "inspect_model",
+          "input": "737dfad1bcac2f40008f462f10d350d94281560544b0844ee03ff3697ab78bc3"
+        },
+        {
+          "job": "b4cb07caab994f498921af67b29b72f0",
+          "manifest": "fe96752ea94c7bafb208674e74a3f8b8ba19e7debffd781dfc77553082db8f1d",
+          "action": "inspect_model",
+          "input": "737dfad1bcac2f40008f462f10d350d94281560544b0844ee03ff3697ab78bc3"
+        }
+      ],
+      "driver": "f5d0a43c05b80d781cba6ed7e16fa0ceeaddeae492be5d05d50b25a8cd0cdd76",
+      "receipt": "59f6cac7ead4b8ea9375fdbb06c2ff88a870d4aee23a12575a494515b821681e",
+      "report": "9c83b1215926efa7b1de37e1107eb9f9dd6f94382646919363d7dcff6d740ab6",
+      "guard": "f03ddf46a5cdd063262fd9b546eceb99289c03705a87fb508ed36ef302bf15bb",
+      "rows": [
+        [
+          101,
+          10.0,
+          -2.0,
+          3.0
+        ],
+        [
+          102,
+          11.0,
+          -2.0,
+          3.0
+        ],
+        [
+          103,
+          11.0,
+          -1.0,
+          3.0
+        ],
+        [
+          104,
+          10.0,
+          -1.0,
+          3.0
+        ],
+        [
+          201,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          202,
+          5.960464477539063e-08,
+          0.9999999403953552,
+          0.0
+        ],
+        [
+          203,
+          -0.9999998807907104,
+          1.0,
+          0.0
+        ],
+        [
+          204,
+          -0.9999999403953552,
+          5.960464477539063e-08,
+          0.0
+        ]
+      ],
+      "query_warning": "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used"
+    },
+    {
+      "kind": "segment",
+      "profile": "compact",
+      "selector": {
+        "entity_type": "shell",
+        "predicate": {
+          "kind": "ids",
+          "ids": [
+            401
+          ]
+        }
+      },
+      "selected": [
+        401
+      ],
+      "sid": 902,
+      "members": [
+        [
+          201,
+          202,
+          203,
+          204
+        ]
+      ],
+      "inputs": {
+        "main.k": "78b01a5643e36ad34a69a75409b96c86411ea51907ad772408b36b142ee2971a",
+        "plate.k": "7ed659cb0a72cd17612f0e5f146a0252fe314d4a274fa9cd5655408dcc107407"
+      },
+      "outputs": {
+        "assembly-sets.k": "a3e8162396706c0c82333d402498714026e9e3e31caf4d1661f8f1da9d23de58",
+        "main.k": "737dfad1bcac2f40008f462f10d350d94281560544b0844ee03ff3697ab78bc3",
+        "plate.k": "7ed659cb0a72cd17612f0e5f146a0252fe314d4a274fa9cd5655408dcc107407"
+      },
+      "identity": {
+        "node_ids": "69bf6b417de595ac8595ad0501fa3e7d4c72587b4b333101d6a31330b6152d89",
+        "coordinates": "91cf69dba6b3ab75dd0fb1a37b7a3651be89ab916d1a1aa470f3d5337aced13c",
+        "connectivity": "faad05df7e53bb8ea6b23847e78020c5c3b47383374bca531d72a4ad41fff83d",
+        "part_membership": "03da9310bec2b4bde3c7b84fba3bb3bd3132190178e6409adab5f87adafc511f"
+      },
+      "inventory": {
+        "counts": {
+          "nodes": 8,
+          "elements": 2
+        },
+        "part_ids": [
+          301,
+          601
+        ]
+      },
+      "maximum_coordinate_difference": 1.1920928955078125e-07,
+      "operations": [
+        {
+          "action": "save_model",
+          "status": "succeeded",
+          "job": "3473db3c30cd48328560d889d755d263",
+          "manifest": "7f41262b18dee7cf564dfe85ebaea953c353ce73c9c8a2c2788cb2864227796f"
+        },
+        {
+          "action": "query_entities",
+          "status": "partial",
+          "job": "87f9adb328594a548ed936c9293117cb",
+          "manifest": "d968c907b85746d21a3435b81c68196ff9fff52a2d2b1b7a8361eaaa00a07bef"
+        },
+        {
+          "action": "create_entities",
+          "status": "succeeded",
+          "job": "653342af6748478d9109179fdf8794a1",
+          "manifest": "7c300eae275ddc93d49e3530109ff50fa1d4a99803f2c3101a5066b76314226a"
+        },
+        {
+          "action": "save_model",
+          "status": "succeeded",
+          "job": "778afb908dbd40949da1af0f770eaaf7",
+          "manifest": "c31a817aca9e893dc69742da175ec3150eb12f80d3edc74448b73999f5dad7d3"
+        },
+        {
+          "action": "query_entities",
+          "status": "partial",
+          "job": "4624d3ca346440f8b584066317abb0ac",
+          "manifest": "12003973aed8241c0403f1b1cd74a28901f6f8df50cdb68653567695e3b31285"
+        }
+      ],
+      "native": [
+        {
+          "job": "870b7fa0aec7413bb0f06fc8488fc33c",
+          "manifest": "60de0c7f3762747b22567e49ccd641d3c927b9a4a72bdb7399182eed4e99cc68",
+          "action": "inspect_model",
+          "input": "78b01a5643e36ad34a69a75409b96c86411ea51907ad772408b36b142ee2971a"
+        },
+        {
+          "job": "db8b2dc3da3b4ff0a34b5842bcff7b8f",
+          "manifest": "1e44bfe9e994dd772992a648993d2f4b00ffea4bd7949f60133fbf0c787661dc",
+          "action": "inspect_model",
+          "input": "78b01a5643e36ad34a69a75409b96c86411ea51907ad772408b36b142ee2971a"
+        },
+        {
+          "job": "6279762799384ad5890d5804b7548177",
+          "manifest": "b425caf246e40d3f338d0fdaf8c863dac28aad98f4dc3cc063dad534b818a5b4",
+          "action": "list_nodes",
+          "input": "78b01a5643e36ad34a69a75409b96c86411ea51907ad772408b36b142ee2971a"
+        },
+        {
+          "job": "fb4aa347ddb544b984d078f5bca64a72",
+          "manifest": "04797de0d8ef4554e9a4405f6abe9d33feb3f33cf5680c79efb03ee80c85a2b9",
+          "action": "inspect_model",
+          "input": "737dfad1bcac2f40008f462f10d350d94281560544b0844ee03ff3697ab78bc3"
+        },
+        {
+          "job": "9f5ba01ecc3a4aa9870acd0d01905330",
+          "manifest": "a5c19196e1d36b788903a7e4a12fe908d1491261254c4e1f5462d0505281afed",
+          "action": "inspect_model",
+          "input": "737dfad1bcac2f40008f462f10d350d94281560544b0844ee03ff3697ab78bc3"
+        }
+      ],
+      "driver": "f5d0a43c05b80d781cba6ed7e16fa0ceeaddeae492be5d05d50b25a8cd0cdd76",
+      "receipt": "70e2644c154b0dcd1a5e70158bbb3d4f90b4751c72d6f21e5aa6463eb1b0a8f3",
+      "report": "b70958cad798cba091901f2dc699a1ea3b4b39cfe95222d0c9469e6b85d144de",
+      "guard": "f03ddf46a5cdd063262fd9b546eceb99289c03705a87fb508ed36ef302bf15bb",
+      "rows": [
+        [
+          101,
+          10.0,
+          -2.0,
+          3.0
+        ],
+        [
+          102,
+          11.0,
+          -2.0,
+          3.0
+        ],
+        [
+          103,
+          11.0,
+          -1.0,
+          3.0
+        ],
+        [
+          104,
+          10.0,
+          -1.0,
+          3.0
+        ],
+        [
+          201,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          202,
+          5.960464477539063e-08,
+          0.9999999403953552,
+          0.0
+        ],
+        [
+          203,
+          -0.9999998807907104,
+          1.0,
+          0.0
+        ],
+        [
+          204,
+          -0.9999999403953552,
+          5.960464477539063e-08,
+          0.0
+        ]
+      ],
+      "query_warning": "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used"
+    },
+    {
+      "kind": "part",
+      "profile": "full",
+      "selector": {
+        "entity_type": "part",
+        "predicate": {
+          "kind": "ids",
+          "ids": [
+            601
+          ]
+        }
+      },
+      "selected": [
+        601
+      ],
+      "sid": 902,
+      "members": [
+        601
+      ],
+      "inputs": {
+        "main.k": "78b01a5643e36ad34a69a75409b96c86411ea51907ad772408b36b142ee2971a",
+        "plate.k": "7ed659cb0a72cd17612f0e5f146a0252fe314d4a274fa9cd5655408dcc107407"
+      },
+      "outputs": {
+        "assembly-sets.k": "f7ba16f35d5346749333fa110416261b2b72b4d349b3b1be544f5cd8417bf667",
+        "main.k": "737dfad1bcac2f40008f462f10d350d94281560544b0844ee03ff3697ab78bc3",
+        "plate.k": "7ed659cb0a72cd17612f0e5f146a0252fe314d4a274fa9cd5655408dcc107407"
+      },
+      "identity": {
+        "node_ids": "69bf6b417de595ac8595ad0501fa3e7d4c72587b4b333101d6a31330b6152d89",
+        "coordinates": "91cf69dba6b3ab75dd0fb1a37b7a3651be89ab916d1a1aa470f3d5337aced13c",
+        "connectivity": "faad05df7e53bb8ea6b23847e78020c5c3b47383374bca531d72a4ad41fff83d",
+        "part_membership": "03da9310bec2b4bde3c7b84fba3bb3bd3132190178e6409adab5f87adafc511f"
+      },
+      "inventory": {
+        "counts": {
+          "nodes": 8,
+          "elements": 2
+        },
+        "part_ids": [
+          301,
+          601
+        ]
+      },
+      "maximum_coordinate_difference": 1.1920928955078125e-07,
+      "operations": [
+        {
+          "action": "save_model",
+          "status": "succeeded",
+          "job": "c5fdfc9cf9384a4db67a3e0b619a4380",
+          "manifest": "d16ada8dc149e91a613f2c4260f63e3e72b97f84084b96befaa9e51dfa9498b4"
+        },
+        {
+          "action": "query_entities",
+          "status": "partial",
+          "job": "fbd5435d84d44b59ad8ff49d986f2dbc",
+          "manifest": "1989330b60d7de779f7e9287376c38e5431e26ecef0ed83abcd9c2ecb7746578"
+        },
+        {
+          "action": "create_entities",
+          "status": "succeeded",
+          "job": "57961c71af9943cb9356e888baf62709",
+          "manifest": "78a95bfb16e17ba7d2d252e9b5f95df6a4d1db94b03bb7181f3154b0e7adb684"
+        },
+        {
+          "action": "save_model",
+          "status": "succeeded",
+          "job": "51e5870bbd8e4e04a9096119053be035",
+          "manifest": "451bd549242914248d73bfffc032823dee017b1a82825bbceea291626bf5ef15"
+        },
+        {
+          "action": "query_entities",
+          "status": "partial",
+          "job": "0ba6586fbf4945c39e99a4cc1246fae1",
+          "manifest": "7d7a2768c066a51394fc33d98b7a024aa65630650be07d9aa5e13ecc9fe3d807"
+        }
+      ],
+      "native": [
+        {
+          "job": "2edab06ea1414fd686001d80c37b6596",
+          "manifest": "56641a40766fbb9a6f6fa1988aa3c2733cc60155b09f93eecd74a20790394358",
+          "action": "inspect_model",
+          "input": "78b01a5643e36ad34a69a75409b96c86411ea51907ad772408b36b142ee2971a"
+        },
+        {
+          "job": "1676a4facd74431781c235e96ba5b0bf",
+          "manifest": "d96327695607e385b9e8cd4424122763ae4b04a109cb31152c6fcfcc81f6192f",
+          "action": "inspect_model",
+          "input": "78b01a5643e36ad34a69a75409b96c86411ea51907ad772408b36b142ee2971a"
+        },
+        {
+          "job": "cfbfd9f389414adeb36b22e72f5147b3",
+          "manifest": "450b159b8a705a24f294f92ae3d3da20b98b30c222d50378ac21a6058f436562",
+          "action": "list_nodes",
+          "input": "78b01a5643e36ad34a69a75409b96c86411ea51907ad772408b36b142ee2971a"
+        },
+        {
+          "job": "e90988d2680c43f98d863912f394ff06",
+          "manifest": "d4a7a32bfd0c925fdeec64d45c1aa907cb8d848de1926876967ded479ca1dd59",
+          "action": "inspect_model",
+          "input": "737dfad1bcac2f40008f462f10d350d94281560544b0844ee03ff3697ab78bc3"
+        },
+        {
+          "job": "16172474fe26456aaad99728585e6470",
+          "manifest": "3f0223e3665240b2105e2a69ffb56e16225208e3d57375efb5bedcdf6ea7746a",
+          "action": "inspect_model",
+          "input": "737dfad1bcac2f40008f462f10d350d94281560544b0844ee03ff3697ab78bc3"
+        }
+      ],
+      "driver": "f5d0a43c05b80d781cba6ed7e16fa0ceeaddeae492be5d05d50b25a8cd0cdd76",
+      "receipt": "c8b68719e8a23f85108d308e72918e9d3ac4f2003769409b818ee7f5a201d522",
+      "report": "c30f3725fec12b8d5ed293b90ac31c9d224686ba5898cca4ad1a3e93d25fc45b",
+      "guard": "f03ddf46a5cdd063262fd9b546eceb99289c03705a87fb508ed36ef302bf15bb",
+      "rows": [
+        [
+          101,
+          10.0,
+          -2.0,
+          3.0
+        ],
+        [
+          102,
+          11.0,
+          -2.0,
+          3.0
+        ],
+        [
+          103,
+          11.0,
+          -1.0,
+          3.0
+        ],
+        [
+          104,
+          10.0,
+          -1.0,
+          3.0
+        ],
+        [
+          201,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          202,
+          5.960464477539063e-08,
+          0.9999999403953552,
+          0.0
+        ],
+        [
+          203,
+          -0.9999998807907104,
+          1.0,
+          0.0
+        ],
+        [
+          204,
+          -0.9999999403953552,
+          5.960464477539063e-08,
+          0.0
+        ]
+      ],
+      "query_warning": "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used"
+    },
+    {
+      "kind": "solid",
+      "profile": "compact",
+      "selector": {
+        "entity_type": "solid",
+        "predicate": {
+          "kind": "box",
+          "minimum": [
+            10,
+            -2,
+            3
+          ],
+          "maximum": [
+            11,
+            -1,
+            4
+          ]
+        }
+      },
+      "selected": [
+        201
+      ],
+      "sid": 902,
+      "members": [
+        201
+      ],
+      "inputs": {
+        "main.k": "49afd7510eff636d846cc0e2957935c9a133e2346ba6f3c99f5a804b9fdddff3",
+        "plate.k": "8f365b990d2de282d85741b7ae4f1d4c6def8117f51a77fbbf1460565ea0e60c"
+      },
+      "outputs": {
+        "assembly-sets.k": "5e229cfa6cdf8d2f65a4bc842b039dcf8e501c25f15155f9d721e74f5b0fc720",
+        "main.k": "ea719fe628df1b2dd1a687a565eaf317a92cd307fca7c0ff490673a1da060ec9",
+        "plate.k": "8f365b990d2de282d85741b7ae4f1d4c6def8117f51a77fbbf1460565ea0e60c"
+      },
+      "identity": {
+        "node_ids": "dc38ad2ba232264eda09e728dac488a9f10e83cf2fbc58f1af8a339e2275de61",
+        "coordinates": "8f0f6cf1402e24e28881c413d63516f840c5b1ea9b20ac3743189a537dc7406c",
+        "connectivity": "836d9d057c10b3be6ea24170ba7f22e71fa6d2c24413b3c076eea772d09fe8d5",
+        "part_membership": "03da9310bec2b4bde3c7b84fba3bb3bd3132190178e6409adab5f87adafc511f"
+      },
+      "inventory": {
+        "counts": {
+          "nodes": 16,
+          "elements": 2
+        },
+        "part_ids": [
+          301,
+          601
+        ]
+      },
+      "maximum_coordinate_difference": 1.1920928955078125e-07,
+      "operations": [
+        {
+          "action": "save_model",
+          "status": "succeeded",
+          "job": "6693700fbd614875b2a240719df32b07",
+          "manifest": "52c79ee7693bbebe4eea4e963653fb12f4d8d1a5c05683e5524664f0a0891a2c"
+        },
+        {
+          "action": "query_entities",
+          "status": "partial",
+          "job": "1e0c5c22649d423b937b7eb059e7d839",
+          "manifest": "25d10de836d34a4028c615e8240e8c72bee2c171bb72e745adfaf3c523154135"
+        },
+        {
+          "action": "create_entities",
+          "status": "succeeded",
+          "job": "70b821aacaee4cfab79a77398a3d0e6d",
+          "manifest": "d68362c3ddde532899b97656251ef732faf406ba24717bb89980e830b5167693"
+        },
+        {
+          "action": "save_model",
+          "status": "succeeded",
+          "job": "83a51a3c7f984009a0e7fc87f193325d",
+          "manifest": "cfbd2f2ac0b8c0dba11ae7df5bfcb6f219ad8b24650d943c212fb62a944470a3"
+        },
+        {
+          "action": "query_entities",
+          "status": "partial",
+          "job": "30cefe47ff164996bb76aa4cd4eb264e",
+          "manifest": "06f335177914fa88612934d6a7e2b0ede0037ddf4d40a713e13699c4fba89c0e"
+        }
+      ],
+      "native": [
+        {
+          "job": "8de5cb0575834416835e7efe90873879",
+          "manifest": "6eb9fe5ef603137ee868ef091d0eb8dc05f3cfcf62d16da03d540096dc9c5544",
+          "action": "inspect_model",
+          "input": "49afd7510eff636d846cc0e2957935c9a133e2346ba6f3c99f5a804b9fdddff3"
+        },
+        {
+          "job": "d3d47b0d812441c6bd119c3b58fe18f1",
+          "manifest": "197074ee18e56a2c21af63a081143ec908b34ff5805929b225f6d4901fb09b14",
+          "action": "inspect_model",
+          "input": "49afd7510eff636d846cc0e2957935c9a133e2346ba6f3c99f5a804b9fdddff3"
+        },
+        {
+          "job": "45cfa2e684f24dc98b4e02816633f6b5",
+          "manifest": "97bf9dd12b49987b38b3149626945966021624b4d3d3651c814aa936048c0203",
+          "action": "list_nodes",
+          "input": "49afd7510eff636d846cc0e2957935c9a133e2346ba6f3c99f5a804b9fdddff3"
+        },
+        {
+          "job": "7bec938e5a53451284c157a7e7aec01a",
+          "manifest": "05e56f9be8f4175ecc57f5b2fdc81bd1a5c5bdd7f94587132257d24d9e258eaf",
+          "action": "inspect_model",
+          "input": "ea719fe628df1b2dd1a687a565eaf317a92cd307fca7c0ff490673a1da060ec9"
+        },
+        {
+          "job": "7b757b760eb045d7aea1a80e0ee281c1",
+          "manifest": "59bf49a6a48ca14bf68a3f26f1644ff7dcb54f17416b6d28dd5fcf27310df254",
+          "action": "inspect_model",
+          "input": "ea719fe628df1b2dd1a687a565eaf317a92cd307fca7c0ff490673a1da060ec9"
+        }
+      ],
+      "driver": "f5d0a43c05b80d781cba6ed7e16fa0ceeaddeae492be5d05d50b25a8cd0cdd76",
+      "receipt": "dd7086da89b2de38c9b12a8b5bd7eae43244ffca9c678923741cdc743fc6fddc",
+      "report": "d2d0b1b3d9b390b0ed9734cbe01bc135da09658eaa067606f85e2ba1af167709",
+      "guard": "f03ddf46a5cdd063262fd9b546eceb99289c03705a87fb508ed36ef302bf15bb",
+      "rows": [
+        [
+          101,
+          10.0,
+          -2.0,
+          3.0
+        ],
+        [
+          102,
+          11.0,
+          -2.0,
+          3.0
+        ],
+        [
+          103,
+          11.0,
+          -1.0,
+          3.0
+        ],
+        [
+          104,
+          10.0,
+          -1.0,
+          3.0
+        ],
+        [
+          105,
+          10.0,
+          -2.0,
+          4.0
+        ],
+        [
+          106,
+          11.0,
+          -2.0,
+          4.0
+        ],
+        [
+          107,
+          11.0,
+          -1.0,
+          4.0
+        ],
+        [
+          108,
+          10.0,
+          -1.0,
+          4.0
+        ],
+        [
+          201,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          202,
+          5.960464477539063e-08,
+          0.9999999403953552,
+          0.0
+        ],
+        [
+          203,
+          -0.9999998807907104,
+          1.0,
+          0.0
+        ],
+        [
+          204,
+          -0.9999999403953552,
+          5.960464477539063e-08,
+          0.0
+        ],
+        [
+          205,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          206,
+          5.960464477539063e-08,
+          0.9999999403953552,
+          1.0
+        ],
+        [
+          207,
+          -0.9999998807907104,
+          1.0,
+          1.0
+        ],
+        [
+          208,
+          -0.9999999403953552,
+          5.960464477539063e-08,
+          1.0
+        ]
+      ],
+      "query_warning": "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used"
+    }
+  ]
+}
