@@ -7,6 +7,7 @@ import re
 from decimal import Decimal
 from pathlib import Path
 
+from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,10 +32,10 @@ def check_print(label, expected, digits):
         assert abs(Decimal(label) - expected) <= step / 2
 
 
-def verify(row, families):
+def verify(row, families, version="4.13.0.1"):
     args = row["arguments"]
     assert row["family_sha256"] == families[row["source"]]["family_sha256"]
-    assert row["status"] == "succeeded" and row["version"] == "4.13.0.1"
+    assert row["status"] == "succeeded" and row["version"] == version
     assert row["state"] == args["state"] and row["rows"] > 0 and row["colored_pixels"] > 0
     assert row["backend"] == "lsprepost" and args["averaging"] == "none"
     assert args["view"] == "isometric" and args["units"] == args["time_units"] == "as_stored"
@@ -92,7 +93,10 @@ def test_compact_mcp_uses_the_same_families_and_independent_jobs():
                      "result_validity", "server", "tensor_field")
     }
     for path, checksum in after.items():
-        assert sha(ROOT / path) == checksum, path
+        if path == "src/ls_prepost_mcp/server.py":
+            assert_server_extension(ROOT / path, checksum)
+        else:
+            assert sha(ROOT / path) == checksum, path
     _compare_replay(data, rerun)
     families = json.loads((EVIDENCE / "q02-fringe-display/titles.json").read_bytes())["sources"]
     assert set(data["sources"]) == {"bolt", "ansys-solid", "uqpy", "solid-int"}
@@ -216,3 +220,72 @@ def _compare_replay(previous, rerun):
                 ids.extend([row["job"], *row["jobs"].values()])
     assert len(ids) == len(set(ids)) == 234
     assert all(re.fullmatch("[a-f0-9]{32}", job) for job in ids)
+
+
+def test_native_variable_matrix_across_five_builds():
+    profile_names = ["full", "compact", "full", "compact", "full"]
+    path = PATH.with_name("five-builds-d56.json")
+    assert sha(path) == "cdb8ab0d673e66f1c9fc0a9827405ad6203550bddebef5628571db08b633f2c8"
+    runs = json.loads(path.read_bytes())
+    replay = json.loads(PATH.with_name("replay-d56.json").read_bytes())
+    common = replay["captures"]["matrix"]
+    assert len(runs) == len(profile_names)
+    jobs = set()
+    programs = set()
+    expected_fields = {
+        "solid-" + name: i for i, name in enumerate((
+            "stress_x", "stress_y", "stress_z", "stress_xy", "stress_yz", "stress_zx", "effective_plastic_strain"
+        ), 1)
+    }
+    for family in ("shell", "solid"):
+        expected_fields[family + "-disp_z"] = 19
+        expected_fields[family + "-velo_z"] = 23
+    expected_fields["shell-thickness"] = 67
+    volatile = {
+        "version", "job", "jobs", "process_sha256", "engine_sha256", "manifest_sha256", "png_sha256",
+        "colored_pixels", "image_time", "time_digits",
+    }
+    for version_id, (profile, run) in enumerate(zip(profile_names, runs, strict=True), 10):
+        version = f"4.{version_id}.0.1"
+        identity = run["profile_hashes"]
+        assert identity["version"] == version and run["profile"] == profile
+        assert all(re.fullmatch("[a-f0-9]{64}", identity[k]) for k in ("exe_sha256", "config_sha256"))
+        programs.add(identity["exe_sha256"])
+        changes = run["changes"]
+        assert changes.keys() == replay["matrix"].keys()
+        rows = {}
+        unique = []
+        for label, prior in replay["matrix"].items():
+            delta = changes[label]
+            row = rows[label] = {**prior, **delta}
+            if label == "solid-thickness":
+                assert delta.keys() <= {"raw_sha256"} and row["status"] == "unsupported_no_job"
+                assert "job" not in row and not row["physical_channel"]
+                continue
+            assert row["jobs"].keys() == prior["jobs"].keys()
+            assert row["titles"]["result_name"].casefold() == prior["titles"]["result_name"].casefold()
+            assert row["titles"] == dict(prior["titles"], result_name=row["titles"]["result_name"])
+            if version_id == 14:
+                assert delta.keys() <= volatile | {
+                    "commands_sha256", "program_sha256", "render_mode", "image_size", "window_field", "titles"
+                }
+                assert row["image_size"] == [1657, 767] and row["render_mode"] == "private_desktop"
+                assert row["window_field"] == expected_fields.get(label)
+            else:
+                assert delta.keys() <= volatile
+            verify(row, replay["sources"], version)
+            unique.extend((row["job"], *row["jobs"].values()))
+        assert sum(r.get("rows", 0) for r in rows.values()) == 5563
+        assert sum(r["status"] == "succeeded" for r in rows.values()) == 21
+        assert rows["solid-effective_plastic_strain"]["negative_stored"] == 542
+        assert len(unique) == len(set(unique)) == 107 and jobs.isdisjoint(unique)
+        assert all(re.fullmatch("[a-f0-9]{32}", uid) for uid in unique)
+        jobs.update(unique)
+        rebuilt = {k: v for k, v in run.items() if k not in ("archive_sha256", "changes")}
+        rebuilt.update({k: replay[k] for k in ("source", "sources", "reader_sha256")})
+        rebuilt.update(capture_sha256=common["capture_sha256"], drivers=common["drivers"], observations=rows)
+        raw = (json.dumps(rebuilt, indent=2, ensure_ascii=False, sort_keys=True, allow_nan=False) + "\n").encode()
+        assert hashlib.sha256(raw).hexdigest() == run["archive_sha256"]
+        if version_id == 13:
+            assert run["archive_sha256"] == common["archive_sha256"] and rows == replay["matrix"]
+    assert len(programs) == 5 and len(jobs) == 535
