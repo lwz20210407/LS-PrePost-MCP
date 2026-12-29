@@ -12,6 +12,7 @@ from examples.workflows import glstat_native as workflow
 from ls_prepost_mcp import native_glstat as native
 from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.energy_reader_evidence import NUMERIC_MODULES, assert_native_energy_reader, verify_d77
+from tests.native_numeric_evidence import assert_energy_comparison_source
 from tests.server_policy_evidence import assert_server_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -187,7 +188,10 @@ def test_single_check_energy_call_five_versions_cover_the_same_stored_channels()
     reader = "src/ls_prepost_mcp/domain/results/energy_readers.py"
     assert_native_energy_reader(ROOT / reader, modules[reader], recent, "ascii")
     for name, checksum in numeric["modules_sha256_lf"].items():
-        assert digest(ROOT / name) == checksum, name
+        if name == "src/ls_prepost_mcp/native_energy.py":
+            assert_energy_comparison_source(ROOT / name, checksum)
+        else:
+            assert digest(ROOT / name) == checksum, name
     assert len(numeric["runs"]) == 15 and sum(r["samples"] for r in numeric["runs"]) == 116765
     for a, b in zip(recent["runs"], numeric["runs"], strict=True):
         assert a.keys() == b.keys()

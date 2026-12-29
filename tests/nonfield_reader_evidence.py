@@ -4,6 +4,9 @@ import hashlib
 import subprocess
 from pathlib import Path
 
+from tests.history_columns_evidence import check_history_source
+from tests.native_numeric_evidence import assert_energy_comparison_source
+
 ROOT = Path(__file__).resolve().parents[1]
 READER = "src/ls_prepost_mcp/domain/results/lasso_backend.py"
 BEFORE = "9d77ff8f0070e80a7162c399969cc46dbb07ad93"
@@ -29,5 +32,9 @@ def assert_nonfield_reader(path, archived_sha):
 def assert_nonfield_module(path, expected):
     if path.resolve() == ROOT / READER:
         assert_nonfield_reader(path, expected)
+    elif path == ROOT / "src/ls_prepost_mcp/native_energy.py":
+        assert_energy_comparison_source(path, expected)
+    elif path == ROOT / "src/ls_prepost_mcp/native_results.py":
+        check_history_source(path, expected)
     else:
         assert hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == expected, path

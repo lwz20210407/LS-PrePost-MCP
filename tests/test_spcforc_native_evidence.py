@@ -7,6 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 from ls_prepost_mcp.domain.results.ascii_spcforc import read
+from tests.history_columns_evidence import check_history_source
 from tools.current_ascii_evidence import read_current_ascii_evidence, read_historical_ascii_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,7 +54,12 @@ def test_current_named_native_evidence_binds_recorded_product_and_test_lf():
                 ["git", "cat-file", "blob", source["git_blob_id"]], cwd=ROOT, timeout=15
             ).replace(b"\r\n", b"\n")
             assert hashlib.sha256(original).hexdigest() == source["sha256_lf"], source["path"]
-            assert hashlib.sha256(raw).hexdigest() == host["source"][source["path"]]
+            if source["path"] == "src/ls_prepost_mcp/native_results.py":
+                # SPCFORC never reads the native field table. Keep the D68 bytes bound separately.
+                check_history_source(ROOT / path, host["source"][source["path"]])
+                assert host["source"][source["path"]] == source["sha256_lf"]
+            else:
+                assert hashlib.sha256(raw).hexdigest() == host["source"][source["path"]]
             if raw != original:
                 changed.add(source["path"])
             if source["path"] == "src/ls_prepost_mcp/native/versions.py":
@@ -66,6 +72,7 @@ def test_current_named_native_evidence_binds_recorded_product_and_test_lf():
     assert len(host["source"]) == 33
     assert changed == {"src/ls_prepost_mcp/" + name for name in (
         "post_tools.py", "service.py", "core/validation.py", "domain/model/includes.py", "native/commands.py",
+        "native_results.py",
     )}
     counts = Counter()
     fresh, archived, native = set(), set(), set()
