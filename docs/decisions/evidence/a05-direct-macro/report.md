@@ -22,3 +22,23 @@
 [旧的依赖宏及会话失败记录](../a05-mcp-contexts/observations.json)继续保留。
 本次仅覆盖具名块与字面参数，未验证工具栏 Macro/Exec、交互拾取或课程宏数量。
 复核命令为 `python -m pytest -q tests/test_direct_macro_receipts.py tests/test_script_macro_session_save.py tests/test_mcp_macro_contexts_evidence.py`。
+
+## compact 的显式会话入口
+
+在已打开 `panels.k` 的自建会话中，先用 `lspp_describe_operation` 查看 `run_script` 在 `execution="gui"` 下的参数。执行时将会话标识放在外层，脚本参数保留在 `arguments` 里。示例中的 `source` 是原始 `panel.mac` 全文，`sid` 是当前会话的标识。
+
+```python
+request = dict(
+    operation="run_script", execution="gui", session_id=sid,
+    arguments=dict(
+        language="macro", code=source, macro_name="Inspect",
+        parameters=dict(mstart=53, mend=41, dst="diagonal.k"),
+        outputs=[dict(name="diagonal.k", kind="keyword")],
+        expected_counts=dict(nodes=6, elements=2, states=1),
+    ),
+)
+```
+
+将 `request` 传给 `lspp_run_operation`。可先加 `preview=True` 检查参数结构，预览不会读取或启动会话。实际调用只使用指定会话，模型、会话标识、启动方式、脚本上下文和批处理拾取作业都不能通过 `arguments` 覆盖。原有 `execution="direct"` 和内层 `context="session"` 的组合仍可用。原始脚本不会因此成为可自动重放的工作流步骤。
+
+[路由测试](../../../../tests/test_compact_script_session.py)与[保存后的模型核对](../../../../tests/test_script_macro_session_save.py)覆盖两种入口、忙碌或关闭的会话、活跃模型不一致、产物缺失和计数错误。显式 GUI 路由在这些测试中使用模拟会话传输，前面的原生记录仍按原入口归档。

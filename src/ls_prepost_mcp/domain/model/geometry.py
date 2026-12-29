@@ -229,6 +229,41 @@ def _index(ids: np.ndarray) -> np.ndarray | _SparseIndex:
     return lookup
 
 
+def _segment_unit(direction: list[float], angle: float) -> np.ndarray:
+    vector = _vector(direction, "Segment direction")
+    if (isinstance(angle, bool) or not isinstance(angle, Real) or not 0 <= angle <= 180):
+        raise FieldError("Segment direction angle must be finite and within 0..180 degrees")
+    scale = np.max(np.abs(vector))
+    if not scale:
+        raise FieldError("Segment direction must be nonzero")
+    vector = vector / scale
+    return vector / np.linalg.norm(vector)
+
+
+def _flip_faces(faces: np.ndarray, flip: np.ndarray) -> None:
+    triangle = faces[:, 2] == faces[:, 3]
+    faces[flip & ~triangle] = faces[flip & ~triangle][:, [0, 3, 2, 1]]
+    faces[flip & triangle] = faces[flip & triangle][:, [0, 2, 1, 1]]
+
+
+def orient_segments(deck: KeywordDeck, rows: list[list[int]], direction: list[float], angle: float) -> list[list[int]]:
+    """Orient every selected face to a requested side without dropping any faces."""
+    unit = _segment_unit(direction, angle)
+    if not rows:
+        return []
+    node_ids, xyz = nodes(deck)
+    lookup = _index(node_ids)
+    faces = np.asarray(rows, dtype=np.int64)
+    if faces.min() <= 0 or faces.max() >= lookup.size or (lookup[faces] < 0).any():
+        raise FieldError("Segment direction requires defined nodes")
+    signed = _normals(xyz, faces, lookup) @ unit
+    tolerance = np.cos(np.radians(angle))
+    if not np.isfinite(signed).all() or (signed == 0).any() or (np.abs(signed) + 1e-14 < tolerance).any():
+        raise FieldError("Cannot orient all selected segments within the requested direction angle")
+    _flip_faces(faces, signed < 0)
+    return faces.tolist()
+
+
 def exterior_segments(deck: KeywordDeck, parts: list[int] | None = None, direction: list[float] | None = None,
                       angle: float = 30.0, box: list[float] | None = None) -> np.ndarray:
     """Outward exterior faces ``[m, 4]`` (node IDs) of solid elements, optionally filtered.
@@ -236,6 +271,7 @@ def exterior_segments(deck: KeywordDeck, parts: list[int] | None = None, directi
     ``direction``: keep faces whose outward normal is within ``angle`` degrees of it.
     ``box``: keep faces whose centroid lies in ``[xmin, ymin, zmin, xmax, ymax, zmax]``.
     """
+    unit = _segment_unit(direction, angle) if direction is not None else None
     node_ids, xyz = nodes(deck)
     _, pids, conn = elements(deck, "*ELEMENT_SOLID", 8)
     if parts is not None:
@@ -251,18 +287,16 @@ def exterior_segments(deck: KeywordDeck, parts: list[int] | None = None, directi
     key[triangle, 3] = faces[triangle, :3].max(axis=1)
     _, inverse, counts = np.unique(np.sort(key, axis=1), axis=0, return_inverse=True, return_counts=True)
     outer = counts[inverse.ravel()] == 1
-    faces, owner, triangle = faces[outer], owner[outer], triangle[outer]
+    faces, owner = faces[outer], owner[outer]
     normal = _normals(xyz, faces, lookup)
     face_mid = np.stack([xyz[lookup[faces[:, i]]] for i in range(4)], axis=1).mean(axis=1)
     centroid = xyz[lookup[conn[owner]]].mean(axis=1)
     flip = np.einsum("ij,ij->i", normal, face_mid - centroid) < 0
-    faces[flip & ~triangle] = faces[flip & ~triangle][:, [0, 3, 2, 1]]
-    faces[flip & triangle] = faces[flip & triangle][:, [0, 2, 1, 1]]
+    _flip_faces(faces, flip)
     normal[flip] *= -1
     keep = np.ones(len(faces), dtype=bool)
-    if direction is not None:
-        d = np.asarray(direction, dtype=float)
-        keep &= normal @ (d / np.linalg.norm(d)) >= np.cos(np.radians(angle))
+    if unit is not None:
+        keep &= normal @ unit >= np.cos(np.radians(angle))
     if box is not None:
         keep &= ((face_mid >= np.asarray(box[:3])) & (face_mid <= np.asarray(box[3:]))).all(axis=1)
     return faces[keep]
@@ -289,11 +323,13 @@ def _face_owner(conn: np.ndarray, face: list[int]) -> np.ndarray | None:
 
 def check_segment_normals(deck: KeywordDeck, block: object, direction: list[float] | None = None,
                           angle: float = 30.0, samples: int = 20, seed: int = 0,
-                          *, parts: list[int] | None = None) -> dict:
+                          *, parts: list[int] | None = None, require_outward: bool = True,
+                          allow_unowned: bool = False) -> dict:
     """Independent check of a written segment set (tasks.yaml P04): sampled segments, read back.
 
-    Each sampled segment's right-hand-rule normal must point away from the solid element whose
-    face it is and, when ``direction`` is given, lie within ``angle`` degrees of it.
+    Require outward normals relative to the owning solid unless an explicit direction
+    replaces the default. Explicit segment lists can include shell or standalone
+    faces. Count those separately if solid ownership is optional.
     """
     rows = list(deck.layout(block).rows)
     picks = np.random.default_rng(seed).choice(len(rows), size=min(samples, len(rows)), replace=False)
@@ -302,11 +338,14 @@ def check_segment_normals(deck: KeywordDeck, block: object, direction: list[floa
     _, pids, conn = elements(deck, "*ELEMENT_SOLID", 8)
     if parts is not None:
         conn = conn[np.isin(pids, parts)]
-    unit = None if direction is None else np.asarray(direction, dtype=float) / np.linalg.norm(direction)
-    failures, worst, outward = [], 0.0, 0
+    unit = None if direction is None else _segment_unit(direction, angle)
+    failures, worst, outward, unowned = [], 0.0, 0, 0
     for row in (rows[int(i)] for i in picks):
         face = [int(deck.get(block, f"n{i}", row=row).value or 0) for i in range(1, 5)]
         owner = _face_owner(conn, face)
+        if owner is None and allow_unowned and unit is None:
+            unowned += 1
+            continue
         if owner is None or owner.min() <= 0 or owner.max() >= lookup.size or (lookup[owner] < 0).any():
             failures.append(row)
             continue
@@ -323,24 +362,25 @@ def check_segment_normals(deck: KeywordDeck, block: object, direction: list[floa
         if unit is not None:
             between = float(np.degrees(np.arccos(np.clip(normal @ unit, -1.0, 1.0))))
             worst = max(worst, between)
-            good = good and between <= angle + 1e-9
+            good = (good or not require_outward) and between <= angle + 1e-9
         if not good:
             failures.append(row)
-    return {"sampled": len(picks), "of": len(rows), "outward": outward,
+    return {"sampled": len(picks) - unowned, "of": len(rows), "outward": outward,
+            **({"unowned": unowned} if unowned else {}),
             "max_angle_deg": round(worst, 3) if unit is not None else None, "failures": failures}
 
 
 _NO_PLANE = object()
 
 
-def _plane_vector(value: object, name: str) -> np.ndarray:
+def _vector(value: object, name: str) -> np.ndarray:
     if not isinstance(value, (list, tuple, np.ndarray)) or np.shape(value) != (3,) or not all(
         isinstance(component, Real) and not isinstance(component, bool) for component in value
     ):
-        raise FieldError(f"select.plane.{name} requires three real components")
+        raise FieldError(f"{name} requires three real components")
     vector = np.asarray(value, dtype=float)
     if not np.isfinite(vector).all():
-        raise FieldError(f"select.plane.{name} requires three finite components")
+        raise FieldError(f"{name} requires three finite components")
     return vector
 
 
@@ -350,8 +390,8 @@ def _on_plane(xyz: np.ndarray, plane: object) -> np.ndarray:
     unknown = set(plane) - {"point", "normal", "tolerance"}
     if unknown:
         raise FieldError(f"Unknown select.plane fields: {sorted(unknown)}")
-    point = _plane_vector(plane.get("point"), "point")
-    normal = _plane_vector(plane.get("normal"), "normal")
+    point = _vector(plane.get("point"), "select.plane.point")
+    normal = _vector(plane.get("normal"), "select.plane.normal")
     tolerance = plane.get("tolerance", 1e-6)
     if (isinstance(tolerance, bool) or not isinstance(tolerance, Real)
             or not np.isfinite(float(tolerance)) or tolerance < 0):

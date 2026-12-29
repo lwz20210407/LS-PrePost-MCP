@@ -36,3 +36,9 @@
 使用最新读取器另行复查[串行中断](../a09-serial-recovery/report.md)、[串行 50 组](../a09-serial-grid/report.md)及[历史双进程两批](../a09-parallel/report.md)。4 份原始任务目录共 3,233 个文件，含 107 份历史原生作业，连续两次复查未派发或改写文件。历史数量不计入本轮新实测。
 
 在项目根目录运行 `python -m pytest -q tests/test_a09_publication_evidence.py tests/test_sweep_publication_integrity.py tests/test_sweep_final_commit.py`。完整 Git 历史用于核实原始源码，速度编辑试验需要 PyDYNA。
+
+## 调用中断与续跑
+
+收到 `KeyboardInterrupt` 后，扫描器停止提交新组，并取消线程池中尚未开始的项。已启动的组有机会完成写入，扫描器等这些写入结束后才释放工作区锁。提交给线程池的未完成组数上限为 `workers`。对每一组，续跑仍会校验已保存的参数、收据和产物，执行状态不明的组不会被自动重放。
+
+[中断回归](../../../../tests/test_sweep_interrupt_dispatch.py)在主机 keyword 后端使用 12 组节点测距。分别设置 1、2、4 个工作线程，测试首次执行和已有 3 份完成收据的续跑。记录首批收据后触发中断，核对已经完成的目录和收据时间戳。另一路在调用线程等待时中断，确认已开始的写入结束，其余组留待续跑。以上属于主机级验证，不计入原生多进程压力测试。

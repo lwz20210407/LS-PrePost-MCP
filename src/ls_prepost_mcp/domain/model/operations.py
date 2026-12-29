@@ -11,6 +11,7 @@ Inputs and outputs are plain JSON types; file paths are strings.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
+from inspect import signature
 from pathlib import Path
 
 import numpy as np
@@ -390,6 +391,8 @@ def _create_set(deck: KeywordDeck, edit: dict) -> Change:
 
     For segment sets a reference node Selector keeps complete faces of the solid
     assembly exterior. A Part boundary shared by two solids remains internal.
+    select.direction filters outward faces. Top-level direction and angle orient
+    every chosen face, including faces whose outward normals point the other way.
     """
     kind = edit["kind"]
     representation = edit.get("representation", "list")
@@ -410,7 +413,14 @@ def _create_set(deck: KeywordDeck, edit: dict) -> Change:
         return change
     if any(key in edit for key in ("ranges", "set_ids")):
         raise FieldError("ranges/set_ids require an explicit compact node-set representation")
-    _target_fields(edit, {"kind", "representation", "sid", "title", "file"})
+    allowed = {"kind", "representation", "sid", "title", "file"}
+    if kind == "segment":
+        allowed.update({"direction", "angle"})
+    _target_fields(edit, allowed)
+    sets.require_assembly_ids(deck)
+    directed = "direction" in edit
+    if "angle" in edit and not directed:
+        raise FieldError("Segment angle needs a direction")
     select = {}
     if "selector" in edit:
         if kind == "segment":
@@ -434,18 +444,29 @@ def _create_set(deck: KeywordDeck, edit: dict) -> Change:
             items = geometry.select_elements(deck, keyword, **select).tolist()
         else:
             raise FieldError(f"Give explicit ids for a {kind} set")
+    if kind == "segment" and "ids" in edit:
+        items = sets.segment_rows(items)
+    if directed:
+        items = geometry.orient_segments(deck, items, edit["direction"], edit.get("angle", 30.0))
     sid, blocks = sets.create_set(deck, kind, items, sid=edit.get("sid"), title=edit.get("title"),
                                   file=_file(deck, edit.get("file")))
     change = deck.changes[-1]
     change.description = f"created {blocks[0].name} sid={sid} with {len(items)} items"
-    if kind == "segment" and "ids" not in edit:
-        check = geometry.check_segment_normals(deck, blocks[0], select.get("direction"), select.get("angle", 30.0),
-                                               parts=select.get("parts"))
+    if kind == "segment":
+        target = edit if directed else select
+        check = geometry.check_segment_normals(deck, blocks[0], target.get("direction"), target.get("angle", 30.0),
+                                               parts=select.get("parts"), require_outward=not directed,
+                                               allow_unowned="ids" in edit and not directed)
         if check["failures"]:
             deck.delete(blocks[0], force=True)
             raise FieldError(f"Segment normal check failed on rows {check['failures'][:10]} of the new set")
-        change.description += (f"; normals checked on {check['sampled']} sampled segments: all outward"
-                               + (f", within {check['max_angle_deg']} deg" if select.get("direction") else ""))
+        if check.get("unowned"):
+            change.description += f"; no unique solid owner for {check['unowned']} sampled faces"
+        if not check["sampled"]:
+            return change
+        side = "requested direction" if directed else "all outward"
+        change.description += (f"; normals checked on {check['sampled']} sampled segments: {side}"
+                               + (f", within {check['max_angle_deg']} deg" if target.get("direction") else ""))
     return change
 
 
@@ -453,7 +474,8 @@ MESH_OPS = {"detach_shells", "smooth_shells", "transform_nodes", "copy_elements"
             "merge_duplicate_nodes", "delete_elements", "reverse_elements", "unify_shell_normals", "clean_coordinates",
             "quantize_coordinates"}
 PROPERTY_OPS = {"add_material": "material", "add_eos": "eos", "add_section": "section", "add_hourglass": "hourglass"}
-PROPERTY_INSERT_PREFIXES = ("*MAT_", "*EOS_", "*SECTION_", "*HOURGLASS")
+UNIT_INSERT_PREFIXES = ("*MAT_", "*EOS_", "*SECTION_", "*HOURGLASS", "*LOAD_", "*BOUNDARY_",
+                        "*INITIAL_VELOCITY", "*RIGIDWALL_", "*CONSTRAINED_NODAL_RIGID_BODY")
 _UNITS_ERROR = "Declare the unit system of the values (units); nothing is converted"
 SUMMARY_OPS = MESH_OPS | set(PROPERTY_OPS) | {"add_boundary", "set_control", "add_part", "set_part", "add_contact",
                                              "add_joint"}
@@ -466,7 +488,7 @@ def _require_units(edit: dict) -> str:
     return units.strip()
 
 
-def _is_property_keyword(name: str) -> bool:
+def _requires_units(name: str) -> bool:
     stripped = name.strip()
     if not stripped:
         return False
@@ -476,7 +498,7 @@ def _is_property_keyword(name: str) -> bool:
         parsed = text.parse_keyword_line(stripped).name
     except ValueError:
         return False
-    return parsed.startswith(PROPERTY_INSERT_PREFIXES)
+    return parsed.startswith(UNIT_INSERT_PREFIXES)
 
 
 def _setup_op(deck: KeywordDeck, edit: dict) -> dict:
@@ -508,10 +530,15 @@ def _setup_op(deck: KeywordDeck, edit: dict) -> dict:
         return {"units": units, **result}
     units = _require_units(edit)
     kind = edit["kind"]
-    if kind not in loads.KINDS:
+    if not isinstance(kind, str) or kind not in loads.KINDS:
         raise FieldError(f"Unknown boundary kind {kind!r}; use one of {sorted(loads.KINDS)}")
     params = {k: v for k, v in edit.items() if k not in ("op", "kind", "units")}
-    return {"units": units, **loads.KINDS[kind](deck, **params)}
+    action = loads.KINDS[kind]
+    try:
+        signature(action).bind(deck, **params)
+    except TypeError as error:
+        raise FieldError(f"Invalid {kind} arguments: {error}") from error
+    return {"units": units, **action(deck, **params)}
 
 
 def _selected(deck: KeywordDeck, value: dict, entity: str) -> list[int]:
@@ -678,7 +705,7 @@ def _apply(deck: KeywordDeck, edit: dict, *, require_property_units: bool = Fals
                 for fname, value in fields.items():
                     if isinstance(value, str):
                         single_line(value, f"{card['keyword']} {fname}")
-                if _is_property_keyword(card["keyword"]):
+                if _requires_units(card["keyword"]):
                     _require_units(edit)
                 elif edit.get("units") is not None:
                     _require_units(edit)
@@ -690,7 +717,7 @@ def _apply(deck: KeywordDeck, edit: dict, *, require_property_units: bool = Fals
                 raise FieldError("insert requires 'card' or string 'text'")
             if require_property_units:
                 parsed_blocks = parse_blocks(raw_text.lstrip("\ufeff"))
-                if any(blk.kind == "keyword" and _is_property_keyword(blk.name) for blk in parsed_blocks):
+                if any(blk.kind == "keyword" and _requires_units(blk.name) for blk in parsed_blocks):
                     _require_units(edit)
                 elif edit.get("units") is not None:
                     _require_units(edit)
@@ -751,8 +778,14 @@ def edit_deck(path: str, edits: list[dict], *, output_dir: str | None = None, in
     check_mesh = check_mesh or any(_needs_mesh_references(edit) for edit in edits)
     references_before = deck.references(check_mesh)
     applied, summaries = [], []
+    boundary_units = None
     for number, edit in enumerate(edits):
         try:
+            if edit.get("op") == "add_boundary":
+                declared = _require_units(edit)
+                if boundary_units is not None and declared != boundary_units:
+                    raise FieldError("All boundary edits in a batch must declare the same units")
+                boundary_units = declared
             if edit.get("op") in SUMMARY_OPS:
                 before = len(deck.changes)
                 run = _mesh_op if edit["op"] in MESH_OPS else _setup_op
@@ -766,6 +799,9 @@ def edit_deck(path: str, edits: list[dict], *, output_dir: str | None = None, in
         applied.extend({"edit": number, "file": str(c.path), "line": c.line, "keyword": c.keyword,
                         "description": c.description, "exact": c.exact} for c in changes)
     after = deck.references(check_mesh)
+    if after.load_issue_count > references_before.load_issue_count:
+        return {"status": "failed", "written": False, "error": "Edits introduce unverified load references",
+                "load_issues": after.load_issues}
     if after.invalid_contact_count > references_before.invalid_contact_count:
         return {"status": "failed", "written": False, "error": "Edits introduce invalid contact surfaces",
                 "invalid_contact_surfaces": after.invalid_contact_surfaces}
@@ -822,6 +858,7 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
         errors.append({"kind": "parameter_field", "count": count, "sample": samples})
     parameters_complete = not count and not any(record.definition.error for record in deck.parameters)
     report = deck.references(include_mesh)
+    loads.audit_curve_points(deck, report)
     if report.invalid_contact_count:
         errors.append({"kind": "invalid_contact_surface", "count": report.invalid_contact_count,
                        "sample": report.invalid_contact_surfaces})

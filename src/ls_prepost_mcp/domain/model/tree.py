@@ -72,8 +72,9 @@ def walk(deck: KeywordDeck, source: SourceFile, stack: list[str]) -> None:
     """
     start = deck.reference_count
     for block in source.keyword_blocks():
-        if block.name == "*KEYWORD" and source is deck.main:
-            deck.format = deck_format(block.keyword.extra if block.keyword else "")
+        if source is deck.main and block.name in {"*KEYWORD", "*KEYWORD_LONG"}:
+            extra = block.keyword.extra if block.keyword else ""
+            deck.format = "long" if block.name == "*KEYWORD_LONG" else deck_format(extra)
         kind = classify(block.name)
         if kind is None:
             continue

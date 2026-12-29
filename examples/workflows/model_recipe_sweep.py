@@ -236,14 +236,20 @@ def chart(series, count, units):
         y = panel * 126 + 55
         low, high = min(p[1] for p in points), max(p[1] for p in points)
         parts.append(f'<text x="18" y="{y}">{escape(label)} [{low}, {high}]</text>')
-        coords = []
+        runs = []
+        previous = None
         for i, value, name in points:
+            if previous is None or i != previous + 1:
+                runs.append([])
+            previous = i
             x = 32 + 760 * i / max(count - 1, 1)
             v = y + 90 - 65 * ((value - low) / (high - low) if high > low else 0.5)
-            coords.append(f"{x:.3f},{v:.3f}")
+            runs[-1].append(f"{x:.3f},{v:.3f}")
             parts.append(f'<circle cx="{x:.3f}" cy="{v:.3f}" r="4" fill="#025e70">'
                          f'<title>#{i + 1} {name}: {value}</title></circle>')
-        parts.append(f'<polyline fill="none" stroke="#025e70" points="{" ".join(coords)}"/>')
+        for coords in runs:
+            if len(coords) > 1:
+                parts.append(f'<polyline fill="none" stroke="#025e70" points="{" ".join(coords)}"/>')
     return ("\n".join([*parts, "</svg>"]) + "\n").encode()
 
 

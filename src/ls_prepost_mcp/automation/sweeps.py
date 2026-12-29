@@ -7,7 +7,7 @@ import math
 import os
 import re
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import contextmanager
 from dataclasses import replace
 from pathlib import Path
@@ -256,6 +256,31 @@ def _evaluate(service, case_dir, plan, params, nodes, template, *, recover):
         else:
             atomic_write(case_dir / "distance.csv", _distance_csv(params, expected))
     return _checked_result(case_dir, plan, params, expected, template, response)
+
+
+def _dispatch(service, directory, plan, nodes, template, rows, pending, workers):
+    """Bound claims to the worker count. Drain started cases and leave the rest resumable."""
+    if not pending:
+        return
+    waiting = iter(pending)
+    active = {}
+    pool = ThreadPoolExecutor(max_workers=workers)
+    try:
+        while True:
+            while len(active) < workers:
+                index = next(waiting, None)
+                if index is None:
+                    break
+                future = pool.submit(_case, service, directory, plan, nodes, template, index)
+                active[future] = index
+            if not active:
+                return
+            completed, _ = wait(active, return_when=FIRST_COMPLETED)
+            for future in completed:
+                rows[active.pop(future)] = future.result()
+    finally:
+        # Hold the sweep lock while in-flight writes finish, even on KeyboardInterrupt.
+        pool.shutdown(wait=True, cancel_futures=True)
 
 
 def _case(service, directory, plan, nodes, template, index, *, recover=False):
@@ -544,11 +569,18 @@ def _aggregate_products(directory, plan, rows):
     columns = (["part_id", "vz", "status", "written_vz", "edited_file", "line", "edited_sha256", "files_sha256"]
                if velocity else [*IDS, "status", *COLUMNS])
     keys = ["id", *columns, "job_id", "artifact", "sha256", "model_sha256", "plan_sha256"]
+    if plan.get("summary_schema") == 2:
+        keys.append("error")
     plan_hash = _hash(plan)
     summary = [keys]
     for row in rows:
         fields = dict(**row, **row["parameters"], **row.get("values", {}),
                       model_sha256=plan["model_sha256"], plan_sha256=plan_hash)
+        # A recovered failure can contain text from a pre-existing receipt.
+        # Keep spreadsheet programs from evaluating that cell as a formula.
+        error = fields.get("error", "")
+        if error.lstrip().startswith(("=", "+", "-", "@")):
+            fields["error"] = "'" + error
         summary.append([fields.get(k, "") for k in keys])
     artifacts = []
     products = {}
@@ -639,6 +671,7 @@ class RecipeSweepTools:
         plan, raw, nodes, template = _prepare(self, model, cases, backend, recipe, launch_mode)
         root = _owned(self.settings.workspace, self.jobs.root)
         if resume_job_id is None:
+            plan["summary_schema"] = 2
             directory, _ = self.jobs.create("run_sweep", plan)
             if recipe == velocity_sweep.RECIPE:
                 for name, content in raw.items():
@@ -653,6 +686,11 @@ class RecipeSweepTools:
             directory = _owned(root, root / resume_job_id)
         with _exclusive(directory):
             manifest = _read(directory, directory / "job.json")
+            # Keep the exact plan and aggregate bytes for pre-column checkpoints.
+            # A versioned checkpoint must match the supported format, not a user-supplied version.
+            saved = manifest.get("parameters")
+            if resume_job_id is not None and isinstance(saved, dict) and "summary_schema" in saved:
+                plan["summary_schema"] = 2
             _require(manifest.get("action") == "run_sweep" and manifest.get("job_id") == directory.name
                      and _hash(manifest["parameters"]) == _hash(plan), "Sweep inputs or engine changed")
             if recipe == velocity_sweep.RECIPE:
@@ -662,10 +700,7 @@ class RecipeSweepTools:
                 _require(_digest(snapshot) == plan["model_sha256"], "Frozen model changed")
             rows, aggregates, manifest = _restore(self, directory, plan, nodes, template, manifest)
             pending = [i for i, row in enumerate(rows) if row["status"] == "pending"][:max_cases]
-            with ThreadPoolExecutor(max_workers=workers) as pool:
-                jobs = {i: pool.submit(_case, self, directory, plan, nodes, template, i) for i in pending}
-                for i, future in jobs.items():
-                    rows[i] = future.result()
+            _dispatch(self, directory, plan, nodes, template, rows, pending, workers)
             if recipe == velocity_sweep.RECIPE:
                 velocity_sweep.verify_inputs(directory, plan)
                 velocity_sweep.verify_inputs(directory, plan, original=True)

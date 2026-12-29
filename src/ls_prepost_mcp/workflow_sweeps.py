@@ -76,6 +76,10 @@ class WorkflowSweepTools(RecipeSweepTools):
             previews.append(preview)
         outputs = {} if outputs is None else outputs
         validate_study(workflow, cases, outputs, session_id)
+        parameter_cells = [
+            json.dumps(case["parameters"], sort_keys=True, separators=(",", ":"), allow_nan=False)
+            for case in cases
+        ]
         directory, manifest = self.jobs.create(
             "run_workflow_sweep", dict(path=str(source), cases=cases, outputs=outputs, session_id=session_id)
         )
@@ -85,6 +89,7 @@ class WorkflowSweepTools(RecipeSweepTools):
         rows = [
             dict(
                 case_id=case["id"],
+                parameters=case["parameters"],
                 status="skipped",
                 completed_steps=0,
                 job_id=None,
@@ -134,16 +139,18 @@ class WorkflowSweepTools(RecipeSweepTools):
         else:
             manifest["status"] = "succeeded"
         summary = directory / "summary.csv"
-        fields = ["case_id", "status", "completed_steps", "job_id", "job_directory"] + [
+        metadata = ["case_id", "status", "completed_steps", "job_id", "job_directory"]
+        fields = [*metadata, "parameters"] + [
             "output." + name for name in outputs
         ]
         with summary.open("w", encoding="utf8", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=fields)
             writer.writeheader()
-            for row in rows:
+            for row, cell in zip(rows, parameter_cells, strict=True):
                 writer.writerow(
                     {
-                        **{key: row[key] for key in fields[:5]},
+                        **{key: row[key] for key in metadata},
+                        "parameters": cell,
                         **{"output." + k: v for k, v in row["outputs"].items()},
                     }
                 )
@@ -153,6 +160,10 @@ class WorkflowSweepTools(RecipeSweepTools):
             table[0] != fields
             or len(table) != len(cases) + 1
             or any(len(row) != len(fields) for row in table)
+            or any(
+                row[0] != case["id"] or row[len(metadata)] != cell
+                for row, case, cell in zip(table[1:], cases, parameter_cells, strict=True)
+            )
         ):
             raise ValueError("Case summary CSV readback failed")
         manifest.update(

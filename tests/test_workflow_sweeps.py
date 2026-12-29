@@ -53,8 +53,25 @@ def test_engineering_sweep_has_independent_outputs_known_values_and_frozen_recip
     with (root / "summary.csv").open(newline="") as stream:
         rows = list(csv.DictReader(stream))
     assert [float(row["output.peak_MPa"]) for row in rows] == [20, 10]
+    assert [json.loads(row["parameters"]) for row in rows] == [{"area": 10}, {"area": 20}]
+    assert [case["parameters"] for case in cases] == [{"area": 10}, {"area": 20}]
+    assert [row["job_id"] for row in rows] == [case["job_id"] for case in cases]
     assert result["data"]["completed_cases"] == 2
     assert not result["data"]["automatic_retry"]
+
+
+def test_case_trace_round_trips_nested_values_and_quoted_text(tmp_path):
+    service, path = tensile_recipe(tmp_path)
+    parameters = {"area": 10.5, "notes": {"batch": "片材,\n\"甲\"", "data": [None, False, 1, "=2+2"]}}
+    result = service.run_workflow_sweep(path, [dict(id="sample", parameters=parameters)])
+    assert result["status"] == "succeeded"
+    root = Path(result["job_directory"])
+    with (root / "summary.csv").open(encoding="utf8", newline="") as stream:
+        row, = csv.DictReader(stream, strict=True)
+    assert row["case_id"] == "sample" and json.loads(row["parameters"]) == parameters
+    case, = json.loads((root / "cases.json").read_bytes())
+    assert case["parameters"] == parameters and row["job_id"] == case["job_id"]
+    assert Path(row["job_directory"], "job.json").is_file()
 
 
 def test_later_case_missing_parameter_prevents_all_execution(tmp_path, monkeypatch):
@@ -83,6 +100,14 @@ def test_runtime_engineering_failure_stops_remaining_cases_and_preserves_earlier
     assert result["data"]["skipped_cases"] == ["skip"]
     first = result["data"]["cases"][0]
     assert Path(first["job_directory"], "job.json").is_file()
+    root = Path(result["job_directory"])
+    with (root / "summary.csv").open(encoding="utf8", newline="") as stream:
+        rows = list(csv.DictReader(stream, strict=True))
+    assert [json.loads(row["parameters"]) for row in rows] == [{"area": 10}, {"area": -1}, {"area": 20}]
+    indexed = json.loads((root / "cases.json").read_bytes())
+    assert [row["parameters"] for row in indexed] == [json.loads(row["parameters"]) for row in rows]
+    assert [row["status"] for row in rows] == ["succeeded", "failed", "skipped"]
+    assert not rows[-1]["job_id"] and not rows[-1]["job_directory"]
 
 
 def test_missing_summary_value_is_a_failure_not_empty_success(tmp_path):

@@ -73,6 +73,37 @@ def change_state(out, fn):
     client.atomic_json(path, dict(state=state, sha256=client.sweep.fingerprint(state)))
 
 
+def test_chart_preserves_gaps_per_quantity_and_keeps_isolated_points():
+    data = {"dt": [(0, 0.1, "a"), (1, 0.2, "b"), (3, 0.3, "c"), (5, 0.4, "d"), (6, 0.5, "e")],
+            "endtim": [(1, 1.0, "b"), (3, 1.0, "c")]}
+    svg = ET.fromstring(client.chart(data, 7, "s"))
+    points = svg.findall(".//{*}circle")
+    assert len(points) == 7
+    xy = [f"{p.attrib['cx']},{p.attrib['cy']}" for p in points]
+    lines = [p.attrib["points"].split() for p in svg.findall(".//{*}polyline")]
+    assert lines == [xy[:2], xy[3:5]]
+
+
+def test_no_chart_segment_across_failed_or_pending_cases(study):
+    _, cases, out, run, _ = study
+    cases.write_text(json.dumps([
+        variant("first", "output-d3plot", dt=0.002),
+        variant("same", "output-d3plot", dt=0.001),
+        variant("third", "output-d3plot", dt=0.003),
+        variant("fourth", "output-d3plot", dt=0.004),
+    ]), encoding="utf8")
+    first = run(stop_after=3, workers=1)
+    assert first["counts"] == {"succeeded": 2, "failed": 1, "pending": 1}
+    svg = ET.parse(out / "comparison.svg")
+    assert len(svg.findall(".//{*}circle")) == 2 and not svg.findall(".//{*}polyline")
+    final = run(resume=True, workers=1)
+    assert final["counts"] == {"succeeded": 3, "failed": 1}
+    svg = ET.parse(out / "comparison.svg")
+    assert len(svg.findall(".//{*}circle")) == 3
+    line, = svg.findall(".//{*}polyline")
+    assert [xy.split(",")[0] for xy in line.attrib["points"].split()] == ["538.667", "792.000"]
+
+
 def test_pause_restore_after_receipt_and_isolate_real_edit_failure(study):
     model, _, out, run, calls = study
     paused = run(stop_after=2)
