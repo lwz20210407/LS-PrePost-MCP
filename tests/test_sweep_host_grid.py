@@ -20,6 +20,7 @@ CURRENT = json.loads((HERE / "observations.json").read_bytes())
 RECOVERY = json.loads((HERE / "recovery-observations.json").read_bytes())
 PERSISTENCE = json.loads((HERE / "persistence-observations.json").read_bytes())
 DISCOVERY = json.loads((HERE / "contact-observations.json").read_bytes())
+DECK = json.loads((HERE / "deck-observations.json").read_bytes())
 BEFORE = json.loads((HERE / "discovery-before-observations.json").read_bytes())
 PRIOR = json.loads((HISTORY / "observations.json").read_bytes())
 
@@ -38,15 +39,17 @@ def lf(path):
 
 REPLAYS = pytest.mark.parametrize(
     ("prefix", "record"), [("discovery-before-", BEFORE), ("", CURRENT), ("recovery-", RECOVERY),
-                           ("persistence-", PERSISTENCE), ("contact-", DISCOVERY)],
-    ids=["before", "discovery", "recovery", "persistence", "contact"],
+                           ("persistence-", PERSISTENCE), ("contact-", DISCOVERY), ("deck-", DECK)],
+    ids=["before", "discovery", "recovery", "persistence", "contact", "deck"],
 )
 
 
 @REPLAYS
 def test_host_measurements_preserve_the_serial_execution_and_its_input(prefix, record):
     raw = lf(HERE / (prefix + "observations.json"))
-    if record is DISCOVERY:
+    if record is DECK:
+        assert sha(raw) == "ab3d50ff9ce0232cce397e3e2ba20f8a91dfdc74fce206565fc69671aac58a2e"
+    elif record is DISCOVERY:
         assert sha(raw) == "a335c5e60b153b111ff40e26e43eba399a1f80dbd1f97b620a4240a0a4679c64"
     elif record is PERSISTENCE:
         assert sha(raw) == "330adb6cd8a04afdb5858f7c1fe65bcdfb9bb5ab2eeb21399618778e7fb91296"
@@ -68,7 +71,11 @@ def test_host_measurements_preserve_the_serial_execution_and_its_input(prefix, r
     assert record["counts"] == {"succeeded": 49, "failed": 1}
     assert record["source"]["model"] == PRIOR["model"] == record["aggregates"]["model.k"][0]
     assert record["source"]["cases"] == stable(PRIOR["cases"])
-    if record is DISCOVERY:
+    if record is DECK:
+        assert record["source"]["files"] == 1333
+        assert record["source"]["head"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+        assert record["source"]["source"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    elif record is DISCOVERY:
         assert record["source"]["files"] == 1295
         assert record["source"]["head"] == "426616d8770b2c9db0ccd2f9e13104891230b436"
         assert record["source"]["source"] == "fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7"
@@ -104,14 +111,22 @@ def test_host_measurements_preserve_the_serial_execution_and_its_input(prefix, r
         assert [k for k, v in record["bindings"].items() if v != RECOVERY["bindings"][k]] == [
             "src/ls_prepost_mcp/domain/model/persist.py",
         ]
-    else:
-        assert record is DISCOVERY
+    elif record is DISCOVERY:
         assert [k for k, v in record["bindings"].items() if v != PERSISTENCE["bindings"][k]] == [
             "src/ls_prepost_mcp/automation/recipes.py",
             "src/ls_prepost_mcp/automation/velocity_sweep.py",
             "src/ls_prepost_mcp/domain/model/geometry.py",
             "src/ls_prepost_mcp/server.py",
         ]
+    else:
+        assert record is DECK
+        assert [k for k, v in record["bindings"].items() if v != DISCOVERY["bindings"][k]] == [
+            "src/ls_prepost_mcp/domain/model/deck.py", "src/ls_prepost_mcp/domain/model/persist.py",
+            "src/ls_prepost_mcp/service.py",
+        ]
+        independent = json.loads((HERE.parent / "a09-publication-guard/deck-lines.json").read_bytes())
+        assert record["bindings"] == independent["source_lf"]
+        assert record["source"]["head"] == independent["controls"]["D68"]["head"]
         assert all(sha(lf(ROOT / key)) == value for key, value in record["bindings"].items())
 
 
@@ -207,11 +222,11 @@ def test_recipe_discovery_replay_has_distinct_jobs_and_identical_numeric_results
     assert BEFORE["bindings"].keys() == CURRENT["bindings"].keys()
     changed = [p for p in CURRENT["bindings"] if CURRENT["bindings"][p] != BEFORE["bindings"][p]]
     assert changed == ["src/ls_prepost_mcp/automation/recipes.py"]
-    assert len({r["parent"] for r in (BEFORE, CURRENT, RECOVERY, PERSISTENCE, DISCOVERY)}) == 5
-    assert len({r["plan"] for r in (BEFORE, CURRENT, RECOVERY, PERSISTENCE, DISCOVERY)}) == 5
+    assert len({r["parent"] for r in (BEFORE, CURRENT, RECOVERY, PERSISTENCE, DISCOVERY, DECK)}) == 6
+    assert len({r["plan"] for r in (BEFORE, CURRENT, RECOVERY, PERSISTENCE, DISCOVERY, DECK)}) == 6
     for filename, record in (
         ("summary.csv", CURRENT), ("discovery-before-summary.csv", BEFORE), ("recovery-summary.csv", RECOVERY),
-        ("persistence-summary.csv", PERSISTENCE), ("contact-summary.csv", DISCOVERY),
+        ("persistence-summary.csv", PERSISTENCE), ("contact-summary.csv", DISCOVERY), ("deck-summary.csv", DECK),
     ):
         rows = list(csv.DictReader(lf(HERE / filename).decode().splitlines(), strict=True))
         assert len(rows) == 50
