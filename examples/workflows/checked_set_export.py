@@ -2,6 +2,7 @@
 import argparse
 import asyncio
 import hashlib
+import io
 import json
 import os
 import re
@@ -65,14 +66,32 @@ async def export(session, profile, source, token, work, executable):
                 main=source.relative_to(work.parent).as_posix())
 
 
-async def run(*, model, output, executable, profile):
+def _normalize_long_header(raw):
+    """Replace just the first keyword token in a previously validated standalone deck."""
+    old, new = b"*KEYWORD_LONG", b"*KEYWORD LONG=Y"
+    require(len(raw) + len(new) - len(old) <= LIMIT, "Normalized copy would exceed 32 MiB")
+    source = io.BytesIO(raw)
+    for row in source:
+        if not row.strip() or row.lstrip().startswith(b"$"):
+            continue
+        require(row.rstrip(b" \r\n").upper() == old, "Expected *KEYWORD_LONG as the first keyword")
+        offset = source.tell() - len(row)
+        return raw[:offset] + new + raw[offset + len(old):]
+    raise ValueError("Expected *KEYWORD_LONG as the first keyword")
+
+
+async def run(*, model, output, executable, profile, normalize_long_header=False):
     require(profile in ("full", "compact"), "Use a full or compact profile")
     allowed = tuple(Path(p) for p in os.environ.get("LSPP_ALLOWED_ROOTS", "").split(os.pathsep) if p)
     root_guard(allowed or (model.absolute().parent,))(model.absolute())
     root_guard((output.absolute().parent,))(output.absolute())
     original = _bytes(model)
     token = hashlib.sha256(original).hexdigest()
-    require(read_sets(model, token), "No explicit sets to compare")
+    members = read_sets(model, token)
+    require(members, "No explicit sets to compare")
+    require(isinstance(normalize_long_header, bool), "Expected a boolean header option")
+    staged = _normalize_long_header(original) if normalize_long_header else original
+    staged_token = hashlib.sha256(staged).hexdigest() if normalize_long_header else token
     exe = executable.resolve(strict=True)
     require_capability(exe, "batch")
     binary = digest(exe)
@@ -82,18 +101,25 @@ async def run(*, model, output, executable, profile):
     work.mkdir()
     source = work / "source.k"
     with source.open("xb") as stream:
-        stream.write(original)
+        stream.write(staged)
     try:
+        if normalize_long_header:
+            require(read_sets(source, staged_token) == members, "Changed set members in normalized copy")
+            header = dict(original_sha256=token, staged_sha256=staged_token,
+                          original="*KEYWORD_LONG", staged="*KEYWORD LONG=Y")
+            _store(output / "header.json", header)
         async with connect(work, profile, exe) as session:
-            result = await export(session, profile, source, token, work, exe)
+            result = await export(session, profile, source, staged_token, work, exe)
     finally:
-        require(_bytes(source) == original == _bytes(model) and digest(exe) == binary,
+        require(_bytes(source) == staged and original == _bytes(model) and digest(exe) == binary,
                 "Model or executable changed")
     for row in result["observations"]:
         target = work / "jobs" / row["job"] / "model.k"
         require(hashlib.sha256(_bytes(target)).hexdigest() == row["set_order"]["output_sha256"],
                 "Exported artifact changed")
     result["binary_sha256"] = binary
+    if normalize_long_header:
+        result["header"] = header
     if not result["accepted"]:
         _store(output / "rejected.json", result)
         raise ValueError(result["reason"])
@@ -108,6 +134,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--executable", type=Path, required=True)
     parser.add_argument("--profile", choices=("full", "compact"), default="compact")
+    parser.add_argument("--normalize-long-header", action="store_true",
+                        help="Change *KEYWORD_LONG to *KEYWORD LONG=Y only in the staged copy")
     args = vars(parser.parse_args())
     args.pop("run_native")
     print(json.dumps(asyncio.run(run(**args)), indent=2))

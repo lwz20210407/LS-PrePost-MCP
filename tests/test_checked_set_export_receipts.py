@@ -34,6 +34,10 @@ def read():
             # This capture predates support for 20-column fields. Keep its measured source separate.
             assert sha(raw) == "8e8a850f71da89542bf93f63fdb78d999c4a715d6a6419cf7765ae910246ec58"
             raw = subprocess.check_output(["git", "show", proof["head"] + ":" + key], cwd=ROOT, timeout=15)
+        elif key == "examples/workflows/checked_set_export.py":
+            # D95 exported the unmodified working copy. Bind both versions independently.
+            assert sha(raw) == "b6b462c2b13f354153431ae56f5b3c1ce585596d997ee1851727003475257899"
+            raw = subprocess.check_output(["git", "show", proof["head"] + ":" + key], cwd=ROOT, timeout=15)
         assert sha(raw) == expected
     return proof
 
