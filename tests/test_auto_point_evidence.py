@@ -6,6 +6,8 @@ import math
 from itertools import product
 from pathlib import Path
 
+from tests.fringe_layer_evidence import verify_layers
+
 ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / "docs/decisions/evidence/q02-auto-point/observations-window.json"
 EVIDENCE = json.loads(FILE.read_bytes())
@@ -31,8 +33,7 @@ def test_auto_receipts_and_modules():
     sources = latest["module_sha256_lf"]
     assert sources.keys() == EVIDENCE["module_sha256_lf"].keys()
     assert sources.keys() == {f"src/ls_prepost_mcp/fringe_{n}.py" for n in ("tools", "render", "sampling")}
-    for source, digest in sources.items():
-        assert lf_sha(ROOT / source) == digest
+    verify_layers(sources)
 
 
 def test_window_replay_retains_the_original_and_checks_new_native_jobs():
