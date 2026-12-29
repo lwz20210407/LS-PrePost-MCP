@@ -22,6 +22,8 @@ RECENT = CURRENT.with_name("observations-62.json")
 CONTACT = json.loads(RECENT.read_bytes())
 READER_PATH = CURRENT.with_name("observations-68.json")
 READER = json.loads(READER_PATH.read_bytes())
+GEOMETRY_PATH = CURRENT.with_name("observations-69r.json")
+GEOMETRY = json.loads(GEOMETRY_PATH.read_bytes())
 PHYSICAL = json.loads(PHYSICAL_PATH.read_bytes())
 SELECTOR_PATH = EV / "g03-paired-selector/observations.json"
 SELECTOR = json.loads(SELECTOR_PATH.read_bytes())
@@ -88,7 +90,16 @@ def test_bolt_set_pair_provenance_and_all_107_input_digests():
     assert {n for n in names if CONTACT["files_lf"][n] != READER["files_lf"][n]} == {
         SOURCE + "domain/results/lasso_backend.py"
     }
-    assert READER["files_lf"] == {n: sha((PROJECT / n).read_bytes().replace(b"\r\n", b"\n")) for n in names}
+    assert sha(GEOMETRY_PATH.read_bytes().replace(b"\r\n", b"\n")) == "41fe59b39d80cdf5917071a05089db0ba0fc9394214f95bccb5ea3d51d8e7c26"
+    assert GEOMETRY["source"] == dict(
+        head="b4574709761d16d133ba3e86a6c622023f97fef5", tree="a65b482710788d1c2250d84d62d5384235b52ff0",
+        snapshot="bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496", count=1349,
+    )
+    assert set(READER["files_lf"]) == names
+    assert {n for n in names if GEOMETRY["files_lf"][n] != READER["files_lf"][n]} == {
+        SOURCE + "domain/model/geometry.py"
+    }
+    assert GEOMETRY["files_lf"] == {n: sha((PROJECT / n).read_bytes().replace(b"\r\n", b"\n")) for n in names}
     assert set(REPLAY["files_lf"]) == names
     assert {n for n in names if PHYSICAL["files_lf"][n] != REPLAY["files_lf"][n]} == {
         SOURCE + "model_target_tools.py", SOURCE + "domain/results/lasso_backend.py"
@@ -198,8 +209,8 @@ def test_state_intersection_moves_all_seventeen_nodes_without_certifying_materia
             assert any("material/section" in value for value in first["warnings"])
 
 
-@pytest.mark.parametrize("capture", [SELECTOR, REPLAY, PHYSICAL, QUALITY, CONTACT, READER],
-                         ids=["selector", "audit", "physical", "quality", "contact", "reader"])
+@pytest.mark.parametrize("capture", [SELECTOR, REPLAY, PHYSICAL, QUALITY, CONTACT, READER, GEOMETRY],
+                         ids=["selector", "audit", "physical", "quality", "contact", "reader", "geometry"])
 def test_paired_set_replay_renews_all_requests_without_changing_a_result_or_pilot(capture):
     assert DATA.keys() == capture.keys()
     changed = {"source", "files_lf", "requests"}
@@ -218,8 +229,8 @@ def test_paired_set_replay_renews_all_requests_without_changing_a_result_or_pilo
             assert re.fullmatch("[a-f0-9]{64}", after[k])
     for k in fresh:
         assert len({item[k] for item in first + second}) == 44
-        assert len({item[k] for group in (DATA, SELECTOR, REPLAY, PHYSICAL, QUALITY, CONTACT, READER)
-                    for item in group["requests"]}) == 154
+        assert len({item[k] for group in (DATA, SELECTOR, REPLAY, PHYSICAL, QUALITY, CONTACT, READER, GEOMETRY)
+                    for item in group["requests"]}) == 176
     pilot_jobs = {r["job"] for r in DATA["pilot"]["cases"] if "job" in r}
     assert len(pilot_jobs) == 4 and pilot_jobs.isdisjoint(item["job"] for item in second)
 
@@ -230,7 +241,7 @@ def test_paired_set_all_source_commits_match_the_public_records():
 
     if not (PROJECT / ".git").exists() or git("rev-parse", "--is-shallow-repository").strip() == b"true":
         pytest.skip("The historical Git trees require a full checkout")
-    for capture in (DATA, SELECTOR, REPLAY, PHYSICAL, QUALITY, CONTACT, READER):
+    for capture in (DATA, SELECTOR, REPLAY, PHYSICAL, QUALITY, CONTACT, READER, GEOMETRY):
         source = capture["source"]
         assert git("rev-parse", source["head"] + "^{tree}").decode().strip() == source["tree"]
         names = list(capture["files_lf"])

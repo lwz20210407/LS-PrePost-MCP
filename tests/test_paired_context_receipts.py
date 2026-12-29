@@ -169,7 +169,23 @@ def test_context_replay_source_and_prior_counterexamples():
             "post_tools", "service", "tensor_field",
         )
     }
-    for filename, sha in checked.items():
+    path = FOLDER / "context-69r.json"
+    assert digest(path) == "5c5850ca5b52b16fb5fad04bbe87299f23482f1c5a9c217fa4db04bd0aafac1b"
+    refreshed = json.loads(path.read_bytes())
+    assert refreshed["revision"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert refreshed["tree"] == "a65b482710788d1c2250d84d62d5384235b52ff0"
+    assert refreshed["snapshot"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
+    assert refreshed["source_count"] == 1349 and refreshed["native"] is False
+    assert refreshed.keys() == new.keys()
+    assert {k for k in new if refreshed[k] != new[k]} == {
+        "revision", "tree", "snapshot", "modules", "cases", "source_count",
+    }
+    modules = refreshed["modules"]
+    assert modules.keys() == checked.keys()
+    assert {k for k in modules if modules[k] != checked[k]} == {
+        "src/ls_prepost_mcp/domain/model/" + name + ".py" for name in ("geometry", "operations", "references")
+    }
+    for filename, sha in modules.items():
         assert digest(ROOT / filename) == sha, filename
     ids = set()
     for before, after in zip(RECORD["cases"], active["cases"], strict=True):
@@ -207,6 +223,8 @@ def test_context_replay_source_and_prior_counterexamples():
             assert re.fullmatch("[0-9a-f]{64}", row[name])
     _compare_replay(contact, new, ids, fields=fields)
     assert len(ids) == 368
+    _compare_replay(new, refreshed, ids)
+    assert len(ids) == 414
     assert [(e["pid"], e["unrelated_card"]) for e in RECORD["counterexamples"]] == [
         (120, "*ELEMENT_BEAM"), (1, "*ELEMENT_MASS_PART")]
     for row in RECORD["counterexamples"]:
