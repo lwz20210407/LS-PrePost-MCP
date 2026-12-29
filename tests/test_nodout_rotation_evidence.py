@@ -26,9 +26,9 @@ def test_rotation_current_record_keeps_all_nine_products_and_nine_test_oracle_id
     data = record()
     assert data["evidence_role"] == "nodout_rotation" and data["table_kind"] == "rotation"
     assert data["task_status"] == "partial" and data["verification_level"] == "L1"
-    assert data["working_tree_dirty"] is False and data["full_source_file_count"] == 1333
-    assert data["actual_git_revision"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
-    assert data["source_snapshot_sha256"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    assert data["working_tree_dirty"] is False and data["full_source_file_count"] == 1349
+    assert data["actual_git_revision"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert data["source_snapshot_sha256"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
     assert data["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
     for group, expected in (("product_source_identity", PRODUCTS), ("test_source_identity", TESTS)):
         rows = data[group]
@@ -244,7 +244,7 @@ def test_physical_reader_refresh_retains_the_previous_rotation_run_and_separates
 
 def test_field_reader_replay_preserves_rotation_samples_with_all_new_jobs():
     previous = read_historical_ascii_evidence(ROOT, "nodout_rotation_before_ee5d35c")
-    current = record()
+    current = read_historical_ascii_evidence(ROOT, "nodout_rotation_before_b457470")
     assert previous["actual_git_revision"] == "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd"
     assert previous["full_source_file_count"] == 1282
     assert previous["source_snapshot_sha256"] == "c1d1535d233ce516cdb6c4f7da41403715ca8322be6e16b8d8b1044e1c5c260e"
@@ -263,3 +263,21 @@ def test_field_reader_replay_preserves_rotation_samples_with_all_new_jobs():
         before = {row[key] for row in previous["positive_host_jobs"]}
         after = {row[key] for row in current["positive_host_jobs"]}
         assert len(before) == len(after) == 54 and before.isdisjoint(after)
+
+
+def test_script_route_refresh_repeats_rotation_without_a_change_in_parser_or_inputs():
+    previous = read_historical_ascii_evidence(ROOT, "nodout_rotation_before_b457470")
+    current = record()
+    assert previous["actual_git_revision"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert previous["full_source_file_count"] == 1333
+    assert previous["source_snapshot_sha256"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    assert previous["positive_host_jobs"] != current["positive_host_jobs"]
+    for group in ("product_source_identity", "test_source_identity"):
+        assert previous[group] == current[group]
+    for key in ("job_id", "manifest_sha256"):
+        before = {row[key] for row in previous["positive_host_jobs"]}
+        after = {row[key] for row in current["positive_host_jobs"]}
+        assert len(before) == len(after) == 54 and before.isdisjoint(after)
+    assert previous["raw_capture_proof_sha256"] != current["raw_capture_proof_sha256"]
+    assert previous["runs"][0]["cases"] == current["runs"][0]["cases"]
+    assert previous["local_regression_context"] == current["local_regression_context"]
