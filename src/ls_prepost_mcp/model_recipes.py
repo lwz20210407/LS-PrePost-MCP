@@ -24,6 +24,21 @@ MANIFEST_RELATIVE = "src/ls_prepost_mcp/data/model_recipes.json"
 REFERENCE = re.compile(r"model:[a-z][a-z0-9_-]{0,79}")
 VERSIONED_REFERENCE = re.compile(r"(model:[a-z][a-z0-9_-]{0,79})(?:@([a-f0-9]{64}))?")
 MAX_BYTES = 1024 * 1024
+
+# Include the edit and persistence code used after validating a discovered recipe.
+# Read all files from the selected package, including when indexing a separate checkout.
+PIN_SOURCES = {
+    "provider": "model_recipes.py",
+    "field_contract": "domain/model/materials.py",
+    "control_field_contract": "domain/model/controls.py",
+    "parameter_validation": "automation/recipes.py",
+    "unit_validation": "core/validation.py",
+    "model_target_tools": "model_target_tools.py",
+    **{name: f"domain/model/{name}.py" for name in (
+        "_identity", "access", "blocks", "cards", "deck", "fields", "includes", "keyword_docs", "layouts",
+        "operations", "parameters", "persist", "preflight", "references", "schema", "scope", "text", "tree",
+    )},
+}
 FAMILIES = {"material": MATERIALS, "eos": EOS, "section": SECTIONS}
 CONTROL_CONTRACTS = {**controls.RECIPES, "ascii": (None, ("dt",), ("binary",))}
 CONTROL_REQUIRED = ("termination", "d3plot", "ascii", "hourglass")
@@ -51,10 +66,12 @@ def _sha(raw):
 
 
 def _source(path, locator):
+    before = path.stat()
     with path.open("rb") as stream:
         raw = stream.read(MAX_BYTES + 1)
-    if len(raw) > MAX_BYTES:
-        raise ValueError("Model recipe provider source exceeds 1 MiB")
+    after = path.stat()
+    if len(raw) > MAX_BYTES or (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
+        raise ValueError("Model recipe provider source exceeds 1 MiB or changed while being read")
     return dict(locator=locator, sha256=_sha(raw), sha256_lf=_sha(raw.replace(b"\r\n", b"\n")), bytes=len(raw))
 
 
@@ -121,12 +138,11 @@ def load_registry(repository=None):
             raise ValueError("Host model recipe task differs from its family")
         found[ident] = copy.deepcopy(row)
     identity = dict(definition=dict(locator="repo://" + MANIFEST_RELATIVE, sha256=_sha(raw),
-                                    sha256_lf=_sha(raw.replace(b"\r\n", b"\n")), bytes=len(raw)),
-                    provider=_source(Path(__file__), "repo://src/ls_prepost_mcp/model_recipes.py"),
-                    field_contract=_source(PACKAGE / "domain/model/materials.py", "repo://src/ls_prepost_mcp/domain/model/materials.py"),
-                    control_field_contract=_source(PACKAGE / "domain/model/controls.py", "repo://src/ls_prepost_mcp/domain/model/controls.py"),
-                    parameter_validation=_source(PACKAGE / "automation/recipes.py", "repo://src/ls_prepost_mcp/automation/recipes.py"),
-                    unit_validation=_source(PACKAGE / "core/validation.py", "repo://src/ls_prepost_mcp/core/validation.py"))
+                                    sha256_lf=_sha(raw.replace(b"\r\n", b"\n")), bytes=len(raw)))
+    for role, relative in PIN_SOURCES.items():
+        source = package / relative
+        guard(source)
+        identity[role] = _source(source, "repo://src/ls_prepost_mcp/" + relative)
     return found, types, payload["provider_metadata"], identity
 
 
@@ -155,6 +171,8 @@ def _field_schema(types, family, name):
                                    items=dict(type="string", enum=list(controls.ASCII)))
         result["required"] = ["names", *required]
     if family == "material" and name == "piecewise_linear_plasticity":
+        for field in ("lcss", "lcsr"):
+            properties[field]["minimum"] = 1
         result["description"] = "The existing keyword engine also requires SIGY or an existing LCSS curve; final reference/semantic checks remain in that engine."
     elif family == "eos" and name == "linear_polynomial":
         result["description"] = "The existing keyword engine requires at least one non-zero C0..C6; no coefficient is supplied by this registry."
