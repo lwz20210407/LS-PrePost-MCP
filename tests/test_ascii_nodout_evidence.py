@@ -47,7 +47,7 @@ def test_nodout_public_evidence_binds_the_reader_wrapper_and_scanner():
                 old = checked_source(ROOT / path)
                 assert hashlib.sha1(f"blob {len(old)}\0".encode() + old).hexdigest() == recorded
                 latest = subprocess.check_output(["git", "show", "HEAD:" + path], cwd=ROOT)
-                assert latest in {old, (ROOT / path).read_bytes().replace(b"\r\n", b"\n")}
+                assert latest == (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
             else:
                 assert current == recorded, f"Refresh public NODOUT readback after product change: {path}"
             if "sha256_lf" in identity:
