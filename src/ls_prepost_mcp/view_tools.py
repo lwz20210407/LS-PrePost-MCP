@@ -14,7 +14,42 @@ from .view_state import VIEW_FRAME, PresetBinding, ViewRequest, load_preset, pre
 
 BACKEND = "lsprepost"
 SELECTOR_CENTERING_GAP = ("Selector centering requires a batch keyword model, parallel projection without pan, "
-                          "and a reference part Selector with validity=all. Existing sessions are never isolated.")
+                          "and a reference Selector with validity=all. Node, shell and solid selections require "
+                          "the optional PyDYNA reader and exact coverage of complete shell or solid parts. "
+                          "Existing sessions are never isolated.")
+
+
+def _complete_parts(deck, entity, selected, elements, families):
+    """A part visibility command must never enlarge an entity selection."""
+    import numpy as np
+
+    if not selected.size or any(b.name.startswith("*ELEMENT") and b.name not in {"*ELEMENT_SHELL", "*ELEMENT_SOLID"}
+                                for b in deck.iter_blocks()):
+        return []
+    # Keep only parts whose every element belongs to the selection. For nodes
+    # another part may share a boundary without belonging to the selection.
+    candidate, excluded, rows = set(), set(), []
+    for family, (keyword, width) in families.items():
+        ids, pids, corners = elements(deck, keyword, width)
+        if entity == "node":
+            belongs = np.isin(corners, selected)
+            if family == "shell" and len(corners):
+                belongs[:, 3] |= corners[:, 3] == 0
+            keep = belongs.all(axis=1)
+            members = corners
+        else:
+            keep = np.isin(ids, selected) if family == entity else np.zeros(len(ids), dtype=bool)
+            members = ids
+        candidate.update(np.unique(pids[keep]).tolist())
+        excluded.update(np.unique(pids[~keep]).tolist())
+        rows.append((pids, members))
+    parts = sorted(candidate - excluded)
+    if not 1 <= len(parts) <= 16:
+        return []
+    actual = np.unique(np.concatenate([members[np.isin(pids, parts)].ravel() for pids, members in rows]))
+    if entity == "node":
+        actual = actual[actual != 0]
+    return parts if np.array_equal(selected, actual) else []
 
 
 def _center_parts(source, sha256, selector):
@@ -24,15 +59,23 @@ def _center_parts(source, sha256, selector):
     from .domain.model.geometry import elements
     from .domain.model.selectors import ELEMENTS, resolve
 
-    if selector.entity_type != "part":
-        raise ValueError(SELECTOR_CENTERING_GAP)
     deck = KeywordDeck(SourceFile.read(source), [], max_files=1, network=False, max_references=0)
     if deck.includes or hashlib.sha256(deck.main.original).hexdigest() != sha256:
         raise ValueError("Selector centering requires one unchanged flattened keyword file")
     refs = deck.references(False)
     if refs.duplicates():
         raise ValueError("Duplicate definitions prevent unambiguous part centering")
-    parts = resolve(deck, selector).tolist()
+    if selector.entity_type == "part":
+        parts = resolve(deck, selector).tolist()
+    else:
+        if not named_elements_available():
+            return []
+        parts = _complete_parts(deck, selector.entity_type, resolve(deck, selector), elements, ELEMENTS)
+        if not parts:
+            return []
+        if not set(parts) <= refs.defined.get("part", set()):
+            raise ValueError("Selected geometry must belong to defined parts")
+        return parts
     if not 1 <= len(parts) <= 16 or not set(parts) <= refs.defined.get("part", set()):
         raise ValueError("Selector must identify 1 to 16 defined parts")
     read_elements = elements if named_elements_available() else read_standard_elements
@@ -81,8 +124,9 @@ class ViewTools(FringeTools, MovieTools):
 
         In batch with parallel projection, fit or center_on defaults to native zoom 1. Larger zoom_scale
         values show a wider field of view. Explicit zoom and pan can move geometry outside the image.
-        center_on fits a reference part Selector in a flattened keyword file (1–16 parts with shells or
-        solids, parallel projection, no pan), then shows all parts again. Other parts can occlude the target.
+        center_on fits 1–16 reference parts in a flattened keyword file (parallel projection, no pan).
+        With PyDYNA, a node, shell or solid Selector can also identify complete parts in a standard
+        shell/solid deck. Partial parts are rejected. Other parts are shown again and can occlude the target.
         Batch prepares a cfile by default. execute=True runs it once in an isolated headless process and
         returns a PNG. Session uses an existing GUI without starting one. Named presets store requests
         bound to model and build. In an owned 4.13.0.1 Win32 session, save_native_view_name bookmarks the
@@ -139,7 +183,7 @@ class ViewTools(FringeTools, MovieTools):
             request = ViewRequest(fit=fit, **{k: v for k, v in camera.items() if v is not None})
             target = request.center_on
             if target is not None and (context != "batch" or file_type != "keyword" or projection != "parallel"
-                                       or pan_xy is not None or target.entity_type != "part"
+                                       or pan_xy is not None or target.entity_type not in ("part", "node", "shell", "solid")
                                        or target.configuration != "reference" or target.validity != "all"):
                 return _result("failed", dict(request=request.model_dump(mode="json"), context=context),
                                error=dict(type="unsupported", message=SELECTOR_CENTERING_GAP),
@@ -203,6 +247,10 @@ class ViewTools(FringeTools, MovieTools):
                 center_parts = preset.get("center_part_ids", ())
             elif request.center_on is not None:
                 center_parts = resolve_center(request.center_on)
+                if not center_parts:
+                    return _result("failed", dict(request=request.model_dump(mode="json"), context=context),
+                                   error=dict(type="unsupported", message=SELECTOR_CENTERING_GAP),
+                                   checks=[CheckResult(name="selector_centering", status="missing")])
             commands = request.commands(center_parts=center_parts)
             prepared = self.prepare_native_program("cfile", code="\n".join([*commands, nc.print_png("view.png")]),
                                                    outputs=[dict(name="view.png", kind="png")])
