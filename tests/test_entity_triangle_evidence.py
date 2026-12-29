@@ -95,6 +95,15 @@ def test_triangle_host_record_has_current_portable_product_and_test_sources():
     current = _check_replay(current_path, geometry, changed, "426616d8770b2c9db0ccd2f9e13104891230b436", 1295,
                             "fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7")
     assert current["sdk_absence_simulation"]["job_id"] != previous["sdk_absence_simulation"]["job_id"]
+    current_scope = DIRECTORY.parent / "g04-model-scope-recheck"
+    raw = (current_scope / "evidence.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "9825b3d8522df34c4d905863414f59510851e723b9cd3e912ed0a7c9adc6d51f"
+    changed = {"src/ls_prepost_mcp/domain/model/" + name + ".py" for name in ("deck", "operations")}
+    changed.add("src/ls_prepost_mcp/service.py")
+    previous = current
+    current = _check_replay(current_scope, current_path, changed, "ee5d35c810e1eec60c47a9795940f082dfe33741", 1333,
+                            "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1")
+    assert current["sdk_absence_simulation"]["job_id"] != previous["sdk_absence_simulation"]["job_id"]
     for group in ("product_source_identity", "test_source_identity"):
         for path, identity in current[group].items():
             raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
