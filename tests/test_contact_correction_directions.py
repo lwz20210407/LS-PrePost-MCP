@@ -8,7 +8,7 @@ import pytest
 from ls_prepost_mcp.automation import contact_check, contact_correction
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.contracts import JobResult
-from ls_prepost_mcp.domain.model import KeywordDeck, SourceFile
+from ls_prepost_mcp.domain.model import KeywordDeck
 from ls_prepost_mcp.service import Service
 from tests.test_contact_correction import penetration
 from tests.test_explicit_contact_correction import MOVE
@@ -77,7 +77,7 @@ def test_unavailable_forward_geometry_is_not_a_clean_result(tmp_path, monkeypatc
     assert job.error["message"] == "Contact geometry was not evaluated"
 
 
-def test_verify_the_whole_native_dump_even_when_only_one_hundred_rows_are_inline(tmp_path, monkeypatch):
+def test_verify_the_whole_native_dump_even_when_only_one_hundred_rows_are_inline(tmp_path):
     count = contact_check.INLINE + 1
     service = Service(Settings(tmp_path))
     folder = service.jobs.root / ("a"*32)
@@ -85,11 +85,17 @@ def test_verify_the_whole_native_dump_even_when_only_one_hundred_rows_are_inline
     dump = folder / contact_check.REPORT
     raw = "".join(f"{i} 0.000000 0.000000 0.125000\n" for i in range(1, count+1)).encode()
     dump.write_bytes(raw)
-    deck = KeywordDeck(SourceFile.read(boxes(tmp_path / "boxes.k")), [], max_files=1, network=False, max_references=0)
-    np = pytest.importorskip("numpy")
-    cells = np.arange(1, 113).reshape(-1, 8)
-    parts = np.array([2] * 12 + [1] * 2)
-    monkeypatch.setattr(contact_correction.geometry, "elements", lambda *args: (None, parts, cells))
+    path = tmp_path / "solids.k"
+    rows = ["*KEYWORD", "*NODE"]
+    rows.extend(f"{nid},0,0,{nid}" for nid in range(1, 113))
+    rows.append("*ELEMENT_SOLID")
+    for eid in range(1, 15):
+        pid = 2 if eid <= 12 else 1
+        nodes = range(eid * 8 - 7, eid * 8 + 1)
+        rows.append(",".join(map(str, (eid, pid, *nodes))))
+    rows.extend(["*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE", "2,1,3,3", "0.1", "*END"])
+    path.write_text("\n".join(rows) + "\n", encoding="ascii")
+    deck = KeywordDeck.load(path, max_references=0)
     receipt = dict(job_id=folder.name, count=count, max_depth=.125)
     rows = [dict(node=i, vector=[0., 0., .125], side="A" if i <= 96 else "B", depth=.125)
             for i in range(1, count+1)]

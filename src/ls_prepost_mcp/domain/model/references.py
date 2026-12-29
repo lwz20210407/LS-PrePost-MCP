@@ -571,6 +571,60 @@ def _check_parameter_delete(deck: KeywordDeck, block: Block) -> None:
         deck._rebuild()
 
 
+def _check_unread_elements(deck, owned, unchecked):
+    """A missing keyword schema cannot be taken as proof of no mesh users."""
+    from . import basic_elements
+
+    targets = {(kind, ident) for kind, ident in owned if kind in {"node", "part"}}
+    names = {key for key in unchecked if key.startswith("*ELEMENT_")}
+    if not targets or not names or basic_elements.named_elements_available():
+        return
+    for name in sorted(names):
+        try:
+            if name == "*ELEMENT_BEAM":
+                rows = _plain_beams(deck)
+            elif name in ("*ELEMENT_SOLID", "*ELEMENT_SHELL"):
+                _, parts, cells = basic_elements.read_standard_elements(
+                    deck, name, 8 if name == "*ELEMENT_SOLID" else 4,
+                )
+                rows = zip(parts, cells, strict=True)
+            else:
+                raise Unsupported("unrecognised connectivity")
+            for part, nodes in rows:
+                if ("part", int(part)) in targets:
+                    raise ReferencedError(f"part {part} used by {name}.pid")
+                for index, nid in enumerate(nodes, 1):
+                    if ("node", int(nid)) in targets:
+                        raise ReferencedError(f"node {nid} used by {name}.n{index}")
+        except Unsupported as error:
+            raise ReferencedError(f"Cannot exclude references from {name}: {error}") from error
+
+
+def _plain_beams(deck):
+    """Read the standard EID, PID, N1, N2 and optional orientation node for deletion checks only."""
+    import re
+
+    from .fields import is_free_format
+    from .schema import block_format
+    from .text import body
+
+    seen = set()
+    for block in deck.blocks("*ELEMENT_BEAM"):
+        if (block.name != "*ELEMENT_BEAM" or block.keyword.extra
+                or block_format(block, deck.format) != "standard" or not block.data()):
+            raise Unsupported("expected a standard beam card")
+        for index, line in block.data():
+            text = body(line).rstrip()
+            fields = text.split(",") if is_free_format(line) else [text[i:i+8] for i in range(0, len(text), 8)]
+            if len(fields) not in (4, 5) or not all(re.fullmatch(r"[0-9]{1,8}", f.strip()) for f in fields):
+                raise Unsupported(f"expected explicit beam IDs on data line {index + 1}")
+            eid, pid, *nodes = map(int, fields)
+            if eid in seen or not eid or not pid or not all(nodes[:2]):
+                raise Unsupported(f"invalid beam IDs on data line {index + 1}")
+            seen.add(eid)
+            yield pid, nodes
+
+
 def check_delete(deck: KeywordDeck, block: Block, *, row: int | None = None) -> None:
     """Raise :class:`ReferencedError` if deleting ``block`` would leave dangling references."""
     if block.name.startswith("*PARAMETER"):
@@ -585,6 +639,7 @@ def check_delete(deck: KeywordDeck, block: Block, *, row: int | None = None) -> 
     # A part's consumers include mesh elements even though the definition itself is not a mesh row.
     mesh = any(kind == "part" or kind in MESH_KINDS for kind, _ in owned)
     report = collect(deck, include_mesh=mesh, track=track)
+    _check_unread_elements(deck, owned, report.unchecked)
     inside = range(block.line_number, block.line_number + len(block.lines))
     problems = []
     for kind, ident in owned:
