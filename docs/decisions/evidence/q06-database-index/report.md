@@ -21,6 +21,10 @@
 
 [螺栓连接 B](../q06-native-binout-refresh/recheck-34b.md) 的七种数据库和[蜂窝压溃](../q06-honeycomb-ascii/routing.md)的两种 ASCII 文件均在 `b946e7b5` 上复测。[接触节点、离散单元与截面](../q06-registered-replay/report.md)的三种数据库在 `c7e5663c` 上复测。表中原生作业均指向 4.14。其余四版的结果及拒绝原因见各报告。两项 ASCII 读取用独立脚本逐行比对，未调用原生程序。
 
+## 刚体位移的原生对照
+
+[冲孔翻边的全局 Y 位移](../q06-native-binout-refresh/rbdout-xy-d100.md)采用公开 binout 中的刚体 3。D99 先核对四版，D100 加入 4.14 后重新核对五版。每次核验全部 10,001 个时刻，保留两次原生 CSV 首行不符的反例。表中蜂窝压溃的 RBDOUT、NODFOR 仍按 ASCII 记录，节点组力的 binout 原生一致性尚缺对应实测。
+
 ## 先前记录
 
 - [螺栓连接 B](../q06-native-binout-refresh/report.md) 的七项记录来自提交 `8efc07c`，逐项核对读取作业、原生作业与分量。上轮列出 4.14 的成功对照，其他版本的拒绝记录仍保留。
