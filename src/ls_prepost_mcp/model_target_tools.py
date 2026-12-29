@@ -334,9 +334,11 @@ class ModelTargetTools:
               allow_new_dangling: bool) -> dict:
         from .domain.model import preflight_includes
         from .domain.model.operations import edit_deck
+        from .model_recipes import invalid_property_edit
 
-        if not isinstance(edits, list) or not edits or not all(isinstance(e, dict) and "op" in e for e in edits):
-            raise ValueError("Give a non-empty list of edits, each with an 'op'")
+        if not isinstance(edits, list) or not edits or not all(
+                isinstance(e, dict) and isinstance(e.get("op"), str) and e["op"].strip() for e in edits):
+            raise ValueError("Give a non-empty list of edits, each with a non-empty string 'op'")
         if allowed is not None:
             other = sorted({e["op"] for e in edits} - allowed)
             if other:
@@ -345,9 +347,11 @@ class ModelTargetTools:
         directory, manifest = self.jobs.create(operation, {"model": str(source), "edits": _jsonable(edits)})
         try:
             with self._guard():
-                outcome = edit_deck(str(source), edits, output_dir=str(directory / "deck"),
-                                    allow_new_dangling=allow_new_dangling,
-                                    require_property_units=(operation == "edit_keywords"))
+                outcome = invalid_property_edit(edits)
+                if outcome is None:
+                    outcome = edit_deck(str(source), edits, output_dir=str(directory / "deck"),
+                                        allow_new_dangling=allow_new_dangling,
+                                        require_property_units=(operation == "edit_keywords"))
                 if outcome["status"] == "succeeded" and outcome.get("written"):
                     outcome["reload_report"] = preflight_includes(outcome["save"]["main"])
         except (ValueError, KeyError, TypeError, OSError, RecursionError) as error:
