@@ -180,7 +180,7 @@ def test_set_inventory_change_replays_same_picks_and_preserves_all_previous_jobs
     assert modules.keys() == old.keys() and len(modules) == 18
     assert [k for k in old if old[k] != modules[k]] == fresh["changed_sources"] == [
         "src/ls_prepost_mcp/domain/model/operations.py"]
-    latest = json.loads((EV / "g03-scope-edit/observations.json").read_bytes())
+    latest = json.loads((EV / "g03-set-validation-edit/observations.json").read_bytes())
     for name in modules:
         assert lf(ROOT / name) == latest["modules_sha256_lf"][name]
     history = {uid for path in (PREVIOUS, IDENTITY, EDIT, old_file) for row in json.loads(path.read_bytes())["cases"]
@@ -535,8 +535,6 @@ def test_part_scoped_queries_and_edits_bind_fresh_selections_and_checked_modules
     assert sorted(k for k in live if live[k] != checked[k]) == replay["changed_sources"] == [
         "src/ls_prepost_mcp/domain/model/operations.py",
     ]
-    for name, token in checked.items():
-        assert lf(ROOT / name) == token
     history = past | old_jobs | prior_jobs | last_jobs | latest_jobs | pid_jobs | geometry_jobs | current_jobs
     # Reuse the same PID selections as the two previous editor checks. New edit jobs are mandatory.
     for row, prior_row in zip(replay["cases"], current["cases"], strict=True):
@@ -549,6 +547,40 @@ def test_part_scoped_queries_and_edits_bind_fresh_selections_and_checked_modules
                 assert run["prepared_sha256"] != before["prepared_sha256"]
     added = _check_edit_jobs(replay, fresh, states, used | history)
     assert len(history | added) == 523
+
+    update = EV / "g03-set-validation-edit/observations.json"
+    assert lf(update) == "c469fbd559d0067f10fce232eca104e31bbfe719b52924af760151ef9a132fbf"
+    latest = json.loads(update.read_bytes())
+    assert latest["schema"] == 14 and latest["tree"] == "a65b482710788d1c2250d84d62d5384235b52ff0"
+    assert latest["source_before_after_equal"] and latest["source_file_count"] == 1349
+    assert latest["measured_source"] == dict(
+        replay["measured_source"],
+        actual_git_head="b4574709761d16d133ba3e86a6c622023f97fef5",
+        source_snapshot_sha256="bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496",
+    )
+    assert latest["previous_observations_sha256_lf"] == lf(scoped)
+    assert latest["previous_report_sha256_lf"] == lf(scoped.with_name("report.md"))
+    assert latest["report_sha256_lf"] == lf(update.with_name("report.md"))
+    for key in ("task", "native_executed", "solver_executed", "failed_probe", "job_count", "node_set", "shell_set",
+                "translate", "tolerance", "changed_coordinate_rows", "selection_manifest_sha256_lf"):
+        assert latest[key] == replay[key]
+    modules = latest["modules_sha256_lf"]
+    assert modules.keys() == checked.keys()
+    assert sorted(k for k in modules if checked[k] != modules[k]) == latest["changed_sources"] == [
+        "src/ls_prepost_mcp/domain/model/operations.py", "src/ls_prepost_mcp/domain/model/sets.py",
+    ]
+    for name, token in modules.items():
+        assert lf(ROOT / name) == token
+    for row, prior_row in zip(latest["cases"], replay["cases"], strict=True):
+        assert row == dict(prior_row, runs=row["runs"])
+        for profile, run in row["runs"].items():
+            before = prior_row["runs"][profile]
+            assert run["selection_sha256"] == before["selection_sha256"]
+            assert run["selection_jobs"] == before["selection_jobs"]
+            if "jobs" in run:
+                assert run["prepared_sha256"] != before["prepared_sha256"]
+    edits = _check_edit_jobs(latest, fresh, states, used | history | added)
+    assert len(history | added | edits) == 563
 
 
 def _check_edit_jobs(latest, last, state, used_jobs):
