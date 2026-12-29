@@ -58,7 +58,19 @@ def test_current_audit_preserves_exact_defect_ids_and_clean_controls():
     assert report["source"]["tree"] == "51ad174a6f1248a015d1743a34d9b63bbb04b678"
     assert report["native_executed"] is report["solver_executed"] is False
     assert len(report["modules"]) == 28
-    for module, sha in report["modules"].items():
+    updated = HERE / "readback-d88.json"
+    assert digest(updated) == "8016999d422f7c383139a1033b120cf102055659d8a6a0b3650db1005e9c9402"
+    replay = json.loads(updated.read_bytes())
+    assert replay["source"]["head"] == "8d347529ab5bb0f3a8c945791396e19cd263d5f5"
+    assert replay["source"]["tree"] == "95ef8a989160443b20a71636855f0183eb29a328"
+    assert replay["source"]["count"] == 1450
+    assert replay["native_executed"] is replay["solver_executed"] is False
+    assert replay["results"] == report["results"]
+    assert replay["modules"].keys() == report["modules"].keys()
+    assert {k for k, v in report["modules"].items() if replay["modules"][k] != v} == {
+        "src/ls_prepost_mcp/domain/model/operations.py",
+    }
+    for module, sha in replay["modules"].items():
         assert digest(ROOT / module) == sha, module
     reference = originals()
     jobs = set()
