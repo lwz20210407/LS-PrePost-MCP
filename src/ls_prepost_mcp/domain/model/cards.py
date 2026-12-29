@@ -42,7 +42,14 @@ def card_text(keyword: str, fields: dict[str, object], options: list[str] | None
             key = name.lower()
             if not isinstance(getattr(type(card), key, None), property):
                 raise FieldError(f"{keyword} has no field {name!r}")
-            setattr(card, key, value)
+            try:
+                setattr(card, key, value)
+            except Exception as error:
+                # PyDYNA 0.12.1 enum setters raise bare Exception. Preserve the
+                # usual failed-edit receipt without masking unrelated SDK faults.
+                if type(error) is not Exception or not str(error).startswith(f"{key} must be "):
+                    raise
+                raise FieldError(f"{keyword}.{key}: {error}") from error
         if long:
             from ansys.dyna.core.lib.format_type import format_type
 
