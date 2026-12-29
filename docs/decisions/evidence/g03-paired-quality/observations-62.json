@@ -1,0 +1,734 @@
+{
+  "schema": 1,
+  "task": "G03",
+  "native": false,
+  "solver": false,
+  "source": {
+    "head": "426616d8770b2c9db0ccd2f9e13104891230b436",
+    "tree": "84fa9528b71db30271b98daa337c49fe61ac10dc",
+    "snapshot": "fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7",
+    "count": 1295
+  },
+  "files_lf": {
+    "src/ls_prepost_mcp/entity_query.py": "e4ae32d3ea9f34ce37935974c4e89c507ee7bbfb0a364ee84b45f2b52d0c2b9b",
+    "src/ls_prepost_mcp/model_target_tools.py": "55da875f57854c63ef6683b8ee482973a3c32b0c09f7aa0829fa03799dafa353",
+    "src/ls_prepost_mcp/paired_sets.py": "45dfacf61ceea5d38943fe4aeb2e893d1c2c13d400cb9f2563e2403c3f315e2c",
+    "src/ls_prepost_mcp/domain/model/selectors.py": "d5c29027bde59c3fd6ed299d9f8117149cdcf5f463f4b2de5a073d1bd5cce8c3",
+    "src/ls_prepost_mcp/domain/model/node_sets.py": "fdd182aed4299c8683a03200bcc574dab7bb1b51d315faa0cb239727fa314968",
+    "src/ls_prepost_mcp/domain/model/geometry.py": "9cb5e4bdac3fb3a47741a867c13e638c371db5dffc2201d0af9e9950f901af20",
+    "src/ls_prepost_mcp/domain/model/_identity.py": "83ab4ac23364a6bf0f019f1fd1d82b7cd8bf2ac68c696dfdc6beb2fab8b58415",
+    "src/ls_prepost_mcp/domain/results/lasso_backend.py": "0d12a8b01b1f58c02f908ba742daba46858d169da97159b6cdd832a16cff8869",
+    "src/ls_prepost_mcp/domain/results/family.py": "f6c432c1d39e3e146c0195f34a6a9207b4ba521cef0789a4e610494c57213d64",
+    "src/ls_prepost_mcp/result_entities.py": "f972a271fea9e13fe72acc18e315ed49bf7c121394270a5b5fd4ae441ca8d345",
+    "src/ls_prepost_mcp/core/contracts.py": "2132feb271dc1b536fa3b1e645dc5e1172f6366359bd057b1fe28b74d36762ca",
+    "tests/test_paired_result_sets.py": "b04f37b3c85c61f4ddb856b6a223ab98d23818c0bd17432465320b09caad8a5c",
+    "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2"
+  },
+  "controller": "b7bd3f45d6b028dcf241512e81491f246e9e1d7675fabd65c9ab79623ddeabb1",
+  "driver": "61aac0f6860c1e10cb798fe50e9ba3bf8352438f0a84c7282f4f406462f9e03a",
+  "client": "d33e6e8410cded66e95c319dca18573ed699b33b95eaaf5d25a5fd1125d83408",
+  "pilot": {
+    "head": "697188c77e727eee002844d48a96843b3463853b",
+    "source_lf": {
+      "src/ls_prepost_mcp/entity_query.py": "a566ee1ffa2865d81a5d71711b9751293d27eb155b7e59467a579b56a7a08138",
+      "src/ls_prepost_mcp/model_target_tools.py": "24aa211709d72193fbab51c931f82884b6a5a2f3160ddd0446d392a38a2759c4",
+      "src/ls_prepost_mcp/result_entities.py": "f972a271fea9e13fe72acc18e315ed49bf7c121394270a5b5fd4ae441ca8d345"
+    },
+    "cases": [
+      {
+        "profile": "full",
+        "case": "keyword",
+        "sha256": "c9f1941cdfbe5ebee148bdac50102c5a395d26eb12c1622cb82970a2212ab55f",
+        "tool_error": false,
+        "job": "076d40ad7c784e66abcd05041c4afacd",
+        "manifest_sha256": "4a8c21bf54f3debac92193e51dbe8dc185ceac8beebeec876c0f0161c2ca0ae4",
+        "status": "succeeded",
+        "count": 17
+      },
+      {
+        "profile": "full",
+        "case": "unpaired",
+        "sha256": "2a1260c3507545af9e6a1f0e7c283b6ddfcfb621cecdd5d2cfecc61cc5d48c45",
+        "tool_error": false,
+        "job": "f9f4f1f2dcca4c75b5ae888131752cd7",
+        "manifest_sha256": "5a49e1944ed997768375d214a6c80fe779d88b008dd94f5140c9b18b9962a9cf",
+        "status": "failed",
+        "message": "sets requires an explicit paired keyword model"
+      },
+      {
+        "profile": "full",
+        "case": "paired",
+        "sha256": "9f118d69fd6cd8ac84d56478ae459d111abe2a72d67b4e0d4cc6a3019117aa58",
+        "tool_error": true,
+        "code": "extra_forbidden"
+      },
+      {
+        "profile": "compact",
+        "case": "keyword",
+        "sha256": "986c53ec2889841957e6fa5968fd33c888c889c8628639be8062372ddc442693",
+        "tool_error": false,
+        "job": "405719cf23e84243969074153212adb2",
+        "manifest_sha256": "6fc7be74afbc1d28ecb1bc9b3a65fc2127ac9cac40e6b96c217ba02191279e38",
+        "status": "succeeded",
+        "count": 17
+      },
+      {
+        "profile": "compact",
+        "case": "unpaired",
+        "sha256": "f5f72627a60e5583327ea8d15d3c283a255b22770d6ba1110947dbca44051373",
+        "tool_error": false,
+        "job": "a57b3d040c66443c8af851d5e8b172d8",
+        "manifest_sha256": "4b22ed879dc557c5c8a0b46bce19d06bf4183c16b40b173293bea068ef10351f",
+        "status": "failed",
+        "message": "sets requires an explicit paired keyword model"
+      },
+      {
+        "profile": "compact",
+        "case": "paired",
+        "sha256": "c0a2d278f25f5ec19d4c0a5d1cc42dfccf671e4c22b0f9250cb2dacdbc3b5e7f",
+        "tool_error": true,
+        "code": "extra_forbidden"
+      }
+    ]
+  },
+  "inputs": "0cf31137a3020315b7ba7d6fc07b983bed0b993c9fc295bdebabd1dc887e5f33",
+  "upstream": "https://github.com/9AE52/editOpeniGame/tree/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit",
+  "source_keyword_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+  "result_sha256": "c3d50766c1367165ca28a744fc85a76f8d1255465123856d69e387fbb80111dd",
+  "file_count": 107,
+  "reference_frames": {
+    "ids": [
+      200034,
+      200039,
+      200044,
+      200050,
+      200057,
+      200065,
+      200074,
+      200206,
+      200211,
+      200216,
+      200222,
+      200229,
+      200237,
+      200246,
+      200435,
+      200613,
+      200614
+    ],
+    "reference": [
+      [
+        75.0,
+        7.0192340899666306e-06,
+        3.125
+      ],
+      [
+        75.0,
+        7.0192340899666306e-06,
+        6.25
+      ],
+      [
+        75.0,
+        7.0192340899666306e-06,
+        9.375
+      ],
+      [
+        75.0,
+        7.0192340899666306e-06,
+        12.5
+      ],
+      [
+        75.0,
+        7.0192340899666306e-06,
+        15.625
+      ],
+      [
+        75.0,
+        7.0192340899666306e-06,
+        18.75
+      ],
+      [
+        75.0,
+        7.0192340899666306e-06,
+        21.875
+      ],
+      [
+        75.0,
+        7.0192340899666306e-06,
+        -21.875
+      ],
+      [
+        75.0,
+        7.0192340899666306e-06,
+        -18.75
+      ],
+      [
+        75.0,
+        7.0192340899666306e-06,
+        -15.625
+      ],
+      [
+        75.0,
+        7.0192340899666306e-06,
+        -12.5
+      ],
+      [
+        75.0,
+        7.0192340899666306e-06,
+        -9.375
+      ],
+      [
+        75.0,
+        7.0192340899666306e-06,
+        -6.25
+      ],
+      [
+        75.0,
+        7.0192340899666306e-06,
+        -3.125
+      ],
+      [
+        75.0,
+        7.0192340899666306e-06,
+        0.0
+      ],
+      [
+        75.0,
+        7.0192340899666306e-06,
+        -25.0
+      ],
+      [
+        75.0,
+        7.0192340899666306e-06,
+        25.0
+      ]
+    ],
+    "deformed": [
+      [
+        80.0,
+        -2.7881345748901367,
+        3.1188831329345703
+      ],
+      [
+        80.0,
+        -2.773031234741211,
+        6.24121618270874
+      ],
+      [
+        80.0,
+        -2.7533538341522217,
+        9.363500595092773
+      ],
+      [
+        80.0,
+        -2.731405735015869,
+        12.485669136047363
+      ],
+      [
+        80.0,
+        -2.7082560062408447,
+        15.607965469360352
+      ],
+      [
+        80.0,
+        -2.6830999851226807,
+        18.730642318725586
+      ],
+      [
+        80.0,
+        -2.6541731357574463,
+        21.853839874267578
+      ],
+      [
+        80.0,
+        -2.6593587398529053,
+        -21.859643936157227
+      ],
+      [
+        80.0,
+        -2.6875181198120117,
+        -18.736745834350586
+      ],
+      [
+        80.0,
+        -2.7121798992156982,
+        -15.614273071289062
+      ],
+      [
+        80.0,
+        -2.7347710132598877,
+        -12.492155075073242
+      ],
+      [
+        80.0,
+        -2.7559568881988525,
+        -9.37008285522461
+      ],
+      [
+        80.0,
+        -2.7743520736694336,
+        -6.247802257537842
+      ],
+      [
+        80.0,
+        -2.7885007858276367,
+        -3.1254193782806396
+      ],
+      [
+        80.0,
+        -2.794316530227661,
+        -0.003246022155508399
+      ],
+      [
+        80.0,
+        -2.6291093826293945,
+        -24.982824325561523
+      ],
+      [
+        80.0,
+        -2.6223297119140625,
+        24.977407455444336
+      ]
+    ],
+    "state": 102,
+    "state_time": 5.00006628036499,
+    "keyword": {
+      "entity_type": "node",
+      "predicate": {
+        "kind": "sets",
+        "set_type": "node",
+        "ids": [
+          20
+        ]
+      }
+    },
+    "intersection": {
+      "entity_type": "node",
+      "predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "sets",
+            "set_type": "node",
+            "ids": [
+              20
+            ]
+          },
+          {
+            "kind": "plane",
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "origin": [
+              77.5,
+              0.0,
+              0.0
+            ],
+            "side": "positive",
+            "tolerance": 0.0
+          }
+        ]
+      }
+    },
+    "paired": {
+      "mesh": {
+        "nodes": 2126,
+        "parts": 7,
+        "shells": 648,
+        "solids": 784,
+        "beams": 70,
+        "part_move": null,
+        "coordinate_dtype": "float32"
+      },
+      "resolved_sets": [
+        {
+          "set_type": "node",
+          "ids": [
+            20
+          ],
+          "member_type": "node",
+          "count": 17,
+          "ids_sha256": "e80358a674d8688552e7d1e5773fc4322dc8cb3f649354894735bb6a1e2eba9d"
+        }
+      ],
+      "digest_format": "sorted int64 little-endian",
+      "files": 4,
+      "sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+    }
+  },
+  "requests": [
+    {
+      "profile": "full",
+      "scenario": "keyword",
+      "job": "fb2c3feacda542fe86dbdb84084d09f2",
+      "status": "succeeded",
+      "receipt_sha256": "50c30962906045713375fb656d2118cef635b1e3924ea95def12feee46ef96eb",
+      "exchange_sha256": "9a7923420cc5a6c5c6d3054496541d45362ffcde1b7377d2b1a742925b8cd67a",
+      "input_count": 4,
+      "warnings": [],
+      "count": 17,
+      "entities_sha256": "5fd28a2234354f86b72162616f1e2e44223b22af647d28a1c8cbfae905289553",
+      "checks": {
+        "input_bytes_unchanged": "passed",
+        "requested_properties": "passed"
+      }
+    },
+    {
+      "profile": "full",
+      "scenario": "keyword-plane",
+      "job": "1a99e62d26a44900bf27cd164e50531c",
+      "status": "succeeded",
+      "receipt_sha256": "899dd824fe4c2924ba770c4d38e5e83ca919c30e54eb184ca328dd1ba1d38724",
+      "exchange_sha256": "e02eda0319f94c5e9faf26b449a398e3a1838e3c0bb210306d37da4e64e2520b",
+      "input_count": 4,
+      "warnings": [],
+      "count": 0,
+      "entities_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "checks": {
+        "input_bytes_unchanged": "passed",
+        "requested_properties": "passed"
+      }
+    },
+    {
+      "profile": "full",
+      "scenario": "unpaired",
+      "job": "806aa0a05836452eb236581d286c51f6",
+      "status": "failed",
+      "receipt_sha256": "6b8d7a241569dd0c6b44e607523c161f24659ef64847519ef01e1c2697d2b2b5",
+      "exchange_sha256": "18de558146391a548c56d3467d70a89e2737f45f64df5234db53c5b42f22dc41",
+      "input_count": 0,
+      "warnings": [],
+      "error": {
+        "type": "ValueError",
+        "message": "sets requires an explicit paired keyword model"
+      }
+    },
+    {
+      "profile": "full",
+      "scenario": "reference",
+      "job": "ffb4607bf9e143a08112d5a508bb1247",
+      "status": "partial",
+      "receipt_sha256": "d54045c9bc7e4229855c091750e0425033003e34ed1a4b126d909fd2a213f418",
+      "exchange_sha256": "d75e69f5c47b508bbbd4e691876283bbc275f9980aea93733b3b465b196ab47d",
+      "input_count": 107,
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "Paired keyword supplies sets only; material/section links remain unconfirmed"
+      ],
+      "count": 17,
+      "entities_sha256": "fb1c797d84dbfac2888311144593a3248509217741356e2c048094a39c0a0eb6",
+      "checks": {
+        "input_bytes_unchanged": "passed",
+        "requested_properties": "missing",
+        "paired_reference_mesh": "passed"
+      }
+    },
+    {
+      "profile": "full",
+      "scenario": "reference-plane",
+      "job": "2c9fef33066b4a8e831acd32d5b569ce",
+      "status": "partial",
+      "receipt_sha256": "acffb8d877d75c602eaad7b5bec31f36f3c0db2ecdd96773169180f8e65e7af7",
+      "exchange_sha256": "b4a4ca457b9a4b587c1f403d170d79706e68cb90cbaa8f45644815c24c52fbcf",
+      "input_count": 107,
+      "warnings": [
+        "Paired keyword supplies sets only; material/section links remain unconfirmed"
+      ],
+      "count": 0,
+      "entities_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "checks": {
+        "input_bytes_unchanged": "passed",
+        "requested_properties": "missing",
+        "paired_reference_mesh": "passed"
+      }
+    },
+    {
+      "profile": "full",
+      "scenario": "deformed",
+      "job": "f7f8024a15c14df99a936a07a366fa33",
+      "status": "partial",
+      "receipt_sha256": "becdfb0675bad52cdc01cb88a7d06da6302b6d4d7f760662f425d948bfb11246",
+      "exchange_sha256": "34628c961c5a2ff3724d3985ebd8b4b1c3fddb6481c1ee1ac778c999a69c38ee",
+      "input_count": 107,
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "Paired keyword supplies sets only; material/section links remain unconfirmed"
+      ],
+      "count": 17,
+      "entities_sha256": "5522b017ca03458b6a31ae3faf7ab7800cca124b8c69cb3d1881766e04c0af60",
+      "checks": {
+        "input_bytes_unchanged": "passed",
+        "requested_properties": "missing",
+        "paired_reference_mesh": "passed"
+      }
+    },
+    {
+      "profile": "full",
+      "scenario": "deformed-plane",
+      "job": "b84a6948c7e5407ca7700961bc2c7501",
+      "status": "partial",
+      "receipt_sha256": "299c92efdf22be4568df93178575351bd540d917b3219afe4f40efa2c37ed754",
+      "exchange_sha256": "649e8fd84b2f25f569a8270b55f8c636d04b71bee17a5ff550ff7c79b4c93dc5",
+      "input_count": 107,
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "Paired keyword supplies sets only; material/section links remain unconfirmed"
+      ],
+      "count": 17,
+      "entities_sha256": "5522b017ca03458b6a31ae3faf7ab7800cca124b8c69cb3d1881766e04c0af60",
+      "checks": {
+        "input_bytes_unchanged": "passed",
+        "requested_properties": "missing",
+        "paired_reference_mesh": "passed"
+      }
+    },
+    {
+      "profile": "full",
+      "scenario": "reference-mismatch",
+      "job": "22ac856e37db4069835206540e7b2b00",
+      "status": "failed",
+      "receipt_sha256": "58ea741e5ae96f6b0469c2c998806dc380a445fc938714fc2e4f41f3f5377445",
+      "exchange_sha256": "32b79fc3c7e5980085ad86a5eca3fd29142801b3e9d118f331efe333f0796cfb",
+      "input_count": 0,
+      "warnings": [],
+      "error": {
+        "type": "ValueError",
+        "message": "Paired reference coordinates differ at stored precision"
+      },
+      "changed_include_sha256": "08fed9ea3b2ad7e62061f603549b9e8465f1b165bb910915b70fd006c7017199"
+    },
+    {
+      "profile": "full",
+      "scenario": "owners-mismatch",
+      "job": "3e2de10a99de4f06846b6d70f4b6fa75",
+      "status": "failed",
+      "receipt_sha256": "2e107e5b133a8a0f302f988176703ee4d6036d5041a432c8db366269af7f828f",
+      "exchange_sha256": "b87d9f88aae2144fbdb0526c8f9fed26c57648ba86be514a646e04ea02fdb6b7",
+      "input_count": 0,
+      "warnings": [],
+      "error": {
+        "type": "ValueError",
+        "message": "Paired shell connectivity or ownership differs"
+      },
+      "changed_include_sha256": "49a4918d96a238f47a351ad8fb8d3d6e3edbefd1170ee84f981964fc25faa865"
+    },
+    {
+      "profile": "full",
+      "scenario": "ordered-mismatch",
+      "job": "5d23826901c74823ac9ff6880f0c398b",
+      "status": "failed",
+      "receipt_sha256": "d6b85f1d51e3c0074494b92ccb27d8e5f673096e778acd5e5681cfef9d90e774",
+      "exchange_sha256": "b1af207cfab52a67cdd2f0d621f9106a7489df8bec6619ab683d48ff7d51467c",
+      "input_count": 0,
+      "warnings": [],
+      "error": {
+        "type": "ValueError",
+        "message": "Paired solid connectivity or ownership differs"
+      },
+      "changed_include_sha256": "62df3aee9be7db7a5131db961e21fc922be57495fdc1aadbff302b04a99e572e"
+    },
+    {
+      "profile": "full",
+      "scenario": "orientation-mismatch",
+      "job": "310307d98e4149fd92a25f55b9309243",
+      "status": "failed",
+      "receipt_sha256": "f06e7fe72b6700c58380e75d5173ff4111aec64d102431239d77db38984f55a4",
+      "exchange_sha256": "f2ed04731d627ae5ede66c0e5ccfef5ed9259da4871a24e01d7241c4ef56dc06",
+      "input_count": 0,
+      "warnings": [],
+      "error": {
+        "type": "ValueError",
+        "message": "Paired beam connectivity, orientation or ownership differs"
+      },
+      "changed_include_sha256": "34e5f983ab155400b74dee6b87748f25fc74297a411af9edac392336265be786"
+    },
+    {
+      "profile": "compact",
+      "scenario": "keyword",
+      "job": "7cde38337fd44177ac9fdbd9a774280d",
+      "status": "succeeded",
+      "receipt_sha256": "5329e06f3dc71b8058156897251d685ab3e6395a20f36ed3dd9c1e8c1be61bf9",
+      "exchange_sha256": "fb80cc5ebc6c088391cbbcc0cd8c6460969043b5df3799180b4aa40f1665f114",
+      "input_count": 4,
+      "warnings": [],
+      "count": 17,
+      "entities_sha256": "5fd28a2234354f86b72162616f1e2e44223b22af647d28a1c8cbfae905289553",
+      "checks": {
+        "input_bytes_unchanged": "passed",
+        "requested_properties": "passed"
+      }
+    },
+    {
+      "profile": "compact",
+      "scenario": "keyword-plane",
+      "job": "bd7c4bc5ceae4570bdcc02dddf2be156",
+      "status": "succeeded",
+      "receipt_sha256": "f3e3e460dd3f33b567858c29d88713674851b45337fab74bdda780a5fb943ea0",
+      "exchange_sha256": "337f042b0358cbb4b23a4d92db352d056f91b0a7417aed6edfc6a98a0c4e2514",
+      "input_count": 4,
+      "warnings": [],
+      "count": 0,
+      "entities_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "checks": {
+        "input_bytes_unchanged": "passed",
+        "requested_properties": "passed"
+      }
+    },
+    {
+      "profile": "compact",
+      "scenario": "unpaired",
+      "job": "35503224a45d4cc9a976bb166b0ce89a",
+      "status": "failed",
+      "receipt_sha256": "68011d1571c03116970f89ef22059a1512ce14ca39b7dd1171f2a30e9720c41c",
+      "exchange_sha256": "ba33708369aa9734caa59caa1443f583fe5753d4db37f229030493102dfa68bf",
+      "input_count": 0,
+      "warnings": [],
+      "error": {
+        "type": "ValueError",
+        "message": "sets requires an explicit paired keyword model"
+      }
+    },
+    {
+      "profile": "compact",
+      "scenario": "reference",
+      "job": "6736bc5419fa4b439b379ab3f95f7e08",
+      "status": "partial",
+      "receipt_sha256": "562d1b31b3590f09d8d591879deaf91badcaf03e69ac054ead4ec073f8cc3883",
+      "exchange_sha256": "ad3e48d316e3b4545f3a9a684a252571b3b896206e3ccf2b9939aaa3c1fab659",
+      "input_count": 107,
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "Paired keyword supplies sets only; material/section links remain unconfirmed"
+      ],
+      "count": 17,
+      "entities_sha256": "fb1c797d84dbfac2888311144593a3248509217741356e2c048094a39c0a0eb6",
+      "checks": {
+        "input_bytes_unchanged": "passed",
+        "requested_properties": "missing",
+        "paired_reference_mesh": "passed"
+      }
+    },
+    {
+      "profile": "compact",
+      "scenario": "reference-plane",
+      "job": "a996d6b88e634e8a8c08c3c8bb422c44",
+      "status": "partial",
+      "receipt_sha256": "e4c7c8e6cea18ce6c8efdd9828e66f2d1b1514405b671d9aa896b50dfdd03c75",
+      "exchange_sha256": "7a18074d723033e507d5ccbc2bea1a497bc82639d137efb1c60233b092e6cd94",
+      "input_count": 107,
+      "warnings": [
+        "Paired keyword supplies sets only; material/section links remain unconfirmed"
+      ],
+      "count": 0,
+      "entities_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "checks": {
+        "input_bytes_unchanged": "passed",
+        "requested_properties": "missing",
+        "paired_reference_mesh": "passed"
+      }
+    },
+    {
+      "profile": "compact",
+      "scenario": "deformed",
+      "job": "792a9e57500b461f944c66825835cdcd",
+      "status": "partial",
+      "receipt_sha256": "284818d56e78c27f7a83bb7c23f35cb3e8744760ad43514aa98da44065fc6142",
+      "exchange_sha256": "f24c6a50a8d2dbe545592112d4bd21f052648b0bb3a34de198afe9e22d2e384b",
+      "input_count": 107,
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "Paired keyword supplies sets only; material/section links remain unconfirmed"
+      ],
+      "count": 17,
+      "entities_sha256": "5522b017ca03458b6a31ae3faf7ab7800cca124b8c69cb3d1881766e04c0af60",
+      "checks": {
+        "input_bytes_unchanged": "passed",
+        "requested_properties": "missing",
+        "paired_reference_mesh": "passed"
+      }
+    },
+    {
+      "profile": "compact",
+      "scenario": "deformed-plane",
+      "job": "75a6d126ce4d47e5a32aa959d32a8093",
+      "status": "partial",
+      "receipt_sha256": "3e452401103fa98c385e77b03cf7ce6a90a1c2de6b919b62153f2f74a9b2dbaa",
+      "exchange_sha256": "1d4a80f332dc6c12750501d93110b954db08ac1a39ec5e5a7f311d888579b74c",
+      "input_count": 107,
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "Paired keyword supplies sets only; material/section links remain unconfirmed"
+      ],
+      "count": 17,
+      "entities_sha256": "5522b017ca03458b6a31ae3faf7ab7800cca124b8c69cb3d1881766e04c0af60",
+      "checks": {
+        "input_bytes_unchanged": "passed",
+        "requested_properties": "missing",
+        "paired_reference_mesh": "passed"
+      }
+    },
+    {
+      "profile": "compact",
+      "scenario": "reference-mismatch",
+      "job": "e88232706aee4a1a8fb6ae5e91820c4e",
+      "status": "failed",
+      "receipt_sha256": "ba72c625fd813cdfed052adffead9e71b826615f54b577edf023e21b03f66b5e",
+      "exchange_sha256": "c7098da3b961fa3beb39b2951435b6e27e1b129cb655c4d176ad294a4e21bd4d",
+      "input_count": 0,
+      "warnings": [],
+      "error": {
+        "type": "ValueError",
+        "message": "Paired reference coordinates differ at stored precision"
+      },
+      "changed_include_sha256": "08fed9ea3b2ad7e62061f603549b9e8465f1b165bb910915b70fd006c7017199"
+    },
+    {
+      "profile": "compact",
+      "scenario": "owners-mismatch",
+      "job": "89b36fb1f23644e7b6ef1798809cc478",
+      "status": "failed",
+      "receipt_sha256": "0733ebbc9524640a7a3c21bb6eb0b0e7cd5bb54c8e3160fda4415791f4bda567",
+      "exchange_sha256": "4ccf0d442dcf55b41aa39f235998453225b7b6db9519125aa0b7c9eaa6813e26",
+      "input_count": 0,
+      "warnings": [],
+      "error": {
+        "type": "ValueError",
+        "message": "Paired shell connectivity or ownership differs"
+      },
+      "changed_include_sha256": "49a4918d96a238f47a351ad8fb8d3d6e3edbefd1170ee84f981964fc25faa865"
+    },
+    {
+      "profile": "compact",
+      "scenario": "ordered-mismatch",
+      "job": "10df9824d1b4406a92e994d5f9f094dd",
+      "status": "failed",
+      "receipt_sha256": "5225e83c13df59fc6e496fe7d3f57dc8671cb77ca9cb66ac57a513c27726293a",
+      "exchange_sha256": "3caf7efca676ec4956cfd242f232f37392ba276ffe60159efe981da0c846d6b0",
+      "input_count": 0,
+      "warnings": [],
+      "error": {
+        "type": "ValueError",
+        "message": "Paired solid connectivity or ownership differs"
+      },
+      "changed_include_sha256": "62df3aee9be7db7a5131db961e21fc922be57495fdc1aadbff302b04a99e572e"
+    },
+    {
+      "profile": "compact",
+      "scenario": "orientation-mismatch",
+      "job": "55a61a50f148400c8abba0c692c7fab5",
+      "status": "failed",
+      "receipt_sha256": "c04f2d2620f1ff61fd6d11400c240c62ae1f8d970c30b49036a55e97257f3f0b",
+      "exchange_sha256": "742218ca2afeb793d0b892291fa238118390557c815f81de5781a7cfc223ff6f",
+      "input_count": 0,
+      "warnings": [],
+      "error": {
+        "type": "ValueError",
+        "message": "Paired beam connectivity, orientation or ownership differs"
+      },
+      "changed_include_sha256": "34e5f983ab155400b74dee6b87748f25fc74297a411af9edac392336265be786"
+    }
+  ]
+}

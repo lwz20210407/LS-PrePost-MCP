@@ -288,6 +288,37 @@ def test_g03_p09_host_capture_binds_exact_current_sources_without_done_upgrade()
     history,active=active,_source_blobs(fresh)
     assert history.keys()==active.keys()
     assert {p for p in history if history[p]!=active[p]}=={'src/ls_prepost_mcp/domain/model/quality.py'}
+    repeated=latest.with_name('recheck-62.json')
+    raw=repeated.read_bytes().replace(b'\r\n',b'\n')
+    assert hashlib.sha256(raw).hexdigest()=='9cd7e3d5de25b85b475d82e19b5d3e6f717f6e400f030dbf026050bdd8ab9c29'
+    older,fresh=fresh,read(repeated)
+    assert fresh['schema_version']==10 and fresh['historical_individual_tests_available'] is True
+    assert fresh['actual_git_revision']=='426616d8770b2c9db0ccd2f9e13104891230b436'
+    assert fresh['source_tree']=='84fa9528b71db30271b98daa337c49fe61ac10dc'
+    assert fresh['source_snapshot_sha256']=='fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7'
+    assert fresh['source_file_count']==1295
+    assert fresh['previous']==dict(
+        path=latest.relative_to(ROOT).as_posix(),actual_git_revision=older['actual_git_revision'],
+        evidence_sha256_lf=hashlib.sha256(latest.read_bytes().replace(b'\r\n',b'\n')).hexdigest(),
+        report_sha256_lf=older['report_sha256_lf'],
+    )
+    assert (ROOT/fresh['report'])==repeated.with_suffix('.md')
+    assert hashlib.sha256((ROOT/fresh['report']).read_bytes().replace(b'\r\n',b'\n')).hexdigest()==fresh['report_sha256_lf']
+    for field in ('task_ids','status','verification_level','source_before_after_equal','native_executed','solver_executed',
+                  'working_tree_dirty','test_modules_sha256_lf','driver_sha256'):
+        assert fresh[field]==older[field]
+    for suite in ('focused','sdk_absence'):
+        for field in ('cases','passed','skipped','driver_sha256'):
+            assert fresh[suite][field]==older[suite][field]
+        for field in ('log_sha256','junit_sha256','observations_sha256'):
+            assert re.fullmatch('[0-9a-f]{64}',fresh[suite][field])
+    assert fresh['sdk_absence']['observation']==older['sdk_absence']['observation']
+    assert fresh['sdk_absence']['complete_minimal_environment'] is False
+    history,active=active,_source_blobs(fresh)
+    assert history.keys()==active.keys()
+    assert {p for p in history if history[p]!=active[p]}=={
+        'src/ls_prepost_mcp/domain/model/geometry.py','src/ls_prepost_mcp/domain/model/operations.py',
+    }
     paths=list(active)
     current=subprocess.check_output(['git','hash-object','--',*paths],cwd=ROOT,text=True,timeout=30).splitlines()
     assert dict(zip(paths,current,strict=True))==active
