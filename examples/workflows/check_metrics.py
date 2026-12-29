@@ -106,12 +106,10 @@ def read_scalar(service, source, work, request, point, name, mask):
         ids = record["ids"].tolist()
         values = record["values"]
         original = np.asarray(data["values"], dtype=float)
-        # Scalar CSV uses nine significant digits. NPZ carries the full binary values.
-        exported = np.array([float(format(x, ".9g")) for x in original]) if path.suffix == ".csv" else original
         require(all(meta.get(k) == data[k] for k in keys) and meta["coordinate_system"] == "as stored"
                 and ids == data["ids"] and len(set(ids)) == len(ids) == meta["rows"] == expected
                 and all(type(k) is int and k > 0 for k in ids) and not np.isinf(values).any()
-                and np.array_equal(values, exported, equal_nan=True),
+                and np.array_equal(values, original, equal_nan=True),
                 "Scalar artifact and result disagree")
         current = dict(zip(ids, zip(record["alive"].tolist(), original.tolist(), strict=True), strict=True))
         if rows is not None:

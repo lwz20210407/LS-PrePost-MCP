@@ -89,18 +89,18 @@ class ShellComparison:
                     atol_by_batch=[group["atol"] for group in groups])
 
 
-def resolve(service, snapshot, manifest, state, time, part, layer):
+def resolve(service, snapshot, manifest, state, time, part, layer, units):
     with service._guard():
         shell = _selection(snapshot.plan.source, state, time, part)
     if shell is None:
         return None
     chosen = shell.chosen
     progress = batches.run(service, snapshot, manifest, "shell", chosen.ids, state, time, layer,
-                           "as_stored", shell=shell)
+                           units, shell=shell)
     shell.proof = shell.finish(progress["batches"])
     shell.proof.update(method="unique_six_component_match", native_layer=layer, components=list(STRESS_KEYS),
                        file_version=progress["file_version"], state=state, time=time, part_id=part,
-                       units="as_stored", selection=progress["selection"], active=len(chosen.ids),
+                       units=units, selection=progress["selection"], active=len(chosen.ids),
                        excluded=len(chosen.population) - len(chosen.ids), batch_count=progress["completed"],
                        job_ids=manifest["jobs"]["tensor_batches"])
     return shell

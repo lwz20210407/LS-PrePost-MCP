@@ -73,12 +73,14 @@ def history_ids(source, chosen):
 
 def subset_field(source, chosen, raw):
     """Limit rows before the field mask, previews, exports, extrema and native comparisons."""
+    if chosen.validity != "all" and raw["alive"] is None:
+        raise ValueError(f"Selector validity={chosen.validity} requires stored element deletion data")
     selected, info = _resolve(source, chosen, field=raw)
     where = lb._index(np.asarray(raw["ids"]), selected, raw["family"]).astype(np.intp)
     result = dict(raw, selection=info)
     for key in ("ids", "alive", "values"):
-        result[key] = np.asarray(raw[key])[where]
+        result[key] = None if raw[key] is None else np.asarray(raw[key])[where]
     if raw["quantity"] != "stress":
-        keep = inv.masked(result["alive"], raw["mask"])
+        keep = lb.field_mask(result["ids"], result["alive"], raw["mask"])
         result["extrema"] = inv.extrema(result["values"], result["ids"], keep)
     return result

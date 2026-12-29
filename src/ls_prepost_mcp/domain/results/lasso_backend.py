@@ -443,13 +443,23 @@ def _sampling(arrays, family, quantity, stored_point):
             "index": stored_point, "native_layer_equivalence": "not inferred"}
 
 
+def field_mask(ids, alive, mask):
+    """Select all rows without assigning a physical status if MDLOPT2 is unavailable."""
+    if alive is None:
+        if mask != "all":
+            raise ResultsError(f"mask={mask} requires stored element deletion data")
+        return np.ones(len(ids), dtype=bool)
+    return inv.masked(alive, mask)
+
+
 def field(path: str | Path, family: str, quantity: str, state: int = -1, mask: str = "alive",
           part_ids: list[int] | None = None, stored_point: int | None = None) -> dict:
     """Element values of one state with IDs, the alive mask and extrema (Q03/Q04).
 
     ``state`` is a 0-based index (negative counts from the end); an index outside the stored
     states is refused, never wrapped. ``part_ids`` requires a confirmed user Part-ID table;
-    title ordinals never drive the element/Part association."""
+    title ordinals never drive the element/Part association. If no deletion data is stored,
+    only mask=all is valid and the result contains alive=None."""
     if stored_point is not None and (type(stored_point) is not int or stored_point < 1):
         raise ResultsError("stored_point must be a positive 1-based integer")
     reject_adaptive_family(path)
@@ -463,19 +473,23 @@ def field(path: str | Path, family: str, quantity: str, state: int = -1, mask: s
     ids = np.asarray(arrays[FAMILIES[family][0]])
     if ids.ndim != 1 or values.shape[:2] != (times.size, ids.size):
         raise ResultsError("Field state/element axes do not match the stored user-ID registry")
+    if ids.dtype.kind not in "iu" or np.any(ids <= 0) or np.unique(ids).size != ids.size:
+        raise ResultsError(f"{family} field requires unique positive integer user IDs")
     row = np.asarray(values[state_index])
     alive_key = FAMILIES[family][1]
     deletion_data = alive_key in arrays
     if not deletion_data and mask != "all":
         raise ResultsError(f"This d3plot stores no element deletion data for {family} elements, so mask={mask} "
                            "cannot be applied (deletion status unknown); use mask=all")
-    alive = _alive(arrays[alive_key], times.size, ids.size, state=state_index) if deletion_data else np.ones(ids.size, bool)
+    alive = _alive(arrays[alive_key], times.size, ids.size, state=state_index) if deletion_data else None
     parts = None
     if part_ids is not None:
         parts = [int(p) for p in part_ids]
         keep = _part_elements(arrays, family, parts)
-        ids, row, alive = ids[keep], row[keep], alive[keep]
-    selection = inv.masked(alive, mask)
+        ids, row = ids[keep], row[keep]
+        if alive is not None:
+            alive = alive[keep]
+    selection = field_mask(ids, alive, mask)
     extrema = ({component: inv.extrema(row[:, i], ids, selection) for i, component in enumerate(STRESS)}
                if quantity == "stress" else inv.extrema(row, ids, selection))
     result = {"backend": backend(), "family": family, "quantity": quantity, "state": state_index,

@@ -138,7 +138,8 @@ class FieldMetricsTools:
         Scalar requests return full inline arrays up to 8192 rows. Larger fields return a 20-row
         preview and complete requested artifacts. With output_format=none only the preview is available.
         Both formats are independently verified before publication. Single-batch file paths are unchanged.
-        Without stored deletion data, mask alive/deleted is refused and mask all reports the deletion status unknown.
+        Without stored deletion data, validity filters are refused. With mask=all the JSON alive value is
+        null, CSV alive cells are empty and NPZ omits alive. Both formats retain binary64 precision.
         Solid integration points may be averaged before invariants; multiple shell/tshell points require
         stored_point. No arithmetic mean is described as a thickness-direction integral.
         Returns JobResult/v1 with extrema (element ID and 1-based state), formula conventions, and CSV/NPZ artifacts.
@@ -150,8 +151,8 @@ class FieldMetricsTools:
 
         fam_key = family.strip().lower() if isinstance(family, str) else ""
         norm_family = FAMILY_ALIASES.get(fam_key, fam_key)
-        if norm_family not in lb.FAMILIES:
-            raise ValueError(f"Unknown element family {family!r}; allowed: {sorted(lb.FAMILIES)}")
+        if norm_family not in ("solid", "shell", "tshell"):
+            raise ValueError(f"Unknown element family {family!r}; allowed: solid, shell, tshell")
 
         norm_mask = mask.strip().lower() if isinstance(mask, str) else ""
         if norm_mask not in ALLOWED_MASKS:
@@ -195,6 +196,8 @@ class FieldMetricsTools:
         if units is not None and not isinstance(units, str):
             raise ValueError("Units must be a string or None")
 
+        if norm_quantity == "stress" and (not units or not units.strip() or len(units) > 100):
+            raise ValueError("Six-component stress extraction requires explicit units (up to 100 characters)")
         source = self._result_source(path)
         # Both tensor/scalar metadata readers must pass exactly the same family
         # confinement, state and deletion checks before any job or native work.
@@ -211,6 +214,8 @@ class FieldMetricsTools:
         if deletion_stored is False and norm_mask != "all":
             raise ValueError(f"mask={norm_mask} needs element deletion data, but this d3plot stores none "
                              "(deletion status unknown); use mask=all")
+        if deletion_stored is False and selector is not None and selector.validity != "all":
+            raise ValueError(f"Selector validity={selector.validity} requires stored element deletion data")
         if state_count is not None and state_number > state_count:
             raise ValueError(f"State {state_number} is out of range; this d3plot has states 1..{state_count}")
         if state_count is not None and state_count == 0:
@@ -270,16 +275,24 @@ class FieldMetricsTools:
                 "min": {**min_info, "state": state_out} if min_info is not None else None,
                 "max": {**max_info, "state": state_out} if max_info is not None else None,
             }
-            alive_all = np.asarray(raw["alive"], dtype=bool).reshape(-1)
-            keep = inv.masked(alive_all, norm_mask)  # rows follow the selected mask, not just the extrema
-            element_count = int(alive_all.size)
+            alive_all = raw["alive"]
+            keep = lb.field_mask(raw["ids"], alive_all, norm_mask)
+            element_count = len(raw["ids"])
             mask_policy = {"mode": norm_mask, "rule": inv.MASKS[norm_mask], "elements": element_count,
                            "rows": int(keep.sum()), "excluded": int(element_count - keep.sum()),
                            "deletion_status": "stored" if raw.get("deletion_data", True) else
                            "unknown: the d3plot stores no element deletion data"}
             raw = {**raw, "state": state_out, "extrema": extrema, "mask_policy": mask_policy,
-                   "ids": np.asarray(raw["ids"]).reshape(-1)[keep],
-                   "values": np.asarray(raw["values"], dtype=float).reshape(-1)[keep], "alive": alive_all[keep]}
+                   "state_index_base": 1, "components": [norm_quantity], "coordinate_system": "as stored",
+                   "native_comparison": None, "ids": np.asarray(raw["ids"]).reshape(-1)[keep],
+                   "values": np.asarray(raw["values"], dtype=float).reshape(-1)[keep],
+                   "alive": None if alive_all is None else alive_all[keep]}
+            # Only undefined hydrostatic triaxiality/Lode results may carry NaN.
+            allows_nan = norm_quantity in ("triaxiality", "lode_parameter", "lode_angle_rad", "lode_angle_parameter")
+            invalid = np.isinf(raw["values"]) if allows_nan else ~np.isfinite(raw["values"])
+            if invalid.any():
+                uid = raw["ids"][np.flatnonzero(invalid)[0]]
+                raise ValueError(f"Nonfinite {norm_quantity} at user ID {uid} in state {state_out}")
 
             declared_units = units if (units and units.strip()) else "model units, not converted (unit system not declared)"
 
@@ -290,7 +303,7 @@ class FieldMetricsTools:
             limit = None if mask_policy["rows"] <= SCALAR_INLINE_ROWS else 20
             values = {
                 "ids": [int(i) for i in raw["ids"][:limit]],
-                "values": [float(v) if math.isfinite(v) else "nan" for v in raw["values"][:limit]],
+                "values": ["nan" if math.isnan(v) else float(v) for v in raw["values"][:limit]],
                 "alive": raw["alive"][:limit].tolist() if mask_policy["deletion_status"] == "stored" else None,
             }
             formula = inv.definition(norm_quantity)
@@ -301,6 +314,10 @@ class FieldMetricsTools:
                 "quantity": norm_quantity,
                 "state": state_out,
                 "state_count": state_count,
+                "state_index_base": raw["state_index_base"],
+                "coordinate_system": raw["coordinate_system"],
+                "components": raw["components"],
+                "native_comparison": raw["native_comparison"],
                 "time": state_time,
                 "units": declared_units,
                 "mask": norm_mask,

@@ -17,15 +17,10 @@ from .domain.results import export
 
 def _check(path, raw, units):
     decoded = export.read_field(path)
-    expected = raw["values"]
-    if path.suffix == ".csv" and not raw.get("components"):
-        # The scalar CSV format records nine significant digits. Check those exact
-        # decimal values, with no tolerance for a change in the last stored digit.
-        expected = np.fromiter((float(format(v, ".9g")) for v in expected), dtype=float, count=len(expected))
     metadata = json.loads(json.dumps(export._meta(raw, units), default=str))
     if not (
         np.array_equal(decoded["ids"], raw["ids"])
-        and np.array_equal(decoded["values"], expected, equal_nan=True)
+        and np.array_equal(decoded["values"], raw["values"], equal_nan=True)
         and np.array_equal(decoded["alive"], raw["alive"])
         and decoded["meta"] == metadata
     ):
