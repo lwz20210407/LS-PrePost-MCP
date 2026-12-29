@@ -1,4 +1,4 @@
-"""Check the retained 4.13 and 4.14 receipts against both the Q12 baseline and scoped implementation."""
+"""Check retained receipts from five LS-PrePost versions against both the Q12 baseline and scoped implementation."""
 
 import json
 
@@ -164,6 +164,26 @@ def test_q12_jobs_bind_current_code_and_all_known_owners():
     assert len(ids) == 48
     assert sum(row["native"]["sample_count"] for run in (measured, measured_410) for row in run["runs"]) == 158286
     assert sum(row["series"]["part_rows"] for run in (measured, measured_410) for row in run["runs"]) == 24864
+    path72 = path.with_name("binary-d72.json")
+    assert digest(path72) == "d32921f6c4c82c066065c4bb54e4f6ad22593d772b6efb2b23c3c9302178b5cc"
+    recent = json.loads(path72.read_bytes())
+    assert recent["head"] == "2d5d432e0bab94fb94d7b771a25aef5d08738874"
+    assert recent["tree"] == "256242729c50f184b4c1bdc64b631ebfb2a61b85"
+    assert recent["snapshot"] == "d80d00a2951fc179ad88442faa4878a2594b1b4d1c5c97dd47a239badc6c11d5"
+    assert recent["plan_sha256"] == "0f17dd4dea7200ab53930158e8ee70d73e87233ba9d53aac1e779129c57f8e94"
+    assert recent["audit_sha256"] == "822d398c0d6da1163adf52e5e2f9ea26731aa994ff55f95147b3843157ba4634"
+    assert recent.keys() == measured.keys()
+    assert recent["task"] == "Q12" and recent["sources"] == measured["sources"]
+    assert recent["previous_sha256_lf"] == {
+        current_path.name: digest(current_path), oldest_path.name: digest(oldest_path),
+    }
+    modules = recent["modules_sha256_lf"]
+    assert modules.keys() == live.keys()
+    assert {name for name in modules if modules[name] != live[name]} == {
+        "energy_tools.py", "domain/results/energy.py", "domain/results/energy_readers.py",
+    }
+    _assert_five_version_replay(path, measured, recent, ids)
+    live = modules
     for name, checksum in live.items():
         assert digest(ROOT / "src/ls_prepost_mcp" / name) == checksum, name
     runs = replay["runs"]
@@ -186,6 +206,55 @@ def test_q12_jobs_bind_current_code_and_all_known_owners():
     assert set(bolt["sha256"]) == {"binout0000", "binout0004", "binout0005", "binout0007"}
     assert bolt["requested_file"] == "binout0004" and set(bolt["shard_owners"].values()) == {"binout0000"}
     assert set(DATA["sources"]["heart"]["sha256"]) == {"binout"}
+
+
+def _assert_five_version_replay(path, previous, current, ids):
+    builds = path.with_name("direct-d68.json")
+    assert digest(builds) == "fdf3dcdc87d148179ac6dc11f00c2b522470cc9782dee180c628d052757e3dd6"
+    archive = json.loads(builds.read_bytes())
+    for name in ("energy_tools.py", "domain/results/energy.py", "domain/results/energy_readers.py"):
+        assert previous["modules_sha256_lf"][name] == archive["modules_sha256_lf"]["src/ls_prepost_mcp/" + name]
+    versions = {f"4.{minor}.0.1" for minor in range(10, 15)}
+    expected = {(v, profile, case) for v in versions for profile in ("full", "compact") for case in ("heart", "bolt")}
+    rows = current["runs"]
+    assert len(rows) == 20
+    assert {(r["native"]["file_version"], r["profile"], r["case"]) for r in rows} == expected
+    assert sum(r["native"]["sample_count"] for r in rows) == 527620
+    assert sum(r["series"]["part_rows"] for r in rows) == 82880
+    earlier = {(r["case"], r["profile"]): r for r in previous["runs"]}
+    fresh_ids = set()
+    for row in rows:
+        version = row["native"]["file_version"]
+        build = [r for r in archive["runs"] if r["version"] == version]
+        assert len(build) == 3
+        old = earlier[row["case"], row["profile"]]
+        assert old.keys() == row.keys()
+        for name in row.keys() - {"job", "native", "audit", "artifacts"}:
+            assert old[name] == row[name], name
+        for group, ignored in (
+            ("native", {"jobs", "file_version", "executable_sha256"}),
+            ("audit", {"pid", "echo_sha256", "source_config_sha256"}),
+            ("artifacts", {"summary.json"}),
+        ):
+            assert old[group].keys() == row[group].keys()
+            assert all(old[group][key] == row[group][key] for key in row[group].keys() - ignored)
+        before, = old["native"]["jobs"]
+        child, = row["native"]["jobs"]
+        assert before.keys() == child.keys()
+        for key in child.keys() - {"job_id", "script_sha256", "executable_sha256"}:
+            assert before[key] == child[key], key
+        assert before["script_sha256"].keys() == child["script_sha256"].keys()
+        assert before["script_sha256"]["commands.cfile"] == child["script_sha256"]["commands.cfile"]
+        assert before["script_sha256"]["energy.scl"] != child["script_sha256"]["energy.scl"]
+        assert row["audit"]["only_staged_paths_differ"] is True
+        assert row["audit"]["pid"] > 0 and len(row["audit"]["echo_sha256"]) == 64
+        assert row["native"]["executable_sha256"] == child["executable_sha256"]
+        assert {r["exe_sha256"] for r in build} == {child["executable_sha256"]}
+        assert {r["source_config_sha256"] for r in build} == {row["audit"]["source_config_sha256"]}
+        fresh_ids.update((row["job"], child["job_id"]))
+    assert len(fresh_ids) == 40 and len(ids | fresh_ids) == 88
+    assert len({r["audit"]["echo_sha256"] for r in rows}) == 20
+    assert len({r["native"]["jobs"][0]["script_sha256"]["energy.scl"] for r in rows}) == 20
 
 
 def test_guarded_replays_use_new_jobs_and_preserve_every_historical_curve_and_bound():

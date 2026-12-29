@@ -1,0 +1,3040 @@
+{
+  "audit_sha256": "822d398c0d6da1163adf52e5e2f9ea26731aa994ff55f95147b3843157ba4634",
+  "head": "2d5d432e0bab94fb94d7b771a25aef5d08738874",
+  "modules_sha256_lf": {
+    "domain/results/energy.py": "33f8afbdfec9fcacf716484327fe6fd84b33803fca6f6f5121bb8fbfd9303803",
+    "domain/results/energy_readers.py": "19b44033320b16c0619cdd2f4e996d09c7761f671ea17ad0c3bc87d8aa721dde",
+    "domain/results/mpp_shards.py": "ca6189e5f50490d0f2aa570401f394eda04450dc15747ce8db33c2edbb15031c",
+    "energy_tools.py": "aced8022cce584c70b31d29ce66b079293f6eb5e0f25e5f47a6ab7c737ee19ad",
+    "native_binout_scl.py": "4c27ee9abe0da211c53432628e61c6a873e886ac94f2c201ba941dda233a1d2d",
+    "native_energy.py": "567a2940c61e0280c72574397e08ffec3ef3fa42739d1609af01f1621289c7e1",
+    "native_energy_scl.py": "f896e8e22c46d37d936879fe1794639e1ef6802c64361ad383e00132cdf135de",
+    "native_results.py": "9f13bca80de15c917f2ac99d4da11f6c6c06c5f979558307bc4c38709f707b0c"
+  },
+  "plan_sha256": "0f17dd4dea7200ab53930158e8ee70d73e87233ba9d53aac1e779129c57f8e94",
+  "previous_sha256_lf": {
+    "binary-d68.json": "0008e249c18d85cd8d13b2feb757e8318cebe32d54ac64db4bfa65882436e339",
+    "binary410-d68.json": "c42a7c4a93009b4a00825f441c562db3d1d4911fc7808fa270411fc3ef05d94b"
+  },
+  "runs": [
+    {
+      "artifacts": {
+        "energy_balance.csv": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "part_energy.csv": "6f12f3ac6936b371ca550291ae9e08da4985128f10ad200970a1b51347f2f5a1",
+        "summary.json": "e45e63c07249c7d9318da67db4c141ba087d650f9716f3fedff81b4b5db0b627"
+      },
+      "audit": {
+        "echo_sha256": "5a575228e982da96caecb00ba50efd5b5f78479b73405e6f87e3f87bbe17e9f4",
+        "graphics": false,
+        "guarded_reads": 16,
+        "only_staged_paths_differ": true,
+        "pid": 6280,
+        "previous_script_sha256": "23048126a154b5ad43ae124a5df85f86d69db335cac8755fb41c97af5f9361b0",
+        "returncode": 0,
+        "source_config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272"
+      },
+      "case": "heart",
+      "exact_f32_after_conversion": true,
+      "job": "62d58fa6abfd47d49542cec211cefced",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 3.7859956592001254e-06,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "internal_energy": 3.045704090709478e-05,
+          "kinetic_energy": 5.7863729141516274e-08,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 3.747120231878398e-06,
+          "total_energy": 3.0495733085444954e-05
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "internal_energy": 3.0210447221179493e-05,
+          "kinetic_energy": 5.9008061326082384e-08
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 1610,
+            "states": 161,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "samples": 5152,
+            "states": 161,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+        "file_version": "4.10.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "b471b8a0e9ab25e473033431648c82b274677517fcf174710ed31ddd73238403",
+            "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+            "input_sha256": "e13cd17038c44532f6e48e51078d0724db38ef0476a63ad6ffc0f96e4d559595",
+            "job_id": "01fea8db4c4e401eaa77d85fd57f111c",
+            "max_abs_error": 3.0495733085444954e-05,
+            "max_time_error": 0.0,
+            "samples": 6762,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "3bcce46a60fa3c9ab8cb6e034467602c108bb898c11d45887991e8728914101f"
+            },
+            "series": 42,
+            "shard": "binout"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 6762,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 42,
+        "shard_owners": {
+          "glstat": "binout",
+          "matsum": "binout"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "series": {
+        "defined": 161,
+        "maximum": 0.0,
+        "missing": {
+          "absent": 0,
+          "floor": 0,
+          "zero": 0
+        },
+        "new_sha256": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "nonzero": 0,
+        "part_rows": 1288,
+        "prior_columns_sha256": "5297783f2eb9bac2eadd22197be7ae12010a5f054ed480edf5c914384ed555ee"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "part_energy.csv": "6f12f3ac6936b371ca550291ae9e08da4985128f10ad200970a1b51347f2f5a1",
+        "summary.json": "40a33614be00116a234a783efb141bf5ec6e67724e8bfdbf0625a0455064e381"
+      },
+      "audit": {
+        "echo_sha256": "16a741d873634f6c609aaaef0a0b21e3ada23dbbcbca7aabd08046cc4eacb88a",
+        "graphics": false,
+        "guarded_reads": 16,
+        "only_staged_paths_differ": true,
+        "pid": 26040,
+        "previous_script_sha256": "aea12885929ca2f6335da293a18000bbf0b94449e65e74572deb7c32327cf528",
+        "returncode": 0,
+        "source_config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272"
+      },
+      "case": "heart",
+      "exact_f32_after_conversion": true,
+      "job": "0860b7ddb29d4ff994c91fbe5cbdc660",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 3.7859956592001254e-06,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "internal_energy": 3.045704090709478e-05,
+          "kinetic_energy": 5.7863729141516274e-08,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 3.747120231878398e-06,
+          "total_energy": 3.0495733085444954e-05
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "internal_energy": 3.0210447221179493e-05,
+          "kinetic_energy": 5.9008061326082384e-08
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 1610,
+            "states": 161,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "samples": 5152,
+            "states": 161,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+        "file_version": "4.10.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "b471b8a0e9ab25e473033431648c82b274677517fcf174710ed31ddd73238403",
+            "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+            "input_sha256": "e13cd17038c44532f6e48e51078d0724db38ef0476a63ad6ffc0f96e4d559595",
+            "job_id": "31b42f42950d4448a9bb9c8618e1a2da",
+            "max_abs_error": 3.0495733085444954e-05,
+            "max_time_error": 0.0,
+            "samples": 6762,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "b5f9b6cff0ea8ee262997000299f0ffbd1087369fd2102ac0730355c7f328eb6"
+            },
+            "series": 42,
+            "shard": "binout"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 6762,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 42,
+        "shard_owners": {
+          "glstat": "binout",
+          "matsum": "binout"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "compact",
+      "series": {
+        "defined": 161,
+        "maximum": 0.0,
+        "missing": {
+          "absent": 0,
+          "floor": 0,
+          "zero": 0
+        },
+        "new_sha256": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "nonzero": 0,
+        "part_rows": 1288,
+        "prior_columns_sha256": "5297783f2eb9bac2eadd22197be7ae12010a5f054ed480edf5c914384ed555ee"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "part_energy.csv": "6f12f3ac6936b371ca550291ae9e08da4985128f10ad200970a1b51347f2f5a1",
+        "summary.json": "5eb7aab88e3a2a5776f3ec57d57a7618ac38ce2efb5a0ad0e2a4495859db854e"
+      },
+      "audit": {
+        "echo_sha256": "fec23f60ea80a565fb6cff4d6a7da5860316475f94a39b29b9f7b1ff017ad142",
+        "graphics": false,
+        "guarded_reads": 16,
+        "only_staged_paths_differ": true,
+        "pid": 22492,
+        "previous_script_sha256": "23048126a154b5ad43ae124a5df85f86d69db335cac8755fb41c97af5f9361b0",
+        "returncode": 0,
+        "source_config_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95"
+      },
+      "case": "heart",
+      "exact_f32_after_conversion": true,
+      "job": "09c2243b527747a49c3b5cebefc40e8f",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 3.7859956592001254e-06,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "internal_energy": 3.045704090709478e-05,
+          "kinetic_energy": 5.7863729141516274e-08,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 3.747120231878398e-06,
+          "total_energy": 3.0495733085444954e-05
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "internal_energy": 3.0210447221179493e-05,
+          "kinetic_energy": 5.9008061326082384e-08
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 1610,
+            "states": 161,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "samples": 5152,
+            "states": 161,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+        "file_version": "4.11.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "b471b8a0e9ab25e473033431648c82b274677517fcf174710ed31ddd73238403",
+            "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+            "input_sha256": "e13cd17038c44532f6e48e51078d0724db38ef0476a63ad6ffc0f96e4d559595",
+            "job_id": "bf59e1950a1e444b97a2ca9c4223d19e",
+            "max_abs_error": 3.0495733085444954e-05,
+            "max_time_error": 0.0,
+            "samples": 6762,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "9ffef2b37330cc216c17237099aaa242cd8ef375befd72645b890b03b530263f"
+            },
+            "series": 42,
+            "shard": "binout"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 6762,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 42,
+        "shard_owners": {
+          "glstat": "binout",
+          "matsum": "binout"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "series": {
+        "defined": 161,
+        "maximum": 0.0,
+        "missing": {
+          "absent": 0,
+          "floor": 0,
+          "zero": 0
+        },
+        "new_sha256": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "nonzero": 0,
+        "part_rows": 1288,
+        "prior_columns_sha256": "5297783f2eb9bac2eadd22197be7ae12010a5f054ed480edf5c914384ed555ee"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "part_energy.csv": "6f12f3ac6936b371ca550291ae9e08da4985128f10ad200970a1b51347f2f5a1",
+        "summary.json": "b2ef5b81c9e97437d04df0eb306e99c9926732cd13bab18f5db7f7df85269e64"
+      },
+      "audit": {
+        "echo_sha256": "6af7eb09a2d2b934c849437f8b0925e96ce8eb9156f6057d3de5215c74e19b11",
+        "graphics": false,
+        "guarded_reads": 16,
+        "only_staged_paths_differ": true,
+        "pid": 10144,
+        "previous_script_sha256": "aea12885929ca2f6335da293a18000bbf0b94449e65e74572deb7c32327cf528",
+        "returncode": 0,
+        "source_config_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95"
+      },
+      "case": "heart",
+      "exact_f32_after_conversion": true,
+      "job": "8e0bab23ee4b4a459f742781368f290a",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 3.7859956592001254e-06,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "internal_energy": 3.045704090709478e-05,
+          "kinetic_energy": 5.7863729141516274e-08,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 3.747120231878398e-06,
+          "total_energy": 3.0495733085444954e-05
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "internal_energy": 3.0210447221179493e-05,
+          "kinetic_energy": 5.9008061326082384e-08
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 1610,
+            "states": 161,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "samples": 5152,
+            "states": 161,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+        "file_version": "4.11.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "b471b8a0e9ab25e473033431648c82b274677517fcf174710ed31ddd73238403",
+            "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+            "input_sha256": "e13cd17038c44532f6e48e51078d0724db38ef0476a63ad6ffc0f96e4d559595",
+            "job_id": "a4ab54edf79744da9ca789605e59b1fd",
+            "max_abs_error": 3.0495733085444954e-05,
+            "max_time_error": 0.0,
+            "samples": 6762,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "db829a60033970fc8dc5ac0ee5801d03765899fde1786a26686ca16ad0863508"
+            },
+            "series": 42,
+            "shard": "binout"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 6762,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 42,
+        "shard_owners": {
+          "glstat": "binout",
+          "matsum": "binout"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "compact",
+      "series": {
+        "defined": 161,
+        "maximum": 0.0,
+        "missing": {
+          "absent": 0,
+          "floor": 0,
+          "zero": 0
+        },
+        "new_sha256": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "nonzero": 0,
+        "part_rows": 1288,
+        "prior_columns_sha256": "5297783f2eb9bac2eadd22197be7ae12010a5f054ed480edf5c914384ed555ee"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "part_energy.csv": "6f12f3ac6936b371ca550291ae9e08da4985128f10ad200970a1b51347f2f5a1",
+        "summary.json": "6cb5a7b31e6d7c0be18769664476a96095e0f13e39af7b26cb41529911b1ce4a"
+      },
+      "audit": {
+        "echo_sha256": "0ce6cc7925d28a6ac08fee508c2589dacdc9ed8e6ab571830dda9e32406a77aa",
+        "graphics": false,
+        "guarded_reads": 16,
+        "only_staged_paths_differ": true,
+        "pid": 9272,
+        "previous_script_sha256": "23048126a154b5ad43ae124a5df85f86d69db335cac8755fb41c97af5f9361b0",
+        "returncode": 0,
+        "source_config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b"
+      },
+      "case": "heart",
+      "exact_f32_after_conversion": true,
+      "job": "78f0504b3db741baba7205d70e09f0fb",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 3.7859956592001254e-06,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "internal_energy": 3.045704090709478e-05,
+          "kinetic_energy": 5.7863729141516274e-08,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 3.747120231878398e-06,
+          "total_energy": 3.0495733085444954e-05
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "internal_energy": 3.0210447221179493e-05,
+          "kinetic_energy": 5.9008061326082384e-08
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 1610,
+            "states": 161,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "samples": 5152,
+            "states": 161,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+        "file_version": "4.12.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "b471b8a0e9ab25e473033431648c82b274677517fcf174710ed31ddd73238403",
+            "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+            "input_sha256": "e13cd17038c44532f6e48e51078d0724db38ef0476a63ad6ffc0f96e4d559595",
+            "job_id": "41b4763ef82b424abe339d377ee81d95",
+            "max_abs_error": 3.0495733085444954e-05,
+            "max_time_error": 0.0,
+            "samples": 6762,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "8071ff1207cdda95f626028b6ab809a0fd3fc76502bf91cf9b331b3334fa0662"
+            },
+            "series": 42,
+            "shard": "binout"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 6762,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 42,
+        "shard_owners": {
+          "glstat": "binout",
+          "matsum": "binout"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "series": {
+        "defined": 161,
+        "maximum": 0.0,
+        "missing": {
+          "absent": 0,
+          "floor": 0,
+          "zero": 0
+        },
+        "new_sha256": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "nonzero": 0,
+        "part_rows": 1288,
+        "prior_columns_sha256": "5297783f2eb9bac2eadd22197be7ae12010a5f054ed480edf5c914384ed555ee"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "part_energy.csv": "6f12f3ac6936b371ca550291ae9e08da4985128f10ad200970a1b51347f2f5a1",
+        "summary.json": "9bbca2e546a73abbff84bbcfb1d485fce2298aa028559747015fdfbd99bbe317"
+      },
+      "audit": {
+        "echo_sha256": "82d56a2f5eb20f578b5e7f5f6fa0f2418d4d44e6dbf1a957be73a5deb93fe0fc",
+        "graphics": false,
+        "guarded_reads": 16,
+        "only_staged_paths_differ": true,
+        "pid": 31608,
+        "previous_script_sha256": "aea12885929ca2f6335da293a18000bbf0b94449e65e74572deb7c32327cf528",
+        "returncode": 0,
+        "source_config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b"
+      },
+      "case": "heart",
+      "exact_f32_after_conversion": true,
+      "job": "c8bdf8e09da94ba1aef7179a1a486bdc",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 3.7859956592001254e-06,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "internal_energy": 3.045704090709478e-05,
+          "kinetic_energy": 5.7863729141516274e-08,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 3.747120231878398e-06,
+          "total_energy": 3.0495733085444954e-05
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "internal_energy": 3.0210447221179493e-05,
+          "kinetic_energy": 5.9008061326082384e-08
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 1610,
+            "states": 161,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "samples": 5152,
+            "states": 161,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+        "file_version": "4.12.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "b471b8a0e9ab25e473033431648c82b274677517fcf174710ed31ddd73238403",
+            "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+            "input_sha256": "e13cd17038c44532f6e48e51078d0724db38ef0476a63ad6ffc0f96e4d559595",
+            "job_id": "087322b1479f461087967e0a095d6a59",
+            "max_abs_error": 3.0495733085444954e-05,
+            "max_time_error": 0.0,
+            "samples": 6762,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "8e734f5ee3d216e37b950d518bf83a6472ea7ea3a46646fb299aa58883c9de10"
+            },
+            "series": 42,
+            "shard": "binout"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 6762,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 42,
+        "shard_owners": {
+          "glstat": "binout",
+          "matsum": "binout"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "compact",
+      "series": {
+        "defined": 161,
+        "maximum": 0.0,
+        "missing": {
+          "absent": 0,
+          "floor": 0,
+          "zero": 0
+        },
+        "new_sha256": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "nonzero": 0,
+        "part_rows": 1288,
+        "prior_columns_sha256": "5297783f2eb9bac2eadd22197be7ae12010a5f054ed480edf5c914384ed555ee"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "part_energy.csv": "6f12f3ac6936b371ca550291ae9e08da4985128f10ad200970a1b51347f2f5a1",
+        "summary.json": "9d38a42a75528c509f40079163a2d650ee06ec80198bd3e595008ae02088453a"
+      },
+      "audit": {
+        "echo_sha256": "0a1f1af024d97ce8b6f1e8dec1cd60fe52406b4d20832c2ee8f486d5ba3120a2",
+        "graphics": false,
+        "guarded_reads": 16,
+        "only_staged_paths_differ": true,
+        "pid": 29020,
+        "previous_script_sha256": "23048126a154b5ad43ae124a5df85f86d69db335cac8755fb41c97af5f9361b0",
+        "returncode": 0,
+        "source_config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d"
+      },
+      "case": "heart",
+      "exact_f32_after_conversion": true,
+      "job": "d77cb6e5f52d4521ad1a370cd74632c3",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 3.7859956592001254e-06,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "internal_energy": 3.045704090709478e-05,
+          "kinetic_energy": 5.7863729141516274e-08,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 3.747120231878398e-06,
+          "total_energy": 3.0495733085444954e-05
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "internal_energy": 3.0210447221179493e-05,
+          "kinetic_energy": 5.9008061326082384e-08
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 1610,
+            "states": 161,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "samples": 5152,
+            "states": 161,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+        "file_version": "4.13.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "b471b8a0e9ab25e473033431648c82b274677517fcf174710ed31ddd73238403",
+            "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+            "input_sha256": "e13cd17038c44532f6e48e51078d0724db38ef0476a63ad6ffc0f96e4d559595",
+            "job_id": "08e8769a361c4262892ffe186a0ab08b",
+            "max_abs_error": 3.0495733085444954e-05,
+            "max_time_error": 0.0,
+            "samples": 6762,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "9138c22b871ef7d0a162d432fee28f918d53fd8c0c31efdc6c956351a13ea1ee"
+            },
+            "series": 42,
+            "shard": "binout"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 6762,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 42,
+        "shard_owners": {
+          "glstat": "binout",
+          "matsum": "binout"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "series": {
+        "defined": 161,
+        "maximum": 0.0,
+        "missing": {
+          "absent": 0,
+          "floor": 0,
+          "zero": 0
+        },
+        "new_sha256": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "nonzero": 0,
+        "part_rows": 1288,
+        "prior_columns_sha256": "5297783f2eb9bac2eadd22197be7ae12010a5f054ed480edf5c914384ed555ee"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "part_energy.csv": "6f12f3ac6936b371ca550291ae9e08da4985128f10ad200970a1b51347f2f5a1",
+        "summary.json": "3b604921c6aec618b94373a5cc153868be58cc755b17626b3296918f48d76c34"
+      },
+      "audit": {
+        "echo_sha256": "5b1d36161e8b3b46ec5dec4e5a31a20766f86619d1e97166804da311f9173722",
+        "graphics": false,
+        "guarded_reads": 16,
+        "only_staged_paths_differ": true,
+        "pid": 8952,
+        "previous_script_sha256": "aea12885929ca2f6335da293a18000bbf0b94449e65e74572deb7c32327cf528",
+        "returncode": 0,
+        "source_config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d"
+      },
+      "case": "heart",
+      "exact_f32_after_conversion": true,
+      "job": "3117b5564b14420baaba6caaeebc0c57",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 3.7859956592001254e-06,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "internal_energy": 3.045704090709478e-05,
+          "kinetic_energy": 5.7863729141516274e-08,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 3.747120231878398e-06,
+          "total_energy": 3.0495733085444954e-05
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "internal_energy": 3.0210447221179493e-05,
+          "kinetic_energy": 5.9008061326082384e-08
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 1610,
+            "states": 161,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "samples": 5152,
+            "states": 161,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+        "file_version": "4.13.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "b471b8a0e9ab25e473033431648c82b274677517fcf174710ed31ddd73238403",
+            "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+            "input_sha256": "e13cd17038c44532f6e48e51078d0724db38ef0476a63ad6ffc0f96e4d559595",
+            "job_id": "1aca2b9fbcf444bda49f5b2bb775f8ae",
+            "max_abs_error": 3.0495733085444954e-05,
+            "max_time_error": 0.0,
+            "samples": 6762,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "2c047c8c21833b0f22c796aa73c295e55e6d29f503c6fb5971b053b487f17849"
+            },
+            "series": 42,
+            "shard": "binout"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 6762,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 42,
+        "shard_owners": {
+          "glstat": "binout",
+          "matsum": "binout"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "compact",
+      "series": {
+        "defined": 161,
+        "maximum": 0.0,
+        "missing": {
+          "absent": 0,
+          "floor": 0,
+          "zero": 0
+        },
+        "new_sha256": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "nonzero": 0,
+        "part_rows": 1288,
+        "prior_columns_sha256": "5297783f2eb9bac2eadd22197be7ae12010a5f054ed480edf5c914384ed555ee"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "part_energy.csv": "6f12f3ac6936b371ca550291ae9e08da4985128f10ad200970a1b51347f2f5a1",
+        "summary.json": "ff7337788ccc5b12e80de655063fb08cebfe10372c60240d67c5ba8adf5a9afb"
+      },
+      "audit": {
+        "echo_sha256": "2cd5653df869152139956b3b724a154963765d29b66986f7cca7722c810b185d",
+        "graphics": false,
+        "guarded_reads": 16,
+        "only_staged_paths_differ": true,
+        "pid": 27772,
+        "previous_script_sha256": "23048126a154b5ad43ae124a5df85f86d69db335cac8755fb41c97af5f9361b0",
+        "returncode": 0,
+        "source_config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235"
+      },
+      "case": "heart",
+      "exact_f32_after_conversion": true,
+      "job": "eb9adf0c528b475ca4bf135867f33ca3",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 3.7859956592001254e-06,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "internal_energy": 3.045704090709478e-05,
+          "kinetic_energy": 5.7863729141516274e-08,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 3.747120231878398e-06,
+          "total_energy": 3.0495733085444954e-05
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "internal_energy": 3.0210447221179493e-05,
+          "kinetic_energy": 5.9008061326082384e-08
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 1610,
+            "states": 161,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "samples": 5152,
+            "states": 161,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+        "file_version": "4.14.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "b471b8a0e9ab25e473033431648c82b274677517fcf174710ed31ddd73238403",
+            "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+            "input_sha256": "e13cd17038c44532f6e48e51078d0724db38ef0476a63ad6ffc0f96e4d559595",
+            "job_id": "a10285fbfa05467e84860120eb506e13",
+            "max_abs_error": 3.0495733085444954e-05,
+            "max_time_error": 0.0,
+            "samples": 6762,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "30cc61b03788bafb47b5023338542af4198095cefa37891a965b95894b269c51"
+            },
+            "series": 42,
+            "shard": "binout"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 6762,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 42,
+        "shard_owners": {
+          "glstat": "binout",
+          "matsum": "binout"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "series": {
+        "defined": 161,
+        "maximum": 0.0,
+        "missing": {
+          "absent": 0,
+          "floor": 0,
+          "zero": 0
+        },
+        "new_sha256": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "nonzero": 0,
+        "part_rows": 1288,
+        "prior_columns_sha256": "5297783f2eb9bac2eadd22197be7ae12010a5f054ed480edf5c914384ed555ee"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "part_energy.csv": "6f12f3ac6936b371ca550291ae9e08da4985128f10ad200970a1b51347f2f5a1",
+        "summary.json": "752a4c03728d392b04bd888eb889ccd208ec405680181e02da021a24e5ca4def"
+      },
+      "audit": {
+        "echo_sha256": "70034e3b3f89f2c15f8695464631a5b68a8b31505d6e88d8fa0be7f251fc1097",
+        "graphics": false,
+        "guarded_reads": 16,
+        "only_staged_paths_differ": true,
+        "pid": 35560,
+        "previous_script_sha256": "aea12885929ca2f6335da293a18000bbf0b94449e65e74572deb7c32327cf528",
+        "returncode": 0,
+        "source_config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235"
+      },
+      "case": "heart",
+      "exact_f32_after_conversion": true,
+      "job": "0336c7026197415a8e2686626e6586f7",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 3.7859956592001254e-06,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "internal_energy": 3.045704090709478e-05,
+          "kinetic_energy": 5.7863729141516274e-08,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 3.747120231878398e-06,
+          "total_energy": 3.0495733085444954e-05
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "internal_energy": 3.0210447221179493e-05,
+          "kinetic_energy": 5.9008061326082384e-08
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 1610,
+            "states": 161,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "samples": 5152,
+            "states": 161,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+        "file_version": "4.14.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "b471b8a0e9ab25e473033431648c82b274677517fcf174710ed31ddd73238403",
+            "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+            "input_sha256": "e13cd17038c44532f6e48e51078d0724db38ef0476a63ad6ffc0f96e4d559595",
+            "job_id": "e4e1bdee03724236b52a79dc2542da26",
+            "max_abs_error": 3.0495733085444954e-05,
+            "max_time_error": 0.0,
+            "samples": 6762,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "de76d81261bb7d5b8c193b63dcf5133fe4d8529ecc1927aa2c3fcfe015a03228"
+            },
+            "series": 42,
+            "shard": "binout"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 6762,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 42,
+        "shard_owners": {
+          "glstat": "binout",
+          "matsum": "binout"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "compact",
+      "series": {
+        "defined": 161,
+        "maximum": 0.0,
+        "missing": {
+          "absent": 0,
+          "floor": 0,
+          "zero": 0
+        },
+        "new_sha256": "06ad62c72e01d21f5281b1e146fda6f0c9a73e4c3c3905e782c9905253be6795",
+        "nonzero": 0,
+        "part_rows": 1288,
+        "prior_columns_sha256": "5297783f2eb9bac2eadd22197be7ae12010a5f054ed480edf5c914384ed555ee"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "part_energy.csv": "89ee1d5ac4fe7cfeaf1bb57f8cd5aa48e5e37d5090cbae1c9066b9c01436d0b3",
+        "summary.json": "456e109e027fae0b9a28f7613f96ff59a669ff3ac19d1b6dbbce2676db5bada1"
+      },
+      "audit": {
+        "echo_sha256": "6610ae234e596c46da03a79682f0d5a2ac4486c7a0d494770b7f1a746c4bf94f",
+        "graphics": false,
+        "guarded_reads": 18,
+        "only_staged_paths_differ": true,
+        "pid": 13444,
+        "previous_script_sha256": "6514502fac4e6ca8024bc341a145f707fdfb49c97e84c771001ed70283de9930",
+        "returncode": 0,
+        "source_config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272"
+      },
+      "case": "bolt",
+      "exact_f32_after_conversion": true,
+      "job": "b2cc191b159d4632a3de9c21022de74b",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 0.0,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 0.0,
+          "total_energy": 0.0
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "hourglass_energy",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 11000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "hourglass_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              10,
+              20,
+              100,
+              101,
+              110,
+              120,
+              310
+            ],
+            "samples": 35000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+        "file_version": "4.10.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "cdc62cff305e9b30224ea12f24e47c04b55eb2fdef7c4596c14585d86998f76f",
+            "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+            "input_sha256": "e2d26faa3c290ae805769528851fbeea4c716509c573542a7c9f885e800b35aa",
+            "job_id": "5e1948d887ca4bbc9c2f2c1ad0074ccc",
+            "max_abs_error": 0.0,
+            "max_time_error": 0.0,
+            "samples": 46000,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "0d1d2d4917a7d3bfd2c88d8dea4be188e58bd10f07ae1b421e969235ba7d60cd"
+            },
+            "series": 46,
+            "shard": "binout0000"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 46000,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 46,
+        "shard_owners": {
+          "glstat": "binout0000",
+          "matsum": "binout0000"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "series": {
+        "defined": 988,
+        "maximum": 0.3120289834220339,
+        "missing": {
+          "absent": 0,
+          "floor": 12,
+          "zero": 0
+        },
+        "new_sha256": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "nonzero": 967,
+        "part_rows": 7000,
+        "prior_columns_sha256": "dce04a9d272ac80ee39b55502f12b3318c804f7946a98ee71aa95587425c676d"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "part_energy.csv": "89ee1d5ac4fe7cfeaf1bb57f8cd5aa48e5e37d5090cbae1c9066b9c01436d0b3",
+        "summary.json": "5db4e9ee3e42267f8e16df001e8131ed082b01a781f63d30bd85f39bf771d88d"
+      },
+      "audit": {
+        "echo_sha256": "422d5dd0e63b43a07bbd6385042bea0da8c637502c82edf92e949fd6992648c9",
+        "graphics": false,
+        "guarded_reads": 18,
+        "only_staged_paths_differ": true,
+        "pid": 13712,
+        "previous_script_sha256": "f1b4f85a2226ddcc994a308c160e263a9cb9bf1a9efc49432a262a75f6b22c6c",
+        "returncode": 0,
+        "source_config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272"
+      },
+      "case": "bolt",
+      "exact_f32_after_conversion": true,
+      "job": "3ac8074000ea477187fb2a29ca041324",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 0.0,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 0.0,
+          "total_energy": 0.0
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "hourglass_energy",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 11000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "hourglass_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              10,
+              20,
+              100,
+              101,
+              110,
+              120,
+              310
+            ],
+            "samples": 35000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+        "file_version": "4.10.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "cdc62cff305e9b30224ea12f24e47c04b55eb2fdef7c4596c14585d86998f76f",
+            "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+            "input_sha256": "e2d26faa3c290ae805769528851fbeea4c716509c573542a7c9f885e800b35aa",
+            "job_id": "2dfab3f9b41a4e0999ff30cb669fe797",
+            "max_abs_error": 0.0,
+            "max_time_error": 0.0,
+            "samples": 46000,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "f02d32a8fd960ec6f2103b40e8d1f67e6077f133b93df347368f384e562874e6"
+            },
+            "series": 46,
+            "shard": "binout0000"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 46000,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 46,
+        "shard_owners": {
+          "glstat": "binout0000",
+          "matsum": "binout0000"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "compact",
+      "series": {
+        "defined": 988,
+        "maximum": 0.3120289834220339,
+        "missing": {
+          "absent": 0,
+          "floor": 12,
+          "zero": 0
+        },
+        "new_sha256": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "nonzero": 967,
+        "part_rows": 7000,
+        "prior_columns_sha256": "dce04a9d272ac80ee39b55502f12b3318c804f7946a98ee71aa95587425c676d"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "part_energy.csv": "89ee1d5ac4fe7cfeaf1bb57f8cd5aa48e5e37d5090cbae1c9066b9c01436d0b3",
+        "summary.json": "352e822d9e0bf628f95e7822f45d7958929bb9ea8b0823f91e5413b090255c09"
+      },
+      "audit": {
+        "echo_sha256": "da6634cc35f0e43f18bda3f85e74b9572c4903064af9ba307e874fd97608fc52",
+        "graphics": false,
+        "guarded_reads": 18,
+        "only_staged_paths_differ": true,
+        "pid": 18392,
+        "previous_script_sha256": "6514502fac4e6ca8024bc341a145f707fdfb49c97e84c771001ed70283de9930",
+        "returncode": 0,
+        "source_config_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95"
+      },
+      "case": "bolt",
+      "exact_f32_after_conversion": true,
+      "job": "0c69fb1d37d0443f9c86680cecd21c1f",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 0.0,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 0.0,
+          "total_energy": 0.0
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "hourglass_energy",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 11000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "hourglass_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              10,
+              20,
+              100,
+              101,
+              110,
+              120,
+              310
+            ],
+            "samples": 35000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+        "file_version": "4.11.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "cdc62cff305e9b30224ea12f24e47c04b55eb2fdef7c4596c14585d86998f76f",
+            "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+            "input_sha256": "e2d26faa3c290ae805769528851fbeea4c716509c573542a7c9f885e800b35aa",
+            "job_id": "a3250deddeb74370a9ebba8b3351a08b",
+            "max_abs_error": 0.0,
+            "max_time_error": 0.0,
+            "samples": 46000,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "898aba7d8010317e39ae2b64fbfb957508fa034c92cc9a694f1efe76538293b0"
+            },
+            "series": 46,
+            "shard": "binout0000"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 46000,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 46,
+        "shard_owners": {
+          "glstat": "binout0000",
+          "matsum": "binout0000"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "series": {
+        "defined": 988,
+        "maximum": 0.3120289834220339,
+        "missing": {
+          "absent": 0,
+          "floor": 12,
+          "zero": 0
+        },
+        "new_sha256": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "nonzero": 967,
+        "part_rows": 7000,
+        "prior_columns_sha256": "dce04a9d272ac80ee39b55502f12b3318c804f7946a98ee71aa95587425c676d"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "part_energy.csv": "89ee1d5ac4fe7cfeaf1bb57f8cd5aa48e5e37d5090cbae1c9066b9c01436d0b3",
+        "summary.json": "d3cee67423a8fe21ed821024ebee9a9f5693ec46c6bd29d7fcb84f583f2e8a7a"
+      },
+      "audit": {
+        "echo_sha256": "acd7e0668e94c4c394d35438708aa1af5169b8cdc81797f49a981b0b8629c4b5",
+        "graphics": false,
+        "guarded_reads": 18,
+        "only_staged_paths_differ": true,
+        "pid": 13120,
+        "previous_script_sha256": "f1b4f85a2226ddcc994a308c160e263a9cb9bf1a9efc49432a262a75f6b22c6c",
+        "returncode": 0,
+        "source_config_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95"
+      },
+      "case": "bolt",
+      "exact_f32_after_conversion": true,
+      "job": "1bd00351fd574fecb1c34e52e946a746",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 0.0,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 0.0,
+          "total_energy": 0.0
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "hourglass_energy",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 11000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "hourglass_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              10,
+              20,
+              100,
+              101,
+              110,
+              120,
+              310
+            ],
+            "samples": 35000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+        "file_version": "4.11.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "cdc62cff305e9b30224ea12f24e47c04b55eb2fdef7c4596c14585d86998f76f",
+            "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+            "input_sha256": "e2d26faa3c290ae805769528851fbeea4c716509c573542a7c9f885e800b35aa",
+            "job_id": "45eecd3a8d3d43aaaa6cab48b7bf215e",
+            "max_abs_error": 0.0,
+            "max_time_error": 0.0,
+            "samples": 46000,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "bb431bf5863b9768750d0e49b43ede8d8aa9e112dc3d6efdaa8a89d2f527c110"
+            },
+            "series": 46,
+            "shard": "binout0000"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 46000,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 46,
+        "shard_owners": {
+          "glstat": "binout0000",
+          "matsum": "binout0000"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "compact",
+      "series": {
+        "defined": 988,
+        "maximum": 0.3120289834220339,
+        "missing": {
+          "absent": 0,
+          "floor": 12,
+          "zero": 0
+        },
+        "new_sha256": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "nonzero": 967,
+        "part_rows": 7000,
+        "prior_columns_sha256": "dce04a9d272ac80ee39b55502f12b3318c804f7946a98ee71aa95587425c676d"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "part_energy.csv": "89ee1d5ac4fe7cfeaf1bb57f8cd5aa48e5e37d5090cbae1c9066b9c01436d0b3",
+        "summary.json": "9d7d1f72297b6c42045b333f22c03ee7c177abaa730176847f9b9ba0a46d9dc9"
+      },
+      "audit": {
+        "echo_sha256": "7de1fa5821d74e44b0efdcf5221a8af8ba1789dd08e77a3778ed8c1193ecae94",
+        "graphics": false,
+        "guarded_reads": 18,
+        "only_staged_paths_differ": true,
+        "pid": 4084,
+        "previous_script_sha256": "6514502fac4e6ca8024bc341a145f707fdfb49c97e84c771001ed70283de9930",
+        "returncode": 0,
+        "source_config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b"
+      },
+      "case": "bolt",
+      "exact_f32_after_conversion": true,
+      "job": "ee1c471b49cd40ccafbc335722fd3346",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 0.0,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 0.0,
+          "total_energy": 0.0
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "hourglass_energy",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 11000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "hourglass_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              10,
+              20,
+              100,
+              101,
+              110,
+              120,
+              310
+            ],
+            "samples": 35000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+        "file_version": "4.12.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "cdc62cff305e9b30224ea12f24e47c04b55eb2fdef7c4596c14585d86998f76f",
+            "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+            "input_sha256": "e2d26faa3c290ae805769528851fbeea4c716509c573542a7c9f885e800b35aa",
+            "job_id": "54be0224593e4ed991e95bb47345cc02",
+            "max_abs_error": 0.0,
+            "max_time_error": 0.0,
+            "samples": 46000,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "8ac6c453bc196d0288df2c902589e0d31395de8b9c586228338fb82e5f709d85"
+            },
+            "series": 46,
+            "shard": "binout0000"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 46000,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 46,
+        "shard_owners": {
+          "glstat": "binout0000",
+          "matsum": "binout0000"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "series": {
+        "defined": 988,
+        "maximum": 0.3120289834220339,
+        "missing": {
+          "absent": 0,
+          "floor": 12,
+          "zero": 0
+        },
+        "new_sha256": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "nonzero": 967,
+        "part_rows": 7000,
+        "prior_columns_sha256": "dce04a9d272ac80ee39b55502f12b3318c804f7946a98ee71aa95587425c676d"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "part_energy.csv": "89ee1d5ac4fe7cfeaf1bb57f8cd5aa48e5e37d5090cbae1c9066b9c01436d0b3",
+        "summary.json": "cd5e6475e922319bfd5639e69385c23f04ad92dc339ec039dd68cdb66bfc9fc6"
+      },
+      "audit": {
+        "echo_sha256": "1beb52490582e59f193c7b341ee7dfde06ee6e99a0150e1b626058a71647a54e",
+        "graphics": false,
+        "guarded_reads": 18,
+        "only_staged_paths_differ": true,
+        "pid": 16212,
+        "previous_script_sha256": "f1b4f85a2226ddcc994a308c160e263a9cb9bf1a9efc49432a262a75f6b22c6c",
+        "returncode": 0,
+        "source_config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b"
+      },
+      "case": "bolt",
+      "exact_f32_after_conversion": true,
+      "job": "058829c4e651472e8bc0d100f0e2fa10",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 0.0,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 0.0,
+          "total_energy": 0.0
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "hourglass_energy",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 11000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "hourglass_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              10,
+              20,
+              100,
+              101,
+              110,
+              120,
+              310
+            ],
+            "samples": 35000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+        "file_version": "4.12.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "cdc62cff305e9b30224ea12f24e47c04b55eb2fdef7c4596c14585d86998f76f",
+            "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+            "input_sha256": "e2d26faa3c290ae805769528851fbeea4c716509c573542a7c9f885e800b35aa",
+            "job_id": "b84223d3af304194a02821b74a365d6a",
+            "max_abs_error": 0.0,
+            "max_time_error": 0.0,
+            "samples": 46000,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "beeed83f132087b81deba4e8291d0a52b66ff0c83c52616779d2489c011f8552"
+            },
+            "series": 46,
+            "shard": "binout0000"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 46000,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 46,
+        "shard_owners": {
+          "glstat": "binout0000",
+          "matsum": "binout0000"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "compact",
+      "series": {
+        "defined": 988,
+        "maximum": 0.3120289834220339,
+        "missing": {
+          "absent": 0,
+          "floor": 12,
+          "zero": 0
+        },
+        "new_sha256": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "nonzero": 967,
+        "part_rows": 7000,
+        "prior_columns_sha256": "dce04a9d272ac80ee39b55502f12b3318c804f7946a98ee71aa95587425c676d"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "part_energy.csv": "89ee1d5ac4fe7cfeaf1bb57f8cd5aa48e5e37d5090cbae1c9066b9c01436d0b3",
+        "summary.json": "bdfbad896c961d70530f6eeedfd011aac8e0ccc702247b9eec779857b5ed9ad4"
+      },
+      "audit": {
+        "echo_sha256": "6baaaadaffd482ff743e099234997f0c68779a83f6e7004319386007abfb475e",
+        "graphics": false,
+        "guarded_reads": 18,
+        "only_staged_paths_differ": true,
+        "pid": 5104,
+        "previous_script_sha256": "6514502fac4e6ca8024bc341a145f707fdfb49c97e84c771001ed70283de9930",
+        "returncode": 0,
+        "source_config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d"
+      },
+      "case": "bolt",
+      "exact_f32_after_conversion": true,
+      "job": "4e327f6b103e4023838fc8605d69ca5e",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 0.0,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 0.0,
+          "total_energy": 0.0
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "hourglass_energy",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 11000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "hourglass_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              10,
+              20,
+              100,
+              101,
+              110,
+              120,
+              310
+            ],
+            "samples": 35000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+        "file_version": "4.13.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "cdc62cff305e9b30224ea12f24e47c04b55eb2fdef7c4596c14585d86998f76f",
+            "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+            "input_sha256": "e2d26faa3c290ae805769528851fbeea4c716509c573542a7c9f885e800b35aa",
+            "job_id": "257fb923c5a744e3a61a125d94eea71d",
+            "max_abs_error": 0.0,
+            "max_time_error": 0.0,
+            "samples": 46000,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "3c346bda352fde7806cfbfc0f7720a5efadbedd54a5ebc44a4af61ce4d8a28b3"
+            },
+            "series": 46,
+            "shard": "binout0000"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 46000,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 46,
+        "shard_owners": {
+          "glstat": "binout0000",
+          "matsum": "binout0000"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "series": {
+        "defined": 988,
+        "maximum": 0.3120289834220339,
+        "missing": {
+          "absent": 0,
+          "floor": 12,
+          "zero": 0
+        },
+        "new_sha256": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "nonzero": 967,
+        "part_rows": 7000,
+        "prior_columns_sha256": "dce04a9d272ac80ee39b55502f12b3318c804f7946a98ee71aa95587425c676d"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "part_energy.csv": "89ee1d5ac4fe7cfeaf1bb57f8cd5aa48e5e37d5090cbae1c9066b9c01436d0b3",
+        "summary.json": "fe944bf59792f1adb0521f7afdff6578ca7e88e50fd20edee4ce2a9263ff0fcd"
+      },
+      "audit": {
+        "echo_sha256": "19c01c9a519fad9740869757d548dc8c2958236619ee1424ec27e1ac0a5f25ee",
+        "graphics": false,
+        "guarded_reads": 18,
+        "only_staged_paths_differ": true,
+        "pid": 30716,
+        "previous_script_sha256": "f1b4f85a2226ddcc994a308c160e263a9cb9bf1a9efc49432a262a75f6b22c6c",
+        "returncode": 0,
+        "source_config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d"
+      },
+      "case": "bolt",
+      "exact_f32_after_conversion": true,
+      "job": "d39eb9a211014a1ba055b6a8bfb86eb9",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 0.0,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 0.0,
+          "total_energy": 0.0
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "hourglass_energy",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 11000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "hourglass_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              10,
+              20,
+              100,
+              101,
+              110,
+              120,
+              310
+            ],
+            "samples": 35000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+        "file_version": "4.13.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "cdc62cff305e9b30224ea12f24e47c04b55eb2fdef7c4596c14585d86998f76f",
+            "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+            "input_sha256": "e2d26faa3c290ae805769528851fbeea4c716509c573542a7c9f885e800b35aa",
+            "job_id": "0d701bc8bfb7436ebf435d82d4d01968",
+            "max_abs_error": 0.0,
+            "max_time_error": 0.0,
+            "samples": 46000,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "4add4c30d82f15bbce8a740b719ca7f7a23a8c23362fd390018698b99fdc6906"
+            },
+            "series": 46,
+            "shard": "binout0000"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 46000,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 46,
+        "shard_owners": {
+          "glstat": "binout0000",
+          "matsum": "binout0000"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "compact",
+      "series": {
+        "defined": 988,
+        "maximum": 0.3120289834220339,
+        "missing": {
+          "absent": 0,
+          "floor": 12,
+          "zero": 0
+        },
+        "new_sha256": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "nonzero": 967,
+        "part_rows": 7000,
+        "prior_columns_sha256": "dce04a9d272ac80ee39b55502f12b3318c804f7946a98ee71aa95587425c676d"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "part_energy.csv": "89ee1d5ac4fe7cfeaf1bb57f8cd5aa48e5e37d5090cbae1c9066b9c01436d0b3",
+        "summary.json": "e3b6d165380bfb0325dfdfcfff0d2b9ee49d16598694cfb68aa401ff3c226a9f"
+      },
+      "audit": {
+        "echo_sha256": "e0606ece174d54b1f7507d83ae6e84092eee46c3dc53df08bdea3beb87eab406",
+        "graphics": false,
+        "guarded_reads": 18,
+        "only_staged_paths_differ": true,
+        "pid": 16212,
+        "previous_script_sha256": "6514502fac4e6ca8024bc341a145f707fdfb49c97e84c771001ed70283de9930",
+        "returncode": 0,
+        "source_config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235"
+      },
+      "case": "bolt",
+      "exact_f32_after_conversion": true,
+      "job": "78366eba1afa4961ada32095d5adc500",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 0.0,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 0.0,
+          "total_energy": 0.0
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "hourglass_energy",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 11000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "hourglass_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              10,
+              20,
+              100,
+              101,
+              110,
+              120,
+              310
+            ],
+            "samples": 35000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+        "file_version": "4.14.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "cdc62cff305e9b30224ea12f24e47c04b55eb2fdef7c4596c14585d86998f76f",
+            "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+            "input_sha256": "e2d26faa3c290ae805769528851fbeea4c716509c573542a7c9f885e800b35aa",
+            "job_id": "51b06883a42947158190694e700fd35d",
+            "max_abs_error": 0.0,
+            "max_time_error": 0.0,
+            "samples": 46000,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "5b5849b3a2dc6962741fa1e42aa63a1f140c6ad396fa002a1355fcd1873834df"
+            },
+            "series": 46,
+            "shard": "binout0000"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 46000,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 46,
+        "shard_owners": {
+          "glstat": "binout0000",
+          "matsum": "binout0000"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "full",
+      "series": {
+        "defined": 988,
+        "maximum": 0.3120289834220339,
+        "missing": {
+          "absent": 0,
+          "floor": 12,
+          "zero": 0
+        },
+        "new_sha256": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "nonzero": 967,
+        "part_rows": 7000,
+        "prior_columns_sha256": "dce04a9d272ac80ee39b55502f12b3318c804f7946a98ee71aa95587425c676d"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    },
+    {
+      "artifacts": {
+        "energy_balance.csv": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "part_energy.csv": "89ee1d5ac4fe7cfeaf1bb57f8cd5aa48e5e37d5090cbae1c9066b9c01436d0b3",
+        "summary.json": "7967745492c1bd683d27b6d1dbfff30eebeff3e6235149be9aeff5199183d5c4"
+      },
+      "audit": {
+        "echo_sha256": "9422ee5d493bb18204defa6ed779fe29770f2ddc3fb04a7c67e71d383b658519",
+        "graphics": false,
+        "guarded_reads": 18,
+        "only_staged_paths_differ": true,
+        "pid": 10964,
+        "previous_script_sha256": "f1b4f85a2226ddcc994a308c160e263a9cb9bf1a9efc49432a262a75f6b22c6c",
+        "returncode": 0,
+        "source_config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235"
+      },
+      "case": "bolt",
+      "exact_f32_after_conversion": true,
+      "job": "9d672eefa82044f6a41cd2cf9b57c28a",
+      "max_abs_error": {
+        "glstat": {
+          "damping_energy": 0.0,
+          "eroded_hourglass_energy": 0.0,
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "external_work": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0,
+          "sliding_energy": 0.0,
+          "spring_and_damper_energy": 0.0,
+          "total_energy": 0.0
+        },
+        "matsum": {
+          "eroded_internal_energy": 0.0,
+          "eroded_kinetic_energy": 0.0,
+          "hourglass_energy": 0.0,
+          "internal_energy": 0.0,
+          "kinetic_energy": 0.0
+        }
+      },
+      "native": {
+        "backend": "lsprepost",
+        "branches": {
+          "glstat": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "total_energy",
+              "external_work",
+              "hourglass_energy",
+              "sliding_energy",
+              "damping_energy",
+              "spring_and_damper_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy",
+              "eroded_hourglass_energy"
+            ],
+            "entity_ids": [],
+            "samples": 11000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          },
+          "matsum": {
+            "components": [
+              "kinetic_energy",
+              "internal_energy",
+              "hourglass_energy",
+              "eroded_kinetic_energy",
+              "eroded_internal_energy"
+            ],
+            "entity_ids": [
+              10,
+              20,
+              100,
+              101,
+              110,
+              120,
+              310
+            ],
+            "samples": 35000,
+            "states": 1000,
+            "stored_components_not_compared": []
+          }
+        },
+        "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+        "file_version": "4.14.0.1",
+        "jobs": [
+          {
+            "csv_sha256": "cdc62cff305e9b30224ea12f24e47c04b55eb2fdef7c4596c14585d86998f76f",
+            "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+            "input_sha256": "e2d26faa3c290ae805769528851fbeea4c716509c573542a7c9f885e800b35aa",
+            "job_id": "2d07a14a4f144c1f87003892c0a3360f",
+            "max_abs_error": 0.0,
+            "max_time_error": 0.0,
+            "samples": 46000,
+            "script_sha256": {
+              "commands.cfile": "41d30aca6d777b202557d40a13537a8369c3b0aa81a097aab9788cb10e673a29",
+              "energy.scl": "4a30cb82e28900d1b3e034bf7438b6c518ad8226fed35e443b17b6172899eeb7"
+            },
+            "series": 46,
+            "shard": "binout0000"
+          }
+        ],
+        "reference": "Each stored curve, atol = value_atol_factor * max(abs(reader values))",
+        "sample_count": 46000,
+        "scope": "Supported raw GLSTAT and requested MATSUM columns only. Derived metrics and thresholds are excluded.",
+        "series_count": 46,
+        "shard_owners": {
+          "glstat": "binout0000",
+          "matsum": "binout0000"
+        },
+        "status": "verified_subset",
+        "time_atol": 0.0,
+        "time_rtol": 1e-06,
+        "value_atol_factor": 1e-06,
+        "value_rtol": 2e-05
+      },
+      "parameters": {
+        "hourglass_ratio_limit": null,
+        "include_parts": true,
+        "input_format": "binout",
+        "kinetic_ratio_limit": null,
+        "native_check": true,
+        "ratio_floor": 0.001,
+        "relative_floor": 1e-12,
+        "residual_ratio_limit": null,
+        "sliding_ratio_limit": null,
+        "time_units": "as_stored",
+        "units": "as_stored"
+      },
+      "profile": "compact",
+      "series": {
+        "defined": 988,
+        "maximum": 0.3120289834220339,
+        "missing": {
+          "absent": 0,
+          "floor": 12,
+          "zero": 0
+        },
+        "new_sha256": "c223a22764c266c7060e490388ed0271422688a221870e7eeedf1532943779b9",
+        "nonzero": 967,
+        "part_rows": 7000,
+        "prior_columns_sha256": "dce04a9d272ac80ee39b55502f12b3318c804f7946a98ee71aa95587425c676d"
+      },
+      "status": "succeeded",
+      "verdict": "metrics_only_no_thresholds"
+    }
+  ],
+  "snapshot": "d80d00a2951fc179ad88442faa4878a2594b1b4d1c5c97dd47a239badc6c11d5",
+  "sources": {
+    "bolt": {
+      "entity_ids": [
+        10,
+        20,
+        100,
+        101,
+        110,
+        120,
+        310
+      ],
+      "nonzero_stored_samples": {
+        "glstat": {
+          "damping_energy": 0,
+          "eroded_hourglass_energy": 0,
+          "eroded_internal_energy": 0,
+          "eroded_kinetic_energy": 0,
+          "external_work": 499,
+          "hourglass_energy": 0,
+          "internal_energy": 1000,
+          "kinetic_energy": 999,
+          "sliding_energy": 967,
+          "spring_and_damper_energy": 1000,
+          "total_energy": 1000
+        },
+        "matsum": {
+          "eroded_internal_energy": 0,
+          "eroded_kinetic_energy": 0,
+          "hourglass_energy": 0,
+          "internal_energy": 4930,
+          "kinetic_energy": 4930
+        }
+      },
+      "requested_file": "binout0004",
+      "sha256": {
+        "binout0000": "e2d26faa3c290ae805769528851fbeea4c716509c573542a7c9f885e800b35aa",
+        "binout0004": "8baa24f507fbb3318c1e928d3630a59c6ae12f964cb0a411d3f7160dd17a8b84",
+        "binout0005": "8d7190648a73f63e20f47be2fb98c682f72d7d1782e2e6365b96891e4907a7ee",
+        "binout0007": "40cd3deefc6629611dbb5979adc53cdf91c277df0445a71e6875ebcdc798b2c2"
+      },
+      "shard_owners": {
+        "glstat": "binout0000",
+        "matsum": "binout0000"
+      }
+    },
+    "heart": {
+      "entity_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "nonzero_stored_samples": {
+        "glstat": {
+          "damping_energy": 160,
+          "eroded_hourglass_energy": 0,
+          "eroded_internal_energy": 0,
+          "eroded_kinetic_energy": 0,
+          "external_work": 0,
+          "internal_energy": 161,
+          "kinetic_energy": 160,
+          "sliding_energy": 0,
+          "spring_and_damper_energy": 161,
+          "total_energy": 161
+        },
+        "matsum": {
+          "eroded_internal_energy": 0,
+          "eroded_kinetic_energy": 0,
+          "internal_energy": 799,
+          "kinetic_energy": 320
+        }
+      },
+      "requested_file": "binout",
+      "sha256": {
+        "binout": "e13cd17038c44532f6e48e51078d0724db38ef0476a63ad6ffc0f96e4d559595"
+      },
+      "shard_owners": {
+        "glstat": "binout",
+        "matsum": "binout"
+      }
+    }
+  },
+  "task": "Q12",
+  "tree": "256242729c50f184b4c1bdc64b631ebfb2a61b85"
+}
