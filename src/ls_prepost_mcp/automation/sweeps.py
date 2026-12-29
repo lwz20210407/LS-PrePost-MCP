@@ -7,7 +7,7 @@ import math
 import os
 import re
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import contextmanager
 from dataclasses import replace
 from pathlib import Path
@@ -256,6 +256,31 @@ def _evaluate(service, case_dir, plan, params, nodes, template, *, recover):
         else:
             atomic_write(case_dir / "distance.csv", _distance_csv(params, expected))
     return _checked_result(case_dir, plan, params, expected, template, response)
+
+
+def _dispatch(service, directory, plan, nodes, template, rows, pending, workers):
+    """Bound claims to the worker count. Drain started cases and leave the rest resumable."""
+    if not pending:
+        return
+    waiting = iter(pending)
+    active = {}
+    pool = ThreadPoolExecutor(max_workers=workers)
+    try:
+        while True:
+            while len(active) < workers:
+                index = next(waiting, None)
+                if index is None:
+                    break
+                future = pool.submit(_case, service, directory, plan, nodes, template, index)
+                active[future] = index
+            if not active:
+                return
+            completed, _ = wait(active, return_when=FIRST_COMPLETED)
+            for future in completed:
+                rows[active.pop(future)] = future.result()
+    finally:
+        # Hold the sweep lock while in-flight writes finish, even on KeyboardInterrupt.
+        pool.shutdown(wait=True, cancel_futures=True)
 
 
 def _case(service, directory, plan, nodes, template, index, *, recover=False):
@@ -662,10 +687,7 @@ class RecipeSweepTools:
                 _require(_digest(snapshot) == plan["model_sha256"], "Frozen model changed")
             rows, aggregates, manifest = _restore(self, directory, plan, nodes, template, manifest)
             pending = [i for i, row in enumerate(rows) if row["status"] == "pending"][:max_cases]
-            with ThreadPoolExecutor(max_workers=workers) as pool:
-                jobs = {i: pool.submit(_case, self, directory, plan, nodes, template, i) for i in pending}
-                for i, future in jobs.items():
-                    rows[i] = future.result()
+            _dispatch(self, directory, plan, nodes, template, rows, pending, workers)
             if recipe == velocity_sweep.RECIPE:
                 velocity_sweep.verify_inputs(directory, plan)
                 velocity_sweep.verify_inputs(directory, plan, original=True)
