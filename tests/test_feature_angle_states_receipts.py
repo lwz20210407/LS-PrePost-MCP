@@ -12,8 +12,8 @@ from tests.g03_part_scope_checks import (
     check_part_pairs,
     check_segment_pairs,
     check_state_replay,
+    check_state_source,
 )
-from tests.part_endpoint_evidence import check_endpoint_source
 
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
@@ -60,7 +60,7 @@ def test_same_three_result_families_and_measured_code():
     assert states["sources"] == surfaces["sources"] == DATA["sources"]
     replay, new_jobs = check_state_replay(states)
     for path, sha in DATA["modules_sha256_lf"].items():
-        check_endpoint_source(path, replay["modules_sha256_lf"][path])
+        check_state_source(path, replay["modules_sha256_lf"][path])
         if path in prior["modules_sha256_lf"]:
             assert prior["modules_sha256_lf"][path] == old[path]
             assert current["modules_sha256_lf"][path] == sha

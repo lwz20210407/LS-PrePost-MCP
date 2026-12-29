@@ -161,7 +161,7 @@
 | Q06.1 | GLSTAT、MATSUM、RCFORC、SECFORC、NODOUT、ELOUT、SLEOUT、NODFOR、SPCFORC、RBDOUT、NCFORC、DEFORC 各一个用例 | [证据齐备](../q06-database-index/report.md) | 十二库逐一核对原件和用户请求。十库有 4.14 原生结果作对照，NODFOR 和 RBDOUT 使用蜂窝压溃原始 ASCII，在两种 MCP 配置下逐值核验。 |
 | Q06.2 | 按名称指定分量（不用 UI 编号）；返回单位与原始列名 | [证据齐备](../../../../tests/test_results_target_tools.py) | 按分量名请求并逐项核验原始列名、声明单位、实体编号和导出表头。 |
 | Q06.3 | MPP 分片 binout 合并后与单机结果一致（corpus:mpp_binout） | [部分证据](../q06-profile-binout/report.md) | 已核验公开四分片读取，仍缺 corpus:mpp_binout 同工况单机求解原件供等价比对。[求解来源核对](../q06-native-binout-refresh/bolt-pair-source.md)确认这组 Bolt B 输出来自 8 个 MPP 进程。官方压缩包只有输入文件。 |
-| Q06.4 | LSPP 与 LASSO 结果一致（容差内） | [部分证据](../q06-native-binout-refresh/recheck-56.md) | 五版核对 193 条曲线的 155,245 个样点。[D84 复读](../q06-native-binout-refresh/numbers-d84.md)保留 51 份成功与 24 份 ID 类型无法核实的拒绝，后者涉及 4.10.11 至 4.13 的 RCFORC、ELOUT、SPCFORC。[后续分项复测](../q06-native-binout-refresh/elout-xy-d94.md)已逐条对上 24 份拒绝，核对 212,000 个样点。其他库另有[独立对照](../q06-registered-replay/report.md)，仍缺 NODFOR 和 RBDOUT 的同等 binout 核验。 |
+| Q06.4 | LSPP 与 LASSO 结果一致（容差内） | [部分证据](../q06-native-binout-refresh/recheck-56.md) | 五版核对 193 条曲线的 155,245 个样点。[D84 复读](../q06-native-binout-refresh/numbers-d84.md)保留 51 份成功与 24 份 ID 类型无法核实的拒绝，后者涉及 4.10.11 至 4.13 的 RCFORC、ELOUT、SPCFORC。[后续分项复测](../q06-native-binout-refresh/elout-xy-d94.md)已逐条对上 24 份拒绝，核对 212,000 个样点。其他库另有[独立对照](../q06-registered-replay/report.md)，[冲孔翻边刚体](../q06-native-binout-refresh/rbdout-xy-d100.md)在五版各核对 10,001 个全局 Y 位移值，保留两次表头校验失败。仍缺 NODFOR 的同等 binout 核验。 |
 
 ### Q07 曲线运算
 

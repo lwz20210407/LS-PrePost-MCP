@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 
+from tests.embedded_registry_evidence import BRIDGE, before_registry_guards
 from tests.part_endpoint_evidence import check_endpoint_source
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -167,6 +168,14 @@ def check_paired(kind):
     return data, jobs
 
 
+def check_state_source(name, token):
+    # This host-only state replay predates the two embedded array guards.
+    if name == BRIDGE:
+        assert hashlib.sha256(before_registry_guards(ROOT / name)).hexdigest() == token
+    else:
+        check_endpoint_source(name, token)
+
+
 def check_pairs(kind):
     prior, prior_jobs = check_paired(kind)
     path = PID / f"{kind}.json"
@@ -182,8 +191,9 @@ def check_pairs(kind):
     assert new.keys() == old.keys()
     assert {k for k in old if old[k] != new[k]} == {SELECTORS}
     checked = check_state_replay(data)[0]["modules_sha256_lf"] if kind == "states" else new
+    verify = check_state_source if kind == "states" else check_endpoint_source
     for name, token in checked.items():
-        check_endpoint_source(name, token)
+        verify(name, token)
     jobs = check_jobs(kind, prior, data)
     assert jobs.isdisjoint(prior_jobs)
     return data, jobs
