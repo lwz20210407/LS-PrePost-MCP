@@ -30,7 +30,8 @@ ORIGINAL_L2 = (ROOT / "tests/data/recording_l2_v1.py.txt").read_bytes().replace(
 # The historical GUI runs exercised the original generator. Only host conversion
 # and dispatch are tested against this revision of the generator here.
 CURRENT_RECORDER = "9717863c0ab4dc4b6be0be9a2449d92558e21a8e915f1c9d3351cb2c5e78ee9e"
-CURRENT_COMPILER = "4ad155641335cce11ad7493f8c1b9ef44871b9e6a146dc135d07899e98f35140"
+BEFORE_NODE_SUFFIX = "4ad155641335cce11ad7493f8c1b9ef44871b9e6a146dc135d07899e98f35140"
+CURRENT_COMPILER = "e8ecf63b59fd4af765a3cf0c30c7f2a40fbb0da8ae2528423f2eaa293d58009e"
 CURRENT_NUMBERS = "3cb4a172552eb983c7fce26012d0a4840501ff97606346cde81e3a3758361639"
 MODEL = (ROOT / "examples/native/part_sets/panels.k").read_bytes().replace(b"\r\n", b"\n")
 RECORDING = (
@@ -73,6 +74,10 @@ def test_original_generator_and_skeleton_match_the_recorded_revision():
     assert sha(original.replace(b"\r\n", b"\n")) == DATA["source_sha256_lf"][RECORDER]
     compiler = subprocess.check_output(["git", "show", f"{ORIGINAL}:{COMPILER}"], cwd=ROOT, timeout=15)
     assert sha(compiler.replace(b"\r\n", b"\n")) == DATA["source_sha256_lf"][COMPILER]
+    before_selector = subprocess.check_output(
+        ["git", "show", f"5dc9a4569e993ccbe74bd2fb211d608314b02b72:{COMPILER}"], cwd=ROOT, timeout=15
+    )
+    assert sha(before_selector.replace(b"\r\n", b"\n")) == BEFORE_NODE_SUFFIX
     previous = subprocess.check_output(
         ["git", "show", f"96193f8e751803798e18cda395880a4608af084b:{RECORDER}"], cwd=ROOT, timeout=15
     )
