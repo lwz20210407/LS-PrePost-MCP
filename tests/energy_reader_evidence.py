@@ -18,6 +18,19 @@ TIME_FIX = "a6dde2a55e0040b92b77af25596cbc47468134ff"
 TIME_SHA = "b61504ba1879617e8343aa6133be6ce32ad39dfa8af14f7793d859adcd626ddc"
 
 
+D77 = "9b0884447e32078a2b9ca6ec9fec9773be445b4c"
+NUMERIC_MODULES = {
+    "domain/results/energy.py": "e55a0a4d1572d8c60061b5a484d982ff9e652729ed580631069efdfcfee73f85",
+    "domain/results/energy_readers.py": "4c759076710706c89949e17d460a8f233e9065cdf8ec0b9551f92b493735db21",
+}
+
+
+def verify_d77(data):
+    assert data["head"] == D77
+    assert data["tree"] == "2c72f8fce4ffe1ffd3d09eeeb0846fe4b4f62fc1"
+    assert data["snapshot"] == "425934716f2424db0031de24dab1e3cb6ba0719822e832cf8f3baf611fa3a3bc"
+
+
 def _verify_time_delta(original: str, current: str):
     changes = (
         ("MAX_RECORD_CHARS = 16_384\n",

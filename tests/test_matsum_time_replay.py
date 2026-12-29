@@ -6,7 +6,16 @@ import subprocess
 
 import pytest
 
-from tests.energy_reader_evidence import AFTER, CURRENT, MODULE, ROOT, TIME_SHA, verify_d75
+from tests.energy_reader_evidence import (
+    AFTER,
+    CURRENT,
+    MODULE,
+    NUMERIC_MODULES,
+    ROOT,
+    TIME_SHA,
+    verify_d75,
+    verify_d77,
+)
 
 EVIDENCE = ROOT / "docs/decisions/evidence/q12-review-round5"
 STAMPS = {
@@ -135,3 +144,45 @@ def test_same_part_header_controls_and_round_five_host_observations():
                 assert re.fullmatch("[0-9a-f]{64}", case["files"]["summary.json"])
                 del case["files"]["summary.json"]
     assert old == new
+
+
+def test_d77_replays_all_278_calls_without_changing_original_measurements():
+    expected = {
+        "host": "e791b4383934ecac7f7e6e2c29da6a89a9ea4b2ead1f3e6676a5bc1db8c553cf",
+        "time": "bfe6a8f634739ec0c4583005e19eb37d74d9dbd8c56dfb6ba5d8d7393bffce43",
+        "boundary": "bb4b63fd368c2ba97497f89f03d99632a1ea67a25e073304d9703554e7d2b21a",
+    }
+    updates = {"src/ls_prepost_mcp/" + path: stamp for path, stamp in NUMERIC_MODULES.items()}
+    jobs, receipts = set(), set()
+    for group, calls in (("host", 56), ("time", 108), ("boundary", 114)):
+        old = load(group, 1)
+        raw = (EVIDENCE / f"{group}-d77.json").read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(raw).hexdigest() == expected[group]
+        fresh = json.loads(raw)
+        verify_d77(fresh["source"])
+        assert fresh["native_executed"] is fresh["solver_executed"] is False
+        assert fresh["calls"] == calls and fresh["source"]["changed"] == []
+        assert fresh["source"]["modules"] == old["source"]["modules"] | updates
+        assert fresh["cases"].keys() == old["cases"].keys()
+        for study in (old, fresh):
+            for row in study["cases"].values():
+                if group == "host":
+                    pairs = [{key: row.pop(key) for key in ("full", "compact")}]
+                else:
+                    pairs = [mode.pop("profiles") for mode in row["modes"].values()]
+                for pair in pairs:
+                    assert set(pair) == {"full", "compact"}
+                    for run in pair.values():
+                        assert re.fullmatch("[0-9a-f]{32}", run["job"])
+                        assert re.fullmatch("[0-9a-f]{64}", run["receipt_sha256"])
+                        jobs.add(run["job"])
+                        receipts.add(run["receipt_sha256"])
+        if group == "host":
+            earlier = load(group, 0)["cases"]
+            synthetic = {k for k in earlier if earlier[k]["files"] != old["cases"][k]["files"]}
+            assert len(synthetic) == 15
+            for key in synthetic:
+                a, b = (r["cases"][key]["files"].pop("summary.json") for r in (old, fresh))
+                assert a != b and re.fullmatch("[0-9a-f]{64}", b)
+        assert fresh["cases"] == old["cases"]
+    assert len(jobs) == len(receipts) == 556

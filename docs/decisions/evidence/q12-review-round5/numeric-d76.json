@@ -1,0 +1,2430 @@
+{
+  "calls": 104,
+  "cases": {
+    "g00": {
+      "inputs": {
+        "glstat": "4f7a02a846cf336e45d2a5c953ef6777577a1ff28843ad44c2578f1c0068d985"
+      },
+      "modes": {
+        "check": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": 0.0,
+              "maximum": 0.0,
+              "passed": true,
+              "status": "passed"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": true,
+          "profiles": {
+            "compact": {
+              "job": "8ce3a2ff35ec4b028e10f33ef6b93d47",
+              "receipt_sha256": "de6fd8ccf3597f812f173474b9f91f28b3c8443a4c9ea77dde5c1912aabe19a8"
+            },
+            "full": {
+              "job": "8c49a3809f0a4fb2ae4a7323bf485821",
+              "receipt_sha256": "7d6323667f9ac7296f9391de2367f0ccd3c6c1492d2baf87a1832a478801fee4"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            }
+          },
+          "verdict": "passed"
+        }
+      },
+      "token": "1e-999"
+    },
+    "g01": {
+      "inputs": {
+        "glstat": "4db8003aeadc2251878bd21d8c2280db3b8fe7c53468835ad14f2bdc4b82aabf"
+      },
+      "modes": {
+        "check": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": 0.0,
+              "maximum": 10.0,
+              "passed": false,
+              "status": "failed"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": false,
+          "profiles": {
+            "compact": {
+              "job": "255976fc81e542298781c9fee31cdbe9",
+              "receipt_sha256": "86c3f52b9e8db721d033bb35e8d349e0d6c22d15944fd8768fe235fcfa8d991a"
+            },
+            "full": {
+              "job": "91d09f5eee9e4273943a10ffcaa149ce",
+              "receipt_sha256": "751704e2df39d41c9597e25c41d5e4cfa0e5d4f3e89796125eef57ec9b472e44"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "10.0",
+              "rows": 2,
+              "sha256": "0805e87dce57d8faa3906613bd05088de0cc6d5bb1b08b373e4333e1b5347854"
+            }
+          },
+          "verdict": "exceeded"
+        }
+      },
+      "token": "1_0"
+    },
+    "g02": {
+      "inputs": {
+        "glstat": "84f6cb69c89012743ee363432ef851f9867ec05a04e47d4fbc955c6029d9ea8d"
+      },
+      "modes": {
+        "check": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": 0.0,
+              "maximum": 0.0,
+              "passed": true,
+              "status": "passed"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": true,
+          "profiles": {
+            "compact": {
+              "job": "325c4fd56746462f976d2baf5058d029",
+              "receipt_sha256": "0e0ca248bc91e06c6a742b050323921dd770c99e7de993702ebc5ed0fd0fc5ba"
+            },
+            "full": {
+              "job": "c5976a6aa63646a2826f1d1d2e5eb056",
+              "receipt_sha256": "03b5ce53fc9f3e9817bf611d078e4464a44a0dee2bcba8c5e9793bfaa5e48170"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "-0.0",
+              "rows": 2,
+              "sha256": "30bd09a75c4701b0497fa659c7a46b8248e6bb9ece1bf954272392e497645579"
+            }
+          },
+          "verdict": "passed"
+        }
+      },
+      "token": "-1.0E-333"
+    },
+    "g03": {
+      "inputs": {
+        "glstat": "3b929ff2dfd3accc4fade58c3fa15b4b29ab0cfb25943b339d2dbe63a6e22503"
+      },
+      "modes": {
+        "check": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": 0.0,
+              "maximum": 0.0,
+              "passed": true,
+              "status": "passed"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": true,
+          "profiles": {
+            "compact": {
+              "job": "c7235ed06947416baeb3e47fe26be068",
+              "receipt_sha256": "471090ed97a8b87ed9aedc2a2e147d623f7295651566b7b85cc7d0a8c4309e80"
+            },
+            "full": {
+              "job": "c23edd8415e3451b94cad81473e463f9",
+              "receipt_sha256": "1546e85d633e5abd0d3ba12d65f0c5e216da8c040197e5fe401e95901c567857"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            }
+          },
+          "verdict": "passed"
+        }
+      },
+      "token": "1D-999"
+    },
+    "g04": {
+      "inputs": {
+        "glstat": "ea86bb7a5c59e1ca920b14864a99a4dc6e74740e38602003e71f24f0cda96f14"
+      },
+      "modes": {
+        "check": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": 0.0,
+              "maximum": 0.0,
+              "passed": true,
+              "status": "passed"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": true,
+          "profiles": {
+            "compact": {
+              "job": "699eba6c36ab42efb7c47966f14143ee",
+              "receipt_sha256": "70cf5067b24f166ae0230d9810e933e7bc0dde178385e7d1dc30625a56835996"
+            },
+            "full": {
+              "job": "281355c60c3c49f3b816996fc579d37c",
+              "receipt_sha256": "57268b9d1a869e8d526391ed1813443d0fd1ad521fcf26299cbed8ab4939fceb"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            }
+          },
+          "verdict": "passed"
+        }
+      },
+      "token": "１e-999"
+    },
+    "g05": {
+      "inputs": {
+        "glstat": "145008116734664a06385c381acc92cb3aa0306f81977b4cbbfb035f4a66927b"
+      },
+      "modes": {
+        "check": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": 0.0,
+              "maximum": 1e-09,
+              "passed": false,
+              "status": "failed"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": false,
+          "profiles": {
+            "compact": {
+              "job": "3a028de905804f318cf6bda9579bde42",
+              "receipt_sha256": "91e549996f4f49febf7b60a712d3e476043f4eea6e999a41c6f5ee28450dc8ff"
+            },
+            "full": {
+              "job": "c8f0aee3c6684194964d47f089c51844",
+              "receipt_sha256": "1a728d50e98972d31a31f3a325539b3f5cbe49cebb12e63cfe1686009871325f"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "1e-09",
+              "rows": 2,
+              "sha256": "6e0e71c4407d671a68eb6076abdb7dcb2cb9356261a9461ea87dd830a889b0d6"
+            }
+          },
+          "verdict": "exceeded"
+        }
+      },
+      "token": "1e-９"
+    },
+    "g06": {
+      "inputs": {
+        "glstat": "955d9ecbd2e9d8e20629eade8a78374b27ee4fbd71c6ed586f6db896aeaaa660"
+      },
+      "modes": {
+        "check": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": 0.0,
+              "maximum": 0.0,
+              "passed": true,
+              "status": "passed"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": true,
+          "profiles": {
+            "compact": {
+              "job": "d6e6a00d5c4c41f89eeac52917975dd6",
+              "receipt_sha256": "aa04d6b6933e7be4888b20f1542fbf40dfa3b77e80bac5506c920647a6d12f92"
+            },
+            "full": {
+              "job": "5106d0a45da54f6794f5e9f95b25475c",
+              "receipt_sha256": "8d3dda65d8a2252b7f3206d4cf6f8a85bb8749c842739900d0a9053b9bec8c65"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            }
+          },
+          "verdict": "passed"
+        }
+      },
+      "token": "+0.00d-5000"
+    },
+    "g07": {
+      "inputs": {
+        "glstat": "92e66ec4121619dad9dda27f7a9c1ef6308eb5bba0dcd5c7fe256bc26b24200f"
+      },
+      "modes": {
+        "check": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": 0.0,
+              "maximum": 0.0,
+              "passed": true,
+              "status": "passed"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": true,
+          "profiles": {
+            "compact": {
+              "job": "57e756acfd2b4ba1af71e67637423148",
+              "receipt_sha256": "8edd813d749dfd2f79bb7c72058628eea7035e1759e8266fc20032fc3828140e"
+            },
+            "full": {
+              "job": "266a63282cfe4f3e811039847b7bdd00",
+              "receipt_sha256": "ace1548cc3026ae537fc4c1e34870c9c31280e4dc22bce7b9115469bfc907c38"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            }
+          },
+          "verdict": "passed"
+        }
+      },
+      "token": "0D-999"
+    },
+    "g08": {
+      "inputs": {
+        "glstat": "4f33081c5af67c18f9e94a94839c6e1926cd473f376513d85faba8c9a9e2031e"
+      },
+      "modes": {
+        "check": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": 0.0,
+              "maximum": 0.0,
+              "passed": true,
+              "status": "passed"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": true,
+          "profiles": {
+            "compact": {
+              "job": "5abb01340e9f49d58ea30e464736ba3b",
+              "receipt_sha256": "2d38d4b2c81df61a7a61ce579db0fb9415fdad0298dc937bfa32770dc96626a8"
+            },
+            "full": {
+              "job": "920bc08dd9be4be9a6930b3265ad1e3f",
+              "receipt_sha256": "96c3698569b6ba71fb76486d55e5d8b876030ca1cd7d6d35d305ca5e062e02fa"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            }
+          },
+          "verdict": "passed"
+        }
+      },
+      "token": "0.0E-999"
+    },
+    "g09": {
+      "inputs": {
+        "glstat": "e7cbbbf756461d1bffceb65f7e00fa32371874187b89b542db5d72543984e3fa"
+      },
+      "modes": {
+        "check": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": 0.0,
+              "maximum": 5e-324,
+              "passed": false,
+              "status": "failed"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": false,
+          "profiles": {
+            "compact": {
+              "job": "0e92fd3d61734617902143f777e34f93",
+              "receipt_sha256": "6a42903374273cfdf8769d41ca5af0ed19f6015972664b58a9f903e521007cd9"
+            },
+            "full": {
+              "job": "3843113c3d89406db0f13fb43a6638aa",
+              "receipt_sha256": "b74676ed9f3dc382e62519c8038308a5f4ac984305f2c837caf02fe550402e7c"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "5e-324",
+              "rows": 2,
+              "sha256": "0947005629d85fb74b1b63c3fca0d566b0ae8d63300f6957850f303095b1cd67"
+            }
+          },
+          "verdict": "exceeded"
+        }
+      },
+      "token": "5e-324"
+    },
+    "g10": {
+      "inputs": {
+        "glstat": "9b74d7974ed284aa8f9f9ccbd0fb55c57209e70db58c1ec8fed95ea603aee81f"
+      },
+      "modes": {
+        "check": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": 0.0,
+              "maximum": 0.005,
+              "passed": false,
+              "status": "failed"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": false,
+          "profiles": {
+            "compact": {
+              "job": "a253f0cff3814bc0b884543f840c6072",
+              "receipt_sha256": "c9b201c8823607efb325c8f3938b65ad13b8c05f1142a91ef46ca8c5eaf9af88"
+            },
+            "full": {
+              "job": "db725dda5c634400ad5325f80693d508",
+              "receipt_sha256": "b9ed43a0f3e6148acbb9aa3a881a62b38e5c083257fa6a987252fa440d931525"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.005",
+              "rows": 2,
+              "sha256": "f018cf2ed5d20ea17581488c44d284bba9ff27c77e760fa4380e51586e1a3f04"
+            }
+          },
+          "verdict": "exceeded"
+        }
+      },
+      "token": "+.5D-2"
+    },
+    "g11": {
+      "inputs": {
+        "glstat": "8dd08b590ba62e590e0f134269b4911f4d729d8579d49170791f2f7d97d7f728"
+      },
+      "modes": {
+        "check": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": 0.0,
+              "maximum": 1.0,
+              "passed": false,
+              "status": "failed"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": false,
+          "profiles": {
+            "compact": {
+              "job": "d28564ed0b97439bb8357a105a7a7447",
+              "receipt_sha256": "77bc04d0bde16a4d941dce51b4374bade871906db3c365eee91b979656457dd3"
+            },
+            "full": {
+              "job": "fd5b014d896e4f94b5c694a07079fa0a",
+              "receipt_sha256": "9552f7fd111545ede28502ee6493eca31ccc8046e86da8f623f63a34e22f0285"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "1.0",
+              "rows": 2,
+              "sha256": "0bfa9cf324166fe1fe55a4468d99474ec2c61dc2148a0c4d6df17c9087416153"
+            }
+          },
+          "verdict": "exceeded"
+        }
+      },
+      "token": "1."
+    },
+    "m00": {
+      "inputs": {
+        "glstat": "5726485d160e684cadcfd66de1d3be5ac1289c904e957e299bccc7c8879f0109",
+        "matsum": "0e9f4a53849971909490be6d029ff18197b6fe81f881585aa28499ce3ca91f89"
+      },
+      "modes": {
+        "auto": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": "MATSUM numeric token underflows float64 for hourglass_energy",
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "4e1df9c833dc4e6183a85477efff6d12",
+              "receipt_sha256": "f7eef5eddebd4c00baf8ae76313113788f6b3b30d398a5aa71d3b9da34590288"
+            },
+            "full": {
+              "job": "44e6afb1f452456eaaed874d02d18926",
+              "receipt_sha256": "23910d47599293244b9a47a24b13b9020a501efa3412e6fe8f2daad7b2f73990"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "explicit": {
+          "checks": null,
+          "error": "Cannot read explicitly requested MATSUM: MATSUM numeric token underflows float64 for hourglass_energy",
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "f1df1c54765e4745ba03a2561f2f7f8a",
+              "receipt_sha256": "77a07390160029e1581c9ec1106eb81cc00bf90e89a8ef559f7b4675470f7729"
+            },
+            "full": {
+              "job": "749fcc27f95845239d935b33fe46c114",
+              "receipt_sha256": "a41c825e6cf1a4f384283db8bf1232fe1388bb52979ce8fd4b70c8f4bad683e2"
+            }
+          },
+          "status": "failed",
+          "tables": {},
+          "verdict": null
+        },
+        "extract": {
+          "checks": null,
+          "error": "MATSUM numeric token underflows float64 for hourglass_energy",
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "584406e23ab7446d9082ebcd20d71284",
+              "receipt_sha256": "d3d0051d402acc28afccf9b1515eadc0d1cfa0ffaae0b6360b4f21526d40a9d6"
+            },
+            "full": {
+              "job": "0b9d9c1742d14cd09f0148a5f4bb00c8",
+              "receipt_sha256": "195a788be4783576aa60fe3bd284c634b9608d06c4281cd8d588fbcd0d5516a7"
+            }
+          },
+          "status": "failed",
+          "tables": {},
+          "verdict": null
+        }
+      },
+      "token": "1e-999"
+    },
+    "m01": {
+      "inputs": {
+        "glstat": "5726485d160e684cadcfd66de1d3be5ac1289c904e957e299bccc7c8879f0109",
+        "matsum": "04d1565af7fface5ea33bcac8c8a346da1dc22368ddce7e6e5ec0808e401abe1"
+      },
+      "modes": {
+        "auto": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": "Invalid MATSUM numeric token for hourglass_energy",
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "7e7edb32db4047f5afb0aaddbfc0b38d",
+              "receipt_sha256": "93935702041c1eb7b2d9bc79641c3d2c37df5ebec4ae27f3849f944097b0149c"
+            },
+            "full": {
+              "job": "1880c0e51bff47a58489137b6076148a",
+              "receipt_sha256": "ff4198b48c84d6c52906b619ba58178f63ddb35c8e161931e766b5f43f48a858"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "explicit": {
+          "checks": null,
+          "error": "Cannot read explicitly requested MATSUM: Invalid MATSUM numeric token for hourglass_energy",
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "227abda32ee74209a5597a691d300b6b",
+              "receipt_sha256": "02d0af925603ca33d74ae9bb9bbd62be77630ca22c926615406ebc34d004fd87"
+            },
+            "full": {
+              "job": "114c846c52ed43a2a98470fee6613ab9",
+              "receipt_sha256": "e4a95fe299d72eb214cf1ee50850b4753c3bd7fe24bf8ccbe9fffad8c7c56eab"
+            }
+          },
+          "status": "failed",
+          "tables": {},
+          "verdict": null
+        },
+        "extract": {
+          "checks": null,
+          "error": "Invalid MATSUM numeric token for hourglass_energy",
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "e94d45fa2aa947d086a86f9a22127bb6",
+              "receipt_sha256": "2bda3a57ad38822f003c33fe9e2006cfc4ca4c820653a65da17d09bb497fcfc5"
+            },
+            "full": {
+              "job": "c283188192f5459bba78ac80b1f8704c",
+              "receipt_sha256": "e298f8a923a58b8b52b63db28a5b8d48ed92625fa51405b9a387bd97b4141bb1"
+            }
+          },
+          "status": "failed",
+          "tables": {},
+          "verdict": null
+        }
+      },
+      "token": "1_0"
+    },
+    "m02": {
+      "inputs": {
+        "glstat": "5726485d160e684cadcfd66de1d3be5ac1289c904e957e299bccc7c8879f0109",
+        "matsum": "4bb8fa346365992165cb1b076365bdd507aea6ebf5fe58829866e835cfb7e747"
+      },
+      "modes": {
+        "auto": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": "MATSUM numeric token underflows float64 for hourglass_energy",
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "4c4076202ec64872b94079989e11d02c",
+              "receipt_sha256": "9fe1a903adf92d73c6ff900f9f9789d197e6d221f052c605279f0d1e69a45743"
+            },
+            "full": {
+              "job": "993420d03d26471ebab96c6a409f4fff",
+              "receipt_sha256": "b71374a183af082ce39e82eb42d21804fd9c01fbc3fb5003f518bb1a31d4995e"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "explicit": {
+          "checks": null,
+          "error": "Cannot read explicitly requested MATSUM: MATSUM numeric token underflows float64 for hourglass_energy",
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "7218a693e6c04c58a263b11f2bf7364d",
+              "receipt_sha256": "3ca09d72d553a1b9b0cbab07be875539e76451d09f146b5aa9bbf507cb5e0c26"
+            },
+            "full": {
+              "job": "24b81e8b281c4c0980b76b8ba406d5c6",
+              "receipt_sha256": "d6c76090f1c62a9b11b2db80ed8a7e7b4c94809d9c69e091238f4d2dd0c7996a"
+            }
+          },
+          "status": "failed",
+          "tables": {},
+          "verdict": null
+        },
+        "extract": {
+          "checks": null,
+          "error": "MATSUM numeric token underflows float64 for hourglass_energy",
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "951d71c824d546f8a159bfb97da46416",
+              "receipt_sha256": "a0c00395d6c0b4d8cafca04a5823563cdf6421880e548be80d64f0cdf8615cb5"
+            },
+            "full": {
+              "job": "dea7a0ce2f4449f88155b3e623dd6800",
+              "receipt_sha256": "2e41e4b1ddadbd1b23290e2d78fbe4e8b83b9ec710b48c2186bff1193ef4dd43"
+            }
+          },
+          "status": "failed",
+          "tables": {},
+          "verdict": null
+        }
+      },
+      "token": "-1.0E-333"
+    },
+    "m03": {
+      "inputs": {
+        "glstat": "5726485d160e684cadcfd66de1d3be5ac1289c904e957e299bccc7c8879f0109",
+        "matsum": "89b31b285ae76bf280d08d07d9040eb19b71b73712fcfd0c831cd298f2d9d22b"
+      },
+      "modes": {
+        "auto": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": "MATSUM numeric token underflows float64 for hourglass_energy",
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "5fff29114d1949d4ab1073a1fa59470c",
+              "receipt_sha256": "7212f1000ac73f378222a47723d769f0e69d001366e27cd0bb4ff1694fbe2ad3"
+            },
+            "full": {
+              "job": "6e596a5e6b574912a16b84585301ac0b",
+              "receipt_sha256": "c9c08e62b6ae2abc0786043ae89eebe44ccb30fb5765d49d2e780f4560da125f"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "explicit": {
+          "checks": null,
+          "error": "Cannot read explicitly requested MATSUM: MATSUM numeric token underflows float64 for hourglass_energy",
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "7296b8aca5304fad94ebe36dec5484a0",
+              "receipt_sha256": "89d5f2a7575d7f24c9fb7ef58baaf3e11776f57fc5add58b34ede6950dda972b"
+            },
+            "full": {
+              "job": "6e3f15b7ba2745a09ac3c8b882ce8909",
+              "receipt_sha256": "bcd161d2e1501eebc0d0fd8683e03239505a792838267b7f2fc485c1d0dbe5fc"
+            }
+          },
+          "status": "failed",
+          "tables": {},
+          "verdict": null
+        },
+        "extract": {
+          "checks": null,
+          "error": "MATSUM numeric token underflows float64 for hourglass_energy",
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "430477c09a6940cb8ab0216755b1e9cd",
+              "receipt_sha256": "cb2487bef1259a42ce4b24b9ef3d846a7632ba738d0fcb18c84484c6aa7b3f4d"
+            },
+            "full": {
+              "job": "91debee6e4304ee88284eabb58e7cacf",
+              "receipt_sha256": "32e1758c9b8301a5893adebf4e3285334794ee67642cfa1169ca3366852aef83"
+            }
+          },
+          "status": "failed",
+          "tables": {},
+          "verdict": null
+        }
+      },
+      "token": "1D-999"
+    },
+    "m04": {
+      "inputs": {
+        "glstat": "5726485d160e684cadcfd66de1d3be5ac1289c904e957e299bccc7c8879f0109",
+        "matsum": "9a2f5ec992698e4e29b44f12b13e0ba0074b6bc4a4532799ffe3cbe33b86a01c"
+      },
+      "modes": {
+        "auto": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "7d52e97ef0724e8ea7f1f96c63868ea9",
+              "receipt_sha256": "aa281d6fe258eefc49cd81b6b22fd03045e31c1f3e67b920fe21cff2bba0f66c"
+            },
+            "full": {
+              "job": "232283531b3b4e97a4be9f6ba1ed9cd8",
+              "receipt_sha256": "2e177c02bd8a47518fca5ba5c92be908ed238b1cc8282e48ad352753eafd3df7"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            },
+            "part_energy.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "915690716320da18f51ffbd71e85525c3c7c40782a303909e6627f5e23035555"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "explicit": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "94ec42a394c54b119e367daf4fb5cd13",
+              "receipt_sha256": "d1792c900369087c9b8560147c20109dcc184e18b20a153e70381d074c8d6dde"
+            },
+            "full": {
+              "job": "0b7322af25984fa885d56dcb149515a6",
+              "receipt_sha256": "c615a747d3fe9c1b20d77daaa171df68edcd1838b4d96d13b67b872ee54352e6"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            },
+            "part_energy.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "915690716320da18f51ffbd71e85525c3c7c40782a303909e6627f5e23035555"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "extract": {
+          "checks": null,
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "4f6bfec1c5f04c9cba8eb1a3ba468abf",
+              "receipt_sha256": "586927875d4030008fa86719ccc51926cc7ac8e948614f4ec29c1c97a5e8865c"
+            },
+            "full": {
+              "job": "7497439e923f4e22a1244b6a13b2f81c",
+              "receipt_sha256": "d4062ac6a5b8e8a32733c4452ecfc48cb2541a5e5ba4293eaaebd6d581d2ced7"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "9e09cace750153ea6561eb7f256d3cc624d02f8f1d425e449e0691aebcb91afe"
+            }
+          },
+          "verdict": null
+        }
+      },
+      "token": "１e-999"
+    },
+    "m05": {
+      "inputs": {
+        "glstat": "5726485d160e684cadcfd66de1d3be5ac1289c904e957e299bccc7c8879f0109",
+        "matsum": "5d60d1146e3370874f54d1563c998a4fc928e6b59f4c5d02b5ccaf11201fd076"
+      },
+      "modes": {
+        "auto": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "17fc0d618e0b4df4934ccbfc1691e082",
+              "receipt_sha256": "6d0e2ba761c5ef6e0678987a711ed714b191895bff350bc2a7b37cee4ccdbb92"
+            },
+            "full": {
+              "job": "d1fefc9e186d404ab54ac1ba7fcab086",
+              "receipt_sha256": "a8d64dcdc3849c5d5f13811b1c56bee9aa0e23cbaf2d4b65e9b6bd2e4ca37655"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            },
+            "part_energy.csv": {
+              "hourglass": "1e-09",
+              "rows": 2,
+              "sha256": "d04faa12f6b1419ae9d4fc6a9cbd471d07bdb3c2a7a362a113c14fc65d952d18"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "explicit": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "71dc987fd54246e896919b4aeca53e58",
+              "receipt_sha256": "ec738b05f69fde7897f1a2726f2aa48a4610f66fa43a50e011455a06293f4352"
+            },
+            "full": {
+              "job": "aa845d8b9e2546b7ba97e7481e8576c6",
+              "receipt_sha256": "e545c94fd5c018d944f0ac052c38d1bf7660572255965ca4676224baf61d2345"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            },
+            "part_energy.csv": {
+              "hourglass": "1e-09",
+              "rows": 2,
+              "sha256": "d04faa12f6b1419ae9d4fc6a9cbd471d07bdb3c2a7a362a113c14fc65d952d18"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "extract": {
+          "checks": null,
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "51a2acab223a4070a43031d7f06393ea",
+              "receipt_sha256": "53910d6e5cd9d9810d581e1466cd342a75531d8efbe31ad434f85c156e7c28fb"
+            },
+            "full": {
+              "job": "cdbb627965c34c229312f73b1c16f37e",
+              "receipt_sha256": "258a726e64c512904b97867f1a89fc397896bf56643475efc2cd6460aab5000c"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": {
+              "hourglass": "1e-09",
+              "rows": 2,
+              "sha256": "53fac2db59ba245117286a75e4a1212e9b5a33a9e7da0f3a0bd308db1468cb6a"
+            }
+          },
+          "verdict": null
+        }
+      },
+      "token": "1e-９"
+    },
+    "m06": {
+      "inputs": {
+        "glstat": "5726485d160e684cadcfd66de1d3be5ac1289c904e957e299bccc7c8879f0109",
+        "matsum": "161991982c0a6dd0cf0145c93116ef4a4fe707166b423fe1f89c9dc7c6ec5fee"
+      },
+      "modes": {
+        "auto": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "adc349698edf450f8e4a43d54976ac9e",
+              "receipt_sha256": "3addc953663693a6733b96cfd6eb48f375375a5079b486aea567e6bd64dac66d"
+            },
+            "full": {
+              "job": "93d09a91c11a489ab5ef2a9280b50fd9",
+              "receipt_sha256": "978e4930c26592e08075be8eda2ec0933df38daced7151591b288630b96cd7e7"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            },
+            "part_energy.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "915690716320da18f51ffbd71e85525c3c7c40782a303909e6627f5e23035555"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "explicit": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "7fd9332373314f1eb5729ac8edf88b2d",
+              "receipt_sha256": "c0c8651d3cdcab5991866497af1e6d39b761466e3f838b3f5cc5c94be75cde5a"
+            },
+            "full": {
+              "job": "9317e5d728824d05a8c4885e33cad652",
+              "receipt_sha256": "261ae13e6e2120fc89e5fda9f6c78a6e48226cd8c5832b59ffacb6c9616b17e1"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            },
+            "part_energy.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "915690716320da18f51ffbd71e85525c3c7c40782a303909e6627f5e23035555"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "extract": {
+          "checks": null,
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "780fed1e8bed4517bbcd726ff90dbb40",
+              "receipt_sha256": "b2ea61f72ad637cb7d88e9c1f8fb1a93444cbbbfac79d4ce86eaae0153d4a142"
+            },
+            "full": {
+              "job": "91e73e009ab64bb4838e27f85eeae6b3",
+              "receipt_sha256": "ae20ef3dfc11aec9afd3bcf8793d53bc8e91a1ae73d54914d83993792c97ac05"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "9e09cace750153ea6561eb7f256d3cc624d02f8f1d425e449e0691aebcb91afe"
+            }
+          },
+          "verdict": null
+        }
+      },
+      "token": "+0.00d-5000"
+    },
+    "m07": {
+      "inputs": {
+        "glstat": "5726485d160e684cadcfd66de1d3be5ac1289c904e957e299bccc7c8879f0109",
+        "matsum": "bee6b4c96792d2533d7aa0b2111333e1ff8a8bc3de442bd994fbfa883bac29a5"
+      },
+      "modes": {
+        "auto": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "f0eb1f18ae9c4d5a94f4260979aa88bd",
+              "receipt_sha256": "289ab5b9912739036a27838597b6115112d981dd4d351dadee59baceff7ffd82"
+            },
+            "full": {
+              "job": "4297085b36b040b1a904cb4b1ccf7358",
+              "receipt_sha256": "ae74624ff6889a7c8f17613d96a70a7da14386da7762386ee2e434197235554e"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            },
+            "part_energy.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "915690716320da18f51ffbd71e85525c3c7c40782a303909e6627f5e23035555"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "explicit": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "bfc2f9775c4741f88f21d91c66ed786a",
+              "receipt_sha256": "3a2b1d85caaf772ef6d95e1f245980a50cc15bf3fc71f87926ffd94a334301f4"
+            },
+            "full": {
+              "job": "6d2ff78a919544488a730eb0c41ad414",
+              "receipt_sha256": "17ab9dc56b9acd677f53c9d5ee734300d4008ca28b78a6dcd81868994d19b07b"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            },
+            "part_energy.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "915690716320da18f51ffbd71e85525c3c7c40782a303909e6627f5e23035555"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "extract": {
+          "checks": null,
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "f0fae711d63c43c09eef95f2ada67ada",
+              "receipt_sha256": "00f305866d85fcef61655d81395431f2c4be05b80811c0651466e60d2c65cb49"
+            },
+            "full": {
+              "job": "7fff24928f63418c9d034e23640de8a7",
+              "receipt_sha256": "91750fb10d06ed55117ce0889b90539c2568cbf58a4a32534444d2e676e991a0"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "9e09cace750153ea6561eb7f256d3cc624d02f8f1d425e449e0691aebcb91afe"
+            }
+          },
+          "verdict": null
+        }
+      },
+      "token": "0D-999"
+    },
+    "m08": {
+      "inputs": {
+        "glstat": "5726485d160e684cadcfd66de1d3be5ac1289c904e957e299bccc7c8879f0109",
+        "matsum": "b6dd840656b59b02daa08a56e89256a0eb5adaadd36c049bf1a99fa45f2be915"
+      },
+      "modes": {
+        "auto": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "32994f126b1444d28ff04cf243c90f13",
+              "receipt_sha256": "9e80947773bb1a90750a44dc52e6827de1c5a18985b871bd2a02e7948d76a02b"
+            },
+            "full": {
+              "job": "140c82b2e5024f0f88d177b459b646d1",
+              "receipt_sha256": "1ef766e14c796c6206e7144e837ceb115bc9dab079e80801c3423cf22a3b8b92"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            },
+            "part_energy.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "915690716320da18f51ffbd71e85525c3c7c40782a303909e6627f5e23035555"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "explicit": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "8af05566c1d64751b522decaadc3e79c",
+              "receipt_sha256": "2a3d957064e19896fa74f72fdcf99a11f23075477471abf52ddcfccf7d24d7f1"
+            },
+            "full": {
+              "job": "3796455570474811bb9757b0694fc7a4",
+              "receipt_sha256": "f2123f90d6c18c522ef1d2767441ec158630a8d9c5496d3dcc711b8211b6f6cc"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            },
+            "part_energy.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "915690716320da18f51ffbd71e85525c3c7c40782a303909e6627f5e23035555"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "extract": {
+          "checks": null,
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "d63047747a0143359420d5a7b40edce9",
+              "receipt_sha256": "93daaec0630c70f8fc604b73f4eed2ebbea20dbe88d4c40a54b031fac6ad27b7"
+            },
+            "full": {
+              "job": "70485ef95e6941f0ac557ee7002be64e",
+              "receipt_sha256": "c5d44b44f0885332d0c657707007fbbdcb2472c12f12c2733ce5268eced173ba"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "9e09cace750153ea6561eb7f256d3cc624d02f8f1d425e449e0691aebcb91afe"
+            }
+          },
+          "verdict": null
+        }
+      },
+      "token": "0.0E-999"
+    },
+    "m09": {
+      "inputs": {
+        "glstat": "5726485d160e684cadcfd66de1d3be5ac1289c904e957e299bccc7c8879f0109",
+        "matsum": "654eb3ac425e7ec4045e18f68955d25e3fdbd8696c30433d0800e6b9b1900e4f"
+      },
+      "modes": {
+        "auto": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "5c8880e6ae4b4b81bd284fb5326d0eb4",
+              "receipt_sha256": "4b5d487efd01c4aeef93a3d5442f43ea5f307f120057e1a3a0c943d3fa767647"
+            },
+            "full": {
+              "job": "90a32d78eabc4b2e82905d6b0ffc59c8",
+              "receipt_sha256": "a662d1b46b11b09ac0540101f045cc882f6b346f059171d97d3f21b8e83e613c"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            },
+            "part_energy.csv": {
+              "hourglass": "5e-324",
+              "rows": 2,
+              "sha256": "2f4045dd06c9c1d62dee0e5e33ff4807d857f01dc105345b77c3bfa1948a00dc"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "explicit": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "f13fcebf782f402aaf386a17989ecfb7",
+              "receipt_sha256": "7d47546d35d73f2314af0c7c105afe09537b6ef8ab79e50287407d225acb3ca7"
+            },
+            "full": {
+              "job": "296ab80d50794dbf8c7089ac2f6606f1",
+              "receipt_sha256": "802cc11e4111a522c6cda58da46de0ec7dd7cc180d1e8827ddf018c928c04123"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            },
+            "part_energy.csv": {
+              "hourglass": "5e-324",
+              "rows": 2,
+              "sha256": "2f4045dd06c9c1d62dee0e5e33ff4807d857f01dc105345b77c3bfa1948a00dc"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "extract": {
+          "checks": null,
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "ba6f58489c4e422885f8026b9807742f",
+              "receipt_sha256": "e9b0a3498fc840085107229203d29159e5cd9010d1c5acef70e6df9b0fbadbe3"
+            },
+            "full": {
+              "job": "405e9aaecd984aa09539fbbf48480a6b",
+              "receipt_sha256": "ac62d8c2ac5ec5977cc6f74c39638fac0a504abf5dd8b9eea3880ca3c1bfe2a4"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": {
+              "hourglass": "5e-324",
+              "rows": 2,
+              "sha256": "cbd0a2e395ee06bce1279ab83167bc3418b2e18dbb4c38ab192ca12b14c3aa05"
+            }
+          },
+          "verdict": null
+        }
+      },
+      "token": "5e-324"
+    },
+    "m10": {
+      "inputs": {
+        "glstat": "5726485d160e684cadcfd66de1d3be5ac1289c904e957e299bccc7c8879f0109",
+        "matsum": "b95a66c50a4958007018ff9b7bc8dbd6ed567283c98fce4d2b1f094af50712c7"
+      },
+      "modes": {
+        "auto": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "4536650a4ac3452a9b19adbb883d8768",
+              "receipt_sha256": "68e872a2e06e1eab26788948d15f6f27fa22d9e67907ddb8ba428b39e7fa62da"
+            },
+            "full": {
+              "job": "69475a8e6b94421a9b18e2eef2bc6ba4",
+              "receipt_sha256": "4646b095ad51648cb09927cde2b1fe98db851fc08cbbd90f57782a507791f957"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            },
+            "part_energy.csv": {
+              "hourglass": "0.005",
+              "rows": 2,
+              "sha256": "0a98a6adb85d2205ef01106ffd9ad9557e31b41f60d8a3e28f7c22c7196ec51d"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "explicit": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "821a9252cd7d466eade839d6075d7919",
+              "receipt_sha256": "f7fd7e3795a62a3644aed6a63effba0881532a472476971a27fbd4591344d7ae"
+            },
+            "full": {
+              "job": "3a85705bb8e64e41b0b03697550664ce",
+              "receipt_sha256": "a84acb3dccccaa6960564cccb40962b9ad74bb169bd03d91f59411d78e3b18aa"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            },
+            "part_energy.csv": {
+              "hourglass": "0.005",
+              "rows": 2,
+              "sha256": "0a98a6adb85d2205ef01106ffd9ad9557e31b41f60d8a3e28f7c22c7196ec51d"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "extract": {
+          "checks": null,
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "a26568a1c77d48e8b37bf47140dfda2a",
+              "receipt_sha256": "1190216f0dbcd5ed1352ad296233a29c55dea6e900d3792b1bde5d936e0af803"
+            },
+            "full": {
+              "job": "58e351dcd5f143bbbf12049444a126be",
+              "receipt_sha256": "57b82739d538d9c42c057538b27c25ad3bbe7c2612ab4b8847b9b4a1631b2117"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": {
+              "hourglass": "0.005",
+              "rows": 2,
+              "sha256": "0264c01497735dfeab82d026e7fcae60bfda76fceb670f390c10b16e77df0f9b"
+            }
+          },
+          "verdict": null
+        }
+      },
+      "token": "+.5D-2"
+    },
+    "m11": {
+      "inputs": {
+        "glstat": "5726485d160e684cadcfd66de1d3be5ac1289c904e957e299bccc7c8879f0109",
+        "matsum": "87affe247dfcef5319ce4e867224094c5d272fedc102fa45fc94a109283fc4af"
+      },
+      "modes": {
+        "auto": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "4fa8bb410b344ae1bf51d8879474e0e4",
+              "receipt_sha256": "9b608abf9160a04f3c4883866a7da913eb3bc540f83fa1e289f8800223800e54"
+            },
+            "full": {
+              "job": "165f2df08d40469094ee7abab5af0226",
+              "receipt_sha256": "6945e743985a36e2c54df5abeb7e20bda4fa34b7bc12b8b958d276622b04c6bd"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            },
+            "part_energy.csv": {
+              "hourglass": "1.0",
+              "rows": 2,
+              "sha256": "c247ff1cf75c0ad45c8b9ee32db82012080d116ad2488b7316224a51156faca0"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "explicit": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": 0.0,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "309686aab379441d8b074e2091c9359d",
+              "receipt_sha256": "80dfdb93df56dd798e5969b78ce8aa62eb5656916a0f1a8dd46a1457c6e3e200"
+            },
+            "full": {
+              "job": "c0c90e8befdb4cb19409d23f80fee44f",
+              "receipt_sha256": "4992f4d0f133e2442a74bfb134971472e008da1912cba84b7e2e591f724c6b49"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "0.0",
+              "rows": 2,
+              "sha256": "e00f7f01f897f2c67fb1471e37c9f8253bf100a633f80a3b5b2fbc3c0ec81f77"
+            },
+            "part_energy.csv": {
+              "hourglass": "1.0",
+              "rows": 2,
+              "sha256": "c247ff1cf75c0ad45c8b9ee32db82012080d116ad2488b7316224a51156faca0"
+            }
+          },
+          "verdict": "metrics_only_no_thresholds"
+        },
+        "extract": {
+          "checks": null,
+          "error": null,
+          "passed": null,
+          "profiles": {
+            "compact": {
+              "job": "aab1abb1e5634be299e64495fce0606a",
+              "receipt_sha256": "6b2844988c2db0163a6b44b06837f0278987c52ca9c91283762ad46180721edd"
+            },
+            "full": {
+              "job": "04bf3cac831744e1a6a93f92091d7473",
+              "receipt_sha256": "2284edb0194e2cd3064bd500453afe40a0e548e1ec623e6daed4a59d0fa3b6e0"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": {
+              "hourglass": "1.0",
+              "rows": 2,
+              "sha256": "2a31932ecc7eef398ba3dd449a229a69b29fb14a40bad66bc727f3ee5bab6559"
+            }
+          },
+          "verdict": null
+        }
+      },
+      "token": "1."
+    },
+    "ratio-hourglass": {
+      "inputs": {
+        "glstat": "3f854cdeb94f066cb4dbe64c8447d5a156651a4a77367a14f0004e01f9cf44bf"
+      },
+      "modes": {
+        "check": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": 0.0,
+              "maximum": 0.0,
+              "passed": true,
+              "status": "passed"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": true,
+          "profiles": {
+            "compact": {
+              "job": "4bf30eb8a5584bcea1fdb4de77220841",
+              "receipt_sha256": "a83dc44185afab0722fcc9b394fcc41470b6814328e8a329211baeb25cea3fe3"
+            },
+            "full": {
+              "job": "dd525e56f2c14dd09e4fb371cc640939",
+              "receipt_sha256": "e6ecce8ee7cd6f4adbc75ef606078efb04361a96ef9bf1152a16d663a890a313"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "1e-308",
+              "rows": 2,
+              "sha256": "a59ad64e4847fa2dcf194f9058d27c1aa8048e14ff352d6829ff06f67fff54ee"
+            }
+          },
+          "verdict": "passed"
+        }
+      },
+      "token": "1e-308 / 1e38"
+    },
+    "ratio-kinetic": {
+      "inputs": {
+        "glstat": "49a27982b7fdf761dfdd88738cfb5d78a1a8c0f62260a2e6ffbbc269e533f491"
+      },
+      "modes": {
+        "check": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": 0.0,
+              "maximum": 0.0,
+              "passed": true,
+              "status": "passed"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": true,
+          "profiles": {
+            "compact": {
+              "job": "6f683856d416468b9164f95614d9794a",
+              "receipt_sha256": "941d2f53094d6f7a85b32240d26d310c0d59078018db39bef16c2b563b1e3473"
+            },
+            "full": {
+              "job": "6b96848396844baa9f30292479c6d997",
+              "receipt_sha256": "c68f2f74dad29f5c71af22d4ec0227e5f463bab20f4827665dbc3803889760a5"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "",
+              "rows": 2,
+              "sha256": "387175a94c03ba62fe94ef06d01cd7864fdbfb86999686210ebdb883c6f61e31"
+            }
+          },
+          "verdict": "passed"
+        }
+      },
+      "token": "1e-308 / 1e38"
+    },
+    "ratio-residual": {
+      "inputs": {
+        "glstat": "1cbb779e0968b523866b01596260368b989c0121968ea313bb86a4f3442538d1"
+      },
+      "modes": {
+        "check": {
+          "checks": {
+            "energy_balance": {
+              "limit": 0.0,
+              "maximum": 0.0,
+              "passed": true,
+              "status": "passed"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            }
+          },
+          "error": null,
+          "passed": true,
+          "profiles": {
+            "compact": {
+              "job": "9e0f72525aa843d890100627a1d0012a",
+              "receipt_sha256": "e3fc1e5df5a137186f38d8b96795545b8ad74b12fa16b38bb9ca3e915c28024e"
+            },
+            "full": {
+              "job": "4692678157c44df7bc71d74c56317bdb",
+              "receipt_sha256": "683535ebc378afe0ac377825634a022ab0395e66094708fef943ea20c7062370"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "",
+              "rows": 3,
+              "sha256": "8b18fd9b2ce963a4176bc4a663584c71ef5ad05deed099bc4ba274667cadfa66"
+            }
+          },
+          "verdict": "passed"
+        }
+      },
+      "token": "1e-308 / 1e38"
+    },
+    "ratio-sliding": {
+      "inputs": {
+        "glstat": "e82d910e18d0545015af284a51b37e9038ab80ca2fa0aacbad44c88208f57e97"
+      },
+      "modes": {
+        "check": {
+          "checks": {
+            "energy_balance": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "hourglass_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "kinetic_energy": {
+              "limit": null,
+              "maximum": null,
+              "passed": null,
+              "status": "not_applicable"
+            },
+            "sliding_energy": {
+              "limit": 0.0,
+              "maximum": 0.0,
+              "passed": true,
+              "status": "passed"
+            }
+          },
+          "error": null,
+          "passed": true,
+          "profiles": {
+            "compact": {
+              "job": "c9f1655f4b6746758721716cc942f646",
+              "receipt_sha256": "532a57bdf45a2ace8cbdfa021975d0dfb75b8233bad951e656f6f4b214d415aa"
+            },
+            "full": {
+              "job": "2df0a3ee2670429fa544c403dda70a8d",
+              "receipt_sha256": "d7d9111f13aac7d649833129a2204d7da3902df9432711a745c22e15ad240ee1"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": {
+              "hourglass": "",
+              "rows": 2,
+              "sha256": "b047f2a2ea2d4ee643d1513f0283b4cfc1b15bf499ba2395a56ffa14bf43250b"
+            }
+          },
+          "verdict": "passed"
+        }
+      },
+      "token": "1e-308 / 1e38"
+    }
+  },
+  "driver_sha256": "b57e310b51e9935b78601c2cb9cdee63563d82fd1bab36f86867d94f53b4c97b",
+  "native_executed": false,
+  "solver_executed": false,
+  "source": {
+    "count": 1388,
+    "head": "1eaed4d067d96b1bd1e193b4f7d521990288713e",
+    "snapshot": "2acd5571d228cffa8b8bce3c259ede891498a4d8141f9e54e7be4fdfc5b5c61e",
+    "tree": "51f8c56cac6be8cbe7407841b4ee5c80a1d28a68"
+  }
+}
