@@ -11,6 +11,7 @@ from version_policy_evidence import assert_version_extension
 from examples.workflows import glstat_native as workflow
 from ls_prepost_mcp import native_glstat as native
 from tests.compact_policy_evidence import assert_compact_direct_extension
+from tests.energy_reader_evidence import assert_native_energy_reader
 from tests.server_policy_evidence import assert_server_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -172,7 +173,10 @@ def test_single_check_energy_call_five_versions_cover_the_same_stored_channels()
     for name in ("energy_tools.py", "domain/results/energy.py", "domain/results/energy_readers.py"):
         assert after["src/ls_prepost_mcp/" + name] == prior_modules[name]
     for name, checksum in modules.items():
-        assert digest(ROOT / name) == checksum, name
+        if name == "src/ls_prepost_mcp/domain/results/energy_readers.py":
+            assert_native_energy_reader(ROOT / name, checksum, recent, "ascii")
+        else:
+            assert digest(ROOT / name) == checksum, name
     assert recent.keys() == measured.keys()
     assert all(len(study["runs"]) == 15 for study in (measured, recent))
     assert sum(row["samples"] for row in recent["runs"]) == 116765

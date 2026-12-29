@@ -70,3 +70,36 @@ def test_repair_changes_only_expected_results_and_retains_archived_counterexampl
     assert CASES["bad-explicit"]["status"] == CASES["bolt-bad-explicit"]["status"] == "failed"
     for key in ("bad-auto", "bolt-bad-auto", "disjoint", "duplicate", "backward", "bolt-shifted"):
         assert CASES[key]["status"] == "partial"
+
+
+def test_original_fifth_review_inputs_keep_their_results_after_the_additional_matsum_repair():
+    path = FILE.with_name("host-d73.json")
+    stamp = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    assert stamp == "e6170eb91d06bda5c2df93cfbc75c385664d3a30f4703c92c0c190a08adba68c"
+    current = json.loads(path.read_bytes())
+    assert current["calls"] == 56 and current["cases"].keys() == CASES.keys()
+    assert current["candidate"] is current["native_executed"] is current["solver_executed"] is False
+    source = current["source"]
+    assert source["head"] == "ba182e30b012c56ef535c30b470acdff5d34b6f4"
+    assert source["tree"] == "8de3022db51e3a2f284f25aa7a69631fb86cc5f7" and not source["changed"]
+    assert source["snapshot"] == "ca2a1cb4751a29c6a445f87741d628ccd6113d9221e9f440872cb59fdddec40a"
+    before = DATA["source"]["modules"]
+    assert before.keys() == source["modules"].keys()
+    changed, = [k for k in before if before[k] != source["modules"][k]]
+    assert changed == "src/ls_prepost_mcp/domain/results/energy_readers.py"
+    raw = subprocess.check_output(["git", "show", source["head"] + ":" + changed], cwd=ROOT)
+    assert hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest() == source["modules"][changed]
+    jobs = [row[p] for proof in (PRIOR, DATA, current) for row in proof["cases"].values() for p in ("full", "compact")]
+    assert len(jobs) == len({r["job"] for r in jobs}) == len({r["receipt_sha256"] for r in jobs}) == 168
+    for name, row in current["cases"].items():
+        old = CASES[name]
+        assert row.keys() == old.keys() and row["files"].keys() == old["files"].keys()
+        assert all(row[k] == old[k] for k in row.keys() - {"files", "full", "compact"})
+        different = {k for k, v in old["files"].items() if row["files"][k] != v}
+        # The generated controls moved. Their CSVs and input bytes must still match exactly.
+        if name.startswith(("al-", "qd-")) or name in {"bolt-auto", "bolt-explicit"}:
+            assert not different
+        elif "summary.json" in row["files"]:
+            assert different == {"summary.json"}
+        else:
+            assert not different

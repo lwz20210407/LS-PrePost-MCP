@@ -144,10 +144,28 @@ def test_selector_handoff_binds_readers_and_real_stdio_methods():
     assert {name for name in modules if modules[name] != actual[name]} == {
         "src/ls_prepost_mcp/domain/model/geometry.py", "src/ls_prepost_mcp/compact_server.py",
     }
-    for name, token in modules.items():
-        assert digest(ROOT / name) == token
     preceding, renewed = _compare_handoffs(last, latest)
     assert len(history | jobs | preceding | renewed) == 322
+    path = PATH.with_name("observations-72.json")
+    assert digest(path) == "c89ba051fe7ea64b0d0c0bce34d549cbb381fb6eb5596549ea95af2e4c6d51d5"
+    observed = json.loads(path.read_bytes())
+    assert observed["head"] == "2d5d432e0bab94fb94d7b771a25aef5d08738874"
+    assert observed["tree"] == "256242729c50f184b4c1bdc64b631ebfb2a61b85"
+    assert observed["snapshot"] == "d80d00a2951fc179ad88442faa4878a2594b1b4d1c5c97dd47a239badc6c11d5"
+    assert observed["source_file_count"] == 1353
+    assert observed.keys() == latest.keys()
+    assert {k for k in observed if observed[k] != latest[k]} == {
+        "head", "tree", "snapshot", "source_file_count", "sources_lf", "rows",
+    }
+    sources = observed["sources_lf"]
+    assert sources.keys() == modules.keys()
+    assert {name for name in sources if sources[name] != modules[name]} == {
+        "src/ls_prepost_mcp/model_target_tools.py",
+    }
+    for name, token in sources.items():
+        assert digest(ROOT / name) == token
+    same, fresh = _compare_handoffs(latest, observed)
+    assert same == renewed and len(history | jobs | preceding | renewed | fresh) == 368
 
 
 def _verify_precision(before, last, history):
