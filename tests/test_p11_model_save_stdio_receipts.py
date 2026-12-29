@@ -7,7 +7,7 @@ from pathlib import Path
 from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
-RECORD = ROOT / "docs/decisions/evidence/p11-save-stdio/assembly-entry.json"
+RECORD = ROOT / "docs/decisions/evidence/p11-save-stdio/output-guard.json"
 BUILDS = {f"4.{n}.0.1" for n in range(10, 15)}
 TOOLS = {"compact": "lspp_run_operation", "full": "save_model"}
 TYPOS = ["expected_count", "expected_part_id", "output_dir"]
@@ -17,23 +17,19 @@ PARTS = [10, 20, 100]
 
 def read():
     blob = RECORD.read_bytes().replace(b"\r\n", b"\n")
-    assert hashlib.sha256(blob).hexdigest() == "c5a2a44535c0501cacc45aa5ff8fafbb70d33ed8fcae7b97aa4113ea9bb62a8d"
+    assert hashlib.sha256(blob).hexdigest() == "2763a0cbbe3f314c8d8352e4f44bd6d42037e9d708dd03fe91cf45de88ac61f7"
     return json.loads(blob)
 
 
 def test_save_model_stdio_five_builds_bind_source_and_preserve_previous_failure():
     record = read()
-    assert record["actual_git_revision"] == "565bf203fb9d52a31c2a74469a995b75749d2b52"
-    assert record["source_tree"] == "1b8766b823bb8d0c540e29963d7f20186c2da3e8"
-    assert record["source_count"] == 1226
-    assert record["source_snapshot_sha256"] == "1c7846ba41f1a3025375a80cb9d035d254c9bf37e3156708bb9abc7cdcbbeaf4"
+    assert record["actual_git_revision"] == "648be4db083f78f8b7304190093100e4593787ae"
+    assert record["source_tree"] == "5539dd7f3ac035c7c8cfbe19e358713a4439050a"
+    assert record["source_count"] == 1286
+    assert record["source_snapshot_sha256"] == "4cd698456e62e7d08a9dc6a5798407cd0c23349a9f89732956d5642c51e00e47"
+    assert record["plan_sha256"] == "44c3d563fb0e14fde68998619806e40e691d5788cfbf757407fb8b1a465d41ff"
     assert len(record["source_identity"]) == 14
-    # The calibrated G01 guard was appended after this five-build capture.
-    policy = "src/ls_prepost_mcp/native/versions.py"
-    assert_version_extension(ROOT / policy, record["source_identity"][policy])
     for path, checksum in record["source_identity"].items():
-        if path == policy:
-            continue
         content = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
         assert hashlib.sha256(content).hexdigest() == checksum, path
     prior = record["prior"]
@@ -116,16 +112,32 @@ def test_before_and_after_model_check_change_are_separate_equivalent_runs():
     assert old["actual_git_revision"] == "c7e5663c553718f81328e42108cf388ac7cf07bf"
     assert old["source_tree"] == "6b55cee8228233ee0e76b9e879975bb0a9be640d"
     assert old["source_count"] == 1180
+    capture = RECORD.with_name("assembly-entry.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(capture).hexdigest() == "c5a2a44535c0501cacc45aa5ff8fafbb70d33ed8fcae7b97aa4113ea9bb62a8d"
+    assembly = json.loads(capture)
+    assert assembly["actual_git_revision"] == "565bf203fb9d52a31c2a74469a995b75749d2b52"
+    assert assembly["source_tree"] == "1b8766b823bb8d0c540e29963d7f20186c2da3e8"
+    assert assembly["source_count"] == 1226
+    assert assembly["source_snapshot_sha256"] == "1c7846ba41f1a3025375a80cb9d035d254c9bf37e3156708bb9abc7cdcbbeaf4"
+    assert len(assembly["source_identity"]) == 14
+    policy = "src/ls_prepost_mcp/native/versions.py"
+    assert_version_extension(ROOT / policy, assembly["source_identity"][policy])
+    a, b = assembly["source_identity"], new["source_identity"]
+    assert a.keys() == b.keys()
+    assert {path for path in a if a[path] != b[path]} == {
+        policy, "src/ls_prepost_mcp/server.py", "src/ls_prepost_mcp/model_target_tools.py",
+        "src/ls_prepost_mcp/domain/model/persist.py",
+    }
     for key in ("task", "input_tree", "prior", "auditor_sha256"):
-        assert old[key] == last[key] == new[key]
-    for former, recent in ((old, last), (last, new)):
+        assert old[key] == last[key] == assembly[key] == new[key]
+    for former, recent in ((old, last), (last, assembly)):
         prior_modules, current_modules = former["source_identity"], recent["source_identity"]
         assert current_modules.keys() == prior_modules.keys()
         assert {path for path in prior_modules if current_modules[path] != prior_modules[path]} == {
             "src/ls_prepost_mcp/model_target_tools.py"
         }
     ids, receipts = [], []
-    for record in (old, last, new):
+    for record in (old, last, assembly, new):
         for group in record["groups"]:
             for request in group["requests"]:
                 ids.append(request.pop("job_id"))
@@ -135,6 +147,6 @@ def test_before_and_after_model_check_change_are_separate_equivalent_runs():
                     receipts.append(check.pop("engine_sha256"))
                     receipts.append(check.pop("reply_sha256"))
                     assert check.pop("pid") > 0
-    assert len(ids) == len(set(ids)) == 210
-    assert len(receipts) == len(set(receipts)) == 330
-    assert old["groups"] == last["groups"] == new["groups"]
+    assert len(ids) == len(set(ids)) == 280
+    assert len(receipts) == len(set(receipts)) == 440
+    assert old["groups"] == last["groups"] == assembly["groups"] == new["groups"]

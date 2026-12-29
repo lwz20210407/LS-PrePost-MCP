@@ -16,7 +16,12 @@ SELECTOR = ROOT / "docs/decisions/evidence/i08-selector-discovery/evidence.json"
 STRICT = ROOT / "docs/decisions/evidence/i08-strict-discovery/evidence.json"
 RESULTS = ROOT / "docs/decisions/evidence/i08-result-selector-discovery/evidence.json"
 RECIPE_SWEEP = ROOT / "docs/decisions/evidence/i08-recipe-sweep-discovery/evidence.json"
-CURRENT = ROOT / "docs/decisions/evidence/i08-keyword-view-discovery/evidence.json"
+KEYWORD_VIEW = ROOT / "docs/decisions/evidence/i08-keyword-view-discovery/evidence.json"
+MESH = ROOT / "docs/decisions/evidence/i08-compact-mesh-discovery/evidence.json"
+CONTACT_FIELD = ROOT / "docs/decisions/evidence/i08-contact-field-discovery/evidence.json"
+PID = ROOT / "docs/decisions/evidence/i08-pid-discovery/evidence.json"
+QUALITY = ROOT / "docs/decisions/evidence/i08-quality-discovery/evidence.json"
+CURRENT = ROOT / "docs/decisions/evidence/i08-erosion-discovery/evidence.json"
 RESULT_SOURCES = {"src/ls_prepost_mcp/" + name for name in (
     "field_metrics_tools.py", "history_tools.py", "result_selector.py", "post_tools.py", "automation/sweeps.py"
 )}
@@ -245,17 +250,25 @@ def test_automation_movie_commit_added_three_and_preserved_every_prior_declarati
     assert [r for r in after["operations"] if r["name"] not in ADDED] == before["operations"]
 
 
-@pytest.mark.parametrize("path", [AUTOMATION, RECORDED, VELOCITY, SELECTOR, STRICT, RESULTS, RECIPE_SWEEP, CURRENT],
-                         ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery", "strict-discovery", "result-selector", "recipe-sweep", "keyword-view"])
+@pytest.mark.parametrize(
+    "path", [AUTOMATION, RECORDED, VELOCITY, SELECTOR, STRICT, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW,
+             MESH, CONTACT_FIELD, PID, QUALITY, CURRENT],
+    ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery", "strict-discovery",
+         "result-selector", "recipe-sweep", "keyword-view", "compact-mesh", "contact-field", "pid", "quality", "erosion"],
+)
 def test_captured_product_and_suite_bytes_are_bound_to_each_real_execution(path):
     data = json.loads(path.read_bytes())
-    sources = PRODUCTS | SCHEMA_SOURCES if path in (STRICT, SELECTOR, RESULTS, RECIPE_SWEEP, CURRENT) else PRODUCTS
-    if path in (STRICT, RESULTS, RECIPE_SWEEP, CURRENT):
+    sources = PRODUCTS | SCHEMA_SOURCES if path in (STRICT, SELECTOR, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, CURRENT) else PRODUCTS
+    if path in (STRICT, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, CURRENT):
         sources |= STRICT_SOURCES
-    if path in (RESULTS, RECIPE_SWEEP, CURRENT):
+    if path in (RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, CURRENT):
         sources |= RESULT_SOURCES
-    if path == CURRENT:
+    if path in (KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, CURRENT):
         sources |= {"src/ls_prepost_mcp/view_tools.py"}
+    if path in (MESH, CONTACT_FIELD, PID, QUALITY, CURRENT):
+        sources |= {"src/ls_prepost_mcp/automation/mesh_recipes.py"}
+    if path in (CONTACT_FIELD, PID, QUALITY, CURRENT):
+        sources |= {"src/ls_prepost_mcp/automation/contact_recipes.py"}
     assert {row["path"] for row in data["product_source_identity"]} == sources
     assert len(data["product_source_identity"]) == len(sources)
     assert len(data["test_source_identity"]) == 4
@@ -299,19 +312,27 @@ def test_recorded_fringe_wire_catalog_preserves_metadata_and_reviewed_parameter_
     for name, expected in previous["repository_lf_sha256"].items():
         original = (AUTOMATION.parent / name).read_bytes().replace(b"\r\n", b"\n")
         assert hashlib.sha256(original).hexdigest() == expected
-    # The captured Git blobs are checked for each revision above. Only these two
-    # original product files changed when the strict schemas were published.
-    latest = json.loads(STRICT.read_bytes())
-    changed = set()
+    # The first strict schemas changed two original products. The compact
+    # entry points changed server.py again after the keyword and view replay.
+    strict = json.loads(STRICT.read_bytes())
+    before_compact = json.loads(KEYWORD_VIEW.read_bytes())
+    active = json.loads(CURRENT.read_bytes())
+    first, second = set(), set()
     for group in ("product_source_identity", "test_source_identity"):
-        current_files = {item["path"]: item for item in latest[group]}
+        strict_files = {item["path"]: item for item in strict[group]}
+        prior_files = {item["path"]: item for item in before_compact[group]}
+        active_files = {item["path"]: item for item in active[group]}
         for row in data[group]:
-            code = (ROOT / row["path"]).read_bytes().replace(b"\r\n", b"\n")
-            current_row = current_files[row["path"]]
-            assert hashlib.sha256(code).hexdigest() == current_row["sha256_lf"]
-            if row != current_row:
-                changed.add(row["path"])
-    assert changed == {"src/ls_prepost_mcp/server.py", "src/ls_prepost_mcp/compact_server.py"}
+            path = row["path"]
+            assert strict_files[path] == prior_files[path]
+            if row != strict_files[path]:
+                first.add(path)
+            if strict_files[path] != active_files[path]:
+                second.add(path)
+            code = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+            assert hashlib.sha256(code).hexdigest() == active_files[path]["sha256_lf"]
+    assert first == {"src/ls_prepost_mcp/server.py", "src/ls_prepost_mcp/compact_server.py"}
+    assert second == {"src/ls_prepost_mcp/server.py"}
     current, old = data["catalog"], prior["catalog"]
     for key, value in old.items():
         if key not in {"focus", "raw_sha256", "full_rejects_extra", "all_parameter_tables_sha256"}:
@@ -536,6 +557,9 @@ def test_current_descriptions_cover_every_name_and_operation_id_without_invoking
     settings = Settings(tmp_path)
     full = {item.name: item for item in asyncio.run(build_server(settings, "full").list_tools())}
     compact = CompactTools(Service(settings))
+    wrappers = asyncio.run(build_server(settings, "compact").list_tools())
+    assert {t.name: sha(t.inputSchema) for t in wrappers} == catalog["strict_compact_entrypoints"]
+    assert len(wrappers) == 3 and all(t.inputSchema["additionalProperties"] is False for t in wrappers)
     assert len(full) == catalog["registered"] and len(catalog["focus"]) == 25
     canonical = {op.name for op in OPERATIONS if op.name == op.target}
     assert canonical == set(catalog["full_rejects_extra"]) == set(catalog["focus"])
@@ -659,7 +683,7 @@ def test_recipe_and_sweep_changes_leave_each_wire_profile_identical():
 
 def test_view_and_keyword_discovery_only_add_optional_fields_and_refresh_four_descriptions():
     data, prior = _review_refresh(
-        CURRENT, RECIPE_SWEEP, "e52d7bcf902bb7c09cc7060a6e7a89fd3dfc1fcb12af19971c9dfafe94ed144d"
+        KEYWORD_VIEW, RECIPE_SWEEP, "e52d7bcf902bb7c09cc7060a6e7a89fd3dfc1fcb12af19971c9dfafe94ed144d"
     )
     assert data["actual_git_revision"] == "565bf203fb9d52a31c2a74469a995b75749d2b52"
     assert data["complete_source_files"] == 1226 and data["verified_archive_blobs"] == 3033
@@ -698,3 +722,101 @@ def test_view_and_keyword_discovery_only_add_optional_fields_and_refresh_four_de
                 assert options[field] == {
                     "anyOf": [{"type": "string"}, {"type": "null"}], "title": title, "default": None,
                 }
+
+
+def test_compact_entrypoint_contract_and_recipe_descriptions_preserve_operation_arguments():
+    data, prior = _review_refresh(MESH, KEYWORD_VIEW, "7cadc307639477ed1f27464c9e69706741d1fc5301234a03c571fe995e68aa05")
+    assert data["actual_git_revision"] == "b01da85d37537780e38dd9ed6b0ebbef50b1a003"
+    assert data["complete_source_files"] == 1254 and data["verified_archive_blobs"] == 3134
+    history = data["previous_evidence"]
+    assert history["changed_bound_sources"] == [
+        "src/ls_prepost_mcp/automation/recipes.py", "src/ls_prepost_mcp/model_target_tools.py",
+        "src/ls_prepost_mcp/server.py",
+    ]
+    assert history["added_bindings"] == ["src/ls_prepost_mcp/automation/mesh_recipes.py"]
+    assert not history["wire_identical"]
+    now, old = data["catalog"], prior["catalog"]
+    assert now["relative_to"] == prior["actual_git_revision"]
+    assert now["prior_raw_sha256"] == old["raw_sha256"]
+    assert all(now["raw_sha256"][k] != old["raw_sha256"][k] for k in ("default", "full", "compact"))
+    assert set(now["strict_compact_entrypoints"]) == {
+        "lspp_find_operations", "lspp_describe_operation", "lspp_run_operation",
+    }
+    for key in ("all_parameter_tables_sha256", "verified_full_and_compact_schemas_sha256",
+                "validated_metadata_sha256", "full_rejects_extra", "focus"):
+        assert now[key] == old[key]
+    assert now["changed_schemas"] == [] and now["changed_descriptions"] == ["find_recipe", "run_recipe"]
+    assert now["differences"]["compact_summaries"] == ["run_recipe"]
+    assert now["differences"]["compact_method_resolutions"] == 0
+    descriptions = now["differences"]["description_sha256"]
+    prior_descriptions = old["differences"]["description_sha256"]
+    assert {k for k in descriptions if descriptions[k] != prior_descriptions.get(k)} == {"find_recipe", "run_recipe"}
+
+
+def test_contact_recipe_and_field_discovery_update_only_three_descriptions():
+    record, previous = _review_refresh(
+        CONTACT_FIELD, MESH, "260a32efa03bb8ef6e3b5e7ac609c30ab70b60637e24347f574979b0149f3d94"
+    )
+    assert record["actual_git_revision"] == "9d77ff8f0070e80a7162c399969cc46dbb07ad93"
+    assert record["complete_source_files"] == 1276 and record["verified_archive_blobs"] == 3262
+    history = record["previous_evidence"]
+    assert history["changed_bound_sources"] == [
+        "src/ls_prepost_mcp/automation/recipes.py", "src/ls_prepost_mcp/automation/sweeps.py",
+        "src/ls_prepost_mcp/field_metrics_tools.py", "src/ls_prepost_mcp/history_tools.py",
+    ]
+    assert history["added_bindings"] == ["src/ls_prepost_mcp/automation/contact_recipes.py"]
+    assert history["wire_identical"] is False
+    now, prior = record["catalog"], previous["catalog"]
+    assert now["relative_to"] == previous["actual_git_revision"]
+    assert now["prior_raw_sha256"] == prior["raw_sha256"]
+    assert all(now["raw_sha256"][key] != prior["raw_sha256"][key] for key in ("default", "full", "compact"))
+    changed = ["extract_field", "find_recipe", "run_recipe"]
+    assert not now["changed_schemas"] and now["changed_descriptions"] == changed
+    assert now["differences"]["compact_summaries"] == ["run_recipe"]
+    desc, earlier = (r["differences"]["description_sha256"] for r in (now, prior))
+    assert desc.keys() == earlier.keys()
+    assert sorted(k for k in desc if desc[k] != earlier[k]) == changed
+    assert {k for k in prior if prior[k] != now[k]} == {
+        "raw_sha256", "relative_to", "prior_raw_sha256", "differences", "changed_descriptions",
+    }
+
+
+def test_model_id_refresh_has_unchanged_wire_bytes_and_preserves_the_contact_capture():
+    record, previous = _review_refresh(
+        PID, CONTACT_FIELD, "20b60c3f9d984c31da3644585ba800c48d4e798526ad122b8be6b9e595ad3596"
+    )
+    assert record["actual_git_revision"] == "2b639fafde8049342b796d389fd52a68b3f0bb22"
+    assert record["complete_source_files"] == 1277 and record["verified_archive_blobs"] == 3263
+    history = record["previous_evidence"]
+    assert history["changed_bound_sources"] == ["src/ls_prepost_mcp/model_target_tools.py"]
+    assert history["added_bindings"] == [] and history["wire_identical"] is True
+    now, prior = record["catalog"], previous["catalog"]
+    assert now == dict(
+        prior, relative_to=previous["actual_git_revision"], prior_raw_sha256=prior["raw_sha256"],
+        changed_descriptions=[], differences=dict(prior["differences"], compact_summaries=[]),
+    )
+
+
+def test_quality_coverage_update_retains_the_pid_capture_and_wire_bytes():
+    record, previous = _review_refresh(
+        QUALITY, PID, "cfd10fda5d2b5cefaa48c19c01cd0e63cf24f128830947c9f9b6de6e1adade48"
+    )
+    assert record["actual_git_revision"] == "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd"
+    assert record["complete_source_files"] == 1282 and record["verified_archive_blobs"] == 3297
+    history = record["previous_evidence"]
+    assert history["changed_bound_sources"] == ["src/ls_prepost_mcp/model_target_tools.py"]
+    assert history["added_bindings"] == [] and history["wire_identical"] is True
+    assert record["catalog"] == dict(previous["catalog"], relative_to=previous["actual_git_revision"])
+
+
+def test_contact_switches_update_keeps_stable_tool_signatures_and_previous_discovery():
+    record, previous = _review_refresh(
+        CURRENT, QUALITY, "219f574da81a02d898365e0ee06747d342fe32849cdbcd305e78bd4639f2ee99"
+    )
+    assert record["schema_version"] == 14
+    assert record["actual_git_revision"] == "30f363f00baa08c38dd398f96190c5188e34c8d3"
+    assert record["complete_source_files"] == 1287 and record["verified_archive_blobs"] == 3302
+    history = record["previous_evidence"]
+    assert history["changed_bound_sources"] == ["src/ls_prepost_mcp/automation/contact_recipes.py"]
+    assert history["added_bindings"] == [] and history["wire_identical"] is True
+    assert record["catalog"] == dict(previous["catalog"], relative_to=previous["actual_git_revision"])

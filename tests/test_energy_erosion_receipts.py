@@ -56,6 +56,20 @@ def test_public_glstat_sources_and_current_replay():
     for a, b in zip(replay["cases"], new["cases"], strict=True):
         assert a.keys() == b.keys() and {key for key in a if a[key] != b[key]} == keys
     assert len({r[k] for data in [CURRENT, replay, new] for r in data["cases"] for k in keys}) == 432
+    recent = path.with_name("erosion-d53.json")
+    assert digest(recent) == "f2edba5513c23927398897cfd9452d39eee8410bef23e6663df3742a3d43b42c"
+    current_run = json.loads(recent.read_bytes())
+    assert current_run["head"] == "9f9131caea704f8e2629562bbff7d27fdc0e7c52"
+    assert current_run["tree"] == "006a215a59fdcde3463aea4d39f581e7c53f6797"
+    assert current_run["snapshot"] == "8b9b6a7d1bfffef500f2b055c229c6996bad76544a62c20b58dd3ff93c8cfa0f"
+    assert set(current_run["modules_sha256_lf"]) == set(current)
+    assert {k for k, v in current.items() if current_run["modules_sha256_lf"][k] != v} == {"energy_tools.py"}
+    current = current_run["modules_sha256_lf"]
+    assert current_run["profiles"] == new["profiles"] and current_run["native_jobs"] == 0
+    assert current_run["archive_sha256_lf"] == digest(FILE) and current_run["args"] == new["args"]
+    for a, b in zip(new["cases"], current_run["cases"], strict=True):
+        assert a.keys() == b.keys() and {key for key in a if a[key] != b[key]} == keys
+    assert len({r[k] for data in [CURRENT, replay, new, current_run] for r in data["cases"] for k in keys}) == 576
     for name, expected in current.items():
         assert digest(ROOT / "src/ls_prepost_mcp" / name) == expected
     cases = replay["cases"]

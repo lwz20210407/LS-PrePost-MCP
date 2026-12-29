@@ -1,0 +1,242 @@
+{
+  "schema_version": 3,
+  "task": "A09",
+  "native_executed": false,
+  "solver_executed": false,
+  "acceptance_changed": false,
+  "independent": "Python -I -B -S, standard library only",
+  "reader": "5a6eb99ed62ad40ba21f1e9fa342713ba5892a092e62a56644177c74b25e5af7",
+  "controls": {
+    "D59": {
+      "head": "648be4db083f78f8b7304190093100e4593787ae",
+      "snapshot": "4cd698456e62e7d08a9dc6a5798407cd0c23349a9f89732956d5642c51e00e47",
+      "files": 1286,
+      "driver": "a958c575a7cf8051e597b6dd9db19fb8f1dce7af5b1024bc09405c1d61202400",
+      "native": false,
+      "results": [
+        {
+          "input_digest": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+          "job": "078eefd533d44ffca8b86f2c9c9e3a42",
+          "filename": "distance.csv",
+          "original_sha256": "5328d2021e8695f4e56c7badf4c0c212898c91cd6f1fb59f3142f47c28632ff0",
+          "damaged_sha256": "b8db0cd55a41bae7cd1922708a32020e9640af65dd93259e6982c59990794183",
+          "retained_job": "6cb54233d7c04ab886358f9cf82ab173",
+          "retained_manifest_sha256": "dc90103307f2172e4ee68fd92983d1bd4e6f1187a0306e8e44d948402a05a269",
+          "false_success": false,
+          "prior_publication_intact": true,
+          "refusals": [
+            "Sweep case C0 failed verification before publication: Expected two physical CSV lines in c00/distance.csv",
+            "Sweep case C0 (c00/case.json) failed verification on resume: Expected two physical CSV lines in c00/distance.csv",
+            "Sweep case C0 (c00/case.json) failed verification on resume: Expected two physical CSV lines in c00/distance.csv"
+          ],
+          "restored": true,
+          "repeat_unchanged": true,
+          "newly_dispatched": [
+            1,
+            2
+          ],
+          "manifest_sha256": "1091f0d2495ffa60734f4af65d692cdcf025d55b7beb7af193a36551b93eeec1"
+        },
+        {
+          "input_digest": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+          "job": "6313f29cdb854459993a099b42723f40",
+          "filename": "case.json",
+          "original_sha256": "4177903f13a6ffa128770399728ff14b746ba9d57233a9156ae6d3e69059cefe",
+          "damaged_sha256": "b8db0cd55a41bae7cd1922708a32020e9640af65dd93259e6982c59990794183",
+          "retained_job": "bb1cea0aa7534b2ca442917bf8467298",
+          "retained_manifest_sha256": "ad08c4250c3c6c919b7853fb13097c5934008b7ea032e40fe3fb19d46391ab1c",
+          "false_success": false,
+          "prior_publication_intact": true,
+          "refusals": [
+            "Sweep case C0 failed verification before publication: Published receipt changed",
+            "Sweep case C0 (c00/case.json): Completed receipt changed",
+            "Sweep case C0 (c00/case.json): Completed receipt changed"
+          ],
+          "restored": true,
+          "repeat_unchanged": true,
+          "newly_dispatched": [
+            1,
+            2
+          ],
+          "manifest_sha256": "47628ee0f829584018e2c01d97805de3a5957acef88363a1c62d91467a019bb2"
+        }
+      ],
+      "sweeps_lf": "f8ddfa1ebf2fb40c1d7699d85d0fe7b6662b262ffde6e2bb1aaf4c0876e4fa40",
+      "private_files": 30,
+      "private_snapshot": "beebfd37125e45138175c08e436da15bbf4d6da7a3d78c538f1421973294f224"
+    }
+  },
+  "source_lf": {
+    "src/ls_prepost_mcp/automation/recipes.py": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759",
+    "src/ls_prepost_mcp/automation/sweep_receipts.py": "3bec691409c68e1620e85dfd4873dc7580b3e45a0bfae979106d5eaa20c06006",
+    "src/ls_prepost_mcp/automation/sweeps.py": "f8ddfa1ebf2fb40c1d7699d85d0fe7b6662b262ffde6e2bb1aaf4c0876e4fa40",
+    "src/ls_prepost_mcp/automation/velocity_sweep.py": "0fa18ab3fa7190eb5b00aecceaf271e1b081f08d9f999b595994fba307606ef9",
+    "src/ls_prepost_mcp/compact_server.py": "8b1bf2051503d21e1d2c0a8511b3f20a5631a0386db83efab93f2fbe17df73ee",
+    "src/ls_prepost_mcp/config.py": "7d58190a6aff3175ca2e68614fc4ff8bc0b24b94cb2b8c144dbeba6d199bab56",
+    "src/ls_prepost_mcp/domain/model/access.py": "69e7b3fcbb4370db720768b88da4a41b8dc45a8e41b5569a78e5d2de6859a44f",
+    "src/ls_prepost_mcp/domain/model/deck.py": "469075eea1e0c8a98ea24a2e632bfec7d4fd3bff529fe759f009698a01cc4d89",
+    "src/ls_prepost_mcp/domain/model/geometry.py": "0329b6e4de1e88144ea444fedd66fb929a072b4f82948661f5954b2e21cacaed",
+    "src/ls_prepost_mcp/domain/model/persist.py": "dd649132e9850ce9417a8d8bec358e05da036b2d06c83ccb7f9d17aeedf6b0a8",
+    "src/ls_prepost_mcp/engine/batch.py": "aa3f528a8559c258a80ce4029e9c9066779e973bf846a786c8c8293a648d75df",
+    "src/ls_prepost_mcp/engine/desktop.py": "639460ce2f3b69ef370556a79255f7b808b9e0a7e0fb53f76bd3a78268fb4375",
+    "src/ls_prepost_mcp/engine/environment.py": "f87140ba36302e52f6aff1f60f009a9f5f0a20f4e483c26e2af07773d0584611",
+    "src/ls_prepost_mcp/engine/processes.py": "5bf97cb28f5e52f69bb46d52f38aa8a7469eaa3ad244e925f76f44a69dee866a",
+    "src/ls_prepost_mcp/engine/windows_job.py": "265943dd2c706a9923bf434d7107a6f54f33aba4b44841489c26b779c5285cc0",
+    "src/ls_prepost_mcp/jobs.py": "c1d442603221cf453911431fa92d84f6cbdac99338f92c7c06a559b8adb5cea2",
+    "src/ls_prepost_mcp/native/recipes/node_distance/recipe.yaml": "77dd56757dcff3225bae6acaf658f7e6bb7f3043b008f52f9e9a5269c8ee5ca1",
+    "src/ls_prepost_mcp/native/recipes/node_distance/template.scl": "102500d82bafa8d9653bdf0dfd595c41f6307b21df6d5122af17832208283aa1",
+    "src/ls_prepost_mcp/programs.py": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f",
+    "src/ls_prepost_mcp/server.py": "ad0e482e0e2e9224e55301e3dee10556be854abcba668d3ec058e228bd1c5a44",
+    "src/ls_prepost_mcp/service.py": "28666dc3e52db0a12b3bc72e27eabd1a0300614863149292aaf7160e4487bc6b",
+    "tests/test_sweep_final_commit.py": "1c7c32456e71b1fe6dfb8b4d7457f6fe6053fc33b802585bbe73b126c7b9de17",
+    "tests/test_sweep_publication_integrity.py": "96960f49e7e51aeea47f335a2a1aa2a943e05a7cd7bcf92b9743a8fe3bef2739",
+    "tools/native_regression.py": "077c9b7e56daaa028312f1b02fc280c1e724ac5d93e8451a91eb0789716053f1"
+  },
+  "model": "409f5168355c5f364c87557e70b6ec7076f44d3441450150b11bb8263ae16794",
+  "model_nodes": 1946,
+  "table": "2642351ed99aa16125725acb2b88188f19614ab6930cb6e4b4fe38c4e07de36b",
+  "legacy_table_lf": "6d7244b90cd6c29690f7169b1561bcfb55c9fda795d27c5ece848f463d1f911a",
+  "legacy_native_sources": {
+    "a09-parallel": "79418de3ce35b9bd8f535eecb214b59503857668fc1c5b127b850b2acf10d3ad",
+    "a09-serial-grid": "dc5c0ec687c72c6c1a3e7b506abc5f9dbc4493faa77b71fc15ac0ef2818c9e10",
+    "a09-serial-recovery": "28e324a7fd429559245cb3cf061f1b68d3ae6ad67b129deeadbcbdc27d7abec5"
+  },
+  "mcp": {
+    "D59": {
+      "job": "7c3ec78acbcf4b97bc4da58afbbe7ecd",
+      "script": "928ef6f2474beb134eab1c6979219715788a0a6e9f8acafaec9853270a5e2ba3",
+      "steps": [
+        {
+          "label": "pause",
+          "profile": "full",
+          "tool": "run_sweep",
+          "error": false,
+          "counts": {
+            "succeeded": 19,
+            "failed": 1,
+            "pending": 30
+          },
+          "request_sha256": "70bac265cdd7f1e1b962caca01269549600bbfd990b81e114ccdb481d1210ecf",
+          "response_sha256": "7baaf06994592cc0147e8a8c1bb60365de980e3599f81cab959184aaf690f9f7"
+        },
+        {
+          "label": "damaged",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": true,
+          "reason": "Error executing tool lspp_run_operation: Sweep case case_00: c00/distance.csv changed before publication",
+          "request_sha256": "afb365cb68647a86b35838cb90966adc4620424f6c433683455825f05cee572b",
+          "response_sha256": "1bbc045ff3895900ec668e6e9af0fca65daf2780f9670d6b6f4d066bb4f589d2"
+        },
+        {
+          "label": "retry1",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": true,
+          "reason": "Error executing tool lspp_run_operation: Sweep case case_00 (c00/case.json) failed verification on resume: Expected two physical CSV lines in c00/distance.csv",
+          "request_sha256": "81ed7ca2332c71fbddaa69f93ac382933d4b4840c43555b48bd57027cd35d131",
+          "response_sha256": "fe5e859df3418844377284384ee9c7819a753679c157d3ae7c423666aeff3aa0"
+        },
+        {
+          "label": "retry2",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": true,
+          "reason": "Error executing tool lspp_run_operation: Sweep case case_00 (c00/case.json) failed verification on resume: Expected two physical CSV lines in c00/distance.csv",
+          "request_sha256": "81ed7ca2332c71fbddaa69f93ac382933d4b4840c43555b48bd57027cd35d131",
+          "response_sha256": "fe5e859df3418844377284384ee9c7819a753679c157d3ae7c423666aeff3aa0"
+        },
+        {
+          "label": "complete",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": false,
+          "counts": {
+            "succeeded": 49,
+            "failed": 1
+          },
+          "request_sha256": "81ed7ca2332c71fbddaa69f93ac382933d4b4840c43555b48bd57027cd35d131",
+          "response_sha256": "9577aff994883914d6c44ce1a03b10ab7ab7eace4fee01439a2779bbeb99fa42"
+        },
+        {
+          "label": "idle_compact",
+          "profile": "compact",
+          "tool": "lspp_run_operation",
+          "error": false,
+          "counts": {
+            "succeeded": 49,
+            "failed": 1
+          },
+          "request_sha256": "81ed7ca2332c71fbddaa69f93ac382933d4b4840c43555b48bd57027cd35d131",
+          "response_sha256": "9577aff994883914d6c44ce1a03b10ab7ab7eace4fee01439a2779bbeb99fa42"
+        },
+        {
+          "label": "idle_full",
+          "profile": "full",
+          "tool": "run_sweep",
+          "error": false,
+          "counts": {
+            "succeeded": 49,
+            "failed": 1
+          },
+          "request_sha256": "4bd1044c34382bad41efef2000327594b1bce0d49bd13f41ce93ffb53435e5c4",
+          "response_sha256": "9577aff994883914d6c44ce1a03b10ab7ab7eace4fee01439a2779bbeb99fa42"
+        }
+      ],
+      "inventories": {
+        "pause": [
+          44,
+          "466f9ff94bd7f81a0103ab50a8cdff9e6bc63aab302026556aed461b06a2b64c"
+        ],
+        "damaged": [
+          74,
+          "0a15cdf4e6d278231c71fef6d1ee7ee4561c5e44ec744bb25d25b00cacb6debe"
+        ],
+        "repaired": [
+          74,
+          "a09d42d48eda0e70dc5bf89c419ba259d4f437707b6dd5fac6564fe01f622432"
+        ],
+        "complete": [
+          104,
+          "ffbeb90f2d2e60502f4247feea7608c18494ca0fe0b6a7866c7cdc62e9b87786"
+        ]
+      },
+      "measurements": "a727e760ee46d6b129f4de7b281eeb3a2afcf623099ac2a14cc933d5ade9ebe9",
+      "case35_ns": 1798405181704611400,
+      "damage_ns": 1798405181776893900,
+      "old_and_rejected_outputs": {
+        "summary.csv": "e784b7383d618939a49eefa3c8978dd74b9623f99550602c6d58c3749e59685a",
+        "distance.svg": "7a9592c1d74857f5205189c58d7d96eb377bd4afa4630122db6bc0652b6a5ec9",
+        "job.json": "0c8e398728cdd6e64c660dcdf20e41d7e6eabc840b20ed67fb10760248b83143"
+      },
+      "private_files": 134,
+      "private_snapshot": "ba5862e2ff61011bb092b6d3d6be251709fea190ca064a6c4422d36f299aebb3",
+      "event": {
+        "trigger": "c34/case.json",
+        "target": "c00/distance.csv",
+        "timestamp_ns": 1798405181777895400,
+        "write_start_ns": 1798405181735578000,
+        "write_end_ns": 1798405181776893900,
+        "after": [
+          1798405181776893900,
+          "24622c682c25336ef4bf7bd5bd39a61d066d472c9e098f5af7fb0d3e3c4f409e"
+        ]
+      },
+      "frozen_job_manifest": "3426d100c1e092d05c909ab46e069d8495cff3131e9248b32d4c5b66babbc714",
+      "summary_sha256_lf": "389d8caa82610296228d4f66953e9df6e2feb14ccca8d08a1fad5c1459965e2f",
+      "plot_sha256_lf": "a3c481e94870d9cc44aa6cb596f622ba2ff542413d8e578f8474c447ee28eb06"
+    }
+  },
+  "review_tree": "5539dd7f3ac035c7c8cfbe19e358713a4439050a",
+  "previous_archive_lf": "ea036b9b078ccb1079693374bff7fe57a1c8d74273eb48f61b7d0bb0c3df4aa2",
+  "plan_binds_paths": {
+    "old": "b72945b0e7ac2043a6eabe4333ff63c8fa8144af428e6adf8c5d96c4c974a78a",
+    "current": "0806b5b1c680d9b896c437e043fcfcb443834bed9dcee88debcf28e604374ae6",
+    "normalized": "31b25e0ef9cb5218b7970cf67f8c5765b7c3133d8a332a015530a988541b7e81",
+    "keys": [
+      "model",
+      "source"
+    ]
+  },
+  "previous_physical_lines_lf": "ba5ef3ec0ddb02fd9a9457b0d5cbe6ff905ca10734542843abfb426ebb9795bc"
+}

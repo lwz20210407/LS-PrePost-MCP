@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import subprocess
 from itertools import product
 from pathlib import Path
 
@@ -36,8 +37,11 @@ def test_registered_binout_input_families_and_current_route_bindings():
     assert_version_extension(ROOT / policy, record["source_identity"][policy])
     for path, sha256 in record["source_identity"].items():
         if path != policy:
-            assert checksum(ROOT / path) == sha256, path
-    assert checksum(ROOT / "src/ls_prepost_mcp/domain/results/lasso_backend.py") == (
+            blob = subprocess.check_output(["git", "show", record["actual_git_revision"] + ":" + path], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == sha256, path
+    reader = "src/ls_prepost_mcp/domain/results/lasso_backend.py"
+    blob = subprocess.check_output(["git", "show", record["actual_git_revision"] + ":" + reader], cwd=ROOT)
+    assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == (
         "5cf0ef245b3d65643b138ee8fe0a53e6553dfb0abd3bb65b608ab9fd4d6ef039"
     )
     for database, spec in REFERENCE["reference_cases"].items():
@@ -101,3 +105,44 @@ def test_metadata_free_shard_change_preserves_all_registered_samples():
                 assert job not in jobs
                 jobs.add(job)
     assert len(jobs) == 100
+
+
+def test_current_server_and_reader_match_all_registered_native_samples():
+    path = CURRENT.with_name("observations-d56.json")
+    assert checksum(path) == "257571365f72e53da4cf665fa31c00a25696e6903cec924c6bc5d40a1142f475"
+    current = json.loads(path.read_bytes())
+    assert current["actual_git_revision"] == "9d77ff8f0070e80a7162c399969cc46dbb07ad93"
+    assert current["source_tree"] == "b039eef489d9815e59a6841618defa14799c9f98"
+    assert current["source_count"] == 1276 and current["source_snapshot_sha256"] == "f1c33484e536f3b282cd8ce597a5df192b0c26d804e8509b6f742794a20d9509"
+    assert current["plan_sha256"] == "e314ebe8453c87ede5ba35d2f89a19f68196ec5e57ff7290f7937cdca341d396"
+    prior = read()
+    assert current["sources"] == prior["sources"]
+    before, after = prior["source_identity"], current["source_identity"]
+    assert before.keys() == after.keys()
+    assert {k for k, v in before.items() if v != after[k]} == {
+        "src/ls_prepost_mcp/native/versions.py", "src/ls_prepost_mcp/server.py",
+    }
+    for file, token in after.items():
+        assert checksum(ROOT / file) == token, file
+    assert checksum(ROOT / "src/ls_prepost_mcp/domain/results/lasso_backend.py") == current["reader_sha256_lf"]
+    original = json.loads(PREVIOUS.read_bytes())
+    jobs = {i for row in REFERENCE["clean_replays"] for i in (row["job_id"], *row["reader_jobs"].values())}
+    assert len(jobs) == 35
+    for record in (original, prior, current):
+        reports = record["replays"]
+        assert len(reports) == 15 and sum(case["samples"] for case in reports) == 129955
+        assert len({case["engine_sha256"] for case in reports}) == 15
+        for row in reports:
+            assert row["commit"] == record["actual_git_revision"] and row["source_tree"] == record["source_tree"]
+            for uid in (row["job_id"], row["prepared_job_id"], *row["reader_jobs"].values()):
+                assert re.fullmatch("[0-9a-f]{32}", uid) and uid not in jobs
+                jobs.add(uid)
+    assert len(jobs) == 185
+    for old, measured in zip(prior["replays"], current["replays"], strict=True):
+        assert old.keys() == measured.keys()
+        changes = {k for k in old if old[k] != measured[k]}
+        assert {"commit", "source_tree", "prepared_job_id", "job_id", "reader_jobs", "engine_sha256"} <= changes
+        assert changes <= {
+            "commit", "source_tree", "pid", "prepared_job_id", "job_id", "reader_jobs",
+            "engine_sha256", "manifest_sha256", "script_sha256",
+        }

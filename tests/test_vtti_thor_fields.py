@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1]
@@ -36,8 +37,50 @@ def test_thor_original_family_and_code():
     assert report["head"] == "4c0127043e33faf7cd5dab0c10f45aeb9de580e9"
     assert report["tree"] == "9b52e042ae3f961409b79c5a68822c3cae0a5fd6"
     assert len(report["modules"]) == 12
+    path = DATA.with_name("measurements-d58.json")
+    assert sha(path) == "850e32cf658c12440687c0f546543e3af818d2132235f6570d4a1100ec15e267"
+    replay = json.loads(path.read_bytes())
+    assert replay["previous_sha256_lf"] == sha(DATA)
+    assert replay["head"] == "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd"
+    assert replay["tree"] == "44c2ceabddab922de1da85e5093cf109f612443e"
+    assert replay["source_count"] == 1282
+    assert replay["snapshot"] == "c1d1535d233ce516cdb6c4f7da41403715ca8322be6e16b8d8b1044e1c5c260e"
+    assert replay["native_executed"] is replay["solver_executed"] is False
+    assert replay["direct"] == report["direct"]
+    assert replay["erode"] == report["erosion"]["script"]
+    assert replay["raw_check"] == report["erosion"]["source"]
+    assert replay["eroded_check"] == "5749e4273d5a499d1cb5cf3267653f124010cd515675e5c7710ac8e5a8c17a8a"
+    current = replay["modules"]
+    assert len(current) == 18 and set(current) - report["modules"].keys() == {
+        f"src/ls_prepost_mcp/{k}.py" for k in (
+            "domain/results/physical", "tensor_field", "tensor_batches",
+            "field_publication", "result_selector", "field_contracts",
+        )
+    }
+    assert {k for k, v in report["modules"].items() if current[k] != v} == {
+        "src/ls_prepost_mcp/domain/results/lasso_backend.py", "src/ls_prepost_mcp/history_tools.py",
+        "src/ls_prepost_mcp/field_metrics_tools.py", "src/ls_prepost_mcp/server.py",
+    }
     for rel, digest in report["modules"].items():
+        if current[rel] != digest:
+            blob = subprocess.check_output(["git", "show", report["head"] + ":" + rel], cwd=BASE)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == digest
+    for rel, digest in current.items():
         assert sha(BASE / rel) == digest
+    assert len(replay["collections"]) == 4
+    names = [case for item in replay["collections"] for case in item["cases"]]
+    assert len(names) == len(set(names)) == 13
+    assert set(names) == replay["jobs"].keys() == report["jobs"].keys()
+    for name, result in replay["jobs"].items():
+        prior = report["jobs"][name]
+        assert result.keys() == prior.keys()
+        assert result["peak"] > 0 and result["seconds"] > 0
+        for key in result.keys() - {"job", "manifest", "reply", "peak", "seconds"}:
+            assert result[key] == prior[key]
+    for field, size in (("job", 32), ("reply", 64), ("manifest", 64)):
+        hashes = {r[field] for capture in (report, replay) for r in capture["jobs"].values()}
+        assert len(hashes) == 26
+        assert all(re.fullmatch("[0-9a-f]{%d}" % size, h) for h in hashes)
 
 
 def test_thor_host_profiles_and_ambiguous_pid_refusals():

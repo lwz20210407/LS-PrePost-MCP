@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import re
+import subprocess
 from pathlib import Path
 
 from examples.workflows import fair_train_data as source
@@ -45,6 +46,26 @@ def test_published_pre_peak_data_and_both_interfaces():
     captures = [x for run in (archive, proof) for row in run["specimens"] for x in row["captures"].values()]
     assert len({x["job"] for x in captures}) == len({x["manifest_sha256"] for x in captures}) == 44
     assert len(set(archive["summaries_sha256"].values())) == 2
+    historical = proof
+    latest = FOLDER / "server-d58.json"
+    assert digest(latest) == "f738de802a184fb29dc4fd55cbda20d5e22ea677a15b6cc294a545f6a74bad91"
+    proof = json.loads(latest.read_bytes())
+    assert proof["actual_revision"] == "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd"
+    assert proof["tree"] == "44c2ceabddab922de1da85e5093cf109f612443e"
+    assert proof["file_count"] == 1282 and proof["prior_lf_sha256"] == digest(path)
+    assert proof["source_snapshot_sha256"] == "c1d1535d233ce516cdb6c4f7da41403715ca8322be6e16b8d8b1044e1c5c260e"
+    assert all(proof[k] == historical[k] for k in ("source", "archive_sha256", "licence"))
+    now = proof["source_sha256_lf"]
+    assert now.keys() == after.keys()
+    assert {k for k in after if now[k] != after[k]} == {"src/ls_prepost_mcp/server.py"}
+    server = "src/ls_prepost_mcp/server.py"
+    blob = subprocess.check_output(["git", "show", historical["actual_revision"] + ":" + server], cwd=ROOT)
+    assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == after[server]
+    for old, measured in zip(historical["specimens"], proof["specimens"], strict=True):
+        assert dict(old, captures=measured["captures"]) == measured
+        captures.extend(measured["captures"].values())
+    assert len(captures) == len({x["job"] for x in captures}) == len({x["manifest_sha256"] for x in captures}) == 66
+    assert len(set(historical["summaries_sha256"].values())) == 2
     for name, checksum in proof["source_sha256_lf"].items():
         assert digest(ROOT / name) == checksum
     rows = proof["specimens"]

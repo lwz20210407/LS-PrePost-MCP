@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+import subprocess
+from datetime import datetime
 from pathlib import Path
 
 from tests.version_policy_evidence import assert_version_extension
@@ -26,7 +28,8 @@ def test_current_public_inputs_and_all_user_ids_are_discriminating():
     assert_version_extension(ROOT / policy, active["source_identity"][policy])
     for name, signature in active["source_identity"].items():
         if name != policy:
-            assert digest(ROOT / name) == signature
+            archive = subprocess.check_output(["git", "show", active["actual_git_revision"] + ":" + name], cwd=ROOT)
+            assert hashlib.sha256(archive.replace(b"\r\n", b"\n")).hexdigest() == signature
     assert {k: len(r["hashes"]) for k, r in record["families"].items()} == {"projectile": 17, "shell": 8}
     assert [r["version"] for r in record["runs"]] == [f"4.{i}.0.1" for i in range(10, 15)]
     jobs, engines, passed, refused = set(), set(), [], []
@@ -128,3 +131,87 @@ def test_shard_and_route_recheck_retains_inputs_and_every_value():
             assert left == right
         assert a == b
     assert len(jobs) == len(set(jobs)) == 120 and len(engines) == len(set(engines)) == 60
+
+
+def test_rechecked_histories_and_counterexamples_after_physical_reader_change():
+    record = BASE / "observations-d56.json"
+    assert digest(record) == "928bf0eb56c3cad707832d789b824084a073e08338751cc43f1f171bb81dc21f"
+    new = json.loads(record.read_bytes())
+    assert new["actual_git_revision"] == "9d77ff8f0070e80a7162c399969cc46dbb07ad93"
+    assert new["tree"] == "b039eef489d9815e59a6841618defa14799c9f98"
+    assert new["source_count"] == 1276
+    assert new["source_snapshot_sha256"] == "f1c33484e536f3b282cd8ce597a5df192b0c26d804e8509b6f742794a20d9509"
+    assert new["plan_sha256"] == "e5d65a9ef9f9354d26e3aa662d67a8a20a7b83226a6d04871b7118d525f69457"
+    builds = [json.loads((BASE / name).read_bytes()) for name in (
+        "observations.json", "observations-d34.json", "observations-d35b.json", "observations-d56.json"
+    )]
+    old = builds[-2]
+    assert old["families"] == new["families"]
+    before, after = old["source_identity"], new["source_identity"]
+    assert len(after) == 24
+    assert after.keys() - before.keys() == {
+        "src/ls_prepost_mcp/domain/results/physical.py", "src/ls_prepost_mcp/result_validity.py"
+    }
+    assert {p for p in before if before[p] != after[p]} == {
+        "src/ls_prepost_mcp/server.py", "src/ls_prepost_mcp/native/versions.py",
+        "src/ls_prepost_mcp/domain/results/lasso_backend.py", "src/ls_prepost_mcp/history_tools.py",
+        "tests/test_history_native.py",
+    }
+    for name, expected in after.items():
+        assert digest(ROOT / name) == expected
+    for a, b in zip(old["runs"], new["runs"], strict=True):
+        assert dict(a, requests=b["requests"]) == b
+        for left, right in zip(a["requests"], b["requests"], strict=True):
+            assert right["process"]["pid"] > 0
+            assert right == dict(
+                left, native_job=right["native_job"], history_job=right["history_job"],
+                engine_sha256=right["engine_sha256"], process=dict(left["process"], pid=right["process"]["pid"]),
+            )
+    evidence = BASE / "points-d56.json"
+    assert digest(evidence) == "c30732a7fbed7a070838aa8964dbc13433ac0760d033ea72c26080ba59112a14"
+    proof = json.loads(evidence.read_bytes())
+    assert proof["head"] == new["actual_git_revision"]
+    jobs = [item for batch in builds for run in batch["runs"] for row in run["requests"]
+            for item in (row["history_job"], row["native_job"])]
+    assert len({row["engine_sha256"] for build in builds for run in build["runs"] for row in run["requests"]}) == 120
+    assert set(proof["hosts"]) == {"full", "compact"}
+    assert len(proof["scl"]) == 30
+    times = []
+    for run in new["runs"]:
+        cases = {r["case"]: r for r in run["requests"]}
+        assert cases["shell1"]["scl_csv_sha256"] == cases["shell3"]["scl_csv_sha256"]
+        for case in cases.values():
+            child = proof["scl"].pop(case["native_job"])
+            assert child["ids"] == case["entity_ids"]
+            assert child["states"] == case["expected"]["states"]
+            assert child["domain"] == case["domain"].upper()
+            assert child["sample"] == (case["native_sampling"].upper() if case["domain"] == "shell" else "0")
+            assert child["field"] == ("disp_z" if case["domain"] == "node" else "stress_x")
+            times.append(tuple(map(datetime.fromisoformat, child["time"])))
+    assert not proof["scl"] and all(a < b <= c < d for (a, b), (c, d) in zip(times, times[1:]))
+    for batch in proof["hosts"].values():
+        assert batch.keys() == cases.keys()
+        for label, host in batch.items():
+            jobs.append(host["job"])
+            assert host["samples"] == cases[label]["compared"] and len(host["csv"]) == 2
+            if label == "shell3":
+                assert host["csv"] == proof["hosts"]["full"][label]["csv"]
+                assert host["csv"] != cases["shell1"]["history_csv_sha256"]
+                assert cases[label]["history_csv_sha256"] == []
+            else:
+                assert host["csv"] == cases[label]["history_csv_sha256"]
+    assert len(jobs) == len(set(jobs)) == 252
+    failed = cases["shell3"]
+    assert len(proof["controls"]) == failed["mismatches"] == 12
+    assert {(r["state"], r["id"]) for r in proof["controls"]} == {
+        (state, element) for state in range(2, 8) for element in (25, 17)
+    }
+    for sample in proof["controls"]:
+        assert sample["native_mid"] == sample["raw1"]
+        assert abs(sample["native_mid"] - sample["raw3"]) == sample["absolute"] > sample["tolerance"]
+        index = failed["entity_ids"].index(sample["id"])
+        assert sample["tolerance"] == 2e-5 * abs(sample["raw3"]) + 1e-6 * failed["expected"]["peaks"][index]
+    worst = max(proof["controls"], key=lambda r: r["absolute"] / r["tolerance"])
+    assert worst["id"] == failed["worst_id"] == 25 and worst["state"] == failed["worst_state"] == 7
+    assert worst["time"] == 100 and worst["absolute"] == failed["max_abs_error"]
+    assert worst["absolute"] / worst["tolerance"] == failed["worst_ratio"] > 47000

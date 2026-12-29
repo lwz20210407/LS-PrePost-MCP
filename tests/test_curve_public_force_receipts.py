@@ -26,8 +26,9 @@ def test_force_source_and_plot_profiles_remain_scoped_to_the_captured_versions()
     before, after = DATA["modules_sha256_lf"], matrix["modules_sha256_lf"]
     assert before.keys() == after.keys()
     assert {m for m in before if before[m] != after[m]} == {"domain/results/curves.py", "results_target_tools.py"}
+    historical = json.loads(FILE.with_name("host-d34.json").read_bytes())
     for path, fingerprint in matrix["dependencies"].items():
-        assert digest(ROOT / path) == fingerprint
+        assert historical["source_identity"][path] == fingerprint
     for name in (
         "curve_target_tools.py",
         "domain/results/curves.py",
@@ -130,3 +131,55 @@ def test_all_five_xyplot_builds_compare_against_fresh_host_samples_and_original_
             samples += x["samples"]
     assert samples == 120_000 and keys == original.keys()
     assert len(hashes) == len(echoes) == 80 and hashes.isdisjoint(previous_hashes)
+
+
+def test_repeated_native_force_profiles_match_controls_and_bind_fresh_host_jobs():
+    current_path = FILE.with_name("matrix-d56.json")
+    assert digest(current_path) == "9593b8e96977b12a150028a03c83b63e9651d69b87b5333486a2f66fa4fd8204"
+    assert digest(FILE.with_name("comparison-d56.md")) == "fe343e85f83cba780e5403a788df7a6617712593c361af721c9b4b08974a6efb"
+    fresh = json.loads(current_path.read_bytes())
+    previous = json.loads(FILE.with_name("matrix-d34.json").read_bytes())
+    host = json.loads(FILE.with_name("host-d56.json").read_bytes())
+    assert fresh["actual_git_revision"] == host["actual_git_revision"] == "9d77ff8f0070e80a7162c399969cc46dbb07ad93"
+    assert fresh["source_snapshot_sha256"] == host["source_snapshot_sha256"]
+    assert fresh["host_execution_tree"] == fresh["source_tree"] == host["tree"]
+    assert fresh["plan_sha256"] == "123269041a3573f228d21f9d3193e4a39f701d118357053b7d334e972b3fda1e"
+    assert fresh["modules_sha256_lf"] == previous["modules_sha256_lf"]
+    assert fresh["prior_sha256_lf"] == previous["prior_sha256_lf"] == digest(FILE)
+    before, after = previous["dependencies"], fresh["dependencies"]
+    assert before.keys() == after.keys()
+    assert {path for path in after if before[path] != after[path]} == {"src/ls_prepost_mcp/server.py"}
+    for path, fingerprint in after.items():
+        assert host["source_identity"][path] == fingerprint
+        assert digest(ROOT / path) == fingerprint
+    jobs = {(item["case"], p): pair[1] for item in host["host"] for p, pair in item["jobs"].items()}
+    assert len(jobs) == 10
+    groups = {(run["file_version"], run["unit"]): run for run in previous["native"]}
+    receipts, echoes, samples = set(), set(), 0
+    assert len(fresh["native"]) == len(groups) == 10
+    for run in fresh["native"]:
+        prior = groups.pop((run["file_version"], run["unit"]))
+        assert run == dict(prior, comparisons=run["comparisons"])
+        assert len(run["comparisons"]) == 8
+        expected = {(x["case"], x["kind"], x["frequency"]): x for x in prior["comparisons"]}
+        for row in run["comparisons"]:
+            old = expected.pop((row["case"], row["kind"], row["frequency"]))
+            assert row["curve_job"] == jobs[row["case"], run["profile"]] != old["curve_job"]
+            assert row["pid"] > 0 and row["returncode"] == 0 and row["graphics"] is False
+            assert row == dict(
+                old, curve_job=row["curve_job"], pid=row["pid"],
+                engine_receipt_sha256=row["engine_receipt_sha256"], command_echo_sha256=row["command_echo_sha256"],
+            )
+            assert row["unit"] == run["unit"] and row["samples"] == 1500
+            assert row["first_mismatch"] is None and row["mismatched"] == 0
+            assert row["maximum_error_ratio"] <= 1
+            receipts.add(row["engine_receipt_sha256"])
+            echoes.add(row["command_echo_sha256"])
+            samples += row["samples"]
+        assert not expected
+    assert not groups and samples == 120_000
+    assert len(receipts) == len(echoes) == 80
+    for run in previous["native"]:
+        for row in run["comparisons"]:
+            assert row["engine_receipt_sha256"] not in receipts
+            assert row["command_echo_sha256"] not in echoes

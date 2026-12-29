@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,8 +37,37 @@ def test_vtti_keeps_the_clock_only_branch_and_prior_catalogue_error():
     assert {k for k, v in old["modules"].items() if current["modules"][k] != v} == {
         "src/ls_prepost_mcp/domain/results/mpp_shards.py"
     }
+    path = FOLDER / "observations-d58.json"
+    assert digest(path) == "e1a9ca22b4ca258521f0e4d92783dcb06e96090f23815e32a922090e5f9ea3d4"
+    replay = json.loads(path.read_bytes())
+    for key in ("task", "source", "original_sha256", "catalog", "state_counts", "native_executed"):
+        assert replay[key] == data[key]
+    assert replay["source_file_count"] == 258 and set(replay["runs"]) == {"m1"}
+    fresh = replay["runs"]["m1"]
+    assert fresh["head"] == "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd"
+    assert fresh["tree"] == "44c2ceabddab922de1da85e5093cf109f612443e"
+    assert fresh["modules"].keys() == current["modules"].keys()
+    assert {k for k, v in current["modules"].items() if fresh["modules"][k] != v} == {
+        "src/ls_prepost_mcp/domain/results/lasso_backend.py", "src/ls_prepost_mcp/server.py",
+    }
     for name, checksum in current["modules"].items():
-        assert digest(ROOT / name) == checksum
+        if checksum != fresh["modules"][name]:
+            blob = subprocess.check_output(["git", "show", current["head"] + ":" + name], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == checksum
+        assert digest(ROOT / name) == fresh["modules"][name]
+    assert fresh["catalog_count"] == 14 and set(fresh["profiles"]) == {"full", "compact"}
+    ids, signatures = set(), set()
+    for report in (old, current, fresh):
+        for items in report["profiles"].values():
+            for item in items:
+                assert re.fullmatch("[0-9a-f]{32}", item["job"])
+                assert re.fullmatch("[0-9a-f]{64}", item["manifest"])
+                ids.add(item["job"])
+                signatures.add(item["manifest"])
+    assert len(ids) == len(signatures) == 66
+    for profile, items in fresh["profiles"].items():
+        for seen, previous in zip(items, current["profiles"][profile], strict=True):
+            assert seen == dict(previous, job=seen["job"], manifest=seen["manifest"])
 
 
 def test_vtti_raw_symbols_match_every_profile_and_select_the_correct_owner():

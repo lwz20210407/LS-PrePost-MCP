@@ -3,51 +3,12 @@
 from __future__ import annotations
 
 import math
-from itertools import combinations, islice
-
-import numpy as np
 
 from ..core.contracts import CheckResult, JobResult
 from ..jobs import fingerprint
 from .keyword_check import COMMANDS
 
-PAIR_SAMPLE = 200  # Same bound as check_model for a caller-specified proximity search.
 ISSUE_SAMPLE = 250
-
-
-def _coordinates(service, path, tolerance):
-    """Check exact coordinate equality by default, keeping pair sampling linear in dense groups."""
-    from ..domain.model import KeywordDeck, geometry
-
-    with service._guard():
-        deck = KeywordDeck.load(path, max_files=1, max_references=0)
-        skipped = []
-        ids, xyz = geometry.nodes(deck, skipped)
-    if skipped or not np.isfinite(xyz).all() or len(np.unique(ids)) != len(ids):
-        return None, "Node coordinates or node IDs are incomplete, ambiguous or non-finite"
-    if tolerance is not None:
-        # The existing proximity kernel groups nodes by floor(xyz/tol) into int64 cells.
-        # Guard index conversion and its pair expansion before entering that kernel.
-        with np.errstate(over="ignore", invalid="ignore"):
-            grid = np.floor(xyz / tolerance)
-        if not np.isfinite(grid).all() or (np.abs(grid) >= 2.**63).any():
-            return None, "Coordinates exceed the proximity grid range for this tolerance"
-        _, populations = np.unique(grid, axis=0, return_counts=True)
-        if sum(int(n)**2 for n in populations) > 2_000_000:
-            return None, "Dense proximity grid exceeds the candidate budget"
-        return None, None
-    _, inverse, sizes = np.unique(xyz, axis=0, return_inverse=True, return_counts=True)
-    order = np.argsort(inverse.ravel(), kind="stable")
-    starts = np.cumsum(sizes) - sizes
-    pairs = []
-    for i in np.flatnonzero(sizes > 1):
-        group = sorted(ids[order[starts[i]:starts[i] + sizes[i]]].tolist())
-        for a, b in islice(combinations(group, 2), PAIR_SAMPLE - len(pairs)):
-            pairs.append(dict(a=a, b=b, distance=0.))
-        if len(pairs) == PAIR_SAMPLE:
-            break
-    count = sum(int(n) * (int(n) - 1) // 2 for n in sizes if n > 1)
-    return dict(mode="exact", tolerance=None, count=count, pairs=pairs), None
 
 
 def prepare(service, model, values, code):
@@ -69,23 +30,14 @@ def prepare(service, model, values, code):
     if not identity["sha256"]:
         raise ValueError("Model audit requires a flat deck of at most 64 MiB")
     service.settings.check_keyword_includes(path, max_references=0)
-    exact, problem = _coordinates(service, path, tolerance)
     result = JobResult.model_validate(service.check_model(str(path), thresholds=limits or None,
-                                                         coincident_tolerance=None if problem else tolerance))
+                                                         coincident_tolerance=tolerance))
     if not result.execution_accepted:
         raise ValueError((result.error or {}).get("message", "Host model check failed"))
     if (not result.data["read_only"] or not result.data["mesh_checked"] or fingerprint(path) != identity):
         raise ValueError("Modified input or incomplete host operation")
-    if exact is not None:
-        pairs = exact
-    elif problem:
-        pairs = dict(mode="unchecked", tolerance=tolerance, count=None, pairs=[], reason=problem)
-    else:
-        host_pairs = result.data["quality"]["coincident_nodes"]
-        if host_pairs.get("count") is None:
-            pairs = {**host_pairs, "mode": "unchecked", "tolerance": tolerance}
-        else:
-            pairs = {**host_pairs, "mode": "within_tolerance"}
+    # As in native_keyword_audit, preserve the host's actual tolerance, coverage and sampling limit.
+    pairs = result.data["quality"]["coincident_nodes"]
     return dict(path=path, identity=identity, thresholds=limits, host=result, coincident_nodes=pairs)
 
 
@@ -139,8 +91,9 @@ def summarize(plan, native, counts):
             if not isinstance(record, dict) or type(record.get("id")) is not int:
                 omissions.append("No unique entity ID for " + item["kind"])
                 continue
-            issues.append(dict(source="check_model", kind=item["kind"], entity=record.get("kind", "element"),
-                               entity_id=record["id"]))
+            # Parameter samples keep the diagnostic class in "kind" and the entity type in "entity".
+            entity = record.get("entity", record.get("kind", "element"))
+            issues.append(dict(source="check_model", kind=item["kind"], entity=entity, entity_id=record["id"]))
     for kind, ids in refs["unused"].items():
         issues.extend(dict(source="check_model", kind="unused_definition", entity=kind, entity_id=n)
                       for n in ids[:ISSUE_SAMPLE])
@@ -192,16 +145,14 @@ def merge(plan, outcome):
                          data={"check_model": host.data, "recipe": data.get("recipe")}, evidence=outcome.evidence,
                          error=dict(type=type(exc).__name__, message=str(exc) or "Unverified model audit"),
                          artifacts=tuple(a.model_copy(update={"verification": "unverified"}) for a in outcome.artifacts))
-    host_checks = [check for check in host.checks if check.name != "coincident_nodes"]
-    checks = [*outcome.checks, *host_checks,
-              CheckResult(name="audit_coverage", status="passed" if report["complete"] else "missing", required=False),
-              CheckResult(name="caller_quality_limits", required=False,
-                          status="failed" if report["threshold_violations"] else "missing"
-                          if report["thresholds_not_applied"] else "passed" if plan["thresholds"] else "not_applicable"),
-              CheckResult(name="coincident_nodes", required=False,
-                          status="missing" if report["coincident_nodes"]["count"] is None else
-                          "failed" if report["coincident_nodes"]["count"] else "passed"),
-              CheckResult(name="unused_definitions", required=False,
-                          status="failed" if any(host.data["references"]["unused"].values()) else "passed")]
+    # Preserve every host verdict, including missing coverage, under the nested host payload.
+    checks = list(outcome.checks)
+    for check in host.checks:
+        if check.source_path[:1] == ("data",):
+            path = ("data", "check_model", *check.source_path[1:])
+            check = check.model_copy(update={"source_path": path})
+        checks.append(check)
+    checks.append(CheckResult(name="audit_coverage", status="passed" if report["complete"] else "missing",
+                              required=False, source_path=("data", "model_audit", "complete")))
     return JobResult(**{**outcome.model_dump(), "checks": checks, "scope": report["scope"],
                         "warnings": [*outcome.warnings, *host.warnings], "data": dict(data, model_audit=report)})

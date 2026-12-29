@@ -16,7 +16,9 @@ from tools.refresh_knowledge_evidence import PRODUCT_PATHS, SETS, check_active_p
 
 ROOT = Path(__file__).resolve().parents[1]
 PID_REPLAY = ROOT / "docs/decisions/evidence/a10-pid-reservations-refresh"
-EVIDENCE = ROOT / "docs/decisions/evidence/a10-recipe-discovery-refresh"
+RECIPE_REPLAY = ROOT / "docs/decisions/evidence/a10-recipe-discovery-refresh"
+MESH_REPLAY = ROOT / "docs/decisions/evidence/a10-compact-mesh-discovery"
+EVIDENCE = ROOT / "docs/decisions/evidence/a10-contact-routing"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
 MATERIALS = "src/ls_prepost_mcp/domain/model/materials.py"
 
@@ -32,9 +34,56 @@ def test_recipe_discovery_replay_changes_one_product_without_touching_prior_reco
         "f9659945e5554b1e73f9a57d32afba348c1ad43100427c8dc9a8de12195b9fb8"
     )
     previous = json.loads((archive / "evidence.json").read_bytes())
-    current, _, _ = artifacts()
+    current = json.loads((RECIPE_REPLAY / "evidence.json").read_bytes())
     assert previous["actual_git_revision"] == "c7e5663c553718f81328e42108cf388ac7cf07bf"
     assert current["actual_git_revision"] == "565bf203fb9d52a31c2a74469a995b75749d2b52"
+    _assert_recipe_replay_delta(previous, current)
+
+
+def test_compact_mesh_discovery_replay_changes_one_product_without_touching_prior_records():
+    archive = RECIPE_REPLAY
+    hashes = {
+        path.name: hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for path in archive.iterdir() if path.is_file()
+    }
+    assert len(hashes) == 6
+    assert hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest() == (
+        "23eff1674eb1df14ef6b5f3fc160e283b188f2f456a6ed1764e9a9aa9cbf7f2f"
+    )
+    previous = json.loads((archive / "evidence.json").read_bytes())
+    current = json.loads((MESH_REPLAY / "evidence.json").read_bytes())
+    assert previous["actual_git_revision"] == "565bf203fb9d52a31c2a74469a995b75749d2b52"
+    assert current["actual_git_revision"] == "b01da85d37537780e38dd9ed6b0ebbef50b1a003"
+    _assert_runner_and_recipe_changes(previous, current)
+
+
+def test_contact_routing_replay_changes_one_product_without_touching_prior_records():
+    archive = MESH_REPLAY
+    hashes = {
+        path.name: hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for path in archive.iterdir() if path.is_file()
+    }
+    assert len(hashes) == 6
+    assert hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest() == (
+        "2ababc25fc7ead28d0a24b2cf7b90f15d6f6fca7b5522e242e77b69afd85e4de"
+    )
+    previous = json.loads((archive / "evidence.json").read_bytes())
+    current, _, _ = artifacts()
+    assert previous["actual_git_revision"] == "b01da85d37537780e38dd9ed6b0ebbef50b1a003"
+    assert current["actual_git_revision"] == "9d77ff8f0070e80a7162c399969cc46dbb07ad93"
+    _assert_runner_and_recipe_changes(previous, current)
+
+
+def _assert_runner_and_recipe_changes(previous, current):
+    assert previous["runner_source_identity"] == current["runner_source_identity"]
+    tests = zip(previous["test_source_identity"], current["test_source_identity"], strict=True)
+    assert [(a["path"], b["path"]) for a, b in tests if a != b] == [
+        ("tests/test_a10_current_replay_evidence.py", "tests/test_a10_current_replay_evidence.py")
+    ]
+    _assert_recipe_replay_delta(previous, current)
+
+
+def _assert_recipe_replay_delta(previous, current):
     for old, new, count in (
         (previous["product_source_identity"], current["product_source_identity"], 15),
         (previous["index"]["build"]["input_source_identity"], current["index"]["build"]["input_source_identity"], 74),

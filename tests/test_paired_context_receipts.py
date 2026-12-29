@@ -102,7 +102,41 @@ def test_context_replay_source_and_prior_counterexamples():
     assert {k for k in bound if bound[k] != new[k]} == {
         "src/ls_prepost_mcp/domain/model/operations.py", "src/ls_prepost_mcp/domain/model/quality.py",
     }
-    for filename, sha in new.items():
+    candidate_path = FOLDER / "context-57.json"
+    assert digest(candidate_path) == "1b3e32830f57b11c6ef78a6868ef617c3f12589abdb077af95bc11d68be399a2"
+    candidate = json.loads(candidate_path.read_bytes())
+    assert candidate["revision"] == "2b639fafde8049342b796d389fd52a68b3f0bb22"
+    assert candidate["tree"] == "13c19bc59e7451af88adbbf41e32613264735bd2"
+    assert candidate["snapshot"] == "0739c7e7ba92ab87e4c6d74f9044574826856cd4af6dec6ecbdaa9c10ce1c62d"
+    assert candidate["source_count"] == 1277 and candidate["native"] is False
+    for name in ("task", "profiles", "baseline_sha256_lf", "counterexamples"):
+        assert candidate[name] == latest[name]
+    modules = candidate["modules"]
+    assert modules.keys() == new.keys() | {
+        "src/ls_prepost_mcp/" + name + ".py"
+        for name in ("domain/model/references", "domain/results/physical", "field_publication")
+    }
+    assert {k for k in new if new[k] != modules[k]} == {
+        "src/ls_prepost_mcp/" + name + ".py"
+        for name in ("tensor_field", "server", "model_target_tools", "field_metrics_tools", "history_tools",
+                     "domain/results/lasso_backend", "domain/model/geometry", "domain/model/operations",
+                     "domain/model/quality")
+    }
+    current_path = FOLDER / "context-58.json"
+    assert digest(current_path) == "27422a758964c85941479cec0aa643443eca25d197e981b2c0389fb67fc58bae"
+    current = json.loads(current_path.read_bytes())
+    assert current["revision"] == "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd"
+    assert current["tree"] == "44c2ceabddab922de1da85e5093cf109f612443e"
+    assert current["snapshot"] == "c1d1535d233ce516cdb6c4f7da41403715ca8322be6e16b8d8b1044e1c5c260e"
+    assert current["source_count"] == 1282 and current["native"] is False
+    for name in ("task", "profiles", "baseline_sha256_lf", "counterexamples"):
+        assert current[name] == candidate[name]
+    final = current["modules"]
+    assert final.keys() == modules.keys()
+    assert {k for k in modules if final[k] != modules[k]} == {
+        "src/ls_prepost_mcp/model_target_tools.py", "src/ls_prepost_mcp/domain/model/quality.py"
+    }
+    for filename, sha in final.items():
         assert digest(ROOT / filename) == sha, filename
     ids = set()
     for before, after in zip(RECORD["cases"], active["cases"], strict=True):
@@ -124,6 +158,10 @@ def test_context_replay_source_and_prior_counterexamples():
     assert len(ids) == 138
     _compare_replay(recent, latest, ids)
     assert len(ids) == 184
+    _compare_replay(latest, candidate, ids)
+    assert len(ids) == 230
+    _compare_replay(candidate, current, ids)
+    assert len(ids) == 276
     assert [(e["pid"], e["unrelated_card"]) for e in RECORD["counterexamples"]] == [
         (120, "*ELEMENT_BEAM"), (1, "*ELEMENT_MASS_PART")]
     for row in RECORD["counterexamples"]:

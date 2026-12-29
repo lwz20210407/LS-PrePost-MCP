@@ -174,8 +174,13 @@ class ModelTargetTools:
             )
         if native_contact is not False:
             from .automation.native_contact_audit import run
+            from .domain.model.quality import validate_thresholds
 
-            return run(self, source, native_contact, thresholds, coincident_tolerance, include_mesh, contact_geometry)
+            try:
+                limits = validate_thresholds(thresholds)
+            except ValueError as error:
+                return _result("check_model", "failed", {"model": str(source)}, error=_error(error))
+            return run(self, source, native_contact, limits or None, coincident_tolerance, include_mesh, contact_geometry)
         if native_keyword_check is not False:
             from .automation.native_keyword_audit import run
 
@@ -188,7 +193,9 @@ class ModelTargetTools:
                 report = check_deck(str(source), thresholds=thresholds, coincident_tol=coincident_tolerance,
                                     include_mesh=include_mesh, contact_geometry=contact_geometry)
         except (ValueError, KeyError, TypeError, OSError, RecursionError) as error:
-            return _result("check_model", "failed", {"model": str(source)}, error=_error(error))
+            return _result("check_model", "failed",
+                           {"model": str(source), "read_only": True, "complete": False, "ok": False},
+                           error=_error(error))
         kinds = sorted({e["kind"] for e in report["errors"]})
         if not include_mesh:
             coincident_check = CheckResult(name="coincident_nodes", status="not_applicable", required=False)
@@ -206,10 +213,32 @@ class ModelTargetTools:
                 required=False,
                 source_path=("data", "quality", "coincident_nodes"),
             )
-        checks = [CheckResult(name="objective_defects", status="failed" if report["errors"] else "passed", required=False),
+        limits_status = "not_applicable"
+        if thresholds:
+            incomplete = report["quality"]["quality_coverage"].get("thresholds_incomplete")
+            limits_status = ("failed" if report["threshold_violations"] else
+                             "missing" if report["thresholds_not_applied"] or incomplete else "passed")
+        quality_status = "not_applicable"
+        if include_mesh:
+            quality_status = "passed" if report["quality"]["quality_coverage"]["complete"] else "missing"
+        unused = report["references"]["unused"]
+        unused_status = ("failed" if any(unused.values()) else
+                         "missing" if unused.keys() & set(report["references"]["unverified_kinds"]) else "passed")
+        objective = "failed" if report["errors"] else "passed"
+        unresolved = any("ambiguous_only_count" in issue for issue in report["errors"])
+        if unresolved and not any(issue.get("confirmed_count", 1) for issue in report["errors"]):
+            objective = "missing"
+        checks = [CheckResult(name="objective_defects", status=objective, required=False),
                   CheckResult(name="all_blocks_read", status="missing" if report["unchecked"] else "passed", required=False),
+                  CheckResult(name="quality_coverage", status=quality_status, required=False),
+                  CheckResult(name="caller_quality_limits", status=limits_status, required=False),
+                  CheckResult(name="unused_definitions", status=unused_status, required=False,
+                              source_path=("data", "references", "unused")),
                   coincident_check]
         checks += [CheckResult(name=f"defect:{kind}", status="failed", required=False) for kind in kinds]
+        if unresolved:
+            checks.append(CheckResult(name="part_cnrb_pid_binding", status="missing", required=False,
+                                      source_path=("data", "references", "pid_conflicts")))
         if "contact_geometry" in report:
             checks.append(CheckResult(name="contact_geometry_coverage", required=False,
                                       status=report["contact_geometry"]["coverage"]["status"],

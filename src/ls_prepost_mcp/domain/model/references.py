@@ -17,7 +17,7 @@ from .blocks import Block
 from .fields import FieldError, parse_number, read_text
 from .layouts import Layout, RowMap, Unsupported
 from .parameters import field_expression, resolve_field
-from .schema import recognized
+from .schema import DuplicateNodeID, recognized
 
 if TYPE_CHECKING:
     from .deck import KeywordDeck
@@ -144,6 +144,8 @@ class ReferenceReport:
     unverified_sites: list[tuple[str, int, Site]] = field(default_factory=list)
     unverified_count: int = 0
     node_set_cycles: list[list[int]] = field(default_factory=list)
+    invalid_contact_count: int = 0
+    invalid_contact_surfaces: list[dict] = field(default_factory=list)
     dangling_counts: Counter[tuple[str, int]] = field(default_factory=Counter)
 
     def dangling(self) -> list[dict]:
@@ -195,6 +197,33 @@ class ReferenceReport:
                 for kind, defs in groups.items() for ident, sites in defs.items()
                 if len(sites) > 1 and not all(lists.collected(s.keyword) for s in sites)]
 
+    def pid_conflicts(self) -> dict | None:
+        """Classify the complete PID allocation check before sampling any sites.
+
+        LS-DYNA R16 Vol I 10-147 and 37-5 define the two PID fields. Reuse
+        across them needs review in the consuming context. It does not by
+        itself prove repeated definitions of one entity or a solver failure.
+        """
+        parts = self.definition_sites.get("part", {})
+        bodies = self.definition_sites.get("cnrb", {})
+        ids = {"same_kind": [], "mixed": [], "cross_kind": []}
+        for pid in parts.keys() | bodies.keys():
+            n, m = len(parts.get(pid, ())), len(bodies.get(pid, ()))
+            if n + m > 1:
+                category = "same_kind" if not n or not m else "mixed" if n > 1 or m > 1 else "cross_kind"
+                ids[category].append(pid)
+        counts = {name: len(values) for name, values in ids.items()}
+        if not sum(counts.values()):
+            return None
+        return {
+            "count": sum(counts.values()), "counts": counts,
+            "ids": {name: sorted(values)[:200] for name, values in ids.items()},
+            "ids_truncated": max(counts.values()) > 200,
+            "scope": ("Each PID counted once. same_kind repeats PART or CNRB. mixed repeats a kind "
+                      "and spans both. cross_kind has one PART and one CNRB and requires review."),
+            "solver_validated": False,
+        }
+
     def unused(self, kinds: tuple[str, ...] = ("section", "material", "eos", "hourglass", "curve")) -> dict:
         return {kind: sorted(self.defined.get(kind, set()) - self.referenced.get(kind, set())) for kind in kinds}
 
@@ -205,6 +234,8 @@ class ReferenceReport:
                 "unchecked_blocks": dict(self.unchecked)}
         if self.node_set_cycles:
             result["node_set_cycles"] = len(self.node_set_cycles)
+        if conflicts := self.pid_conflicts():
+            result["pid_conflicts"] = conflicts
         return result
 
 
@@ -265,7 +296,13 @@ def _plans(deck: KeywordDeck, include_mesh: bool, report: ReferenceReport) -> li
             continue
         try:
             layout = deck.layout(block)
-        except (Unsupported, FieldError):
+        except (Unsupported, FieldError) as error:
+            if isinstance(error, DuplicateNodeID):
+                # Ambiguous coordinates cannot be used. Keep the conflicting source locations.
+                for nid, positions in error.sites.items():
+                    sites = report.definition_sites["node"].setdefault(nid, [])
+                    sites.extend(Site(block.name, str(block.file.path), block.line_number + line, "nid", nid)
+                                 for line in positions)
             report.unchecked[block.name] += 1
             if definition:
                 report.unverified_kinds.add(definition[1])
@@ -310,6 +347,62 @@ def _site(plan: _Plan, line_index: int, name: str, row: int | None) -> Site:
     return Site(plan.block.name, str(plan.block.file.path), plan.block.line_number + line_index, name, row)
 
 
+def _checked_pairs(plan: _Plan, fields: dict, lookup: dict, report: ReferenceReport,
+                   row: int | None = None) -> list[tuple[str, str]]:
+    """Keep invalid contact types distinct from a blank (= segment set) type field."""
+    block = plan.block
+    if not block.name.startswith("*CONTACT_") or (not fields and plan.layout.rows):
+        return coded_pairs(plan.coded, fields, block, lookup)
+    from .contact import SUPPORTED_CONTACTS, contact_family
+
+    family = contact_family(block.name.removesuffix("_MPP"))
+    if family.endswith(("_MPP_ID", "_MPP_TITLE")):
+        family = family.rsplit("_", 2)[0]
+    if family not in SUPPORTED_CONTACTS:
+        return coded_pairs(plan.coded, fields, block, lookup)
+
+    def cell(name: str) -> str:
+        slot = fields[name].slot
+        return read_text(block.lines[slot.line], slot).strip()
+
+    def invalid(name: str, reason: str) -> None:
+        report.invalid_contact_count += 1
+        if len(report.invalid_contact_surfaces) < 20:
+            index = fields[name].slot.line if name in fields else 0
+            site = _site(plan, index, name, row)
+            report.invalid_contact_surfaces.append(
+                {**vars(site), "value": cell(name) if name in fields else "", "message": reason})
+
+    if not any(name in fields and typ in fields for name, typ in CONTACT_SIDES):
+        invalid("surfa", "Missing contact surface definition card")
+        return []
+    pairs = []
+    for name, type_name in CONTACT_SIDES:
+        if name not in fields or type_name not in fields:
+            continue
+        side_b = name in ("surfb", "msid")
+        if side_b and family.endswith("_SINGLE_SURFACE") and cell(name) in ("", "0"):
+            continue
+        raw = cell(type_name)
+        try:
+            code = resolve_field(raw, lookup) if field_expression(raw) else parse_number(raw or "0")
+        except FieldError:
+            code = None
+        # R16 Vol I, CONTACT 11-24/25. Type 4 only exists on A. Type 5
+        # ignores the ID. Type 7 is legal, but a tree branch needs its own lookup.
+        if code not in range(8) or (side_b and code == 4):
+            invalid(type_name, "Unknown or inapplicable contact surface type")
+        elif code == 5:
+            continue
+        elif _ident(cell(name), lookup) is None:
+            invalid(name, "A positive surface ID is required for this contact type")
+        elif code == 7:
+            report.unchecked[block.name] += 1
+        else:
+            pairs.append((name, CONTACT_TYPES[code]))
+    return pairs
+
+
 def _define(report: ReferenceReport, kind: str, ident: int, site: object, track: set) -> None:
     """Record a definition; ``site`` is a Site or a zero-argument factory (built only when needed)."""
     seen = ident in report.defined[kind]
@@ -347,6 +440,7 @@ def collect(deck: KeywordDeck, include_mesh: bool = True, track: set[tuple[str, 
     """Scan all blocks. ``include_mesh=False`` skips node/element tables; ``track`` keeps locations."""
     report, track = ReferenceReport(), track or set()
     plans = _plans(deck, include_mesh, report)
+    unread_node_sites = {nid: list(sites) for nid, sites in report.definition_sites.get("node", {}).items()}
     for plan in plans:  # pass 1: definitions
         if not plan.definition:
             continue
@@ -363,12 +457,22 @@ def collect(deck: KeywordDeck, include_mesh: bool = True, track: set[tuple[str, 
                     ident = _ident(read_text(plan.block.lines[info.slot.line], info.slot), lookup)
                     if ident is not None:
                         _define(report, kind, ident, _site(plan, info.slot.line, name, row), track)
+    if sites := report.definition_sites.get("node"):
+        # Only revisit readable node rows for a model with conflicts. Do not keep a Site per node.
+        for nid in sites:
+            sites[nid] = unread_node_sites.get(nid, [])
+        for plan in plans:
+            if plan.definition != ("nid", "node") or not isinstance(plan.layout.rows, RowMap):
+                continue
+            for nid, indices in plan.layout.rows.lines():
+                if nid in sites:
+                    sites[nid].append(_site(plan, indices[0], "nid", nid))
     for plan in plans:  # pass 2: references
         lookup = deck.lookup(plan.block)
         layout = plan.layout
         header = {info.name: info for info in layout.fields}
         pairs = list(plan.refs)
-        pairs += coded_pairs(plan.coded, header, plan.block, lookup)
+        pairs += _checked_pairs(plan, header, lookup, report)
         for name, target in pairs:
             if name in header:
                 info = header[name]
@@ -389,7 +493,7 @@ def collect(deck: KeywordDeck, include_mesh: bool = True, track: set[tuple[str, 
         else:
             for row, infos in layout.rows.items():
                 by_name = {info.name: info for info in infos}
-                for name, target in pairs + coded_pairs(plan.coded, by_name, plan.block, lookup):
+                for name, target in pairs + _checked_pairs(plan, by_name, lookup, report, row):
                     if name in by_name:
                         info = by_name[name]
                         ident = _ident(read_text(plan.block.lines[info.slot.line], info.slot), lookup)

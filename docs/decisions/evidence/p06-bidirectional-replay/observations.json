@@ -1,0 +1,2521 @@
+{
+  "capture": {
+    "head": "b01da85d37537780e38dd9ed6b0ebbef50b1a003",
+    "tree": "b6c8b9bf9fcf1ba85445f0dd9cf2046b42ec1f77",
+    "snapshot": "e8a4f69b9a48e6a93efd3c418a75587a222155c2be985eaf2e379cc3020b6938",
+    "count": 1254
+  },
+  "source_lf": {
+    "src/ls_prepost_mcp/automation/contact_correction.py": "cbcea397e825566fbc915f7e6e359527d0052aaf9d7c226df4f138124e30efce",
+    "src/ls_prepost_mcp/automation/contact_check.py": "0614f1f6287f5be7c8b32f2c923a75c1412c9fc06db52a9ab52e9cd51645273e",
+    "src/ls_prepost_mcp/automation/native_contact_audit.py": "7fbf4624596731044a9cd13648bba51d88a594fa047f3d0486aef0303e27ee36",
+    "src/ls_prepost_mcp/model_target_tools.py": "d52c21a2c9b2fc41efc8203ed6840f22f0bce589b4e49eba9834bfb3c0a8a5bf",
+    "src/ls_prepost_mcp/domain/model/contact.py": "21178804298ebbac404f77864328e15be58d8f28b975a0cdee3f43d7f2ae0389",
+    "tests/test_explicit_contact_correction.py": "d3ce35f4af82babcab7853321f2dd4f4b0b823c45410c9c648f99ba206064b43",
+    "tests/test_contact_correction.py": "2012874bcf4a6547764f504e6cf269ca595080e2a724dee425a335e7897d1798",
+    "examples/workflows/contact_correction.py": "b8c7b10964aa25bd641e3d586dcc6fc9249575393e031573eb74df118d6202b8"
+  },
+  "solver": false,
+  "builds": {
+    "413": {
+      "build": "4.13.0.1",
+      "exe": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "binding": "510af03134a1339ca5699d3f8ae671597dbd3f85a64a69da13232ee0f6416e41",
+      "report": "deabcb5e4b6462f354727f87934be1ad5b4eb213cbe32ff67183d5322310deb9",
+      "profiles": {
+        "full": {
+          "job": "6935a0bb5fac4ddcb063f7f3a7a0118c",
+          "edit": "d17ae6307ab143cd969f22ab79b8ede0",
+          "result": "7209bb180a7ba59662d1b7f841b10a3b1aa02e2de390f51fa1545941dbbe7852",
+          "part": 2,
+          "source": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "backup": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "candidate": "86762707480d87084203a559b7e126f60baeb2192ee779b91fbfc7fea34d2a30",
+          "moved": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "vector": [
+            0,
+            0,
+            0.6
+          ],
+          "tolerance": 1e-10,
+          "max_error": 0.0,
+          "before": {
+            "report": "c87dd89afa0ecc638a42ab3de4272fb2562a4603aa4fc2b2000eed8de0ee3c1b",
+            "host": 9,
+            "reverse": 1,
+            "directions": {
+              "a_to_b": {
+                "count": 9,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.3999999999999999
+              },
+              "b_to_a": {
+                "count": 1,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.3999999999999999
+              }
+            },
+            "comparison": {
+              "a_to_b": [
+                {
+                  "node": 101,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 102,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 103,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 104,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 105,
+                  "native_minus_host": -2.9999999999197335e-06
+                },
+                {
+                  "node": 106,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 107,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 108,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 109,
+                  "native_minus_host": -9.999999999898979e-06
+                }
+              ],
+              "b_to_a": [
+                {
+                  "node": 38,
+                  "native_minus_host": -5.999999999894978e-06
+                }
+              ]
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": false,
+              "candidates": [
+                {
+                  "node": 38,
+                  "depth": 0.3999999999999999
+                }
+              ],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 32
+              },
+              "candidates_found": 1
+            },
+            "maximum": 0.399997,
+            "nodes": [
+              {
+                "node": 38,
+                "side": "B",
+                "depth": 0.399994
+              },
+              {
+                "node": 101,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 102,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 103,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 104,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 105,
+                "side": "A",
+                "depth": 0.399997
+              },
+              {
+                "node": 106,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 107,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 108,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 109,
+                "side": "A",
+                "depth": 0.39999
+              }
+            ],
+            "native": [
+              {
+                "job": "0ba0ddec1d204e0ca3542e9174b3e96c",
+                "manifest": "2709d528b26e644dcac1ca2483fc00b308c0c61c710a35d906d293c9180ce192",
+                "start": "2026-12-27T19:59:17.871977+00:00",
+                "end": "2026-12-27T19:59:19.846020+00:00"
+              },
+              {
+                "job": "c60ffb79b5864794a30fff092be4c8f6",
+                "manifest": "3f445cad96c3e42796abed846c926fe1ea3f933d0ee62efad115a980ee2e25bc",
+                "start": "2026-12-27T19:59:19.876500+00:00",
+                "end": "2026-12-27T19:59:21.741801+00:00"
+              }
+            ]
+          },
+          "after": {
+            "report": "c04ecde338bef2efe8d055cfed9ff83de80b2280ca5a5038d8cd3e37cba7a929",
+            "host": 0,
+            "reverse": 0,
+            "directions": {
+              "a_to_b": {
+                "count": 0,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.0
+              },
+              "b_to_a": {
+                "count": 0,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.0
+              }
+            },
+            "comparison": {
+              "a_to_b": [],
+              "b_to_a": []
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": true,
+              "candidates": [],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 0,
+                "separated_by_bounds": 32
+              },
+              "candidates_found": 0
+            },
+            "maximum": 0.0,
+            "nodes": [],
+            "native": [
+              {
+                "job": "fbf36fdc837a4f79bf36f9f4ef284f8f",
+                "manifest": "24eba56b36dcbe18dc791e385aa2817ead3f39f8bbb29c46f5b9a1c64246d8a0",
+                "start": "2026-12-27T19:59:21.993978+00:00",
+                "end": "2026-12-27T19:59:23.805282+00:00"
+              }
+            ]
+          }
+        },
+        "compact": {
+          "job": "0b20c3792ef24cca999c99a31f4ebe93",
+          "edit": "8a085dc6a80a4c0cb8a9b1d989d0d777",
+          "result": "bbdf4e6dbd3c4c539bd69d69d2010cc6e7922b1ff1a12f4c147a9f7c237af23a",
+          "part": 2,
+          "source": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "backup": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "candidate": "86762707480d87084203a559b7e126f60baeb2192ee779b91fbfc7fea34d2a30",
+          "moved": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "vector": [
+            0,
+            0,
+            0.6
+          ],
+          "tolerance": 1e-10,
+          "max_error": 0.0,
+          "before": {
+            "report": "bfef999d1c79a132a2299c1564cf50b6f738abed0d0c792deb943388eca460c0",
+            "host": 9,
+            "reverse": 1,
+            "directions": {
+              "a_to_b": {
+                "count": 9,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.3999999999999999
+              },
+              "b_to_a": {
+                "count": 1,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.3999999999999999
+              }
+            },
+            "comparison": {
+              "a_to_b": [
+                {
+                  "node": 101,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 102,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 103,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 104,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 105,
+                  "native_minus_host": -2.9999999999197335e-06
+                },
+                {
+                  "node": 106,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 107,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 108,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 109,
+                  "native_minus_host": -9.999999999898979e-06
+                }
+              ],
+              "b_to_a": [
+                {
+                  "node": 38,
+                  "native_minus_host": -5.999999999894978e-06
+                }
+              ]
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": false,
+              "candidates": [
+                {
+                  "node": 38,
+                  "depth": 0.3999999999999999
+                }
+              ],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 32
+              },
+              "candidates_found": 1
+            },
+            "maximum": 0.399997,
+            "nodes": [
+              {
+                "node": 38,
+                "side": "B",
+                "depth": 0.399994
+              },
+              {
+                "node": 101,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 102,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 103,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 104,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 105,
+                "side": "A",
+                "depth": 0.399997
+              },
+              {
+                "node": 106,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 107,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 108,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 109,
+                "side": "A",
+                "depth": 0.39999
+              }
+            ],
+            "native": [
+              {
+                "job": "129e185ffcf44c4caedca46ca0fe3e06",
+                "manifest": "2803e015455b70db9be5868703843e6e5e36b5a540434ead138c57a47f13998f",
+                "start": "2026-12-27T19:59:33.810175+00:00",
+                "end": "2026-12-27T19:59:35.818410+00:00"
+              },
+              {
+                "job": "7f9ec811822744039a5aa69d100c283c",
+                "manifest": "dd160519780d925ed2982a8383eef30543b6e788f6beccd716189b0596c65ec7",
+                "start": "2026-12-27T19:59:35.844022+00:00",
+                "end": "2026-12-27T19:59:37.679841+00:00"
+              }
+            ]
+          },
+          "after": {
+            "report": "21a337081f22269e28782e429ad7c15d67600a3ff2f6381323697df078e22fd2",
+            "host": 0,
+            "reverse": 0,
+            "directions": {
+              "a_to_b": {
+                "count": 0,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.0
+              },
+              "b_to_a": {
+                "count": 0,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.0
+              }
+            },
+            "comparison": {
+              "a_to_b": [],
+              "b_to_a": []
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": true,
+              "candidates": [],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 0,
+                "separated_by_bounds": 32
+              },
+              "candidates_found": 0
+            },
+            "maximum": 0.0,
+            "nodes": [],
+            "native": [
+              {
+                "job": "471963ee02e547a39661f968be0568cb",
+                "manifest": "fcc45ea1439ecffd5807904237b2a9c6a45727b5150d0ad6b6dccf1380758d03",
+                "start": "2026-12-27T19:59:37.881622+00:00",
+                "end": "2026-12-27T19:59:39.670186+00:00"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "414": {
+      "build": "4.14.0.1",
+      "exe": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "binding": "7b217d1d820e6f547056c07ca24cf996356ff8cf95c3e1bfb8f6f01454308e48",
+      "report": "92c287e4812ad63363861b559315f93bd0e1d936f10ed8c608ed3d58e1e0f6de",
+      "profiles": {
+        "full": {
+          "job": "9ae58afdda3e4cb9be494debad703c01",
+          "edit": "750d61ca965d427bbdb09534af5f9cf1",
+          "result": "a5f5421c55dc0fd8692428f31a7d98e66caa6df079cdab4d0be91aa1a5722f40",
+          "part": 2,
+          "source": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "backup": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "candidate": "86762707480d87084203a559b7e126f60baeb2192ee779b91fbfc7fea34d2a30",
+          "moved": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "vector": [
+            0,
+            0,
+            0.6
+          ],
+          "tolerance": 1e-10,
+          "max_error": 0.0,
+          "before": {
+            "report": "383eeeda3eee185ff4a6442cc4bf2cc20953e09e6e542951f65b25651bb717f3",
+            "host": 9,
+            "reverse": 1,
+            "directions": {
+              "a_to_b": {
+                "count": 9,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.3999999999999999
+              },
+              "b_to_a": {
+                "count": 1,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.3999999999999999
+              }
+            },
+            "comparison": {
+              "a_to_b": [
+                {
+                  "node": 101,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 102,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 103,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 104,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 105,
+                  "native_minus_host": -2.9999999999197335e-06
+                },
+                {
+                  "node": 106,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 107,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 108,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 109,
+                  "native_minus_host": -9.999999999898979e-06
+                }
+              ],
+              "b_to_a": [
+                {
+                  "node": 38,
+                  "native_minus_host": -5.999999999894978e-06
+                }
+              ]
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": false,
+              "candidates": [
+                {
+                  "node": 38,
+                  "depth": 0.3999999999999999
+                }
+              ],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 32
+              },
+              "candidates_found": 1
+            },
+            "maximum": 0.399997,
+            "nodes": [
+              {
+                "node": 38,
+                "side": "B",
+                "depth": 0.399994
+              },
+              {
+                "node": 101,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 102,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 103,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 104,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 105,
+                "side": "A",
+                "depth": 0.399997
+              },
+              {
+                "node": 106,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 107,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 108,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 109,
+                "side": "A",
+                "depth": 0.39999
+              }
+            ],
+            "native": [
+              {
+                "job": "39ba62cf0e69447b8a11c7ab6defd670",
+                "manifest": "14c9b1ae7b455f9b003ce4c810838a033a40ecf95eda168dd127742b07fda3a5",
+                "start": "2026-12-27T20:01:13.994151+00:00",
+                "end": "2026-12-27T20:01:17.275978+00:00"
+              },
+              {
+                "job": "05dc0835e3724cd78ab0b771b109e674",
+                "manifest": "0cea81a1db910b07191d40b0ffafa89d4ffb43507058e96173655a2a3416cbbd",
+                "start": "2026-12-27T20:01:17.298461+00:00",
+                "end": "2026-12-27T20:01:21.594216+00:00"
+              }
+            ]
+          },
+          "after": {
+            "report": "621eaf15ae58d89c220e374b926d0a8d5faa0644d89c7305c8e31bd8e4647702",
+            "host": 0,
+            "reverse": 0,
+            "directions": {
+              "a_to_b": {
+                "count": 0,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.0
+              },
+              "b_to_a": {
+                "count": 0,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.0
+              }
+            },
+            "comparison": {
+              "a_to_b": [],
+              "b_to_a": []
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": true,
+              "candidates": [],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 0,
+                "separated_by_bounds": 32
+              },
+              "candidates_found": 0
+            },
+            "maximum": 0.0,
+            "nodes": [],
+            "native": [
+              {
+                "job": "c287e0cd6afe40e1afccf2b94faf2be7",
+                "manifest": "f8a6be61d00014af62cdae56efd72fdfa75db2482ea6d3802d11c1ab801814c5",
+                "start": "2026-12-27T20:01:21.868864+00:00",
+                "end": "2026-12-27T20:01:25.481700+00:00"
+              }
+            ]
+          }
+        },
+        "compact": {
+          "job": "a73090d5a2d647e2b697d202e48f2947",
+          "edit": "57504623d76a487293d0d3b020882af7",
+          "result": "ef46d584ff519a080c2122348082e29627138a5abd7fbf464db63e8f3798c23b",
+          "part": 2,
+          "source": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "backup": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "candidate": "86762707480d87084203a559b7e126f60baeb2192ee779b91fbfc7fea34d2a30",
+          "moved": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "vector": [
+            0,
+            0,
+            0.6
+          ],
+          "tolerance": 1e-10,
+          "max_error": 0.0,
+          "before": {
+            "report": "747f2fc28b07d2d74e097fc9e0faa5d46a823277b0f7f990ff32741b493d8c27",
+            "host": 9,
+            "reverse": 1,
+            "directions": {
+              "a_to_b": {
+                "count": 9,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.3999999999999999
+              },
+              "b_to_a": {
+                "count": 1,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.3999999999999999
+              }
+            },
+            "comparison": {
+              "a_to_b": [
+                {
+                  "node": 101,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 102,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 103,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 104,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 105,
+                  "native_minus_host": -2.9999999999197335e-06
+                },
+                {
+                  "node": 106,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 107,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 108,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 109,
+                  "native_minus_host": -9.999999999898979e-06
+                }
+              ],
+              "b_to_a": [
+                {
+                  "node": 38,
+                  "native_minus_host": -5.999999999894978e-06
+                }
+              ]
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": false,
+              "candidates": [
+                {
+                  "node": 38,
+                  "depth": 0.3999999999999999
+                }
+              ],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 32
+              },
+              "candidates_found": 1
+            },
+            "maximum": 0.399997,
+            "nodes": [
+              {
+                "node": 38,
+                "side": "B",
+                "depth": 0.399994
+              },
+              {
+                "node": 101,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 102,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 103,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 104,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 105,
+                "side": "A",
+                "depth": 0.399997
+              },
+              {
+                "node": 106,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 107,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 108,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 109,
+                "side": "A",
+                "depth": 0.39999
+              }
+            ],
+            "native": [
+              {
+                "job": "9eede512c490499b9006173ea66676da",
+                "manifest": "cf2e041ec61e09cfb3bb1e140660629b9548e0c3c76a608d9c27f5128c13b14b",
+                "start": "2026-12-27T20:01:39.667690+00:00",
+                "end": "2026-12-27T20:01:43.622574+00:00"
+              },
+              {
+                "job": "58227bf5e0244ba3b7e00fb54be33572",
+                "manifest": "a308c8601dfd2cd19bc27def2c561eae5cbec7c41d5de86cc1f7eb28197c7a78",
+                "start": "2026-12-27T20:01:43.663442+00:00",
+                "end": "2026-12-27T20:01:47.594820+00:00"
+              }
+            ]
+          },
+          "after": {
+            "report": "d021ee4803646133925c6bff321bd47a58612b8965f6663b954766f6ee4f4f67",
+            "host": 0,
+            "reverse": 0,
+            "directions": {
+              "a_to_b": {
+                "count": 0,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.0
+              },
+              "b_to_a": {
+                "count": 0,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.0
+              }
+            },
+            "comparison": {
+              "a_to_b": [],
+              "b_to_a": []
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": true,
+              "candidates": [],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 0,
+                "separated_by_bounds": 32
+              },
+              "candidates_found": 0
+            },
+            "maximum": 0.0,
+            "nodes": [],
+            "native": [
+              {
+                "job": "a139e17d46194052b6e8aae7e92f9520",
+                "manifest": "50ef2f36b0f32f4df3a25955e77ff0a3a51e98147c92b30928a2f1237822dde6",
+                "start": "2026-12-27T20:01:48.211159+00:00",
+                "end": "2026-12-27T20:01:52.762100+00:00"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "410": {
+      "build": "4.10.0.1",
+      "exe": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "binding": "8b12208dc36d477ec1715450749868f569113de30d40fa6cdcad416097be7f77",
+      "report": "8da36e17d54e77ca9aa605e85f669a48a9686dc3b06e503700cab4b8b0e7ea5d",
+      "profiles": {
+        "full": {
+          "job": "4b4699225c2443aaa082474d3162ef79",
+          "edit": "bfcf1a4716af4e948450a5e76fc84792",
+          "result": "34310631975a58d3f8e8ca0f94d4e1ad1a9bd9ffaedd5d073a918564c361854f",
+          "part": 2,
+          "source": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "backup": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "candidate": "86762707480d87084203a559b7e126f60baeb2192ee779b91fbfc7fea34d2a30",
+          "moved": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "vector": [
+            0,
+            0,
+            0.6
+          ],
+          "tolerance": 1e-10,
+          "max_error": 0.0,
+          "before": {
+            "report": "06a7e4a194a4a7f0fd1f5f0a2807600ee905f1d2b77c9b432dc917d6c42a20f4",
+            "host": 9,
+            "reverse": 1,
+            "directions": {
+              "a_to_b": {
+                "count": 9,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.3999999999999999
+              },
+              "b_to_a": {
+                "count": 1,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.3999999999999999
+              }
+            },
+            "comparison": {
+              "a_to_b": [
+                {
+                  "node": 101,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 102,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 103,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 104,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 105,
+                  "native_minus_host": -2.9999999999197335e-06
+                },
+                {
+                  "node": 106,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 107,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 108,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 109,
+                  "native_minus_host": -9.999999999898979e-06
+                }
+              ],
+              "b_to_a": [
+                {
+                  "node": 38,
+                  "native_minus_host": -5.999999999894978e-06
+                }
+              ]
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": false,
+              "candidates": [
+                {
+                  "node": 38,
+                  "depth": 0.3999999999999999
+                }
+              ],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 32
+              },
+              "candidates_found": 1
+            },
+            "maximum": 0.399997,
+            "nodes": [
+              {
+                "node": 38,
+                "side": "B",
+                "depth": 0.399994
+              },
+              {
+                "node": 101,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 102,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 103,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 104,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 105,
+                "side": "A",
+                "depth": 0.399997
+              },
+              {
+                "node": 106,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 107,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 108,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 109,
+                "side": "A",
+                "depth": 0.39999
+              }
+            ],
+            "native": [
+              {
+                "job": "667a7bcc3de747378a558057d92ac101",
+                "manifest": "632b11eede567c30a146f6005f9ec5cc61a46f12c69bf18c12745bc9958d7df0",
+                "start": "2026-12-27T20:02:29.860260+00:00",
+                "end": "2026-12-27T20:02:33.081623+00:00"
+              },
+              {
+                "job": "1cc804f486a84c2ba320d7ae026a3479",
+                "manifest": "b94b28f7aa92137b4cb3e3984b8fa12796e4c0668b2294b2f951310fa69db3d6",
+                "start": "2026-12-27T20:02:33.295683+00:00",
+                "end": "2026-12-27T20:02:37.259446+00:00"
+              }
+            ]
+          },
+          "after": {
+            "report": "3a49a42b6271055daa07f6e9f1d10a2f7c15d9c6eb6fe59d46ec19e39b978b0e",
+            "host": 0,
+            "reverse": 0,
+            "directions": {
+              "a_to_b": {
+                "count": 0,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.0
+              },
+              "b_to_a": {
+                "count": 0,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.0
+              }
+            },
+            "comparison": {
+              "a_to_b": [],
+              "b_to_a": []
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": true,
+              "candidates": [],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 0,
+                "separated_by_bounds": 32
+              },
+              "candidates_found": 0
+            },
+            "maximum": 0.0,
+            "nodes": [],
+            "native": [
+              {
+                "job": "9cf4bf46483a43fba93d1fe5cf5e663b",
+                "manifest": "d5218b42e36dc493c30658ac448374f4254a41bdd27a95e95424369c48160b23",
+                "start": "2026-12-27T20:02:43.166451+00:00",
+                "end": "2026-12-27T20:02:46.876721+00:00"
+              }
+            ]
+          }
+        },
+        "compact": {
+          "job": "cb3c383d394f4e17b1ec783bcf862681",
+          "edit": "cf433d26815444b3a72bca0f02a6cfd0",
+          "result": "dee646693bd9af49f22d81dab1677b71c374394a0997d5b66ec3c600da0a15fe",
+          "part": 2,
+          "source": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "backup": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "candidate": "86762707480d87084203a559b7e126f60baeb2192ee779b91fbfc7fea34d2a30",
+          "moved": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "vector": [
+            0,
+            0,
+            0.6
+          ],
+          "tolerance": 1e-10,
+          "max_error": 0.0,
+          "before": {
+            "report": "e79435287040cf0f89e11be3c8a2678a01f5b54642c7ac1005a2542340caa10f",
+            "host": 9,
+            "reverse": 1,
+            "directions": {
+              "a_to_b": {
+                "count": 9,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.3999999999999999
+              },
+              "b_to_a": {
+                "count": 1,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.3999999999999999
+              }
+            },
+            "comparison": {
+              "a_to_b": [
+                {
+                  "node": 101,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 102,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 103,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 104,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 105,
+                  "native_minus_host": -2.9999999999197335e-06
+                },
+                {
+                  "node": 106,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 107,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 108,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 109,
+                  "native_minus_host": -9.999999999898979e-06
+                }
+              ],
+              "b_to_a": [
+                {
+                  "node": 38,
+                  "native_minus_host": -5.999999999894978e-06
+                }
+              ]
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": false,
+              "candidates": [
+                {
+                  "node": 38,
+                  "depth": 0.3999999999999999
+                }
+              ],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 32
+              },
+              "candidates_found": 1
+            },
+            "maximum": 0.399997,
+            "nodes": [
+              {
+                "node": 38,
+                "side": "B",
+                "depth": 0.399994
+              },
+              {
+                "node": 101,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 102,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 103,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 104,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 105,
+                "side": "A",
+                "depth": 0.399997
+              },
+              {
+                "node": 106,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 107,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 108,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 109,
+                "side": "A",
+                "depth": 0.39999
+              }
+            ],
+            "native": [
+              {
+                "job": "4c7eddc5a8da444aa4429530a780a817",
+                "manifest": "441a03c6f0ffb88f52dfbb38f1eb9fd7e259e48fbb08ce3d14f78fdb8aa92a7c",
+                "start": "2026-12-27T20:03:00.640373+00:00",
+                "end": "2026-12-27T20:03:03.709790+00:00"
+              },
+              {
+                "job": "62c58e9306634b96a4c68190cdc29a7d",
+                "manifest": "e5f1b4f0e79b7bf19ffd0f062fbc631b3d5bf258606ce56f418e24fe3780a9a6",
+                "start": "2026-12-27T20:03:03.898747+00:00",
+                "end": "2026-12-27T20:03:08.217226+00:00"
+              }
+            ]
+          },
+          "after": {
+            "report": "9374aea7d44d0c7bcc370b7a0d46daba3ef6a9294492be62e6e1cb68ae746e4e",
+            "host": 0,
+            "reverse": 0,
+            "directions": {
+              "a_to_b": {
+                "count": 0,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.0
+              },
+              "b_to_a": {
+                "count": 0,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.0
+              }
+            },
+            "comparison": {
+              "a_to_b": [],
+              "b_to_a": []
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": true,
+              "candidates": [],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 0,
+                "separated_by_bounds": 32
+              },
+              "candidates_found": 0
+            },
+            "maximum": 0.0,
+            "nodes": [],
+            "native": [
+              {
+                "job": "185db19618b34e969bebf365eb5e833d",
+                "manifest": "10809331c57d4c485d3660650f81791dd684ff1047674f97a9df0d1e7fba8782",
+                "start": "2026-12-27T20:03:08.620497+00:00",
+                "end": "2026-12-27T20:03:12.959409+00:00"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "411": {
+      "build": "4.11.0.1",
+      "exe": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "binding": "97f189e6adb3fcebf3090300602241e00e97036a4c6a28067d44d8f1c36b2829",
+      "report": "4264db02d63ef14b43f1878107f82fe81c1d02966d53fa888122ca3e07638451",
+      "profiles": {
+        "full": {
+          "job": "c4830e5c3df2472bb0055c5793bfd771",
+          "edit": "8585d9c8528e4aab8fc4c00c294281f2",
+          "result": "229155bfb2a4a04fa13aae54c3770a8bf95524baad5de8e19de14d078a2327e7",
+          "part": 2,
+          "source": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "backup": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "candidate": "86762707480d87084203a559b7e126f60baeb2192ee779b91fbfc7fea34d2a30",
+          "moved": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "vector": [
+            0,
+            0,
+            0.6
+          ],
+          "tolerance": 1e-10,
+          "max_error": 0.0,
+          "before": {
+            "report": "9b2c66f502b84d8a1061a9f4849abf8b7c59365f5a96be905cc1737c5f3eaeed",
+            "host": 9,
+            "reverse": 1,
+            "directions": {
+              "a_to_b": {
+                "count": 9,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.3999999999999999
+              },
+              "b_to_a": {
+                "count": 1,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.3999999999999999
+              }
+            },
+            "comparison": {
+              "a_to_b": [
+                {
+                  "node": 101,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 102,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 103,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 104,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 105,
+                  "native_minus_host": -2.9999999999197335e-06
+                },
+                {
+                  "node": 106,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 107,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 108,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 109,
+                  "native_minus_host": -9.999999999898979e-06
+                }
+              ],
+              "b_to_a": [
+                {
+                  "node": 38,
+                  "native_minus_host": -5.999999999894978e-06
+                }
+              ]
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": false,
+              "candidates": [
+                {
+                  "node": 38,
+                  "depth": 0.3999999999999999
+                }
+              ],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 32
+              },
+              "candidates_found": 1
+            },
+            "maximum": 0.399997,
+            "nodes": [
+              {
+                "node": 38,
+                "side": "B",
+                "depth": 0.399994
+              },
+              {
+                "node": 101,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 102,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 103,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 104,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 105,
+                "side": "A",
+                "depth": 0.399997
+              },
+              {
+                "node": 106,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 107,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 108,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 109,
+                "side": "A",
+                "depth": 0.39999
+              }
+            ],
+            "native": [
+              {
+                "job": "6909052e561e47f88c68985a4c76b31a",
+                "manifest": "d581cd2fb259593fd6edc8c63a81b726b742f4a0460954965c63225fc88ec535",
+                "start": "2026-12-27T20:03:47.872466+00:00",
+                "end": "2026-12-27T20:03:50.728846+00:00"
+              },
+              {
+                "job": "1b42112fca004d85ab1ebeb93cd112cf",
+                "manifest": "cb208a942057d180129378debd1d351564c5325f1cba9fd220989e613e565500",
+                "start": "2026-12-27T20:03:51.411638+00:00",
+                "end": "2026-12-27T20:03:54.463904+00:00"
+              }
+            ]
+          },
+          "after": {
+            "report": "a8b650eba50a4695d18f04583cf38e2d37eb6f2d2ab090fb3d13434d9052f4ad",
+            "host": 0,
+            "reverse": 0,
+            "directions": {
+              "a_to_b": {
+                "count": 0,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.0
+              },
+              "b_to_a": {
+                "count": 0,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.0
+              }
+            },
+            "comparison": {
+              "a_to_b": [],
+              "b_to_a": []
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": true,
+              "candidates": [],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 0,
+                "separated_by_bounds": 32
+              },
+              "candidates_found": 0
+            },
+            "maximum": 0.0,
+            "nodes": [],
+            "native": [
+              {
+                "job": "9040e2db5a524e7c83dd8f1523adc576",
+                "manifest": "f868378c51ccb64551b75b251bd2724321f8c3b48175ffdfcd9e46791f7525eb",
+                "start": "2026-12-27T20:03:55.227144+00:00",
+                "end": "2026-12-27T20:03:59.243911+00:00"
+              }
+            ]
+          }
+        },
+        "compact": {
+          "job": "5e1ff7e7b4894eef920f1ed7dd613e31",
+          "edit": "a150ae69fa1e431eb9189d2b729f1d7a",
+          "result": "d00c31055ef2586a6bb313a931ccd4c5d88bf7828e4d45d80132f8fb8a5a297a",
+          "part": 2,
+          "source": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "backup": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "candidate": "86762707480d87084203a559b7e126f60baeb2192ee779b91fbfc7fea34d2a30",
+          "moved": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "vector": [
+            0,
+            0,
+            0.6
+          ],
+          "tolerance": 1e-10,
+          "max_error": 0.0,
+          "before": {
+            "report": "db79d94bc802963875032c725dd2c2145b4c89b5caa8fb57bb4654d327eef5ec",
+            "host": 9,
+            "reverse": 1,
+            "directions": {
+              "a_to_b": {
+                "count": 9,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.3999999999999999
+              },
+              "b_to_a": {
+                "count": 1,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.3999999999999999
+              }
+            },
+            "comparison": {
+              "a_to_b": [
+                {
+                  "node": 101,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 102,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 103,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 104,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 105,
+                  "native_minus_host": -2.9999999999197335e-06
+                },
+                {
+                  "node": 106,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 107,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 108,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 109,
+                  "native_minus_host": -9.999999999898979e-06
+                }
+              ],
+              "b_to_a": [
+                {
+                  "node": 38,
+                  "native_minus_host": -5.999999999894978e-06
+                }
+              ]
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": false,
+              "candidates": [
+                {
+                  "node": 38,
+                  "depth": 0.3999999999999999
+                }
+              ],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 32
+              },
+              "candidates_found": 1
+            },
+            "maximum": 0.399997,
+            "nodes": [
+              {
+                "node": 38,
+                "side": "B",
+                "depth": 0.399994
+              },
+              {
+                "node": 101,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 102,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 103,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 104,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 105,
+                "side": "A",
+                "depth": 0.399997
+              },
+              {
+                "node": 106,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 107,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 108,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 109,
+                "side": "A",
+                "depth": 0.39999
+              }
+            ],
+            "native": [
+              {
+                "job": "eb1b1160e2e24e16b4200a807583b360",
+                "manifest": "21f93ad9bc72d52ef1dce3ffa6c3662f1d6cb38bc36103c6356aeb36559860b6",
+                "start": "2026-12-27T20:04:10.072129+00:00",
+                "end": "2026-12-27T20:04:12.548800+00:00"
+              },
+              {
+                "job": "56040541c46f40fcbe376d5c5f03cc8e",
+                "manifest": "9cbb7d3b1d6139fee4c52e352527db70da5d0bcb9beece9b11443e7e6431fc46",
+                "start": "2026-12-27T20:04:12.904761+00:00",
+                "end": "2026-12-27T20:04:15.982366+00:00"
+              }
+            ]
+          },
+          "after": {
+            "report": "4f8acd8ae9f83184c77b4e367e412a0e69e3bd7c4af0e442375214f0dc448306",
+            "host": 0,
+            "reverse": 0,
+            "directions": {
+              "a_to_b": {
+                "count": 0,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.0
+              },
+              "b_to_a": {
+                "count": 0,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.0
+              }
+            },
+            "comparison": {
+              "a_to_b": [],
+              "b_to_a": []
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": true,
+              "candidates": [],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 0,
+                "separated_by_bounds": 32
+              },
+              "candidates_found": 0
+            },
+            "maximum": 0.0,
+            "nodes": [],
+            "native": [
+              {
+                "job": "0c064dcf77354f58abf655aab7ff3592",
+                "manifest": "6667cf674e1a4382cfad3e3eb0eb3f489660ff88b8c7324cab6233bdca2cbcd9",
+                "start": "2026-12-27T20:04:16.369444+00:00",
+                "end": "2026-12-27T20:04:19.732922+00:00"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "412": {
+      "build": "4.12.0.1",
+      "exe": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "binding": "4c659fd0181e1302c33d8c5dc24b19172cb848d0ef09e9e96d63c824b7f5e4b1",
+      "report": "fdf4e9172b4183400638e43e0ee21d34b47e394d0b9f5655ef38b28532412cf5",
+      "profiles": {
+        "full": {
+          "job": "922fd82e606f46ddbe96ee2b92c96737",
+          "edit": "3c1576bd5e714e7b88c1fccd7062b249",
+          "result": "12f0247a9c499d4d2a8b304977fef7d73122f8b3def096f7a3044ca38568ae96",
+          "part": 2,
+          "source": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "backup": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "candidate": "86762707480d87084203a559b7e126f60baeb2192ee779b91fbfc7fea34d2a30",
+          "moved": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "vector": [
+            0,
+            0,
+            0.6
+          ],
+          "tolerance": 1e-10,
+          "max_error": 0.0,
+          "before": {
+            "report": "f1213cb4e5b3c77751f898736fd09113f2611d0bd9f45265117bb54f6a49f33c",
+            "host": 9,
+            "reverse": 1,
+            "directions": {
+              "a_to_b": {
+                "count": 9,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.3999999999999999
+              },
+              "b_to_a": {
+                "count": 1,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.3999999999999999
+              }
+            },
+            "comparison": {
+              "a_to_b": [
+                {
+                  "node": 101,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 102,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 103,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 104,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 105,
+                  "native_minus_host": -2.9999999999197335e-06
+                },
+                {
+                  "node": 106,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 107,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 108,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 109,
+                  "native_minus_host": -9.999999999898979e-06
+                }
+              ],
+              "b_to_a": [
+                {
+                  "node": 38,
+                  "native_minus_host": -5.999999999894978e-06
+                }
+              ]
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": false,
+              "candidates": [
+                {
+                  "node": 38,
+                  "depth": 0.3999999999999999
+                }
+              ],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 32
+              },
+              "candidates_found": 1
+            },
+            "maximum": 0.399997,
+            "nodes": [
+              {
+                "node": 38,
+                "side": "B",
+                "depth": 0.399994
+              },
+              {
+                "node": 101,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 102,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 103,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 104,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 105,
+                "side": "A",
+                "depth": 0.399997
+              },
+              {
+                "node": 106,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 107,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 108,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 109,
+                "side": "A",
+                "depth": 0.39999
+              }
+            ],
+            "native": [
+              {
+                "job": "0a80a6cd3ec543e491172e081cb9b54a",
+                "manifest": "2ed001432cc0cf656cdccdad117078c10803628b4bfbec879ee1d93b8ef03599",
+                "start": "2026-12-27T20:04:54.432808+00:00",
+                "end": "2026-12-27T20:05:03.498362+00:00"
+              },
+              {
+                "job": "e4fe5904370b496ea557bd2767fea5fc",
+                "manifest": "e4dd068661409ea67d649fda3e820b8b5bc2efde616aa124d17218f58b741ea2",
+                "start": "2026-12-27T20:05:03.670525+00:00",
+                "end": "2026-12-27T20:05:06.107808+00:00"
+              }
+            ]
+          },
+          "after": {
+            "report": "77fbda96e9ee4f964dbee44dc2c10480b38fa564478f7f1502a44812a7f0c1d5",
+            "host": 0,
+            "reverse": 0,
+            "directions": {
+              "a_to_b": {
+                "count": 0,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.0
+              },
+              "b_to_a": {
+                "count": 0,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.0
+              }
+            },
+            "comparison": {
+              "a_to_b": [],
+              "b_to_a": []
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": true,
+              "candidates": [],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 0,
+                "separated_by_bounds": 32
+              },
+              "candidates_found": 0
+            },
+            "maximum": 0.0,
+            "nodes": [],
+            "native": [
+              {
+                "job": "4353de90485843a7a5ef182827cb50fd",
+                "manifest": "59f242570b78f2baa4fbde4260cdf9d60630525c716771c75f70461f9a35421c",
+                "start": "2026-12-27T20:05:06.527824+00:00",
+                "end": "2026-12-27T20:05:09.160481+00:00"
+              }
+            ]
+          }
+        },
+        "compact": {
+          "job": "737787228ab44813b98e66950600b941",
+          "edit": "bf4be122125445fdb1adbaae672dd928",
+          "result": "dd5066d0fffa64d0cbb852916bf5aaa2c4f875fb1a33fff304d85b7f41eb11d2",
+          "part": 2,
+          "source": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "backup": "b861085db240dc94558d2f0dd8df151805b3caf8106003a41a4de94dadab3ec8",
+          "candidate": "86762707480d87084203a559b7e126f60baeb2192ee779b91fbfc7fea34d2a30",
+          "moved": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "vector": [
+            0,
+            0,
+            0.6
+          ],
+          "tolerance": 1e-10,
+          "max_error": 0.0,
+          "before": {
+            "report": "833fc1679dc0e4b290e201da563dd0e86bf3038db0bbef16f8b5b87dac450ac5",
+            "host": 9,
+            "reverse": 1,
+            "directions": {
+              "a_to_b": {
+                "count": 9,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.3999999999999999
+              },
+              "b_to_a": {
+                "count": 1,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.3999999999999999
+              }
+            },
+            "comparison": {
+              "a_to_b": [
+                {
+                  "node": 101,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 102,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 103,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 104,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 105,
+                  "native_minus_host": -2.9999999999197335e-06
+                },
+                {
+                  "node": 106,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 107,
+                  "native_minus_host": -9.999999999898979e-06
+                },
+                {
+                  "node": 108,
+                  "native_minus_host": -3.999999999892978e-06
+                },
+                {
+                  "node": 109,
+                  "native_minus_host": -9.999999999898979e-06
+                }
+              ],
+              "b_to_a": [
+                {
+                  "node": 38,
+                  "native_minus_host": -5.999999999894978e-06
+                }
+              ]
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": false,
+              "candidates": [
+                {
+                  "node": 38,
+                  "depth": 0.3999999999999999
+                }
+              ],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 32
+              },
+              "candidates_found": 1
+            },
+            "maximum": 0.399997,
+            "nodes": [
+              {
+                "node": 38,
+                "side": "B",
+                "depth": 0.399994
+              },
+              {
+                "node": 101,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 102,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 103,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 104,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 105,
+                "side": "A",
+                "depth": 0.399997
+              },
+              {
+                "node": 106,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 107,
+                "side": "A",
+                "depth": 0.39999
+              },
+              {
+                "node": 108,
+                "side": "A",
+                "depth": 0.399996
+              },
+              {
+                "node": 109,
+                "side": "A",
+                "depth": 0.39999
+              }
+            ],
+            "native": [
+              {
+                "job": "805b9d2130b74a78afa8217d6c402622",
+                "manifest": "33d67f84e4c0d996b7d4cc2adcdc0813587b184781b539e66bcd94a83b9a1c28",
+                "start": "2026-12-27T20:05:20.298609+00:00",
+                "end": "2026-12-27T20:05:22.824329+00:00"
+              },
+              {
+                "job": "f44785f6979e4e398b6e6b3cb77e0912",
+                "manifest": "4b31189b89dc58bc9ec656c036e2232860df0f112978fadb92838cea408e0d0b",
+                "start": "2026-12-27T20:05:23.175400+00:00",
+                "end": "2026-12-27T20:05:25.727480+00:00"
+              }
+            ]
+          },
+          "after": {
+            "report": "18252abd6c6b737587d37d905eaea7ce6929cf6a0b9afc55241b20c1fc6c39fe",
+            "host": 0,
+            "reverse": 0,
+            "directions": {
+              "a_to_b": {
+                "count": 0,
+                "searched": 26,
+                "outside": 0,
+                "total": 26,
+                "max_depth": 0.0
+              },
+              "b_to_a": {
+                "count": 0,
+                "searched": 18,
+                "outside": 32,
+                "total": 50,
+                "max_depth": 0.0
+              }
+            },
+            "comparison": {
+              "a_to_b": [],
+              "b_to_a": []
+            },
+            "reverse_check": {
+              "method": "keyword_triangle_gap",
+              "direction": "B_to_A",
+              "native_verified": false,
+              "complete": true,
+              "candidates": [],
+              "coverage": {
+                "slave_nodes": 50,
+                "nearest_feature_evaluated": 18,
+                "unsearched_slave_nodes": 0,
+                "separated_by_bounds": 32
+              },
+              "candidates_found": 0
+            },
+            "maximum": 0.0,
+            "nodes": [],
+            "native": [
+              {
+                "job": "3f8548cd3985403abb305f7540b07d91",
+                "manifest": "a925d423beb576be23fb4dfa8a72dd3b9fe5c5210e2b2ad2d7f64d8c85e6af04",
+                "start": "2026-12-27T20:05:26.039164+00:00",
+                "end": "2026-12-27T20:05:28.668213+00:00"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

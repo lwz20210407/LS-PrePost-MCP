@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 from tests.version_policy_evidence import assert_version_extension
@@ -25,9 +26,13 @@ def test_default_scope_preserves_unconfirmed_identity_despite_clock_agreement():
     # The archived run used the exact pre-G01 policy. Validate both the old bytes and the current addition.
     policy = "src/ls_prepost_mcp/native/versions.py"
     assert_version_extension(ROOT / policy, active["source_identity"][policy])
+    latest = json.loads((BASE / "time-d56.json").read_bytes())
     for name, expected in active["source_identity"].items():
-        if name != policy:
-            assert digest(ROOT / name) == expected
+        if expected != latest["source_identity"][name]:
+            blob = subprocess.check_output(["git", "show", active["actual_git_revision"] + ":" + name], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == expected
+    for name, expected in latest["source_identity"].items():
+        assert digest(ROOT / name) == expected
     assert [r["version"] for r in doc["runs"]] == [f"4.{v}.0.1" for v in range(10, 15)]
     counts = {"projectile": 16, "bolt": 102, "shell": 7, "long": 2001, "long-unconfirmed": 2001}
     samples, partial = 0, 0
@@ -115,6 +120,46 @@ def test_shard_and_route_recheck_retains_inputs_and_every_value():
         "src/ls_prepost_mcp/domain/results/mpp_shards.py",
         "src/ls_prepost_mcp/post_tools.py",
     }
+    jobs, engines = [], []
+
+    assert old["families"] == new["families"]
+    for a, b in zip(old["runs"], new["runs"], strict=True):
+        assert a["version"] == b["version"]
+        assert a["report_sha256"] != b["report_sha256"] and a["junit_sha256"] != b["junit_sha256"]
+        for previous, current in zip(a["cases"], b["cases"], strict=True):
+            for row, parent in ((previous, old), (current, new)):
+                assert row.pop("actual_git_revision") == parent["actual_git_revision"]
+                assert row["native_process"].pop("pid") > 0
+                jobs.extend([row.pop("native_job_id"), row.pop("result_info_job_id")])
+                engines.append(row.pop("engine_sha256"))
+                assert len(row.pop("inspect_response_sha256")) == 64
+            assert previous == current
+    assert len(jobs) == len(set(jobs)) == 100 and len(engines) == len(set(engines)) == 50
+
+
+def test_default_scope_rechecks_all_five_clocks_after_physical_channel_changes():
+    old = json.loads((BASE / "time-d35b.json").read_bytes())
+    path = BASE / "time-d56.json"
+    assert digest(path) == "7e356d8412b5abfaf79474b69d8c5daa3d6a1ec8358f9a66f9e350d1cf8df1ac"
+    new = json.loads(path.read_bytes())
+    assert new["scope"] == "default" and new["source_count"] == 1276
+    assert new["actual_git_revision"] == "9d77ff8f0070e80a7162c399969cc46dbb07ad93"
+    assert new["tree"] == "b039eef489d9815e59a6841618defa14799c9f98"
+    assert new["source_snapshot_sha256"] == "f1c33484e536f3b282cd8ce597a5df192b0c26d804e8509b6f742794a20d9509"
+    assert new["plan_sha256"] == "ab3a0f2756a290f996c7c91561be00215609203e450489a45642771da759da45"
+    before, current = old["source_identity"], new["source_identity"]
+    assert set(current) == set(before) | {"src/ls_prepost_mcp/domain/results/physical.py"}
+    assert {k for k, token in before.items() if current[k] != token} == {
+        "src/ls_prepost_mcp/native/versions.py", "src/ls_prepost_mcp/domain/results/lasso_backend.py",
+    }
+    all_ids = set()
+    for label in ("d33", "d34", "d35b", "d56"):
+        replay = json.loads((BASE / f"time-{label}.json").read_bytes())
+        ids = {row[key] for run in replay["runs"] for row in run["cases"]
+               for key in ("result_info_job_id", "native_job_id")}
+        assert len(ids) == 50 and ids.isdisjoint(all_ids)
+        all_ids.update(ids)
+    assert len(all_ids) == 200
     jobs, engines = [], []
 
     assert old["families"] == new["families"]

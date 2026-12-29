@@ -114,6 +114,10 @@ def _csv(rows):
     return stream.getvalue().encode("utf8")
 
 
+def _distance_csv(params, expected):
+    return _csv([[*IDS, *COLUMNS], [*(params[key] for key in IDS), *expected]])
+
+
 def _measurement(root, path, params, expected, native):
     _owned(root, path)
     artifact = path.relative_to(root).as_posix()
@@ -121,12 +125,18 @@ def _measurement(root, path, params, expected, native):
     with path.open("rb") as stream:
         raw = stream.read(4097)
     _require(0 < len(raw) <= 4096, f"Missing or excessive measurement in {artifact}")
+    # A quoted newline must never join two fragments into a plausible ID or value.
+    _require(len(raw.splitlines()) == 2, f"Expected two physical CSV lines in {artifact}")
+    if not native:
+        # The host writer is deterministic even if it died before persisting case.json.
+        _require(raw == _distance_csv(params, expected), f"Unexpected host measurement bytes in {artifact}")
     try:
-        header, row = csv.reader(raw.decode("ascii").splitlines(), strict=True)
+        header, row = csv.reader(io.StringIO(raw.decode("ascii"), newline=""), strict=True)
     except (ValueError, csv.Error) as exc:
         raise ValueError(f"Expected one ASCII CSV header and one data row in {artifact}") from exc
     _require(header == [*IDS, *COLUMNS] and len(row) == len(header) and row[:2] == [str(params[key]) for key in IDS],
              f"Measurement columns or IDs changed in {artifact}")
+    _require(all("_" not in x for x in row[2:]), f"Invalid numeric measurement in {artifact}")
     try:
         values = list(map(float, row[2:]))
     except ValueError as exc:
@@ -244,8 +254,7 @@ def _evaluate(service, case_dir, plan, params, nodes, template, *, recover):
             response = child.run_recipe(plan["recipe"], parameters=params, model=str(model),
                                         launch_mode=plan["launch_mode"])
         else:
-            data = _csv([[*IDS, *COLUMNS], [*(params[key] for key in IDS), *expected]])
-            atomic_write(case_dir / "distance.csv", data)
+            atomic_write(case_dir / "distance.csv", _distance_csv(params, expected))
     return _checked_result(case_dir, plan, params, expected, template, response)
 
 
@@ -338,10 +347,16 @@ def _restore(service, directory, plan, nodes, template, manifest):
                 recover.append(i)
             row = dict(**case, status="pending")
         rows.append(row)
-    # Do not write recovery receipts until every existing receipt has passed validation.
+    # Validate prior outputs before writing orphan receipts or starting new work.
+    aggregates, interrupted = _prior_aggregates(directory, manifest, plan, rows)
+    if interrupted and any(row["status"] == "pending" for row in rows):
+        # Finish the verified publication before advancing the receipt set. A
+        # second crash must not strand a third, unrecognizable aggregate version.
+        receipts = _final_receipts(service, directory, manifest, plan, rows, nodes, template)
+        _, manifest, aggregates = _publish(directory, manifest, plan, rows, receipts, aggregates)
     for i in recover:
         rows[i] = _case(service, directory, plan, nodes, template, i, recover=True)
-    return rows
+    return rows, aggregates, manifest
 
 
 def _plot(rows, *, velocity=False):
@@ -483,7 +498,7 @@ def _rollback(directory, manifest, written, products, error):
             error.add_note(f"Sweep aggregate rollback failed for {path.name}: {exc}")
 
 
-def _commit(directory, plan, rows, receipts, products, manifest, replacement):
+def _commit(directory, plan, rows, receipts, products, manifest, replacement, aggregates):
     """One bounded digest pass, then a metadata check before the manifest commit.
 
     The sweep lock serializes our writers. External writers can still change a file
@@ -492,23 +507,26 @@ def _commit(directory, plan, rows, receipts, products, manifest, replacement):
     checkpoint = directory / "job.json"
     changes = {}
     for path, raw in products.items():
-        prior = None
+        prior = previous = None
         if path.exists():
             info = path.stat()
             _require(path.is_file() and info.st_size <= 8 * 1024**2, "Invalid sweep aggregate")
             previous = path.read_bytes()
-            if previous == raw:
-                continue
             prior = (previous, (info.st_atime_ns, info.st_mtime_ns))
-        changes[path] = prior
+        _require(previous == aggregates[path], f"Sweep aggregate {path.name} changed during dispatch")
+        if previous != raw:
+            changes[path] = prior
 
     checked = _check_products(directory, plan, rows, receipts)
     _require(_hash(_read(directory, checkpoint)) == _hash(manifest), "Sweep checkpoint changed before publication")
     written = []
     try:
         for path, prior in changes.items():
+            _owned(directory, path)
+            _require(not path.exists() if prior is None else _matches(path, prior[0]),
+                     f"Sweep aggregate {path.name} changed before publication")
             written.append((path, prior))
-            atomic_write(_owned(directory, path), products[path])
+            atomic_write(path, products[path])
         for path, raw in products.items():
             _require(_matches(_owned(directory, path), raw), "Sweep artifact readback failed")
         for path, (stamp, message) in checked.items():
@@ -521,7 +539,7 @@ def _commit(directory, plan, rows, receipts, products, manifest, replacement):
         raise
 
 
-def _publish(directory, manifest, plan, rows, receipts):
+def _aggregate_products(directory, plan, rows):
     velocity = plan["recipe"] == velocity_sweep.RECIPE
     columns = (["part_id", "vz", "status", "written_vz", "edited_file", "line", "edited_sha256", "files_sha256"]
                if velocity else [*IDS, "status", *COLUMNS])
@@ -539,7 +557,43 @@ def _publish(directory, manifest, plan, rows, receipts):
         path = _owned(directory, directory / name)
         products[path] = content
         artifacts.append(dict(path=str(path), kind=kind, size_bytes=len(content), sha256=hashlib.sha256(content).hexdigest(),
-                              verification="verified"))
+                              verification="verified", metadata={}))
+    return products, artifacts
+
+
+def _prior_aggregates(directory, manifest, plan, rows):
+    """Accept only committed bytes or a crash between aggregate writes and job.json.
+
+    Case receipts precede aggregate writes. The only other defensible version can
+    therefore be reconstructed from the validated newer receipts, without dispatch.
+    """
+    published = manifest["status"] != "created"
+    previous = manifest["data"]["cases"] if published else rows
+    expected, artifacts = _aggregate_products(directory, plan, previous)
+    if published:
+        _require(_hash(manifest.get("artifacts")) == _hash(artifacts), "Invalid sweep aggregate checkpoint")
+    staged = None
+    saved = {}
+    for path, content in expected.items():
+        if not path.exists():
+            _require(not published, f"Missing sweep aggregate {path.name}")
+            saved[path] = None
+            continue
+        _require(path.is_file() and path.stat().st_size <= 8 * 1024**2, f"Invalid sweep aggregate {path.name}")
+        saved[path] = path.read_bytes()
+        if published and saved[path] == content:
+            continue
+        if staged is None:
+            staged = _aggregate_products(directory, plan, rows)[0] if published else expected
+        _require(any(row["status"] != "pending" for row in rows) and saved[path] == staged[path],
+                 f"Sweep aggregate {path.name} differs from committed or recovered results")
+    return saved, staged is not None
+
+
+def _publish(directory, manifest, plan, rows, receipts, aggregates):
+    velocity = plan["recipe"] == velocity_sweep.RECIPE
+    plan_hash = _hash(plan)
+    products, artifacts = _aggregate_products(directory, plan, rows)
     counts = dict(Counter(row["status"] for row in rows))
     status = _status(counts, len(rows))
     message = "Pending cases can be resumed. Failed and completed cases are terminal and never auto-replayed."
@@ -556,8 +610,8 @@ def _publish(directory, manifest, plan, rows, receipts):
     replacement = None
     if manifest.get("receipts") != receipts or any(manifest.get(k) != v for k, v in result.items()):
         replacement = {**manifest, **result, "finished_at": now(), "receipts": receipts}
-    _commit(directory, plan, rows, receipts, products, manifest, replacement)
-    return result
+    _commit(directory, plan, rows, receipts, products, manifest, replacement, aggregates)
+    return result, replacement or manifest, products
 
 
 class RecipeSweepTools:
@@ -606,7 +660,7 @@ class RecipeSweepTools:
             else:
                 snapshot = _owned(directory, directory / "model.k")
                 _require(_digest(snapshot) == plan["model_sha256"], "Frozen model changed")
-            rows = _restore(self, directory, plan, nodes, template, manifest)
+            rows, aggregates, manifest = _restore(self, directory, plan, nodes, template, manifest)
             pending = [i for i, row in enumerate(rows) if row["status"] == "pending"][:max_cases]
             with ThreadPoolExecutor(max_workers=workers) as pool:
                 jobs = {i: pool.submit(_case, self, directory, plan, nodes, template, i) for i in pending}
@@ -617,9 +671,9 @@ class RecipeSweepTools:
                 velocity_sweep.verify_inputs(directory, plan, original=True)
             else:
                 _require(_digest(snapshot) == _digest(Path(plan["model"])) == plan["model_sha256"]
-                         and load_recipe(RECIPE)[3] == plan["source"], "Sweep inputs changed during execution")
+                         and load_recipe(RECIPE)[3] == plan["source"], "Sweep inputs changed during execution before publication")
             if plan["engine"]:
                 _require(_digest(Path(plan["engine"]["path"])) == plan["engine"]["sha256"],
                          "Native executable changed during execution")
             receipts = _final_receipts(self, directory, manifest, plan, rows, nodes, template)
-            return _publish(directory, manifest, plan, rows, receipts)
+            return _publish(directory, manifest, plan, rows, receipts, aggregates)[0]

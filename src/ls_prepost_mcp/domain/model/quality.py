@@ -40,6 +40,67 @@ PAIR_SAMPLE = 200
 PROXIMITY_PAIR_BUDGET = 2_000_000
 
 
+_THRESHOLD_BOUNDS: dict[str, tuple[float | None, float | None]] = {
+    "aspect_ratio": (1.0, None),
+    "min_scaled_jacobian": (-1.0, 1.0),
+    "volume": (None, None),
+    "area": (0.0, None),
+    "length": (0.0, None),
+    "min_angle_deg": (0.0, 180.0),
+    "max_angle_deg": (0.0, 180.0),
+    "warpage_deg": (0.0, 180.0),
+}
+
+
+def validate_thresholds(thresholds: dict | None) -> dict[str, float]:
+    """Validate every supplied metric before relying on a particular element family."""
+    if thresholds is None:
+        return {}
+    if not isinstance(thresholds, dict):
+        raise ValueError("thresholds must be an object or None")
+    unknown = sorted(map(str, thresholds.keys() - _THRESHOLD_BOUNDS.keys()))
+    if unknown:
+        raise ValueError(f"Unknown quality thresholds: {unknown}")
+    validated: dict[str, float] = {}
+    for name, raw in thresholds.items():
+        try:
+            valid = not isinstance(raw, bool) and isinstance(raw, Real) and math.isfinite(float(raw))
+        except (OverflowError, TypeError, ValueError):
+            valid = False
+        if not valid:
+            raise ValueError(f"Quality {name} threshold must be a finite number")
+        value = float(raw)
+        low, high = _THRESHOLD_BOUNDS[name]
+        if (low is not None and value < low) or (high is not None and value > high):
+            raise ValueError(f"Quality {name} threshold is out of range")
+        validated[name] = value
+    if validated.get("min_angle_deg", 0.0) > validated.get("max_angle_deg", 180.0):
+        raise ValueError("Quality thresholds require min_angle_deg <= max_angle_deg")
+    return validated
+
+
+def limit_coverage(report: dict, limits: dict[str, float]) -> tuple[int, list[str], bool]:
+    """Count exceeded limits separately from unread or inapplicable metrics."""
+    groups = [*report.get("solids", {}).values(), report.get("shells", {}), report.get("beams", {})]
+    graded = set()
+    violations = 0
+    complete = (report.get("quality_coverage", {}).get("complete", True)
+                and not (report["unchecked_mesh_blocks"] or report["not_graded"]
+                         or report.get("solids", {}).get("other_degenerate_solids")))
+    for group in groups:
+        for name, metric in group.items():
+            if not isinstance(metric, dict) or "non_finite" not in metric:
+                continue
+            if metric["non_finite"]:
+                complete = False
+            if "threshold" in metric:
+                violations += metric["failing"]
+                if metric["min"] is not None:
+                    graded.add(name)
+    absent = sorted(limits.keys() - graded)
+    return violations, absent, complete and not absent
+
+
 def validate_coincident_tolerance(tolerance: object) -> float | None:
     """Validate coincident_tolerance: None (exact coordinate equality) or positive finite float."""
     if tolerance is None:
@@ -397,9 +458,6 @@ def _beam_quality(deck, xyz, lookup, report, skipped, thresholds, keep_defined):
         coverage["not_evaluated"].append(item)
         report["unsupported_quality"].append(item)
         coverage["complete"] = False
-    length_threshold = thresholds.get("length")
-    if length_threshold is not None and (type(length_threshold) not in (int, float) or not np.isfinite(length_threshold)):
-        raise FieldError("BEAM length threshold must be a finite number, not a Boolean")
     with np.errstate(over="ignore", invalid="ignore"):
         summary = _summary(eids, {"length": lengths}, thresholds, {"length"}) if len(eids) else {}
     if len(eids):
@@ -418,13 +476,15 @@ def _beam_quality(deck, xyz, lookup, report, skipped, thresholds, keep_defined):
 def check_quality(deck: KeywordDeck, thresholds: dict | None = None, coincident_tol: float | None = None) -> dict:
     """Element quality distributions, objective errors and exact or within-tolerance coincident-node pairs."""
     tolerance = validate_coincident_tolerance(coincident_tol)
-    thresholds = thresholds or {}
+    thresholds = validate_thresholds(thresholds)
     skipped: list[str] = []
     node_ids, xyz = nodes(deck, skipped)
     node_gaps = bool(skipped)  # unread *NODE blocks: missing nodes are not proof of an error
     lookup = _index(node_ids)
     report: dict = {"definitions": DEFINITIONS, "errors": [], "not_graded": [], "nodes": int(node_ids.size)}
     used: set[int] = set()
+    excluded = []
+    incomplete_limits: set[str] = set()
 
     def keep_defined(kind: str, eids: np.ndarray, conn: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         ok = _defined(conn, lookup)
@@ -434,6 +494,19 @@ def check_quality(deck: KeywordDeck, thresholds: dict | None = None, coincident_
                 report["not_graded"].append({**entry, "reason": "some *NODE blocks were not read"})
             else:
                 report["errors"].append(entry)
+            # Keep the objective defect and the separate gap in the metric population.
+            # Beam endpoints are already recorded by _beam_quality.
+            if kind != "beams":
+                keyword = "*ELEMENT_SHELL" if kind == "shells" else "*ELEMENT_SOLID"
+                excluded.append(dict(keyword=keyword, count=entry["count"], ids=entry["ids"],
+                                     ids_truncated=entry["count"] > len(entry["ids"]),
+                                     reason="unread node blocks" if node_gaps else "undefined node references"))
+            metrics = {
+                "shells": {"warpage_deg", "min_angle_deg", "max_angle_deg", "aspect_ratio", "area"},
+                "solids": {"min_scaled_jacobian", "aspect_ratio", "volume"},
+                "beams": {"length"},
+            }
+            incomplete_limits.update(thresholds.keys() & metrics[kind])
         return eids[ok], conn[ok]
 
     eids, _, conn = elements(deck, "*ELEMENT_SOLID", 8, skipped)
@@ -474,6 +547,12 @@ def check_quality(deck: KeywordDeck, thresholds: dict | None = None, coincident_
         if bad.any():
             report["errors"].append({"kind": "zero_area_shells", "count": int(bad.sum()), "ids": eids[bad][:200].tolist()})
     _beam_quality(deck, xyz, lookup, report, skipped, thresholds, keep_defined)
+    if excluded or incomplete_limits:
+        coverage = report.setdefault("quality_coverage", {})
+        coverage["complete"] = False
+        coverage.setdefault("not_evaluated", []).extend(excluded)
+        if incomplete_limits:
+            coverage["thresholds_incomplete"] = sorted(incomplete_limits)
     unused = np.setdiff1d(node_ids, np.asarray(sorted(used), dtype=np.int64))
     note = "may be used by beams, masses, constraints or sets"
     if skipped:

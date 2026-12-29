@@ -60,19 +60,40 @@ def mesh_replay():
     return result
 
 
+def contact_replay():
+    blob = lf(OBSERVATIONS.with_name("contact-replay.json").read_bytes())
+    assert sha(blob) == "21bae781d9b773f4bb47c54ff37e07c38c979a5f142fb1621ce077923d9849ea"
+    proof = json.loads(blob)
+    assert proof["previous_sha256_lf"] == "f2e2165e4ae59db985fd1f0716599609e0f75f98200a9d24eea3f7570a949af9"
+    assert proof["previous"] == mesh_replay()["current"]
+    assert proof["current"] == dict(head="648be4db083f78f8b7304190093100e4593787ae", dirty=False, count=1286,
+                                    snapshot="4cd698456e62e7d08a9dc6a5798407cd0c23349a9f89732956d5642c51e00e47")
+    assert proof["tree"] == "5539dd7f3ac035c7c8cfbe19e358713a4439050a"
+    assert proof["archived_report"] == "c024eed65d6361a3abc98c62bf6822c752dc0bbc87d5414ebafbdd29db81d64a"
+    assert sha(lf(OBSERVATIONS.with_name("contact-logs.json").read_bytes())) == proof["archived_report"]
+    return proof
+
+
 def check_source(path, measured):
     """Bind each recorded module to its own historical and current source."""
     current = sha(lf((ROOT / path).read_bytes()))
+    proof = contact_replay()
+    if path not in proof["changed"]:
+        assert measured == current, path
+        return
+    update = proof["changed"][path]
+    assert measured == update["measured"] == sha(raw(COMMITS["P06"], path)), path
+    assert update["before"] == sha(raw(proof["previous"]["head"], path)), path
+    assert update["after"] == current == sha(raw(proof["current"]["head"], path)), path
     if path in BEFORE:
-        assert measured == BEFORE[path] and current == AFTER[path], path
+        assert measured == BEFORE[path] and update["before"] == AFTER[path], path
         observations()
     elif path in {"src/ls_prepost_mcp/domain/model/operations.py", "src/ls_prepost_mcp/domain/model/quality.py"}:
-        data = mesh_replay()
-        digests = data["changed"][path]
+        digests = mesh_replay()["changed"][path]
         assert measured == digests["before"] == sha(raw(CURRENT, path))
-        assert current == digests["after"] == sha(raw(data["current"]["head"], path))
+        assert update["before"] == digests["after"]
     else:
-        assert measured == current, path
+        assert measured == update["before"], path
 
 
 def _method(cls, name):
@@ -123,7 +144,8 @@ def check_projection():
         originals = [raw(commit, path) for commit in COMMITS.values()]
         assert originals[0] == originals[1] and sha(originals[0]) == BEFORE[path]
         active = raw(CURRENT, path)
-        assert active == lf((ROOT / path).read_bytes()) and sha(active) == AFTER[path]
+        check_source(path, BEFORE[path])
+        assert sha(active) == AFTER[path] == contact_replay()["changed"][path]["before"]
         original, now = map(ast.parse, (originals[0], active))
         strip(original, False)
         strip(now, True)

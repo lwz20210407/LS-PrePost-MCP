@@ -1,11 +1,11 @@
 """Physical deletion masks keyed by domain, saved state and user ID, never GUI flags."""
 
-import re
 from dataclasses import dataclass
-from pathlib import Path
 
 import numpy as np
 
+from .domain.results.physical import active_materials
+from .domain.results.physical import reject_adaptive_family as reject_adaptive_family
 from .post_backend import selected_database
 
 
@@ -50,12 +50,10 @@ class PhysicalValidity:
                 or any(type(s) is not int or s < 1 for s in self.state_rows)
                 or not np.isfinite(self.times).all()):
             raise ValueError("Physical-mask state/entity axes do not align")
-        if (not np.isfinite(self.mask).all() or np.any(self.mask < 0)
-                or np.any(self.mask != np.floor(self.mask))):
-            raise ValueError("MDLOPT2 deletion table requires zero or positive integral material codes")
+        active = active_materials(self.mask)
         self.active_codes = {state: [int(v) for v in np.unique(self.mask[row]) if v > 0][:20]
                              for state, row in self.state_rows.items()}
-        self.mask = self.mask > 0
+        self.mask = active
         self.lookup = {int(uid): i for i, uid in enumerate(self.user_ids)}
 
     def indices(self, user_ids):
@@ -102,13 +100,6 @@ def load_physical_validity(path, states, domain):
     reject_adaptive_family(path)
     db, mapping = selected_database(path, states, [mask_name(domain)])
     return mask_from_database(db, mapping, domain)
-
-
-def reject_adaptive_family(path):
-    path = Path(path)
-    pattern = re.compile(re.escape(path.name) + r"[a-z]{2}(?:\d+)?", re.IGNORECASE)
-    if any(p.is_file() and pattern.fullmatch(p.name) for p in path.parent.iterdir()):
-        raise ValueError("Adaptive mesh families need explicit epoch/ID mapping; select and validate one mesh epoch separately")
 
 
 class ScalarStatistics:

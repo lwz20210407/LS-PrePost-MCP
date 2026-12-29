@@ -1,0 +1,469 @@
+{
+  "audit": "da22941db3ee4ad1ced17320bc96ffc6d1a9738c6f54b501b1df9ca5015a9e9f",
+  "branches": {
+    "deforc": 761,
+    "elout/beam": 7603,
+    "glstat": 761,
+    "jntforc/joints": 761,
+    "jntforc/type1": 761,
+    "matsum": 761,
+    "nodout": 7603,
+    "rcforc": 7603,
+    "rwforc/forces": 7603,
+    "rwforc/transducer": 7603,
+    "sbtout": 9505,
+    "sleout": 381
+  },
+  "catalog": {
+    "deforc": [
+      "binout0003"
+    ],
+    "elout/beam": [
+      "binout0002"
+    ],
+    "glstat": [
+      "binout0000"
+    ],
+    "jntforc/joints": [
+      "binout0009"
+    ],
+    "jntforc/type1": [
+      "binout0000"
+    ],
+    "matsum": [
+      "binout0000"
+    ],
+    "nodout": [
+      "binout0000"
+    ],
+    "rcforc": [
+      "binout0000"
+    ],
+    "rwforc/forces": [
+      "binout0000"
+    ],
+    "rwforc/transducer": [
+      "binout0000"
+    ],
+    "sbtout": [
+      "binout0001"
+    ],
+    "sleout": [
+      "binout0000"
+    ]
+  },
+  "driver": "b0e09f3cf0914fd09bc106d4c92da266e6dcafaa472bc28e6867d08b8ec079cb",
+  "observations": {
+    "host1": {
+      "catalog_count": 12,
+      "head": "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd",
+      "modules": {
+        "src/ls_prepost_mcp/compact_server.py": "8b1bf2051503d21e1d2c0a8511b3f20a5631a0386db83efab93f2fbe17df73ee",
+        "src/ls_prepost_mcp/core/contracts.py": "2132feb271dc1b536fa3b1e645dc5e1172f6366359bd057b1fe28b74d36762ca",
+        "src/ls_prepost_mcp/domain/results/lasso_backend.py": "0d12a8b01b1f58c02f908ba742daba46858d169da97159b6cdd832a16cff8869",
+        "src/ls_prepost_mcp/domain/results/mpp_shards.py": "ca6189e5f50490d0f2aa570401f394eda04450dc15747ce8db33c2edbb15031c",
+        "src/ls_prepost_mcp/results_target_tools.py": "b96d67f06013a9ce66be87b8a9520f33c50957aab889c390c4452a3831800e5a",
+        "src/ls_prepost_mcp/server.py": "ad0e482e0e2e9224e55301e3dee10556be854abcba668d3ec058e228bd1c5a44",
+        "src/ls_prepost_mcp/service.py": "28666dc3e52db0a12b3bc72e27eabd1a0300614863149292aaf7160e4487bc6b"
+      },
+      "profiles": {
+        "compact": [
+          {
+            "branch": "beam",
+            "columns": [
+              8,
+              2,
+              0
+            ],
+            "component": "axial",
+            "count": 22809,
+            "csv_sha256": "486e8cd92364c05e45b962b8f78542f4e13179e69472353b09daef0c0fbaba41",
+            "database": "elout",
+            "ids": [
+              50000008,
+              50000002,
+              50000000
+            ],
+            "job": "1c0faf62f7644d1c94b7ac54247f5844",
+            "manifest": "11a41475a4f32c0de5c59adc2b4ec5b15fdb96b52d5643faa03f503530514ff1",
+            "max": 19778.466796875,
+            "min": -1415.9642333984375,
+            "nonzero": 22806,
+            "owner": "binout0002",
+            "selection": [
+              50000008,
+              50000002,
+              50000000
+            ],
+            "status": "succeeded",
+            "times": 7603
+          },
+          {
+            "branch": "beam",
+            "columns": [
+              8,
+              2
+            ],
+            "component": "shear_s",
+            "count": 15206,
+            "csv_sha256": "b1e4f674d3a6bf59ca0c7e89adbc48b95bd17c722d2bd3f0abc023cba5a6b19e",
+            "database": "elout",
+            "ids": [
+              50000008,
+              50000002
+            ],
+            "job": "f508b09757d14020a09762de544469e5",
+            "manifest": "f4952ddeb9e623d1c48ade31841fa433a06280d04abd42b4cfea709e23374548",
+            "max": 12371.6005859375,
+            "min": -1000.1917724609375,
+            "nonzero": 15204,
+            "owner": "binout0002",
+            "selection": [
+              50000008,
+              50000002
+            ],
+            "status": "succeeded",
+            "times": 7603
+          },
+          {
+            "branch": "beam",
+            "columns": [
+              8,
+              2
+            ],
+            "component": "shear_t",
+            "count": 15206,
+            "csv_sha256": "c8ab73f13a2ae0cac22b7ceb8175de50463751470d6e6c77f31201dfe1baa055",
+            "database": "elout",
+            "ids": [
+              50000008,
+              50000002
+            ],
+            "job": "5a96ce98e57a406785e8dcd05414fad6",
+            "manifest": "cc84b888fd5506f334d9f78a4aa8402dc4f506db25d59c1fb5f78da0955ce146",
+            "max": 86.12752532958984,
+            "min": -19853.091796875,
+            "nonzero": 15204,
+            "owner": "binout0002",
+            "selection": [
+              50000008,
+              50000002
+            ],
+            "status": "succeeded",
+            "times": 7603
+          },
+          {
+            "branch": "beam",
+            "columns": [
+              8,
+              2
+            ],
+            "component": "moment_s",
+            "count": 15206,
+            "csv_sha256": "e50e54e940d3e1fcfe5557c55d8c667f34a7aa205329524278b5023c1d0c4622",
+            "database": "elout",
+            "ids": [
+              50000008,
+              50000002
+            ],
+            "job": "4ac723af40ad4d9d82154f07c1347d61",
+            "manifest": "d726211a8f6735536d3d8aa8ba43c79681caf7313c5ef332dff01419f5b8f970",
+            "max": 0.0,
+            "min": 0.0,
+            "nonzero": 0,
+            "owner": "binout0002",
+            "selection": [
+              50000008,
+              50000002
+            ],
+            "status": "succeeded",
+            "times": 7603
+          },
+          {
+            "branch": "beam",
+            "component": "axial",
+            "database": "elout",
+            "error": {
+              "message": "entity_ids not stored in this database: [50000009]",
+              "type": "ValueError"
+            },
+            "job": "68a811bd741643a0936786d8ba14f3ec",
+            "manifest": "8492326f7330fe874e42da40d2dba860fc41f7569b63091875def1f677a1370b",
+            "selection": [
+              50000009
+            ],
+            "status": "failed"
+          },
+          {
+            "branch": "transducer",
+            "columns": null,
+            "component": "cycle",
+            "count": 7603,
+            "csv_sha256": "88b77046ad28f61f6f43529f42a51be92b881e050e516b9c69e794fa4d697487",
+            "database": "rwforc",
+            "ids": null,
+            "job": "3eb081399656495b802ff65cf16e67e6",
+            "manifest": "e75961890b29795df0ac882324ed6fcc3ddd4d24ebf943dfc939170014d28c21",
+            "max": 1520580,
+            "min": 1,
+            "nonzero": 7603,
+            "owner": "binout0000",
+            "selection": null,
+            "status": "succeeded",
+            "times": 7603
+          }
+        ],
+        "full": [
+          {
+            "branch": "beam",
+            "columns": [
+              8,
+              2,
+              0
+            ],
+            "component": "axial",
+            "count": 22809,
+            "csv_sha256": "486e8cd92364c05e45b962b8f78542f4e13179e69472353b09daef0c0fbaba41",
+            "database": "elout",
+            "ids": [
+              50000008,
+              50000002,
+              50000000
+            ],
+            "job": "159b9cc39203471eacda63ba4a0f2786",
+            "manifest": "7c200ec4e3bf23f78da0606171274c1bfab51175a5ae0ef2e014a3c3dd56727d",
+            "max": 19778.466796875,
+            "min": -1415.9642333984375,
+            "nonzero": 22806,
+            "owner": "binout0002",
+            "selection": [
+              50000008,
+              50000002,
+              50000000
+            ],
+            "status": "succeeded",
+            "times": 7603
+          },
+          {
+            "branch": "beam",
+            "columns": [
+              8,
+              2
+            ],
+            "component": "shear_s",
+            "count": 15206,
+            "csv_sha256": "b1e4f674d3a6bf59ca0c7e89adbc48b95bd17c722d2bd3f0abc023cba5a6b19e",
+            "database": "elout",
+            "ids": [
+              50000008,
+              50000002
+            ],
+            "job": "ff93c1375afb4e3c99e7acc3631f41d8",
+            "manifest": "4c28e88d9497dc87227b562d1cb5ca883235da10cad4150dbf7dc50ab723d84c",
+            "max": 12371.6005859375,
+            "min": -1000.1917724609375,
+            "nonzero": 15204,
+            "owner": "binout0002",
+            "selection": [
+              50000008,
+              50000002
+            ],
+            "status": "succeeded",
+            "times": 7603
+          },
+          {
+            "branch": "beam",
+            "columns": [
+              8,
+              2
+            ],
+            "component": "shear_t",
+            "count": 15206,
+            "csv_sha256": "c8ab73f13a2ae0cac22b7ceb8175de50463751470d6e6c77f31201dfe1baa055",
+            "database": "elout",
+            "ids": [
+              50000008,
+              50000002
+            ],
+            "job": "10a6ba32e7bb4183b09f2c8db5388098",
+            "manifest": "8201cc9e9eec40d53ddb48f9964fa10e5d6bd937f0122d6cbc7c4bee2b77c76e",
+            "max": 86.12752532958984,
+            "min": -19853.091796875,
+            "nonzero": 15204,
+            "owner": "binout0002",
+            "selection": [
+              50000008,
+              50000002
+            ],
+            "status": "succeeded",
+            "times": 7603
+          },
+          {
+            "branch": "beam",
+            "columns": [
+              8,
+              2
+            ],
+            "component": "moment_s",
+            "count": 15206,
+            "csv_sha256": "e50e54e940d3e1fcfe5557c55d8c667f34a7aa205329524278b5023c1d0c4622",
+            "database": "elout",
+            "ids": [
+              50000008,
+              50000002
+            ],
+            "job": "1586cd8aaab04d4b8765cb6397cda01b",
+            "manifest": "67b561c615c53e2652d94e75bae787e55e2cec379d046f8872fa2c922aed5cb4",
+            "max": 0.0,
+            "min": 0.0,
+            "nonzero": 0,
+            "owner": "binout0002",
+            "selection": [
+              50000008,
+              50000002
+            ],
+            "status": "succeeded",
+            "times": 7603
+          },
+          {
+            "branch": "beam",
+            "component": "axial",
+            "database": "elout",
+            "error": {
+              "message": "entity_ids not stored in this database: [50000009]",
+              "type": "ValueError"
+            },
+            "job": "a0a408dbb0264406a9194f1cd0394790",
+            "manifest": "d659799deb54466a844cbb59fb30ec3b2b233b5bfe2be33f9b622c0510a953d5",
+            "selection": [
+              50000009
+            ],
+            "status": "failed"
+          },
+          {
+            "branch": "transducer",
+            "columns": null,
+            "component": "cycle",
+            "count": 7603,
+            "csv_sha256": "88b77046ad28f61f6f43529f42a51be92b881e050e516b9c69e794fa4d697487",
+            "database": "rwforc",
+            "ids": null,
+            "job": "cfc0f71eb1184e878a312311426c2ee3",
+            "manifest": "3fc0fa43bb7979d09156cad1481b1a907266485ada73a4c0c96866913594cacb",
+            "max": 1520580,
+            "min": 1,
+            "nonzero": 7603,
+            "owner": "binout0000",
+            "selection": null,
+            "status": "succeeded",
+            "times": 7603
+          }
+        ]
+      },
+      "receipt": "ba0bb7a63c89605f2e5c7e02aa9dedab947cc227f0fcdaf6f9b398c1dc5ad97d",
+      "tree": "44c2ceabddab922de1da85e5093cf109f612443e"
+    }
+  },
+  "source": {
+    "compressed_ranges": [
+      {
+        "sha256": "201e3e9f01607619d25321aa154d2f614abfcec24fb299d086982a95a0f10dc5",
+        "size": 8388608,
+        "start": 2747539074,
+        "url": "https://dataverse.vtti.vt.edu/api/access/datafile/1918"
+      },
+      {
+        "sha256": "6ee63a1950e239082414319f6ce428a62ce67353432bc37f41b73f915f20761f",
+        "size": 8388608,
+        "start": 2755927682,
+        "url": "https://dataverse.vtti.vt.edu/api/access/datafile/1918"
+      },
+      {
+        "sha256": "9e0a71e6be51819fb00ce9609f16e17fb806b4af008d5f3d80f5af39074cb31b",
+        "size": 8388608,
+        "start": 2764316290,
+        "url": "https://dataverse.vtti.vt.edu/api/access/datafile/1918"
+      },
+      {
+        "sha256": "a907a195ab7d79d2bcbf454677c8bada52d73068f87e0f79e9aebcc12ccdb0aa",
+        "size": 8388608,
+        "start": 2772704898,
+        "url": "https://dataverse.vtti.vt.edu/api/access/datafile/1918"
+      },
+      {
+        "sha256": "3ec91817338af379e9738672caa0c1e347cbe47f2650b3a97882cc96e2129b81",
+        "size": 8388608,
+        "start": 2781093506,
+        "url": "https://dataverse.vtti.vt.edu/api/access/datafile/1918"
+      },
+      {
+        "sha256": "524d519c0b5f7b529a5371561d262e5ad97a77cecd5e000517d4402725d0cedf",
+        "size": 8388608,
+        "start": 2789482114,
+        "url": "https://dataverse.vtti.vt.edu/api/access/datafile/1918"
+      },
+      {
+        "sha256": "1872c7e0c1f9b089747166e7f2b726d30d226539b2a15df89ad429759aade282",
+        "size": 8388608,
+        "start": 2797870722,
+        "url": "https://dataverse.vtti.vt.edu/api/access/datafile/1918"
+      },
+      {
+        "sha256": "075dabee4cb095db0a4487c5e2911e2036a266dac8f035bf470f620dc5ed9f39",
+        "size": 8388608,
+        "start": 2806259330,
+        "url": "https://dataverse.vtti.vt.edu/api/access/datafile/1918"
+      },
+      {
+        "sha256": "82506bec42b6bb62f6cf2e9194761493e2d4763106d062ac85e44d543d7a34c2",
+        "size": 8388608,
+        "start": 2814647938,
+        "url": "https://dataverse.vtti.vt.edu/api/access/datafile/1918"
+      }
+    ],
+    "date": "2019-11-05",
+    "depot": "https://dataverse.vtti.vt.edu/citation?persistentId=doi:10.15787/VTT1/D9UA9N",
+    "doi": "10.15787/VTT1/D9UA9N",
+    "folder": 17,
+    "index_sha256": "7667095e07363f134a2598e2734de588506a4d6c10d4d468c94457ad8a432628",
+    "license": "CC0 1.0",
+    "member_checksum": "CRC32",
+    "sources": [
+      {
+        "compressed": null,
+        "crc32": 1964034081,
+        "path": "T2_Injury_Risk/TL5CMB2_last/THOR/results/binout0000",
+        "sha256": "6f455df509efe79eaca290828c02e1a8c16c0fc434be2960f25a54825454ad71",
+        "uncompressed": 117474815
+      },
+      {
+        "compressed": null,
+        "crc32": 3017520774,
+        "path": "T2_Injury_Risk/TL5CMB2_last/THOR/results/binout0001",
+        "sha256": "2b13dd0f802829d59a6a4d7db5c628924735fb52b54af5a5539a43a43ac70859",
+        "uncompressed": 47157186
+      },
+      {
+        "compressed": null,
+        "crc32": 714561135,
+        "path": "T2_Injury_Risk/TL5CMB2_last/THOR/results/binout0002",
+        "sha256": "63d18b763742bb14790a0302737d70f27d61b29ba9b6a623ece82ee156153b16",
+        "uncompressed": 9147787
+      },
+      {
+        "compressed": null,
+        "crc32": 1463303810,
+        "path": "T2_Injury_Risk/TL5CMB2_last/THOR/results/binout0003",
+        "sha256": "f82c380f51943cbfbc52fe9eeb04df09f767ea37d637227f5c6a564d68505e5c",
+        "uncompressed": 395483
+      },
+      {
+        "compressed": null,
+        "crc32": 1789320175,
+        "path": "T2_Injury_Risk/TL5CMB2_last/THOR/results/binout0009",
+        "sha256": "6f4869d97f8f88fa61a5ee48ca2d10f8c43d87e4da8e3e1ac8e017ab408d883a",
+        "uncompressed": 1821803
+      }
+    ]
+  }
+}

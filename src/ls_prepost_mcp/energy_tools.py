@@ -65,6 +65,8 @@ class EnergyTools:
                 raise ValueError("native_check must be Boolean")
             if type(include_parts) is not bool or input_format not in ("auto", "ascii", "binout"):
                 raise ValueError("include_parts must be Boolean and input_format auto/ascii/binout")
+            if matsum_path is not None and (not isinstance(matsum_path, str) or not matsum_path.strip()):
+                raise ValueError("matsum_path must be a non-blank path or None")
             if matsum_path is not None and not include_parts:
                 raise ValueError("matsum_path requires include_parts=True")
             source = self.settings.input_path(path)
@@ -85,7 +87,7 @@ class EnergyTools:
                 sources = sorted({self.settings.input_path(str(p))
                                   for shard in mpp_shards.shards(source) for p in mpp_shards.lasso_reads(shard)})
             elif include_parts:
-                candidate = Path(matsum_path) if matsum_path else source.with_name("matsum")
+                candidate = Path(matsum_path) if matsum_path is not None else source.with_name("matsum")
                 if matsum_path is not None or os.path.lexists(candidate):
                     part_source = self.settings.input_path(str(candidate))
                     sources.append(part_source)

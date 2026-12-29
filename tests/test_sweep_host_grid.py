@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "docs/decisions/evidence/a09-host-grid"
 HISTORY = HERE.parent / "a09-serial-grid"
 CURRENT = json.loads((HERE / "observations.json").read_bytes())
+RECOVERY = json.loads((HERE / "recovery-observations.json").read_bytes())
+PERSISTENCE = json.loads((HERE / "persistence-observations.json").read_bytes())
 BEFORE = json.loads((HERE / "discovery-before-observations.json").read_bytes())
 PRIOR = json.loads((HISTORY / "observations.json").read_bytes())
 
@@ -33,10 +35,21 @@ def lf(path):
     return path.read_bytes().replace(b"\r\n", b"\n")
 
 
-@pytest.mark.parametrize(("prefix", "record"), [("discovery-before-", BEFORE), ("", CURRENT)], ids=["before", "now"])
+REPLAYS = pytest.mark.parametrize(
+    ("prefix", "record"), [("discovery-before-", BEFORE), ("", CURRENT), ("recovery-", RECOVERY),
+                           ("persistence-", PERSISTENCE)],
+    ids=["before", "discovery", "recovery", "persistence"],
+)
+
+
+@REPLAYS
 def test_host_measurements_preserve_the_serial_execution_and_its_input(prefix, record):
     raw = lf(HERE / (prefix + "observations.json"))
-    if prefix:
+    if record is PERSISTENCE:
+        assert sha(raw) == "330adb6cd8a04afdb5858f7c1fe65bcdfb9bb5ab2eeb21399618778e7fb91296"
+    elif record is RECOVERY:
+        assert sha(raw) == "02b49a8e4e40a2de1481307273108a1b49a1de48d13ce2bc94dbcbc162414d8f"
+    elif record is BEFORE:
         assert sha(raw) == "6bbc65931e1119599bf5445c0dd0843aa67d3947bdc633c62cd6fe8898ae1fd4"
     else:
         assert sha(raw) == "712fc601135ce03e5c7bdb4d96abe2190290ba1d567e4bc3315a5806579f9a17"
@@ -52,7 +65,15 @@ def test_host_measurements_preserve_the_serial_execution_and_its_input(prefix, r
     assert record["counts"] == {"succeeded": 49, "failed": 1}
     assert record["source"]["model"] == PRIOR["model"] == record["aggregates"]["model.k"][0]
     assert record["source"]["cases"] == stable(PRIOR["cases"])
-    if prefix:
+    if record is PERSISTENCE:
+        assert record["source"]["files"] == 1286
+        assert record["source"]["head"] == "648be4db083f78f8b7304190093100e4593787ae"
+        assert record["source"]["source"] == "4cd698456e62e7d08a9dc6a5798407cd0c23349a9f89732956d5642c51e00e47"
+    elif record is RECOVERY:
+        assert record["source"]["files"] == 1276
+        assert record["source"]["head"] == "9d77ff8f0070e80a7162c399969cc46dbb07ad93"
+        assert record["source"]["source"] == "f1c33484e536f3b282cd8ce597a5df192b0c26d804e8509b6f742794a20d9509"
+    elif record is BEFORE:
         assert record["source"]["files"] == 1200
         assert record["source"]["head"] == "e4a759614b7c245a4ab585e2f3783d4b28644208"
         assert record["source"]["source"] == "5baf840f473bebdb2ce91532ac7acfca83bf6ab6316cd1e091457798d23cd2e8"
@@ -63,14 +84,24 @@ def test_host_measurements_preserve_the_serial_execution_and_its_input(prefix, r
     previous = json.loads((HERE.parent / "a09-publication-guard/observations.json").read_bytes())["source_lf"]
     assert previous.keys() == record["bindings"].keys() and len(previous) == 24
     changed = [path for path, value in record["bindings"].items() if value != previous[path]]
-    if prefix:
+    if record is BEFORE:
         assert previous == record["bindings"]
-    else:
+    elif record is CURRENT:
         assert changed == ["src/ls_prepost_mcp/automation/recipes.py"]
+    elif record is RECOVERY:
+        assert [k for k, v in record["bindings"].items() if v != CURRENT["bindings"][k]] == [
+            "src/ls_prepost_mcp/automation/recipes.py", "src/ls_prepost_mcp/automation/sweeps.py",
+            "src/ls_prepost_mcp/domain/model/geometry.py", "src/ls_prepost_mcp/server.py",
+        ]
+    else:
+        assert record is PERSISTENCE
+        assert [k for k, v in record["bindings"].items() if v != RECOVERY["bindings"][k]] == [
+            "src/ls_prepost_mcp/domain/model/persist.py",
+        ]
         assert all(sha(lf(ROOT / key)) == value for key, value in record["bindings"].items())
 
 
-@pytest.mark.parametrize(("prefix", "record"), [("discovery-before-", BEFORE), ("", CURRENT)], ids=["before", "now"])
+@REPLAYS
 def test_archived_grid_sources_match_the_recorded_tree(prefix, record):
     def git(*args, data=None):
         return subprocess.check_output(["git", *args], cwd=ROOT, input=data, timeout=35)
@@ -88,7 +119,7 @@ def test_archived_grid_sources_match_the_recorded_tree(prefix, record):
     assert not stream.read()
 
 
-@pytest.mark.parametrize(("prefix", "record"), [("discovery-before-", BEFORE), ("", CURRENT)], ids=["before", "now"])
+@REPLAYS
 def test_interrupted_case_and_completed_files_are_never_rewritten(prefix, record):
     stamps = record["stamps"]
     assert len(stamps) == 99 and "c24/distance.csv" not in stamps
@@ -124,7 +155,7 @@ def test_interrupted_case_and_completed_files_are_never_rewritten(prefix, record
         assert len(names) == count and stable({p: stamps[p] for p in names}) == step["manifest"]
 
 
-@pytest.mark.parametrize(("prefix", "record"), [("discovery-before-", BEFORE), ("", CURRENT)], ids=["before", "now"])
+@REPLAYS
 def test_all_results_match_the_grid_and_the_separate_414_series(prefix, record):
     raw = lf(HERE / (prefix + "summary.csv"))
     assert sha(raw) == record["csv_lf"]
@@ -162,7 +193,12 @@ def test_recipe_discovery_replay_has_distinct_jobs_and_identical_numeric_results
     assert BEFORE["bindings"].keys() == CURRENT["bindings"].keys()
     changed = [p for p in CURRENT["bindings"] if CURRENT["bindings"][p] != BEFORE["bindings"][p]]
     assert changed == ["src/ls_prepost_mcp/automation/recipes.py"]
-    for filename, record in (("summary.csv", CURRENT), ("discovery-before-summary.csv", BEFORE)):
+    assert len({r["parent"] for r in (BEFORE, CURRENT, RECOVERY, PERSISTENCE)}) == 4
+    assert len({r["plan"] for r in (BEFORE, CURRENT, RECOVERY, PERSISTENCE)}) == 4
+    for filename, record in (
+        ("summary.csv", CURRENT), ("discovery-before-summary.csv", BEFORE), ("recovery-summary.csv", RECOVERY),
+        ("persistence-summary.csv", PERSISTENCE),
+    ):
         rows = list(csv.DictReader(lf(HERE / filename).decode().splitlines(), strict=True))
         assert len(rows) == 50
         for row in rows:

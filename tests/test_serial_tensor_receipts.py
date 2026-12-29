@@ -2,6 +2,8 @@
 import hashlib
 import json
 import re
+import subprocess
+from datetime import datetime
 from pathlib import Path
 
 from tests.version_policy_evidence import assert_version_extension
@@ -29,7 +31,8 @@ def test_native_series_binds_clean_snapshot_and_unchanged_model_families():
         assert DATA[k] == PRIOR[k]
     assert DATA["modules_sha256_lf"] == {"src/ls_prepost_mcp/"+k: v for k, v in PRIOR["modules_sha256_lf"].items()}
     for name, checksum in DATA["modules_sha256_lf"].items():
-        assert digest(ROOT / name) == checksum
+        historical = subprocess.check_output(["git", "show", DATA["head"] + ":" + name], cwd=ROOT)
+        assert hashlib.sha256(historical.replace(b"\r\n", b"\n")).hexdigest() == checksum
     wide = json.loads((EVIDENCE / "q03-wide-shell/observations.json").read_bytes())["sources"]
     projectile = json.loads((EVIDENCE / "q02-solid-fringe/checks.json").read_bytes())["sources"]["projectile"]
     assert set(DATA["sources"]) == {"hc", "qd", "solid"}
@@ -223,3 +226,91 @@ def test_actual_scl_commands_cover_each_user_id_and_the_corresponding_native_poi
             counts[row["status"]] += source["rows"]
     assert not scripts
     assert counts == {"succeeded": 76625, "failed": 5008}
+
+
+def test_each_d56_history_is_disjoint_and_every_default_and_compact_tensor_is_unchanged():
+    stored = RECEIPT.with_name("observations-d56.json")
+    assert digest(stored) == "347762d5633cfae43e0b1fbae33c44b14656fdaa1cfb979544bc112019772ae8"
+    replay = json.loads(stored.read_bytes())
+    assert replay["head"] == "9d77ff8f0070e80a7162c399969cc46dbb07ad93"
+    assert replay["tree"] == "b039eef489d9815e59a6841618defa14799c9f98" and replay["source_files"] == 1276
+    assert replay["source_snapshot_sha256"] == "f1c33484e536f3b282cd8ce597a5df192b0c26d804e8509b6f742794a20d9509"
+    assert replay["plan_sha256"] == "7360631900e02be3d3f691ebfdd12d480eb88ac84fb2cc3ffca698967dc046e2"
+    assert replay["sources"] == DATA["sources"]
+    changed = {k for k, v in DATA["modules_sha256_lf"].items() if replay["source_identity"][k] != v}
+    assert changed == {"src/ls_prepost_mcp/domain/results/lasso_backend.py", "src/ls_prepost_mcp/field_metrics_tools.py",
+                       "src/ls_prepost_mcp/tensor_field.py"}
+    assert len(replay["source_identity"]) == 27
+    for name, expected in replay["source_identity"].items():
+        assert digest(ROOT / name) == expected
+    title = replay["title_warning"]
+    assert title == dict(DATA["title_warning"], warning_count=dict(DATA["title_warning"]["warning_count"], ch413=28))
+    assert title["utf8_decode"] == "failed" and not title["presentation_verified"]
+    assert title["byte_index"] == 34 and title["byte_hex"] == "bf" and title["record_offset"] == 1012632
+    assert title["part_record_offset"] == 1012456 and title["part_title_bytes_equal"] is True
+    assert title["numeric_user_part_ids"] == [1, 3] and title["shell_counts"] == [10200, 1443]
+    assert set(replay["log_sha256"]) == {"a", "b"}
+    commands = RECEIPT.with_name("native-d56.json")
+    assert digest(commands) == "0186d9ef86a0ad45f09ed0a3996af3d491a05b22d4d51b5626658f9074ac802e"
+    script = json.loads(commands.read_bytes())
+    assert script["head"] == replay["head"] and len(script["modules_sha256_lf"]) == 9
+    for filename, token in script["modules_sha256_lf"].items():
+        assert digest(ROOT / filename) == token
+    old_sets = []
+    for suffix in ("", "-d23", "-d34b", "-d35b"):
+        path = EVIDENCE / ("q03-automatic-layer/observations" + suffix + ".json")
+        earlier = json.loads(path.read_bytes())
+        old_sets.extend(row[k] for row in earlier["runs"] for k in ("job", "native_job"))
+    for filename in (PREVIOUS, LAST, RECEIPT):
+        for previous in json.loads(filename.read_bytes())["runs"]:
+            old_sets.extend([previous["job"], *(b["job"] for b in previous["batches"])])
+    assert len(old_sets) == len(set(old_sets)) == 363
+    baselines = {"a" + str(410 + i): row for i, row in enumerate(PRIOR["runs"][:5])}
+    baselines["t414"] = PRIOR["runs"][-1]
+    for prior in RUNS:
+        letter = {"hc": "h", "qd": "z", "solid": "p"}[prior["case"]]
+        baselines[letter + prior["version"].split(".0.1")[0].replace(".", "")] = prior
+    new = replay["measurements"]
+    assert new.keys() == replay["requests"].keys() == set(baselines) | {"ca413", "ch413", "cp413", "cz413"}
+    assert {key for key, row in new.items() if row["status"] == "failed"} == {
+        "t414", "z410", "z411", "z412", "z413", "z414", "cz413",
+    }
+    batches = {b["job"]: b for b in script["batches"]}
+    assert len(batches) == len(script["batches"]) == 115 and batches.keys() == replay["processes"].keys()
+    identifiers, counts = [], {"succeeded": 0, "failed": 0}
+    for key, row in new.items():
+        reference = baselines[key.removeprefix("c")]
+        assert row.keys() == reference.keys()
+        if key.startswith("c"):
+            assert reference["profile"] == "full" and row["profile"] == "compact"
+            reference = dict(reference, profile="compact")
+        if "batches" in row:
+            compare_native_runs([reference], [row])
+        else:
+            assert row == dict(reference, job=row["job"], native_job=row["native_job"])
+        if key.lstrip("c").startswith("h"):
+            assert row["active"] == row["reviewed_native_rows"] == 10200
+            assert len(row["batches"]) == 11 and row["sampling"]["index"] == 1
+        if row["status"] == "failed":
+            assert "csv_sha256" not in row and "npz_sha256" not in row
+            if "failure" in row:
+                assert row["failure"]["published"] is False
+        identifiers.append(row["job"])
+        arg = row["parameters"]
+        for batch in row.get("batches", [row]):
+            native_job = batch.get("native_job", batch["job"])
+            identifiers.append(native_job)
+            data = batches.pop(native_job)
+            assert data["group"] == key and data["state"] == arg["state"]
+            assert data["script_sha256"] == batch["native_source_sha256"]
+            assert data["rows"] == batch.get("rows", row["active"])
+            assert data["element"] == arg["family"].upper()
+            assert data["selector"] == ("0" if arg["family"] == "solid" else arg["native_sampling"].upper())
+            if "batches" in row:
+                assert data["ids_i64le_sha256"] == batch["ordered_ids_i64le_sha256"]
+            counts[row["status"]] += data["rows"]
+    assert not batches and len(identifiers) == len(set(identifiers)) == 140 and set(old_sets).isdisjoint(identifiers)
+    assert counts == {"succeeded": 91950, "failed": 6008}
+    times = sorted((datetime.fromisoformat(p["start"]), datetime.fromisoformat(p["end"]))
+                   for p in replay["processes"].values())
+    assert all(a < b <= c < d for (a, b), (c, d) in zip(times, times[1:]))

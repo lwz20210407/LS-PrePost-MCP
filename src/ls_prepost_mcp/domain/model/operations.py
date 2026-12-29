@@ -29,6 +29,7 @@ from . import (
     loads,
     materials,
     mesh,
+    parameter_audit,
     persist,
     quality,
     renumber,
@@ -448,7 +449,7 @@ def _create_set(deck: KeywordDeck, edit: dict) -> Change:
     return change
 
 
-MESH_OPS = {"transform_nodes", "copy_elements", "array_elements", "offset_shells", "renumber",
+MESH_OPS = {"detach_shells", "smooth_shells", "transform_nodes", "copy_elements", "array_elements", "offset_shells", "renumber",
             "merge_duplicate_nodes", "delete_elements", "reverse_elements", "unify_shell_normals", "clean_coordinates",
             "quantize_coordinates"}
 PROPERTY_OPS = {"add_material": "material", "add_eos": "eos", "add_section": "section", "add_hourglass": "hourglass"}
@@ -556,6 +557,17 @@ def _affine(edit: dict) -> tuple[object, object]:
 def _mesh_op(deck: KeywordDeck, edit: dict) -> dict:
     """P08 operations; each returns its own summary (changes are recorded by the deck)."""
     op = edit["op"]
+    if op in ("detach_shells", "smooth_shells"):
+        from . import shell_patch
+
+        _target_fields(edit, set() if op == "detach_shells" else {"iterations", "relaxation", "fixed_nodes"})
+        selected = _ids(deck, {**edit, "keyword": "*ELEMENT_SHELL"}, "element")
+        if op == "detach_shells":
+            return shell_patch.detach(deck, selected)
+        fixed = edit.get("fixed_nodes", [])
+        if not isinstance(fixed, list):
+            raise FieldError("fixed_nodes must be an array")
+        return shell_patch.smooth(deck, selected, edit.get("iterations", 1), edit.get("relaxation", 0.5), fixed)
     if op in ("merge_duplicate_nodes", "unify_shell_normals"):
         _target_fields(edit, {"tolerance"} if op == "merge_duplicate_nodes" else {"direction"})
     elif op in ("clean_coordinates", "quantize_coordinates", "renumber"):
@@ -725,6 +737,9 @@ def edit_deck(path: str, edits: list[dict], *, output_dir: str | None = None, in
         applied.extend({"edit": number, "file": str(c.path), "line": c.line, "keyword": c.keyword,
                         "description": c.description, "exact": c.exact} for c in changes)
     after = deck.references(check_mesh)
+    if after.invalid_contact_count > references_before.invalid_contact_count:
+        return {"status": "failed", "written": False, "error": "Edits introduce invalid contact surfaces",
+                "invalid_contact_surfaces": after.invalid_contact_surfaces}
     if after.node_set_cycles:
         return {"status": "failed", "written": False,
                 "error": f"Node-set ADD cycles prevent a verified edit: {after.node_set_cycles[:10]}"}
@@ -759,22 +774,37 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
     ``complete`` covers every explicitly requested check; ``unchecked`` only lists unread
     keyword/reference/mesh blocks. A zero-contact geometry request is vacuously complete.
     """
+    limits = quality.validate_thresholds(thresholds)
+    if limits and not include_mesh:
+        raise ValueError("Quality thresholds require include_mesh=True")
     geometry_options = contact_report.options(contact_geometry, include_mesh)
     validated_tol = quality.validate_coincident_tolerance(coincident_tol)
     deck = KeywordDeck.load(path, include_paths)
+    for block in deck.iter_blocks():
+        if block.name in ("*INCLUDE_TRANSFORM", "*INCLUDE_AUTO_OFFSET"):
+            raise ValueError(f"check_model cannot apply {block.name} instance offsets or coordinate transforms "
+                             f"at {block.file.path}:{block.line_number}. Supply a verified, flattened keyword model.")
     errors = [{"kind": "include", "message": w} for w in deck.warnings
               if w.startswith(("Missing include", "Include cycle"))]
     errors += [{"kind": "parameter", "name": r.definition.name, "message": r.definition.error,
                 **_site(r.block)} for r in deck.parameters if r.definition.error]
+    count, samples, unread_parameters = parameter_audit.audit(deck, include_mesh)
+    if count:
+        errors.append({"kind": "parameter_field", "count": count, "sample": samples})
+    parameters_complete = not count and not any(record.definition.error for record in deck.parameters)
     report = deck.references(include_mesh)
+    if report.invalid_contact_count:
+        errors.append({"kind": "invalid_contact_surface", "count": report.invalid_contact_count,
+                       "sample": report.invalid_contact_surfaces})
     if report.node_set_cycles:
         errors.append({"kind": "node_set_cycle", "count": len(report.node_set_cycles),
                        "sample": report.node_set_cycles[:20], "message": "Node-set ADD graph contains cycles"})
     if report.dangling_count:
         errors.append({"kind": "dangling_references", "count": report.dangling_count, "sample": report.dangling()[:50]})
     duplicates = report.duplicates()
+    duplicate_error = {"kind": "duplicate_ids", "count": len(duplicates), "sample": duplicates[:50]}
     if duplicates:
-        errors.append({"kind": "duplicate_ids", "count": len(duplicates), "sample": duplicates[:50]})
+        errors.append(duplicate_error)
     too_long, sample = solver_rules.long_free_items(deck)
     if too_long:
         errors.append({"kind": "free_format_item_too_long", "count": too_long, "sample": sample,
@@ -798,18 +828,44 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
               "joints": {"checked": len(joint_report["joints"]), "summary": joint_report["joints"][:50],
                          "not_checked": joint_report["not_checked"][:20]}}
     unchecked = [f"References not read: {name} x{count}" for name, count in report.unchecked.items()]
+    conflicts = result["references"].get("pid_conflicts")
+    counts = conflicts["counts"] if conflicts else {}
+    ambiguous = counts.get("cross_kind", 0) + counts.get("mixed", 0)
+    if ambiguous:
+        # Keep the full safety finding, including every site in the existing sample.
+        # A mixed PID has a real same-kind duplicate even when its binding also needs review.
+        duplicate_error.update(ambiguous_only_count=counts["cross_kind"],
+                               confirmed_count=len(duplicates) - counts["cross_kind"])
+        warnings.append(f"{ambiguous} PIDs shared by PART and CNRB require review. "
+                        "Cross-kind reuse alone does not establish a solver error. See references.pid_conflicts.")
+    unchecked += unread_parameters
     unchecked += [f"Joint check not verified: {u.get('keyword', '')} {u['reason']}" for u in joint_report["unverified"][:20]]
     quality_complete = True
     coincident_complete = True
+    duplicate_nodes = any(item["kind"] == "node" for item in duplicates)
     if include_mesh:
-        checked = quality.check_quality(deck, thresholds, validated_tol)
-        quality_complete = checked.get("quality_coverage", {}).get("complete", True)
+        if duplicate_nodes:
+            reason = "Duplicate node IDs prevent unique coordinate lookup"
+            checked = {
+                "definitions": quality.DEFINITIONS, "ok": False, "errors": [],
+                "nodes": len(report.defined.get("node", ())), "unchecked_mesh_blocks": [],
+                "not_graded": [{"kind": "duplicate_ids", "reason": reason}],
+                "coincident_nodes": {"mode": "unchecked", "tolerance": validated_tol, "count": None,
+                                     "pairs": [], "truncated": False, "reason": reason},
+            }
+            result["mesh_checked"] = False
+        else:
+            checked = quality.check_quality(deck, limits, validated_tol)
+        violations, absent, graded = quality.limit_coverage(checked, limits)
+        coverage = checked.setdefault("quality_coverage", {})
+        quality_complete = coverage["complete"] = graded and coverage.get("complete", True)
+        result.update(threshold_violations=violations, thresholds_not_applied=absent)
         coincident = checked.get("coincident_nodes") or {}
         coincident_complete = coincident.get("count") is not None and not coincident.get("truncated", False)
         errors += checked["errors"]
         unchecked += [f"Mesh block not read: {item}" for item in checked["unchecked_mesh_blocks"]]
         result["quality"] = {k: v for k, v in checked.items() if k != "errors"}
-        if not checked["unchecked_mesh_blocks"]:
+        if not duplicate_nodes and not checked["unchecked_mesh_blocks"]:
             noise = coordinates.coordinate_noise(deck)
             result["coordinate_noise"] = noise
             if noise["nodes_affected"]:
@@ -837,15 +893,23 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
     if not include_mesh:
         not_executed.append({"check": "mesh_quality", "reason": "Mesh quality checks were skipped (include_mesh=False)"})
         not_executed.append({"check": "coincident_nodes", "reason": "Coincident node check was skipped (include_mesh=False)"})
+    elif duplicate_nodes:
+        for check in ("mesh_quality", "coincident_nodes", "coordinate_noise"):
+            not_executed.append({"check": check, "reason": reason})
     elif validated_tol is None:
         not_executed.append({"check": "proximity_coincident_nodes",
                              "reason": "Only exact coincident nodes (distance == 0) were checked; pass coincident_tolerance > 0 for proximity search"})
     result["not_executed"] = not_executed
     result["errors"] = errors
     result["unchecked"] = unchecked
-    result["complete"] = not unchecked and geometry_complete and quality_complete and coincident_complete
+    result["complete"] = (not unchecked and not ambiguous and parameters_complete and geometry_complete
+                          and quality_complete and coincident_complete)
     # ok=True only means no objective defect was found in what was evaluated.
     result["ok"] = not errors
+    result["ok_scope"] = "No objective defects in evaluated host checks. Review checks and complete for coverage, limits and findings."
+    if ambiguous:
+        result["ok_scope"] = ("PID allocation safety check failed. Resolve PART/CNRB ambiguity before reuse. "
+                              "Review confirmed_count for actual duplicates and check other findings separately.")
     return result
 
 

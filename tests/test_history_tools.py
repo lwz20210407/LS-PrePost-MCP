@@ -204,29 +204,27 @@ def test_duplicate_d3plot_times_are_preserved_not_resampled(history_model, tmp_p
 
 
 def test_binout_native_time_grid_is_not_compared_with_value_absolute_tolerance(tmp_path, monkeypatch):
-    import hashlib
+    from ls_prepost_mcp import native_binout_database, native_results
+    from ls_prepost_mcp.core.contracts import JobResult
 
     source = tmp_path / "binout"
     _shard(source, "glstat", [0.0, 1.0, 2.0], component="kinetic_energy")
-    service = Service(Settings(tmp_path / "work", allowed_roots=(tmp_path,)))
+    exe = tmp_path / "non_executable"
+    exe.write_bytes(b"stand-in")
+    service = Service(Settings(tmp_path / "work", exe, allowed_roots=(tmp_path,)))
+    monkeypatch.setattr(Settings, "native_executable", lambda self: exe)
+    monkeypatch.setattr(native_binout_database, "require_capability", lambda *_: {
+        "file_version": "4.13.0.1", "version_source": "file_version_resource",
+    })
 
-    def native(*args, **kwargs):
-        directory, manifest = service.jobs.create("native-test", {})
-        output = directory / "native.csv"
-        output.write_text("time,value\n0.0000005,0\n1,1\n2,2\n", encoding="utf8")
-        return {
-            "status": "succeeded",
-            "job_id": manifest["job_id"],
-            "artifacts": [
-                {
-                    "kind": "csv",
-                    "path": str(output),
-                    "sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
-                }
-            ],
-        }
+    def native(binary, command, directory, *, timeout, graphics, operation):
+        assert binary == exe and operation == "verify_binout_database" and not graphics
+        output = directory / "database-native.csv"
+        output.write_text("entity_id,side,state,time,value\n0,-1,1,0.0000005,0\n0,-1,2,1,1\n0,-1,3,2,2\n",
+                          encoding="utf8")
+        return JobResult(operation=operation, status="unverified", job_id=directory.name, backend="mock")
 
-    monkeypatch.setattr(service, "extract_native_binout_curve", native)
+    monkeypatch.setattr(native_results, "run_batch", native)
     result = service.extract_history(
         str(source),
         "global",
@@ -237,6 +235,7 @@ def test_binout_native_time_grid_is_not_compared_with_value_absolute_tolerance(t
         native_check=True,
     )
     assert result["status"] == "failed" and not result["artifacts"]
+    assert "time axis differs" in result["error"]["message"]
 
 
 def test_written_csv_is_checked_against_reader_samples_not_only_its_hash(
@@ -281,3 +280,22 @@ def test_mcp_history_schema_requires_unit_declarations_and_explicit_modes(tmp_pa
         "global",
     }
     assert set(schema["properties"]["source_kind"]["enum"]) == {"d3plot", "binout"}
+
+
+def test_node_history_does_not_label_native_comparison_as_a_mid_layer(history_model, tmp_path, monkeypatch):
+    from ls_prepost_mcp import history_tools
+
+    service = Service(Settings(tmp_path / "work", allowed_roots=(history_model.parent,)))
+    requests = []
+
+    def compare(service, source, family, source_kind, domain, quantity, records, *args, **kwargs):
+        requests.append((source_kind, domain, quantity))
+        return {"value_atol_by_entity": {str(r["entity"]): 0.0 for r in records}}
+
+    monkeypatch.setattr(history_tools, "_native", compare)
+    result = service.extract_history(
+        str(history_model), "node", "displacement_z", [2], units="mm", time_units="ms", native_check=True,
+    )
+    assert requests == [("d3plot", "node", "displacement_z")]
+    assert result["status"] == "succeeded", result["error"]
+    assert result["data"]["native_comparison"]["native_sampling"] is None

@@ -1,0 +1,2974 @@
+{
+  "schema": 1,
+  "task": "P06",
+  "scope": "explicitly self-built flared punch and side plate",
+  "solver_run": false,
+  "repair_performed": false,
+  "model": "58ac184927ae0d6f474965237542d61a51a3d875d46709135cbc405e9bb9cac5",
+  "units": {
+    "length": "mm",
+    "mass": "tonne",
+    "time": "s",
+    "force": "N",
+    "stress": "MPa"
+  },
+  "driver_sha256": "62d3aa4a0af2fb07b17146b506930d18fbf51812c09b461c385f2be4320230af",
+  "geometry_sha256": "38646f9dc20b9891eaaaec939f876b673e26e9f7d921617501ac9702891b8beb",
+  "edits": [
+    {
+      "op": "add_contact",
+      "recipe": "eroding_surface_to_surface",
+      "a": {
+        "part": 903
+      },
+      "b": {
+        "part": 408
+      },
+      "cid": 735,
+      "title": "Flared punch to side plate",
+      "params": {
+        "fs": 0.2,
+        "fd": 0.14,
+        "erosop": 1
+      }
+    },
+    {
+      "op": "transform_nodes",
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "parts",
+          "ids": [
+            903
+          ]
+        }
+      },
+      "translate": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "measured_sources": [
+    {
+      "head": "423dd785cc3643cf26fc22b4924ae9aa4aea6927",
+      "tree": "1d4c0763199fe29c604d801498795a113d991e25",
+      "snapshot": "1f5482d3c1b27231c126bbfc6c8f5de538436f3c88852ddb013c4adfc7e2448c",
+      "count": 1208,
+      "files_lf": {
+        "src/ls_prepost_mcp/model_target_tools.py": "76fd82ad4c2268abb0587f0ba5ff5d589f305130756a564309da82250f41b4a3",
+        "src/ls_prepost_mcp/automation/contact_check.py": "0614f1f6287f5be7c8b32f2c923a75c1412c9fc06db52a9ab52e9cd51645273e",
+        "src/ls_prepost_mcp/automation/recipes.py": "4334cbd6e362236ce4b8becb476a8e67b356e2885ccd8de8f09514e9f5a46b5c",
+        "src/ls_prepost_mcp/automation/native_contact_audit.py": "4b29711877b0fe5202a3396f5839dbc26e659fbb97a06adac1c705b131b65d9d",
+        "src/ls_prepost_mcp/domain/model/contacts.py": "fa2147ea8ae0004a5632f56e30e03bce58dbfbc99d1c7da95eeca944817c5b8d",
+        "src/ls_prepost_mcp/domain/model/contact.py": "b9da4afe5d42ee32118a83151e79565a60f2d1cd6768ae70647d4e8e1d41558c",
+        "src/ls_prepost_mcp/domain/model/contact_report.py": "ebef8fafe6ffd656534de923d1fa7a471cf810c2203848266a31c2d11f59ee56",
+        "src/ls_prepost_mcp/domain/model/geometry.py": "54c55bc624f49c98da7937166f24f94da33e6b70c20de325ffedf32760608bd9",
+        "src/ls_prepost_mcp/domain/model/operations.py": "85faac5197b21233a16d655d675788ce5a639b760daf221d6185caed19fe94ca",
+        "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+        "src/ls_prepost_mcp/native/recipes/contact_check_eroding/recipe.yaml": "720c14bc4ec7c12f738dde45439b41a035a76795cbc5c25e638adda577886387",
+        "src/ls_prepost_mcp/native/recipes/contact_check_eroding/template.cfile": "02bc0ccefb8a69953703239d96fb5ee72cb1573f6cfe31dd45176a844f4ccae2"
+      }
+    },
+    {
+      "head": "d51793f69de4d1d9583213d4cfa2b663af6d2208",
+      "tree": "16b391224304c4fc7207ba75297a7f4e58b4cd15",
+      "snapshot": "2b9bbd97f91ad04e5c709dff618d5ebae3e9fd325b534221389f560878666dba",
+      "count": 1212,
+      "files_lf": {
+        "src/ls_prepost_mcp/model_target_tools.py": "1a17d81b1e51dcd6818cda0bca7ccc26f98e9583ba4e9c7eeee19aa102fe689d",
+        "src/ls_prepost_mcp/automation/contact_check.py": "0614f1f6287f5be7c8b32f2c923a75c1412c9fc06db52a9ab52e9cd51645273e",
+        "src/ls_prepost_mcp/automation/recipes.py": "4334cbd6e362236ce4b8becb476a8e67b356e2885ccd8de8f09514e9f5a46b5c",
+        "src/ls_prepost_mcp/automation/native_contact_audit.py": "4b29711877b0fe5202a3396f5839dbc26e659fbb97a06adac1c705b131b65d9d",
+        "src/ls_prepost_mcp/domain/model/contacts.py": "fa2147ea8ae0004a5632f56e30e03bce58dbfbc99d1c7da95eeca944817c5b8d",
+        "src/ls_prepost_mcp/domain/model/contact.py": "b9da4afe5d42ee32118a83151e79565a60f2d1cd6768ae70647d4e8e1d41558c",
+        "src/ls_prepost_mcp/domain/model/contact_report.py": "ebef8fafe6ffd656534de923d1fa7a471cf810c2203848266a31c2d11f59ee56",
+        "src/ls_prepost_mcp/domain/model/geometry.py": "54c55bc624f49c98da7937166f24f94da33e6b70c20de325ffedf32760608bd9",
+        "src/ls_prepost_mcp/domain/model/operations.py": "85faac5197b21233a16d655d675788ce5a639b760daf221d6185caed19fe94ca",
+        "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+        "src/ls_prepost_mcp/native/recipes/contact_check_eroding/recipe.yaml": "720c14bc4ec7c12f738dde45439b41a035a76795cbc5c25e638adda577886387",
+        "src/ls_prepost_mcp/native/recipes/contact_check_eroding/template.cfile": "02bc0ccefb8a69953703239d96fb5ee72cb1573f6cfe31dd45176a844f4ccae2"
+      }
+    }
+  ],
+  "source_delta": [
+    "src/ls_prepost_mcp/automation/contact_correction.py",
+    "src/ls_prepost_mcp/entity_query.py",
+    "src/ls_prepost_mcp/model_target_tools.py",
+    "src/ls_prepost_mcp/paired_sets.py"
+  ],
+  "unchanged_method_ast": {
+    "check_model": "c3e0bcb9865e843bb35855e339d7c676338c62ef16e8a67406132e64bcc310c6",
+    "create_entities": "acc8faf34293dcc1d34b8f45ce7a632ae2222d4ce6794d5510bbe07b7c43a58e"
+  },
+  "host_runs": [
+    {
+      "profile": "full",
+      "head": "423dd785cc3643cf26fc22b4924ae9aa4aea6927",
+      "binding_sha256": "f4e08fa3b7010ebc93d9e184a52785e4dbcb386cda9efde506b8a06ec288dacc",
+      "wrapper_sha256": "2cceb23a99a5676296b2d5ca450e52ae07f6066f0560fdc3a48f64d3d6b6ab75",
+      "inventory": {
+        "files": 24,
+        "token": "357269966cb5e7e354ea716a10833b3f14969ed51b8be07efd778a39b5d1d534"
+      },
+      "edits": [
+        {
+          "action": "create_entities",
+          "job_id": "177e565a5b244eefbc67194fc5ad0152",
+          "manifest_sha256": "e78eaea55fb9ff2b4ade4e7dfc2de52080ee0e07738bac7f34b816f973814f2b",
+          "input_sha256": "58ac184927ae0d6f474965237542d61a51a3d875d46709135cbc405e9bb9cac5",
+          "output_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "response_sha256": "922dd292322acbf9dde820e57cf66e1a41f92df6a4acf89545ed62c3bf5e78f7"
+        },
+        {
+          "action": "mesh_ops",
+          "job_id": "0ff14adc73b144ca98b19a9c8b8785ab",
+          "manifest_sha256": "d617da6fe6fd91a3d368bdb6cb7fc53f3e636335e617a7c7291213fc4348463d",
+          "input_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "output_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+          "response_sha256": "38455e79476c15f1f075ca30abfebfc054919c1bf2905ba14344b9ab9b84a738"
+        }
+      ]
+    },
+    {
+      "profile": "compact",
+      "head": "423dd785cc3643cf26fc22b4924ae9aa4aea6927",
+      "binding_sha256": "21678975ae314647e5904fac83b25cbfad5c4375c71f6f0b0d65affa9ed1e2d9",
+      "wrapper_sha256": "1b1df98d3e3cffc8cc653a60f4be1936c59b0a0e2e777babd14160ad54c8a23c",
+      "inventory": {
+        "files": 24,
+        "token": "3f0dc858df7989e21e1951eaf66bb3b49f1fb938720b12f8adbaf6e2ae601dc9"
+      },
+      "edits": [
+        {
+          "action": "create_entities",
+          "job_id": "e0242dcbaab9489fbf5c30d16a0a9bec",
+          "manifest_sha256": "a6905ead501f050850b75961588e6b6c90096012369276dccf588427d529600b",
+          "input_sha256": "58ac184927ae0d6f474965237542d61a51a3d875d46709135cbc405e9bb9cac5",
+          "output_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "response_sha256": "6ddf477f1a8351d072293e2a714e07d70180d3a5e89c19e29033844e05dd6339"
+        },
+        {
+          "action": "mesh_ops",
+          "job_id": "f0d387ebe3d94dae8ba15e58bf6eec44",
+          "manifest_sha256": "adb1946087f88d6402712e21406856c6ac6292158bb467c39e24225f67a4bf3e",
+          "input_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "output_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+          "response_sha256": "8b1639780cbcd55be6cac8a532e524e89e8a1232cc0dc1b1565588cc5c227103"
+        }
+      ]
+    },
+    {
+      "profile": "full",
+      "head": "d51793f69de4d1d9583213d4cfa2b663af6d2208",
+      "binding_sha256": "cfaea2d35ad402dd3499d3cfffb6db4d85ba3a6592ed9fb9c4db1445b9f23408",
+      "wrapper_sha256": "12894fffca90522040b9451e84f1f68e0a3e157445d4a6adf1e947e72ceeb669",
+      "inventory": {
+        "files": 24,
+        "token": "c53fae317060b5c6419f41b1240fd47d6576350d987feb560764e363c931a569"
+      },
+      "edits": [
+        {
+          "action": "create_entities",
+          "job_id": "bfa216fd62014252bfd8a8fd01e12453",
+          "manifest_sha256": "a698b0c864036648c4b0e8f1c4ab7471d92b39e21c9ff0f94c1b2f6f17431d85",
+          "input_sha256": "58ac184927ae0d6f474965237542d61a51a3d875d46709135cbc405e9bb9cac5",
+          "output_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "response_sha256": "509507b2ec0c96120678153ffe17fd0c830e7b139f09ea5ec9aab1ba65e0a3d4"
+        },
+        {
+          "action": "mesh_ops",
+          "job_id": "e91b73030eb947ebacaca712e0a242f3",
+          "manifest_sha256": "c4339bca0cab2d7e97aded8a3998a623c95e398fadf6c1345cf2da6608e066e6",
+          "input_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "output_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+          "response_sha256": "7c3beafd99967b130592cb7a41ea81fcbbb4b80ce6398c6c884dae6059c8b91f"
+        }
+      ]
+    },
+    {
+      "profile": "compact",
+      "head": "d51793f69de4d1d9583213d4cfa2b663af6d2208",
+      "binding_sha256": "f3772eec1df7b9385ebd075b58766c61542b8d4bd1a4992e9ee1ca8a51b5c589",
+      "wrapper_sha256": "e428bc13abb7bbf4c62d82140f79ec1bb8676e1e663d95fe53baa9f2e82bfad0",
+      "inventory": {
+        "files": 24,
+        "token": "f5fb4ae4a117c64d39c64e606e4495cbdfce966bc90cd6a0780080995a68be32"
+      },
+      "edits": [
+        {
+          "action": "create_entities",
+          "job_id": "abee21ed2ebe49818b3487271c69431b",
+          "manifest_sha256": "404790706fbb1a0b3c99dc3649c8b8316ca36c99b2f5f4264106cbda3f271b63",
+          "input_sha256": "58ac184927ae0d6f474965237542d61a51a3d875d46709135cbc405e9bb9cac5",
+          "output_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "response_sha256": "db06bfccc1cce9d255d2e235f1b839101e351221139b750c4bfa85566e23e6d0"
+        },
+        {
+          "action": "mesh_ops",
+          "job_id": "f711dfe32fd749529d00ec7725e7854f",
+          "manifest_sha256": "a95f8f052a0a1c518d8eeb7244fa51d19bbe118a72d373d23ea3d5ae27d08109",
+          "input_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "output_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+          "response_sha256": "791cac696d2263e78090d51a86d85442588f785d72294ecf1191808a1b79f60b"
+        }
+      ]
+    }
+  ],
+  "stages": {
+    "gap": {
+      "expected": {
+        "sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+        "units": "mm",
+        "nodes": 108,
+        "solids": 42,
+        "signed_gap": 0.75,
+        "expected": []
+      },
+      "plan": {
+        "host": {
+          "method": "keyword_triangle_gap",
+          "direction": "A_to_B",
+          "complete": true,
+          "not_checked": [],
+          "coverage": {
+            "complete": true,
+            "status": "passed",
+            "total_contacts": 1,
+            "evaluated_contacts": 1,
+            "not_checked_contacts": 0,
+            "candidate_nodes_reported": 0,
+            "candidate_nodes_found": 0,
+            "budget_used": {
+              "max_slave_nodes": 44,
+              "max_master_triangles": 104,
+              "max_cells": 608,
+              "max_pairs": 3344
+            }
+          },
+          "candidates": []
+        },
+        "reverse": {
+          "method": "keyword_triangle_gap",
+          "direction": "B_to_A",
+          "native_verified": false,
+          "complete": true,
+          "candidates": [],
+          "coverage": {
+            "slave_nodes": 54,
+            "nearest_feature_evaluated": 54,
+            "unsearched_slave_nodes": 0
+          },
+          "candidates_found": 0
+        },
+        "commands": [
+          "inipene contactoff",
+          "selectentity getalllabel",
+          "edge",
+          "inipene savestate",
+          "inipene display 14;",
+          "inipene contactoff",
+          "displayentity Contact General on 1",
+          "inipene check contact 903 408 3 3 0 0 1 1 2 0 1 19 0 1.025 0 -1 0 0 0 0 1"
+        ],
+        "counts": {
+          "nodes": 108,
+          "elements": 42,
+          "states": 1
+        }
+      },
+      "normalized_host_sha256": "60aa5212c0b5461aa7509f6a0c8f7f08c59fffee45c812f44ef1e13dc9a5d0fb",
+      "declared_card": [
+        "*CONTACT_ERODING_SURFACE_TO_SURFACE_ID",
+        "       735Flared punch to side plate",
+        "       903       408         3         3",
+        "       0.2      0.14                                                       1e+20",
+        "       1.0       1.0                           1.0       1.0       1.0       1.0",
+        "                   1"
+      ],
+      "normalized_file_fields": 1
+    },
+    "overlap": {
+      "expected": {
+        "sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+        "units": "mm",
+        "nodes": 108,
+        "solids": 42,
+        "signed_gap": -0.25,
+        "expected": [
+          {
+            "node": 10003,
+            "side": "A",
+            "coordinates_mm": [
+              -0.25,
+              -6.0,
+              -6.0
+            ],
+            "depth": 0.25,
+            "vector": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "node": 10016,
+            "side": "A",
+            "coordinates_mm": [
+              -0.25,
+              -6.0,
+              -2.0
+            ],
+            "depth": 0.25,
+            "vector": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "node": 10029,
+            "side": "A",
+            "coordinates_mm": [
+              -0.25,
+              -6.0,
+              2.0
+            ],
+            "depth": 0.25,
+            "vector": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "node": 10042,
+            "side": "A",
+            "coordinates_mm": [
+              -0.25,
+              -6.0,
+              6.0
+            ],
+            "depth": 0.25,
+            "vector": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "node": 10055,
+            "side": "A",
+            "coordinates_mm": [
+              -0.25,
+              -2.0,
+              -6.0
+            ],
+            "depth": 0.25,
+            "vector": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "node": 10068,
+            "side": "A",
+            "coordinates_mm": [
+              -0.25,
+              -2.0,
+              -2.0
+            ],
+            "depth": 0.25,
+            "vector": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "node": 10081,
+            "side": "A",
+            "coordinates_mm": [
+              -0.25,
+              -2.0,
+              2.0
+            ],
+            "depth": 0.25,
+            "vector": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "node": 10094,
+            "side": "A",
+            "coordinates_mm": [
+              -0.25,
+              -2.0,
+              6.0
+            ],
+            "depth": 0.25,
+            "vector": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "node": 10107,
+            "side": "A",
+            "coordinates_mm": [
+              -0.25,
+              2.0,
+              -6.0
+            ],
+            "depth": 0.25,
+            "vector": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "node": 10120,
+            "side": "A",
+            "coordinates_mm": [
+              -0.25,
+              2.0,
+              -2.0
+            ],
+            "depth": 0.25,
+            "vector": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "node": 10133,
+            "side": "A",
+            "coordinates_mm": [
+              -0.25,
+              2.0,
+              2.0
+            ],
+            "depth": 0.25,
+            "vector": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "node": 10146,
+            "side": "A",
+            "coordinates_mm": [
+              -0.25,
+              2.0,
+              6.0
+            ],
+            "depth": 0.25,
+            "vector": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "node": 10159,
+            "side": "A",
+            "coordinates_mm": [
+              -0.25,
+              6.0,
+              -6.0
+            ],
+            "depth": 0.25,
+            "vector": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "node": 10172,
+            "side": "A",
+            "coordinates_mm": [
+              -0.25,
+              6.0,
+              -2.0
+            ],
+            "depth": 0.25,
+            "vector": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "node": 10185,
+            "side": "A",
+            "coordinates_mm": [
+              -0.25,
+              6.0,
+              2.0
+            ],
+            "depth": 0.25,
+            "vector": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "node": 10198,
+            "side": "A",
+            "coordinates_mm": [
+              -0.25,
+              6.0,
+              6.0
+            ],
+            "depth": 0.25,
+            "vector": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "node": 70932,
+            "side": "B",
+            "coordinates_mm": [
+              0.0,
+              1.0,
+              -3.0
+            ],
+            "depth": 0.25,
+            "vector": [
+              0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "node": 70951,
+            "side": "B",
+            "coordinates_mm": [
+              0.0,
+              1.0,
+              3.0
+            ],
+            "depth": 0.25,
+            "vector": [
+              0.25,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "plan": {
+        "host": {
+          "method": "keyword_triangle_gap",
+          "direction": "A_to_B",
+          "complete": true,
+          "not_checked": [],
+          "coverage": {
+            "complete": true,
+            "status": "passed",
+            "total_contacts": 1,
+            "evaluated_contacts": 1,
+            "not_checked_contacts": 0,
+            "candidate_nodes_reported": 16,
+            "candidate_nodes_found": 16,
+            "budget_used": {
+              "max_slave_nodes": 44,
+              "max_master_triangles": 104,
+              "max_cells": 608,
+              "max_pairs": 3344
+            }
+          },
+          "candidates": [
+            {
+              "node": 10198,
+              "depth": 0.25
+            },
+            {
+              "node": 10185,
+              "depth": 0.25
+            },
+            {
+              "node": 10172,
+              "depth": 0.25
+            },
+            {
+              "node": 10159,
+              "depth": 0.25
+            },
+            {
+              "node": 10146,
+              "depth": 0.25
+            },
+            {
+              "node": 10133,
+              "depth": 0.25
+            },
+            {
+              "node": 10120,
+              "depth": 0.25
+            },
+            {
+              "node": 10107,
+              "depth": 0.25
+            },
+            {
+              "node": 10094,
+              "depth": 0.25
+            },
+            {
+              "node": 10081,
+              "depth": 0.25
+            },
+            {
+              "node": 10068,
+              "depth": 0.25
+            },
+            {
+              "node": 10055,
+              "depth": 0.25
+            },
+            {
+              "node": 10042,
+              "depth": 0.25
+            },
+            {
+              "node": 10029,
+              "depth": 0.25
+            },
+            {
+              "node": 10016,
+              "depth": 0.25
+            },
+            {
+              "node": 10003,
+              "depth": 0.25
+            }
+          ]
+        },
+        "reverse": {
+          "method": "keyword_triangle_gap",
+          "direction": "B_to_A",
+          "native_verified": false,
+          "complete": true,
+          "candidates": [
+            {
+              "node": 70951,
+              "depth": 0.25
+            },
+            {
+              "node": 70932,
+              "depth": 0.25
+            }
+          ],
+          "coverage": {
+            "slave_nodes": 54,
+            "nearest_feature_evaluated": 54,
+            "unsearched_slave_nodes": 0
+          },
+          "candidates_found": 2
+        },
+        "commands": [
+          "inipene contactoff",
+          "selectentity getalllabel",
+          "edge",
+          "inipene savestate",
+          "inipene display 14;",
+          "inipene contactoff",
+          "displayentity Contact General on 1",
+          "inipene check contact 903 408 3 3 0 0 1 1 2 0 1 19 0 1.025 0 -1 0 0 0 0 1"
+        ],
+        "counts": {
+          "nodes": 108,
+          "elements": 42,
+          "states": 1
+        }
+      },
+      "normalized_host_sha256": "a4d1d6865682d04cca232aceb8bb113d4b70288de23e608fbd09d81bc35f98d9",
+      "declared_card": [
+        "*CONTACT_ERODING_SURFACE_TO_SURFACE_ID",
+        "       735Flared punch to side plate",
+        "       903       408         3         3",
+        "       0.2      0.14                                                       1e+20",
+        "       1.0       1.0                           1.0       1.0       1.0       1.0",
+        "                   1"
+      ],
+      "normalized_file_fields": 17
+    }
+  },
+  "native_runs": [
+    {
+      "profile": "full",
+      "head": "423dd785cc3643cf26fc22b4924ae9aa4aea6927",
+      "binding_sha256": "21be3b8b5271a10290aef06f988be7021968714a7488a3da5a0b4c4257295efe",
+      "wrapper_sha256": "da568f3b960093fe51eadfa4f022cbd0b79560456d8240f961602ad79b79cd01",
+      "inventory": {
+        "files": 113,
+        "token": "69b38c45bb51bfe657316ed9a3e058e55d15e141204fcc9912824e391f1caf59"
+      },
+      "edits": [
+        {
+          "action": "create_entities",
+          "job_id": "30fff20e82dc47de9fe0f83b68fa7db2",
+          "manifest_sha256": "3988ce9a59eb5aeec90d1905c24a3ddf69c2efb34a3cce520fa5945aff06b7ca",
+          "input_sha256": "58ac184927ae0d6f474965237542d61a51a3d875d46709135cbc405e9bb9cac5",
+          "output_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "response_sha256": "7266c0600dd4a02b3e20436c933a85876ed16f7bdf65ad011514bb08be6476f6"
+        },
+        {
+          "action": "mesh_ops",
+          "job_id": "3046af1f144b4a6d80c2ff14e13ebd66",
+          "manifest_sha256": "282c9f78b9f4195d7f73a53bb8b00658bfdc4a3429adda6ca1af0f8429b5b6a4",
+          "input_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "output_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+          "response_sha256": "0ac6ef0b0e685c4f104a8d5d0ad664f4600662a6c91b4af139ab904d33509375"
+        }
+      ],
+      "build": "4.13.0.1",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "private_config": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "stages": {
+        "gap": {
+          "status": "passed",
+          "execution_accepted": true,
+          "response_sha256": "f4d2d3178df6edeb191abf0e21bc2ceb876d35bfd8f384901f4f8d05a612197d",
+          "nested_sha256": "52199693e3feac0c100b8983adab28e5ec2a7116680325d95eebd96ae9bd62cc",
+          "report_sha256": null,
+          "steps": [
+            {
+              "job_id": "04634fe2868e4036b6e695ef1ed83f88",
+              "prepared": "994c6fb67f3f4689b21f9f7b4bb36558",
+              "started_at": "2026-12-27T18:32:32.194302+00:00",
+              "finished_at": "2026-12-27T18:32:34.032027+00:00",
+              "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+              "file_version": "4.13.0.1",
+              "fixed_file_version": "4.13.0.1",
+              "resource_conflict": false,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 33768,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+              "program_sha256": "8b2a5c0261c2757f39e73b30847d0a7d7fe4daa210ab247c5b6976a041f34646",
+              "manifest_sha256": "50a06f3610633dade3bb14affee336f23e85f75141e9603116690a04158038e9",
+              "native_log_sha256": "bf5e48770516015fc6a0217e9a77ca83461d04bf6b02da09b4a340d5e35d499c",
+              "command_echo_sha256": "0d93c894a42944d22b96444bf4c270fef5699930d8a9b6a595bb1041347eb53b",
+              "counts": {
+                "nodes": 108,
+                "elements": 42,
+                "states": 1
+              },
+              "phase": "count",
+              "count": 0,
+              "count_line": "0 nodes to surface penetrations for contact 1(735)",
+              "max_depth": 0.0,
+              "script_result_sha256": "642860d809891e65c4219230859f4de2ed74bbde818ef398aacd1ff9dd3564b5"
+            }
+          ],
+          "nodes": [],
+          "input_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "counts": {
+            "A": 0,
+            "B": 0
+          },
+          "max_depth": 0.0,
+          "comparison_a_to_b": {
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0,
+            "matched": []
+          },
+          "comparison_b_to_a": {
+            "complete": true,
+            "native_count": 0,
+            "matched": [],
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0
+          },
+          "units": "model_coordinates"
+        },
+        "overlap": {
+          "status": "failed",
+          "execution_accepted": true,
+          "response_sha256": "5b0b0578d5a69088d443652ac24f7818397aeac6873cc1928d0becf497aa5505",
+          "nested_sha256": "e367560e29de0175254031669c4953c65c36c4b4bf5a61eba0bd751942f5fdab",
+          "report_sha256": "a01f39629930fbb945abb5b2103b4d90b1eea11966027f0c97d2424bee761172",
+          "steps": [
+            {
+              "job_id": "b152ed74c130419cb42bbd58ae2557e9",
+              "prepared": "3f103d8f22524684ac046cb3695fe02e",
+              "started_at": "2026-12-27T18:32:34.328371+00:00",
+              "finished_at": "2026-12-27T18:32:36.234298+00:00",
+              "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+              "file_version": "4.13.0.1",
+              "fixed_file_version": "4.13.0.1",
+              "resource_conflict": false,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 18864,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+              "program_sha256": "8b2a5c0261c2757f39e73b30847d0a7d7fe4daa210ab247c5b6976a041f34646",
+              "manifest_sha256": "ebc3778a3562b2e46001290b5ba36b4478d9c9d36b699dd32a4461cde3cd5b69",
+              "native_log_sha256": "a1b12eb84d716536626250a6afaf9c9a38c2d83da59ef18f95d08dc601b072ea",
+              "command_echo_sha256": "54cb402939539b9b69e445b48d7202cbe7cf3ea52bf84426d8670c68c8d2bfd4",
+              "counts": {
+                "nodes": 108,
+                "elements": 42,
+                "states": 1
+              },
+              "phase": "count",
+              "count": 18,
+              "count_line": "18 nodes to surface penetrations for contact 1(735)",
+              "max_depth": 0.249995,
+              "script_result_sha256": "beeeff5ae8a372665b6f9cde4215f2ba3b058d12334b516b0a71eee14d295dd2"
+            },
+            {
+              "job_id": "876b56150daa4565b5c6019acc16354a",
+              "prepared": "76e741934b8142da83978a40a1d624d8",
+              "started_at": "2026-12-27T18:32:36.261773+00:00",
+              "finished_at": "2026-12-27T18:32:38.173638+00:00",
+              "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+              "file_version": "4.13.0.1",
+              "fixed_file_version": "4.13.0.1",
+              "resource_conflict": false,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 6192,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+              "program_sha256": "86b227831675967706e75d4b0e6fba6c02dd94931d62fd845aea044f42631de6",
+              "manifest_sha256": "44f8596e3b969ff91ec8a7017fb323ec0f049c7d2a47a79954610288732c85b2",
+              "native_log_sha256": "4c65c13e9d80e9be6a144e13c2162627d5bca0d70bdacbe730a3b5cb5d350d67",
+              "command_echo_sha256": "4602ad5fa0018c75a1358b6e7697014bbfd89a129691daa2c532e826f4169c8c",
+              "counts": {
+                "nodes": 108,
+                "elements": 42,
+                "states": 1
+              },
+              "phase": "dump",
+              "count": 18,
+              "count_line": "18 nodes to surface penetrations for contact 1(735)",
+              "max_depth": 0.249995,
+              "script_result_sha256": "fb0d2dcda70d0edbcc11ec0f095d3a1faaf0d36c70d7d94fe8f6163889428493"
+            }
+          ],
+          "nodes": [
+            {
+              "node": 10003,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10016,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10029,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10042,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10055,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10068,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10081,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10094,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10107,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10120,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10133,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10146,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10159,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 10172,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 10185,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 10198,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 70932,
+              "side": "B",
+              "vector": [
+                0.249993,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 70951,
+              "side": "B",
+              "vector": [
+                0.249993,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249993
+            }
+          ],
+          "input_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+          "counts": {
+            "A": 16,
+            "B": 2
+          },
+          "max_depth": 0.249995,
+          "comparison_a_to_b": {
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0,
+            "matched": [
+              {
+                "node": 10003,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10016,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10029,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10042,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10055,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10068,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10081,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10094,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10107,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10120,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10133,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10146,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10159,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 10172,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 10185,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 10198,
+                "native_minus_host": -7.000000000007001e-06
+              }
+            ]
+          },
+          "comparison_b_to_a": {
+            "complete": true,
+            "native_count": 2,
+            "matched": [
+              {
+                "node": 70932,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 70951,
+                "native_minus_host": -7.000000000007001e-06
+              }
+            ],
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0
+          },
+          "units": "model_coordinates"
+        }
+      }
+    },
+    {
+      "profile": "compact",
+      "head": "423dd785cc3643cf26fc22b4924ae9aa4aea6927",
+      "binding_sha256": "ca9e63001a7d9e8bd9262731e37321095f9c700b2b6695ad2d63c35297bd3c50",
+      "wrapper_sha256": "2afb170e8afc4c553c3f660c0df14723434c80079aadef3061d88d2b2f2c6fc3",
+      "inventory": {
+        "files": 113,
+        "token": "8988d5ad2e4e9f4817f545bc2bce663499d0875d9d6bcabff9d620f40befda1f"
+      },
+      "edits": [
+        {
+          "action": "create_entities",
+          "job_id": "88860d4e36be46048dd69c938ec0c2eb",
+          "manifest_sha256": "52980077ba50f819f49c51bc6d63c870a446d46c0e556afb3be2087efe050484",
+          "input_sha256": "58ac184927ae0d6f474965237542d61a51a3d875d46709135cbc405e9bb9cac5",
+          "output_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "response_sha256": "7b52c2f4f8a7dcf66321d4459ee6c6068767fff1998765cde3b7ffa8522bf618"
+        },
+        {
+          "action": "mesh_ops",
+          "job_id": "34e337f4660840d1bac1dc400e25118a",
+          "manifest_sha256": "0304da148c5d8fef524e4f8715e8de1d12f00174c387517607ce5d3131f32fa3",
+          "input_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "output_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+          "response_sha256": "d62b0f65ba027744fa39a6db67054f49c57a471a54e27b5efbdbc1f12a18d919"
+        }
+      ],
+      "build": "4.14.0.1",
+      "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "private_config": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "stages": {
+        "gap": {
+          "status": "passed",
+          "execution_accepted": true,
+          "response_sha256": "08ccee63ec82dd5c078d777b5fefd5a6c6ceb6c0658a15ee415e59b109c53b34",
+          "nested_sha256": "f15aa1cb98047a533ee376e006eaa4f5ba634e9fce641709c18d605462794acd",
+          "report_sha256": null,
+          "steps": [
+            {
+              "job_id": "5a7a1fcea96e49a5812ad713ed70a884",
+              "prepared": "27a215100871454a849b9c397e94b79c",
+              "started_at": "2026-12-27T20:12:05.547524+00:00",
+              "finished_at": "2026-12-27T20:12:10.071143+00:00",
+              "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+              "file_version": "4.14.0.1",
+              "fixed_file_version": "4.14.0.1",
+              "resource_conflict": false,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 38596,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+              "program_sha256": "8b2a5c0261c2757f39e73b30847d0a7d7fe4daa210ab247c5b6976a041f34646",
+              "manifest_sha256": "c7c556328aee1d0779dedac53172eb170de262bf42f86471a75ba7c9abda93c5",
+              "native_log_sha256": "13027228b6c7370e83049c70710496cf284535df44447d6eacc3c511c02f6a86",
+              "command_echo_sha256": "8f2cfe96a4821e2d9066178675023c530b39522eb8c75f6db73f1928bf98d079",
+              "counts": {
+                "nodes": 108,
+                "elements": 42,
+                "states": 1
+              },
+              "phase": "count",
+              "count": 0,
+              "count_line": "0 nodes to surface penetrations for contact 1(735)",
+              "max_depth": 0.0,
+              "script_result_sha256": "ee5ef64f8a6326720ba7266fc27bc3069415f37038e7de7c6126ccc79f20cc4c"
+            }
+          ],
+          "nodes": [],
+          "input_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "counts": {
+            "A": 0,
+            "B": 0
+          },
+          "max_depth": 0.0,
+          "comparison_a_to_b": {
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0,
+            "matched": []
+          },
+          "comparison_b_to_a": {
+            "complete": true,
+            "native_count": 0,
+            "matched": [],
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0
+          },
+          "units": "model_coordinates"
+        },
+        "overlap": {
+          "status": "failed",
+          "execution_accepted": true,
+          "response_sha256": "dcfd520418567f7e807e79686425ea730327ec5b72d8cfd3c8a84f017aa527a7",
+          "nested_sha256": "aec9a0af282e7fb9da2856fd33061a037f9c79d402e8a6e5e3aaf3c0f5f1bda0",
+          "report_sha256": "a01f39629930fbb945abb5b2103b4d90b1eea11966027f0c97d2424bee761172",
+          "steps": [
+            {
+              "job_id": "ef38ea27f7cd4fc6a96c58540c16efa3",
+              "prepared": "c27072b4009540298be25c1c00a0591d",
+              "started_at": "2026-12-27T20:12:10.410483+00:00",
+              "finished_at": "2026-12-27T20:12:14.977218+00:00",
+              "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+              "file_version": "4.14.0.1",
+              "fixed_file_version": "4.14.0.1",
+              "resource_conflict": false,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 23120,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+              "program_sha256": "8b2a5c0261c2757f39e73b30847d0a7d7fe4daa210ab247c5b6976a041f34646",
+              "manifest_sha256": "568a9ae8a33750f8837b83240358027d2712d37458f9faeee3b833ecfe7c5b66",
+              "native_log_sha256": "311ea0ae9f2dfd25d8d4d3d3ae6446199aabfc8ce219770fdcbff5b548e75d0e",
+              "command_echo_sha256": "c6cb88bb6f80c14f7c1bcaac75344eece4ba6d2e8bdb30820d1d7851f8e0df52",
+              "counts": {
+                "nodes": 108,
+                "elements": 42,
+                "states": 1
+              },
+              "phase": "count",
+              "count": 18,
+              "count_line": "18 nodes to surface penetrations for contact 1(735)",
+              "max_depth": 0.249995,
+              "script_result_sha256": "eec3516f4bec20b2f13ee7555f7f1ace006e88e4f17804ffeb0e0f375c680fc1"
+            },
+            {
+              "job_id": "5196c972f5f64a83b61f40ad3f45c77e",
+              "prepared": "535ee119349b40569822fae09d5cf26a",
+              "started_at": "2026-12-27T20:12:15.084121+00:00",
+              "finished_at": "2026-12-27T20:12:20.535913+00:00",
+              "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+              "file_version": "4.14.0.1",
+              "fixed_file_version": "4.14.0.1",
+              "resource_conflict": false,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 37652,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+              "program_sha256": "86b227831675967706e75d4b0e6fba6c02dd94931d62fd845aea044f42631de6",
+              "manifest_sha256": "5b562e50c3790251618ebd0050e07dafb99ace87c87eaf3dbdde5a1cbc656e2b",
+              "native_log_sha256": "321ba64edbb93589f1f5dbe98ff325f417c94dedd0e7e5fa77bfa4102c0ce526",
+              "command_echo_sha256": "06a4964d69ab78561f50eb0c9dd909204c9e5b073d455d3b5270686187a2c599",
+              "counts": {
+                "nodes": 108,
+                "elements": 42,
+                "states": 1
+              },
+              "phase": "dump",
+              "count": 18,
+              "count_line": "18 nodes to surface penetrations for contact 1(735)",
+              "max_depth": 0.249995,
+              "script_result_sha256": "7f0435c0fbd89a44f5eabbd807b435c268c6d110e6766e46e4b8b5bdd5955b4f"
+            }
+          ],
+          "nodes": [
+            {
+              "node": 10003,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10016,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10029,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10042,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10055,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10068,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10081,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10094,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10107,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10120,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10133,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10146,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10159,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 10172,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 10185,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 10198,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 70932,
+              "side": "B",
+              "vector": [
+                0.249993,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 70951,
+              "side": "B",
+              "vector": [
+                0.249993,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249993
+            }
+          ],
+          "input_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+          "counts": {
+            "A": 16,
+            "B": 2
+          },
+          "max_depth": 0.249995,
+          "comparison_a_to_b": {
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0,
+            "matched": [
+              {
+                "node": 10003,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10016,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10029,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10042,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10055,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10068,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10081,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10094,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10107,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10120,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10133,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10146,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10159,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 10172,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 10185,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 10198,
+                "native_minus_host": -7.000000000007001e-06
+              }
+            ]
+          },
+          "comparison_b_to_a": {
+            "complete": true,
+            "native_count": 2,
+            "matched": [
+              {
+                "node": 70932,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 70951,
+                "native_minus_host": -7.000000000007001e-06
+              }
+            ],
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0
+          },
+          "units": "model_coordinates"
+        }
+      }
+    },
+    {
+      "profile": "full",
+      "head": "423dd785cc3643cf26fc22b4924ae9aa4aea6927",
+      "binding_sha256": "6700cb615d01498412e8d7ef08127d011321dd182903480271b734b5cd163377",
+      "wrapper_sha256": "6059a0ac5ea6414fb1d95d6d93b02e6006c4cb2449347c5a4247f9f75fd9261e",
+      "inventory": {
+        "files": 113,
+        "token": "a10cf6ec9c21dc81ce0c8e16bafb8ba5666f96dbb17d492d1f09a1958ee43514"
+      },
+      "edits": [
+        {
+          "action": "create_entities",
+          "job_id": "7d476a514baa4f06b59ba745e3a86293",
+          "manifest_sha256": "ff3a2f4915c27329f5b6defee95d2db9e12f8372d9154e36d7b50a510da4dc84",
+          "input_sha256": "58ac184927ae0d6f474965237542d61a51a3d875d46709135cbc405e9bb9cac5",
+          "output_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "response_sha256": "f7f6fdba92842ba3bda9523af918893771fb3f1ea77ecbdaec4ff4341170b2c6"
+        },
+        {
+          "action": "mesh_ops",
+          "job_id": "fe51c4e9bc3546ed8dedbb8b9028eb47",
+          "manifest_sha256": "3bdb0da6981e1b9cfd7885028c1593ac22a103e9c2ef3253b78119a98ac18a23",
+          "input_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "output_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+          "response_sha256": "b2620812d8f4333336aecb1b0530b36aa986678cf7c97ae6b78dfe9754a1b05b"
+        }
+      ],
+      "build": "4.10.0.1",
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "private_config": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "stages": {
+        "gap": {
+          "status": "passed",
+          "execution_accepted": true,
+          "response_sha256": "3c33c7bcc28f17227e33064cef5b0a8fc99c44d0b0059127957b2e54bb05eaa1",
+          "nested_sha256": "d1aed05c33d22e33d01bfdd756b662989d8c5b65ed629bd5fcd44531e25dfd33",
+          "report_sha256": null,
+          "steps": [
+            {
+              "job_id": "00062c94848246ad87714fb8397a1469",
+              "prepared": "6c18d8ee409442bb88154cacdb5243c8",
+              "started_at": "2026-12-27T20:13:03.156778+00:00",
+              "finished_at": "2026-12-27T20:13:06.954826+00:00",
+              "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+              "file_version": "4.10.0.1",
+              "fixed_file_version": "4.9.0.1",
+              "resource_conflict": true,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 32116,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+              "program_sha256": "8b2a5c0261c2757f39e73b30847d0a7d7fe4daa210ab247c5b6976a041f34646",
+              "manifest_sha256": "2970a13fa94bcfeb5e496bc8b221fca1274f375ae9e41ac328eee63263e8ac79",
+              "native_log_sha256": "28ac6c25f9ab5f3a1ec89f24b17b86defabdd2ec9fb8f1ce177b55920d774c01",
+              "command_echo_sha256": "8b5d49350f4409452d367878df868343524cd2419a29d6914abc350a34d7f7c7",
+              "counts": {
+                "nodes": 108,
+                "elements": 42,
+                "states": 1
+              },
+              "phase": "count",
+              "count": 0,
+              "count_line": "0 nodes to surface penetrations for contact 1(735)",
+              "max_depth": 0.0,
+              "script_result_sha256": "13db7a5922aa540d100a43c32f8461ba99329797edc5b72f18dc4863433974b7"
+            }
+          ],
+          "nodes": [],
+          "input_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "counts": {
+            "A": 0,
+            "B": 0
+          },
+          "max_depth": 0.0,
+          "comparison_a_to_b": {
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0,
+            "matched": []
+          },
+          "comparison_b_to_a": {
+            "complete": true,
+            "native_count": 0,
+            "matched": [],
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0
+          },
+          "units": "model_coordinates"
+        },
+        "overlap": {
+          "status": "failed",
+          "execution_accepted": true,
+          "response_sha256": "f6a0a7aac958ccdfbb7f5eeb10e53310413a5ba492622120b4cbd87998f4ecf2",
+          "nested_sha256": "a89c259504f04d8c8e0686b5d51a9963d395c25a5f50967949a65006258e1159",
+          "report_sha256": "a01f39629930fbb945abb5b2103b4d90b1eea11966027f0c97d2424bee761172",
+          "steps": [
+            {
+              "job_id": "fa0c15c17df34cc4be605381f985ac3c",
+              "prepared": "a4491ad5821840f3a3da105d54a5aa12",
+              "started_at": "2026-12-27T20:13:07.286910+00:00",
+              "finished_at": "2026-12-27T20:13:12.097062+00:00",
+              "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+              "file_version": "4.10.0.1",
+              "fixed_file_version": "4.9.0.1",
+              "resource_conflict": true,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 35784,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+              "program_sha256": "8b2a5c0261c2757f39e73b30847d0a7d7fe4daa210ab247c5b6976a041f34646",
+              "manifest_sha256": "270b6ffd8ac8dda953dff96cbd36603dc9401a90334033b8fb8ea895faa94fe6",
+              "native_log_sha256": "40fcca3f1826482b5fc24ebc3c3559c06775862e249b7ef59109627e49c383c4",
+              "command_echo_sha256": "cbf0bd8889147812b46f1de88f29e05841e4eac7804f371e767de48db3bc80bb",
+              "counts": {
+                "nodes": 108,
+                "elements": 42,
+                "states": 1
+              },
+              "phase": "count",
+              "count": 18,
+              "count_line": "18 nodes to surface penetrations for contact 1(735)",
+              "max_depth": 0.249995,
+              "script_result_sha256": "69ec16fba38d17cca865b9c28ff1a2fe600ab9050cc90bed88160d27534a0713"
+            },
+            {
+              "job_id": "868103fcaca44b4694ddfd613c126cc8",
+              "prepared": "24c5821974684bb4b5d018991b1dc330",
+              "started_at": "2026-12-27T20:13:12.125033+00:00",
+              "finished_at": "2026-12-27T20:13:15.380484+00:00",
+              "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+              "file_version": "4.10.0.1",
+              "fixed_file_version": "4.9.0.1",
+              "resource_conflict": true,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 38828,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+              "program_sha256": "86b227831675967706e75d4b0e6fba6c02dd94931d62fd845aea044f42631de6",
+              "manifest_sha256": "8a724d56f8d9955bf1159f59b1ca97a1d3286d1901e67033f34106f5e6591a6a",
+              "native_log_sha256": "1f49828f7ac992a4fe6c5c87b739eff33d0d5b1a112bd794bd373f46adac4fe4",
+              "command_echo_sha256": "e5d389eed21fdb8524df30b4bf6c335880ce5b512a70c3d071a77f91d243d730",
+              "counts": {
+                "nodes": 108,
+                "elements": 42,
+                "states": 1
+              },
+              "phase": "dump",
+              "count": 18,
+              "count_line": "18 nodes to surface penetrations for contact 1(735)",
+              "max_depth": 0.249995,
+              "script_result_sha256": "549fcf9011f77f3deb84c69040c3d123a76e706e5e440a951d4c4b5f72e26b2c"
+            }
+          ],
+          "nodes": [
+            {
+              "node": 10003,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10016,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10029,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10042,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10055,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10068,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10081,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10094,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10107,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10120,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10133,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10146,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10159,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 10172,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 10185,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 10198,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 70932,
+              "side": "B",
+              "vector": [
+                0.249993,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 70951,
+              "side": "B",
+              "vector": [
+                0.249993,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249993
+            }
+          ],
+          "input_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+          "counts": {
+            "A": 16,
+            "B": 2
+          },
+          "max_depth": 0.249995,
+          "comparison_a_to_b": {
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0,
+            "matched": [
+              {
+                "node": 10003,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10016,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10029,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10042,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10055,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10068,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10081,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10094,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10107,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10120,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10133,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10146,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10159,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 10172,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 10185,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 10198,
+                "native_minus_host": -7.000000000007001e-06
+              }
+            ]
+          },
+          "comparison_b_to_a": {
+            "complete": true,
+            "native_count": 2,
+            "matched": [
+              {
+                "node": 70932,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 70951,
+                "native_minus_host": -7.000000000007001e-06
+              }
+            ],
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0
+          },
+          "units": "model_coordinates"
+        }
+      }
+    },
+    {
+      "profile": "compact",
+      "head": "423dd785cc3643cf26fc22b4924ae9aa4aea6927",
+      "binding_sha256": "ff6960c72e82d1ef6664c988ff34ef15f69e0f4773ac83be668a3c4de1ae95d2",
+      "wrapper_sha256": "516ba495e37d2245985361304b3c1a9fe823ab8b07b3b9fe6e2f32d50c050f0c",
+      "inventory": {
+        "files": 113,
+        "token": "5a3682cf86ab2b6738a9ea16cc88642b30db2bfdf7a41ec3ead469e358115550"
+      },
+      "edits": [
+        {
+          "action": "create_entities",
+          "job_id": "de8e6ba7340d45549aff2c820005c680",
+          "manifest_sha256": "480c03f766c1ea37ee2fde7593c28ae05fd14207f0216258687d6fad29f43ee2",
+          "input_sha256": "58ac184927ae0d6f474965237542d61a51a3d875d46709135cbc405e9bb9cac5",
+          "output_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "response_sha256": "168951bf98000b12b7509451d724f23efbe00d56ac4855ae05fa3a91c88cda02"
+        },
+        {
+          "action": "mesh_ops",
+          "job_id": "01f01913904c43a8ae82a127857078a7",
+          "manifest_sha256": "aea15c0ed1c3853deec345cf233bc98f829a488433648377ea55ff79dc350c6e",
+          "input_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "output_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+          "response_sha256": "bef031b19ca009e9a2b970cd30b22f73f26187efe1ca7ded02b03829e35b2404"
+        }
+      ],
+      "build": "4.11.0.1",
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "private_config": "39843ae89cb8faf43b8b891b5d4133629ca011abb5c1dd9b2e47861d20e676f7",
+      "stages": {
+        "gap": {
+          "status": "passed",
+          "execution_accepted": true,
+          "response_sha256": "1a661b332ae06a8712a33784eba4bde42530b40ba372f1c99151c604ee7c2493",
+          "nested_sha256": "2fabdbac7483b3ddc83f237080ba781882a8e17497aabf01c485595d711915b2",
+          "report_sha256": null,
+          "steps": [
+            {
+              "job_id": "8b703dcac49b4fdd8cb3803f85c65394",
+              "prepared": "12427a340b6a455a9d90cf7fbefea1fc",
+              "started_at": "2026-12-27T20:13:48.709781+00:00",
+              "finished_at": "2026-12-27T20:13:51.801310+00:00",
+              "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+              "file_version": "4.11.0.1",
+              "fixed_file_version": "4.9.0.1",
+              "resource_conflict": true,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 40884,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+              "program_sha256": "8b2a5c0261c2757f39e73b30847d0a7d7fe4daa210ab247c5b6976a041f34646",
+              "manifest_sha256": "d5d5570f0534c6e24879476f3e3c73490385727f872ad765dadd9e2ef8f9fbbf",
+              "native_log_sha256": "399198017a3350997d75bad98bd5d3ad4c8516031c325ef9c50c4e03c86f6097",
+              "command_echo_sha256": "e80bef3e999d3c8e95cb9fae3c93144cc5aa18517656d0687d871d3b89f3cbf8",
+              "counts": {
+                "nodes": 108,
+                "elements": 42,
+                "states": 1
+              },
+              "phase": "count",
+              "count": 0,
+              "count_line": "0 nodes to surface penetrations for contact 1(735)",
+              "max_depth": 0.0,
+              "script_result_sha256": "9d392f5fbd821f8fe11db27af0746e435167f7136c8df3499b4f13a0b6437cff"
+            }
+          ],
+          "nodes": [],
+          "input_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "counts": {
+            "A": 0,
+            "B": 0
+          },
+          "max_depth": 0.0,
+          "comparison_a_to_b": {
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0,
+            "matched": []
+          },
+          "comparison_b_to_a": {
+            "complete": true,
+            "native_count": 0,
+            "matched": [],
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0
+          },
+          "units": "model_coordinates"
+        },
+        "overlap": {
+          "status": "failed",
+          "execution_accepted": true,
+          "response_sha256": "3067bcb81c66f8e63cea52f7e1b998b9853c683f5ed897e7237bc112cee02f78",
+          "nested_sha256": "c88a5199cb339cf16a3dfd6476e3ed91342333ba161b7f2eacb78ce8e83fc72f",
+          "report_sha256": "a01f39629930fbb945abb5b2103b4d90b1eea11966027f0c97d2424bee761172",
+          "steps": [
+            {
+              "job_id": "27609248d68c46cbaf8e55dc7e84c71a",
+              "prepared": "61a929714695487586785b0d0ed0a171",
+              "started_at": "2026-12-27T20:13:52.157526+00:00",
+              "finished_at": "2026-12-27T20:13:54.554124+00:00",
+              "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+              "file_version": "4.11.0.1",
+              "fixed_file_version": "4.9.0.1",
+              "resource_conflict": true,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 41796,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+              "program_sha256": "8b2a5c0261c2757f39e73b30847d0a7d7fe4daa210ab247c5b6976a041f34646",
+              "manifest_sha256": "ffe634b7630311332d7dcda44663ca7d1bfe377d6e7f0010143384b19158dc1c",
+              "native_log_sha256": "b311b5b248f4e594de15ac85b59722f336adefb14c45a009873131243a1d9388",
+              "command_echo_sha256": "951aff0b4b2c8e9a72e45cd3cbf8333bfd4a5e7af7b079a5b87e155112755c62",
+              "counts": {
+                "nodes": 108,
+                "elements": 42,
+                "states": 1
+              },
+              "phase": "count",
+              "count": 18,
+              "count_line": "18 nodes to surface penetrations for contact 1(735)",
+              "max_depth": 0.249995,
+              "script_result_sha256": "d560250e7526c0ed72404e386a35bb156d666f1376b582d01f9f9b27fee6bda5"
+            },
+            {
+              "job_id": "3155d0cbe52c46a99190ec662a61a228",
+              "prepared": "9c0ae605aaa24b54b10c022ffec56024",
+              "started_at": "2026-12-27T20:13:54.631923+00:00",
+              "finished_at": "2026-12-27T20:13:57.176494+00:00",
+              "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+              "file_version": "4.11.0.1",
+              "fixed_file_version": "4.9.0.1",
+              "resource_conflict": true,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 40192,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+              "program_sha256": "86b227831675967706e75d4b0e6fba6c02dd94931d62fd845aea044f42631de6",
+              "manifest_sha256": "f6f0c7508d19b1c6c9fecb977a51182119a43dfe49aa95c57276453891d15b31",
+              "native_log_sha256": "83319911518efb61839288b808b7c4cbb322cbc34ff26fce9ca9652602f2833a",
+              "command_echo_sha256": "e5314b1e3f9a271af656b83134abcbefee719bddf342e3391230be6f1ef5eb17",
+              "counts": {
+                "nodes": 108,
+                "elements": 42,
+                "states": 1
+              },
+              "phase": "dump",
+              "count": 18,
+              "count_line": "18 nodes to surface penetrations for contact 1(735)",
+              "max_depth": 0.249995,
+              "script_result_sha256": "2c706599ca4f0750206c6d1d9d18f88c3a603d13c6d7292e76dfd2b1e4532c67"
+            }
+          ],
+          "nodes": [
+            {
+              "node": 10003,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10016,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10029,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10042,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10055,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10068,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10081,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10094,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10107,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10120,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10133,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10146,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10159,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 10172,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 10185,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 10198,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 70932,
+              "side": "B",
+              "vector": [
+                0.249993,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 70951,
+              "side": "B",
+              "vector": [
+                0.249993,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249993
+            }
+          ],
+          "input_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+          "counts": {
+            "A": 16,
+            "B": 2
+          },
+          "max_depth": 0.249995,
+          "comparison_a_to_b": {
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0,
+            "matched": [
+              {
+                "node": 10003,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10016,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10029,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10042,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10055,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10068,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10081,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10094,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10107,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10120,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10133,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10146,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10159,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 10172,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 10185,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 10198,
+                "native_minus_host": -7.000000000007001e-06
+              }
+            ]
+          },
+          "comparison_b_to_a": {
+            "complete": true,
+            "native_count": 2,
+            "matched": [
+              {
+                "node": 70932,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 70951,
+                "native_minus_host": -7.000000000007001e-06
+              }
+            ],
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0
+          },
+          "units": "model_coordinates"
+        }
+      }
+    },
+    {
+      "profile": "full",
+      "head": "423dd785cc3643cf26fc22b4924ae9aa4aea6927",
+      "binding_sha256": "f9442fb66bfa35f40453dce8ce5bc9bfc9df14d6c93e182f1b2b65ff1025be6c",
+      "wrapper_sha256": "9b4649bb75218458cf8a12fe5f2dc6f5eb89d1b779a7069aac89a7572890413b",
+      "inventory": {
+        "files": 113,
+        "token": "c870fef62a5a1c6fd3bafe98fb1ea09092c297a4d06b55ea5ee4c55c8d37874c"
+      },
+      "edits": [
+        {
+          "action": "create_entities",
+          "job_id": "5bbbb4358edf47cd8ae8c0fef4970dd4",
+          "manifest_sha256": "93dda6872974644a1b12f02145e3ff09a3dc71079b1f9a9f846f008861e6ccb1",
+          "input_sha256": "58ac184927ae0d6f474965237542d61a51a3d875d46709135cbc405e9bb9cac5",
+          "output_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "response_sha256": "fba8b9e32bdc3c5ecd169459a6c7a3e71c37df1a38386beab94f00e875fa6853"
+        },
+        {
+          "action": "mesh_ops",
+          "job_id": "81102aa5d3534770837e40351aadaf9f",
+          "manifest_sha256": "5d66716157e9fe25d7e0fe457af450ff58cfa22edb71cf9558dfd8fba56f3617",
+          "input_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "output_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+          "response_sha256": "f9bce271c998ca6959fc148e401c280a686ae9ecc9bca4ce8b68eb0d990e6c2d"
+        }
+      ],
+      "build": "4.12.0.1",
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "private_config": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "stages": {
+        "gap": {
+          "status": "passed",
+          "execution_accepted": true,
+          "response_sha256": "31f870437f3a48cac2123bb8f1397dacc352f6b0805031cd53ff93c123d8ee2c",
+          "nested_sha256": "c51229804f16d4951f99fb3392c88036d83ba7ecd086e0dc398d9540b6dfed64",
+          "report_sha256": null,
+          "steps": [
+            {
+              "job_id": "8c8229874fc54b7c89ef090e1ae0216e",
+              "prepared": "a8d10a5c232e4d998c99df8ba91881de",
+              "started_at": "2026-12-27T20:14:54.541889+00:00",
+              "finished_at": "2026-12-27T20:15:03.801132+00:00",
+              "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+              "file_version": "4.12.0.1",
+              "fixed_file_version": "4.12.0.1",
+              "resource_conflict": false,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 33468,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+              "program_sha256": "8b2a5c0261c2757f39e73b30847d0a7d7fe4daa210ab247c5b6976a041f34646",
+              "manifest_sha256": "b3bdf555d92451bdaa528437bf53be36e7a6709d5dacf86123328a10417bb0f4",
+              "native_log_sha256": "ff9cf4a3d20956059d707d9f4de0d3eb7c42c92b3919dc94ec8315e870fee87c",
+              "command_echo_sha256": "925a4a749b2415eed2047b9a3494352e0d4c14505ce4af105fd2fdc90d99c01b",
+              "counts": {
+                "nodes": 108,
+                "elements": 42,
+                "states": 1
+              },
+              "phase": "count",
+              "count": 0,
+              "count_line": "0 nodes to surface penetrations for contact 1(735)",
+              "max_depth": 0.0,
+              "script_result_sha256": "bc5451b11ca2dfa1ee4530a8affa9c6dcd15c855ace2ad8ea62e2bd4e04d7de7"
+            }
+          ],
+          "nodes": [],
+          "input_sha256": "9f902d808e7023536725a991414efd9b6537dde5802a608886f3b6ebe773bcc4",
+          "counts": {
+            "A": 0,
+            "B": 0
+          },
+          "max_depth": 0.0,
+          "comparison_a_to_b": {
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0,
+            "matched": []
+          },
+          "comparison_b_to_a": {
+            "complete": true,
+            "native_count": 0,
+            "matched": [],
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0
+          },
+          "units": "model_coordinates"
+        },
+        "overlap": {
+          "status": "failed",
+          "execution_accepted": true,
+          "response_sha256": "54ff6fa793b5d047621d4f8edc49032d86b9ac8a0658ea286377a8f0b76872d5",
+          "nested_sha256": "864551226b8b35fc28c4bb0f9e8f52ff11fe7f4ac4cc217c5b714554d0e4a7d4",
+          "report_sha256": "a01f39629930fbb945abb5b2103b4d90b1eea11966027f0c97d2424bee761172",
+          "steps": [
+            {
+              "job_id": "c8f9f8ff45c74b33880423c9713b9f6f",
+              "prepared": "833efab59b994f86b73404d9339c62a1",
+              "started_at": "2026-12-27T20:15:04.111949+00:00",
+              "finished_at": "2026-12-27T20:15:06.566983+00:00",
+              "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+              "file_version": "4.12.0.1",
+              "fixed_file_version": "4.12.0.1",
+              "resource_conflict": false,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 19620,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+              "program_sha256": "8b2a5c0261c2757f39e73b30847d0a7d7fe4daa210ab247c5b6976a041f34646",
+              "manifest_sha256": "38b6346d8d35e7eca092cd4ee4ca429b4d254225e9c789e15d47d5fa55fc227e",
+              "native_log_sha256": "1de40b77a5d156966c0b6c41a646568ec5ba590359e7b09daf4020ea3605283d",
+              "command_echo_sha256": "f9f665a4e6166e02d35ff7a6026a439c8ec2048e15296f66b74a50e907f719ad",
+              "counts": {
+                "nodes": 108,
+                "elements": 42,
+                "states": 1
+              },
+              "phase": "count",
+              "count": 18,
+              "count_line": "18 nodes to surface penetrations for contact 1(735)",
+              "max_depth": 0.249995,
+              "script_result_sha256": "961b82ee8205142bafb26e0d41c5dcd3518be0658a28e5767c27c8c851dcf79c"
+            },
+            {
+              "job_id": "70fe40cb9ccb40b0b10818102b94447e",
+              "prepared": "92ec4f00673644b2b320efca89f985ea",
+              "started_at": "2026-12-27T20:15:06.612348+00:00",
+              "finished_at": "2026-12-27T20:15:10.241017+00:00",
+              "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+              "file_version": "4.12.0.1",
+              "fixed_file_version": "4.12.0.1",
+              "resource_conflict": false,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 33184,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+              "program_sha256": "86b227831675967706e75d4b0e6fba6c02dd94931d62fd845aea044f42631de6",
+              "manifest_sha256": "b5d8da2fd2b420fec7f630183ceb4f4b7c7600df729a437fe130e95f3d9b5886",
+              "native_log_sha256": "faef2fcd992656d7c2dfaf49f50ada05586f25614152748a79eed0aea942ca57",
+              "command_echo_sha256": "cee7962cccde1e5c280d219e0538f00343a98d358caaf2f34e23042451b6a6d9",
+              "counts": {
+                "nodes": 108,
+                "elements": 42,
+                "states": 1
+              },
+              "phase": "dump",
+              "count": 18,
+              "count_line": "18 nodes to surface penetrations for contact 1(735)",
+              "max_depth": 0.249995,
+              "script_result_sha256": "a732836755318e4cc171e4066e894d372da9ed7c1131aab513beb7334f46754a"
+            }
+          ],
+          "nodes": [
+            {
+              "node": 10003,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10016,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10029,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10042,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10055,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10068,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10081,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10094,
+              "side": "A",
+              "vector": [
+                -0.249994,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249994
+            },
+            {
+              "node": 10107,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10120,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10133,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10146,
+              "side": "A",
+              "vector": [
+                -0.249995,
+                -0.0,
+                -0.0
+              ],
+              "depth": 0.249995
+            },
+            {
+              "node": 10159,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 10172,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 10185,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 10198,
+              "side": "A",
+              "vector": [
+                -0.249993,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 70932,
+              "side": "B",
+              "vector": [
+                0.249993,
+                0.0,
+                0.0
+              ],
+              "depth": 0.249993
+            },
+            {
+              "node": 70951,
+              "side": "B",
+              "vector": [
+                0.249993,
+                0.0,
+                -0.0
+              ],
+              "depth": 0.249993
+            }
+          ],
+          "input_sha256": "902c5d27eb024c305e98942296a76d7acdc83835ff2ecc1aa4382a4c61401288",
+          "counts": {
+            "A": 16,
+            "B": 2
+          },
+          "max_depth": 0.249995,
+          "comparison_a_to_b": {
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0,
+            "matched": [
+              {
+                "node": 10003,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10016,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10029,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10042,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10055,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10068,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10081,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10094,
+                "native_minus_host": -6.0000000000060005e-06
+              },
+              {
+                "node": 10107,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10120,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10133,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10146,
+                "native_minus_host": -5.0000000000050004e-06
+              },
+              {
+                "node": 10159,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 10172,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 10185,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 10198,
+                "native_minus_host": -7.000000000007001e-06
+              }
+            ]
+          },
+          "comparison_b_to_a": {
+            "complete": true,
+            "native_count": 2,
+            "matched": [
+              {
+                "node": 70932,
+                "native_minus_host": -7.000000000007001e-06
+              },
+              {
+                "node": 70951,
+                "native_minus_host": -7.000000000007001e-06
+              }
+            ],
+            "host_only": [],
+            "native_only": [],
+            "native_only_count": 0
+          },
+          "units": "model_coordinates"
+        }
+      }
+    }
+  ],
+  "raw_auditor_sha256": "0ded16be17e805b7400a43e88e9212c2369fa22d2d3633778de2c8b98b8f92a8",
+  "geometry_auditor_sha256": "1c8017f39e9798e7de5f57395358a4d45e88448ee8f95281ce4813aef9685da4"
+}
