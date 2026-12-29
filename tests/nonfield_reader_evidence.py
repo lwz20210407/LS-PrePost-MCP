@@ -32,6 +32,28 @@ def assert_nonfield_reader(path, archived_sha):
 BINOUT = "src/ls_prepost_mcp/native_binout_database.py"
 
 
+def checked_d84_binout(path):
+    """Bind the D84 measurement before the separate typed SPCFORC XY path."""
+    assert path == ROOT / BINOUT and path.resolve(strict=True) == path
+    d84 = "61da645d725ec064b114a1e21e1fbd2e13ef5b8d"
+    old = subprocess.check_output(["git", "show", d84 + ":" + BINOUT], cwd=ROOT)
+    current = path.read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(current).hexdigest() == "603cd0388b725dc079c558370f32c37311fbd19a5b6681486f5d64be71e17845"
+    xy = path.with_name("native_spcforc_xy.py").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(xy).hexdigest() == "218f60eb0c37536797012515867b73813eb3db3ca9ae3c64676adb1816592f08"
+    assert hashlib.sha256(old).hexdigest() == "222aace52e11746b107ce816746d3feff841493407e0d4b5f0196ce198d4cfe0"
+    # Both native formats still use the same tolerances, per-curve peak
+    # calculation and stored-ID order. The D84 lexical checks are unchanged.
+    for source in (old, current):
+        assert source.count(b"def _sample(") == source.count(b"def compare(") == 1
+    assert old[old.index(b"def _sample("):old.index(b"def compare(")] == (
+        current[current.index(b"def _sample("):current.index(b"def compare(")]
+    )
+    start, end = b"    if not (np.isfinite(x).all()", b"def verify("
+    assert old[old.index(start):old.index(end)] == current[current.index(start):current.index(end)]
+    return old
+
+
 def assert_binout_source(path, expected):
     """Reconstruct D56 from D84, allowing only strict decimal parsing of the two CSVs."""
     assert path == ROOT / BINOUT and path.resolve(strict=True) == path
@@ -39,8 +61,7 @@ def assert_binout_source(path, expected):
     assert hashlib.sha256(old).hexdigest() == expected == (
         "b451dcdc0f559ee898d3ac19549e45ab6a95c7b450d8a931e60fb0113d6bd8c2"
     )
-    current = path.read_bytes().replace(b"\r\n", b"\n")
-    assert hashlib.sha256(current).hexdigest() == "222aace52e11746b107ce816746d3feff841493407e0d4b5f0196ce198d4cfe0"
+    current = checked_d84_binout(path)
     numbers = (path.parent / "native_numbers.py").read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(numbers).hexdigest() == PINS["native_numbers.py"]
     start, end = current.index(b"def _sample("), current.index(b"def _reference(")
