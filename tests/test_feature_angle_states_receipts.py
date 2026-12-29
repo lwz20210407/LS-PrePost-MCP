@@ -11,6 +11,7 @@ from tests.g03_part_scope_checks import (
     check_pairs,
     check_part_pairs,
     check_segment_pairs,
+    check_state_replay,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,8 +57,9 @@ def test_same_three_result_families_and_measured_code():
     states, new_state_jobs = check_pairs("states")
     surfaces, new_surface_jobs = check_pairs("surface")
     assert states["sources"] == surfaces["sources"] == DATA["sources"]
+    replay, new_jobs = check_state_replay(states)
     for path, sha in DATA["modules_sha256_lf"].items():
-        assert states["modules_sha256_lf"][path] == digest(ROOT / path)
+        assert replay["modules_sha256_lf"][path] == digest(ROOT / path)
         if path in prior["modules_sha256_lf"]:
             assert prior["modules_sha256_lf"][path] == old[path]
             assert current["modules_sha256_lf"][path] == sha
@@ -92,6 +94,7 @@ def test_same_three_result_families_and_measured_code():
     assert new_surface_jobs.isdisjoint(new_state_jobs)
     assert (new_state_jobs | new_surface_jobs).isdisjoint(jobs)
     assert len(set(jobs) | new_state_jobs | new_surface_jobs) == 7 * (62 + 56)
+    assert len(set(jobs) | new_state_jobs | new_surface_jobs | new_jobs) == 7 * (62 + 56) + 56
 
 
 def test_dual_profile_histories_and_part_fields_remain_bound_to_deformed_ids():

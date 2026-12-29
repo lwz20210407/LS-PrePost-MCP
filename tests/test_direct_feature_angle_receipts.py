@@ -133,6 +133,16 @@ def test_typed_predicates_are_bound_to_the_checked_shell_implementation():
     assert {k for k in changed if changed[k] != current["sources"][k]} == {
         "src/ls_prepost_mcp/domain/model/geometry.py", "src/ls_prepost_mcp/model_target_tools.py",
     }
+    path = PID.parent / "g03-scope-edit/direct.json"
+    assert digest(path) == "fbe3da8842e3853f2ae27a62284bc93d95c6cb8bdb96fe825f20878a7b6760d6"
+    repeat = json.loads(path.read_bytes())
+    assert repeat.keys() == current.keys()
+    assert {k for k in repeat if repeat[k] != current[k]} == {"source_file_count", "tree", "measured_source", "rows"}
+    assert repeat["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4" and repeat["source_file_count"] == 1333
+    assert repeat["measured_source"] == dict(
+        current["measured_source"], actual_git_head="ee5d35c810e1eec60c47a9795940f082dfe33741",
+        source_snapshot_sha256="ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1",
+    )
     for name, token in current["sources"].items():
         assert digest(ROOT / name) == token
 
@@ -176,6 +186,11 @@ def test_each_typed_call_reproduces_prior_and_same_source_plans_without_injected
     for key, row in fresh.items():
         assert row == dict(latest[key], job=row["job"], receipt_sha256=row["receipt_sha256"])
     assert len(old_ids | {row["job"] for row in fresh.values()}) == 396
+    old_ids.update(row["job"] for row in fresh.values())
+    repeat = _check_direct(PID.parent / "g03-scope-edit", check_paired, check_pairs)
+    for key, row in repeat.items():
+        assert row == dict(fresh[key], job=row["job"], receipt_sha256=row["receipt_sha256"])
+    assert len(old_ids | {row["job"] for row in repeat.values()}) == 432
 
 
 def _check_direct(folder, older, latest):
