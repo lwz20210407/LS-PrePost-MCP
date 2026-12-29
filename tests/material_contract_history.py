@@ -71,9 +71,21 @@ def property_route():
     return data
 
 
+def control_route():
+    path = HERE / "d74.json"
+    assert digest(path) == "156504e3ce6b1798269268f78fcedd58720c7efc8e90ee3932707eca41f62895"
+    data = json.loads(path.read_bytes())
+    assert data["head"] == "5e3412a86e86a682b83b30334c798104d2e32ad5"
+    assert data["tree"] == "75dc6a763e2188c69f6e2e7442d1053b79d3720c"
+    assert data["snapshot"] == "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82"
+    assert data["previous_route_lf"] == digest(HERE / "d72.json")
+    assert data["intermediate_lf"] == digest(HERE / "d65.json")
+    return data
+
+
 def contact_source(path):
     """Check the live source as well as the earlier contact replay's binding."""
-    data = property_route()
+    data = control_route()
     assert digest(ROOT / path) == data["sources_lf"][path], path
     return data["prior_sources_lf"][path]
 
