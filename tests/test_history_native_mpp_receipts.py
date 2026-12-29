@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 from tests.history_columns_evidence import check_history_source
+from tests.nonfield_reader_evidence import BINOUT, assert_binout_source
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
@@ -41,6 +42,8 @@ def test_q05_evidence_is_bound_to_mpp_scope_and_five_executables():
             assert verified["prior"]["sha256_lf"] == digest(current)
             check_history_source(path, verified["source_identity"][path])
             assert DATA["modules_sha256_lf"][name] != record["source_identity"][path]
+        elif path == BINOUT:
+            assert_binout_source(ROOT / path, DATA["modules_sha256_lf"][name])
         else:
             assert digest(ROOT / path) == DATA["modules_sha256_lf"][name]
     db = json.loads((EVIDENCE / "q06-native-binout/observations.json").read_bytes())
