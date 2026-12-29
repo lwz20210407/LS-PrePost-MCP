@@ -109,13 +109,26 @@ def test_reopen_of_both_edited_bolt_trees_matches_the_four_files_and_the_edit_ma
     latest, rows = _load("74", "9364cfceaad2684afa86fe875b0a5f948033623d81f850a51b0974aa2d87f88c")
     assert latest["head"] == "5e3412a86e86a682b83b30334c798104d2e32ad5"
     assert latest["snapshot"] == "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82"
-    assert original.isdisjoint(_audit(latest, rows))
+    middle = _audit(latest, rows)
+    assert original.isdisjoint(middle)
+    exclusive, entries = _load("75", "3270de0c703575faa37d9aa9df4b2bc7a8cb6f98a0b496fe1cb38d59e8806d27")
+    assert exclusive["head"] == "a6dde2a55e0040b92b77af25596cbc47468134ff"
+    assert exclusive["snapshot"] == "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734"
+    assert (original | middle).isdisjoint(_audit(exclusive, entries))
     previous, current = capture["modules_lf"], latest["modules_lf"]
     assert previous.keys() == current.keys()
     assert {p for p in previous if previous[p] != current[p]} == {"src/ls_prepost_mcp/model_target_tools.py"}
-    for name, token in current.items():
+    measured = exclusive["modules_lf"]
+    assert measured.keys() == current.keys()
+    assert {p for p in measured if measured[p] != current[p]} == {"src/ls_prepost_mcp/domain/model/persist.py"}
+    for name, token in measured.items():
         assert _sha(ROOT / name) == token, name
-    for first, second in zip(capture["runs"], latest["runs"], strict=True):
+    _compare_saves(capture, latest)
+    _compare_saves(latest, exclusive)
+
+
+def _compare_saves(before, after):
+    for first, second in zip(before["runs"], after["runs"], strict=True):
         for key in ("build", "profile", "source"):
             assert first[key] == second[key]
         for left, right in zip(first["saves"], second["saves"], strict=True):
