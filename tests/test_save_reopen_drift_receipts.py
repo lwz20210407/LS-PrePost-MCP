@@ -7,8 +7,8 @@ from itertools import product
 from pathlib import Path
 
 from tests.compact_policy_evidence import assert_compact_direct_extension
+from tests.embedded_registry_evidence import before_registry_guards
 from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
-from tests.version_policy_evidence import before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
@@ -25,7 +25,7 @@ CHANGES = {
 
 
 def _digest(path):
-    return hashlib.sha256(before_binout_policy(path)).hexdigest()
+    return hashlib.sha256(before_registry_guards(path)).hexdigest()
 
 
 def _record():

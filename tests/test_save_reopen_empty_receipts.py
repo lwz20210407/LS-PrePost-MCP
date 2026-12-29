@@ -5,8 +5,8 @@ import json
 import re
 from pathlib import Path
 
+from tests.embedded_registry_evidence import before_registry_guards
 from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
-from tests.version_policy_evidence import before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
@@ -15,7 +15,7 @@ EMPTY = "6644b32b48c95facd2082e680ee61b61f012e6c670f1bbd29852fa391f046f04"
 
 
 def _sha(path):
-    return hashlib.sha256(before_binout_policy(path)).hexdigest()
+    return hashlib.sha256(before_registry_guards(path)).hexdigest()
 
 
 def test_actual_empty_reopen_preserves_the_failed_native_read_and_the_zero_node_difference():

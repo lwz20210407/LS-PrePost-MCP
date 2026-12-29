@@ -6,8 +6,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.embedded_registry_evidence import before_registry_guards
 from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
-from tests.version_policy_evidence import before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
@@ -15,7 +15,7 @@ HOST = EV / "q01-inventory/host-d68.json"
 
 
 def digest(path):
-    return hashlib.sha256(before_binout_policy(path)).hexdigest()
+    return hashlib.sha256(before_registry_guards(path)).hexdigest()
 
 
 def verify_sources(expected):

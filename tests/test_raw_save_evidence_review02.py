@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.embedded_registry_evidence import before_registry_guards
 from tests.export_notice_evidence import SERVICE_NAME, service_before_notice
-from tests.version_policy_evidence import before_binout_policy
 
 
 def test_active_save_evidence_binds_product_sources_and_actual_revision(pytestconfig):
@@ -43,9 +43,9 @@ def test_active_save_evidence_binds_product_sources_and_actual_revision(pytestco
             assert actual == item["git_blob_id"]
             current = subprocess.check_output(["git", "rev-parse", "HEAD:" + item["path"]],
                                               cwd=ROOT, text=True).strip()
-            if item["path"] == "src/ls_prepost_mcp/native/versions.py":
+            if item["path"] in ("src/ls_prepost_mcp/native/versions.py", "src/ls_prepost_mcp/embedded.py"):
                 old = subprocess.check_output(["git", "cat-file", "blob", actual], cwd=ROOT)
-                assert old == before_binout_policy(ROOT / item["path"])
+                assert old == before_registry_guards(ROOT / item["path"])
                 live = subprocess.check_output(["git", "cat-file", "blob", current], cwd=ROOT)
                 assert live == (ROOT / item["path"]).read_bytes().replace(b"\r\n", b"\n")
             elif item["path"] == SERVICE_NAME:
