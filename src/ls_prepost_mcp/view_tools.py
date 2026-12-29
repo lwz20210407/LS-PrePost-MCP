@@ -91,6 +91,34 @@ def _result(status, data, **fields):
     return JobResult(operation="set_view", status=status, backend=BACKEND, data=data, **fields).model_dump(mode="json")
 
 
+def _fit_interior(item):
+    """Detect an empty perspective frame even if native axes are drawn in a corner."""
+    from io import BytesIO
+    from pathlib import Path
+
+    import numpy as np
+    from PIL import Image
+
+    raw = Path(item["path"]).read_bytes()
+    if len(raw) != item["size"] or hashlib.sha256(raw).hexdigest() != item["sha256"]:
+        raise ValueError("Perspective view PNG changed after native validation")
+    with Image.open(BytesIO(raw)) as image:
+        if image.format != "PNG":
+            raise ValueError("Perspective view requires a PNG")
+        width, height = image.size
+        # Exclude the axis legend and title. A uniform center is inconclusive,
+        # even when an enlarged face may fill it. A textured center alone is
+        # never evidence of a specific camera pose or part selection.
+        x, y = width // 10, height // 10
+        rgba = np.asarray(image.convert("RGBA"))[y:height-y, x:width-x]
+        visible = rgba[:, :, 3] != 0
+        for channel in range(3):
+            values = rgba[:, :, channel]
+            if values.min(where=visible, initial=255) < values.max(where=visible, initial=0):
+                return True
+        return False
+
+
 def _artifact(item):
     return Artifact(path=item["path"], kind=item["kind"], sha256=item["sha256"], size_bytes=item["size"],
                     verification="verified")
@@ -277,6 +305,21 @@ class ViewTools(FringeTools, MovieTools):
                     failure = dict(message="Batch view produced no verified PNG")
                 elif staged[:1] != [identity["sha256"]]:
                     failure = dict(message="Executed input differs from the prepared model")
+                elif request.fit and request.projection == "perspective":
+                    try:
+                        if not _fit_interior(png[0]):
+                            return _result(
+                                "unverified",
+                                dict(context=context, request=request.model_dump(mode="json"), commands=commands,
+                                     execution=execution, saved_preset=None, native_camera_readback=False,
+                                     camera_state="applied_unverified"),
+                                job_id=ran["job_id"], stage="execution", artifacts=[_artifact(png[0])],
+                                checks=[CheckResult(name="fit_image_content", status="missing")],
+                                warnings=["No visible color variation in the central 80% of the perspective PNG. "
+                                          "Check the model with parallel projection. No preset was written."],
+                            )
+                    except (OSError, ValueError, KeyError) as exc:
+                        failure = dict(type="invalid_view_image", message=str(exc))
                 if failure is not None:
                     return _result("failed", dict(context=context, request=request.model_dump(mode="json"),
                                                   commands=commands, execution=execution),
