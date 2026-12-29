@@ -156,3 +156,45 @@ def test_live_long_deck_edits_match_all_20_column_fields(tmp_path, header):
     assert result["status"] == "succeeded", result
     assert model.read_bytes() == deck(header)
     assert Path(result["save"]["main"]).read_bytes() == expected(header)
+
+
+def test_long_selector_members_from_the_mesh_coordinates():
+    """Recompute membership directly from 20-column records without the project selector."""
+    for header in HEADERS:
+        rows = deck(header).decode("ascii").splitlines()
+
+        def records(card, end):
+            for line in rows[rows.index(card) + 1 : rows.index(end)]:
+                assert len(line) % 20 == 0
+                yield [int(line[n : n + 20]) for n in range(0, len(line), 20)]
+
+        points = {uid: xyz for uid, *xyz in records("*NODE", "*ELEMENT_SOLID")}
+        solids = list(records("*ELEMENT_SOLID", "*ELEMENT_SHELL"))
+        shells = list(records("*ELEMENT_SHELL", "*PART"))
+        parts = {int(rows[i + 2][:20]) for i, line in enumerate(rows) if line == "*PART"}
+        assert (len(points), len(solids), len(shells), len(parts)) == (24, 3, 3, 5)
+        chosen = parts.intersection({83, 29, 68})
+        by_part = {eid for eid, pid, *_ in shells if pid == 58}
+        box = {uid for uid, (x, y, z) in points.items() if 5 <= x <= 9 and 0 <= y <= 1 and 0 <= z <= 1}
+        plane = {uid for uid, (_, _, z) in points.items() if z == 1}
+        surface, sphere = set(), set()
+        faces = []
+        for eid, pid, *corners in solids:
+            assert len(set(corners)) == 8
+            center = [sum(points[uid][axis] for uid in corners) / 8 for axis in range(3)]
+            if sum((x - ref) ** 2 for x, ref in zip(center, [7, 0.5, 0.5], strict=True)) <= 1.5**2:
+                sphere.add(eid)
+            if pid in (29, 71):
+                # Disjoint Hex8s. Every corner lies on an exterior face.
+                assert not surface.intersection(corners)
+                surface.update(corners)
+                face = [uid for uid in corners if uid in plane]
+                assert len(face) == 4
+                a, b, c, d = face
+                faces.append((a, d, c, b))
+        derived = (chosen, by_part, box, sphere, plane, surface, surface & plane)
+        assert [sorted(group) for group in derived] == [entry[2] for entry in CATALOG]
+        assert faces == [(305, 308, 307, 306), (105, 108, 107, 106)]
+        for face in faces:
+            a, b, c, _ = [points[uid] for uid in face]
+            assert (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]) < 0
