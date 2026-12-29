@@ -547,9 +547,13 @@ def scoped_mesh_state(dc, lp, parameters, output_directory=None):
     if not query and not registry_query and topology is None:
         if len(matched) != len(set(matched)) or (set(matched) != wanted_ids and parameters.get("allow_missing_entity_ids") is not True):
             raise ValueError("Requested IDs are absent or duplicated in the native entity registry")
-    selection_count = int(get("num_selection"))
-    selected = None
-    if selection_count <= selection_limit:
+    selection_count = get("num_selection")
+    if type(selection_count) is not int or selection_count < 0:
+        raise ValueError("Invalid native selection count")
+    # LS-PrePost 4.14 can return NULL for an empty selection. Only a verified
+    # zero is empty. Over-budget selections still have unknown membership.
+    selected = [] if selection_count == 0 else None
+    if 0 < selection_count <= selection_limit:
         array = get("selection_ids", type=0)
         selected = [int(array[i]) for i in range(len(array))]
         if len(selected) != selection_count:
