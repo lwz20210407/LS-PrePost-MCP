@@ -178,6 +178,19 @@ async def verify(session, profile, service, source, output, contract, program):
     return dict(result, main=model.relative_to(output).as_posix())
 
 
+async def checked_session(work, profile, executable, service, source, output, contract):
+    """Surface a domain rejection directly after clean MCP shutdown."""
+    async with connect(work, profile, executable) as session:
+        program = await prepare(session, profile, contract)
+        try:
+            return await verify(session, profile, service, source, output, contract, program)
+        except OrderMismatch as error:
+            # Let the stdio task groups finish normally. Any independent
+            # transport or shutdown failure must still propagate unchanged.
+            mismatch = error
+    raise mismatch
+
+
 async def run(*, model, sid, witness_sid, expected, output, executable, profile):
     require(profile in ("full", "compact"), "Use a full or compact MCP profile")
     exe = executable.resolve(strict=True)
@@ -201,9 +214,7 @@ async def run(*, model, sid, witness_sid, expected, output, executable, profile)
     contract = definition(source, sid, witness_sid, expected)
     service = Service(Settings(work, exe))
     try:
-        async with connect(work, profile, exe) as session:
-            program = await prepare(session, profile, contract)
-            result = await verify(session, profile, service, source, output, contract, program)
+        result = await checked_session(work, profile, exe, service, source, output, contract)
     finally:
         require(model.read_bytes() == raw == source.read_bytes() and digest(exe) == BUILD,
                 "Input or installation changed during verification")

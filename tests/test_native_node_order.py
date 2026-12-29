@@ -96,3 +96,18 @@ def test_prepare_reader_does_not_launch_native_processes(tmp_path, profile):
 
     job = asyncio.run(stage())
     assert job["counts"] == dict(nodes=6, elements=0) and not list(work.rglob("commands.cfile"))
+
+
+@pytest.mark.parametrize("profile", ("full", "compact"))
+def test_domain_rejection_survives_real_mcp_session_shutdown(tmp_path, monkeypatch, profile):
+    work = tmp_path / profile
+    work.mkdir()
+
+    async def observed(*args):
+        return dict(members=sorted(FIRST), input_sha256=flow.digest(SOURCE))
+
+    monkeypatch.setattr(flow, "observe", observed)
+    with pytest.raises(flow.OrderMismatch, match="ADD 303"):
+        asyncio.run(flow.checked_session(work, profile, None, None, SOURCE, tmp_path, contract()))
+    assert json.loads((tmp_path / "rejected.json").read_bytes())["phase"] == "before_save"
+    assert not (tmp_path / "summary.json").exists() and not list(work.rglob("commands.cfile"))
