@@ -6,6 +6,7 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
+from tests.history_host_evidence import READER, check_host
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
@@ -158,10 +159,13 @@ def test_rechecked_histories_and_counterexamples_after_physical_reader_change():
         "src/ls_prepost_mcp/domain/results/lasso_backend.py", "src/ls_prepost_mcp/history_tools.py",
         "tests/test_history_native.py",
     }
+    current_reader = check_host(BASE, "5922c87a64433b0f5b976b25092eba8f94ae7aef2aab8943162dd04d1d6d162e")
     for name, expected in after.items():
         if name == "src/ls_prepost_mcp/server.py":
             # Canonical calls use the strict parser on both builds.
             assert_server_extension(ROOT / name, expected)
+        elif name == READER:
+            assert digest(ROOT / name) == current_reader
         else:
             assert digest(ROOT / name) == expected
     for a, b in zip(old["runs"], new["runs"], strict=True):

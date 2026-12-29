@@ -7,6 +7,7 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
+from tests.history_host_evidence import READER, check_host
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
@@ -162,10 +163,13 @@ def test_single_volume_and_sharded_histories_reconcile_each_owner_and_all_raw_sa
         "src/ls_prepost_mcp/history_tools.py", "src/ls_prepost_mcp/domain/results/lasso_backend.py",
         "src/ls_prepost_mcp/native/versions.py", "src/ls_prepost_mcp/server.py",
     }
+    current_reader = check_host(BASE, "3602fa40c757a29bab913164531573cac94984da1fc5b21b921a069d5df24fc9")
     for name, expected in measured.items():
         if name == "src/ls_prepost_mcp/server.py":
             # Canonical extract_history avoids the legacy parser.
             assert_server_extension(ROOT / name, expected)
+        elif name == READER:
+            assert digest(ROOT / name) == current_reader
         else:
             assert digest(ROOT / name) == expected
     previous_ids = set()
