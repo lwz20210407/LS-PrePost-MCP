@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 from tests.compact_policy_evidence import assert_compact_direct_extension
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
 from tests.results_help_evidence import check_entry_source
 from tests.server_policy_evidence import assert_server_extension
 
@@ -72,6 +73,8 @@ def test_thor_author_curves_have_consecutive_plot_save_commands():
             blob = subprocess.check_output(["git", "show", current["head"] + ":" + name], cwd=ROOT)
             assert hashlib.sha256(blob).hexdigest() == token
             check_entry_source(ROOT / name, token)
+        elif name == SERVICE_NAME:
+            check_nonexport_service(ROOT / name, token)
         else:
             assert digest(ROOT / name) == token, name
     captures = []

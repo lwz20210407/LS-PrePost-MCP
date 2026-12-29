@@ -6,6 +6,8 @@ import subprocess
 
 import pytest
 
+from tests.version_policy_evidence import before_binout_policy
+
 
 def evidence(root, name="q07-filter-commands"):
     folder = root / "docs/decisions/evidence" / name
@@ -181,6 +183,10 @@ def test_butterworth_current_evidence_is_bound_to_product_and_test_blobs(pytestc
                 ["git", "rev-parse", run["actual_git_revision"] + ":" + source["path"]], cwd=root, text=True)
             assert historical.strip() == source["git_blob_id"]
             if run in data["runs"]:
-                current = subprocess.run(["git", "hash-object", "--path=" + source["path"], source["path"]],
-                                         cwd=root, check=True, capture_output=True, text=True)
-                assert current.stdout.strip() == source["git_blob_id"], source["path"]
+                if source["path"] == "src/ls_prepost_mcp/native/versions.py":
+                    recorded = subprocess.check_output(["git", "cat-file", "blob", historical.strip()], cwd=root)
+                    assert recorded == before_binout_policy(root / source["path"])
+                else:
+                    current = subprocess.run(["git", "hash-object", "--path=" + source["path"], source["path"]],
+                                             cwd=root, check=True, capture_output=True, text=True)
+                    assert current.stdout.strip() == source["git_blob_id"], source["path"]

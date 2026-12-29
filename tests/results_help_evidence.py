@@ -4,6 +4,7 @@ import hashlib
 import subprocess
 from pathlib import Path
 
+from tests.export_notice_evidence import SERVICE_PATH, service_before_notice
 from tests.native_xy_evidence import checked_d93_source
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +27,10 @@ NEW = b"""        staged LS-PrePost. On file versions 4.10.0.1, 4.11.0.1, 4.12.0
 
 def checked_source(path):
     """Return the recorded LF bytes only after validating the current module."""
+    if path == SERVICE_PATH:
+        return service_before_notice(path)
+    if path == TARGET.parent / "native/versions.py":
+        return checked_d93_source(path)
     raw = checked_d93_source(path) if path == TARGET else path.read_bytes().replace(b"\r\n", b"\n")
     if path != TARGET:
         return raw

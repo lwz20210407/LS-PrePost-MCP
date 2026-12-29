@@ -6,13 +6,16 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
+from tests.version_policy_evidence import before_binout_policy
+
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
 HOST = EV / "q01-inventory/host-d68.json"
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    return hashlib.sha256(before_binout_policy(path)).hexdigest()
 
 
 def verify_sources(expected):
@@ -34,7 +37,10 @@ def verify_sources(expected):
     assert changed == {"src/ls_prepost_mcp/" + f for f in (
         "domain/results/lasso_backend.py", "embedded.py", "post_tools.py", "service.py")}
     for name, token in pins.items():
-        assert digest(ROOT / name) == token, name
+        if name == SERVICE_NAME:
+            check_nonexport_service(ROOT / name, token)
+        else:
+            assert digest(ROOT / name) == token, name
         if name in changed:
             raw = subprocess.check_output(["git", "show", times["actual_git_revision"] + ":" + name], cwd=ROOT)
             assert hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest() == previous[name]

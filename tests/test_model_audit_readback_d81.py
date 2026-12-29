@@ -6,6 +6,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
+
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "docs/decisions/evidence/p09-coverage-audit"
 MIXED = {
@@ -71,7 +73,10 @@ def test_current_audit_preserves_exact_defect_ids_and_clean_controls():
         "src/ls_prepost_mcp/domain/model/operations.py",
     }
     for module, sha in replay["modules"].items():
-        assert digest(ROOT / module) == sha, module
+        if module == SERVICE_NAME:
+            check_nonexport_service(ROOT / module, sha)
+        else:
+            assert digest(ROOT / module) == sha, module
     reference = originals()
     jobs = set()
     outcomes = Counter()

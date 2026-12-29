@@ -5,6 +5,8 @@ import json
 import re
 from pathlib import Path
 
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
+
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence/p11-save-stdio"
 MODEL = {"model": "mainboltaexpl.k"}
@@ -32,7 +34,10 @@ def test_save_stdio_previews_and_execution_reject_the_same_inputs_before_writing
     assert data["pin"]["snapshot"] == "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82"
     assert len(data["source_lf"]) == 8
     for name, token in data["source_lf"].items():
-        assert digest(ROOT / name) == token, name
+        if name == SERVICE_NAME:
+            check_nonexport_service(ROOT / name, token)
+        else:
+            assert digest(ROOT / name) == token, name
     assert data["inputs"] == json.loads((FOLDER / "zero-counts.json").read_bytes())["input_tree"]["files"]
     assert data["input_tree_unchanged"] is True and data["native"] is False
     assert data["jobs"] == data["outputs"] == 0
