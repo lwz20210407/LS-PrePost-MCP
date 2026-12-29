@@ -335,9 +335,25 @@ def _check_argument_replay(path, baseline, previous, original):
         "src/ls_prepost_mcp/compact_server.py",
     }
     _sources(candidate["head"], active)
-    for name, value in active.items():
-        assert _digest((ROOT / name).read_bytes()) == value, name
     _compare_load_profiles(candidate, latest, [original, previous, baseline, current, latest])
+    raw = path.with_name("reference-validation.json").read_bytes()
+    assert _digest(raw) == "16d83ff08074a1e38fc72dc59feb87b381f99773c0d589fc9f40d220b3c44073"
+    fresh = json.loads(raw)
+    assert fresh["head"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert fresh["tree"] == "a65b482710788d1c2250d84d62d5384235b52ff0"
+    assert fresh["snapshot"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
+    assert fresh["source_count"] == 1349 and fresh.keys() == candidate.keys()
+    assert {k for k in fresh if fresh[k] != candidate[k]} == {
+        "head", "tree", "snapshot", "source_count", "source_files", "drivers",
+        "context_sha256", "completion_sha256", "profiles",
+    }
+    bound = fresh["source_files"]
+    assert bound.keys() == active.keys()
+    assert [k for k in active if active[k] != bound[k]] == ["src/ls_prepost_mcp/domain/model/references.py"]
+    _sources(fresh["head"], bound)
+    for name, value in bound.items():
+        assert _digest((ROOT / name).read_bytes()) == value, name
+    _compare_load_profiles(fresh, candidate, [original, previous, baseline, current, latest, candidate])
 
 
 def _compare_load_profiles(current, baseline, earlier):
