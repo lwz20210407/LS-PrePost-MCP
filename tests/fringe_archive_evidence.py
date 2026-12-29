@@ -44,6 +44,26 @@ def _history():
         assert {name: _digest(git("show", revision + ":" + path)) for name, path in paths.items()} == pins
 
 
+def assert_current_render(path, expected):
+    """No existing path may change except dispatch for selected, averaged 4.14 shells."""
+    _history()
+    assert path == PACKAGE / "fringe_render.py" and path.resolve(strict=True) == path
+    assert expected == UPDATED[path.name]
+    original = subprocess.check_output(
+        ["git", "--no-optional-locks", "show", AFTER + ":src/ls_prepost_mcp/fringe_render.py"], cwd=ROOT
+    )
+    assert _digest(original) == expected
+    marker = b'            display = inspect_display(files["fringe.png"], image, version, averaging, mesh, live, active)'
+    replacement = b"""            if private and part_id is not None and averaging != "none":
+                from .fringe_dense_control import inspect_part
+
+                display = inspect_part(service, snapshot, output, exe, summary, files["fringe.png"], mesh, live, active)
+            else:
+                display = inspect_display(files["fringe.png"], image, version, averaging, mesh, live, active)"""
+    assert original.count(marker) == 1
+    assert path.read_bytes().replace(b"\r\n", b"\n") == original.replace(marker, replacement)
+
+
 def assert_archive_module(path, expected):
     """Match every module exactly, including both revisions of the four projection files."""
     assert path.resolve(strict=True) == path
@@ -51,4 +71,6 @@ def assert_archive_module(path, expected):
         _history()
         assert expected == MEASURED[path.name]
         expected = UPDATED[path.name]
+        if path.name == "fringe_render.py":
+            return assert_current_render(path, expected)
     assert _digest(path.read_bytes()) == expected, path
