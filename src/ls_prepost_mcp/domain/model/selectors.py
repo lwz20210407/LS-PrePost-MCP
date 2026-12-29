@@ -6,7 +6,7 @@ validity other than ``all`` are refused (they belong to results). Entity types: 
 
 Predicates:
 
-* ``all`` / ``none``; ``ids`` (every ID must exist); ``parts`` (entities of those parts);
+* ``all`` / ``none``; ``ids`` (every ID must exist); ``parts`` (including N1/N2 of plain beams and discrete elements);
 * ``sets``: node definitions use the node-set resolver. Plain list sets select shells, solids,
   Parts or their nodes. Segment sets supply corners and plain beam sets supply N1/N2 endpoints.
   Unsupported definitions with the requested SID cannot be substituted by a list;
@@ -28,6 +28,7 @@ import numpy as np
 from ...core import contracts as c
 from . import lists
 from ._identity import exact_integer
+from .endpoint_ownership import part_endpoints
 from .fields import FieldError
 from .geometry import _index, _shell_corners, elements, exterior_segments, nodes
 
@@ -195,14 +196,15 @@ def _checked_parts(deck: KeywordDeck, parts: np.ndarray) -> np.ndarray:
     return parts
 
 
-def _nodes_of_parts(deck: KeywordDeck, parts: np.ndarray) -> np.ndarray:
+def _nodes_of_parts(deck: KeywordDeck, parts: np.ndarray, node_ids: np.ndarray) -> np.ndarray:
     used = [np.empty(0, dtype=np.int64)]
     for entity in ELEMENTS:
         keyword, width = ELEMENTS[entity]
         _, pids, conn = elements(deck, keyword, width)
         chosen = conn[np.isin(pids, parts)]
         used.append(chosen[chosen > 0])
-    return np.unique(np.concatenate(used))
+    used.extend(part_endpoints(deck, parts, node_ids))
+    return _predicate_ids(node_ids, np.unique(np.concatenate(used)), "node")
 
 
 def _predicate(deck: KeywordDeck, entity: str, predicate: object) -> np.ndarray:
@@ -240,7 +242,7 @@ def _predicate(deck: KeywordDeck, entity: str, predicate: object) -> np.ndarray:
     if kind == "parts":
         parts = _checked_parts(deck, np.asarray(predicate.ids, dtype=np.int64))
         if entity == "node":
-            return _nodes_of_parts(deck, parts)
+            return _nodes_of_parts(deck, parts, ids)
         if entity == "part":
             return _predicate_ids(ids, parts, "part")
         return ids[np.isin(pids, parts)]
@@ -256,7 +258,7 @@ def _predicate(deck: KeywordDeck, entity: str, predicate: object) -> np.ndarray:
         if entity == "node" and predicate.set_type in ELEMENTS:
             return _predicate_ids(ids, _nodes_of_elements(deck, predicate.set_type, members), "node")
         if entity == "node" and predicate.set_type == "part":
-            return _nodes_of_parts(deck, members)
+            return _nodes_of_parts(deck, members, ids)
         if entity in ELEMENTS and predicate.set_type == "part":
             return ids[np.isin(pids, members)]
         raise FieldError(f"A {predicate.set_type} set does not select {entity} entities")

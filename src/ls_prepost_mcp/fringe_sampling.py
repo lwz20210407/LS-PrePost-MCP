@@ -78,6 +78,17 @@ def match(stored, native):
                 rtol=RTOL, atol=atol.tolist(), max_absolute_error=float(error[:, matches[0] - 1].max()))
 
 
+def _native_number(token):
+    """LS-PrePost prints ASCII decimal values. A nonzero token may not become a measured zero."""
+    require(re.fullmatch(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?", token),
+            "Invalid native tensor number")
+    value = float(token)
+    require(math.isfinite(value), "Nonfinite native tensor number")
+    if value == 0:
+        require(not re.search("[1-9]", re.split("[eE]", token)[0]), "Underflow in native tensor number")
+    return value
+
+
 def _table(path, ids, state, time):
     values = {}
     expected = set(ids)
@@ -85,11 +96,11 @@ def _table(path, ids, state, time):
         rows = csv.reader(stream)
         require(next(rows, None) == ["state", "time", "entity_id", *STRESS_KEYS], "Unexpected tensor columns")
         for row in rows:
-            require(len(row) == 9 and row[0] == str(state) and math.isclose(float(row[1]), time, rel_tol=TIME_RTOL),
+            require(len(row) == 9 and row[0] == str(state) and math.isclose(_native_number(row[1]), time, rel_tol=TIME_RTOL),
                     "Wrong native tensor state or time")
             uid = int(row[2])
             require(str(uid) == row[2] and uid in expected and uid not in values, "Unexpected native tensor ID")
-            values[uid] = [float(x) for x in row[3:]]
+            values[uid] = [_native_number(x) for x in row[3:]]
     require(values.keys() == expected, "Incomplete native tensor population")
     return np.asarray([values[uid] for uid in ids])
 

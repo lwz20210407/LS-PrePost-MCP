@@ -7,6 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 from tests.compact_policy_evidence import assert_compact_direct_extension
+from tests.fringe_archive_evidence import assert_current_sampling
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
@@ -367,6 +368,21 @@ def test_d65_jobs_preserve_all_tensor_rows_and_refuse_nonunique_assignments():
         if name == "src/ls_prepost_mcp/compact_server.py":
             # The compact extract_field driver uses direct dispatch.
             assert_compact_direct_extension(ROOT / name, token)
+        elif name == "src/ls_prepost_mcp/fringe_sampling.py":
+            assert_current_sampling(ROOT / name, token)
+        elif name == "tests/test_tensor_batches.py":
+            original = subprocess.check_output(["git", "show", active["head"] + ":" + name], cwd=ROOT)
+            assert hashlib.sha256(original).hexdigest() == token
+            # D80 only adds a second-batch invalid clock for fixed and automatic sampling.
+            additions = (
+                b'            if fault == "bad_clock":\n                rows[0][1] = "0.2_5"\n',
+                b'    ("bad_clock", 2, "evidence", 2), ("bad_clock", "auto", "evidence", 2),\n',
+            )
+            updated = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
+            for extra in additions:
+                assert updated.count(extra) == 1
+                updated = updated.replace(extra, b"")
+            assert updated == original
         else:
             assert digest(ROOT / name) == token, name
     assert command["components"] == prior_script["components"]

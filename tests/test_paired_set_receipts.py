@@ -26,6 +26,8 @@ GEOMETRY_PATH = CURRENT.with_name("observations-69r.json")
 GEOMETRY = json.loads(GEOMETRY_PATH.read_bytes())
 SAVE_PATH = CURRENT.with_name("observations-74.json")
 SAVE = json.loads(SAVE_PATH.read_bytes())
+ENDPOINT_PATH = CURRENT.with_name("observations-80.json")
+ENDPOINT = json.loads(ENDPOINT_PATH.read_bytes())
 PHYSICAL = json.loads(PHYSICAL_PATH.read_bytes())
 SELECTOR_PATH = EV / "g03-paired-selector/observations.json"
 SELECTOR = json.loads(SELECTOR_PATH.read_bytes())
@@ -108,7 +110,16 @@ def test_bolt_set_pair_provenance_and_all_107_input_digests():
     )
     assert GEOMETRY["files_lf"].keys() == SAVE["files_lf"].keys()
     assert {n for n in names if SAVE["files_lf"][n] != GEOMETRY["files_lf"][n]} == {SOURCE + "model_target_tools.py"}
-    assert SAVE["files_lf"] == {n: sha((PROJECT / n).read_bytes().replace(b"\r\n", b"\n")) for n in names}
+    assert sha(ENDPOINT_PATH.read_bytes().replace(b"\r\n", b"\n")) == "f686bc17cb2175efabe793180af81077bc355e867efd0a1ca8fc4320fa67e2e4"
+    assert ENDPOINT["source"] == dict(
+        head="3b497c6068c2c70b976ac9592892546dedab384b", tree="b24aa2a8a5b1b4373bc6ec1ecfc644e084ff6417",
+        snapshot="3e04c8da4e7e6fe5f10268387ee2007a600004e847fa8d65664a8868dc4dacf1", count=1407,
+    )
+    assert ENDPOINT["files_lf"].keys() == SAVE["files_lf"].keys()
+    assert {n for n in names if ENDPOINT["files_lf"][n] != SAVE["files_lf"][n]} == {
+        SOURCE + "entity_query.py", SOURCE + "domain/model/selectors.py",
+    }
+    assert ENDPOINT["files_lf"] == {n: sha((PROJECT / n).read_bytes().replace(b"\r\n", b"\n")) for n in names}
     assert set(REPLAY["files_lf"]) == names
     assert {n for n in names if PHYSICAL["files_lf"][n] != REPLAY["files_lf"][n]} == {
         SOURCE + "model_target_tools.py", SOURCE + "domain/results/lasso_backend.py"
@@ -218,8 +229,8 @@ def test_state_intersection_moves_all_seventeen_nodes_without_certifying_materia
             assert any("material/section" in value for value in first["warnings"])
 
 
-@pytest.mark.parametrize("capture", [SELECTOR, REPLAY, PHYSICAL, QUALITY, CONTACT, READER, GEOMETRY, SAVE],
-                         ids=["selector", "audit", "physical", "quality", "contact", "reader", "geometry", "save"])
+@pytest.mark.parametrize("capture", [SELECTOR, REPLAY, PHYSICAL, QUALITY, CONTACT, READER, GEOMETRY, SAVE, ENDPOINT],
+                         ids=["selector", "audit", "physical", "quality", "contact", "reader", "geometry", "save", "endpoint"])
 def test_paired_set_replay_renews_all_requests_without_changing_a_result_or_pilot(capture):
     assert DATA.keys() == capture.keys()
     changed = {"source", "files_lf", "requests"}
@@ -238,8 +249,8 @@ def test_paired_set_replay_renews_all_requests_without_changing_a_result_or_pilo
             assert re.fullmatch("[a-f0-9]{64}", after[k])
     for k in fresh:
         assert len({item[k] for item in first + second}) == 44
-        assert len({item[k] for group in (DATA, SELECTOR, REPLAY, PHYSICAL, QUALITY, CONTACT, READER, GEOMETRY, SAVE)
-                    for item in group["requests"]}) == 198
+        assert len({item[k] for group in (DATA, SELECTOR, REPLAY, PHYSICAL, QUALITY, CONTACT, READER, GEOMETRY, SAVE, ENDPOINT)
+                    for item in group["requests"]}) == 220
     pilot_jobs = {r["job"] for r in DATA["pilot"]["cases"] if "job" in r}
     assert len(pilot_jobs) == 4 and pilot_jobs.isdisjoint(item["job"] for item in second)
 
@@ -250,7 +261,7 @@ def test_paired_set_all_source_commits_match_the_public_records():
 
     if not (PROJECT / ".git").exists() or git("rev-parse", "--is-shallow-repository").strip() == b"true":
         pytest.skip("The historical Git trees require a full checkout")
-    for capture in (DATA, SELECTOR, REPLAY, PHYSICAL, QUALITY, CONTACT, READER, GEOMETRY, SAVE):
+    for capture in (DATA, SELECTOR, REPLAY, PHYSICAL, QUALITY, CONTACT, READER, GEOMETRY, SAVE, ENDPOINT):
         source = capture["source"]
         assert git("rev-parse", source["head"] + "^{tree}").decode().strip() == source["tree"]
         names = list(capture["files_lf"])

@@ -11,6 +11,7 @@ import pytest
 from examples.workflows.paired_shell_colors import measure_pair
 from ls_prepost_mcp import fringe_shell as shell
 from ls_prepost_mcp.fringe_image import _RGB, compare
+from tests.fringe_archive_evidence import assert_current_render, assert_current_sampling
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
@@ -61,7 +62,12 @@ def test_capture_and_additional_reader_sources_are_bound():
     assert len(pins) == 43 and "src/ls_prepost_mcp/domain/results/export.py" in pins
     pins["examples/workflows/paired_shell_colors.py"] = data["offline_example_sha256"]
     for name, expected in pins.items():
-        assert sha((ROOT / name).read_bytes().replace(b"\r\n", b"\n")) == expected, name
+        if name == "src/ls_prepost_mcp/fringe_render.py":
+            assert_current_render(ROOT / name, expected)
+        elif name == "src/ls_prepost_mcp/fringe_sampling.py":
+            assert_current_sampling(ROOT / name, expected)
+        else:
+            assert sha((ROOT / name).read_bytes().replace(b"\r\n", b"\n")) == expected, name
     layers = _record("q02-shell-layer/verified-d14")["layer_selection"]
     assert data["part_layer"] in layers
     assert len(layers) == 12

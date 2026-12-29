@@ -156,7 +156,12 @@ def capture(service, source, snapshot, output, exe, state, requested_time, part_
                 from .fringe_window_shell import inspect_display
             else:
                 inspect_display = fringe_shell.inspect_display
-            display = inspect_display(files["fringe.png"], image, version, averaging, mesh, live, active)
+            if private and part_id is not None and averaging != "none":
+                from .fringe_dense_control import inspect_part
+
+                display = inspect_part(service, snapshot, output, exe, summary, files["fringe.png"], mesh, live, active)
+            else:
+                display = inspect_display(files["fringe.png"], image, version, averaging, mesh, live, active)
             require(display["status"] == "succeeded" and display["observed"] == averaging,
                     "Image does not confirm requested display averaging")
             summary["display"] = display

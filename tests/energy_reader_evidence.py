@@ -18,6 +18,19 @@ TIME_FIX = "a6dde2a55e0040b92b77af25596cbc47468134ff"
 TIME_SHA = "b61504ba1879617e8343aa6133be6ce32ad39dfa8af14f7793d859adcd626ddc"
 
 
+D77 = "9b0884447e32078a2b9ca6ec9fec9773be445b4c"
+NUMERIC_MODULES = {
+    "domain/results/energy.py": "e55a0a4d1572d8c60061b5a484d982ff9e652729ed580631069efdfcfee73f85",
+    "domain/results/energy_readers.py": "4c759076710706c89949e17d460a8f233e9065cdf8ec0b9551f92b493735db21",
+}
+
+
+def verify_d77(data):
+    assert data["head"] == D77
+    assert data["tree"] == "2c72f8fce4ffe1ffd3d09eeeb0846fe4b4f62fc1"
+    assert data["snapshot"] == "425934716f2424db0031de24dab1e3cb6ba0719822e832cf8f3baf611fa3a3bc"
+
+
 def _verify_time_delta(original: str, current: str):
     changes = (
         ("MAX_RECORD_CHARS = 16_384\n",
@@ -102,7 +115,21 @@ def assert_native_energy_reader(path: Path, expected: str, archive: dict, kind: 
     fixed = git("show", TIME_FIX + ":" + MODULE)
     assert hashlib.sha256(fixed).hexdigest() == TIME_SHA
     _verify_time_delta(current.decode(), fixed.decode())
-    assert fixed == path.read_bytes().replace(b"\r\n", b"\n")
+    # Compare both numerical modules with D77, retaining the older offline
+    # parser proofs. Each native archive is verified in its own test.
+    for name, checksum in NUMERIC_MODULES.items():
+        current_path = ROOT / "src/ls_prepost_mcp" / name
+        file = current_path.relative_to(ROOT).as_posix()
+        measured = git("show", D77 + ":" + file)
+        assert hashlib.sha256(measured).hexdigest() == checksum
+        assert measured == current_path.read_bytes().replace(b"\r\n", b"\n")
+        if name == "domain/results/energy.py":
+            prior = git("show", BEFORE + ":" + file)
+            old = archive["modules_sha256_lf"]
+            assert hashlib.sha256(prior).hexdigest() == old.get(file, old.get(name))
+            assert prior == git("show", TIME_FIX + ":" + file)
+        else:
+            assert current_path == path and fixed == git("show", D77 + "^:" + file)
     _verify_matsum_delta(original.decode(), current.decode())
     # This exact dispatch rejects include_parts=True for a direct native ASCII check.
     dispatch = git("show", BEFORE + ":" + TOOL)

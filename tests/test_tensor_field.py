@@ -73,7 +73,10 @@ def test_tensor_units_required_before_job_creation(model, tmp_path):
     assert not service.jobs.list()
 
 
-@pytest.mark.parametrize("fault", [None, "missing_id", "duplicate_id", "value", "state", "time", "near_time", "extra_field", "duplicate_column", "failed"])
+@pytest.mark.parametrize("fault", [
+    None, "missing_id", "duplicate_id", "value", "state", "time", "near_time", "extra_field",
+    "duplicate_column", "failed", "underscore", "fullwidth", "underflow", "time_underscore",
+])
 def test_native_check_compares_independent_export_without_replacing_reader_values(model, tmp_path, monkeypatch, fault):
     import csv
     import hashlib
@@ -97,6 +100,14 @@ def test_native_check_compares_independent_export_without_replacing_reader_value
             rows[0][1] = 0.5
         elif fault == "near_time":
             rows[0][1] = 1.0000005
+        elif fault == "underscore":
+            rows[0][3] = "2_00"
+        elif fault == "fullwidth":
+            rows[0][3] = "\uff12\uff10\uff10"
+        elif fault == "underflow":
+            rows[0][4] = "1e-999"
+        elif fault == "time_underscore":
+            rows[0][1] = "1_0e-1"
         if fault == "extra_field":
             rows[0].append(7.)
         if fault == "duplicate_column":
@@ -122,6 +133,31 @@ def test_native_check_compares_independent_export_without_replacing_reader_value
         assert result["data"]["native_comparison"]["time_rtol"] == 2e-7
         assert result["data"]["backend"].startswith("lasso")
         assert result["data"]["native_comparison"]["backend"] == "lsprepost"
+
+
+def test_native_tensor_keeps_exact_zeros_and_representable_subnormals(tmp_path):
+    from ls_prepost_mcp.fringe_sampling import _table
+
+    path = tmp_path / "native.csv"
+    path.write_text("state,time,entity_id,stress_x,stress_y,stress_z,stress_xy,stress_yz,stress_zx\n"
+                    "1,0.0E-999,42,-0.0E-999,+0e+999,5e-324,-5E-324,.5,2.\n", encoding="ascii")
+    row, = _table(path, [42], 1, 0.0)
+    assert row.tolist() == [-0.0, 0.0, 5e-324, -5e-324, 0.5, 2.0]
+    assert np.signbit(row[0]) and not np.signbit(row[1])
+
+
+@pytest.mark.parametrize("time, stress", [
+    ("1e-999", "0"), ("0", "-0.1e-999"), ("0", "1e999"), ("0", "NaN"),
+    ("0", "0e+"), ("0", "0_0"), ("\u0660", "0"),
+])
+def test_invalid_native_tensor_numbers_do_not_match_zero(tmp_path, time, stress):
+    from ls_prepost_mcp.fringe_sampling import _table
+
+    path = tmp_path / "native.csv"
+    path.write_text("state,time,entity_id,stress_x,stress_y,stress_z,stress_xy,stress_yz,stress_zx\n"
+                    f"1,{time},42,0,0,0,0,0,{stress}\n", encoding="utf8")
+    with pytest.raises(ValueError, match="native tensor"):
+        _table(path, [42], 1, 0.0)
 
 
 def test_stored_point_changes_values_without_claiming_layer_equivalence(model, tmp_path, monkeypatch):

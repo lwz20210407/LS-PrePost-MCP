@@ -2,13 +2,39 @@
 import hashlib
 from pathlib import Path
 
+from tests.assembly_source_evidence import OPERATIONS, check_assembly_source
+from tests.part_endpoint_evidence import SOURCE_PAIRS, check_endpoint_source
+
 ROOT = Path(__file__).resolve().parents[1]
+QUALITY = "src/ls_prepost_mcp/domain/model/quality.py"
+BEFORE = "d113924c7aa56df6595c6d7d6059c53b69d0958ab4fe48279888cef038f9bd43"
+AFTER = "bda875f4438704deac6f765e3fd28bd9e0612f51376f1ccfa40acc2579f25803"
 
 
 def check_after_d75(path, measured):
-    """Reconstruct the archived caller and its tests. All other modules are unchanged."""
+    """Reconstruct the archived reader and caller. All other modules are unchanged."""
     raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
-    if path == "examples/workflows/solid_keyword_audit.py":
+    if path == OPERATIONS:
+        check_assembly_source(path, measured)
+        return
+    if path in SOURCE_PAIRS:
+        check_endpoint_source(path, measured)
+        return
+    if path == QUALITY:
+        assert measured == BEFORE
+        assert hashlib.sha256(raw).hexdigest() == AFTER
+        detail = (
+            b'            count = int(other.sum())\n'
+            b'            ids = eids[other][:200].tolist()\n'
+            b'            sample = dict(count=count, ids=ids, ids_truncated=count > len(ids))\n'
+            b'            solids["other_degenerate_solids"] = dict(**sample, note="pentahedra/pyramids not graded")\n'
+            b'            excluded.append(dict(keyword="*ELEMENT_SOLID", reason="unsupported solid connectivity", **sample))\n'
+        )
+        prior = (b'            solids["other_degenerate_solids"] = {"count": int(other.sum()), '
+                 b'"note": "pentahedra/pyramids not graded"}\n')
+        assert raw.count(detail) == 1
+        raw = raw.replace(detail, prior)
+    elif path == "examples/workflows/solid_keyword_audit.py":
         # The caller learned to expect the missing-node case after the D75 run.
         assert measured == "b6463294b842de0625f52acc153963d52df55d00afae2e773787fb59868cc222"
         assert hashlib.sha256(raw).hexdigest() == "fa898df6fb250323dc7ebc6d141e4c5469580ccfa7c96f6df18a9c83d1adbea0"

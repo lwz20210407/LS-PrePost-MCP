@@ -1,6 +1,7 @@
 """Bind a single checked reference entity per A05 pick, never a GUI or result index."""
 
 import hashlib
+import json
 import re
 
 from .core.contracts import JobResult, Selector
@@ -41,9 +42,9 @@ def _receipt(jobs, job_id):
             if not (source_kind == "keyword" and entry["path"] == source and isinstance(source, str)
                     and isinstance(digest, str) and re.fullmatch("[a-f0-9]{64}", digest)
                     and result.status == "succeeded" and result.backend == "keyword-engine"
-                    and not result.warnings
-                    and {c.name for c in result.checks if c.status == "passed"} >=
-                    {"input_bytes_unchanged", "requested_properties"}):
+                    and result.stage == "execution" and not result.warnings
+                    and [(c.name, c.status, c.required) for c in result.checks] ==
+                    [("input_bytes_unchanged", "passed", True), ("requested_properties", "passed", True)]):
                 raise ValueError("Macro picks require a successful checked keyword query_entities job")
             model = dict(path=source, sha256=digest)
     except (KeyError, OSError, TypeError, ValueError) as exc:
@@ -74,7 +75,6 @@ def _receipt(jobs, job_id):
 def bind_jobs(service, jobs, parameters):
     """Re-evaluate each recorded selector once against the same immutable input identity."""
     from .domain.model.deck import KeywordDeck
-    from .domain.model.selectors import resolve
 
     if not isinstance(jobs, dict) or not 1 <= len(jobs) <= 100:
         raise ValueError("Expected 1 to 100 named macro pick jobs")
@@ -96,11 +96,32 @@ def bind_jobs(service, jobs, parameters):
     deck = KeywordDeck.load(path)
     if deck.includes or len(deck.files) != 1 or hashlib.sha256(deck.main.original).hexdigest() != model["sha256"]:
         raise ValueError("Macro picks require one unchanged flattened keyword model")
-    for name, selector in selectors.items():
-        if resolve(deck, selector).tolist() != [picks[name]["entity_id"]]:
-            raise ValueError("Macro pick Selector no longer identifies the recorded entity: " + name)
+    _recheck_keyword(deck, selectors, picks, receipts)
     check_model(service, path, model)
     return dict(model=model, picks=picks)
+
+
+def _recheck_keyword(deck, selectors, picks, receipts):
+    from .entity_query import _describe, _keyword_geometry, _keyword_selection, _mark_triangles
+
+    def canonical(rows):
+        return json.dumps(rows, sort_keys=True, allow_nan=False, separators=(",", ":"))
+
+    cache = {}
+    warnings = set()
+    for name, selector in selectors.items():
+        kind = selector.entity_type
+        if kind not in cache:
+            cache[kind] = _keyword_geometry(deck, kind, warnings)
+        node_ids, xyz, tables, parts, definitions, triangles, omitted = cache[kind]
+        selected = _keyword_selection(deck, selector, tables, definitions, omitted, warnings)
+        if selected.tolist() != [picks[name]["entity_id"]]:
+            raise ValueError("Macro pick Selector no longer identifies the recorded entity: " + name)
+        rows = _describe(kind, selected, node_ids, xyz, tables, parts, definitions, warnings)
+        if kind == "shell":
+            _mark_triangles(rows, tables["shell"][0], triangles)
+        if warnings or canonical(rows) != canonical(receipts[name].data["entities"]):
+            raise ValueError("Macro pick keyword geometry or ownership changed: " + name)
 
 
 def verify_domains(binding, macro):

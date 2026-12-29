@@ -1,0 +1,25 @@
+"""Check pre-guard mesh sources without attributing their measurements to the new code."""
+import hashlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OPERATIONS = "src/ls_prepost_mcp/domain/model/operations.py"
+BEFORE = "26ccf7465d197412f73904f5eb0abf7844c7eab00ab8238ebeb1189fd0f7e34f"
+AFTER = "be9cc19552be0cd6976dc130f0eb7ece428b0cbfbb726fd5ec922020ea613f69"
+
+
+def check_assembly_source(path, measured):
+    """Reverse only the extracted mesh guard and its two call sites for the older source check."""
+    raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+    if path == OPERATIONS:
+        assert measured == BEFORE and hashlib.sha256(raw).hexdigest() == AFTER
+        start = raw.index(b"def _require_assembly_mesh(")
+        stop = raw.index(b"def _mesh_op(", start)
+        guard = raw[start:stop]
+        original = guard[guard.index(b"    for block in deck.iter_blocks():"):].rstrip() + b"\n"
+        assert original.count(b"{operation}") == 1
+        raw = raw[:start] + raw[stop:]
+        raw = raw.replace(b'    _require_assembly_mesh(deck, edit["op"])\n', b"")
+        raw = raw.replace(b'    _require_assembly_mesh(deck, "check_model")\n',
+                          original.replace(b"{operation}", b"check_model"))
+    assert hashlib.sha256(raw).hexdigest() == measured, path

@@ -6,6 +6,7 @@ import re
 from itertools import product
 from pathlib import Path
 
+from tests.part_endpoint_evidence import check_endpoint_source
 from tests.save_schema_evidence import assert_save_schema_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -168,7 +169,7 @@ def test_selector_handoff_binds_readers_and_real_stdio_methods():
         if name == "src/ls_prepost_mcp/model_target_tools.py":
             assert_save_schema_extension(ROOT / name, token)
         else:
-            assert digest(ROOT / name) == token
+            check_endpoint_source(name, token)
     same, fresh = _compare_handoffs(latest, observed)
     assert same == renewed and len(history | jobs | preceding | renewed | fresh) == 368
 

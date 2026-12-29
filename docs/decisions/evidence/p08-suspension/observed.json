@@ -1,0 +1,107 @@
+{
+  "checks": [
+    {
+      "artifacts": 0,
+      "deck_exists": false,
+      "edit": {
+        "op": "transform_nodes",
+        "selector": {
+          "entity_type": "node",
+          "predicate": {
+            "kind": "box",
+            "maximum": [
+              0.01,
+              0.01,
+              0.01
+            ],
+            "minimum": [
+              -0.01,
+              -0.01,
+              -0.01
+            ]
+          }
+        },
+        "translate": [
+          0,
+          0,
+          0.25
+        ]
+      },
+      "job": "523b4688b9a04b0d9247dcaac09cd107",
+      "operation": "mesh_ops",
+      "profile": "full",
+      "reason": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at 000_yaris_stat_shock_absorber_loading_01.k:33. Supply a verified, flattened keyword model.",
+      "sha256": "671b2cc950fa217c994a32933e9c5e3531449f6e10035ac782949fffa74391a0",
+      "status": "failed"
+    },
+    {
+      "artifacts": 0,
+      "deck_exists": false,
+      "edit": {
+        "op": "transform_nodes",
+        "selector": {
+          "entity_type": "node",
+          "predicate": {
+            "kind": "box",
+            "maximum": [
+              0.01,
+              0.01,
+              0.01
+            ],
+            "minimum": [
+              -0.01,
+              -0.01,
+              -0.01
+            ]
+          }
+        },
+        "translate": [
+          0,
+          0,
+          0.25
+        ]
+      },
+      "job": "95ee2588c6d84ea0ac5d66e87a1d92a1",
+      "operation": "mesh_ops",
+      "profile": "compact",
+      "reason": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at 000_yaris_stat_shock_absorber_loading_01.k:33. Supply a verified, flattened keyword model.",
+      "sha256": "358a98c89299ac8a1a808853e01b60471992bc0d5a1e80f68464727245ba2422",
+      "status": "failed"
+    }
+  ],
+  "files": {
+    "000_yaris_stat_shock_absorber_loading_01.k": {
+      "blob": "dd1292a6206f22b019116aa0a3ff90ccfdb92e2d",
+      "bytes": 5266,
+      "sha256": "fab4a377b7ead6ba8fb19a3ea7fac41efba6b009d3af9a899bc8f80665b81afd"
+    },
+    "YarisD_V2g_shock_abs_load_01.k": {
+      "blob": "bbc95ab79c349a5b94b05c6241119fa22ca0bc27",
+      "bytes": 62707807,
+      "sha256": "ecef581e9350fc59269bff22d0ecc9225892b33f6713fdfd139ce8f524e60660"
+    },
+    "YarisD_V2g_shock_abs_load_01_nodes.k": {
+      "blob": "a02c4aee2526466a981abb4a48a990c74ec578ee",
+      "bytes": 90893243,
+      "sha256": "fe0502f05152badba09813bb03f76fd5e93305d56028e832715fb74d70a6a238"
+    },
+    "fixed_ground.k": {
+      "blob": "fd31475f6b166624752653b1b68c0b2c29672c8a",
+      "bytes": 127988,
+      "sha256": "b1e753c55d803b32da30c36774d8b9892cd09156c50d0f888652ca39e4091926"
+    },
+    "implicit_control_cards_R9.k": {
+      "blob": "81a34b34cd0aeebf4cc6c38981f835dff210b480",
+      "bytes": 3337,
+      "sha256": "bc5747bbe2dcb1eb2160db2a45ad5bdde7dbc94eaf9af7943945ed2af6c5c812"
+    }
+  },
+  "head": "3b497c6068c2c70b976ac9592892546dedab384b",
+  "snapshot": "3e04c8da4e7e6fe5f10268387ee2007a600004e847fa8d65664a8868dc4dacf1",
+  "source_tree": "c0249e961f191439a0828f3024805efe10c9c88a",
+  "transform_lines": [
+    33,
+    40
+  ],
+  "tree": "b24aa2a8a5b1b4373bc6ec1ecfc644e084ff6417"
+}

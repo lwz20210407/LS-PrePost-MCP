@@ -203,6 +203,38 @@ def test_external_validation_replays_both_profiles_and_keeps_prior_rankings():
             assert receipts["count"] == count and re.fullmatch("[a-f0-9]{64}", receipts["sha256"])
 
 
+def selection_capture():
+    path = EVIDENCE / "a10-external-selection/evidence.json"
+    assert sha(path) == "bfb38dc6b1deb4972e2e7af502331bac0274b28930a6c036e5588074926b92f5"
+    assert not re.search(rb'(?i)pythonwoking|appdata|[a-z]:[\/]|local://|private.json|"snippet"|"text"', path.read_bytes())
+    return read(path)
+
+
+def test_external_selection_replay_keeps_all_response_hashes_on_both_profiles():
+    old, new = validation_capture(), selection_capture()
+    assert new["schema"] == 3 and new["previous_lf"] == sha(EVIDENCE / "a10-external-validation/evidence.json")
+    assert new["changed_target"] is None and new["ranking_changed"] is False
+    assert new["snapshot"] == "3e04c8da4e7e6fe5f10268387ee2007a600004e847fa8d65664a8868dc4dacf1"
+    assert new["source_files"] == 1407 and new["files"] == 130
+    for key in ("task", "status", "verification", "native", "solver", "accepted", "independent_evaluation",
+                "inputs", "products", "origin_lf", "docs", "plan_sha256", "groups", "controls", "source_lf",
+                "probes", "broader", "preceding", "same_diagnostic_rows", "files"):
+        assert new[key] == old[key], key
+    for key in ("importer", "verifier", "index_sha256", "inventory_sha256"):
+        assert re.fullmatch("[a-f0-9]{64}", new[key]) and new[key] != old[key]
+    compared = new["raw_comparisons"]
+    assert compared == old["raw_comparisons"]
+    assert len(compared) == len({row["sha256"] for row in compared.values()}) == 4
+    for batch_name, count, rows in (("calls01", 48, 67), ("calls02", 2, 24)):
+        report = new["reports"][batch_name]
+        prior = old["reports"][batch_name]
+        assert report["calls"] == count and report["rows_checked"] == rows
+        assert report == dict(prior, producer=report["producer"]) and report["producer"] != prior["producer"]
+        for profile in ("full", "compact"):
+            receipts = compared[batch_name + "-" + profile]
+            assert receipts["count"] == count and re.fullmatch("[a-f0-9]{64}", receipts["sha256"])
+
+
 def check_source_versions(old, prior):
     new = current_capture()
     public = EVIDENCE / "a10-api-identifiers/evidence.json"
@@ -224,8 +256,21 @@ def check_source_versions(old, prior):
     assert current.keys() == sources.keys() and latest["products"] == len(current)
     affected = {p for p, checksum in current.items() if checksum != sources[p]}
     assert affected == {"src/ls_prepost_mcp/automation/recipes.py", "src/ls_prepost_mcp/domain/model/persist.py"}
+    selection = selection_capture()
+    selected = EVIDENCE / "a10-selection-validation/evidence.json"
+    assert sha(selected) == selection["public_lf"]
+    rebuilt = read(selected)
+    assert selection["head"] == rebuilt["actual_git_revision"] == "3b497c6068c2c70b976ac9592892546dedab384b"
+    updated = {r["path"]: r["sha256_lf"] for r in rebuilt["product_source_identity"]}
+    assert updated.keys() == current.keys() and selection["products"] == len(updated)
+    operation = "src/ls_prepost_mcp/domain/model/operations.py"
+    assert [name for name, checksum in current.items() if updated[name] != checksum] == [operation]
+    archived = subprocess.check_output(
+        ["git", "--no-optional-locks", "show", latest["head"] + ":" + operation], cwd=ROOT, timeout=30,
+    )
+    assert hashlib.sha256(archived.replace(b"\r\n", b"\n")).hexdigest() == current[operation]
     for name, checksum in sources.items():
-        assert sha(ROOT / name) == current[name], name
+        assert sha(ROOT / name) == updated[name], name
         if name in affected:
             original = subprocess.check_output(
                 ["git", "--no-optional-locks", "show", new["head"] + ":" + name], cwd=ROOT, timeout=30,

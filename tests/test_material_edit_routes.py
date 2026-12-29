@@ -12,6 +12,7 @@ from examples.workflows import material_bindings
 from ls_prepost_mcp import model_recipes
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.service import Service
+from tests.assembly_source_evidence import check_assembly_source
 from tests.material_contract_history import (
     HERE,
     ROOT,
@@ -50,7 +51,8 @@ def test_source_and_profile_receipts_cover_the_same_host_transaction(load, count
     assert len(sources) == 38 and len(old_sources) == 26
     active = save_output_route()["sources_lf"]
     assert active.keys() == sources.keys()
-    assert active == {p: digest(ROOT / p) for p in active}
+    for path, measured in active.items():
+        check_assembly_source(path, measured)
     assert len(data["changed"]) == changed_count
     assert data["changed"] == sorted(k for k, v in old_sources.items() if v != sources[k])
     recipes, types, provider, identity = model_recipes.load_registry()
@@ -58,7 +60,8 @@ def test_source_and_profile_receipts_cover_the_same_host_transaction(load, count
     assert len(identity) == 25 and identity.keys() == data["recipe_sources"].keys()
     for name, info in identity.items():
         path = info["locator"].removeprefix("repo://")
-        assert active[path] == info["sha256_lf"]
+        check_assembly_source(path, active[path])
+        assert digest(ROOT / path) == info["sha256_lf"]
         assert sources[path] == data["recipe_sources"][name]["sha256_lf"]
     pins = {}
     params = dict(material_bindings.parameters("mm-t-s"))
@@ -110,6 +113,30 @@ def test_source_and_profile_receipts_cover_the_same_host_transaction(load, count
         assert row["discovered"] == row["rejected"] == 9
 
 
+def mesh_guard_replay():
+    path = HERE / "assembly-guard.json"
+    assert digest(path) == "b491cc3d955557ef5f9ca00e877be4e2cfe2df4f0c8b5ee2776b2c0f4934b0f2"
+    current = json.loads(path.read_bytes())
+    assert current["previous"] == save_output_route()["head"]
+    assert current["pin"] == dict(
+        head="3b497c6068c2c70b976ac9592892546dedab384b", tree="b24aa2a8a5b1b4373bc6ec1ecfc644e084ff6417",
+        snapshot="3e04c8da4e7e6fe5f10268387ee2007a600004e847fa8d65664a8868dc4dacf1",
+        count=1407, name="cont27-captureD80",
+    )
+    assert current["unchanged"] and not current["native"] and not current["solver"]
+    assert current["runs"]["full"]["bindings"] == current["runs"]["compact"]["bindings"]
+    ids = set()
+    for run in current["runs"].values():
+        assert len(run["rows"]) == 9
+        for item in run["rows"]:
+            assert all(re.fullmatch("[a-f0-9]{64}", item[field])
+                       for field in ("request", "response", "old_request", "old_response", "input", "output"))
+            assert all(re.fullmatch(re.escape(item["key"]) + "@[a-f0-9]{64}", item[k]) for k in ("stale", "reference"))
+            ids.update((item["job"], item["prior_job"]))
+    assert len(ids) == 36
+    return current
+
+
 def test_material_output_diff_only_removes_unrequested_dimensional_values(tmp_path):
     pytest.importorskip("ansys.dyna.core")
     data = save_output_route()
@@ -120,11 +147,25 @@ def test_material_output_diff_only_removes_unrequested_dimensional_values(tmp_pa
     pairs = [g for g in data["comparison"] if g["task"] == "p03"]
     previous = [g for g in prior["comparison"] if g["task"] == "p03"]
     assert [g["profile"] for g in pairs] == ["full", "compact"]
+    current = mesh_guard_replay()
+    for profile, group in zip(("full", "compact"), pairs, strict=True):
+        jobs = group["jobs"]
+        replayed = current["runs"][profile]["rows"]
+        assert len(replayed) == len(jobs) == 9
+        for fresh, archived in zip(replayed, jobs, strict=True):
+            assert fresh["prior_job"] == archived["job"] and fresh["job"] != archived["job"]
+            assert fresh["input"] == archived["input"] and fresh["output"] == archived["output"]["impact.k"]
+            assert fresh["stale"] == archived["reference"] != fresh["reference"]
     line = b"     350.0     275.0      0.36     0.022     1e+17"
     for i, (key, values) in enumerate(material_bindings.parameters("mm-t-s")):
         record = pairs[0]["jobs"][i]
         assert record["reference"].split("@")[0] == key and record["input"] == sha(source.read_bytes())
-        result = service.run_recipe(record["reference"], values, str(source))
+        full = current["runs"]["full"]["rows"][i]
+        compact = current["runs"]["compact"]["rows"][i]
+        assert full["reference"] == compact["reference"] and full["key"] == compact["key"] == key
+        with pytest.raises(ValueError, match="Host model recipe reference is stale"):
+            service.run_recipe(record["reference"], values, str(source))
+        result = service.run_recipe(full["reference"], values, str(source))
         assert result["status"] == "succeeded" and sha(source.read_bytes()) == record["input"]
         source = Path(result["data"]["main"])
         raw = source.read_bytes()

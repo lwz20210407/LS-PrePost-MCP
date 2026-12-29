@@ -44,13 +44,22 @@ def maximum(values):
     return float(valid.max()) if valid.size else None
 
 
+def _absolute_ratio(numerator, denominator, valid, out):
+    # Preserve representable subnormals. Reject only actual loss of a nonzero
+    # measurement to zero, which would incorrectly pass a zero screening limit.
+    with np.errstate(under="ignore"):
+        np.divide(np.abs(numerator), np.abs(denominator), out=out, where=valid)
+    if np.any(valid & (numerator != 0) & (out == 0)):
+        raise EnergyBalanceError("Derived energy ratio underflows float64")
+
+
 def _ratio(numerator, denominator, floor):
     peak = maximum(np.abs(denominator))
     valid = np.isfinite(numerator) & np.isfinite(denominator) & (np.abs(denominator) > 0)
     if peak is not None:
         valid &= np.abs(denominator) >= floor * peak
     out = np.full(len(denominator), np.nan)
-    np.divide(np.abs(numerator), np.abs(denominator), out=out, where=valid)
+    _absolute_ratio(numerator, denominator, valid, out)
     return out, {"defined_samples": int(valid.sum()), "undefined_samples": int((~valid).sum())}
 
 
@@ -131,7 +140,7 @@ def _calculate(energies, parts, units, limits, ratio_floor, relative_floor):
         denominator = np.maximum(np.abs(expected), np.max(np.abs(te)))
         reference = max(float(np.max(np.abs(te))), float(np.max(np.abs(expected))))
         valid = (denominator > 0) & (denominator >= relative_floor * reference)
-        np.divide(np.abs(residual), denominator, out=relative, where=valid)
+        _absolute_ratio(residual, denominator, valid, relative)
     checks = {}
     for key, limit in limits.items():
         metric = relative if key == "energy_balance" else ratios[key]

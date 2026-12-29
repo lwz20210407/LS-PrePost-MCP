@@ -543,7 +543,11 @@ def check_quality(deck: KeywordDeck, thresholds: dict | None = None, coincident_
             if insufficient.any():
                 report["errors"].append(dict(kind="insufficient_solid_nodes", count=int(insufficient.sum()),
                                              ids=eids[insufficient][:200].tolist()))
-            solids["other_degenerate_solids"] = {"count": int(other.sum()), "note": "pentahedra/pyramids not graded"}
+            count = int(other.sum())
+            ids = eids[other][:200].tolist()
+            sample = dict(count=count, ids=ids, ids_truncated=count > len(ids))
+            solids["other_degenerate_solids"] = dict(**sample, note="pentahedra/pyramids not graded")
+            excluded.append(dict(keyword="*ELEMENT_SOLID", reason="unsupported solid connectivity", **sample))
         report["solids"] = solids
     eids, conn = read_cells("shells", "*ELEMENT_SHELL", 4)
     # Only the optional fourth corner may use zero for a padded triangle.

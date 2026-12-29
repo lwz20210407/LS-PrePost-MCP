@@ -1,8 +1,10 @@
 """Check retained receipts from five LS-PrePost versions against both the Q12 baseline and scoped implementation."""
 
+import hashlib
 import json
+import subprocess
 
-from tests.energy_reader_evidence import assert_native_energy_reader
+from tests.energy_reader_evidence import NUMERIC_MODULES, assert_native_energy_reader, verify_d77
 from tests.test_native_energy_baseline import EVIDENCE, EXTRA, ROOT, digest
 
 EXTENDED = EVIDENCE / "observations.json"
@@ -184,13 +186,7 @@ def test_q12_jobs_bind_current_code_and_all_known_owners():
         "energy_tools.py", "domain/results/energy.py", "domain/results/energy_readers.py",
     }
     _assert_five_version_replay(path, measured, recent, ids)
-    live = modules
-    for name, checksum in live.items():
-        actual = ROOT / "src/ls_prepost_mcp" / name
-        if name == "domain/results/energy_readers.py":
-            assert_native_energy_reader(actual, checksum, recent, "binout")
-        else:
-            assert digest(actual) == checksum, name
+    _assert_binout_sources_and_replay(recent)
     runs = replay["runs"]
     assert len(runs) == 4 and sum(r["native"]["jobs"][0]["samples"] for r in runs) == 105524
     assert sum(r["series"]["part_rows"] for r in runs) == 16576
@@ -211,6 +207,36 @@ def test_q12_jobs_bind_current_code_and_all_known_owners():
     assert set(bolt["sha256"]) == {"binout0000", "binout0004", "binout0005", "binout0007"}
     assert bolt["requested_file"] == "binout0004" and set(bolt["shard_owners"].values()) == {"binout0000"}
     assert set(DATA["sources"]["heart"]["sha256"]) == {"binout"}
+
+
+def _assert_binout_sources_and_replay(recent):
+    """Bind all native measurements to D72. D77 reuses these raw files offline only."""
+    modules = recent["modules_sha256_lf"]
+    assert set(NUMERIC_MODULES) == {"domain/results/energy.py", "domain/results/energy_readers.py"}
+    for name, checksum in modules.items():
+        actual = ROOT / "src/ls_prepost_mcp" / name
+        ref = recent["head"] + ":" + actual.relative_to(ROOT).as_posix()
+        original = subprocess.check_output(["git", "cat-file", "blob", ref], cwd=ROOT, timeout=30)
+        assert hashlib.sha256(original).hexdigest() == checksum, name
+        if name == "domain/results/energy_readers.py":
+            assert_native_energy_reader(actual, checksum, recent, "binout")
+        # The shared reader check also pins both numerical modules to their D77 blobs.
+        expected = NUMERIC_MODULES.get(name, checksum)
+        assert (expected != checksum) == (name in NUMERIC_MODULES)
+        assert digest(actual) == expected, name
+
+    directory = ROOT / "docs/decisions/evidence/q12-review-round5"
+    path = directory / "binout-offline-d77.json"
+    assert digest(path) == "ff08b1d07fb72151b1efe1c744832b605072437a64ece4f51544c662f9cc8a43"
+    replay = json.loads(path.read_bytes())
+    verify_d77(replay["source"])
+    assert replay["source"]["count"] == 1390
+    assert replay["archive"] == recent["head"] and replay["native_executed"] is False
+    assert replay["driver_sha256"] == "b3e8e713ba256fd89040e8f0e4a73f92bf804d3cfa4ff629d12dcf2c0cb9f0ee"
+    # assert_native_energy_reader binds every D75 row to its D72 parent, child,
+    # program, commands and both CSVs. Require the exact same 20 distinct rows.
+    prior = json.loads((directory / "offline-d75.json").read_bytes())
+    assert replay["runs"] == {"binout": prior["runs"]["binout"]}
 
 
 def _assert_five_version_replay(path, previous, current, ids):

@@ -598,8 +598,17 @@ def _transform_options(edit: dict) -> None:
             raise FieldError(f"Unknown {name} fields: {sorted(unknown)}")
 
 
+def _require_assembly_mesh(deck: KeywordDeck, operation: str) -> None:
+    """An included template's local IDs and coordinates cannot identify an assembly instance."""
+    for block in deck.iter_blocks():
+        if block.name in ("*INCLUDE_TRANSFORM", "*INCLUDE_AUTO_OFFSET"):
+            raise ValueError(f"{operation} cannot apply {block.name} instance offsets or coordinate transforms "
+                             f"at {block.file.path}:{block.line_number}. Supply a verified, flattened keyword model.")
+
+
 def _mesh_op(deck: KeywordDeck, edit: dict) -> dict:
     """P08 operations; each returns its own summary (changes are recorded by the deck)."""
+    _require_assembly_mesh(deck, edit["op"])
     op = edit["op"]
     if op in ("detach_shells", "smooth_shells"):
         from . import shell_patch
@@ -845,10 +854,7 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
     geometry_options = contact_report.options(contact_geometry, include_mesh)
     validated_tol = quality.validate_coincident_tolerance(coincident_tol)
     deck = KeywordDeck.load(path, include_paths)
-    for block in deck.iter_blocks():
-        if block.name in ("*INCLUDE_TRANSFORM", "*INCLUDE_AUTO_OFFSET"):
-            raise ValueError(f"check_model cannot apply {block.name} instance offsets or coordinate transforms "
-                             f"at {block.file.path}:{block.line_number}. Supply a verified, flattened keyword model.")
+    _require_assembly_mesh(deck, "check_model")
     errors = [{"kind": "include", "message": w} for w in deck.warnings
               if w.startswith(("Missing include", "Include cycle"))]
     errors += [{"kind": "parameter", "name": r.definition.name, "message": r.definition.error,
