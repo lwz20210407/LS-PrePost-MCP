@@ -8,9 +8,9 @@
 |---|---:|---:|---:|---:|---:|---:|
 | M1 | 29 | 16 | 11 | 2 | 0 | 27/29（93.1%） |
 | M2 | 37 | 9 | 23 | 5 | 0 | 32/37（86.5%） |
-| M3 | 47 | 0 | 33 | 12 | 2 | 33/47（70.2%） |
+| M3 | 47 | 0 | 35 | 10 | 2 | 35/47（74.5%） |
 | M4 | 8 | 0 | 7 | 1 | 0 | 7/8（87.5%） |
-| 整体 | 121 | 25 | 74 | 20 | 2 | 99/121（81.8%） |
+| 整体 | 121 | 25 | 76 | 18 | 2 | 101/121（83.5%） |
 
 ## 独立评审与开发自测
 
@@ -161,7 +161,7 @@
 | Q06.1 | GLSTAT、MATSUM、RCFORC、SECFORC、NODOUT、ELOUT、SLEOUT、NODFOR、SPCFORC、RBDOUT、NCFORC、DEFORC 各一个用例 | [证据齐备](../q06-database-index/report.md) | 十二库逐一核对原件和用户请求。十库有 4.14 原生结果作对照，NODFOR 和 RBDOUT 使用蜂窝压溃原始 ASCII，在两种 MCP 配置下逐值核验。 |
 | Q06.2 | 按名称指定分量（不用 UI 编号）；返回单位与原始列名 | [证据齐备](../../../../tests/test_results_target_tools.py) | 按分量名请求并逐项核验原始列名、声明单位、实体编号和导出表头。 |
 | Q06.3 | MPP 分片 binout 合并后与单机结果一致（corpus:mpp_binout） | [部分证据](../q06-profile-binout/report.md) | 已核验公开四分片读取，仍缺 corpus:mpp_binout 同工况单机求解原件供等价比对。 |
-| Q06.4 | LSPP 与 LASSO 结果一致（容差内） | [部分证据](../q06-native-binout-refresh/recheck-56.md) | 五版核对 193 条曲线的 155,245 个样点。51 个请求通过，4.10.11 至 4.13 的部分 RCFORC、ELOUT、SPCFORC 请求仍因 ID 类型无法核实而拒绝。 |
+| Q06.4 | LSPP 与 LASSO 结果一致（容差内） | [部分证据](../q06-native-binout-refresh/recheck-56.md) | 五版核对 193 条曲线的 155,245 个样点。[D84 复读](../q06-native-binout-refresh/numbers-d84.md)保留 51 份成功与 24 份 ID 类型无法核实的拒绝，后者涉及 4.10.11 至 4.13 的 RCFORC、ELOUT、SPCFORC。 |
 
 ### Q07 曲线运算
 
@@ -261,8 +261,8 @@
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
 | P06.1 | AUTOMATIC_SURFACE_TO_SURFACE、AUTOMATIC_SINGLE_SURFACE、ERODING_SURFACE_TO_SURFACE、TIED_SURFACE_TO_SURFACE_OFFSET、AUTOMATIC_NODES_TO_SURFACE 各一个配方 | [证据齐备](../a08-contact-keyword-discovery/replay-d68.json) | 两入口各执行 57 次请求。五类接触配方输出与五版原生历史输入逐字节一致，仍按候选配方范围使用。 |
-| P06.2 | 主从面可用 Part / Part 集 / Segment 集指定，引用检查通过 | [部分证据](../p06-contact-creation/report.md) | 双入口各 33 种有效组合和 16 种拒绝已复测。保留混合面原生读回，独立引用检查入口的适用范围仍待核实。 |
-| P06.3 | 原生 Contact Check 报告初始穿透：节点 ID、穿透量；人为制造穿透的语料能被检出，无穿透语料报告 0 | [部分证据](../p06-flared-punch/report.md) | 五版第二套几何独立实测，间隙为零穿透，重叠时核对正反向共 18 个节点和深度。稠密向量及主机几何边界仍在复核。 |
+| P06.2 | 主从面可用 Part / Part 集 / Segment 集指定，引用检查通过 | [证据齐备](../p06-contact-creation/checks-d83.md) | 两入口分别核对全部 33 份有效模型和 62 份主面或从面引用失效的反例。两种检查逐项核对字段、类型、编号，重测单面接触的 SSID。 |
+| P06.3 | 原生 Contact Check 报告初始穿透：节点 ID、穿透量；人为制造穿透的语料能被检出，无穿透语料报告 0 | [证据齐备](../p06-contact-creation/checks-d83.md) | 五版原生分别复核稠密重叠模型的 265 个节点编号、方向及深度，分离后均为零。完整向量与主机预览分列，保留原生与几何深度差。 |
 | P06.4 | 不自动修复；修复动作需显式调用并保留修复前副本 | [证据齐备](../p06-bidirectional-replay/report.md) | 修复版五版两入口共 30 个原生作业。检查不修改模型，显式平移后原件和 before.k 摘要相同，after.k 单独交付。另见[反向穿透及拒绝对照](../p06-contact-review/report.md)。 |
 
 ### P08 网格编辑
