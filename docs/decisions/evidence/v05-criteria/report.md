@@ -105,7 +105,7 @@
 
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
-| A10.1 | 可检索命令手册、Scripting API、关键字字段、用户指南章节、配方、KNOWN_ISSUES 六类 | [证据齐备](../a10-external-coverage/report.md) | [第六轮复核](../v05-review-round6/report.md)后重验外置索引。两种入口均命中六类来源，逐条核对定位。20 个定向探针各有 19 个在前三命中，get_data 的目标页排第七。 |
+| A10.1 | 可检索命令手册、Scripting API、关键字字段、用户指南章节、配方、KNOWN_ISSUES 六类 | [证据齐备](../a10-external-coverage/report.md) | [第六轮复核](../v05-review-round6/report.md)后重验外置索引。两种入口均命中六类来源，逐条核对定位。早期 20 个定向探针有 19 个在前三命中，get_data 的目标页排第七。[当前外部索引](../a10-external-material/evidence.json)恢复 25 个公开接口示例后，两种入口均逐项核对 20 个目标，全部进入前三。保留早期未命中，外部探针与公开题库分开统计。 |
 | A10.2 | 每条结果带来源、版本、证据等级（文档记载 / 有源码实例 / 本机验证） | [证据齐备](../a10-reference-review/report.md) | 逐条核对 264 条结果，区分命令目录、源码示例与本机验证。内容摘要只标识文本。 |
 | A10.3 | 私有资料索引放在仓库外，由环境变量指定路径 | [证据齐备](../a10-reference-review/report.md) | 用 LSPP_KNOWLEDGE_INDEX 指定仓外 SQLite，未授权默认隐藏私有条目。移入仓库的私有索引在读取时拒绝。 |
 | A10.4 | 20 条典型查询的命中率评测（前 3 条结果含正确答案的比例）记录在案 | [证据齐备](../a10-material-visibility/summary.md) | 相同历史 20 题在公开库前三命中 18 题，属于已用于调试的题集。补回六个脚本调用示例后，[逐条复核](../../../../tests/test_a10_material_visibility.py)四组 98 题。相对[前次完整重放](../a10-segment-validation/summary.md)，结果顺序与命中情况不变。保留 264 处分值变化，另核对示例和已知问题的来源变化。 |
