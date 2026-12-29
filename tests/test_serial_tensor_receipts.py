@@ -6,6 +6,7 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
+from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
@@ -363,7 +364,11 @@ def test_d65_jobs_preserve_all_tensor_rows_and_refuse_nonunique_assignments():
     pins = active["source_identity"]
     assert pins.keys() == old["source_identity"].keys() | {previous.relative_to(ROOT).as_posix(), "src/ls_prepost_mcp/result_selector.py"}
     for name, token in pins.items():
-        assert digest(ROOT / name) == token, name
+        if name == "src/ls_prepost_mcp/compact_server.py":
+            # The compact extract_field driver uses direct dispatch.
+            assert_compact_direct_extension(ROOT / name, token)
+        else:
+            assert digest(ROOT / name) == token, name
     assert command["components"] == prior_script["components"]
     assert command["modules_sha256_lf"].keys() == prior_script["modules_sha256_lf"].keys()
     for name, token in command["modules_sha256_lf"].items():

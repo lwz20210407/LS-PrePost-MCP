@@ -5,6 +5,7 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.server_policy_evidence import assert_server_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -62,7 +63,11 @@ def test_thor_author_curves_have_consecutive_plot_save_commands():
         "src/ls_prepost_mcp/service.py",
     }
     for name, token in current["modules"].items():
-        assert digest(ROOT / name) == token, name
+        if name == "src/ls_prepost_mcp/compact_server.py":
+            # The two-profile capture used direct extract_database calls.
+            assert_compact_direct_extension(ROOT / name, token)
+        else:
+            assert digest(ROOT / name) == token, name
     captures = []
     for row, prior, latest in zip(observed["curves"], earlier["curves"], current["curves"], strict=True):
         assert latest == dict(row, profiles=latest["profiles"])

@@ -7,6 +7,7 @@ import subprocess
 from itertools import product
 from pathlib import Path
 
+from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.nonfield_reader_evidence import assert_nonfield_module
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
@@ -128,6 +129,9 @@ def test_current_server_and_reader_match_all_registered_native_samples():
         if file == "src/ls_prepost_mcp/server.py":
             # Canonical extract_database avoids the legacy parser.
             assert_server_extension(ROOT / file, token)
+        elif file == "src/ls_prepost_mcp/compact_server.py":
+            # registered_readback sends both extract_database and run_script directly.
+            assert_compact_direct_extension(ROOT / file, token)
         else:
             assert checksum(ROOT / file) == token, file
     assert_nonfield_module(ROOT / "src/ls_prepost_mcp/domain/results/lasso_backend.py", current["reader_sha256_lf"])

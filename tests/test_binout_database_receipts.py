@@ -7,6 +7,7 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
+from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.nonfield_reader_evidence import assert_nonfield_module
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
@@ -169,6 +170,9 @@ def test_binary_current_host_routing_and_native_owners_are_bound():
         if path == "src/ls_prepost_mcp/server.py":
             # Canonical extract_database avoids the legacy parser.
             assert_server_extension(ROOT / path, expected)
+        elif path == "src/ls_prepost_mcp/compact_server.py":
+            # The database clients requested direct execution.
+            assert_compact_direct_extension(ROOT / path, expected)
         else:
             assert_nonfield_module(ROOT / path, expected)
     for path, expected in ACTIVE["modules_sha256_lf"].items():

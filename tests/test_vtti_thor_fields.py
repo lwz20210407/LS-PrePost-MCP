@@ -6,6 +6,7 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.server_policy_evidence import assert_server_extension
 
 BASE = Path(__file__).resolve().parents[1]
@@ -95,7 +96,11 @@ def test_thor_original_family_and_code():
         assert fresh[field] == replay[field]
     assert fresh["modules"].keys() == current.keys()
     for rel, token in fresh["modules"].items():
-        assert sha(BASE / rel) == token, rel
+        if rel == "src/ls_prepost_mcp/compact_server.py":
+            # The compact field and history requests used direct dispatch.
+            assert_compact_direct_extension(BASE / rel, token)
+        else:
+            assert sha(BASE / rel) == token, rel
     assert len(fresh["collections"]) == 4 and fresh["jobs"].keys() == replay["jobs"].keys()
     assert [v["cases"] for v in fresh["collections"]] == [v["cases"] for v in replay["collections"]]
     assert fresh["max_rss"] == max(c["peak"] for c in fresh["jobs"].values()) < 12 * 1024**3

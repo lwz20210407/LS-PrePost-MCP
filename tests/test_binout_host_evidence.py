@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 
+from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.nonfield_reader_evidence import AFTER, CURRENT, READER, assert_nonfield_reader
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,7 +36,11 @@ def test_database_host_calls_cover_the_verified_samples_and_preserve_native_refu
     assert_nonfield_reader(ROOT / READER, before[READER])
     assert after[READER] == CURRENT
     for file, token in after.items():
-        assert digest(ROOT / file) == token, file
+        if file == "src/ls_prepost_mcp/compact_server.py":
+            # The host client called extract_database directly.
+            assert_compact_direct_extension(ROOT / file, token)
+        else:
+            assert digest(ROOT / file) == token, file
 
     expected, archived, native = {}, set(), {}
     for i, group in enumerate(old["runs"]):

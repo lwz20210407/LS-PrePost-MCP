@@ -5,6 +5,7 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.server_policy_evidence import assert_server_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -106,7 +107,11 @@ def test_honeycomb_current_stdio_routing_keeps_every_real_row_and_column():
         "src/ls_prepost_mcp/server.py", "src/ls_prepost_mcp/service.py",
     }
     for name, token in active.items():
-        assert digest(ROOT / name) == token["sha256_lf"]
+        if name == "src/ls_prepost_mcp/compact_server.py":
+            # test_ascii_force_motion_stdio requests direct execution.
+            assert_compact_direct_extension(ROOT / name, token["sha256_lf"])
+        else:
+            assert digest(ROOT / name) == token["sha256_lf"]
     assert fresh["profiles"].keys() == measured["profiles"].keys()
     for profile, results in fresh["profiles"].items():
         for row, previous in zip(results, measured["profiles"][profile], strict=True):
