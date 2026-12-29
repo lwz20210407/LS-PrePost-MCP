@@ -56,10 +56,17 @@ def test_release_file_bindings_are_portable_without_git():
     from tools.refresh_knowledge_evidence import PRODUCT_PATHS
 
     assert sha(RAW) == "454243dd8f66b9d2b1227152fd6c058b80ecce1f9b89f9cade5bdd1614c0ef82"
-    assert len(PRODUCT_PATHS) == len(DATA["product"]) == 15 and set(PRODUCT_PATHS) == DATA["product"].keys()
+    # The archived review predates the extra inputs for attributed search.
+    # Bind each review to its own exact inventory, including both cardinalities.
+    frozen = set(DATA["product"])
+    assert len(frozen) == 15
+    current = json.loads((BASE / "a10-attributed-search/evidence.json").read_bytes())
+    active = current["product_source_identity"]
+    assert len(active) == len(PRODUCT_PATHS) == 33
+    assert frozen < set(PRODUCT_PATHS) == {entry["path"] for entry in active}
     archive = json.loads((BASE / "a10-contact-endpoints-refresh/evidence.json").read_bytes())
     products = archive["product_source_identity"]
-    assert len(products) == 15 and {v["path"] for v in products} == set(PRODUCT_PATHS)
+    assert len(products) == 15 and {v["path"] for v in products} == frozen
     raw_tree = lf(BASE / "a10-frozen-source-review/tree.json")
     assert sha(raw_tree) == "d96e12cacdadc72784d7f3cd0d2ae7ae4372014aa47c890c04da0a75800ebfac"
     tree = json.loads(raw_tree)

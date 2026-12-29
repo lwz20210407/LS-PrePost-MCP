@@ -63,3 +63,30 @@ def test_failed_macro_diagnostic_points_to_original_source_and_keeps_compiled_li
     assert result["status"] == "failed"
     assert result["data"]["diagnostics"] == [
         dict(line=7, compiled_line=3, message="Invalid command invalid_test!")]
+
+
+@pytest.mark.parametrize("token", ["&id", "&{id}", "&id(n)", "&{id}(n)"])
+@pytest.mark.parametrize("value", [1, 103, 2_000_000_000])
+def test_history_node_zero_suffix_is_a_selector_in_its_exact_slot(token, value):
+    source = PREFIX + f"  GenSelect\tnode add node {token}/0  \n*macro end"
+    commands, _, _ = compile_macro(source, {"id": value}, "inspect")
+    assert commands.rstrip().endswith(f"node {value}/0")
+
+
+@pytest.mark.parametrize("command", [
+    "translate &id/0 0 0", "translate &{id}/0", "translate &id / 0", "translate &id/ 2",
+    "genselect node add node &id/1", "genselect node add node &id/00", "genselect node add node &id/0.0",
+    "genselect node add node &id/0+1", "genselect node add node &id/0/2", "genselect node add node &id/0 x",
+    "genselect node add node &id /0", "genselect node add node N&id/0", "genselect node add node &id/0;exit",
+    "genselect node add node &id(e)/0", "genselect node add node &id(p)/0", "genselect node add &id/0",
+    "genselect node delete node &id/0", "other genselect node add node &id/0",
+])
+def test_zero_suffix_cannot_bypass_arithmetic_or_command_checks(command):
+    with pytest.raises(ValueError, match=r"^line 5:"):
+        compile_macro(PREFIX + command + "\n*macro end", {"id": 5}, "inspect")
+
+
+@pytest.mark.parametrize("value", [0, -1, 2_000_000_001, 1.5, "42"])
+def test_history_node_requires_a_positive_bounded_integer(value):
+    with pytest.raises(ValueError, match=r"^line 5:"):
+        compile_macro(PREFIX + "genselect node add node &id/0\n*macro end", {"id": value}, "inspect")

@@ -1,5 +1,6 @@
 """Q01/Q12: an explicitly translated input cannot be counted as a raw read."""
 
+import copy
 import hashlib
 import json
 import re
@@ -20,8 +21,7 @@ def fingerprint(path):
 def test_four_original_inputs_and_three_recorded_reader_failures():
     assert fingerprint(FILE) == "813445244ef2ac9fb67293e8fe5147ef10af8007fa20601a1b6ef0a1492104a5"
     assert PROOF["source_tree"] == "d79cd1fe43df0ba4736f17b8be7116bbb7b3a56c"
-    for name, expected in PROOF["client_sha256_lf"].items():
-        assert fingerprint(ROOT / name) == expected
+    verify_replay()
     assert PROOF["source"]["commit"] == COMMIT
     files = PROOF["source"]["files"]
     assert {entry["path"]: (entry["size"], entry["sha256"]) for entry in files} == INPUTS
@@ -76,3 +76,51 @@ def test_separate_legacy_copy_and_both_profile_outputs():
         csvs.append([entry["csv"] for entry in [stress, strain, *traces]])
         jobs.extend(x["job"] for x in [inventory, stress, strain, *copy["histories"]])
     assert len(set(jobs)) == len(jobs) == 14 and csvs[0] == csvs[1] and len(set(csvs[0])) == 14
+
+
+def verify_replay():
+    receipt = FILE.with_name("replay-d68h.json")
+    assert fingerprint(receipt) == "24090719fe194d5bae5f78d63abaf54920639efbaa78701b129f04eb7d95e0ab"
+    capture = json.loads(receipt.read_bytes())
+    assert capture["source"] == dict(
+        head="e0cb46c88c839e621364477f8b9eef80d9029c89", tree="5d2fcac2b43c9e8c53d92c6b1d39341bcbc80b2b",
+        snapshot="5b1225072ca087a3955dbb2a700672c8b82e8b433c427821a982849d14ca6e5c", count=1338,
+    )
+    assert capture["historical_sha256_lf"] == fingerprint(FILE)
+    previous = PROOF["client_sha256_lf"]
+    assert capture["clients"].keys() == previous.keys()
+    assert {Path(k).name for k, v in capture["clients"].items() if previous[k] != v} == {
+        "hemi_draw_energy.py", "hemi_draw.py",
+    }
+    for name, expected in capture["clients"].items():
+        assert fingerprint(ROOT / name) == expected
+    assert capture["changes"].keys() == RUNS.keys()
+    runs = copy.deepcopy(RUNS)
+    all_ids, manifests = set(), set()
+    for key, record in runs.items():
+        change = capture["changes"][key]
+        original, translated = record["original"], record["compatibility_copy"]
+        energy = original["energy"]
+        entries = [original["result_info"], energy]
+        fields = []
+        if translated:
+            fields = translated["fields"]
+            entries.extend([translated["inventory"], *fields, *translated["histories"]])
+        assert len(entries) == (2 if key == "original" else 9)
+        for entry, uid, manifest in zip(entries, change["jobs"], change["manifest_sha256"], strict=True):
+            assert re.fullmatch("[0-9a-f]{32}", uid) and re.fullmatch("[0-9a-f]{64}", manifest)
+            all_ids.update((entry["job"], uid))
+            manifests.add(manifest)
+            entry["job"] = uid
+        assert change["sliding_ratio"] == dict(defined=87, blank=34, maximum=energy["ratios"]["max_sliding_energy_ratio"])
+        assert energy["samples"] == change["sliding_ratio"]["defined"] + change["sliding_ratio"]["blank"]
+        assert energy["csv"] == change["energy_prior_csv"]
+        assert change["field_prior_csv"] == [item["csv"] for item in fields]
+        for item, current in zip([energy, *fields], [change["energy_csv"], *change["field_csv"]], strict=True):
+            assert re.fullmatch("[0-9a-f]{64}", current) and current != item["csv"]
+            item["csv"] = current
+        actual = json.dumps(record, sort_keys=True, allow_nan=False).encode()
+        assert hashlib.sha256(actual).hexdigest() == change["summary_sha256"]
+    assert len(all_ids) == 40 and len(manifests) == 20
+    assert len({r["original"]["energy"]["csv"] for r in runs.values()}) == 1
+    assert capture["changes"]["full"]["field_csv"] == capture["changes"]["compact"]["field_csv"]
