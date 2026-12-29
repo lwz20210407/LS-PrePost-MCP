@@ -1,0 +1,1087 @@
+{
+  "operation": "check_model",
+  "native": false,
+  "solver": false,
+  "driver": "add635c44ce071d06158be9e2d55275b576e851071fd514f2f2149144dbfc61e",
+  "fixture": [
+    "*KEYWORD",
+    "*NODE",
+    "       1           -20.0           -20.0             5.0",
+    "       2            20.0           -20.0             5.0",
+    "       3            20.0            20.0             5.0",
+    "       4           -20.0            20.0             5.0",
+    "       5           -20.0           -20.0            25.0",
+    "       6            20.0           -20.0            25.0",
+    "       7            20.0            20.0            25.0",
+    "       8           -20.0            20.0            25.0",
+    "     101            -5.0            -5.0          -200.0",
+    "     102             5.0            -5.0          -200.0",
+    "     103             5.0             5.0          -200.0",
+    "     104            -5.0             5.0          -200.0",
+    "     105            -5.0            -5.0             0.0",
+    "     106             5.0            -5.0             0.0",
+    "     107             5.0             5.0             0.0",
+    "     108            -5.0             5.0             0.0",
+    "     201            30.0            -5.0           -10.0",
+    "     202            50.0            -5.0           -10.0",
+    "     203            50.0             5.0           -10.0",
+    "     204            30.0             5.0           -10.0",
+    "     205            30.0            -5.0             0.0",
+    "     206            50.0            -5.0             0.0",
+    "     207            50.0             5.0             0.0",
+    "     208            30.0             5.0             0.0",
+    "*ELEMENT_SOLID",
+    "       1       1       1       2       3       4       5       6       7       8",
+    "     101       2     101     102     103     104     105     106     107     108",
+    "     201       3     201     202     203     204     205     206     207     208",
+    "*SECTION_SOLID",
+    "         1         1",
+    "*PART",
+    "base",
+    "         1         1         1",
+    "*PART",
+    "bar",
+    "         2         1         2",
+    "*PART",
+    "plate",
+    "         3         1         2",
+    "*MAT_RIGID",
+    "         1  7.85e-09  210000.0       0.3",
+    "       1.0       7.0       7.0",
+    "       0.0",
+    "*MAT_RIGID",
+    "         2  7.85e-09  210000.0       0.3",
+    "       0.0",
+    "       0.0",
+    "*NODE",
+    "     209             0.0             0.0             0.0",
+    "*NODE",
+    "     210             0.0             0.0             0.0",
+    "     211             0.0            40.0             0.0",
+    "*SET_NODE_LIST_TITLE",
+    "translational_motor joint A extra nodes",
+    "         1",
+    "       209",
+    "*CONSTRAINED_EXTRA_NODES_SET",
+    "         1         1         0",
+    "*SET_NODE_LIST_TITLE",
+    "translational_motor joint B extra nodes",
+    "         2",
+    "       210       211",
+    "*CONSTRAINED_EXTRA_NODES_SET",
+    "         2         2         0",
+    "*DEFINE_CURVE",
+    "         1",
+    "                 0.0                 1.0",
+    "                 1.0                 1.0",
+    "*CONSTRAINED_JOINT_TRANSLATIONAL_MOTOR_ID",
+    "         1translational_motor joint",
+    "       209       210       211                                     1.0       1.0",
+    "                   1         0",
+    "*END"
+  ],
+  "versions": [
+    {
+      "head": "d694781810934979c9b577628a641c2eea14635c",
+      "snapshot": "828442cd191640049863302379cafbc2a8b9e551460b322849bf9113683279c4",
+      "source_count": 1496,
+      "sources": {
+        "src/ls_prepost_mcp/domain/model/joint_checks.py": "22a398625ad7fa11e31e5b6998bbf03166305dee3341379da6df0a68f8a42956",
+        "src/ls_prepost_mcp/domain/model/operations.py": "5f97c0928ca75bd8997ad435387557e0f2c0d73f8f27152a679062fa1d895bce",
+        "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2"
+      },
+      "cases": [
+        {
+          "profile": "full",
+          "kind": "B",
+          "job_id": null,
+          "model": "d8c1e8a8323c508c4e859f8095a4fd06c0b23775f4e50e6d1c82f382e5d1a764",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "reply": "afef63c6781a9ba5b1ee6f3d4c55888cf9b0d19b13979b0d9bf4fe2258f6fb7c",
+          "request": "bfc64861b35a831298aa6970cd2631b220e4b1df4b4d89aa7d8bcb450f24ca4b",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "full",
+          "kind": "A",
+          "job_id": null,
+          "model": "ff2ead28d86c6e53291584e25e0c2aba7beef1945abb49d5629386cb3a96e15c",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "687402cb22534c7f670d41bf154f0d1dee76bbdd9984fe76793ae3012533c785",
+          "request": "8b6f9fc3f7bcca4206435c4d98f3738a07338bf4875f22ee101ba0fc3638263c",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "full",
+          "kind": "free",
+          "job_id": null,
+          "model": "610655e7d606bbed18d7f20130c52fbcf5803daf8150ac7bb8d6e3fd4d84a56d",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            []
+          ],
+          "reply": "e47852d015f85746e25f16baa462e4b3e9f7dbabd496fae713b54eeb1221c154",
+          "request": "1a757cc5b34561ac8b9bb6c808b9cc03ee4bdb82172c7f1e3bd2e0b19c852ad6",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "full",
+          "kind": "third",
+          "job_id": null,
+          "model": "26a2434a9fea9060d87d3783a90e6c665d29c44c4ca85980d6eb0b5bfd0bce18",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "reply": "b1b67308a9a472f83c9986f1b190157baf84f217ecc017f7e79dd31188701618",
+          "request": "96b3d8298de7ae4cd28156f5e59576d5caeceefd89d3f0c23db1073f7fe13083",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "full",
+          "kind": "collapsed",
+          "job_id": null,
+          "model": "61e90a40f4cc88b6f6404d37b63b935871f2b51dd9087dd4cd7ba199a6804ed8",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "reply": "75427c66f7bc37d306c4fe75c2d050d780f9fb65c50c63d1de05565a0527fb9d",
+          "request": "9b11a695db681ca4acfac7ff570625be69eb64feb8bc8355ffcc3920474c156f",
+          "checked": 0,
+          "error": "joint_nodes_not_coincident",
+          "nodes": [
+            209,
+            210
+          ]
+        },
+        {
+          "profile": "full",
+          "kind": "duplicate",
+          "job_id": null,
+          "model": "9c4f0ad4864bdf28cfd2db082cd8a896980a1e73ce6a471c1c7c7bd2309df912",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "f224ce6c30a49840aa58975017e746ba2d406dfb5d7d6dfe12a33e04995a3dae",
+          "request": "31a7e8610643ab980d2d7983fd00febee5fc0869b9604b37dcb75335978cac82",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "full",
+          "kind": "merged",
+          "job_id": null,
+          "model": "864ae260a473aef4102d7bd0bb3529502ac6e1a07cfa069d0cfe87fbca2b3965",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "7fc89cfa1090aa70f30fba0a199c0faf857e61526e26fdcae85d7e423c055d76",
+          "request": "434b4ce139fc8bcd3974e02abde2b3668ee843a4f70a7a6a283f68798d8fca0c",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "full",
+          "kind": "n1third",
+          "job_id": null,
+          "model": "e0c721ed22b70f76ef25923a58c7db0d34ed53d53fcd802d93e76ddce8b6a9c0",
+          "owner": [
+            [
+              1,
+              3
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "5e6a836cfdc66b844e4633575c964d1be07df3f3969a6602cfb227cc0e9b9c3d",
+          "request": "e13b8f0fc66768a2d8278533aeb839b7204881c970bcee83d2cf290d86090d0f",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "full",
+          "kind": "n2third",
+          "job_id": null,
+          "model": "d4d314b452bdeb091cf0d5b662b22c102fb9b6bb103ad0d3ec94f779c1fb045c",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "6da837b11d63af136bc4d346d40a8dc32d108203751e5d8ed064fd7855c90394",
+          "request": "69b1217841fb17df74887ad21cfcd050705aa1ecb00db576ebd95ce0314e14d2",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "full",
+          "kind": "n3third",
+          "job_id": null,
+          "model": "7586b2d0a7ff8b0ed8ace903057204c2a6938dbafcf04504ae51b7919e0bd7c8",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "reply": "6fc0b206a2fa140081b3bee70c1424c85791d340d75714b664f035a0f81c5282",
+          "request": "ce14a51d237f51dd2807a62cb344d9489cd5eb112d3d267e8e8efc4b47ba017b",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "full",
+          "kind": "n3both",
+          "job_id": null,
+          "model": "c9e0a1e8557fa3ea8ef487eff4548466698f284d2bd54d6281244cba316958ac",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "reply": "bf280e678997e7152cd55afd2c5df0344307420045a6eebf7d93e74a67967459",
+          "request": "98002810c90c84621b68b41c106bd042a00f769824615e5654e20fd488f6508e",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "compact",
+          "kind": "B",
+          "job_id": null,
+          "model": "d8c1e8a8323c508c4e859f8095a4fd06c0b23775f4e50e6d1c82f382e5d1a764",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "reply": "b83ecfaa2c06834da1dbe3e5be83936c7382886a5cc89db016073291a443b445",
+          "request": "c7782e0bc45dc96d945d323e3e2541cbe5ff22775672a1035c1af6a4d5981a5c",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "compact",
+          "kind": "A",
+          "job_id": null,
+          "model": "ff2ead28d86c6e53291584e25e0c2aba7beef1945abb49d5629386cb3a96e15c",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "8f0710424e9f91016b02c70d9caeec64fd73c402c3e0fc8ec8ccd0788eeab40a",
+          "request": "8ec85847742f5f4d3fc969068c6e0c78097e8718e566b541108fa01c4ebd5714",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "compact",
+          "kind": "free",
+          "job_id": null,
+          "model": "610655e7d606bbed18d7f20130c52fbcf5803daf8150ac7bb8d6e3fd4d84a56d",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            []
+          ],
+          "reply": "5645d2b1923498224e67b449b23585bcc22c31397e87a47729ca39d9030d2d5d",
+          "request": "9bf240b682036ae0142bac44a8b8b36682d68a5ea4869cf3b845f4a0117b2908",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "compact",
+          "kind": "third",
+          "job_id": null,
+          "model": "26a2434a9fea9060d87d3783a90e6c665d29c44c4ca85980d6eb0b5bfd0bce18",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "reply": "365920cc8d8f4c374d9354fd01686ea7bf10f7d43efb29edb37521026974272e",
+          "request": "692c77509f699933d2f40f298031481ed7f461a1149c7324357948c19f406fe9",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "compact",
+          "kind": "collapsed",
+          "job_id": null,
+          "model": "61e90a40f4cc88b6f6404d37b63b935871f2b51dd9087dd4cd7ba199a6804ed8",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "reply": "27bc8a38d44aa40fdcf3c47db6db41bfff1dd13cd3530eaaf2af5fe60279ce93",
+          "request": "4137fe73b92b39bc5740245690d67df4c87f474275c09acbffa59692461688f8",
+          "checked": 0,
+          "error": "joint_nodes_not_coincident",
+          "nodes": [
+            209,
+            210
+          ]
+        },
+        {
+          "profile": "compact",
+          "kind": "duplicate",
+          "job_id": null,
+          "model": "9c4f0ad4864bdf28cfd2db082cd8a896980a1e73ce6a471c1c7c7bd2309df912",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "e0a529ff3afe80044f2a61a427ebbb0f8839250c067722469e7a5de54bc12ddd",
+          "request": "5aa3feca1b35a7b7aa4efba6cef32edf608e5d441a86d262f49d3c69b90b4827",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "compact",
+          "kind": "merged",
+          "job_id": null,
+          "model": "864ae260a473aef4102d7bd0bb3529502ac6e1a07cfa069d0cfe87fbca2b3965",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "d95ccd661de00ac3836780fbbe22e0d6a5bd44c1682bc6a72ff36fb4907e7270",
+          "request": "b719b2e44e334c0e4ccfbe737579e9f0e0924f15f4bb52a3b4d46f3c2c7d8ca5",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "compact",
+          "kind": "n1third",
+          "job_id": null,
+          "model": "e0c721ed22b70f76ef25923a58c7db0d34ed53d53fcd802d93e76ddce8b6a9c0",
+          "owner": [
+            [
+              1,
+              3
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "97686f222fdd651ca8241b5ac982956e4bf12032bbc63bbc19c82a8870098117",
+          "request": "0248726e979a5510ae4d9333181b175928ce2d8eaa7583f167c8c57a48cfaae2",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "compact",
+          "kind": "n2third",
+          "job_id": null,
+          "model": "d4d314b452bdeb091cf0d5b662b22c102fb9b6bb103ad0d3ec94f779c1fb045c",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "e9b658345274699b230a715ff7c4bb32d53c50414b016add23cb9818ab3cd53a",
+          "request": "3610e041081f6607a4d950376e0429dfe8fb2f962c88c228026ba10491d796c8",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "compact",
+          "kind": "n3third",
+          "job_id": null,
+          "model": "7586b2d0a7ff8b0ed8ace903057204c2a6938dbafcf04504ae51b7919e0bd7c8",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "reply": "a30a5c5bac68a51ae1b1f578a2d733ab9365a9b1daf0cad66b13014d3d21341c",
+          "request": "d402b8f12e6bbb8c03fae586811afcda1deafa55b1ff15b4024e6360c116ae42",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "compact",
+          "kind": "n3both",
+          "job_id": null,
+          "model": "c9e0a1e8557fa3ea8ef487eff4548466698f284d2bd54d6281244cba316958ac",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "reply": "0397c041df9cc22c3b2936417c3e00fa112f678e6b8f7915b6b59e6882da9bf5",
+          "request": "c27425bdc076dc99425e3a0912b30c356b30cb96e21f1f626f02e5145d7e5ee8",
+          "checked": 1,
+          "error": null
+        }
+      ]
+    },
+    {
+      "head": "051925d6df46bd9e68cbbd1d01eea7fdf98a7c0d",
+      "snapshot": "080936237048e9c0b672271615268f128153394e6a5bbc8fbb2a4adb81ddb06c",
+      "source_count": 1500,
+      "sources": {
+        "src/ls_prepost_mcp/domain/model/joint_checks.py": "50f2a61a3d75d7b7efb8f31c6ebbb182fc9c253b681943c701b9db73570cccfa",
+        "src/ls_prepost_mcp/domain/model/operations.py": "5f97c0928ca75bd8997ad435387557e0f2c0d73f8f27152a679062fa1d895bce",
+        "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2"
+      },
+      "cases": [
+        {
+          "profile": "full",
+          "kind": "B",
+          "job_id": null,
+          "model": "d8c1e8a8323c508c4e859f8095a4fd06c0b23775f4e50e6d1c82f382e5d1a764",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "reply": "f684c7e15af9f467de65069be607200444ddfab1349e0fef36a8ef3ce8f4bdfb",
+          "request": "1134480da7f8a20f9584110bef513435c084dc797f564b9f8587a143a2d04c92",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "full",
+          "kind": "A",
+          "job_id": null,
+          "model": "ff2ead28d86c6e53291584e25e0c2aba7beef1945abb49d5629386cb3a96e15c",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "f98fad61f101719992bd5612b3743d8637ef77263fddb0e69f9d930f4aadccbe",
+          "request": "fd5cadeba18e17ec2031544822fbc5b74bbc6b38bee5342c4c66629dd5bd2f98",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "full",
+          "kind": "free",
+          "job_id": null,
+          "model": "610655e7d606bbed18d7f20130c52fbcf5803daf8150ac7bb8d6e3fd4d84a56d",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            []
+          ],
+          "reply": "5601eef7eccfd1a56c20361838381fc079ee16a61f7bb59eef49c2d5e3660e7a",
+          "request": "1ab456f86c01a9d2798f006c3136d6bf0e4cef5869e0bb460aa25571e766bb71",
+          "checked": 0,
+          "error": "joint_node_not_on_rigid_body",
+          "nodes": [
+            211
+          ]
+        },
+        {
+          "profile": "full",
+          "kind": "third",
+          "job_id": null,
+          "model": "26a2434a9fea9060d87d3783a90e6c665d29c44c4ca85980d6eb0b5bfd0bce18",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "reply": "178aabe62db4fc447c15567d75db3307dffaded7397c4d1c91eb04eae68618d3",
+          "request": "2c947a334be36df7231652b7427184dbf21a5895c0a36495164163a60cc968a1",
+          "checked": 0,
+          "error": "joint_side_split",
+          "nodes": [
+            211
+          ]
+        },
+        {
+          "profile": "full",
+          "kind": "collapsed",
+          "job_id": null,
+          "model": "61e90a40f4cc88b6f6404d37b63b935871f2b51dd9087dd4cd7ba199a6804ed8",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "reply": "b5e36b75e267c278c38c1135a0fa54b3b0444ef81b08ff25289b8aded929d93d",
+          "request": "2a18234d5ed481782656d9c2c6386f8c1808924fa195d3ba05f2960d8099d843",
+          "checked": 0,
+          "error": "joint_zero_axis",
+          "nodes": []
+        },
+        {
+          "profile": "full",
+          "kind": "duplicate",
+          "job_id": null,
+          "model": "9c4f0ad4864bdf28cfd2db082cd8a896980a1e73ce6a471c1c7c7bd2309df912",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "57981a29a5d3ff49c319c4d0fa528feb1be70ad2a36b282660fa6dd46be6486e",
+          "request": "a76adc880e05c6c1d228b5f8d6ac36c25d3b697dcae5603614c1b11faeaa3bfc",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "full",
+          "kind": "merged",
+          "job_id": null,
+          "model": "864ae260a473aef4102d7bd0bb3529502ac6e1a07cfa069d0cfe87fbca2b3965",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "2e060ae3786780e5d01da46619296285e0a8eb3d9b0b853df5ed322e1ad00bff",
+          "request": "72aed4c0cb372d4d2341f29d8b873ac759d57aaa9877fdb7b6651407bf3b7ceb",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "full",
+          "kind": "n1third",
+          "job_id": null,
+          "model": "e0c721ed22b70f76ef25923a58c7db0d34ed53d53fcd802d93e76ddce8b6a9c0",
+          "owner": [
+            [
+              1,
+              3
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "408a37d5b42371caf9fcc5486a6f1334c5f062b3dfbd650f38238f72b1d62fa4",
+          "request": "97b8d09318a1d5d319864726f700ce30f183126e30a4b4892a9e6e5e2000a8b3",
+          "checked": 0,
+          "error": "joint_node_multiple_bodies",
+          "nodes": [
+            209
+          ]
+        },
+        {
+          "profile": "full",
+          "kind": "n2third",
+          "job_id": null,
+          "model": "d4d314b452bdeb091cf0d5b662b22c102fb9b6bb103ad0d3ec94f779c1fb045c",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "1b5d83ab97452964dbc761759b8d888953d87d68476212482d7970c3335aef72",
+          "request": "398cf0745f8ff9e70ac6d43b4317692879ebfa27650197a9ae58ab9d02f702eb",
+          "checked": 0,
+          "error": "joint_node_multiple_bodies",
+          "nodes": [
+            210
+          ]
+        },
+        {
+          "profile": "full",
+          "kind": "n3third",
+          "job_id": null,
+          "model": "7586b2d0a7ff8b0ed8ace903057204c2a6938dbafcf04504ae51b7919e0bd7c8",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "reply": "d3fb936cd14ad8c22af527539e568f418b00d57e4e9971b3ea212cc197e51cd9",
+          "request": "482e0755ba6916dbc23aa778044ce706aefc6c363242f39c144463aedb5658b3",
+          "checked": 0,
+          "error": "joint_node_multiple_bodies",
+          "nodes": [
+            211
+          ]
+        },
+        {
+          "profile": "full",
+          "kind": "n3both",
+          "job_id": null,
+          "model": "c9e0a1e8557fa3ea8ef487eff4548466698f284d2bd54d6281244cba316958ac",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "reply": "36d6abbd8d382a6b83e898f08467dfbbb70a0f6567e0888d080c2e8842e3d7bd",
+          "request": "7125c8dc2d936eff52f2d64c1cb00ee7e1894e3cac5028cecfb175a1a35db194",
+          "checked": 0,
+          "error": "joint_node_multiple_bodies",
+          "nodes": [
+            211
+          ]
+        },
+        {
+          "profile": "compact",
+          "kind": "B",
+          "job_id": null,
+          "model": "d8c1e8a8323c508c4e859f8095a4fd06c0b23775f4e50e6d1c82f382e5d1a764",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "reply": "c13b03334e1d736a7cfa821a6a09426b5ffe06ebfd5760f67ce6b385fcded5fb",
+          "request": "65892a774bae66a928d763bb989baa48519558109e333f508a69402924d47144",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "compact",
+          "kind": "A",
+          "job_id": null,
+          "model": "ff2ead28d86c6e53291584e25e0c2aba7beef1945abb49d5629386cb3a96e15c",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "372e4b4860ea30b424d6346ac18c5dd85cafe208f23d318ab8534fa7f7763b39",
+          "request": "dd461738b278a9120edf52c4ef9341e0040de55d4e43d4132aa49d234d8433c7",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "compact",
+          "kind": "free",
+          "job_id": null,
+          "model": "610655e7d606bbed18d7f20130c52fbcf5803daf8150ac7bb8d6e3fd4d84a56d",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            []
+          ],
+          "reply": "068704395711a59c52e101c3b1acb64a56a577ec0e6ecdadebc54849e490d8f2",
+          "request": "e4aa1fef96291cd08bfffd62abd6a543a6db26857c1c36a5c5f2caad3377594d",
+          "checked": 0,
+          "error": "joint_node_not_on_rigid_body",
+          "nodes": [
+            211
+          ]
+        },
+        {
+          "profile": "compact",
+          "kind": "third",
+          "job_id": null,
+          "model": "26a2434a9fea9060d87d3783a90e6c665d29c44c4ca85980d6eb0b5bfd0bce18",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "reply": "95a7ae07a10d4a21a33baab820392b6919b3f6fa2404cff4e2c56a29122b4409",
+          "request": "6d4eaa68d9c623efd629f40a4b95b19b8f1a278958d001b0a968ce3b91dc69aa",
+          "checked": 0,
+          "error": "joint_side_split",
+          "nodes": [
+            211
+          ]
+        },
+        {
+          "profile": "compact",
+          "kind": "collapsed",
+          "job_id": null,
+          "model": "61e90a40f4cc88b6f6404d37b63b935871f2b51dd9087dd4cd7ba199a6804ed8",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "reply": "3d7fdf788ef540ef9643a7f159816196b705b2a9563c44808043191c30071873",
+          "request": "9dd0cc5318c141f852dda44626bd8cc26f5e5b02d60669a8681fa6efd7303428",
+          "checked": 0,
+          "error": "joint_zero_axis",
+          "nodes": []
+        },
+        {
+          "profile": "compact",
+          "kind": "duplicate",
+          "job_id": null,
+          "model": "9c4f0ad4864bdf28cfd2db082cd8a896980a1e73ce6a471c1c7c7bd2309df912",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "2924288597d3fc94ff7c0d52f39b8a7ea847cbd8310aa7a9f38f8be446a85d02",
+          "request": "42596819fdc73b7f265556a31f40c9765ed402ba449bfd7be1aadcba680816e1",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "compact",
+          "kind": "merged",
+          "job_id": null,
+          "model": "864ae260a473aef4102d7bd0bb3529502ac6e1a07cfa069d0cfe87fbca2b3965",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "91a24dad96725caa33f11f089ee9b208f895b3aea774f7875c0fc3e889d6aadc",
+          "request": "c15d5c024d89026d6e7161c7e19061f4009e4bac9506923e3216dc6576a93c71",
+          "checked": 1,
+          "error": null
+        },
+        {
+          "profile": "compact",
+          "kind": "n1third",
+          "job_id": null,
+          "model": "e0c721ed22b70f76ef25923a58c7db0d34ed53d53fcd802d93e76ddce8b6a9c0",
+          "owner": [
+            [
+              1,
+              3
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "b270db3bf9803497ba20cc9321437cbbda37e9f4143c43668ec7614f7049e4fc",
+          "request": "bf57c80d87130396b01b5bcf431f9cf92f9779d431fe8bbf3a84b5755f41156a",
+          "checked": 0,
+          "error": "joint_node_multiple_bodies",
+          "nodes": [
+            209
+          ]
+        },
+        {
+          "profile": "compact",
+          "kind": "n2third",
+          "job_id": null,
+          "model": "d4d314b452bdeb091cf0d5b662b22c102fb9b6bb103ad0d3ec94f779c1fb045c",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              1
+            ]
+          ],
+          "reply": "34183d3d38dc4a74014e501db4c643ac7ebcfdd50f00903e9a66e1954a6c357d",
+          "request": "a50c5f0fb8264157eba4593e65d4788ff70d270d82f67c9e6c63f50c6fd757ee",
+          "checked": 0,
+          "error": "joint_node_multiple_bodies",
+          "nodes": [
+            210
+          ]
+        },
+        {
+          "profile": "compact",
+          "kind": "n3third",
+          "job_id": null,
+          "model": "7586b2d0a7ff8b0ed8ace903057204c2a6938dbafcf04504ae51b7919e0bd7c8",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "reply": "71e58c9f880e5855e3cc3379d0051447e0f3c174549fa1e54f90a2d47f794ce1",
+          "request": "bef999c3690e4579f451661a55b1b87db61786e679a9d0499c16e1f9d8b5c914",
+          "checked": 0,
+          "error": "joint_node_multiple_bodies",
+          "nodes": [
+            211
+          ]
+        },
+        {
+          "profile": "compact",
+          "kind": "n3both",
+          "job_id": null,
+          "model": "c9e0a1e8557fa3ea8ef487eff4548466698f284d2bd54d6281244cba316958ac",
+          "owner": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "reply": "af7e7d6773f7b680051a2434b7b501617dd2bf4d720002c0bbff47e87cbadaa2",
+          "request": "d49e6484013c3510f8f207a664f2c847578fc39ac4210c2aeaa5c1e8a54ac482",
+          "checked": 0,
+          "error": "joint_node_multiple_bodies",
+          "nodes": [
+            211
+          ]
+        }
+      ]
+    }
+  ]
+}
