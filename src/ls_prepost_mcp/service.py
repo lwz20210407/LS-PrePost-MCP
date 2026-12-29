@@ -198,8 +198,12 @@ class Service(EnergyTools, FieldMetricsTools, RecipeTools, ScriptTools, PostTool
                 raise RuntimeError("Embedded response belongs to a different job")
             if not response.get("ok"):
                 manifest["bridge_error"] = response.get("error")
-                raise RuntimeError(response.get("error", {}).get("message", "Embedded action failed"))
-            manifest["data"] = response["data"]
+                # An empty raw reopen provides a partial observation. Validate its
+                # origin and handle its auxiliary file before propagating the failure.
+                partial = response.get("data")
+                if not (raw_keyword_tree and isinstance(partial, dict) and partial.get("counts") == {"nodes": 0}
+                        and type(partial["counts"]["nodes"]) is int):
+                    raise RuntimeError(response.get("error", {}).get("message", "Embedded action failed"))
             if raw_keyword_tree:
                 opened = response["data"].get("input_open") or {}
                 def same_path(a, b):
@@ -217,6 +221,9 @@ class Service(EnergyTools, FieldMetricsTools, RecipeTools, ScriptTools, PostTool
                     native_database.rename(side_effects / "lspost.db")
                     manifest["native_open_auxiliary"] = {"name": "lspost.db", "sha256": auxiliary["sha256"],
                         "size": auxiliary["size"], "relocated_to": "native-open-side-effects/lspost.db"}
+            manifest["data"] = response["data"]
+            if not response.get("ok"):
+                raise RuntimeError(response.get("error", {}).get("message", "Embedded action failed"))
             if source and action == "inspect_model" and not response["data"].get("counts", {}).get("nodes"):
                 raise RuntimeError("Input did not produce a nonempty model")
             for name, kind in artifacts:

@@ -49,6 +49,13 @@ def _observe(service, model, phase, data, *, transformed=False):
     data.setdefault("observations", {})[phase] = _plain(observation)
     if native.get("status") != "succeeded":
         diagnostic = (native.get("error") or {}).get("message") or "Native inspect did not succeed"
+        counts = observation["counts"]
+        expected_nodes = data.get("expected", {}).get("counts", {}).get("nodes")
+        if (phase == "after_reopen" and isinstance(counts, dict) and type(counts.get("nodes")) is int
+                and counts["nodes"] == 0 and expected_nodes is not None and expected_nodes > 0):
+            data["differences"].append({"phase": phase, "field": "nodes", "expected": expected_nodes, "actual": 0})
+        else:
+            data["differences"].append({"phase": phase, "field": "native_inspection", "reason": diagnostic})
         raise RuntimeError(f"{phase}: {diagnostic}")
     counts = values.get("counts") or {}
     if not isinstance(counts, dict):
