@@ -24,7 +24,8 @@ DISCOVERY = ROOT / "docs/decisions/evidence/a10-contact-discovery"
 ATTRIBUTED = DISCOVERY.parent / "a10-attributed-search"
 BOUNDARY = DISCOVERY.parent / "a10-boundary-sets"
 API_REPLAY = BOUNDARY.parent / "a10-api-identifiers"
-EVIDENCE = API_REPLAY.parent / "a10-recipe-validation"
+VALIDATION = API_REPLAY.parent / "a10-recipe-validation"
+EVIDENCE = VALIDATION.parent / "a10-selection-validation"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
 DECK = "src/ls_prepost_mcp/domain/model/deck.py"
 MATERIALS = "src/ls_prepost_mcp/domain/model/materials.py"
@@ -203,7 +204,7 @@ def test_api_ranking_refresh_keeps_all_public_top_three_rows_including_misses():
 
 def test_recipe_validation_rebuild_preserves_each_public_query_answer_and_score():
     old = _check_replay_files(API_REPLAY, "d0373046d3f901edba2e72b6ab65d1162daa4eaef3d843eb3a1f176a735f2e2e")
-    new = _check_replay_files(EVIDENCE, "235c70965f812b84fde52df536ab08811b8456590708644e74458c5655e0e4c0")
+    new = _check_replay_files(VALIDATION, "235c70965f812b84fde52df536ab08811b8456590708644e74458c5655e0e4c0")
     assert new["actual_git_revision"] == "a6dde2a55e0040b92b77af25596cbc47468134ff"
     assert new["index"]["build"]["actual_git_revision"] == new["actual_git_revision"]
     assert old["sets"] == new["sets"] and sum(row["run"]["queries"] for row in new["sets"].values()) == 98
@@ -212,6 +213,29 @@ def test_recipe_validation_rebuild_preserves_each_public_query_answer_and_score(
     assert old["index"]["sha256"] != new["index"]["sha256"]
     assert new["index"]["sha256"] == "e32e1d966acba1710b2ed5a00c53a677fa53ba403fc6204bc0f72e0a3e665465"
     affected = {"src/ls_prepost_mcp/automation/recipes.py", "src/ls_prepost_mcp/domain/model/persist.py"}
+    for first, second, count, changes in (
+        (old["product_source_identity"], new["product_source_identity"], 33, affected),
+        (old["index"]["build"]["input_source_identity"], new["index"]["build"]["input_source_identity"], 93, affected),
+        (old["test_source_identity"], new["test_source_identity"], len(old["test_source_identity"]),
+         {"tests/test_a10_current_replay_evidence.py"}),
+    ):
+        previous, current = ({r["path"]: r for r in rows} for rows in (first, second))
+        assert len(previous) == len(current) == len(first) == len(second) == count
+        assert previous.keys() == current.keys()
+        assert {path for path in previous if previous[path] != current[path]} == changes
+
+
+def test_mesh_operation_rebuild_preserves_each_public_query_answer_and_score():
+    old = _check_replay_files(VALIDATION, "235c70965f812b84fde52df536ab08811b8456590708644e74458c5655e0e4c0")
+    new = _check_replay_files(EVIDENCE, "20565cb250dea4d069b88206a1ad3b6f82b53df2e02532d19f5274bdc8a3958a")
+    assert new["actual_git_revision"] == "3b497c6068c2c70b976ac9592892546dedab384b"
+    assert new["index"]["build"]["actual_git_revision"] == new["actual_git_revision"]
+    assert old["sets"] == new["sets"] and sum(row["run"]["queries"] for row in new["sets"].values()) == 98
+    assert old["runner_source_identity"] == new["runner_source_identity"]
+    assert old["index"]["visibility"] == new["index"]["visibility"] == {"public": 68385}
+    assert old["index"]["sha256"] != new["index"]["sha256"]
+    assert new["index"]["sha256"] == "8d8339c6ef5ed5709a771768658f80476d7cc7f577d45e3b820c37615684ff10"
+    affected = {"src/ls_prepost_mcp/domain/model/operations.py"}
     for first, second, count, changes in (
         (old["product_source_identity"], new["product_source_identity"], 33, affected),
         (old["index"]["build"]["input_source_identity"], new["index"]["build"]["input_source_identity"], 93, affected),
