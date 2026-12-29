@@ -258,3 +258,46 @@ def test_recipe_discovery_replay_has_distinct_jobs_and_identical_numeric_results
             expected = rows
         else:
             assert rows == expected
+
+
+def test_caller_stop_drains_two_claims_and_resumes_each_remaining_row_once():
+    raw = lf(HERE / "interrupt-observations.json")
+    assert sha(raw) == "d02de3b1b019a46c96a30ff8bcea3862e72ad14b99c3fb36abe60d1860778b92"
+    stop = json.loads(raw)
+    assert stop["source"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert stop["snapshot"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
+    assert stop["source_files"] == 1349 and stop["private_files"] == 127
+    assert stop["interrupt"] == "_thread.interrupt_main" and stop["transport"] == "in-process"
+    assert not stop["native"] and not stop["solver"] and not stop["accepted"]
+    assert stop["backend"] == "keyword" and stop["workers"] == 2
+    assert stop["cases"] == stable(PRIOR["cases"]) and stop["model"] == PRIOR["model"]
+    assert stop["invalid"] == PRIOR["invalid"] and stop["counts"] == {"succeeded": 49, "failed": 1}
+    assert stop["parent"] not in (SUMMARY["parent"], PRIOR["parent"])
+    assert stop["plan"] not in (SUMMARY["plan"], PRIOR["plan"])
+    assert len(stop["stamps"]) == 99
+    for i in range(50):
+        assert f"c{i:02}/case.json" in stop["stamps"]
+        assert (f"c{i:02}/distance.csv" in stop["stamps"]) is (i != 24)
+    phases = [("pause", "full", 0, 23), ("stop", "compact", 23, 25),
+              ("resume", "full", 25, 50), ("repeat", "compact", 50, 50)]
+    for (label, profile, start, end), row in zip(phases, stop["phases"], strict=True):
+        assert row["phase"] == label and row["profile"] == profile
+        assert row["caller_interrupted"] is (label == "stop")
+        assert sorted(row["claimed"]) == sorted(row["finished"]) == list(range(start, end))
+        stamps = {p: v for p, v in stop["stamps"].items() if int(p[1:3]) < end}
+        assert row["stamps"] == stable(stamps) and row["files"] == len(stamps)
+        assert row["receipts"] == end
+        assert row["aggregates"] == stable(stop["aggregates"]["pause" if end < 50 else "resume"])
+    raw_csv = lf(HERE / "interrupt-summary.csv")
+    assert sha(raw_csv) == stop["csv_lf"]
+    baseline = csv.DictReader(lf(HERE / "schema2-summary.csv").decode("ascii").splitlines(), strict=True)
+    current = csv.DictReader(raw_csv.decode("ascii").splitlines(), strict=True)
+    assert current.fieldnames == baseline.fieldnames
+    for i, (actual, old, case) in enumerate(zip(current, baseline, PRIOR["cases"], strict=True)):
+        assert actual.pop("plan_sha256") == stop["plan"]
+        assert old.pop("plan_sha256") == SUMMARY["plan"]
+        assert actual == old and actual["id"] == case["id"]
+        if i == 24:
+            assert actual["error"] == PRIOR["invalid"]["error"] and not actual["artifact"]
+        else:
+            assert actual["sha256"] == stop["stamps"][actual["artifact"]][1]
