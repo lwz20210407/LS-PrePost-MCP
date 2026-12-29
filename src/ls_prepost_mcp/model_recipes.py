@@ -59,6 +59,8 @@ def _property_field_error(edit: dict) -> str | None:
         allowed = {"op", "pid", *PART_REFS}
         if op == "add_part":
             allowed.update(("file", "title"))
+    elif op == "set_control":
+        allowed = {"op", "units", "params", "recipe"}
     elif op in PROPERTY_OPS:
         family = PROPERTY_OPS[op]
         allowed = {"op", "units", "params", "title", "file"}
@@ -72,14 +74,23 @@ def _property_field_error(edit: dict) -> str | None:
     extra = edit.keys() - allowed
     if extra:
         return f"Unknown {op} fields {sorted(map(str, extra))}. Allowed fields: {sorted(allowed)}"
-    if op not in PROPERTY_OPS:
+    if op not in PROPERTY_OPS and op != "set_control":
         return None
     params = edit.get("params", {})
     if not isinstance(params, dict):
         return f"{op} params must be an object"
-    family = PROPERTY_OPS[op]
+    family = "control" if op == "set_control" else PROPERTY_OPS[op]
     recipe = edit.get("recipe")
-    if family == "hourglass":
+    if family == "control":
+        if not isinstance(recipe, str) or recipe not in CONTROL_CONTRACTS:
+            return f"Unknown set_control recipe {recipe!r}"
+        if "units" in edit:
+            try:
+                unit_label(edit["units"])
+            except ValueError as error:
+                return str(error)
+        _, required, optional = _contract(family, recipe)
+    elif family == "hourglass":
         _, required, optional = HOURGLASS
     else:
         if not isinstance(recipe, str) or recipe not in FAMILIES[family]:
@@ -88,6 +99,8 @@ def _property_field_error(edit: dict) -> str | None:
 
     names = set()
     fields = set(required + optional)
+    if family == "control" and recipe == "ascii":
+        fields.add("names")
     if family == "section" and recipe == "shell":
         fields.add("thickness")
     for key in params:
@@ -97,8 +110,34 @@ def _property_field_error(edit: dict) -> str | None:
         if name in names:
             return f"Duplicate {op} parameter {name!r}"
         names.add(name)
+    if family == "control" and recipe == "ascii":
+        return _ascii_field_error({key.lower(): value for key, value in params.items()})
     if "thickness" in names and names.intersection(("t1", "t2", "t3", "t4")):
         return "Shell thickness sets t1 through t4. Supply thickness or individual fields."
+    return None
+
+
+def _ascii_field_error(params: dict) -> str | None:
+    names = params.get("names")
+    if not isinstance(names, (list, tuple)) or not names or not all(isinstance(n, str) for n in names):
+        return "ascii needs a non-empty list of database names"
+    if len({n.lower() for n in names}) != len(names):
+        return "Duplicate ASCII database names"
+    dt = params.get("dt")
+    try:
+        interval = float(dt)
+    except (TypeError, ValueError, OverflowError):
+        return "ascii needs a finite dt"
+    if isinstance(dt, bool) or not math.isfinite(interval):
+        return "ascii needs a finite dt"
+    if "binary" in params:
+        value = params["binary"]
+        try:
+            binary = int(value)
+        except (TypeError, ValueError, OverflowError):
+            return "ascii binary must be an integer"
+        if isinstance(value, bool) or (not isinstance(value, str) and binary != value):
+            return "ascii binary must be an integer"
     return None
 
 
