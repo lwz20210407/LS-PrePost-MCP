@@ -5,7 +5,13 @@ import json
 import subprocess
 from pathlib import Path
 
-from tests.history_columns_evidence import PRIOR, TABLES, check_history_source
+from tests.history_columns_evidence import (
+    FIELD_TABLE,
+    PRIOR,
+    TABLES,
+    check_field_reader,
+    check_history_source,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
@@ -43,7 +49,35 @@ def test_replay_uses_the_verified_raw_field_parser():
     for name, digest in report["modules"].items():
         path = "src/ls_prepost_mcp/" + name
         blob = subprocess.check_output(["git", "show", source["head"] + ":" + path], cwd=ROOT)
-        assert hashlib.sha256(blob).hexdigest() == digest == stamp(ROOT / path)
+        assert hashlib.sha256(blob).hexdigest() == digest
+        if path in {TABLES, FIELD_TABLE}:
+            check_field_reader(source["head"], path, digest)
+        else:
+            assert digest == stamp(ROOT / path)
+
+
+def test_d87_deleted_value_rule_preserves_raw_d81_tensor_and_layer_outputs():
+    old = load()
+    path = DIRECTORY / "columns-d87.json"
+    assert stamp(path) == "c9d95a6a738ad64638113497cb9857e365591e30dbc2999cfad1f9e4971f14f3"
+    new = json.loads(path.read_bytes())
+    assert new["source"] == {
+        "head": "2e4998599fdb097ba4cfb8c19fe66b69caec8efc",
+        "tree": "c04e43ae26ff8fe01244d7f5dcd77d320facdecd",
+        "snapshot": "9340a405f90f1396474d3010240961509933bec5d62175b08be3c8561cc0056b",
+        "count": 1450,
+    }
+    assert new["native_executed"] is False
+    assert new["audit"] == "01986a17a26f5eef0dda10ea8470baf3155d3e45901db4ede054a72dab02800f"
+    assert all(new[key] == old[key] for key in ("Q02", "Q03", "prior"))
+    assert new["modules"].keys() == old["modules"].keys()
+    assert {name for name, value in new["modules"].items() if value != old["modules"][name]} == {
+        "native_results.py", "native_field_table.py",
+    }
+    for name, value in new["modules"].items():
+        key = "src/ls_prepost_mcp/" + name
+        blob = subprocess.check_output(["git", "show", new["source"]["head"] + ":" + key], cwd=ROOT)
+        assert hashlib.sha256(blob).hexdigest() == value == stamp(ROOT / key)
 
 
 def test_replay_covers_every_raw_layer_and_tensor_job_including_ambiguities():

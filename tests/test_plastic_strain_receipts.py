@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 
 from tests.fringe_archive_evidence import assert_current_sampling, assert_current_window_reader
-from tests.history_columns_evidence import check_history_source
+from tests.history_columns_evidence import FIELD_TABLE, TABLES, check_field_reader, check_history_source
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
@@ -51,7 +51,10 @@ def test_positive_plastic_strain_has_material_and_part_provenance():
         "fringe_sampling.py", "fringe_window_image.py", "history_tools.py", "native_results.py",
     )}
     for name, checksum in measured.items():
-        assert digest(ROOT / name) == checksum, name
+        if name in {TABLES, FIELD_TABLE}:
+            check_field_reader(data["head"], name, checksum)
+        else:
+            assert digest(ROOT / name) == checksum, name
     for name in changed:
         if name.endswith("/fringe_sampling.py"):
             assert_current_sampling(ROOT / name, before[name])
