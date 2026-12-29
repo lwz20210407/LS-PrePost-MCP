@@ -3,6 +3,7 @@ import hashlib
 from pathlib import Path
 
 from tests.assembly_source_evidence import OPERATIONS, check_assembly_source
+from tests.history_columns_evidence import HISTORY, check_history_source
 from tests.result_macro_pick_evidence import RESULT_PICKS, check_result_macro_source
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +34,9 @@ def digest(path):
 
 def check_endpoint_source(path, measured):
     """Keep the measured digest and independently verify the post-change modules."""
+    if path == HISTORY:
+        check_history_source(path, measured)
+        return
     if path == RESULT_PICKS:
         check_result_macro_source(path, measured)
         return

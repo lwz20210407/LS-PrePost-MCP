@@ -5,6 +5,7 @@ import re
 
 from tests.history_columns_evidence import CURRENT
 from tests.history_host_evidence import ROOT, digest
+from tests.nonfield_reader_evidence import BINOUT, assert_binout_source
 
 D3 = ROOT / "docs/decisions/evidence/q05-d3plot-histories"
 MPP = D3.parent / "q05-native-mpp"
@@ -25,7 +26,10 @@ def replay(folder, checksum, job_ids):
         "pins": previous["source"]["pins"] | CURRENT,
     }
     for filename, sha in data["source"]["pins"].items():
-        assert digest(ROOT / filename) == sha, filename
+        if filename == BINOUT:
+            assert_binout_source(ROOT / filename, sha)
+        else:
+            assert digest(ROOT / filename) == sha, filename
     assert data["groups"].keys() == previous["groups"].keys()
     for key, group in data["groups"].items():
         prior = previous["groups"][key]
