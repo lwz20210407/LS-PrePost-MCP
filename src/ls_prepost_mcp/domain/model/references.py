@@ -144,6 +144,8 @@ class ReferenceReport:
     unverified_sites: list[tuple[str, int, Site]] = field(default_factory=list)
     unverified_count: int = 0
     node_set_cycles: list[list[int]] = field(default_factory=list)
+    load_issue_count: int = 0
+    load_issues: list[dict] = field(default_factory=list)
     invalid_contact_count: int = 0
     invalid_contact_surfaces: list[dict] = field(default_factory=list)
     dangling_counts: Counter[tuple[str, int]] = field(default_factory=Counter)
@@ -227,11 +229,21 @@ class ReferenceReport:
     def unused(self, kinds: tuple[str, ...] = ("section", "material", "eos", "hourglass", "curve")) -> dict:
         return {kind: sorted(self.defined.get(kind, set()) - self.referenced.get(kind, set())) for kind in kinds}
 
+    def load_issue(self, site: Site, value: str, message: str, *, first: bool = True) -> None:
+        """Keep unsupported load references distinct from a proven dangling positive ID."""
+        self.load_issue_count += 1
+        if first:
+            self.unchecked[site.keyword] += 1
+        if len(self.load_issues) < 20:
+            self.load_issues.append({**vars(site), "value": value, "message": message})
+
     def summary(self) -> dict:
         result = {"defined": {k: len(v) for k, v in self.defined.items() if v},
                 "dangling": self.dangling_count, "duplicates": len(self.duplicates()),
                 "unverified_dangling": self.unverified_count, "unverified_kinds": sorted(self.unverified_kinds),
                 "unchecked_blocks": dict(self.unchecked)}
+        if self.load_issue_count:
+            result["load_issues"] = {"count": self.load_issue_count, "sample": self.load_issues}
         if self.node_set_cycles:
             result["node_set_cycles"] = len(self.node_set_cycles)
         if conflicts := self.pid_conflicts():
@@ -277,6 +289,7 @@ class _Plan:
     refs: list[tuple[str, str]]
     coded: tuple
     members: str | None
+    load_unchecked: bool = False
 
 
 def _plans(deck: KeywordDeck, include_mesh: bool, report: ReferenceReport) -> list[_Plan]:
@@ -347,10 +360,49 @@ def _site(plan: _Plan, line_index: int, name: str, row: int | None) -> Site:
     return Site(plan.block.name, str(plan.block.file.path), plan.block.line_number + line_index, name, row)
 
 
+# Restrict the audit to supported typed cards. Zero IDs can mean "all nodes"
+# elsewhere (e.g. RIGIDWALL_PLANAR), and signed curve references have other
+# interpretations outside this contract. Leave those cases unverified.
+_LOAD_TARGETS = {
+    "*LOAD_SEGMENT_SET": ("ssid", "lcid"),
+    "*LOAD_NODE_SET": ("nsid", "lcid"),
+    "*LOAD_NODE_POINT": ("nid", "lcid"),
+    "*LOAD_BODY_X": ("lcid",), "*LOAD_BODY_Y": ("lcid",), "*LOAD_BODY_Z": ("lcid",),
+    "*BOUNDARY_NON_REFLECTING": ("ssid",),
+    "*BOUNDARY_SPC_SET": ("nsid",),
+    "*BOUNDARY_PRESCRIBED_MOTION_SET": ("nsid", "lcid"),
+    "*BOUNDARY_PRESCRIBED_MOTION_RIGID": ("pid", "lcid"),
+    "*INITIAL_VELOCITY_GENERATION": ("styp", "id"),
+}
+
+
+def _check_load(plan: _Plan, fields: dict, lookup: dict, report: ReferenceReport, row: int | None) -> None:
+    block = plan.block
+    base = lists.base_name(block.name)[0]
+    for name in _LOAD_TARGETS.get(base, ()):
+        if name not in fields:
+            continue
+        slot = fields[name].slot
+        raw = read_text(block.lines[slot.line], slot).strip()
+        value = _ident(raw, lookup)
+        if name == "styp":
+            if value in (1, 2, 3):
+                continue
+            reason = "Cannot determine initial velocity target type. Supported STYP values are 1, 2 and 3."
+        elif value is None:
+            reason = "Cannot verify this target as a positive integer reference"
+        else:
+            continue
+        report.load_issue(_site(plan, slot.line, name, row), raw, reason, first=not plan.load_unchecked)
+        plan.load_unchecked = True
+
+
 def _checked_pairs(plan: _Plan, fields: dict, lookup: dict, report: ReferenceReport,
                    row: int | None = None) -> list[tuple[str, str]]:
     """Keep invalid contact types distinct from a blank (= segment set) type field."""
     block = plan.block
+    if fields and block.name.startswith(("*LOAD_", "*BOUNDARY_", "*INITIAL_VELOCITY_GENERATION")):
+        _check_load(plan, fields, lookup, report, row)
     if not block.name.startswith("*CONTACT_") or (not fields and plan.layout.rows):
         return coded_pairs(plan.coded, fields, block, lookup)
     from .contact import SUPPORTED_CONTACTS, contact_family

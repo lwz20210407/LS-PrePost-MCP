@@ -11,6 +11,7 @@ Inputs and outputs are plain JSON types; file paths are strings.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
+from inspect import signature
 from pathlib import Path
 
 import numpy as np
@@ -473,7 +474,8 @@ MESH_OPS = {"detach_shells", "smooth_shells", "transform_nodes", "copy_elements"
             "merge_duplicate_nodes", "delete_elements", "reverse_elements", "unify_shell_normals", "clean_coordinates",
             "quantize_coordinates"}
 PROPERTY_OPS = {"add_material": "material", "add_eos": "eos", "add_section": "section", "add_hourglass": "hourglass"}
-PROPERTY_INSERT_PREFIXES = ("*MAT_", "*EOS_", "*SECTION_", "*HOURGLASS")
+UNIT_INSERT_PREFIXES = ("*MAT_", "*EOS_", "*SECTION_", "*HOURGLASS", "*LOAD_", "*BOUNDARY_",
+                        "*INITIAL_VELOCITY", "*RIGIDWALL_", "*CONSTRAINED_NODAL_RIGID_BODY")
 _UNITS_ERROR = "Declare the unit system of the values (units); nothing is converted"
 SUMMARY_OPS = MESH_OPS | set(PROPERTY_OPS) | {"add_boundary", "set_control", "add_part", "set_part", "add_contact",
                                              "add_joint"}
@@ -486,7 +488,7 @@ def _require_units(edit: dict) -> str:
     return units.strip()
 
 
-def _is_property_keyword(name: str) -> bool:
+def _requires_units(name: str) -> bool:
     stripped = name.strip()
     if not stripped:
         return False
@@ -496,7 +498,7 @@ def _is_property_keyword(name: str) -> bool:
         parsed = text.parse_keyword_line(stripped).name
     except ValueError:
         return False
-    return parsed.startswith(PROPERTY_INSERT_PREFIXES)
+    return parsed.startswith(UNIT_INSERT_PREFIXES)
 
 
 def _setup_op(deck: KeywordDeck, edit: dict) -> dict:
@@ -528,10 +530,15 @@ def _setup_op(deck: KeywordDeck, edit: dict) -> dict:
         return {"units": units, **result}
     units = _require_units(edit)
     kind = edit["kind"]
-    if kind not in loads.KINDS:
+    if not isinstance(kind, str) or kind not in loads.KINDS:
         raise FieldError(f"Unknown boundary kind {kind!r}; use one of {sorted(loads.KINDS)}")
     params = {k: v for k, v in edit.items() if k not in ("op", "kind", "units")}
-    return {"units": units, **loads.KINDS[kind](deck, **params)}
+    action = loads.KINDS[kind]
+    try:
+        signature(action).bind(deck, **params)
+    except TypeError as error:
+        raise FieldError(f"Invalid {kind} arguments: {error}") from error
+    return {"units": units, **action(deck, **params)}
 
 
 def _selected(deck: KeywordDeck, value: dict, entity: str) -> list[int]:
@@ -698,7 +705,7 @@ def _apply(deck: KeywordDeck, edit: dict, *, require_property_units: bool = Fals
                 for fname, value in fields.items():
                     if isinstance(value, str):
                         single_line(value, f"{card['keyword']} {fname}")
-                if _is_property_keyword(card["keyword"]):
+                if _requires_units(card["keyword"]):
                     _require_units(edit)
                 elif edit.get("units") is not None:
                     _require_units(edit)
@@ -710,7 +717,7 @@ def _apply(deck: KeywordDeck, edit: dict, *, require_property_units: bool = Fals
                 raise FieldError("insert requires 'card' or string 'text'")
             if require_property_units:
                 parsed_blocks = parse_blocks(raw_text.lstrip("\ufeff"))
-                if any(blk.kind == "keyword" and _is_property_keyword(blk.name) for blk in parsed_blocks):
+                if any(blk.kind == "keyword" and _requires_units(blk.name) for blk in parsed_blocks):
                     _require_units(edit)
                 elif edit.get("units") is not None:
                     _require_units(edit)
@@ -771,8 +778,14 @@ def edit_deck(path: str, edits: list[dict], *, output_dir: str | None = None, in
     check_mesh = check_mesh or any(_needs_mesh_references(edit) for edit in edits)
     references_before = deck.references(check_mesh)
     applied, summaries = [], []
+    boundary_units = None
     for number, edit in enumerate(edits):
         try:
+            if edit.get("op") == "add_boundary":
+                declared = _require_units(edit)
+                if boundary_units is not None and declared != boundary_units:
+                    raise FieldError("All boundary edits in a batch must declare the same units")
+                boundary_units = declared
             if edit.get("op") in SUMMARY_OPS:
                 before = len(deck.changes)
                 run = _mesh_op if edit["op"] in MESH_OPS else _setup_op
@@ -786,6 +799,9 @@ def edit_deck(path: str, edits: list[dict], *, output_dir: str | None = None, in
         applied.extend({"edit": number, "file": str(c.path), "line": c.line, "keyword": c.keyword,
                         "description": c.description, "exact": c.exact} for c in changes)
     after = deck.references(check_mesh)
+    if after.load_issue_count > references_before.load_issue_count:
+        return {"status": "failed", "written": False, "error": "Edits introduce unverified load references",
+                "load_issues": after.load_issues}
     if after.invalid_contact_count > references_before.invalid_contact_count:
         return {"status": "failed", "written": False, "error": "Edits introduce invalid contact surfaces",
                 "invalid_contact_surfaces": after.invalid_contact_surfaces}
@@ -842,6 +858,7 @@ def check_deck(path: str, include_paths: tuple[str, ...] = (), thresholds: dict 
         errors.append({"kind": "parameter_field", "count": count, "sample": samples})
     parameters_complete = not count and not any(record.definition.error for record in deck.parameters)
     report = deck.references(include_mesh)
+    loads.audit_curve_points(deck, report)
     if report.invalid_contact_count:
         errors.append({"kind": "invalid_contact_surface", "count": report.invalid_contact_count,
                        "sample": report.invalid_contact_surfaces})
