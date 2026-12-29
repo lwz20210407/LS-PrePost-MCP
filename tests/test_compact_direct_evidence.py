@@ -60,6 +60,11 @@ def test_ast_comparison_rejects_dispatched_arguments_or_validation_changes(befor
     ("check_energy", dict(path="glstat", include_parts=False, input_format="ascii", native_check=True)),
     ("render_fringe", dict(path="d3plot", family="solid", quantity="stress_x", state=22, time_units="as_stored")),
     ("extract_database", dict(path="binout", database="deforc", component="x_force", time_units="as_stored")),
+    ("save_model", dict(model="main.k", expected_counts={"nodes": 0, "elements": 0}, expected_part_ids=[])),
+    ("curve_ops", dict(
+        inputs=[dict(name="load", path="data.csv", time_unit="s", value_unit="N", value_column="load")],
+        operations=[dict(op="cross_plot", x="extension", y="load", output="load_extension")],
+    )),
     ("run_script", dict(language="scl", code="exit", context="batch")),
     ("extract_field", dict(path="d3plot", family="shell", quantity="syy", state=102)),
     ("extract_history", dict(path="d3plot", domain="node", quantity="disp_z", time_units="as_stored")),
@@ -79,7 +84,7 @@ def test_direct_post_calls_preserve_arguments_and_never_acquire_gui_state(tmp_pa
     monkeypatch.setattr(compact_server, "operation_route", lambda *args: pytest.fail("GUI lookup"))
     monkeypatch.setattr(service, "_session_manager", lambda: pytest.fail("session lookup"))
     tools = compact_server.CompactTools(service)
-    args = request_args.copy() if name == "run_script" else dict(request_args, units="as_stored")
+    args = request_args.copy() if name in {"run_script", "save_model", "curve_ops"} else dict(request_args, units="as_stored")
     assert tools.lspp_describe_operation(name, "direct")["method"] == name
     assert tools.lspp_run_operation(name, args, "direct", preview=True)["executed"] is False
     with pytest.raises(ValidationError):

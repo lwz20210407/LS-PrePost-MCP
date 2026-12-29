@@ -9,6 +9,7 @@ from pathlib import Path
 
 from examples.workflows import fair_train_data as source
 from examples.workflows.fair_train import OUTPUTS
+from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.server_policy_evidence import assert_server_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,6 +72,9 @@ def test_published_pre_peak_data_and_both_interfaces():
         if name == "src/ls_prepost_mcp/server.py":
             # Canonical curve_ops avoids the legacy parser.
             assert_server_extension(ROOT / name, checksum)
+        elif name == "src/ls_prepost_mcp/compact_server.py":
+            # engineering_request.call sends curve_ops through execution="direct".
+            assert_compact_direct_extension(ROOT / name, checksum)
         else:
             assert digest(ROOT / name) == checksum
     rows = proof["specimens"]

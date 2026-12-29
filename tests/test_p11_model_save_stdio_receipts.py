@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 
+from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +31,9 @@ def test_save_model_stdio_five_builds_bind_source_and_preserve_previous_failure(
     assert record["plan_sha256"] == "4ea12462b33d13d719195edd84bccfc1fe2e92c68bbffba299fcaaa4bf2dc7a0"
     assert len(record["source_identity"]) == 14
     for path, checksum in record["source_identity"].items():
+        if path == "src/ls_prepost_mcp/compact_server.py":
+            assert_compact_direct_extension(ROOT / path, checksum)
+            continue
         content = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
         assert hashlib.sha256(content).hexdigest() == checksum, path
     prior = record["prior"]
