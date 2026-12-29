@@ -68,12 +68,28 @@ def variants(raw):
     return items
 
 
+def _host_coverage(name, host):
+    """Only the solid with missing node 90 is excluded from the aspect-ratio check."""
+    missing = name == "missing_node"
+    expected = dict(complete=not missing)
+    if missing:
+        expected.update(thresholds_incomplete=["aspect_ratio"], not_evaluated=[
+            dict(keyword="*ELEMENT_SOLID", count=1, ids=[1], ids_truncated=False, reason="undefined node references"),
+        ])
+    coverage = host["quality"]["quality_coverage"]
+    require(host["complete"] is (not missing) and coverage == expected
+            and not host["thresholds_not_applied"] and host["threshold_violations"] == int(name == "stretched"),
+            "Unexpected quality coverage for " + name)
+    return coverage
+
+
 def host_findings(name, model, reply):
     """Preserve the difference between host errors, caller thresholds and advisory diagnostics."""
     host = reply["data"]
     require(reply["status"] == "succeeded" and reply["operation"] == "check_model"
-            and host["read_only"] is host["mesh_checked"] is host["complete"] is True
+            and host["read_only"] is host["mesh_checked"] is True
             and not host["unchecked"] and not host["warnings"], "Incomplete host check")
+    coverage = _host_coverage(name, host)
     refs, quality = host["references"], host["quality"]
     unused = {"unused": [901], "missing_material": [1]}.get(name, [])
     nodes = 25 if name == "coincident" else 24
@@ -111,7 +127,7 @@ def host_findings(name, model, reply):
             and aspect["max"] == (4.0 if bad else 1.0) and volume["min"] == (-64.0 if name == "inverted" else 64.0)
             and metrics["min_scaled_jacobian"]["min"] == (-1.0 if name == "inverted" else 1.0),
             "Unexpected geometry, threshold result or coincidence")
-    return dict(ok=host["ok"], errors=[e["kind"] for e in expected], unused_material_ids=unused,
+    return dict(ok=host["ok"], quality_coverage=coverage, errors=[e["kind"] for e in expected], unused_material_ids=unused,
                 detached_node_ids=missing, coincident_pairs=pairs, threshold_failed_ids=bad,
                 maximum_aspect_ratio=aspect["max"], minimum_signed_volume=volume["min"], graded=metrics["count"],
                 nodes=nodes, elements=refs["defined"]["solid"])

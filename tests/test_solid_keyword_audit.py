@@ -194,3 +194,41 @@ def test_missing_or_oversized_job_file_is_not_trusted(tmp_path):
     with pytest.raises(ValueError, match="bounded"):
         batch.read_local(path, 4)
     assert batch.read_local(path, 5) == b"12345"
+
+
+def _coverage_case():
+    coverage = dict(complete=False, thresholds_incomplete=["aspect_ratio"], not_evaluated=[
+        dict(keyword="*ELEMENT_SOLID", count=1, ids=[1], ids_truncated=False, reason="undefined node references"),
+    ])
+    return dict(complete=False, quality=dict(quality_coverage=coverage), thresholds_not_applied=[], threshold_violations=0)
+
+
+def test_public_solid_audit_preserves_missing_corner_and_incomplete_limit():
+    host = _coverage_case()
+    assert audit._host_coverage("missing_node", host) == host["quality"]["quality_coverage"]
+    with pytest.raises(ValueError, match="quality coverage"):
+        audit._host_coverage("clean", host)
+    host.update(complete=True, quality=dict(quality_coverage=dict(complete=True)))
+    assert audit._host_coverage("clean", host) == {"complete": True}
+    with pytest.raises(ValueError, match="quality coverage"):
+        audit._host_coverage("missing_node", host)
+
+
+@pytest.mark.parametrize("change", ["complete", "wrong_id", "truncated", "limit", "not_applied", "violations"])
+def test_missing_corner_does_not_allow_other_coverage_gaps(change):
+    host = _coverage_case()
+    coverage = host["quality"]["quality_coverage"]
+    if change == "complete":
+        host["complete"] = True
+    elif change == "wrong_id":
+        coverage["not_evaluated"][0]["ids"] = [2]
+    elif change == "truncated":
+        coverage["not_evaluated"][0]["ids_truncated"] = True
+    elif change == "limit":
+        coverage["thresholds_incomplete"] = []
+    elif change == "not_applied":
+        host["thresholds_not_applied"] = ["aspect_ratio"]
+    else:
+        host["threshold_violations"] = 1
+    with pytest.raises(ValueError, match="quality coverage"):
+        audit._host_coverage("missing_node", host)
