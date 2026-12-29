@@ -89,7 +89,9 @@ def capture(service, source, snapshot, output, exe, state, requested_time, part_
         db = family_reader.open(state_array_filter=fields)
         arrays = {str(getattr(k, "value", k)): v for k, v in db.arrays.items()}
         stored_layout(arrays, family, quantity, state, time, part_id, reader.data["sampling"]["count"], population)
-        mesh = fringe_shell.geometry(arrays, state) if project else None
+        # stored_layout has already matched the complete Part population to the stored owners.
+        selected_ids = population if part_id is not None else None
+        mesh = fringe_shell.geometry(arrays, state, selected_ids=selected_ids) if project else None
         header = db.header
         del db, arrays
     low, high = min(live.values()), max(live.values())
@@ -102,7 +104,8 @@ def capture(service, source, snapshot, output, exe, state, requested_time, part_
         scl, commands = make_program(state, time, part_id, low, high, view, zoom=zoom, builtin=builtin, **request)
     else:
         require(len(live) == len(population), "Cannot check averaging across deleted shells")
-        scl, commands = averaged(state, time, [low, high], quantity, layer, stored_point, averaging)
+        scl, commands = averaged(state, time, [low, high], quantity, layer, stored_point, averaging,
+                                 part_id=part_id, zoom=zoom)
     job, files = submit_render(service, source, snapshot, output / "field.scl", scl, commands,
                                OUTPUTS, jobs, private=private)
     folder = files["native.csv"].parent
