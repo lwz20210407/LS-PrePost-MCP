@@ -12,6 +12,7 @@ import numpy as np
 from .core.contracts import CheckResult, IdSelection, JobResult, NoSelection, Selector
 from .core.validation import unit_label
 from .domain.model import KeywordDeck, geometry
+from .domain.model.endpoint_ownership import _endpoint_table, _uid, keyword_part_rows
 from .domain.model.layouts import Unsupported
 from .domain.model.operations import inspect_loaded_deck
 from .domain.model.selectors import resolve
@@ -33,76 +34,6 @@ def _sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def _uid(value):
-    return (
-        int(value)
-        if isinstance(value, (int, np.integer)) and not isinstance(value, (bool, np.bool_)) and value > 0
-        else None
-    )
-
-
-def keyword_part_rows(deck, info):
-    """Complete the Part inventory from the same loaded snapshot, including explicit PART_CONTACT."""
-    parts = [dict(row, source="model_info") for row in info["parts"]]
-    contacts = {}
-    for block in deck.blocks("*PART_CONTACT"):
-        if block.name != "*PART_CONTACT":
-            raise ValueError("Unsupported *PART_CONTACT variant")
-        ids = {key: _uid(deck.get(block, key).value) for key in ("pid", "mid", "secid")}
-        if None in ids.values() or ids["pid"] in contacts:
-            raise ValueError("Invalid or duplicate *PART_CONTACT identity")
-        contacts[ids["pid"]] = dict(
-            **ids,
-            keyword=block.name,
-            heading=deck.get(block, "title").value,
-            file=str(block.file.path),
-            line=block.line_number,
-            source="KeywordDeck.get",
-        )
-    # If the upstream overview also supplies this card, bind it to the
-    # actual declaration and keep just one copy. Never overwrite a collision.
-    for row in parts:
-        if row["keyword"] != "*PART_CONTACT":
-            continue
-        match = contacts.pop(row["pid"], None)
-        if not match or any(row.get(k) != match[k] for k in ("mid", "secid", "file", "line")):
-            raise ValueError("Inconsistent *PART_CONTACT declaration")
-    parts.extend(contacts.values())
-    if len({row["pid"] for row in parts}) != len(parts):
-        raise ValueError("Duplicate Part IDs cannot be identified unambiguously")
-    return parts
-
-
-def _endpoint_table(deck, info, definitions, node_ids, family):
-    """Read only ordinary two-endpoint connectivity through the shared keyword layouts."""
-    keyword = "*ELEMENT_" + family.upper()
-    section_kind = "*SECTION_" + family.upper()
-    rows, seen = [], set()
-    for block in deck.blocks(keyword):
-        if block.name != keyword:
-            raise ValueError(f"Only plain {keyword} endpoint connectivity is supported")
-        for row in deck.layout(block).rows:
-            values = tuple(_uid(deck.get(block, k, row=row).value) for k in ("eid", "pid", "n1", "n2"))
-            eid, pid, _, _ = values
-            if None in values or eid in seen or pid not in definitions:
-                raise ValueError(f"Invalid {family} ID, Part or endpoint")
-            rows.append(values)
-            seen.add(eid)
-    if not rows or len(rows) != info["elements"].get(keyword):
-        raise ValueError(f"Incomplete {family} endpoint inventory")
-    sections = {}
-    for section in info["sections"]:
-        sections.setdefault(section.get("secid"), []).append(section["keyword"].removesuffix("_TITLE"))
-    for pid in {row[1] for row in rows}:
-        secid = _uid(definitions[pid].get("secid"))
-        if secid is None or sections.get(secid) != [section_kind]:
-            raise ValueError(f"{family.title()} Part requires a unique {family} section")
-    table = np.asarray(rows, dtype=np.int64)
-    if not np.isin(table[:, 2:], node_ids).all():
-        raise ValueError(f"{family.title()} references missing endpoint node")
-    return table[:, 0], table[:, 1], table[:, 2:]
-
-
 def _check_part_scope(predicate, definitions):
     """Check every Part operand before projection to nodes can discard unknown IDs."""
     pending = [predicate]
@@ -121,7 +52,7 @@ def _part_node_filter(deck, predicate, tables):
     """Keep read-only Part filters and ownership rows on the same verified connectivity.
 
     Apply before resolving Boolean operations so a difference can also remove endpoints.
-    Mesh edits retain the selector adapter's original solid/shell scope.
+    Edits use the same endpoint tables and refuse unverifiable endpoint connectivity.
     """
     if predicate.kind == "boolean":
         operands = tuple(_part_node_filter(deck, sub, tables) for sub in predicate.operands)
@@ -231,6 +162,64 @@ def _describe(kind, selected, node_ids, xyz, tables, parts, definitions, warning
     return entities
 
 
+def _keyword_geometry(deck, kind, warnings):
+    """Build the same checked endpoint and shell connectivity for queries and macro picks."""
+    info = inspect_loaded_deck(deck)
+    node_ids, xyz = geometry.nodes(deck)
+    tables = {f: geometry.elements(deck, key, width) for f, (key, width) in FAMILIES.items()}
+    shell_ids, shell_parts, shell_conn = tables["shell"]
+    shell_conn, triangular_shells = geometry._shell_corners(shell_conn)
+    tables["shell"] = shell_ids, shell_parts, shell_conn
+    definitions = {int(row["pid"]): row for row in keyword_part_rows(deck, info)}
+    omitted = {
+        name for name in info["summary"]["keywords"]
+        if name.startswith("*ELEMENT_") and not name.startswith(("*ELEMENT_SOLID", "*ELEMENT_SHELL"))
+    }
+    if kind in ("node", "part"):
+        for family in ("beam", "discrete"):
+            keyword = "*ELEMENT_" + family.upper()
+            if keyword not in omitted:
+                continue
+            try:
+                tables[family] = _endpoint_table(deck, info, definitions, node_ids, family)
+            except (ValueError, KeyError, Unsupported, OverflowError) as error:
+                if kind == "part" and family == "beam":
+                    raise
+                warnings.add(f"{keyword} endpoints unverified: {error}")
+            else:
+                omitted.remove(keyword)
+    parts = np.asarray(sorted(definitions), dtype=np.int64)
+    return node_ids, xyz, tables, parts, definitions, triangular_shells, omitted
+
+
+def _keyword_selection(deck, chosen, tables, definitions, omitted, warnings):
+    kind = chosen.entity_type
+    _check_part_scope(chosen.predicate, definitions)
+    selection = chosen
+    if kind == "node" and ("beam" in tables or "discrete" in tables):
+        predicate = _part_node_filter(deck, chosen.predicate, tables)
+        selection = chosen.model_copy(update={"predicate": predicate})
+    selected = resolve(deck, selection)
+    warnings.update(deck.warnings)
+    if omitted:
+        warnings.add("Ownership/bounds omit unsupported element connectivity")
+    return selected
+
+
+def _mark_triangles(rows, shell_ids, triangular_shells):
+    triangular_ids = set(shell_ids[triangular_shells].tolist())
+    for row in rows:
+        if row["entity_id"] in triangular_ids:
+            row["connectivity_representation"] = {
+                "topology": "tri3",
+                "stored_slots": 4,
+                "padding": "repeat_third_node",
+                "normalized": True,
+                "raw_keyword_connectivity": False,
+            }
+
+
+
 def query_entities(service, path, selector, source_kind, state, quantity, units, stored_point=None,
                    keyword_model=None):
     chosen = selector if isinstance(selector, Selector) else Selector.model_validate(selector)
@@ -305,40 +294,10 @@ def query_entities(service, path, selector, source_kind, state, quantity, units,
                     raise ValueError("Input has no readable keyword blocks")
                 files = [f.path for f in deck.files.values()]
                 before = {str(f.path): hashlib.sha256(f.original).hexdigest() for f in deck.files.values()}
-                info = inspect_loaded_deck(deck)
-                node_ids, xyz = geometry.nodes(deck)
-                tables = {f: geometry.elements(deck, key, width) for f, (key, width) in FAMILIES.items()}
-                shell_ids, shell_parts, shell_conn = tables["shell"]
-                shell_conn, triangular_shells = geometry._shell_corners(shell_conn)
-                tables["shell"] = shell_ids, shell_parts, shell_conn
-                definitions = {int(row["pid"]): row for row in keyword_part_rows(deck, info)}
-                _check_part_scope(chosen.predicate, definitions)
-                omitted = {
-                    name for name in info["summary"]["keywords"]
-                    if name.startswith("*ELEMENT_") and not name.startswith(("*ELEMENT_SOLID", "*ELEMENT_SHELL"))
-                }
-                if kind in ("node", "part"):
-                    for family in ("beam", "discrete"):
-                        keyword = "*ELEMENT_" + family.upper()
-                        if keyword not in omitted:
-                            continue
-                        try:
-                            tables[family] = _endpoint_table(deck, info, definitions, node_ids, family)
-                        except (ValueError, KeyError, Unsupported, OverflowError) as error:
-                            if kind == "part" and family == "beam":
-                                raise
-                            warnings.add(f"{keyword} endpoints unverified: {error}")
-                        else:
-                            omitted.remove(keyword)
-                parts = np.asarray(sorted(definitions), dtype=np.int64)
-                selection = chosen
-                if kind == "node" and ("beam" in tables or "discrete" in tables):
-                    predicate = _part_node_filter(deck, chosen.predicate, tables)
-                    selection = chosen.model_copy(update={"predicate": predicate})
-                selected = resolve(deck, selection)
-                warnings.update(deck.warnings)
-                if omitted:
-                    warnings.add("Ownership/bounds omit unsupported element connectivity")
+                node_ids, xyz, tables, parts, definitions, triangular_shells, omitted = _keyword_geometry(
+                    deck, kind, warnings
+                )
+                selected = _keyword_selection(deck, chosen, tables, definitions, omitted, warnings)
                 arrays = None
             else:
                 files = service._result_family(str(source))
@@ -409,16 +368,7 @@ def query_entities(service, path, selector, source_kind, state, quantity, units,
                 raise ValueError("Node coordinates must be finite and aligned with stored user IDs")
             rows = _describe(kind, selected, node_ids, xyz, tables, parts, definitions, warnings)
             if source_kind == "keyword" and kind == "shell":
-                triangular_ids = set(shell_ids[triangular_shells].tolist())
-                for row in rows:
-                    if row["entity_id"] in triangular_ids:
-                        row["connectivity_representation"] = {
-                            "topology": "tri3",
-                            "stored_slots": 4,
-                            "padding": "repeat_third_node",
-                            "normalized": True,
-                            "raw_keyword_connectivity": False,
-                        }
+                _mark_triangles(rows, tables["shell"][0], triangular_shells)
             if quantity is not None:
                 if not selected.size:
                     raise ValueError("The selection contains no entities for the requested result")
