@@ -209,8 +209,41 @@ def test_paired_model_and_two_host_profiles_are_explicit_and_bound():
             "domain/model/schema", "domain/results/lasso_backend", "field_metrics_tools", "post_tools", "tensor_field",
         )
     }
+    path = FOLDER / "pair-routing.json"
+    assert digest(path) == "d1184280bffa01cc78072ea14aa55b95cf3f07ead8117ca1925dabc0a969ef19"
+    replay = json.loads(path.read_bytes())
+    assert replay["actual_revision"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert replay["capture_tree"] == "a65b482710788d1c2250d84d62d5384235b52ff0"
+    assert replay["source_snapshot_sha256"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
+    assert replay.keys() == latest.keys()
+    assert all(replay[k] == latest[k] for k in ("inputs", "scope", "result", "reference"))
+    assert all(replay[k] != latest[k] for k in ("driver_sha256", "audit_sha256"))
+    assert len(replay["calls"]) == 2 and {row["profile"] for row in replay["calls"]} == {"full", "compact"}
+    replay_ids = [row[k]["job"] for row in replay["calls"] for k in keys]
+    assert len(set(all_ids + additional + newest + replay_ids)) == 44
+    assert all(re.fullmatch("[0-9a-f]{32}", value) for value in replay_ids)
+    for row in replay["calls"]:
+        previous, = (entry for entry in latest["calls"] if entry["profile"] == row["profile"])
+        assert row["report_sha256"] != previous["report_sha256"]
+        assert row["result_info"]["status"] == "partial" and row["extract_field"]["status"] == "succeeded"
+        for key in keys:
+            assert re.fullmatch("[0-9a-f]{64}", row[key]["sha256"])
+            assert row[key]["sha256"] != previous[key]["sha256"]
+    modules = replay["modules_sha256_lf"]
+    assert modules.keys() == active.keys() | {
+        "examples/workflows/engineering_request.py", "src/ls_prepost_mcp/server.py",
+        "src/ls_prepost_mcp/compact_server.py", "src/ls_prepost_mcp/operation_registry.py",
+        "src/ls_prepost_mcp/data/operations.json",
+    }
+    assert {name for name in active if modules[name] != active[name]} == {
+        "src/ls_prepost_mcp/domain/model/geometry.py", "src/ls_prepost_mcp/domain/model/tables.py",
+    }
+    for file, token in modules.items():
+        assert digest(ROOT / file) == token, file
     for file, token in active.items():
-        assert digest(ROOT / file) == token
+        if modules[file] != token:
+            blob = subprocess.check_output(["git", "show", latest["actual_revision"] + ":" + file], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == token
         if live[file] != token:
             blob = subprocess.check_output(["git", "show", current["actual_revision"] + ":" + file], cwd=ROOT)
             assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == live[file]
