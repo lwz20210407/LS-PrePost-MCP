@@ -36,7 +36,13 @@ def test_ungraded_pyramid_only_blocks_affected_metrics(tmp_path, metric, limit, 
     job, checks = check(tmp_path, b"*ELEMENT_SOLID\n999,4,401,402,403,404,301,301,301,301\n", {metric: limit})
     assert checks["quality_coverage"] == "missing"
     assert checks["caller_quality_limits"] == status
-    assert job.data["quality"]["solids"]["other_degenerate_solids"]["count"] == 1
+    quality = job.data["quality"]
+    solid = quality["solids"]["other_degenerate_solids"]
+    entry, = quality["quality_coverage"]["not_evaluated"]
+    assert entry["keyword"] == "*ELEMENT_SOLID" and entry["reason"] == "unsupported solid connectivity"
+    assert entry["count"] == solid["count"] == 1
+    assert entry["ids"] == solid["ids"] == [999]
+    assert entry["ids_truncated"] is solid["ids_truncated"] is False
     if status == "missing":
         assert job.data["quality"]["quality_coverage"]["thresholds_incomplete"] == [metric]
 
@@ -47,3 +53,23 @@ def test_solid_with_too_few_vertices_is_an_objective_error(tmp_path):
     assert checks["caller_quality_limits"] == "not_applicable"
     issue, = [r for r in job.data["errors"] if r["kind"] == "insufficient_solid_nodes"]
     assert issue["ids"] == [999] and issue["count"] == 1
+
+
+@pytest.mark.parametrize("limit", [None, {"volume": 0.01}])
+def test_ungraded_solid_ids_exclude_missing_nodes_and_retain_the_total(tmp_path, limit):
+    # The missing node and the defined but unsupported six-corner solids have different causes.
+    rows = ["999,4,401,402,403,404,301,9999,9999,9999"]
+    rows.extend(f"{eid},4,401,402,403,404,301,302,302,302" for eid in range(1001, 1202))
+    job, checks = check(tmp_path, ("*ELEMENT_SOLID\n" + "\n".join(rows) + "\n").encode(), limit)
+    quality = job.data["quality"]
+    missing, unsupported = quality["quality_coverage"]["not_evaluated"]
+    assert missing["ids"] == [999] and missing["reason"] == "undefined node references"
+    assert unsupported["reason"] == "unsupported solid connectivity"
+    assert unsupported["keyword"] == "*ELEMENT_SOLID"
+    assert quality["solids"]["hexahedra"]["count"] == 24
+    assert quality["solids"]["tetrahedra"]["count"] == 1
+    for group in (unsupported, quality["solids"]["other_degenerate_solids"]):
+        assert group["count"] == 201 and group["ids_truncated"] is True
+        assert group["ids"] == list(range(1001, 1201))
+    assert checks["quality_coverage"] == "missing"
+    assert checks["caller_quality_limits"] == ("missing" if limit else "not_applicable")
