@@ -1,11 +1,11 @@
-"""Bind saved definitions, reopened model counts and the export to two generations of host receipts."""
+"""Bind saved definitions, reopened model counts and the export to successive generations of host receipts."""
 import json
 import re
 from datetime import datetime
 
 import pytest
 
-from tests.material_contract_history import HERE, digest, read_route, reference_route
+from tests.material_contract_history import HERE, control_route, digest, read_route, reference_route
 
 CAPTURES = {
     "d68": (read_route, 1333,
@@ -14,6 +14,9 @@ CAPTURES = {
     "d69r": (reference_route, 1349,
              "1735152e9a9d6f9f0731a34f683dc9c61f71dc09218fd37e8e0240ae0b63ad86",
              "25bd963c6af4e56a3fce0b122a3c79448a31bc07100f2d17d9b8bc3ba45c604d"),
+    "d74": (control_route, 1367,
+            "9e3e427a2c43b43f1257d52197852e0e8ccc80d88f6a17355bb2d81b8d1f06c6",
+            "84db2aa2ba8e068373818b815b115e169c1cc72499bd87b564654513462ada3e"),
 }
 REFERENCE = {
     k: HERE.parent / (k + "-five-builds") / "evidence.json" for k in ("p02", "p03")
@@ -29,22 +32,29 @@ def capture(revision):
 
 
 def test_material_replays_use_independent_jobs():
-    prior, current = (capture(rev) for rev in ("d68", "d69r"))
+    captures = [capture(rev) for rev in CAPTURES]
     seen = set()
-    for data in (prior, current):
+    for data in captures:
         jobs = {entry["job"] for host in data["host"].values() for entry in host["edits"]}
         for reports in data["runs"].values():
             for row in reports:
                 jobs.update(row["all_jobs"])
         assert len(jobs) == 141 and seen.isdisjoint(jobs)
         seen.update(jobs)
-    for task in ACTIONS:
-        for old, new in zip(prior["runs"][task], current["runs"][task], strict=True):
-            assert old["build"] == new["build"] and old["profile"] == new["profile"]
-            for a, b in zip(old["edits"], new["edits"], strict=True):
-                assert a["status"] == b["status"] and a["output"] == b["output"]
-            if task == "p03":
-                assert old["export_layout"] == new["export_layout"]
+    assert len(seen) == 423
+    for prior, current in zip(captures, captures[1:]):
+        for task in ACTIONS:
+            for old, new in zip(prior["runs"][task], current["runs"][task], strict=True):
+                assert old["build"] == new["build"] and old["profile"] == new["profile"]
+                for a, b in zip(old["edits"], new["edits"], strict=True):
+                    assert a["status"] == b["status"] and a["output"] == b["output"]
+                for a, b in zip(old["saves"], new["saves"], strict=True):
+                    for key in ("tree", "counts", "parts", "main_sha256"):
+                        assert a[key] == b[key]
+                if task == "p03":
+                    assert old["export_layout"] == new["export_layout"]
+                else:
+                    assert old["field_readback"] == new["field_readback"]
 
 
 def as_digest(value):
