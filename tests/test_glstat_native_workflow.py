@@ -149,14 +149,41 @@ def test_single_check_energy_call_five_versions_cover_the_same_stored_channels()
         "src/ls_prepost_mcp/domain/results/energy.py", "src/ls_prepost_mcp/domain/results/energy_readers.py",
         "src/ls_prepost_mcp/energy_tools.py", "src/ls_prepost_mcp/server.py",
     }
-    for name, checksum in after.items():
-        if name == "src/ls_prepost_mcp/compact_server.py":
-            # The measured check_energy requests used direct dispatch in engineering_request.call.
-            assert_compact_direct_extension(ROOT / name, checksum)
-        else:
-            assert digest(ROOT / name) == checksum, name
+    assert_compact_direct_extension(ROOT / "src/ls_prepost_mcp/compact_server.py",
+                                    after["src/ls_prepost_mcp/compact_server.py"])
+    path72 = path.with_name("direct-d72.json")
+    assert digest(path72) == "1d114bdc01de2d4d151a6c24f24431e5fd9a5099a348a944bc451ca4d0886c0c"
+    recent = json.loads(path72.read_bytes())
+    assert recent["head"] == "2d5d432e0bab94fb94d7b771a25aef5d08738874"
+    assert recent["tree"] == "256242729c50f184b4c1bdc64b631ebfb2a61b85"
+    assert recent["snapshot"] == "d80d00a2951fc179ad88442faa4878a2594b1b4d1c5c97dd47a239badc6c11d5"
+    assert recent["plan_sha256"] == "d86f907989dcf062b4e5ca925d5cfdb58a605fdb1330ac2a8b8d572c08c25359"
+    assert recent["audit_sha256"] == "6087cdebf6bbf6210d1518fe08dfdbb5c4f1d3af3d52c10e4878cf263a59b288"
+    assert recent["reference_sha256_lf"] == digest(FILE)
+    modules = recent["modules_sha256_lf"]
+    assert modules.keys() == after.keys()
+    assert {name for name in modules if modules[name] != after[name]} == {
+        "src/ls_prepost_mcp/compact_server.py", "src/ls_prepost_mcp/energy_tools.py",
+        "src/ls_prepost_mcp/domain/results/energy.py", "src/ls_prepost_mcp/domain/results/energy_readers.py",
+    }
+    historical = path.with_name("binary-d68.json")
+    assert digest(historical) == "0008e249c18d85cd8d13b2feb757e8318cebe32d54ac64db4bfa65882436e339"
+    prior_modules = json.loads(historical.read_bytes())["modules_sha256_lf"]
+    for name in ("energy_tools.py", "domain/results/energy.py", "domain/results/energy_readers.py"):
+        assert after["src/ls_prepost_mcp/" + name] == prior_modules[name]
+    for name, checksum in modules.items():
+        assert digest(ROOT / name) == checksum, name
+    assert recent.keys() == measured.keys()
+    assert all(len(study["runs"]) == 15 for study in (measured, recent))
+    assert sum(row["samples"] for row in recent["runs"]) == 116765
+    for original, rerun in zip(measured["runs"], recent["runs"], strict=True):
+        assert original.keys() == rerun.keys()
+        changed = {"host_job", "child", "echo_sha256", "summary_sha256"}
+        assert {k for k in original if original[k] != rerun[k]} - {"pid"} == changed
+        assert rerun["pid"] > 0 and len(rerun["echo_sha256"]) == len(rerun["summary_sha256"]) == 64
     studies = (measured, current_run, new, replay, SINGLE)
     assert len({row[k] for run in studies for row in run["runs"] for k in ("host_job", "child")}) == 150
+    assert len({row[k] for run in (*studies, recent) for row in run["runs"] for k in ("host_job", "child")}) == 180
     assert sum(row["samples"] for row in measured["runs"]) == 116765
     for a, b in zip(current_run["runs"], measured["runs"], strict=True):
         assert a.keys() == b.keys()
