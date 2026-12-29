@@ -258,10 +258,35 @@ def _check_argument_replay(path, baseline, previous, original):
         "src/ls_prepost_mcp/server.py",
     }
     _sources(current["head"], measured)
-    for name, value in measured.items():
+    _compare_load_profiles(current, baseline, [original, previous, baseline])
+    latest_path = path.with_name("card-replay.json")
+    raw = latest_path.read_bytes()
+    assert _digest(raw) == "f425b8b9ecc757e00afbc346a00777a42409c0e231a8eda299ab4f7f9fcad606"
+    latest = json.loads(raw)
+    assert latest["schema"] == 3 and latest["source_count"] == 1333
+    assert latest["head"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert latest["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert latest["snapshot"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    assert latest.keys() == current.keys()
+    assert {k for k in latest if latest[k] != current[k]} == {
+        "head", "tree", "snapshot", "source_count", "source_files", "drivers",
+        "context_sha256", "completion_sha256", "profiles",
+    }
+    files = latest["source_files"]
+    assert files.keys() == measured.keys()
+    assert {k for k in measured if measured[k] != files[k]} == {
+        "src/ls_prepost_mcp/domain/model/operations.py",
+        "src/ls_prepost_mcp/domain/model/references.py",
+        "src/ls_prepost_mcp/domain/model/deck.py",
+    }
+    _sources(latest["head"], files)
+    for name, value in files.items():
         assert _digest((ROOT / name).read_bytes()) == value, name
+    _compare_load_profiles(latest, current, [original, previous, baseline, current])
 
-    history = json.dumps([original, previous, baseline])
+
+def _compare_load_profiles(current, baseline, earlier):
+    history = json.dumps(earlier)
     requests, ids, jobs = set(), set(), set()
     assert current["profiles"].keys() == baseline["profiles"].keys()
     for profile, run in current["profiles"].items():
