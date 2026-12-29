@@ -56,6 +56,26 @@ def _history_node_argument(prefix, suffix):
             and re.fullmatch(r"/0[ \t]*", suffix))
 
 
+def _distance_node_arguments(line, parameters, defaults, bound_picks):
+    """Only measure dist accepts the N prefix on both complete node operands."""
+    pair = re.fullmatch(r"[ \t]*(?i:measure[ \t]+dist)[ \t]+N(\S+)[ \t]+N(\S+)[ \t]*", line, re.ASCII)
+    if not pair:
+        return False
+    for token in pair.groups():
+        if ref := REFERENCE.fullmatch(token):
+            name = ref[1] or ref[2]
+            if ref[3] != "n" and (ref[3] is not None or name in bound_picks):
+                return False
+            value = parameters.get(name, defaults.get(name))
+        elif re.fullmatch(r"[1-9][0-9]{0,9}", token):
+            value = int(token)
+        else:
+            return False
+        if type(value) is not int or not 1 <= value <= 2_000_000_000:
+            return False
+    return True
+
+
 def bind_line(line, values, number):
     if comment(line):
         return line
@@ -187,7 +207,8 @@ def compile_macro(code, parameters, macro_name=None, *, bound_picks=()):
             if match.end() < len(line) and line[match.end()] == '(':
                 raise syntax_error(number, 'Unsupported native pick suffix')
             key, pick = match[1] or match[2], match[3]
-            if key in bound_picks:
+            if key in bound_picks and not (
+                    pick == "n" and _distance_node_arguments(line, parameters, defaults, bound_picks)):
                 prefix, suffix = line[:match.start()], line[match.end():]
                 node_slot = pick == "n" and _history_node_argument(prefix, suffix)
                 if (not prefix.strip() or not prefix[-1].isspace() or prefix.count('"') % 2
