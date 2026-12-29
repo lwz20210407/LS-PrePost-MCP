@@ -10,7 +10,9 @@ from pathlib import Path
 import numpy as np
 
 from . import native_binout_scl as scl
-from . import native_spcforc_xy as xy
+from . import native_binout_xy as xy
+from . import native_rcforc_xy as rc
+from . import native_spcforc_xy as spc
 from .core.contracts import JobResult
 from .domain.results import mpp_shards
 from .jobs import fingerprint
@@ -248,9 +250,9 @@ def verify(service, source, plan, manifest, result):
     native_options = {
         key: params[key] for key in ("database", "branch", "component", "units", "time_units", "entity_ids")
     }
-    request = xy.select(plan, data)
+    request = spc.select(plan, data) or rc.select(plan, data, columns)
     method = "command_file" if request else "scl"
-    symbol = f"spcforc/{request.component}" if request else plan.symbol
+    symbol = f"{data['database']}/{request.component}" if request else plan.symbol
     native_options.update(shard=owner.name, symbol=symbol, states=len(times))
     files = {}
 
@@ -266,7 +268,7 @@ def verify(service, source, plan, manifest, result):
             or staged.resolve(strict=True) != staged
             or digest(staged) != plan.files[owner]["sha256"]
         ):
-            raise ValueError("SPCFORC XY requires one unchanged staged binout")
+            raise ValueError("Native XY requires one unchanged staged binout")
         return staged
 
     def build(directory):
@@ -290,10 +292,16 @@ def verify(service, source, plan, manifest, result):
             raise ValueError("Unexpected native binout output path")
         stamp = identity(path)
         if request:
-            title = xy.title(checked_copy(directory))
-            x, y = xy.read_xy(path, request, title, len(times))
+            staged = checked_copy(directory)
+            if isinstance(request, rc.Request):
+                title = rc.title(staged, request, data["stored_columns"])
+                registry = dict(contact_columns=[list(pair) for pair in columns])
+            else:
+                title = spc.title(staged)
+                registry = dict(node_registry=data["entity_metadata"]["entity_id_source"])
+            x, y = xy.read_xy(path, request, title, len(times), len(columns))
             compared = _agreement(columns, times, values, x, y)
-            compared.update(native_method="binaski plot", node_registry=data["entity_metadata"]["entity_id_source"])
+            compared.update(native_method="binaski plot", **registry)
             checked_copy(directory)
         else:
             compared = compare(path, columns, times, values)

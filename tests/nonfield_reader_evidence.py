@@ -33,15 +33,50 @@ def assert_nonfield_reader(path, archived_sha):
 BINOUT = "src/ls_prepost_mcp/native_binout_database.py"
 
 
+def checked_d90_binout():
+    """Bind the original SPCFORC path and compare the shared XY decoder after factoring it out."""
+    d90 = "7fd277db18e96c12f0dc126fcb75edd2b3420b36"
+    folder = (ROOT / BINOUT).parent
+    old = {}
+    for name, expected in {
+        "native_binout_database.py": "603cd0388b725dc079c558370f32c37311fbd19a5b6681486f5d64be71e17845",
+        "native_spcforc_xy.py": "218f60eb0c37536797012515867b73813eb3db3ca9ae3c64676adb1816592f08",
+    }.items():
+        src = "src/ls_prepost_mcp/" + name
+        old[name] = subprocess.check_output(["git", "show", d90 + ":" + src], cwd=ROOT)
+        assert hashlib.sha256(old[name]).hexdigest() == expected
+    current = {}
+    for name, expected in {
+        "native_binout_database.py": "1eef9d056a78361d8bbde4c1243d09239af804aed37a1ece7dd38d383b903d16",
+        "native_binout_xy.py": "109a9a65e693d73f1e49eb7540312058c219503a17cce431db1e483e15888857",
+        "native_spcforc_xy.py": "bc1a844a6c5597bbbac43a6a64c97e5115c662a8deb9211bf377b82ecb8673db",
+        "native_rcforc_xy.py": "e5015a1d9d3fce3624717c165dd7fec0b4eab3c474ebe36dfd5ec1edf26a1fb1",
+    }.items():
+        source = folder / name
+        assert source.resolve(strict=True) == source
+        current[name] = source.read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(current[name]).hexdigest() == expected
+    marker = b'    if "," in expected_title'
+    prior = old["native_spcforc_xy.py"].split(marker)[1].split(b"def select(")[0].rstrip()
+    shared = current["native_binout_xy.py"].split(marker)[1].rstrip()
+    assert shared == (
+        prior.replace(b"len(request.ids)", b"width")
+        .replace(b"SPCFORC XY", b"binout XY")
+        .replace(b"axis, node IDs", b"axis, entity IDs")
+    )
+    assert old["native_binout_database.py"].split(b"def _columns(")[1].split(b"def verify(")[0] == (
+        current["native_binout_database.py"].split(b"def _columns(")[1].split(b"def verify(")[0]
+    )
+    return old
+
+
 def checked_d84_binout(path):
     """Bind the D84 measurement before the separate typed SPCFORC XY path."""
     assert path == ROOT / BINOUT and path.resolve(strict=True) == path
     d84 = "61da645d725ec064b114a1e21e1fbd2e13ef5b8d"
     old = subprocess.check_output(["git", "show", d84 + ":" + BINOUT], cwd=ROOT)
     current = path.read_bytes().replace(b"\r\n", b"\n")
-    assert hashlib.sha256(current).hexdigest() == "603cd0388b725dc079c558370f32c37311fbd19a5b6681486f5d64be71e17845"
-    xy = path.with_name("native_spcforc_xy.py").read_bytes().replace(b"\r\n", b"\n")
-    assert hashlib.sha256(xy).hexdigest() == "218f60eb0c37536797012515867b73813eb3db3ca9ae3c64676adb1816592f08"
+    checked_d90_binout()
     assert hashlib.sha256(old).hexdigest() == "222aace52e11746b107ce816746d3feff841493407e0d4b5f0196ce198d4cfe0"
     # Both native formats still use the same tolerances, per-curve peak
     # calculation and stored-ID order. The D84 lexical checks are unchanged.

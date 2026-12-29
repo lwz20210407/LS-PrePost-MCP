@@ -6,6 +6,9 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.nonfield_reader_evidence import checked_d90_binout
+from tests.results_help_evidence import checked_source
+
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT / "docs/decisions/evidence/q06-native-binout-refresh"
 
@@ -30,11 +33,18 @@ def test_two_failed_header_assumptions_are_distinct_from_the_native_diagnostics(
         "native_binout_database.py", "native_spcforc_xy.py", "native_binout_scl.py", "native_numbers.py",
         "domain/results/mpp_shards.py", "results_target_tools.py",
     }
+    d90 = checked_d90_binout()
     for name, digest in proof["modules"].items():
         relative = "src/ls_prepost_mcp/" + name
         original = subprocess.check_output(["git", "show", proof["source"]["head"] + ":" + relative], cwd=ROOT)
         active = (ROOT / relative).read_bytes().replace(b"\r\n", b"\n")
-        assert hashlib.sha256(original).hexdigest() == digest and original == active
+        assert hashlib.sha256(original).hexdigest() == digest
+        if name in d90:
+            assert original == d90[name]
+        elif name == "results_target_tools.py":
+            checked_source(ROOT / relative)
+        else:
+            assert original == active
     controls = proof["original_controls"]
     assert {k: c["group"] for k, c in controls.items()} == {"xya": "413f", "xyb": "413m"}
     for item in controls.values():

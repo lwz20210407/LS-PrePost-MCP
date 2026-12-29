@@ -62,8 +62,9 @@ class ResultsTargetTools:
         headless LS-PrePost and compares all times/values. Reader values are never replaced.
         For binout, native_check compares stored GLSTAT and MATSUM energy channels, NODOUT vectors,
         RCFORC and SPCFORC forces/moments, selected SLEOUT energies and ELOUT beam scalars with
-        staged LS-PrePost. SPCFORC x_force and x_moment use binaski plot on file versions
-        4.10.0.1, 4.11.0.1, 4.12.0.1 and 4.13.0.1 when stored in binout or binout0000.
+        staged LS-PrePost. On file versions 4.10.0.1, 4.11.0.1, 4.12.0.1 and 4.13.0.1,
+        binaski plot checks SPCFORC x_force and x_moment stored in binout or binout0000,
+        and RCFORC y_force and x_moment stored in binout0000 by contact ID and side.
         Other supported binout checks use SCLBinout. One owning shard, no size continuations,
         at most 1000 curves and one million samples. No physical unit or coordinate conversion.
         ASCII GLSTAT supports kinetic_energy/internal_energy/total_energy/hourglass_energy/time_step,

@@ -5,12 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-import numpy as np
-
-from .domain.results import mpp_shards
-from .domain.results.lasso_backend import _lasso
+from . import native_binout_xy as xy
 from .native import commands
-from .native_numbers import parse_native_number
 
 # T and R are the distinct LS-PrePost labels for translations and rotations.
 _FIELDS = {"x_force": ("force_ids", "T"), "x_moment": ("moment_ids", "R")}
@@ -54,52 +50,17 @@ class Request:
 
 
 def title(owner: Path) -> str:
-    """Read the exact source title for the fixed-width first line."""
-    _, binout, _ = _lasso()
-    reader = mpp_shards._open(binout, owner)
-    try:
-        source = reader.read("spcforc", "title")
-    finally:
-        reader.lsda.close()
-    if not isinstance(source, str) or not source.isascii() or any(not c.isprintable() or c == "," for c in source):
-        raise ValueError("Unverifiable SPCFORC XY title")
-    return source[:60].ljust(60)
+    return xy.format_title(xy.metadata(owner, "spcforc", ["title"])["title"])
 
 
 def read_xy(path: Path, request: Request, expected_title: str, states: int):
-    """Keep node identity, layout and clock independent of numerical agreement."""
-    if type(states) is not int or not 1 <= states * len(request.ids) <= 1_000_000:
-        raise ValueError("Invalid SPCFORC XY matrix size")
-    if "," in expected_title or len(expected_title) != 60 or not expected_title.isascii() or not expected_title.isprintable():
-        raise ValueError("Invalid source title width or characters")
-    times = np.empty(states)
-    values = np.empty((len(request.ids), states))
-    with path.open("r", encoding="ascii", newline=None) as stream:
-        if stream.readline() != f"{expected_title},{request.component}\n":
-            raise ValueError("Unexpected SPCFORC XY title or component")
-        if stream.readline() != request.header + "\n":
-            raise ValueError("Unexpected SPCFORC XY time label, axis, node IDs or ordering")
-        for index in range(states):
-            fields = stream.readline().removesuffix("\n").split(",")
-            if len(fields) != len(request.ids) + 2 or fields[-1] != "":
-                raise ValueError(f"Invalid SPCFORC XY width at state {index + 1}")
-            try:
-                times[index] = parse_native_number(fields[0].strip(" "))
-                for col, value in enumerate(fields[1:-1]):
-                    values[col, index] = parse_native_number(value.strip(" "))
-            except ValueError as exc:
-                raise ValueError(f"Invalid SPCFORC XY number at state {index + 1}: {exc}") from exc
-        if stream.readline():
-            raise ValueError("Unexpected trailing SPCFORC XY data")
-    if not np.all(np.diff(times) > 0):
-        raise ValueError("Non-increasing SPCFORC XY time")
-    return np.broadcast_to(times, values.shape), values
+    return xy.read_xy(path, request, expected_title, states, len(request.ids))
 
 
 def select(plan, data):
     """Choose one native route before launch. Never retry a failed comparison."""
     if (
-        plan.file_version not in {"4.10.0.1", "4.11.0.1", "4.12.0.1", "4.13.0.1"}
+        plan.file_version not in xy.LEGACY
         or plan.owner.name not in _OWNERS
         or data["database"] != "spcforc"
         or data["branch"] is not None
