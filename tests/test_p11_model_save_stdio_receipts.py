@@ -7,7 +7,7 @@ from pathlib import Path
 from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
-RECORD = ROOT / "docs/decisions/evidence/p11-save-stdio/argument-guard.json"
+RECORD = ROOT / "docs/decisions/evidence/p11-save-stdio/reopen-guard.json"
 BUILDS = {f"4.{n}.0.1" for n in range(10, 15)}
 TOOLS = {"compact": "lspp_run_operation", "full": "save_model"}
 TYPOS = ["expected_count", "expected_part_id", "output_dir"]
@@ -17,17 +17,17 @@ PARTS = [10, 20, 100]
 
 def read():
     blob = RECORD.read_bytes().replace(b"\r\n", b"\n")
-    assert hashlib.sha256(blob).hexdigest() == "8c1d38c6a7299c872030567a0832c3e406055c76abfe1b56a64e81321fcfaa55"
+    assert hashlib.sha256(blob).hexdigest() == "e4df7973f2e541f3dfa70cf5df0e3ec1b99b75c6e4cb58fda597e0bcafbaf0c2"
     return json.loads(blob)
 
 
 def test_save_model_stdio_five_builds_bind_source_and_preserve_previous_failure():
     record = read()
-    assert record["actual_git_revision"] == "426616d8770b2c9db0ccd2f9e13104891230b436"
-    assert record["source_tree"] == "84fa9528b71db30271b98daa337c49fe61ac10dc"
-    assert record["source_count"] == 1295
-    assert record["source_snapshot_sha256"] == "fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7"
-    assert record["plan_sha256"] == "bd7eb4ed1b61607e3382efd1333a1b06388ab9483039b649ef36b56a036a9dc3"
+    assert record["actual_git_revision"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert record["source_tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert record["source_count"] == 1333
+    assert record["source_snapshot_sha256"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    assert record["plan_sha256"] == "4ea12462b33d13d719195edd84bccfc1fe2e92c68bbffba299fcaaa4bf2dc7a0"
     assert len(record["source_identity"]) == 14
     for path, checksum in record["source_identity"].items():
         content = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
@@ -131,7 +131,21 @@ def test_before_and_after_model_check_change_are_separate_equivalent_runs():
     assert output["source_snapshot_sha256"] == "4cd698456e62e7d08a9dc6a5798407cd0c23349a9f89732956d5642c51e00e47"
     assert output["plan_sha256"] == "44c3d563fb0e14fde68998619806e40e691d5788cfbf757407fb8b1a465d41ff"
     a, b = assembly["source_identity"], output["source_identity"]
-    live = new["source_identity"]
+    guard = RECORD.with_name("argument-guard.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(guard).hexdigest() == "8c1d38c6a7299c872030567a0832c3e406055c76abfe1b56a64e81321fcfaa55"
+    arguments = json.loads(guard)
+    assert arguments["actual_git_revision"] == "426616d8770b2c9db0ccd2f9e13104891230b436"
+    assert arguments["source_tree"] == "84fa9528b71db30271b98daa337c49fe61ac10dc"
+    assert arguments["source_count"] == 1295
+    assert arguments["source_snapshot_sha256"] == "fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7"
+    assert arguments["plan_sha256"] == "bd7eb4ed1b61607e3382efd1333a1b06388ab9483039b649ef36b56a036a9dc3"
+    live = arguments["source_identity"]
+    current = new["source_identity"]
+    assert current.keys() == live.keys()
+    assert {path for path in live if live[path] != current[path]} == {
+        "src/ls_prepost_mcp/domain/model/deck.py", "src/ls_prepost_mcp/domain/model/persist.py",
+        "src/ls_prepost_mcp/embedded.py", "src/ls_prepost_mcp/model_save.py", "src/ls_prepost_mcp/service.py",
+    }
     assert b.keys() == live.keys()
     assert {path for path in b if b[path] != live[path]} == {
         "src/ls_prepost_mcp/server.py", "src/ls_prepost_mcp/model_target_tools.py",
@@ -142,7 +156,7 @@ def test_before_and_after_model_check_change_are_separate_equivalent_runs():
         "src/ls_prepost_mcp/domain/model/persist.py",
     }
     for key in ("task", "input_tree", "prior", "auditor_sha256"):
-        assert old[key] == last[key] == assembly[key] == output[key] == new[key]
+        assert old[key] == last[key] == assembly[key] == output[key] == arguments[key] == new[key]
     for former, recent in ((old, last), (last, assembly)):
         prior_modules, current_modules = former["source_identity"], recent["source_identity"]
         assert current_modules.keys() == prior_modules.keys()
@@ -150,7 +164,7 @@ def test_before_and_after_model_check_change_are_separate_equivalent_runs():
             "src/ls_prepost_mcp/model_target_tools.py"
         }
     ids, receipts = [], []
-    for record in (old, last, assembly, output, new):
+    for record in (old, last, assembly, output, arguments, new):
         for group in record["groups"]:
             for request in group["requests"]:
                 ids.append(request.pop("job_id"))
@@ -160,6 +174,6 @@ def test_before_and_after_model_check_change_are_separate_equivalent_runs():
                     receipts.append(check.pop("engine_sha256"))
                     receipts.append(check.pop("reply_sha256"))
                     assert check.pop("pid") > 0
-    assert len(ids) == len(set(ids)) == 350
-    assert len(receipts) == len(set(receipts)) == 550
-    assert old["groups"] == last["groups"] == assembly["groups"] == output["groups"] == new["groups"]
+    assert len(ids) == len(set(ids)) == 420
+    assert len(receipts) == len(set(receipts)) == 660
+    assert old["groups"] == last["groups"] == assembly["groups"] == output["groups"] == arguments["groups"] == new["groups"]
