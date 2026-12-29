@@ -54,7 +54,11 @@ def test_save_model_stdio_five_builds_bind_source_and_preserve_previous_failure(
 
 
 def test_save_model_stdio_unknown_arguments_create_no_jobs_or_outputs():
-    for group in read()["groups"]:
+    _check_unknown_arguments(read())
+
+
+def _check_unknown_arguments(record):
+    for group in record["groups"]:
         fields = group["unknown_fields"]
         assert [r["field"] for r in fields] == TYPOS
         for row in fields:
@@ -65,7 +69,10 @@ def test_save_model_stdio_unknown_arguments_create_no_jobs_or_outputs():
 
 
 def test_save_model_stdio_completes_raw_reopen_or_refuses_before_writing():
-    record = read()
+    _verify_native_counts(read(), dict(COUNTS, nodes=1947), [10, 20, 101])
+
+
+def _verify_native_counts(record, wrong_counts, wrong_parts):
     source = record["input_tree"]
     assert source["tree"] == "9d281ffdfffe187de61f688095cf96dcd63c35aa75169aa5234becc6e1f86528"
     assert set(source["files"]) == {"mainboltaexpl.k", "bolted_connection_a.k", "control_explicit.k", "includes.k"}
@@ -76,8 +83,8 @@ def test_save_model_stdio_completes_raw_reopen_or_refuses_before_writing():
         for row in group["requests"]:
             ids.append(row["job_id"])
             kind = row["case"]
-            expected_counts = dict(COUNTS, nodes=1947) if kind == "count" else COUNTS
-            expected_parts = [10, 20, 101] if kind == "part" else PARTS
+            expected_counts = wrong_counts if kind == "count" else COUNTS
+            expected_parts = wrong_parts if kind == "part" else PARTS
             assert row["parameters"] == dict(expected_counts=expected_counts, expected_part_ids=expected_parts)
             assert row["expected"] == dict(counts=expected_counts, part_ids=expected_parts)
             expected_phases = {"before_save"}
@@ -101,6 +108,34 @@ def test_save_model_stdio_completes_raw_reopen_or_refuses_before_writing():
                 assert obs["counts"] == dict(COUNTS, states=1) and obs["part_ids"] == PARTS
     assert len(ids) == len(set(ids)) == 70
     assert len(receipts) == len(set(receipts)) == 40
+    return set(ids), set(receipts)
+
+
+def test_zero_count_and_empty_part_expectations_are_preserved_and_checked_before_writing():
+    blob = RECORD.with_name("zero-counts.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(blob).hexdigest() == "936d99bb4d1e909ef830eccb87ce0b46831036747abb4dd5f5c9b3b7338115b2"
+    latest, old = json.loads(blob), read()
+    assert latest["actual_git_revision"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert latest["source_tree"] == "a65b482710788d1c2250d84d62d5384235b52ff0"
+    assert latest["source_snapshot_sha256"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
+    assert latest["plan_sha256"] == "61d9b9feeb6a4e52c780c2de874b9e5a7d2879c33a95e4743bb7d09a6aff90eb"
+    assert latest["source_count"] == 1349 and latest["input_tree"] == old["input_tree"]
+    assert latest["prior"] == old["prior"]
+    before, after = old["source_identity"], latest["source_identity"]
+    assert after.keys() - before.keys() == {"src/ls_prepost_mcp/domain/model/tree.py"}
+    assert {key for key in before if before[key] != after[key]} == {"src/ls_prepost_mcp/compact_server.py"}
+    for name, expected in after.items():
+        assert hashlib.sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == expected
+    prior = {(g["version"], g["profile"]): g for g in old["groups"]}
+    for group in latest["groups"]:
+        first = prior.pop((group["version"], group["profile"]))
+        for key in ("executable_sha256", "config_sha256", "schema_sha256"):
+            assert group[key] == first[key]
+    assert not prior
+    _check_unknown_arguments(latest)
+    original, engines = _verify_native_counts(old, dict(COUNTS, nodes=1947), [10, 20, 101])
+    jobs, receipts = _verify_native_counts(latest, dict(nodes=0, elements=0), [])
+    assert jobs.isdisjoint(original) and receipts.isdisjoint(engines)
 
 
 def test_before_and_after_model_check_change_are_separate_equivalent_runs():

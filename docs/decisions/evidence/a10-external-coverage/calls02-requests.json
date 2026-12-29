@@ -1,0 +1,34 @@
+[
+  {
+    "label": "python-data",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "get_data",
+      "category": "api",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": [
+      "api",
+      "lstc-scripting-r11",
+      180
+    ]
+  },
+  {
+    "label": "python-data",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "get_data",
+      "category": "api",
+      "limit": 50,
+      "include_private": true
+    },
+    "expected": [
+      "api",
+      "lstc-scripting-r11",
+      180
+    ]
+  }
+]

@@ -1,0 +1,2115 @@
+{
+  "task": "P11",
+  "head": "7a122b236ef696d2961eec6e8f7085b7fb62327a",
+  "tree": "9d93d56d5d7662297934ed7c8c9e0a6db5ea0363",
+  "snapshot": "856599aa22b5036df0ad357394baf28545f90a9dc3da5dc3b06458ea7fa8dfdf",
+  "launcher": "36320a52f3cacbe554ab54d8134bc6b4e033147957c4d34a8cbea07dac24f89e",
+  "auditor": "6ca34d94fc548ac56ed13aef055fab6c9724adb498b2575648584ec34b3e20f2",
+  "files_lf": {
+    "tests/test_save_reopen_drift_native.py": "8ff6419bcbd117eb9a7e27774ee87d3efc8c294e941c303bbeedf960b4416851",
+    "tests/test_save_model.py": "d725c6f531a6c0fc14bac442cf9931ea8017779bd50573bd387aca738ca27859",
+    "tests/conftest.py": "e1dc764887f02a55513d932e87b078d8481e938410e11342862e6aa0e00a1868",
+    "src/ls_prepost_mcp/model_save.py": "fa4fe491b2ea2889a0085879db5c84f077af268f11f08cdb635725f4676b24b8",
+    "src/ls_prepost_mcp/service.py": "f87a8d8ab09ba47b98afa8c16df8945a98672d251c54b60faa74fe91c62352ab",
+    "src/ls_prepost_mcp/embedded.py": "bf8b03e605128a874c46c9afe1834b2e788440e2066dc5044fb1582c675b9512",
+    "src/ls_prepost_mcp/server.py": "71b954884d081c281fb98918f8a2adc58fc9a03683847bfda621fbf0012cd640",
+    "src/ls_prepost_mcp/compact_server.py": "8b1bf2051503d21e1d2c0a8511b3f20a5631a0386db83efab93f2fbe17df73ee",
+    "src/ls_prepost_mcp/domain/model/deck.py": "979f6636c13f103285bbb521ea2cc75ba2017fb3d45596cd92f7eb941c029156",
+    "src/ls_prepost_mcp/domain/model/persist.py": "6cff650411a689c48f1d9b041dbb93cb195143f276e560ba5e206ff865b02fc1",
+    "src/ls_prepost_mcp/engine/batch.py": "aa3f528a8559c258a80ce4029e9c9066779e973bf846a786c8c8293a648d75df",
+    "src/ls_prepost_mcp/native/commands.py": "75e680294fd880c6898fd3aba8ec8d8351d9fc74625430e311ac2b8c733d1fcf",
+    "src/ls_prepost_mcp/native/versions.py": "016078254d3910a788c51636f68e323019acffe8ea3140f4dbba358e18ff9284"
+  },
+  "runs": [
+    {
+      "version": "4.10.0.1",
+      "binary_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "report_sha256": "6e57114882cec120c4fce47bce2451fe677d20eadd48a8ed682dc558e80b741b",
+      "cases": [
+        {
+          "profile": "full",
+          "change": "nodes",
+          "job": "8c0fd72c0d6148bb8bbb5712ec52264b",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "nodes.k",
+            "before": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a",
+            "during": "3f3faaa144099ec7de08f62eea83e81b20a939929ce20e3b2aa18af7c9f13a16",
+            "restored": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "observations": {
+            "before_save": {
+              "job": "43ab4e42b82e4b7f8195517567bf93d0",
+              "status": "succeeded",
+              "pid": 34500,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "2f5bcc56376cb45df1b9ec6be01f83c5589686f994d5aabde455592b268483b9",
+              "reply_sha256": "48c19b0dad837fbb863152e1a738efab9f6c1840fde64b5c07c899c579f2154e"
+            },
+            "after_reopen": {
+              "job": "3a5e7ac4ca854212b4f2795250f9bfb6",
+              "status": "succeeded",
+              "pid": 30404,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 5,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "3b30e5354d85741a5d50f6792690685c60241c6673a4d3479c0bcb45b0207cc6",
+              "reply_sha256": "52698286f27ae34483132ea44ee18037381d341211d94059076b7592b75c0308"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 5,
+                "elements": 1
+              }
+            }
+          ],
+          "reply_sha256": "f4f2d2f40538bb559ffc963013afa111a06795847b19c9ac211288c3be3218c9"
+        },
+        {
+          "profile": "full",
+          "change": "elements",
+          "job": "356910977b734061ae8c87723fdb2c5e",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "8888a421c60328298d1dd526a6842af5c2fa784d59af33c860d5b61c770486d8",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "e9e7d11d16764c5595bc7709f4f850ac",
+              "status": "succeeded",
+              "pid": 13464,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "47088a94a65cf33310470d6f506ef9b6cc55828bef35696d7dceeec2baf343f1",
+              "reply_sha256": "957a445a12fbba81b2465934be7a5ac54c11f8bbf314d696dd9d9cb81c727695"
+            },
+            "after_reopen": {
+              "job": "5dcacb1125a24681a30c4299d38dd07e",
+              "status": "succeeded",
+              "pid": 32036,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 2,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "515c29c14264e9ca2ff568f8e6acabb489f1caeb7e8c32da4bae12c0bf01225a",
+              "reply_sha256": "68b3766887c169ef5b7e618eabc9cb2777cdf3e24fde2da035fd36aa54277c3b"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 4,
+                "elements": 2
+              }
+            }
+          ],
+          "reply_sha256": "f0d61642e06a01c93a17edbdb516e26aa7be45d16309ed44b01a71e0ec7a2ced"
+        },
+        {
+          "profile": "full",
+          "change": "part_ids",
+          "job": "12a6c840a1924e538c92e67fe13d5b6d",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "465f82989a11f5c4ea9efd6db9b9efb4c419a946fa64b52cc4c9194ec0261318",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "883a5ee2397749fcbbacef32bc8016cb",
+              "status": "succeeded",
+              "pid": 3060,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "e3bf4439066508c24f0a61e47e4c0dd768a5405351ad543ff1ba286fd0068c15",
+              "reply_sha256": "67931f70de42e4b1547f01826c7f593ec54dc780c6223297c7968339848a6ea8"
+            },
+            "after_reopen": {
+              "job": "36084374ced64c0693d06dae8278de49",
+              "status": "succeeded",
+              "pid": 680,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                7
+              ],
+              "engine_sha256": "e6364a3fd4fcd20c62e8191527e49e1db7c7253ba944c6be3e5d8a620273a149",
+              "reply_sha256": "ea539ac9d697e7d7029782b21585284162e9c099bbdb4dc31f163615559d82b3"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "part_ids",
+              "expected": [
+                1
+              ],
+              "actual": [
+                7
+              ]
+            }
+          ],
+          "reply_sha256": "d19d08ed1b998fbae004d89dc3fc2ba1eff73900267e630d99987163536d3c34"
+        },
+        {
+          "profile": "compact",
+          "change": "nodes",
+          "job": "565677e4e69a4b30ba5d55ce765ab8e0",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "nodes.k",
+            "before": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a",
+            "during": "3f3faaa144099ec7de08f62eea83e81b20a939929ce20e3b2aa18af7c9f13a16",
+            "restored": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "observations": {
+            "before_save": {
+              "job": "0634038735964cc5af586d10293ea754",
+              "status": "succeeded",
+              "pid": 3784,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "e577139d0e52fbe1a877a722e84814174779ec4a02e51e6d1f7f56e8134aa51a",
+              "reply_sha256": "5e7ca4a7db714012c8a26ba79d9cc1cab8e70398cea38512190c62d382850b6f"
+            },
+            "after_reopen": {
+              "job": "f05e4dd5195144cfa86f0f66426815c9",
+              "status": "succeeded",
+              "pid": 16740,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 5,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "8347c653b14b5f233c1f30754d3da635c59c3c79d967d9dfbed349098440882e",
+              "reply_sha256": "5f7433aa7ac9a64fdb1fe66250159e59302605cfa3705f0e5dd2cce81cfda33f"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 5,
+                "elements": 1
+              }
+            }
+          ],
+          "reply_sha256": "494d061f89c6cc24c632b876daa0afe616db760925afc2da959823dc0f26215c"
+        },
+        {
+          "profile": "compact",
+          "change": "elements",
+          "job": "b19106f6e06a4c649acf33c2d63416c1",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "8888a421c60328298d1dd526a6842af5c2fa784d59af33c860d5b61c770486d8",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "3ded2b7b938c4e3591966fb571a0e99a",
+              "status": "succeeded",
+              "pid": 13728,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "ef26dbf21f9c3879491ff2314688e14c80655eae67ee0940fa05881340fd8981",
+              "reply_sha256": "141d906a0301f0b3785349b3d4cd405cb9f86cc7c5712fdc209dc259940eeaf6"
+            },
+            "after_reopen": {
+              "job": "4bd1ce8dd75f4f9f956494d70eb13fa5",
+              "status": "succeeded",
+              "pid": 27976,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 2,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "e3f7e4c6021187afa2066c9114315dfaa364fdbfb459576b3fac883440aa20c2",
+              "reply_sha256": "5cece002b6da2d6347d1112fd2e00320b4334b8169e648fb4258030b196027fc"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 4,
+                "elements": 2
+              }
+            }
+          ],
+          "reply_sha256": "16e46bccf693ad6b5cf6937154262f5379ebd4f691b13628dc409b581ded869b"
+        },
+        {
+          "profile": "compact",
+          "change": "part_ids",
+          "job": "ad6651a8bf814cbf9468a24321896aa0",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "465f82989a11f5c4ea9efd6db9b9efb4c419a946fa64b52cc4c9194ec0261318",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "f49442556a2c4dcfb387752525d93a37",
+              "status": "succeeded",
+              "pid": 15308,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "b3e1b9c9dd31a0f628f61405f97f8661588a789b3851a3903ba8bc5ac1578f0a",
+              "reply_sha256": "fd647d5dcb4ecf873abe6aac2a9041d5288c163df60bf6e5006c52c42db087bf"
+            },
+            "after_reopen": {
+              "job": "72072375148c4be1a8a44b99797caefc",
+              "status": "succeeded",
+              "pid": 30420,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                7
+              ],
+              "engine_sha256": "e5daaa12abe50b54af97d65f2fb0329c5d5049629b926628df903afdd55c224b",
+              "reply_sha256": "9826449cb064faee938be69fcb698d6afa0e418720fbb66bd91be90ee22f212a"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "part_ids",
+              "expected": [
+                1
+              ],
+              "actual": [
+                7
+              ]
+            }
+          ],
+          "reply_sha256": "1d5e661a274573bc08f53050768c80ba74d36a09e416006740309903fc5c5151"
+        }
+      ]
+    },
+    {
+      "version": "4.11.0.1",
+      "binary_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "config_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+      "report_sha256": "734ce432cc79724965fe485460d1f7974d988649ebc240bb7648e8cf32f60d44",
+      "cases": [
+        {
+          "profile": "full",
+          "change": "nodes",
+          "job": "a3d49ce4ec144a52bc6ba8a45331378b",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "nodes.k",
+            "before": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a",
+            "during": "3f3faaa144099ec7de08f62eea83e81b20a939929ce20e3b2aa18af7c9f13a16",
+            "restored": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "observations": {
+            "before_save": {
+              "job": "b1c63c894e7446e9a62429384679ff99",
+              "status": "succeeded",
+              "pid": 16560,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "0b065eba08e05de73d880e2fad00b9c563d4e0cab1bf24d8ab059a4798089fc4",
+              "reply_sha256": "1e0a94699d32afda24f8e075c83c9da7f31009b8c506e45184810d9851b7f236"
+            },
+            "after_reopen": {
+              "job": "9d5b960b988c42c68e58c8355bd7192c",
+              "status": "succeeded",
+              "pid": 27400,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 5,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "18c63d480b9adb56ac2f55464463d0b600042ea03c79e570c6fd113628004c5f",
+              "reply_sha256": "010b6e49eb2d7902574b819d78b00ecb626422b44314cecb162082754f3f2356"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 5,
+                "elements": 1
+              }
+            }
+          ],
+          "reply_sha256": "ada4f6773ef81392a38779e85fc03fc2a0ee57ec101f501d6d694078b89a138f"
+        },
+        {
+          "profile": "full",
+          "change": "elements",
+          "job": "0fa6d90204d94dbd8a283315bf0d876c",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "8888a421c60328298d1dd526a6842af5c2fa784d59af33c860d5b61c770486d8",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "108bfdc112cd42bd9973aed11166ff78",
+              "status": "succeeded",
+              "pid": 27344,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "048e7b9ffcc8c0cc751d7c866ae6a3a529616d4c35ff918772f2a94e20c2af9f",
+              "reply_sha256": "f7a6839d1412b0055b33ad58655ab99392f098b5586abd4dd073bd2165800c88"
+            },
+            "after_reopen": {
+              "job": "b0ecba4a97ad4f88a589e395fa5cb33f",
+              "status": "succeeded",
+              "pid": 1356,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 2,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "e1d80c76bb2bd1da1df90fe4bd881fa8ba0c6a3cd2b417827a28fb89dc71b99e",
+              "reply_sha256": "c7b664f4c17b941cef7becfdaa96fb26ef3cf41bc351368d1a72a043acfd80cf"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 4,
+                "elements": 2
+              }
+            }
+          ],
+          "reply_sha256": "ea332aaeae154cdfa0dc5472f68eae47101fff1f01ca68e662e8ba9db137fd6c"
+        },
+        {
+          "profile": "full",
+          "change": "part_ids",
+          "job": "2457a263ab3f4672ae6d1c51e328129a",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "465f82989a11f5c4ea9efd6db9b9efb4c419a946fa64b52cc4c9194ec0261318",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "ac53ce31b527465b9bf6dfb196369e0a",
+              "status": "succeeded",
+              "pid": 27220,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "3320cde2b843f4976dd829cf35179c5ba528f04dc667bc0ead6c5307c4fcf597",
+              "reply_sha256": "116df8dc098d0100489c5a8ece5f9892ab189d572333285c9e4c37f3744ef23a"
+            },
+            "after_reopen": {
+              "job": "494520466b984b719623fa7e025ed627",
+              "status": "succeeded",
+              "pid": 26528,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                7
+              ],
+              "engine_sha256": "08766b4680563ae761013a94fa6fdd5b587bca5e8af977659dcb7561f7dfc0ea",
+              "reply_sha256": "d11f42929963f018bc2cf2082f56004d145d5f9789837f31b71178d36810bdee"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "part_ids",
+              "expected": [
+                1
+              ],
+              "actual": [
+                7
+              ]
+            }
+          ],
+          "reply_sha256": "dacc7fa6eef70e8b713483d99e87ecb61d9c57a7ee5b8d9deba145866236e89a"
+        },
+        {
+          "profile": "compact",
+          "change": "nodes",
+          "job": "f58742477648423a9cfe10824ed6b109",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "nodes.k",
+            "before": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a",
+            "during": "3f3faaa144099ec7de08f62eea83e81b20a939929ce20e3b2aa18af7c9f13a16",
+            "restored": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "observations": {
+            "before_save": {
+              "job": "81b401490b0941b3af240d6616f3300c",
+              "status": "succeeded",
+              "pid": 33296,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "97bb23cbcb359882803718e2a9511262730110f1827d8a6b52b36aa9b76a33db",
+              "reply_sha256": "c16532de520eb7be2f64fff2901f070a8d86de5871b31a77062c50edb935e7db"
+            },
+            "after_reopen": {
+              "job": "609aa1eca83246eeb225030890a9de74",
+              "status": "succeeded",
+              "pid": 10856,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 5,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "8a85e37060eea9cb16d583b1c5db055b43511c9601f1030886b0528cd19856eb",
+              "reply_sha256": "bad468fe20ad6a0f7ed8758018b2c43a6028433a28cdb4c617ec36c906e32a1f"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 5,
+                "elements": 1
+              }
+            }
+          ],
+          "reply_sha256": "58e3cfe3dc5e5522c8927099dbe0f8d02c78b6f07402d45d48f41e1b82dbbe79"
+        },
+        {
+          "profile": "compact",
+          "change": "elements",
+          "job": "2de5152c66a24fbfa131a33aa5acbf16",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "8888a421c60328298d1dd526a6842af5c2fa784d59af33c860d5b61c770486d8",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "4d0cfb4a800047c5a2fcff5a107ada1d",
+              "status": "succeeded",
+              "pid": 16540,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "27965e4dc280fb6e844e1d9c7fcfbc852a614ca6ce797557f7cd8db5ee1b25ae",
+              "reply_sha256": "18fc6ddb75da79cec3ac8d78d5c7c63f203ae5b3882a3ee3053a36d1ea89e5be"
+            },
+            "after_reopen": {
+              "job": "69934ba273d043bdb8063cedf207df92",
+              "status": "succeeded",
+              "pid": 6640,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 2,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "44c846523c164b11a40f3f1cadc2060af9ab33afb92d99511ce73c5c97171e71",
+              "reply_sha256": "69e71691e0def4cf5d45355e65e3c558a95e897b9aeafc7360c50aa132212744"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 4,
+                "elements": 2
+              }
+            }
+          ],
+          "reply_sha256": "faf3b01ba5d30d7fdd6b40d00b337a7d7fce436ac9f9525e41d8ee8538561edb"
+        },
+        {
+          "profile": "compact",
+          "change": "part_ids",
+          "job": "7589f5ff0976400d90a77e1ad5a2a3ca",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "465f82989a11f5c4ea9efd6db9b9efb4c419a946fa64b52cc4c9194ec0261318",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "a41d86aebb5d4e84a4beb36f941b9275",
+              "status": "succeeded",
+              "pid": 23480,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "f8215d212b3960630cb7f5e14fd7a21db5f15b23dfdc8c9af25bfb6b6dd056f9",
+              "reply_sha256": "405f158d2913627ad33bffdd907920932702f9bf37a1b918a85c1ebae9d099ed"
+            },
+            "after_reopen": {
+              "job": "6d6d5fffd72c40e1abfa025b9a640a5d",
+              "status": "succeeded",
+              "pid": 10708,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                7
+              ],
+              "engine_sha256": "5132239314b3b79daae202bedac1a4d94fa967ef639202a7d2c9ea052a985bfa",
+              "reply_sha256": "1dafb4ed3abfffb7774ade9216af858e0ab402ef6e5259ae887dff82ca210cf8"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "part_ids",
+              "expected": [
+                1
+              ],
+              "actual": [
+                7
+              ]
+            }
+          ],
+          "reply_sha256": "d5381152d0a58e53730e55bccf6de279fa423d5b08f3c334e000b1b80a98d3c3"
+        }
+      ]
+    },
+    {
+      "version": "4.12.0.1",
+      "binary_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "report_sha256": "a1c42056e4eab9c08d255b19731421305a4dbbaff164d113ebf5421af3bcfe58",
+      "cases": [
+        {
+          "profile": "full",
+          "change": "nodes",
+          "job": "3c0bae9dedcd43aabbe89e6d2898cd32",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "nodes.k",
+            "before": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a",
+            "during": "3f3faaa144099ec7de08f62eea83e81b20a939929ce20e3b2aa18af7c9f13a16",
+            "restored": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "observations": {
+            "before_save": {
+              "job": "e899414828c84640ba4290b119f2d3ee",
+              "status": "succeeded",
+              "pid": 28432,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "4e821340d21d5cce665ca569637d603437842fd22628cad1c4629eb8921abafb",
+              "reply_sha256": "3c8134b83c882b8aa0413ea5732ec7de1fcbed6ef94d6321b5fd650622c763ce"
+            },
+            "after_reopen": {
+              "job": "14ede8d8e2cf4c6fbbbdf0a8efb14ccd",
+              "status": "succeeded",
+              "pid": 12180,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 5,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "b3e13f694257dd0596c8a961c90c01328b11b0e004c9536b0328e691112048ad",
+              "reply_sha256": "3cbeab47a9de6ac844d55fe617b1f27acf0658005d3c53c4804b9116832f8f48"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 5,
+                "elements": 1
+              }
+            }
+          ],
+          "reply_sha256": "62c014d9978ac0e688728773e4b2d0d0de14d5d3d49cd981a3cc622fd5245759"
+        },
+        {
+          "profile": "full",
+          "change": "elements",
+          "job": "9a444cb1ba7941c28c52f013ce77b565",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "8888a421c60328298d1dd526a6842af5c2fa784d59af33c860d5b61c770486d8",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "a5cbc7966517475e95e794c2bd6364f6",
+              "status": "succeeded",
+              "pid": 6976,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "b3432558a3bdbfaada58b8869fcf59967a94538e3064cdde101dc7bbd15e3e64",
+              "reply_sha256": "f24de71bbdbfd8382a8f902201b34a13f8200a48b366135c29ee5f514c6e8fd4"
+            },
+            "after_reopen": {
+              "job": "835f135fabd04b848e8409db68e9bf55",
+              "status": "succeeded",
+              "pid": 29592,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 2,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "393fc8e5ac236bf94fa590e57e1c0df651285b9bf46dca784de892e97bacd376",
+              "reply_sha256": "4cff47000f682748832763d4a4e2a2b8f5e7e70f1d0e2618d0cb5b1343efff8d"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 4,
+                "elements": 2
+              }
+            }
+          ],
+          "reply_sha256": "8b73cb4774c8e4ea2ecf780ed02572b4c49298fbb66355335a7de69dd0dcb58a"
+        },
+        {
+          "profile": "full",
+          "change": "part_ids",
+          "job": "4bdfcea2072a4747aabef23185ff61f1",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "465f82989a11f5c4ea9efd6db9b9efb4c419a946fa64b52cc4c9194ec0261318",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "14d503d0c80648699b64fa27a79aa181",
+              "status": "succeeded",
+              "pid": 15180,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "e606ccdd3d525dc3efb21650453f6377894cd75f5dd3c6685db3e452555db01c",
+              "reply_sha256": "9c78c4f6855d4e826dbbcde72ba16dc26baea9e9b8e0471ee0ebc40bb4512662"
+            },
+            "after_reopen": {
+              "job": "9fba9effa7054a9294b5f01cf57ac26a",
+              "status": "succeeded",
+              "pid": 32720,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                7
+              ],
+              "engine_sha256": "365c97176fc4a44ac3ff91b6a7e443295e30c7c5d15b3c522c1355ffc868c6f2",
+              "reply_sha256": "5bb5160858f9231436590d8a162b8f0277d8dd5f7f38c094553c78845f75a5ca"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "part_ids",
+              "expected": [
+                1
+              ],
+              "actual": [
+                7
+              ]
+            }
+          ],
+          "reply_sha256": "075d4d69142216bb0f112d33b7e08dd69e213ab7313243bb65eb6c53d8d92f23"
+        },
+        {
+          "profile": "compact",
+          "change": "nodes",
+          "job": "6911fe53bb7b4263a360f151fbb45083",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "nodes.k",
+            "before": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a",
+            "during": "3f3faaa144099ec7de08f62eea83e81b20a939929ce20e3b2aa18af7c9f13a16",
+            "restored": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "observations": {
+            "before_save": {
+              "job": "e2478cf700664707a44ee22d1453b146",
+              "status": "succeeded",
+              "pid": 24912,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "d0f327c514c321286ff3128e729e806280f9f6225b012768956bb0437facfbf5",
+              "reply_sha256": "43d7d714de75bf6056d7556631acf940b8e90a668fe649701896f3e8d09a8742"
+            },
+            "after_reopen": {
+              "job": "2d8fd8ec67b844f2834b2b91a9421e8f",
+              "status": "succeeded",
+              "pid": 13440,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 5,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "6fb7fe2e1b2b93c5b1811f51801cbc7e4c5e1730c191ea14b915406e6badc0c9",
+              "reply_sha256": "0487e25fba0231555c1da2517221c6e511c7182bbb47d50eb22119101b1940ce"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 5,
+                "elements": 1
+              }
+            }
+          ],
+          "reply_sha256": "1d9a1b4f27f5591463e4537ae4554ddc4d5031670df0a1ce91585d2f1381e675"
+        },
+        {
+          "profile": "compact",
+          "change": "elements",
+          "job": "a8155ef994e440778ea6f012ad401fbd",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "8888a421c60328298d1dd526a6842af5c2fa784d59af33c860d5b61c770486d8",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "392f28a026c64054942bea74eb754759",
+              "status": "succeeded",
+              "pid": 8340,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "f4600e291d942ed5378c4534a59bfe27333505dc2a232496f64e093d6a4e5541",
+              "reply_sha256": "4f70fce78d77b4314751f985c4e261b5b018c61afa5fa969cfa4de30e8238d7d"
+            },
+            "after_reopen": {
+              "job": "60e56f2392b647ec9478b1ab4a768b57",
+              "status": "succeeded",
+              "pid": 30716,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 2,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "eff1efd51b4ab1b4b2a9eef93ee8742262ee718b5923a7ca9a77121a181c6e7b",
+              "reply_sha256": "36790ad719d8aa2bc98edfaea3e6f896348b790bf0ceea467cdd80c93d5ef7ec"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 4,
+                "elements": 2
+              }
+            }
+          ],
+          "reply_sha256": "a5faeb95dc6db6d4411b0e637b466b8528e0303ea2c84b9add97d2e2011376f6"
+        },
+        {
+          "profile": "compact",
+          "change": "part_ids",
+          "job": "da73598da4174f568e6943333bcb9c7c",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "465f82989a11f5c4ea9efd6db9b9efb4c419a946fa64b52cc4c9194ec0261318",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "eba5ceac0eb4434e93674efed0d0fb2a",
+              "status": "succeeded",
+              "pid": 16892,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "a282c3f754babc48921b722a0db82f1fa045914e97951391196424963e8d2564",
+              "reply_sha256": "065214062f2add002ba29fa41ebd74c39b9b6a9cc5bde599460c2cff1340a28d"
+            },
+            "after_reopen": {
+              "job": "d7baade724fe4b73baaab5a297181bd5",
+              "status": "succeeded",
+              "pid": 23260,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                7
+              ],
+              "engine_sha256": "f2213be21c79e90ee3ef05c6b346f4e56e37d592e069a7c11b4834422c62b3f2",
+              "reply_sha256": "2a7d50a817cd0f3898572c625918edb24b34c63e272ac5bcd401cdb3505ce4a5"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "part_ids",
+              "expected": [
+                1
+              ],
+              "actual": [
+                7
+              ]
+            }
+          ],
+          "reply_sha256": "d4c681cab66ff04584a1c62013c3440fdf3d67eabf53125d465ba46e55b3055e"
+        }
+      ]
+    },
+    {
+      "version": "4.13.0.1",
+      "binary_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "report_sha256": "08680d1ac99e9f0921f45ee451c6415115cb5ee0238277d1dc5ca786a9021268",
+      "cases": [
+        {
+          "profile": "full",
+          "change": "nodes",
+          "job": "b2e0d435102043ff8a1f4395e6506001",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "nodes.k",
+            "before": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a",
+            "during": "3f3faaa144099ec7de08f62eea83e81b20a939929ce20e3b2aa18af7c9f13a16",
+            "restored": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "observations": {
+            "before_save": {
+              "job": "44b7f0a7b7f54b7b8c4d633e2d7dd65d",
+              "status": "succeeded",
+              "pid": 31400,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "6ba606d88f211490eaedbc3c04a1101da6bdc6b53efb57716020670e590f8c30",
+              "reply_sha256": "2d802e030ef67c94b4d5c3393db9b18c5a4e3c2848f07e50f2ca22f1a7bbf859"
+            },
+            "after_reopen": {
+              "job": "015f4de549494eb79f340d6b4bfa62d5",
+              "status": "succeeded",
+              "pid": 12712,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 5,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "ba0b2484fb2e836c336a7827ecab8c698ac2fa9bd100c34c302d302f286d43fd",
+              "reply_sha256": "593bbce6ba820248fee063978304625ee72c643b7aea386efc31d8836d650ba9"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 5,
+                "elements": 1
+              }
+            }
+          ],
+          "reply_sha256": "d484c11e1fead705a8df88efe1fed2c49c6e68b51d14c2c0d1282b4ec9b6c086"
+        },
+        {
+          "profile": "full",
+          "change": "elements",
+          "job": "1103bdf2a5574cc9a778050b550b0da4",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "8888a421c60328298d1dd526a6842af5c2fa784d59af33c860d5b61c770486d8",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "2f24dd6dab4d46e9bb9bdfa3a2f19db2",
+              "status": "succeeded",
+              "pid": 8164,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "fc171d08ea8145717f825460bdc81dccc3106a667517d37e98fe976266de2649",
+              "reply_sha256": "cd690cbc78ceb0b037aa0cea760b16cca2d95b1f51153363fb0e344845e41184"
+            },
+            "after_reopen": {
+              "job": "bd9ae98490624e019d4049fb868ade30",
+              "status": "succeeded",
+              "pid": 34156,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 2,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "f3e8fffa61f2898b6c41963cbb046df5e3266ea7bf8452377e18e96538e84871",
+              "reply_sha256": "c5c5f4ebff4fbfb857e1ec38536ea71bdbb97fd43c5fa518b6a69e0d4e4a61ad"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 4,
+                "elements": 2
+              }
+            }
+          ],
+          "reply_sha256": "0bc9152092488285b6f9bf1c5e7aceedf126408c034a76b52d0201fa7784650a"
+        },
+        {
+          "profile": "full",
+          "change": "part_ids",
+          "job": "8cebedad25604e0a93a29d1719e9df4c",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "465f82989a11f5c4ea9efd6db9b9efb4c419a946fa64b52cc4c9194ec0261318",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "6efe5a26f77d40b287f43e4a809243b5",
+              "status": "succeeded",
+              "pid": 28224,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "d7530e24bb8f60fbec32929cb023663bec023998114d0e7b4f06f962423abf8c",
+              "reply_sha256": "942a167995d0e815501d0564c0d7735fbd9edf7640ba67f59ade73dc6f48e4eb"
+            },
+            "after_reopen": {
+              "job": "b97ce518ce9c4ea3a28691e40499e2fa",
+              "status": "succeeded",
+              "pid": 4160,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                7
+              ],
+              "engine_sha256": "cc4dd9ea7a1d9112d52cc61947ed92adf5fb346c21afab35d9df0448afbb0b51",
+              "reply_sha256": "e9a8f01e1ca622e184b92ddb90731bc5b8464772bdac53b8ba1b3e82e7157637"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "part_ids",
+              "expected": [
+                1
+              ],
+              "actual": [
+                7
+              ]
+            }
+          ],
+          "reply_sha256": "08e3d32cc96093199192ce4d410e7083a4ff84c584122844a23a4f86bdb7d8e0"
+        },
+        {
+          "profile": "compact",
+          "change": "nodes",
+          "job": "eb41c9775c884fcb881fa443fb7c8d34",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "nodes.k",
+            "before": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a",
+            "during": "3f3faaa144099ec7de08f62eea83e81b20a939929ce20e3b2aa18af7c9f13a16",
+            "restored": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "observations": {
+            "before_save": {
+              "job": "a8af1631bfbd4547ba72a23708d5c12a",
+              "status": "succeeded",
+              "pid": 21292,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "eda96e983bd580d60740faefeef43733e92d1537a0b79c9f17dccd4e8637b6a4",
+              "reply_sha256": "b036842b42174e6a6365d3d17ed1452992a938b31c006644993660b57664ac39"
+            },
+            "after_reopen": {
+              "job": "869df145f1104f63906a3728e57b50a7",
+              "status": "succeeded",
+              "pid": 19404,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 5,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "0ff256ec3073d72836891e38a44c2c31bf1c6ea81ce344898649a08f37db8882",
+              "reply_sha256": "ec8bb5599a78d668d89c7d7cbc6bfd7d0fa321b77266ac9f6f8930793f28b261"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 5,
+                "elements": 1
+              }
+            }
+          ],
+          "reply_sha256": "dcc30e49e437211be59c3c2dff9c18d2ee37ff8b557dc2194de36087d873677c"
+        },
+        {
+          "profile": "compact",
+          "change": "elements",
+          "job": "f20595899d07407abc29a6d87c6e5172",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "8888a421c60328298d1dd526a6842af5c2fa784d59af33c860d5b61c770486d8",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "130880d135b247cda0690b3da6bd6b29",
+              "status": "succeeded",
+              "pid": 22116,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "baf699f073c84bdf44e2a27faba9be3b50116b9dc98c530386bd6fd5f82addff",
+              "reply_sha256": "255a6a90d4f4cdc88cfbeb57f2aba91b934478c3d2870aefb69b22d07800df9e"
+            },
+            "after_reopen": {
+              "job": "d1696409ac644f5ab0f80555149bcb5a",
+              "status": "succeeded",
+              "pid": 28888,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 2,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "d6cc1d11cf1040638dfe237b024c3bc25cffd7906a2fbdfd096aa690d569194e",
+              "reply_sha256": "17a2e23f646809e4c70cc710cb6a7003c4cf15fdd5d2c423d21e42d85ac01b3c"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 4,
+                "elements": 2
+              }
+            }
+          ],
+          "reply_sha256": "8b37b4a037a07496dbca9a8a306bbb2ed2a4f5a2f85eaf76dc71987ab9d48f5f"
+        },
+        {
+          "profile": "compact",
+          "change": "part_ids",
+          "job": "96a9936ea8074a99b6fe120359c77eb8",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "465f82989a11f5c4ea9efd6db9b9efb4c419a946fa64b52cc4c9194ec0261318",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "0a5de521964c4dcea3e0c12978f57a0d",
+              "status": "succeeded",
+              "pid": 12192,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "4bda0cea3ff48f91ab3c01a6456476b23cc6a26807b9e85f73a178fc16bc070b",
+              "reply_sha256": "dba237ad4226f9acc4b76a4f09b8e606f3420dc68756d2be5977fd055eac1bc3"
+            },
+            "after_reopen": {
+              "job": "37e2ef9b38db48bfb408edf066f4f8f5",
+              "status": "succeeded",
+              "pid": 32828,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                7
+              ],
+              "engine_sha256": "9c30accda9020e4a7c5cd84f64d03e20db268ed259e578064c2ad3c97b56262b",
+              "reply_sha256": "7647f671b3028b67689cf7610caa6f5e4837642cc160c32a50433b25ea22d219"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "part_ids",
+              "expected": [
+                1
+              ],
+              "actual": [
+                7
+              ]
+            }
+          ],
+          "reply_sha256": "5482d9f7b6d984cb2aca298d547a738b12cc53d5e7c1657876d1f2c969c0c684"
+        }
+      ]
+    },
+    {
+      "version": "4.14.0.1",
+      "binary_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "report_sha256": "1bbd3976b5b796c3724366714f96ddb2888085de508593a779780e9fa71a832d",
+      "cases": [
+        {
+          "profile": "full",
+          "change": "nodes",
+          "job": "41a7fdadb6494d91a2c7b55abd5adb73",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "nodes.k",
+            "before": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a",
+            "during": "3f3faaa144099ec7de08f62eea83e81b20a939929ce20e3b2aa18af7c9f13a16",
+            "restored": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "observations": {
+            "before_save": {
+              "job": "8112a95f1df8413f8cb522f3ad5bbd9d",
+              "status": "succeeded",
+              "pid": 9208,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "48bda4f7a318037818e5ada40920abc4ffc4aee9ffa21d9786903a0ddd0224d3",
+              "reply_sha256": "116385edc04ba07158445d6f3ae795bd6d433fe22e29780c9cb9089504ebc28f"
+            },
+            "after_reopen": {
+              "job": "77f36298ec45425d870ef05b11d6a646",
+              "status": "succeeded",
+              "pid": 31860,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 5,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "f06d8869d87edbe615325e1551ee5015aa2cbec8e1a50d8e7f3c422ac6446fd2",
+              "reply_sha256": "73324ea1d8a85f42eacc1422a074dca4bcfdc5fefc59c1a691e798ccc2b6dd11"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 5,
+                "elements": 1
+              }
+            }
+          ],
+          "reply_sha256": "1dea94d6a98a6783eae756f84c5b0698d3be26a28648b4124c3e472fbd0fc0b7"
+        },
+        {
+          "profile": "full",
+          "change": "elements",
+          "job": "b7b9edb69802480cb0d19b9012da712e",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "8888a421c60328298d1dd526a6842af5c2fa784d59af33c860d5b61c770486d8",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "26747150855d45df8a1ff05a3a671d1b",
+              "status": "succeeded",
+              "pid": 28448,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "0e8f5105b34e1201e284b2ce4f76d3fbab0121193b75edbce1173e4e4a44f5ee",
+              "reply_sha256": "ef5b83af2562ffae25b95883c41f4c07fcddec2b29b10334cc7bb2c2e95e41ac"
+            },
+            "after_reopen": {
+              "job": "a887507bd2364a58888460ed35762518",
+              "status": "succeeded",
+              "pid": 25924,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 2,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "7e11ff7c5d72e567368d7d3d17949eb0cbf929bd2c2dd868cf550560062abd8e",
+              "reply_sha256": "e89dd1df50230544c8a1498fb9872c35afd10a8d802baa17e44a304208281436"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 4,
+                "elements": 2
+              }
+            }
+          ],
+          "reply_sha256": "50dc7bb756f2ca5578db2684de0571ff1827b9edbfd331895f9697072985acb4"
+        },
+        {
+          "profile": "full",
+          "change": "part_ids",
+          "job": "2f4b0e06deb24e709044975447e161f4",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "465f82989a11f5c4ea9efd6db9b9efb4c419a946fa64b52cc4c9194ec0261318",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "c28aa132b87f4b209519cc9cd0d61cd5",
+              "status": "succeeded",
+              "pid": 6976,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "b08ab3c467e2f8b59a637d1406fb1dd0f87a65de45fe6658bb04cf31482d0ff0",
+              "reply_sha256": "7fca63671827471c3a6c0a6db3cde3dd09a4ae3b462de620a388aea7a0f66454"
+            },
+            "after_reopen": {
+              "job": "0b81787432ea4f6abe3a2c7c900d3385",
+              "status": "succeeded",
+              "pid": 27564,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                7
+              ],
+              "engine_sha256": "ba6c4530ff5553ec07e70312a78dfee127d08866b80a834ad4bf29ba72d1499e",
+              "reply_sha256": "04ae855b2683e9dcbfb2f2b4353b6c766e936643c44a994e7f4dcb5a62ec3a0a"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "part_ids",
+              "expected": [
+                1
+              ],
+              "actual": [
+                7
+              ]
+            }
+          ],
+          "reply_sha256": "c771894731376974ada5e09afb277b06398e053f60ed9e5313a1b3b4d728c794"
+        },
+        {
+          "profile": "compact",
+          "change": "nodes",
+          "job": "375d9894ba40472985505cfc690a9cb8",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "nodes.k",
+            "before": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a",
+            "during": "3f3faaa144099ec7de08f62eea83e81b20a939929ce20e3b2aa18af7c9f13a16",
+            "restored": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "observations": {
+            "before_save": {
+              "job": "251c7a26399a45a088c48d97fd2100fd",
+              "status": "succeeded",
+              "pid": 27008,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "1c5935654e89841cbcf6ef3b1899ad4698fa734d2aa75bb3cd5630a2aad31931",
+              "reply_sha256": "d89b7f5bb8ce2de527219f86305fa866f3f9fbdad755e13c2a62f53665201b64"
+            },
+            "after_reopen": {
+              "job": "132d2234b0e74bb1b3db60025219208e",
+              "status": "succeeded",
+              "pid": 7644,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 5,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "4df9ff1cec2fbadc9ff78d2cee21d8d50b3884ca96749beeedd8a2b777291de3",
+              "reply_sha256": "9c7a23b18dbed4aa4e0dbefe41279e6d47eb180442fc51035b9905f3c2093edd"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 5,
+                "elements": 1
+              }
+            }
+          ],
+          "reply_sha256": "68cd7f9e07d52c5fcc8f9d1a695810401ea48dbdc2ff6bbd4b0b22a83b4f8f98"
+        },
+        {
+          "profile": "compact",
+          "change": "elements",
+          "job": "1a37c3331c704359a455d10d6eb71115",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "8888a421c60328298d1dd526a6842af5c2fa784d59af33c860d5b61c770486d8",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "6ba1ec0f859b448f9a5ffe0679488754",
+              "status": "succeeded",
+              "pid": 31056,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "8ae37089a64666e26a748f0dacd2db9f653615947f3dda8c7e57a155c348e9cc",
+              "reply_sha256": "d33a8fea8e354d3ddd57720d2f47dec51fc5b0a9e2e1163c45818e1eadd48c94"
+            },
+            "after_reopen": {
+              "job": "71f9a514e37f4a1bad10f34d2d79174f",
+              "status": "succeeded",
+              "pid": 24908,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 2,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "75a0e64b5594723f13d382e740d437219f25e3dce451a1e419c53f6dca7d27fd",
+              "reply_sha256": "d63776110d8227b18c6a39d27f13ade6c4f699bfc6db5ddf76e883b75a1bf7f1"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "counts",
+              "expected": {
+                "nodes": 4,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 4,
+                "elements": 2
+              }
+            }
+          ],
+          "reply_sha256": "e8a43ab327017a1b25c8d339e12acf0106f4054dfbdafd70ddc1c50d1ec1bb83"
+        },
+        {
+          "profile": "compact",
+          "change": "part_ids",
+          "job": "32cb6f879a6e4a42bac1446cf75c225a",
+          "status": "failed",
+          "artifacts": 0,
+          "originals": {
+            "main.k": "579ec9657fb46c58ece116006a6643fe1270d143b71da9936135d570b1aaa4e1",
+            "mesh.k": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "nodes.k": "0cf172f6f874a0bc874f21bce062d4da505e73c33a877caca7d8ffbe9065ec5a"
+          },
+          "mutation": {
+            "file": "mesh.k",
+            "before": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598",
+            "during": "465f82989a11f5c4ea9efd6db9b9efb4c419a946fa64b52cc4c9194ec0261318",
+            "restored": "fd8058530755d60a0f005c2df7bfc161b8ac2a7509a3a95eb47d6a35bb9a3598"
+          },
+          "observations": {
+            "before_save": {
+              "job": "a73ff0779ddf42ecbe1e1763fe9bfca3",
+              "status": "succeeded",
+              "pid": 28448,
+              "engine": "unverified",
+              "raw_reopen": false,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                1
+              ],
+              "engine_sha256": "a1f234e80bfa3dc237cd0a71055faec31c5655e1e3980708c4dd3ce437281e1c",
+              "reply_sha256": "4b27d5b4d32d7b2ac864507b6f19a362cbf45b6784570d548adc0f44a0f3f1f0"
+            },
+            "after_reopen": {
+              "job": "88518c5469c642888bfae2da8a2ad248",
+              "status": "succeeded",
+              "pid": 23180,
+              "engine": "unverified",
+              "raw_reopen": true,
+              "counts": {
+                "nodes": 4,
+                "elements": 1,
+                "states": 1
+              },
+              "parts": [
+                7
+              ],
+              "engine_sha256": "70d5bdb4275a5a9da22961ad6904b931aa4c57d2486dff038d6c17ba8ff5293d",
+              "reply_sha256": "26988c0654da846b7bbce84de530317cf89cc38b6056b225f8dcdc5d5269115d"
+            }
+          },
+          "differences": [
+            {
+              "phase": "after_reopen",
+              "field": "part_ids",
+              "expected": [
+                1
+              ],
+              "actual": [
+                7
+              ]
+            }
+          ],
+          "reply_sha256": "8bf1f2c099aa1477593630baf3d7214244d5f722626dadc40ac96343e3786ca1"
+        }
+      ]
+    }
+  ]
+}
