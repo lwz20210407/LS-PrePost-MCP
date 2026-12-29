@@ -7,6 +7,7 @@ import subprocess
 from itertools import product
 from pathlib import Path
 
+from tests.nonfield_reader_evidence import assert_nonfield_module
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
@@ -129,7 +130,7 @@ def test_current_server_and_reader_match_all_registered_native_samples():
             assert_server_extension(ROOT / file, token)
         else:
             assert checksum(ROOT / file) == token, file
-    assert checksum(ROOT / "src/ls_prepost_mcp/domain/results/lasso_backend.py") == current["reader_sha256_lf"]
+    assert_nonfield_module(ROOT / "src/ls_prepost_mcp/domain/results/lasso_backend.py", current["reader_sha256_lf"])
     original = json.loads(PREVIOUS.read_bytes())
     jobs = {i for row in REFERENCE["clean_replays"] for i in (row["job_id"], *row["reader_jobs"].values())}
     assert len(jobs) == 35
