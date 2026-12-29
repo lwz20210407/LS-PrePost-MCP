@@ -2,6 +2,7 @@
 
 import json
 
+from tests.energy_reader_evidence import assert_native_energy_reader
 from tests.test_native_energy_baseline import EVIDENCE, EXTRA, ROOT, digest
 
 EXTENDED = EVIDENCE / "observations.json"
@@ -185,7 +186,11 @@ def test_q12_jobs_bind_current_code_and_all_known_owners():
     _assert_five_version_replay(path, measured, recent, ids)
     live = modules
     for name, checksum in live.items():
-        assert digest(ROOT / "src/ls_prepost_mcp" / name) == checksum, name
+        actual = ROOT / "src/ls_prepost_mcp" / name
+        if name == "domain/results/energy_readers.py":
+            assert_native_energy_reader(actual, checksum, recent, "binout")
+        else:
+            assert digest(actual) == checksum, name
     runs = replay["runs"]
     assert len(runs) == 4 and sum(r["native"]["jobs"][0]["samples"] for r in runs) == 105524
     assert sum(r["series"]["part_rows"] for r in runs) == 16576
