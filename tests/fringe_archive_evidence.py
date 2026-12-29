@@ -99,11 +99,44 @@ def assert_current_sampling(path, expected):
     assert restored.replace(b"_native_number(", b"float(") == original
 
 
+@lru_cache(maxsize=1)
+def _prior_window_reader():
+    revision = "76d4aff0815fcca9292c0b0eeda88cc1c5389560"
+    name = "src/ls_prepost_mcp/fringe_window_image.py"
+    original = subprocess.check_output(["git", "--no-optional-locks", "show", revision + ":" + name], cwd=ROOT)
+    assert _digest(original) == "7b33a59aee47f671ff7a197525422170e316c378caf7ba8adca911b6ab76e9cd"
+    return original
+
+
+def assert_current_window_reader(path, expected):
+    """D82 added one guarded mixed solid EPS label. Preserve the four original rows."""
+    assert path == PACKAGE / "fringe_window_image.py" and path.resolve(strict=True) == path
+    original = _prior_window_reader()
+    assert _digest(original) == expected
+    current = path.read_bytes().replace(b"\r\n", b"\n")
+    assert _digest(current) == "b8aa439010db18bf8dd72cf1af0eadbdd1097d05dd9f031ab0de55018b7e1fc8"
+    # Reconstruct the exact reader used by the D70 and D76 shell runs,
+    # the paired control, earlier variable matrices and Q09 movie frames.
+    for start, end in (
+        (b"    # In a mixed model,", b"    result = _header(quantity,"),
+        (b"    if reference:\n", b"    ticks, palette = _legend(rgb)"),
+        (b"    mixed_solid_eps = (\n", b"    return labels, _read(rgb,"),
+    ):
+        assert current.count(start) == 1
+        begin = current.index(start)
+        current = current[:begin] + current[current.index(end, begin):]
+    assert current.count(b", mixed_solid_eps=") == 2
+    current = current.replace(b", mixed_solid_eps=False", b"")
+    assert current.replace(b", mixed_solid_eps=mixed_solid_eps", b"") == original
+
+
 def assert_archive_module(path, expected):
     """Match every module exactly, including both revisions of the four projection files."""
     assert path.resolve(strict=True) == path
     if path in {PACKAGE / "history_tools.py", PACKAGE / "native_results.py"}:
         return check_history_source(path, expected)
+    if path == PACKAGE / "fringe_window_image.py":
+        return assert_current_window_reader(path, expected)
     if path == PACKAGE / "fringe_sampling.py":
         return assert_current_sampling(path, expected)
     if path.parent == PACKAGE and path.name in MEASURED:

@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from tests.fringe_archive_evidence import assert_current_sampling
+from tests.fringe_archive_evidence import assert_current_sampling, assert_current_window_reader
 from tests.history_columns_evidence import check_history_source
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -157,6 +157,8 @@ def test_new_desktop_runs_bind_measurements_to_the_repaired_source():
         assert path.resolve(strict=True) == path
         if name == "src/ls_prepost_mcp/fringe_sampling.py":
             assert_current_sampling(path, checksum)
+        elif name == "src/ls_prepost_mcp/fringe_window_image.py":
+            assert_current_window_reader(path, checksum)
         elif name in {"src/ls_prepost_mcp/native_results.py", "src/ls_prepost_mcp/history_tools.py"}:
             check_history_source(path, checksum)
         else:

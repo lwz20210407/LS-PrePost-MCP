@@ -182,3 +182,25 @@ def test_an_extra_statement_invalidates_the_archive(monkeypatch, name):
     monkeypatch.setattr(Path, "read_bytes", altered)
     with pytest.raises(AssertionError):
         assert_archive_module(target, MEASURED[name])
+
+
+@pytest.mark.parametrize("marker", [
+    b"require(mixed_solid_eps,", b"and builtin == 7", b"low, high = high,",
+    b"np.all(rgb[104:120, 19:451] == 255)", b"verify_titles(",
+])
+def test_window_legacy_reader_rejects_an_unmeasured_label_or_guard_edit(monkeypatch, marker):
+    target = PACKAGE / "fringe_window_image.py"
+    measured = "7b33a59aee47f671ff7a197525422170e316c378caf7ba8adca911b6ab76e9cd"
+    assert_archive_module(target, measured)
+    with pytest.raises(AssertionError):
+        assert_archive_module(target, MEASURED["fringe_tools.py"])
+    original = Path.read_bytes
+    assert original(target).count(marker) == 1
+
+    def altered(path):
+        data = original(path)
+        return data.replace(marker, marker + b" ") if path == target else data
+
+    monkeypatch.setattr(Path, "read_bytes", altered)
+    with pytest.raises(AssertionError):
+        assert_archive_module(target, measured)

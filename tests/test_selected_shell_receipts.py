@@ -11,7 +11,11 @@ import pytest
 from examples.workflows.paired_shell_colors import measure_pair
 from ls_prepost_mcp import fringe_shell as shell
 from ls_prepost_mcp.fringe_image import _RGB, compare
-from tests.fringe_archive_evidence import assert_current_render, assert_current_sampling
+from tests.fringe_archive_evidence import (
+    assert_current_render,
+    assert_current_sampling,
+    assert_current_window_reader,
+)
 from tests.history_columns_evidence import check_history_source
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,6 +71,8 @@ def test_capture_and_additional_reader_sources_are_bound():
             assert_current_render(ROOT / name, expected)
         elif name == "src/ls_prepost_mcp/fringe_sampling.py":
             assert_current_sampling(ROOT / name, expected)
+        elif name == "src/ls_prepost_mcp/fringe_window_image.py":
+            assert_current_window_reader(ROOT / name, expected)
         elif name in {"src/ls_prepost_mcp/native_results.py", "src/ls_prepost_mcp/history_tools.py"}:
             check_history_source(ROOT / name, expected)
         else:
