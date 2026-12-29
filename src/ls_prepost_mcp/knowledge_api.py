@@ -24,7 +24,7 @@ SOURCES = {
     INVENTORY: "da931afc62f3a6129710ba4fe036ed8cc312baf5eaaca4cd977a21ec37ec5f2b",
     BINOUT: "4c27ee9abe0da211c53432628e61c6a873e886ac94f2c201ba941dda233a1d2d",
     FRINGE: "0b922581b2b5195b5ce8b078c724808d4c1f262f16fae2663db77c64e2b86708",
-    EMBEDDED: "393209842059ee070c84682019b382b881022f4c6eba95012cf0353c82d4a593",
+    EMBEDDED: "bf8b03e605128a874c46c9afe1834b2e788440e2066dc5044fb1582c675b9512",
 }
 
 # One entry per operation. The Chinese and English annotations describe the
@@ -72,13 +72,13 @@ EXAMPLES = (
      "按用户部件编号检查显隐。 Check if a part is visible by user PID, not internal index."),
     (EMBEDDED, 395, 395, "LsPrePost.check_if_element_is_active_u",
      "按用户编号和类型检查单元显示状态。 Query element visibility by user ID and type."),
-    (EMBEDDED, 653, 654, "LsPrePost.switch_state",
+    (EMBEDDED, 657, 658, "LsPrePost.switch_state",
      "校验状态号后切换结果状态。 Validate the requested state before switching."),
-    (EMBEDDED, 1189, 1190, "LsPrePost.execute_command",
+    (EMBEDDED, 1193, 1194, "LsPrePost.execute_command",
      "执行测量查询命令。 Execute a measurement command."),
-    (EMBEDDED, 1190, 1191, "LsPrePost.cmd_result_get_value_count",
+    (EMBEDDED, 1194, 1195, "LsPrePost.cmd_result_get_value_count",
      "查询上一条测量命令返回的数值个数。 Count numeric values returned by a measurement command."),
-    (EMBEDDED, 1191, 1193, "LsPrePost.cmd_result_get_value",
+    (EMBEDDED, 1195, 1197, "LsPrePost.cmd_result_get_value",
      "按索引读取命令结果并检查有限数值。 Read command results by index and check for finite numbers."),
 )
 
