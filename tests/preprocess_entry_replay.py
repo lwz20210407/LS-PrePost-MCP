@@ -365,9 +365,25 @@ def _check_argument_replay(path, baseline, previous, original):
     assert bound.keys() == active.keys()
     assert [k for k in active if active[k] != bound[k]] == ["src/ls_prepost_mcp/domain/model/references.py"]
     _sources(fresh["head"], bound)
-    for name, value in bound.items():
-        assert _digest((ROOT / name).read_bytes()) == value, name
     _compare_load_profiles(fresh, candidate, [original, previous, baseline, current, latest, candidate])
+    raw = path.with_name("property-fields.json").read_bytes()
+    assert _digest(raw) == "b3e89356af1c5549353861b3a39e0402ff0e6e15459df019ae8ba509a869531b"
+    properties = json.loads(raw)
+    assert properties["head"] == "2d5d432e0bab94fb94d7b771a25aef5d08738874"
+    assert properties["tree"] == "256242729c50f184b4c1bdc64b631ebfb2a61b85"
+    assert properties["snapshot"] == "d80d00a2951fc179ad88442faa4878a2594b1b4d1c5c97dd47a239badc6c11d5"
+    assert properties["source_count"] == 1353 and properties.keys() == fresh.keys()
+    assert {k for k in properties if properties[k] != fresh[k]} == {
+        "head", "tree", "snapshot", "source_count", "source_files", "drivers",
+        "context_sha256", "completion_sha256", "profiles",
+    }
+    files = properties["source_files"]
+    assert files.keys() == bound.keys()
+    assert [k for k in bound if bound[k] != files[k]] == ["src/ls_prepost_mcp/model_target_tools.py"]
+    _sources(properties["head"], files)
+    for name, value in files.items():
+        assert _digest((ROOT / name).read_bytes()) == value, name
+    _compare_load_profiles(properties, fresh, [original, previous, baseline, current, latest, candidate, fresh])
 
 
 def _compare_load_profiles(current, baseline, earlier):
