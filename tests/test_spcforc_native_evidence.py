@@ -9,6 +9,7 @@ from pathlib import Path
 
 from ls_prepost_mcp.domain.results.ascii_spcforc import read
 from tests.history_columns_evidence import check_history_source
+from tests.results_help_evidence import checked_source
 from tools.current_ascii_evidence import read_current_ascii_evidence, read_historical_ascii_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,7 +69,7 @@ def test_current_named_native_evidence_binds_recorded_product_and_test_lf():
         for source in evidence[group]:
             path = Path(source["path"])
             assert not path.is_absolute() and ".." not in path.parts
-            raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+            raw = checked_source(ROOT / path)
             oid, original = blobs[source["path"]]
             assert len(source["git_blob_id"]) == 40 and source["git_blob_id"] == oid
             assert hashlib.sha256(original).hexdigest() == source["sha256_lf"], source["path"]

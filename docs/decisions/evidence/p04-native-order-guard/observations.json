@@ -1,0 +1,1122 @@
+{
+  "previous": {
+    "head": "e27b1d38051d41fc1ae0d2d1896f9dd2491e9eb5",
+    "snapshot": "0d379fa70020f64e1d58d2def179a700df27c1dd0bca2f205b3e91b586b49234",
+    "count": 1466,
+    "input": "52cac5a346d230c5ef917b5f2225de0b663be596c5adb0356fc13a20adb7dadf",
+    "launcher": "eaa60469679597ebec86a91e08adba20746a9cd91c1e95413b7cf2b69a896bf7",
+    "sources": {
+      "examples/workflows/native_node_order.py": "a09f878ffe5e59f078617a4465995d332be986018319d7cae1e06b56c924bb64",
+      "examples/workflows/native_node_order.md": "8ad4ec5aed525eea493ce3445ded203644e8161ab9cb2426afe390f872f3caaf",
+      "tests/test_native_node_order.py": "375f3d24a1427fa088b978e426eee16044b7e74e4eeeaac23929db8b6b04a691",
+      "tests/test_native_node_order_roundtrip.py": "8cbd908e3f6f079204ad8d5f0bebb69b8b6c6dd468f81dbc104fcfb64cfd123f",
+      "examples/native/node_order.k": "085f1485a305abf7c076c001ec4a3d7b61034b4efbb2c1cbe4ffa2281994d926"
+    },
+    "cases": [
+      {
+        "profile": "full",
+        "sid": 303,
+        "definition": {
+          "sid": 303,
+          "storage": "ADD",
+          "operands": [
+            101,
+            202
+          ],
+          "members": [
+            121,
+            37,
+            11,
+            89
+          ],
+          "witness_sid": 501,
+          "witness": [
+            260,
+            11,
+            121,
+            200,
+            37,
+            89
+          ],
+          "nodes": [
+            11,
+            37,
+            89,
+            121,
+            200,
+            260
+          ]
+        },
+        "before": {
+          "job": "c085c06a5b114ff0845c654a330439e9",
+          "raw": "07b3f09b01f1f058918ea9dcca0ee5c1d10ba5d5db89bccabec0c121ae70259b",
+          "registry": [
+            11,
+            37,
+            89,
+            121,
+            200,
+            260
+          ],
+          "mapping": [
+            [
+              11,
+              0,
+              11
+            ],
+            [
+              37,
+              1,
+              37
+            ],
+            [
+              89,
+              2,
+              89
+            ],
+            [
+              121,
+              3,
+              121
+            ],
+            [
+              200,
+              4,
+              200
+            ],
+            [
+              260,
+              5,
+              260
+            ]
+          ],
+          "sets": [
+            [
+              501,
+              [
+                6,
+                1,
+                4,
+                5,
+                2,
+                3
+              ]
+            ],
+            [
+              303,
+              [
+                1,
+                2,
+                3,
+                4
+              ]
+            ]
+          ]
+        },
+        "native": [
+          {
+            "action": "execute_native_program",
+            "job": "c085c06a5b114ff0845c654a330439e9",
+            "manifest": "bc800b0a198a1b4da22bfeb74e468415c92591682b26c3fc619ec16134db42f2"
+          }
+        ],
+        "report": "69e6eea9e35f46d2355a2091b9f1c45b2e27044add689fe48cbaed04de27c3e4",
+        "status": "failed",
+        "error": "ExceptionGroup wrapping OrderMismatch",
+        "result_log": "53579bf470fd4962a00a45471695318f2702834936899ab7b0cc06141cc3c5b4",
+        "receipt": "c6a6293cdf242077ec17c5306fd703ca951315d0deb1b1209221bc9ea1c6e9c4",
+        "guard": "063a0c3bdd9ffecb5fc84296ffc337f01d1edb60e3ade72de762f53495b75e07",
+        "program": {
+          "job": "213d8bd765064060b5c0a12f59ee9a42",
+          "sha256": "26a62b46dbc3dd67d482ae02b1eb5ae8b5be9c8fdc29703ee85f02c51e9c9997",
+          "counts": {
+            "nodes": 6,
+            "elements": 0
+          }
+        },
+        "program_manifest": "fdd2c353c651de270bd9cc668ae68895bb38ca2f3dd77a5ec3e6b9bafdd6f4a0",
+        "rejected_before_save": true,
+        "exit_status": 1
+      },
+      {
+        "profile": "compact",
+        "sid": 304,
+        "definition": {
+          "sid": 304,
+          "storage": "ADD",
+          "operands": [
+            202,
+            101
+          ],
+          "members": [
+            11,
+            37,
+            89,
+            121
+          ],
+          "witness_sid": 501,
+          "witness": [
+            260,
+            11,
+            121,
+            200,
+            37,
+            89
+          ],
+          "nodes": [
+            11,
+            37,
+            89,
+            121,
+            200,
+            260
+          ]
+        },
+        "before": {
+          "job": "60bb93e52fe8497abc0e91374e6439a5",
+          "raw": "04fbe149e9378040263a034f3c560ace5c3bf80f2c0cc1bb38c065cdc091fb6a",
+          "registry": [
+            11,
+            37,
+            89,
+            121,
+            200,
+            260
+          ],
+          "mapping": [
+            [
+              11,
+              0,
+              11
+            ],
+            [
+              37,
+              1,
+              37
+            ],
+            [
+              89,
+              2,
+              89
+            ],
+            [
+              121,
+              3,
+              121
+            ],
+            [
+              200,
+              4,
+              200
+            ],
+            [
+              260,
+              5,
+              260
+            ]
+          ],
+          "sets": [
+            [
+              501,
+              [
+                6,
+                1,
+                4,
+                5,
+                2,
+                3
+              ]
+            ],
+            [
+              304,
+              [
+                1,
+                2,
+                3,
+                4
+              ]
+            ]
+          ]
+        },
+        "native": [
+          {
+            "action": "execute_native_program",
+            "job": "60bb93e52fe8497abc0e91374e6439a5",
+            "manifest": "38f61b4f2cea0e1e27b0a53462312596d9ea295e6a22df582b85ce583fdda570"
+          },
+          {
+            "action": "inspect_model",
+            "job": "443fb2af3c234b078eb9e30eeaf13acb",
+            "manifest": "28d39353a292a963357bc9f15a50baf5dc626e09d7ffb9118494704bcc02c449"
+          },
+          {
+            "action": "inspect_model",
+            "job": "4a4bac8fe761459fb02d8c0c0abb3896",
+            "manifest": "6aaf81e4af4e2b10cd879070c59b1e4c95396d55a53742c4d271a67da5076020"
+          },
+          {
+            "action": "execute_native_program",
+            "job": "98ff5d54eaf64383978f94e443422931",
+            "manifest": "e1a7cad1ab41cebcd76f4e7766fbae69d8d4deeddb7efcbc4d18964586b12967"
+          }
+        ],
+        "report": "3184bb529196fbc2430ad6b3619fa9f0a6aad6bb41fedca493d143f3d3d27af0",
+        "receipt": "0cf658e75078d10873674a4db395b730f453b3167d806f510bad0f292b7768f3",
+        "guard": "063a0c3bdd9ffecb5fc84296ffc337f01d1edb60e3ade72de762f53495b75e07",
+        "program": {
+          "job": "6b6b1c63061544ba82f44fdd1ce91057",
+          "sha256": "57b020310c31e35f723af955c8b998e23fec582c86598e739f80c0d7c2f202ff",
+          "counts": {
+            "nodes": 6,
+            "elements": 0
+          }
+        },
+        "program_manifest": "18c96e5217244c560566021372a0f59647a0832aacd8a225992677c6c2eae14d",
+        "rejected_before_save": false,
+        "after": {
+          "job": "98ff5d54eaf64383978f94e443422931",
+          "raw": "04fbe149e9378040263a034f3c560ace5c3bf80f2c0cc1bb38c065cdc091fb6a",
+          "registry": [
+            11,
+            37,
+            89,
+            121,
+            200,
+            260
+          ],
+          "mapping": [
+            [
+              11,
+              0,
+              11
+            ],
+            [
+              37,
+              1,
+              37
+            ],
+            [
+              89,
+              2,
+              89
+            ],
+            [
+              121,
+              3,
+              121
+            ],
+            [
+              200,
+              4,
+              200
+            ],
+            [
+              260,
+              5,
+              260
+            ]
+          ],
+          "sets": [
+            [
+              501,
+              [
+                6,
+                1,
+                4,
+                5,
+                2,
+                3
+              ]
+            ],
+            [
+              304,
+              [
+                1,
+                2,
+                3,
+                4
+              ]
+            ]
+          ]
+        },
+        "save_job": "adde3eedce58484da59ee71a84d21da5",
+        "save_manifest": "0722acc42d6ca7662f6015634495c22d00f66c5a09084579d6cf27c69b32573c",
+        "output": "52cac5a346d230c5ef917b5f2225de0b663be596c5adb0356fc13a20adb7dadf",
+        "status": "passed",
+        "exit_status": 0
+      },
+      {
+        "profile": "full",
+        "sid": 305,
+        "definition": {
+          "sid": 305,
+          "storage": "LIST",
+          "operands": [
+            121,
+            37,
+            11,
+            89
+          ],
+          "members": [
+            121,
+            37,
+            11,
+            89
+          ],
+          "witness_sid": 501,
+          "witness": [
+            260,
+            11,
+            121,
+            200,
+            37,
+            89
+          ],
+          "nodes": [
+            11,
+            37,
+            89,
+            121,
+            200,
+            260
+          ]
+        },
+        "before": {
+          "job": "be6146020444439d95dcb17b49ffd988",
+          "raw": "d985545d501f182009cd1e23d05d309e97e92f67e970075e51d701abe8fc30cd",
+          "registry": [
+            11,
+            37,
+            89,
+            121,
+            200,
+            260
+          ],
+          "mapping": [
+            [
+              11,
+              0,
+              11
+            ],
+            [
+              37,
+              1,
+              37
+            ],
+            [
+              89,
+              2,
+              89
+            ],
+            [
+              121,
+              3,
+              121
+            ],
+            [
+              200,
+              4,
+              200
+            ],
+            [
+              260,
+              5,
+              260
+            ]
+          ],
+          "sets": [
+            [
+              501,
+              [
+                6,
+                1,
+                4,
+                5,
+                2,
+                3
+              ]
+            ],
+            [
+              305,
+              [
+                4,
+                2,
+                1,
+                3
+              ]
+            ]
+          ]
+        },
+        "native": [
+          {
+            "action": "execute_native_program",
+            "job": "be6146020444439d95dcb17b49ffd988",
+            "manifest": "21dc1a87e10ec2d00f7472fcc964018ea613e723d4719929874919b9cca13b47"
+          },
+          {
+            "action": "inspect_model",
+            "job": "9c55a6b31961460dbb14f413275fccca",
+            "manifest": "151a9b40fc22a926ce6aad13d6a88d8893a3f807ca7d9a99ed345ede75f3b5f3"
+          },
+          {
+            "action": "inspect_model",
+            "job": "6d33db6c9adf4dbf83e8690d1d0677fa",
+            "manifest": "6af4df7ae406cadfe0cb8a3be397a4a0d383bd545998f2eb862bfbc78dfced24"
+          },
+          {
+            "action": "execute_native_program",
+            "job": "abbd2d56750842218da778a1bf22b137",
+            "manifest": "84346475b09f0f86f62380433d19f94ba5bfc7ef552d4d2bbf3defcec3891ef7"
+          }
+        ],
+        "report": "a048e2e1a000a355931d5ce4ab464472fc021f25f458d597b2822f28d0ad79f4",
+        "receipt": "15e81a06f48c3222109d1e1edcde5e129d877175d1566b1f07a859bf08d9f8e3",
+        "guard": "063a0c3bdd9ffecb5fc84296ffc337f01d1edb60e3ade72de762f53495b75e07",
+        "program": {
+          "job": "66c5e6211dcb433fbce97e3fac15ad9a",
+          "sha256": "13912c2cb1f30c5eea04e67335643523823c6a491b22388eeb39751d96012bde",
+          "counts": {
+            "nodes": 6,
+            "elements": 0
+          }
+        },
+        "program_manifest": "a14954e4571c495a5fbd4ee748117734d68b4564359067fc8b0ec8b1fff37649",
+        "rejected_before_save": false,
+        "after": {
+          "job": "abbd2d56750842218da778a1bf22b137",
+          "raw": "d985545d501f182009cd1e23d05d309e97e92f67e970075e51d701abe8fc30cd",
+          "registry": [
+            11,
+            37,
+            89,
+            121,
+            200,
+            260
+          ],
+          "mapping": [
+            [
+              11,
+              0,
+              11
+            ],
+            [
+              37,
+              1,
+              37
+            ],
+            [
+              89,
+              2,
+              89
+            ],
+            [
+              121,
+              3,
+              121
+            ],
+            [
+              200,
+              4,
+              200
+            ],
+            [
+              260,
+              5,
+              260
+            ]
+          ],
+          "sets": [
+            [
+              501,
+              [
+                6,
+                1,
+                4,
+                5,
+                2,
+                3
+              ]
+            ],
+            [
+              305,
+              [
+                4,
+                2,
+                1,
+                3
+              ]
+            ]
+          ]
+        },
+        "save_job": "770ae05690d04e1ab6bc5c1044bc495a",
+        "save_manifest": "8b0292906cc9d6101fc91d20baa7fb6bb8bda6e8f4cc23d438fd855b060c8c06",
+        "output": "52cac5a346d230c5ef917b5f2225de0b663be596c5adb0356fc13a20adb7dadf",
+        "status": "passed",
+        "exit_status": 0
+      }
+    ],
+    "audit": {
+      "auditRejected91.py": "bed1c7f85ebc9f18dbde37555db9cc12e96f404d067901ccc27c5157dc36e52e",
+      "auditPositive91.py": "a3a7a88befe1a1e4d585cc11e3c903485632a04450f75bd7cc91bc2afff35edb"
+    }
+  },
+  "head": "c8bf3998b8ae968bae8eeb64727ed2dea5487edd",
+  "snapshot": "1e31f71b6da8722b8af26d77302b6feed91aa3bd8bf7b7dd665cdd714db6ab9e",
+  "count": 1467,
+  "version": "4.13",
+  "solver": false,
+  "executable": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+  "configuration": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+  "launcher": "fc62924b6b2171a517922ce91b32618f1f80c9674fb46980ce85149034110701",
+  "audit": "64ed8ed6fcc0b5deee7d9ffafe33f506dca97e2629d8ac4be856ba05ef3956a5",
+  "sources": {
+    "examples/workflows/native_node_order.py": "7110d72a61e0c604c12f8f74a28efe6cc04460043a4c726e0806c0f7c7deb688",
+    "examples/workflows/native_node_order.md": "8ad4ec5aed525eea493ce3445ded203644e8161ab9cb2426afe390f872f3caaf",
+    "tests/test_native_node_order.py": "e4d691d8799f7a3de754204e29ce9593ddaf0044ce44ea187e2ec77bf2af5ad2",
+    "tests/test_native_node_order_roundtrip.py": "8cbd908e3f6f079204ad8d5f0bebb69b8b6c6dd468f81dbc104fcfb64cfd123f",
+    "examples/native/node_order.k": "085f1485a305abf7c076c001ec4a3d7b61034b4efbb2c1cbe4ffa2281994d926"
+  },
+  "input": "52cac5a346d230c5ef917b5f2225de0b663be596c5adb0356fc13a20adb7dadf",
+  "newline": "CRLF",
+  "cases": [
+    {
+      "profile": "full",
+      "sid": 303,
+      "definition": {
+        "sid": 303,
+        "storage": "ADD",
+        "operands": [
+          101,
+          202
+        ],
+        "members": [
+          121,
+          37,
+          11,
+          89
+        ],
+        "witness_sid": 501,
+        "witness": [
+          260,
+          11,
+          121,
+          200,
+          37,
+          89
+        ],
+        "nodes": [
+          11,
+          37,
+          89,
+          121,
+          200,
+          260
+        ]
+      },
+      "before": {
+        "job": "b9919c53ba6d4ec7b94961564960cfd4",
+        "raw": "07b3f09b01f1f058918ea9dcca0ee5c1d10ba5d5db89bccabec0c121ae70259b",
+        "registry": [
+          11,
+          37,
+          89,
+          121,
+          200,
+          260
+        ],
+        "mapping": [
+          [
+            11,
+            0,
+            11
+          ],
+          [
+            37,
+            1,
+            37
+          ],
+          [
+            89,
+            2,
+            89
+          ],
+          [
+            121,
+            3,
+            121
+          ],
+          [
+            200,
+            4,
+            200
+          ],
+          [
+            260,
+            5,
+            260
+          ]
+        ],
+        "sets": [
+          [
+            501,
+            [
+              6,
+              1,
+              4,
+              5,
+              2,
+              3
+            ]
+          ],
+          [
+            303,
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ]
+        ]
+      },
+      "native": [
+        {
+          "action": "execute_native_program",
+          "job": "b9919c53ba6d4ec7b94961564960cfd4",
+          "manifest": "f40391a5e7f3d2fc89dddc7a835b5cfd798d0112481beceec4ad2348786aef47"
+        }
+      ],
+      "report": "2cd73d3d4cf94be8802b1300bd6fa089ab90a2f5c781ab170beaa2fa2fe648ae",
+      "status": "passed",
+      "exit_status": 0,
+      "receipt": "9999a6924d497f59b4f27886910fedcc78d06445753faee9ea7b9ee65fc7c043",
+      "guard": "6b25bcf91cb4488189a407416c2053f2592ea2f8677cf524ce2af14a3c0a4b9a",
+      "program": {
+        "job": "2e4c5c9a655b443f9d86d090cc8f8db7",
+        "sha256": "26a62b46dbc3dd67d482ae02b1eb5ae8b5be9c8fdc29703ee85f02c51e9c9997",
+        "counts": {
+          "nodes": 6,
+          "elements": 0
+        }
+      },
+      "program_manifest": "39dad4811bb3f00836ded7c15391d3a7a527949d76991efc45b93f20bcbf4f39",
+      "rejected_before_save": true
+    },
+    {
+      "profile": "compact",
+      "sid": 304,
+      "definition": {
+        "sid": 304,
+        "storage": "ADD",
+        "operands": [
+          202,
+          101
+        ],
+        "members": [
+          11,
+          37,
+          89,
+          121
+        ],
+        "witness_sid": 501,
+        "witness": [
+          260,
+          11,
+          121,
+          200,
+          37,
+          89
+        ],
+        "nodes": [
+          11,
+          37,
+          89,
+          121,
+          200,
+          260
+        ]
+      },
+      "before": {
+        "job": "a460e42e30644d5bb780d51464bd29b9",
+        "raw": "04fbe149e9378040263a034f3c560ace5c3bf80f2c0cc1bb38c065cdc091fb6a",
+        "registry": [
+          11,
+          37,
+          89,
+          121,
+          200,
+          260
+        ],
+        "mapping": [
+          [
+            11,
+            0,
+            11
+          ],
+          [
+            37,
+            1,
+            37
+          ],
+          [
+            89,
+            2,
+            89
+          ],
+          [
+            121,
+            3,
+            121
+          ],
+          [
+            200,
+            4,
+            200
+          ],
+          [
+            260,
+            5,
+            260
+          ]
+        ],
+        "sets": [
+          [
+            501,
+            [
+              6,
+              1,
+              4,
+              5,
+              2,
+              3
+            ]
+          ],
+          [
+            304,
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ]
+        ]
+      },
+      "native": [
+        {
+          "action": "execute_native_program",
+          "job": "a460e42e30644d5bb780d51464bd29b9",
+          "manifest": "66fe51222391a9286870bc7737c04ec0f128b8e2657e1f5fe355e53433d81805"
+        },
+        {
+          "action": "inspect_model",
+          "job": "b029c8432f35467eb5fadc14cf10779f",
+          "manifest": "afdd29887e2273052f56abd3f0955f8b140762a2d9070e53e2ca504a767193b9"
+        },
+        {
+          "action": "inspect_model",
+          "job": "be6e2cc40f314772b25d19c84471d852",
+          "manifest": "821c291622812408b94a4ba8789f82d3918f6327780b3ec501fd88dca6836a23"
+        },
+        {
+          "action": "execute_native_program",
+          "job": "cd2d9e32e346487c83f128f9b25e42dc",
+          "manifest": "6458fe0a8ccd5f57e661efffd90236f943e3fabc475684fa70f0fedaa4ed5787"
+        }
+      ],
+      "report": "4da91de93a82432d46edf5c7f7d65a5c167e0aecc64b732cd08b12b493d2c190",
+      "status": "passed",
+      "exit_status": 0,
+      "receipt": "b233667f511e9307bd2121b13d285848d3a73036bc90e2e69d9beb7545ae25ad",
+      "guard": "6b25bcf91cb4488189a407416c2053f2592ea2f8677cf524ce2af14a3c0a4b9a",
+      "program": {
+        "job": "2971c03428ca4bc1960345597ffa619f",
+        "sha256": "57b020310c31e35f723af955c8b998e23fec582c86598e739f80c0d7c2f202ff",
+        "counts": {
+          "nodes": 6,
+          "elements": 0
+        }
+      },
+      "program_manifest": "349e3ec9d57b273afd91412f19548f6b5295a9a1f1f936905fddccc3aabed952",
+      "rejected_before_save": false,
+      "after": {
+        "job": "cd2d9e32e346487c83f128f9b25e42dc",
+        "raw": "04fbe149e9378040263a034f3c560ace5c3bf80f2c0cc1bb38c065cdc091fb6a",
+        "registry": [
+          11,
+          37,
+          89,
+          121,
+          200,
+          260
+        ],
+        "mapping": [
+          [
+            11,
+            0,
+            11
+          ],
+          [
+            37,
+            1,
+            37
+          ],
+          [
+            89,
+            2,
+            89
+          ],
+          [
+            121,
+            3,
+            121
+          ],
+          [
+            200,
+            4,
+            200
+          ],
+          [
+            260,
+            5,
+            260
+          ]
+        ],
+        "sets": [
+          [
+            501,
+            [
+              6,
+              1,
+              4,
+              5,
+              2,
+              3
+            ]
+          ],
+          [
+            304,
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ]
+        ]
+      },
+      "save_job": "1c3ea427c233496db9353277e4b7d6d7",
+      "save_manifest": "f70e2d5a1f0682c40fef958cb30c79c54395b19c0be9149bd69aed70936912c1",
+      "output": "52cac5a346d230c5ef917b5f2225de0b663be596c5adb0356fc13a20adb7dadf"
+    },
+    {
+      "profile": "full",
+      "sid": 305,
+      "definition": {
+        "sid": 305,
+        "storage": "LIST",
+        "operands": [
+          121,
+          37,
+          11,
+          89
+        ],
+        "members": [
+          121,
+          37,
+          11,
+          89
+        ],
+        "witness_sid": 501,
+        "witness": [
+          260,
+          11,
+          121,
+          200,
+          37,
+          89
+        ],
+        "nodes": [
+          11,
+          37,
+          89,
+          121,
+          200,
+          260
+        ]
+      },
+      "before": {
+        "job": "d86880d7f9bb4cd8b3181630aff9a206",
+        "raw": "d985545d501f182009cd1e23d05d309e97e92f67e970075e51d701abe8fc30cd",
+        "registry": [
+          11,
+          37,
+          89,
+          121,
+          200,
+          260
+        ],
+        "mapping": [
+          [
+            11,
+            0,
+            11
+          ],
+          [
+            37,
+            1,
+            37
+          ],
+          [
+            89,
+            2,
+            89
+          ],
+          [
+            121,
+            3,
+            121
+          ],
+          [
+            200,
+            4,
+            200
+          ],
+          [
+            260,
+            5,
+            260
+          ]
+        ],
+        "sets": [
+          [
+            501,
+            [
+              6,
+              1,
+              4,
+              5,
+              2,
+              3
+            ]
+          ],
+          [
+            305,
+            [
+              4,
+              2,
+              1,
+              3
+            ]
+          ]
+        ]
+      },
+      "native": [
+        {
+          "action": "execute_native_program",
+          "job": "d86880d7f9bb4cd8b3181630aff9a206",
+          "manifest": "86c780cf4676d07f80a5fecbd1a1ae62f9ba05920750248382c51e4fab474c58"
+        },
+        {
+          "action": "inspect_model",
+          "job": "c884d7d2d1dd4ec18568ba1af85453d2",
+          "manifest": "42319e19869c4a3bb94920f403547f4cdf29bc0fe15f57a6bc2c0442f2cdbd86"
+        },
+        {
+          "action": "inspect_model",
+          "job": "a1a636f69ffc460282ab34e3a4e99b1d",
+          "manifest": "d74cf721cce058328ff4c856da5011183f9e27c58daf5f6e259f2b1fa347de22"
+        },
+        {
+          "action": "execute_native_program",
+          "job": "f03a556d7c194a4d9a663727e6c789b6",
+          "manifest": "f71363e1ffb97c1f236e5a02c7ff9037a60be8f49f9c9d795af32d71b7bec3af"
+        }
+      ],
+      "report": "d4de3889d69fdfdf2561396cf1201c2b0043e225a3fbc14ae5f2ccb51349bdd5",
+      "status": "passed",
+      "exit_status": 0,
+      "receipt": "3b1f76e01a197a84c47830d06014b9279f77113a710d939a973652a78f73fe65",
+      "guard": "6b25bcf91cb4488189a407416c2053f2592ea2f8677cf524ce2af14a3c0a4b9a",
+      "program": {
+        "job": "931c0fd77c864939b4be14045f3e6e22",
+        "sha256": "13912c2cb1f30c5eea04e67335643523823c6a491b22388eeb39751d96012bde",
+        "counts": {
+          "nodes": 6,
+          "elements": 0
+        }
+      },
+      "program_manifest": "27cbac5505ef8bdc72856f2fd875bf1ccc5f7c4d777f5a0c14c641d6fd716256",
+      "rejected_before_save": false,
+      "after": {
+        "job": "f03a556d7c194a4d9a663727e6c789b6",
+        "raw": "d985545d501f182009cd1e23d05d309e97e92f67e970075e51d701abe8fc30cd",
+        "registry": [
+          11,
+          37,
+          89,
+          121,
+          200,
+          260
+        ],
+        "mapping": [
+          [
+            11,
+            0,
+            11
+          ],
+          [
+            37,
+            1,
+            37
+          ],
+          [
+            89,
+            2,
+            89
+          ],
+          [
+            121,
+            3,
+            121
+          ],
+          [
+            200,
+            4,
+            200
+          ],
+          [
+            260,
+            5,
+            260
+          ]
+        ],
+        "sets": [
+          [
+            501,
+            [
+              6,
+              1,
+              4,
+              5,
+              2,
+              3
+            ]
+          ],
+          [
+            305,
+            [
+              4,
+              2,
+              1,
+              3
+            ]
+          ]
+        ]
+      },
+      "save_job": "1c23348094764af4a6b414916669c485",
+      "save_manifest": "6fad7878a8b41a8e2c1e23056cd95821d02ab41aa0623037e3a76ac1af615296",
+      "output": "52cac5a346d230c5ef917b5f2225de0b663be596c5adb0356fc13a20adb7dadf"
+    }
+  ]
+}

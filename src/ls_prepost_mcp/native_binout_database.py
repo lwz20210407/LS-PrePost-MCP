@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import csv
+import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 
 from . import native_binout_scl as scl
+from . import native_binout_xy as xy
+from . import native_rcforc_xy as rc
+from . import native_spcforc_xy as spc
 from .core.contracts import JobResult
 from .domain.results import mpp_shards
 from .jobs import fingerprint
@@ -189,6 +193,12 @@ def compare(path, columns, times, reference):
             counts[j] += 1
     if any(n != len(times) for n in counts):
         raise ValueError("Missing native binout curves or states")
+    return _agreement(columns, times, reference, x, y)
+
+
+def _agreement(columns, times, reference, x, y):
+    if x.shape != reference.shape or y.shape != reference.shape:
+        raise ValueError("Native binout sample matrix differs from the reader")
     if not (np.isfinite(x).all() and np.isfinite(y).all() and (np.diff(x, axis=1) > 0).all()):
         raise ValueError("Native binout samples must be finite and strictly ordered")
     time_error = np.abs(x - times)
@@ -240,7 +250,10 @@ def verify(service, source, plan, manifest, result):
     native_options = {
         key: params[key] for key in ("database", "branch", "component", "units", "time_units", "entity_ids")
     }
-    native_options.update(shard=owner.name, symbol=plan.symbol, states=len(times))
+    request = spc.select(plan, data) or rc.select(plan, data, columns)
+    method = "command_file" if request else "scl"
+    symbol = f"{data['database']}/{request.component}" if request else plan.symbol
+    native_options.update(shard=owner.name, symbol=symbol, states=len(times))
     files = {}
 
     def guard(directory):
@@ -248,20 +261,50 @@ def verify(service, source, plan, manifest, result):
         if copy.resolve(strict=True) != copy or digest(copy) != plan.files[owner]["sha256"]:
             raise ValueError("Staged binout differs from the admitted owner")
 
+    def checked_copy(directory):
+        staged = directory / owner.name
+        if (
+            list(directory.glob("binout*")) != [staged]
+            or staged.resolve(strict=True) != staged
+            or digest(staged) != plan.files[owner]["sha256"]
+        ):
+            raise ValueError("Native XY requires one unchanged staged binout")
+        return staged
+
     def build(directory):
         guard(directory)
+        if request:
+            with (directory / "input_data").open("rb") as source_file, (directory / owner.name).open("xb") as out:
+                shutil.copyfileobj(source_file, out)
+            checked_copy(directory)
+            request.write(directory)
+            files["commands.cfile"] = digest(directory / "commands.cfile")
+            return
         scl.write(directory, data["database"], data["branch"], data["component"], columns, len(times))
         files.update({n: digest(directory / n) for n in ("commands.cfile", "database.scl")})
 
     def parse(directory):
         guard(directory)
         if any(digest(directory / name) != value for name, value in files.items()):
-            raise ValueError("SCLBinout comparison commands changed")
+            raise ValueError("Native binout comparison commands changed")
         path = directory / "database-native.csv"
         if path.resolve(strict=True) != path:
-            raise ValueError("Unexpected SCLBinout output path")
+            raise ValueError("Unexpected native binout output path")
         stamp = identity(path)
-        compared = compare(path, columns, times, values)
+        if request:
+            staged = checked_copy(directory)
+            if isinstance(request, rc.Request):
+                title = rc.title(staged, request, data["stored_columns"])
+                registry = dict(contact_columns=[list(pair) for pair in columns])
+            else:
+                title = spc.title(staged)
+                registry = dict(node_registry=data["entity_metadata"]["entity_id_source"])
+            x, y = xy.read_xy(path, request, title, len(times), len(columns))
+            compared = _agreement(columns, times, values, x, y)
+            compared.update(native_method="binaski plot", **registry)
+            checked_copy(directory)
+        else:
+            compared = compare(path, columns, times, values)
         if stamp != identity(path):
             raise ValueError("Native binout table changed during comparison")
         compared.update(csv_sha256=stamp["sha256"], script_sha256=files)
@@ -277,7 +320,7 @@ def verify(service, source, plan, manifest, result):
         owner,
         build,
         parse,
-        channel="scl",
+        channel=method,
     )
     manifest["native_job"] = job["job_id"]
     if job["status"] != "succeeded":
@@ -285,11 +328,12 @@ def verify(service, source, plan, manifest, result):
     if (
         service.jobs.get(job["job_id"]) != job
         or job["action"] != "verify_binout_database"
+        or job["native_channel"] != method
         or job["parameters"] != native_options
         or job["inputs"] != [fingerprint(owner)]
         or job["executable"] != fingerprint(executable)
     ):
-        raise ValueError("Inconsistent SCLBinout job receipt")
+        raise ValueError("Inconsistent native binout job receipt")
     if (
         _family(service, source) != plan.files
         or identity(executable) != plan.executable
@@ -303,7 +347,7 @@ def verify(service, source, plan, manifest, result):
         backend="lsprepost",
         file_version=plan.file_version,
         job_id=job["job_id"],
-        symbol=plan.symbol,
+        symbol=symbol,
         owner=owner.name,
         executable_sha256=plan.executable["sha256"],
         family_sha256={p.name: stamp["sha256"] for p, stamp in plan.files.items()},

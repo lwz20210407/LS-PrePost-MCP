@@ -10,6 +10,7 @@ from pathlib import Path
 from tests.history_columns_evidence import PRIOR, check_history_source
 from tests.history_host_evidence import READER, check_host
 from tests.nonfield_reader_evidence import BINOUT, assert_binout_source
+from tests.results_help_evidence import check_entry_source
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
@@ -49,7 +50,7 @@ def test_five_build_histories_match_each_prior_curve_with_new_processes():
                 elif name == BINOUT:
                     assert_binout_source(ROOT / name, signature)
                 else:
-                    assert digest(ROOT / name) == signature
+                    check_entry_source(ROOT / name, signature)
     assert len(record["runs"]) == 5
     keys = {"history_job", "database_job", "native_jobs"}
     extra = {"configuration_sha256", "engine_sha256", "process_isolation"}
@@ -182,7 +183,7 @@ def test_single_volume_and_sharded_histories_reconcile_each_owner_and_all_raw_sa
         elif name == BINOUT:
             assert_binout_source(ROOT / name, expected)
         else:
-            assert digest(ROOT / name) == expected
+            check_entry_source(ROOT / name, expected)
     previous_ids = set()
     for filename in ("observations.json", "observations-d33.json", "observations-d34.json", "observations-d35b.json"):
         record = json.loads((BASE / filename).read_bytes())

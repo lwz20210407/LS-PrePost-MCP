@@ -4,7 +4,7 @@ import hashlib
 import json
 from collections import Counter
 
-from tests.nonfield_reader_evidence import BINOUT, ROOT, assert_binout_source
+from tests.nonfield_reader_evidence import BINOUT, ROOT, assert_binout_source, checked_d84_binout
 
 ROOT_EVIDENCE = ROOT / "docs/decisions/evidence"
 FOLDER = ROOT_EVIDENCE / "q06-native-binout-refresh"
@@ -27,7 +27,8 @@ def _replay():
     }
     assert proof["auditor"] == "02315cb3c462747955f6317ae5550b933b272d2d63918cdf8bbb7c5c4a071d04"
     for file, expected in proof["modules"].items():
-        raw = (ROOT / "src/ls_prepost_mcp" / file).read_bytes().replace(b"\r\n", b"\n")
+        path = ROOT / "src/ls_prepost_mcp" / file
+        raw = checked_d84_binout(path) if path == ROOT / BINOUT else path.read_bytes().replace(b"\r\n", b"\n")
         assert hashlib.sha256(raw).hexdigest() == expected
     return proof
 

@@ -5,6 +5,7 @@ import json
 import subprocess
 from pathlib import Path
 
+from tests.results_help_evidence import check_entry_source
 from tests.server_policy_evidence import assert_server_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -160,7 +161,7 @@ def test_repeated_native_force_profiles_match_controls_and_bind_fresh_host_jobs(
             raw = subprocess.check_output(["git", "show", fresh["source_tree"] + ":" + path], cwd=ROOT)
             assert hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest() == fingerprint
         else:
-            assert digest(ROOT / path) == fingerprint
+            check_entry_source(ROOT / path, fingerprint)
     _assert_comparisons(previous, fresh, host)
 
 
@@ -181,7 +182,8 @@ def test_new_command_guard_matches_all_native_force_controls_and_filtered_sample
         "src/ls_prepost_mcp/server.py", "src/ls_prepost_mcp/native/commands.py",
     }
     for name, fingerprint in after.items():
-        assert host["source_identity"][name] == digest(ROOT / name) == fingerprint
+        assert host["source_identity"][name] == fingerprint
+        check_entry_source(ROOT / name, fingerprint)
     modules = fresh["modules_sha256_lf"]
     assert modules.keys() == previous["modules_sha256_lf"].keys()
     assert {m for m in modules if modules[m] != previous["modules_sha256_lf"][m]} == {"native/commands.py"}

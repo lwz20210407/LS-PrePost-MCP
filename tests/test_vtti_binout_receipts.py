@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 from tests.compact_policy_evidence import assert_compact_direct_extension
+from tests.results_help_evidence import check_entry_source
 from tests.server_policy_evidence import assert_server_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -82,6 +83,11 @@ def test_vtti_keeps_the_clock_only_branch_and_prior_catalogue_error():
         if name == "src/ls_prepost_mcp/compact_server.py":
             # The two-profile capture used direct extract_database calls.
             assert_compact_direct_extension(ROOT / name, token)
+        elif name == "src/ls_prepost_mcp/results_target_tools.py":
+            # Bind the recorded implementation and verify the exact subsequent help-only changes.
+            blob = subprocess.check_output(["git", "show", last["head"] + ":" + name], cwd=ROOT)
+            assert hashlib.sha256(blob).hexdigest() == token
+            check_entry_source(ROOT / name, token)
         else:
             assert digest(ROOT / name) == token
     for profile, rows in last["profiles"].items():

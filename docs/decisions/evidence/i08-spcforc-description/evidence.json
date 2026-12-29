@@ -1,0 +1,998 @@
+{
+  "schema_version": 24,
+  "task_id": "I08",
+  "verification_level": "L1",
+  "task_status_changed": false,
+  "native_executed": false,
+  "actual_git_revision": "7fd277db18e96c12f0dc126fcb75edd2b3420b36",
+  "git_tree": "4286ef76b282e1cc84ca25bc4774b75ee8ab4120",
+  "source_unchanged": true,
+  "source_kind": "git archive",
+  "source_snapshot_sha256": "be8531ddaadf3848329302e54a9d13321ccef4f9097d6e57372187a9532b24cc",
+  "complete_source_files": 1459,
+  "verified_archive_blobs": 4271,
+  "crlf_converted_files": 4201,
+  "source_checkpoints": 3,
+  "product_source_identity": [
+    {
+      "path": "src/ls_prepost_mcp/operation_registry.py",
+      "git_blob_id": "e06a7d937812ca9fcf74e84ad7793ec2b2a7cd63",
+      "sha256_actual": "3381ec126272fefcb5ea63e6af5139f04fc6d51111b1a376caece81dae4a09f6",
+      "sha256_lf": "be4a481391e6d299fd38ea08c42dbd6c7043d791b940075eee6227a1e99bac8a"
+    },
+    {
+      "path": "src/ls_prepost_mcp/server.py",
+      "git_blob_id": "0213c93fa7d2a7cd747d94b09f7a571e0adac4f7",
+      "sha256_actual": "de5d9e8563aa06ade3a6326597c7faeb2c6df55c0306035e9d78bf1bc5d8b6f9",
+      "sha256_lf": "71b954884d081c281fb98918f8a2adc58fc9a03683847bfda621fbf0012cd640"
+    },
+    {
+      "path": "src/ls_prepost_mcp/compact_server.py",
+      "git_blob_id": "f4495edebd0ca525240c7b58acbe5f846b613dd9",
+      "sha256_actual": "4bfd88599fc735212c9eae0d80dd18d3ecded9a60b33ac9ca33fffcf2cdce916",
+      "sha256_lf": "2c633280ca209a7e3621b80c09acb0640bc72ad33df30d82becac8330c5e640c"
+    },
+    {
+      "path": "src/ls_prepost_mcp/data/operations.json",
+      "git_blob_id": "dc19a9b6ddf5a7303484e9eb534f0c71decd9155",
+      "sha256_actual": "ad3d4019ac63c5cae4f458fc3188fbeb3551932ddb8f54a6e16fd42a52f7ad36",
+      "sha256_lf": "db3602262952b78e1fe63141122ec97edac90bcc3daa47010fc143277c80f946"
+    },
+    {
+      "path": "src/ls_prepost_mcp/core/contracts.py",
+      "git_blob_id": "381e8f484afe0b8232910475c27063bf81ac7287",
+      "sha256_actual": "2c75c79383d2badc73ee65c6fd165b8d9ed6ed8fb2b1140310a25574969345b0",
+      "sha256_lf": "2132feb271dc1b536fa3b1e645dc5e1172f6366359bd057b1fe28b74d36762ca"
+    },
+    {
+      "path": "src/ls_prepost_mcp/results_target_tools.py",
+      "git_blob_id": "99abf3a6268c997227d3b278072c71305cd4a550",
+      "sha256_actual": "c982d32a63eb1097876f41d47343522451d1f4b26e839c11fa96ecf7d2ed9ec9",
+      "sha256_lf": "edc157a4a7b95b6658e530b6a3b84f7542391c3cfe0383538b8354d9a76fdf97"
+    },
+    {
+      "path": "src/ls_prepost_mcp/model_target_tools.py",
+      "git_blob_id": "5b276b10ef539d18cb12c6062676e171c5d33816",
+      "sha256_actual": "863a4b6543d3b8a6ede489adcd09cf7d40ff492bf1609f97b4adb68f1e4be451",
+      "sha256_lf": "b90cb0c214562bba0e330fd825177d8314e5f42c52f159399d7ddf069e4b6165"
+    },
+    {
+      "path": "src/ls_prepost_mcp/automation/recipes.py",
+      "git_blob_id": "994eb106d00bbde87eae18464b72b8aa217e024e",
+      "sha256_actual": "4f3cfccdf3861c45393ba0aea47c41f676a67f26767ca7fc1928b78ed2761a99",
+      "sha256_lf": "36614cecc5be83e1d190cf8bfc196ebfe51f120c74769915a442fbb05fa53383"
+    },
+    {
+      "path": "src/ls_prepost_mcp/model_recipes.py",
+      "git_blob_id": "6debbebbfa2423afa520c20db00c3cb558989145",
+      "sha256_actual": "c99b54aba2d79e078c9cbbb001459360bd25f6eceb987eeb030a34979d21e4cf",
+      "sha256_lf": "df3a7e3302e51004d0182d49129564b57fbc9a164b08df379e6fb95034c4069c"
+    },
+    {
+      "path": "src/ls_prepost_mcp/script_tools.py",
+      "git_blob_id": "0022751fbccf028a24eea7d6f3f52d63178d7ebf",
+      "sha256_actual": "9af2a4387ec8a99dc1cb6d330f3dd0f88853c45be5de5653c1f48991b35ed00f",
+      "sha256_lf": "120f46f9a127a2752ca51b83dea7d016f6940131a3d3eb7ec2e07eac775d0984"
+    },
+    {
+      "path": "src/ls_prepost_mcp/field_metrics_tools.py",
+      "git_blob_id": "5f1f73d40852bbfb90b2c9e87ecaf2daf032e0bc",
+      "sha256_actual": "714544c5432792163f1beeea8a35e0f6737396c72c07c6d45ce22048f62a71c3",
+      "sha256_lf": "6e410563be6df06324366e741c882ace093527d1164fab1c97211dc1fc16891e"
+    },
+    {
+      "path": "src/ls_prepost_mcp/history_tools.py",
+      "git_blob_id": "b0244a6e7182cf94a4b9837c3b18b1316d0c626d",
+      "sha256_actual": "52e19b3b3a6dceddc615d90bfe5c0d11dfa5b2e017d8e6620ae25aa40e57c0e6",
+      "sha256_lf": "c4b860ce219ccb104e5559c8373a7a4462c94635b384047205b244fd87f58465"
+    },
+    {
+      "path": "src/ls_prepost_mcp/result_selector.py",
+      "git_blob_id": "e33ee245e5bf971ad71c5dc1b2baf1799e3cb850",
+      "sha256_actual": "d848de20de66de643034064e1b1b7a353429c6821b9b543ad670e2394b101435",
+      "sha256_lf": "a2e80fdbafde1a7b505d09e5f8839218c4ef74f42d119bd0afd910ac7752a49f"
+    },
+    {
+      "path": "src/ls_prepost_mcp/post_tools.py",
+      "git_blob_id": "87eadb21195a2dd101f7a7e8aa4d4e6dbd55865d",
+      "sha256_actual": "f17ac5ed52427688c4275152b969090b4b1a3428b8746a5b68e6318167dde7d0",
+      "sha256_lf": "a6bb9f1b4deb9af78707563221d6f3c59a28fc381ff1a14daae649d20a252ff5"
+    },
+    {
+      "path": "src/ls_prepost_mcp/automation/sweeps.py",
+      "git_blob_id": "fb872b3450513780efb769749efe6a5b1ead05d3",
+      "sha256_actual": "5dfa1bc178f697548726fba010e71e8a465ccb35a50d026bcc42517781c7d7b0",
+      "sha256_lf": "7906a383f1beb1134d26bf6c0eb36f44c5d55678de6e2beb5b9ccb813ef5aa49"
+    },
+    {
+      "path": "src/ls_prepost_mcp/view_tools.py",
+      "git_blob_id": "8d27c887f34ad4b0508902a4800bdaec43494065",
+      "sha256_actual": "b4f51a9327dd05654abe920debac5fed9e3ddd7240ccef87ed0899ce03b50a2a",
+      "sha256_lf": "77a8b7780d84054eb715782641c3503266391ce6631f125c9302f5d160ba4f45"
+    },
+    {
+      "path": "src/ls_prepost_mcp/automation/mesh_recipes.py",
+      "git_blob_id": "80f943f38bbc8ee86cd527c761489b3f8d2e780d",
+      "sha256_actual": "6f24e01e4918de949e37f3167a131ad56458b55b6d3664464b878a437dcace1d",
+      "sha256_lf": "424fae1fffdf6dfd7c2e5ed114770c561fef509ab7ebca57ffd51e831ca94667"
+    },
+    {
+      "path": "src/ls_prepost_mcp/automation/contact_recipes.py",
+      "git_blob_id": "d4460e1ebf7bc6fadf78070da5b211ead1eb3d92",
+      "sha256_actual": "9a5e80ab9852194d6ad1afe363bd9a021a65b07e81d47fed232d14720f127c1b",
+      "sha256_lf": "c7017b798156b05930b0d3e3dae0a1a0aaad8d2ccccfb4831f2bce2d4a7a285c"
+    },
+    {
+      "path": "src/ls_prepost_mcp/pre_tools.py",
+      "git_blob_id": "8283f40ece11a98eaf0f987870d2b9ee2422d172",
+      "sha256_actual": "6a0c6e9d2c9e31df2f72d99cdb8385a86afb194a70dedd0b7583b087e9592494",
+      "sha256_lf": "f0c8d6acf0b5d62617e2dfa183e6abdc48c9cdd21d8fcd636f94b49777c7b900"
+    },
+    {
+      "path": "src/ls_prepost_mcp/automation/recorded_recipes.py",
+      "git_blob_id": "9668e749e4279389be840e654ceec482f70f18c6",
+      "sha256_actual": "40d3d3550af8dad0e541e7cb84020db0d37a7259c3f0914fc298dec4a97172ae",
+      "sha256_lf": "0cc9d895cce57ec7f4745d3789d2b2430951130d5d8afb1062cb31d8d07414c8"
+    },
+    {
+      "path": "src/ls_prepost_mcp/knowledge.py",
+      "git_blob_id": "1268efdb639132092aa78aa427374ee5b8bd9632",
+      "sha256_actual": "4a3828559f91b5b81cdc3143551491b50a6dfe2b87fe8c439da9afa36ac2913e",
+      "sha256_lf": "d2f711bec47d18fb01312b697deb55bcab9a9e25e854d24a06881e67fae56106"
+    },
+    {
+      "path": "src/ls_prepost_mcp/fringe_tools.py",
+      "git_blob_id": "126a91562c7f5ce2eb83554490e32c768d4e9c15",
+      "sha256_actual": "5117b4037865ec415b58a0d06db58ee17c689a9ce4faff767dbaab01493c498b",
+      "sha256_lf": "d2e3b5c624fbedbd2b99db71c2e9bd9d7dbf92595002a4d6b4ac575835cf55df"
+    }
+  ],
+  "test_source_identity": [
+    {
+      "path": "tests/test_migration_discovery_metadata.py",
+      "git_blob_id": "c241ebb830447b9e438524e91afea91ccd2722a8",
+      "sha256_actual": "f701909c8fff710e2a2dd12beaf18c47bd9f1d97b71e69116e189e3c6556d443",
+      "sha256_lf": "1972ae1335cc0dd92251adf04c9590a22f81a8f1f8d4da38597a390d08e99bc4"
+    },
+    {
+      "path": "tests/test_operation_registry.py",
+      "git_blob_id": "7b58277ad9f02068d80f3f0be3d28d370f4bdd1d",
+      "sha256_actual": "09d9957f425dc43758a2ce916496b73b65518dbba151bd5e867a410169bebc5d",
+      "sha256_lf": "f722dd4c58ffde60873b334dd186d1bf68ee83eed3cdea1ec7e230380926390a"
+    },
+    {
+      "path": "tests/test_compact_server.py",
+      "git_blob_id": "ae14511aa5c9fd97370339564b647d6182ec7d36",
+      "sha256_actual": "367d8c0dfa44c50f50efb35a374fabcd1996c1211251249fa07ea82aaf9cd9e1",
+      "sha256_lf": "0b42894b71f2d7d5164599cbeeb5634dc7d6a9cf01b7e18e4f061ce8e2d260c1"
+    },
+    {
+      "path": "tests/test_knowledge_diagnostics.py",
+      "git_blob_id": "7dc84a3a06780fb9b00b2dcc1e49fabda89968b1",
+      "sha256_actual": "8be46c401cb4da31515d8b67f688941307cc389162008e4de7b8769e3c74e4fd",
+      "sha256_lf": "aa66538ceb0e2b7c67ef60dd5981806cecf204b70a7755bece0684d2009c17ae"
+    }
+  ],
+  "catalog": {
+    "registered": 167,
+    "compatibility_names": 142,
+    "canonical": 25,
+    "compatibility_period": "v0.6",
+    "full_default": 167,
+    "full_explicit": 167,
+    "compact_entrypoints": 3,
+    "compact_descriptions": 334,
+    "compact_pages": [
+      50,
+      50,
+      50,
+      17
+    ],
+    "profiles_changed": false,
+    "metadata_namespace": "ls-prepost-mcp",
+    "metadata_fields": [
+      "operation_id",
+      "migration_target",
+      "legacy_until",
+      "compatibility_alias",
+      "migration_target_registered"
+    ],
+    "registration_implies_equivalent_call": false,
+    "registration_implies_native_support": false,
+    "aliases_with_newly_registered_target": [
+      "control_gui_animation",
+      "create_workflow",
+      "export_gui_animation",
+      "export_gui_field_animation",
+      "import_command_recording",
+      "inspect_workflow",
+      "parameterize_workflow",
+      "run_workflow",
+      "run_workflow_sweep",
+      "start_session_recording",
+      "stop_session_recording"
+    ],
+    "new_operations": [
+      "export_movie",
+      "record_to_recipe",
+      "run_sweep"
+    ],
+    "verified_argument_schemas": 167,
+    "full_rejects_extra": [
+      "check_energy",
+      "check_model",
+      "command_help",
+      "create_entities",
+      "curve_ops",
+      "edit_keywords",
+      "export_movie",
+      "extract_database",
+      "extract_field",
+      "extract_history",
+      "find_recipe",
+      "keyword_fields",
+      "mesh_ops",
+      "model_info",
+      "query_entities",
+      "record_to_recipe",
+      "render_fringe",
+      "render_xyplot",
+      "result_info",
+      "run_recipe",
+      "run_script",
+      "run_sweep",
+      "save_model",
+      "search_docs",
+      "set_view"
+    ],
+    "changed_schemas": [],
+    "changed_descriptions": [
+      "extract_database"
+    ],
+    "verified_full_and_compact_schemas_sha256": "29a15e1b3c7bcec2aae32de387dbaa9cfe85c8340f16e79ba4c065f47cb9541a",
+    "required_fields_unchanged": true,
+    "ordered_registry_unchanged": true,
+    "prior_raw_sha256": {
+      "default": "20086c83138e4a026c243a21e02e19aa6619dc43b0b8cea4fa4d3aec8fcf670b",
+      "full": "20086c83138e4a026c243a21e02e19aa6619dc43b0b8cea4fa4d3aec8fcf670b",
+      "compact": "645055c2f4c0d3a7e70eb3b0cb1235487596c50635b3234fc793b8bdc6bdffed"
+    },
+    "differences": {
+      "feature_angle": {
+        "additionalProperties": false,
+        "description": "Grow from explicit Tri3/Quad4 shell IDs, within the listed Parts only.\n\nFollow shared edges between faces whose unoriented normals differ by at\nmost feature_angle_degrees (0..180, inclusive, 1e-7 degree tolerance).\nA limit >=90 accepts all manifold neighbors. Evaluate in the requested\ncoordinates. Return shell IDs or their incident nodes, with validity=all.",
+        "properties": {
+          "feature_angle_degrees": {
+            "maximum": 180,
+            "minimum": 0,
+            "title": "Feature Angle Degrees",
+            "type": "number"
+          },
+          "kind": {
+            "const": "feature_angle",
+            "default": "feature_angle",
+            "title": "Kind",
+            "type": "string"
+          },
+          "part_ids": {
+            "items": {
+              "maximum": 2000000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "title": "Part Ids",
+            "type": "array",
+            "minItems": 1
+          },
+          "seed_shell_ids": {
+            "items": {
+              "maximum": 2000000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "title": "Seed Shell Ids",
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20000
+          }
+        },
+        "required": [
+          "part_ids",
+          "seed_shell_ids",
+          "feature_angle_degrees"
+        ],
+        "title": "FeatureAngleSelection",
+        "type": "object"
+      },
+      "selector_array_limits": {
+        "PartSelection.ids": [
+          1,
+          null
+        ],
+        "IdSelection.ids": [
+          1,
+          null
+        ],
+        "SetSelection.ids": [
+          1,
+          null
+        ],
+        "SurfaceSelection.part_ids": [
+          1,
+          null
+        ],
+        "FeatureAngleSelection.part_ids": [
+          1,
+          null
+        ],
+        "FeatureAngleSelection.seed_shell_ids": [
+          1,
+          20000
+        ],
+        "BooleanSelection.operands": [
+          2,
+          32
+        ]
+      },
+      "additional_options": {
+        "check_model": {
+          "native_keyword_check": {
+            "default": false,
+            "title": "Native Keyword Check",
+            "type": "boolean"
+          },
+          "native_include_snapshot": {
+            "default": false,
+            "title": "Native Include Snapshot",
+            "type": "boolean"
+          }
+        },
+        "model_info": {
+          "fields": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Fields"
+          },
+          "keyword": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Keyword"
+          },
+          "match": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Match"
+          }
+        },
+        "extract_field": {
+          "selector": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Selector"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "extract_history": {
+          "selector": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Selector"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "query_entities": {
+          "keyword_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Keyword Model"
+          }
+        },
+        "set_view": {
+          "save_native_view_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Save Native View Name"
+          },
+          "restore_native_view_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Restore Native View Name"
+          }
+        },
+        "command_help": {
+          "include_private": {
+            "default": false,
+            "type": "boolean",
+            "title": "Include Private"
+          }
+        }
+      },
+      "compact_method_resolutions": 2,
+      "compact_summaries": [],
+      "description_sha256": {
+        "find_recipe": "678984340a3e239f680b9dcb5cddc7841d0e1f09927191f68f1a0ed4e580919d",
+        "model_info": "60fdacede8ba4d28d4807a65de0f7280b512952fdfaec89498c378df83bff3e6",
+        "edit_keywords": "c72d1bcf45ea206fe7c46bf6f3d3ebc41d0cadf37307e2450cc9ee0c3518508a",
+        "create_entities": "68886b9fa0d4cc3be2e843b80660540fc1d3d21a36a17d73f369cdad93d51c70",
+        "check_model": "9c712646618e9a4de77ea29a8346408fc28f04eb3eeec3580f1a3ce0c8f0da68",
+        "extract_field": "8b7f53d19b096d8bfe5b05eb8550c75f5d0458fed293b81e930ee93d62a984fa",
+        "extract_history": "bd39611c23d5029557d9e562ef4d5489f3c8069fc1fe33f232cbecd2abd2a5d5",
+        "mesh_ops": "3510154fe471f6b9a446a912b5c4c79b3e81bde5434ae0bb23425376074aa801",
+        "set_view": "8d33c9b2ac5f7166bc3add60e9aa67967b7538c320c64f1e6af879430ae79e9d",
+        "query_entities": "bc2130f6ca1f036a646e23d8e454714b653f3819a1de70d5264ae335c037dd39",
+        "run_recipe": "dd16feff88cf9f4316671255babe5c6134959e1783f47bf6e581db5db995a11a",
+        "validate_model_references": "52633008ce64cb244f6bac6cfa0cac574de88a3e6e8c26953774f7024dbd7b2a",
+        "record_to_recipe": "7664748dd677cbc13a86b605f8c58db6c47ea7cbf18735a7c647c816f3b207f6",
+        "render_fringe": "b6d6ea1bd8d8c2145052a3eb8a86dbbb78c63993b38b010421f3f30696a01345",
+        "extract_database": "2910fe68320f197d9e55bdf314f339c9163b701b525f2dfa50079a29642f5629"
+      },
+      "selector_definitions": [
+        "AllSelection",
+        "BooleanSelection",
+        "BoxSelection",
+        "FeatureAngleSelection",
+        "IdSelection",
+        "NoSelection",
+        "PartSelection",
+        "PlaneSelection",
+        "Selector",
+        "SetSelection",
+        "SphereSelection",
+        "SurfaceSelection"
+      ],
+      "selector_definitions_sha256": "ecb1391f50da12581de61524a1cf37d21ac852a90470d75aa4950ae82e046cac"
+    },
+    "focus": {
+      "check_energy": {
+        "parameters": [
+          "hourglass_ratio_limit",
+          "include_parts",
+          "input_format",
+          "kinetic_ratio_limit",
+          "matsum_path",
+          "native_check",
+          "path",
+          "ratio_floor",
+          "relative_floor",
+          "residual_ratio_limit",
+          "sliding_ratio_limit",
+          "time_units",
+          "units"
+        ],
+        "required": [
+          "path",
+          "units"
+        ],
+        "properties_sha256": "d2fde0ce14b1af713cef90c5c4f23337dd212eebbed2878cd7ac6c3949c342b2",
+        "full_additional_properties": false
+      },
+      "check_model": {
+        "parameters": [
+          "coincident_tolerance",
+          "contact_geometry",
+          "include_mesh",
+          "model",
+          "native_contact",
+          "native_include_snapshot",
+          "native_keyword_check",
+          "thresholds"
+        ],
+        "required": [
+          "model"
+        ],
+        "properties_sha256": "cb3c0cd6b3e074c607d1cc8473be9f811287579d4e9b930ba912888e3f7e34be",
+        "full_additional_properties": false
+      },
+      "command_help": {
+        "parameters": [
+          "command",
+          "include_private",
+          "limit"
+        ],
+        "required": [
+          "command"
+        ],
+        "properties_sha256": "5392be45bb0679de0d792a3ebc7553a09ddd178047b696ed2bbd23a9b4749cbd",
+        "full_additional_properties": false
+      },
+      "create_entities": {
+        "parameters": [
+          "entities",
+          "model"
+        ],
+        "required": [
+          "entities",
+          "model"
+        ],
+        "properties_sha256": "db19cf7ae40bf721bb1759b2a7788b6e96fb23212b49900ff2c86becabb7d235",
+        "full_additional_properties": false
+      },
+      "curve_ops": {
+        "parameters": [
+          "inputs",
+          "operations"
+        ],
+        "required": [
+          "inputs",
+          "operations"
+        ],
+        "properties_sha256": "c83276660db38340495e1d21d7c87699dba835dbcf4d6458399e12afb95e5335",
+        "full_additional_properties": false
+      },
+      "edit_keywords": {
+        "parameters": [
+          "allow_new_dangling",
+          "edits",
+          "model"
+        ],
+        "required": [
+          "edits",
+          "model"
+        ],
+        "properties_sha256": "9ccb7b14bf0a82a0eed2a47d99e04546f65802ff78715698b44bc92f395a2b5a",
+        "full_additional_properties": false
+      },
+      "export_movie": {
+        "parameters": [
+          "averaging",
+          "end_time",
+          "family",
+          "first_state",
+          "format",
+          "fps",
+          "height",
+          "last_state",
+          "layer",
+          "part_id",
+          "path",
+          "quantity",
+          "render_mode",
+          "start_time",
+          "step",
+          "stored_point",
+          "time_units",
+          "units",
+          "view",
+          "width",
+          "zoom"
+        ],
+        "required": [
+          "family",
+          "format",
+          "path",
+          "quantity",
+          "time_units",
+          "units"
+        ],
+        "properties_sha256": "e6bd1e7ad6b18a6fcf4537332e2bb15ce5619331f22fd943d2a07cd665a7bcd7",
+        "full_additional_properties": false
+      },
+      "extract_database": {
+        "parameters": [
+          "branch",
+          "component",
+          "database",
+          "entity_ids",
+          "native_check",
+          "path",
+          "shard",
+          "source_kind",
+          "time_units",
+          "units"
+        ],
+        "required": [
+          "component",
+          "database",
+          "path",
+          "units"
+        ],
+        "properties_sha256": "77fdc1cb92919b0d0a256510c054c8c7b06d868351751edce40980e2e0e9cb30",
+        "full_additional_properties": false
+      },
+      "extract_field": {
+        "parameters": [
+          "family",
+          "mask",
+          "native_check",
+          "native_sampling",
+          "output_format",
+          "part_ids",
+          "path",
+          "quantity",
+          "selector",
+          "state",
+          "stored_point",
+          "units"
+        ],
+        "required": [
+          "family",
+          "path",
+          "quantity"
+        ],
+        "properties_sha256": "fd9ea7723c006877eebe254e322027426e8c45106008891aab757d65181ccdab",
+        "full_additional_properties": false
+      },
+      "extract_history": {
+        "parameters": [
+          "domain",
+          "entity_ids",
+          "native_check",
+          "native_sampling",
+          "path",
+          "quantity",
+          "selector",
+          "source_kind",
+          "stored_point",
+          "time_units",
+          "units"
+        ],
+        "required": [
+          "domain",
+          "path",
+          "quantity",
+          "time_units",
+          "units"
+        ],
+        "properties_sha256": "d3436f6670eb727a3358dbc9b5736b396725fa471b556a7d87e46552d6345d5c",
+        "full_additional_properties": false
+      },
+      "find_recipe": {
+        "parameters": [
+          "channel",
+          "include_candidates",
+          "limit",
+          "query",
+          "task_id"
+        ],
+        "required": [],
+        "properties_sha256": "7a0e0e3326d54a6a25f87f7b1d7909894ed0cb0a40f8e3151d72c488a1f1aa03",
+        "full_additional_properties": false
+      },
+      "keyword_fields": {
+        "parameters": [
+          "field",
+          "include_private",
+          "keyword",
+          "limit"
+        ],
+        "required": [
+          "keyword"
+        ],
+        "properties_sha256": "63822ab1bec0754f00898b16f41312878735b5e18f29ee4adf61d6e674187157",
+        "full_additional_properties": false
+      },
+      "mesh_ops": {
+        "parameters": [
+          "model",
+          "operations"
+        ],
+        "required": [
+          "model",
+          "operations"
+        ],
+        "properties_sha256": "bea3dac535e33268bcd9456a14fb700eaeed53b74ce6037080d17db6e95773ff",
+        "full_additional_properties": false
+      },
+      "model_info": {
+        "parameters": [
+          "fields",
+          "keyword",
+          "match",
+          "model"
+        ],
+        "required": [
+          "model"
+        ],
+        "properties_sha256": "154ce6a1124ad7fa9503a3836d0425313d94c73bddd9d304b4bd893b7d42f870",
+        "full_additional_properties": false
+      },
+      "query_entities": {
+        "parameters": [
+          "keyword_model",
+          "path",
+          "quantity",
+          "selector",
+          "source_kind",
+          "state",
+          "stored_point",
+          "units"
+        ],
+        "required": [
+          "path",
+          "selector"
+        ],
+        "properties_sha256": "9d1fb584bc5b460595e98ccfbeec96b2df225ac813d2d0d1b9d5fb7889e77e18",
+        "full_additional_properties": false
+      },
+      "record_to_recipe": {
+        "parameters": [
+          "bindings",
+          "expected_counts",
+          "file_type",
+          "outputs",
+          "recording"
+        ],
+        "required": [
+          "recording"
+        ],
+        "properties_sha256": "1b55ff572ac049706e18c811cf24944da6bd5c5f5b45b4ea4fd6cde3d8d988d5",
+        "full_additional_properties": false
+      },
+      "render_fringe": {
+        "parameters": [
+          "averaging",
+          "family",
+          "layer",
+          "part_id",
+          "path",
+          "quantity",
+          "render_mode",
+          "state",
+          "stored_point",
+          "time",
+          "time_units",
+          "units",
+          "view",
+          "zoom"
+        ],
+        "required": [
+          "family",
+          "path",
+          "quantity",
+          "time_units",
+          "units"
+        ],
+        "properties_sha256": "ec32fd55f5102c3be8ba19b0392348003c1650eb12ac12e244aac91d2a17cfde",
+        "full_additional_properties": false
+      },
+      "render_xyplot": {
+        "parameters": [
+          "curves",
+          "legend",
+          "legend_title",
+          "session_id",
+          "title",
+          "x_label",
+          "x_log",
+          "x_range",
+          "x_unit",
+          "y_label",
+          "y_log",
+          "y_range",
+          "y_unit"
+        ],
+        "required": [
+          "curves",
+          "title",
+          "x_label",
+          "x_unit",
+          "y_label",
+          "y_unit"
+        ],
+        "properties_sha256": "aecaebb7b1812517dda232235fe26e48d9cb99cdcc96c9713add4c488b647e7e",
+        "full_additional_properties": false
+      },
+      "result_info": {
+        "parameters": [
+          "native_check",
+          "native_scope",
+          "path"
+        ],
+        "required": [
+          "path"
+        ],
+        "properties_sha256": "f5e6cc2d7c2f05b5787d0061e9db07c3e1dd3a561277b262375e440eb389700a",
+        "full_additional_properties": false
+      },
+      "run_recipe": {
+        "parameters": [
+          "file_type",
+          "launch_mode",
+          "model",
+          "parameters",
+          "recipe",
+          "review_sha256",
+          "session_id"
+        ],
+        "required": [
+          "recipe"
+        ],
+        "properties_sha256": "789cc5107cd5e472141e62e8926af8f3774119a1ee680428da84cafc0a0345b1",
+        "full_additional_properties": false
+      },
+      "run_script": {
+        "parameters": [
+          "capture_model",
+          "code",
+          "context",
+          "dependencies",
+          "expected_counts",
+          "file_type",
+          "initial_node_ids",
+          "language",
+          "launch_mode",
+          "macro_name",
+          "macro_pick_jobs",
+          "model",
+          "outputs",
+          "parameters",
+          "session_id"
+        ],
+        "required": [
+          "code",
+          "language"
+        ],
+        "properties_sha256": "762c339c5ec67c686d88c782f3f32073569d3b83662a6a153976678099b658c4",
+        "full_additional_properties": false
+      },
+      "run_sweep": {
+        "parameters": [
+          "backend",
+          "cases",
+          "launch_mode",
+          "max_cases",
+          "model",
+          "recipe",
+          "resume_job_id",
+          "workers"
+        ],
+        "required": [
+          "backend",
+          "cases",
+          "model"
+        ],
+        "properties_sha256": "924c354a598696f79467d6e2e6027690005579660687029f2026fb165c6ef7b1",
+        "full_additional_properties": false
+      },
+      "save_model": {
+        "parameters": [
+          "expected_counts",
+          "expected_part_ids",
+          "model"
+        ],
+        "required": [
+          "model"
+        ],
+        "properties_sha256": "1b7b516073f6309585955a0affc75837f3aa80a934156692e973e6a9fbfa1c09",
+        "full_additional_properties": false
+      },
+      "search_docs": {
+        "parameters": [
+          "category",
+          "include_private",
+          "limit",
+          "query"
+        ],
+        "required": [
+          "query"
+        ],
+        "properties_sha256": "f11c7188afcb968108ba9612a53a6ab219ddd44cae3214825dd037af7c206aa6",
+        "full_additional_properties": false
+      },
+      "set_view": {
+        "parameters": [
+          "capture",
+          "center_on",
+          "context",
+          "execute",
+          "file_type",
+          "fit",
+          "model",
+          "pan_xy",
+          "projection",
+          "restore_native_view_name",
+          "restore_preset_name",
+          "rotation_xyz_degrees",
+          "save_native_view_name",
+          "save_preset_name",
+          "session_id",
+          "view",
+          "zoom_scale"
+        ],
+        "required": [],
+        "properties_sha256": "23d13106eb28d18c95ecea28219f4d2b11cc66f10e6fa6200c86d2e9691c7f23",
+        "full_additional_properties": false
+      }
+    },
+    "all_parameter_tables_sha256": "6919f2d61301013eceaa42d976d21b7e2f2db6e92a3a26ab157722c20ef5a61e",
+    "validated_metadata_sha256": "2f1720abf9f7e38b6c1b6ff95822ef554889c39516c2e6e77f60934f357afd23",
+    "raw_sha256": {
+      "default": "e02f19417e004b87e62b776469bfb0e841519a0a9db6c2ecf95ef259df069661",
+      "full": "e02f19417e004b87e62b776469bfb0e841519a0a9db6c2ecf95ef259df069661",
+      "compact": "8f1a7335f3db6d03c3634933a8e667102d1744d0039f1a593d51a077f61fe7c6"
+    },
+    "relative_to": "c1ae39fcc59439969260116627242b035634da0f",
+    "strict_compact_entrypoints": {
+      "lspp_find_operations": "d937e63495c30fdba3c5c54c679cf670971859c67405ae6a8f2eb4db04f8c540",
+      "lspp_describe_operation": "b3dd04e9f54de35ce07610f216edf80fa929e378d0b888f428fa4ea9a323b10b",
+      "lspp_run_operation": "514b9c47f1d84f390c88166acd202cc579b0f52c0a6bff78c1bf42c18f8ce41c"
+    }
+  },
+  "previous_evidence": {
+    "directory": "docs/decisions/evidence/i08-complete-part-view",
+    "original_objects_rewritten": false,
+    "actual_git_revision": "c1ae39fcc59439969260116627242b035634da0f",
+    "repository_lf_sha256": {
+      "evidence.json": "bb508f478dc104a6cfbada560043db9483036ac158bd793af7312b7817adf1a5",
+      "report.md": "f86bc9f4e956e47a4be31d6a41fbfb37b84cf6dffbb90f836f45df50b2f6a466"
+    },
+    "changed_bound_sources": [
+      "src/ls_prepost_mcp/results_target_tools.py"
+    ],
+    "added_bindings": [],
+    "wire_identical": false
+  },
+  "baseline_registration": {
+    "actual_git_revision": "a67a31de85ef87a8a75208967d5b7c5092e7c799",
+    "registered": 164,
+    "git_blob_id": "c1f4ad760624f86c46ebb37da477a65698d88881",
+    "sha256_git": "63c7957eb667f85ec057c519105e92ad1e0a31f80e5ad2066d654a6b0af07dfe"
+  },
+  "support_sha256": {
+    "wireD90/i08/client.py": "fd97b2d579f30ef79860cb7b279d1428c539b66ae170055298c98cb807304708",
+    "review_catalog_D90.py": "be93a058b62de44be8124b40426c5a6f8958827ac7ce944e06470fa176659ade",
+    "capture.py": "7d2de66e35c030325f7afb76039fa7d3d7a9f7b1f8530728de70aa067b35eb77"
+  },
+  "readback": {
+    "imported_project": false,
+    "imported_capture_client": false,
+    "isolated_standard_library": true,
+    "receipt_sha256": "81d7c7b658b1ec321da2f4fd47e20b15c330da78c80423d54d971777b1471cbe"
+  }
+}
