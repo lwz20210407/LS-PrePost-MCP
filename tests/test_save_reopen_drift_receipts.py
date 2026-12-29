@@ -7,6 +7,7 @@ from itertools import product
 from pathlib import Path
 
 from tests.compact_policy_evidence import assert_compact_direct_extension
+from tests.version_policy_evidence import before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
@@ -23,7 +24,7 @@ CHANGES = {
 
 
 def _digest(path):
-    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    return hashlib.sha256(before_binout_policy(path)).hexdigest()
 
 
 def _record():
