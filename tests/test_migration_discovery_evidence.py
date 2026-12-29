@@ -24,7 +24,8 @@ QUALITY = ROOT / "docs/decisions/evidence/i08-quality-discovery/evidence.json"
 EROSION = ROOT / "docs/decisions/evidence/i08-erosion-discovery/evidence.json"
 GUIDANCE = ROOT / "docs/decisions/evidence/i08-contact-guidance/evidence.json"
 FIELD_RECORDING = ROOT / "docs/decisions/evidence/i08-field-recording/evidence.json"
-CURRENT = ROOT / "docs/decisions/evidence/i08-command-help/evidence.json"
+COMMAND_HELP = ROOT / "docs/decisions/evidence/i08-command-help/evidence.json"
+CURRENT = ROOT / "docs/decisions/evidence/i08-script-session/evidence.json"
 RESULT_SOURCES = {"src/ls_prepost_mcp/" + name for name in (
     "field_metrics_tools.py", "history_tools.py", "result_selector.py", "post_tools.py", "automation/sweeps.py"
 )}
@@ -247,7 +248,13 @@ def test_automation_movie_commit_added_three_and_preserved_every_prior_declarati
     assert hashlib.sha256(body).hexdigest() == old["sha256_git"]
     tree = subprocess.check_output(["git", "rev-parse", data["actual_git_revision"] + "^{tree}"], cwd=ROOT, text=True)
     assert tree.strip() == data["git_tree"]
-    before, after = json.loads(body), json.loads((ROOT / path).read_bytes())
+    before = json.loads(body)
+    archived = subprocess.check_output(["git", "show", data["actual_git_revision"] + ":" + path], cwd=ROOT)
+    after = json.loads(archived)
+    assert "session_route" not in next(row for row in after["operations"] if row["name"] == "run_script")
+    assert json.loads((ROOT / path).read_bytes()) == dict(after, operations=[
+        dict(row, session_route="script") if row["name"] == "run_script" else row for row in after["operations"]
+    ])
     assert len(before["operations"]) == old["registered"] == 164
     assert before["workflow_aliases"] == after["workflow_aliases"]
     assert [r for r in after["operations"] if r["name"] not in ADDED] == before["operations"]
@@ -255,28 +262,28 @@ def test_automation_movie_commit_added_three_and_preserved_every_prior_declarati
 
 @pytest.mark.parametrize(
     "path", [AUTOMATION, RECORDED, VELOCITY, SELECTOR, STRICT, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW,
-             MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, CURRENT],
+             MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, CURRENT],
     ids=["automation-movie", "recorded-fringe", "velocity-sweep", "selector-discovery", "strict-discovery",
-         "result-selector", "recipe-sweep", "keyword-view", "compact-mesh", "contact-field", "pid", "quality", "erosion", "contact-guidance", "field-recording", "command-help"],
+         "result-selector", "recipe-sweep", "keyword-view", "compact-mesh", "contact-field", "pid", "quality", "erosion", "contact-guidance", "field-recording", "command-help", "script-session"],
 )
 def test_captured_product_and_suite_bytes_are_bound_to_each_real_execution(path):
     data = json.loads(path.read_bytes())
-    sources = PRODUCTS | SCHEMA_SOURCES if path in (STRICT, SELECTOR, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, CURRENT) else PRODUCTS
-    if path in (STRICT, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, CURRENT):
+    sources = PRODUCTS | SCHEMA_SOURCES if path in (STRICT, SELECTOR, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, CURRENT) else PRODUCTS
+    if path in (STRICT, RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, CURRENT):
         sources |= STRICT_SOURCES
-    if path in (RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, CURRENT):
+    if path in (RESULTS, RECIPE_SWEEP, KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, CURRENT):
         sources |= RESULT_SOURCES
-    if path in (KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, CURRENT):
+    if path in (KEYWORD_VIEW, MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, CURRENT):
         sources |= {"src/ls_prepost_mcp/view_tools.py"}
-    if path in (MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, CURRENT):
+    if path in (MESH, CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, CURRENT):
         sources |= {"src/ls_prepost_mcp/automation/mesh_recipes.py"}
-    if path in (CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, CURRENT):
+    if path in (CONTACT_FIELD, PID, QUALITY, EROSION, GUIDANCE, FIELD_RECORDING, COMMAND_HELP, CURRENT):
         sources |= {"src/ls_prepost_mcp/automation/contact_recipes.py"}
-    if path in (GUIDANCE, FIELD_RECORDING, CURRENT):
+    if path in (GUIDANCE, FIELD_RECORDING, COMMAND_HELP, CURRENT):
         sources |= {"src/ls_prepost_mcp/pre_tools.py"}
-    if path == CURRENT:
+    if path in (COMMAND_HELP, CURRENT):
         sources |= {"src/ls_prepost_mcp/knowledge.py"}
-    if path in (FIELD_RECORDING, CURRENT):
+    if path in (FIELD_RECORDING, COMMAND_HELP, CURRENT):
         sources |= {"src/ls_prepost_mcp/automation/recorded_recipes.py"}
     assert {row["path"] for row in data["product_source_identity"]} == sources
     assert len(data["product_source_identity"]) == len(sources)
@@ -326,22 +333,27 @@ def test_recorded_fringe_wire_catalog_preserves_metadata_and_reviewed_parameter_
     strict = json.loads(STRICT.read_bytes())
     before_compact = json.loads(KEYWORD_VIEW.read_bytes())
     active = json.loads(CURRENT.read_bytes())
-    first, second = set(), set()
+    command = json.loads(COMMAND_HELP.read_bytes())
+    first, second, third = set(), set(), set()
     for group in ("product_source_identity", "test_source_identity"):
         strict_files = {item["path"]: item for item in strict[group]}
         prior_files = {item["path"]: item for item in before_compact[group]}
+        command_files = {item["path"]: item for item in command[group]}
         active_files = {item["path"]: item for item in active[group]}
         for row in data[group]:
             path = row["path"]
             assert strict_files[path] == prior_files[path]
             if row != strict_files[path]:
                 first.add(path)
-            if strict_files[path] != active_files[path]:
+            if strict_files[path] != command_files[path]:
                 second.add(path)
+            if command_files[path] != active_files[path]:
+                third.add(path)
             code = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
             assert hashlib.sha256(code).hexdigest() == active_files[path]["sha256_lf"]
     assert first == {"src/ls_prepost_mcp/server.py", "src/ls_prepost_mcp/compact_server.py"}
     assert second == {"src/ls_prepost_mcp/server.py"}
+    assert third == PRODUCTS - {"src/ls_prepost_mcp/server.py"}
     current, old = data["catalog"], prior["catalog"]
     for key, value in old.items():
         if key not in {"focus", "raw_sha256", "full_rejects_extra", "all_parameter_tables_sha256"}:
@@ -905,7 +917,7 @@ def test_field_and_recording_descriptions_change_without_altering_any_arguments(
 
 def test_command_help_only_adds_opt_in_private_search_in_all_three_profiles():
     record, previous = _review_refresh(
-        CURRENT, FIELD_RECORDING, "8080c4d5276d14c4349d197b45d813bdea303d175c5e154f1ba19f917d507533"
+        COMMAND_HELP, FIELD_RECORDING, "8080c4d5276d14c4349d197b45d813bdea303d175c5e154f1ba19f917d507533"
     )
     assert record["schema_version"] == 17
     assert record["actual_git_revision"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
@@ -934,3 +946,26 @@ def test_command_help_only_adds_opt_in_private_search_in_all_three_profiles():
     assert tool["parameters"] == ["command", "include_private", "limit"]
     assert tool["required"] == old["focus"]["command_help"]["required"] == ["command"]
     assert tool["full_additional_properties"] is False
+
+
+def test_script_session_route_keeps_direct_client_metadata_and_schemas_byte_identical():
+    record, previous = _review_refresh(
+        CURRENT, COMMAND_HELP, "aea2cfde3c8dced0c5408a693fe54bb7230afbaaf1a07ff0a77a15ea8feb253b"
+    )
+    assert record["schema_version"] == 18
+    assert record["actual_git_revision"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert record["complete_source_files"] == 1349 and record["verified_archive_blobs"] == 3732
+    assert record["source_snapshot_sha256"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
+    history = record["previous_evidence"]
+    assert history["wire_identical"] is True and not history["added_bindings"]
+    assert history["changed_bound_sources"] == [
+        "src/ls_prepost_mcp/automation/sweeps.py",
+        "src/ls_prepost_mcp/compact_server.py",
+        "src/ls_prepost_mcp/data/operations.json",
+        "src/ls_prepost_mcp/operation_registry.py",
+    ]
+    old = previous["catalog"]
+    assert record["catalog"] == dict(
+        old, relative_to=previous["actual_git_revision"], prior_raw_sha256=old["raw_sha256"], changed_schemas=[],
+        differences=dict(old["differences"], compact_method_resolutions=0),
+    )
