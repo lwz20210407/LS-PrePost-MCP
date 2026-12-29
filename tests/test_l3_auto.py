@@ -174,6 +174,34 @@ def test_case_table_is_scored_independently_of_manifest_hash(tmp_path, wrong):
     _fails(ws)
 
 
+@pytest.mark.parametrize("wrong", ["csv_gauge", "duplicate_key", "json_gauge"])
+def test_case_parameters_are_verified_even_when_peak_and_work_match(tmp_path, wrong):
+    ws = _solved(tmp_path, 3)
+    job = _job(ws, "run_workflow_sweep")
+    folder = Path(job["job_directory"])
+    first, second = job["data"]["cases"][:2]
+    assert first["outputs"] == second["outputs"] and first["parameters"] != second["parameters"]
+    if wrong == "json_gauge":
+        first["parameters"] = second["parameters"]
+        _write(folder / "cases.json", job["data"]["cases"])
+        _save(job, "cases.json")
+        assert f"{first['case_id']} case" in _fails(ws)
+    else:
+        path = folder / "summary.csv"
+        with path.open(encoding="utf8", newline="") as stream:
+            rows = list(csv.reader(stream))
+        column = rows[0].index("parameters")
+        if wrong == "csv_gauge":
+            rows[1][column] = rows[2][column]
+        else:
+            rows[1][column] = '{"gauge":0,' + rows[1][column][1:]
+            assert json.loads(rows[1][column]) == first["parameters"]
+        with path.open("w", encoding="utf8", newline="") as stream:
+            csv.writer(stream).writerows(rows)
+        _save(job, path.name)
+        assert f"{first['case_id']} summary parameters" in _fails(ws)
+
+
 def test_same_area_other_gauge_curve_is_wrong_despite_equal_peak_and_work(tmp_path):
     ws = _solved(tmp_path, 3)
     sweep = _job(ws, "run_workflow_sweep")

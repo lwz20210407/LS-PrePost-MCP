@@ -222,9 +222,9 @@ def _tensile(jobs, parameters, work_J):
         header, *table = csv.reader(stream)
     keys = list(job["parameters"]["outputs"])
     fields = ["case_id", "status", "completed_steps", "job_id", "job_directory"]
-    _require(header == fields + ["output." + k for k in keys], "summary columns differ")
+    _require(header == fields + ["parameters"] + ["output." + k for k in keys], "summary columns differ")
     previews = _json(folder / "preflight.json")
-    for spec, row, line, plan in zip(cases, rows, table, previews, strict=True):
+    for spec, submitted, row, line, plan in zip(cases, job["parameters"]["cases"], rows, table, previews, strict=True):
         name = spec["id"]
         area, gauge, peak = parameters[name]
         child = jobs.jobs[row["job_id"]]
@@ -232,9 +232,13 @@ def _tensile(jobs, parameters, work_J):
         _same(plan, data["preflight"], f"{name} preflight")
         expected = dict(peak_MPa=peak, work_J=work_J)
         _same(row, dict(case_id=name, status="succeeded", completed_steps=1, job_id=child["job_id"],
-                        job_directory=child["job_directory"], outputs=expected), f"{name} case")
-        _require(line[:5] == [str(row[k]) for k in fields], f"{name} summary identity")
-        _match([float(x) for x in line[5:]], [expected[k] for k in keys], f"{name} summary")
+                        job_directory=child["job_directory"], parameters=spec["parameters"], outputs=expected), f"{name} case")
+        _require(len(line) == len(header), f"{name} summary width")
+        _require(line[:len(fields)] == [str(row[k]) for k in fields], f"{name} summary identity")
+        # Preserve integer vs float spelling from the already checked request. Reject duplicate JSON keys.
+        cell = json.dumps(submitted["parameters"], sort_keys=True, separators=(",", ":"), allow_nan=False)
+        _require(line[len(fields)] == cell, f"{name} summary parameters")
+        _match([float(x) for x in line[len(fields) + 1:]], [expected[k] for k in keys], f"{name} summary")
         leaf = data["steps"]["coupon"]
         leaf_dir = jobs.verify(leaf, "build_tensile_curves", {"tensile.csv": "csv"}, child)
         for source, fixture in zip(leaf["inputs"], ["post_force.csv", "post_displacement.csv"], strict=True):
