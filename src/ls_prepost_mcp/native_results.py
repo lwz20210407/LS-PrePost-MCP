@@ -147,15 +147,15 @@ def native_fields(settings, jobs, source, domain, entity_ids, states, fields, in
         nc.write_cfile(directory / "commands.cfile", commands)
         return validity.get("report")
     def parse(directory):
+        expected = {(s, uid) for s in states for uid in entity_ids}
+        mask = validity.get("mask")
+        needed = expected if mask is None else {(s, uid) for s, uid in expected if mask.alive(s, uid)}
         with (directory / "native.csv").open(newline="", encoding="utf8") as f:
             if f.readline().startswith('ERROR_SOLID_POINT_UNAVAILABLE'):
                 raise ValueError('Numbered solid points are unavailable in this native database; use the native default or output fully-integrated results')
             f.seek(0)
-            rows = read_native_fields(f, fields)
-        expected = {(s, uid) for s in states for uid in entity_ids}
+            rows = read_native_fields(f, fields, deleted=expected - needed)
         actual = [(int(r["state"]), int(r["entity_id"])) for r in rows]
-        mask = validity.get("mask")
-        needed = expected if mask is None else {(s, uid) for s, uid in expected if mask.alive(s, uid)}
         if not set(actual) <= expected or len(actual) != len(set(actual)) or not needed <= set(actual):
             raise ValueError("Native output did not contain exactly the requested state/user-ID matrix")
         raw_count = len(rows)
