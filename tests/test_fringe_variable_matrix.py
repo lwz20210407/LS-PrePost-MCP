@@ -7,6 +7,7 @@ import re
 from decimal import Decimal
 from pathlib import Path
 
+from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
@@ -307,7 +308,11 @@ def _check_current_source(before):
                      "fringe_sampling", "post_tools", "server", "service", "tensor_field")
     }
     for name, checksum in after.items():
-        assert sha(ROOT / name) == checksum, name
+        if name == "src/ls_prepost_mcp/compact_server.py":
+            # The measured render_fringe requests used direct dispatch in engineering_request.call.
+            assert_compact_direct_extension(ROOT / name, checksum)
+        else:
+            assert sha(ROOT / name) == checksum, name
     return report
 
 

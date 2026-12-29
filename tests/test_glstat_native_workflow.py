@@ -10,6 +10,7 @@ from version_policy_evidence import assert_version_extension
 
 from examples.workflows import glstat_native as workflow
 from ls_prepost_mcp import native_glstat as native
+from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.server_policy_evidence import assert_server_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -149,7 +150,11 @@ def test_single_check_energy_call_five_versions_cover_the_same_stored_channels()
         "src/ls_prepost_mcp/energy_tools.py", "src/ls_prepost_mcp/server.py",
     }
     for name, checksum in after.items():
-        assert digest(ROOT / name) == checksum, name
+        if name == "src/ls_prepost_mcp/compact_server.py":
+            # The measured check_energy requests used direct dispatch in engineering_request.call.
+            assert_compact_direct_extension(ROOT / name, checksum)
+        else:
+            assert digest(ROOT / name) == checksum, name
     studies = (measured, current_run, new, replay, SINGLE)
     assert len({row[k] for run in studies for row in run["runs"] for k in ("host_job", "child")}) == 150
     assert sum(row["samples"] for row in measured["runs"]) == 116765
