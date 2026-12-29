@@ -224,7 +224,7 @@ class KeywordDeck:
         """Write one named field; only that field's columns change. Verified by re-reading."""
         lay = self.layout(block)
         info = lay.lookup(name, card, row)
-        width = info.slot.width if info.slot.token is None else 40
+        width = info.slot.width
         ref = (isinstance(value, str) and info.kind != "str" and field_expression(value) is not None)
         numeric = self.resolve_parameter_text(block, value) if ref else value
         if info.kind in ("int", "float"):
@@ -248,11 +248,14 @@ class KeywordDeck:
                     raise FieldError(f"Float field {info.name!r} requires a finite real scalar") from error
                 if not finite:
                     raise FieldError("Non-finite values cannot be written")
+        if block.name in ("*PART", "*PART_CONTACT") and info.name in ("mid", "secid"):
+            if numeric is None or numeric <= 0:
+                raise FieldError(f"{block.name}.{info.name} requires a positive ID")
         # Validate the new row key before touching memory. A blank or invalid
         # identifier must not leave a partially edited AST if int() would fail.
         check_row = exact_integer(numeric, "Row identity") if lay.key and name.lower() == lay.key and not ref else row
         if ref:
-            text, exact = value.strip(), True
+            text, exact = format_value(value.strip(), width, info.kind)
         else:
             if info.kind == "str":
                 try:
@@ -378,7 +381,11 @@ class KeywordDeck:
     def insert(self, text: str, *, file: SourceFile | None = None, before: Block | None = None,
                after: Block | None = None) -> list[Block]:
         """Insert keyword blocks; default position is just before ``*END`` of the target file."""
+        if before is not None and after is not None:
+            raise FieldError("Choose either before or after for insertion")
         anchor = before or after
+        if anchor is not None and file is not None and anchor.file is not file:
+            raise FieldError("Insertion anchor and target file must refer to the same file")
         target = anchor.file if anchor else (file or self.main)
         newline = target.newline()
         new = make_blocks(text, newline)
@@ -414,8 +421,16 @@ class KeywordDeck:
         from .cards import insert_card
         return insert_card(self, keyword, fields, options=options, file=file, before=before, after=after)
 
-    def delete(self, block: Block, force: bool = False) -> Change:
-        """Remove a block; refuses when IDs it defines are still referenced (unless ``force``)."""
+    def delete(self, block: Block, force: bool = False, *, row: int | None = None) -> Change:
+        """Delete the selected table row or a whole keyword, checking its references first."""
+        if row is not None:
+            rows = self.layout(block).rows
+            if not isinstance(rows, RowMap) or row not in rows:
+                raise FieldError(f"Cannot safely delete a single row of {block.name}")
+            if len(rows) > 1:
+                if not force:
+                    references.check_delete(self, block, row=row)
+                return self.remove_lines(block, list(rows.line_indices(row)), f"deleted {block.name} row {row}")
         if not force:
             references.check_delete(self, block)
         source = block.file

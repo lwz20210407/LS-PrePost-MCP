@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+from codecs import BOM_UTF8
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -118,7 +119,8 @@ class SourceFile:
         access.require(path)
         data = path.read_bytes()
         wide = _wide_codec(data, path)
-        text = data[2:].decode(wide) if wide else decode(data)
+        # A byte-order mark is part of the file, not the first movable keyword.
+        text = data[2:].decode(wide) if wide else decode(data.removeprefix(BOM_UTF8))
         source = cls(path=path, original=data, blocks=parse_blocks(text), wide=wide)
         for block in source.blocks:
             block.file = source
@@ -129,7 +131,8 @@ class SourceFile:
         return hashlib.sha256(self.original).hexdigest()
 
     def text(self) -> str:
-        return "".join(block.text() for block in self.blocks)
+        prefix = decode(BOM_UTF8) if self.original.startswith(BOM_UTF8) else ""
+        return prefix + "".join(block.text() for block in self.blocks)
 
     def data(self) -> bytes:
         if self.wide:

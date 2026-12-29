@@ -544,13 +544,17 @@ class ReferencedError(FieldError):
     """A block cannot be deleted because IDs it defines are still referenced."""
 
 
-def check_delete(deck: KeywordDeck, block: Block) -> None:
+def check_delete(deck: KeywordDeck, block: Block, *, row: int | None = None) -> None:
     """Raise :class:`ReferencedError` if deleting ``block`` would leave dangling references."""
     owned = defined_by(deck, block)
+    if row is not None:
+        owned = [(kind, ident) for kind, ident in owned if ident == row]
     if not owned:
         return
     track = set(owned)
-    report = collect(deck, include_mesh=any(kind in MESH_KINDS for kind, _ in owned), track=track)
+    # A part's consumers include mesh elements even though the definition itself is not a mesh row.
+    mesh = any(kind == "part" or kind in MESH_KINDS for kind, _ in owned)
+    report = collect(deck, include_mesh=mesh, track=track)
     inside = range(block.line_number, block.line_number + len(block.lines))
     problems = []
     for kind, ident in owned:

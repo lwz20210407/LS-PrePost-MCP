@@ -698,8 +698,16 @@ def _apply(deck: KeywordDeck, edit: dict, *, require_property_units: bool = Fals
     if op == "create_set":
         return [_create_set(deck, edit)]
     if op == "delete":
-        block, _ = _target(deck, edit)
-        return [deck.delete(block, force=bool(edit.get("force", False)))]
+        block, row = _target(deck, edit)
+        if "row" in edit:
+            selected = exact_integer(edit["row"], "Delete row")
+            if row is not None and row != selected:
+                raise FieldError("Delete row contradicts the matched row")
+            row = selected
+        force = edit.get("force", False)
+        if not isinstance(force, bool):
+            raise FieldError("delete.force requires a boolean")
+        return [deck.delete(block, force=force, row=row)]
     raise FieldError(f"Unknown edit op {op!r}")
 
 
