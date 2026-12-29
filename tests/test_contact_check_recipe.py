@@ -263,6 +263,8 @@ def test_contact_recipe_serial_count_then_positive_only_dump(tmp_path, models, m
         assert result.execution_accepted and result.check_status == ("passed" if fault else "failed")
         row = result.data["contact_check"]
         assert row["native_count"] == (0 if fault else 10)
+        if not fault:
+            assert [p["peak_token"] for p in row["passes"]] == ["0.400000", "0.400000"]
         assert row["side_counts"] == (dict(A=0, B=0) if fault else dict(A=9, B=1))
         assert row["read_only"] and not row["repair_performed"] and not row["solver_validated"]
         assert not row["comparison_a_to_b"]["host_only"] and len(result.evidence) == len(calls)

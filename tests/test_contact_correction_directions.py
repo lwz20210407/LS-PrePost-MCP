@@ -106,3 +106,34 @@ def test_verify_the_whole_native_dump_even_when_only_one_hundred_rows_are_inline
     artifact.sha256 = hashlib.sha256(dump.read_bytes()).hexdigest()
     with pytest.raises(ValueError, match="Duplicate"):
         contact_correction._verify_vectors(*args)
+
+
+@pytest.mark.parametrize("token,component,ok", [
+    ("0.000050", "4.960000E-05", True),
+    ("0.000050", "5.040000E-05", True),
+    ("0.000050", "5.060000E-05", False),
+    ("5e-05", "5.040000E-05", False),
+    ("0.000051", "5.000000E-05", False),
+    ("0.000050", "5.000000E-05", True),
+])
+def test_correction_rechecks_the_precision_of_the_printed_peak(tmp_path, token, component, ok):
+    service = Service(Settings(tmp_path))
+    folder = service.jobs.root / ("b" * 32)
+    folder.mkdir(parents=True)
+    dump = folder / contact_check.REPORT
+    raw = f"9 0.000000 0.000000 -{component}\n".encode()
+    dump.write_bytes(raw)
+    deck = KeywordDeck.load(boxes(tmp_path / "boxes.k"), max_references=0)
+    receipt = dict(job_id=folder.name, count=1, max_depth=5e-5, peak_token=token)
+    row = dict(node=9, vector=[0., 0., -float(component)], side="A", depth=float(component))
+    report = dict(native_count=1, nodes=[row], nodes_truncated=False, max_depth=5e-5,
+                  passes=[{}, receipt], side_counts=dict(A=1, B=0))
+    artifact = SimpleNamespace(path=str(dump), size_bytes=len(raw), kind="text",
+                               sha256=hashlib.sha256(raw).hexdigest(), verification="verified")
+    job = SimpleNamespace(data=dict(contact_check=report), job_id=folder.name, artifacts=[artifact])
+    args = (service, job, deck, dict(parts=[2]), dict(parts=[1]))
+    if ok:
+        contact_correction._verify_vectors(*args)
+    else:
+        with pytest.raises(ValueError, match="maximum"):
+            contact_correction._verify_vectors(*args)

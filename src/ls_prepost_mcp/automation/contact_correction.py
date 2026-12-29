@@ -95,7 +95,9 @@ def _verify_vectors(service, job, deck, a, b):
     side_a, side_b = (set(cells[parts == side["parts"][0]].ravel().tolist()) for side in (a, b))
     block, = deck.blocks("*CONTACT_*")
     plan = contact_check.Input(path, {}, {}, block.name, side_a, side_b, {}, [])
-    rows = contact_check.parse_vectors(raw.decode("ascii"), plan, count, report["max_depth"])
+    # The second pass must use the same printed precision as the native log parser.
+    rows = contact_check.parse_vectors(raw.decode("ascii"), plan, count, report["max_depth"],
+                                       peak_token=receipt.get("peak_token"))
     n_a = sum(row["side"] == "A" for row in rows)
     _require(report["nodes"] == rows[:contact_check.INLINE]
              and report["side_counts"] == {"A": n_a, "B": count - n_a}, "Mismatched contact dump")
