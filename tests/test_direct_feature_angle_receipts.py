@@ -28,6 +28,7 @@ from tests.g03_part_scope_checks import (
     check_segment_pairs,
     digest,
 )
+from tests.part_endpoint_evidence import check_endpoint_source
 from tests.save_schema_evidence import assert_save_schema_extension
 
 
@@ -180,7 +181,7 @@ def test_typed_predicates_are_bound_to_the_checked_shell_implementation():
         if name == "src/ls_prepost_mcp/model_target_tools.py":
             assert_save_schema_extension(ROOT / name, token)
         else:
-            assert digest(ROOT / name) == token
+            check_endpoint_source(name, token)
 
 
 def test_each_typed_call_reproduces_prior_and_same_source_plans_without_injected_ids():

@@ -4,6 +4,8 @@ import json
 import subprocess
 from pathlib import Path
 
+from tests.part_endpoint_evidence import check_endpoint_source
+
 ROOT = Path(__file__).resolve().parents[1]
 PREVIOUS = ROOT / "docs/decisions/evidence/g04-entity-query-refresh"
 DIRECTORY = ROOT / "docs/decisions/evidence/g04-result-surface-refresh"
@@ -112,8 +114,7 @@ def test_triangle_host_record_has_current_portable_product_and_test_sources():
                             "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496")
     for group in ("product_source_identity", "test_source_identity"):
         for path, identity in current[group].items():
-            raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
-            assert hashlib.sha256(raw).hexdigest() == identity["sha256_lf"], path
+            check_endpoint_source(path, identity["sha256_lf"])
 
 
 def _check_replay(folder, old_folder, changed_path, commit, count, snapshot):

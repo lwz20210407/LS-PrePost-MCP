@@ -202,6 +202,28 @@ def test_context_replay_source_and_prior_counterexamples():
     assert {k for k in modules if modules[k] != saved["modules"][k]} == {"src/ls_prepost_mcp/model_target_tools.py"}
     for filename, sha in saved["modules"].items():
         check_after_d75(filename, sha)
+    path = FOLDER / "context-79.json"
+    assert digest(path) == "f919d0cbcb7b9da395f3db866abf35a0e8848b3a821b603f358e3d5394495624"
+    endpoints = json.loads(path.read_bytes())
+    assert endpoints["revision"] == "ecfc14c6f4c1d07c3f37e2a2da76cbe507d22858"
+    assert endpoints["tree"] == "92be993ce0bc340f26b38b9f4c44f9d261f8fe74"
+    assert endpoints["snapshot"] == "7b8ed58792a1c93395e10d96bca548143c7dab713da67a0e654182cceb66b039"
+    assert endpoints["source_count"] == 1401 and endpoints["native"] is False
+    assert endpoints.keys() == saved.keys()
+    assert {k for k in saved if saved[k] != endpoints[k]} == {
+        "revision", "tree", "snapshot", "modules", "cases", "source_count",
+    }
+    endpoint_modules = endpoints["modules"]
+    assert endpoint_modules.keys() == saved["modules"].keys() | {"src/ls_prepost_mcp/domain/model/endpoint_ownership.py"}
+    assert {n for n, token in saved["modules"].items() if endpoint_modules[n] != token} == {
+        "src/ls_prepost_mcp/entity_query.py", "src/ls_prepost_mcp/domain/model/quality.py",
+        "src/ls_prepost_mcp/domain/model/selectors.py",
+    }
+    for filename, sha in endpoint_modules.items():
+        if filename.endswith("/model/operations.py"):
+            check_after_d75(filename, sha)
+        else:
+            assert digest(ROOT / filename) == sha, filename
     ids = set()
     for before, after in zip(RECORD["cases"], active["cases"], strict=True):
         assert before.keys() == after.keys()
@@ -242,6 +264,8 @@ def test_context_replay_source_and_prior_counterexamples():
     assert len(ids) == 414
     _compare_replay(refreshed, saved, ids)
     assert len(ids) == 460
+    _compare_replay(saved, endpoints, ids)
+    assert len(ids) == 506
     assert [(e["pid"], e["unrelated_card"]) for e in RECORD["counterexamples"]] == [
         (120, "*ELEMENT_BEAM"), (1, "*ELEMENT_MASS_PART")]
     for row in RECORD["counterexamples"]:
