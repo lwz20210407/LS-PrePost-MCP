@@ -6,7 +6,9 @@ import math
 import re
 from pathlib import Path
 
+from tests.history_columns_evidence import HISTORY, check_history_source
 from tests.quality_source_evidence import check_after_d75
+from tests.shell_segment_evidence import DISPATCH, before_shell_segments
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence/g04-paired-identify"
@@ -201,7 +203,10 @@ def test_context_replay_source_and_prior_counterexamples():
     assert saved["modules"].keys() == modules.keys()
     assert {k for k in modules if modules[k] != saved["modules"][k]} == {"src/ls_prepost_mcp/model_target_tools.py"}
     for filename, sha in saved["modules"].items():
-        check_after_d75(filename, sha)
+        if filename == HISTORY:
+            check_history_source(filename, sha)
+        else:
+            check_after_d75(filename, sha)
     path = FOLDER / "context-79.json"
     assert digest(path) == "f919d0cbcb7b9da395f3db866abf35a0e8848b3a821b603f358e3d5394495624"
     endpoints = json.loads(path.read_bytes())
@@ -220,7 +225,9 @@ def test_context_replay_source_and_prior_counterexamples():
         "src/ls_prepost_mcp/domain/model/selectors.py",
     }
     for filename, sha in endpoint_modules.items():
-        if filename.endswith("/model/operations.py"):
+        if filename == HISTORY:
+            check_history_source(filename, sha)
+        elif filename.endswith("/model/operations.py"):
             check_after_d75(filename, sha)
         else:
             assert digest(ROOT / filename) == sha, filename
@@ -266,6 +273,28 @@ def test_context_replay_source_and_prior_counterexamples():
     assert len(ids) == 460
     _compare_replay(saved, endpoints, ids)
     assert len(ids) == 506
+    path = FOLDER / "context-81.json"
+    assert digest(path) == "f7972247f214891f93f622d548da2766366503ab39b6c1ed5d4271c6e1633d19"
+    replay = json.loads(path.read_bytes())
+    assert replay["revision"] == "76d4aff0815fcca9292c0b0eeda88cc1c5389560"
+    assert replay["tree"] == "51ad174a6f1248a015d1743a34d9b63bbb04b678"
+    assert replay["snapshot"] == "61597f3e923a58ab6efbd2334ed4ba0672b389fb6824a7b3b53e0bdc37405ef4"
+    assert replay["source_count"] == 1416 and replay["native"] is False
+    assert replay.keys() == endpoints.keys()
+    assert {k for k in replay if replay[k] != endpoints[k]} == {
+        "revision", "tree", "snapshot", "modules", "cases", "source_count",
+    }
+    assert replay["modules"].keys() == endpoint_modules.keys()
+    assert {k for k, v in replay["modules"].items() if endpoint_modules[k] != v} == {
+        HISTORY, "src/ls_prepost_mcp/domain/model/operations.py",
+    }
+    for filename, sha in replay["modules"].items():
+        if filename == DISPATCH:
+            assert hashlib.sha256(before_shell_segments(filename)).hexdigest() == sha
+        else:
+            assert digest(ROOT / filename) == sha, filename
+    _compare_replay(endpoints, replay, ids)
+    assert len(ids) == 552
     assert [(e["pid"], e["unrelated_card"]) for e in RECORD["counterexamples"]] == [
         (120, "*ELEMENT_BEAM"), (1, "*ELEMENT_MASS_PART")]
     for row in RECORD["counterexamples"]:

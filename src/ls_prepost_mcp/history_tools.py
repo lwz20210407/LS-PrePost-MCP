@@ -15,6 +15,7 @@ from .core.validation import unit_label
 from .domain.results import lasso_backend as lb
 from .domain.results.family import reading_family
 from .jobs import atomic_json
+from .native_field_table import read_native_fields
 from .post_backend import write_csv
 from .result_selector import for_domain, history_ids
 from .units import Unit
@@ -67,7 +68,7 @@ def _binout(source, domain, quantity, ids):
     ]
 
 
-def _csv_curve(service, result):
+def _csv_curve(service, result, field):
     if result.get("status") != "succeeded":
         raise ValueError((result.get("error") or {}).get("message") or "Native history export failed")
     artifact = next(a for a in result["artifacts"] if a["kind"] == "csv")
@@ -75,7 +76,7 @@ def _csv_curve(service, result):
     if _sha(path) != artifact.get("sha256"):
         raise ValueError("Native history CSV identity differs from its manifest")
     with path.open(newline="", encoding="utf8") as stream:
-        return list(csv.DictReader(stream))
+        return read_native_fields(stream, [field])
 
 
 def _native(service, source, family, source_kind, domain, quantity, records, units, native_sampling="mid",
@@ -121,7 +122,7 @@ def _native(service, source, family, source_kind, domain, quantity, records, uni
         result = service.extract_native_fields(
             str(source), domain, list(expected), list(range(1, times.size + 1)), [field], native_sampling, units
         )
-    rows = _csv_curve(service, result)
+    rows = _csv_curve(service, result, field)
     seen, error, time_error = set(), 0.0, 0.0
     for row in rows:
         uid, state = int(row["entity_id"]), int(row["state"])
@@ -148,6 +149,13 @@ def _native(service, source, family, source_kind, domain, quantity, records, uni
         "curves": len(records),
         "value_atol_by_entity": {str(k): v for k, v in value_atol.items()},
     }
+    if domain in lb.FAMILIES and not beam:
+        # Equal samples (including a wholly zero curve) cannot identify a shell layer.
+        comparison.update(
+            sampling_scope="values at requested states only",
+            native_layer_equivalence="not inferred",
+            zero_reference_curve_ids=[uid for uid, record in expected.items() if not np.any(record["values"])],
+        )
     if beam:
         comparison.update(max_time_absolute_error=time_error, native_channel="embedded_python",
                           ipt=result["data"]["ipt"], coordinate_frame="as stored",

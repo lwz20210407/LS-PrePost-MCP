@@ -96,6 +96,8 @@ def run(tmp_path, monkeypatch, fault, point, *, mask="alive", output_format="bot
                 rows[0][1] += .001
             if fault == "bad_clock":
                 rows[0][1] = "0.2_5"
+            if fault == "underflow_clock":
+                rows[0][1] = "1e-999"
             if fault == "staging":
                 (directory / "d3plot").write_bytes(b"changed")
             if fault == "script":
@@ -187,6 +189,7 @@ def test_complete_mcp_selection_preserves_reader_order(tmp_path, monkeypatch, po
     ("crash", "auto", "native", 2), ("config", 2, "evidence", 2), ("time", 2, "evidence", 2),
     ("script", 2, "evidence", 2), ("staging", "auto", "evidence", 2), ("source", 2, "native", 2),
     ("wrong_zx", 2, "comparison", 2), ("point", "auto", "comparison", 2),
+    ("underflow_clock", 2, "evidence", 2),
     ("bad_clock", 2, "evidence", 2), ("bad_clock", "auto", "evidence", 2),
     ("tie", "auto", "comparison", 1), ("quiet", "auto", "comparison", 1),
     ("previous", "auto", "final_verification", 1),
@@ -205,5 +208,8 @@ def test_no_partial_tensor_on_late_failure(tmp_path, monkeypatch, fault, point, 
         assert detail["first_row"] == (batch-1)*1000+1
         assert detail["job_id"] == receipts[batch-1].name
         assert (receipts[0] / "job.json").is_file()
+    if fault in ("bad_clock", "underflow_clock"):
+        assert "NativeFieldTimeError" in result["error"]["message"]
+        assert not (receipts[-1] / "results.csv").exists()
     if fault == "wrong_zx":
         assert "stress_zx" in result["error"]["message"]

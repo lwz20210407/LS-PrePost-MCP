@@ -210,12 +210,32 @@ def selection_capture():
     return read(path)
 
 
+def segments_capture():
+    path = EVIDENCE / "a10-external-segments/evidence.json"
+    assert sha(path) == "58984424d8d69b0916a320a14875c2366dbb8a89724b55bb25a972cca2d4341d"
+    assert not re.search(rb'(?i)pythonwoking|appdata|[a-z]:[\\/]|local://|private.json|"snippet"|"text"', path.read_bytes())
+    return read(path)
+
+
 def test_external_selection_replay_keeps_all_response_hashes_on_both_profiles():
     old, new = validation_capture(), selection_capture()
-    assert new["schema"] == 3 and new["previous_lf"] == sha(EVIDENCE / "a10-external-validation/evidence.json")
-    assert new["changed_target"] is None and new["ranking_changed"] is False
+    assert new["previous_lf"] == sha(EVIDENCE / "a10-external-validation/evidence.json")
     assert new["snapshot"] == "3e04c8da4e7e6fe5f10268387ee2007a600004e847fa8d65664a8868dc4dacf1"
-    assert new["source_files"] == 1407 and new["files"] == 130
+    assert new["source_files"] == 1407
+    check_selection_replay(old, new)
+
+
+def test_external_shell_segment_replay_keeps_all_response_hashes_on_both_profiles():
+    old, new = selection_capture(), segments_capture()
+    assert new["previous_lf"] == sha(EVIDENCE / "a10-external-selection/evidence.json")
+    assert new["snapshot"] == "b61f3dfbb2c0321bacc78f42577568bffd13661bd5d1119ccbca2e2c19f3bb2d"
+    assert new["source_files"] == 1444
+    check_selection_replay(old, new)
+
+
+def check_selection_replay(old, new):
+    assert new["schema"] == 3 and new["files"] == 130
+    assert new["changed_target"] is None and new["ranking_changed"] is False
     for key in ("task", "status", "verification", "native", "solver", "accepted", "independent_evaluation",
                 "inputs", "products", "origin_lf", "docs", "plan_sha256", "groups", "controls", "source_lf",
                 "probes", "broader", "preceding", "same_diagnostic_rows", "files"):
@@ -269,8 +289,20 @@ def check_source_versions(old, prior):
         ["git", "--no-optional-locks", "show", latest["head"] + ":" + operation], cwd=ROOT, timeout=30,
     )
     assert hashlib.sha256(archived.replace(b"\r\n", b"\n")).hexdigest() == current[operation]
+    segments = segments_capture()
+    selected = EVIDENCE / "a10-segment-validation/evidence.json"
+    assert sha(selected) == segments["public_lf"]
+    replay = read(selected)
+    assert segments["head"] == replay["actual_git_revision"] == "95f7e356d56f1896468b786e1fdaf83bcbaf603b"
+    active = {r["path"]: r["sha256_lf"] for r in replay["product_source_identity"]}
+    assert active.keys() == updated.keys() and segments["products"] == len(active)
+    assert [name for name, checksum in updated.items() if active[name] != checksum] == [operation]
+    archived = subprocess.check_output(
+        ["git", "--no-optional-locks", "show", selection["head"] + ":" + operation], cwd=ROOT, timeout=30,
+    )
+    assert hashlib.sha256(archived.replace(b"\r\n", b"\n")).hexdigest() == updated[operation]
     for name, checksum in sources.items():
-        assert sha(ROOT / name) == updated[name], name
+        assert sha(ROOT / name) == active[name], name
         if name in affected:
             original = subprocess.check_output(
                 ["git", "--no-optional-locks", "show", new["head"] + ":" + name], cwd=ROOT, timeout=30,

@@ -8,6 +8,7 @@ from pathlib import Path
 
 from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.fringe_archive_evidence import assert_current_sampling
+from tests.history_columns_evidence import check_history_source, check_tensor_batches
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
@@ -330,6 +331,9 @@ def _historical_module(head, name, token):
 
 
 def _check_script_module(head, name, token):
+    if name == "src/ls_prepost_mcp/native_results.py":
+        _historical_module(head, name, token)
+        return check_history_source(ROOT / name, token)
     # The separate interactive GUI path can expand declared output names. The
     # batch SCL tensor export does not call that helper.
     if name != "src/ls_prepost_mcp/native/commands.py":
@@ -370,11 +374,20 @@ def test_d65_jobs_preserve_all_tensor_rows_and_refuse_nonunique_assignments():
             assert_compact_direct_extension(ROOT / name, token)
         elif name == "src/ls_prepost_mcp/fringe_sampling.py":
             assert_current_sampling(ROOT / name, token)
+        elif name == "src/ls_prepost_mcp/native_results.py":
+            check_history_source(ROOT / name, token)
+        elif name == "src/ls_prepost_mcp/tensor_batches.py":
+            check_tensor_batches(active["head"], token)
         elif name == "tests/test_tensor_batches.py":
             original = subprocess.check_output(["git", "show", active["head"] + ":" + name], cwd=ROOT)
             assert hashlib.sha256(original).hexdigest() == token
-            # D80 only adds a second-batch invalid clock for fixed and automatic sampling.
+            # D80 adds malformed times. D88 adds underflow and direct child-publication checks.
             additions = (
+                b'            if fault == "underflow_clock":\n                rows[0][1] = "1e-999"\n',
+                b'    ("underflow_clock", 2, "evidence", 2),\n',
+                b'    if fault in ("bad_clock", "underflow_clock"):\n'
+                b'        assert "NativeFieldTimeError" in result["error"]["message"]\n'
+                b'        assert not (receipts[-1] / "results.csv").exists()\n',
                 b'            if fault == "bad_clock":\n                rows[0][1] = "0.2_5"\n',
                 b'    ("bad_clock", 2, "evidence", 2), ("bad_clock", "auto", "evidence", 2),\n',
             )

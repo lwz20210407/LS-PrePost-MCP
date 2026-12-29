@@ -18,6 +18,8 @@ from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.script_parameters import render_cfile
 from ls_prepost_mcp.native_macros import compile_macro
 from ls_prepost_mcp.service import Service
+from tests.node_history_macro_checks import check_compiler_extension
+from tests.recorded_history_checks import check_recorder_extension
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = (ROOT / "docs/decisions/evidence/a07-panel-recording/observations.json").read_bytes()
@@ -29,7 +31,7 @@ ORIGINAL = "574292bc612c9e4a9bc1a85d593f9ff3cf5f8b60"
 ORIGINAL_L2 = (ROOT / "tests/data/recording_l2_v1.py.txt").read_bytes().replace(b"\r\n", b"\n")
 # The historical GUI runs exercised the original generator. Only host conversion
 # and dispatch are tested against this revision of the generator here.
-CURRENT_RECORDER = "9717863c0ab4dc4b6be0be9a2449d92558e21a8e915f1c9d3351cb2c5e78ee9e"
+BEFORE_HISTORY_PICK = "9717863c0ab4dc4b6be0be9a2449d92558e21a8e915f1c9d3351cb2c5e78ee9e"
 BEFORE_NODE_SUFFIX = "4ad155641335cce11ad7493f8c1b9ef44871b9e6a146dc135d07899e98f35140"
 CURRENT_COMPILER = "e8ecf63b59fd4af765a3cf0c30c7f2a40fbb0da8ae2528423f2eaa293d58009e"
 CURRENT_NUMBERS = "3cb4a172552eb983c7fce26012d0a4840501ff97606346cde81e3a3758361639"
@@ -121,9 +123,15 @@ def test_actual_jobs_use_one_model_and_distinct_receipts():
     assert sha(MODEL.replace(b"\n", b"\r\n")) == DATA["model_sha256"]
     assert DATA["source_sha256_lf"][RECORDER] == "e7abe0e1cf80e7db906ff1f8ffea916ec799e049a987177080462b2189470a7e"
     assert DATA["source_sha256_lf"][COMPILER] == "a43735803d757b843e1929b53285acf42dd526336ed621cd1ec71b29bc022eec"
-    current = {**DATA["source_sha256_lf"], RECORDER: CURRENT_RECORDER, COMPILER: CURRENT_COMPILER,
+    current = {**DATA["source_sha256_lf"], RECORDER: BEFORE_HISTORY_PICK, COMPILER: CURRENT_COMPILER,
                NUMBERS: CURRENT_NUMBERS}
     for path, digest in current.items():
+        if path == RECORDER:
+            check_recorder_extension(path, digest)
+            continue
+        if path == COMPILER:
+            check_compiler_extension(path, digest)
+            continue
         assert sha((ROOT / path).read_bytes().replace(b"\r\n", b"\n")) == digest
     cap, session = DATA["recording"], DATA["session"]
     assert cap["session_id"] == session["session_id"]

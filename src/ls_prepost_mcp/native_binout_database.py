@@ -14,6 +14,7 @@ from .domain.results import mpp_shards
 from .jobs import fingerprint
 from .native.versions import require_capability
 from .native_energy import ATOL_FACTOR, RTOL, TIME_RTOL, digest, identity
+from .native_numbers import parse_native_number
 from .native_results import finish_native
 
 
@@ -124,6 +125,14 @@ def _columns(data):
     return columns
 
 
+def _sample(time, value, source, column, state):
+    """A malformed decimal must fail before any numerical tolerance is applied."""
+    try:
+        return parse_native_number(time), parse_native_number(value)
+    except ValueError as exc:
+        raise ValueError(f"Binout {source} column {column} at state {state}: {exc}") from exc
+
+
 def _reference(path, data, columns):
     states = data["state_count"]
     if type(states) is not int or states < 1 or not 1 <= states * len(columns) <= 1_000_000:
@@ -140,12 +149,11 @@ def _reference(path, data, columns):
                 key = [] if uid == 0 else [str(uid)] if side == -1 else [str(uid), str(side)]
                 if row is None or len(row) != len(key) + 2 or row[1:-1] != key:
                     raise ValueError("Missing or reordered binout reader samples")
-                t = float(row[0])
+                t, values[j, index] = _sample(row[0], row[-1], "reader", j + 1, index + 1)
                 if j == 0:
                     times[index] = t
                 elif times[index] != t:
                     raise ValueError("Unaligned reader times")
-                values[j, index] = float(row[-1])
         if next(rows, None) is not None or data["row_count"] != values.size:
             raise ValueError("Unexpected binout reader row count")
     if not np.isfinite(values).all() or not np.isfinite(times).all() or not np.all(np.diff(times) > 0):
@@ -177,7 +185,7 @@ def compare(path, columns, times, reference):
             k = counts[j]
             if k >= len(times) or row[2] != str(k + 1):
                 raise ValueError("Skipped or duplicated native binout state")
-            x[j, k], y[j, k] = float(row[3]), float(row[4])
+            x[j, k], y[j, k] = _sample(row[3], row[4], "native", j + 1, k + 1)
             counts[j] += 1
     if any(n != len(times) for n in counts):
         raise ValueError("Missing native binout curves or states")

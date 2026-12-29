@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "head": "ce1e633057b613a12d3e0ab4ee1a6cc82672f1cc",
+  "tree": "dc195c43cedb86717fc1a05b13f836d94a621576",
+  "snapshot": "540b7428eb3073c80741e0af47be5377f2960904abef1604ae882decb3be96fd",
+  "source_files": 1442,
+  "source_lf": {
+    "src/ls_prepost_mcp/native_macros.py": "80b0f5e424bb6e415b35ff34f622c38d981a490384fc5ecc8f004ef649841fe6",
+    "src/ls_prepost_mcp/programs.py": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f",
+    "src/ls_prepost_mcp/script_tools.py": "120f46f9a127a2752ca51b83dea7d016f6940131a3d3eb7ec2e07eac775d0984",
+    "src/ls_prepost_mcp/macro_picks.py": "2e5e962dcc8eb46b1900faf358319edc1f2a334785fbe30862dcdafef9654732",
+    "src/ls_prepost_mcp/entity_query.py": "bc97249fa63de2c1bfab783dcf8b9e57fe6f5b0ba5d3a15ad7f8a20bcc0f4579",
+    "examples/native/part_sets/panels.k": "bb9a077c809e52c1025a7c2c8ff2d34d121c4e8efe053506eda95beff04cb91d",
+    "examples/native/part_sets/panel.mac": "0ceff8c67fedd83690945005848768bad095d1b5c67673b76614982104171a32",
+    "tests/test_macro_measure_picks.py": "822812ffddecb5fa2e8f9b61a8771be26d910e551e2c8933886be218c57f5fb0"
+  },
+  "input_sha256": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+  "native": true,
+  "solver": false,
+  "formal_acceptance": false,
+  "preflight_sha256": "51f46ab59ee89dcdc98b75d74cf17eb39c5e00a6e3911aaf1355d984908b1315",
+  "runs": [
+    {
+      "phase": "verify",
+      "profile": "full",
+      "pair": [
+        23,
+        41
+      ],
+      "delta": [
+        -1,
+        1,
+        0
+      ],
+      "source": "01089d9dee0c8ccc3b235cf320d111836150f4904aab22ff07beccfc31aa811e",
+      "bundle": "384b1f863069388fb2a460de1589f432dd717db7413e5cd0220319932aca00f0",
+      "jobs": [
+        "58803e001b8144e5bf8530541f692c6c",
+        "33257a85d04a451594689210837d9656",
+        "aca78374c8d842e4944943814b10e445",
+        "5584646a8a2b4701af39405d91599b18"
+      ]
+    },
+    {
+      "phase": "verify",
+      "profile": "compact",
+      "pair": [
+        53,
+        11
+      ],
+      "delta": [
+        -2,
+        0,
+        0
+      ],
+      "source": "dc98fe548185d201820f20455b781be6a7e922fee8055797571106aabb52e26f",
+      "bundle": "8883fbff10d5456b057b9ca1983b38cfd1475b2dc4a7f653dca2738a1f2751c4",
+      "jobs": [
+        "911495d440f64ce98fbb7396f8651187",
+        "e90813dcf91b44cf9033d9cf2ca65a7e",
+        "16704083631949afb4ca63ada00286f0",
+        "54a511602a0f4c9b810b8f375a3bfd44"
+      ]
+    },
+    {
+      "phase": "live",
+      "profile": "full",
+      "pair": [
+        23,
+        41
+      ],
+      "delta": [
+        -1,
+        1,
+        0
+      ],
+      "source": "01089d9dee0c8ccc3b235cf320d111836150f4904aab22ff07beccfc31aa811e",
+      "bundle": "1c1d7258222a092f1951e5fa2320878e373474273c7f21b0094209a96fb41c2b",
+      "jobs": [
+        "496c353da1a44da1b5295ee00c67ecb7",
+        "a406c75593a74ba8ad44aef68927515f",
+        "182c5937c12a411082dec468b2566abf",
+        "ee93e675ee7d4aabbccd71a4fb03ab43",
+        "6b80fbf315d44f319e78686bd74aef5c",
+        "9c9da30f0f79488c9e6ad1e02f1cd4e2"
+      ],
+      "native": {
+        "engine_status": "unverified",
+        "script_status": "succeeded",
+        "counts": {
+          "nodes": 6,
+          "elements": 2,
+          "states": 1
+        },
+        "trace": [
+          "parameter dst \"selected.k\"",
+          "parameter mend 41",
+          "parameter mstart 23",
+          "measure axes set 0",
+          "measure scalefactor 1",
+          "measure dist N23 N41",
+          "Nid#      23, xyz=0,0,2",
+          "Nid#      41, xyz=-1,1,2",
+          "dx=-1 dy=1 dz=0 dist=1.41421",
+          "save keyword \"selected.k\""
+        ],
+        "input": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+        "saved": "34a85f6bda42dfd5889fde7e94efc465de3b390a4107b4ed30d361b547362721",
+        "mesh": "14c28c21a48d7cda7a0f06d9fb3ae059096d764571494714ad5301c6e8ceed41",
+        "measurements": {
+          "dx": -1.0,
+          "dy": 1.0,
+          "dz": 0.0,
+          "distance": 1.41421
+        },
+        "engine": "5118dd4a8769f5816f1865870a1c9a164c781e749ab02acd35572ed4c199dd75",
+        "script": "0e319e5dc737be00675571b674eeaf0f9124377b7060c72bcdb52fadd63b3e8f",
+        "log": "4760bed71fca9cb9d4395478dc56ac1734f4bc37dbd2318778ffbcc59593f5dd",
+        "process_isolation": "windows_job",
+        "returncode": 0,
+        "timed_out": false,
+        "selection": {
+          "count": 0,
+          "user_ids": []
+        },
+        "config_unchanged": true
+      }
+    },
+    {
+      "phase": "live",
+      "profile": "compact",
+      "pair": [
+        53,
+        11
+      ],
+      "delta": [
+        -2,
+        0,
+        0
+      ],
+      "source": "dc98fe548185d201820f20455b781be6a7e922fee8055797571106aabb52e26f",
+      "bundle": "b93debb2bda7c1ae1ba9d5d8d8449cc595859b360a014cc0c81539527fd78fbb",
+      "jobs": [
+        "7cb62d264928480e9bbe9855c25f5a45",
+        "2a40c7eb0baa4f128f6e1acd751d5b41",
+        "27e58a20f8ad41ea88d6153a67bf56a2",
+        "f273b481cdbb4be6b8106c6519b04495",
+        "1393cd78700946618e2ff27278b04fb9",
+        "0c1470b32f1b43d892ca723e7ee9c805"
+      ],
+      "native": {
+        "engine_status": "unverified",
+        "script_status": "succeeded",
+        "counts": {
+          "nodes": 6,
+          "elements": 2,
+          "states": 1
+        },
+        "trace": [
+          "parameter dst \"selected.k\"",
+          "parameter mend 11",
+          "parameter mstart 53",
+          "measure axes set 0",
+          "measure scalefactor 1",
+          "measure dist N53 N11",
+          "Nid#      53, xyz=1,0,2",
+          "Nid#      11, xyz=-1,0,2",
+          "dx=-2 dy=0 dz=0 dist=2",
+          "save keyword \"selected.k\""
+        ],
+        "input": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+        "saved": "84dca7f400ced3019579e46b12b76c5ad856feaae1697bdd09ed6ebf281a71ae",
+        "mesh": "14c28c21a48d7cda7a0f06d9fb3ae059096d764571494714ad5301c6e8ceed41",
+        "measurements": {
+          "dx": -2.0,
+          "dy": 0.0,
+          "dz": 0.0,
+          "distance": 2.0
+        },
+        "engine": "b18bc7db0d535183a70576912168c0f87e0c66cd2a104d11201b335d3f90dfd7",
+        "script": "6f67f396effd5608e16dd8e444cc6a1f7356333542f13143fbd85abfe4a05546",
+        "log": "1f15b159912f2515e1ba8b2d4281a99feb28e7a9ce3f6886d1e7d8809c95f784",
+        "process_isolation": "windows_job",
+        "returncode": 0,
+        "timed_out": false,
+        "selection": {
+          "count": 0,
+          "user_ids": []
+        },
+        "config_unchanged": true
+      }
+    }
+  ],
+  "files": 169,
+  "inventory": "83409e7503975ba6aa21c96ebcf4c71387ebb3f94c6a7ea491a7fea7971d1473",
+  "runner": "838bdbab08909ff5a421f8270ab931447e2eab7051ce71db2208ae6eb691e923",
+  "checker": "e7f70357479bbd86eeae5c4d4c8c9df431e2dd95a593b7fe9977973c7c3935b8",
+  "version": "4.13.0.1",
+  "executable": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+  "config": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+  "private_desktop": true,
+  "preferences_unchanged": true
+}

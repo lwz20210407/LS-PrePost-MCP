@@ -6,6 +6,9 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.history_columns_evidence import PRIOR, check_history_source
+from tests.nonfield_reader_evidence import BINOUT, assert_binout_source
+
 ROOT = Path(__file__).resolve().parents[1]
 READER = "src/ls_prepost_mcp/domain/results/lasso_backend.py"
 
@@ -32,7 +35,12 @@ def check_host(folder, checksum):
     assert pins.keys() == old["source_identity"].keys()
     assert {k for k in pins if pins[k] != old["source_identity"][k]} == {READER, "src/ls_prepost_mcp/server.py"}
     for path, expected in pins.items():
-        assert digest(ROOT / path) == expected
+        if path in PRIOR:
+            check_history_source(path, expected)
+        elif path == BINOUT:
+            assert_binout_source(ROOT / path, expected)
+        else:
+            assert digest(ROOT / path) == expected
     # Preserve the native reader identity. Only the field section may differ in this revision.
     historical = subprocess.check_output(["git", "show", "9d77ff8f0070e80a7162c399969cc46dbb07ad93:" + READER], cwd=ROOT)
     assert hashlib.sha256(historical).hexdigest() == old["source_identity"][READER]

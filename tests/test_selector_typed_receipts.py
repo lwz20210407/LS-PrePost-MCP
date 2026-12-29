@@ -115,17 +115,28 @@ def test_endpoint_fix_preserves_all_reference_mesh_selections():
     assert {k for k, v in before["code"].items() if after["code"][k] != v} == {
         "src/ls_prepost_mcp/domain/model/selectors.py", "src/ls_prepost_mcp/entity_query.py",
     }
-    for name, checksum in after["code"].items():
+    current = (BASE / "g03-paired-sets/typed-88.json").read_bytes().replace(b"\r\n", b"\n")
+    assert digest(current) == "9ce4f8d22394aef5f55764e8b32efca4ce7e99dd2cd6598abe7fc2a21b4c0115"
+    replay = json.loads(current)
+    assert replay["head"] == "8d347529ab5bb0f3a8c945791396e19cd263d5f5"
+    assert replay["tree"] == "95ef8a989160443b20a71636855f0183eb29a328"
+    assert replay["snapshot"] == "08ddb644e0b6aed8bb87dd572a314b05c06cb6b8d3d66959ebff0dbdf84b7164"
+    assert replay["count"] == 1450
+    assert replay["code"].keys() == after["code"].keys()
+    assert {k for k, v in after["code"].items() if replay["code"][k] != v} == {
+        "src/ls_prepost_mcp/domain/model/shell_propagation.py",
+    }
+    for name, checksum in replay["code"].items():
         assert digest((ROOT / name).read_bytes().replace(b"\r\n", b"\n")) == checksum, name
     for name in ("source_id", "family", "source_files", "supplement", "supplemented"):
-        assert after[name] == before[name]
+        assert replay[name] == after[name] == before[name]
     for key, length in (("job", 32), ("sha", 64)):
         ids = []
-        for capture in before, after:
+        for capture in before, after, replay:
             for case in capture["cases"].values():
                 for row in case["runs"]:
                     token = row.pop(key)
                     assert re.fullmatch(f"[a-f0-9]{{{length}}}", token)
                     ids.append(token)
-        assert len(ids) == len(set(ids)) == 144
-    assert after["cases"] == before["cases"]
+        assert len(ids) == len(set(ids)) == 216
+    assert replay["cases"] == after["cases"] == before["cases"]

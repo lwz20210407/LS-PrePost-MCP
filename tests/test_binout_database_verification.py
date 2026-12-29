@@ -307,3 +307,70 @@ def test_original_binout_and_ascii_rejection_contracts_do_not_require_an_executa
         "explicit ASCII",
     )
     assert not scene.runs
+
+
+@pytest.mark.parametrize("database", ["spcforc", "rcforc", "elout"])
+@pytest.mark.parametrize(
+    "position, column, token, reason",
+    [
+        (1, 3, "1e-999", "Underflow"),
+        (1, 4, "-1e-999", "Underflow"),
+        (2, 3, "1e-0_8", "Invalid"),
+        (2, 4, "２.０", "Invalid"),
+        (3, 3, " 1.0", "Invalid"),
+        (3, 4, "3_0e-1", "Invalid"),
+    ],
+)
+def test_reject_illegal_native_numbers_even_when_float_would_match(scene, database, position, column, token, reason):
+    def change(_, rows):
+        assert float(rows[position][column]) == float(token)
+        rows[position][column] = token
+
+    curve = dict(ids=[33], values=[0.0, 2.0, 3.0], entity_metadata={})
+    field, branch, side = "x_force", None, -1
+    if database == "elout":
+        field, branch = "axial", "beam"
+        curve.update(ids=[33] * 3)
+    elif database == "rcforc":
+        side = 0
+        curve.update(entity_metadata={"side": [0]})
+    else:
+        curve.update(ids=None, entity_metadata={"force_ids": [33]})
+    scene.mutate = change
+    result = run(scene, database, field, branch=branch, curve=curve, expected={(33, side): curve["values"]})
+    failed(result, reason)
+    assert len(scene.runs) == 1
+    assert f"state {position}" in result["error"]["message"]
+    parent = scene.service.jobs.get(result["job_id"])
+    child = scene.service.jobs.get(parent["native_job"])
+    assert parent["status"] == child["status"] == "failed"
+    assert not (parent["artifacts"] or child["artifacts"] or result["checks"])
+    assert "native_comparison" not in result["data"]
+    # Retain the unverified tables for diagnosis, without publishing either.
+    raw = scene.service.jobs.root / child["job_id"] / "database-native.csv"
+    with raw.open(encoding="utf8", newline="") as stream:
+        assert list(csv.reader(stream))[position][column] == token
+
+
+@pytest.mark.parametrize("index, token", [(0, "1e-999"), (0, "０"), (-1, "0_0"), (-1, "-1E-999")])
+def test_reject_bad_reader_tokens_even_when_the_native_value_is_zero(tmp_path, index, token):
+    table = tmp_path / "database.csv"
+    row = ["0", "33", "1", "0"]
+    row[index] = token
+    table.write_text("time,entity_id,side,x_force\n" + ",".join(row) + "\n", encoding="utf8")
+    data = dict(row_count=1, state_count=1, component="x_force", column_key=["entity_id", "side"])
+    with pytest.raises(ValueError, match=r"reader .*state 1"):
+        binary._reference(table, data, [(33, 1)])
+
+
+def test_true_zero_and_representable_subnormal_tokens_match_exactly(tmp_path):
+    raw = tmp_path / "database-native.csv"
+    reader = tmp_path / "database.csv"
+    reader.write_text("time,entity_id,x_force\n-0.0E-999,2,0.0E-999\n5e-324,2,-5e-324\n", encoding="utf8")
+    raw.write_text("entity_id,side,state,time,value\n2,-1,1,0E-999,-0E-999\n2,-1,2,5e-324,-5e-324\n", encoding="utf8")
+    data = dict(row_count=2, state_count=2, component="x_force", column_key=["entity_id"])
+    times, values = binary._reference(reader, data, [(2, -1)])
+    assert times.tolist() == [0.0, 5e-324] and values.tolist() == [[0.0, -5e-324]]
+    result = binary.compare(raw, [(2, -1)], times, values)
+    assert result["samples"] == 2
+    assert result["max_abs_error"] == result["max_time_error"] == 0

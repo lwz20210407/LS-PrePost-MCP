@@ -1,4 +1,4 @@
-"""Audit the six clean 4.13 A08 captures against all thirty original case IDs."""
+"""Audit the seven clean 4.13 A08 captures against all thirty original case IDs."""
 
 import ast
 import hashlib
@@ -17,6 +17,7 @@ from ls_prepost_mcp.automation import contact_check, recipes
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.program_bundle import identity
 from ls_prepost_mcp.service import Service
+from tests.history_columns_evidence import TABLES, check_history_source
 from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -385,6 +386,11 @@ def test_replay_sources_cover_dispatch_engines_inputs_and_assertions(capture, fo
     assert ranking in SCRIPT_ROUTE["active_lf"]
     _check_search_only_delta((ROOT / ranking).read_bytes(), SCRIPT_ROUTE["active_lf"][ranking])
     for path, expected in VALIDATION["active_lf"].items():
+        if path == TABLES:
+            # A08 imports stage(). D81 changed native_fields() and its CSV reader.
+            # Reconstruct the historical module and check both versions byte for byte.
+            check_history_source(path, expected)
+            continue
         assert digest((ROOT / path).read_bytes()) == expected, path
 
     def git(*args, data=None):

@@ -5,6 +5,8 @@ import json
 import subprocess
 
 from tests.energy_reader_evidence import NUMERIC_MODULES, assert_native_energy_reader, verify_d77
+from tests.history_columns_evidence import check_history_source
+from tests.native_numeric_evidence import assert_energy_comparison_source
 from tests.test_native_energy_baseline import EVIDENCE, EXTRA, ROOT, digest
 
 EXTENDED = EVIDENCE / "observations.json"
@@ -210,7 +212,7 @@ def test_q12_jobs_bind_current_code_and_all_known_owners():
 
 
 def _assert_binout_sources_and_replay(recent):
-    """Bind all native measurements to D72. D77 reuses these raw files offline only."""
+    """Bind all native measurements to D72. D77 and D81 replay these files offline."""
     modules = recent["modules_sha256_lf"]
     assert set(NUMERIC_MODULES) == {"domain/results/energy.py", "domain/results/energy_readers.py"}
     for name, checksum in modules.items():
@@ -218,6 +220,12 @@ def _assert_binout_sources_and_replay(recent):
         ref = recent["head"] + ":" + actual.relative_to(ROOT).as_posix()
         original = subprocess.check_output(["git", "cat-file", "blob", ref], cwd=ROOT, timeout=30)
         assert hashlib.sha256(original).hexdigest() == checksum, name
+        if name == "native_results.py":
+            check_history_source(actual, checksum)
+            continue
+        if name == "native_energy.py":
+            assert_energy_comparison_source(actual, checksum)
+            continue
         if name == "domain/results/energy_readers.py":
             assert_native_energy_reader(actual, checksum, recent, "binout")
         # The shared reader check also pins both numerical modules to their D77 blobs.
@@ -237,6 +245,20 @@ def _assert_binout_sources_and_replay(recent):
     # program, commands and both CSVs. Require the exact same 20 distinct rows.
     prior = json.loads((directory / "offline-d75.json").read_bytes())
     assert replay["runs"] == {"binout": prior["runs"]["binout"]}
+
+    # D81 validates the timestamp and sample lexemes before converting them.
+    strict_path = directory / "binout-offline-d81.json"
+    assert digest(strict_path) == "a9cd901e3ad6461a6efbbfb6143fdafb1fd2d2823c72fe02f42d72eb789c29f1"
+    strict = json.loads(strict_path.read_bytes())
+    assert strict["source"] == {
+        "head": "76d4aff0815fcca9292c0b0eeda88cc1c5389560",
+        "tree": "51ad174a6f1248a015d1743a34d9b63bbb04b678",
+        "snapshot": "61597f3e923a58ab6efbd2334ed4ba0672b389fb6824a7b3b53e0bdc37405ef4",
+        "count": 1416,
+    }
+    assert strict["driver_sha256"] == "45d819bfb827dcfef69b27e493c7a4c09e086b136fe468805248d7effdef88e5"
+    assert strict["archive"] == recent["head"] and strict["native_executed"] is False
+    assert strict["runs"] == replay["runs"]
 
 
 def _assert_five_version_replay(path, previous, current, ids):

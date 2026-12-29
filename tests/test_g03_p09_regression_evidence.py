@@ -396,7 +396,7 @@ def test_g03_p09_host_capture_binds_exact_current_sources_without_done_upgrade()
     assert active[QUALITY]=='3c390ffab88494e9b6dc48288b8057dfac081521'
     assert active[SELECTORS]=='d81982c6fff4853bc8a2e6121d1f2f418d6d0f0f'
     assert active[OPERATIONS]=='b2cd3135e1dfdd3b52ebe6c0e45ec20943234047'
-    after={**active, OPERATIONS:'453a7ad8680125291235029db77045359993ef33', QUALITY:'dcc8378f1b951f581d8df46a5146b6babd1588b6',
+    after={**active, OPERATIONS:'6ade928acf4405fc1d2629a7cc1fc91b2f2359db', QUALITY:'dcc8378f1b951f581d8df46a5146b6babd1588b6',
            SELECTORS:'b9fdddcd3be56c991a0cd40efae72e475caf9a54'}
     assert dict(zip(paths,current,strict=True))==after
     for row in fresh['product_and_test_source_identity']:

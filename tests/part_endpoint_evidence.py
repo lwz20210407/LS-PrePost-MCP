@@ -3,7 +3,9 @@ import hashlib
 from pathlib import Path
 
 from tests.assembly_source_evidence import OPERATIONS, check_assembly_source
+from tests.history_columns_evidence import HISTORY, check_history_source
 from tests.result_macro_pick_evidence import RESULT_PICKS, check_result_macro_source
+from tests.shell_segment_evidence import PROPAGATION, before_shell_segments
 
 ROOT = Path(__file__).resolve().parents[1]
 QUERY = "src/ls_prepost_mcp/entity_query.py"
@@ -33,8 +35,14 @@ def digest(path):
 
 def check_endpoint_source(path, measured):
     """Keep the measured digest and independently verify the post-change modules."""
+    if path == HISTORY:
+        check_history_source(path, measured)
+        return
     if path == RESULT_PICKS:
         check_result_macro_source(path, measured)
+        return
+    if path == PROPAGATION:
+        assert hashlib.sha256(before_shell_segments(path)).hexdigest() == measured, path
         return
     if path == OPERATIONS:
         check_assembly_source(path, measured)

@@ -1,0 +1,326 @@
+{
+  "pin": {
+    "head": "95f7e356d56f1896468b786e1fdaf83bcbaf603b",
+    "tree": "01c3a0b9f3ac588b8a129909456e875c06b63cfc",
+    "snapshot": "b61f3dfbb2c0321bacc78f42577568bffd13661bd5d1119ccbca2e2c19f3bb2d",
+    "count": 1444
+  },
+  "source_url": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/Bolt_A_Explicit.zip",
+  "script": "2ba0f4ea7ce1ba7594e484e4168b921de723020fa81ee28c40b005e651e8c025",
+  "inputs": {
+    "bolted_connection_a.k": "409f5168355c5f364c87557e70b6ec7076f44d3441450150b11bb8263ae16794",
+    "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+    "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+    "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+  },
+  "native_executed": false,
+  "solver_executed": false,
+  "selected": {
+    "entity_type": "shell",
+    "predicate": {
+      "kind": "parts",
+      "ids": [
+        20
+      ]
+    }
+  },
+  "orders": {
+    "801": "0d5124a96770cdd71bf06b6e9ada82acd32a7e5dc0e43f02fb16f2fda7f1d2de",
+    "802": "bce897fe9dbfe94c7642e748a6d6d0e6b9bee534eb6bb1ed9d467aa1d3425bc5",
+    "803": "7621a126f0a7fdd918b67606f4c38a5b7872d8c9af64269be44fa4f9a20edd96"
+  },
+  "node_count": 617,
+  "nodes_sha256": "1bc76e8c9f8c987620eae66f9afa47434e78bb8df01e725c04af0ed6c52bf7d1",
+  "cases": [
+    {
+      "profile": "full",
+      "jobs": [
+        {
+          "operation": "query_entities",
+          "warnings": [
+            "Ownership/bounds omit unsupported element connectivity"
+          ],
+          "status": "partial",
+          "job_id": "3dac40dbb2884acca14e8857a20009ca",
+          "request_sha256": "e9591bb8c91f9d462a2ae436685e386cadbbeb0bb84c7dda5fd3e1669f02d7dd",
+          "response_sha256": "25c12684b08036967704d7a322166efa4886b50c33580318eacfdeec6781de84",
+          "count": 556,
+          "ignored_connectivity": [
+            "*ELEMENT_BEAM"
+          ]
+        },
+        {
+          "operation": "create_entities",
+          "warnings": [],
+          "status": "succeeded",
+          "job_id": "c00fa411fe094a6eaed42f185f16ca31",
+          "request_sha256": "88228e7f8e209bd3594a724b134d4c28d768134b4d7ca717fb00a38e421e2a30",
+          "response_sha256": "fc4ebab88a3a46b1f838f7a35646624976f95b811168a8940f079ccd907c2301",
+          "entities": [
+            {
+              "op": "create_set",
+              "kind": "shell",
+              "sid": 801,
+              "selector": {
+                "entity_type": "shell",
+                "predicate": {
+                  "kind": "parts",
+                  "ids": [
+                    20
+                  ]
+                }
+              }
+            },
+            {
+              "op": "create_set",
+              "kind": "segment",
+              "sid": 802,
+              "selector": {
+                "entity_type": "shell",
+                "predicate": {
+                  "kind": "parts",
+                  "ids": [
+                    20
+                  ]
+                }
+              },
+              "direction": [
+                0,
+                1,
+                0
+              ],
+              "angle": 1
+            },
+            {
+              "op": "create_set",
+              "kind": "segment",
+              "sid": 803,
+              "selector": {
+                "entity_type": "shell",
+                "predicate": {
+                  "kind": "parts",
+                  "ids": [
+                    20
+                  ]
+                }
+              },
+              "direction": [
+                0,
+                -1,
+                0
+              ],
+              "angle": 1
+            }
+          ]
+        },
+        {
+          "operation": "query_entities",
+          "warnings": [
+            "Ownership/bounds omit unsupported element connectivity"
+          ],
+          "status": "partial",
+          "job_id": "f12911e2c3ab4064837b76338299bf7d",
+          "request_sha256": "09f75796703b1e3ef12b499374e9e1c4ee6020bf762036b14a035ad8412fc5ac",
+          "response_sha256": "5ca64296506b2f5a2fe15984ccc4671c07a7a065f7d1d82bd87f3e659fc22495",
+          "count": 556,
+          "ignored_connectivity": [
+            "*ELEMENT_BEAM"
+          ]
+        },
+        {
+          "operation": "query_entities",
+          "warnings": [],
+          "status": "succeeded",
+          "job_id": "0dd3c7a759264ed7be2c2016da5697ee",
+          "request_sha256": "c7735b5760463db1514f8efeaa129f96e4a8ba9f4d0df5667f0d45c14f29e95e",
+          "response_sha256": "99ebbd595e284d2dae80c2b0959b6fcc2fa9c31a358e0725227f2039366eb81b",
+          "count": 617,
+          "ignored_connectivity": []
+        },
+        {
+          "operation": "query_entities",
+          "warnings": [],
+          "status": "succeeded",
+          "job_id": "7a5a1be262c44f21b2790e042c70eb7e",
+          "request_sha256": "390cf0494093a806a88757176ef01fd18e5c4255b55e9a241813b45d7438c7f9",
+          "response_sha256": "51a1a5887d64086608a78ac4eeb59c1e2ec3ccf509244e24fea1b09ecfbd753b",
+          "count": 617,
+          "ignored_connectivity": []
+        },
+        {
+          "operation": "create_entities",
+          "warnings": [],
+          "status": "failed",
+          "job_id": "c47a64b4c322488e97dcc198114c0dcc",
+          "request_sha256": "486b14c35552e1b8821fa81aac1059bd7efaf2700de75ad1125239d16f84b231",
+          "response_sha256": "7ee22545e2728142fd0a90974f1767815ea2e9cb9d86b7e81f0c4cf6ebe20134",
+          "failed_edit": 1,
+          "written": false,
+          "message": "FieldError: Cannot orient all selected shells within the requested direction angle"
+        }
+      ],
+      "outputs": {
+        "bolted_connection_a.k": "409f5168355c5f364c87557e70b6ec7076f44d3441450150b11bb8263ae16794",
+        "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+        "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+        "mainboltaexpl.k": "273f2c6151414d8698b473f5d6f31db39ad8add4b236349e1339a7c8141a0d31"
+      }
+    },
+    {
+      "profile": "compact",
+      "jobs": [
+        {
+          "operation": "query_entities",
+          "warnings": [
+            "Ownership/bounds omit unsupported element connectivity"
+          ],
+          "status": "partial",
+          "job_id": "2c0598d3517b4dab80a7e3cf48b35dc9",
+          "request_sha256": "944da9ca2b0395ce5a2f0e6b43d35ca35490587f2ae78b11aae197437b6fddb5",
+          "response_sha256": "7cb10afc0910ffdbb237a84ad1c0143d80de5cd7436a0b7912c26d4998f903b0",
+          "count": 556,
+          "ignored_connectivity": [
+            "*ELEMENT_BEAM"
+          ]
+        },
+        {
+          "operation": "create_entities",
+          "warnings": [],
+          "status": "succeeded",
+          "job_id": "9dbda4e4b8574f7bb5861cbe9b7c5148",
+          "request_sha256": "ce6ae1fd2f7a2c0f20fdd55bc0a83bf50d61ac02caf40c05697c4e3bb8f5b9dd",
+          "response_sha256": "60023a40a8065865114d52cd352cfba984267c0a77ea8954ad9cceb3d9693cd2",
+          "entities": [
+            {
+              "op": "create_set",
+              "kind": "shell",
+              "sid": 801,
+              "selector": {
+                "entity_type": "shell",
+                "predicate": {
+                  "kind": "parts",
+                  "ids": [
+                    20
+                  ]
+                }
+              }
+            },
+            {
+              "op": "create_set",
+              "kind": "segment",
+              "sid": 802,
+              "selector": {
+                "entity_type": "shell",
+                "predicate": {
+                  "kind": "parts",
+                  "ids": [
+                    20
+                  ]
+                }
+              },
+              "direction": [
+                0,
+                1,
+                0
+              ],
+              "angle": 1
+            },
+            {
+              "op": "create_set",
+              "kind": "segment",
+              "sid": 803,
+              "selector": {
+                "entity_type": "shell",
+                "predicate": {
+                  "kind": "parts",
+                  "ids": [
+                    20
+                  ]
+                }
+              },
+              "direction": [
+                0,
+                -1,
+                0
+              ],
+              "angle": 1
+            }
+          ]
+        },
+        {
+          "operation": "query_entities",
+          "warnings": [
+            "Ownership/bounds omit unsupported element connectivity"
+          ],
+          "status": "partial",
+          "job_id": "3b9d840bc86043b58cc9d6940c2daa7f",
+          "request_sha256": "e791648ae45d8f7f08c4863eb2fce6075c3bb11533bfcafa309fd7c793b0b452",
+          "response_sha256": "dd148709173c93d55b80551f837c15f13d7539ba386ce60308256c8fb58f8e09",
+          "count": 556,
+          "ignored_connectivity": [
+            "*ELEMENT_BEAM"
+          ]
+        },
+        {
+          "operation": "query_entities",
+          "warnings": [],
+          "status": "succeeded",
+          "job_id": "05ad7699c42a48878e920a1c9e034b79",
+          "request_sha256": "47ff8cf134e9efc723e477610a957ea07cf1ecb991f86041b296dda0e518e624",
+          "response_sha256": "2db359cb6437388fd7f365c7660b44709fa374e482a7295915dee583f7f29234",
+          "count": 617,
+          "ignored_connectivity": []
+        },
+        {
+          "operation": "query_entities",
+          "warnings": [],
+          "status": "succeeded",
+          "job_id": "09a72d9660fa443e893e3d4d0a5cdd27",
+          "request_sha256": "8826cc93915d49607faee1dcf2166a4d665d42897f8ec97b20e4f281212605c5",
+          "response_sha256": "9ec2a3ba8bc90e3985e117d9c3c217c0df3a2dbc2b650f6fad391cc5d563e737",
+          "count": 617,
+          "ignored_connectivity": []
+        },
+        {
+          "operation": "create_entities",
+          "warnings": [],
+          "status": "failed",
+          "job_id": "32a9c004dc8a450d9902760471498854",
+          "request_sha256": "4e45ae2f960de1befd8e055c9a45da016e1e50210332543632b13c7502dcd006",
+          "response_sha256": "6af4d0e30f90dcc5144e902bcb68d19fa22bc80bcc4311f0c3b114c515321e32",
+          "failed_edit": 1,
+          "written": false,
+          "message": "FieldError: Cannot orient all selected shells within the requested direction angle"
+        }
+      ],
+      "outputs": {
+        "bolted_connection_a.k": "409f5168355c5f364c87557e70b6ec7076f44d3441450150b11bb8263ae16794",
+        "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+        "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+        "mainboltaexpl.k": "273f2c6151414d8698b473f5d6f31db39ad8add4b236349e1339a7c8141a0d31"
+      }
+    }
+  ],
+  "sample_indices": [
+    269,
+    364,
+    418,
+    77,
+    407,
+    151,
+    87,
+    493,
+    41,
+    513,
+    45,
+    46,
+    279,
+    547,
+    176,
+    496,
+    383,
+    460,
+    387,
+    519
+  ]
+}

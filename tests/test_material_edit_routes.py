@@ -123,6 +123,24 @@ def mesh_guard_replay():
         snapshot="3e04c8da4e7e6fe5f10268387ee2007a600004e847fa8d65664a8868dc4dacf1",
         count=1407, name="cont27-captureD80",
     )
+    return verified_runs(current)
+
+
+def shell_segment_replay(guard):
+    path = HERE / "shell-segments.json"
+    assert digest(path) == "bf5dfd457e8484d63cd8823a0c42858b3227423301e9706d4d651488dc298d56"
+    current = json.loads(path.read_bytes())
+    assert current["previous"] == guard["pin"]["head"]
+    assert current["pin"] == dict(
+        head="95f7e356d56f1896468b786e1fdaf83bcbaf603b", tree="01c3a0b9f3ac588b8a129909456e875c06b63cfc",
+        snapshot="b61f3dfbb2c0321bacc78f42577568bffd13661bd5d1119ccbca2e2c19f3bb2d",
+        count=1444, name="cont27-captureD86",
+    )
+    return verified_runs(current)
+
+
+def verified_runs(current):
+    assert set(current["runs"]) == {"full", "compact"}
     assert current["unchanged"] and not current["native"] and not current["solver"]
     assert current["runs"]["full"]["bindings"] == current["runs"]["compact"]["bindings"]
     ids = set()
@@ -135,6 +153,19 @@ def mesh_guard_replay():
             ids.update((item["job"], item["prior_job"]))
     assert len(ids) == 36
     return current
+
+
+def test_shell_segment_pins_keep_all_material_outputs_and_bindings():
+    guard = mesh_guard_replay()
+    current = shell_segment_replay(guard)
+    for profile, run in current["runs"].items():
+        prior = guard["runs"][profile]
+        assert run["bindings"] == prior["bindings"]
+        for fresh, old in zip(run["rows"], prior["rows"], strict=True):
+            assert fresh["key"] == old["key"]
+            assert fresh["prior_job"] == old["job"] != fresh["job"]
+            assert fresh["input"] == old["input"] and fresh["output"] == old["output"]
+            assert fresh["stale"] == old["reference"] != fresh["reference"]
 
 
 def test_material_output_diff_only_removes_unrequested_dimensional_values(tmp_path):
@@ -156,6 +187,7 @@ def test_material_output_diff_only_removes_unrequested_dimensional_values(tmp_pa
             assert fresh["prior_job"] == archived["job"] and fresh["job"] != archived["job"]
             assert fresh["input"] == archived["input"] and fresh["output"] == archived["output"]["impact.k"]
             assert fresh["stale"] == archived["reference"] != fresh["reference"]
+    latest = shell_segment_replay(current)
     line = b"     350.0     275.0      0.36     0.022     1e+17"
     for i, (key, values) in enumerate(material_bindings.parameters("mm-t-s")):
         record = pairs[0]["jobs"][i]
@@ -165,7 +197,12 @@ def test_material_output_diff_only_removes_unrequested_dimensional_values(tmp_pa
         assert full["reference"] == compact["reference"] and full["key"] == compact["key"] == key
         with pytest.raises(ValueError, match="Host model recipe reference is stale"):
             service.run_recipe(record["reference"], values, str(source))
-        result = service.run_recipe(full["reference"], values, str(source))
+        with pytest.raises(ValueError, match="Host model recipe reference is stale"):
+            service.run_recipe(full["reference"], values, str(source))
+        fresh = latest["runs"]["full"]["rows"][i]
+        assert fresh["reference"] == latest["runs"]["compact"]["rows"][i]["reference"]
+        assert fresh["stale"] == full["reference"] and fresh["input"] == record["input"]
+        result = service.run_recipe(fresh["reference"], values, str(source))
         assert result["status"] == "succeeded" and sha(source.read_bytes()) == record["input"]
         source = Path(result["data"]["main"])
         raw = source.read_bytes()

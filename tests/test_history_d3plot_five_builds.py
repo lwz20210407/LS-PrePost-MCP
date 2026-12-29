@@ -6,7 +6,9 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
+from tests.history_columns_evidence import PRIOR, check_history_source
 from tests.history_host_evidence import READER, check_host
+from tests.nonfield_reader_evidence import BINOUT, assert_binout_source
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
@@ -166,6 +168,10 @@ def test_rechecked_histories_and_counterexamples_after_physical_reader_change():
             assert_server_extension(ROOT / name, expected)
         elif name == READER:
             assert digest(ROOT / name) == current_reader
+        elif name == BINOUT:
+            assert_binout_source(ROOT / name, expected)
+        elif name in PRIOR:
+            check_history_source(name, expected)
         else:
             assert digest(ROOT / name) == expected
     for a, b in zip(old["runs"], new["runs"], strict=True):

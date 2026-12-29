@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 
 from ls_prepost_mcp.automation.sweeps import _plot
+from tests.sweep_source_checks import check_sweep_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "docs/decisions/evidence/a09-host-grid"
@@ -159,7 +160,7 @@ def test_host_measurements_preserve_the_serial_execution_and_its_input(prefix, r
         assert record["bindings"] == independent["source_lf"]
         assert record["source"]["head"] == independent["controls"]["D75"]["head"]
         assert record["parent"] != independent["mcp"]["D75"]["job"]
-        assert all(sha(lf(ROOT / key)) == value for key, value in record["bindings"].items())
+        check_sweep_sources(record["bindings"])
 
 
 @REPLAYS

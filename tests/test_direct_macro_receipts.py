@@ -15,6 +15,7 @@ from examples.workflows.record_to_recipe import measurement_log
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.native.commands import bind_output_paths
 from ls_prepost_mcp.service import Service
+from tests.node_history_macro_checks import check_compiler_extension
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "docs/decisions/evidence/a05-direct-macro"
@@ -107,6 +108,9 @@ def test_direct_macro_products_belong_to_the_observed_revision():
         "src/ls_prepost_mcp/native/versions.py",
     }
     for path, expected in REFRESH["source_lf"].items():
+        if path == "src/ls_prepost_mcp/native_macros.py":
+            check_compiler_extension(path, expected)
+            continue
         assert digest((ROOT / path).read_bytes().replace(b"\r\n", b"\n")) == expected, path
     if git("rev-parse", "--is-shallow-repository").strip() == b"true":
         pytest.skip("Historical source verification needs a complete checkout")

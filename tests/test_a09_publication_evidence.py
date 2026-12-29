@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 
 from ls_prepost_mcp.automation.sweeps import _plot
+from tests.sweep_source_checks import check_sweep_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "docs/decisions/evidence/a09-publication-guard"
@@ -182,8 +183,7 @@ def test_sources_are_bound_to_measured_checkouts():
         "src/ls_prepost_mcp/automation/recipes.py": "36614cecc5be83e1d190cf8bfc196ebfe51f120c74769915a442fbb05fa53383",
         "src/ls_prepost_mcp/domain/model/persist.py": "a9865c23103af80470c36a654e422bb459c5b75703c1f2b8cd5fb60ca8b75f43",
     }
-    for path, digest in VALIDATED["source_lf"].items():
-        assert sha(lf(ROOT / path)) == digest, path
+    check_sweep_sources(VALIDATED["source_lf"])
 
     def git(*args, data=None):
         return subprocess.check_output(["git", *args], cwd=ROOT, input=data, timeout=30)

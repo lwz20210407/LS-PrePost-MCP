@@ -75,6 +75,8 @@ PAIR = re.compile(r"measure[ \t]+dist[ \t]+N([1-9][0-9]{0,9})[ \t]+N([1-9][0-9]{
 SCALAR = re.compile(r"parameter[ \t]+[a-zA-Z][a-zA-Z0-9_]{0,63}[ \t]+"
                     r"([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?)", re.I | re.ASCII)
 PICK = re.compile(r"genselect[ \t]+[a-z]+[ \t]+add[ \t]+[a-z]+[ \t]+([1-9][0-9]{0,9})", re.I | re.ASCII)
+# Native node history uses a literal /0 suffix. Bind only the ID, never a general slash expression.
+HISTORY_PICK = re.compile(r"genselect[ \t]+node[ \t]+add[ \t]+node[ \t]+([1-9][0-9]{0,9})/0", re.I | re.ASCII)
 RESULT = re.compile(r"(state|fringe)[ \t]+([1-9][0-9]{0,9})", re.I | re.ASCII)
 PNG_ARGUMENTS = re.compile(r'"([^"\r\n]+\.[Pp][Nn][Gg])" (\w+) enlisted "([^"]+)"')
 
@@ -206,6 +208,7 @@ def _classify(raw, file_type, states):
             schema = dict(type="integer", minimum=1, maximum=maximum, default=value)
             return kind, {kind: (offset + match.start(2), offset + match.end(2), schema, kind)}
     for pattern, kind, names in ((PAIR, "distance", ("start_id", "end_id")),
+                                 (HISTORY_PICK, "selection", ("entity_id",)),
                                  (PICK, "selection", ("entity_id",)), (SCALAR, "parameter", ("value",))):
         match = pattern.fullmatch(text)
         if not match:

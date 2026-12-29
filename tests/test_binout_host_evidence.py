@@ -6,7 +6,16 @@ import re
 from pathlib import Path
 
 from tests.compact_policy_evidence import assert_compact_direct_extension
-from tests.nonfield_reader_evidence import AFTER, CURRENT, READER, assert_nonfield_reader
+from tests.history_columns_evidence import check_history_source
+from tests.native_numeric_evidence import assert_energy_comparison_source
+from tests.nonfield_reader_evidence import (
+    AFTER,
+    BINOUT,
+    CURRENT,
+    READER,
+    assert_binout_source,
+    assert_nonfield_reader,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
@@ -39,6 +48,12 @@ def test_database_host_calls_cover_the_verified_samples_and_preserve_native_refu
         if file == "src/ls_prepost_mcp/compact_server.py":
             # The host client called extract_database directly.
             assert_compact_direct_extension(ROOT / file, token)
+        elif file == "src/ls_prepost_mcp/native_energy.py":
+            assert_energy_comparison_source(ROOT / file, token)
+        elif file == "src/ls_prepost_mcp/native_results.py":
+            check_history_source(ROOT / file, token)
+        elif file == BINOUT:
+            assert_binout_source(ROOT / file, token)
         else:
             assert digest(ROOT / file) == token, file
 

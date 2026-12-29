@@ -497,6 +497,22 @@ def _check_products(directory, plan, rows, receipts):
     return checked
 
 
+def _check_source_files(plan, checked):
+    """Recheck the caller's originals after writing aggregates, including nested velocity inputs."""
+    source = Path(plan["model"])
+    files = plan["files"] if plan["recipe"] == velocity_sweep.RECIPE else {source.name: plan["model_sha256"]}
+    for name, digest in files.items():
+        message = f"Sweep source {name} changed before publication"
+        try:
+            path = _owned(source.parent, source.parent / name)
+            stamp = _stamp(path)
+            valid = path.is_file() and stamp[2] <= 16 * 1024**2 and _digest(path) == digest
+        except (OSError, ValueError) as exc:
+            raise ValueError(message) from exc
+        _require(valid, message)
+        checked[path] = stamp, message
+
+
 def _matches(path, data):
     return path.is_file() and path.stat().st_size == len(data) and path.read_bytes() == data
 
@@ -552,6 +568,7 @@ def _commit(directory, plan, rows, receipts, products, manifest, replacement, ag
                      f"Sweep aggregate {path.name} changed before publication")
             written.append((path, prior))
             atomic_write(path, products[path])
+        _check_source_files(plan, checked)
         for path, raw in products.items():
             _require(_matches(_owned(directory, path), raw), "Sweep artifact readback failed")
         for path, (stamp, message) in checked.items():

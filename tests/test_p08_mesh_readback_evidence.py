@@ -6,6 +6,7 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.history_columns_evidence import TABLES, check_history_source
 from tests.part_endpoint_evidence import SELECTORS, check_endpoint_source
 from tests.quality_source_evidence import QUALITY, check_after_d75
 from tools.verify_p08_mesh_roundtrip import CAPTURE_SOURCE_PATHS, CASE_IDS, case_spec, compare_typed
@@ -33,6 +34,14 @@ def strings(value):
         yield value
 
 
+def field_reader_at_capture(blob, recorded, measured):
+    # P08 uses keyword staging only. D81 changed the CSV reader inside native_fields.
+    assert recorded == "1c9197b4539a5bebf203d783739aab158681c1fa"
+    assert blob == "b43ff3ae7c9671d853a8bedcd0b84d1ca24bf8a1"
+    check_history_source(TABLES, measured)
+    return subprocess.check_output(["git", "cat-file", "blob", recorded], cwd=ROOT, timeout=30)
+
+
 def test_actual_mesh_matrix_is_finite_source_bound_and_preserves_scope():
     data = evidence()
     assert data["status"] == "partial" and data["overall_task_accepted"] is False and data["L2_complete"] is False
@@ -49,7 +58,9 @@ def test_actual_mesh_matrix_is_finite_source_bound_and_preserves_scope():
     for path, blob in zip(paths, current, strict=True):
         identity = identities[path]
         assert blobs[path] == identity["git_blob_id"], path
-        if path in (QUALITY, SELECTORS) and data["actual_git_revision"] == "a6dde2a55e0040b92b77af25596cbc47468134ff":
+        if path == TABLES and data["actual_git_revision"] == "3b497c6068c2c70b976ac9592892546dedab384b":
+            raw_lf = field_reader_at_capture(blob, blobs[path], identity["git_lf_sha256"])
+        elif path in (QUALITY, SELECTORS) and data["actual_git_revision"] == "a6dde2a55e0040b92b77af25596cbc47468134ff":
             # These 32 archived jobs predate D78's solid diagnostic and D79's beam endpoint ownership.
             if path == QUALITY:
                 assert blobs[path] == "3c390ffab88494e9b6dc48288b8057dfac081521"
