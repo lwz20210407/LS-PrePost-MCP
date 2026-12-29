@@ -45,9 +45,26 @@ def _load(source):
         return deck, files
 
 
+def _part_sets(deck, parts):
+    """Index only explicit part lists. A different set ID alone never proves disjointness."""
+    members = {}
+    for block in deck.blocks("*SET_PART*"):
+        _require(block.name in ("*SET_PART_LIST", "*SET_PART_LIST_TITLE"),
+                 "Expected plain part lists for set velocity cards")
+        sid = deck.get(block, "sid")
+        _require(not sid.parameter and type(sid.value) is int and sid.value > 0 and sid.value not in members,
+                 "Expected a unique direct part set ID")
+        values = deck.members(block)
+        _require(values and all(pid > 0 and parts[pid] == 1 for pid in values),
+                 "Expected explicit members of existing parts")
+        members[sid.value] = set(values)
+    return members
+
+
 def _targets(deck, wanted):
     parts = Counter(pid for b in deck.blocks("*PART") for pid in deck.layout(b).rows)
     targets = {}
+    part_sets = None
     blocks = deck.blocks("*INITIAL_VELOCITY*")
     _require(blocks and all(b.name == KEY for b in blocks), f"Expected only plain {KEY} velocity cards")
     for block in blocks:
@@ -58,11 +75,20 @@ def _targets(deck, wanted):
                 raise ValueError("part_velocity_z requires the pydyna extra (ansys-dyna-core) "
                                  "to read *INITIAL_VELOCITY_GENERATION fields") from exc
             raise
-        _require({"id", "styp", "vz"} <= fields.keys() and fields["styp"].value == 2
-                 and not any(f.parameter for f in fields.values()), "Expected direct part velocity fields (STYP=2)")
-        pid = fields["id"].value
+        _require({"id", "styp", "vz"} <= fields.keys()
+                 and all(not fields[k].parameter and type(fields[k].value) is int for k in ("id", "styp"))
+                 and fields["id"].value > 0, "Expected direct velocity selectors")
+        pid, styp = fields["id"].value, fields["styp"].value
+        if styp == 1:
+            if part_sets is None:
+                part_sets = _part_sets(deck, parts)
+            _require(pid in part_sets and part_sets[pid].isdisjoint(wanted),
+                     "Missing part set or possible overlapping velocity")
+            continue
+        _require(styp == 2, "Expected direct part velocity fields (STYP=2)")
         if pid not in wanted:
             continue
+        _require(not any(f.parameter for f in fields.values()), "Expected direct part velocity fields (STYP=2)")
         _require(parts[pid] == 1 and str(pid) not in targets, "Expected a unique part and one velocity per part")
         _require(all(fields[k].value in (None, 0) for k in ("omega", "vx", "vy", "ivatn", "icid", "phase", "irigid")
                      if k in fields), "Only global axial Z translation is supported")
@@ -110,7 +136,16 @@ def verify_inputs(directory, plan, *, original=False):
         _require(_digest(_owned(root, root / name)) == digest, "Velocity input or frozen INCLUDE changed")
 
 
-def _verify_edit(case_dir, plan, source, edit, target, token, response):
+def _expected_cell(raw, token):
+    """Independently reconstruct the fixed-width bytes, including the source column style."""
+    if not raw.endswith(" "):
+        return token.rjust(len(raw))
+    indent = len(raw) - len(raw.lstrip(" "))
+    prefix = raw[:indent] if indent + len(token) <= len(raw) else ""
+    return (prefix + token).ljust(len(raw))
+
+
+def _verify_edit(case_dir, plan, source, edit, target, token, cell, response):
     root = case_dir.parent
     jobs = _owned(root, case_dir / "jobs")
     candidates = [_owned(root, p) for p in jobs.iterdir() if re.fullmatch("[a-f0-9]{32}", p.name)]
@@ -131,7 +166,7 @@ def _verify_edit(case_dir, plan, source, edit, target, token, response):
     expected = dict(edit=0, file=changed, line=target["line"], keyword=KEY, description=f"vz={token}", exact=True)
     # An edit can target the same VZ bytes. The editor marks the target as touched,
     # but modified_files lists only files whose contents differ from the source.
-    modified = [changed] if token.rjust(target["width"]) != target["raw"] else []
+    modified = [changed] if cell != target["raw"] else []
     _require(_hash(result.data.get("changes")) == _hash([expected])
              and _hash(result.data.get("modified_files")) == _hash(modified)
              and not result.data["new_dangling"], "Unexpected velocity edit or modified files")
@@ -169,14 +204,15 @@ def evaluate(service, case_dir, plan, params, *, recover):
         verify_inputs(directory, plan)
         child = type(service)(replace(service.settings, workspace=case_dir, allowed_roots=(source.parent,)))
         response = child.edit_keywords(str(source), [edit])
-    main, job_id, job_sha, hashes = _verify_edit(case_dir, plan, source, edit, target, token, response)
+    cell = _expected_cell(target["raw"], token)
+    main, job_id, job_sha, hashes = _verify_edit(case_dir, plan, source, edit, target, token, cell, response)
     # Reconstruct the one permissible change from the original bytes, including encoding and line endings.
     name = target["file"]
     raw = _owned(directory, source.parent / name).read_bytes()
     lines = raw.splitlines(keepends=True)
     start = sum(map(len, lines[:target["line"] - 1])) + target["offset"]
     stop = start + target["width"]
-    changed = raw[:start] + token.rjust(target["width"]).encode("ascii") + raw[stop:]
+    changed = raw[:start] + cell.encode("ascii") + raw[stop:]
     _require(hashes[name] == hashlib.sha256(changed).hexdigest(), "Bytes outside the expected VZ edit changed")
     deck, files = _load(main)
     observed = _targets(deck, {params["part_id"]})[str(params["part_id"])]
