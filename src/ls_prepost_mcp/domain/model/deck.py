@@ -65,6 +65,7 @@ class KeywordDeck:
         self.network = network
         self.base_search_dirs = list(search_dirs)
         self.changes: list[Change] = []
+        self._pending_part_links: set[tuple[Block, int | None, str]] = set()
         self._layouts: dict[int, tuple[Block, Layout]] = {}
         self._rebuild()
 
@@ -220,8 +221,9 @@ class KeywordDeck:
                     found.append((block, row))
         return found
 
-    def set(self, block: Block, name: str, value: object, card: str | None = None, row: int | None = None) -> Change:
-        """Write one named field; only that field's columns change. Verified by re-reading."""
+    def set(self, block: Block, name: str, value: object, card: str | None = None, row: int | None = None,
+            *, allow_pending_part_link: bool = True) -> Change:
+        """Write a field. Direct AST edits may temporarily clear MID/SECID until the next save."""
         lay = self.layout(block)
         info = lay.lookup(name, card, row)
         width = info.slot.width
@@ -248,8 +250,10 @@ class KeywordDeck:
                     raise FieldError(f"Float field {info.name!r} requires a finite real scalar") from error
                 if not finite:
                     raise FieldError("Non-finite values cannot be written")
-        if block.name in ("*PART", "*PART_CONTACT") and info.name in ("mid", "secid"):
-            if numeric is None or numeric <= 0:
+        part_link = block.name in ("*PART", "*PART_CONTACT") and info.name in ("mid", "secid")
+        if part_link:
+            temporary_blank = allow_pending_part_link and numeric is None and not ref
+            if not temporary_blank and (numeric is None or numeric <= 0):
                 raise FieldError(f"{block.name}.{info.name} requires a positive ID")
         # Validate the new row key before touching memory. A blank or invalid
         # identifier must not leave a partially edited AST if int() would fail.
@@ -283,7 +287,29 @@ class KeywordDeck:
             block.lines[index] = before
             self._layouts.clear()
             raise FieldError(f"Edit of {name!r} failed verification: read back {written!r}")
+        if part_link:
+            key = (block, row, info.name)
+            if numeric is None:
+                self._pending_part_links.add(key)
+            else:
+                self._pending_part_links.discard(key)
+        elif self._pending_part_links and block.name == "*PART" and info.name == "pid":
+            self._pending_part_links = {
+                (part, numeric if part is block and pid == row else pid, field)
+                for part, pid, field in self._pending_part_links
+            }
         return self._record(block, index, f"{name}={text}", before, exact)
+
+    def _check_pending_part_links(self) -> None:
+        """Do not publish a partially edited Part or reject untouched legacy rows."""
+        for block, row, name in self._pending_part_links:
+            if block not in block.file.blocks:
+                continue
+            if row is not None and row not in self.layout(block).rows:
+                continue
+            value = self.get(block, name, row=row).value
+            if value is None or value <= 0:
+                raise FieldError(f"{block.name}.{name} requires a positive ID before saving")
 
     def set_position(self, block: Block, data_index: int, text: str, *, field_index: int | None = None,
                      offset: int | None = None, width: int = 10, align: str = "right") -> Change:
@@ -470,10 +496,12 @@ class KeywordDeck:
 
     def save_as(self, out_dir: str | os.PathLike[str], overwrite: bool = False) -> dict:
         """Write to a new directory keeping relative layout; untouched files are copied verbatim."""
+        self._check_pending_part_links()
         return persist.save_as(self, out_dir, overwrite)
 
     def save_in_place(self, backup_suffix: str = ".orig") -> dict:
         """Overwrite only edited files after writing ``<name><backup_suffix>`` backups."""
+        self._check_pending_part_links()
         return persist.save_in_place(self, backup_suffix)
 
 

@@ -651,7 +651,8 @@ def _apply(deck: KeywordDeck, edit: dict, *, require_property_units: bool = Fals
     op = edit.get("op")
     if op == "set":
         block, row = _target(deck, edit)
-        return [deck.set(block, edit["field"], edit["value"], card=edit.get("card"), row=row)]
+        return [deck.set(block, edit["field"], edit["value"], card=edit.get("card"), row=row,
+                         allow_pending_part_link=False)]
     if op == "set_parameter":
         return [deck.set_parameter(edit["name"], edit["value"], edit.get("file"))]
     if op == "set_members":
