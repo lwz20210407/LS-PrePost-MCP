@@ -62,19 +62,38 @@ def test_thor_original_shards_and_executed_code():
             # Canonical extract_database avoids the legacy parser.
             assert_server_extension(ROOT / name, observed["modules"][name])
         else:
-            assert digest(ROOT / name) == observed["modules"][name]
+            blob = subprocess.check_output(["git", "show", observed["head"] + ":" + name], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == observed["modules"][name]
+    latest_path = FILE.with_name("thor-d68.json")
+    assert digest(latest_path) == "e9784f37cd64bc02acb956cc614cada2ddb394e0c285755bad3ad1acf3a33537"
+    newest = json.loads(latest_path.read_bytes())
+    assert all(newest[k] == replay[k] for k in ("source", "catalog", "branches"))
+    current = newest["observations"]["host1"]
+    assert current["catalog_count"] == observed["catalog_count"]
+    assert current["head"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert current["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert current["receipt"] not in (earlier["receipt"], observed["receipt"])
+    assert current["modules"].keys() == observed["modules"].keys()
+    assert {k for k, v in current["modules"].items() if observed["modules"][k] != v} == {
+        "src/ls_prepost_mcp/domain/results/lasso_backend.py", "src/ls_prepost_mcp/server.py",
+        "src/ls_prepost_mcp/service.py",
+    }
+    for name, token in current["modules"].items():
+        assert digest(ROOT / name) == token, name
+    assert current["profiles"].keys() == observed["profiles"].keys()
     assert set(observed["profiles"]) == {"full", "compact"}
     ids, manifests = set(), set()
     for profile in observed["profiles"]:
         first, latest = earlier["profiles"][profile], observed["profiles"][profile]
-        for row, before in zip(latest, first, strict=True):
+        for row, before, fresh in zip(latest, first, current["profiles"][profile], strict=True):
+            assert fresh == dict(row, job=fresh["job"], manifest=fresh["manifest"])
             assert row == dict(before, job=row["job"], manifest=row["manifest"])
-            for record in (row, before):
+            for record in (row, before, fresh):
                 assert re.fullmatch("[0-9a-f]{32}", record["job"])
                 assert re.fullmatch("[0-9a-f]{64}", record["manifest"])
                 ids.add(record["job"])
                 manifests.add(record["manifest"])
-    assert len(ids) == len(manifests) == 24
+    assert len(ids) == len(manifests) == 36
     assert set(data["catalog"]) == set(data["branches"]) and run["catalog_count"] == 12
     for branch, owner in [("elout/beam", "binout0002"), ("rwforc/transducer", "binout0000")]:
         assert data["catalog"][branch] == [owner] and data["branches"][branch] == 7603
