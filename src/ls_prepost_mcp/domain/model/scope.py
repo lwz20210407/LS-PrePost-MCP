@@ -139,7 +139,7 @@ def evaluate(deck: KeywordDeck) -> Scopes:
         if not block.name.startswith("*PARAMETER"):
             continue
         key = identity(block.file.path)
-        definitions, problems = parse_definitions(block.name, block.data())
+        definitions, problems = parse_definitions(block.name, block.data(), long=deck._long(block))
         deck.warnings.extend(f"{deck._where(block)} {problem}" for problem in problems)
         for definition in definitions:
             evaluate_definition(definition, scopes.visible(key))
@@ -230,13 +230,19 @@ def set_parameter(deck: KeywordDeck, name: str, value: object, file: str | None 
         text, exact = format_value(value, width, "int" if definition.type == "integer" else "float")
         align = "right"
     before = block.lines[slot.line]
+    was_modified = block.file.modified
+    checkpoint = len(deck.changes)
     block.lines[slot.line] = write_text(before, slot, text, align)
-    change = deck._record(block, slot.line, f"parameter {definition.name}={text}", before, exact)
-    updated = [r.definition for r in deck.parameters if r.definition.key == key and r.block is block]
-    if not updated or updated[0].error:
+    try:
+        change = deck._record(block, slot.line, f"parameter {definition.name}={text}", before, exact)
+        updated = [r.definition for r in deck.parameters if r.definition.key == key and r.block is block]
+        if not updated or updated[0].error:
+            problem = updated[0].error if updated else "definition disappeared"
+            raise FieldError(f"New value for {name!r} does not evaluate: {problem}")
+        return change
+    except Exception:
         block.lines[slot.line] = before
-        deck.changes.remove(change)
+        block.file.modified = was_modified
+        del deck.changes[checkpoint:]
         deck._rebuild()
-        problem = updated[0].error if updated else "definition disappeared"
-        raise FieldError(f"New value for {name!r} does not evaluate: {problem}")
-    return change
+        raise

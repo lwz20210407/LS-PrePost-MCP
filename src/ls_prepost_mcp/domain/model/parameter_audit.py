@@ -44,7 +44,7 @@ def audit(deck: KeywordDeck, include_mesh: bool) -> tuple[int, list[dict], list[
         if block.name.startswith("*PARAMETER"):
             # Malformed names are omitted from deck.parameters, but still need a physical site.
             for index, line in block.data():
-                _, problems = parse_definitions(block.name, [(index, line)])
+                _, problems = parse_definitions(block.name, [(index, line)], long=deck._long(block))
                 for problem in problems:
                     count += 1
                     if len(sample) < 50:

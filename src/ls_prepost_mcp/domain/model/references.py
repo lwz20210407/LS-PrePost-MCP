@@ -544,8 +544,38 @@ class ReferencedError(FieldError):
     """A block cannot be deleted because IDs it defines are still referenced."""
 
 
+def _check_parameter_delete(deck: KeywordDeck, block: Block) -> None:
+    """Re-evaluate in the real include scope without the definitions being removed."""
+    from .parameter_audit import audit
+
+    removed = [r.definition.name for r in deck.parameters if r.block is block]
+    if not removed:
+        return
+    before, _, unread = audit(deck, True)
+    prior = {(r.block, r.definition.key) for r in deck.parameters if r.definition.error}
+    source = block.file
+    position = source.blocks.index(block)
+    source.blocks.pop(position)
+    source.invalidate_line_numbers()
+    try:
+        deck._rebuild()
+        after, sample, missing = audit(deck, True)
+        errors = [r.definition.error for r in deck.parameters
+                  if r.definition.error and (r.block, r.definition.key) not in prior]
+        if after > before or errors or len(missing) > len(unread):
+            detail = errors or [item["message"] for item in sample] or missing
+            raise ReferencedError(f"Deleting parameters {removed} leaves unresolved references: {detail[:5]}")
+    finally:
+        source.blocks.insert(position, block)
+        source.invalidate_line_numbers()
+        deck._rebuild()
+
+
 def check_delete(deck: KeywordDeck, block: Block, *, row: int | None = None) -> None:
     """Raise :class:`ReferencedError` if deleting ``block`` would leave dangling references."""
+    if block.name.startswith("*PARAMETER"):
+        _check_parameter_delete(deck, block)
+        return
     owned = defined_by(deck, block)
     if row is not None:
         owned = [(kind, ident) for kind, ident in owned if ident == row]

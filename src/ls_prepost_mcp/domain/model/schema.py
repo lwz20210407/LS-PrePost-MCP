@@ -342,14 +342,22 @@ def _load(cls: type, text: str) -> object:
     return keyword
 
 
-def _same(text: str, expected: object, kind: str, default: object, lookup: Mapping[str, object]) -> bool:
+def _same(text: str, expected: object, kind: str, default: object, lookup: Mapping[str, object],
+          slot: FieldSlot) -> bool:
     stripped = text.strip()
     if not stripped:
         return expected is None or expected == default or (isinstance(expected, float) and math.isnan(expected))
     if kind == "str":
         return str(expected or "").strip() == stripped
     try:
-        value = resolve_field(stripped, lookup) if field_expression(stripped) else parse_number(stripped)
+        if field_expression(stripped):
+            # PyDYNA parses a width-limited substitution. Verify that exact input here.
+            # The deck still resolves the original expression at its full precision.
+            resolved = resolve_field(stripped, lookup)
+            rendered, _ = format_value(resolved, slot.width if slot.token is None else 40)
+            value = parse_number(rendered)
+        else:
+            value = parse_number(stripped)
     except (KeyError, TypeError, FieldError):
         return False
     if expected is None:
@@ -442,7 +450,7 @@ def _chunk_fields(cls: type, block: Block, lookup: Mapping[str, object],
         text = read_text(_parser_line(block, info.slot.line, long), info.slot)
         if _comma_title(card, text, expected):
             continue  # PyDYNA cuts a title at its first comma; the engine keeps the whole title line
-        if not _same(text, expected, info.kind, info.default, lookup):
+        if not _same(text, expected, info.kind, info.default, lookup, info.slot):
             raise Unsupported(f"Layout self-check failed for {info.name!r} on line {info.slot.line} "
                               f"({text!r} vs PyDYNA {expected!r})")
     return infos, missing
