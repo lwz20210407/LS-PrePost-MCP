@@ -28,6 +28,8 @@ MATSUM_RESERVED = frozenset(("time", "mat.#", *PART_KEYS))
 # not promoted to Q06 energy components or used for inferred physics.
 MATSUM_AUXILIARY = frozenset(("x-mom", "y-mom", "z-mom", "x-rbv", "y-rbv", "z-rbv", "+mass", "eroded_he"))
 MATSUM_ASSIGNMENT = re.compile(r"(mat\.\s*#|[A-Za-z_+][A-Za-z0-9_.#+-]*)\s*=\s*(\S+)", re.I)
+# An unsupported MATSUM time delimiter must not silently reuse the last time.
+MALFORMED_TIME = re.compile(r"\s*time\s*(?:[,:;]|\.+(?!\.))\s*(?:[+\-.\d]|\S+\s*$|$)", re.I)
 MAX_RECORD_CHARS = 16_384
 
 
@@ -217,6 +219,8 @@ def _matsum_records(lines, details=None, *, unmapped=None):
             continue
         if legend:
             continue
+        if time is not None and MALFORMED_TIME.match(line):
+            raise EnergyBalanceError("Malformed MATSUM time record: expected '='")
         # A header starts a new part even if the marker or ID is damaged.
         # Q06 keeps collecting diagnostics, so detach before reading any continuation.
         mat = MATERIAL.match(line)
