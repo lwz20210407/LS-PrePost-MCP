@@ -1,4 +1,4 @@
-"""Bounded, literal member-order comparison for standalone, short-format keyword exports."""
+"""Bounded, literal member-order comparison for standalone, fixed-width keyword exports."""
 import hashlib
 import json
 import re
@@ -9,6 +9,7 @@ from pathlib import Path
 LIMIT = 32 * 1024**2
 MAX_ROWS = 200_000
 MAX_SETS = 1024
+WIDTHS = {b"*KEYWORD": 10, b"*KEYWORD_LONG": 20, b"*KEYWORD LONG=Y": 20}
 KEYS = {b"*SET_NODE_LIST": "node", b"*SET_PART_LIST": "part", b"*SET_SHELL_LIST": "shell",
         b"*SET_SOLID": "solid", b"*SET_SEGMENT": "segment"}
 
@@ -27,9 +28,14 @@ def _uid(value):
     return int(value)
 
 
-def _fields(line):
-    _ensure(len(line) <= 80 and b"," not in line and b"\t" not in line, "expected ten-column fixed fields")
-    return [line[i:i+10].strip(b" ") for i in range(0, 80, 10)]
+def _fields(line, width):
+    _ensure(len(line) <= 8 * width and b"," not in line and b"\t" not in line, "expected fixed-width fields")
+    cells = [line[i:i+width] for i in range(0, 8 * width, width)]
+    if width == 20:
+        # A ten-column row can otherwise be mistaken for a single left-aligned long ID.
+        _ensure(all(not cell.strip(b" ") or len(cell) == width and not cell.endswith(b" ") for cell in cells),
+                "expected right-aligned 20-column fields")
+    return [cell.strip(b" ") for cell in cells]
 
 
 def _zero(value):
@@ -68,7 +74,8 @@ def read_sets(path: Path, expected_sha256: str):
     _ensure(stat.S_ISREG(info.st_mode) and 0 < info.st_size <= LIMIT, "expected a regular file up to 32 MiB")
     token = hashlib.sha256()
     size = total = 0
-    first = ended = title = False
+    width = None
+    ended = title = False
     kind = key = None
     groups = {}
     with path.open("rb") as stream:
@@ -84,9 +91,9 @@ def read_sets(path: Path, expected_sha256: str):
             if not line.strip() or line.lstrip().startswith(b"$"):
                 continue
             _ensure(not ended, "unexpected data after END")
-            if not first:
-                _ensure(line.upper() == b"*KEYWORD", "expected a standard short-format deck")
-                first = True
+            if width is None:
+                width = WIDTHS.get(line.upper())
+                _ensure(width, "unsupported keyword field width")
                 continue
             if line.lstrip().startswith(b"*"):
                 _ensure(line.startswith(b"*"), "indented keyword")
@@ -108,7 +115,7 @@ def read_sets(path: Path, expected_sha256: str):
                 _ensure(not re.fullmatch(rb"[0-9 .+-]+", line), "ambiguous numeric set title")
                 title = False
                 continue
-            cells = _fields(line)
+            cells = _fields(line, width)
             if not key:
                 key = _header(kind, cells)
                 _ensure(key not in groups and len(groups) < MAX_SETS, "duplicate set or too many sets")
@@ -118,7 +125,7 @@ def read_sets(path: Path, expected_sha256: str):
                 total += len(members)
                 _ensure(total <= MAX_ROWS, "too many set members")
                 groups[key].extend(members)
-    _ensure(ended and first, "incomplete keyword deck")
+    _ensure(ended and width, "incomplete keyword deck")
     _ensure(size == info.st_size and token.hexdigest() == expected_sha256, "file identity changed")
     for (family, _), members in groups.items():
         distinct = {frozenset(m) for m in members} if family == "segment" else set(members)
