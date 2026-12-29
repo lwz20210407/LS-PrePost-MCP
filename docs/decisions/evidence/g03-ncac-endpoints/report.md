@@ -35,3 +35,7 @@
 在提交 `ac0032ef` 上对 Econoline、Silverado 和 Yaris 的原始关键字文件执行两种 MCP 入口的端点查询。[本轮记录](boundary-scope.json)核对了六次查询的筛选结果、属性缺项和归属。Econoline 中有 376 个编号同时属于部件和刚体，其中一个在请求范围内。
 
 Silverado 的 compact 请求中途停止，未取得结果。保留当时的请求摘要和已完成的三个作业，确认源码和输入一致后，仅补跑剩余三个作业。六个新回执与[上轮](card-scope.json)的结果相同，均仍缺少部分属性。未启动原生程序或求解器。
+
+## 引用校验复验
+
+提交 `b4574709761d16d133ba3e86a6c622023f97fef5` 上重查 Econoline、Silverado 和 Yaris。每个模型分别通过 full 和 compact 提交端点查询，核对输入、参数、返回行和作业清单。6 次查询均完整返回，继续保留各模型的 partial 和属性缺失标记。见[本轮回执](reference-validation.json)和[上轮含中断的记录](boundary-scope.json)。未启动原生程序或求解器。

@@ -50,7 +50,9 @@ def test_original_omission_and_driver_failure_remain_explicit():
     _sources(ARGUMENT["context"]["git_head"], ARGUMENT["modules_sha256_lf"])
     card = json.loads(FILE.with_name("card-scope.json").read_bytes())
     _sources(card["context"]["git_head"], card["modules_sha256_lf"])
-    current = json.loads(FILE.with_name("boundary-scope.json").read_bytes())
+    boundary = json.loads(FILE.with_name("boundary-scope.json").read_bytes())
+    _sources(boundary["context"]["git_head"], boundary["modules_sha256_lf"])
+    current = json.loads(FILE.with_name("reference-validation.json").read_bytes())
     _sources(current["context"]["git_head"], current["modules_sha256_lf"])
     for name, token in current["modules_sha256_lf"].items():
         assert digest(ROOT / name) == token
@@ -344,6 +346,36 @@ def test_boundary_edits_preserve_endpoint_ownership_across_the_interrupted_host_
         "src/ls_prepost_mcp/domain/model/references.py"
     ]
     _verify_rows(current, previous_run, [DATA, SCOPE, CURRENT, LATEST, REFERENCE, ARGUMENT, previous_run])
+
+
+def test_reference_validation_rechecks_every_endpoint_in_both_profiles():
+    path = FILE.with_name("reference-validation.json")
+    older = FILE.with_name("boundary-scope.json")
+    cards = json.loads(FILE.with_name("card-scope.json").read_bytes())
+    previous_run = json.loads(older.read_bytes())
+    assert digest(path) == "12a1d93b086c77353f90d78b464188312491e4ca434a6e291c44667a0e615d6b"
+    current = json.loads(path.read_bytes())
+    assert current["previous_sha256_lf"] == digest(older)
+    assert current["task"] == "G03" and current["schema"] == 9
+    assert current["read_only"] and current["native_executed"] is current["solver_executed"] is False
+    context = current["context"]
+    assert context["git_head"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert context["git_tree"] == "a65b482710788d1c2250d84d62d5384235b52ff0"
+    assert context["source_snapshot_sha256"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
+    assert not context["dirty"] and context["files"] == 1349
+    assert context["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
+    audit = current["verification"]
+    assert audit["host_runs"] == 6 and audit["prior_jobs"] == 66 and audit["driver_failures"] == 0
+    keys = ("audit_sha256", "log_sha256")
+    assert all(re.fullmatch("[0-9a-f]{64}", audit[key]) for key in keys)
+    assert len({audit[key] for key in keys}) == len(keys)
+    previous = previous_run["modules_sha256_lf"]
+    modules = current["modules_sha256_lf"]
+    assert modules.keys() == previous.keys()
+    assert [k for k in modules if modules[k] != previous[k]] == audit["changed_sources"] == [
+        "src/ls_prepost_mcp/domain/model/references.py"
+    ]
+    _verify_rows(current, previous_run, [DATA, SCOPE, CURRENT, LATEST, REFERENCE, ARGUMENT, cards, previous_run])
 
 
 def _verify_rows(current, prior_scope, previous):
