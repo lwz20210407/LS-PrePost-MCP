@@ -10,6 +10,7 @@ from types import SimpleNamespace
 from uuid import UUID
 
 import pytest
+from recording_replay_identity import compare_generation
 
 from ls_prepost_mcp.automation.recipes import load_recipe, validate_parameters
 from ls_prepost_mcp.config import Settings
@@ -70,8 +71,7 @@ def test_rebuild_same_conversion_and_replay_both_rendered_commands(tmp_path, mon
     data = result["data"]
     assert data["executed"] is False and data["review_sha256"] == DATA["review_sha256"]
     assert data["removed_view_lines"] == [1, 2] and data["unverified_lines"] == [7]
-    files = {Path(row["path"]).name: sha(Path(row["path"]).read_bytes()) for row in result["artifacts"]}
-    assert len(files) == 5 and files == DATA["artifacts"]
+    compare_generation(result, DATA["artifacts"])
     spec, template, _, _ = load_recipe(data["recipe"], review_sha256=DATA["review_sha256"])
     assert template.count("{{reference}}") == 2 and template.count("{{target}}") == 1
     for trial in DATA["trials"]:

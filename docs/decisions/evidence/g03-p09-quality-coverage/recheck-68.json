@@ -1,0 +1,936 @@
+{
+  "schema_version": 11,
+  "task_ids": [
+    "G03",
+    "P09"
+  ],
+  "status": "partial",
+  "verification_level": "L1",
+  "native_executed": false,
+  "solver_executed": false,
+  "actual_git_revision": "ee5d35c810e1eec60c47a9795940f082dfe33741",
+  "source_tree": "887b47436ef1bd6127a2e9150dc469e8d9575bd4",
+  "source_snapshot_sha256": "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1",
+  "source_file_count": 1333,
+  "source_before_after_equal": true,
+  "working_tree_dirty": false,
+  "source_measurement": "Before and after each independent pytest process",
+  "previous": {
+    "path": "docs/decisions/evidence/g03-p09-quality-coverage/recheck-62.json",
+    "actual_git_revision": "426616d8770b2c9db0ccd2f9e13104891230b436",
+    "evidence_sha256_lf": "9cd7e3d5de25b85b475d82e19b5d3e6f717f6e400f030dbf026050bdd8ab9c29",
+    "report_sha256_lf": "73f5fc37476ee53c7c70102e3f9ca28d9e46e3e66d94eaba5561ba642ffc1e4d"
+  },
+  "product_and_test_source_identity": [
+    {
+      "path": "src/ls_prepost_mcp/domain/model/geometry.py",
+      "git_blob_id": "69a87492af1c7fb5945fdb7f7325693d2f70ba06",
+      "captured_worktree_raw_sha256": "100867020ebad2bf2dad42bd037d7f1d8950301571bf51a1e4519c57fa136b4a",
+      "sha256_lf": "9cb5e4bdac3fb3a47741a867c13e638c371db5dffc2201d0af9e9950f901af20"
+    },
+    {
+      "path": "src/ls_prepost_mcp/domain/model/selectors.py",
+      "git_blob_id": "d81982c6fff4853bc8a2e6121d1f2f418d6d0f0f",
+      "captured_worktree_raw_sha256": "f1c8bfdc7295e70c64996d7dd1b948a0eb0dea02de9e3574893ce13e383ac838",
+      "sha256_lf": "d5c29027bde59c3fd6ed299d9f8117149cdcf5f463f4b2de5a073d1bd5cce8c3"
+    },
+    {
+      "path": "src/ls_prepost_mcp/domain/model/quality.py",
+      "git_blob_id": "3c390ffab88494e9b6dc48288b8057dfac081521",
+      "captured_worktree_raw_sha256": "d448caa6688abfc2ab0b0a0dc6126203bbadea5828c8c8dcfddb3b2ac6450cd6",
+      "sha256_lf": "d113924c7aa56df6595c6d7d6059c53b69d0958ab4fe48279888cef038f9bd43"
+    },
+    {
+      "path": "src/ls_prepost_mcp/domain/model/operations.py",
+      "git_blob_id": "32e1b384b6173386e23668ad46e336749497011e",
+      "captured_worktree_raw_sha256": "dd3b26338b359d517682480f0c273043a6fb5916aa4774fe6797db33261870ca",
+      "sha256_lf": "d1567e25c370920c2356767f503ae554608af04e35242cd8bc2b20b589b7f9b0"
+    },
+    {
+      "path": "tests/test_selector_triangle_center.py",
+      "git_blob_id": "e04f76365eaafb7a1c2f013d6b978c4ecd270689",
+      "captured_worktree_raw_sha256": "fa93cdba0a7f89db506b975a3981e889e8d237a32be6c957c589e76529f7e5a4",
+      "sha256_lf": "2b554c380675dd4a450796d02bd5168101ac1a0ca37ae9e2bacf1d19554eb29c"
+    },
+    {
+      "path": "tests/test_beam_quality_contract.py",
+      "git_blob_id": "c6e157058b43d586d6c87e20ba18f339c69cc309",
+      "captured_worktree_raw_sha256": "b9e646bc06702f909d84cbab4039edcf38a5f42367b11e56439dd4f53379031b",
+      "sha256_lf": "520cf3b9c901af5fff7d6f2188c45d72d33b6a35459cb62eaf79111419ac963c"
+    }
+  ],
+  "report": "docs/decisions/evidence/g03-p09-quality-coverage/recheck-68.md",
+  "report_sha256_lf": "5cd680cd4cb52612be2fc107fa5064fac5934d8d2b05d36245002777a202f8ec",
+  "test_modules_sha256_lf": {
+    "tests/test_selector_triangle_center.py": "2b554c380675dd4a450796d02bd5168101ac1a0ca37ae9e2bacf1d19554eb29c",
+    "tests/test_selector_identity_exact.py": "fe0b490063179e4cde5c5cf1bb377affe8f7b4c5bdb08fbd1d070d50429d54d8",
+    "tests/test_beam_quality_contract.py": "520cf3b9c901af5fff7d6f2188c45d72d33b6a35459cb62eaf79111419ac963c",
+    "tests/test_keyword_engine_geometry.py": "bc5624a7f727fd266107f8e691d2e788aa7d48feebcd0237ba87dd130200e858",
+    "tests/test_keyword_engine_quality.py": "a149591f38fd67b94a300caf9db64255f04dfb63a0048ef3bc00e7ca900aecf1",
+    "tests/test_keyword_engine_selectors.py": "d6effd7ecc673a67dcb6a212326c50945785730cddda24793a6b5ac5fdbede97",
+    "tests/test_mesh_selector_scope.py": "9cec59292e87fdaaad2a1f24127c7e3dd00bda1d7735d9911c45401de4e74435",
+    "tests/test_keyword_engine_operations.py": "403a0088f6d3dae4867e629812bcd914e9737deed091c2f60a9f244e0bb9ed8c"
+  },
+  "historical_individual_tests_available": true,
+  "driver_sha256": "60c3387fb58b1077f3f8b18c88fca8d4e7f101279348ffb179519717d0106b76",
+  "capture_script_sha256": "8668a423366efa368d3667c40fc5a38a55944f2a2f561b8d648714c8c067844a",
+  "focused": {
+    "passed": 110,
+    "skipped": 0,
+    "junit_sha256": "fe36a6ec1fcadd3cc8527eafaf84662f8fcd2e7953fa6d69256f1b964ad08d9d",
+    "log_sha256": "c95f1296756d5246baf0788459aac6c83a100116dea9ab1eacb4a9aeebb7c51a",
+    "observations_sha256": "05fbaa8738591449af8fe1eff365463d89e6c7146c454c86c1d891d7e649cc60",
+    "driver_sha256": "60c3387fb58b1077f3f8b18c88fca8d4e7f101279348ffb179519717d0106b76",
+    "cases": [
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_predicates_use_three_corners_without_mutation[box-repeat]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_predicates_use_three_corners_without_mutation[box-zero]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_predicates_use_three_corners_without_mutation[box-blank]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_predicates_use_three_corners_without_mutation[sphere-repeat]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_predicates_use_three_corners_without_mutation[sphere-zero]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_predicates_use_three_corners_without_mutation[sphere-blank]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_predicates_use_three_corners_without_mutation[plane-repeat]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_predicates_use_three_corners_without_mutation[plane-zero]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_predicates_use_three_corners_without_mutation[plane-blank]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_quad_spatial_predicates_keep_four_corner_mean[box]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_quad_spatial_predicates_keep_four_corner_mean[sphere]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_quad_spatial_predicates_keep_four_corner_mean[plane]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_legacy_triangle_box_matches_selector_without_mutation[repeat]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_legacy_triangle_box_matches_selector_without_mutation[zero]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_legacy_triangle_box_matches_selector_without_mutation[blank]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_legacy_quad_box_and_element_order_remain_unchanged",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_identity_and_part_predicates_do_not_require_node_zero[repeat]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_identity_and_part_predicates_do_not_require_node_zero[zero]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_identity_and_part_predicates_do_not_require_node_zero[blank]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_normalization_does_not_hide_missing_real_nodes[99]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_normalization_does_not_hide_missing_real_nodes[0]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_normalization_does_not_hide_missing_real_nodes[None]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_spatial_selector_contract_does_not_require_keyword_sdk_metadata",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_identity_exact",
+        "name": "test_selector_rejects_bool_in_every_identity_predicate[predicate0]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_identity_exact",
+        "name": "test_selector_rejects_bool_in_every_identity_predicate[predicate1]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_identity_exact",
+        "name": "test_selector_rejects_bool_in_every_identity_predicate[predicate2]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_identity_exact",
+        "name": "test_selector_rejects_bool_in_every_identity_predicate[predicate3]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_identity_exact",
+        "name": "test_selector_rejects_bool_in_every_identity_predicate[predicate4]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_identity_exact",
+        "name": "test_selector_rejects_boolean_state_identity",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_identity_exact",
+        "name": "test_legacy_exact_integer_structures_still_normalize_without_mutating_input[values0]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_identity_exact",
+        "name": "test_legacy_exact_integer_structures_still_normalize_without_mutating_input[values1]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_identity_exact",
+        "name": "test_legacy_exact_integer_structures_still_normalize_without_mutating_input[values2]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_plain_beam_reports_endpoint_length_user_id_and_limited_scope_readonly",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_zero_length_beam_is_an_objective_defect_with_original_eid",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_missing_endpoint_uses_quality_undefined_node_error_not_a_zero_measurement",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_public_check_keeps_endpoint_length_in_quality_without_changing_reference_check",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_special_or_implicit_section_forms_report_geometric_zero_without_solver_invalid_error[6]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_special_or_implicit_section_forms_report_geometric_zero_without_solver_invalid_error[7]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_special_or_implicit_section_forms_report_geometric_zero_without_solver_invalid_error[8]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_special_or_implicit_section_forms_report_geometric_zero_without_solver_invalid_error[9]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_special_or_implicit_section_forms_report_geometric_zero_without_solver_invalid_error[]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_special_or_implicit_section_forms_report_geometric_zero_without_solver_invalid_error[99]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_nonfinite_or_unrepresentable_length_is_not_reported_as_clean_zero[coordinates0]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_nonfinite_or_unrepresentable_length_is_not_reported_as_clean_zero[coordinates1]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_nonfinite_or_unrepresentable_length_is_not_reported_as_clean_zero[coordinates2]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_representable_lengths_use_stable_norm_without_underflow_or_square_overflow[1e-300]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_representable_lengths_use_stable_norm_without_underflow_or_square_overflow[1e+308]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_duplicate_endpoint_or_element_id_does_not_choose_an_arbitrary_definition[node]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_duplicate_endpoint_or_element_id_does_not_choose_an_arbitrary_definition[beam]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_unread_node_block_suppresses_an_unproven_missing_endpoint_defect",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_explicit_length_threshold_only_grades_when_given_and_does_not_make_an_objective_error",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_invalid_length_threshold_rejects_instead_of_coercing_a_flag[True]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_invalid_length_threshold_rejects_instead_of_coercing_a_flag[nan]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_invalid_length_threshold_rejects_instead_of_coercing_a_flag[inf]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_tshell_is_not_accidentally_marked_covered_when_basic_beams_are_added",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_missing_optional_sdk_is_honestly_unread_not_a_zero_beam_result",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_geometry",
+        "name": "test_two_hexes_exterior_and_direction",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_geometry",
+        "name": "test_tetrahedron_and_pentahedron",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_geometry",
+        "name": "test_node_and_element_selection",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_geometry",
+        "name": "test_create_sets_through_edit_deck",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_geometry",
+        "name": "test_segment_normal_check_flags_inward_faces",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_quality",
+        "name": "test_unit_cube_and_inverted_hexahedron",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_quality",
+        "name": "test_tetrahedron_volume_sign",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_quality",
+        "name": "test_shell_metrics_and_thresholds",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_quality",
+        "name": "test_coincident_nodes_across_grid_borders",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_quality",
+        "name": "test_check_deck_reports_objective_errors",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_quality",
+        "name": "test_shell_thickness_rows_and_quality",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_quality",
+        "name": "test_unread_element_variants_are_reported",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_quality",
+        "name": "test_parameter_depending_on_failed_definition_says_so",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_quality",
+        "name": "test_check_deck_detects_six_injected_error_kinds",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_quality",
+        "name": "test_check_deck_survives_unreadable_node_block",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_quality",
+        "name": "test_missing_nodes_are_not_graded_when_a_node_block_is_unread",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_quality",
+        "name": "test_duplicate_element_ids_keep_their_ids",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_quality",
+        "name": "test_cese_parts_and_unverified_references",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_quality",
+        "name": "test_coincident_nodes_is_exact",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_selectors",
+        "name": "test_basic_predicates",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_selectors",
+        "name": "test_planes_sets_surface_and_boolean",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_selectors",
+        "name": "test_refusals[selector0-not defined]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_selectors",
+        "name": "test_refusals[selector1-not defined]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_selectors",
+        "name": "test_refusals[selector2-not a keyword-deck entity]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_selectors",
+        "name": "test_refusals[selector3-reference]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_selectors",
+        "name": "test_refusals[selector4-feature angle]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_selectors",
+        "name": "test_selectors_inside_edit_deck",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_merge_selector_preserves_unselected_values_and_rewrites_selected_references",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_normals_selector_preserves_unselected_values_and_orients_selected_patch",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_legacy_selection_modes_and_omitted_global_are_preserved[ids-merge_duplicate_nodes]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_legacy_selection_modes_and_omitted_global_are_preserved[ids-unify_shell_normals]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_legacy_selection_modes_and_omitted_global_are_preserved[select-merge_duplicate_nodes]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_legacy_selection_modes_and_omitted_global_are_preserved[select-unify_shell_normals]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_legacy_selection_modes_and_omitted_global_are_preserved[global-merge_duplicate_nodes]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_legacy_selection_modes_and_omitted_global_are_preserved[global-unify_shell_normals]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_explicit_empty_selector_never_becomes_global[merge_duplicate_nodes-node]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_explicit_empty_selector_never_becomes_global[unify_shell_normals-shell]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_invalid_selector_uses_shared_g03_validation_without_editing[False-merge_duplicate_nodes-node]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_invalid_selector_uses_shared_g03_validation_without_editing[False-unify_shell_normals-shell]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_invalid_selector_uses_shared_g03_validation_without_editing[None-merge_duplicate_nodes-node]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_invalid_selector_uses_shared_g03_validation_without_editing[None-unify_shell_normals-shell]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_invalid_selector_uses_shared_g03_validation_without_editing[unknown-merge_duplicate_nodes-node]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_invalid_selector_uses_shared_g03_validation_without_editing[unknown-unify_shell_normals-shell]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_invalid_selector_uses_shared_g03_validation_without_editing[bad3-merge_duplicate_nodes-node]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_invalid_selector_uses_shared_g03_validation_without_editing[bad3-unify_shell_normals-shell]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_selector_entity_mismatch_refuses_in_shared_ids[merge_duplicate_nodes-shell]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_mesh_selector_scope",
+        "name": "test_selector_entity_mismatch_refuses_in_shared_ids[unify_shell_normals-node]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_operations",
+        "name": "test_inspect_deck_overview",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_operations",
+        "name": "test_read_fields_resolves_parameters",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_operations",
+        "name": "test_dry_run_writes_nothing",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_operations",
+        "name": "test_batch_saved_to_new_directory",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_operations",
+        "name": "test_failing_edit_aborts_whole_batch",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_operations",
+        "name": "test_new_dangling_reference_blocks_saving",
+        "passed": true
+      },
+      {
+        "module": "tests.test_keyword_engine_operations",
+        "name": "test_delete_of_referenced_material_fails",
+        "passed": true
+      }
+    ]
+  },
+  "sdk_absence": {
+    "passed": 11,
+    "skipped": 45,
+    "junit_sha256": "217b0a68613464f1d2687a54081dbed8ed82cba78d6fb2abdadc0544f7412a69",
+    "log_sha256": "cd693fa8a5a44df9e15ded4117d84be851d787b69e19cbd05c0097a4217ac471",
+    "observations_sha256": "edab2361932bc32811f715e8583635757253fc33e7036ee1ff0a045529ae7d03",
+    "driver_sha256": "60c3387fb58b1077f3f8b18c88fca8d4e7f101279348ffb179519717d0106b76",
+    "cases": [
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_predicates_use_three_corners_without_mutation[box-repeat]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_predicates_use_three_corners_without_mutation[box-zero]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_predicates_use_three_corners_without_mutation[box-blank]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_predicates_use_three_corners_without_mutation[sphere-repeat]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_predicates_use_three_corners_without_mutation[sphere-zero]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_predicates_use_three_corners_without_mutation[sphere-blank]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_predicates_use_three_corners_without_mutation[plane-repeat]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_predicates_use_three_corners_without_mutation[plane-zero]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_predicates_use_three_corners_without_mutation[plane-blank]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_quad_spatial_predicates_keep_four_corner_mean[box]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_quad_spatial_predicates_keep_four_corner_mean[sphere]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_quad_spatial_predicates_keep_four_corner_mean[plane]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_legacy_triangle_box_matches_selector_without_mutation[repeat]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_legacy_triangle_box_matches_selector_without_mutation[zero]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_legacy_triangle_box_matches_selector_without_mutation[blank]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_legacy_quad_box_and_element_order_remain_unchanged",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_identity_and_part_predicates_do_not_require_node_zero[repeat]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_identity_and_part_predicates_do_not_require_node_zero[zero]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_identity_and_part_predicates_do_not_require_node_zero[blank]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_normalization_does_not_hide_missing_real_nodes[99]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_normalization_does_not_hide_missing_real_nodes[0]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_triangle_normalization_does_not_hide_missing_real_nodes[None]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_selector_triangle_center",
+        "name": "test_spatial_selector_contract_does_not_require_keyword_sdk_metadata",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_identity_exact",
+        "name": "test_selector_rejects_bool_in_every_identity_predicate[predicate0]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_identity_exact",
+        "name": "test_selector_rejects_bool_in_every_identity_predicate[predicate1]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_identity_exact",
+        "name": "test_selector_rejects_bool_in_every_identity_predicate[predicate2]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_identity_exact",
+        "name": "test_selector_rejects_bool_in_every_identity_predicate[predicate3]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_identity_exact",
+        "name": "test_selector_rejects_bool_in_every_identity_predicate[predicate4]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_identity_exact",
+        "name": "test_selector_rejects_boolean_state_identity",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_identity_exact",
+        "name": "test_legacy_exact_integer_structures_still_normalize_without_mutating_input[values0]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_identity_exact",
+        "name": "test_legacy_exact_integer_structures_still_normalize_without_mutating_input[values1]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_selector_identity_exact",
+        "name": "test_legacy_exact_integer_structures_still_normalize_without_mutating_input[values2]",
+        "passed": true
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_plain_beam_reports_endpoint_length_user_id_and_limited_scope_readonly",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_zero_length_beam_is_an_objective_defect_with_original_eid",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_missing_endpoint_uses_quality_undefined_node_error_not_a_zero_measurement",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_public_check_keeps_endpoint_length_in_quality_without_changing_reference_check",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_special_or_implicit_section_forms_report_geometric_zero_without_solver_invalid_error[6]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_special_or_implicit_section_forms_report_geometric_zero_without_solver_invalid_error[7]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_special_or_implicit_section_forms_report_geometric_zero_without_solver_invalid_error[8]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_special_or_implicit_section_forms_report_geometric_zero_without_solver_invalid_error[9]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_special_or_implicit_section_forms_report_geometric_zero_without_solver_invalid_error[]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_special_or_implicit_section_forms_report_geometric_zero_without_solver_invalid_error[99]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_nonfinite_or_unrepresentable_length_is_not_reported_as_clean_zero[coordinates0]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_nonfinite_or_unrepresentable_length_is_not_reported_as_clean_zero[coordinates1]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_nonfinite_or_unrepresentable_length_is_not_reported_as_clean_zero[coordinates2]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_representable_lengths_use_stable_norm_without_underflow_or_square_overflow[1e-300]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_representable_lengths_use_stable_norm_without_underflow_or_square_overflow[1e+308]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_duplicate_endpoint_or_element_id_does_not_choose_an_arbitrary_definition[node]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_duplicate_endpoint_or_element_id_does_not_choose_an_arbitrary_definition[beam]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_unread_node_block_suppresses_an_unproven_missing_endpoint_defect",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_explicit_length_threshold_only_grades_when_given_and_does_not_make_an_objective_error",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_invalid_length_threshold_rejects_instead_of_coercing_a_flag[True]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_invalid_length_threshold_rejects_instead_of_coercing_a_flag[nan]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_invalid_length_threshold_rejects_instead_of_coercing_a_flag[inf]",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_tshell_is_not_accidentally_marked_covered_when_basic_beams_are_added",
+        "passed": false
+      },
+      {
+        "module": "tests.test_beam_quality_contract",
+        "name": "test_missing_optional_sdk_is_honestly_unread_not_a_zero_beam_result",
+        "passed": true
+      }
+    ],
+    "complete_minimal_environment": false,
+    "observation": {
+      "simulated_optional_sdk_absence": true,
+      "complete_minimal_environment": false,
+      "loaded_ansys_dyna_core_modules": [],
+      "blocked_import_count": 45,
+      "native_executed": false,
+      "exit_code": 0
+    }
+  }
+}

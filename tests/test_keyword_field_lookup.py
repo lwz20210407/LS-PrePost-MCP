@@ -59,7 +59,7 @@ def test_alias_filters_before_limit_and_retains_attributed_verification(tmp_path
         solver_status=dict(evidence="verified", attribution="test provider", detail="Card check only")),
         record(name="distractor", help="old_name")])
     row = keyword_fields("SYNTH_COMPONENT", "OLD_NAME", limit=1)[0]
-    assert row["keyword_field"]["field"] == "renamed" and row["evidence_level"] == "native_verified"
+    assert row["keyword_field"]["field"] == "renamed" and row["evidence_level"] == "documented"
     assert row["verification_attribution"] == "test provider"
     assert "not verification of every field" in row["evidence_scope"]
 

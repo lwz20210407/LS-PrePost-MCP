@@ -133,7 +133,33 @@ def test_typed_predicates_are_bound_to_the_checked_shell_implementation():
     assert {k for k in changed if changed[k] != current["sources"][k]} == {
         "src/ls_prepost_mcp/domain/model/geometry.py", "src/ls_prepost_mcp/model_target_tools.py",
     }
-    for name, token in current["sources"].items():
+    path = PID.parent / "g03-scope-edit/direct.json"
+    assert digest(path) == "fbe3da8842e3853f2ae27a62284bc93d95c6cb8bdb96fe825f20878a7b6760d6"
+    repeat = json.loads(path.read_bytes())
+    assert repeat.keys() == current.keys()
+    assert {k for k in repeat if repeat[k] != current[k]} == {"source_file_count", "tree", "measured_source", "rows"}
+    assert repeat["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4" and repeat["source_file_count"] == 1333
+    assert repeat["measured_source"] == dict(
+        current["measured_source"], actual_git_head="ee5d35c810e1eec60c47a9795940f082dfe33741",
+        source_snapshot_sha256="ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1",
+    )
+    latest_path = PID.parent / "g03-set-validation-edit/direct.json"
+    assert digest(latest_path) == "c920bab6278062839ff6879fe63d737f4b22fa860d0cadb58f205101184a9752"
+    latest = json.loads(latest_path.read_bytes())
+    assert latest.keys() == repeat.keys()
+    assert {k for k in latest if latest[k] != repeat[k]} == {
+        "source_file_count", "tree", "measured_source", "sources", "rows",
+    }
+    assert latest["tree"] == "a65b482710788d1c2250d84d62d5384235b52ff0" and latest["source_file_count"] == 1349
+    assert latest["measured_source"] == dict(
+        repeat["measured_source"], actual_git_head="b4574709761d16d133ba3e86a6c622023f97fef5",
+        source_snapshot_sha256="bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496",
+    )
+    assert latest["sources"].keys() == repeat["sources"].keys()
+    assert {k for k in latest["sources"] if latest["sources"][k] != repeat["sources"][k]} == {
+        "src/ls_prepost_mcp/domain/model/geometry.py",
+    }
+    for name, token in latest["sources"].items():
         assert digest(ROOT / name) == token
 
 
@@ -176,6 +202,16 @@ def test_each_typed_call_reproduces_prior_and_same_source_plans_without_injected
     for key, row in fresh.items():
         assert row == dict(latest[key], job=row["job"], receipt_sha256=row["receipt_sha256"])
     assert len(old_ids | {row["job"] for row in fresh.values()}) == 396
+    old_ids.update(row["job"] for row in fresh.values())
+    repeat = _check_direct(PID.parent / "g03-scope-edit", check_paired, check_pairs)
+    for key, row in repeat.items():
+        assert row == dict(fresh[key], job=row["job"], receipt_sha256=row["receipt_sha256"])
+    assert len(old_ids | {row["job"] for row in repeat.values()}) == 432
+    old_ids.update(row["job"] for row in repeat.values())
+    latest = _check_direct(PID.parent / "g03-set-validation-edit", check_paired, check_pairs)
+    for key, row in latest.items():
+        assert row == dict(repeat[key], job=row["job"], receipt_sha256=row["receipt_sha256"])
+    assert len(old_ids | {row["job"] for row in latest.values()}) == 468
 
 
 def _check_direct(folder, older, latest):

@@ -1,5 +1,6 @@
 """Q01/Q12 rejection cases for the original/copy boundary and printed-time pairing."""
 
+import csv
 import hashlib
 import struct
 
@@ -8,6 +9,9 @@ import pytest
 
 from examples.workflows import hemi_draw_energy as energy
 from examples.workflows import hemi_draw_source as raw
+from ls_prepost_mcp.config import Settings
+from ls_prepost_mcp.core.contracts import JobResult
+from ls_prepost_mcp.service import Service
 
 
 def tiny_family(tmp_path, monkeypatch):
@@ -106,3 +110,44 @@ def test_glstat_guard_does_not_substitute_an_energy_ratio_for_an_energy():
 def test_workpiece_mises_matches_normal_and_pure_shear_states():
     stress = np.array([[4., 4., 4., 0., 0., 0.], [0., -7., 0., 0., 0., 0.], [0., 0., 0., 5., 0., 0.]])
     np.testing.assert_allclose(raw.mises(stress), [0., 7., 5 * np.sqrt(3)], rtol=1e-14, atol=0)
+
+
+def test_hemi_draw_checks_defined_and_blank_sliding_ratio_cells(tmp_path, monkeypatch):
+    source = tmp_path / "hemi_draw.glstat"
+    lines = []
+    for t in range(121):
+        values = dict(time=t, kinetic_energy=2, internal_energy=3 if t else 0,
+                      total_energy=6 if t else 2, sliding_energy=-1.5)
+        for label, key in energy.LABELS.items():
+            suffix = " wall# 1" if key == "stonewall_energy" else ""
+            lines.append(f" {label} .......  {values.get(key, 0):.5E}{suffix}\n")
+    data = {source.name: "".join(lines).encode("ascii")}
+    source.write_bytes(data[source.name])
+    record = (source.stat().st_size, hashlib.sha256(source.read_bytes()).hexdigest())
+    monkeypatch.setitem(energy.INPUTS, source.name, record)
+    work = tmp_path / "work"
+    client = Service(Settings(work, allowed_roots=(tmp_path,)))
+    job = JobResult.model_validate(client.check_energy(
+        str(source), units="as_stored", time_units="as_stored", input_format="ascii", include_parts=False,
+    ))
+    arrays = plot(*range(0, 128, 4))
+    arrays["global_internal_energy"][0] = 0
+    arrays["global_total_energy"][0] = 2
+    observed = energy.verify_energy(job, work, data, arrays)
+    assert observed["ratios"]["max_sliding_energy_ratio"] == .5
+
+    # Corrupt a single row after the artifact check to exercise the independent comparison.
+    files = energy.artifact_paths(job, work, {"energy_balance.csv": "csv", "summary.json": "json"})
+    monkeypatch.setattr(energy, "artifact_paths", lambda *_: files)
+    path = files["energy_balance.csv"]
+    with path.open(encoding="utf8", newline="") as stream:
+        header, *rows = csv.reader(stream)
+    column = header.index("sliding_ratio")
+    for index, value, message in [(0, "0", "Undefined energy ratio"), (1, "0", "differs from the source")]:
+        previous = rows[index][column]
+        rows[index][column] = value
+        with path.open("w", encoding="utf8", newline="") as stream:
+            csv.writer(stream).writerows([header, *rows])
+        with pytest.raises(ValueError, match=message):
+            energy.verify_energy(job, work, data, arrays)
+        rows[index][column] = previous

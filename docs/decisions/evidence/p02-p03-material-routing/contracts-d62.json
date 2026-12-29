@@ -1,0 +1,998 @@
+{
+  "contracts": {
+    "model:eos-gruneisen": {
+      "additionalProperties": false,
+      "properties": {
+        "eosid": {
+          "description": "Strict integer identity; Boolean, string and float inputs are not coerced",
+          "maximum": 2000000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "params": {
+          "additionalProperties": false,
+          "properties": {
+            "a": {
+              "type": "number"
+            },
+            "c": {
+              "type": "number"
+            },
+            "e0": {
+              "type": "number"
+            },
+            "gamao": {
+              "type": "number"
+            },
+            "lcid": {
+              "type": "integer"
+            },
+            "s1": {
+              "type": "number"
+            },
+            "s2": {
+              "type": "number"
+            },
+            "s3": {
+              "type": "number"
+            },
+            "v0": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "c",
+            "s1",
+            "gamao"
+          ],
+          "type": "object"
+        },
+        "title": {
+          "maxLength": 70,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n\\u0000]*$",
+          "type": "string"
+        },
+        "units": {
+          "description": "Caller-declared unit system; no unit inference or conversion",
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "units",
+        "eosid",
+        "params"
+      ],
+      "type": "object"
+    },
+    "model:eos-linear-polynomial": {
+      "additionalProperties": false,
+      "properties": {
+        "eosid": {
+          "description": "Strict integer identity; Boolean, string and float inputs are not coerced",
+          "maximum": 2000000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "params": {
+          "additionalProperties": false,
+          "description": "The existing keyword engine requires at least one non-zero C0..C6; no coefficient is supplied by this registry.",
+          "properties": {
+            "c0": {
+              "type": "number"
+            },
+            "c1": {
+              "type": "number"
+            },
+            "c2": {
+              "type": "number"
+            },
+            "c3": {
+              "type": "number"
+            },
+            "c4": {
+              "type": "number"
+            },
+            "c5": {
+              "type": "number"
+            },
+            "c6": {
+              "type": "number"
+            },
+            "e0": {
+              "type": "number"
+            },
+            "v0": {
+              "type": "number"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        "title": {
+          "maxLength": 70,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n\\u0000]*$",
+          "type": "string"
+        },
+        "units": {
+          "description": "Caller-declared unit system; no unit inference or conversion",
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "units",
+        "eosid",
+        "params"
+      ],
+      "type": "object"
+    },
+    "model:johnson-cook-solid-part": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "not": {
+              "required": [
+                "part_title"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "part_action": {
+                "const": "add"
+              }
+            },
+            "required": [
+              "part_action"
+            ]
+          },
+          "then": {
+            "required": [
+              "part_title"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "eos": {
+          "additionalProperties": false,
+          "properties": {
+            "a": {
+              "type": "number"
+            },
+            "c": {
+              "type": "number"
+            },
+            "e0": {
+              "type": "number"
+            },
+            "gamao": {
+              "type": "number"
+            },
+            "lcid": {
+              "type": "integer"
+            },
+            "s1": {
+              "type": "number"
+            },
+            "s2": {
+              "type": "number"
+            },
+            "s3": {
+              "type": "number"
+            },
+            "v0": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "c",
+            "s1",
+            "gamao"
+          ],
+          "type": "object"
+        },
+        "eosid": {
+          "description": "Strict integer identity; Boolean, string and float inputs are not coerced",
+          "maximum": 2000000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "material": {
+          "additionalProperties": false,
+          "properties": {
+            "a": {
+              "type": "number"
+            },
+            "b": {
+              "type": "number"
+            },
+            "c": {
+              "type": "number"
+            },
+            "c2_p_xnp_d": {
+              "type": "number"
+            },
+            "cp": {
+              "type": "number"
+            },
+            "d1": {
+              "type": "number"
+            },
+            "d2": {
+              "type": "number"
+            },
+            "d3": {
+              "type": "number"
+            },
+            "d4": {
+              "type": "number"
+            },
+            "d5": {
+              "type": "number"
+            },
+            "dtf": {
+              "type": "number"
+            },
+            "e": {
+              "type": "number"
+            },
+            "efmin": {
+              "type": "number"
+            },
+            "eps1": {
+              "type": "number"
+            },
+            "epso": {
+              "type": "number"
+            },
+            "erod": {
+              "type": "number"
+            },
+            "g": {
+              "type": "number"
+            },
+            "it": {
+              "type": "number"
+            },
+            "k": {
+              "type": "number"
+            },
+            "m": {
+              "type": "number"
+            },
+            "n": {
+              "type": "number"
+            },
+            "numint": {
+              "type": "number"
+            },
+            "pc": {
+              "type": "number"
+            },
+            "pr": {
+              "type": "number"
+            },
+            "rateop": {
+              "type": "number"
+            },
+            "ro": {
+              "type": "number"
+            },
+            "spall": {
+              "type": "number"
+            },
+            "tm": {
+              "type": "number"
+            },
+            "tr": {
+              "type": "number"
+            },
+            "vp": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "ro",
+            "g",
+            "a",
+            "b",
+            "n",
+            "c",
+            "m",
+            "tm",
+            "tr",
+            "epso",
+            "cp"
+          ],
+          "type": "object"
+        },
+        "mid": {
+          "description": "Strict integer identity; Boolean, string and float inputs are not coerced",
+          "maximum": 2000000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "part_action": {
+          "enum": [
+            "add",
+            "set"
+          ],
+          "type": "string"
+        },
+        "part_title": {
+          "maxLength": 70,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n\\u0000]*$",
+          "type": "string"
+        },
+        "pid": {
+          "description": "Strict integer identity; Boolean, string and float inputs are not coerced",
+          "maximum": 2000000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "secid": {
+          "description": "Strict integer identity; Boolean, string and float inputs are not coerced",
+          "maximum": 2000000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "section": {
+          "additionalProperties": false,
+          "properties": {
+            "aet": {
+              "type": "integer"
+            },
+            "elform": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "elform"
+          ],
+          "type": "object"
+        },
+        "units": {
+          "description": "Caller-declared unit system; no unit inference or conversion",
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "units",
+        "mid",
+        "eosid",
+        "secid",
+        "pid",
+        "part_action",
+        "material",
+        "eos",
+        "section"
+      ],
+      "type": "object"
+    },
+    "model:mat-001-elastic": {
+      "additionalProperties": false,
+      "properties": {
+        "mid": {
+          "description": "Strict integer identity; Boolean, string and float inputs are not coerced",
+          "maximum": 2000000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "params": {
+          "additionalProperties": false,
+          "properties": {
+            "da": {
+              "type": "number"
+            },
+            "db": {
+              "type": "number"
+            },
+            "e": {
+              "type": "number"
+            },
+            "pr": {
+              "type": "number"
+            },
+            "ro": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "ro",
+            "e",
+            "pr"
+          ],
+          "type": "object"
+        },
+        "title": {
+          "maxLength": 70,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n\\u0000]*$",
+          "type": "string"
+        },
+        "units": {
+          "description": "Caller-declared unit system; no unit inference or conversion",
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "units",
+        "mid",
+        "params"
+      ],
+      "type": "object"
+    },
+    "model:mat-003-plastic-kinematic": {
+      "additionalProperties": false,
+      "properties": {
+        "mid": {
+          "description": "Strict integer identity; Boolean, string and float inputs are not coerced",
+          "maximum": 2000000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "params": {
+          "additionalProperties": false,
+          "properties": {
+            "beta": {
+              "type": "number"
+            },
+            "e": {
+              "type": "number"
+            },
+            "etan": {
+              "type": "number"
+            },
+            "fs": {
+              "type": "number"
+            },
+            "pr": {
+              "type": "number"
+            },
+            "ro": {
+              "type": "number"
+            },
+            "sigy": {
+              "type": "number"
+            },
+            "src": {
+              "type": "number"
+            },
+            "srp": {
+              "type": "number"
+            },
+            "vp": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "ro",
+            "e",
+            "pr",
+            "sigy"
+          ],
+          "type": "object"
+        },
+        "title": {
+          "maxLength": 70,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n\\u0000]*$",
+          "type": "string"
+        },
+        "units": {
+          "description": "Caller-declared unit system; no unit inference or conversion",
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "units",
+        "mid",
+        "params"
+      ],
+      "type": "object"
+    },
+    "model:mat-015-johnson-cook": {
+      "additionalProperties": false,
+      "properties": {
+        "mid": {
+          "description": "Strict integer identity; Boolean, string and float inputs are not coerced",
+          "maximum": 2000000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "params": {
+          "additionalProperties": false,
+          "properties": {
+            "a": {
+              "type": "number"
+            },
+            "b": {
+              "type": "number"
+            },
+            "c": {
+              "type": "number"
+            },
+            "c2_p_xnp_d": {
+              "type": "number"
+            },
+            "cp": {
+              "type": "number"
+            },
+            "d1": {
+              "type": "number"
+            },
+            "d2": {
+              "type": "number"
+            },
+            "d3": {
+              "type": "number"
+            },
+            "d4": {
+              "type": "number"
+            },
+            "d5": {
+              "type": "number"
+            },
+            "dtf": {
+              "type": "number"
+            },
+            "e": {
+              "type": "number"
+            },
+            "efmin": {
+              "type": "number"
+            },
+            "eps1": {
+              "type": "number"
+            },
+            "epso": {
+              "type": "number"
+            },
+            "erod": {
+              "type": "number"
+            },
+            "g": {
+              "type": "number"
+            },
+            "it": {
+              "type": "number"
+            },
+            "k": {
+              "type": "number"
+            },
+            "m": {
+              "type": "number"
+            },
+            "n": {
+              "type": "number"
+            },
+            "numint": {
+              "type": "number"
+            },
+            "pc": {
+              "type": "number"
+            },
+            "pr": {
+              "type": "number"
+            },
+            "rateop": {
+              "type": "number"
+            },
+            "ro": {
+              "type": "number"
+            },
+            "spall": {
+              "type": "number"
+            },
+            "tm": {
+              "type": "number"
+            },
+            "tr": {
+              "type": "number"
+            },
+            "vp": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "ro",
+            "g",
+            "a",
+            "b",
+            "n",
+            "c",
+            "m",
+            "tm",
+            "tr",
+            "epso",
+            "cp"
+          ],
+          "type": "object"
+        },
+        "title": {
+          "maxLength": 70,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n\\u0000]*$",
+          "type": "string"
+        },
+        "units": {
+          "description": "Caller-declared unit system; no unit inference or conversion",
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "units",
+        "mid",
+        "params"
+      ],
+      "type": "object"
+    },
+    "model:mat-020-rigid": {
+      "additionalProperties": false,
+      "properties": {
+        "mid": {
+          "description": "Strict integer identity; Boolean, string and float inputs are not coerced",
+          "maximum": 2000000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "params": {
+          "additionalProperties": false,
+          "properties": {
+            "a2": {
+              "type": "number"
+            },
+            "a3": {
+              "type": "number"
+            },
+            "alias": {
+              "maxLength": 70,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n\\u0000]*$",
+              "type": "string"
+            },
+            "cmo": {
+              "type": "number"
+            },
+            "con1": {
+              "type": "number"
+            },
+            "con2": {
+              "type": "number"
+            },
+            "couple": {
+              "type": "number"
+            },
+            "e": {
+              "type": "number"
+            },
+            "lco_or_a1": {
+              "type": "number"
+            },
+            "m": {
+              "type": "number"
+            },
+            "n": {
+              "type": "number"
+            },
+            "pr": {
+              "type": "number"
+            },
+            "ro": {
+              "type": "number"
+            },
+            "v1": {
+              "type": "number"
+            },
+            "v2": {
+              "type": "number"
+            },
+            "v3": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "ro",
+            "e",
+            "pr"
+          ],
+          "type": "object"
+        },
+        "title": {
+          "maxLength": 70,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n\\u0000]*$",
+          "type": "string"
+        },
+        "units": {
+          "description": "Caller-declared unit system; no unit inference or conversion",
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "units",
+        "mid",
+        "params"
+      ],
+      "type": "object"
+    },
+    "model:mat-024-piecewise-linear-plasticity": {
+      "additionalProperties": false,
+      "properties": {
+        "mid": {
+          "description": "Strict integer identity; Boolean, string and float inputs are not coerced",
+          "maximum": 2000000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "params": {
+          "additionalProperties": false,
+          "description": "The existing keyword engine also requires SIGY or an existing LCSS curve; final reference/semantic checks remain in that engine.",
+          "properties": {
+            "c": {
+              "type": "number"
+            },
+            "e": {
+              "type": "number"
+            },
+            "eps1": {
+              "type": "number"
+            },
+            "eps2": {
+              "type": "number"
+            },
+            "eps3": {
+              "type": "number"
+            },
+            "eps4": {
+              "type": "number"
+            },
+            "eps5": {
+              "type": "number"
+            },
+            "eps6": {
+              "type": "number"
+            },
+            "eps7": {
+              "type": "number"
+            },
+            "eps8": {
+              "type": "number"
+            },
+            "es1": {
+              "type": "number"
+            },
+            "es2": {
+              "type": "number"
+            },
+            "es3": {
+              "type": "number"
+            },
+            "es4": {
+              "type": "number"
+            },
+            "es5": {
+              "type": "number"
+            },
+            "es6": {
+              "type": "number"
+            },
+            "es7": {
+              "type": "number"
+            },
+            "es8": {
+              "type": "number"
+            },
+            "etan": {
+              "type": "number"
+            },
+            "fail": {
+              "type": "number"
+            },
+            "lcsr": {
+              "type": "integer"
+            },
+            "lcss": {
+              "type": "integer"
+            },
+            "p": {
+              "type": "number"
+            },
+            "pr": {
+              "type": "number"
+            },
+            "ro": {
+              "type": "number"
+            },
+            "sigy": {
+              "type": "number"
+            },
+            "tdel": {
+              "type": "number"
+            },
+            "vp": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "ro",
+            "e",
+            "pr"
+          ],
+          "type": "object"
+        },
+        "title": {
+          "maxLength": 70,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n\\u0000]*$",
+          "type": "string"
+        },
+        "units": {
+          "description": "Caller-declared unit system; no unit inference or conversion",
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "units",
+        "mid",
+        "params"
+      ],
+      "type": "object"
+    },
+    "model:mat-098-simplified-johnson-cook": {
+      "additionalProperties": false,
+      "properties": {
+        "mid": {
+          "description": "Strict integer identity; Boolean, string and float inputs are not coerced",
+          "maximum": 2000000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "params": {
+          "additionalProperties": false,
+          "properties": {
+            "a": {
+              "type": "number"
+            },
+            "b": {
+              "type": "number"
+            },
+            "c": {
+              "type": "number"
+            },
+            "e": {
+              "type": "number"
+            },
+            "epso": {
+              "type": "number"
+            },
+            "n": {
+              "type": "number"
+            },
+            "pr": {
+              "type": "number"
+            },
+            "psfail": {
+              "type": "number"
+            },
+            "ro": {
+              "type": "number"
+            },
+            "sigmax": {
+              "type": "number"
+            },
+            "sigsat": {
+              "type": "number"
+            },
+            "vp": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "ro",
+            "e",
+            "pr",
+            "a",
+            "b",
+            "n",
+            "c"
+          ],
+          "type": "object"
+        },
+        "title": {
+          "maxLength": 70,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n\\u0000]*$",
+          "type": "string"
+        },
+        "units": {
+          "description": "Caller-declared unit system; no unit inference or conversion",
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "units",
+        "mid",
+        "params"
+      ],
+      "type": "object"
+    }
+  },
+  "head": "426616d8770b2c9db0ccd2f9e13104891230b436",
+  "provider": {
+    "license": "MIT",
+    "package": "ansys-dyna-core",
+    "private_manual_used": false,
+    "source": "Public FieldSchema via existing keyword_docs provider; field/type facts only",
+    "version": "0.12.1"
+  },
+  "source": {
+    "control_field_contract": {
+      "bytes": 3714,
+      "locator": "repo://src/ls_prepost_mcp/domain/model/controls.py",
+      "sha256": "bdd2af4007dfe7fd4bdf9d3ff331bd311c3686051e4eacc073efb158edb85cfd",
+      "sha256_lf": "96e502ca637f26d2fd328d499cca19ec4c6c4e40c7556117510faa92248bd450"
+    },
+    "definition": {
+      "bytes": 12616,
+      "locator": "repo://src/ls_prepost_mcp/data/model_recipes.json",
+      "sha256": "2bf4282a055ae976f873e5f2f6557e90160a2d528f4beab121020a3ee10a84de",
+      "sha256_lf": "65c4828c4841d6d15d5f260452863e0bca47b6eae2361807600c1c8a771be9d4"
+    },
+    "field_contract": {
+      "bytes": 11344,
+      "locator": "repo://src/ls_prepost_mcp/domain/model/materials.py",
+      "sha256": "477f7b97704e98b6b923c30cc02e85f02c92c989fc02867822cdb0724759a70e",
+      "sha256_lf": "eae393eec839af4736099e2b3e27fa9be856d2283e50e8b789b37d39009dce3e"
+    },
+    "parameter_validation": {
+      "bytes": 30456,
+      "locator": "repo://src/ls_prepost_mcp/automation/recipes.py",
+      "sha256": "3764b99aaee6be0cfc1df3076f1d676cc283fa0a763c3d21752349d3d12afe7d",
+      "sha256_lf": "12cf42f82ce429b3af93316b603b00b95686cedc3d1f074bf360b58919ad5bd2"
+    },
+    "provider": {
+      "bytes": 21815,
+      "locator": "repo://src/ls_prepost_mcp/model_recipes.py",
+      "sha256": "c7d24fc497582c43b300ab0f87c12d514e400543c603590635fd17d357778f3f",
+      "sha256_lf": "fa946adff2880be1e2ee211cc18e4f4d2fc5eac609086efb9366c17cf7b57d9d"
+    },
+    "unit_validation": {
+      "bytes": 1008,
+      "locator": "repo://src/ls_prepost_mcp/core/validation.py",
+      "sha256": "f7eefa428f84802cce1dba12d6b32d61198542055c7ae600a00dee2420988c9c",
+      "sha256_lf": "ec5675597286ae27923ee42c71a669c728cd0f9b5e706610dd34b0cfccbcde65"
+    }
+  }
+}

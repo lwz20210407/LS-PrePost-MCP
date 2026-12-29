@@ -230,10 +230,56 @@ def _typed_contact_replay(path, previous, first, second):
     _sources(audit.HEAD, current)
     for name, token in prior.items():
         audit.assert_after_host(name, token)
-        assert _digest((ROOT / name).read_bytes()) == current[name], name
+        audit.check_after_d62(name, current[name])
     for earlier in (first, second, previous):
         _check_calls(latest, earlier, "runs", False, "manifest_sha256", "response_sha256",
                      added_checks=earlier is not previous)
+
+    record = audit.card_edits()
+    fresh = path.with_name("card-edits-replay.json").read_bytes()
+    assert _digest(fresh) == record["five"] == "b88e9af0d4bd91f561c7fa27f03a953ee4f61d02651fb92320b16bac8d65e246"
+    sealed = json.loads(fresh)
+    assert sealed["source"] == dict(head=record["head"], tree=record["tree"], count=record["count"],
+                                    snapshot=record["snapshot"], dirty=False, files=sealed["source"]["files"])
+    assert sealed["source"]["files"].keys() == current.keys()
+    _sources(record["head"], sealed["source"]["files"])
+    for name, token in sealed["source"]["files"].items():
+        audit.check_after_d68(name, token)
+    _check_calls(sealed, latest, "runs", False, "manifest_sha256", "response_sha256")
+
+    sets = audit.set_edits()
+    body = path.with_name("set-edits-replay.json").read_bytes()
+    assert _digest(body) == sets["five"] == "e1d6982d8fd7995ad5a6cce3ae209dc446e2f4c1193abe79eb200dc1a15b4445"
+    updated = json.loads(body)
+    assert updated.keys() == sealed.keys()
+    assert {k for k in sealed if sealed[k] != updated[k]} == {"source", "completion_sha256", "runs"}
+    active = updated["source"]["files"]
+    assert updated["source"] == dict(head=sets["head"], tree=sets["tree"], count=sets["count"],
+                                     snapshot=sets["snapshot"], dirty=False, files=active)
+    assert active.keys() == sealed["source"]["files"].keys()
+    assert {n for n, v in active.items() if v != sealed["source"]["files"][n]} == {
+        "src/ls_prepost_mcp/compact_server.py", "src/ls_prepost_mcp/domain/model/geometry.py",
+        "src/ls_prepost_mcp/domain/model/operations.py", "src/ls_prepost_mcp/domain/model/references.py",
+        "src/ls_prepost_mcp/domain/model/sets.py",
+    }
+    _sources(sets["head"], active)
+    _check_calls(updated, sealed, "runs", False, "manifest_sha256", "response_sha256")
+
+    validation = audit.reference_validation()
+    body = path.with_name("reference-validation.json").read_bytes()
+    assert _digest(body) == validation["five"] == "c53772e41f07de3f32c86c5ca7280b095816c82fbfe25cc3a2eebaa59d55c9f0"
+    fresh = json.loads(body)
+    assert fresh.keys() == updated.keys()
+    assert {k for k in fresh if fresh[k] != updated[k]} == {"source", "completion_sha256", "runs"}
+    files = fresh["source"]["files"]
+    assert fresh["source"] == dict(head=validation["head"], tree=validation["tree"], count=validation["count"],
+                                  snapshot=validation["snapshot"], dirty=False, files=files)
+    assert files.keys() == active.keys()
+    assert [n for n, v in files.items() if v != active[n]] == ["src/ls_prepost_mcp/domain/model/references.py"]
+    _sources(validation["head"], files)
+    for name, token in files.items():
+        assert _digest((ROOT / name).read_bytes()) == token
+    _check_calls(fresh, updated, "runs", False, "manifest_sha256", "response_sha256")
 
 
 def _check_argument_replay(path, baseline, previous, original):
@@ -258,10 +304,74 @@ def _check_argument_replay(path, baseline, previous, original):
         "src/ls_prepost_mcp/server.py",
     }
     _sources(current["head"], measured)
-    for name, value in measured.items():
+    _compare_load_profiles(current, baseline, [original, previous, baseline])
+    latest_path = path.with_name("card-replay.json")
+    raw = latest_path.read_bytes()
+    assert _digest(raw) == "f425b8b9ecc757e00afbc346a00777a42409c0e231a8eda299ab4f7f9fcad606"
+    latest = json.loads(raw)
+    assert latest["schema"] == 3 and latest["source_count"] == 1333
+    assert latest["head"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert latest["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert latest["snapshot"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    assert latest.keys() == current.keys()
+    assert {k for k in latest if latest[k] != current[k]} == {
+        "head", "tree", "snapshot", "source_count", "source_files", "drivers",
+        "context_sha256", "completion_sha256", "profiles",
+    }
+    files = latest["source_files"]
+    assert files.keys() == measured.keys()
+    assert {k for k in measured if measured[k] != files[k]} == {
+        "src/ls_prepost_mcp/domain/model/operations.py",
+        "src/ls_prepost_mcp/domain/model/references.py",
+        "src/ls_prepost_mcp/domain/model/deck.py",
+    }
+    _sources(latest["head"], files)
+    _compare_load_profiles(latest, current, [original, previous, baseline, current])
+    guard_path = path.with_name("boundary-replay.json")
+    raw = guard_path.read_bytes()
+    assert _digest(raw) == "a0226e293018defb7d8c28053f50458ca97cecb2df1229c600d54771d619524e"
+    candidate = json.loads(raw)
+    assert candidate["schema"] == 3 and candidate["source_count"] == 1344
+    assert candidate["head"] == "ac0032ef9c150d93397ac839c71ffc1e3eca97bd"
+    assert candidate["tree"] == "b77cbf08fe1f0ac16a634a42beba4bbe55911771"
+    assert candidate["snapshot"] == "1e487e37ee5e92e11a436e41ffcedf6373bd71af8962f143fe9b47a6ddb82723"
+    assert candidate.keys() == latest.keys()
+    assert {k for k in candidate if candidate[k] != latest[k]} == {
+        "head", "tree", "snapshot", "source_count", "source_files", "drivers",
+        "context_sha256", "completion_sha256", "profiles",
+    }
+    active = candidate["source_files"]
+    assert active.keys() == files.keys()
+    assert {k for k in files if files[k] != active[k]} == {
+        "src/ls_prepost_mcp/domain/model/operations.py",
+        "src/ls_prepost_mcp/domain/model/references.py",
+        "src/ls_prepost_mcp/domain/model/loads.py",
+        "src/ls_prepost_mcp/compact_server.py",
+    }
+    _sources(candidate["head"], active)
+    _compare_load_profiles(candidate, latest, [original, previous, baseline, current, latest])
+    raw = path.with_name("reference-validation.json").read_bytes()
+    assert _digest(raw) == "16d83ff08074a1e38fc72dc59feb87b381f99773c0d589fc9f40d220b3c44073"
+    fresh = json.loads(raw)
+    assert fresh["head"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert fresh["tree"] == "a65b482710788d1c2250d84d62d5384235b52ff0"
+    assert fresh["snapshot"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
+    assert fresh["source_count"] == 1349 and fresh.keys() == candidate.keys()
+    assert {k for k in fresh if fresh[k] != candidate[k]} == {
+        "head", "tree", "snapshot", "source_count", "source_files", "drivers",
+        "context_sha256", "completion_sha256", "profiles",
+    }
+    bound = fresh["source_files"]
+    assert bound.keys() == active.keys()
+    assert [k for k in active if active[k] != bound[k]] == ["src/ls_prepost_mcp/domain/model/references.py"]
+    _sources(fresh["head"], bound)
+    for name, value in bound.items():
         assert _digest((ROOT / name).read_bytes()) == value, name
+    _compare_load_profiles(fresh, candidate, [original, previous, baseline, current, latest, candidate])
 
-    history = json.dumps([original, previous, baseline])
+
+def _compare_load_profiles(current, baseline, earlier):
+    history = json.dumps(earlier)
     requests, ids, jobs = set(), set(), set()
     assert current["profiles"].keys() == baseline["profiles"].keys()
     for profile, run in current["profiles"].items():

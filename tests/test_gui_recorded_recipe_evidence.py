@@ -12,6 +12,12 @@ from types import SimpleNamespace
 from uuid import UUID
 
 import pytest
+from recording_replay_identity import (
+    CURRENT_KEYWORD_L2,
+    compare_generation,
+    verify_current_artifacts,
+    verify_current_capture,
+)
 
 from ls_prepost_mcp.automation.recipes import load_recipe, validate_parameters
 from ls_prepost_mcp.config import Settings
@@ -26,7 +32,9 @@ OBSERVATIONS = (FOLDER / "a07-gui-capture/observations.json").read_bytes().repla
 RUN = json.loads(OBSERVATIONS)
 HANDOFF = (FOLDER / "a07-mcp-handoff/observations.json").read_bytes().replace(b"\r\n", b"\n")
 REFRESH = json.loads(HANDOFF)
-BOTH = pytest.mark.parametrize("observed", [RUN, REFRESH], ids=["D24", "D34"])
+PANELS = (FOLDER / "a07-recording-review/panels.json").read_bytes().replace(b"\r\n", b"\n")
+CURRENT = json.loads(PANELS)
+CAPTURES = pytest.mark.parametrize("observed", [RUN, REFRESH, CURRENT], ids=["D24", "D34", "D65"])
 HISTORY = (FOLDER / "a07-linked-measurement/observations.json").read_bytes().replace(b"\r\n", b"\n")
 PREVIOUS = json.loads(HISTORY)
 MODEL = (ROOT / "examples/native/part_sets/panels.k").read_bytes().replace(b"\r\n", b"\n")
@@ -101,7 +109,7 @@ def test_import_review_stops_partial_workflows_and_freezes_the_original_bytes(tm
     assert Path(batch["arguments"]["recording"]).read_bytes() == RAW
 
 
-@BOTH
+@CAPTURES
 def test_products_match_the_real_capture_commit(observed):
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT, timeout=25)
@@ -114,9 +122,9 @@ def test_products_match_the_real_capture_commit(observed):
         assert sha(git("show", observed["head"] + ":" + path).replace(b"\r\n", b"\n")) == expected
 
 
-@BOTH
+@CAPTURES
 @pytest.mark.parametrize("profile", ["full", "compact"])
-def test_original_raw_suffix_produces_the_exact_recipe_template_review_and_l2(observed, profile, tmp_path, monkeypatch):
+def test_original_raw_suffix_recreates_the_recipe_template_and_review_with_new_l2(observed, profile, tmp_path, monkeypatch):
     service = Service(Settings(tmp_path))
     sid = observed["capture"]["session"]
     folder = service._session_manager().directory(sid)
@@ -131,7 +139,7 @@ def test_original_raw_suffix_produces_the_exact_recipe_template_review_and_l2(ob
     stopped = service.stop_session_recording(sid)
     assert stopped["native_sha256"] == observed["capture"]["source"] and stopped["status"] == "succeeded"
     recording = stopped["raw_commands"]
-    if observed is REFRESH and profile == "compact":
+    if observed is not RUN and profile == "compact":
         imported = service.import_command_recording(path=recording, units="model")
         recording = imported["data"]["batch_conversion"]["arguments"]["recording"]
         assert Path(recording).read_bytes() == RAW and recording != stopped["raw_commands"]
@@ -143,9 +151,11 @@ def test_original_raw_suffix_produces_the_exact_recipe_template_review_and_l2(ob
     assert not data["executed"] and data["review_sha256"] == expected["review"]
     assert data["removed_view_lines"] == [1, 2] and data["unverified_lines"] == [7]
     assert data["replay_status"] == "unverified" and result["warnings"]
-    files = {Path(row["path"]).name: sha(Path(row["path"]).read_bytes()) for row in result["artifacts"]}
-    assert len(files) == 5 and files == expected["artifacts"]
-    assert files["test_recording_l2.py"] == PREVIOUS["artifacts"]["test_recording_l2.py"]
+    if observed is CURRENT:
+        verify_current_artifacts(result, expected["artifacts"], CURRENT_KEYWORD_L2)
+    else:
+        compare_generation(result, expected["artifacts"])
+        assert expected["artifacts"]["test_recording_l2.py"] == PREVIOUS["artifacts"]["test_recording_l2.py"]
     spec, template, _, _ = load_recipe(data["recipe"], review_sha256=expected["review"])
     assert template.endswith("genselect clear\r\n")
     for trial in observed["trials"]:
@@ -153,7 +163,7 @@ def test_original_raw_suffix_produces_the_exact_recipe_template_review_and_l2(ob
         assert sha(rendered.encode()) == trial["program_sha256"]
 
 
-@BOTH
+@CAPTURES
 def test_each_original_measurement_matches_the_two_shell_geometry(observed):
     block = MODEL.decode().split("*NODE\n")[1].split("*ELEMENT_SHELL")[0].splitlines()
     points = {int(r.split(",")[0]): tuple(map(float, r.split(",")[1:])) for r in block}
@@ -175,3 +185,48 @@ def test_each_original_measurement_matches_the_two_shell_geometry(observed):
             for key, x, y in zip(("dx", "dy", "dz"), points[a], points[b], strict=True):
                 assert measurement[key] == y - x
             assert math.isclose(measurement["distance"], math.dist(points[a], points[b]), rel_tol=1e-5)
+
+
+def test_new_terminal_controls_use_the_same_gui_recording():
+    assert sha(PANELS) == "d78ea9d9b98c04a733d41b953b3c9e51e936e35a42455d9a32eea206a2a45903"
+    verify_current_capture(CURRENT, RAW)
+    assert CURRENT["full_capture_files"] == 268 and CURRENT["model"] == REFRESH["model"]
+    assert CURRENT["capture"]["session"] not in {RUN["capture"]["session"], REFRESH["capture"]["session"]}
+    assert CURRENT["bindings"] == REFRESH["bindings"] and CURRENT["capture"]["lines"] == REFRESH["capture"]["lines"]
+    assert CURRENT["handoff"]["frozen"] == sha(RAW)
+    assert len({row["job"] for row in CURRENT["trials"] + CURRENT["uncontracted"]}) == 5
+    assert len({row["conversion"] for row in CURRENT["uncontracted"]}) == 3
+
+
+@pytest.mark.parametrize("index,control,pair", [(0, "default", (11, 23)), (1, "exit", (41, 53)), (2, "quit", (53, 41))])
+def test_default_generated_l2_counts_do_not_promote_an_uncontracted_job(tmp_path, monkeypatch, index, control, pair):
+    trial = CURRENT["uncontracted"][index]
+    assert trial["case"] == control and not trial["verified"] and trial["status"] == "unverified"
+    assert trial["returncode"] == 0 and trial["marker"] == sha(b"6 2 1\r\n")
+    assert trial["counts"] == dict(nodes=6, elements=2, states=1)
+    raw = RAW if index == 0 else RAW + control.encode() + b"\r\n"
+    filename = "native.cfile" if index == 0 else control + ".cfile"
+    (tmp_path / filename).write_bytes(raw)
+    monkeypatch.setattr("ls_prepost_mcp.jobs.uuid", SimpleNamespace(uuid4=lambda: UUID(hex=trial["conversion"])))
+    result = Service(Settings(tmp_path)).record_to_recipe(filename)
+    data = result["data"]
+    assert not data["executed"] and not data["outputs"] and data["unverified_lines"] == [7]
+    assert data["review_sha256"] == trial["review"] and data["removed_view_lines"] == [1, 2]
+    folder = Path(data["recipe"]).parent
+    assert trial["source"] == sha(raw) and (folder / "source.cfile").read_bytes() == raw
+    assert trial["script"] == CURRENT_KEYWORD_L2 == sha((folder / "test_recording_l2.py").read_bytes())
+    audit = json.loads((folder / "audit.json").read_bytes())
+    assert trial["terminal_lines"] == audit.get("terminal_lines", []) == ([8] if index else [])
+    spec, template, _, _ = load_recipe(data["recipe"], review_sha256=trial["review"])
+    assert not spec.expected_counts and not spec.outputs and sha(template.encode()) == trial["template"]
+    start, end = pair
+    assert trial["parameters"] == dict(start_id=start, end_id=end)
+    program = render_cfile(template, validate_parameters(spec.parameters, trial["parameters"])).encode()
+    command = b'new\nopen keyword "input_data"\n' + program + b'\nrunscript "complete.scl"\nexit\n'
+    assert sha(command) == trial["command_file"]
+    assert command.splitlines().count(b"exit") == 1 and b"quit" not in command
+    block = MODEL.decode().split("*NODE\n")[1].split("*ELEMENT_SHELL")[0].splitlines()
+    points = {int(r.split(",")[0]): tuple(map(float, r.split(",")[1:])) for r in block}
+    for item, (a, b) in zip(trial["measurements"], [(start, end), (37, 11)], strict=True):
+        assert (item["start"], item["end"]) == (a, b)
+        assert math.isclose(item["distance"], math.dist(points[a], points[b]), rel_tol=1e-5)

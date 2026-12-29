@@ -110,12 +110,16 @@ def test_auto_tensor_agreement_and_negative_controls(tmp_path, monkeypatch, faul
     assert data["native_comparison"]["backend"] == "lsprepost"
     assert data["point_resolution"]["point"] == data["sampling"]["index"] == 2
     assert data["point_resolution"]["compared_points"] == 3
+    assert data["point_resolution"]["units"] == data["units"] == "MPa"
+    params = service.jobs.get(receipts[0].name)["parameters"]
+    assert params["units"] == params["field_spec"]["units"]["label"] == "MPa"
     assert data["state"] == 3 and data["time"] == 1. and data["coordinate_system"] == "as stored"
     assert len(result["artifacts"]) == 2
     for item in result["artifacts"]:
         assert digest(Path(item["path"])) == item["sha256"]
         back = export.read_field(item["path"])
         assert back["meta"]["sampling"] == data["sampling"]
+        assert back["meta"]["native_comparison"] == data["native_comparison"]
         assert back["meta"]["sampling"]["native_layer"] == "outer"
         assert back["meta"]["mask_policy"]["excluded"] == (0 if fault == "part" else 1)
         assert back["meta"]["units"] == "MPa" and back["alive"].all()

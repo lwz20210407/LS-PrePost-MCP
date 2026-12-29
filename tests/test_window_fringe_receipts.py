@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from tests.fringe_layer_evidence import verify_layers
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
 FILE = EVIDENCE / "q02-window-fringe/observations.json"
@@ -33,8 +35,7 @@ def test_native_desktop_capture_and_offline_registration_reread():
     files = latest["module_sha256_lf"]
     assert files[edge] == "63ee4bf33eedffb3ea84ef5400086f5f3c1a378df593dc3b1de8a294dbd9e986"
     assert len(files) == 14
-    for path, expected in files.items():
-        assert digest(ROOT / path) == expected, path
+    verify_layers(files)
 
 
 def test_profiles_replayed_each_request_with_distinct_jobs():

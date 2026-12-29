@@ -60,7 +60,7 @@ def verify_field(job, work, quantity, state, arrays, ids):
         rows = csv.reader(line for line in stream if not line.startswith("#"))
         require(next(rows) == ["id", "value", "alive"], "Unexpected field CSV header")
         for row, uid, value in zip(rows, record["ids"], record["values"], strict=True):
-            require(row == [str(uid), format(value, ".9g"), "1"], "Written field or alive mask differs")
+            require(row == [str(uid), format(value, ".17g"), "1"], "Written field or alive mask differs")
     samples = dict(zip(record["ids"], record["values"], strict=True))
     low, high = min(ids, key=samples.get), max(ids, key=samples.get)
     return dict(job=job.job_id, csv=digest(path), state=state, quantity=quantity,

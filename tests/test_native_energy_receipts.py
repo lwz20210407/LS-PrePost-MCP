@@ -123,6 +123,47 @@ def test_q12_jobs_bind_current_code_and_all_known_owners():
             assert x["script_sha256"]["commands.cfile"] == y["script_sha256"]["commands.cfile"]
             assert x["script_sha256"]["energy.scl"] != y["script_sha256"]["energy.scl"]
     assert len(ids) == 36
+    current_path = path.with_name("binary-d68.json")
+    oldest_path = path.with_name("binary410-d68.json")
+    assert digest(current_path) == "0008e249c18d85cd8d13b2feb757e8318cebe32d54ac64db4bfa65882436e339"
+    assert digest(oldest_path) == "c42a7c4a93009b4a00825f441c562db3d1d4911fc7808fa270411fc3ef05d94b"
+    measured = json.loads(current_path.read_bytes())
+    measured_410 = json.loads(oldest_path.read_bytes())
+    assert measured["head"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert measured["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert measured["snapshot"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    assert measured["plan_sha256"] == "b4c4ece43b440dbfc895840dbf7f5fd0f5c8f11ae4ce75a78044a0ab57b8b7ec"
+    for key in ("head", "tree", "snapshot", "plan_sha256", "modules_sha256_lf", "sources"):
+        assert measured[key] == measured_410[key]
+    assert measured_410["test_sha256_lf"] == digest(ROOT / "tests/test_check_energy_native.py")
+    assert len(measured_410["report_sha256"]) == 64 and measured_410["report_sha256"] != extra["report_sha256"]
+    after = measured["modules_sha256_lf"]
+    assert after.keys() == live.keys()
+    assert {name for name in live if after[name] != live[name]} == {
+        "domain/results/energy.py", "domain/results/energy_readers.py", "energy_tools.py",
+    }
+    live = after
+    for original, updated in ((current_run, measured), (extra, measured_410)):
+        assert updated["previous_sha256_lf"] == original["previous_sha256_lf"]
+        assert updated["sources"] == original["sources"]
+        for a, b in zip(original["runs"], updated["runs"], strict=True):
+            ids.update((b["job"], b["native"]["jobs"][0]["job_id"]))
+            assert a.keys() == b.keys()
+            assert all(a[k] == b[k] for k in a.keys() - {"job", "native", "artifacts", "audit"})
+            for group, exclude in (("native", {"jobs"}), ("artifacts", {"summary.json"}), ("audit", {"pid", "echo_sha256"})):
+                assert a[group].keys() == b[group].keys()
+                assert all(a[group][k] == b[group][k] for k in a[group].keys() - exclude)
+            assert b["audit"]["pid"] > 0 and len(b["audit"]["echo_sha256"]) == 64
+            x, = a["native"]["jobs"]
+            y, = b["native"]["jobs"]
+            assert x.keys() == y.keys()
+            assert all(x[k] == y[k] for k in y.keys() - {"job_id", "script_sha256"})
+            assert x["script_sha256"]["commands.cfile"] == y["script_sha256"]["commands.cfile"]
+            assert x["script_sha256"]["energy.scl"] != y["script_sha256"]["energy.scl"]
+            assert b["audit"]["only_staged_paths_differ"] is True
+    assert len(ids) == 48
+    assert sum(row["native"]["sample_count"] for run in (measured, measured_410) for row in run["runs"]) == 158286
+    assert sum(row["series"]["part_rows"] for run in (measured, measured_410) for row in run["runs"]) == 24864
     for name, checksum in live.items():
         assert digest(ROOT / "src/ls_prepost_mcp" / name) == checksum, name
     runs = replay["runs"]

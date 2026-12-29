@@ -48,7 +48,13 @@ def test_original_omission_and_driver_failure_remain_explicit():
     _sources(LATEST["context"]["git_head"], LATEST["modules_sha256_lf"])
     _sources(REFERENCE["context"]["git_head"], REFERENCE["modules_sha256_lf"])
     _sources(ARGUMENT["context"]["git_head"], ARGUMENT["modules_sha256_lf"])
-    for name, token in ARGUMENT["modules_sha256_lf"].items():
+    card = json.loads(FILE.with_name("card-scope.json").read_bytes())
+    _sources(card["context"]["git_head"], card["modules_sha256_lf"])
+    boundary = json.loads(FILE.with_name("boundary-scope.json").read_bytes())
+    _sources(boundary["context"]["git_head"], boundary["modules_sha256_lf"])
+    current = json.loads(FILE.with_name("reference-validation.json").read_bytes())
+    _sources(current["context"]["git_head"], current["modules_sha256_lf"])
+    for name, token in current["modules_sha256_lf"].items():
         assert digest(ROOT / name) == token
     assert not re.search(r'(?<!\w)[A-Za-z]:[\\/]|\\\\|/Users/|/home/|/tmp/|@', json.dumps(DATA))
     for key in ("entity_id", "coordinates", "body_ids", "part_ids", "material_ids", "path", "elements", "nodes"):
@@ -285,11 +291,99 @@ def test_argument_validation_replay_preserves_the_rows_and_the_partial_scope():
     assert modules.keys() == previous.keys()
     changed = [k for k in modules if modules[k] != previous[k]]
     assert changed == audit["changed_sources"] == ["src/ls_prepost_mcp/model_target_tools.py"]
-    assert ARGUMENT["cases"].keys() == REFERENCE["cases"].keys()
-    historical = json.dumps([DATA, SCOPE, CURRENT, LATEST, REFERENCE])
+    _verify_rows(ARGUMENT, REFERENCE, [DATA, SCOPE, CURRENT, LATEST, REFERENCE])
+
+
+def test_reference_edits_preserve_endpoint_ownership_and_all_six_partial_results():
+    path = FILE.with_name("card-scope.json")
+    assert digest(path) == "80b91d6ff9c75b0b82ca3d875b976ae0d2c6116ff34169a1577669ab8e24868f"
+    current = json.loads(path.read_bytes())
+    assert current["previous_sha256_lf"] == digest(ARGUMENT_FILE)
+    assert current["task"] == "G03" and current["schema"] == 7
+    assert current["read_only"] and current["native_executed"] is current["solver_executed"] is False
+    context = current["context"]
+    assert context["git_head"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert context["git_tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert context["source_snapshot_sha256"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    assert not context["dirty"] and context["files"] == 1333
+    assert context["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
+    audit = current["verification"]
+    assert audit["host_runs"] == 6 and audit["prior_jobs"] == 54 and audit["driver_failures"] == 0
+    previous = ARGUMENT["modules_sha256_lf"]
+    modules = current["modules_sha256_lf"]
+    assert modules.keys() == previous.keys()
+    assert [k for k in modules if modules[k] != previous[k]] == audit["changed_sources"] == [
+        "src/ls_prepost_mcp/domain/model/references.py"
+    ]
+    _verify_rows(current, ARGUMENT, [DATA, SCOPE, CURRENT, LATEST, REFERENCE, ARGUMENT])
+
+
+def test_boundary_edits_preserve_endpoint_ownership_across_the_interrupted_host_replay():
+    path = FILE.with_name("boundary-scope.json")
+    older = FILE.with_name("card-scope.json")
+    previous_run = json.loads(older.read_bytes())
+    assert digest(path) == "856225a68ea32ed2be757e2fb3dc79ed59a9db893ca92eeb826d4dfc50af428b"
+    current = json.loads(path.read_bytes())
+    assert current["previous_sha256_lf"] == digest(older)
+    assert current["task"] == "G03" and current["schema"] == 8
+    assert current["read_only"] and current["native_executed"] is current["solver_executed"] is False
+    context = current["context"]
+    assert context["git_head"] == "ac0032ef9c150d93397ac839c71ffc1e3eca97bd"
+    assert context["git_tree"] == "b77cbf08fe1f0ac16a634a42beba4bbe55911771"
+    assert context["source_snapshot_sha256"] == "1e487e37ee5e92e11a436e41ffcedf6373bd71af8962f143fe9b47a6ddb82723"
+    assert not context["dirty"] and context["files"] == 1344
+    assert context["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
+    audit = current["verification"]
+    assert audit["host_runs"] == 6 and audit["prior_jobs"] == 60 and audit["driver_failures"] == 0
+    assert audit["interrupted_requests"] == 1 and audit["resumed_jobs"] == 3
+    keys = ("resume_log_sha256", "resume_driver_sha256", "interrupted_request_sha256", "log_sha256")
+    assert all(re.fullmatch("[0-9a-f]{64}", audit[key]) for key in keys)
+    assert len({audit[key] for key in keys}) == len(keys)
+    previous = previous_run["modules_sha256_lf"]
+    modules = current["modules_sha256_lf"]
+    assert modules.keys() == previous.keys()
+    assert [k for k in modules if modules[k] != previous[k]] == audit["changed_sources"] == [
+        "src/ls_prepost_mcp/domain/model/references.py"
+    ]
+    _verify_rows(current, previous_run, [DATA, SCOPE, CURRENT, LATEST, REFERENCE, ARGUMENT, previous_run])
+
+
+def test_reference_validation_rechecks_every_endpoint_in_both_profiles():
+    path = FILE.with_name("reference-validation.json")
+    older = FILE.with_name("boundary-scope.json")
+    cards = json.loads(FILE.with_name("card-scope.json").read_bytes())
+    previous_run = json.loads(older.read_bytes())
+    assert digest(path) == "12a1d93b086c77353f90d78b464188312491e4ca434a6e291c44667a0e615d6b"
+    current = json.loads(path.read_bytes())
+    assert current["previous_sha256_lf"] == digest(older)
+    assert current["task"] == "G03" and current["schema"] == 9
+    assert current["read_only"] and current["native_executed"] is current["solver_executed"] is False
+    context = current["context"]
+    assert context["git_head"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert context["git_tree"] == "a65b482710788d1c2250d84d62d5384235b52ff0"
+    assert context["source_snapshot_sha256"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
+    assert not context["dirty"] and context["files"] == 1349
+    assert context["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
+    audit = current["verification"]
+    assert audit["host_runs"] == 6 and audit["prior_jobs"] == 66 and audit["driver_failures"] == 0
+    keys = ("audit_sha256", "log_sha256")
+    assert all(re.fullmatch("[0-9a-f]{64}", audit[key]) for key in keys)
+    assert len({audit[key] for key in keys}) == len(keys)
+    previous = previous_run["modules_sha256_lf"]
+    modules = current["modules_sha256_lf"]
+    assert modules.keys() == previous.keys()
+    assert [k for k in modules if modules[k] != previous[k]] == audit["changed_sources"] == [
+        "src/ls_prepost_mcp/domain/model/references.py"
+    ]
+    _verify_rows(current, previous_run, [DATA, SCOPE, CURRENT, LATEST, REFERENCE, ARGUMENT, cards, previous_run])
+
+
+def _verify_rows(current, prior_scope, previous):
+    assert current["cases"].keys() == prior_scope["cases"].keys()
+    historical = json.dumps(previous)
     jobs, manifests = set(), set()
-    for case, sample in ARGUMENT["cases"].items():
-        prior = REFERENCE["cases"][case]
+    for case, sample in current["cases"].items():
+        prior = prior_scope["cases"][case]
         assert {**sample, "runs": prior["runs"]} == prior
         assert set(sample["runs"]) == {"full", "compact"}
         for profile, row in sample["runs"].items():
@@ -301,6 +395,6 @@ def test_argument_validation_replay_preserves_the_rows_and_the_partial_scope():
             manifests.add(row["manifest_sha256"])
             assert row["status"] == "partial" and row["checks"]["requested_properties"] == "missing"
     assert len(jobs) == len(manifests) == 6
-    assert not re.search(r'(?<!\w)[A-Za-z]:[\\/]|\\\\|/Users/|/home/|/tmp/|@', json.dumps(ARGUMENT))
+    assert not re.search(r'(?<!\w)[A-Za-z]:[\\/]|\\\\|/Users/|/home/|/tmp/|@', json.dumps(current))
     for key in ("entity_id", "coordinates", "body_ids", "part_ids", "material_ids", "path", "elements", "nodes"):
-        assert f'"{key}":' not in json.dumps(ARGUMENT)
+        assert f'"{key}":' not in json.dumps(current)

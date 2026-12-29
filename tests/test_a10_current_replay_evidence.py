@@ -3,6 +3,7 @@
 import hashlib
 import json
 import subprocess
+from collections import Counter
 from copy import deepcopy
 from dataclasses import asdict
 from pathlib import Path
@@ -19,8 +20,11 @@ PID_REPLAY = ROOT / "docs/decisions/evidence/a10-pid-reservations-refresh"
 RECIPE_REPLAY = ROOT / "docs/decisions/evidence/a10-recipe-discovery-refresh"
 MESH_REPLAY = ROOT / "docs/decisions/evidence/a10-compact-mesh-discovery"
 ROUTING_REPLAY = ROOT / "docs/decisions/evidence/a10-contact-routing"
-EVIDENCE = ROOT / "docs/decisions/evidence/a10-contact-discovery"
+DISCOVERY = ROOT / "docs/decisions/evidence/a10-contact-discovery"
+ATTRIBUTED = DISCOVERY.parent / "a10-attributed-search"
+EVIDENCE = DISCOVERY.parent / "a10-boundary-sets"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
+DECK = "src/ls_prepost_mcp/domain/model/deck.py"
 MATERIALS = "src/ls_prepost_mcp/domain/model/materials.py"
 
 
@@ -86,10 +90,90 @@ def test_contact_discovery_replay_changes_one_product_without_touching_prior_rec
         "ccc0f5dfb79c69c2b8032390a6af7b14b39db443598e1627aaf39944b18a1cb8"
     )
     previous = json.loads((archive / "evidence.json").read_bytes())
-    current, _, _ = artifacts()
+    current = json.loads((DISCOVERY / "evidence.json").read_bytes())
     assert previous["actual_git_revision"] == "9d77ff8f0070e80a7162c399969cc46dbb07ad93"
     assert current["actual_git_revision"] == "426616d8770b2c9db0ccd2f9e13104891230b436"
     _assert_runner_and_recipe_changes(previous, current)
+
+
+def _check_replay_files(folder, expected):
+    hashes = {
+        path.name: hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for path in folder.iterdir() if path.is_file()
+    }
+    assert len(hashes) == 6
+    assert hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest() == expected
+    return json.loads((folder / "evidence.json").read_bytes())
+
+
+def test_source_attribution_replay_preserves_every_search_result_and_all_misses():
+    old = _check_replay_files(DISCOVERY, "d644d3d84aef591a83053dfce9f90446f4e2d642034678043e6fab37f01b4d0f")
+    new = _check_replay_files(ATTRIBUTED, "e40050d91c913a4e7fc8f36dc32891f21f7590d9ac9f0b53a3381c908428bd5f")
+    assert old["actual_git_revision"] == "426616d8770b2c9db0ccd2f9e13104891230b436"
+    assert new["actual_git_revision"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert new["index"]["visibility"] == {"public": 68385}
+    _check_scope_changes(old, new)
+    changes = Counter()
+    for name in SETS:
+        a, b = old["sets"][name], new["sets"][name]
+        assert a["questions"] == b["questions"]
+        assert a["run"] == dict(b["run"], results=a["run"]["results"])
+        for before, after in zip(a["run"]["results"], b["run"]["results"], strict=True):
+            assert before == dict(after, returned=before["returned"])
+            for left, right in zip(before["returned"], after["returned"], strict=True):
+                assert left == dict(right, id=left["id"], version=left["version"], evidence_level=left["evidence_level"])
+                if left["id"] != right["id"]:
+                    assert right["source_id"] in {"native-command-builders", "project-scripting-examples"}
+                    assert left["version"] != right["version"]
+                if left["evidence_level"] != right["evidence_level"]:
+                    changes[left["evidence_level"], right["evidence_level"]] += 1
+    assert changes == {("source_example", "documented"): 42, ("native_verified", "documented"): 35}
+
+
+def _check_scope_changes(old, new):
+    from tools.refresh_knowledge_evidence import MODEL_RECIPE_INPUT_PATHS, index_input_paths
+
+    products = new["product_source_identity"]
+    inputs = new["index"]["build"]["input_source_identity"]
+    assert len(products) == 33 and {item["path"] for item in products} == set(PRODUCT_PATHS)
+    assert len(inputs) == 93 and {item["path"] for item in inputs} == set(index_input_paths())
+    for previous, current, count in (
+        (old["product_source_identity"], products, 15),
+        (old["index"]["build"]["input_source_identity"], inputs, 74),
+    ):
+        prior = {item["path"] for item in previous}
+        fresh = {item["path"] for item in current}
+        assert len(prior) == count and prior < fresh
+        assert fresh - prior <= set(MODEL_RECIPE_INPUT_PATHS)
+    for group, changed in (("runner", "tools/refresh_knowledge_evidence.py"),
+                           ("test", "tests/test_a10_current_replay_evidence.py")):
+        key = group + "_source_identity"
+        assert [a["path"] for a, b in zip(old[key], new[key], strict=True) if a != b] == [changed]
+
+
+def test_boundary_and_set_replay_preserves_all_frozen_results_and_source_bindings():
+    old = _check_replay_files(ATTRIBUTED, "e40050d91c913a4e7fc8f36dc32891f21f7590d9ac9f0b53a3381c908428bd5f")
+    new = _check_replay_files(EVIDENCE, "40a2be03459b16c77500a7d0a2b30301c5dbb596ad56ea1e6a8a83c94d21654f")
+    assert new["actual_git_revision"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert old["sets"] == new["sets"]
+    assert old["runner_source_identity"] == new["runner_source_identity"]
+    assert new["index"]["visibility"] == {"public": 68385}
+    for previous, current, count in (
+        (old["product_source_identity"], new["product_source_identity"], 33),
+        (old["index"]["build"]["input_source_identity"], new["index"]["build"]["input_source_identity"], 93),
+    ):
+        prior, fresh = ({item["path"]: item for item in rows} for rows in (previous, current))
+        assert len(previous) == len(current) == len(prior) == len(fresh) == count
+        assert prior.keys() == fresh.keys()
+        assert {path for path in prior if prior[path] != fresh[path]} == {
+            "src/ls_prepost_mcp/domain/model/operations.py",
+            "src/ls_prepost_mcp/domain/model/references.py",
+            "src/ls_prepost_mcp/domain/model/tree.py",
+        }
+    tests = zip(old["test_source_identity"], new["test_source_identity"], strict=True)
+    assert [(a["path"], b["path"]) for a, b in tests if a != b] == [
+        ("tests/test_a10_current_replay_evidence.py", "tests/test_a10_current_replay_evidence.py")
+    ]
 
 
 def _assert_runner_and_recipe_changes(previous, current):
@@ -334,7 +418,7 @@ def test_evidence_checker_catches_stale_summary_and_reference_tables():
         validate_suite(evidence, markdown, stale)
 
 
-@pytest.mark.parametrize("modified", [PRODUCT_PATHS[0], PLANS, MATERIALS])
+@pytest.mark.parametrize("modified", [PRODUCT_PATHS[0], PLANS, MATERIALS, DECK])
 def test_active_product_binding_rejects_source_drift_even_with_valid_historical_records(tmp_path, modified):
     identities = []
     for relative in PRODUCT_PATHS:
@@ -351,7 +435,7 @@ def test_active_product_binding_rejects_source_drift_even_with_valid_historical_
         check_active_product_sources(evidence, tmp_path)
 
 
-@pytest.mark.parametrize("missing", ["src/ls_prepost_mcp/domain/model/controls.py", PLANS, MATERIALS])
+@pytest.mark.parametrize("missing", ["src/ls_prepost_mcp/domain/model/controls.py", PLANS, MATERIALS, DECK])
 def test_active_product_binding_rejects_omitted_product(tmp_path, missing):
     identities = []
     for relative in PRODUCT_PATHS:
@@ -372,8 +456,9 @@ def test_index_input_declarations_cover_each_actual_model_pin_source(tmp_path):
     _, _, _, identity = load_registry()
     pin_sources = {row["locator"].removeprefix("repo://") for row in identity.values()}
     assert "src/ls_prepost_mcp/domain/model/controls.py" in pin_sources
-    assert len(pin_sources) == 6 and pin_sources == set(MODEL_RECIPE_INPUT_PATHS)
-    assert len(PRODUCT_PATHS) == len(set(PRODUCT_PATHS)) == 15 and pin_sources <= set(PRODUCT_PATHS)
+    assert DECK in pin_sources and "src/ls_prepost_mcp/model_target_tools.py" in pin_sources
+    assert len(pin_sources) == len(MODEL_RECIPE_INPUT_PATHS) == 25 and pin_sources == set(MODEL_RECIPE_INPUT_PATHS)
+    assert len(PRODUCT_PATHS) == len(set(PRODUCT_PATHS)) == 33 and pin_sources <= set(PRODUCT_PATHS)
     assert {"src/ls_prepost_mcp/knowledge_api.py", "src/ls_prepost_mcp/knowledge_commands.py"} <= set(PRODUCT_PATHS)
     assert PLANS in PRODUCT_PATHS and PLANS not in pin_sources
     declared = index_input_paths(tmp_path)

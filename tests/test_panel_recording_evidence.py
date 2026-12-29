@@ -10,6 +10,7 @@ from types import SimpleNamespace
 from uuid import UUID
 
 import pytest
+from recording_replay_identity import CURRENT_KEYWORD_L2, OLD_D3PLOT_L2, OLD_KEYWORD_L2
 
 from ls_prepost_mcp.automation.recipes import validate_parameters
 from ls_prepost_mcp.automation.recorded_recipes import _convert
@@ -28,10 +29,10 @@ ORIGINAL = "574292bc612c9e4a9bc1a85d593f9ff3cf5f8b60"
 ORIGINAL_L2 = (ROOT / "tests/data/recording_l2_v1.py.txt").read_bytes().replace(b"\r\n", b"\n")
 # The historical GUI runs exercised the original generator. Only host conversion
 # and dispatch are tested against this revision of the generator here.
-CURRENT_RECORDER = "9117297f9e59ca7751364b1b63d76becb9ae97be9b997aaf840c9b1982b05c22"
-CURRENT_COMPILER = "f35c65706c60f10a682aaa38a06dfdac1671f1a472851e1d2ab4ec7b80bf0ef8"
+CURRENT_RECORDER = "9717863c0ab4dc4b6be0be9a2449d92558e21a8e915f1c9d3351cb2c5e78ee9e"
+BEFORE_NODE_SUFFIX = "4ad155641335cce11ad7493f8c1b9ef44871b9e6a146dc135d07899e98f35140"
+CURRENT_COMPILER = "e8ecf63b59fd4af765a3cf0c30c7f2a40fbb0da8ae2528423f2eaa293d58009e"
 CURRENT_NUMBERS = "3cb4a172552eb983c7fce26012d0a4840501ff97606346cde81e3a3758361639"
-CURRENT_L2 = "8e3cd8d7f2fe1e35ff2751f983afc0006ed5ed92895d4f57ff336250c6d92f4d"
 MODEL = (ROOT / "examples/native/part_sets/panels.k").read_bytes().replace(b"\r\n", b"\n")
 RECORDING = (
     b"top\r\nshad\r\nmeasure axes set 0\r\nmeasure scalefactor 1\r\n"
@@ -73,6 +74,10 @@ def test_original_generator_and_skeleton_match_the_recorded_revision():
     assert sha(original.replace(b"\r\n", b"\n")) == DATA["source_sha256_lf"][RECORDER]
     compiler = subprocess.check_output(["git", "show", f"{ORIGINAL}:{COMPILER}"], cwd=ROOT, timeout=15)
     assert sha(compiler.replace(b"\r\n", b"\n")) == DATA["source_sha256_lf"][COMPILER]
+    before_selector = subprocess.check_output(
+        ["git", "show", f"5dc9a4569e993ccbe74bd2fb211d608314b02b72:{COMPILER}"], cwd=ROOT, timeout=15
+    )
+    assert sha(before_selector.replace(b"\r\n", b"\n")) == BEFORE_NODE_SUFFIX
     previous = subprocess.check_output(
         ["git", "show", f"96193f8e751803798e18cda395880a4608af084b:{RECORDER}"], cwd=ROOT, timeout=15
     )
@@ -94,6 +99,18 @@ def test_original_generator_and_skeleton_match_the_recorded_revision():
     skeleton, = [node.value for node in ast.parse(original).body
                  if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "L2"]
     assert ast.literal_eval(skeleton).encode() == ORIGINAL_L2
+    prior = subprocess.check_output(
+        ["git", "show", f"97f83b905d349531c569ebd2d4477267d9933a98:{RECORDER}"], cwd=ROOT, timeout=15
+    )
+    assert sha(prior.replace(b"\r\n", b"\n")) == "9117297f9e59ca7751364b1b63d76becb9ae97be9b997aaf840c9b1982b05c22"
+    prior_compiler = subprocess.check_output(
+        ["git", "show", f"bbd99685d45173795822b1aff599f5c12858c045:{COMPILER}"], cwd=ROOT, timeout=15
+    )
+    assert sha(prior_compiler.replace(b"\r\n", b"\n")) == "f35c65706c60f10a682aaa38a06dfdac1671f1a472851e1d2ab4ec7b80bf0ef8"
+    before, = [ast.literal_eval(node.value) for node in ast.parse(prior).body
+               if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "L2_TEMPLATE"]
+    assert sha(before.replace("{input_mode}", "").encode()) == OLD_KEYWORD_L2
+    assert sha(before.replace("{input_mode}", 'file_type="d3plot", ').encode()) == OLD_D3PLOT_L2
 
 
 def test_actual_jobs_use_one_model_and_distinct_receipts():
@@ -189,7 +206,7 @@ def test_reconstruct_recording_and_reviewed_candidates_without_native(tmp_path, 
         assert result["data"]["review_sha256"] == expected["review_sha256"]
         artifacts = {Path(a["path"]).name: a["sha256"] for a in result["artifacts"]}
         assert len(artifacts) == len(result["artifacts"]) == 5
-        assert artifacts["test_recording_l2.py"] == CURRENT_L2
+        assert artifacts["test_recording_l2.py"] == CURRENT_KEYWORD_L2
         assert {**artifacts, "test_recording_l2.py": sha(ORIGINAL_L2)} == expected["artifact_sha256"]
 
 

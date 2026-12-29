@@ -7,6 +7,7 @@ import re
 from decimal import Decimal
 from pathlib import Path
 
+from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
@@ -92,11 +93,8 @@ def test_compact_mcp_uses_the_same_families_and_independent_jobs():
         for name in ("domain/results/lasso_backend", "field_metrics_tools", "history_tools", "native/versions",
                      "result_validity", "server", "tensor_field")
     }
-    for path, checksum in after.items():
-        if path == "src/ls_prepost_mcp/server.py":
-            assert_server_extension(ROOT / path, checksum)
-        else:
-            assert sha(ROOT / path) == checksum, path
+    assert_server_extension(ROOT / "src/ls_prepost_mcp/server.py", after["src/ls_prepost_mcp/server.py"])
+    _check_current_source(after)
     _compare_replay(data, rerun)
     families = json.loads((EVIDENCE / "q02-fringe-display/titles.json").read_bytes())["sources"]
     assert set(data["sources"]) == {"bolt", "ansys-solid", "uqpy", "solid-int"}
@@ -289,3 +287,90 @@ def test_native_variable_matrix_across_five_builds():
         if version_id == 13:
             assert run["archive_sha256"] == common["archive_sha256"] and rows == replay["matrix"]
     assert len(programs) == 5 and len(jobs) == 535
+
+
+def _check_current_source(before):
+    file = PATH.with_name("reader-d65.json")
+    assert sha(file) == "f97c168807b2141725849e48f1eb42a3ad2454f5bb25ae78743647b2bc13b586"
+    report = json.loads(file.read_bytes())
+    assert report["previous"] == sha(PATH.with_name("five-builds-d56.json"))
+    assert report["capture_sha256"] == "e203dcb439d6492cedadd1f2217d76b95011922195496075055722882fd1e6d2"
+    source = report["source"]
+    assert source["head"] == "bbd99685d45173795822b1aff599f5c12858c045"
+    assert source["tree"] == "831c8de3da4a678325062935efb799940c51b032"
+    assert source["snapshot"] == "aa815b9b3e6ef36ed2d0fc44779fd6686488d71b2b8cace1011f255a2a97de48"
+    assert source["candidate"] is False
+    after = source["pins"]
+    assert before.keys() == after.keys() and len(after) == 38
+    assert {name for name in before if before[name] != after[name]} == {
+        "src/ls_prepost_mcp/" + name + ".py"
+        for name in ("domain/results/lasso_backend", "field_metrics_tools", "field_publication",
+                     "fringe_sampling", "post_tools", "server", "service", "tensor_field")
+    }
+    for name, checksum in after.items():
+        if name == "src/ls_prepost_mcp/compact_server.py":
+            # The measured render_fringe requests used direct dispatch in engineering_request.call.
+            assert_compact_direct_extension(ROOT / name, checksum)
+        else:
+            assert sha(ROOT / name) == checksum, name
+    return report
+
+
+def _encoded_digest(data):
+    raw = json.dumps(data, sort_keys=True, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
+    return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def test_new_field_tables_preserve_physical_values_and_rendered_scales_on_all_five_builds():
+    earlier = json.loads(PATH.with_name("five-builds-d56.json").read_bytes())
+    replay = json.loads(PATH.with_name("replay-d56.json").read_bytes())
+    proof = _check_current_source(replay["source"]["pins"])
+    assert len(earlier) == len(proof["profiles"]) == 5
+    assert proof["sources"] == replay["sources"]
+    attempts = proof["interrupted"]
+    assert attempts["status"] == "interrupted" and attempts["accepted"] is False
+    assert attempts["attempt"] == "4.14.0.1" and len(attempts["checked"]) == 17
+    abandoned = {x[k] for x in attempts["checked"].values() for k in ("job", "render")}
+    assert len(abandoned) == 34
+    jobs = set()
+    for old, current in zip(earlier, proof["profiles"], strict=True):
+        version = old["profile_hashes"]["version"]
+        assert old["changes"].keys() == current["changes"].keys() == replay["matrix"].keys()
+        rows = {}
+        restored = {}
+        uid = set()
+        for key, original in replay["matrix"].items():
+            prior = {**original, **old["changes"][key]}
+            delta = current["changes"][key]
+            row = rows[key] = {**prior, **delta}
+            if key == "solid-thickness":
+                assert row == prior and row["status"] == "unsupported_no_job" and "job" not in row
+                continue
+            verify(row, proof["sources"], version)
+            keys = {"job", "jobs", "manifest_sha256", "process_sha256", "engine_sha256"}
+            if row["arguments"]["family"] != "node" and key != "shell-thickness":
+                keys |= {"max_abs_table", "source_table_sha256"}
+                assert row["max_abs_table"] < prior["max_abs_table"]
+                restored[key] = prior["source_table_sha256"]
+            if key in current["pixels_changed"]:
+                keys.add("png_sha256")
+                pixels = current["pixels_changed"][key]
+                left, top, right, bottom = pixels["bbox_xyxy"]
+                assert version == "4.11.0.1" and 6 <= left <= right <= 108 and 2517 <= top <= bottom <= 2543
+                assert 0 < pixels["pixels"] <= (right - left + 1) * (bottom - top + 1)
+            assert delta.keys() == keys == {k for k in prior if prior[k] != row[k]}
+            assert prior["jobs"].keys() == row["jobs"].keys()
+            assert all(row["jobs"][k] != v for k, v in prior["jobs"].items())
+            for record in (row, prior):
+                uid.update([record["job"], *record["jobs"].values()])
+        assert restored == current["restored_table_sha256"] and len(restored) == 16
+        assert len(current["pixels_changed"]) == (21 if version == "4.11.0.1" else 0)
+        assert len(uid) == 214 and uid.isdisjoint(jobs | abandoned)
+        assert sum(r.get("rows", 0) for r in rows.values()) == 5563
+        assert rows["solid-effective_plastic_strain"]["negative_stored"] == 542
+        jobs.update(uid)
+        rebuilt = {k: proof[k] for k in ("source", "sources", "reader_sha256", "drivers", "capture_sha256")}
+        rebuilt.update({k: current[k] for k in ("audit_sha256", "completed_sha256")})
+        rebuilt.update(profile=old["profile"], profile_hashes=old["profile_hashes"], observations=rows)
+        assert _encoded_digest(rebuilt) == current["archive_sha256"]
+    assert len(jobs) == 1070 and all(re.fullmatch("[a-f0-9]{32}", uid) for uid in jobs)

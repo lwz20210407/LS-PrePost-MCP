@@ -14,7 +14,8 @@ from ls_prepost_mcp.automation.recipes import ROOT, load_recipe
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.script_parameters import render_cfile
 from ls_prepost_mcp.service import Service
-from tests.contact_audit_scope import check_source
+from tests.contact_audit_scope import check_source, raw
+from tests.p06_p09_replay import check_after_d62
 
 PROJECT = Path(__file__).resolve().parents[1]
 REPORT = "docs/decisions/evidence/p06-contact-endpoints/report.md"
@@ -76,8 +77,8 @@ def test_bound_source_and_promoted_modes(tmp_path):
     # The later driver adds a separate check_model entry. Both share the same fixture and parameters.
     assert files[DRIVER]["sha256_lf"] == "9f8fcf7a01de9d7193f9634eb43cfc50b86f23ac4864ccdc17e85659c6271c47"
     driver = lf(PROJECT / DRIVER)
-    assert sha(driver) == "7dcb2428e4a1c6196c58d25f0f2cb171de1663cc8af0606498bf6b362b4a036a"
-    assert sha(driver.split(b"async def exercise(")[0]) == "21c8ddb1ceffb3d607ee53a93a88e16c2682090c66ed4b19bcaa28cae384e2bb"
+    check_after_d62(DRIVER, "7dcb2428e4a1c6196c58d25f0f2cb171de1663cc8af0606498bf6b362b4a036a")
+    assert sha(driver.split(b"async def exercise(")[0]) == "5198435526eb1867534376d41c5e334314dd817674661f02b94ad00e3634a236"
     assert len(files) == 16 and "src/ls_prepost_mcp/automation/contact_check.py" in files
     check_replay_source(files)
     found = Service(Settings(tmp_path)).find_recipe(task_id="P06")
@@ -123,7 +124,11 @@ def check_replay_source(original):
             continue
         path = PROJECT / name
         check_source(name, info["sha256_lf"])
-        if name in updated:
+        if name == "src/ls_prepost_mcp/native/commands.py":
+            revision = DATA["measured_source"]["actual_git_head"]
+            assert sha(raw(revision, name)) == original[name]["sha256_lf"] == info["sha256_lf"]
+            assert sha(lf(path)) == "75e680294fd880c6898fd3aba8ec8d8351d9fc74625430e311ac2b8c733d1fcf"
+        elif name in updated:
             assert original[name]["sha256_lf"] == updated[name]
         else:
             before = measured_yaml(path) if path.name == "recipe.yaml" else lf(path)

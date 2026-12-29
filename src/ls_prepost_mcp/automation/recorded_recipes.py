@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 import re
 from typing import Literal
 
@@ -15,8 +16,61 @@ from ..native import commands as nc
 from ..programs import count_contract, output_contract
 from .recipes import load_recipe, validate_parameters
 
-VIEWS = frozenset("top bottom left right front back home shad wire hide edge feat grid view ac "
-                  "parallel perspective".split()) | {"isometric x"}
+ORIENTATIONS = frozenset(nc.VIEWS.values()) | {"isometric y", "isometric z"}
+VIEWS = ORIENTATIONS | frozenset("home shad wire hide edge feat grid view ac parallel perspective rx ry rz".split())
+NUMBER = r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:e[+-]?[0-9]+)?"
+VIEW_NUMBERS = re.compile(rf"(?:rotang|zoom) {NUMBER}|pan {NUMBER} {NUMBER}|background {NUMBER} {NUMBER} {NUMBER}")
+CAPTURE = re.compile(r"(print|movie|anim|save[ \t]+picture)\b", re.I | re.ASCII)
+
+
+def _commands(line):
+    """Recognize separators outside quotes without changing opaque source bytes."""
+    quoted = False
+    start = 0
+    for pos, char in enumerate(line):
+        if char == '"':
+            quoted = not quoted
+        elif char == ";" and not quoted:
+            yield line[start:pos].strip()
+            start = pos + 1
+    yield line[start:].strip()
+
+
+def _recording_scope(original, lines):
+    """Only discard unobserved, superseded camera settings before a still capture."""
+    # Unknown commands may use the current camera. Do not optimize across them.
+    # A movie can record intermediate views, even between recognized commands.
+    sensitive = animated = False
+    removable = set()
+    pending = None
+    terminal = []
+    for number, (raw, (kind, _)) in enumerate(zip(original, lines, strict=True), 1):
+        if kind == "comment":
+            continue
+        text = " ".join(raw.lower().split())
+        if kind == "terminal":
+            terminal.append(number)
+            continue
+        if terminal:
+            raise ValueError(f"Line {terminal[0]}: exit/quit precedes another command; review the recording")
+        if kind == "view" and text in ORIENTATIONS:
+            if pending is not None:
+                removable.add(pending)
+            pending = number
+        elif kind != "view" or text not in {"wire", "shad", "edge", "feat", "hide"}:
+            pending = None
+        for part in _commands(raw):
+            capture = CAPTURE.match(part)
+            if capture:
+                sensitive = True
+                animated |= capture[1].lower() in {"movie", "anim"}
+    if not sensitive:
+        removable = {n for n, (kind, _) in enumerate(lines, 1) if kind == "view"}
+    elif animated:
+        removable.clear()
+    return sensitive, removable, terminal
+
+
 PAIR = re.compile(r"measure[ \t]+dist[ \t]+N([1-9][0-9]{0,9})[ \t]+N([1-9][0-9]{0,9})", re.I | re.ASCII)
 SCALAR = re.compile(r"parameter[ \t]+[a-zA-Z][a-zA-Z0-9_]{0,63}[ \t]+"
                     r"([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?)", re.I | re.ASCII)
@@ -37,6 +91,7 @@ from pathlib import Path
 
 import pytest
 
+from ls_prepost_mcp.automation.recipes import load_recipe
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.contracts import JobResult
 from ls_prepost_mcp.service import Service
@@ -59,11 +114,34 @@ def test_recorded_recipe():
     params = json.loads(os.getenv("LSPP_RECORDING_PARAMETERS", "{}"), object_pairs_hook=unique)
     if not isinstance(params, dict):
         raise ValueError("LSPP_RECORDING_PARAMETERS must be a JSON object")
+    spec, *_ = load_recipe(recipe, review_sha256=digest)
+    model = os.getenv("LSPP_RECORDING_MODEL")
+    if not model or not model.strip():
+        pytest.skip("Set LSPP_RECORDING_MODEL to the reviewed input model")
     service = Service(Settings.from_env())
     result = JobResult.model_validate(service.run_recipe(
-        str(recipe), parameters=params, model=os.environ["LSPP_RECORDING_MODEL"], {input_mode}review_sha256=digest
+        str(recipe), parameters=params, model=model, {input_mode}review_sha256=digest
     ))
-    assert result.status == "succeeded", result.error
+    assert not result.error, result.error
+    if result.status == "unverified" and not spec.outputs and not spec.expected_counts:
+        # No output contract was provided. Prove native completion only, never
+        # promote this run to a verified measurement or a successful export.
+        assert result.job_id
+        assert result.data.get("declared_contract_verified") is False
+        assert result.data.get("context") == "batch" and result.data.get("language") == "cfile"
+        counts = result.data.get("counts", {})
+        assert isinstance(counts, dict) and set(counts) == {"nodes", "elements", "states"}
+        assert all(type(value) is int and value >= 0 for value in counts.values())
+        logs = [item for item in result.evidence if item.kind == "native_log"]
+        assert len(logs) == 1 and logs[0].verification == "verified"
+        log = Path(logs[0].path)
+        raw = log.read_bytes()
+        assert raw and hashlib.sha256(raw).hexdigest() == logs[0].sha256
+        marker = log.with_name("complete.txt")
+        assert marker.is_file()
+        assert marker.read_text().split() == [str(counts[key]) for key in ("nodes", "elements", "states")]
+    else:
+        assert result.status == "succeeded", result.error
     assert result.backend == "lsprepost" and not result.data["native_echo"]["decoding_lossy"]
     assert not result.data["native_echo"]["errors"]
     assert result.data["recipe"]["review_sha256"] == digest
@@ -94,8 +172,18 @@ def _png_output(line):
 def _classify(raw, file_type, states):
     text = raw.strip(" \t\r\n")
     command = re.sub("[ \t]+", " ", text.lower())
-    if not text or text.startswith(("$", "#")):
+    if not text or text.startswith(("$", "#")) or command.split(" ", 1)[0] == "c":
         return "comment", {}
+    if command in {"exit", "quit"}:
+        return "terminal", {}
+    if VIEW_NUMBERS.fullmatch(command):
+        op, *args = command.split()
+        values = [float(v) for v in args]
+        if not all(math.isfinite(v) for v in values) or (op == "zoom" and values[0] <= 0):
+            return "unverified", {}
+        if op == "background" and not all(0 <= v <= 1 for v in values):
+            return "unverified", {}
+        return "view", {}
     if command in VIEWS or re.fullmatch("(showlegend|showtriad|timestamp|title toggle) [01]", command):
         return "view", {}
     if command in {"measure axes set 0", "measure scalefactor 1"}:
@@ -201,15 +289,17 @@ def _convert(raw, bindings, file_type="keyword", states=None):
     lines = [_classify(line, file_type, states) for line in original]
     automatic = bindings is None
     bindings, params, edits = _bindings(bindings, lines, file_type)
-    # A recording can mix CR, LF and CRLF. Multiline ^ alone misses a bare CR.
-    view_sensitive = bool(re.search(r"(?i)(?:^|[;\r\n])[ \t]*(?:print|movie|anim|save[ \t]+picture)\b", text))
+    view_sensitive, removable, terminal = _recording_scope(original, lines)
     images = []
     removed, unverified, mapping, result = [], [], [], []
     for number, (line, (kind, fields)) in enumerate(zip(original, lines, strict=True), 1):
-        if kind == "view" and not view_sensitive:
+        if kind == "terminal":
+            # The batch wrapper supplies exit after writing its completion marker.
+            continue
+        if number in removable:
             removed.append(number)
             continue
-        if file_type == "d3plot" and kind == "unverified" and (output := _png_output(line)):
+        if kind == "unverified" and (output := _png_output(line)):
             kind = "print_png"
             images.append(output)
         if kind == "unverified":
@@ -222,11 +312,15 @@ def _convert(raw, bindings, file_type="keyword", states=None):
         raise ValueError("Recording contains no executable non-view commands")
     audit = dict(bindings=bindings, removed_view_lines=removed, unverified_lines=unverified,
                  retained=mapping, source_sha256=_digest(raw), view_sensitive=view_sensitive)
+    if terminal:
+        audit["terminal_lines"] = terminal
     if file_type == "d3plot":
         audit.update(input_kind=file_type, recorded_images=images)
         if automatic:
             audit["ambiguous_fields"] = [name for name in ("state", "fringe")
                                          if sum(kind == name for kind, _ in lines) > 1]
+    elif images:
+        audit["recorded_images"] = images
     return "".join(result), dict(type="object", properties=params, additionalProperties=False), audit
 
 
@@ -239,7 +333,7 @@ class RecordingRecipeTools:
         expected_counts: dict[str, StrictInt] | None = None,
         file_type: Literal["keyword", "d3plot"] = "keyword",
     ) -> dict:
-        """Convert a UTF-8 GUI .cfile to a batch candidate without execution. Preserve unknown lines as unverified and retain views for image capture. Default keyword binds start_id and end_id of the first measure dist. With file_type=d3plot, auto-bind a unique state and a unique fringe code, and infer distinct job-local PNG contracts if outputs is omitted. Use bindings=[] for literal replay or [{line,field,name}] with original 1-based lines. Fields include start_id, end_id, selection entity_id, parameter value, and d3plot state or fringe. Repeat a name only for matching recorded values and kinds. Review commands, model and overrides before run_recipe with the same file_type and review_sha256. Includes audit and opt-in L2 test."""
+        """Convert a UTF-8 GUI .cfile to a batch candidate without execution. Preserve unknown lines as unverified. Remove superseded orientations before stills, preserve animation cameras and let batch handle terminal exit/quit. Default keyword binds start_id and end_id of the first measure dist. With file_type=d3plot, auto-bind a unique state and a unique fringe code. Infer distinct job-local PNG contracts for either model kind if outputs is omitted. Use bindings=[] for literal replay or [{line,field,name}] with original 1-based lines. Fields include start_id, end_id, selection entity_id, parameter value, and d3plot state or fringe. Repeat a name only for matching recorded values and kinds. Review commands, model and overrides before run_recipe with the same file_type and review_sha256. Includes audit and opt-in L2 test. Without counts or outputs the test checks native completion only."""
         source = self.settings.input_path(recording)
         if source.suffix.lower() != ".cfile" or source.stat().st_size > 1024**2:
             raise ValueError("Expected a local .cfile up to 1 MiB")
@@ -254,6 +348,12 @@ class RecordingRecipeTools:
         if any(item["name"].casefold() in unique_images and item["kind"] != "png" for item in declared):
             raise ValueError("A recorded PNG output must use the png contract")
         warnings = []
+        if audit.get("terminal_lines"):
+            warnings.append("Trailing exit/quit handled by the batch wrapper after completion checks.")
+        if any(re.match(r"(?i)(?:runpython|runscript|openc?[ \t]+command)\b", part)
+               for line, row in zip(template.splitlines(), audit["retained"], strict=True)
+               if row["kind"] == "unverified" for part in _commands(line)):
+            warnings.append("External scripts require declared dependencies. Review and bundle them through run_script.")
         if audit["unverified_lines"]:
             warnings.append("Unknown commands retained. Review all effects before trusted replay.")
         if audit.get("ambiguous_fields"):

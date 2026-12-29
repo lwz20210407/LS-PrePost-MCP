@@ -15,7 +15,7 @@ from .cards import insert_card
 from .fields import FieldError, single_line
 
 if TYPE_CHECKING:
-    from .blocks import SourceFile
+    from .blocks import Block, SourceFile
     from .deck import KeywordDeck
 
 _EPS = tuple(f"eps{i}" for i in range(1, 9)) + tuple(f"es{i}" for i in range(1, 9))
@@ -104,6 +104,8 @@ def add_material(deck: KeywordDeck, recipe: str, params: dict, *, mid: int | Non
     for name in ("lcss", "lcsr"):
         if name in values:
             values[name] = _require_defined(deck, "curve", values[name], name)
+            if values[name] <= 0:
+                raise FieldError(f"{keyword}: {name.upper()} must identify a positive curve ID")
     result = _insert(deck, "material", keyword, values, mid, title, file)
     if recipe == "johnson_cook":
         result["note"] = "solid parts with *MAT_JOHNSON_COOK also need an EOS (eosid on the part)"
@@ -147,11 +149,16 @@ def add_hourglass(deck: KeywordDeck, params: dict, *, hgid: int | None = None, t
     return _insert(deck, "hourglass", keyword, _params(params, required, optional, keyword), hgid, title, file)
 
 
-def _part_block(deck: KeywordDeck, pid: int) -> object:
-    for block in deck.blocks("*PART"):
-        if pid in deck.layout(block).rows:
-            return block
-    raise FieldError(f"Part {pid} is not defined in a *PART block")
+def _part_block(deck: KeywordDeck, pid: int) -> tuple[Block, int | None]:
+    matches = [(block, pid) for block in deck.blocks("*PART") if pid in deck.layout(block).rows]
+    for block in deck.blocks("*PART_CONTACT"):
+        if deck.get(block, "pid").value == pid:
+            matches.append((block, None))
+    if len(matches) > 1:
+        raise FieldError(f"Part {pid} has multiple definitions")
+    if not matches:
+        raise FieldError(f"Part {pid} is not defined in a *PART block or *PART_CONTACT")
+    return matches[0]
 
 
 def _part_fields(deck: KeywordDeck, values: dict) -> dict[str, int]:
@@ -179,7 +186,9 @@ def add_part(deck: KeywordDeck, *, title: str, secid: int, mid: int, eosid: int 
             raise FieldError(f"Part ID {pid} is already defined by a nodal rigid body")
         raise FieldError(f"Part {pid} is already defined")
     card = [pid, fields["secid"], fields["mid"], fields["eosid"], fields["hgid"], 0, 0, fields["tmid"]]
-    block = deck.insert(f"*PART\n{single_line(title, 'Part heading')}\n" + "".join(f"{v:>10}" for v in card) + "\n", file=file)[0]
+    width = 20 if deck.format == "long" else 10
+    data = "".join(f"{v:>{width}}" for v in card)
+    block = deck.insert(f"*PART\n{single_line(title, 'Part heading')}\n{data}\n", file=file)[0]
     read = {name: deck.get(block, name, row=pid).value for name in fields}
     if any(int(read[name] or 0) != value for name, value in fields.items()):
         deck.delete(block, force=True)
@@ -193,11 +202,11 @@ def set_part(deck: KeywordDeck, pid: int, **fields: int) -> dict:
     if unknown or not fields:
         raise FieldError(f"set_part changes {sorted(PART_REFS)}; got {sorted(fields) or 'nothing'}")
     pid = exact_integer(pid, "Part PID")
-    block = _part_block(deck, pid)
+    block, row = _part_block(deck, pid)
     fields = _part_fields(deck, fields)
     for name, value in fields.items():
-        deck.set(block, name, value, row=pid)
-    return {"keyword": "*PART", "pid": pid, "changed": fields}
+        deck.set(block, name, value, row=row)
+    return {"keyword": block.name, "pid": pid, "changed": fields}
 
 
 KINDS = {"material": add_material, "eos": add_eos, "section": add_section, "hourglass": add_hourglass}

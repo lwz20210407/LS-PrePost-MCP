@@ -10,13 +10,19 @@ from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.service import Service
 from tests.test_model_recipes import ROOT, STEEL, specimen
 
+ENGINE_FILES = (
+    "_identity", "access", "blocks", "cards", "deck", "fields", "keyword_docs", "layouts", "operations",
+    "parameters", "persist", "preflight", "references", "schema", "scope", "text", "tree", "includes",
+)
+
 
 @pytest.fixture
 def private_registry(tmp_path, monkeypatch):
     repository = tmp_path / "registry-repository"
     package = repository / "src/ls_prepost_mcp"
     for relative in ("data/model_recipes.json", "domain/model/materials.py", "domain/model/controls.py",
-                     "automation/recipes.py", "core/validation.py"):
+                     "automation/recipes.py", "core/validation.py", "model_recipes.py", "model_target_tools.py",
+                     *(f"domain/model/{name}.py" for name in ENGINE_FILES)):
         target = package / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / "src/ls_prepost_mcp" / relative, target)
@@ -86,3 +92,44 @@ def test_run_uses_one_loaded_snapshot_and_bare_latest_remains_explicit(tmp_path,
     latest = service.run_recipe(row["id"], dict(units="mm-t-s", mid=8, params=copy.deepcopy(STEEL)), str(source))
     assert latest["status"] == "succeeded" and len(calls) == 1
     assert latest["data"]["recipe"]["reference_policy"] == "explicit_latest"
+
+
+@pytest.mark.parametrize("relative", [
+    "model_recipes.py", "model_target_tools.py", *(f"domain/model/{name}.py" for name in ENGINE_FILES),
+])
+def test_edit_engine_source_change_invalidates_the_discovered_reference(tmp_path, private_registry, relative):
+    service = Service(Settings(tmp_path / "work"))
+    before = discovered(service)
+    path = model_recipes.PACKAGE / relative
+    path.write_bytes(path.read_bytes() + b"\n# changed engine\n")
+    assert discovered(service)["reference"] != before["reference"]
+    with pytest.raises(ValueError, match="stale"):
+        service.run_recipe(before["reference"], dict(units="mm-t-s", mid=7, params=STEEL), "unused.k")
+    assert not (tmp_path / "work").exists()
+
+
+def test_offline_index_uses_requested_sources_without_importing_them(tmp_path, private_registry):
+    repository, _ = private_registry
+    source = tmp_path / "snapshot"
+    package = source / "src/ls_prepost_mcp"
+    shutil.copytree(repository / "src/ls_prepost_mcp", package)
+    local = model_recipes.load_registry()[3]
+    for relative in ["model_recipes.py", "domain/model/materials.py", "domain/model/cards.py"]:
+        (package / relative).write_text("raise RuntimeError('never import an index source')\n", encoding="ascii")
+    indexed = model_recipes.load_registry(source)[3]
+    for key in ("provider", "field_contract", "cards"):
+        assert indexed[key]["locator"] == local[key]["locator"]
+        assert indexed[key]["sha256_lf"] != local[key]["sha256_lf"]
+    assert model_recipes.load_registry()[3] == local
+
+
+@pytest.mark.parametrize("name", ["lcss", "lcsr"])
+def test_nonpositive_mat024_curves_rejected_before_dispatch(tmp_path, name):
+    service = Service(Settings(tmp_path / "work"))
+    row = next(item for item in service.find_recipe(task_id="P03", channel="keyword", include_candidates=True)
+               if item["id"] == "model:mat-024-piecewise-linear-plasticity")
+    prop = row["parameters"]["properties"]["params"]["properties"][name]
+    assert prop["type"] == "integer" and prop["minimum"] == 1
+    with pytest.raises(ValueError, match="Recipe parameters:.*minimum"):
+        service.run_recipe(row["reference"], dict(units="mm-t-s", mid=7, params={**STEEL, name: 0}), "unused.k")
+    assert not (tmp_path / "work").exists()

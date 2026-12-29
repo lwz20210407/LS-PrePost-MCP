@@ -73,7 +73,7 @@ def test_tensor_units_required_before_job_creation(model, tmp_path):
     assert not service.jobs.list()
 
 
-@pytest.mark.parametrize("fault", [None, "missing_id", "duplicate_id", "value", "state", "time", "failed"])
+@pytest.mark.parametrize("fault", [None, "missing_id", "duplicate_id", "value", "state", "time", "near_time", "extra_field", "duplicate_column", "failed"])
 def test_native_check_compares_independent_export_without_replacing_reader_values(model, tmp_path, monkeypatch, fault):
     import csv
     import hashlib
@@ -95,6 +95,14 @@ def test_native_check_compares_independent_export_without_replacing_reader_value
             rows[0][0] = 2
         elif fault == "time":
             rows[0][1] = 0.5
+        elif fault == "near_time":
+            rows[0][1] = 1.0000005
+        if fault == "extra_field":
+            rows[0].append(7.)
+        if fault == "duplicate_column":
+            fields = [*fields, fields[-1]]
+            for row in rows:
+                row.append(row[-1])
         with output.open("w", newline="", encoding="utf8") as stream:
             writer = csv.writer(stream)
             writer.writerow(["state", "time", "entity_id", *fields])
@@ -111,6 +119,7 @@ def test_native_check_compares_independent_export_without_replacing_reader_value
         assert result["error"] and not result["artifacts"]
     else:
         assert result["data"]["native_comparison"]["max_absolute_error"] == 0
+        assert result["data"]["native_comparison"]["time_rtol"] == 2e-7
         assert result["data"]["backend"].startswith("lasso")
         assert result["data"]["native_comparison"]["backend"] == "lsprepost"
 

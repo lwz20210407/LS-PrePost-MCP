@@ -151,7 +151,41 @@ def test_context_replay_source_and_prior_counterexamples():
         "src/ls_prepost_mcp/" + name + ".py"
         for name in ("domain/model/geometry", "domain/model/operations", "model_target_tools", "server")
     }
-    for filename, sha in live.items():
+    path = FOLDER / "context-68.json"
+    assert digest(path) == "75a1726df895a7c9c1cb2759445ff8f7b3a3e0fb7432557ff4afe639ae9e4068"
+    new = json.loads(path.read_bytes())
+    assert new["revision"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert new["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert new["snapshot"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    assert new["source_count"] == 1333 and new["native"] is False
+    assert new.keys() == contact.keys()
+    assert {k for k in new if new[k] != contact[k]} == {"revision", "tree", "snapshot", "modules", "cases", "source_count"}
+    checked = new["modules"]
+    assert checked.keys() == live.keys() and len(checked) == 29
+    assert {k for k in live if live[k] != checked[k]} == {
+        "src/ls_prepost_mcp/" + name + ".py" for name in (
+            "domain/model/deck", "domain/model/operations", "domain/model/quality", "domain/model/references",
+            "domain/results/export", "domain/results/lasso_backend", "field_metrics_tools", "field_publication",
+            "post_tools", "service", "tensor_field",
+        )
+    }
+    path = FOLDER / "context-69r.json"
+    assert digest(path) == "5c5850ca5b52b16fb5fad04bbe87299f23482f1c5a9c217fa4db04bd0aafac1b"
+    refreshed = json.loads(path.read_bytes())
+    assert refreshed["revision"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert refreshed["tree"] == "a65b482710788d1c2250d84d62d5384235b52ff0"
+    assert refreshed["snapshot"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
+    assert refreshed["source_count"] == 1349 and refreshed["native"] is False
+    assert refreshed.keys() == new.keys()
+    assert {k for k in new if refreshed[k] != new[k]} == {
+        "revision", "tree", "snapshot", "modules", "cases", "source_count",
+    }
+    modules = refreshed["modules"]
+    assert modules.keys() == checked.keys()
+    assert {k for k in modules if modules[k] != checked[k]} == {
+        "src/ls_prepost_mcp/domain/model/" + name + ".py" for name in ("geometry", "operations", "references")
+    }
+    for filename, sha in modules.items():
         assert digest(ROOT / filename) == sha, filename
     ids = set()
     for before, after in zip(RECORD["cases"], active["cases"], strict=True):
@@ -179,6 +213,18 @@ def test_context_replay_source_and_prior_counterexamples():
     assert len(ids) == 276
     _compare_replay(current, contact, ids)
     assert len(ids) == 322
+    proof = FOLDER / "context-68-csv.json"
+    assert digest(proof) == "cef4d2f88c60ba09499a0e5390f441b2ba5bf20e090e7734489bcecbc389f253"
+    fields = json.loads(proof.read_bytes())
+    assert sorted(x["count"] for x in fields.values()) == [46, 784, 3800]
+    assert len(fields) == len({v["current"] for v in fields.values()}) == 3
+    for row in fields.values():
+        for name in ("metadata_sha256", "data_sha256", "current"):
+            assert re.fullmatch("[0-9a-f]{64}", row[name])
+    _compare_replay(contact, new, ids, fields=fields)
+    assert len(ids) == 368
+    _compare_replay(new, refreshed, ids)
+    assert len(ids) == 414
     assert [(e["pid"], e["unrelated_card"]) for e in RECORD["counterexamples"]] == [
         (120, "*ELEMENT_BEAM"), (1, "*ELEMENT_MASS_PART")]
     for row in RECORD["counterexamples"]:
@@ -237,7 +283,8 @@ def test_corner_nodes_retain_multiple_part_and_material_links():
     assert shared["declared_material_ids"] == [100, 110, 310]
 
 
-def _compare_replay(previous, current, ids):
+def _compare_replay(previous, current, ids, *, fields=None):
+    used = []
     for baseline, fresh in zip(previous["cases"], current["cases"], strict=True):
         assert fresh == dict(baseline, jobs=fresh["jobs"])
         assert fresh["jobs"].keys() == baseline["jobs"].keys() == {"full", "compact"}
@@ -245,8 +292,16 @@ def _compare_replay(previous, current, ids):
             assert rows.keys() == baseline["jobs"][profile].keys()
             for role, entry in rows.items():
                 old = baseline["jobs"][profile][role]
+                if fields is not None and role == "field":
+                    prior, = old["csv"]
+                    # Only header order changed. The old and new raw digests are retained.
+                    assert fields[prior]["current"] != prior
+                    used.append(prior)
+                    old = dict(old, csv=[fields[prior]["current"]])
                 assert entry == dict(old, job_id=entry["job_id"], manifest_sha256=entry["manifest_sha256"])
                 assert re.fullmatch("[0-9a-f]{32}", entry["job_id"]) and entry["job_id"] not in ids
                 assert re.fullmatch("[0-9a-f]{64}", entry["manifest_sha256"])
                 assert entry["manifest_sha256"] != old["manifest_sha256"]
                 ids.add(entry["job_id"])
+    if fields is not None:
+        assert sorted(used) == sorted(list(fields) * 2)

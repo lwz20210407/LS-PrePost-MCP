@@ -462,7 +462,8 @@ def _verify(service, plan, result, code, outputs):
         _require(not os.path.lexists(report) and not job["artifacts"] and not result.artifacts,
                  "Unexpected file from the count-only job")
     return dict(job_id=result.job_id, program_sha256=token, log_sha256=receipt.sha256,
-                file_version=process["capabilities"]["file_version"], count=count, max_depth=peak), rows
+                file_version=process["capabilities"]["file_version"], count=count, max_depth=peak,
+                peak_token=token_text), rows
 
 
 def _summary(plan, passes, rows):

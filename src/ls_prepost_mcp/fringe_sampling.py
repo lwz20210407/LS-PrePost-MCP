@@ -19,6 +19,7 @@ from .native_results import STRESS_KEYS, field_script
 from .result_validity import PhysicalValidity
 
 RTOL = 2e-5
+TIME_RTOL = 2e-7
 
 
 @dataclass(frozen=True)
@@ -84,16 +85,16 @@ def _table(path, ids, state, time):
         rows = csv.reader(stream)
         require(next(rows, None) == ["state", "time", "entity_id", *STRESS_KEYS], "Unexpected tensor columns")
         for row in rows:
-            require(len(row) == 9 and row[0] == str(state) and math.isclose(float(row[1]), time, rel_tol=2e-7),
-                    "Wrong native shell state or time")
+            require(len(row) == 9 and row[0] == str(state) and math.isclose(float(row[1]), time, rel_tol=TIME_RTOL),
+                    "Wrong native tensor state or time")
             uid = int(row[2])
-            require(str(uid) == row[2] and uid in expected and uid not in values, "Unexpected native shell ID")
+            require(str(uid) == row[2] and uid in expected and uid not in values, "Unexpected native tensor ID")
             values[uid] = [float(x) for x in row[3:]]
-    require(values.keys() == expected, "Incomplete native shell population")
+    require(values.keys() == expected, "Incomplete native tensor population")
     return np.asarray([values[uid] for uid in ids])
 
 
-def _verified_export(folder, job, chosen, snapshot, exe, version, state, time, layer):
+def _verified_export(folder, job, chosen, snapshot, exe, version, state, time, layer, units):
     """Bind both CSVs to the exact native job, its physical mask, SCL and staged family."""
     ids = chosen.ids
     params, data = job["parameters"], job["data"]
@@ -104,12 +105,12 @@ def _verified_export(folder, job, chosen, snapshot, exe, version, state, time, l
             and job["backend"] == "lsprepost" and job["native_channel"] == "scl",
             "Native shell job input or executable changed")
     require(params["domain"] == "shell" and params["entity_ids"] == ids and params["states"] == [state]
-            and params["fields"] == data["fields"] == STRESS_KEYS and params["units"] == "as_stored"
+            and params["fields"] == data["fields"] == STRESS_KEYS and params["units"] == units
             and params["integration_point"] == data["integration_point"] == layer
             and params["field_spec"] == spec and spec["selection"] == ResultSelection("shell", ids, [state]).describe()
             and spec["sampling"] == sampling.describe() and spec["fields"] == STRESS_KEYS
             and spec["sampling_by_field"] == dict.fromkeys(STRESS_KEYS, sampling.describe())
-            and spec["units"]["label"] == "as_stored", "Native shell sampling mismatch")
+            and spec["units"]["label"] == units, "Native shell sampling mismatch")
     require(params["validity_policy"] == data["validity_policy"] == "alive"
             and data["physical_deletion_filter_applied"] is True and data["validity"] == chosen.validity
             and data["excluded_deleted_count"] == 0
@@ -165,7 +166,7 @@ class ShellPoint:
             require(path.resolve(strict=True) == path and digest(path) == checksum, "Changed shell evidence")
 
 
-def resolve(service, snapshot, exe, version, state, time, part_id, layer, jobs, *, averaged):
+def resolve(service, snapshot, exe, version, state, time, part_id, layer, jobs, *, averaged, units="as_stored"):
     """No universal layer map. Recompute for every request, including another state or Part."""
     require(layer in LAYERS and version is not None, "Shell auto requires an explicit layer and verified build")
     with reading_family(snapshot.plan.source, snapshot=snapshot) as reader:
@@ -176,16 +177,16 @@ def resolve(service, snapshot, exe, version, state, time, part_id, layer, jobs, 
     del db
     require(not averaged or len(chosen.population) == len(chosen.ids), "Cannot average across deleted shells")
     job = service.extract_native_fields(str(snapshot.plan.source), "shell", list(chosen.ids), [state],
-                                        list(STRESS_KEYS), layer, "as_stored", validity_policy="alive")
+                                        list(STRESS_KEYS), layer, units, validity_policy="alive")
     jobs["tensor"] = job.get("job_id")
     require(job["status"] == "succeeded" and job["action"] == "extract_native_fields"
             and re.fullmatch("[0-9a-f]{32}", job["job_id"]), f"Failed native shell export: {job.get('error')}")
     folder = service.settings.workspace / "jobs" / job["job_id"]
-    native, hashes = _verified_export(folder, job, chosen, snapshot, exe, version, state, time, layer)
+    native, hashes = _verified_export(folder, job, chosen, snapshot, exe, version, state, time, layer, units)
     snapshot.verify()
     proof = match(chosen.stored, native)
     proof.update(method="unique_six_component_match", native_layer=layer, components=list(STRESS_KEYS),
-                 file_version=version, state=state, time=time, part_id=part_id, units="as_stored",
+                 file_version=version, state=state, time=time, part_id=part_id, units=units,
                  selection=job["data"]["field_spec"]["selection"],
                  active=len(chosen.ids), excluded=len(chosen.population) - len(chosen.ids), sha256=hashes)
     return ShellPoint(chosen, native, folder, proof)

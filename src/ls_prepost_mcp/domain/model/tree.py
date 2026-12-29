@@ -8,7 +8,17 @@ from typing import TYPE_CHECKING
 
 from . import access
 from .blocks import Block, SourceFile
-from .includes import Resolution, classify, file_names, identity, is_network, joined, resolve
+from .includes import (
+    AmbiguousIncludePath,
+    Resolution,
+    classify,
+    file_names,
+    identity,
+    is_network,
+    joined,
+    require_unambiguous,
+    resolve,
+)
 from .text import deck_format
 
 if TYPE_CHECKING:
@@ -62,8 +72,9 @@ def walk(deck: KeywordDeck, source: SourceFile, stack: list[str]) -> None:
     """
     start = deck.reference_count
     for block in source.keyword_blocks():
-        if block.name == "*KEYWORD" and source is deck.main:
-            deck.format = deck_format(block.keyword.extra if block.keyword else "")
+        if source is deck.main and block.name in {"*KEYWORD", "*KEYWORD_LONG"}:
+            extra = block.keyword.extra if block.keyword else ""
+            deck.format = "long" if block.name == "*KEYWORD_LONG" else deck_format(extra)
         kind = classify(block.name)
         if kind is None:
             continue
@@ -86,14 +97,15 @@ def walk(deck: KeywordDeck, source: SourceFile, stack: list[str]) -> None:
                                                 error_kind="network_path"))
                 deck.warnings.append(f"Network include {name!r} at {deck._where(block)} was not accessed")
                 continue
-            if kind == "path":
-                directory = Path(name)
-                deck.search_dirs.append(directory if directory.is_absolute() else joined(deck.main_dir, directory))
-                deck.includes.append(IncludeRef(source, block, kind, name, name_line=line))
-                continue
             try:
+                if kind == "path":
+                    require_unambiguous(name)
+                    directory = Path(name)
+                    deck.search_dirs.append(directory if directory.is_absolute() else joined(deck.main_dir, directory))
+                    deck.includes.append(IncludeRef(source, block, kind, name, name_line=line))
+                    continue
                 result = resolve(name, source.path.parent, deck.main_dir, deck.search_dirs)
-            except OSError as error:  # e.g. a directory that may not be listed
+            except (OSError, AmbiguousIncludePath) as error:
                 if not deck.record_unreadable:
                     raise
                 deck.includes.append(IncludeRef(source, block, kind, name, Resolution(None, "unreadable"),

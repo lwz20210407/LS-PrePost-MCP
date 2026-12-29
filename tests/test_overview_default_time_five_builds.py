@@ -5,6 +5,7 @@ import json
 import subprocess
 from pathlib import Path
 
+from tests.overview_host_evidence import verify_sources
 from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,8 +32,7 @@ def test_default_scope_preserves_unconfirmed_identity_despite_clock_agreement():
         if expected != latest["source_identity"][name]:
             blob = subprocess.check_output(["git", "show", active["actual_git_revision"] + ":" + name], cwd=ROOT)
             assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == expected
-    for name, expected in latest["source_identity"].items():
-        assert digest(ROOT / name) == expected
+    verify_sources(latest["source_identity"])
     assert [r["version"] for r in doc["runs"]] == [f"4.{v}.0.1" for v in range(10, 15)]
     counts = {"projectile": 16, "bolt": 102, "shell": 7, "long": 2001, "long-unconfirmed": 2001}
     samples, partial = 0, 0

@@ -144,6 +144,8 @@ class ReferenceReport:
     unverified_sites: list[tuple[str, int, Site]] = field(default_factory=list)
     unverified_count: int = 0
     node_set_cycles: list[list[int]] = field(default_factory=list)
+    load_issue_count: int = 0
+    load_issues: list[dict] = field(default_factory=list)
     invalid_contact_count: int = 0
     invalid_contact_surfaces: list[dict] = field(default_factory=list)
     dangling_counts: Counter[tuple[str, int]] = field(default_factory=Counter)
@@ -227,11 +229,21 @@ class ReferenceReport:
     def unused(self, kinds: tuple[str, ...] = ("section", "material", "eos", "hourglass", "curve")) -> dict:
         return {kind: sorted(self.defined.get(kind, set()) - self.referenced.get(kind, set())) for kind in kinds}
 
+    def load_issue(self, site: Site, value: str, message: str, *, first: bool = True) -> None:
+        """Keep unsupported load references distinct from a proven dangling positive ID."""
+        self.load_issue_count += 1
+        if first:
+            self.unchecked[site.keyword] += 1
+        if len(self.load_issues) < 20:
+            self.load_issues.append({**vars(site), "value": value, "message": message})
+
     def summary(self) -> dict:
         result = {"defined": {k: len(v) for k, v in self.defined.items() if v},
                 "dangling": self.dangling_count, "duplicates": len(self.duplicates()),
                 "unverified_dangling": self.unverified_count, "unverified_kinds": sorted(self.unverified_kinds),
                 "unchecked_blocks": dict(self.unchecked)}
+        if self.load_issue_count:
+            result["load_issues"] = {"count": self.load_issue_count, "sample": self.load_issues}
         if self.node_set_cycles:
             result["node_set_cycles"] = len(self.node_set_cycles)
         if conflicts := self.pid_conflicts():
@@ -277,6 +289,7 @@ class _Plan:
     refs: list[tuple[str, str]]
     coded: tuple
     members: str | None
+    load_unchecked: bool = False
 
 
 def _plans(deck: KeywordDeck, include_mesh: bool, report: ReferenceReport) -> list[_Plan]:
@@ -347,10 +360,49 @@ def _site(plan: _Plan, line_index: int, name: str, row: int | None) -> Site:
     return Site(plan.block.name, str(plan.block.file.path), plan.block.line_number + line_index, name, row)
 
 
+# Restrict the audit to supported typed cards. Zero IDs can mean "all nodes"
+# elsewhere (e.g. RIGIDWALL_PLANAR), and signed curve references have other
+# interpretations outside this contract. Leave those cases unverified.
+_LOAD_TARGETS = {
+    "*LOAD_SEGMENT_SET": ("ssid", "lcid"),
+    "*LOAD_NODE_SET": ("nsid", "lcid"),
+    "*LOAD_NODE_POINT": ("nid", "lcid"),
+    "*LOAD_BODY_X": ("lcid",), "*LOAD_BODY_Y": ("lcid",), "*LOAD_BODY_Z": ("lcid",),
+    "*BOUNDARY_NON_REFLECTING": ("ssid",),
+    "*BOUNDARY_SPC_SET": ("nsid",),
+    "*BOUNDARY_PRESCRIBED_MOTION_SET": ("nsid", "lcid"),
+    "*BOUNDARY_PRESCRIBED_MOTION_RIGID": ("pid", "lcid"),
+    "*INITIAL_VELOCITY_GENERATION": ("styp", "id"),
+}
+
+
+def _check_load(plan: _Plan, fields: dict, lookup: dict, report: ReferenceReport, row: int | None) -> None:
+    block = plan.block
+    base = lists.base_name(block.name)[0]
+    for name in _LOAD_TARGETS.get(base, ()):
+        if name not in fields:
+            continue
+        slot = fields[name].slot
+        raw = read_text(block.lines[slot.line], slot).strip()
+        value = _ident(raw, lookup)
+        if name == "styp":
+            if value in (1, 2, 3):
+                continue
+            reason = "Cannot determine initial velocity target type. Supported STYP values are 1, 2 and 3."
+        elif value is None:
+            reason = "Cannot verify this target as a positive integer reference"
+        else:
+            continue
+        report.load_issue(_site(plan, slot.line, name, row), raw, reason, first=not plan.load_unchecked)
+        plan.load_unchecked = True
+
+
 def _checked_pairs(plan: _Plan, fields: dict, lookup: dict, report: ReferenceReport,
                    row: int | None = None) -> list[tuple[str, str]]:
     """Keep invalid contact types distinct from a blank (= segment set) type field."""
     block = plan.block
+    if fields and block.name.startswith(("*LOAD_", "*BOUNDARY_", "*INITIAL_VELOCITY_GENERATION")):
+        _check_load(plan, fields, lookup, report, row)
     if not block.name.startswith("*CONTACT_") or (not fields and plan.layout.rows):
         return coded_pairs(plan.coded, fields, block, lookup)
     from .contact import SUPPORTED_CONTACTS, contact_family
@@ -544,13 +596,102 @@ class ReferencedError(FieldError):
     """A block cannot be deleted because IDs it defines are still referenced."""
 
 
-def check_delete(deck: KeywordDeck, block: Block) -> None:
+def _check_parameter_delete(deck: KeywordDeck, block: Block) -> None:
+    """Re-evaluate in the real include scope without the definitions being removed."""
+    from .parameter_audit import audit
+
+    removed = [r.definition.name for r in deck.parameters if r.block is block]
+    if not removed:
+        return
+    before, _, unread = audit(deck, True)
+    prior = {(r.block, r.definition.key) for r in deck.parameters if r.definition.error}
+    source = block.file
+    position = source.blocks.index(block)
+    source.blocks.pop(position)
+    source.invalidate_line_numbers()
+    try:
+        deck._rebuild()
+        after, sample, missing = audit(deck, True)
+        errors = [r.definition.error for r in deck.parameters
+                  if r.definition.error and (r.block, r.definition.key) not in prior]
+        if after > before or errors or len(missing) > len(unread):
+            detail = errors or [item["message"] for item in sample] or missing
+            raise ReferencedError(f"Deleting parameters {removed} leaves unresolved references: {detail[:5]}")
+    finally:
+        source.blocks.insert(position, block)
+        source.invalidate_line_numbers()
+        deck._rebuild()
+
+
+def _check_unread_elements(deck, owned, unchecked):
+    """A missing keyword schema cannot be taken as proof of no mesh users."""
+    from . import basic_elements
+
+    targets = {(kind, ident) for kind, ident in owned if kind in {"node", "part"}}
+    names = {key for key in unchecked if key.startswith("*ELEMENT_")}
+    if not targets or not names or basic_elements.named_elements_available():
+        return
+    for name in sorted(names):
+        try:
+            if name == "*ELEMENT_BEAM":
+                rows = _plain_beams(deck)
+            elif name in ("*ELEMENT_SOLID", "*ELEMENT_SHELL"):
+                _, parts, cells = basic_elements.read_standard_elements(
+                    deck, name, 8 if name == "*ELEMENT_SOLID" else 4,
+                )
+                rows = zip(parts, cells, strict=True)
+            else:
+                raise Unsupported("unrecognised connectivity")
+            for part, nodes in rows:
+                if ("part", int(part)) in targets:
+                    raise ReferencedError(f"part {part} used by {name}.pid")
+                for index, nid in enumerate(nodes, 1):
+                    if ("node", int(nid)) in targets:
+                        raise ReferencedError(f"node {nid} used by {name}.n{index}")
+        except Unsupported as error:
+            raise ReferencedError(f"Cannot exclude references from {name}: {error}") from error
+
+
+def _plain_beams(deck):
+    """Read the standard EID, PID, N1, N2 and optional orientation node for deletion checks only."""
+    import re
+
+    from .fields import is_free_format
+    from .schema import block_format
+    from .text import body
+
+    seen = set()
+    for block in deck.blocks("*ELEMENT_BEAM"):
+        if (block.name != "*ELEMENT_BEAM" or block.keyword.extra
+                or block_format(block, deck.format) != "standard" or not block.data()):
+            raise Unsupported("expected a standard beam card")
+        for index, line in block.data():
+            text = body(line).rstrip()
+            fields = text.split(",") if is_free_format(line) else [text[i:i+8] for i in range(0, len(text), 8)]
+            if len(fields) not in (4, 5) or not all(re.fullmatch(r"[0-9]{1,8}", f.strip()) for f in fields):
+                raise Unsupported(f"expected explicit beam IDs on data line {index + 1}")
+            eid, pid, *nodes = map(int, fields)
+            if eid in seen or not eid or not pid or not all(nodes[:2]):
+                raise Unsupported(f"invalid beam IDs on data line {index + 1}")
+            seen.add(eid)
+            yield pid, nodes
+
+
+def check_delete(deck: KeywordDeck, block: Block, *, row: int | None = None) -> None:
     """Raise :class:`ReferencedError` if deleting ``block`` would leave dangling references."""
+    if block.name.startswith("*PARAMETER"):
+        _check_parameter_delete(deck, block)
+        return
     owned = defined_by(deck, block)
+    if row is not None:
+        owned = [(kind, ident) for kind, ident in owned if ident == row]
     if not owned:
         return
     track = set(owned)
-    report = collect(deck, include_mesh=any(kind in MESH_KINDS for kind, _ in owned), track=track)
+    # A part's consumers include mesh elements even though the definition itself is not a mesh row.
+    mesh = any(kind == "part" or kind in MESH_KINDS for kind, _ in owned)
+    report = collect(deck, include_mesh=mesh, track=track)
+    _check_unread_elements(deck, owned, report.unchecked)
     inside = range(block.line_number, block.line_number + len(block.lines))
     problems = []
     for kind, ident in owned:

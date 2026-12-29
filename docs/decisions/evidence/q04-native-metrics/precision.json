@@ -1,0 +1,2284 @@
+{
+  "head": "ee5d35c810e1eec60c47a9795940f082dfe33741",
+  "tree": "887b47436ef1bd6127a2e9150dc469e8d9575bd4",
+  "snapshot": "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1",
+  "native_executed": false,
+  "solver_executed": false,
+  "source_before_after_equal": true,
+  "baseline": "971e4f453324796893755aa60fea973e56c7741bd8d222bb23057db817bd71a7",
+  "scripts": {
+    "examples/workflows/check_metrics.py": "344615b5a0893bc3a32dfa14cc02ea356c5f1e2af75fe830714e7dea474027bd",
+    "examples/workflows/check_solid_metrics.py": "65cee2931540b8afb8c0274dbf568a255a63c67e16a4fc06d748d87e7b308193",
+    "src/ls_prepost_mcp/domain/results/export.py": "018ecc52e5cd6f496b6a470d7861723e2d298e4786ef57d7a447bb7838c8d7ed"
+  },
+  "cases": [
+    {
+      "case": "shot02",
+      "metrics": {
+        "principal_1": {
+          "max_abs_error": 1.8568385162787138e-09,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.005770912123233404,
+              "id": 1669,
+              "state": 16
+            },
+            "max": {
+              "value": 0.018036787385941368,
+              "id": 1722,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_2": {
+          "max_abs_error": 8.664526318646892e-10,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.008063263537052348,
+              "id": 2912,
+              "state": 16
+            },
+            "max": {
+              "value": 0.010283925719684882,
+              "id": 1561,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_3": {
+          "max_abs_error": 9.234649937100992e-10,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.014397398248279271,
+              "id": 173,
+              "state": 16
+            },
+            "max": {
+              "value": 0.005097463781163598,
+              "id": 1681,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "von_mises": {
+          "max_abs_error": 1.8364546515436952e-09,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": 3.601636143939994e-05,
+              "id": 305,
+              "state": 16
+            },
+            "max": {
+              "value": 0.01781219129349309,
+              "id": 1722,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "triaxiality": {
+          "max_abs_error": 1.073093591763552e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -1.606733225022748,
+              "id": 1255,
+              "state": 16
+            },
+            "max": {
+              "value": 3.649946541553872,
+              "id": 1681,
+              "state": 16
+            }
+          },
+          "units": "1"
+        },
+        "lode_parameter": {
+          "max_abs_error": 1.761027405011717e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.9997364794227424,
+              "id": 1741,
+              "state": 16
+            },
+            "max": {
+              "value": 0.9928578291979994,
+              "id": 497,
+              "state": 16
+            }
+          },
+          "units": "1"
+        },
+        "lode_angle_rad": {
+          "max_abs_error": 8.648075822126344e-08,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": 0.00011411527293641543,
+              "id": 1741,
+              "state": 16
+            },
+            "max": {
+              "value": 1.0440993784956805,
+              "id": 497,
+              "state": 16
+            }
+          },
+          "units": "rad"
+        },
+        "lode_angle_parameter": {
+          "max_abs_error": 1.6516608192240767e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.9940829260011599,
+              "id": 497,
+              "state": 16
+            },
+            "max": {
+              "value": 0.9997820558827587,
+              "id": 1741,
+              "state": 16
+            }
+          },
+          "units": "1"
+        }
+      },
+      "checks": [
+        {
+          "quantity": "principal_1",
+          "mask": "alive",
+          "job": "b371a470e4474b19834ce572ee1135be",
+          "files": {
+            "solid_principal_1_state_16.csv": "fcba2174b17c332ce35b611ae32cd2f03ea4b74c67c32c129fbe1ff50f106dc8",
+            "solid_principal_1_state_16.npz": "3ae88a8c1a9435ea08a5846e9d2247f3ec66df0351d269280b4ec27cd3bc1950"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "principal_2",
+          "mask": "alive",
+          "job": "a039b5eaa7784b65bba2726cd1e8225c",
+          "files": {
+            "solid_principal_2_state_16.csv": "ce229934ac27270167cd415f622cf9b5d2cdde5ca68d3d8ec307ac798889611d",
+            "solid_principal_2_state_16.npz": "2baae55376684403bf94cba2519666b59fa836699155168b6afef3403848e48a"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "principal_3",
+          "mask": "alive",
+          "job": "5d72c1658dec4727828991475a3a4835",
+          "files": {
+            "solid_principal_3_state_16.csv": "6e30d2825247e976c435f64946eab5c96698acdf0bac6bf1be97dd1c6989b0a0",
+            "solid_principal_3_state_16.npz": "f18c44efb4d1388dc93ed4e4d33524045c65218dd55402962465597802d54498"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "von_mises",
+          "mask": "alive",
+          "job": "81834fafa3dd455ba54a2393f6eb853b",
+          "files": {
+            "solid_von_mises_state_16.csv": "99ec0e4e4241c6697a1b2e2d6a8ef9ad950f070488af306c678765efc567d33b",
+            "solid_von_mises_state_16.npz": "c62b06bc73d4ed77fb86bb2d0732f6117caa2698a90c427b8da0adebab845471"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "alive",
+          "job": "015506cd31804022ae8a1f5e897edb0d",
+          "files": {
+            "solid_triaxiality_state_16.csv": "ea58e95ad1002bb8279ad3c97679795b22ce742f41c53c9cd9ceab18ec3043b4",
+            "solid_triaxiality_state_16.npz": "5321c6c131f05faace346a48c20744fde1bf16abc51e68dfe1f64153c0ef4956"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "deleted",
+          "job": "6426a23a78434b5f8b65f546610f4268",
+          "files": {
+            "solid_triaxiality_state_16.csv": "15cf74321d02cefb24821032fe48558250a2a48fcad41311e8271f32b8e485a3",
+            "solid_triaxiality_state_16.npz": "bf8afe3ac0362a693a7eceac55c96e8d9a2015c5bf305452138ef9860696be7b"
+          },
+          "count": 614
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "all",
+          "job": "5eba3c7553cf48c5838cd51dfa65dd78",
+          "files": {
+            "solid_triaxiality_state_16.csv": "271bf6ea5ab47accca50db95b421891ec01d09cc66381d51e97db1b3af348e13",
+            "solid_triaxiality_state_16.npz": "81bb91870487863212ae6049d294e4d2678315784f6572c687137be42b6ecf4d"
+          },
+          "count": 5664
+        },
+        {
+          "quantity": "lode_parameter",
+          "mask": "alive",
+          "job": "5f59e396486048a4b115300ba21504d5",
+          "files": {
+            "solid_lode_parameter_state_16.csv": "d69964fd9446508763e305d177a6ee2d9e7a1b84163ef5fe0f3ea0ada8aa3494",
+            "solid_lode_parameter_state_16.npz": "3ba449a620a38bd6e6a8069bcf34c661a9f2b7e5d347b765f32fed9a51193a50"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "lode_angle_rad",
+          "mask": "alive",
+          "job": "1e3f25a056c04e87a40aae96616999b8",
+          "files": {
+            "solid_lode_angle_rad_state_16.csv": "0729ab08d151debd5b28471d4e9324ef6449d3b26ccac603f698b6ee2c902db5",
+            "solid_lode_angle_rad_state_16.npz": "5bce3406e227b96402884728be39d8ac1a491da1e757cc0c80bcdf2d64526681"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "lode_angle_parameter",
+          "mask": "alive",
+          "job": "69b5b77e4d6f4bcfb74fa6687e48e047",
+          "files": {
+            "solid_lode_angle_parameter_state_16.csv": "83b555cb02145f67277f14dc58546b726a6723917b5ca788d50f6c0bab0a27a6",
+            "solid_lode_angle_parameter_state_16.npz": "167c1dc9e2e7ed61212cd7a1d44fbd2598d89a6e82dfecd4774132ffc65efc4c"
+          },
+          "count": 5050
+        }
+      ],
+      "rounding_differences": 45228
+    },
+    {
+      "case": "shot-410",
+      "metrics": {
+        "principal_1": {
+          "max_abs_error": 1.8568385162787138e-09,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.005770912123233404,
+              "id": 1669,
+              "state": 16
+            },
+            "max": {
+              "value": 0.018036787385941368,
+              "id": 1722,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_2": {
+          "max_abs_error": 8.664526318646892e-10,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.008063263537052348,
+              "id": 2912,
+              "state": 16
+            },
+            "max": {
+              "value": 0.010283925719684882,
+              "id": 1561,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_3": {
+          "max_abs_error": 9.234649937100992e-10,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.014397398248279271,
+              "id": 173,
+              "state": 16
+            },
+            "max": {
+              "value": 0.005097463781163598,
+              "id": 1681,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "von_mises": {
+          "max_abs_error": 1.8364546515436952e-09,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": 3.601636143939994e-05,
+              "id": 305,
+              "state": 16
+            },
+            "max": {
+              "value": 0.01781219129349309,
+              "id": 1722,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "triaxiality": {
+          "max_abs_error": 1.073093591763552e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -1.606733225022748,
+              "id": 1255,
+              "state": 16
+            },
+            "max": {
+              "value": 3.649946541553872,
+              "id": 1681,
+              "state": 16
+            }
+          },
+          "units": "1"
+        },
+        "lode_parameter": {
+          "max_abs_error": 1.761027405011717e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.9997364794227424,
+              "id": 1741,
+              "state": 16
+            },
+            "max": {
+              "value": 0.9928578291979994,
+              "id": 497,
+              "state": 16
+            }
+          },
+          "units": "1"
+        },
+        "lode_angle_rad": {
+          "max_abs_error": 8.648075822126344e-08,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": 0.00011411527293641543,
+              "id": 1741,
+              "state": 16
+            },
+            "max": {
+              "value": 1.0440993784956805,
+              "id": 497,
+              "state": 16
+            }
+          },
+          "units": "rad"
+        },
+        "lode_angle_parameter": {
+          "max_abs_error": 1.6516608192240767e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.9940829260011599,
+              "id": 497,
+              "state": 16
+            },
+            "max": {
+              "value": 0.9997820558827587,
+              "id": 1741,
+              "state": 16
+            }
+          },
+          "units": "1"
+        }
+      },
+      "checks": [
+        {
+          "quantity": "principal_1",
+          "mask": "alive",
+          "job": "e750ab23d01b42fb94d9c16cca8fb1fd",
+          "files": {
+            "solid_principal_1_state_16.csv": "fcba2174b17c332ce35b611ae32cd2f03ea4b74c67c32c129fbe1ff50f106dc8",
+            "solid_principal_1_state_16.npz": "3ae88a8c1a9435ea08a5846e9d2247f3ec66df0351d269280b4ec27cd3bc1950"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "principal_2",
+          "mask": "alive",
+          "job": "da1fa8a9bc7a4e7eb23d1d1e335c80bf",
+          "files": {
+            "solid_principal_2_state_16.csv": "ce229934ac27270167cd415f622cf9b5d2cdde5ca68d3d8ec307ac798889611d",
+            "solid_principal_2_state_16.npz": "2baae55376684403bf94cba2519666b59fa836699155168b6afef3403848e48a"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "principal_3",
+          "mask": "alive",
+          "job": "46f8b4a4817341dfa7d0010455fe2af6",
+          "files": {
+            "solid_principal_3_state_16.csv": "6e30d2825247e976c435f64946eab5c96698acdf0bac6bf1be97dd1c6989b0a0",
+            "solid_principal_3_state_16.npz": "f18c44efb4d1388dc93ed4e4d33524045c65218dd55402962465597802d54498"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "von_mises",
+          "mask": "alive",
+          "job": "7eb5c70fb1c2400f8ea03c15ee9f1b0e",
+          "files": {
+            "solid_von_mises_state_16.csv": "99ec0e4e4241c6697a1b2e2d6a8ef9ad950f070488af306c678765efc567d33b",
+            "solid_von_mises_state_16.npz": "c62b06bc73d4ed77fb86bb2d0732f6117caa2698a90c427b8da0adebab845471"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "alive",
+          "job": "22d5b6b62af24e74bbf3d5f85ceeceff",
+          "files": {
+            "solid_triaxiality_state_16.csv": "ea58e95ad1002bb8279ad3c97679795b22ce742f41c53c9cd9ceab18ec3043b4",
+            "solid_triaxiality_state_16.npz": "5321c6c131f05faace346a48c20744fde1bf16abc51e68dfe1f64153c0ef4956"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "deleted",
+          "job": "f2cb671f0a3a4c1bb7d0e9086ce64394",
+          "files": {
+            "solid_triaxiality_state_16.csv": "15cf74321d02cefb24821032fe48558250a2a48fcad41311e8271f32b8e485a3",
+            "solid_triaxiality_state_16.npz": "bf8afe3ac0362a693a7eceac55c96e8d9a2015c5bf305452138ef9860696be7b"
+          },
+          "count": 614
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "all",
+          "job": "0aadbb0beb2c4fde8e903a8862e126e3",
+          "files": {
+            "solid_triaxiality_state_16.csv": "271bf6ea5ab47accca50db95b421891ec01d09cc66381d51e97db1b3af348e13",
+            "solid_triaxiality_state_16.npz": "81bb91870487863212ae6049d294e4d2678315784f6572c687137be42b6ecf4d"
+          },
+          "count": 5664
+        },
+        {
+          "quantity": "lode_parameter",
+          "mask": "alive",
+          "job": "d5ce90cdf337422aa359ca9ee9e34a66",
+          "files": {
+            "solid_lode_parameter_state_16.csv": "d69964fd9446508763e305d177a6ee2d9e7a1b84163ef5fe0f3ea0ada8aa3494",
+            "solid_lode_parameter_state_16.npz": "3ba449a620a38bd6e6a8069bcf34c661a9f2b7e5d347b765f32fed9a51193a50"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "lode_angle_rad",
+          "mask": "alive",
+          "job": "649674c46cd440078da6f62e794c71d7",
+          "files": {
+            "solid_lode_angle_rad_state_16.csv": "0729ab08d151debd5b28471d4e9324ef6449d3b26ccac603f698b6ee2c902db5",
+            "solid_lode_angle_rad_state_16.npz": "5bce3406e227b96402884728be39d8ac1a491da1e757cc0c80bcdf2d64526681"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "lode_angle_parameter",
+          "mask": "alive",
+          "job": "138f49300fd14c2c85c728af169894e0",
+          "files": {
+            "solid_lode_angle_parameter_state_16.csv": "83b555cb02145f67277f14dc58546b726a6723917b5ca788d50f6c0bab0a27a6",
+            "solid_lode_angle_parameter_state_16.npz": "167c1dc9e2e7ed61212cd7a1d44fbd2598d89a6e82dfecd4774132ffc65efc4c"
+          },
+          "count": 5050
+        }
+      ],
+      "rounding_differences": 45228
+    },
+    {
+      "case": "shot-411",
+      "metrics": {
+        "principal_1": {
+          "max_abs_error": 1.8568385162787138e-09,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.005770912123233404,
+              "id": 1669,
+              "state": 16
+            },
+            "max": {
+              "value": 0.018036787385941368,
+              "id": 1722,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_2": {
+          "max_abs_error": 8.664526318646892e-10,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.008063263537052348,
+              "id": 2912,
+              "state": 16
+            },
+            "max": {
+              "value": 0.010283925719684882,
+              "id": 1561,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_3": {
+          "max_abs_error": 9.234649937100992e-10,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.014397398248279271,
+              "id": 173,
+              "state": 16
+            },
+            "max": {
+              "value": 0.005097463781163598,
+              "id": 1681,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "von_mises": {
+          "max_abs_error": 1.8364546515436952e-09,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": 3.601636143939994e-05,
+              "id": 305,
+              "state": 16
+            },
+            "max": {
+              "value": 0.01781219129349309,
+              "id": 1722,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "triaxiality": {
+          "max_abs_error": 1.073093591763552e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -1.606733225022748,
+              "id": 1255,
+              "state": 16
+            },
+            "max": {
+              "value": 3.649946541553872,
+              "id": 1681,
+              "state": 16
+            }
+          },
+          "units": "1"
+        },
+        "lode_parameter": {
+          "max_abs_error": 1.761027405011717e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.9997364794227424,
+              "id": 1741,
+              "state": 16
+            },
+            "max": {
+              "value": 0.9928578291979994,
+              "id": 497,
+              "state": 16
+            }
+          },
+          "units": "1"
+        },
+        "lode_angle_rad": {
+          "max_abs_error": 8.648075822126344e-08,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": 0.00011411527293641543,
+              "id": 1741,
+              "state": 16
+            },
+            "max": {
+              "value": 1.0440993784956805,
+              "id": 497,
+              "state": 16
+            }
+          },
+          "units": "rad"
+        },
+        "lode_angle_parameter": {
+          "max_abs_error": 1.6516608192240767e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.9940829260011599,
+              "id": 497,
+              "state": 16
+            },
+            "max": {
+              "value": 0.9997820558827587,
+              "id": 1741,
+              "state": 16
+            }
+          },
+          "units": "1"
+        }
+      },
+      "checks": [
+        {
+          "quantity": "principal_1",
+          "mask": "alive",
+          "job": "f7836d63929b4a37b985634b6ad0c8c9",
+          "files": {
+            "solid_principal_1_state_16.csv": "fcba2174b17c332ce35b611ae32cd2f03ea4b74c67c32c129fbe1ff50f106dc8",
+            "solid_principal_1_state_16.npz": "3ae88a8c1a9435ea08a5846e9d2247f3ec66df0351d269280b4ec27cd3bc1950"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "principal_2",
+          "mask": "alive",
+          "job": "502d5331e1674bcab787869a055bdd71",
+          "files": {
+            "solid_principal_2_state_16.csv": "ce229934ac27270167cd415f622cf9b5d2cdde5ca68d3d8ec307ac798889611d",
+            "solid_principal_2_state_16.npz": "2baae55376684403bf94cba2519666b59fa836699155168b6afef3403848e48a"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "principal_3",
+          "mask": "alive",
+          "job": "69393b2b9d2940898af8d19c04a8c3b4",
+          "files": {
+            "solid_principal_3_state_16.csv": "6e30d2825247e976c435f64946eab5c96698acdf0bac6bf1be97dd1c6989b0a0",
+            "solid_principal_3_state_16.npz": "f18c44efb4d1388dc93ed4e4d33524045c65218dd55402962465597802d54498"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "von_mises",
+          "mask": "alive",
+          "job": "7f3498fa6a264cc08c350f50b7d47e5b",
+          "files": {
+            "solid_von_mises_state_16.csv": "99ec0e4e4241c6697a1b2e2d6a8ef9ad950f070488af306c678765efc567d33b",
+            "solid_von_mises_state_16.npz": "c62b06bc73d4ed77fb86bb2d0732f6117caa2698a90c427b8da0adebab845471"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "alive",
+          "job": "30b3cfffa64841eeaba43b655c0a536f",
+          "files": {
+            "solid_triaxiality_state_16.csv": "ea58e95ad1002bb8279ad3c97679795b22ce742f41c53c9cd9ceab18ec3043b4",
+            "solid_triaxiality_state_16.npz": "5321c6c131f05faace346a48c20744fde1bf16abc51e68dfe1f64153c0ef4956"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "deleted",
+          "job": "d2c67e72fcb249d88ecc008e6e850439",
+          "files": {
+            "solid_triaxiality_state_16.csv": "15cf74321d02cefb24821032fe48558250a2a48fcad41311e8271f32b8e485a3",
+            "solid_triaxiality_state_16.npz": "bf8afe3ac0362a693a7eceac55c96e8d9a2015c5bf305452138ef9860696be7b"
+          },
+          "count": 614
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "all",
+          "job": "e71f126610d34834b2af65112a41783e",
+          "files": {
+            "solid_triaxiality_state_16.csv": "271bf6ea5ab47accca50db95b421891ec01d09cc66381d51e97db1b3af348e13",
+            "solid_triaxiality_state_16.npz": "81bb91870487863212ae6049d294e4d2678315784f6572c687137be42b6ecf4d"
+          },
+          "count": 5664
+        },
+        {
+          "quantity": "lode_parameter",
+          "mask": "alive",
+          "job": "1406f9856cbc45b5bb32fec8cd131098",
+          "files": {
+            "solid_lode_parameter_state_16.csv": "d69964fd9446508763e305d177a6ee2d9e7a1b84163ef5fe0f3ea0ada8aa3494",
+            "solid_lode_parameter_state_16.npz": "3ba449a620a38bd6e6a8069bcf34c661a9f2b7e5d347b765f32fed9a51193a50"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "lode_angle_rad",
+          "mask": "alive",
+          "job": "44ac61ab1315467cacd1b51286de6bee",
+          "files": {
+            "solid_lode_angle_rad_state_16.csv": "0729ab08d151debd5b28471d4e9324ef6449d3b26ccac603f698b6ee2c902db5",
+            "solid_lode_angle_rad_state_16.npz": "5bce3406e227b96402884728be39d8ac1a491da1e757cc0c80bcdf2d64526681"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "lode_angle_parameter",
+          "mask": "alive",
+          "job": "c2062031a24c4315bf45e894fb5d653f",
+          "files": {
+            "solid_lode_angle_parameter_state_16.csv": "83b555cb02145f67277f14dc58546b726a6723917b5ca788d50f6c0bab0a27a6",
+            "solid_lode_angle_parameter_state_16.npz": "167c1dc9e2e7ed61212cd7a1d44fbd2598d89a6e82dfecd4774132ffc65efc4c"
+          },
+          "count": 5050
+        }
+      ],
+      "rounding_differences": 45228
+    },
+    {
+      "case": "shot-412",
+      "metrics": {
+        "principal_1": {
+          "max_abs_error": 1.8568385162787138e-09,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.005770912123233404,
+              "id": 1669,
+              "state": 16
+            },
+            "max": {
+              "value": 0.018036787385941368,
+              "id": 1722,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_2": {
+          "max_abs_error": 8.664526318646892e-10,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.008063263537052348,
+              "id": 2912,
+              "state": 16
+            },
+            "max": {
+              "value": 0.010283925719684882,
+              "id": 1561,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_3": {
+          "max_abs_error": 9.234649937100992e-10,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.014397398248279271,
+              "id": 173,
+              "state": 16
+            },
+            "max": {
+              "value": 0.005097463781163598,
+              "id": 1681,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "von_mises": {
+          "max_abs_error": 1.8364546515436952e-09,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": 3.601636143939994e-05,
+              "id": 305,
+              "state": 16
+            },
+            "max": {
+              "value": 0.01781219129349309,
+              "id": 1722,
+              "state": 16
+            }
+          },
+          "units": "as_stored"
+        },
+        "triaxiality": {
+          "max_abs_error": 1.073093591763552e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -1.606733225022748,
+              "id": 1255,
+              "state": 16
+            },
+            "max": {
+              "value": 3.649946541553872,
+              "id": 1681,
+              "state": 16
+            }
+          },
+          "units": "1"
+        },
+        "lode_parameter": {
+          "max_abs_error": 1.761027405011717e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.9997364794227424,
+              "id": 1741,
+              "state": 16
+            },
+            "max": {
+              "value": 0.9928578291979994,
+              "id": 497,
+              "state": 16
+            }
+          },
+          "units": "1"
+        },
+        "lode_angle_rad": {
+          "max_abs_error": 8.648075822126344e-08,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": 0.00011411527293641543,
+              "id": 1741,
+              "state": 16
+            },
+            "max": {
+              "value": 1.0440993784956805,
+              "id": 497,
+              "state": 16
+            }
+          },
+          "units": "rad"
+        },
+        "lode_angle_parameter": {
+          "max_abs_error": 1.6516608192240767e-07,
+          "undefined": 0,
+          "extrema": {
+            "count": 5050,
+            "min": {
+              "value": -0.9940829260011599,
+              "id": 497,
+              "state": 16
+            },
+            "max": {
+              "value": 0.9997820558827587,
+              "id": 1741,
+              "state": 16
+            }
+          },
+          "units": "1"
+        }
+      },
+      "checks": [
+        {
+          "quantity": "principal_1",
+          "mask": "alive",
+          "job": "11680aa7745542eea6edb66528e9f118",
+          "files": {
+            "solid_principal_1_state_16.csv": "fcba2174b17c332ce35b611ae32cd2f03ea4b74c67c32c129fbe1ff50f106dc8",
+            "solid_principal_1_state_16.npz": "3ae88a8c1a9435ea08a5846e9d2247f3ec66df0351d269280b4ec27cd3bc1950"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "principal_2",
+          "mask": "alive",
+          "job": "b9b1ba35767644e3b73298f6d4ed216a",
+          "files": {
+            "solid_principal_2_state_16.csv": "ce229934ac27270167cd415f622cf9b5d2cdde5ca68d3d8ec307ac798889611d",
+            "solid_principal_2_state_16.npz": "2baae55376684403bf94cba2519666b59fa836699155168b6afef3403848e48a"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "principal_3",
+          "mask": "alive",
+          "job": "8b8cd64c291b45599039ad59e85bc9dc",
+          "files": {
+            "solid_principal_3_state_16.csv": "6e30d2825247e976c435f64946eab5c96698acdf0bac6bf1be97dd1c6989b0a0",
+            "solid_principal_3_state_16.npz": "f18c44efb4d1388dc93ed4e4d33524045c65218dd55402962465597802d54498"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "von_mises",
+          "mask": "alive",
+          "job": "e5e76e05825c4f3c87912bcbb94d47d2",
+          "files": {
+            "solid_von_mises_state_16.csv": "99ec0e4e4241c6697a1b2e2d6a8ef9ad950f070488af306c678765efc567d33b",
+            "solid_von_mises_state_16.npz": "c62b06bc73d4ed77fb86bb2d0732f6117caa2698a90c427b8da0adebab845471"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "alive",
+          "job": "4e798d2ad76340dc879561a9cef84eb8",
+          "files": {
+            "solid_triaxiality_state_16.csv": "ea58e95ad1002bb8279ad3c97679795b22ce742f41c53c9cd9ceab18ec3043b4",
+            "solid_triaxiality_state_16.npz": "5321c6c131f05faace346a48c20744fde1bf16abc51e68dfe1f64153c0ef4956"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "deleted",
+          "job": "2e4713f2bf484475810400df3ef4777e",
+          "files": {
+            "solid_triaxiality_state_16.csv": "15cf74321d02cefb24821032fe48558250a2a48fcad41311e8271f32b8e485a3",
+            "solid_triaxiality_state_16.npz": "bf8afe3ac0362a693a7eceac55c96e8d9a2015c5bf305452138ef9860696be7b"
+          },
+          "count": 614
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "all",
+          "job": "378b7043a00f460384b5200529c4d03c",
+          "files": {
+            "solid_triaxiality_state_16.csv": "271bf6ea5ab47accca50db95b421891ec01d09cc66381d51e97db1b3af348e13",
+            "solid_triaxiality_state_16.npz": "81bb91870487863212ae6049d294e4d2678315784f6572c687137be42b6ecf4d"
+          },
+          "count": 5664
+        },
+        {
+          "quantity": "lode_parameter",
+          "mask": "alive",
+          "job": "c9bad02e190247329a96c93ced3a0ba9",
+          "files": {
+            "solid_lode_parameter_state_16.csv": "d69964fd9446508763e305d177a6ee2d9e7a1b84163ef5fe0f3ea0ada8aa3494",
+            "solid_lode_parameter_state_16.npz": "3ba449a620a38bd6e6a8069bcf34c661a9f2b7e5d347b765f32fed9a51193a50"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "lode_angle_rad",
+          "mask": "alive",
+          "job": "aaba18449b26428e94da0ab9c3c95007",
+          "files": {
+            "solid_lode_angle_rad_state_16.csv": "0729ab08d151debd5b28471d4e9324ef6449d3b26ccac603f698b6ee2c902db5",
+            "solid_lode_angle_rad_state_16.npz": "5bce3406e227b96402884728be39d8ac1a491da1e757cc0c80bcdf2d64526681"
+          },
+          "count": 5050
+        },
+        {
+          "quantity": "lode_angle_parameter",
+          "mask": "alive",
+          "job": "01f42012fbe24282af781f0ff190fb10",
+          "files": {
+            "solid_lode_angle_parameter_state_16.csv": "83b555cb02145f67277f14dc58546b726a6723917b5ca788d50f6c0bab0a27a6",
+            "solid_lode_angle_parameter_state_16.npz": "167c1dc9e2e7ed61212cd7a1d44fbd2598d89a6e82dfecd4774132ffc65efc4c"
+          },
+          "count": 5050
+        }
+      ],
+      "rounding_differences": 45228
+    },
+    {
+      "case": "check02",
+      "metrics": {
+        "principal_1": {
+          "max_abs_error": 1.1368683772161603e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 84.61660456691698,
+              "id": 24,
+              "state": 22
+            },
+            "max": {
+              "value": 405.55575361135357,
+              "id": 26,
+              "state": 22
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_2": {
+          "max_abs_error": 1.7053025658242404e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -2.015970582631625,
+              "id": 24,
+              "state": 22
+            },
+            "max": {
+              "value": 108.0056813109609,
+              "id": 26,
+              "state": 22
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_3": {
+          "max_abs_error": 1.3922196728799463e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -30.727008535242625,
+              "id": 28,
+              "state": 22
+            },
+            "max": {
+              "value": -1.6694940329153916,
+              "id": 17,
+              "state": 22
+            }
+          },
+          "units": "as_stored"
+        },
+        "von_mises": {
+          "max_abs_error": 5.684341886080802e-14,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 89.19235682457766,
+              "id": 24,
+              "state": 22
+            },
+            "max": {
+              "value": 364.9637691244603,
+              "id": 26,
+              "state": 22
+            }
+          },
+          "units": "as_stored"
+        },
+        "triaxiality": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 0.28279123195379907,
+              "id": 24,
+              "state": 22
+            },
+            "max": {
+              "value": 0.4675276205700574,
+              "id": 26,
+              "state": 22
+            }
+          },
+          "units": "1"
+        },
+        "lode_parameter": {
+          "max_abs_error": 2.220446049250313e-15,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -0.8925990382728433,
+              "id": 24,
+              "state": 22
+            },
+            "max": {
+              "value": -0.4613537073079337,
+              "id": 26,
+              "state": 22
+            }
+          },
+          "units": "1"
+        },
+        "lode_angle_rad": {
+          "max_abs_error": 2.4147350785597155e-15,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 0.04775279974348312,
+              "id": 24,
+              "state": 22
+            },
+            "max": {
+              "value": 0.2632802036678406,
+              "id": 26,
+              "state": 22
+            }
+          },
+          "units": "rad"
+        },
+        "lode_angle_parameter": {
+          "max_abs_error": 4.6629367034256575e-15,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 0.4971718500162665,
+              "id": 26,
+              "state": 22
+            },
+            "max": {
+              "value": 0.9087988704921672,
+              "id": 24,
+              "state": 22
+            }
+          },
+          "units": "1"
+        }
+      },
+      "checks": [
+        {
+          "quantity": "principal_1",
+          "mask": "alive",
+          "job": "1d64661fc53840508ca61319e0c851b5",
+          "files": {
+            "shell_principal_1_state_22.csv": "1fa9852c5c4beaacd4cac9f7d9517f390cbf8ed09868734a24374aeff45af258",
+            "shell_principal_1_state_22.npz": "93f973620dbc64fc99714c5ad9ffb729999ab825d94e0f981e15d36f0e8b327b"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "principal_2",
+          "mask": "alive",
+          "job": "edc3ac7afcbe4507b215c23bd2d7bde8",
+          "files": {
+            "shell_principal_2_state_22.csv": "0bff17083e7110cfe8773976b67e1964e9180c32c69fdcb3ee6a7aba760e0f0a",
+            "shell_principal_2_state_22.npz": "88f11abb606f9039e512c4e043cd86675a77026bb6c41c446a47473d36ec8832"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "principal_3",
+          "mask": "alive",
+          "job": "6a200c7f7f1845db9432de7fb6a64be8",
+          "files": {
+            "shell_principal_3_state_22.csv": "e6f2d56d2c8034b9ea2a98d713bae8054ab416c6b2e4626e2d55ac6848c4584c",
+            "shell_principal_3_state_22.npz": "c4c71daaf9a95ba43c3d941338f93f53ea81d2285b37f2af39ddae5d10cb146d"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "von_mises",
+          "mask": "alive",
+          "job": "effab82e9b4a43b9a8b708cfef388e50",
+          "files": {
+            "shell_von_mises_state_22.csv": "ded18732c656d6ba2dab0433621812a8202b732a9d4c7a8a2112cef1e7d8859b",
+            "shell_von_mises_state_22.npz": "84119828f87c5a349c09cce8edd47a4b4dd4c79bb12c916ee853bf39d4737f4a"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "alive",
+          "job": "f7729cb644d343cf8a18f2820d71c777",
+          "files": {
+            "shell_triaxiality_state_22.csv": "9473f7e8913401b52f39a86b9c11f35bb1fadf95a3b0c1b8a8db44771c9a23a2",
+            "shell_triaxiality_state_22.npz": "b2ba5341162e307f926b96197ad2d87b17e0120ba0479ddb41b6a2d0481e02bd"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "deleted",
+          "job": "fceb5c260d65406b86ba528f24cd9d10",
+          "files": {
+            "shell_triaxiality_state_22.csv": "c9e29e16a5372ff57f7fd653fcfa63e622541e614a44d9388d1f2a61e6a7efdc",
+            "shell_triaxiality_state_22.npz": "0eef25008e6a519e0747deaef054acc6cd4e34063bd81442fb156d7e73667efd"
+          },
+          "count": 0
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "all",
+          "job": "5cdf82eac3c24fa6a25dd7497b4df94f",
+          "files": {
+            "shell_triaxiality_state_22.csv": "133497014744b687b6ccfe15e9b8d378b35b0136638f9b806c33ae168fc12fe4",
+            "shell_triaxiality_state_22.npz": "c4d0d77405fec575e15f7cc993f33b41ac1cdc8cfdfb82ce9d316000f926f739"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "lode_parameter",
+          "mask": "alive",
+          "job": "d5aa449e3aee40a89205b333b3cdef45",
+          "files": {
+            "shell_lode_parameter_state_22.csv": "20150092c3c96009b560106852ced947172ad7e64a56cf3ce3651bfc567e54e9",
+            "shell_lode_parameter_state_22.npz": "a2a76207b66fc2738ff68c5f98612dfb0bcee8c93f0ffed4fafac2e8d65a8b9c"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "lode_angle_rad",
+          "mask": "alive",
+          "job": "e57208f9a3754c048aaca426bf2c29f0",
+          "files": {
+            "shell_lode_angle_rad_state_22.csv": "6c503236af04da437c799997b134dd6e28986f18753ee08fef17c91db677ac96",
+            "shell_lode_angle_rad_state_22.npz": "2a5b510fd9874afb1b3fb43ce8702ede04793f59f9e342218edff7a903f5fc4b"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "lode_angle_parameter",
+          "mask": "alive",
+          "job": "b882fb5bd65d4c579cb858ae419f39e7",
+          "files": {
+            "shell_lode_angle_parameter_state_22.csv": "fb099556c7c0d71c04daf6e92e1fb060de4a36bf4c2545c046a0d62ebeba9d3e",
+            "shell_lode_angle_parameter_state_22.npz": "683bf73c4239829cec114e1c15963d6b4497aeccec403db3ed60832389eb95e4"
+          },
+          "count": 8
+        }
+      ],
+      "rounding_differences": 72
+    },
+    {
+      "case": "solid02",
+      "metrics": {
+        "principal_1": {
+          "max_abs_error": 1.9895196601282805e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -52.27092468671808,
+              "id": 11,
+              "state": 22
+            },
+            "max": {
+              "value": 407.847632027665,
+              "id": 12,
+              "state": 22
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_2": {
+          "max_abs_error": 1.6342482922482304e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -245.7963051317728,
+              "id": 11,
+              "state": 22
+            },
+            "max": {
+              "value": 189.59536547546517,
+              "id": 12,
+              "state": 22
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_3": {
+          "max_abs_error": 1.1368683772161603e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -415.7468876131499,
+              "id": 11,
+              "state": 22
+            },
+            "max": {
+              "value": 32.60100027472005,
+              "id": 3,
+              "state": 22
+            }
+          },
+          "units": "as_stored"
+        },
+        "von_mises": {
+          "max_abs_error": 5.684341886080802e-14,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 181.346473720081,
+              "id": 8,
+              "state": 22
+            },
+            "max": {
+              "value": 334.6189565148714,
+              "id": 12,
+              "state": 22
+            }
+          },
+          "units": "as_stored"
+        },
+        "triaxiality": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -0.755358761194721,
+              "id": 11,
+              "state": 22
+            },
+            "max": {
+              "value": 0.6176585506607555,
+              "id": 12,
+              "state": 22
+            }
+          },
+          "units": "1"
+        },
+        "lode_parameter": {
+          "max_abs_error": 1.2628786905111156e-15,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -0.5639012838801374,
+              "id": 2,
+              "state": 22
+            },
+            "max": {
+              "value": 0.6493663004208777,
+              "id": 7,
+              "state": 22
+            }
+          },
+          "units": "1"
+        },
+        "lode_angle_rad": {
+          "max_abs_error": 1.1102230246251565e-15,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 0.2088527211826785,
+              "id": 2,
+              "state": 22
+            },
+            "max": {
+              "value": 0.8822921249208745,
+              "id": 7,
+              "state": 22
+            }
+          },
+          "units": "rad"
+        },
+        "lode_angle_parameter": {
+          "max_abs_error": 2.220446049250313e-15,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -0.6850538351865103,
+              "id": 7,
+              "state": 22
+            },
+            "max": {
+              "value": 0.6011206845469999,
+              "id": 2,
+              "state": 22
+            }
+          },
+          "units": "1"
+        }
+      },
+      "checks": [
+        {
+          "quantity": "principal_1",
+          "mask": "alive",
+          "job": "9dbb3928c7474a70b06cbddbc197dfb0",
+          "files": {
+            "solid_principal_1_state_22.csv": "1ab0a6a2a48a201bc377b0650bf892287f96f391a6895b89d8a3f5761b1bb128",
+            "solid_principal_1_state_22.npz": "9bddee4185f147bd9079a56cf77cd37a2d506517871ed36af4c6ca907b7e06c9"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "principal_2",
+          "mask": "alive",
+          "job": "4058b27bfb034a4dba8db0c436493057",
+          "files": {
+            "solid_principal_2_state_22.csv": "607fbeaed2d201e13d25290935c6953e2e9396398fb271e714eba1485e2bc745",
+            "solid_principal_2_state_22.npz": "d2684d71cf53571bca1cd8961bb92f9d2bfeb64cdfef9ca6bed0e08557252794"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "principal_3",
+          "mask": "alive",
+          "job": "1232087983e64df38e7a17d944f47bd1",
+          "files": {
+            "solid_principal_3_state_22.csv": "6ec722c23b6c6dac5fe20fab245ead51639e9cc0ac7d76f9bf921cd627b6afe2",
+            "solid_principal_3_state_22.npz": "1550bc875ef983c98bd99e4e6c08a225edd618c33e554af16afddadc0ab1514d"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "von_mises",
+          "mask": "alive",
+          "job": "51a9e4dda54e450b93e1cb46dd63eb65",
+          "files": {
+            "solid_von_mises_state_22.csv": "8bfddb3046ae7354d6b7834f3dd505ba29de9a27b067554ea2b43d6e9f4b4cd3",
+            "solid_von_mises_state_22.npz": "2e737441aca950004a64af24c4b70c20eb313b7811c9e07045684c5527178700"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "alive",
+          "job": "12fd8acdefae4e9aba4ad27318d1e977",
+          "files": {
+            "solid_triaxiality_state_22.csv": "4737e89b776ceb11245538d115e045041c2c864b7ebe35ba19987f577a671eb6",
+            "solid_triaxiality_state_22.npz": "1e11c534f30b8bcb91e5d77d442b961937615a21f7e15c4393b80215dc2e0e41"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "deleted",
+          "job": "d20e62c2a2b94940bdce686a42bdb3dd",
+          "files": {
+            "solid_triaxiality_state_22.csv": "46816ac1f97c00ad5aa10fcaa429098f161b670992f75f0400045c866779558b",
+            "solid_triaxiality_state_22.npz": "a62dcd31ae14bcc802908212b9da4ef36afd1093069d2ed2766afb07934d773d"
+          },
+          "count": 0
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "all",
+          "job": "f40114c711fb421388ae90364f2ed6d8",
+          "files": {
+            "solid_triaxiality_state_22.csv": "a980f8656764e253706a4dbc6aa9b70468e53eabf2630553683d4b0652565e68",
+            "solid_triaxiality_state_22.npz": "baa43dd37b0644242ecd6f16d8b15d633edb15d2c8b62e24636fcbd12e45c26a"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "lode_parameter",
+          "mask": "alive",
+          "job": "8dbc3eb5f26742fd8d8b57433391824e",
+          "files": {
+            "solid_lode_parameter_state_22.csv": "e111954d01b3ef10ab490124a553b3a41edf49c407629eb4b40ff45b957d26c2",
+            "solid_lode_parameter_state_22.npz": "cfa0aa403c8f22329c6337c7282186e8e0210715872e32d6c50986ef95052416"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "lode_angle_rad",
+          "mask": "alive",
+          "job": "c3c0dc7bb32a463fb7b302a1643970bd",
+          "files": {
+            "solid_lode_angle_rad_state_22.csv": "3456003cfe251cc6b78cfea669601b141ea9586ccece7bce6f7871c3023417c2",
+            "solid_lode_angle_rad_state_22.npz": "8d12ffc7cbcec2e0a4462f1cb8621c338041c7ac4cf54a671759633f58173e90"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "lode_angle_parameter",
+          "mask": "alive",
+          "job": "a01ad1d7caff497f8874cee450b2ca77",
+          "files": {
+            "solid_lode_angle_parameter_state_22.csv": "83bad699fde4c2003bd2c38e58f45fe2e8ac35a67f19ac401370dc50a19e2b42",
+            "solid_lode_angle_parameter_state_22.npz": "6e1382f39a2eb60aafb5babb6c08d5f1a88f80f007fcceaf707ec6e43f9b0a83"
+          },
+          "count": 8
+        }
+      ],
+      "rounding_differences": 72
+    },
+    {
+      "case": "uq02",
+      "metrics": {
+        "principal_1": {
+          "max_abs_error": 5.3637514351931315e-17,
+          "undefined": 0,
+          "extrema": {
+            "count": 75,
+            "min": {
+              "value": 1.1314177309888807e-06,
+              "id": 71,
+              "state": 40
+            },
+            "max": {
+              "value": 0.005592066905196142,
+              "id": 70,
+              "state": 40
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_2": {
+          "max_abs_error": 5.251434866387211e-17,
+          "undefined": 0,
+          "extrema": {
+            "count": 75,
+            "min": {
+              "value": -0.0012089206075741698,
+              "id": 71,
+              "state": 40
+            },
+            "max": {
+              "value": 0.0025100698703762205,
+              "id": 75,
+              "state": 40
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_3": {
+          "max_abs_error": 8.84980023291293e-18,
+          "undefined": 0,
+          "extrema": {
+            "count": 75,
+            "min": {
+              "value": -0.011416742216855465,
+              "id": 68,
+              "state": 40
+            },
+            "max": {
+              "value": -2.0815241550880748e-05,
+              "id": 5,
+              "state": 40
+            }
+          },
+          "units": "as_stored"
+        },
+        "von_mises": {
+          "max_abs_error": 1.734723475976807e-18,
+          "undefined": 0,
+          "extrema": {
+            "count": 75,
+            "min": {
+              "value": 3.258146484642422e-05,
+              "id": 5,
+              "state": 40
+            },
+            "max": {
+              "value": 0.010927515939384725,
+              "id": 65,
+              "state": 40
+            }
+          },
+          "units": "as_stored"
+        },
+        "triaxiality": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "undefined": 0,
+          "extrema": {
+            "count": 75,
+            "min": {
+              "value": -0.4019193345344589,
+              "id": 71,
+              "state": 40
+            },
+            "max": {
+              "value": 0.32323088120921406,
+              "id": 58,
+              "state": 40
+            }
+          },
+          "units": "1"
+        },
+        "lode_parameter": {
+          "max_abs_error": 4.340972026284362e-14,
+          "undefined": 0,
+          "extrema": {
+            "count": 75,
+            "min": {
+              "value": -0.9708000065517453,
+              "id": 51,
+              "state": 40
+            },
+            "max": {
+              "value": 0.9959588630976844,
+              "id": 47,
+              "state": 40
+            }
+          },
+          "units": "1"
+        },
+        "lode_angle_rad": {
+          "max_abs_error": 1.127986593019159e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 75,
+            "min": {
+              "value": 0.01273625905205921,
+              "id": 51,
+              "state": 40
+            },
+            "max": {
+              "value": 1.045445919731955,
+              "id": 47,
+              "state": 40
+            }
+          },
+          "units": "rad"
+        },
+        "lode_angle_parameter": {
+          "max_abs_error": 2.1538326677728037e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 75,
+            "min": {
+              "value": -0.9966546303271218,
+              "id": 47,
+              "state": 40
+            },
+            "max": {
+              "value": 0.9756755369843906,
+              "id": 51,
+              "state": 40
+            }
+          },
+          "units": "1"
+        }
+      },
+      "checks": [
+        {
+          "quantity": "principal_1",
+          "mask": "alive",
+          "job": "a79347e6c4ef4905a5d89904e7f205a7",
+          "files": {
+            "shell_principal_1_state_40.csv": "f2ffe65ee5c1da8909d851af0cdf0b57e716af914a8eacc177e34e7bdb00ec79",
+            "shell_principal_1_state_40.npz": "5f919d629616cf72c745994636ad5e51996179d79b46d382a5f84927220f4c4d"
+          },
+          "count": 75
+        },
+        {
+          "quantity": "principal_2",
+          "mask": "alive",
+          "job": "b982d109f2f24b23b3fcf4d0516157c6",
+          "files": {
+            "shell_principal_2_state_40.csv": "a5b08e8a3af6268d03f08185137bc39c979593e7cc5598e00249444f43544355",
+            "shell_principal_2_state_40.npz": "8ee851233f971c0c0a733791bddd49318ce3fbbc0332945c4a6f8b15a50648ce"
+          },
+          "count": 75
+        },
+        {
+          "quantity": "principal_3",
+          "mask": "alive",
+          "job": "8864b7b5a8af4c7e9f629ae29fa2ca4a",
+          "files": {
+            "shell_principal_3_state_40.csv": "4ba8b318dff5fc1f584562dc51aba8136049062023c185d50efcb4d7404f2ee5",
+            "shell_principal_3_state_40.npz": "78162d38df1368c550c33bc4c41eb6b86186f23b3ffdc71c6c629b839fe2014b"
+          },
+          "count": 75
+        },
+        {
+          "quantity": "von_mises",
+          "mask": "alive",
+          "job": "be47ac32b00a4c20ab9a202d3273d6db",
+          "files": {
+            "shell_von_mises_state_40.csv": "966cd6f10aa4d951e4ce5bcfb462d1bba34bf54755936398a5ee9e778759ea20",
+            "shell_von_mises_state_40.npz": "7434a8c0a58ea6e987d46276e105903b670bff726b817b230286a7b2201ee7a7"
+          },
+          "count": 75
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "alive",
+          "job": "ab8473889bde4a50b6e9d7939a77ba3d",
+          "files": {
+            "shell_triaxiality_state_40.csv": "bb7a3b11fc46ed0ea5013c7a6944d3e909b4333a347ec811ae6fdf2bfa170ec1",
+            "shell_triaxiality_state_40.npz": "bd5e3191ea5475519cd1be951fd85a015b7c1d9aedadfa6671daee2f40fa78c8"
+          },
+          "count": 75
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "deleted",
+          "job": "72c73d14496d4d219297713f5d52ab06",
+          "files": {
+            "shell_triaxiality_state_40.csv": "d5ec7867b2e617cb726d1612b854c20456104b6fb3d19b783826f34f7ac5dcb0",
+            "shell_triaxiality_state_40.npz": "5322ed74bc1fc991c6128b0bf4c79b6e94e7a39afc50f6e16a1a9e3c3f634f06"
+          },
+          "count": 0
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "all",
+          "job": "25da5e5147574c11ab2b9d85c51f5167",
+          "files": {
+            "shell_triaxiality_state_40.csv": "741c878ec4e3423b65b6d0f37509b03ae5e0a2e824340ba149851545dd4403d6",
+            "shell_triaxiality_state_40.npz": "803f5201035698eea87433705282909a89a04826a6a44609975f508472e7450b"
+          },
+          "count": 75
+        },
+        {
+          "quantity": "lode_parameter",
+          "mask": "alive",
+          "job": "0cf00980e1ca47f0948a3edbdd792b3b",
+          "files": {
+            "shell_lode_parameter_state_40.csv": "586d293ae5e4371d8cdcbabecbc0c1baae3b48f7dc6fbcb90138eaa231ab8880",
+            "shell_lode_parameter_state_40.npz": "1580da606902eae6e834dd250032d6866a9e6e422469f069f7c561ee6f13aa9c"
+          },
+          "count": 75
+        },
+        {
+          "quantity": "lode_angle_rad",
+          "mask": "alive",
+          "job": "d465f631377f4419b05a4d67028199c1",
+          "files": {
+            "shell_lode_angle_rad_state_40.csv": "aeb292a9b55ceb47340084818c5fbecd51d2ea381f4e4eb9cce17fcaab72b961",
+            "shell_lode_angle_rad_state_40.npz": "ecda5c2d46802fa7f5a11b90ab738d30ab19dc86d30bfc26d4386999ba5d7eb5"
+          },
+          "count": 75
+        },
+        {
+          "quantity": "lode_angle_parameter",
+          "mask": "alive",
+          "job": "17276f3f627e479db54d06bcdd379166",
+          "files": {
+            "shell_lode_angle_parameter_state_40.csv": "7cc77314e7038709b0341455c61fe2d4a30b0fabded56f4209bfe86d9a70f8e6",
+            "shell_lode_angle_parameter_state_40.npz": "01581ddea81376ab683fc6e23ee287e9c1c7d3f06b4c371e49dcc72382c66013"
+          },
+          "count": 75
+        }
+      ],
+      "rounding_differences": 675
+    },
+    {
+      "case": "ord413",
+      "metrics": {
+        "principal_1": {
+          "max_abs_error": 1.1368683772161603e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 70.74872045208679,
+              "id": 24,
+              "state": 7
+            },
+            "max": {
+              "value": 357.98759332833475,
+              "id": 26,
+              "state": 7
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_2": {
+          "max_abs_error": 1.887379141862766e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -1.0155090440569348,
+              "id": 31,
+              "state": 7
+            },
+            "max": {
+              "value": 79.89059865836688,
+              "id": 17,
+              "state": 7
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_3": {
+          "max_abs_error": 1.8474111129762605e-13,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -22.911752645900574,
+              "id": 28,
+              "state": 7
+            },
+            "max": {
+              "value": -1.7304564507248192,
+              "id": 17,
+              "state": 7
+            }
+          },
+          "units": "as_stored"
+        },
+        "von_mises": {
+          "max_abs_error": 5.684341886080802e-14,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 74.1357870518524,
+              "id": 24,
+              "state": 7
+            },
+            "max": {
+              "value": 326.6474039443262,
+              "id": 26,
+              "state": 7
+            }
+          },
+          "units": "as_stored"
+        },
+        "triaxiality": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 0.28858212424352553,
+              "id": 24,
+              "state": 7
+            },
+            "max": {
+              "value": 0.4450750029494154,
+              "id": 17,
+              "state": 7
+            }
+          },
+          "units": "1"
+        },
+        "lode_parameter": {
+          "max_abs_error": 3.6637359812630166e-15,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": -0.8967497513746565,
+              "id": 21,
+              "state": 7
+            },
+            "max": {
+              "value": -0.5461941672062822,
+              "id": 26,
+              "state": 7
+            }
+          },
+          "units": "1"
+        },
+        "lode_angle_rad": {
+          "max_abs_error": 5.578870698741412e-15,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 0.045861113188035006,
+              "id": 21,
+              "state": 7
+            },
+            "max": {
+              "value": 0.21812380667096942,
+              "id": 26,
+              "state": 7
+            }
+          },
+          "units": "rad"
+        },
+        "lode_angle_parameter": {
+          "max_abs_error": 1.0658141036401503e-14,
+          "undefined": 0,
+          "extrema": {
+            "count": 8,
+            "min": {
+              "value": 0.5834142155475314,
+              "id": 26,
+              "state": 7
+            },
+            "max": {
+              "value": 0.9124117256851279,
+              "id": 21,
+              "state": 7
+            }
+          },
+          "units": "1"
+        }
+      },
+      "checks": [
+        {
+          "quantity": "principal_1",
+          "mask": "alive",
+          "job": "74aedbc9f2274afbb403415ed49783e0",
+          "files": {
+            "shell_principal_1_state_7.csv": "0a1381214e36b29638744f7ca74e5fdce16ddc51f826dd06f40c83772f0736b3",
+            "shell_principal_1_state_7.npz": "adbad33e09ff6b3ca1a02d50ae91f170a7de212e88f7b8a20c96ddeb2a22846c"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "principal_2",
+          "mask": "alive",
+          "job": "a637e67fb1124802a134f6fb3c9b0ffe",
+          "files": {
+            "shell_principal_2_state_7.csv": "8d66615ec614d24f5b1d57df1c7f7b8134c217384126fa1291a7808b03cc08ea",
+            "shell_principal_2_state_7.npz": "135b4a621270d0b0d213dd2dc616f9ef5e485effe2d5f31b9914cb90249bba1c"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "principal_3",
+          "mask": "alive",
+          "job": "dd9096968d654276a95e098422e1d20c",
+          "files": {
+            "shell_principal_3_state_7.csv": "e312f69e9eebc992da77be0c9dac9989d2bc44a73bcbd2405be4c46b2bb7c0fa",
+            "shell_principal_3_state_7.npz": "23ab5dcccbc8a87310debab6e9704e0a9710673f0dcc0d629fd178de9d44020e"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "von_mises",
+          "mask": "alive",
+          "job": "b9ee945a47924fe4af9d8897ada46401",
+          "files": {
+            "shell_von_mises_state_7.csv": "be5cb968638e2c8b7777cb70deba47b83d0d0413138700d602a93556b91b6181",
+            "shell_von_mises_state_7.npz": "c590a8fbf6fae013bd4209cb36e59d3fb636d4728622e66bdf968bf1c4a79227"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "alive",
+          "job": "74fccd936bd54e228932eb9af97e261f",
+          "files": {
+            "shell_triaxiality_state_7.csv": "e960b1e18ad7a211eb3713b221fea36b81360e8dcd635bf3102d08bc07462fcc",
+            "shell_triaxiality_state_7.npz": "10afad2288de3e236db3be60f476e47126b2ccbb28ec352b0df29e271c3219e5"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "deleted",
+          "job": "53ad4d17f6124a328e061e5a7b65ef16",
+          "files": {
+            "shell_triaxiality_state_7.csv": "c7c02f1d4fe8c1b998d74b4b9256e2c4476d13c6f579a339b5116fc9aef49845",
+            "shell_triaxiality_state_7.npz": "6823e8417216d5524dbbefd015f58a3262c2daf975ed3c526fc1d5a4573ab5c7"
+          },
+          "count": 0
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "all",
+          "job": "2b48e57b61014131a8072b84a250f271",
+          "files": {
+            "shell_triaxiality_state_7.csv": "4558f3b00201c1fdccf7c84c21a41b7cd5c2712aead780eb90f0ae139ffe9b92",
+            "shell_triaxiality_state_7.npz": "554c463b1bdbf3cc782fa800170ed7e6ac259628a7c9a6200ab3372d1e69d561"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "lode_parameter",
+          "mask": "alive",
+          "job": "29fe0309bf2f473f9eaf0598d55582d9",
+          "files": {
+            "shell_lode_parameter_state_7.csv": "7ec2b05e1ac3919782896af841aa27ff7d4ee6bc630810c96836aac92249c875",
+            "shell_lode_parameter_state_7.npz": "c7feda48512267d689dcbdcf76bc7f4ae9e4c3e1e2c82fd8c0a1c845e8914643"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "lode_angle_rad",
+          "mask": "alive",
+          "job": "95e02c4120b04146a4884c25c681d6df",
+          "files": {
+            "shell_lode_angle_rad_state_7.csv": "387a49503fb13fbf4fb315cdaf62328201e1d27595b65e11d47b4b2b850f5d28",
+            "shell_lode_angle_rad_state_7.npz": "ec29484c99eb817c7189937f9bbd82df9aa177b8b8ff420c2a9051d9aebb640f"
+          },
+          "count": 8
+        },
+        {
+          "quantity": "lode_angle_parameter",
+          "mask": "alive",
+          "job": "738b6b0a94b34b23a1bfd3f0a55f94a2",
+          "files": {
+            "shell_lode_angle_parameter_state_7.csv": "4868acd845b352b4db34bfd84957592762d01e292e51ca805b4d66f42b56c0b9",
+            "shell_lode_angle_parameter_state_7.npz": "51a39763058435b1b70756bba04343f9b7b0898ce2e43c6af1c94bc08f589896"
+          },
+          "count": 8
+        }
+      ],
+      "rounding_differences": 72
+    },
+    {
+      "case": "bolt413",
+      "metrics": {
+        "principal_1": {
+          "max_abs_error": 5.91107024439097e-16,
+          "undefined": 0,
+          "extrema": {
+            "count": 556,
+            "min": {
+              "value": 0.0015644233673842126,
+              "id": 200408,
+              "state": 102
+            },
+            "max": {
+              "value": 0.3450137967755249,
+              "id": 200018,
+              "state": 102
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_2": {
+          "max_abs_error": 7.87071908434642e-14,
+          "undefined": 0,
+          "extrema": {
+            "count": 556,
+            "min": {
+              "value": -0.012574205323478962,
+              "id": 200414,
+              "state": 102
+            },
+            "max": {
+              "value": 0.04892220996218489,
+              "id": 200543,
+              "state": 102
+            }
+          },
+          "units": "as_stored"
+        },
+        "principal_3": {
+          "max_abs_error": 7.864417630380925e-14,
+          "undefined": 0,
+          "extrema": {
+            "count": 556,
+            "min": {
+              "value": -0.24425848682346996,
+              "id": 200009,
+              "state": 102
+            },
+            "max": {
+              "value": -2.526126657632165e-07,
+              "id": 200216,
+              "state": 102
+            }
+          },
+          "units": "as_stored"
+        },
+        "von_mises": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "undefined": 0,
+          "extrema": {
+            "count": 556,
+            "min": {
+              "value": 0.020401441827670456,
+              "id": 200323,
+              "state": 102
+            },
+            "max": {
+              "value": 0.32760301480332144,
+              "id": 200018,
+              "state": 102
+            }
+          },
+          "units": "as_stored"
+        },
+        "triaxiality": {
+          "max_abs_error": 1.6653345369377348e-16,
+          "undefined": 0,
+          "extrema": {
+            "count": 556,
+            "min": {
+              "value": -0.3327997012612954,
+              "id": 200408,
+              "state": 102
+            },
+            "max": {
+              "value": 0.42047521879017974,
+              "id": 200368,
+              "state": 102
+            }
+          },
+          "units": "1"
+        },
+        "lode_parameter": {
+          "max_abs_error": 1.7534862450929722e-12,
+          "undefined": 0,
+          "extrema": {
+            "count": 556,
+            "min": {
+              "value": -0.9998378769685561,
+              "id": 200216,
+              "state": 102
+            },
+            "max": {
+              "value": 0.9730198226380582,
+              "id": 200294,
+              "state": 102
+            }
+          },
+          "units": "1"
+        },
+        "lode_angle_rad": {
+          "max_abs_error": 2.2847222161045955e-12,
+          "undefined": 0,
+          "extrema": {
+            "count": 556,
+            "min": {
+              "value": 7.020417872301297e-05,
+              "id": 200216,
+              "state": 102
+            },
+            "max": {
+              "value": 1.0354359982162882,
+              "id": 200294,
+              "state": 102
+            }
+          },
+          "units": "rad"
+        },
+        "lode_angle_parameter": {
+          "max_abs_error": 4.363509553684253e-12,
+          "undefined": 0,
+          "extrema": {
+            "count": 556,
+            "min": {
+              "value": -0.9775370884569585,
+              "id": 200294,
+              "state": 102
+            },
+            "max": {
+              "value": 0.9998659198951663,
+              "id": 200216,
+              "state": 102
+            }
+          },
+          "units": "1"
+        }
+      },
+      "checks": [
+        {
+          "quantity": "principal_1",
+          "mask": "alive",
+          "job": "031e2ba9eba044e69e10b5d4706633b4",
+          "files": {
+            "shell_principal_1_state_102.csv": "ebe14301ed852ce92da31589b0a8e8686aa07d3fd7e415b286b63136094f1457",
+            "shell_principal_1_state_102.npz": "9c59119cb8c252d2f120aa55b438ce5f0a73abed23e72f6db945c2f52bc1c88c"
+          },
+          "count": 556
+        },
+        {
+          "quantity": "principal_2",
+          "mask": "alive",
+          "job": "16cc8cd25f7f4f1e96fd6803d1ecf9ab",
+          "files": {
+            "shell_principal_2_state_102.csv": "0abb9334be94ca494af86c2340706e704165c40e6b960f9884b97cab35c00f34",
+            "shell_principal_2_state_102.npz": "381ed68a33ff8f0e2f11456844d2ba7d80c01367e2e0cd1386b52dd5bfde044e"
+          },
+          "count": 556
+        },
+        {
+          "quantity": "principal_3",
+          "mask": "alive",
+          "job": "7dd8474e40e44f53a20baf2b8b4e6b65",
+          "files": {
+            "shell_principal_3_state_102.csv": "456109b93dbb4a387221ed847e48711fa69a14a9058c4f6b6054ba043a745929",
+            "shell_principal_3_state_102.npz": "17d73ea3975c1adb66bdb67d27368ca47d00fc314fe30935c5d76bb63a75afa4"
+          },
+          "count": 556
+        },
+        {
+          "quantity": "von_mises",
+          "mask": "alive",
+          "job": "b075951a6f524950af6192683a942ac4",
+          "files": {
+            "shell_von_mises_state_102.csv": "501c5996522c8e2dec279df4a6d391542a7550363f250aa57ae96011aadc56e5",
+            "shell_von_mises_state_102.npz": "84b7af905bfe47c6714839b928824cffa13e282c10a13848583579ba7838b5f4"
+          },
+          "count": 556
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "alive",
+          "job": "ed86881c9b024eaab3b24f5aa012a155",
+          "files": {
+            "shell_triaxiality_state_102.csv": "98207ab2c9d5f978e5f6b3b51adf89fd326923bad46ebf6e83826c4743edd8f2",
+            "shell_triaxiality_state_102.npz": "9612c6734aa07f8757c652832d7cb345acfeb1c84d29072eedf3bf86940cc577"
+          },
+          "count": 556
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "deleted",
+          "job": "efafb304981d44c2a5b202d3bd601cce",
+          "files": {
+            "shell_triaxiality_state_102.csv": "a72c83146cc19cba836686037ef8ee4af727227b587913da3f5ce8f262916732",
+            "shell_triaxiality_state_102.npz": "ce59d3710624662551af78033c314219ba12537b08eed23c61e0b3d7cec3daac"
+          },
+          "count": 0
+        },
+        {
+          "quantity": "triaxiality",
+          "mask": "all",
+          "job": "a273800a34914fb48354c01aecb10aa9",
+          "files": {
+            "shell_triaxiality_state_102.csv": "e4bad5ebfc2d0dd72bacbb834c624ead8b74f57973927252c77d85ee2cace457",
+            "shell_triaxiality_state_102.npz": "d1c4c145d07b9597fd733c358f910f6215f22d8306ec171be518d1243c7f70a2"
+          },
+          "count": 556
+        },
+        {
+          "quantity": "lode_parameter",
+          "mask": "alive",
+          "job": "db5bfa2a2c7e4e15bda5cfae8ee9a5dd",
+          "files": {
+            "shell_lode_parameter_state_102.csv": "9056d9d258e1616ad2e6c008d21d96ef660210f17c57a31cdf1d118eeb6bcc42",
+            "shell_lode_parameter_state_102.npz": "5f7f564deb4a819f38ba917b5b4271423f8ef7ad34919a399ea7c328da8f5f0a"
+          },
+          "count": 556
+        },
+        {
+          "quantity": "lode_angle_rad",
+          "mask": "alive",
+          "job": "bcc8dce245d847528b668fffd0273ab6",
+          "files": {
+            "shell_lode_angle_rad_state_102.csv": "077567c4fae2e60f5c12897cafdf3ed94de6c4a109da4983266971d427d6a8f5",
+            "shell_lode_angle_rad_state_102.npz": "f25c3f730f41d6ac745a46ca919fb96bdc52e9b62bcdb66197cdb1dcf329008a"
+          },
+          "count": 556
+        },
+        {
+          "quantity": "lode_angle_parameter",
+          "mask": "alive",
+          "job": "d4df8762bee0440dab0b112a6269548d",
+          "files": {
+            "shell_lode_angle_parameter_state_102.csv": "8b71965aa8aa96f00e6f2b82c728516063d235105acc8f57a5dad1f065aa0455",
+            "shell_lode_angle_parameter_state_102.npz": "025991e9fd09bee9b3b3d25a687773bb82ad9037d04feef0786a399fdc811b46"
+          },
+          "count": 556
+        }
+      ],
+      "rounding_differences": 5004
+    }
+  ]
+}

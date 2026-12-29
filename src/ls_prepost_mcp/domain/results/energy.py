@@ -147,7 +147,8 @@ def _calculate(energies, parts, units, limits, ratio_floor, relative_floor):
         warnings.append("Negative sliding_energy values recorded; inspect contact behaviour")
     part_summaries, part_rows = {}, []
     missing_parts = {key: [] for key in PART_FIELDS}
-    reversed_parts, duplicate_parts = [], []
+    reversed_parts, duplicate_parts, disjoint_parts = [], [], []
+    global_start, global_end = time.min(), time.max()
     for pid, part in parts.items():
         if type(pid) not in (int, str) or not str(pid).isdigit() or int(pid) < 1:
             raise EnergyBalanceError("MATSUM requires positive stored part IDs")
@@ -157,6 +158,10 @@ def _calculate(energies, parts, units, limits, ratio_floor, relative_floor):
         reversals = int(np.count_nonzero(pt[1:] < pt[:-1]))
         duplicates = int(len(pt) - np.unique(pt).size)
         part_monotonic = reversals == 0 and duplicates == 0
+        # Separate sampling schedules are legitimate. Compare intervals without resampling.
+        overlaps = bool(pt.min() <= global_end and pt.max() >= global_start)
+        if not overlaps:
+            disjoint_parts.append(str(pid))
         if reversals:
             reversed_parts.append(str(pid))
         if duplicates:
@@ -170,6 +175,7 @@ def _calculate(energies, parts, units, limits, ratio_floor, relative_floor):
         part_budget.update({"final_" + key: nullable(array[-1:])[0] for key, array in pv.items()})
         part_summaries[str(pid)] = dict(part_id=int(pid), sample_count=len(pt),
             time_range=[float(pt[0]), float(pt[-1])], time_monotonic=part_monotonic,
+            overlaps_global_time=overlaps,
             time_reversals=reversals, duplicate_time_count=duplicates, energy_budget=part_budget,
             missing_samples={key: int((~np.isfinite(array)).sum()) for key, array in pv.items()},
             max_hourglass_ratio=maximum(pr), ratio_defined=pd)
@@ -178,6 +184,9 @@ def _calculate(energies, parts, units, limits, ratio_floor, relative_floor):
     def _part_label(ids):
         return f"part {ids[0]}" if len(ids) == 1 else f"parts {','.join(ids[:8])} ({len(ids)} total)"
 
+    if disjoint_parts:
+        warnings.append(f"MATSUM {_part_label(disjoint_parts)}: time range does not overlap GLSTAT. "
+                        "Check file identity and time units. Raw samples preserved.")
     if reversed_parts:
         warnings.append(
             f"MATSUM {_part_label(reversed_parts)}: nonmonotonic time axis (time reversals); "
@@ -193,11 +202,12 @@ def _calculate(energies, parts, units, limits, ratio_floor, relative_floor):
             warnings.append(f"MATSUM {_part_label(ids)}: {key} missing samples preserved as null")
     parts_monotonic = None if not part_summaries else not (reversed_parts or duplicate_parts)
     global_verdict = None
-    if parts_monotonic is False and verdict == "passed":
+    if (parts_monotonic is False or disjoint_parts) and verdict == "passed":
         global_verdict, verdict, passed = "passed", "incomplete", None
     summary = dict(units=units, sample_count=n, time_range=[float(time[0]), float(time[-1])],
         verdict=verdict, passed=passed, checks=checks, warnings=warnings, time_monotonic=monotonic,
         parts_time_monotonic=parts_monotonic,
+        parts_overlap_global_time=None if not part_summaries else not disjoint_parts,
         screening_ratios={"max_kinetic_energy_ratio": maximum(ratios["kinetic_energy"]),
                           "max_hourglass_ratio": maximum(ratios["hourglass_energy"]),
                           "max_sliding_energy_ratio": maximum(ratios["sliding_energy"])},

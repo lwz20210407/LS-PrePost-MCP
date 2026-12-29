@@ -5,6 +5,7 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.server_policy_evidence import assert_server_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,17 +61,42 @@ def test_vtti_keeps_the_clock_only_branch_and_prior_catalogue_error():
             # Canonical extract_database avoids the legacy parser.
             assert_server_extension(ROOT / name, fresh["modules"][name])
         else:
-            assert digest(ROOT / name) == fresh["modules"][name]
+            blob = subprocess.check_output(["git", "show", fresh["head"] + ":" + name], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == fresh["modules"][name]
+    newest = FOLDER / "observations-d68.json"
+    assert digest(newest) == "0e38bf62eae19103dff182a4e507e2622dd4cd08626623b8c57529868bfeec2b"
+    d68 = json.loads(newest.read_bytes())
+    assert set(d68) == set(replay)
+    for key in replay.keys() - {"capture_sha256", "auditor_sha256", "runs"}:
+        assert d68[key] == replay[key]
+    last = d68["runs"]["m1"]
+    assert last["head"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert last["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert last["modules"].keys() == fresh["modules"].keys()
+    assert {k for k, v in last["modules"].items() if v != fresh["modules"][k]} == {
+        "src/ls_prepost_mcp/domain/results/lasso_backend.py", "src/ls_prepost_mcp/server.py",
+        "src/ls_prepost_mcp/service.py",
+    }
+    assert last["profiles"].keys() == fresh["profiles"].keys() and last["catalog_count"] == 14
+    for name, token in last["modules"].items():
+        if name == "src/ls_prepost_mcp/compact_server.py":
+            # The two-profile capture used direct extract_database calls.
+            assert_compact_direct_extension(ROOT / name, token)
+        else:
+            assert digest(ROOT / name) == token
+    for profile, rows in last["profiles"].items():
+        for new_item, prior_item in zip(rows, fresh["profiles"][profile], strict=True):
+            assert new_item == dict(prior_item, job=new_item["job"], manifest=new_item["manifest"])
     assert fresh["catalog_count"] == 14 and set(fresh["profiles"]) == {"full", "compact"}
     ids, signatures = set(), set()
-    for report in (old, current, fresh):
+    for report in (old, current, fresh, last):
         for items in report["profiles"].values():
             for item in items:
                 assert re.fullmatch("[0-9a-f]{32}", item["job"])
                 assert re.fullmatch("[0-9a-f]{64}", item["manifest"])
                 ids.add(item["job"])
                 signatures.add(item["manifest"])
-    assert len(ids) == len(signatures) == 66
+    assert len(ids) == len(signatures) == 88
     for profile, items in fresh["profiles"].items():
         for seen, previous in zip(items, current["profiles"][profile], strict=True):
             assert seen == dict(previous, job=seen["job"], manifest=seen["manifest"])

@@ -23,3 +23,19 @@
 ## 参数校验变更后的回放
 
 在干净提交「426616d8」上分别通过 full、compact 两个 stdio 入口查询 Econoline、Silverado 和 Yaris。两种入口分别返回 12、15、14 个节点。输入、选择条件、返回行、实体归属和缺项与[上一轮记录](reference-scope.json)逐项一致。六份[新回执](argument-scope.json)均保留 partial 状态，不能将未支持的连接关系视为已核实。本轮没有启动原生程序和求解器，也没有重新分发模型或节点明细。
+
+## 卡片引用调整后的端点检查
+
+在 `ee5d35c810e1eec60c47a9795940f082dfe33741` 的完整和精简 MCP 配置上分别读取 Econoline、Silverado 与 Yaris。与前次复测相比，选择条件、端点所属部件、警告及返回行摘要一致。两种配置仍逐项报告请求的属性缺失，6 次结果全部为 `partial`。Econoline 的部件与刚体编号重复情况原样保留。
+
+[本轮记录](card-scope.json) 只包含主机查询摘要，保留前 54 次任务的比较链，没有复制车辆模型、原始坐标或完整查询结果。本轮未启动原生程序和求解器，不改变验收状态。
+
+## 更新边界引用后的公开整车查询
+
+在提交 `ac0032ef` 上对 Econoline、Silverado 和 Yaris 的原始关键字文件执行两种 MCP 入口的端点查询。[本轮记录](boundary-scope.json)核对了六次查询的筛选结果、属性缺项和归属。Econoline 中有 376 个编号同时属于部件和刚体，其中一个在请求范围内。
+
+Silverado 的 compact 请求中途停止，未取得结果。保留当时的请求摘要和已完成的三个作业，确认源码和输入一致后，仅补跑剩余三个作业。六个新回执与[上轮](card-scope.json)的结果相同，均仍缺少部分属性。未启动原生程序或求解器。
+
+## 引用校验复验
+
+提交 `b4574709761d16d133ba3e86a6c622023f97fef5` 上重查 Econoline、Silverado 和 Yaris。每个模型分别通过 full 和 compact 提交端点查询，核对输入、参数、返回行和作业清单。6 次查询均完整返回，继续保留各模型的 partial 和属性缺失标记。见[本轮回执](reference-validation.json)和[上轮含中断的记录](boundary-scope.json)。未启动原生程序或求解器。

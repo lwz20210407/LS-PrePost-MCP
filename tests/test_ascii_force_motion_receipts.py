@@ -5,6 +5,7 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.server_policy_evidence import assert_server_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -89,11 +90,38 @@ def test_honeycomb_current_stdio_routing_keeps_every_real_row_and_column():
             # Canonical extract_database avoids the legacy parser.
             assert_server_extension(ROOT / name, bound[name]["sha256_lf"])
         else:
-            assert digest(ROOT / name) == bound[name]["sha256_lf"]
+            blob = subprocess.check_output(["git", "show", measured["actual_git_revision"] + ":" + name], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == bound[name]["sha256_lf"]
+    current = FOLDER / "routing-d68.json"
+    assert digest(current) == "7c05f2cf14f7d2c0d79f3462998776437791e76f9a1061d949a3d06a32f5f1d5"
+    fresh = json.loads(current.read_bytes())
+    assert fresh["actual_git_revision"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert fresh["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4" and fresh["source_count"] == 1333
+    assert fresh["source_snapshot_sha256"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    for key in ("tests", "native_executed", "working_tree_dirty", "source_revision", "source", "license",
+                "license_blob", "csv_rows_compared", "nodfor", "rbdout"):
+        assert fresh[key] == measured[key]
+    active = fresh["source_identity"]
+    assert active.keys() == bound.keys()
+    assert {k for k, v in active.items() if v != bound[k]} == {
+        "src/ls_prepost_mcp/server.py", "src/ls_prepost_mcp/service.py",
+    }
+    for name, token in active.items():
+        if name == "src/ls_prepost_mcp/compact_server.py":
+            # test_ascii_force_motion_stdio requests direct execution.
+            assert_compact_direct_extension(ROOT / name, token["sha256_lf"])
+        else:
+            assert digest(ROOT / name) == token["sha256_lf"]
+    assert fresh["profiles"].keys() == measured["profiles"].keys()
+    for profile, results in fresh["profiles"].items():
+        for row, previous in zip(results, measured["profiles"][profile], strict=True):
+            assert row == dict(previous, job_id=row["job_id"], manifest_sha256=row["manifest_sha256"])
+            assert re.fullmatch("[0-9a-f]{32}", row["job_id"])
+            assert re.fullmatch("[0-9a-f]{64}", row["manifest_sha256"])
     assert set(measured["profiles"]) == {"full", "compact"}
     for key in ("job_id", "manifest_sha256"):
-        values = [item[key] for run in (old, new, measured) for group in run["profiles"].values() for item in group]
-        assert len(values) == len(set(values)) == 30
+        values = [item[key] for run in (old, new, measured, fresh) for group in run["profiles"].values() for item in group]
+        assert len(values) == len(set(values)) == 40
     for profile in ("full", "compact"):
         for row, before in zip(measured["profiles"][profile], new["profiles"][profile], strict=True):
             assert row == dict(before, job_id=row["job_id"], manifest_sha256=row["manifest_sha256"])

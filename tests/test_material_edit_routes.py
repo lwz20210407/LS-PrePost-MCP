@@ -1,0 +1,249 @@
+"""Keep the previous cards and bind the revised MAT_098 output to the current material editor."""
+import hashlib
+import io
+import json
+import re
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from examples.workflows import material_bindings
+from ls_prepost_mcp import model_recipes
+from ls_prepost_mcp.config import Settings
+from ls_prepost_mcp.service import Service
+from tests.material_contract_history import (
+    HERE,
+    ROOT,
+    SOURCE,
+    boundary_route,
+    contact_contracts,
+    digest,
+    intermediate_route,
+    read_route,
+    reference_route,
+)
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def stable(data):
+    return sha(json.dumps(data, sort_keys=True).encode())
+
+
+@pytest.mark.parametrize(("load", "count", "changed_count"), [
+    (read_route, 1333, 11), (boundary_route, 1344, 14), (reference_route, 1349, 14),
+])
+def test_source_and_profile_receipts_cover_the_same_host_transaction(load, count, changed_count):
+    data = load()
+    assert data["count"] == count and data["raw_files"] == 112 and not data["native"] and not data["solver"]
+    assert data["comparison_baseline"] == digest(HERE / "d62.json")
+    prior = json.loads((HERE / "d62.json").read_bytes())
+    assert prior["current"] == data["previous"] != data["current"] == data["sources_lf"][data["source"]]
+    sources, old_sources = data["sources_lf"], data["prior_sources_lf"]
+    assert len(sources) == 38 and len(old_sources) == 26
+    active = reference_route()["sources_lf"]
+    assert active.keys() == sources.keys()
+    assert active == {p: digest(ROOT / p) for p in active}
+    assert len(data["changed"]) == changed_count
+    assert data["changed"] == sorted(k for k, v in old_sources.items() if v != sources[k])
+    recipes, types, provider, identity = model_recipes.load_registry()
+    _, _, _, old = contact_contracts()
+    assert len(identity) == 25 and identity.keys() == data["recipe_sources"].keys()
+    for name, info in identity.items():
+        path = info["locator"].removeprefix("repo://")
+        assert active[path] == info["sha256_lf"]
+        assert sources[path] == data["recipe_sources"][name]["sha256_lf"]
+    pins = {}
+    params = dict(material_bindings.parameters("mm-t-s"))
+    seen = {j["job"] for g in prior["comparison"] for j in g["jobs"]}
+    assert len(seen) == 26
+    outputs = calls = failures = changes = 0
+    for a, b in zip(prior["comparison"], data["comparison"], strict=True):
+        assert b["original_report"] == a["active_report"] != b["active_report"]
+        assert b["archive"] == data["comparison_baseline"]
+        assert all(b[k] == a[k] for k in ("profile", "task", "units"))
+        if b["task"] == "p02":
+            assert a["contact_fields"] == b["contact_fields"]
+            assert a["normalized_report"] == b["normalized_report"]
+        else:
+            assert b["task"] == "p03" and len(b["jobs"]) == 9
+        for i, (before, now) in enumerate(zip(a["jobs"], b["jobs"], strict=True)):
+            assert re.fullmatch("[0-9a-f]{32}", now["job"]) and now["job"] not in seen
+            seen.add(now["job"])
+            assert now["compared"] == before["job"]
+            assert all(now[key] == before[key] for key in ("calls", "edits", "status"))
+            outputs += len(now["output"])
+            calls += len(now["calls"])
+            failures += now["status"] == "failed"
+            changed = b["task"] == "p03" and i >= 5
+            assert (now["output"] != before["output"]) == changed
+            changes += changed
+            if b["task"] == "p02" or i == 0:
+                assert now["input"] == before["input"]
+            else:
+                assert now["input"] == b["jobs"][i - 1]["output"]["impact.k"]
+            if b["task"] == "p03":
+                key = now["reference"].split("@")[0]
+                template = recipes[key]
+                pin = model_recipes.pinned_reference(template, model_recipes.parameter_schema(template, types),
+                                                     provider, data["recipe_sources"])
+                assert now["edits"] == model_recipes._operations(template, params[key])
+                assert now["reference"] == pin != before["reference"]
+                assert now["transition"] == dict(previous=before["reference"], current=pin, old_sources=stable(old),
+                                                 current_sources=stable(data["recipe_sources"]))
+                pins[key] = pin
+    assert (len(seen), outputs, calls, failures, changes) == (52, 42, 32, 2, 8)
+    assert len(pins) == 9
+    fingerprint = sha(json.dumps(pins, sort_keys=True, separators=(",", ":")).encode())
+    rejected = data["stale_rejections"] if load is read_route else data["rejection_check"]["62"]["summary"]
+    assert [r["profile"] for r in rejected] == ["full", "compact"]
+    for row in rejected:
+        assert row["discovery_sha"] == fingerprint and row["created_jobs"] == 0
+        assert row["input"] == sha(material_bindings.fixture.fixture())
+        assert row["discovered"] == row["rejected"] == 9
+
+
+def test_material_output_diff_only_removes_unrequested_dimensional_values(tmp_path):
+    pytest.importorskip("ansys.dyna.core")
+    data = reference_route()
+    prior = json.loads((HERE / "d62.json").read_bytes())
+    service = Service(Settings(tmp_path / "work", allowed_roots=(tmp_path,)))
+    source = tmp_path / "impact.k"
+    source.write_bytes(material_bindings.fixture.fixture())
+    pairs = [g for g in data["comparison"] if g["task"] == "p03"]
+    previous = [g for g in prior["comparison"] if g["task"] == "p03"]
+    assert [g["profile"] for g in pairs] == ["full", "compact"]
+    line = b"     350.0     275.0      0.36     0.022     1e+17"
+    for i, (key, values) in enumerate(material_bindings.parameters("mm-t-s")):
+        record = pairs[0]["jobs"][i]
+        assert record["reference"].split("@")[0] == key and record["input"] == sha(source.read_bytes())
+        result = service.run_recipe(record["reference"], values, str(source))
+        assert result["status"] == "succeeded" and sha(source.read_bytes()) == record["input"]
+        source = Path(result["data"]["main"])
+        raw = source.read_bytes()
+        assert all(g["jobs"][i]["output"] == {"impact.k": sha(raw)} for g in pairs)
+        expected_prior = raw
+        if i >= 5:
+            assert raw.count(b"*MAT_SIMPLIFIED_JOHNSON_COOK\n") == raw.count(line + b"\n") == 1
+            expected_prior = raw.replace(line + b"\n", line + b"     1e+28     1e+28       1.0\n")
+        assert all(g["jobs"][i]["output"] == {"impact.k": sha(expected_prior)} for g in previous)
+    assert material_bindings.check_bindings(source)["parts"] == [[1, 1, 1, 0], [2, 41, 31, 51]]
+
+
+def test_both_revisions_match_the_archived_git_content():
+    def git(*args, **kwargs):
+        return subprocess.check_output(["git", *args], cwd=ROOT, timeout=45, **kwargs)
+
+    if git("rev-parse", "--is-shallow-repository").strip() == b"true":
+        pytest.skip("Historical routing captures require their Git objects")
+    data = read_route()
+    latest = boundary_route()
+    active = reference_route()
+    assert git("rev-parse", active["head"] + "^{tree}").decode().strip() == active["tree"]
+    assert git("rev-parse", latest["head"] + "^{tree}").decode().strip() == latest["tree"]
+    intermediate = intermediate_route()
+    assert git("rev-parse", intermediate["head"] + "^{tree}").decode().strip() == intermediate["tree"]
+    assert git("rev-parse", data["head"] + "^{tree}").decode().strip() == data["tree"]
+    for head, files in [(SOURCE, data["prior_sources_lf"]), (data["head"], data["sources_lf"]),
+                        (intermediate["head"], intermediate["sources_lf"]), (latest["head"], latest["sources_lf"]),
+                        (active["head"], active["sources_lf"])]:
+        request = "".join(f"{head}:{path}\n" for path in files).encode()
+        stream = io.BytesIO(git("cat-file", "--batch", input=request))
+        for path, expected in files.items():
+            _, kind, size = stream.readline().split()
+            assert kind == b"blob" and sha(stream.read(int(size)).replace(b"\r\n", b"\n")) == expected, path
+            assert stream.read(1) == b"\n"
+        assert stream.read() == b""
+
+
+def test_d65_to_d68_rebinds_nine_pins_without_changing_the_saved_cards():
+    old = intermediate_route()
+    active = read_route()
+    assert old["count"] == 1322 and old["raw_files"] == 112 and not old["native"] and not old["solver"]
+    assert old["comparison_baseline"] == active["comparison_baseline"]
+    assert old["prior_sources_lf"] == active["prior_sources_lf"]
+    assert old["sources_lf"].keys() == active["sources_lf"].keys()
+    assert {k for k, v in active["sources_lf"].items() if v != old["sources_lf"][k]} == {
+        "src/ls_prepost_mcp/domain/model/deck.py",
+        "src/ls_prepost_mcp/domain/model/operations.py",
+        "src/ls_prepost_mcp/domain/model/keyword_docs.py",
+    }
+    assert old["current"] == old["sources_lf"][old["source"]] != active["current"]
+    assert len(old["recipe_sources"]) == 25 and old["recipe_sources"].keys() == active["recipe_sources"].keys()
+    assert old["stale_rejections"] != active["intermediate_pin_rejections"] == active["stale_rejections"]
+    assert old["stale_driver_lf"] != active["intermediate_pin_driver"] != active["stale_driver_lf"]
+    assert len(old["comparison"]) == 4
+    ids = set()
+    for earlier, now in zip(old["comparison"], active["comparison"], strict=True):
+        assert all(earlier[k] == now[k] for k in ("task", "profile", "archive", "original_report", "units"))
+        assert earlier["active_report"] != now["active_report"]
+        for a, b in zip(earlier["jobs"], now["jobs"], strict=True):
+            assert all(a[k] == b[k] for k in ("compared", "input", "output", "edits", "calls", "status"))
+            ids.update((a["job"], b["job"]))
+            if "reference" in a:
+                assert a["reference"].split("@")[0] == b["reference"].split("@")[0]
+                assert a["reference"] == a["transition"]["current"] != b["reference"]
+                assert a["transition"]["current_sources"] == stable(old["recipe_sources"])
+                assert a["transition"]["previous"] == b["transition"]["previous"]
+    assert len(ids) == 52
+
+
+def test_boundary_revision_rejects_all_three_prior_recipe_references_before_writing():
+    active = boundary_route()
+    previous = read_route()
+    assert active["prior_sources_lf"] == previous["prior_sources_lf"]
+    assert {n for n, v in active["sources_lf"].items() if previous["sources_lf"][n] != v} == {
+        "src/ls_prepost_mcp/compact_server.py", "src/ls_prepost_mcp/data/operations.json",
+        "src/ls_prepost_mcp/domain/model/operations.py", "src/ls_prepost_mcp/domain/model/references.py",
+        "src/ls_prepost_mcp/domain/model/tree.py", "src/ls_prepost_mcp/operation_registry.py",
+    }
+    _check_rebinding(active, previous, {"62", "65", "68"})
+
+
+def test_reference_validation_rotates_all_pins_and_rejects_four_revisions():
+    active = reference_route()
+    previous = boundary_route()
+    assert active["prior_sources_lf"] == previous["prior_sources_lf"]
+    assert {n for n, v in active["sources_lf"].items() if previous["sources_lf"][n] != v} == {
+        "src/ls_prepost_mcp/domain/model/references.py",
+    }
+    _check_rebinding(active, previous, {"62", "65", "68", "69"})
+
+
+def _check_rebinding(active, previous, revisions):
+    for a, b in zip(previous["comparison"], active["comparison"], strict=True):
+        assert a["task"] == b["task"] and a["profile"] == b["profile"]
+        assert a["active_report"] != b["active_report"]
+        for first, second in zip(a["jobs"], b["jobs"], strict=True):
+            assert first.keys() == second.keys()
+            changed = {"job"}
+            if "reference" in first:
+                changed.update({"normalized_packet", "reference", "transition"})
+            assert {k for k in first if first[k] != second[k]} == changed
+    rejected = active["rejection_check"]
+    assert set(rejected) == revisions
+    identifiers, requests, all_refs = set(), set(), set()
+    for item in [active, *(json.loads((HERE / f"d{v}.json").read_bytes()) for v in revisions)]:
+        for case in item["comparison"]:
+            for record in case["jobs"]:
+                identifiers.add(record["job"])
+    assert len(identifiers) == 26 * (1 + len(revisions))
+    for revision, check in rejected.items():
+        baseline = json.loads((HERE / f"d{revision}.json").read_bytes())
+        assert check["summary"] == rejected["62"]["summary"]
+        assert len(check["attempts"]) == 18
+        assert re.fullmatch("[a-f0-9]{64}", check["source"])
+        assert re.fullmatch("[a-f0-9]{64}", check["proof"])
+        pins = {(c["profile"], v["reference"]) for c in baseline["comparison"] if c["task"] == "p03"
+                for v in c["jobs"]}
+        assert len(pins) == 18 and pins.isdisjoint(all_refs)
+        all_refs.update(pins)
+        for attempt in check["attempts"]:
+            pins.remove((attempt["profile"], attempt["ref"]))
+            assert all(re.fullmatch("[a-f0-9]{64}", attempt[k]) for k in ("request", "reply"))
+            requests.add(attempt["request"])
+        assert not pins
+    assert len(requests) == len(all_refs) == 18 * len(revisions)

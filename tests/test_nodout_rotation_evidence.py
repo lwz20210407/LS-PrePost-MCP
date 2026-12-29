@@ -26,9 +26,9 @@ def test_rotation_current_record_keeps_all_nine_products_and_nine_test_oracle_id
     data = record()
     assert data["evidence_role"] == "nodout_rotation" and data["table_kind"] == "rotation"
     assert data["task_status"] == "partial" and data["verification_level"] == "L1"
-    assert data["working_tree_dirty"] is False and data["full_source_file_count"] == 1282
-    assert data["actual_git_revision"] == "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd"
-    assert data["source_snapshot_sha256"] == "c1d1535d233ce516cdb6c4f7da41403715ca8322be6e16b8d8b1044e1c5c260e"
+    assert data["working_tree_dirty"] is False and data["full_source_file_count"] == 1349
+    assert data["actual_git_revision"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert data["source_snapshot_sha256"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
     assert data["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
     for group, expected in (("product_source_identity", PRODUCTS), ("test_source_identity", TESTS)):
         rows = data[group]
@@ -222,7 +222,7 @@ def test_shard_inventory_refresh_retains_the_previous_rotation_run_and_separates
 
 def test_physical_reader_refresh_retains_the_previous_rotation_run_and_separates_all_job_receipts():
     previous = read_historical_ascii_evidence(ROOT, "nodout_rotation_before_a443cb2")
-    current = record()
+    current = read_historical_ascii_evidence(ROOT, "nodout_rotation_before_ee5d35c")
     assert previous["actual_git_revision"] == "4c0127043e33faf7cd5dab0c10f45aeb9de580e9"
     assert previous["full_source_file_count"] == 1200
     assert previous["source_snapshot_sha256"] == "b3701ed10dea9bfa74dff7ef0e65046f6b611e335f162c47b56d29c5e41c4be5"
@@ -240,3 +240,44 @@ def test_physical_reader_refresh_retains_the_previous_rotation_run_and_separates
         before = {row[key] for row in previous["positive_host_jobs"]}
         after = {row[key] for row in current["positive_host_jobs"]}
         assert len(before) == len(after) == 54 and before.isdisjoint(after)
+
+
+def test_field_reader_replay_preserves_rotation_samples_with_all_new_jobs():
+    previous = read_historical_ascii_evidence(ROOT, "nodout_rotation_before_ee5d35c")
+    current = read_historical_ascii_evidence(ROOT, "nodout_rotation_before_b457470")
+    assert previous["actual_git_revision"] == "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd"
+    assert previous["full_source_file_count"] == 1282
+    assert previous["source_snapshot_sha256"] == "c1d1535d233ce516cdb6c4f7da41403715ca8322be6e16b8d8b1044e1c5c260e"
+    assert previous["raw_capture_proof_sha256"] != current["raw_capture_proof_sha256"]
+    assert previous["runs"][0]["cases"] == current["runs"][0]["cases"]
+    assert previous["local_regression_context"] == current["local_regression_context"]
+    for field, changed in (("product_source_identity", {"src/ls_prepost_mcp/domain/results/lasso_backend.py",
+                                        "src/ls_prepost_mcp/service.py"}),
+                           ("test_source_identity", set())):
+        before = {row["path"]: row for row in previous[field]}
+        after = {row["path"]: row for row in current[field]}
+        assert before.keys() == after.keys()
+        for key in ("git_blob_id", "sha256_lf"):
+            assert {p for p in before if before[p][key] != after[p][key]} == changed
+    for key in ("job_id", "manifest_sha256"):
+        before = {row[key] for row in previous["positive_host_jobs"]}
+        after = {row[key] for row in current["positive_host_jobs"]}
+        assert len(before) == len(after) == 54 and before.isdisjoint(after)
+
+
+def test_script_route_refresh_repeats_rotation_without_a_change_in_parser_or_inputs():
+    previous = read_historical_ascii_evidence(ROOT, "nodout_rotation_before_b457470")
+    current = record()
+    assert previous["actual_git_revision"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert previous["full_source_file_count"] == 1333
+    assert previous["source_snapshot_sha256"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    assert previous["positive_host_jobs"] != current["positive_host_jobs"]
+    for group in ("product_source_identity", "test_source_identity"):
+        assert previous[group] == current[group]
+    for key in ("job_id", "manifest_sha256"):
+        before = {row[key] for row in previous["positive_host_jobs"]}
+        after = {row[key] for row in current["positive_host_jobs"]}
+        assert len(before) == len(after) == 54 and before.isdisjoint(after)
+    assert previous["raw_capture_proof_sha256"] != current["raw_capture_proof_sha256"]
+    assert previous["runs"][0]["cases"] == current["runs"][0]["cases"]
+    assert previous["local_regression_context"] == current["local_regression_context"]

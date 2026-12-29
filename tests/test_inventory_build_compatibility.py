@@ -10,6 +10,7 @@ from pathlib import Path
 
 from ls_prepost_mcp import inventory_program, inventory_titles
 from ls_prepost_mcp.native.versions import requires_scl_part_titles
+from tests.overview_host_evidence import verify_sources
 from tests.version_policy_evidence import assert_version_extension
 
 FOLDER = Path(__file__).resolve().parents[1] / "docs/decisions/evidence/q01-inventory"
@@ -132,8 +133,7 @@ def test_direct_capture_is_separate_and_uses_the_recorded_inventory_sources():
         if digest != CURRENT["source_sha256_lf"][name]:
             blob = subprocess.check_output(["git", "show", STORED["capture"]["head"] + ":" + name], cwd=FOLDER.parents[3])
             assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == digest
-    for name, digest in CURRENT["source_sha256_lf"].items():
-        assert hashlib.sha256((FOLDER.parents[3] / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == digest
+    verify_sources(CURRENT["source_sha256_lf"])
     for version, profile in DIRECT["profiles"].items():
         program = inventory_program.for_version(profile["version"])
         assert hashlib.sha256(program.encode()).hexdigest() == DIRECT["script_sha256_lf"][version]

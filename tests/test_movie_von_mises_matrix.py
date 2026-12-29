@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import subprocess
 from fractions import Fraction
 from pathlib import Path
 
@@ -133,12 +134,27 @@ def test_replayed_movies_bind_rendering_sources_and_reproduce_every_frame():
         "server.py", "tensor_field.py", "field_metrics_tools.py", "field_publication.py", "domain/results/physical.py",
     }
     assert {k for k in modules if current[k] != modules[k]} == {"native/versions.py", "domain/results/lasso_backend.py"}
+    path = FOLDER / "von-mises-d68.json"
+    assert digest(path) == "7307a27906b5b121837cd684832c475df15480beac2c4f5bb4eabe80c7f6608e"
+    exact = json.loads(path.read_bytes())
+    assert exact["actual_git_revision"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert exact["source_tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert exact["source_snapshot_sha256"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    active = exact.pop("modules_sha256_lf")
+    assert active.keys() == current.keys()
+    assert {k for k in current if current[k] != active[k]} == {
+        "server.py", "domain/results/lasso_backend.py", "field_metrics_tools.py", "field_publication.py",
+        "fringe_sampling.py", "native/commands.py", "tensor_field.py",
+    }
     for name, expected in current.items():
         if name == "server.py":
             assert_server_extension(root / name, expected)
-        else:
-            assert digest(root / name) == expected, name
-    for record in (fresh, replay):
+        if expected != active[name]:
+            previous = replay["actual_git_revision"] + ":src/ls_prepost_mcp/" + name
+            blob = subprocess.check_output(["git", "show", previous], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == expected
+        assert digest(root / name) == active[name], name
+    for record in (fresh, replay, exact):
         assert record.keys() == DATA.keys()
         for key in DATA.keys() - {"actual_git_revision", "source_tree", "source_snapshot_sha256", "verified_builds"}:
             assert record[key] == DATA[key]
@@ -162,3 +178,29 @@ def test_replayed_movies_bind_rendering_sources_and_reproduce_every_frame():
 
     verify(BUILDS, fresh["verified_builds"], replay["verified_builds"])
     assert len(jobs) == 345
+
+    # Only the reader's reformatted scalar CSV is different. Compare all image,
+    # time, tensor, native CSV and media bytes, including the interior GIF frame.
+    reader_files = []
+
+    def compare_exact(old, new):
+        assert type(old) is type(new)
+        if isinstance(old, dict):
+            assert old.keys() == new.keys()
+            for key, value in old.items():
+                if key in {"job", "render", "tensor"}:
+                    assert re.fullmatch("[0-9a-f]{32}", new[key]) and new[key] not in jobs
+                    jobs.add(new[key])
+                elif key == "reader_csv":
+                    assert re.fullmatch("[0-9a-f]{64}", new[key]) and new[key] != value
+                    reader_files.append((value, new[key]))
+                else:
+                    compare_exact(value, new[key])
+        elif isinstance(old, list):
+            for a, b in zip(old, new, strict=True):
+                compare_exact(a, b)
+        else:
+            assert old == new
+
+    compare_exact(replay["verified_builds"], exact["verified_builds"])
+    assert len(jobs) == 460 and len(reader_files) == 35

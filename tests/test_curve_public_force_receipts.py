@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 from tests.server_policy_evidence import assert_server_extension
@@ -155,8 +156,40 @@ def test_repeated_native_force_profiles_match_controls_and_bind_fresh_host_jobs(
         assert host["source_identity"][path] == fingerprint
         if path == "src/ls_prepost_mcp/server.py":
             assert_server_extension(ROOT / path, fingerprint)
+        elif path == "src/ls_prepost_mcp/native/commands.py":
+            raw = subprocess.check_output(["git", "show", fresh["source_tree"] + ":" + path], cwd=ROOT)
+            assert hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest() == fingerprint
         else:
             assert digest(ROOT / path) == fingerprint
+    _assert_comparisons(previous, fresh, host)
+
+
+def test_new_command_guard_matches_all_native_force_controls_and_filtered_samples():
+    path = FILE.with_name("matrix-d68.json")
+    assert digest(path) == "2325defb2148bc983bbf712986f123b6d289eaf27e1624a54c272b8710a1ac57"
+    fresh = json.loads(path.read_bytes())
+    host = json.loads(FILE.with_name("host-d68.json").read_bytes())
+    previous = json.loads(FILE.with_name("matrix-d56.json").read_bytes())
+    assert fresh["actual_git_revision"] == host["actual_git_revision"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert fresh["source_snapshot_sha256"] == host["source_snapshot_sha256"]
+    assert fresh["host_execution_tree"] == fresh["source_tree"] == host["tree"]
+    assert fresh["plan_sha256"] == "c5d183ff02defbebb47a918c81021f6cd4f62d11aa73d61dcbcf719783725862"
+    assert fresh["prior_sha256_lf"] == previous["prior_sha256_lf"] == digest(FILE)
+    before, after = previous["dependencies"], fresh["dependencies"]
+    assert before.keys() == after.keys()
+    assert {key for key in before if before[key] != after[key]} == {
+        "src/ls_prepost_mcp/server.py", "src/ls_prepost_mcp/native/commands.py",
+    }
+    for name, fingerprint in after.items():
+        assert host["source_identity"][name] == digest(ROOT / name) == fingerprint
+    modules = fresh["modules_sha256_lf"]
+    assert modules.keys() == previous["modules_sha256_lf"].keys()
+    assert {m for m in modules if modules[m] != previous["modules_sha256_lf"][m]} == {"native/commands.py"}
+    assert modules["native/commands.py"] == after["src/ls_prepost_mcp/native/commands.py"]
+    _assert_comparisons(previous, fresh, host)
+
+
+def _assert_comparisons(previous, fresh, host):
     jobs = {(item["case"], p): pair[1] for item in host["host"] for p, pair in item["jobs"].items()}
     assert len(jobs) == 10
     groups = {(run["file_version"], run["unit"]): run for run in previous["native"]}

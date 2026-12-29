@@ -168,7 +168,8 @@ def _split_name(prmr: str) -> tuple[str, str] | None:
     return TYPES[kind], name
 
 
-def parse_definitions(keyword: str, data: list[tuple[int, str]]) -> tuple[list[ParameterDef], list[str]]:
+def parse_definitions(keyword: str, data: list[tuple[int, str]], *,
+                      long: bool = False) -> tuple[list[ParameterDef], list[str]]:
     """Parse the data lines of a ``*PARAMETER`` or ``*PARAMETER_EXPRESSION`` block.
 
     ``data`` holds ``(data_line_index, line)`` pairs. Returns the definitions and a list
@@ -176,6 +177,7 @@ def parse_definitions(keyword: str, data: list[tuple[int, str]]) -> tuple[list[P
     keywords (``_DUPLICATION``, ``_TYPE``) carry settings, not definitions.
     """
     problems: list[str] = []
+    width = 20 if long else 10
     local = "_LOCAL" in keyword
     expression = keyword.startswith("*PARAMETER_EXPRESSION")
     plain = keyword in ("*PARAMETER", "*PARAMETER_LOCAL", "*PARAMETER_MUTABLE", "*PARAMETER_LOCAL_MUTABLE")
@@ -197,14 +199,15 @@ def parse_definitions(keyword: str, data: list[tuple[int, str]]) -> tuple[list[P
                 prmr, raw = text.split(",", 1)
                 # The expression occupies the remainder, not one comma token.
                 # A character span lets edits retain nested argument commas.
-                pairs = [(prmr, raw, FieldSlot(index, len(prmr) + 1, max(70, len(raw))))]
+                pairs = [(prmr, raw, FieldSlot(index, len(prmr) + 1, max(7 * width, len(raw))))]
             else:
-                pairs = [(text[:10], text[10:], FieldSlot(index, 10, 70))]
+                pairs = [(text[:width], text[width:], FieldSlot(index, width, 7 * width))]
         elif "," in text:
             tokens = [t.strip() for t in text.split(",")]
-            pairs = [(tokens[k], tokens[k + 1], FieldSlot(index, 0, 10, k + 1)) for k in range(0, len(tokens) - 1, 2)]
+            pairs = [(tokens[k], tokens[k + 1], FieldSlot(index, 0, width, k + 1)) for k in range(0, len(tokens) - 1, 2)]
         else:
-            pairs = [(text[i:i + 10], text[i + 10:i + 20], FieldSlot(index, i + 10, 10)) for i in range(0, 80, 20)]
+            pairs = [(text[i:i + width], text[i + width:i + 2 * width], FieldSlot(index, i + width, width))
+                     for i in range(0, 8 * width, 2 * width)]
         for prmr, raw, slot in pairs:
             try:
                 split = _split_name(prmr)

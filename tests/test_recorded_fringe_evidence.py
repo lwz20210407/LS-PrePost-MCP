@@ -8,6 +8,7 @@ from types import SimpleNamespace
 from uuid import UUID
 
 import pytest
+from recording_replay_identity import compare_generation
 
 from examples.workflows import recorded_fringe as demo
 from ls_prepost_mcp.automation.recipes import load_recipe, validate_parameters
@@ -76,10 +77,9 @@ def test_recreate_reviewed_candidate_from_its_recorded_id(tmp_path, profile, mon
     )
     data = result["data"]
     assert data["executed"] is False and data["replay_status"] == "unverified"
-    assert data["unverified_lines"] == [1, 4, 5, 7, 9] and data["removed_view_lines"] == []
+    assert data["unverified_lines"] == [9] and data["removed_view_lines"] == []
     assert data["review_sha256"] == original["review"]
-    assert len(result["artifacts"]) == 5
-    assert {Path(a["path"]).name: a["sha256"] for a in result["artifacts"]} == original["files"]
+    compare_generation(result, original["files"], recognized_views=(1, 4, 5, 7))
     spec, text, _, _ = load_recipe(data["recipe"], review_sha256=original["review"])
     assert spec.input_kind == "d3plot" and spec.expected_counts == CAPTURE["counts"] == demo.COUNTS
     for row in CAPTURE["trials"]:

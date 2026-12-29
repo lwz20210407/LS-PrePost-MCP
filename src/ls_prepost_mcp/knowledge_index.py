@@ -272,6 +272,9 @@ def build_index(destination, documents, fields=(), fieldless=()):
         with partial.open("xb"):
             created = True
         with closing(sqlite3.connect(partial)) as db, db:
+            # Build the schema and rows together. SQLite otherwise commits
+            # each CREATE separately before the first INSERT.
+            db.execute("BEGIN")
             db.execute("CREATE TABLE documents (id TEXT PRIMARY KEY, source_id TEXT, category TEXT, title TEXT, text TEXT, locator TEXT, license TEXT, visibility TEXT, version TEXT, line_start INTEGER, line_end INTEGER, sha256 TEXT)")
             db.execute("CREATE VIRTUAL TABLE search_terms USING fts5(id UNINDEXED, terms)")
             db.execute("CREATE TABLE keyword_fields (document_id TEXT PRIMARY KEY, entity_key TEXT, option TEXT, card TEXT, field TEXT, offset INTEGER, width INTEGER, help TEXT, links TEXT, manual_ref TEXT, solver_status TEXT, license TEXT, aliases TEXT)")
@@ -580,7 +583,8 @@ def _snippet(text, query, highlights, width=600):
 
 def _unsearched_results():
     return ReferenceResults(diagnostics=dict(search_executed=False, reason="no_searchable_terms",
-        schema_version=None, index_tokenization=None, expected_index_tokenization=API_TOKENIZATION, warnings=[]))
+        schema_version=None, index_tokenization=None, expected_index_tokenization=API_TOKENIZATION,
+        query_expansion=[], warnings=[]))
 
 
 def _partial_english_rows(db, prose, filters, params, limit, diagnostics, *, long=False):
@@ -632,12 +636,16 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
     mixed = bool(latin_expression and chinese_expression)
     expression = ("(" + latin_expression + ") OR (" + chinese_expression + ")"
                   if mixed else latin_expression or chinese_expression)
-    uri = Path(path).resolve(strict=True).as_uri() + "?mode=ro"
+    resolved = Path(path).resolve(strict=True)
+    uri = resolved.as_uri() + "?mode=ro"
     with closing(sqlite3.connect(uri, uri=True)) as db:
         db.row_factory = sqlite3.Row
         db.execute("BEGIN")  # Bind format diagnostics and rows to the same readonly snapshot.
         if db.execute("SELECT schema_version FROM metadata").fetchone()[0] != 2:
             raise ValueError("Unsupported knowledge index schema")
+        if resolved.is_relative_to(REPOSITORY) and db.execute(
+                "SELECT 1 FROM documents WHERE visibility='private' LIMIT 1").fetchone():
+            raise ValueError("Keep private knowledge indexes outside the repository")
         columns = {row[1] for row in db.execute("PRAGMA table_info(metadata)")}
         tokenization = db.execute("SELECT api_tokenization FROM metadata").fetchone()[0] if "api_tokenization" in columns else "legacy"
         tokenization = tokenization or "legacy"
@@ -646,6 +654,7 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
             index_warnings.append("API identifier tokenization is outdated; explicitly rebuild the reference index for complete identifier recall")
             logging.getLogger(__name__).warning(index_warnings[0])
         diagnostics = dict(search_executed=True, schema_version=2, index_tokenization=tokenization,
+                           query_expansion=plan["expansion"],
                            expected_index_tokenization=API_TOKENIZATION, warnings=list(index_warnings),
                            concepts_truncated=plan["concepts_truncated"], concepts_total=plan["concepts_total"],
                            concepts_used=len(plan["concepts"]), concept_limit=plan["concept_limit"])
@@ -721,6 +730,14 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
                    "CROSS JOIN documents ON documents.id=k.document_id "
                    "WHERE k.entity_key>=? AND k.entity_key<?")
             params = [prefix, prefix[:-1] + chr(ord(prefix[-1]) + 1)]
+            # A complete card name may be followed by an option separator,
+            # but *PARTICLE is not an option of *PART. Partial names still
+            # perform literal prefix completion within the visible catalog.
+            exact = ("SELECT 1 FROM keyword_fields AS e JOIN documents AS d ON d.id=e.document_id "
+                     "WHERE e.entity_key=?" + ("" if include_private else " AND d.visibility='public'") + " LIMIT 1")
+            if prefix[-1] not in "_-/" and db.execute(exact, (prefix,)).fetchone():
+                sql += " AND substr(k.entity_key,?,1) IN ('','_','-','/')"
+                params.append(len(prefix) + 1)
             if field_name is not None:
                 sql += (" AND (lower(k.field)=? OR EXISTS (SELECT 1 FROM json_each(k.aliases) AS a "
                         "WHERE a.type='text' AND lower(a.value)=?))")
@@ -735,6 +752,15 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
             filters += " AND visibility='public'"
         sql += filters + " ORDER BY " + order + " LIMIT ?"
         rows = db.execute(sql, [*params, *scope, *order_params, limit]).fetchall()
+        if not rows and keyword_filter and db.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='keyword_without_fields'").fetchone():
+            missing = db.execute(
+                "SELECT f.entity_key, f.provider_structure, f.verdict, d.locator, d.version, d.source_id "
+                "FROM keyword_without_fields AS f JOIN documents AS d ON d.id=f.document_id "
+                "WHERE f.entity_key=?" + ("" if include_private else " AND d.visibility='public'"),
+                (keyword_filter[0],)).fetchone()
+            if missing:
+                diagnostics["keyword_without_fields"] = dict(missing)
         prose = None
         if not rows and keyword_filter is None and not chinese_expression:
             prose = _english_prose(query)

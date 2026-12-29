@@ -1,7 +1,6 @@
 """Q03 six-component wrapper over shared LASSO field, validity math and exports."""
 from __future__ import annotations
 
-import csv
 import hashlib
 import sys
 from contextlib import ExitStack
@@ -13,6 +12,7 @@ from .domain.results import invariants as inv
 from .domain.results import lasso_backend as lb
 from .domain.results.family import reading_family
 from .field_publication import FieldPublication
+from .fringe_sampling import RTOL, TIME_RTOL, _table
 from .jobs import atomic_json
 from .result_selector import subset_field
 
@@ -40,31 +40,20 @@ def _native_agreement(service, source, raw, selector, *, snapshot=None, manifest
     path = service.settings.input_path(artifact["path"])
     if _sha(path) != artifact.get("sha256"):
         raise ValueError("Native comparison CSV identity differs from its manifest")
-    with path.open(encoding="utf8", newline="") as stream:
-        rows = list(csv.DictReader(stream))
-    observed = {int(r["entity_id"]): r for r in rows}
-    if len(observed) != len(rows) or set(observed) != set(ids):
-        raise ValueError("Native comparison must contain exactly the requested user IDs")
-    values = []
-    for uid in ids:
-        row = observed[uid]
-        if int(row["state"]) != raw["state"] or not np.isclose(float(row["time"]), raw["time"], rtol=1e-6, atol=0.0):
-            raise ValueError("Native comparison state/time differs from reader selection")
-        values.append([float(row[k]) for k in fields])
-    values = np.asarray(values)
+    values = _table(path, ids, raw["state"], raw["time"])
     atol = 1e-6 * np.max(np.abs(values), axis=0)
-    if not np.all(np.isfinite(values)) or not np.allclose(values, raw["values"], rtol=2e-5, atol=atol):
+    if not np.all(np.isfinite(values)) or not np.allclose(values, raw["values"], rtol=RTOL, atol=atol):
         raise ValueError("Native/LASSO six-component stress disagreement; check sampling and frame")
     return {"backend": "lsprepost", "job_id": native["job_id"], "entities": len(ids),
-            "components": list(lb.STRESS), "rtol": 2e-5, "atol": atol.tolist(),
-            "time_rtol": 1e-6, "time_atol": 0.0, "time_reference": "reader state time; no time-unit floor",
+            "components": list(lb.STRESS), "rtol": RTOL, "atol": atol.tolist(),
+            "time_rtol": TIME_RTOL, "time_atol": 0.0, "time_reference": "reader state time; no time-unit floor",
             "atol_rule": "1e-6 times each native component's maximum absolute value; zero for zero components",
             "max_absolute_error": float(np.max(np.abs(values - raw["values"]))),
             "native_selector": selector, "reader_sampling": raw["sampling"],
             "sampling": "numerical agreement for this explicit selection; no general shell layer remapping"}
 
 
-def _automatic_point(service, snapshot, state, parts, layer, manifest):
+def _automatic_point(service, snapshot, state, parts, layer, manifest, units):
     """Use the same live-tensor check as Q02, independent of display or image layout."""
     from .fringe_sampling import resolve
     from .native.versions import require_capability
@@ -80,11 +69,11 @@ def _automatic_point(service, snapshot, state, parts, layer, manifest):
     if not 1 <= state <= len(times):
         raise ValueError("Expected a stored 1-based shell state")
     part = None if parts is None else parts[0]
-    point = resolve_batches(service, snapshot, manifest, state, float(times[state - 1]), part, layer)
+    point = resolve_batches(service, snapshot, manifest, state, float(times[state - 1]), part, layer, units)
     if point is not None:
         return point
     return resolve(service, snapshot, executable, profile["file_version"], state, float(times[state - 1]),
-                   part, layer, manifest["jobs"], averaged=False)
+                   part, layer, manifest["jobs"], averaged=False, units=units)
 
 
 def _point_comparison(point, raw, population, layer, jobs):
@@ -92,7 +81,7 @@ def _point_comparison(point, raw, population, layer, jobs):
     sample = raw["sampling"]
     if not (proof["native_layer"] == layer and raw["family"] == "shell" and raw["quantity"] == "stress"
             and raw["components"] == list(lb.STRESS) and raw["state"] == proof["state"]
-            and raw["time"] == proof["time"] and raw["deletion_data"] and raw["alive"].all()
+            and raw["time"] == proof["time"] and raw["units"] == proof["units"] and raw["deletion_data"] and raw["alive"].all()
             and raw["part_ids"] == (None if proof["part_id"] is None else [proof["part_id"]])
             and sample["kind"] == "stored_point" and sample["index"] == proof["point"]
             and sample["count"] == proof["compared_points"] and set(population.tolist()) == point.chosen.population
@@ -105,13 +94,12 @@ def _point_comparison(point, raw, population, layer, jobs):
     return dict(backend="lsprepost", **references, entities=len(point.chosen.ids),
                 components=list(lb.STRESS), native_selector=layer, reader_sampling=sample,
                 max_absolute_error=proof["max_absolute_error"], rtol=proof["rtol"], atol=proof["atol"],
+                time_rtol=TIME_RTOL, time_atol=0.,
                 sampling="Unique six-component match on this frame and live population only")
 
 
 def tensor_field(service, path, family, state, mask, units, output_format, parts, native_check, stored_point, native_sampling,
                  source_identity=None, selector=None):
-    if not isinstance(units, str) or not units.strip() or len(units) > 100:
-        raise ValueError("Six-component stress extraction requires explicit units (up to 100 characters)")
     if native_check:
         from .field_contracts import SamplingSpec
 
@@ -139,7 +127,7 @@ def tensor_field(service, path, family, state, mask, units, output_format, parts
         point = None
         if stored_point == "auto":
             jobs = manifest["jobs"] = {}
-            point = _automatic_point(service, source_identity, state, parts, native_sampling, manifest)
+            point = _automatic_point(service, source_identity, state, parts, native_sampling, manifest, units)
             stored_point = point.proof["point"]
         with service._guard():
             raw = lb.field(source, family, "stress", state=-1 if state == -1 else state-1, mask=mask,
@@ -147,16 +135,16 @@ def tensor_field(service, path, family, state, mask, units, output_format, parts
             if selector is not None:
                 raw = subset_field(source, selector, raw)
         ids = np.asarray(raw["ids"])
-        values, alive = np.asarray(raw["values"], dtype=float), np.asarray(raw["alive"], dtype=bool)
+        values, alive = np.asarray(raw["values"], dtype=float), raw["alive"]
         if (ids.ndim != 1 or ids.dtype.kind not in "iu" or len(set(map(int, ids))) != ids.size
-                or np.any(ids <= 0) or values.shape != (ids.size, 6) or alive.shape != ids.shape):
+                or np.any(ids <= 0) or values.shape != (ids.size, 6) or (alive is not None and alive.shape != ids.shape)):
             raise ValueError("Stress entity axes must contain aligned unique positive user IDs")
         if ids.size > 1_000_000:
             raise ValueError("Tensor export exceeds one million entities")
-        keep = inv.masked(alive, mask)
+        keep = lb.field_mask(ids, alive, mask)
         if not np.all(np.isfinite(values[keep])):
             raise ValueError("Nonfinite stress component in returned entities")
-        raw = {**raw, "ids": ids[keep], "values": values[keep], "alive": alive[keep],
+        raw = {**raw, "ids": ids[keep], "values": values[keep], "alive": None if alive is None else alive[keep],
                "state": int(raw["state"])+1, "state_index_base": 1, "units": units,
                "coordinate_system": "as stored"}
         raw["extrema"] = {key: inv.extrema(raw["values"][:,i], raw["ids"], np.ones(keep.sum(), bool))
@@ -192,6 +180,7 @@ def tensor_field(service, path, family, state, mask, units, output_format, parts
                 data["point_resolution"] = point.proof
                 checks.append(CheckResult(name="unique_shell_tensor_match", status="passed"))
             checks.append(CheckResult(name="native_components_agree", status="passed"))
+            raw["native_comparison"] = data["native_comparison"]
         progress = manifest.get("native_batches")
         if progress is not None:
             progress.update(stage="export")

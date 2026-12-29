@@ -6,6 +6,7 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.server_policy_evidence import assert_server_extension
 
 BASE = Path(__file__).resolve().parents[1]
@@ -72,7 +73,8 @@ def test_thor_original_family_and_code():
             # Canonical result_info, extract_field, extract_history avoids the legacy parser.
             assert_server_extension(BASE / rel, digest)
         else:
-            assert sha(BASE / rel) == digest
+            blob = subprocess.check_output(["git", "show", replay["head"] + ":" + rel], cwd=BASE)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == digest
     assert len(replay["collections"]) == 4
     names = [case for item in replay["collections"] for case in item["cases"]]
     assert len(names) == len(set(names)) == 13
@@ -83,9 +85,45 @@ def test_thor_original_family_and_code():
         assert result["peak"] > 0 and result["seconds"] > 0
         for key in result.keys() - {"job", "manifest", "reply", "peak", "seconds"}:
             assert result[key] == prior[key]
+    path = BASE / "docs/decisions/evidence/q03-vtti-d3plot/measurements-d68.json"
+    assert sha(path) == "f442bcbda4fb905cd0292d60f710f66bddfc57e88914d08131d5f7142ed6e0fe"
+    fresh = json.loads(path.read_bytes())
+    assert fresh["previous_sha256_lf"] == sha(path.with_name("measurements-d58.json"))
+    assert fresh["head"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert fresh["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4" and fresh["source_count"] == 1333
+    assert fresh["snapshot"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    for field in ("native_executed", "solver_executed", "sources", "direct", "raw_check", "erode", "eroded_check"):
+        assert fresh[field] == replay[field]
+    assert fresh["modules"].keys() == current.keys()
+    for rel, token in fresh["modules"].items():
+        if rel == "src/ls_prepost_mcp/compact_server.py":
+            # The compact field and history requests used direct dispatch.
+            assert_compact_direct_extension(BASE / rel, token)
+        else:
+            assert sha(BASE / rel) == token, rel
+    assert len(fresh["collections"]) == 4 and fresh["jobs"].keys() == replay["jobs"].keys()
+    assert [v["cases"] for v in fresh["collections"]] == [v["cases"] for v in replay["collections"]]
+    assert fresh["max_rss"] == max(c["peak"] for c in fresh["jobs"].values()) < 12 * 1024**3
+    assert fresh["min_free"] > 2 * 1024**3
+    assert fresh["arrays"].keys() == {"shellS", "solidS", "aliveS", "deadS"}
+    for name, result in fresh["jobs"].items():
+        prior = replay["jobs"][name]
+        assert result.keys() == prior.keys() and result["seconds"] > 0 and result["peak"] > 0
+        changed = {k for k in prior if prior[k] != result[k]} - {"manifest", "reply", "job", "seconds", "peak"}
+        if name not in fresh["arrays"]:
+            assert not changed
+            continue
+        proof = fresh["arrays"][name]
+        assert changed == {"file_sha256"} and proof["old_file"] == prior["file_sha256"]
+        assert proof["new_file"] == result["file_sha256"]
+        assert sorted(proof["metadata_order_now"]) == sorted(proof["metadata_order_before"])
+        assert proof["metadata_order_now"] != proof["metadata_order_before"]
+        assert set(proof["contents"]) == {"ids", "values", "alive"}
+        assert re.fullmatch("[0-9a-f]{64}", proof["sorted_metadata_utf8_sha256"])
+        assert all(re.fullmatch("[0-9a-f]{64}", item["bytes_sha256"]) for item in proof["contents"].values())
     for field, size in (("job", 32), ("reply", 64), ("manifest", 64)):
-        hashes = {r[field] for capture in (report, replay) for r in capture["jobs"].values()}
-        assert len(hashes) == 26
+        hashes = {r[field] for capture in (report, replay, fresh) for r in capture["jobs"].values()}
+        assert len(hashes) == 39
         assert all(re.fullmatch("[0-9a-f]{%d}" % size, h) for h in hashes)
 
 

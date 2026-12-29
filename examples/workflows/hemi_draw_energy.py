@@ -83,7 +83,7 @@ def verify_energy(job, work, data, arrays):
     with files["energy_balance.csv"].open(encoding="utf8", newline="") as stream:
         reader = csv.DictReader(stream)
         names = set(LABELS.values()) | ABSENT | {"eroded_energy", "balance_residual", "relative_residual",
-                                                "kinetic_ratio", "hourglass_ratio"}
+                                                "kinetic_ratio", "hourglass_ratio", "sliding_ratio"}
         require(len(reader.fieldnames) == len(names) and set(reader.fieldnames) == names, "Wrong energy columns")
         rows = list(reader)
     peak = max(abs(float(r["total_energy"])) for r in expected)
@@ -103,13 +103,11 @@ def verify_energy(job, work, data, arrays):
         relative.append(vals["relative_residual"])
         residual.append(difference)
         for name, samples in ratios.items():
-            if abs(vals["internal_energy"]) < floor:
-                if name != "sliding":
-                    require(row[name + "_ratio"] == "", "Undefined energy ratio was filled")
+            if not vals["internal_energy"] or abs(vals["internal_energy"]) < floor:
+                require(row[name + "_ratio"] == "", "Undefined energy ratio was filled")
                 continue
             samples.append(abs(vals[name + "_energy"] / vals["internal_energy"]))
-            if name != "sliding":
-                vals[name + "_ratio"] = samples[-1]
+            vals[name + "_ratio"] = samples[-1]
         require(all(float(row[k]) == v for k, v in vals.items()), "Energy output differs from the source")
     for name, samples in ratios.items():
         expected_counts = dict(defined_samples=len(samples), undefined_samples=len(expected) - len(samples))

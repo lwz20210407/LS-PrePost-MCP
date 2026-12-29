@@ -53,11 +53,20 @@ def test_missing_includes_are_errors_with_location_and_hint(tmp_path: Path) -> N
     main = _deck(tmp_path, {"main.k": "*KEYWORD\n*INCLUDE\nnot_here.k\n*INCLUDE\nD:\\cases\\mesh.k\n"
                                       "*INCLUDE\n/path/to/test.k\n*INCLUDE\ncases/{{ geometry }}.k\n"})
     report = preflight_includes(main)
-    assert not report["ok"] and _kinds(report) == [("missing", "error")] * 4
+    expected = [("missing", "error")] * 4
+    hints = ["not_found", "absolute_path", "absolute_path", "placeholder"]
+    if not Path("/path/to/test.k").is_absolute():
+        # A Windows root without a drive cannot identify an absolute include.
+        expected[2] = ("unreadable", "error")
+        hints[2] = None
+        error = report["problems"][2]
+        assert "current drive" in error["reason"] and "path" not in error
+        assert (error["name"], error["line"], error["name_line"]) == ("/path/to/test.k", 6, 7)
+    assert not report["ok"] and _kinds(report) == expected
     first = report["problems"][0]
     assert (first["relative"], first["line"], first["name_line"], first["keyword"], first["name"]) == (
         "main.k", 2, 3, "*INCLUDE", "not_here.k")
-    assert [p["hint"] for p in report["problems"]] == ["not_found", "absolute_path", "absolute_path", "placeholder"]
+    assert [p.get("hint") for p in report["problems"]] == hints
 
 
 def test_include_without_a_file_card_is_a_warning(tmp_path: Path) -> None:

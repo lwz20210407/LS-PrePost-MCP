@@ -591,7 +591,11 @@ def run(request_path, response_path):
                                   "resolved_main": os.path.abspath(load_name), "normalized": False}
             finally:
                 os.chdir(job_directory)
-            if int(dc.get_data("num_nodes")) <= 0 and request.get("expected_empty") is not True:
+            node_count = int(dc.get_data("num_nodes"))
+            if node_count <= 0 and request.get("expected_empty") is not True:
+                if node_count == 0 and action == "inspect_model" and request.get("raw_keyword_tree"):
+                    # Preserve the observed zero without inventing element counts or Part IDs.
+                    response["data"] = {"counts": {"nodes": 0}, "input_open": input_open}
                 raise ValueError("Input did not load a nonempty finite-element model")
 
         def get(key, **kw):

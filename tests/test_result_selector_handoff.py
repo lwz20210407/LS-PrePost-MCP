@@ -54,6 +54,7 @@ def test_scoped_extrema_mask_tensor_files_and_history_match_identification(sourc
         for artifact in answer["artifacts"]:
             raw = read_field(artifact["path"])
             assert raw["ids"].tolist() == [103, 104]
+            assert raw["meta"]["selection"] == answer["data"]["selection"]
             assert np.array_equal(np.asarray(raw["values"]).reshape(2, -1)[:, 0], [180., 0.])
     assert field["data"]["ids"] == [103, 104]
     assert field["data"]["extrema"]["max"] == dict(id=103, state=3, value=180.)

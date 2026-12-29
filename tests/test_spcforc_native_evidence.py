@@ -1,7 +1,9 @@
 """Named SPCFORC evidence binds real Native receipts and preserves finite scope."""
 import hashlib
+import json
 import re
 import subprocess
+from collections import Counter
 from pathlib import Path
 
 from ls_prepost_mcp.domain.results.ascii_spcforc import read
@@ -28,6 +30,17 @@ def test_current_named_native_evidence_binds_recorded_product_and_test_lf():
     assert snapshot["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
     tracked = subprocess.check_output(["git", "ls-tree", "-r", revision], cwd=ROOT, text=True, timeout=15)
     blobs = {path: meta.split()[-1] for meta, path in (row.split("\t", 1) for row in tracked.splitlines())}
+    host_file = ROOT / "docs/decisions/evidence/q06-view-policy-refresh/spcforc-native/host-d68.json"
+    raw_host = host_file.read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw_host).hexdigest() == "03b88769872e7ddf8d5be5698da8f5d0fac503be6b7eabace58df55b52cc53e4"
+    host = json.loads(raw_host)
+    assert host["head"] == "ee5d35c810e1eec60c47a9795940f082dfe33741" and host["task"] == "Q06"
+    assert host["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert host["native_executed"] is host["solver_executed"] is False
+    assert host["prior_audit"] == "243fa7e751e21e77f592aab489c582ff578555ea3b1161a5cded541e7c3ff847"
+    index = json.loads((ROOT / "docs/decisions/evidence/q06-current.json").read_bytes())
+    assert host["archive"] == index["current"]["spcforc_native"]
+    changed = set()
     groups = {"product_source_identity": 30, "test_source_identity": 1, "supporting_source_identity": 2}
     for group, count in groups.items():
         assert len(evidence[group]) == len({row["path"] for row in evidence[group]}) == count
@@ -40,13 +53,48 @@ def test_current_named_native_evidence_binds_recorded_product_and_test_lf():
                 ["git", "cat-file", "blob", source["git_blob_id"]], cwd=ROOT, timeout=15
             ).replace(b"\r\n", b"\n")
             assert hashlib.sha256(original).hexdigest() == source["sha256_lf"], source["path"]
-            assert raw == original, source["path"]
+            assert hashlib.sha256(raw).hexdigest() == host["source"][source["path"]]
+            if raw != original:
+                changed.add(source["path"])
             if source["path"] == "src/ls_prepost_mcp/native/versions.py":
                 assert b"def require_named_view(" in raw
             else:
                 assert b"require_named_view" not in raw
     assert sum(src["path"] == "src/ls_prepost_mcp/native/versions.py"
                for src in evidence["product_source_identity"]) == 1
+
+    assert len(host["source"]) == 33
+    assert changed == {"src/ls_prepost_mcp/" + name for name in (
+        "post_tools.py", "service.py", "core/validation.py", "domain/model/includes.py", "native/commands.py",
+    )}
+    counts = Counter()
+    fresh, archived, native = set(), set(), set()
+    rows = Counter()
+    for new, old in zip(host["verified"], evidence["current_cases"], strict=True):
+        assert new["previous"] == old["host_job_id"] and new["status"] == old["host_status"]
+        assert new["kind"] == old["kind"] and new["jobs"] == [j["job_id"] for j in old["native_jobs"]]
+        assert re.fullmatch("[0-9a-f]{32}", new["host"]) and re.fullmatch("[0-9a-f]{64}", new["manifest"])
+        archived.add(new["previous"])
+        fresh.add(new["host"])
+        native.update(new["jobs"])
+        counts[new["kind"]] += 1
+        if new["kind"] == "missing_moments":
+            assert new["host_status"] == new["status"] == "failed" and not new["jobs"]
+            assert "reader_csv" not in new
+            continue
+        assert new["host_status"] == "succeeded" and re.fullmatch("[0-9a-f]{64}", new["reader_csv"])
+        if new["kind"] == "positive":
+            assert new["status"] == "succeeded" and new["reader_csv"] == old["reader_csv_sha256"]
+            rows[old["batch"]] += new["samples"]
+        else:
+            assert new["status"] == "failed" and "samples" not in new
+            assert new["error"] == {
+                "wrong_code": "SPCFORC native response has a different database/component/node/state count",
+                "wrong_uid": "Native force response belongs to another user ID",
+            }[new["kind"]]
+    assert len(fresh) == len(archived) == 26 and len(native) == 34 and fresh.isdisjoint(native | archived)
+    assert rows == {"owned_named": 72, "public_named": 4004}
+    assert counts == {"positive": 18, "wrong_uid": 2, "wrong_code": 2, "missing_moments": 4}
 
 
 def test_current_native_positives_and_real_rejections_are_not_combined_with_history():

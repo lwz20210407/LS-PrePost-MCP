@@ -17,7 +17,7 @@
 | `close_gui_session` | I08 | session_id*: string; save_checkpoint: boolean |
 | `combine_gui_selections` | G03 | session_id*: string; entity_type*: string; left_ids*: array; right_ids*: array; operation: string |
 | `combine_history_curves` | Q07 | paths*: array; operation*: string; units*: string; source_units: union/ref; time_unit: union/ref |
-| `command_help` | I08 | command*: string; limit: integer |
+| `command_help` | I08 | command*: string; limit: integer; include_private: boolean |
 | `compose_keyword_deck` | P02 | cards*: array; units*: string |
 | `compute_stress_invariants` | Q04 | stresses*: array; units*: string; relative_tolerance: number |
 | `control_gui_animation` | Q09 | session_id*: string; operation*: string; first: integer; last: integer; increment: integer; direction: string |

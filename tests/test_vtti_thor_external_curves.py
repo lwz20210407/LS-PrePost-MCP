@@ -5,6 +5,7 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.server_policy_evidence import assert_server_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,15 +47,37 @@ def test_thor_author_curves_have_consecutive_plot_save_commands():
             # Canonical extract_database avoids the legacy parser.
             assert_server_extension(ROOT / name, observed["modules"][name])
         else:
-            assert digest(ROOT / name) == observed["modules"][name]
+            blob = subprocess.check_output(["git", "show", observed["head"] + ":" + name], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == observed["modules"][name]
+    latest_path = FILE.with_name("external-curves-d68.json")
+    assert digest(latest_path) == "4bb9a9535bc0e33aedaecc09f8bdda7fb5c3218413dca34957a3e67bfa1e255b"
+    newest = json.loads(latest_path.read_bytes())
+    assert all(newest[k] == observed[k] for k in ("doi", "license", "archive", "cfile", "source"))
+    current = newest
+    assert current["head"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert current["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert current["receipt"] not in (earlier["receipt"], observed["receipt"])
+    assert current["modules"].keys() == observed["modules"].keys()
+    assert {k for k, v in current["modules"].items() if observed["modules"][k] != v} == {
+        "src/ls_prepost_mcp/domain/results/lasso_backend.py", "src/ls_prepost_mcp/server.py",
+        "src/ls_prepost_mcp/service.py",
+    }
+    for name, token in current["modules"].items():
+        if name == "src/ls_prepost_mcp/compact_server.py":
+            # The two-profile capture used direct extract_database calls.
+            assert_compact_direct_extension(ROOT / name, token)
+        else:
+            assert digest(ROOT / name) == token, name
     captures = []
-    for row, prior in zip(observed["curves"], earlier["curves"], strict=True):
+    for row, prior, latest in zip(observed["curves"], earlier["curves"], current["curves"], strict=True):
+        assert latest == dict(row, profiles=latest["profiles"])
+        assert latest["profiles"].keys() == row["profiles"].keys()
         assert row == dict(prior, profiles=row["profiles"])
         assert row["profiles"].keys() == prior["profiles"].keys() == {"full", "compact"}
-        for record in (row, prior):
+        for record in (row, prior, latest):
             captures.extend(record["profiles"].values())
     for key, width in (("job", 32), ("manifest", 64), ("wire", 64)):
-        assert len({x[key] for x in captures}) == 12
+        assert len({x[key] for x in captures}) == 18
         assert all(re.fullmatch("[0-9a-f]{%s}" % width, x[key]) for x in captures)
     prefix = "T2_Injury_Risk/TL5CMB2_last/THOR/results/"
     assert data["cfile"]["path"] == prefix + "lspost.cfile"

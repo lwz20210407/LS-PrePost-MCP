@@ -10,7 +10,7 @@ import numpy as np
 
 from .domain.results import lasso_backend as lb
 from .field_contracts import ResultSelection, SamplingSpec
-from .fringe_sampling import RTOL, _table, _verified_export
+from .fringe_sampling import RTOL, TIME_RTOL, _table, _verified_export
 from .fringe_validation import confirm_staging, digest, require, verify_batch
 from .jobs import fingerprint
 from .native.versions import require_capability
@@ -136,7 +136,7 @@ def run(service, snapshot, manifest, family, ids, state, time, layer, units, *, 
         if shell is None:
             native, hashes = _explicit(folder, job, group, *args, family, units)
         else:
-            native, hashes = _verified_export(folder, job, shell.subset(start, group), *args)
+            native, hashes = _verified_export(folder, job, shell.subset(start, group), *args, units)
         item.update(sha256=hashes)
         with service._guard():
             snapshot.verify()
@@ -158,7 +158,7 @@ def compare(service, snapshot, manifest, raw, layer):
     return dict(backend="lsprepost", job_ids=manifest["jobs"]["tensor_batches"], entities=progress["entities"],
                 components=list(lb.STRESS), native_selector=layer, reader_sampling=raw["sampling"],
                 file_version=progress["file_version"], selection=progress["selection"],
-                rtol=RTOL, time_rtol=2e-7, time_atol=0., batch_count=len(groups),
+                rtol=RTOL, time_rtol=TIME_RTOL, time_atol=0., batch_count=len(groups),
                 atol_by_batch=[b["atol"] for b in groups],
                 atol_rule="1e-6 times each native component's maximum absolute value within that batch",
                 max_absolute_error=max(b["max_absolute_error"] for b in groups),

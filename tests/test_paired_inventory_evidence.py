@@ -173,13 +173,28 @@ def test_paired_model_and_two_host_profiles_are_explicit_and_bound():
     assert current["capture_tree"] == "84fa9528b71db30271b98daa337c49fe61ac10dc"
     assert current["source_snapshot_sha256"] == "fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7"
     assert all(current[k] == record[k] for k in ("inputs", "scope", "result", "reference"))
-    for batch in (record, current):
+    path = FOLDER / "pair-card-edits.json"
+    assert digest(path) == "f5454ccb65321364d247d1dbb9e326d3eb01375966c846b64dc30aff3e0c0127"
+    latest = json.loads(path.read_bytes())
+    assert latest["actual_revision"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert latest["capture_tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert latest["source_snapshot_sha256"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    assert latest.keys() == current.keys()
+    assert all(latest[k] == current[k] for k in ("inputs", "scope", "reference"))
+    # The components and state_index_base CSV headers moved before units. Both exports were reread.
+    assert current["result"]["raw_field_sha256"] == "196d68ad5e68c16e2bbe343a88b29f21562a16b8616b46f5af65b90f52af8591"
+    assert latest["result"] == dict(
+        current["result"], raw_field_sha256="3ce0008fb1b1b22c09631640b1101fddde7fab8cb3d2dd7e3887fead74577b70",
+    )
+    for batch in (record, current, latest):
         assert len(batch["calls"]) == 2 and {r["profile"] for r in batch["calls"]} == {"full", "compact"}
         assert all(row["result_info"]["status"] == "partial" for row in batch["calls"])
         assert all(row["extract_field"]["status"] == "succeeded" for row in batch["calls"])
         assert all(re.fullmatch("[0-9a-f]{64}", row[k]["sha256"]) for row in batch["calls"] for k in keys)
     additional = [row[k]["job"] for row in current["calls"] for k in keys]
     assert len(set(all_ids + additional)) == 36
+    newest = [row[k]["job"] for row in latest["calls"] for k in keys]
+    assert len(set(all_ids + additional + newest)) == 40
     live = current["modules_sha256_lf"]
     assert measured.keys() == live.keys()
     assert [k for k in measured if measured[k] != live[k]] == ["src/ls_prepost_mcp/domain/model/geometry.py"]
@@ -187,7 +202,51 @@ def test_paired_model_and_two_host_profiles_are_explicit_and_bound():
         if measured[file] != checksum:
             blob = subprocess.check_output(["git", "show", record["actual_revision"] + ":" + file], cwd=ROOT)
             assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == measured[file]
-        assert digest(ROOT / file) == checksum
+    active = latest["modules_sha256_lf"]
+    assert active.keys() == live.keys()
+    assert {k for k in live if live[k] != active[k]} == {
+        "src/ls_prepost_mcp/" + k + ".py" for k in (
+            "domain/model/schema", "domain/results/lasso_backend", "field_metrics_tools", "post_tools", "tensor_field",
+        )
+    }
+    path = FOLDER / "pair-routing.json"
+    assert digest(path) == "d1184280bffa01cc78072ea14aa55b95cf3f07ead8117ca1925dabc0a969ef19"
+    replay = json.loads(path.read_bytes())
+    assert replay["actual_revision"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert replay["capture_tree"] == "a65b482710788d1c2250d84d62d5384235b52ff0"
+    assert replay["source_snapshot_sha256"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
+    assert replay.keys() == latest.keys()
+    assert all(replay[k] == latest[k] for k in ("inputs", "scope", "result", "reference"))
+    assert all(replay[k] != latest[k] for k in ("driver_sha256", "audit_sha256"))
+    assert len(replay["calls"]) == 2 and {row["profile"] for row in replay["calls"]} == {"full", "compact"}
+    replay_ids = [row[k]["job"] for row in replay["calls"] for k in keys]
+    assert len(set(all_ids + additional + newest + replay_ids)) == 44
+    assert all(re.fullmatch("[0-9a-f]{32}", value) for value in replay_ids)
+    for row in replay["calls"]:
+        previous, = (entry for entry in latest["calls"] if entry["profile"] == row["profile"])
+        assert row["report_sha256"] != previous["report_sha256"]
+        assert row["result_info"]["status"] == "partial" and row["extract_field"]["status"] == "succeeded"
+        for key in keys:
+            assert re.fullmatch("[0-9a-f]{64}", row[key]["sha256"])
+            assert row[key]["sha256"] != previous[key]["sha256"]
+    modules = replay["modules_sha256_lf"]
+    assert modules.keys() == active.keys() | {
+        "examples/workflows/engineering_request.py", "src/ls_prepost_mcp/server.py",
+        "src/ls_prepost_mcp/compact_server.py", "src/ls_prepost_mcp/operation_registry.py",
+        "src/ls_prepost_mcp/data/operations.json",
+    }
+    assert {name for name in active if modules[name] != active[name]} == {
+        "src/ls_prepost_mcp/domain/model/geometry.py", "src/ls_prepost_mcp/domain/model/tables.py",
+    }
+    for file, token in modules.items():
+        assert digest(ROOT / file) == token, file
+    for file, token in active.items():
+        if modules[file] != token:
+            blob = subprocess.check_output(["git", "show", latest["actual_revision"] + ":" + file], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == token
+        if live[file] != token:
+            blob = subprocess.check_output(["git", "show", current["actual_revision"] + ":" + file], cwd=ROOT)
+            assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == live[file]
     sources = record["inputs"]
     assert sources["all_published_d3plot_git_blobs_verified"] is True
     assert sources["ansys_revision"] == "f23145746df5a2711d5144bdcecf2bdca01bcdf4"

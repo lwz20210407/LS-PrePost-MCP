@@ -21,7 +21,7 @@ def test_document_tools_require_explicit_index_and_keep_private_opt_in(tmp_path,
     build_index(path,docs)
     monkeypatch.setenv("LSPP_KNOWLEDGE_INDEX",str(path))
     row=command_help("genselect target node")[0]
-    assert row["evidence_level"]=="source_example" and row["version"]=="catalog"
+    assert row["evidence_level"]=="documented" and row["version"]=="sha256:"+row["sha256"]
     assert search_docs("get_data",category="api")==[]
     assert search_docs("get_data",category="api",include_private=True)[0]["evidence_level"]=="documented"
     assert row["query_expansion"] == []
@@ -35,7 +35,7 @@ def test_keyword_prefix_alias_and_verification_scope_are_preserved(tmp_path,monk
     monkeypatch.setenv("LSPP_KNOWLEDGE_INDEX",str(path))
     rows=keyword_fields("CONTACT_ERODING","SFS")
     assert len(rows)==1 and rows[0]["keyword_field"]["field"]=="sfsa"
-    assert rows[0]["evidence_level"]=="native_verified" and "not verification of every field" in rows[0]["evidence_scope"]
+    assert rows[0]["evidence_level"]=="documented" and "not verification of every field" in rows[0]["evidence_scope"]
     assert rows[0]["verification_attribution"]=="provider"
     assert "line_start" not in rows[0]
 

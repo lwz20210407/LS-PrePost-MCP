@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING, TypeVar
 
 from . import access
 from .blocks import SourceFile
-from .includes import identity
+from .includes import identity, require_unambiguous
 from .text import split_lines
 
 if TYPE_CHECKING:
@@ -97,9 +97,12 @@ def _relocation_plan(deck: KeywordDeck, out_dir: Path) -> tuple[dict[Path, Path]
     # Only the lookup that won *at this reference* determines whether a raw
     # save retains an external source. A later path card cannot act retroactively,
     # nor can an unused absolute candidate override an including_dir match.
+    for directory in deck.base_search_dirs:
+        require_unambiguous(directory)
     active_absolute = [p.is_absolute() for p in deck.base_search_dirs]
     external_refs: set[int] = set()
     for ref in deck.includes:
+        require_unambiguous(ref.name)
         if ref.kind == "path":
             active_absolute.append(Path(ref.name).is_absolute())
             continue

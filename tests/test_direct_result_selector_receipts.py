@@ -107,8 +107,80 @@ def test_selector_handoff_binds_readers_and_real_stdio_methods():
         other = json.loads(PATH.with_name(filename).read_bytes())
         history.update(e["job"] for row in other["rows"] for e in row["entries"].values() if e["job"])
     assert len(history) == 184 and history.isdisjoint(jobs)
-    for name, token in sources.items():
+    full_precision = PATH.with_name("observations-68.json")
+    assert digest(full_precision) == "0dd536d7bbe853567d84283b8d8ca5c33f26837384ac45537b3e504b4af16308"
+    last = json.loads(full_precision.read_bytes())
+    assert last["head"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert last["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert last["snapshot"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    assert last["source_file_count"] == 1333
+    assert last.keys() == current.keys()
+    assert {k for k in last if last[k] != current[k]} == {
+        "head", "tree", "snapshot", "sources_lf", "source_file_count", "rows", "probe_sha256_lf",
+    }
+    assert re.fullmatch("[a-f0-9]{64}", last["probe_sha256_lf"])
+    actual = last["sources_lf"]
+    assert actual.keys() == sources.keys()
+    assert {name for name in actual if actual[name] != sources[name]} == {
+        "tests/test_result_selector_handoff.py", "src/ls_prepost_mcp/domain/results/export.py",
+        "src/ls_prepost_mcp/domain/results/lasso_backend.py", "src/ls_prepost_mcp/field_metrics_tools.py",
+        "src/ls_prepost_mcp/post_tools.py", "src/ls_prepost_mcp/tensor_field.py", "src/ls_prepost_mcp/result_selector.py",
+        "src/ls_prepost_mcp/field_publication.py",
+    }
+    _verify_precision(current, last, history | jobs)
+    path = PATH.with_name("observations-69r.json")
+    assert digest(path) == "2b28117999e4a83fc45a060876fc85802185e6d73dece7e823548c3d7440849e"
+    latest = json.loads(path.read_bytes())
+    assert latest["head"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert latest["tree"] == "a65b482710788d1c2250d84d62d5384235b52ff0"
+    assert latest["snapshot"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
+    assert latest["source_file_count"] == 1349
+    assert latest.keys() == last.keys()
+    assert {k for k in latest if latest[k] != last[k]} == {
+        "head", "tree", "snapshot", "source_file_count", "sources_lf", "rows",
+    }
+    modules = latest["sources_lf"]
+    assert modules.keys() == actual.keys()
+    assert {name for name in modules if modules[name] != actual[name]} == {
+        "src/ls_prepost_mcp/domain/model/geometry.py", "src/ls_prepost_mcp/compact_server.py",
+    }
+    for name, token in modules.items():
         assert digest(ROOT / name) == token
+    preceding, renewed = _compare_handoffs(last, latest)
+    assert len(history | jobs | preceding | renewed) == 322
+
+
+def _verify_precision(before, last, history):
+    """The two export formats were regenerated. Query IDs and all history files must still match."""
+    previous = {(r["profile"], r["tag"]): r for r in before["rows"]}
+    jobs = set()
+    changed = 0
+    assert len(previous) == len(last["rows"]) == 12 and len(history) == 230
+    for row in last["rows"]:
+        prior = previous.pop((row["profile"], row["tag"]))
+        assert row == dict(prior, entries=row["entries"])
+        assert row["entries"].keys() == prior["entries"].keys()
+        for name, entry in row["entries"].items():
+            old = prior["entries"][name]
+            if old["job"] is None:
+                assert row["tag"] == "empty" and name == "history" and entry == old
+                continue
+            assert re.fullmatch("[0-9a-f]{32}", entry["job"]) and entry["job"] not in history | jobs
+            jobs.add(entry["job"])
+            replacement = {k: entry[k] for k in ("job", "receipt", "reply")}
+            for k in ("receipt", "reply"):
+                assert re.fullmatch("[0-9a-f]{64}", entry[k]) and entry[k] != old[k]
+            if row["count"] and name in ("scalar", "tensor"):
+                files = replacement["files"] = entry["files"]
+                assert len(files) == len(old["files"]) == 2
+                for new, earlier in zip(files, old["files"], strict=True):
+                    assert re.fullmatch("[0-9a-f]{64}", new) and new != earlier
+                if name == "scalar":
+                    assert old["scalar_csv_changed_rows"] == row["count"] and old["scalar_csv_max_abs_delta"] > 0
+                    changed += row["count"]
+                    replacement.update(scalar_csv_changed_rows=0, scalar_csv_max_abs_delta=0.0)
+            assert entry == dict(old, **replacement)
+    assert not previous and changed == 154 and len(jobs) == 46
 
 
 def test_both_profiles_apply_the_same_geometric_selector_before_exports():

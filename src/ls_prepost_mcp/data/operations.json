@@ -145,7 +145,7 @@
     {"name": "list_capabilities", "kind": "knowledge", "domain": "knowledge", "target": "search_docs", "task_id": "A10", "legacy_until": "v0.6"},
     {"name": "search_commands", "kind": "knowledge", "domain": "knowledge", "target": "command_help", "task_id": "A10", "legacy_until": "v0.6"},
     {"name": "search_workflows", "kind": "knowledge", "domain": "knowledge", "target": "search_docs", "task_id": "A10", "legacy_until": "v0.6"},
-    {"name": "run_script", "domain": "script", "target": "run_script", "task_id": "A01", "legacy_until": null},
+    {"name": "run_script", "domain": "script", "session_route": "script", "target": "run_script", "task_id": "A01", "legacy_until": null},
     {"name": "find_recipe", "domain": "automation", "target": "find_recipe", "task_id": "A08", "legacy_until": null},
     {"name": "run_recipe", "domain": "automation", "target": "run_recipe", "task_id": "A08", "legacy_until": null, "workflow": true, "session_route": "optional"},
     {"name": "render_fringe", "domain": "presentation", "target": "render_fringe", "task_id": "Q02", "legacy_until": null, "note": "Q02 verified batch PNG for solids and shells, raw stress or plastic strain, selected state or time, optional user Part ID, automatic range, checked shell averaging, JobResult/v1"},

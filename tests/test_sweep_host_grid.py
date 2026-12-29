@@ -20,6 +20,8 @@ CURRENT = json.loads((HERE / "observations.json").read_bytes())
 RECOVERY = json.loads((HERE / "recovery-observations.json").read_bytes())
 PERSISTENCE = json.loads((HERE / "persistence-observations.json").read_bytes())
 DISCOVERY = json.loads((HERE / "contact-observations.json").read_bytes())
+DECK = json.loads((HERE / "deck-observations.json").read_bytes())
+SUMMARY = json.loads((HERE / "schema2-observations.json").read_bytes())
 BEFORE = json.loads((HERE / "discovery-before-observations.json").read_bytes())
 PRIOR = json.loads((HISTORY / "observations.json").read_bytes())
 
@@ -38,15 +40,19 @@ def lf(path):
 
 REPLAYS = pytest.mark.parametrize(
     ("prefix", "record"), [("discovery-before-", BEFORE), ("", CURRENT), ("recovery-", RECOVERY),
-                           ("persistence-", PERSISTENCE), ("contact-", DISCOVERY)],
-    ids=["before", "discovery", "recovery", "persistence", "contact"],
+                           ("persistence-", PERSISTENCE), ("contact-", DISCOVERY), ("deck-", DECK), ("schema2-", SUMMARY)],
+    ids=["before", "discovery", "recovery", "persistence", "contact", "deck", "schema2"],
 )
 
 
 @REPLAYS
 def test_host_measurements_preserve_the_serial_execution_and_its_input(prefix, record):
     raw = lf(HERE / (prefix + "observations.json"))
-    if record is DISCOVERY:
+    if record is SUMMARY:
+        assert sha(raw) == "ba01be1f9a58f3572ca1ded543c861fdf1d5e78d5bfe2d52d3081c98833766ce"
+    elif record is DECK:
+        assert sha(raw) == "ab3d50ff9ce0232cce397e3e2ba20f8a91dfdc74fce206565fc69671aac58a2e"
+    elif record is DISCOVERY:
         assert sha(raw) == "a335c5e60b153b111ff40e26e43eba399a1f80dbd1f97b620a4240a0a4679c64"
     elif record is PERSISTENCE:
         assert sha(raw) == "330adb6cd8a04afdb5858f7c1fe65bcdfb9bb5ab2eeb21399618778e7fb91296"
@@ -68,7 +74,15 @@ def test_host_measurements_preserve_the_serial_execution_and_its_input(prefix, r
     assert record["counts"] == {"succeeded": 49, "failed": 1}
     assert record["source"]["model"] == PRIOR["model"] == record["aggregates"]["model.k"][0]
     assert record["source"]["cases"] == stable(PRIOR["cases"])
-    if record is DISCOVERY:
+    if record is SUMMARY:
+        assert record["source"]["files"] == 1344
+        assert record["source"]["head"] == "ac0032ef9c150d93397ac839c71ffc1e3eca97bd"
+        assert record["source"]["source"] == "1e487e37ee5e92e11a436e41ffcedf6373bd71af8962f143fe9b47a6ddb82723"
+    elif record is DECK:
+        assert record["source"]["files"] == 1333
+        assert record["source"]["head"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+        assert record["source"]["source"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    elif record is DISCOVERY:
         assert record["source"]["files"] == 1295
         assert record["source"]["head"] == "426616d8770b2c9db0ccd2f9e13104891230b436"
         assert record["source"]["source"] == "fa33dc98ff8771bfdbf3e931e3aaedfaaf72957e670af0933ae4025ef39373b7"
@@ -104,14 +118,30 @@ def test_host_measurements_preserve_the_serial_execution_and_its_input(prefix, r
         assert [k for k, v in record["bindings"].items() if v != RECOVERY["bindings"][k]] == [
             "src/ls_prepost_mcp/domain/model/persist.py",
         ]
-    else:
-        assert record is DISCOVERY
+    elif record is DISCOVERY:
         assert [k for k, v in record["bindings"].items() if v != PERSISTENCE["bindings"][k]] == [
             "src/ls_prepost_mcp/automation/recipes.py",
             "src/ls_prepost_mcp/automation/velocity_sweep.py",
             "src/ls_prepost_mcp/domain/model/geometry.py",
             "src/ls_prepost_mcp/server.py",
         ]
+    elif record is DECK:
+        assert [k for k, v in record["bindings"].items() if v != DISCOVERY["bindings"][k]] == [
+            "src/ls_prepost_mcp/domain/model/deck.py", "src/ls_prepost_mcp/domain/model/persist.py",
+            "src/ls_prepost_mcp/service.py",
+        ]
+        independent = json.loads((HERE.parent / "a09-publication-guard/deck-lines.json").read_bytes())
+        assert record["bindings"] == independent["source_lf"]
+        assert record["source"]["head"] == independent["controls"]["D68"]["head"]
+    else:
+        assert record is SUMMARY
+        assert [k for k, v in record["bindings"].items() if v != DECK["bindings"][k]] == [
+            "src/ls_prepost_mcp/automation/sweeps.py", "src/ls_prepost_mcp/automation/velocity_sweep.py",
+            "src/ls_prepost_mcp/compact_server.py", "src/ls_prepost_mcp/domain/model/geometry.py",
+        ]
+        independent = json.loads((HERE.parent / "a09-publication-guard/schema2-lines.json").read_bytes())
+        assert record["bindings"] == independent["source_lf"]
+        assert record["source"]["head"] == independent["controls"]["D69"]["head"]
         assert all(sha(lf(ROOT / key)) == value for key, value in record["bindings"].items())
 
 
@@ -182,6 +212,10 @@ def test_all_results_match_the_grid_and_the_separate_414_series(prefix, record):
         assert all(row[k] == prior[k] for k in ("id", "start_id", "end_id", "model_sha256", "status"))
         assert row["model_sha256"] == PRIOR["model"] and row["plan_sha256"] == record["plan"]
         assert row["start_id"] == "161" and not row["job_id"]
+        if record is SUMMARY:
+            assert row["error"] == (PRIOR["invalid"]["error"] if i == 24 else "")
+        else:
+            assert "error" not in row
         if i == 24:
             assert row["status"] == "failed" and row["end_id"] == "161" and not row["artifact"]
             assert not any(row[k] for k in ("dx", "dy", "dz", "distance", "sha256"))
@@ -207,17 +241,63 @@ def test_recipe_discovery_replay_has_distinct_jobs_and_identical_numeric_results
     assert BEFORE["bindings"].keys() == CURRENT["bindings"].keys()
     changed = [p for p in CURRENT["bindings"] if CURRENT["bindings"][p] != BEFORE["bindings"][p]]
     assert changed == ["src/ls_prepost_mcp/automation/recipes.py"]
-    assert len({r["parent"] for r in (BEFORE, CURRENT, RECOVERY, PERSISTENCE, DISCOVERY)}) == 5
-    assert len({r["plan"] for r in (BEFORE, CURRENT, RECOVERY, PERSISTENCE, DISCOVERY)}) == 5
+    assert len({r["parent"] for r in (BEFORE, CURRENT, RECOVERY, PERSISTENCE, DISCOVERY, DECK, SUMMARY)}) == 7
+    assert len({r["plan"] for r in (BEFORE, CURRENT, RECOVERY, PERSISTENCE, DISCOVERY, DECK, SUMMARY)}) == 7
     for filename, record in (
         ("summary.csv", CURRENT), ("discovery-before-summary.csv", BEFORE), ("recovery-summary.csv", RECOVERY),
-        ("persistence-summary.csv", PERSISTENCE), ("contact-summary.csv", DISCOVERY),
+        ("persistence-summary.csv", PERSISTENCE), ("contact-summary.csv", DISCOVERY), ("deck-summary.csv", DECK),
+        ("schema2-summary.csv", SUMMARY),
     ):
         rows = list(csv.DictReader(lf(HERE / filename).decode().splitlines(), strict=True))
         assert len(rows) == 50
-        for row in rows:
+        for i, row in enumerate(rows):
+            if record is SUMMARY:
+                assert row.pop("error") == (PRIOR["invalid"]["error"] if i == 24 else "")
             assert row.pop("plan_sha256") == record["plan"]
         if record is CURRENT:
             expected = rows
         else:
             assert rows == expected
+
+
+def test_caller_stop_drains_two_claims_and_resumes_each_remaining_row_once():
+    raw = lf(HERE / "interrupt-observations.json")
+    assert sha(raw) == "d02de3b1b019a46c96a30ff8bcea3862e72ad14b99c3fb36abe60d1860778b92"
+    stop = json.loads(raw)
+    assert stop["source"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert stop["snapshot"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
+    assert stop["source_files"] == 1349 and stop["private_files"] == 127
+    assert stop["interrupt"] == "_thread.interrupt_main" and stop["transport"] == "in-process"
+    assert not stop["native"] and not stop["solver"] and not stop["accepted"]
+    assert stop["backend"] == "keyword" and stop["workers"] == 2
+    assert stop["cases"] == stable(PRIOR["cases"]) and stop["model"] == PRIOR["model"]
+    assert stop["invalid"] == PRIOR["invalid"] and stop["counts"] == {"succeeded": 49, "failed": 1}
+    assert stop["parent"] not in (SUMMARY["parent"], PRIOR["parent"])
+    assert stop["plan"] not in (SUMMARY["plan"], PRIOR["plan"])
+    assert len(stop["stamps"]) == 99
+    for i in range(50):
+        assert f"c{i:02}/case.json" in stop["stamps"]
+        assert (f"c{i:02}/distance.csv" in stop["stamps"]) is (i != 24)
+    phases = [("pause", "full", 0, 23), ("stop", "compact", 23, 25),
+              ("resume", "full", 25, 50), ("repeat", "compact", 50, 50)]
+    for (label, profile, start, end), row in zip(phases, stop["phases"], strict=True):
+        assert row["phase"] == label and row["profile"] == profile
+        assert row["caller_interrupted"] is (label == "stop")
+        assert sorted(row["claimed"]) == sorted(row["finished"]) == list(range(start, end))
+        stamps = {p: v for p, v in stop["stamps"].items() if int(p[1:3]) < end}
+        assert row["stamps"] == stable(stamps) and row["files"] == len(stamps)
+        assert row["receipts"] == end
+        assert row["aggregates"] == stable(stop["aggregates"]["pause" if end < 50 else "resume"])
+    raw_csv = lf(HERE / "interrupt-summary.csv")
+    assert sha(raw_csv) == stop["csv_lf"]
+    baseline = csv.DictReader(lf(HERE / "schema2-summary.csv").decode("ascii").splitlines(), strict=True)
+    current = csv.DictReader(raw_csv.decode("ascii").splitlines(), strict=True)
+    assert current.fieldnames == baseline.fieldnames
+    for i, (actual, old, case) in enumerate(zip(current, baseline, PRIOR["cases"], strict=True)):
+        assert actual.pop("plan_sha256") == stop["plan"]
+        assert old.pop("plan_sha256") == SUMMARY["plan"]
+        assert actual == old and actual["id"] == case["id"]
+        if i == 24:
+            assert actual["error"] == PRIOR["invalid"]["error"] and not actual["artifact"]
+        else:
+            assert actual["sha256"] == stop["stamps"][actual["artifact"]][1]

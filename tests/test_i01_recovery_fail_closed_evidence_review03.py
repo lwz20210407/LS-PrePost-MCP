@@ -28,6 +28,9 @@ READY_SNAPSHOT = "c9a6b6f4de43fd7fbea1c81c4049471a59d369533c34d4936c09a2b40ef5d2
 POLICY = ROOT / "docs/decisions/evidence/i01-view-policy-refresh"
 POLICY_HEAD = "4d79ca460f6dce8b0ed78c5a3ecfb5897a417864"
 POLICY_SNAPSHOT = "91aa7c3cf63053c8399747cf163605b68cd9b92b2e2e391ca94871cc0a426ba0"
+SERVICE = ROOT / "docs/decisions/evidence/i01-service-refresh"
+SERVICE_HEAD = "ee5d35c810e1eec60c47a9795940f082dfe33741"
+SERVICE_SNAPSHOT = "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
 CAPTURES = [
     (FOLDER, CAPTURE_HEAD, CAPTURE_SNAPSHOT, 733),
     (REPLAY, REPLAY_HEAD, REPLAY_SNAPSHOT, 741),
@@ -35,6 +38,7 @@ CAPTURES = [
     (SESSION, SESSION_HEAD, SESSION_SNAPSHOT, 1122),
     (READY, READY_HEAD, READY_SNAPSHOT, 1187),
     (POLICY, POLICY_HEAD, POLICY_SNAPSHOT, 1234),
+    (SERVICE, SERVICE_HEAD, SERVICE_SNAPSHOT, 1333),
 ]
 PRODUCTS = {"src/ls_prepost_mcp/" + name for name in (
     "sessions.py", "windows_transport.py", "engine/session.py")}
@@ -67,7 +71,7 @@ def test_capture_preserves_partial_scope_and_actual_clean_source(folder, head, s
     assert current["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
     run = data["l1_run"]
     assert run["actual_git_revision"] == head and run["working_tree_dirty"] is False
-    expected = (80, 1, 0) if folder in (CURRENT, SESSION, READY, POLICY) else (78, 1, 0)
+    expected = (80, 1, 0) if folder in (CURRENT, SESSION, READY, POLICY, SERVICE) else (78, 1, 0)
     assert (run["passed"], run["skipped"], run["failed"]) == expected
     assert run["source_before_after_equal"] and run["source_snapshot_sha256"] == snapshot
     assert run["source_file_count"] == count and not run["native_executed"] and not run["gui_executed"]
@@ -75,7 +79,7 @@ def test_capture_preserves_partial_scope_and_actual_clean_source(folder, head, s
     assert "tests/" + Path(__file__).name not in TESTS, "Post-capture metadata tests were not run during capture"
 
 
-@pytest.mark.parametrize("folder", [FOLDER, REPLAY, CURRENT, SESSION, READY, POLICY])
+@pytest.mark.parametrize("folder", [FOLDER, REPLAY, CURRENT, SESSION, READY, POLICY, SERVICE])
 def test_live_host_failure_refusal_does_not_certify_native_quiescence(folder):
     data = evidence(folder)
     behavior = data["behavior"]
@@ -144,12 +148,17 @@ def test_current_product_and_actual_run_tests_bind_git_and_portable_lf_sources(f
     assert {item["path"] for item in current["product_source_identity"]} == PRODUCTS
     assert {item["path"] for item in current["test_source_identity"]} == TESTS
     rows = current["product_source_identity"] + current["test_source_identity"]
-    if folder in (REPLAY, CURRENT, SESSION, READY, POLICY):
+    if folder in (REPLAY, CURRENT, SESSION, READY, POLICY, SERVICE):
         assert len(current["supporting_source_identity"]) == (8 if folder == REPLAY else 11)
         rows += current["supporting_source_identity"]
     assert len(rows) == len({row["path"] for row in rows})
 
     def live_identity(item):
+        if folder == SERVICE:
+            return True
+        if folder in (SESSION, READY, POLICY) and item["path"] == "src/ls_prepost_mcp/service.py":
+            assert item["sha256_lf"] == "28666dc3e52db0a12b3bc72e27eabd1a0300614863149292aaf7160e4487bc6b"
+            return False
         if folder == POLICY:
             return True
         if folder not in (SESSION, READY) or (folder == SESSION and item["path"] == "src/ls_prepost_mcp/sessions.py"):
@@ -175,7 +184,7 @@ def test_current_product_and_actual_run_tests_bind_git_and_portable_lf_sources(f
         assert digest(blob) == item["sha256_lf"]
 
 
-@pytest.mark.parametrize("folder", [FOLDER, REPLAY, CURRENT, SESSION, READY, POLICY])
+@pytest.mark.parametrize("folder", [FOLDER, REPLAY, CURRENT, SESSION, READY, POLICY, SERVICE])
 def test_portable_report_and_private_proof_identities_are_separate_from_raw_files(folder):
     data = evidence(folder)
     assert digest((folder / data["report"]).read_bytes()) == data["report_sha256_lf"]
@@ -201,6 +210,12 @@ def test_portable_report_and_private_proof_identities_are_separate_from_raw_file
         required |= {"host-ruff-all.txt", "run_gui.py", "gui-001/private-desktop.json", "offline.py",
                      "native-run.log", "readback.py", "gui-001/gui.exit", "publish47.py", "independent-host.log",
                      "prepare.log", "check-only01.log"}
+    if folder == SERVICE:
+        required |= {"host-ruff-all.txt", "run_gui.py", "gui-001/private-desktop.json", "offline.py",
+                     "native-run.log", "readback.py", "gui-001/gui.exit", "publish68.py", "independent-host.log",
+                     "prepare.log", "check-only01.log", "check-only02.log"}
+        assert data["preflight"] == dict(blocked_before_launch=True, native_launches_at_block=0, followup_clean=True)
+        assert identities["check-only01.log"]["sha256_raw"] != identities["check-only02.log"]["sha256_raw"]
     assert required <= identities.keys()
     for name, item in identities.items():
         assert not Path(name).is_absolute() and ".." not in Path(name).parts
@@ -211,7 +226,7 @@ def test_portable_report_and_private_proof_identities_are_separate_from_raw_file
 
 @pytest.mark.parametrize("previous,head,current", [
     (FOLDER, CAPTURE_HEAD, REPLAY), (REPLAY, REPLAY_HEAD, CURRENT), (CURRENT, CURRENT_HEAD, SESSION),
-    (SESSION, SESSION_HEAD, READY), (READY, READY_HEAD, POLICY)])
+    (SESSION, SESSION_HEAD, READY), (READY, READY_HEAD, POLICY), (POLICY, POLICY_HEAD, SERVICE)])
 def test_replay_refers_to_prior_gui_capture_without_reusing_its_results(previous, head, current):
     prior = evidence(previous)
     replay = evidence(current)
@@ -263,17 +278,20 @@ def test_dialog_path_replay_keeps_both_archives_and_rechecks_changed_sources():
         for batch in (False, True)
     ]
     assert refresh["previous_junit_sha256"] == previous["private_artifacts"]["identities"]["host-junit.xml"]["sha256_raw"]
-    previous_ids = {item["session_id"] for folder, *_ in CAPTURES[:-1]
+    previous_ids = {item["session_id"] for folder, *_ in CAPTURES if folder not in (POLICY, SERVICE)
                     for item in evidence(folder)["gui_run"]["owned_processes"]}
     new_ids = {item["session_id"] for item in evidence(POLICY)["gui_run"]["owned_processes"]}
     assert len(previous_ids) == 10 and len(new_ids) == 2
     assert len(previous_ids | new_ids) == 12
+    service_ids = {item["session_id"] for item in evidence(SERVICE)["gui_run"]["owned_processes"]}
+    assert len(service_ids) == 2 and len(previous_ids | new_ids | service_ids) == 14
 
 
 @pytest.mark.parametrize("previous,current,elapsed,changed", [
     (CURRENT, SESSION, 22.46, ["src/ls_prepost_mcp/engine/session.py", "src/ls_prepost_mcp/native/versions.py"]),
     (SESSION, READY, 16.69, ["src/ls_prepost_mcp/sessions.py"]),
     (READY, POLICY, 25.32, ["src/ls_prepost_mcp/native/versions.py"]),
+    (POLICY, SERVICE, 18.51, ["src/ls_prepost_mcp/service.py"]),
 ])
 def test_session_readback_uses_separate_host_and_gui_receipts_after_contention_fix(previous, current, elapsed, changed):
     assert digest((SESSION / "evidence.json").read_bytes()) == (
@@ -307,6 +325,7 @@ def test_session_readback_uses_separate_host_and_gui_receipts_after_contention_f
 @pytest.mark.parametrize("folder, expected", [
     (READY, "043eafcef01bcff86f7204804a75c32a296f7b1f064970f76511bcf2d44df8d6"),
     (POLICY, "65ed31f5097f9bb1ba5627afd2a411bc7c6fbcbb8eca202a040b197452893768"),
+    (SERVICE, "028c26e77f7c9110d801edff13e207ce1b0f7c7016b9442f22f02be39d0bf96b"),
 ])
 def test_win32_ready_markers_match_both_owned_sessions_and_no_temporary_marker_remains(folder, expected):
     assert digest((folder / "evidence.json").read_bytes()) == expected
@@ -321,18 +340,21 @@ def test_win32_ready_markers_match_both_owned_sessions_and_no_temporary_marker_r
         assert re.fullmatch(r"[a-f0-9]{64}", marker["bootstrap_sha256"])
 
 
-def test_version_policy_replays_preserve_prior_captures_and_use_new_processes_and_markers():
-    latest = evidence(POLICY)
+@pytest.mark.parametrize("previous,current", [(READY, POLICY), (POLICY, SERVICE)])
+def test_policy_and_service_replays_use_new_processes_and_markers(previous, current):
+    latest = evidence(current)
     captured = {p["session_id"] for p in latest["gui_run"]["owned_processes"]}
     assert len(captured) == 2 and {row["session_id"] for row in latest["readiness"]} == captured
-    for folder, _, _, _ in CAPTURES[:-1]:
+    for folder, _, _, _ in CAPTURES:
+        if folder == current:
+            continue
         prior = evidence(folder)
         assert captured.isdisjoint(p["session_id"] for p in prior["gui_run"]["owned_processes"])
     for name in ("bootstrap_sha256", "ready_sha256"):
-        prior = {x[name] for x in evidence(READY)["readiness"]}
+        prior = {x[name] for x in evidence(previous)["readiness"]}
         assert prior.isdisjoint(x[name] for x in latest["readiness"])
     for name in ("native-run.log", "host-junit.xml", "gui-001/gui.log", "gui-001/native/report.json"):
-        old = evidence(READY)["private_artifacts"]["identities"][name]["sha256_raw"]
+        old = evidence(previous)["private_artifacts"]["identities"][name]["sha256_raw"]
         assert latest["private_artifacts"]["identities"][name]["sha256_raw"] != old
 
 

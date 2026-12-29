@@ -1,6 +1,7 @@
 """Multi-batch Q03. Real d3plot reader, scripts, jobs and exports. Replace only the process and PE probe."""
 
 import csv
+import json
 import re
 from pathlib import Path
 from types import SimpleNamespace
@@ -163,6 +164,10 @@ def test_complete_mcp_selection_preserves_reader_order(tmp_path, monkeypatch, po
     if point == "auto":
         assert data["point_resolution"]["point"] == data["sampling"]["index"] == 2
         assert data["point_resolution"]["mismatched_entities"][1] == 0
+        assert data["point_resolution"]["units"] == data["units"] == "MPa"
+        for child in receipts:
+            params = json.loads((child / "job.json").read_bytes())["parameters"]
+            assert params["units"] == params["field_spec"]["units"]["label"] == "MPa"
     assert len(result["artifacts"]) == (0 if fmt == "none" else 2)
     for artifact in result["artifacts"]:
         path = Path(artifact["path"])
@@ -171,6 +176,7 @@ def test_complete_mcp_selection_preserves_reader_order(tmp_path, monkeypatch, po
         np.testing.assert_array_equal(read["ids"], ids)
         np.testing.assert_array_equal(read["values"], values)
         assert read["meta"]["sampling"] == data["sampling"]
+        assert read["meta"]["native_comparison"] == comparison
         assert int(read["alive"].sum()) == 1004
 
 

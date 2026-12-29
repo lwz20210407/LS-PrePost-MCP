@@ -319,6 +319,74 @@ def test_g03_p09_host_capture_binds_exact_current_sources_without_done_upgrade()
     assert {p for p in history if history[p]!=active[p]}=={
         'src/ls_prepost_mcp/domain/model/geometry.py','src/ls_prepost_mcp/domain/model/operations.py',
     }
+    current_run=repeated.with_name('recheck-68.json')
+    raw=current_run.read_bytes().replace(b'\r\n',b'\n')
+    assert hashlib.sha256(raw).hexdigest()=='cdc982585e66467dd6a4c60b01304a559919fe3ca78ea367bc845bcf15c80c77'
+    older,fresh=fresh,read(current_run)
+    assert fresh['schema_version']==11 and fresh['historical_individual_tests_available'] is True
+    assert fresh['actual_git_revision']=='ee5d35c810e1eec60c47a9795940f082dfe33741'
+    assert fresh['source_tree']=='887b47436ef1bd6127a2e9150dc469e8d9575bd4'
+    assert fresh['source_snapshot_sha256']=='ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1'
+    assert fresh['source_file_count']==1333
+    assert fresh['previous']==dict(
+        path=repeated.relative_to(ROOT).as_posix(),actual_git_revision=older['actual_git_revision'],
+        evidence_sha256_lf=hashlib.sha256(repeated.read_bytes().replace(b'\r\n',b'\n')).hexdigest(),
+        report_sha256_lf=older['report_sha256_lf'],
+    )
+    assert (ROOT/fresh['report'])==current_run.with_suffix('.md')
+    assert hashlib.sha256((ROOT/fresh['report']).read_bytes().replace(b'\r\n',b'\n')).hexdigest()==fresh['report_sha256_lf']
+    for field in ('task_ids','status','verification_level','source_before_after_equal','native_executed','solver_executed',
+                  'working_tree_dirty','test_modules_sha256_lf','driver_sha256'):
+        assert fresh[field]==older[field]
+    for suite in ('focused','sdk_absence'):
+        for field in ('cases','passed','skipped','driver_sha256'):
+            assert fresh[suite][field]==older[suite][field]
+        for field in ('log_sha256','junit_sha256','observations_sha256'):
+            assert re.fullmatch('[0-9a-f]{64}',fresh[suite][field])
+    assert fresh['sdk_absence']['observation']==older['sdk_absence']['observation']
+    assert fresh['sdk_absence']['complete_minimal_environment'] is False
+    history,active=active,_source_blobs(fresh)
+    assert history.keys()==active.keys()
+    assert {p for p in history if history[p]!=active[p]}=={
+        'src/ls_prepost_mcp/domain/model/quality.py','src/ls_prepost_mcp/domain/model/operations.py',
+    }
+    assert current_run.stat().st_size<512*1024
+    assert all(re.search(r'[A-Za-z]:[\\/]|\\\\[^\\]+\\',value) is None for value in strings(fresh))
+    assert fresh['capture_script_sha256']=='8668a423366efa368d3667c40fc5a38a55944f2a2f561b8d648714c8c067844a'
+    captured=current_run.with_name('recheck-69.json')
+    raw=captured.read_bytes().replace(b'\r\n',b'\n')
+    assert hashlib.sha256(raw).hexdigest()=='016f097fe57ed20533e58ca52f0210e458424d310d5ca4765258db430f90fba8'
+    older,fresh=fresh,read(captured)
+    assert fresh['schema_version']==12 and fresh['historical_individual_tests_available'] is True
+    assert fresh['actual_git_revision']=='ac0032ef9c150d93397ac839c71ffc1e3eca97bd'
+    assert fresh['source_tree']=='b77cbf08fe1f0ac16a634a42beba4bbe55911771'
+    assert fresh['source_snapshot_sha256']=='1e487e37ee5e92e11a436e41ffcedf6373bd71af8962f143fe9b47a6ddb82723'
+    assert fresh['source_file_count']==1344
+    assert fresh['previous']==dict(
+        path=current_run.relative_to(ROOT).as_posix(),actual_git_revision=older['actual_git_revision'],
+        evidence_sha256_lf=hashlib.sha256(current_run.read_bytes().replace(b'\r\n',b'\n')).hexdigest(),
+        report_sha256_lf=older['report_sha256_lf'],
+    )
+    assert (ROOT/fresh['report'])==captured.with_suffix('.md')
+    assert hashlib.sha256((ROOT/fresh['report']).read_bytes().replace(b'\r\n',b'\n')).hexdigest()==fresh['report_sha256_lf']
+    for field in ('task_ids','status','verification_level','source_before_after_equal','native_executed','solver_executed',
+                  'working_tree_dirty','test_modules_sha256_lf','driver_sha256'):
+        assert fresh[field]==older[field]
+    for suite in ('focused','sdk_absence'):
+        for field in ('cases','passed','skipped','driver_sha256'):
+            assert fresh[suite][field]==older[suite][field]
+        for field in ('log_sha256','junit_sha256','observations_sha256'):
+            assert re.fullmatch('[0-9a-f]{64}',fresh[suite][field])
+    assert fresh['sdk_absence']['observation']==older['sdk_absence']['observation']
+    assert fresh['sdk_absence']['complete_minimal_environment'] is False
+    history,active=active,_source_blobs(fresh)
+    assert history.keys()==active.keys()
+    assert {p for p in history if history[p]!=active[p]}=={
+        'src/ls_prepost_mcp/domain/model/geometry.py','src/ls_prepost_mcp/domain/model/operations.py',
+    }
+    assert captured.stat().st_size<512*1024
+    assert all(re.search(r'[A-Za-z]:[\\/]|\\\\[^\\]+\\',value) is None for value in strings(fresh))
+    assert fresh['capture_script_sha256']=='467cd4ef88d5e39c214c7f9ef01213cb17909b133cb3c1b155be41b3c65e326f'
     paths=list(active)
     current=subprocess.check_output(['git','hash-object','--',*paths],cwd=ROOT,text=True,timeout=30).splitlines()
     assert dict(zip(paths,current,strict=True))==active
