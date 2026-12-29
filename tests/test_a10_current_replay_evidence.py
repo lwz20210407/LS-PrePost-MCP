@@ -21,6 +21,7 @@ MESH_REPLAY = ROOT / "docs/decisions/evidence/a10-compact-mesh-discovery"
 ROUTING_REPLAY = ROOT / "docs/decisions/evidence/a10-contact-routing"
 EVIDENCE = ROOT / "docs/decisions/evidence/a10-contact-discovery"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
+DECK = "src/ls_prepost_mcp/domain/model/deck.py"
 MATERIALS = "src/ls_prepost_mcp/domain/model/materials.py"
 
 
@@ -334,7 +335,7 @@ def test_evidence_checker_catches_stale_summary_and_reference_tables():
         validate_suite(evidence, markdown, stale)
 
 
-@pytest.mark.parametrize("modified", [PRODUCT_PATHS[0], PLANS, MATERIALS])
+@pytest.mark.parametrize("modified", [PRODUCT_PATHS[0], PLANS, MATERIALS, DECK])
 def test_active_product_binding_rejects_source_drift_even_with_valid_historical_records(tmp_path, modified):
     identities = []
     for relative in PRODUCT_PATHS:
@@ -351,7 +352,7 @@ def test_active_product_binding_rejects_source_drift_even_with_valid_historical_
         check_active_product_sources(evidence, tmp_path)
 
 
-@pytest.mark.parametrize("missing", ["src/ls_prepost_mcp/domain/model/controls.py", PLANS, MATERIALS])
+@pytest.mark.parametrize("missing", ["src/ls_prepost_mcp/domain/model/controls.py", PLANS, MATERIALS, DECK])
 def test_active_product_binding_rejects_omitted_product(tmp_path, missing):
     identities = []
     for relative in PRODUCT_PATHS:
@@ -372,8 +373,9 @@ def test_index_input_declarations_cover_each_actual_model_pin_source(tmp_path):
     _, _, _, identity = load_registry()
     pin_sources = {row["locator"].removeprefix("repo://") for row in identity.values()}
     assert "src/ls_prepost_mcp/domain/model/controls.py" in pin_sources
-    assert len(pin_sources) == 6 and pin_sources == set(MODEL_RECIPE_INPUT_PATHS)
-    assert len(PRODUCT_PATHS) == len(set(PRODUCT_PATHS)) == 15 and pin_sources <= set(PRODUCT_PATHS)
+    assert DECK in pin_sources and "src/ls_prepost_mcp/model_target_tools.py" in pin_sources
+    assert len(pin_sources) == len(MODEL_RECIPE_INPUT_PATHS) == 25 and pin_sources == set(MODEL_RECIPE_INPUT_PATHS)
+    assert len(PRODUCT_PATHS) == len(set(PRODUCT_PATHS)) == 33 and pin_sources <= set(PRODUCT_PATHS)
     assert {"src/ls_prepost_mcp/knowledge_api.py", "src/ls_prepost_mcp/knowledge_commands.py"} <= set(PRODUCT_PATHS)
     assert PLANS in PRODUCT_PATHS and PLANS not in pin_sources
     declared = index_input_paths(tmp_path)

@@ -13,6 +13,7 @@ from pathlib import Path
 
 from ls_prepost_mcp import knowledge_api, knowledge_commands
 from ls_prepost_mcp.knowledge_index import Document, _api_terms, terms
+from ls_prepost_mcp.model_recipes import MANIFEST_RELATIVE, PIN_SOURCES
 from tools.evaluate_knowledge import check_artifacts, compare_replays, evaluate, markdown_report
 from tools.native_regression import execution_identity
 
@@ -23,21 +24,21 @@ SETS = {
     "holdout_24": ("knowledge_holdout_queries.json", "previously_exposed_historical_evaluation"),
     "holdout_b": ("knowledge_holdout_b_queries.json", "independence_unproven_historical_evaluation"),
 }
-PRODUCT_PATHS = [
+# Recipe references include every file used by the registry to compute a pin.
+# Retain the dependency order from the checked-in provider. keyword_docs.py
+# serves both retrieval and model pins and must have only one product identity.
+MODEL_RECIPE_INPUT_PATHS = (
+    MANIFEST_RELATIVE,
+    *("src/ls_prepost_mcp/" + relative for relative in PIN_SOURCES.values()),
+)
+PRODUCT_PATHS = list(dict.fromkeys([
     "src/ls_prepost_mcp/knowledge_index.py", "src/ls_prepost_mcp/knowledge.py",
     "src/ls_prepost_mcp/knowledge_commands.py", "src/ls_prepost_mcp/knowledge_api.py",
     "src/ls_prepost_mcp/automation/workflow_plans.py",
     "src/ls_prepost_mcp/knowledge_results.py", "src/ls_prepost_mcp/keyword_documentation.py",
     "src/ls_prepost_mcp/domain/model/keyword_docs.py", "src/ls_prepost_mcp/data/search_glossary.json",
-    "src/ls_prepost_mcp/model_recipes.py", "src/ls_prepost_mcp/data/model_recipes.json",
-    "src/ls_prepost_mcp/automation/recipes.py", "src/ls_prepost_mcp/domain/model/materials.py",
-    "src/ls_prepost_mcp/core/validation.py", "src/ls_prepost_mcp/domain/model/controls.py",
-]
-MODEL_RECIPE_INPUT_PATHS = (
-    "src/ls_prepost_mcp/model_recipes.py", "src/ls_prepost_mcp/data/model_recipes.json",
-    "src/ls_prepost_mcp/automation/recipes.py", "src/ls_prepost_mcp/domain/model/materials.py",
-    "src/ls_prepost_mcp/domain/model/controls.py", "src/ls_prepost_mcp/core/validation.py",
-)
+    *MODEL_RECIPE_INPUT_PATHS,
+]))
 
 
 def sha256(data):
