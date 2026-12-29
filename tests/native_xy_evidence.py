@@ -36,6 +36,38 @@ EXPECTED = {
 }
 
 
+D94 = "00c2391e4b2ce3ef3d72e3106aa9ded392ade36f"
+RBDOUT = {
+    "native_binout_database.py": "bd29a4eae137c62149cd3de45f7a54e594fc384745b81874438f4b1afab352e1",
+    "native_binout_xy.py": "cfe8a632068c563e5d8d1d6c3b3ef7b35774a9c0c287e14c3389281959442b5c",
+    "results_target_tools.py": "c8189d629180c7722452898bdeda2b4accb4449a1219f74e8f110bb65e9fab19",
+    "native_rbdout_xy.py": "4f6475ed18fe34719aa873715d5ebab7791761291b10a9f715cbeba5a1991009",
+}
+
+
+def checked_d94_source(path):
+    """Lock both the original beam modules and the exact RBDOUT addition."""
+    assert path.resolve(strict=True) == path
+    name = path.relative_to(PACKAGE).as_posix()
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    if name not in RBDOUT:
+        return raw
+    assert hashlib.sha256(raw).hexdigest() == RBDOUT[name]
+    if name == "native_rbdout_xy.py":
+        return raw
+    checked_d94_source(PACKAGE / "native_rbdout_xy.py")
+    prior = subprocess.check_output(["git", "show", D94 + ":src/ls_prepost_mcp/" + name], cwd=ROOT)
+    assert hashlib.sha256(prior).hexdigest() == EXPECTED[name][1]
+    if name == "native_binout_xy.py":
+        # Same numeric reader and clock bounds. Only the two literal header lines are supplied separately.
+        assert prior.split(b"for index in range(states):", 1)[1] == raw.split(b"for index in range(states):", 1)[1]
+    if name == "native_binout_database.py":
+        assert prior.split(b"def _columns", 1)[1].split(b"def verify", 1)[0] == (
+            raw.split(b"def _columns", 1)[1].split(b"def verify", 1)[0]
+        )
+    return prior
+
+
 @lru_cache(maxsize=None)
 def recorded(name):
     path = "src/ls_prepost_mcp/" + name
@@ -46,7 +78,7 @@ def checked_d93_source(path):
     """Reconstruct the active module exactly from the D93 Git blob and these limited edits."""
     assert path.resolve(strict=True) == path
     name = path.relative_to(PACKAGE).as_posix()
-    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    raw = checked_d94_source(path)
     if name not in EXPECTED:
         return raw
     prior = recorded(name)

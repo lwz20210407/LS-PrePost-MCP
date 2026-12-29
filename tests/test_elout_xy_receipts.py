@@ -6,6 +6,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.native_xy_evidence import checked_d94_source
+
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence/q06-native-binout-refresh"
 
@@ -34,7 +36,7 @@ def test_beam_evidence_separates_unusable_dialog_recordings_from_replayed_comman
         relative = "src/ls_prepost_mcp/" + name
         original = subprocess.check_output(["git", "show", proof["source"]["head"] + ":" + relative], cwd=ROOT)
         assert hashlib.sha256(original).hexdigest() == digest
-        assert original == (ROOT / relative).read_bytes().replace(b"\r\n", b"\n")
+        assert original == checked_d94_source(ROOT / relative)
     dialog = proof["dialog"]
     assert dialog["ela"]["result"] == "private_dialog_only" and dialog["ela"]["member"] == ["1000000"]
     assert dialog["elb"]["after"] == dialog["elb"]["before"] == ["sigma_11", "sigma_12", "sigma_31"]

@@ -66,6 +66,8 @@ class ResultsTargetTools:
         binaski plot checks SPCFORC x_force and x_moment stored in binout or binout0000,
         RCFORC y_force and x_moment stored in binout0000 by contact ID and side, and
         ELOUT beam axial and moment_s in binout0004 with one fixed beam at every state.
+        These builds can also check RBDOUT global_dy for one selected body in binout
+        with fixed per-state IDs. Its XY omits the title. The title comes from LSDA metadata.
         Other supported binout checks use SCLBinout. One owning shard, no size continuations,
         at most 1000 curves and one million samples. No physical unit or coordinate conversion.
         ASCII GLSTAT supports kinetic_energy/internal_energy/total_energy/hourglass_energy/time_step,
