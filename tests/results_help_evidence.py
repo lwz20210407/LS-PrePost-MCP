@@ -4,6 +4,8 @@ import hashlib
 import subprocess
 from pathlib import Path
 
+from tests.native_xy_evidence import checked_d93_source
+
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / "src/ls_prepost_mcp/results_target_tools.py"
 D88 = "8d347529ab5bb0f3a8c945791396e19cd263d5f5"
@@ -24,7 +26,7 @@ NEW = b"""        staged LS-PrePost. On file versions 4.10.0.1, 4.11.0.1, 4.12.0
 
 def checked_source(path):
     """Return the recorded LF bytes only after validating the current module."""
-    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    raw = checked_d93_source(path) if path == TARGET else path.read_bytes().replace(b"\r\n", b"\n")
     if path != TARGET:
         return raw
     name = path.relative_to(ROOT).as_posix()
