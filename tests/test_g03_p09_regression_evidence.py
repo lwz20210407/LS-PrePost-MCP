@@ -5,6 +5,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.quality_source_evidence import QUALITY, check_after_d75
+
 ROOT=Path(__file__).resolve().parents[1]
 FOLDER=ROOT/'docs/decisions/evidence/g03-p09-regressions'
 INDEX=ROOT/'docs/decisions/evidence/contact-geometry-refresh/context.json'
@@ -389,9 +391,11 @@ def test_g03_p09_host_capture_binds_exact_current_sources_without_done_upgrade()
     assert fresh['capture_script_sha256']=='467cd4ef88d5e39c214c7f9ef01213cb17909b133cb3c1b155be41b3c65e326f'
     paths=list(active)
     current=subprocess.check_output(['git','hash-object','--',*paths],cwd=ROOT,text=True,timeout=30).splitlines()
-    assert dict(zip(paths,current,strict=True))==active
+    assert active[QUALITY]=='3c390ffab88494e9b6dc48288b8057dfac081521'
+    after={**active, QUALITY:'dcc8378f1b951f581d8df46a5146b6babd1588b6'}
+    assert dict(zip(paths,current,strict=True))==after
     for row in fresh['product_and_test_source_identity']:
-        assert hashlib.sha256((ROOT/row['path']).read_bytes().replace(b'\r\n',b'\n')).hexdigest()==row['sha256_lf']
+        check_after_d75(row['path'],row['sha256_lf'])
 
 
 def _source_blobs(data):

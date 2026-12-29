@@ -4,6 +4,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from tests.quality_source_evidence import check_after_d75
 from tests.save_schema_evidence import assert_save_schema_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -148,7 +149,7 @@ def check_after_d72(path, measured):
         delta = save_output()["changed"][path]
         assert measured == delta["before"] != delta["after"], path
         measured = delta["after"]
-    assert digest((ROOT / path).read_bytes()) == measured, path
+    check_after_d75(path, measured)
 
 
 def check_after_d62(path, measured):
