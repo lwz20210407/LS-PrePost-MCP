@@ -60,12 +60,20 @@ def bind_line(line, values, number):
         value = values[match[1] or match[2]]
         literal = parameter_literal(value)
         prefix, suffix = line[:match.start()], line[match.end():]
+        # The recorded node-history command uses an exact ID/0 selector.
+        # Treat a slash anywhere else as a possible arithmetic operator.
+        if (re.fullmatch(r"[ \t]*genselect[ \t]+node[ \t]+add[ \t]+node[ \t]+", prefix, re.I | re.ASCII)
+                and re.fullmatch(r"/0[ \t]*", suffix)):
+            if match[3] not in (None, "n") or type(value) is not int or not 1 <= value <= 2_000_000_000:
+                raise syntax_error(number, "Expected a positive node ID in the ID/0 selector")
+            return literal
         if type(value) is not str:
             # A literal suffix such as &{node}-R or N&node is supported.
             # Evaluating arithmetic in a compiled cfile would need a parser.
             if prefix.count('"') % 2 == 0 and (
                     re.search(r"(?:^|\s|[\d.)])[+*/^-]$", prefix)
-                    or re.match(r"[+*/^-](?:[.\d&(+\-])", suffix)):
+                    or re.match(r"[+*^-](?:[.\d&(+\-])", suffix)
+                    or re.match(r"[ \t]*/[ \t]*[.\d&(+\-]", suffix)):
                 raise syntax_error(number, "Inline arithmetic expressions are unsupported")
             return literal
         # Data may occupy an argument, never the command verb. A quoted string
