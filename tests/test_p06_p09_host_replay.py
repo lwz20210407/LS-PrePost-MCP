@@ -18,7 +18,9 @@ from tests.p06_p09_replay import (
     card_edits,
     check_after_d62,
     check_after_d68,
+    check_after_d69,
     digest,
+    reference_validation,
     replay,
     set_edits,
 )
@@ -139,7 +141,7 @@ def test_service_and_mcp_observe_the_same_raw_model_script_and_options():
                 assert observed[field] == ref[field]
 
 
-@pytest.mark.parametrize("load,expected", [(card_edits, 43), (set_edits, 13)])
+@pytest.mark.parametrize("load,expected", [(card_edits, 43), (set_edits, 13), (reference_validation, 3)])
 def test_every_measured_source_from_the_card_edit_replay(load, expected):
     data = load()
     assert _git("rev-parse", data["head"] + "^{tree}").decode().strip() == data["tree"]
@@ -158,7 +160,9 @@ def test_every_measured_source_from_the_card_edit_replay(load, expected):
         assert not stream
 
 
-@pytest.mark.parametrize("before,load,tag", [(replay, card_edits, "D68"), (card_edits, set_edits, "D69")])
+@pytest.mark.parametrize("before,load,tag", [
+    (replay, card_edits, "D68"), (card_edits, set_edits, "D69"), (set_edits, reference_validation, "D69r"),
+])
 def test_card_edit_routes_and_contact_readback(before, load, tag):
     old = before()
     item = load()
@@ -181,6 +185,8 @@ def test_card_edit_routes_and_contact_readback(before, load, tag):
     for path, value in p09["modules"].items():
         if tag == "D68":
             check_after_d68(path, value)
+        elif tag == "D69":
+            check_after_d69(path, value)
         else:
             assert digest((ROOT / path).read_bytes()) == value
     for group, name in [("flat", "p09-coverage-audit/quality-replay.json"),
@@ -194,7 +200,7 @@ def test_card_edit_routes_and_contact_readback(before, load, tag):
                     rows=records["rows"], native_executed=False)
         assert _encoded(info, sort_keys=True) == p09[group + "_file"]
     stdio = item["stdio"]
-    assert stdio["marker"] == f"EXPLICIT_{tag}_OFFLINE_BOUNDARY"
+    assert stdio["marker"] == f"EXPLICIT_{tag.upper()}_OFFLINE_BOUNDARY"
     assert stdio["measured"] == item["head"] and stdio["snapshot"] == item["snapshot"]
     assert stdio["intercepted"] == "run_script" and stdio["native_executed"] is False
     assert stdio["samples"] == old["stdio"]["samples"]
@@ -210,6 +216,7 @@ def test_log_peaks_preserve_native_display_precision_for_all_five_versions():
     latest = card_edits()
     raw = (HERE / "peaks-d68.json").read_bytes()
     assert digest(raw) == latest["logs"]["peaks"] == set_edits()["logs"]["peaks"]
+    assert digest(raw) == reference_validation()["logs"]["peaks"]
     record = json.loads(raw)
     historical = json.loads((HERE / "contact-logs.json").read_bytes())
     expected = {}

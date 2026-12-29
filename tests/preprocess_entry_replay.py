@@ -263,9 +263,23 @@ def _typed_contact_replay(path, previous, first, second):
         "src/ls_prepost_mcp/domain/model/sets.py",
     }
     _sources(sets["head"], active)
-    for name, token in active.items():
-        assert _digest((ROOT / name).read_bytes()) == token
     _check_calls(updated, sealed, "runs", False, "manifest_sha256", "response_sha256")
+
+    validation = audit.reference_validation()
+    body = path.with_name("reference-validation.json").read_bytes()
+    assert _digest(body) == validation["five"] == "c53772e41f07de3f32c86c5ca7280b095816c82fbfe25cc3a2eebaa59d55c9f0"
+    fresh = json.loads(body)
+    assert fresh.keys() == updated.keys()
+    assert {k for k in fresh if fresh[k] != updated[k]} == {"source", "completion_sha256", "runs"}
+    files = fresh["source"]["files"]
+    assert fresh["source"] == dict(head=validation["head"], tree=validation["tree"], count=validation["count"],
+                                  snapshot=validation["snapshot"], dirty=False, files=files)
+    assert files.keys() == active.keys()
+    assert [n for n, v in files.items() if v != active[n]] == ["src/ls_prepost_mcp/domain/model/references.py"]
+    _sources(validation["head"], files)
+    for name, token in files.items():
+        assert _digest((ROOT / name).read_bytes()) == token
+    _check_calls(fresh, updated, "runs", False, "manifest_sha256", "response_sha256")
 
 
 def _check_argument_replay(path, baseline, previous, original):

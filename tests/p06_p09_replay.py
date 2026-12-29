@@ -68,8 +68,31 @@ def set_edits():
     return item
 
 
+@lru_cache
+def reference_validation():
+    blob = (HERE / "stdio-d69r.json").read_bytes()
+    assert digest(blob) == "fa4f83eeb6fe587b37c6f293ce8fef95d86d333c1f89e47ae2fc3053d9c481d8"
+    item = json.loads(blob)
+    assert item["head"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert item["tree"] == "a65b482710788d1c2250d84d62d5384235b52ff0"
+    assert item["snapshot"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
+    assert item["schema"] == 3 and item["count"] == 1349
+    assert item["previous"] == set_edits()["head"]
+    assert item["previous_digest"] == digest((HERE / "stdio-d69.json").read_bytes())
+    assert not item["native_executed"] and not item["solver_executed"]
+    return item
+
+
 def check_after_d68(path, measured):
     delta = set_edits()["changed"].get(path)
+    if delta:
+        assert measured == delta["before"] != delta["after"], path
+        measured = delta["after"]
+    check_after_d69(path, measured)
+
+
+def check_after_d69(path, measured):
+    delta = reference_validation()["changed"].get(path)
     if delta:
         assert measured == delta["before"] != delta["after"], path
         measured = delta["after"]
