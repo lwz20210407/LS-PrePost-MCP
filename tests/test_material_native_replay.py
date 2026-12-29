@@ -5,7 +5,14 @@ from datetime import datetime
 
 import pytest
 
-from tests.material_contract_history import HERE, control_route, digest, read_route, reference_route
+from tests.material_contract_history import (
+    HERE,
+    control_route,
+    digest,
+    read_route,
+    reference_route,
+    save_output_route,
+)
 
 CAPTURES = {
     "d68": (read_route, 1333,
@@ -17,6 +24,9 @@ CAPTURES = {
     "d74": (control_route, 1367,
             "9e3e427a2c43b43f1257d52197852e0e8ccc80d88f6a17355bb2d81b8d1f06c6",
             "84db2aa2ba8e068373818b815b115e169c1cc72499bd87b564654513462ada3e"),
+    "d75": (save_output_route, 1381,
+            "72100897e362118092e396d5ed9ba9bf9ef8208daa397e7b88b42e1becbe9901",
+            "7902ce8bc84ea8915e5557b24ad67655ed07bfd90960a8042664a395bfb4ec78"),
 }
 REFERENCE = {
     k: HERE.parent / (k + "-five-builds") / "evidence.json" for k in ("p02", "p03")
@@ -41,7 +51,7 @@ def test_material_replays_use_independent_jobs():
                 jobs.update(row["all_jobs"])
         assert len(jobs) == 141 and seen.isdisjoint(jobs)
         seen.update(jobs)
-    assert len(seen) == 423
+    assert len(seen) == 564
     for prior, current in zip(captures, captures[1:]):
         for task in ACTIONS:
             for old, new in zip(prior["runs"][task], current["runs"][task], strict=True):
