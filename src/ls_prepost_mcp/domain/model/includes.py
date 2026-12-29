@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from . import access
 from .text import body, is_blank
@@ -84,6 +84,24 @@ def is_network(name: str) -> bool:
     return name.replace("/", "\\").startswith("\\\\")
 
 
+class AmbiguousIncludePath(ValueError):
+    """A keyword path would depend on the process drive or working directory."""
+
+
+def require_unambiguous(name: str | Path) -> None:
+    """Reject a drive-relative or root-relative Windows name before joining it."""
+    windows = PureWindowsPath(name)
+    if windows.drive and not windows.root:
+        reason = "Include path depends on a drive's current directory"
+    elif windows.root and not windows.drive and not Path(name).is_absolute():
+        reason = "Include path depends on the current drive"
+    else:
+        return
+    if access.active():
+        raise access.OutsideRoots(f"{reason} and may resolve outside the allowed roots")
+    raise AmbiguousIncludePath(f"{reason}: {name!r}")
+
+
 def joined(directory: Path, target: Path) -> Path:
     """``directory / target``; under an extended-length (``\\\\?\\``) directory Windows does not
     collapse ``..``, so the joined path is normalized lexically like any ordinary path."""
@@ -99,6 +117,7 @@ def resolve(name: str, including_dir: Path, main_dir: Path, search_dirs: list[Pa
     each ``*INCLUDE_PATH`` directory in reading order. Every existing candidate is
     reported so that ambiguous layouts can be flagged instead of silently guessed.
     """
+    require_unambiguous(name)
     target = Path(name)
     if target.is_absolute():
         access.require(target)
@@ -108,6 +127,8 @@ def resolve(name: str, including_dir: Path, main_dir: Path, search_dirs: list[Pa
     ordered += [("include_path", d, i) for i, d in enumerate(search_dirs)]
     found: list[tuple[str, Path, Path, int | None]] = []
     for rule, directory, index in ordered:
+        if rule == 'include_path':
+            require_unambiguous(directory)
         candidate = joined(directory, target)
         access.require(candidate)  # before the stat: a refused path is not probed either
         if candidate.is_file() and identity(candidate) not in {identity(p) for _, p, _, _ in found}:
