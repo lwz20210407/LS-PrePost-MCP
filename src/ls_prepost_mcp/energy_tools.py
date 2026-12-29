@@ -7,6 +7,7 @@ from pydantic import StrictBool
 from .core.contracts import Artifact, CheckResult, JobResult
 from .core.validation import unit_label
 from .domain.results import energy, energy_readers, mpp_shards
+from .domain.results.lasso_backend import MissingComponentError, ResultsError
 from .domain.results.lasso_backend import backend as reader_backend
 from .jobs import atomic_json, check_artifact, fingerprint
 from .post_backend import write_csv
@@ -83,6 +84,8 @@ class EnergyTools:
             if kind == "binout":
                 if matsum_path is not None:
                     raise ValueError("Binary MATSUM must use the same confined binout family")
+                if not mpp_shards.SHARD.fullmatch(source.name):
+                    raise ValueError("check_energy requires a standard binout or binoutNNNN filename for binary input")
                 source = self._database_source(str(source))
                 sources = sorted({self.settings.input_path(str(p))
                                   for shard in mpp_shards.shards(source) for p in mpp_shards.lasso_reads(shard)})
@@ -104,18 +107,20 @@ class EnergyTools:
                 native_check=native_check))
             manifest["inputs"] = list(identities.values())
             data = energy_readers.read_binout_glstat(source) if kind == "binout" else energy_readers.read_ascii_glstat(source)
-            parts, part_error = {}, None
+            parts, part_error, unmapped = {}, None, set()
             if include_parts:
                 try:
                     if kind == "binout":
                         parts = energy_readers.read_binout_matsum(source)
                     elif part_source:
-                        parts = energy_readers.read_ascii_matsum(part_source)
+                        parts = energy_readers.read_ascii_matsum(part_source, unmapped=unmapped)
                     else:
                         raise ValueError("ASCII MATSUM companion not supplied or present")
                 except (ValueError, OSError, KeyError, IndexError) as error:
                     if matsum_path is not None:
                         raise ValueError(f"Cannot read explicitly requested MATSUM: {error}") from error
+                    if isinstance(error, ResultsError) and not isinstance(error, MissingComponentError):
+                        raise ValueError(f"Cannot read MATSUM: {error}") from error
                     part_error = str(error) or type(error).__name__
             report = energy.calculate_energy_balance(data, parts, units, kinetic_ratio_limit,
                 hourglass_ratio_limit, residual_ratio_limit, sliding_ratio_limit, ratio_floor, relative_floor)
@@ -128,6 +133,10 @@ class EnergyTools:
                            parts_time_axis="stored MATSUM times; no interpolation to GLSTAT",
                            part_status=("not_requested" if not include_parts else "unavailable" if part_error
                                         else "incomplete" if incomplete_parts else "read"))
+            if "eroded_he" in unmapped:
+                summary["warnings"].append(
+                    "MATSUM eroded_he is unmapped. Only eroded_hg supplies eroded_hourglass_energy."
+                )
             if any(not identity.get("sha256") for identity in identities.values()):
                 summary["warnings"].append("Large source identities use size/mtime, not full content hashes")
             if part_error:
@@ -163,7 +172,9 @@ class EnergyTools:
                 raise ValueError("Energy input family changed while being read")
             atomic_json(directory / "summary.json", summary)
             artifacts.append(check_artifact(directory / "summary.json", "json"))
-            incomplete = (summary["verdict"] == "incomplete" or part_error is not None
+            unassessed = any(check["limit"] is not None and check["status"] == "not_applicable"
+                             for check in summary["checks"].values())
+            incomplete = (summary["verdict"] == "incomplete" or unassessed or part_error is not None
                           or not summary["time_monotonic"] or incomplete_parts)
             result = JobResult(operation="check_energy", status="partial" if incomplete else "succeeded",
                 backend=summary["backend"], job_id=manifest["job_id"], data=summary,

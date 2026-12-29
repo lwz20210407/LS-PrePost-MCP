@@ -98,6 +98,19 @@ def _calculate(energies, parts, units, limits, ratio_floor, relative_floor):
     erosion = values["eroded_energy"]
     components = [values[key] for key in ENERGIES[-3:]]
     available = np.all(np.isfinite(components), axis=0)
+    # Keep a reported total authoritative. Report discrepancies in the stored values,
+    # without introducing an engineering tolerance or adding erosion to TE.
+    recorded = np.flatnonzero(np.isfinite(erosion) & available)
+    if recorded.size:
+        summed = sum(component[recorded] for component in components)
+        differences = np.flatnonzero(erosion[recorded] != summed)
+        if differences.size:
+            first = differences[0]
+            index = recorded[first]
+            warnings.append(
+                f"eroded_energy differs from its recorded component sum at {differences.size} sample(s). "
+                f"First difference at state {index + 1}: retained {erosion[index]}, component sum {summed[first]}"
+            )
     derive = ~np.isfinite(erosion) & available
     if derive.any():
         erosion[derive] = sum(component[derive] for component in components)
@@ -111,7 +124,8 @@ def _calculate(energies, parts, units, limits, ratio_floor, relative_floor):
     te, work = values["total_energy"], values["external_work"]
     residual, relative = np.full(n, np.nan), np.full(n, np.nan)
     complete = bool(np.isfinite(te).all() and np.isfinite(work).all())
-    if complete:
+    # A duplicate or reversed axis has no unambiguous initial reference.
+    if complete and monotonic:
         expected = te[0] + (work - work[0])
         residual = te - expected
         denominator = np.maximum(np.abs(expected), np.max(np.abs(te)))
