@@ -17,7 +17,8 @@ LABELS = {key.replace("_", " "): key for key in ENERGIES}
 LABELS.update({"sliding interface energy": "sliding_energy", "system damping energy": "damping_energy",
                "spring and damper energy": "spring_and_damper_energy"})
 GLSTAT_LABEL_CHARACTERS = frozenset(string.ascii_letters + string.digits + "_ /()#%-")
-MATERIAL = re.compile(r"mat\.\s*#\s*=\s*([+-]?\d+)", re.I)
+MATERIAL_START = re.compile(r"\s*mat\s*(?:\.\s*)?[#=]", re.I)
+MATERIAL = re.compile(r"\s*mat\.\s*#\s*=\s*([+-]?\d+)(?=\s|$)", re.I)
 PART_KEYS = {"inten": "internal_energy", "kinen": "kinetic_energy", "hgeng": "hourglass_energy",
              "eroded_ie": "eroded_internal_energy", "eroded_ke": "eroded_kinetic_energy",
              "eroded_hg": "eroded_hourglass_energy"}
@@ -166,9 +167,6 @@ def _matsum_records(lines, details=None, *, unmapped=None):
         pairs = list(PART_PAIR.finditer(text))
         mat_heads = list(re.finditer(r"mat\.\s*#\s*=", text, re.I))
         time_heads = list(re.finditer(r"(?<!\S)time\s*=", text, re.I))
-        # Even a broken standalone header must end attribution to the previous part.
-        if time is not None and first_name == "mat.#" and not rest.startswith("="):
-            issue("Malformed MATSUM part identifier: missing assignment '='")
         if first_name == "eroded_he" and rest.startswith("="):
             candidate = True
         if not (candidate or pairs or mat_heads or time_heads):
@@ -219,6 +217,14 @@ def _matsum_records(lines, details=None, *, unmapped=None):
             continue
         if legend:
             continue
+        # A header starts a new part even if the marker or ID is damaged.
+        # Q06 keeps collecting diagnostics, so detach before reading any continuation.
+        mat = MATERIAL.match(line)
+        if time is not None and MATERIAL_START.match(line):
+            current = None
+            if not mat:
+                issue("Malformed MATSUM part identifier")
+                continue
         strict_record(line)
         tm = re.match(r"\s*(time)\s*=\s*(\S+)", line, re.I)
         if tm:
@@ -233,7 +239,6 @@ def _matsum_records(lines, details=None, *, unmapped=None):
             continue
         if re.match(r"\s*time\s*=", line, re.I):
             issue("Malformed MATSUM time record")
-        mat = MATERIAL.search(line)
         raw_id = re.search(r"(mat\.\s*#)\s*=\s*(\S*)", line, re.I)
         if raw_id:
             label("id", raw_id[1])
