@@ -11,7 +11,7 @@ from version_policy_evidence import assert_version_extension
 from examples.workflows import glstat_native as workflow
 from ls_prepost_mcp import native_glstat as native
 from tests.compact_policy_evidence import assert_compact_direct_extension
-from tests.energy_reader_evidence import assert_native_energy_reader
+from tests.energy_reader_evidence import NUMERIC_MODULES, assert_native_energy_reader, verify_d77
 from tests.server_policy_evidence import assert_server_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -172,11 +172,27 @@ def test_single_check_energy_call_five_versions_cover_the_same_stored_channels()
     prior_modules = json.loads(historical.read_bytes())["modules_sha256_lf"]
     for name in ("energy_tools.py", "domain/results/energy.py", "domain/results/energy_readers.py"):
         assert after["src/ls_prepost_mcp/" + name] == prior_modules[name]
-    for name, checksum in modules.items():
-        if name == "src/ls_prepost_mcp/domain/results/energy_readers.py":
-            assert_native_energy_reader(ROOT / name, checksum, recent, "ascii")
-        else:
-            assert digest(ROOT / name) == checksum, name
+    latest_path = path.with_name("direct-d77.json")
+    assert digest(latest_path) == "aadb9113d933a72da015d248159e0f9ab53d195d3fb8053815c3b0285175301f"
+    numeric = json.loads(latest_path.read_bytes())
+    verify_d77(numeric)
+    assert numeric["plan_sha256"] == "2dff02019c37dff614f124f5188c53c67942639818de204af844fabdc4504909"
+    assert numeric["audit_sha256"] == "168f707ee05105486e29c01e65491e5f80399bc997a8aed86b34b94da13c89eb"
+    assert numeric.keys() == recent.keys()
+    assert {k for k in numeric if numeric[k] != recent[k]} == {
+        "head", "tree", "snapshot", "plan_sha256", "audit_sha256", "runs", "modules_sha256_lf",
+    }
+    changed_modules = {"src/ls_prepost_mcp/" + k: v for k, v in NUMERIC_MODULES.items()}
+    assert numeric["modules_sha256_lf"] == modules | changed_modules
+    reader = "src/ls_prepost_mcp/domain/results/energy_readers.py"
+    assert_native_energy_reader(ROOT / reader, modules[reader], recent, "ascii")
+    for name, checksum in numeric["modules_sha256_lf"].items():
+        assert digest(ROOT / name) == checksum, name
+    assert len(numeric["runs"]) == 15 and sum(r["samples"] for r in numeric["runs"]) == 116765
+    for a, b in zip(recent["runs"], numeric["runs"], strict=True):
+        assert a.keys() == b.keys()
+        assert {k for k in a if a[k] != b[k]} - {"pid"} == {"host_job", "child", "echo_sha256", "summary_sha256"}
+        assert b["pid"] > 0 and len(b["echo_sha256"]) == len(b["summary_sha256"]) == 64
     assert recent.keys() == measured.keys()
     assert all(len(study["runs"]) == 15 for study in (measured, recent))
     assert sum(row["samples"] for row in recent["runs"]) == 116765
@@ -188,6 +204,8 @@ def test_single_check_energy_call_five_versions_cover_the_same_stored_channels()
     studies = (measured, current_run, new, replay, SINGLE)
     assert len({row[k] for run in studies for row in run["runs"] for k in ("host_job", "child")}) == 150
     assert len({row[k] for run in (*studies, recent) for row in run["runs"] for k in ("host_job", "child")}) == 180
+    all_direct = (*studies, recent, numeric)
+    assert len({r[k] for run in all_direct for r in run["runs"] for k in ("host_job", "child")}) == 210
     assert sum(row["samples"] for row in measured["runs"]) == 116765
     for a, b in zip(current_run["runs"], measured["runs"], strict=True):
         assert a.keys() == b.keys()

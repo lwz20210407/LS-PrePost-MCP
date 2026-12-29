@@ -115,7 +115,21 @@ def assert_native_energy_reader(path: Path, expected: str, archive: dict, kind: 
     fixed = git("show", TIME_FIX + ":" + MODULE)
     assert hashlib.sha256(fixed).hexdigest() == TIME_SHA
     _verify_time_delta(current.decode(), fixed.decode())
-    assert fixed == path.read_bytes().replace(b"\r\n", b"\n")
+    # Compare both numerical modules with D77, retaining the older offline
+    # parser proofs. Each native archive is verified in its own test.
+    for name, checksum in NUMERIC_MODULES.items():
+        current_path = ROOT / "src/ls_prepost_mcp" / name
+        file = current_path.relative_to(ROOT).as_posix()
+        measured = git("show", D77 + ":" + file)
+        assert hashlib.sha256(measured).hexdigest() == checksum
+        assert measured == current_path.read_bytes().replace(b"\r\n", b"\n")
+        if name == "domain/results/energy.py":
+            prior = git("show", BEFORE + ":" + file)
+            old = archive["modules_sha256_lf"]
+            assert hashlib.sha256(prior).hexdigest() == old.get(file, old.get(name))
+            assert prior == git("show", TIME_FIX + ":" + file)
+        else:
+            assert current_path == path and fixed == git("show", D77 + "^:" + file)
     _verify_matsum_delta(original.decode(), current.decode())
     # This exact dispatch rejects include_parts=True for a direct native ASCII check.
     dispatch = git("show", BEFORE + ":" + TOOL)

@@ -1,0 +1,870 @@
+{
+  "audit_sha256": "168f707ee05105486e29c01e65491e5f80399bc997a8aed86b34b94da13c89eb",
+  "head": "9b0884447e32078a2b9ca6ec9fec9773be445b4c",
+  "modules_sha256_lf": {
+    "src/ls_prepost_mcp/compact_server.py": "2c633280ca209a7e3621b80c09acb0640bc72ad33df30d82becac8330c5e640c",
+    "src/ls_prepost_mcp/core/contracts.py": "2132feb271dc1b536fa3b1e645dc5e1172f6366359bd057b1fe28b74d36762ca",
+    "src/ls_prepost_mcp/core/validation.py": "dec97c7096c99f5c380438420466c7c44141a2ce29205f38f1f52d589e031105",
+    "src/ls_prepost_mcp/domain/results/ascii_records.py": "4ecfadc5948634de747466b7c479ac0223b5a2768f07b897d11ae974077fdc2d",
+    "src/ls_prepost_mcp/domain/results/energy.py": "e55a0a4d1572d8c60061b5a484d982ff9e652729ed580631069efdfcfee73f85",
+    "src/ls_prepost_mcp/domain/results/energy_readers.py": "4c759076710706c89949e17d460a8f233e9065cdf8ec0b9551f92b493735db21",
+    "src/ls_prepost_mcp/domain/results/mpp_shards.py": "ca6189e5f50490d0f2aa570401f394eda04450dc15747ce8db33c2edbb15031c",
+    "src/ls_prepost_mcp/energy_tools.py": "aced8022cce584c70b31d29ce66b079293f6eb5e0f25e5f47a6ab7c737ee19ad",
+    "src/ls_prepost_mcp/engine/environment.py": "f87140ba36302e52f6aff1f60f009a9f5f0a20f4e483c26e2af07773d0584611",
+    "src/ls_prepost_mcp/engine/session.py": "dd52d7b9ac2efa753e86e2e406015403091c7a8c237c5a5a9cd161131f2c3563",
+    "src/ls_prepost_mcp/native/versions.py": "016078254d3910a788c51636f68e323019acffe8ea3140f4dbba358e18ff9284",
+    "src/ls_prepost_mcp/native_ascii_energy.py": "74160b64fe7c09fcb1dad85c353aedf124fb0cfef10962e2e083c7bf2b73c1b1",
+    "src/ls_prepost_mcp/native_binout_scl.py": "4c27ee9abe0da211c53432628e61c6a873e886ac94f2c201ba941dda233a1d2d",
+    "src/ls_prepost_mcp/native_energy.py": "567a2940c61e0280c72574397e08ffec3ef3fa42739d1609af01f1621289c7e1",
+    "src/ls_prepost_mcp/native_energy_scl.py": "f896e8e22c46d37d936879fe1794639e1ef6802c64361ad383e00132cdf135de",
+    "src/ls_prepost_mcp/native_glstat.py": "b57f5699ce7350fd52559c2e138e7f8390431ebe9279c22862b207f5c2963c22",
+    "src/ls_prepost_mcp/post_backend.py": "306fdc6c2a758dcd7675aa891c29c73d2fdecda9327fbdc84623f313124ce132",
+    "src/ls_prepost_mcp/server.py": "71b954884d081c281fb98918f8a2adc58fc9a03683847bfda621fbf0012cd640"
+  },
+  "plan_sha256": "2dff02019c37dff614f124f5188c53c67942639818de204af844fabdc4504909",
+  "reference_sha256_lf": "33ed9aba29aa3c403a4ea08699efad9b089a0fb461b0a60e31bb2bd47a9a0659",
+  "runs": [
+    {
+      "branch": {
+        "components": [
+          "kinetic_energy",
+          "internal_energy",
+          "total_energy",
+          "spring_and_damper_energy",
+          "hourglass_energy",
+          "damping_energy",
+          "sliding_energy",
+          "external_work",
+          "eroded_kinetic_energy",
+          "eroded_internal_energy",
+          "eroded_hourglass_energy"
+        ],
+        "entity_ids": [],
+        "samples": 1331,
+        "states": 121,
+        "stored_components_not_compared": [
+          "stonewall_energy"
+        ]
+      },
+      "bundle": "0b5867f91ff3b2db999afa1816ec0c6a9a4a51c08f374cf1ad4932f05e7554ce",
+      "case": "vtk",
+      "child": "c045e0cdf94f40feac27f8bce6446286",
+      "command_sha256": "b3506daecb4ce97a7874ead1c2f760a0257e872c8d399ee785d35b888151893f",
+      "curves_sha256": "d384f96fb8c8f3e5ae088fa377584ed7a16b28b1b0b682a1117cea5404d35942",
+      "echo_sha256": "9dbbedd165a9560b927514881f66f4260e53613e4a9e4f61deeac3a23d68d7a4",
+      "exe_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "graphics": false,
+      "group": "a410",
+      "host_csv": "30bd57fa0f4bd57d2be4ae38975d90d02954ca2374999a88076dfe2fe23c5960",
+      "host_job": "b7328f3932f0483dbe293e470d57a066",
+      "max_time_error": 2.324000005771154e-07,
+      "pid": 35648,
+      "profile": "compact",
+      "program_sha256": "8d9b82477133ce698debc0374f45be5f92eb353f327be1e748ddd39cdfea7c6c",
+      "returncode": 0,
+      "samples": 1331,
+      "series": {
+        "defined": 87,
+        "maximum": 0.1647685569432917,
+        "missing": {
+          "absent": 0,
+          "floor": 34,
+          "zero": 0
+        },
+        "new_sha256": "30bd57fa0f4bd57d2be4ae38975d90d02954ca2374999a88076dfe2fe23c5960",
+        "nonzero": 87,
+        "prior_columns_sha256": "e669a0a35622f7cf5cb0754547f31e8758816dfb0df2fc518e1ad69fe96c274d"
+      },
+      "source": "f73682a78cc31c934f50ec6d932671bf8b93a6bccdca9c0b4b6b58a1311f7ce1",
+      "source_config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "summary_sha256": "ca5db56a20516e67cdd94d4521501c534234e4de6204c10758c96138186bcf9f",
+      "version": "4.10.0.1"
+    },
+    {
+      "branch": {
+        "components": [
+          "kinetic_energy",
+          "internal_energy",
+          "total_energy",
+          "spring_and_damper_energy",
+          "hourglass_energy",
+          "damping_energy",
+          "sliding_energy",
+          "external_work",
+          "eroded_kinetic_energy",
+          "eroded_internal_energy",
+          "eroded_hourglass_energy"
+        ],
+        "entity_ids": [],
+        "samples": 11011,
+        "states": 1001,
+        "stored_components_not_compared": [
+          "drilling_energy"
+        ]
+      },
+      "bundle": "e67c067817cdf4f5743e58ca51f12aa85575bf4450718a5934406d12ecf3da0d",
+      "case": "al13",
+      "child": "8ed621502c41422abdd3f41008630eeb",
+      "command_sha256": "b3506daecb4ce97a7874ead1c2f760a0257e872c8d399ee785d35b888151893f",
+      "curves_sha256": "eef8f4b6ae81f8773ac4a9b89ba595bd503d5d74ebc988e49fe593c9e016202c",
+      "echo_sha256": "930fb5c74521c9c04827af5c8c328a9c899a8feaa5883a114e337dc87cf9491f",
+      "exe_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "graphics": false,
+      "group": "a410",
+      "host_csv": "46c1dd0350da0a0c3a72c229f1df1f3f41f9c69535ed64ee208cf9eb152e1f98",
+      "host_job": "9f2a2de7c720400ab494afebecad341d",
+      "max_time_error": 9.250000002070102e-10,
+      "pid": 32948,
+      "profile": "compact",
+      "program_sha256": "8d9b82477133ce698debc0374f45be5f92eb353f327be1e748ddd39cdfea7c6c",
+      "returncode": 0,
+      "samples": 11011,
+      "series": {
+        "defined": 993,
+        "maximum": 0.3179154556839394,
+        "missing": {
+          "absent": 0,
+          "floor": 8,
+          "zero": 0
+        },
+        "new_sha256": "46c1dd0350da0a0c3a72c229f1df1f3f41f9c69535ed64ee208cf9eb152e1f98",
+        "nonzero": 993,
+        "prior_columns_sha256": "d42ba0024f2c8ce400f8c5196256b516442c769abecb332ffc5d0071318bd2ff"
+      },
+      "source": "4db5e3fb400532ad64f54fe90e04225cab583413fa25bad98f8b9782dcfa233a",
+      "source_config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "summary_sha256": "92f06fef087d5e9f1e1432a6ab721d1fff3a3d001beb7b463fde7314b38f46b4",
+      "version": "4.10.0.1"
+    },
+    {
+      "branch": {
+        "components": [
+          "kinetic_energy",
+          "internal_energy",
+          "total_energy",
+          "spring_and_damper_energy",
+          "hourglass_energy",
+          "damping_energy",
+          "sliding_energy",
+          "external_work",
+          "eroded_kinetic_energy",
+          "eroded_internal_energy",
+          "eroded_hourglass_energy"
+        ],
+        "entity_ids": [],
+        "samples": 11011,
+        "states": 1001,
+        "stored_components_not_compared": [
+          "drilling_energy"
+        ]
+      },
+      "bundle": "d1f25a741645dfb50ceadc8bca49320b4ea90e551833954c4e1b9a46f37f9049",
+      "case": "al30",
+      "child": "d1bbb7814dd44a69a42c60719bf76465",
+      "command_sha256": "b3506daecb4ce97a7874ead1c2f760a0257e872c8d399ee785d35b888151893f",
+      "curves_sha256": "2728d169c738fc57d05a9a4c892bb29999abb168e6a3bba0fca52ac9d2780a04",
+      "echo_sha256": "80c88bb2462cd2cd5666a7df05c65e7528ea59855cc7a7f90e120fed0318bb3e",
+      "exe_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "graphics": false,
+      "group": "a410",
+      "host_csv": "7458fe4ba0519f12cfac271c2f71bd423c5b2340497da9a85bce82d622288098",
+      "host_job": "1e6f84bdea144dba8fd6ef55d1b2a5d4",
+      "max_time_error": 9.300000006207121e-10,
+      "pid": 9188,
+      "profile": "compact",
+      "program_sha256": "8d9b82477133ce698debc0374f45be5f92eb353f327be1e748ddd39cdfea7c6c",
+      "returncode": 0,
+      "samples": 11011,
+      "series": {
+        "defined": 993,
+        "maximum": 0.29071284997868146,
+        "missing": {
+          "absent": 0,
+          "floor": 8,
+          "zero": 0
+        },
+        "new_sha256": "7458fe4ba0519f12cfac271c2f71bd423c5b2340497da9a85bce82d622288098",
+        "nonzero": 993,
+        "prior_columns_sha256": "7268b087449832d5f58c49634b9f6b8249bad5ce171da67e0c772e8958c60eee"
+      },
+      "source": "4f609b54166307347ef0fea77546762c4aa2c40064e94d883272fa70af4f42ea",
+      "source_config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "summary_sha256": "46d0095366a0afedbcb04b3482c58ebe7dd4197ed428d93310d5e4b91235f682",
+      "version": "4.10.0.1"
+    },
+    {
+      "branch": {
+        "components": [
+          "kinetic_energy",
+          "internal_energy",
+          "total_energy",
+          "spring_and_damper_energy",
+          "hourglass_energy",
+          "damping_energy",
+          "sliding_energy",
+          "external_work",
+          "eroded_kinetic_energy",
+          "eroded_internal_energy",
+          "eroded_hourglass_energy"
+        ],
+        "entity_ids": [],
+        "samples": 1331,
+        "states": 121,
+        "stored_components_not_compared": [
+          "stonewall_energy"
+        ]
+      },
+      "bundle": "0b5867f91ff3b2db999afa1816ec0c6a9a4a51c08f374cf1ad4932f05e7554ce",
+      "case": "vtk",
+      "child": "d193698ef3194d89a3426bb58041c5bb",
+      "command_sha256": "b3506daecb4ce97a7874ead1c2f760a0257e872c8d399ee785d35b888151893f",
+      "curves_sha256": "d384f96fb8c8f3e5ae088fa377584ed7a16b28b1b0b682a1117cea5404d35942",
+      "echo_sha256": "11044a1bdaf3b95740083273fdc4482d954b5147146d94d1f0d45f07d223092f",
+      "exe_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "graphics": false,
+      "group": "a411",
+      "host_csv": "30bd57fa0f4bd57d2be4ae38975d90d02954ca2374999a88076dfe2fe23c5960",
+      "host_job": "6c366117a3c84756a1d3155f304719a8",
+      "max_time_error": 2.324000005771154e-07,
+      "pid": 20484,
+      "profile": "full",
+      "program_sha256": "8d9b82477133ce698debc0374f45be5f92eb353f327be1e748ddd39cdfea7c6c",
+      "returncode": 0,
+      "samples": 1331,
+      "series": {
+        "defined": 87,
+        "maximum": 0.1647685569432917,
+        "missing": {
+          "absent": 0,
+          "floor": 34,
+          "zero": 0
+        },
+        "new_sha256": "30bd57fa0f4bd57d2be4ae38975d90d02954ca2374999a88076dfe2fe23c5960",
+        "nonzero": 87,
+        "prior_columns_sha256": "e669a0a35622f7cf5cb0754547f31e8758816dfb0df2fc518e1ad69fe96c274d"
+      },
+      "source": "f73682a78cc31c934f50ec6d932671bf8b93a6bccdca9c0b4b6b58a1311f7ce1",
+      "source_config_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+      "summary_sha256": "1205622b9ce886be59abf3f2137c898c401413e4d42cd0393e4e6de8439c305a",
+      "version": "4.11.0.1"
+    },
+    {
+      "branch": {
+        "components": [
+          "kinetic_energy",
+          "internal_energy",
+          "total_energy",
+          "spring_and_damper_energy",
+          "hourglass_energy",
+          "damping_energy",
+          "sliding_energy",
+          "external_work",
+          "eroded_kinetic_energy",
+          "eroded_internal_energy",
+          "eroded_hourglass_energy"
+        ],
+        "entity_ids": [],
+        "samples": 11011,
+        "states": 1001,
+        "stored_components_not_compared": [
+          "drilling_energy"
+        ]
+      },
+      "bundle": "e67c067817cdf4f5743e58ca51f12aa85575bf4450718a5934406d12ecf3da0d",
+      "case": "al13",
+      "child": "abc6ec1f3be540c78cbb8a2cf6ea88d8",
+      "command_sha256": "b3506daecb4ce97a7874ead1c2f760a0257e872c8d399ee785d35b888151893f",
+      "curves_sha256": "eef8f4b6ae81f8773ac4a9b89ba595bd503d5d74ebc988e49fe593c9e016202c",
+      "echo_sha256": "d4be7677fd8607fd88f0abe17757ba4ce1599c354b9f8bcc500e83f6b43defae",
+      "exe_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "graphics": false,
+      "group": "a411",
+      "host_csv": "46c1dd0350da0a0c3a72c229f1df1f3f41f9c69535ed64ee208cf9eb152e1f98",
+      "host_job": "4acd04270d9a4094a4df25fbbb4640e0",
+      "max_time_error": 9.250000002070102e-10,
+      "pid": 18064,
+      "profile": "full",
+      "program_sha256": "8d9b82477133ce698debc0374f45be5f92eb353f327be1e748ddd39cdfea7c6c",
+      "returncode": 0,
+      "samples": 11011,
+      "series": {
+        "defined": 993,
+        "maximum": 0.3179154556839394,
+        "missing": {
+          "absent": 0,
+          "floor": 8,
+          "zero": 0
+        },
+        "new_sha256": "46c1dd0350da0a0c3a72c229f1df1f3f41f9c69535ed64ee208cf9eb152e1f98",
+        "nonzero": 993,
+        "prior_columns_sha256": "d42ba0024f2c8ce400f8c5196256b516442c769abecb332ffc5d0071318bd2ff"
+      },
+      "source": "4db5e3fb400532ad64f54fe90e04225cab583413fa25bad98f8b9782dcfa233a",
+      "source_config_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+      "summary_sha256": "ed6e82f4850a72e910fea989542db7f7a046ca9565cb0fe8b42c8a027ff096d5",
+      "version": "4.11.0.1"
+    },
+    {
+      "branch": {
+        "components": [
+          "kinetic_energy",
+          "internal_energy",
+          "total_energy",
+          "spring_and_damper_energy",
+          "hourglass_energy",
+          "damping_energy",
+          "sliding_energy",
+          "external_work",
+          "eroded_kinetic_energy",
+          "eroded_internal_energy",
+          "eroded_hourglass_energy"
+        ],
+        "entity_ids": [],
+        "samples": 11011,
+        "states": 1001,
+        "stored_components_not_compared": [
+          "drilling_energy"
+        ]
+      },
+      "bundle": "d1f25a741645dfb50ceadc8bca49320b4ea90e551833954c4e1b9a46f37f9049",
+      "case": "al30",
+      "child": "187ab9f4ad7943278b7b87f2e4f0d837",
+      "command_sha256": "b3506daecb4ce97a7874ead1c2f760a0257e872c8d399ee785d35b888151893f",
+      "curves_sha256": "2728d169c738fc57d05a9a4c892bb29999abb168e6a3bba0fca52ac9d2780a04",
+      "echo_sha256": "4d1463a51e55157fff85154c528fad675d0395ff3609108cee42075295e3cddb",
+      "exe_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "graphics": false,
+      "group": "a411",
+      "host_csv": "7458fe4ba0519f12cfac271c2f71bd423c5b2340497da9a85bce82d622288098",
+      "host_job": "f3731f64539c459cbc1af2e6c3f8378a",
+      "max_time_error": 9.300000006207121e-10,
+      "pid": 11492,
+      "profile": "full",
+      "program_sha256": "8d9b82477133ce698debc0374f45be5f92eb353f327be1e748ddd39cdfea7c6c",
+      "returncode": 0,
+      "samples": 11011,
+      "series": {
+        "defined": 993,
+        "maximum": 0.29071284997868146,
+        "missing": {
+          "absent": 0,
+          "floor": 8,
+          "zero": 0
+        },
+        "new_sha256": "7458fe4ba0519f12cfac271c2f71bd423c5b2340497da9a85bce82d622288098",
+        "nonzero": 993,
+        "prior_columns_sha256": "7268b087449832d5f58c49634b9f6b8249bad5ce171da67e0c772e8958c60eee"
+      },
+      "source": "4f609b54166307347ef0fea77546762c4aa2c40064e94d883272fa70af4f42ea",
+      "source_config_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+      "summary_sha256": "0824edaae5bb866a3d884ee426a1dd8d68875494ff027b5df338f85d01de571a",
+      "version": "4.11.0.1"
+    },
+    {
+      "branch": {
+        "components": [
+          "kinetic_energy",
+          "internal_energy",
+          "total_energy",
+          "spring_and_damper_energy",
+          "hourglass_energy",
+          "damping_energy",
+          "sliding_energy",
+          "external_work",
+          "eroded_kinetic_energy",
+          "eroded_internal_energy",
+          "eroded_hourglass_energy"
+        ],
+        "entity_ids": [],
+        "samples": 1331,
+        "states": 121,
+        "stored_components_not_compared": [
+          "stonewall_energy"
+        ]
+      },
+      "bundle": "0b5867f91ff3b2db999afa1816ec0c6a9a4a51c08f374cf1ad4932f05e7554ce",
+      "case": "vtk",
+      "child": "5ca7fe2414ba43faa79783cdfbf3c1d9",
+      "command_sha256": "b3506daecb4ce97a7874ead1c2f760a0257e872c8d399ee785d35b888151893f",
+      "curves_sha256": "d384f96fb8c8f3e5ae088fa377584ed7a16b28b1b0b682a1117cea5404d35942",
+      "echo_sha256": "5910f824361c254337d6c9bb202cd6ca6239eee174cfb3ca86f762a7b6c18578",
+      "exe_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "graphics": false,
+      "group": "a412",
+      "host_csv": "30bd57fa0f4bd57d2be4ae38975d90d02954ca2374999a88076dfe2fe23c5960",
+      "host_job": "125f122d84784a4f8ecceb7a9f1d4e4b",
+      "max_time_error": 2.324000005771154e-07,
+      "pid": 12052,
+      "profile": "compact",
+      "program_sha256": "8d9b82477133ce698debc0374f45be5f92eb353f327be1e748ddd39cdfea7c6c",
+      "returncode": 0,
+      "samples": 1331,
+      "series": {
+        "defined": 87,
+        "maximum": 0.1647685569432917,
+        "missing": {
+          "absent": 0,
+          "floor": 34,
+          "zero": 0
+        },
+        "new_sha256": "30bd57fa0f4bd57d2be4ae38975d90d02954ca2374999a88076dfe2fe23c5960",
+        "nonzero": 87,
+        "prior_columns_sha256": "e669a0a35622f7cf5cb0754547f31e8758816dfb0df2fc518e1ad69fe96c274d"
+      },
+      "source": "f73682a78cc31c934f50ec6d932671bf8b93a6bccdca9c0b4b6b58a1311f7ce1",
+      "source_config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "summary_sha256": "a585663da865cddc31acb10863077c257c3f6a7d952b827b2c51f4607a6ec101",
+      "version": "4.12.0.1"
+    },
+    {
+      "branch": {
+        "components": [
+          "kinetic_energy",
+          "internal_energy",
+          "total_energy",
+          "spring_and_damper_energy",
+          "hourglass_energy",
+          "damping_energy",
+          "sliding_energy",
+          "external_work",
+          "eroded_kinetic_energy",
+          "eroded_internal_energy",
+          "eroded_hourglass_energy"
+        ],
+        "entity_ids": [],
+        "samples": 11011,
+        "states": 1001,
+        "stored_components_not_compared": [
+          "drilling_energy"
+        ]
+      },
+      "bundle": "e67c067817cdf4f5743e58ca51f12aa85575bf4450718a5934406d12ecf3da0d",
+      "case": "al13",
+      "child": "1608a73f66af44b3b509f2e6e5a8e6a7",
+      "command_sha256": "b3506daecb4ce97a7874ead1c2f760a0257e872c8d399ee785d35b888151893f",
+      "curves_sha256": "eef8f4b6ae81f8773ac4a9b89ba595bd503d5d74ebc988e49fe593c9e016202c",
+      "echo_sha256": "2598398edf07b335b9790b9a941b898cbf398ed5041670fc5931ac1df962a47e",
+      "exe_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "graphics": false,
+      "group": "a412",
+      "host_csv": "46c1dd0350da0a0c3a72c229f1df1f3f41f9c69535ed64ee208cf9eb152e1f98",
+      "host_job": "6bdbec348a00406dbc830a1ad2e55fca",
+      "max_time_error": 9.250000002070102e-10,
+      "pid": 31188,
+      "profile": "compact",
+      "program_sha256": "8d9b82477133ce698debc0374f45be5f92eb353f327be1e748ddd39cdfea7c6c",
+      "returncode": 0,
+      "samples": 11011,
+      "series": {
+        "defined": 993,
+        "maximum": 0.3179154556839394,
+        "missing": {
+          "absent": 0,
+          "floor": 8,
+          "zero": 0
+        },
+        "new_sha256": "46c1dd0350da0a0c3a72c229f1df1f3f41f9c69535ed64ee208cf9eb152e1f98",
+        "nonzero": 993,
+        "prior_columns_sha256": "d42ba0024f2c8ce400f8c5196256b516442c769abecb332ffc5d0071318bd2ff"
+      },
+      "source": "4db5e3fb400532ad64f54fe90e04225cab583413fa25bad98f8b9782dcfa233a",
+      "source_config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "summary_sha256": "20b4aec299c398158201c43f08259040f2f2b03e24218706d794b9e4b6678188",
+      "version": "4.12.0.1"
+    },
+    {
+      "branch": {
+        "components": [
+          "kinetic_energy",
+          "internal_energy",
+          "total_energy",
+          "spring_and_damper_energy",
+          "hourglass_energy",
+          "damping_energy",
+          "sliding_energy",
+          "external_work",
+          "eroded_kinetic_energy",
+          "eroded_internal_energy",
+          "eroded_hourglass_energy"
+        ],
+        "entity_ids": [],
+        "samples": 11011,
+        "states": 1001,
+        "stored_components_not_compared": [
+          "drilling_energy"
+        ]
+      },
+      "bundle": "d1f25a741645dfb50ceadc8bca49320b4ea90e551833954c4e1b9a46f37f9049",
+      "case": "al30",
+      "child": "17464a9d9d584154986262a79b882502",
+      "command_sha256": "b3506daecb4ce97a7874ead1c2f760a0257e872c8d399ee785d35b888151893f",
+      "curves_sha256": "2728d169c738fc57d05a9a4c892bb29999abb168e6a3bba0fca52ac9d2780a04",
+      "echo_sha256": "b417bf84cb824e0696dfa324c2936c297713f06379c82cadb0f8ac99b45778ee",
+      "exe_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "graphics": false,
+      "group": "a412",
+      "host_csv": "7458fe4ba0519f12cfac271c2f71bd423c5b2340497da9a85bce82d622288098",
+      "host_job": "1081f37443c444fbbab21c0c0c0d0735",
+      "max_time_error": 9.300000006207121e-10,
+      "pid": 31072,
+      "profile": "compact",
+      "program_sha256": "8d9b82477133ce698debc0374f45be5f92eb353f327be1e748ddd39cdfea7c6c",
+      "returncode": 0,
+      "samples": 11011,
+      "series": {
+        "defined": 993,
+        "maximum": 0.29071284997868146,
+        "missing": {
+          "absent": 0,
+          "floor": 8,
+          "zero": 0
+        },
+        "new_sha256": "7458fe4ba0519f12cfac271c2f71bd423c5b2340497da9a85bce82d622288098",
+        "nonzero": 993,
+        "prior_columns_sha256": "7268b087449832d5f58c49634b9f6b8249bad5ce171da67e0c772e8958c60eee"
+      },
+      "source": "4f609b54166307347ef0fea77546762c4aa2c40064e94d883272fa70af4f42ea",
+      "source_config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "summary_sha256": "efb0f7f2bb79ff86112faa48452adb7bfde7cdc29847ae0ce8d79bfa6b788f32",
+      "version": "4.12.0.1"
+    },
+    {
+      "branch": {
+        "components": [
+          "kinetic_energy",
+          "internal_energy",
+          "total_energy",
+          "spring_and_damper_energy",
+          "hourglass_energy",
+          "damping_energy",
+          "sliding_energy",
+          "external_work",
+          "eroded_kinetic_energy",
+          "eroded_internal_energy",
+          "eroded_hourglass_energy"
+        ],
+        "entity_ids": [],
+        "samples": 1331,
+        "states": 121,
+        "stored_components_not_compared": [
+          "stonewall_energy"
+        ]
+      },
+      "bundle": "0b5867f91ff3b2db999afa1816ec0c6a9a4a51c08f374cf1ad4932f05e7554ce",
+      "case": "vtk",
+      "child": "f7615286861b4a0fab37d7510812f270",
+      "command_sha256": "b3506daecb4ce97a7874ead1c2f760a0257e872c8d399ee785d35b888151893f",
+      "curves_sha256": "d384f96fb8c8f3e5ae088fa377584ed7a16b28b1b0b682a1117cea5404d35942",
+      "echo_sha256": "0cbd1633eb4f14b0aa70eaeeb685528355eafa194d1bb5657812abcfc69679b9",
+      "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "graphics": false,
+      "group": "a413",
+      "host_csv": "30bd57fa0f4bd57d2be4ae38975d90d02954ca2374999a88076dfe2fe23c5960",
+      "host_job": "5395e39481364b6a845a59040984cdd3",
+      "max_time_error": 2.324000005771154e-07,
+      "pid": 16548,
+      "profile": "full",
+      "program_sha256": "8d9b82477133ce698debc0374f45be5f92eb353f327be1e748ddd39cdfea7c6c",
+      "returncode": 0,
+      "samples": 1331,
+      "series": {
+        "defined": 87,
+        "maximum": 0.1647685569432917,
+        "missing": {
+          "absent": 0,
+          "floor": 34,
+          "zero": 0
+        },
+        "new_sha256": "30bd57fa0f4bd57d2be4ae38975d90d02954ca2374999a88076dfe2fe23c5960",
+        "nonzero": 87,
+        "prior_columns_sha256": "e669a0a35622f7cf5cb0754547f31e8758816dfb0df2fc518e1ad69fe96c274d"
+      },
+      "source": "f73682a78cc31c934f50ec6d932671bf8b93a6bccdca9c0b4b6b58a1311f7ce1",
+      "source_config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "summary_sha256": "1ed1d86b0dbebf6297e19a6bff6d47896214b434abb05df51355abdd04d2b8cf",
+      "version": "4.13.0.1"
+    },
+    {
+      "branch": {
+        "components": [
+          "kinetic_energy",
+          "internal_energy",
+          "total_energy",
+          "spring_and_damper_energy",
+          "hourglass_energy",
+          "damping_energy",
+          "sliding_energy",
+          "external_work",
+          "eroded_kinetic_energy",
+          "eroded_internal_energy",
+          "eroded_hourglass_energy"
+        ],
+        "entity_ids": [],
+        "samples": 11011,
+        "states": 1001,
+        "stored_components_not_compared": [
+          "drilling_energy"
+        ]
+      },
+      "bundle": "e67c067817cdf4f5743e58ca51f12aa85575bf4450718a5934406d12ecf3da0d",
+      "case": "al13",
+      "child": "4e88c5ac702144088278b8a72fbb6eff",
+      "command_sha256": "b3506daecb4ce97a7874ead1c2f760a0257e872c8d399ee785d35b888151893f",
+      "curves_sha256": "eef8f4b6ae81f8773ac4a9b89ba595bd503d5d74ebc988e49fe593c9e016202c",
+      "echo_sha256": "77981cfa964b9fd5d22932f6dfdecc1ecd144aa567061be3946224d782c54d4f",
+      "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "graphics": false,
+      "group": "a413",
+      "host_csv": "46c1dd0350da0a0c3a72c229f1df1f3f41f9c69535ed64ee208cf9eb152e1f98",
+      "host_job": "6dd66b5b69ee44c89bfe3089d44d5279",
+      "max_time_error": 9.250000002070102e-10,
+      "pid": 4676,
+      "profile": "full",
+      "program_sha256": "8d9b82477133ce698debc0374f45be5f92eb353f327be1e748ddd39cdfea7c6c",
+      "returncode": 0,
+      "samples": 11011,
+      "series": {
+        "defined": 993,
+        "maximum": 0.3179154556839394,
+        "missing": {
+          "absent": 0,
+          "floor": 8,
+          "zero": 0
+        },
+        "new_sha256": "46c1dd0350da0a0c3a72c229f1df1f3f41f9c69535ed64ee208cf9eb152e1f98",
+        "nonzero": 993,
+        "prior_columns_sha256": "d42ba0024f2c8ce400f8c5196256b516442c769abecb332ffc5d0071318bd2ff"
+      },
+      "source": "4db5e3fb400532ad64f54fe90e04225cab583413fa25bad98f8b9782dcfa233a",
+      "source_config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "summary_sha256": "c62b53e2dfc10c41eb654ebdc0b6d2d50e11b81842813de23049717ad2e3aad2",
+      "version": "4.13.0.1"
+    },
+    {
+      "branch": {
+        "components": [
+          "kinetic_energy",
+          "internal_energy",
+          "total_energy",
+          "spring_and_damper_energy",
+          "hourglass_energy",
+          "damping_energy",
+          "sliding_energy",
+          "external_work",
+          "eroded_kinetic_energy",
+          "eroded_internal_energy",
+          "eroded_hourglass_energy"
+        ],
+        "entity_ids": [],
+        "samples": 11011,
+        "states": 1001,
+        "stored_components_not_compared": [
+          "drilling_energy"
+        ]
+      },
+      "bundle": "d1f25a741645dfb50ceadc8bca49320b4ea90e551833954c4e1b9a46f37f9049",
+      "case": "al30",
+      "child": "3d7560bffc2e48d7973eea5f5a03f031",
+      "command_sha256": "b3506daecb4ce97a7874ead1c2f760a0257e872c8d399ee785d35b888151893f",
+      "curves_sha256": "2728d169c738fc57d05a9a4c892bb29999abb168e6a3bba0fca52ac9d2780a04",
+      "echo_sha256": "b62113a0d8981de3ec081208729718ad935698ab86c17e60b9e4d22e996d2109",
+      "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "graphics": false,
+      "group": "a413",
+      "host_csv": "7458fe4ba0519f12cfac271c2f71bd423c5b2340497da9a85bce82d622288098",
+      "host_job": "1105d33384884e379b98f4218a8b9577",
+      "max_time_error": 9.300000006207121e-10,
+      "pid": 7340,
+      "profile": "full",
+      "program_sha256": "8d9b82477133ce698debc0374f45be5f92eb353f327be1e748ddd39cdfea7c6c",
+      "returncode": 0,
+      "samples": 11011,
+      "series": {
+        "defined": 993,
+        "maximum": 0.29071284997868146,
+        "missing": {
+          "absent": 0,
+          "floor": 8,
+          "zero": 0
+        },
+        "new_sha256": "7458fe4ba0519f12cfac271c2f71bd423c5b2340497da9a85bce82d622288098",
+        "nonzero": 993,
+        "prior_columns_sha256": "7268b087449832d5f58c49634b9f6b8249bad5ce171da67e0c772e8958c60eee"
+      },
+      "source": "4f609b54166307347ef0fea77546762c4aa2c40064e94d883272fa70af4f42ea",
+      "source_config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "summary_sha256": "53269644d177deb35b4536f7de2fc62cf3f269028e71c4653b4dd696144c74f3",
+      "version": "4.13.0.1"
+    },
+    {
+      "branch": {
+        "components": [
+          "kinetic_energy",
+          "internal_energy",
+          "total_energy",
+          "spring_and_damper_energy",
+          "hourglass_energy",
+          "damping_energy",
+          "sliding_energy",
+          "external_work",
+          "eroded_kinetic_energy",
+          "eroded_internal_energy",
+          "eroded_hourglass_energy"
+        ],
+        "entity_ids": [],
+        "samples": 1331,
+        "states": 121,
+        "stored_components_not_compared": [
+          "stonewall_energy"
+        ]
+      },
+      "bundle": "0b5867f91ff3b2db999afa1816ec0c6a9a4a51c08f374cf1ad4932f05e7554ce",
+      "case": "vtk",
+      "child": "90fe627e5cfa497eaec20bd3ff445610",
+      "command_sha256": "b3506daecb4ce97a7874ead1c2f760a0257e872c8d399ee785d35b888151893f",
+      "curves_sha256": "d384f96fb8c8f3e5ae088fa377584ed7a16b28b1b0b682a1117cea5404d35942",
+      "echo_sha256": "2233f27d8c55d0c6994cb5849fe1e8680a2c3aaa454886a239c65c4058820578",
+      "exe_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "graphics": false,
+      "group": "a414",
+      "host_csv": "30bd57fa0f4bd57d2be4ae38975d90d02954ca2374999a88076dfe2fe23c5960",
+      "host_job": "cc6135c4f97e403aa106bdef22b516b1",
+      "max_time_error": 2.324000005771154e-07,
+      "pid": 15628,
+      "profile": "compact",
+      "program_sha256": "8d9b82477133ce698debc0374f45be5f92eb353f327be1e748ddd39cdfea7c6c",
+      "returncode": 0,
+      "samples": 1331,
+      "series": {
+        "defined": 87,
+        "maximum": 0.1647685569432917,
+        "missing": {
+          "absent": 0,
+          "floor": 34,
+          "zero": 0
+        },
+        "new_sha256": "30bd57fa0f4bd57d2be4ae38975d90d02954ca2374999a88076dfe2fe23c5960",
+        "nonzero": 87,
+        "prior_columns_sha256": "e669a0a35622f7cf5cb0754547f31e8758816dfb0df2fc518e1ad69fe96c274d"
+      },
+      "source": "f73682a78cc31c934f50ec6d932671bf8b93a6bccdca9c0b4b6b58a1311f7ce1",
+      "source_config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "summary_sha256": "61239c60d6096fab658cc444f653dc02260a0362e234100af57d9cd0ff897a62",
+      "version": "4.14.0.1"
+    },
+    {
+      "branch": {
+        "components": [
+          "kinetic_energy",
+          "internal_energy",
+          "total_energy",
+          "spring_and_damper_energy",
+          "hourglass_energy",
+          "damping_energy",
+          "sliding_energy",
+          "external_work",
+          "eroded_kinetic_energy",
+          "eroded_internal_energy",
+          "eroded_hourglass_energy"
+        ],
+        "entity_ids": [],
+        "samples": 11011,
+        "states": 1001,
+        "stored_components_not_compared": [
+          "drilling_energy"
+        ]
+      },
+      "bundle": "e67c067817cdf4f5743e58ca51f12aa85575bf4450718a5934406d12ecf3da0d",
+      "case": "al13",
+      "child": "2a574e74d84148adb956e30e207007ff",
+      "command_sha256": "b3506daecb4ce97a7874ead1c2f760a0257e872c8d399ee785d35b888151893f",
+      "curves_sha256": "eef8f4b6ae81f8773ac4a9b89ba595bd503d5d74ebc988e49fe593c9e016202c",
+      "echo_sha256": "04b81a90899971096332ff654249c327ec64052ddde9811cf282bc550f449bc9",
+      "exe_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "graphics": false,
+      "group": "a414",
+      "host_csv": "46c1dd0350da0a0c3a72c229f1df1f3f41f9c69535ed64ee208cf9eb152e1f98",
+      "host_job": "a5abeaaf8f4843f3906937141475a9e2",
+      "max_time_error": 9.250000002070102e-10,
+      "pid": 36144,
+      "profile": "compact",
+      "program_sha256": "8d9b82477133ce698debc0374f45be5f92eb353f327be1e748ddd39cdfea7c6c",
+      "returncode": 0,
+      "samples": 11011,
+      "series": {
+        "defined": 993,
+        "maximum": 0.3179154556839394,
+        "missing": {
+          "absent": 0,
+          "floor": 8,
+          "zero": 0
+        },
+        "new_sha256": "46c1dd0350da0a0c3a72c229f1df1f3f41f9c69535ed64ee208cf9eb152e1f98",
+        "nonzero": 993,
+        "prior_columns_sha256": "d42ba0024f2c8ce400f8c5196256b516442c769abecb332ffc5d0071318bd2ff"
+      },
+      "source": "4db5e3fb400532ad64f54fe90e04225cab583413fa25bad98f8b9782dcfa233a",
+      "source_config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "summary_sha256": "b33877eb48e4cb849583589f895adedf5f2d135ea874b27d35c2763155f35cf3",
+      "version": "4.14.0.1"
+    },
+    {
+      "branch": {
+        "components": [
+          "kinetic_energy",
+          "internal_energy",
+          "total_energy",
+          "spring_and_damper_energy",
+          "hourglass_energy",
+          "damping_energy",
+          "sliding_energy",
+          "external_work",
+          "eroded_kinetic_energy",
+          "eroded_internal_energy",
+          "eroded_hourglass_energy"
+        ],
+        "entity_ids": [],
+        "samples": 11011,
+        "states": 1001,
+        "stored_components_not_compared": [
+          "drilling_energy"
+        ]
+      },
+      "bundle": "d1f25a741645dfb50ceadc8bca49320b4ea90e551833954c4e1b9a46f37f9049",
+      "case": "al30",
+      "child": "8087110d530641daaa04a4939f76ec3a",
+      "command_sha256": "b3506daecb4ce97a7874ead1c2f760a0257e872c8d399ee785d35b888151893f",
+      "curves_sha256": "2728d169c738fc57d05a9a4c892bb29999abb168e6a3bba0fca52ac9d2780a04",
+      "echo_sha256": "e69b7d9fb4615aa13a5ecce4f232915530699ede9e2dbb46791576c711c52576",
+      "exe_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "graphics": false,
+      "group": "a414",
+      "host_csv": "7458fe4ba0519f12cfac271c2f71bd423c5b2340497da9a85bce82d622288098",
+      "host_job": "4ae036a37cf04b01ae9792abdb852092",
+      "max_time_error": 9.300000006207121e-10,
+      "pid": 29496,
+      "profile": "compact",
+      "program_sha256": "8d9b82477133ce698debc0374f45be5f92eb353f327be1e748ddd39cdfea7c6c",
+      "returncode": 0,
+      "samples": 11011,
+      "series": {
+        "defined": 993,
+        "maximum": 0.29071284997868146,
+        "missing": {
+          "absent": 0,
+          "floor": 8,
+          "zero": 0
+        },
+        "new_sha256": "7458fe4ba0519f12cfac271c2f71bd423c5b2340497da9a85bce82d622288098",
+        "nonzero": 993,
+        "prior_columns_sha256": "7268b087449832d5f58c49634b9f6b8249bad5ce171da67e0c772e8958c60eee"
+      },
+      "source": "4f609b54166307347ef0fea77546762c4aa2c40064e94d883272fa70af4f42ea",
+      "source_config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "summary_sha256": "d6590b65d516ed62ff183306dd31409e132039abc78f6de64dd7a9a56d06df34",
+      "version": "4.14.0.1"
+    }
+  ],
+  "snapshot": "425934716f2424db0031de24dab1e3cb6ba0719822e832cf8f3baf611fa3a3bc",
+  "tree": "2c72f8fce4ffe1ffd3d09eeeb0846fe4b4f62fc1"
+}
