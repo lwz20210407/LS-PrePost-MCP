@@ -122,7 +122,7 @@ class ViewTools(FringeTools, MovieTools):
     ) -> dict:
         """G01: apply a standard view, projection, incremental global XYZ rotation, fit and absolute native zoom and pan.
 
-        In batch with parallel projection, fit or center_on defaults to native zoom 1. Larger zoom_scale
+        In batch with explicit projection, fit or center_on defaults to native zoom 1. Larger zoom_scale
         values show a wider field of view. Explicit zoom and pan can move geometry outside the image.
         center_on fits 1–16 reference parts in a flattened keyword file (parallel projection, no pan).
         With PyDYNA, a node, shell or solid Selector can also identify complete parts in a standard
@@ -176,9 +176,9 @@ class ViewTools(FringeTools, MovieTools):
             preset_path(self._view_presets(), restore_preset_name)
             request = None
         else:
-            # In a parallel batch render ac alone can crop both ends of a wide assembly.
+            # In a batch render ac alone can crop a wide assembly in either projection.
             # Record the absolute scale on new requests so old presets keep their exact commands.
-            if context == "batch" and projection == "parallel" and zoom_scale is None and (fit or center_on is not None):
+            if context == "batch" and projection is not None and zoom_scale is None and (fit or center_on is not None):
                 camera["zoom_scale"] = 1.0
             request = ViewRequest(fit=fit, **{k: v for k, v in camera.items() if v is not None})
             target = request.center_on

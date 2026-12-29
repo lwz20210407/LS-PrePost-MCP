@@ -176,7 +176,28 @@ def test_wide_parallel_fit_records_an_absolute_scale_and_replays_it(batch, rotat
     assert saved["data"]["execution"]["prepared_sha256"] == replay["data"]["execution"]["prepared_sha256"]
 
 
+@pytest.mark.parametrize("view", ["front", "isometric"])
+def test_perspective_batch_fit_records_the_explicit_scale_and_preserves_presets(batch, view):
+    service, args = batch
+    saved = service.set_view(model=args["model"], view=view, projection="perspective",
+                             fit=True, save_preset_name="persp")
+    assert saved["data"]["request"]["zoom_scale"] == 1.0
+    expected = ["isometric x" if view == "isometric" else view, "perspective", "ac", "zoom 1"]
+    assert saved["data"]["commands"] == expected
+    replay = service.set_view(model=args["model"], restore_preset_name="persp")
+    assert replay["data"]["commands"] == expected
+    assert saved["data"]["execution"]["prepared_sha256"] == replay["data"]["execution"]["prepared_sha256"]
+
+
 def test_original_parallel_preset_replays_without_injecting_a_new_scale(batch, monkeypatch):
+    _check_original_fit(batch, monkeypatch, "parallel")
+
+
+def test_original_perspective_preset_replays_without_injecting_a_new_scale(batch, monkeypatch):
+    _check_original_fit(batch, monkeypatch, "perspective")
+
+
+def _check_original_fit(batch, monkeypatch, projection):
     import hashlib
 
     from ls_prepost_mcp.view_state import PresetBinding, ViewRequest, save_preset
@@ -188,13 +209,13 @@ def test_original_parallel_preset_replays_without_injecting_a_new_scale(batch, m
 
     monkeypatch.setattr(Settings, "native_executable", offline)
     model = Path(args["model"])
-    request = ViewRequest(view="front", projection="parallel", fit=True)
+    request = ViewRequest(view="front", projection=projection, fit=True)
     binding = PresetBinding(context="batch", model_kind="keyword",
                             model_sha256=hashlib.sha256(model.read_bytes()).hexdigest())
     path, _ = save_preset(service._view_presets(), "legacy", request, binding, "2026-11-01T00:00:00Z")
     before = path.read_bytes()
     replay = service.set_view(model=str(model), restore_preset_name="legacy")
-    assert replay["data"]["commands"] == ["front", "parallel", "ac"]
+    assert replay["data"]["commands"] == ["front", projection, "ac"]
     assert path.read_bytes() == before
 
 
@@ -204,7 +225,9 @@ def test_fit_keeps_explicit_scale_and_pan_and_respects_projection(batch):
         (dict(fit=True, zoom_scale=.5), ["ac", "zoom 0.5"]),
         (dict(fit=True, pan_xy=[.25, -.5]), ["ac", "zoom 1", "pan 0.25 -0.5"]),
         (dict(fit=False), []),
-        (dict(fit=True, projection="perspective"), ["ac"]),
+        (dict(fit=True, projection="perspective"), ["ac", "zoom 1"]),
+        (dict(fit=True, projection="perspective", zoom_scale=1.25), ["ac", "zoom 1.25"]),
+        (dict(fit=False, projection="perspective"), []),
     ]:
         updated = {**args, **extra}
         reply = service.set_view(**updated)
