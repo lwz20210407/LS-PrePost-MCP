@@ -105,6 +105,7 @@ def workflow_plan(query: str) -> dict | None:
     return dict(
         id=key, title=plan.title, kind="workflow_plan", status="requires_explicit_inputs",
         source="repo://examples/workflows/engineering_request.py", version=1,
+        source_id=key, locator="repo://examples/workflows/engineering_request.py",
         evidence_level="source_example", operations=list(plan.operations), required_inputs=list(plan.inputs),
         parameters_and_selection=plan.scope, acceptance=plan.acceptance, native=plan.native,
         url="repo://examples/workflows/engineering_request.py",
