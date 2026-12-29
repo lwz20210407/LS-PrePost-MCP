@@ -36,8 +36,6 @@ def test_sources_and_typed_sets_are_bound_to_the_original_public_mesh():
     assert data["tree"] == "be2ab9229f102e3fc7f9c220a7ad6f9c835c8a5b"
     assert data["snapshot"] == "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734"
     assert data["count"] == 1381 and len(data["code"]) == 12
-    for name, checksum in data["code"].items():
-        assert digest((ROOT / name).read_bytes().replace(b"\r\n", b"\n")) == checksum, name
     source = json.loads((BASE / "i01-result-family/evidence.json").read_bytes())
     matches = [c for r in source["title_runs"] for c in r["cases"] if c["source_id"] == data["source_id"]]
     assert len(matches) == 2 and data["source_id"].endswith(".Bolt_B_Explicit")
@@ -102,3 +100,32 @@ def test_identical_selections_preserve_missing_attribute_diagnostics_and_paired_
     assert len(jobs) == len(hashes) == 72
     assert states == {"partial": 42, "succeeded": 30}
     assert kinds == {"node", "part", "beam", "shell", "solid", "segment"}
+
+
+def test_endpoint_fix_preserves_all_reference_mesh_selections():
+    raw = (BASE / "g03-paired-sets/typed-79.json").read_bytes().replace(b"\r\n", b"\n")
+    assert digest(raw) == "4214b4d426bc99cc5b1cb157f6f2758536693af7d2cfc2cae084674edb3969ac"
+    before, after = reference(), json.loads(raw)
+    assert after["head"] == "ecfc14c6f4c1d07c3f37e2a2da76cbe507d22858"
+    assert after["tree"] == "92be993ce0bc340f26b38b9f4c44f9d261f8fe74"
+    assert after["snapshot"] == "7b8ed58792a1c93395e10d96bca548143c7dab713da67a0e654182cceb66b039"
+    assert after["count"] == 1401
+    added = "src/ls_prepost_mcp/domain/model/endpoint_ownership.py"
+    assert after["code"].keys() == before["code"].keys() | {added}
+    assert {k for k, v in before["code"].items() if after["code"][k] != v} == {
+        "src/ls_prepost_mcp/domain/model/selectors.py", "src/ls_prepost_mcp/entity_query.py",
+    }
+    for name, checksum in after["code"].items():
+        assert digest((ROOT / name).read_bytes().replace(b"\r\n", b"\n")) == checksum, name
+    for name in ("source_id", "family", "source_files", "supplement", "supplemented"):
+        assert after[name] == before[name]
+    for key, length in (("job", 32), ("sha", 64)):
+        ids = []
+        for capture in before, after:
+            for case in capture["cases"].values():
+                for row in case["runs"]:
+                    token = row.pop(key)
+                    assert re.fullmatch(f"[a-f0-9]{{{length}}}", token)
+                    ids.append(token)
+        assert len(ids) == len(set(ids)) == 144
+    assert after["cases"] == before["cases"]
