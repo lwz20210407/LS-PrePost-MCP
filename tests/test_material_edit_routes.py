@@ -1,4 +1,4 @@
-"""Keep the previous cards and bind the revised MAT_098 output to D65."""
+"""Keep the previous cards and bind the revised MAT_098 output to the current material editor."""
 import hashlib
 import io
 import json
@@ -12,7 +12,15 @@ from examples.workflows import material_bindings
 from ls_prepost_mcp import model_recipes
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.service import Service
-from tests.material_contract_history import HERE, ROOT, SOURCE, contact_contracts, digest, read_route
+from tests.material_contract_history import (
+    HERE,
+    ROOT,
+    SOURCE,
+    contact_contracts,
+    digest,
+    intermediate_route,
+    read_route,
+)
 
 
 def sha(raw):
@@ -25,7 +33,7 @@ def stable(data):
 
 def test_source_and_profile_receipts_cover_the_same_host_transaction():
     data = read_route()
-    assert data["count"] == 1322 and data["raw_files"] == 112 and not data["native"] and not data["solver"]
+    assert data["count"] == 1333 and data["raw_files"] == 112 and not data["native"] and not data["solver"]
     assert data["comparison_baseline"] == digest(HERE / "d62.json")
     prior = json.loads((HERE / "d62.json").read_bytes())
     assert prior["current"] == data["previous"] != data["current"] == digest(ROOT / data["source"])
@@ -89,7 +97,7 @@ def test_source_and_profile_receipts_cover_the_same_host_transaction():
         assert row["discovered"] == row["rejected"] == 9
 
 
-def test_d65_output_diff_only_removes_unrequested_dimensional_values(tmp_path):
+def test_material_output_diff_only_removes_unrequested_dimensional_values(tmp_path):
     pytest.importorskip("ansys.dyna.core")
     data = read_route()
     prior = json.loads((HERE / "d62.json").read_bytes())
@@ -123,12 +131,47 @@ def test_both_revisions_match_the_archived_git_content():
     if git("rev-parse", "--is-shallow-repository").strip() == b"true":
         pytest.skip("Historical routing captures require their Git objects")
     data = read_route()
+    intermediate = intermediate_route()
+    assert git("rev-parse", intermediate["head"] + "^{tree}").decode().strip() == intermediate["tree"]
     assert git("rev-parse", data["head"] + "^{tree}").decode().strip() == data["tree"]
-    for head, group in [(SOURCE, "prior_sources_lf"), (data["head"], "sources_lf")]:
-        request = "".join(f"{head}:{path}\n" for path in data[group]).encode()
+    for head, files in [(SOURCE, data["prior_sources_lf"]), (data["head"], data["sources_lf"]),
+                        (intermediate["head"], intermediate["sources_lf"])]:
+        request = "".join(f"{head}:{path}\n" for path in files).encode()
         stream = io.BytesIO(git("cat-file", "--batch", input=request))
-        for path, expected in data[group].items():
+        for path, expected in files.items():
             _, kind, size = stream.readline().split()
             assert kind == b"blob" and sha(stream.read(int(size)).replace(b"\r\n", b"\n")) == expected, path
             assert stream.read(1) == b"\n"
         assert stream.read() == b""
+
+
+def test_d65_to_d68_rebinds_nine_pins_without_changing_the_saved_cards():
+    old = intermediate_route()
+    active = read_route()
+    assert old["count"] == 1322 and old["raw_files"] == 112 and not old["native"] and not old["solver"]
+    assert old["comparison_baseline"] == active["comparison_baseline"]
+    assert old["prior_sources_lf"] == active["prior_sources_lf"]
+    assert old["sources_lf"].keys() == active["sources_lf"].keys()
+    assert {k for k, v in active["sources_lf"].items() if v != old["sources_lf"][k]} == {
+        "src/ls_prepost_mcp/domain/model/deck.py",
+        "src/ls_prepost_mcp/domain/model/operations.py",
+        "src/ls_prepost_mcp/domain/model/keyword_docs.py",
+    }
+    assert old["current"] == old["sources_lf"][old["source"]] != active["current"]
+    assert len(old["recipe_sources"]) == 25 and old["recipe_sources"].keys() == active["recipe_sources"].keys()
+    assert old["stale_rejections"] != active["intermediate_pin_rejections"] == active["stale_rejections"]
+    assert old["stale_driver_lf"] != active["intermediate_pin_driver"] != active["stale_driver_lf"]
+    assert len(old["comparison"]) == 4
+    ids = set()
+    for earlier, now in zip(old["comparison"], active["comparison"], strict=True):
+        assert all(earlier[k] == now[k] for k in ("task", "profile", "archive", "original_report", "units"))
+        assert earlier["active_report"] != now["active_report"]
+        for a, b in zip(earlier["jobs"], now["jobs"], strict=True):
+            assert all(a[k] == b[k] for k in ("compared", "input", "output", "edits", "calls", "status"))
+            ids.update((a["job"], b["job"]))
+            if "reference" in a:
+                assert a["reference"].split("@")[0] == b["reference"].split("@")[0]
+                assert a["reference"] == a["transition"]["current"] != b["reference"]
+                assert a["transition"]["current_sources"] == stable(old["recipe_sources"])
+                assert a["transition"]["previous"] == b["transition"]["previous"]
+    assert len(ids) == 52

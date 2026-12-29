@@ -8,19 +8,30 @@ from ls_prepost_mcp import model_recipes
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "docs/decisions/evidence/p02-p03-material-routing"
 SOURCE = "426616d8770b2c9db0ccd2f9e13104891230b436"
-CURRENT = "bbd99685d45173795822b1aff599f5c12858c045"
+INTERMEDIATE = "bbd99685d45173795822b1aff599f5c12858c045"
+CURRENT = "ee5d35c810e1eec60c47a9795940f082dfe33741"
 
 
 def digest(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def read_route():
+def intermediate_route():
     path = HERE / "d65.json"
     assert digest(path) == "83176073bf925278c329d92406a4ea70b1835d803fe099e305401a5ad02a5dac"
     data = json.loads(path.read_bytes())
-    assert data["head"] == CURRENT
+    assert data["head"] == INTERMEDIATE
     assert data["snapshot"] == "aa815b9b3e6ef36ed2d0fc44779fd6686488d71b2b8cace1011f255a2a97de48"
+    return data
+
+
+def read_route():
+    path = HERE / "d68.json"
+    assert digest(path) == "039f8e42bb6816bf74887ce1bbf72a20f6df5370d83cab010b410f4a9acf42e0"
+    data = json.loads(path.read_bytes())
+    assert data["head"] == CURRENT
+    assert data["snapshot"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    assert data["intermediate_lf"] == digest(HERE / "d65.json")
     return data
 
 
