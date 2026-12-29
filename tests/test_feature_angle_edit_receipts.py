@@ -180,7 +180,7 @@ def test_set_inventory_change_replays_same_picks_and_preserves_all_previous_jobs
     assert modules.keys() == old.keys() and len(modules) == 18
     assert [k for k in old if old[k] != modules[k]] == fresh["changed_sources"] == [
         "src/ls_prepost_mcp/domain/model/operations.py"]
-    latest = json.loads((EV / "g03-contact-geometry-edit/observations.json").read_bytes())
+    latest = json.loads((EV / "g03-scope-edit/observations.json").read_bytes())
     for name in modules:
         assert lf(ROOT / name) == latest["modules_sha256_lf"][name]
     history = {uid for path in (PREVIOUS, IDENTITY, EDIT, old_file) for row in json.loads(path.read_bytes())["cases"]
@@ -511,10 +511,44 @@ def test_part_scoped_queries_and_edits_bind_fresh_selections_and_checked_modules
     live = current["modules_sha256_lf"]
     assert measured.keys() == live.keys()
     assert sorted(k for k in live if live[k] != measured[k]) == geometry["changed_sources"]
-    for name, token in live.items():
-        assert lf(ROOT / name) == token
     current_jobs = _check_edit_jobs(current, fresh, states, used | pid_jobs | geometry_jobs)
     assert len(past | old_jobs | prior_jobs | last_jobs | latest_jobs | pid_jobs | geometry_jobs | current_jobs) == 483
+
+    scoped = EV / "g03-scope-edit/observations.json"
+    assert lf(scoped) == "9eca976e14809f557c26d26a855849c0548fea3924b062ed5523d34b5926369b"
+    replay = json.loads(scoped.read_bytes())
+    assert replay["schema"] == 13 and replay["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert replay["source_before_after_equal"] and replay["source_file_count"] == 1333
+    assert replay["measured_source"] == dict(
+        current["measured_source"],
+        actual_git_head="ee5d35c810e1eec60c47a9795940f082dfe33741",
+        source_snapshot_sha256="ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1",
+    )
+    assert replay["previous_observations_sha256_lf"] == lf(updated)
+    assert replay["previous_report_sha256_lf"] == lf(updated.with_name("report.md"))
+    assert replay["report_sha256_lf"] == lf(scoped.with_name("report.md"))
+    for key in ("task", "native_executed", "solver_executed", "failed_probe", "job_count", "node_set", "shell_set",
+                "translate", "tolerance", "changed_coordinate_rows", "selection_manifest_sha256_lf"):
+        assert replay[key] == current[key]
+    checked = replay["modules_sha256_lf"]
+    assert checked.keys() == live.keys() and len(checked) == 18
+    assert sorted(k for k in live if live[k] != checked[k]) == replay["changed_sources"] == [
+        "src/ls_prepost_mcp/domain/model/operations.py",
+    ]
+    for name, token in checked.items():
+        assert lf(ROOT / name) == token
+    history = past | old_jobs | prior_jobs | last_jobs | latest_jobs | pid_jobs | geometry_jobs | current_jobs
+    # Reuse the same PID selections as the two previous editor checks. New edit jobs are mandatory.
+    for row, prior_row in zip(replay["cases"], current["cases"], strict=True):
+        assert row == dict(prior_row, runs=row["runs"])
+        for profile, run in row["runs"].items():
+            before = prior_row["runs"][profile]
+            assert run["selection_sha256"] == before["selection_sha256"]
+            assert run["selection_jobs"] == before["selection_jobs"]
+            if "jobs" in run:
+                assert run["prepared_sha256"] != before["prepared_sha256"]
+    added = _check_edit_jobs(replay, fresh, states, used | history)
+    assert len(history | added) == 523
 
 
 def _check_edit_jobs(latest, last, state, used_jobs):

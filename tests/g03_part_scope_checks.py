@@ -179,8 +179,30 @@ def check_pairs(kind):
     new, old = data["modules_sha256_lf"], prior["modules_sha256_lf"]
     assert new.keys() == old.keys()
     assert {k for k in old if old[k] != new[k]} == {SELECTORS}
-    for name, token in new.items():
+    checked = check_state_replay(data)[0]["modules_sha256_lf"] if kind == "states" else new
+    for name, token in checked.items():
         assert digest(ROOT / name) == token
     jobs = check_jobs(kind, prior, data)
     assert jobs.isdisjoint(prior_jobs)
     return data, jobs
+
+
+def check_state_replay(prior):
+    path = EV / "g03-scope-edit/states.json"
+    assert digest(path) == "fb9f5073bd3307d9ff4f040b325a7a77c51a25399d0df1a49c6b2babae5e638c"
+    data = json.loads(path.read_bytes())
+    assert data["schema"] == 7 and data["source_file_count"] == 1333
+    assert data["previous_sha256_lf"] == PID_SHA["states"]
+    assert data["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert data["measured_source"] == dict(
+        PID_SOURCE, actual_git_head="ee5d35c810e1eec60c47a9795940f082dfe33741",
+        source_snapshot_sha256="ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1",
+    )
+    assert data.keys() == prior.keys()
+    assert {k for k in data if data[k] != prior[k]} == {
+        "schema", "source_file_count", "previous_sha256_lf", "tree", "measured_source", "modules_sha256_lf", "cases",
+    }
+    new, old = data["modules_sha256_lf"], prior["modules_sha256_lf"]
+    assert new.keys() == old.keys()
+    assert {k for k in old if old[k] != new[k]} == {"src/ls_prepost_mcp/embedded.py"}
+    return data, check_jobs("states", prior, data)
