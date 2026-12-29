@@ -5,6 +5,8 @@ import json
 from itertools import product
 from pathlib import Path
 
+from tests.fringe_archive_evidence import assert_archive_module
+
 ROOT = Path(__file__).resolve().parents[1]
 PROOF = ROOT / "docs/decisions/evidence/q02-shell-layer/verified-window.json"
 VERSIONS = {f"4.{v}.0.1" for v in range(10, 14)}
@@ -66,7 +68,7 @@ def test_public_receipts_remain_bound_to_the_executed_files():
     assert latest["prior_sha256_lf"] == lf_sha(PROOF)
     assert latest["module_sha256_lf"].keys() == proof["module_sha256_lf"].keys()
     for name, sha in latest["module_sha256_lf"].items():
-        assert hashlib.sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == sha
+        assert_archive_module(ROOT / name, sha)
 
 
 def test_bolt_selector_by_tensor_each_build():

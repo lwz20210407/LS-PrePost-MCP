@@ -7,6 +7,8 @@ from collections import Counter
 from pathlib import Path
 from uuid import UUID
 
+from tests.fringe_archive_evidence import assert_archive_module
+
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT / "docs/decisions/evidence/q02-part-fields"
 ORIGINAL = DIRECTORY / "receipts.json"
@@ -31,14 +33,14 @@ def test_part_receipts_bind_both_channels_and_current_examples():
     assert len(RECEIPTS["module_sha256_lf"]) == 5
     assert set(CURRENT["module_sha256_lf"]) == set(RECEIPTS["module_sha256_lf"])
     for source, sha in CURRENT["module_sha256_lf"].items():
-        assert lf_sha(ROOT / source) == sha
+        assert_archive_module(ROOT / source, sha)
     for name, expected in {
         "diagnostics": "87f37c608886ec34dbbcd608fc5279bbe396be8016f615cb4c19f633afd5eb1c",
         "image": "8207c4e8c7a324bc40a29182a24de49b100da54a179d7d94dee671288c0425a6",
         "node_precision": "8d03a888fecb9356202c49362c1985e92202293c862703401e669681853ed967",
         "presentation": "eff5919cafebe0f58a72fbe9b303c716f54d1488f298275f55e5adbb98276473",
     }.items():
-        assert lf_sha(ROOT / "src/ls_prepost_mcp" / f"fringe_{name}.py") == expected
+        assert_archive_module(ROOT / "src/ls_prepost_mcp" / f"fringe_{name}.py", expected)
     assert len({UUID(r["job_id"]) for r in ROWS}) == len(ROWS) == 41
     assert {r["profile"] for r in ROWS} == {"compact", "full"}
     assert len({r["family_sha256"] for r in ROWS}) == 2
