@@ -137,7 +137,11 @@ def test_alias_argument_guard_preserves_all_real_force_samples_and_filters():
     assert before.keys() == after.keys()
     assert {name for name in before if before[name] != after[name]} == {"src/ls_prepost_mcp/server.py"}
     for name, expected in after.items():
-        assert digest(ROOT / name) == expected
+        if name == "src/ls_prepost_mcp/native/commands.py":
+            raw = subprocess.check_output(["git", "show", fresh["tree"] + ":" + name], cwd=ROOT)
+            assert hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest() == expected
+        else:
+            assert digest(ROOT / name) == expected
     assert fresh["matched_csv_files"] == 120
     ids = set()
     for name in ("observations.json", "host-d33.json", "host-d34.json", "host-d56.json", "host-d62.json"):
@@ -153,6 +157,47 @@ def test_alias_argument_guard_preserves_all_real_force_samples_and_filters():
     mapping = {(item["case"], profile): pair[1] for item in fresh["host"] for profile, pair in item["jobs"].items()}
     assert len(mapping) == len(fresh["formulas"]) == 10
     for prior, formula in zip(previous["formulas"], fresh["formulas"], strict=True):
+        assert formula["job_id"] == mapping.pop((formula["case"], formula["profile"]))
+        assert formula == dict(prior, job_id=formula["job_id"]) and formula["formula_count"] == 10
+    assert not mapping
+
+
+def test_native_command_change_preserves_the_two_profile_force_inputs_and_all_exports():
+    record = BASE / "host-d68.json"
+    assert digest(record) == "36834e04d4cd98b617826ef611e4ecee4b1a7c9b45bccc9f920600380307df8c"
+    latest = json.loads(record.read_bytes())
+    fresh = json.loads((BASE / "host-d62.json").read_bytes())
+    assert latest["actual_git_revision"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert latest["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert latest["source_snapshot_sha256"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    assert latest["source_count"] == 1333 and latest["fresh_native_execution"] is False
+    assert latest.keys() == fresh.keys()
+    assert {key for key in fresh if fresh[key] != latest[key]} == {
+        "actual_git_revision", "capture_driver_sha256", "formulas", "host", "refreshed_modules",
+        "review_driver_sha256", "source_count", "source_identity", "source_snapshot_sha256", "tree", "units_git_blobs",
+    }
+    assert latest["refreshed_modules"] == [*fresh["refreshed_modules"], "native/commands.py"]
+    assert set(latest["units_git_blobs"].values()) == set(fresh["units_git_blobs"].values())
+    before, after = fresh["source_identity"], latest["source_identity"]
+    assert before.keys() == after.keys()
+    assert {name for name in before if before[name] != after[name]} == {"src/ls_prepost_mcp/native/commands.py"}
+    for name, expected in after.items():
+        assert digest(ROOT / name) == expected
+    assert latest["matched_csv_files"] == 120
+    ids = set()
+    for name in ("observations.json", "host-d33.json", "host-d34.json", "host-d56.json", "host-d62.json", "host-d68.json"):
+        for row in json.loads((BASE / name).read_bytes())["host"]:
+            assert set(row["jobs"]) == {"full", "compact"}
+            for jobs in row["jobs"].values():
+                assert len(jobs) == 2 and ids.isdisjoint(jobs)
+                ids.update(jobs)
+    assert len(ids) == 120
+    for prior, row in zip(fresh["host"], latest["host"], strict=True):
+        assert row == dict(prior, jobs=row["jobs"]) and row["samples"] == 1500
+        assert len(row["filters"]) == 8 and set(row["xy_pair_sha256"]) == {"s", "ms"}
+    mapping = {(item["case"], profile): pair[1] for item in latest["host"] for profile, pair in item["jobs"].items()}
+    assert len(mapping) == len(latest["formulas"]) == 10
+    for prior, formula in zip(fresh["formulas"], latest["formulas"], strict=True):
         assert formula["job_id"] == mapping.pop((formula["case"], formula["profile"]))
         assert formula == dict(prior, job_id=formula["job_id"]) and formula["formula_count"] == 10
     assert not mapping
