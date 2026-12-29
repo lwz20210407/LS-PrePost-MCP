@@ -1,13 +1,20 @@
-"""Bind saved definitions, reopened model counts and the export to the D68 host receipts."""
+"""Bind saved definitions, reopened model counts and the export to two generations of host receipts."""
 import json
 import re
 from datetime import datetime
 
 import pytest
 
-from tests.material_contract_history import HERE, digest, read_route
+from tests.material_contract_history import HERE, digest, read_route, reference_route
 
-TARGET = HERE / "native-d68.json"
+CAPTURES = {
+    "d68": (read_route, 1333,
+            "870f7dcfae0e06921a8c77c254ca4a8076329efd9503bc9eebff18cd0d4783ca",
+            "3ee65ee7f7b55f7a5a5cc75d0c41417a57cbbc0f1a1b37e73d109c0ebb3b9280"),
+    "d69r": (reference_route, 1349,
+             "1735152e9a9d6f9f0731a34f683dc9c61f71dc09218fd37e8e0240ae0b63ad86",
+             "25bd963c6af4e56a3fce0b122a3c79448a31bc07100f2d17d9b8bc3ba45c604d"),
+}
 REFERENCE = {
     k: HERE.parent / (k + "-five-builds") / "evidence.json" for k in ("p02", "p03")
 }
@@ -15,25 +22,47 @@ BUILDS = {"413": "full", "414": "compact", "410": "full", "411": "compact", "412
 ACTIONS = {"p02": ["inspect_model"] * 4, "p03": ["inspect_model", "inspect_model", "export_keyword"]}
 
 
-def capture():
-    assert digest(TARGET) == "3ee65ee7f7b55f7a5a5cc75d0c41417a57cbbc0f1a1b37e73d109c0ebb3b9280"
-    return json.loads(TARGET.read_bytes())
+def capture(revision):
+    path = HERE / f"native-{revision}.json"
+    assert digest(path) == CAPTURES[revision][3]
+    return json.loads(path.read_bytes())
+
+
+def test_material_replays_use_independent_jobs():
+    prior, current = (capture(rev) for rev in ("d68", "d69r"))
+    seen = set()
+    for data in (prior, current):
+        jobs = {entry["job"] for host in data["host"].values() for entry in host["edits"]}
+        for reports in data["runs"].values():
+            for row in reports:
+                jobs.update(row["all_jobs"])
+        assert len(jobs) == 141 and seen.isdisjoint(jobs)
+        seen.update(jobs)
+    for task in ACTIONS:
+        for old, new in zip(prior["runs"][task], current["runs"][task], strict=True):
+            assert old["build"] == new["build"] and old["profile"] == new["profile"]
+            for a, b in zip(old["edits"], new["edits"], strict=True):
+                assert a["status"] == b["status"] and a["output"] == b["output"]
+            if task == "p03":
+                assert old["export_layout"] == new["export_layout"]
 
 
 def as_digest(value):
     assert re.fullmatch("[0-9a-f]{64}", value)
 
 
-def test_five_versions_replayed_after_the_same_material_edits():
-    data = capture()
-    route = read_route()
+@pytest.mark.parametrize("revision", list(CAPTURES))
+def test_five_versions_replayed_after_the_same_material_edits(revision):
+    data = capture(revision)
+    load, count, plan, _ = CAPTURES[revision]
+    route = load()
     assert data["head"] == route["head"] and data["tree"] == route["tree"]
-    assert data["snapshot"] == route["snapshot"] and data["source_count"] == route["count"] == 1333
+    assert data["snapshot"] == route["snapshot"] and data["source_count"] == route["count"] == count
     assert data["schema"] == 1 and data["status"] == "partial"
     assert data["acceptance_changed"] is data["dirty"] is data["graphics"] is data["solver_executed"] is False
     assert data["native_executed"] and data["nonoverlapping"] and data["engine_status"] == "unverified"
     assert data["verification_scope"] == "definition_readback"
-    assert data["plan"] == "870f7dcfae0e06921a8c77c254ca4a8076329efd9503bc9eebff18cd0d4783ca"
+    assert data["plan"] == plan
     assert set(data["guard"]) == {"dispatch.py", "gates.py", "guard34.py"}
     for identifier in [*data["guard"].values(), data["reviewer"]]:
         as_digest(identifier)
@@ -88,8 +117,9 @@ def test_five_versions_replayed_after_the_same_material_edits():
 
 @pytest.mark.parametrize("task", list(ACTIONS))
 @pytest.mark.parametrize("build", list(BUILDS))
-def test_reopened_definitions_match_the_saved_host_inputs(task, build):
-    data = capture()
+@pytest.mark.parametrize("revision", list(CAPTURES))
+def test_reopened_definitions_match_the_saved_host_inputs(task, build, revision):
+    data = capture(revision)
     row, = [r for r in data["runs"][task] if r["build"] == build]
     archive = json.loads(REFERENCE[task].read_bytes())
     baseline, = [r for r in archive["runs"] if r["build"] == build]
