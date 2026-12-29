@@ -1,0 +1,701 @@
+{
+  "schema": 3,
+  "removed_view_lines": [
+    3,
+    4
+  ],
+  "unverified_lines": [
+    10
+  ],
+  "failed_start": {
+    "head": "c7e5663c553718f81328e42108cf388ac7cf07bf",
+    "source_snapshot_sha256": "82ac3fe02007a027ca8170915a4d91764c22061d2d87b148f4a9a1cc0cb42067",
+    "version": "4.13.0.1",
+    "transport": "win32",
+    "returncode": 1,
+    "profile_unchanged": true,
+    "raw": {
+      "count": 128,
+      "manifest_sha256": "66c80d2e9561725911a474d417192ae472cf79952b5be7cd4055297774b1a84f"
+    },
+    "producer_sha256": "affe0b5ecc6d5c513e87494b630c04c9459c14b6d83878ab08d7d3ff15490305",
+    "native_log_sha256": "8b6fb0badea104d20a2d116810d04775fe2a7d38f555bc013ed4401fef658d79",
+    "status_at_exit": "starting",
+    "typed_error": "Error executing tool start_gui_session: Expecting value: line 1 column 1 (char 0)",
+    "isolated": "windows_job",
+    "opened_model": false,
+    "raw_capture": false,
+    "requests": 0,
+    "batch_jobs": 0,
+    "session_id": "44164d505c4a4f7cb15b0efc79d2a53c",
+    "final_identity_matches": true,
+    "marker_sha256": "ee63e250b8617435271fc844c4b4d06bdf7f2ea165e65975e7fd9dd9bc5d94b7",
+    "session_sha256": "e51467adbf7f3b2868d6f99d6ceb49bd9db1088e4700110f16d1694fe539038a",
+    "embedded_bootstrap_sha256": "035f1cf5284a77e57d6a16fd7e891faa2ba5b03ccd2ea881613811288a66dd51",
+    "product": "src/ls_prepost_mcp/sessions.py",
+    "product_lf_sha256": "3efa073e68a257564272e73f7686794dccaa9085d073edff99eadbdee3d4e0c3",
+    "interpretation": "Consistent with a partially published readiness marker; no byte snapshot at the failing read."
+  },
+  "head": "bbd99685d45173795822b1aff599f5c12858c045",
+  "tree": "831c8de3da4a678325062935efb799940c51b032",
+  "snapshot": "aa815b9b3e6ef36ed2d0fc44779fd6686488d71b2b8cace1011f255a2a97de48",
+  "sources": {
+    "src/ls_prepost_mcp/workflows.py": "d071ced0c3a3cde891c1c031f5d6bdb5a57bb9a5056e171d9e1ab884c7c131e8",
+    "src/ls_prepost_mcp/sessions.py": "03051d1097a07393307904a9e85f824e582eb59f2081cd2021da0256a797b91a",
+    "src/ls_prepost_mcp/windows_transport.py": "477d9bf3f869ceb9590fdace0d9e71d755d7512451c5fb3061dc684390d004d7",
+    "src/ls_prepost_mcp/automation/recorded_recipes.py": "9717863c0ab4dc4b6be0be9a2449d92558e21a8e915f1c9d3351cb2c5e78ee9e",
+    "src/ls_prepost_mcp/automation/recipes.py": "12cf42f82ce429b3af93316b603b00b95686cedc3d1f074bf360b58919ad5bd2",
+    "src/ls_prepost_mcp/core/script_parameters.py": "3cb4a172552eb983c7fce26012d0a4840501ff97606346cde81e3a3758361639",
+    "src/ls_prepost_mcp/programs.py": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f",
+    "src/ls_prepost_mcp/script_tools.py": "295e22cf0bdc3f47d03e738f6b60d199a7576ba8da62926488dd98d208b7fabe",
+    "src/ls_prepost_mcp/server.py": "71b954884d081c281fb98918f8a2adc58fc9a03683847bfda621fbf0012cd640",
+    "src/ls_prepost_mcp/compact_server.py": "8b1bf2051503d21e1d2c0a8511b3f20a5631a0386db83efab93f2fbe17df73ee",
+    "src/ls_prepost_mcp/engine/environment.py": "f87140ba36302e52f6aff1f60f009a9f5f0a20f4e483c26e2af07773d0584611",
+    "src/ls_prepost_mcp/engine/desktop.py": "639460ce2f3b69ef370556a79255f7b808b9e0a7e0fb53f76bd3a78268fb4375",
+    "src/ls_prepost_mcp/engine/processes.py": "5bf97cb28f5e52f69bb46d52f38aa8a7469eaa3ad244e925f76f44a69dee866a",
+    "src/ls_prepost_mcp/fringe_image.py": "8207c4e8c7a324bc40a29182a24de49b100da54a179d7d94dee671288c0425a6",
+    "src/ls_prepost_mcp/view_state.py": "674c2931f9264c18b8d451004b3ac96b708c55a7cda29a9ffdc0f4e462b51ac7"
+  },
+  "producer": "f4e04eac0f8bdc2f4f20a92129274df467d9dab5fea580daf6349f4f0a9f6ef4",
+  "full_capture_files": 554,
+  "full_capture_inventory": "2f184e77346367ec13858ceb8778903f69745a025f55fc34520cccf164125263",
+  "source": {
+    "source": "https://github.com/9AE52/editOpeniGame/tree/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit",
+    "files": 103,
+    "d3plot_sha256": "4a714925610f4d8dc1e5edbdabec646aa060614d3de1980f72af19916299a4eb",
+    "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b"
+  },
+  "exe": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+  "version": "4.13.0.1",
+  "capture": {
+    "entry": "full",
+    "source": "7d318f41d54518f7ac213d44be94e41b7974fc305a9a1dbcb46365ef8b91d247",
+    "bytes": 179,
+    "lines": [
+      {
+        "index": 1,
+        "command": "background 1 1 1",
+        "through_byte": 18,
+        "sha256": "e6a23ae23f182850d75e3af94f73ff7347fb773ec1ce31819798859bc6e1fcca",
+        "control_id": 30827
+      },
+      {
+        "index": 2,
+        "command": "state 52",
+        "through_byte": 28,
+        "sha256": "78a14aabc0ff5269951ccd76ff94ac8fcba21cee8a1f1758c32e87220a615105",
+        "control_id": 30827
+      },
+      {
+        "index": 3,
+        "command": "top",
+        "through_byte": 33,
+        "sha256": "05e0ba772d947ad02324324e38f7da5d6aa9ace0c78ad0ac43903c87db40cb4b",
+        "control_id": 30827
+      },
+      {
+        "index": 4,
+        "command": "front",
+        "through_byte": 40,
+        "sha256": "71aa6a6e1fc8588b513b93cc11b441cabe80179689da2db2928bc6a51d4f443e",
+        "control_id": 30827
+      },
+      {
+        "index": 5,
+        "command": "isometric x",
+        "through_byte": 53,
+        "sha256": "bbf836dc5a1637aed0d1817c79694b2d032c64c1ddb4cdad8cb91aec89c521a2",
+        "control_id": 30827
+      },
+      {
+        "index": 6,
+        "command": "rotang 22",
+        "through_byte": 64,
+        "sha256": "4bd8b68a9404c6f336c94d6cdc6f1a82759594c2992b2e7dceeafd63177f5cce",
+        "control_id": 30827
+      },
+      {
+        "index": 7,
+        "command": "rz",
+        "through_byte": 68,
+        "sha256": "d01160ce9ee3410d32ea939e6757e4cf51071a15c2b60d603c2381d933c1d919",
+        "control_id": 30827
+      },
+      {
+        "index": 8,
+        "command": "ac",
+        "through_byte": 72,
+        "sha256": "871825b5cc31cc4ceceeff473b2c2a3217ca4fde38537efbdface75a480d8300",
+        "control_id": 30827
+      },
+      {
+        "index": 9,
+        "command": "fringe 1",
+        "through_byte": 82,
+        "sha256": "43d4e977c602d257627e45347032c19d5839b57357bb4a0ff770a764c1bad38f",
+        "control_id": 30827
+      },
+      {
+        "index": 10,
+        "command": "range avgfrng none",
+        "through_byte": 102,
+        "sha256": "ae8e8c3608a9b685e228f226b13af661e6cba65d01c3684b00dd86705f0e8374",
+        "control_id": 30827
+      },
+      {
+        "index": 11,
+        "command": "showlegend 1",
+        "through_byte": 116,
+        "sha256": "f18224d5677665b922bb930fa5b97205587024325e4ab1072ec7547a40a888c7",
+        "control_id": 30827
+      },
+      {
+        "index": 12,
+        "command": "timestamp 1",
+        "through_byte": 129,
+        "sha256": "484e3d2ffe5996caa31cb6ec6f5c23eb2646cf8bfeed65bb8a5f025dfe9294aa",
+        "control_id": 30827
+      },
+      {
+        "index": 13,
+        "command": "print png \"a07bolt.png\" opaque enlisted \"OGL1x1\"",
+        "through_byte": 179,
+        "sha256": "7d318f41d54518f7ac213d44be94e41b7974fc305a9a1dbcb46365ef8b91d247",
+        "control_id": 30827
+      }
+    ],
+    "start_offset": 917,
+    "mode": "append",
+    "managed_steps": 0,
+    "transport": "win32",
+    "isolated": "windows_job",
+    "desktop": "d45dffe935843f1a8df19abcfe6171e265f9ceaab04230fa8d15211196024a93",
+    "session": "bf70a521225b42648649aec667c6af12",
+    "gui_image": {
+      "image": {
+        "quantity": "stress_x",
+        "time": "2.54984",
+        "time_digits": 6,
+        "min": "-0.115086",
+        "min_id": 100402,
+        "max": "0.174158",
+        "max_id": 200540,
+        "region_pixels": 64798,
+        "ticks": [
+          "1.742e-01",
+          "1.452e-01",
+          "1.163e-01",
+          "8.738e-02",
+          "5.846e-02",
+          "2.954e-02",
+          "6.117e-04",
+          "-2.831e-02",
+          "-5.724e-02",
+          "-8.616e-02",
+          "-1.151e-01"
+        ]
+      },
+      "labels": {
+        "status": "named",
+        "source": "Bolted Connection Type b",
+        "observed": "Bolted Connection Type b"
+      },
+      "errors": [],
+      "expected": {
+        "time": 2.5498363971710205,
+        "quantity": "stress_x",
+        "available": 1432,
+        "unavailable_beams": 70,
+        "low": -0.11508557200431824,
+        "high": 0.17415760457515717,
+        "low_id": 100402,
+        "high_id": 200540,
+        "detail": {
+          "solid": {
+            "count": 784,
+            "minimum": -0.11508557200431824,
+            "maximum": 0.11780457198619843,
+            "low_id": 100402,
+            "high_id": 100745,
+            "sha256": "16339be10f7c71a9f81934579d307bf8aff9b52465a10d27e81aff6373bb1de4"
+          },
+          "shell": {
+            "count": 648,
+            "minimum": -0.07886708527803421,
+            "maximum": 0.17415760457515717,
+            "low_id": 200346,
+            "high_id": 200540,
+            "sha256": "bd052e416801af20858dba82b894133cd92d487abcf4874497dbde59c7b3814f"
+          }
+        }
+      },
+      "image_sha256": "aed98f0500b36eb9403750c337e7607eb29b33dfc4423533468c609380e107a5",
+      "gui_overlay_sha256": [
+        "e015cbddb5ba4e0e096b5404ef7e651d56a8295f2ac9c9b5be5860f28368313c",
+        "0832bacb7de1aa1c9783e21d9bc3348268fd9b9791eb791bfd4f61e97251adb0"
+      ]
+    },
+    "closed": "closed",
+    "after_alive": false,
+    "report": "d21dd515f3c7fbb06ad853a4e2288e779f5c1c80b0a49d33c2ae35091fa9c5a2",
+    "profile_unchanged": true
+  },
+  "conversions": {
+    "full": {
+      "job": "2bef731a6cab4281afa75b3ead66086c",
+      "files": {
+        "source.cfile": "7d318f41d54518f7ac213d44be94e41b7974fc305a9a1dbcb46365ef8b91d247",
+        "template.cfile": "3cb5a6f3f64ab253cf7e73e69bb77555f8d90917ff5edb92f8e59e3f0d873296",
+        "recipe.yaml": "b1814cc6aef3c048c4e55c831cae60773d8e92b4a5f6dffafe5a5c630a3bbe60",
+        "audit.json": "082839d4d77c5a366a0268e4d2010754410d303f19e43eaef7a347c70c25adb8",
+        "test_recording_l2.py": "00b8612ba9140a7d33d43e94a977a1863dfaf789ac919a5b6367e71a7811ca7a"
+      },
+      "review": "4036fe3e748b85a2f5f3a1f92c1984b18eb13324dcd6c52f1eb3f5b0f4357409"
+    },
+    "compact": {
+      "job": "32bac7f35bb6444a902a3f35e1750210",
+      "files": {
+        "source.cfile": "7d318f41d54518f7ac213d44be94e41b7974fc305a9a1dbcb46365ef8b91d247",
+        "template.cfile": "3cb5a6f3f64ab253cf7e73e69bb77555f8d90917ff5edb92f8e59e3f0d873296",
+        "recipe.yaml": "04f3e0efcfe45028bc7921932e72b1fdfd930826ebbfdc1192060f2213323a13",
+        "audit.json": "7501858be3aea0aa5bf6a568155d3e026d20471f66a75af25b1a6e69de215b3c",
+        "test_recording_l2.py": "00b8612ba9140a7d33d43e94a977a1863dfaf789ac919a5b6367e71a7811ca7a"
+      },
+      "review": "57d3d890fc29289acc4d3d12c88beace08edffb384114ad94ca1392adeb72d34"
+    }
+  },
+  "bindings": [
+    {
+      "line": 2,
+      "field": "state",
+      "name": "state"
+    },
+    {
+      "line": 9,
+      "field": "fringe",
+      "name": "fringe"
+    }
+  ],
+  "trials": [
+    {
+      "job": "80716c57d75048da9ede40f8756ebeb3",
+      "entry": "compact.run_recipe",
+      "echo": [
+        "state 52",
+        "fringe 1",
+        "print png \"a07bolt.png\" opaque enlisted \"OGL1x1\""
+      ],
+      "contract": "846efd9fc3c263d1289bf5edecf23588d215f4fcdf656a7b1275bd5f24c90a96",
+      "program_sha256": "1731285859118928255d19330c23b0e94d3098559fe8315b7bb6b2266447470b",
+      "parameters": {
+        "state": 52,
+        "fringe": 1
+      },
+      "counts": {
+        "nodes": 2126,
+        "elements": 1502,
+        "states": 102
+      },
+      "image": {
+        "image_sha256": "3eda33866c28b650db0a5b7ec04012e03725fe7ab11889d439fad062cca52d7e",
+        "image": {
+          "quantity": "stress_x",
+          "time_digits": 6,
+          "ticks": [
+            "1.742e-01",
+            "1.452e-01",
+            "1.163e-01",
+            "8.738e-02",
+            "5.846e-02",
+            "2.954e-02",
+            "6.117e-04",
+            "-2.831e-02",
+            "-5.724e-02",
+            "-8.616e-02",
+            "-1.151e-01"
+          ],
+          "region_pixels": 831048,
+          "time": "2.54984",
+          "min": "-0.115086",
+          "min_id": 100402,
+          "max": "0.174158",
+          "max_id": 200540
+        },
+        "labels": {
+          "status": "named",
+          "source": "Bolted Connection Type b",
+          "observed": "Bolted Connection Type b"
+        },
+        "expected": {
+          "time": 2.5498363971710205,
+          "quantity": "stress_x",
+          "available": 1432,
+          "unavailable_beams": 70,
+          "low": -0.11508557200431824,
+          "high": 0.17415760457515717,
+          "low_id": 100402,
+          "high_id": 200540,
+          "detail": {
+            "solid": {
+              "count": 784,
+              "low_id": 100402,
+              "high_id": 100745,
+              "minimum": -0.11508557200431824,
+              "maximum": 0.11780457198619843,
+              "sha256": "16339be10f7c71a9f81934579d307bf8aff9b52465a10d27e81aff6373bb1de4"
+            },
+            "shell": {
+              "count": 648,
+              "low_id": 200346,
+              "high_id": 200540,
+              "minimum": -0.07886708527803421,
+              "maximum": 0.17415760457515717,
+              "sha256": "bd052e416801af20858dba82b894133cd92d487abcf4874497dbde59c7b3814f"
+            }
+          }
+        },
+        "errors": []
+      },
+      "native_log": "e77c043001c9814e10b44adb2457aa67bcb70cf14042adcd74164ca58703a7b7",
+      "receipt": "37184943163e76c75d7fb36f13fab97c0b43cb6f4eaed3377cf615456d88a0f9",
+      "started_at": "2026-12-29T02:12:02.452315+00:00",
+      "finished_at": "2026-12-29T02:12:05.057541+00:00",
+      "exit": 0,
+      "status": "succeeded",
+      "isolation": "windows_job",
+      "graphics": false,
+      "launch_mode": "c"
+    },
+    {
+      "job": "04712fae13da45938501c464a35d196f",
+      "entry": "generated_pytest",
+      "echo": [
+        "state 93",
+        "fringe 2",
+        "print png \"a07bolt.png\" opaque enlisted \"OGL1x1\""
+      ],
+      "contract": "e9a00b05a8ac0a7f77b44cbdfff829f5500951a6bbec81fddf92bdac498458ae",
+      "program_sha256": "2ebe785f29ecdf2efe5a4bd7860ca00e282d669e5f443efde55aec9307db67c1",
+      "parameters": {
+        "state": 93,
+        "fringe": 2
+      },
+      "counts": {
+        "nodes": 2126,
+        "elements": 1502,
+        "states": 102
+      },
+      "image": {
+        "image_sha256": "e9b711e1d0bd610025d70209d7260dc9477547cd33b5704b16a246944b113a10",
+        "image": {
+          "quantity": "stress_y",
+          "time_digits": 6,
+          "ticks": [
+            "1.652e-01",
+            "1.297e-01",
+            "9.425e-02",
+            "5.878e-02",
+            "2.330e-02",
+            "-1.217e-02",
+            "-4.765e-02",
+            "-8.312e-02",
+            "-1.186e-01",
+            "-1.541e-01",
+            "-1.895e-01"
+          ],
+          "region_pixels": 904247,
+          "time": "4.59987",
+          "min": "-0.189541",
+          "min_id": 100534,
+          "max": "0.165199",
+          "max_id": 1200018
+        },
+        "labels": {
+          "status": "named",
+          "source": "Bolted Connection Type b",
+          "observed": "Bolted Connection Type b"
+        },
+        "expected": {
+          "time": 4.599873065948486,
+          "quantity": "stress_y",
+          "available": 1432,
+          "unavailable_beams": 70,
+          "low": -0.18954089283943176,
+          "high": 0.16519850492477417,
+          "low_id": 100534,
+          "high_id": 1200018,
+          "detail": {
+            "solid": {
+              "count": 784,
+              "low_id": 100534,
+              "high_id": 100407,
+              "minimum": -0.18954089283943176,
+              "maximum": 0.1117609366774559,
+              "sha256": "97339de62fe856c669c7181f63d3e65c895b4d7f1c95f375977e311a9d6edc09"
+            },
+            "shell": {
+              "count": 648,
+              "low_id": 1200000,
+              "high_id": 1200018,
+              "minimum": -0.030035393312573433,
+              "maximum": 0.16519850492477417,
+              "sha256": "d23a8190953c4c930037e0de38c1c8e494a1bca9e8c8b6f4dafccae60f4ab984"
+            }
+          }
+        },
+        "errors": []
+      },
+      "native_log": "5017b42e2fbdd7882e0c12e56eaba0041488aa78de0ac768e86b8440784bdb99",
+      "receipt": "d9e2efcb32942ea5200d4d8cfb65af60253065235fd87fb32785bd1e5b15df01",
+      "started_at": "2026-12-29T02:12:09.412122+00:00",
+      "finished_at": "2026-12-29T02:12:14.809622+00:00",
+      "exit": 0,
+      "status": "succeeded",
+      "isolation": "windows_job",
+      "graphics": false,
+      "launch_mode": "c"
+    }
+  ],
+  "pytest_log": "883281f8ccd03c79aae18b42eb65c7e00b0b3dcfa90d37aeb5ca761be738d771",
+  "template": "3cb5a6f3f64ab253cf7e73e69bb77555f8d90917ff5edb92f8e59e3f0d873296",
+  "probes": {
+    "occluded": "7753be6d75f0e9723c439e85d3a1adab5f77d577563d8c6ecc0e747f2a313852",
+    "reference": "0fc266551e565d3427e5e93d88757fcca1b076accc5edf125c448ac183cc6bb1",
+    "layer": [
+      false,
+      true,
+      true
+    ],
+    "image": {
+      "quantity": "stress_x",
+      "time_digits": 6,
+      "ticks": [
+        "3.423e-01",
+        "2.870e-01",
+        "2.317e-01",
+        "1.764e-01",
+        "1.212e-01",
+        "6.589e-02",
+        "1.061e-02",
+        "-4.467e-02",
+        "-9.995e-02",
+        "-1.552e-01",
+        "-2.105e-01"
+      ],
+      "region_pixels": 1951906,
+      "time": "5.00007",
+      "min": "-0.210507",
+      "min_id": 200009,
+      "max": "0.342287",
+      "max_id": 200018
+    }
+  },
+  "first_failure": {
+    "inventory_sha256": "efe28021acad1544c6a05fd0c8fa6470d95c242495dbc151c89682153b450250",
+    "producer": "489c4a7692c437c49d52840a38d1d7fc644cd83219483da93911a1fd2a7574da",
+    "capture": "504b11a6d30c92d9232f11a23812c378e492a54d9f0391cb3f0c0bb9aa70fb92",
+    "bytes": 45,
+    "lines": 4,
+    "unconfirmed": "zoom 0.82",
+    "reported_at_index": 5,
+    "exit": 1,
+    "job_count": 0,
+    "png_count": 0,
+    "closed": true,
+    "guard_unchanged": true
+  },
+  "different_pixels": 1202609,
+  "gui_vs_first": "same_title_field_time_signed_extrema_and_11_ticks",
+  "failed_fit": {
+    "exit": 1,
+    "capture": "b1c9f9f0bbf522412d7cd70097ba13013e844bf5bde0fbea224df2e3422eeed7",
+    "runner": "7daec29674f76f7253a6378cb61361ed2b388482702f5025a07d72fc677dcbae",
+    "verified_job_count": 2,
+    "gui_not_headless": true,
+    "rejection": "legend_occluded",
+    "inventory_sha256": "e4bdc8a1caa2cfbadbf9a0c584d2e77011c9390318051020b6f4e1ef6c59d7af",
+    "batch": [
+      {
+        "job": "55d1846ad77545a1abc816fd4af4ee40",
+        "image": "ad88fa7b55b3b40507b92df6318a0a4ec2b8a64b275ee1792079c0a786d95e9a",
+        "program": "b1c9f9f0bbf522412d7cd70097ba13013e844bf5bde0fbea224df2e3422eeed7",
+        "observed": [
+          "Time=2.54984",
+          "min=-0.115086,atelem#100402",
+          "max=0.174158,atelem#200540"
+        ],
+        "occlusion_pixels": [
+          2191,
+          2191,
+          2191,
+          2114,
+          2145,
+          2151,
+          2119,
+          2133,
+          2136,
+          2114,
+          2201
+        ],
+        "receipt": "62d10f6be05db432e294211c22ca87f41a25a4e30855fc8bce18ca68fa910591"
+      },
+      {
+        "job": "bb5b5002ddfd4c81922a583ea0a2f4f3",
+        "image": "702cf0f92869b2d08f4defb58fba01a81990b54712181a4971f55126dbe89fe6",
+        "program": "a7bb65b9a65f578cb879db05fa50a296e23cff8d79e92e93c3b96efb40139261",
+        "observed": [
+          "Time=4.59987",
+          "min=-0.189541,atelem#100534",
+          "max=0.165199,atelem#1200018"
+        ],
+        "occlusion_pixels": [
+          1164,
+          1159,
+          1158,
+          1160,
+          1158,
+          1139,
+          1146,
+          1158,
+          1167,
+          1168,
+          1165
+        ],
+        "receipt": "625ff0785e974429e9cc85aea67ebb50695bff46a6eaf8be6cd649abcae2bb6b"
+      }
+    ],
+    "gui_calibration": {
+      "image": {
+        "time": "2.54984",
+        "time_digits": 6,
+        "quantity": "stress_x",
+        "min_id": 100402,
+        "max_id": 200540,
+        "min": "-0.115086",
+        "max": "0.174158",
+        "region_pixels": 175049,
+        "ticks": [
+          "1.742e-01",
+          "1.452e-01",
+          "1.163e-01",
+          "8.738e-02",
+          "5.846e-02",
+          "2.954e-02",
+          "6.117e-04",
+          "-2.831e-02",
+          "-5.724e-02",
+          "-8.616e-02",
+          "-1.151e-01"
+        ]
+      },
+      "expected": {
+        "time": 2.5498363971710205,
+        "quantity": "stress_x",
+        "available": 1432,
+        "unavailable_beams": 70,
+        "low": -0.11508557200431824,
+        "high": 0.17415760457515717,
+        "low_id": 100402,
+        "high_id": 200540,
+        "detail": {
+          "solid": {
+            "count": 784,
+            "low_id": 100402,
+            "high_id": 100745,
+            "minimum": -0.11508557200431824,
+            "maximum": 0.11780457198619843,
+            "sha256": "16339be10f7c71a9f81934579d307bf8aff9b52465a10d27e81aff6373bb1de4"
+          },
+          "shell": {
+            "count": 648,
+            "low_id": 200346,
+            "high_id": 200540,
+            "minimum": -0.07886708527803421,
+            "maximum": 0.17415760457515717,
+            "sha256": "bd052e416801af20858dba82b894133cd92d487abcf4874497dbde59c7b3814f"
+          }
+        }
+      },
+      "image_sha256": "fe3fb849dece0d52958739a5dd69ad294f91a62a88ce7db55c29979411ccd68d",
+      "labels": {
+        "status": "named",
+        "source": "Bolted Connection Type b",
+        "observed": "Bolted Connection Type b"
+      },
+      "errors": [],
+      "gui_overlay_sha256": [
+        "e015cbddb5ba4e0e096b5404ef7e651d56a8295f2ac9c9b5be5860f28368313c",
+        "0832bacb7de1aa1c9783e21d9bc3348268fd9b9791eb791bfd4f61e97251adb0"
+      ]
+    }
+  },
+  "failed_front": {
+    "exit": 1,
+    "runner": "0e01eb99342ab3baba4cc178b9fdf0e4e605a74c0c7d3154a4fbb8f51ca3ad83",
+    "inventory_sha256": "9de028546afc9a1ad578e05bed6ec8917953677930dba1773262d587a04bd923",
+    "gui": "2e012ae7566ec0b9b74b25f75450df2ba15abddbfc6d234f0aa907e343c4c9ed",
+    "capture": "5a695e16332502869903df4be991954ef1d4fb13141fca6e708499504df9fc26",
+    "rejection": "title_background_overlap",
+    "batch": [
+      {
+        "job": "838ec980b6544395a4e872bd042aabff",
+        "image": "cc353b0702b75d7074a6ce811269d9be77b7119ab534027f6ce674c783661273",
+        "program": "5a695e16332502869903df4be991954ef1d4fb13141fca6e708499504df9fc26",
+        "receipt": "4ad49e4a5a54572da3e3a03b4fd12cbf3d530ae8c5e492e1124b830a083bfb98",
+        "title_margin_nonwhite_pixels": 409,
+        "clear_tick_boxes": 11
+      },
+      {
+        "job": "a221ce58774e427881a854e8eea00cb6",
+        "image": "408d828c1c650755ed863645c07b12af3a074e7a2786e80d8cb848006daf2dcc",
+        "program": "10e75ee6c5b283489e51af92ebdc6d595c5972c2f12d14e75f4909bc99f2221a",
+        "receipt": "c6a0aec15a02486d6cdc21555db670748f23d49446c020e92f543aa63df9b8e1",
+        "title_margin_nonwhite_pixels": 200,
+        "clear_tick_boxes": 11
+      }
+    ]
+  },
+  "failed_top": {
+    "exit": 1,
+    "runner": "ca396727888963456708215fdaf483d27b694c04c1968db5b1a25eaf2548c75f",
+    "inventory_sha256": "4cf43408dc9259b560974b933eeadc3207bb0571514190e92690498c56a7c490",
+    "gui": "391b8e1771ae5b76e3ae875cbc1183acefa690153c0078e9877040b0c1a96d9c",
+    "capture": "61b84fcad68a36870cf5dc5acf958ac8cd252f48bc63e64aca6d1b659ce1fa5b",
+    "rejection": "sparse_central_fringe",
+    "batch": [
+      {
+        "job": "119ee188c4ef4f16aefb4c7d93a8466b",
+        "image": "a3ae0dd564c6ccfd95a613c008ced15d1bd96aa5f3c70602309396892ec4b5bd",
+        "program": "61b84fcad68a36870cf5dc5acf958ac8cd252f48bc63e64aca6d1b659ce1fa5b",
+        "receipt": "4efeddb8074602f1cd5208c51ef85ec994b8aa9ff387add4f21865637a0ee337",
+        "region_pixels": 4534,
+        "passes_region": false
+      },
+      {
+        "job": "70d28c3a4066423e90cb91e28fe2ab0d",
+        "image": "f24547f0c1291cf75a7d204333f2eddc7270d4b0531e7c836102442feda5bda5",
+        "program": "892cb34bc8982b0935f994762adc1d6c243fdde388cef4d4972862ac0da94f05",
+        "receipt": "3fb88dafc267545090fcc4f4a597d5fb5c6d4f958eb8a77cc459d75f72e6485e",
+        "region_pixels": 41391,
+        "passes_region": true
+      }
+    ]
+  },
+  "desktop_failure": {
+    "exit": 1,
+    "inventory_sha256": "e9782948c8dfc917fa4e369a5c1319438bca30542a85a0e26db958775257d6ed",
+    "lines": 2,
+    "mechanism": "windows_job",
+    "job_count": 0,
+    "capture": "78a14aabc0ff5269951ccd76ff94ac8fcba21cee8a1f1758c32e87220a615105",
+    "rejection": "interactive_desktop_unavailable",
+    "close_request_failed": true,
+    "stable_sources": true
+  },
+  "caption_masks": {
+    "stress_x": "3009ab9e12137508f2631652271a04b75cafd16840ac49d35b4185d92566d172",
+    "stress_y": "05921946f50454d8aaede5d219dbf531b404489006ba9937124b5f725b8b4587"
+  },
+  "layer_mask": "910c49fcb735f6517a9843385f5098d8e0398f79ad3c49f2cc4ae5bb08580b28",
+  "independent_audit": "303f92f3259633cbc6397142766f7b8b302b506ee0df648c4ee0d2501ed37949"
+}

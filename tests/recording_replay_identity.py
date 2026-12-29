@@ -36,3 +36,30 @@ def compare_generation(result, original, *, recognized_views=()):
         assert files["test_recording_l2.py"] == CURRENT_KEYWORD_L2
         files["test_recording_l2.py"] = OLD_KEYWORD_L2
     assert files == original
+
+
+def verify_current_capture(run, raw):
+    assert run["schema"] == 3 and run["version"] == "4.13.0.1"
+    assert run["head"] == "bbd99685d45173795822b1aff599f5c12858c045"
+    assert run["tree"] == "831c8de3da4a678325062935efb799940c51b032"
+    assert run["snapshot"] == "aa815b9b3e6ef36ed2d0fc44779fd6686488d71b2b8cace1011f255a2a97de48"
+    assert run["exe"] == "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414"
+    capture = run["capture"]
+    assert capture["entry"] == "full" and capture["isolated"] == "windows_job"
+    assert capture["profile_unchanged"] and capture["transport"] == "win32"
+    assert capture["closed"] == "closed" and not capture["after_alive"]
+    assert capture["mode"] == "append" and capture["managed_steps"] == 0
+    assert capture["bytes"] == len(raw) and capture["source"] == digest(raw)
+    assert len({row["control_id"] for row in capture["lines"]}) == 1
+    prefix = b""
+    for i, (item, line) in enumerate(zip(capture["lines"], raw.splitlines(keepends=True), strict=True), 1):
+        prefix += line
+        assert item["command"] == line.decode().strip() and item["index"] == i
+        assert item["through_byte"] == len(prefix) and item["sha256"] == digest(prefix)
+
+
+def verify_current_artifacts(result, expected, generated_l2):
+    files = {Path(row["path"]).name: digest(Path(row["path"]).read_bytes()) for row in result["artifacts"]}
+    assert len(files) == len(result["artifacts"]) == 5
+    assert expected == files == {Path(row["path"]).name: row["sha256"] for row in result["artifacts"]}
+    assert files["test_recording_l2.py"] == generated_l2

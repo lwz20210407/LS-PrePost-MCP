@@ -10,7 +10,12 @@ from types import SimpleNamespace
 from uuid import UUID
 
 import pytest
-from recording_replay_identity import compare_generation
+from recording_replay_identity import (
+    CURRENT_D3PLOT_L2,
+    compare_generation,
+    verify_current_artifacts,
+    verify_current_capture,
+)
 
 from ls_prepost_mcp.automation.recipes import load_recipe, validate_parameters
 from ls_prepost_mcp.config import Settings
@@ -23,10 +28,13 @@ ARCHIVE = (FOLDER / "a07-gui-bolt/observations.json").read_bytes().replace(b"\r\
 RUN = json.loads(ARCHIVE)
 REPLAY = (FOLDER / "a07-bolt-replay/observations.json").read_bytes().replace(b"\r\n", b"\n")
 LATEST = json.loads(REPLAY)
-BOTH = pytest.mark.parametrize("observed_run", [RUN, LATEST], ids=["D24", "D34"])
+BOLT = (FOLDER / "a07-recording-review/bolt.json").read_bytes().replace(b"\r\n", b"\n")
+CURRENT = json.loads(BOLT)
+CAPTURES = pytest.mark.parametrize("observed_run", [RUN, LATEST, CURRENT], ids=["D24", "D34", "D65"])
 COUNTS = dict(nodes=2126, elements=1502, states=102)
 RAW = (b"background 1 1 1\r\nstate 52\r\nisometric x\r\nrotang 22\r\nrz\r\nac\r\nfringe 1\r\nrange avgfrng none\r\n"
        b'showlegend 1\r\ntimestamp 1\r\nprint png "a07bolt.png" opaque enlisted "OGL1x1"\r\n')
+NOISY = RAW.replace(b"isometric x", b"top\r\nfront\r\nisometric x")
 
 
 def sha(value):
@@ -88,7 +96,7 @@ def test_d34_starts_with_a_failed_session_and_keeps_five_earlier_counterexamples
     )}
 
 
-@BOTH
+@CAPTURES
 def test_product_hashes_belong_to_the_measured_revision(observed_run):
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT, timeout=25)
@@ -135,21 +143,27 @@ def test_preserve_missing_zoom_and_obscured_labels_as_failed_runs():
     assert len({entry["capture"] for entry in archives} | {sha(RAW)}) == 6
 
 
-@BOTH
+@CAPTURES
 @pytest.mark.parametrize("profile", ["full", "compact"])
 def test_exact_gui_recording_recreates_template_and_review_with_new_l2(observed_run, profile, tmp_path, monkeypatch):
     original = observed_run["conversions"][profile]
     fixed = UUID(hex=original["job"])
     monkeypatch.setattr("ls_prepost_mcp.jobs.uuid", SimpleNamespace(uuid4=lambda: fixed))
-    (tmp_path / "native.cfile").write_bytes(RAW)
+    (tmp_path / "native.cfile").write_bytes(NOISY if observed_run is CURRENT else RAW)
     result = Service(Settings(tmp_path)).record_to_recipe("native.cfile", file_type="d3plot", expected_counts=COUNTS)
     data = result["data"]
     assert not data["executed"] and data["replay_status"] == "unverified" and result["warnings"]
-    assert data["removed_view_lines"] == [] and data["unverified_lines"] == [8]
+    if observed_run is CURRENT:
+        assert data["removed_view_lines"] == [3, 4] and data["unverified_lines"] == [10]
+    else:
+        assert data["removed_view_lines"] == [] and data["unverified_lines"] == [8]
     assert data["parameters"] == {"state": 52, "fringe": 1} and data["bindings"] == observed_run["bindings"]
     assert data["outputs"] == [dict(name="a07bolt.png", kind="png")]
     assert data["review_sha256"] == original["review"]
-    compare_generation(result, original["files"], recognized_views=(1, 4, 5))
+    if observed_run is CURRENT:
+        verify_current_artifacts(result, original["files"], CURRENT_D3PLOT_L2)
+    else:
+        compare_generation(result, original["files"], recognized_views=(1, 4, 5))
     spec, template, _, _ = load_recipe(data["recipe"], review_sha256=original["review"])
     assert sha(template.encode()) == observed_run["template"]
     assert spec.input_kind == "d3plot" and spec.expected_counts == COUNTS and spec.requires_model
@@ -159,7 +173,7 @@ def test_exact_gui_recording_recreates_template_and_review_with_new_l2(observed_
         assert row["echo"] == [s for s in code.splitlines() if s.startswith(("state ", "fringe ", "print "))]
 
 
-@BOTH
+@CAPTURES
 def test_serial_batch_jobs_and_independently_calibrated_gui_overlay(observed_run):
     jobs = observed_run["trials"]
     assert [row["entry"] for row in jobs] == ["compact.run_recipe", "generated_pytest"]
@@ -179,7 +193,7 @@ def test_serial_batch_jobs_and_independently_calibrated_gui_overlay(observed_run
     assert all(jobs[0]["image"]["image"][k] == v for k, v in gui["image"].items() if k != "region_pixels")
 
 
-@BOTH
+@CAPTURES
 @pytest.mark.parametrize("index,state,fringe,quantity,low,high", [
     (0, 52, 1, "stress_x", 100402, 200540),
     (1, 93, 2, "stress_y", 100534, 1200018),
@@ -206,3 +220,17 @@ def test_bolt_stress_uses_solid_and_shell_extrema_without_artificial_beam_values
     assert compare(observed, **args) == row["image"]["errors"] == []
     assert compare(dict(observed, min_id=high), **args) == ["min_id"]
     assert compare(dict(observed, ticks=["0", *observed["ticks"][1:]]), **args) == ["tick[0]"]
+
+
+def test_overwritten_views_are_reduced_but_final_fringe_camera_is_unchanged():
+    assert sha(BOLT) == "95461f604f404bd35db65c7277867df3edc8e6030420abd294732793de07ae9a"
+    verify_current_capture(CURRENT, NOISY)
+    assert len(NOISY) == 179 and CURRENT["full_capture_files"] == 554
+    assert CURRENT["removed_view_lines"] == [3, 4] and CURRENT["unverified_lines"] == [10]
+    assert CURRENT["template"] == LATEST["template"] and CURRENT["source"] == LATEST["source"]
+    assert CURRENT["capture"]["session"] not in {RUN["capture"]["session"], LATEST["capture"]["session"]}
+    assert CURRENT["failed_start"] == LATEST["failed_start"]
+    assert CURRENT["bindings"] == [dict(line=2, field="state", name="state"),
+                                   dict(line=9, field="fringe", name="fringe")]
+    for job, prior in zip(CURRENT["trials"], LATEST["trials"], strict=True):
+        assert job["job"] != prior["job"] and job["program_sha256"] == prior["program_sha256"]
