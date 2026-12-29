@@ -1,0 +1,3003 @@
+{
+  "schema": 2,
+  "task": "P02.6",
+  "head": "5e3412a86e86a682b83b30334c798104d2e32ad5",
+  "tree": "75dc6a763e2188c69f6e2e7442d1053b79d3720c",
+  "snapshot": "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82",
+  "dirty": false,
+  "count": 1367,
+  "builds": [
+    "413",
+    "414",
+    "410",
+    "411",
+    "412"
+  ],
+  "plan": "9e3e427a2c43b43f1257d52197852e0e8ccc80d88f6a17355bb2d81b8d1f06c6",
+  "drivers": {
+    "413": "c7708230a30e0d1c5ec6a494418debfb1cb0927a91bc15115e9277f595c32d21",
+    "414": "c7708230a30e0d1c5ec6a494418debfb1cb0927a91bc15115e9277f595c32d21",
+    "410": "b3ea456a7e260cdade38fa3cd8cb14b252774ffa9a2737bcc2bf125e144de0c3",
+    "411": "b3ea456a7e260cdade38fa3cd8cb14b252774ffa9a2737bcc2bf125e144de0c3",
+    "412": "b3ea456a7e260cdade38fa3cd8cb14b252774ffa9a2737bcc2bf125e144de0c3"
+  },
+  "reviewer": "eb6228a644ef459286af4b3b3285220474035bd23abcc7ca5fc52043da9fa5ee",
+  "scope": "native definition readback",
+  "solver_executed": false,
+  "acceptance_changed": false,
+  "engine_status": "unverified",
+  "original": {
+    "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+    "bolted_connection_a.k": "409f5168355c5f364c87557e70b6ec7076f44d3441450150b11bb8263ae16794",
+    "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+    "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+  },
+  "guard": {
+    "dispatch.py": "97528b6544c8d8b88c032aede791e3b570b7fab576e636c4ce8157b33b5d3b70",
+    "guard34.py": "bb162325486eb366c4102fbb19ffc62b541195feeeb4d8bf2cb8987f1446c420",
+    "gates.py": "72b9a601d1fd5f68ab006b0307b55fc4b75dd17d56846d3cd24a2f626284ac4d"
+  },
+  "host": {
+    "p02-full": {
+      "edits": [
+        {
+          "job": "599d569027ff4a36a6135147fe8971f8",
+          "compared": "599d569027ff4a36a6135147fe8971f8",
+          "manifest": "7b67404777adb8212bc009423dfdcad6f0ddc43c44012bdda8cd1e992067fa1b",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "64413942ede44774ac556601ed457fe1",
+          "compared": "64413942ede44774ac556601ed457fe1",
+          "manifest": "b04a4489b6f960d8c21cc1b80cbd80184bdd6367113c16c32d8c1e830dc0ae01",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "00feb0705af747188a80cb0ff2b0af7c",
+          "compared": "00feb0705af747188a80cb0ff2b0af7c",
+          "manifest": "fe83edcdf5fa31545f065c015d3e52abef2c6407586088749df72e5dbd858a79",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "128bb447359d4e9cb861fc9c9b121dab",
+          "compared": "128bb447359d4e9cb861fc9c9b121dab",
+          "manifest": "658c79528f7e06002a55f71b05ebe3bb3083bb4ead6140212d0aeff786042ba6",
+          "status": "failed",
+          "output": {}
+        }
+      ],
+      "parameter_reads_sha256": "519e526522af97050da2fda2b74537ea78e1e86a239c81c86e78f50a3cb44f68",
+      "control_explicit_sha256": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+      "summary": "e26eb67db54c2fb528d7c9e14c50fbaa380bcacbd3dbba1d35f0edc0897f5473",
+      "report": "9601a9f6f63eaeaf2af55ac75cd0e5f3738569b522d464312bb9eee108d196fb"
+    },
+    "p02-compact": {
+      "edits": [
+        {
+          "job": "fc7f893951c54857a2bf04a1b732c9e3",
+          "compared": "fc7f893951c54857a2bf04a1b732c9e3",
+          "manifest": "b478b07a9040e71b21da1c1b885341564dd2091e1feedfbe67b0c9948409f4e4",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "39ca21e13cf541769a15608c7542228e",
+          "compared": "39ca21e13cf541769a15608c7542228e",
+          "manifest": "75e24f0532be1ee8c0dae0028ff49b6558e392de17cdc207bb62a7e322f6fc30",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "e68e2304074749b7a7ace478154f190c",
+          "compared": "e68e2304074749b7a7ace478154f190c",
+          "manifest": "f60045f6dfeecca0374807c0452bd1da692832e9a459ee2c1a061a95f7dc860e",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "96294fefbdc24195872d0aa6f61dc848",
+          "compared": "96294fefbdc24195872d0aa6f61dc848",
+          "manifest": "f4f178ee87ad24754fb891e779c410a119d6fafa634d59def8303cfe75b6f27c",
+          "status": "failed",
+          "output": {}
+        }
+      ],
+      "parameter_reads_sha256": "34f57492fd02fe058e95b2c86d24176fb578fd19bf6de953e0ad0db29ad72955",
+      "control_explicit_sha256": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+      "summary": "0a4b0a7ad4dc2c59bee8d2a82360cb13ed4c09225da513a490b6afe8d9963585",
+      "report": "ec2d4cec63cfb878db34b4b29397dd15ae876b02254e133e104a0a52921ee125"
+    }
+  },
+  "runs": [
+    {
+      "edits": [
+        {
+          "job": "0c060e69cc7a4c61939f05e0cefe3df4",
+          "compared": "599d569027ff4a36a6135147fe8971f8",
+          "manifest": "b47e860188b45072127e7fcb5c830b4358e3a07b40f8e6f5e6ceaebec214b51b",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "d895b70499824defb1620188f320c5e5",
+          "compared": "64413942ede44774ac556601ed457fe1",
+          "manifest": "da79fe6be93783a734d8f8e9ec89410c939717acf1f49289b16b522fad22112d",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "2e222dcb7cfa43738b6795ab7669b66c",
+          "compared": "00feb0705af747188a80cb0ff2b0af7c",
+          "manifest": "ebf568defa4ae0d8f17c9bace38970e53b1f1b5d7af8b682580e860bfe81a615",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "65a42a90e0fa486f87c2ccc556023d81",
+          "compared": "128bb447359d4e9cb861fc9c9b121dab",
+          "manifest": "48bdc0b993b5cd12f0bf750ef04e25cd9ecc1d30a501e9ea51ce25f8521f32b1",
+          "status": "failed",
+          "output": {}
+        }
+      ],
+      "parameter_reads_sha256": "5795f1b486053a0a33428b42c5f98bc67a9af0073c5f1e8f8b16c1ebddd38195",
+      "control_explicit_sha256": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+      "field_readback": {
+        "before": {
+          "parameters": [
+            {
+              "token": "&tEnd",
+              "field": "endtim",
+              "line": 82,
+              "numeric": 5.0,
+              "expression": false
+            },
+            {
+              "token": "&dtPlot",
+              "field": "dt",
+              "line": 135,
+              "numeric": 0.05,
+              "expression": true
+            }
+          ],
+          "sigy": 0.18
+        },
+        "after": {
+          "parameters": [
+            {
+              "token": "&tEnd",
+              "field": "endtim",
+              "line": 82,
+              "numeric": 5.0,
+              "expression": false
+            },
+            {
+              "token": "&dtPlot",
+              "field": "dt",
+              "line": 135,
+              "numeric": 0.05,
+              "expression": true
+            }
+          ],
+          "sigy": 0.19
+        }
+      },
+      "build": "413",
+      "version": "4.13.0.1",
+      "profile": "full",
+      "reference_record": "050a3db2bd207bcc24a2facf7bcca98bb047fc6d81b4f1d858a1d2bcc7625f17",
+      "verified": "c9843715e5f8317227c49b1aef190581b389b5ec76d1776b41ed91c29fe7b903",
+      "report": "c3cb20962f7cafd1a281bbe8e9bf02e5bd19dd3ddf9f0274c4a1df52e950fedf",
+      "log": "88c1a8a664ecfa897a6e3afcc97366f89ac1433413c414b7fe1c1709f8db0991",
+      "command": "b4187c05a45fe532fc53bbe8776f8c108489bef618754174731c21832e77beab",
+      "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "private_config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "preferences_unchanged": true,
+      "source_unchanged": true,
+      "started": "2026-12-29T07:23:09.468829+00:00",
+      "ended": "2026-12-29T07:23:34.488191+00:00",
+      "saves": [
+        {
+          "save": "db8545beef944f61b2a0f2ee124ed5d7",
+          "tree": "208b353d1d4e57c31f043cabc74df2d8c94ff5401253bb3750f1fbb24d25c23c",
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ],
+          "readback_jobs": [
+            "de8785e9266a417b9a6516c0bcbd8fa7",
+            "868998d56277489daae29156e15846ad"
+          ],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+        },
+        {
+          "save": "b2a2e37c00704592a6d1934e99467128",
+          "tree": "22d8c5775eeae8f9dac04fffabeb4518fc607bf0cb02794debcd4a16dca7aef8",
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ],
+          "readback_jobs": [
+            "fef1ce0293004172b4565b5b3ae9dcd9",
+            "c9f84318ea1c4a9694a1d7c6480b03fc"
+          ],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+        }
+      ],
+      "native": [
+        {
+          "job": "de8785e9266a417b9a6516c0bcbd8fa7",
+          "pid": 30480,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:23:21.509497+00:00",
+          "ended": "2026-12-29T07:23:24.192863+00:00",
+          "manifest": "439c1f827d5e51472d6334434f81c1c9dd6c013ca900434972a651a1351dff07",
+          "file_version": "4.13.0.1",
+          "configuration_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "868998d56277489daae29156e15846ad",
+          "pid": 30836,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:23:24.251691+00:00",
+          "ended": "2026-12-29T07:23:26.753625+00:00",
+          "manifest": "e14d707227e1c2e79aa8ded062c4310e24349b080e5e8933849a5a62a26a2136",
+          "file_version": "4.13.0.1",
+          "configuration_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "fef1ce0293004172b4565b5b3ae9dcd9",
+          "pid": 11384,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:23:27.192843+00:00",
+          "ended": "2026-12-29T07:23:29.264332+00:00",
+          "manifest": "282b9fb759fb166ab4c56484ea951f2c587cd89ef405e8889a47e2a7775ac01c",
+          "file_version": "4.13.0.1",
+          "configuration_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "c9f84318ea1c4a9694a1d7c6480b03fc",
+          "pid": 32428,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:23:29.322177+00:00",
+          "ended": "2026-12-29T07:23:31.463028+00:00",
+          "manifest": "0f35a106250cfaf5aa968dce025ac4557b323e113415eb86719c53bb12abf198",
+          "file_version": "4.13.0.1",
+          "configuration_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        }
+      ],
+      "all_jobs": [
+        "0c060e69cc7a4c61939f05e0cefe3df4",
+        "2e222dcb7cfa43738b6795ab7669b66c",
+        "65a42a90e0fa486f87c2ccc556023d81",
+        "868998d56277489daae29156e15846ad",
+        "b2a2e37c00704592a6d1934e99467128",
+        "c9f84318ea1c4a9694a1d7c6480b03fc",
+        "d895b70499824defb1620188f320c5e5",
+        "db8545beef944f61b2a0f2ee124ed5d7",
+        "de8785e9266a417b9a6516c0bcbd8fa7",
+        "fef1ce0293004172b4565b5b3ae9dcd9"
+      ]
+    },
+    {
+      "edits": [
+        {
+          "job": "1351eab0c55949a0b2fbc825cbb441a9",
+          "compared": "fc7f893951c54857a2bf04a1b732c9e3",
+          "manifest": "60cc2e226966c8c35aa9fb7d0d34522fee7b0654ca00c35069f8103c0badd3c4",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "1c8b5a70b79c4c8d8d8ea15ad1bad10b",
+          "compared": "39ca21e13cf541769a15608c7542228e",
+          "manifest": "5e393822f39711890422b9b3fa683f3f08f7f03b68a3b194a73bb61ecff1e55d",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "c1d31002d93e44738d9d4110a9d495a7",
+          "compared": "e68e2304074749b7a7ace478154f190c",
+          "manifest": "00a68226227d3eacb7310f3311369b9e814b717f069529cce9668eb58b83f05c",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "94ab1256121e4560ae39b7ac1200295c",
+          "compared": "96294fefbdc24195872d0aa6f61dc848",
+          "manifest": "5113b8e9a63f2c6ee26215ef2bb977c9de84e26de317f79d558aa310f27b5b8b",
+          "status": "failed",
+          "output": {}
+        }
+      ],
+      "parameter_reads_sha256": "190901ad63319762fe5977530f26a83a7432c5a58828da508d5286b05ca09e77",
+      "control_explicit_sha256": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+      "field_readback": {
+        "before": {
+          "parameters": [
+            {
+              "token": "&tEnd",
+              "field": "endtim",
+              "line": 82,
+              "numeric": 5.0,
+              "expression": false
+            },
+            {
+              "token": "&dtPlot",
+              "field": "dt",
+              "line": 135,
+              "numeric": 0.05,
+              "expression": true
+            }
+          ],
+          "sigy": 0.18
+        },
+        "after": {
+          "parameters": [
+            {
+              "token": "&tEnd",
+              "field": "endtim",
+              "line": 82,
+              "numeric": 5.0,
+              "expression": false
+            },
+            {
+              "token": "&dtPlot",
+              "field": "dt",
+              "line": 135,
+              "numeric": 0.05,
+              "expression": true
+            }
+          ],
+          "sigy": 0.19
+        }
+      },
+      "build": "414",
+      "version": "4.14.0.1",
+      "profile": "compact",
+      "reference_record": "050a3db2bd207bcc24a2facf7bcca98bb047fc6d81b4f1d858a1d2bcc7625f17",
+      "verified": "65f9791c7bdb61413d47d5fc04ee52d5f7e205a6987bf3930bd538aa12b4d269",
+      "report": "50187d5f1533fd637af5cfea35613ac7856ce13ae5eb8fb29afffa4df5eab8bf",
+      "log": "797bd48ffa2977141ef04391b6a633de2f26f29817c4a3240eb9728c1a4eaefd",
+      "command": "49234e76f80c7a536f9d1cae26cee342f777a188fa769a8c410223ad89e50dc2",
+      "exe_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "private_config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "preferences_unchanged": true,
+      "source_unchanged": true,
+      "started": "2026-12-29T07:24:09.363657+00:00",
+      "ended": "2026-12-29T07:24:36.871684+00:00",
+      "saves": [
+        {
+          "save": "e9bcbcb65f6840a8a8a6844e942d94a6",
+          "tree": "208b353d1d4e57c31f043cabc74df2d8c94ff5401253bb3750f1fbb24d25c23c",
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ],
+          "readback_jobs": [
+            "146e77bd1890486789154c9eb6681506",
+            "eba52485650e4ff68b385339419db7ba"
+          ],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+        },
+        {
+          "save": "155160916d23419b8e8a2b039a613954",
+          "tree": "22d8c5775eeae8f9dac04fffabeb4518fc607bf0cb02794debcd4a16dca7aef8",
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ],
+          "readback_jobs": [
+            "cb9c55bb22dd4eaa94f525d649c1c140",
+            "b9329f3c153644518112a89288f71102"
+          ],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+        }
+      ],
+      "native": [
+        {
+          "job": "146e77bd1890486789154c9eb6681506",
+          "pid": 23040,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:24:19.354501+00:00",
+          "ended": "2026-12-29T07:24:22.799937+00:00",
+          "manifest": "2a52bfc53bebd20ab61b880911c0001e9eb79783e279045164b677f4cb9d04a9",
+          "file_version": "4.14.0.1",
+          "configuration_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "eba52485650e4ff68b385339419db7ba",
+          "pid": 31336,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:24:22.851332+00:00",
+          "ended": "2026-12-29T07:24:26.428009+00:00",
+          "manifest": "7d3e42eda68daf9fada56a878c7dec732e734e3350aede89e8b4ef5f93cfc362",
+          "file_version": "4.14.0.1",
+          "configuration_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "cb9c55bb22dd4eaa94f525d649c1c140",
+          "pid": 32732,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:24:26.858944+00:00",
+          "ended": "2026-12-29T07:24:30.910784+00:00",
+          "manifest": "7016c32865bb36444f5f97cc0f80867f048d3ae5a24d8a94973e5220ca0405c4",
+          "file_version": "4.14.0.1",
+          "configuration_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "b9329f3c153644518112a89288f71102",
+          "pid": 32404,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:24:30.967240+00:00",
+          "ended": "2026-12-29T07:24:34.524619+00:00",
+          "manifest": "ccf06189d38a697aee92a3aedefa8e14c86fd0a0b4c8a19245ced69c9958a923",
+          "file_version": "4.14.0.1",
+          "configuration_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        }
+      ],
+      "all_jobs": [
+        "1351eab0c55949a0b2fbc825cbb441a9",
+        "146e77bd1890486789154c9eb6681506",
+        "155160916d23419b8e8a2b039a613954",
+        "1c8b5a70b79c4c8d8d8ea15ad1bad10b",
+        "94ab1256121e4560ae39b7ac1200295c",
+        "b9329f3c153644518112a89288f71102",
+        "c1d31002d93e44738d9d4110a9d495a7",
+        "cb9c55bb22dd4eaa94f525d649c1c140",
+        "e9bcbcb65f6840a8a8a6844e942d94a6",
+        "eba52485650e4ff68b385339419db7ba"
+      ]
+    },
+    {
+      "edits": [
+        {
+          "job": "253b43b4c87b42ce98b5951abaefdb81",
+          "compared": "599d569027ff4a36a6135147fe8971f8",
+          "manifest": "0fbf479d88f3342c8d7f5da01b6c1a806928931b6aa70dfc7f719e8aaa59d39e",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "f0456870a5d9412d87ce9c42b13cf752",
+          "compared": "64413942ede44774ac556601ed457fe1",
+          "manifest": "f698d7b3e1e6df702e776e0ae58148fba05553f854b500b7aeeadffcc1dfec4a",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "897c6cfb69d64daca836fa0e18a943ff",
+          "compared": "00feb0705af747188a80cb0ff2b0af7c",
+          "manifest": "470392167052d925739fbb4e3962f621081afad696f30540c3c76e689682083c",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "08998a9cf5654cc486e0f0e8b7e2edb1",
+          "compared": "128bb447359d4e9cb861fc9c9b121dab",
+          "manifest": "3b5758058adb0974c2fa77c34d26222d665aed782eb265e379b51f341f12c5cf",
+          "status": "failed",
+          "output": {}
+        }
+      ],
+      "parameter_reads_sha256": "b3269585d4d5d734405b49e9cfd15684cd5503881e2c264816b1a7621f0fc3bb",
+      "control_explicit_sha256": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+      "field_readback": {
+        "before": {
+          "parameters": [
+            {
+              "token": "&tEnd",
+              "field": "endtim",
+              "line": 82,
+              "numeric": 5.0,
+              "expression": false
+            },
+            {
+              "token": "&dtPlot",
+              "field": "dt",
+              "line": 135,
+              "numeric": 0.05,
+              "expression": true
+            }
+          ],
+          "sigy": 0.18
+        },
+        "after": {
+          "parameters": [
+            {
+              "token": "&tEnd",
+              "field": "endtim",
+              "line": 82,
+              "numeric": 5.0,
+              "expression": false
+            },
+            {
+              "token": "&dtPlot",
+              "field": "dt",
+              "line": 135,
+              "numeric": 0.05,
+              "expression": true
+            }
+          ],
+          "sigy": 0.19
+        }
+      },
+      "build": "410",
+      "version": "4.10.0.1",
+      "profile": "full",
+      "reference_record": "050a3db2bd207bcc24a2facf7bcca98bb047fc6d81b4f1d858a1d2bcc7625f17",
+      "verified": "50ae909ac18a062c34fb0428af7f32a071be36663f14aa2a7d9c2b367f55df0e",
+      "report": "c8606504aa7a6385c4976292d7bb9078619904ce19991b290613c787e0ee1992",
+      "log": "0073f58edced592c326307f34999fa5e4b9ec8cf4a5f7e4ab6e7b856c8b82f9a",
+      "command": "c062e038c3ccda47794781c347def02024d62501434a0d6292a6815b6ff7aebb",
+      "exe_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "private_config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "preferences_unchanged": true,
+      "source_unchanged": true,
+      "started": "2026-12-29T07:25:07.702827+00:00",
+      "ended": "2026-12-29T07:25:32.795816+00:00",
+      "saves": [
+        {
+          "save": "022627d8abc44880bc15262d0f453c53",
+          "tree": "208b353d1d4e57c31f043cabc74df2d8c94ff5401253bb3750f1fbb24d25c23c",
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ],
+          "readback_jobs": [
+            "5f9d6615545b4b82a74c128d22e569e7",
+            "ebb05215abfa421fbf52be24b7dbc80b"
+          ],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+        },
+        {
+          "save": "1245aa06a98e4b218ea11f54b7d64c0d",
+          "tree": "22d8c5775eeae8f9dac04fffabeb4518fc607bf0cb02794debcd4a16dca7aef8",
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ],
+          "readback_jobs": [
+            "7ad4ad7a4d214fbf8aade7928d585194",
+            "49f6b0fe07454bdcb93c015b9cb4ca18"
+          ],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+        }
+      ],
+      "native": [
+        {
+          "job": "5f9d6615545b4b82a74c128d22e569e7",
+          "pid": 21196,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:25:18.043098+00:00",
+          "ended": "2026-12-29T07:25:20.767543+00:00",
+          "manifest": "182fe733ef0626dafcc2f9d44b35aba16fa8205eec87524750d9282d4b639fa2",
+          "file_version": "4.10.0.1",
+          "configuration_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "ebb05215abfa421fbf52be24b7dbc80b",
+          "pid": 18720,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:25:21.024827+00:00",
+          "ended": "2026-12-29T07:25:23.523994+00:00",
+          "manifest": "49eca9a38d835208ec14f0c5def746e461b781f96b5f4cde13834a5c0743a486",
+          "file_version": "4.10.0.1",
+          "configuration_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "7ad4ad7a4d214fbf8aade7928d585194",
+          "pid": 13884,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:25:24.012619+00:00",
+          "ended": "2026-12-29T07:25:26.907261+00:00",
+          "manifest": "0073281f1f5ce9911c6171abdb1cfb5c6483dadc7c2254099065394eea1c8f47",
+          "file_version": "4.10.0.1",
+          "configuration_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "49f6b0fe07454bdcb93c015b9cb4ca18",
+          "pid": 19004,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:25:26.996513+00:00",
+          "ended": "2026-12-29T07:25:30.731042+00:00",
+          "manifest": "89b903ebbd2e050c317de3d407f70e3ca5831143031e114ded258e6f238591c7",
+          "file_version": "4.10.0.1",
+          "configuration_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        }
+      ],
+      "all_jobs": [
+        "022627d8abc44880bc15262d0f453c53",
+        "08998a9cf5654cc486e0f0e8b7e2edb1",
+        "1245aa06a98e4b218ea11f54b7d64c0d",
+        "253b43b4c87b42ce98b5951abaefdb81",
+        "49f6b0fe07454bdcb93c015b9cb4ca18",
+        "5f9d6615545b4b82a74c128d22e569e7",
+        "7ad4ad7a4d214fbf8aade7928d585194",
+        "897c6cfb69d64daca836fa0e18a943ff",
+        "ebb05215abfa421fbf52be24b7dbc80b",
+        "f0456870a5d9412d87ce9c42b13cf752"
+      ]
+    },
+    {
+      "edits": [
+        {
+          "job": "e02a227bf8f64da782db8e93c19632d8",
+          "compared": "fc7f893951c54857a2bf04a1b732c9e3",
+          "manifest": "2e20c1d16d2acefa7cf1deacd7198c92113ebdb79c9ee17929c1ced729c814b7",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "abdda75426d3496ba587fb10f8811cf5",
+          "compared": "39ca21e13cf541769a15608c7542228e",
+          "manifest": "03fba0a6dc2601d0fe942e58ade37c6aa5453929561b84749f2eb81c33084907",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "c67f964a7b60426a91624aec9f267978",
+          "compared": "e68e2304074749b7a7ace478154f190c",
+          "manifest": "a69fce3cfb74b0a495d29b3c458b19adb1ad9023a6b5cd0836f840d0403f576e",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "4fe87144972341cc97e873189d778981",
+          "compared": "96294fefbdc24195872d0aa6f61dc848",
+          "manifest": "75101a2a2d86d4e444093b191eebfb4c936df1edcf96e38861422b55a3a5fd99",
+          "status": "failed",
+          "output": {}
+        }
+      ],
+      "parameter_reads_sha256": "4cab9c87852c4c5dec409e3abf50de7f88d8d8fc37d12e190489873626b03914",
+      "control_explicit_sha256": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+      "field_readback": {
+        "before": {
+          "parameters": [
+            {
+              "token": "&tEnd",
+              "field": "endtim",
+              "line": 82,
+              "numeric": 5.0,
+              "expression": false
+            },
+            {
+              "token": "&dtPlot",
+              "field": "dt",
+              "line": 135,
+              "numeric": 0.05,
+              "expression": true
+            }
+          ],
+          "sigy": 0.18
+        },
+        "after": {
+          "parameters": [
+            {
+              "token": "&tEnd",
+              "field": "endtim",
+              "line": 82,
+              "numeric": 5.0,
+              "expression": false
+            },
+            {
+              "token": "&dtPlot",
+              "field": "dt",
+              "line": 135,
+              "numeric": 0.05,
+              "expression": true
+            }
+          ],
+          "sigy": 0.19
+        }
+      },
+      "build": "411",
+      "version": "4.11.0.1",
+      "profile": "compact",
+      "reference_record": "050a3db2bd207bcc24a2facf7bcca98bb047fc6d81b4f1d858a1d2bcc7625f17",
+      "verified": "31008fc51f144a721ca1bda117fb775b102f5cb025f6654b8fbb48223548a2c8",
+      "report": "4f1cd6dfd0422285475f7eedddf3f809c36eca06f0c0433db78c8db954f04a89",
+      "log": "5f439ba1c69e88434f0c8c6934017d4ae32f30455849e26f943fd9c4954a4853",
+      "command": "a8e723cedf3de69b74f0954cd69c7ff17998314a8cdce4ff6a3a337ad402cb60",
+      "exe_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "private_config_sha256": "39843ae89cb8faf43b8b891b5d4133629ca011abb5c1dd9b2e47861d20e676f7",
+      "preferences_unchanged": true,
+      "source_unchanged": true,
+      "started": "2026-12-29T07:26:02.593830+00:00",
+      "ended": "2026-12-29T07:26:25.291989+00:00",
+      "saves": [
+        {
+          "save": "4302b4b7b94e47399c3b3cfb17867615",
+          "tree": "208b353d1d4e57c31f043cabc74df2d8c94ff5401253bb3750f1fbb24d25c23c",
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ],
+          "readback_jobs": [
+            "62bfb9ac7dc0452d8f2ec79ed74ed580",
+            "73f82ab1fee84c818479d04c43cf6f52"
+          ],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+        },
+        {
+          "save": "c36e7280072c4e6faa79885dedc94980",
+          "tree": "22d8c5775eeae8f9dac04fffabeb4518fc607bf0cb02794debcd4a16dca7aef8",
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ],
+          "readback_jobs": [
+            "70d8afcbf0b54ce89ddd054b9716d42f",
+            "e4ef431c424f47ea8b0ccf2973773cbe"
+          ],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+        }
+      ],
+      "native": [
+        {
+          "job": "62bfb9ac7dc0452d8f2ec79ed74ed580",
+          "pid": 7668,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:26:12.485453+00:00",
+          "ended": "2026-12-29T07:26:14.565681+00:00",
+          "manifest": "feb9873236c1f46c1677f4c9ba1e3cbb491c2ab9c45eac6104b3aca3702d3d6b",
+          "file_version": "4.11.0.1",
+          "configuration_sha256": "39843ae89cb8faf43b8b891b5d4133629ca011abb5c1dd9b2e47861d20e676f7",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "73f82ab1fee84c818479d04c43cf6f52",
+          "pid": 8296,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:26:14.620352+00:00",
+          "ended": "2026-12-29T07:26:17.041303+00:00",
+          "manifest": "566cb89218afb3fec43b5119d465314300d48baec971ffc65fc19e61c78177fc",
+          "file_version": "4.11.0.1",
+          "configuration_sha256": "39843ae89cb8faf43b8b891b5d4133629ca011abb5c1dd9b2e47861d20e676f7",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "70d8afcbf0b54ce89ddd054b9716d42f",
+          "pid": 16916,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:26:17.492983+00:00",
+          "ended": "2026-12-29T07:26:19.580470+00:00",
+          "manifest": "ce4d3b357dc46a8341d728b11ec4636eedefcd58b7cd4bdfbaaf59e5d6ea581c",
+          "file_version": "4.11.0.1",
+          "configuration_sha256": "39843ae89cb8faf43b8b891b5d4133629ca011abb5c1dd9b2e47861d20e676f7",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "e4ef431c424f47ea8b0ccf2973773cbe",
+          "pid": 28392,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:26:19.628551+00:00",
+          "ended": "2026-12-29T07:26:23.272348+00:00",
+          "manifest": "28271c25166ddf6bf7e4f6a88506a53abacf2e6d854cc9f6f446bc74625dd2d6",
+          "file_version": "4.11.0.1",
+          "configuration_sha256": "39843ae89cb8faf43b8b891b5d4133629ca011abb5c1dd9b2e47861d20e676f7",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        }
+      ],
+      "all_jobs": [
+        "4302b4b7b94e47399c3b3cfb17867615",
+        "4fe87144972341cc97e873189d778981",
+        "62bfb9ac7dc0452d8f2ec79ed74ed580",
+        "70d8afcbf0b54ce89ddd054b9716d42f",
+        "73f82ab1fee84c818479d04c43cf6f52",
+        "abdda75426d3496ba587fb10f8811cf5",
+        "c36e7280072c4e6faa79885dedc94980",
+        "c67f964a7b60426a91624aec9f267978",
+        "e02a227bf8f64da782db8e93c19632d8",
+        "e4ef431c424f47ea8b0ccf2973773cbe"
+      ]
+    },
+    {
+      "edits": [
+        {
+          "job": "d26ca8b1a6344429b1f64bca87e6072c",
+          "compared": "599d569027ff4a36a6135147fe8971f8",
+          "manifest": "277aaf0dc25d4ed84c152a6b1fd4cff5242ee48e8c27ea71e7c0401ae9e68112",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "2c54c32c4be24a3fb274dd807ec9ef63",
+          "compared": "64413942ede44774ac556601ed457fe1",
+          "manifest": "9f8733fe63a4ac03daebef62dc6fef6d9b0f6dfb4ead87307ae072a28d6600ad",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "06f383ebae434f1182ac07685c2cc280",
+          "compared": "00feb0705af747188a80cb0ff2b0af7c",
+          "manifest": "dd53a580750159c2c7c3bdf01e1d2abba41e82d0437dd7904a193fb1dfbd343d",
+          "status": "succeeded",
+          "output": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          }
+        },
+        {
+          "job": "5fc74887be324cf58d7456e43b4e71d9",
+          "compared": "128bb447359d4e9cb861fc9c9b121dab",
+          "manifest": "0eacf3f23364df8d2e40506087ef4849279c0617e3e89783cb919f48c687531b",
+          "status": "failed",
+          "output": {}
+        }
+      ],
+      "parameter_reads_sha256": "cc15625a855b64ad5057a24ab36b7be2fe4729ec0f5aac1920948beab6b6120b",
+      "control_explicit_sha256": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+      "field_readback": {
+        "before": {
+          "parameters": [
+            {
+              "token": "&tEnd",
+              "field": "endtim",
+              "line": 82,
+              "numeric": 5.0,
+              "expression": false
+            },
+            {
+              "token": "&dtPlot",
+              "field": "dt",
+              "line": 135,
+              "numeric": 0.05,
+              "expression": true
+            }
+          ],
+          "sigy": 0.18
+        },
+        "after": {
+          "parameters": [
+            {
+              "token": "&tEnd",
+              "field": "endtim",
+              "line": 82,
+              "numeric": 5.0,
+              "expression": false
+            },
+            {
+              "token": "&dtPlot",
+              "field": "dt",
+              "line": 135,
+              "numeric": 0.05,
+              "expression": true
+            }
+          ],
+          "sigy": 0.19
+        }
+      },
+      "build": "412",
+      "version": "4.12.0.1",
+      "profile": "full",
+      "reference_record": "050a3db2bd207bcc24a2facf7bcca98bb047fc6d81b4f1d858a1d2bcc7625f17",
+      "verified": "ac5a1acae0e0ba20d1878470445ecacb3a0eea635be14056cb0e12ef2cdc4a8c",
+      "report": "112aa6b0f78c8df01ce8dbe46509373afe0c397f0766591552666857e30733ec",
+      "log": "167c1dd76032f68bcf6743e2907fcb92d4e62edcf673a658c695652867ab5a77",
+      "command": "f2e6137ed2b4e6f4ff70c51c429fa0920f9994ff29292cba18e5ba57aac82b4d",
+      "exe_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "private_config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "preferences_unchanged": true,
+      "source_unchanged": true,
+      "started": "2026-12-29T07:27:00.291614+00:00",
+      "ended": "2026-12-29T07:27:24.119508+00:00",
+      "saves": [
+        {
+          "save": "b39c3fec6c2445f3b6eff816144d9886",
+          "tree": "208b353d1d4e57c31f043cabc74df2d8c94ff5401253bb3750f1fbb24d25c23c",
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ],
+          "readback_jobs": [
+            "f8f34af75fc7405e89d6a6cc3d842154",
+            "de0ec46519ab4496ba0682f423abe464"
+          ],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+        },
+        {
+          "save": "64f2198eca954a99b7293eeda498eb9a",
+          "tree": "22d8c5775eeae8f9dac04fffabeb4518fc607bf0cb02794debcd4a16dca7aef8",
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "parts": [
+            10,
+            20,
+            100
+          ],
+          "readback_jobs": [
+            "4cd8ef9343164b3a8cf1b52f49f3b3a4",
+            "bb1d182b42fd43a0b7317250af1f2191"
+          ],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+        }
+      ],
+      "native": [
+        {
+          "job": "f8f34af75fc7405e89d6a6cc3d842154",
+          "pid": 32652,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:27:11.086194+00:00",
+          "ended": "2026-12-29T07:27:13.085672+00:00",
+          "manifest": "6379fa4eec0b4befeda6f67782176f2e3b3f9b333cf0d0068dae8d2517341302",
+          "file_version": "4.12.0.1",
+          "configuration_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "de0ec46519ab4496ba0682f423abe464",
+          "pid": 31544,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:27:13.297297+00:00",
+          "ended": "2026-12-29T07:27:16.495494+00:00",
+          "manifest": "a27dba709c4e31d59c87ff6ee51715668b4a86acf0b84b02d40c304750dddc1d",
+          "file_version": "4.12.0.1",
+          "configuration_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "4cd8ef9343164b3a8cf1b52f49f3b3a4",
+          "pid": 32116,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:27:16.922747+00:00",
+          "ended": "2026-12-29T07:27:18.802984+00:00",
+          "manifest": "e7585a4ae921efd2953029124ec7adc842a4b261754b8ff3665aa5e571829b15",
+          "file_version": "4.12.0.1",
+          "configuration_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "job": "bb1d182b42fd43a0b7317250af1f2191",
+          "pid": 21220,
+          "action": "inspect_model",
+          "engine": "unverified",
+          "started": "2026-12-29T07:27:18.869180+00:00",
+          "ended": "2026-12-29T07:27:21.235511+00:00",
+          "manifest": "8d78c979105597fea1cc2357a63daae16ab8ac654c7122d1b58b20917ed8cffe",
+          "file_version": "4.12.0.1",
+          "configuration_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+          "returncode": 0,
+          "graphics": false,
+          "timed_out": false,
+          "source_modified": false,
+          "isolation": "windows_job",
+          "evidence_counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        }
+      ],
+      "all_jobs": [
+        "06f383ebae434f1182ac07685c2cc280",
+        "2c54c32c4be24a3fb274dd807ec9ef63",
+        "4cd8ef9343164b3a8cf1b52f49f3b3a4",
+        "5fc74887be324cf58d7456e43b4e71d9",
+        "64f2198eca954a99b7293eeda498eb9a",
+        "b39c3fec6c2445f3b6eff816144d9886",
+        "bb1d182b42fd43a0b7317250af1f2191",
+        "d26ca8b1a6344429b1f64bca87e6072c",
+        "de0ec46519ab4496ba0682f423abe464",
+        "f8f34af75fc7405e89d6a6cc3d842154"
+      ]
+    }
+  ],
+  "exports": {
+    "413": [
+      {
+        "source": {
+          "phase": "insert",
+          "save": "db8545beef944f61b2a0f2ee124ed5d7",
+          "tree": "208b353d1d4e57c31f043cabc74df2d8c94ff5401253bb3750f1fbb24d25c23c",
+          "files": {
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+          },
+          "definitions": {
+            "parts": [
+              [
+                10,
+                10,
+                10
+              ],
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                100,
+                100,
+                100
+              ]
+            ],
+            "materials": {
+              "10": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.19
+              },
+              "20": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.18
+              },
+              "100": {
+                "keyword": "*MAT_SPOTWELD",
+                "sigy": 0.64
+              },
+              "901": {
+                "keyword": "*MAT_ELASTIC",
+                "ro": 7.85e-06,
+                "e": 210.0,
+                "pr": 0.3
+              }
+            },
+            "material_count": 4,
+            "has901": true,
+            "sigy10": 0.19
+          },
+          "verified": "c9843715e5f8317227c49b1aef190581b389b5ec76d1776b41ed91c29fe7b903",
+          "manifest": "33493a7b4cfe4d7a7e729c2a0b416a82253bc12bc303f93293b549b1c71015f3",
+          "report": "c3cb20962f7cafd1a281bbe8e9bf02e5bd19dd3ddf9f0274c4a1df52e950fedf"
+        },
+        "version": "413",
+        "profile": "full",
+        "head": "5e3412a86e86a682b83b30334c798104d2e32ad5",
+        "tree": "75dc6a763e2188c69f6e2e7442d1053b79d3720c",
+        "snapshot": "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82",
+        "plan": "9e3e427a2c43b43f1257d52197852e0e8ccc80d88f6a17355bb2d81b8d1f06c6",
+        "driver": "c7708230a30e0d1c5ec6a494418debfb1cb0927a91bc15115e9277f595c32d21",
+        "job_id": "5e358e8511f84548bd3bfd29c3c64276",
+        "action": "P02.6_material_readback",
+        "script": "e522641f919fb0f7cba500229d71d0723eed6d52416c8bb84f9b92616b8be5c4",
+        "cfile": "ee5ba4a1b0f4df4f941d1484f41b65e0c777e9ccd3c40ea190f6c5d52669500b",
+        "started_at": "2026-12-29T07:46:13.432539+00:00",
+        "run": "e1",
+        "ended_at": "2026-12-29T07:46:17.514325+00:00",
+        "opened": {
+          "directory_only": true,
+          "names": [
+            "mainboltaexpl.k",
+            "includes.k",
+            "bolted_connection_a.k",
+            "control_explicit.k"
+          ],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+          "pid": 19336
+        },
+        "definitions": {
+          "parts": [
+            [
+              10,
+              10,
+              10
+            ],
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              100,
+              100,
+              100
+            ]
+          ],
+          "materials": {
+            "10": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.19
+            },
+            "20": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.18
+            },
+            "100": {
+              "keyword": "*MAT_SPOTWELD",
+              "sigy": 0.64
+            },
+            "901": {
+              "keyword": "*MAT_ELASTIC",
+              "ro": 7.85e-06,
+              "e": 210.0,
+              "pr": 0.3
+            }
+          },
+          "material_count": 4,
+          "has901": true,
+          "sigy10": 0.19
+        },
+        "inventory": {
+          "pid": 19336,
+          "num_nodes": 1946,
+          "num_elements": 1341,
+          "num_solid_elements": 784,
+          "num_shell_elements": 556,
+          "num_beam_elements": 1,
+          "num_parts": 3,
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        "exit": 0,
+        "graphics": false,
+        "isolation": "windows_job",
+        "solver": false,
+        "preferences_unchanged": true,
+        "source_unchanged": true,
+        "config": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+        "exe": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+        "export_sha256": "b08c958ecfead3bae465c7c2535be8973ddd80d5c74cdef29a5716f79dfd8b8c",
+        "process_receipt": "405c4c12b0f4be4255cd5bd2bdc22cd3cb7e5b9514b7aa26c26cb8a18da53f00",
+        "manifest": "92b891ad1497dd3566a40e7cc332f37d61677e67e0c5f8dec8f5f45d9b98d007",
+        "log": "853364d8fadecf5c66a282dfce2b2f99635984e504e172d750086e411cd75a54",
+        "verified": "a4b73b453e338dbda0f6cb02b29553ed6925907eed12da68e91a7b4d50d02370"
+      },
+      {
+        "source": {
+          "phase": "delete",
+          "save": "b2a2e37c00704592a6d1934e99467128",
+          "tree": "22d8c5775eeae8f9dac04fffabeb4518fc607bf0cb02794debcd4a16dca7aef8",
+          "files": {
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+          },
+          "definitions": {
+            "parts": [
+              [
+                10,
+                10,
+                10
+              ],
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                100,
+                100,
+                100
+              ]
+            ],
+            "materials": {
+              "10": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.19
+              },
+              "20": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.18
+              },
+              "100": {
+                "keyword": "*MAT_SPOTWELD",
+                "sigy": 0.64
+              }
+            },
+            "material_count": 3,
+            "has901": false,
+            "sigy10": 0.19
+          },
+          "verified": "c9843715e5f8317227c49b1aef190581b389b5ec76d1776b41ed91c29fe7b903",
+          "manifest": "14d5a4cfa96162905b44c35935d158104ded730a7c704ae3f749b6fe0c4d6c7c",
+          "report": "c3cb20962f7cafd1a281bbe8e9bf02e5bd19dd3ddf9f0274c4a1df52e950fedf"
+        },
+        "version": "413",
+        "profile": "full",
+        "head": "5e3412a86e86a682b83b30334c798104d2e32ad5",
+        "tree": "75dc6a763e2188c69f6e2e7442d1053b79d3720c",
+        "snapshot": "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82",
+        "plan": "9e3e427a2c43b43f1257d52197852e0e8ccc80d88f6a17355bb2d81b8d1f06c6",
+        "driver": "c7708230a30e0d1c5ec6a494418debfb1cb0927a91bc15115e9277f595c32d21",
+        "job_id": "62f7bdad23a04f37afa01d5e8c64f640",
+        "action": "P02.6_material_readback",
+        "script": "107661e8067ae49c1d53d19b3dfda3b144051e67da46ee2aac685a41296e278e",
+        "cfile": "ee5ba4a1b0f4df4f941d1484f41b65e0c777e9ccd3c40ea190f6c5d52669500b",
+        "started_at": "2026-12-29T07:46:18.685219+00:00",
+        "run": "e1",
+        "ended_at": "2026-12-29T07:46:22.978841+00:00",
+        "opened": {
+          "directory_only": true,
+          "names": [
+            "mainboltaexpl.k",
+            "includes.k",
+            "bolted_connection_a.k",
+            "control_explicit.k"
+          ],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+          "pid": 22344
+        },
+        "definitions": {
+          "parts": [
+            [
+              10,
+              10,
+              10
+            ],
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              100,
+              100,
+              100
+            ]
+          ],
+          "materials": {
+            "10": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.19
+            },
+            "20": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.18
+            },
+            "100": {
+              "keyword": "*MAT_SPOTWELD",
+              "sigy": 0.64
+            }
+          },
+          "material_count": 3,
+          "has901": false,
+          "sigy10": 0.19
+        },
+        "inventory": {
+          "pid": 22344,
+          "num_nodes": 1946,
+          "num_elements": 1341,
+          "num_solid_elements": 784,
+          "num_shell_elements": 556,
+          "num_beam_elements": 1,
+          "num_parts": 3,
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        "exit": 0,
+        "graphics": false,
+        "isolation": "windows_job",
+        "solver": false,
+        "preferences_unchanged": true,
+        "source_unchanged": true,
+        "config": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+        "exe": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+        "export_sha256": "a7254d4a62613efe4445117a3a65b911d73702588bfc88a65fd19991cbad3fdd",
+        "process_receipt": "2c96b3fc41af0c06de75292146e5f67331c38dc5a7d1a096d9b144da241b0de6",
+        "manifest": "a75a2285fab968b3c393cd48693a4f91e7f0e6aaa96566ad94f94632aa168c73",
+        "log": "afcd1607eaa6e910e33c35bc30efb63c08036e0778390de2e2ed20626e17c5fe",
+        "verified": "be2b03b62793eb49386ba751212f37ac9081c8c9441be119ba6a861fb9f40288"
+      }
+    ],
+    "414": [
+      {
+        "source": {
+          "phase": "insert",
+          "save": "e9bcbcb65f6840a8a8a6844e942d94a6",
+          "tree": "208b353d1d4e57c31f043cabc74df2d8c94ff5401253bb3750f1fbb24d25c23c",
+          "files": {
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+          },
+          "definitions": {
+            "parts": [
+              [
+                10,
+                10,
+                10
+              ],
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                100,
+                100,
+                100
+              ]
+            ],
+            "materials": {
+              "10": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.19
+              },
+              "20": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.18
+              },
+              "100": {
+                "keyword": "*MAT_SPOTWELD",
+                "sigy": 0.64
+              },
+              "901": {
+                "keyword": "*MAT_ELASTIC",
+                "ro": 7.85e-06,
+                "e": 210.0,
+                "pr": 0.3
+              }
+            },
+            "material_count": 4,
+            "has901": true,
+            "sigy10": 0.19
+          },
+          "verified": "65f9791c7bdb61413d47d5fc04ee52d5f7e205a6987bf3930bd538aa12b4d269",
+          "manifest": "e5fab08f893449d9066ec02e0df245fdfa2564f7d6d9da1302d72873b0c91dd8",
+          "report": "50187d5f1533fd637af5cfea35613ac7856ce13ae5eb8fb29afffa4df5eab8bf"
+        },
+        "version": "414",
+        "profile": "compact",
+        "head": "5e3412a86e86a682b83b30334c798104d2e32ad5",
+        "tree": "75dc6a763e2188c69f6e2e7442d1053b79d3720c",
+        "snapshot": "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82",
+        "plan": "9e3e427a2c43b43f1257d52197852e0e8ccc80d88f6a17355bb2d81b8d1f06c6",
+        "driver": "c7708230a30e0d1c5ec6a494418debfb1cb0927a91bc15115e9277f595c32d21",
+        "job_id": "8f2bb82964e74a55ad2f4567800d6cfc",
+        "action": "P02.6_material_readback",
+        "script": "59ca75e02ea66897344d1426b9753132b72b0adb0d5e6bba3bcf8e021f2098b1",
+        "cfile": "ee5ba4a1b0f4df4f941d1484f41b65e0c777e9ccd3c40ea190f6c5d52669500b",
+        "started_at": "2026-12-29T07:46:24.160582+00:00",
+        "run": "e1",
+        "ended_at": "2026-12-29T07:46:30.053861+00:00",
+        "opened": {
+          "directory_only": true,
+          "names": [
+            "mainboltaexpl.k",
+            "includes.k",
+            "bolted_connection_a.k",
+            "control_explicit.k"
+          ],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+          "pid": 32420
+        },
+        "definitions": {
+          "parts": [
+            [
+              10,
+              10,
+              10
+            ],
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              100,
+              100,
+              100
+            ]
+          ],
+          "materials": {
+            "10": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.19
+            },
+            "20": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.18
+            },
+            "100": {
+              "keyword": "*MAT_SPOTWELD",
+              "sigy": 0.64
+            },
+            "901": {
+              "keyword": "*MAT_ELASTIC",
+              "ro": 7.85e-06,
+              "e": 210.0,
+              "pr": 0.3
+            }
+          },
+          "material_count": 4,
+          "has901": true,
+          "sigy10": 0.19
+        },
+        "inventory": {
+          "pid": 32420,
+          "num_nodes": 1946,
+          "num_elements": 1341,
+          "num_solid_elements": 784,
+          "num_shell_elements": 556,
+          "num_beam_elements": 1,
+          "num_parts": 3,
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        "exit": 0,
+        "graphics": false,
+        "isolation": "windows_job",
+        "solver": false,
+        "preferences_unchanged": true,
+        "source_unchanged": true,
+        "config": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+        "exe": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+        "export_sha256": "11f9f4f30dc39a39efb087b29876fc03d23a87c66e812e6e79c5feb8fd682172",
+        "process_receipt": "8e8ba0ddc132de69fe4512d538ee1032bf16fae766a99163ce6e2095611a6a76",
+        "manifest": "75e38c1be7d00d797ed63950399ba1fd91b889590ebff588ed9b5d0021ba2fe3",
+        "log": "decc5ab2bd629c82a33484f1e8f02b8bf30431654ea4e2c209c63464daafa761",
+        "verified": "26002bf8b4f7bec668723eb08cd98b4a23599bcd13191c4a3298ee90abfae4f8"
+      },
+      {
+        "source": {
+          "phase": "delete",
+          "save": "155160916d23419b8e8a2b039a613954",
+          "tree": "22d8c5775eeae8f9dac04fffabeb4518fc607bf0cb02794debcd4a16dca7aef8",
+          "files": {
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+          },
+          "definitions": {
+            "parts": [
+              [
+                10,
+                10,
+                10
+              ],
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                100,
+                100,
+                100
+              ]
+            ],
+            "materials": {
+              "10": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.19
+              },
+              "20": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.18
+              },
+              "100": {
+                "keyword": "*MAT_SPOTWELD",
+                "sigy": 0.64
+              }
+            },
+            "material_count": 3,
+            "has901": false,
+            "sigy10": 0.19
+          },
+          "verified": "65f9791c7bdb61413d47d5fc04ee52d5f7e205a6987bf3930bd538aa12b4d269",
+          "manifest": "a821b2c7cd4fd373d7e185ff021755467aff1bfee97615004cfef905c21002c0",
+          "report": "50187d5f1533fd637af5cfea35613ac7856ce13ae5eb8fb29afffa4df5eab8bf"
+        },
+        "version": "414",
+        "profile": "compact",
+        "head": "5e3412a86e86a682b83b30334c798104d2e32ad5",
+        "tree": "75dc6a763e2188c69f6e2e7442d1053b79d3720c",
+        "snapshot": "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82",
+        "plan": "9e3e427a2c43b43f1257d52197852e0e8ccc80d88f6a17355bb2d81b8d1f06c6",
+        "driver": "c7708230a30e0d1c5ec6a494418debfb1cb0927a91bc15115e9277f595c32d21",
+        "job_id": "960b50c57ce54babbc6aaeafdee13a93",
+        "action": "P02.6_material_readback",
+        "script": "37c904a8596536369104b184b51c43c53294805e194e081eb26d1fb164f5d5b7",
+        "cfile": "ee5ba4a1b0f4df4f941d1484f41b65e0c777e9ccd3c40ea190f6c5d52669500b",
+        "started_at": "2026-12-29T07:46:31.374235+00:00",
+        "run": "e1",
+        "ended_at": "2026-12-29T07:46:38.371916+00:00",
+        "opened": {
+          "directory_only": true,
+          "names": [
+            "mainboltaexpl.k",
+            "includes.k",
+            "bolted_connection_a.k",
+            "control_explicit.k"
+          ],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+          "pid": 27984
+        },
+        "definitions": {
+          "parts": [
+            [
+              10,
+              10,
+              10
+            ],
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              100,
+              100,
+              100
+            ]
+          ],
+          "materials": {
+            "10": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.19
+            },
+            "20": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.18
+            },
+            "100": {
+              "keyword": "*MAT_SPOTWELD",
+              "sigy": 0.64
+            }
+          },
+          "material_count": 3,
+          "has901": false,
+          "sigy10": 0.19
+        },
+        "inventory": {
+          "pid": 27984,
+          "num_nodes": 1946,
+          "num_elements": 1341,
+          "num_solid_elements": 784,
+          "num_shell_elements": 556,
+          "num_beam_elements": 1,
+          "num_parts": 3,
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        "exit": 0,
+        "graphics": false,
+        "isolation": "windows_job",
+        "solver": false,
+        "preferences_unchanged": true,
+        "source_unchanged": true,
+        "config": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+        "exe": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+        "export_sha256": "512ea964ea58f55b34e47f2c16800c2abf4d20c0e7f2b9343d8c484ea73f59fa",
+        "process_receipt": "b522a05dd6d336e8385a872bb630ddc9b7c2dcd9199dc4c48642151949df10d8",
+        "manifest": "692463a89553a31e764b3b5cb4f5b928ab04e472ba4211d80edbcb70c27b3121",
+        "log": "2f1c1e83506eda9a491464602c074b2ae97db325405536e63d51ee815d627632",
+        "verified": "b4ec1984ac81ba9d954b93a0a67105166eb3b7524f8295df9bad07e87b260422"
+      }
+    ],
+    "410": [
+      {
+        "source": {
+          "phase": "insert",
+          "save": "022627d8abc44880bc15262d0f453c53",
+          "tree": "208b353d1d4e57c31f043cabc74df2d8c94ff5401253bb3750f1fbb24d25c23c",
+          "files": {
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+          },
+          "definitions": {
+            "parts": [
+              [
+                10,
+                10,
+                10
+              ],
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                100,
+                100,
+                100
+              ]
+            ],
+            "materials": {
+              "10": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.19
+              },
+              "20": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.18
+              },
+              "100": {
+                "keyword": "*MAT_SPOTWELD",
+                "sigy": 0.64
+              },
+              "901": {
+                "keyword": "*MAT_ELASTIC",
+                "pr": 0.3,
+                "e": 210.0,
+                "ro": 7.85e-06
+              }
+            },
+            "material_count": 4,
+            "has901": true,
+            "sigy10": 0.19
+          },
+          "verified": "50ae909ac18a062c34fb0428af7f32a071be36663f14aa2a7d9c2b367f55df0e",
+          "manifest": "3ef10dc97f43adfd0e1e544aaa2b5e3a2215046f5eeb666e341e902a9032c75a",
+          "report": "c8606504aa7a6385c4976292d7bb9078619904ce19991b290613c787e0ee1992"
+        },
+        "version": "410",
+        "profile": "full",
+        "head": "5e3412a86e86a682b83b30334c798104d2e32ad5",
+        "tree": "75dc6a763e2188c69f6e2e7442d1053b79d3720c",
+        "snapshot": "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82",
+        "plan": "9e3e427a2c43b43f1257d52197852e0e8ccc80d88f6a17355bb2d81b8d1f06c6",
+        "driver": "b3ea456a7e260cdade38fa3cd8cb14b252774ffa9a2737bcc2bf125e144de0c3",
+        "job_id": "88e9b2d526384ff487300eaaaea66bfd",
+        "action": "P02.6_material_readback",
+        "script": "60e13f4f833060b8267d8f412b66fc1b531e49fb1fb1dbd5c9f20af156404ab7",
+        "cfile": "2e7fb1f163aeec18d1ec5923675d28a37c996c85ee098668fa5f43d636872fd5",
+        "started_at": "2026-12-29T08:24:38.409031+00:00",
+        "run": "e2",
+        "ended_at": "2026-12-29T08:24:47.618317+00:00",
+        "opened": {
+          "directory_only": true,
+          "names": [],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+          "pid": 34136,
+          "evidence": "absolute_open_and_exported_cards",
+          "cwd_matches": true,
+          "cards": {
+            "main_control": [
+              "&tend",
+              "&dtplot"
+            ],
+            "energy": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "hourglass": [
+              8,
+              0.1
+            ]
+          }
+        },
+        "definitions": {
+          "parts": [
+            [
+              10,
+              10,
+              10
+            ],
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              100,
+              100,
+              100
+            ]
+          ],
+          "materials": {
+            "10": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.19
+            },
+            "20": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.18
+            },
+            "100": {
+              "keyword": "*MAT_SPOTWELD",
+              "sigy": 0.64
+            },
+            "901": {
+              "keyword": "*MAT_ELASTIC",
+              "pr": 0.3,
+              "e": 210.0,
+              "ro": 7.85e-06
+            }
+          },
+          "material_count": 4,
+          "has901": true,
+          "sigy10": 0.19
+        },
+        "inventory": {
+          "pid": 34136,
+          "num_nodes": 1946,
+          "num_elements": 1341,
+          "num_solid_elements": 784,
+          "num_shell_elements": 556,
+          "num_beam_elements": 1,
+          "num_parts": 3,
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        "exit": 0,
+        "graphics": false,
+        "isolation": "windows_job",
+        "solver": false,
+        "preferences_unchanged": true,
+        "source_unchanged": true,
+        "config": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+        "exe": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+        "export_sha256": "e9c7533dffe9c291619ab45f8efb8f652002beea5de135665f3fe66df5a74dcc",
+        "process_receipt": "820638f654a950b5401e4cf536032ee12eeb765ba302b2f7c531a7090e2dcaac",
+        "manifest": "3d31147f9c7e54b842f8acb1bfcc861eab64d2e523111c02ad47c68f00ec93bd",
+        "log": "1acab69f3bd6fe12fac97d62fc9ce89c718cbfbe80ccf640f9946cba4e76a81c",
+        "verified": "3b9c93111bea98318f508db5c2a8170c9a6d584b4580916f4fd9af5921f54c79"
+      },
+      {
+        "source": {
+          "phase": "delete",
+          "save": "1245aa06a98e4b218ea11f54b7d64c0d",
+          "tree": "22d8c5775eeae8f9dac04fffabeb4518fc607bf0cb02794debcd4a16dca7aef8",
+          "files": {
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+          },
+          "definitions": {
+            "parts": [
+              [
+                10,
+                10,
+                10
+              ],
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                100,
+                100,
+                100
+              ]
+            ],
+            "materials": {
+              "10": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.19
+              },
+              "20": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.18
+              },
+              "100": {
+                "keyword": "*MAT_SPOTWELD",
+                "sigy": 0.64
+              }
+            },
+            "material_count": 3,
+            "has901": false,
+            "sigy10": 0.19
+          },
+          "verified": "50ae909ac18a062c34fb0428af7f32a071be36663f14aa2a7d9c2b367f55df0e",
+          "manifest": "9c3ed4ff83b6bea8766401b267df0d490ce4539ff07647927f97e4b00a48115a",
+          "report": "c8606504aa7a6385c4976292d7bb9078619904ce19991b290613c787e0ee1992"
+        },
+        "version": "410",
+        "profile": "full",
+        "head": "5e3412a86e86a682b83b30334c798104d2e32ad5",
+        "tree": "75dc6a763e2188c69f6e2e7442d1053b79d3720c",
+        "snapshot": "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82",
+        "plan": "9e3e427a2c43b43f1257d52197852e0e8ccc80d88f6a17355bb2d81b8d1f06c6",
+        "driver": "b3ea456a7e260cdade38fa3cd8cb14b252774ffa9a2737bcc2bf125e144de0c3",
+        "job_id": "9696a1840ef34c298ad32bcab9857118",
+        "action": "P02.6_material_readback",
+        "script": "0c634c793a3f5f0c9bcafa88647d20073b4ccbb99c1335e941dfbe1ec7ba467f",
+        "cfile": "280e896a840c781e80d2f250ab2544ffec35b441fdf516a244d78c65fcf7cfc2",
+        "started_at": "2026-12-29T08:24:51.159830+00:00",
+        "run": "e2",
+        "ended_at": "2026-12-29T08:25:00.983354+00:00",
+        "opened": {
+          "directory_only": true,
+          "names": [],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+          "pid": 32864,
+          "evidence": "absolute_open_and_exported_cards",
+          "cwd_matches": true,
+          "cards": {
+            "main_control": [
+              "&tend",
+              "&dtplot"
+            ],
+            "energy": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "hourglass": [
+              8,
+              0.1
+            ]
+          }
+        },
+        "definitions": {
+          "parts": [
+            [
+              10,
+              10,
+              10
+            ],
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              100,
+              100,
+              100
+            ]
+          ],
+          "materials": {
+            "10": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.19
+            },
+            "20": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.18
+            },
+            "100": {
+              "keyword": "*MAT_SPOTWELD",
+              "sigy": 0.64
+            }
+          },
+          "material_count": 3,
+          "has901": false,
+          "sigy10": 0.19
+        },
+        "inventory": {
+          "pid": 32864,
+          "num_nodes": 1946,
+          "num_elements": 1341,
+          "num_solid_elements": 784,
+          "num_shell_elements": 556,
+          "num_beam_elements": 1,
+          "num_parts": 3,
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        "exit": 0,
+        "graphics": false,
+        "isolation": "windows_job",
+        "solver": false,
+        "preferences_unchanged": true,
+        "source_unchanged": true,
+        "config": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+        "exe": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+        "export_sha256": "de725377f443d8fc6871a3a42918ed0506cdeeb668a307154569a97f3b394003",
+        "process_receipt": "1820075d621c2ad3b562d9881695bb9995fcda159a3fc07cc4f1c0d6c3164faf",
+        "manifest": "f218cd9aa7cde65412044ce4ae43ff3b38d7d651649303fe39c5dbcbc45414b5",
+        "log": "98604f55ef4618f39cb0b23b98ed323e7fd50abff40b34149fa563dc553e6ae5",
+        "verified": "3e5d9205d9a39a4c5afda9ceb6805052c1db3b01e73dd644d5115d3d5b61f2d6"
+      }
+    ],
+    "411": [
+      {
+        "source": {
+          "phase": "insert",
+          "save": "4302b4b7b94e47399c3b3cfb17867615",
+          "tree": "208b353d1d4e57c31f043cabc74df2d8c94ff5401253bb3750f1fbb24d25c23c",
+          "files": {
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+          },
+          "definitions": {
+            "parts": [
+              [
+                10,
+                10,
+                10
+              ],
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                100,
+                100,
+                100
+              ]
+            ],
+            "materials": {
+              "10": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.19
+              },
+              "20": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.18
+              },
+              "100": {
+                "keyword": "*MAT_SPOTWELD",
+                "sigy": 0.64
+              },
+              "901": {
+                "keyword": "*MAT_ELASTIC",
+                "pr": 0.3,
+                "e": 210.0,
+                "ro": 7.85e-06
+              }
+            },
+            "material_count": 4,
+            "has901": true,
+            "sigy10": 0.19
+          },
+          "verified": "31008fc51f144a721ca1bda117fb775b102f5cb025f6654b8fbb48223548a2c8",
+          "manifest": "f433904c5f8dcfccfdcfe99f95a9dad5364b6d309732ac0a122550d3a2dc0ac6",
+          "report": "4f1cd6dfd0422285475f7eedddf3f809c36eca06f0c0433db78c8db954f04a89"
+        },
+        "version": "411",
+        "profile": "compact",
+        "head": "5e3412a86e86a682b83b30334c798104d2e32ad5",
+        "tree": "75dc6a763e2188c69f6e2e7442d1053b79d3720c",
+        "snapshot": "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82",
+        "plan": "9e3e427a2c43b43f1257d52197852e0e8ccc80d88f6a17355bb2d81b8d1f06c6",
+        "driver": "b3ea456a7e260cdade38fa3cd8cb14b252774ffa9a2737bcc2bf125e144de0c3",
+        "job_id": "7a144c78916b44c388bb8a9a530cb63a",
+        "action": "P02.6_material_readback",
+        "script": "6b2bc6db88683d152938e02e9bf5ccf706270666181eb0aaa32e3fffe57c65be",
+        "cfile": "4d49c2894dccb28329b4844832c2c1fef83bc6dddcfa93007ca43cceb146a9ad",
+        "started_at": "2026-12-29T08:25:04.837425+00:00",
+        "run": "e2",
+        "ended_at": "2026-12-29T08:25:11.494424+00:00",
+        "opened": {
+          "directory_only": true,
+          "names": [],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+          "pid": 17060,
+          "evidence": "absolute_open_and_exported_cards",
+          "cwd_matches": true,
+          "cards": {
+            "main_control": [
+              "&tend",
+              "&dtplot"
+            ],
+            "energy": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "hourglass": [
+              8,
+              0.1
+            ]
+          }
+        },
+        "definitions": {
+          "parts": [
+            [
+              10,
+              10,
+              10
+            ],
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              100,
+              100,
+              100
+            ]
+          ],
+          "materials": {
+            "10": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.19
+            },
+            "20": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.18
+            },
+            "100": {
+              "keyword": "*MAT_SPOTWELD",
+              "sigy": 0.64
+            },
+            "901": {
+              "keyword": "*MAT_ELASTIC",
+              "pr": 0.3,
+              "e": 210.0,
+              "ro": 7.85e-06
+            }
+          },
+          "material_count": 4,
+          "has901": true,
+          "sigy10": 0.19
+        },
+        "inventory": {
+          "pid": 17060,
+          "num_nodes": 1946,
+          "num_elements": 1341,
+          "num_solid_elements": 784,
+          "num_shell_elements": 556,
+          "num_beam_elements": 1,
+          "num_parts": 3,
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        "exit": 0,
+        "graphics": false,
+        "isolation": "windows_job",
+        "solver": false,
+        "preferences_unchanged": true,
+        "source_unchanged": true,
+        "config": "39843ae89cb8faf43b8b891b5d4133629ca011abb5c1dd9b2e47861d20e676f7",
+        "exe": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+        "export_sha256": "d5a4a29b1a7ed5158a432d7b287325c7bd0bc6b8cee1af500eee979b46a7989e",
+        "process_receipt": "c219dcd0a67a1cd743fac99b1fc97d6b6d339a3e11394fcccb0c2a296aeb0962",
+        "manifest": "922cee3b80ef9ddd7d796d0e006639bbc394bb22edb29aa3ca7d7ee50cf3be09",
+        "log": "6a9ee0a40c60465a6ef837582bc3c016dfe06cb53d3eb89e122771ded97e9a77",
+        "verified": "9c36f616555421a67bb17b3eec05eb12ad194eff80ab68b596bfa324e4fcb2db"
+      },
+      {
+        "source": {
+          "phase": "delete",
+          "save": "c36e7280072c4e6faa79885dedc94980",
+          "tree": "22d8c5775eeae8f9dac04fffabeb4518fc607bf0cb02794debcd4a16dca7aef8",
+          "files": {
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+          },
+          "definitions": {
+            "parts": [
+              [
+                10,
+                10,
+                10
+              ],
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                100,
+                100,
+                100
+              ]
+            ],
+            "materials": {
+              "10": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.19
+              },
+              "20": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.18
+              },
+              "100": {
+                "keyword": "*MAT_SPOTWELD",
+                "sigy": 0.64
+              }
+            },
+            "material_count": 3,
+            "has901": false,
+            "sigy10": 0.19
+          },
+          "verified": "31008fc51f144a721ca1bda117fb775b102f5cb025f6654b8fbb48223548a2c8",
+          "manifest": "c20ded6cc968958b446dffc621128ac824712bff5ad0ed9192447d1994c1c82e",
+          "report": "4f1cd6dfd0422285475f7eedddf3f809c36eca06f0c0433db78c8db954f04a89"
+        },
+        "version": "411",
+        "profile": "compact",
+        "head": "5e3412a86e86a682b83b30334c798104d2e32ad5",
+        "tree": "75dc6a763e2188c69f6e2e7442d1053b79d3720c",
+        "snapshot": "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82",
+        "plan": "9e3e427a2c43b43f1257d52197852e0e8ccc80d88f6a17355bb2d81b8d1f06c6",
+        "driver": "b3ea456a7e260cdade38fa3cd8cb14b252774ffa9a2737bcc2bf125e144de0c3",
+        "job_id": "ffcc9563245c4f4faf954f610d9ccd93",
+        "action": "P02.6_material_readback",
+        "script": "e0d80c3ad97f18e4c9bed6bc2d4dd418a3955146b9f7c45af41129439a881b2f",
+        "cfile": "e2fbf60b8a66f889c50e859dcb0c9e44a7aed94d5e7c5046c889d99a3b489525",
+        "started_at": "2026-12-29T08:25:13.459774+00:00",
+        "run": "e2",
+        "ended_at": "2026-12-29T08:25:18.575557+00:00",
+        "opened": {
+          "directory_only": true,
+          "names": [],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+          "pid": 18984,
+          "evidence": "absolute_open_and_exported_cards",
+          "cwd_matches": true,
+          "cards": {
+            "main_control": [
+              "&tend",
+              "&dtplot"
+            ],
+            "energy": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "hourglass": [
+              8,
+              0.1
+            ]
+          }
+        },
+        "definitions": {
+          "parts": [
+            [
+              10,
+              10,
+              10
+            ],
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              100,
+              100,
+              100
+            ]
+          ],
+          "materials": {
+            "10": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.19
+            },
+            "20": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.18
+            },
+            "100": {
+              "keyword": "*MAT_SPOTWELD",
+              "sigy": 0.64
+            }
+          },
+          "material_count": 3,
+          "has901": false,
+          "sigy10": 0.19
+        },
+        "inventory": {
+          "pid": 18984,
+          "num_nodes": 1946,
+          "num_elements": 1341,
+          "num_solid_elements": 784,
+          "num_shell_elements": 556,
+          "num_beam_elements": 1,
+          "num_parts": 3,
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        "exit": 0,
+        "graphics": false,
+        "isolation": "windows_job",
+        "solver": false,
+        "preferences_unchanged": true,
+        "source_unchanged": true,
+        "config": "39843ae89cb8faf43b8b891b5d4133629ca011abb5c1dd9b2e47861d20e676f7",
+        "exe": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+        "export_sha256": "6d5482053c5141d9aa03da9fcae928ab7dc483489f9f6f274285a5ca3431bcea",
+        "process_receipt": "d748f6697d4377dd8d1ccac659821cb6600baf0b4312178133ff23ad20a81e2f",
+        "manifest": "014bdb88934fd05b01301e5ef32cf5f1c9912d288f7ba3b8c2b2a4971e5c2dfc",
+        "log": "f318ad3753bfa5f01401c4434cfe08446f4f27db77bb5691218362bd920c839d",
+        "verified": "d4dc1275071eefbc20f133af3c9a3833a175a9c44b0693f7d3be936cfe87bc17"
+      }
+    ],
+    "412": [
+      {
+        "source": {
+          "phase": "insert",
+          "save": "b39c3fec6c2445f3b6eff816144d9886",
+          "tree": "208b353d1d4e57c31f043cabc74df2d8c94ff5401253bb3750f1fbb24d25c23c",
+          "files": {
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+          },
+          "definitions": {
+            "parts": [
+              [
+                10,
+                10,
+                10
+              ],
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                100,
+                100,
+                100
+              ]
+            ],
+            "materials": {
+              "10": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.19
+              },
+              "20": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.18
+              },
+              "100": {
+                "keyword": "*MAT_SPOTWELD",
+                "sigy": 0.64
+              },
+              "901": {
+                "keyword": "*MAT_ELASTIC",
+                "pr": 0.3,
+                "e": 210.0,
+                "ro": 7.85e-06
+              }
+            },
+            "material_count": 4,
+            "has901": true,
+            "sigy10": 0.19
+          },
+          "verified": "ac5a1acae0e0ba20d1878470445ecacb3a0eea635be14056cb0e12ef2cdc4a8c",
+          "manifest": "73e903e67ae7cc7d5210e4329b36811237a812fe4b77cf086f7c8c68f049e30f",
+          "report": "112aa6b0f78c8df01ce8dbe46509373afe0c397f0766591552666857e30733ec"
+        },
+        "version": "412",
+        "profile": "full",
+        "head": "5e3412a86e86a682b83b30334c798104d2e32ad5",
+        "tree": "75dc6a763e2188c69f6e2e7442d1053b79d3720c",
+        "snapshot": "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82",
+        "plan": "9e3e427a2c43b43f1257d52197852e0e8ccc80d88f6a17355bb2d81b8d1f06c6",
+        "driver": "b3ea456a7e260cdade38fa3cd8cb14b252774ffa9a2737bcc2bf125e144de0c3",
+        "job_id": "afdeb76f17e447cebbd71ce5ad8ad982",
+        "action": "P02.6_material_readback",
+        "script": "a742be373a980e6514626dc359033902f6d7434b7391fa2991f8d6ca7a037e23",
+        "cfile": "57561026835303cd60911c2834f37bdb2753c758ad8049349656562086f923be",
+        "started_at": "2026-12-29T08:25:20.286879+00:00",
+        "run": "e2",
+        "ended_at": "2026-12-29T08:25:31.981318+00:00",
+        "opened": {
+          "directory_only": true,
+          "names": [],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+          "pid": 3560,
+          "evidence": "absolute_open_and_exported_cards",
+          "cwd_matches": true,
+          "cards": {
+            "main_control": [
+              "&tend",
+              "&dtplot"
+            ],
+            "energy": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "hourglass": [
+              8,
+              0.1
+            ]
+          }
+        },
+        "definitions": {
+          "parts": [
+            [
+              10,
+              10,
+              10
+            ],
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              100,
+              100,
+              100
+            ]
+          ],
+          "materials": {
+            "10": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.19
+            },
+            "20": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.18
+            },
+            "100": {
+              "keyword": "*MAT_SPOTWELD",
+              "sigy": 0.64
+            },
+            "901": {
+              "keyword": "*MAT_ELASTIC",
+              "pr": 0.3,
+              "e": 210.0,
+              "ro": 7.85e-06
+            }
+          },
+          "material_count": 4,
+          "has901": true,
+          "sigy10": 0.19
+        },
+        "inventory": {
+          "pid": 3560,
+          "num_nodes": 1946,
+          "num_elements": 1341,
+          "num_solid_elements": 784,
+          "num_shell_elements": 556,
+          "num_beam_elements": 1,
+          "num_parts": 3,
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        "exit": 0,
+        "graphics": false,
+        "isolation": "windows_job",
+        "solver": false,
+        "preferences_unchanged": true,
+        "source_unchanged": true,
+        "config": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+        "exe": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+        "export_sha256": "441375c9c0bd488407f8c6c90024cb1662cb08fe5ca88b72392b7708aaf87e2c",
+        "process_receipt": "6a84ee52213a88490ff538021048c5ea5d1b76187f04dc530f419f2d1bbf6915",
+        "manifest": "b54f352dd6fc63a5635e62fd66ae717b62a808d287fa45e1ee58793679976762",
+        "log": "b39334bd871e1a917337d6d31512b593d395f19e0cb29d8f8c07b0f2f86101cc",
+        "verified": "6072cdf36bea3c2bb2cd6dd7faa699b782e080517f6847f75697920008e6f492"
+      },
+      {
+        "source": {
+          "phase": "delete",
+          "save": "64f2198eca954a99b7293eeda498eb9a",
+          "tree": "22d8c5775eeae8f9dac04fffabeb4518fc607bf0cb02794debcd4a16dca7aef8",
+          "files": {
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+          },
+          "definitions": {
+            "parts": [
+              [
+                10,
+                10,
+                10
+              ],
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                100,
+                100,
+                100
+              ]
+            ],
+            "materials": {
+              "10": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.19
+              },
+              "20": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "sigy": 0.18
+              },
+              "100": {
+                "keyword": "*MAT_SPOTWELD",
+                "sigy": 0.64
+              }
+            },
+            "material_count": 3,
+            "has901": false,
+            "sigy10": 0.19
+          },
+          "verified": "ac5a1acae0e0ba20d1878470445ecacb3a0eea635be14056cb0e12ef2cdc4a8c",
+          "manifest": "caa8282c429449f4562224791929464d0ae4fda2f063b22ab43257ee5d8fd67b",
+          "report": "112aa6b0f78c8df01ce8dbe46509373afe0c397f0766591552666857e30733ec"
+        },
+        "version": "412",
+        "profile": "full",
+        "head": "5e3412a86e86a682b83b30334c798104d2e32ad5",
+        "tree": "75dc6a763e2188c69f6e2e7442d1053b79d3720c",
+        "snapshot": "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82",
+        "plan": "9e3e427a2c43b43f1257d52197852e0e8ccc80d88f6a17355bb2d81b8d1f06c6",
+        "driver": "b3ea456a7e260cdade38fa3cd8cb14b252774ffa9a2737bcc2bf125e144de0c3",
+        "job_id": "68549758ac7f452ab75139501d678065",
+        "action": "P02.6_material_readback",
+        "script": "e779b6f1cd801553baccf31ed7a81c0a39ab0a5128c40a623c6b4c0b514ceefc",
+        "cfile": "4a001ee3efa5ef9e8525d1511d170f7846f06fc16ae42ba234176b7c0fb1c7e4",
+        "started_at": "2026-12-29T08:25:34.544115+00:00",
+        "run": "e2",
+        "ended_at": "2026-12-29T08:25:41.400750+00:00",
+        "opened": {
+          "directory_only": true,
+          "names": [],
+          "main_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+          "pid": 27220,
+          "evidence": "absolute_open_and_exported_cards",
+          "cwd_matches": true,
+          "cards": {
+            "main_control": [
+              "&tend",
+              "&dtplot"
+            ],
+            "energy": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "hourglass": [
+              8,
+              0.1
+            ]
+          }
+        },
+        "definitions": {
+          "parts": [
+            [
+              10,
+              10,
+              10
+            ],
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              100,
+              100,
+              100
+            ]
+          ],
+          "materials": {
+            "10": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.19
+            },
+            "20": {
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "sigy": 0.18
+            },
+            "100": {
+              "keyword": "*MAT_SPOTWELD",
+              "sigy": 0.64
+            }
+          },
+          "material_count": 3,
+          "has901": false,
+          "sigy10": 0.19
+        },
+        "inventory": {
+          "pid": 27220,
+          "num_nodes": 1946,
+          "num_elements": 1341,
+          "num_solid_elements": 784,
+          "num_shell_elements": 556,
+          "num_beam_elements": 1,
+          "num_parts": 3,
+          "part_ids": [
+            10,
+            20,
+            100
+          ]
+        },
+        "exit": 0,
+        "graphics": false,
+        "isolation": "windows_job",
+        "solver": false,
+        "preferences_unchanged": true,
+        "source_unchanged": true,
+        "config": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+        "exe": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+        "export_sha256": "3dbdb5e31a88baf116498bad5d74dc60480fd8c1b49abe5740989df523fac0e1",
+        "process_receipt": "cc3b4ecac283832468e7b1b115f44657157b4b659499c48a5a3eee7c1240a601",
+        "manifest": "8a981c92639ddaf3f508a7975b222df1e708acdfe69bcb67cdad75a69d7588ab",
+        "log": "f57181087b9c387604a29745a3150a218de2b18ee20fc02ee7199c3e8c4a80a9",
+        "verified": "e6f9b8e02751d6033ca7bd947e94315a761991e049dfeea38f35f7b929c230e0"
+      }
+    ]
+  },
+  "nonoverlap": true,
+  "native_jobs": 30
+}
