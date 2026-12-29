@@ -96,7 +96,9 @@ def validate_parameters(schema, values):
                 local_refs(child)
     local_refs(schema)
     ParameterValidator.check_schema(schema)
-    parameters = {name: entry["default"] for name,entry in schema.get("properties",{}).items() if "default" in entry}
+    # Boolean JSON Schemas permit or forbid a property but cannot supply a default.
+    parameters = {name: entry["default"] for name, entry in schema.get("properties", {}).items()
+                  if isinstance(entry, dict) and "default" in entry}
     parameters.update(values or {})
     errors = sorted(ParameterValidator(schema).iter_errors(parameters), key=lambda error: str(error.path))
     if errors:
@@ -109,8 +111,18 @@ def load_legacy(path):
     path = Path(path)
     if path.stat().st_size > 1024 * 1024:
         raise ValueError("Legacy recipe exceeds 1 MiB")
-    definition = json.loads(path.read_text(encoding="utf8"))
-    if definition.get("schema_version") != 1 or definition.get("kind") != "native_macro":
+
+    def unique(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise ValueError("Duplicate keys in legacy JSON recipe")
+        return obj
+
+    definition = json.loads(path.read_text(encoding="utf8"), object_pairs_hook=unique)
+    required = {"name", "language", "code", "defaults", "outputs", "expected_counts"}
+    if (not isinstance(definition, dict) or not required.issubset(definition)
+            or type(definition.get("schema_version")) is not int or definition["schema_version"] != 1
+            or definition.get("kind") != "native_macro"):
         raise ValueError("Unsupported legacy JSON recipe")
     numeric_parameters(definition["defaults"])
     output_contract(definition["outputs"])
@@ -471,7 +483,9 @@ class RecipeTools:
         definition=load_legacy(source)
         if fingerprint(source) != source_identity:
             raise ValueError("Legacy recipe changed while it was read")
-        parameters=numeric_parameters(parameters or {})
+        if isinstance(parameters, dict) and not all(isinstance(name, str) for name in parameters):
+            raise ValueError("Legacy parameter names must be strings")
+        parameters = numeric_parameters({} if parameters is None else parameters)
         if set(parameters)-definition["defaults"].keys():
             raise ValueError("Unknown macro parameters")
         checked_dependencies(source.parent/"assets",definition)
