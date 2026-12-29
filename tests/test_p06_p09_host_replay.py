@@ -6,6 +6,7 @@ import subprocess
 
 import pytest
 
+from tests.assembly_source_evidence import check_assembly_source
 from tests.p06_p09_replay import (
     EVIDENCE,
     HEAD,
@@ -236,7 +237,8 @@ def test_save_output_retains_contact_card_content_for_both_profiles():
     for key in ("head", "tree", "snapshot", "count"):
         assert source[key] == entry[key]
     assert source["dirty"] is False
-    assert all(digest((ROOT / path).read_bytes()) == token for path, token in source["files"].items())
+    for path, token in source["files"].items():
+        check_assembly_source(path, token)
     previous = (EVIDENCE / "p06-contact-creation/transaction-replay.json").read_bytes()
     assert digest(previous) == entry["old_five"]
     old = json.loads(previous)

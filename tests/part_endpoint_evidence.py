@@ -2,6 +2,9 @@
 import hashlib
 from pathlib import Path
 
+from tests.assembly_source_evidence import OPERATIONS, check_assembly_source
+from tests.result_macro_pick_evidence import RESULT_PICKS, check_result_macro_source
+
 ROOT = Path(__file__).resolve().parents[1]
 QUERY = "src/ls_prepost_mcp/entity_query.py"
 SELECTORS = "src/ls_prepost_mcp/domain/model/selectors.py"
@@ -30,6 +33,12 @@ def digest(path):
 
 def check_endpoint_source(path, measured):
     """Keep the measured digest and independently verify the post-change modules."""
+    if path == RESULT_PICKS:
+        check_result_macro_source(path, measured)
+        return
+    if path == OPERATIONS:
+        check_assembly_source(path, measured)
+        return
     if path in SOURCE_PAIRS:
         prior, current = SOURCE_PAIRS[path]
         assert measured == prior and prior != current, path

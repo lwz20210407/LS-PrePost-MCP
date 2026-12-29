@@ -2,6 +2,7 @@
 import hashlib
 from pathlib import Path
 
+from tests.assembly_source_evidence import OPERATIONS, check_assembly_source
 from tests.part_endpoint_evidence import SOURCE_PAIRS, check_endpoint_source
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +14,9 @@ AFTER = "bda875f4438704deac6f765e3fd28bd9e0612f51376f1ccfa40acc2579f25803"
 def check_after_d75(path, measured):
     """Reconstruct the archived reader and caller. All other modules are unchanged."""
     raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+    if path == OPERATIONS:
+        check_assembly_source(path, measured)
+        return
     if path in SOURCE_PAIRS:
         check_endpoint_source(path, measured)
         return

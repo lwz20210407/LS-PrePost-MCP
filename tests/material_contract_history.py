@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from ls_prepost_mcp import model_recipes
+from tests.assembly_source_evidence import check_assembly_source
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "docs/decisions/evidence/p02-p03-material-routing"
@@ -98,7 +99,7 @@ def save_output_route():
 def contact_source(path):
     """Check the live source as well as the earlier contact replay's binding."""
     data = save_output_route()
-    assert digest(ROOT / path) == data["sources_lf"][path], path
+    check_assembly_source(path, data["sources_lf"][path])
     return data["prior_sources_lf"][path]
 
 
