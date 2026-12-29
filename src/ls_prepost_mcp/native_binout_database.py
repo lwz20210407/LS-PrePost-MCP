@@ -18,7 +18,7 @@ from . import native_spcforc_xy as spc
 from .core.contracts import JobResult
 from .domain.results import mpp_shards
 from .jobs import fingerprint
-from .native.versions import require_capability
+from .native.versions import require_capability, require_rbdout_xy
 from .native_energy import ATOL_FACTOR, RTOL, TIME_RTOL, digest, identity
 from .native_numbers import parse_native_number
 from .native_results import finish_native
@@ -102,6 +102,8 @@ def prepare(service, source, options):
     profile = require_capability(executable, "batch")
     if profile["version_source"] != "file_version_resource" or not profile["file_version"]:
         raise ValueError("Native binout comparison requires executable file version evidence")
+    if name == "rbdout":
+        require_rbdout_xy(profile)
     return InputPlan(files, owner, identity(executable), profile["file_version"], symbol)
 
 

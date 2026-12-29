@@ -58,6 +58,36 @@ def uses_binout_xy(file_version):
     return file_version in BINOUT_XY_BUILDS
 
 
+def has_exact_version_resource(profile, expected):
+    """Verify all version fields, including the fixed resource, for build-specific formats."""
+    return (
+        isinstance(expected, str) and re.fullmatch(r"[0-9]+(?:\.[0-9]+){3}", expected) is not None
+        and profile.get("version_source") == "file_version_resource"
+        and profile.get("resource_conflict") is False
+        and profile.get("resource_string_conflict") is False
+        and all(profile.get(key) == expected for key in ("file_version", "product_version", "fixed_file_version"))
+    )
+
+
+def rbdout_xy_layout(file_version):
+    """Exact first-line layout of the single-body global_dy plot. Other databases retain their policy."""
+    if uses_binout_xy(file_version):
+        return "empty_title"
+    if file_version == "4.14.0.1":
+        return "component_only"
+    return None
+
+
+def require_rbdout_xy(profile):
+    """Earlier builds keep their recorded resource policy, including the known 4.11 fixed-resource exception."""
+    version = profile.get("file_version")
+    layout = rbdout_xy_layout(version)
+    if layout is None or profile.get("version_source") != "file_version_resource":
+        raise ValueError("Unsupported RBDOUT XY build")
+    if layout == "component_only" and not has_exact_version_resource(profile, version):
+        raise ValueError("RBDOUT XY requires matching file, product and fixed version resources")
+
+
 # PR #87: relative dependency names under an ASCII job root, UTF-8 cfile.
 # Keyed by observed file resource, not an executable filename/family guess.
 # True preserves that observation; it does not certify every Unicode filename.

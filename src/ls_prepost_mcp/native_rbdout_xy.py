@@ -9,19 +9,25 @@ import numpy as np
 
 from . import native_binout_xy as xy
 from .native import commands
-from .native.versions import uses_binout_xy
+from .native.versions import rbdout_xy_layout
 from .native_energy import digest
 
 SYMBOL = "rbdout/global_dy"
+_COMPONENT_ONLY_REPLAY = (
+    "$# LS-PrePost command file created by LS-PrePost(R) 2027 R1 (v4.14) - 06Nov2026 -64bit-Window"
+)
 
 
 @dataclass(frozen=True)
 class Request:
     body_id: int
     column: int
+    file_version: str
     component = "global_dy"
 
     def __post_init__(self):
+        if rbdout_xy_layout(self.file_version) is None:
+            raise ValueError("Unsupported RBDOUT XY build")
         if type(self.body_id) is not int or not 1 <= self.body_id <= 2_000_000_000:
             raise ValueError("Invalid RBDOUT body ID")
         if type(self.column) is not int or self.column < 0:
@@ -46,8 +52,7 @@ class Request:
 
 def select(plan, data):
     if (
-        not uses_binout_xy(plan.file_version)
-        or plan.owner.name != "binout"
+        plan.owner.name != "binout"
         or plan.symbol != SYMBOL
         or data["database"] != "rbdout"
         or data["branch"] is not None
@@ -56,7 +61,7 @@ def select(plan, data):
         or len(data["stored_columns"]) != 1
     ):
         raise ValueError("Native RBDOUT needs one global_dy ID in binout on a supported build")
-    return Request(data["ids"][0], data["stored_columns"][0])
+    return Request(data["ids"][0], data["stored_columns"][0], plan.file_version)
 
 
 def registry(owner: Path, request: Request, states: int) -> dict:
@@ -85,12 +90,15 @@ def read_xy(path: Path, request: Request, states: int, expected: dict):
     replay = folder / "lspost.cfile"
     if replay.resolve(strict=True) != replay or not 0 < replay.stat().st_size <= 8192:
         raise ValueError("Missing or invalid RBDOUT replay log")
+    component_only = rbdout_xy_layout(request.file_version) == "component_only"
     lines = replay.read_text(encoding="ascii").splitlines()
     if (
         len(lines) < 2 or not lines[0].startswith("$# LS-PrePost command file created by ")
+        or (lines[0] == _COMPONENT_ONLY_REPLAY) != component_only
         or not lines[1].startswith("$# Created on ")
         or lines[2:] != (folder / "commands.cfile").read_text(encoding="ascii").splitlines()
     ):
         raise ValueError("Recorded RBDOUT plot does not match the requested body and direction")
-    x, y = xy.read_table(path, ",global_dy", request.header, states, 1)
+    first_line = "global_dy" if component_only else ",global_dy"
+    x, y = xy.read_table(path, first_line, request.header, states, 1)
     return x, y, dict(**expected, native_title_present=False, replay_sha256=digest(replay))

@@ -45,11 +45,39 @@ RBDOUT = {
 }
 
 
+D99 = "0921b3a6335e1921d3d1ad03c870603c2a3d8a10"
+COMPONENT_ONLY = {
+    "native/versions.py": "a22f07af3c13bc41f3fe3c646de9262e6020fb76b2480c759887b48d1e976c5f",
+    "native_rbdout_xy.py": "88a8f1b9115ebd13c21d53d72a46954eacd4334c2e35549daa92c6f1c019297f",
+    "native_binout_database.py": "54aad0be0f44e0483ffe467a87733ca58cef4ea52bc84eaa206303965ce74637",
+    "results_target_tools.py": "5fe0335b50253e4bc8916c5a5e26a5b8ea222ea75c8ddb49129b0995217e8fe5",
+}
+
+
+def checked_d99_source(path):
+    """Lock the old four-build RBDOUT reader and the separate exact-resource 4.14 extension."""
+    assert path.resolve(strict=True) == path
+    name = path.relative_to(PACKAGE).as_posix()
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    if name not in COMPONENT_ONLY:
+        return raw
+    assert hashlib.sha256(raw).hexdigest() == COMPONENT_ONLY[name]
+    prior = subprocess.check_output(["git", "show", D99 + ":src/ls_prepost_mcp/" + name], cwd=ROOT)
+    if name == "native/versions.py":
+        assert hashlib.sha256(prior).hexdigest() == EXPECTED[name][1]
+        start, stop = b"def has_exact_version_resource(", b"# PR #87: relative dependency names"
+        assert raw[:raw.index(start)] + raw[raw.index(stop):] == prior
+        assert b"def require_rbdout_xy(" in raw[raw.index(start):raw.index(stop)]
+    else:
+        assert hashlib.sha256(prior).hexdigest() == RBDOUT[name]
+    return prior
+
+
 def checked_d94_source(path):
     """Lock both the original beam modules and the exact RBDOUT addition."""
     assert path.resolve(strict=True) == path
     name = path.relative_to(PACKAGE).as_posix()
-    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    raw = checked_d99_source(path)
     if name not in RBDOUT:
         return raw
     assert hashlib.sha256(raw).hexdigest() == RBDOUT[name]
