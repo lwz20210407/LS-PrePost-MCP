@@ -144,6 +144,26 @@ def feature_replay():
             old_blob = reader["tree"] + ":src/ls_prepost_mcp/" + name
             blob = subprocess.check_output(["git", "show", old_blob], cwd=ROOT)
             assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == modules[name]
+    endpoint_path = EV / "g04-endpoint-geometry/geometry-replay.json"
+    assert digest(endpoint_path) == "7ebfd3192908fdb50734ffa9a5fc6ed543e5e7a224b4ee14d6d1764ce4ed8e01"
+    endpoint = json.loads(endpoint_path.read_bytes())
+    assert endpoint["previous_sha256_lf"] == digest(current_path)
+    assert endpoint["tree"] == "b24aa2a8a5b1b4373bc6ec1ecfc644e084ff6417" and endpoint["source_file_count"] == 1407
+    assert endpoint["measured_source"] == dict(
+        actual_git_head="3b497c6068c2c70b976ac9592892546dedab384b", working_tree_dirty=False,
+        source_snapshot_sha256="3e04c8da4e7e6fe5f10268387ee2007a600004e847fa8d65664a8868dc4dacf1",
+        git_diff_sha256=hashlib.sha256(b"").hexdigest(),
+    )
+    assert endpoint["source_before_after_equal"] and all(endpoint[k] == current_run[k] for k in same)
+    latest_modules = endpoint["modules_sha256_lf"]
+    added = {"domain/model/endpoint_ownership.py", "domain/model/selectors.py"}
+    assert latest_modules.keys() == bound.keys() | added
+    changed = sorted(name for name, token in latest_modules.items() if bound.get(name) != token)
+    assert changed == endpoint["changed_sources"] == sorted(added | {"entity_query.py"})
+    old_blob = current_run["tree"] + ":src/ls_prepost_mcp/entity_query.py"
+    blob = subprocess.check_output(["git", "show", old_blob], cwd=ROOT)
+    assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == bound["entity_query.py"]
+    for name, token in latest_modules.items():
         assert digest(ROOT / "src/ls_prepost_mcp" / name) == token
     all_jobs = set()
     baseline = 0
@@ -199,7 +219,15 @@ def feature_replay():
             for uid in entries.values():
                 assert len(uid) == 32 and int(uid, 16) >= 0 and uid not in history
                 history.add(uid)
-    assert len(history) == 676
+    assert len(history) == endpoint["history_unique_jobs"] == 676
+    for row, prior in zip(endpoint["cases"], current_run["cases"], strict=True):
+        assert row == dict(prior, runs=row["runs"]) and row["runs"].keys() == prior["runs"].keys()
+        for profile, entries in row["runs"].items():
+            assert entries.keys() == prior["runs"][profile].keys()
+            for uid in entries.values():
+                assert len(uid) == 32 and int(uid, 16) >= 0 and uid not in history
+                history.add(uid)
+    assert len(history) == 728
     return replay
 
 
