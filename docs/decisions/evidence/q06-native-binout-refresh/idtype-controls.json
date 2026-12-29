@@ -1,0 +1,188 @@
+{
+  "audit": "de17782e0a5ef7311ce5378ab1024c2061ff5c1eadf432763b7d0ef9b543315d",
+  "controls": {
+    "413": {
+      "artifacts": {
+        "commands.cfile": "d8f64fabd703e83041fbfd1bdcb59d45ac1b24bf55d27cc81b6e2d8f46a21d91",
+        "diagnose.csv": "7b5c1a3a57d4fbb949b9c83d1e8eaffe84fdb274f64a2449da4c4c3686fcbf2f",
+        "diagnose.scl": "5e670c81a89eb401fd1a504e86e2de04614acc91e3f42c0399ad3d7c8ea786f9",
+        "engine-result.json": "d6d022c0565627274e07b7edb16c02438b6f3fd2c72cbc6c60b9f3fbd3e63a9c",
+        "job.json": "249e01c2d2747ac6cc811ca311aaa53dff971324d5fb435fbea8d6ace907b9b4"
+      },
+      "csv_lines_crlf": [
+        "case,id,type,ni_ok,ni,ids_ok,uid0,n_ok,n,t_ok,v_ok,id2,type2,t38,v38,v46",
+        "rcforc_FORCE_Y_MASTER,2,17,1,2,1,2,1,1000,1,1,2,17,0.18487086892127991,-45.126487731933594,-0.35756173729896545",
+        "rcforc_FORCE_Y_SLAVE,2,18,1,2,1,2,1,1000,1,1,2,18,0.18487086892127991,-45.126487731933594,-0.35756173729896545",
+        "rcforc_FORCE_Y_None,2,18,1,2,1,2,1,1000,1,1,2,18,0.18487086892127991,-45.126487731933594,-0.35756173729896545",
+        "spcforc_FORCE_X_None,100062,18,1,45,1,100062,1,1000,1,1,100062,18,0.18507996201515198,-987.125,-987.125",
+        "spcforc_FORCE_X_ID,100062,38,1,45,1,100062,1,1000,1,1,100062,38,0.18507996201515198,-987.125,-987.125",
+        "spcforc_FORCE_X_None,100093,38,1,45,1,100062,1,1000,1,1,100093,38,0.18507996201515198,-987.125,-987.125",
+        "spcforc_MOMENT_X_None,100062,38,1,45,1,100062,1,1000,1,1,100062,38,0.18507996201515198,-987.125,-987.125",
+        "spcforc_MOMENT_X_ID,100062,38,1,45,1,100062,1,1000,1,1,100062,38,0.18507996201515198,-987.125,-987.125",
+        "elout_AXIAL_BEAM,1000000,1,0,0,-777,-777,0,0,-777,-777,-777,-777,-777,-777,-777",
+        "elout_MOMENT_S_BEAM,1000000,1,0,0,-777,-777,0,0,-777,-777,-777,-777,-777,-777,-777"
+      ],
+      "historical_exe": "size_and_mtime_only",
+      "job": "c8537edf4b454daaa54b1694f040a3a7",
+      "observed_exe_at_replay": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "results": {
+        "elout_AXIAL_BEAM": {
+          "status": "count_failed"
+        },
+        "elout_MOMENT_S_BEAM": {
+          "status": "count_failed"
+        },
+        "rcforc_FORCE_Y_MASTER": {
+          "samples": [
+            -45.126487731933594,
+            -0.35756173729896545
+          ],
+          "status": "master_repeats_slave"
+        },
+        "rcforc_FORCE_Y_SLAVE": {
+          "samples": [
+            -45.126487731933594,
+            -0.35756173729896545
+          ],
+          "status": "matched"
+        },
+        "spcforc_FORCE_X_ID": {
+          "samples": [
+            -987.125,
+            -987.125
+          ],
+          "status": "unchanged_initializer"
+        },
+        "spcforc_MOMENT_X_ID": {
+          "samples": [
+            -987.125,
+            -987.125
+          ],
+          "status": "unchanged_initializer"
+        }
+      },
+      "retained_types": [
+        18,
+        18,
+        38,
+        38
+      ],
+      "version": "4.13.0.1"
+    },
+    "414": {
+      "artifacts": {
+        "commands.cfile": "d8f64fabd703e83041fbfd1bdcb59d45ac1b24bf55d27cc81b6e2d8f46a21d91",
+        "diagnose.csv": "6788e06f906b65191e0e9e545ccdb4c4c5f7aeededc0795b44ad6da5ac50daec",
+        "diagnose.scl": "78aed8f7d3f9ab57143cc0ead49100a551a13bc9ec91490193db05ae8d05d431",
+        "engine-result.json": "db200e4999e435a5d44d6cc1397de4a8b695861abc2e2ec9ed9e7595fc76405d",
+        "job.json": "ca718e2902e66861869f767b6cc0d0d700738b118d4cc671dcbbbaafe6d975df"
+      },
+      "csv_lines_crlf": [
+        "case,id,type,ni_ok,ni,ids_ok,uid0,n_ok,n,t_ok,v_ok,id2,type2,t38,v38,v46",
+        "rcforc_FORCE_Y_MASTER,2,17,1,2,1,2,1,1000,1,1,2,17,0.18487086892127991,45.126487731933594,0.35756173729896545",
+        "rcforc_FORCE_Y_SLAVE,2,18,1,2,1,2,1,1000,1,1,2,18,0.18487086892127991,-45.126487731933594,-0.35756173729896545",
+        "rcforc_FORCE_Y_None,2,0,1,2,1,2,1,1000,1,1,2,0,0.18487086892127991,-45.126487731933594,-0.35756173729896545",
+        "spcforc_FORCE_X_None,100062,0,1,45,1,100062,1,1000,1,1,100062,0,0.18507996201515198,-987.125,-987.125",
+        "spcforc_FORCE_X_ID,100062,38,1,45,1,100062,1,1000,1,1,100062,38,0.18507996201515198,-0.016341548413038254,0.46221873164176941",
+        "spcforc_FORCE_X_None,100093,0,1,45,1,100062,1,1000,1,1,100093,0,0.18507996201515198,-987.125,-987.125",
+        "spcforc_MOMENT_X_None,100062,0,1,45,1,100062,1,1000,1,1,100062,0,0.18507996201515198,-987.125,-987.125",
+        "spcforc_MOMENT_X_ID,100062,38,1,45,1,100062,1,1000,1,1,100062,38,0.18507996201515198,-0,-0",
+        "elout_AXIAL_BEAM,1000000,1,1,1,1,1000000,1,1000,1,1,1000000,1,0.18487086892127991,5.3242807388305664,6.4756717681884766",
+        "elout_MOMENT_S_BEAM,1000000,1,1,1,1,1000000,1,1000,1,1,1000000,1,0.18487086892127991,7.152557373046875e-07,9.5367431640625e-07"
+      ],
+      "historical_exe": "size_and_mtime_only",
+      "job": "2e0c302a3a3b424ab33f2167e0f90060",
+      "observed_exe_at_replay": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "results": {
+        "elout_AXIAL_BEAM": {
+          "samples": [
+            5.324280738830566,
+            6.475671768188477
+          ],
+          "status": "matched"
+        },
+        "elout_MOMENT_S_BEAM": {
+          "samples": [
+            7.152557373046875e-07,
+            9.5367431640625e-07
+          ],
+          "status": "matched"
+        },
+        "rcforc_FORCE_Y_MASTER": {
+          "samples": [
+            45.126487731933594,
+            0.35756173729896545
+          ],
+          "status": "matched"
+        },
+        "rcforc_FORCE_Y_SLAVE": {
+          "samples": [
+            -45.126487731933594,
+            -0.35756173729896545
+          ],
+          "status": "matched"
+        },
+        "spcforc_FORCE_X_ID": {
+          "samples": [
+            -0.016341548413038254,
+            0.4622187316417694
+          ],
+          "status": "matched"
+        },
+        "spcforc_MOMENT_X_ID": {
+          "samples": [
+            -0.0,
+            -0.0
+          ],
+          "status": "matched"
+        }
+      },
+      "retained_types": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": "4.14.0.1"
+    }
+  },
+  "native_executed": false,
+  "normalized_sha256": "67b1311cf3f91db1c05b7ab625f49b461a4125a91cbe4e15800d960ffea8c19e",
+  "plan": "b8164974e4b78c8b6196847e24555253e295b648eb16f05560e85d9ea3f00c34",
+  "raw": {
+    "elout_AXIAL_BEAM": [
+      5.324280738830566,
+      6.475671768188477
+    ],
+    "elout_MOMENT_S_BEAM": [
+      7.152557373046875e-07,
+      9.5367431640625e-07
+    ],
+    "rcforc_FORCE_Y_MASTER": [
+      45.126487731933594,
+      0.35756173729896545
+    ],
+    "rcforc_FORCE_Y_SLAVE": [
+      -45.126487731933594,
+      -0.35756173729896545
+    ],
+    "spcforc_FORCE_X_ID": [
+      -0.016341548413038254,
+      0.4622187316417694
+    ],
+    "spcforc_MOMENT_X_ID": [
+      -0.0,
+      -0.0
+    ]
+  },
+  "source": {
+    "binout0000": "e2d26faa3c290ae805769528851fbeea4c716509c573542a7c9f885e800b35aa",
+    "binout0004": "8baa24f507fbb3318c1e928d3630a59c6ae12f964cb0a411d3f7160dd17a8b84",
+    "binout0005": "8d7190648a73f63e20f47be2fb98c682f72d7d1782e2e6365b96891e4907a7ee",
+    "binout0007": "40cd3deefc6629611dbb5979adc53cdf91c277df0445a71e6875ebcdc798b2c2"
+  },
+  "states": [
+    38,
+    46
+  ]
+}
