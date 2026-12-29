@@ -1,0 +1,1985 @@
+{
+  "head": "df820f907901b529fd4cf4df6551bf8c4270b45d",
+  "tree": "6dfd08b1753690d2f7552958d72b71220afc89f3",
+  "snapshot": "89c3c40a225c551ff9ece7662dd0c3e189e50ee67cdcedf0e3307c07b2257b88",
+  "count": 1391,
+  "native": false,
+  "solver": false,
+  "sources": {
+    "src/ls_prepost_mcp/domain/model/quality.py": "bda875f4438704deac6f765e3fd28bd9e0612f51376f1ccfa40acc2579f25803",
+    "src/ls_prepost_mcp/domain/model/geometry.py": "9123450e1ce1765e64f385e233b0796fdc20c6fe45337139794ecd7476582963",
+    "src/ls_prepost_mcp/domain/model/operations.py": "26ccf7465d197412f73904f5eb0abf7844c7eab00ab8238ebeb1189fd0f7e34f",
+    "src/ls_prepost_mcp/domain/model/references.py": "0ef4367b81f8666345ad4d43a28f70a35be6ae1cff6f730242cd845a1c845f4f",
+    "src/ls_prepost_mcp/model_target_tools.py": "b90cb0c214562bba0e330fd825177d8314e5f42c52f159399d7ddf069e4b6165",
+    "src/ls_prepost_mcp/automation/model_audit.py": "8daf2dc77a2c2befddb175a22c1bc315a4d379d18afbb02e290e5d8b2ff528c1",
+    "examples/workflows/solid_keyword_audit.py": "b6463294b842de0625f52acc153963d52df55d00afae2e773787fb59868cc222",
+    "tests/test_model_audit_recipe.py": "a723c56580f24af08bc7023dd68056c9b5bc590cc79ebd10c80631a55f3e375d"
+  },
+  "drivers": [
+    "657a1a65e236452d3fa029ca92edac057a5c6953a88b8e6d6fcb1a8b42792909",
+    "f4d7f490e9b24d7b811e19e4c18a865a8902ef4b66fc8ddab89662a81c44c0c2"
+  ],
+  "mixed": {
+    "clean_none": {
+      "result": {
+        "input": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+        "thresholds": null,
+        "status": "succeeded",
+        "ok": true,
+        "complete": true,
+        "overall": "passed",
+        "quality": "passed",
+        "limits": "not_applicable",
+        "absent": [],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ]
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "be730bef92bd9cd8f66b90ff2a11b7806977b1f51285faa0741299e6fbdb7595",
+          "response": "65ecd305bf2d90617d59645ed7a52253c372d14d1548371b76b5fa74148aec7b",
+          "historical_quality": "d8099254178506e00e241c2b03e4e7f0a0a703af5d11ad07ce02c0de6c1fbaa3",
+          "quality": "d8099254178506e00e241c2b03e4e7f0a0a703af5d11ad07ce02c0de6c1fbaa3"
+        },
+        "compact": {
+          "request": "fdb3f4c34363b99cb84cf50e09d80cee95a81b78e50cef6088621180709be692",
+          "response": "65ecd305bf2d90617d59645ed7a52253c372d14d1548371b76b5fa74148aec7b",
+          "historical_quality": "d8099254178506e00e241c2b03e4e7f0a0a703af5d11ad07ce02c0de6c1fbaa3",
+          "quality": "d8099254178506e00e241c2b03e4e7f0a0a703af5d11ad07ce02c0de6c1fbaa3"
+        }
+      }
+    },
+    "clean_empty": {
+      "result": {
+        "input": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+        "thresholds": {},
+        "status": "succeeded",
+        "ok": true,
+        "complete": true,
+        "overall": "passed",
+        "quality": "passed",
+        "limits": "not_applicable",
+        "absent": [],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ]
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "5e5384d94c977b81a12da148b51581b502cf343498a7e9042919a91a4ba52d0b",
+          "response": "65ecd305bf2d90617d59645ed7a52253c372d14d1548371b76b5fa74148aec7b",
+          "historical_quality": "d8099254178506e00e241c2b03e4e7f0a0a703af5d11ad07ce02c0de6c1fbaa3",
+          "quality": "d8099254178506e00e241c2b03e4e7f0a0a703af5d11ad07ce02c0de6c1fbaa3"
+        },
+        "compact": {
+          "request": "a9f95a3e4e01e63406f43255da359ed6ba6db7483ce9997e4322502f28ff9424",
+          "response": "65ecd305bf2d90617d59645ed7a52253c372d14d1548371b76b5fa74148aec7b",
+          "historical_quality": "d8099254178506e00e241c2b03e4e7f0a0a703af5d11ad07ce02c0de6c1fbaa3",
+          "quality": "d8099254178506e00e241c2b03e4e7f0a0a703af5d11ad07ce02c0de6c1fbaa3"
+        }
+      }
+    },
+    "clean_pass": {
+      "result": {
+        "input": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+        "thresholds": {
+          "area": 1,
+          "volume": 0.1
+        },
+        "status": "succeeded",
+        "ok": true,
+        "complete": true,
+        "overall": "passed",
+        "quality": "passed",
+        "limits": "passed",
+        "absent": [],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 1.0,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ],
+          "threshold": 0.1,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "0e2f852d12edce8e5dac080b24a89c52a91a16fe571076fa3e807276b3cb3e08",
+          "response": "bbfee9a74208426fa2bfce259dbd40600f6bbe903709dbab77c0c57ba6bdbe02",
+          "historical_quality": "b2c29506e9dbb82ac0d6d3f485be7da7e5d6c040583daffa28c62931829e4daa",
+          "quality": "b2c29506e9dbb82ac0d6d3f485be7da7e5d6c040583daffa28c62931829e4daa"
+        },
+        "compact": {
+          "request": "1d47e8c2acd7226ef653adf9e3aa00a9773bed013a391508c408c0acd738f503",
+          "response": "bbfee9a74208426fa2bfce259dbd40600f6bbe903709dbab77c0c57ba6bdbe02",
+          "historical_quality": "b2c29506e9dbb82ac0d6d3f485be7da7e5d6c040583daffa28c62931829e4daa",
+          "quality": "b2c29506e9dbb82ac0d6d3f485be7da7e5d6c040583daffa28c62931829e4daa"
+        }
+      }
+    },
+    "clean_fail": {
+      "result": {
+        "input": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+        "thresholds": {
+          "area": 1.5,
+          "volume": 0.5
+        },
+        "status": "succeeded",
+        "ok": true,
+        "complete": true,
+        "overall": "failed",
+        "quality": "passed",
+        "limits": "failed",
+        "absent": [],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 1.5,
+          "failing": 1,
+          "failing_ids": [
+            501
+          ]
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ],
+          "threshold": 0.5,
+          "failing": 1,
+          "failing_ids": [
+            601
+          ]
+        },
+        "pairs": 0,
+        "violations": 2,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "11a531aebfb92ff466457a12c726e70f7dd9b696db3d1356f76c3206284ebadf",
+          "response": "fb90b5c86d0f46b6fb5397983624930dc54cfeb8a686fc1a5af2ac006b77b2dc",
+          "historical_quality": "7ff3b3aeff433686db0b70d40e6f690e6428be170965d5be97dd3352721d2edc",
+          "quality": "7ff3b3aeff433686db0b70d40e6f690e6428be170965d5be97dd3352721d2edc"
+        },
+        "compact": {
+          "request": "743af6b7191f676c666d270fb96ff50eb554068344566c834a1a37e54e3eb392",
+          "response": "fb90b5c86d0f46b6fb5397983624930dc54cfeb8a686fc1a5af2ac006b77b2dc",
+          "historical_quality": "7ff3b3aeff433686db0b70d40e6f690e6428be170965d5be97dd3352721d2edc",
+          "quality": "7ff3b3aeff433686db0b70d40e6f690e6428be170965d5be97dd3352721d2edc"
+        }
+      }
+    },
+    "invalid_key": {
+      "result": {
+        "input": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+        "thresholds": {
+          "misspelled": 0.02
+        },
+        "status": "failed",
+        "ok": false,
+        "complete": false,
+        "overall": "not_reported",
+        "quality": null,
+        "limits": null,
+        "absent": null,
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": null,
+        "area": null,
+        "volume": null,
+        "pairs": null,
+        "violations": null,
+        "reason": "Unknown quality thresholds: ['misspelled']"
+      },
+      "receipts": {
+        "full": {
+          "request": "e5e6d119aee8a0bec19df569a0718218303691e9132107078fdd59abdece3a97",
+          "response": "959d631dc42e47de6d723302032d708f7521a72c6aab586ce6f2abe721fc9362",
+          "historical_quality": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "quality": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        "compact": {
+          "request": "1aeb331d8ab5b116c2a457a321d48221a46ba9fb91d2c6363e45a46b67180d18",
+          "response": "d0ac025ce833c76ab4ba8bd7e0472910e674d3e939f73702151571f03b073ba5",
+          "historical_quality": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "quality": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        }
+      }
+    },
+    "invalid_bool": {
+      "result": {
+        "input": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+        "thresholds": {
+          "area": true
+        },
+        "status": "failed",
+        "ok": false,
+        "complete": false,
+        "overall": "not_reported",
+        "quality": null,
+        "limits": null,
+        "absent": null,
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": null,
+        "area": null,
+        "volume": null,
+        "pairs": null,
+        "violations": null,
+        "reason": "Quality area threshold must be a finite number"
+      },
+      "receipts": {
+        "full": {
+          "request": "f3215e82a7213a9f024cccf5950161adfa1556235fe785d79d47ca7b6f9ead02",
+          "response": "e413ded15da93d5664d58456cc645faeb5231f6144b3dd1f873416d4aaa1fef6",
+          "historical_quality": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "quality": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        "compact": {
+          "request": "d6bde2195fbc26fae9fcd127e4d1576965828ec7e1564a2fb4d57017a82c6893",
+          "response": "228e419e78882dcb279d80199b9aaf36b5c6a2c8b08ef0c509b13fe2ad53e590",
+          "historical_quality": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "quality": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        }
+      }
+    },
+    "absent_family": {
+      "result": {
+        "input": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+        "thresholds": {
+          "length": 1
+        },
+        "status": "succeeded",
+        "ok": true,
+        "complete": false,
+        "overall": "missing",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [
+          "length"
+        ],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ]
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "5bb974170b599932193b3074cd1a8a837fcc75697a83c44c3bd5105ef228a584",
+          "response": "309e86761b783912ef017734ca2dda54c0be4005b58b15a76174331b9c835bee",
+          "historical_quality": "77b7117b8ada27194b16598857d0ff679c589f44e1974fbacfa06da4c6ce71ed",
+          "quality": "77b7117b8ada27194b16598857d0ff679c589f44e1974fbacfa06da4c6ce71ed"
+        },
+        "compact": {
+          "request": "63e57a5a9f4d312b013a6c4fd0ce2500f6e39026c399e5b005a7ca49210835ae",
+          "response": "309e86761b783912ef017734ca2dda54c0be4005b58b15a76174331b9c835bee",
+          "historical_quality": "77b7117b8ada27194b16598857d0ff679c589f44e1974fbacfa06da4c6ce71ed",
+          "quality": "77b7117b8ada27194b16598857d0ff679c589f44e1974fbacfa06da4c6ce71ed"
+        }
+      }
+    },
+    "zero1": {
+      "result": {
+        "input": "708fbca435936dedf1a0c01ec0ede3221350b2cfa5e891f4882a634754292b3c",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [
+          "area"
+        ],
+        "incomplete": [
+          "area"
+        ],
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_SHELL",
+            "count": 1,
+            "ids": [
+              501
+            ],
+            "ids_truncated": false,
+            "reason": "undefined node references"
+          }
+        ],
+        "errors": {
+          "shells_with_undefined_nodes": [
+            501
+          ]
+        },
+        "shells": null,
+        "area": null,
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "f2f83ec4e77f134450d4669ba96f044936bfed7d8444136324bc117cfcaeaa5e",
+          "response": "28748d3dc48922a858dff7b0861e60ea4d2d74d587ffd811ecdb26cfc68177cb",
+          "historical_quality": "f927cbf7e484842e9ea661d02453a030f25bf7857c77695ca00b4d58e1366234",
+          "quality": "f927cbf7e484842e9ea661d02453a030f25bf7857c77695ca00b4d58e1366234"
+        },
+        "compact": {
+          "request": "6aa6fa7ffebda497a39f57db4ed11f2e4098d48fe9b327a6a78198139f7ff064",
+          "response": "28748d3dc48922a858dff7b0861e60ea4d2d74d587ffd811ecdb26cfc68177cb",
+          "historical_quality": "f927cbf7e484842e9ea661d02453a030f25bf7857c77695ca00b4d58e1366234",
+          "quality": "f927cbf7e484842e9ea661d02453a030f25bf7857c77695ca00b4d58e1366234"
+        }
+      }
+    },
+    "mixed_zero1": {
+      "result": {
+        "input": "18bbea4104491cac7cdd8a98a4863d46d573ca274fdab3b14dac4cd0123401b8",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [],
+        "incomplete": [
+          "area"
+        ],
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_SHELL",
+            "count": 1,
+            "ids": [
+              502
+            ],
+            "ids_truncated": false,
+            "reason": "undefined node references"
+          }
+        ],
+        "errors": {
+          "shells_with_undefined_nodes": [
+            502
+          ]
+        },
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 0.01,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "5a36a4d4534933df663b863791c06dde161be6ba1a194a39bb777dcd1310d111",
+          "response": "4c95e9bdf35821b7b257ddaeb1459f148e9980186235dddfc0cc334eb222fd30",
+          "historical_quality": "2080d53864080a2f5eab44bdacda0e4442504c2aff8aa1bcb8031ef019338943",
+          "quality": "2080d53864080a2f5eab44bdacda0e4442504c2aff8aa1bcb8031ef019338943"
+        },
+        "compact": {
+          "request": "81ccc208e475fed55dafab1b9489547c2daaa6b58d447ae2a50bd5a2ddd8d819",
+          "response": "4c95e9bdf35821b7b257ddaeb1459f148e9980186235dddfc0cc334eb222fd30",
+          "historical_quality": "2080d53864080a2f5eab44bdacda0e4442504c2aff8aa1bcb8031ef019338943",
+          "quality": "2080d53864080a2f5eab44bdacda0e4442504c2aff8aa1bcb8031ef019338943"
+        }
+      }
+    },
+    "zero2": {
+      "result": {
+        "input": "598506996aac6df4db2407c6a3185ebff8c0d0fa546b2aeeb61cd62aa36108f4",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [
+          "area"
+        ],
+        "incomplete": [
+          "area"
+        ],
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_SHELL",
+            "count": 1,
+            "ids": [
+              501
+            ],
+            "ids_truncated": false,
+            "reason": "undefined node references"
+          }
+        ],
+        "errors": {
+          "shells_with_undefined_nodes": [
+            501
+          ]
+        },
+        "shells": null,
+        "area": null,
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "db6b46edba9a7cba39ffc7c75eb9181a6bb5de47c4106dc715356da60c23fa22",
+          "response": "b0edcb7556786182a20da798e61f9a5a074622a03de45002f9acac049578a6f8",
+          "historical_quality": "3f8ae67ec2c91fe2708c2ecf5aadcab3e5bc592a2c296c81d06077257a4621a5",
+          "quality": "3f8ae67ec2c91fe2708c2ecf5aadcab3e5bc592a2c296c81d06077257a4621a5"
+        },
+        "compact": {
+          "request": "45f43f01e8c1fb9c2dab1f8d6cbe7b0527eb52b6c1225aaa0759224d71ee8063",
+          "response": "b0edcb7556786182a20da798e61f9a5a074622a03de45002f9acac049578a6f8",
+          "historical_quality": "3f8ae67ec2c91fe2708c2ecf5aadcab3e5bc592a2c296c81d06077257a4621a5",
+          "quality": "3f8ae67ec2c91fe2708c2ecf5aadcab3e5bc592a2c296c81d06077257a4621a5"
+        }
+      }
+    },
+    "mixed_zero2": {
+      "result": {
+        "input": "bd399f7c8383f0698f407661e9b4a31b927c62f3672733f0d37ffae8c5e8aa77",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [],
+        "incomplete": [
+          "area"
+        ],
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_SHELL",
+            "count": 1,
+            "ids": [
+              502
+            ],
+            "ids_truncated": false,
+            "reason": "undefined node references"
+          }
+        ],
+        "errors": {
+          "shells_with_undefined_nodes": [
+            502
+          ]
+        },
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 0.01,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "4be1cf13befe957d02857bf1a059c8b003a9a31cb6c1023018d71e63f34d56d2",
+          "response": "4c95e9bdf35821b7b257ddaeb1459f148e9980186235dddfc0cc334eb222fd30",
+          "historical_quality": "2080d53864080a2f5eab44bdacda0e4442504c2aff8aa1bcb8031ef019338943",
+          "quality": "2080d53864080a2f5eab44bdacda0e4442504c2aff8aa1bcb8031ef019338943"
+        },
+        "compact": {
+          "request": "85ee5cc5c9cb109c4bb10fce4f88e9e517198161728fb0f10744f56fdf04ac25",
+          "response": "4c95e9bdf35821b7b257ddaeb1459f148e9980186235dddfc0cc334eb222fd30",
+          "historical_quality": "2080d53864080a2f5eab44bdacda0e4442504c2aff8aa1bcb8031ef019338943",
+          "quality": "2080d53864080a2f5eab44bdacda0e4442504c2aff8aa1bcb8031ef019338943"
+        }
+      }
+    },
+    "zero3": {
+      "result": {
+        "input": "093b87ea03b7a105d5c3d7623567b9072698a503461873c0d6305bd81e73d6a4",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [
+          "area"
+        ],
+        "incomplete": [
+          "area"
+        ],
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_SHELL",
+            "count": 1,
+            "ids": [
+              501
+            ],
+            "ids_truncated": false,
+            "reason": "undefined node references"
+          }
+        ],
+        "errors": {
+          "shells_with_undefined_nodes": [
+            501
+          ]
+        },
+        "shells": null,
+        "area": null,
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "7efec118830e7c0d97638e081af69bb6d19092ed76501a5e3511c7792cf6c63a",
+          "response": "cb93e8bd4425db4d5d5dba8750173be8306ae94fb333253b333fc9b376d27abb",
+          "historical_quality": "464faae4170b57a36267de8a92956091e4d1d6e9a57849c8eb4fb5a7d9bf8b4d",
+          "quality": "464faae4170b57a36267de8a92956091e4d1d6e9a57849c8eb4fb5a7d9bf8b4d"
+        },
+        "compact": {
+          "request": "ac3d4e8fb74377949aef5f9016c9b033e680083a9fb80495d82cc98208c09391",
+          "response": "cb93e8bd4425db4d5d5dba8750173be8306ae94fb333253b333fc9b376d27abb",
+          "historical_quality": "464faae4170b57a36267de8a92956091e4d1d6e9a57849c8eb4fb5a7d9bf8b4d",
+          "quality": "464faae4170b57a36267de8a92956091e4d1d6e9a57849c8eb4fb5a7d9bf8b4d"
+        }
+      }
+    },
+    "mixed_zero3": {
+      "result": {
+        "input": "3b1eaccde2e89605ca66439149e1cd2d0746bea3c14d526fa6a1305e97add40c",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [],
+        "incomplete": [
+          "area"
+        ],
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_SHELL",
+            "count": 1,
+            "ids": [
+              502
+            ],
+            "ids_truncated": false,
+            "reason": "undefined node references"
+          }
+        ],
+        "errors": {
+          "shells_with_undefined_nodes": [
+            502
+          ]
+        },
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 0.01,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "b420bab82f70647fc924b33c6b9307a95a3c85cb56e725a79fabfb74178f20d5",
+          "response": "4c95e9bdf35821b7b257ddaeb1459f148e9980186235dddfc0cc334eb222fd30",
+          "historical_quality": "2080d53864080a2f5eab44bdacda0e4442504c2aff8aa1bcb8031ef019338943",
+          "quality": "2080d53864080a2f5eab44bdacda0e4442504c2aff8aa1bcb8031ef019338943"
+        },
+        "compact": {
+          "request": "c270112358967eb80a4560db0800cea2cccf37cc420ba92ffda9466f784ad90a",
+          "response": "4c95e9bdf35821b7b257ddaeb1459f148e9980186235dddfc0cc334eb222fd30",
+          "historical_quality": "2080d53864080a2f5eab44bdacda0e4442504c2aff8aa1bcb8031ef019338943",
+          "quality": "2080d53864080a2f5eab44bdacda0e4442504c2aff8aa1bcb8031ef019338943"
+        }
+      }
+    },
+    "zero4": {
+      "result": {
+        "input": "2e2c9b34e00e5fe7b87e7d8b2f7bc3c572fe9226fc843a0be0ebd7ed103997ea",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": true,
+        "complete": true,
+        "overall": "passed",
+        "quality": "passed",
+        "limits": "passed",
+        "absent": [],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 0.5,
+          "max": 0.5,
+          "mean": 0.5,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 0.5
+            }
+          ],
+          "threshold": 0.01,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "9b00a7c7f1d5e0ccfbc8498f3e9e449270532ed29606bccaa2ec5cb6e62a47c9",
+          "response": "14d53ad7a07e5ab0d4929e8a66891aa921b0d2ad7b252ac7914920d4056e5dbb",
+          "historical_quality": "753c7a2ac402b878b956d41db876582508b4bfcd8c6c6e03f8f4e05c430924b9",
+          "quality": "753c7a2ac402b878b956d41db876582508b4bfcd8c6c6e03f8f4e05c430924b9"
+        },
+        "compact": {
+          "request": "b34120095e82fef15e8398dd24a80d3d61ad897264c855961bc13c3961f5d824",
+          "response": "14d53ad7a07e5ab0d4929e8a66891aa921b0d2ad7b252ac7914920d4056e5dbb",
+          "historical_quality": "753c7a2ac402b878b956d41db876582508b4bfcd8c6c6e03f8f4e05c430924b9",
+          "quality": "753c7a2ac402b878b956d41db876582508b4bfcd8c6c6e03f8f4e05c430924b9"
+        }
+      }
+    },
+    "mixed_zero4": {
+      "result": {
+        "input": "5af72ad0c6e22ea34ed67da3e2d6b8b9d8c62ef0939e8f7729575ccefc27dd22",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": true,
+        "complete": true,
+        "overall": "passed",
+        "quality": "passed",
+        "limits": "passed",
+        "absent": [],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": 2,
+        "area": {
+          "min": 0.5,
+          "max": 1.0,
+          "mean": 0.75,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 502,
+              "value": 0.5
+            },
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 0.01,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "5a1e5312ec81578e81e665bb49fa1d861551a66ad61591a90af0d17b00f29009",
+          "response": "5351abfee6c6e0a30295b442f4b8dfca4acbbaedea0acee87905e5e98deb97a0",
+          "historical_quality": "4272757a0ca7bbe4fee9453a674eae89e318e8b50c10263c98197b142fe20ddd",
+          "quality": "4272757a0ca7bbe4fee9453a674eae89e318e8b50c10263c98197b142fe20ddd"
+        },
+        "compact": {
+          "request": "f1b54c72f7daa9804984c249081f358c66b61573c508241210ced440e999fa33",
+          "response": "5351abfee6c6e0a30295b442f4b8dfca4acbbaedea0acee87905e5e98deb97a0",
+          "historical_quality": "4272757a0ca7bbe4fee9453a674eae89e318e8b50c10263c98197b142fe20ddd",
+          "quality": "4272757a0ca7bbe4fee9453a674eae89e318e8b50c10263c98197b142fe20ddd"
+        }
+      }
+    },
+    "missing": {
+      "result": {
+        "input": "6fe277f647ddb3c0ee24c8d5eb3aab61fa4afca62fc1a8fbb1b57714a0e94ac0",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [],
+        "incomplete": [
+          "area"
+        ],
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_SHELL",
+            "count": 1,
+            "ids": [
+              502
+            ],
+            "ids_truncated": false,
+            "reason": "undefined node references"
+          }
+        ],
+        "errors": {
+          "dangling_references": [
+            399
+          ],
+          "shells_with_undefined_nodes": [
+            502
+          ]
+        },
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 0.01,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "fd0cad1232fd9742a34b2ee29c7cad28186a7cc3998ce301a14d67bdd5ed70b2",
+          "response": "1ac3ee76a907a8cb319290282d9ee75e7939836ed49d5c82e8140d467d77d274",
+          "historical_quality": "2080d53864080a2f5eab44bdacda0e4442504c2aff8aa1bcb8031ef019338943",
+          "quality": "2080d53864080a2f5eab44bdacda0e4442504c2aff8aa1bcb8031ef019338943"
+        },
+        "compact": {
+          "request": "d94e5b1062d6e2fd9349200dbfaa53b4b6b79562e8ca8da14de7578b568bcc94",
+          "response": "b181689ba2ecdf63fb3bf6ba1e12f50693c8276dd5bc3541ad54e716c67ce950",
+          "historical_quality": "2080d53864080a2f5eab44bdacda0e4442504c2aff8aa1bcb8031ef019338943",
+          "quality": "2080d53864080a2f5eab44bdacda0e4442504c2aff8aa1bcb8031ef019338943"
+        }
+      }
+    },
+    "missing_fail": {
+      "result": {
+        "input": "6fe277f647ddb3c0ee24c8d5eb3aab61fa4afca62fc1a8fbb1b57714a0e94ac0",
+        "thresholds": {
+          "area": 1.5
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "failed",
+        "absent": [],
+        "incomplete": [
+          "area"
+        ],
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_SHELL",
+            "count": 1,
+            "ids": [
+              502
+            ],
+            "ids_truncated": false,
+            "reason": "undefined node references"
+          }
+        ],
+        "errors": {
+          "dangling_references": [
+            399
+          ],
+          "shells_with_undefined_nodes": [
+            502
+          ]
+        },
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 1.5,
+          "failing": 1,
+          "failing_ids": [
+            501
+          ]
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 1,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "f255c9b7ac0f2843fa8ec1c7b3bc04493a10effd4449d499a81d5bc7f55165ea",
+          "response": "18175dbf20d0db6f0a2a9caed6e3f04990e74dfdf9f97b0d7fbc384ff09fd704",
+          "historical_quality": "d22efeb1b9443a414187fe775485ffc83044f6b4e4f21e73e1a54a935179812c",
+          "quality": "d22efeb1b9443a414187fe775485ffc83044f6b4e4f21e73e1a54a935179812c"
+        },
+        "compact": {
+          "request": "f87409fb610b644fc1b4b5254258522b835a7e468211091b163acb4cfaebb743",
+          "response": "1941bb647f2235524738f9570985966709dc79df4ae2f075b36003ef7d39ea8a",
+          "historical_quality": "d22efeb1b9443a414187fe775485ffc83044f6b4e4f21e73e1a54a935179812c",
+          "quality": "d22efeb1b9443a414187fe775485ffc83044f6b4e4f21e73e1a54a935179812c"
+        }
+      }
+    },
+    "mixed_repeated": {
+      "result": {
+        "input": "ae459ec5177fb7703260e488e018a3afcea476dc58f041c0b39a6bdbaba31209",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "succeeded",
+        "ok": true,
+        "complete": false,
+        "overall": "missing",
+        "quality": "missing",
+        "limits": "passed",
+        "absent": [],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": 2,
+        "area": {
+          "min": 0.5,
+          "max": 1.0,
+          "mean": 0.75,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 502,
+              "value": 0.5
+            },
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 0.01,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "d81bedbc2bd7f1508a89befa3026ef190337a27ccfd35f51f2b791c34dc27dd8",
+          "response": "91ff7e29d86a41f20af438a7c4248a312d8821c042e1444a3528ce0b80a66a83",
+          "historical_quality": "ca8a0904d017e65926718c32a90e8b85ccc947d8fb2fd4aae76574ca4301d7e8",
+          "quality": "ca8a0904d017e65926718c32a90e8b85ccc947d8fb2fd4aae76574ca4301d7e8"
+        },
+        "compact": {
+          "request": "0fca9aec140da9db940471019ea8e59e241e56d1620f0c71a8ba2622eb717f14",
+          "response": "91ff7e29d86a41f20af438a7c4248a312d8821c042e1444a3528ce0b80a66a83",
+          "historical_quality": "ca8a0904d017e65926718c32a90e8b85ccc947d8fb2fd4aae76574ca4301d7e8",
+          "quality": "ca8a0904d017e65926718c32a90e8b85ccc947d8fb2fd4aae76574ca4301d7e8"
+        }
+      }
+    },
+    "ungraded_solid": {
+      "result": {
+        "input": "73a41ebaadef2dfad9594042b804f489a9186140ed04dcb7736ea371a0384b67",
+        "thresholds": {
+          "volume": 0.01
+        },
+        "status": "succeeded",
+        "ok": true,
+        "complete": false,
+        "overall": "missing",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [],
+        "incomplete": [
+          "volume"
+        ],
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_SOLID",
+            "reason": "unsupported solid connectivity",
+            "count": 1,
+            "ids": [
+              602
+            ],
+            "ids_truncated": false
+          }
+        ],
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ]
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ],
+          "threshold": 0.01,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "fac240a28e80b313e1333220ce4aa5eddb4069a37bf6ce25fd12681e21d2e181",
+          "response": "025afa5c115ed6920cdf512b97f95661c0f7e915498f8c9c778e5df59af59999",
+          "historical_quality": "5635733630cd5bcde1e8e4c46a6c4d0b904710dc44a2e6d03f2b159f0bf9ec15",
+          "quality": "caa03a6ca71683289e3876b6e545658b31b6824ce2fed8f21c918643d8eef242"
+        },
+        "compact": {
+          "request": "9c48bc9ba01bf995108d10011140de558bbdaf1cbb32291d158f9999382be59e",
+          "response": "025afa5c115ed6920cdf512b97f95661c0f7e915498f8c9c778e5df59af59999",
+          "historical_quality": "5635733630cd5bcde1e8e4c46a6c4d0b904710dc44a2e6d03f2b159f0bf9ec15",
+          "quality": "caa03a6ca71683289e3876b6e545658b31b6824ce2fed8f21c918643d8eef242"
+        }
+      },
+      "detail": {
+        "count": 1,
+        "ids": [
+          602
+        ],
+        "ids_truncated": false,
+        "note": "pentahedra/pyramids not graded"
+      }
+    },
+    "duplicate_inblock": {
+      "result": {
+        "input": "c0db2e95d4d39c1f5b5d759490576a656ed7d9630bf9f31a5d55d63869b85f88",
+        "thresholds": {
+          "area": 0.1
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [
+          "area"
+        ],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {
+          "duplicate_ids": [
+            701
+          ]
+        },
+        "shells": null,
+        "area": null,
+        "volume": null,
+        "pairs": null,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "7c7d5780dbe60ec192194bfbd89f232807c30ccde96633e465e02a8990e04c51",
+          "response": "cb5ce3383deb9702517cf0f74f67270f9521da0980309d1bf21d1ee3d65ef5dc",
+          "historical_quality": "c24250210174bfc5afc4582c18362cc2e5f9a6e3b9ad00704f6b33e6466dc50c",
+          "quality": "c24250210174bfc5afc4582c18362cc2e5f9a6e3b9ad00704f6b33e6466dc50c"
+        },
+        "compact": {
+          "request": "6c33b5708c6d6fa4f2dc7cdaaefb44c7be671e9ac536dd144953ed7fcac4b30e",
+          "response": "a8dd2d5a1f4277be74933636233b360f168f8078adbb2f933fcaac86e1824aba",
+          "historical_quality": "c24250210174bfc5afc4582c18362cc2e5f9a6e3b9ad00704f6b33e6466dc50c",
+          "quality": "c24250210174bfc5afc4582c18362cc2e5f9a6e3b9ad00704f6b33e6466dc50c"
+        }
+      }
+    },
+    "duplicate_otherblock": {
+      "result": {
+        "input": "305ca4a5ffdb75b2b9c6a0ef59cf01b4b4d31af321ae426e354c6effad1066ff",
+        "thresholds": {
+          "area": 0.1
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": false,
+        "overall": "failed",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [
+          "area"
+        ],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {
+          "duplicate_ids": [
+            301
+          ]
+        },
+        "shells": null,
+        "area": null,
+        "volume": null,
+        "pairs": null,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "a833a39fd66692e6e11a7181ab2925e41eb6ce64f9d77c2733ec459364e42f9d",
+          "response": "b471bbc94aa709b20e7a4dee1e254384c7930a56e236f6d71067b142960edbfe",
+          "historical_quality": "c24250210174bfc5afc4582c18362cc2e5f9a6e3b9ad00704f6b33e6466dc50c",
+          "quality": "c24250210174bfc5afc4582c18362cc2e5f9a6e3b9ad00704f6b33e6466dc50c"
+        },
+        "compact": {
+          "request": "17b6536bbb3869d1726f83ab07e5a2aa2758094fca3ca653e8e173e63ade0293",
+          "response": "8beccddaa22499a19566f1656b48f23e27babe49636d040892c732ff93bb7cc8",
+          "historical_quality": "c24250210174bfc5afc4582c18362cc2e5f9a6e3b9ad00704f6b33e6466dc50c",
+          "quality": "c24250210174bfc5afc4582c18362cc2e5f9a6e3b9ad00704f6b33e6466dc50c"
+        }
+      }
+    },
+    "malformed": {
+      "result": {
+        "input": "ee843d17bc51fa3ab5ebba728609a377482e29411db7f6bd1c1928c04b4bac88",
+        "thresholds": {
+          "area": 0.1
+        },
+        "status": "succeeded",
+        "ok": true,
+        "complete": false,
+        "overall": "missing",
+        "quality": "missing",
+        "limits": "missing",
+        "absent": [],
+        "incomplete": [
+          "area"
+        ],
+        "excluded": [],
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ],
+          "threshold": 0.1,
+          "failing": 0,
+          "failing_ids": []
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "b91ba458624fcfc707da9ca90483dcdebfecf6b15dd9925e3e8df26913b34c42",
+          "response": "83145c064c944ace8e983d3c1e9f82b11c0e71825d203181236166f296ac423c",
+          "historical_quality": "3db6bd254b5a340dc28ccd61812f0645df28c2e99f67981d9a47c331c17960fb",
+          "quality": "3db6bd254b5a340dc28ccd61812f0645df28c2e99f67981d9a47c331c17960fb"
+        },
+        "compact": {
+          "request": "9e789211bb8efe2d757af984775caa40cb21d043f20bd337ef1095c3000b1e39",
+          "response": "83145c064c944ace8e983d3c1e9f82b11c0e71825d203181236166f296ac423c",
+          "historical_quality": "3db6bd254b5a340dc28ccd61812f0645df28c2e99f67981d9a47c331c17960fb",
+          "quality": "3db6bd254b5a340dc28ccd61812f0645df28c2e99f67981d9a47c331c17960fb"
+        }
+      }
+    },
+    "crossed_shell": {
+      "result": {
+        "input": "da2698c47c46ef736ce42b534a3942105cf6b9647dae7f0bf5c65a5a7fc2b46f",
+        "thresholds": {
+          "area": 0.1
+        },
+        "status": "succeeded",
+        "ok": false,
+        "complete": true,
+        "overall": "failed",
+        "quality": "passed",
+        "limits": "failed",
+        "absent": [],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {
+          "zero_area_shells": [
+            501
+          ]
+        },
+        "shells": 1,
+        "area": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 0.0
+            }
+          ],
+          "threshold": 0.1,
+          "failing": 1,
+          "failing_ids": [
+            501
+          ]
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 1,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "a256331d15f14d02df17b4735ee68dce2a0aa587cdc08d260d12bca2a4faa28b",
+          "response": "eeed893320bc6bbe2c21059abed2901c96624262cce2396741605a574eb64f26",
+          "historical_quality": "42e1a4efcc30285719decd4c263bb04d4e813148c674260ebe724243f983e6e5",
+          "quality": "42e1a4efcc30285719decd4c263bb04d4e813148c674260ebe724243f983e6e5"
+        },
+        "compact": {
+          "request": "c6ee4a87fe09cfd92361b90002e14a260a798eb01c0db36b09c37d2c6a750589",
+          "response": "eeed893320bc6bbe2c21059abed2901c96624262cce2396741605a574eb64f26",
+          "historical_quality": "42e1a4efcc30285719decd4c263bb04d4e813148c674260ebe724243f983e6e5",
+          "quality": "42e1a4efcc30285719decd4c263bb04d4e813148c674260ebe724243f983e6e5"
+        }
+      }
+    },
+    "duplicate_coord": {
+      "result": {
+        "input": "a6a443ab362e4d706810978e9b263e0db5b666a672a89fa9b2b4bb3ca0d779be",
+        "thresholds": null,
+        "status": "succeeded",
+        "ok": true,
+        "complete": true,
+        "overall": "failed",
+        "quality": "passed",
+        "limits": "not_applicable",
+        "absent": [],
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ]
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 1,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "0eb74d35ac357ebbd5171364bc05f5d27078984b324f2f217fea2a6a98a38d48",
+          "response": "9b503b52e3abe05cd4d5f087b6f0f5dc962d551ca92cc42aa0326b47f02f0e12",
+          "historical_quality": "09cb08b23d36bd705a5069f0ec3305da112c095f95df25570f168d412c6bbfec",
+          "quality": "09cb08b23d36bd705a5069f0ec3305da112c095f95df25570f168d412c6bbfec"
+        },
+        "compact": {
+          "request": "a7274f0836bf73e77e6bec729781b13b2962ff6f3680d6c0c6d515b30ff105f7",
+          "response": "9b503b52e3abe05cd4d5f087b6f0f5dc962d551ca92cc42aa0326b47f02f0e12",
+          "historical_quality": "09cb08b23d36bd705a5069f0ec3305da112c095f95df25570f168d412c6bbfec",
+          "quality": "09cb08b23d36bd705a5069f0ec3305da112c095f95df25570f168d412c6bbfec"
+        }
+      }
+    },
+    "ungraded_beam": {
+      "result": {
+        "input": "3d57153f5d096183ed250f0230bee5a957d497a809fbee5e3d79d7d8820a1093",
+        "thresholds": {
+          "length": 0.001
+        },
+        "status": "succeeded",
+        "ok": true,
+        "complete": false,
+        "overall": "missing",
+        "quality": "missing",
+        "limits": "passed",
+        "absent": [],
+        "incomplete": null,
+        "excluded": [
+          {
+            "keyword": "*ELEMENT_BEAM",
+            "ids": [
+              901
+            ],
+            "reason": "zero-length defect classification not assessed for special/unknown/blank section ELFORM"
+          }
+        ],
+        "errors": {},
+        "shells": 1,
+        "area": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 501,
+              "value": 1.0
+            }
+          ]
+        },
+        "volume": {
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666,
+          "mean": 0.16666666666666666,
+          "non_finite": 0,
+          "worst": [
+            {
+              "id": 601,
+              "value": 0.16666666666666666
+            }
+          ]
+        },
+        "pairs": 0,
+        "violations": 0,
+        "reason": null
+      },
+      "receipts": {
+        "full": {
+          "request": "4a43e6f53423284ff9ed7e9f18718a44a32753726a275f5c9a83ec18fb8c5f06",
+          "response": "f19e68fc1701878c67e9a7d9e8fa32ec2737c2111c2e2019638c9b2e3d684d82",
+          "historical_quality": "bdf2a2656d0fa03192fd3ca34ea027b008831e279c0d3be3b5a76fecc02f00e9",
+          "quality": "bdf2a2656d0fa03192fd3ca34ea027b008831e279c0d3be3b5a76fecc02f00e9"
+        },
+        "compact": {
+          "request": "e0d460d7cacacbfaf1586f8b4949f6d50a5a8c2ae2d46ffa60f3578625717a2a",
+          "response": "f19e68fc1701878c67e9a7d9e8fa32ec2737c2111c2e2019638c9b2e3d684d82",
+          "historical_quality": "bdf2a2656d0fa03192fd3ca34ea027b008831e279c0d3be3b5a76fecc02f00e9",
+          "quality": "bdf2a2656d0fa03192fd3ca34ea027b008831e279c0d3be3b5a76fecc02f00e9"
+        }
+      }
+    },
+    "zero_with_node0": {
+      "result": {
+        "input": "92cf2293ccf0e573710f2488b479d36c61d1d483472b7b4e3c91f6b7ecaed2b3",
+        "thresholds": {
+          "area": 0.01
+        },
+        "status": "failed",
+        "ok": false,
+        "complete": false,
+        "overall": "not_reported",
+        "quality": null,
+        "limits": null,
+        "absent": null,
+        "incomplete": null,
+        "excluded": null,
+        "errors": {},
+        "shells": null,
+        "area": null,
+        "volume": null,
+        "pairs": null,
+        "violations": null,
+        "reason": "Node IDs must be unique positive stored integers"
+      },
+      "receipts": {
+        "full": {
+          "request": "a6c2e9c9ac62f8d18e9da2b5a5118f2cf47c39bb7341f4b6497ac4a091123755",
+          "response": "b9578eb9c08881287f6d7ae4e6c48b38905d5b3f86eff09fe68bb17294d31eb7",
+          "historical_quality": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "quality": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        "compact": {
+          "request": "00faa9cc34236c309a3ffcb2e58f125dca3ab7d72b45f0d94d406fbfd079a548",
+          "response": "5e97c8e3dd4055929007ca100f8cca783450e745479a9586879ddb20e10b9b06",
+          "historical_quality": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "quality": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        }
+      }
+    }
+  },
+  "public": {
+    "clean": {
+      "result": {
+        "input": "c39fe5d5ab1da55f59dd242ac1575cc49e2d95c9b907e8e53d7512c17101a0ba",
+        "errors": {},
+        "quality": "passed",
+        "limits": "passed",
+        "coverage": {
+          "complete": true
+        },
+        "complete": true,
+        "unused": [],
+        "coincident": [],
+        "failing": [],
+        "threshold": 1.5
+      },
+      "receipts": {
+        "full": {
+          "request": "f0e144f19d062d4abf7607e99a1629a017745836ff12cbfda72c07c4376a6c19",
+          "response": "152f999c2b878940a41be6ef64cd51ac60cf74039d276bf03a7ad819277947be",
+          "historical_quality": "88bc97d141fd35f08ab14554d660fddd1d2a657aec61556e96be2acbce866b8c",
+          "quality": "88bc97d141fd35f08ab14554d660fddd1d2a657aec61556e96be2acbce866b8c"
+        },
+        "compact": {
+          "request": "3971d7a8144ab3073b50c99d11a10808ef366524863c4fe673edc4d93481265e",
+          "response": "152f999c2b878940a41be6ef64cd51ac60cf74039d276bf03a7ad819277947be",
+          "historical_quality": "88bc97d141fd35f08ab14554d660fddd1d2a657aec61556e96be2acbce866b8c",
+          "quality": "88bc97d141fd35f08ab14554d660fddd1d2a657aec61556e96be2acbce866b8c"
+        }
+      }
+    },
+    "unused": {
+      "result": {
+        "input": "2e5e0c8b559cc0580acc66c6160f33b6bab86d306a804c10ade37951efe27aac",
+        "errors": {},
+        "quality": "passed",
+        "limits": "passed",
+        "coverage": {
+          "complete": true
+        },
+        "complete": true,
+        "unused": [
+          901
+        ],
+        "coincident": [],
+        "failing": [],
+        "threshold": 1.5
+      },
+      "receipts": {
+        "full": {
+          "request": "cf380d5dc1c378695ba635951120a78dbc9afcb901a77b4ddc198e5754fca590",
+          "response": "55d779b0ee00a0590ee17949862f2954cee3c4a0d6293648caecaa626190407a",
+          "historical_quality": "88bc97d141fd35f08ab14554d660fddd1d2a657aec61556e96be2acbce866b8c",
+          "quality": "88bc97d141fd35f08ab14554d660fddd1d2a657aec61556e96be2acbce866b8c"
+        },
+        "compact": {
+          "request": "d32f3836bda2ff049211d04a17b72113e5ba6a4e43b09e9b975f5bb2c884c1f6",
+          "response": "55d779b0ee00a0590ee17949862f2954cee3c4a0d6293648caecaa626190407a",
+          "historical_quality": "88bc97d141fd35f08ab14554d660fddd1d2a657aec61556e96be2acbce866b8c",
+          "quality": "88bc97d141fd35f08ab14554d660fddd1d2a657aec61556e96be2acbce866b8c"
+        }
+      }
+    },
+    "missing_material": {
+      "result": {
+        "input": "34d47d7294c30d69eca954875b946cfc6aa99b9726dab68fc74bb5802c2915aa",
+        "errors": {
+          "dangling_references": [
+            902
+          ]
+        },
+        "quality": "passed",
+        "limits": "passed",
+        "coverage": {
+          "complete": true
+        },
+        "complete": true,
+        "unused": [
+          1
+        ],
+        "coincident": [],
+        "failing": [],
+        "threshold": 1.5
+      },
+      "receipts": {
+        "full": {
+          "request": "3c27452e9ba02c8980d7d103b9f126da4766c061ab503efab3519370c111252d",
+          "response": "061f40a43c7c1ef0cfe1f7930e9b20e58d918086833c367a3fac093639d8bff0",
+          "historical_quality": "88bc97d141fd35f08ab14554d660fddd1d2a657aec61556e96be2acbce866b8c",
+          "quality": "88bc97d141fd35f08ab14554d660fddd1d2a657aec61556e96be2acbce866b8c"
+        },
+        "compact": {
+          "request": "7a956caab0cc67e1f20b703c16f08c3cc30b28f2cbb7b81dc9e7dc447c5cf083",
+          "response": "826e5a9d50a0fca3cec6fe4044ed3eff6c8d19c30089a8a9e12e986aa6973f2c",
+          "historical_quality": "88bc97d141fd35f08ab14554d660fddd1d2a657aec61556e96be2acbce866b8c",
+          "quality": "88bc97d141fd35f08ab14554d660fddd1d2a657aec61556e96be2acbce866b8c"
+        }
+      }
+    },
+    "duplicate_material": {
+      "result": {
+        "input": "81c015d34da004cbf89db256ea867cb2b5ca2e805c9faf763c4ded3e85ad8b12",
+        "errors": {
+          "duplicate_ids": [
+            1
+          ]
+        },
+        "quality": "passed",
+        "limits": "passed",
+        "coverage": {
+          "complete": true
+        },
+        "complete": true,
+        "unused": [],
+        "coincident": [],
+        "failing": [],
+        "threshold": 1.5
+      },
+      "receipts": {
+        "full": {
+          "request": "d5ca211220351aa2f01172729b35de1bd5f8a52c79898e82ca3941e25ed38462",
+          "response": "52baccce7ea1ad4f76febf0c26a092cf7a2dd73c985108d459b311f3d9b6282c",
+          "historical_quality": "88bc97d141fd35f08ab14554d660fddd1d2a657aec61556e96be2acbce866b8c",
+          "quality": "88bc97d141fd35f08ab14554d660fddd1d2a657aec61556e96be2acbce866b8c"
+        },
+        "compact": {
+          "request": "846f7b3badbb4b151dbc085738e4e6224c34f6e6655aa6765d8b88a17f937625",
+          "response": "f4309edc2ef5027d46ab825758cca6cd21b22547d6126f2f96618ca1a1184c77",
+          "historical_quality": "88bc97d141fd35f08ab14554d660fddd1d2a657aec61556e96be2acbce866b8c",
+          "quality": "88bc97d141fd35f08ab14554d660fddd1d2a657aec61556e96be2acbce866b8c"
+        }
+      }
+    },
+    "missing_node": {
+      "result": {
+        "input": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+        "errors": {
+          "dangling_references": [
+            90
+          ],
+          "solids_with_undefined_nodes": [
+            1
+          ]
+        },
+        "quality": "missing",
+        "limits": "missing",
+        "coverage": {
+          "complete": false,
+          "not_evaluated": [
+            {
+              "keyword": "*ELEMENT_SOLID",
+              "count": 1,
+              "ids": [
+                1
+              ],
+              "ids_truncated": false,
+              "reason": "undefined node references"
+            }
+          ],
+          "thresholds_incomplete": [
+            "aspect_ratio"
+          ]
+        },
+        "complete": false,
+        "unused": [],
+        "coincident": [],
+        "failing": [],
+        "threshold": 1.5
+      },
+      "receipts": {
+        "full": {
+          "request": "be82ee8167266794f0d7528d4564b4f1a73ac0011826511ea5336df994e6a197",
+          "response": "616e93d705c5c0927c910a2888d99a7142962738fe6027d71012b1eeb6d8a474",
+          "historical_quality": "2ec3aa942835226c18058292d57010d95c82f992b1d5585fd81b341185f1f57e",
+          "quality": "2ec3aa942835226c18058292d57010d95c82f992b1d5585fd81b341185f1f57e"
+        },
+        "compact": {
+          "request": "4bd4d95e415146748fab7169a7d09f95520291375d67dbe2db2d39e8bbf0d387",
+          "response": "d40e1babe6d37bb8dd784a6c77223c05f594a830734eb18cd228084db5515047",
+          "historical_quality": "2ec3aa942835226c18058292d57010d95c82f992b1d5585fd81b341185f1f57e",
+          "quality": "2ec3aa942835226c18058292d57010d95c82f992b1d5585fd81b341185f1f57e"
+        }
+      }
+    },
+    "inverted": {
+      "result": {
+        "input": "84e80cb2b70d6f72c60267078fec8b04a71fc59d98cf8611bc0c031c39c5bb76",
+        "errors": {
+          "inverted_or_degenerate_hexahedra": [
+            1
+          ]
+        },
+        "quality": "passed",
+        "limits": "passed",
+        "coverage": {
+          "complete": true
+        },
+        "complete": true,
+        "unused": [],
+        "coincident": [],
+        "failing": [],
+        "threshold": 1.5
+      },
+      "receipts": {
+        "full": {
+          "request": "0e2b625af5886634f1e3b95d1c48c3946a57c8e2d9a0599d31923b0c8176451c",
+          "response": "e95233ef746b17b45233dcbbc8281bf354e3d38e01cf22cfbb82026e722c3ad4",
+          "historical_quality": "ee9f094e8598316815dbebbf3875c53445e619369f87325291fa42613b9d54ca",
+          "quality": "ee9f094e8598316815dbebbf3875c53445e619369f87325291fa42613b9d54ca"
+        },
+        "compact": {
+          "request": "e6a63090f2d38205aa2ae6929e1abe66f4f8d6c81cd9aac2f86dde07f3643ec5",
+          "response": "e95233ef746b17b45233dcbbc8281bf354e3d38e01cf22cfbb82026e722c3ad4",
+          "historical_quality": "ee9f094e8598316815dbebbf3875c53445e619369f87325291fa42613b9d54ca",
+          "quality": "ee9f094e8598316815dbebbf3875c53445e619369f87325291fa42613b9d54ca"
+        }
+      }
+    },
+    "coincident": {
+      "result": {
+        "input": "72e5c3f71ce04ec52ea526d32e1efe07d25acf00aa7615d1ecb400ee173d72ad",
+        "errors": {},
+        "quality": "passed",
+        "limits": "passed",
+        "coverage": {
+          "complete": true
+        },
+        "complete": true,
+        "unused": [],
+        "coincident": [
+          {
+            "a": 1,
+            "b": 70,
+            "distance": 0.0
+          }
+        ],
+        "failing": [],
+        "threshold": 1.5
+      },
+      "receipts": {
+        "full": {
+          "request": "f38fcfa247f63745dad7be2066b997068973ad3fb822103d86a3c283f0544171",
+          "response": "1a7eb7c189b7230f2cf6cd40a77ab7e6dc3f3e9affc98d90e2bf8238d7af48d8",
+          "historical_quality": "934c0a74342fb36306ea4f6845cef4e7acab79cd4121f49c09b9670b081b9426",
+          "quality": "934c0a74342fb36306ea4f6845cef4e7acab79cd4121f49c09b9670b081b9426"
+        },
+        "compact": {
+          "request": "d249134b7cff96098c4ce97399c6e9bd356f7ed94957fbd366597948eb13752e",
+          "response": "1a7eb7c189b7230f2cf6cd40a77ab7e6dc3f3e9affc98d90e2bf8238d7af48d8",
+          "historical_quality": "934c0a74342fb36306ea4f6845cef4e7acab79cd4121f49c09b9670b081b9426",
+          "quality": "934c0a74342fb36306ea4f6845cef4e7acab79cd4121f49c09b9670b081b9426"
+        }
+      }
+    },
+    "stretched": {
+      "result": {
+        "input": "2f738e0a192d6d276a4c5dd108b30d7c399f3df7dc4f4209d3ccdf87488d5cdc",
+        "errors": {},
+        "quality": "passed",
+        "limits": "failed",
+        "coverage": {
+          "complete": true
+        },
+        "complete": true,
+        "unused": [],
+        "coincident": [],
+        "failing": [
+          5
+        ],
+        "threshold": 1.5
+      },
+      "receipts": {
+        "full": {
+          "request": "ed9042bb33a39b1587aad2c5f56924bc3cf982dca1d2a2939ba2d63226db15c3",
+          "response": "46bc6f3a1bee638378e19cb3fbd2bcabe38d20f45a9a42dd304d3397e16bf098",
+          "historical_quality": "1f93268335743512a8271303370945218e5ff1f24e74ddfbfe2c46baecbfaff2",
+          "quality": "1f93268335743512a8271303370945218e5ff1f24e74ddfbfe2c46baecbfaff2"
+        },
+        "compact": {
+          "request": "ad9af334843ec77e28be6a3347b99700a664a3b78da4b90cdae5e1a95eb87a47",
+          "response": "46bc6f3a1bee638378e19cb3fbd2bcabe38d20f45a9a42dd304d3397e16bf098",
+          "historical_quality": "1f93268335743512a8271303370945218e5ff1f24e74ddfbfe2c46baecbfaff2",
+          "quality": "1f93268335743512a8271303370945218e5ff1f24e74ddfbfe2c46baecbfaff2"
+        }
+      }
+    }
+  },
+  "requests": 68,
+  "previous": "31f0ff8dbb1854ddb36ae1f3e257cf291eba55708de03933aa1a292bae19298a",
+  "sources_before": {
+    "src/ls_prepost_mcp/domain/model/quality.py": "d113924c7aa56df6595c6d7d6059c53b69d0958ab4fe48279888cef038f9bd43",
+    "src/ls_prepost_mcp/domain/model/geometry.py": "9123450e1ce1765e64f385e233b0796fdc20c6fe45337139794ecd7476582963",
+    "src/ls_prepost_mcp/domain/model/operations.py": "26ccf7465d197412f73904f5eb0abf7844c7eab00ab8238ebeb1189fd0f7e34f",
+    "src/ls_prepost_mcp/domain/model/references.py": "0ef4367b81f8666345ad4d43a28f70a35be6ae1cff6f730242cd845a1c845f4f",
+    "src/ls_prepost_mcp/model_target_tools.py": "b90cb0c214562bba0e330fd825177d8314e5f42c52f159399d7ddf069e4b6165",
+    "src/ls_prepost_mcp/automation/model_audit.py": "8daf2dc77a2c2befddb175a22c1bc315a4d379d18afbb02e290e5d8b2ff528c1",
+    "examples/workflows/solid_keyword_audit.py": "b6463294b842de0625f52acc153963d52df55d00afae2e773787fb59868cc222",
+    "tests/test_model_audit_recipe.py": "a723c56580f24af08bc7023dd68056c9b5bc590cc79ebd10c80631a55f3e375d"
+  }
+}

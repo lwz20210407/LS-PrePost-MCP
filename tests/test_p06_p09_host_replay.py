@@ -28,6 +28,7 @@ from tests.p06_p09_replay import (
     save_output,
     set_edits,
 )
+from tests.quality_source_evidence import check_after_d75
 
 
 def _encoded(obj, *, sort_keys=False):
@@ -199,7 +200,7 @@ def test_card_edit_routes_and_contact_readback(before, load, tag):
             check_after_d72(path, value)
         else:
             assert tag == "D75"
-            assert digest((ROOT / path).read_bytes()) == value, path
+            check_after_d75(path, value)
             prior = old["p09"]["modules"][path]
             if path in item["changed"]:
                 assert item["changed"][path] == {"before": prior, "after": value}

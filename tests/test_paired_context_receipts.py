@@ -6,6 +6,8 @@ import math
 import re
 from pathlib import Path
 
+from tests.quality_source_evidence import check_after_d75
+
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence/g04-paired-identify"
 FILE = FOLDER / "context-38.json"
@@ -199,7 +201,7 @@ def test_context_replay_source_and_prior_counterexamples():
     assert saved["modules"].keys() == modules.keys()
     assert {k for k in modules if modules[k] != saved["modules"][k]} == {"src/ls_prepost_mcp/model_target_tools.py"}
     for filename, sha in saved["modules"].items():
-        assert digest(ROOT / filename) == sha, filename
+        check_after_d75(filename, sha)
     ids = set()
     for before, after in zip(RECORD["cases"], active["cases"], strict=True):
         assert before.keys() == after.keys()

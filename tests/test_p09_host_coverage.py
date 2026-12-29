@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from examples.workflows.solid_keyword_audit import PINS
+from tests.quality_source_evidence import AFTER, BEFORE, QUALITY, check_after_d75
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / "docs/decisions/evidence/p09-coverage-audit/host-d75.json"
@@ -98,3 +99,47 @@ def test_public_solid_injections_preserve_ids_and_do_not_grade_missing_nodes():
     assert node["quality"] == node["limits"] == "missing" and not node["complete"]
     assert node["coverage"]["thresholds_incomplete"] == ["aspect_ratio"]
     assert node["coverage"]["not_evaluated"][0]["ids"] == [1]
+
+
+def test_ungraded_solid_identifies_the_unmeasured_element_on_both_routes():
+    raw = FILE.with_name("host-d78.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "0f4f8358e3755983abb6f051ff2c2f342a8cbecd59ffd34d4ba3d46f877260ec"
+    current = json.loads(raw)
+    assert current["previous"] == hashlib.sha256(FILE.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    assert current["head"] == "df820f907901b529fd4cf4df6551bf8c4270b45d"
+    assert current["tree"] == "6dfd08b1753690d2f7552958d72b71220afc89f3"
+    assert current["snapshot"] == "89c3c40a225c551ff9ece7662dd0c3e189e50ee67cdcedf0e3307c07b2257b88"
+    assert current["count"] == 1391 and current["native"] is current["solver"] is False
+    assert current["sources_before"] == PROOF["sources"]
+    assert PROOF["sources"][QUALITY] == BEFORE
+    assert current["sources"] == {**PROOF["sources"], QUALITY: AFTER}
+    check_after_d75(QUALITY, BEFORE)
+    requests = set()
+    detail = dict(count=1, ids=[602], ids_truncated=False)
+    for group in ("mixed", "public"):
+        assert current[group].keys() == PROOF[group].keys()
+        for name, rec in current[group].items():
+            changed = group == "mixed" and name == "ungraded_solid"
+            old = case(name, group)
+            if changed:
+                assert old["excluded"] == [] and old["incomplete"] == ["volume"]
+                assert old["limits"] == old["quality"] == "missing" and old["violations"] == 0
+                assert rec["detail"] == dict(detail, note="pentahedra/pyramids not graded")
+                exclusion = dict(detail, keyword="*ELEMENT_SOLID", reason="unsupported solid connectivity")
+                assert rec["result"] == dict(old, excluded=[exclusion])
+            else:
+                assert rec["result"] == old
+            assert rec["receipts"].keys() == {"full", "compact"}
+            for profile, row in rec["receipts"].items():
+                assert all(re.fullmatch("[0-9a-f]{64}", token) for token in row.values())
+                assert (row["quality"] != row["historical_quality"]) is changed
+                assert row["request"] != PROOF[group][name]["receipts"][profile]["request"]
+                assert row["response"]
+                requests.add(row["request"])
+            assert rec["receipts"]["full"]["quality"] == rec["receipts"]["compact"]["quality"]
+    assert len(requests) == current["requests"] == 68
+    if subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT).strip() == b"true":
+        pytest.skip("Historical source verification needs Git objects")
+    for path, token in current["sources"].items():
+        raw = subprocess.check_output(["git", "show", f"{current['head']}:{path}"], cwd=ROOT, timeout=30)
+        assert hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest() == token
