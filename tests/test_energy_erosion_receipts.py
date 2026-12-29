@@ -70,6 +70,24 @@ def test_public_glstat_sources_and_current_replay():
     for a, b in zip(new["cases"], current_run["cases"], strict=True):
         assert a.keys() == b.keys() and {key for key in a if a[key] != b[key]} == keys
     assert len({r[k] for data in [CURRENT, replay, new, current_run] for r in data["cases"] for k in keys}) == 576
+    latest = path.with_name("erosion-d68.json")
+    assert digest(latest) == "11fe563ced81c1695f91e109151c0c542b79173a71b009e5532f6644ecfd075e"
+    reviewed = json.loads(latest.read_bytes())
+    assert reviewed["head"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert reviewed["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert reviewed["snapshot"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    assert reviewed["modules_sha256_lf"].keys() == current.keys()
+    assert {k for k, v in current.items() if reviewed["modules_sha256_lf"][k] != v} == {
+        "energy_tools.py", "domain/results/energy.py", "domain/results/energy_readers.py",
+    }
+    current = reviewed["modules_sha256_lf"]
+    for name in ("args", "archive_sha256_lf", "profiles", "native_jobs", "prior_auditor"):
+        assert reviewed[name] == current_run[name]
+    for a, b in zip(current_run["cases"], reviewed["cases"], strict=True):
+        assert a.keys() == b.keys() and {key for key in a if a[key] != b[key]} == keys
+        assert all(re.fullmatch("[0-9a-f]{32}", b[key]) for key in keys)
+    captures = (CURRENT, replay, new, current_run, reviewed)
+    assert len({r[k] for data in captures for r in data["cases"] for k in keys}) == 720
     for name, expected in current.items():
         assert digest(ROOT / "src/ls_prepost_mcp" / name) == expected
     cases = replay["cases"]
