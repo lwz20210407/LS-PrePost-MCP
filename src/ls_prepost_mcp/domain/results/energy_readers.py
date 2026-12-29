@@ -56,6 +56,16 @@ def _number(value, context):
     return result
 
 
+def _numeric_issue(source, key, token, value):
+    # float() accepts underscores, Unicode digits and nonzero values rounded
+    # to zero. None can justify a measured zero in an LS-DYNA screening report.
+    if not re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eEdD][+-]?\d+)?", token, re.ASCII):
+        return f"Invalid {source} numeric token for {key}"
+    if value == 0 and re.search("[1-9]", re.split("[eEdD]", token)[0]):
+        return f"{source} numeric token underflows float64 for {key}"
+    return None
+
+
 def _glstat_lines(path):
     # Q12's replacement decoding and lack of a 256 MiB file policy are deliberate.
     # Leave the existing _lines path for MATSUM unchanged.
@@ -87,6 +97,9 @@ def read_ascii_glstat(path):
         if key is None and not wall:
             continue
         value = _number(field.value_token, f"glstat {label}")
+        invalid = _numeric_issue("GLSTAT", label, field.value_token, value)
+        if invalid:
+            raise EnergyBalanceError(invalid)
         if key == "time":
             current = {"time": value, "_walls": {}}
             records.append(current)
@@ -145,10 +158,9 @@ def _matsum_records(lines, details=None, *, unmapped=None):
                     names.append(value)
 
     def numeric_token(key, token, value):
-        if not re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eEdD][+-]?\d+)?", token):
-            issue(f"Invalid MATSUM numeric token for {key}")
-        elif value == 0 and re.search("[1-9]", re.split("[eEdD]", token)[0]):
-            issue(f"MATSUM numeric token underflows float64 for {key}")
+        invalid = _numeric_issue("MATSUM", key, token, value)
+        if invalid:
+            issue(invalid)
 
     def strict_record(line):
         """Validate complete assignment identities without changing the legacy numeric loop."""
