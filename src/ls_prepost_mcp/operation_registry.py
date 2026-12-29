@@ -29,6 +29,8 @@ class Operation:
 
     @property
     def implicit_arguments(self):
+        if self.session_route == "script":
+            return ("context", "session_id", "model", "file_type", "launch_mode", "macro_pick_jobs")
         if self.session_route == "native":
             return ("model", "d3plot", "file_type") + (("path",) if self.session_path else ())
         return ("session_id",)
@@ -44,7 +46,8 @@ def _load():
     for record in records:
         if (not record.name.isidentifier() or record.name.startswith("_")
                 or record.kind not in ("service", "knowledge")
-                or record.session_route not in (None, "native", "session", "optional")
+                or record.session_route not in (None, "native", "session", "optional", "script")
+                or record.session_route == "script" and (record.name != "run_script" or record.workflow)
                 or any(type(getattr(record, key)) is not bool for key in ("workflow", "mutation", "gui_transform", "session_path"))):
             raise ValueError("Invalid runtime operation metadata")
     aliases = data["workflow_aliases"]

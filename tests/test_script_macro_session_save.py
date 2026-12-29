@@ -7,6 +7,7 @@ from unittest.mock import Mock
 
 import pytest
 
+from ls_prepost_mcp.compact_server import CompactTools
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.contracts import JobResult
 from ls_prepost_mcp.service import Service
@@ -27,7 +28,8 @@ COUNTS = {"nodes": 6, "elements": 2, "states": 1}
     ("wrong_counts", "Native counts differ"),
     ("plot", "Program replaced the current model context"),
 ])
-def test_compiled_macro_save_in_populated_session(tmp_path, monkeypatch, case, message):
+@pytest.mark.parametrize("entry", ["direct", "compact_gui"])
+def test_compiled_macro_save_in_populated_session(tmp_path, monkeypatch, case, message, entry):
     service = Service(Settings(tmp_path))
     original = tmp_path / "active.k"
     original.write_bytes(MODEL)
@@ -67,10 +69,13 @@ def test_compiled_macro_save_in_populated_session(tmp_path, monkeypatch, case, m
     outputs = [] if case == "undeclared" else [dict(name="diagonal.k", kind="keyword")]
     if case == "ambiguous":
         outputs.append(dict(name="second.k", kind="keyword"))
-    result = JobResult.model_validate(service.run_script(
-        "macro", SOURCE, context="session", session_id="owned", macro_name="Inspect",
-        parameters=dict(mstart=53, mend=41, dst="diagonal.k"), outputs=outputs, expected_counts=COUNTS,
-    ))
+    arguments = dict(language="macro", code=SOURCE, macro_name="Inspect",
+                     parameters=dict(mstart=53, mend=41, dst="diagonal.k"), outputs=outputs, expected_counts=COUNTS)
+    if entry == "compact_gui":
+        response = CompactTools(service).lspp_run_operation("run_script", arguments, "gui", "owned")
+    else:
+        response = service.run_script(context="session", session_id="owned", **arguments)
+    result = JobResult.model_validate(response)
     assert original.read_bytes() == MODEL
     assert result.data["language"] == "macro" and result.data["context"] == "session"
     assert result.data["transport"] == "compiled_cfile" and result.data["native_macro"]["name"] == "Inspect"
