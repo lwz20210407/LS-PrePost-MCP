@@ -16,6 +16,7 @@ from ls_prepost_mcp.automation.recipes import load_recipe, validate_parameters
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.script_parameters import render_cfile
 from ls_prepost_mcp.service import Service
+from tests.recorded_history_checks import RECORDER, check_recorder_extension
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
@@ -65,7 +66,11 @@ def checked():
     assert changed == {
         "src/ls_prepost_mcp/automation/recipes.py": "36614cecc5be83e1d190cf8bfc196ebfe51f120c74769915a442fbb05fa53383",
     }
+    assert RECORDER in host["source_lf"]
     for name, checksum in host["source_lf"].items():
+        if name == RECORDER:
+            check_recorder_extension(name, checksum)
+            continue
         assert digest((ROOT / name).read_bytes().replace(b"\r\n", b"\n")) == checksum, name
     return data, capture
 
@@ -78,9 +83,9 @@ def test_changed_recipe_code_is_pinned_to_both_recorded_trees():
         pytest.skip("Both historical revisions require full history")
     original, _ = checked()
     for record in (original, host_checks()):
-        path = "src/ls_prepost_mcp/automation/recipes.py"
         assert git("rev-parse", record["head"] + "^{tree}").decode().strip() == record["tree"]
-        assert digest(git("show", record["head"] + ":" + path)) == record["source_lf"][path]
+        for path in ("src/ls_prepost_mcp/automation/recipes.py", RECORDER):
+            assert digest(git("show", record["head"] + ":" + path)) == record["source_lf"][path]
 
 
 def test_prelaunch_guard_preserves_the_rejected_attempt_without_counting_it_as_native():
