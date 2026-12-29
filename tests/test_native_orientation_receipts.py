@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,8 +20,17 @@ def read():
 def test_scope_and_independent_gui_controls():
     data = read()
     assert not data["solver"] and len(data["source_lf"]) == 7
+    replay = read_replay()
+    assert replay["source_lf"].keys() == data["source_lf"].keys()
+    assert {k for k, v in data["source_lf"].items() if replay["source_lf"][k] != v} == {
+        "src/ls_prepost_mcp/view_tools.py",
+    }
     for name, value in data["source_lf"].items():
-        assert hashlib.sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == value, name
+        old = subprocess.check_output(["git", "show", data["passed"][0]["source"]["head"] + ":" + name], cwd=ROOT)
+        actual = subprocess.check_output(["git", "show", replay["source"]["head"] + ":" + name], cwd=ROOT)
+        assert hashlib.sha256(old).hexdigest() == value
+        assert hashlib.sha256(actual).hexdigest() == replay["source_lf"][name]
+        assert (ROOT / name).read_bytes().replace(b"\r\n", b"\n") == actual, name
     a, b = data["controls"]
     assert a["commands"] == ["view create ReviewAngle", "view select ReviewAngle 0 0 1"]
     assert b["commands"] == ["view create V6bd1eda462ab466790e3", "view select V6bd1eda462ab466790e3 0 0 1"]
@@ -76,3 +86,32 @@ def test_native_orientation_recall_preserves_registration_failures_and_closed_pr
                 assert (reply["difference"] > 0) == (phase == "move")
                 assert (reply["rgba"] == replies["save"]["rgba"]) == (reply["difference"] == 0)
     assert len(jobs) == 16 and len(tokens) == 4
+
+
+def read_replay():
+    raw = FILE.with_name("after-fit.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "6e37bfc6a279ed423d3bceb883136e1e8e66f59d57e24c0a1af71411861b340f"
+    return json.loads(raw)
+
+
+def test_native_orientation_after_fit_changes():
+    proof = read_replay()
+    assert proof["source"]["head"] == "3c0f23f734e02362c47e6c15b6b65d5889f37034"
+    assert proof["source"]["snapshot"] == "51f316c432172443a5c86374cae6f79b4a8907047ebea280612dd954d1d229ee"
+    profiles = proof["profiles"]
+    assert set(profiles) == {"full", "compact"} and proof["registered"] == 2
+    assert all(len({p[k] for p in profiles.values()}) == 2 for k in ("desktop_hash", "session", "closed"))
+    jobs = set()
+    for p in profiles.values():
+        rows = p["rows"]
+        assert p["exe"] == EXE and set(rows) == {"pose", "save", "move", "return"}
+        token = re.fullmatch(r"view create (V[0-9a-f]{20})", rows["save"]["commands"][0])[1]
+        assert rows["return"]["commands"] == [f"view select {token} 0 0 1"]
+        assert rows["move"]["commands"] == ["front", "ac", "zoom 1.3500000000000001"]
+        assert rows["pose"]["commands"][:6] == ["top", "rotang 24", "rx", "rotang 30", "ry", "ac"]
+        for key, shot in rows.items():
+            assert shot["dimensions"] == rows["save"]["dimensions"]
+            assert shot["difference"] == (335378 if key == "move" else 0)
+            assert (shot["rgba"] == rows["save"]["rgba"]) == (key != "move")
+            jobs.add(shot["job"])
+    assert len(jobs) == 8
