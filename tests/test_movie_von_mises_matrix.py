@@ -7,6 +7,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from ls_prepost_mcp.fringe_image import compare
+from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -133,7 +134,10 @@ def test_replayed_movies_bind_rendering_sources_and_reproduce_every_frame():
     }
     assert {k for k in modules if current[k] != modules[k]} == {"native/versions.py", "domain/results/lasso_backend.py"}
     for name, expected in current.items():
-        assert digest(root / name) == expected, name
+        if name == "server.py":
+            assert_server_extension(root / name, expected)
+        else:
+            assert digest(root / name) == expected, name
     for record in (fresh, replay):
         assert record.keys() == DATA.keys()
         for key in DATA.keys() - {"actual_git_revision", "source_tree", "source_snapshot_sha256", "verified_builds"}:

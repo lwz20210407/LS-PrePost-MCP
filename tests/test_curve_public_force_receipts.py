@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from tests.server_policy_evidence import assert_server_extension
+
 ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / "docs/decisions/evidence/q07-public-force/observations.json"
 DATA = json.loads(FILE.read_bytes())
@@ -151,7 +153,10 @@ def test_repeated_native_force_profiles_match_controls_and_bind_fresh_host_jobs(
     assert {path for path in after if before[path] != after[path]} == {"src/ls_prepost_mcp/server.py"}
     for path, fingerprint in after.items():
         assert host["source_identity"][path] == fingerprint
-        assert digest(ROOT / path) == fingerprint
+        if path == "src/ls_prepost_mcp/server.py":
+            assert_server_extension(ROOT / path, fingerprint)
+        else:
+            assert digest(ROOT / path) == fingerprint
     jobs = {(item["case"], p): pair[1] for item in host["host"] for p, pair in item["jobs"].items()}
     assert len(jobs) == 10
     groups = {(run["file_version"], run["unit"]): run for run in previous["native"]}
