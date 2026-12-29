@@ -25,7 +25,8 @@ ATTRIBUTED = DISCOVERY.parent / "a10-attributed-search"
 BOUNDARY = DISCOVERY.parent / "a10-boundary-sets"
 API_REPLAY = BOUNDARY.parent / "a10-api-identifiers"
 VALIDATION = API_REPLAY.parent / "a10-recipe-validation"
-EVIDENCE = VALIDATION.parent / "a10-selection-validation"
+SELECTION = VALIDATION.parent / "a10-selection-validation"
+EVIDENCE = SELECTION.parent / "a10-segment-validation"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
 DECK = "src/ls_prepost_mcp/domain/model/deck.py"
 MATERIALS = "src/ls_prepost_mcp/domain/model/materials.py"
@@ -225,16 +226,37 @@ def test_recipe_validation_rebuild_preserves_each_public_query_answer_and_score(
         assert {path for path in previous if previous[path] != current[path]} == changes
 
 
-def test_mesh_operation_rebuild_preserves_each_public_query_answer_and_score():
-    old = _check_replay_files(VALIDATION, "235c70965f812b84fde52df536ab08811b8456590708644e74458c5655e0e4c0")
-    new = _check_replay_files(EVIDENCE, "20565cb250dea4d069b88206a1ad3b6f82b53df2e02532d19f5274bdc8a3958a")
-    assert new["actual_git_revision"] == "3b497c6068c2c70b976ac9592892546dedab384b"
+@pytest.mark.parametrize(
+    ("previous_dir", "current_dir", "old_hash", "new_hash", "head", "index_hash"),
+    [
+        (
+            VALIDATION, SELECTION,
+            "235c70965f812b84fde52df536ab08811b8456590708644e74458c5655e0e4c0",
+            "20565cb250dea4d069b88206a1ad3b6f82b53df2e02532d19f5274bdc8a3958a",
+            "3b497c6068c2c70b976ac9592892546dedab384b",
+            "8d8339c6ef5ed5709a771768658f80476d7cc7f577d45e3b820c37615684ff10",
+        ),
+        (
+            SELECTION, EVIDENCE,
+            "20565cb250dea4d069b88206a1ad3b6f82b53df2e02532d19f5274bdc8a3958a",
+            "20fb59e9800b2092a07351f1ab85eb8c07211a258cf2e3a3d4bfd239d1fa83d0",
+            "95f7e356d56f1896468b786e1fdaf83bcbaf603b",
+            "7c0695735f37f232eabb5997bbef8abdf40380411cd1cb083e78d27d1bc1263d",
+        ),
+    ],
+)
+def test_mesh_operation_rebuild_preserves_each_public_query_answer_and_score(
+    previous_dir, current_dir, old_hash, new_hash, head, index_hash
+):
+    old = _check_replay_files(previous_dir, old_hash)
+    new = _check_replay_files(current_dir, new_hash)
+    assert new["actual_git_revision"] == head
     assert new["index"]["build"]["actual_git_revision"] == new["actual_git_revision"]
     assert old["sets"] == new["sets"] and sum(row["run"]["queries"] for row in new["sets"].values()) == 98
     assert old["runner_source_identity"] == new["runner_source_identity"]
     assert old["index"]["visibility"] == new["index"]["visibility"] == {"public": 68385}
     assert old["index"]["sha256"] != new["index"]["sha256"]
-    assert new["index"]["sha256"] == "8d8339c6ef5ed5709a771768658f80476d7cc7f577d45e3b820c37615684ff10"
+    assert new["index"]["sha256"] == index_hash
     affected = {"src/ls_prepost_mcp/domain/model/operations.py"}
     for first, second, count, changes in (
         (old["product_source_identity"], new["product_source_identity"], 33, affected),
