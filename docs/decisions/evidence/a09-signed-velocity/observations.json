@@ -1,0 +1,342 @@
+{
+  "task": "A09",
+  "native": false,
+  "solver": false,
+  "workers": 1,
+  "backend": "keyword",
+  "recipe": "part_velocity_z",
+  "summary_schema": 2,
+  "driver": "74654a21fd78b6dc83ecb22f4409b33aa940c8b1a8a62aa9ba03cf0a99957f15",
+  "audit": "faa9863d85342e966af661f6e69a9bc130c63862674d8ea8e4fb47d0a3da6676",
+  "audit_mode": "isolated_stdlib",
+  "head": "ac0032ef9c150d93397ac839c71ffc1e3eca97bd",
+  "tree": "b77cbf08fe1f0ac16a634a42beba4bbe55911771",
+  "products": {
+    "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+    "src/ls_prepost_mcp/automation/sweep_receipts.py": "3bec691409c68e1620e85dfd4873dc7580b3e45a0bfae979106d5eaa20c06006",
+    "src/ls_prepost_mcp/automation/sweeps.py": "690c68d14eb295620880254703373d6df865f6c26c5b2f64cf0a40bbd9ee20bc",
+    "src/ls_prepost_mcp/automation/velocity_sweep.py": "e918bdda13da223025b944ab847e41f5e6ed7572f39c674ae2e4d0e9ecd6e4e7",
+    "src/ls_prepost_mcp/compact_server.py": "2c633280ca209a7e3621b80c09acb0640bc72ad33df30d82becac8330c5e640c",
+    "src/ls_prepost_mcp/config.py": "7d58190a6aff3175ca2e68614fc4ff8bc0b24b94cb2b8c144dbeba6d199bab56",
+    "src/ls_prepost_mcp/core/contracts.py": "2132feb271dc1b536fa3b1e645dc5e1172f6366359bd057b1fe28b74d36762ca",
+    "src/ls_prepost_mcp/domain/model/__init__.py": "24c2b5fbd5a472afe5f4be536812428328b873b9ef4e9a4e61fd00f6486e339d",
+    "src/ls_prepost_mcp/domain/model/_identity.py": "83ab4ac23364a6bf0f019f1fd1d82b7cd8bf2ac68c696dfdc6beb2fab8b58415",
+    "src/ls_prepost_mcp/domain/model/access.py": "69e7b3fcbb4370db720768b88da4a41b8dc45a8e41b5569a78e5d2de6859a44f",
+    "src/ls_prepost_mcp/domain/model/basic_elements.py": "2ab7300d881e801a37a3c974519212cbcaf99972119f46f0e44a70e7b5911182",
+    "src/ls_prepost_mcp/domain/model/blocks.py": "af2810fa03b36efcde443db7e255dfd57f2eb8f56ff5d1856215c5b7f2091b91",
+    "src/ls_prepost_mcp/domain/model/cards.py": "c8da1f79cf89d76ccd6921d0da5b95feaa04f37fff1d67392d144527d3c2daed",
+    "src/ls_prepost_mcp/domain/model/cases.py": "b21febe9f7dc48bbdc239d97a3e59ccdbee36f623f4ce92b05834c34071b22dd",
+    "src/ls_prepost_mcp/domain/model/compare.py": "a44239a801666918e4bdf3a6f4ccb182276ecde3b79a1b714683842b23638a68",
+    "src/ls_prepost_mcp/domain/model/contact.py": "7b25a73e701bd41f4d0b9bd4de125fdaa6031fa7df359fc31b0aa20b49b7f5cd",
+    "src/ls_prepost_mcp/domain/model/contact_report.py": "ebef8fafe6ffd656534de923d1fa7a471cf810c2203848266a31c2d11f59ee56",
+    "src/ls_prepost_mcp/domain/model/contacts.py": "984c7025d52b83c1aa6c1759a99b7fd02c0b4698e956e560889a9953b4bb4191",
+    "src/ls_prepost_mcp/domain/model/controls.py": "96e502ca637f26d2fd328d499cca19ec4c6c4e40c7556117510faa92248bd450",
+    "src/ls_prepost_mcp/domain/model/coordinates.py": "98e7c68d1bcf471bdc5086d33e9c2e327b6465c36457a8f18feac7b120eee82f",
+    "src/ls_prepost_mcp/domain/model/deck.py": "979f6636c13f103285bbb521ea2cc75ba2017fb3d45596cd92f7eb941c029156",
+    "src/ls_prepost_mcp/domain/model/fields.py": "6b9f71e618b23f0d8984fa54052915968803174acd0a0e3c57a0adb491a6c747",
+    "src/ls_prepost_mcp/domain/model/generate.py": "6c9e8c41409756c1312e55f066525dd8ed4df271c6d91f9ff6476d8725b95c67",
+    "src/ls_prepost_mcp/domain/model/geometry.py": "9123450e1ce1765e64f385e233b0796fdc20c6fe45337139794ecd7476582963",
+    "src/ls_prepost_mcp/domain/model/includes.py": "cb23ae444d78bc6f3be75b1f003c970fb765ca1ebedac4434889b210348ebaa8",
+    "src/ls_prepost_mcp/domain/model/joint_checks.py": "22a398625ad7fa11e31e5b6998bbf03166305dee3341379da6df0a68f8a42956",
+    "src/ls_prepost_mcp/domain/model/joints.py": "5382b1306f2eb0ba9367c152ff970fba4aedaf74fddbacef2e9bef876cf17272",
+    "src/ls_prepost_mcp/domain/model/keyword_docs.py": "830c4b216db8ab342c316d11f34c0962205aca7e67fbcaad9a5e0f9d0763ea46",
+    "src/ls_prepost_mcp/domain/model/layouts.py": "5e6a15e3ef6cba8b0623e2a2b702e776976155c9cae07adb3c4646702ccf1c78",
+    "src/ls_prepost_mcp/domain/model/links.py": "f40084ef04a121278e099c16b4280447c03a69e089f430d3ff7f7b5cd1ff0bc5",
+    "src/ls_prepost_mcp/domain/model/lists.py": "395d00da93e0c47e8650ed1461191d0fca129d3222243733d530aa80d9b54347",
+    "src/ls_prepost_mcp/domain/model/loads.py": "04de54fa2b77f6af4db965b83737a8aae6a0f24c89140305f4d91be75eb3f56c",
+    "src/ls_prepost_mcp/domain/model/matching.py": "ac32ca7e1d94f37ad1c5caaae222d05778f9b0125c4821e17ffbed4bd2db20ca",
+    "src/ls_prepost_mcp/domain/model/materials.py": "bc04b3a84c6d53371baacc2e2c207c6e2891cbb6a294f3dff717068e0e13e9c5",
+    "src/ls_prepost_mcp/domain/model/mesh.py": "b85949fefaefb5ed8e368c41848326e6d7f5637a2a6904983bc919609845c1a9",
+    "src/ls_prepost_mcp/domain/model/node_sets.py": "fdd182aed4299c8683a03200bcc574dab7bb1b51d315faa0cb239727fa314968",
+    "src/ls_prepost_mcp/domain/model/operations.py": "26ccf7465d197412f73904f5eb0abf7844c7eab00ab8238ebeb1189fd0f7e34f",
+    "src/ls_prepost_mcp/domain/model/parameter_audit.py": "8845b257ae52674c0217d7b22cd7b8009e26e20c2d273d15d478c7dd314e95b4",
+    "src/ls_prepost_mcp/domain/model/parameters.py": "372982d2238fbdf5251b3fb2c9bfea9b606dbe78f87462ac253af6609b91e275",
+    "src/ls_prepost_mcp/domain/model/persist.py": "6cff650411a689c48f1d9b041dbb93cb195143f276e560ba5e206ff865b02fc1",
+    "src/ls_prepost_mcp/domain/model/preflight.py": "c1db200b3c0de2f7e6116395a62c91529cfd571dd408a8409677c43be9164c62",
+    "src/ls_prepost_mcp/domain/model/quality.py": "d113924c7aa56df6595c6d7d6059c53b69d0958ab4fe48279888cef038f9bd43",
+    "src/ls_prepost_mcp/domain/model/references.py": "4ccab289e5f97366b2525264eff2ef7966615e2e7067d5c55ec5913c3bd3c4b9",
+    "src/ls_prepost_mcp/domain/model/renumber.py": "1ddb54b9119b7a822d09c2dab0c09651008948452ef10b2fdae223ab84c99ae1",
+    "src/ls_prepost_mcp/domain/model/schema.py": "fe7d68d016651ebc87b483b257f398973ab863094a1af264c0b4ea84994a67a9",
+    "src/ls_prepost_mcp/domain/model/scope.py": "9fa8d5bff97ac0b3564af6fd766392ae62d5faa55861cfa6be718e0d86bd38f9",
+    "src/ls_prepost_mcp/domain/model/selectors.py": "d5c29027bde59c3fd6ed299d9f8117149cdcf5f463f4b2de5a073d1bd5cce8c3",
+    "src/ls_prepost_mcp/domain/model/set_rows.py": "c8b0ece3088a48015fb18809f05f7b231ffb1f2c824ce2c98bf0a704cf731495",
+    "src/ls_prepost_mcp/domain/model/sets.py": "ad6f1f92f36da4bd13aa989f990cfecaa67211980b47dccfb9af786cc9d23238",
+    "src/ls_prepost_mcp/domain/model/shell_patch.py": "2cb97efba86c31e1b53e9519c1940b20cb161298e4a2bfb090b674588358615b",
+    "src/ls_prepost_mcp/domain/model/shell_propagation.py": "ccb0b09fd59b37ec3b0d4a91a6ddcffbc7b66b8a5344e0810da8d0d583e72b93",
+    "src/ls_prepost_mcp/domain/model/solver_rules.py": "045661cdee49f9af699ff807d5317f8917298af91e4839ab1bf075e852c9719a",
+    "src/ls_prepost_mcp/domain/model/tables.py": "c9e8b626cebef00d1a55e457df54a0db675409a9244252c62b16146dbefe1efb",
+    "src/ls_prepost_mcp/domain/model/text.py": "4a76ca9d1dd4803520b18c18182269bb27f0ea582744cc907b5a45b2500f7476",
+    "src/ls_prepost_mcp/domain/model/tree.py": "c0ef86c9bfd45473b77766235f035b4247cf4732a4f82a13a1f2a63032574f53",
+    "src/ls_prepost_mcp/domain/model/umat.py": "9add9537f8c7df50981839eb1e8f2c2fa2145d3cb6a97922139b5db2d74faa2f",
+    "src/ls_prepost_mcp/jobs.py": "c1d442603221cf453911431fa92d84f6cbdac99338f92c7c06a559b8adb5cea2",
+    "src/ls_prepost_mcp/model_target_tools.py": "55da875f57854c63ef6683b8ee482973a3c32b0c09f7aa0829fa03799dafa353",
+    "src/ls_prepost_mcp/server.py": "71b954884d081c281fb98918f8a2adc58fc9a03683847bfda621fbf0012cd640",
+    "src/ls_prepost_mcp/service.py": "f87a8d8ab09ba47b98afa8c16df8945a98672d251c54b60faa74fe91c62352ab",
+    "tests/test_sweep_csv_trace.py": "5ba7e194e9976d564a2f98731ab9f9b32125960ea2de1fa26cc3b1d5fd7d3904",
+    "tests/test_sweep_interrupt_dispatch.py": "f1ff0de39d16a114b9bdf60d34c1ff0b232198ac3c53f3cb99869bc932a0cb17",
+    "tests/test_sweep_velocity_alignment.py": "9856a71baf202b502552f3ce047a46d3d6464ccbfc8608d677a549a81b94567b",
+    "tests/test_velocity_sweep.py": "9a4b00c242fcca7eca904b1bbadaefb702820ee7d2fa8dda3d13a172572d7d35"
+  },
+  "raw_inventory": "c6b01e6510ad4d7b8ccb0578d2432de87ac46dd3bae65cbc84760df4b9517434",
+  "raw_files": 60,
+  "records": {
+    "ball": {
+      "source": {
+        "path": "01_Ball_Impact_on_Plate/model/ball_impact_plate.k",
+        "blob": "627a6caee1232245099d630503aae79a03a77931",
+        "size": 2666725,
+        "repo": "jesuscastellano95-max/LS-DYNA-FEM-Portfolio",
+        "commit": "5a801b05d653b88829b6921683c5ce296ddc3138",
+        "tree": "8ad775dea4fe5ad955a75e8c90a4011095a868ba",
+        "license": null,
+        "url": "https://github.com/jesuscastellano95-max/LS-DYNA-FEM-Portfolio/blob/5a801b05d653b88829b6921683c5ce296ddc3138/01_Ball_Impact_on_Plate/model/ball_impact_plate.k",
+        "sha256": "8026b1db9aab4fbb8a890337e6aa64d9fce977346d428451d0ac4f57a6a8da63"
+      },
+      "original_vz": -20.0,
+      "target_line": 17655,
+      "target_offset": 1288270,
+      "parent": "e8045eb27f3747689e9c51d5190dccb5",
+      "plan": "7a6e85213820e3db0424c5a396411c5b859815f0a53cf435011728994f6d826d",
+      "receipt": "93d2ff37f02e45ee5ccb7e0602a5673380be0fd26f2b93e0eaaa666dfb3b8790",
+      "steps": [
+        {
+          "profile": "full",
+          "request": "736d573e467e303b7b13b17fd5602da56aac199cd2ce86fdd7bb37252f44b468",
+          "response": "801b63f1f3de6e5501778afae9550b076fbc4114adfd9a1124dfb684ac95d925",
+          "inventory": "e6734a54b0467701870766846aec6547c947bc2e0308541dda14738c78195355",
+          "files": 12,
+          "retained": 0,
+          "counts": {
+            "succeeded": 2,
+            "failed": 1,
+            "pending": 2
+          },
+          "status": "partial",
+          "csv": "43875a74465e94dbc6cc1d577a9204a028ff24023e2467441b820c2dfe4d89e8",
+          "svg": "15670016ac531610e6f5a222bcdd9190c985e49d260e30ead933a00f481396d9"
+        },
+        {
+          "profile": "compact",
+          "request": "b8326e024b7e57756c2c8f522ad645e66207952f670605c085b8d6d762b0dca7",
+          "response": "018d8bfe0c551b54625fc53562ad9983237ea975e8af5db9c76e62745ec16573",
+          "inventory": "700d99daecf2cfa49592f3e734214565a075153513eb693485b2c4b073001c5e",
+          "files": 18,
+          "retained": 8,
+          "counts": {
+            "succeeded": 4,
+            "failed": 1
+          },
+          "status": "partial",
+          "csv": "586d676f5cf93ff287aae2841575f07dd5b9e951f46ded4bb966ef8d6415f4e1",
+          "svg": "0370dd6930dc94fbc5b24a812cd2c8bcb7fc3053324b59fc58b176c1c0cd26ff"
+        },
+        {
+          "profile": "full",
+          "request": "b8326e024b7e57756c2c8f522ad645e66207952f670605c085b8d6d762b0dca7",
+          "response": "018d8bfe0c551b54625fc53562ad9983237ea975e8af5db9c76e62745ec16573",
+          "inventory": "700d99daecf2cfa49592f3e734214565a075153513eb693485b2c4b073001c5e",
+          "files": 18,
+          "retained": 14,
+          "counts": {
+            "succeeded": 4,
+            "failed": 1
+          },
+          "status": "partial",
+          "csv": "586d676f5cf93ff287aae2841575f07dd5b9e951f46ded4bb966ef8d6415f4e1",
+          "svg": "0370dd6930dc94fbc5b24a812cd2c8bcb7fc3053324b59fc58b176c1c0cd26ff"
+        }
+      ],
+      "checks": [
+        {
+          "id": "v50",
+          "part_id": 2,
+          "vz": -10.0,
+          "status": "succeeded",
+          "case": "2e0a19b4f1b3b0753c61b0ddb01a4c0cacc7bccc30e99ede1caa7843f63e2ba8",
+          "written_vz": -10.0,
+          "job": "08dd4a9133e64ed58ad271c92b461002",
+          "receipt": "a6d8073bfb4fe3deb99e658184c2aa52c802bfe76bb88a5a8f90ae99d1572cb5",
+          "sha256": "cb636bf1da2b83ec62a2dcc2931a231d63195e5a944018c834fd6f6d300cd0d3",
+          "text": "     -10.0",
+          "files_sha256": "1b9458604ac08fecf2c0821627d888015c2a0e8a7d73de6a1e13e5aa202216a2"
+        },
+        {
+          "id": "v75",
+          "part_id": 2,
+          "vz": -15.0,
+          "status": "succeeded",
+          "case": "70f385476cd8e50e4c2546ec44dc8d78aff4ea33a481cc2a4a1f6e47141a8ba2",
+          "written_vz": -15.0,
+          "job": "66aaa005aaef40afb75dca91fe9f6b59",
+          "receipt": "07c8cb7573811168f5e1a012ab8fa8c45070ed4e8f8a7fe952abfcde953fcdfe",
+          "sha256": "3604b6217355ef0648c8f1567df7b8b87b902597a15ffa85b71700d8a4b923e1",
+          "text": "     -15.0",
+          "files_sha256": "528d429c9e6397ce1e861c47e24b8dabb1ee8c2a55f9cf92ac5d157186e87b5e"
+        },
+        {
+          "id": "missing",
+          "part_id": 999,
+          "vz": -12.0,
+          "status": "failed",
+          "case": "1af5862068096a2e5ce2783162d2f7ea835e6df0d204e9374278a789307e1662",
+          "error": "ValueError: No matching part velocity card"
+        },
+        {
+          "id": "v100",
+          "part_id": 2,
+          "vz": -20.0,
+          "status": "succeeded",
+          "case": "8326c3a25ea8c3ff0dad32d9267c91fb12e734022c5e1ebfb8d2330052d19073",
+          "written_vz": -20.0,
+          "job": "b865ab7958cc4d3796852b0cfdb09e65",
+          "receipt": "1f14acb1aef047bed21e50217f87668f817a0f4e8366dab98f40923b162eaa3c",
+          "sha256": "8026b1db9aab4fbb8a890337e6aa64d9fce977346d428451d0ac4f57a6a8da63",
+          "text": "     -20.0",
+          "files_sha256": "c1c05694cf7b3c9ef6b4e29f9efe7daca09e85d360cd1356360530643cb6d77b"
+        },
+        {
+          "id": "v125",
+          "part_id": 2,
+          "vz": -25.0,
+          "status": "succeeded",
+          "case": "2b0e790110678fe9fe771dfe58482d9bc632e1edb0a710561f7c605e066e7b6e",
+          "written_vz": -25.0,
+          "job": "8bf9ac85350b423491d27c16409b84b2",
+          "receipt": "2b2b6faac80c5d2d90d559f633cfa5fd54af48e85184cb796da5b5b585558e8c",
+          "sha256": "e6433ff03040a0cf24be18cc1bdc66b845e02351c3b1bff076e98b8e77510ea1",
+          "text": "     -25.0",
+          "files_sha256": "4644a5b85d3eaa3f09976fc3dea4f7853fdc658ca2ba9cd89c047f841c410149"
+        }
+      ]
+    },
+    "bird": {
+      "source": {
+        "path": "03_Bird_Strike_Simulation/model/03_Bird_Strike_Simulation.k",
+        "blob": "1fd6da1f6d035a486110b9a4c8f56cc8e8164f1e",
+        "size": 689293,
+        "repo": "jesuscastellano95-max/LS-DYNA-FEM-Portfolio",
+        "commit": "5a801b05d653b88829b6921683c5ce296ddc3138",
+        "tree": "8ad775dea4fe5ad955a75e8c90a4011095a868ba",
+        "license": null,
+        "url": "https://github.com/jesuscastellano95-max/LS-DYNA-FEM-Portfolio/blob/5a801b05d653b88829b6921683c5ce296ddc3138/03_Bird_Strike_Simulation/model/03_Bird_Strike_Simulation.k",
+        "sha256": "71679533787b4631acbe1bedecf7c4cca22c3d96da6a0317fccc9c2883f7ce00"
+      },
+      "original_vz": 2.5,
+      "target_line": 5846,
+      "target_offset": 430182,
+      "parent": "682bfc6e7b004f6686fd0ce804ace3e2",
+      "plan": "bc8f4bca6e53d307a6f3c35f3d80f6931fccf3ff24b9d494e10b717204da712a",
+      "receipt": "d5f7c16825d59fca13e9ba2a999a06db35a3ca49b7c3a87391479e4336e3b1ef",
+      "steps": [
+        {
+          "profile": "full",
+          "request": "2924bfb5a32b0d929b3991fdeb4b41c979ed74d6be43392812276991ba7e6ec3",
+          "response": "115acef6b1f53be6accbe2477ef76e84f034a98618c18e2042ba3e7098895930",
+          "inventory": "39b0783ee8eca7497ba08fc1165dce7f44b851874cbe51225d4566d8e8868935",
+          "files": 12,
+          "retained": 0,
+          "counts": {
+            "succeeded": 2,
+            "failed": 1,
+            "pending": 2
+          },
+          "status": "partial",
+          "csv": "97f547d7a3de50d5b0c630c24b9684d2c187a13f99152a3116c5b213431949d0",
+          "svg": "bad6e10898f5eaa762ad72fa4c4b08124894678624629b93fe395486d3a26ea5"
+        },
+        {
+          "profile": "compact",
+          "request": "68543257c6fb9f938b4e791bd19b503d0006eff14424828a8910c0b9e46571dc",
+          "response": "e2c8c36157ab59bbf4db27c8a4099fbe0b8846345c7cc21ebd7d5519e97fadf3",
+          "inventory": "c4fb899eeaca81e689dd84c2d21ac259349e0e4e2994bd23ebf665d4edfe0dc7",
+          "files": 18,
+          "retained": 8,
+          "counts": {
+            "succeeded": 4,
+            "failed": 1
+          },
+          "status": "partial",
+          "csv": "07f45012bcb5d3225fae244b99fe03f60f0b489d6743c311189f4dfce7e6a9f3",
+          "svg": "0033de5a953bc427b23814fca2449040eea43bff23a568f04a755eebb10ecbed"
+        },
+        {
+          "profile": "full",
+          "request": "68543257c6fb9f938b4e791bd19b503d0006eff14424828a8910c0b9e46571dc",
+          "response": "e2c8c36157ab59bbf4db27c8a4099fbe0b8846345c7cc21ebd7d5519e97fadf3",
+          "inventory": "c4fb899eeaca81e689dd84c2d21ac259349e0e4e2994bd23ebf665d4edfe0dc7",
+          "files": 18,
+          "retained": 14,
+          "counts": {
+            "succeeded": 4,
+            "failed": 1
+          },
+          "status": "partial",
+          "csv": "07f45012bcb5d3225fae244b99fe03f60f0b489d6743c311189f4dfce7e6a9f3",
+          "svg": "0033de5a953bc427b23814fca2449040eea43bff23a568f04a755eebb10ecbed"
+        }
+      ],
+      "checks": [
+        {
+          "id": "v50",
+          "part_id": 2,
+          "vz": 1.25,
+          "status": "succeeded",
+          "case": "803f36307c1ccdccbec301bf08b5be63a7094ad611d21719cf1aac804f0641e3",
+          "written_vz": 1.25,
+          "job": "bdcdfad374d342e29002df234ac96b7b",
+          "receipt": "610f9de76406a42c8db9ce925ba9be9aa86378363e05be906452e8ffdf6871c2",
+          "sha256": "e4fa4766e3e34065605c311331266c69ab1dc53a51f677e2fefc107b65adbfda",
+          "text": "      1.25",
+          "files_sha256": "f1d023fcec4615d3e87be2f30b46d276e9b220e6201845c5f229f59c356b02ae"
+        },
+        {
+          "id": "v75",
+          "part_id": 2,
+          "vz": 1.875,
+          "status": "succeeded",
+          "case": "b32439bf103e267d88a86d105c16f9267c042f26fae857a2de4e053ef10c1855",
+          "written_vz": 1.875,
+          "job": "499cf5603ca648058ffe6e52e8ed4b6f",
+          "receipt": "f1efe7a6159b5309edf0ca9e635992c2f32539d9b6c6d990bfc3ac94f8fe4c69",
+          "sha256": "54ac5be7ec544ff781b745a7e343207515e732d143f006807d8f4654d486c586",
+          "text": "     1.875",
+          "files_sha256": "8dc1a11e44f30ad2e778d8d0ab64a932a6abe7f78a490bf1675511ddc2b5b51e"
+        },
+        {
+          "id": "missing",
+          "part_id": 999,
+          "vz": 1.5,
+          "status": "failed",
+          "case": "e1e88825697d930d590a29f71f19cf380a0936aa8c8c0fb90fede7a72b2284b8",
+          "error": "ValueError: No matching part velocity card"
+        },
+        {
+          "id": "v100",
+          "part_id": 2,
+          "vz": 2.5,
+          "status": "succeeded",
+          "case": "46f5fb3307912a7c4580195c80a3fc51c18abdf21b84e846d2833aaf0304915f",
+          "written_vz": 2.5,
+          "job": "a37762658768403a90a408ed49fbfcfc",
+          "receipt": "263f2cd22f4031a6d06c8bf8ff625d81b6b4755213cb75632390fe0bccda5661",
+          "sha256": "71679533787b4631acbe1bedecf7c4cca22c3d96da6a0317fccc9c2883f7ce00",
+          "text": "       2.5",
+          "files_sha256": "170761f945a216e61df2b1ab8ebfc72b056240f14f05cab41d33c8dadbf7aa23"
+        },
+        {
+          "id": "v125",
+          "part_id": 2,
+          "vz": 3.125,
+          "status": "succeeded",
+          "case": "cf89c7da6d96f39a1b616fa125639d1f5845dabf64cf09bab8d040e5dfb9ef24",
+          "written_vz": 3.125,
+          "job": "837259de96f942f3ab0100968c385736",
+          "receipt": "65efcf0501be2737e64cf2e40967a97848f0937150aa0183dce351cb1c5e4b7a",
+          "sha256": "d9031327c2a4eb34713b9d5ceaa0f9a8a302f4fd3bba282678e67ee352605105",
+          "text": "     3.125",
+          "files_sha256": "2720840158c1d646f580a9aaeeeac2d6807d573bb69d204375eb08408b56944c"
+        }
+      ]
+    }
+  }
+}

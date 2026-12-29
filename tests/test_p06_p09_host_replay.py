@@ -4,6 +4,8 @@ import json
 import re
 import subprocess
 
+import pytest
+
 from tests.p06_p09_replay import (
     EVIDENCE,
     HEAD,
@@ -13,9 +15,12 @@ from tests.p06_p09_replay import (
     SNAPSHOT,
     TREE,
     assert_after_host,
+    card_edits,
     check_after_d62,
+    check_after_d68,
     digest,
     replay,
+    set_edits,
 )
 
 
@@ -134,14 +139,13 @@ def test_service_and_mcp_observe_the_same_raw_model_script_and_options():
                 assert observed[field] == ref[field]
 
 
-def test_every_measured_source_from_the_card_edit_replay():
-    from tests.p06_p09_replay import card_edits
-
-    data = card_edits()
+@pytest.mark.parametrize("load,expected", [(card_edits, 43), (set_edits, 13)])
+def test_every_measured_source_from_the_card_edit_replay(load, expected):
+    data = load()
     assert _git("rev-parse", data["head"] + "^{tree}").decode().strip() == data["tree"]
-    paths = _git("diff", "--name-only", HEAD, data["head"], "--", "src").decode().splitlines()
-    assert len(paths) == 43 and set(paths) == data["changed"].keys()
-    for revision, key in ((HEAD, "before"), (data["head"], "after")):
+    paths = _git("diff", "--name-only", data["previous"], data["head"], "--", "src").decode().splitlines()
+    assert len(paths) == expected and set(paths) == data["changed"].keys()
+    for revision, key in ((data["previous"], "before"), (data["head"], "after")):
         request = "".join(f"{revision}:{path}\n" for path in paths).encode()
         stream = subprocess.check_output(["git", "cat-file", "--batch"], input=request, cwd=ROOT, timeout=45)
         for path in paths:
@@ -154,11 +158,10 @@ def test_every_measured_source_from_the_card_edit_replay():
         assert not stream
 
 
-def test_card_edit_routes_and_contact_readback():
-    from tests.p06_p09_replay import card_edits
-
-    old = replay()
-    item = card_edits()
+@pytest.mark.parametrize("before,load,tag", [(replay, card_edits, "D68"), (card_edits, set_edits, "D69")])
+def test_card_edit_routes_and_contact_readback(before, load, tag):
+    old = before()
+    item = load()
     for key in ("previous_logs", "previous_routes", "old_five"):
         assert item[key] == old[key]
     historical = json.loads((HERE / "contact-logs.json").read_bytes())
@@ -176,19 +179,22 @@ def test_card_edit_routes_and_contact_readback():
     p09 = item["p09"]
     assert len(p09["modules"]) == 28
     for path, value in p09["modules"].items():
-        assert digest((ROOT / path).read_bytes()) == value
+        if tag == "D68":
+            check_after_d68(path, value)
+        else:
+            assert digest((ROOT / path).read_bytes()) == value
     for group, name in [("flat", "p09-coverage-audit/quality-replay.json"),
                         ("nested", "p09-nested-check/replay-d55.json")]:
         records = json.loads((EVIDENCE / name).read_bytes())
         if group == "nested":
             records = records["host_review"]
         assert _canonical(records["rows"]) == p09[group + "_rows"] == old["p09"][group + "_rows"]
-        info = dict(source=dict(head=item["head"], tree=item["tree"], count=1333, name="cont27-captureD68",
+        info = dict(source=dict(head=item["head"], tree=item["tree"], count=item["count"], name="cont27-capture" + tag,
                                 snapshot=item["snapshot"]), modules=p09["modules"], driver=p09["driver"],
                     rows=records["rows"], native_executed=False)
         assert _encoded(info, sort_keys=True) == p09[group + "_file"]
     stdio = item["stdio"]
-    assert stdio["marker"] == "EXPLICIT_D68_OFFLINE_BOUNDARY"
+    assert stdio["marker"] == f"EXPLICIT_{tag}_OFFLINE_BOUNDARY"
     assert stdio["measured"] == item["head"] and stdio["snapshot"] == item["snapshot"]
     assert stdio["intercepted"] == "run_script" and stdio["native_executed"] is False
     assert stdio["samples"] == old["stdio"]["samples"]
@@ -201,11 +207,9 @@ def test_card_edit_routes_and_contact_readback():
 def test_log_peaks_preserve_native_display_precision_for_all_five_versions():
     from collections import Counter
 
-    from tests.p06_p09_replay import card_edits
-
     latest = card_edits()
     raw = (HERE / "peaks-d68.json").read_bytes()
-    assert digest(raw) == latest["logs"]["peaks"]
+    assert digest(raw) == latest["logs"]["peaks"] == set_edits()["logs"]["peaks"]
     record = json.loads(raw)
     historical = json.loads((HERE / "contact-logs.json").read_bytes())
     expected = {}

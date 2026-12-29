@@ -244,8 +244,28 @@ def _typed_contact_replay(path, previous, first, second):
     assert sealed["source"]["files"].keys() == current.keys()
     _sources(record["head"], sealed["source"]["files"])
     for name, token in sealed["source"]["files"].items():
-        assert _digest((ROOT / name).read_bytes()) == token
+        audit.check_after_d68(name, token)
     _check_calls(sealed, latest, "runs", False, "manifest_sha256", "response_sha256")
+
+    sets = audit.set_edits()
+    body = path.with_name("set-edits-replay.json").read_bytes()
+    assert _digest(body) == sets["five"] == "e1d6982d8fd7995ad5a6cce3ae209dc446e2f4c1193abe79eb200dc1a15b4445"
+    updated = json.loads(body)
+    assert updated.keys() == sealed.keys()
+    assert {k for k in sealed if sealed[k] != updated[k]} == {"source", "completion_sha256", "runs"}
+    active = updated["source"]["files"]
+    assert updated["source"] == dict(head=sets["head"], tree=sets["tree"], count=sets["count"],
+                                     snapshot=sets["snapshot"], dirty=False, files=active)
+    assert active.keys() == sealed["source"]["files"].keys()
+    assert {n for n, v in active.items() if v != sealed["source"]["files"][n]} == {
+        "src/ls_prepost_mcp/compact_server.py", "src/ls_prepost_mcp/domain/model/geometry.py",
+        "src/ls_prepost_mcp/domain/model/operations.py", "src/ls_prepost_mcp/domain/model/references.py",
+        "src/ls_prepost_mcp/domain/model/sets.py",
+    }
+    _sources(sets["head"], active)
+    for name, token in active.items():
+        assert _digest((ROOT / name).read_bytes()) == token
+    _check_calls(updated, sealed, "runs", False, "manifest_sha256", "response_sha256")
 
 
 def _check_argument_replay(path, baseline, previous, original):
@@ -292,9 +312,32 @@ def _check_argument_replay(path, baseline, previous, original):
         "src/ls_prepost_mcp/domain/model/deck.py",
     }
     _sources(latest["head"], files)
-    for name, value in files.items():
-        assert _digest((ROOT / name).read_bytes()) == value, name
     _compare_load_profiles(latest, current, [original, previous, baseline, current])
+    guard_path = path.with_name("boundary-replay.json")
+    raw = guard_path.read_bytes()
+    assert _digest(raw) == "a0226e293018defb7d8c28053f50458ca97cecb2df1229c600d54771d619524e"
+    candidate = json.loads(raw)
+    assert candidate["schema"] == 3 and candidate["source_count"] == 1344
+    assert candidate["head"] == "ac0032ef9c150d93397ac839c71ffc1e3eca97bd"
+    assert candidate["tree"] == "b77cbf08fe1f0ac16a634a42beba4bbe55911771"
+    assert candidate["snapshot"] == "1e487e37ee5e92e11a436e41ffcedf6373bd71af8962f143fe9b47a6ddb82723"
+    assert candidate.keys() == latest.keys()
+    assert {k for k in candidate if candidate[k] != latest[k]} == {
+        "head", "tree", "snapshot", "source_count", "source_files", "drivers",
+        "context_sha256", "completion_sha256", "profiles",
+    }
+    active = candidate["source_files"]
+    assert active.keys() == files.keys()
+    assert {k for k in files if files[k] != active[k]} == {
+        "src/ls_prepost_mcp/domain/model/operations.py",
+        "src/ls_prepost_mcp/domain/model/references.py",
+        "src/ls_prepost_mcp/domain/model/loads.py",
+        "src/ls_prepost_mcp/compact_server.py",
+    }
+    _sources(candidate["head"], active)
+    for name, value in active.items():
+        assert _digest((ROOT / name).read_bytes()) == value, name
+    _compare_load_profiles(candidate, latest, [original, previous, baseline, current, latest])
 
 
 def _compare_load_profiles(current, baseline, earlier):

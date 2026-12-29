@@ -16,6 +16,7 @@ from tests.material_contract_history import (
     HERE,
     ROOT,
     SOURCE,
+    boundary_route,
     contact_contracts,
     digest,
     intermediate_route,
@@ -31,23 +32,27 @@ def stable(data):
     return sha(json.dumps(data, sort_keys=True).encode())
 
 
-def test_source_and_profile_receipts_cover_the_same_host_transaction():
-    data = read_route()
-    assert data["count"] == 1333 and data["raw_files"] == 112 and not data["native"] and not data["solver"]
+@pytest.mark.parametrize(("load", "count", "changed_count"), [(read_route, 1333, 11), (boundary_route, 1344, 14)])
+def test_source_and_profile_receipts_cover_the_same_host_transaction(load, count, changed_count):
+    data = load()
+    assert data["count"] == count and data["raw_files"] == 112 and not data["native"] and not data["solver"]
     assert data["comparison_baseline"] == digest(HERE / "d62.json")
     prior = json.loads((HERE / "d62.json").read_bytes())
-    assert prior["current"] == data["previous"] != data["current"] == digest(ROOT / data["source"])
+    assert prior["current"] == data["previous"] != data["current"] == data["sources_lf"][data["source"]]
     sources, old_sources = data["sources_lf"], data["prior_sources_lf"]
     assert len(sources) == 38 and len(old_sources) == 26
-    assert sources == {p: digest(ROOT / p) for p in sources}
-    assert len(data["changed"]) == 11
+    active = boundary_route()["sources_lf"]
+    assert active.keys() == sources.keys()
+    assert active == {p: digest(ROOT / p) for p in active}
+    assert len(data["changed"]) == changed_count
     assert data["changed"] == sorted(k for k, v in old_sources.items() if v != sources[k])
     recipes, types, provider, identity = model_recipes.load_registry()
     _, _, _, old = contact_contracts()
     assert len(identity) == 25 and identity.keys() == data["recipe_sources"].keys()
     for name, info in identity.items():
         path = info["locator"].removeprefix("repo://")
-        assert sources[path] == data["recipe_sources"][name]["sha256_lf"] == info["sha256_lf"]
+        assert active[path] == info["sha256_lf"]
+        assert sources[path] == data["recipe_sources"][name]["sha256_lf"]
     pins = {}
     params = dict(material_bindings.parameters("mm-t-s"))
     seen = {j["job"] for g in prior["comparison"] for j in g["jobs"]}
@@ -81,7 +86,7 @@ def test_source_and_profile_receipts_cover_the_same_host_transaction():
                 key = now["reference"].split("@")[0]
                 template = recipes[key]
                 pin = model_recipes.pinned_reference(template, model_recipes.parameter_schema(template, types),
-                                                     provider, identity)
+                                                     provider, data["recipe_sources"])
                 assert now["edits"] == model_recipes._operations(template, params[key])
                 assert now["reference"] == pin != before["reference"]
                 assert now["transition"] == dict(previous=before["reference"], current=pin, old_sources=stable(old),
@@ -90,8 +95,9 @@ def test_source_and_profile_receipts_cover_the_same_host_transaction():
     assert (len(seen), outputs, calls, failures, changes) == (52, 42, 32, 2, 8)
     assert len(pins) == 9
     fingerprint = sha(json.dumps(pins, sort_keys=True, separators=(",", ":")).encode())
-    assert [r["profile"] for r in data["stale_rejections"]] == ["full", "compact"]
-    for row in data["stale_rejections"]:
+    rejected = data["stale_rejections"] if load is read_route else data["rejection_check"]["62"]["summary"]
+    assert [r["profile"] for r in rejected] == ["full", "compact"]
+    for row in rejected:
         assert row["discovery_sha"] == fingerprint and row["created_jobs"] == 0
         assert row["input"] == sha(material_bindings.fixture.fixture())
         assert row["discovered"] == row["rejected"] == 9
@@ -99,7 +105,7 @@ def test_source_and_profile_receipts_cover_the_same_host_transaction():
 
 def test_material_output_diff_only_removes_unrequested_dimensional_values(tmp_path):
     pytest.importorskip("ansys.dyna.core")
-    data = read_route()
+    data = boundary_route()
     prior = json.loads((HERE / "d62.json").read_bytes())
     service = Service(Settings(tmp_path / "work", allowed_roots=(tmp_path,)))
     source = tmp_path / "impact.k"
@@ -131,11 +137,13 @@ def test_both_revisions_match_the_archived_git_content():
     if git("rev-parse", "--is-shallow-repository").strip() == b"true":
         pytest.skip("Historical routing captures require their Git objects")
     data = read_route()
+    latest = boundary_route()
+    assert git("rev-parse", latest["head"] + "^{tree}").decode().strip() == latest["tree"]
     intermediate = intermediate_route()
     assert git("rev-parse", intermediate["head"] + "^{tree}").decode().strip() == intermediate["tree"]
     assert git("rev-parse", data["head"] + "^{tree}").decode().strip() == data["tree"]
     for head, files in [(SOURCE, data["prior_sources_lf"]), (data["head"], data["sources_lf"]),
-                        (intermediate["head"], intermediate["sources_lf"])]:
+                        (intermediate["head"], intermediate["sources_lf"]), (latest["head"], latest["sources_lf"])]:
         request = "".join(f"{head}:{path}\n" for path in files).encode()
         stream = io.BytesIO(git("cat-file", "--batch", input=request))
         for path, expected in files.items():
@@ -175,3 +183,47 @@ def test_d65_to_d68_rebinds_nine_pins_without_changing_the_saved_cards():
                 assert a["transition"]["current_sources"] == stable(old["recipe_sources"])
                 assert a["transition"]["previous"] == b["transition"]["previous"]
     assert len(ids) == 52
+
+
+def test_boundary_revision_rejects_all_three_prior_recipe_references_before_writing():
+    active = boundary_route()
+    previous = read_route()
+    assert active["prior_sources_lf"] == previous["prior_sources_lf"]
+    assert {n for n, v in active["sources_lf"].items() if previous["sources_lf"][n] != v} == {
+        "src/ls_prepost_mcp/compact_server.py", "src/ls_prepost_mcp/data/operations.json",
+        "src/ls_prepost_mcp/domain/model/operations.py", "src/ls_prepost_mcp/domain/model/references.py",
+        "src/ls_prepost_mcp/domain/model/tree.py", "src/ls_prepost_mcp/operation_registry.py",
+    }
+    for a, b in zip(previous["comparison"], active["comparison"], strict=True):
+        assert a["task"] == b["task"] and a["profile"] == b["profile"]
+        assert a["active_report"] != b["active_report"]
+        for first, second in zip(a["jobs"], b["jobs"], strict=True):
+            assert first.keys() == second.keys()
+            changed = {"job"}
+            if "reference" in first:
+                changed.update({"normalized_packet", "reference", "transition"})
+            assert {k for k in first if first[k] != second[k]} == changed
+    rejected = active["rejection_check"]
+    assert set(rejected) == {"62", "65", "68"}
+    identifiers, requests, all_refs = set(), set(), set()
+    for item in [active, previous, intermediate_route(), json.loads((HERE / "d62.json").read_bytes())]:
+        for case in item["comparison"]:
+            for record in case["jobs"]:
+                identifiers.add(record["job"])
+    assert len(identifiers) == 104
+    for revision, check in rejected.items():
+        baseline = json.loads((HERE / f"d{revision}.json").read_bytes())
+        assert check["summary"] == rejected["62"]["summary"]
+        assert len(check["attempts"]) == 18
+        assert re.fullmatch("[a-f0-9]{64}", check["source"])
+        assert re.fullmatch("[a-f0-9]{64}", check["proof"])
+        pins = {(c["profile"], v["reference"]) for c in baseline["comparison"] if c["task"] == "p03"
+                for v in c["jobs"]}
+        assert len(pins) == 18 and pins.isdisjoint(all_refs)
+        all_refs.update(pins)
+        for attempt in check["attempts"]:
+            pins.remove((attempt["profile"], attempt["ref"]))
+            assert all(re.fullmatch("[a-f0-9]{64}", attempt[k]) for k in ("request", "reply"))
+            requests.add(attempt["request"])
+        assert not pins
+    assert len(requests) == len(all_refs) == 54

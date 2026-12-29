@@ -1,4 +1,4 @@
-"""Check source identities across the D59, D62 and D68 offline replays."""
+"""Check source identities across the D59, D62, D68 and D69 offline replays."""
 import hashlib
 import json
 from functools import lru_cache
@@ -53,6 +53,29 @@ def card_edits():
     return item
 
 
+@lru_cache
+def set_edits():
+    blob = (HERE / "stdio-d69.json").read_bytes()
+    assert digest(blob) == "201a9e38b67bbff593c100d8430e5c03e707d629d22fb01783282651346e3dc7"
+    item = json.loads(blob)
+    assert item["head"] == "ac0032ef9c150d93397ac839c71ffc1e3eca97bd"
+    assert item["tree"] == "b77cbf08fe1f0ac16a634a42beba4bbe55911771"
+    assert item["snapshot"] == "1e487e37ee5e92e11a436e41ffcedf6373bd71af8962f143fe9b47a6ddb82723"
+    assert item["schema"] == 3 and item["count"] == 1344
+    assert item["previous"] == card_edits()["head"]
+    assert item["previous_digest"] == digest((HERE / "stdio-d68.json").read_bytes())
+    assert not item["native_executed"] and not item["solver_executed"]
+    return item
+
+
+def check_after_d68(path, measured):
+    delta = set_edits()["changed"].get(path)
+    if delta:
+        assert measured == delta["before"] != delta["after"], path
+        measured = delta["after"]
+    assert digest((ROOT / path).read_bytes()) == measured, path
+
+
 def check_after_d62(path, measured):
     if path == "tests/test_contact_check_recipe.py":
         # Only the offline fake-engine test gained a display-precision assertion.
@@ -72,4 +95,4 @@ def check_after_d62(path, measured):
     if delta:
         assert measured == delta["before"] != delta["after"], path
         measured = delta["after"]
-    assert digest((ROOT / path).read_bytes()) == measured, path
+    check_after_d68(path, measured)
