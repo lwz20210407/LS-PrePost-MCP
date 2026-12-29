@@ -230,10 +230,22 @@ def _typed_contact_replay(path, previous, first, second):
     _sources(audit.HEAD, current)
     for name, token in prior.items():
         audit.assert_after_host(name, token)
-        assert _digest((ROOT / name).read_bytes()) == current[name], name
+        audit.check_after_d62(name, current[name])
     for earlier in (first, second, previous):
         _check_calls(latest, earlier, "runs", False, "manifest_sha256", "response_sha256",
                      added_checks=earlier is not previous)
+
+    record = audit.card_edits()
+    fresh = path.with_name("card-edits-replay.json").read_bytes()
+    assert _digest(fresh) == record["five"] == "b88e9af0d4bd91f561c7fa27f03a953ee4f61d02651fb92320b16bac8d65e246"
+    sealed = json.loads(fresh)
+    assert sealed["source"] == dict(head=record["head"], tree=record["tree"], count=record["count"],
+                                    snapshot=record["snapshot"], dirty=False, files=sealed["source"]["files"])
+    assert sealed["source"]["files"].keys() == current.keys()
+    _sources(record["head"], sealed["source"]["files"])
+    for name, token in sealed["source"]["files"].items():
+        assert _digest((ROOT / name).read_bytes()) == token
+    _check_calls(sealed, latest, "runs", False, "manifest_sha256", "response_sha256")
 
 
 def _check_argument_replay(path, baseline, previous, original):

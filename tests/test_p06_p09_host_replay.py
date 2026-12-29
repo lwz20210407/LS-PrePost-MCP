@@ -13,6 +13,7 @@ from tests.p06_p09_replay import (
     SNAPSHOT,
     TREE,
     assert_after_host,
+    check_after_d62,
     digest,
     replay,
 )
@@ -107,7 +108,7 @@ def test_service_and_mcp_observe_the_same_raw_model_script_and_options():
     assert current["modules"].keys() == flat["latest_modules"].keys()
     for path, token in flat["latest_modules"].items():
         assert_after_host(path, token)
-        assert digest((ROOT / path).read_bytes()) == current["modules"][path]
+        check_after_d62(path, current["modules"][path])
     for group, count, rows in (("flat", 20, flat["rows"]), ("nested", 4, nested["rows"])):
         assert len(rows) == count and _canonical(rows) == current[group + "_rows"]
         receipt = dict(source=dict(head=HEAD, name="cont27-captureD62", count=1295, snapshot=SNAPSHOT, tree=TREE),
@@ -131,3 +132,101 @@ def test_service_and_mcp_observe_the_same_raw_model_script_and_options():
             assert observed["requested_tool"] == ("lspp_run_operation" if profile == "compact" else ref["entry"])
             for field in ("model", "script", "options"):
                 assert observed[field] == ref[field]
+
+
+def test_every_measured_source_from_the_card_edit_replay():
+    from tests.p06_p09_replay import card_edits
+
+    data = card_edits()
+    assert _git("rev-parse", data["head"] + "^{tree}").decode().strip() == data["tree"]
+    paths = _git("diff", "--name-only", HEAD, data["head"], "--", "src").decode().splitlines()
+    assert len(paths) == 43 and set(paths) == data["changed"].keys()
+    for revision, key in ((HEAD, "before"), (data["head"], "after")):
+        request = "".join(f"{revision}:{path}\n" for path in paths).encode()
+        stream = subprocess.check_output(["git", "cat-file", "--batch"], input=request, cwd=ROOT, timeout=45)
+        for path in paths:
+            header, stream = stream.split(b"\n", 1)
+            _, kind, size = header.split()
+            end = int(size)
+            assert kind == b"blob" and digest(stream[:end]) == data["changed"][path][key]
+            assert stream[end:end+1] == b"\n"
+            stream = stream[end+1:]
+        assert not stream
+
+
+def test_card_edit_routes_and_contact_readback():
+    from tests.p06_p09_replay import card_edits
+
+    old = replay()
+    item = card_edits()
+    for key in ("previous_logs", "previous_routes", "old_five"):
+        assert item[key] == old[key]
+    historical = json.loads((HERE / "contact-logs.json").read_bytes())
+    current = dict(historical, head=item["head"], tree=item["tree"], snapshot=item["snapshot"],
+                   source_count=item["count"], helper=item["logs"]["helper"], driver=item["logs"]["driver"])
+    assert current["prepared"] == current["executed_historically"] == current["reparsed"] == 225
+    assert _encoded(current) == item["logs"]["digest"]
+    calls = item["calls"]
+    assert all(calls[k] == old["calls"][k] for k in ("rows", "discovery", "count", "checks"))
+    context = dict(head=item["head"], snapshot=item["snapshot"], count=item["count"], dirty=False)
+    rows = json.loads((HERE / "contact-replay.json").read_bytes())["rows"]
+    receipt = dict(context=context, discovery=calls["discovery"], rows=rows, driver=calls["driver"],
+                   native_executed=False, intercepted=50)
+    assert _encoded(receipt) == calls["file"]
+    p09 = item["p09"]
+    assert len(p09["modules"]) == 28
+    for path, value in p09["modules"].items():
+        assert digest((ROOT / path).read_bytes()) == value
+    for group, name in [("flat", "p09-coverage-audit/quality-replay.json"),
+                        ("nested", "p09-nested-check/replay-d55.json")]:
+        records = json.loads((EVIDENCE / name).read_bytes())
+        if group == "nested":
+            records = records["host_review"]
+        assert _canonical(records["rows"]) == p09[group + "_rows"] == old["p09"][group + "_rows"]
+        info = dict(source=dict(head=item["head"], tree=item["tree"], count=1333, name="cont27-captureD68",
+                                snapshot=item["snapshot"]), modules=p09["modules"], driver=p09["driver"],
+                    rows=records["rows"], native_executed=False)
+        assert _encoded(info, sort_keys=True) == p09[group + "_file"]
+    stdio = item["stdio"]
+    assert stdio["marker"] == "EXPLICIT_D68_OFFLINE_BOUNDARY"
+    assert stdio["measured"] == item["head"] and stdio["snapshot"] == item["snapshot"]
+    assert stdio["intercepted"] == "run_script" and stdio["native_executed"] is False
+    assert stdio["samples"] == old["stdio"]["samples"]
+    for profile in ("full", "compact"):
+        assert len(stdio["receipts"][profile]) == len(stdio["samples"][profile]) == 52
+        for rec in stdio["receipts"][profile]:
+            assert all(re.fullmatch("[0-9a-f]{64}", rec[k]) for k in ("request", "reply"))
+
+
+def test_log_peaks_preserve_native_display_precision_for_all_five_versions():
+    from collections import Counter
+
+    from tests.p06_p09_replay import card_edits
+
+    latest = card_edits()
+    raw = (HERE / "peaks-d68.json").read_bytes()
+    assert digest(raw) == latest["logs"]["peaks"]
+    record = json.loads(raw)
+    historical = json.loads((HERE / "contact-logs.json").read_bytes())
+    expected = {}
+    for group in ("defaults", "options", "entry"):
+        capture = EVIDENCE / "p06-identified-contact-replay" / (group + ".json")
+        assert digest(capture.read_bytes()) == historical["sources"][group]
+        for case in json.loads(capture.read_bytes())["runs"]:
+            for label in ("gap", "overlap"):
+                for step in case[label]["steps"]:
+                    value = step["peak_display"]
+                    assert (value is None) == (step["count"] == 0)
+                    if value is not None:
+                        assert float(value) == step["max_depth"] > 0
+                    assert step["job_id"] not in expected
+                    expected[step["job_id"]] = value
+    assert record["peaks"] == expected
+    assert Counter(expected.values()) == {None: 75, "0.399997": 130, "0.4": 20}
+    rows = historical["routes"]
+    assert {job for route in rows for job in route["jobs"]} == expected.keys()
+    assert {route["jobs"][-1] for route in rows} == record["summaries"].keys()
+    assert len(record["summaries"]) == 150
+    for route in rows:
+        updated = record["summaries"][route["jobs"][-1]]
+        assert re.fullmatch("[a-f0-9]{64}", updated) and updated != route["summary"]

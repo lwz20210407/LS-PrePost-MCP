@@ -1,4 +1,4 @@
-"""Exact bindings for the D59 -> D62 host replay. This is not a native rerun."""
+"""Check source identities across the D59, D62 and D68 offline replays."""
 import hashlib
 import json
 from functools import lru_cache
@@ -33,6 +33,42 @@ def replay():
 def assert_after_host(path, measured):
     """Compare unchanged modules directly, and both exact digests for reviewed changes."""
     delta = replay()["changed"].get(path)
+    if delta:
+        assert measured == delta["before"] != delta["after"], path
+        measured = delta["after"]
+    check_after_d62(path, measured)
+
+
+@lru_cache
+def card_edits():
+    blob = (HERE / "stdio-d68.json").read_bytes()
+    assert digest(blob) == "12d42c7e794713bc828cb3cad0decee7a1cf5f18c0009fe68adc94e314bebfdf"
+    item = json.loads(blob)
+    assert item["head"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert item["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert item["snapshot"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    assert item["schema"] == 2 and item["count"] == 1333
+    assert item["previous"] == HEAD and item["previous_digest"] == digest((HERE / "stdio-d62.json").read_bytes())
+    assert not item["native_executed"] and not item["solver_executed"]
+    return item
+
+
+def check_after_d62(path, measured):
+    if path == "tests/test_contact_check_recipe.py":
+        # Only the offline fake-engine test gained a display-precision assertion.
+        check = (b'        if not fault:\n'
+                 b'            assert [p["peak_token"] for p in row["passes"]] == ["0.400000", "0.400000"]\n')
+        raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+        assert raw.count(check) == 1
+        assert measured == "7dcb2428e4a1c6196c58d25f0f2cb171de1663cc8af0606498bf6b362b4a036a"
+        previous = raw.replace(check, b"")
+        assert digest(previous) == measured
+        prefix, body = previous.split(b"async def exercise(")
+        assert digest(prefix) == "21c8ddb1ceffb3d607ee53a93a88e16c2682090c66ed4b19bcaa28cae384e2bb"
+        assert raw.split(b"async def exercise(")[1] == body
+        assert digest(raw) == "bca75aee5577f29fb6dcdbbc1afdb634dcd566d4865fba12d2c2d1a5ebcc2469"
+        return
+    delta = card_edits()["changed"].get(path)
     if delta:
         assert measured == delta["before"] != delta["after"], path
         measured = delta["after"]
