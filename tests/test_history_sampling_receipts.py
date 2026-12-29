@@ -3,7 +3,7 @@
 import json
 import re
 
-from tests.history_columns_evidence import CURRENT
+from tests.history_columns_evidence import D81, FIELD_TABLE, TABLES, check_field_reader
 from tests.history_host_evidence import ROOT, digest
 from tests.nonfield_reader_evidence import BINOUT, assert_binout_source
 
@@ -23,11 +23,13 @@ def replay(folder, checksum, job_ids):
     assert data["source"] == {
         "candidate": False, "head": SOURCE, "tree": "51ad174a6f1248a015d1743a34d9b63bbb04b678",
         "snapshot": "61597f3e923a58ab6efbd2334ed4ba0672b389fb6824a7b3b53e0bdc37405ef4",
-        "pins": previous["source"]["pins"] | CURRENT,
+        "pins": previous["source"]["pins"] | D81,
     }
     for filename, sha in data["source"]["pins"].items():
         if filename == BINOUT:
             assert_binout_source(ROOT / filename, sha)
+        elif filename in {TABLES, FIELD_TABLE}:
+            check_field_reader(SOURCE, filename, sha)
         else:
             assert digest(ROOT / filename) == sha, filename
     assert data["groups"].keys() == previous["groups"].keys()
