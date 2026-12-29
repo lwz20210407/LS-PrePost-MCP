@@ -16,7 +16,10 @@ RUNS = DATA["runs"]
 REPLAY_FILE = ROOT / "docs/decisions/evidence/g03-selection-visibility-replay/observations.json"
 REPLAY = json.loads(REPLAY_FILE.read_bytes())
 FRESH = REPLAY["runs"]
-ALL_RUNS = RUNS + FRESH
+UPDATED_FILE = REPLAY_FILE.with_name("commands-68.json")
+UPDATED = json.loads(UPDATED_FILE.read_bytes())
+LATEST = UPDATED["runs"]
+ALL_RUNS = RUNS + FRESH + LATEST
 SHELLS = [101, 102, 103, 104, 105, 106]
 HIDDEN = {102, 103, 106}
 SELECTED = {
@@ -68,11 +71,30 @@ def test_413_build_source_changes_and_separate_closed_sessions():
     assert current[changed] == "03051d1097a07393307904a9e85f824e582eb59f2081cd2021da0256a797b91a"
     # Bind the recorded build policy and the subsequent GUI-only addition separately.
     assert "src/ls_prepost_mcp/native/versions.py" in current
-    for name, token in current.items():
-        if name == "src/ls_prepost_mcp/native/versions.py":
-            assert_version_extension(ROOT / name, token)
-        else:
-            assert token == h((ROOT / name).read_bytes().replace(b"\r\n", b"\n"))
+    raw_update = UPDATED_FILE.read_bytes()
+    assert h(raw_update.replace(b"\r\n", b"\n")) == "1c7530227b0f91116389674bacd7456491fa3985b0be0b92191cd32223a00578"
+    assert not re.search(rb"[A-Za-z]:[\\/]|\\\\|/Users/|/home/", raw_update)
+    assert UPDATED["prior_sha256_lf"] == h(fresh.replace(b"\r\n", b"\n"))
+    assert UPDATED["schema"] == 2 and UPDATED["task"] == "G03"
+    assert UPDATED["solver"] is False and UPDATED["acceptance_changed"] is False
+    latest, = UPDATED["sources"]
+    assert latest["head"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert latest["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert latest["snapshot"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    assert latest["source_files"] == 1333
+    modules = latest["modules_sha256_lf"]
+    assert current.keys() == modules.keys()
+    assert {k for k in modules if current[k] != modules[k]} == {
+        "src/ls_prepost_mcp/embedded.py", "src/ls_prepost_mcp/native/commands.py",
+        "src/ls_prepost_mcp/native/versions.py",
+    }
+    policy = "src/ls_prepost_mcp/native/versions.py"
+    assert_version_extension(ROOT / policy, current[policy])
+    for name, token in modules.items():
+        assert token == h((ROOT / name).read_bytes().replace(b"\r\n", b"\n"))
+    assert [r["source_index"] for r in LATEST] == [0, 0]
+    assert [r["status"] for r in LATEST] == ["passed", "passed"]
+    assert [r["profile"] for r in LATEST] == ["full", "compact"]
     assert [r["source_index"] for r in RUNS] == [0, 1, 1, 2]
     assert [r["status"] for r in RUNS] == ["failed", "passed", "failed", "passed"]
     assert [r["profile"] for r in RUNS] == ["full", "full", "compact", "compact"]
@@ -80,7 +102,7 @@ def test_413_build_source_changes_and_separate_closed_sessions():
     assert [r["status"] for r in FRESH] == ["passed", "passed"]
     assert [r["profile"] for r in FRESH] == ["full", "compact"]
     assert len({r["configuration_sha256"] for r in ALL_RUNS}) == 1
-    assert all(len({r[k] for r in ALL_RUNS}) == 6 for k in ("private_desktop_sha256", "session", "runner_sha256"))
+    assert all(len({r[k] for r in ALL_RUNS}) == 8 for k in ("private_desktop_sha256", "session", "runner_sha256"))
     assert {r["executable_sha256"] for r in ALL_RUNS} == {
         "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414"}
     for r in ALL_RUNS:
@@ -90,11 +112,11 @@ def test_413_build_source_changes_and_separate_closed_sessions():
         assert r["pytest_case"].endswith("::test_selection_keeps_blank_and_hidden_part_in_private_gui[" +
                                           r["profile"] + "]")
     jobs = [j["job"] for r in ALL_RUNS for j in r["native_requests"]]
-    assert len(jobs) == len(set(jobs)) == 16 + 37 + 2 + 37 + 2 * 37
+    assert len(jobs) == len(set(jobs)) == 16 + 37 + 2 + 37 + 4 * 37
 
 
 def test_embedded_selection_does_not_reveal_blank_shell_or_hidden_part():
-    for run in RUNS[1::2] + FRESH:
+    for run in RUNS[1::2] + FRESH + LATEST:
         assert run["mesh_sha256"] == RUNS[1]["mesh_sha256"]
         assert run["host_query"]["model_sha256"] == h(workflow.fixture())
         assert run["host_query"]["selected_ids"] == SELECTED["disk"]
@@ -118,13 +140,14 @@ def test_embedded_selection_does_not_reveal_blank_shell_or_hidden_part():
 
 def test_ready_notification_and_repeated_workflow_observations():
     native = {j["job"] for r in ALL_RUNS for j in r["native_requests"]}
-    host = {r["host_query"]["job"] for r in RUNS[1::2] + FRESH}
-    assert len(host) == 4 and host.isdisjoint(native)
+    host = {r["host_query"]["job"] for r in RUNS[1::2] + FRESH + LATEST}
+    assert len(host) == 6 and host.isdisjoint(native)
     assert set(REPLAY["scripts"]) == {"ledger.py", "ref.py", "visibility35.py"}
+    assert set(UPDATED["scripts"]) == {"ledger.py", "ref.py", "visibility68.py"}
     for key in ("ready_sha256", "initialize_sha256", "capture_sha256"):
-        assert len({r[key] for r in FRESH}) == 2
-        assert all(re.fullmatch("[0-9a-f]{64}", r[key]) for r in FRESH)
-    for old, new in zip(RUNS[1::2], FRESH, strict=True):
+        assert len({r[key] for r in FRESH + LATEST}) == 4
+        assert all(re.fullmatch("[0-9a-f]{64}", r[key]) for r in FRESH + LATEST)
+    for old, new in zip(RUNS[1::2] + FRESH, FRESH + LATEST, strict=True):
         assert new["ready_pending"] is False
         ready = json.dumps({"session_id": new["session"], "pid": new["process_pid"]})
         assert h(ready.encode("ascii")) == new["ready_sha256"]

@@ -130,12 +130,33 @@ def test_single_check_energy_call_five_versions_cover_the_same_stored_channels()
         assert a.keys() == b.keys()
         assert all(a[k] == b[k] for k in a.keys() - {"host_job", "child", "pid", "echo_sha256", "summary_sha256"})
         assert b["pid"] > 0 and len(b["echo_sha256"]) == len(b["summary_sha256"]) == 64
-    for name, checksum in live.items():
-        if name == "src/ls_prepost_mcp/server.py":
-            # Canonical check_energy avoids the legacy parser.
-            assert_server_extension(ROOT / name, checksum)
-        else:
-            assert digest(ROOT / name) == checksum, name
+    assert_server_extension(ROOT / "src/ls_prepost_mcp/server.py", live["src/ls_prepost_mcp/server.py"])
+    newest = path.with_name("direct-d68.json")
+    assert digest(newest) == "fdf3dcdc87d148179ac6dc11f00c2b522470cc9782dee180c628d052757e3dd6"
+    measured = json.loads(newest.read_bytes())
+    assert measured["head"] == "ee5d35c810e1eec60c47a9795940f082dfe33741"
+    assert measured["tree"] == "887b47436ef1bd6127a2e9150dc469e8d9575bd4"
+    assert measured["snapshot"] == "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1"
+    assert measured["plan_sha256"] == "aae5320cd929a2f6216f1f77ad47e5857cd25cd66d3cc0320cb593d9427a2172"
+    assert measured["reference_sha256_lf"] == digest(FILE)
+    after = measured["modules_sha256_lf"]
+    assert after.keys() == live.keys() | {
+        "src/ls_prepost_mcp/core/validation.py", "src/ls_prepost_mcp/domain/results/ascii_records.py",
+        "src/ls_prepost_mcp/post_backend.py",
+    }
+    assert {name for name in live if after[name] != live[name]} == {
+        "src/ls_prepost_mcp/domain/results/energy.py", "src/ls_prepost_mcp/domain/results/energy_readers.py",
+        "src/ls_prepost_mcp/energy_tools.py", "src/ls_prepost_mcp/server.py",
+    }
+    for name, checksum in after.items():
+        assert digest(ROOT / name) == checksum, name
+    studies = (measured, current_run, new, replay, SINGLE)
+    assert len({row[k] for run in studies for row in run["runs"] for k in ("host_job", "child")}) == 150
+    assert sum(row["samples"] for row in measured["runs"]) == 116765
+    for a, b in zip(current_run["runs"], measured["runs"], strict=True):
+        assert a.keys() == b.keys()
+        assert all(a[k] == b[k] for k in a.keys() - {"host_job", "child", "pid", "echo_sha256", "summary_sha256"})
+        assert b["pid"] > 0 and len(b["echo_sha256"]) == len(b["summary_sha256"]) == 64
     previous = {(row["version"], row["case"]): row for row in SINGLE["runs"]}
     cases = replay["runs"]
     assert len(cases) == 15 and set(previous) == {(r["version"], r["case"]) for r in cases}
