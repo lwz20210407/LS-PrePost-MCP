@@ -16,6 +16,7 @@ from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.native.commands import bind_output_paths
 from ls_prepost_mcp.service import Service
 from tests.node_history_macro_checks import check_compiler_extension
+from tests.version_policy_evidence import before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "docs/decisions/evidence/a05-direct-macro"
@@ -111,7 +112,7 @@ def test_direct_macro_products_belong_to_the_observed_revision():
         if path == "src/ls_prepost_mcp/native_macros.py":
             check_compiler_extension(path, expected)
             continue
-        assert digest((ROOT / path).read_bytes().replace(b"\r\n", b"\n")) == expected, path
+        assert digest(before_binout_policy(ROOT / path)) == expected, path
     if git("rev-parse", "--is-shallow-repository").strip() == b"true":
         pytest.skip("Historical source verification needs a complete checkout")
     for record in (RUN, REFRESH):

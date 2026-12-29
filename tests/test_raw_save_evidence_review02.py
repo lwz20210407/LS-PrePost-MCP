@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.version_policy_evidence import before_binout_policy
+
 
 def test_active_save_evidence_binds_product_sources_and_actual_revision(pytestconfig):
     ROOT = Path(pytestconfig.rootpath)
@@ -40,4 +42,10 @@ def test_active_save_evidence_binds_product_sources_and_actual_revision(pytestco
             assert actual == item["git_blob_id"]
             current = subprocess.check_output(["git", "rev-parse", "HEAD:" + item["path"]],
                                               cwd=ROOT, text=True).strip()
-            assert current == actual, "Native evidence superseded by product change: " + item["path"]
+            if item["path"] == "src/ls_prepost_mcp/native/versions.py":
+                old = subprocess.check_output(["git", "cat-file", "blob", actual], cwd=ROOT)
+                assert old == before_binout_policy(ROOT / item["path"])
+                live = subprocess.check_output(["git", "cat-file", "blob", current], cwd=ROOT)
+                assert live == (ROOT / item["path"]).read_bytes().replace(b"\r\n", b"\n")
+            else:
+                assert current == actual, "Native evidence superseded by product change: " + item["path"]

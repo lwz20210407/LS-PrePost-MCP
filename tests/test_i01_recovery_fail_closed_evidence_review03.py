@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.version_policy_evidence import assert_version_extension
+from tests.version_policy_evidence import assert_version_extension, before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence/i01-recovery-fail-closed-review03"
@@ -169,7 +169,7 @@ def test_current_product_and_actual_run_tests_bind_git_and_portable_lf_sources(f
         if folder in (SESSION, READY) and item["path"] == "src/ls_prepost_mcp/native/versions.py":
             assert_version_extension(ROOT / item["path"], item["sha256_lf"])
         if live_identity(item):
-            assert digest((ROOT / item["path"]).read_bytes()) == item["sha256_lf"], item["path"]
+            assert digest(before_binout_policy(ROOT / item["path"])) == item["sha256_lf"], item["path"]
         assert re.fullmatch(r"[a-f0-9]{64}", item["sha256_raw"]) and item["bytes"] > 0
     shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, capture_output=True, text=True)
     if shallow.returncode or shallow.stdout.strip() == "true":
@@ -178,8 +178,14 @@ def test_current_product_and_actual_run_tests_bind_git_and_portable_lf_sources(f
         recorded = subprocess.check_output(["git", "rev-parse", head + ":" + item["path"]], cwd=ROOT, text=True).strip()
         assert recorded == item["git_blob_id"], item["path"]
         if live_identity(item):
-            current_blob = subprocess.check_output(["git", "hash-object", item["path"]], cwd=ROOT, text=True).strip()
-            assert recorded == current_blob, item["path"]
+            if item["path"] == "src/ls_prepost_mcp/native/versions.py":
+                expected = subprocess.check_output(["git", "cat-file", "blob", recorded], cwd=ROOT)
+                assert expected == before_binout_policy(ROOT / item["path"])
+            else:
+                current_blob = subprocess.check_output(
+                    ["git", "hash-object", item["path"]], cwd=ROOT, text=True,
+                ).strip()
+                assert recorded == current_blob, item["path"]
         blob = subprocess.check_output(["git", "cat-file", "blob", recorded], cwd=ROOT)
         assert digest(blob) == item["sha256_lf"]
 

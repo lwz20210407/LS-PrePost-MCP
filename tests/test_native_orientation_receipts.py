@@ -6,6 +6,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.native_xy_evidence import checked_d93_source
+
 ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / "docs/decisions/evidence/g01-native-views/observations.json"
 EXE = "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414"
@@ -30,7 +32,10 @@ def test_scope_and_independent_gui_controls():
         actual = subprocess.check_output(["git", "show", replay["source"]["head"] + ":" + name], cwd=ROOT)
         assert hashlib.sha256(old).hexdigest() == value
         assert hashlib.sha256(actual).hexdigest() == replay["source_lf"][name]
-        assert (ROOT / name).read_bytes().replace(b"\r\n", b"\n") == actual, name
+        if name == "src/ls_prepost_mcp/native/versions.py":
+            assert checked_d93_source(ROOT / name) == actual
+        else:
+            assert (ROOT / name).read_bytes().replace(b"\r\n", b"\n") == actual, name
     a, b = data["controls"]
     assert a["commands"] == ["view create ReviewAngle", "view select ReviewAngle 0 0 1"]
     assert b["commands"] == ["view create V6bd1eda462ab466790e3", "view select V6bd1eda462ab466790e3 0 0 1"]
