@@ -32,3 +32,10 @@ def assert_version_extension(path: Path, expected: str) -> None:
     assert not added.decorator_list and not added.args.defaults and added.returns is None
     assert [arg.arg for arg in added.args.args] == ["executable"]
     assert added.args.args[0].annotation is None and b"require_named_view" not in measured
+
+
+def before_binout_policy(path: Path) -> bytes:
+    """Check the current Q06 policy against D93 before comparing older, unrelated measurements."""
+    if path == MODULE:
+        return checked_d93_source(path)
+    return path.read_bytes().replace(b"\r\n", b"\n")

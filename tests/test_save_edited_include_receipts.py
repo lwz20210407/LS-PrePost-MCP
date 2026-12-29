@@ -5,6 +5,8 @@ import json
 import re
 from pathlib import Path
 
+from tests.version_policy_evidence import before_binout_policy
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
 SUBJECT = "bolted_connection_a.k"
@@ -14,7 +16,7 @@ ADDED = "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48"
 
 
 def _sha(path):
-    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    return hashlib.sha256(before_binout_policy(path)).hexdigest()
 
 
 def _load(tag, checksum):

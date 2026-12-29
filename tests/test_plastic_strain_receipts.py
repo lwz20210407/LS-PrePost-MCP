@@ -7,6 +7,7 @@ from pathlib import Path
 
 from tests.fringe_archive_evidence import assert_current_sampling, assert_current_window_reader
 from tests.history_columns_evidence import FIELD_TABLE, TABLES, check_field_reader, check_history_source
+from tests.version_policy_evidence import before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
@@ -54,7 +55,7 @@ def test_positive_plastic_strain_has_material_and_part_provenance():
         if name in {TABLES, FIELD_TABLE}:
             check_field_reader(data["head"], name, checksum)
         else:
-            assert digest(ROOT / name) == checksum, name
+            assert hashlib.sha256(before_binout_policy(ROOT / name)).hexdigest() == checksum, name
     for name in changed:
         if name.endswith("/fringe_sampling.py"):
             assert_current_sampling(ROOT / name, before[name])

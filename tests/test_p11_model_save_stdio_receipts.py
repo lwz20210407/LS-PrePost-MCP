@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 from tests.compact_policy_evidence import assert_compact_direct_extension
-from tests.version_policy_evidence import assert_version_extension
+from tests.version_policy_evidence import assert_version_extension, before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORD = ROOT / "docs/decisions/evidence/p11-save-stdio/reopen-guard.json"
@@ -21,7 +21,7 @@ BEFORE = "55da875f57854c63ef6683b8ee482973a3c32b0c09f7aa0829fa03799dafa353"
 
 
 def _digest(path):
-    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    return hashlib.sha256(before_binout_policy(path)).hexdigest()
 
 
 def _current():
@@ -62,7 +62,7 @@ def test_save_model_stdio_five_builds_bind_source_and_preserve_previous_failure(
             assert checksum == BEFORE
             assert _current()["source_identity"][path] == _digest(ROOT / path)
             continue
-        content = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+        content = before_binout_policy(ROOT / path)
         assert hashlib.sha256(content).hexdigest() == checksum, path
     prior = record["prior"]
     assert prior["head"] == "8efc07c5290709cfabffbe11b0b29e7fccf75ac0"

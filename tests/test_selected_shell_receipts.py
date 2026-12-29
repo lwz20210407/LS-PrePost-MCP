@@ -17,6 +17,7 @@ from tests.fringe_archive_evidence import (
     assert_current_window_reader,
 )
 from tests.history_columns_evidence import check_history_source
+from tests.version_policy_evidence import before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
@@ -76,7 +77,7 @@ def test_capture_and_additional_reader_sources_are_bound():
         elif name in {"src/ls_prepost_mcp/native_results.py", "src/ls_prepost_mcp/history_tools.py"}:
             check_history_source(ROOT / name, expected)
         else:
-            assert sha((ROOT / name).read_bytes().replace(b"\r\n", b"\n")) == expected, name
+            assert sha(before_binout_policy(ROOT / name)) == expected, name
     layers = _record("q02-shell-layer/verified-d14")["layer_selection"]
     assert data["part_layer"] in layers
     assert len(layers) == 12

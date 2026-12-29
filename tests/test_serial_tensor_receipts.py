@@ -10,7 +10,7 @@ from tests.compact_policy_evidence import assert_compact_direct_extension
 from tests.fringe_archive_evidence import assert_current_sampling
 from tests.history_columns_evidence import check_history_source, check_tensor_batches
 from tests.server_policy_evidence import assert_server_extension
-from tests.version_policy_evidence import assert_version_extension
+from tests.version_policy_evidence import assert_version_extension, before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
@@ -24,7 +24,7 @@ VERSIONS = [f"4.{n}.0.1" for n in range(10, 15)]
 
 
 def digest(p):
-    return hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    return hashlib.sha256(before_binout_policy(p)).hexdigest()
 
 
 def test_native_series_binds_clean_snapshot_and_unchanged_model_families():
