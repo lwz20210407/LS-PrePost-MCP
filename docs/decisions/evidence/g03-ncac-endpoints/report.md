@@ -39,3 +39,7 @@ Silverado 的 compact 请求中途停止，未取得结果。保留当时的请�
 ## 引用校验复验
 
 提交 `b4574709761d16d133ba3e86a6c622023f97fef5` 上重查 Econoline、Silverado 和 Yaris。每个模型分别通过 full 和 compact 提交端点查询，核对输入、参数、返回行和作业清单。6 次查询均完整返回，继续保留各模型的 partial 和属性缺失标记。见[本轮回执](reference-validation.json)和[上轮含中断的记录](boundary-scope.json)。未启动原生程序或求解器。
+
+## 材料与截面参数检查后的端点复查
+
+在提交 `2d5d432e0bab94fb94d7b771a25aef5d08738874` 上，通过 full 和 compact 各查询 Econoline、Silverado 和 Yaris 的连接端点。对照[上一轮](reference-validation.json)核查输入、参数、返回行和作业记录。6 份[新回执](property-fields.json)均保留 partial 及未解析的属性标记。未启动 LS-PrePost 或求解器。
