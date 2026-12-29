@@ -65,3 +65,12 @@ def result_name(field):
         return NAMES[field]
     except KeyError as exc:
         raise ValueError("No verified result name for field") from exc
+
+
+def averaged_shell_zoom(part_id, zoom):
+    """Camera presets checked by the independent shell projection."""
+    if zoom is None:
+        return 1.2 if part_id is not None else 1.0
+    if type(zoom) not in (int, float) or (zoom != 1.0 and not (part_id is not None and zoom == 1.2)):
+        raise ValueError("Use zoom 1, or zoom 1.2 for one shell part")
+    return zoom
