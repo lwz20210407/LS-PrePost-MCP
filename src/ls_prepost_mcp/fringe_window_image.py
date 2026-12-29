@@ -195,7 +195,7 @@ def _check_frame(rgb):
     )
 
 
-def _read(rgb, quantity, *, builtin=None):
+def _read(rgb, quantity, *, builtin=None, mixed_solid_eps=False):
     captions = _CAPTIONS if builtin is None else _BUILTIN_CAPTIONS
     block = rgb[:52, 1380:] if builtin is None else rgb[:42, 1300:]
     require(
@@ -209,7 +209,16 @@ def _read(rgb, quantity, *, builtin=None):
     time, caption, low, high = (
         _line(rgb[y : y + 16, 19:451], 9, _HEAD).rstrip(" ") for y in (24, 40, 56, 72)
     )
+    # In a mixed model, built-in 7 can label a shell reference surface even
+    # for a verified SOLID table. Decode the two shifted rows, never skip a value.
+    reference = low == "reference shell surface"
+    if reference:
+        require(mixed_solid_eps, "Unexpected shell reference in the window labels")
+        low, high = high, _line(rgb[88:104, 19:451], 9, _HEAD).rstrip(" ")
+        require(np.all(rgb[104:120, 19:451] == 255), "Unexpected extra window label")
     result = _header(quantity, time, caption, low, high, builtin=builtin)
+    if reference:
+        result["reference_surface_label"] = "reference shell surface"
     ticks, palette = _legend(rgb)
     _check_frame(rgb)
     result.update(ticks=ticks, palette=palette, region_pixels=_region_pixels(rgb[154:613, 332:1325]))
@@ -282,4 +291,10 @@ def verify_titles(header, png, file_version, quantity, state, family, scl, *, av
     labels = match_title(header, decode_title(rgb, file_version))
     labels.update(quantity=quantity, result_name=name,
                   result_label_kind="derived" if quantity == "mean_stress" else "native")
-    return labels, _read(rgb, quantity, builtin=builtin)
+    mixed_solid_eps = (
+        family == "solid" and quantity == "effective_plastic_strain" and builtin == 7
+        and getattr(header, "n_solids", 0) > 0 and getattr(header, "n_shells", 0) > 0
+        and scl.count("SCLGetDataCenterFloatArray(") == 1
+        and 'k=SCLGetDataCenterFloatArray("effective_plastic_strain",SOLID,0,&v);' in scl.splitlines()
+    )
+    return labels, _read(rgb, quantity, builtin=builtin, mixed_solid_eps=mixed_solid_eps)
