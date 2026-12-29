@@ -127,9 +127,27 @@ def test_selector_handoff_binds_readers_and_real_stdio_methods():
         "src/ls_prepost_mcp/post_tools.py", "src/ls_prepost_mcp/tensor_field.py", "src/ls_prepost_mcp/result_selector.py",
         "src/ls_prepost_mcp/field_publication.py",
     }
-    for name, token in actual.items():
-        assert digest(ROOT / name) == token
     _verify_precision(current, last, history | jobs)
+    path = PATH.with_name("observations-69r.json")
+    assert digest(path) == "2b28117999e4a83fc45a060876fc85802185e6d73dece7e823548c3d7440849e"
+    latest = json.loads(path.read_bytes())
+    assert latest["head"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
+    assert latest["tree"] == "a65b482710788d1c2250d84d62d5384235b52ff0"
+    assert latest["snapshot"] == "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496"
+    assert latest["source_file_count"] == 1349
+    assert latest.keys() == last.keys()
+    assert {k for k in latest if latest[k] != last[k]} == {
+        "head", "tree", "snapshot", "source_file_count", "sources_lf", "rows",
+    }
+    modules = latest["sources_lf"]
+    assert modules.keys() == actual.keys()
+    assert {name for name in modules if modules[name] != actual[name]} == {
+        "src/ls_prepost_mcp/domain/model/geometry.py", "src/ls_prepost_mcp/compact_server.py",
+    }
+    for name, token in modules.items():
+        assert digest(ROOT / name) == token
+    preceding, renewed = _compare_handoffs(last, latest)
+    assert len(history | jobs | preceding | renewed) == 322
 
 
 def _verify_precision(before, last, history):
