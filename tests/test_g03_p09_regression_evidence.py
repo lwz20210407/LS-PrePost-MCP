@@ -5,6 +5,7 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.assembly_source_evidence import OPERATIONS
 from tests.part_endpoint_evidence import SELECTORS, check_endpoint_source
 from tests.quality_source_evidence import QUALITY, check_after_d75
 
@@ -394,7 +395,8 @@ def test_g03_p09_host_capture_binds_exact_current_sources_without_done_upgrade()
     current=subprocess.check_output(['git','hash-object','--',*paths],cwd=ROOT,text=True,timeout=30).splitlines()
     assert active[QUALITY]=='3c390ffab88494e9b6dc48288b8057dfac081521'
     assert active[SELECTORS]=='d81982c6fff4853bc8a2e6121d1f2f418d6d0f0f'
-    after={**active, QUALITY:'dcc8378f1b951f581d8df46a5146b6babd1588b6',
+    assert active[OPERATIONS]=='b2cd3135e1dfdd3b52ebe6c0e45ec20943234047'
+    after={**active, OPERATIONS:'453a7ad8680125291235029db77045359993ef33', QUALITY:'dcc8378f1b951f581d8df46a5146b6babd1588b6',
            SELECTORS:'b9fdddcd3be56c991a0cd40efae72e475caf9a54'}
     assert dict(zip(paths,current,strict=True))==after
     for row in fresh['product_and_test_source_identity']:
