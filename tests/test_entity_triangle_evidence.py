@@ -104,6 +104,12 @@ def test_triangle_host_record_has_current_portable_product_and_test_sources():
     current = _check_replay(current_scope, current_path, changed, "ee5d35c810e1eec60c47a9795940f082dfe33741", 1333,
                             "ed28089a392dc5788946f3130206c792a36ac8d4b289a4563983f5d060fa86e1")
     assert current["sdk_absence_simulation"]["job_id"] != previous["sdk_absence_simulation"]["job_id"]
+    updated = DIRECTORY.parent / "g04-model-reference-recheck"
+    raw = (updated / "evidence.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "977d3ba5f1d24e921d5c413e0a1fcc37b7946694e20c916a4f2c40964f6cb32a"
+    changed = {"src/ls_prepost_mcp/domain/model/" + name + ".py" for name in ("geometry", "operations")}
+    current = _check_replay(updated, current_scope, changed, "b4574709761d16d133ba3e86a6c622023f97fef5", 1349,
+                            "bb9d725108414d83cd733c236b443380390426ddadc17d2e7907bbae0ee21496")
     for group in ("product_source_identity", "test_source_identity"):
         for path, identity in current[group].items():
             raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
