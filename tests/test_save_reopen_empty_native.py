@@ -77,5 +77,10 @@ def test_failed_empty_reopen_reports_zero_nodes(pytestconfig, monkeypatch, profi
         assert child["status"] == record["status"]
         assert child["process"]["pid"] > 0 and not child["process"]["graphics"]
         assert not child["process"]["timed_out"]
-        item, = child["input_tree"]["files"]
-        assert item["source_sha256" if record is first else "sha256"] == hashlib.sha256(raw).hexdigest()
+        if record is first:
+            item, = child["inputs"]
+            assert item == child["input"] and Path(item["path"]) == model
+        else:
+            item, = child["input_tree"]["files"]
+            assert item["relative"] == saved.name
+        assert item["sha256"] == hashlib.sha256(raw).hexdigest()
