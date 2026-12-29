@@ -198,13 +198,39 @@ VIEWS = {"isometric": "isometric x", "top": "top", "bottom": "bottom", "front": 
 def bind_output_paths(command, names, directory):
     """Bind exact declared filename tokens; preserve all other command bytes."""
     names = set(names)
+    stripped = command.lstrip()
+    if not names or stripped.startswith(("$", "#")) or re.match(r"c(?:\s|$)", stripped, re.I):
+        return command
+
+    fields = []
+
     def replace(match):
         token = match.group(0)
+        if token == ";":
+            del fields[:]
+            return token
+        fields.append(token.lower())
         name = token[1:-1] if token.startswith('"') else token
-        if name not in names:
+        if name not in names or len(fields) == 1:
+            return token
+        # A filename like "node" or "keyword" may occur as a command
+        # argument elsewhere in the same recorded script.
+        verb = fields[0]
+        if verb in ("genselect", "measure", "open", "openc", "import"):
+            return token
+        # Native macros resolve a quoted string argument at its declaration.
+        if verb == "parameter" and (len(fields) != 3 or not token.startswith('"')):
+            return token
+        if verb == "print" or fields[:2] == ["save", "keyword"]:
+            if len(fields) != 3:
+                return token
+        elif verb == "xyplot":
+            if len(fields) != 5 or fields[2] != "savefile":
+                return token
+        elif verb == "save" and len(fields) < 3:
             return token
         if any(char in name for char in '/\\\r\n"') or name in (".", ".."):
             raise ValueError("Declared output must be a plain filename")
         separator = "\\" if "\\" in directory else "/"
         return quoted_path(directory.rstrip("/\\") + separator + name, style="native")
-    return re.sub(r'"[^"\r\n]*"|[^\s"]+', replace, command)
+    return re.sub(r'"[^"\r\n]*"|[^\s";]+|;', replace, command)
