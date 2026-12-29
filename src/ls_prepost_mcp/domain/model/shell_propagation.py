@@ -23,12 +23,18 @@ def select_keyword(deck, entity, predicate):
     if (set(predicate.part_ids).difference(refs.defined.get("part", ()))
             or any(row["kind"] == "part" and row["id"] in predicate.part_ids for row in refs.duplicates())):
         raise FieldError("Feature angle requires unambiguous Part definitions")
+    validate_linear_shells(deck, "Feature angle")
+    return propagate(entity, predicate, *geometry.nodes(deck), *geometry.elements(deck, "*ELEMENT_SHELL", 4))
+
+
+def validate_linear_shells(deck, purpose):
+    """Verify the uncoerced layout shared by propagation and shell segment creation."""
     for block in deck.blocks("*NODE*"):
         if block.name != "*NODE" or deck.layout(block).key != "nid":
-            raise FieldError("Feature angle needs plain *NODE blocks with unique node IDs")
+            raise FieldError(f"{purpose} needs plain *NODE blocks with unique node IDs")
     for block in deck.blocks("*ELEMENT_SHELL*"):
         if block.name != "*ELEMENT_SHELL" or deck.layout(block).key != "eid":
-            raise FieldError("Feature angle needs plain *ELEMENT_SHELL blocks with unique shell IDs")
+            raise FieldError(f"{purpose} needs plain *ELEMENT_SHELL blocks with unique shell IDs")
         rows, lookup = deck.layout(block).rows, deck.lookup(block)
         fields = [rows.locate(field) for field in ("pid", *(f"n{i}" for i in range(1, 9)))]
         if not all(fields):
@@ -39,7 +45,6 @@ def select_keyword(deck, entity, predicate):
             values = [geometry._number(rows.cell(line, f), lookup) for f in fields]
             if not all(v.is_integer() for v in values) or any(values[5:]):
                 raise FieldError(f"Expected integer Tri3/Quad4 shell connectivity at {eid}")
-    return propagate(entity, predicate, *geometry.nodes(deck), *geometry.elements(deck, "*ELEMENT_SHELL", 4))
 
 
 def _registry(values, name):
@@ -113,7 +118,24 @@ def propagate(entity, predicate, node_ids, xyz, shell_ids, owners, connectivity)
     seeds = np.flatnonzero(np.isin(ids, predicate.seed_shell_ids)).tolist()
     if not seeds or len(seeds) != len(predicate.seed_shell_ids):
         raise FieldError("Missing seed shell or seed outside the requested Parts")
-    corners, tri = geometry._shell_corners(connectivity[scope])
+    corners, normals = checked_faces(node_ids, xyz, connectivity[scope])
+    adjacent = [[] for _ in ids]
+    for a, b in _joined_edges(corners, normals, predicate.feature_angle_degrees):
+        adjacent[a].append(b)
+        adjacent[b].append(a)
+    reached = np.zeros(len(ids), dtype=bool)
+    reached[seeds] = True
+    while seeds:
+        for neighbor in adjacent[seeds.pop()]:
+            if not reached[neighbor]:
+                reached[neighbor] = True
+                seeds.append(neighbor)
+    return np.sort(ids[reached]) if entity == "shell" else np.unique(corners[reached])
+
+
+def checked_faces(node_ids, xyz, connectivity):
+    """Preserve the selected shell row order, padding and local normal signs."""
+    corners, tri = geometry._shell_corners(connectivity)
     keys = corners.copy()
     keys[tri, 3] = 0
     keys.sort(axis=1)
@@ -127,15 +149,4 @@ def propagate(entity, predicate, node_ids, xyz, shell_ids, owners, connectivity)
     if np.any(index >= node_ids.size) or not np.array_equal(node_ids[order[index]], corners):
         raise FieldError("Shell references an undefined node")
     normals = _normals(xyz[order[index]].astype(float), tri)
-    adjacent = [[] for _ in ids]
-    for a, b in _joined_edges(corners, normals, predicate.feature_angle_degrees):
-        adjacent[a].append(b)
-        adjacent[b].append(a)
-    reached = np.zeros(len(ids), dtype=bool)
-    reached[seeds] = True
-    while seeds:
-        for neighbor in adjacent[seeds.pop()]:
-            if not reached[neighbor]:
-                reached[neighbor] = True
-                seeds.append(neighbor)
-    return np.sort(ids[reached]) if entity == "shell" else np.unique(corners[reached])
+    return corners, normals

@@ -391,6 +391,7 @@ def _create_set(deck: KeywordDeck, edit: dict) -> Change:
 
     For segment sets a reference node Selector keeps complete faces of the solid
     assembly exterior. A Part boundary shared by two solids remains internal.
+    A shell Selector keeps each selected shell face in ascending user EID order.
     select.direction filters outward faces. Top-level direction and angle orient
     every chosen face, including faces whose outward normals point the other way.
     """
@@ -424,7 +425,12 @@ def _create_set(deck: KeywordDeck, edit: dict) -> Change:
     select = {}
     if "selector" in edit:
         if kind == "segment":
-            nodes = np.asarray(_selected(deck, edit["selector"], "node"), dtype=np.int64)
+            chosen = selectors.selector(edit["selector"])
+            if chosen.entity_type == "shell":
+                from .shell_segments import create
+
+                return create(deck, chosen, edit, _file(deck, edit.get("file")))
+            nodes = np.asarray(_selected(deck, chosen, "node"), dtype=np.int64)
             faces = geometry.exterior_segments(deck)
             items = faces[np.isin(faces, nodes).all(axis=1)].tolist()
         elif kind in ("node", "shell", "solid", "part"):
