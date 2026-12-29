@@ -205,3 +205,53 @@ def test_replayed_movies_bind_rendering_sources_and_reproduce_every_frame():
 
     compare_exact(replay["verified_builds"], exact["verified_builds"])
     assert len(jobs) == 460 and len(reader_files) == 35
+
+
+def _changes(grid):
+    pixels = bytes.fromhex(grid)
+    assert len(pixels) == 72
+    return [a > b for i, (a, b) in enumerate(zip(pixels, pixels[1:])) if i % 9 < 8]
+
+
+def test_recompute_decoded_frames_against_independent_static_images_and_intermediate_state():
+    path = FOLDER / "decoded-grids.json"
+    assert digest(path) == "906bae94869a6b7c74a2259419048f9aaa8af7f2cb0d464d645204d29e635978"
+    replay = json.loads(path.read_bytes())
+    assert replay["script"] == digest(ROOT / "tools/verify_movie_replay.py")
+    original = FOLDER / "von-mises-d68.json"
+    assert replay["source"] == digest(original)
+    movies = {v["job"]: v for v in replay["movies"]}
+    assert len(movies) == len(replay["movies"]) == 10
+    endpoints = 0
+    for build in json.loads(original.read_bytes())["verified_builds"]:
+        independent = {f["state"]: f for f in build["static"]}
+        for video in build["videos"]:
+            result = movies.pop(video["job"])
+            assert result["profile"] == video["profile"] and result["media"] == video["movie_sha256"]
+            assert result["version"] == build["version"].replace(".0.1", "").replace(".", "")
+            mode = video["request"]["format"]
+            settings = SELECTORS[mode]
+            pixels = settings["width"] * settings["height"]
+            fps = settings["fps"]
+            tick = Fraction(result["tick"])
+            assert result["fps"] == fps and result["duration_ticks"] * tick * fps == len(video["frames"])
+            for i, (frame, ref) in enumerate(zip(result["frames"], video["frames"], strict=True)):
+                assert frame["pts"] * tick * fps == i
+                state = 37 + i * settings["step"]
+                assert frame["state"] == state and frame["time"] == TIMES[state]
+                assert all(frame[key] == ref[key] for key in ("png", "rgb", "state", "time"))
+                if state in independent:
+                    endpoint = independent[state]
+                    assert frame["static_job"] == endpoint["job"] != ref["job"]
+                    assert frame["png"] == endpoint["png"]
+                    endpoints += 1
+                else:
+                    assert state == 38 and mode == "gif" and frame["static_job"] is None
+                a, b = _changes(frame["reference"]), _changes(frame["decoded"])
+                assert len(a) == len(b) == 64
+                distance = sum(x != y for x, y in zip(a, b, strict=True))
+                assert distance == ref["dhash_distance"] <= (1 if mode == "gif" else 0)
+                totals = frame["channel_error"]
+                assert len(totals) == 3 and all(type(v) is int and v >= 0 for v in totals)
+                assert max(totals) / pixels == ref["max_channel_mae"] <= (0.631 if mode == "gif" else 0)
+    assert not movies and endpoints == 20
