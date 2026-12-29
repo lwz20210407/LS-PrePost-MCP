@@ -7,6 +7,7 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
+from tests.nonfield_reader_evidence import assert_nonfield_module
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
@@ -36,7 +37,7 @@ def test_profiles_inputs_and_scoped_product_match_the_captures():
     assert DATA["sources"] == HISTORY["sources"] and DATA["captured_controls"] is False
     for name in ("native_binout_scl.py", "native_binout_database.py", "results_target_tools.py",
                  "domain/results/mpp_shards.py", "domain/results/lasso_backend.py"):
-        assert digest(ROOT / "src/ls_prepost_mcp" / name) == ACTIVE["modules_sha256_lf"][name]
+        assert_nonfield_module(ROOT / "src/ls_prepost_mcp" / name, ACTIVE["modules_sha256_lf"][name])
     energy = json.loads((EVIDENCE / "q12-native-binout/observations.json").read_bytes())
     assert DATA["sources"] == {key: value["sha256"] for key, value in energy["sources"].items()}
     assert set(DATA["sources"]["bolt"]) == {"binout0000", "binout0004", "binout0005", "binout0007"}
@@ -169,9 +170,9 @@ def test_binary_current_host_routing_and_native_owners_are_bound():
             # Canonical extract_database avoids the legacy parser.
             assert_server_extension(ROOT / path, expected)
         else:
-            assert digest(ROOT / path) == expected
+            assert_nonfield_module(ROOT / path, expected)
     for path, expected in ACTIVE["modules_sha256_lf"].items():
-        assert digest(ROOT / "src/ls_prepost_mcp" / path) == expected
+        assert_nonfield_module(ROOT / "src/ls_prepost_mcp" / path, expected)
     assert ACTIVE["sources"] == DATA["sources"]
     assert ACTIVE["prior"] == DATA["prior"]
 
