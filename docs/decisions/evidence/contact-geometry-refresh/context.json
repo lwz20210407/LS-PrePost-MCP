@@ -3,13 +3,13 @@
   "purpose": "Per-role actual source refresh selection after G03/P09 shared geometry, selector, quality and operations changes; all previous contexts remain immutable historical captures",
   "current": {
     "P03": {
-      "path": "docs/decisions/evidence/include-transform-source-refresh/p03-host-save-output/evidence.json",
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p03-host-assembly-guard/evidence.json",
       "product_sources": 25,
       "state": "actual_capture_archived",
-      "actual_git_revision": "a6dde2a55e0040b92b77af25596cbc47468134ff",
-      "source_snapshot_sha256": "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734",
-      "sha256_lf": "c66a3ff4383f333e14ef2146050e56427097baf352add576913aa4f89ec7cafa",
-      "report_sha256_lf": "b7f73cac463661f018c65d89bf2081b3930209cb268091ccb2a04c72b1c08c1e"
+      "actual_git_revision": "3b497c6068c2c70b976ac9592892546dedab384b",
+      "source_snapshot_sha256": "3e04c8da4e7e6fe5f10268387ee2007a600004e847fa8d65664a8868dc4dacf1",
+      "sha256_lf": "979a039a10a10898715f606afe5383345e6c6df3f30e9d1264e0cea822f71b5f",
+      "report_sha256_lf": "b1260ed34d73bf95d9f0907c88a5102188ad5edff98bbc612a3d8ad6b4a28a71"
     },
     "P05": {
       "path": "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-save-output/evidence.json",
@@ -32,22 +32,22 @@
       "report_sha256_lf": "f3a1d736371aa74f3020a5853903497db2817a3564ff76b5e130e75272e07b24"
     },
     "P06_identity": {
-      "path": "docs/decisions/evidence/include-transform-source-refresh/p06-identity-save-output/evidence.json",
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p06-identity-assembly-guard/evidence.json",
       "product_sources": 35,
       "state": "actual_capture_archived",
-      "actual_git_revision": "a6dde2a55e0040b92b77af25596cbc47468134ff",
-      "source_snapshot_sha256": "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734",
-      "sha256_lf": "540c2e2f0470f5b1d1cd01e82b1bdeb442494243ef762191a409733d87f4a530",
-      "report_sha256_lf": "52c455485d0be698da4a8641811771a95548e4bce0a352d3bda982abc022c139"
+      "actual_git_revision": "3b497c6068c2c70b976ac9592892546dedab384b",
+      "source_snapshot_sha256": "3e04c8da4e7e6fe5f10268387ee2007a600004e847fa8d65664a8868dc4dacf1",
+      "sha256_lf": "157e0f0c1aa2800eda00dc40824691cdce434265b92835cf6b5a6c9558c1eef6",
+      "report_sha256_lf": "167f79b5e4eab3d02a319362eaf585f2b23d26e5df7baacd0ae853b04fec66c5"
     },
     "P06_geometry": {
-      "path": "docs/decisions/evidence/include-transform-source-refresh/p06-geometry-save-output/evidence.json",
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p06-geometry-assembly-guard/evidence.json",
       "product_sources": 39,
       "state": "actual_capture_archived",
-      "actual_git_revision": "a6dde2a55e0040b92b77af25596cbc47468134ff",
-      "source_snapshot_sha256": "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734",
-      "sha256_lf": "0563a12c8f37009bc2a220cefffb953e20afe3b51ccfa7d9f74b6e5705e73cd2",
-      "report_sha256_lf": "b9432852a2ca0297157db56e47bdc2e775b266717b930d3ce7aa65ea2646758f"
+      "actual_git_revision": "3b497c6068c2c70b976ac9592892546dedab384b",
+      "source_snapshot_sha256": "3e04c8da4e7e6fe5f10268387ee2007a600004e847fa8d65664a8868dc4dacf1",
+      "sha256_lf": "e84ad67abcdf41ebe0e7a905ce5c8abe8993c9800adbc2469d059685253610b5",
+      "report_sha256_lf": "d349762719cb671ae5e892021212fc9eb39809878acdc6d1575c742f6c6b20d7"
     },
     "P04": {
       "path": "docs/decisions/evidence/include-transform-source-refresh/p04-membership-save-output/evidence.json",
@@ -2233,5 +2233,34 @@
     "report_sha256_lf": "ac0dd2e8388fd71d1056b59cdd98976c4f0588b0ee0b1de0d5c43266512e8462",
     "source_snapshot_sha256": "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82",
     "test_sources": 4
+  },
+  "previous_current_before_assembly_guard_host": {
+    "P03": {
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p03-host-save-output/evidence.json",
+      "product_sources": 25,
+      "state": "actual_capture_archived",
+      "actual_git_revision": "a6dde2a55e0040b92b77af25596cbc47468134ff",
+      "source_snapshot_sha256": "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734",
+      "sha256_lf": "c66a3ff4383f333e14ef2146050e56427097baf352add576913aa4f89ec7cafa",
+      "report_sha256_lf": "b7f73cac463661f018c65d89bf2081b3930209cb268091ccb2a04c72b1c08c1e"
+    },
+    "P06_identity": {
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p06-identity-save-output/evidence.json",
+      "product_sources": 35,
+      "state": "actual_capture_archived",
+      "actual_git_revision": "a6dde2a55e0040b92b77af25596cbc47468134ff",
+      "source_snapshot_sha256": "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734",
+      "sha256_lf": "540c2e2f0470f5b1d1cd01e82b1bdeb442494243ef762191a409733d87f4a530",
+      "report_sha256_lf": "52c455485d0be698da4a8641811771a95548e4bce0a352d3bda982abc022c139"
+    },
+    "P06_geometry": {
+      "path": "docs/decisions/evidence/include-transform-source-refresh/p06-geometry-save-output/evidence.json",
+      "product_sources": 39,
+      "state": "actual_capture_archived",
+      "actual_git_revision": "a6dde2a55e0040b92b77af25596cbc47468134ff",
+      "source_snapshot_sha256": "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734",
+      "sha256_lf": "0563a12c8f37009bc2a220cefffb953e20afe3b51ccfa7d9f74b6e5705e73cd2",
+      "report_sha256_lf": "b9432852a2ca0297157db56e47bdc2e775b266717b930d3ce7aa65ea2646758f"
+    }
   }
 }
