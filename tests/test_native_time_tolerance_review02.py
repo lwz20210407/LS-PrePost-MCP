@@ -72,7 +72,7 @@ def test_tensor_wrong_small_time_is_not_hidden_by_an_absolute_floor(tmp_path, mo
     output.write_text(f"state,time,entity_id,stress_x,stress_y,stress_z,stress_xy,stress_yz,stress_zx\n1,{native},1,0,0,0,0,0,0\n")
     raw = dict(sampling=dict(kind="stored_point", count=1), ids=[1], family="solid", state=1,
                time=reader, units="declared", values=np.zeros((1, 6)))
-    with pytest.raises(ValueError, match="state/time"):
+    with pytest.raises(ValueError, match="^Wrong native tensor state or time$"):
         _native_agreement(service, source, raw, "mid")
 
 
@@ -99,9 +99,12 @@ def test_equal_small_binout_times_reach_the_verified_owner(tmp_path, monkeypatch
     assert comparison["owner"] == "binout" and comparison["job_ids"] == ["b" * 32]
 
 
-def test_equal_small_tensor_times_are_still_comparable(tmp_path, monkeypatch):
+@pytest.mark.parametrize("time", [0., 1e-12])
+def test_equal_small_tensor_times_are_still_comparable(tmp_path, monkeypatch, time):
     source, output, service = context(tmp_path, monkeypatch)
-    output.write_text("state,time,entity_id,stress_x,stress_y,stress_z,stress_xy,stress_yz,stress_zx\n1,1e-12,1,0,0,0,0,0,0\n")
+    output.write_text(f"state,time,entity_id,stress_x,stress_y,stress_z,stress_xy,stress_yz,stress_zx\n1,{time},1,0,0,0,0,0,0\n")
     raw = dict(sampling=dict(kind="stored_point", count=1), ids=[1], family="solid", state=1,
-               time=1e-12, units="declared", values=np.zeros((1, 6)))
-    assert _native_agreement(service, source, raw, "mid")["entities"] == 1
+               time=time, units="declared", values=np.zeros((1, 6)))
+    proof = _native_agreement(service, source, raw, "mid")
+    assert proof["entities"] == 1
+    assert proof["time_rtol"] == 2e-7 and proof["time_atol"] == 0.
