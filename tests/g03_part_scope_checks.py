@@ -5,6 +5,8 @@ import json
 import re
 from pathlib import Path
 
+from tests.part_endpoint_evidence import check_endpoint_source
+
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
 CURRENT = EV / "g03-part-scope"
@@ -181,7 +183,7 @@ def check_pairs(kind):
     assert {k for k in old if old[k] != new[k]} == {SELECTORS}
     checked = check_state_replay(data)[0]["modules_sha256_lf"] if kind == "states" else new
     for name, token in checked.items():
-        assert digest(ROOT / name) == token
+        check_endpoint_source(name, token)
     jobs = check_jobs(kind, prior, data)
     assert jobs.isdisjoint(prior_jobs)
     return data, jobs

@@ -2,6 +2,8 @@
 import hashlib
 from pathlib import Path
 
+from tests.part_endpoint_evidence import SOURCE_PAIRS, check_endpoint_source
+
 ROOT = Path(__file__).resolve().parents[1]
 QUALITY = "src/ls_prepost_mcp/domain/model/quality.py"
 BEFORE = "d113924c7aa56df6595c6d7d6059c53b69d0958ab4fe48279888cef038f9bd43"
@@ -11,6 +13,9 @@ AFTER = "bda875f4438704deac6f765e3fd28bd9e0612f51376f1ccfa40acc2579f25803"
 def check_after_d75(path, measured):
     """Reconstruct the archived reader and caller. All other modules are unchanged."""
     raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+    if path in SOURCE_PAIRS:
+        check_endpoint_source(path, measured)
+        return
     if path == QUALITY:
         assert measured == BEFORE
         assert hashlib.sha256(raw).hexdigest() == AFTER
