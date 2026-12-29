@@ -204,7 +204,7 @@ def test_actual_scl_commands_cover_each_user_id_and_the_corresponding_native_poi
         if name == "src/ls_prepost_mcp/native/versions.py":
             assert_version_extension(ROOT / name, checksum)
         else:
-            assert digest(ROOT / name) == checksum
+            _historical_module(proof["head"], name, checksum)
     scripts = {item["job"]: item for item in proof["batches"]}
     assert len(scripts) == len(proof["batches"]) == 96
     counts = dict(succeeded=0, failed=0)
@@ -247,7 +247,7 @@ def test_each_d56_history_is_disjoint_and_every_default_and_compact_tensor_is_un
             # Canonical calls use the strict parser on both builds.
             assert_server_extension(ROOT / name, expected)
         else:
-            assert digest(ROOT / name) == expected
+            _historical_module(replay["head"], name, expected)
     title = replay["title_warning"]
     assert title == dict(DATA["title_warning"], warning_count=dict(DATA["title_warning"]["warning_count"], ch413=28))
     assert title["utf8_decode"] == "failed" and not title["presentation_verified"]
@@ -260,7 +260,7 @@ def test_each_d56_history_is_disjoint_and_every_default_and_compact_tensor_is_un
     script = json.loads(commands.read_bytes())
     assert script["head"] == replay["head"] and len(script["modules_sha256_lf"]) == 9
     for filename, token in script["modules_sha256_lf"].items():
-        assert digest(ROOT / filename) == token
+        _historical_module(replay["head"], filename, token)
     old_sets = []
     for suffix in ("", "-d23", "-d34b", "-d35b"):
         path = EVIDENCE / ("q03-automatic-layer/observations" + suffix + ".json")
@@ -318,4 +318,89 @@ def test_each_d56_history_is_disjoint_and_every_default_and_compact_tensor_is_un
     assert counts == {"succeeded": 91950, "failed": 6008}
     times = sorted((datetime.fromisoformat(p["start"]), datetime.fromisoformat(p["end"]))
                    for p in replay["processes"].values())
+    assert all(a < b <= c < d for (a, b), (c, d) in zip(times, times[1:]))
+
+
+def _historical_module(head, name, token):
+    raw = subprocess.check_output(["git", "show", head + ":" + name], cwd=ROOT).replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == token, name
+    return raw
+
+
+def _check_script_module(head, name, token):
+    # The separate interactive GUI path can expand declared output names. The
+    # batch SCL tensor export does not call that helper.
+    if name != "src/ls_prepost_mcp/native/commands.py":
+        assert digest(ROOT / name) == token, name
+        return
+    import ast
+
+    old = _historical_module(head, name, token)
+    newer = _historical_module("ee5d35c810e1eec60c47a9795940f082dfe33741", name,
+                               "75e680294fd880c6898fd3aba8ec8d8351d9fc74625430e311ac2b8c733d1fcf")
+    assert (ROOT / name).read_bytes().replace(b"\r\n", b"\n") == newer
+    before, after = ast.parse(old), ast.parse(newer)
+    for tree in (before, after):
+        method, = (f for f in tree.body if isinstance(f, ast.FunctionDef) and f.name == "bind_output_paths")
+        tree.body.remove(method)
+        assert all(getattr(node, "id", None) != method.name for node in ast.walk(tree))
+    assert ast.dump(before) == ast.dump(after)
+
+
+def test_d65_jobs_preserve_all_tensor_rows_and_refuse_nonunique_assignments():
+    record = RECEIPT.with_name("observations-d65.json")
+    scripts = RECEIPT.with_name("native-d65.json")
+    assert digest(record) == "6333f11cfac0a629e798917c88a9a88e6dec449df0bc81f0330704499fe9ff8b"
+    active, command = (json.loads(p.read_bytes()) for p in (record, scripts))
+    assert active["native_sha256_lf"] == digest(scripts) == "67215eac5be3e78a29fdc7f009d661884476277cc2cbe949080cdb429210d9c1"
+    assert active["head"] == command["head"] == "bbd99685d45173795822b1aff599f5c12858c045"
+    assert active["tree"] == "831c8de3da4a678325062935efb799940c51b032" and active["source_files"] == 1322
+    assert active["source_snapshot_sha256"] == "aa815b9b3e6ef36ed2d0fc44779fd6686488d71b2b8cace1011f255a2a97de48"
+    assert active["plan_sha256"] == "be0876b1eff9162bc1f5ca3d378f45b49a799132b1a99ee6adb158cf975d0709"
+    previous = RECEIPT.with_name("observations-d56.json")
+    old = json.loads(previous.read_bytes())
+    prior_script = json.loads(RECEIPT.with_name("native-d56.json").read_bytes())
+    pins = active["source_identity"]
+    assert pins.keys() == old["source_identity"].keys() | {previous.relative_to(ROOT).as_posix(), "src/ls_prepost_mcp/result_selector.py"}
+    for name, token in pins.items():
+        assert digest(ROOT / name) == token, name
+    assert command["components"] == prior_script["components"]
+    assert command["modules_sha256_lf"].keys() == prior_script["modules_sha256_lf"].keys()
+    for name, token in command["modules_sha256_lf"].items():
+        _check_script_module(active["head"], name, token)
+    assert active["title_warning"] == old["title_warning"]
+    assert active["title_warning"]["presentation_verified"] is False
+    assert set(active["title_warning"]["warning_count"].values()) == {28}
+    assert active["sources"] == old["sources"]
+    assert active["requests"].keys() == active["measurements"].keys() == old["measurements"].keys()
+    assert len(active["measurements"]) == 25
+    counts = dict(succeeded=0, failed=0)
+    ids, prior_ids = [], []
+    for name, row in active["measurements"].items():
+        before = old["measurements"][name]
+        if row["status"] == "succeeded":
+            # Each new CSV and NPZ includes native_comparison with the new job IDs.
+            outputs = {k: row[k] for k in ("csv_sha256", "npz_sha256")}
+            assert all(re.fullmatch("[0-9a-f]{64}", v) and v != before[k] for k, v in outputs.items())
+            before = dict(before, **outputs)
+        else:
+            assert "csv_sha256" not in row and "npz_sha256" not in row
+        if "batches" in row:
+            compare_native_runs([before], [row])
+        else:
+            assert row == dict(before, job=row["job"], native_job=row["native_job"])
+        for group, identifiers in ((row, ids), (before, prior_ids)):
+            identifiers.append(group["job"])
+            identifiers.extend(b.get("native_job", b["job"]) for b in group.get("batches", [group]))
+        counts[row["status"]] += row.get("reviewed_native_rows", row["active"])
+    assert counts == {"succeeded": 91950, "failed": 6008}
+    assert len(ids) == len(set(ids)) == 140 and set(ids).isdisjoint(prior_ids)
+    assert len(active["processes"]) == len(command["batches"]) == 115
+    assert active["processes"].keys() == {b["job"] for b in command["batches"]}
+    for a, b in zip(prior_script["batches"], command["batches"], strict=True):
+        assert dict(a, job=b["job"]) == b
+        row = active["measurements"][b["group"]]
+        assert b["job"] in {child.get("native_job", child["job"]) for child in row.get("batches", [row])}
+    times = sorted((datetime.fromisoformat(p["start"]), datetime.fromisoformat(p["end"]))
+                   for p in active["processes"].values())
     assert all(a < b <= c < d for (a, b), (c, d) in zip(times, times[1:]))

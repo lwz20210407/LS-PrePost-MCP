@@ -54,8 +54,8 @@ def test_automatic_tensor_receipts_are_bound_to_reader_and_native_sampling():
         "tensor_batches.py", "tensor_batch_shell.py",
         "domain/results/lasso_backend.py", "domain/results/export.py",
     }
-    current = EV / "q03-serial-tensors/observations-d56.json"
-    assert digest(current) == "347762d5633cfae43e0b1fbae33c44b14656fdaa1cfb979544bc112019772ae8"
+    current = EV / "q03-serial-tensors/observations-d65.json"
+    assert digest(current) == "6333f11cfac0a629e798917c88a9a88e6dec449df0bc81f0330704499fe9ff8b"
     identity = json.loads(current.read_bytes())["source_identity"]
     for rel, value in DATA["modules_sha256_lf"].items():
         name = "src/ls_prepost_mcp/" + rel
