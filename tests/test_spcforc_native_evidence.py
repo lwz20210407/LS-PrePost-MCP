@@ -4,6 +4,7 @@ import json
 import re
 import subprocess
 from collections import Counter
+from io import BytesIO
 from pathlib import Path
 
 from ls_prepost_mcp.domain.results.ascii_spcforc import read
@@ -15,6 +16,24 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def record():
     return read_current_ascii_evidence(ROOT, "spcforc_native")
+
+
+def _source_blobs(revision, paths):
+    """Resolve the exact 33 committed paths in one process, including each blob ID and payload."""
+    assert len(paths) == 33 and all(re.fullmatch(r"[A-Za-z0-9_./-]+", path) for path in paths)
+    assert all(not Path(path).is_absolute() and ".." not in Path(path).parts for path in paths)
+    queries = "".join(f"{revision}:{path}\n" for path in paths).encode("ascii")
+    raw = subprocess.check_output(["git", "cat-file", "--batch"], cwd=ROOT, input=queries, timeout=15)
+    stream = BytesIO(raw)
+    blobs = {}
+    for path in paths:
+        oid, kind, size = stream.readline().decode("ascii").split()
+        assert kind == "blob" and re.fullmatch("[0-9a-f]{40}", oid)
+        content = stream.read(int(size))
+        assert len(content) == int(size) and stream.read(1) == b"\n"
+        blobs[path] = (oid, content.replace(b"\r\n", b"\n"))
+    assert not stream.read()
+    return blobs
 
 
 def test_current_named_native_evidence_binds_recorded_product_and_test_lf():
@@ -29,8 +48,6 @@ def test_current_named_native_evidence_binds_recorded_product_and_test_lf():
     assert snapshot["file_count"] == 1254
     assert snapshot["sha256"] == "e8a4f69b9a48e6a93efd3c418a75587a222155c2be985eaf2e379cc3020b6938"
     assert snapshot["git_diff_sha256"] == hashlib.sha256(b"").hexdigest()
-    tracked = subprocess.check_output(["git", "ls-tree", "-r", revision], cwd=ROOT, text=True, timeout=15)
-    blobs = {path: meta.split()[-1] for meta, path in (row.split("\t", 1) for row in tracked.splitlines())}
     host_file = ROOT / "docs/decisions/evidence/q06-view-policy-refresh/spcforc-native/host-d68.json"
     raw_host = host_file.read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(raw_host).hexdigest() == "03b88769872e7ddf8d5be5698da8f5d0fac503be6b7eabace58df55b52cc53e4"
@@ -43,16 +60,17 @@ def test_current_named_native_evidence_binds_recorded_product_and_test_lf():
     assert host["archive"] == index["current"]["spcforc_native"]
     changed = set()
     groups = {"product_source_identity": 30, "test_source_identity": 1, "supporting_source_identity": 2}
+    paths = {row["path"] for group in groups for row in evidence[group]}
+    assert paths == host["source"].keys()
+    blobs = _source_blobs(revision, sorted(paths))
     for group, count in groups.items():
         assert len(evidence[group]) == len({row["path"] for row in evidence[group]}) == count
         for source in evidence[group]:
             path = Path(source["path"])
             assert not path.is_absolute() and ".." not in path.parts
             raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
-            assert len(source["git_blob_id"]) == 40 and source["git_blob_id"] == blobs[source["path"]]
-            original = subprocess.check_output(
-                ["git", "cat-file", "blob", source["git_blob_id"]], cwd=ROOT, timeout=15
-            ).replace(b"\r\n", b"\n")
+            oid, original = blobs[source["path"]]
+            assert len(source["git_blob_id"]) == 40 and source["git_blob_id"] == oid
             assert hashlib.sha256(original).hexdigest() == source["sha256_lf"], source["path"]
             if source["path"] == "src/ls_prepost_mcp/native_results.py":
                 # SPCFORC never reads the native field table. Keep the D68 bytes bound separately.

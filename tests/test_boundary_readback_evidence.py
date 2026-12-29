@@ -148,8 +148,11 @@ def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
     controls = index["previous_current_before_save_output"]["P05"]
     assert controls["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-control-fields/evidence.json"
     assert current["path"] != controls["path"] != set_edits["path"]
+    saved = index["previous_current_before_assembly_guard"]["P05"]
+    assert saved["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-save-output/evidence.json"
+    assert current["path"] != saved["path"] != controls["path"]
     for selection in (previous, calibrated, prior, automation, native_log, mesh, contact, sets, parts, angle, segment,
-                      paired, policy, tolerance, safe_save, argument, cards, set_edits, controls, current):
+                      paired, policy, tolerance, safe_save, argument, cards, set_edits, controls, saved, current):
         path = ROOT / selection["path"]
         assert path.resolve().is_relative_to((ROOT / "docs/decisions/evidence").resolve())
         raw = path.read_bytes().replace(b"\r\n", b"\n")
@@ -219,8 +222,11 @@ def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
         if selection == controls:
             assert data["previous_current"] == set_edits
             assert data["calibration_history"] == prior_calibration
-    # The two captures started from the same selection before the control checks were integrated.
-    assert data["previous_current"] == set_edits
+        if selection == saved:
+            # These captures shared the same source before the control changes were integrated.
+            assert data["previous_current"] == set_edits
+            assert data["calibration_history"] == prior_calibration
+    assert data["previous_current"] == saved
     assert data["calibration_history"] == prior_calibration
     history = data["calibration_history"]
     assert history["status"] == "failed" and history["current_context_native_jobs"] == 0

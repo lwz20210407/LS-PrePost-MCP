@@ -1,0 +1,1289 @@
+{
+  "audit_sha256": "199222ce3a2e29944203ed57b1a5117500348df8df1be75cad4b24c827e1cc69",
+  "head": "3a93695b9f555e932be12f6c6b3823470ad19f55",
+  "historical": "7a56b67048f9275d55384edccac0d0f80d8d28bee9ac366423e97a9f2f5af570",
+  "material": {
+    "blank_coordinates_checked_zero": 8,
+    "coordinates": 6378,
+    "keyword_sha256": "bf4a1d170c679d151964725e5e9433b225dc65b40bd74cb13d54b521bb0a5359",
+    "nodes": 2126,
+    "parts": {
+      "shell": {
+        "decreases": 0,
+        "elements": 556,
+        "first_max": 0.0,
+        "last_max": 0.31401699781417847,
+        "last_min": 0.0,
+        "material": "*MAT_PLASTIC_KINEMATIC",
+        "material_id": 20,
+        "minimum_step": 0.0,
+        "nodes": 617,
+        "nonzero_last": 535,
+        "ordered_corners": 2224,
+        "part": 20,
+        "positions": 56712,
+        "section": "*SECTION_SHELL",
+        "stored_point": 1
+      },
+      "solid": {
+        "decreases": 0,
+        "elements": 784,
+        "first_max": 0.0,
+        "last_max": 0.052077796310186386,
+        "last_min": 0.0,
+        "material": "*MAT_PLASTIC_KINEMATIC",
+        "material_id": 10,
+        "minimum_step": 0.0,
+        "nodes": 1326,
+        "nonzero_last": 744,
+        "ordered_corners": 6272,
+        "part": 10,
+        "positions": 79968,
+        "section": "*SECTION_SOLID",
+        "stored_point": 1
+      }
+    }
+  },
+  "plan": "126bd30c47441b58d567bd464e95a699d103ad7d245de4eaea233e0e9a8a1315",
+  "prior_plans": {
+    "d56": "952e7fe31e0735d54c80891d04a65506a4997e3f7fd085ee6f42022616ece817",
+    "d77": "ad973ace864d333d9bdc139883b88a2eb40ff0ab09629fbd0d262367e2fa0884"
+  },
+  "refused": {
+    "audit": "38eae86892b8e13d8c142c6c6093b17983f982266fbe268fb5af6534c990a465",
+    "child": "7383a91bdbb6402ca0e62ed065092831",
+    "commands": "2eb6e0638114dd74d9ada0f223729fede8210677f80fe6985fad5e982e98aa51",
+    "host": "32d91c2b5a22426fb8c153cd74ae530e",
+    "image": {
+      "max": "0.0520778",
+      "max_id": 100640,
+      "min": "0",
+      "min_id": 100028,
+      "palette": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          255,
+          113,
+          0
+        ],
+        [
+          255,
+          227,
+          0
+        ],
+        [
+          170,
+          255,
+          0
+        ],
+        [
+          57,
+          255,
+          0
+        ],
+        [
+          0,
+          255,
+          57
+        ],
+        [
+          0,
+          255,
+          170
+        ],
+        [
+          0,
+          227,
+          255
+        ],
+        [
+          0,
+          113,
+          255
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      "quantity": "effective_plastic_strain",
+      "reference_surface_label": "reference shell surface",
+      "region_pixels": 91330,
+      "ticks": [
+        "5.208e-02",
+        "4.687e-02",
+        "4.166e-02",
+        "3.645e-02",
+        "3.125e-02",
+        "2.604e-02",
+        "2.083e-02",
+        "1.562e-02",
+        "1.042e-02",
+        "5.208e-03",
+        "0.000e+00"
+      ],
+      "time": "5.00007",
+      "time_digits": 6
+    },
+    "max_id": 100640,
+    "maximum": 0.052077796310186386,
+    "min_id": 100028,
+    "minimum": 0.0,
+    "native_csv": "f35fdb50541695cf249d2e90364b13d6c84a86ebdd7514bfb00af6e1ca4eb279",
+    "native_executed": false,
+    "original_error": "Invalid window min label",
+    "original_head": "9b0884447e32078a2b9ca6ec9fec9773be445b4c",
+    "original_status": "failed",
+    "png": "a80f5b73e32a7220ce15fc258b742d14e29b90c25a32f8727e83bc3daca75af5",
+    "receipt": "58e67504c10e4f24932caf5aed76f785f24deadabf9b6150f3f70fd596fa68bc",
+    "reject": [
+      "min_id",
+      "max_id",
+      "min",
+      "max",
+      "time",
+      "tick[0]",
+      "tick[1]",
+      "tick[2]",
+      "tick[3]",
+      "tick[4]",
+      "tick[5]",
+      "tick[6]",
+      "tick[7]",
+      "tick[8]",
+      "tick[9]",
+      "tick[10]",
+      "missing_model_header"
+    ],
+    "rows": 784,
+    "script": "a1316f45b0735f473f6cb43d043984718a1718ef3a491d9ef4255f9f5d37cd5d",
+    "shells": 648,
+    "solids": 784,
+    "time": 5.00006628036499,
+    "titles": {
+      "observed": "Bolted Connection Type b",
+      "quantity": "effective_plastic_strain",
+      "result_label_kind": "native",
+      "result_name": "Effective Plastic Strain",
+      "source": "Bolted Connection Type b",
+      "status": "named"
+    }
+  },
+  "refused_sha256": "d892fda59a70c04cbb4842997ae0ab04d6f682478bfbe8e315dd5081ebce4ab8",
+  "runs": {
+    "f410": {
+      "shell-effective_plastic_strain": {
+        "arguments": {
+          "averaging": "none",
+          "family": "shell",
+          "layer": "mid",
+          "part_id": 20,
+          "quantity": "effective_plastic_strain",
+          "state": 102,
+          "stored_point": 1,
+          "time_units": "as_stored",
+          "units": "as_stored",
+          "view": "isometric",
+          "zoom": 1.2
+        },
+        "builtin": null,
+        "commands_sha256": "0daa6c63b26f9a76b636e7b514b8a952fe973b90e5490f237688787d045ef737",
+        "config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+        "exe_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+        "extrema": {
+          "count": 556,
+          "max": {
+            "id": 200009,
+            "state": 102,
+            "value": 0.31401699781417847
+          },
+          "min": {
+            "id": 200311,
+            "state": 102,
+            "value": 0.0
+          }
+        },
+        "gui": false,
+        "hashes": {
+          "all_csv": "804b05f10470ff6b1fc7f93355c51e7277d0fda60de4a884e214f55a217fe273",
+          "field-ready.txt": "2ba51bf4bafa98f5552bf2c6e8d8dbc1eed53bac8acd293bf9d7cd4fdf043506",
+          "fringe.png": "6e6a4740ab5c49c785a44c9efc641a4834ea14565f1c45c0b2fbd6c070251ded",
+          "live_csv": "4da697acf7a6f49acb7cb2f2beeb6c904b3f80b83bb261eb6787dc4ef996cdc3",
+          "native.csv": "40da6f1a91745be407e7e03d340b70e6c6f63bea9f9a5750ea84416771df0e34"
+        },
+        "image": {
+          "max": "0.314017",
+          "max_id": 200009,
+          "min": "0",
+          "min_id": 200311,
+          "quantity": "effective_plastic_strain",
+          "region_pixels": 1081441,
+          "ticks": [
+            "3.140e-01",
+            "2.826e-01",
+            "2.512e-01",
+            "2.198e-01",
+            "1.884e-01",
+            "1.570e-01",
+            "1.256e-01",
+            "9.421e-02",
+            "6.280e-02",
+            "3.140e-02",
+            "0.000e+00"
+          ],
+          "time": "5.0001",
+          "time_digits": 5
+        },
+        "job": "9f85032df6ca4449b046482bc0d7ca6b",
+        "jobs": {
+          "overview": "543144884a4d492dbf41dfc1d7920008",
+          "population": "28fd96a6a59546f88974314112bcd6db",
+          "reader": "cdde2f03f46e49aa86de851826d3f99f",
+          "render": "e1396321a9dd44b4a93f646a831bdba9"
+        },
+        "manifest_sha256": "2bda5a19e29e0180163ef789a1c50fbe6dc599c0b5578cda8e973deb14287f96",
+        "max_abs_native": 0,
+        "max_abs_table": 0.0,
+        "native_manifest_sha256": "61dd1164ca71b30f68e2cc0a6e0c2046c24450773e499f0bee405f734fbfd464",
+        "native_selector": "MID",
+        "nonzero": 535,
+        "origin": "9b0884447e32078a2b9ca6ec9fec9773be445b4c",
+        "profile": "full",
+        "rows": 556,
+        "script_sha256": "4990444ec2217bff601e80cde46af0ac8313770c1fc66caefd07f98a749fa257",
+        "source_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+        "stored_point": 1,
+        "stored_points": 3,
+        "table_format": ".17g",
+        "time": 5.00006628036499,
+        "titles": {
+          "observed": "Bolted Connection Type b",
+          "quantity": "effective_plastic_strain",
+          "result_label_kind": "native",
+          "result_name": "effective plastic strain",
+          "source": "Bolted Connection Type b",
+          "status": "named"
+        },
+        "values_sha256": "39c7b5db17398629293017761699e2627dae05e9a34732be107c055c98c9af45",
+        "version": "4.10.0.1"
+      },
+      "solid-effective_plastic_strain": {
+        "arguments": {
+          "averaging": "none",
+          "family": "solid",
+          "part_id": 10,
+          "quantity": "effective_plastic_strain",
+          "state": 102,
+          "time_units": "as_stored",
+          "units": "as_stored",
+          "view": "isometric",
+          "zoom": 1.2
+        },
+        "builtin": null,
+        "commands_sha256": "84ff1f9361a09e226d198c9249e78079655dda67483019bef3f3a1f2639ec85c",
+        "config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+        "exe_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+        "extrema": {
+          "count": 784,
+          "max": {
+            "id": 100640,
+            "state": 102,
+            "value": 0.052077796310186386
+          },
+          "min": {
+            "id": 100028,
+            "state": 102,
+            "value": 0.0
+          }
+        },
+        "gui": false,
+        "hashes": {
+          "all_csv": "7755084795097b8fbc3d72e9e5d354748aaf52a9bdee9db3d7971b8855c9cf19",
+          "field-ready.txt": "e7072983535fb2963af6515afbbb24d570c3667eb5c7e8b6933e5c3301c27117",
+          "fringe.png": "9eee0f92225ab0ad594faecd79deea8b0a29f1c468eaeb069dd9a7fdfb160767",
+          "live_csv": "5973923e948b2f5c7eb423c3b16b6a34e90224be48f6953e393a92a88bb5df89",
+          "native.csv": "f35fdb50541695cf249d2e90364b13d6c84a86ebdd7514bfb00af6e1ca4eb279"
+        },
+        "image": {
+          "max": "0.0520778",
+          "max_id": 100640,
+          "min": "0",
+          "min_id": 100028,
+          "quantity": "effective_plastic_strain",
+          "region_pixels": 1156870,
+          "ticks": [
+            "5.208e-02",
+            "4.687e-02",
+            "4.166e-02",
+            "3.645e-02",
+            "3.125e-02",
+            "2.604e-02",
+            "2.083e-02",
+            "1.562e-02",
+            "1.042e-02",
+            "5.208e-03",
+            "0.000e+00"
+          ],
+          "time": "5.0001",
+          "time_digits": 5
+        },
+        "job": "0663d93604334bffbbfc24812e23e014",
+        "jobs": {
+          "overview": "e3a31af532054f55a9630a6e09f1ae86",
+          "population": "92357152a26d4ba5a0c0280d94dd73b3",
+          "reader": "7ba1f7b4d0fa49999c864b5d475e78b5",
+          "render": "5a645589b2484397b1fc50886eeb6560"
+        },
+        "manifest_sha256": "04f687d0c7538cff5ccfeb31f6a6155051c3fadc70ac775b6dc420d5f0cb6e47",
+        "max_abs_native": 0,
+        "max_abs_table": 0.0,
+        "native_manifest_sha256": "57babe5f8d78e64ed0352c299e978292e6291cfd08bc344880df5e8d42c396c1",
+        "native_selector": "0",
+        "nonzero": 744,
+        "origin": "9b0884447e32078a2b9ca6ec9fec9773be445b4c",
+        "profile": "full",
+        "rows": 784,
+        "script_sha256": "c7ecb82f80aede57d8dfde568b03e0c32892f0478fc6ad57c145bf92ea6d3d69",
+        "source_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+        "stored_point": null,
+        "stored_points": 1,
+        "table_format": ".17g",
+        "time": 5.00006628036499,
+        "titles": {
+          "observed": "Bolted Connection Type b",
+          "quantity": "effective_plastic_strain",
+          "result_label_kind": "native",
+          "result_name": "effective plastic strain",
+          "source": "Bolted Connection Type b",
+          "status": "named"
+        },
+        "values_sha256": "643e7902891cc2f9b81bc609a14c847224d1f41a9a651c4fee7f198b1305efe8",
+        "version": "4.10.0.1"
+      }
+    },
+    "f411": {
+      "shell-effective_plastic_strain": {
+        "arguments": {
+          "averaging": "none",
+          "family": "shell",
+          "layer": "mid",
+          "part_id": 20,
+          "quantity": "effective_plastic_strain",
+          "state": 102,
+          "stored_point": 1,
+          "time_units": "as_stored",
+          "units": "as_stored",
+          "view": "isometric",
+          "zoom": 1.2
+        },
+        "builtin": null,
+        "commands_sha256": "0daa6c63b26f9a76b636e7b514b8a952fe973b90e5490f237688787d045ef737",
+        "config_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+        "exe_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+        "extrema": {
+          "count": 556,
+          "max": {
+            "id": 200009,
+            "state": 102,
+            "value": 0.31401699781417847
+          },
+          "min": {
+            "id": 200311,
+            "state": 102,
+            "value": 0.0
+          }
+        },
+        "gui": false,
+        "hashes": {
+          "all_csv": "804b05f10470ff6b1fc7f93355c51e7277d0fda60de4a884e214f55a217fe273",
+          "field-ready.txt": "2ba51bf4bafa98f5552bf2c6e8d8dbc1eed53bac8acd293bf9d7cd4fdf043506",
+          "fringe.png": "d03a926f46b5b2fb817d9eb1fc7d678d96c77a8255486e440c55a787f5c95ec6",
+          "live_csv": "4da697acf7a6f49acb7cb2f2beeb6c904b3f80b83bb261eb6787dc4ef996cdc3",
+          "native.csv": "40da6f1a91745be407e7e03d340b70e6c6f63bea9f9a5750ea84416771df0e34"
+        },
+        "image": {
+          "max": "0.314017",
+          "max_id": 200009,
+          "min": "0",
+          "min_id": 200311,
+          "quantity": "effective_plastic_strain",
+          "region_pixels": 1035385,
+          "ticks": [
+            "3.140e-01",
+            "2.826e-01",
+            "2.512e-01",
+            "2.198e-01",
+            "1.884e-01",
+            "1.570e-01",
+            "1.256e-01",
+            "9.421e-02",
+            "6.280e-02",
+            "3.140e-02",
+            "0.000e+00"
+          ],
+          "time": "5.0001",
+          "time_digits": 5
+        },
+        "job": "67bd308609e44092868ff0db6a880d4e",
+        "jobs": {
+          "overview": "8177e85e88da4f43bd76325bf9d4f095",
+          "population": "1bfa7dc258194dbc8eeadceda58c11d7",
+          "reader": "1f0b3a763a1d49239de09078e894bcc0",
+          "render": "4bc55ff4bfca477faad18a478ab7ac68"
+        },
+        "manifest_sha256": "8d41d26d501018577d6a07f0eb127619cc6262712c273e69723afd2ed22c1b91",
+        "max_abs_native": 0,
+        "max_abs_table": 0.0,
+        "native_manifest_sha256": "0c9f3b8be9bd0710ca6070edaf96aaf1ed48b10a43db161ecec8c23f74bf574e",
+        "native_selector": "MID",
+        "nonzero": 535,
+        "origin": "9b0884447e32078a2b9ca6ec9fec9773be445b4c",
+        "profile": "compact",
+        "rows": 556,
+        "script_sha256": "4990444ec2217bff601e80cde46af0ac8313770c1fc66caefd07f98a749fa257",
+        "source_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+        "stored_point": 1,
+        "stored_points": 3,
+        "table_format": ".17g",
+        "time": 5.00006628036499,
+        "titles": {
+          "observed": "Bolted Connection Type b",
+          "quantity": "effective_plastic_strain",
+          "result_label_kind": "native",
+          "result_name": "effective plastic strain",
+          "source": "Bolted Connection Type b",
+          "status": "named"
+        },
+        "values_sha256": "39c7b5db17398629293017761699e2627dae05e9a34732be107c055c98c9af45",
+        "version": "4.11.0.1"
+      },
+      "solid-effective_plastic_strain": {
+        "arguments": {
+          "averaging": "none",
+          "family": "solid",
+          "part_id": 10,
+          "quantity": "effective_plastic_strain",
+          "state": 102,
+          "time_units": "as_stored",
+          "units": "as_stored",
+          "view": "isometric",
+          "zoom": 1.2
+        },
+        "builtin": null,
+        "commands_sha256": "84ff1f9361a09e226d198c9249e78079655dda67483019bef3f3a1f2639ec85c",
+        "config_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+        "exe_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+        "extrema": {
+          "count": 784,
+          "max": {
+            "id": 100640,
+            "state": 102,
+            "value": 0.052077796310186386
+          },
+          "min": {
+            "id": 100028,
+            "state": 102,
+            "value": 0.0
+          }
+        },
+        "gui": false,
+        "hashes": {
+          "all_csv": "7755084795097b8fbc3d72e9e5d354748aaf52a9bdee9db3d7971b8855c9cf19",
+          "field-ready.txt": "e7072983535fb2963af6515afbbb24d570c3667eb5c7e8b6933e5c3301c27117",
+          "fringe.png": "8c6aaa1bd0e8673aaa1bf8ec7ba0f662990f5d39860caaabfd694cfafa24b7d3",
+          "live_csv": "5973923e948b2f5c7eb423c3b16b6a34e90224be48f6953e393a92a88bb5df89",
+          "native.csv": "f35fdb50541695cf249d2e90364b13d6c84a86ebdd7514bfb00af6e1ca4eb279"
+        },
+        "image": {
+          "max": "0.0520778",
+          "max_id": 100640,
+          "min": "0",
+          "min_id": 100028,
+          "quantity": "effective_plastic_strain",
+          "region_pixels": 1114824,
+          "ticks": [
+            "5.208e-02",
+            "4.687e-02",
+            "4.166e-02",
+            "3.645e-02",
+            "3.125e-02",
+            "2.604e-02",
+            "2.083e-02",
+            "1.562e-02",
+            "1.042e-02",
+            "5.208e-03",
+            "0.000e+00"
+          ],
+          "time": "5.0001",
+          "time_digits": 5
+        },
+        "job": "bea9857e328f4f1ba0de800d851d3ee4",
+        "jobs": {
+          "overview": "803179de8a474450b1a5f6f90bc906af",
+          "population": "4c32f3391a7644049e0f50a3cd1658c2",
+          "reader": "50246c1ce08b4f6d9adfdf89f1c83deb",
+          "render": "db2e23ac4ac143938e449f1c27b68ad2"
+        },
+        "manifest_sha256": "6e1cd93b96698539b60d020b8598d41874d3ffcb74fa92257cc766541bfd3483",
+        "max_abs_native": 0,
+        "max_abs_table": 0.0,
+        "native_manifest_sha256": "305803e3ec6c4e1da5305b8e3af56346ec73e892a72398f5e20c04f3597e4434",
+        "native_selector": "0",
+        "nonzero": 744,
+        "origin": "9b0884447e32078a2b9ca6ec9fec9773be445b4c",
+        "profile": "compact",
+        "rows": 784,
+        "script_sha256": "c7ecb82f80aede57d8dfde568b03e0c32892f0478fc6ad57c145bf92ea6d3d69",
+        "source_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+        "stored_point": null,
+        "stored_points": 1,
+        "table_format": ".17g",
+        "time": 5.00006628036499,
+        "titles": {
+          "observed": "Bolted Connection Type b",
+          "quantity": "effective_plastic_strain",
+          "result_label_kind": "native",
+          "result_name": "effective plastic strain",
+          "source": "Bolted Connection Type b",
+          "status": "named"
+        },
+        "values_sha256": "643e7902891cc2f9b81bc609a14c847224d1f41a9a651c4fee7f198b1305efe8",
+        "version": "4.11.0.1"
+      }
+    },
+    "f412": {
+      "shell-effective_plastic_strain": {
+        "arguments": {
+          "averaging": "none",
+          "family": "shell",
+          "layer": "mid",
+          "part_id": 20,
+          "quantity": "effective_plastic_strain",
+          "state": 102,
+          "stored_point": 1,
+          "time_units": "as_stored",
+          "units": "as_stored",
+          "view": "isometric",
+          "zoom": 1.2
+        },
+        "builtin": null,
+        "commands_sha256": "0daa6c63b26f9a76b636e7b514b8a952fe973b90e5490f237688787d045ef737",
+        "config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+        "exe_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+        "extrema": {
+          "count": 556,
+          "max": {
+            "id": 200009,
+            "state": 102,
+            "value": 0.31401699781417847
+          },
+          "min": {
+            "id": 200311,
+            "state": 102,
+            "value": 0.0
+          }
+        },
+        "gui": false,
+        "hashes": {
+          "all_csv": "804b05f10470ff6b1fc7f93355c51e7277d0fda60de4a884e214f55a217fe273",
+          "field-ready.txt": "2ba51bf4bafa98f5552bf2c6e8d8dbc1eed53bac8acd293bf9d7cd4fdf043506",
+          "fringe.png": "8104671c73530d8bd03e73e66c0daaf34fe5b431d707c877c93a62b82e7fcec7",
+          "live_csv": "4da697acf7a6f49acb7cb2f2beeb6c904b3f80b83bb261eb6787dc4ef996cdc3",
+          "native.csv": "40da6f1a91745be407e7e03d340b70e6c6f63bea9f9a5750ea84416771df0e34"
+        },
+        "image": {
+          "max": "0.314017",
+          "max_id": 200009,
+          "min": "0",
+          "min_id": 200311,
+          "quantity": "effective_plastic_strain",
+          "region_pixels": 1083861,
+          "ticks": [
+            "3.140e-01",
+            "2.826e-01",
+            "2.512e-01",
+            "2.198e-01",
+            "1.884e-01",
+            "1.570e-01",
+            "1.256e-01",
+            "9.421e-02",
+            "6.280e-02",
+            "3.140e-02",
+            "0.000e+00"
+          ],
+          "time": "5.0001",
+          "time_digits": 5
+        },
+        "job": "e49f1cacd6b74394a4a7e34ce8f7b72c",
+        "jobs": {
+          "overview": "d2a7f15732b444eeab538a33a2cca485",
+          "population": "f53bde51dabb4f91a5fac9a6b850d579",
+          "reader": "cdb1d5a2724a4a01ad6d4debdd35b84a",
+          "render": "36f58a3591df41fab5aa0bb0f0541c7d"
+        },
+        "manifest_sha256": "230bc13703c6f8ac4bf9150829dc9720bd11734495ab89a0361d44a511e7cf83",
+        "max_abs_native": 0,
+        "max_abs_table": 0.0,
+        "native_manifest_sha256": "20c7b21b4caf173fa5f3572840800c61bf65857e7fcb238e3065a1be399f11ef",
+        "native_selector": "MID",
+        "nonzero": 535,
+        "origin": "9b0884447e32078a2b9ca6ec9fec9773be445b4c",
+        "profile": "full",
+        "rows": 556,
+        "script_sha256": "4990444ec2217bff601e80cde46af0ac8313770c1fc66caefd07f98a749fa257",
+        "source_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+        "stored_point": 1,
+        "stored_points": 3,
+        "table_format": ".17g",
+        "time": 5.00006628036499,
+        "titles": {
+          "observed": "Bolted Connection Type b",
+          "quantity": "effective_plastic_strain",
+          "result_label_kind": "native",
+          "result_name": "effective plastic strain",
+          "source": "Bolted Connection Type b",
+          "status": "named"
+        },
+        "values_sha256": "39c7b5db17398629293017761699e2627dae05e9a34732be107c055c98c9af45",
+        "version": "4.12.0.1"
+      },
+      "solid-effective_plastic_strain": {
+        "arguments": {
+          "averaging": "none",
+          "family": "solid",
+          "part_id": 10,
+          "quantity": "effective_plastic_strain",
+          "state": 102,
+          "time_units": "as_stored",
+          "units": "as_stored",
+          "view": "isometric",
+          "zoom": 1.2
+        },
+        "builtin": null,
+        "commands_sha256": "84ff1f9361a09e226d198c9249e78079655dda67483019bef3f3a1f2639ec85c",
+        "config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+        "exe_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+        "extrema": {
+          "count": 784,
+          "max": {
+            "id": 100640,
+            "state": 102,
+            "value": 0.052077796310186386
+          },
+          "min": {
+            "id": 100028,
+            "state": 102,
+            "value": 0.0
+          }
+        },
+        "gui": false,
+        "hashes": {
+          "all_csv": "7755084795097b8fbc3d72e9e5d354748aaf52a9bdee9db3d7971b8855c9cf19",
+          "field-ready.txt": "e7072983535fb2963af6515afbbb24d570c3667eb5c7e8b6933e5c3301c27117",
+          "fringe.png": "511f8e9975cfb96791484577497e103ef52df3610ad886648469d911af6f90dc",
+          "live_csv": "5973923e948b2f5c7eb423c3b16b6a34e90224be48f6953e393a92a88bb5df89",
+          "native.csv": "f35fdb50541695cf249d2e90364b13d6c84a86ebdd7514bfb00af6e1ca4eb279"
+        },
+        "image": {
+          "max": "0.0520778",
+          "max_id": 100640,
+          "min": "0",
+          "min_id": 100028,
+          "quantity": "effective_plastic_strain",
+          "region_pixels": 1162289,
+          "ticks": [
+            "5.208e-02",
+            "4.687e-02",
+            "4.166e-02",
+            "3.645e-02",
+            "3.125e-02",
+            "2.604e-02",
+            "2.083e-02",
+            "1.562e-02",
+            "1.042e-02",
+            "5.208e-03",
+            "0.000e+00"
+          ],
+          "time": "5.0001",
+          "time_digits": 5
+        },
+        "job": "ecd48c0a692248488e0fc6bdcd6011d7",
+        "jobs": {
+          "overview": "b4e89ead7523403a9f4099e94bd6c46f",
+          "population": "8be31d544a2046e8a595bc2586966891",
+          "reader": "1fe5f3aba40142e6a1aad80cda1584cd",
+          "render": "4e2e80001e174b9d9412c51d5de9f843"
+        },
+        "manifest_sha256": "c7f66d3093317719d6d0236025714d1f9ba944bf859dafc4a58de2b1f014ee5d",
+        "max_abs_native": 0,
+        "max_abs_table": 0.0,
+        "native_manifest_sha256": "ddbbf32ee7bf7d63612ea5237d5f8fc0fb9e91e5b69676c09a7b1bd86fdf49e4",
+        "native_selector": "0",
+        "nonzero": 744,
+        "origin": "9b0884447e32078a2b9ca6ec9fec9773be445b4c",
+        "profile": "full",
+        "rows": 784,
+        "script_sha256": "c7ecb82f80aede57d8dfde568b03e0c32892f0478fc6ad57c145bf92ea6d3d69",
+        "source_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+        "stored_point": null,
+        "stored_points": 1,
+        "table_format": ".17g",
+        "time": 5.00006628036499,
+        "titles": {
+          "observed": "Bolted Connection Type b",
+          "quantity": "effective_plastic_strain",
+          "result_label_kind": "native",
+          "result_name": "effective plastic strain",
+          "source": "Bolted Connection Type b",
+          "status": "named"
+        },
+        "values_sha256": "643e7902891cc2f9b81bc609a14c847224d1f41a9a651c4fee7f198b1305efe8",
+        "version": "4.12.0.1"
+      }
+    },
+    "f413": {
+      "shell-effective_plastic_strain": {
+        "arguments": {
+          "averaging": "none",
+          "family": "shell",
+          "layer": "mid",
+          "part_id": 20,
+          "quantity": "effective_plastic_strain",
+          "state": 102,
+          "stored_point": 1,
+          "time_units": "as_stored",
+          "units": "as_stored",
+          "view": "isometric",
+          "zoom": 1.2
+        },
+        "builtin": null,
+        "commands_sha256": "0daa6c63b26f9a76b636e7b514b8a952fe973b90e5490f237688787d045ef737",
+        "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+        "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+        "extrema": {
+          "count": 556,
+          "max": {
+            "id": 200009,
+            "state": 102,
+            "value": 0.31401699781417847
+          },
+          "min": {
+            "id": 200311,
+            "state": 102,
+            "value": 0.0
+          }
+        },
+        "gui": false,
+        "hashes": {
+          "all_csv": "1590ee3598e91277a2d5c98d53e4216cce731d2ce224be7ece3e592effddf35c",
+          "field-ready.txt": "2ba51bf4bafa98f5552bf2c6e8d8dbc1eed53bac8acd293bf9d7cd4fdf043506",
+          "fringe.png": "93b703cfb3ae6eca096ac7df726bd46da685e4305bbdc1d8ff97b85956b80b92",
+          "live_csv": "caee67bc3c5e5f987a3d872ea830bb3977261216307f931e484344d8ea25eafb",
+          "native.csv": "40da6f1a91745be407e7e03d340b70e6c6f63bea9f9a5750ea84416771df0e34"
+        },
+        "image": {
+          "max": "0.314017",
+          "max_id": 200009,
+          "min": "0",
+          "min_id": 200311,
+          "quantity": "effective_plastic_strain",
+          "region_pixels": 1035385,
+          "ticks": [
+            "3.140e-01",
+            "2.826e-01",
+            "2.512e-01",
+            "2.198e-01",
+            "1.884e-01",
+            "1.570e-01",
+            "1.256e-01",
+            "9.421e-02",
+            "6.280e-02",
+            "3.140e-02",
+            "0.000e+00"
+          ],
+          "time": "5.00007",
+          "time_digits": 6
+        },
+        "job": "d661f96b3d044cfea71045de98eda08a",
+        "jobs": {
+          "overview": "14baccf9c31045ba8e76e287bf3caacb",
+          "population": "aef4350bd87c49989c32f579db2b53ca",
+          "reader": "a92b5164a3d943bf945d2368866703b0",
+          "render": "8bb7a07c83174e54bdd5d4f994802a6c"
+        },
+        "manifest_sha256": "fe01d155ee92c76a0055b46fc53ef0f8f888567bedc4ceebf63fa71520c99513",
+        "max_abs_native": 0,
+        "max_abs_table": 4.813613951881734e-10,
+        "native_manifest_sha256": "8b7fe1f46933082fa2acc451c0c913e85520fe8db6b408f13f36dc164ec9f99d",
+        "native_selector": "MID",
+        "nonzero": 535,
+        "origin": "9d77ff8f0070e80a7162c399969cc46dbb07ad93",
+        "profile": "compact",
+        "rows": 556,
+        "script_sha256": "4990444ec2217bff601e80cde46af0ac8313770c1fc66caefd07f98a749fa257",
+        "source_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+        "stored_point": 1,
+        "stored_points": 3,
+        "table_format": ".9g",
+        "time": 5.00006628036499,
+        "titles": {
+          "observed": "Bolted Connection Type b",
+          "quantity": "effective_plastic_strain",
+          "result_label_kind": "native",
+          "result_name": "effective plastic strain",
+          "source": "Bolted Connection Type b",
+          "status": "named"
+        },
+        "values_sha256": "39c7b5db17398629293017761699e2627dae05e9a34732be107c055c98c9af45",
+        "version": "4.13.0.1"
+      },
+      "solid-effective_plastic_strain": {
+        "arguments": {
+          "averaging": "none",
+          "family": "solid",
+          "part_id": 10,
+          "quantity": "effective_plastic_strain",
+          "state": 102,
+          "time_units": "as_stored",
+          "units": "as_stored",
+          "view": "isometric",
+          "zoom": 1.2
+        },
+        "builtin": null,
+        "commands_sha256": "84ff1f9361a09e226d198c9249e78079655dda67483019bef3f3a1f2639ec85c",
+        "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+        "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+        "extrema": {
+          "count": 784,
+          "max": {
+            "id": 100640,
+            "state": 102,
+            "value": 0.052077796310186386
+          },
+          "min": {
+            "id": 100028,
+            "state": 102,
+            "value": 0.0
+          }
+        },
+        "gui": false,
+        "hashes": {
+          "all_csv": "6c58b78e252858cc97671519846288e643a486aad2eb83a12783ef9e2e3867b5",
+          "field-ready.txt": "e7072983535fb2963af6515afbbb24d570c3667eb5c7e8b6933e5c3301c27117",
+          "fringe.png": "1a4c959835d7f6e9e9b38914b6858f4a672deb17412dcaa0aad05446a4fee422",
+          "live_csv": "40eceb69776917ebd00788a657d36e3c94ace95a818ee0ac6efda01963866689",
+          "native.csv": "f35fdb50541695cf249d2e90364b13d6c84a86ebdd7514bfb00af6e1ca4eb279"
+        },
+        "image": {
+          "max": "0.0520778",
+          "max_id": 100640,
+          "min": "0",
+          "min_id": 100028,
+          "quantity": "effective_plastic_strain",
+          "region_pixels": 1114824,
+          "ticks": [
+            "5.208e-02",
+            "4.687e-02",
+            "4.166e-02",
+            "3.645e-02",
+            "3.125e-02",
+            "2.604e-02",
+            "2.083e-02",
+            "1.562e-02",
+            "1.042e-02",
+            "5.208e-03",
+            "0.000e+00"
+          ],
+          "time": "5.00007",
+          "time_digits": 6
+        },
+        "job": "a7f6c560d9be4ff182346b3945ee59d4",
+        "jobs": {
+          "overview": "37230f9f2ebd48019eb987b617f8c43a",
+          "population": "3d1ee6f4eed54a4db339e5aedd1ac25b",
+          "reader": "b1bb06dde2f84370add5581aff3d0605",
+          "render": "2f7e02d8ce2d44b0881cbb51c69cad39"
+        },
+        "manifest_sha256": "268155d95e5e56fda6c432d229cb951cc5fc9710fcdcbb27a2a6ab42c3374322",
+        "max_abs_native": 0,
+        "max_abs_table": 4.847803061758249e-11,
+        "native_manifest_sha256": "861917c3b031ab3ff060363ab2b41e9d71f5a9928b52493e0291ea83ead7b1e1",
+        "native_selector": "0",
+        "nonzero": 744,
+        "origin": "9d77ff8f0070e80a7162c399969cc46dbb07ad93",
+        "profile": "compact",
+        "rows": 784,
+        "script_sha256": "c7ecb82f80aede57d8dfde568b03e0c32892f0478fc6ad57c145bf92ea6d3d69",
+        "source_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+        "stored_point": null,
+        "stored_points": 1,
+        "table_format": ".9g",
+        "time": 5.00006628036499,
+        "titles": {
+          "observed": "Bolted Connection Type b",
+          "quantity": "effective_plastic_strain",
+          "result_label_kind": "native",
+          "result_name": "effective plastic strain",
+          "source": "Bolted Connection Type b",
+          "status": "named"
+        },
+        "values_sha256": "643e7902891cc2f9b81bc609a14c847224d1f41a9a651c4fee7f198b1305efe8",
+        "version": "4.13.0.1"
+      }
+    },
+    "f414": {
+      "shell-effective_plastic_strain": {
+        "arguments": {
+          "averaging": "none",
+          "family": "shell",
+          "layer": "mid",
+          "part_id": 20,
+          "quantity": "effective_plastic_strain",
+          "state": 102,
+          "stored_point": 1,
+          "time_units": "as_stored",
+          "units": "as_stored",
+          "view": "isometric",
+          "zoom": 1.2
+        },
+        "builtin": null,
+        "commands_sha256": "0daa6c63b26f9a76b636e7b514b8a952fe973b90e5490f237688787d045ef737",
+        "config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+        "exe_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+        "extrema": {
+          "count": 556,
+          "max": {
+            "id": 200009,
+            "state": 102,
+            "value": 0.31401699781417847
+          },
+          "min": {
+            "id": 200311,
+            "state": 102,
+            "value": 0.0
+          }
+        },
+        "gui": true,
+        "hashes": {
+          "all_csv": "804b05f10470ff6b1fc7f93355c51e7277d0fda60de4a884e214f55a217fe273",
+          "field-ready.txt": "2ba51bf4bafa98f5552bf2c6e8d8dbc1eed53bac8acd293bf9d7cd4fdf043506",
+          "fringe.png": "8a6580b1ee6ed666e6598783d5ca36679a8d7f48cc19865a8834d9ea620bee0c",
+          "live_csv": "4da697acf7a6f49acb7cb2f2beeb6c904b3f80b83bb261eb6787dc4ef996cdc3",
+          "native.csv": "40da6f1a91745be407e7e03d340b70e6c6f63bea9f9a5750ea84416771df0e34"
+        },
+        "image": {
+          "max": "0.314017",
+          "max_id": 200009,
+          "min": "0",
+          "min_id": 200311,
+          "palette": [
+            [
+              255,
+              0,
+              0
+            ],
+            [
+              255,
+              113,
+              0
+            ],
+            [
+              255,
+              227,
+              0
+            ],
+            [
+              170,
+              255,
+              0
+            ],
+            [
+              57,
+              255,
+              0
+            ],
+            [
+              0,
+              255,
+              57
+            ],
+            [
+              0,
+              255,
+              170
+            ],
+            [
+              0,
+              227,
+              255
+            ],
+            [
+              0,
+              113,
+              255
+            ],
+            [
+              0,
+              0,
+              255
+            ]
+          ],
+          "quantity": "effective_plastic_strain",
+          "region_pixels": 83863,
+          "ticks": [
+            "3.140e-01",
+            "2.826e-01",
+            "2.512e-01",
+            "2.198e-01",
+            "1.884e-01",
+            "1.570e-01",
+            "1.256e-01",
+            "9.421e-02",
+            "6.280e-02",
+            "3.140e-02",
+            "0.000e+00"
+          ],
+          "time": "5.00007",
+          "time_digits": 6
+        },
+        "job": "f9e5da9a064d4fa0a61f42a9b66979a8",
+        "jobs": {
+          "overview": "409571b9f3474201b0287ae9c1853b47",
+          "population": "590ffeb8f40f43549b41cbfd2f5c8709",
+          "reader": "540a788d8d764f8096570937dea93cf9",
+          "render": "30b51ecef5004e049784cd5c6029310c"
+        },
+        "manifest_sha256": "d6c20d875caabe00b131f76330b633731a14b766b6de9a0ef79286652986a055",
+        "max_abs_native": 0,
+        "max_abs_table": 0.0,
+        "native_manifest_sha256": "a8cf3ca7e822035dfa49098c21e9d75cb33a8a54ed382df31096f9d71c13b014",
+        "native_selector": "MID",
+        "nonzero": 535,
+        "origin": "9b0884447e32078a2b9ca6ec9fec9773be445b4c",
+        "profile": "full",
+        "rows": 556,
+        "script_sha256": "4990444ec2217bff601e80cde46af0ac8313770c1fc66caefd07f98a749fa257",
+        "source_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+        "stored_point": 1,
+        "stored_points": 3,
+        "table_format": ".17g",
+        "time": 5.00006628036499,
+        "titles": {
+          "observed": "Bolted Connection Type b",
+          "quantity": "effective_plastic_strain",
+          "result_label_kind": "native",
+          "result_name": "effective plastic strain",
+          "source": "Bolted Connection Type b",
+          "status": "named"
+        },
+        "values_sha256": "39c7b5db17398629293017761699e2627dae05e9a34732be107c055c98c9af45",
+        "version": "4.14.0.1"
+      },
+      "solid-effective_plastic_strain": {
+        "arguments": {
+          "averaging": "none",
+          "family": "solid",
+          "part_id": 10,
+          "quantity": "effective_plastic_strain",
+          "state": 102,
+          "time_units": "as_stored",
+          "units": "as_stored",
+          "view": "isometric",
+          "zoom": 1.2
+        },
+        "builtin": 7,
+        "commands_sha256": "2eb6e0638114dd74d9ada0f223729fede8210677f80fe6985fad5e982e98aa51",
+        "config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+        "exe_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+        "extrema": {
+          "count": 784,
+          "max": {
+            "id": 100640,
+            "state": 102,
+            "value": 0.052077796310186386
+          },
+          "min": {
+            "id": 100028,
+            "state": 102,
+            "value": 0.0
+          }
+        },
+        "gui": true,
+        "hashes": {
+          "all_csv": "7755084795097b8fbc3d72e9e5d354748aaf52a9bdee9db3d7971b8855c9cf19",
+          "field-ready.txt": "e7072983535fb2963af6515afbbb24d570c3667eb5c7e8b6933e5c3301c27117",
+          "fringe.png": "a80f5b73e32a7220ce15fc258b742d14e29b90c25a32f8727e83bc3daca75af5",
+          "live_csv": "5973923e948b2f5c7eb423c3b16b6a34e90224be48f6953e393a92a88bb5df89",
+          "native.csv": "f35fdb50541695cf249d2e90364b13d6c84a86ebdd7514bfb00af6e1ca4eb279"
+        },
+        "image": {
+          "max": "0.0520778",
+          "max_id": 100640,
+          "min": "0",
+          "min_id": 100028,
+          "palette": [
+            [
+              255,
+              0,
+              0
+            ],
+            [
+              255,
+              113,
+              0
+            ],
+            [
+              255,
+              227,
+              0
+            ],
+            [
+              170,
+              255,
+              0
+            ],
+            [
+              57,
+              255,
+              0
+            ],
+            [
+              0,
+              255,
+              57
+            ],
+            [
+              0,
+              255,
+              170
+            ],
+            [
+              0,
+              227,
+              255
+            ],
+            [
+              0,
+              113,
+              255
+            ],
+            [
+              0,
+              0,
+              255
+            ]
+          ],
+          "quantity": "effective_plastic_strain",
+          "reference_surface_label": "reference shell surface",
+          "region_pixels": 91330,
+          "ticks": [
+            "5.208e-02",
+            "4.687e-02",
+            "4.166e-02",
+            "3.645e-02",
+            "3.125e-02",
+            "2.604e-02",
+            "2.083e-02",
+            "1.562e-02",
+            "1.042e-02",
+            "5.208e-03",
+            "0.000e+00"
+          ],
+          "time": "5.00007",
+          "time_digits": 6
+        },
+        "job": "a972813eceba45528ada1c65964f4ea7",
+        "jobs": {
+          "overview": "799567540ec94ae0baa96b2b5ceb4220",
+          "population": "a65c32b8b0a84c84b758e750d0e3b6cf",
+          "reader": "5261a92b600d45739e261670ca9f9eae",
+          "render": "81376b49678e4de78630ce25f467ae0a"
+        },
+        "manifest_sha256": "ac523ae1a91fa9a1d1d2ec1cda1e98ff47258349b0aab48e0056518bcb5c329a",
+        "max_abs_native": 0,
+        "max_abs_table": 0.0,
+        "native_manifest_sha256": "084acfb7ac7eadb6b499ed6349af99cd4790e299afc7a843ab345fe561a2f280",
+        "native_selector": "0",
+        "nonzero": 744,
+        "origin": "3a93695b9f555e932be12f6c6b3823470ad19f55",
+        "profile": "full",
+        "rows": 784,
+        "script_sha256": "a1316f45b0735f473f6cb43d043984718a1718ef3a491d9ef4255f9f5d37cd5d",
+        "source_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+        "stored_point": null,
+        "stored_points": 1,
+        "table_format": ".17g",
+        "time": 5.00006628036499,
+        "titles": {
+          "observed": "Bolted Connection Type b",
+          "quantity": "effective_plastic_strain",
+          "result_label_kind": "native",
+          "result_name": "Effective Plastic Strain",
+          "source": "Bolted Connection Type b",
+          "status": "named"
+        },
+        "values_sha256": "643e7902891cc2f9b81bc609a14c847224d1f41a9a651c4fee7f198b1305efe8",
+        "version": "4.14.0.1"
+      }
+    }
+  },
+  "snapshot": "fdec05de88abedde71325f2090992f614ac7f8f83a460cd6718af71996f52ab4",
+  "source_files": {
+    "docs/decisions/evidence/q02-fringe-display/titles.json": "9621420f11c7f3904f06bf58d91b5bc068693e5a9ce4cd15a0c45e84a186fbd7",
+    "docs/decisions/evidence/q02-shell-layer/verified-d14.json": "6559c40ea44a32c78c23e31b553c527973940f6f8045b16eda8006980962eeb3",
+    "docs/decisions/evidence/q02-variable-matrix/observations.json": "58e518b53f24bbd280e182ded3ef13123da45f1d6e8381c2c5aa9479fdfe88d8",
+    "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+    "src/ls_prepost_mcp/compact_server.py": "2c633280ca209a7e3621b80c09acb0640bc72ad33df30d82becac8330c5e640c",
+    "src/ls_prepost_mcp/core/contracts.py": "2132feb271dc1b536fa3b1e645dc5e1172f6366359bd057b1fe28b74d36762ca",
+    "src/ls_prepost_mcp/domain/results/export.py": "018ecc52e5cd6f496b6a470d7861723e2d298e4786ef57d7a447bb7838c8d7ed",
+    "src/ls_prepost_mcp/domain/results/family.py": "f6c432c1d39e3e146c0195f34a6a9207b4ba521cef0789a4e610494c57213d64",
+    "src/ls_prepost_mcp/domain/results/invariants.py": "b942172b9af1ff9cb70f9c21a0e029302d7342f0d28292cc6db23bbdc7fb7c31",
+    "src/ls_prepost_mcp/domain/results/lasso_backend.py": "bd887ee0dff227d2c7c436a87d941b4b4310b7b14a6a7f12354e9c03d946a344",
+    "src/ls_prepost_mcp/domain/results/physical.py": "96974b598d8693f3a6cd1cbf64b519c73dce10cb25e04955b02e2b55d17cad85",
+    "src/ls_prepost_mcp/engine/batch.py": "aa3f528a8559c258a80ce4029e9c9066779e973bf846a786c8c8293a648d75df",
+    "src/ls_prepost_mcp/engine/environment.py": "f87140ba36302e52f6aff1f60f009a9f5f0a20f4e483c26e2af07773d0584611",
+    "src/ls_prepost_mcp/engine/jobs.py": "dde118008f398955789c34573ba97123d278d6e6937095c111dd123e52643725",
+    "src/ls_prepost_mcp/field_contracts.py": "d5dc2ce3c5bc6d2a08d1131c7b5ee8d0979eaccff9eb6edbfe4cd7de8e3dca54",
+    "src/ls_prepost_mcp/field_metrics_tools.py": "6e410563be6df06324366e741c882ace093527d1164fab1c97211dc1fc16891e",
+    "src/ls_prepost_mcp/field_publication.py": "55efa7ed3864b19c9a67ebc670d99d10a6295e86f37e8b1f44d28b98ad1c17de",
+    "src/ls_prepost_mcp/fringe_dense_control.py": "111ae40164f3379440d9a533bc5058b51baa67b7bbf620f960ad52538b808d87",
+    "src/ls_prepost_mcp/fringe_dense_projection.py": "2c1670d9098f31cc161bcd7973f6eca89e3b349e4c1314c4f6186016587c86da",
+    "src/ls_prepost_mcp/fringe_dense_window.py": "14379d55a4f15e99bb6fc0dc63f1303b29bd1b6a083c561f7259e9a17a431ee3",
+    "src/ls_prepost_mcp/fringe_diagnostics.py": "87f37c608886ec34dbbcd608fc5279bbe396be8016f615cb4c19f633afd5eb1c",
+    "src/ls_prepost_mcp/fringe_image.py": "8207c4e8c7a324bc40a29182a24de49b100da54a179d7d94dee671288c0425a6",
+    "src/ls_prepost_mcp/fringe_node_precision.py": "8d03a888fecb9356202c49362c1985e92202293c862703401e669681853ed967",
+    "src/ls_prepost_mcp/fringe_nodes.py": "a4ec783e4903cd38ea5dae9590687a3e26a92fa502336aa6ed68c30194f8c402",
+    "src/ls_prepost_mcp/fringe_presentation.py": "a647f43b0489254059a8671c740ef55572f90f7aaaf7334f0f28b66385fdccbb",
+    "src/ls_prepost_mcp/fringe_render.py": "8e14be532cf10eed1d8122a4530b58206f1c47fccbde3a5ba162a15ec451592a",
+    "src/ls_prepost_mcp/fringe_sampling.py": "ca6177344417cbe320876d04861dacf247ad04c8deb51632eb27aeeae8f96e36",
+    "src/ls_prepost_mcp/fringe_shell.py": "de7add8e113afb8d2a948a52c6c26c4884edcb7b599113bd073476697c9aa955",
+    "src/ls_prepost_mcp/fringe_thickness.py": "543e747b81074d1f2747c631f44983959a409cef4c1ae5f4fe53dfa0e34495a8",
+    "src/ls_prepost_mcp/fringe_tools.py": "d2e3b5c624fbedbd2b99db71c2e9bd9d7dbf92595002a4d6b4ac575835cf55df",
+    "src/ls_prepost_mcp/fringe_validation.py": "fc2a6948f12d59c6320ad35fe31933f3c5d587e35765560b28777ac9a56eaa5b",
+    "src/ls_prepost_mcp/fringe_window_image.py": "b8aa439010db18bf8dd72cf1af0eadbdd1097d05dd9f031ab0de55018b7e1fc8",
+    "src/ls_prepost_mcp/fringe_window_shell.py": "63ee4bf33eedffb3ea84ef5400086f5f3c1a378df593dc3b1de8a294dbd9e986",
+    "src/ls_prepost_mcp/fringe_window_title.py": "5a2f2ec914bd4ec92a8187af3804914644f7c1710141ac7c272c751679949c12",
+    "src/ls_prepost_mcp/gui_fringe.py": "0b922581b2b5195b5ce8b078c724808d4c1f262f16fae2663db77c64e2b86708",
+    "src/ls_prepost_mcp/history_tools.py": "c4b860ce219ccb104e5559c8373a7a4462c94635b384047205b244fd87f58465",
+    "src/ls_prepost_mcp/native/commands.py": "75e680294fd880c6898fd3aba8ec8d8351d9fc74625430e311ac2b8c733d1fcf",
+    "src/ls_prepost_mcp/native/fringe_layouts.py": "577a0ff494c799ea21586624b4d5c4de36b9a8a0767412f075febb65ea2824fa",
+    "src/ls_prepost_mcp/native/versions.py": "016078254d3910a788c51636f68e323019acffe8ea3140f4dbba358e18ff9284",
+    "src/ls_prepost_mcp/native_field_table.py": "a682a259e2000b1fa1ad37f615423e94a9abd71caaa0ddaefa7608dc1aa6afea",
+    "src/ls_prepost_mcp/native_numbers.py": "6a8984a9b9755c3b7e65808fa01466d77102972845fe5f6cbae988caa2522873",
+    "src/ls_prepost_mcp/native_results.py": "902241b7f15d95806bb368a5c6670853baba3f2a6c0c47f46a7b606d0f8fc3f6",
+    "src/ls_prepost_mcp/post_tools.py": "a6bb9f1b4deb9af78707563221d6f3c59a28fc381ff1a14daae649d20a252ff5",
+    "src/ls_prepost_mcp/programs.py": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f",
+    "src/ls_prepost_mcp/result_overview.py": "b772d0a05d3d48014c2904f1cb821b3d6b13088c27e5d1e53410c17d65a25332",
+    "src/ls_prepost_mcp/result_validity.py": "e8cecf6306d8342a65fd7fb99b9fee70ca274f46a5ec2fab933ab0073bb6ca95",
+    "src/ls_prepost_mcp/server.py": "71b954884d081c281fb98918f8a2adc58fc9a03683847bfda621fbf0012cd640",
+    "src/ls_prepost_mcp/service.py": "f87a8d8ab09ba47b98afa8c16df8945a98672d251c54b60faa74fe91c62352ab",
+    "src/ls_prepost_mcp/tensor_field.py": "30d96b92c500d9dba9112f79ea30ac34a0056dd040b5cfa35d2a6954ea3a6008",
+    "tools/native_regression.py": "077c9b7e56daaa028312f1b02fc280c1e724ac5d93e8451a91eb0789716053f1"
+  },
+  "tree": "3f48cc47c9367d872ed52339994d05f6c5ecebdf"
+}
