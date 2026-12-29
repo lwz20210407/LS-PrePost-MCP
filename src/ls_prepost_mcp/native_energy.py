@@ -2,7 +2,6 @@
 
 import csv
 import hashlib
-import math
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -12,6 +11,7 @@ from . import native_energy_scl as scl
 from .domain.results import energy, mpp_shards
 from .jobs import fingerprint
 from .native.versions import require_capability
+from .native_numbers import parse_native_number
 from .native_results import finish_native
 
 RTOL = 2e-5
@@ -138,9 +138,10 @@ def compare(path, plan):
                 raise ValueError(
                     f"{name} {key} for {uid} has duplicate, missing or out-of-order native states"
                 )
-            time, value = float(raw_time), float(raw_value)
-            if not math.isfinite(time) or not math.isfinite(value):
-                raise ValueError("Nonfinite native energy sample")
+            try:
+                time, value = parse_native_number(raw_time), parse_native_number(raw_value)
+            except ValueError as exc:
+                raise ValueError(f"{name} {key} for {uid} at state {state}: {exc}") from exc
             t = float(spec.times[i])
             delta = abs(time - t)
             if delta > TIME_RTOL * abs(t) or (i and time <= stats["last_time"]):

@@ -315,6 +315,39 @@ def test_new_channels_reject_a_different_value_before_any_export(source, compone
     failure(check(source), f"{component} for 0 native value differs")
 
 
+@pytest.mark.parametrize(
+    "branch, column, channel, token",
+    [
+        ("glstat", 5, "kinetic_energy", "1e-999"),
+        ("glstat", 4, "kinetic_energy", "-1e-999"),
+        ("glstat", 5, "internal_energy", "1_0e-1"),
+        ("glstat", 5, "internal_energy", "\uff11"),
+        ("glstat", 5, "kinetic_energy", "0_0"),
+        ("matsum", 4, "kinetic_energy", "1e-999"),
+        ("matsum", 5, "kinetic_energy", "1e-999"),
+    ],
+)
+def test_native_energy_does_not_publish_malformed_numbers(source, branch, column, channel, token):
+    def corrupt(directory, rows):
+        selected = next(r for r in rows if r[0] == branch and r[2] == channel and r[3] == 1)
+        selected[column] = token
+
+    source.mutate = corrupt
+    result = check(source, include_parts=True)
+    failure(result, "native numeric token")
+    assert f"{branch} {channel}" in result["error"]["message"] and "state 1" in result["error"]["message"]
+
+
+@pytest.mark.parametrize("zero", ["0.0E-999", "-0.0e+999"])
+def test_native_energy_keeps_written_zero_with_large_exponent(source, zero):
+    def replace_zero(directory, rows):
+        selected = next(r for r in rows if r[0] == "glstat" and r[2] == "kinetic_energy" and r[3] == 1)
+        selected[4] = selected[5] = zero
+
+    source.mutate = replace_zero
+    assert check(source)["status"] == "succeeded"
+
+
 def test_glstat_deletion_terms_do_not_create_a_fictitious_matsum_column(source):
     for pid, part in source.parts.items():
         part["eroded_hourglass_energy"] = [pid, pid, pid]
