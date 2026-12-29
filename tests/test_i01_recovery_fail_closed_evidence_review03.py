@@ -7,7 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from tests.version_policy_evidence import assert_version_extension
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service, service_before_notice
+from tests.version_policy_evidence import assert_version_extension, before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence/i01-recovery-fail-closed-review03"
@@ -155,6 +156,9 @@ def test_current_product_and_actual_run_tests_bind_git_and_portable_lf_sources(f
 
     def live_identity(item):
         if folder == SERVICE:
+            if item["path"] == SERVICE_NAME:
+                check_nonexport_service(ROOT / item["path"], item["sha256_lf"])
+                return False
             return True
         if folder in (SESSION, READY, POLICY) and item["path"] == "src/ls_prepost_mcp/service.py":
             assert item["sha256_lf"] == "28666dc3e52db0a12b3bc72e27eabd1a0300614863149292aaf7160e4487bc6b"
@@ -169,7 +173,7 @@ def test_current_product_and_actual_run_tests_bind_git_and_portable_lf_sources(f
         if folder in (SESSION, READY) and item["path"] == "src/ls_prepost_mcp/native/versions.py":
             assert_version_extension(ROOT / item["path"], item["sha256_lf"])
         if live_identity(item):
-            assert digest((ROOT / item["path"]).read_bytes()) == item["sha256_lf"], item["path"]
+            assert digest(before_binout_policy(ROOT / item["path"])) == item["sha256_lf"], item["path"]
         assert re.fullmatch(r"[a-f0-9]{64}", item["sha256_raw"]) and item["bytes"] > 0
     shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, capture_output=True, text=True)
     if shallow.returncode or shallow.stdout.strip() == "true":
@@ -177,9 +181,18 @@ def test_current_product_and_actual_run_tests_bind_git_and_portable_lf_sources(f
     for item in rows:
         recorded = subprocess.check_output(["git", "rev-parse", head + ":" + item["path"]], cwd=ROOT, text=True).strip()
         assert recorded == item["git_blob_id"], item["path"]
+        if folder == SERVICE and item["path"] == SERVICE_NAME:
+            original = subprocess.check_output(["git", "cat-file", "blob", recorded], cwd=ROOT)
+            assert original == service_before_notice(ROOT / item["path"])
         if live_identity(item):
-            current_blob = subprocess.check_output(["git", "hash-object", item["path"]], cwd=ROOT, text=True).strip()
-            assert recorded == current_blob, item["path"]
+            if item["path"] == "src/ls_prepost_mcp/native/versions.py":
+                expected = subprocess.check_output(["git", "cat-file", "blob", recorded], cwd=ROOT)
+                assert expected == before_binout_policy(ROOT / item["path"])
+            else:
+                current_blob = subprocess.check_output(
+                    ["git", "hash-object", item["path"]], cwd=ROOT, text=True,
+                ).strip()
+                assert recorded == current_blob, item["path"]
         blob = subprocess.check_output(["git", "cat-file", "blob", recorded], cwd=ROOT)
         assert digest(blob) == item["sha256_lf"]
 

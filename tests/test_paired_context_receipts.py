@@ -6,6 +6,7 @@ import math
 import re
 from pathlib import Path
 
+from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
 from tests.history_columns_evidence import HISTORY, check_history_source
 from tests.quality_source_evidence import check_after_d75
 from tests.shell_segment_evidence import DISPATCH, before_shell_segments
@@ -229,6 +230,8 @@ def test_context_replay_source_and_prior_counterexamples():
             check_history_source(filename, sha)
         elif filename.endswith("/model/operations.py"):
             check_after_d75(filename, sha)
+        elif filename == SERVICE_NAME:
+            check_nonexport_service(ROOT / filename, sha)
         else:
             assert digest(ROOT / filename) == sha, filename
     ids = set()
@@ -291,6 +294,8 @@ def test_context_replay_source_and_prior_counterexamples():
     for filename, sha in replay["modules"].items():
         if filename == DISPATCH:
             assert hashlib.sha256(before_shell_segments(filename)).hexdigest() == sha
+        elif filename == SERVICE_NAME:
+            check_nonexport_service(ROOT / filename, sha)
         else:
             assert digest(ROOT / filename) == sha, filename
     _compare_replay(endpoints, replay, ids)

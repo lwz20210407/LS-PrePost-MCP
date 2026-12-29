@@ -1,0 +1,110 @@
+{
+  "audit": "fd0ec54bdfb54fc231716b37484f03f5b2e0e981d0f28956a74d2622b73448a2",
+  "branches": {
+    "feature/mask-points-test-doc": "21264b65ab50c7fb23b7400b412ac58ca73ac053",
+    "feature/remove-ghost-test-doc": "5130bb1c4155a52676d68baa629206a493f2da3d",
+    "main": "8e89e01394267a2b18dc314cc3b01461c5735839"
+  },
+  "corpus": "mpp_binout",
+  "duplicate_d3plot": {
+    "files": 103,
+    "path": "Examples/Models/Bolt_B_Explicit",
+    "tree": "258d7290ae4490e1593a50031a15398b5b3cd500"
+  },
+  "inputs": {
+    "archive": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/Bolt_B_Explicit.zip",
+    "files": [
+      "Bolt_B_Explicit/bolted_connection_b.k",
+      "Bolt_B_Explicit/control_explicit.k",
+      "Bolt_B_Explicit/includes.k",
+      "Bolt_B_Explicit/mainboltbexpl.k"
+    ],
+    "page": "https://lsdyna.synopsys.com/explicit-bolt-type-b/",
+    "sha256": "859b902b6115fad80bc5139ea922f2817d6c6e39eef9b5dd299c14e36eae0015",
+    "size": 44352
+  },
+  "main": {
+    "files": 131,
+    "path": "test/Format Validation Test/lsdyna/Bolt_B_Explicit",
+    "tree": "746f8f9645e50f113baef8a8898fc210a6cdafee"
+  },
+  "observed_run": {
+    "mode": "MPP",
+    "precision": "I4R4",
+    "processes": 8,
+    "version": "R12.1-190-gadfcdf9018"
+  },
+  "smp_reference": null,
+  "source_files": {
+    "binout0000": {
+      "blob": "861e72e25a889b73c88b6a9ded1d75cee4a5b875",
+      "sha256": "e2d26faa3c290ae805769528851fbeea4c716509c573542a7c9f885e800b35aa",
+      "size": 9532854
+    },
+    "binout0004": {
+      "blob": "3e1f4367119a8f11e6068cd2709a609c495bbd6a",
+      "sha256": "8baa24f507fbb3318c1e928d3630a59c6ae12f964cb0a411d3f7160dd17a8b84",
+      "size": 1611187
+    },
+    "binout0005": {
+      "blob": "243295e830e78059400e597959efed47b3205148",
+      "sha256": "8d7190648a73f63e20f47be2fb98c682f72d7d1782e2e6365b96891e4907a7ee",
+      "size": 1664803
+    },
+    "binout0007": {
+      "blob": "513a8ff70179cce4c1e1a1e6fdd74cf1f086040d",
+      "sha256": "40cd3deefc6629611dbb5979adc53cdf91c277df0445a71e6875ebcdc798b2c2",
+      "size": 1574532
+    },
+    "bolted_connection_b.k": {
+      "blob": "c25253f960a0305dbd79c1419c9f875c2f47c762",
+      "sha256": "bf4a1d170c679d151964725e5e9433b225dc65b40bd74cb13d54b521bb0a5359",
+      "size": 288779
+    },
+    "control_explicit.k": {
+      "blob": "84905b68ecb56d83f6b0d14e662c380ac2601545",
+      "sha256": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+      "size": 8077
+    },
+    "d3hsp": {
+      "blob": "5b99ae3bc3fcc89c31a5136bc3ffdf5d518df142",
+      "lines": {
+        "mode": 69,
+        "precision": 80,
+        "processors": 5385,
+        "termination": 5409,
+        "version": 66
+      },
+      "sha256": "f6103ecd1a45c34e112838fa1c9788e6128971bef3baff0dd5da840e12b9b937",
+      "size": 245460
+    },
+    "glstat": {
+      "blob": "b061b27169d240c10cc984db24edc804590f7ff1",
+      "sha256": "b1b95bbab0fc1b5e67c66f08584c1c1e7289787d7d32eddca0db1d74367a9cff",
+      "size": 973146
+    },
+    "includes.k": {
+      "blob": "269ce0c82a3fea44b7001931d2e278642d7aea2c",
+      "sha256": "d768a210f0dae2182eb4fe0ff58df9ff45d8f87a14ac23ad5bb52634cb958de8",
+      "size": 73
+    },
+    "mainboltbexpl.k": {
+      "blob": "a4df6032253bcd53f5843d57a0a65d2146713044",
+      "sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+      "size": 4458
+    },
+    "mes0000": {
+      "blob": "028ac36858bd78025557b6ad660117c81d20df63",
+      "lines": {
+        "mode": 69,
+        "precision": 80,
+        "processors": 698,
+        "termination": 722,
+        "version": 66
+      },
+      "sha256": "83182ec5147e6b9493175b677256178726aca41caa773ace532c3aa70b5da226",
+      "size": 41510
+    }
+  },
+  "upstream": "9AE52/editOpeniGame"
+}

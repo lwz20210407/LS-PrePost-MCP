@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.export_notice_evidence import SERVICE_PATH, service_before_notice
+
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "docs/decisions/evidence/a08-discovery-host"
 PREVIOUS = HERE.parent / "a08-legacy-routes/observations.json"
@@ -37,6 +39,8 @@ def sha(data):
 
 
 def lf(path):
+    if path == SERVICE_PATH:
+        return service_before_notice(path)
     return path.read_bytes().replace(b"\r\n", b"\n")
 
 
