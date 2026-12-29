@@ -14,6 +14,7 @@ import pytest
 from examples.workflows import material_bindings
 from ls_prepost_mcp import model_recipes
 from ls_prepost_mcp.domain.model import operations
+from tests.material_contract_history import contact_contracts, contact_source
 from tests.version_policy_evidence import assert_version_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,7 +94,7 @@ def proof(task, revision="original"):
         assert source["count"] == 1295 and source["dirty"] is False
         assert len(source["sources_lf"]) == (6 if task == "p02" else 13)
         assert len(source["routing_lf"]) == 12 and set(source["routing_lf"]).isdisjoint(source["sources_lf"])
-        assert all(digest(ROOT / path) == expected for path, expected in source["routing_lf"].items())
+        assert all(contact_source(path) == expected for path, expected in source["routing_lf"].items())
         assert data["superseded_sha256_lf"] == MEASURED[task][1]
         assert data["keyword_review_sha256_lf"] == digest(CONTACT_REVIEW) == (
             "716890fe3f57a3104050f535f7eae09f81e3269221732a8a6626c92f56ea139a"
@@ -113,7 +114,7 @@ def proof(task, revision="original"):
         assert len(source["sources_lf"]) == (6 if task == "p02" else 13)
         assert len(source["routing_lf"]) == 12 and set(source["routing_lf"]).isdisjoint(source["sources_lf"])
         for file, expected in source["routing_lf"].items():
-            assert expected == (PERSISTED[file] if file in PERSISTED else digest(ROOT / file)), file
+            assert expected == (PERSISTED[file] if file in PERSISTED else contact_source(file)), file
         assert data["superseded_sha256_lf"] == (PROOFS[task][1] if task == "p02" else RENEWED[1])
         assert data["keyword_review_sha256_lf"] == digest(HOST_REVIEW) == (
             "5705d65e549438fb166a8d000e326c80a3d96161da6bfa6b50cce919d18c84fa"
@@ -137,7 +138,7 @@ def proof(task, revision="original"):
             elif file in PAST_DISPATCH:
                 assert expected == PAST_DISPATCH[file]
             else:
-                assert digest(ROOT / file) == expected, file
+                assert contact_source(file) == expected, file
     else:
         assert source["head"] == "b946e7b515ffe656b47f4b25f36d8f148b241640"
         assert source["tree"] == "f3fdeb79e4812d94d75025cc13fa8c25a0e22401"
@@ -154,7 +155,7 @@ def proof(task, revision="original"):
             assert expected == (PRIOR_VALIDATOR if revision == "discovery" else
                                 "4334cbd6e362236ce4b8becb476a8e67b356e2885ccd8de8f09514e9f5a46b5c")
         else:
-            assert digest(ROOT / file) == expected, file
+            assert contact_source(file) == expected, file
     assert [r["profile"] for r in data["host"]] == ["full", "compact"]
     assert [r["version"] for r in data["runs"]] == ["4.13.0.1", "4.14.0.1", "4.10.0.1", "4.11.0.1", "4.12.0.1"]
     earlier = {r["version"]: r for r in old["runs"]}
@@ -223,12 +224,12 @@ def test_parameter_and_expression_use_the_definition_and_field_lines_from_bolt_a
         assert sorted(jobs) == row["jobs"]
 
 
-def test_all_nine_current_references_reproduce_the_same_materials_and_part_links():
+def test_all_nine_contact_references_reproduce_the_same_materials_and_part_links():
     old, data = proof("p03", "contact")
-    registry, types, provider, identity = model_recipes.load_registry()
+    registry, contracts, provider, identity = contact_contracts()
     assert identity["parameter_validation"]["sha256_lf"] == data["source"]["sources_lf"][VALIDATOR] == ACTIVE_VALIDATOR
     refs = [
-        model_recipes.pinned_reference(registry[name], model_recipes.parameter_schema(registry[name], types),
+        model_recipes.pinned_reference(registry[name], contracts[name],
                                        provider, identity)
         for name, _ in material_bindings.parameters("mm-t-s")
     ]
@@ -266,26 +267,26 @@ def test_consecutive_material_bindings_preserve_old_receipts_and_change_only_the
     assert [key for key in old if old[key] != new[key]] == [VALIDATOR]
     assert new[VALIDATOR] == "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
     assert current["superseded_sha256_lf"] == PROOFS["p03"][1]
-    registry, types, provider, identity = model_recipes.load_registry()
+    registry, contracts, provider, identity = contact_contracts()
     assert identity["parameter_validation"]["sha256_lf"] == ACTIVE_VALIDATOR
     _, persisted = proof("p03", "persistence")
     identity["parameter_validation"]["sha256_lf"] = persisted["source"]["sources_lf"][VALIDATOR]
     persisted_references = [
-        model_recipes.pinned_reference(registry[name], model_recipes.parameter_schema(registry[name], types),
+        model_recipes.pinned_reference(registry[name], contracts[name],
                                        provider, identity)
         for name, _ in material_bindings.parameters("mm-t-s")
     ]
     _assert_material_outputs(prior, persisted, persisted_references)
     identity["parameter_validation"]["sha256_lf"] = new[VALIDATOR]
     renewed_references = [
-        model_recipes.pinned_reference(registry[name], model_recipes.parameter_schema(registry[name], types),
+        model_recipes.pinned_reference(registry[name], contracts[name],
                                        provider, identity)
         for name, _ in material_bindings.parameters("mm-t-s")
     ]
     _assert_material_outputs(prior, current, renewed_references)
     identity["parameter_validation"]["sha256_lf"] = old[VALIDATOR]
     references = [
-        model_recipes.pinned_reference(registry[name], model_recipes.parameter_schema(registry[name], types),
+        model_recipes.pinned_reference(registry[name], contracts[name],
                                        provider, identity)
         for name, _ in material_bindings.parameters("mm-t-s")
     ]
@@ -359,7 +360,7 @@ def test_dual_profile_receipts_include_all_nine_stale_rejections(revision, prior
 
 
 @pytest.mark.parametrize("profile", ["full", "compact"])
-@pytest.mark.parametrize("revision", ["original", "discovery", "persistence"])
+@pytest.mark.parametrize("revision", ["original", "discovery", "persistence", "contact"])
 def test_both_routes_reject_the_obsolete_material_pins_before_creating_jobs(tmp_path, profile, revision):
     from ls_prepost_mcp.automation.recipes import RecipeTools
     from ls_prepost_mcp.compact_server import CompactTools

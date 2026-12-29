@@ -10,6 +10,7 @@ import pytest
 from examples.workflows import material_bindings
 from ls_prepost_mcp import model_recipes
 from ls_prepost_mcp.domain.model import operations
+from tests.material_contract_history import contact_contracts, contact_source
 
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
@@ -40,7 +41,7 @@ def capture(key):
     assert data["head"] == head and data["count"] == count and not data["native"] and not data["solver"]
     assert data["source"] == OPERATIONS
     if key == "d62":
-        assert data["current"] == sha((ROOT / OPERATIONS).read_bytes().replace(b"\r\n", b"\n"))
+        assert data["current"] == contact_source(OPERATIONS)
     else:
         assert data["current"] == "2fe097f42054cf440dc187b99d4f16f38416a6fd0f52bed7ea655f627bb9ea41"
     assert data["raw_files"] == (113 if key == "d57" else 112)
@@ -58,7 +59,7 @@ def test_all_three_material_routes_preserve_the_same_edits_and_outputs():
     previous = json.loads(original.read_bytes())
     seen = {j["job"] for g in previous["comparison"] for j in g["jobs"]}
     assert len(seen) == 26
-    material, types, provider, identity = model_recipes.load_registry()
+    material, contracts, provider, identity = contact_contracts()
     earlier = json.loads((EV / "p03-recipe-discovery-replay/evidence.json").read_bytes())
     final = capture("d59")
     reports = set()
@@ -105,7 +106,7 @@ def test_all_three_material_routes_preserve_the_same_edits_and_outputs():
                 params = dict(material_bindings.parameters("mm-t-s"))[name]
                 assert item["edits"] == model_recipes._operations(recipe, params)
                 assert item["reference"] == model_recipes.pinned_reference(
-                    recipe, model_recipes.parameter_schema(recipe, types), provider, identity
+                    recipe, contracts[recipe["id"]], provider, identity
                 )
                 assert item == dict(prior, job=uid, reference=change["current"], transition=change,
                                     normalized_packet=item["normalized_packet"])
@@ -136,7 +137,7 @@ def test_contact_fields_and_material_reference_changes_preserve_42_keyword_files
     prior, active = capture("d59"), capture("d62")
     assert active["previous"] == prior["current"]
     assert active["first_comparison"] == "0bda18ef358575eaf664144270ffa90a77ec5f1c7138d1c3de4462064fdb1248"
-    templates, types, provider, identity = model_recipes.load_registry()
+    templates, contracts, provider, identity = contact_contracts()
     parameters = dict(material_bindings.parameters("mm-t-s"))
     case = json.loads((EV / "p02-five-builds/evidence.json").read_bytes())
     seen = {item["job"] for group in prior["comparison"] for item in group["jobs"]}
@@ -165,7 +166,7 @@ def test_contact_fields_and_material_reference_changes_preserve_42_keyword_files
                 name = current["reference"].split("@")[0]
                 template = templates[name]
                 assert current["reference"] == transition["current"] == model_recipes.pinned_reference(
-                    template, model_recipes.parameter_schema(template, types), provider, identity
+                    template, contracts[name], provider, identity
                 )
                 assert current["edits"] == model_recipes._operations(template, parameters[name])
                 expected.update(reference=current["reference"], transition=transition,

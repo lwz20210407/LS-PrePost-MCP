@@ -1,0 +1,51 @@
+"""Compare every archived model contract with its matching execution revision."""
+import hashlib
+import json
+from pathlib import Path
+
+from ls_prepost_mcp import model_recipes
+
+ROOT = Path(__file__).resolve().parents[1]
+HERE = ROOT / "docs/decisions/evidence/p02-p03-material-routing"
+SOURCE = "426616d8770b2c9db0ccd2f9e13104891230b436"
+CURRENT = "bbd99685d45173795822b1aff599f5c12858c045"
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def read_route():
+    path = HERE / "d65.json"
+    assert digest(path) == "83176073bf925278c329d92406a4ea70b1835d803fe099e305401a5ad02a5dac"
+    data = json.loads(path.read_bytes())
+    assert data["head"] == CURRENT
+    assert data["snapshot"] == "aa815b9b3e6ef36ed2d0fc44779fd6686488d71b2b8cace1011f255a2a97de48"
+    return data
+
+
+def contact_source(path):
+    """Check the live source as well as the earlier contact replay's binding."""
+    data = read_route()
+    assert digest(ROOT / path) == data["sources_lf"][path], path
+    return data["prior_sources_lf"][path]
+
+
+def contact_contracts():
+    """Only MAT_024 gained schema constraints. Compare all properties before using old pins."""
+    path = HERE / "contracts-d62.json"
+    assert digest(path) == "510ea4c9e6ddb069413e811a9a946f4b7244cff79323648325c12ac644e83ff8"
+    snapshot = json.loads(path.read_bytes())
+    recipes, types, provider, active = model_recipes.load_registry()
+    assert snapshot["provider"] == provider and snapshot["head"] == SOURCE
+    assert len(snapshot["source"]) == 6 and set(snapshot["source"]) <= set(active)
+    assert len(snapshot["contracts"]) == 9
+    for name, prior in snapshot["contracts"].items():
+        schema = model_recipes.parameter_schema(recipes[name], types)
+        if name == "model:mat-024-piecewise-linear-plasticity":
+            for field in ("lcss", "lcsr"):
+                assert schema["properties"]["params"]["properties"][field].pop("minimum") == 1
+        assert prior == schema
+    for row in snapshot["source"].values():
+        assert row["sha256_lf"] == contact_source(row["locator"].removeprefix("repo://"))
+    return recipes, snapshot["contracts"], provider, snapshot["source"]
