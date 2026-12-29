@@ -8,6 +8,7 @@ from pathlib import Path
 
 from tests.history_columns_evidence import HISTORY, check_history_source
 from tests.quality_source_evidence import check_after_d75
+from tests.shell_segment_evidence import DISPATCH, before_shell_segments
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence/g04-paired-identify"
@@ -288,7 +289,10 @@ def test_context_replay_source_and_prior_counterexamples():
         HISTORY, "src/ls_prepost_mcp/domain/model/operations.py",
     }
     for filename, sha in replay["modules"].items():
-        assert digest(ROOT / filename) == sha, filename
+        if filename == DISPATCH:
+            assert hashlib.sha256(before_shell_segments(filename)).hexdigest() == sha
+        else:
+            assert digest(ROOT / filename) == sha, filename
     _compare_replay(endpoints, replay, ids)
     assert len(ids) == 552
     assert [(e["pid"], e["unrelated_card"]) for e in RECORD["counterexamples"]] == [

@@ -2,6 +2,8 @@
 import hashlib
 from pathlib import Path
 
+from tests.shell_segment_evidence import before_shell_segments
+
 ROOT = Path(__file__).resolve().parents[1]
 OPERATIONS = "src/ls_prepost_mcp/domain/model/operations.py"
 BEFORE = "26ccf7465d197412f73904f5eb0abf7844c7eab00ab8238ebeb1189fd0f7e34f"
@@ -12,6 +14,7 @@ def check_assembly_source(path, measured):
     """Reverse only the extracted mesh guard and its two call sites for the older source check."""
     raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
     if path == OPERATIONS:
+        raw = before_shell_segments(path)
         assert measured == BEFORE and hashlib.sha256(raw).hexdigest() == AFTER
         start = raw.index(b"def _require_assembly_mesh(")
         stop = raw.index(b"def _mesh_op(", start)
