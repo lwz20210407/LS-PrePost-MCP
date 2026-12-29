@@ -105,4 +105,18 @@ def _audit(capture, prior):
 def test_reopen_of_both_edited_bolt_trees_matches_the_four_files_and_the_edit_manifest():
     capture, prior = _load("69r", "c3b8c26672ebd4e7adb66667dddffed38d3cebc15f8bac17a7b6e90573827557")
     assert capture["head"] == "b4574709761d16d133ba3e86a6c622023f97fef5"
-    _audit(capture, prior)
+    original = _audit(capture, prior)
+    latest, rows = _load("74", "9364cfceaad2684afa86fe875b0a5f948033623d81f850a51b0974aa2d87f88c")
+    assert latest["head"] == "5e3412a86e86a682b83b30334c798104d2e32ad5"
+    assert latest["snapshot"] == "d052d1b8054efedda0d7fae17d925ae77aa2d01fc28a3ccb81575c962405ae82"
+    assert original.isdisjoint(_audit(latest, rows))
+    previous, current = capture["modules_lf"], latest["modules_lf"]
+    assert previous.keys() == current.keys()
+    assert {p for p in previous if previous[p] != current[p]} == {"src/ls_prepost_mcp/model_target_tools.py"}
+    for name, token in current.items():
+        assert _sha(ROOT / name) == token, name
+    for first, second in zip(capture["runs"], latest["runs"], strict=True):
+        for key in ("build", "profile", "source"):
+            assert first[key] == second[key]
+        for left, right in zip(first["saves"], second["saves"], strict=True):
+            assert left["saved_sha256"] == right["saved_sha256"]
