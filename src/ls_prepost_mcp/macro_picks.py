@@ -5,7 +5,7 @@ import json
 import re
 
 from .core.contracts import JobResult, Selector
-from .native_macros import NAME
+from .native_macros import NAME, REFERENCE, syntax_error
 
 
 def check_model(service, path, model, *, staged=False):
@@ -124,8 +124,27 @@ def _recheck_keyword(deck, selectors, picks, receipts):
             raise ValueError("Macro pick keyword geometry or ownership changed: " + name)
 
 
-def verify_domains(binding, macro):
+def verify_domains(binding, macro, code):
     domains = {"node": "node", "shell": "element", "solid": "element", "part": "part"}
     for name, pick in binding["picks"].items():
         if macro["pick_domains"].get(name) != domains[pick["entity_type"]]:
             raise ValueError("Macro pick must match its declared (n/e/p) domain: " + name)
+
+    # The (e) suffix denotes any supported element. A typed genselect command
+    # also fixes the source family. Its target may differ (e.g. shell add part).
+    # compile_macro has checked line breaks and selected exactly one block.
+    first, last = macro["first_line"], macro["last_line"]
+    for number, line in enumerate(code.splitlines()[first:last - 1], first + 1):
+        words = line.split(None, 4)
+        if len(words) != 5 or words[0].lower() != "genselect" or words[2].lower() not in {"add", "delete", "remove"}:
+            continue
+        source = words[3].lower()
+        if source not in {"node", "part", "shell", "solid", "beam", "tshell"}:
+            continue
+        for reference in REFERENCE.finditer(words[4]):
+            name = reference[1] or reference[2]
+            pick = binding["picks"].get(name)
+            if pick is not None and pick["entity_type"] != source:
+                raise syntax_error(
+                    number, f"genselect requires {source}, but macro pick {name} identifies {pick['entity_type']}"
+                )
