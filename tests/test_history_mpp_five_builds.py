@@ -9,6 +9,7 @@ from pathlib import Path
 
 from tests.history_columns_evidence import PRIOR, check_history_source
 from tests.history_host_evidence import READER, check_host
+from tests.nonfield_reader_evidence import BINOUT, assert_binout_source
 from tests.server_policy_evidence import assert_server_extension
 from tests.version_policy_evidence import assert_version_extension
 
@@ -45,6 +46,8 @@ def test_five_build_histories_match_each_prior_curve_with_new_processes():
             }:
                 if name in PRIOR:
                     check_history_source(name, signature)
+                elif name == BINOUT:
+                    assert_binout_source(ROOT / name, signature)
                 else:
                     assert digest(ROOT / name) == signature
     assert len(record["runs"]) == 5
@@ -176,6 +179,8 @@ def test_single_volume_and_sharded_histories_reconcile_each_owner_and_all_raw_sa
             assert digest(ROOT / name) == current_reader
         elif name in PRIOR:
             check_history_source(name, expected)
+        elif name == BINOUT:
+            assert_binout_source(ROOT / name, expected)
         else:
             assert digest(ROOT / name) == expected
     previous_ids = set()

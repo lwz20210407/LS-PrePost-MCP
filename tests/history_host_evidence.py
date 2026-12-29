@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 from tests.history_columns_evidence import PRIOR, check_history_source
+from tests.nonfield_reader_evidence import BINOUT, assert_binout_source
 
 ROOT = Path(__file__).resolve().parents[1]
 READER = "src/ls_prepost_mcp/domain/results/lasso_backend.py"
@@ -36,6 +37,8 @@ def check_host(folder, checksum):
     for path, expected in pins.items():
         if path in PRIOR:
             check_history_source(path, expected)
+        elif path == BINOUT:
+            assert_binout_source(ROOT / path, expected)
         else:
             assert digest(ROOT / path) == expected
     # Preserve the native reader identity. Only the field section may differ in this revision.
