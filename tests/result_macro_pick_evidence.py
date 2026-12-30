@@ -3,6 +3,8 @@
 import hashlib
 from pathlib import Path
 
+from tests.mixed_pick_evidence import before_mixed_picks
+
 ROOT = Path(__file__).resolve().parents[1]
 RESULT_PICKS = "src/ls_prepost_mcp/result_macro_picks.py"
 ORIGINAL = "9abc7ac1fde7686f848756196116f8c7c1e74ecfa6b60313b12ab53c4c851e35"
@@ -21,5 +23,5 @@ def check_result_macro_source(path, measured):
     assert path == RESULT_PICKS and measured == ORIGINAL, path
     assert REPLAY[path] != ORIGINAL
     for name, token in REPLAY.items():
-        raw = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
+        raw = before_mixed_picks(ROOT / name)
         assert hashlib.sha256(raw).hexdigest() == token, name

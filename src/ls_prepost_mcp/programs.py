@@ -203,7 +203,7 @@ class ProgramTools:
             rendered, bound_macro, native_macro = compile_macro(
                 code, params, macro_name, bound_picks=macro_pick_jobs or ())
             if binding:
-                verify_domains(binding, native_macro)
+                verify_domains(binding, native_macro, code)
                 target = ("reference d3plot geometry only. Missing keyword links remain unverified"
                           if binding["model"].get("source_kind") == "d3plot" else "the input keyword")
                 native_macro["scope"] = (f"Only query-bound IDs were checked against {target}. "

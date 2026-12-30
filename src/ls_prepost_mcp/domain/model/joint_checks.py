@@ -7,8 +7,9 @@ be read makes the ownership it would have defined unverified; it never turns int
 
 Joint rules (R17 Vol I *CONSTRAINED_JOINT and Figures 10-16 to 10-24): odd nodes on rigid body A,
 even nodes on rigid body B; node pairs (1,2), (3,4), (5,6) coincide initially (universal: 1-3 and
-2-4 perpendicular instead of 3 = 4). The solver warns beyond 1e-4 x |N1N3|; here that is a warning
-and 1e-2 x |N1N3| an error (the joint would snap the bodies together at the first step).
+2-4 perpendicular instead of 3 = 4). A translational motor uses N2-N3 for direction and N3
+may belong to either rigid body (Figure 10-23). Warn at 1e-4 times the axis length and
+report an error at 1e-2 times that length.
 """
 from __future__ import annotations
 
@@ -408,12 +409,40 @@ def _check_one(kind: str, site: dict, n: dict, bodies: RigidBodies, position: di
         out[finding[0]].append(finding[1])
         if finding[0] != "warnings" or a is None or b is None:
             return
+    if kind == "TRANSLATIONAL_MOTOR":
+        finding = _direction_owner(bodies, n, site)
+        if finding:
+            out[finding[0]].append(finding[1])
+            return
     summary = {**site, "kind": kind, "nodes": {f"n{i}": n[i] for i in required}, "body_a": a, "body_b": b,
                "constrained_dof": dof, "free": list(FREE[kind])}
     out["joints"].append(summary)
     if dof is not None and a != b:
         axis = position[n[3]] - position[n[1]] if 3 in required and n[3] else None
         pairs.setdefault(frozenset((str(a), str(b))), []).append((kind, axis, position[n[1]], site))
+
+
+def _direction_owner(bodies: RigidBodies, n: dict, site: dict) -> tuple[str, dict] | None:
+    """R17 Vol I, Figure 10-23 allows the direction node on either motor body."""
+    # Resolve merges first. Independent rigid bodies may not share any node
+    # (R17 Vol I, *CONSTRAINED_RIGID_BODIES, Remark 2).
+    for slot in (1, 2, 3):
+        node = n[slot]
+        owners = bodies.of(node)
+        if len(owners) > 1:
+            finding = {**site, "kind": "joint_node_multiple_bodies", "nodes": [node], "owners": {node: sorted(owners)}}
+            if bodies.unverified:
+                return "unverified", {**finding, "reason": f"cannot verify N{slot} node {node}: {bodies.unverified[0]}"}
+            return "errors", {**finding, "message": f"N{slot} node {node} belongs to independent rigid bodies {sorted(owners)}"}
+    node = n[3]
+    owners = bodies.of(node)
+    if owners & (bodies.of(n[1]) | bodies.of(n[2])):
+        return None
+    finding = {**site, "nodes": [node], "kind": "joint_side_split" if owners else "joint_node_not_on_rigid_body"}
+    if bodies.unverified:
+        return "unverified", {**finding, "reason": f"cannot verify N3 node {node}: {bodies.unverified[0]}"}
+    return "errors", {**finding, "owners": {node: sorted(owners)},
+                      "message": f"N3 node {node} must belong to a rigid body of N1 ({n[1]}) or N2 ({n[2]})"}
 
 
 def _geometry(kind: str, n: dict, required: tuple, coincident: tuple, position: dict, size: float,
@@ -428,9 +457,10 @@ def _geometry(kind: str, n: dict, required: tuple, coincident: tuple, position: 
     if not math.isfinite(size):
         return [("unverified", {**site, "reason": "Joint model extent exceeds the finite coordinate range"})]
     p = {i: position[n[i]] for i in required}
-    scale = math.dist(p[3], p[1]) if 3 in p else size
+    axis_start = 2 if kind == "TRANSLATIONAL_MOTOR" else 1
+    scale = math.dist(p[3], p[axis_start]) if 3 in p else size
     if 3 in p and scale <= 1e-12 * max(size, 1.0):
-        return [("errors", {**site, "kind": "joint_zero_axis", "message": "N1 and N3 coincide; the axis is undefined"})]
+        return [("errors", {**site, "kind": "joint_zero_axis", "message": f"N{axis_start} and N3 coincide, the axis is undefined"})]
     for i, j in coincident:
         gap = math.dist(p[i], p[j])
         if gap > ERROR * scale:
@@ -439,7 +469,7 @@ def _geometry(kind: str, n: dict, required: tuple, coincident: tuple, position: 
         elif gap > WARN * scale:
             found.append(("warnings", {**site, "kind": "joint_nodes_not_coincident", "pair": [n[i], n[j]], "gap": gap,
                                        "message": f"N{i} and N{j} are {gap:.4g} apart; the solver warns beyond "
-                                                  f"1e-4 x |N1N3| = {WARN * scale:.4g}"}))
+                                                  f"1e-4 x |N{axis_start}N3| = {WARN * scale:.4g}"}))
     if kind == "UNIVERSAL":
         u, v = (p[3] - p[1]) / scale, p[4] - p[2]
         length = math.hypot(*v)

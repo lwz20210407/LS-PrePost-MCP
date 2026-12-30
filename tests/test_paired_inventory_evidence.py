@@ -6,6 +6,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.mixed_pick_evidence import before_mixed_picks
+
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence/q01-inventory"
 
@@ -239,7 +241,7 @@ def test_paired_model_and_two_host_profiles_are_explicit_and_bound():
         "src/ls_prepost_mcp/domain/model/geometry.py", "src/ls_prepost_mcp/domain/model/tables.py",
     }
     for file, token in modules.items():
-        assert digest(ROOT / file) == token, file
+        assert hashlib.sha256(before_mixed_picks(ROOT / file)).hexdigest() == token, file
     for file, token in active.items():
         if modules[file] != token:
             blob = subprocess.check_output(["git", "show", latest["actual_revision"] + ":" + file], cwd=ROOT)

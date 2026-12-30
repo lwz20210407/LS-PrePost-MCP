@@ -175,19 +175,19 @@ def _keyword_geometry(deck, kind, warnings):
         name for name in info["summary"]["keywords"]
         if name.startswith("*ELEMENT_") and not name.startswith(("*ELEMENT_SOLID", "*ELEMENT_SHELL"))
     }
-    if kind in ("node", "part"):
-        for family in ("beam", "discrete"):
-            keyword = "*ELEMENT_" + family.upper()
-            if keyword not in omitted:
-                continue
-            try:
-                tables[family] = _endpoint_table(deck, info, definitions, node_ids, family)
-            except (ValueError, KeyError, Unsupported, OverflowError) as error:
-                if kind == "part" and family == "beam":
-                    raise
-                warnings.add(f"{keyword} endpoints unverified: {error}")
-            else:
-                omitted.remove(keyword)
+    # A shell or solid pick in a mixed deck must pass the same endpoint checks.
+    for family in ("beam", "discrete"):
+        keyword = "*ELEMENT_" + family.upper()
+        if keyword not in omitted:
+            continue
+        try:
+            tables[family] = _endpoint_table(deck, info, definitions, node_ids, family)
+        except (ValueError, KeyError, Unsupported, OverflowError) as error:
+            if kind == "part" and family == "beam":
+                raise
+            warnings.add(f"{keyword} endpoints unverified: {error}")
+        else:
+            omitted.remove(keyword)
     parts = np.asarray(sorted(definitions), dtype=np.int64)
     return node_ids, xyz, tables, parts, definitions, triangular_shells, omitted
 

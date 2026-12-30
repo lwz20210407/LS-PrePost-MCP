@@ -4,6 +4,7 @@ import hashlib
 from pathlib import Path
 
 from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
+from tests.mixed_pick_evidence import before_mixed_picks
 
 ROOT = Path(__file__).resolve().parents[1]
 SWEEP = "src/ls_prepost_mcp/automation/sweeps.py"
@@ -18,7 +19,7 @@ def check_sweep_sources(bindings):
         if path == SERVICE_NAME:
             check_nonexport_service(ROOT / path, digest)
             continue
-        raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+        raw = before_mixed_picks(ROOT / path)
         if path == SWEEP:
             assert hashlib.sha256(raw).hexdigest() == CURRENT
             start = raw.index(b"def _check_source_files(plan, checked):")

@@ -5,6 +5,8 @@ import json
 import subprocess
 from pathlib import Path
 
+from tests.mixed_pick_evidence import before_mixed_picks
+
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "docs/decisions/evidence"
 FILE = EV / "g04-result-selectors/observations.json"
@@ -164,7 +166,7 @@ def feature_replay():
     blob = subprocess.check_output(["git", "show", old_blob], cwd=ROOT)
     assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == bound["entity_query.py"]
     for name, token in latest_modules.items():
-        assert digest(ROOT / "src/ls_prepost_mcp" / name) == token
+        assert hashlib.sha256(before_mixed_picks(ROOT / "src/ls_prepost_mcp" / name)).hexdigest() == token
     all_jobs = set()
     baseline = 0
     for report in [DATA, *(json.loads((EV / folder / "geometry-replay.json").read_bytes()) for folder in (

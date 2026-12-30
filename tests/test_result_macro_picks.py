@@ -50,7 +50,11 @@ def execute(case, preview, **kw):
 def test_pick_retains_partial_metadata_and_pins_all_user_ids(result_case, kind, uid, domain):
     service, path = result_case
     job = pick(result_case, kind, uid)
-    preview = prepare(result_case, job, MACRO.replace("(n)", f"({domain})"))
+    code = MACRO.replace("(n)", f"({domain})")
+    if kind != "node":
+        with pytest.raises(ValueError, match=f"line 3: genselect requires node, but macro pick point identifies {kind}"):
+            prepare(result_case, job, code)
+    preview = prepare(result_case, job, code.replace("node", kind))
     data = preview["data"]
     binding = data["macro_pick_binding"]
     assert data["sha256"] != data["source_sha256"]

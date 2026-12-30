@@ -4,6 +4,7 @@ import ast
 import hashlib
 from pathlib import Path
 
+from tests.mixed_pick_evidence import before_mixed_picks
 from tests.native_xy_evidence import checked_d93_source
 
 MODULE = Path(__file__).resolve().parents[1] / "src/ls_prepost_mcp/native/versions.py"
@@ -38,4 +39,4 @@ def before_binout_policy(path: Path) -> bytes:
     """Check the current Q06 policy against D93 before comparing older, unrelated measurements."""
     if path == MODULE:
         return checked_d93_source(path)
-    return path.read_bytes().replace(b"\r\n", b"\n")
+    return before_mixed_picks(path)

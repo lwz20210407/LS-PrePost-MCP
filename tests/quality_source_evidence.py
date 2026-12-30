@@ -1,9 +1,11 @@
 """Verify the exact change between the archived and current quality readers."""
 import hashlib
+import subprocess
 from pathlib import Path
 
 from tests.assembly_source_evidence import OPERATIONS, check_assembly_source
 from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
+from tests.mixed_pick_evidence import before_mixed_picks
 from tests.part_endpoint_evidence import SOURCE_PAIRS, check_endpoint_source
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,14 +18,20 @@ def check_after_d75(path, measured):
     """Reconstruct the archived reader and caller. All other modules are unchanged."""
     if path == SERVICE_NAME:
         return check_nonexport_service(ROOT / path, measured)
-    raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+    raw = before_mixed_picks(ROOT / path)
     if path == OPERATIONS:
         check_assembly_source(path, measured)
         return
     if path in SOURCE_PAIRS:
         check_endpoint_source(path, measured)
         return
-    if path == QUALITY:
+    if path == "src/ls_prepost_mcp/domain/model/joint_checks.py":
+        # Bind the original D75 reader and the separate D102 motor ownership correction.
+        assert measured == "22a398625ad7fa11e31e5b6998bbf03166305dee3341379da6df0a68f8a42956"
+        assert hashlib.sha256(raw).hexdigest() == "50f2a61a3d75d7b7efb8f31c6ebbb182fc9c253b681943c701b9db73570cccfa"
+        prior = "a6dde2a55e0040b92b77af25596cbc47468134ff"
+        raw = subprocess.check_output(["git", "show", prior + ":" + path], cwd=ROOT, timeout=15)
+    elif path == QUALITY:
         assert measured == BEFORE
         assert hashlib.sha256(raw).hexdigest() == AFTER
         detail = (
