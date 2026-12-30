@@ -142,6 +142,23 @@ def verify_field(job, work, summary, ids, values):
 
 
 
+def _keyword_coverage(extras, job):
+    """The paired mesh and keyword reader must agree about beam endpoints."""
+    require(set(extras) <= {"*ELEMENT_BEAM", "*ELEMENT_MASS_PART"}, "Unexpected connectivity gap")
+    if "*ELEMENT_BEAM" in extras:
+        require(job.data.get("beam_scope") ==
+                "Plain *ELEMENT_BEAM N1/N2 endpoints only; no orientation nodes or section geometry",
+                "Missing beam endpoint verification")
+    else:
+        require("beam_scope" not in job.data, "Unexpected beam endpoint claim")
+    # MASS_PART is attached to the part without contributing corner connectivity.
+    omitted = ["*ELEMENT_MASS_PART"] if "*ELEMENT_MASS_PART" in extras else []
+    warning = "Ownership/bounds omit unsupported element connectivity"
+    require(job.data.get("omitted_element_keywords", []) == omitted
+            and list(job.warnings) == ([warning] if omitted else [])
+            and job.status == ("partial" if omitted else "succeeded"), "Unexpected connectivity gap")
+
+
 async def identify(session, profile, path, kind, info):
     binary = kind == "d3plot"
     cfg = dict(configuration="deformed", state=info["state"], validity="alive") if binary else {}
@@ -153,13 +170,8 @@ async def identify(session, profile, path, kind, info):
     allowed = {"Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
                "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"}
     if not binary and not job.error:
-        # The independent mesh comparison checked all beam endpoints. MASS_PART is
-        # scoped to a Part and contributes no shell or solid corner connectivity.
-        extras = info["other_element_keywords"]
-        require(set(extras) <= {"*ELEMENT_BEAM", "*ELEMENT_MASS_PART"}
-                and job.data.get("omitted_element_keywords", []) == extras, "Unexpected connectivity gap")
-        if extras:
-            allowed.add("Ownership/bounds omit unsupported element connectivity")
+        _keyword_coverage(info["other_element_keywords"], job)
+        allowed.add("Ownership/bounds omit unsupported element connectivity")
     require(job.operation == "query_entities" and job.status in ("succeeded", "partial") and not job.error
             and job.backend == (lb.backend() if binary else "keyword-engine")
             and set(job.warnings) <= allowed and (job.status == "succeeded" or job.warnings)
