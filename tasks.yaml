@@ -265,18 +265,21 @@ tasks:
     owner: codex
     target_tools: [create_entities]
     depends_on: [P04]
-    status: partial
+    status: done
+    verification_level: L2
     existing: [create_gui_spc, create_gui_prescribed_motion, create_gui_segment_pressure, create_gui_nonreflecting_boundary, create_gui_nodal_load, create_entities]
     gaps:
+      - "核对限于已确认构建和单文件样例。两版各保留 59 处原始格式或字段差异，显式值和引用一致。未评价求解响应。"
       - R11 物理求解核对记录不在仓库，当前源码的物理响应与 typed 原生边界对象识别未验证
       - 仅自有单文件九类定义在 4.13/4.10 保存/实际重开/导出核对；Include 树、更多目标/选项/真实模型仍未覆盖
       - ITS 一般语义未证；墙 ID1/title 空仅具名构建单墙非 DISPLAY 的观察表示，不作通用默认或编号适配；单位只由调用者声明
     notes:
+      - "2026-12-30 第七轮独立评审通过。核对 4.13 和 4.10 的九类边界和载荷、每版 43 个显式值及曲线 701、702。两个 MCP 入口的生成文件与原生输入逐字节相同。"
       - contact helper接线后actual cleanb757显式43关键来源（product36）两版各3真实headless job再验，strict59/doc37/obs6/剩余0保持；当前独立context与旧41/失败历史分开，逐job exe仅stat并由外层前后完整SHA衔接，typed/physics/ITS一般语义不升级
       - 171 修无损身份与分配失败原子性，保已加载 Include/参数 Scope/dirty edits/warnings；1289、1274、907 各组旧红及合法2512 LF bytes golden 分列，不冒称全在同一旧 main 实跑
       - actual clean3da/9b3 两版各九类、各3真实headless job通过，L2仅自有关键字定义往返；source/native_expected/actual、strict59、37文档写出规则与6受限观察记录分列，非一一相加计数，剩余差异0；typed/physics不升等级
       - 原8e r1三job比较失败保留，analysis-only不算新原生；actual3da显式41来源、readonly私有配置完整byte/stat与每job来源、双exe/源树/目录/空库存守卫通过，globals仅被动观察，内部账核不等于用户安排外审
-    evidence: [docs/decisions/evidence/v05-review-round6/report.md, tests/test_load_pid_boundary.py, tests/test_load_pid_guard_receipts.py, docs/decisions/evidence/p05-cid-pid-guards/report.md, docs/decisions/evidence/include-transform-source-refresh/p05-boundary-segment-scope/report.md, src/ls_prepost_mcp/domain/model/loads.py, tests/test_load_identity_inputs.py, tests/test_load_atomicity.py, tests/test_boundary_roundtrip_contract.py, tests/test_boundary_native_readback.py, tests/test_boundary_readback_evidence.py, tools/verify_p05_boundary_roundtrip.py, tests/data/p05-boundary-roundtrip.json, docs/decisions/evidence/p05-boundary-readback/report.md, docs/decisions/evidence/contact-geometry-refresh/p05-boundary/report.md, docs/decisions/evidence/include-transform-source-refresh/p05-boundary/report.md]
+    evidence: [docs/decisions/evidence/v05-review-round6/report.md, tests/test_load_pid_boundary.py, tests/test_load_pid_guard_receipts.py, docs/decisions/evidence/p05-cid-pid-guards/report.md, docs/decisions/evidence/include-transform-source-refresh/p05-boundary-segment-scope/report.md, src/ls_prepost_mcp/domain/model/loads.py, tests/test_load_identity_inputs.py, tests/test_load_atomicity.py, tests/test_boundary_roundtrip_contract.py, tests/test_boundary_native_readback.py, tests/test_boundary_readback_evidence.py, tools/verify_p05_boundary_roundtrip.py, tests/data/p05-boundary-roundtrip.json, docs/decisions/evidence/p05-boundary-readback/report.md, docs/decisions/evidence/contact-geometry-refresh/p05-boundary/report.md, docs/decisions/evidence/include-transform-source-refresh/p05-boundary/report.md, docs/decisions/evidence/v05-review-round7/P05-P10.md, docs/decisions/evidence/v05-review-round7/report.md, docs/decisions/evidence/include-transform-source-refresh/p05-boundary-card-edits/report.md, docs/decisions/evidence/p05-boundary-readback/stdio-d74.md]
     acceptance:
       - SPC、规定运动、节点力、Segment 压力、重力、初速度、刚性墙、CNRB、无反射边界各有一个 L2 用例
       - 曲线（DEFINE_CURVE）与载荷引用正确，单位由调用者声明
@@ -392,12 +395,15 @@ tasks:
     layer: T2
     target_tools: [run_recipe]
     depends_on: [P02]
-    status: partial
+    status: done
+    notes:
+      - "2026-12-30 第七轮独立评审通过。4.13、4.14 各重读 39 张控制与输出卡、74 个显式字段。另核 4.13、4.10 各 8 张卡的 12 个字段及缺参拒绝。"
+    verification_level: L2
     existing: [instantiate_installed_template, apply_keyword_filter, edit_keywords]
     gaps:
-      - 终止 / 时间步 / 全局沙漏 / 能量 / d3plot / 34 个 ASCII 库已登记为 run_recipe 六叶及原子组合候选，复用 set_control；L1 参数/事务与两种 MCP 路由已测，actual0162两版各3job核八卡显式字段保留；不代表全部ASCII库、typed控制卡或物理验收
-      - 实际新pin run_recipe→saved root重开→ordinary export已在4.13/4.10验证调用者八卡字段、几何和引用；34个ASCII库中其余31个的覆盖、typed_control_recognition与求解器响应仍未验，状态保持partial
-    evidence: [src/ls_prepost_mcp/model_recipes.py, src/ls_prepost_mcp/data/model_recipes.json, tests/test_control_model_recipes.py, tests/test_control_model_recipes_mcp.py, tests/test_control_roundtrip_contract.py, tests/test_control_recipe_evidence.py, tools/verify_p10_control_roundtrip.py, docs/decisions/evidence/p10-control-output/report.md, docs/decisions/evidence/include-transform-source-refresh/p10-host108/report.md, docs/decisions/evidence/include-transform-source-refresh/p10-control/report.md, docs/decisions/evidence/include-transform-source-refresh/p10-host108-410/report.md, docs/decisions/evidence/include-transform-source-refresh/p10-control-410/report.md]
+      - "包含 34 种 ASCII 库的建卡与重开。仅依据调用者的显式字段核对，不确认实际求解产物。主机编辑配方维持候选级别。"
+      - "尚未验证类型化控制对象的图形界面识别，也未运行求解器。"
+    evidence: [src/ls_prepost_mcp/model_recipes.py, src/ls_prepost_mcp/data/model_recipes.json, tests/test_control_model_recipes.py, tests/test_control_model_recipes_mcp.py, tests/test_control_roundtrip_contract.py, tests/test_control_recipe_evidence.py, tools/verify_p10_control_roundtrip.py, docs/decisions/evidence/p10-control-output/report.md, docs/decisions/evidence/include-transform-source-refresh/p10-host108/report.md, docs/decisions/evidence/include-transform-source-refresh/p10-control/report.md, docs/decisions/evidence/include-transform-source-refresh/p10-host108-410/report.md, docs/decisions/evidence/include-transform-source-refresh/p10-control-410/report.md, docs/decisions/evidence/v05-review-round7/P05-P10.md, docs/decisions/evidence/v05-review-round7/report.md, docs/decisions/evidence/p10-ascii-native/report.md, docs/decisions/evidence/include-transform-source-refresh/p10-control-contact-parts/report.md]
     acceptance:
       - CONTROL_TERMINATION / TIMESTEP / HOURGLASS / ENERGY、DATABASE_BINARY_D3PLOT、DATABASE_ASCII 常用库各有配方
       - 参数缺失时拒绝，不填默认物理值

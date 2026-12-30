@@ -1,6 +1,6 @@
 # v0.5 逐条验收证据核对
 
-本次按 [tasks.yaml](../../../../tasks.yaml) 的 33 项用户功能和 121 条原始条件核对，截至 2026-12-30。历史记录按各报告注明的版本保留。功能正式验收为 **16/33（48.5%）**。
+本次按 [tasks.yaml](../../../../tasks.yaml) 的 33 项用户功能和 121 条原始条件核对，截至 2026-12-30。历史记录按各报告注明的版本保留。功能正式验收为 **18/33（54.5%）**。
 
 已验收功能的条件沿用原有结论。对于仍在开发的功能，只有覆盖整条要求且能查到依据的条件才计入“证据齐备”。部分证据、过期记录和缺少指定语料的条件均不计入覆盖。引用旧记录时，仅确认其明示的适用范围。
 
@@ -8,9 +8,9 @@
 |---|---:|---:|---:|---:|---:|---:|
 | M1 | 29 | 16 | 11 | 2 | 0 | 27/29（93.1%） |
 | M2 | 37 | 20 | 9 | 8 | 0 | 29/37（78.4%） |
-| M3 | 47 | 20 | 20 | 5 | 2 | 40/47（85.1%） |
+| M3 | 47 | 26 | 14 | 5 | 2 | 40/47（85.1%） |
 | M4 | 8 | 0 | 7 | 1 | 0 | 7/8（87.5%） |
-| 整体 | 121 | 56 | 47 | 16 | 2 | 103/121（85.1%） |
+| 整体 | 121 | 62 | 41 | 16 | 2 | 103/121（85.1%） |
 
 ## 独立评审与开发自测
 
@@ -24,7 +24,7 @@
 
 [第六轮独立评审](../v05-review-round6/report.md)返回六组意见，涉及 7 项功能。复核后有 14 条移回部分证据，后续修复与原始记录分列。
 
-[第七轮独立评审](../v05-review-round7/report.md)已核实并登记 G04、P02、P03、P06、P09、P11、Q03、Q09、Q12。Q01、Q05 退回补证。详见各项报告中的原生作业、输入范围及已知限制。
+[第七轮独立评审](../v05-review-round7/report.md)已核实并登记 G04、P02、P03、P05、P06、P09、P10、P11、Q03、Q09、Q12。Q01、Q05 退回补证。详见各项报告中的原生作业、输入范围及已知限制。
 
 ## 待复核样本
 
@@ -32,10 +32,8 @@
 
 | 抽查功能 | 评审时建议抽查 | 适用范围与保留的例外 |
 |---|---|---|
-| P05 载荷与约束 | [九类原生重开](../include-transform-source-refresh/p05-boundary-segment-scope/report.md)、[两种入口的写前拒绝](../p05-cid-pid-guards/report.md) | 双文件 INCLUDE 的关联检查为主机读回。原生重开使用独立单文件样本。 |
 | A07 录制转配方 | [测距命令](../a07-mcp-handoff/report.md)、[螺栓云图](../a07-bolt-replay/report.md) | 仅在 4.13 自建 GUI 录制。首轮就绪文件读取失败和五个历史反例保留。 |
 | A10 知识检索 | [独立评测复核](../a10-frozen-source-review/report.md)、[当前公开索引](../a10-pid-reservations-refresh/summary.md) | 原始独立样本和已用于调优的历史题集分别统计。命中率记录不构成检索质量保证。 |
-| P10 控制与输出 | [输出配方](../p10-ascii-native/report.md)、[双版原生重开](../include-transform-source-refresh/p10-control-contact-parts/report.md) | 核验关键字插入、34 种 ASCII 库的适用范围及必填参数拒绝 |
 | Q01 结果概览 | [默认时钟](../q01-native-comparison/time-d34.md)与[模型清点](../q01-inventory/report.md) | 核对五版两类入口的时间轴、部件身份和明确缺失值 |
 | Q05 历史曲线 | [节点和单元](../q05-d3plot-histories/comparison-d34.md)及[部件与全局](../q05-native-mpp/comparison-d34.md) | 保留错层的逐项不一致和未发布产物的拒绝记录 |
 
@@ -249,9 +247,9 @@
 
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
-| P05.1 | SPC、规定运动、节点力、Segment 压力、重力、初速度、刚性墙、CNRB、无反射边界各有一个 L2 用例 | [证据齐备](../include-transform-source-refresh/p05-boundary-card-edits/report.md) | 4.13 与 4.10.11 分别保存、重开并导出九类边界。每版 59 项原始差异，语义差异为零。版本资源差异另记。 |
-| P05.2 | 曲线（DEFINE_CURVE）与载荷引用正确，单位由调用者声明 | [证据齐备](../p05-boundary-readback/stdio-d74.md) | 双入口核实曲线 701 由三类边界共用，段集压力引用新曲线 702。检查调用方声明的单位，另测单位冲突、缺失引用、重复或逆序时间的拒绝。 |
-| P05.3 | 保存重开后卡片字段与预期一致，引用检查通过 | [证据齐备](../p05-boundary-readback/stdio-d74.md) | 九类定义与[两版保存及原生重开输入](../include-transform-source-refresh/p05-boundary-control-fields/report.md)逐字节相同。每版 59 处表示差异逐项解释，语义差异为零。损坏卡片明确返回检查不完整，未按成功处理。 |
+| P05.1 | SPC、规定运动、节点力、Segment 压力、重力、初速度、刚性墙、CNRB、无反射边界各有一个 L2 用例 | [已验收](../include-transform-source-refresh/p05-boundary-card-edits/report.md) | 4.13 与 4.10.11 分别保存、重开并导出九类边界。每版 59 项原始差异，语义差异为零。版本资源差异另记。 |
+| P05.2 | 曲线（DEFINE_CURVE）与载荷引用正确，单位由调用者声明 | [已验收](../p05-boundary-readback/stdio-d74.md) | 双入口核实曲线 701 由三类边界共用，段集压力引用新曲线 702。检查调用方声明的单位，另测单位冲突、缺失引用、重复或逆序时间的拒绝。 |
+| P05.3 | 保存重开后卡片字段与预期一致，引用检查通过 | [已验收](../p05-boundary-readback/stdio-d74.md) | 九类定义与[两版保存及原生重开输入](../include-transform-source-refresh/p05-boundary-control-fields/report.md)逐字节相同。每版 59 处表示差异逐项解释，语义差异为零。损坏卡片明确返回检查不完整，未按成功处理。 |
 
 ### P06 接触定义与初始穿透检查
 
@@ -284,9 +282,9 @@
 
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
-| P10.1 | CONTROL_TERMINATION / TIMESTEP / HOURGLASS / ENERGY、DATABASE_BINARY_D3PLOT、DATABASE_ASCII 常用库各有配方 | [证据齐备](../p10-ascii-native/report.md) | 已检索并执行控制卡、d3plot 与 34 种 ASCII 输出库组合，逐一检查 74 个显式字段。 |
-| P10.2 | 参数缺失时拒绝，不填默认物理值 | [证据齐备](../../../../tests/test_control_model_recipes.py) | 缺少叶参数、组合必填值或单位时拒绝，未发送编辑请求。 |
-| P10.3 | 生成卡片经 P02 引擎插入，原生重开通过 | [证据齐备](../include-transform-source-refresh/p10-control-contact-parts/report.md) | 两版各读回 8 张显式卡片，保存前检查、重开及独立导出均通过，字段差异为零。 |
+| P10.1 | CONTROL_TERMINATION / TIMESTEP / HOURGLASS / ENERGY、DATABASE_BINARY_D3PLOT、DATABASE_ASCII 常用库各有配方 | [已验收](../p10-ascii-native/report.md) | 已检索并执行控制卡、d3plot 与 34 种 ASCII 输出库组合，逐一检查 74 个显式字段。 |
+| P10.2 | 参数缺失时拒绝，不填默认物理值 | [已验收](../../../../tests/test_control_model_recipes.py) | 缺少叶参数、组合必填值或单位时拒绝，未发送编辑请求。 |
+| P10.3 | 生成卡片经 P02 引擎插入，原生重开通过 | [已验收](../include-transform-source-refresh/p10-control-contact-parts/report.md) | 两版各读回 8 张显式卡片，保存前检查、重开及独立导出均通过，字段差异为零。 |
 
 ### P11 保存并原生重开验证
 
