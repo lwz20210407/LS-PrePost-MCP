@@ -865,7 +865,7 @@ uv run --no-sync python -m pytest -q -m 'not native'
 | 通用 | G01 视图控制 | 部分实现 | v0.5 |
 | 通用 | G02 显示控制 | 部分实现 | v0.6 |
 | 通用 | G03 统一选择器 | 部分实现 | v0.5 |
-| 通用 | G04 实体识别 Identify | 部分实现 | v0.5 |
+| 通用 | G04 实体识别 Identify | 已验收 | v0.5 |
 <!-- tasks:end -->
 
 </details>

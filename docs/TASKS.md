@@ -716,7 +716,7 @@ LSPP 里给 Segment 集加压力的命令怎么写？*CONTACT_ERODING 的 SFS �
 
 ### G04 实体识别 Identify
 
-状态：partial；版本：v0.5；里程碑：M2；层：T1
+状态：done；版本：v0.5；里程碑：M2；层：T1
 
 节点 1001 的坐标和它在第 30 个状态的位移是多少？属于哪个 Part？
 
@@ -729,8 +729,8 @@ LSPP 里给 Segment 集加压力的命令怎么写？*CONTACT_ERODING 的 SFS �
 
 缺口：
 
-- 显式配对流程已核对角节点位移、多部件归属、声明材料、部件内能和目标单元应力。仅使用同一网格的声明，不推断求解时的实际材料，也不搜索同目录模型。待独立评审。
-- query_entities 已用共享关键字引擎和 LASSO 实现只读节点/solid/shell/Part 查询，支持 Include、空白字段、同连接后缀、指定状态的标量值与变形坐标；d3plot 材料/截面关键字用户 ID 未存储时返回 null 和 partial，不猜测同目录 .k；beam/tshell、完整结果几何 Selector 与材料显式映射待补，任务保持 partial
+- 需要调用者显式提供同一网格的关键词与结果。材料来自声明，不推断实际求解材料。只凭结果文件无法确认时保留未知值。
+- 混合模型只核对受支持普通梁的端点。厚壳和其他未支持连接仍须明确提示或拒绝，不能据此推断完整连接。
 - PR #98（反重力，2026-10-22 关闭未合，分支 antigravity/G04-entity-identify 保留）另写了按空白切分的关键字解析器：空白字段坐标读错，不处理 *INCLUDE 和 _THICKNESS 等后缀（公开 main.k 15390 个单元报 0 个仍 succeeded），d3plot 同目录任意 .k 被当作配套模型。重做时模型侧须用 domain/model 关键字引擎，结果侧复用 lasso_backend
 
 ## 基础设施
