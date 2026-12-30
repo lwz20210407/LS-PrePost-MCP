@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.mixed_pick_evidence import before_mixed_picks
+
 PROJECT = Path(__file__).resolve().parents[1]
 EV = PROJECT / "docs/decisions/evidence"
 OBS = EV / "g03-paired-sets/observations.json"
@@ -119,7 +121,7 @@ def test_bolt_set_pair_provenance_and_all_107_input_digests():
     assert {n for n in names if ENDPOINT["files_lf"][n] != SAVE["files_lf"][n]} == {
         SOURCE + "entity_query.py", SOURCE + "domain/model/selectors.py",
     }
-    assert ENDPOINT["files_lf"] == {n: sha((PROJECT / n).read_bytes().replace(b"\r\n", b"\n")) for n in names}
+    assert ENDPOINT["files_lf"] == {n: sha(before_mixed_picks(PROJECT / n)) for n in names}
     assert set(REPLAY["files_lf"]) == names
     assert {n for n in names if PHYSICAL["files_lf"][n] != REPLAY["files_lf"][n]} == {
         SOURCE + "model_target_tools.py", SOURCE + "domain/results/lasso_backend.py"

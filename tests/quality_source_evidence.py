@@ -5,6 +5,7 @@ from pathlib import Path
 
 from tests.assembly_source_evidence import OPERATIONS, check_assembly_source
 from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
+from tests.mixed_pick_evidence import before_mixed_picks
 from tests.part_endpoint_evidence import SOURCE_PAIRS, check_endpoint_source
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +18,7 @@ def check_after_d75(path, measured):
     """Reconstruct the archived reader and caller. All other modules are unchanged."""
     if path == SERVICE_NAME:
         return check_nonexport_service(ROOT / path, measured)
-    raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+    raw = before_mixed_picks(ROOT / path)
     if path == OPERATIONS:
         check_assembly_source(path, measured)
         return

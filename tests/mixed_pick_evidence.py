@@ -1,0 +1,47 @@
+"""Reconstruct all three readers for historical measurements before the A05 mixed picks fix."""
+
+import hashlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1] / "src/ls_prepost_mcp"
+QUERY = ROOT / "entity_query.py"
+PICKS = ROOT / "macro_picks.py"
+PROGRAMS = ROOT / "programs.py"
+CHANGES = {
+    QUERY: (
+        "bc97249fa63de2c1bfab783dcf8b9e57fe6f5b0ba5d3a15ad7f8a20bcc0f4579",
+        "f6a4c3b4fa019bda24b2f4845a9621e00095a5735cdcff152c79c4f58cb93211",
+    ),
+    PICKS: (
+        "2e5e962dcc8eb46b1900faf358319edc1f2a334785fbe30862dcdafef9654732",
+        "ad3ef8e442ef212ac4494272029675054b3cfa190ebda1f124f3e67cf4156435",
+    ),
+    PROGRAMS: (
+        "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f",
+        "67b7000515f24d781ca31530fb58d1d74916b0fd200be6430a8c3dde4c30c785",
+    ),
+}
+
+
+def before_mixed_picks(path):
+    """Pin the current bytes; reverse only the endpoint loop and explicit source checks."""
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    if path not in CHANGES:
+        return raw
+    measured, current = CHANGES[path]
+    assert path.resolve(strict=True) == path and hashlib.sha256(raw).hexdigest() == current, path
+    if path == QUERY:
+        first = raw.index(b"    # A shell or solid pick in a mixed deck")
+        loop = raw.index(b"    for family in ", first)
+        end = raw.index(b"    parts = np.asarray(", loop)
+        indented = b"".join(b"    " + line for line in raw[loop:end].splitlines(keepends=True))
+        raw = raw[:first] + b'    if kind in ("node", "part"):\n' + indented + raw[end:]
+    elif path == PICKS:
+        raw = raw[:raw.index(b"\n    # The (e) suffix denotes any supported element.")]
+        raw = raw.replace(b"import NAME, REFERENCE, syntax_error", b"import NAME")
+        raw = raw.replace(b"verify_domains(binding, macro, code):", b"verify_domains(binding, macro):")
+    else:
+        assert path == PROGRAMS
+        raw = raw.replace(b"verify_domains(binding, native_macro, code)", b"verify_domains(binding, native_macro)")
+    assert hashlib.sha256(raw).hexdigest() == measured, path
+    return raw

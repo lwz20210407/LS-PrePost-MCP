@@ -5,6 +5,7 @@ from pathlib import Path
 from tests.assembly_source_evidence import OPERATIONS, check_assembly_source
 from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
 from tests.history_columns_evidence import HISTORY, check_history_source
+from tests.mixed_pick_evidence import before_mixed_picks
 from tests.result_macro_pick_evidence import RESULT_PICKS, check_result_macro_source
 from tests.shell_segment_evidence import PROPAGATION, before_shell_segments
 
@@ -31,7 +32,7 @@ OWNERSHIP_HASH = "713302b12c2b3e723143d8124ce4adac6fc5fb054ba5deca558dd31b4acc2b
 
 
 def digest(path):
-    return hashlib.sha256((ROOT / path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    return hashlib.sha256(before_mixed_picks(ROOT / path)).hexdigest()
 
 
 def check_endpoint_source(path, measured):

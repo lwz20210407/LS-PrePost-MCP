@@ -8,6 +8,7 @@ from pathlib import Path
 
 from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
 from tests.history_columns_evidence import HISTORY, check_history_source
+from tests.mixed_pick_evidence import before_mixed_picks
 from tests.quality_source_evidence import check_after_d75
 from tests.shell_segment_evidence import DISPATCH, before_shell_segments
 
@@ -233,7 +234,7 @@ def test_context_replay_source_and_prior_counterexamples():
         elif filename == SERVICE_NAME:
             check_nonexport_service(ROOT / filename, sha)
         else:
-            assert digest(ROOT / filename) == sha, filename
+            assert hashlib.sha256(before_mixed_picks(ROOT / filename)).hexdigest() == sha, filename
     ids = set()
     for before, after in zip(RECORD["cases"], active["cases"], strict=True):
         assert before.keys() == after.keys()
@@ -297,7 +298,7 @@ def test_context_replay_source_and_prior_counterexamples():
         elif filename == SERVICE_NAME:
             check_nonexport_service(ROOT / filename, sha)
         else:
-            assert digest(ROOT / filename) == sha, filename
+            assert hashlib.sha256(before_mixed_picks(ROOT / filename)).hexdigest() == sha, filename
     _compare_replay(endpoints, replay, ids)
     assert len(ids) == 552
     assert [(e["pid"], e["unrelated_card"]) for e in RECORD["counterexamples"]] == [

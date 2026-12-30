@@ -16,6 +16,7 @@ from ls_prepost_mcp.automation.recipes import load_recipe, validate_parameters
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.script_parameters import render_cfile
 from ls_prepost_mcp.service import Service
+from tests.mixed_pick_evidence import before_mixed_picks
 from tests.recorded_history_checks import RECORDER, check_recorder_extension
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,7 +72,7 @@ def checked():
         if name == RECORDER:
             check_recorder_extension(name, checksum)
             continue
-        assert digest((ROOT / name).read_bytes().replace(b"\r\n", b"\n")) == checksum, name
+        assert digest(before_mixed_picks(ROOT / name)) == checksum, name
     return data, capture
 
 

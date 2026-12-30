@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from tests.export_notice_evidence import SERVICE_PATH, service_before_notice
+from tests.mixed_pick_evidence import before_mixed_picks
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "docs/decisions/evidence/a08-discovery-host"
@@ -41,7 +42,7 @@ def sha(data):
 def lf(path):
     if path == SERVICE_PATH:
         return service_before_notice(path)
-    return path.read_bytes().replace(b"\r\n", b"\n")
+    return before_mixed_picks(path)
 
 
 def test_both_runs_bind_the_candidate_reader_and_the_prior_host_observations():
