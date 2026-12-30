@@ -1292,14 +1292,16 @@ tasks:
     layer: T1
     target_tools: [query_entities]
     depends_on: [I02]
-    status: partial
+    status: done
+    verification_level: L2
     existing: [select_gui_entities, select_gui_nodes_by_box, select_gui_nodes_by_sphere, select_gui_nodes_by_plane, select_gui_shell_topology, combine_gui_selections, save_gui_selection_buffer, load_gui_selection_buffer]
     notes:
+      - "2026-12-30 第七轮独立评审通过。两个入口按 18 组选择条件复查关键字与结果，另核 48 次显隐操作、13,692 个时程点和两份宏绑定文件。"
       - 参考坐标空间Selector与legacy盒选共用Tri3角点归一化，合法N4=N3/0/空白只计三个真实角点；raw连接/输入/引用及quad既有行为保留，未扩展到变形坐标或d3plot一致性验收
       - 手写三角形真质心1,1而旧填充均值0.75,1.5：cleanmain外置一红/quad一绿，legacy另三红/顺序一绿；actual clean2911集成110项通过，后续两版有限网格32job仅验证共享源兼容，不冒作新增Tri3原生选择或完整G03验收
-    evidence: [docs/decisions/evidence/v05-review-round5/report.md, docs/decisions/evidence/g03-paired-sets/states.md, docs/decisions/evidence/g03-paired-sets/states.json, tests/test_native_state_plane_selection.py, docs/decisions/evidence/g03-direct-results/observations-45.json, docs/decisions/evidence/g03-direct-results/report.md, docs/decisions/evidence/g03-paired-sets/report.md, tests/test_session_sharing_windows.py, tests/test_session_completion_contention.py, tests/test_selection_visibility_receipts.py, tests/test_selection_visibility_native.py, examples/workflows/selection_visibility.py, docs/decisions/evidence/g03-selection-visibility-replay/report.md, src/ls_prepost_mcp/domain/model/geometry.py, src/ls_prepost_mcp/domain/model/selectors.py, tests/test_selector_triangle_center.py, tests/test_g03_p09_regression_evidence.py, docs/decisions/evidence/g03-p09-regressions/report.md, examples/workflows/selector_states.py, tests/test_selector_states.py, docs/decisions/evidence/g03-selector-states/report.md, docs/decisions/evidence/a05-state-preview/report.md, examples/workflows/feature_angle.py, tests/test_feature_angle.py, docs/decisions/evidence/g03-feature-angle/README.md]
+    evidence: [docs/decisions/evidence/v05-review-round5/report.md, docs/decisions/evidence/g03-paired-sets/states.md, docs/decisions/evidence/g03-paired-sets/states.json, tests/test_native_state_plane_selection.py, docs/decisions/evidence/g03-direct-results/observations-45.json, docs/decisions/evidence/g03-direct-results/report.md, docs/decisions/evidence/g03-paired-sets/report.md, tests/test_session_sharing_windows.py, tests/test_session_completion_contention.py, tests/test_selection_visibility_receipts.py, tests/test_selection_visibility_native.py, examples/workflows/selection_visibility.py, docs/decisions/evidence/g03-selection-visibility-replay/report.md, src/ls_prepost_mcp/domain/model/geometry.py, src/ls_prepost_mcp/domain/model/selectors.py, tests/test_selector_triangle_center.py, tests/test_g03_p09_regression_evidence.py, docs/decisions/evidence/g03-p09-regressions/report.md, examples/workflows/selector_states.py, tests/test_selector_states.py, docs/decisions/evidence/g03-selector-states/report.md, docs/decisions/evidence/a05-state-preview/report.md, examples/workflows/feature_angle.py, tests/test_feature_angle.py, docs/decisions/evidence/g03-feature-angle/README.md, docs/decisions/evidence/v05-review-round7/G03.md, docs/decisions/evidence/v05-review-round7/report.md, docs/decisions/evidence/g03-paired-sets/typed-88.json, docs/decisions/evidence/g03-direct-keyword/report.md]
     gaps:
-      - 两种入口可用配对 K 文件解析 d3plot 节点集。已核对 Bolt B 的变形坐标，Q03、Q05 可直接消费选择器。4.13 和 4.14 图形会话均通过两个入口核对壳单元显隐标志。4.10.11 和 4.12 在选择前因模型目录不符中止。五版无图形路径已按原生坐标核对三帧变形选区。集合类型与宏拾取仍待独立复核。
+      - "普通梁只核对 N1、N2 端点。六次关键字查询不再遗漏梁端点，36 次结果查询仍为部分返回。显隐验证通过的版本为 4.13、4.14，4.10 和 4.12 有失败记录，4.11 未测这条 GUI 路径。"
     acceptance:
       - Selector 支持 ID、Part、集合、盒、球、平面、外表面、特征角传播、布尔组合
       - 参考坐标与指定状态的变形坐标两种模式
