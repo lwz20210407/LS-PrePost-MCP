@@ -23,6 +23,22 @@ def wait_for(predicate):
     pytest.fail("Queue condition did not arrive")
 
 
+@pytest.fixture
+def ready_published(monkeypatch, tmp_path):
+    # On Windows the name can be visible while os.replace still holds the file.
+    # Signal only after the actual publish has returned. Never retry a submit.
+    done = threading.Event()
+    publish = bridge.publish
+
+    def observer(path, data):
+        publish(path, data)
+        if path == tmp_path / "ready.json":
+            done.set()
+
+    monkeypatch.setattr(bridge, "publish", observer)
+    return done
+
+
 def request(root, ident, command):
     path = root / "requests" / ident
     path.mkdir(parents=True)
@@ -30,7 +46,7 @@ def request(root, ident, command):
     return path
 
 
-def test_full_queue_produces_definite_failure_without_replay(tmp_path, monkeypatch):
+def test_full_queue_produces_definite_failure_without_replay(tmp_path, monkeypatch, ready_published):
     original_cwd = os.getcwd()
     running, release, queued = threading.Event(), threading.Event(), threading.Event()
     ids = [digit * 32 for digit in "abc"]
@@ -55,7 +71,7 @@ def test_full_queue_produces_definite_failure_without_replay(tmp_path, monkeypat
     worker = threading.Thread(target=bridge.run, args=(tmp_path, "d" * 32, "e" * 64))
     worker.start()
     try:
-        wait_for(lambda: (tmp_path / "ready.json").exists())
+        assert ready_published.wait(5)
         transport = QueueTransport(json.loads((tmp_path / "ready.json").read_text()), 1)
         transport.submit(ids[0])
         assert running.wait(5)
@@ -82,7 +98,7 @@ def test_full_queue_produces_definite_failure_without_replay(tmp_path, monkeypat
         assert not worker.is_alive()
 
 
-def test_nonexistent_request_does_not_crash_listener(tmp_path, monkeypatch):
+def test_nonexistent_request_does_not_crash_listener(tmp_path, monkeypatch, ready_published):
     original_cwd = os.getcwd()
     calls = []
     monkeypatch.setitem(sys.modules, "LsPrePost", SimpleNamespace(execute_command=calls.append))
@@ -91,7 +107,7 @@ def test_nonexistent_request_does_not_crash_listener(tmp_path, monkeypatch):
     worker = threading.Thread(target=bridge.run, args=(tmp_path, "d" * 32, "e" * 64))
     worker.start()
     try:
-        wait_for(lambda: (tmp_path / "ready.json").exists())
+        assert ready_published.wait(5)
         transport = QueueTransport(json.loads((tmp_path / "ready.json").read_text()), 1)
         transport.submit("b" * 32)
         transport.submit(ident)
