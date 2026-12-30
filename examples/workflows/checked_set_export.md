@@ -18,7 +18,7 @@ python -B -m examples.workflows.checked_set_export --run-native --profile compac
 
 ## 4.13 上的长格式模型
 
-本机 4.13.4 读取同一份 20 列模型时，首行写成 `*KEYWORD_LONG` 会读出零节点号和零部件号。改用 `*KEYWORD LONG=Y` 后，full 和 compact 两个入口都能连续两次导出并保留 7 个集合的成员顺序。原样导出仍是默认行为。
+[本机 4.13.4 的对照试验](../../docs/decisions/evidence/p04-width-replay/report.md)中，读取同一份 20 列模型时，首行写成 `*KEYWORD_LONG` 会读出零节点号和零部件号。改用 `*KEYWORD LONG=Y` 后，full 和 compact 两个入口都能连续两次导出并保留 7 个集合的成员顺序。原样导出仍是默认行为。
 
 若你的模型用 `*KEYWORD_LONG` 声明长格式，可以显式指定 `--normalize-long-header`，让程序在工作副本里改写这个关键字。下面的命令可将 `compact` 换成 `full`。
 
