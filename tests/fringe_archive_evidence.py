@@ -132,6 +132,31 @@ def assert_current_window_reader(path, expected):
     assert current.replace(b", mixed_solid_eps=mixed_solid_eps", b"") == original
 
 
+# These native recordings predate the printable ASCII calibration. Check both
+# readers against their old bytes and the current implementation separately.
+_TITLE_READERS = {
+    PACKAGE / "fringe_image.py": (
+        "8207c4e8c7a324bc40a29182a24de49b100da54a179d7d94dee671288c0425a6",
+        "c16110891dd13830a57015209fd5993c0b85bbd3f4ee4071cbaf3063dbca1643",
+    ),
+    PACKAGE / "fringe_window_title.py": (
+        "5a2f2ec914bd4ec92a8187af3804914644f7c1710141ac7c272c751679949c12",
+        "888452f8358fd6e0186ceb295531c5f462bb122f160491b9da1d948e30d16d3e",
+    ),
+}
+
+
+def before_printable_titles(path):
+    if path not in _TITLE_READERS:
+        return before_binout_policy(path)
+    original, current = _TITLE_READERS[path]
+    assert path.resolve(strict=True) == path and _digest(path.read_bytes().replace(b"\r\n", b"\n")) == current
+    ref = "44ac085a2ef88c3593db8240d7f19bae32cc9414:" + path.relative_to(ROOT).as_posix()
+    measured = subprocess.check_output(["git", "show", ref], cwd=ROOT, timeout=20)
+    assert _digest(measured) == original
+    return measured
+
+
 def assert_archive_module(path, expected):
     """Match every module exactly, including both revisions of the four projection files."""
     assert path.resolve(strict=True) == path
@@ -149,4 +174,4 @@ def assert_archive_module(path, expected):
             return assert_current_render(path, expected)
     if path == SERVICE_PATH:
         return check_nonexport_service(path, expected)
-    assert _digest(before_binout_policy(path)) == expected, path
+    assert _digest(before_printable_titles(path)) == expected, path
