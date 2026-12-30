@@ -402,17 +402,18 @@ tasks:
     layer: T1
     target_tools: [save_model]
     depends_on: [P02]
-    status: partial
+    status: done
     existing: [export_keyword, checkpoint_gui_session, save_model]
     verification_level: L2
     gaps:
-      - 第三轮评审发现的 full 未知参数问题已有五版真实文件的 full 与 compact 复测。需独立复核两轮记录，包含写前差异、保存产物与输入保护。
+      - "适用于磁盘模型和已验证的 INCLUDE 文件树，不覆盖 GUI 内尚未落盘的编辑。"
       - 适用范围为磁盘文件树。compact 的 save_model 和 model.save_model 在描述、预览和执行时均显式拒绝 execution=gui，未自动转入批处理。尚未验证保存 GUI 内存中的未落盘模型。
       - 原路径保存重开在干净 e3b42fb 由 4.13/4.10 各12项无图形用例覆盖；新增模板警告保留为 partial/missing，旧 a181aa1 各11项保留历史。before_save 为规范化输入观察，after_reopen 在另存根目录以相对主文件名读取实际树；仅证明登记子集，不替代完整物理检查
       - 主文件 INCLUDE_PATH / INCLUDE_PATH_RELATIVE 与相对空搜索目录已有真实树读回。INCLUDE_TRANSFORM 已验证双实例壳板平移、旋转和编号偏移。AUTO_OFFSET、opaque、参数化文件名与嵌套 INCLUDE_PATH_RELATIVE 仍拒绝。根目录已有 lspost.db 的树在原生启动前拒绝，防止覆盖资产
       - 已登记的多个主文件可按引用路径查共享子件，在四版逐根保存重开。043 与 072 的属性文件相同，参数和材料不同。这两个根在四版的改参前、改参后和保存重开后已逐个核对壳厚度、用户 ID、连接关系与原生导出的材料号和截面字段。未登记装配、材料常数、载荷与接触仍需验证
       - save_model 读取磁盘树而非 GUI 未保存编辑；通用 UTF-8 中文主名读回仍未通过。专用 Windows ACP 936 客户端已在四版按两个中文原名读回模型和引用。GUI、4.8 与其他非 ASCII 文件名仍未验证；没有节点的模型仍被原生读取检查拒绝
     notes:
+      - "2026-12-30 第七轮独立评审通过。复核 80 次保存请求关联的 140 个原生作业，核对输入树、另存副本、重开计数和写前拒绝。"
       - 五版 full 与 compact 通过标准输入输出保存并重开 Bolt A，另核对显式零计数和空部件列表。对保存副本临时注入三种数据变化与空模型，40 次真实重开均报告具体差异，未登记成功产物。
       - 2026-12-27 第二轮评审认可磁盘模型的三条服务层记录。第三轮要求补核实际入口。8efc07c 复验 4.13 与 4.10.11 共 46 个原生进程，58 个文件与上次对应一致。4.14 空类型另有独立记录。
       - typed writes后的1289私有配置输入新两版各原12断言/23进程，业务仍10success1partial1expectedfailed；只新active指针切换，旧live和失败对象原样；source14与source40批次上下文实际绑定
@@ -472,6 +473,9 @@ tasks:
       - docs/decisions/evidence/i04-414-include/report.md
       - docs/decisions/evidence/p11-selection-contract-refresh/report.md
       - docs/decisions/evidence/v05-review-round2/report.md
+      - "docs/decisions/evidence/v05-review-round7/P11.md"
+      - "docs/decisions/evidence/v05-review-round7/report.md"
+      - "docs/decisions/evidence/p11-edited-include/report.md"
     acceptance:
       - 保存带 Include 的模型：结构保持（同 P02 判据）
       - 保存后自动原生重开，核对实体计数、Part 列表与预期一致，失败时返回差异
@@ -520,14 +524,15 @@ tasks:
     milestone: M2
     layer: T1
     target_tools: [result_info]
-    status: partial
-    verification_level: L1
+    status: done
+    verification_level: L2
     existing: [result_info, inspect_d3plot_scl, inspect_d3plot_database, inspect_result_fields, inspect_binout, inspect_binout_variable, inspect_lsreader, inspect_dpf_results]
     gaps:
-      - 审核02 P0-1 的标题关联已用三份配套关键字树独立核对 16 个 Part；仍缺完整原生属性对照与独立完成审阅，保持 partial。缺 part_ids 时用户 PID 未确认，不把标题序号用于部件过滤/部件历史
+      - "主文件缺少可靠的部件编号时，保留部件身份未确认的提示。核验状态时间不代表原生属性全部可用。"
       - 五版在 5 个样本上核对时间、末态存活实体、部件标题及可读历史变量。缺用户部件号的结果保持 partial，须显式提供配套关键字并核验连通性。可读通道数未覆盖所有格式。4.8 的 result_info 崩溃由 I04 跟踪
-    evidence: [docs/decisions/evidence/q01-inventory/pair-basic.md, docs/decisions/evidence/q01-native-comparison/time-d34.md, tests/test_result_overview.py, tests/test_result_overview_validity.py, docs/decisions/evidence/q01/report.md, docs/decisions/evidence/q01-validity/report.md, tests/test_result_overview_native.py, docs/decisions/evidence/q01-native-comparison/report.md, docs/decisions/evidence/q01-native-comparison/evidence.json, docs/decisions/evidence/q01-inventory/report.md, tests/test_inventory_build_compatibility.py, examples/workflows/paired_inventory.py, docs/decisions/evidence/q01-inventory/paired.md]
+    evidence: [docs/decisions/evidence/q01-inventory/pair-basic.md, docs/decisions/evidence/q01-native-comparison/time-d34.md, tests/test_result_overview.py, tests/test_result_overview_validity.py, docs/decisions/evidence/q01/report.md, docs/decisions/evidence/q01-validity/report.md, tests/test_result_overview_native.py, docs/decisions/evidence/q01-native-comparison/report.md, docs/decisions/evidence/q01-native-comparison/evidence.json, docs/decisions/evidence/q01-inventory/report.md, tests/test_inventory_build_compatibility.py, examples/workflows/paired_inventory.py, docs/decisions/evidence/q01-inventory/paired.md, docs/decisions/evidence/v05-review-round7/Q01-Q05.md, docs/decisions/evidence/v05-review-round7/report.md]
     notes:
+      - "2026-12-30 第七轮独立评审通过。五版复查 25 组结果清点和 25 组默认时间读数，核对 20,635 对状态时间。"
       - 审核02 标题修复与失效旧断言见 docs/decisions/evidence/q01-title-review02/report.md；产品 blob 绑定，后续改动须刷新或标记证据被取代
     acceptance:
       - 返回状态数、每个状态时间、可用变量（含 HSV 数量）、部件、单元类型、删除单元计数
@@ -566,9 +571,13 @@ tasks:
     milestone: M2
     layer: T1
     target_tools: [extract_field]
-    status: partial
+    status: done
+    notes:
+      - "2026-12-30 第七轮独立评审通过。核对 108 批原生导出共 551,700 个应力分量，并按原始删除字核对 453,094 个实体。"
+    verification_level: L2
     existing: [extract_field, extract_native_fields, extract_native_stress, extract_d3plot_field, extract_d3plot_stress, extract_nodal_results, extract_d3plot_nodal, extract_lsreader_nodal, export_dpf_result]
     gaps:
+      - "按存储点读取，坐标系沿用文件记录。壳层只采用逐实体唯一匹配的结果，多解和无解拒绝导出。"
       - extract_field(quantity=stress) 已复用共享读取/导出器输出六分量 CSV/NPZ，支持 Part、存储点及删除掩码；4.13/4.10 各八项原生对照通过，包含 548 个公开实体与壳内/中/外层的显式存储点配对，以及两个错配拒绝负例；独立客户端已对三点壳、五点壳和八点实体的指定选择器逐点比较六分量，四版本匹配一致。另有五点全零多解、HAT 二十点无解反例。仍缺通用壳层映射与多后端入口归并
       - 8 个工具按后端各一份；壳层未认证；实体积分点 2-8 原生返回错值被拒绝
       - review02 已拒绝多存储点壳/厚壳的隐式平均，显式 stored_point 对张量与标量共用；未解释 CMPFLG，坐标口径为 as stored。张量仍以两次整族 SHA256 检查执行期间输入不变，大结果性能优化待安全方案
@@ -600,6 +609,10 @@ tasks:
       - tests/test_wide_shell.py
       - docs/decisions/evidence/q03-wide-shell/report.md
       - docs/decisions/evidence/q02-shell-layer/report.md
+      - "docs/decisions/evidence/v05-review-round7/Q03-Q09.md"
+      - "docs/decisions/evidence/v05-review-round7/report.md"
+      - "docs/decisions/evidence/q03-serial-tensors/publication-audit.md"
+      - "docs/decisions/evidence/q03-serial-tensors/numeric-d80.md"
 
   - id: Q04
     owner: codex
@@ -641,10 +654,11 @@ tasks:
     milestone: M2
     layer: T1
     target_tools: [extract_history]
-    status: partial
-    verification_level: L1
+    status: done
+    verification_level: L2
     existing: [extract_history, extract_node_history]
     notes:
+      - "2026-12-30 第七轮独立评审通过。按用户编号核对节点、单元、部件和全局时程。25 组 d3plot 与 28 组数据库读数符合容差，另保留 5 个错层拒绝。"
       - 既有原生记录覆盖节点/solid 的 d3plot 与 Part/global 的 binout；请求消费 ModelRef/CurveSpec，保留历史记录但不据此标全任务完成
       - 新增beam axial_force存储标量历史，复用用户ID/alive/CSV；236212a上两份公共beam与LASSO原列逐值相等，非物理验证；干净43360dc的4.13两例具名原生参考共26记录，力/时间差0，仅有限L2，产品native_check仍拒绝。按需选列后转dtype，native_check预检明确拒绝；已知单位检查维度，未知标签不换算并标unverified
     evidence:
@@ -669,7 +683,12 @@ tasks:
       - tests/test_beam_axial_history.py
       - docs/decisions/evidence/q05-beam-axial/report.md
       - tests/test_beam_native_check_native.py
+      - "docs/decisions/evidence/v05-review-round7/Q01-Q05.md"
+      - "docs/decisions/evidence/v05-review-round7/report.md"
+      - "docs/decisions/evidence/q05-d3plot-histories/comparison-d56.md"
+      - "docs/decisions/evidence/q05-d3plot-histories/host-d81.md"
     gaps:
+      - "壳层须与指定存储点唯一匹配。部件与全局数据按可用结果库读取，未将缺失部件编号的结果视为有效。"
       - d3plot Part/global、tshell、其他梁量及更广 shell/版本原生对照仍缺；缺真实 part_ids 的 d3plot 部件时程明确拒绝，不用标题序号猜 PID；登记的显式壳槽位子集不将 Q05 升为 done
       - 单元 CSV 保留 alive/deletion_status/首次删除状态；缺数据显式 unknown。现有 stored_point 与独立 native_sampling 支持的壳历史在两版本各三配对及一错配拒绝通过，但非通用层映射；曲线运算拒绝显式 deleted/unknown，不自动裁剪或插值，其他消费者的有效性仍须逐项验证
       - 原生 d3plot 对照限节点及显式选点单元量、最多1000状态；Part/global 对照需显式单文件 binout；多点均值不映射为层，原生层选择独立于读取器槽位；MPP合并口径保留，4.8未验
@@ -899,10 +918,13 @@ tasks:
     layer: T1
     target_tools: [export_movie]
     depends_on: [Q02]
-    status: partial
+    status: done
+    notes:
+      - "2026-12-30 第七轮独立评审通过。五个版本各自导出 GIF 和 MP4，独立解码 25 帧，核对帧率、尺寸和 20 个首末帧。"
+    verification_level: L2
     existing: [export_gui_animation, export_gui_field_animation, control_gui_animation]
     gaps:
-      - 已完成五版内层等效应力动画与独立首末帧复验，待独立评审。中层极值不一致的请求仍然拒绝，未外推到所有场量和层位。
+      - "核对范围为已验证的壳内层等效应力。中层极值不一致时拒绝输出，GIF 帧率须能精确表示。"
     evidence:
       - docs/decisions/evidence/v05-review-round5/report.md
       - docs/decisions/evidence/q09-field-movie/von-mises-d56.json
@@ -910,6 +932,10 @@ tasks:
       - docs/decisions/evidence/q09-field-movie/report.md
       - docs/decisions/evidence/q09-field-movie/von-mises-d35b.json
       - docs/decisions/evidence/q09-field-movie/recheck-35b.md
+      - "docs/decisions/evidence/v05-review-round7/Q03-Q09.md"
+      - "docs/decisions/evidence/v05-review-round7/report.md"
+      - "docs/decisions/evidence/q09-field-movie/recheck-68.md"
+      - "docs/decisions/evidence/q09-field-movie/decoded-grids.json"
     acceptance:
       - 状态范围、步长、帧率可设；MP4 与 GIF 两种格式
       - 帧数、时间顺序、分辨率与参数一致；文件可解码
@@ -961,14 +987,16 @@ tasks:
     layer: T1
     target_tools: [check_energy]
     depends_on: [Q06]
-    status: partial
+    status: done
+    notes:
+      - "2026-12-30 第七轮独立评审通过。独立复核 35 个原生作业共 644,385 点，经两个 MCP 入口复验八项能量、残差和调用者给定的阈值。"
+    verification_level: L2
     existing: [assess_energy_balance, native_energy_postprocess, check_energy]
-    evidence: [docs/decisions/evidence/v05-review-round5/report.md, docs/decisions/evidence/q12-sliding-ratio/report.md, src/ls_prepost_mcp/energy_tools.py, tests/test_energy_validity.py, tests/test_energy_tools.py, tests/test_energy_corpus.py, docs/decisions/evidence/q12-validity/report.md]
+    evidence: [docs/decisions/evidence/v05-review-round5/report.md, docs/decisions/evidence/q12-sliding-ratio/report.md, src/ls_prepost_mcp/energy_tools.py, tests/test_energy_validity.py, tests/test_energy_tools.py, tests/test_energy_corpus.py, docs/decisions/evidence/q12-validity/report.md, docs/decisions/evidence/v05-review-round7/Q12.md, docs/decisions/evidence/v05-review-round7/report.md, docs/decisions/evidence/q12-review-round5/eight-fields-d81.md, docs/decisions/evidence/q12-sliding-ratio/binary-d77.md, docs/decisions/evidence/q12-native-binout/report.md, docs/decisions/evidence/q12-partition/report.md]
     gaps:
-      - 新 check_energy 已提供八项能量/显式阈值/MATSUM 分解，缺项留空且筛查单位不变；完成 L1 和公开读测，原生 L2 全量对照仍待补
+      - "缺失能量列保留未知。ASCII MATSUM 字段 eroded_he 的含义仍待核实，未将它当作侵蚀沙漏能。"
       - 非标准 binout 名明确拒绝；MPP 不同实体集合仍按共享读取器规则拒绝；未证实全部求解器输出变体
-      - 真实ASCII MATSUM含eroded_he，当前共享Q12读取器未解释该字段，eroded_hourglass_energy仍unknown；不填零，Q06该量明确拒绝，需独立映射依据
-      - '已关闭的 PR #57 历史能量缺陷在新实现中有针对性回归，旧代码未合入；新实现目前仅有 L1 和公开读取证据'
+      - "已关闭的 PR #57 历史能量缺陷在新实现中有针对性回归，旧代码未合入。"
     acceptance:
       - 总能量、动能、内能、沙漏能、滑移能、外功、阻尼能、侵蚀能逐项输出，并给出平衡残差
       - 阈值由调用者给定；未给定时只报告比例不下结论
