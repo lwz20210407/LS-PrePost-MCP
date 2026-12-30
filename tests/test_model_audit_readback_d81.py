@@ -7,6 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
+from tests.mixed_pick_evidence import before_mixed_picks
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "docs/decisions/evidence/p09-coverage-audit"
@@ -76,7 +77,7 @@ def test_current_audit_preserves_exact_defect_ids_and_clean_controls():
         if module == SERVICE_NAME:
             check_nonexport_service(ROOT / module, sha)
         else:
-            assert digest(ROOT / module) == sha, module
+            assert hashlib.sha256(before_mixed_picks(ROOT / module)).hexdigest() == sha, module
     reference = originals()
     jobs = set()
     outcomes = Counter()

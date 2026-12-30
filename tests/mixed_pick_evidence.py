@@ -23,9 +23,22 @@ CHANGES = {
 }
 
 
-def before_mixed_picks(path):
-    """Pin the current bytes; reverse only the endpoint loop and explicit source checks."""
+def at_mixed_capture(path):
+    """D103 used a literal verb in an error. The parser has already validated that token."""
     raw = path.read_bytes().replace(b"\r\n", b"\n")
+    if path == PICKS:
+        assert path.resolve(strict=True) == path
+        assert hashlib.sha256(raw).hexdigest() == "7aeac34ba9251e159ad1f918f48e4bf198cf28994c0bc61fefdc16576e256cc4"
+        start = b'if len(words) != 5 or words[0].lower() != "genselect"'
+        assert start in raw and raw.count(b"{words[0].lower()} requires") == 1
+        raw = raw.replace(b"{words[0].lower()} requires", b"genselect requires")
+        assert hashlib.sha256(raw).hexdigest() == CHANGES[path][1]
+    return raw
+
+
+def before_mixed_picks(path):
+    """Check the earlier endpoint loop and the absence of explicit source checks."""
+    raw = at_mixed_capture(path)
     if path not in CHANGES:
         return raw
     measured, current = CHANGES[path]

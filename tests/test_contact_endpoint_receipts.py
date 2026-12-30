@@ -15,6 +15,7 @@ from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.script_parameters import render_cfile
 from ls_prepost_mcp.service import Service
 from tests.contact_audit_scope import check_source, raw
+from tests.mixed_pick_evidence import before_mixed_picks
 from tests.p06_p09_replay import check_after_d62
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -131,7 +132,7 @@ def check_replay_source(original):
         elif name in updated:
             assert original[name]["sha256_lf"] == updated[name]
         else:
-            before = measured_yaml(path) if path.name == "recipe.yaml" else lf(path)
+            before = measured_yaml(path) if path.name == "recipe.yaml" else before_mixed_picks(path)
             assert sha(before) == original[name]["sha256_lf"]
 
 

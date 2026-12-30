@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.mixed_pick_evidence import CHANGES, before_mixed_picks
+from tests.mixed_pick_evidence import CHANGES, at_mixed_capture, before_mixed_picks
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence"
@@ -51,7 +51,7 @@ def test_mixed_picks_bind_bolt_and_checked_versions():
     assert set(old) == set(new) and len(new) == 7
     assert {ROOT / n: (old[n], h) for n, h in new.items() if old[n] != h} == CHANGES
     for name, token in new.items():
-        assert sha((ROOT / name).read_bytes().replace(b"\r\n", b"\n")) == token
+        assert sha(at_mixed_capture(ROOT / name)) == token
         assert sha(before_mixed_picks(ROOT / name)) == old[name]
 
 

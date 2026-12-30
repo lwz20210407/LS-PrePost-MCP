@@ -5,6 +5,7 @@ import subprocess
 from pathlib import Path
 
 from tests.export_notice_evidence import SERVICE_PATH, service_before_notice
+from tests.mixed_pick_evidence import before_mixed_picks
 from tests.native_xy_evidence import checked_d93_source
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,7 +32,7 @@ def checked_source(path):
         return service_before_notice(path)
     if path == TARGET.parent / "native/versions.py":
         return checked_d93_source(path)
-    raw = checked_d93_source(path) if path == TARGET else path.read_bytes().replace(b"\r\n", b"\n")
+    raw = checked_d93_source(path) if path == TARGET else before_mixed_picks(path)
     if path != TARGET:
         return raw
     name = path.relative_to(ROOT).as_posix()
