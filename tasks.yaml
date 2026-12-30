@@ -1154,15 +1154,18 @@ tasks:
     layer: T1
     target_tools: [record_to_recipe]
     depends_on: [A02, A08]
-    status: partial
+    status: done
+    verification_level: L2
     existing: [start_session_recording, stop_session_recording, import_command_recording, parameterize_workflow]
     gaps:
+      - "核验范围为程序驱动的 4.13 GUI 会话。未知命令逐字节保留，缺少业务判定条件时回放结论仍为 unverified。"
       - 已用批处理生成的原生测距记录验证双节点参数化、生成 L2 骨架及无图形回放。圆柱壳教程在四版恢复录制参数、移除视图命令并生成新网格，4.13 实跑生成的测试。另在 4.13 自建 GUI 会话完成螺栓出图录制、两种配置转换和两次独立回放。程序驱动的录制尚未覆盖人工交互。
       - record_to_recipe 原样保留未知行并标记 unverified，允许用户显式调用 run_recipe 回放。旧的 import_command_recording 生成类型化 GUI 工作流，未映射步骤仍需复核，不能静默跳过。
     notes:
+      - "2026-12-30 第七轮独立评审通过。核对两场 4.13 GUI 录制的 20 条命令、四套配方及两参数四组回放的八个距离值，另查三次生成测试的实跑结果。"
       - 4.13 同一录制配方完成四组独立参数对照。单独改变引用节点或目标节点，八个距离均与节点坐标计算值相符。
       - 默认生成的 L2 骨架分别以原始录制、附加 exit 和附加 quit 的副本完成原生批处理。无输出合同时核对执行完成标记、日志与实体数，业务结论保留为 unverified。
-    evidence: [docs/decisions/evidence/a07-recording-review/report.md, docs/decisions/evidence/a07-reference-target/report.md, tests/test_recording_factorial_evidence.py, docs/decisions/evidence/v05-review-round5/report.md, tests/test_gui_recorded_recipe_evidence.py, docs/decisions/evidence/a07-bolt-replay/report.md, docs/decisions/evidence/a07-mcp-handoff/report.md, examples/workflows/record_to_recipe.py, tests/test_record_to_recipe.py, docs/decisions/evidence/a07-recording/report.md, examples/workflows/cylinder_recipe.py, tests/test_cylinder_recipe.py, docs/decisions/evidence/a07-cylinder/report.md, examples/workflows/recorded_history.py, tests/test_recorded_history.py, docs/decisions/evidence/a07-recorded-history/report.md, docs/decisions/evidence/a07-gui-bolt/report.md, tests/test_gui_bolt_recording_evidence.py]
+    evidence: [docs/decisions/evidence/a07-recording-review/report.md, docs/decisions/evidence/a07-reference-target/report.md, tests/test_recording_factorial_evidence.py, docs/decisions/evidence/v05-review-round5/report.md, tests/test_gui_recorded_recipe_evidence.py, docs/decisions/evidence/a07-bolt-replay/report.md, docs/decisions/evidence/a07-mcp-handoff/report.md, examples/workflows/record_to_recipe.py, tests/test_record_to_recipe.py, docs/decisions/evidence/a07-recording/report.md, examples/workflows/cylinder_recipe.py, tests/test_cylinder_recipe.py, docs/decisions/evidence/a07-cylinder/report.md, examples/workflows/recorded_history.py, tests/test_recorded_history.py, docs/decisions/evidence/a07-recorded-history/report.md, docs/decisions/evidence/a07-gui-bolt/report.md, tests/test_gui_bolt_recording_evidence.py, docs/decisions/evidence/v05-review-round7/A07.md, docs/decisions/evidence/v05-review-round7/report.md]
     acceptance:
       - 读取一次 GUI 会话的命令记录，剔除纯视图噪声，生成 cfile 或 .mac 配方
       - 未识别命令原样保留并标记 unverified，不丢弃、不阻止回放
