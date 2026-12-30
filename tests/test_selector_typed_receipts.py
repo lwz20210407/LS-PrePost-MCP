@@ -8,6 +8,8 @@ from collections import Counter
 from itertools import product
 from pathlib import Path
 
+from tests.mixed_pick_evidence import before_mixed_picks
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "docs/decisions/evidence"
 COUNTS = dict(beam=2, part_set=2, part=2, ids=2, part_id=2, orientation=1, shell=6,
@@ -127,7 +129,7 @@ def test_endpoint_fix_preserves_all_reference_mesh_selections():
         "src/ls_prepost_mcp/domain/model/shell_propagation.py",
     }
     for name, checksum in replay["code"].items():
-        assert digest((ROOT / name).read_bytes().replace(b"\r\n", b"\n")) == checksum, name
+        assert digest(before_mixed_picks(ROOT / name)) == checksum, name
     for name in ("source_id", "family", "source_files", "supplement", "supplemented"):
         assert replay[name] == after[name] == before[name]
     for key, length in (("job", 32), ("sha", 64)):

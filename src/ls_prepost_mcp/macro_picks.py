@@ -146,5 +146,5 @@ def verify_domains(binding, macro, code):
             pick = binding["picks"].get(name)
             if pick is not None and pick["entity_type"] != source:
                 raise syntax_error(
-                    number, f"genselect requires {source}, but macro pick {name} identifies {pick['entity_type']}"
+                    number, f"{words[0].lower()} requires {source}, but macro pick {name} identifies {pick['entity_type']}"
                 )
