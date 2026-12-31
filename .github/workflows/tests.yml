@@ -27,7 +27,7 @@ jobs:
           - {os: windows-latest, python: "3.11"}
           - {os: windows-latest, python: "3.12"}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: ${{ matrix.os == 'windows-latest' && 45 || 20 }}
     env:
       UV_PYTHON: ${{ matrix.python }}
       UV_PYTHON_DOWNLOADS: never
