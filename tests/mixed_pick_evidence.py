@@ -1,6 +1,7 @@
 """Reconstruct all three readers for historical measurements before the A05 mixed picks fix."""
 
 import hashlib
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "src/ls_prepost_mcp"
@@ -39,6 +40,14 @@ def at_mixed_capture(path):
 def before_mixed_picks(path):
     """Check the earlier endpoint loop and the absence of explicit source checks."""
     raw = at_mixed_capture(path)
+    if path == ROOT.parents[1] / "examples/workflows/paired_identify.py":
+        # The old client expected BEAM in the omissions of element queries.
+        assert path.resolve(strict=True) == path
+        assert hashlib.sha256(raw).hexdigest() == "ae8a4e4ba4c5b27e59712fd822efdb780da89ac076f4893367c02b90e41cda4b"
+        ref = "9a9983a75954c9d258dae2ac924f8c8a5ee3e972:examples/workflows/paired_identify.py"
+        raw = subprocess.check_output(["git", "show", ref], cwd=ROOT, timeout=15)
+        assert hashlib.sha256(raw).hexdigest() == "dcef12d6d184f00a245a4d5e50eeff5315ac5d42ad168d19dd1c26cd63147cec"
+        return raw
     if path not in CHANGES:
         return raw
     measured, current = CHANGES[path]
