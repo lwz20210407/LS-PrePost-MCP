@@ -21,7 +21,8 @@
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-stdio-176B68)
-![Native](https://img.shields.io/badge/LS--PrePost-Windows%204.13.4-24589C)
+[![LS-PrePost Windows 4.13.4](https://img.shields.io/badge/LS--PrePost-Windows%204.13.4-24589C)](#versions)
+[![LSPP 批量 PNG 4.10–4.14（4.11 仅开发分支）](https://img.shields.io/badge/LSPP%20Batch%20PNG-4.10%E2%80%934.14%2A-176B68)](#versions)
 ![Package](https://img.shields.io/badge/Package-v0.4.0-49566E)
 [![License](https://img.shields.io/badge/License-MIT-278653)](LICENSE)
 
