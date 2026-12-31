@@ -1,7 +1,7 @@
 """Select one bounded .mac block via MCP stdio. Preview unless --native-executable is provided.
 
-Accepted blocks clear a selection, target nodes or shells, add a node, shell or part
-by parameter and save one job-local .k file. The host selects the block. LS-PrePost
+Accepted blocks clear a selection, pick a node, shell or solid by ID or select
+shells or solids by part, then save one job-local .k file. The host selects the block. LS-PrePost
 reads its parameter references in a command file, without invoking the Macro panel.
 Run from a source checkout with python -m examples.workflows.mcp_macro_replay.
 """
@@ -26,6 +26,8 @@ KINDS = {
     ("node", "node"): ("pick_node", "n"),
     ("shell", "shell"): ("pick_shell", "e"),
     ("shell", "part"): ("shells_of_part", "p"),
+    ("solid", "solid"): ("pick_solid", "e"),
+    ("solid", "part"): ("solids_of_part", "p"),
 }
 SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,47}\.k")
 
@@ -78,10 +80,10 @@ def inspect_block(text, name):
     (n0, clear), (n1, target), (n2, add), (n3, save) = commands
     if clear != "genselect clear":
         raise syntax_error(n0, "Expected genselect clear")
-    target = re.fullmatch(r"genselect target (node|shell)", target)
+    target = re.fullmatch(r"genselect target (node|shell|solid)", target)
     if not target:
-        raise syntax_error(n1, "Target must be node or shell")
-    add = re.fullmatch(r"genselect (node|shell) add (node|shell|part) (\S+)", add)
+        raise syntax_error(n1, "Target must be node, shell or solid")
+    add = re.fullmatch(r"genselect (node|shell|solid) add (node|shell|solid|part) (\S+)", add)
     if not add or add[1] != target[1] or (add[1], add[2]) not in KINDS:
         raise syntax_error(n2, "Unsupported selection command or target")
     kind, suffix = KINDS[add[1], add[2]]
@@ -184,7 +186,7 @@ async def prepare(session, profile, text, name, params, selector, source, snapsh
         values[spec["key"]] = row["entity_id"]
         jobs = {spec["key"]: query.job_id}
     spec, uid, outputs, compiled, bound, meta = plan(text, name, values)
-    geometry = gate.reference(snapshot, spec["kind"], uid)
+    geometry, solid_sha = gate.selection_reference(snapshot, spec["kind"], uid)
     counts = {"nodes": len(geometry[0])}
     first = await call(
         session,
@@ -281,6 +283,8 @@ async def prepare(session, profile, text, name, params, selector, source, snapsh
         command=gate.ENTRY,
         scope="Host-selected single-block command-file replay. No native Macro/Exec or interactive picking.",
     )
+    if solid_sha is not None:
+        summary["solid_topology_sha256"] = solid_sha
     return summary, geometry, dep_sha
 
 

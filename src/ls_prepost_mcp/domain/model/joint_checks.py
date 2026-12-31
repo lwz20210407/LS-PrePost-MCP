@@ -7,7 +7,8 @@ be read makes the ownership it would have defined unverified; it never turns int
 
 Joint rules (R17 Vol I *CONSTRAINED_JOINT and Figures 10-16 to 10-24): odd nodes on rigid body A,
 even nodes on rigid body B; node pairs (1,2), (3,4), (5,6) coincide initially (universal: 1-3 and
-2-4 perpendicular instead of 3 = 4). A translational motor uses N2-N3 for direction and N3
+2-4 perpendicular instead of 3 = 4). Cylindrical N3=0 joins a non-rigid N1 to the axis
+through N2 and N4 (R17 Vol I p. 10-62). A translational motor uses N2-N3 for direction and N3
 may belong to either rigid body (Figure 10-23). Warn at 1e-4 times the axis length and
 report an error at 1e-2 times that length.
 """
@@ -393,8 +394,10 @@ def uses_lagrange(deck: KeywordDeck) -> bool:
 def _check_one(kind: str, site: dict, n: dict, bodies: RigidBodies, position: dict, size: float, out: dict,
                pairs: dict) -> None:
     required, coincident, dof = RULES[kind]
-    if kind == "CYLINDRICAL" and n[3] == 0:  # node 1 may sit on a deformable body (R17 remark)
-        required, coincident = (1, 2, 4), ()
+    point = kind == "CYLINDRICAL" and n[3] == 0
+    if point:
+        # R17 Vol I p. 10-62. A point on a line has two transverse constraints.
+        required, coincident, dof = (1, 2, 4), ((1, 2),), 2
     problems = _geometry(kind, n, required, coincident, position, size, site)
     for level, finding in problems:
         out[level].append(finding)
@@ -402,12 +405,15 @@ def _check_one(kind: str, site: dict, n: dict, bodies: RigidBodies, position: di
         return
     a_nodes = [n[i] for i in required if i % 2 == 1 and not (kind == "TRANSLATIONAL_MOTOR" and i == 3)]
     b_nodes = [n[i] for i in required if i % 2 == 0]
-    if kind == "CYLINDRICAL" and n[3] == 0:
-        a_nodes = []
-    a, b, finding = _sides(bodies, a_nodes, b_nodes, site)
+    if point:
+        conflict = _multiple_owners(bodies, n, required, site)
+        if conflict:
+            out[conflict[0]].append(conflict[1])
+            return
+    a, b, finding = _sides(bodies, a_nodes, b_nodes, site, point=point)
     if finding:
         out[finding[0]].append(finding[1])
-        if finding[0] != "warnings" or a is None or b is None:
+        if point or finding[0] != "warnings" or a is None or b is None:
             return
     if kind == "TRANSLATIONAL_MOTOR":
         finding = _direction_owner(bodies, n, site)
@@ -415,18 +421,18 @@ def _check_one(kind: str, site: dict, n: dict, bodies: RigidBodies, position: di
             out[finding[0]].append(finding[1])
             return
     summary = {**site, "kind": kind, "nodes": {f"n{i}": n[i] for i in required}, "body_a": a, "body_b": b,
-               "constrained_dof": dof, "free": list(FREE[kind])}
+               "constrained_dof": dof, "free": ["translation along the N2-N4 axis"] if point else list(FREE[kind])}
     out["joints"].append(summary)
-    if dof is not None and a != b:
+    # A point has no independent rigid body. Do not group unrelated nodes as one body.
+    if not point and dof is not None and a != b:
         axis = position[n[3]] - position[n[1]] if 3 in required and n[3] else None
         pairs.setdefault(frozenset((str(a), str(b))), []).append((kind, axis, position[n[1]], site))
 
 
-def _direction_owner(bodies: RigidBodies, n: dict, site: dict) -> tuple[str, dict] | None:
-    """R17 Vol I, Figure 10-23 allows the direction node on either motor body."""
+def _multiple_owners(bodies: RigidBodies, n: dict, slots: tuple, site: dict) -> tuple[str, dict] | None:
     # Resolve merges first. Independent rigid bodies may not share any node
     # (R17 Vol I, *CONSTRAINED_RIGID_BODIES, Remark 2).
-    for slot in (1, 2, 3):
+    for slot in slots:
         node = n[slot]
         owners = bodies.of(node)
         if len(owners) > 1:
@@ -434,6 +440,14 @@ def _direction_owner(bodies: RigidBodies, n: dict, site: dict) -> tuple[str, dic
             if bodies.unverified:
                 return "unverified", {**finding, "reason": f"cannot verify N{slot} node {node}: {bodies.unverified[0]}"}
             return "errors", {**finding, "message": f"N{slot} node {node} belongs to independent rigid bodies {sorted(owners)}"}
+    return None
+
+
+def _direction_owner(bodies: RigidBodies, n: dict, site: dict) -> tuple[str, dict] | None:
+    """R17 Vol I, Figure 10-23 allows the direction node on either motor body."""
+    conflict = _multiple_owners(bodies, n, (1, 2, 3), site)
+    if conflict:
+        return conflict
     node = n[3]
     owners = bodies.of(node)
     if owners & (bodies.of(n[1]) | bodies.of(n[2])):
@@ -457,19 +471,23 @@ def _geometry(kind: str, n: dict, required: tuple, coincident: tuple, position: 
     if not math.isfinite(size):
         return [("unverified", {**site, "reason": "Joint model extent exceeds the finite coordinate range"})]
     p = {i: position[n[i]] for i in required}
-    axis_start = 2 if kind == "TRANSLATIONAL_MOTOR" else 1
-    scale = math.dist(p[3], p[axis_start]) if 3 in p else size
-    if 3 in p and scale <= 1e-12 * max(size, 1.0):
-        return [("errors", {**site, "kind": "joint_zero_axis", "message": f"N{axis_start} and N3 coincide, the axis is undefined"})]
+    point = kind == "CYLINDRICAL" and 3 not in p
+    axis_start = 2 if point or kind == "TRANSLATIONAL_MOTOR" else 1
+    axis_end = 4 if point else 3
+    scale = math.dist(p[axis_end], p[axis_start]) if axis_end in p else size
+    if axis_end in p and scale <= 1e-12 * max(size, 1.0):
+        message = f"N{axis_start} and N{axis_end} coincide, the axis is undefined"
+        return [("errors", {**site, "kind": "joint_zero_axis", "message": message})]
     for i, j in coincident:
         gap = math.dist(p[i], p[j])
         if gap > ERROR * scale:
             found.append(("errors", {**site, "kind": "joint_nodes_not_coincident", "pair": [n[i], n[j]], "gap": gap,
                                      "message": f"N{i} and N{j} are {gap:.4g} apart (axis length {scale:.4g})"}))
         elif gap > WARN * scale:
+            threshold = "the check warns beyond" if point else "the solver warns beyond"
             found.append(("warnings", {**site, "kind": "joint_nodes_not_coincident", "pair": [n[i], n[j]], "gap": gap,
-                                       "message": f"N{i} and N{j} are {gap:.4g} apart; the solver warns beyond "
-                                                  f"1e-4 x |N{axis_start}N3| = {WARN * scale:.4g}"}))
+                                       "message": f"N{i} and N{j} are {gap:.4g} apart; {threshold} "
+                                                  f"1e-4 x |N{axis_start}N{axis_end}| = {WARN * scale:.4g}"}))
     if kind == "UNIVERSAL":
         u, v = (p[3] - p[1]) / scale, p[4] - p[2]
         length = math.hypot(*v)
@@ -490,7 +508,7 @@ def _geometry(kind: str, n: dict, required: tuple, coincident: tuple, position: 
     return found
 
 
-def _sides(bodies: RigidBodies, a_nodes: list[int], b_nodes: list[int], site: dict):
+def _sides(bodies: RigidBodies, a_nodes: list[int], b_nodes: list[int], site: dict, *, point: bool = False):
     """(body A, body B, finding) from the bodies shared by the odd and by the even nodes."""
     def common(group: list[int]) -> tuple[set[Body], list[int]]:
         free = [node for node in group if not bodies.of(node)]
@@ -499,7 +517,11 @@ def _sides(bodies: RigidBodies, a_nodes: list[int], b_nodes: list[int], site: di
 
     a, free_a = common(a_nodes)
     b, free_b = common(b_nodes)
-    free = free_a + free_b
+    if point and bodies.unverified:
+        return None, None, ("unverified", {
+            **site, "reason": f"cannot determine cylindrical point or axis ownership: {bodies.unverified[0]}"
+        })
+    free = free_b if point else free_a + free_b
     if free:
         finding = {**site, "kind": "joint_node_not_on_rigid_body", "nodes": free}
         if bodies.unverified:
@@ -509,12 +531,15 @@ def _sides(bodies: RigidBodies, a_nodes: list[int], b_nodes: list[int], site: di
         return None, None, ("errors", {
             **finding, "message": f"nodes {free} belong to no rigid part, extra-node set or nodal rigid body"
         })
-    if not a or not b:
-        side, group = ("odd (A)", a_nodes) if not a else ("even (B)", b_nodes)
+    split_a = not a and not point
+    if split_a or not b:
+        side, group = ("odd (A)", a_nodes) if split_a else ("even (B)", b_nodes)
         owners = {node: sorted(bodies.of(node)) for node in group}
+        message = f"the {side} nodes are not on one common rigid body: {owners}"
+        if not point:
+            message += " (R11 Warning 30485; the joint then holds only N1's body)"
         return None, None, ("errors", {**site, "kind": "joint_side_split", "nodes": group, "owners": owners,
-                                       "message": f"the {side} nodes are not on one common rigid body: {owners} "
-                                                  "(R11 Warning 30485; the joint then holds only N1's body)"})
+                                       "message": message})
     pick = lambda group: sorted(group)[0] if len(group) == 1 else sorted(group)  # noqa: E731
     if a & b:
         same = sorted(a & b)[0]
@@ -523,6 +548,12 @@ def _sides(bodies: RigidBodies, a_nodes: list[int], b_nodes: list[int], site: di
             **site, "kind": "joint_same_body", "body": same,
             "message": "both sides belong to the same rigid body" + (" (parts merged by *CONSTRAINED_RIGID_BODIES)"
                                                                      if merged else "") + "; the joint has no effect"})
+    if point:
+        if a:
+            return None, None, ("unverified", {
+                **site, "reason": f"cylindrical N3=0 requires a non-rigid point for this check, N1 belongs to {pick(a)}"
+            })
+        return None, pick(b), None
     return pick(a), pick(b), None
 
 

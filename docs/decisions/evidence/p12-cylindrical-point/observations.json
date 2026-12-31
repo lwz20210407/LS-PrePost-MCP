@@ -1,0 +1,1441 @@
+{
+  "operation": "check_model",
+  "native": false,
+  "solver": false,
+  "driver": "c0f6134dcec752b50a0cb0aeb5228b1f0783ff34f50d211c384b8208077afaef",
+  "fixture": {
+    "line_ending": "CRLF",
+    "prefix": [
+      "*KEYWORD",
+      "*NODE",
+      "       1           -20.0           -20.0             5.0",
+      "       2            20.0           -20.0             5.0",
+      "       3            20.0            20.0             5.0",
+      "       4           -20.0            20.0             5.0",
+      "       5           -20.0           -20.0            25.0",
+      "       6            20.0           -20.0            25.0",
+      "       7            20.0            20.0            25.0",
+      "       8           -20.0            20.0            25.0",
+      "     101            -5.0            -5.0          -200.0",
+      "     102             5.0            -5.0          -200.0",
+      "     103             5.0             5.0          -200.0",
+      "     104            -5.0             5.0          -200.0",
+      "     105            -5.0            -5.0             0.0",
+      "     106             5.0            -5.0             0.0",
+      "     107             5.0             5.0             0.0",
+      "     108            -5.0             5.0             0.0",
+      "     201            30.0            -5.0           -10.0",
+      "     202            50.0            -5.0           -10.0",
+      "     203            50.0             5.0           -10.0",
+      "     204            30.0             5.0           -10.0",
+      "     205            30.0            -5.0             0.0",
+      "     206            50.0            -5.0             0.0",
+      "     207            50.0             5.0             0.0",
+      "     208            30.0             5.0             0.0",
+      "*ELEMENT_SOLID",
+      "       1       1       1       2       3       4       5       6       7       8",
+      "     101       2     101     102     103     104     105     106     107     108",
+      "     201       3     201     202     203     204     205     206     207     208",
+      "*SECTION_SOLID",
+      "         1         1",
+      "*PART",
+      "base",
+      "         1         1         1",
+      "*PART",
+      "bar",
+      "         2         1         2",
+      "*PART",
+      "plate",
+      "         3         1         3",
+      "*MAT_RIGID",
+      "         1  7.85e-09  210000.0       0.3",
+      "       1.0       7.0       7.0",
+      "       0.0",
+      "*MAT_RIGID",
+      "         2  7.85e-09  210000.0       0.3",
+      "       0.0",
+      "       0.0"
+    ],
+    "variants": {
+      "valid": [
+        "*MAT_ELASTIC",
+        "         3   7.85e-9  210000.0       0.3",
+        "*NODE",
+        "     209            30.0            -5.0           -10.0",
+        "     210            30.0            -5.0            10.0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       209         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       210         0",
+        "*CONSTRAINED_JOINT_CYLINDRICAL_ID",
+        "         7elastic pin",
+        "       201       209         0       210",
+        "*END"
+      ],
+      "blank": [
+        "*MAT_ELASTIC",
+        "         3   7.85e-9  210000.0       0.3",
+        "*NODE",
+        "     209            30.0            -5.0           -10.0",
+        "     210            30.0            -5.0            10.0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       209         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       210         0",
+        "*CONSTRAINED_JOINT_CYLINDRICAL_ID",
+        "         7elastic pin",
+        "       201       209                 210",
+        "*END"
+      ],
+      "gap": [
+        "*MAT_ELASTIC",
+        "         3   7.85e-9  210000.0       0.3",
+        "*NODE",
+        "     209            31.0            -5.0           -10.0",
+        "     210            30.0            -5.0            10.0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       209         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       210         0",
+        "*CONSTRAINED_JOINT_CYLINDRICAL_ID",
+        "         7elastic pin",
+        "       201       209         0       210",
+        "*END"
+      ],
+      "small_gap": [
+        "*MAT_ELASTIC",
+        "         3   7.85e-9  210000.0       0.3",
+        "*NODE",
+        "     209           30.01            -5.0           -10.0",
+        "     210            30.0            -5.0            10.0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       209         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       210         0",
+        "*CONSTRAINED_JOINT_CYLINDRICAL_ID",
+        "         7elastic pin",
+        "       201       209         0       210",
+        "*END"
+      ],
+      "collapsed": [
+        "*MAT_ELASTIC",
+        "         3   7.85e-9  210000.0       0.3",
+        "*NODE",
+        "     209            30.0            -5.0           -10.0",
+        "     210            30.0            -5.0           -10.0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       209         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       210         0",
+        "*CONSTRAINED_JOINT_CYLINDRICAL_ID",
+        "         7elastic pin",
+        "       201       209         0       210",
+        "*END"
+      ],
+      "free4": [
+        "*MAT_ELASTIC",
+        "         3   7.85e-9  210000.0       0.3",
+        "*NODE",
+        "     209            30.0            -5.0           -10.0",
+        "     210            30.0            -5.0            10.0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       209         0",
+        "*CONSTRAINED_JOINT_CYLINDRICAL_ID",
+        "         7elastic pin",
+        "       201       209         0       210",
+        "*END"
+      ],
+      "free2": [
+        "*MAT_ELASTIC",
+        "         3   7.85e-9  210000.0       0.3",
+        "*NODE",
+        "     209            30.0            -5.0           -10.0",
+        "     210            30.0            -5.0            10.0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       210         0",
+        "*CONSTRAINED_JOINT_CYLINDRICAL_ID",
+        "         7elastic pin",
+        "       201       209         0       210",
+        "*END"
+      ],
+      "split": [
+        "*MAT_ELASTIC",
+        "         3   7.85e-9  210000.0       0.3",
+        "*NODE",
+        "     209            30.0            -5.0           -10.0",
+        "     210            30.0            -5.0            10.0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       209         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         1       210         0",
+        "*CONSTRAINED_JOINT_CYLINDRICAL_ID",
+        "         7elastic pin",
+        "       201       209         0       210",
+        "*END"
+      ],
+      "point_a": [
+        "*MAT_ELASTIC",
+        "         3   7.85e-9  210000.0       0.3",
+        "*NODE",
+        "     209            30.0            -5.0           -10.0",
+        "     210            30.0            -5.0            10.0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       209         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       210         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         1       201         0",
+        "*CONSTRAINED_JOINT_CYLINDRICAL_ID",
+        "         7elastic pin",
+        "       201       209         0       210",
+        "*END"
+      ],
+      "point_b": [
+        "*MAT_ELASTIC",
+        "         3   7.85e-9  210000.0       0.3",
+        "*NODE",
+        "     209            30.0            -5.0           -10.0",
+        "     210            30.0            -5.0            10.0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       209         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       210         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       201         0",
+        "*CONSTRAINED_JOINT_CYLINDRICAL_ID",
+        "         7elastic pin",
+        "       201       209         0       210",
+        "*END"
+      ],
+      "multiple": [
+        "*MAT_ELASTIC",
+        "         3   7.85e-9  210000.0       0.3",
+        "*NODE",
+        "     209            30.0            -5.0           -10.0",
+        "     210            30.0            -5.0            10.0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       209         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       210         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         1       209         0",
+        "*CONSTRAINED_JOINT_CYLINDRICAL_ID",
+        "         7elastic pin",
+        "       201       209         0       210",
+        "*END"
+      ],
+      "merged": [
+        "*MAT_ELASTIC",
+        "         3   7.85e-9  210000.0       0.3",
+        "*NODE",
+        "     209            30.0            -5.0           -10.0",
+        "     210            30.0            -5.0            10.0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       209         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       210         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         1       209         0",
+        "*CONSTRAINED_RIGID_BODIES",
+        "         2         1",
+        "*CONSTRAINED_JOINT_CYLINDRICAL_ID",
+        "         7elastic pin",
+        "       201       209         0       210",
+        "*END"
+      ],
+      "missing4": [
+        "*MAT_ELASTIC",
+        "         3   7.85e-9  210000.0       0.3",
+        "*NODE",
+        "     209            30.0            -5.0           -10.0",
+        "     210            30.0            -5.0            10.0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       209         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       210         0",
+        "*CONSTRAINED_JOINT_CYLINDRICAL_ID",
+        "         7elastic pin",
+        "       201       209         0         0",
+        "*END"
+      ],
+      "unknown4": [
+        "*MAT_ELASTIC",
+        "         3   7.85e-9  210000.0       0.3",
+        "*NODE",
+        "     209            30.0            -5.0           -10.0",
+        "     210            30.0            -5.0            10.0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       209         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       210         0",
+        "*CONSTRAINED_JOINT_CYLINDRICAL_ID",
+        "         7elastic pin",
+        "       201       209         0       299",
+        "*END"
+      ],
+      "ordinary": [
+        "*MAT_ELASTIC",
+        "         3   7.85e-9  210000.0       0.3",
+        "*NODE",
+        "     209            30.0            -5.0           -10.0",
+        "     210            30.0            -5.0             0.0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       209         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         2       210         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         1       201         0",
+        "*CONSTRAINED_EXTRA_NODES_NODE",
+        "         1       205         0",
+        "*CONSTRAINED_JOINT_CYLINDRICAL_ID",
+        "         7elastic pin",
+        "       201       209       205       210",
+        "*END"
+      ]
+    }
+  },
+  "versions": [
+    {
+      "head": "5701631a1d66aebdd7980012a422eeebccc0dfe4",
+      "snapshot": "a25ff4b79a09f7eae72dde0ef34a69ba72dcfe354307360d6215ece3af8ada5e",
+      "source_count": 1504,
+      "sources": {
+        "src/ls_prepost_mcp/domain/model/joint_checks.py": "50f2a61a3d75d7b7efb8f31c6ebbb182fc9c253b681943c701b9db73570cccfa",
+        "src/ls_prepost_mcp/domain/model/operations.py": "5f97c0928ca75bd8997ad435387557e0f2c0d73f8f27152a679062fa1d895bce",
+        "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+        "tests/test_keyword_engine_joints.py": "d17338e7225f88db4a3bd854bebbe24cae84eb37591d0d919dac2e2d4f800f0c"
+      },
+      "receipts": "6f731524f44f90c785b2845b168ce983e2bc171f71c459196601e00be1f1bdea",
+      "cases": [
+        {
+          "profile": "full",
+          "name": "valid",
+          "model": "52219b7db8168d726e7844025bd4d75fd375d5c9a9f191ca2689bd0ac4e0392c",
+          "request": "b7896c5c049d75d22e51f5b4bb2816d58b203cee10ab70c34833170936d8aa46",
+          "reply": "2a7936cb7880de58fab7bc7a1483b5fd9bdffe4bf9cb5439b338e76f7bee5bb1",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "full",
+          "name": "blank",
+          "model": "a7087f9a13196363cdf970e2b7e39bf9203cca4d07136d96058472d0c3f1621d",
+          "request": "05fec546dc31eeb8642ffcbfbf2ad184865fe4f2ff33826e1b670cfdd949a01e",
+          "reply": "799507fb0209bc33ec4c1b720d31ba5bfe8e3573b2d3a4387e0d4577a657ad11",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "full",
+          "name": "gap",
+          "model": "b06f34de6a6200cb7963bc95f0ce001df11f4c3bb4304a675a804c1e8595e0ce",
+          "request": "5b113964895d1efd23ef8c97ddda084745f79c49398da7ecb94a1583e339d723",
+          "reply": "a609f5f16bf6f22ee8af3867c4af993ca06a9b50ce78a6fb3a4a5a571aafa438",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "full",
+          "name": "small_gap",
+          "model": "bf6969a1d109c8d6acadc4f21861e34ab408a8c45370da3e75a541b227254cc6",
+          "request": "ed820b2619c1122d9bcd9a61c7607a028fa4b6309401f0003cf335823e89039a",
+          "reply": "b044b981d01dc2d61fb593d421e95dfbf611806084e358c6df66f2798a563e43",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "full",
+          "name": "collapsed",
+          "model": "76f8b4e410146018e563819d5a667d1393ad067b2dd8e4fa9f12d8321d048eec",
+          "request": "d8f982e41b7a3d67eced55aa3d9bf37decc3f82de49707afdefc6085ba810326",
+          "reply": "d645622ec2748edfa58c6998abd00d2590e6b485974e78622658e4fdc61abe8e",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "full",
+          "name": "free4",
+          "model": "cfe46fa07bfba7567b824473e14f6dbbd35b0917d635ec2f48a3c246634c1809",
+          "request": "96b2f7ca6e03758ae93c9ea2c058ab980757a92f3bc60d562fc7a59a0e435cfb",
+          "reply": "292a8e31b2e59f51383e9ae666b2f0550e79547f8e0561f1b255536aaaf5b960",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_node_not_on_rigid_body",
+            "nodes": [
+              210
+            ]
+          }
+        },
+        {
+          "profile": "full",
+          "name": "free2",
+          "model": "92310ac4773e47eca439dc2e267a59cfb0ba19a01c24a6eeb668707f90da31e2",
+          "request": "94f656dfc8e6563e3ae46d68b85be1a289afd0a01ea14ba7ffa7272408b1805d",
+          "reply": "019fc25a14b6d2afd6e8b947c41b937c386a1f38c25383fb864d5a656ff089b3",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_node_not_on_rigid_body",
+            "nodes": [
+              209
+            ]
+          }
+        },
+        {
+          "profile": "full",
+          "name": "split",
+          "model": "961e7d81b2a2d7eeaff19b59e004c15543004c1119dc81b297d18065a43657fc",
+          "request": "3befb3a7ab720aa6d8578e60360247c3f15a50a9f3b3fbb1ef263f93a58b8396",
+          "reply": "34c296ccb769a6d0d29d33157932971cb69b43a284f67117fe55d0515137947c",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "full",
+          "name": "point_a",
+          "model": "3c1fb60ede3123156270390f3e9ac697273eef6d2889bb1c25b0adeb3d65078f",
+          "request": "dd5dcd48052e135024a84ab3c8efcfe863709159302c38789c6eacd68ffa0b6e",
+          "reply": "08fbc68823d42dd22b4b1cfc78176bbd58c66c13963df8f5bb289dd5141e2721",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "full",
+          "name": "point_b",
+          "model": "96e4808bb40e522db70821333cab9350cef03f7bc82f8f5dbd75ac0514f492b9",
+          "request": "653cc46ff4214f71c41661eb0f25d64df7565722d3f26baab2a6201d598bfddd",
+          "reply": "565f15e7e8d91de9ec68cff811a5e7b41ffb5418a5803ab2fd87779b99cd3f9d",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "full",
+          "name": "multiple",
+          "model": "376ef30df99b128423ad84b0de054d537ecedf65a485e429db4a10e6b9944d2d",
+          "request": "5b0b772bf8b1c570f443a9978d8fe8dd1f360b5a4ea9e06bbfce16340d7d8736",
+          "reply": "e0a46cab06c33d90c29d3bf493a63dc6cbd390393bf5b98e6c6c2caedc3566e2",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "full",
+          "name": "merged",
+          "model": "1b9e53975ae50cf4edbf235e369d57e39de382d810c7d585876106f51bc0dc1f",
+          "request": "418a5ca43f1d523059066a3db2b4a87d005afb90a40421a4af2c9778ff7f26e5",
+          "reply": "dd92c5d49fd11844d7a34e6e7f7d14309b6f69044a9f48467b08b9347bb96e02",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "full",
+          "name": "missing4",
+          "model": "371b8d1eaca7459f53c1a892dcbe33f8514bbc30bad2d63aabbe88809bf88b2e",
+          "request": "7d8eb095aa2c59fd0c00a10f123bf520b4a04044bd3ea93dfd2be85c2e44b652",
+          "reply": "e883bbf3d12808e50110a47a1f517786de26d2a100f28de6a8758f2282293952",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_nodes_missing"
+          }
+        },
+        {
+          "profile": "full",
+          "name": "unknown4",
+          "model": "f8214a7dbcb903b8d4c530d9934871cada2432fdc8a339e99e166587eaa45673",
+          "request": "8ac32fac0e27f1b54e8a0309aa6e64e34eabe923ee3aca6014b355e54dcfdeaa",
+          "reply": "19135932c70e95565436af1831aa7ff098ffe9a30e10c0e4899e98f90d6ace21",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": false,
+            "unverified": "N4 missing",
+            "error": "dangling_references",
+            "nodes": [
+              299
+            ]
+          }
+        },
+        {
+          "profile": "full",
+          "name": "ordinary",
+          "model": "170d2f537c51385ecf61d3776fc3c9f9327250d0c65ee2e94ffd7ed18b49d34f",
+          "request": "fe77899f3a9f3e41d4c271e1c5e2c735951d2b4c81243cec270ef9604480a0e7",
+          "reply": "97da68abf5b9e0386f4d87948f0bf68a22e6055040a99346f8982d8b989bb557",
+          "observed": {
+            "ok": true,
+            "checked": 1,
+            "complete": true,
+            "nodes": {
+              "n1": 201,
+              "n2": 209,
+              "n3": 205,
+              "n4": 210
+            },
+            "body_a": [
+              "part",
+              1
+            ],
+            "body_b": [
+              "part",
+              2
+            ],
+            "constrained_dof": 4,
+            "free": [
+              "rotation about the N1-N3 axis",
+              "translation along it"
+            ]
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "valid",
+          "model": "52219b7db8168d726e7844025bd4d75fd375d5c9a9f191ca2689bd0ac4e0392c",
+          "request": "7d203a048b3a314bd3dd2acd1e080587863ecb4766b50edc58b1d7a5113e4da8",
+          "reply": "fdd9dca2aabf992b66e63fd6fe450410384f1885ddf62a0e23c0a5438951896d",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "blank",
+          "model": "a7087f9a13196363cdf970e2b7e39bf9203cca4d07136d96058472d0c3f1621d",
+          "request": "e4ef469f8adbbbe57c54b27adbb0d7320f976006130734da72dfba101b70cb60",
+          "reply": "0bcdc144afa255da0d520f8dbbcf30ae47e7f926c10c1fc970164ee66367f7bc",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "gap",
+          "model": "b06f34de6a6200cb7963bc95f0ce001df11f4c3bb4304a675a804c1e8595e0ce",
+          "request": "2b0ecc7d7c1efe004c378fd7ef1e89992fd6e57039ca52288d637627396d550b",
+          "reply": "3fed01cc4335cfe96c38e8b293eba7c693528194403df87579bba294bb5df27b",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "small_gap",
+          "model": "bf6969a1d109c8d6acadc4f21861e34ab408a8c45370da3e75a541b227254cc6",
+          "request": "d7a215d92ee768c1be7c1d2ee19a018fdf8f4ef398fa5b2feddbb337401c2951",
+          "reply": "17d56dc9f28454056425de38c001a7c2f56acf5b9ed97a2eaadeb10bcb4a9819",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "collapsed",
+          "model": "76f8b4e410146018e563819d5a667d1393ad067b2dd8e4fa9f12d8321d048eec",
+          "request": "d8a8c538e21c658af481b25b43a96c90921c79b4836aaccbad0c3dc8009cbd8d",
+          "reply": "992039d685447ba25f0ef694cc9795b33f225e88f504daffb061ad96c8d78c8a",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "free4",
+          "model": "cfe46fa07bfba7567b824473e14f6dbbd35b0917d635ec2f48a3c246634c1809",
+          "request": "a408d9a34c3e6720b2d81809e2bed147eba7e6a374f703e3e22ab41adae74a73",
+          "reply": "d66ddad3a55a1fe5fa8f13cf6319e4b76ba58ae395e36ecfaed24e2f131a3636",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_node_not_on_rigid_body",
+            "nodes": [
+              210
+            ]
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "free2",
+          "model": "92310ac4773e47eca439dc2e267a59cfb0ba19a01c24a6eeb668707f90da31e2",
+          "request": "70653132b86d5b7f96038e7c8fafdfcb84ccd499e7249ea2552427ca0da7d17d",
+          "reply": "aaac2a5a236c8a634f2e51cdb43cbb520858124053de3b7066d5d9d09c17fad0",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_node_not_on_rigid_body",
+            "nodes": [
+              209
+            ]
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "split",
+          "model": "961e7d81b2a2d7eeaff19b59e004c15543004c1119dc81b297d18065a43657fc",
+          "request": "533a624b39aba2d61f4fd908b3bd635d46561074daece1f84d9f2088db1eea09",
+          "reply": "eea94979cf1aafe0c8d8065c22aae85dd89f4af2d4fb034084814f4e0e143871",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "point_a",
+          "model": "3c1fb60ede3123156270390f3e9ac697273eef6d2889bb1c25b0adeb3d65078f",
+          "request": "1c1c26607bc1267cc2c993670d80b69eb1fbf02c9fb4a5d272667c8d0d3e4f2a",
+          "reply": "2e76b6e66a6726cb3f53c75f719eac5d2087cdf5809f1faa34c0f74f25986a8a",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "point_b",
+          "model": "96e4808bb40e522db70821333cab9350cef03f7bc82f8f5dbd75ac0514f492b9",
+          "request": "92f02d6efe57f9a64967d4db97bd17fbe4226aae895f928400e8aa397c537d1e",
+          "reply": "bb0ab9747e634a20d3f0ab89275073b9e628fb701384e4ba396a0c9154882402",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "multiple",
+          "model": "376ef30df99b128423ad84b0de054d537ecedf65a485e429db4a10e6b9944d2d",
+          "request": "244af529176a388b8d6ab817f72b7f9d13dd99e1251df0a5465a9047650c7747",
+          "reply": "667f42b563f0fc79e7014bd98410edf98a5fe979f1fe7c5b257677d03dbc7992",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "merged",
+          "model": "1b9e53975ae50cf4edbf235e369d57e39de382d810c7d585876106f51bc0dc1f",
+          "request": "e401f57700c2a35c4a89c507d55f251eaf414fe51029693f1cabc6d507dcf5e0",
+          "reply": "3bd4dc3b2c380488926f01f34720fd6f1c60cd4b6a90140b0cdc2e973ede5510",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [],
+            "owners": {}
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "missing4",
+          "model": "371b8d1eaca7459f53c1a892dcbe33f8514bbc30bad2d63aabbe88809bf88b2e",
+          "request": "873e3d649cfc511b42aaaf6becbaaf2733b42df0b66f54c4949a6c5dd26513fc",
+          "reply": "418f470b8226b9f0cc8c4cf1fa9d86e175f485c08b221ba01ddfab31086e0d60",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_nodes_missing"
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "unknown4",
+          "model": "f8214a7dbcb903b8d4c530d9934871cada2432fdc8a339e99e166587eaa45673",
+          "request": "9039778063d05c62692e41b6b11717cc8876a6a43b434e62e5860e4bd92f6214",
+          "reply": "028bf2c9e500d3ca7688561325898d9bf06e074a448e3fb2cd1f7b2e904b0115",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": false,
+            "unverified": "N4 missing",
+            "error": "dangling_references",
+            "nodes": [
+              299
+            ]
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "ordinary",
+          "model": "170d2f537c51385ecf61d3776fc3c9f9327250d0c65ee2e94ffd7ed18b49d34f",
+          "request": "b3bc65baecdfdd7f5ba701234b642a43c7b4757ebd28e25369d5e5f7bcfe6a26",
+          "reply": "76ddba35d81e922efdc842d1129b70f3b7c67147ebddbe6aa0d55dd2a97f89e7",
+          "observed": {
+            "ok": true,
+            "checked": 1,
+            "complete": true,
+            "nodes": {
+              "n1": 201,
+              "n2": 209,
+              "n3": 205,
+              "n4": 210
+            },
+            "body_a": [
+              "part",
+              1
+            ],
+            "body_b": [
+              "part",
+              2
+            ],
+            "constrained_dof": 4,
+            "free": [
+              "rotation about the N1-N3 axis",
+              "translation along it"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "head": "fa95be45cdcd25868549bc2e7f4ec1ce3fc82162",
+      "snapshot": "b4b262112a57f4af645666f0b5c98c359f731d9c2aee7654bf27df47124a5580",
+      "source_count": 1513,
+      "sources": {
+        "src/ls_prepost_mcp/domain/model/joint_checks.py": "9fe1f2426beae438f43a25e6bbc3be767e00ac2145b51e72999fbdb823248c82",
+        "src/ls_prepost_mcp/domain/model/operations.py": "5f97c0928ca75bd8997ad435387557e0f2c0d73f8f27152a679062fa1d895bce",
+        "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+        "tests/test_keyword_engine_joints.py": "d17338e7225f88db4a3bd854bebbe24cae84eb37591d0d919dac2e2d4f800f0c"
+      },
+      "receipts": "303dc8e301532e39c96574fe8eb838a8170e46468e224c8ac413c3eaa4adb903",
+      "cases": [
+        {
+          "profile": "full",
+          "name": "valid",
+          "model": "52219b7db8168d726e7844025bd4d75fd375d5c9a9f191ca2689bd0ac4e0392c",
+          "request": "dd7c38fdc4234a919591afa2410a253baf0aa317a6ae05bbdaa323633b306bc1",
+          "reply": "57569d95b91305dff9c5bb55ef14797e1807885538e7779d93a3ca4a36af8bf6",
+          "observed": {
+            "ok": true,
+            "checked": 1,
+            "complete": true,
+            "nodes": {
+              "n1": 201,
+              "n2": 209,
+              "n4": 210
+            },
+            "body_a": null,
+            "body_b": [
+              "part",
+              2
+            ],
+            "constrained_dof": 2,
+            "free": [
+              "translation along the N2-N4 axis"
+            ]
+          }
+        },
+        {
+          "profile": "full",
+          "name": "blank",
+          "model": "a7087f9a13196363cdf970e2b7e39bf9203cca4d07136d96058472d0c3f1621d",
+          "request": "cba5a59e20fb2fa7183e3778a3d1a752f1ec0435a884a035e632ccb7d0d08393",
+          "reply": "9900b07fa7de1443d0b717306d4e4a6a8381026e5c22b3ecb72faba7bae96229",
+          "observed": {
+            "ok": true,
+            "checked": 1,
+            "complete": true,
+            "nodes": {
+              "n1": 201,
+              "n2": 209,
+              "n4": 210
+            },
+            "body_a": null,
+            "body_b": [
+              "part",
+              2
+            ],
+            "constrained_dof": 2,
+            "free": [
+              "translation along the N2-N4 axis"
+            ]
+          }
+        },
+        {
+          "profile": "full",
+          "name": "gap",
+          "model": "b06f34de6a6200cb7963bc95f0ce001df11f4c3bb4304a675a804c1e8595e0ce",
+          "request": "305c2ec4b96a1b2b8f4a15188634209df14167a4fb5ea19e516f70a988756f59",
+          "reply": "0e92d1cc16584d313619724d1c5a2d137a99740ccea2f04fc8698e10c7e6e56a",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_nodes_not_coincident",
+            "nodes": [
+              201,
+              209
+            ],
+            "gap": 1.0
+          }
+        },
+        {
+          "profile": "full",
+          "name": "small_gap",
+          "model": "bf6969a1d109c8d6acadc4f21861e34ab408a8c45370da3e75a541b227254cc6",
+          "request": "5edede69910d60309fdfb60c236f1bfe919446d0e54b1d01a89c33c4ce27e79c",
+          "reply": "2503b315e5d943edfe91e413fe5a88529615d2a640b9a35aa7192e70712e2fa9",
+          "observed": {
+            "ok": true,
+            "checked": 1,
+            "complete": true,
+            "warning": "joint_nodes_not_coincident",
+            "nodes": {
+              "n1": 201,
+              "n2": 209,
+              "n4": 210
+            },
+            "body_a": null,
+            "body_b": [
+              "part",
+              2
+            ],
+            "constrained_dof": 2,
+            "free": [
+              "translation along the N2-N4 axis"
+            ]
+          }
+        },
+        {
+          "profile": "full",
+          "name": "collapsed",
+          "model": "76f8b4e410146018e563819d5a667d1393ad067b2dd8e4fa9f12d8321d048eec",
+          "request": "afd213cec73cb1e74e3ce7d2b075a0e05cdbfc91594c6cb437b3fda5a5f0b6d6",
+          "reply": "bf772566e9acfeeaa0a914849e8279d7264ca3c80825be76852abe087723e3ad",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_zero_axis"
+          }
+        },
+        {
+          "profile": "full",
+          "name": "free4",
+          "model": "cfe46fa07bfba7567b824473e14f6dbbd35b0917d635ec2f48a3c246634c1809",
+          "request": "c4aedce3c65e2ddbfad164ee20adcca74befd1d984c4c2f82b4120e43348065a",
+          "reply": "8ea2053acb75bb6a3be7c0b436fee8e9d0387fa0961ba2c84769663ff675273e",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_node_not_on_rigid_body",
+            "nodes": [
+              210
+            ]
+          }
+        },
+        {
+          "profile": "full",
+          "name": "free2",
+          "model": "92310ac4773e47eca439dc2e267a59cfb0ba19a01c24a6eeb668707f90da31e2",
+          "request": "7c20fa986b95dad7baa1e1e52c6edb6cbdbb29a9f75fc41518b51d0b1936aab4",
+          "reply": "4e08753497e30715e279d5ddaed3cb3d4814bc472eb3364e0abb93d3abeebd5b",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_node_not_on_rigid_body",
+            "nodes": [
+              209
+            ]
+          }
+        },
+        {
+          "profile": "full",
+          "name": "split",
+          "model": "961e7d81b2a2d7eeaff19b59e004c15543004c1119dc81b297d18065a43657fc",
+          "request": "407dacde953c35ab47c95fbf36f987d70c52e13481b9562352168b1d497885d2",
+          "reply": "ddf8c2c853d8d046b4fa819fd2550ff9fd94122b9678dbe06117722578fdc3b3",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [
+              209,
+              210
+            ],
+            "owners": {
+              "209": [
+                [
+                  "part",
+                  2
+                ]
+              ],
+              "210": [
+                [
+                  "part",
+                  1
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "profile": "full",
+          "name": "point_a",
+          "model": "3c1fb60ede3123156270390f3e9ac697273eef6d2889bb1c25b0adeb3d65078f",
+          "request": "3b0dd8975162a680538c60595be95c0461c5750e12c1bbac70f23052876f7891",
+          "reply": "4ce4b792df8f966051982d3a1a601d798596d80abcb1af04639cd4fbf12080c9",
+          "observed": {
+            "ok": true,
+            "checked": 0,
+            "complete": false,
+            "unverified": "N1 rigid"
+          }
+        },
+        {
+          "profile": "full",
+          "name": "point_b",
+          "model": "96e4808bb40e522db70821333cab9350cef03f7bc82f8f5dbd75ac0514f492b9",
+          "request": "f4a82202f97af46978cfe527f1397a8890a50247f92315f69a989cbf4d1488ba",
+          "reply": "b4255c64ea0c297277b0de401923850129c3b016b0891c90cc3d69b0c23c2d91",
+          "observed": {
+            "ok": true,
+            "checked": 0,
+            "complete": true,
+            "warning": "joint_same_body"
+          }
+        },
+        {
+          "profile": "full",
+          "name": "multiple",
+          "model": "376ef30df99b128423ad84b0de054d537ecedf65a485e429db4a10e6b9944d2d",
+          "request": "f96d3f8d93bc4cb4884c835ee58302d9af18b502198db24fefc904c4589f1295",
+          "reply": "37d21cc42fdeed6268c8f6263a7fc7abf37e1349cffd90f6e7cf98d10a0b1119",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_node_multiple_bodies",
+            "nodes": [
+              209
+            ],
+            "owners": {
+              "209": [
+                [
+                  "part",
+                  1
+                ],
+                [
+                  "part",
+                  2
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "profile": "full",
+          "name": "merged",
+          "model": "1b9e53975ae50cf4edbf235e369d57e39de382d810c7d585876106f51bc0dc1f",
+          "request": "5039a8feb5cb58a4083311a1ed5ae66e1befd807879bf3e4889b4bd34c2eced8",
+          "reply": "ffbac25bea2ca0aeaa96585697e01124cda82203de03872735991de6b0fae6af",
+          "observed": {
+            "ok": true,
+            "checked": 1,
+            "complete": true,
+            "nodes": {
+              "n1": 201,
+              "n2": 209,
+              "n4": 210
+            },
+            "body_a": null,
+            "body_b": [
+              "part",
+              2
+            ],
+            "constrained_dof": 2,
+            "free": [
+              "translation along the N2-N4 axis"
+            ]
+          }
+        },
+        {
+          "profile": "full",
+          "name": "missing4",
+          "model": "371b8d1eaca7459f53c1a892dcbe33f8514bbc30bad2d63aabbe88809bf88b2e",
+          "request": "dd4705ac0117c7b87a663e0a050036bc493612006eb9fc25f55092876e6a7074",
+          "reply": "c1743f43b6f9a93f8772a13699c5cfee82075cd997ccf1ab2cfa451e62f912e9",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_nodes_missing"
+          }
+        },
+        {
+          "profile": "full",
+          "name": "unknown4",
+          "model": "f8214a7dbcb903b8d4c530d9934871cada2432fdc8a339e99e166587eaa45673",
+          "request": "029564c8740a2f790797a7800edc2855f01104f5f61af36e6ab52a5429044582",
+          "reply": "0a2875873934c401842ad992ff520f00ec6c38fafe64967dc536a017b1285c05",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": false,
+            "unverified": "N4 missing",
+            "error": "dangling_references",
+            "nodes": [
+              299
+            ]
+          }
+        },
+        {
+          "profile": "full",
+          "name": "ordinary",
+          "model": "170d2f537c51385ecf61d3776fc3c9f9327250d0c65ee2e94ffd7ed18b49d34f",
+          "request": "52f7eda8a62b986ab2eed70bbdeff48771327c0e24951940bb7c120878254834",
+          "reply": "8f707ec4e6a7ad1c3f76a294d111d34c63f876ac5206c20c408e2d903464a3a0",
+          "observed": {
+            "ok": true,
+            "checked": 1,
+            "complete": true,
+            "nodes": {
+              "n1": 201,
+              "n2": 209,
+              "n3": 205,
+              "n4": 210
+            },
+            "body_a": [
+              "part",
+              1
+            ],
+            "body_b": [
+              "part",
+              2
+            ],
+            "constrained_dof": 4,
+            "free": [
+              "rotation about the N1-N3 axis",
+              "translation along it"
+            ]
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "valid",
+          "model": "52219b7db8168d726e7844025bd4d75fd375d5c9a9f191ca2689bd0ac4e0392c",
+          "request": "23a156f0a796e90a998afed3fc49b49e6001320b24404509b90166421ca97059",
+          "reply": "c6f0c7a6a0d8ff9ebef1662ad9bd69a6a679a8230f42ebedb93a494a578eaad2",
+          "observed": {
+            "ok": true,
+            "checked": 1,
+            "complete": true,
+            "nodes": {
+              "n1": 201,
+              "n2": 209,
+              "n4": 210
+            },
+            "body_a": null,
+            "body_b": [
+              "part",
+              2
+            ],
+            "constrained_dof": 2,
+            "free": [
+              "translation along the N2-N4 axis"
+            ]
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "blank",
+          "model": "a7087f9a13196363cdf970e2b7e39bf9203cca4d07136d96058472d0c3f1621d",
+          "request": "1cb9297fd85784482ca6e8cb5391f7f2536b69eec7e2b293172029af792a7142",
+          "reply": "9b1952494d94ed5fa6fa448f49081771c9bb866cf40cac531e5191aeb264b628",
+          "observed": {
+            "ok": true,
+            "checked": 1,
+            "complete": true,
+            "nodes": {
+              "n1": 201,
+              "n2": 209,
+              "n4": 210
+            },
+            "body_a": null,
+            "body_b": [
+              "part",
+              2
+            ],
+            "constrained_dof": 2,
+            "free": [
+              "translation along the N2-N4 axis"
+            ]
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "gap",
+          "model": "b06f34de6a6200cb7963bc95f0ce001df11f4c3bb4304a675a804c1e8595e0ce",
+          "request": "5eb2e2388b2685ec06542d91b45ac1f3d2a57fac47db1233090a3c1fe004e505",
+          "reply": "71cbc61b41f0372bcb2041c1b4b18cac8f3c30738e52384c4bdb71ffa47caa52",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_nodes_not_coincident",
+            "nodes": [
+              201,
+              209
+            ],
+            "gap": 1.0
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "small_gap",
+          "model": "bf6969a1d109c8d6acadc4f21861e34ab408a8c45370da3e75a541b227254cc6",
+          "request": "418b4442160f3249461a34ec57fbfd197814691bd2a2ed8631b3f0249993bbaf",
+          "reply": "04817a2efa30d364686cd6b603737d038f07fb115ec9c48605e8de7464f798c4",
+          "observed": {
+            "ok": true,
+            "checked": 1,
+            "complete": true,
+            "warning": "joint_nodes_not_coincident",
+            "nodes": {
+              "n1": 201,
+              "n2": 209,
+              "n4": 210
+            },
+            "body_a": null,
+            "body_b": [
+              "part",
+              2
+            ],
+            "constrained_dof": 2,
+            "free": [
+              "translation along the N2-N4 axis"
+            ]
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "collapsed",
+          "model": "76f8b4e410146018e563819d5a667d1393ad067b2dd8e4fa9f12d8321d048eec",
+          "request": "26d770bde941562eef5e21b547d0f777c44c7a3d8d26f8842c6b2a713e6907eb",
+          "reply": "b1b9b08c9f3a7997ae88f08e79e30081265e5badf8b2d187dc7f2c90b0440614",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_zero_axis"
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "free4",
+          "model": "cfe46fa07bfba7567b824473e14f6dbbd35b0917d635ec2f48a3c246634c1809",
+          "request": "1a517e2ca2359dec017785f07ab380868278ea9eddf634e14da31bbb1852a60c",
+          "reply": "a6e3a82aadcda73343a25dc7d0f60712e49927fa6bc9326ee47ad0f65c60a170",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_node_not_on_rigid_body",
+            "nodes": [
+              210
+            ]
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "free2",
+          "model": "92310ac4773e47eca439dc2e267a59cfb0ba19a01c24a6eeb668707f90da31e2",
+          "request": "93e4d90c29cb938babfeda5d57164b8032c3209e4ed22173b27edb27bf95b19a",
+          "reply": "3c71a6200a35d66c6a2a4fd4c12300c37dc6b69b34fe5c5105c4cec36645168a",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_node_not_on_rigid_body",
+            "nodes": [
+              209
+            ]
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "split",
+          "model": "961e7d81b2a2d7eeaff19b59e004c15543004c1119dc81b297d18065a43657fc",
+          "request": "aa8eaf5a5e19f4ebb72ed63779d79d86d4a3384d9353ca8f18c3c0d13e8d3eeb",
+          "reply": "be9bedd4e5c87b6b08f7c2ea4a6827fe9e6cc30460813638f5d42f1e87be5a62",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_side_split",
+            "nodes": [
+              209,
+              210
+            ],
+            "owners": {
+              "209": [
+                [
+                  "part",
+                  2
+                ]
+              ],
+              "210": [
+                [
+                  "part",
+                  1
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "point_a",
+          "model": "3c1fb60ede3123156270390f3e9ac697273eef6d2889bb1c25b0adeb3d65078f",
+          "request": "b0da04459a2b4a794e477713089eba6d493eb0c94eaa067516a339f653f1b4c0",
+          "reply": "4ce4b792df8f966051982d3a1a601d798596d80abcb1af04639cd4fbf12080c9",
+          "observed": {
+            "ok": true,
+            "checked": 0,
+            "complete": false,
+            "unverified": "N1 rigid"
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "point_b",
+          "model": "96e4808bb40e522db70821333cab9350cef03f7bc82f8f5dbd75ac0514f492b9",
+          "request": "32bca2ff4fefeb2046bb67d7c42c799f57bd2c1257eec263e6e166edd6736148",
+          "reply": "cee01743c591772337dc662f475687e7b031dcd9794a7b816ed3a9a18ce81175",
+          "observed": {
+            "ok": true,
+            "checked": 0,
+            "complete": true,
+            "warning": "joint_same_body"
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "multiple",
+          "model": "376ef30df99b128423ad84b0de054d537ecedf65a485e429db4a10e6b9944d2d",
+          "request": "d6acd139dae74fa21289882497dc00b8ec92eb36c505335828986349d084d226",
+          "reply": "9f30ae16b28fae126950e0d1048d501d864c31ec763d2b26fde3b25823c860fa",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_node_multiple_bodies",
+            "nodes": [
+              209
+            ],
+            "owners": {
+              "209": [
+                [
+                  "part",
+                  1
+                ],
+                [
+                  "part",
+                  2
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "merged",
+          "model": "1b9e53975ae50cf4edbf235e369d57e39de382d810c7d585876106f51bc0dc1f",
+          "request": "be0727a026b76dfa4d74d6755e5042ab10424e1cc8344f9742c3a88b8625fa30",
+          "reply": "4b82304207a38ca2ef7f62feff0c68bdd33de3b317a5e63d8249ee13c7f5064f",
+          "observed": {
+            "ok": true,
+            "checked": 1,
+            "complete": true,
+            "nodes": {
+              "n1": 201,
+              "n2": 209,
+              "n4": 210
+            },
+            "body_a": null,
+            "body_b": [
+              "part",
+              2
+            ],
+            "constrained_dof": 2,
+            "free": [
+              "translation along the N2-N4 axis"
+            ]
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "missing4",
+          "model": "371b8d1eaca7459f53c1a892dcbe33f8514bbc30bad2d63aabbe88809bf88b2e",
+          "request": "a57099de9c79a645316ece0bc975f3d1519d867f2520a8d3c84b2f8825148558",
+          "reply": "c317f69453645c7ec88c6c741735b8af10a7700db86c1a5f238a1d0bf5ee08ac",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": true,
+            "error": "joint_nodes_missing"
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "unknown4",
+          "model": "f8214a7dbcb903b8d4c530d9934871cada2432fdc8a339e99e166587eaa45673",
+          "request": "980eb329f75fb5ce2afad7bfc9efd21bf6bb251a3005378217790ad42aa9ceaf",
+          "reply": "426a2de2a30d722df11414f2bdae293cdb6ba77fc929f17db593751aaf91986e",
+          "observed": {
+            "ok": false,
+            "checked": 0,
+            "complete": false,
+            "unverified": "N4 missing",
+            "error": "dangling_references",
+            "nodes": [
+              299
+            ]
+          }
+        },
+        {
+          "profile": "compact",
+          "name": "ordinary",
+          "model": "170d2f537c51385ecf61d3776fc3c9f9327250d0c65ee2e94ffd7ed18b49d34f",
+          "request": "da2c42d78e481a1b8a60bd510678ba127f4ea13aecb67d2fa57c45e957764437",
+          "reply": "6f148b2b84b645615e6aaa9e25c3764d0d873220d2290dd09d81bcd1121978a7",
+          "observed": {
+            "ok": true,
+            "checked": 1,
+            "complete": true,
+            "nodes": {
+              "n1": 201,
+              "n2": 209,
+              "n3": 205,
+              "n4": 210
+            },
+            "body_a": [
+              "part",
+              1
+            ],
+            "body_b": [
+              "part",
+              2
+            ],
+            "constrained_dof": 4,
+            "free": [
+              "rotation about the N1-N3 axis",
+              "translation along it"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

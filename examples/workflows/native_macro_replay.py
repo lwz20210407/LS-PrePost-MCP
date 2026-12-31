@@ -30,6 +30,8 @@ EXAMPLE = Path(__file__).resolve().parents[1] / "native/macro_pick/pick.mac"
 # Only the reviewed commands with their fixed job-local "picked.k" output are allowed.
 SOURCE_SHA256_LF = "9665325be72315ace8db30c3fe9c69ff7d1ef64908900aa8cc7726cfa8085aff"
 PARAMETERS = {"pick_node": "N1", "pick_shell": "E1", "shells_of_part": "P1"}
+# Additional solid targets belong only to the caller-supplied, inspected .mac workflow.
+SOLID_KINDS = {"pick_solid", "solids_of_part"}
 # bound.mac is reserved for macro preparation. Use a distinct dependency name for replay.
 ENTRY = (
     "\n".join(
@@ -89,7 +91,35 @@ def bind(macro, entity_id):
 
 
 def reference(path, macro, entity_id):
-    """Read model IDs independently of LS-PrePost. Part picks return the part's shell IDs."""
+    """Read node geometry and the expected selection independently of LS-PrePost."""
+    return selection_reference(path, macro, entity_id)[0]
+
+
+def _solid_selection(ids, owners, cells, node_ids, kind, uid):
+    """Bind selected user IDs, parts and ordered N1..N8. Preserve degenerate connectivity."""
+    require(kind in SOLID_KINDS and type(uid) is int and 1 <= uid <= 2_000_000_000,
+            "Expected a solid selection and a positive integer user ID")
+    require(len(np.unique(ids)) == len(ids) and np.all(ids > 0), "Invalid or duplicate solid IDs")
+    chosen = np.flatnonzero((ids if kind == "pick_solid" else owners) == uid)
+    require(0 < len(chosen) <= 10000, "Selection must contain 1 through 10000 entities")
+    ordered = chosen[np.argsort(ids[chosen])]
+    corners = cells[ordered]
+    require(
+        np.all(owners[ordered] > 0)
+        and np.all(corners > 0)
+        and np.isin(corners, node_ids).all()
+        and np.all(np.count_nonzero(np.diff(np.sort(corners, axis=1), axis=1), axis=1) >= 3),
+        "Invalid solid owner or connectivity",
+    )
+    rows = np.column_stack((ids[ordered], owners[ordered], corners)).tolist()
+    fingerprint = hashlib.sha256(json.dumps(rows, separators=(",", ":")).encode("ascii")).hexdigest()
+    return ids[ordered], fingerprint
+
+
+def selection_reference(path, macro, entity_id):
+    """Read the expected selection and the selected solids' topology where applicable."""
+    require(macro in PARAMETERS or macro in SOLID_KINDS, "Unknown selection kind")
+    solid_sha = None
     guard = root_guard((path.parent,))
     guard(path)
     with path.open("rb") as stream:
@@ -103,6 +133,10 @@ def reference(path, macro, entity_id):
         ids, xyz = nodes(deck, skipped)
         if macro == "pick_node":
             chosen = ids[ids == entity_id]
+        elif macro in SOLID_KINDS:
+            table = elements(deck, "*ELEMENT_SOLID", 8, skipped)
+            require(not skipped, "Incomplete keyword geometry. " + "; ".join(skipped[:1]))
+            chosen, solid_sha = _solid_selection(*table, ids, macro, entity_id)
         else:
             shells, parts, _ = elements(deck, "*ELEMENT_SHELL", 4, skipped)
             require(len(np.unique(shells)) == len(shells), "Duplicate shell IDs")
@@ -114,7 +148,7 @@ def reference(path, macro, entity_id):
     require(len(np.unique(ids)) == len(ids), "Duplicate node IDs")
     require(0 < len(chosen) <= 10000, "Selection must contain 1 through 10000 entities")
     order = np.argsort(ids)
-    return ids[order], xyz[order], sorted(chosen.tolist())
+    return (ids[order], xyz[order], sorted(chosen.tolist())), solid_sha
 
 
 def verify_selection(selection, text, expected):
@@ -146,7 +180,7 @@ def verify_run(
     require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,47}\.k", export_name), "Invalid export name")
     outputs = [OUTPUTS[0], {"name": export_name, "kind": "keyword"}]
     kind = summary["macro"] if selection_kind is None else selection_kind
-    require(kind in PARAMETERS, "Unknown selection kind")
+    require(kind in PARAMETERS or kind in SOLID_KINDS, "Unknown selection kind")
     ids, xyz, expected = reference_data
     require(
         run["action"] == "execute_native_program"
@@ -217,12 +251,17 @@ def verify_run(
             "Invalid output identity",
         )
     export = job / export_name
-    exported_ids, exported_xyz, exported_pick = reference(export, kind, summary["entity_id"])
+    geometry, exported_sha = selection_reference(export, kind, summary["entity_id"])
+    exported_ids, exported_xyz, exported_pick = geometry
+    if kind in SOLID_KINDS:
+        _, original_sha = selection_reference(snapshot, kind, summary["entity_id"])
+        require(original_sha == summary.get("solid_topology_sha256") == exported_sha,
+                "Selected solid part or connectivity changed")
     require(
         np.array_equal(exported_ids, ids)
         and np.allclose(exported_xyz, xyz, rtol=5e-6, atol=1e-8)
         and exported_pick == expected,
-        "Exported node geometry or shell selection differs",
+        "Exported node geometry or element selection differs",
     )
     return dict(
         summary,

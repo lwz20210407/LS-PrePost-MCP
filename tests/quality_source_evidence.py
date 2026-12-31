@@ -26,8 +26,11 @@ def check_after_d75(path, measured):
         check_endpoint_source(path, measured)
         return
     if path == "src/ls_prepost_mcp/domain/model/joint_checks.py":
-        # Bind the original D75 reader and the separate D102 motor ownership correction.
+        # Check the D75 reader, D102 motor correction and the subsequent N3=0 point check.
         assert measured == "22a398625ad7fa11e31e5b6998bbf03166305dee3341379da6df0a68f8a42956"
+        assert hashlib.sha256(raw).hexdigest() == "9fe1f2426beae438f43a25e6bbc3be767e00ac2145b51e72999fbdb823248c82"
+        motor = "051925d6df46bd9e68cbbd1d01eea7fdf98a7c0d"
+        raw = subprocess.check_output(["git", "show", motor + ":" + path], cwd=ROOT, timeout=15)
         assert hashlib.sha256(raw).hexdigest() == "50f2a61a3d75d7b7efb8f31c6ebbb182fc9c253b681943c701b9db73570cccfa"
         prior = "a6dde2a55e0040b92b77af25596cbc47468134ff"
         raw = subprocess.check_output(["git", "show", prior + ":" + path], cwd=ROOT, timeout=15)

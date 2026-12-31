@@ -23,7 +23,11 @@ def test_model_name_must_match_exactly_and_differ_from_an_untitled_result():
     with pytest.raises(ValueError):
         titles.match_title(SimpleNamespace(title=name, title2="50 percent rund"), name)
     with pytest.raises(ValueError):
-        titles.match_title(header(name + "?"), name + "?")
+        titles.match_title(header(name + "?"), name)
+    assert titles.match_title(header(name + "?"), name + "?")["status"] == "named"
+    for suffix in ("中", "\x7f", "\t", "\0"):
+        with pytest.raises(ValueError, match="Unsupported source title"):
+            titles.match_title(header(name + suffix), name + suffix)
 
 
 def test_only_an_exact_empty_placeholder_is_admitted():
@@ -53,5 +57,5 @@ def test_wrong_scl_label_or_state_is_rejected_before_reading_pixels(tmp_path):
 
 def test_known_cell_tables_are_individually_unambiguous():
     for table in titles._CELLS:
-        assert len(table) == len(set(table.values())) == 23
+        assert len(table) == len(set(table.values())) == 95
         assert set(table.values()) == set(titles._ALPHABET)

@@ -8,9 +8,12 @@ import numpy as np
 import pytest
 
 from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
-from tests.fringe_archive_evidence import assert_current_sampling, assert_current_window_reader
+from tests.fringe_archive_evidence import (
+    assert_current_sampling,
+    assert_current_window_reader,
+    before_printable_titles,
+)
 from tests.history_columns_evidence import check_history_source
-from tests.version_policy_evidence import before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence/q02-part-averaging"
@@ -166,7 +169,7 @@ def test_new_desktop_runs_bind_measurements_to_the_repaired_source():
         elif name in {"src/ls_prepost_mcp/native_results.py", "src/ls_prepost_mcp/history_tools.py"}:
             check_history_source(path, checksum)
         else:
-            assert hashlib.sha256(before_binout_policy(path)).hexdigest() == checksum
+            assert hashlib.sha256(before_printable_titles(path)).hexdigest() == checksum
     assert set(receipt["measurements"]) == {"default", "nodal"}
     old_control = thickness_receipt()
     jobs = set()
