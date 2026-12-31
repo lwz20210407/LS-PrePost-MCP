@@ -13,6 +13,48 @@ from validate_tasks import validate  # noqa: E402
 
 from ls_prepost_mcp.operation_registry import migration_map  # noqa: E402
 
+# Key translations by source title so catalog edits cannot silently leave stale English names.
+ENGLISH_TITLES = {
+    "模型检视": "Model inspection",
+    "关键字卡片读改增删（Include 保真）": "Read, edit, add, and delete keyword cards while preserving includes",
+    "材料 / 截面 / Part 创建与关联": "Create and link materials, sections, and parts",
+    "集合创建": "Set creation",
+    "边界条件与载荷": "Boundary conditions and loads",
+    "接触定义与初始穿透检查": "Contact definitions and initial penetration checks",
+    "规则网格生成": "Structured mesh generation",
+    "网格编辑": "Mesh editing",
+    "模型检查": "Model checks",
+    "控制与输出卡": "Control and output cards",
+    "保存并原生重开验证": "Save and verify by reopening in LS-PrePost",
+    "运动副与刚体连接": "Joints and rigid body connections",
+    "结果概览": "Results overview",
+    "云图出图": "Contour plots",
+    "场数据提取": "Field data extraction",
+    "工程量与失效掩码": "Engineering quantities and failure masks",
+    "时程曲线（History）": "Time history curves",
+    "binout / ASCII 全库曲线": "Curves from all binout and ASCII databases",
+    "曲线运算": "Curve operations",
+    "XYPlot 出图": "XYPlot rendering",
+    "动画导出": "Animation export",
+    "截面力与剖切面": "Section forces and cutting planes",
+    "测量": "Measurements",
+    "能量检查": "Energy checks",
+    "命令栏 Command（单条原生命令）": "Single native commands in the command bar",
+    "cfile 命令流": "cfile command sequences",
+    "SCL 脚本": "SCL scripts",
+    "应用内 Python 脚本": "Embedded Python scripts",
+    "原生宏执行": "Native macro execution",
+    "宏安装与快捷键管理": "Macro installation and keyboard shortcuts",
+    "命令录制转配方": "Convert recorded commands to recipes",
+    "配方库": "Recipe library",
+    "参数化批量": "Parameterized batch runs",
+    "知识检索": "Knowledge search",
+    "视图控制": "View controls",
+    "显示控制": "Display controls",
+    "统一选择器": "Unified selection",
+    "实体识别 Identify": "Entity identification",
+}
+
 
 def cell(value):
     return str(value).replace("|", "\\|").replace("\n", " ")
@@ -89,10 +131,27 @@ def generate(catalog, registry):
         ]
         task_ids = ", ".join(t["id"] for t in owners(catalog, name)) or "I08"
         tool_lines.append(f"| `{name}` | {task_ids} | {cell('; '.join(params) or '无')} |")
-    rows = ["| 类别 | 任务 | 当前状态 | 目标版本 |", "|---|---|---|---|"]
+    rows_zh = ["| 类别 | 任务 | 当前状态 | 目标版本 |", "|---|---|---|---|"]
+    rows_en = ["| Category | Task | Status | Target release |", "|---|---|---|---|"]
+    groups_en = {
+        "pre": "Preprocessing",
+        "post": "Postprocessing",
+        "auto": "Automation",
+        "general": "General",
+    }
+    states_zh = {"partial": "部分实现", "todo": "待实现", "done": "已验收"}
+    states_en = {"partial": "Partially implemented", "todo": "To do", "done": "Accepted"}
     for t in catalog["tasks"]:
-        state = {"partial": "部分实现", "todo": "待实现", "done": "已验收"}[t["status"]]
-        rows.append(f"| {labels[t['group']]} | {t['id']} {t['title']} | {state} | {t['release']} |")
+        group, title, status = t["group"], t["title"], t["status"]
+        if title not in ENGLISH_TITLES:
+            raise ValueError(f"Missing English README title for {t['id']}: {title}")
+        rows_zh.append(
+            f"| {labels[group]} | {t['id']} {cell(title)} | {states_zh[status]} | {t['release']} |"
+        )
+        rows_en.append(
+            f"| {groups_en[group]} | {t['id']} {cell(ENGLISH_TITLES[title])} "
+            f"| {states_en[status]} | {t['release']} |"
+        )
     policy_rows = ["## 目标版本策略（自动生成）", "", "| 版本 | D3 验收策略 |", "|---|---|"]
     for clause in catalog["decisions"]["D3"].split("；"):
         version = re.search(r"\d+\.\d+", clause)
@@ -105,7 +164,10 @@ def generate(catalog, registry):
         ROOT / "docs/TASKS.md": "\n".join(task_lines).rstrip() + "\n",
         ROOT / "docs/TOOLS.md": "\n".join(tool_lines) + "\n",
         ROOT / "README.md": marked(
-            (ROOT / "README.md").read_text(encoding="utf-8"), "tasks", "\n".join(rows)
+            (ROOT / "README.md").read_text(encoding="utf-8"), "tasks", "\n".join(rows_en)
+        ),
+        ROOT / "README.zh-CN.md": marked(
+            (ROOT / "README.zh-CN.md").read_text(encoding="utf-8"), "tasks", "\n".join(rows_zh)
         ),
         ROOT / "docs/COMPATIBILITY.md": marked(
             (ROOT / "docs/COMPATIBILITY.md").read_text(encoding="utf-8"), "versions", policy
