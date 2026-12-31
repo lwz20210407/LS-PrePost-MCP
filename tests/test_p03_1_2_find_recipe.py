@@ -206,7 +206,14 @@ def test_p03_1_and_p03_2_families_are_discoverable_by_explicit_keyword_query(ser
 
 def test_unfiltered_prose_queries_find_assembly_and_preserve_bundled_model_word(service):
     section_rows = service.find_recipe("section", include_candidates=True)
-    assert [row["id"] for row in section_rows] == [P03_ASSEMBLY_ID]
+    # The P08 shell patch explicitly supports SECTION_SHELL. Keep the solid
+    # assembly first and prevent an unverified shell candidate leaking into P03.
+    assert [row["id"] for row in section_rows] == [P03_ASSEMBLY_ID, "shell_patch"]
+    shell = section_rows[1]
+    assert shell["task_id"] == "P08" and shell["tier"] == "candidate"
+    assert shell["versions_verified"] == []
+    only_p03 = service.find_recipe("section", task_id="P03", include_candidates=True)
+    assert [row["id"] for row in only_p03] == [P03_ASSEMBLY_ID]
     _assert_honest_l1_candidate(section_rows[0], "P03")
 
     solid_section_rows = service.find_recipe("SECTION_SOLID", include_candidates=True)

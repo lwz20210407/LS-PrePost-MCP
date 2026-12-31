@@ -3,12 +3,15 @@
 import math
 from collections import Counter
 
-from tests.test_a10_current_replay_evidence import EVIDENCE, SEGMENT, _check_replay_files
+from tests.test_a10_current_replay_evidence import SEGMENT, _check_replay_files
+
+# Compare two frozen captures even when the active public index advances.
+MATERIAL_VISIBILITY = SEGMENT.parent / "a10-material-visibility"
 
 
 def test_restored_six_call_examples_and_model_directory_note_preserve_retrieval():
     old = _check_replay_files(SEGMENT, "20fb59e9800b2092a07351f1ab85eb8c07211a258cf2e3a3d4bfd239d1fa83d0")
-    new = _check_replay_files(EVIDENCE, "4a55475db2f549d264dfa350141914da95f12a8198b211215f2308fce08aa2c9")
+    new = _check_replay_files(MATERIAL_VISIBILITY, "4a55475db2f549d264dfa350141914da95f12a8198b211215f2308fce08aa2c9")
     assert new["actual_git_revision"] == new["index"]["build"]["actual_git_revision"] == (
         "6cbe9745386fc71ff5f40dfc85f983bf87920988"
     )

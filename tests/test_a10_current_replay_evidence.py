@@ -28,7 +28,8 @@ API_REPLAY = BOUNDARY.parent / "a10-api-identifiers"
 VALIDATION = API_REPLAY.parent / "a10-recipe-validation"
 SELECTION = VALIDATION.parent / "a10-selection-validation"
 SEGMENT = SELECTION.parent / "a10-segment-validation"
-EVIDENCE = SEGMENT.parent / "a10-material-visibility"
+EVIDENCE = SEGMENT.parent / "a10-shell-patch"
+SHELL_RECIPE = "src/ls_prepost_mcp/native/recipes/shell_patch/recipe.yaml"
 PLANS = "src/ls_prepost_mcp/automation/workflow_plans.py"
 DECK = "src/ls_prepost_mcp/domain/model/deck.py"
 MATERIALS = "src/ls_prepost_mcp/domain/model/materials.py"
@@ -142,7 +143,12 @@ def _check_scope_changes(old, new):
     products = new["product_source_identity"]
     inputs = new["index"]["build"]["input_source_identity"]
     assert len(products) == 33 and {item["path"] for item in products} == set(PRODUCT_PATHS)
-    assert len(inputs) == 93 and {item["path"] for item in inputs} == set(index_input_paths())
+    # The historical capture predates the P08 shell patch. Compare its exact
+    # input set with the current one, accounting only for this addition.
+    historical_paths = {item["path"] for item in inputs}
+    assert len(inputs) == len(historical_paths) == 93
+    assert SHELL_RECIPE not in historical_paths
+    assert historical_paths | {SHELL_RECIPE} == set(index_input_paths())
     for previous, current, count in (
         (old["product_source_identity"], products, 15),
         (old["index"]["build"]["input_source_identity"], inputs, 74),
@@ -442,6 +448,36 @@ def test_material_visibility_keeps_its_six_file_public_capture():
     assert previous["actual_git_revision"] == "6cbe9745386fc71ff5f40dfc85f983bf87920988"
     assert previous["index"]["categories"]["recipe"] == 63
     assert len(previous["index"]["build"]["input_source_identity"]) == 93
+
+
+def test_shell_patch_refresh_tracks_one_recipe_and_preserves_all_98_top_three_decisions():
+    from tools.refresh_knowledge_evidence import index_input_paths
+
+    old = json.loads((EVIDENCE.parent / "a10-material-visibility/evidence.json").read_bytes())
+    new = _check_replay_files(EVIDENCE, "a3dfd70cc27e02082d6d2b0bcf50771b6d2a778b7abcc34ac09be0b87ad597e2")
+    assert new["actual_git_revision"] == "a2642ab6c174e96f1c7807b3f64ac0ce14922b25"
+    assert new["index"]["build"]["actual_git_revision"] == new["actual_git_revision"]
+    assert new["index"]["visibility"] == {"public": 68386}
+    assert new["index"]["categories"]["recipe"] == 64
+    before, after = (
+        {r["path"]: r for r in data["index"]["build"]["input_source_identity"]}
+        for data in (old, new)
+    )
+    assert len(after) == 94 and set(after) == set(index_input_paths())
+    assert after.keys() - before.keys() == {SHELL_RECIPE}
+    assert all(after[path] == row for path, row in before.items())
+    ranks = []
+    count = 0
+    for key in SETS:
+        a, b = old["sets"][key], new["sets"][key]
+        assert a["questions"] == b["questions"]
+        for x, y in zip(a["run"]["results"], b["run"]["results"], strict=True):
+            assert (x["id"], x["query"], x["hit_at_3"]) == (y["id"], y["query"], y["hit_at_3"])
+            if x["first_correct_rank"] != y["first_correct_rank"]:
+                ranks.append((key, x["id"], x["first_correct_rank"], y["first_correct_rank"]))
+            count += 1
+    assert count == 98
+    assert ranks == [("holdout_24", "HR02", 1, 2)]
 
 
 @pytest.mark.parametrize("fault", ["missing", "duplicate", "changed", "retired"])
