@@ -31,8 +31,8 @@ def _records(deck, keyword, fields):
         if keyword == "*PART":
             require(len(block.data()) == 2 * len(keys), "Duplicate or incomplete Part")
         else:
-            require(len(block.data()) == (1 if keyword == "*SECTION_SOLID" else 2),
-                    "Unsupported Section or MAT_003 layout")
+            require(len(block.data()) == (1 if keyword in ("*SECTION_SOLID", "*MAT_ELASTIC") else 2),
+                    "Unsupported Section or material layout")
         for key in keys:
             record = {}
             for field in fields:
@@ -161,12 +161,13 @@ def verify_export(deck, arrays, owners):
                 coordinate_scope="Text export rounding reported separately. Native mesh checks use DataCenter.")
 
 
-def reader_activity(reader, arrays):
+def reader_activity(reader, arrays, *, family="solid"):
     """Check the reader against the selected last state. Title labels are not user PIDs."""
+    require(family in ("solid", "shell"), "Unknown activity family")
     parts = reader["parts"]
     require("part_ids" not in arrays and reader["part_id_scope"] == "unconfirmed_title_ids"
             and reader["part_title_mapping"] == "unconfirmed" and type(parts) is list and parts
-            and all(p["title"] is None for p in parts) and set(reader["elements"]) == {"solid"},
+            and all(p["title"] is None for p in parts) and set(reader["elements"]) == {family},
             "Expected a missing-PID reader inventory")
     labels = np.asarray(arrays.get("part_titles_ids"))
     reported = [p.get("id") for p in parts]
@@ -182,11 +183,11 @@ def reader_activity(reader, arrays):
             and selected.dtype.kind in "iuf" and validate_d3plot_times(times)[-1] == float(selected[0]),
             "Reader state count or last time differs")
 
-    row = reader["elements"]["solid"]
-    ids = arrays["element_solid_ids"]
-    positive_ids(ids.tolist(), row["count"], "reader solid")
-    flags = np.asarray(arrays.get("element_solid_is_alive"))
-    require(flags.shape == (1, len(ids)) and flags.dtype.kind in "iuf", "Invalid solid activity records")
+    row = reader["elements"][family]
+    ids = arrays[f"element_{family}_ids"]
+    positive_ids(ids.tolist(), row["count"], f"reader {family}")
+    flags = np.asarray(arrays.get(f"element_{family}_is_alive"))
+    require(flags.shape == (1, len(ids)) and flags.dtype.kind in "iuf", f"Invalid {family} activity records")
     alive = active_materials(flags[0])
     deleted = row.get("deleted_at_last_state")
     require(type(deleted) is int and deleted == int((~alive).sum()), "Reader deletion count differs")
