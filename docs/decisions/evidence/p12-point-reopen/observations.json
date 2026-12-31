@@ -1,0 +1,855 @@
+{
+  "header": {
+    "head": "fa95be45cdcd25868549bc2e7f4ec1ce3fc82162",
+    "snapshot": "b4b262112a57f4af645666f0b5c98c359f731d9c2aee7654bf27df47124a5580",
+    "count": 1513,
+    "driver": "a16859b54496b0f8ae87689721b6c20758636500d89c4033b594a60593e24118",
+    "controller": "93e5d11b6a91e019e24242cbb7acb141fb1d6918bc3593ae7bc3f101ec28bcfe",
+    "sources": {
+      "src/ls_prepost_mcp/domain/model/joint_checks.py": "855c69413eab612c2de833bd6009daad9786cec7725a548875b543665c09c4e9",
+      "src/ls_prepost_mcp/domain/model/joints.py": "8f423180579f25dd8608a740a00ef4fe9ea41de074ba1aa445f24af2d8be177a",
+      "src/ls_prepost_mcp/domain/model/operations.py": "adb1d598faef985c2d4cc265fa24e6c088db651855bdc22c7905bdbbad9e2826",
+      "src/ls_prepost_mcp/model_save.py": "f3d2cd6491880f593ce974e58522bace3d141372cf825fbd9163041ca676170f",
+      "src/ls_prepost_mcp/service.py": "3bea7fb5f037a6353527014f540b1a699aecec25206f4e205fcc349d85f947cb",
+      "src/ls_prepost_mcp/embedded.py": "fdb6a143fb9ac2eb8ffe6567be9822d29ea2a5bc142da3585aa5a8110fd4b25d",
+      "src/ls_prepost_mcp/native/commands.py": "5e2e9b54b98f6a20599a2899421c303112211e78ce2fe5717a0e429a11ce1958",
+      "src/ls_prepost_mcp/native/versions.py": "8b81b6dbb435a312b2d0ca163c80a75c28ddcd43838cf0b02ad54abd9a77059e",
+      "src/ls_prepost_mcp/native/_version_resource.py": "fe54f370c81c200607f40d966eb567564c06787768618105dcf256d4579795a3",
+      "tools/verify_p12_joint_roundtrip.py": "d7732cfeecd20c49d9f9c2d87488e00ff2f63f370044e6aa9ac3c2220f275234",
+      "tools/verify_p08_mesh_roundtrip.py": "9a27749d2f4287ca0b30ad4f3768f67accb152be3d2bde2f508d9dcb98bdc401"
+    },
+    "clean": true,
+    "extra_git_lf": {
+      "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+      "examples/workflows/include_impact.py": "70222fb8ee7291dbdf42b406606645a40aea83394edc08656b888a3ad0a5beb2"
+    },
+    "sources_lf": {
+      "src/ls_prepost_mcp/domain/model/joint_checks.py": "9fe1f2426beae438f43a25e6bbc3be767e00ac2145b51e72999fbdb823248c82",
+      "src/ls_prepost_mcp/domain/model/joints.py": "5382b1306f2eb0ba9367c152ff970fba4aedaf74fddbacef2e9bef876cf17272",
+      "src/ls_prepost_mcp/domain/model/operations.py": "5f97c0928ca75bd8997ad435387557e0f2c0d73f8f27152a679062fa1d895bce",
+      "src/ls_prepost_mcp/model_save.py": "fa4fe491b2ea2889a0085879db5c84f077af268f11f08cdb635725f4676b24b8",
+      "src/ls_prepost_mcp/service.py": "8cd804ba8b3daedba826da1120c54fe806124b68c67afe8069bd4a15dd64be9f",
+      "src/ls_prepost_mcp/embedded.py": "3b8a47fef3975a0ad35f1de8abfabdb1d6b6c847b8b94af1bca75bf35701a179",
+      "src/ls_prepost_mcp/native/commands.py": "75e680294fd880c6898fd3aba8ec8d8351d9fc74625430e311ac2b8c733d1fcf",
+      "src/ls_prepost_mcp/native/versions.py": "a22f07af3c13bc41f3fe3c646de9262e6020fb76b2480c759887b48d1e976c5f",
+      "src/ls_prepost_mcp/native/_version_resource.py": "37dd457b2750e5c83ac9f70b566c7aba4ae9129fde17eb8e5bd20b18a6597eb5",
+      "tools/verify_p12_joint_roundtrip.py": "7470e3bafa2c85203b6d818cc1050b09fbda513a0864ea02d2d01628c6b91414",
+      "tools/verify_p08_mesh_roundtrip.py": "a57096caf3f8466e80474f61a0da8a8914fc400a26de7419d770cbda0f38dcb1"
+    },
+    "before": "a6fb3100f58faf3d3f18170ccc545a3d6f0f35e357ffc614109e020e8033676e",
+    "after": "8872f22c0e3b88b7695696f85867fc6939825b59620c4d23b515ca74b39332fb",
+    "check": {
+      "nodes": 26,
+      "elements": 3,
+      "geometry": "ef2707e8d82de293f2e98dcb12be532c340ed06f6bcd90186bc2f11826e8def3",
+      "owners": {
+        "201": [],
+        "205": [],
+        "209": [
+          [
+            "part",
+            2
+          ]
+        ],
+        "210": [
+          [
+            "part",
+            2
+          ]
+        ]
+      },
+      "checked": 1,
+      "unchecked": 0,
+      "summary": [
+        {
+          "keyword": "*CONSTRAINED_JOINT_CYLINDRICAL_ID",
+          "jid": 7,
+          "kind": "CYLINDRICAL",
+          "nodes": {
+            "n1": 201,
+            "n2": 209,
+            "n4": 210
+          },
+          "body_a": null,
+          "body_b": [
+            "part",
+            2
+          ],
+          "constrained_dof": 2,
+          "free": [
+            "translation along the N2-N4 axis"
+          ]
+        }
+      ],
+      "ok": true,
+      "complete": true,
+      "dangling": 0,
+      "uncertain": 0,
+      "duplicates": 0,
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "runs": [
+    {
+      "version": "4.13",
+      "profile": "full",
+      "case": "valid",
+      "binary": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "config": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "before": "5e34f9ae73060d2fd0f047d9568a45272383ff9889597aa08e8c6b582ca4fc49",
+      "after": "5e34f9ae73060d2fd0f047d9568a45272383ff9889597aa08e8c6b582ca4fc49",
+      "capture": "8a153cd92e350174e4cf719efc7ba71fa40cc15ae235f29b97b0d159829e2272",
+      "jobs": [
+        {
+          "job": "dd0e773ea8654a5e994bf4e23a943b60",
+          "role": "inspect_model",
+          "files": {
+            "job.json": "ce9cd6caca2ad539299e84120772f25c3d5f1c3db6e741404badb2e6b736c041",
+            "request.json": "0be2e46d19c90b3ec3420de37d4c7a5e8ce356a9879a4a4177d4d15c57d0ce21",
+            "engine-result.json": "1bb6fb25966ce407a2c7fc72c91fe3b82e3787245225da276e120d92a574197a",
+            "response.json": "ee61cea69bdb505d91a46d7f6b5798682e00bfed7ca229d6ce825da1740b9837",
+            "input_data": "52219b7db8168d726e7844025bd4d75fd375d5c9a9f191ca2689bd0ac4e0392c"
+          },
+          "start": "2026-12-31T04:45:46.453685+00:00",
+          "end": "2026-12-31T04:45:48.667477+00:00",
+          "engine": "unverified",
+          "exit": 0,
+          "status": "succeeded",
+          "graphics": false,
+          "native_warnings": 0,
+          "diagnostics": 0,
+          "config_modified": false,
+          "launch_mode": "c",
+          "isolation": "windows_job"
+        },
+        {
+          "job": "53cd1f1f31604d40a6ab29f9ffc1a5cf",
+          "role": "inspect_model",
+          "files": {
+            "job.json": "3e0aa193647d968821974f58a62aea29d1fdcbbc896c8f4069d60503ad193035",
+            "request.json": "df722efaf5acb6fb79e17e515f32a4940ff28c587307c1917d3898424cb98e0f",
+            "engine-result.json": "f631f7acb5c6e5d7680eb80c433c4c1c99dfb10ea9d70ce3f612db1b5fb6f5f0",
+            "response.json": "2d457d4606341565ac1da6fee5822e3b1cee4090958b4b065a3ddae9f9c2899f"
+          },
+          "start": "2026-12-31T04:45:48.689359+00:00",
+          "end": "2026-12-31T04:45:50.831936+00:00",
+          "engine": "unverified",
+          "exit": 0,
+          "status": "succeeded",
+          "graphics": false,
+          "native_warnings": 0,
+          "diagnostics": 0,
+          "config_modified": false,
+          "launch_mode": "c",
+          "isolation": "windows_job"
+        },
+        {
+          "job": "961605807166446383cef0f7fe74954b",
+          "role": "export_keyword",
+          "files": {
+            "job.json": "caeb38875338c95d1c78eaab30296e95fa2a1683c28ee27d119fc4412861da89",
+            "request.json": "783a750076ad5bd1d6985a6114eb358fe23f0651429380a8c1cba2b5c3f9ac22",
+            "engine-result.json": "2c12e1d094e7077531d92c5ec7f360f756df032d71d04f98ea11bdaa55f5d7c6",
+            "response.json": "4f1c56ddd3ff1dab1beb873d4b126c06f4b5941697268c2934c2ec6e5b5b870b",
+            "input_data": "52219b7db8168d726e7844025bd4d75fd375d5c9a9f191ca2689bd0ac4e0392c",
+            "model.k": "5751c7a25cc39da40752beb443ae5ff3894d70fef91635f65d44201b1083d3d0"
+          },
+          "start": "2026-12-31T04:45:50.865908+00:00",
+          "end": "2026-12-31T04:45:52.807215+00:00",
+          "engine": "unverified",
+          "exit": 0,
+          "status": "succeeded",
+          "graphics": false,
+          "native_warnings": 0,
+          "diagnostics": 0,
+          "config_modified": false,
+          "launch_mode": "c",
+          "isolation": "windows_job"
+        }
+      ],
+      "source": "52219b7db8168d726e7844025bd4d75fd375d5c9a9f191ca2689bd0ac4e0392c",
+      "saved": "52219b7db8168d726e7844025bd4d75fd375d5c9a9f191ca2689bd0ac4e0392c",
+      "save": {
+        "root": "joints.k",
+        "save_job": "12d51a5f15824d1ea67c276c8aa44bb2",
+        "native_jobs": [
+          "dd0e773ea8654a5e994bf4e23a943b60",
+          "53cd1f1f31604d40a6ab29f9ffc1a5cf"
+        ],
+        "counts": {
+          "nodes": 26,
+          "elements": 3,
+          "states": 1
+        },
+        "part_ids": [
+          1,
+          2,
+          3
+        ],
+        "tree_sha256": "6ee826a4ae56291e42314a5256f18e52f7b95c9c703e604306341224bc57834c",
+        "raw_reopen": true
+      },
+      "export": "5751c7a25cc39da40752beb443ae5ff3894d70fef91635f65d44201b1083d3d0",
+      "projection": "0daff2ccb7e5345ee47084b37b3e2abd844fc34449166f77034487cc8b15ad46",
+      "raw_before": [
+        "         7elastic pin",
+        "       201       209         0       210"
+      ],
+      "raw_after": [
+        "         7elastic pin",
+        "       201       209         0       210         0         0       1.0       0.0"
+      ],
+      "before_card": {
+        "jid": 7,
+        "heading": "elastic pin",
+        "n1": 201,
+        "n2": 209,
+        "n3": 0,
+        "n4": 210,
+        "n5": 0,
+        "n6": 0,
+        "rps": 1.0,
+        "damp": 0.0,
+        "kind": "CYLINDRICAL",
+        "keyword": "*CONSTRAINED_JOINT_CYLINDRICAL_ID"
+      },
+      "after_card": {
+        "jid": 7,
+        "heading": "elastic pin",
+        "n1": 201,
+        "n2": 209,
+        "n3": 0,
+        "n4": 210,
+        "n5": 0,
+        "n6": 0,
+        "rps": 1.0,
+        "damp": 0.0,
+        "kind": "CYLINDRICAL",
+        "keyword": "*CONSTRAINED_JOINT_CYLINDRICAL_ID"
+      },
+      "save_response": "fbe75cb96f8c53c6dc62f2f41aead86ee7117b4c162fe1651f3b8b6338571be5",
+      "export_response": "223a82c40350a17bf7de2c6eb163ce0c05a7948c5c3583c8b96d585125b713d7",
+      "policy": {
+        "file_version": "4.13.0.1",
+        "fixed_file_version": "4.13.0.1",
+        "product_version": "4.13.0.1",
+        "resource_conflict": false,
+        "version_source": "file_version_resource"
+      },
+      "warnings": [
+        0,
+        0
+      ],
+      "save_checks": {
+        "input_tree_unchanged": "passed",
+        "saved_bytes_verified": "passed",
+        "native_reopen_counts": "passed",
+        "native_reopen_parts": "passed"
+      }
+    },
+    {
+      "version": "4.13",
+      "profile": "compact",
+      "case": "blank",
+      "binary": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "config": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "before": "5e34f9ae73060d2fd0f047d9568a45272383ff9889597aa08e8c6b582ca4fc49",
+      "after": "5e34f9ae73060d2fd0f047d9568a45272383ff9889597aa08e8c6b582ca4fc49",
+      "capture": "848d3a6cf9394f5754fed634638261771d8d471fd192bddb34435a6ccc25b9cf",
+      "jobs": [
+        {
+          "job": "878d03d5b4ca4557bf5b2d88c8be1028",
+          "role": "inspect_model",
+          "files": {
+            "job.json": "9c61e5d7a707a7ec62390c96361d873fa3e6181f8b46451777f0831f43cd1ac3",
+            "request.json": "f73d5268d794b97f1081845e80befc917d6dffffbd0fc860c6f07dd2b4b63e4e",
+            "engine-result.json": "f3c91d651f7dab235767aceb991b9fb0cc566e39cf20019541c5e820ed71719d",
+            "response.json": "30fe41a160f3d997d52ef0f6217c9863ff389cac445cd4a9ca1457a01eecd5be",
+            "input_data": "a7087f9a13196363cdf970e2b7e39bf9203cca4d07136d96058472d0c3f1621d"
+          },
+          "start": "2026-12-31T04:45:58.296628+00:00",
+          "end": "2026-12-31T04:46:00.250105+00:00",
+          "engine": "unverified",
+          "exit": 0,
+          "status": "succeeded",
+          "graphics": false,
+          "native_warnings": 0,
+          "diagnostics": 0,
+          "config_modified": false,
+          "launch_mode": "c",
+          "isolation": "windows_job"
+        },
+        {
+          "job": "3f1157854fb94148a7fdee30858dbd07",
+          "role": "inspect_model",
+          "files": {
+            "job.json": "ecda984d0d7eeb77a69e3513319e1d4c9e1e645b28843f9ea9284c0e11401389",
+            "request.json": "30fa70da04d57c9c04df325fcdf7bf7aaa50dbd483ca07df81cf17f66854a83c",
+            "engine-result.json": "841efa0af3d910374bc1c54601718a717a6b465ae5115072bd43e657fc9d5ead",
+            "response.json": "9fb19bbaadcc2814bfad6509f91cb1975c43f840ca142d5eb1cedf7af2421a5e"
+          },
+          "start": "2026-12-31T04:46:00.274378+00:00",
+          "end": "2026-12-31T04:46:02.309913+00:00",
+          "engine": "unverified",
+          "exit": 0,
+          "status": "succeeded",
+          "graphics": false,
+          "native_warnings": 0,
+          "diagnostics": 0,
+          "config_modified": false,
+          "launch_mode": "c",
+          "isolation": "windows_job"
+        },
+        {
+          "job": "92d2a2e210494991a595150adf9980eb",
+          "role": "export_keyword",
+          "files": {
+            "job.json": "82621235ebe9a8b16f122321ffc74b74343635636ffc8a8f05a778f8a30bd075",
+            "request.json": "ca54fccc3bd744d9ae6268882d8244a87db3b0a569eb70db07ef87868e55a140",
+            "engine-result.json": "2ae44d9502ee43151725e6b1ab0954bab02264499c6c6a7aae3be581269afa98",
+            "response.json": "c2ee1fef656f99f0a0a7b49e33525d4854668f2aa0ef5e697da6a3d0f76f82bb",
+            "input_data": "a7087f9a13196363cdf970e2b7e39bf9203cca4d07136d96058472d0c3f1621d",
+            "model.k": "98478782e3dc81078e5a827703be09d54d817dfa490b25a8094d3f7ae9ef992a"
+          },
+          "start": "2026-12-31T04:46:02.338463+00:00",
+          "end": "2026-12-31T04:46:04.598052+00:00",
+          "engine": "unverified",
+          "exit": 0,
+          "status": "succeeded",
+          "graphics": false,
+          "native_warnings": 0,
+          "diagnostics": 0,
+          "config_modified": false,
+          "launch_mode": "c",
+          "isolation": "windows_job"
+        }
+      ],
+      "source": "a7087f9a13196363cdf970e2b7e39bf9203cca4d07136d96058472d0c3f1621d",
+      "saved": "a7087f9a13196363cdf970e2b7e39bf9203cca4d07136d96058472d0c3f1621d",
+      "save": {
+        "root": "joints.k",
+        "save_job": "6bdedb5c646145c78bf781fa77952596",
+        "native_jobs": [
+          "878d03d5b4ca4557bf5b2d88c8be1028",
+          "3f1157854fb94148a7fdee30858dbd07"
+        ],
+        "counts": {
+          "nodes": 26,
+          "elements": 3,
+          "states": 1
+        },
+        "part_ids": [
+          1,
+          2,
+          3
+        ],
+        "tree_sha256": "4e4565aff74242cff5c42fac5fea38ca1c055ddbb95e40d0c379ea24a90e0a3a",
+        "raw_reopen": true
+      },
+      "export": "98478782e3dc81078e5a827703be09d54d817dfa490b25a8094d3f7ae9ef992a",
+      "projection": "0daff2ccb7e5345ee47084b37b3e2abd844fc34449166f77034487cc8b15ad46",
+      "raw_before": [
+        "         7elastic pin",
+        "       201       209                 210"
+      ],
+      "raw_after": [
+        "         7elastic pin",
+        "       201       209         0       210         0         0       1.0       0.0"
+      ],
+      "before_card": {
+        "jid": 7,
+        "heading": "elastic pin",
+        "n1": 201,
+        "n2": 209,
+        "n3": null,
+        "n4": 210,
+        "n5": 0,
+        "n6": 0,
+        "rps": 1.0,
+        "damp": 0.0,
+        "kind": "CYLINDRICAL",
+        "keyword": "*CONSTRAINED_JOINT_CYLINDRICAL_ID"
+      },
+      "after_card": {
+        "jid": 7,
+        "heading": "elastic pin",
+        "n1": 201,
+        "n2": 209,
+        "n3": 0,
+        "n4": 210,
+        "n5": 0,
+        "n6": 0,
+        "rps": 1.0,
+        "damp": 0.0,
+        "kind": "CYLINDRICAL",
+        "keyword": "*CONSTRAINED_JOINT_CYLINDRICAL_ID"
+      },
+      "save_response": "8ee286a886229274847b03a55b4ebed43c8144ea2d672f232b7fa160354e715c",
+      "export_response": "86dbd7936bc3cdd0745b1bdaeebc1d0641b568347d9bd752309f1b77698a4f00",
+      "policy": {
+        "file_version": "4.13.0.1",
+        "fixed_file_version": "4.13.0.1",
+        "product_version": "4.13.0.1",
+        "resource_conflict": false,
+        "version_source": "file_version_resource"
+      },
+      "warnings": [
+        0,
+        0
+      ],
+      "save_checks": {
+        "input_tree_unchanged": "passed",
+        "saved_bytes_verified": "passed",
+        "native_reopen_counts": "passed",
+        "native_reopen_parts": "passed"
+      }
+    },
+    {
+      "version": "4.10",
+      "profile": "full",
+      "case": "valid",
+      "binary": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "config": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "before": "5e34f9ae73060d2fd0f047d9568a45272383ff9889597aa08e8c6b582ca4fc49",
+      "after": "5e34f9ae73060d2fd0f047d9568a45272383ff9889597aa08e8c6b582ca4fc49",
+      "capture": "23f5252d4bc5ef41904fca613c1e820c649adba29a3fa88b0b2622e8a2d4685f",
+      "jobs": [
+        {
+          "job": "1b1e15eda8974aee8bbee5723df65b3f",
+          "role": "inspect_model",
+          "files": {
+            "job.json": "211b01d9e3fcb855059ecbc6f41bbb5ab5c539f26e25803c849a9b2cf2de9814",
+            "request.json": "9d8f22231926b70aadc0b3212dedfc6cc0ce5d87098e72235b54944e62d19202",
+            "engine-result.json": "f722591cd6361877405f29347bee75deedbd342207e98f9139021e24f211d881",
+            "response.json": "ecf8cee2fef5a44ce00ede38b569b7792a675f55a525ae9026f28547aa661e68",
+            "input_data": "52219b7db8168d726e7844025bd4d75fd375d5c9a9f191ca2689bd0ac4e0392c"
+          },
+          "start": "2026-12-31T04:46:09.866874+00:00",
+          "end": "2026-12-31T04:46:12.325223+00:00",
+          "engine": "unverified",
+          "exit": 0,
+          "status": "succeeded",
+          "graphics": false,
+          "native_warnings": 0,
+          "diagnostics": 0,
+          "config_modified": false,
+          "launch_mode": "c",
+          "isolation": "windows_job"
+        },
+        {
+          "job": "82b50bc232034a169abd6ea3eea1cbac",
+          "role": "inspect_model",
+          "files": {
+            "job.json": "33a24aacfd48e38019b55d0ade77657d0b9f9d656b4a3b030182da440004cd52",
+            "request.json": "f4c5e586b6a5a5f1a4a2a674a080ad9130e284dd10ced55a8569706eb9a1da05",
+            "engine-result.json": "930d7cbb6f39327d5ac5fe8f1479ddc591592f81b482468c5d1c12dad204d1f4",
+            "response.json": "7687b1de97a1654c345d08e6a89f84f43c8a53036cd944654abc5225ca3fca9c"
+          },
+          "start": "2026-12-31T04:46:12.344420+00:00",
+          "end": "2026-12-31T04:46:14.725119+00:00",
+          "engine": "unverified",
+          "exit": 0,
+          "status": "succeeded",
+          "graphics": false,
+          "native_warnings": 0,
+          "diagnostics": 0,
+          "config_modified": false,
+          "launch_mode": "c",
+          "isolation": "windows_job"
+        },
+        {
+          "job": "80a56624d4e4431a9efa927bcc9c27f4",
+          "role": "export_keyword",
+          "files": {
+            "job.json": "b4bd118d892fc76a002f7b6f8c5cc5ba595c8ea1b649bc1e2dc66ae2cad94ea9",
+            "request.json": "60607067f5b5a1aba068fbdda297de12b31b27680998f049b43154b0bbb88733",
+            "engine-result.json": "dae7de73b3c6526c97a469a86658673fd254992a38acc8f77cf608b19ec6e8c0",
+            "response.json": "24e8dc1f2a8db5e18e817e5920da5c042a6fa6c10c64d8f8dd3cc66528bb3bc1",
+            "input_data": "52219b7db8168d726e7844025bd4d75fd375d5c9a9f191ca2689bd0ac4e0392c",
+            "model.k": "bf520d029b05827daca78716e91e6ab3d171e4c56760ccf7f64a5162d43b1432"
+          },
+          "start": "2026-12-31T04:46:14.758047+00:00",
+          "end": "2026-12-31T04:46:17.629597+00:00",
+          "engine": "unverified",
+          "exit": 0,
+          "status": "succeeded",
+          "graphics": false,
+          "native_warnings": 0,
+          "diagnostics": 0,
+          "config_modified": false,
+          "launch_mode": "c",
+          "isolation": "windows_job"
+        }
+      ],
+      "source": "52219b7db8168d726e7844025bd4d75fd375d5c9a9f191ca2689bd0ac4e0392c",
+      "saved": "52219b7db8168d726e7844025bd4d75fd375d5c9a9f191ca2689bd0ac4e0392c",
+      "save": {
+        "root": "joints.k",
+        "save_job": "e92897dbe5c44b45b348532fb0102159",
+        "native_jobs": [
+          "1b1e15eda8974aee8bbee5723df65b3f",
+          "82b50bc232034a169abd6ea3eea1cbac"
+        ],
+        "counts": {
+          "nodes": 26,
+          "elements": 3,
+          "states": 1
+        },
+        "part_ids": [
+          1,
+          2,
+          3
+        ],
+        "tree_sha256": "6ee826a4ae56291e42314a5256f18e52f7b95c9c703e604306341224bc57834c",
+        "raw_reopen": true
+      },
+      "export": "bf520d029b05827daca78716e91e6ab3d171e4c56760ccf7f64a5162d43b1432",
+      "projection": "f795006b4a1f53c05f298ad6aa1df870dbc7ec4d04837720fd18940fe0829fdb",
+      "raw_before": [
+        "         7elastic pin",
+        "       201       209         0       210"
+      ],
+      "raw_after": [
+        "         7elastic pin",
+        "       201       209         0       210         0         0       1.0       0.0"
+      ],
+      "before_card": {
+        "jid": 7,
+        "heading": "elastic pin",
+        "n1": 201,
+        "n2": 209,
+        "n3": 0,
+        "n4": 210,
+        "n5": 0,
+        "n6": 0,
+        "rps": 1.0,
+        "damp": 0.0,
+        "kind": "CYLINDRICAL",
+        "keyword": "*CONSTRAINED_JOINT_CYLINDRICAL_ID"
+      },
+      "after_card": {
+        "jid": 7,
+        "heading": "elastic pin",
+        "n1": 201,
+        "n2": 209,
+        "n3": 0,
+        "n4": 210,
+        "n5": 0,
+        "n6": 0,
+        "rps": 1.0,
+        "damp": 0.0,
+        "kind": "CYLINDRICAL",
+        "keyword": "*CONSTRAINED_JOINT_CYLINDRICAL_ID"
+      },
+      "save_response": "bc5ff64ef0dbade77a6f0114854e2db4fefea375058ac9e4960db23282f2a2ab",
+      "export_response": "4b6e3b5761359a7a77091ec960cc57088ff79819791889c42a1de3ccd3d893a5",
+      "policy": {
+        "file_version": "4.10.0.1",
+        "fixed_file_version": "4.9.0.1",
+        "product_version": "4.10.0.1",
+        "resource_conflict": true,
+        "version_source": "file_version_resource"
+      },
+      "warnings": [
+        0,
+        0
+      ],
+      "save_checks": {
+        "input_tree_unchanged": "passed",
+        "saved_bytes_verified": "passed",
+        "native_reopen_counts": "passed",
+        "native_reopen_parts": "passed"
+      }
+    },
+    {
+      "version": "4.10",
+      "profile": "compact",
+      "case": "blank",
+      "binary": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "config": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "before": "5e34f9ae73060d2fd0f047d9568a45272383ff9889597aa08e8c6b582ca4fc49",
+      "after": "5e34f9ae73060d2fd0f047d9568a45272383ff9889597aa08e8c6b582ca4fc49",
+      "capture": "7e475d2129b9237224e716ee7172736a92f4735ae4a89fdce9de25a3ca1f4cd3",
+      "jobs": [
+        {
+          "job": "9c4e13bf038546768b9143d674ee0cc0",
+          "role": "inspect_model",
+          "files": {
+            "job.json": "4ffef9a5306c4f4224cf9ec46f8d4d92e0153f1ed83520fd122208ca8841dab2",
+            "request.json": "ac50da3d9d9a6df5cf376024b8f48ce1490e38819213c952d40a94583f23e387",
+            "engine-result.json": "107759086eac1042803a3a99b01138bf484b4cb7aa0d6034e2fc89988090a567",
+            "response.json": "d2f33d5127aa0094612744e52dbe3957ec36594b2fbd883b59f1812a514851fb",
+            "input_data": "a7087f9a13196363cdf970e2b7e39bf9203cca4d07136d96058472d0c3f1621d"
+          },
+          "start": "2026-12-31T04:46:22.896040+00:00",
+          "end": "2026-12-31T04:46:25.508436+00:00",
+          "engine": "unverified",
+          "exit": 0,
+          "status": "succeeded",
+          "graphics": false,
+          "native_warnings": 0,
+          "diagnostics": 0,
+          "config_modified": false,
+          "launch_mode": "c",
+          "isolation": "windows_job"
+        },
+        {
+          "job": "9be9badb07994a54b31fdacd1f3cc556",
+          "role": "inspect_model",
+          "files": {
+            "job.json": "93d3d20619f44b888356d21b291775ee9775e2a9ef0106f1bfbd8447dc6fa6ad",
+            "request.json": "d1fee51c3ce64c111569f3d46bcc69bf4f1c942a047654a51338a7ccb07e9fa2",
+            "engine-result.json": "ddad786b0a77da82711ca0d9fc89be3979a889b082b171cd1cc114aedb5d58dd",
+            "response.json": "5ca99534ad89c45a5f1bd0bb1a14fb065e760660d9c52b6e7dabc8a4c986a32e"
+          },
+          "start": "2026-12-31T04:46:25.527545+00:00",
+          "end": "2026-12-31T04:46:28.198757+00:00",
+          "engine": "unverified",
+          "exit": 0,
+          "status": "succeeded",
+          "graphics": false,
+          "native_warnings": 0,
+          "diagnostics": 0,
+          "config_modified": false,
+          "launch_mode": "c",
+          "isolation": "windows_job"
+        },
+        {
+          "job": "659099a9057147a8a7d71a0f7d0a53e2",
+          "role": "export_keyword",
+          "files": {
+            "job.json": "d1d395aba301322eedf21e21cacc5ef8f05ff2689adc5cf53a03f267450a4fce",
+            "request.json": "d6448e5245a83b6664d9f1ef5e7878e73aa0edbd1f96ca2d0b4f18b90e4fef6d",
+            "engine-result.json": "fff5cc7942d701734570529094c341729d99d99d06da4a6e44fac421b9509a36",
+            "response.json": "6a054bc67543387b48a8f4b47d79607c03a34e1f2614a7a145e9e6299add5987",
+            "input_data": "a7087f9a13196363cdf970e2b7e39bf9203cca4d07136d96058472d0c3f1621d",
+            "model.k": "48cbde3ac464d05e51e8af56d668359374c2cb3b46d0b9f9b409c0a635d8d71d"
+          },
+          "start": "2026-12-31T04:46:28.224381+00:00",
+          "end": "2026-12-31T04:46:30.742276+00:00",
+          "engine": "unverified",
+          "exit": 0,
+          "status": "succeeded",
+          "graphics": false,
+          "native_warnings": 0,
+          "diagnostics": 0,
+          "config_modified": false,
+          "launch_mode": "c",
+          "isolation": "windows_job"
+        }
+      ],
+      "source": "a7087f9a13196363cdf970e2b7e39bf9203cca4d07136d96058472d0c3f1621d",
+      "saved": "a7087f9a13196363cdf970e2b7e39bf9203cca4d07136d96058472d0c3f1621d",
+      "save": {
+        "root": "joints.k",
+        "save_job": "48c2fac6e463487689519a0d4630bca0",
+        "native_jobs": [
+          "9c4e13bf038546768b9143d674ee0cc0",
+          "9be9badb07994a54b31fdacd1f3cc556"
+        ],
+        "counts": {
+          "nodes": 26,
+          "elements": 3,
+          "states": 1
+        },
+        "part_ids": [
+          1,
+          2,
+          3
+        ],
+        "tree_sha256": "4e4565aff74242cff5c42fac5fea38ca1c055ddbb95e40d0c379ea24a90e0a3a",
+        "raw_reopen": true
+      },
+      "export": "48cbde3ac464d05e51e8af56d668359374c2cb3b46d0b9f9b409c0a635d8d71d",
+      "projection": "f795006b4a1f53c05f298ad6aa1df870dbc7ec4d04837720fd18940fe0829fdb",
+      "raw_before": [
+        "         7elastic pin",
+        "       201       209                 210"
+      ],
+      "raw_after": [
+        "         7elastic pin",
+        "       201       209         0       210         0         0       1.0       0.0"
+      ],
+      "before_card": {
+        "jid": 7,
+        "heading": "elastic pin",
+        "n1": 201,
+        "n2": 209,
+        "n3": null,
+        "n4": 210,
+        "n5": 0,
+        "n6": 0,
+        "rps": 1.0,
+        "damp": 0.0,
+        "kind": "CYLINDRICAL",
+        "keyword": "*CONSTRAINED_JOINT_CYLINDRICAL_ID"
+      },
+      "after_card": {
+        "jid": 7,
+        "heading": "elastic pin",
+        "n1": 201,
+        "n2": 209,
+        "n3": 0,
+        "n4": 210,
+        "n5": 0,
+        "n6": 0,
+        "rps": 1.0,
+        "damp": 0.0,
+        "kind": "CYLINDRICAL",
+        "keyword": "*CONSTRAINED_JOINT_CYLINDRICAL_ID"
+      },
+      "save_response": "debb2ff378a2546f7550f7b86762f9c2bef2608fadfe98d80d61c2b804f8333b",
+      "export_response": "6b649e7ecf9424c4cdce5fde8bffdb4d39d841972ac74c2d2148987e963035dc",
+      "policy": {
+        "file_version": "4.10.0.1",
+        "fixed_file_version": "4.9.0.1",
+        "product_version": "4.10.0.1",
+        "resource_conflict": true,
+        "version_source": "file_version_resource"
+      },
+      "warnings": [
+        0,
+        0
+      ],
+      "save_checks": {
+        "input_tree_unchanged": "passed",
+        "saved_bytes_verified": "passed",
+        "native_reopen_counts": "passed",
+        "native_reopen_parts": "passed"
+      }
+    }
+  ],
+  "projections": {
+    "0daff2ccb7e5345ee47084b37b3e2abd844fc34449166f77034487cc8b15ad46": [
+      "*KEYWORD",
+      "*TITLE",
+      "LS-DYNA keyword deck by LS-PrePost",
+      "*NODE",
+      "       1           -20.0           -20.0             5.0       0       0",
+      "       2            20.0           -20.0             5.0       0       0",
+      "       3            20.0            20.0             5.0       0       0",
+      "       4           -20.0            20.0             5.0       0       0",
+      "       5           -20.0           -20.0            25.0       0       0",
+      "       6            20.0           -20.0            25.0       0       0",
+      "       7            20.0            20.0            25.0       0       0",
+      "       8           -20.0            20.0            25.0       0       0",
+      "     101            -5.0            -5.0          -200.0       0       0",
+      "     102             5.0            -5.0          -200.0       0       0",
+      "     103             5.0             5.0          -200.0       0       0",
+      "     104            -5.0             5.0          -200.0       0       0",
+      "     105            -5.0            -5.0             0.0       0       0",
+      "     106             5.0            -5.0             0.0       0       0",
+      "     107             5.0             5.0             0.0       0       0",
+      "     108            -5.0             5.0             0.0       0       0",
+      "     201            30.0            -5.0           -10.0       0       0",
+      "     202            50.0            -5.0           -10.0       0       0",
+      "     203            50.0             5.0           -10.0       0       0",
+      "     204            30.0             5.0           -10.0       0       0",
+      "     205            30.0            -5.0             0.0       0       0",
+      "     206            50.0            -5.0             0.0       0       0",
+      "     207            50.0             5.0             0.0       0       0",
+      "     208            30.0             5.0             0.0       0       0",
+      "     209            30.0            -5.0           -10.0       0       0",
+      "     210            30.0            -5.0            10.0       0       0",
+      "*SECTION_SOLID",
+      "         1         1         0                                     0.0       0.0",
+      "*CONSTRAINED_EXTRA_NODES_NODE",
+      "         2       209         0",
+      "         2       210         0",
+      "*CONSTRAINED_JOINT_CYLINDRICAL_ID",
+      "         7elastic pin",
+      "       201       209         0       210         0         0       1.0       0.0",
+      "*MAT_RIGID",
+      "         17.85000E-9  210000.0       0.3       0.0       0.0       0.0",
+      "       1.0         7         7         0       0.0       0.0       0.0",
+      "       0.0       0.0       0.0       0.0       0.0       0.0         0",
+      "*MAT_RIGID",
+      "         27.85000E-9  210000.0       0.3       0.0       0.0       0.0",
+      "       0.0         0         0         0       0.0       0.0       0.0",
+      "       0.0       0.0       0.0       0.0       0.0       0.0         0",
+      "*MAT_ELASTIC",
+      "         37.85000E-9  210000.0       0.3       0.0       0.0         0         0",
+      "*PART",
+      "base",
+      "         1         1         1         0         0         0         0         0",
+      "*PART",
+      "bar",
+      "         2         1         2         0         0         0         0         0",
+      "*PART",
+      "plate",
+      "         3         1         3         0         0         0         0         0",
+      "*ELEMENT_SOLID",
+      "       1       1       1       2       3       4       5       6       7       8",
+      "     101       2     101     102     103     104     105     106     107     108",
+      "     201       3     201     202     203     204     205     206     207     208",
+      "*END"
+    ],
+    "f795006b4a1f53c05f298ad6aa1df870dbc7ec4d04837720fd18940fe0829fdb": [
+      "*KEYWORD",
+      "*TITLE",
+      "LS-DYNA keyword deck by LS-PrePost",
+      "*MAT_RIGID",
+      "         17.85000E-9  210000.0       0.3       0.0       0.0       0.0",
+      "       1.0         7         7",
+      "       0.0       0.0       0.0       0.0       0.0       0.0",
+      "*MAT_RIGID",
+      "         27.85000E-9  210000.0       0.3       0.0       0.0       0.0",
+      "       0.0         0         0",
+      "       0.0       0.0       0.0       0.0       0.0       0.0",
+      "*MAT_ELASTIC",
+      "         37.85000E-9  210000.0       0.3       0.0       0.0       0.0",
+      "*PART",
+      "base",
+      "         1         1         1         0         0         0         0         0",
+      "*SECTION_SOLID",
+      "         1         1         0                                     0.0       0.0",
+      "*PART",
+      "bar",
+      "         2         1         2         0         0         0         0         0",
+      "*PART",
+      "plate",
+      "         3         1         3         0         0         0         0         0",
+      "*CONSTRAINED_EXTRA_NODES_NODE",
+      "         2       209         0",
+      "         2       210         0",
+      "*CONSTRAINED_JOINT_CYLINDRICAL_ID",
+      "         7elastic pin",
+      "       201       209         0       210         0         0       1.0       0.0",
+      "*ELEMENT_SOLID",
+      "       1       1       1       2       3       4       5       6       7       8",
+      "     101       2     101     102     103     104     105     106     107     108",
+      "     201       3     201     202     203     204     205     206     207     208",
+      "*NODE",
+      "       1           -20.0           -20.0             5.0       0       0",
+      "       2            20.0           -20.0             5.0       0       0",
+      "       3            20.0            20.0             5.0       0       0",
+      "       4           -20.0            20.0             5.0       0       0",
+      "       5           -20.0           -20.0            25.0       0       0",
+      "       6            20.0           -20.0            25.0       0       0",
+      "       7            20.0            20.0            25.0       0       0",
+      "       8           -20.0            20.0            25.0       0       0",
+      "     101            -5.0            -5.0          -200.0       0       0",
+      "     102             5.0            -5.0          -200.0       0       0",
+      "     103             5.0             5.0          -200.0       0       0",
+      "     104            -5.0             5.0          -200.0       0       0",
+      "     105            -5.0            -5.0             0.0       0       0",
+      "     106             5.0            -5.0             0.0       0       0",
+      "     107             5.0             5.0             0.0       0       0",
+      "     108            -5.0             5.0             0.0       0       0",
+      "     201            30.0            -5.0           -10.0       0       0",
+      "     202            50.0            -5.0           -10.0       0       0",
+      "     203            50.0             5.0           -10.0       0       0",
+      "     204            30.0             5.0           -10.0       0       0",
+      "     205            30.0            -5.0             0.0       0       0",
+      "     206            50.0            -5.0             0.0       0       0",
+      "     207            50.0             5.0             0.0       0       0",
+      "     208            30.0             5.0             0.0       0       0",
+      "     209            30.0            -5.0           -10.0       0       0",
+      "     210            30.0            -5.0            10.0       0       0",
+      "*END"
+    ]
+  },
+  "solver": false,
+  "typed_joint": false
+}
