@@ -23,6 +23,19 @@ CHANGES = {
     ),
 }
 
+# G03/G04 measurements used these example clients before the A05 solid replay.
+_WORKFLOWS = ROOT.parents[1] / "examples/workflows"
+_BEFORE_SOLID = {
+    _WORKFLOWS / "mcp_macro_replay.py": (
+        "915618ac5e9a82bb92bf0b35a51508e528dd4c09f92aa8831a888c17cae59889",
+        "bb4cdbd25d580a84823dfaa28d8bf0e58eca688291d9978c043c2724f7ca98da",
+    ),
+    _WORKFLOWS / "native_macro_replay.py": (
+        "83d5a030b905e37904637a05aa876d494e27d7035ce1cd62a77dfc0280dc439a",
+        "9dde173059d3713dfa4462f734fa839f7d27e3eda0933502c8bde8d980074617",
+    ),
+}
+
 
 def at_mixed_capture(path):
     """D103 used a literal verb in an error. The parser has already validated that token."""
@@ -40,6 +53,13 @@ def at_mixed_capture(path):
 def before_mixed_picks(path):
     """Check the earlier endpoint loop and the absence of explicit source checks."""
     raw = at_mixed_capture(path)
+    if path in _BEFORE_SOLID:
+        original, current = _BEFORE_SOLID[path]
+        assert path.resolve(strict=True) == path and hashlib.sha256(raw).hexdigest() == current
+        ref = "0c560c69f4985539f66a22ad3db11afe666f4641:examples/workflows/" + path.name
+        previous = subprocess.check_output(["git", "show", ref], cwd=ROOT, timeout=15)
+        assert hashlib.sha256(previous).hexdigest() == original
+        return previous
     if path == ROOT.parents[1] / "examples/workflows/paired_identify.py":
         # The old client expected BEAM in the omissions of element queries.
         assert path.resolve(strict=True) == path

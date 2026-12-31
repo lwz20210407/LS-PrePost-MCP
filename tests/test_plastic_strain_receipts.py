@@ -6,9 +6,12 @@ import math
 from pathlib import Path
 
 from tests.export_notice_evidence import SERVICE_NAME, check_nonexport_service
-from tests.fringe_archive_evidence import assert_current_sampling, assert_current_window_reader
+from tests.fringe_archive_evidence import (
+    assert_current_sampling,
+    assert_current_window_reader,
+    before_printable_titles,
+)
 from tests.history_columns_evidence import FIELD_TABLE, TABLES, check_field_reader, check_history_source
-from tests.version_policy_evidence import before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
@@ -58,7 +61,7 @@ def test_positive_plastic_strain_has_material_and_part_provenance():
         elif name == SERVICE_NAME:
             check_nonexport_service(ROOT / name, checksum)
         else:
-            assert hashlib.sha256(before_binout_policy(ROOT / name)).hexdigest() == checksum, name
+            assert hashlib.sha256(before_printable_titles(ROOT / name)).hexdigest() == checksum, name
     for name in changed:
         if name.endswith("/fringe_sampling.py"):
             assert_current_sampling(ROOT / name, before[name])

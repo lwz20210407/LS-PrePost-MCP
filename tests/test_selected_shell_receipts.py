@@ -16,9 +16,9 @@ from tests.fringe_archive_evidence import (
     assert_current_render,
     assert_current_sampling,
     assert_current_window_reader,
+    before_printable_titles,
 )
 from tests.history_columns_evidence import check_history_source
-from tests.version_policy_evidence import before_binout_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/decisions/evidence"
@@ -80,7 +80,7 @@ def test_capture_and_additional_reader_sources_are_bound():
         elif name == SERVICE_NAME:
             check_nonexport_service(ROOT / name, expected)
         else:
-            assert sha(before_binout_policy(ROOT / name)) == expected, name
+            assert sha(before_printable_titles(ROOT / name)) == expected, name
     layers = _record("q02-shell-layer/verified-d14")["layer_selection"]
     assert data["part_layer"] in layers
     assert len(layers) == 12
