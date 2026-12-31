@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import sqlite3
 import subprocess
 from collections import Counter
 from copy import deepcopy
@@ -431,6 +432,53 @@ def artifacts():
     markdown = (EVIDENCE / "summary.md").read_text(encoding="utf8")
     tables = {key: (EVIDENCE / (key + "-top3.md")).read_text(encoding="utf8") for key in SETS}
     return evidence, markdown, tables
+
+
+def test_material_visibility_keeps_its_six_file_public_capture():
+    previous = _check_replay_files(
+        EVIDENCE.parent / "a10-material-visibility",
+        "4a55475db2f549d264dfa350141914da95f12a8198b211215f2308fce08aa2c9",
+    )
+    assert previous["actual_git_revision"] == "6cbe9745386fc71ff5f40dfc85f983bf87920988"
+    assert previous["index"]["categories"]["recipe"] == 63
+    assert len(previous["index"]["build"]["input_source_identity"]) == 93
+
+
+@pytest.mark.parametrize("fault", ["missing", "duplicate", "changed", "retired"])
+def test_active_replay_binds_the_complete_native_recipe_inventory(fault):
+    evidence, markdown, tables = artifacts()
+    rows = evidence["index"]["build"]["input_source_identity"]
+    recipe = next(row for row in rows if row["path"].endswith("/recipe.yaml"))
+    if fault == "missing":
+        rows.remove(recipe)
+    elif fault == "duplicate":
+        rows.append(recipe)
+    elif fault == "changed":
+        recipe["sha256_lf"] = "0" * 64
+    else:
+        rows.append(dict(recipe, path="src/ls_prepost_mcp/native/recipes/retired/recipe.yaml"))
+    with pytest.raises(ValueError, match="native recipe"):
+        validate_suite(evidence, markdown, tables)
+
+
+@pytest.mark.parametrize("mutation", [
+    "UPDATE documents SET text='edited' WHERE source_id=?",
+    "UPDATE documents SET locator='repo://wrong' WHERE source_id=?",
+    "UPDATE search_terms SET terms='extra' WHERE id IN (SELECT id FROM documents WHERE source_id=?)",
+    "DELETE FROM documents WHERE source_id=?",
+])
+def test_index_capture_checks_native_recipe_content_references_and_terms(tmp_path, mutation):
+    from tools.refresh_knowledge_evidence import index_metadata
+
+    path = tmp_path / "public.sqlite"
+    rows = [row for row in repository_documents() if row.category in ("api", "recipe")]
+    build_index(path, rows)
+    index_metadata(path, require_native_recipes=True)
+    source = "src/ls_prepost_mcp/native/recipes/contact_check_parts/recipe.yaml"
+    with sqlite3.connect(path) as db:
+        assert db.execute(mutation, (source,)).rowcount == 1
+    with pytest.raises(ValueError, match="native recipe"):
+        index_metadata(path, require_native_recipes=True)
 
 
 def test_contact_recipe_references_preserve_version_and_mode_scope(tmp_path, monkeypatch):

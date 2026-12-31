@@ -12,12 +12,13 @@ from dataclasses import asdict
 from pathlib import Path
 
 from ls_prepost_mcp import knowledge_api, knowledge_commands
-from ls_prepost_mcp.knowledge_index import Document, _api_terms, terms
+from ls_prepost_mcp.knowledge_index import Document, _api_terms, chunks, terms
 from ls_prepost_mcp.model_recipes import MANIFEST_RELATIVE, PIN_SOURCES
 from tools.evaluate_knowledge import check_artifacts, compare_replays, evaluate, markdown_report
 from tools.native_regression import execution_identity
 
 ROOT = Path(__file__).resolve().parents[1]
+NATIVE_RECIPES = "src/ls_prepost_mcp/native/recipes/"
 SETS = {
     "legacy_20": ("knowledge_queries.json", "historical_tuning"),
     "dev": ("knowledge_dev_queries.json", "historical_tuning"),
@@ -64,6 +65,10 @@ def file_identity(relative, revision):
     return dict(path=relative, git_blob=blob, sha256_lf=sha256(data.replace(b"\r\n", b"\n")))
 
 
+def _native_recipe_paths(root):
+    return [p.relative_to(root).as_posix() for p in sorted((root / NATIVE_RECIPES).glob("**/recipe.yaml"))]
+
+
 def index_input_paths(root=ROOT):
     """Explicit repository inputs for the real build capture, including every model pin source."""
     paths = ["src/ls_prepost_mcp/data/commands.tsv", "src/ls_prepost_mcp/native/commands.py",
@@ -72,9 +77,8 @@ def index_input_paths(root=ROOT):
     paths += list(knowledge_api.SOURCES)
     paths += ["src/ls_prepost_mcp/" + name for name in knowledge_commands.IMPORT_SOURCES]
     paths += [relative for relative, _, _ in knowledge_commands.EXAMPLES]
-    paths += [path.relative_to(root).as_posix() for folder, pattern in (
-        ("examples/workflows", "*.json"), ("src/ls_prepost_mcp/native/recipes", "**/recipe.yaml"))
-        for path in sorted((root / folder).glob(pattern))]
+    paths += [p.relative_to(root).as_posix() for p in sorted((root / "examples/workflows").glob("*.json"))]
+    paths += _native_recipe_paths(root)
     return paths
 
 
@@ -116,7 +120,39 @@ def _check_import_command(db, root=ROOT):
         raise ValueError("Indexed import command disagrees with reviewed source examples")
 
 
-def index_metadata(path, *, require_imports=False):
+def _check_active_native_recipes(evidence, root):
+    """Do not attach new YAML identities to old results, even when the counts agree."""
+    inputs = evidence["index"]["build"]["input_source_identity"]
+    captured = [row for row in inputs
+                if row["path"].startswith(NATIVE_RECIPES) and row["path"].endswith("/recipe.yaml")]
+    sources = _native_recipe_paths(root)
+    if len(captured) != len(sources) or {row["path"] for row in captured} != set(sources):
+        raise ValueError("Active A10 replay must bind every native recipe exactly once")
+    for row in captured:
+        raw = (root / row["path"]).read_bytes()
+        if sha256(raw.replace(b"\r\n", b"\n")) != row["sha256_lf"]:
+            raise ValueError("Active A10 replay is stale after native recipe change: " + row["path"])
+
+
+def _check_native_recipe_documents(db, root=ROOT):
+    """Compare every YAML chunk and its indexed terms with this checkout before publication."""
+    expected = {}
+    for source in _native_recipe_paths(root):
+        for row in chunks(root / source, source_id=source, category="recipe", license="MIT",
+                          visibility="public", locator="repo://" + source):
+            data = asdict(row)
+            key = sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode())
+            expected[key] = (*data.values(), sha256(row.text.encode()), " ".join(terms(row.title + " " + row.text)))
+    observed = db.execute(
+        "SELECT d.*, s.terms FROM documents d LEFT JOIN search_terms s ON s.id=d.id "
+        "WHERE d.category='recipe' AND (d.source_id GLOB ? OR d.locator GLOB ?)",
+        (NATIVE_RECIPES + "*", "repo://" + NATIVE_RECIPES + "*"),
+    ).fetchall()
+    if len(observed) != len(expected) or {key: tuple(values) for key, *values in observed} != expected:
+        raise ValueError("Indexed native recipe documents or terms disagree with the checkout")
+
+
+def index_metadata(path, *, require_imports=False, require_native_recipes=False):
     """Read one SQLite snapshot; publish no text, private references or absolute paths."""
     lookup = {}
     with sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True) as db:
@@ -130,6 +166,8 @@ def index_metadata(path, *, require_imports=False):
         _check_public_api_examples(db)
         if require_imports:
             _check_import_command(db)
+        if require_native_recipes:
+            _check_native_recipe_documents(db)
         text_rows, source_rows = [], []
         for ident, source, category, locator, title, version, license_, digest in db.execute(
             "SELECT id,source_id,category,locator,title,version,license,sha256 FROM documents ORDER BY source_id,locator,id"
@@ -184,6 +222,7 @@ def validate_suite(evidence, markdown, tables, root=ROOT):
     if set(evidence["sets"]) != set(SETS) or evidence["include_private"] or evidence["native_executed"]:
         raise ValueError("Unexpected evidence scope")
     check_active_product_sources(evidence, root)
+    _check_active_native_recipes(evidence, root)
     for key, (name, role) in SETS.items():
         record = evidence["sets"][key]
         raw = (root / "tests/data" / name).read_bytes()
@@ -207,7 +246,7 @@ def refresh(index, build_report, destination):
         raise ValueError("Use a fresh output directory; never overwrite historical evidence")
     revision = identity["actual_git_head"]
     build = json.loads(build_report.read_text(encoding="utf8"))
-    index_info, lookup = index_metadata(index, require_imports=True)
+    index_info, lookup = index_metadata(index, require_imports=True, require_native_recipes=True)
     if (index_info["sha256"] != build["index_sha256"] or build["working_tree_dirty"]
             or index_info["source_and_text_manifest_sha256"] != build["document_text_manifest_sha256"]):
         raise ValueError("Index bytes/build identity mismatch")

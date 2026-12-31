@@ -122,13 +122,78 @@ def test_command_guard_allows_documentation_and_parser_prefixes():
     assert not list(_command_literals(ast.parse(source)))
 
 
+SHELL_TEMPLATE = Path(nc.__file__).parent / "recipes/shell_patch/template.py"
+
+
+def _shell_command_block():
+    # No package imports are available in a standalone embedded recipe.
+    # Render this one data block from the same builders that the host uses.
+    def uid(kind):
+        text = nc.selection_add(kind, 98765432)
+        assert text.endswith(" 98765432")
+        return text.removesuffix("98765432") + "%d"
+
+    commands = {
+        "clear": nc.selection("clear"),
+        "shell": nc.selection_target("shell"),
+        "node": nc.selection_target("node"),
+        "add_shell": uid("shell"),
+        "add_node": uid("node"),
+        "import": nc.import_keyword("layer.k"),
+        "save": nc.save_keyword("edited.k"),
+    }
+    literals = {k: repr(v) if '"' in v else json.dumps(v) for k, v in commands.items()}
+    return "COMMANDS = {\n" + "".join(f'    "{k}": {v},\n' for k, v in literals.items()) + "}"
+
+
+def _checked_source(source, text):
+    tree = ast.parse(text)
+    if source != SHELL_TEMPLATE:
+        return tree
+    tables = [n for n in tree.body if isinstance(n, ast.Assign) and len(n.targets) == 1
+              and isinstance(n.targets[0], ast.Name) and n.targets[0].id == "COMMANDS"]
+    assert len(tables) == 1
+    table = tables[0]
+    assert ast.get_source_segment(text, table) == _shell_command_block()
+    known = ast.literal_eval(table.value)
+    tree.body.remove(table)
+    parents = {node: parent for parent in ast.walk(tree) for node in ast.iter_child_nodes(parent)}
+    for item in ast.walk(tree):
+        if not isinstance(item, ast.Name) or item.id != "COMMANDS":
+            continue
+        lookup = parents[item]
+        assert isinstance(lookup, ast.Subscript) and isinstance(lookup.ctx, ast.Load)
+        assert isinstance(lookup.slice, ast.Constant) and lookup.slice.value in known
+        call = parents[lookup]
+        if lookup.slice.value in ("add_node", "add_shell"):
+            assert isinstance(call, ast.BinOp) and isinstance(call.op, ast.Mod)
+            assert isinstance(call.right, ast.Name) and call.right.id == {"add_shell": "eid", "add_node": "n"}[lookup.slice.value]
+            call = parents[call]
+        assert isinstance(call, ast.Call) and len(call.args) == 1 and not call.keywords
+        assert isinstance(call.func, ast.Attribute) and call.func.attr == "execute_command"
+        assert isinstance(call.func.value, ast.Name) and call.func.value.id == "lp"
+    return tree
+
+
+def test_generated_shell_block_cannot_hide_commands_or_be_reused(tmp_path):
+    text = SHELL_TEMPLATE.read_text(encoding="utf8")
+    assert list(_command_literals(_checked_source(tmp_path / "template.py", text)))
+    assert list(_command_literals(_checked_source(SHELL_TEMPLATE, text + '\ncmd = "genselect whole"')))
+    for altered in (text.replace("genselect clear", "genselect whole"), text + "\n" + _shell_command_block(),
+                    text + '\nCOMMANDS["clear"] = "exit"', text + "\nvalue = COMMANDS[key]",
+                    text.replace('COMMANDS["add_node"] % n', 'COMMANDS["add_node"] % params["id"]')):
+        assert altered != text
+        with pytest.raises(AssertionError):
+            _checked_source(SHELL_TEMPLATE, altered)
+
+
 def test_command_grammar_is_not_reintroduced_in_domain_modules():
     root = Path(nc.__file__).parents[1]
     offenders = []
     for source in root.rglob("*.py"):
         if source == Path(nc.__file__) or source.name == "recording_compiler.py":
             continue  # The recorder parses grammar, it does not generate commands.
-        tree = ast.parse(source.read_text(encoding="utf8"))
+        tree = _checked_source(source, source.read_text(encoding="utf8"))
         offenders.extend((source.name, line) for line in _command_literals(tree))
     assert offenders == []
 
