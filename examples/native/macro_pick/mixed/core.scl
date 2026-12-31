@@ -1,0 +1,13 @@
+/*LS-SCRIPT*/
+define:
+void main(void){
+Int n,k,i; Int *ids=NULL; FILE *fp;
+n=SCLGetDataCenterInt("num_selection");
+fp=fopen("core.txt","w");
+if(fp==NULL){return;}
+fprintf(fp,"%d\n",n);
+if(n>0 && n<=10000){ids=malloc(n*sizeof(Int)); k=SCLGetDataCenterIntArray("selection_ids",&ids,0,0);
+if(k!=n){fprintf(fp,"ERROR\n");}else{for(i=0;i<n;i=i+1){fprintf(fp,"%d\n",ids[i]);}} free(ids);}
+fclose(fp);
+}
+main();

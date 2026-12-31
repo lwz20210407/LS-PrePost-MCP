@@ -1,0 +1,366 @@
+{
+  "commit": "fa95be45cdcd25868549bc2e7f4ec1ce3fc82162",
+  "drivers": {
+    "mixed31": "b8b53280803bfa254deb725ed9f53f759c4b31413b11b23f4bafb39c53bc5250",
+    "mesh31": "4f0f790a64aee2f34fe5888b025205b9f9f2ffb0cf4bb07d115d6dc1d9b24e0d",
+    "panel31": "31f6774b154daf3685e6de26fc23e32463850246a43dc9544fd682a61abf4a6e"
+  },
+  "binary": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+  "file_version": "4.13.0.1",
+  "log_version": "4.13.4",
+  "model": "f827b16da220f9be7220dc3d9cc6b68902b757fd1ab2bb81474baf6110fedbd5",
+  "source": "b1dcafcce808c5218b8f77fe25879fdd3111d7d0988251481310f7ab69335ace",
+  "compiled": "fc401834696115770aa6fdec370707e0c3fe141953c9900059f4bbe694a64eba",
+  "bound": "e57dd40afe9f808b7e5b8adc288e1bb0bb46b700d6b884799f65d1f791c54b73",
+  "markers": {
+    "point.scl": "5fdcf1e9462a6e03eac10b60486f5c9742b69d40a685c143ae693f1a1755dcd4",
+    "skin.scl": "38820fa252718476229c9d097a7a6e9e0ded788875e027f18b95e86296191f8f",
+    "cell.scl": "e9452026fea0ef4dc7fc6b4cfaac098840899ab66a2e76f07f1f3c9c5fd7941e",
+    "core.scl": "28458bfd84d34e613eebac312c69dbbeb916dd5a6c598c59d6f039e96508faf7"
+  },
+  "parameters": {
+    "Point": 31,
+    "Skin": 201,
+    "Cell": 106,
+    "Core": 10
+  },
+  "domains": {
+    "Point": "node",
+    "Skin": "element",
+    "Cell": "element",
+    "Core": "part"
+  },
+  "routes": [
+    {
+      "profile": "full",
+      "mode": "host",
+      "query_jobs": {
+        "Cell": "93d9f1cfe50d4ff4aa5ee27a21b7595c",
+        "Core": "6d2b8ffffaf54288a26408f03520a60e",
+        "Point": "788bf4329fed47feb03039beb33227e3",
+        "Skin": "1b7197d194a9474e93482e45cf574fff"
+      },
+      "preview_job": "79a7d960d18240bc918451717e6c8992",
+      "bundle": "b5a096325e275e4e2381927beb28d4f46a0513953018c2ecc45924a57965a474",
+      "manifests": "8daa07d0f5b391882a6b7678f11ad416af5bdd99a0ac03dbeca895307d8f6207",
+      "files": 38,
+      "raw": "f446a85719e0c4008b09813a4784fb422e663afcc2890c46dc20f69a50df54d6",
+      "rejections": {
+        "domain": "Macro pick must match its declared (n/e/p) domain: Point",
+        "types": "line 16: genselect requires solid, but macro pick Cell identifies shell"
+      }
+    },
+    {
+      "profile": "full",
+      "mode": "batch",
+      "query_jobs": {
+        "Cell": "6c8bd56710fe42d2b37b8a6746132be4",
+        "Core": "2538c8d88bf54a42bb6a50b6995639f6",
+        "Point": "8efa29c5398644bab838aa55a0d9cfbf",
+        "Skin": "f4ee1cf1fcdf4cac890b5b8676cabd92"
+      },
+      "preview_job": "7c39577d241a48b491d554e6ade43499",
+      "bundle": "a92a6ca6b6be97026d41958f80a73a20985551eaed3d1e1e04c5a1373ca94dc9",
+      "manifests": "264f7e483c0a883d5a72626fe36fb45c8a871537a6392297694a02a4fe46a371",
+      "files": 75,
+      "raw": "82be15b6517fd97b32132c0a0c13b12231a33291c9826f8e948b20ae870fdc74",
+      "prepared_job": "d4fc2128c6e848c4a35de0dc1d5da5a4",
+      "executed_job": "5a8b69fc9bed4050be2ce86f22ac25d5",
+      "pid": 27456,
+      "engine_status": "unverified",
+      "tool_status": "succeeded",
+      "transport": "compiled_cfile",
+      "artifacts": 5,
+      "selection": {
+        "Point": [
+          31
+        ],
+        "Skin": [
+          201
+        ],
+        "Cell": [
+          106
+        ],
+        "Core": [
+          101,
+          106
+        ]
+      },
+      "export": "20c27acf9f1874a8498cf277cf1988e7f61a118f45197f824b695445fda28c80",
+      "trace": "055afa69831b3466c55a141a0eaedaecba06574f9ad6fd305868c94e30e0d371",
+      "message": "8f71f73f021720e7d5eb35b8065710307d6f141d16cc5774870b4859bbab9b09"
+    },
+    {
+      "profile": "full",
+      "mode": "panel",
+      "query_jobs": {
+        "Cell": "7a84521d33c8402595918508ecce0fd4",
+        "Core": "fb9738cc85dd40ab93754f3115733d84",
+        "Point": "21385ad7fc7245eab6e5e4470f49732a",
+        "Skin": "5c472ab3578f4ebaa3441fae4eedf2fa"
+      },
+      "preview_job": "d466cb674481404980301898d73d2589",
+      "bundle": "365c6f02d6e6949b7340e301578467d2eb8f3cca21f5d3be660b55daf444312f",
+      "manifests": "6b6d45b39b8268d230a84e0306cfada43f5e49648c20732a046ead66f1ff58b5",
+      "files": 58,
+      "raw": "7a3471ea68f1e7a09a8726d09712142d3a9aba66f247346552c6577656e6b1fe",
+      "pid": 26688,
+      "trigger": {
+        "exec_control": 10615,
+        "exec_dispatch": "sent",
+        "index": 1,
+        "labels": [
+          "AUnused",
+          "Inspect"
+        ],
+        "list_control": 10609,
+        "menu_dispatch": "sent",
+        "selected": "Inspect"
+      },
+      "panel_source": "27b461e4be184017fd376121d2c6698228fa8ad4165467a42642a02e1112ce0d",
+      "panel_before_receipt": "f4451f086481ad18c29ad67d254843f53509eb346c90ba3813aab6adf6823d75",
+      "node_delimiters": [
+        16,
+        16
+      ],
+      "selection": {
+        "Point": [
+          31
+        ],
+        "Skin": [
+          201
+        ],
+        "Cell": [
+          106
+        ],
+        "Core": [
+          101,
+          106
+        ]
+      },
+      "export": "548baeae7edca01b3fc3b20467ae8f9d4d39797b55935f0a1adc2afb1dad6332",
+      "trace": "42abf182b1e4fc4ffb0d5fe284a867ed91dd2c9cf9700a570b951d77df049358",
+      "message": "b71467a70403793bfbf5a7b53ee35becf480e7f5bc49e4f30b5470afbb9062d2"
+    },
+    {
+      "profile": "compact",
+      "mode": "host",
+      "query_jobs": {
+        "Cell": "9b7c467649594058838b34464a19c181",
+        "Core": "387e3ec4ef404182909f8fc820126cfc",
+        "Point": "f4623d28852f4f9982129a4ee62579cf",
+        "Skin": "0da71f68bd9f462a838463516e90f1f8"
+      },
+      "preview_job": "f0f0840d57a34cfe856939c948832920",
+      "bundle": "ffcfbfad9a0892f3ed690927fab12ade3c2e4b741e5915609753bccaccfc9eed",
+      "manifests": "71917655141f8baff902435eff51a81d12960cdc48fef7876c027f0dd4a36460",
+      "files": 38,
+      "raw": "72969e96888826e21fca8cc33e41c4f4b58536a72c5b86a33dd9de77e4173290",
+      "rejections": {
+        "domain": "Macro pick must match its declared (n/e/p) domain: Point",
+        "types": "line 16: genselect requires solid, but macro pick Cell identifies shell"
+      }
+    },
+    {
+      "profile": "compact",
+      "mode": "batch",
+      "query_jobs": {
+        "Cell": "c036cd3c87af4a56b0fe3ab01e2de398",
+        "Core": "bb45031048a349588916739f862e7cde",
+        "Point": "be85efba2789414cb93df2e58bd8cfc3",
+        "Skin": "468e49d86414438c927161c7574dd702"
+      },
+      "preview_job": "4bec4b88b81742fd8b9442528d789e2e",
+      "bundle": "8b83751c168ce2bb9a080426b0064be72b788eea453349a970adcad4f338ee1f",
+      "manifests": "c75ebdffa55d83bd8243500654ff271677a1229979bf676427f459695a44ded9",
+      "files": 75,
+      "raw": "56815627d82e62b3417370be0076e87286b0b0cd45d06ceb4685f17079a65aac",
+      "prepared_job": "a3d9ef45f8d2467aa7224e660a2f27e3",
+      "executed_job": "52cf38c82b4b4327b2a3a126c3061833",
+      "pid": 13032,
+      "engine_status": "unverified",
+      "tool_status": "succeeded",
+      "transport": "compiled_cfile",
+      "artifacts": 5,
+      "selection": {
+        "Point": [
+          31
+        ],
+        "Skin": [
+          201
+        ],
+        "Cell": [
+          106
+        ],
+        "Core": [
+          101,
+          106
+        ]
+      },
+      "export": "3bfd0d67d79331607dc42c895520a0101c8629bf61966b0cedd716716a2ea5cf",
+      "trace": "eede28ed7906247d59f2d74715eef1d5e32718d3e8e2a8268cfb0680bf53d3bd",
+      "message": "3a3d7d9d66e500cb2fdbbc9d32b24581c227c3c43b8ca4b2b955b8107c55325d"
+    },
+    {
+      "profile": "compact",
+      "mode": "panel",
+      "query_jobs": {
+        "Cell": "b90687553b3b42079c3c00b736a04bbb",
+        "Core": "3af7386dd1ff4cbb90dc676677e8c4d6",
+        "Point": "b4fb9885a982467db9b3582f9f66423f",
+        "Skin": "c475e53ce123420ea11837148f6aa5ca"
+      },
+      "preview_job": "e3e03b4eb2ad440f8ae12834e10b1a47",
+      "bundle": "4bdb70c0b75569c6d1eddc9eb41b9f9f3cb882e2c972973c8a1d75277fcf2b7b",
+      "manifests": "9a0ddad97dded3dc3ee3aacd394d6946db215f3300f61bf9761bcea51a570a45",
+      "files": 58,
+      "raw": "feb999ec857fa47abab6962d47125a84282505de3f90309edfab0d1ab962bbda",
+      "pid": 26732,
+      "trigger": {
+        "exec_control": 10615,
+        "exec_dispatch": "sent",
+        "index": 1,
+        "labels": [
+          "AUnused",
+          "Inspect"
+        ],
+        "list_control": 10609,
+        "menu_dispatch": "sent",
+        "selected": "Inspect"
+      },
+      "panel_source": "ec20429f443c0355f5c30262d540e5654063f96f47f71e995955563b10b3e934",
+      "panel_before_receipt": "f4451f086481ad18c29ad67d254843f53509eb346c90ba3813aab6adf6823d75",
+      "node_delimiters": [
+        16,
+        16
+      ],
+      "selection": {
+        "Point": [
+          31
+        ],
+        "Skin": [
+          201
+        ],
+        "Cell": [
+          106
+        ],
+        "Core": [
+          101,
+          106
+        ]
+      },
+      "export": "19406efcb67c6003fb331379e7bdde18a53a7a0b655dc5383216e8ad90437bcd",
+      "trace": "afb3b2779058f0020e277b514344bb8d52f6e2ea138a7f2d69d86b2c2001e4d0",
+      "message": "f6e97902d20d5a4fdc8647a0b5021622f681d506a6d5adee4da71745fcd63280"
+    }
+  ],
+  "mesh": {
+    "total_elements": 4,
+    "counts": {
+      "solid": 3,
+      "shell": 1,
+      "beam": 0
+    },
+    "nodes": 16,
+    "parts": 3,
+    "parts_sha256": "0c52003409384162e60ea1d77852ae849c9f1f1da6d33aa6a37eaf14ab6655de",
+    "nodes_sha256": "5ce1cde966fe2627139defd7c8aaaa8aa999356893259db4262e03417cafd559",
+    "by_pid": {
+      "solid": {
+        "10": 2,
+        "15": 1
+      },
+      "shell": {
+        "20": 1
+      },
+      "beam": {}
+    },
+    "family_sha256": {
+      "solid": "2dc4e2726f8d64dcae950ead707db6750af7276edd14015517b15e1018ac84ee",
+      "shell": "9432fc9f5c13d7df13d6e3a09c4b5ae1057224693b7da9182d94d2429d12011f",
+      "beam": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "singleton_sets": {
+      "8703": [
+        106
+      ]
+    }
+  },
+  "selected": {
+    "Point": [
+      31
+    ],
+    "Skin": [
+      201
+    ],
+    "Cell": [
+      106
+    ],
+    "Core": [
+      101,
+      106
+    ]
+  },
+  "readbacks": {
+    "Point": "b7a8e93deefad0d16505d637f9250830e05697bfdda8953965e345b40267bc16",
+    "Skin": "5e64addb296f1e9756e907caa5f6cf0e1ffc6e3a265295814c79240da090f2fc",
+    "Cell": "6ed50df71b59d4224a58e582196f007da755cc1de18bbd49b5c0b84364a646d7",
+    "Core": "99cddcced9ff3cc250fd67d9d02de6cb547267f29d7e63a2ebdbb0b4ffbca50e"
+  },
+  "normalized_export": "e2b30ebe3c275253712a88c53356f29d48368b97ab855d2b36d49a27ae5aa780",
+  "batch_commands": [
+    "new",
+    "open keyword \"input_data\"",
+    "parameter Cell 106",
+    "parameter Core 10",
+    "parameter Point 31",
+    "parameter Skin 201",
+    "genselect clear",
+    "genselect target node",
+    "genselect node add node 31",
+    "runscript \"point.scl\"",
+    "genselect clear",
+    "genselect target shell",
+    "genselect shell add shell 201",
+    "runscript \"skin.scl\"",
+    "genselect clear",
+    "genselect target solid",
+    "genselect solid add solid 106",
+    "runscript \"cell.scl\"",
+    "genselect clear",
+    "genselect target solid",
+    "genselect solid add part 10",
+    "runscript \"core.scl\"",
+    "save keyword \"mixed.k\"",
+    "runscript \"selection.scl\"",
+    "runscript \"complete.scl\"",
+    "exit"
+  ],
+  "panel_commands": [
+    "parameter Cell 106",
+    "parameter Core 10",
+    "parameter Point 31",
+    "parameter Skin 201",
+    "parameter Cell 106",
+    "parameter Core 10",
+    "parameter Point 31",
+    "parameter Skin 201",
+    "genselect clear",
+    "genselect target node",
+    "genselect node add node 31",
+    "runscript \"point.scl\"",
+    "genselect clear",
+    "genselect target shell",
+    "genselect shell add shell 201(e)",
+    "runscript \"skin.scl\"",
+    "genselect clear",
+    "genselect target solid",
+    "genselect solid add solid 106",
+    "runscript \"cell.scl\"",
+    "genselect clear",
+    "genselect target solid",
+    "genselect solid add part 10(p)",
+    "runscript \"core.scl\"",
+    "save keyword \"mixed.k\""
+  ]
+}
