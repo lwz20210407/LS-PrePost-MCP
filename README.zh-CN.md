@@ -4,12 +4,11 @@
 
 <div align="center">
 
-[English](README.md) · **简体中文**
+<!-- languages:begin -->
+[English](README.md) · **简体中文** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Norsk bokmål](README.nb.md) · [العربية](README.ar.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
+<!-- languages:end -->
 
 <img src="docs/images/lspp-mcp.svg" width="100%" alt="LS-PrePost MCP · 从关键字模型到仿真结果，线框与着色网格示意">
-
-**主力验证环境** · Windows 上的 LS-PrePost 4.13.4。4.10、4.11\*、4.12、4.13 和 4.14 均验证了[批处理导出 PNG](#versions)，其他功能的验证范围因版本而异。<br>
-\* 4.11 仅在开发分支验证。4.8 尽力支持。
 
 # LS-PrePost-MCP · LS-DYNA 通用前后处理
 
@@ -21,8 +20,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-stdio-176B68)
-[![LS-PrePost Windows 4.13.4](https://img.shields.io/badge/LS--PrePost-Windows%204.13.4-24589C)](#versions)
-[![LSPP 批量 PNG 4.10–4.14（4.11 仅开发分支）](https://img.shields.io/badge/LSPP%20Batch%20PNG-4.10%E2%80%934.14%2A-176B68)](#versions)
+[![LS-PrePost Windows 4.10–4.14](https://img.shields.io/badge/LS--PrePost-Windows%204.10%E2%80%934.14-24589C "查看版本兼容性与限制")](#versions)
 ![Package](https://img.shields.io/badge/Package-v0.4.0-49566E)
 [![License](https://img.shields.io/badge/License-MIT-278653)](LICENSE)
 
