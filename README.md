@@ -4,12 +4,11 @@
 
 <div align="center">
 
-**English** · [简体中文](README.zh-CN.md)
+<!-- languages:begin -->
+**English** · [简体中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Norsk bokmål](README.nb.md) · [العربية](README.ar.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
+<!-- languages:end -->
 
 <img src="docs/images/lspp-mcp.svg" width="100%" alt="LS-PrePost MCP · Wireframe and shaded meshes illustrating LS-DYNA modeling and results">
-
-**Primary build** · LS-PrePost 4.13.4 on Windows. [Batch PNG export](#versions) was verified on 4.10, 4.11\*, 4.12, 4.13, and 4.14. Other features vary by build.<br>
-\* 4.11 was tested only on a development branch. Support for 4.8 is best effort.
 
 # LS-PrePost-MCP · LS-DYNA preprocessing and postprocessing
 
@@ -19,8 +18,7 @@ Automate repeatable workflows and trace results back to the source files.
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-stdio-176B68)
-[![LS-PrePost Windows 4.13.4](https://img.shields.io/badge/LS--PrePost-Windows%204.13.4-24589C)](#versions)
-[![LSPP batch PNG 4.10–4.14 (4.11 on development branch only)](https://img.shields.io/badge/LSPP%20Batch%20PNG-4.10%E2%80%934.14%2A-176B68)](#versions)
+[![LS-PrePost Windows 4.10–4.14](https://img.shields.io/badge/LS--PrePost-Windows%204.10%E2%80%934.14-24589C)](#versions)
 ![Package](https://img.shields.io/badge/Package-v0.4.0-49566E)
 [![License](https://img.shields.io/badge/License-MIT-278653)](LICENSE)
 

@@ -1,6 +1,7 @@
 """I06: deterministic task/tool docs; --check never writes files."""
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -68,6 +69,60 @@ def marked(text, name, content):
     if text.count(begin) != 1 or text.count(end) != 1 or text.index(begin) > text.index(end):
         raise ValueError(f"invalid {name} marker pair")
     return text[: text.index(begin)] + replacement + text[text.index(end) + len(end) :]
+
+
+LANGUAGES = {
+    "en": "English",
+    "zh-CN": "简体中文",
+    "de": "Deutsch",
+    "fr": "Français",
+    "it": "Italiano",
+    "es": "Español",
+    "pt-BR": "Português (Brasil)",
+    "ru": "Русский",
+    "nb": "Norsk bokmål",
+    "ar": "العربية",
+    "ko": "한국어",
+    "ja": "日本語",
+}
+
+
+def readme_name(language):
+    return "README.md" if language == "en" else f"README.{language}.md"
+
+
+def language_menu(current):
+    links = [
+        f"**{name}**" if code == current else f"[{name}]({readme_name(code)})"
+        for code, name in LANGUAGES.items()
+    ]
+    return " · ".join(links)
+
+
+def translated_rows(tasks, locale):
+    if set(locale["titles"]) != {task["id"] for task in tasks}:
+        raise ValueError("Localized README task IDs differ from tasks.yaml")
+
+    rows = ["| " + " | ".join(locale["header"]) + " |", "|---|---|---|---|"]
+    for task in tasks:
+        group = locale["groups"][task["group"]]
+        title = locale["titles"][task["id"]]
+        state = locale["states"][task["status"]]
+        rows.append(f"| {group} | {task['id']} {cell(title)} | {state} | {task['release']} |")
+    return rows
+
+
+def readmes(tasks, rows_en, rows_zh):
+    translations = json.loads((ROOT / "tools/readme_locales.json").read_text(encoding="utf-8"))
+    if set(translations) != set(LANGUAGES) - {"en", "zh-CN"}:
+        raise ValueError("README translations differ from the language menu")
+    tables = {"en": rows_en, "zh-CN": rows_zh}
+    for code, locale in translations.items():
+        tables[code] = translated_rows(tasks, locale)
+    for code, rows in tables.items():
+        path = ROOT / readme_name(code)
+        text = marked(path.read_text(encoding="utf-8"), "languages", language_menu(code))
+        yield path, marked(text, "tasks", "\n".join(rows))
 
 
 def generate(catalog, registry):
@@ -163,12 +218,7 @@ def generate(catalog, registry):
             dict(schema_version=1, baseline="ce4cd51", tools=migration_map()), allow_unicode=True, sort_keys=False),
         ROOT / "docs/TASKS.md": "\n".join(task_lines).rstrip() + "\n",
         ROOT / "docs/TOOLS.md": "\n".join(tool_lines) + "\n",
-        ROOT / "README.md": marked(
-            (ROOT / "README.md").read_text(encoding="utf-8"), "tasks", "\n".join(rows_en)
-        ),
-        ROOT / "README.zh-CN.md": marked(
-            (ROOT / "README.zh-CN.md").read_text(encoding="utf-8"), "tasks", "\n".join(rows_zh)
-        ),
+        **dict(readmes(catalog["tasks"], rows_en, rows_zh)),
         ROOT / "docs/COMPATIBILITY.md": marked(
             (ROOT / "docs/COMPATIBILITY.md").read_text(encoding="utf-8"), "versions", policy
         ),
