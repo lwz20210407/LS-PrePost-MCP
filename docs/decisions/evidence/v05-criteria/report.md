@@ -79,9 +79,9 @@
 
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
-| A05.1 | 用户 .mac 文件（含 \*macro begin/end、parameter 默认值、&name / &{name}、多宏块）在 batch 与 session 各运行一次 | [证据齐备](../a05-compact-session/report.md) | [双块宏](../../../../examples/native/part_sets/panel.mac)在 4.13 批处理和自建 GUI 会话分别执行 Inspect，核对两种参数引用、测距与保存文件。主机选块并展开为命令文件，未验证 Macro/Exec 界面直接解释整份文件。 |
+| A05.1 | 用户 .mac 文件（含 \*macro begin/end、parameter 默认值、&name / &{name}、多宏块）在 batch 与 session 各运行一次 | [证据齐备](../a05-compact-session/report.md) | [双块宏](../../../../examples/native/part_sets/panel.mac)在 4.13 批处理和自建 GUI 会话分别执行 Inspect，核对两种参数引用、测距与保存文件。主机选块并展开为命令文件，未验证 Macro/Exec 界面直接解释整份文件。[4.13 面板对照](../a05-mixed-macro-replay/report.md)另以两入口的绑定声明和完成回执构造双块副本，由独立探针在原生面板按名执行第二块。 |
 | A05.2 | 字符串与数值参数；表达式默认值按 LSPP 语义求值或明确拒绝 | [证据齐备](../a05-compact-session/report.md) | 批处理使用默认节点 11、37 并保存 selected.k，会话改为 53、41 和 diagonal.k，距离分别为 1.41421 和 2.23607。[表达式默认值](../../../../tests/test_native_macros.py)在准备时拒绝并返回原始行号。 |
-| A05.3 | (n/e/p) 拾取参数可由 Selector 结果绑定（拾取绑定验收随 G03 在 M3 完成） | [证据齐备](../a05-solid-selection/report.md) | [第七轮 G03.4 复核](../v05-review-round7/G03.md)已核对两个入口的查询作业和原生节点回执。[节点与壳拾取](../a05-macro-picks/report.md)以及五版实体、部件回放均按选择器传递作业号。Bolt B 的集合 8703 选中单元 100000，部件 10 选中 784 个实体。仍缺真实教程宏，A05 保持部分实现。 |
+| A05.3 | (n/e/p) 拾取参数可由 Selector 结果绑定（拾取绑定验收随 G03 在 M3 完成） | [证据齐备](../a05-solid-selection/report.md) | [第七轮 G03.4 复核](../v05-review-round7/G03.md)已核对两个入口的查询作业和原生节点回执。[节点与壳拾取](../a05-macro-picks/report.md)以及五版实体、部件回放均按选择器传递作业号。Bolt B 的集合 8703 选中单元 100000，部件 10 选中 784 个实体。仍缺真实教程宏，A05 保持部分实现。[同一宏内的四种选择](../a05-mixed-macro-replay/report.md)在批处理和独立面板均得到节点 31、壳 201、实体 106 及部件 10 的两个实体。 |
 | A05.4 | 不支持的语法（如 interactive 暂停）明确拒绝并给出行号，不静默删除 | [证据齐备](../../../../tests/test_native_macros.py) | [宏块反例](../../../../tests/test_macro_block_review.py)覆盖暂停、嵌套宏和实际源行号。 |
 | A05.5 | 课程 / 教程中至少 5 个真实宏样例跑通 | [部分证据](../a05-public-replay/report.md) | 公开的单块宏与教程转录有实测。新增教学片段仅核对测距命令的准备与拒绝，仍缺五份完整的课程或教程原宏。 |
 
@@ -239,7 +239,7 @@
 | P04.1 | 节点 / 单元 / Part / Segment 集合可由 Selector（ID、Part、盒、球、平面、外表面）生成 | [证据齐备](../p04-long-selectors/report.md) | 通过 full、compact 两种入口使用 ID、部件、盒、球、平面和外表面选区，写出节点、壳、实体、部件和 Segment 集合，覆盖两种长格式。另见[公开 026 模型](../p04-026-surface-sets/report.md)和[多实例装配](../p04-assembly-sets/report.md)。 |
 | P04.2 | 集合成员与 Selector 独立计算结果逐 ID 一致 | [证据齐备](../p04-long-selectors/report.md) | 从原始固定列坐标和连接独立计算七组选区，逐 ID 对比查询和写出成员，另核对 Segment 的角点顺序。[装配节点](../p04-assembly-nodes/report.md)和[装配非节点集](../p04-assembly-sets/report.md)按平移和旋转后的实例编号复查。原生内部集合槽位未检查，导出顺序见 P04.4。 |
 | P04.3 | Segment 法向与指定方向一致（随机抽 20 个 segment 核对） | [证据齐备](../p05-boundary-readback/stdio-d74.md) | 双入口各用三种方式选取 25 个面，指定负 Z，每组随机抽 20 个面独立求叉积。零向量、方向超出角度容差与重复角点均被拒绝。另见[正 Z 抽样](../p04-026-surface-sets/report.md)。 |
-| P04.4 | 保存重开后集合 ID、成员、顺序保持 | [部分证据](../p04-ordered-node-snapshot/report.md) | 显式 LIST 保存重开保持用户指定顺序。ADD 在首次读入时已经重排，保留原反例，不能保证任意定义都保持顺序。[节点次序检查](../p04-native-order-guard/report.md)在失序时拒绝保存。[混合五类集合](../p04-mixed-exports/report.md)原样保存后 10 个集合顺序不变，原生导出会重排部件集合 114。 |
+| P04.4 | 保存重开后集合 ID、成员、顺序保持 | [部分证据](../p04-ordered-node-snapshot/report.md) | 显式 LIST 保存重开保持用户指定顺序。ADD 在首次读入时已经重排，保留原反例，不能保证任意定义都保持顺序。[节点次序检查](../p04-native-order-guard/report.md)在失序时拒绝保存。[混合五类集合](../p04-mixed-exports/report.md)原样保存后 10 个集合顺序不变，原生导出会重排部件集合 114。[按槽位复核](../p04-mixed-slot-order/report.md)确认 4.13 首次加载部件集 114 时已排序，另存后重开保留的是排序后的序列。 |
 
 ### P05 边界条件与载荷
 
@@ -327,6 +327,6 @@
 | 编号 | 原验收条件 | 证据状态 | 核对结果或待办 |
 |---|---|---|---|
 | A09.1 | 50 组参数表，BatchEngine 并行 N 进程执行，单组失败不影响其他组 | [部分证据](../a09-host-grid/recovery-report.md) | 同表 50 组保留预设失败 1 组，49 组共 196 个数值与历史串行原生结果对照。掉电恢复与受损文件另测，仍缺同表多进程原生压力测试。 |
-| A09.2 | 中断后续跑不重复执行已完成组 | [证据齐备](../a09-host-grid/interrupt-report.md) | 50 组主机任务中，调用方中断后两组在途任务完成，余下 25 组仅在恢复后派发。再次续跑未派发任务，99 个单组文件未改写。[断点回放](../a09-host-grid/deck-report.md)另覆盖写入中断。原生并发另计。 |
+| A09.2 | 中断后续跑不重复执行已完成组 | [证据齐备](../a09-host-grid/interrupt-report.md) | 50 组主机任务中，调用方中断后两组在途任务完成，余下 25 组仅在恢复后派发。再次续跑未派发任务，99 个单组文件未改写。[断点回放](../a09-host-grid/deck-report.md)另覆盖写入中断。原生并发另计。[两次发布中断](../a09-host-grid/double-publish.md)分别发生在写完 CSV 与 SVG 后，最终续跑仅派发剩余 11 组，再次续跑未派发。 |
 | A09.3 | 汇总表（CSV）与对比曲线图 | [证据齐备](../a09-serial-grid/report.md) | 已独立复核 50 行汇总 CSV 和 SVG，49 个有效点展示，坏行留空并断线。 |
 | A09.4 | 每组产物与参数的对应关系可追溯 | [证据齐备](../a09-velocity-resume/report.md) | 对照九组请求、回读速度、作业号、主文件与 INCLUDE 摘要。六次单独改动参数、输入、产物、子作业回执或汇总表均被拦截，恢复后未改写已交付文件。另见[五十组记录](../a09-host-grid/deck-report.md)。只计逐组追溯，不计并行和中断条件。 |
