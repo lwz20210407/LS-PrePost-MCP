@@ -1,7 +1,7 @@
 """Verify a standalone solid model against a sequentially numbered d3plot.
 
 Run python -m examples.workflows.paired_part_inventory model.k d3plot proof
-for a reader-only mesh and declaration join. Adding --native-executable PATH
+for a reader-only mesh, declaration and last-state check. Adding --native-executable PATH
 also reads both models separately in LS-PrePost and checks the keyword export.
 The unpaired reader still reports missing user Part IDs.
 """
@@ -37,8 +37,9 @@ def _admit(job, data):
     """Refuse mixed families and incomplete registries before asking for native connectivity."""
     require(job.status == "partial" and data["part_id_scope"] == "unconfirmed_title_ids"
             and data["part_title_mapping"] == "unconfirmed" and all(p["title"] is None for p in data["parts"])
-            and set(data["elements"]) == {"solid"} and 0 < data["elements"]["solid"]["count"] <= 200_000
-            and 0 < len(data["parts"]) <= 10_000 and 0 < data["states"] <= 100_000,
+            and set(data["elements"]) == {"solid"} and type(data["elements"]["solid"]["count"]) is int
+            and 0 < data["elements"]["solid"]["count"] <= 200_000 and 0 < len(data["parts"]) <= 10_000
+            and type(data["states"]) is int and 0 < data["states"] <= 100_000,
             "Expected a bounded solid result with missing user Part IDs")
 
 
@@ -77,8 +78,8 @@ async def run(model, d3plot, output, *, profile="compact", native_executable=Non
                 require(mapping == {state: 0} and db.header.has_element_deletion_data,
                         "Stored last-state deletion records required")
                 meta, _ = register(deck, d3plot, db)
-            require(0 < meta["nodes"] <= 200_000 and meta["solids"] == data["elements"]["solid"]["count"]
-                    and len(meta["titles"]) == len(data["parts"]), "Mesh bounds or inventory counts differ")
+            require(0 < meta["nodes"] <= 200_000, "Mesh node limit exceeded")
+            audit.reader_activity(data, db.arrays)
             summary = dict(profile=profile, reader_job_id=job.job_id, reader_status=job.status,
                            reader_part_id_scope=data["part_id_scope"], keyword_sha256=original,
                            family_sha256={Path(r["path"]).name: r["sha256"] for r in family.records},
