@@ -146,9 +146,9 @@ def _references(keyword: str, base: str) -> list[dict]:
 
 
 def _verified(keyword: str) -> str | None:
-    if keyword in VERIFIED_R11:
-        return VERIFIED_R11[keyword]
-    return next((note for name, note in VERIFIED_R11.items() if keyword.startswith(name + "_")), None)
+    # An option or a different card can share the prefix without sharing
+    # the historical solver run (e.g. *PART and *PART_COMPOSITE).
+    return VERIFIED_R11.get(keyword)
 
 
 # ------------------------------------------------------------------------- local manual

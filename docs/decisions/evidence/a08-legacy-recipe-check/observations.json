@@ -1,0 +1,114 @@
+{
+  "observations": [
+    {
+      "comparison": {
+        "legacy_sha256": "762b4a7eae367418cc824411878082fe5ca6f57e1eee9b92eb148a164dd3ad77",
+        "recipe": "box_mesh",
+        "definition_sha256": "0d7acad2270ad042717ca0396686c9a8c783bdf830b8d5537a54d9f853c1c67f",
+        "template_sha256": "00a5d4cde827ba408c3234409acafdc25bd76f08fe46b4c50d6b14889557c9e7",
+        "parameters": {
+          "width": 5,
+          "height": 3,
+          "depth": 4
+        },
+        "requires_model": false,
+        "channel": "cfile",
+        "outputs": [
+          {
+            "name": "box.k",
+            "kind": "keyword"
+          }
+        ],
+        "expected_counts": {
+          "nodes": 8,
+          "elements": 1
+        },
+        "program_sha256": "b51a4549fe59f5d16a846d126321bbf53e967aa3f49312601a2069109b5437dd",
+        "scope": "Equal prepared bytes and output contracts for this parameter set only",
+        "native_executed": false
+      },
+      "prepared_jobs": {
+        "compact": [
+          "27ca627ccb524748b3538f2ada537e38",
+          "437feb41b6534faca683871b26e63316"
+        ],
+        "full": [
+          "c7dae20a31fb4ae1b0a1ea774717d67e",
+          "9da16623d7c3451293d11813069bedd9"
+        ]
+      }
+    },
+    {
+      "comparison": {
+        "legacy_sha256": "762b4a7eae367418cc824411878082fe5ca6f57e1eee9b92eb148a164dd3ad77",
+        "recipe": "box_mesh",
+        "definition_sha256": "0d7acad2270ad042717ca0396686c9a8c783bdf830b8d5537a54d9f853c1c67f",
+        "template_sha256": "00a5d4cde827ba408c3234409acafdc25bd76f08fe46b4c50d6b14889557c9e7",
+        "parameters": {
+          "width": 5,
+          "height": 7.5,
+          "depth": 4
+        },
+        "requires_model": false,
+        "channel": "cfile",
+        "outputs": [
+          {
+            "name": "box.k",
+            "kind": "keyword"
+          }
+        ],
+        "expected_counts": {
+          "nodes": 8,
+          "elements": 1
+        },
+        "program_sha256": "a0deb75cd8d1a57f4d3a500182407abe1fa25afb5431285ad00e24980a79a057",
+        "scope": "Equal prepared bytes and output contracts for this parameter set only",
+        "native_executed": false
+      },
+      "prepared_jobs": {
+        "compact": [
+          "154f5a6a607a4f21b314d80a4143e8c1",
+          "6c40d6fa899a4db4a8874560ae343f70"
+        ],
+        "full": [
+          "d44c2fe5b44941c9b41a6aa061883296",
+          "2bfea45051a9440db2cedd1f3fde1a64"
+        ]
+      }
+    },
+    {
+      "comparison": {
+        "legacy_sha256": "f6a9226c2c66b86051b78d927df6196a2d4dfc68c3e374fe5820aac972308722",
+        "recipe": "node_distance",
+        "definition_sha256": "6f240115b5b6eb2f0700940fed4748b94acb5f4516df5064a559209020d46b05",
+        "template_sha256": "102500d82bafa8d9653bdf0dfd595c41f6307b21df6d5122af17832208283aa1",
+        "parameters": {
+          "start_id": 1,
+          "end_id": 3
+        },
+        "requires_model": true,
+        "channel": "scl",
+        "outputs": [
+          {
+            "name": "distance.csv",
+            "kind": "csv"
+          }
+        ],
+        "expected_counts": {},
+        "program_sha256": "9c996370632ae1dc0a7020692eb64c243d0dccba838b186e52ae0076fc72eb7a",
+        "scope": "Equal prepared bytes and output contracts for this parameter set only",
+        "native_executed": false
+      },
+      "prepared_jobs": {
+        "compact": [
+          "6a38d755269b436e8257137d9caee30b",
+          "70579dc61682482d9e0950245901cafb"
+        ],
+        "full": [
+          "9ba74851084f4207a2fea371bf357ddd",
+          "e791f2fd0cf943fcbddfe85f4c50e26c"
+        ]
+      }
+    }
+  ]
+}

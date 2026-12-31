@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "name": "Shell inspection under review",
+  "defaults": {"aspect_limit": 4.5},
+  "steps": [
+    {
+      "id": "shell",
+      "action": "check_gui_shell_quality",
+      "arguments": {"thresholds": {"aspect_ratio": {"$param": "aspect_limit"}, "warpage": 12.5}, "units": "mm"},
+      "quality_policy": "report_only",
+      "checks": [
+        {"path": ["verification", "geometry_unchanged"], "operator": "is_true"},
+        {"path": ["verification", "metrics", "warpage", "violated_count"], "operator": "le", "value": 3}
+      ]
+    }
+  ],
+  "initial_model": null,
+  "initial_file_type": "keyword",
+  "initial_expected_empty": false,
+  "requires_gui_session": true,
+  "recording_scope": "Synthetic training fixture, no live GUI session",
+  "unrecognized_commands": [
+    {"reason": "Unsupported recorded operation", "action": "review_manually", "status": "unverified"}
+  ]
+}

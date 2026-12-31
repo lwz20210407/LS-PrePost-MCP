@@ -26,9 +26,12 @@ class BatchJob:
     verify: Callable[[dict], JobResult] | None = None
     macro_file: Path | None = None
     launch_mode: str = "c"
+    private_desktop: bool = False
 
     def __post_init__(self):
         check_timeout(self.timeout)
+        if type(self.private_desktop) is not bool or self.private_desktop and self.graphics is not True:
+            raise ValueError("A private desktop requires explicit graphics")
         if type(self.graphics) is not bool:
             raise ValueError("graphics must be Boolean")
         if self.launch_mode not in ("c", "runc") or self.launch_mode == "runc" and self.graphics:

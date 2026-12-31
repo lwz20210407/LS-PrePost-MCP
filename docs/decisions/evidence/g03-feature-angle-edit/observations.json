@@ -1,0 +1,560 @@
+{
+  "schema": 1,
+  "task": "G03",
+  "native_executed": false,
+  "solver_executed": false,
+  "tree": "6a43671caa7a0ba82075af0516afb123c99fafa1",
+  "modules_sha256_lf": {
+    "examples/workflows/feature_angle_edit.py": "937dc4e5de436b3931b5fe1ca162955cd877136dd2b4aae43569ea88fca6dddc",
+    "examples/workflows/feature_angle_states.py": "7e3725f751abb7d1c90826961ab3e5e475fc9a458104aa555d8b5ac39241bfd6",
+    "examples/workflows/selector_states.py": "5568d8f986d06b0ac4572aef7964d84ed1dd9ebdb03f0591cfda4c5115c80d53",
+    "examples/workflows/selection_macro_preview.py": "6850a31e143455d798c3ef03bb6cfa365a77439d2f5a38dd7420d311f16eec1d",
+    "examples/workflows/mcp_macro_replay.py": "915618ac5e9a82bb92bf0b35a51508e528dd4c09f92aa8831a888c17cae59889",
+    "tests/test_feature_angle_edit.py": "dabd2745935003c47d31408f320e6920fa776c209469f7de2ca727a4ddb33257",
+    "src/ls_prepost_mcp/entity_query.py": "1867604abdb337bda87ce11779d72c18c6ff2084f9cb10150da2def45739f38f",
+    "src/ls_prepost_mcp/result_entities.py": "9c266f41edeb7fcf96ef1785633d2c2ea5d6575cf066a0b782d617e047120ae7",
+    "src/ls_prepost_mcp/programs.py": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f",
+    "src/ls_prepost_mcp/program_bundle.py": "33889a6cc91ad377654fd0f5a81577b9da17fe33eb861573c0fdd3afdd691aea",
+    "src/ls_prepost_mcp/macro_picks.py": "fe16c49f84b4f01c885452c9a9dce1878f983ccb14a35b534c4ace7fe8af312d",
+    "src/ls_prepost_mcp/result_macro_picks.py": "9abc7ac1fde7686f848756196116f8c7c1e74ecfa6b60313b12ab53c4c851e35",
+    "src/ls_prepost_mcp/model_target_tools.py": "94026183359e7edefcdfbe4bc2db1b6b3832677860403e21e66ac0d471781d2f",
+    "src/ls_prepost_mcp/domain/model/operations.py": "53ead8118a73f1ee2b3f060372aa2177c0af005a65bb2694a00a436ebb815974",
+    "src/ls_prepost_mcp/domain/model/sets.py": "c33e0b5380d014687e2156451bace38092be799be5686e2f47ce590725d34358",
+    "src/ls_prepost_mcp/domain/model/node_sets.py": "fdd182aed4299c8683a03200bcc574dab7bb1b51d315faa0cb239727fa314968",
+    "src/ls_prepost_mcp/domain/model/mesh.py": "1f36e59c469be4be038992160937ea25559aa13fd89b2cd9bb3bcde8dffc6e04",
+    "src/ls_prepost_mcp/domain/model/selectors.py": "ace36f0f4568fa896d6740a3fc0c7867480892d308095be6964bad70ae7e098b"
+  },
+  "measured_source": {
+    "actual_git_head": "96193f8e751803798e18cda395880a4608af084b",
+    "git_diff_sha256": "d5350c01421b63c29e9fecdef34301644f0fc6def9f148a13fba2e243f4651dc",
+    "working_tree_dirty": true,
+    "source_snapshot_sha256": "03d06a7547dad490bbee5d918c33dc32127a4c3632c8f04802469a264ba67529"
+  },
+  "selection_manifest_sha256_lf": "be467ea08109f131e4a52b02720053ee663813134a5a37e7ddb4a3e7b6cab8c3",
+  "failed_probe": {
+    "tag": "hat-compact",
+    "status": "rejected_before_translation",
+    "reason": "*SET_SHELL_LIST_GENERATE_TITLE sets are not resolved by the Selector adapter; use list sets",
+    "jobs": {
+      "prepare_native_program": {
+        "job_id": "1cd55e9bde914a959ad8c6ee2b0c164f",
+        "status": "prepared"
+      },
+      "query_entities": {
+        "job_id": "859c9a6e2e894ee295e30c4d7edeb806",
+        "status": "partial"
+      },
+      "create_entities": {
+        "job_id": "eacce1eaae9c46ccb243e7521b1a2a4e",
+        "status": "succeeded"
+      }
+    },
+    "log_sha256": "b2be01a3f05e372c3e6520acf758302c5246ad6f06e810bab66b5b7474c95ac4",
+    "capture_snapshot_available": false,
+    "new_list_sid": 90012,
+    "preexisting_generated_sid": 4700000
+  },
+  "cases": [
+    {
+      "tag": "bolt",
+      "case": "Bolt_B_Explicit",
+      "state": 102,
+      "time": 5.00006628036499,
+      "shell_ids": [
+        200000,
+        200001,
+        200002,
+        200003,
+        200004,
+        200005,
+        200006,
+        200007,
+        200008,
+        200009,
+        200010,
+        200011,
+        200012,
+        200013,
+        200014,
+        200015,
+        200016,
+        200017,
+        200018,
+        200019,
+        200332,
+        200341,
+        200357,
+        200360
+      ],
+      "node_ids": [
+        200000,
+        200002,
+        200003,
+        200004,
+        200005,
+        200006,
+        200007,
+        200008,
+        200009,
+        200010,
+        200011,
+        200012,
+        200013,
+        200014,
+        200015,
+        200016,
+        200017,
+        200018,
+        200019,
+        200020,
+        200021,
+        200022,
+        200023,
+        200024,
+        200025,
+        200026,
+        200027,
+        200028,
+        200029,
+        200030,
+        200031,
+        200032,
+        200139,
+        200146,
+        200147,
+        200274,
+        200313,
+        200314,
+        200374,
+        200379,
+        200393,
+        200396,
+        200436,
+        200472,
+        200561
+      ],
+      "set_copy": {
+        "mainboltbexpl.k": "211c058f4fe71f6eba854438418eff0f077eac6a28ded522ba4ce712ca3dd4c8",
+        "includes.k": "d768a210f0dae2182eb4fe0ff58df9ff45d8f87a14ac23ad5bb52634cb958de8",
+        "bolted_connection_b.k": "bf4a1d170c679d151964725e5e9433b225dc65b40bd74cb13d54b521bb0a5359",
+        "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f"
+      },
+      "translated_copy": {
+        "mainboltbexpl.k": "211c058f4fe71f6eba854438418eff0f077eac6a28ded522ba4ce712ca3dd4c8",
+        "includes.k": "d768a210f0dae2182eb4fe0ff58df9ff45d8f87a14ac23ad5bb52634cb958de8",
+        "bolted_connection_b.k": "5af9f276661836e47c1c595c41667983a7c7064ae4629943ac0e59c795dc955d",
+        "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f"
+      },
+      "changed_coordinate_rows": 45,
+      "coordinate_rows_sha256": "ad1f55eacd4e1ba15597abc4d65e75da848afe8a2cba696efb9120fd4829d791",
+      "max_absolute_error": 1.7763568394002505e-15,
+      "reported_max_rounding": 1.7763568394002505e-15,
+      "pick_shell": 200000,
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "source_macro_sha256_lf": "8ab879e7f19c8a81d0f74df6705b48fc148e8d15c5f0cb277a514c14a1c9383b",
+      "compiled_sha256": "2f535431f5001b13501c61fc3e1b91cbc498bfe77fbcf60ade5abbc49b39131b",
+      "runs": {
+        "full": {
+          "status": "host_verified",
+          "selection_sha256": "847f8597c9dbd8b2dc1f71aee9b2e8256819c4c460be461a162f8d35ce9f1c2d",
+          "jobs": {
+            "create": "5bb33d7abdbd4ee8986ec4f7914e087f",
+            "move": "d09358cf2574429aa4382d5e17b9a895",
+            "query": "028d9a725a9a4c81888a20f29b37ec80",
+            "preview": "38b6a371cb4a4e539167de283c96cf86"
+          },
+          "prepared_sha256": "0a1987e830270df1f7dc0500523640c1f11c25e637ae4c892ca961f1189e16bd"
+        },
+        "compact": {
+          "status": "host_verified",
+          "selection_sha256": "54666bc7873180d3db4d9da5189e988db1308192ccbe0c69cec0239878e360f4",
+          "jobs": {
+            "create": "0772ff0cee554745a2dbc68b08c2d875",
+            "move": "c1118bf3037646d58eb106e782cfe0fb",
+            "query": "848645c62e384b679f4b1d44e92a94b8",
+            "preview": "59adeaa253fd40318751797439896f8f"
+          },
+          "prepared_sha256": "f38e16ff31f6df320b77555a6391ecf48b02960c49bc1b0938eab0544572bba2"
+        }
+      }
+    },
+    {
+      "tag": "tight",
+      "case": "Bolt_B_Explicit",
+      "state": 102,
+      "time": 5.00006628036499,
+      "shell_ids": [
+        200000
+      ],
+      "node_ids": [
+        200002,
+        200003,
+        200004,
+        200006
+      ],
+      "set_copy": {
+        "mainboltbexpl.k": "ef9a9f3b2c2f5648ae2b747ba65a628b1fcc885c69abfeb15ed80118f5a93acf",
+        "includes.k": "d768a210f0dae2182eb4fe0ff58df9ff45d8f87a14ac23ad5bb52634cb958de8",
+        "bolted_connection_b.k": "bf4a1d170c679d151964725e5e9433b225dc65b40bd74cb13d54b521bb0a5359",
+        "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f"
+      },
+      "translated_copy": {
+        "mainboltbexpl.k": "ef9a9f3b2c2f5648ae2b747ba65a628b1fcc885c69abfeb15ed80118f5a93acf",
+        "includes.k": "d768a210f0dae2182eb4fe0ff58df9ff45d8f87a14ac23ad5bb52634cb958de8",
+        "bolted_connection_b.k": "d4dfa269360f9ee529af0ac531d323545d4042f23a46205b8a0323725d00f1d3",
+        "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f"
+      },
+      "changed_coordinate_rows": 4,
+      "coordinate_rows_sha256": "81fa01e6e9a320871773204c4b04fd4294452b0706479090e520154ca50f179a",
+      "max_absolute_error": 0.0,
+      "reported_max_rounding": 0.0,
+      "pick_shell": 200000,
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "source_macro_sha256_lf": "8ab879e7f19c8a81d0f74df6705b48fc148e8d15c5f0cb277a514c14a1c9383b",
+      "compiled_sha256": "2f535431f5001b13501c61fc3e1b91cbc498bfe77fbcf60ade5abbc49b39131b",
+      "runs": {
+        "full": {
+          "status": "host_verified",
+          "selection_sha256": "38808bb77d01d6779998939f207aa253359240087144a8dbaf3fe36073d782c0",
+          "jobs": {
+            "create": "ee193767898d4403a6383f666abcfdd1",
+            "move": "a8860aee6b58485d96ed7810dd13ce76",
+            "query": "4a033e0d2bb44f859525d5fe95ea4389",
+            "preview": "487e5a40b77b4b57aa64887fdae4a967"
+          },
+          "prepared_sha256": "082c286eb7e122c1e5833a26c109e88e42488fc3f96995fdeda50efb5d761e51"
+        },
+        "compact": {
+          "status": "host_verified",
+          "selection_sha256": "bf86dfac46f87ec10ed32d7e32a6147bbd0f1f6c7998c2d67db15daa9a7d7686",
+          "jobs": {
+            "create": "44e683f3e2d943a0bddfab825ae821a0",
+            "move": "290027acc9474928bb6b98fbac0efd5f",
+            "query": "1d37ddcd4c0849fbbdfdedc31eb44d57",
+            "preview": "16499af54d5d4093b73e8610da624bf2"
+          },
+          "prepared_sha256": "953d9e19702bb02c32f21e9d8fe89f6b9af7512f7e9bce1beaf3d7b241306783"
+        }
+      }
+    },
+    {
+      "tag": "empty",
+      "runs": {
+        "full": {
+          "selection_sha256": "801f75c1cbc3cc788e323623f483f0d5db042ad9632640e7c2dc7da2bc18a974",
+          "status": "empty_selection_rejected"
+        },
+        "compact": {
+          "selection_sha256": "612ab55d4500d3851f8986c76d9e67a2055ccf7c31316885cff358b922a00b7b",
+          "status": "empty_selection_rejected"
+        }
+      }
+    },
+    {
+      "tag": "tri",
+      "case": "Bolt_B_Explicit",
+      "state": 102,
+      "time": 5.00006628036499,
+      "shell_ids": [
+        1200000,
+        1200001,
+        1200002,
+        1200003,
+        1200004,
+        1200005,
+        1200006,
+        1200007,
+        1200010,
+        1200011,
+        1200012,
+        1200013,
+        1200014,
+        1200015,
+        1200016,
+        1200017,
+        1200019,
+        1200021,
+        1200022,
+        1200023,
+        1200024,
+        1200025,
+        1200026,
+        1200027,
+        1200028,
+        1200029,
+        1200030,
+        1200031,
+        1200032,
+        1200033,
+        1200034,
+        1200035,
+        1200036,
+        1200037,
+        1200038,
+        1200039,
+        1200040,
+        1200041,
+        1200042,
+        1200043,
+        1200044,
+        1200045
+      ],
+      "node_ids": [
+        1200001,
+        1200002,
+        1200003,
+        1200004,
+        1200005,
+        1200006,
+        1200007,
+        1200008,
+        1200009,
+        1200010,
+        1200011,
+        1200012,
+        1200013,
+        1200014,
+        1200015,
+        1200016,
+        1200017,
+        1200018,
+        1200019,
+        1200020,
+        1200021,
+        1200022,
+        1200023,
+        1200024,
+        1200025,
+        1200026,
+        1200027,
+        1200028,
+        1200029,
+        1200030,
+        1200031,
+        1200032,
+        1200033,
+        1200034,
+        1200035,
+        1200036,
+        1200037,
+        1200038,
+        1200039,
+        1200040,
+        1200041,
+        1200042,
+        1200043,
+        1200044,
+        1200045,
+        1200046,
+        1200047,
+        1200048,
+        1200049,
+        1200050,
+        1200051,
+        1200052,
+        1200053,
+        1200054,
+        1200055,
+        1200056
+      ],
+      "set_copy": {
+        "mainboltbexpl.k": "4b531cfd11d935e7e6b6d84da3994b775f098bc1c7fdc0fcf5cff2c888a20736",
+        "includes.k": "d768a210f0dae2182eb4fe0ff58df9ff45d8f87a14ac23ad5bb52634cb958de8",
+        "bolted_connection_b.k": "bf4a1d170c679d151964725e5e9433b225dc65b40bd74cb13d54b521bb0a5359",
+        "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f"
+      },
+      "translated_copy": {
+        "mainboltbexpl.k": "4b531cfd11d935e7e6b6d84da3994b775f098bc1c7fdc0fcf5cff2c888a20736",
+        "includes.k": "d768a210f0dae2182eb4fe0ff58df9ff45d8f87a14ac23ad5bb52634cb958de8",
+        "bolted_connection_b.k": "6a415398de5fd4913cbafc4fd8e2201dc6b9143619f07d360bd8a8583c8a383e",
+        "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f"
+      },
+      "changed_coordinate_rows": 56,
+      "coordinate_rows_sha256": "015518082ce1a6513507c900ecf8980b666d16140aff05aabd89c374914a31cf",
+      "max_absolute_error": 8.881784197001252e-16,
+      "reported_max_rounding": 8.881784197001252e-16,
+      "pick_shell": 1200000,
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "source_macro_sha256_lf": "8ab879e7f19c8a81d0f74df6705b48fc148e8d15c5f0cb277a514c14a1c9383b",
+      "compiled_sha256": "08a64b5baa1c980e7966c0e49433f5b24611942aef13cf9241f912371bbea9a1",
+      "runs": {
+        "full": {
+          "status": "host_verified",
+          "selection_sha256": "f0077d208ec41eb26282f0a83e23f71ce2d5a35e89897d2b58fe1f13e8ab6073",
+          "jobs": {
+            "create": "dc8e7279b9b04113aba19a6ecaa633d2",
+            "move": "4fa584b8d2b043c18629f19c0c01059a",
+            "query": "87178e95152f4021bd70f3dc45df2656",
+            "preview": "87ba8bc4719448dda51e735322fdf5b3"
+          },
+          "prepared_sha256": "a1c07eb9bd76cfaef79ac13f86c1bf28a726e25aa6a270f8cc295744852e8c3f"
+        },
+        "compact": {
+          "status": "host_verified",
+          "selection_sha256": "0d411820061aff5b7812adbfbb90d52111779ef024db3928cf0a615cb6e19285",
+          "jobs": {
+            "create": "b425a56059b34a09ba4debdaf6643e29",
+            "move": "7da974812de64e77b58b835fe621c9a1",
+            "query": "d025a04e38bc4726ac47229b90b6cd8c",
+            "preview": "ebb235dbff994c64aad3a6f53f582b5c"
+          },
+          "prepared_sha256": "39d0db777362089aeb9de543c9b1940d0624ce21a6edcfe43f2beb86bd872dd2"
+        }
+      }
+    },
+    {
+      "tag": "air",
+      "case": "PILLARS",
+      "state": 1,
+      "time": 0.0,
+      "shell_ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "node_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "set_copy": {
+        "open_airbag_v136.k": "b0fd684f4699369a827a094d21b0b73130083020028a698b68a38ba3bf310862"
+      },
+      "translated_copy": {
+        "open_airbag_v136.k": "d89e7c44a97e3621131b3c09a96be778c15349090abdad7c676412ec5ee64d26"
+      },
+      "changed_coordinate_rows": 19,
+      "coordinate_rows_sha256": "242580f8e49443b3c1296e916fce6ad963f006a42b7fbbe1ad3da901f98ddd2a",
+      "max_absolute_error": 0.0,
+      "reported_max_rounding": 0.0,
+      "pick_shell": 2,
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "source_macro_sha256_lf": "8ab879e7f19c8a81d0f74df6705b48fc148e8d15c5f0cb277a514c14a1c9383b",
+      "compiled_sha256": "9d2719caf56026df6493e0a8828988193563a05b186998a0d091e779bce581bd",
+      "runs": {
+        "full": {
+          "status": "host_verified",
+          "selection_sha256": "18224936375d8d961e0bdba25e601a3e73ea6993579cb618c3f2c28b55d4cc52",
+          "jobs": {
+            "create": "5fe810c8fab74947b2210da96636a17d",
+            "move": "926c2cb7b136434c9c761e6f6de4ed66",
+            "query": "9b5bc87c4c06403e9420d4fa53faea5a",
+            "preview": "4fe4835bb8bc4abf9f5c3d5d0881e9ec"
+          },
+          "prepared_sha256": "9cbda6890a07433f7b2b658ccdb315574de0d45689199de73f1ef1cabd95cd76"
+        },
+        "compact": {
+          "status": "host_verified",
+          "selection_sha256": "751c28c83f6d6e4e506f2ae0ce2787a0d3a88cd3aead4a81adcf3f0e94e06ada",
+          "jobs": {
+            "create": "48181d4a827e4104a6c14edae3a9465a",
+            "move": "508d26ad47c94084a7ba43edfd5ca1db",
+            "query": "cec9da190aa84f96806af6e307c8a76d",
+            "preview": "8aec6cc3d6744f1aa12527953a4e1fbb"
+          },
+          "prepared_sha256": "f7efa5d354c3d44cf4f058bd7ad989b40dd1c830d5660b5aa0e6f2d29b4d4788"
+        }
+      }
+    },
+    {
+      "tag": "hat",
+      "case": "HAT",
+      "state": 3,
+      "time": 1.500611424446106,
+      "shell_ids": [
+        1000001
+      ],
+      "node_ids": [
+        1000002,
+        1000008,
+        1000010,
+        1000215
+      ],
+      "set_copy": {
+        "Hatprofile.k": "e4361f68bd0bba70a90375cf707c02bdde201cc9128e456e78f0df838c1ce642"
+      },
+      "translated_copy": {
+        "Hatprofile.k": "900ce2cc14f7fa11117836342f1f3fe5dccfd31b2cc1b07b3b19fd4e02a645c1"
+      },
+      "changed_coordinate_rows": 4,
+      "coordinate_rows_sha256": "4408b4949c45ee98d340bf2552cddcd3c9e2b73917abc7ab17a6831a42fa77ee",
+      "max_absolute_error": 0.0,
+      "reported_max_rounding": 0.0,
+      "pick_shell": 1000001,
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "source_macro_sha256_lf": "8ab879e7f19c8a81d0f74df6705b48fc148e8d15c5f0cb277a514c14a1c9383b",
+      "compiled_sha256": "9b1db8bc7abba176ca4ccf31b655a6dfeed01d2f1eddf5642a4b6cbea7b05b99",
+      "runs": {
+        "full": {
+          "status": "host_verified",
+          "selection_sha256": "427d67c016648cb6b8a3ee36e6670e3d51884017135e83d9702ab65832db7c66",
+          "jobs": {
+            "create": "d8845d4f56664caabf26b85005cdbf5a",
+            "move": "9974924aff6540b9a2b79a8f44fe2480",
+            "query": "be74ea6aea2b4eabae0e6450b92ae8d2",
+            "preview": "c0cb479f994040d386fc1f51a8571f1b"
+          },
+          "prepared_sha256": "a5b81e79d2d3eede310b64a8b6b6d8fdc028aae9bf5ceeb3d0225795b0e8252b"
+        },
+        "compact": {
+          "status": "host_verified",
+          "selection_sha256": "990daeb14cd53beed6fc50e440e7fb493b3cc94d32b077563a0655500e81948a",
+          "jobs": {
+            "create": "78cbd85185cf4e4bacf96c0ee12b96ab",
+            "move": "cc0896938e4044bf8d44b1837aa40a04",
+            "query": "24587390cd6f4672bbd07bf640a0d4fa",
+            "preview": "19a4943ba70b4b919a6d0f2a12b65fb0"
+          },
+          "prepared_sha256": "175a1ef11cd809e3c56ffb8a33233a41319a9b860991306d0c88af627852463a"
+        }
+      }
+    }
+  ],
+  "job_count": 40,
+  "node_set": 90011,
+  "shell_set": 90012,
+  "translate": [
+    0.0001,
+    0.0,
+    0.0
+  ],
+  "tolerance": 1e-10,
+  "changed_coordinate_rows": 256
+}

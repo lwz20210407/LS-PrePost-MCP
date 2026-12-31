@@ -1,0 +1,51 @@
+/*LS-SCRIPT*/
+define:
+void main(void){
+  Int i,j,n,na,nb,ok=1;
+  Int *a=NULL,*b=NULL,*mark=NULL;
+  FILE *fp;
+  n=SCLGetDataCenterInt("num_nodes");
+  if({{first_id}}=={{second_id}} || n<1 || n>1000000)return;
+  ExecuteCommand("genselect clear");
+  ExecuteCommand("genselect target node");
+  ExecuteCommand("genselect node add part {{first_id}}");
+  na=SCLGetDataCenterInt("num_selection");
+  if(na<1 || na>n)return;
+  a=malloc(na*sizeof(Int));
+  if(SCLGetDataCenterIntArray("selection_ids",&a,0,0)!=na)return;
+  ExecuteCommand("genselect clear");
+  ExecuteCommand("genselect target node");
+  ExecuteCommand("genselect node add part {{second_id}}");
+  nb=SCLGetDataCenterInt("num_selection");
+  if(nb<1 || nb>n)return;
+  b=malloc(nb*sizeof(Int));
+  if(SCLGetDataCenterIntArray("selection_ids",&b,0,0)!=nb)return;
+  mark=malloc(n*sizeof(Int));
+  for(i=0;i<n;i=i+1)mark[i]=0;
+  for(i=0;i<na;i=i+1){
+    j=SCLGetInternalID(a[i],NODE);
+    if(j<0 || j>=n){ok=0;break;}
+    if(mark[j]!=0 || SCLGetUserId(j,NODE)!=a[i]){ok=0;break;}
+    mark[j]=1;
+  }
+  if(ok)for(i=0;i<nb;i=i+1){
+    j=SCLGetInternalID(b[i],NODE);
+    if(j<0 || j>=n){ok=0;break;}
+    if(mark[j]>=2 || SCLGetUserId(j,NODE)!=b[i]){ok=0;break;}
+    mark[j]=mark[j]+2;
+  }
+  if(ok){
+    fp=fopen("part_joint_nodes.csv","w");
+    if(fp!=NULL){
+      fprintf(fp,"node_id,in_first,in_second,shared\n");
+      for(i=0;i<n;i=i+1){
+        if(mark[i]==1)fprintf(fp,"%d,1,0,0\n",SCLGetUserId(i,NODE));
+        if(mark[i]==2)fprintf(fp,"%d,0,1,0\n",SCLGetUserId(i,NODE));
+        if(mark[i]==3)fprintf(fp,"%d,1,1,1\n",SCLGetUserId(i,NODE));
+      }
+      fclose(fp);
+    }
+  }
+  free(a);free(b);free(mark);
+}
+main();

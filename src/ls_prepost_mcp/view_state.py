@@ -60,13 +60,22 @@ class ViewRequest(Contract):
         return camera_commands(self.zoom_scale, None if self.pan_xy is None else list(self.pan_xy),
                                None if self.rotation_xyz_degrees is None else list(self.rotation_xyz_degrees))
 
-    def commands(self):
-        if self.center_on is not None:
-            raise ValueError("Selector centering has no verified native camera-target command")
+    def commands(self, *, center_parts=()):
         rotations, after_fit = self.camera()
         commands = [VIEWS[self.view]] if self.view is not None else []
         commands += [self.projection] if self.projection is not None else []
-        return commands + rotations + (["ac"] if self.fit else []) + after_fit
+        fit = ["ac"] if self.fit else []
+        if self.center_on is not None:
+            if not center_parts:
+                raise ValueError("Unresolved Selector has no verified native camera-target command")
+            if (self.projection != "parallel" or self.pan_xy is not None or len(center_parts) > 16
+                    or any(type(pid) is not int or not 1 <= pid <= 2_000_000_000 for pid in center_parts)):
+                raise ValueError("Expected a parallel view without pan and 1 to 16 valid part IDs")
+            # Only used after resolving the selection in an isolated, freshly opened batch model.
+            fit = ["m " + ",".join(map(str, center_parts)), "ac", "pall"]
+        elif center_parts:
+            raise ValueError("Centering requires a Selector")
+        return commands + rotations + fit + after_fit
 
     @property
     def replayable(self):
@@ -75,7 +84,7 @@ class ViewRequest(Contract):
 
     @property
     def content_dependent(self):
-        return self.fit
+        return self.fit or self.center_on is not None
 
 
 class PresetBinding(Contract):
@@ -110,17 +119,22 @@ def preset_path(root, name):
     return path
 
 
-def save_preset(root, name, request, binding, created_at):
+def save_preset(root, name, request, binding, created_at, *, center_parts=()):
     """Create a request preset; an existing name (case-insensitive) is never overwritten."""
     if not isinstance(request, ViewRequest) or not isinstance(binding, PresetBinding):
         raise TypeError("Expected a ViewRequest and PresetBinding")
-    if not request.replayable or request.center_on is not None:
-        raise ValueError("Presets require an explicit standard view and projection and no Selector centering")
+    if not request.replayable:
+        raise ValueError("Presets require an explicit standard view and projection")
+    if request.center_on is not None and (binding.context != "batch" or binding.model_kind != "keyword"):
+        raise ValueError("Centered presets require a batch keyword binding")
     path = preset_path(root, name)
     body = dict(schema=PRESET_SCHEMA, name=name, kind="request_preset", verification="request_only",
                 native_camera_captured=False, request=request.model_dump(mode="json"),
-                commands=request.commands(), content_dependent=request.content_dependent, frame=VIEW_FRAME,
+                commands=request.commands(center_parts=center_parts), content_dependent=request.content_dependent,
+                frame=VIEW_FRAME,
                 binding=binding.model_dump(mode="json"), created_at=created_at)
+    if center_parts:
+        body["center_part_ids"] = list(center_parts)
     body["payload_sha256"] = hashlib.sha256(canonical(body).encode("utf8")).hexdigest()
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name("." + uuid.uuid4().hex + ".tmp")
@@ -134,7 +148,7 @@ def save_preset(root, name, request, binding, created_at):
     return path, body
 
 
-def load_preset(root, name, binding):
+def load_preset(root, name, binding, *, resolve_center=None):
     """Return a verified request preset; corruption or a changed binding is rejected."""
     path = preset_path(root, name)
     if not path.is_file():
@@ -153,10 +167,17 @@ def load_preset(root, name, binding):
     if body.get("kind") != "request_preset" or body.get("native_camera_captured") is not False:
         raise ValueError("Only request presets are supported")
     request = ViewRequest.model_validate(body["request"])
-    if body["commands"] != request.commands():
-        raise ValueError("View preset commands differ from its request")
     if PresetBinding.model_validate(body["binding"]) != binding:
         raise ValueError("View preset belongs to a different model, session or build")
+    parts = ()
+    if request.center_on is not None:
+        if binding.context != "batch" or binding.model_kind != "keyword" or resolve_center is None:
+            raise ValueError("Centered presets require a batch keyword binding and a Selector resolver")
+        parts = resolve_center(request.center_on)
+    if canonical(body.get("center_part_ids", [])) != canonical(list(parts)):
+        raise ValueError("View preset part IDs differ from its Selector")
+    if body["commands"] != request.commands(center_parts=parts):
+        raise ValueError("View preset commands differ from its request")
     body["payload_sha256"] = stored
     return request, body
 

@@ -1,0 +1,54 @@
+{
+  "Cell": {
+    "entity_type": "solid",
+    "predicate": {
+      "ids": [
+        8703
+      ],
+      "kind": "sets",
+      "set_type": "solid"
+    }
+  },
+  "Core": {
+    "entity_type": "part",
+    "predicate": {
+      "ids": [
+        10
+      ],
+      "kind": "ids"
+    }
+  },
+  "Point": {
+    "entity_type": "node",
+    "predicate": {
+      "kind": "boolean",
+      "operands": [
+        {
+          "center": [
+            0,
+            0,
+            2
+          ],
+          "kind": "sphere",
+          "radius": 0.01
+        },
+        {
+          "ids": [
+            10
+          ],
+          "kind": "parts"
+        }
+      ],
+      "operator": "intersection"
+    }
+  },
+  "Skin": {
+    "entity_type": "shell",
+    "predicate": {
+      "ids": [
+        20
+      ],
+      "kind": "parts"
+    }
+  }
+}

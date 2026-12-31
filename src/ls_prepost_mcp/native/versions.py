@@ -25,17 +25,68 @@ CAPABILITIES = {
     "4.13": {"policy": "primary", "batch": True, "queue_model_identity": True,
              "beam_axial_history": True, "spcforc_ascii_curves": True,
              "evidence": "I01: six native regression cases; KI-048 comparison"},
+    "4.11": {"policy": "regression_subset", "batch": True, "queue_model_identity": False,
+             "headless_only": True,
+             "evidence": "I03: headless batch validation only; sessions and graphics unverified"},
     "4.10": {"policy": "regression_subset", "batch": True, "queue_model_identity": False,
              "spcforc_ascii_curves": True,
              "evidence": "I01: five batch callers passed; queue source identity rejected (KI-048)"},
     "4.8": {"policy": "best_effort", "batch": True, "queue_model_identity": False,
             "evidence": "Historical SCL subset; queue model identity unverified"},
-    "4.11": {"policy": "excluded", "batch": False, "queue_model_identity": False,
-             "evidence": "User decision D3"},
 }
 DEPENDENCIES = {"lasso-python": "2.0.4", "ansys-dpf-core": "0.16.1"}
 DPF_SERVER_MINIMUM = "7.1"
 MINIMUM_VECTOR_ABI = (3, 10)
+
+# Q01: these exact file resources returned invalid or unrelated strings via
+# Python part_name. SCL plus the internal/user ID round trip is calibrated here.
+SCL_PART_TITLE_BUILDS = frozenset(("4.10.0.1", "4.11.0.1", "4.12.0.1"))
+
+
+def requires_scl_part_titles(file_version):
+    """Select the title reader from a verified file resource, never a filename hint."""
+    return file_version in SCL_PART_TITLE_BUILDS
+
+
+# Q06: ID-sensitive SCLBinout selectors failed on these exact file resources.
+# Each XY reader must also check its recorded database, column and owner layout.
+BINOUT_XY_BUILDS = frozenset(("4.10.0.1", "4.11.0.1", "4.12.0.1", "4.13.0.1"))
+
+
+def uses_binout_xy(file_version):
+    """Permit calibrated binaski XY routes only for identified LS-PrePost builds."""
+    return file_version in BINOUT_XY_BUILDS
+
+
+def has_exact_version_resource(profile, expected):
+    """Verify all version fields, including the fixed resource, for build-specific formats."""
+    return (
+        isinstance(expected, str) and re.fullmatch(r"[0-9]+(?:\.[0-9]+){3}", expected) is not None
+        and profile.get("version_source") == "file_version_resource"
+        and profile.get("resource_conflict") is False
+        and profile.get("resource_string_conflict") is False
+        and all(profile.get(key) == expected for key in ("file_version", "product_version", "fixed_file_version"))
+    )
+
+
+def rbdout_xy_layout(file_version):
+    """Exact first-line layout of the single-body global_dy plot. Other databases retain their policy."""
+    if uses_binout_xy(file_version):
+        return "empty_title"
+    if file_version == "4.14.0.1":
+        return "component_only"
+    return None
+
+
+def require_rbdout_xy(profile):
+    """Earlier builds keep their recorded resource policy, including the known 4.11 fixed-resource exception."""
+    version = profile.get("file_version")
+    layout = rbdout_xy_layout(version)
+    if layout is None or profile.get("version_source") != "file_version_resource":
+        raise ValueError("Unsupported RBDOUT XY build")
+    if layout == "component_only" and not has_exact_version_resource(profile, version):
+        raise ValueError("RBDOUT XY requires matching file, product and fixed version resources")
+
 
 # PR #87: relative dependency names under an ASCII job root, UTF-8 cfile.
 # Keyed by observed file resource, not an executable filename/family guess.
@@ -91,8 +142,6 @@ def _resource_family(resource):
     if not resource or resource.get("product_name") and not _is_lspp(resource):
         return None
     versions = [_family(resource.get(name)) for name in ("file_version", "product_version", "fixed_file_version")]
-    if "4.11" in versions:
-        return "4.11"
     return next((value for value in versions if value), None)
 
 
@@ -130,10 +179,14 @@ def require_installation(executable=None, version=None):
     result = profile(executable, version)
     if result["product_name"] and not _is_lspp(result):
         raise ValueError("Executable version resource identifies a different product: " + result["product_name"])
-    if result["policy"] == "excluded":
-        raise ValueError("LS-PrePost " + result["version"] + " is excluded by D3")
     if result["resource_string_conflict"]:
         raise ValueError("Executable file/product version strings disagree")
+    # The observed 4.11 build retains a 4.9 fixed resource. Keep reporting
+    # that conflict, and refuse other mixed resources involving 4.11.
+    reported = (result["file_version"], result["product_version"], result["fixed_file_version"])
+    if (result["resource_conflict"] and any(_family(v) == "4.11" for v in reported)
+            and reported != ("4.11.0.1", "4.11.0.1", "4.9.0.1")):
+        raise ValueError("LS-PrePost 4.11 version resources disagree")
     if result["configured_label_conflict"]:
         raise ValueError("Configured version label conflicts with detected executable family")
     return result
@@ -141,9 +194,13 @@ def require_installation(executable=None, version=None):
 
 def require_capability(executable, capability):
     result = require_installation(executable)
-    if capability not in ("batch", "queue_model_identity"):
+    if capability == "visible_graphics":
+        available = result["batch"] and not result.get("headless_only", False)
+    elif capability in ("batch", "queue_model_identity"):
+        available = result[capability]
+    else:
         raise ValueError("Unknown native capability")
-    if result[capability] is not True:
+    if available is not True:
         raise ValueError("Native capability {} is unavailable for {}: {}".format(
             capability, result["version"] or "unknown installation", result["evidence"]))
     return result
@@ -189,3 +246,12 @@ def dependency_supported(name, actual):
     if name not in DEPENDENCIES:
         raise ValueError("Unknown dependency capability")
     return actual == DEPENDENCIES[name]
+
+
+def require_named_view(executable):
+    """G01 orientation recall has been measured only on this exact Win32 build."""
+    build = require_capability(executable, "visible_graphics")
+    if (build["file_version"] != "4.13.0.1"
+            or build["version_source"] != "file_version_resource" or build["resource_conflict"]):
+        raise ValueError("Native view recall requires the verified 4.13.0.1 Win32 build")
+    return build

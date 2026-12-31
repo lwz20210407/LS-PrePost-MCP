@@ -1,0 +1,20 @@
+*lsprepost macro command file
+*macro begin pick_node
+parameter file "picked.k"
+genselect clear
+genselect target node
+genselect node add node &N1(n)
+save keyword &file
+*macro end
+*macro begin pick_shell
+genselect clear
+genselect target shell
+genselect shell add shell &{E1}(e)
+save keyword "picked.k"
+*macro end
+*macro begin shells_of_part
+genselect clear
+genselect target shell
+genselect shell add part &P1(p)
+save keyword "picked.k"
+*macro end

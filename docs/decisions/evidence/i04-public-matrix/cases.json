@@ -1,0 +1,784 @@
+{
+  "revision": "44291f32707b3beaca8ef5144b9f39b23a05bd9c",
+  "source_snapshot_sha256": "5e53836783a8c5f18842c8c52b394c9dcb0eae476279e05eae1cbf7bebea17b1",
+  "systems": {
+    "410": {
+      "file_version": "4.10.0.1",
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "configuration_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272"
+    },
+    "411": {
+      "file_version": "4.11.0.1",
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "configuration_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95"
+    },
+    "412": {
+      "file_version": "4.12.0.1",
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "configuration_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b"
+    },
+    "413": {
+      "file_version": "4.13.0.1",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "configuration_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d"
+    },
+    "48": {
+      "file_version": "4.8.0.1",
+      "executable_sha256": "06cca716b65f10a4fe3d2491b9ee1b20ff8e0f1db48be73255db35d0d6ea14da",
+      "configuration_sha256": "91fc1d1f705ecdf7b5ab558069cd6d6dd0135e6c1edc3e80cd1803d2b592a304"
+    }
+  },
+  "scope": "Headless registered node checks and direct save probes. SCL 4.8 counts only.",
+  "cases": [
+    {
+      "case": "Bolt_A_Explicit",
+      "group": "bolts",
+      "tree_sha256": "9d281ffdfffe187de61f688095cf96dcd63c35aa75169aa5234becc6e1f86528",
+      "files": 4,
+      "counts": {
+        "nodes": 1946,
+        "elements": 1341
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/Bolt_A_Explicit.zip",
+      "archive_sha256": "d1050f945a70ebe7623cf823a0502927e30ce8370a9adb1d35e602247a459674",
+      "main": "mainboltaexpl.k",
+      "warnings": [
+        "Input preflight: empty_include (no_file_card) at mainboltaexpl.k:68"
+      ],
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "Bolt_A_Implicit",
+      "group": "bolts",
+      "tree_sha256": "88efbf5730e044b0179944bc7046f5080bcefe4fd42ea14ae71a3b196c685315",
+      "files": 4,
+      "counts": {
+        "nodes": 1946,
+        "elements": 1341
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/Bolt_A_Implicit.zip",
+      "archive_sha256": "614e9d890f627d01159ea80fb48d564c6094267eb5b6b99a9b97aacd8cf081b0",
+      "main": "mainboltaimpl.k",
+      "warnings": [
+        "Input preflight: empty_include (no_file_card) at mainboltaimpl.k:68"
+      ],
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "Bolt_B_Explicit",
+      "group": "bolts",
+      "tree_sha256": "bd0f6f950faa84398b55014c38694082d1e52d0c13369d25355de8295a916d61",
+      "files": 4,
+      "counts": {
+        "nodes": 2126,
+        "elements": 1502
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/Bolt_B_Explicit.zip",
+      "archive_sha256": "859b902b6115fad80bc5139ea922f2817d6c6e39eef9b5dd299c14e36eae0015",
+      "main": "mainboltbexpl.k",
+      "warnings": [
+        "Input preflight: empty_include (no_file_card) at mainboltbexpl.k:68"
+      ],
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "Bolt_B_Implicit",
+      "group": "bolts",
+      "tree_sha256": "7a5d140b92e5c1ec2d6de21d88407da3aac4e3d2f8e3c4bb79a790bb1ed408b1",
+      "files": 4,
+      "counts": {
+        "nodes": 2126,
+        "elements": 1502
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/Bolt_B_Implicit.zip",
+      "archive_sha256": "48d388ee534c402179266df66aa186b182719547626562964ad6e12411e42e85",
+      "main": "mainboltbimpl.k",
+      "warnings": [
+        "Input preflight: empty_include (no_file_card) at mainboltbimpl.k:68"
+      ],
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "Bolt_C_Explicit",
+      "group": "bolts",
+      "tree_sha256": "897277621f86bf31a66fd0af5c66c3ac2c6cf5dc72110d6ad05ce2d1ba5b3be3",
+      "files": 4,
+      "counts": {
+        "nodes": 2467,
+        "elements": 1686
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/Bolt_C_Explicit.zip",
+      "archive_sha256": "ec59548db0df7d2dd0407f2b294949096101cd2bb441f6337991045a46aba745",
+      "main": "mainboltcexpl.k",
+      "warnings": [
+        "Input preflight: empty_include (no_file_card) at mainboltcexpl.k:68"
+      ],
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "Bolt_C_Implicit",
+      "group": "bolts",
+      "tree_sha256": "2ce50de44d880ab050656b000ba0064b60895921ef6b3454488118098cb72abb",
+      "files": 4,
+      "counts": {
+        "nodes": 2467,
+        "elements": 1686
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/Bolt_C_Implicit.zip",
+      "archive_sha256": "b2c3d363afd2357fcbdca2f1ca5c757e10aeec46d165ebcc4993b4731cdb15d1",
+      "main": "mainboltcimpl.k",
+      "warnings": [
+        "Input preflight: empty_include (no_file_card) at mainboltcimpl.k:68"
+      ],
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "Bolt_D_Explicit",
+      "group": "bolts",
+      "tree_sha256": "f26bba9940123b1cdad329c765fa9b0ec454c313306d941e2fa2337431629784",
+      "files": 4,
+      "counts": {
+        "nodes": 2631,
+        "elements": 1837
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/Bolt_D_Explicit.zip",
+      "archive_sha256": "13bd3c2356966fd042afed39648d2c0671533a9e5d44576bd1a9e1febc31285f",
+      "main": "mainboltdexpl.k",
+      "warnings": [
+        "Input preflight: empty_include (no_file_card) at mainboltdexpl.k:68"
+      ],
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "Bolt_D_Implicit",
+      "group": "bolts",
+      "tree_sha256": "9c7effb1c4a231a0b9d85a2ec2e6268b23fc4301821ac321f71c0bfb9df2cb54",
+      "files": 4,
+      "counts": {
+        "nodes": 2631,
+        "elements": 1837
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/Bolt_D_Implicit.zip",
+      "archive_sha256": "84177eb93e0071f88e91659a9114faae780a52ba010e24eb8a90d1199c5fc4a8",
+      "main": "mainboltdimpl.k",
+      "warnings": [
+        "Input preflight: empty_include (no_file_card) at mainboltdimpl.k:68"
+      ],
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "bolts001",
+      "group": "bolts",
+      "tree_sha256": "3b657de4f08ed57e28f4eee73ac716a32f39bbc43d4eafb9572a8b216293b557",
+      "files": 4,
+      "counts": {
+        "nodes": 15736,
+        "elements": 11480
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/2024/08/bolts001.zip",
+      "archive_sha256": "353b0104ac20e40a3f6feb6877b37ed56f0924cbad8b90654cef6e8fd7b1fc60",
+      "main": "bolts001/bolts001.key",
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "aerofsi2",
+      "group": "official",
+      "tree_sha256": "3f7af37e9681584e02b363137099b0438f036dbfbd6f248ccbe8fdc35f0dab96",
+      "files": 4,
+      "counts": {
+        "nodes": 1005,
+        "elements": 800
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/2023/02/ICFD_example_aerofsi2.zip",
+      "archive_sha256": "544a2f59790d7b8467f3f9c938cad94ff247a04ae73c8e8cc68ddd29cdb83e75",
+      "main": "i.k",
+      "page": "https://lsdyna.synopsys.com/aerofsi2/",
+      "shared_pid": {
+        "kind": "shared_structural_icfd_pid",
+        "owner": 1,
+        "target": 1,
+        "structural": [
+          {
+            "file": "struc.k",
+            "keyword": "*PART",
+            "keyword_line": 51,
+            "line": 55
+          }
+        ],
+        "icfd": [
+          {
+            "file": "i.k",
+            "keyword": "*ICFD_PART",
+            "keyword_line": 69,
+            "line": 71
+          }
+        ]
+      },
+      "save": {
+        "410": "blocked_shared_pid",
+        "411": "blocked_shared_pid",
+        "412": "blocked_shared_pid",
+        "413": "blocked_shared_pid"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "basicem",
+      "group": "official",
+      "tree_sha256": "eafe031012c2d6bc7b6e59167af1fde57906c12132334f39353abd26bee760da",
+      "files": 4,
+      "counts": {
+        "nodes": 2205,
+        "elements": 1920
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/EM_example_embasic.zip",
+      "archive_sha256": "d5cdad46a1f3d41083112cb64d45fe95cebd5c754ab9256534d682e2ce08445e",
+      "main": "i.k",
+      "page": "https://lsdyna.synopsys.com/basicem/",
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "basics-cylinder-flow-fsi",
+      "group": "official",
+      "tree_sha256": "9149eaeba625379ec22b782db438b580924eb172d32126a5b5643c5f391b66cc",
+      "files": 6,
+      "counts": {
+        "nodes": 133,
+        "elements": 116
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/2023/02/ICFD_example_fsi_cylinderflow.zip",
+      "archive_sha256": "e21aa9e735272f2e1db88f076e069406274636dfc4644323e3bf557937bbbc6d",
+      "main": "main_fsi.k",
+      "page": "https://lsdyna.synopsys.com/basics-cylinder-flow-fsi/",
+      "shared_pid": {
+        "kind": "shared_structural_icfd_pid",
+        "owner": 1,
+        "target": 1,
+        "structural": [
+          {
+            "file": "struc.k",
+            "keyword": "*PART",
+            "keyword_line": 65,
+            "line": 69
+          }
+        ],
+        "icfd": [
+          {
+            "file": "i.k",
+            "keyword": "*ICFD_PART",
+            "keyword_line": 125,
+            "line": 127
+          }
+        ]
+      },
+      "save": {
+        "410": "blocked_shared_pid",
+        "411": "blocked_shared_pid",
+        "412": "blocked_shared_pid",
+        "413": "blocked_shared_pid"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "dam5",
+      "group": "official",
+      "tree_sha256": "198da16bfb32a8fb29abc14527b60c96cced3048e36a66945719c53c584ff982",
+      "files": 4,
+      "counts": {
+        "nodes": 984,
+        "elements": 815
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/2023/02/ICFD_example_dam5.zip",
+      "archive_sha256": "6a9804aa0186623672a4b750d533852b2ba6d33ac6e4b0cf52ee85faf4ac9522",
+      "main": "i.k",
+      "page": "https://lsdyna.synopsys.com/dam5/",
+      "shared_pid": {
+        "kind": "shared_structural_icfd_pid",
+        "owner": 1,
+        "target": 1,
+        "structural": [
+          {
+            "file": "struc.k",
+            "keyword": "*PART",
+            "keyword_line": 47,
+            "line": 51
+          }
+        ],
+        "icfd": [
+          {
+            "file": "i.k",
+            "keyword": "*ICFD_PART",
+            "keyword_line": 76,
+            "line": 78
+          }
+        ]
+      },
+      "save": {
+        "410": "blocked_shared_pid",
+        "411": "blocked_shared_pid",
+        "412": "blocked_shared_pid",
+        "413": "blocked_shared_pid"
+      },
+      "scl48": "observed_with_diagnostics"
+    },
+    {
+      "case": "dam6",
+      "group": "official",
+      "tree_sha256": "fcd6e871b2defebdd89faaf473c3e0fd37c1034c0d8a5194ec2c14c5729c0f9a",
+      "files": 4,
+      "counts": {
+        "nodes": 972,
+        "elements": 880
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/2023/02/ICFD_example_dam6.zip",
+      "archive_sha256": "0ae2757c55f4b29466ce74ffef2047ad16389e57532e2757dc76bee301fe4175",
+      "main": "i.k",
+      "page": "https://lsdyna.synopsys.com/dam6/",
+      "shared_pid": {
+        "kind": "shared_structural_icfd_pid",
+        "owner": 1,
+        "target": 1,
+        "structural": [
+          {
+            "file": "struc.k",
+            "keyword": "*PART",
+            "keyword_line": 49,
+            "line": 53
+          }
+        ],
+        "icfd": [
+          {
+            "file": "i.k",
+            "keyword": "*ICFD_PART",
+            "keyword_line": 76,
+            "line": 78
+          }
+        ]
+      },
+      "save": {
+        "410": "blocked_shared_pid",
+        "411": "blocked_shared_pid",
+        "412": "blocked_shared_pid",
+        "413": "blocked_shared_pid"
+      },
+      "scl48": "observed_with_diagnostics"
+    },
+    {
+      "case": "slam3",
+      "group": "official",
+      "tree_sha256": "27245ba44cdb5287ac2036efc65a5c4c2ec8924a96ae40e7e2298cb9af43574b",
+      "files": 4,
+      "counts": {
+        "nodes": 1524,
+        "elements": 1416
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/2023/02/ICFD_example_slam3.zip",
+      "archive_sha256": "24ee379e19bd36114b6ef7e425f8f11afe51192af6d1637ffda7374afb237f66",
+      "main": "i.k",
+      "page": "https://lsdyna.synopsys.com/slam3/",
+      "shared_pid": {
+        "kind": "shared_structural_icfd_pid",
+        "owner": 1,
+        "target": 1,
+        "structural": [
+          {
+            "file": "struc.k",
+            "keyword": "*PART",
+            "keyword_line": 41,
+            "line": 45
+          }
+        ],
+        "icfd": [
+          {
+            "file": "i.k",
+            "keyword": "*ICFD_PART",
+            "keyword_line": 72,
+            "line": 74
+          }
+        ]
+      },
+      "save": {
+        "410": "blocked_shared_pid",
+        "411": "blocked_shared_pid",
+        "412": "blocked_shared_pid",
+        "413": "blocked_shared_pid"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "strong-fsi",
+      "group": "official",
+      "tree_sha256": "8932df762f232f4b442ac4cdd5d5efa9612dbdc8818b6a1fbe0cc3ec01a2c9d2",
+      "files": 6,
+      "counts": {
+        "nodes": 133,
+        "elements": 116
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/2023/02/ICFD_example_strongfsi.zip",
+      "archive_sha256": "7201c1117a78618e2874900b5829937e77e11a7daf028b11eb74283c4a0c975a",
+      "main": "i.k",
+      "page": "https://lsdyna.synopsys.com/strong-fsi/",
+      "shared_pid": {
+        "kind": "shared_structural_icfd_pid",
+        "owner": 1,
+        "target": 1,
+        "structural": [
+          {
+            "file": "struc.k",
+            "keyword": "*PART",
+            "keyword_line": 52,
+            "line": 56
+          }
+        ],
+        "icfd": [
+          {
+            "file": "i.k",
+            "keyword": "*ICFD_PART",
+            "keyword_line": 68,
+            "line": 70
+          }
+        ]
+      },
+      "save": {
+        "410": "blocked_shared_pid",
+        "411": "blocked_shared_pid",
+        "412": "blocked_shared_pid",
+        "413": "blocked_shared_pid"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "team4-d78",
+      "group": "official",
+      "tree_sha256": "6ec2bb23528b1fc5c24256cb014ef8bbf986f5023f826b62825aa42201c549e8",
+      "files": 3,
+      "counts": {
+        "nodes": 1568,
+        "elements": 1152
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/EM_example_TEAM4.zip",
+      "archive_sha256": "2f848506c83410471f012a66240a56567b3f0231ae6051e6e1a1441bf9b685b2",
+      "main": "i.k",
+      "page": "https://lsdyna.synopsys.com/team4-d78/",
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "extra-keyword-007",
+      "group": "registered",
+      "tree_sha256": "bf26cd39b0192a987173340b5c5740051acace9c37f21da63b67713280daf7da",
+      "files": 2,
+      "counts": {
+        "nodes": 6721,
+        "elements": 5000
+      },
+      "corpus": "keyword.MattiaMontanari__ai-material-model",
+      "main": "src/D2_MAT18/03_TestNetwork/02_Cantilever/UMAT/cantilever.key",
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      }
+    },
+    {
+      "case": "extra-keyword-014",
+      "group": "registered",
+      "tree_sha256": "be3b4d75db98ae6cd9db6afb2a0cbc60babfe7e08d7a61c683e76d865db8f117",
+      "files": 2,
+      "counts": {
+        "nodes": 1968,
+        "elements": 1968
+      },
+      "corpus": "keyword.LLK-LL__K-agent",
+      "main": "skills/lsdyna-kfile/templates/crash/crash.k",
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      }
+    },
+    {
+      "case": "extra-keyword-041",
+      "group": "registered",
+      "tree_sha256": "cc02f87b9d9b8cc3ee9f4a1a4ca522ab502954ddcc45a4dff0d364b02ab700f0",
+      "files": 2,
+      "counts": {
+        "nodes": 1578,
+        "elements": 1534
+      },
+      "corpus": "keyword.dbrizard__GSA-car-crash",
+      "main": "lsopt_car6/main_v211.k",
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      }
+    },
+    {
+      "case": "extra-keyword-056",
+      "group": "registered",
+      "tree_sha256": "f222f1b84dfcec76d7feeacfd13787bb315686950554bdda34182e7c95331c27",
+      "files": 5,
+      "counts": {
+        "nodes": 2937,
+        "elements": 2720
+      },
+      "corpus": "keyword.LLK-LL__K-agent",
+      "main": "skills/lsdyna-kfile/templates/forming/forming.k",
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      }
+    },
+    {
+      "case": "extra-keyword-062",
+      "group": "registered",
+      "tree_sha256": "757a6ed10b1ef83d05bbae8cd4f543f2ad079b3241959ba842a44a1511300e74",
+      "files": 3,
+      "counts": {
+        "nodes": 45837,
+        "elements": 40000
+      },
+      "corpus": "keyword.DataAnalyticsEngineering__UMAT_2scale_LSDYNA",
+      "main": "repo_files/examples_extra/thermal_cycles/v02_stable_bead_depth/input_file.k",
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      }
+    },
+    {
+      "case": "extra-keyword-079",
+      "group": "registered",
+      "tree_sha256": "34417fe48d501c4cb9b1914e96dec515d64762abd475eaaf2b05ff7b8483029a",
+      "files": 5,
+      "counts": {
+        "nodes": 7089,
+        "elements": 4662
+      },
+      "corpus": "keyword.Ice-Citron__Project-Railgun",
+      "main": "simulations/development/fp16-coordinate-variants/Normals fixed/i.k",
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      }
+    },
+    {
+      "case": "extra-keyword-083",
+      "group": "registered",
+      "tree_sha256": "588461ad88cca102f1f46a5760097e34bc7aceed0682b0b0e3f82aebf7f6b76b",
+      "files": 3,
+      "counts": {
+        "nodes": 1036,
+        "elements": 932
+      },
+      "corpus": "keyword.LLK-LL__K-agent",
+      "main": "skills/lsdyna-kfile/templates/drop/drop.k",
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      }
+    },
+    {
+      "case": "contact-eroding-ii",
+      "group": "structural",
+      "tree_sha256": "dc44439a36f44058c4189338d2a0f1af46edad98168f5dfc316f4dc19d3a6a1b",
+      "files": 1,
+      "counts": {
+        "nodes": 7668,
+        "elements": 5664
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/dynaexamples/proj-errod.k.zip",
+      "archive_sha256": "8d7aa826db7b70ac48e8f3fb2595a127d28879b8f4bf2b3044ac14be210457ed",
+      "main": "proj-errod.k",
+      "page": "https://lsdyna.synopsys.com/contact-eroding-ii/",
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "crashbox",
+      "group": "structural",
+      "tree_sha256": "19b86064a2f7aacccb9c9eb8a4b60248b90c0a6bd022dbab0a36cbfbf1195967",
+      "files": 1,
+      "counts": {
+        "nodes": 1925,
+        "elements": 1868
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/dynaexamples/tube.k.zip",
+      "archive_sha256": "da308eb07d93cfa8cb91791d15d893389e8895a53df752c505e53eb2b4845eb6",
+      "main": "tube.k",
+      "page": "https://lsdyna.synopsys.com/crashbox/",
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "metal-forming-iii",
+      "group": "structural",
+      "tree_sha256": "79bfceb904c5efbc2ee09cea593398eb55b56d1f3f4d7489c4508b4c3b46b97d",
+      "files": 1,
+      "counts": {
+        "nodes": 1599,
+        "elements": 1452
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/hemi.draw.k.zip",
+      "archive_sha256": "fc8dd544f8344ada04bc8b5555d4e027075680df27fad73c299ead5c342f0191",
+      "main": "hemi.draw.k",
+      "page": "https://lsdyna.synopsys.com/metal-forming-iii/",
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "pendulum",
+      "group": "structural",
+      "tree_sha256": "745339194b9de6e4d81be4adbb5fec1d3d8dc5f55f04a0d3f3b0bb07552e15f6",
+      "files": 1,
+      "counts": {
+        "nodes": 784,
+        "elements": 776
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/dynaexamples/pendulum.k.zip",
+      "archive_sha256": "4bdd7887711583bf51438a32cfc5776c6ab2c79b55ba207deb5d9e4af175da22",
+      "main": "pendulum.k",
+      "page": "https://lsdyna.synopsys.com/pendulum/",
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "pendulum-i",
+      "group": "structural",
+      "tree_sha256": "f29a2e2bbe0d5da1af35df2a62c25029bbe2cefa843d11fbe7eba914641f6349",
+      "files": 1,
+      "counts": {
+        "nodes": 20,
+        "elements": 10
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/dynaexamples/pend.imp.k.zip",
+      "archive_sha256": "16ceb5290d6460da39712a2190667cc7fcb3135bcb9d23261d44b19a9c0f8893",
+      "main": "pend.imp.k",
+      "page": "https://lsdyna.synopsys.com/pendulum-i/",
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      },
+      "scl48": "observed"
+    },
+    {
+      "case": "timestep",
+      "group": "structural",
+      "tree_sha256": "5e295c0eb0ef36c61b7a7745323d7563a907b1b6de515b9ae6e4849d45e57547",
+      "files": 1,
+      "counts": {
+        "nodes": 5755,
+        "elements": 4916
+      },
+      "url": "https://lsdyna.synopsys.com/wp-content/uploads/dynaexamples/control_timestep.billet-forge.k.zip",
+      "archive_sha256": "2c18ac923da1c12e9c3686a39590486000e46095f89c03dda2c879c512c723d0",
+      "main": "control_timestep.billet-forge.k",
+      "page": "https://lsdyna.synopsys.com/timestep/",
+      "save": {
+        "410": "passed",
+        "411": "passed",
+        "412": "passed",
+        "413": "passed"
+      },
+      "scl48": "observed"
+    }
+  ]
+}

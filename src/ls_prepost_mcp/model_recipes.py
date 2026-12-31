@@ -16,7 +16,8 @@ from pathlib import Path
 from .core.contracts import JobResult
 from .core.validation import unit_label
 from .domain.model import access, controls
-from .domain.model.materials import EOS, MATERIALS, SECTIONS
+from .domain.model.materials import EOS, HOURGLASS, MATERIALS, PART_REFS, SECTIONS
+from .domain.model.operations import PROPERTY_OPS
 from .jobs import atomic_json
 
 PACKAGE = Path(__file__).resolve().parent
@@ -24,6 +25,21 @@ MANIFEST_RELATIVE = "src/ls_prepost_mcp/data/model_recipes.json"
 REFERENCE = re.compile(r"model:[a-z][a-z0-9_-]{0,79}")
 VERSIONED_REFERENCE = re.compile(r"(model:[a-z][a-z0-9_-]{0,79})(?:@([a-f0-9]{64}))?")
 MAX_BYTES = 1024 * 1024
+
+# Include the edit and persistence code used after validating a discovered recipe.
+# Read all files from the selected package, including when indexing a separate checkout.
+PIN_SOURCES = {
+    "provider": "model_recipes.py",
+    "field_contract": "domain/model/materials.py",
+    "control_field_contract": "domain/model/controls.py",
+    "parameter_validation": "automation/recipes.py",
+    "unit_validation": "core/validation.py",
+    "model_target_tools": "model_target_tools.py",
+    **{name: f"domain/model/{name}.py" for name in (
+        "_identity", "access", "blocks", "cards", "deck", "fields", "includes", "keyword_docs", "layouts",
+        "operations", "parameters", "persist", "preflight", "references", "schema", "scope", "text", "tree",
+    )},
+}
 FAMILIES = {"material": MATERIALS, "eos": EOS, "section": SECTIONS}
 CONTROL_CONTRACTS = {**controls.RECIPES, "ascii": (None, ("dt",), ("binary",))}
 CONTROL_REQUIRED = ("termination", "d3plot", "ascii", "hourglass")
@@ -32,6 +48,106 @@ ID_FIELDS = {"material": "mid", "eos": "eosid", "section": "secid"}
 JSON_TYPES = {"int": "integer", "float": "number", "str": "string"}
 SCOPE = "Host keyword AST creation/reference checks only; no unit conversion, native Part Data readback or physical calibration verification"
 CONTROL_SCOPE = "Host keyword control/output edits and reference checks only; no unit conversion, native reopen or physical response verification"
+
+
+def _property_field_error(edit: dict) -> str | None:
+    """Check the public edit envelope before the deck engine selects fields to pass on."""
+    op = edit.get("op")
+    if not isinstance(op, str) or not op.strip():
+        return "Each edit needs a non-empty string op"
+    if op in ("set_part", "add_part"):
+        allowed = {"op", "pid", *PART_REFS}
+        if op == "add_part":
+            allowed.update(("file", "title"))
+    elif op == "set_control":
+        allowed = {"op", "units", "params", "recipe"}
+    elif op in PROPERTY_OPS:
+        family = PROPERTY_OPS[op]
+        allowed = {"op", "units", "params", "title", "file"}
+        if family == "hourglass":
+            allowed.add("hgid")
+        else:
+            allowed.update(("recipe", ID_FIELDS[family]))
+    else:
+        return None
+
+    extra = edit.keys() - allowed
+    if extra:
+        return f"Unknown {op} fields {sorted(map(str, extra))}. Allowed fields: {sorted(allowed)}"
+    if op not in PROPERTY_OPS and op != "set_control":
+        return None
+    params = edit.get("params", {})
+    if not isinstance(params, dict):
+        return f"{op} params must be an object"
+    family = "control" if op == "set_control" else PROPERTY_OPS[op]
+    recipe = edit.get("recipe")
+    if family == "control":
+        if not isinstance(recipe, str) or recipe not in CONTROL_CONTRACTS:
+            return f"Unknown set_control recipe {recipe!r}"
+        if "units" in edit:
+            try:
+                unit_label(edit["units"])
+            except ValueError as error:
+                return str(error)
+        _, required, optional = _contract(family, recipe)
+    elif family == "hourglass":
+        _, required, optional = HOURGLASS
+    else:
+        if not isinstance(recipe, str) or recipe not in FAMILIES[family]:
+            return f"Unknown {op} recipe {recipe!r}"
+        _, required, optional = _contract(family, recipe)
+
+    names = set()
+    fields = set(required + optional)
+    if family == "control" and recipe == "ascii":
+        fields.add("names")
+    if family == "section" and recipe == "shell":
+        fields.add("thickness")
+    for key in params:
+        if not isinstance(key, str) or key.lower() not in fields:
+            return f"Unknown {op} parameter {key!r}. Allowed parameters: {sorted(fields)}"
+        name = key.lower()
+        if name in names:
+            return f"Duplicate {op} parameter {name!r}"
+        names.add(name)
+    if family == "control" and recipe == "ascii":
+        return _ascii_field_error({key.lower(): value for key, value in params.items()})
+    if "thickness" in names and names.intersection(("t1", "t2", "t3", "t4")):
+        return "Shell thickness sets t1 through t4. Supply thickness or individual fields."
+    return None
+
+
+def _ascii_field_error(params: dict) -> str | None:
+    names = params.get("names")
+    if not isinstance(names, (list, tuple)) or not names or not all(isinstance(n, str) for n in names):
+        return "ascii needs a non-empty list of database names"
+    if len({n.lower() for n in names}) != len(names):
+        return "Duplicate ASCII database names"
+    dt = params.get("dt")
+    try:
+        interval = float(dt)
+    except (TypeError, ValueError, OverflowError):
+        return "ascii needs a finite dt"
+    if isinstance(dt, bool) or not math.isfinite(interval):
+        return "ascii needs a finite dt"
+    if "binary" in params:
+        value = params["binary"]
+        try:
+            binary = int(value)
+        except (TypeError, ValueError, OverflowError):
+            return "ascii binary must be an integer"
+        if isinstance(value, bool) or (not isinstance(value, str) and binary != value):
+            return "ascii binary must be an integer"
+    return None
+
+
+def invalid_property_edit(edits: list[dict]) -> dict | None:
+    """Reject ignored fields before applying any edit, including earlier edits in this batch."""
+    for index, edit in enumerate(edits):
+        error = _property_field_error(edit)
+        if error:
+            return dict(status="failed", failed_edit=index, error=error, applied_before_failure=0, written=False)
+    return None
 
 
 def _contract(family, name):
@@ -51,10 +167,12 @@ def _sha(raw):
 
 
 def _source(path, locator):
+    before = path.stat()
     with path.open("rb") as stream:
         raw = stream.read(MAX_BYTES + 1)
-    if len(raw) > MAX_BYTES:
-        raise ValueError("Model recipe provider source exceeds 1 MiB")
+    after = path.stat()
+    if len(raw) > MAX_BYTES or (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
+        raise ValueError("Model recipe provider source exceeds 1 MiB or changed while being read")
     return dict(locator=locator, sha256=_sha(raw), sha256_lf=_sha(raw.replace(b"\r\n", b"\n")), bytes=len(raw))
 
 
@@ -121,12 +239,11 @@ def load_registry(repository=None):
             raise ValueError("Host model recipe task differs from its family")
         found[ident] = copy.deepcopy(row)
     identity = dict(definition=dict(locator="repo://" + MANIFEST_RELATIVE, sha256=_sha(raw),
-                                    sha256_lf=_sha(raw.replace(b"\r\n", b"\n")), bytes=len(raw)),
-                    provider=_source(Path(__file__), "repo://src/ls_prepost_mcp/model_recipes.py"),
-                    field_contract=_source(PACKAGE / "domain/model/materials.py", "repo://src/ls_prepost_mcp/domain/model/materials.py"),
-                    control_field_contract=_source(PACKAGE / "domain/model/controls.py", "repo://src/ls_prepost_mcp/domain/model/controls.py"),
-                    parameter_validation=_source(PACKAGE / "automation/recipes.py", "repo://src/ls_prepost_mcp/automation/recipes.py"),
-                    unit_validation=_source(PACKAGE / "core/validation.py", "repo://src/ls_prepost_mcp/core/validation.py"))
+                                    sha256_lf=_sha(raw.replace(b"\r\n", b"\n")), bytes=len(raw)))
+    for role, relative in PIN_SOURCES.items():
+        source = package / relative
+        guard(source)
+        identity[role] = _source(source, "repo://src/ls_prepost_mcp/" + relative)
     return found, types, payload["provider_metadata"], identity
 
 
@@ -155,6 +272,8 @@ def _field_schema(types, family, name):
                                    items=dict(type="string", enum=list(controls.ASCII)))
         result["required"] = ["names", *required]
     if family == "material" and name == "piecewise_linear_plasticity":
+        for field in ("lcss", "lcsr"):
+            properties[field]["minimum"] = 1
         result["description"] = "The existing keyword engine also requires SIGY or an existing LCSS curve; final reference/semantic checks remain in that engine."
     elif family == "eos" and name == "linear_polynomial":
         result["description"] = "The existing keyword engine requires at least one non-zero C0..C6; no coefficient is supplied by this registry."
@@ -208,17 +327,46 @@ def describe(row, types, provider, identity):
                     else "P03 host AST tests; no native Part Data readback"))))
 
 
-def candidates(wanted, task_id, channel):
+def _search_parts(row):
+    parts = [row["id"], row["name"], row["description"], *row["tags"]]
+    if row.get("keyword"):
+        parts.append(row["keyword"])
+    components = row.get("components")
+    if isinstance(components, dict):
+        for key, value in components.items():
+            parts.extend((key, value))
+    elif isinstance(components, list):
+        parts.extend(components)
+    optional = row.get("optional_components")
+    if isinstance(optional, list):
+        parts.extend(optional)
+    return parts
+
+
+def candidates(wanted, task_id, channel, *, exact_query=None):
     if task_id and task_id not in ("P03", "P10") or channel and channel != "keyword":
         return []
+    rows, types, provider, identity = load_registry()
+    if exact_query is not None:
+        normalized = exact_query.strip().casefold()
+        match = VERSIONED_REFERENCE.fullmatch(normalized)
+        if match is None:
+            return []
+        ident, digest = match.groups()
+        row = rows.get(ident)
+        if row is None or (task_id and task_id != _task(row)):
+            return []
+        described = describe(row, types, provider, identity)
+        if digest is not None and described["reference"] != normalized:
+            return []
+        return [(len(wanted) + 1, described)]
     from .knowledge_index import terms
 
-    rows, types, provider, identity = load_registry()
     hits = []
     for row in rows.values():
         if task_id and task_id != _task(row):
             continue
-        score = len(wanted & set(terms(" ".join((row["id"], row["name"], row["description"], *row["tags"])))))
+        score = len(wanted & set(terms(" ".join(_search_parts(row)))))
         if not wanted or score:
             hits.append((score, describe(row, types, provider, identity)))
     return hits

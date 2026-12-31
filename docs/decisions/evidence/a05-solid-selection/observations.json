@@ -1,0 +1,1477 @@
+{
+  "cases": {
+    "bolt-core": {
+      "bundle_sha256": "3da52c9af14db6a65f27afd093d8d98206063e7c602feb99fb8503fe0321e054",
+      "count": 784,
+      "entity": 10,
+      "macro": "check_core",
+      "parameters": {
+        "Core": 10
+      },
+      "query_sha256": "4d6b194f41ebea75841cc665d797e5d2ce6c2faa00db9c1c133bf3c3761ed2dc",
+      "replay_sha256": "27d26d097d9043f3f4a44524595123847784f0ecd15461b2b7b75d09edebcfb5",
+      "selected_ids_sha256": "3ec3e50bdca3ab0e73cd3b4dbf920fce24a1dea7fa1fa9706121e6ac638e7ce1",
+      "topology_sha256": "febc1d37ac9ba42d962a9fbe07d9b66f6d07f84094375d6b8bcf6fd7825535af"
+    },
+    "bolt-solid": {
+      "bundle_sha256": "1479ece398f799ee6ac7e1662c8c014ffc02efef0a660cf7f6e3e60274e6abfd",
+      "count": 1,
+      "entity": 100000,
+      "macro": "check_solid",
+      "parameters": {
+        "Cell": 100000
+      },
+      "query_sha256": "af9dfb73ce9f968bcc68e0fec503aa74e3f335579948493b72e10351bfda434b",
+      "replay_sha256": "3a288b2025af21909575f9d1e3ecd267947ab7c1097e8130971ae3030ef27ca0",
+      "selected_ids_sha256": "413c1cc762479389a830e43c4260ea29088e037f9ade9cbd7d7806a93235fb89",
+      "topology_sha256": "011561e8c8db5c32845e3388d243480a59a9548c02d180027eae7d9b36657f90"
+    },
+    "demo-core": {
+      "bundle_sha256": "87ca045c69afbddb7fdaa9ef120d055a32fcdc1107cbdd44b3e06fe7d4deffb7",
+      "count": 2,
+      "entity": 10,
+      "macro": "check_core",
+      "parameters": {
+        "Core": 10
+      },
+      "query_sha256": "15bca4a2cd1d93f69e39be72f939da1582ace7f735a863d8df898065501f5646",
+      "replay_sha256": "27d26d097d9043f3f4a44524595123847784f0ecd15461b2b7b75d09edebcfb5",
+      "selected_ids_sha256": "b56069b3e7fa40df2ad8a93c1b35ed26c147e87f990e2bb72dd93be6c8262e09",
+      "topology_sha256": "db50b1bc2a76ce900e87679999d1d39636842cfbfec8014795f45e0cdc0525b7"
+    },
+    "demo-solid": {
+      "bundle_sha256": "f8e54dcf646fc9a21873d01985eee3d8f4a144d83ce673f68d437dbc627d48fe",
+      "count": 1,
+      "entity": 106,
+      "macro": "check_solid",
+      "parameters": {
+        "Cell": 106
+      },
+      "query_sha256": "7da96b058396a55204507ce2f7df4f93cc9da54f99a804cc716e5e723ac4966b",
+      "replay_sha256": "19d4eaac8e77a77c5d85ad4afb58148580c4dc749c7c65723fdb48bf7b31f4b2",
+      "selected_ids_sha256": "0d9662163bebee71b60d9833aed9040d96d57dd003e57dc9e2e4a3ebf7912ba5",
+      "topology_sha256": "50fd9945d80b1da078ca94689df795fa189633e95d297cade83c3dcfcb3dcd88"
+    }
+  },
+  "files": 1056,
+  "formal_acceptance": false,
+  "head": "fa95be45cdcd25868549bc2e7f4ec1ce3fc82162",
+  "interactive": false,
+  "jobs": 92,
+  "models": {
+    "bolt": {
+      "by_pid": {
+        "beam": {
+          "100": 1,
+          "101": 1,
+          "310": 68
+        },
+        "shell": {
+          "110": 46,
+          "120": 46,
+          "20": 556
+        },
+        "solid": {
+          "10": 784
+        }
+      },
+      "coordinates_checked": 6378,
+      "counts": {
+        "beam": 70,
+        "shell": 648,
+        "solid": 784
+      },
+      "family_sha256": {
+        "beam": "12ae3cd68db3ae0cd5a88fc7f16d63d14fe7fe6f8cd64247f8521ad4613dd316",
+        "shell": "650aca273a2e95160a5e4eae327c4ed5ef2ef45a622a3b12b2bd27387358cdc5",
+        "solid": "febc1d37ac9ba42d962a9fbe07d9b66f6d07f84094375d6b8bcf6fd7825535af"
+      },
+      "max_abs_error": 0,
+      "model_sha256": "1af21b95d9ed727563111a36db9a983206fe22b31b7957c6e751fb415cd055f8",
+      "nodes": 2126,
+      "nodes_sha256": "eb2c84c667b285266bb56a59f0dac89d1181094fa96f52f12969fafa3c6501ac",
+      "parts": 7,
+      "parts_sha256": "41de6148232c0de3fd6f1311be8ad6c80f82774132fce5d0c3e8af35d3d4b121",
+      "singleton_sets": {
+        "8701": [
+          200004
+        ],
+        "8702": [
+          200000
+        ],
+        "8703": [
+          100000
+        ],
+        "8704": [
+          20
+        ]
+      },
+      "total_elements": 1502
+    },
+    "demo": {
+      "by_pid": {
+        "beam": {},
+        "shell": {
+          "20": 1
+        },
+        "solid": {
+          "10": 2,
+          "15": 1
+        }
+      },
+      "coordinates_checked": 48,
+      "counts": {
+        "beam": 0,
+        "shell": 1,
+        "solid": 3
+      },
+      "family_sha256": {
+        "beam": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "shell": "9432fc9f5c13d7df13d6e3a09c4b5ae1057224693b7da9182d94d2429d12011f",
+        "solid": "2dc4e2726f8d64dcae950ead707db6750af7276edd14015517b15e1018ac84ee"
+      },
+      "max_abs_error": 0,
+      "model_sha256": "f827b16da220f9be7220dc3d9cc6b68902b757fd1ab2bb81474baf6110fedbd5",
+      "nodes": 16,
+      "nodes_sha256": "5ce1cde966fe2627139defd7c8aaaa8aa999356893259db4262e03417cafd559",
+      "parts": 3,
+      "parts_sha256": "0c52003409384162e60ea1d77852ae849c9f1f1da6d33aa6a37eaf14ab6655de",
+      "singleton_sets": {
+        "8703": [
+          106
+        ]
+      },
+      "total_elements": 4
+    }
+  },
+  "native": 20,
+  "native_panel": false,
+  "plan_sha256": {
+    "continuation": "1dcb0bdbd51d87aba51058c1e600584d61206a18cfab4262ccb11f4331e866a1",
+    "original": "f93f74f8da6774cf0071d21ebf591254031313b10284967086edba438992ba68"
+  },
+  "previews": 4,
+  "profiles": {
+    "410": {
+      "binary": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "conflict": true,
+      "file_version": "4.10.0.1",
+      "fixed_file_version": "4.9.0.1"
+    },
+    "411": {
+      "binary": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "conflict": true,
+      "file_version": "4.11.0.1",
+      "fixed_file_version": "4.9.0.1"
+    },
+    "412": {
+      "binary": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "conflict": false,
+      "file_version": "4.12.0.1",
+      "fixed_file_version": "4.12.0.1"
+    },
+    "413": {
+      "binary": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "conflict": false,
+      "file_version": "4.13.0.1",
+      "fixed_file_version": "4.13.0.1"
+    },
+    "414": {
+      "binary": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "conflict": false,
+      "file_version": "4.14.0.1",
+      "fixed_file_version": "4.14.0.1"
+    }
+  },
+  "runs": [
+    {
+      "artifacts": 4,
+      "case": "bolt-solid",
+      "files": 19,
+      "inventory_sha256": "dc8cde4db8f40a26b8be32ce30535dd0224227a667aa1a24eed359f46779889a",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "28be5a05d647436fb5acf850d77fa5e1",
+          "sha256": "ca2c63190b115e750d4b2075d5e8b71f1557a2d95511c26c6158d9f672a727aa",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "858517c583514c1c8ec3480417090504",
+          "sha256": "da38ed789dca4aea72f05548dd018237d6b6ede91b1801d4c015d47709b252bb",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "b2a7dd2d5162493085a94d70e021376c",
+          "sha256": "7e8494a2518c485a12cc12f014b08585a99d73a96c7a18ee8715fd8572ddedc9",
+          "status": "prepared"
+        }
+      ],
+      "phase": "original",
+      "profile": "full",
+      "receipt_sha256": "2ead200eaf0f0f455fed642752993c2ce07628121643005ed4ed9accbec0a174",
+      "request_sha256": "bb44424aa9c371f667877fd7eccee1273cd10674cd59187fc38c53fedb6a1797",
+      "status": "prepared",
+      "summary_sha256": "a0f24b9bbfcbf5f809282f0eb6c8784a55c8b221d142729fad04158a64518b1d",
+      "version": "413"
+    },
+    {
+      "artifacts": 4,
+      "case": "bolt-core",
+      "files": 19,
+      "inventory_sha256": "9a65c39c468a7aa955b04d823123d9eae424ca09f994cfb5036eb8c0201fb8bd",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "7ba805cadfa045c2a7300f2312705a86",
+          "sha256": "b199b4b1bec04e8649fc231eb2ac0fca80ec05c179d49cf257d7a4ec2e780d80",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "6fd95510624842b2ae5f2da36ce8e6d9",
+          "sha256": "b5e1efdfcbed8cfb13a3efbbb22c1c56bfcf528e9df4de8e11b46ec6ad60244e",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "5120a9eb5ec648ad85d3315345ba1f76",
+          "sha256": "125dd876c85f900541b864580261708b249fec9b056fc905af5f33b5668c0a89",
+          "status": "prepared"
+        }
+      ],
+      "phase": "original",
+      "profile": "compact",
+      "receipt_sha256": "e1b0ccb8abb180a867e72a5e0a1f7ca310d93f63a10db92f13f1f25b875572ef",
+      "request_sha256": "95fd6bdca564b458b73653fb979e26e39dbcc41a2995ecd2c9d939039b49b57e",
+      "status": "prepared",
+      "summary_sha256": "0b07ab490536f6fa38687ce603ed95a6de661a99b91d63f1744f5829861131a1",
+      "version": "413"
+    },
+    {
+      "artifacts": 6,
+      "case": "bolt-solid",
+      "files": 49,
+      "inventory_sha256": "0b08817e845545ad073982845f7d135bf7adcfe4007df72b2ad1d5451285c85f",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "fbdad99bc3764a5f877901730ff5bd64",
+          "sha256": "804638c8baf207639595d79544586c988128007135d649c096fba8e58214030c",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "e5fc069880964ab3b5498245e8b61ea3",
+          "sha256": "ecf6d13d0cd0fc43e9825ca11d310bb6c7d9f176a7d7c5bf9f09d6a2ba0c644e",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "7ca58a6c5aa042419902c9a9306b836d",
+          "sha256": "019baa9badb41d590e36e830822651ab584a858618d8f4a6227f18b4f807bc2b",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "47e48a41d2e2433f851145427d574405",
+          "sha256": "852b5d136ffbfff97fbd3422377d516bfafa96e73bc9eac24f51f15633d89988",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "5f31955e4254e6aeb23a081be7877bf36376e1b370c1953bc10a0fe33656b9fc",
+        "engine": "unverified",
+        "export_sha256": "e1f6947106ea868e9e86483c522d6e843758960f4dd0bed2457bbb4e12c8abcb",
+        "finish": "2026-12-30T02:06:36.875352+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 2,
+        "message_sha256": "d55db6139825b58b7549b86a520f8b0f45ae7afb6f5812b28e455fd29b13f252",
+        "normalized_export_sha256": "32fe50f2e54cc6e5a8bc2c121fddba61549104cf5c37389bac3a02d24300ad00",
+        "process_id": 9652,
+        "readback_order_sha256": "413c1cc762479389a830e43c4260ea29088e037f9ade9cbd7d7806a93235fb89",
+        "ready_sha256": "809c33349d30dce67aacd18865cdcc4d402ac03e2e05319f881f9909f064c9c9",
+        "returncode": 0,
+        "selection_sha256": "610bb1f5ec23a876b21530d01ccf7ce4dbc8d0e7720734fdbcd715482217eb5f",
+        "start": "2026-12-30T02:06:34.544888+00:00",
+        "trace_sha256": "4351666b43acf26a0e816438148d30a4500c83a4b8277c1bdd31da60c6f96763",
+        "visibility_sha256": "bdb56abcafc0c0a18a8bfc1093f9e3b303361c174840bc97e779bdbffd01b26c"
+      },
+      "phase": "original",
+      "profile": "full",
+      "receipt_sha256": "e2abd75a41a972cc38a4bb16197fd6a409dfcb3195d3d5b4097926ca5cf5f2dd",
+      "request_sha256": "edc297178b55723cd25d9519755644ffc5ff1d945cf7880f7683c2a3ebae5b91",
+      "status": "succeeded",
+      "summary_sha256": "f64116e00d06edd2c47931182416c1588d81c754352aaf88840d84387bf8dfc3",
+      "version": "413"
+    },
+    {
+      "artifacts": 6,
+      "case": "bolt-core",
+      "files": 49,
+      "inventory_sha256": "01df3b7a3d2196165b920719440368ef702539b2feae5a43c9c679d335666403",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "d433727a19494f5eb361f6fd0768adaa",
+          "sha256": "721cfae78b5e6231a3a7c3e88ca472ac86877d12d263f80bc45a739395e069aa",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "a1b09274370e4bda8abb8ef300d270ab",
+          "sha256": "efb8524d5e80bc9a03e6f121b65f9fe8c527dde85042924ac522137c3070cc93",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "68d993e085474f53a2e765aa4dc89a3c",
+          "sha256": "ad4199f383aeaf0c54e29775af54761cdc4cd6c61c1d0df0f88c19f6050257d8",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "c471ddb2324f4bd7b434e464b37e1914",
+          "sha256": "745b107a3efdc1241554c3355bea037c9decacc372ad98a7ddfee2e7dd710075",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "5f31955e4254e6aeb23a081be7877bf36376e1b370c1953bc10a0fe33656b9fc",
+        "engine": "unverified",
+        "export_sha256": "718e288024ed18bd1b381da56e26545ed5f60fb3ac743a8c716ca033722bfe9c",
+        "finish": "2026-12-30T02:07:00.671348+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 2,
+        "message_sha256": "1fad4bd6c9249b26b4daecb155e63b8bb17de5848860ae55a09db3d4ff59ceb2",
+        "normalized_export_sha256": "32fe50f2e54cc6e5a8bc2c121fddba61549104cf5c37389bac3a02d24300ad00",
+        "process_id": 15564,
+        "readback_order_sha256": "3ec3e50bdca3ab0e73cd3b4dbf920fce24a1dea7fa1fa9706121e6ac638e7ce1",
+        "ready_sha256": "809c33349d30dce67aacd18865cdcc4d402ac03e2e05319f881f9909f064c9c9",
+        "returncode": 0,
+        "selection_sha256": "845dca57a986834a6b49eaecf3c8161458bb8af67a02b2bf535a0323b7a19567",
+        "start": "2026-12-30T02:06:58.672254+00:00",
+        "trace_sha256": "54fcf2d39d0cdd5e9d49aa0f8399614a4ca54a262be090e3a69129404217fd19",
+        "visibility_sha256": "bdb56abcafc0c0a18a8bfc1093f9e3b303361c174840bc97e779bdbffd01b26c"
+      },
+      "phase": "original",
+      "profile": "compact",
+      "receipt_sha256": "ee146ffeef125ca1c797573fc66ea425f98eb563e5fdc01d1a1a54277af50798",
+      "request_sha256": "e83c83af2e23f47d1822f2d6a16747b2d77a5221f5069ae7f0aa46ce23c2c0b8",
+      "status": "succeeded",
+      "summary_sha256": "4b935dcb07838c6cb87732f785aca0dbbc60bafc6670a7c135562e5ee4d6eb23",
+      "version": "413"
+    },
+    {
+      "artifacts": 6,
+      "case": "bolt-core",
+      "files": 49,
+      "inventory_sha256": "be4ff7d8283f8e88acc2e72350cad138685af6324b638183762ee8d372e19c15",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "8d62feaf6ce3461ba8bf627d47135795",
+          "sha256": "3d8672ad56f3a52779e3ec690fa0946513a4758f2c28ffd9d05a8c8fc9e48be9",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "d8d7993f06ba4c40946e2a86d28cfe58",
+          "sha256": "097589e72c0442373084e69da9186cdf226f455e26d5c403d2d111f422323c43",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "4937254a117a48108cb6e8149701f669",
+          "sha256": "b6bfec36bde15c5abdc82ac1e31ecb2a8f36a944b7d48ea95d638d80beeda545",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "1751df094ab64c849d8661f50795006c",
+          "sha256": "cd9392a22e1c42f629498348c604b3b5d0778e5a0c874cdf8638b41409bca827",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "5f31955e4254e6aeb23a081be7877bf36376e1b370c1953bc10a0fe33656b9fc",
+        "engine": "unverified",
+        "export_sha256": "4aa434969805b59aa24b820fb4975011c00491eb62aeeed6998b1ba171ef8c9e",
+        "finish": "2026-12-31T04:33:41.324965+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 2,
+        "message_sha256": "308fe30041e5aa07d4459c69af85a34bf06f789fb2f6890e8072b1f5cd640ddf",
+        "normalized_export_sha256": "c29699e7eb9c627affe77e815ed881c988b8f585293117838b88b458292a6c5a",
+        "process_id": 28732,
+        "readback_order_sha256": "3ec3e50bdca3ab0e73cd3b4dbf920fce24a1dea7fa1fa9706121e6ac638e7ce1",
+        "ready_sha256": "809c33349d30dce67aacd18865cdcc4d402ac03e2e05319f881f9909f064c9c9",
+        "returncode": 0,
+        "selection_sha256": "845dca57a986834a6b49eaecf3c8161458bb8af67a02b2bf535a0323b7a19567",
+        "start": "2026-12-31T04:33:39.064054+00:00",
+        "trace_sha256": "54fcf2d39d0cdd5e9d49aa0f8399614a4ca54a262be090e3a69129404217fd19",
+        "visibility_sha256": "bdb56abcafc0c0a18a8bfc1093f9e3b303361c174840bc97e779bdbffd01b26c"
+      },
+      "phase": "continuation",
+      "profile": "compact",
+      "receipt_sha256": "30daf80b122fa188694d48e507b81ea21e97a0f65c4892306deeb4eca97cd5de",
+      "request_sha256": "65174a32b8f924f1591e8500dda2cb3eec01415841b1a81609d7d12631fffb8f",
+      "status": "succeeded",
+      "summary_sha256": "34981597882c05463d1022aad2136fe6034d2c827443257d5c051a83d68b403c",
+      "version": "410"
+    },
+    {
+      "artifacts": 6,
+      "case": "bolt-solid",
+      "files": 49,
+      "inventory_sha256": "b2469e573dbdb605101c176ef47110e1178860ee52554cc7d4eda3847b5654b2",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "a73271f485cf4138b9b8bf83cb2f9436",
+          "sha256": "41eea2eb0d3474836727a73752fcf807c19034246809094938517a1eb5e10a62",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "c2fdc7415dac4f7b94c39a91eb2be003",
+          "sha256": "42dea74dc651e7611fe86bf98e7f68a025d045d2eb1f6e00d064d4b94fe6e5a0",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "0d9ee59b701c45a6952767e7f3cbd796",
+          "sha256": "b7a061695b2841155d77741f0f45c397aed94e39725bd5198597a7fce0cef39a",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "ef01a0b8ffc54b20b3b28b23cb95c28b",
+          "sha256": "80666c0c3d5fafa867ade23460b81f7d80dddb92a736a33d7d904dfe964e88a6",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "5f31955e4254e6aeb23a081be7877bf36376e1b370c1953bc10a0fe33656b9fc",
+        "engine": "unverified",
+        "export_sha256": "ae1486deceedbeebcf29231b90e26a33efca9e05cbcb0de7d4e5ea0ca2b05d07",
+        "finish": "2026-12-31T04:33:20.397624+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 2,
+        "message_sha256": "01784aee7c5a3863e2790abd1975f9da1ff9ddc5d52abc793fcd478b6a2c620a",
+        "normalized_export_sha256": "c29699e7eb9c627affe77e815ed881c988b8f585293117838b88b458292a6c5a",
+        "process_id": 5616,
+        "readback_order_sha256": "413c1cc762479389a830e43c4260ea29088e037f9ade9cbd7d7806a93235fb89",
+        "ready_sha256": "809c33349d30dce67aacd18865cdcc4d402ac03e2e05319f881f9909f064c9c9",
+        "returncode": 0,
+        "selection_sha256": "610bb1f5ec23a876b21530d01ccf7ce4dbc8d0e7720734fdbcd715482217eb5f",
+        "start": "2026-12-31T04:33:13.593206+00:00",
+        "trace_sha256": "4351666b43acf26a0e816438148d30a4500c83a4b8277c1bdd31da60c6f96763",
+        "visibility_sha256": "bdb56abcafc0c0a18a8bfc1093f9e3b303361c174840bc97e779bdbffd01b26c"
+      },
+      "phase": "continuation",
+      "profile": "full",
+      "receipt_sha256": "c7d537165d690a18fd0ac2a77d247ee7f0ddfd3dc1c80751f637e6a854ae1681",
+      "request_sha256": "f9062d7ef79474c42726f3ea68ebd1866d9a64c126d9ac5daf4dc7474141b32b",
+      "status": "succeeded",
+      "summary_sha256": "eaf3b672505b39c86cdb8af065ac8af5e457e071e66778d5a647e0d16579dc9c",
+      "version": "410"
+    },
+    {
+      "artifacts": 6,
+      "case": "bolt-core",
+      "files": 49,
+      "inventory_sha256": "b41718355f0ab1d20e6f92cecb128074f3e63cb02429cbcd148f7dde69586adf",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "801981eed1074b59be16953d33434b35",
+          "sha256": "53542e47695cbe7f5062d4da7092f3e13b563145a9ffee4b6f57ddeec7ab3ef6",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "3c3e92c0085446539ef9c1e49bc6dce4",
+          "sha256": "e0dc08c97f705b767476aff0022926a0aa4e9c051bf5e0e8842b575518f7a614",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "aa48b3ad6c95440b8c34addebb5ff4db",
+          "sha256": "f7ebe0f542ea5c25c4801e62c8e352942b162ea85c339552a0ec405f1a4d8c2d",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "b511fd6a020242eba0794917712658ab",
+          "sha256": "a4515adb3a571b7e418603b452c13e7214ff01eb58a5b12b2e29ff66b4b53714",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "5f31955e4254e6aeb23a081be7877bf36376e1b370c1953bc10a0fe33656b9fc",
+        "engine": "unverified",
+        "export_sha256": "38387351355030ed1a8cc8a504e23841e6ca190d7e4965697395a25ee24a64b3",
+        "finish": "2026-12-31T04:34:22.157636+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 2,
+        "message_sha256": "6504c985e2d85dac2c495631088b2b093de6ba1fb6c8c6053a6a8065af1ff79d",
+        "normalized_export_sha256": "45c9f82dfce900bafcc2f8e162e90f72b23e071dabe721abe0a30edb1164678b",
+        "process_id": 27788,
+        "readback_order_sha256": "3ec3e50bdca3ab0e73cd3b4dbf920fce24a1dea7fa1fa9706121e6ac638e7ce1",
+        "ready_sha256": "809c33349d30dce67aacd18865cdcc4d402ac03e2e05319f881f9909f064c9c9",
+        "returncode": 0,
+        "selection_sha256": "845dca57a986834a6b49eaecf3c8161458bb8af67a02b2bf535a0323b7a19567",
+        "start": "2026-12-31T04:34:20.291011+00:00",
+        "trace_sha256": "54fcf2d39d0cdd5e9d49aa0f8399614a4ca54a262be090e3a69129404217fd19",
+        "visibility_sha256": "bdb56abcafc0c0a18a8bfc1093f9e3b303361c174840bc97e779bdbffd01b26c"
+      },
+      "phase": "continuation",
+      "profile": "compact",
+      "receipt_sha256": "1ecb989274412523d354188b3fe231d9e71646364661ee57d8c4ef3a50ef3678",
+      "request_sha256": "84c4cfc7eaaef6fb6e76739fe8724c05595d66232014f65c465508ab79fe5bd8",
+      "status": "succeeded",
+      "summary_sha256": "3ee97645a33f524936ce6672e7829774ba4f1b497a2e4b85f89e7355916fee05",
+      "version": "411"
+    },
+    {
+      "artifacts": 6,
+      "case": "bolt-solid",
+      "files": 49,
+      "inventory_sha256": "c114035d9ad9b8add8b957a1ec50eba24d1b69a8864e30a590cd652eacecc1eb",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "f7b88d775ccc40bbb2939dca6783f9ce",
+          "sha256": "77b6aa931202d114eabf3413da0d1a6881bad43c715d367519cc47dede6e9ed3",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "00c23c270c6a4e32b96a4dcc2074c9e1",
+          "sha256": "77c35e68b2994c7a0284fe6e3c9edb239c34cebf4ca10fe3d1a1b248cbab3405",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "0688271251ad40459eec546875a3092c",
+          "sha256": "01d586f35fc826ace646b29e5d46d1ed3a4ea445e80ef749565a56d90946028e",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "04b35295440f45dd884bf4ab4615e79e",
+          "sha256": "34ff4116cea5fc1299c67e092152fa2034ae3b17808809a1ca2c84f9ace6cc1f",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "5f31955e4254e6aeb23a081be7877bf36376e1b370c1953bc10a0fe33656b9fc",
+        "engine": "unverified",
+        "export_sha256": "71c7b122e38fa91231cd47dc69d85098d3508fe1d84d970937315d3410eae2e7",
+        "finish": "2026-12-31T04:34:01.928501+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 2,
+        "message_sha256": "84c58de7986b7cb2e1b51b9aab33cccd869ecdc21981c78545fb881069470f48",
+        "normalized_export_sha256": "45c9f82dfce900bafcc2f8e162e90f72b23e071dabe721abe0a30edb1164678b",
+        "process_id": 5028,
+        "readback_order_sha256": "413c1cc762479389a830e43c4260ea29088e037f9ade9cbd7d7806a93235fb89",
+        "ready_sha256": "809c33349d30dce67aacd18865cdcc4d402ac03e2e05319f881f9909f064c9c9",
+        "returncode": 0,
+        "selection_sha256": "610bb1f5ec23a876b21530d01ccf7ce4dbc8d0e7720734fdbcd715482217eb5f",
+        "start": "2026-12-31T04:33:59.388511+00:00",
+        "trace_sha256": "4351666b43acf26a0e816438148d30a4500c83a4b8277c1bdd31da60c6f96763",
+        "visibility_sha256": "bdb56abcafc0c0a18a8bfc1093f9e3b303361c174840bc97e779bdbffd01b26c"
+      },
+      "phase": "continuation",
+      "profile": "full",
+      "receipt_sha256": "8cd65701dc8b599fd053225d92c7c3ee75b6b17b2ec259dc419b8827a0f03430",
+      "request_sha256": "5285d7ed8a3d7c8e0ac0aeb9a06c912774f4dc5fd71da20e0867257f0b223eb6",
+      "status": "succeeded",
+      "summary_sha256": "7fb04020ff95de8d104a946685f5039ef7b719f90013bfadd41c882f0721ff64",
+      "version": "411"
+    },
+    {
+      "artifacts": 6,
+      "case": "bolt-core",
+      "files": 49,
+      "inventory_sha256": "135a40d0dd794dbdaa9a239f841ca654050c8076226b5facd8f660751518e143",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "945e1af0a6bb452db4926e6ceaca9681",
+          "sha256": "fff4b290de9ff1f05b32ea3877ae43f9e30bf4d7f7ce4e97ccf5dc5e7771f732",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "c406fd5647ab4f11ab7c05bce33a0b79",
+          "sha256": "10fad8b9cf66ce0b62c6b2c5de03037fef45da0830a5800210bbaef937dbb840",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "db495edcc29c451287c33b2a51366219",
+          "sha256": "e8c47daf82f9ffa765398b89429a14fcd0ef9cb34d73f4895cac234135bb45ac",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "c900ea9e4405444a81293ed69997940b",
+          "sha256": "ac86141456feab4ec168d0f882145eef6a1d5e52f4338bdac1df56b4497c9451",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "5f31955e4254e6aeb23a081be7877bf36376e1b370c1953bc10a0fe33656b9fc",
+        "engine": "unverified",
+        "export_sha256": "17daed64d02fba907e2f2d992110123d6dc09903b9a646422ad0571fe956a4a9",
+        "finish": "2026-12-31T04:35:08.519445+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 2,
+        "message_sha256": "a3e717f429e99e8db0ac58f8ed98a62922965ae47b0b543646d842e237d27859",
+        "normalized_export_sha256": "c2764541ccad2b4ae872357e06e439e53c4bdef23cbd555d764cbfdfab4a068e",
+        "process_id": 19132,
+        "readback_order_sha256": "3ec3e50bdca3ab0e73cd3b4dbf920fce24a1dea7fa1fa9706121e6ac638e7ce1",
+        "ready_sha256": "809c33349d30dce67aacd18865cdcc4d402ac03e2e05319f881f9909f064c9c9",
+        "returncode": 0,
+        "selection_sha256": "845dca57a986834a6b49eaecf3c8161458bb8af67a02b2bf535a0323b7a19567",
+        "start": "2026-12-31T04:35:06.904156+00:00",
+        "trace_sha256": "54fcf2d39d0cdd5e9d49aa0f8399614a4ca54a262be090e3a69129404217fd19",
+        "visibility_sha256": "bdb56abcafc0c0a18a8bfc1093f9e3b303361c174840bc97e779bdbffd01b26c"
+      },
+      "phase": "continuation",
+      "profile": "compact",
+      "receipt_sha256": "244a1458257affd7336ae812749474a21f9273f733064a7a6bbfec37c3ab6d4c",
+      "request_sha256": "b20aa266453ea32a180593f2dbce7b614112fc977c230c91c3ccb54258d806ec",
+      "status": "succeeded",
+      "summary_sha256": "2e909698730576c24a6204265c8a877181908f2074d24993413b2698fe2252bc",
+      "version": "412"
+    },
+    {
+      "artifacts": 6,
+      "case": "bolt-solid",
+      "files": 49,
+      "inventory_sha256": "c356fc6ac34368b4a1bf274c009d73e85d7a9e37da7daffdba6a15b52a8ab386",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "a75d74a0e94b472da2910dc9e86f434f",
+          "sha256": "2f85471ee6c83f5d90c7b4bf2050d4ce2d927bcce93fdd3fd5cb6fe8976495d6",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "e079f002387445efaf77c864e94092e0",
+          "sha256": "176ccf1e8727255fafe492a565196dd11b4fbd00ae3a3f6df24970801b3a4280",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "19ee32fa1ec74059bab594196375c603",
+          "sha256": "315b12df09cb89a908b35fee1a6130d666793781b0b9dee35940637bd02ad62a",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "7254e09974dc49849793ab1deb9690f8",
+          "sha256": "1e4c3b0e7f5cda70b685e6f5ed5c92556894b0b57b1f6233371e2bd05005c22e",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "5f31955e4254e6aeb23a081be7877bf36376e1b370c1953bc10a0fe33656b9fc",
+        "engine": "unverified",
+        "export_sha256": "991cb4791b52736106528fbde8e0437bc9eaa27bc38ee94cb24b279573d55c9e",
+        "finish": "2026-12-31T04:34:49.047404+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 2,
+        "message_sha256": "92fbd9857bf702134b215deeb3c3a884fafcaf601f7b8a2c9ca3c0ec52d58415",
+        "normalized_export_sha256": "c2764541ccad2b4ae872357e06e439e53c4bdef23cbd555d764cbfdfab4a068e",
+        "process_id": 18820,
+        "readback_order_sha256": "413c1cc762479389a830e43c4260ea29088e037f9ade9cbd7d7806a93235fb89",
+        "ready_sha256": "809c33349d30dce67aacd18865cdcc4d402ac03e2e05319f881f9909f064c9c9",
+        "returncode": 0,
+        "selection_sha256": "610bb1f5ec23a876b21530d01ccf7ce4dbc8d0e7720734fdbcd715482217eb5f",
+        "start": "2026-12-31T04:34:40.644268+00:00",
+        "trace_sha256": "4351666b43acf26a0e816438148d30a4500c83a4b8277c1bdd31da60c6f96763",
+        "visibility_sha256": "bdb56abcafc0c0a18a8bfc1093f9e3b303361c174840bc97e779bdbffd01b26c"
+      },
+      "phase": "continuation",
+      "profile": "full",
+      "receipt_sha256": "73ff66cbe09d8253923e0bb3a90e8d1175d0eae2b4a13ec042f7b5390e6255db",
+      "request_sha256": "064570401854e1230670f234bd54028ab00ad8e35d4ccdbabd4b3b2de45ef230",
+      "status": "succeeded",
+      "summary_sha256": "863cf08ba815f8bf8301a6d24fb186b6b186adba8e0c0ce57c6e1636fd9dc590",
+      "version": "412"
+    },
+    {
+      "artifacts": 6,
+      "case": "bolt-core",
+      "files": 49,
+      "inventory_sha256": "0b29adda67fd91211fa917599dd1b47136c1131b0a000d5377d983ecf2e88758",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "b37bef925e26426d9ca588cdfe1fc1cd",
+          "sha256": "bad0e10dec4cd27df765a952a1044c0e17cf68f78bdb593a0f17e634b1914bdd",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "543d169fcbfe486f96d8ba31a38db496",
+          "sha256": "d057d2fc61872115d9799e0ec7c4a6d6ea0ef5993ad6d5f4509536d00c7d32bb",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "f24f4438dbc14ede8e55e9e2c1a6a21d",
+          "sha256": "59a0252ab1d3e3d508b195c9f6120e692ba90516100484b9c530a82d6edd5804",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "3349643ff3fb40b2a5bd19df4c970c90",
+          "sha256": "b32c4178cdb5a724572a08c083ec1fd05cd44c9952917b705b77dae29528a74c",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "5f31955e4254e6aeb23a081be7877bf36376e1b370c1953bc10a0fe33656b9fc",
+        "engine": "unverified",
+        "export_sha256": "4b3aea39615fd58c9ff8a0532e59037fea676e8c932636f1cc7a337f090894ca",
+        "finish": "2026-12-31T04:35:56.623030+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 2,
+        "message_sha256": "c0b19b5e24e7337cc73eb16beafe3b57f2d1fa6cb1d6dfb576085f556a42bf48",
+        "normalized_export_sha256": "8c5197c99c2c0811076b8e84d8ed7a221f3b25c139cffaf204449b43ab32c8cf",
+        "process_id": 12968,
+        "readback_order_sha256": "3ec3e50bdca3ab0e73cd3b4dbf920fce24a1dea7fa1fa9706121e6ac638e7ce1",
+        "ready_sha256": "809c33349d30dce67aacd18865cdcc4d402ac03e2e05319f881f9909f064c9c9",
+        "returncode": 0,
+        "selection_sha256": "845dca57a986834a6b49eaecf3c8161458bb8af67a02b2bf535a0323b7a19567",
+        "start": "2026-12-31T04:35:52.719873+00:00",
+        "trace_sha256": "54fcf2d39d0cdd5e9d49aa0f8399614a4ca54a262be090e3a69129404217fd19",
+        "visibility_sha256": "bdb56abcafc0c0a18a8bfc1093f9e3b303361c174840bc97e779bdbffd01b26c"
+      },
+      "phase": "continuation",
+      "profile": "compact",
+      "receipt_sha256": "f600af72049a1b8b0fb6d5d7ab10a1f3bf40814f137e598c81f9152510bef2f0",
+      "request_sha256": "a41c2723dfd380da8bc7689c2a4110dc7cbc3f2877c2976efff340ac2e73d1c5",
+      "status": "succeeded",
+      "summary_sha256": "8c1646be7da5c5db3de231a2cb4f30c5e392116f78d3cd106b959b4cc967141e",
+      "version": "414"
+    },
+    {
+      "artifacts": 6,
+      "case": "bolt-solid",
+      "files": 49,
+      "inventory_sha256": "fed96c19ac9a44c83ec8cdc4e27c98c074c227dad76f7ecb47fdf08e29c71390",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "26b02c2d53b04c02af6c793ef142c56b",
+          "sha256": "71851ca3e419d180042373d0d50e1f60d9163c8f73de8ba543a6f739602ce7f6",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "9c00e931033b49e88c84dfe6869f741e",
+          "sha256": "d21ab88bfdae9a6ed1b437bdb22b4b56cb77374ad5e0ae9871511b2766cc455b",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "d92992669aef41eba02ea667d9735a91",
+          "sha256": "35f6c07757684b173864c6da59920216694a98ab80bccc073800b0e785ac5cbb",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "1f02bbce749d426596760f88704b1743",
+          "sha256": "52afb4ca4ff4c0937ae56e772d92b11138e0f51442ab07db395daa2cde33e09c",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "5f31955e4254e6aeb23a081be7877bf36376e1b370c1953bc10a0fe33656b9fc",
+        "engine": "unverified",
+        "export_sha256": "0dc942487f7231a4f78502f076befeeec71e863159f2fafef3aa18b77e94f1cc",
+        "finish": "2026-12-31T04:35:31.023043+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 2,
+        "message_sha256": "748d9d92a8051c28d164abcc5b31ff419a3911168743490f9f4dfb780dfdc955",
+        "normalized_export_sha256": "8c5197c99c2c0811076b8e84d8ed7a221f3b25c139cffaf204449b43ab32c8cf",
+        "process_id": 10568,
+        "readback_order_sha256": "413c1cc762479389a830e43c4260ea29088e037f9ade9cbd7d7806a93235fb89",
+        "ready_sha256": "809c33349d30dce67aacd18865cdcc4d402ac03e2e05319f881f9909f064c9c9",
+        "returncode": 0,
+        "selection_sha256": "610bb1f5ec23a876b21530d01ccf7ce4dbc8d0e7720734fdbcd715482217eb5f",
+        "start": "2026-12-31T04:35:26.546495+00:00",
+        "trace_sha256": "4351666b43acf26a0e816438148d30a4500c83a4b8277c1bdd31da60c6f96763",
+        "visibility_sha256": "bdb56abcafc0c0a18a8bfc1093f9e3b303361c174840bc97e779bdbffd01b26c"
+      },
+      "phase": "continuation",
+      "profile": "full",
+      "receipt_sha256": "870d07d648a72352318ec1dcfbbe9974da3d3a036b1f60ab587efb52231abede",
+      "request_sha256": "76f25897574c98b0a6c49329f6ffa987646cd05863571fe9dc6b451dbb295ff5",
+      "status": "succeeded",
+      "summary_sha256": "c81a229671bf3d88c97857a437d58687eead50ea0a7cdf6afad931da25dd6ce9",
+      "version": "414"
+    },
+    {
+      "artifacts": 6,
+      "case": "demo-core",
+      "files": 49,
+      "inventory_sha256": "835777da8e8bacbf01feedd859f5594d5ab4b4ab98b6fbe8d6699e70fded5929",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "ecacbedc71fd4185830b9d247f43abdf",
+          "sha256": "c0478d94c5df81437ee4ab7030aa6415b436fdcec02ad4f74dcad2892ca44977",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "a61a956eb37b4564a88947561db0fc32",
+          "sha256": "7451e8cd74eb530cbd149ca16f3faab96d160ef3708f962de73e399b1d19b5f6",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "9e18c8e042134c4f9be50ca718e7d917",
+          "sha256": "8a84d9f3b8237ba4ef5dd6e8a0830a0ee4a62365d1c45b19d97b3b984dd53ecb",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "91af0b5133f249f2893dcaac86665ce8",
+          "sha256": "031a36df43ce1c6b06eb0323f68021315c2f7bb61766a745aa8d814bb5e39d9d",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "ff682db67a9502a1ed06b36c9bb9ad0532b1e57c024a9ea0af4ef77747fe24e3",
+        "engine": "unverified",
+        "export_sha256": "b816c09ebcf638819dff17219405d37317d18cedc525dcd6b52b768d7dce7d38",
+        "finish": "2026-12-31T04:40:21.372536+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 0,
+        "message_sha256": "109126d2f539727a78592167d0c565ff098bcde9a0cfd2427714217d63643f5f",
+        "normalized_export_sha256": "d84de01bbc4e0b09a108fd0d8dafdeb0ef368874c4a457e05751d66df01f32c3",
+        "process_id": 31304,
+        "readback_order_sha256": "b56069b3e7fa40df2ad8a93c1b35ed26c147e87f990e2bb72dd93be6c8262e09",
+        "ready_sha256": "dbca9a6fee706f5b30bcf257878eea65bf0ec9ccbea1c3fbe71c28663907d42b",
+        "returncode": 0,
+        "selection_sha256": "99cddcced9ff3cc250fd67d9d02de6cb547267f29d7e63a2ebdbb0b4ffbca50e",
+        "start": "2026-12-31T04:40:16.933005+00:00",
+        "trace_sha256": "54fcf2d39d0cdd5e9d49aa0f8399614a4ca54a262be090e3a69129404217fd19",
+        "visibility_sha256": "fa3006b74b2dce689149395c2a4dbaeb5d0d4ffee766a01782eac1245240d5a3"
+      },
+      "phase": "continuation",
+      "profile": "compact",
+      "receipt_sha256": "63ce768e1726a1835a916347060ec101ba6b18db585cc19809d6201945be6d87",
+      "request_sha256": "661f4cbcd24b1e0fb057b1a1c7d29950b62f58b386f4ebd42c2dac1f5b1eea1a",
+      "status": "succeeded",
+      "summary_sha256": "6c50e617be09ae22a7cb45be0adc28fe63763d8cef05c811375ac3c5d9cf5f86",
+      "version": "410"
+    },
+    {
+      "artifacts": 6,
+      "case": "demo-solid",
+      "files": 49,
+      "inventory_sha256": "44b3e2b88a8fc55118aff17f05645b633a5ab9c536c2ce99b0d190b4690be360",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "d04160530cf1404387e6feaa47c64989",
+          "sha256": "07b97b32de1da694b7e4e742a498bd8fc69820bfe3fddd2b8f2491264c9f7a71",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "98e6da512c974e518e3ba0c773749a4d",
+          "sha256": "bd2a8339ec2a0ede00de946cb4dfbba014e7f77eb183355b5fe834f78f1d7941",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "a65259f951b940bf8acc787f09e3bf28",
+          "sha256": "dae6f1653402b528768dcaedf939789c3bbd130a266f700b8de0120014e02cd1",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "9dcd13b0a0e94053bcceb6e14be3eda0",
+          "sha256": "5f150348f1cf3ed0dd672cc06fe3413de4726c924499864cbd4b4728ac82dfce",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "ff682db67a9502a1ed06b36c9bb9ad0532b1e57c024a9ea0af4ef77747fe24e3",
+        "engine": "unverified",
+        "export_sha256": "5eafdfd3eb7d1eef26fd1e5e356c8921bcb0149534de3e74f4ec7b779ea49a7f",
+        "finish": "2026-12-31T04:39:52.852026+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 0,
+        "message_sha256": "3609930edd3591b674dd7da51dd3d71cd1e537d073028d9857810e50a31baac9",
+        "normalized_export_sha256": "d84de01bbc4e0b09a108fd0d8dafdeb0ef368874c4a457e05751d66df01f32c3",
+        "process_id": 15940,
+        "readback_order_sha256": "0d9662163bebee71b60d9833aed9040d96d57dd003e57dc9e2e4a3ebf7912ba5",
+        "ready_sha256": "dbca9a6fee706f5b30bcf257878eea65bf0ec9ccbea1c3fbe71c28663907d42b",
+        "returncode": 0,
+        "selection_sha256": "6ed50df71b59d4224a58e582196f007da755cc1de18bbd49b5c0b84364a646d7",
+        "start": "2026-12-31T04:39:45.607931+00:00",
+        "trace_sha256": "54ae02ffdf33819039e7b4560ddeb97f0a3abf0614451c023f5c0b42a1f67866",
+        "visibility_sha256": "fa3006b74b2dce689149395c2a4dbaeb5d0d4ffee766a01782eac1245240d5a3"
+      },
+      "phase": "continuation",
+      "profile": "full",
+      "receipt_sha256": "2d3628961f6b8ea006fab46e0e1f38d4e1fd5f97eb5b114acec84523279a832b",
+      "request_sha256": "bb8e3d60ff8574accd3a486d0ebb91dd6ce231ab8c33f4f549d0fb4cabaecb2c",
+      "status": "succeeded",
+      "summary_sha256": "5ba0b5c58c57e927b159e67ccde5c821f4a2c633f26be75cb9a79cf6362c15b3",
+      "version": "410"
+    },
+    {
+      "artifacts": 6,
+      "case": "demo-core",
+      "files": 49,
+      "inventory_sha256": "5a97bf6e0340389606e0ab0f19a1aaaf17e2771fe2f6fa27f5e214f0fd24a1da",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "d6b56dca822143e99dfd490ac3324e78",
+          "sha256": "62962529c5a20fc27a2df13ef14b8edca8615f610ddc76047a597595b5c61d12",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "e3b12ff5d5f34083a19d6464d44a0cc4",
+          "sha256": "0f8bd0d73a7243e9c738c1745693330bef1468abb4fdb02db53e02dd419416e3",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "ef2342a8ce134a9b9b7e801b3ce8480f",
+          "sha256": "f209d629814b6e3c1c0f2d9a49557a7e3d2bba6a8181b8f9b3aa1f8ba4584102",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "d4dc65687d744bdd9049b87656ceccdc",
+          "sha256": "411afffc5f043edea336cecfc8a33699b21d22e5cc8046c7406e7a25de989d98",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "ff682db67a9502a1ed06b36c9bb9ad0532b1e57c024a9ea0af4ef77747fe24e3",
+        "engine": "unverified",
+        "export_sha256": "6cba8a8e0f3c3cce3b81b8c3412dc50212a9696b9b2b72b43181a3b1de176319",
+        "finish": "2026-12-31T04:41:22.847439+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 0,
+        "message_sha256": "13a7622a1715cbd3ff0eb5143e706595a1a58f5df5f450d58484fbde9f9ec0c0",
+        "normalized_export_sha256": "46ee96e56d6128781c4e8f29f01abba03d0763f09c5b92810fb75ae073ae5fc6",
+        "process_id": 22452,
+        "readback_order_sha256": "b56069b3e7fa40df2ad8a93c1b35ed26c147e87f990e2bb72dd93be6c8262e09",
+        "ready_sha256": "dbca9a6fee706f5b30bcf257878eea65bf0ec9ccbea1c3fbe71c28663907d42b",
+        "returncode": 0,
+        "selection_sha256": "99cddcced9ff3cc250fd67d9d02de6cb547267f29d7e63a2ebdbb0b4ffbca50e",
+        "start": "2026-12-31T04:41:16.540921+00:00",
+        "trace_sha256": "54fcf2d39d0cdd5e9d49aa0f8399614a4ca54a262be090e3a69129404217fd19",
+        "visibility_sha256": "fa3006b74b2dce689149395c2a4dbaeb5d0d4ffee766a01782eac1245240d5a3"
+      },
+      "phase": "continuation",
+      "profile": "compact",
+      "receipt_sha256": "74a4c342f9b1560d25e528b3224c483a575b8c137117176c4c01698e111e97ae",
+      "request_sha256": "29e9a65d588c27e82779501c1e273622a163120fc120c8206757ff84982da89b",
+      "status": "succeeded",
+      "summary_sha256": "d85e5e36342d72c4a047cf99e89c9524054886a1ebd75290cd43c8c542d0c5b4",
+      "version": "411"
+    },
+    {
+      "artifacts": 6,
+      "case": "demo-solid",
+      "files": 49,
+      "inventory_sha256": "283a4763aa13ac9e6f052ec2abfb34d7e812605ca0e438dd19cbf50771e58148",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "ccf2e9b193584d06a6f9a3ced3103748",
+          "sha256": "b143c66d460cdd9eec9a71d5fb04cc352d51bc5de9af86c24fe5ec24887cfbe3",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "f692c71b651f448eb55932b27acf3d05",
+          "sha256": "4b9c43cc22471c53231ded90bdde7988bf678bcb2f6f6a4b14e15feb10f4d511",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "3307b108fe2a47a083503a9b4f571553",
+          "sha256": "dce498e753123a1cb7d1307bde2a878ad6fb6f79055190d47e8c31f098aa9f5f",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "b79cd710a75e46cdb484d5a1c036836f",
+          "sha256": "ff2d4913cc8c1411c51794b7b04a3c2af0c3751e61439adabb32b891acf85463",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "ff682db67a9502a1ed06b36c9bb9ad0532b1e57c024a9ea0af4ef77747fe24e3",
+        "engine": "unverified",
+        "export_sha256": "687b76850d7f16b1808946eb11c9f938cb51051dde768c4f1a5111250c7975ce",
+        "finish": "2026-12-31T04:40:50.805022+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 0,
+        "message_sha256": "ca9260f55df14cbcbfbbb9ad830b90bc89266b30246802d6d58106b6d103db58",
+        "normalized_export_sha256": "46ee96e56d6128781c4e8f29f01abba03d0763f09c5b92810fb75ae073ae5fc6",
+        "process_id": 31132,
+        "readback_order_sha256": "0d9662163bebee71b60d9833aed9040d96d57dd003e57dc9e2e4a3ebf7912ba5",
+        "ready_sha256": "dbca9a6fee706f5b30bcf257878eea65bf0ec9ccbea1c3fbe71c28663907d42b",
+        "returncode": 0,
+        "selection_sha256": "6ed50df71b59d4224a58e582196f007da755cc1de18bbd49b5c0b84364a646d7",
+        "start": "2026-12-31T04:40:46.193322+00:00",
+        "trace_sha256": "54ae02ffdf33819039e7b4560ddeb97f0a3abf0614451c023f5c0b42a1f67866",
+        "visibility_sha256": "fa3006b74b2dce689149395c2a4dbaeb5d0d4ffee766a01782eac1245240d5a3"
+      },
+      "phase": "continuation",
+      "profile": "full",
+      "receipt_sha256": "be453e1e9536e7820171882bbd0347f1fc12fa7e9c37d747f693798bd9dacfad",
+      "request_sha256": "ad75cebd74e74d7d5f4ba607794f9b785d9401d92a2346b11e28b8f9841c9079",
+      "status": "succeeded",
+      "summary_sha256": "701d79a18a611d6f7ad417490285bed6391f0e5b1e478678c5a9b00a2d7c0392",
+      "version": "411"
+    },
+    {
+      "artifacts": 6,
+      "case": "demo-core",
+      "files": 49,
+      "inventory_sha256": "233b05a80335a20ae1d2625e26ff883f7b72e6d7de67e78cc72946fdd1daefd8",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "b41dfab91f6a41d98e71ca817f53bc1b",
+          "sha256": "2abed15864bfe704e983f34cc3be4501a3408bd12c9fa508514037b760d802de",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "c9057921cf7d4abe9f43332b2dfd2643",
+          "sha256": "56f8d49199f4364ef3df8e7a7b005e320f8c1cadff7e719923f8768eb6010603",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "272cdb9a22f54fe9be070cb02f338dd2",
+          "sha256": "bfa3382e88caa85c2d0dae9db1ab378a15a115cdfa88d03a8b840baa9561d832",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "75b2e64041ae4e3692a680d58039f018",
+          "sha256": "fae54e79fd691d83ea124e766190ed175b6e5b255dbad853b3ec1c8e1c4f0e48",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "ff682db67a9502a1ed06b36c9bb9ad0532b1e57c024a9ea0af4ef77747fe24e3",
+        "engine": "unverified",
+        "export_sha256": "076620f8e8521993c8980ce21b1c1974771868f0d7b0c83e53cd09366b353176",
+        "finish": "2026-12-31T04:42:20.579696+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 0,
+        "message_sha256": "52705c30cdcf0e581a973f5340fcf49c135647cc80f07c19e7236db5c215fa69",
+        "normalized_export_sha256": "16a49509c0859c7711e6c389221d832952e16fb8537924b60de1a5104e774b9a",
+        "process_id": 3356,
+        "readback_order_sha256": "b56069b3e7fa40df2ad8a93c1b35ed26c147e87f990e2bb72dd93be6c8262e09",
+        "ready_sha256": "dbca9a6fee706f5b30bcf257878eea65bf0ec9ccbea1c3fbe71c28663907d42b",
+        "returncode": 0,
+        "selection_sha256": "99cddcced9ff3cc250fd67d9d02de6cb547267f29d7e63a2ebdbb0b4ffbca50e",
+        "start": "2026-12-31T04:42:18.369371+00:00",
+        "trace_sha256": "54fcf2d39d0cdd5e9d49aa0f8399614a4ca54a262be090e3a69129404217fd19",
+        "visibility_sha256": "fa3006b74b2dce689149395c2a4dbaeb5d0d4ffee766a01782eac1245240d5a3"
+      },
+      "phase": "continuation",
+      "profile": "compact",
+      "receipt_sha256": "8d801efaf31748799dd6ef7f2ec670b0ceb55c5f78d7450afb88e739e78cbe31",
+      "request_sha256": "9dd5c4dcced726a80ccfa46b0bf10808cc144cc63d3c7ac5dce974bfd19481c1",
+      "status": "succeeded",
+      "summary_sha256": "8118d2d8c4e6de67a4a98822d0dfff6b9ae26845d79e85416224c85ce4b7c6ec",
+      "version": "412"
+    },
+    {
+      "artifacts": 6,
+      "case": "demo-solid",
+      "files": 49,
+      "inventory_sha256": "d06a341411ace0d74092b1af61e7424387924e2e2297a550053174aba663eaf3",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "7500c7039a8e476781fbcc89efb30b84",
+          "sha256": "f457c5a55ede9c5aaae0906d9c21de9a7f61b1ed1f105b03a0b9918710b1a32f",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "5e5c2464a10045a6804ee6a976991740",
+          "sha256": "47a22bda1e2c0332adc7890636a1693f090713e474c61079bf7854482f14f5db",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "38ad46ba6fc14ff4b11537219b2b4b1c",
+          "sha256": "50b4d8af2588ceeb38d7b02526b7a4554cdc0f92e19043cbbe2844f2c86bd94d",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "64fab5545fbb46afb86bc75ce8034cc8",
+          "sha256": "816faefb1973b647a9e44199f0b6b76100959b391f5d8b942ef6fba96657ce7c",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "ff682db67a9502a1ed06b36c9bb9ad0532b1e57c024a9ea0af4ef77747fe24e3",
+        "engine": "unverified",
+        "export_sha256": "4060dd5e9e3cc6741daec2a3bb0531bf5cba3c0ed621b57048e684f5e4b149fa",
+        "finish": "2026-12-31T04:41:52.799695+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 0,
+        "message_sha256": "8853e9c0ef0ff3edec964da4ba2520a05d32ea0c6f5932a82509a3ff782803ce",
+        "normalized_export_sha256": "16a49509c0859c7711e6c389221d832952e16fb8537924b60de1a5104e774b9a",
+        "process_id": 31660,
+        "readback_order_sha256": "0d9662163bebee71b60d9833aed9040d96d57dd003e57dc9e2e4a3ebf7912ba5",
+        "ready_sha256": "dbca9a6fee706f5b30bcf257878eea65bf0ec9ccbea1c3fbe71c28663907d42b",
+        "returncode": 0,
+        "selection_sha256": "6ed50df71b59d4224a58e582196f007da755cc1de18bbd49b5c0b84364a646d7",
+        "start": "2026-12-31T04:41:44.945597+00:00",
+        "trace_sha256": "54ae02ffdf33819039e7b4560ddeb97f0a3abf0614451c023f5c0b42a1f67866",
+        "visibility_sha256": "fa3006b74b2dce689149395c2a4dbaeb5d0d4ffee766a01782eac1245240d5a3"
+      },
+      "phase": "continuation",
+      "profile": "full",
+      "receipt_sha256": "2febb496befbf4a69d5dbe18d49ec7f07322626abc6979b90b9a7d30e2abb2a3",
+      "request_sha256": "1a883d55104b906a83b2fc2606dd4796c9111d2338b85fb6f1212eae64f456b5",
+      "status": "succeeded",
+      "summary_sha256": "320bcb751f827f779522ca56265f82219d0ad1ce6473ae457e6cd7e2f4de3f8e",
+      "version": "412"
+    },
+    {
+      "artifacts": 6,
+      "case": "demo-core",
+      "files": 49,
+      "inventory_sha256": "f55916deec0af830e851565ad06e57983c6607db39411c14bb3df7df9a6d9930",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "eca0bd1f0d934bc9b8442a8312bf8121",
+          "sha256": "a95145d640381eb8fb130ac4c1b4c60ca704992c53105631f8f284ad2ad23f56",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "64a911f62ef3438e96411b0f55cb40cc",
+          "sha256": "82db10d14ee8a336cb48e4c21b1f14471b22a4f8264cddd61b4ed26db4e03266",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "0aae4d631d8c44729edd6455356d6342",
+          "sha256": "24af708e1c7d69eef353a82aa076816f5f3f85a6a0a4dca2fbd98dd6673624f7",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "f4a8255a93d04556bdd29ce61026ff8a",
+          "sha256": "072e0a01e75558e9d01e53fe7b3579640ad0874817e8f4d06be8c59992558b30",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "ff682db67a9502a1ed06b36c9bb9ad0532b1e57c024a9ea0af4ef77747fe24e3",
+        "engine": "unverified",
+        "export_sha256": "05badf1fd8a22555e8e5a87f4f61de47128f5181832a7089946f97f7b269e976",
+        "finish": "2026-12-31T04:39:18.867688+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 0,
+        "message_sha256": "38b735bab88c1ebd9fcc0c4422577a4a8e86c94bd7654489df2489fecf0d4d5b",
+        "normalized_export_sha256": "e2b30ebe3c275253712a88c53356f29d48368b97ab855d2b36d49a27ae5aa780",
+        "process_id": 14844,
+        "readback_order_sha256": "b56069b3e7fa40df2ad8a93c1b35ed26c147e87f990e2bb72dd93be6c8262e09",
+        "ready_sha256": "dbca9a6fee706f5b30bcf257878eea65bf0ec9ccbea1c3fbe71c28663907d42b",
+        "returncode": 0,
+        "selection_sha256": "99cddcced9ff3cc250fd67d9d02de6cb547267f29d7e63a2ebdbb0b4ffbca50e",
+        "start": "2026-12-31T04:39:16.067162+00:00",
+        "trace_sha256": "54fcf2d39d0cdd5e9d49aa0f8399614a4ca54a262be090e3a69129404217fd19",
+        "visibility_sha256": "fa3006b74b2dce689149395c2a4dbaeb5d0d4ffee766a01782eac1245240d5a3"
+      },
+      "phase": "continuation",
+      "profile": "compact",
+      "receipt_sha256": "9959d0891eecc31add2fda881c0dc02d36670d2cdd9b04cfd808d39d2f01be0e",
+      "request_sha256": "795ae72493cab693de9dd74003bc8fd3be7777512508cb68e411ea324dfd4890",
+      "status": "succeeded",
+      "summary_sha256": "b0fa7cf4f9b35145d327adbdde6f87c104fd352dd973001984f32e23a78d1b8d",
+      "version": "413"
+    },
+    {
+      "artifacts": 6,
+      "case": "demo-solid",
+      "files": 49,
+      "inventory_sha256": "8cf6b893acfd4b7fd8d20d4ac7ad9583e54e13faa5a81f3f191808e397611b13",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "535ad09dbe764e7391730f86a24a5371",
+          "sha256": "abd3e14db51458596f96b86fc93fea0909ac43639fff67ffb0a186d1726db947",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "1fadbe7bd71f4dc8b4ab07cfd402b0e2",
+          "sha256": "1e0fa87294a1cf7698a715794a237105473e428552c62cf365ea1728a009c71c",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "456447750ebe4b22870aeae90af07114",
+          "sha256": "2f2400957c937a2fdd74ae6c22ea6af94330c16e8e879a1e0a1bd7ff7b424126",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "559dc7b08e144aa6bfc21f6a0eee7019",
+          "sha256": "0476e9652c195aef1f6e2110b70bd02cc4629a3377eb76729582f892830d0dfe",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "ff682db67a9502a1ed06b36c9bb9ad0532b1e57c024a9ea0af4ef77747fe24e3",
+        "engine": "unverified",
+        "export_sha256": "760d22ef0f9bd4eeea74af2955b50729ef589200fbe07ed5da0a4a39ce2a2337",
+        "finish": "2026-12-31T04:38:46.642614+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 0,
+        "message_sha256": "2e4b82060021351eae74e14048dfc2a13724aa7192072d6ffa2947cb2d802a9f",
+        "normalized_export_sha256": "e2b30ebe3c275253712a88c53356f29d48368b97ab855d2b36d49a27ae5aa780",
+        "process_id": 2580,
+        "readback_order_sha256": "0d9662163bebee71b60d9833aed9040d96d57dd003e57dc9e2e4a3ebf7912ba5",
+        "ready_sha256": "dbca9a6fee706f5b30bcf257878eea65bf0ec9ccbea1c3fbe71c28663907d42b",
+        "returncode": 0,
+        "selection_sha256": "6ed50df71b59d4224a58e582196f007da755cc1de18bbd49b5c0b84364a646d7",
+        "start": "2026-12-31T04:38:44.067562+00:00",
+        "trace_sha256": "54ae02ffdf33819039e7b4560ddeb97f0a3abf0614451c023f5c0b42a1f67866",
+        "visibility_sha256": "fa3006b74b2dce689149395c2a4dbaeb5d0d4ffee766a01782eac1245240d5a3"
+      },
+      "phase": "continuation",
+      "profile": "full",
+      "receipt_sha256": "ce16a32d3b18bd0e74a3c7fccc5f36389004b19c759c91b8e3d753c0bb1c25b2",
+      "request_sha256": "67364981895c77efde0f1b3b4e7dd0973d921a81684675d55900d51bdef3a7ef",
+      "status": "succeeded",
+      "summary_sha256": "90fd46e487c6c737e74ecc0885e50dd2c25caf79958554c8867dd4ec03043458",
+      "version": "413"
+    },
+    {
+      "artifacts": 6,
+      "case": "demo-core",
+      "files": 49,
+      "inventory_sha256": "481d1006ab6c027cf0982f4612dcfa90e2bcb524b57d9f5eb6ab49e7b570d162",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "3f7d3cab943047d791a71c5df0216a8b",
+          "sha256": "3d9c6a174dcc452e769ec273ada66373c9082a5ab8a51f8ca9e1222e11c87158",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "90e96a4a906b45b988d899f6afc97ddd",
+          "sha256": "c26b0fd11ea5d780b8a40189d28e1e9324a9aa6e469e1a7fe015a0f9113688fb",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "23dafa78162b4162b88fb7e20f883f9c",
+          "sha256": "94d81182603d1cbd363b0b86e7f857e39f95fd6280324cc5bdbc7921e0a5fff6",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "73c26013cd534c938a932edd05c5ce03",
+          "sha256": "aca8317e3b158f7b668838539bc876d3e72d3555b3c87d806b844a7c86267f51",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "ff682db67a9502a1ed06b36c9bb9ad0532b1e57c024a9ea0af4ef77747fe24e3",
+        "engine": "unverified",
+        "export_sha256": "9e8db0218029b3e5ef3a087874cf5670f692885209aacfeaa5a0f46ee0467140",
+        "finish": "2026-12-31T04:43:20.165725+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 0,
+        "message_sha256": "b2764fba5ffe5fdb2a17e7055f2d59ecb136676d14e8b7ebcb30fa67a055f346",
+        "normalized_export_sha256": "e2b30ebe3c275253712a88c53356f29d48368b97ab855d2b36d49a27ae5aa780",
+        "process_id": 22972,
+        "readback_order_sha256": "b56069b3e7fa40df2ad8a93c1b35ed26c147e87f990e2bb72dd93be6c8262e09",
+        "ready_sha256": "dbca9a6fee706f5b30bcf257878eea65bf0ec9ccbea1c3fbe71c28663907d42b",
+        "returncode": 0,
+        "selection_sha256": "99cddcced9ff3cc250fd67d9d02de6cb547267f29d7e63a2ebdbb0b4ffbca50e",
+        "start": "2026-12-31T04:43:16.743989+00:00",
+        "trace_sha256": "54fcf2d39d0cdd5e9d49aa0f8399614a4ca54a262be090e3a69129404217fd19",
+        "visibility_sha256": "fa3006b74b2dce689149395c2a4dbaeb5d0d4ffee766a01782eac1245240d5a3"
+      },
+      "phase": "continuation",
+      "profile": "compact",
+      "receipt_sha256": "05b1949828ade6c7fde0dc51fdd84240ce32256b8084cac1e3790fbf4893dadd",
+      "request_sha256": "25db5b3652b05dc67d4ddd2fe77492376ae98102d7d2b6cfea3e95198e27015b",
+      "status": "succeeded",
+      "summary_sha256": "6f29bac58f588b9f9366f5cab407a2f0539af82ea9b81bb8961e27d52c04be62",
+      "version": "414"
+    },
+    {
+      "artifacts": 6,
+      "case": "demo-solid",
+      "files": 49,
+      "inventory_sha256": "311381d028412fa728320f5e58af489890fe61fb97aba65b590b9ad77482a921",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "812b67e7797e44eeb85ba8bcb0b2cb63",
+          "sha256": "ccd12f0f43d84fabd39a8e572ff311413481ef6e93241d9caf40244333394277",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "287ec6b0f569464bbec05369f9132523",
+          "sha256": "6b211837c8859dc89deb5752c8a9c159c198487fe17916b8902103d9966a217b",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "ce0f31a305f64c65ae071f3322e74963",
+          "sha256": "9985d417e823f6b74ca0101a6e80050be061e52dedce28ddaad62fa88c58e7fe",
+          "status": "prepared"
+        },
+        {
+          "action": "execute_native_program",
+          "id": "42a1269e4b6345238ca7dce14f6e2fbb",
+          "sha256": "ca788ad93c8df48e76a6661d9d4c57cdde5eab89ed04a9906c07ccda3ca5ac2d",
+          "status": "succeeded"
+        }
+      ],
+      "observed": {
+        "end_sha256": "ff682db67a9502a1ed06b36c9bb9ad0532b1e57c024a9ea0af4ef77747fe24e3",
+        "engine": "unverified",
+        "export_sha256": "45e2891a787a8e9bc9c33aa860344d44a9459662c3501ff18de8abb476472b6a",
+        "finish": "2026-12-31T04:42:51.191093+00:00",
+        "isolation": "windows_job",
+        "keyword_warnings": 0,
+        "message_sha256": "c2d6f05eb3c464d407670b81f019b83ad0e98f067a28323f891b7fe2f80e1458",
+        "normalized_export_sha256": "e2b30ebe3c275253712a88c53356f29d48368b97ab855d2b36d49a27ae5aa780",
+        "process_id": 1980,
+        "readback_order_sha256": "0d9662163bebee71b60d9833aed9040d96d57dd003e57dc9e2e4a3ebf7912ba5",
+        "ready_sha256": "dbca9a6fee706f5b30bcf257878eea65bf0ec9ccbea1c3fbe71c28663907d42b",
+        "returncode": 0,
+        "selection_sha256": "6ed50df71b59d4224a58e582196f007da755cc1de18bbd49b5c0b84364a646d7",
+        "start": "2026-12-31T04:42:47.141297+00:00",
+        "trace_sha256": "54ae02ffdf33819039e7b4560ddeb97f0a3abf0614451c023f5c0b42a1f67866",
+        "visibility_sha256": "fa3006b74b2dce689149395c2a4dbaeb5d0d4ffee766a01782eac1245240d5a3"
+      },
+      "phase": "continuation",
+      "profile": "full",
+      "receipt_sha256": "5fbfa367c4e264fa5a0e890a84e7aa068cdcef45b7ecafacc8a5ecb02f154440",
+      "request_sha256": "9b47b9fdd056540a088bcb2a3a7119984b1fc3f9e1fc0487432462d2c843daf1",
+      "status": "succeeded",
+      "summary_sha256": "6fbfb5c6f455e13a0ca7debaeba1228d4954f4bc7a41452465a8ea1cc2d0796d",
+      "version": "414"
+    },
+    {
+      "artifacts": 4,
+      "case": "demo-core",
+      "files": 19,
+      "inventory_sha256": "f419eb2ab5aea941c3a4aa82ca9f751f88fbb5a63d9a463293255f3c8e9ee569",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "a3c0fcbeab18497393f10c091af4afa0",
+          "sha256": "ff2d7014b696532518421236989dac5d541541ac5367b8ebf609dbfa12474429",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "3ffcbc991e8e4b35a2440bcee9b2e0af",
+          "sha256": "d0bdb116d3922f3f1e68d66f212624ae3d3cd0103e4d6cd4253a5677ccd4be17",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "99f0981a271841f19d91d1d6c2c176e5",
+          "sha256": "9229db629e27ed2a58cf644d1f64b4b18489fbcbb790eb1bd59d6b157be6ffda",
+          "status": "prepared"
+        }
+      ],
+      "phase": "continuation",
+      "profile": "compact",
+      "receipt_sha256": "dd264e31383d8ce9c53394137412b1143e7cdab1ea1b786f607a0f1aa264df39",
+      "request_sha256": "29e097ce7b291e68dcd7c44061e0a4b41002f14d861fd9fe8bd1815dd93eb71f",
+      "status": "prepared",
+      "summary_sha256": "d614b3fe2f612efc91d671d4f4d31cd8cf5c7cc75b389362f270315fdb71eb33",
+      "version": "413"
+    },
+    {
+      "artifacts": 4,
+      "case": "demo-solid",
+      "files": 19,
+      "inventory_sha256": "5cb1fec3c5ca423f4d7a81be59304d0e03ce4e3552f0cc056e5f6682f2eac594",
+      "jobs": [
+        {
+          "action": "query_entities",
+          "id": "9cbafb752f9640daaa301452d4a53075",
+          "sha256": "68ae88bdfcbc667da9bd2ebf58f94ddc17405815ee8eeda13d473b553b01a99d",
+          "status": "succeeded"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "51f917d444334af39f52fab870f7fad2",
+          "sha256": "31f93ec82c31aca176ca41668091266aebdf83e494c89dd555f6c84464604518",
+          "status": "prepared"
+        },
+        {
+          "action": "prepare_native_program",
+          "id": "e0b848d838db4f2a8ec53e509bfdd09c",
+          "sha256": "dcb8caeccecce6b8a89407ce420eb844244c01efb88f75ebe9111f7fcd5c1ada",
+          "status": "prepared"
+        }
+      ],
+      "phase": "continuation",
+      "profile": "full",
+      "receipt_sha256": "1ae338fcbfc14f974da86d1723bcbc655852c815991263025280e3435d98a783",
+      "request_sha256": "9dfae366ae8cce645e204b934a3e88ca6061d0ac60e0bb829250cc2987576ce3",
+      "status": "prepared",
+      "summary_sha256": "83739e33d52384d1898727e2e055734b3a1e7df11ef603fc312411bffe774328",
+      "version": "413"
+    }
+  ],
+  "snapshot": "b4b262112a57f4af645666f0b5c98c359f731d9c2aee7654bf27df47124a5580",
+  "solver": false,
+  "source_files": 1513,
+  "source_lf": {
+    "examples/native/macro_pick/core.json": "45c3a17295f929e09e32e105390543187891d5bf46b8d23b6f06efb2979c89bd",
+    "examples/native/macro_pick/core.k": "ebe689b7833e3840d506acfbd720a44abd1b3f2e3f2bfec93f82465546b6f513",
+    "examples/native/macro_pick/solid.json": "37604f8e36dfba2119e69b4b0b9c855354f6e9e32b34db013964739793b872d6",
+    "examples/native/macro_pick/solid.mac": "6e595822085fa8b793f5c134cf83c78d50c4bfed6798cd3470fded324b3f74fb",
+    "examples/workflows/mcp_macro_replay.py": "bb4cdbd25d580a84823dfaa28d8bf0e58eca688291d9978c043c2724f7ca98da",
+    "examples/workflows/native_macro_replay.py": "9dde173059d3713dfa4462f734fa839f7d27e3eda0933502c8bde8d980074617",
+    "src/ls_prepost_mcp/entity_query.py": "f6a4c3b4fa019bda24b2f4845a9621e00095a5735cdcff152c79c4f58cb93211",
+    "src/ls_prepost_mcp/macro_picks.py": "7aeac34ba9251e159ad1f918f48e4bf198cf28994c0bc61fefdc16576e256cc4",
+    "src/ls_prepost_mcp/native_macros.py": "80b0f5e424bb6e415b35ff34f622c38d981a490384fc5ecc8f004ef649841fe6",
+    "src/ls_prepost_mcp/programs.py": "67b7000515f24d781ca31530fb58d1d74916b0fd200be6430a8c3dde4c30c785",
+    "src/ls_prepost_mcp/script_tools.py": "120f46f9a127a2752ca51b83dea7d016f6940131a3d3eb7ec2e07eac775d0984"
+  },
+  "tree": "eabaad3c5c0fd861b9dd92e71e610e5657f15f67"
+}

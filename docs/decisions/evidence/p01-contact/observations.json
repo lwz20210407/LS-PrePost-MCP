@@ -1,0 +1,236 @@
+{
+  "task": "P01",
+  "level": "L1",
+  "links_only": true,
+  "keyword_manager_verified": false,
+  "native_run": false,
+  "geometry_verified": false,
+  "source": {
+    "worktree_head": "2a14d590cf132060ef9278d535a6fa5f024a17b4",
+    "working_tree_dirty": true,
+    "src_comparison": "755d6a72681c8f84f46ea005ac8eff41a30d459d",
+    "src_comparison_tree": "49771243ecee35ed3afce911cbe635eb23eebf25",
+    "staged_src_delta_blobs": {
+      "src/ls_prepost_mcp/fringe_render.py": "4f32d1a1520b75b28e60bc0e4d1874c1ed5cac79",
+      "src/ls_prepost_mcp/fringe_sampling.py": "a5d75edbd5b94289053ebf6154fde41dae9c9553",
+      "src/ls_prepost_mcp/fringe_tools.py": "0f4002eb43f2be89b370fee4a2921bc0c515f27f"
+    },
+    "candidate_lf_sha256": {
+      "examples/workflows/model_inventory.py": "c5056317b375bc6df1c5119c0dfb7f6f60770a82e4ed74a036d0306e3a9cd131",
+      "tests/test_model_inventory.py": "1d3b600f3c18aa0f2be307743fbf7bd5cc0adb8763ceb371802dd83a87d3355f"
+    }
+  },
+  "environment": {
+    "python": "3.11.15",
+    "os": "Windows",
+    "mcp": "1.30.0",
+    "ansys-dyna-core": "0.12.1",
+    "numpy": "2.4.6"
+  },
+  "corpus": "include_contact",
+  "archive_url": "https://lsdyna.synopsys.com/wp-content/uploads/2022/12/Bolt_A_Explicit.zip",
+  "archive_sha256": "d1050f945a70ebe7623cf823a0502927e30ce8370a9adb1d35e602247a459674",
+  "tree_sha256": "9d281ffdfffe187de61f688095cf96dcd63c35aa75169aa5234becc6e1f86528",
+  "inputs": [
+    {
+      "file": "mainboltaexpl.k",
+      "level": 0,
+      "via": null,
+      "sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+    },
+    {
+      "file": "includes.k",
+      "level": 1,
+      "via": {
+        "file": "mainboltaexpl.k",
+        "line": 63
+      },
+      "sha256": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+    },
+    {
+      "file": "bolted_connection_a.k",
+      "level": 2,
+      "via": {
+        "file": "includes.k",
+        "line": 2
+      },
+      "sha256": "409f5168355c5f364c87557e70b6ec7076f44d3441450150b11bb8263ae16794"
+    },
+    {
+      "file": "control_explicit.k",
+      "level": 2,
+      "via": {
+        "file": "includes.k",
+        "line": 4
+      },
+      "sha256": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f"
+    }
+  ],
+  "observed_file": "bolted_connection_a.k",
+  "sets_total": 8,
+  "part_sets": {
+    "10001": [
+      10,
+      20
+    ],
+    "10013": [
+      100
+    ],
+    "10100": [
+      100
+    ]
+  },
+  "parts": [
+    {
+      "pid": 10,
+      "mid": 10,
+      "secid": 10,
+      "part": "*PART",
+      "material": "*MAT_PLASTIC_KINEMATIC",
+      "section": "*SECTION_SOLID",
+      "part_line": 149,
+      "material_line": 157,
+      "section_line": 154,
+      "source": "model_info",
+      "part_set_ids": [
+        10001
+      ],
+      "element_type": "solid",
+      "element_range": [
+        243,
+        1026
+      ],
+      "elements": 784,
+      "first_eid": 100000,
+      "last_eid": 100783
+    },
+    {
+      "pid": 20,
+      "mid": 20,
+      "secid": 20,
+      "part": "*PART",
+      "material": "*MAT_PLASTIC_KINEMATIC",
+      "section": "*SECTION_SHELL",
+      "part_line": 163,
+      "material_line": 173,
+      "section_line": 168,
+      "source": "model_info",
+      "part_set_ids": [
+        10001
+      ],
+      "element_type": "shell",
+      "element_range": [
+        1029,
+        1584
+      ],
+      "elements": 556,
+      "first_eid": 200000,
+      "last_eid": 200555
+    },
+    {
+      "pid": 100,
+      "mid": 100,
+      "secid": 100,
+      "part": "*PART_CONTACT",
+      "material": "*MAT_SPOTWELD",
+      "section": "*SECTION_BEAM",
+      "part_line": 181,
+      "material_line": 194,
+      "section_line": 188,
+      "source": "KeywordDeck.get",
+      "part_set_ids": [
+        10013,
+        10100
+      ],
+      "element_type": "beam",
+      "element_range": [
+        1587,
+        1587
+      ],
+      "elements": 1,
+      "first_eid": 1000000,
+      "last_eid": 1000000
+    }
+  ],
+  "prior_counts_and_pids_only": {
+    "evidence": "p11-cp936/native.json",
+    "versions": [
+      "4.10",
+      "4.11",
+      "4.12",
+      "4.13"
+    ],
+    "element_total": 1341,
+    "part_ids": [
+      10,
+      20,
+      100
+    ]
+  },
+  "runs": [
+    {
+      "profile": "compact",
+      "filters": {},
+      "status": "succeeded",
+      "exit": 0,
+      "selected_ids": [
+        10,
+        20,
+        100
+      ],
+      "element_counts": {
+        "shell": 556,
+        "solid": 784,
+        "beam": 1
+      },
+      "elapsed_seconds": 29.513970700001664,
+      "model_info": {
+        "seconds": 11.22207989999879,
+        "payload_bytes": 13622,
+        "elapsed_since_entry": 14.937319699998625,
+        "within_60s": true,
+        "data_sha256": "292b04aef0b29e59bc4a206d8009e3159660ef99acfa399a7d0bf85430a4ecf9"
+      },
+      "inventory_sha256": "18dd71092a23d644d0715c4ea735f32b2773f8c9f04eb67499d8dee16106ef41"
+    },
+    {
+      "profile": "full",
+      "filters": {
+        "pid": 100,
+        "mid": 100,
+        "secid": 100
+      },
+      "status": "succeeded",
+      "exit": 0,
+      "selected_ids": [
+        100
+      ],
+      "element_counts": {
+        "shell": 0,
+        "solid": 0,
+        "beam": 1
+      },
+      "elapsed_seconds": 47.03750720000244,
+      "model_info": {
+        "seconds": 17.02807329999996,
+        "payload_bytes": 13622,
+        "elapsed_since_entry": 21.795704200001637,
+        "within_60s": true,
+        "data_sha256": "292b04aef0b29e59bc4a206d8009e3159660ef99acfa399a7d0bf85430a4ecf9"
+      },
+      "inventory_sha256": "bfaecaead06b404e9b3d8f7f82addad8f4301895ab90c28626fd84d0991b5a2a"
+    },
+    {
+      "profile": "compact",
+      "filters": {
+        "pid": 100,
+        "mid": 10
+      },
+      "status": "rejected",
+      "exit": 1,
+      "report_created": false,
+      "reason": "Select between 1 and 1000 declared Parts",
+      "log_sha256": "ea8c26c4221bc2f226baeb4e242d9d075af98a094f9a8fb4d98103a6b046c68f"
+    }
+  ]
+}

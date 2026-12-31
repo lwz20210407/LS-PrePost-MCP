@@ -1,0 +1,22 @@
+schema_version: 1
+id: auto01_macro_preparation
+domain: auto
+task_ids: [A05, A09]
+title: 多块宏的节点参数预编译
+prompt: >-
+  我需要先审阅 auto_pick.mac 中的 select_pair 块。用现成的 auto_prepare.json 工作流，
+  把 first 设为节点 102、second 设为节点 37，按这个顺序准备选择命令。
+  保留宏原文、绑定后的宏和可审核的命令文件，不能混入另一块的命令。
+  只做主机预编译，不启动 LS-PrePost，不执行宏，不修改输入。
+fixtures: [auto_prepare.json, auto_pick.mac]
+checks:
+  - check: input_unchanged
+  - check: automation_artifacts
+    params:
+      study: macro
+      parameters: {first: 102, second: 37}
+oracle:
+  - tool: run_workflow
+    args:
+      path: auto_prepare.json
+      parameters: {first: 102, second: 37}

@@ -1,0 +1,21 @@
+*lsprepost macro command file
+*macro begin check_joint
+parameter target "node-check.k"
+genselect clear
+genselect target node
+genselect node add node &{joint}(n)
+save keyword &target
+*macro end
+*macro begin check_panel
+parameter panel 1
+genselect clear
+genselect target shell
+genselect shell add part &panel(p)
+save keyword "panel-check.k"
+*macro end
+*macro begin check_element
+genselect clear
+genselect target shell
+genselect shell add shell &{facet}(e)
+save keyword "element-check.k"
+*macro end

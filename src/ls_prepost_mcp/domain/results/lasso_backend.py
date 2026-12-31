@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from . import invariants as inv
+from .physical import active_materials, reject_adaptive_family
 from .time_validation import validate_d3plot_times
 
 ASCII = ("glstat", "matsum", "rcforc", "secforc", "nodout", "elout", "sleout", "nodfor", "spcforc", "rbdout",
@@ -121,7 +122,9 @@ def _part_title_association(arrays: dict) -> tuple[dict[int, str], list[str], st
     nonidentity_ordinal_parts = part_ids == ordinal_ids and parts.tolist() != list(range(1, parts.size + 1))
     if title_ids == part_ids and not nonidentity_ordinal_parts:
         return dict(zip(map(int, ids), titles)), [], "stored_user_ids"
-    if title_ids == ordinal_ids:
+    # A permuted user registry and a permuted title table can share the same set
+    # of numbers. Only the sequential ordinal table has a confirmed interpretation here.
+    if title_ids == ordinal_ids and (not nonidentity_ordinal_parts or ids.tolist() == list(range(1, parts.size + 1))):
         return {int(parts[int(k) - 1]): title for k, title in zip(ids, titles)}, [], "internal_ordinal"
     return {}, ["Part title ID space is ambiguous; titles left null"], "unconfirmed"
 
@@ -129,6 +132,20 @@ def _part_title_association(arrays: dict) -> tuple[dict[int, str], list[str], st
 def _part_titles(arrays: dict) -> tuple[dict[int, str], list[str]]:
     mapping, warnings, _ = _part_title_association(arrays)
     return mapping, warnings
+
+
+def _alive(codes, states, elements, *, state=slice(None), columns=slice(None)):
+    """Check both stored axes before slicing, then validate only the requested codes."""
+    try:
+        flags = np.asarray(codes)
+    except (TypeError, ValueError) as error:
+        raise ResultsError("Deletion/alive array has invalid axes") from error
+    if flags.shape != (states, elements):
+        raise ResultsError("Deletion/alive array does not match its state and element axes")
+    try:
+        return active_materials(flags[state, columns])
+    except ValueError as error:
+        raise ResultsError(str(error)) from error
 
 
 def overview(path: str | Path) -> dict:
@@ -147,8 +164,8 @@ def overview(path: str | Path) -> dict:
             continue
         entry = {"count": count, "history_variables": int(np.asarray(arrays[history]).shape[-1])
                  if history in arrays else 0}
-        if alive in arrays:
-            final = np.asarray(arrays[alive])[-1]
+        if alive in arrays and times.size:
+            final = _alive(arrays[alive], times.size, count, state=-1)
             entry["deleted_at_last_state"] = int(count - np.count_nonzero(final))
         elements[family] = entry
     raw_parts, part_scope, identity_warnings = _part_identity(arrays)
@@ -157,7 +174,7 @@ def overview(path: str | Path) -> dict:
     warnings = list(dict.fromkeys([*identity_warnings, *title_warnings]))
     folder = Path(path).parent
     binout = {"shards": [], "entries": {}, "split": {}}
-    if any(mpp_shards.SHARD.match(p.name) for p in folder.iterdir()):
+    if any(mpp_shards.SHARD.match(p.name) and p.is_file() for p in folder.iterdir()):
         binout = mpp_shards.catalog(folder)
     return {"backend": backend(), "states": int(times.size),
             "time_range": [float(times[0]), float(times[-1])] if times.size else None,
@@ -166,7 +183,7 @@ def overview(path: str | Path) -> dict:
             "warnings": warnings, "part_id_scope": part_scope, "part_title_mapping": title_source,
             "binout_files": binout["shards"], "binout_databases": sorted({k.split("/")[0] for k in binout["entries"]}),
             "binout_entries": binout["entries"], "binout_split": binout["split"],
-            "ascii_files": sorted(p.name for p in folder.iterdir() if p.name in ASCII)}
+            "ascii_files": sorted(p.name for p in folder.iterdir() if p.name in ASCII and p.is_file())}
 
 
 def header(path: str | Path) -> dict:
@@ -321,10 +338,19 @@ def _history_from_arrays(arrays: dict, kind: str, quantity: str, ids: list[int] 
         key = f"part_{quantity}"
         if key not in arrays:
             raise ResultsError(f"No part {quantity!r}; available: {sorted(k[5:] for k in arrays if k.startswith('part_'))}")
-        where = _index(_part_ids(arrays), ids, "Part")
-        values = np.asarray(arrays[key], dtype=float)
-        return [{"entity": int(i), "quantity": quantity, "time": times.tolist(), "values": values[:, w].tolist()}
-                for i, w in zip(ids, where)]
+        registry = _part_ids(arrays)
+        where = _index(registry, ids, "Part")
+        try:
+            values = np.asarray(arrays[key])
+        except (TypeError, ValueError) as error:
+            raise ResultsError("Part history requires a numeric state-by-Part table") from error
+        if values.shape != (times.size, registry.size) or values.dtype.kind not in "iuf":
+            raise ResultsError("Part history requires one scalar per stored state and Part")
+        selected = np.asarray(values[:, where], dtype=float)
+        if not np.all(np.isfinite(selected)):
+            raise ResultsError("Part history contains non-finite samples for the requested IDs")
+        return [{"entity": int(i), "quantity": quantity, "time": times.tolist(), "values": selected[:, n].tolist()}
+                for n, i in enumerate(ids)]
     if kind not in FAMILIES:
         raise ResultsError("kind must be node, solid, shell, tshell, beam, part or global")
     if beam_force:
@@ -358,13 +384,7 @@ def _history_from_arrays(arrays: dict, kind: str, quantity: str, ids: list[int] 
     alive_key = FAMILIES[kind][1]
     selected_alive = None
     if alive_key in arrays:
-        flags = np.asarray(arrays[alive_key])
-        if flags.shape != (times.size, stored_ids.size):
-            raise ResultsError("History deletion/alive array does not match its state and element axes")
-        flags = flags[:, where]
-        if flags.dtype.kind not in "biuf" or not np.all(np.isfinite(flags)):
-            raise ResultsError("History deletion/alive array contains invalid flags")
-        selected_alive = flags != 0
+        selected_alive = _alive(arrays[alive_key], times.size, stored_ids.size, columns=where)
     records = []
     for n, (i, w) in enumerate(zip(ids, where)):
         alive = selected_alive[:, n] if selected_alive is not None else None
@@ -423,15 +443,26 @@ def _sampling(arrays, family, quantity, stored_point):
             "index": stored_point, "native_layer_equivalence": "not inferred"}
 
 
+def field_mask(ids, alive, mask):
+    """Select all rows without assigning a physical status if MDLOPT2 is unavailable."""
+    if alive is None:
+        if mask != "all":
+            raise ResultsError(f"mask={mask} requires stored element deletion data")
+        return np.ones(len(ids), dtype=bool)
+    return inv.masked(alive, mask)
+
+
 def field(path: str | Path, family: str, quantity: str, state: int = -1, mask: str = "alive",
           part_ids: list[int] | None = None, stored_point: int | None = None) -> dict:
     """Element values of one state with IDs, the alive mask and extrema (Q03/Q04).
 
     ``state`` is a 0-based index (negative counts from the end); an index outside the stored
     states is refused, never wrapped. ``part_ids`` requires a confirmed user Part-ID table;
-    title ordinals never drive the element/Part association."""
+    title ordinals never drive the element/Part association. If no deletion data is stored,
+    only mask=all is valid and the result contains alive=None."""
     if stored_point is not None and (type(stored_point) is not int or stored_point < 1):
         raise ResultsError("stored_point must be a positive 1-based integer")
+    reject_adaptive_family(path)
     arrays = _arrays(path)
     times = _times(arrays)
     if isinstance(state, bool) or not isinstance(state, (int, np.integer)) or not -times.size <= state < times.size:
@@ -439,20 +470,26 @@ def field(path: str | Path, family: str, quantity: str, state: int = -1, mask: s
                            f"(0-based, negative from the end)")
     state_index = int(state) % times.size
     values, note = _element_values(arrays, family, quantity, stored_point)
-    ids = np.asarray(arrays[FAMILIES[family][0]]).reshape(-1)
+    ids = np.asarray(arrays[FAMILIES[family][0]])
+    if ids.ndim != 1 or values.shape[:2] != (times.size, ids.size):
+        raise ResultsError("Field state/element axes do not match the stored user-ID registry")
+    if ids.dtype.kind not in "iu" or np.any(ids <= 0) or np.unique(ids).size != ids.size:
+        raise ResultsError(f"{family} field requires unique positive integer user IDs")
     row = np.asarray(values[state_index])
     alive_key = FAMILIES[family][1]
     deletion_data = alive_key in arrays
     if not deletion_data and mask != "all":
         raise ResultsError(f"This d3plot stores no element deletion data for {family} elements, so mask={mask} "
                            "cannot be applied (deletion status unknown); use mask=all")
-    alive = np.asarray(arrays[alive_key])[state_index] != 0 if deletion_data else np.ones(ids.size, bool)
+    alive = _alive(arrays[alive_key], times.size, ids.size, state=state_index) if deletion_data else None
     parts = None
     if part_ids is not None:
         parts = [int(p) for p in part_ids]
         keep = _part_elements(arrays, family, parts)
-        ids, row, alive = ids[keep], row[keep], alive[keep]
-    selection = inv.masked(alive, mask)
+        ids, row = ids[keep], row[keep]
+        if alive is not None:
+            alive = alive[keep]
+    selection = field_mask(ids, alive, mask)
     extrema = ({component: inv.extrema(row[:, i], ids, selection) for i, component in enumerate(STRESS)}
                if quantity == "stress" else inv.extrema(row, ids, selection))
     result = {"backend": backend(), "family": family, "quantity": quantity, "state": state_index,

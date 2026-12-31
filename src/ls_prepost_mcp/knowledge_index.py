@@ -17,6 +17,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from .keyword_documentation import KeywordField, KeywordWithoutFields, fieldless_review
+from .knowledge_api import SOURCE_ID as API_EXAMPLES
 from .knowledge_results import ReferenceResults
 
 CATEGORIES = frozenset(("command", "api", "keyword", "user_guide", "recipe", "known_issue"))
@@ -28,6 +29,10 @@ ENGLISH_STOPWORDS = frozenset((
     "how", "what", "which", "where", "why", "do", "does", "can", "i", "my", "with", "by", "from", "this", "that"))
 SIBILANT_ENDINGS = ("s", "x", "z", "ch", "sh")
 MAX_QUERY_CONCEPTS = 32
+MAX_ENGLISH_PROSE_TERMS = 12
+PROSE_STOPWORDS = ENGLISH_STOPWORDS | {
+    "me", "we", "us", "you", "your", "our", "he", "she", "him", "her", "his", "they", "them", "their", "when",
+}
 API_TOKENIZATION = "identifier-parts-v2"
 
 
@@ -169,16 +174,10 @@ def repository_documents(root=REPOSITORY):
             title = " ".join((row["Command"], row["Variant"])).strip()
             yield Document("library-cfile-support", "command", title, " ".join(row.values()),
                            "repo://src/ls_prepost_mcp/data/commands.tsv", "Apache-2.0", "public", "catalog", number, number)
-    from .native import commands as native_commands
-    revision = "sha256:" + hashlib.sha256(Path(native_commands.__file__).read_bytes()).hexdigest()
-    examples = (("save_keyword", native_commands.save_keyword("model.k"), "保存当前关键字模型"),
-                ("print_png", native_commands.print_png("image.png"), "导出 PNG 图片"),
-                ("open_model", native_commands.open_model("model.k"), "打开关键字模型"),
-                ("run_script", native_commands.run_script("program.scl","scl"), "执行 SCL 文件"))
-    for builder,example,description in examples:
-        yield Document("native-command-builders", "command", example, description + "\n" + example +
-                       "\nSource example only; consult recipe/version evidence before execution.",
-                       "repo://src/ls_prepost_mcp/native/commands.py#" + builder, "MIT", "public", revision)
+    from .knowledge_api import documents as api_documents
+    from .knowledge_commands import documents as command_documents
+    yield from api_documents(root, Document)
+    yield from command_documents(root, Document)
     for relative, category in (("docs/KNOWN_ISSUES.md", "known_issue"), ("docs/INSTALL.md", "user_guide")):
         yield from chunks(root / relative, source_id=relative, category=category, license="MIT", visibility="public",
                           locator="repo://" + relative)
@@ -273,6 +272,9 @@ def build_index(destination, documents, fields=(), fieldless=()):
         with partial.open("xb"):
             created = True
         with closing(sqlite3.connect(partial)) as db, db:
+            # Build the schema and rows together. SQLite otherwise commits
+            # each CREATE separately before the first INSERT.
+            db.execute("BEGIN")
             db.execute("CREATE TABLE documents (id TEXT PRIMARY KEY, source_id TEXT, category TEXT, title TEXT, text TEXT, locator TEXT, license TEXT, visibility TEXT, version TEXT, line_start INTEGER, line_end INTEGER, sha256 TEXT)")
             db.execute("CREATE VIRTUAL TABLE search_terms USING fts5(id UNINDEXED, terms)")
             db.execute("CREATE TABLE keyword_fields (document_id TEXT PRIMARY KEY, entity_key TEXT, option TEXT, card TEXT, field TEXT, offset INTEGER, width INTEGER, help TEXT, links TEXT, manual_ref TEXT, solver_status TEXT, license TEXT, aliases TEXT)")
@@ -402,6 +404,83 @@ def _segment(run, entries, stopwords):
     return pieces
 
 
+def _english_prose(query):
+    """Admit short grammatical sentences or longer plain prose, never a clipped prefix."""
+    if (not query.isascii() or len(query) > 256
+            or not re.fullmatch(r"[A-Za-z0-9_,.()\s-]+\??", query.strip())
+            or re.search(r"\w\.\w|--|^\s*-", query)
+            or re.search(r"\b(?:AND|OR|NEAR|ON|On|(?i:true|false|not|no|yes|off|without|[vr]?\d+))\b", query)
+            or re.search(r"\bon\s*\??\s*$", query)):
+        return None
+    tokens = re.findall(r"[A-Za-z0-9_]+", query)
+    words = [word for word in tokens
+             if word.casefold() not in PROSE_STOPWORDS or (len(word) > 1 and word.isupper())]
+    grammatical = len(words) < len(tokens)
+    # Keep code-like tokens mandatory. A repeated spelling (including a case
+    # or inflection variant) cannot count as a second matching concept.
+    required = list(dict.fromkeys(word.casefold() for word in words
+                                  if not word.isalpha() or len(word) <= 2 or word[1:] != word[1:].lower()))
+    seen = {form for key in required for form in _word_forms(key)}
+    optional = []
+    for key in map(str.casefold, words):
+        forms = _word_forms(key)
+        if not seen.intersection(forms):
+            optional.append(_word_expression(key))
+            seen.update(forms)
+    total = len(required) + len(optional)
+    if len(optional) < 2 or not 3 <= total <= MAX_ENGLISH_PROSE_TERMS:
+        return None
+    # Syntax matters more than the position of any word. Short bare token
+    # sequences stay strict, including repeated words and compact commands.
+    if len(optional) < 6 and not (grammatical and (len(tokens) >= 5 or query.rstrip().endswith("?"))):
+        return None
+    return ['"' + key + '"' for key in required], optional
+
+
+LONG_STOPWORDS = PROSE_STOPWORDS | {
+    "am", "was", "were", "been", "being", "did", "have", "has", "had", "will", "would",
+    "should", "could", "may", "might", "must", "shall", "there", "here", "these", "those",
+    "then", "than", "as", "if", "so", "also", "but", "because", "while", "who", "whom",
+    "whose", "into", "via", "about", "through", "between", "before", "after", "during",
+    "want", "need", "find", "please", "tell", "show", "give", "help", "looking", "using",
+    "like", "any", "some", "such", "only", "both", "each", "other", "instead", "rather",
+}
+
+
+def _long_english(query):
+    """Bounded lexical fallback for multi-clause English. Never drop explicit identifiers."""
+    query = query.translate(str.maketrans("‘’–—", "''--")).strip()
+    if (not query.isascii() or len(query) > 512
+            or not re.fullmatch(r"[A-Za-z0-9_*',.()?!: \t-]+", query)
+            or re.search(r"[\w]\.\w|--|^[-']|[a-zA-Z0-9_]\*|\*(?![A-Za-z])", query)
+            or re.search(r"\b(?:AND|OR|NOT|NEAR|ON|OFF|TRUE|FALSE)\b", query)):
+        return None
+    # Possessives are grammatical. Quoted phrases and contractions stay strict.
+    query = re.sub(r"(?<=[A-Za-z])'s\b", "", query)
+    if "'" in query:
+        return None
+    tokens = re.findall(r"\*?[A-Za-z0-9_]+", query)
+    words = [word for word in tokens if word.casefold() not in LONG_STOPWORDS
+             or len(word) > 1 and word.isupper()]
+    if not 12 <= len(tokens) <= 64 or sum(w.casefold() in PROSE_STOPWORDS for w in tokens) < 4:
+        return None
+    # Preserve cards, version/number literals, field codes, acronyms and API identifiers.
+    mandatory = list(dict.fromkeys(word.lstrip("*").casefold() for word in words
+                                   if not word.isalpha() or len(word) <= 2 or word[1:] != word[1:].lower()
+                                   or word.casefold() in ("true", "false", "not", "without", "yes", "off")))
+    forms = {form for key in mandatory for form in _word_forms(key)}
+    optional = []
+    for word in words:
+        key = word.lstrip("*").casefold()
+        options = _word_forms(key)
+        if not forms.intersection(options):
+            forms.update(options)
+            optional.append(_word_expression(key))
+    if len(optional) < 4 or not 6 <= len(mandatory) + len(optional) <= MAX_QUERY_CONCEPTS:
+        return None
+    return ['"' + key + '"' for key in mandatory], optional
+
+
 def plan_query(query):
     """Translate a query into FTS expressions without executing or rewriting index content.
 
@@ -504,7 +583,35 @@ def _snippet(text, query, highlights, width=600):
 
 def _unsearched_results():
     return ReferenceResults(diagnostics=dict(search_executed=False, reason="no_searchable_terms",
-        schema_version=None, index_tokenization=None, expected_index_tokenization=API_TOKENIZATION, warnings=[]))
+        schema_version=None, index_tokenization=None, expected_index_tokenization=API_TOKENIZATION,
+        query_expansion=[], warnings=[]))
+
+
+def _partial_english_rows(db, prose, filters, params, limit, diagnostics, *, long=False):
+    """Fallback in the same read transaction and visibility scope as the strict lookup."""
+    required, optional = prose
+    total = len(required) + len(optional)
+    if long:
+        minimum = max(3, len(required) + 1, (total + 4) // 5)
+        diagnostics["english_long"] = dict(requested_terms=total, minimum_matched_terms=minimum,
+                                           required_terms=len(required), concept_limit=MAX_QUERY_CONCEPTS)
+        diagnostics["warnings"].append("Partial English references: conditions and relationships are unverified")
+    else:
+        minimum = max(len(required) + 1, (total + 1) // 2)
+        diagnostics["english_partial"] = dict(requested_terms=total, minimum_matched_terms=minimum)
+    match = " AND ".join([*required, "(" + " OR ".join(optional) + ")"])
+    # Aggregate only integer FTS rowids. Read document text after the coverage
+    # threshold, preserving the original visibility/category filters before LIMIT.
+    votes = " UNION ALL ".join("SELECT rowid AS rid FROM search_terms WHERE search_terms MATCH ?"
+                               for _ in optional)
+    order = "rank, coverage DESC" if long else "coverage DESC, rank"
+    sql = ("WITH candidates AS MATERIALIZED (SELECT rid, count(*) AS coverage FROM (" + votes + ")"
+           " GROUP BY rid HAVING count(*)>=?)"
+           " SELECT documents.*, bm25(search_terms) AS rank, 0 AS query_priority, candidates.coverage"
+           " FROM search_terms CROSS JOIN candidates ON candidates.rid=search_terms.rowid"
+           " CROSS JOIN documents ON documents.id=search_terms.id"
+           " WHERE search_terms MATCH ?" + filters + " ORDER BY " + order + ", documents.id LIMIT ?")
+    return db.execute(sql, [*optional, minimum - len(required), match, *params, limit]).fetchall()
 
 
 def search_index(path, query, *, category=None, limit=10, include_private=False, keyword_filter=None):
@@ -529,12 +636,16 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
     mixed = bool(latin_expression and chinese_expression)
     expression = ("(" + latin_expression + ") OR (" + chinese_expression + ")"
                   if mixed else latin_expression or chinese_expression)
-    uri = Path(path).resolve(strict=True).as_uri() + "?mode=ro"
+    resolved = Path(path).resolve(strict=True)
+    uri = resolved.as_uri() + "?mode=ro"
     with closing(sqlite3.connect(uri, uri=True)) as db:
         db.row_factory = sqlite3.Row
         db.execute("BEGIN")  # Bind format diagnostics and rows to the same readonly snapshot.
         if db.execute("SELECT schema_version FROM metadata").fetchone()[0] != 2:
             raise ValueError("Unsupported knowledge index schema")
+        if resolved.is_relative_to(REPOSITORY) and db.execute(
+                "SELECT 1 FROM documents WHERE visibility='private' LIMIT 1").fetchone():
+            raise ValueError("Keep private knowledge indexes outside the repository")
         columns = {row[1] for row in db.execute("PRAGMA table_info(metadata)")}
         tokenization = db.execute("SELECT api_tokenization FROM metadata").fetchone()[0] if "api_tokenization" in columns else "legacy"
         tokenization = tokenization or "legacy"
@@ -543,6 +654,7 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
             index_warnings.append("API identifier tokenization is outdated; explicitly rebuild the reference index for complete identifier recall")
             logging.getLogger(__name__).warning(index_warnings[0])
         diagnostics = dict(search_executed=True, schema_version=2, index_tokenization=tokenization,
+                           query_expansion=plan["expansion"],
                            expected_index_tokenization=API_TOKENIZATION, warnings=list(index_warnings),
                            concepts_truncated=plan["concepts_truncated"], concepts_total=plan["concepts_total"],
                            concepts_used=len(plan["concepts"]), concept_limit=plan["concept_limit"])
@@ -570,6 +682,37 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
             for key in plan["entities"]:
                 params += [key, len(key) + 1, key + " "]
             sql += " FROM search_terms JOIN documents ON documents.id=search_terms.id"
+            priority = "entity_rank, query_priority, coverage DESC, "
+            order_params = []
+            if category == "command":
+                # Grammar samples supplement command references. With equal
+                # language match and coverage, prefer an exact title, then a
+                # reference source over generated examples of the same syntax.
+                priority += ("CASE WHEN lower(documents.title)=? THEN -1 "
+                             "WHEN documents.source_id='native-command-builders' THEN 1 ELSE 0 END, ")
+                order_params = [query.casefold().strip()]
+            elif category == "api":
+                # A code sample often calls several APIs together. An exact identifier
+                # should lead to its own entry, including when followed by Chinese prose.
+                identifiers = re.findall(r"[a-z_][a-z_0-9]*(?:\.[a-z_][a-z_0-9]*)?", query, re.I | re.ASCII)
+                if len(identifiers) == 1:
+                    name = identifiers[0].casefold()
+                    priority += ("CASE WHEN lower(documents.title)=? THEN 0 "
+                                 "WHEN substr(lower(documents.title),-?)=? THEN 1 ELSE 2 END, ")
+                    order_params += [name, len(name) + 1, "." + name]
+                    # FTS also finds separate identifier parts. For a bare compound name,
+                    # prefer its full spelling in a reference over coincidental word matches.
+                    # GLOB treats underscores literally. Padding covers both end positions.
+                    if query.strip().casefold() == name and len(_identifier_parts(identifiers[0])) > 1:
+                        priority += ("CASE WHEN (' ' || lower(documents.title) || ' ' || lower(documents.text) || ' ')"
+                                     " GLOB ? THEN 0 ELSE 1 END, ")
+                        order_params.append(f"*[^a-z0-9_]{name}[^a-z0-9_]*")
+                # Bilingual captions have an advantage over single-language manuals
+                # in BM25. For equal concept coverage, prefer the actual reference
+                # over a project call site that happens to use the same words.
+                if mixed:
+                    priority += "CASE WHEN documents.source_id=? THEN 1 ELSE 0 END, "
+                    order_params += [API_EXAMPLES]
             if plan["literal"]:
                 # Documents with the literal query words keep their I05 bm25 order; inflections only
                 # add matches after them, so English queries cannot rank below the uninflected baseline.
@@ -578,12 +721,11 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
                        " FROM search_terms WHERE search_terms MATCH ?) " + sql
                        + " LEFT JOIN literal ON literal.literal_id=documents.id")
                 params.insert(0, plan["literal"])
-                order = "entity_rank, query_priority, coverage DESC, literal_rank IS NULL, literal_rank, rank, documents.id"
+                order = priority + "literal_rank IS NULL, literal_rank, rank, documents.id"
             else:
-                order = "entity_rank, query_priority, coverage DESC, rank, documents.id"
+                order = priority + "rank, documents.id"
             sql += " WHERE search_terms MATCH ?"
             params.append(expression)
-            order_params = []
         else:
             prefix, field_name = keyword_filter
             # Literal prefix range: '_' is a keyword character, not LIKE's
@@ -595,6 +737,14 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
                    "CROSS JOIN documents ON documents.id=k.document_id "
                    "WHERE k.entity_key>=? AND k.entity_key<?")
             params = [prefix, prefix[:-1] + chr(ord(prefix[-1]) + 1)]
+            # A complete card name may be followed by an option separator,
+            # but *PARTICLE is not an option of *PART. Partial names still
+            # perform literal prefix completion within the visible catalog.
+            exact = ("SELECT 1 FROM keyword_fields AS e JOIN documents AS d ON d.id=e.document_id "
+                     "WHERE e.entity_key=?" + ("" if include_private else " AND d.visibility='public'") + " LIMIT 1")
+            if prefix[-1] not in "_-/" and db.execute(exact, (prefix,)).fetchone():
+                sql += " AND substr(k.entity_key,?,1) IN ('','_','-','/')"
+                params.append(len(prefix) + 1)
             if field_name is not None:
                 sql += (" AND (lower(k.field)=? OR EXISTS (SELECT 1 FROM json_each(k.aliases) AS a "
                         "WHERE a.type='text' AND lower(a.value)=?))")
@@ -603,13 +753,35 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
                      "CASE WHEN json_type(k.card)='integer' THEN 0 ELSE 1 END, "
                      "CAST(k.card AS INTEGER), k.card, coalesce(k.option,''), k.offset, k.width, k.field, documents.id")
             order_params = [prefix]
-        if category:
-            sql += " AND category=?"
-            params.append(category)
+        filters = " AND category=?" if category else ""
+        scope = [category] if category else []
         if not include_private:
-            sql += " AND visibility='public'"
-        sql += " ORDER BY " + order + " LIMIT ?"
-        rows = db.execute(sql, [*params, *order_params, limit]).fetchall()
+            filters += " AND visibility='public'"
+        sql += filters + " ORDER BY " + order + " LIMIT ?"
+        rows = db.execute(sql, [*params, *scope, *order_params, limit]).fetchall()
+        if not rows and keyword_filter and db.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='keyword_without_fields'").fetchone():
+            missing = db.execute(
+                "SELECT f.entity_key, f.provider_structure, f.verdict, d.locator, d.version, d.source_id "
+                "FROM keyword_without_fields AS f JOIN documents AS d ON d.id=f.document_id "
+                "WHERE f.entity_key=?" + ("" if include_private else " AND d.visibility='public'"),
+                (keyword_filter[0],)).fetchone()
+            if missing:
+                diagnostics["keyword_without_fields"] = dict(missing)
+        prose = None
+        if not rows and keyword_filter is None and not chinese_expression:
+            prose = _english_prose(query)
+            if prose:
+                rows = _partial_english_rows(db, prose, filters, scope, limit, diagnostics)
+            if not rows and (extended := _long_english(query)):
+                prose = extended
+                if category == "keyword" and plan["entities"]:
+                    # Keep explicit card identities exact, including every underscore.
+                    choices = ",".join("?" for _ in plan["entities"])
+                    filters += (" AND documents.id IN (SELECT document_id FROM keyword_fields "
+                                "WHERE entity_key IN (" + choices + "))")
+                    scope += plan["entities"]
+                rows = _partial_english_rows(db, prose, filters, scope, limit, diagnostics, long=True)
         fields = {row["id"]: db.execute("SELECT * FROM keyword_fields WHERE document_id=?", (row["id"],)).fetchone() for row in rows}
     results = []
     for row in rows:
@@ -619,6 +791,10 @@ def search_index(path, query, *, category=None, limit=10, include_private=False,
             data.pop(key, None)
         data["query_match"] = (("both", "code_only", "text_only")[priority] if mixed
                                else "code_only" if latin_expression else "text_only")
+        if prose:
+            mode = "english_long" if "english_long" in diagnostics else "english_partial"
+            data.update(query_match=mode, matched_terms=len(prose[0]) + row["coverage"],
+                        requested_terms=diagnostics[mode]["requested_terms"])
         text = data.pop("text")
         data["snippet"] = _snippet(text, query, plan["highlights"])
         data["query_expansion"] = plan["expansion"]

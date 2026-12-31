@@ -1,0 +1,1260 @@
+{
+  "calls": 114,
+  "cases": {
+    "bad00": {
+      "header": "mat.#BAD",
+      "inputs": {
+        "glstat": "c4ef588950c738f346b5b4961eae18fd904873b138a63084ce75d40117e63ac6",
+        "matsum": "644f301dcedffec80219ce405a594cd562180b63114cee88e65cf5b6599381ce"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "e0d60fc2632a4ce9a7ed46692a0a58a8",
+              "receipt_sha256": "01be697953927df473f552055c75ef0ed2e11641eca3a00cca10aa14cdca14fe"
+            },
+            "full": {
+              "job": "8305417e01634480b4a1bee4148851c9",
+              "receipt_sha256": "1503e8cc2247cbd6403d5b58235dc90585dfffe03f3307475c1d06cebc6dc410"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "e19d118696204f349759d956167c853d",
+              "receipt_sha256": "83081dc96a466b66e39a591e55856e03af93d95bf093383a0f8227d5d2acd812"
+            },
+            "full": {
+              "job": "ddc4529f861d4559be9c8d937df2d767",
+              "receipt_sha256": "4acab7f96c130b71bdc461e11745f4957fac992c12839601e822be1aa047bb56"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "04233ce0b04146e2be7aae18c0101ad5",
+              "receipt_sha256": "43f4d2f59aaf42925c8009ec8d8bbe398e1d36e3d728d651a60a00ae7d0edb1f"
+            },
+            "full": {
+              "job": "8c86f0c0c6e5418698e21ee39f075bbc",
+              "receipt_sha256": "e47e5457d93aa4c64ffc68aca007e72549dd4e1385d7576c398a8a7219c8c40a"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad01": {
+      "header": "mat.#: BAD",
+      "inputs": {
+        "glstat": "c4ef588950c738f346b5b4961eae18fd904873b138a63084ce75d40117e63ac6",
+        "matsum": "f1cf45f289ebef6a30222df047f144c0bc794ccfa10fd07ae4aa27040fbb4f62"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "3add9668c0a74326908adfec1fb5f167",
+              "receipt_sha256": "892868de2a28377cf117293e5dae525d8baac9d813e644f4a0418b496b13ec63"
+            },
+            "full": {
+              "job": "e599a8e0fca740e9914d126e291faf7d",
+              "receipt_sha256": "3858f1dd8f97a956d68916efc908ebaf51b50e2d4a661819287ed756d7826f22"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "8a34962ecd6b4e708aa3b89a43b4245e",
+              "receipt_sha256": "3d3071d0a4113e0cbcf2b5edfc50b6ed0e6f147f3fe01780418930bfa13b56e6"
+            },
+            "full": {
+              "job": "1e0d2d8e786f4b6b828639e9afcd2f76",
+              "receipt_sha256": "abc55c590263da077ee326ddccdcd6e019fd329a1c2538bd363fd2aecece9327"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "4eb07ff0d88d41d6bd21f48858720b03",
+              "receipt_sha256": "c17b1e49a4db0a0a45f5fa83f7b863b271dffa3355fcb57872dd34f72872daae"
+            },
+            "full": {
+              "job": "c6e9b7b951144c69ab52e95229e1f6df",
+              "receipt_sha256": "d8c68b7f772207ba0270bac6e2863851f59c17fabfb3609e3a42eae38eb36637"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad02": {
+      "header": "mat#=20",
+      "inputs": {
+        "glstat": "c4ef588950c738f346b5b4961eae18fd904873b138a63084ce75d40117e63ac6",
+        "matsum": "2bb0f0031f7e201acaf73dae1aca5f9e4d4fea5000a1f022d0f6b6a61e1780c6"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "5804cd7fb4ab49e0b6a5f6dab75799e0",
+              "receipt_sha256": "28474afcd4d8d289cae25a9b8a2a4a07163dd2fa25b07196f0b232d94f69f9d4"
+            },
+            "full": {
+              "job": "23918ce40a2c4303ba9b4553f9289caf",
+              "receipt_sha256": "37ae686d2eedce1ec12c590ceefe18b364c81d9cf122d6527ee80ce618856664"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "f9e0a9523d434bc1a26312ef919dd57c",
+              "receipt_sha256": "874bd5151f3ff50be12346296173e442a3a4b04c5fd5bb9eacd81af771473f1e"
+            },
+            "full": {
+              "job": "89726161be354a33a2f4b86f787f0d9a",
+              "receipt_sha256": "b75ffebe96bdd6fdd123dfd78e0702ccf94fb49b70b7100ac3d35bd20903bd10"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "e2c2c7c5c72f4ebdae3e2071dbedc211",
+              "receipt_sha256": "3ae648d4b59eaab34541a3f7911558d95b0e6aaee2813dd207d208760c1be7a4"
+            },
+            "full": {
+              "job": "bff61eaffcdf4928b27b6d066e85067a",
+              "receipt_sha256": "bda337891f174bd6e7b9efde1b11d4f7be6773032fc35d49498449390e487ba5"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad03": {
+      "header": "mat .#=20",
+      "inputs": {
+        "glstat": "c4ef588950c738f346b5b4961eae18fd904873b138a63084ce75d40117e63ac6",
+        "matsum": "7a1146cac9178506b44b7535216d19cbf6aa0bcb13fe1d534b8ab3bbb5da8fac"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "e392f9e0c63746c0a0d2aa90098036ff",
+              "receipt_sha256": "cdbac79c7301ea2ed3901d438a4f6c27d2b35fbadd5e76adf00aa46f0998df1f"
+            },
+            "full": {
+              "job": "47896977b93e43f1bf80c61b74688151",
+              "receipt_sha256": "1100c04f5840b957625dc89c93e4632339d37cf0c352b11ac988712ef0781d78"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "d4ce438133b645d1a75dd17dc58e97c5",
+              "receipt_sha256": "2f80a1531a4e2fae7e735efabccd529a199afe51ec083a0f62996e7499c1b203"
+            },
+            "full": {
+              "job": "7e79b4f130884056913d7bf29f4d26d1",
+              "receipt_sha256": "d5de6121c8be5ec060a03b7905f3d34d5d936f242a5887af5ddf41dcdaff2053"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "4822cb36086d4cd491ff1d97817f2303",
+              "receipt_sha256": "3190688460e631e3d27a2fa762108203fa76690c6ee17947a1c09f3004741309"
+            },
+            "full": {
+              "job": "f1f8744e7ab14d43a1c870f0b868cea6",
+              "receipt_sha256": "9e50dad5f7453f7ff14d4e5458a4375f475039efab5e21894efef5f445d627c3"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad04": {
+      "header": "MAT . # = 20",
+      "inputs": {
+        "glstat": "c4ef588950c738f346b5b4961eae18fd904873b138a63084ce75d40117e63ac6",
+        "matsum": "41100f84f612449d2b7e1718b3cd3c63778b263e9a82ba688c04195d9628d150"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "abdf0696f392440db2a93535d8675fcc",
+              "receipt_sha256": "109440374401488c87f4ccf7b61251d1e994f19c706fb2d1e3a62339b3d1f054"
+            },
+            "full": {
+              "job": "38d7f3a45f224c89a69cf53de9cd3745",
+              "receipt_sha256": "109959ec3a78d3c6e715683070200ce37699d692ca148b652ddb6f0145b0b5b3"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "7da32d3eaf66452ea0447a91e73dc68e",
+              "receipt_sha256": "d285384abb655cf70889d27f86eed61e3e5a5736dba55160cf369e64c0fdd86e"
+            },
+            "full": {
+              "job": "324fb7976eb941b899c7fca33e37cf16",
+              "receipt_sha256": "d5da72595a876055e7e200ed667fc2f6767da1149a217abf08d8fede3dac51fd"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "77aa3a9fecfa4be4b98e27b894911e8d",
+              "receipt_sha256": "82744641d93aee6d9aa2de48bd21f25065b9d9330541c88280e2ab1c45f27572"
+            },
+            "full": {
+              "job": "d3cc1d0b19944da69f306a82fec09cb1",
+              "receipt_sha256": "5be78bf822a942a62d229b436418c63cd535c5730cbb561298c65a5151ecf184"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad05": {
+      "header": "mat# 20",
+      "inputs": {
+        "glstat": "c4ef588950c738f346b5b4961eae18fd904873b138a63084ce75d40117e63ac6",
+        "matsum": "0bca513e4476f30ed33d91f5d098fbc5891d98e929a0cecb562871d99077ca19"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "26c50023d6f749f889c89da17609880d",
+              "receipt_sha256": "e610282994dbb92842920c26a54801ed42d49605f39380e1818a562d30efa528"
+            },
+            "full": {
+              "job": "c1e0ef8b63804e24a835a793cdb0d038",
+              "receipt_sha256": "bc7c7d9280eddcd7a27851f5fbb566aaf80fbedb51fbbe3096cf5d2f9b514a0a"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "02497038a04e4bc5ab4115f1afdeaffb",
+              "receipt_sha256": "05fb70f1d799c17b58c8776901ca1921f17ec3317be5cdf902331c2682dc9190"
+            },
+            "full": {
+              "job": "56f10add4d9d43428606de52fa21561b",
+              "receipt_sha256": "28eb97f703a0b70bf24923b9430e70f2911b4be9725bcccbcccbfa95eceb301f"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "ea45c2b880a841c69a7739a48e2e2a6a",
+              "receipt_sha256": "987a5de09d0574742f240a2c15e70eb9fe78ec62622d2013552ecd46443aac54"
+            },
+            "full": {
+              "job": "8e65383d885c42379f5fd96a7381025e",
+              "receipt_sha256": "91c3bab25f67e18d04343e6d982bb96505edc547cbec867b640e0b05eb9e195d"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad06": {
+      "header": "mat.=20",
+      "inputs": {
+        "glstat": "c4ef588950c738f346b5b4961eae18fd904873b138a63084ce75d40117e63ac6",
+        "matsum": "0b1703a3ed031d8cca1a86483295e02274bd9b80d108d5f46f7613f656de6856"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "04827a5a272d4362b57aab704da26ad8",
+              "receipt_sha256": "088c4d16144a01bc753bc9b8085218b6d6cbce365b64378b6ad9c4d6b9f80a41"
+            },
+            "full": {
+              "job": "6ff59462dc7445a4b0f3f1a1d0a2aa3e",
+              "receipt_sha256": "a18b0c04d39f1d98ab9c493b5d9f6e0540b1527b7fca454bb6eb210468ed5a13"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "bf6c6de755234bd2a859321e17d274eb",
+              "receipt_sha256": "7178c09843c490d3f3a228da0c84be32fc6cdfed510215353bff7be25c2e02b3"
+            },
+            "full": {
+              "job": "fca2fee16c1f494685c0c29bd1408a4a",
+              "receipt_sha256": "09754e53c51c4c991dce617944b7847ac8add981b0f1fea0101886b304ae503e"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "e7ab0ca5256d48fcb6bcc50878b38caf",
+              "receipt_sha256": "c780a3d8ee3f145faf383a215cc6d3abfa473b1edcef86e593dcab56c5398a16"
+            },
+            "full": {
+              "job": "c7ec89eea6284c01b935e0843546d73f",
+              "receipt_sha256": "84aef1711d36d3d87274f2377147ddaf7fd5a0186a90b96be947f1787c0399d3"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad07": {
+      "header": "mat=20",
+      "inputs": {
+        "glstat": "c4ef588950c738f346b5b4961eae18fd904873b138a63084ce75d40117e63ac6",
+        "matsum": "b4cb183688f585fb508d8a30b5ac8792047c119ba75aa9ffa800c0fffa6be0a8"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "53e3f7b93f0b4d00a8030a920e82c7d0",
+              "receipt_sha256": "8995cfb27982fa9b302718c1e329819767cc1616f26639d7ccbee2086670557d"
+            },
+            "full": {
+              "job": "ceb93b2dc7374320b2a5ea9a27b5b39e",
+              "receipt_sha256": "893976b395a9e20d394f6f2fca575e869c0124e1cbd919e1da38bfb851c156df"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "d826299928ef464fa13db74c9283111f",
+              "receipt_sha256": "f7b1a151e181ad82530f3eaeef914e767002c7b0ff27f66bc6895912caa5dda6"
+            },
+            "full": {
+              "job": "7b8c9b7b59534b88a3480236b3fb9bab",
+              "receipt_sha256": "b16e8f5ed0cd9f7ce86149327e9366d596e35133aa6d5b0072c224f5213ef8a4"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "3b191b6e99b74fd1b7fa3103b47ac678",
+              "receipt_sha256": "084a9c9314f55b3cda89b8d18ce10b75927c372b6c572eaabde79a179d58de39"
+            },
+            "full": {
+              "job": "0633bfed36a4469cb903ef607819e122",
+              "receipt_sha256": "25a75aaf01a468665bbf0d971d37d915b6dc87abebb3d751c64a5bd757897f1e"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad08": {
+      "header": "mat.#= BAD",
+      "inputs": {
+        "glstat": "c4ef588950c738f346b5b4961eae18fd904873b138a63084ce75d40117e63ac6",
+        "matsum": "84b1349158d0193d0b7ab56332f8fcb7256517ecf0c9786678570260fdc44093"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "630a344db80645678190fef47077eaef",
+              "receipt_sha256": "0cd5ec0e38f996c0fcaceb1f79f0e54b2cc3dcff914ed7b015cd5274705609ba"
+            },
+            "full": {
+              "job": "a39be2d61d564b3ebec28a35104054f4",
+              "receipt_sha256": "1743c20735ca9746ae9fb4cb9f058790bea63a1afa5a1b86b58bec001901641c"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "b9af22ce9704498d86040fbc79d0ec15",
+              "receipt_sha256": "37c4cc5d89c3a3b1a850d86e2fe9d154194d14be59598c53783b3f9cdbb225c6"
+            },
+            "full": {
+              "job": "b3e11fbb3dfa41298fea4f72266526ad",
+              "receipt_sha256": "08c3d59280c2b9b28e60b40abad876b8cd1f820eb34b15994e8ac285b641e2f8"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "8928268d33c84df795fae0291a73927a",
+              "receipt_sha256": "4585ec4a63bbbbb16e1eca37513c3a6ff341b1b6fabdff83c0aad36ef0665f59"
+            },
+            "full": {
+              "job": "29c731be51ce4039a401d743ea20b1f3",
+              "receipt_sha256": "d74c93903b49f9211d9ef1c51d7e444964e30f04a20ffe20c8507ffad8eaaedc"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad09": {
+      "header": "mat.#=20suffix",
+      "inputs": {
+        "glstat": "c4ef588950c738f346b5b4961eae18fd904873b138a63084ce75d40117e63ac6",
+        "matsum": "de033806f0f8ea2b06f49818bbe77cc33c5206eb4a5bbf63431cd386fc88febc"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "0df72a21d8944e7c999dcd00bedfdf13",
+              "receipt_sha256": "db228b8303219261441b298a8cc7d4a87b144e739fce805f0afa0c61bd2023e1"
+            },
+            "full": {
+              "job": "44131d98b487479dadcc56d16a5cc0c9",
+              "receipt_sha256": "ca9edbe9c2ba977c7bfeb27de2e4f560d3a75a79fec86016f7e100efa1daf4d9"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "3589e429cb1544e7be2f80ad702e7c33",
+              "receipt_sha256": "0bac708a2268fa47fe5647a7b61dd53091e5bf11d454a2dfe2341bfc8416a245"
+            },
+            "full": {
+              "job": "e3ed3e5f7ff440d788022b966ecc762d",
+              "receipt_sha256": "5f866565d7523201192b4768dd710661216d402fb35163d12f241e3ce52d6f61"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "96c91418e0e14ac1aceb7b6cf34c28a7",
+              "receipt_sha256": "bd0f59c97fd7edd50d72461aec57705e039b22404495ef2170087ef36319b93a"
+            },
+            "full": {
+              "job": "f22dd3b6a6cf491c9468bb44a269b42a",
+              "receipt_sha256": "91371525a23c273850e387f884885084080c92a4034c887f5d115734fb2272b7"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad10": {
+      "header": "mat.# BAD",
+      "inputs": {
+        "glstat": "c4ef588950c738f346b5b4961eae18fd904873b138a63084ce75d40117e63ac6",
+        "matsum": "b520f0dd56c5eb0e570124adfbad4ae8eed84c3faa2132bb5963f28378afa404"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "dff3bba6bf1f495fa3ede9af86a75377",
+              "receipt_sha256": "90c59fcde788d921b14607f3e6216005e94a6f6008b1a25b8732f98aa9d73ba6"
+            },
+            "full": {
+              "job": "d235466065dd4bc0b7205fbcb89e74e7",
+              "receipt_sha256": "659fdd494b5acc8f42d4b4f41f8e57ebe08bad61b2bf7fcb54e83765e431a169"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "00959d6ad01448a6a6eff607aab38082",
+              "receipt_sha256": "cdb34fa9d6e6d3e095d9b93e766a4e98a324db94e368d05debf38a9edcb0a2ef"
+            },
+            "full": {
+              "job": "5e748bd0f4ca423c824a49e3749a9c74",
+              "receipt_sha256": "0e25b7c4832c512d83ca42581ffaca1b6c80d173c65d1aaa3e31d1e3c5a5d222"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "f4bd2f9cbe4c45fcada93fd44ac1fb17",
+              "receipt_sha256": "e51827fdd4471a42568ad884dc282277bfb8b626401d762ce54f526a008abfa4"
+            },
+            "full": {
+              "job": "e2e5dfc44a82490693c99188794e893b",
+              "receipt_sha256": "a2b8f07c3c941abfcab36df80a31ceb6c8502195897bde56abb6fa95220f68b2"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad11": {
+      "header": "mat.# ",
+      "inputs": {
+        "glstat": "c4ef588950c738f346b5b4961eae18fd904873b138a63084ce75d40117e63ac6",
+        "matsum": "394164d6342e3861b6ecd70b20fb8a90e1643c30030c7e4adf6e9739488e3de8"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "f9aad5c39abc4ed8a918e44b0f01c19d",
+              "receipt_sha256": "881e10b2417594109385ea9b05944911ec320fb290d3e0a67fb2ad7262d320ab"
+            },
+            "full": {
+              "job": "211cd39d4f08459880985ff28f61ebc3",
+              "receipt_sha256": "63ac5801448709d3dc80c1e985af5c687ad2a354112c6969f055a9c8e1a24428"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "c0d1d457e645481ebc2abd61352086a8",
+              "receipt_sha256": "6afdf5a0b14aa7638a93781529ea0585985012a2eb3cf7f67dca84eeb550d07f"
+            },
+            "full": {
+              "job": "a6cb8ba62f4e45e18132c05955f37984",
+              "receipt_sha256": "b56189608193c3ae84527eb3261f08632b273060df9bb830f416e832293f7bb4"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM part identifier",
+          "profiles": {
+            "compact": {
+              "job": "dcf6c319bbd343d19ff9af136d5228de",
+              "receipt_sha256": "e81cf74e06647b5842c87a261cbfc8562cdbc7b6521249c0f19b4a4011acae87"
+            },
+            "full": {
+              "job": "bc5119af9e7548d4a6e51c2759e03ab9",
+              "receipt_sha256": "7a8e2431c29d78383cca6b0c5a15574477b2e4b94f87f3ebdd87e139e3f90e27"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bolt": {
+      "header": null,
+      "inputs": {
+        "glstat": "af7b55ab231b26aa2cdec25ec7db5f149cb14d7d012415dd49437793b521d59b",
+        "matsum": "55ae13997d08bd0209b0a71018e16f9450d79246da149ec6aabd0fadaae45fe8"
+      },
+      "modes": {
+        "auto": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "c3d1da7c8d24447fae5b49351f953532",
+              "receipt_sha256": "367fe67a1b7f33411de8eb78e5202a0b72bf0fa632a6b85c7bcd09652fc8d255"
+            },
+            "full": {
+              "job": "5341b09c40544da1b4c5dee9c50813e0",
+              "receipt_sha256": "ed26f9308f602ab295c26d542ea9b28df4ed1a83fc57e0c5d6971b3da3002b45"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "7a3efce9f9a52354e28a2c7c29710e4ab2a22dfedc814a430ccff60d83a789e5",
+            "part_energy.csv": "cf82bb68a01758011f0aa07728975be809f33b16fa40f079bf9fa6b1dfffd8ae"
+          }
+        },
+        "explicit": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "e8291e676e104d3aadea2441fedd6b10",
+              "receipt_sha256": "2855f2757182d3085f90d1ca2c66f8bb11884d0ad9de481a81841745e7762bf3"
+            },
+            "full": {
+              "job": "60472e4b837f4725a9639723729b9d7f",
+              "receipt_sha256": "d40ee9d9c360fa7b4e405eef5a892cc24f6863d76c5e0649145eb3243c422e1e"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "7a3efce9f9a52354e28a2c7c29710e4ab2a22dfedc814a430ccff60d83a789e5",
+            "part_energy.csv": "cf82bb68a01758011f0aa07728975be809f33b16fa40f079bf9fa6b1dfffd8ae"
+          }
+        },
+        "extract": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "df32513ae2774c39939a1ab9b12f28d0",
+              "receipt_sha256": "a8b88787bd6f42532df5f91257525809c2573616febb97fc51fa649eaa212998"
+            },
+            "full": {
+              "job": "5dba84e4702c4849b27e5566ba4cfb54",
+              "receipt_sha256": "f29f1797061477479d86df3f69b6e13c76046d0ae252956ebbab99b4e7c44b9d"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": "bf26f0bb69c676dd2ce67e38570fcfbd0d66756169e95e8cdb5466dc4b73bd3d"
+          }
+        }
+      },
+      "samples": 7007,
+      "values": null,
+      "values_sha256": "b67428e2ec0f3add777532e069be24cabe9c459c8cfbd7fde70dc4ca23d31f73"
+    },
+    "crimp": {
+      "header": null,
+      "inputs": {
+        "glstat": "eb6c8d60cd59843f80874a8e4a423ecc630108a7b89f3c5d56b49bdd1ab8df3c",
+        "matsum": "ae2354f2530b17ebf046643a9f91aaf6bb20b7dd95fa9867ab981b6e6f7ea3c0"
+      },
+      "modes": {
+        "auto": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "bf41ff87af4840cf80bc8a0d35e829a2",
+              "receipt_sha256": "91c3bf31d61157ed2f5c6bbcbd5dabd5575ecbf5d05feb5a9ef35b9bc1009896"
+            },
+            "full": {
+              "job": "fc77060a34d54bfcaaa965b25bb513df",
+              "receipt_sha256": "762a117fff88e2bb8b258fdd86f769027ea0c406ba023a1b947a0a24035b524d"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "6c6539d29d4d57328979d5dbc2787ef87b03616ba5f0bb6e15f1152edbb84b7e",
+            "part_energy.csv": "16cdad203174096bd8fc5a1bb8475917e2c33881378564ac7e45eea15aec9067"
+          }
+        },
+        "explicit": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "f2566bb52d5642d0a2c62b46562ba07c",
+              "receipt_sha256": "7947f9a3683b18e55cef5dc5f12788b205a4e2c82a397eb247c23d49127d9f0b"
+            },
+            "full": {
+              "job": "e0b69d0af50242ffb258a27684c60ddf",
+              "receipt_sha256": "be0f05f2108300cb97b853809aebb4119066f0d891565e41162c2df76355e176"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "6c6539d29d4d57328979d5dbc2787ef87b03616ba5f0bb6e15f1152edbb84b7e",
+            "part_energy.csv": "16cdad203174096bd8fc5a1bb8475917e2c33881378564ac7e45eea15aec9067"
+          }
+        },
+        "extract": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "eb3490a61dae470282c7119ba0e38c53",
+              "receipt_sha256": "293a16e2a41a52187e8d4141fc2fef05f809cb80e65e28d8f1fda57ea1907960"
+            },
+            "full": {
+              "job": "c9d44afe249847c18dfa08a334b186bd",
+              "receipt_sha256": "a4da5e9273664256469a4dcb218c240754371ed41ccbc6d36c5e9c7beeb467d7"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": "925943f7d93f6bfe5d32ccf209ed7f6d616439a8650f4403e7468f7cc7b8d9e1"
+          }
+        }
+      },
+      "samples": 2882,
+      "values": null,
+      "values_sha256": "dde18e5ba02721210ca2b1be3851a139f99adf5c197c90317f8ab6ed10578023"
+    },
+    "ok00": {
+      "header": "mat.#=20 inten=3 kinen=1",
+      "inputs": {
+        "glstat": "c4ef588950c738f346b5b4961eae18fd904873b138a63084ce75d40117e63ac6",
+        "matsum": "a374ffcbad0f1b13c8837170df0b72485ffb53295790a3655a7af7f932e9810c"
+      },
+      "modes": {
+        "auto": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "0976f852005c49f999e263a34fccfc46",
+              "receipt_sha256": "7957d955666f9271afc8e35ad360eaddd69013c4e813e8e91e7172f4442e84b6"
+            },
+            "full": {
+              "job": "aa8ba59858bc4464a8a1ca623a2a2ca0",
+              "receipt_sha256": "f0862bb1846c19a4bc527e5377069227e3ea9512ca84f279598f1115bf89987c"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488",
+            "part_energy.csv": "e5ef102a8144774a5844adf64071d4822a6fd3f2518e8384fafd240dd8625b40"
+          }
+        },
+        "explicit": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "f082dd74e70844088034b4b635a5ea91",
+              "receipt_sha256": "71cb82f77308363be0fd783cf125ac40c5c7028111e74cd5962bb9f9a5c25b8e"
+            },
+            "full": {
+              "job": "2ad13bd7fea04186b675a8f990933631",
+              "receipt_sha256": "5d388fc8f34a612b36644e14c3f9eb1007198b44c683dec34405a637bb51b829"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488",
+            "part_energy.csv": "e5ef102a8144774a5844adf64071d4822a6fd3f2518e8384fafd240dd8625b40"
+          }
+        },
+        "extract": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "47f587d849704a0595bb50c2c923acaa",
+              "receipt_sha256": "f1ff676e632335cfc753cf5b7bfa4f9b13f04a10f2b66ad92796f5628e15bc5d"
+            },
+            "full": {
+              "job": "327d154e8e8d45248b3422bebd88c04b",
+              "receipt_sha256": "ece7bf24b781850cb22f0b1189696b8ccb45f12d77602460a9cdac1a9fbb4680"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": "d81c6a91f0fedd6580815fea5604d0a72dd32a51b6aab82ee5bc37cecb20fa9b"
+          }
+        }
+      },
+      "samples": 3,
+      "values": [
+        [
+          10,
+          0.0,
+          2.0
+        ],
+        [
+          20,
+          0.0,
+          99.0
+        ],
+        [
+          30,
+          0.0,
+          4.0
+        ]
+      ],
+      "values_sha256": "01b2c5e250c19dd7505cd50c037906583f844c6d6e390ec03e72b36bde627b32"
+    },
+    "ok01": {
+      "header": "  MAT. # = +20 inten=3 kinen=1 ",
+      "inputs": {
+        "glstat": "c4ef588950c738f346b5b4961eae18fd904873b138a63084ce75d40117e63ac6",
+        "matsum": "74908528498015a9f35ba7a0b7237c6c8c1a2f98ae6e2ccc935077b3b795d762"
+      },
+      "modes": {
+        "auto": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "d184401fb5d545ac849fd3585171a711",
+              "receipt_sha256": "e7b913d2101868b039c3a442bd81f6c3a02e0530642e8bbf27d546dc5b51b274"
+            },
+            "full": {
+              "job": "253312eacdc44b71acfee9db66c49bdf",
+              "receipt_sha256": "967ac6fb57598dc736ec48317aade2072a1789533617bf0a1cd9bcf3011e2ccf"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488",
+            "part_energy.csv": "e5ef102a8144774a5844adf64071d4822a6fd3f2518e8384fafd240dd8625b40"
+          }
+        },
+        "explicit": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "ff29cbfbc75246cbbea9d4947a7b0269",
+              "receipt_sha256": "52638c47efc4856b1d5444e249457d8c0cef91ce9490e812542dd615fedfc078"
+            },
+            "full": {
+              "job": "f19d29f4b95c4638bb89b60998cbefa8",
+              "receipt_sha256": "e50cef710dae9f6308820f700393e4eac402e2f06da73e264190ad4bb92f8c05"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488",
+            "part_energy.csv": "e5ef102a8144774a5844adf64071d4822a6fd3f2518e8384fafd240dd8625b40"
+          }
+        },
+        "extract": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "5d74578462774423b80045e9c459dd46",
+              "receipt_sha256": "8e56952476255e46dfcba636457f8ce7c03a3179f6a081e12c22e9ba3080be3a"
+            },
+            "full": {
+              "job": "b85bb59af8324d90acf2cde91cb29ac3",
+              "receipt_sha256": "52934c31e75c536ab58626849a4ce001501cea2e6b220d00ef3152ec1ad5ca83"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": "d81c6a91f0fedd6580815fea5604d0a72dd32a51b6aab82ee5bc37cecb20fa9b"
+          }
+        }
+      },
+      "samples": 3,
+      "values": [
+        [
+          10,
+          0.0,
+          2.0
+        ],
+        [
+          20,
+          0.0,
+          99.0
+        ],
+        [
+          30,
+          0.0,
+          4.0
+        ]
+      ],
+      "values_sha256": "01b2c5e250c19dd7505cd50c037906583f844c6d6e390ec03e72b36bde627b32"
+    },
+    "ok02": {
+      "header": "\tMaT.\t#=020 inten=3 kinen=1",
+      "inputs": {
+        "glstat": "c4ef588950c738f346b5b4961eae18fd904873b138a63084ce75d40117e63ac6",
+        "matsum": "517f859994e20a2f9b0a1ab31c5bacfb1d9bdba2ec736fdb622fc3e6ecee67d3"
+      },
+      "modes": {
+        "auto": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "3d5c1e5efa1a433aa6f51a017857229a",
+              "receipt_sha256": "d38aa9a2ff6c8594abd758c3e2ffa707a11da474cffd2bf653a2d8014d59e795"
+            },
+            "full": {
+              "job": "963af8565b5e4f23a28e13dd79b9b194",
+              "receipt_sha256": "53839cd39a856aba181b04e1f750c90bff48425de230bad982db98d9114b314d"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488",
+            "part_energy.csv": "e5ef102a8144774a5844adf64071d4822a6fd3f2518e8384fafd240dd8625b40"
+          }
+        },
+        "explicit": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "fb0c9b89f1aa4de2bd69358292ad8dda",
+              "receipt_sha256": "e454cb6b4dc5886ffbbb4b7e79e84245440be757545470398da86d199bad592d"
+            },
+            "full": {
+              "job": "f9d724bf139347ce8fb013ee96dfec96",
+              "receipt_sha256": "fdbc7d4c9304c46ae7c9c5b3f41aa6ebf6a24499a8d62aab6fc67e3d800dd492"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488",
+            "part_energy.csv": "e5ef102a8144774a5844adf64071d4822a6fd3f2518e8384fafd240dd8625b40"
+          }
+        },
+        "extract": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "ae7b940101e74430ad8638c722bbc6a6",
+              "receipt_sha256": "b9b198cb5fe851933ec0a072260e0e0fb5ae72c1a51b2d91ed778bed998c01ac"
+            },
+            "full": {
+              "job": "bf5f39f75d4240f7ae7d1f6465767752",
+              "receipt_sha256": "eb753c5c2a788e9cef46a7038ea351e133afeeaba803a59642e46ba0fa6c2e54"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": "d81c6a91f0fedd6580815fea5604d0a72dd32a51b6aab82ee5bc37cecb20fa9b"
+          }
+        }
+      },
+      "samples": 3,
+      "values": [
+        [
+          10,
+          0.0,
+          2.0
+        ],
+        [
+          20,
+          0.0,
+          99.0
+        ],
+        [
+          30,
+          0.0,
+          4.0
+        ]
+      ],
+      "values_sha256": "01b2c5e250c19dd7505cd50c037906583f844c6d6e390ec03e72b36bde627b32"
+    },
+    "ok03": {
+      "header": "mat.# = 20 inten=3D+0 kinen=1",
+      "inputs": {
+        "glstat": "c4ef588950c738f346b5b4961eae18fd904873b138a63084ce75d40117e63ac6",
+        "matsum": "3b46021af702d0cdecaa7cdf99d675babacaec63c58b5fb17fbdae89faaa0199"
+      },
+      "modes": {
+        "auto": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "b684adbae30844cf894ee834a3603e56",
+              "receipt_sha256": "3a2fd9d0a407b326709c10602705c247d374a9852fac8fc55215c3eaea6cb00e"
+            },
+            "full": {
+              "job": "95de497c5da74fe680521b2ba07786d2",
+              "receipt_sha256": "c24303b5869b0a55c2e69bea6de20bba117ff5bceed37e8e963171d0323e415e"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488",
+            "part_energy.csv": "e5ef102a8144774a5844adf64071d4822a6fd3f2518e8384fafd240dd8625b40"
+          }
+        },
+        "explicit": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "3b9126b4923047ca9d577200ce23a5d0",
+              "receipt_sha256": "0d90b8bac9a5057bc65a1600de89d8267b9f7ec879999033e1d52af912282ad4"
+            },
+            "full": {
+              "job": "2a00c172b11e4ad3abfb8e644804efde",
+              "receipt_sha256": "5a002ba04857195744dbbbb2006b67f72112597603f1cffb347bd322a39ed8bc"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "4686c6c8389f970196963ec6a13ff746788783b2164d1957717d65a803ff7488",
+            "part_energy.csv": "e5ef102a8144774a5844adf64071d4822a6fd3f2518e8384fafd240dd8625b40"
+          }
+        },
+        "extract": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "845d32bd88a4429f9cb0ea99e0da3fa5",
+              "receipt_sha256": "dbe4ec8289d89e8f3c11d0692886a00111bfe8d86d68f8b94d6cead78e262907"
+            },
+            "full": {
+              "job": "2ade9a4849694a3f98517152b56d46b2",
+              "receipt_sha256": "c468a00ab7770bcd4c5ed5a52f77a18422201cf7494fc1cfffb36e960533d50d"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": "d81c6a91f0fedd6580815fea5604d0a72dd32a51b6aab82ee5bc37cecb20fa9b"
+          }
+        }
+      },
+      "samples": 3,
+      "values": [
+        [
+          10,
+          0.0,
+          2.0
+        ],
+        [
+          20,
+          0.0,
+          99.0
+        ],
+        [
+          30,
+          0.0,
+          4.0
+        ]
+      ],
+      "values_sha256": "01b2c5e250c19dd7505cd50c037906583f844c6d6e390ec03e72b36bde627b32"
+    },
+    "plate": {
+      "header": null,
+      "inputs": {
+        "glstat": "eb6c8d60cd59843f80874a8e4a423ecc630108a7b89f3c5d56b49bdd1ab8df3c",
+        "matsum": "40ac178ccd51075e440042c7c2d6cfbf581cdd156c7e1b0ceae586970fd01ac8"
+      },
+      "modes": {
+        "auto": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "957ab132271840b4a75959a4102dbe43",
+              "receipt_sha256": "bdd58a8e997a0c451555fa6395d757cadd016f44587b10f20c223234c4fe8079"
+            },
+            "full": {
+              "job": "06c4c674a5ee4ea29c8870cd96459e6d",
+              "receipt_sha256": "9a7efd80128b183f4d61c74c6a1083464c609f341868e4595810c6d6a59988e1"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "6c6539d29d4d57328979d5dbc2787ef87b03616ba5f0bb6e15f1152edbb84b7e",
+            "part_energy.csv": "3268e10131b930bc2cf89836718978fe7ad56027ee641cf3821547f0e341c792"
+          }
+        },
+        "explicit": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "f772ad5002c44063911057119da1ed79",
+              "receipt_sha256": "51ceadf99945c1c74a6a8f15dd05b838d2037f0cc2ff5de4bff83dba1a5d2e54"
+            },
+            "full": {
+              "job": "0f3c381eabdd40c8847bf5e26fd0a30a",
+              "receipt_sha256": "a7eae4d92edc26eec9ef8de174de16ce663bf5b007fa1450abe089366a3e0c0c"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "6c6539d29d4d57328979d5dbc2787ef87b03616ba5f0bb6e15f1152edbb84b7e",
+            "part_energy.csv": "3268e10131b930bc2cf89836718978fe7ad56027ee641cf3821547f0e341c792"
+          }
+        },
+        "extract": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "b4bc56284e234ab8bcee0794df293045",
+              "receipt_sha256": "fa72bd88a998ea12fd6680b49da713370b6716b4603cd02a629848e275b515e7"
+            },
+            "full": {
+              "job": "3ad2773b4b614be8abb97c178b920090",
+              "receipt_sha256": "47b8a72628112b89de2528a016758d2855561c2000d4edef5a435e7e81703431"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": "c1f0f8a9145f7d7cde30e1000f840d503c1c2ef22a63fe7c384dbc6eba82ed28"
+          }
+        }
+      },
+      "samples": 3,
+      "values": null,
+      "values_sha256": "fe503670f7c3ca2ad4ed6608abd29692d842cf58f415088078fa90a4bc94992c"
+    }
+  },
+  "native_executed": false,
+  "records_sha256": "1b6aeb8fe39e8c4cbed10e132c841920be657104f84e30dc299d1d020daaa840",
+  "run_driver_sha256": "46d62baa82a812f22f3001c14cbb3323828150cef05c448bd992a0708d781bef",
+  "solver_executed": false,
+  "source": {
+    "changed": [],
+    "count": 1390,
+    "head": "9b0884447e32078a2b9ca6ec9fec9773be445b4c",
+    "modules": {
+      "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+      "src/ls_prepost_mcp/compact_server.py": "2c633280ca209a7e3621b80c09acb0640bc72ad33df30d82becac8330c5e640c",
+      "src/ls_prepost_mcp/config.py": "7d58190a6aff3175ca2e68614fc4ff8bc0b24b94cb2b8c144dbeba6d199bab56",
+      "src/ls_prepost_mcp/core/contracts.py": "2132feb271dc1b536fa3b1e645dc5e1172f6366359bd057b1fe28b74d36762ca",
+      "src/ls_prepost_mcp/domain/results/ascii_matsum.py": "d62f68aa8696d91975b38037ee90a6fa05cb84393acb41185579a68d3f08c812",
+      "src/ls_prepost_mcp/domain/results/ascii_records.py": "4ecfadc5948634de747466b7c479ac0223b5a2768f07b897d11ae974077fdc2d",
+      "src/ls_prepost_mcp/domain/results/energy.py": "e55a0a4d1572d8c60061b5a484d982ff9e652729ed580631069efdfcfee73f85",
+      "src/ls_prepost_mcp/domain/results/energy_readers.py": "4c759076710706c89949e17d460a8f233e9065cdf8ec0b9551f92b493735db21",
+      "src/ls_prepost_mcp/domain/results/lasso_backend.py": "bd887ee0dff227d2c7c436a87d941b4b4310b7b14a6a7f12354e9c03d946a344",
+      "src/ls_prepost_mcp/domain/results/mpp_shards.py": "ca6189e5f50490d0f2aa570401f394eda04450dc15747ce8db33c2edbb15031c",
+      "src/ls_prepost_mcp/energy_tools.py": "aced8022cce584c70b31d29ce66b079293f6eb5e0f25e5f47a6ab7c737ee19ad",
+      "src/ls_prepost_mcp/jobs.py": "c1d442603221cf453911431fa92d84f6cbdac99338f92c7c06a559b8adb5cea2",
+      "src/ls_prepost_mcp/post_backend.py": "306fdc6c2a758dcd7675aa891c29c73d2fdecda9327fbdc84623f313124ce132",
+      "src/ls_prepost_mcp/results_target_tools.py": "b96d67f06013a9ce66be87b8a9520f33c50957aab889c390c4452a3831800e5a",
+      "src/ls_prepost_mcp/server.py": "71b954884d081c281fb98918f8a2adc58fc9a03683847bfda621fbf0012cd640"
+    },
+    "snapshot": "425934716f2424db0031de24dab1e3cb6ba0719822e832cf8f3baf611fa3a3bc",
+    "tree": "2c72f8fce4ffe1ffd3d09eeeb0846fe4b4f62fc1"
+  }
+}

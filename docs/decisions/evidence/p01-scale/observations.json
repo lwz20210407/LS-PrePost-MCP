@@ -1,0 +1,261 @@
+{
+  "task": "P01",
+  "level": "L1",
+  "scope": "Public mesh array, host-only. No private model or Keyword Manager comparison.",
+  "base_revision": "b017fa74d917a125c60bd52605eeee14b0807165",
+  "platform": "Windows",
+  "python": "3.11.15",
+  "dependencies": {
+    "mcp": "1.30.0",
+    "ansys-dyna-core": "0.12.1",
+    "numpy": "2.4.6",
+    "psutil": "5.9.8"
+  },
+  "candidate_lf_sha256": {
+    "examples/workflows/model_inventory.py": "999017e930290c3eee4db80a44b8cc76ed3d0f0ee29db8d20f8650abbcef1078",
+    "tests/test_model_inventory.py": "aec647e0dd6b04dda7f9687aba98917bd8ea0bd639e9cea041bff4399b96e244"
+  },
+  "seed": {
+    "case": "example-20",
+    "page": "https://lsdyna.synopsys.com/example-20/",
+    "download": "https://lsdyna.synopsys.com/wp-content/uploads/dynaexamples/ex_20_thin_shell_elform_16.k.zip",
+    "zip_sha256": "d5de261d8ad97cacce7040fb7784c2ba686ba3c6ba4747042bd6da45523f655f",
+    "zip_bytes": 40296,
+    "member": "ex_20_thin_shell_elform_16.k",
+    "input_sha256": "106d96fa2564f8940dfd22a7ffc1d28c87ee1da983cf0c8930f6fd947bb52627",
+    "size_bytes": 185248
+  },
+  "fixture": {
+    "copies": 207,
+    "generator_base": "a67a31de85ef87a8a75208967d5b7c5092e7c799",
+    "generator_lf_sha256": "7c4feb3685862f5865409fc12c4a748a92f8975ac652c4c143dd6e455d404a40",
+    "size_bytes": 33244328,
+    "sha256": "b7445274a587d56861e50acaa2d6a74ffdb4b8ac89a8a26e4067a1e4e9b0d004",
+    "nodes": 324137,
+    "shells": 301392,
+    "parts": [
+      {
+        "entity_id": 1,
+        "entity_type": "part",
+        "material_id": 1,
+        "section_id": 1,
+        "node_count": 227079,
+        "element_counts": {
+          "solid": 0,
+          "shell": 211968
+        },
+        "bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            10.0,
+            10.0,
+            206.0
+          ]
+        ]
+      },
+      {
+        "entity_id": 2,
+        "entity_type": "part",
+        "material_id": 1,
+        "section_id": 1,
+        "node_count": 97083,
+        "element_counts": {
+          "solid": 0,
+          "shell": 89424
+        },
+        "bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            206.0
+          ]
+        ]
+      }
+    ],
+    "shared_nodes": 25,
+    "set_101_nodes": [
+      1,
+      1000001,
+      1005150,
+      318987
+    ],
+    "set_102_shells": [
+      1,
+      301392
+    ]
+  },
+  "model_info_limit_seconds": 60,
+  "native_executed": false,
+  "solver_executed": false,
+  "runs": [
+    {
+      "profile": "compact",
+      "filters": {},
+      "selected_pids": [
+        1,
+        2
+      ],
+      "counts": {
+        "solid": 0,
+        "shell": 301392
+      },
+      "model_info": {
+        "seconds": 14.237745900001755,
+        "payload_bytes": 2199,
+        "elapsed_since_entry": 20.174420300001657,
+        "within_60s": true
+      },
+      "query_entities": {
+        "seconds": 3.9910209000008763,
+        "payload_bytes": 1142
+      },
+      "receipt": {
+        "job_id": "977238c8ded64b68a0be4ca462a7c65c",
+        "sha256": "e210a8ba8fb8dbded1b79def4eb02322993989659307cac15f42eed7da6f61de"
+      },
+      "entry_seconds": 25.600985000000946,
+      "process_wall_seconds": 29.39627599999949,
+      "exit_code": 0,
+      "json_bytes": 3087,
+      "inventory_sha256": "307d48cba5d65612bff2483757310f5ed1158a7582b03c9570a5469db3e9f5a2",
+      "peak_server_working_set_bytes": 718532608
+    },
+    {
+      "profile": "full",
+      "filters": {
+        "pid": 2,
+        "mid": 1,
+        "secid": 1
+      },
+      "selected_pids": [
+        2
+      ],
+      "counts": {
+        "solid": 0,
+        "shell": 89424
+      },
+      "model_info": {
+        "seconds": 12.846617800001695,
+        "payload_bytes": 2199,
+        "elapsed_since_entry": 17.722280700003466,
+        "within_60s": true
+      },
+      "query_entities": {
+        "seconds": 4.064372000000731,
+        "payload_bytes": 967
+      },
+      "receipt": {
+        "job_id": "cd1bb5f03a6c4e3e87acffa8096a2260",
+        "sha256": "f04ec0406cdfc1d13be7d9239396a7522cbb9124b0145b25328258653bda2c22"
+      },
+      "entry_seconds": 23.292792300002475,
+      "process_wall_seconds": 27.31939870000133,
+      "exit_code": 0,
+      "json_bytes": 2686,
+      "inventory_sha256": "fc038fd32a6ff06427b0be4da9238e7a4a516832404a54dd6f75b8f343825679",
+      "peak_server_working_set_bytes": 699232256
+    }
+  ],
+  "global_sha256": "4b2b3a51ca49c5f2c17f3385242bb9b0cd045738b85feb6a660632d2bbf32935",
+  "global_inventory": {
+    "parts": [
+      {
+        "keyword": "*PART",
+        "file": "case.k",
+        "line": 4,
+        "pid": 1,
+        "heading": "Region A",
+        "secid": 1,
+        "mid": 1,
+        "eosid": null,
+        "hgid": null
+      },
+      {
+        "keyword": "*PART",
+        "file": "case.k",
+        "line": 7,
+        "pid": 2,
+        "heading": "Region B",
+        "secid": 1,
+        "mid": 1,
+        "eosid": null,
+        "hgid": null
+      }
+    ],
+    "materials": [
+      {
+        "keyword": "*MAT_ELASTIC",
+        "file": "case.k",
+        "line": 13,
+        "mid": 1
+      }
+    ],
+    "sections": [
+      {
+        "keyword": "*SECTION_SHELL",
+        "file": "case.k",
+        "line": 10,
+        "secid": 1
+      }
+    ],
+    "sets": [
+      {
+        "keyword": "*SET_NODE_LIST",
+        "file": "case.k",
+        "line": 625546,
+        "sid": 101,
+        "members": 4,
+        "member_form": "list"
+      },
+      {
+        "keyword": "*SET_SHELL_LIST",
+        "file": "case.k",
+        "line": 625549,
+        "sid": 102,
+        "members": 2,
+        "member_form": "list"
+      }
+    ],
+    "elements": {
+      "*ELEMENT_SHELL": 301392
+    },
+    "mesh_checked": false
+  },
+  "rejected_filter": {
+    "profile": "compact",
+    "copies": 2,
+    "shells": 2912,
+    "source_sha256": "edb4e68d1a48ccfa1f1aea4daf0d4b912c13d3ef21cf43819df7f136380b7ba4",
+    "filters": {
+      "pid": 3
+    },
+    "exit_code": 1,
+    "query_receipts": 0,
+    "inventory_written": false
+  },
+  "regression": {
+    "min": {
+      "tests": 5,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 4,
+      "passed": 1
+    },
+    "full": {
+      "tests": 22,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 22
+    }
+  }
+}

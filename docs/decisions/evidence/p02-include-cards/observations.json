@@ -1,0 +1,357 @@
+{
+  "task": "P02",
+  "corpus": "include_contact",
+  "source": {
+    "worktree_head": "99be7d8c3f0c8c6f92f9a45b98e92de5b81505f9",
+    "working_tree_dirty": true,
+    "git_tree": "7280885c8a717fd87163cb4a24fe0af33bbd11b9",
+    "lf_sha256": {
+      "examples/workflows/include_card_edits.py": "eeb95dfc7803d260cbf14ea082a3de3e08b3343eecf52fb0c382bc26f13a863d",
+      "examples/workflows/include_impact.py": "70222fb8ee7291dbdf42b406606645a40aea83394edc08656b888a3ad0a5beb2",
+      "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+      "src/ls_prepost_mcp/service.py": "28666dc3e52db0a12b3bc72e27eabd1a0300614863149292aaf7160e4487bc6b",
+      "src/ls_prepost_mcp/embedded.py": "393209842059ee070c84682019b382b881022f4c6eba95012cf0353c82d4a593",
+      "src/ls_prepost_mcp/model_save.py": "2b4ac028425c53f143350078e4a2cb4f7c048402aa5225e0316f06cf366d5f5e",
+      "src/ls_prepost_mcp/model_target_tools.py": "4309acf9fbf0d99128d945cc0eda9bb582a13f1dfdb61bb61e02ef57bb9cbc0f"
+    }
+  },
+  "input_files": {
+    "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+    "bolted_connection_a.k": "409f5168355c5f364c87557e70b6ec7076f44d3441450150b11bb8263ae16794",
+    "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+    "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665"
+  },
+  "target": "bolted_connection_a.k",
+  "parameters": [
+    {
+      "keyword": "*CONTROL_TERMINATION",
+      "field": "endtim",
+      "line": 82,
+      "token": "&tEnd",
+      "source": "5.0",
+      "value": 5.0,
+      "expression": false,
+      "units": "ms"
+    },
+    {
+      "keyword": "*DATABASE_BINARY_D3PLOT",
+      "field": "dt",
+      "line": 135,
+      "token": "&dtPlot",
+      "source": "TEnd/100.0",
+      "value": 0.05,
+      "expression": true,
+      "units": "ms"
+    }
+  ],
+  "sigy_gpa": [
+    0.18,
+    0.19
+  ],
+  "inserted": {
+    "mid": 901,
+    "ro": 7.85e-06,
+    "e": 210.0,
+    "pr": 0.3
+  },
+  "columns": [
+    41,
+    50
+  ],
+  "runs": [
+    {
+      "profile": "full",
+      "version": "4.13.0.1",
+      "executable_sha256_post_run": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "report_sha256": "96bc5fc69fb42be11a402b0527d7fd9b498a79f627204bb0624a3c9c5a64e1dd",
+      "edits": [
+        {
+          "operation": "set",
+          "job_id": "a89adabf0ca84e02b3c669efeaa30f49",
+          "line": 159,
+          "manifest_sha256": "2e8e8787d8d0e85a007fdfc804432d3d2a12443dfc094a8697e935e4bb0fac6b",
+          "target_sha256": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+          "unchanged_files": 3
+        },
+        {
+          "operation": "insert",
+          "job_id": "a009cf752cba40cebf5ca0a3d0989128",
+          "line": 157,
+          "manifest_sha256": "c148709063735aa7f14011761e4ed48a023ab95fb84063a03cd2c01d7402a0d6",
+          "target_sha256": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+          "unchanged_files": 3
+        },
+        {
+          "operation": "delete",
+          "job_id": "e865e54e33424cb58c5bb05170705b62",
+          "line": 157,
+          "manifest_sha256": "744b42d127e4a14a6d1609cec4c2c976050449e9231d11760ed498aaaf5c48af",
+          "target_sha256": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+          "unchanged_files": 3
+        }
+      ],
+      "rejected": {
+        "job_id": "876e2bf81f0744aaa461e1a5dbf92d6f",
+        "status": "failed",
+        "dangling": {
+          "kind": "material",
+          "id": 10,
+          "keyword": "*PART",
+          "file": "bolted_connection_a.k",
+          "line": 153,
+          "field": "mid",
+          "row": 10
+        },
+        "manifest_sha256": "ad1d03d7914f143f1c597942940dbba87def8dec8ce93ed99ca2a64ba6e275eb",
+        "artifacts": 0,
+        "published_deck": false
+      },
+      "saves": [
+        {
+          "operation": "insert",
+          "job_id": "bf725c12e3e9429f909aafbd28b130fb",
+          "manifest_sha256": "3cb562596d7e65961cc4a835566ac26cd2bc25550457ca0b01078dacd7616dd7",
+          "target_sha256": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+          "tree_sha256": "208b353d1d4e57c31f043cabc74df2d8c94ff5401253bb3750f1fbb24d25c23c",
+          "raw_reopen": true,
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ],
+          "processes": [
+            {
+              "phase": "before_save",
+              "job_id": "bbe3df0259bd4a9e839bc5e0547144f9",
+              "manifest_sha256": "46bcd9a75820e371ad20e90e591507938c9143db4c158488808c2dd0015871f3",
+              "input_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+              "status": "succeeded",
+              "engine_status": "unverified",
+              "exit": 0,
+              "graphics": false,
+              "timed_out": false,
+              "diagnostics": [],
+              "input_config_modified": false,
+              "embedded_python": "3.10.18"
+            },
+            {
+              "phase": "after_reopen",
+              "job_id": "a478e925efe242268e68e5b1f30fbf11",
+              "manifest_sha256": "c3d1985d0a777172e3ea853097361525b245ef7d4da3d3a556477d3b0b37a560",
+              "input_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+              "status": "succeeded",
+              "engine_status": "unverified",
+              "exit": 0,
+              "graphics": false,
+              "timed_out": false,
+              "diagnostics": [],
+              "input_config_modified": false,
+              "embedded_python": "3.10.18"
+            }
+          ]
+        },
+        {
+          "operation": "delete",
+          "job_id": "5e56812b365c428f826892ccd8092558",
+          "manifest_sha256": "61f6f8d24360a2fce6d885643239451aee4df189acc198e624c3deb6c862beb7",
+          "target_sha256": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+          "tree_sha256": "22d8c5775eeae8f9dac04fffabeb4518fc607bf0cb02794debcd4a16dca7aef8",
+          "raw_reopen": true,
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ],
+          "processes": [
+            {
+              "phase": "before_save",
+              "job_id": "6d4d30c33d7f4a1bbebb30dc6c70bf68",
+              "manifest_sha256": "e50ce3d530b43fd84cb59854592c12384cf3bdef3a2d34037ec9e78452232409",
+              "input_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+              "status": "succeeded",
+              "engine_status": "unverified",
+              "exit": 0,
+              "graphics": false,
+              "timed_out": false,
+              "diagnostics": [],
+              "input_config_modified": false,
+              "embedded_python": "3.10.18"
+            },
+            {
+              "phase": "after_reopen",
+              "job_id": "11e249077d7f4e3fbe1c81549a61a9da",
+              "manifest_sha256": "a9cc52080e1fc5139394c0e8c2aa5162a69ff6d69f0878c7d49fac7e5d22d63b",
+              "input_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+              "status": "succeeded",
+              "engine_status": "unverified",
+              "exit": 0,
+              "graphics": false,
+              "timed_out": false,
+              "diagnostics": [],
+              "input_config_modified": false,
+              "embedded_python": "3.10.18"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "compact",
+      "version": "4.14.0.1",
+      "executable_sha256_post_run": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "report_sha256": "5e65460b1dec04559a91f51c50937d501e4f50eeba62419c4d345cf8baeae615",
+      "edits": [
+        {
+          "operation": "set",
+          "job_id": "b5ca3bd9eaf9427a98c06cab5c0d79e0",
+          "line": 159,
+          "manifest_sha256": "f359aab2d12ea05fe3ca18462674e96dfd5ad769980514c3ef958839c125ba7d",
+          "target_sha256": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+          "unchanged_files": 3
+        },
+        {
+          "operation": "insert",
+          "job_id": "ef79263119714417a72428c64319b652",
+          "line": 157,
+          "manifest_sha256": "961f9092c3d1160f452cad01ac99f14a5c570408fe9a27552be937de2cfde663",
+          "target_sha256": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+          "unchanged_files": 3
+        },
+        {
+          "operation": "delete",
+          "job_id": "9870856d1e0440b5aa96518ca69908a2",
+          "line": 157,
+          "manifest_sha256": "3a193abec042fdc34ecc54099c9ebec642c10a235675344d0f6b3d7d10489302",
+          "target_sha256": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+          "unchanged_files": 3
+        }
+      ],
+      "rejected": {
+        "job_id": "f30eff0699da44beada203475cd723e3",
+        "status": "failed",
+        "dangling": {
+          "kind": "material",
+          "id": 10,
+          "keyword": "*PART",
+          "file": "bolted_connection_a.k",
+          "line": 153,
+          "field": "mid",
+          "row": 10
+        },
+        "manifest_sha256": "6982970402f98d5e38f625ac3b5536d340b223750a6c61ebb9c865d68b1f3291",
+        "artifacts": 0,
+        "published_deck": false
+      },
+      "saves": [
+        {
+          "operation": "insert",
+          "job_id": "7e35314b02924f33b0a5ccd26a7271ae",
+          "manifest_sha256": "af8fa7f704c8fbf203caf0e52464ef26a69a25e80d66c88cbc207f34943ce71a",
+          "target_sha256": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+          "tree_sha256": "208b353d1d4e57c31f043cabc74df2d8c94ff5401253bb3750f1fbb24d25c23c",
+          "raw_reopen": true,
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ],
+          "processes": [
+            {
+              "phase": "before_save",
+              "job_id": "267323adde3f4f10aa9cd6a09d65fd5d",
+              "manifest_sha256": "9476f1a906062336667e858b8b95775a800f2ca17c71261962d08e5eb7ed96bb",
+              "input_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+              "status": "succeeded",
+              "engine_status": "unverified",
+              "exit": 0,
+              "graphics": false,
+              "timed_out": false,
+              "diagnostics": [],
+              "input_config_modified": false,
+              "embedded_python": "3.10.9"
+            },
+            {
+              "phase": "after_reopen",
+              "job_id": "b5ede0d30417464ca5773010d2df08a6",
+              "manifest_sha256": "f5655a88a4b6f67c1b6f7644cac29e5ef4a4a33335ff73dd7b99459911feeffb",
+              "input_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+              "status": "succeeded",
+              "engine_status": "unverified",
+              "exit": 0,
+              "graphics": false,
+              "timed_out": false,
+              "diagnostics": [],
+              "input_config_modified": false,
+              "embedded_python": "3.10.9"
+            }
+          ]
+        },
+        {
+          "operation": "delete",
+          "job_id": "68ebc98ebf924f23980ea0729d2bbd97",
+          "manifest_sha256": "0e35c7f1235365d801a35829abe292816a929c996ac8916ac79a7358cc065577",
+          "target_sha256": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+          "tree_sha256": "22d8c5775eeae8f9dac04fffabeb4518fc607bf0cb02794debcd4a16dca7aef8",
+          "raw_reopen": true,
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ],
+          "processes": [
+            {
+              "phase": "before_save",
+              "job_id": "fb37ea9e3f434d6999ff03eba74056d5",
+              "manifest_sha256": "ab591165c53027b5ba518068f972e6c8fb6ef04c30425ddac9a95808843c5fb2",
+              "input_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+              "status": "succeeded",
+              "engine_status": "unverified",
+              "exit": 0,
+              "graphics": false,
+              "timed_out": false,
+              "diagnostics": [],
+              "input_config_modified": false,
+              "embedded_python": "3.10.9"
+            },
+            {
+              "phase": "after_reopen",
+              "job_id": "d99a1f387b16477e8343f1af873148c9",
+              "manifest_sha256": "d0fc80d0fdc93d68c98e955f5d895da37ce29eefbba792c89786bc11b7d0c166",
+              "input_sha256": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+              "status": "succeeded",
+              "engine_status": "unverified",
+              "exit": 0,
+              "graphics": false,
+              "timed_out": false,
+              "diagnostics": [],
+              "input_config_modified": false,
+              "embedded_python": "3.10.9"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "solver_validated": false,
+  "native_material_fields_verified": false
+}

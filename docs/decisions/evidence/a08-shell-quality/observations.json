@@ -1,0 +1,1881 @@
+{
+  "schema_version": 1,
+  "task": "A08",
+  "fixture_lf": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+  "templates_lf": {
+    "shell_face_duplicates": "14022a93d7141858faa514397e96aeaccb4bd4c0093baa122bae088e448f5535",
+    "shell_edge_topology": "207d0640cfa44d30b6abc6e30a1eea0904134028be2c2b40cb3c0222f7c2c632",
+    "shell_corner_quality": "d53c930b6a64d1cf48490c806c08818bace565c7aead9d3cc3b06bfd6c7361d4",
+    "shell_warpage": "757229b27a69573c8caa032a713e5d16a5ce4b7d1c1d9c8e48fef9de5bdcae4c"
+  },
+  "captures": [
+    {
+      "file_version": "4.10.0.1",
+      "test_count": 4,
+      "report_sha256": "910411f6aed930058cb9ab87728db20720111ca80a60091d732a44bdc4add7f9",
+      "snapshot": "86b99c1641a5ac2854a60042a448560fb30beb24fac097fcdd57c7cb333a12f9",
+      "git_revision": null,
+      "working_tree_dirty": null
+    },
+    {
+      "file_version": "4.11.0.1",
+      "test_count": 4,
+      "report_sha256": "ccd2a2e98e2c8d65d85179ecca5dd7192f3705bc8eb4c8a84ab28224fb5a686e",
+      "snapshot": "86b99c1641a5ac2854a60042a448560fb30beb24fac097fcdd57c7cb333a12f9",
+      "git_revision": null,
+      "working_tree_dirty": null
+    },
+    {
+      "file_version": "4.12.0.1",
+      "test_count": 4,
+      "report_sha256": "93ce5f4dfb32df61604087e222fa71cfe6fbcf4d9f3f4d96e873fa05b98574a7",
+      "snapshot": "86b99c1641a5ac2854a60042a448560fb30beb24fac097fcdd57c7cb333a12f9",
+      "git_revision": null,
+      "working_tree_dirty": null
+    },
+    {
+      "file_version": "4.13.0.1",
+      "test_count": 4,
+      "report_sha256": "04da10d182c3d5f86ea9ea89b0debef8a33c86b807aff67e761dcc4f9bbbef47",
+      "snapshot": "86b99c1641a5ac2854a60042a448560fb30beb24fac097fcdd57c7cb333a12f9",
+      "git_revision": null,
+      "working_tree_dirty": null
+    }
+  ],
+  "successes": 32,
+  "expected_rejections": 32,
+  "recipe_jobs": [
+    {
+      "case": "shells",
+      "recipe": "shell_face_duplicates",
+      "part_id": 999999,
+      "version": "4.10.0.1",
+      "mode": "c",
+      "job_id": "009b25e8c4e54ab880db0283a261ed06",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Missing or duplicate part"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_face_duplicates",
+      "part_id": 11,
+      "version": "4.10.0.1",
+      "mode": "c",
+      "job_id": "8bfc908bf62b443386f821920a0cae9f",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "30b1242c2de78db4a453c54a873c8a06aef8029a839da9f107347f935a02b087",
+      "reference": {
+        "duplicate_groups": 1,
+        "surplus_faces": 2,
+        "reversed_faces": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_face_duplicates",
+      "part_id": 11,
+      "version": "4.10.0.1",
+      "mode": "runc",
+      "job_id": "a682e1c10282436080897e1b4a71f46c",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "30b1242c2de78db4a453c54a873c8a06aef8029a839da9f107347f935a02b087",
+      "reference": {
+        "duplicate_groups": 1,
+        "surplus_faces": 2,
+        "reversed_faces": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_face_duplicates",
+      "part_id": 999999,
+      "version": "4.10.0.1",
+      "mode": "runc",
+      "job_id": "c49af10eb15c40d182b9960dce612d4b",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Missing or duplicate part"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_edge_topology",
+      "part_id": 11,
+      "version": "4.10.0.1",
+      "mode": "c",
+      "job_id": "043e2e50f3034daf92869e8d4da5a086",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 20,
+      "sha256": "c1749483dcb2b2c37064935400d7ecd2c9360e5a583a100dfaa5bfec6b4b52fe",
+      "reference": {
+        "free_edges": 14,
+        "nonmanifold_edges": 4,
+        "winding_conflicts": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_edge_topology",
+      "part_id": 11,
+      "version": "4.10.0.1",
+      "mode": "runc",
+      "job_id": "7f3d9d651bd94d1bbd2bbd20726db6ec",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 20,
+      "sha256": "c1749483dcb2b2c37064935400d7ecd2c9360e5a583a100dfaa5bfec6b4b52fe",
+      "reference": {
+        "free_edges": 14,
+        "nonmanifold_edges": 4,
+        "winding_conflicts": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_edge_topology",
+      "part_id": 999999,
+      "version": "4.10.0.1",
+      "mode": "runc",
+      "job_id": "8640962c7b9c40d6b42374198d2e5c7f",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Missing or duplicate part"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_edge_topology",
+      "part_id": 999999,
+      "version": "4.10.0.1",
+      "mode": "c",
+      "job_id": "9463547025164f3a94906d5d388f773a",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Missing or duplicate part"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_corner_quality",
+      "part_id": 11,
+      "version": "4.10.0.1",
+      "mode": "runc",
+      "job_id": "2185424bcf904fa7b5572c0369813540",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "06a252abd0040b003f4c6bf7a75ae3fa98b4634cc435fe4c65461865e7521504",
+      "reference": {
+        "min_angle_deg": 18.43494882292201,
+        "max_angle_deg": 126.86989764584402,
+        "min_scaled_jacobian": -0.7999999999999998,
+        "nonpositive": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_corner_quality",
+      "part_id": 22,
+      "version": "4.10.0.1",
+      "mode": "runc",
+      "job_id": "2db36df962f24ca88fc1b73e8f779db5",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Invalid edge length"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_corner_quality",
+      "part_id": 22,
+      "version": "4.10.0.1",
+      "mode": "c",
+      "job_id": "c38cdfa6fc3949fea71af186a47b28e1",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Invalid edge length"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_corner_quality",
+      "part_id": 11,
+      "version": "4.10.0.1",
+      "mode": "c",
+      "job_id": "c602ab657c0c4ab093da54f45fe678a5",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "06a252abd0040b003f4c6bf7a75ae3fa98b4634cc435fe4c65461865e7521504",
+      "reference": {
+        "min_angle_deg": 18.43494882292201,
+        "max_angle_deg": 126.86989764584402,
+        "min_scaled_jacobian": -0.7999999999999998,
+        "nonpositive": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_warpage",
+      "part_id": 22,
+      "version": "4.10.0.1",
+      "mode": "c",
+      "job_id": "0bfbdd33873849328d327d49bfe82ca0",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Invalid edge length"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_warpage",
+      "part_id": 22,
+      "version": "4.10.0.1",
+      "mode": "runc",
+      "job_id": "566550c29f6b462ba7795e02d2264514",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Invalid edge length"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_warpage",
+      "part_id": 11,
+      "version": "4.10.0.1",
+      "mode": "c",
+      "job_id": "681410b8afa94f6e98892d4e0d9e9cb0",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "12246e00fa698856023386f895cc8688825b769e333507f4219644bdae3ebd22",
+      "reference": {
+        "max_warpage_deg": 180.0,
+        "quadrilaterals": 5
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_warpage",
+      "part_id": 11,
+      "version": "4.10.0.1",
+      "mode": "runc",
+      "job_id": "f4a343a8f3f647eebb5e18323f76e2f9",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "12246e00fa698856023386f895cc8688825b769e333507f4219644bdae3ebd22",
+      "reference": {
+        "max_warpage_deg": 180.0,
+        "quadrilaterals": 5
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_face_duplicates",
+      "part_id": 11,
+      "version": "4.11.0.1",
+      "mode": "c",
+      "job_id": "34388979bb304a03a5b34dd5681119c2",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "30b1242c2de78db4a453c54a873c8a06aef8029a839da9f107347f935a02b087",
+      "reference": {
+        "duplicate_groups": 1,
+        "surplus_faces": 2,
+        "reversed_faces": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_face_duplicates",
+      "part_id": 999999,
+      "version": "4.11.0.1",
+      "mode": "runc",
+      "job_id": "3e13dbcf7020400ebace6ce4357dd9c3",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Missing or duplicate part"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_face_duplicates",
+      "part_id": 11,
+      "version": "4.11.0.1",
+      "mode": "runc",
+      "job_id": "c7bd224b0c884b3f8c2e4a80dcbca345",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "30b1242c2de78db4a453c54a873c8a06aef8029a839da9f107347f935a02b087",
+      "reference": {
+        "duplicate_groups": 1,
+        "surplus_faces": 2,
+        "reversed_faces": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_face_duplicates",
+      "part_id": 999999,
+      "version": "4.11.0.1",
+      "mode": "c",
+      "job_id": "de81addf0bc4483bb5c7d565ba85fb51",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Missing or duplicate part"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_edge_topology",
+      "part_id": 999999,
+      "version": "4.11.0.1",
+      "mode": "runc",
+      "job_id": "41fe5a9eb8be422cb7b098b10ef999a8",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Missing or duplicate part"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_edge_topology",
+      "part_id": 11,
+      "version": "4.11.0.1",
+      "mode": "runc",
+      "job_id": "5bb3198061a84fa7a4f23fc77c0c835c",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 20,
+      "sha256": "c1749483dcb2b2c37064935400d7ecd2c9360e5a583a100dfaa5bfec6b4b52fe",
+      "reference": {
+        "free_edges": 14,
+        "nonmanifold_edges": 4,
+        "winding_conflicts": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_edge_topology",
+      "part_id": 999999,
+      "version": "4.11.0.1",
+      "mode": "c",
+      "job_id": "8daddb7facbc4ab493624a5345bc95de",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Missing or duplicate part"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_edge_topology",
+      "part_id": 11,
+      "version": "4.11.0.1",
+      "mode": "c",
+      "job_id": "d676012f24ab45f8a8eb46acd2b78dd9",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 20,
+      "sha256": "c1749483dcb2b2c37064935400d7ecd2c9360e5a583a100dfaa5bfec6b4b52fe",
+      "reference": {
+        "free_edges": 14,
+        "nonmanifold_edges": 4,
+        "winding_conflicts": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_corner_quality",
+      "part_id": 11,
+      "version": "4.11.0.1",
+      "mode": "runc",
+      "job_id": "2a941d5b5a164e40b0c0eec2ff1dee60",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "06a252abd0040b003f4c6bf7a75ae3fa98b4634cc435fe4c65461865e7521504",
+      "reference": {
+        "min_angle_deg": 18.43494882292201,
+        "max_angle_deg": 126.86989764584402,
+        "min_scaled_jacobian": -0.7999999999999998,
+        "nonpositive": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_corner_quality",
+      "part_id": 22,
+      "version": "4.11.0.1",
+      "mode": "c",
+      "job_id": "a80cad7968d3441ea807fcf84157ab05",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Invalid edge length"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_corner_quality",
+      "part_id": 11,
+      "version": "4.11.0.1",
+      "mode": "c",
+      "job_id": "b5b386da50a041c2835b6345db75e018",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "06a252abd0040b003f4c6bf7a75ae3fa98b4634cc435fe4c65461865e7521504",
+      "reference": {
+        "min_angle_deg": 18.43494882292201,
+        "max_angle_deg": 126.86989764584402,
+        "min_scaled_jacobian": -0.7999999999999998,
+        "nonpositive": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_corner_quality",
+      "part_id": 22,
+      "version": "4.11.0.1",
+      "mode": "runc",
+      "job_id": "f19a2ea688c640c58e274fdcde8ccf2c",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Invalid edge length"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_warpage",
+      "part_id": 22,
+      "version": "4.11.0.1",
+      "mode": "c",
+      "job_id": "4907b0ecc37440218739bf840d64682a",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Invalid edge length"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_warpage",
+      "part_id": 11,
+      "version": "4.11.0.1",
+      "mode": "runc",
+      "job_id": "b63a99d6aa5940b3bb91b444b6077b2d",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "12246e00fa698856023386f895cc8688825b769e333507f4219644bdae3ebd22",
+      "reference": {
+        "max_warpage_deg": 180.0,
+        "quadrilaterals": 5
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_warpage",
+      "part_id": 22,
+      "version": "4.11.0.1",
+      "mode": "runc",
+      "job_id": "c78e0c8df6ab4d6dbbe7607cad715553",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Invalid edge length"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_warpage",
+      "part_id": 11,
+      "version": "4.11.0.1",
+      "mode": "c",
+      "job_id": "e52d8606cd354fc380b75c6ca1e6cdd3",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "12246e00fa698856023386f895cc8688825b769e333507f4219644bdae3ebd22",
+      "reference": {
+        "max_warpage_deg": 180.0,
+        "quadrilaterals": 5
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_face_duplicates",
+      "part_id": 999999,
+      "version": "4.12.0.1",
+      "mode": "runc",
+      "job_id": "3777f40d45ee42fe944b05b112796ff9",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Missing or duplicate part"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_face_duplicates",
+      "part_id": 11,
+      "version": "4.12.0.1",
+      "mode": "runc",
+      "job_id": "97751fcc95134b72960cfa237d2d5789",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "30b1242c2de78db4a453c54a873c8a06aef8029a839da9f107347f935a02b087",
+      "reference": {
+        "duplicate_groups": 1,
+        "surplus_faces": 2,
+        "reversed_faces": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_face_duplicates",
+      "part_id": 11,
+      "version": "4.12.0.1",
+      "mode": "c",
+      "job_id": "ed5acf8922484a70a822acde1697f695",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "30b1242c2de78db4a453c54a873c8a06aef8029a839da9f107347f935a02b087",
+      "reference": {
+        "duplicate_groups": 1,
+        "surplus_faces": 2,
+        "reversed_faces": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_face_duplicates",
+      "part_id": 999999,
+      "version": "4.12.0.1",
+      "mode": "c",
+      "job_id": "ff9b8c00fd6d4d5a92ff9be1c9f805b4",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Missing or duplicate part"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_edge_topology",
+      "part_id": 11,
+      "version": "4.12.0.1",
+      "mode": "runc",
+      "job_id": "48dbe50b21ce439d8bb6645153eff477",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 20,
+      "sha256": "c1749483dcb2b2c37064935400d7ecd2c9360e5a583a100dfaa5bfec6b4b52fe",
+      "reference": {
+        "free_edges": 14,
+        "nonmanifold_edges": 4,
+        "winding_conflicts": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_edge_topology",
+      "part_id": 11,
+      "version": "4.12.0.1",
+      "mode": "c",
+      "job_id": "7ef5c35b250740c8a0850215e90bfe2a",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 20,
+      "sha256": "c1749483dcb2b2c37064935400d7ecd2c9360e5a583a100dfaa5bfec6b4b52fe",
+      "reference": {
+        "free_edges": 14,
+        "nonmanifold_edges": 4,
+        "winding_conflicts": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_edge_topology",
+      "part_id": 999999,
+      "version": "4.12.0.1",
+      "mode": "runc",
+      "job_id": "aea3723a483d4da9b4e7d91a0a280452",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Missing or duplicate part"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_edge_topology",
+      "part_id": 999999,
+      "version": "4.12.0.1",
+      "mode": "c",
+      "job_id": "da3df70c1ad943c29fc4d3db096413e7",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Missing or duplicate part"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_corner_quality",
+      "part_id": 22,
+      "version": "4.12.0.1",
+      "mode": "c",
+      "job_id": "211cf644164e44299a052af61055f0fc",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Invalid edge length"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_corner_quality",
+      "part_id": 11,
+      "version": "4.12.0.1",
+      "mode": "c",
+      "job_id": "21b60622d9e34679b9485f5660826f40",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "06a252abd0040b003f4c6bf7a75ae3fa98b4634cc435fe4c65461865e7521504",
+      "reference": {
+        "min_angle_deg": 18.43494882292201,
+        "max_angle_deg": 126.86989764584402,
+        "min_scaled_jacobian": -0.7999999999999998,
+        "nonpositive": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_corner_quality",
+      "part_id": 11,
+      "version": "4.12.0.1",
+      "mode": "runc",
+      "job_id": "524676e6af8d49c1a534572bea395960",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "06a252abd0040b003f4c6bf7a75ae3fa98b4634cc435fe4c65461865e7521504",
+      "reference": {
+        "min_angle_deg": 18.43494882292201,
+        "max_angle_deg": 126.86989764584402,
+        "min_scaled_jacobian": -0.7999999999999998,
+        "nonpositive": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_corner_quality",
+      "part_id": 22,
+      "version": "4.12.0.1",
+      "mode": "runc",
+      "job_id": "9cda7ab49ab94f2ea70b11e81547e498",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Invalid edge length"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_warpage",
+      "part_id": 11,
+      "version": "4.12.0.1",
+      "mode": "runc",
+      "job_id": "51125b36705241d2b895f17e60f655bd",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "12246e00fa698856023386f895cc8688825b769e333507f4219644bdae3ebd22",
+      "reference": {
+        "max_warpage_deg": 180.0,
+        "quadrilaterals": 5
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_warpage",
+      "part_id": 11,
+      "version": "4.12.0.1",
+      "mode": "c",
+      "job_id": "765b420187d14fbeb18b9bef405a54c0",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "12246e00fa698856023386f895cc8688825b769e333507f4219644bdae3ebd22",
+      "reference": {
+        "max_warpage_deg": 180.0,
+        "quadrilaterals": 5
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_warpage",
+      "part_id": 22,
+      "version": "4.12.0.1",
+      "mode": "c",
+      "job_id": "78e950c9d05049fab42b5a4b4d0a9797",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Invalid edge length"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_warpage",
+      "part_id": 22,
+      "version": "4.12.0.1",
+      "mode": "runc",
+      "job_id": "d8bcf1752aff42ab8d5cfe3c658be277",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Invalid edge length"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_face_duplicates",
+      "part_id": 999999,
+      "version": "4.13.0.1",
+      "mode": "runc",
+      "job_id": "4d88400290594b38b6f967fe5811723b",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Missing or duplicate part"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_face_duplicates",
+      "part_id": 11,
+      "version": "4.13.0.1",
+      "mode": "runc",
+      "job_id": "5940e78e9a22464d9bb790fa83c9d1f8",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "30b1242c2de78db4a453c54a873c8a06aef8029a839da9f107347f935a02b087",
+      "reference": {
+        "duplicate_groups": 1,
+        "surplus_faces": 2,
+        "reversed_faces": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_face_duplicates",
+      "part_id": 999999,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "88f0b6100f9947fa84a15f01807eaff9",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Missing or duplicate part"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_face_duplicates",
+      "part_id": 11,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "bea44b678502437ea3ee9ede65f163c0",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "30b1242c2de78db4a453c54a873c8a06aef8029a839da9f107347f935a02b087",
+      "reference": {
+        "duplicate_groups": 1,
+        "surplus_faces": 2,
+        "reversed_faces": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_edge_topology",
+      "part_id": 999999,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "0a68d5a6e7fa4239943e914ff7f1a9cb",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Missing or duplicate part"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_edge_topology",
+      "part_id": 11,
+      "version": "4.13.0.1",
+      "mode": "runc",
+      "job_id": "9cbe4ddf64a041499bf02c67d5e2e7c3",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 20,
+      "sha256": "c1749483dcb2b2c37064935400d7ecd2c9360e5a583a100dfaa5bfec6b4b52fe",
+      "reference": {
+        "free_edges": 14,
+        "nonmanifold_edges": 4,
+        "winding_conflicts": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_edge_topology",
+      "part_id": 11,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "bdddfc45f79a4428b3bac2ec3f24b4f9",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 20,
+      "sha256": "c1749483dcb2b2c37064935400d7ecd2c9360e5a583a100dfaa5bfec6b4b52fe",
+      "reference": {
+        "free_edges": 14,
+        "nonmanifold_edges": 4,
+        "winding_conflicts": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_edge_topology",
+      "part_id": 999999,
+      "version": "4.13.0.1",
+      "mode": "runc",
+      "job_id": "beaf6e458bda41c09433e96eb9558a2a",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Missing or duplicate part"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_corner_quality",
+      "part_id": 11,
+      "version": "4.13.0.1",
+      "mode": "runc",
+      "job_id": "5afcf731a8444c63be3fdb2fed969e32",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "06a252abd0040b003f4c6bf7a75ae3fa98b4634cc435fe4c65461865e7521504",
+      "reference": {
+        "min_angle_deg": 18.43494882292201,
+        "max_angle_deg": 126.86989764584402,
+        "min_scaled_jacobian": -0.7999999999999998,
+        "nonpositive": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_corner_quality",
+      "part_id": 11,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "616e2359c9a94dafb125b4a3909e3af5",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "06a252abd0040b003f4c6bf7a75ae3fa98b4634cc435fe4c65461865e7521504",
+      "reference": {
+        "min_angle_deg": 18.43494882292201,
+        "max_angle_deg": 126.86989764584402,
+        "min_scaled_jacobian": -0.7999999999999998,
+        "nonpositive": 1
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_corner_quality",
+      "part_id": 22,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "c7e0e53a56b8488b8c643fdeb7bde7d5",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Invalid edge length"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_corner_quality",
+      "part_id": 22,
+      "version": "4.13.0.1",
+      "mode": "runc",
+      "job_id": "f3d22f05c0a24852aa4bb9178baf1f60",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Invalid edge length"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_warpage",
+      "part_id": 22,
+      "version": "4.13.0.1",
+      "mode": "runc",
+      "job_id": "65fd107d0f004fd9929333da2d966e36",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Invalid edge length"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_warpage",
+      "part_id": 22,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "8b46ab10a16c407096a9c06f0a8c542b",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "rejected",
+      "reason": "Invalid edge length"
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_warpage",
+      "part_id": 11,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "8dc32b19e8ed4616bbfc583fdece979c",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "12246e00fa698856023386f895cc8688825b769e333507f4219644bdae3ebd22",
+      "reference": {
+        "max_warpage_deg": 180.0,
+        "quadrilaterals": 5
+      }
+    },
+    {
+      "case": "shells",
+      "recipe": "shell_warpage",
+      "part_id": 11,
+      "version": "4.13.0.1",
+      "mode": "runc",
+      "job_id": "a7acabb9c66d44068c959078fcba4873",
+      "source_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c",
+      "kind": "recipe",
+      "status": "passed",
+      "row_count": 9,
+      "sha256": "12246e00fa698856023386f895cc8688825b769e333507f4219644bdae3ebd22",
+      "reference": {
+        "max_warpage_deg": 180.0,
+        "quadrilaterals": 5
+      }
+    }
+  ],
+  "public_script_jobs": [
+    {
+      "case": "preload-p7",
+      "recipe": "shell_corner_quality",
+      "part_id": 7,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "0b6f8bbf3bc6463e9f6029d578828855",
+      "source_sha256": "bc7e34220e427924fc93a5a843cfe4a2ad0e2a40e7d3717096ba8e404b1cf650",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 274,
+      "sha256": "29b4ba3ebceacffda7602505fb924e20656e1caac92108ede7fc0431325878aa",
+      "reference": {
+        "min_angle_deg": 42.18863097559758,
+        "max_angle_deg": 137.05881940929262,
+        "min_scaled_jacobian": 0.671573580534158,
+        "nonpositive": 0
+      }
+    },
+    {
+      "case": "generalized",
+      "recipe": "shell_corner_quality",
+      "part_id": 1,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "0ffe184e3a0840eabc5ef7780c1c38e5",
+      "source_sha256": "c82acd4357daaf78bbf229bebc77a3c3c9183e0688b8bc025112142f52515f5e",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 2,
+      "sha256": "d3f242a412600a884b8594e73286dc7be9d469036f4cdc1621f72af9bbf6ead1",
+      "reference": {
+        "min_angle_deg": 90.0,
+        "max_angle_deg": 90.0,
+        "min_scaled_jacobian": 1.0,
+        "nonpositive": 0
+      }
+    },
+    {
+      "case": "preload-p5",
+      "recipe": "shell_edge_topology",
+      "part_id": 5,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "153e93df2e4b4b48abd469d98eb2e9bb",
+      "source_sha256": "bc7e34220e427924fc93a5a843cfe4a2ad0e2a40e7d3717096ba8e404b1cf650",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 1338,
+      "sha256": "da55d8b91d2ecdcc3d09fcc1d00bc1086b14591567276dd0e36dbbb6c0d21f09",
+      "reference": {
+        "free_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 10
+      }
+    },
+    {
+      "case": "spotweld-iii",
+      "recipe": "shell_face_duplicates",
+      "part_id": 1,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "25440ddcddf64a94b9140b86c9615d82",
+      "source_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 24,
+      "sha256": "a04337e4351ac05c8cca4bb814083b43818454667e43c68dae4163c9e5800317",
+      "reference": {
+        "duplicate_groups": 0,
+        "surplus_faces": 0,
+        "reversed_faces": 0
+      }
+    },
+    {
+      "case": "example-20",
+      "recipe": "shell_corner_quality",
+      "part_id": 2,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "26aea79ecc1545cd9848ec428f44825f",
+      "source_sha256": "106d96fa2564f8940dfd22a7ffc1d28c87ee1da983cf0c8930f6fd947bb52627",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 432,
+      "sha256": "a52c6845389d40a85664761688655fb1cebf2f9f90eb62e0444176fd8313bebb",
+      "reference": {
+        "min_angle_deg": 49.45364900767843,
+        "max_angle_deg": 135.0,
+        "min_scaled_jacobian": 0.7071067811865475,
+        "nonpositive": 0
+      }
+    },
+    {
+      "case": "forging-b",
+      "recipe": "shell_warpage",
+      "part_id": 3,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "2c957f35b27e41fd8a625ec61f095873",
+      "source_sha256": "fc8810fdc2f928f33aac6ce44abbe1d7df6c1514a8a9aadefa6e091057120e30",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 100,
+      "sha256": "93ffa962c1c66ed520c10208666ac7694fcfba8507685065e987c69c4fe2dc55",
+      "reference": {
+        "max_warpage_deg": 0.0,
+        "quadrilaterals": 100
+      }
+    },
+    {
+      "case": "preload-p5",
+      "recipe": "shell_face_duplicates",
+      "part_id": 5,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "300bc2c2602c46d69ed11473b2b38238",
+      "source_sha256": "bc7e34220e427924fc93a5a843cfe4a2ad0e2a40e7d3717096ba8e404b1cf650",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 670,
+      "sha256": "433d1548538b28b7794e0d8f72f9c23bf5add663072276f8ca2855a4e7cd08f3",
+      "reference": {
+        "duplicate_groups": 0,
+        "surplus_faces": 0,
+        "reversed_faces": 0
+      }
+    },
+    {
+      "case": "beam-d4",
+      "recipe": "shell_corner_quality",
+      "part_id": 1,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "39be7acee5a649509e9a928d0c083245",
+      "source_sha256": "c03c038542456b18ea21794e093e5aba8a4efd8a75ece10129e8cfe040a98db6",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 10,
+      "sha256": "5f5a70e779d0c7623e01ccc0ac6e162750727993260174fd6b5ff7ce13691ab6",
+      "reference": {
+        "min_angle_deg": 90.0,
+        "max_angle_deg": 90.0,
+        "min_scaled_jacobian": 1.0,
+        "nonpositive": 0
+      }
+    },
+    {
+      "case": "example-20",
+      "recipe": "shell_warpage",
+      "part_id": 2,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "3a08927ef86249c4ad545b18ad989c86",
+      "source_sha256": "106d96fa2564f8940dfd22a7ffc1d28c87ee1da983cf0c8930f6fd947bb52627",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 432,
+      "sha256": "324d60790bb4bdc4c38e2e04ac05028f8c0927248a96d2bf32811e39784d8270",
+      "reference": {
+        "max_warpage_deg": 0.0,
+        "quadrilaterals": 432
+      }
+    },
+    {
+      "case": "forging-b",
+      "recipe": "shell_corner_quality",
+      "part_id": 3,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "3d1ca2d60826476e8e109880a354ccc5",
+      "source_sha256": "fc8810fdc2f928f33aac6ce44abbe1d7df6c1514a8a9aadefa6e091057120e30",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 100,
+      "sha256": "41b24232a8162b0094f8ca4108f6fe40257a0c62a709961ef1630ad2518f25ef",
+      "reference": {
+        "min_angle_deg": 90.0,
+        "max_angle_deg": 90.0,
+        "min_scaled_jacobian": 1.0,
+        "nonpositive": 0
+      }
+    },
+    {
+      "case": "beam-d4",
+      "recipe": "shell_edge_topology",
+      "part_id": 1,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "42d8a81579bf4a889dfc2029873964a2",
+      "source_sha256": "c03c038542456b18ea21794e093e5aba8a4efd8a75ece10129e8cfe040a98db6",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 31,
+      "sha256": "1d29fde4860f66c382fc72f38f14b94022ac2d4abb0c2f4e1766234c392cad66",
+      "reference": {
+        "free_edges": 22,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 0
+      }
+    },
+    {
+      "case": "beam-d4",
+      "recipe": "shell_warpage",
+      "part_id": 1,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "4659f620fc1d43c59af84fcdc353f39e",
+      "source_sha256": "c03c038542456b18ea21794e093e5aba8a4efd8a75ece10129e8cfe040a98db6",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 10,
+      "sha256": "e3da4bfd0ee665f180eb251f2494b7acbe576b53415aeb301150117c4706130c",
+      "reference": {
+        "max_warpage_deg": 0.0,
+        "quadrilaterals": 10
+      }
+    },
+    {
+      "case": "preload",
+      "recipe": "shell_face_duplicates",
+      "part_id": 4,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "4d3b43c867cf4627b2eb60e8434bf071",
+      "source_sha256": "bc7e34220e427924fc93a5a843cfe4a2ad0e2a40e7d3717096ba8e404b1cf650",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 698,
+      "sha256": "b68efbec754658ce899fd7f5700c4439178a4919d7eeee11e0c80bfe394f467e",
+      "reference": {
+        "duplicate_groups": 0,
+        "surplus_faces": 0,
+        "reversed_faces": 0
+      }
+    },
+    {
+      "case": "forging-b",
+      "recipe": "shell_edge_topology",
+      "part_id": 3,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "4fcf5f1f2ee24956a5b944c9785a79e8",
+      "source_sha256": "fc8810fdc2f928f33aac6ce44abbe1d7df6c1514a8a9aadefa6e091057120e30",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 301,
+      "sha256": "7fa3636a175782cd20819cb8b62cd94e9db65ec8d89b360ebb494beee748674e",
+      "reference": {
+        "free_edges": 202,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 0
+      }
+    },
+    {
+      "case": "shell2solid",
+      "recipe": "shell_face_duplicates",
+      "part_id": 3,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "5647c077012e43309b155e89e4fc0e78",
+      "source_sha256": "4c7ecb4a888e6d124dac3e994c57882a254fae430d0bd1c3926761ee987d2705",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 60,
+      "sha256": "a87997815dbbc50481dd92d18af70ad2ce8c1e9b340c6f7b1a9382dfb04cbe8b",
+      "reference": {
+        "duplicate_groups": 0,
+        "surplus_faces": 0,
+        "reversed_faces": 0
+      }
+    },
+    {
+      "case": "preload-p7",
+      "recipe": "shell_face_duplicates",
+      "part_id": 7,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "5708e654d4204fd29431232f421b7b5b",
+      "source_sha256": "bc7e34220e427924fc93a5a843cfe4a2ad0e2a40e7d3717096ba8e404b1cf650",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 274,
+      "sha256": "e8920eb4f1f30afb8d783d664de4d938c0ad8a04db3d4964cc47c0ce3f0609ae",
+      "reference": {
+        "duplicate_groups": 0,
+        "surplus_faces": 0,
+        "reversed_faces": 0
+      }
+    },
+    {
+      "case": "preload-p5",
+      "recipe": "shell_corner_quality",
+      "part_id": 5,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "58e6e652dbcc401986f753b22dde75c9",
+      "source_sha256": "bc7e34220e427924fc93a5a843cfe4a2ad0e2a40e7d3717096ba8e404b1cf650",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 670,
+      "sha256": "035e0ff94488bafce992f9ae43bad3b4fdff086d21cfbe949072ff488639fb1b",
+      "reference": {
+        "min_angle_deg": 30.042035907395352,
+        "max_angle_deg": 136.59310345649175,
+        "min_scaled_jacobian": 0.5006352378945,
+        "nonpositive": 0
+      }
+    },
+    {
+      "case": "spotweld-iii",
+      "recipe": "shell_warpage",
+      "part_id": 1,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "5a47b37640554f0eb656a2e38d813e9d",
+      "source_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 24,
+      "sha256": "767f71aef59b0081daafc4d8d837985df1b6327946547bdf8af19d739f15dff5",
+      "reference": {
+        "max_warpage_deg": 0.0,
+        "quadrilaterals": 24
+      }
+    },
+    {
+      "case": "metal-forming-iv",
+      "recipe": "shell_face_duplicates",
+      "part_id": 3,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "5e36edb74f604cf2be41238dcfdbaddb",
+      "source_sha256": "4741966e6b25de39b4f9e4c378a5bfb03c96592de178c7cedfe9958f2bab7f2d",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 429,
+      "sha256": "a3d67d0d2aa860a5f01d1fbc3230931ca1c59b5d1e44d3e1684e026bd9b6bc6a",
+      "reference": {
+        "duplicate_groups": 0,
+        "surplus_faces": 0,
+        "reversed_faces": 0
+      }
+    },
+    {
+      "case": "example-20",
+      "recipe": "shell_face_duplicates",
+      "part_id": 2,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "630048dfa1344413abe23242a1c7a87b",
+      "source_sha256": "106d96fa2564f8940dfd22a7ffc1d28c87ee1da983cf0c8930f6fd947bb52627",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 432,
+      "sha256": "16ac0f69d4a530ea57f2e68896aadbb85e5191494f4af81c1492e0cdb912956a",
+      "reference": {
+        "duplicate_groups": 0,
+        "surplus_faces": 0,
+        "reversed_faces": 0
+      }
+    },
+    {
+      "case": "preload",
+      "recipe": "shell_corner_quality",
+      "part_id": 4,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "63d1fb15094a4ec898e0a601ddca0c32",
+      "source_sha256": "bc7e34220e427924fc93a5a843cfe4a2ad0e2a40e7d3717096ba8e404b1cf650",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 698,
+      "sha256": "7d195f9b65e3766455eeaaf1e20c20e50951df0d273251aa5d311d9a7e163c3c",
+      "reference": {
+        "min_angle_deg": 30.963783462960095,
+        "max_angle_deg": 123.95748572249397,
+        "min_scaled_jacobian": 0.5144961584771343,
+        "nonpositive": 0
+      }
+    },
+    {
+      "case": "preload",
+      "recipe": "shell_warpage",
+      "part_id": 4,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "6b0408e90d6249a0b1d9cc0a445b2216",
+      "source_sha256": "bc7e34220e427924fc93a5a843cfe4a2ad0e2a40e7d3717096ba8e404b1cf650",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 698,
+      "sha256": "b39416f9313f1c826e82b8b5c8a9fc407636af114ce1cf8e2df2668aca31acc7",
+      "reference": {
+        "max_warpage_deg": 1.1370929472622375,
+        "quadrilaterals": 682
+      }
+    },
+    {
+      "case": "preload-p7",
+      "recipe": "shell_warpage",
+      "part_id": 7,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "6bb40f2c28e24de1bd02e72092fbb088",
+      "source_sha256": "bc7e34220e427924fc93a5a843cfe4a2ad0e2a40e7d3717096ba8e404b1cf650",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 274,
+      "sha256": "39d407078b05f9d2d79e07a3ea560c58c81ca42bfa72a4f7e97bab976391ca8f",
+      "reference": {
+        "max_warpage_deg": 1.6683833984329664e-05,
+        "quadrilaterals": 270
+      }
+    },
+    {
+      "case": "adaptive-i",
+      "recipe": "shell_face_duplicates",
+      "part_id": 1,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "7643d6b37186497ab54d57ad0d452f7b",
+      "source_sha256": "817fdff4648fcc3b4053139dc7d971fa8786f2f932615398c68df8e7d53166fe",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 14,
+      "sha256": "c94d1453f222bc9069e022173882fd2013501575e836f025dd4c0b8a2d82ff9e",
+      "reference": {
+        "duplicate_groups": 0,
+        "surplus_faces": 0,
+        "reversed_faces": 0
+      }
+    },
+    {
+      "case": "adaptive-i",
+      "recipe": "shell_edge_topology",
+      "part_id": 1,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "7c7a07959cd143eda80e0bf8e0d49fdb",
+      "source_sha256": "817fdff4648fcc3b4053139dc7d971fa8786f2f932615398c68df8e7d53166fe",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 43,
+      "sha256": "39d217c8d1c7309d79734185f32b069d752a47a379b3d8542f31d16db6286c68",
+      "reference": {
+        "free_edges": 30,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 0
+      }
+    },
+    {
+      "case": "shell2solid",
+      "recipe": "shell_warpage",
+      "part_id": 3,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "7cae955f436a40c58dbcfb6f326eb3d2",
+      "source_sha256": "4c7ecb4a888e6d124dac3e994c57882a254fae430d0bd1c3926761ee987d2705",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 60,
+      "sha256": "6e61293b8daf818501733225dc2604b76046491e038eb2c924856119bc0d470b",
+      "reference": {
+        "max_warpage_deg": 0.0010643357346359333,
+        "quadrilaterals": 60
+      }
+    },
+    {
+      "case": "example-20",
+      "recipe": "shell_edge_topology",
+      "part_id": 2,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "80186652f02747d9a5f36c16e08e45bf",
+      "source_sha256": "106d96fa2564f8940dfd22a7ffc1d28c87ee1da983cf0c8930f6fd947bb52627",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 900,
+      "sha256": "82a931d2d2face48ea33dd92b1a366154642221cceea7f900bab8f7358df6908",
+      "reference": {
+        "free_edges": 72,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 0
+      }
+    },
+    {
+      "case": "generalized",
+      "recipe": "shell_face_duplicates",
+      "part_id": 1,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "86c515f070844f1b93b68e37585379f7",
+      "source_sha256": "c82acd4357daaf78bbf229bebc77a3c3c9183e0688b8bc025112142f52515f5e",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 2,
+      "sha256": "59e17799938c233f114dc6ddd0fb345cf7f4389db0fad37ca9220b9bac61eac1",
+      "reference": {
+        "duplicate_groups": 0,
+        "surplus_faces": 0,
+        "reversed_faces": 0
+      }
+    },
+    {
+      "case": "impact-a",
+      "recipe": "shell_corner_quality",
+      "part_id": 3,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "940e71958e96465f83db87473fdb7b18",
+      "source_sha256": "21b66a41c6bf59cb134133f01c7dda7be8e3f8782f0c43f22288b9b89e5c5caf",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 20,
+      "sha256": "a93171ac2481a00e2295ca5f221a7bc8ce0d23e2bdb9e60c2bec0e472a109983",
+      "reference": {
+        "min_angle_deg": 90.0,
+        "max_angle_deg": 90.0,
+        "min_scaled_jacobian": 1.0,
+        "nonpositive": 0
+      }
+    },
+    {
+      "case": "metal-forming-iv",
+      "recipe": "shell_edge_topology",
+      "part_id": 3,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "9539e380f0f4479ebce73e6198591a4c",
+      "source_sha256": "4741966e6b25de39b4f9e4c378a5bfb03c96592de178c7cedfe9958f2bab7f2d",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 902,
+      "sha256": "fe6e992e2ffb10457e9e118ac94378e3956e51ded3188bfd78d22d3828f5b4bb",
+      "reference": {
+        "free_edges": 88,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 38
+      }
+    },
+    {
+      "case": "preload-p5",
+      "recipe": "shell_warpage",
+      "part_id": 5,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "a2f7c2aeac524719acb9cb4b1f834e2a",
+      "source_sha256": "bc7e34220e427924fc93a5a843cfe4a2ad0e2a40e7d3717096ba8e404b1cf650",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 670,
+      "sha256": "06d160f83bef84d3ab84a967dfd56b75349a28bbb7530361c13715af213a2301",
+      "reference": {
+        "max_warpage_deg": 1.864913933893808e-05,
+        "quadrilaterals": 666
+      }
+    },
+    {
+      "case": "forging-b",
+      "recipe": "shell_face_duplicates",
+      "part_id": 3,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "a623230b69fd48e591436d205c20c3c6",
+      "source_sha256": "fc8810fdc2f928f33aac6ce44abbe1d7df6c1514a8a9aadefa6e091057120e30",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 100,
+      "sha256": "9e780cb978a41333149ec798b36acc3bea237863db298e3fb7032dd7385b7614",
+      "reference": {
+        "duplicate_groups": 0,
+        "surplus_faces": 0,
+        "reversed_faces": 0
+      }
+    },
+    {
+      "case": "impact-a",
+      "recipe": "shell_warpage",
+      "part_id": 3,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "aeafb55ba42348b9bd8623465e1bec64",
+      "source_sha256": "21b66a41c6bf59cb134133f01c7dda7be8e3f8782f0c43f22288b9b89e5c5caf",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 20,
+      "sha256": "be162f24b1cd0b4709bf4b7fa3dd4a217d450ba618478046db62871b1d71597f",
+      "reference": {
+        "max_warpage_deg": 0.0,
+        "quadrilaterals": 20
+      }
+    },
+    {
+      "case": "metal-forming-iv",
+      "recipe": "shell_warpage",
+      "part_id": 3,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "b2fcf586fd81484ba234919384c307b2",
+      "source_sha256": "4741966e6b25de39b4f9e4c378a5bfb03c96592de178c7cedfe9958f2bab7f2d",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 429,
+      "sha256": "07c11ff5bb37a3e2dcc786ee35b69deaa4b266af234210e5277dc480e347dcae",
+      "reference": {
+        "max_warpage_deg": 5.074228613518773,
+        "quadrilaterals": 429
+      }
+    },
+    {
+      "case": "spotweld-iii",
+      "recipe": "shell_edge_topology",
+      "part_id": 1,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "b431515c25c0402cb46cae55372d8cdf",
+      "source_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 58,
+      "sha256": "80f7583c5a1bb71388bf30200612c83be6ec470245de8086419b310e544026b9",
+      "reference": {
+        "free_edges": 20,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 0
+      }
+    },
+    {
+      "case": "impact-a",
+      "recipe": "shell_face_duplicates",
+      "part_id": 3,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "c416f26cea124f0397c29f93f1e25b89",
+      "source_sha256": "21b66a41c6bf59cb134133f01c7dda7be8e3f8782f0c43f22288b9b89e5c5caf",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 20,
+      "sha256": "0cc17cf85c16ff190da09d23c356123899090a11afdd1a5ffbdb10effdb72332",
+      "reference": {
+        "duplicate_groups": 0,
+        "surplus_faces": 0,
+        "reversed_faces": 0
+      }
+    },
+    {
+      "case": "shell2solid",
+      "recipe": "shell_corner_quality",
+      "part_id": 3,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "c4ee011c7992401f9d3e540833546782",
+      "source_sha256": "4c7ecb4a888e6d124dac3e994c57882a254fae430d0bd1c3926761ee987d2705",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 60,
+      "sha256": "3de6d3dbd4a22befa9d7c3cd5ffd98dae2c1d9710a5cd926e49f589c410ee029",
+      "reference": {
+        "min_angle_deg": 82.24822472287869,
+        "max_angle_deg": 97.7517626712059,
+        "min_scaled_jacobian": 0.9908617186319191,
+        "nonpositive": 0
+      }
+    },
+    {
+      "case": "beam-d4",
+      "recipe": "shell_face_duplicates",
+      "part_id": 1,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "cec7d73e1d3a4d5b8784689afe12c7e9",
+      "source_sha256": "c03c038542456b18ea21794e093e5aba8a4efd8a75ece10129e8cfe040a98db6",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 10,
+      "sha256": "871935df04e2d5dc27375f744690d34edd4f24d233c486416fa0a22c346137f6",
+      "reference": {
+        "duplicate_groups": 0,
+        "surplus_faces": 0,
+        "reversed_faces": 0
+      }
+    },
+    {
+      "case": "adaptive-i",
+      "recipe": "shell_corner_quality",
+      "part_id": 1,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "ceea3baa6c004af4852826179b0f838f",
+      "source_sha256": "817fdff4648fcc3b4053139dc7d971fa8786f2f932615398c68df8e7d53166fe",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 14,
+      "sha256": "a8ece4aaa4c2b937f7072a817ebbd44323a9fea33ef2d4771d8cad9c0aa6a573",
+      "reference": {
+        "min_angle_deg": 90.0,
+        "max_angle_deg": 90.0,
+        "min_scaled_jacobian": 1.0,
+        "nonpositive": 0
+      }
+    },
+    {
+      "case": "generalized",
+      "recipe": "shell_warpage",
+      "part_id": 1,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "d1bb3810c20a4c70b7628d0d708d778e",
+      "source_sha256": "c82acd4357daaf78bbf229bebc77a3c3c9183e0688b8bc025112142f52515f5e",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 2,
+      "sha256": "1c3f807bb34998c68ccb543453b88ffccff305e35b32e53867499c0f4f4c76ac",
+      "reference": {
+        "max_warpage_deg": 0.0,
+        "quadrilaterals": 2
+      }
+    },
+    {
+      "case": "metal-forming-iv",
+      "recipe": "shell_corner_quality",
+      "part_id": 3,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "d2286e9c59e24f749d0a29830d8ecfd1",
+      "source_sha256": "4741966e6b25de39b4f9e4c378a5bfb03c96592de178c7cedfe9958f2bab7f2d",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 429,
+      "sha256": "7ed398cacadeb1dfa5052f1d0e9fa6afc8a41d0f32141eb3bade2262ea0a36ff",
+      "reference": {
+        "min_angle_deg": 55.346763376057346,
+        "max_angle_deg": 135.00054263665004,
+        "min_scaled_jacobian": 0.7071000842906296,
+        "nonpositive": 0
+      }
+    },
+    {
+      "case": "preload-p7",
+      "recipe": "shell_edge_topology",
+      "part_id": 7,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "d3c8e0d36b164074965214bfa7324c89",
+      "source_sha256": "bc7e34220e427924fc93a5a843cfe4a2ad0e2a40e7d3717096ba8e404b1cf650",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 546,
+      "sha256": "d24811d29b6075e5284536dc9d7e31e93cfed2f8907e0eb312c8ba9f534409bf",
+      "reference": {
+        "free_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 0
+      }
+    },
+    {
+      "case": "generalized",
+      "recipe": "shell_edge_topology",
+      "part_id": 1,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "d7f9a5f965d448acad9420391446c63a",
+      "source_sha256": "c82acd4357daaf78bbf229bebc77a3c3c9183e0688b8bc025112142f52515f5e",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 7,
+      "sha256": "dd3def26cada470fb61a8d95178c2636a7381b0bf859f46960600f3776e78f5f",
+      "reference": {
+        "free_edges": 6,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 0
+      }
+    },
+    {
+      "case": "spotweld-iii",
+      "recipe": "shell_corner_quality",
+      "part_id": 1,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "d8c11e0d24cf41578f5d3dbe20fca53a",
+      "source_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 24,
+      "sha256": "d3bbf064f15530535346d712b581ca9f913b6b7b8815337f3e60ee27dadb1e5b",
+      "reference": {
+        "min_angle_deg": 90.0,
+        "max_angle_deg": 90.0,
+        "min_scaled_jacobian": 1.0,
+        "nonpositive": 0
+      }
+    },
+    {
+      "case": "preload",
+      "recipe": "shell_edge_topology",
+      "part_id": 4,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "e376c62fc07e46e78f19d233f99ecd01",
+      "source_sha256": "bc7e34220e427924fc93a5a843cfe4a2ad0e2a40e7d3717096ba8e404b1cf650",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 1388,
+      "sha256": "17a7bc0a29a9f08e6c6f614e1abf93f78fe3974c6d20e0b460279111c3004c05",
+      "reference": {
+        "free_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 0
+      }
+    },
+    {
+      "case": "adaptive-i",
+      "recipe": "shell_warpage",
+      "part_id": 1,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "e8739877ee614b599fb28e767043bed5",
+      "source_sha256": "817fdff4648fcc3b4053139dc7d971fa8786f2f932615398c68df8e7d53166fe",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 14,
+      "sha256": "8573f5f4fd30ffb04abac8bb611bca08fb131d6939381726a8f3a69bca82aa55",
+      "reference": {
+        "max_warpage_deg": 0.0,
+        "quadrilaterals": 14
+      }
+    },
+    {
+      "case": "impact-a",
+      "recipe": "shell_edge_topology",
+      "part_id": 3,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "f4862f5b8f8c4b4b9ce915b70157a003",
+      "source_sha256": "21b66a41c6bf59cb134133f01c7dda7be8e3f8782f0c43f22288b9b89e5c5caf",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 61,
+      "sha256": "522ba7010b1fc8cd8c7c50ae0af307bc56383d96ed6a3c6bcab836525a1f250d",
+      "reference": {
+        "free_edges": 42,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 0
+      }
+    },
+    {
+      "case": "shell2solid",
+      "recipe": "shell_edge_topology",
+      "part_id": 3,
+      "version": "4.13.0.1",
+      "mode": "c",
+      "job_id": "f61b82dfb3064cf79f3a6cc903d3907e",
+      "source_sha256": "4c7ecb4a888e6d124dac3e994c57882a254fae430d0bd1c3926761ee987d2705",
+      "kind": "prepared_script",
+      "status": "passed",
+      "row_count": 136,
+      "sha256": "78dcfdcccd99a3f82e565788e310890fed8b91f5b17188dd0acb49851e35caf4",
+      "reference": {
+        "free_edges": 32,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 0
+      }
+    }
+  ],
+  "byte_variants_by_recipe": {
+    "shell_face_duplicates": 1,
+    "shell_edge_topology": 1,
+    "shell_corner_quality": 1,
+    "shell_warpage": 1
+  }
+}

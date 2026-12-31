@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from ls_prepost_mcp.automation.recipes import ROOT, load_recipe
 from ls_prepost_mcp.config import Settings
 from ls_prepost_mcp.core.contracts import JobResult
 from ls_prepost_mcp.jobs import fingerprint
@@ -83,14 +84,17 @@ def test_discovery_schema_filters_defaults_and_all_catalog_items(installed):
     assert values["properties"]["DOUBLE"]["expression"] == "T*2"
     assert values["properties"]["DOUBLE"]["default"] == 20
     assert original["parameters"]["properties"]["native_check"]["default"] is False
-    assert len(service.find_recipe()) == 5
+    bundled = service.find_recipe(task_id="A08", limit=50)
+    assert len(bundled) == 30
     all_rows = service.find_recipe(task_id="A08", include_candidates=True, limit=50)
-    assert len(all_rows) == 13
+    assert len(all_rows) == len(bundled) + 8
     assert not service.find_recipe("installed", task_id="A01", include_candidates=True)
     for channel in ("cfile", "scl", "python", "command"):
         assert not service.find_recipe("installed", channel=channel, include_candidates=True)
     assert service.find_recipe("安装 模板", include_candidates=True)
-    assert service.find_recipe(include_candidates=True, limit=2) == all_rows[:2]
+    assert service.find_recipe(task_id="A08", include_candidates=True, limit=2) == all_rows[:2]
+    all_tasks = service.find_recipe(include_candidates=True, limit=50)
+    assert service.find_recipe(include_candidates=True, limit=2) == all_tasks[:2]
     assert row_for(service, "template")["reference"] == original["reference"]
     assert not service.jobs.root.exists()
 
@@ -99,20 +103,53 @@ def test_no_installation_keeps_bundled_and_legacy_queries(tmp_path, monkeypatch)
     monkeypatch.delenv("LSPP_TEMPLATE_ROOT", raising=False)
     monkeypatch.setattr(Settings, "native_executable", lambda *a: pytest.fail("must not probe"))
     service = Service(Settings(tmp_path))
-    assert len(service.find_recipe()) == 5
+    expected = {row["id"] for row in service.find_recipe(limit=50)}
+    catalog_files = list(ROOT.glob("*/recipe.yaml"))
+    catalog = {path.parent.name for path in catalog_files}
+    tasks = {load_recipe(path)[0].task_id for path in catalog_files} | {"P03", "P06", "P08", "P10"}
+    assert len(expected) >= 30 and expected <= catalog
     with pytest.warns(RuntimeWarning, match="not configured"):
         found = service.find_recipe(include_candidates=True, limit=50)
-        bundled = [row for row in found if not row["id"].startswith("model:")]
-        assert len(bundled) == 5
-        assert {row["id"] for row in bundled} == {row["id"] for row in service.find_recipe()}
+        # The global ID-ordered page also contains host keyword recipes. Check
+        # its exact contents and independently cover the entire catalog by task.
+        all_rows = []
+        for task in sorted(tasks):
+            rows = service.find_recipe(task_id=task, include_candidates=True, limit=50)
+            assert rows and len(rows) < 50 and all(row["task_id"] == task for row in rows)
+            all_rows.extend(rows)
+        assert len({row["id"] for row in all_rows}) == len(all_rows)
+        assert found == sorted(all_rows, key=lambda row: row["id"])[:50]
+        hosts = [r for r in all_rows if r["id"].startswith(("contact:", "mesh:"))]
+        assert {r["id"] for r in hosts} == {
+            "mesh:detach_shells", "mesh:smooth_shells", "mesh:offset_shells", "mesh:array_elements",
+            "contact:automatic_single_surface", "contact:automatic_surface_to_surface",
+            "contact:automatic_nodes_to_surface", "contact:tied_surface_to_surface_offset",
+            "contact:eroding_surface_to_surface",
+        }
+        for row in hosts:
+            assert row["tier"] == "candidate" and row["backend"] == row["channel"] == "keyword"
+            assert row["native_executed"] is False and row["versions_verified"] == []
+            assert row["task_id"] == ("P06" if row["id"].startswith("contact:") else "P08")
+        bundled = [row for row in all_rows if not row["id"].startswith(("model:", "contact:", "mesh:"))]
+        assert len(bundled) == len(catalog)
+        assert {row["id"] for row in bundled} == catalog
+        assert {row["id"] for row in bundled if row["tier"] == "T2"} == expected
+        assert {row["id"] for row in bundled if row["tier"] == "candidate"} == catalog - expected
+        assert sum(row["task_id"] == "A08" and row["tier"] == "T2" for row in bundled) == 30
         assert any(row["id"].startswith("model:") and row["backend"] == "keyword" for row in found)
     old = service.create_native_macro("legacy", "cfile", "mesh {{width}}", {"width": 2})
     with pytest.warns(RuntimeWarning, match="not configured"):
         assert service.find_recipe("legacy", include_candidates=True)[0]["reference"] == old["artifacts"][0]["path"]
     monkeypatch.setenv("LSPP_TEMPLATE_ROOT", str(tmp_path / "absent"))
     with pytest.warns(RuntimeWarning, match="no supported catalog paths"):
-        found = service.find_recipe(include_candidates=True, limit=50)
-        assert len([row for row in found if not row["id"].startswith("model:")]) == 6
+        # Global discovery can now exceed 50 rows. Check the complete A08 catalog and
+        # the user definition in its own task filter, including the exact reference.
+        found = service.find_recipe(task_id="A08", include_candidates=True, limit=50)
+        assert len(found) == 31
+        legacy, = [row for row in found if row["id"].startswith("user-")]
+        assert legacy["reference"] == old["artifacts"][0]["path"]
+        assert {row["id"] for row in found if row["tier"] == "T2"} == {
+            row["id"] for row in bundled if row["task_id"] == "A08"}
 
 
 @pytest.mark.parametrize("parameters", [

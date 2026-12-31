@@ -1,0 +1,2722 @@
+{
+  "base_commit": "416606b28ef3892ebc00dad7c7cb814077178f52",
+  "execution": "clean checkout via stdio MCP, not installed wheel",
+  "module_sha256_lf": {
+    "src/ls_prepost_mcp/fringe_nodes.py": "cfea91d2f6e9fed35f223577d4b2fef532499fe17bdbe13b9d4c63ceb5d37f92",
+    "src/ls_prepost_mcp/fringe_render.py": "b19c2aa438718e5387583a6f766d6588ee4fdffd728b3b705e1c66f3ff61ebaa",
+    "src/ls_prepost_mcp/fringe_thickness.py": "70fb05bb9992d71baa3b4baea47a7ae297fbed4f2b917304c3686221d471710e",
+    "src/ls_prepost_mcp/fringe_tools.py": "4f297ccf723d2da37b368154db392b89706ca19e996159eaec183cf420b707be",
+    "src/ls_prepost_mcp/fringe_validation.py": "b833a9be5c4b14a11e9cedf55e1f77e1b4b6b0193b1fe380b9496a39fa75ca30"
+  },
+  "previous_sha256_lf": "12bc76987e94244a54a992c6b7b9ba1018834512334e21e805c15e75943f0a84",
+  "rows": [
+    {
+      "diagnostic_png_sha256": "c160cbbcdc8a02d6237fe21ae6975d7c9134f8e57b803eb676b802a3446920bb",
+      "diagnostic_table_sha256": "538e456edd69939c46898db4bea2880b007b2c49920b81a535dc57785e97af79",
+      "error": "Nodal image disagrees with reader: ['max_id']",
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.10.0.1",
+      "job_id": "acd0b50cb69b41978ec66a42a8d48962",
+      "jobs": {
+        "overview": "8787bc0a04eb46789aa2369d7c263047",
+        "reader": "8e23f8c3761d48f7824db80913572999",
+        "render": "b05579048ad84112a369cae1e76852e5"
+      },
+      "name": "1000disp_magnitude",
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 1000,
+        "quantity": "disp_magnitude",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "state": 22,
+      "status": "failed",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "solid",
+        "total": 8
+      },
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "extrema": {
+        "count": 30,
+        "max": {
+          "id": 17,
+          "state": 22,
+          "value": 0.07908481359481812
+        },
+        "min": {
+          "id": 16,
+          "state": 22,
+          "value": -0.07148254662752151
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.10.0.1",
+      "hashes": {
+        "field-ready.txt": "df489d3ba01046db5a2b90194c57052e739fcb6fe7a8ebddd54b519c3d69a0a0",
+        "fringe.png": "1404393ae72ff225b7d3e703f97f0f76e27d32ebd6a7c361b5f2aa8aa1e032b1",
+        "native.txt": "a74435ee50e3377dcc8ef4a75673b3d4128aee06ceb66c751214c80c8289c103",
+        "nodal.csv": "4b2c5c4bcdd756bf25b58c7e331d8d6b714cbde8aef151ab51f69030ecf72ced",
+        "nodes.csv": "d27b549a342a1ea466b43a8a9192c9c1429528e77557c9caa6fa336dbdd98963"
+      },
+      "image": {
+        "max": "0.0790848",
+        "max_id": 17,
+        "min": "-0.0714825",
+        "min_id": 16,
+        "quantity": "velo_z",
+        "region_pixels": 1012481,
+        "ticks": [
+          "7.908e-02",
+          "6.403e-02",
+          "4.897e-02",
+          "3.391e-02",
+          "1.886e-02",
+          "3.801e-03",
+          "-1.126e-02",
+          "-2.631e-02",
+          "-4.137e-02",
+          "-5.643e-02",
+          "-7.148e-02"
+        ],
+        "time": "0.1",
+        "time_digits": 5
+      },
+      "job_id": "d641a5f7580c45ac9665e91d786d179d",
+      "jobs": {
+        "overview": "ff5e247c4bee48a49fa86ba5d85198ee",
+        "reader": "61ad940dd1e244818c7f742526da0508",
+        "render": "b54e1a7ad23848319c43fd2feda7d179"
+      },
+      "max_abs_error": 0.0,
+      "name": "1000velo_z",
+      "native_rows": 30,
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 1000,
+        "quantity": "velo_z",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "z-velocity",
+      "state": 22,
+      "status": "succeeded",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "solid",
+        "total": 8
+      },
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "extrema": {
+        "count": 30,
+        "max": {
+          "id": 38,
+          "state": 22,
+          "value": 15.693581118572535
+        },
+        "min": {
+          "id": 31,
+          "state": 22,
+          "value": 0.0
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.10.0.1",
+      "hashes": {
+        "field-ready.txt": "df489d3ba01046db5a2b90194c57052e739fcb6fe7a8ebddd54b519c3d69a0a0",
+        "fringe.png": "0ed18a9b20b08690793c1b64797cd14f63b758622948e8c042a115adad21ab50",
+        "native.txt": "390465f30b58a2f9d0f925f5827b7cf25d620275345aa837256b47192d91cc50",
+        "nodal.csv": "adb2307be53218d0ab5f749385c76533c9201ff4912212640b70533dd1261919",
+        "nodes.csv": "febaa244a7b61b9f56641a3b55ce8250ede971b7ce89e1383464fb3adf43cbd8"
+      },
+      "image": {
+        "max": "15.6936",
+        "max_id": 38,
+        "min": "0",
+        "min_id": 57,
+        "quantity": "disp_magnitude",
+        "region_pixels": 1012552,
+        "ticks": [
+          "1.569e+01",
+          "1.412e+01",
+          "1.255e+01",
+          "1.099e+01",
+          "9.416e+00",
+          "7.847e+00",
+          "6.277e+00",
+          "4.708e+00",
+          "3.139e+00",
+          "1.569e+00",
+          "0.000e+00"
+        ],
+        "time": "0.1",
+        "time_digits": 5
+      },
+      "job_id": "7940491b7754463389ebbe0e25ed33bd",
+      "jobs": {
+        "overview": "331bebc87e6c46218c5bfdd9a462d15e",
+        "reader": "8df9c71f08cb4ef2b79bb33804a1bb09",
+        "render": "7f52b0520a344b93aebc77929ca2b84a"
+      },
+      "max_abs_error": 4.763095482474e-07,
+      "name": "2000disp_magnitude",
+      "native_rows": 30,
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 2000,
+        "quantity": "disp_magnitude",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "result displacement",
+      "state": 22,
+      "status": "succeeded",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "shell",
+        "total": 8
+      },
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "extrema": {
+        "count": 15,
+        "max": {
+          "id": 65,
+          "state": 22,
+          "value": 15.202904617629944
+        },
+        "min": {
+          "id": 61,
+          "state": 22,
+          "value": 0.0
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.10.0.1",
+      "hashes": {
+        "field-ready.txt": "61ec372e0bd7a47e13cb42e2069d8f4f7a4dc6538eb0616af513e21ffc0f3196",
+        "fringe.png": "5c0aaced066c5a1daed5de715e6f46d06bcb2d709ba53ef7c4781367c2ddc1a4",
+        "native.txt": "30cd2b937d24a9a95d4c639d2f62c786e3ef1bced076930c548c879437447714",
+        "nodal.csv": "9480dffff8310111b046a6a9437388abfb2522218203e977c7ac51b15f48b91f",
+        "nodes.csv": "262ce3864d8f20866e0fc714d88cc699b70748837ba70826feb9da1329b2ad7e"
+      },
+      "image": {
+        "max": "15.2029",
+        "max_id": 65,
+        "min": "0",
+        "min_id": 87,
+        "quantity": "disp_magnitude",
+        "region_pixels": 575311,
+        "ticks": [
+          "1.520e+01",
+          "1.368e+01",
+          "1.216e+01",
+          "1.064e+01",
+          "9.122e+00",
+          "7.601e+00",
+          "6.081e+00",
+          "4.561e+00",
+          "3.041e+00",
+          "1.520e+00",
+          "0.000e+00"
+        ],
+        "time": "0.1",
+        "time_digits": 5
+      },
+      "job_id": "2357d3fa9080402ab9a86efae6a6ae35",
+      "jobs": {
+        "overview": "26b14a3ac856443d8602ec169fb80819",
+        "reader": "431a61f126704d3e9553ae2fbfed5ec4",
+        "render": "0f45cea4964b4019801741a74cc410cc"
+      },
+      "max_abs_error": 4.7106795975082605e-07,
+      "name": "disp_magnitude",
+      "native_rows": 15,
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 3000,
+        "quantity": "disp_magnitude",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "result displacement",
+      "state": 22,
+      "status": "succeeded",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "diagnostic_png_sha256": "323fb03f7d0f50f60b7338a7dc2cc21f54421662ad9930e69ae269ec75e9415f",
+      "diagnostic_table_sha256": "7cd9a6cbb0f26e860ed12926b7773480efa7b858e7c7f00324042e46b3264f0f",
+      "error": "Nodal image disagrees with reader: ['tick[0]']",
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.10.0.1",
+      "job_id": "6f2f383103624efcbd2a4fad7c111271",
+      "jobs": {
+        "overview": "25217395f63f4208873e6f6481f4257a",
+        "reader": "bad9572672544933b04248d72886f90d",
+        "render": "1a4d29280bf04c0ab532e2206986634b"
+      },
+      "name": "disp_z",
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 3000,
+        "quantity": "disp_z",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "state": 22,
+      "status": "failed",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "shell",
+        "total": 8
+      },
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "extrema": {
+        "count": 15,
+        "max": {
+          "id": 61,
+          "state": 19,
+          "value": 0.0
+        },
+        "min": {
+          "id": 65,
+          "state": 19,
+          "value": -14.658045768737793
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.10.0.1",
+      "hashes": {
+        "field-ready.txt": "61ec372e0bd7a47e13cb42e2069d8f4f7a4dc6538eb0616af513e21ffc0f3196",
+        "fringe.png": "22339420324bc6bfa7207069713cac2450f183ce6b750c75389458778a535643",
+        "native.txt": "62abe176c306211693dce848679bd0b75715bf5dc0639852032f5a3b5246489d",
+        "nodal.csv": "3d77d4efdbbb080e36ddbe7aafa64b782bef0ab786fcd8a1b72a26ae726cd727",
+        "nodes.csv": "3a568a30748deb75b1eee9390868eefd04216b4a13fb00952be677b4eed982cb"
+      },
+      "image": {
+        "max": "0",
+        "max_id": 87,
+        "min": "-14.658",
+        "min_id": 65,
+        "quantity": "disp_z",
+        "region_pixels": 570534,
+        "ticks": [
+          "0.000e+00",
+          "-1.466e+00",
+          "-2.932e+00",
+          "-4.397e+00",
+          "-5.863e+00",
+          "-7.329e+00",
+          "-8.795e+00",
+          "-1.026e+01",
+          "-1.173e+01",
+          "-1.319e+01",
+          "-1.466e+01"
+        ],
+        "time": "0.089999",
+        "time_digits": 5
+      },
+      "job_id": "9c5660ca41ec422f930c94dd15c28c0b",
+      "jobs": {
+        "overview": "51bf2a31b1d244fa867712cffef08068",
+        "reader": "d0e1eec287dc4658a20227fabcd83d70",
+        "render": "b2eabbccba884d8ca8919773fcdaea88"
+      },
+      "max_abs_error": 4.76837158203125e-07,
+      "name": "shell19",
+      "native_rows": 15,
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 3000,
+        "quantity": "disp_z",
+        "state": 19,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "z-displacement",
+      "state": 19,
+      "status": "succeeded",
+      "time": 0.08999938517808914,
+      "volumes": 23
+    },
+    {
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "extrema": {
+        "count": 556,
+        "max": {
+          "id": 200009,
+          "state": 102,
+          "value": 1.2588708400726318
+        },
+        "min": {
+          "id": 200018,
+          "state": 102,
+          "value": 0.8777551651000977
+        }
+      },
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "file_version": "4.10.0.1",
+      "hashes": {
+        "field-ready.txt": "2ba51bf4bafa98f5552bf2c6e8d8dbc1eed53bac8acd293bf9d7cd4fdf043506",
+        "fringe.png": "c45890a4cd4b29a48d9c5f06cde0fdaecad0d23a176da45c4082a565a6147241",
+        "native.csv": "66c248a191e15ffd4f9b8eb3a1a24502ccf8b082347f1de0a4126cfdb114c5a8",
+        "results.csv": "c85ff930da01c619642f3b3c33a629df3ebc70d5f225956375221b6096abbe06",
+        "thickness.csv": "32548af095d44b0d61f73e5769e9aa8e6246104beb6710f295f33cb4e01fc548"
+      },
+      "image": {
+        "max": "1.25887",
+        "max_id": 200009,
+        "min": "0.877755",
+        "min_id": 200018,
+        "quantity": "thickness",
+        "region_pixels": 1081441,
+        "ticks": [
+          "1.259e+00",
+          "1.221e+00",
+          "1.183e+00",
+          "1.145e+00",
+          "1.106e+00",
+          "1.068e+00",
+          "1.030e+00",
+          "9.921e-01",
+          "9.540e-01",
+          "9.159e-01",
+          "8.778e-01"
+        ],
+        "time": "5.0001",
+        "time_digits": 5
+      },
+      "job_id": "21a59eac655d4b119a65a45b02ac4c9f",
+      "jobs": {
+        "history": "f25a86d6f454417d8f3e6d4408a027a0",
+        "overview": "3171caa0b5834d47a39246c4493bbb91",
+        "render": "c1f28a77954f4fa59e503d2d32201e80"
+      },
+      "max_abs_error": 0.0,
+      "name": "thickness",
+      "native_rows": 556,
+      "native_table_rows": 1112,
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "shell",
+        "layer": null,
+        "part_id": 20,
+        "quantity": "thickness",
+        "state": null,
+        "stored_point": null,
+        "time": 5.0,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "shell thickness",
+      "state": 102,
+      "status": "succeeded",
+      "thinning": {
+        "max_percent": 12.224483489990234,
+        "max_percent_id": 200018,
+        "min_percent": -25.887084007263184,
+        "min_percent_id": 200009,
+        "thicker": 38,
+        "thinner": 518,
+        "unchanged": 0
+      },
+      "time": 5.00006628036499,
+      "volumes": 103
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "shell",
+        "total": 8
+      },
+      "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "extrema": {
+        "count": 15,
+        "max": {
+          "id": 84,
+          "state": 22,
+          "value": 0.004565606825053692
+        },
+        "min": {
+          "id": 82,
+          "state": 22,
+          "value": -0.04627378657460213
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.10.0.1",
+      "hashes": {
+        "field-ready.txt": "61ec372e0bd7a47e13cb42e2069d8f4f7a4dc6538eb0616af513e21ffc0f3196",
+        "fringe.png": "92feaf90c55a52101b0957f41a570ca8682cf3c50e09588717cc4734894b58d5",
+        "native.txt": "0a5605ceca3b8eea4ee3ab92d27495f3db95373ff5579e274c28df70febafb45",
+        "nodal.csv": "f9183b6b0098a53209b1d784b4b2cd13a8964ca76a29493fb46ce3d6846f4f24",
+        "nodes.csv": "5437e454f35287080070f939642f3b3835b303edc03aba51d1bfe01b771f1911"
+      },
+      "image": {
+        "max": "0.00456561",
+        "max_id": 84,
+        "min": "-0.0462738",
+        "min_id": 82,
+        "quantity": "velo_z",
+        "region_pixels": 575311,
+        "ticks": [
+          "4.566e-03",
+          "-5.183e-04",
+          "-5.602e-03",
+          "-1.069e-02",
+          "-1.577e-02",
+          "-2.085e-02",
+          "-2.594e-02",
+          "-3.102e-02",
+          "-3.611e-02",
+          "-4.119e-02",
+          "-4.627e-02"
+        ],
+        "time": "0.1",
+        "time_digits": 5
+      },
+      "job_id": "79c1e993186a4c25a2e1fc57edde6a79",
+      "jobs": {
+        "overview": "dc3520d1b34440508ee10958e1646cdb",
+        "reader": "0ae0b9256a8e4cb4bde5c12a2f0c6afa",
+        "render": "e04a5175d4e14e73bd3d45d911c9884a"
+      },
+      "max_abs_error": 0.0,
+      "name": "velo_z",
+      "native_rows": 15,
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 3000,
+        "quantity": "velo_z",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "z-velocity",
+      "state": 22,
+      "status": "succeeded",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "diagnostic_png_sha256": "43fa76ef4848a2622a4cbfe2d659735e328fd640963b0eba65910ade119405bb",
+      "diagnostic_table_sha256": "538e456edd69939c46898db4bea2880b007b2c49920b81a535dc57785e97af79",
+      "error": "Nodal image disagrees with reader: ['max_id']",
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.11.0.1",
+      "job_id": "aedcbb84455e48bca1b446780eed31e8",
+      "jobs": {
+        "overview": "3f0535a5779146d3a74c660b22e3b75b",
+        "reader": "7ce7412ca95f430999bf11672e1f3c50",
+        "render": "e2984f27065144e580d731d7a05fb960"
+      },
+      "name": "1000disp_magnitude",
+      "profile": "full",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 1000,
+        "quantity": "disp_magnitude",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "state": 22,
+      "status": "failed",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "solid",
+        "total": 8
+      },
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "extrema": {
+        "count": 30,
+        "max": {
+          "id": 17,
+          "state": 22,
+          "value": 0.07908481359481812
+        },
+        "min": {
+          "id": 16,
+          "state": 22,
+          "value": -0.07148254662752151
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.11.0.1",
+      "hashes": {
+        "field-ready.txt": "df489d3ba01046db5a2b90194c57052e739fcb6fe7a8ebddd54b519c3d69a0a0",
+        "fringe.png": "36365eae28a75e939d25b684e746d478aa7129875b825dd2a1653d640daf28ef",
+        "native.txt": "a74435ee50e3377dcc8ef4a75673b3d4128aee06ceb66c751214c80c8289c103",
+        "nodal.csv": "4b2c5c4bcdd756bf25b58c7e331d8d6b714cbde8aef151ab51f69030ecf72ced",
+        "nodes.csv": "d27b549a342a1ea466b43a8a9192c9c1429528e77557c9caa6fa336dbdd98963"
+      },
+      "image": {
+        "max": "0.0790848",
+        "max_id": 17,
+        "min": "-0.0714825",
+        "min_id": 16,
+        "quantity": "velo_z",
+        "region_pixels": 431601,
+        "ticks": [
+          "7.908e-02",
+          "6.403e-02",
+          "4.897e-02",
+          "3.391e-02",
+          "1.886e-02",
+          "3.801e-03",
+          "-1.126e-02",
+          "-2.631e-02",
+          "-4.137e-02",
+          "-5.643e-02",
+          "-7.148e-02"
+        ],
+        "time": "0.1",
+        "time_digits": 5
+      },
+      "job_id": "e541e866339344aa81fb12da9751a24b",
+      "jobs": {
+        "overview": "3e1a6f44ec354666aa165b331b65d849",
+        "reader": "131cf924a1a14d3eafcd4efccb14f0b8",
+        "render": "0dc1ff78ddcb481687ee95a5641a5e94"
+      },
+      "max_abs_error": 0.0,
+      "name": "1000velo_z",
+      "native_rows": 30,
+      "profile": "full",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 1000,
+        "quantity": "velo_z",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "z-velocity",
+      "state": 22,
+      "status": "succeeded",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "solid",
+        "total": 8
+      },
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "extrema": {
+        "count": 30,
+        "max": {
+          "id": 38,
+          "state": 22,
+          "value": 15.693581118572535
+        },
+        "min": {
+          "id": 31,
+          "state": 22,
+          "value": 0.0
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.11.0.1",
+      "hashes": {
+        "field-ready.txt": "df489d3ba01046db5a2b90194c57052e739fcb6fe7a8ebddd54b519c3d69a0a0",
+        "fringe.png": "4803923d6fc2809a42c1fcca69c84faf6827a1f7b06da4e74e110e7e997b5cd0",
+        "native.txt": "390465f30b58a2f9d0f925f5827b7cf25d620275345aa837256b47192d91cc50",
+        "nodal.csv": "adb2307be53218d0ab5f749385c76533c9201ff4912212640b70533dd1261919",
+        "nodes.csv": "febaa244a7b61b9f56641a3b55ce8250ede971b7ce89e1383464fb3adf43cbd8"
+      },
+      "image": {
+        "max": "15.6936",
+        "max_id": 38,
+        "min": "0",
+        "min_id": 57,
+        "quantity": "disp_magnitude",
+        "region_pixels": 670735,
+        "ticks": [
+          "1.569e+01",
+          "1.412e+01",
+          "1.255e+01",
+          "1.099e+01",
+          "9.416e+00",
+          "7.847e+00",
+          "6.277e+00",
+          "4.708e+00",
+          "3.139e+00",
+          "1.569e+00",
+          "0.000e+00"
+        ],
+        "time": "0.1",
+        "time_digits": 5
+      },
+      "job_id": "58d121a91a3044098e2efc0498c4b82a",
+      "jobs": {
+        "overview": "dbc8bf8d6aab4afda7f12af04261657b",
+        "reader": "44108951a9394e64829096473acc74fb",
+        "render": "b354e146a6704db189449d40c39a1afa"
+      },
+      "max_abs_error": 4.763095482474e-07,
+      "name": "2000disp_magnitude",
+      "native_rows": 30,
+      "profile": "full",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 2000,
+        "quantity": "disp_magnitude",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "result displacement",
+      "state": 22,
+      "status": "succeeded",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "shell",
+        "total": 8
+      },
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "extrema": {
+        "count": 15,
+        "max": {
+          "id": 65,
+          "state": 22,
+          "value": 15.202904617629944
+        },
+        "min": {
+          "id": 61,
+          "state": 22,
+          "value": 0.0
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.11.0.1",
+      "hashes": {
+        "field-ready.txt": "61ec372e0bd7a47e13cb42e2069d8f4f7a4dc6538eb0616af513e21ffc0f3196",
+        "fringe.png": "9dd61985a29ea35a79dcc72812887be943d1c6e99ed450290c0caefd7035d07d",
+        "native.txt": "30cd2b937d24a9a95d4c639d2f62c786e3ef1bced076930c548c879437447714",
+        "nodal.csv": "9480dffff8310111b046a6a9437388abfb2522218203e977c7ac51b15f48b91f",
+        "nodes.csv": "262ce3864d8f20866e0fc714d88cc699b70748837ba70826feb9da1329b2ad7e"
+      },
+      "image": {
+        "max": "15.2029",
+        "max_id": 65,
+        "min": "0",
+        "min_id": 87,
+        "quantity": "disp_magnitude",
+        "region_pixels": 505647,
+        "ticks": [
+          "1.520e+01",
+          "1.368e+01",
+          "1.216e+01",
+          "1.064e+01",
+          "9.122e+00",
+          "7.601e+00",
+          "6.081e+00",
+          "4.561e+00",
+          "3.041e+00",
+          "1.520e+00",
+          "0.000e+00"
+        ],
+        "time": "0.1",
+        "time_digits": 5
+      },
+      "job_id": "bed5dafafa874baeaf10ed232509e9bf",
+      "jobs": {
+        "overview": "ab086bfd9d0944a5a82c34d65ac779cf",
+        "reader": "f73957922a984a8882bb1b5aa3816678",
+        "render": "6bf6b3acac364fe7bbd3cafa1bd89b62"
+      },
+      "max_abs_error": 4.7106795975082605e-07,
+      "name": "disp_magnitude",
+      "native_rows": 15,
+      "profile": "full",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 3000,
+        "quantity": "disp_magnitude",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "result displacement",
+      "state": 22,
+      "status": "succeeded",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "diagnostic_png_sha256": "6362268655294423622ee258bf9fc61f63ad73cd99afe984a62ada0bc4f4a94c",
+      "diagnostic_table_sha256": "7cd9a6cbb0f26e860ed12926b7773480efa7b858e7c7f00324042e46b3264f0f",
+      "error": "Nodal image disagrees with reader: ['tick[0]']",
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.11.0.1",
+      "job_id": "2c483de86f9041efb9314a194a602b09",
+      "jobs": {
+        "overview": "0f903ed3a70040c5b887760692662b9c",
+        "reader": "c79c3195066b44179db4faeec5ad0264",
+        "render": "4fc69479fbea4d65a77a322d372f0c63"
+      },
+      "name": "disp_z",
+      "profile": "full",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 3000,
+        "quantity": "disp_z",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "state": 22,
+      "status": "failed",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "shell",
+        "total": 8
+      },
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "extrema": {
+        "count": 15,
+        "max": {
+          "id": 61,
+          "state": 19,
+          "value": 0.0
+        },
+        "min": {
+          "id": 65,
+          "state": 19,
+          "value": -14.658045768737793
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.11.0.1",
+      "hashes": {
+        "field-ready.txt": "61ec372e0bd7a47e13cb42e2069d8f4f7a4dc6538eb0616af513e21ffc0f3196",
+        "fringe.png": "7dcc073b0070cba56531bf89b495f3a0f1dc826e4cfbf65140b6287d8ebef3e3",
+        "native.txt": "62abe176c306211693dce848679bd0b75715bf5dc0639852032f5a3b5246489d",
+        "nodal.csv": "3d77d4efdbbb080e36ddbe7aafa64b782bef0ab786fcd8a1b72a26ae726cd727",
+        "nodes.csv": "3a568a30748deb75b1eee9390868eefd04216b4a13fb00952be677b4eed982cb"
+      },
+      "image": {
+        "max": "0",
+        "max_id": 87,
+        "min": "-14.658",
+        "min_id": 65,
+        "quantity": "disp_z",
+        "region_pixels": 505046,
+        "ticks": [
+          "0.000e+00",
+          "-1.466e+00",
+          "-2.932e+00",
+          "-4.397e+00",
+          "-5.863e+00",
+          "-7.329e+00",
+          "-8.795e+00",
+          "-1.026e+01",
+          "-1.173e+01",
+          "-1.319e+01",
+          "-1.466e+01"
+        ],
+        "time": "0.089999",
+        "time_digits": 5
+      },
+      "job_id": "150b1bade0d6464e859bc811a47da902",
+      "jobs": {
+        "overview": "5afbf0db17ed4c138c8b563c0b6b4130",
+        "reader": "558b7e71e06049449b68a776812518a0",
+        "render": "0bd9ddfc4b1c4bcd97983e59f6323880"
+      },
+      "max_abs_error": 4.76837158203125e-07,
+      "name": "shell19",
+      "native_rows": 15,
+      "profile": "full",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 3000,
+        "quantity": "disp_z",
+        "state": 19,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "z-displacement",
+      "state": 19,
+      "status": "succeeded",
+      "time": 0.08999938517808914,
+      "volumes": 23
+    },
+    {
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "extrema": {
+        "count": 556,
+        "max": {
+          "id": 200009,
+          "state": 102,
+          "value": 1.2588708400726318
+        },
+        "min": {
+          "id": 200018,
+          "state": 102,
+          "value": 0.8777551651000977
+        }
+      },
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "file_version": "4.11.0.1",
+      "hashes": {
+        "field-ready.txt": "2ba51bf4bafa98f5552bf2c6e8d8dbc1eed53bac8acd293bf9d7cd4fdf043506",
+        "fringe.png": "e9a460d0a396db313398623440aa2ada9e1f675fd997d075fd7d86cb9a45ea1a",
+        "native.csv": "66c248a191e15ffd4f9b8eb3a1a24502ccf8b082347f1de0a4126cfdb114c5a8",
+        "results.csv": "c85ff930da01c619642f3b3c33a629df3ebc70d5f225956375221b6096abbe06",
+        "thickness.csv": "32548af095d44b0d61f73e5769e9aa8e6246104beb6710f295f33cb4e01fc548"
+      },
+      "image": {
+        "max": "1.25887",
+        "max_id": 200009,
+        "min": "0.877755",
+        "min_id": 200018,
+        "quantity": "thickness",
+        "region_pixels": 1035385,
+        "ticks": [
+          "1.259e+00",
+          "1.221e+00",
+          "1.183e+00",
+          "1.145e+00",
+          "1.106e+00",
+          "1.068e+00",
+          "1.030e+00",
+          "9.921e-01",
+          "9.540e-01",
+          "9.159e-01",
+          "8.778e-01"
+        ],
+        "time": "5.0001",
+        "time_digits": 5
+      },
+      "job_id": "fa662129fc8940f18df15d42aae831a6",
+      "jobs": {
+        "history": "22f4da6a2c794f56a65ae4cc5ac66421",
+        "overview": "9c7f1f373de34bfbbf4821c0adb5390a",
+        "render": "d186efbf871f4aeda90f36e03e957f52"
+      },
+      "max_abs_error": 0.0,
+      "name": "thickness",
+      "native_rows": 556,
+      "native_table_rows": 1112,
+      "profile": "full",
+      "request": {
+        "averaging": "none",
+        "family": "shell",
+        "layer": null,
+        "part_id": 20,
+        "quantity": "thickness",
+        "state": null,
+        "stored_point": null,
+        "time": 5.0,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "shell thickness",
+      "state": 102,
+      "status": "succeeded",
+      "thinning": {
+        "max_percent": 12.224483489990234,
+        "max_percent_id": 200018,
+        "min_percent": -25.887084007263184,
+        "min_percent_id": 200009,
+        "thicker": 38,
+        "thinner": 518,
+        "unchanged": 0
+      },
+      "time": 5.00006628036499,
+      "volumes": 103
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "shell",
+        "total": 8
+      },
+      "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "extrema": {
+        "count": 15,
+        "max": {
+          "id": 84,
+          "state": 22,
+          "value": 0.004565606825053692
+        },
+        "min": {
+          "id": 82,
+          "state": 22,
+          "value": -0.04627378657460213
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.11.0.1",
+      "hashes": {
+        "field-ready.txt": "61ec372e0bd7a47e13cb42e2069d8f4f7a4dc6538eb0616af513e21ffc0f3196",
+        "fringe.png": "5cab9a4de04c344d1439c4b8b48d760abc21010fcc3678718a2d936d29cf9d54",
+        "native.txt": "0a5605ceca3b8eea4ee3ab92d27495f3db95373ff5579e274c28df70febafb45",
+        "nodal.csv": "f9183b6b0098a53209b1d784b4b2cd13a8964ca76a29493fb46ce3d6846f4f24",
+        "nodes.csv": "5437e454f35287080070f939642f3b3835b303edc03aba51d1bfe01b771f1911"
+      },
+      "image": {
+        "max": "0.00456561",
+        "max_id": 84,
+        "min": "-0.0462738",
+        "min_id": 82,
+        "quantity": "velo_z",
+        "region_pixels": 505647,
+        "ticks": [
+          "4.566e-03",
+          "-5.183e-04",
+          "-5.602e-03",
+          "-1.069e-02",
+          "-1.577e-02",
+          "-2.085e-02",
+          "-2.594e-02",
+          "-3.102e-02",
+          "-3.611e-02",
+          "-4.119e-02",
+          "-4.627e-02"
+        ],
+        "time": "0.1",
+        "time_digits": 5
+      },
+      "job_id": "550c7042d3544f6d854439dfedc855e7",
+      "jobs": {
+        "overview": "9989e7c3b9a04b13bf20e7b6fa45f610",
+        "reader": "483e06bd77b14b0284b1b4e1f42498a0",
+        "render": "facdddae77d843c2a4ba5e2c5981cca6"
+      },
+      "max_abs_error": 0.0,
+      "name": "velo_z",
+      "native_rows": 15,
+      "profile": "full",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 3000,
+        "quantity": "velo_z",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "z-velocity",
+      "state": 22,
+      "status": "succeeded",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "diagnostic_png_sha256": "c7d5d4ee6de510587beb27791764297e66f020475edb449b4b7d05d6589906fa",
+      "diagnostic_table_sha256": "538e456edd69939c46898db4bea2880b007b2c49920b81a535dc57785e97af79",
+      "error": "Nodal image disagrees with reader: ['max_id']",
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.12.0.1",
+      "job_id": "f4676a8a87f343e8a8da23321ad48053",
+      "jobs": {
+        "overview": "ae8434e9ee1c4a6596c8dacfb920ffc8",
+        "reader": "665b1a2c870f4337937ab104accd468f",
+        "render": "258f4b7cd7d14ca98ba89e43acaf7249"
+      },
+      "name": "1000disp_magnitude",
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 1000,
+        "quantity": "disp_magnitude",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "state": 22,
+      "status": "failed",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "solid",
+        "total": 8
+      },
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "extrema": {
+        "count": 30,
+        "max": {
+          "id": 17,
+          "state": 22,
+          "value": 0.07908481359481812
+        },
+        "min": {
+          "id": 16,
+          "state": 22,
+          "value": -0.07148254662752151
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.12.0.1",
+      "hashes": {
+        "field-ready.txt": "df489d3ba01046db5a2b90194c57052e739fcb6fe7a8ebddd54b519c3d69a0a0",
+        "fringe.png": "0e7ce5884b52e1136a1457951c370dac95d3ee4e83efef0a1ef10dfe684439b9",
+        "native.txt": "a74435ee50e3377dcc8ef4a75673b3d4128aee06ceb66c751214c80c8289c103",
+        "nodal.csv": "4b2c5c4bcdd756bf25b58c7e331d8d6b714cbde8aef151ab51f69030ecf72ced",
+        "nodes.csv": "d27b549a342a1ea466b43a8a9192c9c1429528e77557c9caa6fa336dbdd98963"
+      },
+      "image": {
+        "max": "0.0790848",
+        "max_id": 17,
+        "min": "-0.0714825",
+        "min_id": 16,
+        "quantity": "velo_z",
+        "region_pixels": 435764,
+        "ticks": [
+          "7.908e-02",
+          "6.403e-02",
+          "4.897e-02",
+          "3.391e-02",
+          "1.886e-02",
+          "3.801e-03",
+          "-1.126e-02",
+          "-2.631e-02",
+          "-4.137e-02",
+          "-5.643e-02",
+          "-7.148e-02"
+        ],
+        "time": "0.1",
+        "time_digits": 5
+      },
+      "job_id": "b0eedb9eb50d43f48c42fa41820ea712",
+      "jobs": {
+        "overview": "b753b7a2c28c43cfb4b3683241ddc003",
+        "reader": "fa47b46ea3a7453f89565730bbf09b92",
+        "render": "f9ee09a28b2f43b39b19aafedfe67cfa"
+      },
+      "max_abs_error": 0.0,
+      "name": "1000velo_z",
+      "native_rows": 30,
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 1000,
+        "quantity": "velo_z",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "z-velocity",
+      "state": 22,
+      "status": "succeeded",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "solid",
+        "total": 8
+      },
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "extrema": {
+        "count": 30,
+        "max": {
+          "id": 38,
+          "state": 22,
+          "value": 15.693581118572535
+        },
+        "min": {
+          "id": 31,
+          "state": 22,
+          "value": 0.0
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.12.0.1",
+      "hashes": {
+        "field-ready.txt": "df489d3ba01046db5a2b90194c57052e739fcb6fe7a8ebddd54b519c3d69a0a0",
+        "fringe.png": "a871d56bd9b05f570d1b1f238afcd2ceb33e0a431c6124dba89829e533f92461",
+        "native.txt": "390465f30b58a2f9d0f925f5827b7cf25d620275345aa837256b47192d91cc50",
+        "nodal.csv": "adb2307be53218d0ab5f749385c76533c9201ff4912212640b70533dd1261919",
+        "nodes.csv": "febaa244a7b61b9f56641a3b55ce8250ede971b7ce89e1383464fb3adf43cbd8"
+      },
+      "image": {
+        "max": "15.6936",
+        "max_id": 38,
+        "min": "0",
+        "min_id": 57,
+        "quantity": "disp_magnitude",
+        "region_pixels": 675227,
+        "ticks": [
+          "1.569e+01",
+          "1.412e+01",
+          "1.255e+01",
+          "1.099e+01",
+          "9.416e+00",
+          "7.847e+00",
+          "6.277e+00",
+          "4.708e+00",
+          "3.139e+00",
+          "1.569e+00",
+          "0.000e+00"
+        ],
+        "time": "0.1",
+        "time_digits": 5
+      },
+      "job_id": "921aa418be1e46d5982bd44cff601a2d",
+      "jobs": {
+        "overview": "1bbb83e33ed0453ca449165e2c2877a9",
+        "reader": "16125a873be54b5c8294bf4fac2daaee",
+        "render": "b98472e868fa47b58dac6eaca23f8f1f"
+      },
+      "max_abs_error": 4.763095482474e-07,
+      "name": "2000disp_magnitude",
+      "native_rows": 30,
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 2000,
+        "quantity": "disp_magnitude",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "result displacement",
+      "state": 22,
+      "status": "succeeded",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "shell",
+        "total": 8
+      },
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "extrema": {
+        "count": 15,
+        "max": {
+          "id": 65,
+          "state": 22,
+          "value": 15.202904617629944
+        },
+        "min": {
+          "id": 61,
+          "state": 22,
+          "value": 0.0
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.12.0.1",
+      "hashes": {
+        "field-ready.txt": "61ec372e0bd7a47e13cb42e2069d8f4f7a4dc6538eb0616af513e21ffc0f3196",
+        "fringe.png": "92bb307668bb7707a3714c0fb23876b6a51bfc703ed37f7af4d4d54199651f14",
+        "native.txt": "30cd2b937d24a9a95d4c639d2f62c786e3ef1bced076930c548c879437447714",
+        "nodal.csv": "9480dffff8310111b046a6a9437388abfb2522218203e977c7ac51b15f48b91f",
+        "nodes.csv": "262ce3864d8f20866e0fc714d88cc699b70748837ba70826feb9da1329b2ad7e"
+      },
+      "image": {
+        "max": "15.2029",
+        "max_id": 65,
+        "min": "0",
+        "min_id": 87,
+        "quantity": "disp_magnitude",
+        "region_pixels": 509120,
+        "ticks": [
+          "1.520e+01",
+          "1.368e+01",
+          "1.216e+01",
+          "1.064e+01",
+          "9.122e+00",
+          "7.601e+00",
+          "6.081e+00",
+          "4.561e+00",
+          "3.041e+00",
+          "1.520e+00",
+          "0.000e+00"
+        ],
+        "time": "0.1",
+        "time_digits": 5
+      },
+      "job_id": "2ffce669bf974e9689c963925622def8",
+      "jobs": {
+        "overview": "26941b5a5d67465482825aeec8bae46b",
+        "reader": "380adfd8c66a49ef932fb7c699c4772f",
+        "render": "40fcfd59e3d04633928ce3c66d6ae37c"
+      },
+      "max_abs_error": 4.7106795975082605e-07,
+      "name": "disp_magnitude",
+      "native_rows": 15,
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 3000,
+        "quantity": "disp_magnitude",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "result displacement",
+      "state": 22,
+      "status": "succeeded",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "diagnostic_png_sha256": "c1250cb94e78bf0be4250bb46eea68c707a0c445ad935895b6860266f95de4f4",
+      "diagnostic_table_sha256": "7cd9a6cbb0f26e860ed12926b7773480efa7b858e7c7f00324042e46b3264f0f",
+      "error": "Nodal image disagrees with reader: ['tick[0]']",
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.12.0.1",
+      "job_id": "c2d5cca10cfe4c59811173ea70af5d56",
+      "jobs": {
+        "overview": "2a4f8f27ac5b4f619a50973f41d00490",
+        "reader": "5c8a52890cfb4f0aadc16bf91f919bf5",
+        "render": "68fed4647e03428bb334f4e45484feab"
+      },
+      "name": "disp_z",
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 3000,
+        "quantity": "disp_z",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "state": 22,
+      "status": "failed",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "shell",
+        "total": 8
+      },
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "extrema": {
+        "count": 15,
+        "max": {
+          "id": 61,
+          "state": 19,
+          "value": 0.0
+        },
+        "min": {
+          "id": 65,
+          "state": 19,
+          "value": -14.658045768737793
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.12.0.1",
+      "hashes": {
+        "field-ready.txt": "61ec372e0bd7a47e13cb42e2069d8f4f7a4dc6538eb0616af513e21ffc0f3196",
+        "fringe.png": "273ba5e25068e6d1f52f0cc32be3749e9aa1350261e4030038e54ad8bb9304a6",
+        "native.txt": "62abe176c306211693dce848679bd0b75715bf5dc0639852032f5a3b5246489d",
+        "nodal.csv": "3d77d4efdbbb080e36ddbe7aafa64b782bef0ab786fcd8a1b72a26ae726cd727",
+        "nodes.csv": "3a568a30748deb75b1eee9390868eefd04216b4a13fb00952be677b4eed982cb"
+      },
+      "image": {
+        "max": "0",
+        "max_id": 87,
+        "min": "-14.658",
+        "min_id": 65,
+        "quantity": "disp_z",
+        "region_pixels": 508228,
+        "ticks": [
+          "0.000e+00",
+          "-1.466e+00",
+          "-2.932e+00",
+          "-4.397e+00",
+          "-5.863e+00",
+          "-7.329e+00",
+          "-8.795e+00",
+          "-1.026e+01",
+          "-1.173e+01",
+          "-1.319e+01",
+          "-1.466e+01"
+        ],
+        "time": "0.089999",
+        "time_digits": 5
+      },
+      "job_id": "a28724f7850f499997f98a2f440a4f95",
+      "jobs": {
+        "overview": "8c12832a279244f583c330ebfafb6510",
+        "reader": "63dea0d6a1fb44339bb3f5e0b6fade47",
+        "render": "e68d458905b943ddb2da31cb075f31c9"
+      },
+      "max_abs_error": 4.76837158203125e-07,
+      "name": "shell19",
+      "native_rows": 15,
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 3000,
+        "quantity": "disp_z",
+        "state": 19,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "z-displacement",
+      "state": 19,
+      "status": "succeeded",
+      "time": 0.08999938517808914,
+      "volumes": 23
+    },
+    {
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "extrema": {
+        "count": 556,
+        "max": {
+          "id": 200009,
+          "state": 102,
+          "value": 1.2588708400726318
+        },
+        "min": {
+          "id": 200018,
+          "state": 102,
+          "value": 0.8777551651000977
+        }
+      },
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "file_version": "4.12.0.1",
+      "hashes": {
+        "field-ready.txt": "2ba51bf4bafa98f5552bf2c6e8d8dbc1eed53bac8acd293bf9d7cd4fdf043506",
+        "fringe.png": "7b86bf3c1ef0fab2b90737c6dd6e6c7100736ba75e85dc4529fcd4f681f0e631",
+        "native.csv": "66c248a191e15ffd4f9b8eb3a1a24502ccf8b082347f1de0a4126cfdb114c5a8",
+        "results.csv": "c85ff930da01c619642f3b3c33a629df3ebc70d5f225956375221b6096abbe06",
+        "thickness.csv": "32548af095d44b0d61f73e5769e9aa8e6246104beb6710f295f33cb4e01fc548"
+      },
+      "image": {
+        "max": "1.25887",
+        "max_id": 200009,
+        "min": "0.877755",
+        "min_id": 200018,
+        "quantity": "thickness",
+        "region_pixels": 1083861,
+        "ticks": [
+          "1.259e+00",
+          "1.221e+00",
+          "1.183e+00",
+          "1.145e+00",
+          "1.106e+00",
+          "1.068e+00",
+          "1.030e+00",
+          "9.921e-01",
+          "9.540e-01",
+          "9.159e-01",
+          "8.778e-01"
+        ],
+        "time": "5.0001",
+        "time_digits": 5
+      },
+      "job_id": "f8f7fb2e66e2476483d75164ad58a056",
+      "jobs": {
+        "history": "ed002a44d0cd421b8bab29a67fef0432",
+        "overview": "2c84c0be2fc04029a6e549032c02368e",
+        "render": "2032219db8c94d37a126661b431b0b2b"
+      },
+      "max_abs_error": 0.0,
+      "name": "thickness",
+      "native_rows": 556,
+      "native_table_rows": 1112,
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "shell",
+        "layer": null,
+        "part_id": 20,
+        "quantity": "thickness",
+        "state": null,
+        "stored_point": null,
+        "time": 5.0,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "shell thickness",
+      "state": 102,
+      "status": "succeeded",
+      "thinning": {
+        "max_percent": 12.224483489990234,
+        "max_percent_id": 200018,
+        "min_percent": -25.887084007263184,
+        "min_percent_id": 200009,
+        "thicker": 38,
+        "thinner": 518,
+        "unchanged": 0
+      },
+      "time": 5.00006628036499,
+      "volumes": 103
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "shell",
+        "total": 8
+      },
+      "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "extrema": {
+        "count": 15,
+        "max": {
+          "id": 84,
+          "state": 22,
+          "value": 0.004565606825053692
+        },
+        "min": {
+          "id": 82,
+          "state": 22,
+          "value": -0.04627378657460213
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.12.0.1",
+      "hashes": {
+        "field-ready.txt": "61ec372e0bd7a47e13cb42e2069d8f4f7a4dc6538eb0616af513e21ffc0f3196",
+        "fringe.png": "6c3689fbda091f111a98627d9c876f82259bccbc596191319c1a8b58e48dfa6e",
+        "native.txt": "0a5605ceca3b8eea4ee3ab92d27495f3db95373ff5579e274c28df70febafb45",
+        "nodal.csv": "f9183b6b0098a53209b1d784b4b2cd13a8964ca76a29493fb46ce3d6846f4f24",
+        "nodes.csv": "5437e454f35287080070f939642f3b3835b303edc03aba51d1bfe01b771f1911"
+      },
+      "image": {
+        "max": "0.00456561",
+        "max_id": 84,
+        "min": "-0.0462738",
+        "min_id": 82,
+        "quantity": "velo_z",
+        "region_pixels": 509120,
+        "ticks": [
+          "4.566e-03",
+          "-5.183e-04",
+          "-5.602e-03",
+          "-1.069e-02",
+          "-1.577e-02",
+          "-2.085e-02",
+          "-2.594e-02",
+          "-3.102e-02",
+          "-3.611e-02",
+          "-4.119e-02",
+          "-4.627e-02"
+        ],
+        "time": "0.1",
+        "time_digits": 5
+      },
+      "job_id": "b1e126578bbd4b848de53885b8fd7a64",
+      "jobs": {
+        "overview": "ce5cc5a62f384be6bc0460021745f10e",
+        "reader": "e0b3d828d3254c35a43caae5359b0953",
+        "render": "ca7d32b2e56a4e438e262d751258817b"
+      },
+      "max_abs_error": 0.0,
+      "name": "velo_z",
+      "native_rows": 15,
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 3000,
+        "quantity": "velo_z",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "z-velocity",
+      "state": 22,
+      "status": "succeeded",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "diagnostic_png_sha256": "2e181ac51f670c4347378913628a1502042fcbe5cce87236a23ce5db642d2152",
+      "diagnostic_table_sha256": "538e456edd69939c46898db4bea2880b007b2c49920b81a535dc57785e97af79",
+      "error": "Nodal image disagrees with reader: ['max_id']",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.13.0.1",
+      "job_id": "1f9a02e8882f4d719be107e1a66cea79",
+      "jobs": {
+        "overview": "801a930d30bc4626b3d487f2efa21689",
+        "reader": "391eb9ec506c4c4dafd6f2b7be5009c2",
+        "render": "61ac7310f9d04d86b52bbde2800cdd9b"
+      },
+      "name": "1000disp_magnitude",
+      "profile": "full",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 1000,
+        "quantity": "disp_magnitude",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "state": 22,
+      "status": "failed",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "diagnostic_png_sha256": "518fa500086552e79d956ac2afbe79d807ac2b0391b161ce69e0118236d4e22b",
+      "diagnostic_table_sha256": "244030b4db8dd9f9b5665ff485192cd56073d368a857586f5cb0efb6b852abba",
+      "error": "Nodal image disagrees with reader: ['tick[0]']",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.13.0.1",
+      "job_id": "1e6b77c71f8c40eb9842f3a4a1a429a3",
+      "jobs": {
+        "overview": "fa18dda9759c464c831719c8c1ee6977",
+        "reader": "47f911d611244b64bfc445c94f1ee611",
+        "render": "21816badf2a44176988c5997f8e099db"
+      },
+      "name": "1000disp_z",
+      "profile": "full",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 1000,
+        "quantity": "disp_z",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "state": 22,
+      "status": "failed",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "solid",
+        "total": 8
+      },
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "extrema": {
+        "count": 30,
+        "max": {
+          "id": 17,
+          "state": 22,
+          "value": 0.07908481359481812
+        },
+        "min": {
+          "id": 16,
+          "state": 22,
+          "value": -0.07148254662752151
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.13.0.1",
+      "hashes": {
+        "field-ready.txt": "df489d3ba01046db5a2b90194c57052e739fcb6fe7a8ebddd54b519c3d69a0a0",
+        "fringe.png": "4e96aa5d88cca76e8feb0e7263eb53163c97259bc5c1ee74992a4d6fa80a35e4",
+        "native.txt": "a74435ee50e3377dcc8ef4a75673b3d4128aee06ceb66c751214c80c8289c103",
+        "nodal.csv": "4b2c5c4bcdd756bf25b58c7e331d8d6b714cbde8aef151ab51f69030ecf72ced",
+        "nodes.csv": "d27b549a342a1ea466b43a8a9192c9c1429528e77557c9caa6fa336dbdd98963"
+      },
+      "image": {
+        "max": "0.0790848",
+        "max_id": 17,
+        "min": "-0.0714825",
+        "min_id": 16,
+        "quantity": "velo_z",
+        "region_pixels": 431601,
+        "ticks": [
+          "7.908e-02",
+          "6.403e-02",
+          "4.897e-02",
+          "3.391e-02",
+          "1.886e-02",
+          "3.801e-03",
+          "-1.126e-02",
+          "-2.631e-02",
+          "-4.137e-02",
+          "-5.643e-02",
+          "-7.148e-02"
+        ],
+        "time": "0.1",
+        "time_digits": 6
+      },
+      "job_id": "d1f3bc1173bd4fccabf94ea2549ec669",
+      "jobs": {
+        "overview": "21cc4df6447d4fb5962a3e3435e8d6f6",
+        "reader": "2b3bbc64f23846ad9b62ea32ecd41576",
+        "render": "41115ee50e2e463789545b43b4c98f37"
+      },
+      "max_abs_error": 0.0,
+      "name": "1000velo_z",
+      "native_rows": 30,
+      "profile": "full",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 1000,
+        "quantity": "velo_z",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "z-velocity",
+      "state": 22,
+      "status": "succeeded",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "diagnostic_png_sha256": "13afa5e5663166b7d8ab7482f2889a12f6ba054f83d39651d3a0eafe537dcf7a",
+      "diagnostic_table_sha256": "390465f30b58a2f9d0f925f5827b7cf25d620275345aa837256b47192d91cc50",
+      "error": "Unrecognized glyph 32cc2eb7b72357a9 at offset 104",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.13.0.1",
+      "job_id": "fdfdda01c2404b0ba3f8d29c88cbeb51",
+      "jobs": {
+        "overview": "b0b2e0f91e824b63b993e4c5ba414867",
+        "reader": "48a3a73c2da445f096361bd72874f38b",
+        "render": "2a41d34248e04b3f836659c240483c84"
+      },
+      "name": "2000disp_magnitude",
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 2000,
+        "quantity": "disp_magnitude",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "state": 22,
+      "status": "failed",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "connected": {
+        "alive": 784,
+        "family": "solid",
+        "total": 784
+      },
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "extrema": {
+        "count": 1326,
+        "max": {
+          "id": 101316,
+          "state": 102,
+          "value": 4.026209282895985
+        },
+        "min": {
+          "id": 100062,
+          "state": 102,
+          "value": 0.0
+        }
+      },
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "file_version": "4.13.0.1",
+      "hashes": {
+        "field-ready.txt": "317253e7d5c07c1fc04113386a4da70842056228d7a1844846233450c1ae1d6c",
+        "fringe.png": "de9d3f00d71c898b59edabbf61682fe99d2a329f196867904472869008d4ead9",
+        "native.txt": "33fbd489cb9161bcd9bab1f35cb4229b53450d7a82bd9b2725466fd251b8e1e3",
+        "nodal.csv": "82b51659f2a39203aab17356db0e6b794aee1e5eced7335bc9abe1960d7bad34",
+        "nodes.csv": "9125fc099fdd97c97b2bb3c3bec35af73a3ed56eb4b1fbfb78b4d1d33cb3e4f5"
+      },
+      "image": {
+        "max": "4.02621",
+        "max_id": 101316,
+        "min": "0",
+        "min_id": 100154,
+        "quantity": "disp_magnitude",
+        "region_pixels": 1114948,
+        "ticks": [
+          "4.026e+00",
+          "3.624e+00",
+          "3.221e+00",
+          "2.818e+00",
+          "2.416e+00",
+          "2.013e+00",
+          "1.610e+00",
+          "1.208e+00",
+          "8.052e-01",
+          "4.026e-01",
+          "0.000e+00"
+        ],
+        "time": "5.00007",
+        "time_digits": 6
+      },
+      "job_id": "c77f5fe098bf439884792d2bf902a504",
+      "jobs": {
+        "overview": "9357c56910fa4f4caae63325d1bd36e1",
+        "reader": "4e9a6f7d9e7b4b0f91b847548af855b8",
+        "render": "1561b7eeafcf43b393f7d4ae02dd9760"
+      },
+      "max_abs_error": 1.788028267668551e-07,
+      "name": "bolt_mag",
+      "native_rows": 1326,
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 10,
+        "quantity": "disp_magnitude",
+        "state": null,
+        "stored_point": null,
+        "time": 5.0,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "result displacement",
+      "state": 102,
+      "status": "succeeded",
+      "time": 5.00006628036499,
+      "volumes": 103
+    },
+    {
+      "connected": {
+        "alive": 784,
+        "family": "solid",
+        "total": 784
+      },
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "extrema": {
+        "count": 1326,
+        "max": {
+          "id": 100023,
+          "state": 102,
+          "value": 0.7080037593841553
+        },
+        "min": {
+          "id": 100863,
+          "state": 102,
+          "value": -0.7110195755958557
+        }
+      },
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "file_version": "4.13.0.1",
+      "hashes": {
+        "field-ready.txt": "317253e7d5c07c1fc04113386a4da70842056228d7a1844846233450c1ae1d6c",
+        "fringe.png": "34da1327eb79a1d49180bca0a535d69a4a472897bb6be5fb3a61fac143728f63",
+        "native.txt": "5f4e87e737ca627abecf67c6cbf22dc0606067ebc44c200f2110213d025803ff",
+        "nodal.csv": "308f94dfd9aa63480f0eb11acc55f14b03ddc9960d79fe94dfbbabfe2a9a947f",
+        "nodes.csv": "eb3f1fe80dd46c8e1f51cf2fd88e86114f24ca6800b9b89c3852dc4a31056b49"
+      },
+      "image": {
+        "max": "0.708004",
+        "max_id": 100023,
+        "min": "-0.71102",
+        "min_id": 100863,
+        "quantity": "velo_z",
+        "region_pixels": 1114948,
+        "ticks": [
+          "7.080e-01",
+          "5.661e-01",
+          "4.242e-01",
+          "2.823e-01",
+          "1.404e-01",
+          "-1.508e-03",
+          "-1.434e-01",
+          "-2.853e-01",
+          "-4.272e-01",
+          "-5.691e-01",
+          "-7.110e-01"
+        ],
+        "time": "5.00007",
+        "time_digits": 6
+      },
+      "job_id": "945de452119d417795e6f3f8d963679c",
+      "jobs": {
+        "overview": "ad092f00a3604424978a59107bfa3144",
+        "reader": "b601a3c4b4b242448a570a5102684e92",
+        "render": "2bc788ee0fd949cfbe76e75cfdec5e17"
+      },
+      "max_abs_error": 0.0,
+      "name": "bolt_nodes",
+      "native_rows": 1326,
+      "profile": "full",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 10,
+        "quantity": "velo_z",
+        "state": null,
+        "stored_point": null,
+        "time": 5.0,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "z-velocity",
+      "state": 102,
+      "status": "succeeded",
+      "time": 5.00006628036499,
+      "volumes": 103
+    },
+    {
+      "connected": {
+        "alive": 784,
+        "family": "solid",
+        "total": 784
+      },
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "extrema": {
+        "count": 1326,
+        "max": {
+          "id": 100725,
+          "state": 102,
+          "value": 0.045763254165649414
+        },
+        "min": {
+          "id": 100985,
+          "state": 102,
+          "value": -0.048390865325927734
+        }
+      },
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "file_version": "4.13.0.1",
+      "hashes": {
+        "field-ready.txt": "317253e7d5c07c1fc04113386a4da70842056228d7a1844846233450c1ae1d6c",
+        "fringe.png": "90678e7a0e0e11aae969729300f003e7f557fa320b0ecc5beb8da17aeda5c522",
+        "native.txt": "828b3eec8f50d2dbd782a44309a70fd1ecafb81c0f9b46e1cdf286a4989b022e",
+        "nodal.csv": "82b51659f2a39203aab17356db0e6b794aee1e5eced7335bc9abe1960d7bad34",
+        "nodes.csv": "b1f020ef9e251e19810422a4ed9aecdcfe29cd4d3f592df2f64fa859fe87cc36"
+      },
+      "image": {
+        "max": "0.0457633",
+        "max_id": 100725,
+        "min": "-0.0483909",
+        "min_id": 100985,
+        "quantity": "disp_z",
+        "region_pixels": 1114948,
+        "ticks": [
+          "4.576e-02",
+          "3.635e-02",
+          "2.693e-02",
+          "1.752e-02",
+          "8.102e-03",
+          "-1.314e-03",
+          "-1.073e-02",
+          "-2.014e-02",
+          "-2.956e-02",
+          "-3.898e-02",
+          "-4.839e-02"
+        ],
+        "time": "5.00007",
+        "time_digits": 6
+      },
+      "job_id": "5b0b63d4c140481994aa2a532a0decb6",
+      "jobs": {
+        "overview": "0ddc482aaaec4be5b402ae45ecfdd5a7",
+        "reader": "b07652c3b32742f7b3697ef7d412233e",
+        "render": "b6b32cb6ca3f413284c98676c872f3b0"
+      },
+      "max_abs_error": 9.458744898438454e-11,
+      "name": "bolt_z",
+      "native_rows": 1326,
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 10,
+        "quantity": "disp_z",
+        "state": null,
+        "stored_point": null,
+        "time": 5.0,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "z-displacement",
+      "state": 102,
+      "status": "succeeded",
+      "time": 5.00006628036499,
+      "volumes": 103
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "shell",
+        "total": 8
+      },
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "extrema": {
+        "count": 15,
+        "max": {
+          "id": 65,
+          "state": 22,
+          "value": 15.202904617629944
+        },
+        "min": {
+          "id": 61,
+          "state": 22,
+          "value": 0.0
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.13.0.1",
+      "hashes": {
+        "field-ready.txt": "61ec372e0bd7a47e13cb42e2069d8f4f7a4dc6538eb0616af513e21ffc0f3196",
+        "fringe.png": "0891f591f49caec75964d66a0315fef946687902c23ef9e4cb988f559d37fe6b",
+        "native.txt": "30cd2b937d24a9a95d4c639d2f62c786e3ef1bced076930c548c879437447714",
+        "nodal.csv": "9480dffff8310111b046a6a9437388abfb2522218203e977c7ac51b15f48b91f",
+        "nodes.csv": "262ce3864d8f20866e0fc714d88cc699b70748837ba70826feb9da1329b2ad7e"
+      },
+      "image": {
+        "max": "15.2029",
+        "max_id": 65,
+        "min": "0",
+        "min_id": 87,
+        "quantity": "disp_magnitude",
+        "region_pixels": 505647,
+        "ticks": [
+          "1.520e+01",
+          "1.368e+01",
+          "1.216e+01",
+          "1.064e+01",
+          "9.122e+00",
+          "7.601e+00",
+          "6.081e+00",
+          "4.561e+00",
+          "3.041e+00",
+          "1.520e+00",
+          "0.000e+00"
+        ],
+        "time": "0.1",
+        "time_digits": 6
+      },
+      "job_id": "53c0ac8a4fb24ae1aef2c74d75502bf9",
+      "jobs": {
+        "overview": "d6d2b487074f411a9d8c32347fde10c6",
+        "reader": "67a5a3cffe3b4a268446eab33b51034b",
+        "render": "8e56264a276e47b19aa901a25e0e665f"
+      },
+      "max_abs_error": 4.7106795975082605e-07,
+      "name": "disp_magnitude",
+      "native_rows": 15,
+      "profile": "full",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 3000,
+        "quantity": "disp_magnitude",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "result displacement",
+      "state": 22,
+      "status": "succeeded",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "diagnostic_png_sha256": "e6eb94f15328bcb40d03ebf33befbb86a984851dfd8b79fe7adb1b7f04be20da",
+      "diagnostic_table_sha256": "7cd9a6cbb0f26e860ed12926b7773480efa7b858e7c7f00324042e46b3264f0f",
+      "error": "Nodal image disagrees with reader: ['tick[0]']",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.13.0.1",
+      "job_id": "51e021f643d845e498b0521cc8511c35",
+      "jobs": {
+        "overview": "fbd1aa0f9dfd4cd39f15ff7782f96429",
+        "reader": "2c91d8426b48452b835922d76bb72c7f",
+        "render": "903b8e77a08240edaa1ae7dc1e0fd996"
+      },
+      "name": "disp_z",
+      "profile": "full",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 3000,
+        "quantity": "disp_z",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "state": 22,
+      "status": "failed",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "error": "Expected a later state on an increasing time axis",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "file_version": "4.13.0.1",
+      "job_id": "9339543a00c143f3a715d56939080181",
+      "jobs": {
+        "overview": "de02e3b8e6da411ab0a942f4879072b8"
+      },
+      "name": "first",
+      "profile": "full",
+      "request": {
+        "averaging": "none",
+        "family": "shell",
+        "layer": null,
+        "part_id": 20,
+        "quantity": "thickness",
+        "state": null,
+        "stored_point": null,
+        "time": 0.0,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "state": 1,
+      "status": "failed",
+      "time": 0.0,
+      "volumes": 103
+    },
+    {
+      "diagnostic_png_sha256": "b88508639171a479c80b1d9e3fc6b098ffb30643aa83f387f9db87c7410a914a",
+      "diagnostic_table_sha256": "390465f30b58a2f9d0f925f5827b7cf25d620275345aa837256b47192d91cc50",
+      "error": "Unexpected field title",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.13.0.1",
+      "job_id": "8c8bc8fa7cd24903bd78d7f8c76d1cb1",
+      "jobs": {
+        "overview": "4e6f8921f65941d281443fd33c1d52fc",
+        "reader": "45a787eb32484c8aadb8a47ab3c5d63f",
+        "render": "48244a4c248349689bc945adf8bc2d8f"
+      },
+      "name": "fit2000",
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 2000,
+        "quantity": "disp_magnitude",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 0.6
+      },
+      "state": 22,
+      "status": "failed",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "diagnostic_png_sha256": "daf5cc841fe686f616b479baf964b1f37ab1d2d8efd7615be91b7bb818ceb873",
+      "diagnostic_table_sha256": "390465f30b58a2f9d0f925f5827b7cf25d620275345aa837256b47192d91cc50",
+      "error": "Unrecognized glyph 22e19e722f6811ea at offset 697",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.13.0.1",
+      "job_id": "2143b39db6284a129da4d02be59e21fc",
+      "jobs": {
+        "overview": "aa27669bf48b4a80af3c5e0a9764186d",
+        "reader": "8c22366184a84e08ad7cb4a4946d8563",
+        "render": "118be1cbfb0b43ebbfceeb2d32b22341"
+      },
+      "name": "fit2000",
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 2000,
+        "quantity": "disp_magnitude",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 0.75
+      },
+      "state": 22,
+      "status": "failed",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "diagnostic_png_sha256": "968a461e308bce35821d9153554446b665cd20b1e395523d301df793b4acb6b2",
+      "diagnostic_table_sha256": "390465f30b58a2f9d0f925f5827b7cf25d620275345aa837256b47192d91cc50",
+      "error": "Unknown title background or overlap",
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.13.0.1",
+      "job_id": "e08cf72658044c8988a74d957c4362eb",
+      "jobs": {
+        "overview": "12de41a731d14425a04c14165c10f32d",
+        "reader": "c05847765bee4dec827481ecc196bf59",
+        "render": "24782133ea2f4bf09c642aa375f8a9a5"
+      },
+      "name": "fit2000",
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 2000,
+        "quantity": "disp_magnitude",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.0
+      },
+      "state": 22,
+      "status": "failed",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "solid",
+        "total": 8
+      },
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "extrema": {
+        "count": 30,
+        "max": {
+          "id": 38,
+          "state": 22,
+          "value": 15.693581118572535
+        },
+        "min": {
+          "id": 31,
+          "state": 22,
+          "value": 0.0
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.13.0.1",
+      "hashes": {
+        "field-ready.txt": "df489d3ba01046db5a2b90194c57052e739fcb6fe7a8ebddd54b519c3d69a0a0",
+        "fringe.png": "eab3cba5087316fbfa06ead5e1243c037bf9c4f0d2c8dde2ff6e1910a6974f3d",
+        "native.txt": "390465f30b58a2f9d0f925f5827b7cf25d620275345aa837256b47192d91cc50",
+        "nodal.csv": "adb2307be53218d0ab5f749385c76533c9201ff4912212640b70533dd1261919",
+        "nodes.csv": "febaa244a7b61b9f56641a3b55ce8250ede971b7ce89e1383464fb3adf43cbd8"
+      },
+      "image": {
+        "max": "15.6936",
+        "max_id": 38,
+        "min": "0",
+        "min_id": 57,
+        "quantity": "disp_magnitude",
+        "region_pixels": 585417,
+        "ticks": [
+          "1.569e+01",
+          "1.412e+01",
+          "1.255e+01",
+          "1.099e+01",
+          "9.416e+00",
+          "7.847e+00",
+          "6.277e+00",
+          "4.708e+00",
+          "3.139e+00",
+          "1.569e+00",
+          "0.000e+00"
+        ],
+        "time": "0.1",
+        "time_digits": 6
+      },
+      "job_id": "72824578ca7249aba522373e6dc4ecfc",
+      "jobs": {
+        "overview": "884b76d2348543728a8f55b0e97e0d44",
+        "reader": "741220f43c2b497fa60ce9140d633a0d",
+        "render": "5cc18567536746949bbe4c732d77ba6c"
+      },
+      "max_abs_error": 4.763095482474e-07,
+      "name": "fit2000",
+      "native_rows": 30,
+      "profile": "compact",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 2000,
+        "quantity": "disp_magnitude",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.5
+      },
+      "result_label": "result displacement",
+      "state": 22,
+      "status": "succeeded",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "shell",
+        "total": 8
+      },
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "extrema": {
+        "count": 15,
+        "max": {
+          "id": 61,
+          "state": 19,
+          "value": 0.0
+        },
+        "min": {
+          "id": 65,
+          "state": 19,
+          "value": -14.658045768737793
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.13.0.1",
+      "hashes": {
+        "field-ready.txt": "61ec372e0bd7a47e13cb42e2069d8f4f7a4dc6538eb0616af513e21ffc0f3196",
+        "fringe.png": "de4627005458e1dec8b404b679f5a0fda6fa72c2c3c2580ce24dd6428b4f57d5",
+        "native.txt": "62abe176c306211693dce848679bd0b75715bf5dc0639852032f5a3b5246489d",
+        "nodal.csv": "3d77d4efdbbb080e36ddbe7aafa64b782bef0ab786fcd8a1b72a26ae726cd727",
+        "nodes.csv": "3a568a30748deb75b1eee9390868eefd04216b4a13fb00952be677b4eed982cb"
+      },
+      "image": {
+        "max": "0",
+        "max_id": 87,
+        "min": "-14.658",
+        "min_id": 65,
+        "quantity": "disp_z",
+        "region_pixels": 505046,
+        "ticks": [
+          "0.000e+00",
+          "-1.466e+00",
+          "-2.932e+00",
+          "-4.397e+00",
+          "-5.863e+00",
+          "-7.329e+00",
+          "-8.795e+00",
+          "-1.026e+01",
+          "-1.173e+01",
+          "-1.319e+01",
+          "-1.466e+01"
+        ],
+        "time": "0.0899994",
+        "time_digits": 6
+      },
+      "job_id": "634405604a4343a6b8e7c68f65a8df96",
+      "jobs": {
+        "overview": "d7a67c794fa84c34bd902f32afab184f",
+        "reader": "20dcdb15710c440d907ecbc5c064008e",
+        "render": "e3614461d2864b19a7188444d751a2c7"
+      },
+      "max_abs_error": 4.76837158203125e-07,
+      "name": "shell19",
+      "native_rows": 15,
+      "profile": "full",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 3000,
+        "quantity": "disp_z",
+        "state": 19,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "z-displacement",
+      "state": 19,
+      "status": "succeeded",
+      "time": 0.08999938517808914,
+      "volumes": 23
+    },
+    {
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "extrema": {
+        "count": 556,
+        "max": {
+          "id": 200009,
+          "state": 102,
+          "value": 1.2588708400726318
+        },
+        "min": {
+          "id": 200018,
+          "state": 102,
+          "value": 0.8777551651000977
+        }
+      },
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "file_version": "4.13.0.1",
+      "hashes": {
+        "field-ready.txt": "2ba51bf4bafa98f5552bf2c6e8d8dbc1eed53bac8acd293bf9d7cd4fdf043506",
+        "fringe.png": "b8af7a82f667bc51e0929907d4a26a89c83e7f33f8b05532e3d3aadb7fe98fd9",
+        "native.csv": "66c248a191e15ffd4f9b8eb3a1a24502ccf8b082347f1de0a4126cfdb114c5a8",
+        "results.csv": "c85ff930da01c619642f3b3c33a629df3ebc70d5f225956375221b6096abbe06",
+        "thickness.csv": "32548af095d44b0d61f73e5769e9aa8e6246104beb6710f295f33cb4e01fc548"
+      },
+      "image": {
+        "max": "1.25887",
+        "max_id": 200009,
+        "min": "0.877755",
+        "min_id": 200018,
+        "quantity": "thickness",
+        "region_pixels": 1035385,
+        "ticks": [
+          "1.259e+00",
+          "1.221e+00",
+          "1.183e+00",
+          "1.145e+00",
+          "1.106e+00",
+          "1.068e+00",
+          "1.030e+00",
+          "9.921e-01",
+          "9.540e-01",
+          "9.159e-01",
+          "8.778e-01"
+        ],
+        "time": "5.00007",
+        "time_digits": 6
+      },
+      "job_id": "4ca84629d5854427909aa1736cf0f191",
+      "jobs": {
+        "history": "fd8efabd72974babbdb5c70c2279166a",
+        "overview": "384599eeb207417e8b1450f18c9891f1",
+        "render": "22578f42afff484dbddc62be7bcab209"
+      },
+      "max_abs_error": 0.0,
+      "name": "thickness",
+      "native_rows": 556,
+      "native_table_rows": 1112,
+      "profile": "full",
+      "request": {
+        "averaging": "none",
+        "family": "shell",
+        "layer": null,
+        "part_id": 20,
+        "quantity": "thickness",
+        "state": null,
+        "stored_point": null,
+        "time": 5.0,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "shell thickness",
+      "state": 102,
+      "status": "succeeded",
+      "thinning": {
+        "max_percent": 12.224483489990234,
+        "max_percent_id": 200018,
+        "min_percent": -25.887084007263184,
+        "min_percent_id": 200009,
+        "thicker": 38,
+        "thinner": 518,
+        "unchanged": 0
+      },
+      "time": 5.00006628036499,
+      "volumes": 103
+    },
+    {
+      "connected": {
+        "alive": 8,
+        "family": "shell",
+        "total": 8
+      },
+      "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "extrema": {
+        "count": 15,
+        "max": {
+          "id": 84,
+          "state": 22,
+          "value": 0.004565606825053692
+        },
+        "min": {
+          "id": 82,
+          "state": 22,
+          "value": -0.04627378657460213
+        }
+      },
+      "family_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "file_version": "4.13.0.1",
+      "hashes": {
+        "field-ready.txt": "61ec372e0bd7a47e13cb42e2069d8f4f7a4dc6538eb0616af513e21ffc0f3196",
+        "fringe.png": "7802804ef62e7026b753cc8d2a6472a4381a240ab1b4b982df46c7a37576c82b",
+        "native.txt": "0a5605ceca3b8eea4ee3ab92d27495f3db95373ff5579e274c28df70febafb45",
+        "nodal.csv": "f9183b6b0098a53209b1d784b4b2cd13a8964ca76a29493fb46ce3d6846f4f24",
+        "nodes.csv": "5437e454f35287080070f939642f3b3835b303edc03aba51d1bfe01b771f1911"
+      },
+      "image": {
+        "max": "0.00456561",
+        "max_id": 84,
+        "min": "-0.0462738",
+        "min_id": 82,
+        "quantity": "velo_z",
+        "region_pixels": 505647,
+        "ticks": [
+          "4.566e-03",
+          "-5.183e-04",
+          "-5.602e-03",
+          "-1.069e-02",
+          "-1.577e-02",
+          "-2.085e-02",
+          "-2.594e-02",
+          "-3.102e-02",
+          "-3.611e-02",
+          "-4.119e-02",
+          "-4.627e-02"
+        ],
+        "time": "0.1",
+        "time_digits": 6
+      },
+      "job_id": "cfa4c7de98e04586ace98d9bec6e7f7a",
+      "jobs": {
+        "overview": "22e66974817749aa8e823948ff791bb1",
+        "reader": "d803e2d43819408185b7d4f93ed0e37c",
+        "render": "4aea462a751b4f6db82ad13f7bc4171c"
+      },
+      "max_abs_error": 0.0,
+      "name": "velo_z",
+      "native_rows": 15,
+      "profile": "full",
+      "request": {
+        "averaging": "none",
+        "family": "node",
+        "layer": null,
+        "part_id": 3000,
+        "quantity": "velo_z",
+        "state": 22,
+        "stored_point": null,
+        "time": null,
+        "time_units": "as_stored",
+        "units": "as_stored",
+        "view": "isometric",
+        "zoom": 1.2
+      },
+      "result_label": "z-velocity",
+      "state": 22,
+      "status": "succeeded",
+      "time": 0.10000019520521164,
+      "volumes": 23
+    }
+  ],
+  "source_snapshot_sha256": "ba45c443e8e8ec36b676b7aa91ea3e40841928330bac2a2bd6c92b2047701856",
+  "task": "Q02"
+}

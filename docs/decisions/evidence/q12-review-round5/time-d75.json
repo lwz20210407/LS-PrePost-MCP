@@ -1,0 +1,1194 @@
+{
+  "calls": 108,
+  "cases": {
+    "bad00": {
+      "header": "time: 1",
+      "inputs": {
+        "glstat": "15ed8f7d26acaf2505dde42c22080e1f2a1c961f877b1f5fae426bf3a732c4ff",
+        "matsum": "46527c30387f13517826407ab73e692f6aa52c7db5890d07f64cebd07db522dc"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "2a85bbbc41fe4c79bf64c86d349b1711",
+              "receipt_sha256": "b98cedb8e5e525323e1b78b98f9f713b8b80517d218461f7475ab9d4f06923c3"
+            },
+            "full": {
+              "job": "0754b7838db248a8a0ab54aeb402468c",
+              "receipt_sha256": "d689e5cfda96dabaa675718b87fd1daf528b8832ecd4dfef3c2ad6424626428c"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "348ad52c952eca3d80397639b8c37bf58d7a86de7899e2ded0b272916ccd5129"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "0b6af055fc1749bdaa9569d747dddc53",
+              "receipt_sha256": "e819621f644494fed0c759acded364144c04d7ccb59c713bc8efbd4c64eccbc9"
+            },
+            "full": {
+              "job": "4e88a3facbbb4854815ff7aa5a043a3b",
+              "receipt_sha256": "3b2a5c3ee0835eb6a4a36aa3dacfb2eafd87c9a66c137407034372ddaf4fb1c9"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "38b500db135f46d2a98bede9a8c2ee6d",
+              "receipt_sha256": "b37a3faa945afe761e198099cbfd9df63be98cbeb55b8c8bfb9cbaafca8acd4f"
+            },
+            "full": {
+              "job": "ce4a9ec274154db9b7167fb0a6c7b3b1",
+              "receipt_sha256": "000777c7e90232ae1d3e0125c0aad67b5a2c69fdc97ca08539aa5787d2923400"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad01": {
+      "header": "time : 1",
+      "inputs": {
+        "glstat": "15ed8f7d26acaf2505dde42c22080e1f2a1c961f877b1f5fae426bf3a732c4ff",
+        "matsum": "d86714443ee6e4656095ffc273dcf0622da3407f3f66dd02ff5e832ef69ca3dc"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "224c43c3be594766b7258b0854c4f255",
+              "receipt_sha256": "10ee2fd7adce6a542f5f8f81fa3454097c3c5dff2992ab449780b97a5c3a1adf"
+            },
+            "full": {
+              "job": "e24598cd91554407a540ec4dbf0ae1f6",
+              "receipt_sha256": "69ef995fdb7fa3132aeb92e3b0e536ef4c520bac6d85831a2114612876351d77"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "348ad52c952eca3d80397639b8c37bf58d7a86de7899e2ded0b272916ccd5129"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "128d726b68f34939ba96ebc3483c1409",
+              "receipt_sha256": "60fa385cc53d5929b31e6432254180b3b4cda9b677bc1309c431d855143aad57"
+            },
+            "full": {
+              "job": "fb467e4d169a44b08130f4ee9e86a282",
+              "receipt_sha256": "d08dd7fb17f7f1ea836d72d40e1cc20e5f1f9918ff0ba963cb987a093ba61750"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "24ce4372036448389c645871799d39ad",
+              "receipt_sha256": "6f3cff051d18a9db10fab7ca06dbe885dbefde865caec77e6b1fc079f9863bfc"
+            },
+            "full": {
+              "job": "91551676f8b4436891a840c56bf47246",
+              "receipt_sha256": "fcdcde1fe5853589ef40087ffbaa93176ff14ddf4e6f462201a3b911d910a4c0"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad02": {
+      "header": "time:1",
+      "inputs": {
+        "glstat": "15ed8f7d26acaf2505dde42c22080e1f2a1c961f877b1f5fae426bf3a732c4ff",
+        "matsum": "2419f2cc25a5faf88653390d8c5cfe2e73c1f60cae0016fc6477ba7c60dd065f"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "009fda79ad20433385e45992c2a6521a",
+              "receipt_sha256": "ad60bc4232454c10fe7b79b250bde78a4f3685eda47bde29874898a3ecd674d7"
+            },
+            "full": {
+              "job": "089e18d5b8b240f0abbc951a27be0cd9",
+              "receipt_sha256": "5455d2e71c585be04cb4fbc10762ac262a247f159228f90ba10baeed7ac6d95b"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "348ad52c952eca3d80397639b8c37bf58d7a86de7899e2ded0b272916ccd5129"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "6db0705a337c46bd897aa427f8686e76",
+              "receipt_sha256": "e503aa98f581958acb027b804d944b66c0ec449b66f4dace4d5c155ac96e86b9"
+            },
+            "full": {
+              "job": "b1a86ed603cf42fe83059992cbe2bc03",
+              "receipt_sha256": "81c2c12eec40e3237dc93a48282af9004a1d3ef05e40d7fdae14b26ac7215ad6"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "5640262e4629403192b7177e95df09d7",
+              "receipt_sha256": "5cf6cb9526a36ec39bdfec4acfdd186ba66e2da422c3525ae47383d38e36e6ff"
+            },
+            "full": {
+              "job": "fcd17041c6714965b719b2529a924afc",
+              "receipt_sha256": "307e96fb4d02c21f64fe12e0cd686dc06d6e3ab2452b5617a55d9ed1f2a4d6fd"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad03": {
+      "header": "time.... 1",
+      "inputs": {
+        "glstat": "15ed8f7d26acaf2505dde42c22080e1f2a1c961f877b1f5fae426bf3a732c4ff",
+        "matsum": "c653917ac6d2dc0d22627bc6613c937eed696a0432403ac1e7658904e98ad179"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "3ad13016e28545e9a4b675723959b09d",
+              "receipt_sha256": "b290ea68e9e8ffe4fafd9f91907ccc5fbf1b887af5af4e48820079224ad99bae"
+            },
+            "full": {
+              "job": "c8e3891e687c4da29cb08717c072301b",
+              "receipt_sha256": "2470ce26e748b7e242c2f494ec8225321b1c09cdc79af2504aa03ab9baca0746"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "348ad52c952eca3d80397639b8c37bf58d7a86de7899e2ded0b272916ccd5129"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "b06f328a3b0844ff930f029053a29dce",
+              "receipt_sha256": "f81d49a8df9368ed09d02f9b1a6779a18c7b6e6c2de86f6f1b9c0fed87a5be18"
+            },
+            "full": {
+              "job": "c7bbb4d161e2449b993b254711485eb9",
+              "receipt_sha256": "ecf3f8dc9eac494863ea4c322170ea32b402e4eb4f785eead142e709852b9d5c"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "73deafdb227a4504910eec1043f87ee7",
+              "receipt_sha256": "14e9a93a5f39224bf8cc1d8ab483f009c4bd55d6022571e3ab1f8712ed66679d"
+            },
+            "full": {
+              "job": "00a563138ae743aaa17c9df5c2dfad11",
+              "receipt_sha256": "8af4b40b4872b30fc23520c121f15b347c8cf1a5167d04dcdd024e8bfbfee863"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad04": {
+      "header": "Time.1",
+      "inputs": {
+        "glstat": "15ed8f7d26acaf2505dde42c22080e1f2a1c961f877b1f5fae426bf3a732c4ff",
+        "matsum": "588f18d814c96bc63052c224be6891f506f86bcae0406d73c9ad0cf953bd8f02"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "02028563a178469ebf3abf997aea88f2",
+              "receipt_sha256": "ec6b2f668093cee1e76f67339fb0bf3a8c22d3c8ffc19c59042509b1758eb530"
+            },
+            "full": {
+              "job": "b26b02d7429a4067b97dd238ce1d5011",
+              "receipt_sha256": "e233cf49f69941663b98fd54a7d2925ea46535b71f70c7c4d64898a608aa97b8"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "348ad52c952eca3d80397639b8c37bf58d7a86de7899e2ded0b272916ccd5129"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "81fe4f01023544449c4190fc33bc8423",
+              "receipt_sha256": "c126ee08937eb67750576404c45e56637465d364b3d9affb7f4f59a5ee487b54"
+            },
+            "full": {
+              "job": "fcd648be06ff4087ab8852846e0b9369",
+              "receipt_sha256": "37830f141d4eaa78ca643bd437bc0e278de56a10b7407e48268c0d8998ce3e10"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "b177b18d221243dfaac907f8630dc087",
+              "receipt_sha256": "208f0ddba354aac864e7de21653a25bb26151979a9994f927d64b5c7e58eecad"
+            },
+            "full": {
+              "job": "810051295afa4f5da7544b1ed1bd82ae",
+              "receipt_sha256": "a2a8da55112e9cbcfda53884e96e6f59b8da8cb98ee96e0c582a6d5fae9a8f1a"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad05": {
+      "header": " TIME : +1D-3",
+      "inputs": {
+        "glstat": "15ed8f7d26acaf2505dde42c22080e1f2a1c961f877b1f5fae426bf3a732c4ff",
+        "matsum": "e8335b9402ee08b356f7ac2f79d04a508d8c45d202ec18fdab63172dad49af24"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "a143ea80ad4f412cab11ecf7b1cdbdb5",
+              "receipt_sha256": "afa4343fed0742e31faf22bef7d095e39c5f9b6220361ddb8c1c1a12be561195"
+            },
+            "full": {
+              "job": "6dde4fe1234d42e3b3b5c1cafc194fc5",
+              "receipt_sha256": "5e3da0ffdcfae2652727bd72dbd47d35a013db5b2559faf7be2555d37688941e"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "348ad52c952eca3d80397639b8c37bf58d7a86de7899e2ded0b272916ccd5129"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "fe5b7319e7cf4dcb8b7e5b5d367a5dbd",
+              "receipt_sha256": "9441adcb631986bb65eb7bc02aa719fda8c6bafeddc27244680fa3161bdd0bf0"
+            },
+            "full": {
+              "job": "a74fc15db91b45f0b6e27598c7155754",
+              "receipt_sha256": "b70a6c13d3304c2b1909042daafa02e0b35c90d12b7e1f499c9d2ea016afb15d"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "460342995c9d49b3accba327a8c763bf",
+              "receipt_sha256": "d4771dcbdfbe86fcbbd5b61f20f5e42c06bde115cab5191df7d927fd2f227a40"
+            },
+            "full": {
+              "job": "418af4abc65f43aa939d4dcf53457f32",
+              "receipt_sha256": "5ac0c8a1d61a837380794a0107b54167afe335447525361b8e107c0058a629c1"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad06": {
+      "header": "time : -.12E+2",
+      "inputs": {
+        "glstat": "15ed8f7d26acaf2505dde42c22080e1f2a1c961f877b1f5fae426bf3a732c4ff",
+        "matsum": "1948c54008c5d3582cccb3e33e4875bf51dc033b442057547feac8ec8514a522"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "287e6d2714084db4a595443255f61c87",
+              "receipt_sha256": "d0de1e5e730b70b4b19ea1c37cd5660d4c6967c55f79d500bcb224458f059298"
+            },
+            "full": {
+              "job": "a7d56c3b20454ee7a24a8022c4b0f9c6",
+              "receipt_sha256": "1e613b31d5c377fdaf120f6717533d3fbabe8c780a1e220fc56fb3521b851238"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "348ad52c952eca3d80397639b8c37bf58d7a86de7899e2ded0b272916ccd5129"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "7c573b1c60d941d5b8edfc7bf9656e1b",
+              "receipt_sha256": "054d2e169d51cbfb88a70f20b9385df18dafda5cf45de1658a84aa162b29071b"
+            },
+            "full": {
+              "job": "d139a35b074a4dc7ad758e1167f6fc0c",
+              "receipt_sha256": "3a8fa8e7e769f8907f90ea683537c1aae0be974c9681e97603a6552aeabbb93e"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "2b2915cd4b0842c8b44b9b00a724ba4a",
+              "receipt_sha256": "507a0f14f942d9cbfe29c60c6fcf47a4f2cee01fb5b16f3d172e3fe4c561bb05"
+            },
+            "full": {
+              "job": "b04ed3e7c6bc4c459896ca41e300be71",
+              "receipt_sha256": "ce4ff8c10fe8586099d75794b8e7fe494a1bcf1c550cc73c7042fb7b3675b071"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad07": {
+      "header": "time,1",
+      "inputs": {
+        "glstat": "15ed8f7d26acaf2505dde42c22080e1f2a1c961f877b1f5fae426bf3a732c4ff",
+        "matsum": "41e0d4d40a7343ba04ab2cdc96bdc643f2d23f891835f314e3dd7988caa38e1d"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "4910ffe908e7405fa89be5457359df0c",
+              "receipt_sha256": "ae3828d7730f2604b9fdb65990a6b65c45003209946755b3ba6bf8afec8f5c7d"
+            },
+            "full": {
+              "job": "51eab97a02bc4c338524515306545ddb",
+              "receipt_sha256": "d9f619d449d5d285a44096970c5d7fd4d345af2fd327d421cbef58d9a549eed6"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "348ad52c952eca3d80397639b8c37bf58d7a86de7899e2ded0b272916ccd5129"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "3818614d595b4401a281fffddf54c4f8",
+              "receipt_sha256": "cb22567db0d89c0bb0dcc3c7be7f1b9935db371801ad70e6b6999b27bb935f31"
+            },
+            "full": {
+              "job": "c81a159c058a4fdbaa11cf321686a2c3",
+              "receipt_sha256": "533256c4ca75d4890ffc9aaf5ea738976ebf80e1cb6120bb030986cb6d183e05"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "d720a5840ea34a429d34f220d24ef63e",
+              "receipt_sha256": "090ff8aabd830c6eea88f82a1b93763b5443e0ec377526e642e55dd09ac6ec7f"
+            },
+            "full": {
+              "job": "e1ffaeda641844a8968af8b9cb2c5142",
+              "receipt_sha256": "4e301f7ed2e7f4a288d0ea8471fa764ee832918c4d6428e59665e8cf0fe8b81a"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad08": {
+      "header": "time; 1",
+      "inputs": {
+        "glstat": "15ed8f7d26acaf2505dde42c22080e1f2a1c961f877b1f5fae426bf3a732c4ff",
+        "matsum": "cb26374188276bcc2477e6a719fbdcb25b9e64119ce9566fd3d90868fa7f7f9f"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "3bf32379d14c4b718190e5079cde2f8d",
+              "receipt_sha256": "bffbd478356c7e725368a3506edbc0d111263eeb8eb1fd7d9843ff153326e3bc"
+            },
+            "full": {
+              "job": "488230644202453c9be759936d33fe9b",
+              "receipt_sha256": "d1500cdff2de18272aa4555b96d0012edda66811940b741b0c5551a4942a9c87"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "348ad52c952eca3d80397639b8c37bf58d7a86de7899e2ded0b272916ccd5129"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "352e34a7040d4fe191bae57a8d6e50a5",
+              "receipt_sha256": "3407b5fd6f575eb13404241f82e8163c498c25fadc6d9d18e319707ed09cb463"
+            },
+            "full": {
+              "job": "c4a280b1f8e0433e858331651abda0b1",
+              "receipt_sha256": "9062183b550b0f1ddc7186c8d96ab6ebfc0f62151fc0a118eb944fff32ad47e7"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "af86cdf7cffa4380b1a2bd56654ba1b3",
+              "receipt_sha256": "cf7cd97f021de67177b458a70d0d4cbf0749f3006cede10b6fe5ad9733f3dbfa"
+            },
+            "full": {
+              "job": "db9dac6400ef46b7a2e83fd05eb3fa1f",
+              "receipt_sha256": "0d9cbb7f1eefd2331ea47211ce2ebaa2161fb5b1f9888efeddad697feac9e519"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad09": {
+      "header": "time: NaN",
+      "inputs": {
+        "glstat": "15ed8f7d26acaf2505dde42c22080e1f2a1c961f877b1f5fae426bf3a732c4ff",
+        "matsum": "6a34586d5445efc56994e9a46d89d0e557e16e3a68231b6b9cf6c7deac6b4fa8"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "997e486d4efe4eb6ad55f37ea794fb2c",
+              "receipt_sha256": "5ebb96755286b8d94ee511503252c637e05c52fe4ad2bb68b4322f26f97cf13b"
+            },
+            "full": {
+              "job": "851611e74afc470695116cb0eb817fff",
+              "receipt_sha256": "ba469232bfd3fc2871020ce625798806bf6d0f3360660383f12df0ebc28fda76"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "348ad52c952eca3d80397639b8c37bf58d7a86de7899e2ded0b272916ccd5129"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "ac5ed3dd398e44e5969c0174d4fd13aa",
+              "receipt_sha256": "f898f71540ff17299cce022424bbc4353a31a26286f8eded97373c88f72f9e79"
+            },
+            "full": {
+              "job": "0ef9526f32e14c0c99310350a0348e4b",
+              "receipt_sha256": "4e1fc30ac094d4b9838e5ae9fc62f0ddffd1119c2954547423583fb93a56b0c0"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "592017a8c2b84f2b8b5e58e49ca845e3",
+              "receipt_sha256": "c32fe963938da5a1a734b801b7a9b9ba298553df26b22f48694064934c431eed"
+            },
+            "full": {
+              "job": "bb950488ba7042ccbe5666982f913d56",
+              "receipt_sha256": "b7f948db8f4641a8879afdcc08dc2f19945322190317cbb1695bcbd1b9a768a4"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad10": {
+      "header": "time: 1 damaged",
+      "inputs": {
+        "glstat": "15ed8f7d26acaf2505dde42c22080e1f2a1c961f877b1f5fae426bf3a732c4ff",
+        "matsum": "969a36f395135374c29971f532ce9022a375c38f9c185cf8438ccb08ec4d0865"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "f88f0c47817e4b93af38e7fa4cbff8da",
+              "receipt_sha256": "cda8b7d1965e456270cc32cae805e17512937f87350844b7d7e156a52868ead9"
+            },
+            "full": {
+              "job": "eba1af12a2cc4246832be8752c97e4da",
+              "receipt_sha256": "7f8f49b3113a810bdd1bf43a7d95cd2078f94cd7d2e2b423c1487fa6c303f6b1"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "348ad52c952eca3d80397639b8c37bf58d7a86de7899e2ded0b272916ccd5129"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "5f052b24b6fb40acb35e301756119d47",
+              "receipt_sha256": "c8932c1acf545b97cae5e08a01d6e363bf52e44a40eda62b70de3d71a5093e8f"
+            },
+            "full": {
+              "job": "da4ec4d62572437ba7e637dd2656f4f6",
+              "receipt_sha256": "dd64e0261d29cebcb2d255991239b82390631a6ebcd92e562c475d02630947fd"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "0f002e364c8941ee830085ef98bde4ca",
+              "receipt_sha256": "f37df845522a0fa4fc82d8a86fdcad7672a57ee7c32b11a330cc085beb503469"
+            },
+            "full": {
+              "job": "cd28e44070c549e0ad37a78a5b5af74b",
+              "receipt_sha256": "13dff3104f943771a9eedada3accfaf5f806506b9eebd89943b282e6ee38a80c"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bad11": {
+      "header": "time:",
+      "inputs": {
+        "glstat": "15ed8f7d26acaf2505dde42c22080e1f2a1c961f877b1f5fae426bf3a732c4ff",
+        "matsum": "ddae95e65ecc5fd257cb405acf1fec1bdf8c2b4f2645bc9e887f07a5bfae6e07"
+      },
+      "modes": {
+        "auto": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "bad4b3644f7c4fc2950d0339b6fedfef",
+              "receipt_sha256": "b8ea38ce4b53f5f6a9b61d4ccc68be9b8834dc5f42345da8ced6ff10da4ac902"
+            },
+            "full": {
+              "job": "54b02158e0b941938eb320bb63f5bda0",
+              "receipt_sha256": "d0fa4d798635f4ec41bd2f36daa3faaf95733ffb7eafa2a1975f0766ed58c348"
+            }
+          },
+          "status": "partial",
+          "tables": {
+            "energy_balance.csv": "348ad52c952eca3d80397639b8c37bf58d7a86de7899e2ded0b272916ccd5129"
+          }
+        },
+        "explicit": {
+          "error": "Cannot read explicitly requested MATSUM: Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "780574a8946c4791be584c2556868fc1",
+              "receipt_sha256": "67a8c0af4d2b28c26fd93fb0bb33ade223a865b69a3bceab1aa6fb2f34f4ba08"
+            },
+            "full": {
+              "job": "2003bce20f7045f7a724707ac002b97d",
+              "receipt_sha256": "18674ba68eb1a4f05e787ed7b3913f8fab31c2224f59380986f9ccab30a87e80"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        },
+        "extract": {
+          "error": "Malformed MATSUM time record: expected '='",
+          "profiles": {
+            "compact": {
+              "job": "e4d937f59b524ea6ba907459b7f1750a",
+              "receipt_sha256": "5387a6dbe087bfdc8bafce9e64bfab13751bb1b1340d19a410702028d8efcf3b"
+            },
+            "full": {
+              "job": "f33cc9f3f723400e9a3c8f235749fdf9",
+              "receipt_sha256": "3c4206c67f232d5518df19689b6f6ad38e3bbb98d9eb7b5eaf3f6b8cd53857e5"
+            }
+          },
+          "status": "failed",
+          "tables": {}
+        }
+      },
+      "samples": 0,
+      "values": null,
+      "values_sha256": null
+    },
+    "bolt": {
+      "header": null,
+      "inputs": {
+        "glstat": "af7b55ab231b26aa2cdec25ec7db5f149cb14d7d012415dd49437793b521d59b",
+        "matsum": "55ae13997d08bd0209b0a71018e16f9450d79246da149ec6aabd0fadaae45fe8"
+      },
+      "modes": {
+        "auto": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "b7be61d9d5ca4d259d5f6c632ef59376",
+              "receipt_sha256": "b766d4b1103ee3d6c4633c562f9321214e808252f259aab899c84b6f55785a20"
+            },
+            "full": {
+              "job": "7007156fbc1243e193603b4de2169b36",
+              "receipt_sha256": "f315f2493edb19806cc675ee7c2c13697851d41638d063a7d47d4180b2b55fb9"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "7a3efce9f9a52354e28a2c7c29710e4ab2a22dfedc814a430ccff60d83a789e5",
+            "part_energy.csv": "cf82bb68a01758011f0aa07728975be809f33b16fa40f079bf9fa6b1dfffd8ae"
+          }
+        },
+        "explicit": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "faaadea6a1844ef18c51887c3e8ee33a",
+              "receipt_sha256": "aed873b0871ab13a1b4c86e225635f97f10dc766964d842d9b6b45e20f1778ed"
+            },
+            "full": {
+              "job": "915d6375535d4ecfb616c0b721aa0653",
+              "receipt_sha256": "ac1da66347c33c2000d59ae11f87c88f5737c0f943c14be2628376d2c16aff40"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "7a3efce9f9a52354e28a2c7c29710e4ab2a22dfedc814a430ccff60d83a789e5",
+            "part_energy.csv": "cf82bb68a01758011f0aa07728975be809f33b16fa40f079bf9fa6b1dfffd8ae"
+          }
+        },
+        "extract": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "d4bfe729018a4be79301f99b9a75c4cf",
+              "receipt_sha256": "7b9e41a7e5bd3d6f2a348cb8c756fa04f5334d37ac2288b564bb4b3eb503426e"
+            },
+            "full": {
+              "job": "34bc726c7e004c5e9ea42fab07139b47",
+              "receipt_sha256": "4f52a58a5552ff1f7660537db87a847a71b1a1b6522a62ecc186acedc4ed399e"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": "bf26f0bb69c676dd2ce67e38570fcfbd0d66756169e95e8cdb5466dc4b73bd3d"
+          }
+        }
+      },
+      "samples": 7007,
+      "values": null,
+      "values_sha256": "b67428e2ec0f3add777532e069be24cabe9c459c8cfbd7fde70dc4ca23d31f73"
+    },
+    "crimp": {
+      "header": null,
+      "inputs": {
+        "glstat": "eb6c8d60cd59843f80874a8e4a423ecc630108a7b89f3c5d56b49bdd1ab8df3c",
+        "matsum": "ae2354f2530b17ebf046643a9f91aaf6bb20b7dd95fa9867ab981b6e6f7ea3c0"
+      },
+      "modes": {
+        "auto": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "0f09cbf269f2472781e046e0456a0a2e",
+              "receipt_sha256": "0f7abb7840071650d2c4415910c3261e05c0a0bc00751a36f849845ac81d5560"
+            },
+            "full": {
+              "job": "ee6e5888e2ad44f982fdeaada7a447ff",
+              "receipt_sha256": "5dc6d04f16882fe0b0d2020a1dddc6f6c6e6bedcfe7bfa38cf2693c539abf00d"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "6c6539d29d4d57328979d5dbc2787ef87b03616ba5f0bb6e15f1152edbb84b7e",
+            "part_energy.csv": "16cdad203174096bd8fc5a1bb8475917e2c33881378564ac7e45eea15aec9067"
+          }
+        },
+        "explicit": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "ac7720f127cf4d549eea878541c9b31f",
+              "receipt_sha256": "0b764e3e8f11bfe758c6e9058e74f6a268bb06e7834eabf02ead62e48b0d10fa"
+            },
+            "full": {
+              "job": "4684f8d06e9d439199edd9a4aba807e5",
+              "receipt_sha256": "754b6b9cb06397d3fb5bc4511454b979f237d2639e5dc9ea60f23cd35f64f379"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "6c6539d29d4d57328979d5dbc2787ef87b03616ba5f0bb6e15f1152edbb84b7e",
+            "part_energy.csv": "16cdad203174096bd8fc5a1bb8475917e2c33881378564ac7e45eea15aec9067"
+          }
+        },
+        "extract": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "49104e6703ec4de481c1c63e98b8a170",
+              "receipt_sha256": "360240bee174f56745e026f0a59b3ae5f9e14544fc672b6f88a8f3e35779a681"
+            },
+            "full": {
+              "job": "c976cf496f7d415f8381d7c005a7e8c6",
+              "receipt_sha256": "6c156a726044b40eb9b9efd2aa549a8d41454eb85f2592741f79944927204bae"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": "925943f7d93f6bfe5d32ccf209ed7f6d616439a8650f4403e7468f7cc7b8d9e1"
+          }
+        }
+      },
+      "samples": 2882,
+      "values": null,
+      "values_sha256": "dde18e5ba02721210ca2b1be3851a139f99adf5c197c90317f8ab6ed10578023"
+    },
+    "ok00": {
+      "header": "time=1",
+      "inputs": {
+        "glstat": "15ed8f7d26acaf2505dde42c22080e1f2a1c961f877b1f5fae426bf3a732c4ff",
+        "matsum": "924102ce0bd31a36fd8a2feacacb5509c5ee042a94b8cd2a389b2e9e1220abec"
+      },
+      "modes": {
+        "auto": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "3576acea3d47459c82b801550fcbdca2",
+              "receipt_sha256": "913e5b7e46a3a03a1ce044fc786f85c7c9344093285024f6eee05828e1e68317"
+            },
+            "full": {
+              "job": "5a44606e88a4448995550d4c96e36195",
+              "receipt_sha256": "62dac3fb7c017d7b41d06ac5a0d58e7a8a9b5096aaad3ed28a50b9bab07ab2d4"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "348ad52c952eca3d80397639b8c37bf58d7a86de7899e2ded0b272916ccd5129",
+            "part_energy.csv": "735954e23dfb1150054963c44e2d3626865aa71f3292f45bdf0944fa9dd02602"
+          }
+        },
+        "explicit": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "2d162e226b96458db1bfe51440b80e91",
+              "receipt_sha256": "572d395ea53f51bf87a7fd4ab5f90ee5a1eed4cc19317df82e5385e20680fbdd"
+            },
+            "full": {
+              "job": "8a29bcb308d54a3a9eddfad0757c483d",
+              "receipt_sha256": "5fa6dcc6a8a42dc634267ebb4f7a62e59eb173e93d4873538c39079af0019ed5"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "348ad52c952eca3d80397639b8c37bf58d7a86de7899e2ded0b272916ccd5129",
+            "part_energy.csv": "735954e23dfb1150054963c44e2d3626865aa71f3292f45bdf0944fa9dd02602"
+          }
+        },
+        "extract": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "a1113edc340f49179d06db85ea297960",
+              "receipt_sha256": "c814c42779bd9dff2d2a4bc286b1fd3a4d40aee8946a941764bb6cfbc6da3915"
+            },
+            "full": {
+              "job": "96866511687e453689c5aa2b520bfb75",
+              "receipt_sha256": "08b094a2cd08b0e574d274f59c387309def0a042421ded2b750204746ce4c63b"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": "a4a99c125a55993acb3e76ae07358980432d9f38364bb472dbc16768c219ff66"
+          }
+        }
+      },
+      "samples": 4,
+      "values": [
+        [
+          10,
+          0.0,
+          3.0
+        ],
+        [
+          10,
+          1.0,
+          5.0
+        ],
+        [
+          20,
+          0.0,
+          4.0
+        ],
+        [
+          20,
+          1.0,
+          4.0
+        ]
+      ],
+      "values_sha256": "0f077e157c0c7affc25414862bd44f2db5e62c716bd46c6ae59d30f7a7dc6fdc"
+    },
+    "ok01": {
+      "header": " TIME \t= +1D0 ",
+      "inputs": {
+        "glstat": "15ed8f7d26acaf2505dde42c22080e1f2a1c961f877b1f5fae426bf3a732c4ff",
+        "matsum": "87754615fedef25439b1d9aa3e5a52758256fdef8934480344c5d47f08828fca"
+      },
+      "modes": {
+        "auto": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "80854a16acd7451280ce3d4704f107f6",
+              "receipt_sha256": "6d091ffa98e2ef5c436640a138cd6fcdc01247398973522da180ccaefd298769"
+            },
+            "full": {
+              "job": "49b36b33884e4abfb9e1cd7b562df464",
+              "receipt_sha256": "bb360d22e66dcce0e4e35911a94b3631307fc25859c39697b329c729200eb975"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "348ad52c952eca3d80397639b8c37bf58d7a86de7899e2ded0b272916ccd5129",
+            "part_energy.csv": "735954e23dfb1150054963c44e2d3626865aa71f3292f45bdf0944fa9dd02602"
+          }
+        },
+        "explicit": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "98fbfaa1631b4eb68c82aa343ab041d6",
+              "receipt_sha256": "537db7e2600b60cb5a7bb4ba0a7d506b6319c35fcb966b32d7cacd4f79972e76"
+            },
+            "full": {
+              "job": "a3d4b5b04f86437998ebb46c7445fb24",
+              "receipt_sha256": "a5107ea67608c08ae9bad3d6931036334a29263dbddd4949abcab79996c137a0"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "348ad52c952eca3d80397639b8c37bf58d7a86de7899e2ded0b272916ccd5129",
+            "part_energy.csv": "735954e23dfb1150054963c44e2d3626865aa71f3292f45bdf0944fa9dd02602"
+          }
+        },
+        "extract": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "2c2ac7e4d94b4e289d055caabdf352b6",
+              "receipt_sha256": "851983f85aaf34c9a2c0627dbdbbb139e915af5c16259c7b7c62aed219111201"
+            },
+            "full": {
+              "job": "b6f029afc0a8467fac086a48487dae68",
+              "receipt_sha256": "234875efbdd2f03999afb68d9f725bf1564a10d70cf4faea501bc65d3242c121"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": "a4a99c125a55993acb3e76ae07358980432d9f38364bb472dbc16768c219ff66"
+          }
+        }
+      },
+      "samples": 4,
+      "values": [
+        [
+          10,
+          0.0,
+          3.0
+        ],
+        [
+          10,
+          1.0,
+          5.0
+        ],
+        [
+          20,
+          0.0,
+          4.0
+        ],
+        [
+          20,
+          1.0,
+          4.0
+        ]
+      ],
+      "values_sha256": "0f077e157c0c7affc25414862bd44f2db5e62c716bd46c6ae59d30f7a7dc6fdc"
+    },
+    "ok02": {
+      "header": "Time = .1E+1",
+      "inputs": {
+        "glstat": "15ed8f7d26acaf2505dde42c22080e1f2a1c961f877b1f5fae426bf3a732c4ff",
+        "matsum": "e014bcc668b677db95ca0d92cac4e6f2dc87264c41f4a161535b803492a4c56d"
+      },
+      "modes": {
+        "auto": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "3f4b72aef89c46d3a55bd5dc8ae9da43",
+              "receipt_sha256": "e1372cc6a61f0cf2fccb8fe2ebc7be3fe54a463103a6e5bbc76c1b860eb11a8c"
+            },
+            "full": {
+              "job": "a95f2c974132468da03eb9c52df658b3",
+              "receipt_sha256": "f4ac13e89fb7861a58aba56431fed9bcc972f000853710eb673bd904ebd82eb6"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "348ad52c952eca3d80397639b8c37bf58d7a86de7899e2ded0b272916ccd5129",
+            "part_energy.csv": "735954e23dfb1150054963c44e2d3626865aa71f3292f45bdf0944fa9dd02602"
+          }
+        },
+        "explicit": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "f103e95bb5284c0dace88ff75805901e",
+              "receipt_sha256": "23dbb608a7d56dad92e12b80137cd3e2ad2fe206de7eaa65c7a698fcf4284bc3"
+            },
+            "full": {
+              "job": "c0a95a343e354dcb8e69795cc5d24fe6",
+              "receipt_sha256": "35373d0620c0b243cb4fb2d686e027b40bc6a602a1005c064ab21c1bc7238451"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "348ad52c952eca3d80397639b8c37bf58d7a86de7899e2ded0b272916ccd5129",
+            "part_energy.csv": "735954e23dfb1150054963c44e2d3626865aa71f3292f45bdf0944fa9dd02602"
+          }
+        },
+        "extract": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "e374372b46a94b5eb82512be74eb14f1",
+              "receipt_sha256": "e757ebcdfef6c3b9483f49e504758da8acd15a5e381e3ddcc40733adf1392d51"
+            },
+            "full": {
+              "job": "01e5540b052446c7bfe71380c3bcf597",
+              "receipt_sha256": "5df43b42648584fc47f0f0e747146e3eddc7fd9d8e6a1326961400b7161edd11"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": "a4a99c125a55993acb3e76ae07358980432d9f38364bb472dbc16768c219ff66"
+          }
+        }
+      },
+      "samples": 4,
+      "values": [
+        [
+          10,
+          0.0,
+          3.0
+        ],
+        [
+          10,
+          1.0,
+          5.0
+        ],
+        [
+          20,
+          0.0,
+          4.0
+        ],
+        [
+          20,
+          1.0,
+          4.0
+        ]
+      ],
+      "values_sha256": "0f077e157c0c7affc25414862bd44f2db5e62c716bd46c6ae59d30f7a7dc6fdc"
+    },
+    "plate": {
+      "header": null,
+      "inputs": {
+        "glstat": "eb6c8d60cd59843f80874a8e4a423ecc630108a7b89f3c5d56b49bdd1ab8df3c",
+        "matsum": "40ac178ccd51075e440042c7c2d6cfbf581cdd156c7e1b0ceae586970fd01ac8"
+      },
+      "modes": {
+        "auto": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "85533a387a134722ba371f1e13861f36",
+              "receipt_sha256": "841ac0e7fd1967abaa6bbf9ae5b3172150da25805aca2d5cbc11cc65261bc08f"
+            },
+            "full": {
+              "job": "1d139522267b477dbd754e770d9e4677",
+              "receipt_sha256": "f3322dd1b6ceb7efe933d1b95526fbb88c96d74f9114fc0f70902cb73cf88a76"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "6c6539d29d4d57328979d5dbc2787ef87b03616ba5f0bb6e15f1152edbb84b7e",
+            "part_energy.csv": "3268e10131b930bc2cf89836718978fe7ad56027ee641cf3821547f0e341c792"
+          }
+        },
+        "explicit": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "61e9dfb1ae86477a8b36b275bf82c78b",
+              "receipt_sha256": "0395a5a0ed0c111125b0adb9395f86c8049374121221c507286f515e77049982"
+            },
+            "full": {
+              "job": "e8b4fe836d93497497b519431828000e",
+              "receipt_sha256": "1261775ea3f3f789cead7e388dc4d84e65148a5fa2081827ef14b0ec24c903f6"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "energy_balance.csv": "6c6539d29d4d57328979d5dbc2787ef87b03616ba5f0bb6e15f1152edbb84b7e",
+            "part_energy.csv": "3268e10131b930bc2cf89836718978fe7ad56027ee641cf3821547f0e341c792"
+          }
+        },
+        "extract": {
+          "error": null,
+          "profiles": {
+            "compact": {
+              "job": "5b6e49b9acfc4f17a8aa2e3621dd8f53",
+              "receipt_sha256": "50dbe14ce3fc2610ac9cb8e39c3d6486c1707d66e91f961b0897dc0308f1b0fc"
+            },
+            "full": {
+              "job": "1ba3659dd09b4eb18f4291dc526f5426",
+              "receipt_sha256": "008763fd5b14beb2b2ace066bb89f35554aea170669d1fd1d470304520e321c1"
+            }
+          },
+          "status": "succeeded",
+          "tables": {
+            "database.csv": "c1f0f8a9145f7d7cde30e1000f840d503c1c2ef22a63fe7c384dbc6eba82ed28"
+          }
+        }
+      },
+      "samples": 3,
+      "values": null,
+      "values_sha256": "fe503670f7c3ca2ad4ed6608abd29692d842cf58f415088078fa90a4bc94992c"
+    }
+  },
+  "native_executed": false,
+  "records_sha256": "27894bdba76ccfe428bc55d06cf4b3f57a7f40b4bd24da1d970f57d804cc7ac1",
+  "run_driver_sha256": "9db94867d2484f658148281725037e011983136cbce8b01901e8637378e57951",
+  "solver_executed": false,
+  "source": {
+    "changed": [],
+    "count": 1381,
+    "head": "a6dde2a55e0040b92b77af25596cbc47468134ff",
+    "modules": {
+      "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+      "src/ls_prepost_mcp/compact_server.py": "2c633280ca209a7e3621b80c09acb0640bc72ad33df30d82becac8330c5e640c",
+      "src/ls_prepost_mcp/config.py": "7d58190a6aff3175ca2e68614fc4ff8bc0b24b94cb2b8c144dbeba6d199bab56",
+      "src/ls_prepost_mcp/core/contracts.py": "2132feb271dc1b536fa3b1e645dc5e1172f6366359bd057b1fe28b74d36762ca",
+      "src/ls_prepost_mcp/domain/results/ascii_matsum.py": "d62f68aa8696d91975b38037ee90a6fa05cb84393acb41185579a68d3f08c812",
+      "src/ls_prepost_mcp/domain/results/ascii_records.py": "4ecfadc5948634de747466b7c479ac0223b5a2768f07b897d11ae974077fdc2d",
+      "src/ls_prepost_mcp/domain/results/energy.py": "33f8afbdfec9fcacf716484327fe6fd84b33803fca6f6f5121bb8fbfd9303803",
+      "src/ls_prepost_mcp/domain/results/energy_readers.py": "b61504ba1879617e8343aa6133be6ce32ad39dfa8af14f7793d859adcd626ddc",
+      "src/ls_prepost_mcp/domain/results/lasso_backend.py": "bd887ee0dff227d2c7c436a87d941b4b4310b7b14a6a7f12354e9c03d946a344",
+      "src/ls_prepost_mcp/domain/results/mpp_shards.py": "ca6189e5f50490d0f2aa570401f394eda04450dc15747ce8db33c2edbb15031c",
+      "src/ls_prepost_mcp/energy_tools.py": "aced8022cce584c70b31d29ce66b079293f6eb5e0f25e5f47a6ab7c737ee19ad",
+      "src/ls_prepost_mcp/jobs.py": "c1d442603221cf453911431fa92d84f6cbdac99338f92c7c06a559b8adb5cea2",
+      "src/ls_prepost_mcp/post_backend.py": "306fdc6c2a758dcd7675aa891c29c73d2fdecda9327fbdc84623f313124ce132",
+      "src/ls_prepost_mcp/results_target_tools.py": "b96d67f06013a9ce66be87b8a9520f33c50957aab889c390c4452a3831800e5a",
+      "src/ls_prepost_mcp/server.py": "71b954884d081c281fb98918f8a2adc58fc9a03683847bfda621fbf0012cd640"
+    },
+    "snapshot": "29726996091591bd0f262cab244e1126d9ae3facea7c022f40c761a635c75734",
+    "tree": "be2ab9229f102e3fc7f9c220a7ad6f9c835c8a5b"
+  }
+}

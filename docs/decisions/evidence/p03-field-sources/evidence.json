@@ -1,0 +1,1318 @@
+{
+  "task": "P03.1",
+  "status": "partial",
+  "native_started": false,
+  "solver_started": false,
+  "acceptance_changed": false,
+  "provider": {
+    "package": "ansys-dyna-core",
+    "version": "0.12.1",
+    "source": "Public FieldSchema via existing keyword_docs provider; field/type facts only",
+    "license": "MIT",
+    "private_manual_used": false
+  },
+  "audit": "f2308f0b0c9a49af2f26eaaa59403b579381df16ddacd6a9615500927eff8d5c",
+  "earlier_native_lf": "84db2aa2ba8e068373818b815b115e169c1cc72499bd87b564654513462ada3e",
+  "field_encoding": [
+    "provider_card_index",
+    "columns",
+    "type"
+  ],
+  "fields": [
+    {
+      "id": "model:mat-001-elastic",
+      "keyword": "*MAT_ELASTIC",
+      "numeric": "*MAT_001",
+      "named_provider": {
+        "module": "ansys.dyna.core.keywords.keyword_classes.auto.mat.mat_elastic",
+        "provider_class": "MatElastic",
+        "module_lf": "0b2001ac26d397e193cc9f92ec7baf5bbc53b2a40be32eedbc895419971df6cd"
+      },
+      "numeric_provider": {
+        "module": "ansys.dyna.core.keywords.keyword_classes.auto.mat.mat_001",
+        "provider_class": "Mat001",
+        "module_lf": "2f545013dab2c82823b6c4d04455b67d8343bc485fe6d64ea62b3ddd5d4c0007"
+      },
+      "parameter_required": [
+        "ro",
+        "e",
+        "pr"
+      ],
+      "required_identity": "mid",
+      "schema_sha256": "98261039b9c96a044c20a6e3f5e84764e8ec11cc3391677e19a67d29cba97e20",
+      "fields": {
+        "mid": [
+          0,
+          "1-10",
+          "int"
+        ],
+        "ro": [
+          0,
+          "11-20",
+          "float"
+        ],
+        "e": [
+          0,
+          "21-30",
+          "float"
+        ],
+        "pr": [
+          0,
+          "31-40",
+          "float"
+        ],
+        "da": [
+          0,
+          "41-50",
+          "float"
+        ],
+        "db": [
+          0,
+          "51-60",
+          "float"
+        ],
+        "title": [
+          1,
+          "1-80",
+          "str"
+        ]
+      },
+      "probe_values": {
+        "title": "Probe 0 MAT",
+        "mid": 101,
+        "ro": 1.125,
+        "e": 2.125,
+        "pr": 3.125,
+        "da": 4.125,
+        "db": 5.125
+      }
+    },
+    {
+      "id": "model:mat-003-plastic-kinematic",
+      "keyword": "*MAT_PLASTIC_KINEMATIC",
+      "numeric": "*MAT_003",
+      "named_provider": {
+        "module": "ansys.dyna.core.keywords.keyword_classes.auto.mat.mat_plastic_kinematic",
+        "provider_class": "MatPlasticKinematic",
+        "module_lf": "d5450bf12379c9d23a3a6a9778c38a9f8c152af1bb73cad0d1e8e40e49cddfdb"
+      },
+      "numeric_provider": {
+        "module": "ansys.dyna.core.keywords.keyword_classes.auto.mat.mat_003",
+        "provider_class": "Mat003",
+        "module_lf": "e09d431b02cf4f8a3df44499ddf575167cffe4ca642d833f7f75ec0f6f5d6abb"
+      },
+      "parameter_required": [
+        "ro",
+        "e",
+        "pr",
+        "sigy"
+      ],
+      "required_identity": "mid",
+      "schema_sha256": "d66f6c4df52ead373e5cb1726d8fb3949b5fefa9990fd83e248b09b1b922733c",
+      "fields": {
+        "mid": [
+          0,
+          "1-10",
+          "int"
+        ],
+        "ro": [
+          0,
+          "11-20",
+          "float"
+        ],
+        "e": [
+          0,
+          "21-30",
+          "float"
+        ],
+        "pr": [
+          0,
+          "31-40",
+          "float"
+        ],
+        "sigy": [
+          0,
+          "41-50",
+          "float"
+        ],
+        "etan": [
+          0,
+          "51-60",
+          "float"
+        ],
+        "beta": [
+          0,
+          "61-70",
+          "float"
+        ],
+        "src": [
+          1,
+          "1-10",
+          "float"
+        ],
+        "srp": [
+          1,
+          "11-20",
+          "float"
+        ],
+        "fs": [
+          1,
+          "21-30",
+          "float"
+        ],
+        "vp": [
+          1,
+          "31-40",
+          "float"
+        ],
+        "title": [
+          2,
+          "1-80",
+          "str"
+        ]
+      },
+      "probe_values": {
+        "title": "Probe 1 MAT",
+        "mid": 103,
+        "ro": 1.125,
+        "e": 2.125,
+        "pr": 3.125,
+        "sigy": 4.125,
+        "etan": 5.125,
+        "beta": 6.125,
+        "src": 7.125,
+        "srp": 8.125,
+        "fs": 9.125,
+        "vp": 1.0
+      }
+    },
+    {
+      "id": "model:mat-015-johnson-cook",
+      "keyword": "*MAT_JOHNSON_COOK",
+      "numeric": "*MAT_015",
+      "named_provider": {
+        "module": "ansys.dyna.core.keywords.keyword_classes.auto.mat.mat_johnson_cook",
+        "provider_class": "MatJohnsonCook",
+        "module_lf": "bccaa5383dd4de94b414574675b817a87310ea3dbf7b086b562df954b09ff9b3"
+      },
+      "numeric_provider": {
+        "module": "ansys.dyna.core.keywords.keyword_classes.auto.mat.mat_015",
+        "provider_class": "Mat015",
+        "module_lf": "68851c96cc0b27fedafcdefa5883115e4f5b01095bfb1fd2fd8b7f0504ca56a6"
+      },
+      "parameter_required": [
+        "ro",
+        "g",
+        "a",
+        "b",
+        "n",
+        "c",
+        "m",
+        "tm",
+        "tr",
+        "epso",
+        "cp"
+      ],
+      "required_identity": "mid",
+      "schema_sha256": "1e9a85b0c807e176255440e5a8627fed39b19c613cc2d712170fbd2fb939afe2",
+      "fields": {
+        "mid": [
+          0,
+          "1-10",
+          "int"
+        ],
+        "ro": [
+          0,
+          "11-20",
+          "float"
+        ],
+        "g": [
+          0,
+          "21-30",
+          "float"
+        ],
+        "e": [
+          0,
+          "31-40",
+          "float"
+        ],
+        "pr": [
+          0,
+          "41-50",
+          "float"
+        ],
+        "dtf": [
+          0,
+          "51-60",
+          "float"
+        ],
+        "vp": [
+          0,
+          "61-70",
+          "float"
+        ],
+        "rateop": [
+          0,
+          "71-80",
+          "float"
+        ],
+        "a": [
+          1,
+          "1-10",
+          "float"
+        ],
+        "b": [
+          1,
+          "11-20",
+          "float"
+        ],
+        "n": [
+          1,
+          "21-30",
+          "float"
+        ],
+        "c": [
+          1,
+          "31-40",
+          "float"
+        ],
+        "m": [
+          1,
+          "41-50",
+          "float"
+        ],
+        "tm": [
+          1,
+          "51-60",
+          "float"
+        ],
+        "tr": [
+          1,
+          "61-70",
+          "float"
+        ],
+        "epso": [
+          1,
+          "71-80",
+          "float"
+        ],
+        "cp": [
+          2,
+          "1-10",
+          "float"
+        ],
+        "pc": [
+          2,
+          "11-20",
+          "float"
+        ],
+        "spall": [
+          2,
+          "21-30",
+          "float"
+        ],
+        "it": [
+          2,
+          "31-40",
+          "float"
+        ],
+        "d1": [
+          2,
+          "41-50",
+          "float"
+        ],
+        "d2": [
+          2,
+          "51-60",
+          "float"
+        ],
+        "d3": [
+          2,
+          "61-70",
+          "float"
+        ],
+        "d4": [
+          2,
+          "71-80",
+          "float"
+        ],
+        "d5": [
+          3,
+          "1-10",
+          "float"
+        ],
+        "c2_p_xnp_d": [
+          3,
+          "11-20",
+          "float"
+        ],
+        "erod": [
+          3,
+          "21-30",
+          "float"
+        ],
+        "efmin": [
+          3,
+          "31-40",
+          "float"
+        ],
+        "numint": [
+          3,
+          "41-50",
+          "float"
+        ],
+        "k": [
+          3,
+          "51-60",
+          "float"
+        ],
+        "eps1": [
+          3,
+          "61-70",
+          "float"
+        ],
+        "title": [
+          4,
+          "1-80",
+          "str"
+        ]
+      },
+      "probe_values": {
+        "title": "Probe 2 MAT",
+        "mid": 115,
+        "ro": 1.125,
+        "g": 2.125,
+        "e": 12.125,
+        "pr": 13.125,
+        "dtf": 14.125,
+        "vp": 1.0,
+        "rateop": 3.0,
+        "a": 3.125,
+        "b": 4.125,
+        "n": 5.125,
+        "c": 6.125,
+        "m": 7.125,
+        "tm": 8.125,
+        "tr": 9.125,
+        "epso": 10.125,
+        "cp": 11.125,
+        "pc": 17.125,
+        "spall": 18.125,
+        "it": 1.0,
+        "d1": 20.125,
+        "d2": 21.125,
+        "d3": 22.125,
+        "d4": 23.125,
+        "d5": 24.125,
+        "c2_p_xnp_d": 25.125,
+        "erod": 26.125,
+        "efmin": 27.125,
+        "numint": 28.125,
+        "k": 29.125,
+        "eps1": 30.125
+      }
+    },
+    {
+      "id": "model:mat-020-rigid",
+      "keyword": "*MAT_RIGID",
+      "numeric": "*MAT_020",
+      "named_provider": {
+        "module": "ansys.dyna.core.keywords.keyword_classes.auto.mat.mat_rigid",
+        "provider_class": "MatRigid",
+        "module_lf": "c2bc967c48ac3daf025ced08fbc0a2f83c4da64d813d0032e2251d3b42b9d7ff"
+      },
+      "numeric_provider": {
+        "module": "ansys.dyna.core.keywords.keyword_classes.auto.mat.mat_020",
+        "provider_class": "Mat020",
+        "module_lf": "bbf1376833bb2f093b5cae625c68d5b9bb4a31f858a0db8d19d7ad56cfbee42b"
+      },
+      "parameter_required": [
+        "ro",
+        "e",
+        "pr"
+      ],
+      "required_identity": "mid",
+      "schema_sha256": "d9e391f3c45d75a8cbb5706ad037725575e195e096391b1c3d9b9394d0aa9a8f",
+      "fields": {
+        "mid": [
+          0,
+          "1-10",
+          "int"
+        ],
+        "ro": [
+          0,
+          "11-20",
+          "float"
+        ],
+        "e": [
+          0,
+          "21-30",
+          "float"
+        ],
+        "pr": [
+          0,
+          "31-40",
+          "float"
+        ],
+        "n": [
+          0,
+          "41-50",
+          "float"
+        ],
+        "couple": [
+          0,
+          "51-60",
+          "float"
+        ],
+        "m": [
+          0,
+          "61-70",
+          "float"
+        ],
+        "alias": [
+          0,
+          "71-80",
+          "str"
+        ],
+        "cmo": [
+          1,
+          "1-10",
+          "float"
+        ],
+        "con1": [
+          1,
+          "11-20",
+          "float"
+        ],
+        "con2": [
+          1,
+          "21-30",
+          "float"
+        ],
+        "lco_or_a1": [
+          2,
+          "1-10",
+          "float"
+        ],
+        "a2": [
+          2,
+          "11-20",
+          "float"
+        ],
+        "a3": [
+          2,
+          "21-30",
+          "float"
+        ],
+        "v1": [
+          2,
+          "31-40",
+          "float"
+        ],
+        "v2": [
+          2,
+          "41-50",
+          "float"
+        ],
+        "v3": [
+          2,
+          "51-60",
+          "float"
+        ],
+        "title": [
+          3,
+          "1-80",
+          "str"
+        ]
+      },
+      "probe_values": {
+        "title": "Probe 3 MAT",
+        "mid": 120,
+        "ro": 1.125,
+        "e": 2.125,
+        "pr": 3.125,
+        "n": 4.125,
+        "couple": 1.0,
+        "m": 6.125,
+        "alias": "SOURCE20",
+        "cmo": 1.0,
+        "con1": 9.125,
+        "con2": 10.125,
+        "lco_or_a1": 11.125,
+        "a2": 12.125,
+        "a3": 13.125,
+        "v1": 14.125,
+        "v2": 15.125,
+        "v3": 16.125
+      }
+    },
+    {
+      "id": "model:mat-024-piecewise-linear-plasticity",
+      "keyword": "*MAT_PIECEWISE_LINEAR_PLASTICITY",
+      "numeric": "*MAT_024",
+      "named_provider": {
+        "module": "ansys.dyna.core.keywords.keyword_classes.auto.mat.mat_piecewise_linear_plasticity",
+        "provider_class": "MatPiecewiseLinearPlasticity",
+        "module_lf": "4c8c13ef04a2a59a2564098e277f37d9675fd3dd1a5234a6ff72986b5c5c3b69"
+      },
+      "numeric_provider": {
+        "module": "ansys.dyna.core.keywords.keyword_classes.auto.mat.mat_024",
+        "provider_class": "Mat024",
+        "module_lf": "8a97c9e987c1b95d4039cae12f3d37ddd40659f7cd55f7bd4682ab809ca94d28"
+      },
+      "parameter_required": [
+        "ro",
+        "e",
+        "pr"
+      ],
+      "required_identity": "mid",
+      "schema_sha256": "38951a6e50094d15a0e89bba49057261c7ab46b176b501562328e0e1f897e558",
+      "fields": {
+        "mid": [
+          0,
+          "1-10",
+          "int"
+        ],
+        "ro": [
+          0,
+          "11-20",
+          "float"
+        ],
+        "e": [
+          0,
+          "21-30",
+          "float"
+        ],
+        "pr": [
+          0,
+          "31-40",
+          "float"
+        ],
+        "sigy": [
+          0,
+          "41-50",
+          "float"
+        ],
+        "etan": [
+          0,
+          "51-60",
+          "float"
+        ],
+        "fail": [
+          0,
+          "61-70",
+          "float"
+        ],
+        "tdel": [
+          0,
+          "71-80",
+          "float"
+        ],
+        "c": [
+          1,
+          "1-10",
+          "float"
+        ],
+        "p": [
+          1,
+          "11-20",
+          "float"
+        ],
+        "lcss": [
+          1,
+          "21-30",
+          "int"
+        ],
+        "lcsr": [
+          1,
+          "31-40",
+          "int"
+        ],
+        "vp": [
+          1,
+          "41-50",
+          "float"
+        ],
+        "eps1": [
+          2,
+          "1-10",
+          "float"
+        ],
+        "eps2": [
+          2,
+          "11-20",
+          "float"
+        ],
+        "eps3": [
+          2,
+          "21-30",
+          "float"
+        ],
+        "eps4": [
+          2,
+          "31-40",
+          "float"
+        ],
+        "eps5": [
+          2,
+          "41-50",
+          "float"
+        ],
+        "eps6": [
+          2,
+          "51-60",
+          "float"
+        ],
+        "eps7": [
+          2,
+          "61-70",
+          "float"
+        ],
+        "eps8": [
+          2,
+          "71-80",
+          "float"
+        ],
+        "es1": [
+          3,
+          "1-10",
+          "float"
+        ],
+        "es2": [
+          3,
+          "11-20",
+          "float"
+        ],
+        "es3": [
+          3,
+          "21-30",
+          "float"
+        ],
+        "es4": [
+          3,
+          "31-40",
+          "float"
+        ],
+        "es5": [
+          3,
+          "41-50",
+          "float"
+        ],
+        "es6": [
+          3,
+          "51-60",
+          "float"
+        ],
+        "es7": [
+          3,
+          "61-70",
+          "float"
+        ],
+        "es8": [
+          3,
+          "71-80",
+          "float"
+        ],
+        "title": [
+          4,
+          "1-80",
+          "str"
+        ]
+      },
+      "probe_values": {
+        "title": "Probe 4 MAT",
+        "mid": 124,
+        "ro": 1.125,
+        "e": 2.125,
+        "pr": 3.125,
+        "sigy": 4.125,
+        "etan": 5.125,
+        "fail": 6.125,
+        "tdel": 7.125,
+        "c": 8.125,
+        "p": 9.125,
+        "lcss": 8101,
+        "lcsr": 8102,
+        "vp": 1.0,
+        "eps1": 13.125,
+        "eps2": 14.125,
+        "eps3": 15.125,
+        "eps4": 16.125,
+        "eps5": 17.125,
+        "eps6": 18.125,
+        "eps7": 19.125,
+        "eps8": 20.125,
+        "es1": 21.125,
+        "es2": 22.125,
+        "es3": 23.125,
+        "es4": 24.125,
+        "es5": 25.125,
+        "es6": 26.125,
+        "es7": 27.125,
+        "es8": 28.125
+      }
+    },
+    {
+      "id": "model:mat-098-simplified-johnson-cook",
+      "keyword": "*MAT_SIMPLIFIED_JOHNSON_COOK",
+      "numeric": "*MAT_098",
+      "named_provider": {
+        "module": "ansys.dyna.core.keywords.keyword_classes.auto.mat.mat_simplified_johnson_cook",
+        "provider_class": "MatSimplifiedJohnsonCook",
+        "module_lf": "629e2e72957ff0ddbf51c20118f6d85f4ccbb8c05dc503b070e3ab3ccc93a50c"
+      },
+      "numeric_provider": {
+        "module": "ansys.dyna.core.keywords.keyword_classes.auto.mat.mat_098",
+        "provider_class": "Mat098",
+        "module_lf": "4f06a3003e6c7da9b44e9d10c3a2efc269942f0432c5ec86947153b8b7c45e31"
+      },
+      "parameter_required": [
+        "ro",
+        "e",
+        "pr",
+        "a",
+        "b",
+        "n",
+        "c"
+      ],
+      "required_identity": "mid",
+      "schema_sha256": "12e7c00fd7b75f4c4e7f4238f508292b3c6f753374a6793d5d5e4a6b33ca2ce3",
+      "fields": {
+        "mid": [
+          0,
+          "1-10",
+          "int"
+        ],
+        "ro": [
+          0,
+          "11-20",
+          "float"
+        ],
+        "e": [
+          0,
+          "21-30",
+          "float"
+        ],
+        "pr": [
+          0,
+          "31-40",
+          "float"
+        ],
+        "vp": [
+          0,
+          "41-50",
+          "float"
+        ],
+        "a": [
+          1,
+          "1-10",
+          "float"
+        ],
+        "b": [
+          1,
+          "11-20",
+          "float"
+        ],
+        "n": [
+          1,
+          "21-30",
+          "float"
+        ],
+        "c": [
+          1,
+          "31-40",
+          "float"
+        ],
+        "psfail": [
+          1,
+          "41-50",
+          "float"
+        ],
+        "sigmax": [
+          1,
+          "51-60",
+          "float"
+        ],
+        "sigsat": [
+          1,
+          "61-70",
+          "float"
+        ],
+        "epso": [
+          1,
+          "71-80",
+          "float"
+        ],
+        "title": [
+          2,
+          "1-80",
+          "str"
+        ]
+      },
+      "probe_values": {
+        "title": "Probe 5 MAT",
+        "mid": 198,
+        "ro": 1.125,
+        "e": 2.125,
+        "pr": 3.125,
+        "vp": 1.0,
+        "a": 4.125,
+        "b": 5.125,
+        "n": 6.125,
+        "c": 7.125,
+        "psfail": 10.125,
+        "sigmax": 11.125,
+        "sigsat": 12.125,
+        "epso": 9.125
+      }
+    },
+    {
+      "id": "model:eos-linear-polynomial",
+      "keyword": "*EOS_LINEAR_POLYNOMIAL",
+      "numeric": "*EOS_001",
+      "named_provider": {
+        "module": "ansys.dyna.core.keywords.keyword_classes.auto.eos.eos_linear_polynomial",
+        "provider_class": "EosLinearPolynomial",
+        "module_lf": "cf7f0f6dc6d8d61518df863af85c31ba578fdc74806e55a76847c2b58a436037"
+      },
+      "numeric_provider": {
+        "module": "ansys.dyna.core.keywords.keyword_classes.auto.eos.eos_001",
+        "provider_class": "Eos001",
+        "module_lf": "d8abc38e5c495de1523d6197d15df49fd081ead12c51d3e1e9f594036ce17cd3"
+      },
+      "parameter_required": [],
+      "required_identity": "eosid",
+      "schema_sha256": "921b33f8aa7102701177b36a88f806d0ea882438965bbd33b143211267346e91",
+      "fields": {
+        "eosid": [
+          0,
+          "1-10",
+          "int"
+        ],
+        "c0": [
+          0,
+          "11-20",
+          "float"
+        ],
+        "c1": [
+          0,
+          "21-30",
+          "float"
+        ],
+        "c2": [
+          0,
+          "31-40",
+          "float"
+        ],
+        "c3": [
+          0,
+          "41-50",
+          "float"
+        ],
+        "c4": [
+          0,
+          "51-60",
+          "float"
+        ],
+        "c5": [
+          0,
+          "61-70",
+          "float"
+        ],
+        "c6": [
+          0,
+          "71-80",
+          "float"
+        ],
+        "e0": [
+          1,
+          "1-10",
+          "float"
+        ],
+        "v0": [
+          1,
+          "11-20",
+          "float"
+        ],
+        "title": [
+          2,
+          "1-80",
+          "str"
+        ]
+      },
+      "probe_values": {
+        "title": "Probe 6 MAT",
+        "eosid": 201,
+        "c0": 1.125,
+        "c1": 2.125,
+        "c2": 3.125,
+        "c3": 4.125,
+        "c4": 5.125,
+        "c5": 6.125,
+        "c6": 7.125,
+        "e0": 8.125,
+        "v0": 9.125
+      }
+    },
+    {
+      "id": "model:eos-gruneisen",
+      "keyword": "*EOS_GRUNEISEN",
+      "numeric": "*EOS_004",
+      "named_provider": {
+        "module": "ansys.dyna.core.keywords.keyword_classes.auto.eos.eos_gruneisen",
+        "provider_class": "EosGruneisen",
+        "module_lf": "bc4742b292178f073d5be9ad19b8e706d1d0b80724d70aa8735b6b461c603b0b"
+      },
+      "numeric_provider": {
+        "module": "ansys.dyna.core.keywords.keyword_classes.auto.eos.eos_004",
+        "provider_class": "Eos004",
+        "module_lf": "4c837754d374499a215db251463717d181c1fe101a61b3ef98683109823dde87"
+      },
+      "parameter_required": [
+        "c",
+        "s1",
+        "gamao"
+      ],
+      "required_identity": "eosid",
+      "schema_sha256": "d4fa78c4d92728b2402e178a9de96f78411dbb88afc671c4ed0c7e7cfd4065db",
+      "fields": {
+        "eosid": [
+          0,
+          "1-10",
+          "int"
+        ],
+        "c": [
+          0,
+          "11-20",
+          "float"
+        ],
+        "s1": [
+          0,
+          "21-30",
+          "float"
+        ],
+        "s2": [
+          0,
+          "31-40",
+          "float"
+        ],
+        "s3": [
+          0,
+          "41-50",
+          "float"
+        ],
+        "gamao": [
+          0,
+          "51-60",
+          "float"
+        ],
+        "a": [
+          0,
+          "61-70",
+          "float"
+        ],
+        "e0": [
+          0,
+          "71-80",
+          "float"
+        ],
+        "v0": [
+          1,
+          "1-10",
+          "float"
+        ],
+        "lcid": [
+          1,
+          "21-30",
+          "int"
+        ],
+        "title": [
+          2,
+          "1-80",
+          "str"
+        ]
+      },
+      "probe_values": {
+        "title": "Probe 7 MAT",
+        "eosid": 202,
+        "c": 1.125,
+        "s1": 2.125,
+        "s2": 4.125,
+        "s3": 5.125,
+        "gamao": 3.125,
+        "a": 6.125,
+        "e0": 7.125,
+        "v0": 8.125,
+        "lcid": 8103
+      }
+    }
+  ],
+  "assembly": {
+    "*SECTION_SOLID": {
+      "module": "ansys.dyna.core.keywords.keyword_classes.auto.section.section_solid",
+      "provider_class": "SectionSolid",
+      "module_lf": "abbb2cc7fb0db3dc2ad7e40ab1cba9ecc5066901028527caf75cdec4a82a0c41",
+      "fields": {
+        "secid": {
+          "card": 0,
+          "option": null,
+          "kind": "CardSet (engine layout of a generated card)",
+          "columns": "1-10",
+          "type": "int"
+        },
+        "elform": {
+          "card": 0,
+          "option": null,
+          "kind": "CardSet (engine layout of a generated card)",
+          "columns": "11-20",
+          "type": "int"
+        },
+        "aet": {
+          "card": 0,
+          "option": null,
+          "kind": "CardSet (engine layout of a generated card)",
+          "columns": "21-30",
+          "type": "int"
+        }
+      }
+    },
+    "*PART": {
+      "module": "ansys.dyna.core.keywords.keyword_classes.auto.part.part",
+      "provider_class": "Part",
+      "module_lf": "a677ab69752a6b60e89d4960e5e9a850750c8e696c3642202403e698d9fc03a5",
+      "fields": {
+        "heading": {
+          "card": 0,
+          "option": null,
+          "kind": "TableCard",
+          "columns": "1-70",
+          "type": "str"
+        },
+        "pid": {
+          "card": 0,
+          "option": null,
+          "kind": "TableCard",
+          "columns": "1-10",
+          "type": "int"
+        },
+        "secid": {
+          "card": 0,
+          "option": null,
+          "kind": "TableCard",
+          "columns": "11-20",
+          "type": "int"
+        },
+        "mid": {
+          "card": 0,
+          "option": null,
+          "kind": "TableCard",
+          "columns": "21-30",
+          "type": "int"
+        },
+        "eosid": {
+          "card": 0,
+          "option": null,
+          "kind": "TableCard",
+          "columns": "31-40",
+          "type": "int"
+        }
+      }
+    }
+  },
+  "verified_outputs": {
+    "impact0": "a042a4a4dac896655e884740751a15f0c7e28e3e47a835f5d115713e9d4ec5a7",
+    "impact1": "0432149dff96a1816d79a75e4c5a8bef01e7e991b5d6b72966262d0b6f72fad2",
+    "impact2": "9bab57806d3b73bd3de870a31c805e27bd0c94c39662a244e10dfeb8c5b434f6",
+    "impact3": "44643b1fd44bb45a2ef4687d2370de26b5e45b8caf8c1e7bdf1b35eca9d4d17c",
+    "impact4": "779b3ad2b9a6c54d3a636f163d4c1b365fce670ccd772182ed99e3b01d69ab01",
+    "impact5": "64be9483b184cbfadb75c255baca40e81106fe46814c2233ee8baa02b3598a77",
+    "impact6": "8302b1ef315941559608ad75f6d659a23504b3fc153c2eb94d1cacd146694760",
+    "impact7": "0285bba16469333a6ce64f5a1f3821833b89eda9e700dd70ab3da37c63e9134b",
+    "impact8": "d3e30ee0981f8bd999f8fd24734ecf727cc3c5fed92cd4044ece6fa03d00f7f1",
+    "probe0": "5388e9c1456d8404234f572199439e14a43655634f9705c17ef12452cfdb1d7a",
+    "probe1": "f4967285d4411232ebf58686f447d4b0fec5eeefe799e70ff4313c69fb6cfb25",
+    "probe2": "359b932bf1c78c43c8fde824f66c0595e5abe4ca27f7e595cbb0187cbbc54c84",
+    "probe3": "853663046361a6baf66280145e75026513809593a055e167c7d91ef38bb39a0b",
+    "probe4": "cd40b083726d6147d2b7c696b38b3fc929f01e83229e6007add801aa30b12727",
+    "probe5": "21fc4a388c364eca836dd7dd96f873268276d3f41f3f5ab9ee5c61556ace9c29",
+    "probe6": "a1746ea00f2fbbb43945b2d69f847fd076eeff4e7c3ebaa008bea2c27d779a05",
+    "probe7": "7990ba0bb6a264704a75428287ceae2cf96ed6862184f16071ffc631a5b64e3b",
+    "public": "784ce3c407052e2466d8f1a03537806f14514d01bbba27a19c57ef3fd03db888"
+  },
+  "material_readback_sha256": "7f04e26b693892a0eca0366b3829df633621c69bfb7889893246dc00497cf3c7",
+  "public_inputs": {
+    "bolted_connection_a.k": "409f5168355c5f364c87557e70b6ec7076f44d3441450150b11bb8263ae16794",
+    "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+    "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+    "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+  },
+  "source_paths": {
+    "definition": "src/ls_prepost_mcp/data/model_recipes.json",
+    "provider": "src/ls_prepost_mcp/model_recipes.py",
+    "field_contract": "src/ls_prepost_mcp/domain/model/materials.py",
+    "control_field_contract": "src/ls_prepost_mcp/domain/model/controls.py",
+    "parameter_validation": "src/ls_prepost_mcp/automation/recipes.py",
+    "unit_validation": "src/ls_prepost_mcp/core/validation.py",
+    "model_target_tools": "src/ls_prepost_mcp/model_target_tools.py",
+    "_identity": "src/ls_prepost_mcp/domain/model/_identity.py",
+    "access": "src/ls_prepost_mcp/domain/model/access.py",
+    "blocks": "src/ls_prepost_mcp/domain/model/blocks.py",
+    "cards": "src/ls_prepost_mcp/domain/model/cards.py",
+    "deck": "src/ls_prepost_mcp/domain/model/deck.py",
+    "fields": "src/ls_prepost_mcp/domain/model/fields.py",
+    "includes": "src/ls_prepost_mcp/domain/model/includes.py",
+    "keyword_docs": "src/ls_prepost_mcp/domain/model/keyword_docs.py",
+    "layouts": "src/ls_prepost_mcp/domain/model/layouts.py",
+    "operations": "src/ls_prepost_mcp/domain/model/operations.py",
+    "parameters": "src/ls_prepost_mcp/domain/model/parameters.py",
+    "persist": "src/ls_prepost_mcp/domain/model/persist.py",
+    "preflight": "src/ls_prepost_mcp/domain/model/preflight.py",
+    "references": "src/ls_prepost_mcp/domain/model/references.py",
+    "schema": "src/ls_prepost_mcp/domain/model/schema.py",
+    "scope": "src/ls_prepost_mcp/domain/model/scope.py",
+    "text": "src/ls_prepost_mcp/domain/model/text.py",
+    "tree": "src/ls_prepost_mcp/domain/model/tree.py"
+  },
+  "source_lf": {
+    "definition": "65c4828c4841d6d15d5f260452863e0bca47b6eae2361807600c1c8a771be9d4",
+    "provider": "df3a7e3302e51004d0182d49129564b57fbc9a164b08df379e6fb95034c4069c",
+    "field_contract": "bc04b3a84c6d53371baacc2e2c207c6e2891cbb6a294f3dff717068e0e13e9c5",
+    "control_field_contract": "96e502ca637f26d2fd328d499cca19ec4c6c4e40c7556117510faa92248bd450",
+    "parameter_validation": "36614cecc5be83e1d190cf8bfc196ebfe51f120c74769915a442fbb05fa53383",
+    "unit_validation": "dec97c7096c99f5c380438420466c7c44141a2ce29205f38f1f52d589e031105",
+    "model_target_tools": "b90cb0c214562bba0e330fd825177d8314e5f42c52f159399d7ddf069e4b6165",
+    "_identity": "83ab4ac23364a6bf0f019f1fd1d82b7cd8bf2ac68c696dfdc6beb2fab8b58415",
+    "access": "69e7b3fcbb4370db720768b88da4a41b8dc45a8e41b5569a78e5d2de6859a44f",
+    "blocks": "af2810fa03b36efcde443db7e255dfd57f2eb8f56ff5d1856215c5b7f2091b91",
+    "cards": "3d2109febd814e51fa7c4efcad9d65c910b16759b35a0eff371f420981905fec",
+    "deck": "979f6636c13f103285bbb521ea2cc75ba2017fb3d45596cd92f7eb941c029156",
+    "fields": "6b9f71e618b23f0d8984fa54052915968803174acd0a0e3c57a0adb491a6c747",
+    "includes": "cb23ae444d78bc6f3be75b1f003c970fb765ca1ebedac4434889b210348ebaa8",
+    "keyword_docs": "830c4b216db8ab342c316d11f34c0962205aca7e67fbcaad9a5e0f9d0763ea46",
+    "layouts": "5e6a15e3ef6cba8b0623e2a2b702e776976155c9cae07adb3c4646702ccf1c78",
+    "operations": "5f97c0928ca75bd8997ad435387557e0f2c0d73f8f27152a679062fa1d895bce",
+    "parameters": "372982d2238fbdf5251b3fb2c9bfea9b606dbe78f87462ac253af6609b91e275",
+    "persist": "a9865c23103af80470c36a654e422bb459c5b75703c1f2b8cd5fb60ca8b75f43",
+    "preflight": "c1db200b3c0de2f7e6116395a62c91529cfd571dd408a8409677c43be9164c62",
+    "references": "0ef4367b81f8666345ad4d43a28f70a35be6ae1cff6f730242cd845a1c845f4f",
+    "schema": "fe7d68d016651ebc87b483b257f398973ab863094a1af264c0b4ea84994a67a9",
+    "scope": "9fa8d5bff97ac0b3564af6fd766392ae62d5faa55861cfa6be718e0d86bd38f9",
+    "text": "4a76ca9d1dd4803520b18c18182269bb27f0ea582744cc907b5a45b2500f7476",
+    "tree": "c0ef86c9bfd45473b77766235f035b4247cf4732a4f82a13a1f2a63032574f53"
+  },
+  "earlier": {
+    "source": {
+      "head": "cf44648d60addcd9d855e334d1b8db2527072d17",
+      "source_snapshot": "a7485cc9be3152055ed127f457cd25c1ec2ea2eb569b7b579b348a58fe4352ed",
+      "files": 1481,
+      "dirty": false,
+      "driver": "bd4485ea7656b94bf3736557d2c0beec7b47bdf94c5226c27346255b64c07205",
+      "context": "f2e1d3880b77cf69b6a07d2f4695de5908299763a6637f8c93ef7c3d361db16b"
+    },
+    "profiles": {
+      "full": {
+        "requests": 27,
+        "success": 18,
+        "failures": {
+          "invalid-1-vp": "created",
+          "invalid-2-vp": "created",
+          "invalid-2-rateop": "created",
+          "invalid-2-it": "created",
+          "invalid-3-couple": "created",
+          "invalid-3-cmo": "created",
+          "invalid-4-vp": "created"
+        },
+        "requests_responses_sha256": "259c972f99bea7b32ebec6cba9b54a1ce876db3a2d1b2f49eef848f72732c7e2",
+        "job_manifests_sha256": "eec9db2762d96bd550bd161ea059179342668d2ad54b077dd510d1fe9a4ba826",
+        "jobs_sha256": "ce21f9b6b687f3e88d4904df29413a81139d987e64450965a657c6b3e9c5b67a",
+        "captured_catalog_sha256": "2e6a3bd026347a68f8040ffff3822d784fb42c89ca3e7d8e59d06f78c168f03d"
+      },
+      "compact": {
+        "requests": 27,
+        "success": 18,
+        "failures": {
+          "invalid-1-vp": "created",
+          "invalid-2-vp": "created",
+          "invalid-2-rateop": "created",
+          "invalid-2-it": "created",
+          "invalid-3-couple": "created",
+          "invalid-3-cmo": "created",
+          "invalid-4-vp": "created"
+        },
+        "requests_responses_sha256": "e38afaaca75da2bb6c24041644fd92e692dd8ee39df8e13e065ef72e704f3c48",
+        "job_manifests_sha256": "70e8dee11c4c8fecc3efbf4434053747dc23d82f69d8810f61ee621695e2f957",
+        "jobs_sha256": "01cb777d99588ff12099896b9058b12fcc2bc6345b601d82e364727e233b03bf",
+        "captured_catalog_sha256": "2e6a3bd026347a68f8040ffff3822d784fb42c89ca3e7d8e59d06f78c168f03d"
+      }
+    },
+    "refs": {
+      "model:mat-001-elastic": "c2bf94ff99f33cd1237fc76ab762b39eb059da777a47ef244ebd6c43817e91da",
+      "model:mat-003-plastic-kinematic": "2baabda6a0e283e3030824d7e58d8aee37708747e81c2c71d52e8f33d8d561d9",
+      "model:mat-015-johnson-cook": "db4ea5d3a14bc9eb28c1fbf54680858cfe95164757179bfef61b1eb94075aa78",
+      "model:mat-020-rigid": "ed3cbe243b90d1789c977db97485daea95b974efd438817272fca0582160e4bd",
+      "model:mat-024-piecewise-linear-plasticity": "f58b544073929d33ed4bbc2000ac1324103a5ae7d0836a4932460739edb5197d",
+      "model:mat-098-simplified-johnson-cook": "aec6c94df0751e30361a887fe4f5525bfb7124b772a74dc2720ff9ef2738f8dd",
+      "model:eos-linear-polynomial": "4c02cfe48657ce0e33392b51f4d778ec217ff17cc93e2107ff0b0e42952ef7cf",
+      "model:eos-gruneisen": "90772d8b1067d8588830945699f6be43c01d9fc25d4d0381e97ec0d211c377a9",
+      "model:johnson-cook-solid-part": "77b478302d1b7cf4aa7c49d40cb9180c5ae542f59deea0c09a5e5211154aac26"
+    },
+    "prior_cards": "c8da1f79cf89d76ccd6921d0da5b95feaa04f37fff1d67392d144527d3c2daed"
+  },
+  "current": {
+    "source": {
+      "head": "081ffd6a2a36467ff82427853b5eeefcf9b36db4",
+      "source_snapshot": "f9f61a82334c974916da6aba0c3342b48f31255bdaac6b4e08daaba1016d1254",
+      "files": 1484,
+      "dirty": false,
+      "driver": "19e1124b1e12872d56a9ad38e450f785b2b40bdd4e27b43f04d3fc9c1f86d8a4",
+      "context": "0028e04ff4f4cd03cad70bcd68b52e0c64b617ef4cbf55dc4edfa76a13663eb0"
+    },
+    "profiles": {
+      "full": {
+        "requests": 27,
+        "success": 18,
+        "failures": {
+          "invalid-1-vp": "failed",
+          "invalid-2-vp": "failed",
+          "invalid-2-rateop": "failed",
+          "invalid-2-it": "failed",
+          "invalid-3-couple": "failed",
+          "invalid-3-cmo": "failed",
+          "invalid-4-vp": "failed"
+        },
+        "requests_responses_sha256": "6e0811ab7ca1737b76978f9867da4a59914d3b3fcb1e674fff360e80ad227486",
+        "job_manifests_sha256": "540573aeb52a637e0be684610534f78d7c7b04e9f760b2c82a3d4e4d51a68125",
+        "jobs_sha256": "97c5dbf3a223f89c108d6e5e902abb8ef30894f025273064f99d2da2c31d8d59",
+        "captured_catalog_sha256": "ba3f4823627cae8901d02896c9af233b93c9d471d8ef58b9c539181c0e2aa261"
+      },
+      "compact": {
+        "requests": 27,
+        "success": 18,
+        "failures": {
+          "invalid-1-vp": "failed",
+          "invalid-2-vp": "failed",
+          "invalid-2-rateop": "failed",
+          "invalid-2-it": "failed",
+          "invalid-3-couple": "failed",
+          "invalid-3-cmo": "failed",
+          "invalid-4-vp": "failed"
+        },
+        "requests_responses_sha256": "b38e5c642a70c1c02f01648558a479c609e008ae8235a2019afe75a8477e905e",
+        "job_manifests_sha256": "cfe344f712007f3696011bb46a0b79aab16414777fe793c94f1e23bd711e1a70",
+        "jobs_sha256": "b524ebeaa13500c769b6f685cb2b9a01949e708dd165bc690d2b9c054a5a3ff7",
+        "captured_catalog_sha256": "ba3f4823627cae8901d02896c9af233b93c9d471d8ef58b9c539181c0e2aa261"
+      }
+    },
+    "refs": {
+      "model:mat-001-elastic": "14618c9bd9df692226e84653f606c1cbf72d43671337d96825e4f7bc6770cc16",
+      "model:mat-003-plastic-kinematic": "a1d5f1b0754fe3330a0d4bcd846ca8f3f09e24fbf1a3ca23f1ccea093f959f0e",
+      "model:mat-015-johnson-cook": "a21d91e54aaf9edee5f200aacd9fc207d1f197ba2a119ac3f613826d0ef25fd6",
+      "model:mat-020-rigid": "e55bd8936424a85741ac584b1214a3f31be6725beac2a7f22b9fc00e0c199075",
+      "model:mat-024-piecewise-linear-plasticity": "81f623d4642fcbb943b0ffc2a8326c77ff4cda0cd2998a0494907679c2ca180e",
+      "model:mat-098-simplified-johnson-cook": "a2b51881443823dda4018c17bfba4ac2a1d5c7b6219231db9ce7e0eacef3fc27",
+      "model:eos-linear-polynomial": "b4f198595b4df678f92b158a6d29d919dd2fb60f11dfa3f0f24ca1c336bf5050",
+      "model:eos-gruneisen": "2623be35cca5af9990854d2207056f66876fc8d62e85655225a288bf69960291",
+      "model:johnson-cook-solid-part": "e53d5d2d114f819cfc4db9fb15cb1303aa7aad47d4dddf1b7d3b8ead55afd7c1"
+    }
+  }
+}

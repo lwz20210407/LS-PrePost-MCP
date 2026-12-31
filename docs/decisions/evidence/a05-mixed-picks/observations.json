@@ -1,0 +1,369 @@
+{
+  "native": false,
+  "solver": false,
+  "source": "result.hu-shuhan__editOpeniGame.test.Format_Validation_Test.lsdyna.Bolt_B_Explicit",
+  "fixtures": {
+    "keys": {
+      "flat.k": "1af21b95d9ed727563111a36db9a983206fe22b31b7957c6e751fb415cd055f8",
+      "paired/bolted_connection_b.k": "bf4a1d170c679d151964725e5e9433b225dc65b40bd74cb13d54b521bb0a5359",
+      "paired/control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+      "paired/includes.k": "d768a210f0dae2182eb4fe0ff58df9ff45d8f87a14ac23ad5bb52634cb958de8",
+      "paired/mainboltbexpl.k": "2c1eae2d9aa6fa4935f1f0465ceb65e5c3f7dae3f9eea24d24ba1bf455917ed0"
+    },
+    "location": [
+      4.369087,
+      4.08902e-07,
+      -7.277787
+    ],
+    "shell": [
+      20,
+      200004,
+      200002,
+      200003,
+      200006
+    ],
+    "solid": [
+      10,
+      100024,
+      100029,
+      100012,
+      100011,
+      100888,
+      100532,
+      101129,
+      100859
+    ],
+    "sets": {
+      "node": 8701,
+      "shell": 8702,
+      "solid": 8703,
+      "part": 8704
+    }
+  },
+  "origins": {
+    "keyword": [
+      "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+      "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+      "bf4a1d170c679d151964725e5e9433b225dc65b40bd74cb13d54b521bb0a5359",
+      "d768a210f0dae2182eb4fe0ff58df9ff45d8f87a14ac23ad5bb52634cb958de8"
+    ],
+    "result_family": "0e9d86ea40034b23aab5868d4756d4fd2d85a806bb44316b869cc9948ff43b4a"
+  },
+  "queries": {
+    "keyword-query-node": {
+      "row_sha256": "02e87920da5756d99ce2d498de04e2e78f62245aa7b63cfb2da65ab820cde92f",
+      "status": "succeeded"
+    },
+    "keyword-query-part": {
+      "row_sha256": "776e47f3a031280b62f06d2642233b2a9f8dfe6c889e4360222471247896eeda",
+      "status": "succeeded"
+    },
+    "keyword-query-shell": {
+      "row_sha256": "6152f3b0b6337dac66548e4e1d06d260b0bbe2ad0a7fa152e54a5f724029ce12",
+      "old_omitted": "*ELEMENT_BEAM",
+      "old_warning": "Ownership/bounds omit unsupported element connectivity",
+      "status": "succeeded"
+    },
+    "keyword-query-solid": {
+      "row_sha256": "af9dfb73ce9f968bcc68e0fec503aa74e3f335579948493b72e10351bfda434b",
+      "old_omitted": "*ELEMENT_BEAM",
+      "old_warning": "Ownership/bounds omit unsupported element connectivity",
+      "status": "succeeded"
+    },
+    "pair-query-node": {
+      "row_sha256": "9e286b2bc80550b711909be510b57d4b4f68a91c2396780f59d0df88b9674f7e",
+      "status": "partial"
+    },
+    "pair-query-part": {
+      "row_sha256": "d525249bc466b6bd522ce6c3f429072b0f033aadd98e6b2b26a1ca16f1a7d61c",
+      "status": "partial"
+    },
+    "pair-query-shell": {
+      "row_sha256": "04d4b24335289861a862a27ab33342e5c3a0658f5cb5627e0535664f3c3f6f1a",
+      "status": "partial"
+    },
+    "pair-query-solid": {
+      "row_sha256": "810e2b4b350c1d4d712341b24b1da370ce487e18a5946e3b0d5ca5135c9703c5",
+      "status": "partial"
+    },
+    "result-query-node": {
+      "row_sha256": "9e286b2bc80550b711909be510b57d4b4f68a91c2396780f59d0df88b9674f7e",
+      "status": "partial"
+    },
+    "result-query-part": {
+      "row_sha256": "d525249bc466b6bd522ce6c3f429072b0f033aadd98e6b2b26a1ca16f1a7d61c",
+      "status": "partial"
+    },
+    "result-query-shell": {
+      "row_sha256": "04d4b24335289861a862a27ab33342e5c3a0658f5cb5627e0535664f3c3f6f1a",
+      "status": "partial"
+    },
+    "result-query-solid": {
+      "row_sha256": "810e2b4b350c1d4d712341b24b1da370ce487e18a5946e3b0d5ca5135c9703c5",
+      "status": "partial"
+    }
+  },
+  "warnings": {
+    "keyword": [],
+    "result": [
+      "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+      "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+    ],
+    "pair": [
+      "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+      "Paired keyword supplies sets only; material/section links remain unconfirmed"
+    ]
+  },
+  "programs": {
+    "only-node": {
+      "macro": "59b4cb954d3eac3837906bcd2542d5ae9448a84eb328e1d7e8c0cec96692f198",
+      "compiled": "7becae22d032e80d93d13d1e5c3df88173e5b2a4da8166d55b7b1fb41dbaf84c",
+      "bound": "7929bba4e966a3fbb98e5dfa703290aa733faeb33c36ad96ce9559066922a78b"
+    },
+    "only-part": {
+      "macro": "4b41e985cc0581de577bd25817043cbc4ff21dd1ace7bf0213a86c995aba5b8e",
+      "compiled": "9ade4daac4e4d57fe4237c567a36dfc94f7db27795e142ab0f80f6030d2bbd56",
+      "bound": "710df099ae69cc1fa1119e610be2925b203bfa39336ba4a5b62d5fde16aba6c2"
+    },
+    "all": {
+      "macro": "1db2a359efab1052f592fbcef5b993c5b65a72739100da107c770db7e88d7886",
+      "compiled": "bc6869a3b58859f6ebe265a349e7440456a7b460e8c24a05282626bc7ff1a388",
+      "bound": "9c0200db8ea4d8f7a6d6f253a3d531dbc1dcd2c9f20cd010c963765cfa1f795c"
+    },
+    "only-shell": {
+      "macro": "2b7ef72061a09a68999d233b549704a24d9cc3c6f8d7bb5001d552b2891be786",
+      "compiled": "2f535431f5001b13501c61fc3e1b91cbc498bfe77fbcf60ade5abbc49b39131b",
+      "bound": "6e59570538ce2190d6d9ca340d7672b7991a7b59e85ef05c649be6056013455a"
+    },
+    "only-solid": {
+      "macro": "7fad6de4da165c4bedd7aa46b97804fd127b14fe87c58545128aacf7b2c76789",
+      "compiled": "8552b64b39c1a5c8af7c575e91292132b738c3a4b8a5115dcb58f90fb0b3f0ca",
+      "bound": "d760bcee64a5c8a3c6fda09992d67294d042cb72a68450e69756ef347db72569"
+    },
+    "swapped": {
+      "macro": "bf5197cfd25ade2ec676fb524626a430da2a9b10b9ca6b8318fb1b7ff72b4b46",
+      "compiled": "fbb06789f0d428f28f5e00a143802baaf970a929e3e2d2c4f876a9f81702044f",
+      "bound": "dbffe949b385cf89af97c02680498c0b45d82352d10752728dcfa3b65ac38125"
+    }
+  },
+  "errors": {
+    "keyword-all": [
+      "Expected a query_entities job on one flat keyword model or d3plot family",
+      null
+    ],
+    "keyword-mismatch-node": "Macro pick must match its declared (n/e/p) domain: N1",
+    "keyword-mismatch-part": [
+      "Expected a query_entities job on one flat keyword model or d3plot family",
+      "Macro pick must match its declared (n/e/p) domain: P1"
+    ],
+    "keyword-mismatch-shell": "Macro pick must match its declared (n/e/p) domain: E1",
+    "keyword-only-shell": [
+      "Expected a query_entities job on one flat keyword model or d3plot family",
+      null
+    ],
+    "keyword-only-solid": [
+      "Expected a query_entities job on one flat keyword model or d3plot family",
+      null
+    ],
+    "keyword-swapped": [
+      "Expected a query_entities job on one flat keyword model or d3plot family",
+      "line 5: genselect requires shell, but macro pick E1 identifies solid"
+    ],
+    "mix-keyword": "All macro picks must use the same keyword model or d3plot family and revision",
+    "mix-pair": "All macro picks must use the same keyword model or d3plot family and revision",
+    "pair-mismatch-node": "Macro pick must match its declared (n/e/p) domain: N1",
+    "pair-mismatch-part": "Macro pick must match its declared (n/e/p) domain: P1",
+    "pair-mismatch-shell": "Macro pick must match its declared (n/e/p) domain: E1",
+    "pair-swapped": [
+      null,
+      "line 5: genselect requires shell, but macro pick E1 identifies solid"
+    ],
+    "reject-extra": "Unknown native macro parameters: P1",
+    "reject-literal": "Macro pick names must be valid and separate from literal parameters",
+    "reject-multiple": "Each macro pick requires exactly one entity; refine the Selector",
+    "reject-stale": "Macro pick model changed",
+    "result-mismatch-node": "Macro pick must match its declared (n/e/p) domain: N1",
+    "result-mismatch-part": "Macro pick must match its declared (n/e/p) domain: P1",
+    "result-mismatch-shell": "Macro pick must match its declared (n/e/p) domain: E1",
+    "result-swapped": [
+      null,
+      "line 5: genselect requires shell, but macro pick E1 identifies solid"
+    ]
+  },
+  "before": {
+    "pin": {
+      "head": "6cbe9745386fc71ff5f40dfc85f983bf87920988",
+      "tree": "97cf5abd26a92cadca35c527a46037452575c9fa",
+      "snapshot": "aced5324aa7f8d0decead298d4051ae912a17180c60c296e2dbcfe1d499621c4",
+      "count": 1497,
+      "name": "cont27-captureD101"
+    },
+    "modules": {
+      "src/ls_prepost_mcp/entity_query.py": "bc97249fa63de2c1bfab783dcf8b9e57fe6f5b0ba5d3a15ad7f8a20bcc0f4579",
+      "src/ls_prepost_mcp/programs.py": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f",
+      "src/ls_prepost_mcp/macro_picks.py": "2e5e962dcc8eb46b1900faf358319edc1f2a334785fbe30862dcdafef9654732",
+      "src/ls_prepost_mcp/result_macro_picks.py": "55c92c004d92faf3c0a9ef735e62d4c6aff5c9984eb2bb09f0194c6490d67bb0",
+      "src/ls_prepost_mcp/native_macros.py": "80b0f5e424bb6e415b35ff34f622c38d981a490384fc5ecc8f004ef649841fe6",
+      "src/ls_prepost_mcp/paired_sets.py": "45dfacf61ceea5d38943fe4aeb2e893d1c2c13d400cb9f2563e2403c3f315e2c",
+      "src/ls_prepost_mcp/domain/model/endpoint_ownership.py": "713302b12c2b3e723143d8124ce4adac6fc5fb054ba5deca558dd31b4acc2b64"
+    },
+    "profiles": {
+      "full": {
+        "wire_sha256": "5a7673dde5a5d80ea43598a8c5a8390d5e1ac85bc77a4fc23011d7cddc745beb",
+        "jobs": {
+          "keyword-only-node": "776e81b22f57483698dfc0c9be4f4789",
+          "keyword-only-part": "d521d697f60643768ade9699ddee9837",
+          "keyword-query-node": "4a281c7bc48a4ae39d902db4fd3aa96c",
+          "keyword-query-part": "a89c54d12acb4db68605eae58d9cc897",
+          "keyword-query-shell": "de7272bd83a94612a2fe67805b7e84e8",
+          "keyword-query-solid": "ac8ca1de5e1d49c09d1251d65a011630",
+          "multiple": "16524baedea14816b7f19099848e585f",
+          "pair-all": "919e443705884806873f2b902804be8f",
+          "pair-only-node": "bec66710f29a4f119b54bf41eb939bf1",
+          "pair-only-part": "d54939ef2cb941d59f6a5ad938eaf114",
+          "pair-only-shell": "412e764cbdd7476e97f6e47f3c20cc1b",
+          "pair-only-solid": "d2fae40f6e25434d9b75b465a61843da",
+          "pair-query-node": "2bbee5c4ee1741d3b2f2b3366c860137",
+          "pair-query-part": "f102e748bd444ed4976d81764d08f3b2",
+          "pair-query-shell": "dd752a5b825642349f07ddc94d05cf10",
+          "pair-query-solid": "056fc07b9ea548b8b8b9ee993e5039c4",
+          "pair-swapped": "ca3822b7c8db4bd5a9773dbb4314c7ca",
+          "result-all": "8c6eddd7c681425aa259c5af5ad4d8bd",
+          "result-only-node": "8a8278ebada8436b841547f38c02687c",
+          "result-only-part": "c666abfaac694e4e9219652abfc90733",
+          "result-only-shell": "b5e62f0af89944c7902a2e4f79813b69",
+          "result-only-solid": "531c54f4467a47f9b86d7bf8219b3add",
+          "result-query-node": "9890e730a71b49d7846cbb56acdde704",
+          "result-query-part": "faf6a41271494790a6c5a61cad6ac2aa",
+          "result-query-shell": "ffe1746a062c44d9b12f53bab3e98c21",
+          "result-query-solid": "1211f6c1fd364c3f821c827c77a1a64e",
+          "result-swapped": "7c2a6aae9e4e4d09ac80600e6007c9fc"
+        },
+        "raw_job_sha256": "d58231934b545149ae923928c5813225e7512ff5c85759fbb49fe28504d7b951"
+      },
+      "compact": {
+        "wire_sha256": "908ad255c5eb763a339fe68a3e7de86a9a11f1f4292d320d56bfbc38041b9f87",
+        "jobs": {
+          "keyword-only-node": "a0fb358552394d9fbeb32361a14af534",
+          "keyword-only-part": "7b28a4a340e9476db7ed8bdee5e162b2",
+          "keyword-query-node": "ad011c036556480c9d2682f721e8f76b",
+          "keyword-query-part": "ec9216078c564e13a63f038cf7673482",
+          "keyword-query-shell": "8a3e1ebcc3ee431ebddf1c87f6fc5308",
+          "keyword-query-solid": "0d36f5ea73124aba840fb35ac83f130d",
+          "multiple": "5b9591898fc4474eaf577e5265d29df8",
+          "pair-all": "3c9b702051714e6d8bcbfa0cc35f2444",
+          "pair-only-node": "d4ee23ef795242fba10fb827c23d4ae8",
+          "pair-only-part": "eee139bcf26843b8950cca386dee0b9a",
+          "pair-only-shell": "de055ac9d5a6492faa5d9a57d89bc0eb",
+          "pair-only-solid": "f74c58ca28824aacb9ebce3ded94625d",
+          "pair-query-node": "39701b01816145f1ab685a5b1aac87f3",
+          "pair-query-part": "45193c8232964f79a866d35197e5d81c",
+          "pair-query-shell": "1fad46a068b042c2a3e7cd454fe8f0d3",
+          "pair-query-solid": "18fafd698d1947ac8db50ad9006bfc27",
+          "pair-swapped": "c381f8a59e894e028177786bc0d6d6c5",
+          "result-all": "7e8d2b5798b446c786139cdd726e837c",
+          "result-only-node": "2c49f09a1cc14cf5bb4eec5e5251a2d1",
+          "result-only-part": "236010cd1a844c899274a09b944db4b7",
+          "result-only-shell": "13e647bd29f640cca4b8d1782341263b",
+          "result-only-solid": "e02a3c400ba54e348e6c48cd9517632b",
+          "result-query-node": "60c58f234d9f47bbaa6e113f442dae6e",
+          "result-query-part": "d5e478ec8011421aa095abcf0fc7d8c0",
+          "result-query-shell": "1407f8ea59694cb3900ac149e2e0f71f",
+          "result-query-solid": "4caf7c5b3e354ffe8d644671036feb9b",
+          "result-swapped": "f58c71eea2934d2aa2227c4f143e6e49"
+        },
+        "raw_job_sha256": "ea6c1456a7a774979ddeaf9f40c2e980262efe2f783daffbc6d82bca26dce527"
+      }
+    },
+    "audited_capture_sha256": "f3d2db378543ef10925b912448ec2a2061504f23ec1d8aeee85c7c31719bd3be"
+  },
+  "after": {
+    "pin": {
+      "head": "5701631a1d66aebdd7980012a422eeebccc0dfe4",
+      "tree": "127f8b404f2dca243f8c6d8d30739f983686532d",
+      "snapshot": "a25ff4b79a09f7eae72dde0ef34a69ba72dcfe354307360d6215ece3af8ada5e",
+      "count": 1504,
+      "name": "cont27-captureD103"
+    },
+    "modules": {
+      "src/ls_prepost_mcp/entity_query.py": "f6a4c3b4fa019bda24b2f4845a9621e00095a5735cdcff152c79c4f58cb93211",
+      "src/ls_prepost_mcp/programs.py": "67b7000515f24d781ca31530fb58d1d74916b0fd200be6430a8c3dde4c30c785",
+      "src/ls_prepost_mcp/macro_picks.py": "ad3ef8e442ef212ac4494272029675054b3cfa190ebda1f124f3e67cf4156435",
+      "src/ls_prepost_mcp/result_macro_picks.py": "55c92c004d92faf3c0a9ef735e62d4c6aff5c9984eb2bb09f0194c6490d67bb0",
+      "src/ls_prepost_mcp/native_macros.py": "80b0f5e424bb6e415b35ff34f622c38d981a490384fc5ecc8f004ef649841fe6",
+      "src/ls_prepost_mcp/paired_sets.py": "45dfacf61ceea5d38943fe4aeb2e893d1c2c13d400cb9f2563e2403c3f315e2c",
+      "src/ls_prepost_mcp/domain/model/endpoint_ownership.py": "713302b12c2b3e723143d8124ce4adac6fc5fb054ba5deca558dd31b4acc2b64"
+    },
+    "profiles": {
+      "full": {
+        "wire_sha256": "9de784a487739766544d27762eebd0f5f0a26b9031cb7b3da7c5671235c14e54",
+        "jobs": {
+          "keyword-all": "675865a7587b4b4595731c56ff0ac3ed",
+          "keyword-only-node": "542d976d72384264b0e3cb9a7cb1bbc0",
+          "keyword-only-part": "3af80b23355f4055b1226ae036afde08",
+          "keyword-only-shell": "cde4c18861314cc9af95e54ed695b526",
+          "keyword-only-solid": "7f4dc9dadbba493da0e557a7db206105",
+          "keyword-query-node": "d1a2332294af42039deae2bc04e0b3dc",
+          "keyword-query-part": "3d09b772dcab48baa761962f2fdd93cf",
+          "keyword-query-shell": "dfdf8ffb2932488c90f79403901516cf",
+          "keyword-query-solid": "e6e39cfce5e04e38b564a9c9c2508e03",
+          "multiple": "ba03e63f6dc14e2983f901b81db76cd0",
+          "pair-all": "4c2241dc2d6a4f70acf2efb047915353",
+          "pair-only-node": "eb2dbd37a77743558e16f26fb2b5092d",
+          "pair-only-part": "ab02a7106e284b3f9595d3b58a9490ac",
+          "pair-only-shell": "f56eee29248f4554b192b933c166504c",
+          "pair-only-solid": "606831c2c6d64cf38af92f835dace75f",
+          "pair-query-node": "e41dc17810f245adb9e531850f0db1d5",
+          "pair-query-part": "228f7def82ea4a5c85545cbdc2b122e3",
+          "pair-query-shell": "d16b7a51b1b34219928623e77f2bedce",
+          "pair-query-solid": "23e130aff21c4a0a9f6b4b53da2ff864",
+          "result-all": "1322b05f6c7d4e10a89ec909ce39ba03",
+          "result-only-node": "29be6b2ec16846cc8acf4ee4889d1034",
+          "result-only-part": "181ef3c925b744eabf1b921a0dd09d8c",
+          "result-only-shell": "c819f4cbb4234594a678b92ff27bfd79",
+          "result-only-solid": "eef89a1dfe0842d7b98b37f167b93a5f",
+          "result-query-node": "71d18511f9d341ec9de7c0ec70fbc54d",
+          "result-query-part": "54a4cdbda8bb47b7bbc15e1bcf455cf5",
+          "result-query-shell": "8c1a6c0f64c74dc2b24b869b1c2f6a74",
+          "result-query-solid": "c44963cb6c264805841864f437acc0c0"
+        },
+        "raw_job_sha256": "9d44c0482bf8285eb32db99694fa7357e6044d26598695f4a5104208cc0b44ff"
+      },
+      "compact": {
+        "wire_sha256": "3b3ca9fa433dda5b95dbcef6c4d059b808816ba27c350107e107049686f51df6",
+        "jobs": {
+          "keyword-all": "e6b7eb32532e440698a891e0f4864a37",
+          "keyword-only-node": "f5115d2259bc49f3937553dddc7e42fc",
+          "keyword-only-part": "a72ae6b6a4e04d4f93a358b4f499dd13",
+          "keyword-only-shell": "57990a092d964dd595ced412860d30eb",
+          "keyword-only-solid": "4ede0b9c777d48239753abdf2712f049",
+          "keyword-query-node": "7420c7fbb96642879e1afe4819d64ef9",
+          "keyword-query-part": "abeb1c1093ad463ca0a557063b52eb83",
+          "keyword-query-shell": "18d6ffe8dbb04baaad651130421bf2a0",
+          "keyword-query-solid": "fb7de2b95b8643ffa35d41a4e9402f67",
+          "multiple": "c5b68503a14a457ebc7adc6d710ee2e1",
+          "pair-all": "494f7c603ab2411fba1f351f5181064b",
+          "pair-only-node": "e06bbf4d44a647eb88c2500361037c40",
+          "pair-only-part": "efcfd6d861654faea6a094c08bb39785",
+          "pair-only-shell": "0728c885cbcb4338b3c60c6ed685a945",
+          "pair-only-solid": "60990764b3ee4242aa15007a51069073",
+          "pair-query-node": "7f62a1a629584a6f9900750e0e047d63",
+          "pair-query-part": "8688619639c44764ac80ed4b1f747ca8",
+          "pair-query-shell": "b12a272cb7c34bd2b4b061697cce79a2",
+          "pair-query-solid": "e5b59573824b4a7db4c86a28e55e1126",
+          "result-all": "81683a377c5547658eada5d38aaefc5a",
+          "result-only-node": "2bed20225bf64203ac1f1fa179a89cba",
+          "result-only-part": "61d775cf97054615aaa54e9fa53a10e7",
+          "result-only-shell": "35e1dbfbd3d7479b8574c0b325b3cfd4",
+          "result-only-solid": "07c1cb535a86459a9f7018706c98bd5e",
+          "result-query-node": "02b59d43de2546bdad100086cfca54ca",
+          "result-query-part": "47f8b3a4c6204afd849e999a61fa9828",
+          "result-query-shell": "28ecf1e6c6474346adb1d4d5505bd8ba",
+          "result-query-solid": "291e312fb9e3498c8b1304743bcf4078"
+        },
+        "raw_job_sha256": "2943b106a83f5b7c91bd66ca8b1b607799f446fcf50d2291b64ec3b1f7844a31"
+      }
+    },
+    "audited_capture_sha256": "6df7ec8e20bdadcf7967e7a27f11c4c72d4895364bd06404b07e829aea16de1c"
+  }
+}

@@ -8,31 +8,38 @@ import os
 import sqlite3
 import subprocess
 from collections import Counter
+from dataclasses import asdict
 from pathlib import Path
 
+from ls_prepost_mcp import knowledge_api, knowledge_commands
+from ls_prepost_mcp.knowledge_index import Document, _api_terms, chunks, terms
+from ls_prepost_mcp.model_recipes import MANIFEST_RELATIVE, PIN_SOURCES
 from tools.evaluate_knowledge import check_artifacts, compare_replays, evaluate, markdown_report
 from tools.native_regression import execution_identity
 
 ROOT = Path(__file__).resolve().parents[1]
+NATIVE_RECIPES = "src/ls_prepost_mcp/native/recipes/"
 SETS = {
     "legacy_20": ("knowledge_queries.json", "historical_tuning"),
     "dev": ("knowledge_dev_queries.json", "historical_tuning"),
     "holdout_24": ("knowledge_holdout_queries.json", "previously_exposed_historical_evaluation"),
     "holdout_b": ("knowledge_holdout_b_queries.json", "independence_unproven_historical_evaluation"),
 }
-PRODUCT_PATHS = [
+# Recipe references include every file used by the registry to compute a pin.
+# Retain the dependency order from the checked-in provider. keyword_docs.py
+# serves both retrieval and model pins and must have only one product identity.
+MODEL_RECIPE_INPUT_PATHS = (
+    MANIFEST_RELATIVE,
+    *("src/ls_prepost_mcp/" + relative for relative in PIN_SOURCES.values()),
+)
+PRODUCT_PATHS = list(dict.fromkeys([
     "src/ls_prepost_mcp/knowledge_index.py", "src/ls_prepost_mcp/knowledge.py",
+    "src/ls_prepost_mcp/knowledge_commands.py", "src/ls_prepost_mcp/knowledge_api.py",
+    "src/ls_prepost_mcp/automation/workflow_plans.py",
     "src/ls_prepost_mcp/knowledge_results.py", "src/ls_prepost_mcp/keyword_documentation.py",
     "src/ls_prepost_mcp/domain/model/keyword_docs.py", "src/ls_prepost_mcp/data/search_glossary.json",
-    "src/ls_prepost_mcp/model_recipes.py", "src/ls_prepost_mcp/data/model_recipes.json",
-    "src/ls_prepost_mcp/automation/recipes.py", "src/ls_prepost_mcp/domain/model/materials.py",
-    "src/ls_prepost_mcp/core/validation.py", "src/ls_prepost_mcp/domain/model/controls.py",
-]
-MODEL_RECIPE_INPUT_PATHS = (
-    "src/ls_prepost_mcp/model_recipes.py", "src/ls_prepost_mcp/data/model_recipes.json",
-    "src/ls_prepost_mcp/automation/recipes.py", "src/ls_prepost_mcp/domain/model/materials.py",
-    "src/ls_prepost_mcp/domain/model/controls.py", "src/ls_prepost_mcp/core/validation.py",
-)
+    *MODEL_RECIPE_INPUT_PATHS,
+]))
 
 
 def sha256(data):
@@ -42,7 +49,7 @@ def sha256(data):
 def check_active_product_sources(evidence, root=ROOT):
     """An active replay becomes stale after product edits, even if old blobs still exist."""
     identities = {item["path"]: item for item in evidence["product_source_identity"]}
-    if set(identities) != set(PRODUCT_PATHS):
+    if len(identities) != len(evidence["product_source_identity"]) or set(identities) != set(PRODUCT_PATHS):
         raise ValueError("Active A10 replay must bind every retrieval product source")
     for relative, identity in identities.items():
         raw = (root / relative).read_bytes()
@@ -58,18 +65,94 @@ def file_identity(relative, revision):
     return dict(path=relative, git_blob=blob, sha256_lf=sha256(data.replace(b"\r\n", b"\n")))
 
 
+def _native_recipe_paths(root):
+    return [p.relative_to(root).as_posix() for p in sorted((root / NATIVE_RECIPES).glob("**/recipe.yaml"))]
+
+
 def index_input_paths(root=ROOT):
     """Explicit repository inputs for the real build capture, including every model pin source."""
     paths = ["src/ls_prepost_mcp/data/commands.tsv", "src/ls_prepost_mcp/native/commands.py",
              "docs/KNOWN_ISSUES.md", "docs/INSTALL.md", "src/ls_prepost_mcp/data/keyword_fieldless_review.json", "uv.lock"]
     paths += list(MODEL_RECIPE_INPUT_PATHS)
-    paths += [path.relative_to(root).as_posix() for folder, pattern in (
-        ("examples/workflows", "*.json"), ("src/ls_prepost_mcp/native/recipes", "**/recipe.yaml"))
-        for path in sorted((root / folder).glob(pattern))]
+    paths += list(knowledge_api.SOURCES)
+    paths += ["src/ls_prepost_mcp/" + name for name in knowledge_commands.IMPORT_SOURCES]
+    paths += [relative for relative, _, _ in knowledge_commands.EXAMPLES]
+    paths += [p.relative_to(root).as_posix() for p in sorted((root / "examples/workflows").glob("*.json"))]
+    paths += _native_recipe_paths(root)
     return paths
 
 
-def index_metadata(path):
+def _check_public_api_examples(db):
+    """Accept exactly the reviewed public call sites, including their search terms."""
+    examples = list(knowledge_api.documents(ROOT, Document))
+    if len(examples) != len(knowledge_api.EXAMPLES):
+        raise ValueError("A reviewed public API source changed or is missing")
+    expected = {}
+    for row in examples:
+        data = asdict(row)
+        key = sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode())
+        expected[key] = (*data.values(), sha256(row.text.encode()), " ".join(_api_terms(row.title + " " + row.text)))
+    observed = db.execute(
+        "SELECT d.*, s.terms FROM documents d LEFT JOIN search_terms s ON s.id=d.id "
+        "WHERE d.category='api' OR d.source_id=?", (knowledge_api.SOURCE_ID,)
+    ).fetchall()
+    if len(expected) != len(examples) or len(observed) != len(expected) or dict(
+            (key, tuple(values)) for key, *values in observed) != expected:
+        raise ValueError("Public API references must match the reviewed repository examples exactly")
+
+
+def _check_import_command(db, root=ROOT):
+    """The published example, its indexed terms and every reviewed call must agree."""
+    locator = "repo://src/ls_prepost_mcp/native/commands.py#import_keyword"
+    row, = (doc for doc in knowledge_commands.documents(root, Document) if doc.locator == locator)
+    for name, start, end, filename, operation, topic in knowledge_commands.IMPORT_CALLS:
+        context = f'{topic} · {operation} ({name}:{start}-{end})\nimport keyword "{filename}"'
+        if context not in row.text:
+            raise ValueError("Reviewed import command source missing or changed: " + name)
+    data = asdict(row)
+    key = sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode())
+    expected = (key, *data.values(), sha256(row.text.encode()), " ".join(terms(row.title + " " + row.text)))
+    observed = db.execute(
+        "SELECT d.*, s.terms FROM documents d LEFT JOIN search_terms s ON s.id=d.id WHERE d.locator=?",
+        (locator,),
+    ).fetchall()
+    if observed != [expected]:
+        raise ValueError("Indexed import command disagrees with reviewed source examples")
+
+
+def _check_active_native_recipes(evidence, root):
+    """Do not attach new YAML identities to old results, even when the counts agree."""
+    inputs = evidence["index"]["build"]["input_source_identity"]
+    captured = [row for row in inputs
+                if row["path"].startswith(NATIVE_RECIPES) and row["path"].endswith("/recipe.yaml")]
+    sources = _native_recipe_paths(root)
+    if len(captured) != len(sources) or {row["path"] for row in captured} != set(sources):
+        raise ValueError("Active A10 replay must bind every native recipe exactly once")
+    for row in captured:
+        raw = (root / row["path"]).read_bytes()
+        if sha256(raw.replace(b"\r\n", b"\n")) != row["sha256_lf"]:
+            raise ValueError("Active A10 replay is stale after native recipe change: " + row["path"])
+
+
+def _check_native_recipe_documents(db, root=ROOT):
+    """Compare every YAML chunk and its indexed terms with this checkout before publication."""
+    expected = {}
+    for source in _native_recipe_paths(root):
+        for row in chunks(root / source, source_id=source, category="recipe", license="MIT",
+                          visibility="public", locator="repo://" + source):
+            data = asdict(row)
+            key = sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode())
+            expected[key] = (*data.values(), sha256(row.text.encode()), " ".join(terms(row.title + " " + row.text)))
+    observed = db.execute(
+        "SELECT d.*, s.terms FROM documents d LEFT JOIN search_terms s ON s.id=d.id "
+        "WHERE d.category='recipe' AND (d.source_id GLOB ? OR d.locator GLOB ?)",
+        (NATIVE_RECIPES + "*", "repo://" + NATIVE_RECIPES + "*"),
+    ).fetchall()
+    if len(observed) != len(expected) or {key: tuple(values) for key, *values in observed} != expected:
+        raise ValueError("Indexed native recipe documents or terms disagree with the checkout")
+
+
+def index_metadata(path, *, require_imports=False, require_native_recipes=False):
     """Read one SQLite snapshot; publish no text, private references or absolute paths."""
     lookup = {}
     with sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True) as db:
@@ -80,8 +163,11 @@ def index_metadata(path):
         if db.execute("SELECT count(*) FROM documents WHERE license NOT IN ('MIT','Apache-2.0')").fetchone()[0]:
             raise ValueError("Index contains a source outside the permitted public reference licenses")
         categories = dict(db.execute("SELECT category,count(*) FROM documents GROUP BY category"))
-        if categories.get("api", 0):
-            raise ValueError("Register and review a real public API source before changing this evidence scope")
+        _check_public_api_examples(db)
+        if require_imports:
+            _check_import_command(db)
+        if require_native_recipes:
+            _check_native_recipe_documents(db)
         text_rows, source_rows = [], []
         for ident, source, category, locator, title, version, license_, digest in db.execute(
             "SELECT id,source_id,category,locator,title,version,license,sha256 FROM documents ORDER BY source_id,locator,id"
@@ -113,6 +199,9 @@ def suite_markdown(evidence):
         api = [row for row in run["results"] if row["category"] == "api"]
         lines.append(f"| {key} | {record['role']} | {old['hits_at_3']}/{old['queries']} | "
                      f"{run['hits_at_3']}/{run['queries']} | {sum(row['hit_at_3'] for row in api)}/{len(api)} | 登记修订/索引有效 |")
+    if count := evidence["index"]["categories"].get("api", 0):
+        lines += ["", f"公开 API 索引含 {count} 条项目源码中的调用实例（source_example）。"
+                  "行号和版本哈希指向项目文件，不能据此断言厂商文档内容或本机版本可用性。"]
     lines += ["", "## 评分变化", "",
               "| 题集/题号 | 历史命中→当前命中 | 首个正确名次变化 | 稳定引用比较 | 有效性 |",
               "|---|---|---|---|---|"]
@@ -133,6 +222,7 @@ def validate_suite(evidence, markdown, tables, root=ROOT):
     if set(evidence["sets"]) != set(SETS) or evidence["include_private"] or evidence["native_executed"]:
         raise ValueError("Unexpected evidence scope")
     check_active_product_sources(evidence, root)
+    _check_active_native_recipes(evidence, root)
     for key, (name, role) in SETS.items():
         record = evidence["sets"][key]
         raw = (root / "tests/data" / name).read_bytes()
@@ -156,7 +246,7 @@ def refresh(index, build_report, destination):
         raise ValueError("Use a fresh output directory; never overwrite historical evidence")
     revision = identity["actual_git_head"]
     build = json.loads(build_report.read_text(encoding="utf8"))
-    index_info, lookup = index_metadata(index)
+    index_info, lookup = index_metadata(index, require_imports=True, require_native_recipes=True)
     if (index_info["sha256"] != build["index_sha256"] or build["working_tree_dirty"]
             or index_info["source_and_text_manifest_sha256"] != build["document_text_manifest_sha256"]):
         raise ValueError("Index bytes/build identity mismatch")
@@ -172,7 +262,8 @@ def refresh(index, build_report, destination):
             "tools/evaluate_knowledge.py", "tools/refresh_knowledge_evidence.py")],
         test_source_identity=[file_identity(path, revision) for path in (
             "tests/test_knowledge_evaluation_artifacts.py", "tests/test_knowledge_regular_word_families.py",
-            "tests/test_a10_current_replay_evidence.py")],
+            "tests/test_a10_current_replay_evidence.py", "tests/test_knowledge_api_examples.py",
+            "tests/test_knowledge_engineering_terms.py", "tests/test_knowledge_import_commands.py")],
         index=index_info, historical_source=dict(path=history_path, revision=history["actual_git_revision"]),
         sets={})
     build_revision = build["actual_git_revision"]

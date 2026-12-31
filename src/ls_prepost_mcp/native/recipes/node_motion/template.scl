@@ -1,0 +1,50 @@
+/*LS-SCRIPT*/
+define:
+void main(void){
+  Int n,ns,lo,hi,s,i,ok=1;
+  Float *times=NULL,*x=NULL,*y=NULL,*z=NULL;
+  Float px,py,pz,dx,dy,dz,mag;
+  FILE *fp;
+  n=SCLGetDataCenterInt("num_nodes");
+  ns=SCLGetDataCenterInt("num_states");
+  lo={{start_state}};hi={{end_state}};
+  if(n<1 || n>1000000 || ns<2 || ns>1000000)return;
+  if(lo<1 || hi<=lo || hi>ns)return;
+  i=SCLGetInternalID({{node_id}},NODE);
+  if(i<0 || i>=n)return;
+  if(SCLGetUserId(i,NODE)!={{node_id}})return;
+  times=malloc(ns*sizeof(Float));
+  if(SCLGetDataCenterFloatArray("state_times",0,0,&times)!=ns){free(times);return;}
+  for(s=lo;s<=hi;s=s+1){
+    if(!(times[s-1]>-1e30 && times[s-1]<1e30))ok=0;
+    if(s>lo)if(times[s-1]<times[s-2])ok=0;
+  }
+  if(!ok){free(times);return;}
+  x=malloc(n*sizeof(Float));y=malloc(n*sizeof(Float));z=malloc(n*sizeof(Float));
+  for(s=lo;s<=hi;s=s+hi-lo){
+    if(SCLSwitchStateTo(s)!=1){ok=0;break;}
+    if(SCLGetDataCenterInt("num_nodes")!=n){ok=0;break;}
+    if(SCLGetUserId(i,NODE)!={{node_id}}){ok=0;break;}
+    if(SCLGetDataCenterFloatArray("state_node_x",NODE,0,&x)!=n){ok=0;break;}
+    if(SCLGetDataCenterFloatArray("state_node_y",NODE,0,&y)!=n){ok=0;break;}
+    if(SCLGetDataCenterFloatArray("state_node_z",NODE,0,&z)!=n){ok=0;break;}
+    if(s==lo){px=x[i];py=y[i];pz=z[i];}
+    if(s==hi){
+      dx=x[i]-px;dy=y[i]-py;dz=z[i]-pz;
+      mag=sqrt(dx*dx+dy*dy+dz*dz);
+      if(!(mag>=0 && mag<1e30))ok=0;
+    }
+    if(!ok)break;
+  }
+  if(ok){
+    fp=fopen("node_motion.csv","w");
+    if(fp!=NULL){
+      fprintf(fp,"node_id,start_state,end_state,start_time,end_time,dx,dy,dz,magnitude\n");
+      fprintf(fp,"%d,%d,%d,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g\n",
+              {{node_id}},lo,hi,times[lo-1],times[hi-1],dx,dy,dz,mag);
+      fclose(fp);
+    }
+  }
+  free(times);free(x);free(y);free(z);
+}
+main();

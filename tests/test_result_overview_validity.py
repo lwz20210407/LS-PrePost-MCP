@@ -152,7 +152,15 @@ def test_public_overview_preserves_inventory_and_source(tmp_path, corpus_id, sta
     listing = sorted(p.name for p in source.parent.iterdir())
     result = JobResult.model_validate(Service(Settings(tmp_path / "jobs", allowed_roots=(root,)))
                                      .result_info(str(source)))
-    assert result.status == "succeeded", result.error
+    if corpus_id == "result.ansys__example-data.result_files.d3plot_projectile":
+        assert result.status == "partial" and result.error is None
+        assert result.data["part_id_scope"] == "unconfirmed_title_ids"
+        assert result.data["part_title_mapping"] == "unconfirmed"
+        assert result.data["parts"] == [{"id": 1, "title": None}, {"id": 2, "title": None}]
+        assert any("part_ids is absent" in warning for warning in result.warnings)
+    else:
+        assert result.status == "succeeded", result.error
+        assert result.data["part_id_scope"] == "stored_user_ids"
     assert result.data["states"] == states and len(result.data["parts"]) == parts
     assert result.data["part_title_mapping"] in ("stored_user_ids", "internal_ordinal", "absent", "unconfirmed")
     for path, sha in before.items():

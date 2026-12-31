@@ -1,0 +1,63 @@
+/*LS-SCRIPT*/
+define:
+void main(void){
+  Int n,i,j,k,l,ok=1;
+  Float *x=NULL,*y=NULL,*z=NULL;
+  Float ux,uy,uz,vx,vy,vz,la,lb;
+  Float nx,ny,nz,mag,wx,wy,wz,lc,det,vol;
+  FILE *fp;
+  n=SCLGetDataCenterInt("num_nodes");
+  if(n<4 || n>1000000)return;
+  i=SCLGetInternalID({{a_id}},NODE);
+  if(i<0 || i>=n)return;
+  if(SCLGetUserId(i,NODE)!={{a_id}})return;
+  j=SCLGetInternalID({{b_id}},NODE);
+  if(j<0 || j>=n)return;
+  if(SCLGetUserId(j,NODE)!={{b_id}})return;
+  k=SCLGetInternalID({{c_id}},NODE);
+  if(k<0 || k>=n)return;
+  if(SCLGetUserId(k,NODE)!={{c_id}})return;
+  l=SCLGetInternalID({{d_id}},NODE);
+  if(l<0 || l>=n)return;
+  if(SCLGetUserId(l,NODE)!={{d_id}})return;
+  if(i==j || i==k || i==l || j==k || j==l || k==l)return;
+  x=malloc(n*sizeof(Float));y=malloc(n*sizeof(Float));z=malloc(n*sizeof(Float));
+  if(SCLGetDataCenterFloatArray("node_x",NODE,0,&x)!=n)ok=0;
+  if(SCLGetDataCenterFloatArray("node_y",NODE,0,&y)!=n)ok=0;
+  if(SCLGetDataCenterFloatArray("node_z",NODE,0,&z)!=n)ok=0;
+  if(ok){
+    ux=x[j]-x[i];uy=y[j]-y[i];uz=z[j]-z[i];
+    vx=x[k]-x[i];vy=y[k]-y[i];vz=z[k]-z[i];
+    la=sqrt(ux*ux+uy*uy+uz*uz);
+    lb=sqrt(vx*vx+vy*vy+vz*vz);
+    if(!(la>0 && la<1e30 && lb>0 && lb<1e30))ok=0;
+  }
+  if(ok){
+    ux=ux/la;uy=uy/la;uz=uz/la;
+    vx=vx/lb;vy=vy/lb;vz=vz/lb;
+    nx=uy*vz-uz*vy;ny=uz*vx-ux*vz;nz=ux*vy-uy*vx;
+    mag=sqrt(nx*nx+ny*ny+nz*nz);
+    if(!(mag>1e-6 && mag<1.001))ok=0;
+  }
+  if(ok){
+    wx=x[l]-x[i];wy=y[l]-y[i];wz=z[l]-z[i];
+    lc=sqrt(wx*wx+wy*wy+wz*wz);
+    if(!(lc>0 && lc<1e30))ok=0;
+  }
+  if(ok){
+    det=nx*(wx/lc)+ny*(wy/lc)+nz*(wz/lc);
+    vol=det*la*lb*lc/6.0;
+    if(!(det>1e-6 || det<-1e-6))ok=0;
+    if(!(vol>-1e30 && vol<1e30 && vol!=0))ok=0;
+  }
+  if(ok){
+    fp=fopen("tetra_signed_volume.csv","w");
+    if(fp!=NULL){
+      fprintf(fp,"a_id,b_id,c_id,d_id,signed_volume\n");
+      fprintf(fp,"%d,%d,%d,%d,%.10g\n",{{a_id}},{{b_id}},{{c_id}},{{d_id}},vol);
+      fclose(fp);
+    }
+  }
+  free(x);free(y);free(z);
+}
+main();

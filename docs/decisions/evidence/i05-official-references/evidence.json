@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "scope": "I05 / A10 functional integration only; no independent retrieval evaluation or native run",
+  "source_commit": "88b8351e372633ad33e4ac3a8464c06e8f127f2a",
+  "input_file_count": 284,
+  "input_file_set_sha256": "5a80053f47d278af5c6ea0fb2d169430a6a52de150fdb35594afd8861eb282ab",
+  "providers": {
+    "ansys-dyna-core": "0.12.1",
+    "pypdf": "6.21.4",
+    "lxml": "6.1.1"
+  },
+  "external_sources": [
+    {
+      "id": "lstc-scripting-r11",
+      "category": "api",
+      "version": "Rev.11 (2024-05-14)",
+      "url": "https://web.archive.org/web/20260304012532id_/https://ftp.lstc.com/anonymous/outgoing/lsprepost/SCLexamples/lsppscripting.pdf",
+      "source_sha256": "fe74dbea307740f33f13e6d1cf984077d4b8d5d3cdce1b685d93b27496504e4a",
+      "size": 1873775,
+      "original_url": "https://ftp.lstc.com/anonymous/outgoing/lsprepost/SCLexamples/lsppscripting.pdf",
+      "pages": 193
+    },
+    {
+      "id": "ansys-lspp-v271-2-1",
+      "category": "user_guide",
+      "version": "2027 R1 (v271)",
+      "url": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v271/en/lsdyna_prepost/lspp_ug_ui_layout.html",
+      "source_sha256": "d5f79766c5d4a9c3c2a1d726280259904e5589d33ed594e1f6354d0d4df242b2",
+      "size": 12977,
+      "section": "2.1"
+    },
+    {
+      "id": "ansys-lspp-v271-2-2",
+      "category": "user_guide",
+      "version": "2027 R1 (v271)",
+      "url": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v271/en/lsdyna_prepost/lspp_ug_ui_toolbar_mgr.html",
+      "source_sha256": "cd61d836fd2e4de27d6380211970bd73b0b4e2cd4879cbca008239bb579668ab",
+      "size": 11359,
+      "section": "2.2"
+    },
+    {
+      "id": "ansys-lspp-v271-3-1",
+      "category": "user_guide",
+      "version": "2027 R1 (v271)",
+      "url": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v271/en/lsdyna_prepost/lspp_ug_pd-file.html",
+      "source_sha256": "632a9d7a2b2368533e75f848e2a3df61af0a295c091f0d0fb7ffdc5002ee00ab",
+      "size": 26658,
+      "section": "3.1"
+    },
+    {
+      "id": "ansys-lspp-v271-10-1",
+      "category": "user_guide",
+      "version": "2027 R1 (v271)",
+      "url": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v271/en/lsdyna_prepost/lspp_ug_cmd_index_command.html",
+      "source_sha256": "35d255a49b3ad6b63ac52a0074904f8e7ed865fa69184973a4613250c7b3a69a",
+      "size": 12977,
+      "section": "10.1"
+    },
+    {
+      "id": "ansys-lspp-v271-10-2",
+      "category": "user_guide",
+      "version": "2027 R1 (v271)",
+      "url": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v271/en/lsdyna_prepost/lspp_ug_cmd_index_cmd_file.html",
+      "source_sha256": "2daf19b86d34d596635de91772ee33216157cd79b178e6a45298c984a6a447b0",
+      "size": 11662,
+      "section": "10.2"
+    },
+    {
+      "id": "ansys-lspp-v271-10-3",
+      "category": "user_guide",
+      "version": "2027 R1 (v271)",
+      "url": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v271/en/lsdyna_prepost/lspp_ug_cmd_index_cmd_line.html",
+      "source_sha256": "e8dac8b5c6c56405cb16b33ea385c3badaab09025712808bd49c94f017792927",
+      "size": 15769,
+      "section": "10.3"
+    },
+    {
+      "id": "ansys-lspp-v271-10-4",
+      "category": "command",
+      "version": "2027 R1 (v271)",
+      "url": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v271/en/lsdyna_prepost/lspp_ug_cmd_index_basic_cmd.html",
+      "source_sha256": "74405a1b8ad3d4146a4c6d47c77977ee63aa5975209612e65a430742448c0da1",
+      "size": 134042,
+      "section": "10.4"
+    }
+  ],
+  "counts": {
+    "documents": 68548,
+    "keyword_fields": 66900,
+    "keyword_catalog": 3171,
+    "keywords_without_fields": 38,
+    "checked_private_chunks": 219,
+    "by_category_and_visibility": {
+      "api:private": 193,
+      "command:private": 16,
+      "command:public": 1250,
+      "keyword:public": 66938,
+      "known_issue:public": 81,
+      "recipe:public": 56,
+      "user_guide:private": 10,
+      "user_guide:public": 4
+    }
+  },
+  "smoke": {
+    "profiles": [
+      "full",
+      "compact"
+    ],
+    "calls_per_profile": 37,
+    "plan_sha256": "d1da228e1e580ac51de1e5273ee17a972ffe112692d99ab052a659ebec40fa1f",
+    "profile_results_identical": true,
+    "default_hidden_per_profile": 16,
+    "empty_with_diagnostics_per_profile": 1,
+    "target_source_in_top_three_per_profile": 20,
+    "target_source_first_per_profile": 17,
+    "operations": [
+      "search_docs",
+      "keyword_fields",
+      "command_help"
+    ],
+    "by_category": {
+      "api": 10,
+      "user_guide": 5,
+      "command": 2,
+      "keyword": 1,
+      "recipe": 1,
+      "known_issue": 1
+    }
+  }
+}

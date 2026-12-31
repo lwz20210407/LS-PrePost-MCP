@@ -1,0 +1,625 @@
+{
+  "task": "P06",
+  "source": {
+    "worktree_head": "99be7d8c3f0c8c6f92f9a45b98e92de5b81505f9",
+    "working_tree_dirty": true,
+    "git_tree": "f6fb5f20428affdc3785ed9e63e8811b7733d504",
+    "lf_sha256": {
+      "examples/workflows/contact_readback.py": "fe4fa0773a551fb94cffee12084f9cec8b1215a54ff209bc2d7189ae0de78bc8",
+      "examples/workflows/fixture_roundtrip.py": "7d293f952a785f8b66fb8588e276bea79d1340c8e251c12f7f833dc20fb05bf6",
+      "src/ls_prepost_mcp/domain/model/contact.py": "964e2452b4749d9e775ce0a283b0be29b55428f72bbcfcbf1aa2c5479c3f9094",
+      "src/ls_prepost_mcp/domain/model/contact_report.py": "ebef8fafe6ffd656534de923d1fa7a471cf810c2203848266a31c2d11f59ee56",
+      "src/ls_prepost_mcp/engine/batch.py": "b047ed4db3e2f6c7a01c2565cfe0118639e16a7bac061d18a48a0b2d8ec47791",
+      "src/ls_prepost_mcp/model_target_tools.py": "4309acf9fbf0d99128d945cc0eda9bb582a13f1dfdb61bb61e02ef57bb9cbc0f"
+    }
+  },
+  "units": "mm",
+  "host_tolerance": 0.0001,
+  "vector_tolerance": 1.1e-05,
+  "cases": "Owned L3 impact fixture with automatic surface and node contacts. No solver run",
+  "checks": {
+    "surface": "inipene check contact 2 1 3 3 0 0 1 1 2 0 1 19 0 1.025 0 -1 0 0 0 0 1",
+    "nodes": "inipene check contact 1 1 4 3 0 0 1 1 2 0 1 17 0 1.025 0 -1 0 0 0 0 1"
+  },
+  "panels": [
+    {
+      "label": "surface-overlap",
+      "count": 10,
+      "pid_matched": true,
+      "exit": 0,
+      "log_sha256": "940fc924060191a86f313a03bab137378676c5abd470ae01c8437d37e150d58a",
+      "panel_sha256": "91af4018f844f7eb33120833f3670c3182155d74196c83f7b14cb1508e58310a",
+      "source_sha256": "7a8c1ec46cbb2ce2ec08ab51e5d8c2a8d6898e070eee7f7a3a21bc4767195d7a",
+      "preferences_unchanged": true
+    },
+    {
+      "label": "surface-gap",
+      "count": 0,
+      "pid_matched": true,
+      "exit": 0,
+      "log_sha256": "761bdb5c5365bb9ca193b9b5fb8902b92acae8216bcb5ccf4e543dfc5375e616",
+      "panel_sha256": "10a6479c1e6e4da23787a8100e8800c4a41262aeabd28a6cf17a8b3e9a1b2d77",
+      "source_sha256": "ce8f484e61b068c9565401825729cea0df98eb829a67a39d911efb97176bd2a3",
+      "preferences_unchanged": true
+    },
+    {
+      "label": "nodes-gap",
+      "count": 0,
+      "pid_matched": true,
+      "exit": 0,
+      "log_sha256": "2535434128214f402c3043ddd451ef935b8b680cf37e7d455bf889aa96cfb286",
+      "panel_sha256": "5aeb277673f8b0b16f79519013a04c796c1d3740c5e9b89f8b2a7f55a7ffa5a8",
+      "source_sha256": "fd3ba8780f0c8d5fb5c864228bbd74f4fec6c26b3b561b254d4a2eed696f88a0",
+      "preferences_unchanged": true
+    }
+  ],
+  "gui_probe_rejections": [
+    {
+      "case": 5,
+      "status": "rejected",
+      "reason": "Done timed out after Write",
+      "report_sha256": "be488240a73f8c1d74946024f8b16f3421fde1b0808d01c35ee377349629d7f6",
+      "log_sha256": "e090aa1ca00b97801c30cdee0dd3b7bdaf6c724af1d5ac2477663d04f438c7be"
+    },
+    {
+      "case": 7,
+      "status": "rejected",
+      "reason": "original panel still present after posted Done",
+      "report_sha256": "9a29508ed7df459bbb559d86ea5927b4b0428af639e8a8ab0c75bdfa284a85e5",
+      "log_sha256": "6384e63658bdff6d224ce9e82120ffeae2a50b1de2835a6f6446c93206d0574a"
+    },
+    {
+      "case": 9,
+      "status": "rejected",
+      "reason": "process ended without recorded exit",
+      "report_sha256": "be488240a73f8c1d74946024f8b16f3421fde1b0808d01c35ee377349629d7f6",
+      "log_sha256": "a5a6c1c04d06f0aaeae6fa3c8c5301460a98110b9e12943cc99ed54cecee6e57"
+    }
+  ],
+  "absolute_dump_batch_probe": {
+    "status": "failed",
+    "timed_out": true,
+    "returncode": 0,
+    "result_sha256": "144ceae05bddf7212dca9752e77b801d94c9615d899218925681df13393d2359"
+  },
+  "runs": [
+    {
+      "profile": "full",
+      "file_version": "4.13.0.1",
+      "cases": {
+        "surface-gap": {
+          "input_sha256": "ce8f484e61b068c9565401825729cea0df98eb829a67a39d911efb97176bd2a3",
+          "create_job": "5908aef116734ffcbd8ee5cf1250a30a",
+          "transform_job": null,
+          "host_a_to_b_mm": {},
+          "native": {
+            "native_count": 0,
+            "max_depth_mm": 0.0,
+            "vectors_mm": {},
+            "matched_a_to_b": [],
+            "additional_plate_nodes": [],
+            "exact_node_set_agreement": true,
+            "file_version": "4.13.0.1",
+            "cfile_sha256": "8ffd6f2a28cd03bc410c925bb9fea67d1c74f0ead7ea8d63be5887235effff78",
+            "log_sha256": "f86e5008faf4ff473f50c7aee6ea9cb4bd949c4e3eb2b8ccf3bf2b1c0a06e4a6",
+            "report_sha256": null
+          },
+          "pid_matched": true,
+          "process_sha256": "ed6700afdd83d464289e78c06329da0f1679d74682c3da35d03c73bafd000735",
+          "exit": 0,
+          "graphics": false,
+          "timed_out": false,
+          "engine_status": "unverified",
+          "config_modified": false
+        },
+        "surface-overlap": {
+          "input_sha256": "7a8c1ec46cbb2ce2ec08ab51e5d8c2a8d6898e070eee7f7a3a21bc4767195d7a",
+          "create_job": "5908aef116734ffcbd8ee5cf1250a30a",
+          "transform_job": "081382b01ead4315871f63ab34d183a4",
+          "host_a_to_b_mm": {
+            "109": 0.3999999999999999,
+            "108": 0.3999999999999999,
+            "107": 0.3999999999999999,
+            "106": 0.3999999999999999,
+            "105": 0.3999999999999999,
+            "104": 0.3999999999999999,
+            "103": 0.3999999999999999,
+            "102": 0.3999999999999999,
+            "101": 0.3999999999999999
+          },
+          "native": {
+            "native_count": 10,
+            "max_depth_mm": 0.399997,
+            "vectors_mm": {
+              "38": [
+                0.0,
+                0.0,
+                0.399994
+              ],
+              "101": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "102": [
+                0.0,
+                -0.0,
+                -0.399996
+              ],
+              "103": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "104": [
+                -0.0,
+                0.0,
+                -0.399996
+              ],
+              "105": [
+                0.0,
+                0.0,
+                -0.399997
+              ],
+              "106": [
+                0.0,
+                0.0,
+                -0.399996
+              ],
+              "107": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "108": [
+                0.0,
+                -0.0,
+                -0.399996
+              ],
+              "109": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ]
+            },
+            "matched_a_to_b": [
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109
+            ],
+            "additional_plate_nodes": [
+              38
+            ],
+            "exact_node_set_agreement": false,
+            "file_version": "4.13.0.1",
+            "cfile_sha256": "dd05e5a0bebd8496c18f524c1629a0a2666e76ed0bbee7c6aa408384c975a58f",
+            "log_sha256": "3e2773072c41d2e4d7dc610cc97bb03f33ac900ed24912bf9b5631ce3d1c7bbd",
+            "report_sha256": "be488240a73f8c1d74946024f8b16f3421fde1b0808d01c35ee377349629d7f6"
+          },
+          "pid_matched": true,
+          "process_sha256": "ab652b31312f30b6ea2a0d9f361f8ae8d396dee7bb9d318d0f2c8dd4752f1246",
+          "exit": 0,
+          "graphics": false,
+          "timed_out": false,
+          "engine_status": "unverified",
+          "config_modified": false
+        },
+        "nodes-gap": {
+          "input_sha256": "fd3ba8780f0c8d5fb5c864228bbd74f4fec6c26b3b561b254d4a2eed696f88a0",
+          "create_job": "a322e9c21ca44c379fee61ef6cde38eb",
+          "transform_job": null,
+          "host_a_to_b_mm": {},
+          "native": {
+            "native_count": 0,
+            "max_depth_mm": 0.0,
+            "vectors_mm": {},
+            "matched_a_to_b": [],
+            "additional_plate_nodes": [],
+            "exact_node_set_agreement": true,
+            "file_version": "4.13.0.1",
+            "cfile_sha256": "9238b0232cb2e0340aa1a2050571e00345bf8502610444774934079448b40b9f",
+            "log_sha256": "b6b0ece1e6f971fb951de41a1e08fd10a9ad6bf20dcfeaae1643e4718ef030f1",
+            "report_sha256": null
+          },
+          "pid_matched": true,
+          "process_sha256": "91ee6981595bd5bd5bab3930372d7c81d43e5fc5e039bce0a3620307b4c6290f",
+          "exit": 0,
+          "graphics": false,
+          "timed_out": false,
+          "engine_status": "unverified",
+          "config_modified": false
+        },
+        "nodes-overlap": {
+          "input_sha256": "4716be811d202416b7f9bc518d58d1fec275bdcc15200f6acf99c9e825ae045b",
+          "create_job": "a322e9c21ca44c379fee61ef6cde38eb",
+          "transform_job": "3858cae6e96f4822b4e70dff327cfa82",
+          "host_a_to_b_mm": {
+            "109": 0.3999999999999999,
+            "108": 0.3999999999999999,
+            "107": 0.3999999999999999,
+            "106": 0.3999999999999999,
+            "105": 0.3999999999999999,
+            "104": 0.3999999999999999,
+            "103": 0.3999999999999999,
+            "102": 0.3999999999999999,
+            "101": 0.3999999999999999
+          },
+          "native": {
+            "native_count": 9,
+            "max_depth_mm": 0.399997,
+            "vectors_mm": {
+              "101": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "102": [
+                0.0,
+                -0.0,
+                -0.399996
+              ],
+              "103": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "104": [
+                -0.0,
+                0.0,
+                -0.399996
+              ],
+              "105": [
+                0.0,
+                0.0,
+                -0.399997
+              ],
+              "106": [
+                0.0,
+                0.0,
+                -0.399996
+              ],
+              "107": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "108": [
+                0.0,
+                -0.0,
+                -0.399996
+              ],
+              "109": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ]
+            },
+            "matched_a_to_b": [
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109
+            ],
+            "additional_plate_nodes": [],
+            "exact_node_set_agreement": true,
+            "file_version": "4.13.0.1",
+            "cfile_sha256": "cd353c93fdfb031139c0bb585e2d858f9b64932011ab854c92977a3fcdf25689",
+            "log_sha256": "dd983fde0c5745409a8db6bec7aac594138c7ca24b52e5adbbd195b41bec63b3",
+            "report_sha256": "9a29508ed7df459bbb559d86ea5927b4b0428af639e8a8ab0c75bdfa284a85e5"
+          },
+          "pid_matched": true,
+          "process_sha256": "9b4ffc28618fd432edb07c9fcd054f8ff29b5a1d5792de6f338df2d68e1f1b8c",
+          "exit": 0,
+          "graphics": false,
+          "timed_out": false,
+          "engine_status": "unverified",
+          "config_modified": false
+        }
+      },
+      "host_jobs": {
+        "5908aef116734ffcbd8ee5cf1250a30a": {
+          "action": "create_entities",
+          "manifest_sha256": "57efd44f4f54b67a3379a08d9be8334eaedbce8df3a59521a2895aa3b12dbd22",
+          "edited_sha256": "ce8f484e61b068c9565401825729cea0df98eb829a67a39d911efb97176bd2a3"
+        },
+        "081382b01ead4315871f63ab34d183a4": {
+          "action": "mesh_ops",
+          "manifest_sha256": "bf9ebccb157b2d3a54548ecb62c618b625434beffd1061cf072a3f1577a6eff5",
+          "edited_sha256": "7a8c1ec46cbb2ce2ec08ab51e5d8c2a8d6898e070eee7f7a3a21bc4767195d7a"
+        },
+        "a322e9c21ca44c379fee61ef6cde38eb": {
+          "action": "create_entities",
+          "manifest_sha256": "dd50d72ab5373f0915c10f747b9b58eb46e826df5ca20c49ff72f7d65dd1c5b7",
+          "edited_sha256": "fd3ba8780f0c8d5fb5c864228bbd74f4fec6c26b3b561b254d4a2eed696f88a0"
+        },
+        "3858cae6e96f4822b4e70dff327cfa82": {
+          "action": "mesh_ops",
+          "manifest_sha256": "04c2a8bd11ade80d060d42da814297a3b989a1856c38c726afe6b2214f6d0c0e",
+          "edited_sha256": "4716be811d202416b7f9bc518d58d1fec275bdcc15200f6acf99c9e825ae045b"
+        }
+      },
+      "executable_sha256_post_run": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "report_sha256": "b3f397f16cb1b44b31c50a96b7b3fb34be140929f76537a7b66222b1d2305265"
+    },
+    {
+      "profile": "compact",
+      "file_version": "4.14.0.1",
+      "cases": {
+        "surface-gap": {
+          "input_sha256": "ce8f484e61b068c9565401825729cea0df98eb829a67a39d911efb97176bd2a3",
+          "create_job": "812688c454e84e8a8beea3bbe1ac0760",
+          "transform_job": null,
+          "host_a_to_b_mm": {},
+          "native": {
+            "native_count": 0,
+            "max_depth_mm": 0.0,
+            "vectors_mm": {},
+            "matched_a_to_b": [],
+            "additional_plate_nodes": [],
+            "exact_node_set_agreement": true,
+            "file_version": "4.14.0.1",
+            "cfile_sha256": "e67be86a52fe503def6e36109afac68add30d295d3531aff84d25010ea63d013",
+            "log_sha256": "c606d146b3697f8516dcf112fd9225453a3364b6536a972240bfde811fce00a4",
+            "report_sha256": null
+          },
+          "pid_matched": true,
+          "process_sha256": "712d3d98093da822978a0edd557b80e3993e6e62e314eaae64e37e804d636723",
+          "exit": 0,
+          "graphics": false,
+          "timed_out": false,
+          "engine_status": "unverified",
+          "config_modified": false
+        },
+        "surface-overlap": {
+          "input_sha256": "7a8c1ec46cbb2ce2ec08ab51e5d8c2a8d6898e070eee7f7a3a21bc4767195d7a",
+          "create_job": "812688c454e84e8a8beea3bbe1ac0760",
+          "transform_job": "cbd3951911f440979687e583b2e5d256",
+          "host_a_to_b_mm": {
+            "109": 0.3999999999999999,
+            "108": 0.3999999999999999,
+            "107": 0.3999999999999999,
+            "106": 0.3999999999999999,
+            "105": 0.3999999999999999,
+            "104": 0.3999999999999999,
+            "103": 0.3999999999999999,
+            "102": 0.3999999999999999,
+            "101": 0.3999999999999999
+          },
+          "native": {
+            "native_count": 10,
+            "max_depth_mm": 0.399997,
+            "vectors_mm": {
+              "38": [
+                0.0,
+                0.0,
+                0.399994
+              ],
+              "101": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "102": [
+                0.0,
+                -0.0,
+                -0.399996
+              ],
+              "103": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "104": [
+                -0.0,
+                0.0,
+                -0.399996
+              ],
+              "105": [
+                0.0,
+                0.0,
+                -0.399997
+              ],
+              "106": [
+                0.0,
+                0.0,
+                -0.399996
+              ],
+              "107": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "108": [
+                0.0,
+                -0.0,
+                -0.399996
+              ],
+              "109": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ]
+            },
+            "matched_a_to_b": [
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109
+            ],
+            "additional_plate_nodes": [
+              38
+            ],
+            "exact_node_set_agreement": false,
+            "file_version": "4.14.0.1",
+            "cfile_sha256": "8dd030111035f140a82018158337a60142d03985b6ff5c0173d8a1f0890259d6",
+            "log_sha256": "6c546a87010be083a117a8976dbedbdc5614a95e3b28637f5b9e28229eab8096",
+            "report_sha256": "be488240a73f8c1d74946024f8b16f3421fde1b0808d01c35ee377349629d7f6"
+          },
+          "pid_matched": true,
+          "process_sha256": "03ae4907a6e760545c4f26147a407d1b7bad8e41e354ea311281dc1e10df916d",
+          "exit": 0,
+          "graphics": false,
+          "timed_out": false,
+          "engine_status": "unverified",
+          "config_modified": false
+        },
+        "nodes-gap": {
+          "input_sha256": "fd3ba8780f0c8d5fb5c864228bbd74f4fec6c26b3b561b254d4a2eed696f88a0",
+          "create_job": "8fa899a1edd24069aeaa51f95f885e5f",
+          "transform_job": null,
+          "host_a_to_b_mm": {},
+          "native": {
+            "native_count": 0,
+            "max_depth_mm": 0.0,
+            "vectors_mm": {},
+            "matched_a_to_b": [],
+            "additional_plate_nodes": [],
+            "exact_node_set_agreement": true,
+            "file_version": "4.14.0.1",
+            "cfile_sha256": "04f636de3a76f44d6f0b9e91eab4f72d54536043601b20d051ba80709a63d523",
+            "log_sha256": "6f21cc39e62390859e6614a4ff4ec167bc123851720367ff1160ec525aec7f66",
+            "report_sha256": null
+          },
+          "pid_matched": true,
+          "process_sha256": "9cb482e4a6d05abc1a2f44f671c4e3a3e77be9726f4092f7263c7e7c6d87e0be",
+          "exit": 0,
+          "graphics": false,
+          "timed_out": false,
+          "engine_status": "unverified",
+          "config_modified": false
+        },
+        "nodes-overlap": {
+          "input_sha256": "4716be811d202416b7f9bc518d58d1fec275bdcc15200f6acf99c9e825ae045b",
+          "create_job": "8fa899a1edd24069aeaa51f95f885e5f",
+          "transform_job": "ace037316a7d40339d3d6d8d876fb1a4",
+          "host_a_to_b_mm": {
+            "109": 0.3999999999999999,
+            "108": 0.3999999999999999,
+            "107": 0.3999999999999999,
+            "106": 0.3999999999999999,
+            "105": 0.3999999999999999,
+            "104": 0.3999999999999999,
+            "103": 0.3999999999999999,
+            "102": 0.3999999999999999,
+            "101": 0.3999999999999999
+          },
+          "native": {
+            "native_count": 9,
+            "max_depth_mm": 0.399997,
+            "vectors_mm": {
+              "101": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "102": [
+                0.0,
+                -0.0,
+                -0.399996
+              ],
+              "103": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "104": [
+                -0.0,
+                0.0,
+                -0.399996
+              ],
+              "105": [
+                0.0,
+                0.0,
+                -0.399997
+              ],
+              "106": [
+                0.0,
+                0.0,
+                -0.399996
+              ],
+              "107": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ],
+              "108": [
+                0.0,
+                -0.0,
+                -0.399996
+              ],
+              "109": [
+                -0.0,
+                -0.0,
+                -0.39999
+              ]
+            },
+            "matched_a_to_b": [
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109
+            ],
+            "additional_plate_nodes": [],
+            "exact_node_set_agreement": true,
+            "file_version": "4.14.0.1",
+            "cfile_sha256": "e5ade3b14da2a809a25a27066e238cf1dc190dec7d20d062392a135188e44fa9",
+            "log_sha256": "9893dd727b783c4ca1bd87ee4c7b6d0df3c230783d347332be9aa01d2a1d025a",
+            "report_sha256": "9a29508ed7df459bbb559d86ea5927b4b0428af639e8a8ab0c75bdfa284a85e5"
+          },
+          "pid_matched": true,
+          "process_sha256": "857d6a957041146a6ac92e595eb8f5836b6546c1d4d0195d26c6920ae3103f22",
+          "exit": 0,
+          "graphics": false,
+          "timed_out": false,
+          "engine_status": "unverified",
+          "config_modified": false
+        }
+      },
+      "host_jobs": {
+        "812688c454e84e8a8beea3bbe1ac0760": {
+          "action": "create_entities",
+          "manifest_sha256": "cc66b539bfd4d17dbbd48f2379066358e899d0e86a25e1a2c0a2148ee849c28a",
+          "edited_sha256": "ce8f484e61b068c9565401825729cea0df98eb829a67a39d911efb97176bd2a3"
+        },
+        "cbd3951911f440979687e583b2e5d256": {
+          "action": "mesh_ops",
+          "manifest_sha256": "c39c8294ae7c7d9b32f521271ce46546d1b4b776332d650b4b86e4bb5993837e",
+          "edited_sha256": "7a8c1ec46cbb2ce2ec08ab51e5d8c2a8d6898e070eee7f7a3a21bc4767195d7a"
+        },
+        "8fa899a1edd24069aeaa51f95f885e5f": {
+          "action": "create_entities",
+          "manifest_sha256": "d890f58b32450973f2d6c165605213ce3f94c0d889c43efcc72429cddb6dedce",
+          "edited_sha256": "fd3ba8780f0c8d5fb5c864228bbd74f4fec6c26b3b561b254d4a2eed696f88a0"
+        },
+        "ace037316a7d40339d3d6d8d876fb1a4": {
+          "action": "mesh_ops",
+          "manifest_sha256": "ade18a716482bde2331c8373920e4cfab15ddfb4d45fe31cde04abefb9f05cfb",
+          "edited_sha256": "4716be811d202416b7f9bc518d58d1fec275bdcc15200f6acf99c9e825ae045b"
+        }
+      },
+      "executable_sha256_post_run": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "report_sha256": "ca918481c07efd52b298fac7ad6a2d7c2ad34ca9b90bef8dba036a589b54cdd2"
+    }
+  ]
+}

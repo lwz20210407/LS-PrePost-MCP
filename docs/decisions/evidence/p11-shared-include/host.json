@@ -1,0 +1,308 @@
+{
+  "scope": "Registered roots only. Other consumers are unknown. Occurrences are source paths, not expanded entities.",
+  "plates": {
+    "source_url": "https://github.com/evtodorov/rfsmodels/tree/HEAD/plate",
+    "sha256_by_path": {
+      "plate_2_20_20.k": "c1496cb26d029ab88ecf5aaa9621868e0f2e53bb10be8e95ce47458618b0fad8",
+      "includes/plate_config.k": "d25c80ed81ca7d1109a8e6526b092f8db12be204760538374c06ecd2ea48f6b3",
+      "includes/plate_bcs.k": "dc0172a13de9faf5ac582cef482fa29c8bcc4ef82a7e8dea17ca5410f5e20d0a",
+      "includes/plate_lcs.k": "4ae95dfb8950a99b2d04ccbc4d182a0d65b4c5042eb5eedea73e48e3dd6edd63",
+      "includes/plate_properties.k": "aae78f15726e6d102fb4852d5138fb0a3c06f44bd54ad882fcf4800b909e8a55",
+      "includes/plate_mesh.k": "6c73dadb65b4a1572d7128f9c127ffbb0512d654a8c358924b935d8e1e51be05",
+      "plate_1_30_30.k": "33db264907eeee0ff02e39ff991e4cb6a2812f070dd399246d38283bf371e964"
+    },
+    "source_shells_by_part": {
+      "2": 1215,
+      "1": 1216
+    },
+    "shared_references": [
+      {
+        "path": "includes/plate_config.k",
+        "name_line": 12
+      },
+      {
+        "path": "includes/plate_bcs.k",
+        "name_line": 14
+      },
+      {
+        "path": "includes/plate_lcs.k",
+        "name_line": 16
+      },
+      {
+        "path": "includes/plate_properties.k",
+        "name_line": 18
+      },
+      {
+        "path": "includes/plate_mesh.k",
+        "name_line": 20
+      }
+    ],
+    "context": {
+      "plate_2_20_20.k": {
+        "parameters": {
+          "THK1": 2.0,
+          "THK2": 2.0,
+          "MAT": 2
+        },
+        "material_by_part": {
+          "1": 2,
+          "2": 2
+        }
+      },
+      "plate_1_30_30.k": {
+        "parameters": {
+          "THK1": 3.0,
+          "THK2": 3.0,
+          "MAT": 1
+        },
+        "material_by_part": {
+          "1": 1,
+          "2": 1
+        }
+      }
+    },
+    "tree_sha256": {
+      "plate_2_20_20.k": "c84b47129338a3bce6eaf5a896404fd53ab242f34c5fc9814c42f0ab121ed8d9",
+      "plate_1_30_30.k": "32cfb2fb97461ce89bafbac7d30bd7f1d1930ded010ee814849a46ace62b3c62"
+    }
+  },
+  "assemblies": {
+    "ambiguous_mesh_sale": "Unknown or ambiguous filename. Supply the exact base-relative path",
+    "targets": {
+      "hao_sale__salemerger/mesh_sale.k": {
+        "root": "hao_sale__salemerger/main.k",
+        "target_sha256": "423a457342cea30a6090260b4b2c4b6bf8a00506165513ac131d73fee8ed0ff8",
+        "tree_sha256": "055cdbb6960795cd321802803c3a4cbb9f3bfc46c4e53d20df67012ee91ec6ad",
+        "paths": [
+          [
+            [
+              "*INCLUDE",
+              2,
+              3,
+              "hao_sale__salemerger/mesh.k"
+            ],
+            [
+              "*INCLUDE_TRANSFORM",
+              6,
+              7,
+              "hao_sale__salemerger/mesh_sale.k"
+            ]
+          ]
+        ],
+        "case": "066"
+      },
+      "hao_sale__2bagstrim/mesh_sale.k": {
+        "root": "hao_sale__2bagstrim/main.k",
+        "target_sha256": "d00580f9493e9c11ee72faac13d3977931b8e9bdbcfd7ea0b43b42f78768b196",
+        "tree_sha256": "d63e5452824bad439c38c25893eb5645a9979033b73d65747064ad8e40dbc691",
+        "paths": [
+          [
+            [
+              "*INCLUDE",
+              3,
+              4,
+              "hao_sale__2bagstrim/mesh.k"
+            ],
+            [
+              "*INCLUDE_TRANSFORM",
+              2,
+              4,
+              "hao_sale__2bagstrim/mesh_sale.k"
+            ]
+          ]
+        ],
+        "case": "026"
+      },
+      "hao_sale__2bagstrim/mesh_lag.k": {
+        "root": "hao_sale__2bagstrim/main.k",
+        "target_sha256": "5e0e6685ddfcfd0ecdf90a954993db1f03d99bdc4d7202c8e0ee1c4f0a34d97d",
+        "tree_sha256": "d63e5452824bad439c38c25893eb5645a9979033b73d65747064ad8e40dbc691",
+        "paths": [
+          [
+            [
+              "*INCLUDE",
+              3,
+              4,
+              "hao_sale__2bagstrim/mesh.k"
+            ],
+            [
+              "*INCLUDE",
+              11,
+              12,
+              "hao_sale__2bagstrim/mesh_lag.k"
+            ]
+          ],
+          [
+            [
+              "*INCLUDE",
+              3,
+              4,
+              "hao_sale__2bagstrim/mesh.k"
+            ],
+            [
+              "*INCLUDE_TRANSFORM",
+              16,
+              17,
+              "hao_sale__2bagstrim/mesh_lag.k"
+            ]
+          ]
+        ]
+      }
+    },
+    "historical_066": {
+      "record": "docs/decisions/evidence/i04-transform-batch/recovered-cases.json",
+      "record_sha256": "033645e71124df9f3daa71c24d7a379fc344e4ff5888d9cdd887ad0b390022d9",
+      "save_status": "partial",
+      "ale_mesh_references_resolved": "missing"
+    }
+  },
+  "official": {
+    "ambiguous_mesh_struc": "Unknown or ambiguous filename. Supply the exact base-relative path",
+    "targets": {
+      "basics-cylinder-flow-fsi/mesh_struc.k": {
+        "root": "basics-cylinder-flow-fsi/main_fsi.k",
+        "target_sha256": "2342418b7162fc3629bf8a0582147b223244f8f26a65cd3f958dbcb96ad040d0",
+        "tree_sha256": "9149eaeba625379ec22b782db438b580924eb172d32126a5b5643c5f391b66cc",
+        "paths": [
+          [
+            [
+              "*INCLUDE",
+              9,
+              14,
+              "basics-cylinder-flow-fsi/struc.k"
+            ],
+            [
+              "*INCLUDE",
+              39,
+              41,
+              "basics-cylinder-flow-fsi/mesh_struc.k"
+            ]
+          ]
+        ],
+        "source_page": "https://lsdyna.synopsys.com/basics-cylinder-flow-fsi/",
+        "download_url": "https://lsdyna.synopsys.com/wp-content/uploads/2023/02/ICFD_example_fsi_cylinderflow.zip",
+        "archive_sha256": "e21aa9e735272f2e1db88f076e069406274636dfc4644323e3bf557937bbbc6d"
+      },
+      "dam5/input/mesh_struc.k": {
+        "root": "dam5/input/i.k",
+        "target_sha256": "9777e9842dd262c76e26880c6829ed4c5aaa2703fbb179897ec43308f76dcd52",
+        "tree_sha256": "198da16bfb32a8fb29abc14527b60c96cced3048e36a66945719c53c584ff982",
+        "paths": [
+          [
+            [
+              "*INCLUDE",
+              42,
+              43,
+              "dam5/input/struc.k"
+            ],
+            [
+              "*INCLUDE",
+              33,
+              34,
+              "dam5/input/mesh_struc.k"
+            ]
+          ]
+        ],
+        "source_page": "https://lsdyna.synopsys.com/dam5/",
+        "download_url": "https://lsdyna.synopsys.com/wp-content/uploads/2023/02/ICFD_example_dam5.zip",
+        "archive_sha256": "6a9804aa0186623672a4b750d533852b2ba6d33ac6e4b0cf52ee85faf4ac9522"
+      },
+      "dam6/input/mesh_struc.k": {
+        "root": "dam6/input/i.k",
+        "target_sha256": "f9b6942785817f19e6f27f4b636ea6d718552b54320da73dea10618d6dc06334",
+        "tree_sha256": "fcd6e871b2defebdd89faaf473c3e0fd37c1034c0d8a5194ec2c14c5729c0f9a",
+        "paths": [
+          [
+            [
+              "*INCLUDE",
+              26,
+              27,
+              "dam6/input/struc.k"
+            ],
+            [
+              "*INCLUDE",
+              24,
+              25,
+              "dam6/input/mesh_struc.k"
+            ]
+          ]
+        ],
+        "source_page": "https://lsdyna.synopsys.com/dam6/",
+        "download_url": "https://lsdyna.synopsys.com/wp-content/uploads/2023/02/ICFD_example_dam6.zip",
+        "archive_sha256": "0ae2757c55f4b29466ce74ffef2047ad16389e57532e2757dc76bee301fe4175"
+      },
+      "slam3/input/mesh_struc.k": {
+        "root": "slam3/input/i.k",
+        "target_sha256": "b6b9e0609e71295d9fb163090bd8325aa3f83f36e458799f4895b04eab421b94",
+        "tree_sha256": "27245ba44cdb5287ac2036efc65a5c4c2ec8924a96ae40e7e2298cb9af43574b",
+        "paths": [
+          [
+            [
+              "*INCLUDE",
+              26,
+              27,
+              "slam3/input/struc.k"
+            ],
+            [
+              "*INCLUDE",
+              24,
+              25,
+              "slam3/input/mesh_struc.k"
+            ]
+          ]
+        ],
+        "source_page": "https://lsdyna.synopsys.com/slam3/",
+        "download_url": "https://lsdyna.synopsys.com/wp-content/uploads/2023/02/ICFD_example_slam3.zip",
+        "archive_sha256": "24ee379e19bd36114b6ef7e425f8f11afe51192af6d1637ffda7374afb237f66"
+      },
+      "strong-fsi/mesh_struc.k": {
+        "root": "strong-fsi/i.k",
+        "target_sha256": "a6f17d9f748be4c19cc32bfc2ab3cb8670f335674cec02dca5dbee479e7e6382",
+        "tree_sha256": "8932df762f232f4b442ac4cdd5d5efa9612dbdc8818b6a1fbe0cc3ec01a2c9d2",
+        "paths": [
+          [
+            [
+              "*INCLUDE",
+              26,
+              27,
+              "strong-fsi/struc.k"
+            ],
+            [
+              "*INCLUDE",
+              22,
+              23,
+              "strong-fsi/mesh_struc.k"
+            ]
+          ]
+        ],
+        "source_page": "https://lsdyna.synopsys.com/strong-fsi/",
+        "download_url": "https://lsdyna.synopsys.com/wp-content/uploads/2023/02/ICFD_example_strongfsi.zip",
+        "archive_sha256": "7201c1117a78618e2874900b5829937e77e11a7daf028b11eb74283c4a0c975a"
+      },
+      "aerofsi2/input/mesh_struc.k": {
+        "root": "aerofsi2/input/i.k",
+        "target_sha256": "6f0c89a22951a6199d4fc602e2c85339fbf7be4fa151c1e1c2fd8173c8a93ec4",
+        "tree_sha256": "3f7af37e9681584e02b363137099b0438f036dbfbd6f248ccbe8fdc35f0dab96",
+        "paths": [
+          [
+            [
+              "*INCLUDE",
+              42,
+              43,
+              "aerofsi2/input/struc.k"
+            ],
+            [
+              "*INCLUDE",
+              37,
+              38,
+              "aerofsi2/input/mesh_struc.k"
+            ]
+          ]
+        ],
+        "source_page": "https://lsdyna.synopsys.com/aerofsi2/",
+        "download_url": "https://lsdyna.synopsys.com/wp-content/uploads/2023/02/ICFD_example_aerofsi2.zip",
+        "archive_sha256": "544a2f59790d7b8467f3f9c938cad94ff247a04ae73c8e8cc68ddd29cdb83e75"
+      }
+    }
+  }
+}

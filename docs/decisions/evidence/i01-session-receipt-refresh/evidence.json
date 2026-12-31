@@ -1,0 +1,506 @@
+{
+  "schema_version": 1,
+  "task_id": "I01",
+  "task_status": "partial",
+  "verification_level": "L1",
+  "acceptance_changed": false,
+  "release_changed": false,
+  "milestone_changed": false,
+  "scope": "Conservative live host-failure refusal; real Apply-returned/owned-close/fresh-reopen route only",
+  "behavior": {
+    "live_host_failure": "blocked",
+    "reason": "live_host_preparation_outcome_unconfirmed",
+    "diagnostic_error_type": "NativeCompletionUnconfirmed",
+    "original_host_error_preserved": true,
+    "active_request_retained": true,
+    "trusted_checkpoint_preserved": true,
+    "failed_marker_preserved": true,
+    "state": "uncertain",
+    "keyword_dirty": true,
+    "requires_host_validation": true,
+    "recovery_win32_calls": 0,
+    "command_replayed": false,
+    "implicit_close_or_reopen": false,
+    "terminal_release": "Only when original owned process identity is no longer alive",
+    "dispatch_submitted_false_scope": "Subsequent native dispatch/readback not submitted; prior panel Apply may have been sent"
+  },
+  "outstanding": [
+    "No authenticated/correlated live Apply completion or native quiescence handshake",
+    "Actual Apply-busy interval was not observed: busy_apply_observed remains false",
+    "Automatic recovery of a live host-failure session remains blocked by design",
+    "No 4.10 GUI verification or broader I01 acceptance implied"
+  ],
+  "current": {
+    "actual_git_revision": "28a911eff61df31a071fc56dd2dd4b21bf409e97",
+    "working_tree_dirty": false,
+    "source_snapshot_sha256": "e8a0121c55aeeca91a478c6f019a9cd41edbdf454276e2679780366fdef11ef6",
+    "source_file_count": 1122,
+    "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_capture": "tools.native_regression.execution_identity with raw source hashes and actual Git status",
+    "source_clean_at_curation_start": true,
+    "source_clean_at_curation_end": true,
+    "product_source_identity": [
+      {
+        "path": "src/ls_prepost_mcp/sessions.py",
+        "git_blob_id": "a31a2c72d7979b03f43952ac82ba1df2f74767a4",
+        "sha256_raw": "7d3c811f383b1ea9c8f39eddce69a8426698839260109beb763f78f852ee1c3f",
+        "sha256_lf": "3efa073e68a257564272e73f7686794dccaa9085d073edff99eadbdee3d4e0c3",
+        "bytes": 55033
+      },
+      {
+        "path": "src/ls_prepost_mcp/windows_transport.py",
+        "git_blob_id": "32cde0c1f0b319298cefadef57a0745e5f69f6b9",
+        "sha256_raw": "b51d3567488953439a79a6bc2355297a3065ece9bf116b29947211581c43d390",
+        "sha256_lf": "477d9bf3f869ceb9590fdace0d9e71d755d7512451c5fb3061dc684390d004d7",
+        "bytes": 22152
+      },
+      {
+        "path": "src/ls_prepost_mcp/engine/session.py",
+        "git_blob_id": "94f9cf634b6ba1a2818eb28fb132da71006e8376",
+        "sha256_raw": "8e108add113d620cd121d0e19e7f8ee22cb775ec7b55dc13184f1ce1f04272f4",
+        "sha256_lf": "dd52d7b9ac2efa753e86e2e406015403091c7a8c237c5a5a9cd161131f2c3563",
+        "bytes": 5746
+      }
+    ],
+    "test_source_identity": [
+      {
+        "path": "tests/test_recovery_fail_closed_review03.py",
+        "git_blob_id": "7d633a4466a88b5c1acbbdc53bfca6cfb702fa1d",
+        "sha256_raw": "ff472e2a633aebbde6fd151f5a5ce70c3e516c5259ea00338f8f9493f85007b5",
+        "sha256_lf": "c4bf90a5a1748017ecb8ea31f5039901d90885345d5f2eec9f7cb9994dc27416",
+        "bytes": 4603
+      },
+      {
+        "path": "tests/test_recovery_idle_gate_review02.py",
+        "git_blob_id": "22083cf4bfd415b5825b56ecd96adac585d8cfe6",
+        "sha256_raw": "441a0919b363778fc7dd99bd47658caaf5057e4a057c59cd99d00977ec68bfa1",
+        "sha256_lf": "a763ef237f0681ed52cc791cd23b64ab3c14dfe7854cdd6a8b65558906e8ba57",
+        "bytes": 5471
+      },
+      {
+        "path": "tests/test_readonly_recovery_probe.py",
+        "git_blob_id": "72af46c81a58058fe7b6bf144010dcec4f44477e",
+        "sha256_raw": "7b0dd9793668bb0748498f4a29167b35fbffd79eef45cfd5eaab54e7f0f54151",
+        "sha256_lf": "b4cb16b93d20e3bd1fd4007190ad334eaf4c94cd79368d93a913528ff0060f3e",
+        "bytes": 1295
+      },
+      {
+        "path": "tests/test_sessions_workflows.py",
+        "git_blob_id": "d3e26bb47c66e6bcd54c3a9240ea9a9551526c9e",
+        "sha256_raw": "c6f3c84c84b2d4abea3293e6173890898efe0e4e197ba9705a5383233e0ed820",
+        "sha256_lf": "d950fe72ec0abdc6a7d59674edd3eb1c77c10c21d236fd4203bd3151173a968e",
+        "bytes": 33155
+      },
+      {
+        "path": "tests/test_host_preparation_identity_review02.py",
+        "git_blob_id": "7d9e230762362508e41594f5128dd0761786eb90",
+        "sha256_raw": "f1158d0e7c50798059451f1edb673bdd7fe2ea1bf2b9fd557102af0b085746ef",
+        "sha256_lf": "ae2ba9a6551aa1d5f41808996a4c6c507fd47a7955f8c5858a6e6ceb1b7fd067",
+        "bytes": 1779
+      },
+      {
+        "path": "tests/test_engines.py",
+        "git_blob_id": "a302ac12cc0fa5550d436062ef757297ac222353",
+        "sha256_raw": "4fc110a6f88317e8798681ed5aa82f7435c3cd37f50a0cd66f652f6de8064b82",
+        "sha256_lf": "06095ec03e2d9de41e8534746132b7beb9e77a1cdae07e9390234f2ca5281cac",
+        "bytes": 11913
+      },
+      {
+        "path": "tests/test_recovery_probe_native.py",
+        "git_blob_id": "6d1ab55b83e28f0df4a1b516e06e4bdffe02d199",
+        "sha256_raw": "efe45ff4847963baaa87b9d55299d78e35161975ccc3a39996fbe1d92b5b8ddc",
+        "sha256_lf": "9afa19053b6e8284c02b93ced09673440e416015137f7478d9798610815cf21e",
+        "bytes": 5254
+      }
+    ],
+    "supporting_source_identity": [
+      {
+        "path": "tools/native_regression.py",
+        "git_blob_id": "1b06f05117672ae473c1309eed30072b0be4a7bf",
+        "sha256_raw": "0d99e0a6e6a48ae1af74200fdd18a87dfa0d3d1ae714944cdb4670dbbf2ff820",
+        "sha256_lf": "077c9b7e56daaa028312f1b02fc280c1e724ac5d93e8451a91eb0789716053f1",
+        "bytes": 20472
+      },
+      {
+        "path": "tests/test_save_model_native.py",
+        "git_blob_id": "9b9f51244935968ac1cf1cb33954746899a7a4ee",
+        "sha256_raw": "1066be8d552063de1246d2e758b4abaf22d6d141c69dfb28666625c4f71d1cf0",
+        "sha256_lf": "d46a5977531ed259f764f4e76e6a6c1dd3db772d34c76d61783f2c3892a78e8d",
+        "bytes": 8411
+      },
+      {
+        "path": "src/ls_prepost_mcp/native/versions.py",
+        "git_blob_id": "966519285aff5395de3646c270f265da7588a5ef",
+        "sha256_raw": "0a71e3c62484bd831f06a877065360f4fe7d17a009ff9385db07bdabe4cfec08",
+        "sha256_lf": "92c4795d27b0120aaf464b02c8b0c27b57fa46a8aea39586cd08fd9cdeee82a9",
+        "bytes": 10491
+      },
+      {
+        "path": "src/ls_prepost_mcp/gui_renumber.py",
+        "git_blob_id": "3ffb2b9c09f873f3cab9165a6d6d6f392039d45b",
+        "sha256_raw": "42d5835f5c77508d11e064dbcd693bb8022457049a9326ef9822958d54df3561",
+        "sha256_lf": "9cf3389cc57b5de5785a333977b48c49297f2c1cf75b43f218de426fd501a82a",
+        "bytes": 9961
+      },
+      {
+        "path": "src/ls_prepost_mcp/gui_mesh.py",
+        "git_blob_id": "69f5e53583a468dcce4d198cd4e385f59441de38",
+        "sha256_raw": "7d53b52d2fe13035cec08e63ce7aaba50e331b92a061af4dd1aae47cc5dd76f0",
+        "sha256_lf": "e23807f9af0e97d82bebe32ced479091b1cd8286066ec133571af5ac0d95f688",
+        "bytes": 39648
+      },
+      {
+        "path": "src/ls_prepost_mcp/engine/environment.py",
+        "git_blob_id": "334d189c0c05d3171835208eec52d04f39498472",
+        "sha256_raw": "62d530aff7bc0c2001fb36adfee82af5f1a8c8eb865749766257cb1871bc4950",
+        "sha256_lf": "f87140ba36302e52f6aff1f60f009a9f5f0a20f4e483c26e2af07773d0584611",
+        "bytes": 4813
+      },
+      {
+        "path": "src/ls_prepost_mcp/service.py",
+        "git_blob_id": "a098e7cb35515e5789cb3e3d1eacc5c87a2e50af",
+        "sha256_raw": "8166e8ca94faac5edb41d128b4fd56f71b95505c4e61bfccc77fadf0b8925717",
+        "sha256_lf": "28666dc3e52db0a12b3bc72e27eabd1a0300614863149292aaf7160e4487bc6b",
+        "bytes": 41606
+      },
+      {
+        "path": "src/ls_prepost_mcp/config.py",
+        "git_blob_id": "88a6e65a584c5f6de01bfaaf58bbc9fa38ed2b8b",
+        "sha256_raw": "e8b90b2adf7772827b9fcecff375d38d26901427321c137925783d1734a511b2",
+        "sha256_lf": "7d58190a6aff3175ca2e68614fc4ff8bc0b24b94cb2b8c144dbeba6d199bab56",
+        "bytes": 10474
+      },
+      {
+        "path": "src/ls_prepost_mcp/engine/desktop.py",
+        "git_blob_id": "9f1f25ae4be268f1bd11b28132028e8d2c16b337",
+        "sha256_raw": "95b888cacb4a0256e82211e10340072b2bee8a158167d5fa188b23a1a218ed3e",
+        "sha256_lf": "639460ce2f3b69ef370556a79255f7b808b9e0a7e0fb53f76bd3a78268fb4375",
+        "bytes": 1234
+      },
+      {
+        "path": "src/ls_prepost_mcp/engine/processes.py",
+        "git_blob_id": "2980ace1e28d2d7b1a536123e76d470dd3f7d2c0",
+        "sha256_raw": "936d17ace5ea4b7f968038c283701bcfc620d3eff726db2464e975cc1157b69f",
+        "sha256_lf": "5bf97cb28f5e52f69bb46d52f38aa8a7469eaa3ad244e925f76f44a69dee866a",
+        "bytes": 4515
+      },
+      {
+        "path": "src/ls_prepost_mcp/engine/windows_job.py",
+        "git_blob_id": "ba973921551e48604211c6580a3efadc2ba3e0c7",
+        "sha256_raw": "c03973c3e02916ceeaf23f03a39243eea301d149482f894d72c65874c75fda18",
+        "sha256_lf": "265943dd2c706a9923bf434d7107a6f54f33aba4b44841489c26b779c5285cc0",
+        "bytes": 7928
+      }
+    ]
+  },
+  "refresh": {
+    "changed_sources": [
+      "src/ls_prepost_mcp/engine/session.py",
+      "src/ls_prepost_mcp/native/versions.py"
+    ],
+    "previous_host_cases": 81,
+    "current_host_cases": 81,
+    "previous_cases_all_present": true,
+    "added_passing_tests": [],
+    "previous_junit_sha256": "b0be364a2cbaf1098e4c10cfd6bed3561ec2e030a0cd79b48a3bcd63e5a2ef57",
+    "historical_counts_reused": false
+  },
+  "history": {
+    "previous_evidence": "docs/decisions/evidence/i01-dialog-path-refresh/evidence.json",
+    "actual_git_revision": "8f30959435b045a3f30a8037e7ccd7a3be440b50",
+    "evidence_sha256_lf": "0f57249163696d63b9873fce67f4f2df9f08895a049cad281b33789e5022c26f",
+    "report_sha256_lf": "7566958f6f2935892553d8df98c9cad991d0d017cceaf74fe1276580b42093ff",
+    "contributes_to_current_counts": false,
+    "scope": "PR 151, old failure baselines, earlier probe and original GUI measurements retain their own source identities."
+  },
+  "l1_run": {
+    "actual_git_revision": "28a911eff61df31a071fc56dd2dd4b21bf409e97",
+    "working_tree_dirty": false,
+    "source_snapshot_sha256": "e8a0121c55aeeca91a478c6f019a9cd41edbdf454276e2679780366fdef11ef6",
+    "source_file_count": 1122,
+    "passed": 80,
+    "failed": 0,
+    "skipped": 1,
+    "elapsed_seconds": 32.5630000000001,
+    "native_executed": false,
+    "gui_executed": false,
+    "source_before_after_equal": true,
+    "test_files": [
+      "tests/test_recovery_fail_closed_review03.py",
+      "tests/test_recovery_idle_gate_review02.py",
+      "tests/test_readonly_recovery_probe.py",
+      "tests/test_sessions_workflows.py",
+      "tests/test_host_preparation_identity_review02.py",
+      "tests/test_engines.py",
+      "tests/test_recovery_probe_native.py"
+    ],
+    "skipped_case": "test_owned_gui_apply_failure_stays_blocked_then_fresh_checkpoint_reopens",
+    "log": "clean-host.txt",
+    "command": "python -B -m pytest -q -rs -p no:cacheprovider --basetemp <fresh external folder> --junitxml <external XML> <seven test files>",
+    "environment": "Python 3.11, checkout src and root on PYTHONPATH, bytecode disabled, no native opt-in"
+  },
+  "lint": {
+    "tool": "ruff",
+    "result": "passed",
+    "scope": [
+      "src/ls_prepost_mcp/config.py",
+      "src/ls_prepost_mcp/engine/desktop.py",
+      "src/ls_prepost_mcp/engine/environment.py",
+      "src/ls_prepost_mcp/engine/processes.py",
+      "src/ls_prepost_mcp/engine/session.py",
+      "src/ls_prepost_mcp/engine/windows_job.py",
+      "src/ls_prepost_mcp/gui_mesh.py",
+      "src/ls_prepost_mcp/gui_renumber.py",
+      "src/ls_prepost_mcp/native/versions.py",
+      "src/ls_prepost_mcp/service.py",
+      "src/ls_prepost_mcp/sessions.py",
+      "src/ls_prepost_mcp/windows_transport.py",
+      "tests/test_engines.py",
+      "tests/test_host_preparation_identity_review02.py",
+      "tests/test_readonly_recovery_probe.py",
+      "tests/test_recovery_fail_closed_review03.py",
+      "tests/test_recovery_idle_gate_review02.py",
+      "tests/test_recovery_probe_native.py",
+      "tests/test_save_model_native.py",
+      "tests/test_sessions_workflows.py",
+      "tools/native_regression.py"
+    ],
+    "cache_used": false,
+    "execution_phase": "Clean source replay"
+  },
+  "runner_outcome": {
+    "outer_success": true,
+    "pytest_exit": 0,
+    "pytest_passed": 1,
+    "pytest_warnings": 0,
+    "automatic_readback_started": true,
+    "repeated_gui": false,
+    "independent_readback_passed": true,
+    "raw_gui_directory_sha256": "1281966ff5dfedd7f4e75bc28204e37e05107a438c37906a4e5267b9613c1823"
+  },
+  "gui_run": {
+    "actual_git_revision": "28a911eff61df31a071fc56dd2dd4b21bf409e97",
+    "working_tree_dirty": false,
+    "source_snapshot_sha256": "e8a0121c55aeeca91a478c6f019a9cd41edbdf454276e2679780366fdef11ef6",
+    "source_file_count": 1122,
+    "passed": 1,
+    "failed": 0,
+    "elapsed_seconds": 22.46,
+    "native_executed": true,
+    "gui_executed": true,
+    "retried": false,
+    "test": "test_owned_gui_apply_failure_stays_blocked_then_fresh_checkpoint_reopens",
+    "executable": {
+      "name": "lsprepost4.13.exe",
+      "version": "4.13",
+      "sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414"
+    },
+    "private_configuration_source_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+    "private_configuration_modified": false,
+    "fixture": {
+      "owned_synthetic": true,
+      "node_count": 4,
+      "shell_count": 1,
+      "model_data_included": false
+    },
+    "fault_injection": "Host exception after real Renumber Apply BM_CLICK returned",
+    "actual_apply_bm_click_returned": true,
+    "apply_event_count": 1,
+    "recovery_probe": {
+      "status": "blocked",
+      "reason": "live_host_preparation_outcome_unconfirmed",
+      "error": {
+        "type": "NativeCompletionUnconfirmed",
+        "message": "The owned process is alive; no correlated Apply completion is available"
+      }
+    },
+    "checkpoint_sha256": "7a228a5d6db2837d550fae0a7e30aa8be89a1bb59f0d24da4031b79c183c0a4f",
+    "checkpoint_unchanged": true,
+    "reopen_equal_fields": [
+      "nodes",
+      "elements",
+      "part_ids"
+    ],
+    "original_owned_process_confirmed_exited_before_fresh_session": true,
+    "owned_processes": [
+      {
+        "create_time": 1798377384.1226277,
+        "executable_name": "lsprepost4.13.exe",
+        "identity_alive": false,
+        "pid": 33000,
+        "session_id": "d79135cd937147ed85785c3ab0991673",
+        "state": "closed"
+      },
+      {
+        "create_time": 1798377389.472856,
+        "executable_name": "lsprepost4.13.exe",
+        "identity_alive": false,
+        "pid": 27728,
+        "session_id": "b58f8d7be4d54af4bf7f39a612e4d8ae",
+        "state": "closed"
+      }
+    ],
+    "native_inventory_after": [],
+    "cleanup_required": false,
+    "identity_guards": {
+      "source_unchanged": true,
+      "inputs_unchanged": true,
+      "global_preferences_unchanged": true
+    },
+    "global_preferences_observation": {
+      "mode": "passive_read_only_fingerprint",
+      "isolation_proven": false,
+      "trees": [
+        {
+          "after_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "before_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "equal": true,
+          "existed_before": false,
+          "file_count": 0,
+          "kind": "local_lstc"
+        },
+        {
+          "after_sha256": "0e55584f7359bec4554058bb7d2fa1660bbb0371518d5dba16763542c3728e2e",
+          "before_sha256": "0e55584f7359bec4554058bb7d2fa1660bbb0371518d5dba16763542c3728e2e",
+          "equal": true,
+          "existed_before": true,
+          "file_count": 56,
+          "kind": "roaming_lstc"
+        }
+      ]
+    },
+    "busy_apply_observed": false,
+    "scope": "Actual panel Apply returned, host failure retained, explicit owned close and fresh trusted reopen; Apply-busy interval unobserved",
+    "desktop": {
+      "verified_private": true,
+      "input_desktop": "Default",
+      "runner_sha256": "f14955b1586369cf446ef154721877e87d19fd0e92a41ac99858a3b01c12beab",
+      "method": "Owned Python test process in a Windows Job on a newly created private desktop. Desktop identity checked before running pytest."
+    }
+  },
+  "independent_readback": {
+    "project_imported": false,
+    "source_before_after_equal": true,
+    "original_marker_sha256": "74cea253066c80ae1c7e401606cd943cae843113503c868772473e301630577c",
+    "probe_sha256": "b78965387c8d98658b2c11ace1ea7a40e15844d4404eb0ee22d8fcf3067a550d",
+    "observed_file_count": 140,
+    "started_new_native_processes": 0
+  },
+  "private_artifacts": {
+    "availability": "Private local replay receipts. No source rows, native logs or absolute paths are published.",
+    "identities": {
+      "native-run.log": {
+        "sha256_raw": "99991f3ebeb6c188c03b94b756ab32e01c7aaa95064b11eb60ae98af0b654a3a",
+        "sha256_lf": "e1e349bd041826516d7d0be75fa906a3e7980185be7ed05b499940c4245b4500",
+        "bytes": 798
+      },
+      "publish32.py": {
+        "sha256_raw": "a1744d3d814786932a16e119419edefe3410aa6520e34aef470b69b1ab0a94c7",
+        "sha256_lf": "a1744d3d814786932a16e119419edefe3410aa6520e34aef470b69b1ab0a94c7",
+        "bytes": 14150
+      },
+      "run_gui.py": {
+        "sha256_raw": "f14955b1586369cf446ef154721877e87d19fd0e92a41ac99858a3b01c12beab",
+        "sha256_lf": "f14955b1586369cf446ef154721877e87d19fd0e92a41ac99858a3b01c12beab",
+        "bytes": 6071
+      },
+      "gui-001/private-desktop.json": {
+        "sha256_raw": "8e0926dc617e7867a654e516a7e8dc44c2c772a2cb6e8c4a80a452d1875ef7c1",
+        "sha256_lf": "8e0926dc617e7867a654e516a7e8dc44c2c772a2cb6e8c4a80a452d1875ef7c1",
+        "bytes": 297
+      },
+      "host-ruff-all.txt": {
+        "sha256_raw": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+        "sha256_lf": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "bytes": 20
+      },
+      "guard.py": {
+        "sha256_raw": "8a9cc562c8a9a6825683143db1cb6924791e1c9c2bb8149b9d9a75fa9a68041f",
+        "sha256_lf": "8a9cc562c8a9a6825683143db1cb6924791e1c9c2bb8149b9d9a75fa9a68041f",
+        "bytes": 4215
+      },
+      "host.py": {
+        "sha256_raw": "546ade1554687652a748c5e42b0227f29238239cee1153b77cc4a47bbd4fc9bb",
+        "sha256_lf": "546ade1554687652a748c5e42b0227f29238239cee1153b77cc4a47bbd4fc9bb",
+        "bytes": 2520
+      },
+      "readback.py": {
+        "sha256_raw": "b163263edf0d2e9493ef3c9be8640fed00fd32d4c52828550013d43e9c3f351c",
+        "sha256_lf": "b163263edf0d2e9493ef3c9be8640fed00fd32d4c52828550013d43e9c3f351c",
+        "bytes": 11070
+      },
+      "clean-host.txt": {
+        "sha256_raw": "c4eabfed6f4d39e0fd3d1c11d21a56d4ffba555b3a2765c93a1a085e01951fce",
+        "sha256_lf": "ee51bc284acc908f6132c02b68eab43002ff23c1577dc686caf6d1c40f72a527",
+        "bytes": 375
+      },
+      "clean-host-before.json": {
+        "sha256_raw": "bed49195bdd0a9259bed8cff0ce2b12aa2e63ff990d3e8b3c9fbd87f556035ec",
+        "sha256_lf": "bed49195bdd0a9259bed8cff0ce2b12aa2e63ff990d3e8b3c9fbd87f556035ec",
+        "bytes": 127739
+      },
+      "clean-host-after.json": {
+        "sha256_raw": "bed49195bdd0a9259bed8cff0ce2b12aa2e63ff990d3e8b3c9fbd87f556035ec",
+        "sha256_lf": "bed49195bdd0a9259bed8cff0ce2b12aa2e63ff990d3e8b3c9fbd87f556035ec",
+        "bytes": 127739
+      },
+      "host.json": {
+        "sha256_raw": "9b1a7edc06f8e91a59f3b3117ef22ea4a7351aad01e4aef3f0384987e4696939",
+        "sha256_lf": "9b1a7edc06f8e91a59f3b3117ef22ea4a7351aad01e4aef3f0384987e4696939",
+        "bytes": 1494
+      },
+      "host-junit.xml": {
+        "sha256_raw": "0672fb476682a5b012f8fc027b951296e22c6a05894b4adc9cc4affaf52ce22a",
+        "sha256_lf": "0672fb476682a5b012f8fc027b951296e22c6a05894b4adc9cc4affaf52ce22a",
+        "bytes": 11907
+      },
+      "host-ruff.txt": {
+        "sha256_raw": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+        "sha256_lf": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "bytes": 20
+      },
+      "gui-001/guard-before.json": {
+        "sha256_raw": "0adb57e5f142eeda7d75a24af7241871abba754132514a76743ef9fad0591e3c",
+        "sha256_lf": "0adb57e5f142eeda7d75a24af7241871abba754132514a76743ef9fad0591e3c",
+        "bytes": 153025
+      },
+      "gui-001/guard-after.json": {
+        "sha256_raw": "67c90eb9a3a733fcb35b49451a9e4e7ae1613a97c48657a9875f3a98337b6d74",
+        "sha256_lf": "67c90eb9a3a733fcb35b49451a9e4e7ae1613a97c48657a9875f3a98337b6d74",
+        "bytes": 153025
+      },
+      "gui-001/gui.log": {
+        "sha256_raw": "73e71377750264ac7f3c5dae9d1f0f64f0def51c39b0a0663e95d07404bddca3",
+        "sha256_lf": "e712875d8a18c1ccec74bdbb7985a80817828fd53819ef75ad35c763b2baca0e",
+        "bytes": 101
+      },
+      "gui-001/gui.exit": {
+        "sha256_raw": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "sha256_lf": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "bytes": 1
+      },
+      "gui-001/owned-postflight.json": {
+        "sha256_raw": "2ad13ca842033cec6644d3fff488eb9e36dfe63efa3921ce0ba5735f2fd23da5",
+        "sha256_lf": "2ad13ca842033cec6644d3fff488eb9e36dfe63efa3921ce0ba5735f2fd23da5",
+        "bytes": 28042
+      },
+      "gui-001/native/report.json": {
+        "sha256_raw": "0d1ee74b9a16856012aba20c6d93c146c2416c0dc2fa626dbdedf189d0c76a45",
+        "sha256_lf": "8378fccd47fc1c0e144914323e7491784591008c841a99312051fa8c10e23c76",
+        "bytes": 1339
+      },
+      "gui-001/native/execution-context.json": {
+        "sha256_raw": "d707286bc7e65048b06355f304b5526f4390f5af572d3668bb140c9c2c5064d6",
+        "sha256_lf": "8f1fdbce9147ff04316bef5ea6f3d6ecf16e276c94966388f15ac4dad121766e",
+        "bytes": 128893
+      },
+      "gui-001/native/apply-failure-recovery/verified.json": {
+        "sha256_raw": "1c3ae8756db750662a5c658a0a8fcd8780076ef353146e66d64e4073eaf3b600",
+        "sha256_lf": "89d8a2a87c0a62951bc9ed5de0088b060b8151ed9cce51f50732fb227fb0db6e",
+        "bytes": 1263
+      }
+    }
+  },
+  "report": "report.md",
+  "report_sha256_lf": "4b0f9b2e5dcbc00be119403febc3418856fe4f8fe0d0426456fd7f08e2a967a6"
+}

@@ -6,6 +6,7 @@ are declarations, never inferred units or implicit conversions.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from typing import Annotated, Literal, Union
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, JsonValue, model_validator
@@ -26,7 +27,9 @@ def freeze_sequence(value):
     return value
 
 
-Ids = Annotated[tuple[Identifier, ...], BeforeValidator(freeze_sequence), Field(min_length=1)]
+# Keep length bounds on the tuple, inside the before-validator. Outside it,
+# Pydantic can publish string minLength/maxLength for JSON arrays.
+Ids = Annotated[tuple[Identifier, ...], Field(min_length=1), BeforeValidator(freeze_sequence)]
 Vector3 = Annotated[tuple[Number, Number, Number], BeforeValidator(freeze_sequence)]
 Texts = Annotated[tuple[Text, ...], BeforeValidator(freeze_sequence)]
 
@@ -55,7 +58,7 @@ class IncludeRef(Contract):
 
 class ModelRef(Contract):
     kind: Literal["keyword", "d3plot", "binout", "ascii"]
-    files: Annotated[tuple[FileIdentity, ...], BeforeValidator(freeze_sequence), Field(min_length=1)]
+    files: Annotated[tuple[FileIdentity, ...], Field(min_length=1), BeforeValidator(freeze_sequence)]
     units: Text | None = None
     include_tree: Annotated[tuple[IncludeRef, ...], BeforeValidator(freeze_sequence)] = ()
     include_search_paths: Texts = ()
@@ -155,11 +158,43 @@ class SurfaceSelection(Contract):
         return self
 
 
+class FeatureAngleSelection(Contract):
+    """Grow from explicit Tri3/Quad4 shell IDs, within the listed Parts only.
+
+    Follow shared edges between faces whose unoriented normals differ by at
+    most feature_angle_degrees (0..180, inclusive, 1e-7 degree tolerance).
+    A limit >=90 accepts all manifold neighbors. Evaluate in the requested
+    coordinates. Return shell IDs or their incident nodes, with validity=all.
+    """
+
+    kind: Literal["feature_angle"] = "feature_angle"
+    part_ids: Ids
+    seed_shell_ids: Annotated[
+        tuple[Identifier, ...], Field(min_length=1, max_length=20_000), BeforeValidator(freeze_sequence)
+    ]
+    feature_angle_degrees: Annotated[Number, Field(ge=0, le=180)]
+
+    @model_validator(mode="before")
+    @classmethod
+    def explicit_inputs(cls, value):
+        # Some keyword adapters accept coercible legacy fields. This new
+        # discriminator always requires exact integer IDs and a number.
+        if isinstance(value, Mapping):
+            for key in ("part_ids", "seed_shell_ids"):
+                ids = value.get(key)
+                if (not isinstance(ids, (list, tuple)) or not ids or any(type(v) is not int for v in ids)
+                        or len(set(ids)) != len(ids)):
+                    raise ValueError(f"Feature angle needs explicit unique integer {key}")
+            if type(value.get("feature_angle_degrees")) not in (int, float):
+                raise ValueError("Feature angle needs a numeric angle in degrees")
+        return value
+
+
 class BooleanSelection(Contract):
     kind: Literal["boolean"] = "boolean"
     operator: Literal["union", "intersection", "difference"]
     operands: Annotated[
-        tuple[SelectionPredicate, ...], BeforeValidator(freeze_sequence), Field(min_length=2, max_length=32)
+        tuple[SelectionPredicate, ...], Field(min_length=2, max_length=32), BeforeValidator(freeze_sequence)
     ]
 
     @model_validator(mode="after")
@@ -180,6 +215,7 @@ SelectionPredicate = Annotated[
         SphereSelection,
         PlaneSelection,
         SurfaceSelection,
+        FeatureAngleSelection,
         BooleanSelection,
     ],
     Field(discriminator="kind"),
@@ -200,12 +236,20 @@ class Selector(Contract):
             raise ValueError("Deformed coordinates require a 1-based state; reference coordinates omit it")
         if self.entity_type == "global" and not isinstance(self.predicate, AllSelection):
             raise ValueError("Global quantities have no entity selection")
+        if self.entity_type not in ("shell", "node") or self.validity != "all":
+            pending = [self.predicate]
+            while pending:
+                item = pending.pop()
+                if isinstance(item, FeatureAngleSelection):
+                    raise ValueError("Feature angle requires shell or node selection with validity=all")
+                if isinstance(item, BooleanSelection):
+                    pending.extend(item.operands)
         return self
 
 
 class StateIndices(Contract):
     kind: Literal["states"] = "states"
-    indices: Annotated[Ids, Field(min_length=1)]
+    indices: Ids
 
     @model_validator(mode="after")
     def unique_states(self):
@@ -251,7 +295,7 @@ Sampling = Annotated[
 
 class FieldSpec(Contract):
     quantity: Text
-    components: Annotated[Texts, Field(min_length=1)]
+    components: Annotated[tuple[Text, ...], Field(min_length=1), BeforeValidator(freeze_sequence)]
     units: Text
     backend: Literal["lsprepost", "lasso", "lsreader", "dpf"]
     selector: Selector

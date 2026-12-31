@@ -1,0 +1,367 @@
+{
+  "source": "28a911eff61df31a071fc56dd2dd4b21bf409e97",
+  "tree": "112f4b8a49984c8589b6c4d49172ceb75af18486",
+  "snapshot": "e8a0121c55aeeca91a478c6f019a9cd41edbdf454276e2679780366fdef11ef6",
+  "runner": "743cb7fc14f947596f7d68f1c7bc01f8845b0919bd3491e3b50e8bb12a0a34bd",
+  "auditor": "0ed81b9656460f8ab3173002367d619b71a40dfe30409474b6de99ec4c7b41d5",
+  "old": "538a0761870f678ca7866c43b780921e8d1875c5",
+  "blobs": {
+    "examples/native/box.cfile": "c388e1bfa9d7d328a4871bffe5e7eb1d437a0c56",
+    "tools/run_program_acceptance.py": "b632d9c1c806b1b85ca38e643ed542e671eeacc7",
+    "src/ls_prepost_mcp/programs.py": "3a5ce9ff0605b92479e6e27384e00a1481dcef88",
+    "src/ls_prepost_mcp/jobs.py": "e8c9673474d240eea545d3af6734eadfbc08f2f9"
+  },
+  "migration": {
+    "schema_version": 1,
+    "recipe_id": "legacy_cf389b42137808c95d31",
+    "channel": "cfile",
+    "source_sha256": "cf389b42137808c95d31bcb4465eb3aa368141b9574bb994d2c5247e54e26a2f",
+    "source_code_sha256": "6e0c76bac51a1ce6e9653117423f41698512cd5d530ec3823f75a6eb2061ec65",
+    "template_sha256": "6e0c76bac51a1ce6e9653117423f41698512cd5d530ec3823f75a6eb2061ec65",
+    "recipe_sha256": "e4a6a0f2255b02c6ec8c7a6d070d1d64cbe2b50534638b296474b94c307594b3",
+    "dependencies": [],
+    "parameters": "numeric_placeholders",
+    "native_status": "unverified",
+    "executed": false,
+    "legacy_source_modified": false
+  },
+  "file_version": "4.13.0.1",
+  "rows": [
+    {
+      "start": "2026-12-27T13:43:35.908016+00:00",
+      "finish": "2026-12-27T13:43:38.403850+00:00",
+      "operation": "run_native_macro",
+      "profile": "full",
+      "width": 2,
+      "job": "3d521e2b9046408fabe97dc137b230d0",
+      "program_sha256": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+      "counts": {
+        "nodes": 8,
+        "elements": 1,
+        "states": 1
+      },
+      "observed": {
+        "node_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "xyz": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            2,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            2,
+            0,
+            4
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        "solid": 1,
+        "part": 1,
+        "connectivity": [
+          1,
+          2,
+          4,
+          3,
+          5,
+          6,
+          8,
+          7
+        ]
+      },
+      "mesh_sha256": "a65adae4cc2380d52f55ec359401843d87c23fe815b1c618b2c91751a38215b7",
+      "echo_sha256": "2ff105d5a32ee751311f45d6d7073ae5284d7d076e2e1c98385783b1933263e2",
+      "engine_sha256": "18234fa2984b0d4d112a5581fd36c8e5e542cdacdd5e4211ff530114653743ad",
+      "receipt_sha256": "2d49b18ac12d4a95384d1210e9bd94a4f7b127daedec4fcfa99b3b5c5633329e"
+    },
+    {
+      "start": "2026-12-27T13:43:42.441030+00:00",
+      "finish": "2026-12-27T13:43:44.475473+00:00",
+      "operation": "run_recipe",
+      "profile": "full",
+      "width": 2,
+      "job": "5323dd84b5244d6198becb8a843668e6",
+      "program_sha256": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+      "counts": {
+        "nodes": 8,
+        "elements": 1,
+        "states": 1
+      },
+      "observed": {
+        "node_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "xyz": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            2,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            2,
+            0,
+            4
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        "solid": 1,
+        "part": 1,
+        "connectivity": [
+          1,
+          2,
+          4,
+          3,
+          5,
+          6,
+          8,
+          7
+        ]
+      },
+      "mesh_sha256": "b6e8b2337fc9a18c6dc20a6ad807c5ea9b9443c2b153cc74552a31530cf71bb4",
+      "echo_sha256": "05cda5fdbdf405ca18a96ef58fa75428d5e2fdc2a3ea8398fd38ebc2259730c1",
+      "engine_sha256": "1daf38e5f84c7f1bb5259d4b8c1c09bd391a3c6127ee09d1546e5bda07365702",
+      "receipt_sha256": "ab3c7578874e8aa71413bab57d89592b07e9ec7a279e6540fe611ca3ba293125"
+    },
+    {
+      "start": "2026-12-27T13:43:51.689305+00:00",
+      "finish": "2026-12-27T13:43:53.665210+00:00",
+      "operation": "run_native_macro",
+      "profile": "compact",
+      "width": 5,
+      "job": "c8dfeef46bc742739d4f95ed4582c6e9",
+      "program_sha256": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+      "counts": {
+        "nodes": 8,
+        "elements": 1,
+        "states": 1
+      },
+      "observed": {
+        "node_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "xyz": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            5,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            5,
+            0,
+            4
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            5,
+            3,
+            4
+          ]
+        ],
+        "solid": 1,
+        "part": 1,
+        "connectivity": [
+          1,
+          2,
+          4,
+          3,
+          5,
+          6,
+          8,
+          7
+        ]
+      },
+      "mesh_sha256": "2b6f3271f3953841ecd57e87bc216176fc9a8a004ba367b480158283ecd58eeb",
+      "echo_sha256": "e5c5b5694486d7025340c9980ff0127080f4de1739017fc4b6fb61fb2ceab016",
+      "engine_sha256": "62c10a4bf928941edc03060cccb278fe6584be5fc9cb650d2b9e7f7355bc895b",
+      "receipt_sha256": "3948aafd9f7a6cac8aab1ad7407c52249dd189dfc6f8a97933f35cada6266f15"
+    },
+    {
+      "start": "2026-12-27T13:43:58.419680+00:00",
+      "finish": "2026-12-27T13:44:00.451251+00:00",
+      "operation": "run_recipe",
+      "profile": "compact",
+      "width": 5,
+      "job": "bb70881f1c1b45089aa4c24eed4e8fd9",
+      "program_sha256": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+      "counts": {
+        "nodes": 8,
+        "elements": 1,
+        "states": 1
+      },
+      "observed": {
+        "node_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "xyz": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            5,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            5,
+            0,
+            4
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            5,
+            3,
+            4
+          ]
+        ],
+        "solid": 1,
+        "part": 1,
+        "connectivity": [
+          1,
+          2,
+          4,
+          3,
+          5,
+          6,
+          8,
+          7
+        ]
+      },
+      "mesh_sha256": "7e522925b8763946c3f592a51ab8f36048ac84287451a8ec4832c3a67bd40856",
+      "echo_sha256": "b730d4523760c96121d1bbb7a9a5f381015244026ff760704d84717b5ac1aa0e",
+      "engine_sha256": "1a5e68c1c9835dcc74195aad72e4157ca90e3bee37452deb5d4c895a9a3373ea",
+      "receipt_sha256": "21988253eadc08d5d99e67023250625ec7db0bb808eed617fc664d02006c4c99"
+    }
+  ]
+}

@@ -1,0 +1,508 @@
+{
+  "schema": 1,
+  "task": "P06",
+  "head": "65c6664aa31bd18ea0d82a476e1b49158b7da6cd",
+  "tree": "6361b011f11d0a5d4bbb301c132638fed6a5238c",
+  "snapshot": "4fe13d201ff17c7627394d750de59fbe4b58796e8fdab86a9abd84b515731937",
+  "count": 1188,
+  "native_jobs": 7,
+  "solver_run": false,
+  "acceptance_changed": false,
+  "version": "4.13.0.1",
+  "executable": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+  "source_lf": {
+    "tests/test_contact_check_recipe.py": "7dcb2428e4a1c6196c58d25f0f2cb171de1663cc8af0606498bf6b362b4a036a",
+    "src/ls_prepost_mcp/automation/contact_check.py": "261be07d38f172833d626c5205e043c567afd7b515c8d327fe9988a28f647b3b",
+    "src/ls_prepost_mcp/model_target_tools.py": "24aa211709d72193fbab51c931f82884b6a5a2f3160ddd0446d392a38a2759c4",
+    "src/ls_prepost_mcp/automation/recipes.py": "4334cbd6e362236ce4b8becb476a8e67b356e2885ccd8de8f09514e9f5a46b5c"
+  },
+  "configuration_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+  "binding_sha256": "a4fdb4b50e41c5668e0d5360c109b82e2f52f923acefb9589096f15f0f475e79",
+  "report_sha256": "40fc9a8270776f3d5bda5a131ca9b7e640a7b7ef2ecd185cad275bfa0acd36b5",
+  "exit_status": 1,
+  "case_results": [
+    {
+      "case": "tests/test_contact_check_recipe.py::test_explicit_contact_native[parts-ID-False]",
+      "leaf": "check-model-contact-parts-ID-erosop0",
+      "status": "failed",
+      "recipe": "contact_check_parts",
+      "edits": [
+        {
+          "operation": "mesh_ops",
+          "job_id": "e2fcf04c603c4fa3be7f106a021ad5cb",
+          "manifest_sha256": "7c9af95dd806a76149e96af47549d70c01398bb213ae24c6b6489edc0986adc6",
+          "model_sha256": "c3190e64e4589b359d9d42fb94a95fa4e5deb9aa39cfb6cb5917f074108ea64d"
+        },
+        {
+          "operation": "create_entities",
+          "job_id": "72177f9614d240648dd246f7282bbba8",
+          "manifest_sha256": "c3b961fd385d71a7b7c69ebe12470e4807b314928cb990d67b6301149d95f218",
+          "model_sha256": "8e3362e8d0e4b70506d763191a4a477b8d9d68d5d1fde664f29469e9db2fbd5e"
+        },
+        {
+          "operation": "mesh_ops",
+          "job_id": "5e4a292878704a6293b6f3551264b5df",
+          "manifest_sha256": "ed920add9d12f9824a08443d38a289626c5d9dabdda5fd3261a1eaaed8241562",
+          "model_sha256": "bcbef3a3ca3a7a7f3aae0bd105f49b895a806f4e98da640ea51b9c9ae6ee870e"
+        }
+      ],
+      "identifier": "ID",
+      "erosop": false,
+      "profile": "compact",
+      "observations": {
+        "gap": {
+          "status": "failed",
+          "error": {
+            "type": "ValueError",
+            "message": "Missing or ambiguous native penetration count"
+          },
+          "complete": false,
+          "ok": false,
+          "card": [
+            "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_ID",
+            "        17Impact",
+            "        42        21         3         3",
+            "      0.15      0.12                                                       1e+20",
+            "       1.0       1.0                           1.0       1.0       1.0       1.0"
+          ],
+          "response_sha256": "6b5b769e30e171f3633ab0feb2e077d80ae743c0104c17309bcfe31f6e7a1cb5",
+          "recipe_sha256": "68ffb5f68282c78dbd0ecec91bad28dd48adf3337a2bf6cafaf0093584928c29",
+          "steps": [
+            {
+              "job_id": "4b0641407618430caccf9f55806e8e07",
+              "prepared": "b93a0986345847e5b35e9446a559f098",
+              "started_at": "2026-12-27T17:10:55.246500+00:00",
+              "finished_at": "2026-12-27T17:11:04.969789+00:00",
+              "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+              "file_version": "4.13.0.1",
+              "fixed_file_version": "4.13.0.1",
+              "resource_conflict": false,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 32344,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "8e3362e8d0e4b70506d763191a4a477b8d9d68d5d1fde664f29469e9db2fbd5e",
+              "program_sha256": "4a161fa3439ac6a5fc794dc1247ae7d581fdefec29dfc4e2b8bd1a131be72b4a",
+              "manifest_sha256": "cb763034ad11f7a9a50ea73e6cfc41621addffbba78fb4addc5fd44d3eefcf26",
+              "native_log_sha256": "925ebefe1439732a60369a15323bbedf3fbaf3936b7d9e45f7b903773eadc617",
+              "command_echo_sha256": "e6e3f0cb86261640a5c05e571aa1d4ecf7822d97333497ad2e0658b32b224ae9",
+              "counts": {
+                "nodes": 77,
+                "elements": 24,
+                "states": 1
+              },
+              "count_line": "0 nodes to surface penetrations for contact 1(17)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "tests/test_contact_check_recipe.py::test_explicit_contact_native[parts-TITLE-False]",
+      "leaf": "check-model-contact-parts-TITLE-erosop0",
+      "status": "failed",
+      "recipe": "contact_check_parts",
+      "edits": [
+        {
+          "operation": "mesh_ops",
+          "job_id": "a12ff44c84564ca79e85435d21069bf9",
+          "manifest_sha256": "c657420ad1a86d14846a7430995147b7798791281b12e96417e53a6a71030dc6",
+          "model_sha256": "c3190e64e4589b359d9d42fb94a95fa4e5deb9aa39cfb6cb5917f074108ea64d"
+        },
+        {
+          "operation": "create_entities",
+          "job_id": "1b8f8d3f77b94e0896e98344fad1b350",
+          "manifest_sha256": "63a4d09296c1ec615f5270362a9eb872f7f8163ac9f1e15bca1221f1a8c430bf",
+          "model_sha256": "8e3362e8d0e4b70506d763191a4a477b8d9d68d5d1fde664f29469e9db2fbd5e"
+        },
+        {
+          "operation": "mesh_ops",
+          "job_id": "c5a7943377f34fb7811d814bba815b31",
+          "manifest_sha256": "9d93d794d8465550c4d3bed4ce4d57fb92defa01ece9bf75b1e5df00bb047792",
+          "model_sha256": "bcbef3a3ca3a7a7f3aae0bd105f49b895a806f4e98da640ea51b9c9ae6ee870e"
+        }
+      ],
+      "identifier": "TITLE",
+      "erosop": false,
+      "profile": "compact",
+      "observations": {
+        "gap": {
+          "status": "failed",
+          "error": {
+            "type": "ValueError",
+            "message": "Missing or ambiguous native penetration count"
+          },
+          "complete": false,
+          "ok": false,
+          "card": [
+            "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_TITLE",
+            "        17Impact",
+            "        42        21         3         3",
+            "      0.15      0.12                                                       1e+20",
+            "       1.0       1.0                           1.0       1.0       1.0       1.0"
+          ],
+          "response_sha256": "094883b63d43aa8dff17c7f64210ed601e0163d01f899802e848abde561a7f0a",
+          "recipe_sha256": "f796966130a7ddccf2ff148b11b34051ecc851a106b8804d59fdf1de2f85bf63",
+          "steps": [
+            {
+              "job_id": "49dbe5a03d29457682738ed1db914d3d",
+              "prepared": "4883ef1c887742e3a16b36c48232035b",
+              "started_at": "2026-12-27T17:11:15.759787+00:00",
+              "finished_at": "2026-12-27T17:11:20.128509+00:00",
+              "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+              "file_version": "4.13.0.1",
+              "fixed_file_version": "4.13.0.1",
+              "resource_conflict": false,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 704,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "b90d8674ad1361ee885d6d65591d7322530c04fef9446bdd00b8e0ddb3f25acd",
+              "program_sha256": "4a161fa3439ac6a5fc794dc1247ae7d581fdefec29dfc4e2b8bd1a131be72b4a",
+              "manifest_sha256": "100fa2bbc6c28a5f52fa9a0b386d0528af16718f1a92f06016bc9a4af67d470a",
+              "native_log_sha256": "ec5f4df2fa622adfb54fc7a5dd54f297af32b9ebb4530bff561a79a1dea30d68",
+              "command_echo_sha256": "e2874d23d13abb387052b10b79af9a6efbbfda816592e745c5250057ba4402f8",
+              "counts": {
+                "nodes": 77,
+                "elements": 24,
+                "states": 1
+              },
+              "count_line": "0 nodes to surface penetrations for contact 1(17)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "tests/test_contact_check_recipe.py::test_explicit_contact_native[nodes-ID-False]",
+      "leaf": "check-model-contact-nodes-ID-erosop0",
+      "status": "failed",
+      "recipe": "contact_check_nodes",
+      "edits": [
+        {
+          "operation": "mesh_ops",
+          "job_id": "03d9a4b6142041c58aa0e0bc42fdc2d6",
+          "manifest_sha256": "e41c1f51b0781045516c13d5c07b936752c34887181e5cc079a318e8cbc7c2de",
+          "model_sha256": "c3190e64e4589b359d9d42fb94a95fa4e5deb9aa39cfb6cb5917f074108ea64d"
+        },
+        {
+          "operation": "create_entities",
+          "job_id": "2d0827ffdef24457a2f7d55a0afdbec5",
+          "manifest_sha256": "79974fb6bd40090c146c2da38a5b3a87fabb17f3fd9551597049c4cc15f0f5ef",
+          "model_sha256": "3b79f553e10b7d830ab904ed5acf0c42a1666b17f111077e01b1e07e6d9f28fd"
+        },
+        {
+          "operation": "mesh_ops",
+          "job_id": "db0dd0c35d7046c082b3a06a4b5f76db",
+          "manifest_sha256": "23b443cc412d815dbefe6040476f62f1f20711626b12065def5a6de00db930a2",
+          "model_sha256": "e96529efcf3507fec0a9023a8e927f39071a01b3b5c3ae7b12dc5df64f6c4e44"
+        }
+      ],
+      "identifier": "ID",
+      "erosop": false,
+      "profile": "full",
+      "observations": {
+        "gap": {
+          "status": "failed",
+          "error": {
+            "type": "ValueError",
+            "message": "Missing or ambiguous native penetration count"
+          },
+          "complete": false,
+          "ok": false,
+          "card": [
+            "*CONTACT_AUTOMATIC_NODES_TO_SURFACE_ID",
+            "        17Impact",
+            "        31        21         4         3",
+            "      0.15      0.12                                                       1e+20",
+            "       1.0       1.0                           1.0       1.0       1.0       1.0"
+          ],
+          "response_sha256": "c80c6ee509e116ec9461ac2cfc0614eeed5c6e47166a83563dca8b7014d81748",
+          "recipe_sha256": "645e6fec0b6264fa1218c030dcaaca8678d3b027b33e3b79c875208002db1ad2",
+          "steps": [
+            {
+              "job_id": "5362d36aa13246608cb3df7417e00c54",
+              "prepared": "97987e910c364cdb8a61ee38e7248460",
+              "started_at": "2026-12-27T17:11:32.155258+00:00",
+              "finished_at": "2026-12-27T17:11:36.215197+00:00",
+              "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+              "file_version": "4.13.0.1",
+              "fixed_file_version": "4.13.0.1",
+              "resource_conflict": false,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 37868,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "3b79f553e10b7d830ab904ed5acf0c42a1666b17f111077e01b1e07e6d9f28fd",
+              "program_sha256": "690e22c1ff98cb282277c60edaac2a167965a5f88b40908a26b36fac7c38aaf6",
+              "manifest_sha256": "40fd023e2cf02ab2f45ad9ea823d1d6b4a631ad8bf494f24d4d9958868b63756",
+              "native_log_sha256": "5379c2a1cb36b9fee39f298e5fd35a88255c83add4d61a7a3fc0da38e0abcaf7",
+              "command_echo_sha256": "57c9768c95710d892450c956787297c6a37ec0c284879d7995aeed6018f9a6dd",
+              "counts": {
+                "nodes": 77,
+                "elements": 24,
+                "states": 1
+              },
+              "count_line": "0 nodes to surface penetrations for contact 1(17)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "tests/test_contact_check_recipe.py::test_explicit_contact_native[eroding-None-True]",
+      "leaf": "check-model-contact-eroding-plain-erosop1",
+      "status": "passed",
+      "recipe": "contact_check_eroding",
+      "edits": [
+        {
+          "operation": "mesh_ops",
+          "job_id": "cef9074e5d0d4333aa1f6862a54a6a99",
+          "manifest_sha256": "ae09625effabc809ce5aafa4d903f8a9ed6e56f48ec071578ad237f0e0ab7bce",
+          "model_sha256": "c3190e64e4589b359d9d42fb94a95fa4e5deb9aa39cfb6cb5917f074108ea64d"
+        },
+        {
+          "operation": "create_entities",
+          "job_id": "870e6802427b4ae2a2f28ef5d0c8c942",
+          "manifest_sha256": "652b780a938488f9edc873e8d7def1ad2e62193764c64067d593b36441eeedc2",
+          "model_sha256": "4c6d4face0d131447abd1fc85d51c1eaec878685ef03e3fed167fcf0d65f7b54"
+        },
+        {
+          "operation": "mesh_ops",
+          "job_id": "ced7f2abc2e04286b5cda2fda7342a63",
+          "manifest_sha256": "d0943a7811a1caa225fe22f7de52241236da0d4650a8e0f4fd5e1d173840ee06",
+          "model_sha256": "6dfa40e75fc771584e255b81fe73cc37c424a752127ec346c599731af3d09fac"
+        }
+      ],
+      "identifier": null,
+      "erosop": true,
+      "profile": "compact",
+      "observations": {
+        "gap": {
+          "status": "succeeded",
+          "error": null,
+          "complete": true,
+          "ok": true,
+          "card": [
+            "*CONTACT_ERODING_SURFACE_TO_SURFACE",
+            "        42        21         3         3",
+            "      0.15      0.12                                                       1e+20",
+            "       1.0       1.0                           1.0       1.0       1.0       1.0",
+            "                   1"
+          ],
+          "response_sha256": "4e4133d9e7a049c696fce3083303eb1c555a6f397e48044d82bc4d8ddf58662d",
+          "recipe_sha256": "1e173a84ede6bd9fb79d35b26233b19e4cb53d43f70f70ee557873b959415dd4",
+          "steps": [
+            {
+              "job_id": "a8fd9eb809ae46c7a66b347b288402c3",
+              "prepared": "a3496ec6d5404f6b930add2d47c6d2cc",
+              "started_at": "2026-12-27T17:11:48.443895+00:00",
+              "finished_at": "2026-12-27T17:11:54.970909+00:00",
+              "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+              "file_version": "4.13.0.1",
+              "fixed_file_version": "4.13.0.1",
+              "resource_conflict": false,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 34324,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "4c6d4face0d131447abd1fc85d51c1eaec878685ef03e3fed167fcf0d65f7b54",
+              "program_sha256": "4a161fa3439ac6a5fc794dc1247ae7d581fdefec29dfc4e2b8bd1a131be72b4a",
+              "manifest_sha256": "8a59a63324f4d2c9f5ea889aa928e8d0cad7de99a8f069ce607f2194d62db9cb",
+              "native_log_sha256": "668682a522d7dd1d3e0b1cafb8f402d92c5eeb47716740b58f1f57a792c8023e",
+              "command_echo_sha256": "e34503605943545667d507e38d6b6b285ea1319f3fa1b70819ab90b1d5ce677f",
+              "counts": {
+                "nodes": 77,
+                "elements": 24,
+                "states": 1
+              },
+              "count_line": "0 nodes to surface penetrations for contact 1"
+            }
+          ]
+        },
+        "overlap": {
+          "status": "succeeded",
+          "error": null,
+          "complete": true,
+          "ok": false,
+          "card": [
+            "*CONTACT_ERODING_SURFACE_TO_SURFACE",
+            "        42        21         3         3",
+            "      0.15      0.12                                                       1e+20",
+            "       1.0       1.0                           1.0       1.0       1.0       1.0",
+            "                   1"
+          ],
+          "response_sha256": "bc0feb6ed3e20ce0d5ea1665dc27e3ae914f41d52d652ddcd502a244a86d387e",
+          "recipe_sha256": "6dc64253bf3770a861948ee7e12968b450b26c43f2b727bcfdc8cb323f1366a2",
+          "steps": [
+            {
+              "job_id": "c8513191eae24e2fa1e294527ee86196",
+              "prepared": "dcde93d66ec14f738675522ba7596c71",
+              "started_at": "2026-12-27T17:11:55.519575+00:00",
+              "finished_at": "2026-12-27T17:11:58.620899+00:00",
+              "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+              "file_version": "4.13.0.1",
+              "fixed_file_version": "4.13.0.1",
+              "resource_conflict": false,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 37712,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "6dfa40e75fc771584e255b81fe73cc37c424a752127ec346c599731af3d09fac",
+              "program_sha256": "4a161fa3439ac6a5fc794dc1247ae7d581fdefec29dfc4e2b8bd1a131be72b4a",
+              "manifest_sha256": "49938254a29f88019c4835a0d36ec8abdae542bc86d2fae05e6e4519555b0d68",
+              "native_log_sha256": "a23bde131b5aaedc62393a1c775db6aed564f9b7f2e63d6a2db1e6fd95c95707",
+              "command_echo_sha256": "a4091656bd960f915747a7ba0bf97d92ed5ab207b3a8a4a728e5c59406d1b72d",
+              "counts": {
+                "nodes": 77,
+                "elements": 24,
+                "states": 1
+              },
+              "count_line": "10 nodes to surface penetrations for contact 1"
+            },
+            {
+              "job_id": "37bcadd622344c72ab10b6193f5be120",
+              "prepared": "8aa7f618bb564f84a33e259594af7864",
+              "started_at": "2026-12-27T17:12:03.618827+00:00",
+              "finished_at": "2026-12-27T17:12:06.854462+00:00",
+              "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+              "file_version": "4.13.0.1",
+              "fixed_file_version": "4.13.0.1",
+              "resource_conflict": false,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 34520,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "6dfa40e75fc771584e255b81fe73cc37c424a752127ec346c599731af3d09fac",
+              "program_sha256": "89abb3b7a5139a6ccdf03cd92e586e7a86d09b108198c0172303bf2aa17dd371",
+              "manifest_sha256": "4c3c2e72bd8df635294d1b212a5cfcb1b8c16b71244cc431086ff36a031c6cef",
+              "native_log_sha256": "1d07973cffd526ca7b33bae69b47bad29573c3f50d1ff9e4ea081b3d21763621",
+              "command_echo_sha256": "46809f462596b74e02eb90ac5603eb4cab8d6fb2f3505967666cdb714a196279",
+              "counts": {
+                "nodes": 77,
+                "elements": 24,
+                "states": 1
+              },
+              "count_line": "10 nodes to surface penetrations for contact 1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "tests/test_contact_check_recipe.py::test_explicit_contact_native[eroding-ID-True]",
+      "leaf": "check-model-contact-eroding-ID-erosop1",
+      "status": "failed",
+      "recipe": "contact_check_eroding",
+      "edits": [
+        {
+          "operation": "mesh_ops",
+          "job_id": "2a46847505004626b88e2728e5728f46",
+          "manifest_sha256": "9334fa2864121415611f3a251938d2443d5ec1f06ed1689437702c2ab4521a43",
+          "model_sha256": "c3190e64e4589b359d9d42fb94a95fa4e5deb9aa39cfb6cb5917f074108ea64d"
+        },
+        {
+          "operation": "create_entities",
+          "job_id": "89c4f659d61349a98ab94aa99022eb7f",
+          "manifest_sha256": "04d2a9906c5749ef2738f3fbafe6ed5d989b539a0cade1510981bc32cc334eba",
+          "model_sha256": "80b7039f20d41577c5de9d28585d8c7536ec0f0503a07116800a5967ec55d19f"
+        },
+        {
+          "operation": "mesh_ops",
+          "job_id": "49e4cd17cb6a451697d380fedbec5018",
+          "manifest_sha256": "df91d7b64aa600b1d5400f655eec175c295e7010f759d4723acaa83c8eba434a",
+          "model_sha256": "ad5b1b4c239bd2e6a833d8523a5279a9304d0a211afb901ca4bbbf975c1cfe58"
+        }
+      ],
+      "identifier": "ID",
+      "erosop": true,
+      "profile": "compact",
+      "observations": {
+        "gap": {
+          "status": "failed",
+          "error": {
+            "type": "ValueError",
+            "message": "Missing or ambiguous native penetration count"
+          },
+          "complete": false,
+          "ok": false,
+          "card": [
+            "*CONTACT_ERODING_SURFACE_TO_SURFACE_ID",
+            "        17Impact",
+            "        42        21         3         3",
+            "      0.15      0.12                                                       1e+20",
+            "       1.0       1.0                           1.0       1.0       1.0       1.0",
+            "                   1"
+          ],
+          "response_sha256": "441f85b0d3cb5bf870b6ff197ba1b1e9110bfd71960b26fce207d539962d51b5",
+          "recipe_sha256": "49f4d54356e6d2fd309a02fb4c371bf3804bf19a7661aad892a154097e8ccc07",
+          "steps": [
+            {
+              "job_id": "55d2047e8055411eb87acf7753b2d340",
+              "prepared": "d111a3f3bfc243dc9ad850d19b42ce9b",
+              "started_at": "2026-12-27T17:12:19.887526+00:00",
+              "finished_at": "2026-12-27T17:12:24.495789+00:00",
+              "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+              "file_version": "4.13.0.1",
+              "fixed_file_version": "4.13.0.1",
+              "resource_conflict": false,
+              "runtime_verified": false,
+              "launch_mode": "c",
+              "graphics": false,
+              "process_id": 33324,
+              "isolation": "windows_job",
+              "engine_status": "unverified",
+              "source_modified": false,
+              "returncode": 0,
+              "timed_out": false,
+              "model_sha256": "80b7039f20d41577c5de9d28585d8c7536ec0f0503a07116800a5967ec55d19f",
+              "program_sha256": "4a161fa3439ac6a5fc794dc1247ae7d581fdefec29dfc4e2b8bd1a131be72b4a",
+              "manifest_sha256": "435b6ec1a5c762376b1d6e8ee25f00c4d99df6d5ac470596106b72f975f186a6",
+              "native_log_sha256": "8652b718060d1afaaf995bbb446c5663737f224cc02e766df7bac672fbc6e35f",
+              "command_echo_sha256": "05cc55fbbdfa7c3201b24e56cc88c711969ccf38235948d21e9f23c94d1bf0bd",
+              "counts": {
+                "nodes": 77,
+                "elements": 24,
+                "states": 1
+              },
+              "count_line": "0 nodes to surface penetrations for contact 1(17)"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "inventory_sha256": "154f0e2c0f689f21aea0b971ca0f2e2a33710d92275f6ebc81d5cc933c6ba61f",
+  "file_count": 242,
+  "audit": "f3eadbfb3b30eb18a60a388ef1d111f0e6debed2c2d4d8e1e0800761e28d708e"
+}

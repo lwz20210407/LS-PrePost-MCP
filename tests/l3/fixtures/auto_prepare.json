@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "Prepare node pair without launching LS-PrePost",
+  "defaults": {"first": 7, "second": 12},
+  "steps": [
+    {
+      "id": "preview",
+      "action": "prepare_native_program",
+      "arguments": {
+        "language": "macro",
+        "path": "auto_pick.mac",
+        "macro_name": "select_pair",
+        "parameters": {"N1": {"$param": "first"}, "N10": {"$param": "second"}}
+      }
+    }
+  ]
+}

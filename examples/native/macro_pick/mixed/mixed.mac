@@ -1,0 +1,23 @@
+*macro begin AUnused
+genselect clear
+save keyword "wrong.k"
+*macro end
+*macro begin Inspect
+genselect clear
+genselect target node
+genselect node add node &Point(n)
+runscript "point.scl"
+genselect clear
+genselect target shell
+genselect shell add shell &{Skin}(e)
+runscript "skin.scl"
+genselect clear
+genselect target solid
+genselect solid add solid &Cell(e)
+runscript "cell.scl"
+genselect clear
+genselect target solid
+genselect solid add part &{Core}(p)
+runscript "core.scl"
+save keyword "mixed.k"
+*macro end

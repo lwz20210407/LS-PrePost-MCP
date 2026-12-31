@@ -1,0 +1,1475 @@
+{
+  "task": "Q12",
+  "tree": "cd4ab932769eafbf6674f4cc09abb89bc15f295d",
+  "modules_sha256_lf": {
+    "energy_tools.py": "dbeb15414acc609c995c63d10776bd7ac6be69784323b0c1f41228756cd19a20",
+    "domain/results/energy.py": "0fb8b13a816997c1a51d74606e4eed28a06a18e17a11179eb4a9a1a55ca22c74",
+    "domain/results/energy_readers.py": "f902b53f1940188daa6f8cadff7b82f45bb253eed624dc3b01eb4f1940260d7d",
+    "domain/results/ascii_records.py": "4ecfadc5948634de747466b7c479ac0223b5a2768f07b897d11ae974077fdc2d"
+  },
+  "sources": {
+    "aluminium": {
+      "repository": "SourishShetty/Aluminium-crashbox-simulation",
+      "commit": "fa433c12960ccd1f02b6daac2c9918ab97673022"
+    },
+    "course": {
+      "repository": "XiaoZhefu/2026-Summer-Course-Design-Postprocessing",
+      "commit": "7191fd6eac470bbfa03c8cbd656c1bea2f829b9d"
+    },
+    "bilayer": {
+      "repository": "DenyW/bilayer-crush-wave",
+      "commit": "a6571b6fdef7707a38af09ce5654e6d07d072480"
+    }
+  },
+  "profiles": [
+    "full",
+    "compact"
+  ],
+  "units": "as_stored",
+  "time_units": "as_stored",
+  "input_format": "ascii",
+  "native_check": false,
+  "include_parts": false,
+  "cases": [
+    {
+      "source": "aluminium",
+      "path": "data/Baseline_5mm/glstat",
+      "git_blob": "07a2e5ddf168ec184092b5610b44e1fc49d234c1",
+      "source_sha256": "8a4d3406e2f5bd89a282e4841df9971308ce6e417a72525f58c5cec727f65b26",
+      "full_job": "9f56dfd4ef4c408a9434a742959bd653",
+      "compact_job": "b9f9170fd0ee4993bfec596f63e5b6a0",
+      "energy_csv_sha256": "0c4d107da5935d7febfe64dc5211d1aa55a72b329a1c31caf6469658da667c8a",
+      "states": 1001,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "aluminium",
+      "path": "data/D12_Position13_3mm/glstat",
+      "git_blob": "5d0a28d0fa8b623b2d942477afc5bb452cdd6e04",
+      "source_sha256": "4db5e3fb400532ad64f54fe90e04225cab583413fa25bad98f8b9782dcfa233a",
+      "full_job": "318f98bed46e4885a24534d543751bdd",
+      "compact_job": "1dc774c6222941d68385395ccc65ef89",
+      "energy_csv_sha256": "d42ba0024f2c8ce400f8c5196256b516442c769abecb332ffc5d0071318bd2ff",
+      "states": 1001,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 976,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 976,
+      "first_nonzero_state": 26,
+      "first_nonzero_time": 0.00074984,
+      "peak_eroded_energy": 34000.0,
+      "final_eroded_energy": 34000.0
+    },
+    {
+      "source": "aluminium",
+      "path": "data/D12_Position15_3mm/glstat",
+      "git_blob": "e972c807124a61bbbda44ece1d8e939be65d2ae7",
+      "source_sha256": "25ff69d0a058f89d7865cd5ba9731180579662f5d74fbfb7a8eabe6a3398fdbb",
+      "full_job": "1ade6660f30b431cb03cd976da5cc411",
+      "compact_job": "a7c22ba1896b4c489bd0553fd816fce1",
+      "energy_csv_sha256": "39c7a0066c467df10b32f4aeda79a5cb46a2631aed13721e928816c6e2a15292",
+      "states": 1001,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 977,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 977,
+      "first_nonzero_state": 25,
+      "first_nonzero_time": 0.000719795,
+      "peak_eroded_energy": 32767.0,
+      "final_eroded_energy": 32767.0
+    },
+    {
+      "source": "aluminium",
+      "path": "data/D12_Position30_3mm/glstat",
+      "git_blob": "ac43801b57eab455e8f98585b6f143a4295ce2cd",
+      "source_sha256": "4f609b54166307347ef0fea77546762c4aa2c40064e94d883272fa70af4f42ea",
+      "full_job": "beafdf0abe6e45549b93b16021684659",
+      "compact_job": "e5a5d270cdf64bf29f67682d7f1a8351",
+      "energy_csv_sha256": "7268b087449832d5f58c49634b9f6b8249bad5ce171da67e0c772e8958c60eee",
+      "states": 1001,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 977,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 977,
+      "first_nonzero_state": 25,
+      "first_nonzero_time": 0.000719954,
+      "peak_eroded_energy": 80547.1,
+      "final_eroded_energy": 80547.1
+    },
+    {
+      "source": "aluminium",
+      "path": "data/D16_Position15_3mm/glstat",
+      "git_blob": "b2d8bd08ac6d6e73f254387c8206eaa2dd513f60",
+      "source_sha256": "32e175b2b95a82fa955772da5403810a2128e2c0e3f622073cfa15e30cd84cc6",
+      "full_job": "28389f9b09624b6fb526e19a382c7a30",
+      "compact_job": "1f77bc663491472d8b11aa9ff41bd353",
+      "energy_csv_sha256": "65075ade4f161b6344e88b3a7fcd6145e5ee5eb4403b77250f70d7663d83e40a",
+      "states": 1001,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 973,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 973,
+      "first_nonzero_state": 29,
+      "first_nonzero_time": 0.000839828,
+      "peak_eroded_energy": 34782.2,
+      "final_eroded_energy": 34782.2
+    },
+    {
+      "source": "course",
+      "path": "raw/mengweihan/glstat",
+      "git_blob": "2d067b932b119408ec314285f6a0540ab7220c1e",
+      "source_sha256": "3f4aec40502e54b20a0e7bea6aa4d8c07884e563d4868546018b78a2b4526179",
+      "full_job": "2229016d331e40eea517a4271293f28c",
+      "compact_job": "3a304d32f0f54126beadbcf3e52ffc4e",
+      "energy_csv_sha256": "bb1500141fbd200b3d083b29b98d763ed5f7825f820c2f800cd8893b1239567c",
+      "states": 1001,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "course",
+      "path": "raw/nested/glstat",
+      "git_blob": "1222c92725005cf6b250e8ca904831fa5d0eb0fd",
+      "source_sha256": "f0b9d80f623336dddede0a7ee6eefbc5668f4713b1c673caf366cce1509c41a2",
+      "full_job": "c5cd3e8c21b0408d85630be9838979e4",
+      "compact_job": "d82bfb930437456db2680a81dbec9f3a",
+      "energy_csv_sha256": "528e80b00fb36c86dd3978764258486abe6ebe290bec272a93f211cebb3d9656",
+      "states": 1001,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "course",
+      "path": "raw/nested_plain/glstat",
+      "git_blob": "c1e4b1211ea91eff9b9b3eac45995c6705d6955e",
+      "source_sha256": "78291530325048fdaa1f8ce86b0d3ea01d73ed3506a7412a7a5ac3ac980294cc",
+      "full_job": "92a8c7934f0f4ceaa425106bf20055d6",
+      "compact_job": "d6baffe240494b16aa2c414d7aa0e63b",
+      "energy_csv_sha256": "1536e5fc5c41da4820fd7b5f0aa0b30c99f3a1a35ea3d9b562085a37dda1e622",
+      "states": 1001,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "course",
+      "path": "raw/nested_separated/glstat",
+      "git_blob": "0be3dceddfb6840b635bb3d50d722702bd864711",
+      "source_sha256": "872abde09fb43e643f61deb7be52507c2cf01e84648156426b94e9211dd5cdf0",
+      "full_job": "9c13e9f998e745a09b94a727ee05a9a9",
+      "compact_job": "8dd0e1ef03954f9a89d8004a4228ceea",
+      "energy_csv_sha256": "9b1ce6f2d25c795c8b0aea9b1f3c9cec267efdc5f80e7563474e2859d629dc57",
+      "states": 1001,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "course",
+      "path": "raw/nested_separated_T25/glstat",
+      "git_blob": "d37cf8a0cd5f050ec4af18fb19d1bdd5ecf90f71",
+      "source_sha256": "0c48f8bab79251a89ee467226f7cc3931075d440ff952dcd2e571c96a6512224",
+      "full_job": "86e5c4d198f247b7b6ba12cbd4259d14",
+      "compact_job": "a4ab1a20f09b445bb027b6341927a477",
+      "energy_csv_sha256": "34a653671b007d05cce036d47946b1f9311067b3ec61e28947f6bf45f13912a5",
+      "states": 1001,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "course",
+      "path": "raw/nested_separated_T30/glstat",
+      "git_blob": "bce3b68f7588e0a11140acdcecaf2df1c3c97e7e",
+      "source_sha256": "2925d701bfa89f6973fa07c1aed73e460869025a6e21d5936a2b3a52866be5bb",
+      "full_job": "a301f5667af944d0a8397b9223a93824",
+      "compact_job": "5a20f2273a444d26a6408521f43dc27d",
+      "energy_csv_sha256": "a6a164fe144fc030acde15aca63da287b05acf53e94b03f13c040978696a51e6",
+      "states": 1001,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "course",
+      "path": "raw/nested_T25/glstat",
+      "git_blob": "7458f472df37d61d438c29e53b4304b79a9dada3",
+      "source_sha256": "f93a6873cd6ed2dee9f0f59cac986c91aace0a716f7d444842b1309a7735b798",
+      "full_job": "37bc284796e64e94bcb0cc84f68e6b3a",
+      "compact_job": "4bc671c19a3245aaa2e55752b8782722",
+      "energy_csv_sha256": "2e5b21ff09b745761fe1f9f2139005db2458cdbb2c0bb819ea953a52edc4578b",
+      "states": 1001,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "course",
+      "path": "raw/nested_T30/glstat",
+      "git_blob": "2a4613bcc60eaca129c4988799a1f369c00af489",
+      "source_sha256": "280a52031c30f7743dd01fb17462e0fc540352f87e7635c4aea91f6c01042186",
+      "full_job": "934d30e0df2a436999c841b5debbe815",
+      "compact_job": "8cddf3afb7bf42959c53ea0e535aef60",
+      "energy_csv_sha256": "a71d08acc5846585b241ac17474d1510858d4cc2717f1db3f60e497038d0f1bb",
+      "states": 1001,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "course",
+      "path": "raw/test/glstat",
+      "git_blob": "6c43769ba62011d84f27bfe6ba71c1acfacd82a3",
+      "source_sha256": "79d39671c63b3cddb457e8a8f27b79e0a07320f6a382e3db55cc47ae4cf0eebb",
+      "full_job": "acfd94bfee4a44b5a86e27ce81c0a413",
+      "compact_job": "ddb554fdfce741b496b08dd7560df37a",
+      "energy_csv_sha256": "1d8124c4c5b125db1aafc81a727c03d2f51a76bc0fcca82168d4ac4ba9a4af99",
+      "states": 1001,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "course",
+      "path": "raw/wangluheng/glstat",
+      "git_blob": "8f0421e763dcfd94ab3dfb6e5dfcb1b8909771b4",
+      "source_sha256": "a23d1a18e6b34d62698eaa3a24e4c67e4d7cd0f885caa573487dc1d071003a5b",
+      "full_job": "042acf1fe163409ca7b5d3f87cc4cb4e",
+      "compact_job": "e14cab8842df40d78122e8762a367a4f",
+      "energy_csv_sha256": "facb5323a834382689523a1edf0e0ce0df61d064396f20e1fa7bdf6ae3c9e4c9",
+      "states": 1001,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "course",
+      "path": "raw/weisizhe/glstat",
+      "git_blob": "7d4571df42b4306a97e0eb7c791f197ecb79d5ca",
+      "source_sha256": "3f8a467609b604e1f1f45a32a8ef299ae9ff8f9fb315144f4152d8df32d27011",
+      "full_job": "faa54cd8b2d3414c9ea87f4271701310",
+      "compact_job": "73ad6759806a42108c00a9e7fbb70334",
+      "energy_csv_sha256": "f0fcaece67c271d4e885ba1d3bd3c5e3733f1ba1cff980a35fe6dcfd4634f9ee",
+      "states": 1001,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "course",
+      "path": "raw/xuxinyi/glstat",
+      "git_blob": "e27f01a305e819866c87d1e6dd204fcf959b4d54",
+      "source_sha256": "c65e33f1278f821c504fe6f4f1b749191c0e1f440650928e3e52fab507a463ac",
+      "full_job": "a29fdf8ae2b0470096c4c47eb978559c",
+      "compact_job": "433d00b1d19f4fc6856d0a72143a1bfb",
+      "energy_csv_sha256": "8f6b375992b3ed460e5bf63021cb9154c59306c3e2ec060e842ebdd627688bff",
+      "states": 1001,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE01/AB_s1/glstat",
+      "git_blob": "7019a7bf17d54b4515affa27a22e28d7bbf5d404",
+      "source_sha256": "6f33cafad34343e634e0f9886fdda7a881d50890ccda6e8c1851f0bb522efaaa",
+      "full_job": "4a219897894c4fa69f3543dbdea3f92a",
+      "compact_job": "8828f870e72447b2bfdec535792ae6b7",
+      "energy_csv_sha256": "a05173e6349adbe5c7bd1f15da75059ca28990106decee88451123598afa5c6f",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE01/AB_s2/glstat",
+      "git_blob": "9babf79679d20c833d29eaf502eabd323c143899",
+      "source_sha256": "3019616b2f453ca2211b75fe29cfaa57de65a2e20cc126080d6956e7f9d1493a",
+      "full_job": "4b99170abba945c89fa58a6b9e858933",
+      "compact_job": "68faa4e2f8244e96847eff075edbe4fb",
+      "energy_csv_sha256": "dc7e1b07227ee50f84ff6114b23ad3375cf075b62582e42a8c16e3186a3313a2",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE01/AB_s3/glstat",
+      "git_blob": "a972f3dde1b9c0c78a09f38aa2c74b59f0ce382d",
+      "source_sha256": "6e6a70380694400ccbe790c19302911607437a7a5c164ecdba416768e1c54472",
+      "full_job": "146ba908c96e4175987fba2863be559e",
+      "compact_job": "709c1c99f0204c278ed6520f924a898f",
+      "energy_csv_sha256": "a6c5050a3f2fe0bfb3aa0993177d4483e108dea632a4904b5d039ecdd09f108c",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE01/BA_s1/glstat",
+      "git_blob": "aeb97c62806f3f9e53c97e9ac7ddfd965f75316d",
+      "source_sha256": "05f1ea10e5706cb0d406e06756b84b81643495f1ee3c5dc534a4e4ddc7262369",
+      "full_job": "520338e6b20e4582a593aff0a275fcdf",
+      "compact_job": "96f0e5cda3bd41d3b4f8e3dd802ab624",
+      "energy_csv_sha256": "5426ef587f17c5031349f54946d52e6cf17e5285a34781a2871a6d3b9c096929",
+      "states": 400,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE01/BA_s2/glstat",
+      "git_blob": "f5e9894481a23d02986b19c61673b3e34665c46b",
+      "source_sha256": "adb2ac613b24069aafd87e91345e5b6dcb5c04e6d1bd5726b6d658637e492f97",
+      "full_job": "a1cf55ef65c34b0cbcd4e9693d061f6f",
+      "compact_job": "26ff1977f36c41c1a2b05cbe6b6b7677",
+      "energy_csv_sha256": "dd3249c3ec8f98e25393cdf74b2ebf5c131df5f94c5c70ed7a9a83e1a7d07886",
+      "states": 400,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE01/BA_s3/glstat",
+      "git_blob": "99d98cae7533a328dc3d4b5ebcc2fc55557ce0d4",
+      "source_sha256": "ada04b223678d2693b5d737552667afe0c354d3bfadf3f6a11a88767df7a6693",
+      "full_job": "223cd972ff8d49998f72a4f5da3eae4d",
+      "compact_job": "b12d4a0bbd3d49ecad9aaefe77551dd3",
+      "energy_csv_sha256": "c00a08c682b8ca97f51bc4bb02baf6c3b283567d51f07506cfde74576c8bbeb7",
+      "states": 400,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE01/U_s1/glstat",
+      "git_blob": "9d713ffc46066a0d44cebb71052adec13080301d",
+      "source_sha256": "87874d9017537325d462c774b5fa8436dd7cf86a31aa92dad9d476c583e6ef75",
+      "full_job": "7926db41ef654ddf901796f62751d37e",
+      "compact_job": "8a7031a359a845d096d794cfb200dcc0",
+      "energy_csv_sha256": "1e22b84884bf44d2200b202a70870935e5ef7ddad5495c4fe10265e96ae3c546",
+      "states": 400,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE02/AB_s1/glstat",
+      "git_blob": "96e6c9b9c4b7c63cab31ce74e606267240a52996",
+      "source_sha256": "f3abcc62f46654d5e20ed9eb209339141be80ea7ecf616b972fabf865eb5bcf4",
+      "full_job": "01d0b699dbac4011bd7b51aca4a2528a",
+      "compact_job": "608289e86b224431ad7374a5d1f01fd7",
+      "energy_csv_sha256": "7416142293bf65c835ac4ae81ce72835c8eedf59e009dc2c86579cf68de3c378",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE02/AB_s2/glstat",
+      "git_blob": "6ee3c6bf2b239974cc0f3a8bc9d2208433fc314a",
+      "source_sha256": "3eeeb727704b623191ddccdcec500aeb58cfa0666ca4f32f0ea5ba87df0390a5",
+      "full_job": "39d50fec81ad4acabf624b012423229a",
+      "compact_job": "9ce00152d1cc41ad95d4c512caf41a2f",
+      "energy_csv_sha256": "164dadeff67dfefca74708dc7a019fe6ccd14c8b03391e79d7e9b632f03247d2",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE02/AB_s3/glstat",
+      "git_blob": "d36abfd41ee90ca220471a8db02f76f71ad330de",
+      "source_sha256": "4d2ee22480f8a31c9e5228a560c06cce8cb5782053a924fa17bd0e465aed240f",
+      "full_job": "4038043d72db472880b13ccd08c2e9b0",
+      "compact_job": "8630429af6954da0a8fb9003a99bc101",
+      "energy_csv_sha256": "25b9ca741b2cf079ce43bf1386225e503d23b10e007aa1ebd9c0e074d8867577",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE02/BA_s1/glstat",
+      "git_blob": "5dee8e1f575b500dcbe0abfd1bdbe8d2e44a6715",
+      "source_sha256": "868b700175e9bbc56c0b4f333aaba81fbccc5f75b09b514b2b9f5b022d07e0da",
+      "full_job": "7a02c1a8e8c5433487bbb3e1e14d6985",
+      "compact_job": "d39fb328476842d4938733ffaec59955",
+      "energy_csv_sha256": "2d97f01780d16dc9626a9e36645e23d4801b4b0676c1c43b9fcd054996fae6ab",
+      "states": 400,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE02/BA_s2/glstat",
+      "git_blob": "dd3f23395c78712d6ba1c90ddb56264b6b15eb3f",
+      "source_sha256": "3df03ae0b5df0387b245a27dac9158d73ce9aadf0f0a3b54fabb3ab9c3c8fe2d",
+      "full_job": "5d7820b129e847159bd592378586b9c1",
+      "compact_job": "324fd37156444331a640bfd2eb3613c0",
+      "energy_csv_sha256": "27b78432692f7ce0b557cb23292b57dde9fcf7365ad7413c57c5396327eee211",
+      "states": 400,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE02/BA_s3/glstat",
+      "git_blob": "fa14ce7888d2c91bc8ef91c9001738f0c8f459a4",
+      "source_sha256": "4be3333d671a5544eba1a1ecd4209f888069e8789f9ccd736b4928cc32e3fe01",
+      "full_job": "ce29c39ed6ef400c82fa5709c6d8d7ce",
+      "compact_job": "83da1e55557d4116b9684b9b08e68ed4",
+      "energy_csv_sha256": "562b2d0ad8f31c21da606db527aa4592a2a2ca7834643a6d38e1bd84186dd271",
+      "states": 400,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE02/U_s1/glstat",
+      "git_blob": "e72270aba269e6df695acf6a0e5c58f5f21c56f9",
+      "source_sha256": "7ad0772983809accf589ec1b98ef11c611dc62c98daee49bfc744b5fa3ebf16b",
+      "full_job": "88091574acc14e1b8d984266d215a326",
+      "compact_job": "82c11e0dc05640548e7303d3d27565af",
+      "energy_csv_sha256": "537b57ad6f193acc2bbc90be570002a3097818dc20d582304d9080026977c555",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE03/AB_s1/glstat",
+      "git_blob": "55eaf2cd5d3616618db850fb6d237d9e01091c99",
+      "source_sha256": "92344c6b0544bc3900bc114db537d5d3c61c1e17d07ecd74d3ff57357f69e457",
+      "full_job": "a50e83ae97ae4be2bf3d608642fc7de6",
+      "compact_job": "b8644ae0fab94e8d8ac7ffe5cfe594e7",
+      "energy_csv_sha256": "f8a8083cc0a92ad12533970d3bf211307e9e9a3ac953a9ee4bfe7c74a701ace0",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE03/BA_s1/glstat",
+      "git_blob": "8587a7259168892206146d59f06cb17415ff14ff",
+      "source_sha256": "4e887a821ef52cd799186dc84ead460920671d9f99d5a0ca208532fd28d1a417",
+      "full_job": "8e96e9fd5f6f404fabe9a5a7955566da",
+      "compact_job": "98d6c0284e244cd8aaceb553deb6f5d3",
+      "energy_csv_sha256": "1fbc0b89272119040c0ad1ecc9bafd14e187cd34efcc2542928b154bbfe4678b",
+      "states": 400,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE03/U_s1/glstat",
+      "git_blob": "08385d5d81d7ecac9ab1d8560bc01d87a284afb5",
+      "source_sha256": "2d087e5eaa61c22dccd99d0dffae6431c18c97f748a2c3c9f4d48fe3b2e1ab08",
+      "full_job": "b15b0047eb6f4ad58e453d9b8897909a",
+      "compact_job": "f502882030db4c1789383dea14313e34",
+      "energy_csv_sha256": "bbb50d0e99ae42e6a9bfd9cec5869564821bea6260b0ac3fda532f8411a5b289",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE04/AB_s1/glstat",
+      "git_blob": "b4a067f40ea7f8aaa3f9ca73f470c396582b9b30",
+      "source_sha256": "33eabfc554fec42fa5a8e9c214cd3fd3f1b36163c97ba01b5003cdd28d07f8a9",
+      "full_job": "c8f3e267ceba4c3bb0b70622f5c085d3",
+      "compact_job": "7d22c7d8a3a547e6a660882c3cc07d7c",
+      "energy_csv_sha256": "c0be5b8c4acc8adc85475e694e08c217d1660ab05939910dae79b75dde6da87d",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE04/AB_s2/glstat",
+      "git_blob": "095a5707022177e842e1f87fc582b07c7c868542",
+      "source_sha256": "55682b9a60ac0cac121e2ba494ae097142274855c3b3332228539bd4c3292c28",
+      "full_job": "9e89a045d5f84282b9380eb797342f7a",
+      "compact_job": "70156eeba3484a8f94b159c940895aab",
+      "energy_csv_sha256": "8ba13ad7a0cc6b3f42f27989ed6b351ef79c921eb4da9547ddc9bba2a3d5ec90",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE04/AB_s3/glstat",
+      "git_blob": "5a5eb0e5d4fc472bf51915bc42126bc42a72af95",
+      "source_sha256": "8298520716aaae02e7a4208b77074dc30da41f1f8afdb4165c5b1b262bb55b4d",
+      "full_job": "991f1129123944c1a703e16990b37ccc",
+      "compact_job": "1cd8b39d60be4309a8170978dc68d072",
+      "energy_csv_sha256": "6dca94d95a51be19cc6856eeb1b6c4384c5a775125ed5733c199a6826aa0d3c6",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE04/BA_s1/glstat",
+      "git_blob": "8b85beb5fe0b89abc4a9862bc205da0744b19514",
+      "source_sha256": "9db65a259a0f95b97dc4791756656ad7c5d18c9a170fa3e6ee5d4a1a923056d9",
+      "full_job": "de4138452a3a4d748a87aa769b554c6e",
+      "compact_job": "a2160e1d666d4265b39785cccc571f7e",
+      "energy_csv_sha256": "c73f4ee27a0b46c0b5cc6a1ed98765e72cd8544dcd4d5acf14bb0ce5d51e8d0a",
+      "states": 400,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE04/BA_s2/glstat",
+      "git_blob": "48e15d11d8c3930c85a00c695781a2ab8549972e",
+      "source_sha256": "7a516c365ea3e3c593d916ea1c79bbbbe6046d10a3b1b407f8336d216871bebb",
+      "full_job": "ce6770d6964b4a7eb37f05b03470e942",
+      "compact_job": "3babb454c2694f079617fbad1c20862f",
+      "energy_csv_sha256": "29d934bb9f360d63761abef6410e56aafaf99e7219fc3e11522a348c8cc53509",
+      "states": 400,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE04/BA_s3/glstat",
+      "git_blob": "330d682931608102a935656e6bdf48643eaecd4d",
+      "source_sha256": "b85c0eda21c17ba5fc03690f5823e4f64a2bb06dd799a50bdbf85a56f5e55edd",
+      "full_job": "f969b69083ee46b39ae71fce36351b63",
+      "compact_job": "468ec01dd8b34c77a37ad039d7373b57",
+      "energy_csv_sha256": "efdd781c4ac01707160db0141893298afdf9016fadb90d1d9def3051e883b39a",
+      "states": 400,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE04/U_s1/glstat",
+      "git_blob": "f528d340ef24f92251c1e0fecb53883920662e5b",
+      "source_sha256": "b2f5ec808751f99329298a17dba195bf5a04e3eee157f83004aec0cb098dbfe1",
+      "full_job": "feab4189b5414a319e0cc5cbb767c2eb",
+      "compact_job": "5da977dabf974a82b7cd56d45d57c662",
+      "energy_csv_sha256": "023b854b75bcc3cb2cc0ecf455d0a40f7c7f2f038eaea6a51f13573ffae51789",
+      "states": 400,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE05/AB_s1/glstat",
+      "git_blob": "dc988066be4ebf9c3ee6fa628b1be13dd911d817",
+      "source_sha256": "5222dc75b30991139c59fb404a4ce8c44e0b2eaef87dbcfecccf293f415e3ca3",
+      "full_job": "9ad2364e2b6c4c17b1b64495ddc59bcd",
+      "compact_job": "77214d90937f44e3a33c6a607ef8020a",
+      "energy_csv_sha256": "329d69e844de6fc9dc7db7cbb648fb7cd3e9fe7e3e61d7cea00ca178871f6d52",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE05/BA_s1/glstat",
+      "git_blob": "46602951c89b961951fce02a7e88631cb8fed4b9",
+      "source_sha256": "a01d020cc730dd7ecf51ed97c09bc70e677979eaa7a8d1ac3445354cfe74d17e",
+      "full_job": "8e87422165384e46b317d1ae77627eed",
+      "compact_job": "2d461de394024f8abcbaa8dce9356083",
+      "energy_csv_sha256": "c2a3f2bea1a4e00cbf8e67928b8d89901718b6a52b4ba8abe2ba3e48f1bf8ef3",
+      "states": 400,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE05/U_s1/glstat",
+      "git_blob": "70e4a7c78f282788dfb4c4ee21da72288cdb0ece",
+      "source_sha256": "fc2363204e082473b5d13ec70369bed8a4e77f5f08de646e0591d1835d59509e",
+      "full_job": "bb0064eed81a4ecdb68b9bbd693c26b6",
+      "compact_job": "4670f244f83942f98e03e247fb522535",
+      "energy_csv_sha256": "54d4375fb1ef5a31eafd424128c867014349573ae15712a38c05d4bfd1da20cb",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE06/AB_s1/glstat",
+      "git_blob": "ade4f3cdc11cfbea42d6ad2f9dd57c68e43a3039",
+      "source_sha256": "aba7765bc8471ca0ff287e1b1a010329a9232a840bb6ff90945697fc14948699",
+      "full_job": "c14aa24bcfbd424cb36143f90f9b1792",
+      "compact_job": "c0faa6bbd2c2442a83aeca8b5b787d45",
+      "energy_csv_sha256": "7f72b5813040f2211da4f603ae757a18cc6b7ccf6cc2aeb3f9a3891a97969fa4",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE06/BA_s1/glstat",
+      "git_blob": "ff8726e6da789e4077541cee37f046121e2972b5",
+      "source_sha256": "0c0d66a89d889d61d95b43463adb42bbc80449e981d1963213120ba9c6408e40",
+      "full_job": "e54ff6dc6da74aac829361bbfbebe2fb",
+      "compact_job": "aa4ad1c76cdb4d1a8a8dbf78e3766133",
+      "energy_csv_sha256": "84b2f88492e914bc988724d837ea10d1f8d078824fd38c8742ba8c7f5c4edd81",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE06/U_s1/glstat",
+      "git_blob": "9571b8dfbda28e68067b335e727807a7ebdab881",
+      "source_sha256": "af13bf23be25a5b747f8c35651a874b2b6582ab8cb5b14bf7fc2e053c1202a26",
+      "full_job": "8a6f19eeac334c93a791d4199030c0e2",
+      "compact_job": "402f7ef7f5da47e384062f51af62d3b7",
+      "energy_csv_sha256": "d29d846336fdf8761994aa18df683171f7196bba20f54c10ad1770ed0cf098bc",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE07/AB_s1/glstat",
+      "git_blob": "4c568f6d1514f99c8a50fbe2d36b7bc98c20400c",
+      "source_sha256": "ef30f0936ee3aec2702835cbde38e01e2ceb0abc3b085213b633e296cfade2c9",
+      "full_job": "94ae14ad08234bcbba9d2ec80b9526a2",
+      "compact_job": "852897a374fc456eb79cb18b2b950e1d",
+      "energy_csv_sha256": "0e8944eecf6c54e979c3ef32ea5cd79de039b5c051a407a3c43c92f8de17d513",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE07/BA_s1/glstat",
+      "git_blob": "0c0064a6ac646565c3cece144a857fc1316a2296",
+      "source_sha256": "4759be262f4d4c2aa1316f2ecc7a1c989ed4fd6bb55e28103d152218fd20f9b1",
+      "full_job": "bb54ee8ee24f4249ae1b4bcaf607cfdc",
+      "compact_job": "c127383b451a4ff1a9fe0bfbf231ce1c",
+      "energy_csv_sha256": "e1e8ac4bf9faa54d8a937cdd302e098ff348c69c281fd2010a4b5a5ce0b765e3",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE07/U_s1/glstat",
+      "git_blob": "5750d1a6e44e454e72a42b69798602f7d799edcb",
+      "source_sha256": "af79bc8b0e776b46147535d1fd3c4ba5af4003582444d7e81e3a4b4b38495fbf",
+      "full_job": "71be385a62a5405f991d9a310d05ed64",
+      "compact_job": "c58a5d4f80c4428cb574a9207b47f571",
+      "energy_csv_sha256": "51bef239eadf220c02e5dd466d3d2fc681edafb0adf14722bc74955c1468ce2b",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE08/AB_s1/glstat",
+      "git_blob": "0381465ad27168ebf38a68493212903a0b79d549",
+      "source_sha256": "9c6cb399f0fc103abf98f31b5ff937d1f3d44e21752ea946f0e855ff7efd539b",
+      "full_job": "dbd3e72e7d7c4e918f0a74cf65b35289",
+      "compact_job": "1e79ede0e2be48f69796cd165373ca1e",
+      "energy_csv_sha256": "5d2857e23f6b21157156fffbf8b6d1584b5ec638d87ee6cf270f825ce9f556cd",
+      "states": 139,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE08/BA_s1/glstat",
+      "git_blob": "b46d6d8ebe9187721f05d599265d70b1baacf207",
+      "source_sha256": "67dcb1c0003e466c11b9f19de88b4e7e2a85e5035ab44520179675b958af4e8f",
+      "full_job": "b7da1670a4e64d22943fa3977fbd6073",
+      "compact_job": "d3463204ee6b463eb2e79e0de4bb1ad3",
+      "energy_csv_sha256": "a1304267e2932d0022cc06a4855fd219ec9b3bd54efa3d050d44d039f4db3047",
+      "states": 35,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE08/U_s1/glstat",
+      "git_blob": "5fefef9c083fc32cdb59e112d47086efadb8d5d3",
+      "source_sha256": "1b5f5cb7628bfb472c50810d888ff52fb6783c6a2ed2359b4aef83db93ef8b2f",
+      "full_job": "64bfee1ea8f04a60864239ac101756f2",
+      "compact_job": "e71adefb4eb94bb2bd9f2d1b01fb9532",
+      "energy_csv_sha256": "17d379ca13a816ed605706dbf07aa8aaf28b58549b264e90748d6ad655e94856",
+      "states": 35,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE09/AB_s1/glstat",
+      "git_blob": "07f4306c385f21106152de9a7b954ca31e0eee7f",
+      "source_sha256": "e96848bc42f68e64864d95cf93675bc2b9b42198f30c55f92b061565f759f990",
+      "full_job": "837dfe98a6b94443ba92002818043130",
+      "compact_job": "4c3939f265e64ff4a411cb40bfedc61e",
+      "energy_csv_sha256": "dc1469f6166c3af7975ff52900ddf3ca8d67616d802847d4d9da2917d1e6b72c",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE09/BA_s1/glstat",
+      "git_blob": "97c2d346ecdc978e83a8dc05371c8faff9c6b10b",
+      "source_sha256": "81ac9405970850dcd5c3abdd1d9d2a7778f8a1f9f6621627cd0de1ad5d89b75e",
+      "full_job": "93f9c8dd4b72431892b931bc0b2e4f9b",
+      "compact_job": "b0e4f8e2bdcd4fd8b1f4dc5f25b4b849",
+      "energy_csv_sha256": "ad6a393659c1312a534a27ab5e821fe1436ce8c14f01e12c68563f9878e8a418",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE09/U_s1/glstat",
+      "git_blob": "f3d0c346f0a23f55dacfc9ccf33e6198899f2432",
+      "source_sha256": "15899396dd1c62eb082100e877e29b178ee3604fa3439a1cc19a4c1c6eb4df4a",
+      "full_job": "bff582ffcd2c40cebb0cad2a25a3ec04",
+      "compact_job": "460f4a67498e4844ad4ae8b7879d43e1",
+      "energy_csv_sha256": "cf517a742be70b1af48fc940951e79423ffbd49a7fab43941f544c32ed760083",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE10/AB_s1/glstat",
+      "git_blob": "32e3fe4a46fd772447b70bc51ac8af6bad4809c8",
+      "source_sha256": "abcac6710fd5c832790068511953ea3074482f13e5b4f3b5334be01176040c98",
+      "full_job": "07b45f81bc9944e984ad3124c474a20e",
+      "compact_job": "bea9bffc1e894cfca650bfb18cf17bb1",
+      "energy_csv_sha256": "2e6a23d8d726bc30d3bf4afca2cba6c4caa1c4210e564278abb20276e5cfb27f",
+      "states": 42,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE10/BA_s1/glstat",
+      "git_blob": "e7e467098a60114ecd12dc29a14d2baf29af520b",
+      "source_sha256": "48892b9f62c72256c382c8652f82d0c07a7971884955a5f5fd4ea295f4b97fb0",
+      "full_job": "10de9040b75c4bbe9cab701e1c1dfe5d",
+      "compact_job": "6da12e23b4fe40d396213dfa9671fde4",
+      "energy_csv_sha256": "e0b92f497f47ba3c26b5c84bea2fa8d5345e232756fa84f3cf315fa5d003d3a0",
+      "states": 41,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE11/AB_s1/glstat",
+      "git_blob": "a437b432e3c26f3f736c560e56a3d281a748eb4c",
+      "source_sha256": "123f137fadbe81d768d4d79d95b0c8bd2ce6ad8807325731840e350504382ae7",
+      "full_job": "6a0f8224e069496fbb84d1e46a3175ad",
+      "compact_job": "819a7e6845214e4ab3b0ed55704eca3f",
+      "energy_csv_sha256": "a601957547f525afb5081ea46b1aba59b9e493fecf6d72074707d3c6897a51a3",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE11/BA_s1/glstat",
+      "git_blob": "2a86763a199df0321e53f48619ff50353b145f58",
+      "source_sha256": "708e6c015d54a84281bb2b097b654f47fee6d46ca27a9e3052ada4350ec72229",
+      "full_job": "f299927ed48c4be8893175119a07a19c",
+      "compact_job": "c992f81d6dd747e5afa02a727a167d42",
+      "energy_csv_sha256": "3f65f15bcdd55e1c7a9060bac2d958122557710a00f61910c85cf5fd7727133d",
+      "states": 400,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE11/U_s1/glstat",
+      "git_blob": "2639b71a107207a40fbc90b7bcf9b131058d0193",
+      "source_sha256": "7c6cf0500993b46aae7efe9bb6da910220f16865a9b1bbaac355a7af12ca9b78",
+      "full_job": "0322ab00a2744695888ff2f47a05a3a7",
+      "compact_job": "d7e6f3d66c284b699be51c25b4286e23",
+      "energy_csv_sha256": "b4d78913f91d538fc6ef2335952210c9ce273571040c94f62243422a1c71d7fe",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE12/AB_s1/glstat",
+      "git_blob": "ae36890e4b27a03df86048880d5a500972982e56",
+      "source_sha256": "ee4608346a5a436249f9329cd474819d584f2fc7313df7ea7d81838227f6435c",
+      "full_job": "d2434411515a46c9a6e7d88205410384",
+      "compact_job": "b8a63a28584f4ea48cec19991cd797f9",
+      "energy_csv_sha256": "d866cfb3689799ecb7fc14e45a88b0babde430531b3846fb91d87316d179aea0",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE12/BA_s1/glstat",
+      "git_blob": "000f1282a78dff396a1672b10fe1985b9749b3ee",
+      "source_sha256": "f5a9cbe7aa88fb4762564b9f133f5d51ba3de78aaae15ae026879522d1912a97",
+      "full_job": "b9cc27f98d3e43048f29c733a41f7e0a",
+      "compact_job": "17d37babb0cf4249963e0ba6d512915c",
+      "energy_csv_sha256": "b70348e378bf240a92d2eb60350f1d4a7a977b28f10bf087ba585a40d48b2757",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE12/U_s1/glstat",
+      "git_blob": "72b5ed99d755f969dea91a67e6fbe9e5d86c5692",
+      "source_sha256": "0317ba21762869eee0bdc01936b5f6974f12ef47dbe96284172b4dfa19b9150f",
+      "full_job": "811f90c5488445708daa5ceabe0dc803",
+      "compact_job": "16e7d3aa15cc483c8319f846179dab7c",
+      "energy_csv_sha256": "c10b9406e975f59c9510d2f4f08afcf63da504d0bcbecc0594a7bd69a488ac81",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE13/AB_s1/glstat",
+      "git_blob": "e25d223757e7543895b30c5b915b112c26889d29",
+      "source_sha256": "c7986f5cb4deb5badf74e76400b6e44bf514b1b03a69ab3a2112809b32d772b1",
+      "full_job": "89501b672b704f0f9052430d093d7106",
+      "compact_job": "9bb67d0a41b2416eb7fa033dbafd1808",
+      "energy_csv_sha256": "5820ff4f0a5e1dbcc21511e93c50ddb1da7cbe0a388c1c2d3071de68ec6d6ccc",
+      "states": 400,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE13/BA_s1/glstat",
+      "git_blob": "866cb061b7143bdad56206c82b0755b276c46e40",
+      "source_sha256": "3ff73c4a6d03a5a1dd2071113780c5fac104db134731f8a3b76d8d758a928328",
+      "full_job": "89b33711aa9f43598a8cd64c3261db64",
+      "compact_job": "504aa91445d84320ac213b4c284ed2e6",
+      "energy_csv_sha256": "da6664289c725feac0db77e7403e0a5e99e441b534cbb87b6053eb3c658cdd65",
+      "states": 400,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE13/U_s1/glstat",
+      "git_blob": "8792d01c57c44ac03cb74210295fabd2707baf03",
+      "source_sha256": "fa07720d045271aab8a7bc1b948677ef32917e46bc8b1e94d76dafca0c2148bb",
+      "full_job": "0e92d0d44a554d4eb637e7a39ec0c88f",
+      "compact_job": "2be5ba5c77a345539114619f2a020ef2",
+      "energy_csv_sha256": "a0ad652d07c3d903e21ba34090d00cf1c46e29d31a3ae404e967182919b89e2c",
+      "states": 400,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE14/AB_s1/glstat",
+      "git_blob": "30401fb8466e0a2e4cdede60c63dda1c5111faf7",
+      "source_sha256": "0ac37d052dfc73d24a51ea11021366008f59c0610c10c558f22281306a52f934",
+      "full_job": "ae7e4c91d00d410e8668b3ce8ebf3f4b",
+      "compact_job": "4db5ad139a3541b2892db2dacbc8af7c",
+      "energy_csv_sha256": "4d4ab6c4bfda2a6885130c706c5c1bcb326d81c1f8313ea3147e03154e6f2b4a",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE14/BA_s1/glstat",
+      "git_blob": "bbd0b98db8696b993df648201d2ef257f1434aed",
+      "source_sha256": "f3752f302e04fe91ff723a05bd71e78c9f61c7aff9e00a822a693950b2cbccff",
+      "full_job": "27667fc21e9e46b792357b54c82a458e",
+      "compact_job": "c25891e79c30477681078a0660babe73",
+      "energy_csv_sha256": "78114cd68faf316dbb08ad8dfdd0d044d9f7ad93117884bc4db0a9a13c611b13",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/FE14/U_s1/glstat",
+      "git_blob": "f4c759de181c5b2d3e71d3357f940c75cd575054",
+      "source_sha256": "76fbfec05a252ca773c8aeda5fec099e0265f85174528298c4699fe2012e6ef2",
+      "full_job": "989459c9207c4e5aaf3f66ee3fbf922d",
+      "compact_job": "089ccc1725e84dbc9114b1007fec142f",
+      "energy_csv_sha256": "b2d20bd2000332d0a91e8ec50c11a922a5789477f251f7cdfd520337b699c74d",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/UNI_mu1_V1_fam/U_s1/glstat",
+      "git_blob": "93ea8080859e3d85e2969496c6b8f8a853afc705",
+      "source_sha256": "fec3bf65592c4133cc9bc8e28c4a788b026cbe0fa66adafedd1ea07a2d59bd73",
+      "full_job": "912653849a914a39b91f70adc3a20dac",
+      "compact_job": "29267b86146140809849401c99cbd138",
+      "energy_csv_sha256": "c41466531d204690ea6c8f1cd200b67388fd813f10b747bdaf2afc70b477855a",
+      "states": 400,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    },
+    {
+      "source": "bilayer",
+      "path": "data/raw/fe/UNI_mu1_V1_meas/U_s1/glstat",
+      "git_blob": "b95fa6250602cc7092b14f91bb51f255f4d61c4e",
+      "source_sha256": "5187e9a2422c801cb43b0c82fed3f83b27bbabe1935ea1a3f59fcb5ff3144e15",
+      "full_job": "730b09411630449e99e1c5e9f3bb05f8",
+      "compact_job": "ab340ee97e6445309a538555f6f3437c",
+      "energy_csv_sha256": "d42d83bc455da4e97e5f6961807a6c931768629f7ddfd17b085de40e0e61127a",
+      "states": 401,
+      "nonzero_components": {
+        "eroded_kinetic_energy": 0,
+        "eroded_internal_energy": 0,
+        "eroded_hourglass_energy": 0
+      },
+      "nonzero_total": 0,
+      "first_nonzero_state": null,
+      "first_nonzero_time": null,
+      "peak_eroded_energy": 0.0,
+      "final_eroded_energy": 0.0
+    }
+  ]
+}

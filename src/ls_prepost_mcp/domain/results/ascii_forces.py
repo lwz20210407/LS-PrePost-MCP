@@ -14,6 +14,7 @@ from .lasso_backend import ResultsError
 MAX_BYTES = 256 * 1024 * 1024
 MAX_RECORD_CHARS = 16_384
 MAX_RECORDS = 1_000_000
+RESULTANT = "resultant_force"
 CONTACT = re.compile(r"^\s*(slave|master|surfa|surfb)\s+(\d+)\s+time\s+(\S+)\s+(.+)$", re.I)
 UNDEFINED = re.compile(r"^\s*interface number,\s*(\d+)\s*,is single surface-resultants are undefined\s*$", re.I)
 SIDES = {"slave": 0, "surfa": 0, "master": 1, "surfb": 1}
@@ -82,9 +83,30 @@ def _id(token):
     return int(token)
 
 
+def _resultant(x, y, z):
+    value = math.hypot(x, y, z)
+    if not math.isfinite(value):
+        raise ResultsError("Force resultant exceeds the finite range")
+    return value
+
+
+def contact_side_token(path, entity_id, side):
+    """Identify the written side of one contact in a staged RCFORC file."""
+    tokens = set()
+    for line in _lines(path, {}):
+        match = CONTACT.fullmatch(line)
+        if match and _id(match[2]) == entity_id:
+            token = match[1].lower()
+            if SIDES[token] == side:
+                tokens.add(token)
+    if len(tokens) != 1:
+        raise ResultsError(f"RCFORC interface {entity_id} side {side} has no unique written side label")
+    return tokens.pop()
+
+
 def _contact(path, component, metadata):
-    if component not in CONTACT_FIELDS:
-        raise ResultsError(f"RCFORC component must be one of {list(CONTACT_FIELDS)}")
+    if component != RESULTANT and component not in CONTACT_FIELDS:
+        raise ResultsError(f"RCFORC component must be one of {[*CONTACT_FIELDS, RESULTANT]}")
     seen = False
     undefined = set()
     for line in _lines(path, metadata):
@@ -103,17 +125,21 @@ def _contact(path, component, metadata):
                 if name not in CONTACT_FIELDS.values() or name in fields:
                     raise ResultsError("Unsupported or duplicate RCFORC field")
                 fields[name] = _number(token)
-            if not {"x", "y", "z", "mass", CONTACT_FIELDS[component]} <= fields.keys():
+            if not {"x", "y", "z", "mass"} <= fields.keys() or (
+                component != RESULTANT and CONTACT_FIELDS[component] not in fields
+            ):
                 raise ResultsError(f"RCFORC missing required field or requested component {component}")
-            yield (_id(match[2]), SIDES[match[1].lower()]), _number(match[3]), fields[CONTACT_FIELDS[component]]
+            value = (_resultant(fields["x"], fields["y"], fields["z"]) if component == RESULTANT
+                     else fields[CONTACT_FIELDS[component]])
+            yield (_id(match[2]), SIDES[match[1].lower()]), _number(match[3]), value
         elif seen or re.match(r"^(slave|master|surfa|surfb)\b", line, re.I):
             raise ResultsError("Unsupported or malformed RCFORC data record")
     metadata["undefined_interface_ids"] = sorted(undefined)
 
 
 def _section(path, component, metadata):
-    if component not in SECTION_FIELDS:
-        raise ResultsError(f"SECFORC component must be one of {list(SECTION_FIELDS)}")
+    if component != RESULTANT and component not in SECTION_FIELDS:
+        raise ResultsError(f"SECFORC component must be one of {[*SECTION_FIELDS, RESULTANT]}")
     headers, pending, systems = [], [], {}
     for line in _lines(path, metadata):
         normalized = " ".join(line.lower().split())
@@ -151,7 +177,8 @@ def _section(path, component, metadata):
             if len(tokens) != 4:
                 raise ResultsError("SECFORC centroid row needs three coordinates and area")
             values = pending[2] + pending[3] + [_number(v) for v in tokens]
-            yield (pending[0],), pending[1], values[SECTION_FIELDS.index(component)]
+            value = _resultant(*values[:3]) if component == RESULTANT else values[SECTION_FIELDS.index(component)]
+            yield (pending[0],), pending[1], value
             pending = []
     if pending or len(headers) % 3:
         raise ResultsError("Truncated SECFORC three-line record or header")
@@ -197,7 +224,18 @@ def read(path, database, component):
     else:
         systems = metadata.pop("frame_references")
         metadata["local_frame_reference"] = [systems[key[0]] for key in keys]
-    return {"backend": "ls-dyna-ascii", "source_format": database, "time": times,
+    derived = {}
+    if component == RESULTANT:
+        derived["source_column_names"] = (["x", "y", "z"] if database == "rcforc"
+                                          else ["x-force", "y-force", "z-force"])
+        metadata["derived_component"] = {
+            "name": RESULTANT, "formula": "sqrt(Fx^2 + Fy^2 + Fz^2)",
+            "components": ["x_force", "y_force", "z_force"],
+            "scope": "One printed record in its stored basis, no combination of sides or entities",
+        }
+        warnings.append("resultant_force is derived from printed XYZ forces. "
+                        "No unit conversion, coordinate transform or deletion validity inferred.")
+    return {**derived, "backend": "ls-dyna-ascii", "source_format": database, "time": times,
             "ids": [key[0] for key in keys],
             "values": [[series[key][i][1] for key in keys] for i in range(len(times))],
             "entity_metadata": metadata, "shards": [], "repeated_times_dropped": 0,

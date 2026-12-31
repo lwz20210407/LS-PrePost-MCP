@@ -1,0 +1,1306 @@
+{
+  "schema_version": 1,
+  "task": "P11",
+  "native_executed": true,
+  "executed_revision": "abcf22023311222e9d8dcf0f75d475f5fe6831ae",
+  "prior_active_evidence": "docs/decisions/evidence/p11-typed-writes-refresh/evidence.json",
+  "prior_lf_sha256": "442b4739feaa03695dace739ffa6695ab9905d5017c02a01e24484501f20a352",
+  "unsuccessful_attempt": {
+    "version": "4.10.11",
+    "failed": 12,
+    "reason": "Default pythonhome empty",
+    "raw_report_sha256": "41258584c41a363a87e34a6a656314e207c2522119a5f41e532dfccc06a3c72d"
+  },
+  "runs": [
+    {
+      "working_tree_dirty": false,
+      "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_snapshot_sha256": "dcc4c8b6f8e1c2170039b92489b64cb3e8e3f96e56380502656da7c39b4ff2dd",
+      "git_diff_scope": {
+        "base": "HEAD",
+        "included": "All tracked staged and unstaged changes",
+        "excluded_paths": [],
+        "untracked_included": false
+      },
+      "actual_git_revision": "abcf22023311222e9d8dcf0f75d475f5fe6831ae",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "test_ids": [
+        "tests/test_save_model_native.py::test_native_save_and_reopen[edited]",
+        "tests/test_save_model_native.py::test_native_save_and_reopen[empty]",
+        "tests/test_save_model_native.py::test_native_save_and_reopen[include]",
+        "tests/test_save_model_native.py::test_native_save_and_reopen[mismatch]",
+        "tests/test_save_model_native.py::test_native_save_and_reopen[placeholder]",
+        "tests/test_save_model_native.py::test_native_save_and_reopen[public-edited]",
+        "tests/test_save_model_native.py::test_native_save_and_reopen[public-include]",
+        "tests/test_save_model_native.py::test_native_save_and_reopen[standalone]",
+        "tests/test_save_search_paths_native.py::test_search_path_preserved_save[edited-search]",
+        "tests/test_save_search_paths_native.py::test_search_path_preserved_save[relative-search]",
+        "tests/test_save_search_paths_native.py::test_search_path_preserved_save[search]",
+        "tests/test_save_search_paths_native.py::test_search_path_preserved_save[unused-search]"
+      ],
+      "raw_report_hashes": {
+        "report.json": "2d148976c30c626a0dbb99a5bda2228824118c5c157127d8d02b7656d4970620",
+        "report.md": "a5aca83427391345daacd3f39bfb6d70602fdb13b3a9fdfcefac3787de95ce3c",
+        "execution-context.json": "fefa79faabf532a2d2bdfcd1a8637e2109e6b5e48bbba860153c43ff2e202187"
+      },
+      "run_id": "save-4.13-abcf2202",
+      "validity": "current_for_recorded_product_blobs",
+      "source_kind": "private_configuration_copy",
+      "executable": {
+        "name": "lsprepost4.13.exe",
+        "version": "4.13",
+        "sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414"
+      },
+      "source_config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "product_source_identity": [
+        {
+          "path": "src/ls_prepost_mcp/service.py",
+          "git_blob_id": "a098e7cb35515e5789cb3e3d1eacc5c87a2e50af",
+          "sha256": "8166e8ca94faac5edb41d128b4fd56f71b95505c4e61bfccc77fadf0b8925717",
+          "sha256_lf": "28666dc3e52db0a12b3bc72e27eabd1a0300614863149292aaf7160e4487bc6b"
+        },
+        {
+          "path": "src/ls_prepost_mcp/model_save.py",
+          "git_blob_id": "2f665af1904625e96094cd067a23c79a955e9d39",
+          "sha256": "218e3c7a92c14d265c58aef72a441343c6e58d07fed2a121f6cc11facede429e",
+          "sha256_lf": "2b4ac028425c53f143350078e4a2cb4f7c048402aa5225e0316f06cf366d5f5e"
+        },
+        {
+          "path": "src/ls_prepost_mcp/embedded.py",
+          "git_blob_id": "4431f5f1ec9d8e35c6675206f74e2e812f93cd9f",
+          "sha256": "cd3868e6e1c057922fa55a2f32df0dc2525c8ee4543ed4014eb850def5541ab5",
+          "sha256_lf": "9ebdecd1b1f073c92f872355794e005760c1951db71164f3612cb523a422ef25"
+        },
+        {
+          "path": "src/ls_prepost_mcp/keyword_staging.py",
+          "git_blob_id": "94123a478a9120d60fcc4a3f9a59c9940aefe256",
+          "sha256": "917b7c4cf38aad83438f0a1dfc3b160b3d6fd937a71fd78e54a9b1edac8a2510",
+          "sha256_lf": "b04f13769099eb78690adbd04128b7ec967c274cd28140902691bbdbcdfc5c00"
+        },
+        {
+          "path": "src/ls_prepost_mcp/config.py",
+          "git_blob_id": "88a6e65a584c5f6de01bfaaf58bbc9fa38ed2b8b",
+          "sha256": "e8b90b2adf7772827b9fcecff375d38d26901427321c137925783d1734a511b2",
+          "sha256_lf": "7d58190a6aff3175ca2e68614fc4ff8bc0b24b94cb2b8c144dbeba6d199bab56"
+        },
+        {
+          "path": "src/ls_prepost_mcp/core/contracts.py",
+          "git_blob_id": "43126d7c12aa28647d9c0d70e4da1edc37ac5847",
+          "sha256": "1962deab163fae9a2362f006c10baf5ac9d3804d37ca73c3575554583b56a5e9",
+          "sha256_lf": "766b9776f4836e6f86ea5940bbc8cdd8b33a481a9526761e2bf36331f5ded293"
+        },
+        {
+          "path": "src/ls_prepost_mcp/domain/model/access.py",
+          "git_blob_id": "a07323c01b32b0fbe282c76873b4c8bc73a4a3ad",
+          "sha256": "74e8646b2d9e556e050f000ba20d9e9ae82722f738a5cc3eef3bab102e2e59f3",
+          "sha256_lf": "69e7b3fcbb4370db720768b88da4a41b8dc45a8e41b5569a78e5d2de6859a44f"
+        },
+        {
+          "path": "src/ls_prepost_mcp/domain/model/includes.py",
+          "git_blob_id": "9d62c28cbdb610a596b275cd0c737482535c0571",
+          "sha256": "02f18328199c51887744157d0e0e933ae45c24ceb6222b105f02dd9a3721891d",
+          "sha256_lf": "74b49f6702e7c2450d527576fa1df3968e4545623d4c11aefe094283fcf84995"
+        },
+        {
+          "path": "src/ls_prepost_mcp/domain/model/tree.py",
+          "git_blob_id": "58e685c97ba5047c59de00440e5605ba77c05a4d",
+          "sha256": "805233ff9d3b7f0c7c3b492eec80893284833cac3aafb1eb2487046acb7a8cce",
+          "sha256_lf": "f7e85ddf236735dad94c23909396a26a4394b748e4bc6329373babba3a1522b2"
+        },
+        {
+          "path": "src/ls_prepost_mcp/domain/model/persist.py",
+          "git_blob_id": "cfcd83547e7c549a6ea78acf1160acdc0d16dbb8",
+          "sha256": "0bbaa8ae265b6a2c92fe774085c5480e6a9ed1b7b31ce472975027665e2d5bf2",
+          "sha256_lf": "e5c3a63276ed5508d4d4457fd157b66abc58491a5309f374238b7b742a27616f"
+        },
+        {
+          "path": "src/ls_prepost_mcp/domain/model/deck.py",
+          "git_blob_id": "0764117cb94370e3edb0d4f507ca0c4c1db198dc",
+          "sha256": "8569740f8b3ec6b911b129c52c39c0e1dca78f94ccf3a1b3430a326b650f2cdd",
+          "sha256_lf": "154cf1048f84ebab41f0d4f870c1ee319b0b55631a88e099d5633ec90fbe3849"
+        },
+        {
+          "path": "src/ls_prepost_mcp/domain/model/preflight.py",
+          "git_blob_id": "1fda5108d3d32d0e25f9e607ce7a61ca00daf4fb",
+          "sha256": "ea7a40c1883740c7560306113093d56dfe259f4b22c8f55fb87d422d63d6145f",
+          "sha256_lf": "c1db200b3c0de2f7e6116395a62c91529cfd571dd408a8409677c43be9164c62"
+        },
+        {
+          "path": "src/ls_prepost_mcp/domain/model/matching.py",
+          "git_blob_id": "3dcb403bd734e66317dff96d6573ee090d4056d9",
+          "sha256": "8519e391deb5d1c591048483008d2b71eeec429a1f7192bc3a9403e2b6b990d0",
+          "sha256_lf": "ac32ca7e1d94f37ad1c5caaae222d05778f9b0125c4821e17ffbed4bd2db20ca"
+        },
+        {
+          "path": "src/ls_prepost_mcp/domain/model/_identity.py",
+          "git_blob_id": "a32f506df79f2142581b78bf2fa97092bc8a62ff",
+          "sha256": "458c3f6a1f6e3523f0a30cae55bae451d42bf5a9e14cf227a92eec8d603b6c85",
+          "sha256_lf": "46578d00c6af80cbf3997d7a06da0bbf9f9fdbb7c94e93213d405c4e23a806e8"
+        },
+        {
+          "path": "src/ls_prepost_mcp/native_transform.py",
+          "git_blob_id": "9adb39eff26be73614050ef6e36c83d98ba8d63e",
+          "sha256": "fcdd51e670087370bbdc7aa8453b78414e9404dfae45401c09e75dabed7f869c",
+          "sha256_lf": "be9c9c07e9d55dd257d4770e5a05d75d1ff3f8cb0283e064a20b6bb3de0ed988"
+        },
+        {
+          "path": "src/ls_prepost_mcp/engine/environment.py",
+          "git_blob_id": "82ebbeaac8df434a2fde912e9f90a67729badb60",
+          "sha256": "2474ee8663bf9ff60420267280edcd6dbd67875746956beccbff99a75051ebdd",
+          "sha256_lf": "ccdf115ccc6a1a81892da35d922a93f73b8a9242ced5ec941c657cfa80bd008d"
+        },
+        {
+          "path": "src/ls_prepost_mcp/engine/batch.py",
+          "git_blob_id": "d2665ab84b3f9ca46a1aaa64f2c0cfc7fd1098ba",
+          "sha256": "7c785edb40cf2a522e2ee30e6e03dbe941900ac6579b7322a3d62bbc2a26a15d",
+          "sha256_lf": "b047ed4db3e2f6c7a01c2565cfe0118639e16a7bac061d18a48a0b2d8ec47791"
+        },
+        {
+          "path": "src/ls_prepost_mcp/native/versions.py",
+          "git_blob_id": "33027d826dba48246cf6abb19494f3e1ee6631ea",
+          "sha256": "19fa093ed466f4fc5b1f7f67fc4cafc31a5ec965b7b186f0e8296bc877f56bae",
+          "sha256_lf": "2f89a38747147f64f9e5dfc1b8237880a7e64a22e06825d916b8fb4a7d28c4d9"
+        },
+        {
+          "path": "src/ls_prepost_mcp/native/commands.py",
+          "git_blob_id": "30365f098ae09ec3653b2abada8d056515581c90",
+          "sha256": "d67218e9cb15db5b304be7bbfe966ba4c2d23840e6885c02fa7dc7795f93546f",
+          "sha256_lf": "266dc1f72ec33f0fe0a60ea3a0977b380053a47bda7439568e1f7a2456dd1cb2"
+        }
+      ],
+      "test_source_identity": [
+        {
+          "path": "tests/test_save_model_native.py",
+          "git_blob_id": "9b9f51244935968ac1cf1cb33954746899a7a4ee",
+          "sha256": "1066be8d552063de1246d2e758b4abaf22d6d141c69dfb28666625c4f71d1cf0",
+          "sha256_lf": "d46a5977531ed259f764f4e76e6a6c1dd3db772d34c76d61783f2c3892a78e8d"
+        },
+        {
+          "path": "tests/test_save_search_paths_native.py",
+          "git_blob_id": "fc7d5e88d6edc358d149d27587e5e890d64ce131",
+          "sha256": "47a7d1c77586f752a5edfd04216ee6c0f124206a3dbb0b33d7d8fb38d3530248",
+          "sha256_lf": "b4c4b19132e7bcbbab5486b70ed987bd31c587216b58fefaa8e4aa514eed87fe"
+        },
+        {
+          "path": "tests/test_save_model.py",
+          "git_blob_id": "de17f68effd4f0ab1c3b402db785b12c1792040c",
+          "sha256": "99a1d767553b3478718e138abe35068e8de009a77ff56543b6cd613c3d789753",
+          "sha256_lf": "d725c6f531a6c0fc14bac442cf9931ea8017779bd50573bd387aca738ca27859"
+        },
+        {
+          "path": "tools/native_regression.py",
+          "git_blob_id": "1b06f05117672ae473c1309eed30072b0be4a7bf",
+          "sha256": "0d99e0a6e6a48ae1af74200fdd18a87dfa0d3d1ae714944cdb4670dbbf2ff820",
+          "sha256_lf": "077c9b7e56daaa028312f1b02fc280c1e724ac5d93e8451a91eb0789716053f1"
+        },
+        {
+          "path": "tests/conftest.py",
+          "git_blob_id": "c028ce7cc98dc81f128cac81c5668d67b88f7fbb",
+          "sha256": "364e482703320cadf5be3667024146d198a5172308820a749e01aedd7d3d143e",
+          "sha256_lf": "e1dc764887f02a55513d932e87b078d8481e938410e11342862e6aa0e00a1868"
+        }
+      ],
+      "business_counts": {
+        "succeeded": 10,
+        "failed": 1,
+        "partial": 1
+      },
+      "native_started_job_count": 23,
+      "cases": [
+        {
+          "case": "edited",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "3284f1dc3b8e2d6f1c61a11ccca6317f1beab141ea80f3fb99abc9133c8c1140",
+          "differences": [],
+          "native_jobs": [
+            {
+              "phase": "before_save",
+              "job_id": "e9f68e823a6640e4bce3894d0b843e60",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            },
+            {
+              "phase": "after_reopen",
+              "job_id": "03e0b97a44ed4fc0a755d33958abc17f",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "cdbc8061b5d95defd83db1e6ef29100b9de934564f0c4e3328b7ffddc5ca41ca"
+        },
+        {
+          "case": "edited-search",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "34e20c6b24087ee2780ecc2d8f0f7cb3cac2f79d4c3b016500facda1eb548317",
+          "differences": [],
+          "native_jobs": [
+            {
+              "job_id": "0eb58c9a00194aa1a92a64978e1cd6c3",
+              "status": "succeeded",
+              "returncode": 0,
+              "graphics": false,
+              "timed_out": false,
+              "nographics": true
+            },
+            {
+              "job_id": "d0256767cecf46b88be614168e5a2e3a",
+              "status": "succeeded",
+              "returncode": 0,
+              "graphics": false,
+              "timed_out": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "f01f4c8883b514cfd0308bc4f30223d5bcd765d0f828c7456d1b935612d99c2c"
+        },
+        {
+          "case": "empty",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "c05c311fdd216c9c0a711948e0fdb68392e320c8e0624d2b1f7ea9ed269d9322",
+          "differences": [],
+          "native_jobs": [
+            {
+              "phase": "before_save",
+              "job_id": "3e43c1829eb5433f988de12e34d8acb7",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            },
+            {
+              "phase": "after_reopen",
+              "job_id": "851221a95e834eff8b635afec503b25b",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "8a10c8f2553d1bbdbe0416a4f7898658a6171844a92a0625a55c89226499e9c4"
+        },
+        {
+          "case": "include",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "3284f1dc3b8e2d6f1c61a11ccca6317f1beab141ea80f3fb99abc9133c8c1140",
+          "differences": [],
+          "native_jobs": [
+            {
+              "phase": "before_save",
+              "job_id": "c66b57a6362a4e3f8d7d9748dbe4f102",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            },
+            {
+              "phase": "after_reopen",
+              "job_id": "f274b91fe46a4f9fa73c97b56d3510ca",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "690da9635b94d72bc7c8a70bd64954bd5e6dd6eaa90e0fbf4d38197bb3d492f7"
+        },
+        {
+          "case": "mismatch",
+          "status": "failed",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": false,
+          "source_unchanged": true,
+          "source_tree_sha256": "3284f1dc3b8e2d6f1c61a11ccca6317f1beab141ea80f3fb99abc9133c8c1140",
+          "differences": [
+            {
+              "phase": "before_save",
+              "field": "counts",
+              "expected": {
+                "nodes": 5,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 4,
+                "elements": 1
+              }
+            }
+          ],
+          "native_jobs": [
+            {
+              "phase": "before_save",
+              "job_id": "2f510e3e60fb4e42b2c8543e625ea26c",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "7ae02ab8a7cb447f4cbe1a46926b4702a7cc72c9be559d3d950aa13813ab5e46"
+        },
+        {
+          "case": "placeholder",
+          "status": "partial",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "bc5137fcb26c73ab1de1d64ca164b3b6180edb9691479fc788ebc37f1e301c0e",
+          "differences": [],
+          "native_jobs": [
+            {
+              "phase": "before_save",
+              "job_id": "91acc496542a4463becd3f7abe6872c6",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            },
+            {
+              "phase": "after_reopen",
+              "job_id": "ffb3a5359b354b99abb6bfc92b4849a5",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "a0065fe1898235e7022f74641c4060bc25219e1248fd62ddd98e9af14b297aed"
+        },
+        {
+          "case": "public-edited",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "9d281ffdfffe187de61f688095cf96dcd63c35aa75169aa5234becc6e1f86528",
+          "differences": [],
+          "native_jobs": [
+            {
+              "phase": "before_save",
+              "job_id": "e878fd8ca3994ec5b008d25b7c6e716b",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            },
+            {
+              "phase": "after_reopen",
+              "job_id": "ab9cf016a564458c9c2b768f09f1472d",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "e43605f3bdb80547d3796444b5ef6f7746b29b8832a1690a213bb1df3f48fc00"
+        },
+        {
+          "case": "public-include",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "9d281ffdfffe187de61f688095cf96dcd63c35aa75169aa5234becc6e1f86528",
+          "differences": [],
+          "native_jobs": [
+            {
+              "phase": "before_save",
+              "job_id": "09777bb130214e5bb6d8e4f973ca26d1",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            },
+            {
+              "phase": "after_reopen",
+              "job_id": "4bae9557128f4a5590520ae469df64f5",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "364374e677d4947f7cc073d25841d23cb7dd735ea02f306bc70b36810cdb8961"
+        },
+        {
+          "case": "relative-search",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "e3e5b50d2f7a11c4650c44a88e2d9e5fb025085a251cc59ec3e95ef34478b3e0",
+          "differences": [],
+          "native_jobs": [
+            {
+              "job_id": "c5ced9c6179b46b581b94f6dce42dc21",
+              "status": "succeeded",
+              "returncode": 0,
+              "graphics": false,
+              "timed_out": false,
+              "nographics": true
+            },
+            {
+              "job_id": "84010f580f634fc8ab7615eea499c36e",
+              "status": "succeeded",
+              "returncode": 0,
+              "graphics": false,
+              "timed_out": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "4e3d0ce727a95155a1ba642d5ab14bb1502841ba2ef4cb304d29e91aee2c388a"
+        },
+        {
+          "case": "search",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "34e20c6b24087ee2780ecc2d8f0f7cb3cac2f79d4c3b016500facda1eb548317",
+          "differences": [],
+          "native_jobs": [
+            {
+              "job_id": "c8a1b6a3868e442ca2496dacb3591ba0",
+              "status": "succeeded",
+              "returncode": 0,
+              "graphics": false,
+              "timed_out": false,
+              "nographics": true
+            },
+            {
+              "job_id": "03ab959f59794ff080c0aef7b079741c",
+              "status": "succeeded",
+              "returncode": 0,
+              "graphics": false,
+              "timed_out": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "076026077b97136ff443e46f47747b0058882cb32deb2cd492c07547e5c532d2"
+        },
+        {
+          "case": "standalone",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "c9a36cd11f9f087ffaefe559ca981c8adf3dfb71a8e2031b7c17d6d7ff854681",
+          "differences": [],
+          "native_jobs": [
+            {
+              "phase": "before_save",
+              "job_id": "36b987f152124b9796135c32fb98fda4",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            },
+            {
+              "phase": "after_reopen",
+              "job_id": "e352cb82b0f643a3a1b8c305bfe0c43d",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "d9588a5ca140506223373e2bb017936047dfb49770d20293dba7c28e335b2e1b"
+        },
+        {
+          "case": "unused-search",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "631b4d1d3cf290139b957bc4fafe4e04476f94e643f927f6ff79587d75acf967",
+          "differences": [],
+          "native_jobs": [
+            {
+              "job_id": "90ab62da028a4b14b13e93294986cf04",
+              "status": "succeeded",
+              "returncode": 0,
+              "graphics": false,
+              "timed_out": false,
+              "nographics": true
+            },
+            {
+              "job_id": "db2dbd2ef1b947f183709ccf3b1dff44",
+              "status": "succeeded",
+              "returncode": 0,
+              "graphics": false,
+              "timed_out": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "a1f66cefc0e0c007eb64545c38d2c4621804897f2bd48c6899ac223e1ac22618"
+        }
+      ],
+      "report": "report.md",
+      "report_sha256": "f88c3fee72bf1471b7ff478b3f4f71516c364724104b3e80dbbf952e77380606"
+    },
+    {
+      "working_tree_dirty": false,
+      "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_snapshot_sha256": "dcc4c8b6f8e1c2170039b92489b64cb3e8e3f96e56380502656da7c39b4ff2dd",
+      "git_diff_scope": {
+        "base": "HEAD",
+        "included": "All tracked staged and unstaged changes",
+        "excluded_paths": [],
+        "untracked_included": false
+      },
+      "actual_git_revision": "abcf22023311222e9d8dcf0f75d475f5fe6831ae",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "test_ids": [
+        "tests/test_save_model_native.py::test_native_save_and_reopen[edited]",
+        "tests/test_save_model_native.py::test_native_save_and_reopen[empty]",
+        "tests/test_save_model_native.py::test_native_save_and_reopen[include]",
+        "tests/test_save_model_native.py::test_native_save_and_reopen[mismatch]",
+        "tests/test_save_model_native.py::test_native_save_and_reopen[placeholder]",
+        "tests/test_save_model_native.py::test_native_save_and_reopen[public-edited]",
+        "tests/test_save_model_native.py::test_native_save_and_reopen[public-include]",
+        "tests/test_save_model_native.py::test_native_save_and_reopen[standalone]",
+        "tests/test_save_search_paths_native.py::test_search_path_preserved_save[edited-search]",
+        "tests/test_save_search_paths_native.py::test_search_path_preserved_save[relative-search]",
+        "tests/test_save_search_paths_native.py::test_search_path_preserved_save[search]",
+        "tests/test_save_search_paths_native.py::test_search_path_preserved_save[unused-search]"
+      ],
+      "raw_report_hashes": {
+        "report.json": "2659f937af1e532d7e947183d0dc5015da8f304185858ea75c46188421b4aa24",
+        "report.md": "3f1708583dbda8cd28eff58b5ed4b10c7f2ec8ccbd311c5bbb565a26bda6daee",
+        "execution-context.json": "fefa79faabf532a2d2bdfcd1a8637e2109e6b5e48bbba860153c43ff2e202187"
+      },
+      "run_id": "save-4.10-abcf2202",
+      "validity": "current_for_recorded_product_blobs",
+      "source_kind": "private_configuration_copy",
+      "executable": {
+        "name": "lsprepost4.10_x64.exe",
+        "version": "4.10",
+        "sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24"
+      },
+      "source_config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "product_source_identity": [
+        {
+          "path": "src/ls_prepost_mcp/service.py",
+          "git_blob_id": "a098e7cb35515e5789cb3e3d1eacc5c87a2e50af",
+          "sha256": "8166e8ca94faac5edb41d128b4fd56f71b95505c4e61bfccc77fadf0b8925717",
+          "sha256_lf": "28666dc3e52db0a12b3bc72e27eabd1a0300614863149292aaf7160e4487bc6b"
+        },
+        {
+          "path": "src/ls_prepost_mcp/model_save.py",
+          "git_blob_id": "2f665af1904625e96094cd067a23c79a955e9d39",
+          "sha256": "218e3c7a92c14d265c58aef72a441343c6e58d07fed2a121f6cc11facede429e",
+          "sha256_lf": "2b4ac028425c53f143350078e4a2cb4f7c048402aa5225e0316f06cf366d5f5e"
+        },
+        {
+          "path": "src/ls_prepost_mcp/embedded.py",
+          "git_blob_id": "4431f5f1ec9d8e35c6675206f74e2e812f93cd9f",
+          "sha256": "cd3868e6e1c057922fa55a2f32df0dc2525c8ee4543ed4014eb850def5541ab5",
+          "sha256_lf": "9ebdecd1b1f073c92f872355794e005760c1951db71164f3612cb523a422ef25"
+        },
+        {
+          "path": "src/ls_prepost_mcp/keyword_staging.py",
+          "git_blob_id": "94123a478a9120d60fcc4a3f9a59c9940aefe256",
+          "sha256": "917b7c4cf38aad83438f0a1dfc3b160b3d6fd937a71fd78e54a9b1edac8a2510",
+          "sha256_lf": "b04f13769099eb78690adbd04128b7ec967c274cd28140902691bbdbcdfc5c00"
+        },
+        {
+          "path": "src/ls_prepost_mcp/config.py",
+          "git_blob_id": "88a6e65a584c5f6de01bfaaf58bbc9fa38ed2b8b",
+          "sha256": "e8b90b2adf7772827b9fcecff375d38d26901427321c137925783d1734a511b2",
+          "sha256_lf": "7d58190a6aff3175ca2e68614fc4ff8bc0b24b94cb2b8c144dbeba6d199bab56"
+        },
+        {
+          "path": "src/ls_prepost_mcp/core/contracts.py",
+          "git_blob_id": "43126d7c12aa28647d9c0d70e4da1edc37ac5847",
+          "sha256": "1962deab163fae9a2362f006c10baf5ac9d3804d37ca73c3575554583b56a5e9",
+          "sha256_lf": "766b9776f4836e6f86ea5940bbc8cdd8b33a481a9526761e2bf36331f5ded293"
+        },
+        {
+          "path": "src/ls_prepost_mcp/domain/model/access.py",
+          "git_blob_id": "a07323c01b32b0fbe282c76873b4c8bc73a4a3ad",
+          "sha256": "74e8646b2d9e556e050f000ba20d9e9ae82722f738a5cc3eef3bab102e2e59f3",
+          "sha256_lf": "69e7b3fcbb4370db720768b88da4a41b8dc45a8e41b5569a78e5d2de6859a44f"
+        },
+        {
+          "path": "src/ls_prepost_mcp/domain/model/includes.py",
+          "git_blob_id": "9d62c28cbdb610a596b275cd0c737482535c0571",
+          "sha256": "02f18328199c51887744157d0e0e933ae45c24ceb6222b105f02dd9a3721891d",
+          "sha256_lf": "74b49f6702e7c2450d527576fa1df3968e4545623d4c11aefe094283fcf84995"
+        },
+        {
+          "path": "src/ls_prepost_mcp/domain/model/tree.py",
+          "git_blob_id": "58e685c97ba5047c59de00440e5605ba77c05a4d",
+          "sha256": "805233ff9d3b7f0c7c3b492eec80893284833cac3aafb1eb2487046acb7a8cce",
+          "sha256_lf": "f7e85ddf236735dad94c23909396a26a4394b748e4bc6329373babba3a1522b2"
+        },
+        {
+          "path": "src/ls_prepost_mcp/domain/model/persist.py",
+          "git_blob_id": "cfcd83547e7c549a6ea78acf1160acdc0d16dbb8",
+          "sha256": "0bbaa8ae265b6a2c92fe774085c5480e6a9ed1b7b31ce472975027665e2d5bf2",
+          "sha256_lf": "e5c3a63276ed5508d4d4457fd157b66abc58491a5309f374238b7b742a27616f"
+        },
+        {
+          "path": "src/ls_prepost_mcp/domain/model/deck.py",
+          "git_blob_id": "0764117cb94370e3edb0d4f507ca0c4c1db198dc",
+          "sha256": "8569740f8b3ec6b911b129c52c39c0e1dca78f94ccf3a1b3430a326b650f2cdd",
+          "sha256_lf": "154cf1048f84ebab41f0d4f870c1ee319b0b55631a88e099d5633ec90fbe3849"
+        },
+        {
+          "path": "src/ls_prepost_mcp/domain/model/preflight.py",
+          "git_blob_id": "1fda5108d3d32d0e25f9e607ce7a61ca00daf4fb",
+          "sha256": "ea7a40c1883740c7560306113093d56dfe259f4b22c8f55fb87d422d63d6145f",
+          "sha256_lf": "c1db200b3c0de2f7e6116395a62c91529cfd571dd408a8409677c43be9164c62"
+        },
+        {
+          "path": "src/ls_prepost_mcp/domain/model/matching.py",
+          "git_blob_id": "3dcb403bd734e66317dff96d6573ee090d4056d9",
+          "sha256": "8519e391deb5d1c591048483008d2b71eeec429a1f7192bc3a9403e2b6b990d0",
+          "sha256_lf": "ac32ca7e1d94f37ad1c5caaae222d05778f9b0125c4821e17ffbed4bd2db20ca"
+        },
+        {
+          "path": "src/ls_prepost_mcp/domain/model/_identity.py",
+          "git_blob_id": "a32f506df79f2142581b78bf2fa97092bc8a62ff",
+          "sha256": "458c3f6a1f6e3523f0a30cae55bae451d42bf5a9e14cf227a92eec8d603b6c85",
+          "sha256_lf": "46578d00c6af80cbf3997d7a06da0bbf9f9fdbb7c94e93213d405c4e23a806e8"
+        },
+        {
+          "path": "src/ls_prepost_mcp/native_transform.py",
+          "git_blob_id": "9adb39eff26be73614050ef6e36c83d98ba8d63e",
+          "sha256": "fcdd51e670087370bbdc7aa8453b78414e9404dfae45401c09e75dabed7f869c",
+          "sha256_lf": "be9c9c07e9d55dd257d4770e5a05d75d1ff3f8cb0283e064a20b6bb3de0ed988"
+        },
+        {
+          "path": "src/ls_prepost_mcp/engine/environment.py",
+          "git_blob_id": "82ebbeaac8df434a2fde912e9f90a67729badb60",
+          "sha256": "2474ee8663bf9ff60420267280edcd6dbd67875746956beccbff99a75051ebdd",
+          "sha256_lf": "ccdf115ccc6a1a81892da35d922a93f73b8a9242ced5ec941c657cfa80bd008d"
+        },
+        {
+          "path": "src/ls_prepost_mcp/engine/batch.py",
+          "git_blob_id": "d2665ab84b3f9ca46a1aaa64f2c0cfc7fd1098ba",
+          "sha256": "7c785edb40cf2a522e2ee30e6e03dbe941900ac6579b7322a3d62bbc2a26a15d",
+          "sha256_lf": "b047ed4db3e2f6c7a01c2565cfe0118639e16a7bac061d18a48a0b2d8ec47791"
+        },
+        {
+          "path": "src/ls_prepost_mcp/native/versions.py",
+          "git_blob_id": "33027d826dba48246cf6abb19494f3e1ee6631ea",
+          "sha256": "19fa093ed466f4fc5b1f7f67fc4cafc31a5ec965b7b186f0e8296bc877f56bae",
+          "sha256_lf": "2f89a38747147f64f9e5dfc1b8237880a7e64a22e06825d916b8fb4a7d28c4d9"
+        },
+        {
+          "path": "src/ls_prepost_mcp/native/commands.py",
+          "git_blob_id": "30365f098ae09ec3653b2abada8d056515581c90",
+          "sha256": "d67218e9cb15db5b304be7bbfe966ba4c2d23840e6885c02fa7dc7795f93546f",
+          "sha256_lf": "266dc1f72ec33f0fe0a60ea3a0977b380053a47bda7439568e1f7a2456dd1cb2"
+        }
+      ],
+      "test_source_identity": [
+        {
+          "path": "tests/test_save_model_native.py",
+          "git_blob_id": "9b9f51244935968ac1cf1cb33954746899a7a4ee",
+          "sha256": "1066be8d552063de1246d2e758b4abaf22d6d141c69dfb28666625c4f71d1cf0",
+          "sha256_lf": "d46a5977531ed259f764f4e76e6a6c1dd3db772d34c76d61783f2c3892a78e8d"
+        },
+        {
+          "path": "tests/test_save_search_paths_native.py",
+          "git_blob_id": "fc7d5e88d6edc358d149d27587e5e890d64ce131",
+          "sha256": "47a7d1c77586f752a5edfd04216ee6c0f124206a3dbb0b33d7d8fb38d3530248",
+          "sha256_lf": "b4c4b19132e7bcbbab5486b70ed987bd31c587216b58fefaa8e4aa514eed87fe"
+        },
+        {
+          "path": "tests/test_save_model.py",
+          "git_blob_id": "de17f68effd4f0ab1c3b402db785b12c1792040c",
+          "sha256": "99a1d767553b3478718e138abe35068e8de009a77ff56543b6cd613c3d789753",
+          "sha256_lf": "d725c6f531a6c0fc14bac442cf9931ea8017779bd50573bd387aca738ca27859"
+        },
+        {
+          "path": "tools/native_regression.py",
+          "git_blob_id": "1b06f05117672ae473c1309eed30072b0be4a7bf",
+          "sha256": "0d99e0a6e6a48ae1af74200fdd18a87dfa0d3d1ae714944cdb4670dbbf2ff820",
+          "sha256_lf": "077c9b7e56daaa028312f1b02fc280c1e724ac5d93e8451a91eb0789716053f1"
+        },
+        {
+          "path": "tests/conftest.py",
+          "git_blob_id": "c028ce7cc98dc81f128cac81c5668d67b88f7fbb",
+          "sha256": "364e482703320cadf5be3667024146d198a5172308820a749e01aedd7d3d143e",
+          "sha256_lf": "e1dc764887f02a55513d932e87b078d8481e938410e11342862e6aa0e00a1868"
+        }
+      ],
+      "business_counts": {
+        "succeeded": 10,
+        "failed": 1,
+        "partial": 1
+      },
+      "native_started_job_count": 23,
+      "cases": [
+        {
+          "case": "edited",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "3284f1dc3b8e2d6f1c61a11ccca6317f1beab141ea80f3fb99abc9133c8c1140",
+          "differences": [],
+          "native_jobs": [
+            {
+              "phase": "before_save",
+              "job_id": "310ab9bab0f940249297699992e017d7",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            },
+            {
+              "phase": "after_reopen",
+              "job_id": "f84bdb24b8f34c25a66803a6fd42f910",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "aa63e8e3a8ed9dd3616117aca8532f710630a62c4977f1276303d467376ed86e"
+        },
+        {
+          "case": "edited-search",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "34e20c6b24087ee2780ecc2d8f0f7cb3cac2f79d4c3b016500facda1eb548317",
+          "differences": [],
+          "native_jobs": [
+            {
+              "job_id": "787a8fd291894dcc8935538b58af7dcd",
+              "status": "succeeded",
+              "returncode": 0,
+              "graphics": false,
+              "timed_out": false,
+              "nographics": true
+            },
+            {
+              "job_id": "94d9d445b2e141219d2e84cf75b3f2d3",
+              "status": "succeeded",
+              "returncode": 0,
+              "graphics": false,
+              "timed_out": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "97144e4353a69a5858d02ddc2f6ff974eeee54f46a554c21ae237108b79a6c89"
+        },
+        {
+          "case": "empty",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "c05c311fdd216c9c0a711948e0fdb68392e320c8e0624d2b1f7ea9ed269d9322",
+          "differences": [],
+          "native_jobs": [
+            {
+              "phase": "before_save",
+              "job_id": "c75e528dd275471f9c521c3e89a2641e",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            },
+            {
+              "phase": "after_reopen",
+              "job_id": "7864961cd07e4d23a031be0331ba2549",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "4e729782d4f6895d181e57a4ce6c10096d320ed6fafc5d287e129aa8405d2031"
+        },
+        {
+          "case": "include",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "3284f1dc3b8e2d6f1c61a11ccca6317f1beab141ea80f3fb99abc9133c8c1140",
+          "differences": [],
+          "native_jobs": [
+            {
+              "phase": "before_save",
+              "job_id": "0da2821d675b498398be23840188b10c",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            },
+            {
+              "phase": "after_reopen",
+              "job_id": "9ff96b6f587842f8a82d111426315d94",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "d9792bae583965def090d5ad67bb08e9166f5ba9bdefc7e2594b57ebdf00781d"
+        },
+        {
+          "case": "mismatch",
+          "status": "failed",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": false,
+          "source_unchanged": true,
+          "source_tree_sha256": "3284f1dc3b8e2d6f1c61a11ccca6317f1beab141ea80f3fb99abc9133c8c1140",
+          "differences": [
+            {
+              "phase": "before_save",
+              "field": "counts",
+              "expected": {
+                "nodes": 5,
+                "elements": 1
+              },
+              "actual": {
+                "nodes": 4,
+                "elements": 1
+              }
+            }
+          ],
+          "native_jobs": [
+            {
+              "phase": "before_save",
+              "job_id": "84d7304b97ea4e6e812b11cb054e4c4a",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "97c96243bfa730c486f2ba09632c8637d19ad05ba9e006403fac45c215cbd671"
+        },
+        {
+          "case": "placeholder",
+          "status": "partial",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "bc5137fcb26c73ab1de1d64ca164b3b6180edb9691479fc788ebc37f1e301c0e",
+          "differences": [],
+          "native_jobs": [
+            {
+              "phase": "before_save",
+              "job_id": "7a92d8b9ef294942b1189ceb427035be",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            },
+            {
+              "phase": "after_reopen",
+              "job_id": "c5998a3435b445e3a940597e3de28159",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "60a47b51ec21e0db05d6dfa565782b9bc061c58601207188eb1aaa5fb21d06e6"
+        },
+        {
+          "case": "public-edited",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "9d281ffdfffe187de61f688095cf96dcd63c35aa75169aa5234becc6e1f86528",
+          "differences": [],
+          "native_jobs": [
+            {
+              "phase": "before_save",
+              "job_id": "cc8b988dd2f544dd8fd0aa9ae2c72a41",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            },
+            {
+              "phase": "after_reopen",
+              "job_id": "be49556b04704350a69b2accb2461b22",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "724efc9131927ddc41057ee5fb1bb5ae5789515bec79fb193c56381f4850fe72"
+        },
+        {
+          "case": "public-include",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 1946,
+            "elements": 1341,
+            "states": 1
+          },
+          "part_ids": [
+            10,
+            20,
+            100
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "9d281ffdfffe187de61f688095cf96dcd63c35aa75169aa5234becc6e1f86528",
+          "differences": [],
+          "native_jobs": [
+            {
+              "phase": "before_save",
+              "job_id": "28ea4ede9d7b46fbb6c9e28873e6a73e",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            },
+            {
+              "phase": "after_reopen",
+              "job_id": "1f1cb68ed6174f0faae0efc04001602d",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "78e1fd911f4e557a0746345db66446f6aa66dcc77869f92222d3de178cb8d6fd"
+        },
+        {
+          "case": "relative-search",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "e3e5b50d2f7a11c4650c44a88e2d9e5fb025085a251cc59ec3e95ef34478b3e0",
+          "differences": [],
+          "native_jobs": [
+            {
+              "job_id": "f5b007bf29dd4436829dd3933255dfbe",
+              "status": "succeeded",
+              "returncode": 0,
+              "graphics": false,
+              "timed_out": false,
+              "nographics": true
+            },
+            {
+              "job_id": "969f756f7a584c36b3cb7f5bf056d172",
+              "status": "succeeded",
+              "returncode": 0,
+              "graphics": false,
+              "timed_out": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "0e0627bb4f5d3861964a0097fcfd0466d0c6c1ce73ea5916fa1c672bfa56cf72"
+        },
+        {
+          "case": "search",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "34e20c6b24087ee2780ecc2d8f0f7cb3cac2f79d4c3b016500facda1eb548317",
+          "differences": [],
+          "native_jobs": [
+            {
+              "job_id": "eb352dec48ea4d63af1adea54d22e738",
+              "status": "succeeded",
+              "returncode": 0,
+              "graphics": false,
+              "timed_out": false,
+              "nographics": true
+            },
+            {
+              "job_id": "fa3e5e574a854b959ae248c446266d68",
+              "status": "succeeded",
+              "returncode": 0,
+              "graphics": false,
+              "timed_out": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "dc4a40f3e6d899c0c431fa32aa8f667594597ad03586f31f832da15e1a6369ae"
+        },
+        {
+          "case": "standalone",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "c9a36cd11f9f087ffaefe559ca981c8adf3dfb71a8e2031b7c17d6d7ff854681",
+          "differences": [],
+          "native_jobs": [
+            {
+              "phase": "before_save",
+              "job_id": "b93d1ee0ec7d4b81aa672b700013d4fb",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            },
+            {
+              "phase": "after_reopen",
+              "job_id": "6fd746ea78114e35b6b07ed637eb1728",
+              "status": "succeeded",
+              "returncode": 0,
+              "timed_out": false,
+              "graphics": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "a0781e663fd80cac513d030087632c178d3b1cd459822aeb95cf352c8f6bcb97"
+        },
+        {
+          "case": "unused-search",
+          "status": "succeeded",
+          "counts": {
+            "nodes": 4,
+            "elements": 1,
+            "states": 1
+          },
+          "part_ids": [
+            1
+          ],
+          "raw_reopen": true,
+          "source_unchanged": true,
+          "source_tree_sha256": "631b4d1d3cf290139b957bc4fafe4e04476f94e643f927f6ff79587d75acf967",
+          "differences": [],
+          "native_jobs": [
+            {
+              "job_id": "0d9fd54284bf41fa9def3af3fe672e25",
+              "status": "succeeded",
+              "returncode": 0,
+              "graphics": false,
+              "timed_out": false,
+              "nographics": true
+            },
+            {
+              "job_id": "1238eafa65d642d684dbbf8041de96d4",
+              "status": "succeeded",
+              "returncode": 0,
+              "graphics": false,
+              "timed_out": false,
+              "nographics": true
+            }
+          ],
+          "verification_raw_sha256": "7875bcb2307cc39d77f65317f03bd138874955c6999819d08e316f7ac79bbf3a"
+        }
+      ],
+      "report": "report.md",
+      "report_sha256": "f88c3fee72bf1471b7ff478b3f4f71516c364724104b3e80dbbf952e77380606"
+    }
+  ]
+}

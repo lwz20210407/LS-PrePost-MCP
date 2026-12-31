@@ -68,7 +68,24 @@ class BeamSafeDataCenter:
     def __init__(self, dc, directory):
         self.original = dc
         self.Type = dc.Type
-        expected = {int(v) for v in dc.get_data("element_ids", type=dc.Type.BEAM)}
+        with open(os.path.join(directory, "beam-count.json")) as stream:
+            count = json.load(stream)
+        if type(count) is not int or not 0 <= count <= 1000000:
+            raise ValueError("Invalid native beam count")
+        # 4.14 raises SystemError for some empty ID arrays. Confirm an empty
+        # export against the live model before omitting the native array read.
+        if count:
+            ids = dc.get_data("element_ids", type=dc.Type.BEAM)
+            if len(ids) != count:
+                raise ValueError("Native beam registry count mismatch")
+            expected = {int(v) for v in ids}
+            if len(expected) != count:
+                raise ValueError("Native beam registry count mismatch")
+        else:
+            live = dc.get_data("num_beam_elements")
+            if type(live) is not int or live != 0:
+                raise ValueError("Native beam count changed since export")
+            expected = set()
         self.beams = {}
         self.masses = {}
         mass_path = os.path.join(directory, "mass-count.json")
@@ -82,10 +99,6 @@ class BeamSafeDataCenter:
                     raise ValueError("Native mass count changed since export")
                 if mass_count:
                     self.masses = read_native_masses(os.path.join(directory, "beam-connectivity.k"), mass_count)
-        with open(os.path.join(directory, "beam-count.json")) as stream:
-            count = json.load(stream)
-        if type(count) is not int or not 0 <= count <= 1000000 or count != len(expected):
-            raise ValueError("Native beam registry count mismatch")
         if count:
             keyword = None
             with open(os.path.join(directory, "beam-connectivity.k"), encoding="utf8", errors="replace") as stream:
@@ -108,6 +121,18 @@ class BeamSafeDataCenter:
 
     def get_data(self, key, *args, **kwargs):
         kind = kwargs.get("type", args[0] if args else None)
+        if key == "element_ids" and not args and set(kwargs) == {"type"}:
+            for label in ("shell", "solid", "beam"):
+                if kind is not None and kind == getattr(self.Type, label.upper(), None):
+                    count = self.original.get_data("num_" + label + "_elements")
+                    if type(count) is not int or count < 0:
+                        raise ValueError("Invalid native " + label + " count")
+                    if count == 0:
+                        return []
+                    ids = self.original.get_data(key, type=kind)
+                    if len(ids) != count:
+                        raise ValueError("Native " + label + " registry count mismatch")
+                    return ids
         if key == "element_connectivity" and kind == self.Type.BEAM:
             if len(args) > 1 or "id" not in kwargs:
                 raise ValueError("Safe beam connectivity requires an explicit id keyword")
@@ -218,6 +243,17 @@ def scoped_mesh_state(dc, lp, parameters, output_directory=None):
     node_indices, rows, matched, occurrences = {}, {}, [], {}
     get = dc.get_data
     masses = getattr(dc, "masses", {})
+    geometry_only = parameters.get("verify_transformed_mesh") is True
+    if geometry_only:
+        # Never call the unsafe beam connectivity binding. Require all
+        # structural elements to be accounted for by the two supported types.
+        counts = {label: get("num_" + label + "_elements") for label in ("shell", "solid", "beam")}
+        total = get("num_elements")
+        if any(type(n) is not int or n < 0 for n in list(counts.values()) + [total]):
+            raise ValueError("Invalid native transformed element count")
+        mixed_mesh = bool(counts["shell"] and counts["solid"])
+        if counts["beam"] or counts["shell"] + counts["solid"] != total:
+            raise ValueError("Transformed mesh verification covers shell and solid elements only")
     mass_nodes = {row[0] for row in masses.values()}
     if masses and (domain == "element" or topology is not None or normal_scope is not None):
         raise ValueError("Mass preservation supports node/part/typed structural inspection, not all-element selection or shell topology/normal editing")
@@ -228,11 +264,24 @@ def scoped_mesh_state(dc, lp, parameters, output_directory=None):
     if requested_parts is not None and not set(requested_parts) <= set(parts):
         raise ValueError("Unknown part ID")
     for pid in parts:
-        visibility[str(pid)] = bool(lp.check_if_part_is_active_u(pid))
+        visibility[str(pid)] = not geometry_only and bool(lp.check_if_part_is_active_u(pid))
+        if geometry_only and mixed_mesh:
+            # Element user IDs may overlap across domains. Older builds do
+            # not expose partofelem_id. Query the Part's native type before
+            # acquiring its transient element buffer instead.
+            part_kind = int(get("inquiry_part_type_u", type=dc.Type.PART, id=pid))
+            if part_kind not in (int(dc.Type.SHELL), int(dc.Type.SOLID)):
+                raise ValueError("Unknown transformed Part element type")
+            hashes["part_membership"].update(struct.pack("!q", part_kind))
         array = get("elemofpart_ids", type=1, id=pid)
         hashes["part_membership"].update(struct.pack("!qq", pid, len(array)))
         for i in range(len(array)):
             eid = int(array[i])
+            if geometry_only:
+                member = (part_kind, eid) if mixed_mesh else eid
+                if eid <= 0 or member in filter_elements:
+                    raise ValueError("Invalid or repeated transformed Part membership")
+                filter_elements.add(member)
             hashes["part_membership"].update(struct.pack("!q", eid))
             if registry_query:
                 if requested_parts is not None and pid in requested_parts:
@@ -248,6 +297,10 @@ def scoped_mesh_state(dc, lp, parameters, output_directory=None):
     accum = packed_array("d", [0.0]) * count if query else None
     for i in range(count):
         uid = int(registry[i])
+        if geometry_only:
+            if uid <= 0 or uid in domain_ids:
+                raise ValueError("Invalid or repeated transformed node ID")
+            domain_ids.add(uid)
         mass_nodes.discard(uid)
         if registry_query and domain == "node":
             domain_ids.add(uid)
@@ -327,14 +380,28 @@ def scoped_mesh_state(dc, lp, parameters, output_directory=None):
     for label, kind in (("shell", dc.Type.SHELL), ("solid", dc.Type.SOLID), ("beam", dc.Type.BEAM)):
         # Materialize only domain IDs: a new SDK call may invalidate the array.
         # Coordinates/connectivity are never retained for unrequested entities.
-        array = get("element_ids", type=kind)
-        eids = [int(array[i]) for i in range(len(array))]
+        # 4.14 can return NULL for an empty registry. Keep its zero-length
+        # digest entry. Every populated registry still requires a complete read.
+        if geometry_only and counts[label] == 0:
+            eids = []
+        else:
+            array = get("element_ids", type=kind)
+            if geometry_only and len(array) != counts[label]:
+                raise ValueError("Transformed " + label + " registry differs from native count")
+            eids = [int(array[i]) for i in range(len(array))]
         hashes["connectivity"].update(label.encode("ascii") + struct.pack("!q", len(eids)))
         if normal_scope is not None:
             hashes["unselected_connectivity"].update(label.encode("ascii") + struct.pack("!q", len(eids)))
         for uid in eids:
+            if geometry_only:
+                member = (int(kind), uid) if mixed_mesh else uid
+                if member not in filter_elements:
+                    raise ValueError("Transformed element has missing or ambiguous Part membership")
+                filter_elements.remove(member)
             array = get("element_connectivity", type=kind, id=uid)
             conn = [int(array[i]) for i in range(len(array))]
+            if geometry_only and (len(conn) < 3 or any(nid not in domain_ids for nid in conn)):
+                raise ValueError("Transformed element has incomplete or unknown node connectivity")
             hashes["connectivity"].update(struct.pack("!qq", uid, len(conn)))
             hashes["connectivity"].update(struct.pack("!" + "q" * len(conn), *conn))
             if normal_scope is not None and label == "shell" and (normal_ids is None or uid in normal_ids):
@@ -391,6 +458,13 @@ def scoped_mesh_state(dc, lp, parameters, output_directory=None):
                     matched.append(uid)
     if element_count + len(masses) != int(get("num_elements")):
         raise ValueError("Scoped verification does not cover this model's element types")
+    if geometry_only:
+        if filter_elements:
+            raise ValueError("Transformed Part references unknown elements")
+        if count != int(get("num_nodes")):
+            raise ValueError("Transformed node registry differs from native count")
+        return {"mesh_digest": {key: hashes[key].hexdigest() for key in
+                                ("node_ids", "coordinates", "connectivity", "part_membership")}}
     if masses:
         hashes["connectivity"].update(b"mass" + struct.pack("!q", len(masses)))
         for uid in sorted(masses):
@@ -473,9 +547,13 @@ def scoped_mesh_state(dc, lp, parameters, output_directory=None):
     if not query and not registry_query and topology is None:
         if len(matched) != len(set(matched)) or (set(matched) != wanted_ids and parameters.get("allow_missing_entity_ids") is not True):
             raise ValueError("Requested IDs are absent or duplicated in the native entity registry")
-    selection_count = int(get("num_selection"))
-    selected = None
-    if selection_count <= selection_limit:
+    selection_count = get("num_selection")
+    if type(selection_count) is not int or selection_count < 0:
+        raise ValueError("Invalid native selection count")
+    # LS-PrePost 4.14 can return NULL for an empty selection. Only a verified
+    # zero is empty. Over-budget selections still have unknown membership.
+    selected = [] if selection_count == 0 else None
+    if 0 < selection_count <= selection_limit:
         array = get("selection_ids", type=0)
         selected = [int(array[i]) for i in range(len(array))]
         if len(selected) != selection_count:
@@ -542,7 +620,11 @@ def run(request_path, response_path):
                                   "resolved_main": os.path.abspath(load_name), "normalized": False}
             finally:
                 os.chdir(job_directory)
-            if int(dc.get_data("num_nodes")) <= 0 and request.get("expected_empty") is not True:
+            node_count = int(dc.get_data("num_nodes"))
+            if node_count <= 0 and request.get("expected_empty") is not True:
+                if node_count == 0 and action == "inspect_model" and request.get("raw_keyword_tree"):
+                    # Preserve the observed zero without inventing element counts or Part IDs.
+                    response["data"] = {"counts": {"nodes": 0}, "input_open": input_open}
                 raise ValueError("Input did not load a nonempty finite-element model")
 
         def get(key, **kw):
@@ -619,6 +701,8 @@ def run(request_path, response_path):
 
         if action in ("probe", "inspect_model"):
             data = inventory()
+            if action == "inspect_model" and p.get("verify_transformed_mesh") is True:
+                data.update(scoped_mesh_state(dc, lp, {"verify_transformed_mesh": True}))
             if p.get("include_display_scope"):
                 data["part_visibility"] = {str(int(pid)): bool(lp.check_if_part_is_active_u(int(pid))) for pid in data["part_ids"]}
                 data["selection_count"] = int(get("num_selection"))

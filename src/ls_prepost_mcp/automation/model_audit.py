@@ -1,0 +1,158 @@
+"""P09. Combine one host check and one native Keyword Check against an identical flat deck."""
+
+from __future__ import annotations
+
+import math
+
+from ..core.contracts import CheckResult, JobResult
+from ..jobs import fingerprint
+from .keyword_check import COMMANDS
+
+ISSUE_SAMPLE = 250
+
+
+def prepare(service, model, values, code):
+    """Validate the host request before the native process and preserve its separate coverage."""
+    limits = values.get("thresholds", {})
+    tolerance = values.get("coincident_tolerance")
+    try:
+        finite = all(math.isfinite(n) for n in limits.values()) and (tolerance is None or math.isfinite(tolerance))
+    except OverflowError:
+        finite = False
+    if not finite or limits.get("min_angle_deg", 0) > limits.get("max_angle_deg", 180):
+        raise ValueError("Model audit requires finite values and ordered angle limits")
+    if tolerance is not None:
+        tolerance = float(tolerance)
+    if code.splitlines() != COMMANDS:
+        raise ValueError("Unexpected model audit program")
+    path = service._input(model)
+    identity = fingerprint(path)
+    if not identity["sha256"]:
+        raise ValueError("Model audit requires a flat deck of at most 64 MiB")
+    service.settings.check_keyword_includes(path, max_references=0)
+    result = JobResult.model_validate(service.check_model(str(path), thresholds=limits or None,
+                                                         coincident_tolerance=tolerance))
+    if not result.execution_accepted:
+        raise ValueError((result.error or {}).get("message", "Host model check failed"))
+    if (not result.data["read_only"] or not result.data["mesh_checked"] or fingerprint(path) != identity):
+        raise ValueError("Modified input or incomplete host operation")
+    # As in native_keyword_audit, preserve the host's actual tolerance, coverage and sampling limit.
+    pairs = result.data["quality"]["coincident_nodes"]
+    return dict(path=path, identity=identity, thresholds=limits, host=result, coincident_nodes=pairs)
+
+
+def _metrics(quality):
+    groups = dict(quality.get("solids", {}))
+    groups.update({k: quality[k] for k in ("shells", "beams") if k in quality})
+    for shape, group in groups.items():
+        for metric, values in group.items():
+            if isinstance(values, dict) and "non_finite" in values:
+                yield shape, metric, values
+
+
+def summarize(plan, native, counts):
+    """Keep source-specific diagnostics, counts, missing IDs and non-graded elements explicit."""
+    host = plan["host"].data
+    quality = host["quality"]
+    refs = host["references"]
+    pairs = plan["coincident_nodes"]
+    issues, omissions = [], []
+    if not host["complete"] or host["unchecked"] or refs["unverified_kinds"]:
+        omissions.append("Incomplete keyword or mesh coverage")
+    if quality["not_graded"] or "other_degenerate_solids" in quality.get("solids", {}):
+        omissions.append("Ungraded mesh entities")
+    if any(item["kind"].endswith("_with_undefined_nodes") for item in host["errors"]):
+        omissions.append("Cells with missing nodes cannot be graded")
+    if pairs["count"] is None:
+        omissions.append(pairs["reason"])
+    elif pairs["count"] > len(pairs["pairs"]):
+        omissions.append("Coincident node pairs truncated")
+    defined = refs["defined"]
+    if counts.get("nodes") != quality["nodes"] or counts.get("states") != 1:
+        omissions.append("Host and native node counts or reference-state count differ")
+    elements = sum(defined.get(k, 0) for k in ("solid", "shell", "beam", "tshell"))
+    if counts.get("elements") != elements:
+        omissions.append("Host and native element counts differ")
+    if native["issues_truncated"] or native["log_truncated"]:
+        omissions.append("Native inline diagnostics truncated")
+    if native["log_warning_or_error_count"]:
+        omissions.append("Review separate native import diagnostics")
+    for item in native["issues"]:
+        if item["entity_id"] is None:
+            omissions.append("Native diagnostic lacks an unambiguous entity ID")
+        else:
+            issues.append(dict(source="keyword_check", kind=item["kind"], entity=item["entity"],
+                               entity_id=item["entity_id"], text=item["text"]))
+    for item in host["errors"]:
+        records = item.get("sample", []) or [dict(id=n) for n in item.get("ids", [])]
+        if len(records) < item.get("count", 1):
+            omissions.append("Missing or truncated host identifiers for " + item["kind"])
+        for record in records:
+            if not isinstance(record, dict) or type(record.get("id")) is not int:
+                omissions.append("No unique entity ID for " + item["kind"])
+                continue
+            # Parameter samples keep the diagnostic class in "kind" and the entity type in "entity".
+            entity = record.get("entity", record.get("kind", "element"))
+            issues.append(dict(source="check_model", kind=item["kind"], entity=entity, entity_id=record["id"]))
+    for kind, ids in refs["unused"].items():
+        issues.extend(dict(source="check_model", kind="unused_definition", entity=kind, entity_id=n)
+                      for n in ids[:ISSUE_SAMPLE])
+        if len(ids) > ISSUE_SAMPLE:
+            omissions.append("Unused definition index truncated")
+    for pair in pairs["pairs"]:
+        issues.append(dict(source="check_model" if pairs["mode"] == "within_tolerance" else "exact_coordinates",
+                           kind="coincident_nodes", entity="node", entity_id=pair["a"], other_id=pair["b"],
+                           distance=pair["distance"]))
+    judged, failing = set(), 0
+    for shape, metric, values in _metrics(quality):
+        if values["non_finite"]:
+            omissions.append(f"Non-finite {metric} values for {shape}")
+        if "threshold" not in values:
+            continue
+        judged.add(metric)
+        failing += values["failing"]
+        if values["failing"] > len(values["failing_ids"]):
+            omissions.append("Quality threshold identifiers truncated")
+        for uid in values["failing_ids"]:
+            issues.append(dict(source="check_model", kind="threshold_exceeded", entity=shape, entity_id=uid,
+                               metric=metric, threshold=values["threshold"]))
+    unused_limits = sorted(set(plan["thresholds"]) - judged)
+    if unused_limits:
+        omissions.append("No graded entities for one or more requested metrics")
+    if len(issues) > ISSUE_SAMPLE:
+        omissions.append("Combined issue index truncated")
+    return dict(model_sha256=plan["identity"]["sha256"], read_only=True, solver_validated=False,
+                coincident_nodes=pairs, caller_thresholds=plan["thresholds"], thresholds_not_applied=unused_limits,
+                threshold_violations=failing, issues=issues[:ISSUE_SAMPLE], complete=not omissions,
+                coverage_gaps=list(dict.fromkeys(omissions)),
+                scope="Host and native observations are listed separately. Counts can overlap. No solver verdict.")
+
+
+def merge(plan, outcome):
+    """A failed or mismatched native check can never clear the model."""
+    host = plan["host"]
+    data = dict(outcome.data, check_model=host.data)
+    if not outcome.execution_accepted:
+        return JobResult(**{**outcome.model_dump(), "data": data})
+    try:
+        native = data["keyword_check"]
+        if (fingerprint(plan["path"]) != plan["identity"]
+                or native["model_sha256"] != plan["identity"]["sha256"]):
+            raise ValueError("Host and native audit inputs differ")
+        report = summarize(plan, native, data["counts"])
+    except (ValueError, LookupError, OSError, TypeError, OverflowError) as exc:
+        return JobResult(operation="run_recipe", status="failed", backend=outcome.backend, job_id=outcome.job_id,
+                         data={"check_model": host.data, "recipe": data.get("recipe")}, evidence=outcome.evidence,
+                         error=dict(type=type(exc).__name__, message=str(exc) or "Unverified model audit"),
+                         artifacts=tuple(a.model_copy(update={"verification": "unverified"}) for a in outcome.artifacts))
+    # Preserve every host verdict, including missing coverage, under the nested host payload.
+    checks = list(outcome.checks)
+    for check in host.checks:
+        if check.source_path[:1] == ("data",):
+            path = ("data", "check_model", *check.source_path[1:])
+            check = check.model_copy(update={"source_path": path})
+        checks.append(check)
+    checks.append(CheckResult(name="audit_coverage", status="passed" if report["complete"] else "missing",
+                              required=False, source_path=("data", "model_audit", "complete")))
+    return JobResult(**{**outcome.model_dump(), "checks": checks, "scope": report["scope"],
+                        "warnings": [*outcome.warnings, *host.warnings], "data": dict(data, model_audit=report)})

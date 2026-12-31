@@ -1,0 +1,627 @@
+[
+  {
+    "label": "scl-state",
+    "type": "default",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "SCLSwitchStateTo",
+      "category": "api",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "scl-state",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "SCLSwitchStateTo",
+      "category": "api",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": [
+      "api",
+      "lstc-scripting-r11",
+      2
+    ]
+  },
+  {
+    "label": "scl-data",
+    "type": "default",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "SCLGetDataCenterFloatArray",
+      "category": "api",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "scl-data",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "SCLGetDataCenterFloatArray",
+      "category": "api",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": [
+      "api",
+      "lstc-scripting-r11",
+      4
+    ]
+  },
+  {
+    "label": "scl-file",
+    "type": "default",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "SCLSaveDCToFile",
+      "category": "api",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "scl-file",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "SCLSaveDCToFile",
+      "category": "api",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": [
+      "api",
+      "lstc-scripting-r11",
+      5
+    ]
+  },
+  {
+    "label": "scl-result",
+    "type": "default",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "SCLCmdResultGetValueCount",
+      "category": "api",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "scl-result",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "SCLCmdResultGetValueCount",
+      "category": "api",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": [
+      "api",
+      "lstc-scripting-r11",
+      6
+    ]
+  },
+  {
+    "label": "scl-geometry",
+    "type": "default",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "SCLCalcGeomLength",
+      "category": "api",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "scl-geometry",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "SCLCalcGeomLength",
+      "category": "api",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": [
+      "api",
+      "lstc-scripting-r11",
+      165
+    ]
+  },
+  {
+    "label": "scl-geometry-measure",
+    "type": "default",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "SCLMeasureGeomShellSolid",
+      "category": "api",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "scl-geometry-measure",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "SCLMeasureGeomShellSolid",
+      "category": "api",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": [
+      "api",
+      "lstc-scripting-r11",
+      166
+    ]
+  },
+  {
+    "label": "scl-words",
+    "type": "default",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "calc geom length",
+      "category": "api",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "scl-words",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "calc geom length",
+      "category": "api",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": [
+      "api",
+      "lstc-scripting-r11",
+      165
+    ]
+  },
+  {
+    "label": "python-fringe",
+    "type": "default",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "fringe_dc_to_model",
+      "category": "api",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "python-fringe",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "fringe_dc_to_model",
+      "category": "api",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": [
+      "api",
+      "lstc-scripting-r11",
+      178
+    ]
+  },
+  {
+    "label": "python-result",
+    "type": "default",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "cmd_result_get_value_count",
+      "category": "api",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "python-result",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "cmd_result_get_value_count",
+      "category": "api",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": [
+      "api",
+      "lstc-scripting-r11",
+      179
+    ]
+  },
+  {
+    "label": "python-data",
+    "type": "default",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "get_data",
+      "category": "api",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "python-data",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "get_data",
+      "category": "api",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": [
+      "api",
+      "lstc-scripting-r11",
+      180
+    ]
+  },
+  {
+    "label": "guide-layout",
+    "type": "default",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "Layout",
+      "category": "user_guide",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "guide-layout",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "Layout",
+      "category": "user_guide",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": [
+      "user_guide",
+      "ansys-lspp-v271-2-1",
+      null
+    ]
+  },
+  {
+    "label": "guide-toolbar",
+    "type": "default",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "Toolbar Manager",
+      "category": "user_guide",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "guide-toolbar",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "Toolbar Manager",
+      "category": "user_guide",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": [
+      "user_guide",
+      "ansys-lspp-v271-2-2",
+      null
+    ]
+  },
+  {
+    "label": "guide-file",
+    "type": "default",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "File Import",
+      "category": "user_guide",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "guide-file",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "File Import",
+      "category": "user_guide",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": [
+      "user_guide",
+      "ansys-lspp-v271-3-1",
+      null
+    ]
+  },
+  {
+    "label": "guide-cfile",
+    "type": "default",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "Command Files",
+      "category": "user_guide",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "guide-cfile",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "Command Files",
+      "category": "user_guide",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": [
+      "user_guide",
+      "ansys-lspp-v271-10-2",
+      null
+    ]
+  },
+  {
+    "label": "guide-runc",
+    "type": "default",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "runc",
+      "category": "user_guide",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "guide-runc",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "runc",
+      "category": "user_guide",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": [
+      "user_guide",
+      "ansys-lspp-v271-10-3",
+      null
+    ]
+  },
+  {
+    "label": "command-private",
+    "type": "default",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "fringe",
+      "category": "command",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "command-private",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "fringe",
+      "category": "command",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": [
+      "command",
+      "ansys-lspp-v271-10-4",
+      null
+    ]
+  },
+  {
+    "label": "command-public",
+    "type": "target",
+    "operation": "command_help",
+    "arguments": {
+      "command": "runscript",
+      "limit": 3
+    },
+    "expected": [
+      "command",
+      "native-command-builders",
+      null
+    ]
+  },
+  {
+    "label": "keyword-public",
+    "type": "target",
+    "operation": "keyword_fields",
+    "arguments": {
+      "keyword": "*MAT_ELASTIC",
+      "field": "RO",
+      "limit": 3
+    },
+    "expected": [
+      "keyword",
+      "keyword_docs:*MAT_ELASTIC",
+      "RO"
+    ]
+  },
+  {
+    "label": "recipe-public",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "shell_edge_topology",
+      "category": "recipe",
+      "limit": 3
+    },
+    "expected": [
+      "recipe",
+      "src/ls_prepost_mcp/native/recipes/shell_edge_topology/recipe.yaml",
+      null
+    ]
+  },
+  {
+    "label": "issue-public",
+    "type": "target",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "SELECT-BLANK",
+      "category": "known_issue",
+      "limit": 3
+    },
+    "expected": [
+      "known_issue",
+      "docs/KNOWN_ISSUES.md",
+      "KI-001"
+    ]
+  },
+  {
+    "label": "missing",
+    "type": "empty",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "NoActualApi987654321",
+      "category": "api",
+      "include_private": true,
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "off-category",
+    "type": "reject",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "fringe",
+      "category": "private",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": null
+  },
+  {
+    "label": "too-many",
+    "type": "reject",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "fringe",
+      "category": "command",
+      "limit": 51,
+      "include_private": true
+    },
+    "expected": null
+  },
+  {
+    "label": "too-long",
+    "type": "reject",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "category": "api",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": null
+  },
+  {
+    "label": "empty-query",
+    "type": "reject",
+    "operation": "search_docs",
+    "arguments": {
+      "query": " ",
+      "category": "api",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": null
+  },
+  {
+    "label": "wrong-field",
+    "type": "empty",
+    "operation": "keyword_fields",
+    "arguments": {
+      "keyword": "*MAT_ELASTIC",
+      "field": "RO_NOT_A_FIELD_987654",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "wrong-source",
+    "type": "empty",
+    "operation": "search_docs",
+    "arguments": {
+      "query": "SCLMeasureGeomShellSolid",
+      "category": "known_issue",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": null
+  },
+  {
+    "label": "command-opt-in",
+    "type": "default",
+    "operation": "command_help",
+    "arguments": {
+      "command": "fringe",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "command-opt-in",
+    "type": "extra",
+    "operation": "command_help",
+    "arguments": {
+      "command": "fringe",
+      "limit": 3,
+      "include_private": true
+    },
+    "expected": null
+  },
+  {
+    "label": "*MAT_ELASTIC_FLUID",
+    "type": "card",
+    "operation": "keyword_fields",
+    "arguments": {
+      "keyword": "*MAT_ELASTIC_FLUID",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "*PART_COMPOSITE",
+    "type": "card",
+    "operation": "keyword_fields",
+    "arguments": {
+      "keyword": "*PART_COMPOSITE",
+      "limit": 3
+    },
+    "expected": null
+  },
+  {
+    "label": "*CONSTRAINED_JOINT_GEARS",
+    "type": "card",
+    "operation": "keyword_fields",
+    "arguments": {
+      "keyword": "*CONSTRAINED_JOINT_GEARS",
+      "limit": 3
+    },
+    "expected": null
+  }
+]

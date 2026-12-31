@@ -1,0 +1,154 @@
+{
+  "tree": "c1409ea97fd61a72924a03546502d91712b63200",
+  "head": "82a17e5e5614b0d562a32cee0574d9772ae04c2a",
+  "base_recording_sha256": "d8050568859c3df36eb596f872c063f58bf8292905596a37849eaaadb49d46ef",
+  "source": "0ef3787cde01b4640d6cd9162b465ee89bfbc697dc80fe91f9a93a7e9bf80d14",
+  "model": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+  "producer": "6218d7bd141b662471d99360ccb2fbf3a751f6aaaa576101714c082bd876ba89",
+  "bindings": [
+    {
+      "line": 5,
+      "field": "start_id",
+      "name": "reference"
+    },
+    {
+      "line": 5,
+      "field": "end_id",
+      "name": "target"
+    },
+    {
+      "line": 6,
+      "field": "end_id",
+      "name": "reference"
+    }
+  ],
+  "native": true,
+  "trials": [
+    {
+      "job": "2cfd3669a1a946168833f71c07b6991e",
+      "pid": 34244,
+      "returncode": 0,
+      "parameters": {
+        "reference": 11,
+        "target": 23
+      },
+      "measurements": [
+        {
+          "start": 11,
+          "end": 23,
+          "dx": 1.0,
+          "dy": 0.0,
+          "dz": 0.0,
+          "distance": 1.0
+        },
+        {
+          "start": 37,
+          "end": 11,
+          "dx": -1.0,
+          "dy": -1.0,
+          "dz": 0.0,
+          "distance": 1.41421
+        }
+      ],
+      "echo": "5d5985a22f227ea9652a241caf5a069de2ed7e65e46215328c1005227ad792fd",
+      "contract": "ce30f673ea9e6a75822620fa3bb1ce8f9d3bccb0a5446ff037a8622d69780ccd",
+      "receipt": "434ee6d67c14594e14973cfdbe1d19106c661dd0e243bea289fe856146ddb5f9",
+      "entry": "compact.run_recipe",
+      "program_sha256": "18cc1b1ecaf691a567e43a2058409043504e7efa84c957f6d1d28f1a04745f64",
+      "measured_echo": [
+        "measure axes set 0",
+        "measure scalefactor 1",
+        "measure dist N11 N23",
+        "Nid#      11, xyz=-1,0,2",
+        "Nid#      23, xyz=0,0,2",
+        "dx=1 dy=0 dz=0 dist=1",
+        "measure dist N37 N11",
+        "Nid#      37, xyz=0,1,2",
+        "Nid#      11, xyz=-1,0,2",
+        "dx=-1 dy=-1 dz=0 dist=1.41421",
+        "genselect clear"
+      ],
+      "counts": {
+        "nodes": 6,
+        "elements": 2,
+        "states": 1
+      },
+      "graphics": false,
+      "launch_mode": "c",
+      "status": "succeeded"
+    },
+    {
+      "job": "962340d788b548408ca07a5b1a5888bd",
+      "pid": 2640,
+      "returncode": 0,
+      "parameters": {
+        "reference": 41,
+        "target": 53
+      },
+      "measurements": [
+        {
+          "start": 41,
+          "end": 53,
+          "dx": 2.0,
+          "dy": -1.0,
+          "dz": 0.0,
+          "distance": 2.23607
+        },
+        {
+          "start": 37,
+          "end": 41,
+          "dx": -1.0,
+          "dy": 0.0,
+          "dz": 0.0,
+          "distance": 1.0
+        }
+      ],
+      "echo": "66fcd347179785ac8ef840cb7bb3ebdddad66cd70043e73fd277d49b4ebd6658",
+      "contract": "8a7a917b889f2f88e2ec8a26182c8d2cb0a3c1023eebccea1b80c7188a4e0f49",
+      "receipt": "96c2e83edad390512eaa9d6ccf520f39d8d07d6d2c6faa4ee4e77e0587e881b0",
+      "entry": "generated_pytest",
+      "program_sha256": "7acc7843b4aa708053fdd450224e63974186f8ddfbfe751d27c82cceb8418442",
+      "measured_echo": [
+        "measure axes set 0",
+        "measure scalefactor 1",
+        "measure dist N41 N53",
+        "Nid#      41, xyz=-1,1,2",
+        "Nid#      53, xyz=1,0,2",
+        "dx=2 dy=-1 dz=0 dist=2.23607",
+        "measure dist N37 N41",
+        "Nid#      37, xyz=0,1,2",
+        "Nid#      41, xyz=-1,1,2",
+        "dx=-1 dy=0 dz=0 dist=1",
+        "genselect clear"
+      ],
+      "counts": {
+        "nodes": 6,
+        "elements": 2,
+        "states": 1
+      },
+      "graphics": false,
+      "launch_mode": "c",
+      "status": "succeeded"
+    }
+  ],
+  "convert": "d64af1e4b8284d689322cefa71e04135",
+  "review_sha256": "b24f74bf25ae54f2aff65ce84b23167707b1461d353a8c3655947d46ed24c468",
+  "artifacts": {
+    "source.cfile": "0ef3787cde01b4640d6cd9162b465ee89bfbc697dc80fe91f9a93a7e9bf80d14",
+    "template.cfile": "e60df8f35b97c4e9a68ac4e1d9ebf4c5a53f4b88f0829628e00938c9fa1491dc",
+    "recipe.yaml": "e4574ff3c07cf682effd7bb4f64bbc1f83e9fcff7774ed4ee30813b812de7c01",
+    "audit.json": "15bee691cdc6ce18d4eb00a72ae3ca94f81d0f207ec09d8cf332cb2e325d5ebd",
+    "test_recording_l2.py": "8e3cd8d7f2fe1e35ff2751f983afc0006ed5ed92895d4f57ff336250c6d92f4d"
+  },
+  "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+  "version": "4.13.0.1",
+  "source_sha256_lf": {
+    "src/ls_prepost_mcp/automation/recorded_recipes.py": "fefb5f8ffd41427f597ea1f1b03b1f6e621928c41c47716fb6fd45413a4f78d4",
+    "src/ls_prepost_mcp/automation/recipes.py": "584f6d36ffe1277c13b9bdbfdee595e389eee2bd940207a96de99962514f9ed3",
+    "src/ls_prepost_mcp/core/script_parameters.py": "2eec8f194d422391b070d83fee2ef0d72c924bac87fc4b094284cc388120eeb6",
+    "src/ls_prepost_mcp/native/commands.py": "661a0ef40a43e99077b89c985f3f3b7e95f68c8381236383e188674129535943",
+    "src/ls_prepost_mcp/script_tools.py": "9b14932697134b5299bf184ca9a8e9609614e7fedcbe7598cc9ba67f0b3d49eb",
+    "src/ls_prepost_mcp/programs.py": "b235eb5afeb6d100fe9b84a04e8ac911c7e57113e7565dcd9bc7724b71d7d99b"
+  },
+  "source_anchor": "d97ecec014dec7ff0099101ec4720c8cda239fcf"
+}

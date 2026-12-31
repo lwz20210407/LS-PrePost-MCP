@@ -1,0 +1,64 @@
+schema_version: 1
+id: shell_patch
+name: 四边形壳片偏置、阵列、分离和内点平滑
+task_id: P08
+channel: python
+template: template.py
+description: >-
+  仅限单文件普通四节点壳片、PART、SECTION_SHELL、MAT_ELASTIC。处理前后各限 20000 个节点和单元。
+  ids 为不重复的单元用户 ID。offset_shells 按面积加权节点法向复制一层，array_elements 按全局步长复制，
+  detach_shells 复制与外部共享的节点，smooth_shells 用相邻边端点均值平滑内点，固定边界、零件接缝和 fixed_nodes。
+  新编号从最大用户 ID 加一开始，保留原零件归属。units 为单位标识。仅在批处理输入副本上操作。
+  输出 edited.k 和 mesh-check.json。核对坐标、连接及零件归属。未检查碰撞、自交、材料响应或求解有效性。
+parameters:
+  type: object
+  additionalProperties: false
+  required: [op, units, ids]
+  properties:
+    op: {enum: [offset_shells, array_elements, detach_shells, smooth_shells]}
+    units: {type: string, minLength: 1, maxLength: 100, pattern: '\S', not: {pattern: '[\x00-\x1f\x7f]'}}
+    ids: {type: array, minItems: 1, maxItems: 20000, uniqueItems: true, items: &uid {type: integer, minimum: 1, maximum: 99999999}}
+    distance: {type: number, minimum: -10000000, maximum: 10000000, not: {const: 0}}
+    copy: {type: boolean, const: true}
+    count: {type: integer, minimum: 1, maximum: 1000}
+    keyword: {const: '*ELEMENT_SHELL'}
+    translate:
+      type: array
+      minItems: 3
+      maxItems: 3
+      items: {type: number, minimum: -10000000, maximum: 10000000}
+      contains: {not: {const: 0}}
+    iterations: {type: integer, minimum: 1, maximum: 100}
+    relaxation: {type: number, exclusiveMinimum: 0, maximum: 1}
+    fixed_nodes: {type: array, maxItems: 20000, uniqueItems: true, items: *uid}
+  oneOf:
+    - properties: {op: {const: offset_shells}}
+      required: [distance, copy]
+      maxProperties: 5
+    - properties: {op: {const: array_elements}}
+      required: [keyword, translate, count]
+      maxProperties: 6
+    - properties: {op: {const: detach_shells}}
+      maxProperties: 3
+    - properties: {op: {const: smooth_shells}}
+      required: [iterations, relaxation]
+      propertyNames: {enum: [op, units, ids, iterations, relaxation, fixed_nodes]}
+outputs:
+- name: edited.k
+  kind: keyword
+- name: mesh-check.json
+  kind: json
+expected_counts: {}
+versions_verified: []
+execution_modes:
+  c_nographics:
+    status: unverified
+    evidence: tests/test_shell_patch_native.py
+  runc:
+    status: unverified
+    evidence: tests/test_shell_patch_native.py
+l2_case: tests/test_shell_patch_native.py::test_native_shell_patch
+requires_model: true
+contexts: [batch]
+tags: [mesh, shell, offset, array, detach, smooth, 偏置, 阵列, 分离, 平滑, 壳, 网格]
+input_kind: keyword

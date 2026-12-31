@@ -1,0 +1,15 @@
+*macro begin AUnused
+measure axes set 0
+measure scalefactor 1
+measure dist N23 N37
+save keyword "other.k"
+*macro end
+*macro begin Inspect
+parameter mstart 11
+parameter mend 37
+parameter dst "selected.k"
+measure axes set 0
+measure scalefactor 1
+measure dist N&mstart N&{mend}
+save keyword "&dst"
+*macro end

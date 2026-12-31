@@ -10,7 +10,7 @@ import pytest
 
 from tests import test_joint_readback_evidence as joint_gate
 from tools import verify_p05_boundary_roundtrip as verifier
-from tools.contact_geometry_evidence import read_evidence
+from tools.contact_geometry_evidence import INDEX, read_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/decisions/evidence/p05-boundary-readback"
@@ -89,6 +89,184 @@ def test_actual_active_boundary_evidence_matches_all_current_portable_source_blo
     _active(read_evidence("P05"))
 
 
+def test_current_boundary_capture_excludes_all_six_pre_calibration_jobs():
+    index = json.loads(INDEX.read_text(encoding="utf8"))
+    previous = index["previous_current_before_include_transform_native"]["P05"]
+    current = index["current"]["P05"]
+    assert previous["path"] == "docs/decisions/evidence/spc-policy-source-refresh/p05-boundary/evidence.json"
+    assert current["path"] != previous["path"]
+    jobs = set()
+    calibrated = index["previous_current_before_node_display"]["P05"]
+    assert calibrated["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary/evidence.json"
+    assert current["path"] != calibrated["path"]
+    prior = index["previous_current_before_automation_batch"]["P05"]
+    assert prior["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-node-display/evidence.json"
+    assert current["path"] != prior["path"]
+    automation = index["previous_current_before_native_log"]["P05"]
+    assert automation["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-automation-batch/evidence.json"
+    assert current["path"] != automation["path"]
+    native_log = index["previous_current_before_mesh_identity"]["P05"]
+    assert native_log["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-native-log/evidence.json"
+    assert current["path"] != native_log["path"]
+    mesh = index["previous_current_before_native_contact"]["P05"]
+    assert mesh["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-mesh-identity/evidence.json"
+    assert current["path"] != mesh["path"]
+    contact = index["previous_current_before_set_inventory"]["P05"]
+    assert contact["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-native-contact/evidence.json"
+    assert current["path"] != contact["path"]
+    sets = index["previous_current_before_contact_parts"]["P05"]
+    assert sets["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-set-inventory/evidence.json"
+    assert current["path"] != sets["path"]
+    parts = index["previous_current_before_feature_angle"]["P05"]
+    assert parts["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-contact-parts/evidence.json"
+    assert current["path"] != parts["path"]
+    angle = index["previous_current_before_segment_scope"]["P05"]
+    assert angle["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-feature-angle/evidence.json"
+    assert current["path"] != angle["path"]
+    segment = index["previous_current_before_paired_sets"]["P05"]
+    assert segment["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-segment-scope/evidence.json"
+    assert current["path"] != segment["path"]
+    paired = index["previous_current_before_version_policy"]["P05"]
+    assert paired["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-paired-sets/evidence.json"
+    policy = index["previous_current_before_node_tolerance"]["P05"]
+    assert policy["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-version-policy/evidence.json"
+    assert current["path"] != policy["path"] != paired["path"]
+    tolerance = index["previous_current_before_safe_save"]["P05"]
+    assert tolerance["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-node-tolerance/evidence.json"
+    safe_save = index["previous_current_before_argument_validation"]["P05"]
+    assert safe_save["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-safe-save/evidence.json"
+    assert current["path"] != safe_save["path"] != tolerance["path"]
+    argument = index["previous_current_before_card_edits"]["P05"]
+    assert argument["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-argument-validation/evidence.json"
+    assert current["path"] != argument["path"]
+    cards = index["previous_current_before_set_edits"]["P05"]
+    assert cards["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-card-edits/evidence.json"
+    assert current["path"] != cards["path"] != argument["path"]
+    set_edits = index["previous_current_before_control_fields"]["P05"]
+    assert set_edits["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-set-edits/evidence.json"
+    assert current["path"] != set_edits["path"] != cards["path"]
+    controls = index["previous_current_before_save_output"]["P05"]
+    assert controls["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-control-fields/evidence.json"
+    assert current["path"] != controls["path"] != set_edits["path"]
+    saved = index["previous_current_before_assembly_guard"]["P05"]
+    assert saved["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-save-output/evidence.json"
+    assert current["path"] != saved["path"] != controls["path"]
+    assembly = index["previous_current_before_shell_segments"]["P05"]
+    assert assembly["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-assembly-guard/evidence.json"
+    assert current["path"] != assembly["path"] != saved["path"]
+    shells = index["previous_current_before_card_validation"]["P05"]
+    assert shells["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-shell-segments/evidence.json"
+    assert current["path"] != shells["path"] != assembly["path"]
+    validated = index["previous_current_before_rbdout_order"]["P05"]
+    assert validated["path"] == "docs/decisions/evidence/include-transform-source-refresh/p05-boundary-card-validation/evidence.json"
+    assert current["path"] != validated["path"] != shells["path"]
+    for selection in (previous, calibrated, prior, automation, native_log, mesh, contact, sets, parts, angle, segment,
+                      paired, policy, tolerance, safe_save, argument, cards, set_edits, controls, saved, assembly, shells, validated, current):
+        path = ROOT / selection["path"]
+        assert path.resolve().is_relative_to((ROOT / "docs/decisions/evidence").resolve())
+        raw = path.read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(raw).hexdigest() == selection["sha256_lf"]
+        data = json.loads(raw)
+        report = path.with_name("report.md").read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(report).hexdigest() == selection["report_sha256_lf"] == data["report_sha256_lf"]
+        assert data["actual_git_revision"] == selection["actual_git_revision"]
+        assert data["source_snapshot_sha256"] == selection["source_snapshot_sha256"]
+        identifiers = {p["job_id"] for r in data["native_captures"] if r["id"] in data["active_run_ids"]
+                       for p in r["processes"]}
+        assert len(identifiers) == data["current_context_native_jobs"] == 6
+        assert jobs.isdisjoint(identifiers)
+        jobs.update(identifiers)
+        if selection == calibrated:
+            assert data["previous_current"] == previous
+            prior_calibration = data["calibration_history"]
+        if selection == prior:
+            assert data["previous_current"] == calibrated
+            assert data["calibration_history"] == prior_calibration
+        if selection == automation:
+            assert data["previous_current"] == prior
+            assert data["calibration_history"] == prior_calibration
+        if selection == native_log:
+            assert data["previous_current"] == automation
+            assert data["calibration_history"] == prior_calibration
+        if selection == mesh:
+            assert data["previous_current"] == native_log
+            assert data["calibration_history"] == prior_calibration
+        if selection == contact:
+            assert data["previous_current"] == mesh
+            assert data["calibration_history"] == prior_calibration
+        if selection == sets:
+            assert data["previous_current"] == contact
+            assert data["calibration_history"] == prior_calibration
+        if selection == parts:
+            assert data["previous_current"] == sets
+            assert data["calibration_history"] == prior_calibration
+        if selection == angle:
+            assert data["previous_current"] == parts
+            assert data["calibration_history"] == prior_calibration
+        if selection == segment:
+            assert data["previous_current"] == angle
+            assert data["calibration_history"] == prior_calibration
+        if selection == paired:
+            assert data["previous_current"] == segment
+            assert data["calibration_history"] == prior_calibration
+        if selection == policy:
+            assert data["previous_current"] == paired
+            assert data["calibration_history"] == prior_calibration
+        if selection == tolerance:
+            assert data["previous_current"] == policy
+            assert data["calibration_history"] == prior_calibration
+        if selection == safe_save:
+            assert data["previous_current"] == tolerance
+            assert data["calibration_history"] == prior_calibration
+        # Safe-save and argument validation both used the archived tolerance baseline.
+        if selection == argument:
+            assert data["previous_current"] == tolerance
+            assert data["calibration_history"] == prior_calibration
+        if selection == cards:
+            assert data["previous_current"] == argument
+            assert data["calibration_history"] == prior_calibration
+        if selection == set_edits:
+            assert data["previous_current"] == cards
+            assert data["calibration_history"] == prior_calibration
+        if selection == controls:
+            assert data["previous_current"] == set_edits
+            assert data["calibration_history"] == prior_calibration
+        if selection == saved:
+            # These captures shared the same source before the control changes were integrated.
+            assert data["previous_current"] == set_edits
+            assert data["calibration_history"] == prior_calibration
+        if selection == assembly:
+            assert data["previous_current"] == saved
+            assert data["calibration_history"] == prior_calibration
+        if selection == shells:
+            assert data["previous_current"] == assembly
+            assert data["calibration_history"] == prior_calibration
+        if selection == validated:
+            assert data["previous_current"] == shells
+            assert data["calibration_history"] == prior_calibration
+    assert data["previous_current"] == validated
+    assert data["calibration_history"] == prior_calibration
+    history = data["calibration_history"]
+    assert history["status"] == "failed" and history["current_context_native_jobs"] == 0
+    assert history["actual_git_revision"] != data["actual_git_revision"]
+    attempts = history["attempts"]
+    assert len(attempts) == 2 and {row["profile"] for row in attempts} == {"4.10", "4.13"}
+    for row in attempts:
+        assert row["id"] not in data["active_run_ids"]
+        assert len(set(row["native_job_ids"])) == len(row["native_job_ids"]) == 3
+        assert jobs.isdisjoint(row["native_job_ids"])
+        jobs.update(row["native_job_ids"])
+    failed, = (row for row in attempts if row["profile"] == "4.10")
+    assert failed["status"] == "failed" and failed["uncalibrated"] and failed["observed_forms"] == 0
+    assert failed["comparison_report_sha256"] == "06a73579df13a1a69e35bc29ccc635d391f93f0e6b074c94c397a4fb181a37d3"
+    active, = (row for row in data["native_captures"] if row["profile"]["version"] == "4.10")
+    assert active["executable_sha256"] == failed["executable_sha256"]
+    assert active["selected_configuration_sha256"] == failed["selected_configuration_sha256"]
+    replay = verifier.native_projection_comparison(active["native_definition_projection"], verifier.fixture(),
+                                                   active["native_metadata"], failed["executable_sha256"][:-1] + "5")
+    assert replay["differences"] == failed["semantic_differences"] and len(replay["differences"]) == 22
+
+
 @pytest.mark.parametrize("path", verifier.CAPTURE_SOURCE_PATHS)
 def test_boundary_current43_source_drift_is_rejected(current43_checkpoint, monkeypatch, path):
     checkpoint, blobs = current43_checkpoint
@@ -116,6 +294,32 @@ def test_boundary_evidence_cannot_hide_input_or_definition_changes(fault):
         row["native_definition_projection"]["boundaries"]["*RIGIDWALL_PLANAR_ID"]["id"] = 2
     with pytest.raises(AssertionError):
         _active(data, current=False)
+
+
+def test_archived_410_projection_requires_the_exact_calibrated_build():
+    """Replay recorded fields offline. This does not count as another native run."""
+    path = ROOT / "docs/decisions/evidence/spc-policy-source-refresh/p05-boundary/evidence.json"
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == "4d4661915982ec8893270815c684ca9eec37bdc5500e6cf3a578c2515e19639a"
+    archive = json.loads(raw)
+    row, = (run for run in archive["native_captures"]
+            if run["id"] in archive["active_run_ids"] and run["profile"]["version"] == "4.10")
+    assert row["executable_sha256"] == "e24c2d20f5ccae3b125c553f7469cffe9f910ea25a1e38abff7d940298d0087b"
+    build = "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24"
+    args = row["native_definition_projection"], verifier.fixture(), row["native_metadata"]
+    accepted = verifier.native_projection_comparison(*args, build)
+    rejected = verifier.native_projection_comparison(*args, build[:-1] + "5")
+    assert accepted["differences"] == []
+    assert accepted["native_expected_projection"] == row["native_expected_projection"]
+    assert accepted["strict_card_differences"] == rejected["strict_card_differences"] == row["strict_card_differences"]
+    assert accepted["documented_default_writes"] == rejected["documented_default_writes"] == row["documented_default_writes"]
+    observed = accepted["observed_representation"]
+    assert len(observed) == 6 and all(item["build_scope"] == verifier.OBSERVED_EXPORT_BUILDS[build] for item in observed)
+    assert {item["field"] for item in observed} == {item["field"] for item in row["observed_representation"]}
+    assert rejected["observed_representation"] == []
+    fields = {item["field"] for item in rejected["differences"]}
+    assert len(fields) == 22 and set(row["native_metadata"]["set_its"]) <= fields
+    assert "definition.boundaries.keys" in fields
 
 
 def test_failed_first_native_attempt_and_analysis_are_not_promoted_to_success():

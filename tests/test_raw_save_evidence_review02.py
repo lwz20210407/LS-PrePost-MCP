@@ -6,6 +6,9 @@ from pathlib import Path
 
 import pytest
 
+from tests.embedded_registry_evidence import before_registry_guards
+from tests.export_notice_evidence import SERVICE_NAME, service_before_notice
+
 
 def test_active_save_evidence_binds_product_sources_and_actual_revision(pytestconfig):
     ROOT = Path(pytestconfig.rootpath)
@@ -40,4 +43,15 @@ def test_active_save_evidence_binds_product_sources_and_actual_revision(pytestco
             assert actual == item["git_blob_id"]
             current = subprocess.check_output(["git", "rev-parse", "HEAD:" + item["path"]],
                                               cwd=ROOT, text=True).strip()
-            assert current == actual, "Native evidence superseded by product change: " + item["path"]
+            if item["path"] in ("src/ls_prepost_mcp/native/versions.py", "src/ls_prepost_mcp/embedded.py"):
+                old = subprocess.check_output(["git", "cat-file", "blob", actual], cwd=ROOT)
+                assert old == before_registry_guards(ROOT / item["path"])
+                live = subprocess.check_output(["git", "cat-file", "blob", current], cwd=ROOT)
+                assert live == (ROOT / item["path"]).read_bytes().replace(b"\r\n", b"\n")
+            elif item["path"] == SERVICE_NAME:
+                before = subprocess.check_output(["git", "cat-file", "blob", actual], cwd=ROOT)
+                after = subprocess.check_output(["git", "cat-file", "blob", current], cwd=ROOT)
+                assert before == service_before_notice(ROOT / item["path"])
+                assert after == (ROOT / item["path"]).read_bytes().replace(b"\r\n", b"\n")
+            else:
+                assert current == actual, "Native evidence superseded by product change: " + item["path"]

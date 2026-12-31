@@ -2,6 +2,7 @@
 
 import ast
 import copy
+import hashlib
 import json
 import re
 import subprocess
@@ -10,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from tools.contact_geometry_evidence import read_evidence
+from tools.contact_geometry_evidence import INDEX, read_evidence
 from tools.verify_p12_joint_roundtrip import CAPTURE_SOURCE_PATHS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -171,6 +172,10 @@ def _active(data, *, current=True):
 def test_selected_joint_captures_bind_current_products_and_preserve_profile_facts():
     data = read_evidence("P12")
     runs = _active(data)
+    sources = data["source_checkpoints"][data["active_source_checkpoint"]]["capture_source_identity"]
+    current = subprocess.check_output(["git", "hash-object", "--", *sources], cwd=ROOT, text=True, timeout=20)
+    for path, blob in zip(sources, current.splitlines(), strict=True):
+        assert sources[path]["git_blob_id"] == blob, path
     for run in runs:
         if run["profile"]["version"] == "4.10":
             assert run["profile"]["policy"] == "regression_subset"
@@ -178,6 +183,32 @@ def test_selected_joint_captures_bind_current_products_and_preserve_profile_fact
             assert run["profile"]["fixed_file_version"] == "4.9.0.1"
             assert run["profile"]["resource_conflict"] is True
     assert data["status"] == "partial" and not data["current_native_validation"]["task_acceptance_complete"]
+
+
+def test_current_joint_readback_preserves_previous_bytes_and_uses_new_job_ids():
+    index = json.loads(INDEX.read_text(encoding="utf8"))
+    previous = index["previous_current_before_include_transform_native"]["P12"]
+    current = index["current"]["P12"]
+    assert previous["path"] == "docs/decisions/evidence/spc-policy-source-refresh/p12-joint/evidence.json"
+    assert current["path"] != previous["path"]
+    jobs = set()
+    for item in (previous, current):
+        path = ROOT / item["path"]
+        assert path.resolve().is_relative_to((ROOT / "docs/decisions/evidence").resolve())
+        raw = path.read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(raw).hexdigest() == item["sha256_lf"]
+        data = json.loads(raw)
+        report = path.with_name("report.md").read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(report).hexdigest() == item["report_sha256_lf"] == data["report_sha256_lf"]
+        assert data["actual_git_revision"] == item["actual_git_revision"]
+        assert data["source_snapshot_sha256"] == item["source_snapshot_sha256"]
+        checkpoint = data["source_checkpoints"][data["active_source_checkpoint"]]
+        assert len(checkpoint["capture_source_identity"]) == item["capture_sources"] == 43
+        identifiers = {process["job_id"] for run in data["native_captures"] if run["id"] in data["active_run_ids"]
+                       for process in run["processes"]}
+        assert len(identifiers) == data["current_context_native_jobs"] == 18
+        assert jobs.isdisjoint(identifiers)
+        jobs.update(identifiers)
 
 
 def test_inactive_history_keeps_its_original_identity_without_matching_current_source():

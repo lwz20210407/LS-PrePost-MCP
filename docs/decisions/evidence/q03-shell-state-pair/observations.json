@@ -1,0 +1,100 @@
+{
+  "service_git_revision": "2a14d590cf132060ef9278d535a6fa5f024a17b4",
+  "client_lf_sha256": "f26c8944f5fbb6f87b02bcd01a029a13b3e5563ed335b3210253e6f41b059f78",
+  "repository": "trailblazingfive/honeycomb-crushing",
+  "revision": "4cf0fd7e07d19320a2e9023fcc1de8ab66e848cd",
+  "source_sha256": {
+    "d3plot": "8ad57354be2c7ef6aead0130f8f06ce7ed1836a14f6f644c55dddfca2cd974c8",
+    "d3plot01": "87458b3962a89429f06b1ae6c17ee329a1311f6c4171653259cbb3d56369937a",
+    "d3plot02": "235f2f8804c67ec7d6f8d4dbc17db826e047c8e910405563f02b4d38a93ff2dc"
+  },
+  "license_sha256": "cd9832c492786274823efa8d026ba57f45b51fabf37fc67b85069e1ed0c062b7",
+  "title_decode_warning_observed": true,
+  "header_word_bytes": 8,
+  "states": 7,
+  "stored_points": 3,
+  "chosen_states": [
+    6,
+    7
+  ],
+  "chosen_point": 3,
+  "distinct_times": true,
+  "delta_time": 4.745712138196079e-08,
+  "no_deleted_shells_in_source": true,
+  "native_executed": false,
+  "independent_numeric_check": "Raw six-component arrays and principal stress differences from eigvalsh. Shared LASSO reader.",
+  "cases": [
+    {
+      "profile": "compact",
+      "part_id": 1,
+      "element_count": 10200,
+      "requests": [
+        {
+          "state": 6,
+          "quantity": "stress",
+          "job_id": "b36152580746445983eb6bfd46f1bf38",
+          "job_sha256": "b9dac195dd4a5e38db7d48baefe5ef53f65732e84d15760bf9d95c2eaadfc74c"
+        },
+        {
+          "state": 6,
+          "quantity": "von_mises",
+          "job_id": "97ce7b0776ef43779c7f204cba0d87f1",
+          "job_sha256": "41911461e675037ce102ee33ff316dfe0390cf86aa9b63d49d9a5ed7e5fa49e9"
+        },
+        {
+          "state": 7,
+          "quantity": "stress",
+          "job_id": "a0a0ad588b2247bd81098e90d7fae201",
+          "job_sha256": "5bc42e8b3da1f9d72f01c6f6cec9b5eeb569a8ad4451222cfba3be477361f7ba"
+        },
+        {
+          "state": 7,
+          "quantity": "von_mises",
+          "job_id": "a21f5dd993cc4e5d8e103cb3229cf1e9",
+          "job_sha256": "4cd50fb725375253e97ee5ca771e5180ba63ee9f47060464f558f093f6a18b25"
+        }
+      ],
+      "observed_code": 1,
+      "zero_tensors_per_state": 0,
+      "compared_rows_per_state": 10200,
+      "requested_users": 3,
+      "nonzero_changes": 3
+    },
+    {
+      "profile": "full",
+      "part_id": 3,
+      "element_count": 1443,
+      "requests": [
+        {
+          "state": 6,
+          "quantity": "stress",
+          "job_id": "5971b884ef204ae29e8dbfb9097be0f5",
+          "job_sha256": "a26b4cfb166a0f0a1edf11d35446905788b6e924aa7838fa21238cb86ffda998"
+        },
+        {
+          "state": 6,
+          "quantity": "von_mises",
+          "job_id": "3e62a8b4eaae4c89918bae5d0f71efb7",
+          "job_sha256": "52c5cb191cb86e17bead802458beb30e0f036746311005274338d6a6042aa997"
+        },
+        {
+          "state": 7,
+          "quantity": "stress",
+          "job_id": "509b4e93bb404c9e90a4ef6fa748bb4d",
+          "job_sha256": "84b89ee81af5791120831bab21bb05225d8af840516b342383abfb014487ec8d"
+        },
+        {
+          "state": 7,
+          "quantity": "von_mises",
+          "job_id": "6a825ee3d89547468d1b413707c58b42",
+          "job_sha256": "1f6ddcd6e8f6b57a71e2e971a0bfa9e3f07c2b04dd82301bb4f0e8c6fbe0fef0"
+        }
+      ],
+      "observed_code": 2,
+      "zero_tensors_per_state": 1443,
+      "compared_rows_per_state": 1443,
+      "requested_users": 2,
+      "nonzero_changes": 0
+    }
+  ]
+}

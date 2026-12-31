@@ -19,16 +19,16 @@ product: >-
 frozen_release: v0.5
 frozen_on: 2026-10-05
 baseline_commit: ce4cd51            # 评审基于 32bb06d；其后 6 个提交（节点力、质量单元保留）已并入本文件
-primary_version: "4.13"            # D3：4.13 主力；4.10 回归子集；4.8 尽力
+primary_version: "4.13"            # 兼容性验证范围见 D3
 
 decisions:                         # 2026-10-05 用户确认，全部采纳
   D1: 执行以批处理为主（BatchEngine），常驻会话为辅；可见 GUI 只作观察模式。会话的触发方式由 E1-E5 实验决定。
   D2: 后处理数值允许走 LASSO / LS-Reader，必须标注后端并与 LSPP 在回归语料上交叉校验；渲染与 LSPP 派生量走原生。
-  D3: 4.13 全量验证；4.10 跑回归子集；4.8 按能力探测尽力开放；4.11 排除。
+  D3: 4.13 全量验证；4.12 补充无图形批处理验证；4.11 纳入无图形批处理兼容性验证，暂不启用图形或会话；4.10 跑回归子集；4.8 按能力探测尽力开放。
   D4: v0.5 范围 = 本文件 release=v0.5 的任务。
   D5: 在 restructure/v0.5 分支渐进重组；保留已验证原生命令、坑记录、结果数学、产物校验与逻辑测试。不推倒重来。
   D6: 不回退到 Malps-del 作为基础，只借鉴其 cfile 模板白名单思路（即 T2 配方）。
-  D7: 仓库保持 Private，M4 退出标准满足后由用户决定是否公开。
+  D7: 2026-12-26 用户决定重新公开仓库。v0.5 发布仍须满足 M4 退出标准，受限资料及其派生数据保留在仓库外。
 
 status_values:
   todo: 未实现，或现有实现不可作为基础
@@ -133,8 +133,9 @@ tasks:
     status: partial
     existing: [inspect_model, inspect_keyword_deck, list_parts, list_nodes, inspect_gui_mesh, model_info]
     gaps:
-      - model_info（关键字引擎）已输出 Include 树与 Part/材料/截面/集合关联；与 LSPP Keyword Manager 的原生读回对比未做
-      - 30 万单元 60 s 验收只在私有语料上测过（49 万单元 inspect 21.6 s），记录不在仓库
+      - include_contact 的两种 MCP 配置均能直接列出接触部件，五类计数与 4.13 Keyword Manager 归档一致。规则集合只报告声明，未展开成员。指定私有大模型仍缺本轮可复核计时
+      - 公开阵列 301,392 个壳的两种模式清单查询均在 15 秒内，支持客户端按部件、材料、截面交集定位。指定私有语料此前 49 万单元 inspect 21.6 s 的记录不在仓库
+    evidence: [docs/decisions/evidence/p01-f250/report.md, examples/workflows/model_inventory.py, tests/test_model_inventory.py, docs/decisions/evidence/p01-scale/report.md, tests/test_contact_inventory_evidence.py, docs/decisions/evidence/p01-contact/report.md, docs/decisions/evidence/p01-keyword-manager/report.md, tests/test_keyword_manager_evidence.py, docs/decisions/evidence/p01-public-declarations/report.md, tests/test_public_set_inventory_evidence.py]
     acceptance:
       - corpus:include_contact 上返回部件/材料/截面/集合/单元类型计数，与 LSPP Keyword Manager 读回一致
       - 返回 Include 树（文件、相对路径、层级），与源文件结构一致
@@ -151,21 +152,27 @@ tasks:
     layer: T1
     target_tools: [edit_keywords]
     depends_on: [I07]
-    status: partial
+    status: done
+    verification_level: L2
     existing: [update_keyword_fields, update_keyword_table_row, compose_keyword_deck, edit_keywords]
     gaps:
-      - edit_keywords 已覆盖改字段 / 插卡 / 删卡 / PARAMETER，Include 结构与未改字节保持（单元测试）
-      - P11 已补普通树、控制卡编辑与主文件搜索路径的保存重开；参数函数逗号修复有两版本坐标读回及三个公开大模型保存定点证据；本项插卡/删卡等完整验收链仍缺原生逐项核对
+      - "仅验证已登记输入与可保真的相对路径布局。未改动的文件、注释、空行和字段宽度均按原始字节对照。"
       - corpus:include_contact 的验收用例依赖语料，CI 中跳过
       - 绝对 Include/搜索目录的外部依赖修改后保真另存会明确拒绝，避免写出未被主文件引用的修改副本；未改外部子树显式保留，相对路径与 main-dir 回退仍可另存，绝对依赖的可移植路径重写尚未提供
       - 布局内部的 symlink/junction 目前明确拒绝另存，尚未实现链接物化/保真复制；写入失败可能在 job 内保留部分树或空目录，不能当作验证通过的产物
     notes:
+      - "2026-12-30 第七轮独立评审通过。逐字节核对五个版本中 INCLUDE 单字段修改、定宽插卡、删除、悬空引用拦截及参数读回，复核十次原生重开。"
       - typed named setter在eeff修复int文本/real finite与row原子性，旧dba51合法夹具23红22controls、源WIP与peer身份保留；native另以1289完成统一65 job来源刷新，不改绑旧结果
       - 新配置source_kind明确为readonly immutable_private_snapshot；globals只被动观察，不是input，仍不证明整个APPDATA隔离；标题已actualeeff15/3且1289八blob同值，不再重跑
       - named数值写入按FieldInfo.kind在修改前校验；整数literal/精确数值与有限real、参数、blank默认及str路径明确分离。首轮45项为WIP，clean eeff内部复核56项包含这45项；row空标识在修改前拒绝。当时待补的原生来源已在1289完成刷新，原运行身份保留，本项仍partial
       - P02/I07 的 FieldInfo.kind 消费者已按声明int精确匹配与比较，物理float及坐标阈值不变；be324有限peer123通过，完整模型546/1为提交前WIP另命令，原红12及合法比较4保留，不升级任务完成
       - P11 typed后r2两版各12断言/23真实进程及三标题oracle来源已实测刷新；r1全局410配置偏好变化仍为失败历史，不由新r2稳定推断全局写隔离已修
     evidence:
+      - docs/decisions/evidence/v05-review-round5/report.md
+      - docs/decisions/evidence/p02-p03-material-routing/report.md
+      - tests/test_parameter_binding_replay.py
+      - examples/workflows/include_card_edits.py
+      - docs/decisions/evidence/p02-parameter-replay/report.md
       - docs/decisions/evidence/p02-typed-writes/report.md
       - tests/test_model_typed_writes.py
       - docs/decisions/evidence/p02-typed-matching/report.md
@@ -177,6 +184,10 @@ tasks:
       - docs/decisions/evidence/p02-resolution-review02/report.md
       - docs/decisions/evidence/p02-expression-commas/report.md
       - docs/decisions/evidence/p02-save-layout-review02/report.md
+      - "docs/decisions/evidence/v05-review-round7/P02-P03.md"
+      - "docs/decisions/evidence/v05-review-round7/report.md"
+      - "docs/decisions/evidence/p02-p03-material-routing/native-d75.md"
+      - "docs/decisions/evidence/p11-edited-include/report.md"
     acceptance:
       - corpus:include_contact 上改一张卡的一个字段，保存后只有该卡所在文件变化，其余文件字节级不变
       - 被改文件中未改动的卡逐字节不变（含注释、空行、字段宽度）
@@ -195,19 +206,21 @@ tasks:
     layer: T1+T2
     target_tools: [edit_keywords, run_recipe]
     depends_on: [P02]
-    status: partial
+    status: done
+    verification_level: L2
     existing: [create_elastic_material, update_elastic_material, move_elements_to_part, edit_keywords]
     gaps:
-      - model: 候选只验证主机 AST/L1；更多可选参数组合、布局与版本尚未核实，依赖 pydyna extra，不外推物理校准正确性
-      - 新 T2 配方保存重开后的原生 Part Data ID/字段/关联回读仍未做，通用 P11 不替代此项验收
+      - "以连续编辑样例核验材料和截面关联。九个候选编辑配方仍须显式检索，不计入 A08 的原生配方数。"
+      - 使用 find_recipe 显式启用候选可取得六种材料、两种 EOS 和装配配方。已核对标准定宽带标题格式的 119 个参数及编号、标题。五版保存重开及导出限于连续编辑样例，候选仍为 L1，未覆盖全部参数组合、其他布局或物性校准
     notes:
+      - "2026-12-30 第七轮独立评审通过。核对六种材料与两种 EOS 的 119 个参数、五版原生导出及 4.13 的 Part Data 表，复核单位缺失的拒绝路径。"
       - P10登记及A10语义投影后actual clean80e原四文件60项与offline wheel真刷新，显式25关键来源含controls；九旧pins明确拒绝、新Elastic pin与新bundle通过，原参数合同不改；旧b757上下文保留
       - check_deck几何helper接线后actual cleanb757原四文件60主机/stdio与新offline wheel785079B刷新，P03显式24关键来源含operations数据与contact helper/kernel；221成员分类/GitLF核对及9旧refs/原Elastic pin控制通过，各角色重叠不累计，仍非原生PartData/物理验收
       - I08客户端元数据变更后clean7fb原四文件60及新offline wheel778992B真刷新，显式21来源加同次完整snapshot归档registry数据1项共22；未把补档说成原producer显式22或重跑，旧02b/1ba及98题对象保持
       - typed named后台deck076变更后以actual1ba重放原四文件60 L1及full/compact stdio，offline wheel778549B确含新deck并以source-doc pin执行；旧02b/P03目录和98题结果不改，retrieval11源未变不重建已回收索引，仍非native物理验收
       - 六 MAT/两个 EOS 及一个 JC+Gruneisen+solid+Part 原子配方已登记为 model: keyword/L1 candidate；find/index 给来源/schema pin，旧引用漂移先拒，bare ID 显式 latest；无新T1或原生执行
       - clean02b1a9d专属60项通过，内部有限peer及实体离线wheel/提取目录/MCP full与compact另有控制，不累计重叠数；新增9条公开配方来源后的原98题真实重放保留全部历史与API缺口
-    evidence: [docs/decisions/evidence/contact-geometry-refresh/p03-host-p10/report.md, src/ls_prepost_mcp/model_recipes.py, src/ls_prepost_mcp/data/model_recipes.json, tests/test_model_recipes.py, tests/test_model_recipe_pins.py, tests/test_model_recipe_knowledge.py, tests/test_model_recipes_mcp.py, docs/decisions/evidence/p03-model-recipes/report.md, docs/decisions/evidence/a10-model-recipes-refresh/report.md, docs/decisions/evidence/p03-typed-writes-refresh/report.md, docs/decisions/evidence/p03-migration-metadata-refresh/report.md, docs/decisions/evidence/contact-geometry-refresh/p03-host/report.md]
+    evidence: [docs/decisions/evidence/v05-review-round5/report.md, docs/decisions/evidence/p02-p03-material-routing/report.md, tests/test_material_panel_replay.py, docs/decisions/evidence/p03-binding-replay/part-data.md, tests/test_parameter_binding_replay.py, tests/test_property_stdio_receipts.py, examples/workflows/material_bindings.py, docs/decisions/evidence/p03-binding-replay/report.md, docs/decisions/evidence/p03-stdio-units/report.md, docs/decisions/evidence/contact-geometry-refresh/p03-host-p10/report.md, src/ls_prepost_mcp/model_recipes.py, src/ls_prepost_mcp/data/model_recipes.json, tests/test_model_recipes.py, tests/test_model_recipe_pins.py, tests/test_model_recipe_knowledge.py, tests/test_model_recipes_mcp.py, docs/decisions/evidence/p03-model-recipes/report.md, docs/decisions/evidence/a10-model-recipes-refresh/report.md, docs/decisions/evidence/p03-typed-writes-refresh/report.md, docs/decisions/evidence/p03-migration-metadata-refresh/report.md, docs/decisions/evidence/contact-geometry-refresh/p03-host/report.md, docs/decisions/evidence/include-transform-source-refresh/p03-host/report.md, docs/decisions/evidence/v05-review-round7/P02-P03.md, docs/decisions/evidence/v05-review-round7/report.md, docs/decisions/evidence/p02-p03-material-routing/native-d75.md, docs/decisions/evidence/p03-field-sources/report.md]
     acceptance:
       - 常用材料族 MAT_001/003/015/020/024/098 及 EOS 至少各一个配方，字段名来自关键字定义
       - Part 关联修改后引用检查通过，原生重开后 Part Data 读回一致
@@ -234,7 +247,7 @@ tasks:
       - typed writes源1289重新验证同ce76构建、自有单文件四节点三sets成员仅413单次1进程，实际private配置input与global被动观察分开；旧01a/950/d139对象不改，ADD顺序仍false，不外推Include/其他构建或完整顺序验收
       - 具名完整node_ids与四项internal_id/user_id排序位置及双向回环先闭合，再按该构建已存静态路径验证集合槽位；01a新单次native三成员一致、LIST/Gen顺序一致、ADD顺序false，六own与两版本源配置SHA/size/mtime守卫通过，整体仍partial
       - 内部审阅修复 range 尾项/超字段静默丢弃、Node 消费者有损身份与SID近似匹配/比较；精确 d139 相关515通过/1跳过，公开Include四文件1946节点四定义12成员独立L1核对通过，整体保持partial
-    evidence: [src/ls_prepost_mcp/domain/model/node_sets.py, tests/test_node_set_composition.py, tests/test_node_set_review_boundaries.py, tests/test_selector_identity_exact.py, tools/verify_node_set_composition.py, docs/decisions/evidence/p04-node-composition/report.md, tools/verify_node_set_user_ids.py, tests/test_node_set_native_identity.py, tests/test_node_set_native_membership_evidence.py, docs/decisions/evidence/p04-native-membership/report.md, docs/decisions/evidence/p04-typed-writes-refresh/report.md, docs/decisions/evidence/contact-geometry-refresh/p04-membership/report.md]
+    evidence: [docs/decisions/evidence/v05-review-round6/report.md, src/ls_prepost_mcp/domain/model/node_sets.py, tests/test_node_set_composition.py, tests/test_node_set_review_boundaries.py, tests/test_selector_identity_exact.py, tools/verify_node_set_composition.py, docs/decisions/evidence/p04-node-composition/report.md, tools/verify_node_set_user_ids.py, tests/test_node_set_native_identity.py, tests/test_node_set_native_membership_evidence.py, docs/decisions/evidence/p04-native-membership/report.md, docs/decisions/evidence/p04-typed-writes-refresh/report.md, docs/decisions/evidence/contact-geometry-refresh/p04-membership/report.md, docs/decisions/evidence/include-transform-source-refresh/p04-membership/report.md, docs/decisions/evidence/include-transform-source-refresh/p04-membership-forces/report.md, docs/decisions/evidence/include-transform-source-refresh/p04-membership-macro-picks/report.md]
     acceptance:
       - 节点 / 单元 / Part / Segment 集合可由 Selector（ID、Part、盒、球、平面、外表面）生成
       - 集合成员与 Selector 独立计算结果逐 ID 一致
@@ -252,18 +265,21 @@ tasks:
     owner: codex
     target_tools: [create_entities]
     depends_on: [P04]
-    status: partial
+    status: done
+    verification_level: L2
     existing: [create_gui_spc, create_gui_prescribed_motion, create_gui_segment_pressure, create_gui_nonreflecting_boundary, create_gui_nodal_load, create_entities]
     gaps:
+      - "核对限于已确认构建和单文件样例。两版各保留 59 处原始格式或字段差异，显式值和引用一致。未评价求解响应。"
       - R11 物理求解核对记录不在仓库，当前源码的物理响应与 typed 原生边界对象识别未验证
       - 仅自有单文件九类定义在 4.13/4.10 保存/实际重开/导出核对；Include 树、更多目标/选项/真实模型仍未覆盖
       - ITS 一般语义未证；墙 ID1/title 空仅具名构建单墙非 DISPLAY 的观察表示，不作通用默认或编号适配；单位只由调用者声明
     notes:
+      - "2026-12-30 第七轮独立评审通过。核对 4.13 和 4.10 的九类边界和载荷、每版 43 个显式值及曲线 701、702。两个 MCP 入口的生成文件与原生输入逐字节相同。"
       - contact helper接线后actual cleanb757显式43关键来源（product36）两版各3真实headless job再验，strict59/doc37/obs6/剩余0保持；当前独立context与旧41/失败历史分开，逐job exe仅stat并由外层前后完整SHA衔接，typed/physics/ITS一般语义不升级
       - 171 修无损身份与分配失败原子性，保已加载 Include/参数 Scope/dirty edits/warnings；1289、1274、907 各组旧红及合法2512 LF bytes golden 分列，不冒称全在同一旧 main 实跑
       - actual clean3da/9b3 两版各九类、各3真实headless job通过，L2仅自有关键字定义往返；source/native_expected/actual、strict59、37文档写出规则与6受限观察记录分列，非一一相加计数，剩余差异0；typed/physics不升等级
       - 原8e r1三job比较失败保留，analysis-only不算新原生；actual3da显式41来源、readonly私有配置完整byte/stat与每job来源、双exe/源树/目录/空库存守卫通过，globals仅被动观察，内部账核不等于用户安排外审
-    evidence: [src/ls_prepost_mcp/domain/model/loads.py, tests/test_load_identity_inputs.py, tests/test_load_atomicity.py, tests/test_boundary_roundtrip_contract.py, tests/test_boundary_native_readback.py, tests/test_boundary_readback_evidence.py, tools/verify_p05_boundary_roundtrip.py, tests/data/p05-boundary-roundtrip.json, docs/decisions/evidence/p05-boundary-readback/report.md, docs/decisions/evidence/contact-geometry-refresh/p05-boundary/report.md]
+    evidence: [docs/decisions/evidence/v05-review-round6/report.md, tests/test_load_pid_boundary.py, tests/test_load_pid_guard_receipts.py, docs/decisions/evidence/p05-cid-pid-guards/report.md, docs/decisions/evidence/include-transform-source-refresh/p05-boundary-segment-scope/report.md, src/ls_prepost_mcp/domain/model/loads.py, tests/test_load_identity_inputs.py, tests/test_load_atomicity.py, tests/test_boundary_roundtrip_contract.py, tests/test_boundary_native_readback.py, tests/test_boundary_readback_evidence.py, tools/verify_p05_boundary_roundtrip.py, tests/data/p05-boundary-roundtrip.json, docs/decisions/evidence/p05-boundary-readback/report.md, docs/decisions/evidence/contact-geometry-refresh/p05-boundary/report.md, docs/decisions/evidence/include-transform-source-refresh/p05-boundary/report.md, docs/decisions/evidence/v05-review-round7/P05-P10.md, docs/decisions/evidence/v05-review-round7/report.md, docs/decisions/evidence/include-transform-source-refresh/p05-boundary-card-edits/report.md, docs/decisions/evidence/p05-boundary-readback/stdio-d74.md]
     acceptance:
       - SPC、规定运动、节点力、Segment 压力、重力、初速度、刚性墙、CNRB、无反射边界各有一个 L2 用例
       - 曲线（DEFINE_CURVE）与载荷引用正确，单位由调用者声明
@@ -279,15 +295,17 @@ tasks:
     layer: T1+T2
     target_tools: [create_entities, check_model]
     depends_on: [P04]
-    status: partial
+    status: done
+    verification_level: L2
     existing: [create_entities]
     notes:
+      - "2026-12-30 第七轮独立评审通过。复核五类接触、两种入口的 190 组引用、五个版本的 1,325 行穿透向量与 10 份显式修复记录。"
       - check_model新增只读contact_geometry opt-in主机候选，默认/显式None与既有路径一致，预算缺口不伪装为零穿透；actual cleanb757身份87/关键来源35、独立geometry角色90/关键来源39通过，各角色重叠不累计且native_verified=false，仍仅L1
       - 接触A/B目标与CID复用shared exact_integer，拒bool/小数身份和scalar文本/bytes/mapping成员容器；nested Mapping过滤器先copy规范化，合法1.0/整数文本/常规序列与五配方字节保持，仍仅L1
       - clean85c707合main1735后相关87项实际通过，内部Mapping终验4项；身份规范化先于分配，不宣称其他形状/引用/物理失败均已事务化，未改geometry/check_model或原生验收
-    evidence: [src/ls_prepost_mcp/domain/model/contacts.py, src/ls_prepost_mcp/domain/model/contact.py, src/ls_prepost_mcp/domain/model/contact_report.py, tests/test_contact_target_identities.py, tests/test_contact_identity_evidence.py, tests/test_contact_geometry_report.py, tests/test_contact_geometry_mcp.py, tests/test_contact_geometry_evidence_context.py, tests/test_contact_geometry_refresh_metadata.py, tests/data/p06-contact-identity-golden.json, docs/decisions/evidence/p06-contact-identities/report.md, docs/decisions/evidence/contact-geometry-refresh/geometry-host/report.md, docs/decisions/evidence/contact-geometry-refresh/p06-identity/report.md]
+    evidence: [docs/decisions/evidence/v05-review-round6/report.md, docs/decisions/evidence/p06-dense-correction/report.md, tests/test_contact_recipe_reopen_inputs.py, docs/decisions/evidence/p06-contact-creation/transaction-replay.json, docs/decisions/evidence/p06-contact-creation/recipe-inputs.md, tests/test_contact_side_resolution.py, tests/test_host_contact_recipe_inputs.py, src/ls_prepost_mcp/automation/contact_recipes.py, docs/decisions/evidence/p06-bidirectional-replay/report.md, docs/decisions/evidence/p06-flared-punch/report.md, docs/decisions/evidence/p06-contact-creation/surface-guards.md, docs/decisions/evidence/p06-direct-translation/report.md, docs/decisions/evidence/p06-contact-creation/reopen.md, docs/decisions/evidence/v05-review-round4/contact-audit.md, docs/decisions/evidence/p06-identified-contact-replay/defaults.md, docs/decisions/evidence/p06-p09-entry-scope/report.md, tests/test_explicit_contact_correction.py, docs/decisions/evidence/p06-identified-contact-replay/options.md, docs/decisions/evidence/p06-contact-creation/report.md, docs/decisions/evidence/p06-contact-t2-replay/report.md, src/ls_prepost_mcp/domain/model/contacts.py, src/ls_prepost_mcp/domain/model/contact.py, src/ls_prepost_mcp/domain/model/contact_report.py, tests/test_contact_target_identities.py, tests/test_contact_identity_evidence.py, tests/test_contact_geometry_report.py, tests/test_contact_geometry_mcp.py, tests/test_contact_geometry_evidence_context.py, tests/test_contact_geometry_refresh_metadata.py, tests/data/p06-contact-identity-golden.json, docs/decisions/evidence/p06-contact-identities/report.md, docs/decisions/evidence/contact-geometry-refresh/geometry-host/report.md, docs/decisions/evidence/contact-geometry-refresh/p06-identity/report.md, docs/decisions/evidence/include-transform-source-refresh/p06-identity/report.md, docs/decisions/evidence/include-transform-source-refresh/p06-geometry/report.md, examples/workflows/contact_window.py, tests/test_contact_window.py, tests/test_contact_window_evidence.py, docs/decisions/evidence/p06-contact-window/report.md, docs/decisions/evidence/v05-review-round7/P06-P09.md, docs/decisions/evidence/v05-review-round7/report.md, docs/decisions/evidence/p06-contact-creation/checks-d83.md]
     gaps:
-      - 五类接触配方已有（create_entities / add_contact）；原生 Contact Check 初始穿透报告未接
+      - "以向量文件为准。主机预览会截断，原生深度 0.12499 与几何值 0.125 的差异保留。仅检查时不修改模型。"
       - 几何估算仅以check_model的contact_geometry opt-in接为只读主机候选；更多几何/真实模型误报、覆盖缺口与原生Contact Check对照仍未覆盖
     acceptance:
       - AUTOMATIC_SURFACE_TO_SURFACE、AUTOMATIC_SINGLE_SURFACE、ERODING_SURFACE_TO_SURFACE、TIED_SURFACE_TO_SURFACE_OFFSET、AUTOMATIC_NODES_TO_SURFACE 各一个配方
@@ -326,14 +344,14 @@ tasks:
     existing: [translate_gui_nodes, rotate_gui_nodes, set_gui_node_coordinates, merge_gui_duplicate_nodes, reverse_gui_shell_normals, renumber_gui_entities, create_gui_nodes, create_gui_elements, replace_gui_node, translate_mesh_nodes, rotate_mesh_nodes, transform_mesh_deck, merge_duplicate_mesh_nodes, move_elements_to_part, mesh_ops]
     gaps:
       - mesh_ops 已覆盖平移 / 旋转 / 镜像 / 复制 / 阵列 / 偏置 / 合并重复节点 / 法向统一 / 按范围重编号 / 删除单元
-      - 30 万单元合并与重编号只在私有语料上测过，记录不在仓库
+      - 公开 Example 20 阵列已在主机端验证 301,392 个壳的节点合并与范围重编号，含编号冲突反例。私有大模型测试无仓内记录，原生大模型尚未验证
       - GUI 与文件后端的近重复工具仍在（I08 别名期内）
     notes:
       - 选择范围回归已修：只传selector时merge_duplicate_nodes与unify_shell_normals复用共享G03选择器，旧main21978同一外置测试两红、fe73两绿；未选实体与引用保持
       - 干净actual8ffc两版各8项、每项typed DataCenter加ordinary keyword export共32个真实headless job通过，非连续user UID/参考坐标/连接/Part归属及未选sentinel逐值核对；不是GUI操作或求解器响应等价
       - source62/完整676文件快照、两readonly profile、指定两global prefs及input目录/原文件/job桥与请求输出守卫前后均通过；只记录指定全局文件被动观测，不宣称整个APPDATA隔离
       - G03/P09共享几何、选择器、质量与Ops变更后，actual clean2911两版八项32job及P04/P05/P12/P10默认31job真实重跑并独立新归档；旧8ffc记录原值保留，不升级大模型性能或完整任务验收
-    evidence: [src/ls_prepost_mcp/domain/model/operations.py, tests/test_mesh_selector_scope.py, tools/verify_p08_mesh_roundtrip.py, tests/data/p08-mesh-roundtrip.json, tests/test_p08_mesh_roundtrip_contract.py, tests/test_p08_mesh_roundtrip_guards.py, tests/test_p08_mesh_roundtrip_native.py, tests/test_p08_mesh_readback_evidence.py, docs/decisions/evidence/p08-mesh-readback/report.md, docs/decisions/evidence/g03-p09-mesh-readback/report.md]
+    evidence: [tests/test_shell_patch_recipes.py, src/ls_prepost_mcp/automation/mesh_recipes.py, src/ls_prepost_mcp/domain/model/operations.py, tests/test_mesh_selector_scope.py, tools/verify_p08_mesh_roundtrip.py, tests/data/p08-mesh-roundtrip.json, tests/test_p08_mesh_roundtrip_contract.py, tests/test_p08_mesh_roundtrip_guards.py, tests/test_p08_mesh_roundtrip_native.py, tests/test_p08_mesh_readback_evidence.py, docs/decisions/evidence/p08-mesh-readback/report.md, docs/decisions/evidence/g03-p09-mesh-readback/report.md, docs/decisions/evidence/include-transform-source-refresh/p08-mesh/report.md, docs/decisions/evidence/force-source-refresh/p08-mesh/report.md, examples/workflows/large_plate_mesh.py, tests/test_large_plate_mesh.py, docs/decisions/evidence/p08-large/report.md]
     acceptance:
       - v0.5 范围：平移、旋转、镜像、复制、合并重复节点、法向统一、按范围重编号、删除单元（8 项）各一个 L2 用例
       - 每项：选中实体坐标/连接按预期变化，未选实体逐值不变，引用检查通过
@@ -349,15 +367,18 @@ tasks:
     milestone: M3
     layer: T1
     target_tools: [check_model]
-    status: partial
+    status: done
+    verification_level: L2
     existing: [check_gui_keywords, check_gui_shell_quality, check_gui_solid_quality, inspect_mesh_quality, inspect_gui_mesh_quality, validate_model_references, check_model]
     notes:
+      - "2026-12-30 第七轮独立评审通过。逐份复查 120 个原生作业的输入、脚本、问题编号与只读状态。30 份干净记录为零，90 份缺陷记录均检出问题。"
       - 普通ELEMENT_BEAM复用shared AST读EID/PID/N1/N2并报告稳定端点长度；仅显式普通SECTION_BEAM ELFORM1/2/4/5/11/12/13/14分类零长客观缺陷，6/7/8/9及未知/隐式形式保留未评估覆盖，不填默认物理阈值
       - exact clean2911集成相关110项通过，SDK缺席模拟11过45跳非完整minimal；原main四红、未读取节点/歧义身份/非有限数和TSHELL缺口分列，15节点三单元旧完整报告两组字节等价；只读与unchecked原义保持，仍partial/L1
-    evidence: [src/ls_prepost_mcp/domain/model/quality.py, src/ls_prepost_mcp/domain/model/operations.py, tests/test_beam_quality_contract.py, tests/test_g03_p09_regression_evidence.py, docs/decisions/evidence/g03-p09-regressions/report.md]
+    evidence: [docs/decisions/evidence/v05-review-round5/report.md, docs/decisions/evidence/p09-coverage-audit/duplicates-d59.json, tests/test_model_audit_review_controls.py, docs/decisions/evidence/p09-coverage-audit/duplicates.md, docs/decisions/evidence/p09-coverage-audit/missing-node.json, docs/decisions/evidence/p09-nested-check/replay-d55.json, docs/decisions/evidence/p09-coverage-audit/limits.md, docs/decisions/evidence/p01-f250/report.md, docs/decisions/evidence/p09-coverage-audit/quality-replay.json, tests/test_incomplete_cell_quality.py, tests/test_incomplete_cell_limits.py, tests/test_pid_conflict_diagnostics.py, tests/test_nhtsa_seat_pid_receipts.py, tests/test_check_model_host_guard.py, docs/decisions/evidence/p09-nhtsa-seat/report.md, docs/decisions/evidence/v05-review-round4/contact-audit.md, tests/test_nested_assembly_receipts.py, tests/test_include_model_audit.py, tests/test_assembly_audit_native.py, docs/decisions/evidence/p09-nested-check/report.md, docs/decisions/evidence/p06-p09-entry-scope/report.md, src/ls_prepost_mcp/automation/native_keyword_audit.py, tests/test_p09_1_check_model_audit.py, tests/test_model_audit_entry_receipts.py, docs/decisions/evidence/p09-model-audit-t1-replay/report.md, tests/test_model_audit_receipts.py, docs/decisions/evidence/p09-model-audit-t2-replay/report.md, src/ls_prepost_mcp/domain/model/quality.py, src/ls_prepost_mcp/domain/model/operations.py, tests/test_beam_quality_contract.py, tests/test_g03_p09_regression_evidence.py, docs/decisions/evidence/g03-p09-regressions/report.md, docs/decisions/evidence/v05-review-round7/P06-P09.md, docs/decisions/evidence/v05-review-round7/report.md, docs/decisions/evidence/p09-coverage-audit/readback-d88.json, docs/decisions/evidence/p09-coverage-audit/host-d75.md]
     gaps:
+      - "缺少角点时不对缺失的测量评级，已知超限仍单列。阈值只采用调用者提供的数值。"
       - check_model 汇总引用 / 重复 / 质量 / 坐标舍入 / 自由格式列宽 / 规定运动曲线长度；普通梁仅新增端点长度与显式普通ELFORM零长缺陷，特殊/未知形式、梁力学与厚壳质量仍未覆盖
-      - 与原生 Keyword Check 的交叉核对未做
+      - 五版完成单文件和普通嵌套 INCLUDE 的主机与原生联合核对。变换和参数替换不在本次装配范围内。4.10 和 4.11 的缺节点输入出现过额外负体积诊断。
     acceptance:
       - 一次调用汇总 Keyword Check、壳/实体/四面体质量、重复节点、未引用对象、悬空引用，每条问题带实体 ID
       - 人为注入的 6 类错误全部检出；干净语料报告 0 个错误
@@ -374,12 +395,15 @@ tasks:
     layer: T2
     target_tools: [run_recipe]
     depends_on: [P02]
-    status: partial
+    status: done
+    notes:
+      - "2026-12-30 第七轮独立评审通过。4.13、4.14 各重读 39 张控制与输出卡、74 个显式字段。另核 4.13、4.10 各 8 张卡的 12 个字段及缺参拒绝。"
+    verification_level: L2
     existing: [instantiate_installed_template, apply_keyword_filter, edit_keywords]
     gaps:
-      - 终止 / 时间步 / 全局沙漏 / 能量 / d3plot / 34 个 ASCII 库已登记为 run_recipe 六叶及原子组合候选，复用 set_control；L1 参数/事务与两种 MCP 路由已测，actual0162两版各3job核八卡显式字段保留；不代表全部ASCII库、typed控制卡或物理验收
-      - 实际新pin run_recipe→saved root重开→ordinary export已在4.13/4.10验证调用者八卡字段、几何和引用；34个ASCII库中其余31个的覆盖、typed_control_recognition与求解器响应仍未验，状态保持partial
-    evidence: [src/ls_prepost_mcp/model_recipes.py, src/ls_prepost_mcp/data/model_recipes.json, tests/test_control_model_recipes.py, tests/test_control_model_recipes_mcp.py, tests/test_control_roundtrip_contract.py, tests/test_control_recipe_evidence.py, tools/verify_p10_control_roundtrip.py, docs/decisions/evidence/p10-control-output/report.md]
+      - "包含 34 种 ASCII 库的建卡与重开。仅依据调用者的显式字段核对，不确认实际求解产物。主机编辑配方维持候选级别。"
+      - "尚未验证类型化控制对象的图形界面识别，也未运行求解器。"
+    evidence: [src/ls_prepost_mcp/model_recipes.py, src/ls_prepost_mcp/data/model_recipes.json, tests/test_control_model_recipes.py, tests/test_control_model_recipes_mcp.py, tests/test_control_roundtrip_contract.py, tests/test_control_recipe_evidence.py, tools/verify_p10_control_roundtrip.py, docs/decisions/evidence/p10-control-output/report.md, docs/decisions/evidence/include-transform-source-refresh/p10-host108/report.md, docs/decisions/evidence/include-transform-source-refresh/p10-control/report.md, docs/decisions/evidence/include-transform-source-refresh/p10-host108-410/report.md, docs/decisions/evidence/include-transform-source-refresh/p10-control-410/report.md, docs/decisions/evidence/v05-review-round7/P05-P10.md, docs/decisions/evidence/v05-review-round7/report.md, docs/decisions/evidence/p10-ascii-native/report.md, docs/decisions/evidence/include-transform-source-refresh/p10-control-contact-parts/report.md]
     acceptance:
       - CONTROL_TERMINATION / TIMESTEP / HOURGLASS / ENERGY、DATABASE_BINARY_D3PLOT、DATABASE_ASCII 常用库各有配方
       - 参数缺失时拒绝，不填默认物理值
@@ -396,22 +420,64 @@ tasks:
     layer: T1
     target_tools: [save_model]
     depends_on: [P02]
-    status: partial
+    status: done
     existing: [export_keyword, checkpoint_gui_session, save_model]
     verification_level: L2
     gaps:
+      - "适用于磁盘模型和已验证的 INCLUDE 文件树，不覆盖 GUI 内尚未落盘的编辑。"
+      - 适用范围为磁盘文件树。compact 的 save_model 和 model.save_model 在描述、预览和执行时均显式拒绝 execution=gui，未自动转入批处理。尚未验证保存 GUI 内存中的未落盘模型。
       - 原路径保存重开在干净 e3b42fb 由 4.13/4.10 各12项无图形用例覆盖；新增模板警告保留为 partial/missing，旧 a181aa1 各11项保留历史。before_save 为规范化输入观察，after_reopen 在另存根目录以相对主文件名读取实际树；仅证明登记子集，不替代完整物理检查
-      - 主文件 INCLUDE_PATH / INCLUDE_PATH_RELATIVE 与相对空搜索目录已有真实树读回；INCLUDE_TRANSFORM、opaque、参数化文件名与嵌套 INCLUDE_PATH_RELATIVE 仍拒绝；根目录已有 lspost.db 的树在原生启动前拒绝，防止覆盖资产
-      - save_model 读取磁盘树而非 GUI 未保存编辑；GUI、4.8 与非 ASCII 另存文件名仍未验证；没有节点的模型仍被原生读取检查拒绝
+      - 主文件 INCLUDE_PATH / INCLUDE_PATH_RELATIVE 与相对空搜索目录已有真实树读回。INCLUDE_TRANSFORM 已验证双实例壳板平移、旋转和编号偏移。AUTO_OFFSET、opaque、参数化文件名与嵌套 INCLUDE_PATH_RELATIVE 仍拒绝。根目录已有 lspost.db 的树在原生启动前拒绝，防止覆盖资产
+      - 已登记的多个主文件可按引用路径查共享子件，在四版逐根保存重开。043 与 072 的属性文件相同，参数和材料不同。这两个根在四版的改参前、改参后和保存重开后已逐个核对壳厚度、用户 ID、连接关系与原生导出的材料号和截面字段。未登记装配、材料常数、载荷与接触仍需验证
+      - save_model 读取磁盘树而非 GUI 未保存编辑；通用 UTF-8 中文主名读回仍未通过。专用 Windows ACP 936 客户端已在四版按两个中文原名读回模型和引用。GUI、4.8 与其他非 ASCII 文件名仍未验证；没有节点的模型仍被原生读取检查拒绝
     notes:
+      - "2026-12-30 第七轮独立评审通过。复核 80 次保存请求关联的 140 个原生作业，核对输入树、另存副本、重开计数和写前拒绝。"
+      - 五版 full 与 compact 通过标准输入输出保存并重开 Bolt A，另核对显式零计数和空部件列表。对保存副本临时注入三种数据变化与空模型，40 次真实重开均报告具体差异，未登记成功产物。
+      - 2026-12-27 第二轮评审认可磁盘模型的三条服务层记录。第三轮要求补核实际入口。8efc07c 复验 4.13 与 4.10.11 共 46 个原生进程，58 个文件与上次对应一致。4.14 空类型另有独立记录。
       - typed writes后的1289私有配置输入新两版各原12断言/23进程，业务仍10success1partial1expectedfailed；只新active指针切换，旧live和失败对象原样；source14与source40批次上下文实际绑定
       - typed keyword matcher实际依赖新增matching/_identity，be324干净r2由4.13/4.10各原12项完整复验：10success、1partial、1预期failed，各23真实headless进程；14路径来源只是执行绑定，不代表全模块覆盖
       - r1原batch虽pytest每版12通过但总配置guard=false，永久保留失败；r2基于自然变化后输入新保存字节/stat实测两profile保持，不证明任意全局配置写保护；4.10 fixed4.9/string4.10资源冲突仍保留
     evidence:
+      - docs/decisions/evidence/p11-reopen-drift/report.md
+      - docs/decisions/evidence/p11-save-stdio/zero-counts.json
+      - tests/test_save_reopen_empty_native.py
+      - tests/test_save_reopen_drift_native.py
+      - tests/test_save_reopen_drift_receipts.py
+      - tests/test_save_reopen_empty_receipts.py
+      - docs/decisions/evidence/v05-review-round5/report.md
+      - docs/decisions/evidence/p11-output-path-refresh/report.md
+      - docs/decisions/evidence/p11-save-stdio/reopen-guard.json
+      - docs/decisions/evidence/p11-save-stdio/argument-guard.json
+      - docs/decisions/evidence/p11-save-stdio/output-guard.json
+      - tests/test_p11_model_save_stdio_receipts.py
+      - docs/decisions/evidence/p11-save-stdio/report.md
+      - docs/decisions/evidence/p11-save-contract-refresh/report.md
+      - docs/decisions/evidence/v05-review-round3/report.md
+      - examples/workflows/save_named_tree.py
+      - examples/workflows/save_named_tree_936.py
+      - tests/test_save_named_tree.py
+      - tests/test_save_named_tree_936.py
+      - docs/decisions/evidence/p11-cp936/report.md
+      - examples/workflows/include_impact.py
+      - tests/test_include_impact.py
+      - docs/decisions/evidence/p11-shared-include/report.md
+      - examples/workflows/plate_parameters.py
+      - tests/test_plate_parameters.py
+      - docs/decisions/evidence/p11-physical/report.md
+      - examples/workflows/assembly_026.py
+      - tests/test_assembly_026.py
+      - docs/decisions/evidence/p11-assembly-026/report.md
+      - docs/decisions/evidence/p11-include-compatibility-refresh/report.md
       - docs/decisions/evidence/p11-typed-writes-refresh/report.md
       - docs/decisions/evidence/p11-typed-matching-refresh/report.md
       - docs/decisions/evidence/p11-family-refresh/report.md
       - src/ls_prepost_mcp/model_save.py
+      - src/ls_prepost_mcp/native_transform.py
+      - tests/test_transform_roundtrip.py
+      - tests/test_transform_roundtrip_native.py
+      - tests/test_transform_stdio_native.py
+      - tests/test_transform_fault_native.py
+      - docs/decisions/evidence/i04-transform-batch/report.md
       - tests/test_save_model.py
       - tests/test_save_model_native.py
       - tests/test_save_model_evidence.py
@@ -421,6 +487,13 @@ tasks:
       - docs/decisions/evidence/p11-raw-review02/report.md
       - docs/decisions/evidence/p11-search-path-save/report.md
       - docs/decisions/evidence/i01-keyword-snapshot/report.md
+      - docs/decisions/evidence/p11-persist-refresh/report.md
+      - docs/decisions/evidence/i04-414-include/report.md
+      - docs/decisions/evidence/p11-selection-contract-refresh/report.md
+      - docs/decisions/evidence/v05-review-round2/report.md
+      - "docs/decisions/evidence/v05-review-round7/P11.md"
+      - "docs/decisions/evidence/v05-review-round7/report.md"
+      - "docs/decisions/evidence/p11-edited-include/report.md"
     acceptance:
       - 保存带 Include 的模型：结构保持（同 P02 判据）
       - 保存后自动原生重开，核对实体计数、Part 列表与预期一致，失败时返回差异
@@ -452,7 +525,7 @@ tasks:
       - 仅验证普通单文件关键字定义保存/实际重开/导出往返；Include 树、typed Joint 原生对象识别、GUI 会话及其他版本仍未覆盖
       - 当前源码的运动学/R11 与所选变形体节点新建节点刚体的动态算例尚未完成；广泛真实模型误报和过约束仍需相应复核
       - 未做：*CONSTRAINED_JOINT_STIFFNESS（限位、摩擦）的创建；齿轮、齿条、滑轮、螺旋、等速、HARMONIC 只登记，不做几何检查
-    evidence: [src/ls_prepost_mcp/domain/model/joints.py, src/ls_prepost_mcp/domain/model/joint_checks.py, tests/test_joint_identity_inputs.py, tests/test_joint_exact_body_lookup.py, tests/test_joint_instance_reader.py, tests/test_joint_native_format.py, tests/test_joint_source_identity.py, tests/test_joint_native_readback.py, tests/test_joint_readback_evidence.py, tools/verify_p12_joint_roundtrip.py, docs/decisions/evidence/p12-joint-readback/report.md, docs/decisions/evidence/p12/report.md, docs/decisions/evidence/p12-joint-readback/typed-writes-refresh-1289.md, docs/decisions/evidence/contact-geometry-refresh/p12-joint/report.md]
+    evidence: [tests/test_joint_ownership_minimal.py, docs/decisions/evidence/include-transform-source-refresh/p12-joint-rank-fallback/report.md, src/ls_prepost_mcp/domain/model/joints.py, src/ls_prepost_mcp/domain/model/joint_checks.py, tests/test_joint_identity_inputs.py, tests/test_joint_exact_body_lookup.py, tests/test_joint_instance_reader.py, tests/test_joint_native_format.py, tests/test_joint_source_identity.py, tests/test_joint_native_readback.py, tests/test_joint_readback_evidence.py, tools/verify_p12_joint_roundtrip.py, docs/decisions/evidence/p12-joint-readback/report.md, docs/decisions/evidence/p12/report.md, docs/decisions/evidence/p12-joint-readback/typed-writes-refresh-1289.md, docs/decisions/evidence/contact-geometry-refresh/p12-joint/report.md, docs/decisions/evidence/include-transform-source-refresh/p12-joint/report.md]
     acceptance:
       - 九类运动副各一个配方，节点对按 R17 Vol I *CONSTRAINED_JOINT 的规则放置，两侧刚体归属正确，引用检查通过
       - 每类运动副的 R11 算例与解析解或官方示例一致，运动学量误差小于 1%
@@ -473,10 +546,11 @@ tasks:
     verification_level: L1
     existing: [result_info, inspect_d3plot_scl, inspect_d3plot_database, inspect_result_fields, inspect_binout, inspect_binout_variable, inspect_lsreader, inspect_dpf_results]
     gaps:
-      - 审核02 P0-1 的标题关联已用三份配套关键字树独立核对 16 个 Part；仍缺完整原生属性对照与独立完成审阅，保持 partial。缺 part_ids 时用户 PID 未确认，不把标题序号用于部件过滤/部件历史
-      - 审核02 P1-8：原生对照只覆盖状态数/时间；HSV、部件/标题、删除计数仍需独立核对。4.8 的 result_info 崩溃由 I04 跟踪
-    evidence: [tests/test_result_overview.py, tests/test_result_overview_validity.py, docs/decisions/evidence/q01/report.md, docs/decisions/evidence/q01-validity/report.md, tests/test_result_overview_native.py, docs/decisions/evidence/q01-native-comparison/report.md, docs/decisions/evidence/q01-native-comparison/evidence.json]
+      - "三份关键词树已核对 16 个部件标题，用户 PID 未确认时不得以标题顺序替代。尚缺完整部件属性的原生对照。"
+      - 五版在 5 个样本上核对时间、末态存活实体、部件标题及可读历史变量。缺用户部件号的结果保持 partial，须显式提供配套关键字并核验连通性。可读通道数未覆盖所有格式。4.8 的 result_info 崩溃由 I04 跟踪
+    evidence: [docs/decisions/evidence/q01-inventory/pair-basic.md, docs/decisions/evidence/q01-native-comparison/time-d34.md, tests/test_result_overview.py, tests/test_result_overview_validity.py, docs/decisions/evidence/q01/report.md, docs/decisions/evidence/q01-validity/report.md, tests/test_result_overview_native.py, docs/decisions/evidence/q01-native-comparison/report.md, docs/decisions/evidence/q01-native-comparison/evidence.json, docs/decisions/evidence/q01-inventory/report.md, tests/test_inventory_build_compatibility.py, examples/workflows/paired_inventory.py, docs/decisions/evidence/q01-inventory/paired.md, docs/decisions/evidence/v05-review-round7/Q01-Q05-addendum.md, docs/decisions/evidence/v05-review-round7/report.md, docs/decisions/evidence/v05-review-round7/Q01-Q05.md, docs/decisions/evidence/q01-title-review02/report.md]
     notes:
+      - "2026-12-30 第七轮独立评审退回补证。两后端时间及库名核对通过。用户部件号缺失时，部件身份和属性的原生对照证据仍不足。"
       - 审核02 标题修复与失效旧断言见 docs/decisions/evidence/q01-title-review02/report.md；产品 blob 绑定，后续改动须刷新或标记证据被取代
     acceptance:
       - 返回状态数、每个状态时间、可用变量（含 HSV 数量）、部件、单元类型、删除单元计数
@@ -494,9 +568,10 @@ tasks:
     target_tools: [render_fringe]
     depends_on: [G01]
     status: partial
-    existing: [render_gui_field, render_snapshot]
+    existing: [render_gui_field, render_snapshot, render_fringe]
+    evidence: [docs/decisions/evidence/v05-review-round6/report.md, docs/decisions/evidence/q02-variable-matrix/report.md, docs/decisions/evidence/q03-serial-tensors/d34b.md, src/ls_prepost_mcp/fringe_tools.py, src/ls_prepost_mcp/fringe_render.py, src/ls_prepost_mcp/fringe_nodes.py, src/ls_prepost_mcp/fringe_thickness.py, tests/test_part_field_evidence.py, docs/decisions/evidence/q02-part-fields/report.md, src/ls_prepost_mcp/fringe_validation.py, src/ls_prepost_mcp/fringe_image.py, src/ls_prepost_mcp/fringe_shell.py, tests/test_render_fringe_tool.py, tests/test_fringe_render.py, tests/test_fringe_mcp_evidence.py, docs/decisions/evidence/q02-render-fringe/report.md, examples/workflows/solid_fringe.py, examples/workflows/fringe_readback.py, tests/test_fringe_readback.py, tests/test_solid_fringe.py, docs/decisions/evidence/q02-solid-fringe/report.md, examples/workflows/shell_patches.py, examples/workflows/node_fringe.py, tests/test_shell_evidence.py, docs/decisions/evidence/q02-shell-fringe/report.md, examples/workflows/shell_thickness.py, tests/test_shell_thickness.py, tests/test_fringe_integrity.py, docs/decisions/evidence/q02-shell-thickness/report.md, examples/workflows/fringe_titles.py, examples/workflows/fringe_averaging.py, examples/workflows/fringe_averaging_probe.py, tests/test_fringe_averaging.py, tests/test_fringe_titles.py, tests/test_fringe_display_evidence.py, docs/decisions/evidence/q02-fringe-display/report.md, examples/workflows/render_field.py, examples/workflows/layer_evidence.py, tests/test_render_field.py, tests/test_layer_evidence.py, tests/test_field_entry_evidence.py, docs/decisions/evidence/q02-field-entry/report.md, examples/workflows/shell_layer_fringe.py, tests/test_shell_layer_fringe.py, tests/test_shell_layer_receipts.py, docs/decisions/evidence/q02-shell-layer/report.md, src/ls_prepost_mcp/fringe_sampling.py, tests/test_fringe_sampling.py, tests/test_auto_point_evidence.py, docs/decisions/evidence/q02-auto-point/report.md]
     gaps:
-      - 壳层 / 积分点未认证；只有固定色标上下限
+      - 独立示例已核对指定时间、实体与壳标量、两组壳模型三层及单元中心色阶、节点速度、位移及指定部件的壳厚度变化。四版已在同一壳片逐点验证三种平均方式，另核对三种非空标题和空白标题占位。客户端已统一选帧、标题核对、壳片默认 MinMax 和已实测层号联查。MCP render_fringe 已接入实体与壳应力、有效塑性应变、原生 PNG 和色标校验。指定壳层和存储点，完整可见四边形壳片可核对三种平均方式。MCP 也可核对单一实体或壳部件的节点速度和位移，以及单一壳部件的厚度与首态变化。尚缺通用层序、多积分点对应与任意遮挡。部分图的零刻度仍与数据不符
     acceptance:
       - 按时间或状态号出图；时间请求返回实际匹配状态
       - 标准变量（应力分量、Mises、有效塑性应变、位移、速度、厚度）在实体与壳上各一个用例
@@ -514,10 +589,14 @@ tasks:
     milestone: M2
     layer: T1
     target_tools: [extract_field]
-    status: partial
+    status: done
+    notes:
+      - "2026-12-30 第七轮独立评审通过。核对 108 批原生导出共 551,700 个应力分量，并按原始删除字核对 453,094 个实体。"
+    verification_level: L2
     existing: [extract_field, extract_native_fields, extract_native_stress, extract_d3plot_field, extract_d3plot_stress, extract_nodal_results, extract_d3plot_nodal, extract_lsreader_nodal, export_dpf_result]
     gaps:
-      - extract_field(quantity=stress) 已复用共享读取/导出器输出六分量 CSV/NPZ，支持 Part、存储点及删除掩码；4.13/4.10 各八项原生对照通过，包含 548 个公开实体与壳内/中/外层的显式存储点配对，以及两个错配拒绝负例；本项仍缺通用壳层映射与多后端入口归并
+      - "按存储点读取，坐标系沿用文件记录。壳层只采用逐实体唯一匹配的结果，多解和无解拒绝导出。"
+      - extract_field(quantity=stress) 已复用共享读取/导出器输出六分量 CSV/NPZ，支持 Part、存储点及删除掩码；4.13/4.10 各八项原生对照通过，包含 548 个公开实体与壳内/中/外层的显式存储点配对，以及两个错配拒绝负例；独立客户端已对三点壳、五点壳和八点实体的指定选择器逐点比较六分量，四版本匹配一致。另有五点全零多解、HAT 二十点无解反例。仍缺通用壳层映射与多后端入口归并
       - 8 个工具按后端各一份；壳层未认证；实体积分点 2-8 原生返回错值被拒绝
       - review02 已拒绝多存储点壳/厚壳的隐式平均，显式 stored_point 对张量与标量共用；未解释 CMPFLG，坐标口径为 as stored。张量仍以两次整族 SHA256 检查执行期间输入不变，大结果性能优化待安全方案
       - 'PR #90（反重力，2026-10-22 关闭未合，分支 antigravity/Q03-field-extraction 保留）未解决：backend="native" 不跑 LSPP 却标 lsprepost；壳 layer/integration_point 只改元数据不改数值；越界 state 被取模；另写导出器，CSV 用共享 read_field 读不回；LSPP 与 LASSO 一致性证据是回写比较；部分 entity_ids 缺失被丢弃。重做时须复用 lasso_backend.field / export'
@@ -526,11 +605,32 @@ tasks:
       - 实体与壳各一个用例；LSPP 与 LASSO 结果逐实体一致（容差内）
       - 删除单元按 Q04 掩码策略处理并在元数据中注明
     evidence:
+      - docs/decisions/evidence/v05-review-round5/report.md
+      - docs/decisions/evidence/q03-serial-tensors/report.md
+      - tests/test_automatic_layer_receipts.py
+      - tests/test_serial_tensor_receipts.py
+      - tests/test_tensor_fringe_receipts.py
+      - docs/decisions/evidence/q03-serial-tensors/d34b.md
       - src/ls_prepost_mcp/tensor_field.py
       - tests/test_tensor_field.py
       - tests/test_tensor_field_native.py
       - docs/decisions/evidence/q03-tensor-field/report.md
       - docs/decisions/evidence/q03-shell-review02/report.md
+      - examples/workflows/tensor_sampling.py
+      - tests/test_tensor_sampling.py
+      - tests/test_tensor_sampling_evidence.py
+      - docs/decisions/evidence/q03-tensor-sampling/report.md
+      - examples/workflows/shell_state_pair.py
+      - tests/test_shell_state_pair.py
+      - docs/decisions/evidence/q03-shell-state-pair/report.md
+      - examples/workflows/wide_shell.py
+      - tests/test_wide_shell.py
+      - docs/decisions/evidence/q03-wide-shell/report.md
+      - docs/decisions/evidence/q02-shell-layer/report.md
+      - "docs/decisions/evidence/v05-review-round7/Q03-Q09.md"
+      - "docs/decisions/evidence/v05-review-round7/report.md"
+      - "docs/decisions/evidence/q03-serial-tensors/publication-audit.md"
+      - "docs/decisions/evidence/q03-serial-tensors/numeric-d80.md"
 
   - id: Q04
     owner: codex
@@ -550,6 +650,12 @@ tasks:
       - docs/decisions/evidence/q04/report.md
       - docs/decisions/evidence/q04/evidence.json
       - docs/decisions/evidence/q04-counts/report.md
+      - examples/workflows/check_metrics.py
+      - examples/workflows/check_solid_metrics.py
+      - tests/test_check_metrics.py
+      - tests/test_check_solid_metrics.py
+      - tests/test_native_metrics_evidence.py
+      - docs/decisions/evidence/q04-native-metrics/report.md
     gaps: []
     acceptance:
       - Mises、主应力、三轴度、Lode 参数、Lode 角、等效塑性应变在实体与壳上与独立计算一致
@@ -570,8 +676,17 @@ tasks:
     verification_level: L1
     existing: [extract_history, extract_node_history]
     notes:
+      - "2026-12-30 第七轮独立评审退回补证。已核对 42,186 个时程点。默认 d3plot 来源只登记了节点和实体，尚缺壳、厚壳、梁、部件与全局五类。"
+      - 既有原生记录覆盖节点/solid 的 d3plot 与 Part/global 的 binout；请求消费 ModelRef/CurveSpec，保留历史记录但不据此标全任务完成
       - 新增beam axial_force存储标量历史，复用用户ID/alive/CSV；236212a上两份公共beam与LASSO原列逐值相等，非物理验证；干净43360dc的4.13两例具名原生参考共26记录，力/时间差0，仅有限L2，产品native_check仍拒绝。按需选列后转dtype，native_check预检明确拒绝；已知单位检查维度，未知标签不换算并标unverified
     evidence:
+      - docs/decisions/evidence/v05-review-round5/report.md
+      - docs/decisions/evidence/q05-native-mpp/owner-d56.md
+      - docs/decisions/evidence/q03-vtti-d3plot/distance.md
+      - docs/decisions/evidence/q05-native-mpp/comparison-d35b.md
+      - docs/decisions/evidence/q05-d3plot-histories/comparison-d35b.md
+      - docs/decisions/evidence/q05-d3plot-histories/comparison-d34.md
+      - docs/decisions/evidence/q05-native-mpp/comparison-d34.md
       - src/ls_prepost_mcp/history_tools.py
       - tests/test_history_tools.py
       - tests/test_history_axes.py
@@ -586,9 +701,12 @@ tasks:
       - tests/test_beam_axial_history.py
       - docs/decisions/evidence/q05-beam-axial/report.md
       - tests/test_beam_native_check_native.py
-    notes:
-      - 既有原生记录覆盖节点/solid 的 d3plot 与 Part/global 的 binout；请求消费 ModelRef/CurveSpec，保留历史记录但不据此标全任务完成
+      - "docs/decisions/evidence/v05-review-round7/Q01-Q05-addendum.md"
+      - "docs/decisions/evidence/v05-review-round7/report.md"
+      - "docs/decisions/evidence/v05-review-round7/Q01-Q05.md"
+      - "docs/decisions/evidence/q05-history/evidence.json"
     gaps:
+      - "需按默认 d3plot 来源逐类追溯原生证据。单独保存的壳槽位、受限梁轴力及 binout 部件与全局用例保留其原范围。"
       - d3plot Part/global、tshell、其他梁量及更广 shell/版本原生对照仍缺；缺真实 part_ids 的 d3plot 部件时程明确拒绝，不用标题序号猜 PID；登记的显式壳槽位子集不将 Q05 升为 done
       - 单元 CSV 保留 alive/deletion_status/首次删除状态；缺数据显式 unknown。现有 stored_point 与独立 native_sampling 支持的壳历史在两版本各三配对及一错配拒绝通过，但非通用层映射；曲线运算拒绝显式 deleted/unknown，不自动裁剪或插值，其他消费者的有效性仍须逐项验证
       - 原生 d3plot 对照限节点及显式选点单元量、最多1000状态；Part/global 对照需显式单文件 binout；多点均值不映射为层，原生层选择独立于读取器槽位；MPP合并口径保留，4.8未验
@@ -615,8 +733,8 @@ tasks:
       - "ASCII SPCFORC已有两布局L1读取及4.13/4.10有限具名原生核对；其他构建/格式、多set同节点、global基底/坐标转换、全部真实节点/分量与物理/删除有效性仍未验。native_check显式启用、最多16曲线/源64MiB，host仍256MiB；entity_metadata按完整source列序，用stored_columns对齐"
       - ASCII SLEOUT仅两个已登记布局和三列raw能量有L1对照，其他格式、具名原生对照、接口CID/UI映射及物理总能量未验；数字前导外框记录按有限grammar拒绝，不判为非法LS-DYNA标题
       - extract_database（LASSO，不启动 LSPP）已按存储列名读取 12 类 binout 库，自动合并同目录 MPP 分片；重复 ID（RCFORC 的 side 0/1）按存储列区分。公开 binout（Bolt_B_Explicit、pyansys-heart）的 glstat / rcforc / nodout 与 lasso 直读逐值一致
-      - ASCII RCFORC/SECFORC 保留接触两侧、legend 标题和截面 ac ID 原文参考标记（不推断坐标系）；五份公开文件全部可用列已核对。三向力的旧登记代码在 4.13/4.10 各七项原生对照通过；当前元数据、更多 ASCII 库和力矩/重心等原生对照仍缺
-      - MPP 合并结果与单机结果一致性未验证：公开语料中没有同一模型的 MPP/SMP 成对算例（corpus:mpp_binout）；分片合并只有合成 LSDA 用例
+      - ASCII RCFORC/SECFORC 保留接触侧和截面 ac ID，支持按 XYZ 派生 resultant_force。4.10.11、4.11、4.12、4.13 各完成 15 条三向力曲线和 6 条独立 RCFORC 合力原生对照。更多布局、力矩、重心和完整 binout 原生对照仍缺
+      - 已恢复 Bolt_B_Explicit 真实四分片 binout，在两种 MCP 入口核对接触 2 两侧各 1000 行及冲量。缺少相同工况的 MPP/SMP 成对算例，尚不能验证合并结果与单机结果一致
       - 两份公开 ASCII 力文件已有 2952 个正例时间/数值对照；这不代表 binout 全库的 LSPP/LASSO 一致性，后者仍待完成
       - ASCII MATSUM已接5个具名能量列并在3公共源49460值逐值核对；直接MATSUM原生具名对照、更多布局/列仍缺，eroded_he尚无受支持映射且对应量明确拒绝；不可把共享GLSTAT回归当MATSUM原生证据
       - ASCII NODOUT已具名读取9平动与9原始转动分量，严格T/R配对并按printed节点ID对齐；六登记源转动有L1逐值对照，更多布局、坐标导出和NODOUT具名原生比较仍缺。角度单位/旋转参数化/基底/删除有效性未认证；合法MLP数的非零下溢属float64表示限制，不当源错误或静默填0
@@ -634,7 +752,23 @@ tasks:
       - NODOUT干净cdc1957在6公共正例54曲线231147值逐值一致；双表同step/time按平动/转动区分，转动只验完整性不导出，436相关/9跳过及两拒绝负例分计。无NODOUT原生记录，仍L1
       - 新增严格ASCII GLSTAT全局能量/时间步曲线，输入SHA前后绑定；6公开文件28曲线12123值相等。干净be51589及共享扫描后的0fffdda在4.13已登记样本kinetic/internal全101帧各通过；共享原始扫描保留Q12 nullable/wall策略，102项读取与两策略各4320项词法兼容；仅有限L2，不启用通用native_check
     evidence:
+      - docs/decisions/evidence/q06-native-binout-refresh/recheck-56.md
+      - docs/decisions/evidence/q06-vtti-binout/external-curves.md
+      - docs/decisions/evidence/q06-native-binout-refresh/recheck-35b.md
+      - docs/decisions/evidence/q06-honeycomb-ascii/routing.md
+      - docs/decisions/evidence/q06-native-binout-refresh/recheck-34b.md
+      - docs/decisions/evidence/q06-database-index/report.md
+      - docs/decisions/evidence/q06-routing-refresh/spcforc-native/report.md
+      - docs/decisions/evidence/q06-registered-replay/report.md
       - src/ls_prepost_mcp/domain/results/ascii_forces.py
+      - examples/workflows/force_history.py
+      - examples/workflows/force_report.py
+      - tests/test_force_history.py
+      - tests/test_force_report.py
+      - tests/test_force_resultant.py
+      - docs/decisions/evidence/q06-force-history/report.md
+      - docs/decisions/evidence/q06-force-refresh/spcforc-native/report.md
+      - docs/decisions/evidence/q06-commands-refresh/spcforc-native/report.md
       - tests/test_ascii_force_database.py
       - tests/test_ascii_force_corpus.py
       - docs/decisions/evidence/q06-ascii-forces/report.md
@@ -651,6 +785,15 @@ tasks:
       - tests/test_ascii_matsum_corpus.py
       - tools/verify_ascii_matsum_corpus.py
       - docs/decisions/evidence/q06-ascii-matsum/report.md
+      - docs/decisions/evidence/a05-macro-matsum/report.md
+      - examples/workflows/energy_reconciliation.py
+      - tests/test_energy_reconciliation.py
+      - tests/test_energy_reconciliation_evidence.py
+      - docs/decisions/evidence/q06-energy-pair/report.md
+      - examples/workflows/section_relation.py
+      - tests/test_section_relation.py
+      - tests/test_cross_plot_evidence.py
+      - docs/decisions/evidence/q06-section-relation/report.md
       - src/ls_prepost_mcp/domain/results/ascii_nodout.py
       - tests/test_ascii_nodout_parser.py
       - tests/test_ascii_nodout_database.py
@@ -682,6 +825,7 @@ tasks:
       - tests/test_spcforc_native_check.py
       - tests/test_spcforc_native_evidence.py
       - tests/data/spcforc-native/spcforc
+      - docs/decisions/evidence/q06-profile-refresh/spcforc-native/report.md
       - docs/decisions/evidence/q06-spc-native-check/report.md
       - docs/decisions/evidence/q06-spc-native-refresh/spcforc/report.md
       - docs/decisions/evidence/q06-spc-native-refresh/sleout/report.md
@@ -694,9 +838,11 @@ tasks:
       - tests/test_lspp_rbdout_csv_evidence.py
       - tools/verify_lspp_rbdout_csv.py
       - docs/decisions/evidence/q06-lspp-rbdout-csv/report.md
+      - docs/decisions/evidence/q06-profile-refresh/rbdout-csv/report.md
       - tests/test_ascii_nodout_rotations.py
       - tests/test_nodout_oracle_numbers.py
       - docs/decisions/evidence/q06-ascii-nodout-rotation/report.md
+      - docs/decisions/evidence/q06-profile-refresh/nodout-rotation/report.md
       - docs/decisions/evidence/q06-rbdout-refresh/spcforc/report.md
       - docs/decisions/evidence/q06-rbdout-refresh/sleout/report.md
       - docs/decisions/evidence/q06-rbdout-refresh/nodout/report.md
@@ -717,14 +863,41 @@ tasks:
     milestone: M2
     layer: T1
     target_tools: [curve_ops]
-    status: partial
+    status: done
+    verification_level: L2
     existing: [curve_ops, process_curve, convert_history_units, combine_history_curves, build_tensile_curves]
     gaps:
-      - 原生兼容 BW 仅登记二阶、60/600 Hz、s/ms 与四类固定合成波形；SAE 仍为固定混合正弦子集。真实工程数据、其他原生版本及独立审阅/证据抽查仍缺，保持partial
+      - 原生对照采用显式 convention=lsprepost 和报告中列出的波形、截止频率及采样率。标准算法默认值不变，未验证任意滤波器阶数或所有输入波形。
       - CSV 若带 alive 列，曲线运算及共享历史运算入口要求所有样本严格为1；deleted/unknown/畸形标记拒绝，不自动丢样本或插值。无 alive 的 CSV 仍按调用者数据处理并在 curve_ops 标为 not_declared，不推断其物理有效性；其他消费者和原生滤波对照仍缺
     notes:
+      - 2026-12-27 独立评审通过三条验收条件。解析解和运算元数据有 L1 用例。显式 lsprepost 滤波在两版核对 136360 点，五版真实碰撞力另核对 120000 点。版本与实测边界见第二轮评审。
       - 历史8项SAE差异与失败记录保留；显式lsprepost口径已修，默认j211不改。新增BW兼容口径在干净2f3242c上由4.13/4.10各16项整段对照通过，并各回归4项SAE；默认standard数值保持，未放宽容差
-    evidence: [tests/test_results_curves.py, tests/test_curve_ops_tool.py, tests/test_curve_difference.py, tests/test_curve_validity_review02.py, tests/test_curve_filter_native.py, tests/test_sae_native_profile.py, docs/decisions/evidence/q07-relative/report.md, docs/decisions/evidence/q07-validity-review02/report.md, docs/decisions/evidence/q07-native-filter-review02/report.md, docs/decisions/evidence/q07-sae-fix/report.md, tests/test_butterworth_native_profile.py, tests/test_butterworth_filter_native.py, tests/test_butterworth_native_evidence.py, docs/decisions/evidence/q07-butterworth-native/report.md]
+    evidence:
+      - docs/decisions/evidence/q07-named-view-refresh/report.md
+      - docs/decisions/evidence/q07-public-force/comparison-d34.md
+      - tests/test_results_curves.py
+      - tests/test_curve_ops_tool.py
+      - tests/test_curve_difference.py
+      - tests/test_curve_validity_review02.py
+      - tests/test_curve_filter_native.py
+      - tests/test_sae_native_profile.py
+      - docs/decisions/evidence/q07-relative/report.md
+      - docs/decisions/evidence/q07-validity-review02/report.md
+      - docs/decisions/evidence/q07-native-filter-review02/report.md
+      - docs/decisions/evidence/q07-sae-fix/report.md
+      - tests/test_butterworth_native_profile.py
+      - tests/test_butterworth_filter_native.py
+      - tests/test_butterworth_native_evidence.py
+      - docs/decisions/evidence/q07-butterworth-native/report.md
+      - docs/decisions/evidence/q07-include-compatibility-refresh/report.md
+      - docs/decisions/evidence/q07-node-averaging-refresh/report.md
+      - docs/decisions/evidence/q07-version-selection-refresh/report.md
+      - docs/decisions/evidence/q07-public-force/report.md
+      - docs/decisions/evidence/q07-fair-train/report.md
+      - docs/decisions/evidence/q07-public-force/host-d33.md
+      - tests/test_curve_force_host_refresh.py
+      - docs/decisions/evidence/q07-validity-host-refresh/report.md
+      - docs/decisions/evidence/v05-review-round2/report.md
     acceptance:
       - 单位换算、相对量、力-位移、工程/真应力应变、微分、积分、重采样、SAE/Butterworth 滤波、FFT、Cross Plot 各有 L1 用例（对解析解）
       - 滤波结果与 LSPP XYPlot 同参数滤波对比一致（L2）
@@ -763,10 +936,24 @@ tasks:
     layer: T1
     target_tools: [export_movie]
     depends_on: [Q02]
-    status: partial
+    status: done
+    notes:
+      - "2026-12-30 第七轮独立评审通过。五个版本各自导出 GIF 和 MP4，独立解码 25 帧，核对帧率、尺寸和 20 个首末帧。"
+    verification_level: L2
     existing: [export_gui_animation, export_gui_field_animation, control_gui_animation]
     gaps:
-      - 只能从第 1 个状态、步长 1 导出；没有 GIF
+      - "核对范围为已验证的壳内层等效应力。中层极值不一致时拒绝输出，GIF 帧率须能精确表示。"
+    evidence:
+      - docs/decisions/evidence/v05-review-round5/report.md
+      - docs/decisions/evidence/q09-field-movie/von-mises-d56.json
+      - tests/test_movie_von_mises_matrix.py
+      - docs/decisions/evidence/q09-field-movie/report.md
+      - docs/decisions/evidence/q09-field-movie/von-mises-d35b.json
+      - docs/decisions/evidence/q09-field-movie/recheck-35b.md
+      - "docs/decisions/evidence/v05-review-round7/Q03-Q09.md"
+      - "docs/decisions/evidence/v05-review-round7/report.md"
+      - "docs/decisions/evidence/q09-field-movie/recheck-68.md"
+      - "docs/decisions/evidence/q09-field-movie/decoded-grids.json"
     acceptance:
       - 状态范围、步长、帧率可设；MP4 与 GIF 两种格式
       - 帧数、时间顺序、分辨率与参数一致；文件可解码
@@ -818,14 +1005,16 @@ tasks:
     layer: T1
     target_tools: [check_energy]
     depends_on: [Q06]
-    status: partial
+    status: done
+    notes:
+      - "2026-12-30 第七轮独立评审通过。独立复核 35 个原生作业共 644,385 点，经两个 MCP 入口复验八项能量、残差和调用者给定的阈值。"
+    verification_level: L2
     existing: [assess_energy_balance, native_energy_postprocess, check_energy]
-    evidence: [src/ls_prepost_mcp/energy_tools.py, tests/test_energy_validity.py, tests/test_energy_tools.py, tests/test_energy_corpus.py, docs/decisions/evidence/q12-validity/report.md]
+    evidence: [docs/decisions/evidence/v05-review-round5/report.md, docs/decisions/evidence/q12-sliding-ratio/report.md, src/ls_prepost_mcp/energy_tools.py, tests/test_energy_validity.py, tests/test_energy_tools.py, tests/test_energy_corpus.py, docs/decisions/evidence/q12-validity/report.md, docs/decisions/evidence/v05-review-round7/Q12.md, docs/decisions/evidence/v05-review-round7/report.md, docs/decisions/evidence/q12-review-round5/eight-fields-d81.md, docs/decisions/evidence/q12-sliding-ratio/binary-d77.md, docs/decisions/evidence/q12-native-binout/report.md, docs/decisions/evidence/q12-partition/report.md]
     gaps:
-      - 新 check_energy 已提供八项能量/显式阈值/MATSUM 分解，缺项留空且筛查单位不变；完成 L1 和公开读测，原生 L2 全量对照仍待补
+      - "缺失能量列保留未知。ASCII MATSUM 字段 eroded_he 的含义仍待核实，未将它当作侵蚀沙漏能。"
       - 非标准 binout 名明确拒绝；MPP 不同实体集合仍按共享读取器规则拒绝；未证实全部求解器输出变体
-      - 真实ASCII MATSUM含eroded_he，当前共享Q12读取器未解释该字段，eroded_hourglass_energy仍unknown；不填零，Q06该量明确拒绝，需独立映射依据
-      - '已关闭的 PR #57 历史能量缺陷在新实现中有针对性回归，旧代码未合入；新实现目前仅有 L1 和公开读取证据'
+      - "已关闭的 PR #57 历史能量缺陷在新实现中有针对性回归，旧代码未合入。"
     acceptance:
       - 总能量、动能、内能、沙漏能、滑移能、外功、阻尼能、侵蚀能逐项输出，并给出平衡残差
       - 阈值由调用者给定；未给定时只报告比例不下结论
@@ -925,11 +1114,11 @@ tasks:
     channel: macro
     depends_on: [G03]
     status: partial
-    existing: [prepare_native_program]
-    evidence: [tests/test_native_macro_transport.py, tests/test_native_macros.py, tests/test_native_macro_parameters.py, tests/test_native_macro_parameters_native.py, tests/test_native_macro_review.py, docs/decisions/0006-native-macro-probe.md, docs/decisions/evidence/a05/report.md]
+    existing: [run_script, prepare_native_program, execute_native_program, query_entities]
+    evidence: [docs/decisions/evidence/a05-compact-session/report.md, docs/decisions/evidence/v05-review-round6/report.md, docs/decisions/evidence/a05-fragment-review/report.md, docs/decisions/evidence/a05-direct-macro/report.md, tests/test_native_macro_transport.py, tests/test_native_macros.py, tests/test_native_macro_parameters.py, tests/test_native_macro_parameters_native.py, tests/test_native_macro_review.py, docs/decisions/0006-native-macro-probe.md, docs/decisions/evidence/a05/report.md, src/ls_prepost_mcp/macro_picks.py, examples/workflows/macro_pick.py, examples/native/macro_pick/pick.mac, tests/test_script_macro_picks.py, tests/test_script_macro_native.py, tests/test_macro_pick_workflow.py, docs/decisions/evidence/a05-macro-picks/report.md, examples/workflows/native_macro_replay.py, tests/test_native_macro_replay.py, docs/decisions/evidence/a05-replay/report.md, docs/decisions/evidence/a10-engineering-workflows/report.md, examples/workflows/mcp_macro_replay.py, tests/test_mcp_macro_replay.py, docs/decisions/evidence/a05-user-macro/report.md, examples/workflows/selection_macro_preview.py, tests/test_selection_macro_preview.py, examples/workflows/selection_macro_replay.py, tests/test_selection_macro_replay.py, docs/decisions/evidence/a05-state-preview/report.md, tests/test_public_macro_evidence.py, docs/decisions/evidence/a05-public-replay/report.md, examples/workflows/macro_history.py, tests/test_macro_history.py, docs/decisions/evidence/a05-macro-history/report.md, examples/workflows/ordered_macro_history.py, tests/test_ordered_macro_history.py, tests/test_ordered_macro_history_evidence.py, docs/decisions/evidence/a05-ordered-history/report.md, examples/workflows/rotation_macro.py, tests/test_rotation_macro.py, tests/test_rotation_macro_evidence.py, docs/decisions/evidence/a05-rotation/report.md, examples/workflows/macro_matsum.py, tests/test_macro_matsum.py, docs/decisions/evidence/a05-macro-matsum/report.md, tests/test_cross_plot_evidence.py, docs/decisions/evidence/a05-cross-plot/report.md, examples/workflows/macro_order.py, tests/test_macro_order.py, tests/test_macro_order_evidence.py, docs/decisions/evidence/a05-macro-order/report.md, tests/test_macro_order_414.py, docs/decisions/evidence/a05-macro-order/report-414.md]
     gaps:
-      - 已支持有界字符串与数值绑定到 cfile；两版原生记录仅作历史证据，审阅修正头未重跑；原生 Macro/Exec 的 batch/session 与五个真实教程宏仍未验收；表达式默认值、interactive 暂停、分号多命令、嵌套宏显式拒绝
-      - 拾取域只接受正整数 ID，不能用选择结果绑定
+      - 支持有界字符串与数值绑定，宏展开为 cfile。独立示例已在四版核对单块参数解释和选择，按名选块由主机完成。full 和 compact 可预览并执行用户 .mac 中受限的选择导出块。两份公开单块宏的材料与可见性变更、一个 PDF 转录宏的升序节点时程均经四版对照，4.13 在乱序原件上仍漏选。四版可在显式排序的简单壳结果副本回放，逆置换须逐卷恢复原字节。独立客户端对指定顺序和节点的坐标历程逐个复核轴、时刻和数值，在四版分别回放公开 HAT 与小模型。四版可核对此例旋转宏的 68 个四元数与四张图。4.11 的 FPS 文字差异使整图对照失败。自编 MATSUM 宏已对三份公开源复核内能与动能的原生曲线，仅螺栓覆盖四版。四版在合成输入上核对了 4a 报告截图转录的位移与截面力交叉图，缺原配输入。4.13 已用同一双块 .mac 核对批处理默认值、GUI 会话替换值、测距与输出文件名。两次均由主机选块并生成命令文件。仍缺原生 Macro/Exec 直接解释整份文件的验证与五个真实教程宏。表达式默认值、interactive 暂停、多命令分号和嵌套宏明确拒绝 公开测距教学片段经两种入口核对，保留末尾分号时拒绝准备。没有原始完整宏及配套模型，未计入五份教学样例。
+      - 允许将 query_entities 的唯一节点、壳或实体单元、部件作业绑定到 (n/e/p)。选择使用同一扁平 keyword 的参考几何。独立客户端可用已审阅的状态预览核对同一节点，四版均已读回 HAT 几何副本上的单块回放选择。装配和会话选择尚未验证。四个 Windows 版本已读回指定模型的选择
       - create_native_macro / run_native_macro 实为自定义 JSON 模板，名称与原生宏混淆
     acceptance:
       - 用户 .mac 文件（含 *macro begin/end、parameter 默认值、&name / &{name}、多宏块）在 batch 与 session 各运行一次
@@ -965,10 +1154,18 @@ tasks:
     layer: T1
     target_tools: [record_to_recipe]
     depends_on: [A02, A08]
-    status: partial
+    status: done
+    verification_level: L2
     existing: [start_session_recording, stop_session_recording, import_command_recording, parameterize_workflow]
     gaps:
-      - 只编译 13 种命令；未知命令阻止回放
+      - "核验范围为程序驱动的 4.13 GUI 会话。未知命令逐字节保留，缺少业务判定条件时回放结论仍为 unverified。"
+      - 已用批处理生成的原生测距记录验证双节点参数化、生成 L2 骨架及无图形回放。圆柱壳教程在四版恢复录制参数、移除视图命令并生成新网格，4.13 实跑生成的测试。另在 4.13 自建 GUI 会话完成螺栓出图录制、两种配置转换和两次独立回放。程序驱动的录制尚未覆盖人工交互。
+      - record_to_recipe 原样保留未知行并标记 unverified，允许用户显式调用 run_recipe 回放。旧的 import_command_recording 生成类型化 GUI 工作流，未映射步骤仍需复核，不能静默跳过。
+    notes:
+      - "2026-12-30 第七轮独立评审通过。核对两场 4.13 GUI 录制的 20 条命令、四套配方及两参数四组回放的八个距离值，另查三次生成测试的实跑结果。"
+      - 4.13 同一录制配方完成四组独立参数对照。单独改变引用节点或目标节点，八个距离均与节点坐标计算值相符。
+      - 默认生成的 L2 骨架分别以原始录制、附加 exit 和附加 quit 的副本完成原生批处理。无输出合同时核对执行完成标记、日志与实体数，业务结论保留为 unverified。
+    evidence: [docs/decisions/evidence/a07-recording-review/report.md, docs/decisions/evidence/a07-reference-target/report.md, tests/test_recording_factorial_evidence.py, docs/decisions/evidence/v05-review-round5/report.md, tests/test_gui_recorded_recipe_evidence.py, docs/decisions/evidence/a07-bolt-replay/report.md, docs/decisions/evidence/a07-mcp-handoff/report.md, examples/workflows/record_to_recipe.py, tests/test_record_to_recipe.py, docs/decisions/evidence/a07-recording/report.md, examples/workflows/cylinder_recipe.py, tests/test_cylinder_recipe.py, docs/decisions/evidence/a07-cylinder/report.md, examples/workflows/recorded_history.py, tests/test_recorded_history.py, docs/decisions/evidence/a07-recorded-history/report.md, docs/decisions/evidence/a07-gui-bolt/report.md, tests/test_gui_bolt_recording_evidence.py, docs/decisions/evidence/v05-review-round7/A07.md, docs/decisions/evidence/v05-review-round7/report.md]
     acceptance:
       - 读取一次 GUI 会话的命令记录，剔除纯视图噪声，生成 cfile 或 .mac 配方
       - 未识别命令原样保留并标记 unverified，不丢弃、不阻止回放
@@ -986,11 +1183,15 @@ tasks:
     layer: T1
     target_tools: [find_recipe, run_recipe]
     depends_on: [I01]
-    status: partial
+    status: done
+    notes:
+      - "2026-12-30 第七轮独立评审通过。逐份核对 30 个配方、模板及 4.13 原生用例。两个入口的关键词、任务、通道检索分别返回 3、30、10 项，负宽度均拒绝。"
+    verification_level: L2
     existing: [create_native_macro, run_native_macro, list_installation_assets, describe_installed_template, instantiate_installed_template, apply_keyword_filter]
     gaps:
-      - M1 五个示范配方已验证；v0.5 发布前仍需至少三十个配方及各自 L2，安装过滤器/模板的全量归并尚未完成
-    evidence: [src/ls_prepost_mcp/automation/recipes.py, tests/test_recipes_native.py, docs/decisions/evidence/a08/report.md]
+      - "已验证的 30 个配方以 4.13 的独立默认用例为准。保留 48 次缺少产物的失败及 4.14 的已知限制，不外推至所有安装版本。"
+      - 三十个内置配方已有各自的 L2。四版复核基础五项，修复 4.11 和 4.12 节点坐标导出。按文件版本标记已验证与已失败的启动方式，拒绝已知失败的批处理组合。新增壳的重复面、自由边与非流形边、角点质量和翘曲检查。可对照两种旧 JSON 的实际参数、源码和输出合同。两个历史生成器已经由 full、compact 对照新旧入口的准备产物，依赖包旧例已在四版逐一核对原生批处理输出与冻结资产，未实测模板在会话中的回放。旧手册的单宽度模板可迁移至 box_mesh，保留 mesh.k 名称，四版均验证默认值和覆盖值。安装资产已核对 4.13 过滤器和模板清单。该版 Taylor 模板两组速度已在四版重开、另存并核对几何和参数。尚未覆盖其他安装模板和全部旧模板
+    evidence: [docs/decisions/evidence/a08-contact-keyword-discovery/report.md, tests/test_recipe_413_refresh.py, docs/decisions/evidence/a08-413-refresh/report.md, src/ls_prepost_mcp/automation/recipes.py, tests/test_recipes_native.py, docs/decisions/evidence/a08/report.md, docs/decisions/evidence/a10-engineering-workflows/report.md, tests/test_measure_recipes_native.py, docs/decisions/evidence/a08-measurements/report.md, tests/test_part_set_recipes.py, examples/workflows/measure_selection.py, docs/decisions/evidence/a08-part-sets/report.md, tests/test_interfaces.py, docs/decisions/evidence/a08-interfaces/report.md, tests/test_geometry_recipes.py, docs/decisions/evidence/a08-geometry/report.md, tests/test_motion_recipes.py, tests/test_measure_motion.py, examples/workflows/measure_motion.py, docs/decisions/evidence/a08-motion/report.md, tests/test_part_guard_evidence.py, docs/decisions/evidence/a08-part-guards/report.md, tests/test_shell_quality.py, tests/test_shell_quality_evidence.py, docs/decisions/evidence/a08-shell-quality/report.md, examples/workflows/installation_audit.py, tests/test_installation_audit.py, docs/decisions/evidence/a08-installation-audit/report.md, examples/workflows/legacy_recipe_check.py, tests/test_legacy_recipe_check.py, docs/decisions/evidence/a08-legacy-recipe-check/report.md, tests/test_base_recipe_receipts.py, tests/test_recipe_mode_guard.py, docs/decisions/evidence/a08-base-recheck/report.md, examples/workflows/legacy_box.py, tests/test_legacy_box.py, docs/decisions/evidence/a08-legacy-box/report.md, tests/test_legacy_recipe_history.py, docs/decisions/evidence/a08-legacy-generators/report.md, examples/workflows/bundle_scale.py, tests/test_bundle_scale.py, docs/decisions/evidence/a08-bundle-live/report.md, examples/workflows/installed_taylor.py, tests/test_installed_taylor.py, docs/decisions/evidence/a08-taylor/report.md, examples/workflows/installed_tensile.py, tests/test_installed_tensile.py, tests/test_installed_tensile_evidence.py, docs/decisions/evidence/a08-installed-tensile/report.md, examples/workflows/shell_part_quality.py, tests/test_shell_part_quality.py, tests/test_roof_quality_evidence.py, docs/decisions/evidence/a08-roof-quality/report.md, docs/decisions/evidence/v05-review-round7/A08.md, docs/decisions/evidence/v05-review-round7/report.md, docs/decisions/evidence/a08-legacy-width/report.md]
     acceptance:
       - recipe.yaml 规范：名称、任务 ID、通道、参数 schema、输出合同、versions_verified、L2 用例
       - find_recipe 按关键词 / 任务 ID / 通道检索；run_recipe 校验参数后执行
@@ -1010,7 +1211,8 @@ tasks:
     status: partial
     existing: [run_workflow_sweep, create_workflow, run_workflow, inspect_workflow]
     gaps:
-      - 只支持 1-20 组顺序执行
+      - 旧工作流支持 1-20 组。配方客户端已验证 50 组串行执行、失败隔离、续跑、CSV 和曲线。另有九组 D3PLOT 输出间隔改参，四版重开和导出。薄壁管初速度两组各九例保持相对 INCLUDE，4.13 已重开。已验证三个壳模型的厚度与密度联动修改，包括 50 行参数表中断续跑和共享字段检查。已完成四版的指定样例重开和二维厚度密度表的主机并发、暂停恢复与名义面密度对比。已用七种控制与输出配方在两种接口并行扫描 50 组，核对恢复和失败隔离。尚缺统一工具入口、通用模型改参及原生并发 两主机线程实测 50 行中断恢复，同点行失败且不影响其他行。49 行的 196 个值已与历史原生串行结果核对。当前版本的原生并发仍待单独验证。
+    evidence: [docs/decisions/evidence/a09-host-grid/interrupt-report.md, docs/decisions/evidence/a09-velocity-resume/report.md, docs/decisions/evidence/v05-review-round6/report.md, tests/test_sweep_aggregate_recovery.py, tests/test_sweep_interrupted_measurement.py, docs/decisions/evidence/a09-host-grid/recovery-report.md, docs/decisions/evidence/a09-host-grid/report.md, examples/workflows/recipe_sweep.py, tests/test_recipe_sweep.py, tests/test_recipe_sweep_evidence.py, docs/decisions/evidence/a09-recipe-sweep/report.md, examples/workflows/output_interval_sweep.py, tests/test_output_interval_sweep.py, tests/test_output_interval_evidence.py, docs/decisions/evidence/a09-output-interval/report.md, docs/decisions/evidence/a09-output-interval/native-readback.md, examples/workflows/tube_speed_sweep.py, tests/test_tube_speed_sweep.py, docs/decisions/evidence/a09-tube-speed/report.md, examples/workflows/shell_design_sweep.py, tests/test_shell_design_sweep.py, tests/test_shell_design_evidence.py, docs/decisions/evidence/a09-shell-design/report.md, examples/workflows/shell_design_matrix.py, tests/test_shell_design_matrix.py, tests/test_shell_design_matrix_evidence.py, docs/decisions/evidence/a09-shell-matrix/report.md, examples/workflows/model_recipe_sweep.py, tests/test_model_recipe_sweep.py, docs/decisions/evidence/a09-model-recipes/report.md]
     acceptance:
       - 50 组参数表，BatchEngine 并行 N 进程执行，单组失败不影响其他组
       - 中断后续跑不重复执行已完成组
@@ -1028,18 +1230,22 @@ tasks:
     layer: T1
     target_tools: [search_docs, keyword_fields, command_help]
     depends_on: [I05]
-    status: partial
+    status: done
+    verification_level: L2
     gaps:
-      - 查询侧通用中英词表与排序已有；当前公开索引历史B集13/24、旧24题15/24（历史16/24，HI02目标KI-052已从当前语料移除）。开发/旧20题为调优集，旧24题已暴露，B调优前独立性未证；不作完成依据
+      - "题集已公开、用于调试或独立性未经证明。外置索引的定向探针与公开题库分开计分，不能推断新问题的命中率。"
       - holdout B 的独立性未经可复核证明：文件 blob e8d7728b 首次出现在 ecae976，与代码提交 3703de5 同一秒提交，Git 不能证明调优前冻结；以后的留出集须先公布哈希再调优
-      - 真实 Scripting API/用户指南来源仍缺（I05 缺口），当前公开索引API文档为0，三套历史题API类0/4、开发集0/5。I05标识符边界已修，真实召回仍须授权来源重建验证；指南PDF抽取断词待处理
-      - 不写关键字名的字段语义问题（holdout B HB09/HB11/HB12）仍未命中；holdout B 有 6 题答案目标与开发集重合，去除后 10/18
+      - "公开索引与外置索引的来源不同。保留早期接口未命中、指南断词和省略关键字名的字段问题，详见各版报告。"
     notes:
+      - "2026-12-30 第七轮独立评审通过。复核六类检索来源与四组公开题共 264 条返回。公开历史 20 题前三命中 18 题。另核新旧外置索引各 100 次请求。"
+      - b4574709 通过 full 和 compact 重验同一外置索引，六类资料均有命中。两种入口的原 20 个定向探针均为 19 个在前三，get_data 对应手册第 180 页排第七。保留首次的 20/20 和本次反例，定向探针不用于独立评测。
+      - c2c26ff 的英文自然句只在严格查询无命中时按词项覆盖率补充结果，保留标识符约束和可见性范围。公开索引 68,329 项，98 道历史题的前三名未变，仍缺独立命中率与脚本 API 内容。
+      - 2a14d59 的 30 个内置配方进入公开索引后，四套历史题首次重放为 14/20、22/30、14/24、13/24。上次的旧 24 题命中为 15。保留此次下降和原始结果，未按题调整排序。
       - 控制配方新增后真实首轮24题15降14；通用语义FTS投影修复后干净80e单公开索引重放14/20、22/30、15/24、13/24，全部非FTS表及16refs不变，首轮回归保留；旧索引需重建，仍非独立质量验收
       - 干净a03e4a1重放四冻结集14/20、22/30、15/24、13/24；逐题前三引用/原始BM25/等级与产品/题集/语料blob已登记，源码漂移拒绝与通用词形回归已补，旧结果保留历史
       - clean02b1a9d新增9个keyword/L1/pinned host候选真实来源后，一份公开索引原98题重放仍为14/20、22/30、15/24、13/24；66902生成descriptor/66900去重field分口径，root同库逐条ranks/score/ref核对一致，旧七文件原对象保留
     existing: [search_commands, search_knowledge, search_workflows, list_pydyna_keywords, describe_pydyna_keyword]
-    evidence: [src/ls_prepost_mcp/knowledge.py, src/ls_prepost_mcp/knowledge_index.py, src/ls_prepost_mcp/data/search_glossary.json, tests/test_knowledge_tools.py, tests/test_knowledge_cross_language.py, tests/test_keyword_field_lookup.py, docs/decisions/evidence/a10/report.md, docs/decisions/evidence/a10-field-lookup/report.md, docs/decisions/evidence/a10-cross-language/report.md, docs/decisions/evidence/a10-query-dedup/report.md, tests/test_knowledge_concept_budget_review02.py, docs/decisions/evidence/a10-concept-budget-review02/report.md, docs/decisions/evidence/a10-replay-refresh/report.md, docs/decisions/evidence/a10-model-recipes-refresh/report.md, docs/decisions/evidence/a10-control-recipes-refresh/report.md, tests/test_model_recipe_search_projection.py, tests/test_a10_current_replay_evidence.py, tests/test_knowledge_regular_word_families.py]
+    evidence: [docs/decisions/evidence/a10-external-coverage/report.md, tests/test_a10_external_coverage.py, docs/decisions/evidence/v05-review-round6/report.md, docs/decisions/evidence/a10-recipe-discovery-refresh/summary.md, tests/test_knowledge_frozen_source_review.py, tools/verify_frozen_knowledge.py, docs/decisions/evidence/a10-pid-reservations-refresh/summary.md, docs/decisions/evidence/a10-frozen-source-review/report.md, src/ls_prepost_mcp/knowledge.py, src/ls_prepost_mcp/knowledge_index.py, src/ls_prepost_mcp/data/search_glossary.json, tests/test_knowledge_tools.py, tests/test_knowledge_cross_language.py, tests/test_keyword_field_lookup.py, docs/decisions/evidence/a10/report.md, docs/decisions/evidence/a10-field-lookup/report.md, docs/decisions/evidence/a10-cross-language/report.md, docs/decisions/evidence/a10-query-dedup/report.md, tests/test_knowledge_concept_budget_review02.py, docs/decisions/evidence/a10-concept-budget-review02/report.md, docs/decisions/evidence/a10-replay-refresh/report.md, docs/decisions/evidence/a10-model-recipes-refresh/report.md, docs/decisions/evidence/a10-control-recipes-refresh/report.md, tests/test_model_recipe_search_projection.py, tests/test_a10_current_replay_evidence.py, tests/test_knowledge_regular_word_families.py, docs/decisions/evidence/a10-engineering-workflows/report.md, src/ls_prepost_mcp/automation/workflow_plans.py, examples/workflows/engineering_request.py, examples/workflows/engineering_request.md, tests/test_engineering_request.py, tests/test_engineering_evidence.py, docs/decisions/evidence/a10-workflow-plans-refresh/report.md, docs/decisions/evidence/a10-recipe-guard-refresh/report.md, docs/decisions/evidence/i05-official-references/report.md, tests/test_knowledge_english.py, docs/decisions/evidence/a10-english-prose-refresh/report.md, docs/decisions/evidence/v05-review-round7/A10.md, docs/decisions/evidence/v05-review-round7/report.md, docs/decisions/evidence/a10-material-visibility/summary.md, docs/decisions/evidence/a10-external-material/evidence.json, docs/decisions/evidence/a10-reference-review/report.md]
     acceptance:
       - 可检索命令手册、Scripting API、关键字字段、用户指南章节、配方、KNOWN_ISSUES 六类
       - 每条结果带来源、版本、证据等级（文档记载 / 有源码实例 / 本机验证）
@@ -1059,10 +1265,10 @@ tasks:
     target_tools: [set_view]
     status: partial
     existing: [set_gui_display]
-    evidence: [src/ls_prepost_mcp/view_tools.py, tests/test_view_tools.py, tests/test_view_native.py, docs/decisions/evidence/g01/coverage.md, docs/decisions/evidence/g01/headless-4.13.json]
+    evidence: [docs/decisions/evidence/g01-native-views/report.md, src/ls_prepost_mcp/view_tools.py, tests/test_view_tools.py, tests/test_view_native.py, tests/test_view_selector.py, docs/decisions/evidence/g01/coverage.md, docs/decisions/evidence/g01/headless-4.13.json, docs/decisions/evidence/g01/centering.json]
     gaps:
-      - 缺命名视图保存 / 恢复、居中到选区
-      - fit（ac）在 4.13 headless perspective 下可重复但未框住全部部件，语义未证实；GUI 会话与 4.10 未测
+      - 已在 4.13 的独立 GUI 会话内逐像素验证命名视图恢复。五版已核对单文件 K 模型的单部件平行取景，仍需核对多类选择和透视视图。
+      - fit（ac）在 4.13 headless perspective 下可重复但未框住全部部件，语义未证实
     acceptance:
       - 标准视图、缩放、平移、绕轴旋转、fit、居中到 Selector、命名视图保存 / 恢复
       - 同一视图参数两次出图像素一致
@@ -1094,14 +1300,16 @@ tasks:
     layer: T1
     target_tools: [query_entities]
     depends_on: [I02]
-    status: partial
+    status: done
+    verification_level: L2
     existing: [select_gui_entities, select_gui_nodes_by_box, select_gui_nodes_by_sphere, select_gui_nodes_by_plane, select_gui_shell_topology, combine_gui_selections, save_gui_selection_buffer, load_gui_selection_buffer]
     notes:
+      - "2026-12-30 第七轮独立评审通过。两个入口按 18 组选择条件复查关键字与结果，另核 48 次显隐操作、13,692 个时程点和两份宏绑定文件。"
       - 参考坐标空间Selector与legacy盒选共用Tri3角点归一化，合法N4=N3/0/空白只计三个真实角点；raw连接/输入/引用及quad既有行为保留，未扩展到变形坐标或d3plot一致性验收
       - 手写三角形真质心1,1而旧填充均值0.75,1.5：cleanmain外置一红/quad一绿，legacy另三红/顺序一绿；actual clean2911集成110项通过，后续两版有限网格32job仅验证共享源兼容，不冒作新增Tri3原生选择或完整G03验收
-    evidence: [src/ls_prepost_mcp/domain/model/geometry.py, src/ls_prepost_mcp/domain/model/selectors.py, tests/test_selector_triangle_center.py, tests/test_g03_p09_regression_evidence.py, docs/decisions/evidence/g03-p09-regressions/report.md]
+    evidence: [docs/decisions/evidence/v05-review-round5/report.md, docs/decisions/evidence/g03-paired-sets/states.md, docs/decisions/evidence/g03-paired-sets/states.json, tests/test_native_state_plane_selection.py, docs/decisions/evidence/g03-direct-results/observations-45.json, docs/decisions/evidence/g03-direct-results/report.md, docs/decisions/evidence/g03-paired-sets/report.md, tests/test_session_sharing_windows.py, tests/test_session_completion_contention.py, tests/test_selection_visibility_receipts.py, tests/test_selection_visibility_native.py, examples/workflows/selection_visibility.py, docs/decisions/evidence/g03-selection-visibility-replay/report.md, src/ls_prepost_mcp/domain/model/geometry.py, src/ls_prepost_mcp/domain/model/selectors.py, tests/test_selector_triangle_center.py, tests/test_g03_p09_regression_evidence.py, docs/decisions/evidence/g03-p09-regressions/report.md, examples/workflows/selector_states.py, tests/test_selector_states.py, docs/decisions/evidence/g03-selector-states/report.md, docs/decisions/evidence/a05-state-preview/report.md, examples/workflows/feature_angle.py, tests/test_feature_angle.py, docs/decisions/evidence/g03-feature-angle/README.md, docs/decisions/evidence/v05-review-round7/G03.md, docs/decisions/evidence/v05-review-round7/report.md, docs/decisions/evidence/g03-paired-sets/typed-88.json, docs/decisions/evidence/g03-direct-keyword/report.md]
     gaps:
-      - 选择逻辑分散在 8 个工具；只在参考坐标；实体外表面传播未认证
+      - "普通梁只核对 N1、N2 端点。六次关键字查询不再遗漏梁端点，36 次结果查询仍为部分返回。显隐验证通过的版本为 4.13、4.14，4.10 和 4.12 有失败记录，4.11 未测这条 GUI 路径。"
     acceptance:
       - Selector 支持 ID、Part、集合、盒、球、平面、外表面、特征角传播、布尔组合
       - 参考坐标与指定状态的变形坐标两种模式
@@ -1119,17 +1327,34 @@ tasks:
     milestone: M2
     layer: T1
     target_tools: [query_entities]
-    status: partial
+    status: done
+    verification_level: L2
     existing: [list_nodes, get_element_connectivity, inspect_gui_mesh]
     notes:
+      - "2026-12-30 第七轮独立评审通过。修复混合模型中的梁端点判断后，独立重跑六组实体和壳查询。四个失败案例恢复，两组质量单元警告保留。"
       - 合法keyword Tri3的第四槽0/空白已按共享几何规范化为重复N3，Identify保留四槽并标明非raw表示；Part只计3真实节点，真实缺失节点仍拒绝。actual65db干净提交相关46通过/1跳过，旧2911同测试选27项8失败19通过；此主机修复不替代历史原生证据，仍partial
     gaps:
-      - 'query_entities 已用共享关键字引擎和 LASSO 实现只读节点/solid/shell/Part 查询，支持 Include、空白字段、同连接后缀、指定状态的标量值与变形坐标；d3plot 材料/截面关键字用户 ID 未存储时返回 null 和 partial，不猜测同目录 .k；beam/tshell、完整结果几何 Selector 与材料显式映射待补，任务保持 partial'
+      - "需要调用者显式提供同一网格的关键词与结果。材料来自声明，不推断实际求解材料。只凭结果文件无法确认时保留未知值。"
+      - "混合模型只核对受支持普通梁的端点。厚壳和其他未支持连接仍须明确提示或拒绝，不能据此推断完整连接。"
       - 'PR #98（反重力，2026-10-22 关闭未合，分支 antigravity/G04-entity-identify 保留）另写了按空白切分的关键字解析器：空白字段坐标读错，不处理 *INCLUDE 和 _THICKNESS 等后缀（公开 main.k 15390 个单元报 0 个仍 succeeded），d3plot 同目录任意 .k 被当作配套模型。重做时模型侧须用 domain/model 关键字引擎，结果侧复用 lasso_backend'
     acceptance:
       - 节点 / 单元 / Part 的 ID、坐标、连接、所属 Part / 材料、指定状态的结果值
       - 结果值与 Q03 同一量一致
     evidence:
+      - docs/decisions/evidence/v05-review-round5/report.md
+      - docs/decisions/evidence/g04-paired-identify/context-57.json
+      - docs/decisions/evidence/g04-paired-identify/context-45.json
+      - docs/decisions/evidence/g04-paired-replay/geometry-replay.json
+      - examples/workflows/paired_context.py
+      - tests/test_paired_context_receipts.py
+      - docs/decisions/evidence/g04-paired-identify/context-38.json
+      - docs/decisions/evidence/g04-paired-identify/context-38.md
+      - examples/workflows/paired_identify.py
+      - tests/test_paired_identify.py
+      - docs/decisions/evidence/g04-paired-identify/report.md
+      - examples/workflows/shell_hotspot.py
+      - tests/test_shell_hotspot.py
+      - docs/decisions/evidence/g04-shell-hotspot/report.md
       - src/ls_prepost_mcp/entity_query.py
       - tests/test_entity_query.py
       - tests/test_entity_sparse_index.py
@@ -1137,6 +1362,12 @@ tasks:
       - docs/decisions/evidence/g04-entity-query/report.md
       - tests/test_entity_keyword_triangles.py
       - docs/decisions/evidence/g04-keyword-triangles/report.md
+      - docs/decisions/evidence/g04-include-compatibility-refresh/report.md
+      - "docs/decisions/evidence/v05-review-round7/G04-fix.md"
+      - "docs/decisions/evidence/v05-review-round7/report.md"
+      - "docs/decisions/evidence/g04-paired-identify/solid-masks-79.md"
+      - "docs/decisions/evidence/v05-review-round7/G04.md"
+      - "docs/decisions/evidence/v05-review-round7/G04-D103r.md"
 
 # ---------------------------------------------------------------------------
 # 基础设施（不计入用户任务进度，但里程碑退出依赖它们）
@@ -1156,7 +1387,7 @@ infrastructure:
       - host preparation 异常保留submitted=false/phase=host_preparation；存活原进程现一律blocked并保留active_request/检查点，WM_NULL不作为放行依据。4.13已验证真实Apply返回后故障、显式关闭与新会话重开；Apply忙段未观测，存活自动恢复及相关联静止握手仍缺，不提升I01等级
       - 原生 d3plot 输入超过 1000 文件或 2 GiB 时在启动前明确拒绝；两版原地只读回退实验均崩溃，暂不提供该回退
       - INCLUDE 引用总数上限已接入原生准入：默认 20000，按读取顺序计数，含重复子树与未解析引用；L1 启动前拒绝回归通过，不代表 I01 全项完成
-      - 普通 Include 与主文件中的 INCLUDE_PATH/INCLUDE_PATH_RELATIVE 已通过自有临时副本规范化读取：4.13/4.10 各八例含 UTF-8/GBK 中文文件名、中文作业目录、SCL；公开 35656 节点模型两版均保存重开一致。参数化文件名、Transform/opaque 变体、嵌套 INCLUDE_PATH_RELATIVE 仍拒绝；4.8 本次仅 SCL 一例，不覆盖其 Python 环境
+      - 普通 Include 与主文件中的 INCLUDE_PATH/INCLUDE_PATH_RELATIVE 已通过自有临时副本规范化读取，4.13/4.10 各八例含 UTF-8/GBK 中文文件名、中文作业目录、SCL，公开 35656 节点模型两版均保存重开一致。Transform 的 TRANSL/ROTATE 已有小模型读回，其他变换、参数化文件名、opaque 变体、嵌套 INCLUDE_PATH_RELATIVE 仍拒绝。4.8 本次仅 SCL 一例，不覆盖其 Python 环境
       - 共享LASSO读取只支持与字面数字续文件一致的已锁定SDK候选；危险正则basename/设备/网络/无关越界链接明确拒绝，大族全内容SHA仍有IO成本，第三方SDK未新增统一时间或内存预算
     notes:
       - 结果族准入/统一factory与业务末尾成员和SHA复核已覆盖canonical及legacy读取；e5清洁产品两beam26条原生零差，f31三标题oracle含family真实依赖，其他GUI/队列/版本缺口不据此关闭
@@ -1185,6 +1416,7 @@ infrastructure:
       - docs/decisions/evidence/i01-recovery-gate-review02/report.md
       - tests/test_recovery_fail_closed_review03.py
       - docs/decisions/evidence/i01-recovery-fail-closed-review03/report.md
+      - docs/decisions/evidence/i01-recovery-profile-refresh/report.md
       - tests/test_sessions_workflows.py
       - src/ls_prepost_mcp/keyword_staging.py
       - tests/test_keyword_native_snapshot.py
@@ -1244,6 +1476,7 @@ infrastructure:
       - docs/decisions/evidence/i03-command-path/report.md
       - tests/test_engine_native.py
     compatibility_notes:
+      - 4.11 自 2026-12-26 纳入无图形批处理子集。已测 4.11.0.1 的两项版本字符串一致，固定版本资源仍为 4.9.0.1。保留冲突标记，图形、Win32 与队列仍受限。
       - KI-048 的 4.10 队列来源读回限制保留；版本能力表在启动前拒绝该路线。4.10 六项批处理/命令回归通过，不外推为全部会话能力通过。
     acceptance:
       - genselect / fringe / anim 等命令只在 native/commands.py 生成，有黄金输出测试
@@ -1259,6 +1492,19 @@ infrastructure:
       - docs/decisions/evidence/i04-current-public100/report.md
       - tests/test_d3plot_time_validation.py
       - docs/decisions/evidence/i04-diagnostics/report.md
+      - docs/decisions/evidence/i04-public-matrix/report.md
+      - docs/decisions/evidence/i04-public-matrix/cases.json
+      - docs/decisions/evidence/i04-public-matrix/source-diagnostics.json
+      - docs/decisions/evidence/i04-public-matrix/solid-peak.json
+      - docs/decisions/evidence/a10-engineering-workflows/report.md
+      - docs/decisions/evidence/a10-engineering-workflows/part-peak.json
+      - tools/check_force_runs.py
+      - tools/verify_macro_models.py
+      - tests/test_check_force_runs.py
+      - examples/workflows/solid_peak_history.py
+      - tests/test_solid_peak_history.py
+      - tools/keyword_diagnostics.py
+      - tests/test_keyword_diagnostics.py
       - tools/diagnose_public_corpus.py
       - tests/test_public_corpus_diagnostics.py
       - docs/decisions/evidence/i04/report.md
@@ -1267,6 +1513,9 @@ infrastructure:
       - docs/decisions/evidence/i04-public100-preflight/report.md
       - tools/native_regression.py
       - tests/test_public_corpus_native.py
+      - tests/test_public_corpus_manifest.py
+      - tools/public_corpus_manifest.py
+      - tests/test_transform_roundtrip_native.py
       - tests/corpus/public_cases.json
       - tests/test_native_acceptance.py
       - tests/test_native_regression.py
@@ -1292,11 +1541,14 @@ infrastructure:
     status: partial
     gaps:
       - 38 个空字段项已按提供者结构与 R17 手册复核分类：23 无数据卡、1 自由文本已确认；10 项手册有字段而 keyword_docs 未返回布局（Claude 提供者范围），4 项手册无独立章节待定
-      - 3171 个标识均已入索引（66900 字段 + 38 关键字级文档）；新头上的 API 类只用合成私有夹具验证管线，真实私有 Scripting API/用户指南复验待用户提供本机来源；不替代 A10 留出集评测
-      - 查询与 API 索引复用驼峰/下划线/复数缩写边界，完整标识符 OR 全部拆词；旧 schema-v2 索引只读兼容，full/compact MCP 的独立 diagnostics 在零命中时仍返回格式与重建提示；真实 API/指南来源与 A10 新独立留出证据仍缺
+      - 3171 个标识均已入索引（66900 字段 + 38 关键字级文档）；已实测私有外置导入 Rev.11 脚本参考与七页 v271 HTML 指南，默认隐藏。其他版式和完整指南待验证
+      - 查询与 API 索引复用驼峰/下划线/复数缩写边界，完整标识符 OR 全部拆词；旧 schema-v2 索引只读兼容，full/compact MCP 的独立 diagnostics 在零命中时仍返回格式与重建提示；A10 新独立留出评测仍缺
     verification_level: L1
     evidence:
       - src/ls_prepost_mcp/knowledge_index.py
+      - tools/prepare_lspp_references.py
+      - tests/test_prepare_lspp_references.py
+      - docs/decisions/evidence/i05-official-references/report.md
       - src/ls_prepost_mcp/keyword_documentation.py
       - src/ls_prepost_mcp/data/keyword_fieldless_review.json
       - tools/build_knowledge_index.py
@@ -1347,14 +1599,17 @@ infrastructure:
     status: done
     verification_level: L1
     notes:
+      - Q02 注册 render_fringe 后，默认和 full 各 164 个工具，compact 仍为 3 个入口。按名称和操作 ID 逐项检查，render_gui_field 与 render_snapshot 保留原调用方式
       - 兼容期限原已由7bd43ba修好；本轮补full工具_meta/描述与compact单项describe的迁移信息，默认163/compact3和签名路由保持；目标注册不承诺等价调用或native支持，不改变既有done/L1
     evidence:
+      - docs/decisions/evidence/a10-engineering-workflows/report.md
       - src/ls_prepost_mcp/operation_registry.py
       - src/ls_prepost_mcp/data/operations.json
       - tests/test_operation_registry.py
       - tests/test_migration_discovery_metadata.py
       - tests/test_migration_discovery_evidence.py
       - docs/decisions/evidence/i08-client-migration/report.md
+      - docs/decisions/evidence/i08-render-fringe/report.md
       - pyproject.toml
     acceptance:
       - 全部现有工具逐一映射到 T1 工具 / 配方 / 别名 / 废弃
@@ -1376,18 +1631,32 @@ infrastructure:
       - tests/test_l3_post_contract.py
       - tests/test_l3_post_runtime.py
       - tests/test_l3_post_evidence.py
+      - tools/l3/auto_checks.py
+      - tests/test_l3_auto.py
+      - tests/test_l3_auto_evidence.py
+      - docs/decisions/evidence/i09-automation/report.md
+      - docs/decisions/evidence/i09-automation-refresh/report.md
+      - tests/l3/scenarios/auto/auto01_macro_preparation.yaml
+      - tests/l3/scenarios/auto/auto02_parameterize_recording.yaml
+      - tests/l3/scenarios/auto/auto03_impulse_gates.yaml
+      - tests/l3/scenarios/auto/auto04_tensile_sweep.yaml
       - docs/decisions/evidence/i09-current.json
       - docs/decisions/evidence/i09-postprocessing/report.md
       - docs/decisions/evidence/i09-spc-native-refresh/report.md
       - docs/decisions/evidence/i09-rbdout-refresh/report.md
       - docs/decisions/evidence/i09-nodout-rotation-refresh/report.md
       - docs/decisions/evidence/i09-pr151-recovery-refresh/report.md
+      - docs/decisions/evidence/i09-include-compatibility-refresh/report.md
+      - docs/decisions/evidence/i09-force-history-refresh/report.md
+      - docs/decisions/evidence/i09-macro-picks-refresh/report.md
+      - docs/decisions/evidence/i09-workflow-plans-refresh/report.md
+      - docs/decisions/evidence/i09-nodal-averaging-refresh/report.md
     notes:
       - "actual clean70aa恢复策略来源变更后，八真实单MCP参考题/8UUID/18产物按同源733快照重放；206Python+8YAML+10fixture前后相同，无自主AI/原生请求，不替代完整20题双Agent验收"
       - "actual clean26dc的206Python+8YAML+10fixture共224项前后相同，八真实单MCP参考解/8UUID/18产物通过；旧de184等记录原值保留。此为主机参考解兼容复验，不是完整20题双Agent验收"
       - "CSV路由与main纯merge后，actual clean de184的206Python+8YAML+10fixture共224项前后相同；八真实单MCP参考解/8UUID/18产物通过，无Native或自主AI。旧575/44bf/7733保原值，非完整20题双Agent验收"
     gaps:
-      - 既有前处理8题参考解与错误控制保留；新增后处理8题离线L1定义、真实单MCP参考解和完整产物判分，初始actual575干净源码8/8；具名原生源码变更并merge main后actual44bf再真实重放8/8，旧575记录保留；运行错误和失败必需检查不能被raw成功掩盖。自动化4题仍未出；完整20题Claude与Codex双Agent真实运行仍未做，不以oracle替代
+      - 既有前处理8题参考解与错误控制保留；新增后处理8题离线L1定义、真实单MCP参考解和完整产物判分，初始actual575干净源码8/8；具名原生源码变更并merge main后actual44bf再真实重放8/8，旧575记录保留；运行错误和失败必需检查不能被raw成功掩盖。自动化4题已定义，分别核查宏准备、录制参数化、冲量门禁和拉伸扫参，覆盖 full 和 compact 的主机参考解。仍需 Claude 与 Codex 各自实际运行完整20题，参考解不计入双 Agent 验收
       - Codex 前处理 8/8（2026-10-06，框架 11f5da0，每题一次）；Claude 的同组运行未做（本机独立 claude CLI 未登录）
       - 运行中暴露的工具问题：编辑 op 缺字段示例导致反复试错（平均 12.75 次调用），旧别名和 GUI 工具被误用，search_docs 未配知识库即失败
     acceptance:

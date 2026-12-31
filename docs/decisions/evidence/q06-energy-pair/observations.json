@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "task": "Q06",
+  "scope": "Public ASCII GLSTAT and MATSUM reconciliation using existing extract_database operations.",
+  "source_sha256_lf": {
+    "examples/workflows/energy_reconciliation.py": "a52620243c055078ebe311d6b19337b23fe01f4f0e191cc9896c44944a551a57",
+    "tests/test_energy_reconciliation.py": "526aed0738000328b805394d3383e4cab11eb166cafd50bfe1636aea7c6ad49e"
+  },
+  "upstream": {
+    "repository": "https://github.com/LLK-LL/K-agent",
+    "revision": "ef4235c60f0e09619b3005346e5c6a0ec13653f4",
+    "tree": "https://github.com/LLK-LL/K-agent/tree/ef4235c60f0e09619b3005346e5c6a0ec13653f4/skills/lsdyna-kfile/template_build",
+    "license": "MIT",
+    "license_url": "https://github.com/LLK-LL/K-agent/blob/ef4235c60f0e09619b3005346e5c6a0ec13653f4/LICENSE"
+  },
+  "backend": "ls-dyna-ascii",
+  "native_executed": false,
+  "solver_executed": false,
+  "units": "as_stored",
+  "time_units": "as_stored",
+  "method": {
+    "reference_arithmetic": "exact fractions from printed tokens",
+    "interval": "closed half last printed unit at nonzero values, zero exact",
+    "pairing": "all-pairs intersection with only matching positions intersecting",
+    "summation": "all literal mat.# records in each time block",
+    "row_numbers": "one-based within component",
+    "largest_excess": "max(abs(global minus sum) minus rounding bound) over flagged rows, null if none"
+  },
+  "verified": {
+    "original_git_blobs": 6,
+    "staged_sources_and_job_inputs_match": true,
+    "all_exported_values_and_ids_match": true,
+    "all_comparisons_and_field_summaries_match": true,
+    "distinct_jobs_from_first_run": true,
+    "exports_byte_identical_to_first_run": 18,
+    "energy_csv_byte_identical_to_first_run": 3
+  },
+  "limits": [
+    "The short block output repeats the first three checked energy and time records of the full block run.",
+    "The profiles are taken from workflow summaries, not inferred from individual job receipts.",
+    "A matching title and solver header cannot establish an identical solver run.",
+    "The comparison checks printed precision, not physical energy conservation. No model-material mapping or unit conversion.",
+    "These are existing ASCII solver outputs. No binary database, LS-PrePost version or solver execution is certified."
+  ],
+  "totals": {
+    "input_pairs": 3,
+    "distinct_engineering_scenarios": 2,
+    "extract_database_jobs": 18,
+    "exported_rows": 3645,
+    "comparison_rows": 1215,
+    "paired_times": 405,
+    "printed_time_centers_differ": 362,
+    "outside": 138
+  },
+  "synthetic_arithmetic": {
+    "comparison_decimal_precision": 240,
+    "earlier_28_digit_false_acceptance_reproduced": true,
+    "exact_rational_results_verified": true,
+    "synthetic_checks": [
+      {
+        "global_token": "1.23454E+50",
+        "part_tokens": [
+          "1.2345E+50",
+          "4.7500E+45",
+          "4.7501E+45",
+          "1.0000E+00"
+        ],
+        "ambient_decimal_precision": [
+          10,
+          28,
+          240
+        ],
+        "excess": "0.99995",
+        "within_printed_precision": false
+      },
+      {
+        "global_token": "1.000000000000E-99",
+        "part_tokens": [
+          "9.999999999999E+99",
+          "1.000000000000E-99",
+          "-9.999999999999E+99"
+        ],
+        "ambient_decimal_precision": [
+          10,
+          28,
+          240
+        ],
+        "excess": "0",
+        "within_printed_precision": true
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "cold_start",
+      "profile": "full",
+      "inputs": {
+        "glstat": {
+          "url": "https://github.com/LLK-LL/K-agent/blob/ef4235c60f0e09619b3005346e5c6a0ec13653f4/skills/lsdyna-kfile/template_build/cold_start/glstat",
+          "sha256": "8a71a366cc6273c216bed57c460d09b4dcf286b17355643cb0a5e04e5b2fe3cb",
+          "git_blob": "7026405afff2041b28e2b1e190e58b42f708a140",
+          "bytes": 224060
+        },
+        "matsum": {
+          "url": "https://github.com/LLK-LL/K-agent/blob/ef4235c60f0e09619b3005346e5c6a0ec13653f4/skills/lsdyna-kfile/template_build/cold_start/matsum",
+          "sha256": "269c81737e9e487d4f1a834570eb60841cbde9ef476c892c3d1b731f4686e173",
+          "git_blob": "446ed6e03a45c64b4f76950af0d915423d9d7a92",
+          "bytes": 150520
+        }
+      },
+      "mat_numbers": [
+        1,
+        2
+      ],
+      "time_grid": {
+        "samples": 201,
+        "printed_centers_differ": 178,
+        "max_abs_time_difference": "0.00000005",
+        "unique_interval_pairing": true
+      },
+      "exported_rows": 1809,
+      "comparison_rows": 603,
+      "energy_csv_sha256": "4664792e4f2990575b22e89552ef748954b8bf11f49c8d879be2242460c3a377",
+      "fields": {
+        "kinetic_energy": {
+          "samples": 201,
+          "outside": 0,
+          "first_outside": null,
+          "largest_excess": null,
+          "largest_excess_row": null,
+          "max_abs_difference": "0.005084212",
+          "peak_row": 115
+        },
+        "internal_energy": {
+          "samples": 201,
+          "outside": 1,
+          "first_outside": 1,
+          "largest_excess": "1.999995E-20",
+          "largest_excess_row": 1,
+          "max_abs_difference": "5E-9",
+          "peak_row": 55
+        },
+        "hourglass_energy": {
+          "samples": 201,
+          "outside": 0,
+          "first_outside": null,
+          "largest_excess": null,
+          "largest_excess_row": null,
+          "max_abs_difference": "0.00000",
+          "peak_row": 1
+        }
+      }
+    },
+    {
+      "name": "drop_e2e_full",
+      "profile": "compact",
+      "inputs": {
+        "glstat": {
+          "url": "https://github.com/LLK-LL/K-agent/blob/ef4235c60f0e09619b3005346e5c6a0ec13653f4/skills/lsdyna-kfile/template_build/drop_e2e_full/glstat",
+          "sha256": "baf344984bf141ed13d54aaa73f06b48770cec71021bdf6315c50d7f3d14fcb4",
+          "git_blob": "a5842ff5441368359ac5ca2eae23d2978b13e249",
+          "bytes": 224060
+        },
+        "matsum": {
+          "url": "https://github.com/LLK-LL/K-agent/blob/ef4235c60f0e09619b3005346e5c6a0ec13653f4/skills/lsdyna-kfile/template_build/drop_e2e_full/matsum",
+          "sha256": "b30d4d7ec9704d5e28bae5716b11084a8e348a037da1a650cabe3ebe9583a323",
+          "git_blob": "3f6246bb3f2b635026cc68923f95b3bc00b4ed93",
+          "bytes": 150520
+        }
+      },
+      "mat_numbers": [
+        1,
+        2
+      ],
+      "time_grid": {
+        "samples": 201,
+        "printed_centers_differ": 182,
+        "max_abs_time_difference": "0.00000005",
+        "unique_interval_pairing": true
+      },
+      "exported_rows": 1809,
+      "comparison_rows": 603,
+      "energy_csv_sha256": "16dead32d550746e916bed91e761c6abdf4d8bf45fb6feb685de1e2dc7b4f9a6",
+      "fields": {
+        "kinetic_energy": {
+          "samples": 201,
+          "outside": 134,
+          "first_outside": 68,
+          "largest_excess": "7.570",
+          "largest_excess_row": 68,
+          "max_abs_difference": "7.63",
+          "peak_row": 68
+        },
+        "internal_energy": {
+          "samples": 201,
+          "outside": 2,
+          "first_outside": 1,
+          "largest_excess": "5E-11",
+          "largest_excess_row": 67,
+          "max_abs_difference": "0.0500",
+          "peak_row": 109
+        },
+        "hourglass_energy": {
+          "samples": 201,
+          "outside": 0,
+          "first_outside": null,
+          "largest_excess": null,
+          "largest_excess_row": null,
+          "max_abs_difference": "0.00000",
+          "peak_row": 1
+        }
+      }
+    },
+    {
+      "name": "drop_e2e",
+      "profile": "compact",
+      "inputs": {
+        "glstat": {
+          "url": "https://github.com/LLK-LL/K-agent/blob/ef4235c60f0e09619b3005346e5c6a0ec13653f4/skills/lsdyna-kfile/template_build/drop_e2e/glstat",
+          "sha256": "49a36890d39056c3f62a59a5a09f3d0d1728055b6f8d2b2dbca0a9b3c9972d3d",
+          "git_blob": "a0c30bf6956ccf2d4fac0484f65391489d5a0993",
+          "bytes": 3488
+        },
+        "matsum": {
+          "url": "https://github.com/LLK-LL/K-agent/blob/ef4235c60f0e09619b3005346e5c6a0ec13653f4/skills/lsdyna-kfile/template_build/drop_e2e/matsum",
+          "sha256": "088210708abf4a5e33d8a836044d7e9ac8455e628b57242bea10db692436152e",
+          "git_blob": "79fae62a28811fc9190e0ac73231c565d8be3bfc",
+          "bytes": 2614
+        }
+      },
+      "mat_numbers": [
+        1,
+        2
+      ],
+      "time_grid": {
+        "samples": 3,
+        "printed_centers_differ": 2,
+        "max_abs_time_difference": "0.0000000004",
+        "unique_interval_pairing": true
+      },
+      "exported_rows": 27,
+      "comparison_rows": 9,
+      "energy_csv_sha256": "cdedb9aa5299161c006ab2be741de5b2561a712f8357c3813ab9d5d0336f2946",
+      "fields": {
+        "kinetic_energy": {
+          "samples": 3,
+          "outside": 0,
+          "first_outside": null,
+          "largest_excess": null,
+          "largest_excess_row": null,
+          "max_abs_difference": "0.03999905762",
+          "peak_row": 2
+        },
+        "internal_energy": {
+          "samples": 3,
+          "outside": 1,
+          "first_outside": 1,
+          "largest_excess": "1.999995E-20",
+          "largest_excess_row": 1,
+          "max_abs_difference": "4E-13",
+          "peak_row": 2
+        },
+        "hourglass_energy": {
+          "samples": 3,
+          "outside": 0,
+          "first_outside": null,
+          "largest_excess": null,
+          "largest_excess_row": null,
+          "max_abs_difference": "0.00000",
+          "peak_row": 1
+        }
+      }
+    }
+  ]
+}

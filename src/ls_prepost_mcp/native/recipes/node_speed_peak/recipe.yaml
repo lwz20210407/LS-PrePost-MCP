@@ -1,0 +1,46 @@
+schema_version: 1
+id: node_speed_peak
+name: 节点速度峰值与时刻 / Peak nodal speed
+task_id: A08
+channel: scl
+template: template.scl
+description: 在闭合状态区间内用已存速度三分量求最大速度模及最早达到的状态与时间，保留有向分量。使用原模型长度每时间单位。要求存在速度数据。LS-PrePost 对缺失速度场可能返回全零。为避免误报，若整个区间的所有节点均无非零速度，拒绝导出。 使用 d3plot 原始存储节点，状态从 1 起算，要求末态晚于起始态，未进行删除筛选。
+parameters:
+  type: object
+  additionalProperties: false
+  properties:
+    node_id: {type: integer, minimum: 1, maximum: 2000000000}
+    start_state: {type: integer, minimum: 1, maximum: 1000000}
+    end_state: {type: integer, minimum: 1, maximum: 1000000}
+  required: [node_id, start_state, end_state]
+outputs:
+  - {name: node_speed_peak.csv, kind: csv}
+versions_verified: [4.10.0.1, 4.11.0.1, 4.12.0.1, 4.13.0.1]
+l2_case: tests/test_motion_recipes.py::test_motion_native[node_speed_peak]
+execution_modes:
+  c_nographics:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+      4.14.0.1: verified
+    evidence_by_version:
+      4.14.0.1: docs/decisions/evidence/a08-414/report.md
+    evidence: docs/decisions/evidence/a08-motion/report.md
+  runc:
+    status: unverified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+      4.14.0.1: failed
+    evidence_by_version:
+      4.14.0.1: docs/decisions/evidence/a08-414/report.md
+    evidence: docs/decisions/evidence/a08-motion/report.md
+requires_model: true
+contexts: [batch]
+tags: [峰值速度, 最大速度, 速度峰值, peak speed]
+input_kind: d3plot

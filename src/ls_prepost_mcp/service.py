@@ -96,6 +96,11 @@ class Service(EnergyTools, FieldMetricsTools, RecipeTools, ScriptTools, PostTool
         if source and file_type == "keyword":
             with self._guard():
                 keyword_report = self.settings.native_keyword_report(source)
+            if "transform_repeats" in keyword_report and (
+                action not in ("inspect_model", "list_nodes", "list_parts", "connectivity")
+                or export or graphics or parameters.get("element_type") == "beam"
+            ):
+                raise ValueError("INCLUDE_TRANSFORM is limited to read-only batch inspection and save_model")
             include_bearing = bool(keyword_report["references"]) or any(
                 p["kind"] == "empty_include" for p in keyword_report["problems"])
             if export and include_bearing:
@@ -172,6 +177,13 @@ class Service(EnergyTools, FieldMetricsTools, RecipeTools, ScriptTools, PostTool
         try:
             execution = run_batch(exe, cfile, directory, timeout=self.settings.timeout, graphics=graphics, operation=manifest["action"])
             record_batch_result(execution, manifest, directory)
+            if keyword_report and "transform_repeats" in keyword_report:
+                from .native_transform import verify_transform_log
+
+                unresolved = verify_transform_log(decode((directory / "lspost.msg").read_bytes()))
+                if unresolved:
+                    manifest["unresolved_ale_references"] = unresolved
+                    manifest["warnings"].extend(unresolved)
             reply_path = directory / "response.json"
             if action == "scl_probe":
                 count = int((directory / "scl_nodes.txt").read_text().strip())
@@ -186,8 +198,12 @@ class Service(EnergyTools, FieldMetricsTools, RecipeTools, ScriptTools, PostTool
                 raise RuntimeError("Embedded response belongs to a different job")
             if not response.get("ok"):
                 manifest["bridge_error"] = response.get("error")
-                raise RuntimeError(response.get("error", {}).get("message", "Embedded action failed"))
-            manifest["data"] = response["data"]
+                # An empty raw reopen provides a partial observation. Validate its
+                # origin and handle its auxiliary file before propagating the failure.
+                partial = response.get("data")
+                if not (raw_keyword_tree and isinstance(partial, dict) and partial.get("counts") == {"nodes": 0}
+                        and type(partial["counts"]["nodes"]) is int):
+                    raise RuntimeError(response.get("error", {}).get("message", "Embedded action failed"))
             if raw_keyword_tree:
                 opened = response["data"].get("input_open") or {}
                 def same_path(a, b):
@@ -205,6 +221,9 @@ class Service(EnergyTools, FieldMetricsTools, RecipeTools, ScriptTools, PostTool
                     native_database.rename(side_effects / "lspost.db")
                     manifest["native_open_auxiliary"] = {"name": "lspost.db", "sha256": auxiliary["sha256"],
                         "size": auxiliary["size"], "relocated_to": "native-open-side-effects/lspost.db"}
+            manifest["data"] = response["data"]
+            if not response.get("ok"):
+                raise RuntimeError(response.get("error", {}).get("message", "Embedded action failed"))
             if source and action == "inspect_model" and not response["data"].get("counts", {}).get("nodes"):
                 raise RuntimeError("Input did not produce a nonempty model")
             for name, kind in artifacts:
@@ -217,6 +236,24 @@ class Service(EnergyTools, FieldMetricsTools, RecipeTools, ScriptTools, PostTool
             if keyword_snapshot is not None:
                 with self._guard():
                     keyword_snapshot.verify(self.settings)
+            if source and action == "export_keyword":
+                # Compare this job's staged bytes and actual export, never reparse a mutable source path.
+                # Export success records native execution; order proof has a separate status.
+                try:
+                    from .export_order import compare, warning
+
+                    artifact, = manifest["artifacts"]
+                    assessment = compare(directory / "input_data", directory / "model.k",
+                                         manifest["input"]["sha256"], artifact["sha256"])
+                    notice = warning(assessment)
+                except Exception:
+                    # A diagnostic failure must neither certify member order nor invalidate the raw artifact.
+                    assessment = dict(status="unverified", reason="set order comparison failed")
+                    notice = "Exported set member order unverified: comparison failed"
+                if assessment["status"] != "absent":
+                    manifest["set_order"] = assessment
+                if notice:
+                    manifest["warnings"].append(notice)
             manifest["status"] = "succeeded"
         except Exception as exc:
             message = str(exc)

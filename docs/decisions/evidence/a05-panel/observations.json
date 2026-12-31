@@ -1,0 +1,329 @@
+{
+  "source_commit": "07e1cc39759244079ce434c89bea0019f9c13cb5",
+  "version": "4.13.0.1",
+  "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+  "macro_lf_sha256": "0ceff8c67fedd83690945005848768bad095d1b5c67673b76614982104171a32",
+  "model_lf_sha256": "bb9a077c809e52c1025a7c2c8ff2d34d121c4e8efe053506eda95beff04cb91d",
+  "runs": {
+    "absolute_probe": {
+      "model_sha256": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+      "native_log_sha256": "e53bb0978327e02092d7c146d2bdd7c5881ac13af3cf5cc1ac14cfc5b18d1f61",
+      "request_sha256": "34f6e63284c75db1346bf75dc388420b14001fc3473842f610f38df5893aed0c",
+      "measurements": [
+        {
+          "dx": 1.0,
+          "dy": 1.0,
+          "dz": 0.0,
+          "distance": 1.41421
+        }
+      ],
+      "echo": [
+        "measure dist N11 N37",
+        "Nid#      11, xyz=-1,0,2",
+        "Nid#      37, xyz=0,1,2",
+        "dx=1 dy=1 dz=0 dist=1.41421"
+      ],
+      "nonce": "5685147d7ff342a78b60efdec364ddb8",
+      "parameters": {
+        "start_id": 11,
+        "end_id": 37
+      },
+      "exported": false,
+      "receipt_sha256": "47cfa2f39604e0a6c22a6d0784f8a541ff8caa3d201415f1b2d6ef434c9ec128",
+      "source_sha256": "afef86050230145f4a4207228964a8412a395a6f28185b2f40d6b1e8c72607ef",
+      "macro_sha256": "9f3e206b52bd62ea81253c6ece57b8047d400fc29ea1e2339536ec11b719dc9e",
+      "selected": "M0Export",
+      "exec_control": 10615,
+      "error": "Output file templsppfile_<absolute destination> not open"
+    },
+    "relative_probe": {
+      "model_sha256": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+      "native_log_sha256": "f2ce54bef209450552157a082016a8d2125abacfef9912d3f8ed8c50e8510633",
+      "request_sha256": "787e842c1cf1572a18d8017172d1177b178985d3ef112734c20bf110e390b343",
+      "measurements": [
+        {
+          "dx": 1.0,
+          "dy": 1.0,
+          "dz": 0.0,
+          "distance": 1.41421
+        }
+      ],
+      "echo": [
+        "measure dist N11 N37",
+        "Nid#      11, xyz=-1,0,2",
+        "Nid#      37, xyz=0,1,2",
+        "dx=1 dy=1 dz=0 dist=1.41421"
+      ],
+      "nonce": "ce94a404a8324fdc83459e1ace8a74de",
+      "parameters": {
+        "start_id": 11,
+        "end_id": 37
+      },
+      "exported": true,
+      "receipt_sha256": "38542dc85fad9e652ba818caaf86a0a87c92f7724923072358d2738232a81014",
+      "source_sha256": "94cb79168cbd78f541077e93a3aae39161ab4793154a9d5831b210635d102faa",
+      "macro_sha256": "29e5c161bc5bf7669ab50869f46fd23293b01b1ddb7867d16e03cf6ca8f1acdd",
+      "selected": "M0Export",
+      "exec_control": 10615,
+      "output": "selected.k",
+      "output_sha256": "9af2e5d44dc0dd860a054685404f64fdabc5682427f7bfd1005a0accc2912ae0",
+      "body_sha256": "0935c793718bc4b587ca98e10c2118e3f64ed3422828961f4b6df4efcb18596d",
+      "mesh": {
+        "nodes": {
+          "11": [
+            -1.0,
+            0.0,
+            2.0
+          ],
+          "23": [
+            0.0,
+            0.0,
+            2.0
+          ],
+          "37": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "41": [
+            -1.0,
+            1.0,
+            2.0
+          ],
+          "53": [
+            1.0,
+            0.0,
+            2.0
+          ],
+          "67": [
+            1.0,
+            1.0,
+            2.0
+          ]
+        },
+        "shells": {
+          "105": [
+            7,
+            11,
+            23,
+            37,
+            41
+          ],
+          "207": [
+            9,
+            23,
+            53,
+            67,
+            37
+          ]
+        }
+      }
+    },
+    "default": {
+      "model_sha256": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+      "native_log_sha256": "08b77a1e1642343dee9c6a67a4469339adc055c80adbb00577a0698ed8c5652d",
+      "request_sha256": "4cee0eccfea8c72db0b15c50946cd4b84dc987e79e9d6080c02cd8bd044aa566",
+      "measurements": [
+        {
+          "dx": 1.0,
+          "dy": 1.0,
+          "dz": 0.0,
+          "distance": 1.41421
+        }
+      ],
+      "echo": [
+        "measure dist N11 N37",
+        "Nid#      11, xyz=-1,0,2",
+        "Nid#      37, xyz=0,1,2",
+        "dx=1 dy=1 dz=0 dist=1.41421"
+      ],
+      "nonce": "2f81a87221014c5dbf1887fc060962eb",
+      "parameters": {
+        "start_id": 11,
+        "end_id": 37
+      },
+      "exported": true,
+      "trigger": {
+        "labels": [
+          "AUnused",
+          "Inspect"
+        ],
+        "selected": "Inspect",
+        "index": 1,
+        "menu_dispatch": "sent",
+        "exec_dispatch": "sent",
+        "pid": 26256,
+        "list_control": 10609,
+        "exec_control": 10615
+      },
+      "prepared_sha256": {
+        "panel.mac": "82591f205f47c2d8bc38ef8b9187e20f57763020a5b3fb7896aff93ef9bd61be",
+        "start.cfile": "3d58007e8c5bf954fef78c2590e15011e67d8dacf1e0665cdde779e70eeeafd2",
+        "ready.scl": "332e1c0fff8816b6e417795a0512d12c5a761e34026411bbf84805e5c82aeded",
+        "receipt.scl": "6f6b9302e1776669da0a1727de3e04b734ca07d2bc2c320b8977bb4050c23d5c"
+      },
+      "source_sha256": "b1bcb4250f8a8b3469dccb5628ac48bbca7682f9c87a37abf50cdbd4affc6e7a",
+      "receipts": {
+        "ready": "9d4805e7e6238a4426783bdc916d0ac093a09f540387c567525220f8773c02fb",
+        "receipt": "6eb6971b1f242852348fb26f6b80a44a820d57328d69f53e286ef1c2e1988f81"
+      },
+      "verified_sha256": "4182d9b684045d85552d7fe270395c3a626d169d919badc33ca33d047fdb2936",
+      "output": "selected.k",
+      "output_sha256": "b7a2ffcc8e9fcc7c72170ae23040445c8bf6233676c5cf81f4ad0be3d4916446",
+      "body_sha256": "0935c793718bc4b587ca98e10c2118e3f64ed3422828961f4b6df4efcb18596d",
+      "mesh": {
+        "nodes": {
+          "11": [
+            -1.0,
+            0.0,
+            2.0
+          ],
+          "23": [
+            0.0,
+            0.0,
+            2.0
+          ],
+          "37": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "41": [
+            -1.0,
+            1.0,
+            2.0
+          ],
+          "53": [
+            1.0,
+            0.0,
+            2.0
+          ],
+          "67": [
+            1.0,
+            1.0,
+            2.0
+          ]
+        },
+        "shells": {
+          "105": [
+            7,
+            11,
+            23,
+            37,
+            41
+          ],
+          "207": [
+            9,
+            23,
+            53,
+            67,
+            37
+          ]
+        }
+      }
+    },
+    "override": {
+      "model_sha256": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+      "native_log_sha256": "1ee846d82e57c43a4578fa1847b466a21a6ad9437f31b4c77eaef617ebd404e2",
+      "request_sha256": "4e69ae33a101ff1bee5049946466555ce35fe310c9e58ec37a02b73763c00434",
+      "measurements": [
+        {
+          "dx": -2.0,
+          "dy": 1.0,
+          "dz": 0.0,
+          "distance": 2.23607
+        }
+      ],
+      "echo": [
+        "measure dist N53 N41",
+        "Nid#      53, xyz=1,0,2",
+        "Nid#      41, xyz=-1,1,2",
+        "dx=-2 dy=1 dz=0 dist=2.23607"
+      ],
+      "nonce": "b3106f8e4d81439cba46fa08c77d0aa7",
+      "parameters": {
+        "start_id": 53,
+        "end_id": 41
+      },
+      "exported": true,
+      "trigger": {
+        "labels": [
+          "AUnused",
+          "Inspect"
+        ],
+        "selected": "Inspect",
+        "index": 1,
+        "menu_dispatch": "sent",
+        "exec_dispatch": "sent",
+        "pid": 32612,
+        "list_control": 10609,
+        "exec_control": 10615
+      },
+      "prepared_sha256": {
+        "panel.mac": "4c211c6b5857323416cfceaa685bf02318d85e186aca79c8cc552b8bc5aa4a0f",
+        "start.cfile": "b9505e6e2f43428dc351162c27ce341d96dc72435e9a08b2e25748dd445cdaf5",
+        "ready.scl": "b73c0d7edaa1162f0aa52383521d1626e7febc9f0ac95752f77ae9ea27027061",
+        "receipt.scl": "398fadac77356e22e78592fd4dc708e17b8d828ce88bf2c3d9ed2863e9f317ba"
+      },
+      "source_sha256": "b1bcb4250f8a8b3469dccb5628ac48bbca7682f9c87a37abf50cdbd4affc6e7a",
+      "receipts": {
+        "ready": "261903207dbea225aaa773168a15020b6cd5453e129c5bcaa1f738fbb4b014d2",
+        "receipt": "5906a6f8de049e718238239dfba5a71a91d0451bee5b786fa756477b33e3aa25"
+      },
+      "verified_sha256": "d6365744d7636ad662768e66aea24f75d6b2447eddee64a7121804b12ffac673",
+      "output": "diagonal.k",
+      "output_sha256": "d475cee17364180af86bb6302af57d687ab3ebef31e6019cf72aa90188f03f83",
+      "body_sha256": "0935c793718bc4b587ca98e10c2118e3f64ed3422828961f4b6df4efcb18596d",
+      "mesh": {
+        "nodes": {
+          "11": [
+            -1.0,
+            0.0,
+            2.0
+          ],
+          "23": [
+            0.0,
+            0.0,
+            2.0
+          ],
+          "37": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "41": [
+            -1.0,
+            1.0,
+            2.0
+          ],
+          "53": [
+            1.0,
+            0.0,
+            2.0
+          ],
+          "67": [
+            1.0,
+            1.0,
+            2.0
+          ]
+        },
+        "shells": {
+          "105": [
+            7,
+            11,
+            23,
+            37,
+            41
+          ],
+          "207": [
+            9,
+            23,
+            53,
+            67,
+            37
+          ]
+        }
+      }
+    }
+  }
+}

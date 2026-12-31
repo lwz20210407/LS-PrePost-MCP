@@ -1,0 +1,1062 @@
+{
+  "kind": "Isolated process observations on self-generated fixtures",
+  "execution": "c -nographics",
+  "original_source": "observations.json",
+  "source_record_sha256": "d6713e00d5cfcccbb2e43c66659d5ef9f20781fe72f2c04bd5c2053e649c8ab6",
+  "native_macro_exec_verified": false,
+  "registration_verified": false,
+  "solver_run": false,
+  "changed_source_lines": {
+    "assignment": [],
+    "view": [
+      3
+    ],
+    "postnodeid": [
+      6,
+      9,
+      12,
+      17,
+      20,
+      23,
+      28,
+      31,
+      34,
+      39,
+      42,
+      45,
+      50,
+      53,
+      56,
+      61,
+      64,
+      67,
+      72,
+      75,
+      78
+    ]
+  },
+  "reference": {
+    "targets": [
+      8152925,
+      8252925,
+      8885602,
+      8925066,
+      8990011,
+      8990051,
+      43700101
+    ],
+    "history": [
+      8925066,
+      971,
+      43700101,
+      8152925,
+      8990011,
+      8252925,
+      8990051,
+      8885602
+    ],
+    "sorted": [
+      971,
+      8152925,
+      8252925,
+      8885602,
+      8925066,
+      8990011,
+      8990051,
+      43700101
+    ],
+    "time": [
+      0,
+      0.125,
+      0.5,
+      1.25
+    ],
+    "multipliers": [
+      0,
+      1,
+      3,
+      7
+    ]
+  },
+  "process_status": "unverified",
+  "unique_nonces": 43,
+  "nonoverlapping_jobs": 43,
+  "auditor_sha256": "cad2c740b5cbf2e41585cb5ad1604af1ecba5415ccdca1d5a43bf1380366683c",
+  "records": [
+    {
+      "group": "probe",
+      "version_fields": {
+        "version": "4.10",
+        "fixed_file_version": "4.9.0.1",
+        "product_version": "4.10.0.1",
+        "resource_conflict": true,
+        "resource_string_conflict": false
+      },
+      "file_version": "4.10.0.1",
+      "exe_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "config_template_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "driver_sha256": "b1f98f628c0e543442c5aa3b36e9c5583ca130f54d9e53ec62a7b1af64d0b473",
+      "fixtures_sha256": {
+        "keyword": "246860cdf3162245f1b5e09b41aecdfbfdb6479ab208e74a0e2956b562b036ed"
+      },
+      "staged_sha256": {
+        "assignment": "d45518783cd7fd2bcddcf0b1dc41b4034de3c43106c9c7f49b8db6232e77db8c",
+        "view": "05deee207e05870d73d4656578ab9709a78ecf475e26f9cba3abcfcec91f7292"
+      },
+      "compiled_sha256": {
+        "assignment": "984780d1b4101243bff3fb24fcdc8558983bac6203b975ece6defa51bc7f16ca",
+        "view": "76fa8a6eb7d410c28947097f364e4bd080b6d89b0fba2a116fdf3794073592ee"
+      },
+      "cases": [
+        {
+          "job_id": "baseline",
+          "pid": 33964,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "023c40270d4e4bd55f06e09d4229f5346a7a5e139978dde9b707d711790d0ceb",
+          "active": [
+            1,
+            5,
+            10
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "7f7ec7f14ee3d3afe2558683f14b98ad4af5eb33ae23628187890061cc5bf4c6"
+        },
+        {
+          "job_id": "load-assignment",
+          "pid": 13656,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "c7175e71c9f02d88c450d4f0777299cd5fb4710cb07e06ec916440cbfe83f095",
+          "active": [
+            1,
+            5,
+            10
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "9b132a6a6d61d5e4b215681cd169bee0ae553745253ffad57ea1ba2eea735120"
+        },
+        {
+          "job_id": "load-view",
+          "pid": 6276,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "ab68580aa69fdc77064386f5ffd6e9e876b4d14f2c5989ff7b5322e8256b189c",
+          "active": [
+            1,
+            5,
+            10
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "9f485ab70feef4c3949e4bd69fd67fe9c4c65c81ff16b6311754527aa28e541e"
+        },
+        {
+          "job_id": "replay-assignment",
+          "pid": 29920,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "e76fd4b3b3789eac61ec290cb05f45845a5e9f9795c967f412c2d79a6feb62dc",
+          "active": [
+            1
+          ],
+          "part_mid": [
+            10,
+            5,
+            5
+          ],
+          "keyword_sha256": "11df785b08ea0e9f1f6bb0baf5b252fe560f8a8a393a6114e56727f5786ea8d2"
+        },
+        {
+          "job_id": "replay-view",
+          "pid": 16564,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "289d4517c9367cf86ec9490cf62308b148428f0bb76f6251e55969c9647318f7",
+          "active": [
+            5
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "4f893a2bd1a8ffe4be20bafbdde02630279502cc2552972a92e044c3ab72f5e2"
+        },
+        {
+          "job_id": "compiled-assignment",
+          "pid": 19704,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "a30c3b18d11e7d0dd6c2193dcdd2f1abfa3a2fd22800e2576b0b4d4213eb4c63",
+          "active": [
+            1
+          ],
+          "part_mid": [
+            10,
+            5,
+            5
+          ],
+          "keyword_sha256": "6fa1aff8d1561b7eb52584bbc02394bbc6f2b2bb0a60b0eaca52578c3eba87a5"
+        },
+        {
+          "job_id": "compiled-view",
+          "pid": 27968,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "ad6fc9ae2ca800400529c0484c830fbab7a2d4ab525571e23669a4761f4be9c9",
+          "active": [
+            5
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "3ffa07fc4905855fd5c8bc9b33d274744ddcece14b5bb4d32831edc43982237f"
+        }
+      ]
+    },
+    {
+      "group": "probe",
+      "version_fields": {
+        "version": "4.11",
+        "fixed_file_version": "4.9.0.1",
+        "product_version": "4.11.0.1",
+        "resource_conflict": true,
+        "resource_string_conflict": false
+      },
+      "file_version": "4.11.0.1",
+      "exe_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "config_template_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+      "driver_sha256": "b1f98f628c0e543442c5aa3b36e9c5583ca130f54d9e53ec62a7b1af64d0b473",
+      "fixtures_sha256": {
+        "keyword": "246860cdf3162245f1b5e09b41aecdfbfdb6479ab208e74a0e2956b562b036ed"
+      },
+      "staged_sha256": {
+        "assignment": "d45518783cd7fd2bcddcf0b1dc41b4034de3c43106c9c7f49b8db6232e77db8c",
+        "view": "05deee207e05870d73d4656578ab9709a78ecf475e26f9cba3abcfcec91f7292"
+      },
+      "compiled_sha256": {
+        "assignment": "984780d1b4101243bff3fb24fcdc8558983bac6203b975ece6defa51bc7f16ca",
+        "view": "76fa8a6eb7d410c28947097f364e4bd080b6d89b0fba2a116fdf3794073592ee"
+      },
+      "cases": [
+        {
+          "job_id": "baseline",
+          "pid": 33932,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "70b9194f8ef70f251ceacc68696d60d75a9f7de41cd00731d1ec6ca83420ab0c",
+          "active": [
+            1,
+            5,
+            10
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "3c9e971d8916cf765c4ce46e0bff823790042b84cefed2ff12c0fa5f7424c0f2"
+        },
+        {
+          "job_id": "load-assignment",
+          "pid": 31568,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "8d221c9acdd5f28c561ea662551b7885bade6c3b78f3c51fd5921be76e2cee8a",
+          "active": [
+            1,
+            5,
+            10
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "9748c015209dd43d2f9b8c95097b5b0b128b72ffe28e3bb6f71b63b1dc3309fa"
+        },
+        {
+          "job_id": "load-view",
+          "pid": 30652,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "cd01b21592effef122754e9b42eec29ae79c99a8b3a1828be7aa7cb6f05a6fbf",
+          "active": [
+            1,
+            5,
+            10
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "2c12c4f00d7c0efa7a610922907394c8b7c9d688cd302f0a3cf10e1ff44bb937"
+        },
+        {
+          "job_id": "replay-assignment",
+          "pid": 33072,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "a5aec735ed41acc072d1ebd338150d3442e6707a39efca5dc7e21fc74b7bde6a",
+          "active": [
+            1
+          ],
+          "part_mid": [
+            10,
+            5,
+            5
+          ],
+          "keyword_sha256": "41665f43491ea56c7017d3923da085c42b0dae6e0813ec5be0dfd1f13e5f3f5c"
+        },
+        {
+          "job_id": "replay-view",
+          "pid": 35668,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "5498dbd15a4022a6c873488656d109c84e7dd2ff0b4306c288770547a53853db",
+          "active": [
+            5
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "42ee04e020a7a15d1aee67952a3b12c645a0f33367c494db4da1bd4f4c9b956c"
+        },
+        {
+          "job_id": "compiled-assignment",
+          "pid": 35252,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "44b1b92846c78438d31d0966ad5163e83f57e067def7bfa02690d4f29c1180d3",
+          "active": [
+            1
+          ],
+          "part_mid": [
+            10,
+            5,
+            5
+          ],
+          "keyword_sha256": "cc43aaa92026123c01142d623f10139ac7d69289339e282185d687b74494d3bc"
+        },
+        {
+          "job_id": "compiled-view",
+          "pid": 35648,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "eb9a41f010c6640829b84ec753507c6a5c2f0ba54d406b2bf5e3461ba7f98ea5",
+          "active": [
+            5
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "7c6a9dd5981f3c357a7b5d671b7adedb8cf25959c3df9bdfad11f9c561f134a8"
+        }
+      ]
+    },
+    {
+      "group": "probe",
+      "version_fields": {
+        "version": "4.12",
+        "fixed_file_version": "4.12.0.1",
+        "product_version": "4.12.0.1",
+        "resource_conflict": false,
+        "resource_string_conflict": false
+      },
+      "file_version": "4.12.0.1",
+      "exe_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "config_template_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "driver_sha256": "b1f98f628c0e543442c5aa3b36e9c5583ca130f54d9e53ec62a7b1af64d0b473",
+      "fixtures_sha256": {
+        "keyword": "246860cdf3162245f1b5e09b41aecdfbfdb6479ab208e74a0e2956b562b036ed"
+      },
+      "staged_sha256": {
+        "assignment": "d45518783cd7fd2bcddcf0b1dc41b4034de3c43106c9c7f49b8db6232e77db8c",
+        "view": "05deee207e05870d73d4656578ab9709a78ecf475e26f9cba3abcfcec91f7292"
+      },
+      "compiled_sha256": {
+        "assignment": "984780d1b4101243bff3fb24fcdc8558983bac6203b975ece6defa51bc7f16ca",
+        "view": "76fa8a6eb7d410c28947097f364e4bd080b6d89b0fba2a116fdf3794073592ee"
+      },
+      "cases": [
+        {
+          "job_id": "baseline",
+          "pid": 34496,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "61c1215b6a4e4c2a63a4e9f55afb681573a3c190ae0d2480fa202d2c95ce492f",
+          "active": [
+            1,
+            5,
+            10
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "d6390ca5ff6a9cb6f383f945fa494768bc60eeb6bbd19aeeea4407de56b47b66"
+        },
+        {
+          "job_id": "load-assignment",
+          "pid": 17668,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "842c3fc4976744b12cf380d293aee339fd406b8a39281f97f4eaa296095dc206",
+          "active": [
+            1,
+            5,
+            10
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "c0efdb16002c7ed76cb4d6629235db4155236e3b913fe933f0060163d4e4c9f5"
+        },
+        {
+          "job_id": "load-view",
+          "pid": 17456,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "93cf6df66e428abfbe6b724ddb5e7e034ca41a46d4321f6c4e0f41f8a337b20e",
+          "active": [
+            1,
+            5,
+            10
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "efdf129b9b12da85360e746d1ef193219ef437f7ea63c4c9b3bf7aefa9d66a47"
+        },
+        {
+          "job_id": "replay-assignment",
+          "pid": 32992,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "a3854d7891823706ddc537be717f38d61c8b14df354eefa212a086bc4ab00269",
+          "active": [
+            1
+          ],
+          "part_mid": [
+            10,
+            5,
+            5
+          ],
+          "keyword_sha256": "54099c10c88375535a818fb7bbc15c2b345b307eec5fcf390d23c0f724fbc1a3"
+        },
+        {
+          "job_id": "replay-view",
+          "pid": 732,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "c1100dcfeeac9eed7ca293c3211a58e6aa49aed34ef153733d4a8485e9d3c71e",
+          "active": [
+            5
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "24f5f2278074eed73ca504d2ed78ab51c08c7f7ec9a2a98d1d935c8f2937276f"
+        },
+        {
+          "job_id": "compiled-assignment",
+          "pid": 35164,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "01df30302a6d837925147ebb3ffcfc2b0deed3f0290a8c6ce357d15f6b0b881e",
+          "active": [
+            1
+          ],
+          "part_mid": [
+            10,
+            5,
+            5
+          ],
+          "keyword_sha256": "1adf5345fe19f9ee80429a91bd9815dcfc22dec44a66c870b3ecc6b588a8596e"
+        },
+        {
+          "job_id": "compiled-view",
+          "pid": 17456,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "b367f5761a1bef99db83f5d3f86aafdbc8b2be446d6afb2e806794e6a25acfa1",
+          "active": [
+            5
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "ce23c42770c40f462ad862fd6f8fd071c91d1c08eb0c84c6461400c42dcbaabc"
+        }
+      ]
+    },
+    {
+      "group": "probe",
+      "version_fields": {
+        "version": "4.13",
+        "fixed_file_version": "4.13.0.1",
+        "product_version": "4.13.0.1",
+        "resource_conflict": false,
+        "resource_string_conflict": false
+      },
+      "file_version": "4.13.0.1",
+      "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "config_template_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "driver_sha256": "b1f98f628c0e543442c5aa3b36e9c5583ca130f54d9e53ec62a7b1af64d0b473",
+      "fixtures_sha256": {
+        "keyword": "246860cdf3162245f1b5e09b41aecdfbfdb6479ab208e74a0e2956b562b036ed"
+      },
+      "staged_sha256": {
+        "assignment": "d45518783cd7fd2bcddcf0b1dc41b4034de3c43106c9c7f49b8db6232e77db8c",
+        "view": "05deee207e05870d73d4656578ab9709a78ecf475e26f9cba3abcfcec91f7292"
+      },
+      "compiled_sha256": {
+        "assignment": "984780d1b4101243bff3fb24fcdc8558983bac6203b975ece6defa51bc7f16ca",
+        "view": "76fa8a6eb7d410c28947097f364e4bd080b6d89b0fba2a116fdf3794073592ee"
+      },
+      "cases": [
+        {
+          "job_id": "baseline",
+          "pid": 18468,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "67f57b2d7bfa28e9449378a31839672a5c464e98c5e1d8832ddd7e8515838bd0",
+          "active": [
+            1,
+            5,
+            10
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "83b1aeda6a18ff39afbf266a25c9279eef268df81a4a35f2efd7b8c05d7ca2fd"
+        },
+        {
+          "job_id": "load-assignment",
+          "pid": 32356,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "1dc982707bf1d9a2189edadb4df1bf8cdf9aafd5517f23c439754ecf38203167",
+          "active": [
+            1,
+            5,
+            10
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "8f144db32a7f0861e2cf7afc44979d9f5196d50839c45fcfc310b5e393eb0a34"
+        },
+        {
+          "job_id": "load-view",
+          "pid": 31156,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "8ecee859bc0b738484936971580e8ca688ba2807fb3004bf0276b8c331869f87",
+          "active": [
+            1,
+            5,
+            10
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "05de93bf1cbd281efd3a1c0ea379dc5b492fe31153d1f1e7f92421c7a006cecf"
+        },
+        {
+          "job_id": "replay-assignment",
+          "pid": 3440,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "c24745b0e1ecf68d208cfde63b09bbb80c1ce0131fcd8153f63e6925aadf8647",
+          "active": [
+            1
+          ],
+          "part_mid": [
+            10,
+            5,
+            5
+          ],
+          "keyword_sha256": "3612d7ce336762ebca3ca5f196495aacc862e1973c069ac1123d935f7eeb07e0"
+        },
+        {
+          "job_id": "replay-view",
+          "pid": 33980,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "c6bb6897963b92f0bf7ad4262c3753493941cb7048da7f84aa1112700e63b692",
+          "active": [
+            5
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "7c1b1c39873c8c9ead44cca41db77816d2f95f0788b19919b3e2e94caaa35d2c"
+        },
+        {
+          "job_id": "compiled-assignment",
+          "pid": 29036,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "d291a74f1745067747c2508a9676c5440038ad74468637bf7758357d12f02acc",
+          "active": [
+            1
+          ],
+          "part_mid": [
+            10,
+            5,
+            5
+          ],
+          "keyword_sha256": "1f7312f42a2f2a1f97b338c400797a1772d95a163b0b76da083727b63bbeb504"
+        },
+        {
+          "job_id": "compiled-view",
+          "pid": 21104,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "48bfdd47a897803cf7d1cd33817ae931010a8bbf18d8d2c9680485f5b0e6c6b3",
+          "active": [
+            5
+          ],
+          "part_mid": [
+            1,
+            5,
+            5
+          ],
+          "keyword_sha256": "d2a9a42658f03184c37c115d10ed15037a5028bb8e48e7461a97319d4d206316"
+        }
+      ]
+    },
+    {
+      "group": "sorted",
+      "version_fields": {
+        "version": "4.10",
+        "fixed_file_version": "4.9.0.1",
+        "product_version": "4.10.0.1",
+        "resource_conflict": true,
+        "resource_string_conflict": false
+      },
+      "file_version": "4.10.0.1",
+      "exe_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "config_template_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "driver_sha256": "37f92c1d6dc17716a06693f91042559bc8ae4a5b59914392e404fed10ee51257",
+      "fixtures_sha256": {
+        "d3plot": "fbece492660327bb4aca03843c5800af2704c981de502831ebf059c401e6892b",
+        "d3plot01": "ed8638a5668fe20f1431d2eb5c8925ae1158c11a71e9176523c490fe85c1d881"
+      },
+      "staged_sha256": {
+        "postnodeid": "aae21642f6a976a7669d8030c6c1a5b9d6b859f6872b5adfbdfde19a98f6b662"
+      },
+      "compiled_sha256": {
+        "postnodeid": "d17f00673058d26feba6746daa5544aa37c3df9df367b2500bec823e3f17ada1"
+      },
+      "cases": [
+        {
+          "job_id": "load",
+          "pid": 7620,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "37cfd9ff071efc685f78893967ea41ccbe0e144e06123efa3be99be6139e90ec",
+          "csv": 0,
+          "expected": 0,
+          "missing_ids": [],
+          "samples": 0,
+          "first_cell": null,
+          "max_abs_error": null,
+          "csv_manifest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "job_id": "replay",
+          "pid": 31152,
+          "driver_passed": false,
+          "original_rejection": "Curve ID or axis does not match",
+          "passed": true,
+          "state_sha256": "41cd9333030a243325ded8bf9cade462e1cc073fb2769b9f3fc00144954fc8e9",
+          "csv": 21,
+          "expected": 21,
+          "missing_ids": [],
+          "samples": 84,
+          "first_cell": "Nodal History",
+          "max_abs_error": 0.0,
+          "csv_manifest_sha256": "226db1da78fd766dd185582265c359cf801d6e380415961f8b5f7eee3db26088"
+        },
+        {
+          "job_id": "compiled",
+          "pid": 18144,
+          "driver_passed": false,
+          "original_rejection": "Curve ID or axis does not match",
+          "passed": true,
+          "state_sha256": "13e5e3990bfe59e87b92a518cf8e005ffcc22aa49a0cc35aa67512206a7432ed",
+          "csv": 21,
+          "expected": 21,
+          "missing_ids": [],
+          "samples": 84,
+          "first_cell": "Nodal History",
+          "max_abs_error": 0.0,
+          "csv_manifest_sha256": "226db1da78fd766dd185582265c359cf801d6e380415961f8b5f7eee3db26088"
+        }
+      ]
+    },
+    {
+      "group": "sorted",
+      "version_fields": {
+        "version": "4.11",
+        "fixed_file_version": "4.9.0.1",
+        "product_version": "4.11.0.1",
+        "resource_conflict": true,
+        "resource_string_conflict": false
+      },
+      "file_version": "4.11.0.1",
+      "exe_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "config_template_sha256": "2c0ec2aa319ad777ff3961991102436dc9bb8d14eb8d8e68c879efaeacf6ab95",
+      "driver_sha256": "37f92c1d6dc17716a06693f91042559bc8ae4a5b59914392e404fed10ee51257",
+      "fixtures_sha256": {
+        "d3plot": "fbece492660327bb4aca03843c5800af2704c981de502831ebf059c401e6892b",
+        "d3plot01": "ed8638a5668fe20f1431d2eb5c8925ae1158c11a71e9176523c490fe85c1d881"
+      },
+      "staged_sha256": {
+        "postnodeid": "aae21642f6a976a7669d8030c6c1a5b9d6b859f6872b5adfbdfde19a98f6b662"
+      },
+      "compiled_sha256": {
+        "postnodeid": "d17f00673058d26feba6746daa5544aa37c3df9df367b2500bec823e3f17ada1"
+      },
+      "cases": [
+        {
+          "job_id": "load",
+          "pid": 35180,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "5efc0fcb1efee99f1148edf3d33e06accf57ca6c3489db6aa3adee85c9499c6d",
+          "csv": 0,
+          "expected": 0,
+          "missing_ids": [],
+          "samples": 0,
+          "first_cell": null,
+          "max_abs_error": null,
+          "csv_manifest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "job_id": "replay",
+          "pid": 34876,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "4508122d2f614dbd20e14ba1aa8c2f928221ce75299bf5d1925feea36db33273",
+          "csv": 21,
+          "expected": 21,
+          "missing_ids": [],
+          "samples": 84,
+          "first_cell": "",
+          "max_abs_error": 0.0,
+          "csv_manifest_sha256": "b0bae193a14f12d070b9d4facf7ec232f723b4fec6577d3938e144d7011ed897"
+        },
+        {
+          "job_id": "compiled",
+          "pid": 35084,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "38e8eecf1bfb54021af917aaa3f2a26a1d0662a24768f885b3a80e0d041c353b",
+          "csv": 21,
+          "expected": 21,
+          "missing_ids": [],
+          "samples": 84,
+          "first_cell": "",
+          "max_abs_error": 0.0,
+          "csv_manifest_sha256": "b0bae193a14f12d070b9d4facf7ec232f723b4fec6577d3938e144d7011ed897"
+        }
+      ]
+    },
+    {
+      "group": "sorted",
+      "version_fields": {
+        "version": "4.12",
+        "fixed_file_version": "4.12.0.1",
+        "product_version": "4.12.0.1",
+        "resource_conflict": false,
+        "resource_string_conflict": false
+      },
+      "file_version": "4.12.0.1",
+      "exe_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "config_template_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "driver_sha256": "37f92c1d6dc17716a06693f91042559bc8ae4a5b59914392e404fed10ee51257",
+      "fixtures_sha256": {
+        "d3plot": "fbece492660327bb4aca03843c5800af2704c981de502831ebf059c401e6892b",
+        "d3plot01": "ed8638a5668fe20f1431d2eb5c8925ae1158c11a71e9176523c490fe85c1d881"
+      },
+      "staged_sha256": {
+        "postnodeid": "aae21642f6a976a7669d8030c6c1a5b9d6b859f6872b5adfbdfde19a98f6b662"
+      },
+      "compiled_sha256": {
+        "postnodeid": "d17f00673058d26feba6746daa5544aa37c3df9df367b2500bec823e3f17ada1"
+      },
+      "cases": [
+        {
+          "job_id": "load",
+          "pid": 16572,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "7baf24d24f184da5b4274ab01cd795e39839675e1aa82a106af22fd5057a6023",
+          "csv": 0,
+          "expected": 0,
+          "missing_ids": [],
+          "samples": 0,
+          "first_cell": null,
+          "max_abs_error": null,
+          "csv_manifest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "job_id": "replay",
+          "pid": 35744,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "8a8730993baed4e14b117863a04af713ea8b0d5ac0bf13b1744dc5da6472c01a",
+          "csv": 21,
+          "expected": 21,
+          "missing_ids": [],
+          "samples": 84,
+          "first_cell": "",
+          "max_abs_error": 0.0,
+          "csv_manifest_sha256": "b0bae193a14f12d070b9d4facf7ec232f723b4fec6577d3938e144d7011ed897"
+        },
+        {
+          "job_id": "compiled",
+          "pid": 35768,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "8248315172d0f091439e22ee724d64478616bc560f037f2dce089be2bb291dd0",
+          "csv": 21,
+          "expected": 21,
+          "missing_ids": [],
+          "samples": 84,
+          "first_cell": "",
+          "max_abs_error": 0.0,
+          "csv_manifest_sha256": "b0bae193a14f12d070b9d4facf7ec232f723b4fec6577d3938e144d7011ed897"
+        }
+      ]
+    },
+    {
+      "group": "sorted",
+      "version_fields": {
+        "version": "4.13",
+        "fixed_file_version": "4.13.0.1",
+        "product_version": "4.13.0.1",
+        "resource_conflict": false,
+        "resource_string_conflict": false
+      },
+      "file_version": "4.13.0.1",
+      "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "config_template_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "driver_sha256": "37f92c1d6dc17716a06693f91042559bc8ae4a5b59914392e404fed10ee51257",
+      "fixtures_sha256": {
+        "d3plot": "fbece492660327bb4aca03843c5800af2704c981de502831ebf059c401e6892b",
+        "d3plot01": "ed8638a5668fe20f1431d2eb5c8925ae1158c11a71e9176523c490fe85c1d881"
+      },
+      "staged_sha256": {
+        "postnodeid": "aae21642f6a976a7669d8030c6c1a5b9d6b859f6872b5adfbdfde19a98f6b662"
+      },
+      "compiled_sha256": {
+        "postnodeid": "d17f00673058d26feba6746daa5544aa37c3df9df367b2500bec823e3f17ada1"
+      },
+      "cases": [
+        {
+          "job_id": "load",
+          "pid": 29732,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "5fbe2411250eb93df509a01d9921fbd55280bebaf7887d6ea095ded1d2ab7474",
+          "csv": 0,
+          "expected": 0,
+          "missing_ids": [],
+          "samples": 0,
+          "first_cell": null,
+          "max_abs_error": null,
+          "csv_manifest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "job_id": "replay",
+          "pid": 27816,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "52f92153db4150029e3fdceb5d4be0b751a3e5bdf8598806dbc432ea6891a056",
+          "csv": 21,
+          "expected": 21,
+          "missing_ids": [],
+          "samples": 84,
+          "first_cell": "",
+          "max_abs_error": 0.0,
+          "csv_manifest_sha256": "b0bae193a14f12d070b9d4facf7ec232f723b4fec6577d3938e144d7011ed897"
+        },
+        {
+          "job_id": "compiled",
+          "pid": 32844,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "73f4b1a03449c6fb2c62769e1891543e11e5df90f11fe63e77591eae1f2547f1",
+          "csv": 21,
+          "expected": 21,
+          "missing_ids": [],
+          "samples": 84,
+          "first_cell": "",
+          "max_abs_error": 0.0,
+          "csv_manifest_sha256": "b0bae193a14f12d070b9d4facf7ec232f723b4fec6577d3938e144d7011ed897"
+        }
+      ]
+    },
+    {
+      "group": "history",
+      "version_fields": {
+        "version": "4.13",
+        "fixed_file_version": "4.13.0.1",
+        "product_version": "4.13.0.1",
+        "resource_conflict": false,
+        "resource_string_conflict": false
+      },
+      "file_version": "4.13.0.1",
+      "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "config_template_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "driver_sha256": "05bcec36ca42f0d8a609c6d0857bc83c0b48efa9c5d644ee1db83c6a533622dd",
+      "fixtures_sha256": {
+        "d3plot": "5fa9f777c471da8bd06cd5da33a89cb86a37b3d6361ca75cfd216242e667a0b9",
+        "d3plot01": "22e69da969f0e4a8f272ef9db9d5cda6c7cc20bec67b9a9b8821d4a19641d781"
+      },
+      "staged_sha256": {
+        "postnodeid": "aae21642f6a976a7669d8030c6c1a5b9d6b859f6872b5adfbdfde19a98f6b662"
+      },
+      "compiled_sha256": {
+        "postnodeid": "d17f00673058d26feba6746daa5544aa37c3df9df367b2500bec823e3f17ada1"
+      },
+      "cases": [
+        {
+          "job_id": "load",
+          "pid": 29636,
+          "driver_passed": true,
+          "original_rejection": null,
+          "passed": true,
+          "state_sha256": "268d2c835df9680c2c8d57aa0331b59a782d5c19fd949b1662623581169d5986",
+          "csv": 0,
+          "expected": 0,
+          "missing_ids": [],
+          "samples": 0,
+          "first_cell": null,
+          "max_abs_error": null,
+          "csv_manifest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "job_id": "replay",
+          "pid": 3244,
+          "driver_passed": false,
+          "original_rejection": "Unexpected output set",
+          "passed": false,
+          "state_sha256": "138f804db3e56743819ac4b8f1f5345a3220a5a255fd105810fd612405317c78",
+          "csv": 6,
+          "expected": 21,
+          "missing_ids": [
+            8152925,
+            8252925,
+            8885602,
+            8925066,
+            43700101
+          ],
+          "samples": 24,
+          "first_cell": "",
+          "max_abs_error": 0.0,
+          "csv_manifest_sha256": "0f969f20686c7fc608950b326496b867452beec636a01bdbeb685308a32b0bae"
+        },
+        {
+          "job_id": "compiled",
+          "pid": 6400,
+          "driver_passed": false,
+          "original_rejection": "Unexpected output set",
+          "passed": false,
+          "state_sha256": "92fbe2a1769f11b370550626a1d5b0ab11302cdd14326c454bacd3fb24676146",
+          "csv": 6,
+          "expected": 21,
+          "missing_ids": [
+            8152925,
+            8252925,
+            8885602,
+            8925066,
+            43700101
+          ],
+          "samples": 24,
+          "first_cell": "",
+          "max_abs_error": 0.0,
+          "csv_manifest_sha256": "0f969f20686c7fc608950b326496b867452beec636a01bdbeb685308a32b0bae"
+        }
+      ]
+    }
+  ]
+}

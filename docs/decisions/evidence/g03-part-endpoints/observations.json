@@ -1,0 +1,1219 @@
+{
+  "schema": 1,
+  "case_driver": "e1d80acfdac77e59bf72c27898f8a6ef5503e39b1ab1b88ed9f254cf3b2bce1d",
+  "verification": "521cd15e18a4b5d79d77fc6728608bc190c90fc21587d8ea7b37b1a6ddd17374",
+  "macro_driver": "f526b98a4e5a461f377928373892801b93a7ab49a7ae9fa6404ca8d59c99c5ec",
+  "collector": "008a5ed9cc75f756508eb0b747ff8d2836907caa46ef886f2578631483bce92c",
+  "model": "0e120f95a0b388faf7e2ceda4a2ddc65d533aea518b5b4b6391571449afb0420",
+  "native": false,
+  "solver": false,
+  "variants": {
+    "beam": {
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "parts",
+          "ids": [
+            7
+          ]
+        }
+      },
+      "ids": [
+        11,
+        22
+      ]
+    },
+    "member": {
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "sets",
+          "set_type": "part",
+          "ids": [
+            99
+          ]
+        }
+      },
+      "ids": [
+        11,
+        22,
+        33
+      ]
+    },
+    "shared": {
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "boolean",
+          "operator": "intersection",
+          "operands": [
+            {
+              "kind": "parts",
+              "ids": [
+                7
+              ]
+            },
+            {
+              "kind": "parts",
+              "ids": [
+                8
+              ]
+            }
+          ]
+        }
+      },
+      "ids": [
+        22
+      ]
+    },
+    "exclude": {
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "boolean",
+          "operator": "difference",
+          "operands": [
+            {
+              "kind": "sets",
+              "set_type": "part",
+              "ids": [
+                99
+              ]
+            },
+            {
+              "kind": "parts",
+              "ids": [
+                9
+              ]
+            }
+          ]
+        }
+      },
+      "ids": [
+        11,
+        33
+      ]
+    },
+    "mixed": {
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "boolean",
+          "operator": "union",
+          "operands": [
+            {
+              "kind": "parts",
+              "ids": [
+                7
+              ]
+            },
+            {
+              "kind": "ids",
+              "ids": [
+                44
+              ]
+            }
+          ]
+        }
+      },
+      "ids": [
+        11,
+        22,
+        44
+      ]
+    },
+    "beamset": {
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "sets",
+          "set_type": "beam",
+          "ids": [
+            99
+          ]
+        }
+      },
+      "ids": [
+        11,
+        22
+      ]
+    },
+    "nodeset": {
+      "selector": {
+        "entity_type": "node",
+        "predicate": {
+          "kind": "sets",
+          "set_type": "node",
+          "ids": [
+            99
+          ]
+        }
+      },
+      "ids": [
+        55
+      ]
+    }
+  },
+  "replays": {
+    "d78x": {
+      "pin": {
+        "head": "e6d2221886e81b4b27db5124bc78af86e46e5f1a",
+        "tree": "e6d54b322a8e2dd80aebfa013cc45d14103d2e72",
+        "snapshot": "12646c9cf18c8da41d2a03a4e5287a1b620343f8db003c21e76cd6fc1c0e884c",
+        "count": 1397,
+        "name": "cont27-captureD78x"
+      },
+      "modules": {
+        "src/ls_prepost_mcp/entity_query.py": "e4ae32d3ea9f34ce37935974c4e89c507ee7bbfb0a364ee84b45f2b52d0c2b9b",
+        "src/ls_prepost_mcp/domain/model/selectors.py": "d5c29027bde59c3fd6ed299d9f8117149cdcf5f463f4b2de5a073d1bd5cce8c3",
+        "src/ls_prepost_mcp/macro_picks.py": "fe16c49f84b4f01c885452c9a9dce1878f983ccb14a35b534c4ace7fe8af312d",
+        "src/ls_prepost_mcp/domain/model/operations.py": "26ccf7465d197412f73904f5eb0abf7844c7eab00ab8238ebeb1189fd0f7e34f",
+        "src/ls_prepost_mcp/model_target_tools.py": "b90cb0c214562bba0e330fd825177d8314e5f42c52f159399d7ddf069e4b6165",
+        "examples/native/macro_pick/pick.mac": "9665325be72315ace8db30c3fe9c69ff7d1ef64908900aa8cc7726cfa8085aff",
+        "tests/test_entity_endpoint_owners.py": "207fa5ce3e43c636c2ec2091759dcc7d3bd5770335de973a645fb22335c3fe80",
+        "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2"
+      },
+      "driver_observations": "2b7461d77560dd81b3fec95dcc257cc429f72923912da6a79590f5687e679d93",
+      "unchanged": true,
+      "runs": {
+        "full": {
+          "beam": {
+            "query_entities": {
+              "job": "e76e76f87ddb47ac983ffaddbcb60d56",
+              "request": "2a9c43db4e36e8a7a11e683fee631cd351da93bfd1bcbb5a0a6d79f883e2611f",
+              "response": "0cc0ba3e09c2cd2f8a3b3994a49fbdbb29076dcb670e364c5c295025fcf04150",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ]
+            },
+            "create_entities": {
+              "job": "99c30deca7334c1699f522fbb307667a",
+              "request": "f7165c4540512a1222414baeb3cadb2557a6e8c7345c1ce2b520cdc4861a894d",
+              "response": "c883fee14e955efb09ffb72be5c1b4d5576891cfba42103d52eef7d4a98e0230",
+              "status": "failed",
+              "ids": null,
+              "error": "FieldError: The selection is empty; no set created"
+            },
+            "mesh_ops": {
+              "job": "53dedbf2a4584adfa4a3e90e54c8e939",
+              "request": "dfaa66a0e65ff1a32c465766fb76c3f54938b91a7dd100e116afe1fe0e112651",
+              "response": "aee458b48395e12b27286ea09fec73b17cae234876db32c6d481f87110701051",
+              "status": "succeeded",
+              "ids": [],
+              "output": "0e120f95a0b388faf7e2ceda4a2ddc65d533aea518b5b4b6391571449afb0420"
+            }
+          },
+          "member": {
+            "query_entities": {
+              "job": "92f94333e02443ee900631176a57b9fc",
+              "request": "73f3dfb5618faa95a5118e7fd92ad6d557febf3e2c6ecd30475624b67349f96b",
+              "response": "50c3cc3c74b2a5b983b2fe4c6cc3942f6b0af11fb697cfb9436b60e8fb5f4796",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22,
+                33
+              ]
+            },
+            "create_entities": {
+              "job": "9c2bef4e3c194651b7144d2661d4c42d",
+              "request": "d437a36b53bb7ba76677e98a1e920900764f471330552be2ebfed14c99d07bed",
+              "response": "114567bae7184eccde594a67c181f0f4ca4f1d087ea80598df795baa62c977bd",
+              "status": "failed",
+              "ids": null,
+              "error": "FieldError: The selection is empty; no set created"
+            },
+            "mesh_ops": {
+              "job": "4d107bd53b714bb0a45a058d1da21f25",
+              "request": "a2e29a306c615d667fde32d3ea97de6fe69919681709f68f8c7ccf41edbc796f",
+              "response": "95161eaf4c97a423a03e37c131e7ef10c9efc5858106ad33248afae36901eb0b",
+              "status": "succeeded",
+              "ids": [],
+              "output": "0e120f95a0b388faf7e2ceda4a2ddc65d533aea518b5b4b6391571449afb0420"
+            }
+          },
+          "shared": {
+            "query_entities": {
+              "job": "fa4c187afb884497a4ab58073d437c25",
+              "request": "08ece69e07de577267eacecf0fb1888e0aa69f499d634eb34a71ad0292738c74",
+              "response": "a8267cca61b5c73931991c0548a036575f884a71d7d04670124df9ebb8756771",
+              "status": "succeeded",
+              "ids": [
+                22
+              ],
+              "owner": {
+                "entity_id": 22,
+                "entity_type": "node",
+                "coordinates": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "part_ids": [
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "material_ids": [
+                  17,
+                  18,
+                  19,
+                  20
+                ]
+              }
+            },
+            "create_entities": {
+              "job": "b9f1b4c3415c47f091f3a0d784dccd6a",
+              "request": "72132a819c5b227b4a4c817b9084f8c261b236029753830fea78bc9fdd6f2662",
+              "response": "cedf70e5cd740beedf0c1ef5963f33a90f7e2196c609be563c80340d254be182",
+              "status": "failed",
+              "ids": null,
+              "error": "FieldError: The selection is empty; no set created"
+            },
+            "mesh_ops": {
+              "job": "f001edeba55948539e9ae96cd4903365",
+              "request": "c70503e6ebade1fe008754a7d4591cbe54659385af998f07fb549179588d701a",
+              "response": "d6404ad50caf39a527d01d6ac081bbf41b966a8ddc51f191a7e5b822c49f1a6b",
+              "status": "succeeded",
+              "ids": [],
+              "output": "0e120f95a0b388faf7e2ceda4a2ddc65d533aea518b5b4b6391571449afb0420"
+            }
+          },
+          "exclude": {
+            "query_entities": {
+              "job": "5f390e7fe2164b3e9ddd477356c8b448",
+              "request": "8c38c6ad375b7c1ada1425d3151a85bf43b5d6259922e2bd223f79784f9d2d6c",
+              "response": "0f5f35c896fc8c5fdccf53ec74bf339d1c885802c7ab1bf1c097f71e7fe8b276",
+              "status": "succeeded",
+              "ids": [
+                11,
+                33
+              ]
+            },
+            "create_entities": {
+              "job": "8596278ba6374e71aec84e5feffe1208",
+              "request": "c7a663b21ba007448bb63f9bbb59f5208db116738cda927d0a7751b80570d825",
+              "response": "1019c587a96a6401e2e94dddc43babed0808c033b43a647f905bbbc48d0deb19",
+              "status": "failed",
+              "ids": null,
+              "error": "FieldError: The selection is empty; no set created"
+            },
+            "mesh_ops": {
+              "job": "31c4ce2650284379adcaa9b9986ce730",
+              "request": "903e372c2da8656b816e6f5fbc5902d3625a52d8a3c282b3732f8a8fd7b4fdcc",
+              "response": "f2e97bdf32265f48b68259ecf6bcfcee2b2db09bf256c301b61662726812f968",
+              "status": "succeeded",
+              "ids": [],
+              "output": "0e120f95a0b388faf7e2ceda4a2ddc65d533aea518b5b4b6391571449afb0420"
+            }
+          },
+          "mixed": {
+            "query_entities": {
+              "job": "b7db51d99ffc42039a667874e61ea275",
+              "request": "cbabef12e46c89ae71f30f4b0dad43fc07250553d8de6d76fc2901bb6ee7cad0",
+              "response": "508c21e315130cccef9d02253536c4fc86974cda189ec4ab76d992f39072c726",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22,
+                44
+              ]
+            },
+            "create_entities": {
+              "job": "7ca3f0257bf2482598db4a1b073f78a5",
+              "request": "a337f6262cfa05fe4df2d6ea29c915fe17a99b2b067b3f686cda9648b611f569",
+              "response": "d42e98f4fbf39edd7825c4ffc395f0c4e5427722a7f395a23f799ab7b10910d3",
+              "status": "succeeded",
+              "ids": [
+                44
+              ],
+              "output": "e82f8fb7863b681c8619319d130fe8d4b15a06a115e14c66c4308f4ddf626fa8"
+            },
+            "mesh_ops": {
+              "job": "cf4c257649dc4b8e8c90d2804c4430dd",
+              "request": "9964a81510fcc3eeece61488972ada11ee5666967f670b26e165d0310265012f",
+              "response": "e00e8e5272a959a1bf60354716643fa65d637cce4cccc9b17f17ce252ca1f959",
+              "status": "succeeded",
+              "ids": [
+                44
+              ],
+              "output": "8a5ade3531f73f025bd0d9f69c80c5a191aefad48db4ba6052d823019f72a9de"
+            }
+          },
+          "beamset": {
+            "query_entities": {
+              "job": "ecd809780724463288d4ba6004c49d17",
+              "request": "13d15ab7d0f1b00ae46e323a1347f144541e4e9869e4e88bf28e52d508ae046d",
+              "response": "688aa5ce75eaec28fc6022062880679cc0227a1525ef189e8f03a3a355dc956f",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ]
+            },
+            "create_entities": {
+              "job": "b89d064a48d345fcbf1d001c3cb4ed8e",
+              "request": "84802146f3efc702e02a1636bc3dc8d6aa437ac090fcf5f6d718ae4d86d1a52d",
+              "response": "e076780a1621c557c77c58543c9f6eceac23f86257b4e57b9c307b84518eff78",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ],
+              "output": "8b4b351af11e5d1749d25bc2a3d60da05f00b2c29d54d1e945ec3e51654a4a5b"
+            },
+            "mesh_ops": {
+              "job": "b3d0b035ae4047c1b344738509df2c37",
+              "request": "ed777063d1f28e12759524658e6840886433b3c4ede10a1b50e82b403aefc5ce",
+              "response": "05758b18bb631631a0581a5a0d597d9a26005b67ebee6f4270fdedb9ae2dcf89",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ],
+              "output": "ad41c8b27a98e0874060a77985630f7c33b0d394f4193c83a9f043e5a0b67fbd"
+            }
+          },
+          "nodeset": {
+            "query_entities": {
+              "job": "8db9f7d13d734a2e920aafb8cb9a1b42",
+              "request": "066f69e33e8ec4444b27bd29dfd8557ea18b51d8bc72b07275a2d8ec2056e91a",
+              "response": "d4152cad55f095c462cf33fa6957087532a6297963743408fa9fcf133b89c398",
+              "status": "succeeded",
+              "ids": [
+                55
+              ]
+            },
+            "create_entities": {
+              "job": "99ddc8e59ae64c3492f54b55a54cd5da",
+              "request": "382c6b9a43cc9cba05d257d180a9e6c594591676363c3dc49a62a8b56ee8d6b3",
+              "response": "80893fdcece565f5b15d9255b16a4f37c56f9c1d5d68635c6b5061ab0d4f1456",
+              "status": "succeeded",
+              "ids": [
+                55
+              ],
+              "output": "ae6d8b9f656292093e194f21b97d1d336dda3a8b9a72d5f374ad40b11c8f9f4c"
+            },
+            "mesh_ops": {
+              "job": "a0445372e04d47bab3e2a8126cbdff24",
+              "request": "17a69d5b67c4b41a1a877fb099c09e1958a466baa6ce8cdf539dd7d6da5347fe",
+              "response": "0d4d88a3cb73d74d99fb7d86ac9d282f3264851bdf08b331588e971b205b0fcc",
+              "status": "succeeded",
+              "ids": [
+                55
+              ],
+              "output": "8c0b77075a84bf3e81ba3ddbb31f33231bee25e88ae8ef0dbcef840070a0637d"
+            }
+          }
+        },
+        "compact": {
+          "beam": {
+            "query_entities": {
+              "job": "355fa665ee694d0d8aae4ff34f303fff",
+              "request": "3be7b675c64a3c84a08f968a572f1e116726fe78abcb06ed5dfe632fac0aee07",
+              "response": "bb19827f742d19b6a489b457023ba59bbcd2769cd594e9b3a94099a7fb9ac1a5",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ]
+            },
+            "create_entities": {
+              "job": "4829fa6d36b04c1ba84899ad2648236d",
+              "request": "ab9166f62ab699711e461c20ff13ce51d9751e050b4bd3a9f875a72cfe261a14",
+              "response": "53970112c8f5798d11628ed7a2e4328f8679390aeb32f6dd6b7c68ad4b0c6836",
+              "status": "failed",
+              "ids": null,
+              "error": "FieldError: The selection is empty; no set created"
+            },
+            "mesh_ops": {
+              "job": "72fd0edd21c3409f8e1f858b192c49f2",
+              "request": "3faeeee54501faf27b51c4be2725af14ba07ed7edd7e46b0276b70fc77f9598c",
+              "response": "4892a0a0d043fa098924f92580cd677aae132707a507ae90a574df6fcdfef12c",
+              "status": "succeeded",
+              "ids": [],
+              "output": "0e120f95a0b388faf7e2ceda4a2ddc65d533aea518b5b4b6391571449afb0420"
+            }
+          },
+          "member": {
+            "query_entities": {
+              "job": "d376a4f34b7e4828b4e13daf8fb9b7bd",
+              "request": "4aea6135cb69fb1ca64524d4616be6c558746cfb04bc598a94ebc273c4f16fdf",
+              "response": "c108a68be4bd5422247bac7a40f0b66af1ac6b0271f96690dedcc9386d9a6539",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22,
+                33
+              ]
+            },
+            "create_entities": {
+              "job": "dea2affe3ffa4d869cd8bb38e23d14df",
+              "request": "c2faabf72a17ed7e11ff6da882b65b1c4a1d01448771f079325d8dacfba7f56f",
+              "response": "e742f12ed9799002d4ea97fe33d2f2454ea2b76e613a809194d1c1be3cc543fd",
+              "status": "failed",
+              "ids": null,
+              "error": "FieldError: The selection is empty; no set created"
+            },
+            "mesh_ops": {
+              "job": "855a34b6bf7c4aeea6b327ba1903e35f",
+              "request": "c70683915214c16210fa758299d463e7c7dcf12c78980fd3878358176060204b",
+              "response": "0400f286b6611568c1e2dc7117a412cbc9baa0d5331ba13acb767d05a703e04a",
+              "status": "succeeded",
+              "ids": [],
+              "output": "0e120f95a0b388faf7e2ceda4a2ddc65d533aea518b5b4b6391571449afb0420"
+            }
+          },
+          "shared": {
+            "query_entities": {
+              "job": "a0a786a5870b4078becb305aa1922e98",
+              "request": "2d891535ada77656a91a851cab969c00be569ce2f1b38c146b5a37660bbdc6ef",
+              "response": "ccd27352fc486cee7b18e96125c8c872f44cfc84552f7aca7b05165413d81e49",
+              "status": "succeeded",
+              "ids": [
+                22
+              ],
+              "owner": {
+                "entity_id": 22,
+                "entity_type": "node",
+                "coordinates": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "part_ids": [
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "material_ids": [
+                  17,
+                  18,
+                  19,
+                  20
+                ]
+              }
+            },
+            "create_entities": {
+              "job": "bb28013d43d44913b1416ac8e6cbb24d",
+              "request": "dc038cb1305943dba65025ac331505e4570c02943837aaf160ae06c8ccd08a56",
+              "response": "b4f2d639cdbca1c2034c9dd9559c4d8b1084cfb01d0ebe8fa47e058cd1cc56d2",
+              "status": "failed",
+              "ids": null,
+              "error": "FieldError: The selection is empty; no set created"
+            },
+            "mesh_ops": {
+              "job": "6fa0cced685d43a992b373e71071c365",
+              "request": "8278fbff86e86788ff0d54c6b1b2f7215ddadb392d9048521794aa713f3900b3",
+              "response": "bedad27cabb40d718ac841998c510672371b2e01bff4ef6d60f32f5b292c800e",
+              "status": "succeeded",
+              "ids": [],
+              "output": "0e120f95a0b388faf7e2ceda4a2ddc65d533aea518b5b4b6391571449afb0420"
+            }
+          },
+          "exclude": {
+            "query_entities": {
+              "job": "14e999f2e56b4274bc4b7c9acff26d78",
+              "request": "77f5bd12f47928379013fc991caabfb1ddd2edea3b3f38ca956788de77765705",
+              "response": "6be1447e1b71ee0b2b479529243b2ee214f88d298ec99932ba93ffebf0395acb",
+              "status": "succeeded",
+              "ids": [
+                11,
+                33
+              ]
+            },
+            "create_entities": {
+              "job": "314c323de39343e4a89bf122dfdd3609",
+              "request": "2daa334a044e36d856ea97ee80f3b6e7f19456afb565b03f57ec80fa5fdf002c",
+              "response": "bd50b8ae93a25b419656625ff929c5109dd1f8e7d689a8d7a3026ec12955abbe",
+              "status": "failed",
+              "ids": null,
+              "error": "FieldError: The selection is empty; no set created"
+            },
+            "mesh_ops": {
+              "job": "e1d50304882b45b2bb564b6222fad914",
+              "request": "15e84fa89854657d487038a608b6803f1853372ffa424c413218ee612e0ac685",
+              "response": "72e5288295dfee78af0dd8831d4457bc0fe72c6c086532a7235c9da29c325a06",
+              "status": "succeeded",
+              "ids": [],
+              "output": "0e120f95a0b388faf7e2ceda4a2ddc65d533aea518b5b4b6391571449afb0420"
+            }
+          },
+          "mixed": {
+            "query_entities": {
+              "job": "ab9f8f43502749598206d5213a87ba3c",
+              "request": "85027981ad102a09ebf54097e57acd7ae90d2c05dbb373664f24b18cf9a8edb2",
+              "response": "2d66f8edd584c65cc190261ec5167eb886d1f277b3138a95872850a6664fc28c",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22,
+                44
+              ]
+            },
+            "create_entities": {
+              "job": "da1d1db3c1494787b86aa114b493e112",
+              "request": "810bb354e41775f8620153b94f80638fede3369ff7b44182abfd25afbd095da0",
+              "response": "c5d7474c47cd98cc12c47d027f0f6ec890aa3a464e9c948143d13084cc6ae172",
+              "status": "succeeded",
+              "ids": [
+                44
+              ],
+              "output": "e82f8fb7863b681c8619319d130fe8d4b15a06a115e14c66c4308f4ddf626fa8"
+            },
+            "mesh_ops": {
+              "job": "0d27271c246a4d2598eb6a62b98204cc",
+              "request": "fb29c72fbd41bebda94900a59a96e0c95c0b1057ed6b8aea46d0c7cc486c765e",
+              "response": "266fcb51841094fe9232ae8c1c15d16cd43aa812c97792b0c1f7c220230c1d86",
+              "status": "succeeded",
+              "ids": [
+                44
+              ],
+              "output": "8a5ade3531f73f025bd0d9f69c80c5a191aefad48db4ba6052d823019f72a9de"
+            }
+          },
+          "beamset": {
+            "query_entities": {
+              "job": "59b142e27f534ca2ab7e55b68cd8587c",
+              "request": "4acba95614d0e6ec719a53d430a99658737b4b7c076c1c89f2a3e442eec493f9",
+              "response": "4d87830ce30a0b870ff95265b1178d915d4df4dc8d65d4bf9c64218e7276851c",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ]
+            },
+            "create_entities": {
+              "job": "6023c630b0304b4fb0ad18cb27df6106",
+              "request": "d5d6802219c52f506c4af8bcc1b019520dd71ed442d00146d2287a1837d6c5d0",
+              "response": "80ed4ffaa44acc07bf6aee6a06e0759864ab8aabe48a48c0456081a379b40645",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ],
+              "output": "8b4b351af11e5d1749d25bc2a3d60da05f00b2c29d54d1e945ec3e51654a4a5b"
+            },
+            "mesh_ops": {
+              "job": "05fcaa2d8b1b495cae019a942c9e5538",
+              "request": "17b3de81c2922c886e9564534b553b8f9d471d9456caf41db63247d7109ffb1a",
+              "response": "745385491f3154dedcefe19cd24baa9c2015d9733979a56f21b51f60ad5c2aed",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ],
+              "output": "ad41c8b27a98e0874060a77985630f7c33b0d394f4193c83a9f043e5a0b67fbd"
+            }
+          },
+          "nodeset": {
+            "query_entities": {
+              "job": "74133b1924634dfba93a3671a5b95a3e",
+              "request": "faac21c2fbb725c5154dc3abb43abe2e8aeacf5afbece4ef52645d25226656b2",
+              "response": "8afed8693f5ec74ec9d08a8841169f2d2829cf88431f69feeea432f189cebfcd",
+              "status": "succeeded",
+              "ids": [
+                55
+              ]
+            },
+            "create_entities": {
+              "job": "1227005fafd7442ba2799b6d18337c07",
+              "request": "010f2fd3ffcab9a6e5eadd5c7541e16d1914613fe18da9f58ecc36e4b12f1296",
+              "response": "efa8ef96c4a53c52d2b33a715118aa02775415f9dbc723f6599ba8ea3736599c",
+              "status": "succeeded",
+              "ids": [
+                55
+              ],
+              "output": "ae6d8b9f656292093e194f21b97d1d336dda3a8b9a72d5f374ad40b11c8f9f4c"
+            },
+            "mesh_ops": {
+              "job": "f2f53e6a5bc041e3ab3fbac14979b1c3",
+              "request": "e0e818823c554515a21bbb1b826225524592840f0aa21a3436a40b20dc92fcc7",
+              "response": "fb78950c45ee5ad2a0522a5d6636b7071a84d960ebff22ca6e1782647431f0ac",
+              "status": "succeeded",
+              "ids": [
+                55
+              ],
+              "output": "8c0b77075a84bf3e81ba3ddbb31f33231bee25e88ae8ef0dbcef840070a0637d"
+            }
+          }
+        }
+      }
+    },
+    "d79": {
+      "pin": {
+        "head": "ecfc14c6f4c1d07c3f37e2a2da76cbe507d22858",
+        "tree": "92be993ce0bc340f26b38b9f4c44f9d261f8fe74",
+        "snapshot": "7b8ed58792a1c93395e10d96bca548143c7dab713da67a0e654182cceb66b039",
+        "count": 1401,
+        "name": "cont27-captureD79"
+      },
+      "modules": {
+        "src/ls_prepost_mcp/entity_query.py": "bc97249fa63de2c1bfab783dcf8b9e57fe6f5b0ba5d3a15ad7f8a20bcc0f4579",
+        "src/ls_prepost_mcp/domain/model/selectors.py": "acedf76d2a4f43a6c57416980cecbef341be7b9346bd921e2f2099ee4935adbc",
+        "src/ls_prepost_mcp/macro_picks.py": "2e5e962dcc8eb46b1900faf358319edc1f2a334785fbe30862dcdafef9654732",
+        "src/ls_prepost_mcp/domain/model/operations.py": "26ccf7465d197412f73904f5eb0abf7844c7eab00ab8238ebeb1189fd0f7e34f",
+        "src/ls_prepost_mcp/model_target_tools.py": "b90cb0c214562bba0e330fd825177d8314e5f42c52f159399d7ddf069e4b6165",
+        "examples/native/macro_pick/pick.mac": "9665325be72315ace8db30c3fe9c69ff7d1ef64908900aa8cc7726cfa8085aff",
+        "tests/test_entity_endpoint_owners.py": "207fa5ce3e43c636c2ec2091759dcc7d3bd5770335de973a645fb22335c3fe80",
+        "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+        "src/ls_prepost_mcp/domain/model/endpoint_ownership.py": "713302b12c2b3e723143d8124ce4adac6fc5fb054ba5deca558dd31b4acc2b64",
+        "tests/test_part_endpoint_handoff.py": "22979d0e9a785ebadb244278fa594d5ecee18f2c1aedc23540b70101883167b8"
+      },
+      "driver_observations": "1fde338d94429a7e2583458f25216f1b66a276e809120322cd6b65f3243ecaef",
+      "unchanged": true,
+      "runs": {
+        "full": {
+          "beam": {
+            "query_entities": {
+              "job": "9bcb05521c6b4857b92cc4c60633b488",
+              "request": "7ea578c49dbebfd9a1b963f7f963f670a11c8eb6eaa7285373d12ee4e098d2b8",
+              "response": "bfb93f612f7b0db984a198ea79754847e72cb76f528dca598b07202e590478c1",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ]
+            },
+            "create_entities": {
+              "job": "fcc8cb4502a542d0993251da24d845c4",
+              "request": "946a14a6cc6df6d20b5fe299e3983d0559b9b5deeea863773e824ed06119c785",
+              "response": "5cd24ee145aa88d14b47af5bd81d6e199c9733f65d5b7f66574da019526d6fa8",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ],
+              "output": "8b4b351af11e5d1749d25bc2a3d60da05f00b2c29d54d1e945ec3e51654a4a5b"
+            },
+            "mesh_ops": {
+              "job": "9f42b652dbe745d38c30d229630ef9a8",
+              "request": "1b010b5346dfc68e92348179abe36b18b09e99ffdd604dc56a162b8202d3f822",
+              "response": "92bb6ac18c948a71fbd25ff35af714ac0593bc6eb3ce2a85d85a8a135bd0b86a",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ],
+              "output": "ad41c8b27a98e0874060a77985630f7c33b0d394f4193c83a9f043e5a0b67fbd"
+            }
+          },
+          "member": {
+            "query_entities": {
+              "job": "5883aa49fb984ae886609878a6eea23f",
+              "request": "76bac44e05fc4df87ae907224accc9d03d0e256f2fe10ce5c6eedbd49ebe5b67",
+              "response": "0b606e71bf9edea0e8ac8c35946e0cdb780813017c7cc00e91d79a504b25125c",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22,
+                33
+              ]
+            },
+            "create_entities": {
+              "job": "353bdde439d34501b9cd136b318a9637",
+              "request": "7c3c1dadc62e079548a1a42bfc53ee7eb617a2066513dab4b1c15dc77b142767",
+              "response": "7d774aceece66337b28caf7c2bea4f7e4e931e39794c8c326bf0eed6d91bd02b",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22,
+                33
+              ],
+              "output": "2b93faa57ff2e82644a6d1a4c6876807aed3543463e1b237d903fa5e6b2c2573"
+            },
+            "mesh_ops": {
+              "job": "143aa6a3c6b647f1a53532f870a1b433",
+              "request": "f41707ec51f4ed9d335f98c274fd416ee05ac33cce78f869775ccf64b6773af2",
+              "response": "71454355fd46b275af42f0247288cb1855ebfbd5d16bcbd980607397fb996bbb",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22,
+                33
+              ],
+              "output": "16d304b82c9eff545765d42d5b9d6e3243981a04a44c9244a045888bd4cbd558"
+            }
+          },
+          "shared": {
+            "query_entities": {
+              "job": "7652809dc56f4b81b24f18bca5930761",
+              "request": "ae97fb09e5baf247f86e758b11ab49de59f170405baec2271c9db88c5b119dde",
+              "response": "cf92053afefb4afff1a060e95a8dcc10c079d10d5772c51a08f2358a31e01972",
+              "status": "succeeded",
+              "ids": [
+                22
+              ],
+              "owner": {
+                "entity_id": 22,
+                "entity_type": "node",
+                "coordinates": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "part_ids": [
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "material_ids": [
+                  17,
+                  18,
+                  19,
+                  20
+                ]
+              }
+            },
+            "create_entities": {
+              "job": "177ad87dcc5748a4bd00bbb276af037a",
+              "request": "c29eba691c25bb2719c91772c6414c55032d9e51ab608666418e3beec78de859",
+              "response": "7cdf7065d2d7208db3a9424b0c092d94643d48270e5ba6c37597e4e5b76d8434",
+              "status": "succeeded",
+              "ids": [
+                22
+              ],
+              "output": "5cfab5caa5880a3e5afd8142c979aa8812517cecfd464c0c2bfc127de6de7d5d"
+            },
+            "mesh_ops": {
+              "job": "de33f8e4f7a44f14899bbf6109cf6507",
+              "request": "a87266e815c467d6bc3fa34655b926267d56f20821677cbc19d9918cbc50a1f7",
+              "response": "1cf65d28d34932c73fb7d9fc327ef936248b70048ace222fc6c2c234327185c1",
+              "status": "succeeded",
+              "ids": [
+                22
+              ],
+              "output": "2e76b563116baa31d5b78d79eda213791a7f3c227ff561e8d7e6439aa773c9ac"
+            },
+            "prepare_native_program": {
+              "query": "7652809dc56f4b81b24f18bca5930761",
+              "macro": "09ecbef6b24e43128df1117dea51845e",
+              "request": "27693618a31fdfa5731a616c1340f934f19f51dcc2f0eefafef71bcafe0fb9ad",
+              "response": "b6948bc59ba8b317ccacaf3e2c6e66f459bcba57146705a3d4187b7ecc11fe69",
+              "program": "52a6a12df79bb3369eb9632d32e210003150936fd8c53bf699a7a4989ff26df4",
+              "bound": {
+                "job_id": "7652809dc56f4b81b24f18bca5930761",
+                "entity_type": "node",
+                "entity_id": 22
+              }
+            }
+          },
+          "exclude": {
+            "query_entities": {
+              "job": "b939fd57d5114e56ba242aba23e8c76b",
+              "request": "89e17ed750448e4f8982baa84c20463b030a3c5c4690f74ede011ab452b996e5",
+              "response": "2e4717de8d51ef64cef0fa2116b139b97bc7be597b159b057a4507cb250bb5f5",
+              "status": "succeeded",
+              "ids": [
+                11,
+                33
+              ]
+            },
+            "create_entities": {
+              "job": "7342bda6a519427f9309b7035d4dcf06",
+              "request": "0820cb2a175eaaaf2bce0d6a0b485f64c465c131b7bbdd2bc7c2af9cadefa7f9",
+              "response": "279ea61eae736aeac62a33c9d92311bc5f754e57fae4ec80c018c903427b8082",
+              "status": "succeeded",
+              "ids": [
+                11,
+                33
+              ],
+              "output": "8ed0aa9a7bd0996adc574084130cb91a5b469888f1d197c33644ff9c2aedc63f"
+            },
+            "mesh_ops": {
+              "job": "eaf6e53443cf448eaaea5705da626b2d",
+              "request": "24a52ffbc7e9cca1255f612857a0780e26c0f5916d1766003e48a1303f44953a",
+              "response": "1ad2a24aa6b67b58c94db76dcb2b129cdc2bb8b3cbb68293800c2efd590191e5",
+              "status": "succeeded",
+              "ids": [
+                11,
+                33
+              ],
+              "output": "8dd71ccaaf2da1a589402574db385644ea760c6ab9fe0f4daf7b5dfaaadbde45"
+            }
+          },
+          "mixed": {
+            "query_entities": {
+              "job": "587b7027eec745019ffe06058c99db7d",
+              "request": "71c1b912abdd34da164e84dff26968218be36d2adf297d457b2fa32e0a00b67a",
+              "response": "c89c91b4d6fb7fec03564f2cc4a0376ae53d01a43c3e5a0762a2529c8158ebc0",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22,
+                44
+              ]
+            },
+            "create_entities": {
+              "job": "5164a25f9ef04d6d93f2e9fb46af4c4a",
+              "request": "3f1c6c7248077ab1962aea8b363571237956daf510cb4c1377afab4568b5727b",
+              "response": "0771b015029b9a99a6f3827a6f6be13642505cd9718a166d424deb541d35b8a4",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22,
+                44
+              ],
+              "output": "e34156e4656e219487a38d60a68975d3c30e9fd3d18d728b874962fdf0c343a2"
+            },
+            "mesh_ops": {
+              "job": "b19ecd8195fd4c678f23accacb97f788",
+              "request": "a30f61f447b98e311875442b558dcbaf38de71467c455c15c863985543b5ceab",
+              "response": "b26bd82c6cfafd98a89f65a3fc5cfe76d400d89939eb14e71cbd7b6b17aab69e",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22,
+                44
+              ],
+              "output": "3e27d38c6619a01b55bb3c50a6e693b03ea7f72655d56658160ec72913eae5fb"
+            }
+          },
+          "beamset": {
+            "query_entities": {
+              "job": "7d4229041d9645d19e082e919b36f56f",
+              "request": "1940911bd7a7db81cb3fa847a83adbaab9035649b08a938ea90c6fca68013828",
+              "response": "1e37b0701453629ffa3e9d971425297ca9475858fb3fd6571cdfa309d2a60541",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ]
+            },
+            "create_entities": {
+              "job": "a6054d30786d441595e05a546b17f39d",
+              "request": "dabe99623ae073b03691f35f1598ff53246a1d7e9aa5b25934062ae0e3a43854",
+              "response": "808bfce5ea5494b27713169bb7a5c0b759b938522cc533ae39fb1f0fbfc62f52",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ],
+              "output": "8b4b351af11e5d1749d25bc2a3d60da05f00b2c29d54d1e945ec3e51654a4a5b"
+            },
+            "mesh_ops": {
+              "job": "16d651aa9c2447818f94ef002b2825bb",
+              "request": "c81a5502e59f4d6a3f23ebf8826dc37a5bbf9916c7002b882b913a51c7c228dd",
+              "response": "94c50868c0e75f7f67e0a069347d0e96e49eebad48386ad0a489e0f4cc269789",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ],
+              "output": "ad41c8b27a98e0874060a77985630f7c33b0d394f4193c83a9f043e5a0b67fbd"
+            }
+          },
+          "nodeset": {
+            "query_entities": {
+              "job": "ed1d4a5abd98490f980dbbb492501dbf",
+              "request": "22f99e7134d49fe708df545f6a22078db7c3c07b9d49cfb995e083eaa774d08a",
+              "response": "a43c545d15a8e7aa34c58b87baab36491a02def92778916803c7a538292d2395",
+              "status": "succeeded",
+              "ids": [
+                55
+              ]
+            },
+            "create_entities": {
+              "job": "6c9d1a416e7442a8a254aa0ea36abbc9",
+              "request": "4ebca155e4eb9aaa6361a2567ae4dd9ee2e499a5ce382e72fbdc5669942f38ac",
+              "response": "e5b85be9d7461e41d06fea4cc8d257c3a53d7c16d63a47d68559c75f5af6402e",
+              "status": "succeeded",
+              "ids": [
+                55
+              ],
+              "output": "ae6d8b9f656292093e194f21b97d1d336dda3a8b9a72d5f374ad40b11c8f9f4c"
+            },
+            "mesh_ops": {
+              "job": "7ea9c4eb18dd4ccca0cd796ee7fcda75",
+              "request": "337319ca4a1c6dcf85f7d3d282c204f0192454683b808a90a018b6e7b77c20ff",
+              "response": "dd576b83cea93cc0dd2c31af0d955612dd8b08645013788ffe61aa14d0800f2d",
+              "status": "succeeded",
+              "ids": [
+                55
+              ],
+              "output": "8c0b77075a84bf3e81ba3ddbb31f33231bee25e88ae8ef0dbcef840070a0637d"
+            }
+          }
+        },
+        "compact": {
+          "beam": {
+            "query_entities": {
+              "job": "ac21af5b0903429399411f34bd8553f0",
+              "request": "80af9b04716f836d31d3f86026cfb6e278b2269f1d8a5014af113a8e9b3fe50d",
+              "response": "d04ab6761bc562b8167ac490815bf6a91ac10adb173210ae2056a03cda6137c6",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ]
+            },
+            "create_entities": {
+              "job": "eb9b5db2232c4213a9c7bef92b682646",
+              "request": "b6926b42a93cedeba9c0258a7cc31736896db46cde7eb8ac665be80bfb9fd7dd",
+              "response": "7120d25c869ee20e7126cf589cbfc78ea55293ae33f5a980a192c3191322cb79",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ],
+              "output": "8b4b351af11e5d1749d25bc2a3d60da05f00b2c29d54d1e945ec3e51654a4a5b"
+            },
+            "mesh_ops": {
+              "job": "2486c7c46d32499aa0f7ea7e058f96ef",
+              "request": "505e52f62f7452fbfd6edd03223766e9035fdf9c89b82a96fc0e4d674b5b5fb6",
+              "response": "4f54e563ae11e1d47366086d4e66bf844dafe13331cbf4ce10f61eef4ec4166d",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ],
+              "output": "ad41c8b27a98e0874060a77985630f7c33b0d394f4193c83a9f043e5a0b67fbd"
+            }
+          },
+          "member": {
+            "query_entities": {
+              "job": "b44ee8a6080e4f11ac2f8ea5df2a5e79",
+              "request": "ace17ae0c60c5a05899c7af8e914cfd5a4211fca95dac53c80090b09e32b48b6",
+              "response": "527bc340fbf4c4c1a5136eea401441de862d5a20c4326db9d93a13aba01f0f0d",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22,
+                33
+              ]
+            },
+            "create_entities": {
+              "job": "da5246d9c7874ac1aa86cfc1f345bc07",
+              "request": "e8d3483d31c89c3c3894dd9e7195b8cf4c909c3c9f28d0e1c4342642588f1aa6",
+              "response": "7bae8725184f835415f58227713f8aef725019e871b67bcfd520aab32113dd5b",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22,
+                33
+              ],
+              "output": "2b93faa57ff2e82644a6d1a4c6876807aed3543463e1b237d903fa5e6b2c2573"
+            },
+            "mesh_ops": {
+              "job": "33e281b58da441c483a5b050cb2e3344",
+              "request": "bc4d84add2fd25c95059a5cfdd73616e1d3983083bbe27c6c8219f1253bf7006",
+              "response": "b941202881f52585d28596d22b4e47acf0295d8b1f61f418651f10994eeebebe",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22,
+                33
+              ],
+              "output": "16d304b82c9eff545765d42d5b9d6e3243981a04a44c9244a045888bd4cbd558"
+            }
+          },
+          "shared": {
+            "query_entities": {
+              "job": "d16ca5b0a17644d6a4b55608ee5a2007",
+              "request": "e5253cff88bb0f8926a573adb6db1a4638da412bfae9b783dd273a67259098f9",
+              "response": "930a150ea735c2b91213f3ae99b5b7b6125f776889fdcc43fe5abd36cec53fc9",
+              "status": "succeeded",
+              "ids": [
+                22
+              ],
+              "owner": {
+                "entity_id": 22,
+                "entity_type": "node",
+                "coordinates": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "part_ids": [
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "material_ids": [
+                  17,
+                  18,
+                  19,
+                  20
+                ]
+              }
+            },
+            "create_entities": {
+              "job": "2aecf61523374274a806562c65916001",
+              "request": "0462cffee58a09a219bb747c4b47ba10685120f6ee7e0faf697ca2f7ded28212",
+              "response": "3469fb8b60627375dd8228621d2245e647a52c000139a666a117211e0fe87e8c",
+              "status": "succeeded",
+              "ids": [
+                22
+              ],
+              "output": "5cfab5caa5880a3e5afd8142c979aa8812517cecfd464c0c2bfc127de6de7d5d"
+            },
+            "mesh_ops": {
+              "job": "d26a7692153d472d9e0d266b0932034e",
+              "request": "21c9302f2d55991fc6d2adb7f251ce38e80e8a857efd8a1dc2df5d13ed2ad6a6",
+              "response": "9540b4ed548ea0b3061f5870da42e908b3c7fc953d27d2dc9bc307d4d121216a",
+              "status": "succeeded",
+              "ids": [
+                22
+              ],
+              "output": "2e76b563116baa31d5b78d79eda213791a7f3c227ff561e8d7e6439aa773c9ac"
+            },
+            "prepare_native_program": {
+              "query": "d16ca5b0a17644d6a4b55608ee5a2007",
+              "macro": "28b877752a504ab68020d84dee082e29",
+              "request": "c41f6d5cbc59161bf13ebc2fc9a323a095396cf9248f05d08190b70011014dc5",
+              "response": "0f6e2712a99667630ed3440bb1836eb2a5ac4ee5dd8d0ce327bd8a6ca462715c",
+              "program": "52a6a12df79bb3369eb9632d32e210003150936fd8c53bf699a7a4989ff26df4",
+              "bound": {
+                "job_id": "d16ca5b0a17644d6a4b55608ee5a2007",
+                "entity_type": "node",
+                "entity_id": 22
+              }
+            }
+          },
+          "exclude": {
+            "query_entities": {
+              "job": "b9636a1d4e094838b2489e05017aa32b",
+              "request": "1504529fa0ca8986f61a311f5b323c5b67158bfe83639334ae9d37da4c50c400",
+              "response": "89b3da226a264fb15e104d16152f9c5e7666f5a0efeb77b00e6184b77d1e4ea4",
+              "status": "succeeded",
+              "ids": [
+                11,
+                33
+              ]
+            },
+            "create_entities": {
+              "job": "a245fbd0958b444f94d06198bf5ee225",
+              "request": "9de2ac678437942678236edfb66509a49d3049b7128eaecf89e68d9764a46d25",
+              "response": "5d42fe5c33ab08b2c187ac888f6dbd7ec0038e5df7ea90711f0c91f83054bf24",
+              "status": "succeeded",
+              "ids": [
+                11,
+                33
+              ],
+              "output": "8ed0aa9a7bd0996adc574084130cb91a5b469888f1d197c33644ff9c2aedc63f"
+            },
+            "mesh_ops": {
+              "job": "38db89503a274e709bf1058710ba1a81",
+              "request": "56b6062fdcda3446616d556b422a8b8f32b317c21562783a875863294273e028",
+              "response": "10102266563eb0c922ee2c9fdd367f850ca2f3610b0102ecbe6a0853a076a786",
+              "status": "succeeded",
+              "ids": [
+                11,
+                33
+              ],
+              "output": "8dd71ccaaf2da1a589402574db385644ea760c6ab9fe0f4daf7b5dfaaadbde45"
+            }
+          },
+          "mixed": {
+            "query_entities": {
+              "job": "4b1ff0b953784b95874efdb00cd8b52e",
+              "request": "f45fd93ff75c4bf20a0d2e409e8277e5c58f172a8d734c8b33c4395f89948f60",
+              "response": "40f77eea819ad5041dfffd44be156ebee032cc4cd6bcb60cd2f4917c3ade3ed4",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22,
+                44
+              ]
+            },
+            "create_entities": {
+              "job": "4cf6af7d526741e6a1338a82ff0c3801",
+              "request": "9d381cb1ac3e99481bd81856b631b80367c51b609e5db9925d66884d6f6f8829",
+              "response": "b9c29ef9fbf2b82bf9094e4bba90817705bbd0c9d3f4ee67f87d7a41546d48f1",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22,
+                44
+              ],
+              "output": "e34156e4656e219487a38d60a68975d3c30e9fd3d18d728b874962fdf0c343a2"
+            },
+            "mesh_ops": {
+              "job": "96ff6c1201064835b6c8dee3d69dbe5e",
+              "request": "3feb225f0ccb6071c579de29039389a129870a7d75d21292133032b16b117106",
+              "response": "d0f1b8be63cb0383451882454d6941c3c5ff96c5288d266cb920de9940f71c00",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22,
+                44
+              ],
+              "output": "3e27d38c6619a01b55bb3c50a6e693b03ea7f72655d56658160ec72913eae5fb"
+            }
+          },
+          "beamset": {
+            "query_entities": {
+              "job": "cc2983b22069449a8067c704f0d7d367",
+              "request": "f88ba14b47791d10e8c6028eaa8775ac12f55ddfd9927cdd2569ba3df9fb4e4f",
+              "response": "d30466d07dd163a1011cfea582e60694e8792cb3f9f3e39db62340fff24e79be",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ]
+            },
+            "create_entities": {
+              "job": "ca42947745bf4e8294df41c11c216d04",
+              "request": "ba2dfeba32edb142c145247b0919572d6d287c3b0bc0f44ca9f53acd8730c155",
+              "response": "f2e25c76615349a8f79b993cb695b2d62fd7a0b01c93f7afd30fb1211b77d599",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ],
+              "output": "8b4b351af11e5d1749d25bc2a3d60da05f00b2c29d54d1e945ec3e51654a4a5b"
+            },
+            "mesh_ops": {
+              "job": "17d62b75fd2047bcb04dc206988969d4",
+              "request": "fc704113b2fb19f9ef92b2b87d26f2442e578675f5af60436fdeec7843eca2d4",
+              "response": "07995dfe5de32f7fe48fba2b324258ae07e8975a098ebfa1ae373b70569f2895",
+              "status": "succeeded",
+              "ids": [
+                11,
+                22
+              ],
+              "output": "ad41c8b27a98e0874060a77985630f7c33b0d394f4193c83a9f043e5a0b67fbd"
+            }
+          },
+          "nodeset": {
+            "query_entities": {
+              "job": "923bd41f3ee142ffa5d5d325a8b7a6c0",
+              "request": "017f392297f8255f3eed1230e235b912607fb27bd5c706b58c125092a662de05",
+              "response": "65f69f1cb5eb79e73602b33a4cc03278bbfbf18d260288b160be39b8e5ba44d9",
+              "status": "succeeded",
+              "ids": [
+                55
+              ]
+            },
+            "create_entities": {
+              "job": "dcf1ba17af3340d4a5bf61a3bbc8dee4",
+              "request": "03166633da269fb6fc3e0819ba51d857e0cf8ad281267afac1cbb33d263527eb",
+              "response": "2e38a4629abb0961c1652bdfcf98e9812c996bac20ca3b812a929cee9296164e",
+              "status": "succeeded",
+              "ids": [
+                55
+              ],
+              "output": "ae6d8b9f656292093e194f21b97d1d336dda3a8b9a72d5f374ad40b11c8f9f4c"
+            },
+            "mesh_ops": {
+              "job": "5519f469d8194735be622acb4fc30a6b",
+              "request": "9ad94d0752720dd3da059b1cd20d4ed0c622c5b421e1e8b5e6f7bac41177db2b",
+              "response": "ca88de10b8c01a0ef63123e11bc23a7a0e691001ab66fc7c72943bb087baace4",
+              "status": "succeeded",
+              "ids": [
+                55
+              ],
+              "output": "8c0b77075a84bf3e81ba3ddbb31f33231bee25e88ae8ef0dbcef840070a0637d"
+            }
+          }
+        }
+      }
+    }
+  }
+}

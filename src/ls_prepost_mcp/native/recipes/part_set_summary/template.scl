@@ -1,0 +1,38 @@
+/*LS-SCRIPT*/
+define:
+void main(void){
+  Int n,m,i,j,ne,ok=1;
+  Int *ids=NULL,*types=NULL,*counts=NULL,*elements=NULL;
+  FILE *fp;
+  n=SCLGetDataCenterInt("num_parts");
+  ne=SCLGetDataCenterInt("num_elements");
+  if(n<1 || n>100000 || ne<1 || ne>1000000)return;
+  ExecuteCommand("genselect clear");
+  ExecuteCommand("genselect target part");
+  ExecuteCommand("genselect part add setpart {{set_id}}");
+  m=SCLGetDataCenterInt("num_selection");
+  if(m<1 || m>n)return;
+  ids=malloc(m*sizeof(Int));
+  if(SCLGetDataCenterIntArray("selection_ids",&ids,0,0)!=m)return;
+  types=malloc(m*sizeof(Int));counts=malloc(m*sizeof(Int));elements=malloc(ne*sizeof(Int));
+  for(i=0;i<m;i=i+1){
+    types[i]=SCLInquiryPartTypeU(ids[i]);
+    if(types[i]<1 || types[i]>4){ok=0;break;}
+    counts[i]=SCLGetDataCenterIntArray("elemofpart_ids",&elements,1,ids[i]);
+    if(counts[i]<1 || counts[i]>ne){ok=0;break;}
+    for(j=0;j<counts[i];j=j+1){
+      if(SCLGetUserPartIDFromUserElementID(elements[j],types[i])!=ids[i]){ok=0;break;}
+    }
+    if(!ok)break;
+  }
+  if(ok){
+    fp=fopen("part_set.csv","w");
+    if(fp!=NULL){
+      fprintf(fp,"part_id,type,element_count\n");
+      for(i=0;i<m;i=i+1)fprintf(fp,"%d,%d,%d\n",ids[i],types[i],counts[i]);
+      fclose(fp);
+    }
+  }
+  free(elements);free(types);free(counts);free(ids);
+}
+main();

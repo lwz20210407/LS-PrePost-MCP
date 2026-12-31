@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "task": "A05",
+  "base_commit": "b017fa74d917a125c60bd52605eeee14b0807165",
+  "client_sha256_lf": "d524c370c38c1779415341c67ffa8734f1aa440825801715529a75b8cdd39be8",
+  "model": "spotweld-iii",
+  "model_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+  "source_sha256": {
+    "AB": "fe26e3cc4b96069808e61f930e588216bba36c3d4cc9d55c7b8c244d32ec90ab",
+    "BA": "390c16d4bdd1a232dd2bb883384231696fb7fad94afdc60a838dc8c4d4921a8a"
+  },
+  "selections": {
+    "joint.k": {
+      "macro": "joint",
+      "selection_kind": "pick_node",
+      "parameters": {
+        "probe": 101,
+        "target": "joint.k"
+      },
+      "overrides": {},
+      "replay_sha256": "324adfd1bd08e4585e65d201280531a07d098bed9ea082828718c44cd353d3fa",
+      "bundle_sha256": "b634292c6b25fa6083d0f18fd825163344bf27501d0ed2a9425202d4e2346a9d",
+      "commands_sha256": "aeb9a8d197bd5ae6b8f1ba5fe9ab2733f6642c7ba5953916eb3ff0b390b1ca73",
+      "selected_ids": [
+        101
+      ]
+    },
+    "panel.k": {
+      "macro": "panel",
+      "selection_kind": "shells_of_part",
+      "parameters": {
+        "probe": 2,
+        "target": "panel.k"
+      },
+      "overrides": {},
+      "replay_sha256": "b4bf32efa274ea5495117116c9a32b223df3fb75ff8b5f581a178afdb2bf2c53",
+      "bundle_sha256": "8346305d7bb676e9d650b30c28f5f3bb9d0f548de3ddbf167c089dccee908be4",
+      "commands_sha256": "b80d74ef763d7b39d23a84b181bc8c17b3fc2c38e64fb1e8ae641f7b37c6ce02",
+      "selected_ids": [
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224
+      ]
+    },
+    "alternate.k": {
+      "macro": "joint",
+      "selection_kind": "pick_node",
+      "parameters": {
+        "probe": 102,
+        "target": "alternate.k"
+      },
+      "overrides": {
+        "probe": 102,
+        "target": "alternate.k"
+      },
+      "replay_sha256": "0232d0c76a6bcfb22817def779e3f655fb2802b0d4d7f68548351dd98b7ef33a",
+      "bundle_sha256": "6e7d42117df6a67c2ad22d580f3630d9a46f155fd0a6164f7540aa3f5ee182ee",
+      "commands_sha256": "b7595bf0209dedba38a3c5987ae7faf200f219a6569681cce44e2777a032d4d8",
+      "selected_ids": [
+        102
+      ]
+    }
+  },
+  "batches": [
+    {
+      "profile": "compact",
+      "file_version": "4.14.0.1",
+      "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "runs": [
+        {
+          "order": "AB",
+          "position": 1,
+          "export_name": "joint.k",
+          "status": "succeeded",
+          "macro_job_id": "143720647e954831a76f8205d4232d6e",
+          "prepared_job_id": "16184109311348ebb7dfcbd02ad0d2c4",
+          "native_job_id": "3a461c3bb93a443bbcc825ab6aa93c3e",
+          "export_sha256": "4714fd87400cc5d0a921f5a9f9523d9717ba6ab6e7b374c607a7470048ec95db",
+          "trace_sha256": "16a39c9bcf897486743bfb8c5e21ffb1fc5c6a97cc16d47aaeefc16d533911f2",
+          "ready_sha256": "f934391ba2f4c32530f5ac510505c4a13e53f8b15d46c7e6418d019a3771c024",
+          "selection_sha256": "751f8226822cfae0b457c1e5e85a6d130534ef7e4a68d5e4ae80e7a24f28438b"
+        },
+        {
+          "order": "AB",
+          "position": 2,
+          "export_name": "panel.k",
+          "status": "succeeded",
+          "macro_job_id": "8d229cfb9c2d481ca93fede89c893702",
+          "prepared_job_id": "92f8951078304e62a4183484ca5ecbb3",
+          "native_job_id": "eac5f5f041c446b8a764d904a7ab6af8",
+          "export_sha256": "f3292ab5699c17322f87999d230bae80e6914c41bd47ad9895b66eaa604cb9cb",
+          "trace_sha256": "59261d9a86d1dfa70581fcae9eeb6d7060c98d8d11c3e5d2ef1298ee25cafb47",
+          "ready_sha256": "f934391ba2f4c32530f5ac510505c4a13e53f8b15d46c7e6418d019a3771c024",
+          "selection_sha256": "dc9886b1f39d1c324b77056399fefedadc6b507ab18f5bfd0c95614502ef02c2"
+        },
+        {
+          "order": "AB",
+          "position": 1,
+          "export_name": "alternate.k",
+          "status": "succeeded",
+          "macro_job_id": "61a28bef2f984953bd001cb9d3cc15b1",
+          "prepared_job_id": "650a622c095849fc97e467113fd42381",
+          "native_job_id": "40789b9a5a2948bfb1f878e724da6264",
+          "export_sha256": "a2e7c029beb837496394646e122a9929745efb42305a1a305ab228c4efd749b3",
+          "trace_sha256": "4660534f28ab161b37e0a146d17e4b4b0e79ef2098a4fb4fda5dd4211c5cdd27",
+          "ready_sha256": "f934391ba2f4c32530f5ac510505c4a13e53f8b15d46c7e6418d019a3771c024",
+          "selection_sha256": "9da2c29db9aa585e9b21b7164f00a85a188e9ccae8cc66bd0aefa8428ba0d59a"
+        },
+        {
+          "order": "BA",
+          "position": 2,
+          "export_name": "joint.k",
+          "status": "succeeded",
+          "macro_job_id": "0faf99162f994f4e859e0f6bfd96fbbf",
+          "prepared_job_id": "99ac840d3e31498c925e2eecb891d36b",
+          "native_job_id": "48a47f00911c49878088520125e11e73",
+          "export_sha256": "208720445ce7aabcfe4591d40a5598dc0ae20e5d8fe425452a019b9cac2a3512",
+          "trace_sha256": "a8bf49ab5af40f6cb382ecb8924459aa0fe9d48866fb5cce7e8877cbc3c314f5",
+          "ready_sha256": "f934391ba2f4c32530f5ac510505c4a13e53f8b15d46c7e6418d019a3771c024",
+          "selection_sha256": "751f8226822cfae0b457c1e5e85a6d130534ef7e4a68d5e4ae80e7a24f28438b"
+        },
+        {
+          "order": "BA",
+          "position": 1,
+          "export_name": "panel.k",
+          "status": "succeeded",
+          "macro_job_id": "7f6031babc014dcc894946b2d9004af8",
+          "prepared_job_id": "510213c66cfc44c0908856873feb706e",
+          "native_job_id": "6ed6271d92434ad6a01d3a3478be1337",
+          "export_sha256": "2b7312bb52577a691ab2e2508f762c18b04ceff6829a2ebd05b283b80648500f",
+          "trace_sha256": "c92cbdb3e8ecf7d95218d761865412e6d20a3dfb7e7b777b5b94536bd7152717",
+          "ready_sha256": "f934391ba2f4c32530f5ac510505c4a13e53f8b15d46c7e6418d019a3771c024",
+          "selection_sha256": "dc9886b1f39d1c324b77056399fefedadc6b507ab18f5bfd0c95614502ef02c2"
+        },
+        {
+          "order": "BA",
+          "position": 2,
+          "export_name": "alternate.k",
+          "status": "succeeded",
+          "macro_job_id": "5f994fe223a642749f6d04ad6aa0a62c",
+          "prepared_job_id": "d8b51631b6314a4c8aa332ce36d03109",
+          "native_job_id": "950b2b7ad1244613afc6eafd6d4db8c5",
+          "export_sha256": "488833161d93728a84f8c1ee73522aa1d8b12b9d26f0c13136d1073c076c17c2",
+          "trace_sha256": "63489b444db341a4ae8d30cd45c71d1f27f2777760f356fa157a1d1670ad0594",
+          "ready_sha256": "f934391ba2f4c32530f5ac510505c4a13e53f8b15d46c7e6418d019a3771c024",
+          "selection_sha256": "9da2c29db9aa585e9b21b7164f00a85a188e9ccae8cc66bd0aefa8428ba0d59a"
+        }
+      ],
+      "policy": "best_effort",
+      "trace_build": "2027 R1 (v4.14)"
+    }
+  ],
+  "preceding_sha256_lf": "1c8e4402a205dd7eb27f1e4c7821a8935c3b529cb2a5bd54eedc6c5f6a714eae"
+}

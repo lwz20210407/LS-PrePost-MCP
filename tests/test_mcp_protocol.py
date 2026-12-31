@@ -63,6 +63,23 @@ def test_compact_stdio_discovers_validates_and_executes_on_demand(tmp_path):
                 await session.initialize()
                 listing = await session.list_tools()
                 assert len(listing.tools) == 3
+                assert all(t.inputSchema.get("additionalProperties") is False for t in listing.tools)
+                base = dict(operation="list_jobs", execution="direct", arguments={})
+                for name, fields in (
+                    ("lspp_find_operations", dict(limti=5)),
+                    ("lspp_describe_operation", dict(operation="list_jobs", session="other")),
+                    ("lspp_run_operation", dict(base, dry_run=True)),
+                    ("lspp_run_operation", dict(base, preveiw=True)),
+                    ("lspp_run_operation", dict(base, preview="false")),
+                    ("lspp_run_operation", dict(base, preview=1)),
+                    ("lspp_run_operation", dict(base, arguments="{}")),
+                ):
+                    rejected = await session.call_tool(name, fields)
+                    assert rejected.isError, (name, fields)
+                preview = await session.call_tool("lspp_run_operation", dict(base, preview=True))
+                assert not preview.isError
+                plan = json.loads(preview.content[0].text)
+                assert plan["status"] == "planned" and plan["executed"] is False
                 description = await session.call_tool("lspp_describe_operation", dict(operation="search_commands"))
                 assert not description.isError and "query" in json.loads(description.content[0].text)["input_schema"]["properties"]
                 result = await session.call_tool("lspp_run_operation", dict(operation="search_commands", execution="direct", arguments=dict(query="runpython", limit=1)))

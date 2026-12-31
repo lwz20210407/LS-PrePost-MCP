@@ -1,0 +1,1366 @@
+{
+  "host_sha256": "7f3fef6766447e05dcff67c4b3456bef8d44c87fa2de98419343e7ac3a7aac9c",
+  "initial_host": {
+    "t1": "ab5aeb232c2d81eea011616f39423f1b2129ad706e284e8e7c5aadbe30875944",
+    "t2": "1056a7f03b5394273a288678a858e34d48c495bd80182aeede0c820fdb2a6bc1"
+  },
+  "measured": [
+    {
+      "build": "413",
+      "caller_thresholds": {
+        "aspect_ratio": 1.5
+      },
+      "check": "failed",
+      "checks": {
+        "all_blocks_read": "passed",
+        "audit_coverage": "missing",
+        "caller_quality_limits": "missing",
+        "coincident_nodes": "passed",
+        "defect:dangling_references": "failed",
+        "defect:solids_with_undefined_nodes": "failed",
+        "input_diagnostics": "failed",
+        "keyword_findings": "failed",
+        "keyword_report": "passed",
+        "objective_defects": "failed",
+        "quality_coverage": "missing",
+        "unused_definitions": "passed"
+      },
+      "coincident_nodes": {
+        "count": 0,
+        "mode": "within_tolerance",
+        "pairs": [],
+        "tolerance": 1e-06,
+        "truncated": false
+      },
+      "complete": false,
+      "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "counts": {
+        "elements": 5,
+        "nodes": 24,
+        "states": 1
+      },
+      "coverage_gaps": [
+        "Incomplete keyword or mesh coverage",
+        "Cells with missing nodes cannot be graded",
+        "Review separate native import diagnostics"
+      ],
+      "host_coverage": {
+        "complete": false,
+        "not_evaluated": [
+          {
+            "count": 1,
+            "ids": [
+              1
+            ],
+            "ids_truncated": false,
+            "keyword": "*ELEMENT_SOLID",
+            "reason": "undefined node references"
+          }
+        ],
+        "thresholds_incomplete": [
+          "aspect_ratio"
+        ]
+      },
+      "host_reply_sha256": "23504187983ee970a0b125fea2950e9274fe45a81a0765e2ffb093605a3b7a4d",
+      "host_sha256": "7f3fef6766447e05dcff67c4b3456bef8d44c87fa2de98419343e7ac3a7aac9c",
+      "input_uid": "5fecac852eb242329b138aa8565d6610",
+      "issues": [
+        {
+          "entity": "NODE",
+          "entity_id": 90,
+          "kind": "undefine",
+          "source": "keyword_check"
+        },
+        {
+          "entity": "NODE_NODE",
+          "entity_id": 19,
+          "kind": "unref",
+          "source": "keyword_check"
+        },
+        {
+          "entity": "node",
+          "entity_id": 90,
+          "kind": "dangling_references",
+          "source": "check_model"
+        },
+        {
+          "entity": "element",
+          "entity_id": 1,
+          "kind": "solids_with_undefined_nodes",
+          "source": "check_model"
+        }
+      ],
+      "mode": "p09t1",
+      "profile": "compact",
+      "program": {
+        "command_echo_sha256": "3c49afe77392ca1b246c0e94e23ab79036a835b5033ca89ad986ee01ae46cb1f",
+        "counts": {
+          "elements": 5,
+          "nodes": 24,
+          "states": 1
+        },
+        "engine_status": "unverified",
+        "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+        "file_version": "4.13.0.1",
+        "finished_at": "2026-12-27T21:42:48.080664+00:00",
+        "fixed_file_version": "4.13.0.1",
+        "graphics": false,
+        "isolation": "windows_job",
+        "job_id": "ec8baee0e5544659b06487c340287702",
+        "launch_mode": "c",
+        "manifest_sha256": "2ef0d569df1153f68a339fe14e243213107397b4feab2c2cbadcd7754de6dd48",
+        "model_sha256": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+        "native_log_sha256": "6e46082fd78de9e905c7acd5b1f3a47c39a606801700106ea4003fd19c6ccee4",
+        "prepared": "03b6bd90ac884a4d97e12cec0aa28fc3",
+        "process_id": 37676,
+        "program_sha256": "a8e454acb8ab9cd109e9c370b4e5043541f932a1a56fadd76f27baf539676e4e",
+        "resource_conflict": false,
+        "returncode": 0,
+        "runtime_verified": false,
+        "source_modified": false,
+        "started_at": "2026-12-27T21:42:46.242607+00:00",
+        "timed_out": false
+      },
+      "receipt": "033fbdab19e51c7fba0cdb3044fb753d835c744a83c358f63e3535dec519ada7",
+      "recipe_result_sha256": "8c11c8ec4f410da219de4a6ba5092e10f126722d9af803b83ae2560b5912f84d",
+      "reply_sha256": "8ed3f3f3efade1fa85d8c15e02c240a53ec29c60e0654a45f307564cfc992316",
+      "report_sha256": "e6bef055dc40b56504f5d4844fcdbd6d1863a30e2643fed1f2d4877c338c7c09",
+      "request": "1cee6fbb311e4354227da4676ad936874d56ed334f87d708d7e920bee5f4147f",
+      "source": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+      "threshold_violations": 0,
+      "totals": {
+        "error": 0,
+        "undefine": 1,
+        "unref": 1,
+        "warning": 0
+      },
+      "unresolved_node": 90,
+      "version": "4.13.0.1"
+    },
+    {
+      "build": "413",
+      "caller_thresholds": {
+        "aspect_ratio": 1.5
+      },
+      "check": "failed",
+      "checks": {
+        "all_blocks_read": "passed",
+        "audit_coverage": "missing",
+        "caller_quality_limits": "missing",
+        "coincident_nodes": "passed",
+        "defect:dangling_references": "failed",
+        "defect:solids_with_undefined_nodes": "failed",
+        "input_diagnostics": "failed",
+        "keyword_findings": "failed",
+        "keyword_report": "passed",
+        "objective_defects": "failed",
+        "quality_coverage": "missing",
+        "unused_definitions": "passed"
+      },
+      "coincident_nodes": {
+        "count": 0,
+        "mode": "within_tolerance",
+        "pairs": [],
+        "tolerance": 1e-06,
+        "truncated": false
+      },
+      "complete": false,
+      "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "counts": {
+        "elements": 5,
+        "nodes": 24,
+        "states": 1
+      },
+      "coverage_gaps": [
+        "Incomplete keyword or mesh coverage",
+        "Cells with missing nodes cannot be graded",
+        "Review separate native import diagnostics"
+      ],
+      "host_coverage": {
+        "complete": false,
+        "not_evaluated": [
+          {
+            "count": 1,
+            "ids": [
+              1
+            ],
+            "ids_truncated": false,
+            "keyword": "*ELEMENT_SOLID",
+            "reason": "undefined node references"
+          }
+        ],
+        "thresholds_incomplete": [
+          "aspect_ratio"
+        ]
+      },
+      "host_reply_sha256": "657ec68c1274ccf2f851f9e811899e214350b9095face32c23890c045ddeb337",
+      "host_sha256": "7f3fef6766447e05dcff67c4b3456bef8d44c87fa2de98419343e7ac3a7aac9c",
+      "input_uid": "5fecac852eb242329b138aa8565d6610",
+      "issues": [
+        {
+          "entity": "NODE",
+          "entity_id": 90,
+          "kind": "undefine",
+          "source": "keyword_check"
+        },
+        {
+          "entity": "NODE_NODE",
+          "entity_id": 19,
+          "kind": "unref",
+          "source": "keyword_check"
+        },
+        {
+          "entity": "node",
+          "entity_id": 90,
+          "kind": "dangling_references",
+          "source": "check_model"
+        },
+        {
+          "entity": "element",
+          "entity_id": 1,
+          "kind": "solids_with_undefined_nodes",
+          "source": "check_model"
+        }
+      ],
+      "mode": "p09t2",
+      "profile": "compact",
+      "program": {
+        "command_echo_sha256": "652aed948e15a6c65249e77a4b88a3f04e77eefdb2c2b18f7c33d43e250f7725",
+        "counts": {
+          "elements": 5,
+          "nodes": 24,
+          "states": 1
+        },
+        "engine_status": "unverified",
+        "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+        "file_version": "4.13.0.1",
+        "finished_at": "2026-12-27T21:43:03.554359+00:00",
+        "fixed_file_version": "4.13.0.1",
+        "graphics": false,
+        "isolation": "windows_job",
+        "job_id": "fe3f6f7bfa1f4079ad66337c3451f70d",
+        "launch_mode": "c",
+        "manifest_sha256": "79c7398c982d8c1a95fbdb40a06d253c58d4385b8995cb175d1151c63d727560",
+        "model_sha256": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+        "native_log_sha256": "eb571b63e782a2da2c6cffafa6bd375eb76477b5560ea620483b3b9bdfdbb245",
+        "prepared": "9f71a76ee69040bf8f25c09e40dc4b90",
+        "process_id": 40048,
+        "program_sha256": "a8e454acb8ab9cd109e9c370b4e5043541f932a1a56fadd76f27baf539676e4e",
+        "resource_conflict": false,
+        "returncode": 0,
+        "runtime_verified": false,
+        "source_modified": false,
+        "started_at": "2026-12-27T21:43:01.789706+00:00",
+        "timed_out": false
+      },
+      "receipt": "e60b1e47b890d963c759b93147c0b8ad7a42e93d9f9ce2b87c8c40b05cb31466",
+      "recipe_result_sha256": "f53369fc831632f5fbb77e12632da783f5637260d04d6416a30f435ade8c27e2",
+      "reply_sha256": "1ad3de598b2c2629cebb1b092b077f664a132c086c1cc28f58914742fe32dd57",
+      "report_sha256": "e6bef055dc40b56504f5d4844fcdbd6d1863a30e2643fed1f2d4877c338c7c09",
+      "request": "e799c43fba703eb3e2d92fb390195eb19fb21d44c0ee74663edb5ceaa6aa9a1a",
+      "source": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+      "threshold_violations": 0,
+      "totals": {
+        "error": 0,
+        "undefine": 1,
+        "unref": 1,
+        "warning": 0
+      },
+      "unresolved_node": 90,
+      "version": "4.13.0.1"
+    },
+    {
+      "build": "414",
+      "caller_thresholds": {
+        "aspect_ratio": 1.5
+      },
+      "check": "failed",
+      "checks": {
+        "all_blocks_read": "passed",
+        "audit_coverage": "missing",
+        "caller_quality_limits": "missing",
+        "coincident_nodes": "passed",
+        "defect:dangling_references": "failed",
+        "defect:solids_with_undefined_nodes": "failed",
+        "input_diagnostics": "failed",
+        "keyword_findings": "failed",
+        "keyword_report": "passed",
+        "objective_defects": "failed",
+        "quality_coverage": "missing",
+        "unused_definitions": "passed"
+      },
+      "coincident_nodes": {
+        "count": 0,
+        "mode": "within_tolerance",
+        "pairs": [],
+        "tolerance": 1e-06,
+        "truncated": false
+      },
+      "complete": false,
+      "config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "counts": {
+        "elements": 5,
+        "nodes": 24,
+        "states": 1
+      },
+      "coverage_gaps": [
+        "Incomplete keyword or mesh coverage",
+        "Cells with missing nodes cannot be graded",
+        "Review separate native import diagnostics"
+      ],
+      "host_coverage": {
+        "complete": false,
+        "not_evaluated": [
+          {
+            "count": 1,
+            "ids": [
+              1
+            ],
+            "ids_truncated": false,
+            "keyword": "*ELEMENT_SOLID",
+            "reason": "undefined node references"
+          }
+        ],
+        "thresholds_incomplete": [
+          "aspect_ratio"
+        ]
+      },
+      "host_reply_sha256": "7bc7b83ddfc3857541609f7be4d610e07850581d4e2413f6344bf9c931c5a266",
+      "host_sha256": "7f3fef6766447e05dcff67c4b3456bef8d44c87fa2de98419343e7ac3a7aac9c",
+      "input_uid": "12f892189bec41f0a09db90959a7daaf",
+      "issues": [
+        {
+          "entity": "NODE",
+          "entity_id": 90,
+          "kind": "undefine",
+          "source": "keyword_check"
+        },
+        {
+          "entity": "NODE_NODE",
+          "entity_id": 19,
+          "kind": "unref",
+          "source": "keyword_check"
+        },
+        {
+          "entity": "node",
+          "entity_id": 90,
+          "kind": "dangling_references",
+          "source": "check_model"
+        },
+        {
+          "entity": "element",
+          "entity_id": 1,
+          "kind": "solids_with_undefined_nodes",
+          "source": "check_model"
+        }
+      ],
+      "mode": "p09t1",
+      "profile": "full",
+      "program": {
+        "command_echo_sha256": "281cd5a8c2abd0edf72b4a9d4cf6ade8e3032b8e80da8e6ca6e2570c3cd4edd4",
+        "counts": {
+          "elements": 5,
+          "nodes": 24,
+          "states": 1
+        },
+        "engine_status": "unverified",
+        "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+        "file_version": "4.14.0.1",
+        "finished_at": "2026-12-27T21:43:19.441229+00:00",
+        "fixed_file_version": "4.14.0.1",
+        "graphics": false,
+        "isolation": "windows_job",
+        "job_id": "0c7c6d93756148a3ae1586c1df39f9ff",
+        "launch_mode": "c",
+        "manifest_sha256": "5e734c1a855f25acc96a51ca911a33b288f15d2e4c49a4c7219f3e7dd15f8d8e",
+        "model_sha256": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+        "native_log_sha256": "605a4628599b41d3a560550fc7dfee3ba7db80b83d9f4164083e4cb290deb949",
+        "prepared": "1dc141d3f09a46b69b667ffb7a164958",
+        "process_id": 2568,
+        "program_sha256": "a8e454acb8ab9cd109e9c370b4e5043541f932a1a56fadd76f27baf539676e4e",
+        "resource_conflict": false,
+        "returncode": 0,
+        "runtime_verified": false,
+        "source_modified": false,
+        "started_at": "2026-12-27T21:43:16.340373+00:00",
+        "timed_out": false
+      },
+      "receipt": "bb1bd3d1c97d68f2284001b91f220229c01db1341decab4edbcf2599d4e17028",
+      "recipe_result_sha256": "ee74204f5164523924c85bbc9a6fea427902fd2b77d04ad5a724adba23008d35",
+      "reply_sha256": "240cc0470d1856da40c0962e514cc2fcabe156f21c84ffbff9658420609b705d",
+      "report_sha256": "b6aa9bf4df1f445b8300bec8f73c7c83619b41fddcb4f89e8355cb105ab4a5cb",
+      "request": "52972ac5b5f2f0314c54b7e80c9f4ed6e4f6c30b29b07f16406081ce855feab9",
+      "source": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+      "threshold_violations": 0,
+      "totals": {
+        "error": 0,
+        "undefine": 1,
+        "unref": 1,
+        "warning": 0
+      },
+      "unresolved_node": 90,
+      "version": "4.14.0.1"
+    },
+    {
+      "build": "414",
+      "caller_thresholds": {
+        "aspect_ratio": 1.5
+      },
+      "check": "failed",
+      "checks": {
+        "all_blocks_read": "passed",
+        "audit_coverage": "missing",
+        "caller_quality_limits": "missing",
+        "coincident_nodes": "passed",
+        "defect:dangling_references": "failed",
+        "defect:solids_with_undefined_nodes": "failed",
+        "input_diagnostics": "failed",
+        "keyword_findings": "failed",
+        "keyword_report": "passed",
+        "objective_defects": "failed",
+        "quality_coverage": "missing",
+        "unused_definitions": "passed"
+      },
+      "coincident_nodes": {
+        "count": 0,
+        "mode": "within_tolerance",
+        "pairs": [],
+        "tolerance": 1e-06,
+        "truncated": false
+      },
+      "complete": false,
+      "config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "counts": {
+        "elements": 5,
+        "nodes": 24,
+        "states": 1
+      },
+      "coverage_gaps": [
+        "Incomplete keyword or mesh coverage",
+        "Cells with missing nodes cannot be graded",
+        "Review separate native import diagnostics"
+      ],
+      "host_coverage": {
+        "complete": false,
+        "not_evaluated": [
+          {
+            "count": 1,
+            "ids": [
+              1
+            ],
+            "ids_truncated": false,
+            "keyword": "*ELEMENT_SOLID",
+            "reason": "undefined node references"
+          }
+        ],
+        "thresholds_incomplete": [
+          "aspect_ratio"
+        ]
+      },
+      "host_reply_sha256": "9c5e872706056942f74359b7691ec60eb56c33d267aa65827fcddd8e9b113d0d",
+      "host_sha256": "7f3fef6766447e05dcff67c4b3456bef8d44c87fa2de98419343e7ac3a7aac9c",
+      "input_uid": "12f892189bec41f0a09db90959a7daaf",
+      "issues": [
+        {
+          "entity": "NODE",
+          "entity_id": 90,
+          "kind": "undefine",
+          "source": "keyword_check"
+        },
+        {
+          "entity": "NODE_NODE",
+          "entity_id": 19,
+          "kind": "unref",
+          "source": "keyword_check"
+        },
+        {
+          "entity": "node",
+          "entity_id": 90,
+          "kind": "dangling_references",
+          "source": "check_model"
+        },
+        {
+          "entity": "element",
+          "entity_id": 1,
+          "kind": "solids_with_undefined_nodes",
+          "source": "check_model"
+        }
+      ],
+      "mode": "p09t2",
+      "profile": "compact",
+      "program": {
+        "command_echo_sha256": "2be5f1b195a0e3f7ae781540e889d25cf55b599c49ef660b8466f75035424f5a",
+        "counts": {
+          "elements": 5,
+          "nodes": 24,
+          "states": 1
+        },
+        "engine_status": "unverified",
+        "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+        "file_version": "4.14.0.1",
+        "finished_at": "2026-12-27T21:43:36.012270+00:00",
+        "fixed_file_version": "4.14.0.1",
+        "graphics": false,
+        "isolation": "windows_job",
+        "job_id": "1ac73eafeb4f4e56959b31f497276f56",
+        "launch_mode": "c",
+        "manifest_sha256": "c8c6b06ade43cdcff2355d74fc0329fe0e7ab25cf6b0d1a3e4b0ccbc4abfbb4d",
+        "model_sha256": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+        "native_log_sha256": "5a1546f03b48860d87b99f5273fa4b4287aa29a7b66cb064fcc5177f7b53c47c",
+        "prepared": "0110f825dbb6421093f2b20cbf2a5bfa",
+        "process_id": 31180,
+        "program_sha256": "a8e454acb8ab9cd109e9c370b4e5043541f932a1a56fadd76f27baf539676e4e",
+        "resource_conflict": false,
+        "returncode": 0,
+        "runtime_verified": false,
+        "source_modified": false,
+        "started_at": "2026-12-27T21:43:32.827545+00:00",
+        "timed_out": false
+      },
+      "receipt": "19ebb033beda89963d0ffc91082b0b3771d668082df80473f50cc79792e3d3f3",
+      "recipe_result_sha256": "b8df7c2fcb2f4bdb8f5573e60a96aed9bc978c576314ffa235a1d5c85f93c297",
+      "reply_sha256": "4b650a62f446e0a26df45245aa98cccb88c2533c58a998832d05e172d86ff4ad",
+      "report_sha256": "b6aa9bf4df1f445b8300bec8f73c7c83619b41fddcb4f89e8355cb105ab4a5cb",
+      "request": "e799c43fba703eb3e2d92fb390195eb19fb21d44c0ee74663edb5ceaa6aa9a1a",
+      "source": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+      "threshold_violations": 0,
+      "totals": {
+        "error": 0,
+        "undefine": 1,
+        "unref": 1,
+        "warning": 0
+      },
+      "unresolved_node": 90,
+      "version": "4.14.0.1"
+    },
+    {
+      "build": "410",
+      "caller_thresholds": {
+        "aspect_ratio": 1.5
+      },
+      "check": "failed",
+      "checks": {
+        "all_blocks_read": "passed",
+        "audit_coverage": "missing",
+        "caller_quality_limits": "missing",
+        "coincident_nodes": "passed",
+        "defect:dangling_references": "failed",
+        "defect:solids_with_undefined_nodes": "failed",
+        "input_diagnostics": "failed",
+        "keyword_findings": "failed",
+        "keyword_report": "passed",
+        "objective_defects": "failed",
+        "quality_coverage": "missing",
+        "unused_definitions": "passed"
+      },
+      "coincident_nodes": {
+        "count": 0,
+        "mode": "within_tolerance",
+        "pairs": [],
+        "tolerance": 1e-06,
+        "truncated": false
+      },
+      "complete": false,
+      "config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "counts": {
+        "elements": 5,
+        "nodes": 24,
+        "states": 1
+      },
+      "coverage_gaps": [
+        "Incomplete keyword or mesh coverage",
+        "Cells with missing nodes cannot be graded",
+        "Review separate native import diagnostics"
+      ],
+      "host_coverage": {
+        "complete": false,
+        "not_evaluated": [
+          {
+            "count": 1,
+            "ids": [
+              1
+            ],
+            "ids_truncated": false,
+            "keyword": "*ELEMENT_SOLID",
+            "reason": "undefined node references"
+          }
+        ],
+        "thresholds_incomplete": [
+          "aspect_ratio"
+        ]
+      },
+      "host_reply_sha256": "b04c7c90328d39cd6dd4921094a166425846c9a3c260c05d5c90db013056ee55",
+      "host_sha256": "7f3fef6766447e05dcff67c4b3456bef8d44c87fa2de98419343e7ac3a7aac9c",
+      "input_uid": "edb2c3b30baa47deb50042d1f6768e9d",
+      "issues": [
+        {
+          "entity": "NODE",
+          "entity_id": 90,
+          "kind": "undefine",
+          "source": "keyword_check"
+        },
+        {
+          "entity": "NODE_NODE",
+          "entity_id": 19,
+          "kind": "unref",
+          "source": "keyword_check"
+        },
+        {
+          "entity": "node",
+          "entity_id": 90,
+          "kind": "dangling_references",
+          "source": "check_model"
+        },
+        {
+          "entity": "element",
+          "entity_id": 1,
+          "kind": "solids_with_undefined_nodes",
+          "source": "check_model"
+        }
+      ],
+      "mode": "p09t1",
+      "profile": "full",
+      "program": {
+        "command_echo_sha256": "7d5b2dcb91763e19272477f86f7844f1cb6d718fc58d1b23826fbb78a0eb06a2",
+        "counts": {
+          "elements": 5,
+          "nodes": 24,
+          "states": 1
+        },
+        "engine_status": "unverified",
+        "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+        "file_version": "4.10.0.1",
+        "finished_at": "2026-12-27T21:43:50.592238+00:00",
+        "fixed_file_version": "4.9.0.1",
+        "graphics": false,
+        "isolation": "windows_job",
+        "job_id": "ff5f7b82932943458fc55fad0d824a36",
+        "launch_mode": "c",
+        "manifest_sha256": "d07225867789171b332682454d24ad1fe579b598d63c19b3415344a926d91c1e",
+        "model_sha256": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+        "native_log_sha256": "bd1be9fcd90037b2fac38bc313766f5a95682421ac336a23ef36abee7dfd5041",
+        "prepared": "5fad7e9d84094367877524729773e469",
+        "process_id": 36576,
+        "program_sha256": "a8e454acb8ab9cd109e9c370b4e5043541f932a1a56fadd76f27baf539676e4e",
+        "resource_conflict": true,
+        "returncode": 0,
+        "runtime_verified": false,
+        "source_modified": false,
+        "started_at": "2026-12-27T21:43:48.226683+00:00",
+        "timed_out": false
+      },
+      "receipt": "e0e86b2ce980ae76528d8dae55f07a58aef2b8927786e40ea25e8e0febae54e9",
+      "recipe_result_sha256": "7ed401eab2074a62b7010b5b15aa994532769329967ad6c6d0cf24179caadc76",
+      "reply_sha256": "d9c73fff014dff823cdf4fc3da387a8b152ec60d755db31d9b0b882fb5adb312",
+      "report_sha256": "e6bef055dc40b56504f5d4844fcdbd6d1863a30e2643fed1f2d4877c338c7c09",
+      "request": "52972ac5b5f2f0314c54b7e80c9f4ed6e4f6c30b29b07f16406081ce855feab9",
+      "source": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+      "threshold_violations": 0,
+      "totals": {
+        "error": 0,
+        "undefine": 1,
+        "unref": 1,
+        "warning": 0
+      },
+      "unresolved_node": 90,
+      "version": "4.10.0.1"
+    },
+    {
+      "build": "410",
+      "caller_thresholds": {
+        "aspect_ratio": 1.5
+      },
+      "check": "failed",
+      "checks": {
+        "all_blocks_read": "passed",
+        "audit_coverage": "missing",
+        "caller_quality_limits": "missing",
+        "coincident_nodes": "passed",
+        "defect:dangling_references": "failed",
+        "defect:solids_with_undefined_nodes": "failed",
+        "input_diagnostics": "failed",
+        "keyword_findings": "failed",
+        "keyword_report": "passed",
+        "objective_defects": "failed",
+        "quality_coverage": "missing",
+        "unused_definitions": "passed"
+      },
+      "coincident_nodes": {
+        "count": 0,
+        "mode": "within_tolerance",
+        "pairs": [],
+        "tolerance": 1e-06,
+        "truncated": false
+      },
+      "complete": false,
+      "config_sha256": "792c78dfa34f0beeee4df06e9f69fe00a8d1cdc3f7401d9f3a0123c5f067e272",
+      "counts": {
+        "elements": 5,
+        "nodes": 24,
+        "states": 1
+      },
+      "coverage_gaps": [
+        "Incomplete keyword or mesh coverage",
+        "Cells with missing nodes cannot be graded",
+        "Review separate native import diagnostics"
+      ],
+      "host_coverage": {
+        "complete": false,
+        "not_evaluated": [
+          {
+            "count": 1,
+            "ids": [
+              1
+            ],
+            "ids_truncated": false,
+            "keyword": "*ELEMENT_SOLID",
+            "reason": "undefined node references"
+          }
+        ],
+        "thresholds_incomplete": [
+          "aspect_ratio"
+        ]
+      },
+      "host_reply_sha256": "08b7098ba9b10d1453fcde06c533388f3cbeb24939a5df603a44e9b33759270f",
+      "host_sha256": "7f3fef6766447e05dcff67c4b3456bef8d44c87fa2de98419343e7ac3a7aac9c",
+      "input_uid": "edb2c3b30baa47deb50042d1f6768e9d",
+      "issues": [
+        {
+          "entity": "NODE",
+          "entity_id": 90,
+          "kind": "undefine",
+          "source": "keyword_check"
+        },
+        {
+          "entity": "NODE_NODE",
+          "entity_id": 19,
+          "kind": "unref",
+          "source": "keyword_check"
+        },
+        {
+          "entity": "node",
+          "entity_id": 90,
+          "kind": "dangling_references",
+          "source": "check_model"
+        },
+        {
+          "entity": "element",
+          "entity_id": 1,
+          "kind": "solids_with_undefined_nodes",
+          "source": "check_model"
+        }
+      ],
+      "mode": "p09t2",
+      "profile": "compact",
+      "program": {
+        "command_echo_sha256": "67258e76b4174ee66d75785f7c6e68beefb4eca5822a822ced1699b47ade15b6",
+        "counts": {
+          "elements": 5,
+          "nodes": 24,
+          "states": 1
+        },
+        "engine_status": "unverified",
+        "executable_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+        "file_version": "4.10.0.1",
+        "finished_at": "2026-12-27T21:44:06.745856+00:00",
+        "fixed_file_version": "4.9.0.1",
+        "graphics": false,
+        "isolation": "windows_job",
+        "job_id": "1ba99dbab256439b8b014487aaeec6b2",
+        "launch_mode": "c",
+        "manifest_sha256": "ed6dc13c4d51eecbb10dd52695724394e9600af8d9012964e3cc58213f4987ae",
+        "model_sha256": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+        "native_log_sha256": "118f26a629704f724fb8822f4b08691484e3df66a10e8148a837533a083c8b03",
+        "prepared": "69e70030419b423f8186a84617f7a259",
+        "process_id": 23860,
+        "program_sha256": "a8e454acb8ab9cd109e9c370b4e5043541f932a1a56fadd76f27baf539676e4e",
+        "resource_conflict": true,
+        "returncode": 0,
+        "runtime_verified": false,
+        "source_modified": false,
+        "started_at": "2026-12-27T21:44:04.362451+00:00",
+        "timed_out": false
+      },
+      "receipt": "60e64e825a1c108c0d50e72af3fb8318eb38fbecd948b01fb4d374dcaaca8edf",
+      "recipe_result_sha256": "11583f73e2467b4b93e17e490c72e096ec4a9aba89e83de3f959696d3c2c6238",
+      "reply_sha256": "e0168d114dcb43b627d366ef96759a1a4d69c68066e87f1c5955bf9e990b09f7",
+      "report_sha256": "e6bef055dc40b56504f5d4844fcdbd6d1863a30e2643fed1f2d4877c338c7c09",
+      "request": "e799c43fba703eb3e2d92fb390195eb19fb21d44c0ee74663edb5ceaa6aa9a1a",
+      "source": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+      "threshold_violations": 0,
+      "totals": {
+        "error": 0,
+        "undefine": 1,
+        "unref": 1,
+        "warning": 0
+      },
+      "unresolved_node": 90,
+      "version": "4.10.0.1"
+    },
+    {
+      "build": "411",
+      "caller_thresholds": {
+        "aspect_ratio": 1.5
+      },
+      "check": "failed",
+      "checks": {
+        "all_blocks_read": "passed",
+        "audit_coverage": "missing",
+        "caller_quality_limits": "missing",
+        "coincident_nodes": "passed",
+        "defect:dangling_references": "failed",
+        "defect:solids_with_undefined_nodes": "failed",
+        "input_diagnostics": "failed",
+        "keyword_findings": "failed",
+        "keyword_report": "passed",
+        "objective_defects": "failed",
+        "quality_coverage": "missing",
+        "unused_definitions": "passed"
+      },
+      "coincident_nodes": {
+        "count": 0,
+        "mode": "within_tolerance",
+        "pairs": [],
+        "tolerance": 1e-06,
+        "truncated": false
+      },
+      "complete": false,
+      "config_sha256": "39843ae89cb8faf43b8b891b5d4133629ca011abb5c1dd9b2e47861d20e676f7",
+      "counts": {
+        "elements": 5,
+        "nodes": 24,
+        "states": 1
+      },
+      "coverage_gaps": [
+        "Incomplete keyword or mesh coverage",
+        "Cells with missing nodes cannot be graded",
+        "Review separate native import diagnostics"
+      ],
+      "host_coverage": {
+        "complete": false,
+        "not_evaluated": [
+          {
+            "count": 1,
+            "ids": [
+              1
+            ],
+            "ids_truncated": false,
+            "keyword": "*ELEMENT_SOLID",
+            "reason": "undefined node references"
+          }
+        ],
+        "thresholds_incomplete": [
+          "aspect_ratio"
+        ]
+      },
+      "host_reply_sha256": "f69dd0081496ac786b1ee8d02ade440321e49567817172caa77958622eba7c28",
+      "host_sha256": "7f3fef6766447e05dcff67c4b3456bef8d44c87fa2de98419343e7ac3a7aac9c",
+      "input_uid": "6950ec0b750248e494237571bec311f7",
+      "issues": [
+        {
+          "entity": "ELEMENT_SOLID",
+          "entity_id": 1,
+          "kind": null,
+          "source": "keyword_check"
+        },
+        {
+          "entity": "NODE",
+          "entity_id": 90,
+          "kind": null,
+          "source": "keyword_check"
+        },
+        {
+          "entity": "NODE_NODE",
+          "entity_id": 19,
+          "kind": "unref",
+          "source": "keyword_check"
+        },
+        {
+          "entity": "node",
+          "entity_id": 90,
+          "kind": "dangling_references",
+          "source": "check_model"
+        },
+        {
+          "entity": "element",
+          "entity_id": 1,
+          "kind": "solids_with_undefined_nodes",
+          "source": "check_model"
+        }
+      ],
+      "mode": "p09t1",
+      "profile": "compact",
+      "program": {
+        "command_echo_sha256": "4f6d20357d2d30a9101e627effb725a1ca0d9fd9163e7a079f388ba83ead44d4",
+        "counts": {
+          "elements": 5,
+          "nodes": 24,
+          "states": 1
+        },
+        "engine_status": "unverified",
+        "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+        "file_version": "4.11.0.1",
+        "finished_at": "2026-12-27T21:44:23.103711+00:00",
+        "fixed_file_version": "4.9.0.1",
+        "graphics": false,
+        "isolation": "windows_job",
+        "job_id": "324603d9dca1440c823671e06b93972d",
+        "launch_mode": "c",
+        "manifest_sha256": "df806ed036aecdb233928971dd4ba5ae31e05925cb972804d81fcc15300a08b0",
+        "model_sha256": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+        "native_log_sha256": "3e09e25686242302593170a2fe1d6c2f711c62b419058dfa0d2f724b8592c15f",
+        "prepared": "164c9c8c85204ce98cd32ff55a386d66",
+        "process_id": 39524,
+        "program_sha256": "a8e454acb8ab9cd109e9c370b4e5043541f932a1a56fadd76f27baf539676e4e",
+        "resource_conflict": true,
+        "returncode": 0,
+        "runtime_verified": false,
+        "source_modified": false,
+        "started_at": "2026-12-27T21:44:20.753639+00:00",
+        "timed_out": false
+      },
+      "receipt": "85e90d9712359d5c9ac0a343a2a4f90ac53eaa35252326897641dd98b1090d7d",
+      "recipe_result_sha256": "f788a9ed31f18a48a8703909f96e4fe53bc2f1f914f9b49203ebe14a73290b9b",
+      "reply_sha256": "258f4896d86c89225afec0d0a33beffb89e51a6ac90f06ee9f33b9c551bc35b6",
+      "report_sha256": "71fda4fbf0f93fb3e5c37368950ee36d2db7f2782bc924b3809645cc09babd56",
+      "request": "1cee6fbb311e4354227da4676ad936874d56ed334f87d708d7e920bee5f4147f",
+      "source": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+      "threshold_violations": 0,
+      "totals": {
+        "error": 1,
+        "undefine": 1,
+        "unref": 1,
+        "warning": 0
+      },
+      "unresolved_node": 90,
+      "version": "4.11.0.1"
+    },
+    {
+      "build": "411",
+      "caller_thresholds": {
+        "aspect_ratio": 1.5
+      },
+      "check": "failed",
+      "checks": {
+        "all_blocks_read": "passed",
+        "audit_coverage": "missing",
+        "caller_quality_limits": "missing",
+        "coincident_nodes": "passed",
+        "defect:dangling_references": "failed",
+        "defect:solids_with_undefined_nodes": "failed",
+        "input_diagnostics": "failed",
+        "keyword_findings": "failed",
+        "keyword_report": "passed",
+        "objective_defects": "failed",
+        "quality_coverage": "missing",
+        "unused_definitions": "passed"
+      },
+      "coincident_nodes": {
+        "count": 0,
+        "mode": "within_tolerance",
+        "pairs": [],
+        "tolerance": 1e-06,
+        "truncated": false
+      },
+      "complete": false,
+      "config_sha256": "39843ae89cb8faf43b8b891b5d4133629ca011abb5c1dd9b2e47861d20e676f7",
+      "counts": {
+        "elements": 5,
+        "nodes": 24,
+        "states": 1
+      },
+      "coverage_gaps": [
+        "Incomplete keyword or mesh coverage",
+        "Cells with missing nodes cannot be graded",
+        "Review separate native import diagnostics"
+      ],
+      "host_coverage": {
+        "complete": false,
+        "not_evaluated": [
+          {
+            "count": 1,
+            "ids": [
+              1
+            ],
+            "ids_truncated": false,
+            "keyword": "*ELEMENT_SOLID",
+            "reason": "undefined node references"
+          }
+        ],
+        "thresholds_incomplete": [
+          "aspect_ratio"
+        ]
+      },
+      "host_reply_sha256": "99c98d51fe276c18474bdc99c610ddd966ff9181d479c2af95e5826814eeecd3",
+      "host_sha256": "7f3fef6766447e05dcff67c4b3456bef8d44c87fa2de98419343e7ac3a7aac9c",
+      "input_uid": "edb2c3b30baa47deb50042d1f6768e9d",
+      "issues": [
+        {
+          "entity": "NODE",
+          "entity_id": 90,
+          "kind": "undefine",
+          "source": "keyword_check"
+        },
+        {
+          "entity": "NODE_NODE",
+          "entity_id": 19,
+          "kind": "unref",
+          "source": "keyword_check"
+        },
+        {
+          "entity": "node",
+          "entity_id": 90,
+          "kind": "dangling_references",
+          "source": "check_model"
+        },
+        {
+          "entity": "element",
+          "entity_id": 1,
+          "kind": "solids_with_undefined_nodes",
+          "source": "check_model"
+        }
+      ],
+      "mode": "p09t2",
+      "profile": "compact",
+      "program": {
+        "command_echo_sha256": "04a2d6bde073a1e2dabf49b30d037372892a68aebd58a5df20bbd28a5e8bddde",
+        "counts": {
+          "elements": 5,
+          "nodes": 24,
+          "states": 1
+        },
+        "engine_status": "unverified",
+        "executable_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+        "file_version": "4.11.0.1",
+        "finished_at": "2026-12-27T21:44:39.860128+00:00",
+        "fixed_file_version": "4.9.0.1",
+        "graphics": false,
+        "isolation": "windows_job",
+        "job_id": "89512ced767548d888896efcb1abd911",
+        "launch_mode": "c",
+        "manifest_sha256": "fea7402c43a5c1d3efff8ef8c2bd93862d9b3adaa8d2217bd6e4cefd0f650a14",
+        "model_sha256": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+        "native_log_sha256": "a563e7de273d0cc21c269f448022745d48e11a68ca468a6b7a6f946eb5ab34a1",
+        "prepared": "b6211877b1034e70b7b045e171f2814f",
+        "process_id": 34048,
+        "program_sha256": "a8e454acb8ab9cd109e9c370b4e5043541f932a1a56fadd76f27baf539676e4e",
+        "resource_conflict": true,
+        "returncode": 0,
+        "runtime_verified": false,
+        "source_modified": false,
+        "started_at": "2026-12-27T21:44:37.845857+00:00",
+        "timed_out": false
+      },
+      "receipt": "39a57a02e99a128a0c14a70760bb6147e88417c668b691ed1e5ae58d5f7c7c87",
+      "recipe_result_sha256": "2525ca29f6e10cb052ba4f1e4e3ea77e6a01345cf265369095a1d89bf90cef45",
+      "reply_sha256": "8e93f5b380a2affc213722a09b2207977fc992cd947d7839d346cce69d232c9d",
+      "report_sha256": "e6bef055dc40b56504f5d4844fcdbd6d1863a30e2643fed1f2d4877c338c7c09",
+      "request": "e799c43fba703eb3e2d92fb390195eb19fb21d44c0ee74663edb5ceaa6aa9a1a",
+      "source": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+      "threshold_violations": 0,
+      "totals": {
+        "error": 0,
+        "undefine": 1,
+        "unref": 1,
+        "warning": 0
+      },
+      "unresolved_node": 90,
+      "version": "4.11.0.1"
+    },
+    {
+      "build": "412",
+      "caller_thresholds": {
+        "aspect_ratio": 1.5
+      },
+      "check": "failed",
+      "checks": {
+        "all_blocks_read": "passed",
+        "audit_coverage": "missing",
+        "caller_quality_limits": "missing",
+        "coincident_nodes": "passed",
+        "defect:dangling_references": "failed",
+        "defect:solids_with_undefined_nodes": "failed",
+        "input_diagnostics": "failed",
+        "keyword_findings": "failed",
+        "keyword_report": "passed",
+        "objective_defects": "failed",
+        "quality_coverage": "missing",
+        "unused_definitions": "passed"
+      },
+      "coincident_nodes": {
+        "count": 0,
+        "mode": "within_tolerance",
+        "pairs": [],
+        "tolerance": 1e-06,
+        "truncated": false
+      },
+      "complete": false,
+      "config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "counts": {
+        "elements": 5,
+        "nodes": 24,
+        "states": 1
+      },
+      "coverage_gaps": [
+        "Incomplete keyword or mesh coverage",
+        "Cells with missing nodes cannot be graded",
+        "Review separate native import diagnostics"
+      ],
+      "host_coverage": {
+        "complete": false,
+        "not_evaluated": [
+          {
+            "count": 1,
+            "ids": [
+              1
+            ],
+            "ids_truncated": false,
+            "keyword": "*ELEMENT_SOLID",
+            "reason": "undefined node references"
+          }
+        ],
+        "thresholds_incomplete": [
+          "aspect_ratio"
+        ]
+      },
+      "host_reply_sha256": "7711ea4780f5c5d7c9c108cb24d235666d596565f8a9e048a9f9e56164415c54",
+      "host_sha256": "7f3fef6766447e05dcff67c4b3456bef8d44c87fa2de98419343e7ac3a7aac9c",
+      "input_uid": "73fcdabbb7e3431b8554162c775c0388",
+      "issues": [
+        {
+          "entity": "NODE",
+          "entity_id": 90,
+          "kind": "undefine",
+          "source": "keyword_check"
+        },
+        {
+          "entity": "NODE_NODE",
+          "entity_id": 19,
+          "kind": "unref",
+          "source": "keyword_check"
+        },
+        {
+          "entity": "node",
+          "entity_id": 90,
+          "kind": "dangling_references",
+          "source": "check_model"
+        },
+        {
+          "entity": "element",
+          "entity_id": 1,
+          "kind": "solids_with_undefined_nodes",
+          "source": "check_model"
+        }
+      ],
+      "mode": "p09t1",
+      "profile": "full",
+      "program": {
+        "command_echo_sha256": "d8e801585152a55bcb59855ce0eb6faa90942eb22a99aed15ef9fd168c249b2e",
+        "counts": {
+          "elements": 5,
+          "nodes": 24,
+          "states": 1
+        },
+        "engine_status": "unverified",
+        "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+        "file_version": "4.12.0.1",
+        "finished_at": "2026-12-27T21:45:04.441293+00:00",
+        "fixed_file_version": "4.12.0.1",
+        "graphics": false,
+        "isolation": "windows_job",
+        "job_id": "a16e56500a6e4e33bdb8c96f3454e866",
+        "launch_mode": "c",
+        "manifest_sha256": "658ff79f2644ed3eb9e2381e988e899228146cb8c93d322afd36d4a17f7f7055",
+        "model_sha256": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+        "native_log_sha256": "1f7f52489578415353e916803e44f514f441504f6ddaad94e9a8a767a8153866",
+        "prepared": "261fb260b6cc4f6db239b57020ef7690",
+        "process_id": 38576,
+        "program_sha256": "a8e454acb8ab9cd109e9c370b4e5043541f932a1a56fadd76f27baf539676e4e",
+        "resource_conflict": false,
+        "returncode": 0,
+        "runtime_verified": false,
+        "source_modified": false,
+        "started_at": "2026-12-27T21:44:57.418719+00:00",
+        "timed_out": false
+      },
+      "receipt": "ad45306eabd947181e3efefc30c64438e16aa9f55a20106d92156bce40656ec4",
+      "recipe_result_sha256": "e564c585e15265ba276d4bbb691ac709d5ea670c5bd410c3910b8cf877ec6bb3",
+      "reply_sha256": "850ba165b690eb4ba4e34b815a06b6505b52829f219c6956abf045e729ad5f08",
+      "report_sha256": "e6bef055dc40b56504f5d4844fcdbd6d1863a30e2643fed1f2d4877c338c7c09",
+      "request": "52972ac5b5f2f0314c54b7e80c9f4ed6e4f6c30b29b07f16406081ce855feab9",
+      "source": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+      "threshold_violations": 0,
+      "totals": {
+        "error": 0,
+        "undefine": 1,
+        "unref": 1,
+        "warning": 0
+      },
+      "unresolved_node": 90,
+      "version": "4.12.0.1"
+    },
+    {
+      "build": "412",
+      "caller_thresholds": {
+        "aspect_ratio": 1.5
+      },
+      "check": "failed",
+      "checks": {
+        "all_blocks_read": "passed",
+        "audit_coverage": "missing",
+        "caller_quality_limits": "missing",
+        "coincident_nodes": "passed",
+        "defect:dangling_references": "failed",
+        "defect:solids_with_undefined_nodes": "failed",
+        "input_diagnostics": "failed",
+        "keyword_findings": "failed",
+        "keyword_report": "passed",
+        "objective_defects": "failed",
+        "quality_coverage": "missing",
+        "unused_definitions": "passed"
+      },
+      "coincident_nodes": {
+        "count": 0,
+        "mode": "within_tolerance",
+        "pairs": [],
+        "tolerance": 1e-06,
+        "truncated": false
+      },
+      "complete": false,
+      "config_sha256": "92f7fd8f3691e023215c7b323e884593ae200dc0af464af5960d4ef95587036b",
+      "counts": {
+        "elements": 5,
+        "nodes": 24,
+        "states": 1
+      },
+      "coverage_gaps": [
+        "Incomplete keyword or mesh coverage",
+        "Cells with missing nodes cannot be graded",
+        "Review separate native import diagnostics"
+      ],
+      "host_coverage": {
+        "complete": false,
+        "not_evaluated": [
+          {
+            "count": 1,
+            "ids": [
+              1
+            ],
+            "ids_truncated": false,
+            "keyword": "*ELEMENT_SOLID",
+            "reason": "undefined node references"
+          }
+        ],
+        "thresholds_incomplete": [
+          "aspect_ratio"
+        ]
+      },
+      "host_reply_sha256": "532a2ea64f7a865e2e47468ca666eeb985cd33adae8017046c79a4b1d55233f8",
+      "host_sha256": "7f3fef6766447e05dcff67c4b3456bef8d44c87fa2de98419343e7ac3a7aac9c",
+      "input_uid": "6950ec0b750248e494237571bec311f7",
+      "issues": [
+        {
+          "entity": "ELEMENT_SOLID",
+          "entity_id": 1,
+          "kind": null,
+          "source": "keyword_check"
+        },
+        {
+          "entity": "NODE",
+          "entity_id": 90,
+          "kind": null,
+          "source": "keyword_check"
+        },
+        {
+          "entity": "NODE_NODE",
+          "entity_id": 19,
+          "kind": "unref",
+          "source": "keyword_check"
+        },
+        {
+          "entity": "node",
+          "entity_id": 90,
+          "kind": "dangling_references",
+          "source": "check_model"
+        },
+        {
+          "entity": "element",
+          "entity_id": 1,
+          "kind": "solids_with_undefined_nodes",
+          "source": "check_model"
+        }
+      ],
+      "mode": "p09t2",
+      "profile": "compact",
+      "program": {
+        "command_echo_sha256": "db4a98f781919e53bc618ba6b9a15f9d7cd64db1422ce3dfc828882abb24649b",
+        "counts": {
+          "elements": 5,
+          "nodes": 24,
+          "states": 1
+        },
+        "engine_status": "unverified",
+        "executable_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+        "file_version": "4.12.0.1",
+        "finished_at": "2026-12-27T21:45:20.876482+00:00",
+        "fixed_file_version": "4.12.0.1",
+        "graphics": false,
+        "isolation": "windows_job",
+        "job_id": "bf1d3ba85ffe42d2bc93625102394628",
+        "launch_mode": "c",
+        "manifest_sha256": "9e14fd2ad6c41d7b9280933a64de8a2fea89fc1bf32415836d669112d392f08f",
+        "model_sha256": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+        "native_log_sha256": "7693e8da71a81c0cf6f26affdc01f320634c50b3d9bff84f92874866757d0093",
+        "prepared": "ef3d9e7b431b4016b5ebde37dfc32ce7",
+        "process_id": 37224,
+        "program_sha256": "a8e454acb8ab9cd109e9c370b4e5043541f932a1a56fadd76f27baf539676e4e",
+        "resource_conflict": false,
+        "returncode": 0,
+        "runtime_verified": false,
+        "source_modified": false,
+        "started_at": "2026-12-27T21:45:19.112953+00:00",
+        "timed_out": false
+      },
+      "receipt": "554f36a649d45e1869ddcbc84df9f5920930fb1fb4eb4aa8be493074e70ca684",
+      "recipe_result_sha256": "3af96ada0e0dd512a082a203b1a50fe0be64ff67769f739b9e60a5aa12aadda9",
+      "reply_sha256": "77c8ece30d58e5ab5c8ce1818e26a3700814629bbe956f7ad87641ae7074031a",
+      "report_sha256": "71fda4fbf0f93fb3e5c37368950ee36d2db7f2782bc924b3809645cc09babd56",
+      "request": "e799c43fba703eb3e2d92fb390195eb19fb21d44c0ee74663edb5ceaa6aa9a1a",
+      "source": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+      "threshold_violations": 0,
+      "totals": {
+        "error": 1,
+        "undefine": 1,
+        "unref": 1,
+        "warning": 0
+      },
+      "unresolved_node": 90,
+      "version": "4.12.0.1"
+    }
+  ],
+  "model": "1875b97360066c17672df7e1c3de0dd156d198cbc345c2c5b5139aab15161b81",
+  "options": {
+    "coincident_tolerance": 1e-06,
+    "thresholds": {
+      "aspect_ratio": 1.5
+    }
+  },
+  "plan": "ba9205a7b46cd21b94fac2e6f6337416f5f2ed95bceed9fbe595ec4bf0ff941b",
+  "previous": {
+    "t1": "871e03385e6c430bc33311ccb4274d66285294b0dcefbe67b66dc6236cec6fca",
+    "t2": "2945d35f44dc19ea358aebf07ea4cf001bf3b07498541c2fafc48e35e3a05bb6"
+  },
+  "process_review": "6af7d2f23e80583345a35327e9b498a763b3aa7d3c0dedacbd3ef2352afca1c6",
+  "read_only": true,
+  "review": "b4b954c9424f9763aec8e39bc608e69acd1603d3ec70832ccd127a39e9ee6c26",
+  "schema": 1,
+  "solver_run": false,
+  "source": {
+    "count": 1282,
+    "head": "a443cb2110d84ec6e51b8ea3cbd551f17d9368cd",
+    "name": "cont27-captureD58",
+    "snapshot": "c1d1535d233ce516cdb6c4f7da41403715ca8322be6e16b8d8b1044e1c5c260e",
+    "tree": "44c2ceabddab922de1da85e5093cf109f612443e"
+  },
+  "task": "P09"
+}

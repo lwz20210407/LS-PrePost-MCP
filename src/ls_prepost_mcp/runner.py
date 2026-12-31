@@ -11,9 +11,9 @@ __all__ = ["decode", "execute", "failure_message", "run_batch", "record_batch_re
 
 
 def run_batch(executable: Path, cfile: Path, directory: Path, *, timeout: float,
-              graphics: bool, operation: str, launch_mode="c") -> JobResult:
+              graphics: bool, operation: str, launch_mode="c", private_desktop: bool = False) -> JobResult:
     return BatchEngine().run(BatchJob(executable, cfile, directory, timeout, graphics,
-                                      operation=operation, launch_mode=launch_mode))
+                                      operation=operation, launch_mode=launch_mode, private_desktop=private_desktop))
 
 
 def record_batch_result(result: JobResult, manifest: dict, directory: Path) -> None:

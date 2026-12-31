@@ -1,0 +1,532 @@
+{
+  "client_sha256_lf": "c5dce25cdba27dafbc00c17f2e1c00512361d317860299976bc90a1285439540",
+  "base": "c2c26ff3e1dbb299c0ad536a7e4790727daa1249",
+  "inputs": [
+    {
+      "url": "https://raw.githubusercontent.com/hao94588/scordelis-lo/88f9c6b3500fe7640cb228eee510a897c81e017e/decks/scordelis-lo-8x8.k",
+      "side": 8,
+      "sha256": "3f70b316b7b055b8be50ddb007bd4cc13d73e21b3091a32a5ab29b2221d3de2f",
+      "bytes": 16986,
+      "blob": "6a40b34874296af6a0ff586e6ad54843ac4c2508"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/hao94588/scordelis-lo/88f9c6b3500fe7640cb228eee510a897c81e017e/decks/scordelis-lo-16x16.k",
+      "side": 16,
+      "sha256": "707e601354e497634c21bc21908fa34f9a4fa3d4627785d830267077330f3dfe",
+      "bytes": 56398,
+      "blob": "27c90d93670106d16ad1477883fce2ae3441d637"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/hao94588/scordelis-lo/88f9c6b3500fe7640cb228eee510a897c81e017e/decks/scordelis-lo-32x32.k",
+      "side": 32,
+      "sha256": "36a2557dc9aa7c156e65d69a8a0d23f699ad90cc2d9f1508564474ea26f9104b",
+      "bytes": 207022,
+      "blob": "f511bb5050cf9685cede8c4b526e2f69f56bcce3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/hao94588/scordelis-lo/88f9c6b3500fe7640cb228eee510a897c81e017e/decks/scordelis-lo-64x64.k",
+      "side": 64,
+      "sha256": "b1a9ce5ab19094d5e02c0cf2606a8daf9f3d5ef96112a6313029223c8a7975f1",
+      "bytes": 795543,
+      "blob": "8b7ad0d5dd535ad41e18d4840a5c37b64c2fc93a"
+    }
+  ],
+  "runs": [
+    {
+      "side": 8,
+      "profile": "full",
+      "file_version": "4.11.0.1",
+      "model_sha256": "3f70b316b7b055b8be50ddb007bd4cc13d73e21b3091a32a5ab29b2221d3de2f",
+      "exe_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "shells": 64,
+      "table_sha256": "5a330cb678e53b6fe183148f443d4b5fc582c3f781af8f271a957283d9bb78d6",
+      "free_edges": 32,
+      "extrema": {
+        "min_angle_deg": {
+          "value": 90.0,
+          "first_id": 1,
+          "ties": 64
+        },
+        "max_angle_deg": {
+          "value": 90.0,
+          "first_id": 1,
+          "ties": 64
+        },
+        "min_scaled_jacobian": {
+          "value": 1.0,
+          "first_id": 1,
+          "ties": 64
+        },
+        "warpage_deg": {
+          "value": 0.0,
+          "first_id": 1,
+          "ties": 64
+        }
+      },
+      "recipes": [
+        {
+          "recipe": "shell_face_duplicates",
+          "job": "813d92a0868c43c69494a964cf28e050",
+          "template_sha256": "c431db45fde583cc1aa6c238c29d09db2a146c64ecfbfa34a2f35d0f2110eb45",
+          "csv_sha256": "6a09d158a10d41435526f999c343bb97776964846df771166120a15c8b916f1f",
+          "rows": 64
+        },
+        {
+          "recipe": "shell_edge_topology",
+          "job": "02165a444b794261b1e429e258ec60bc",
+          "template_sha256": "16e70caae12e0b2b646ee77f1a802a801ef399147aa84cbc5266dfbac7bc3cab",
+          "csv_sha256": "acc251ded30daab9a017b230e610653a45c3225eb2c885f5d137da692cc96e84",
+          "rows": 144
+        },
+        {
+          "recipe": "shell_corner_quality",
+          "job": "c871aafea9154bae85013302e26497f2",
+          "template_sha256": "76968ea58c2f07f6c4635b0aff86e84755f6d1adcb7d7d2a8688bc7c193c6aa0",
+          "csv_sha256": "0700819a073a54e449e78a1c2d08e2de45fd8ae231d2a1704535c7a1c390fcc2",
+          "rows": 64
+        },
+        {
+          "recipe": "shell_warpage",
+          "job": "cb5e67553a2648e9a2ba5b1112c3588d",
+          "template_sha256": "1eda4459b40d805f98b793c6f6608e786f27c81d3ad28481c925d688e58f3fa1",
+          "csv_sha256": "ea516776511b09f4cf10eabff9db483450faa563cec295f5cf9190120ad7009b",
+          "rows": 64
+        }
+      ]
+    },
+    {
+      "side": 8,
+      "profile": "compact",
+      "file_version": "4.10.0.1",
+      "model_sha256": "3f70b316b7b055b8be50ddb007bd4cc13d73e21b3091a32a5ab29b2221d3de2f",
+      "exe_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "shells": 64,
+      "table_sha256": "5a330cb678e53b6fe183148f443d4b5fc582c3f781af8f271a957283d9bb78d6",
+      "free_edges": 32,
+      "extrema": {
+        "min_angle_deg": {
+          "value": 90.0,
+          "first_id": 1,
+          "ties": 64
+        },
+        "max_angle_deg": {
+          "value": 90.0,
+          "first_id": 1,
+          "ties": 64
+        },
+        "min_scaled_jacobian": {
+          "value": 1.0,
+          "first_id": 1,
+          "ties": 64
+        },
+        "warpage_deg": {
+          "value": 0.0,
+          "first_id": 1,
+          "ties": 64
+        }
+      },
+      "recipes": [
+        {
+          "recipe": "shell_face_duplicates",
+          "job": "6e199f13ba62419bbaeecaa3a14e80c7",
+          "template_sha256": "c431db45fde583cc1aa6c238c29d09db2a146c64ecfbfa34a2f35d0f2110eb45",
+          "csv_sha256": "6a09d158a10d41435526f999c343bb97776964846df771166120a15c8b916f1f",
+          "rows": 64
+        },
+        {
+          "recipe": "shell_edge_topology",
+          "job": "50a11839bf5a418788c6a02b6a1d7e46",
+          "template_sha256": "16e70caae12e0b2b646ee77f1a802a801ef399147aa84cbc5266dfbac7bc3cab",
+          "csv_sha256": "acc251ded30daab9a017b230e610653a45c3225eb2c885f5d137da692cc96e84",
+          "rows": 144
+        },
+        {
+          "recipe": "shell_corner_quality",
+          "job": "ed0a9707940f446b8f852f9e7aa3a2c1",
+          "template_sha256": "76968ea58c2f07f6c4635b0aff86e84755f6d1adcb7d7d2a8688bc7c193c6aa0",
+          "csv_sha256": "0700819a073a54e449e78a1c2d08e2de45fd8ae231d2a1704535c7a1c390fcc2",
+          "rows": 64
+        },
+        {
+          "recipe": "shell_warpage",
+          "job": "2c736e48f11f404cb0d55d66695b82a0",
+          "template_sha256": "1eda4459b40d805f98b793c6f6608e786f27c81d3ad28481c925d688e58f3fa1",
+          "csv_sha256": "ea516776511b09f4cf10eabff9db483450faa563cec295f5cf9190120ad7009b",
+          "rows": 64
+        }
+      ]
+    },
+    {
+      "side": 8,
+      "profile": "full",
+      "file_version": "4.12.0.1",
+      "model_sha256": "3f70b316b7b055b8be50ddb007bd4cc13d73e21b3091a32a5ab29b2221d3de2f",
+      "exe_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "shells": 64,
+      "table_sha256": "5a330cb678e53b6fe183148f443d4b5fc582c3f781af8f271a957283d9bb78d6",
+      "free_edges": 32,
+      "extrema": {
+        "min_angle_deg": {
+          "value": 90.0,
+          "first_id": 1,
+          "ties": 64
+        },
+        "max_angle_deg": {
+          "value": 90.0,
+          "first_id": 1,
+          "ties": 64
+        },
+        "min_scaled_jacobian": {
+          "value": 1.0,
+          "first_id": 1,
+          "ties": 64
+        },
+        "warpage_deg": {
+          "value": 0.0,
+          "first_id": 1,
+          "ties": 64
+        }
+      },
+      "recipes": [
+        {
+          "recipe": "shell_face_duplicates",
+          "job": "665c392e9f0c42f2a0f45ba965267725",
+          "template_sha256": "c431db45fde583cc1aa6c238c29d09db2a146c64ecfbfa34a2f35d0f2110eb45",
+          "csv_sha256": "6a09d158a10d41435526f999c343bb97776964846df771166120a15c8b916f1f",
+          "rows": 64
+        },
+        {
+          "recipe": "shell_edge_topology",
+          "job": "936228e495a44b1e808b812dd5161978",
+          "template_sha256": "16e70caae12e0b2b646ee77f1a802a801ef399147aa84cbc5266dfbac7bc3cab",
+          "csv_sha256": "acc251ded30daab9a017b230e610653a45c3225eb2c885f5d137da692cc96e84",
+          "rows": 144
+        },
+        {
+          "recipe": "shell_corner_quality",
+          "job": "01bbaf7bb2604830ab717dd33460fe78",
+          "template_sha256": "76968ea58c2f07f6c4635b0aff86e84755f6d1adcb7d7d2a8688bc7c193c6aa0",
+          "csv_sha256": "0700819a073a54e449e78a1c2d08e2de45fd8ae231d2a1704535c7a1c390fcc2",
+          "rows": 64
+        },
+        {
+          "recipe": "shell_warpage",
+          "job": "bbdca55807ed4bf3971f16b2139c9abc",
+          "template_sha256": "1eda4459b40d805f98b793c6f6608e786f27c81d3ad28481c925d688e58f3fa1",
+          "csv_sha256": "ea516776511b09f4cf10eabff9db483450faa563cec295f5cf9190120ad7009b",
+          "rows": 64
+        }
+      ]
+    },
+    {
+      "side": 8,
+      "profile": "compact",
+      "file_version": "4.13.0.1",
+      "model_sha256": "3f70b316b7b055b8be50ddb007bd4cc13d73e21b3091a32a5ab29b2221d3de2f",
+      "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "shells": 64,
+      "table_sha256": "5a330cb678e53b6fe183148f443d4b5fc582c3f781af8f271a957283d9bb78d6",
+      "free_edges": 32,
+      "extrema": {
+        "min_angle_deg": {
+          "value": 90.0,
+          "first_id": 1,
+          "ties": 64
+        },
+        "max_angle_deg": {
+          "value": 90.0,
+          "first_id": 1,
+          "ties": 64
+        },
+        "min_scaled_jacobian": {
+          "value": 1.0,
+          "first_id": 1,
+          "ties": 64
+        },
+        "warpage_deg": {
+          "value": 0.0,
+          "first_id": 1,
+          "ties": 64
+        }
+      },
+      "recipes": [
+        {
+          "recipe": "shell_face_duplicates",
+          "job": "e9a0f805ab074a28919a7ae051a289c9",
+          "template_sha256": "c431db45fde583cc1aa6c238c29d09db2a146c64ecfbfa34a2f35d0f2110eb45",
+          "csv_sha256": "6a09d158a10d41435526f999c343bb97776964846df771166120a15c8b916f1f",
+          "rows": 64
+        },
+        {
+          "recipe": "shell_edge_topology",
+          "job": "8368df01c0b24a80a2d6a1b5559793aa",
+          "template_sha256": "16e70caae12e0b2b646ee77f1a802a801ef399147aa84cbc5266dfbac7bc3cab",
+          "csv_sha256": "acc251ded30daab9a017b230e610653a45c3225eb2c885f5d137da692cc96e84",
+          "rows": 144
+        },
+        {
+          "recipe": "shell_corner_quality",
+          "job": "4dde225a35ac4c0682f7c1c030436d24",
+          "template_sha256": "76968ea58c2f07f6c4635b0aff86e84755f6d1adcb7d7d2a8688bc7c193c6aa0",
+          "csv_sha256": "0700819a073a54e449e78a1c2d08e2de45fd8ae231d2a1704535c7a1c390fcc2",
+          "rows": 64
+        },
+        {
+          "recipe": "shell_warpage",
+          "job": "84e66335826a4bf1aafe4162d26c3fe8",
+          "template_sha256": "1eda4459b40d805f98b793c6f6608e786f27c81d3ad28481c925d688e58f3fa1",
+          "csv_sha256": "ea516776511b09f4cf10eabff9db483450faa563cec295f5cf9190120ad7009b",
+          "rows": 64
+        }
+      ]
+    },
+    {
+      "side": 16,
+      "profile": "full",
+      "file_version": "4.13.0.1",
+      "model_sha256": "707e601354e497634c21bc21908fa34f9a4fa3d4627785d830267077330f3dfe",
+      "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "shells": 256,
+      "table_sha256": "678040af4cd5d93efe49ff647b7bb9270593d0e5f4f017ec14d40355225e49c8",
+      "free_edges": 64,
+      "extrema": {
+        "min_angle_deg": {
+          "value": 90.0,
+          "first_id": 1,
+          "ties": 256
+        },
+        "max_angle_deg": {
+          "value": 90.0,
+          "first_id": 1,
+          "ties": 256
+        },
+        "min_scaled_jacobian": {
+          "value": 1.0,
+          "first_id": 1,
+          "ties": 256
+        },
+        "warpage_deg": {
+          "value": 0.0,
+          "first_id": 1,
+          "ties": 256
+        }
+      },
+      "recipes": [
+        {
+          "recipe": "shell_face_duplicates",
+          "job": "d81c87c0757d46c4834ae7b35ffcfa62",
+          "template_sha256": "c431db45fde583cc1aa6c238c29d09db2a146c64ecfbfa34a2f35d0f2110eb45",
+          "csv_sha256": "5efbd04b6781aec0f63d24a8e992468d96a749e6b71fed53959e69b561c977a4",
+          "rows": 256
+        },
+        {
+          "recipe": "shell_edge_topology",
+          "job": "89f44ecc42c141bbb4a81c23f96d8398",
+          "template_sha256": "16e70caae12e0b2b646ee77f1a802a801ef399147aa84cbc5266dfbac7bc3cab",
+          "csv_sha256": "deba9fb177f14cfd8c6fc1690c8491ca636c8bc4fb303bb16a423913964ec96a",
+          "rows": 544
+        },
+        {
+          "recipe": "shell_corner_quality",
+          "job": "acde4aecc4344cedb8628f2b0d5844b2",
+          "template_sha256": "76968ea58c2f07f6c4635b0aff86e84755f6d1adcb7d7d2a8688bc7c193c6aa0",
+          "csv_sha256": "97d09b625d77e59dcbe1c71e7fcd1f004fb808413319730af32553452982cd65",
+          "rows": 256
+        },
+        {
+          "recipe": "shell_warpage",
+          "job": "549589f561eb4cdfab5dc946d326d5e7",
+          "template_sha256": "1eda4459b40d805f98b793c6f6608e786f27c81d3ad28481c925d688e58f3fa1",
+          "csv_sha256": "2036b559278b66c120b09630efdeb87885636603565f278ef7602b0de4bbb94d",
+          "rows": 256
+        }
+      ]
+    },
+    {
+      "side": 32,
+      "profile": "compact",
+      "file_version": "4.13.0.1",
+      "model_sha256": "36a2557dc9aa7c156e65d69a8a0d23f699ad90cc2d9f1508564474ea26f9104b",
+      "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "shells": 1024,
+      "table_sha256": "3e2e7a0d9f278ffa3aaa330a581e23cedb49e7b58302b540ccf990091efe2215",
+      "free_edges": 128,
+      "extrema": {
+        "min_angle_deg": {
+          "value": 90.0,
+          "first_id": 1,
+          "ties": 1024
+        },
+        "max_angle_deg": {
+          "value": 90.0,
+          "first_id": 1,
+          "ties": 1024
+        },
+        "min_scaled_jacobian": {
+          "value": 1.0,
+          "first_id": 1,
+          "ties": 1024
+        },
+        "warpage_deg": {
+          "value": 0.0,
+          "first_id": 1,
+          "ties": 1024
+        }
+      },
+      "recipes": [
+        {
+          "recipe": "shell_face_duplicates",
+          "job": "7c1285dc28d248f5b269e6ab99f58250",
+          "template_sha256": "c431db45fde583cc1aa6c238c29d09db2a146c64ecfbfa34a2f35d0f2110eb45",
+          "csv_sha256": "0993b79942c5ea1a6b21fc33686664381b0a8da20ed5a6763ec0e56d1b933ffc",
+          "rows": 1024
+        },
+        {
+          "recipe": "shell_edge_topology",
+          "job": "97313521a2b5459ea1954665ca48c4b7",
+          "template_sha256": "16e70caae12e0b2b646ee77f1a802a801ef399147aa84cbc5266dfbac7bc3cab",
+          "csv_sha256": "33dc64b8293212adcd99783ba00c0db7af1a70935cc7f781afcef1f2d88ec55b",
+          "rows": 2112
+        },
+        {
+          "recipe": "shell_corner_quality",
+          "job": "aeba2f4523664e32bc57b4c061403198",
+          "template_sha256": "76968ea58c2f07f6c4635b0aff86e84755f6d1adcb7d7d2a8688bc7c193c6aa0",
+          "csv_sha256": "652c191d2db750bfa2b7c8782a09ea1aa944c00b4bd9fba9c9da9e9ab70656aa",
+          "rows": 1024
+        },
+        {
+          "recipe": "shell_warpage",
+          "job": "d99021d3578e47359c8366ad276ee287",
+          "template_sha256": "1eda4459b40d805f98b793c6f6608e786f27c81d3ad28481c925d688e58f3fa1",
+          "csv_sha256": "54b86c28fa92c38b7322feda82d80e43ef117aa18a74f6a8253f57418711a9f7",
+          "rows": 1024
+        }
+      ]
+    },
+    {
+      "side": 64,
+      "profile": "full",
+      "file_version": "4.13.0.1",
+      "model_sha256": "b1a9ce5ab19094d5e02c0cf2606a8daf9f3d5ef96112a6313029223c8a7975f1",
+      "exe_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "shells": 4096,
+      "table_sha256": "8609d169e5b11b9e675343c3bdfe1d2cdd67e3ff1101fb436960b5ba07279b2e",
+      "free_edges": 256,
+      "extrema": {
+        "min_angle_deg": {
+          "value": 90.0,
+          "first_id": 1,
+          "ties": 4096
+        },
+        "max_angle_deg": {
+          "value": 90.0,
+          "first_id": 1,
+          "ties": 4096
+        },
+        "min_scaled_jacobian": {
+          "value": 1.0,
+          "first_id": 1,
+          "ties": 4096
+        },
+        "warpage_deg": {
+          "value": 0.0,
+          "first_id": 1,
+          "ties": 4096
+        }
+      },
+      "recipes": [
+        {
+          "recipe": "shell_face_duplicates",
+          "job": "39362b535d734a2ea183749dd7bf4241",
+          "template_sha256": "c431db45fde583cc1aa6c238c29d09db2a146c64ecfbfa34a2f35d0f2110eb45",
+          "csv_sha256": "48471d84fa8d2edcc59add0e85649a59765d126e62cca3a6918dd9b58e05b611",
+          "rows": 4096
+        },
+        {
+          "recipe": "shell_edge_topology",
+          "job": "28e1a759a5d346928c863173ff9d584d",
+          "template_sha256": "16e70caae12e0b2b646ee77f1a802a801ef399147aa84cbc5266dfbac7bc3cab",
+          "csv_sha256": "e1aad84f0fc6a1aaa0835e66582534abd45c35f1a4f379b08954b907a939be87",
+          "rows": 8320
+        },
+        {
+          "recipe": "shell_corner_quality",
+          "job": "0ae7a11996ce4580b3a9107a7bfada5c",
+          "template_sha256": "76968ea58c2f07f6c4635b0aff86e84755f6d1adcb7d7d2a8688bc7c193c6aa0",
+          "csv_sha256": "8c11c982f47c004eac9d98d5803fd8a4ef48dc03a744650e5bec2d8e95ff5b85",
+          "rows": 4096
+        },
+        {
+          "recipe": "shell_warpage",
+          "job": "d4f5f0c260bc4d92b91a225a41f26d18",
+          "template_sha256": "1eda4459b40d805f98b793c6f6608e786f27c81d3ad28481c925d688e58f3fa1",
+          "csv_sha256": "38699ac4e026e71e782c4151c10710c8d6a1fac3f8aa7d2fa01aee442a8c8b14",
+          "rows": 4096
+        }
+      ]
+    },
+    {
+      "side": 8,
+      "profile": "compact",
+      "file_version": "4.14.0.1",
+      "model_sha256": "3f70b316b7b055b8be50ddb007bd4cc13d73e21b3091a32a5ab29b2221d3de2f",
+      "exe_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "shells": 64,
+      "table_sha256": "5a330cb678e53b6fe183148f443d4b5fc582c3f781af8f271a957283d9bb78d6",
+      "free_edges": 32,
+      "extrema": {
+        "min_angle_deg": {
+          "value": 90.0,
+          "first_id": 1,
+          "ties": 64
+        },
+        "max_angle_deg": {
+          "value": 90.0,
+          "first_id": 1,
+          "ties": 64
+        },
+        "min_scaled_jacobian": {
+          "value": 1.0,
+          "first_id": 1,
+          "ties": 64
+        },
+        "warpage_deg": {
+          "value": 0.0,
+          "first_id": 1,
+          "ties": 64
+        }
+      },
+      "recipes": [
+        {
+          "recipe": "shell_face_duplicates",
+          "job": "c0f291cb7cd2484ebb8c080d94e872e1",
+          "template_sha256": "c431db45fde583cc1aa6c238c29d09db2a146c64ecfbfa34a2f35d0f2110eb45",
+          "csv_sha256": "6a09d158a10d41435526f999c343bb97776964846df771166120a15c8b916f1f",
+          "rows": 64
+        },
+        {
+          "recipe": "shell_edge_topology",
+          "job": "9de16d1016a146868abf98bf77540119",
+          "template_sha256": "16e70caae12e0b2b646ee77f1a802a801ef399147aa84cbc5266dfbac7bc3cab",
+          "csv_sha256": "acc251ded30daab9a017b230e610653a45c3225eb2c885f5d137da692cc96e84",
+          "rows": 144
+        },
+        {
+          "recipe": "shell_corner_quality",
+          "job": "0cb6f65f4dbf4adb8252c3a029abd339",
+          "template_sha256": "76968ea58c2f07f6c4635b0aff86e84755f6d1adcb7d7d2a8688bc7c193c6aa0",
+          "csv_sha256": "0700819a073a54e449e78a1c2d08e2de45fd8ae231d2a1704535c7a1c390fcc2",
+          "rows": 64
+        },
+        {
+          "recipe": "shell_warpage",
+          "job": "be452068c61a479fa29a05e829d81b0c",
+          "template_sha256": "1eda4459b40d805f98b793c6f6608e786f27c81d3ad28481c925d688e58f3fa1",
+          "csv_sha256": "ea516776511b09f4cf10eabff9db483450faa563cec295f5cf9190120ad7009b",
+          "rows": 64
+        }
+      ]
+    }
+  ]
+}

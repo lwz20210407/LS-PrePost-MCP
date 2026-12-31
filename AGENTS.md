@@ -10,7 +10,7 @@
 - The repository became private on 2026-11-14. Hosted Actions usage is subject to the owner's allowance/budget again; do not infer availability from historical public-repository passes. Preserve the exact-head five-job gate, record billing blocks honestly, and do not change budgets or register runners without authorization.
 - Work in this desktop conversation. Do not restart AO dispatch or recurring automations without a new user request. Existing worktrees and uncommitted files remain intact.
 - Use the shared environments `D:\AI_Tools\uv-envs\lspp-py311`, `lspp-py312` and `lspp-min`, with `UV_CACHE_DIR=D:\AI_Tools\uv-cache` and `UV_PYTHON_INSTALL_DIR=D:\AI_Tools\uv-python`. Check the lockfile before syncing; do not modify a shared environment while another test run is using it. Never install project requirements into the user's Conda environments.
-- Continue serial headless native verification with explicit opt-in. Visible GUI and remote-disconnection tests still require a user-arranged window. Keep partial tasks partial until all their acceptance criteria have evidence.
+- User confirmed on 2026-12-27 that routine native GUI verification no longer needs a scheduled window. Run opt-in native tests serially. Prefer an isolated Windows desktop with a temporary configuration and a dedicated process. Give advance notice when a visible test is necessary. Never take over or close an existing session, alter user defaults or disconnect the user's desktop. Remote-disconnection tests still require a user-arranged window. Keep partial tasks partial until all their acceptance criteria have evidence.
 
 ## Historical instructions (apply only where consistent with the current workflow)
 
@@ -19,7 +19,7 @@
 - Preserve user changes, validated native commands, pitfalls, result mathematics and artifact identity checks. Do not silently narrow acceptance. Ask the user to choose scope/depth changes.
 - Keep capabilities.json and development_plan.json unchanged in M0; they remain runtime dependencies. Their generation/migration belongs to M1.
 - Run tools/validate_tasks.py, tools/gen_docs.py --check and tools/check_doc_links.py; test minimal and optional dependency configurations when relevant. docs/DEVELOPMENT.md defines verification.
-- Batch is the target default, sessions optional. A session request must not silently create a background instance. Visible GUI tests require the single agreed milestone window.
+- Batch is the target default, sessions optional. A session request must not silently create a background instance. Use the current workflow above for GUI tests.
 - Report at most 10 lines: completed M0 items / 8, changed status and evidence, blocker, next task. At milestone end report net line changes and open a PR without merging.
 - Preserve embedded Python compatibility and explicit backend, user IDs, 1-based state, layer, units and validity semantics. Scripts execute trusted user-directed source; they are not a sandbox.
 - Vendor binaries, manuals, native logs, private paths/data and credentials stay out of Git. Use explicit job directories and obey parent workspace hygiene.

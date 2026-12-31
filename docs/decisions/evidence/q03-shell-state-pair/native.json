@@ -1,0 +1,108 @@
+{
+  "git_revision": "2a14d590cf132060ef9278d535a6fa5f024a17b4",
+  "file_version": "4.13.0.1",
+  "state": 7,
+  "host_receipt_sha256": "08a9645735cc061f96e7dd16db57f8ca96739e561d62ae32cefac221c012587d",
+  "time_distinguished_from_previous": true,
+  "sampling_channel": "scl",
+  "cases": [
+    {
+      "part": 1,
+      "status": "matched",
+      "selected": 3,
+      "observations": [
+        {
+          "selector": "mid",
+          "job_id": "b5be6216f2524165a09a4c788f67edbf",
+          "job_sha256": "36e6c0090aa66a3a8e063c6b9d500b0af10ba1b9ee96dae8d886cdc8c42d88c8",
+          "matching_points": [
+            1
+          ],
+          "all_native_components_zero": false,
+          "mismatched_entities": [
+            0,
+            3,
+            3
+          ],
+          "maximum_absolute_error_at_matches": 2.591946914792061,
+          "time_checked_against_two_states": true
+        },
+        {
+          "selector": "inner",
+          "job_id": "9df8dd2cc00847eab28c470b057a5eb2",
+          "job_sha256": "ab3a54d5c0736722221b6004bb5109318ebe6ca69201262012f4ec027914a396",
+          "matching_points": [
+            2
+          ],
+          "all_native_components_zero": false,
+          "mismatched_entities": [
+            3,
+            0,
+            3
+          ],
+          "maximum_absolute_error_at_matches": 3.3865413144230843,
+          "time_checked_against_two_states": true
+        },
+        {
+          "selector": "outer",
+          "job_id": "8622dba1589340689e1b515ed532f5ab",
+          "job_sha256": "01aa2723953d8fa870a056465210f6368218e16f527816d4abaaa335fdb836f9",
+          "matching_points": [
+            3
+          ],
+          "all_native_components_zero": false,
+          "mismatched_entities": [
+            3,
+            3,
+            0
+          ],
+          "maximum_absolute_error_at_matches": 7.938316509127617,
+          "time_checked_against_two_states": true
+        }
+      ],
+      "comparison_sha256": "b927c8667e26e0a87c58617b7d1625547c2527b934af7f1f1cbbde7fc7920b92",
+      "reader_jobs": [
+        "b1f4ca34793247e1a654b2a7ebe45f02",
+        "be9f8fe893cf4825b06395127d51764e",
+        "8913c54ae88a4835893b9a43d966ee7f"
+      ],
+      "exit_code": 0,
+      "title_decode_warning_observed": true
+    },
+    {
+      "part": 3,
+      "status": "rejected",
+      "selected": 2,
+      "observations": [
+        {
+          "selector": "mid",
+          "job_id": "dfdbfbf5a4f148ad95d48195f9f1bd53",
+          "job_sha256": "325d63ae8c4b38f56f68bf45e3d74c31633a8e2b2f2161103382ab5fe85f3894",
+          "matching_points": [
+            1,
+            2,
+            3
+          ],
+          "all_native_components_zero": true,
+          "mismatched_entities": [
+            0,
+            0,
+            0
+          ],
+          "maximum_absolute_error_at_matches": 0.0,
+          "time_checked_against_two_states": true
+        }
+      ],
+      "comparison_sha256": "cc7b1e573ec1c0bb0964af499017f6df697c645d264308f539962c0066a94f10",
+      "reader_jobs": [
+        "83436204d9514bd6a6de9ed831508fb4",
+        "ab1aacba9c694fa6baeb77e3ea133986",
+        "ffbe708712a54fbf9eaae57a1bbbfc5e"
+      ],
+      "exit_code": 2,
+      "title_decode_warning_observed": true
+    }
+  ],
+  "relative_tolerance": 2e-05,
+  "absolute_tolerance_per_component": "1e-6 times maximum absolute native component over selected IDs"
+}

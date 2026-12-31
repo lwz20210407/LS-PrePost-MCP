@@ -1,0 +1,32 @@
+/*LS-SCRIPT*/
+define:
+void main(void){
+  Int n,i,j,ok=1;
+  Float *x=NULL,*y=NULL,*z=NULL;
+  Float dx,dy,dz,r;
+  FILE *fp;
+  n=SCLGetDataCenterInt("num_nodes");
+  if(n<2 || n>1000000 || {{start_id}}=={{end_id}})return;
+  i=SCLGetInternalID({{start_id}},NODE);
+  j=SCLGetInternalID({{end_id}},NODE);
+  if(i<0 || j<0 || i>=n || j>=n || i==j)return;
+  if(SCLGetUserId(i,NODE)!={{start_id}} || SCLGetUserId(j,NODE)!={{end_id}})return;
+  x=malloc(n*sizeof(Float));y=malloc(n*sizeof(Float));z=malloc(n*sizeof(Float));
+  if(SCLGetDataCenterFloatArray("node_x",NODE,0,&x)!=n)ok=0;
+  if(SCLGetDataCenterFloatArray("node_y",NODE,0,&y)!=n)ok=0;
+  if(SCLGetDataCenterFloatArray("node_z",NODE,0,&z)!=n)ok=0;
+  if(ok){
+    dx=x[j]-x[i];dy=y[j]-y[i];dz=z[j]-z[i];
+    r=sqrt(dx*dx+dy*dy+dz*dz);
+    if(r>=0 && r<1e30){
+      fp=fopen("distance.csv","w");
+      if(fp!=NULL){
+        fprintf(fp,"start_id,end_id,dx,dy,dz,distance\n");
+        fprintf(fp,"%d,%d,%.10g,%.10g,%.10g,%.10g\n",{{start_id}},{{end_id}},dx,dy,dz,r);
+        fclose(fp);
+      }
+    }
+  }
+  free(x);free(y);free(z);
+}
+main();

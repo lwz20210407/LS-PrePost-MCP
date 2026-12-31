@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "source": {
+    "actual_git_head": "c2c26ff3e1dbb299c0ad536a7e4790727daa1249",
+    "working_tree_dirty": false,
+    "source_snapshot_sha256": "de9372af428816c650b38258d08e4f5ae51d3a22aa650667bd8de2e3e3484809",
+    "python_version": "3.11.15 (main, May 10 2026, 19:31:25) [MSC v.1944 64 bit (AMD64)]",
+    "client_sha256": "69405703688f6b58325aef2e9676b5c597f1997f7a126e9eab5ebadfc5b99607",
+    "embedded_sha256": "cd3868e6e1c057922fa55a2f32df0dc2525c8ee4543ed4014eb850def5541ab5"
+  },
+  "installation": {
+    "reference": {
+      "counts": {
+        "nodes": 70,
+        "elements": 48,
+        "states": 1
+      },
+      "part_ids": [
+        1,
+        2
+      ],
+      "topology_sha256": "69319839e8aaf8f41a45e2dcc7ebc16bdeb82e2649c8046cb5282ad136d66c46",
+      "xyz_sha256": "446e229a242466eb30255c48e45f6f7ab5fff4e63dfc920a32b0a81ab422970a"
+    },
+    "runtime": {
+      "policy": "best_effort",
+      "batch": true,
+      "queue_model_identity": false,
+      "evidence": "No verified profile",
+      "version": "4.14",
+      "version_source": "file_version_resource",
+      "runtime_verified": false,
+      "file_version": "4.14.0.1",
+      "product_name": "LS-PrePost",
+      "fixed_file_version": "4.14.0.1",
+      "product_version": "4.14.0.1",
+      "resource_conflict": false,
+      "resource_string_conflict": false,
+      "requested_version": null,
+      "configured_label_conflict": false,
+      "path_hint_version": "4.14",
+      "path_hint_conflict": false
+    },
+    "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+    "model_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+    "batch_allowed": true,
+    "file_resource_verified": true,
+    "session_requested": false,
+    "transport": "stdio"
+  },
+  "flat": {
+    "full": {
+      "metadata_sha256": "1ecdb3add366826d589fa23c6f9e59bb1b0cebfffd61edf8619e101b72676fb2",
+      "native_sha256": "f9188f64fa927216a98f404487648a0bcc78eeeb5ccd7038d8dc23a7b39534b8",
+      "exported_sha256": "cbea38d7e8428c8086ddbeba7a7e9519f35c2116789242344a0998df9ef6b7d3",
+      "jobs": [
+        {
+          "operation": "list_nodes",
+          "job_id": "b8c07358332843b0bf8b00276228a49a",
+          "build": "4.14",
+          "manifest_sha256": "2697b120299cb9750d9b93e1ccb07ae6c039c59b303c0d0f0d64ae2e7a3d9eae",
+          "input_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+          "launch": "c= -nographics",
+          "max_abs_coordinate_delta": 0.0
+        },
+        {
+          "operation": "export_keyword",
+          "job_id": "57a84fefea8e427b98aeeddc3a8d425c",
+          "build": "4.14",
+          "manifest_sha256": "3cf93b812b399d94c1b5b48e0db8890e5ddf52da32569fa4bab401cd73a239f9",
+          "input_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+          "launch": "c= -nographics",
+          "counts": {
+            "nodes": 70,
+            "elements": 48,
+            "states": 1
+          },
+          "part_ids": [
+            1,
+            2
+          ],
+          "embedded_python": "3.10.9"
+        },
+        {
+          "operation": "inspect_model",
+          "job_id": "d85e1c0263524f6b899f81e5eb96e368",
+          "build": "4.14",
+          "manifest_sha256": "d46f4be57c15d19bcbe3b96a484c082fe59e4e9b40fe6fd10813c73f0e390a17",
+          "input_sha256": "cbea38d7e8428c8086ddbeba7a7e9519f35c2116789242344a0998df9ef6b7d3",
+          "launch": "c= -nographics",
+          "counts": {
+            "nodes": 70,
+            "elements": 48,
+            "states": 1
+          },
+          "part_ids": [
+            1,
+            2
+          ],
+          "embedded_python": "3.10.9"
+        },
+        {
+          "operation": "list_nodes",
+          "job_id": "fd1f48f3ed614b5fbb9fa9e2e381dd8d",
+          "build": "4.14",
+          "manifest_sha256": "677759cf76558068b3171384b14a978f1acb8fe299c0c8372929832068913e01",
+          "input_sha256": "cbea38d7e8428c8086ddbeba7a7e9519f35c2116789242344a0998df9ef6b7d3",
+          "launch": "c= -nographics",
+          "max_abs_coordinate_delta": 0.0
+        }
+      ]
+    },
+    "compact": {
+      "metadata_sha256": "af4c72a70d4663b39032764dbb5dcd9787f1383a1399d915ece42716ba44ce4a",
+      "native_sha256": "dc7176da8c3f23596dbd35b88f7373ed2aaf72be98cf3c79cef6c6e147c9747a",
+      "exported_sha256": "96af7e6bfc1664abb3d8b98d75e97f13c1488deb6339db82fdd3a59930f04cf7",
+      "jobs": [
+        {
+          "operation": "list_nodes",
+          "job_id": "ad1168608e0e480f8b0efd8eba8400cb",
+          "build": "4.14",
+          "manifest_sha256": "de2afbbea07d11252a483e436d902ca7f84e35cefdd8404c55c0986fea7dad93",
+          "input_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+          "launch": "c= -nographics",
+          "max_abs_coordinate_delta": 0.0
+        },
+        {
+          "operation": "export_keyword",
+          "job_id": "f86a26bbbedd43fbb1bcb305fa3b3345",
+          "build": "4.14",
+          "manifest_sha256": "27579fb05d246a4b415e4c575f7172e9791d8c4aaa1d25f9d9a38d80c52a15a3",
+          "input_sha256": "a0875377be07ab60d8b9d8d8b0c2660c1ee30e25ca00db08627397d76a40291e",
+          "launch": "c= -nographics",
+          "counts": {
+            "nodes": 70,
+            "elements": 48,
+            "states": 1
+          },
+          "part_ids": [
+            1,
+            2
+          ],
+          "embedded_python": "3.10.9"
+        },
+        {
+          "operation": "inspect_model",
+          "job_id": "68b69c6f1c9f4bbdb5fc755bafea97b2",
+          "build": "4.14",
+          "manifest_sha256": "c33987e87d832545c1a3c00fd2f63a73bd59f16b8183e697354686bdce400822",
+          "input_sha256": "96af7e6bfc1664abb3d8b98d75e97f13c1488deb6339db82fdd3a59930f04cf7",
+          "launch": "c= -nographics",
+          "counts": {
+            "nodes": 70,
+            "elements": 48,
+            "states": 1
+          },
+          "part_ids": [
+            1,
+            2
+          ],
+          "embedded_python": "3.10.9"
+        },
+        {
+          "operation": "list_nodes",
+          "job_id": "3379344958474b6a9c7957e59054c958",
+          "build": "4.14",
+          "manifest_sha256": "7371173ec380066df1fb3382138a299be4049f42fe1c6494a1386d6ccc9755c3",
+          "input_sha256": "96af7e6bfc1664abb3d8b98d75e97f13c1488deb6339db82fdd3a59930f04cf7",
+          "launch": "c= -nographics",
+          "max_abs_coordinate_delta": 0.0
+        }
+      ]
+    }
+  },
+  "tree": {
+    "report_sha256": "8a383c102c001725dd3f50b34cde7080c5bb37795de073d63a14aa41a25b7f7e",
+    "context_sha256": "82f1043be1def757ecf11603edfea8f17079abe178c96fe048020928c7686596",
+    "pytest_exit": 1,
+    "cases": {
+      "free": {
+        "test": "tests/test_transform_roundtrip_native.py::test_transform_native_read_save_reopen[free]",
+        "status": "failed",
+        "native": [
+          {
+            "job_id": "ff65423834d347f0a6d2afe9da77e1e9",
+            "action": "inspect_model",
+            "status": "failed",
+            "manifest_sha256": "bb4461c9812472d7b422435b6a99e1cd4c092c6c91bc129b2e117388f20b05cf",
+            "phase": "before_save",
+            "error": "SystemError",
+            "response_sha256": "e1e586c7a7328742e4d32ba66de01c7291eaeaeddced7707b5948291cfde12d9"
+          }
+        ],
+        "save_model": {
+          "job_id": "44a8699566e44577a93a3d03c52d906c",
+          "manifest_sha256": "bd32629c37b35141a2941e2626a7abd7838e0d70c389c3651c17aa337c510b05",
+          "status": "failed",
+          "error": "<built-in function get_data> returned NULL without setting an exception"
+        }
+      },
+      "fixed": {
+        "test": "tests/test_transform_roundtrip_native.py::test_transform_native_read_save_reopen[fixed]",
+        "status": "failed",
+        "native": [
+          {
+            "job_id": "e3d582f49b314f6db928101ed672eeb8",
+            "action": "inspect_model",
+            "status": "failed",
+            "manifest_sha256": "6c1f862a57a6e9418a8e5b2108d1e728a67d6bf5cee647f819303c97aab6cec0",
+            "phase": "before_save",
+            "error": "SystemError",
+            "response_sha256": "9b852d608a6b3a558aa321276942ab4c0f14c63793e5095afb8143e0d964ef40"
+          }
+        ],
+        "save_model": {
+          "job_id": "2d72e9962bfe48bcb5e1393829e0f166",
+          "manifest_sha256": "527c85b3cf721afa018987695119a2f7222c082a5a53037c908810171aa36960",
+          "status": "failed",
+          "error": "<built-in function get_data> returned NULL without setting an exception"
+        }
+      },
+      "owned-ordinary": {
+        "test": "tests/test_transform_roundtrip_native.py::test_owned_include_through_corpus_runner[ordinary]",
+        "status": "passed",
+        "native": [
+          {
+            "job_id": "6f5cc36cce7143858d733fe4235e741d",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "eb80f5609f6f7797af63bc6cd5b5570065c817e7b8f004c775e604a4016bd580",
+            "counts": {
+              "nodes": 4,
+              "elements": 1,
+              "states": 1
+            },
+            "part_ids": [
+              1
+            ]
+          },
+          {
+            "job_id": "7ccfdf1eafbd4c89bd65124c90eee465",
+            "action": "list_nodes",
+            "status": "succeeded",
+            "manifest_sha256": "3d3b9cd1d7b0771fbc6d918f2168043f738042d5134b38a9a1fa80683bcfb076",
+            "nodes": 4,
+            "max_abs_coordinate_delta": 0.0
+          },
+          {
+            "job_id": "8c90436b95aa48e48a96b9138f245489",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "d16e887c79e9a7100f651863474b8ac0e6bc4d899eb215ad0d1bb8236f372925",
+            "counts": {
+              "nodes": 4,
+              "elements": 1,
+              "states": 1
+            },
+            "part_ids": [
+              1
+            ]
+          },
+          {
+            "job_id": "85b53f31224042c092b9ff821f500410",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "8f4f3d0bfc8898981c4d3b8d5dd745f37121815c64800888bcdf3e0f98347cd6",
+            "counts": {
+              "nodes": 4,
+              "elements": 1,
+              "states": 1
+            },
+            "part_ids": [
+              1
+            ]
+          },
+          {
+            "job_id": "89b34212fea94db395abf4c0675937f5",
+            "action": "list_nodes",
+            "status": "succeeded",
+            "manifest_sha256": "53154afdace4c3e04b4224ab98a4996a52e4ffef100c39ebd473f159126fbe7f",
+            "nodes": 4,
+            "max_abs_coordinate_delta": 0.0
+          }
+        ],
+        "save_model": {
+          "job_id": "b2a4ca7574f24760bc7cbc7826b8ad0a",
+          "manifest_sha256": "e701c8113517d8a562dca246ad6455485fbbc9b0a66ad7fdeceddc0f932de782",
+          "status": "succeeded"
+        }
+      },
+      "owned-transform": {
+        "test": "tests/test_transform_roundtrip_native.py::test_owned_include_through_corpus_runner[transform]",
+        "status": "failed",
+        "native": [
+          {
+            "job_id": "14739746bf7945ca9ede615a45396c06",
+            "action": "public_include_reference",
+            "status": "succeeded",
+            "manifest_sha256": "2fe9d0e16929527cdb564568181ff416a2d3f3598584d713c170482d8f20f303",
+            "nodes": 8
+          },
+          {
+            "job_id": "0490e0d1cdf645b5aedf81495dbaad7c",
+            "action": "inspect_model",
+            "status": "succeeded",
+            "manifest_sha256": "a9ace88e1cbec14f89ab42525fe06e9a10b1166700bc843c45981d4d7ecfe707",
+            "counts": {
+              "nodes": 8,
+              "elements": 2,
+              "states": 1
+            },
+            "part_ids": [
+              301,
+              601
+            ]
+          },
+          {
+            "job_id": "ccf9b11d526f4874bbbcb3811488fe5f",
+            "action": "list_nodes",
+            "status": "succeeded",
+            "manifest_sha256": "961c64619ebed56c5965ea4290d6f2196d49486ab4e1aecbbe212d2e7aa9e379",
+            "nodes": 8,
+            "max_abs_coordinate_delta": 1.1920928955078125e-07
+          },
+          {
+            "job_id": "b02ca478c00a4cb7a1f7a6ce29a28dee",
+            "action": "inspect_model",
+            "status": "failed",
+            "manifest_sha256": "574e979ea15f72e63ff892e0c86f755c70b9e1a672c0503fc6bfcd680702b2df",
+            "phase": "before_save",
+            "error": "SystemError",
+            "response_sha256": "d2bf27fccc26937376005783c4ce65dbfc1dbf8582098497315e1b3993184b94"
+          }
+        ],
+        "save_model": {
+          "job_id": "bebe49a0ac3b4d9db0d1063ba57c0bc7",
+          "manifest_sha256": "40f2bb4aa2a70707c40bbcc343c6003249850213c1e96019642b21b03c2041bc",
+          "status": "failed",
+          "error": "<built-in function get_data> returned NULL without setting an exception"
+        }
+      },
+      "stdio-compact": {
+        "test": "tests/test_transform_stdio_native.py::test_transform_stdio_example[compact]",
+        "status": "failed",
+        "native": [
+          {
+            "job_id": "9267255bba914ee8b907374fb25c300e",
+            "action": "inspect_model",
+            "status": "failed",
+            "manifest_sha256": "f7ee0271f7a2bc904fc5ee6317d936a7356755ec803422da5898e93ee3c1f468",
+            "phase": "before_save",
+            "error": "SystemError",
+            "response_sha256": "a2ac46497fcaf1b257f502ff79997dbcc051cd7d2517086bbae8dfb1e51d2439"
+          }
+        ],
+        "save_model": {
+          "job_id": "f3d305586d134710b5d6fc24473f3dc1",
+          "manifest_sha256": "a8df5d093df5dcdff77859a47c1f58ea4249e7de40eaad13b585f5cca9c6dace",
+          "status": "failed",
+          "error": "<built-in function get_data> returned NULL without setting an exception"
+        }
+      },
+      "stdio-full": {
+        "test": "tests/test_transform_stdio_native.py::test_transform_stdio_example[full]",
+        "status": "failed",
+        "native": [
+          {
+            "job_id": "f4c315e09ce547d0a29d897af2908541",
+            "action": "inspect_model",
+            "status": "failed",
+            "manifest_sha256": "046dadea1a3ec3785524fbca3550ee30b409c89cd96da4fed3b7861fd95b7f01",
+            "phase": "before_save",
+            "error": "SystemError",
+            "response_sha256": "8007cf7ace2c89527164c1580f97fa9a58a6f2efc57fb493f1f8176e78b13faa"
+          }
+        ],
+        "save_model": {
+          "job_id": "12464a805f2243f5ae2e23e2ef756828",
+          "manifest_sha256": "f9bfe0c51dd9e3581bece458fef4952823fb769477efed497f3743d4f1cce534",
+          "status": "failed",
+          "error": "<built-in function get_data> returned NULL without setting an exception"
+        }
+      },
+      "coordinates": {
+        "test": "tests/test_transform_fault_native.py::test_native_reopen_rejects_equal_counts_with_different_mesh[translation]",
+        "status": "failed",
+        "native": [
+          {
+            "job_id": "305f2b5c4edb423ba47ede7db0b8303b",
+            "action": "inspect_model",
+            "status": "failed",
+            "manifest_sha256": "d641c7e1bfbb0b54aab0952ae061846c3763b6cb24b1b995a19d12c728224a28",
+            "phase": "before_save",
+            "error": "SystemError",
+            "response_sha256": "7a740f12a18dc10625542207f659b4cad0e8d40fddee0be1900664bab539b286"
+          }
+        ],
+        "save_model": {
+          "job_id": "66cd561c0c71401b98f671fef3ca4326",
+          "manifest_sha256": "4b70c8600a8dc279e97ab4e0f2a2792f08f1c8da0b5ca2cb8879b295b889a96a",
+          "status": "failed",
+          "error": "<built-in function get_data> returned NULL without setting an exception"
+        }
+      },
+      "connectivity": {
+        "test": "tests/test_transform_fault_native.py::test_native_reopen_rejects_equal_counts_with_different_mesh[shell-order]",
+        "status": "failed",
+        "native": [
+          {
+            "job_id": "ddc9e19927204745bde56f3f122756ae",
+            "action": "inspect_model",
+            "status": "failed",
+            "manifest_sha256": "974a47d0bbdb39a4035b46fc9807e6ec998a53cb3a5a4bda92bb95f7975e4359",
+            "phase": "before_save",
+            "error": "SystemError",
+            "response_sha256": "206202cfdecfc6358be751c060397787eca4977f0d8560b856d9575db108b487"
+          }
+        ],
+        "save_model": {
+          "job_id": "e7ef8897b7ed445990f7b49cf89f9221",
+          "manifest_sha256": "57972f6f9d8a120a98dbe8f81553f3893c2af4c7328065ea6b39f48534e70c9e",
+          "status": "failed",
+          "error": "<built-in function get_data> returned NULL without setting an exception"
+        }
+      },
+      "duplicate-section": {
+        "test": "tests/test_transform_roundtrip_native.py::test_transform_rejects_duplicate_section_despite_matching_counts",
+        "status": "passed",
+        "native": [
+          {
+            "job_id": "72726d104a3842929f312478d5144a9f",
+            "action": "inspect_model",
+            "status": "failed",
+            "manifest_sha256": "1b2ea4742672e4a0b7725591b059201eedeb86c1bdb9d909e62aa9a6c27f6954",
+            "phase": "before_save",
+            "error": "SystemError",
+            "response_sha256": "7f375fedf782573af837284533c0bd5f70588795a7791d13080ebc7f313200d0"
+          }
+        ],
+        "save_model": {
+          "job_id": "d3501e6e62d74373ae1eaaf661cf63eb",
+          "manifest_sha256": "f957de32a69b4d7e2cc6d9780ba24be11a9adac49b69a1ad41df41b061a57245",
+          "status": "failed",
+          "error": "Native transformed input diagnostic: Warning -Duplicate keyword: SECTION input with ID=1"
+        }
+      }
+    }
+  }
+}

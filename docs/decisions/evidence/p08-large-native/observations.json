@@ -1,0 +1,372 @@
+{
+  "task": "P08",
+  "source": {
+    "worktree_head": "99be7d8c3f0c8c6f92f9a45b98e92de5b81505f9",
+    "working_tree_dirty": true,
+    "git_tree": "d573db728228d9a62fb7b6cd9ac10a6b7cdf1737",
+    "lf_sha256": {
+      "examples/workflows/large_plate_mesh.py": "7c4feb3685862f5865409fc12c4a748a92f8975ac652c4c143dd6e455d404a40",
+      "examples/workflows/large_plate_readback.py": "327e0012b129181ac2438ad5b5618d25e8ffbd6f75281e5afba5e49c7afc9bf1",
+      "examples/workflows/fixture_roundtrip.py": "7d293f952a785f8b66fb8588e276bea79d1340c8e251c12f7f833dc20fb05bf6",
+      "src/ls_prepost_mcp/embedded.py": "393209842059ee070c84682019b382b881022f4c6eba95012cf0353c82d4a593",
+      "src/ls_prepost_mcp/domain/model/geometry.py": "2e7a6ace8769d055ba48ebdce4999c354961cfaf2a06cacb75ac78017576ca04",
+      "src/ls_prepost_mcp/model_save.py": "2b4ac028425c53f143350078e4a2cb4f7c048402aa5225e0316f06cf366d5f5e"
+    }
+  },
+  "earlier_source": {
+    "worktree_head": "99be7d8c3f0c8c6f92f9a45b98e92de5b81505f9",
+    "working_tree_dirty": true,
+    "git_tree": "f406529c696370285d527bb12c1a4b9d399cee6a",
+    "lf_sha256": {
+      "examples/workflows/large_plate_mesh.py": "7c4feb3685862f5865409fc12c4a748a92f8975ac652c4c143dd6e455d404a40",
+      "examples/workflows/large_plate_readback.py": "1370e08f13eca294f7eb7f567dffa016ea3407f16f0c81c6147f287da10ade9e",
+      "examples/workflows/fixture_roundtrip.py": "7d293f952a785f8b66fb8588e276bea79d1340c8e251c12f7f833dc20fb05bf6",
+      "src/ls_prepost_mcp/embedded.py": "393209842059ee070c84682019b382b881022f4c6eba95012cf0353c82d4a593",
+      "src/ls_prepost_mcp/domain/model/geometry.py": "2e7a6ace8769d055ba48ebdce4999c354961cfaf2a06cacb75ac78017576ca04",
+      "src/ls_prepost_mcp/model_save.py": "2b4ac028425c53f143350078e4a2cb4f7c048402aa5225e0316f06cf366d5f5e"
+    }
+  },
+  "seed_sha256": "106d96fa2564f8940dfd22a7ffc1d28c87ee1da983cf0c8930f6fd947bb52627",
+  "generated_sha256": "b7445274a587d56861e50acaa2d6a74ffdb4b8ac89a8a26e4067a1e4e9b0d004",
+  "host_job": {
+    "job_id": "b7abe547751e4d518299a9bbad745f7a",
+    "receipt_sha256": "5baee538e128a33b62be89a59e7ff09a9486ed22ce2fb49b80806be1970d0b83",
+    "manifest_sha256": "43d27165079182107d21fe0f110035249edc526a0a9dab1f0a2bdeb3a65bf944",
+    "summaries": [
+      {
+        "edit": 0,
+        "op": "merge_duplicate_nodes",
+        "merged": 5150,
+        "groups": 5150,
+        "references_changed": 9890,
+        "max_distance": 0.0,
+        "collapsed_elements": 0
+      },
+      {
+        "edit": 1,
+        "op": "renumber",
+        "kind": "node",
+        "renumbered": 317446,
+        "cells_changed": 1517193,
+        "blocks_changed": 3
+      }
+    ]
+  },
+  "host_timing_s": {
+    "edit": 26.378045600000405,
+    "total": 49.05261040000005
+  },
+  "host": {
+    "nodes": 318987,
+    "shells": 301392,
+    "checked_corners": 1205568,
+    "max_coordinate_error": 0.0,
+    "changed_coordinates": 0,
+    "changed_binary32_components": 0,
+    "node_coordinates_sha256": "88893b5f8ad2826870aabf766aea4df5041d03c4850e868b33770edbfd5ad9cd",
+    "shell_ownership_and_connectivity_sha256": "dafabd2cb6d39a79ef80c93242b6a1cc524f62251f11b8bf4e0b2ddaa027867b",
+    "references": {
+      "defined": {
+        "part": 2,
+        "section": 1,
+        "material": 1,
+        "node": 318987,
+        "shell": 301392,
+        "node_set": 1,
+        "shell_set": 1
+      },
+      "dangling": 0,
+      "duplicates": 0,
+      "unverified_dangling": 0,
+      "unverified_kinds": [],
+      "unchecked_blocks": {}
+    },
+    "node_set": [
+      1,
+      500001,
+      816236,
+      817446
+    ],
+    "shell_set": [
+      1,
+      301392
+    ]
+  },
+  "native_export": {
+    "nodes": 318987,
+    "shells": 301392,
+    "checked_corners": 1205568,
+    "max_coordinate_error": 5.000000005139782e-07,
+    "changed_coordinates": 528057,
+    "changed_binary32_components": 343620,
+    "node_coordinates_sha256": "7e58af2f4797503c512a49748b1d972af1513a911a64f3e692dd5ba66c9d8be9",
+    "shell_ownership_and_connectivity_sha256": "dafabd2cb6d39a79ef80c93242b6a1cc524f62251f11b8bf4e0b2ddaa027867b",
+    "references": {
+      "defined": {
+        "node_set": 1,
+        "shell_set": 1,
+        "node": 318987,
+        "section": 1,
+        "material": 1,
+        "part": 2,
+        "shell": 301392
+      },
+      "dangling": 0,
+      "duplicates": 0,
+      "unverified_dangling": 0,
+      "unverified_kinds": [],
+      "unchecked_blocks": {}
+    },
+    "node_set": [
+      1,
+      500001,
+      816236,
+      817446
+    ],
+    "shell_set": [
+      1,
+      301392
+    ]
+  },
+  "data_center_expected": {
+    "coordinates": "33efa79a014fb90d1c83486857545f5711c9d32fce782d48022d646a21bb54e5",
+    "connectivity": "7f8e6ee676876451cad21e6a9e3df34002aab3baea448e1879e19860373518f6",
+    "node_ids": "5c70ad4cfe1d6ba4bea9617ee4aaa67ae36c61dacc9bd54c27c8b39e695472ea",
+    "part_membership": "55d2a717c2ab18e14c834b64e7b0d7fcedc8d243100dc1b1b26f34d104e3b693"
+  },
+  "earlier_probe": {
+    "status": "strict_comparison_rejected",
+    "native": {
+      "file_version": "4.13.0.1",
+      "executable_sha256_post_run": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "save_job": "11de6c661b5145d5af012be85349cd42",
+      "raw_reopen": true,
+      "saved_sha256": "c9c05d4609aaebfde23988e8caa014a5c0c31ac1f6fef75ad7800b42e25492a3",
+      "export_sha256": "4de611a1012c178c14019759c751b21d47b38060851ddc7a793218b697526816",
+      "counts": {
+        "nodes": 318987,
+        "elements": 301392,
+        "states": 1
+      },
+      "part_ids": [
+        1,
+        2
+      ],
+      "processes": [
+        {
+          "job_id": "61c1a4f71e5142ff8603f0704c10b3b6",
+          "manifest_sha256": "61c5d020f40997054dcc8efae2bc9de081417ab9c18ce731016ec8c5f6fb8037",
+          "input_sha256": "c9c05d4609aaebfde23988e8caa014a5c0c31ac1f6fef75ad7800b42e25492a3",
+          "status": "succeeded",
+          "engine_status": "unverified",
+          "exit": 0,
+          "graphics": false,
+          "timed_out": false,
+          "diagnostics": [],
+          "input_config_modified": false,
+          "embedded_python": "3.10.18",
+          "phase": "before_save"
+        },
+        {
+          "job_id": "e95ff30b42bb4b9db929cee6570914b2",
+          "manifest_sha256": "ea24d1e6585abf59ae2f77324042d343f91344486cd2bfbec0899bcfa30a2ef4",
+          "input_sha256": "c9c05d4609aaebfde23988e8caa014a5c0c31ac1f6fef75ad7800b42e25492a3",
+          "status": "succeeded",
+          "engine_status": "unverified",
+          "exit": 0,
+          "graphics": false,
+          "timed_out": false,
+          "diagnostics": [],
+          "input_config_modified": false,
+          "embedded_python": "3.10.18",
+          "phase": "after_reopen"
+        },
+        {
+          "job_id": "34ef956d582b4e079cc3ddc75688e64d",
+          "manifest_sha256": "145cab47c0e2b5f997fee339b06d7b5867620948ae584cc705068645a97695f5",
+          "input_sha256": "c9c05d4609aaebfde23988e8caa014a5c0c31ac1f6fef75ad7800b42e25492a3",
+          "status": "succeeded",
+          "engine_status": "unverified",
+          "exit": 0,
+          "graphics": false,
+          "timed_out": false,
+          "diagnostics": [],
+          "input_config_modified": false,
+          "embedded_python": "3.10.18",
+          "phase": "export"
+        }
+      ]
+    },
+    "log_sha256": "9073d3ef7514490395efd897dededeb4d82541e276840324c2fd81b6a5b4319a",
+    "typed_match": {
+      "node_ids": true,
+      "coordinates": true,
+      "connectivity": true,
+      "part_membership": true
+    },
+    "typed_script_sha256": "6f5ebe68bb2667200620af7d9d4fc2e39d39e25d8bad5608d0a139c3e67969c9"
+  },
+  "runs": [
+    {
+      "profile": "full",
+      "status": "native_export_with_precision_change",
+      "data_center": {
+        "job_id": "f2d2b20e34f649c5a2740b594196b765",
+        "manifest_sha256": "8a1f8550bc4b7d2c28347c9e7ca12ee7d371d81411d0c4fc8f9c2728abb38b97",
+        "input_sha256": "c9c05d4609aaebfde23988e8caa014a5c0c31ac1f6fef75ad7800b42e25492a3",
+        "status": "succeeded",
+        "engine_status": "unverified",
+        "exit": 0,
+        "graphics": false,
+        "timed_out": false,
+        "diagnostics": [],
+        "input_config_modified": false,
+        "embedded_python": "3.10.18"
+      },
+      "native": {
+        "file_version": "4.13.0.1",
+        "executable_sha256_post_run": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+        "save_job": "9b5ab1288fe04caab5bb5fd08c45dcbc",
+        "raw_reopen": true,
+        "saved_sha256": "c9c05d4609aaebfde23988e8caa014a5c0c31ac1f6fef75ad7800b42e25492a3",
+        "export_sha256": "09981e1bd3b603be2be03cb5a039ea8187fbb8222cd69108e80d5ef3e8065458",
+        "counts": {
+          "nodes": 318987,
+          "elements": 301392,
+          "states": 1
+        },
+        "part_ids": [
+          1,
+          2
+        ],
+        "processes": [
+          {
+            "job_id": "29a0ff0738b24083b1bb145cdd6fa22c",
+            "manifest_sha256": "df5c47d83f04a3d38fbfec500ba1411a061fe4e1b1d403be6444e3f333cd1b8d",
+            "input_sha256": "c9c05d4609aaebfde23988e8caa014a5c0c31ac1f6fef75ad7800b42e25492a3",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.18",
+            "phase": "before_save"
+          },
+          {
+            "job_id": "fc0fdf7f7efe4f3b923bb310aa145324",
+            "manifest_sha256": "0312e9f110b238e72fad308bec5adab5be82066b25a2f90da2592cf6aaee6ab2",
+            "input_sha256": "c9c05d4609aaebfde23988e8caa014a5c0c31ac1f6fef75ad7800b42e25492a3",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.18",
+            "phase": "after_reopen"
+          },
+          {
+            "job_id": "a00099364794446bb9ddcbd0753c8144",
+            "manifest_sha256": "371b9932e8a61b6e1089da5e7f15e22f6f581708d76eb545621ab44c98fe66b5",
+            "input_sha256": "c9c05d4609aaebfde23988e8caa014a5c0c31ac1f6fef75ad7800b42e25492a3",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.18",
+            "phase": "export"
+          }
+        ]
+      },
+      "report_sha256": "58cb1cfcdc421fe9f5e661b31d20d960f7194ef2111f8e153385735991ec7ab3"
+    },
+    {
+      "profile": "compact",
+      "status": "native_export_with_precision_change",
+      "data_center": {
+        "job_id": "dce9626fef074e63929af990185b0a2f",
+        "manifest_sha256": "486790e16587439760111ee8ab050a3c61e3e7b332f1f9a81b391951b094c3a5",
+        "input_sha256": "c9c05d4609aaebfde23988e8caa014a5c0c31ac1f6fef75ad7800b42e25492a3",
+        "status": "succeeded",
+        "engine_status": "unverified",
+        "exit": 0,
+        "graphics": false,
+        "timed_out": false,
+        "diagnostics": [],
+        "input_config_modified": false,
+        "embedded_python": "3.10.9"
+      },
+      "native": {
+        "file_version": "4.14.0.1",
+        "executable_sha256_post_run": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+        "save_job": "53bccf952800466e90bf1baf4ef2ab83",
+        "raw_reopen": true,
+        "saved_sha256": "c9c05d4609aaebfde23988e8caa014a5c0c31ac1f6fef75ad7800b42e25492a3",
+        "export_sha256": "a8a737d474e9053d7090e64423969fcf031324e688543cfe33bc8247a9df8fd2",
+        "counts": {
+          "nodes": 318987,
+          "elements": 301392,
+          "states": 1
+        },
+        "part_ids": [
+          1,
+          2
+        ],
+        "processes": [
+          {
+            "job_id": "3064df36d9fb42f29d7ac6362c1309ce",
+            "manifest_sha256": "6d570dd792f38ee73b434186c7ce36a0db1dac3cc67f13eaaf0cf94e834a42d2",
+            "input_sha256": "c9c05d4609aaebfde23988e8caa014a5c0c31ac1f6fef75ad7800b42e25492a3",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.9",
+            "phase": "before_save"
+          },
+          {
+            "job_id": "b9c0524c8c124d088ab01b2d0a84f0b2",
+            "manifest_sha256": "6fc0d8c7e54c8143095a48b9ef76504f18f849bd265aad817eecb89f3ee45a9b",
+            "input_sha256": "c9c05d4609aaebfde23988e8caa014a5c0c31ac1f6fef75ad7800b42e25492a3",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.9",
+            "phase": "after_reopen"
+          },
+          {
+            "job_id": "78330e9f4310459289fc7f879d2e6b20",
+            "manifest_sha256": "bfa26eb19f0feb98cf0bc8352f41469a241e6b12552d41f3642d87446ec7c151",
+            "input_sha256": "c9c05d4609aaebfde23988e8caa014a5c0c31ac1f6fef75ad7800b42e25492a3",
+            "status": "succeeded",
+            "engine_status": "unverified",
+            "exit": 0,
+            "graphics": false,
+            "timed_out": false,
+            "diagnostics": [],
+            "input_config_modified": false,
+            "embedded_python": "3.10.9",
+            "phase": "export"
+          }
+        ]
+      },
+      "report_sha256": "7e5d2115e927501fa106f9a8719869e7d1c6f285726360e0a660555879cd9623"
+    }
+  ],
+  "solver_run": false,
+  "private_source": false,
+  "edited_sha256": "c9c05d4609aaebfde23988e8caa014a5c0c31ac1f6fef75ad7800b42e25492a3"
+}

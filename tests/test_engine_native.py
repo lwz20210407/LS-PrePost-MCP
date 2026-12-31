@@ -23,9 +23,10 @@ def test_version_resources_keep_family_when_binary_is_renamed(native_case):
 
     service, _ = native_case
     executable = service.settings.native_executable()
-    known = {"lsprepost4.13.exe": "4.13", "lsprepost4.10_x64.exe": "4.10", "lsprepost4.8_x64.exe": "4.8"}
+    known = {"lsprepost4.13.exe": "4.13", "lsprepost4.11.exe": "4.11",
+             "lsprepost4.10_x64.exe": "4.10", "lsprepost4.8_x64.exe": "4.8"}
     if executable.name not in known or os.name != "nt":
-        pytest.skip("Version-resource fixture uses the three recorded Windows installations")
+        pytest.skip("Version-resource fixture uses the recorded Windows installations")
     expected = known[executable.name]
     before = (executable.stat().st_size, executable.stat().st_mtime_ns)
     directory = service.settings.workspace / "version-copy"

@@ -5,6 +5,7 @@ from typing import Literal
 
 from pydantic import StrictBool, StrictInt
 
+from .core.contracts import Selector
 from .curve_target_tools import CurveTargetTools
 from .field_contracts import FieldSpec, ResultSelection, SamplingSpec
 from .jobs import atomic_json, fingerprint, now
@@ -114,7 +115,7 @@ class PostTools(CurveTargetTools):
         from .domain.results.family import reading_family
 
         units = parameters.get("units", "")
-        if not isinstance(units, str) or not units.strip() or len(units) > 100:
+        if not isinstance(units, str) or not units.strip() or len(units) > 100 or not units.isprintable():
             raise ValueError("Explicit unit-system label required")
         directory, manifest = self.jobs.create(action, parameters)
         result_family = action in {"inspect_result_validity", "extract_d3plot_field", "extract_d3plot_stress"}
@@ -178,15 +179,33 @@ class PostTools(CurveTargetTools):
         return {"units": units, "conventions": CONVENTIONS, "relative_tolerance": relative_tolerance,
                 "results": [stress_metrics(s, relative_tolerance) for s in stresses]}
 
-    def result_info(self, path: str, native_check: bool = False) -> dict:
-        """Q01 JobResult/v1 overview of a d3plot: state count, every state time (1-based states, model time unit), LASSO variables, header and readable history-variable counts, parts, element families with deletions at the last state (null without deletion data), and the binout shards/databases and ASCII files beside it. Above 10000 times the full vectors move to a verified state-times.json artifact, with times=null and times_storage=artifact in the response. native_check=true explicitly opens the family in LS-PrePost and compares the full vectors before bounding the response."""
+    def result_info(self, path: str, native_check: bool = False,
+                    native_scope: Literal["time", "inventory"] = "time") -> dict:
+        """Q01 JobResult/v1 overview of a d3plot: state count, every state time (1-based states, model time unit), LASSO variables, header and readable history-variable counts, parts, element families with deletions at the last state (null without deletion data), and the binout shards/databases and ASCII files beside it. Above 10000 times the full vectors move to a verified state-times.json artifact, with times=null and times_storage=artifact in the response. native_check=true explicitly opens the family in LS-PrePost and compares the full vectors before bounding the response.
+
+        Add native_scope="inventory" with native_check=true for one direct native Python batch.
+        Compare user ID sets, verified Part titles, final active elements, readable solid/shell history
+        channels, stress and plastic strain at the named native selectors. Requires a single mesh with
+        stored deletion flags, up to 200000 elements, 10000 Parts, 100000 states, 64 readable history
+        channels per family and 500000 native scalar values. Unconfirmed Part identities stay partial.
+        The LASSO variable list is separate from the subset compared in data.inventory.elements.
+        """
+        if native_scope == "inventory":
+            if native_check is not True:
+                raise ValueError("native_scope=inventory requires native_check=true")
+            from .inventory_tools import full_inventory
+
+            return full_inventory(self, path)
+        if native_scope != "time":
+            raise ValueError("native_scope must be time or inventory")
         from .result_overview import result_info
         return result_info(self, path, native_check)
 
     def extract_history(self, path: str, domain: Literal["node", "solid", "shell", "tshell", "beam", "part", "global"],
                         quantity: str, entity_ids: list[StrictInt] | None = None, *, units: str, time_units: str,
                         source_kind: Literal["d3plot", "binout"] = "d3plot", native_check: StrictBool = False,
-                        stored_point: StrictInt | None = None, native_sampling: str = "mid") -> dict:
+                        stored_point: StrictInt | None = None, native_sampling: str = "mid",
+                        selector: Selector | None = None) -> dict:
         """Q05: multiple node/solid/shell/tshell/beam/part or global histories, one verified CSV per entity.
 
         Explicit units/time_units label stored values; no unit conversion, filling or extra resampling.
@@ -201,13 +220,16 @@ class PostTools(CurveTargetTools):
         native_check independently compares SCL output (d3plot node/one-point element quantities,
         or a single-file binout Part/global database); unsupported comparisons fail explicitly.
         At most 100 entity curves and one million total samples; full samples stay in CSV artifacts.
+        For d3plot entities you can replace entity_ids with a Selector matching domain. Membership
+        is fixed at the chosen reference geometry or deformed state for the entire history.
+        Physical membership filtering needs a deformed state and stored element deletion flags.
         Multiple shell/tshell points require explicit 1-based stored_point. Native sampling is an
         independent mid/inner/outer/numbered selector; no geometric equivalence is inferred.
         """
         from .history_tools import extract_history
 
         return extract_history(self, path, domain, quantity, entity_ids, units, time_units, source_kind, native_check,
-                               stored_point, native_sampling)
+                               stored_point, native_sampling, selector=selector)
 
     def inspect_result_fields(self, path: str, state: int = 1) -> dict:
         """Inventory LASSO fields at one 1-based state, stored axis sizes and bounded user-ID samples. Missing fields cannot be reconstructed."""

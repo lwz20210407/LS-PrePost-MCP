@@ -1,0 +1,260 @@
+[
+  {
+    "status": "succeeded",
+    "recipe": "node_angle",
+    "parameters": {
+      "a_id": 11,
+      "b_id": 23,
+      "c_id": 37
+    },
+    "job_id": "2a3736b588bc4945867802a10b886245",
+    "model_sha256": "93b8c3c72a2a04c6d720f6c700a5ad149d9b3eeb31c34b005773cb87913af958",
+    "file_version": "4.13.0.1",
+    "mode": "c",
+    "units": "as_stored",
+    "checks": {
+      "node_angle.csv": {
+        "row_count": 1,
+        "ids": [
+          11,
+          23,
+          37
+        ],
+        "points": [
+          [
+            10.0,
+            -2.0,
+            3.0
+          ],
+          [
+            13.0,
+            2.0,
+            3.0
+          ],
+          [
+            10.0,
+            -2.0,
+            8.0
+          ]
+        ],
+        "expected": {
+          "ba_length": 5.0,
+          "bc_length": 7.0710678118654755,
+          "angle_deg": 45.0
+        },
+        "units": {
+          "ba_length": "length",
+          "bc_length": "length",
+          "angle_deg": "degrees"
+        },
+        "model_sha256": "93b8c3c72a2a04c6d720f6c700a5ad149d9b3eeb31c34b005773cb87913af958",
+        "measured": {
+          "ba_length": 5.0,
+          "bc_length": 7.071067812,
+          "angle_deg": 45.0
+        }
+      }
+    },
+    "sha256": {
+      "node_angle.csv": "7b2de503571f1d9c89d39a127617c592cbd9dbc29925f474fb6b752294d32d87"
+    },
+    "profile": "compact"
+  },
+  {
+    "status": "succeeded",
+    "recipe": "triangle_normal",
+    "parameters": {
+      "a_id": 11,
+      "b_id": 23,
+      "c_id": 37
+    },
+    "job_id": "539ceddde8844cbba83da7b4637cc2c2",
+    "model_sha256": "93b8c3c72a2a04c6d720f6c700a5ad149d9b3eeb31c34b005773cb87913af958",
+    "file_version": "4.13.0.1",
+    "mode": "runc",
+    "units": "as_stored",
+    "checks": {
+      "triangle_normal.csv": {
+        "row_count": 1,
+        "ids": [
+          11,
+          23,
+          37
+        ],
+        "points": [
+          [
+            10.0,
+            -2.0,
+            3.0
+          ],
+          [
+            13.0,
+            2.0,
+            3.0
+          ],
+          [
+            10.0,
+            -2.0,
+            8.0
+          ]
+        ],
+        "expected": {
+          "nx": 0.8,
+          "ny": -0.6,
+          "nz": 0.0,
+          "area": 12.5
+        },
+        "units": {
+          "nx": "dimensionless",
+          "ny": "dimensionless",
+          "nz": "dimensionless",
+          "area": "length^2"
+        },
+        "model_sha256": "93b8c3c72a2a04c6d720f6c700a5ad149d9b3eeb31c34b005773cb87913af958",
+        "measured": {
+          "nx": 0.8,
+          "ny": -0.6,
+          "nz": 0.0,
+          "area": 12.5
+        }
+      }
+    },
+    "sha256": {
+      "triangle_normal.csv": "9babe0b70c5f1ea5f987afc1d3bce2c679fb2d3d6d427821671ba41a7da90827"
+    },
+    "profile": "full"
+  },
+  {
+    "status": "succeeded",
+    "recipe": "point_plane_distance",
+    "parameters": {
+      "a_id": 11,
+      "b_id": 23,
+      "c_id": 37,
+      "point_id": 41
+    },
+    "job_id": "12257b6af40a4daf8b1c346c12e7245c",
+    "model_sha256": "93b8c3c72a2a04c6d720f6c700a5ad149d9b3eeb31c34b005773cb87913af958",
+    "file_version": "4.13.0.1",
+    "mode": "c",
+    "units": "as_stored",
+    "checks": {
+      "point_plane_distance.csv": {
+        "row_count": 1,
+        "ids": [
+          11,
+          23,
+          37,
+          41
+        ],
+        "points": [
+          [
+            10.0,
+            -2.0,
+            3.0
+          ],
+          [
+            13.0,
+            2.0,
+            3.0
+          ],
+          [
+            10.0,
+            -2.0,
+            8.0
+          ],
+          [
+            14.0,
+            -5.0,
+            5.0
+          ]
+        ],
+        "expected": {
+          "signed_distance": 5.0,
+          "foot_x": 10.0,
+          "foot_y": -2.0,
+          "foot_z": 5.0
+        },
+        "units": {
+          "signed_distance": "length",
+          "foot_x": "length",
+          "foot_y": "length",
+          "foot_z": "length"
+        },
+        "model_sha256": "93b8c3c72a2a04c6d720f6c700a5ad149d9b3eeb31c34b005773cb87913af958",
+        "measured": {
+          "signed_distance": 5.0,
+          "foot_x": 10.0,
+          "foot_y": -2.0,
+          "foot_z": 5.0
+        }
+      }
+    },
+    "sha256": {
+      "point_plane_distance.csv": "68bfbaed39ce7f0208468cd4167cef83896d2e9df3aae6b11289ec1b1be1002a"
+    },
+    "profile": "compact"
+  },
+  {
+    "status": "succeeded",
+    "recipe": "tetra_signed_volume",
+    "parameters": {
+      "a_id": 11,
+      "b_id": 23,
+      "c_id": 37,
+      "d_id": 41
+    },
+    "job_id": "5cd0eaaff81f45c1a24e0e737d100dca",
+    "model_sha256": "93b8c3c72a2a04c6d720f6c700a5ad149d9b3eeb31c34b005773cb87913af958",
+    "file_version": "4.13.0.1",
+    "mode": "runc",
+    "units": "as_stored",
+    "checks": {
+      "tetra_signed_volume.csv": {
+        "row_count": 1,
+        "ids": [
+          11,
+          23,
+          37,
+          41
+        ],
+        "points": [
+          [
+            10.0,
+            -2.0,
+            3.0
+          ],
+          [
+            13.0,
+            2.0,
+            3.0
+          ],
+          [
+            10.0,
+            -2.0,
+            8.0
+          ],
+          [
+            14.0,
+            -5.0,
+            5.0
+          ]
+        ],
+        "expected": {
+          "signed_volume": 20.83333333333334
+        },
+        "units": {
+          "signed_volume": "length^3"
+        },
+        "model_sha256": "93b8c3c72a2a04c6d720f6c700a5ad149d9b3eeb31c34b005773cb87913af958",
+        "measured": {
+          "signed_volume": 20.83333333
+        }
+      }
+    },
+    "sha256": {
+      "tetra_signed_volume.csv": "c6162216cade0ef8c2e7e7b52ad0694a9f3ef1a40db77aed5a88b7b74e61ffd1"
+    },
+    "profile": "full"
+  }
+]

@@ -17,7 +17,8 @@ LABELS = {key.replace("_", " "): key for key in ENERGIES}
 LABELS.update({"sliding interface energy": "sliding_energy", "system damping energy": "damping_energy",
                "spring and damper energy": "spring_and_damper_energy"})
 GLSTAT_LABEL_CHARACTERS = frozenset(string.ascii_letters + string.digits + "_ /()#%-")
-MATERIAL = re.compile(r"mat\.\s*#\s*=\s*([+-]?\d+)", re.I)
+MATERIAL_START = re.compile(r"\s*mat\s*(?:\.\s*)?[#=]", re.I)
+MATERIAL = re.compile(r"\s*mat\.\s*#\s*=\s*([+-]?\d+)(?=\s|$)", re.I)
 PART_KEYS = {"inten": "internal_energy", "kinen": "kinetic_energy", "hgeng": "hourglass_energy",
              "eroded_ie": "eroded_internal_energy", "eroded_ke": "eroded_kinetic_energy",
              "eroded_hg": "eroded_hourglass_energy"}
@@ -27,6 +28,8 @@ MATSUM_RESERVED = frozenset(("time", "mat.#", *PART_KEYS))
 # not promoted to Q06 energy components or used for inferred physics.
 MATSUM_AUXILIARY = frozenset(("x-mom", "y-mom", "z-mom", "x-rbv", "y-rbv", "z-rbv", "+mass", "eroded_he"))
 MATSUM_ASSIGNMENT = re.compile(r"(mat\.\s*#|[A-Za-z_+][A-Za-z0-9_.#+-]*)\s*=\s*(\S+)", re.I)
+# An unsupported MATSUM time delimiter must not silently reuse the last time.
+MALFORMED_TIME = re.compile(r"\s*time\s*(?:[,:;]|\.+(?!\.))\s*(?:[+\-.\d]|\S+\s*$|$)", re.I)
 MAX_RECORD_CHARS = 16_384
 
 
@@ -51,6 +54,16 @@ def _number(value, context):
     if not np.isfinite(result):
         raise EnergyBalanceError(f"Nonfinite numeric {context}")
     return result
+
+
+def _numeric_issue(source, key, token, value):
+    # float() accepts underscores, Unicode digits and nonzero values rounded
+    # to zero. None can justify a measured zero in an LS-DYNA screening report.
+    if not re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eEdD][+-]?\d+)?", token, re.ASCII):
+        return f"Invalid {source} numeric token for {key}"
+    if value == 0 and re.search("[1-9]", re.split("[eEdD]", token)[0]):
+        return f"{source} numeric token underflows float64 for {key}"
+    return None
 
 
 def _glstat_lines(path):
@@ -84,6 +97,9 @@ def read_ascii_glstat(path):
         if key is None and not wall:
             continue
         value = _number(field.value_token, f"glstat {label}")
+        invalid = _numeric_issue("GLSTAT", label, field.value_token, value)
+        if invalid:
+            raise EnergyBalanceError(invalid)
         if key == "time":
             current = {"time": value, "_walls": {}}
             records.append(current)
@@ -108,29 +124,28 @@ def read_ascii_glstat(path):
     return _columns(records, ENERGIES)
 
 
-def read_ascii_matsum(path):
-    """Read each material record including its HG continuation lines, skipping legends."""
-    return _matsum_records(_lines(path))
+def read_ascii_matsum(path, *, unmapped=None):
+    """Reject damaged records before a continuation can attach to the preceding part."""
+    # Titles may be encoded in a local code page. Validate the data records separately.
+    return _matsum_records(_lines(path), unmapped=unmapped)
 
 
 def read_ascii_matsum_details(path, *, max_record_chars=None, max_bytes=None):
-    """Expose raw block/field identity for Q06; keep Q12's nullable wrapper unchanged.
-
-    The material-record parsing and numeric conversion are shared. Observations
-    about empty blocks, legends and lexical identity do not impose a Q12 policy.
-    """
+    """Collect block identities and parser diagnostics for Q06."""
     details = {"blocks": [], "source_column_names": {"time": [], "id": []}, "issues": []}
     details["parts"] = _matsum_records(_lines(path, errors="strict", max_record_chars=max_record_chars,
                                              max_bytes=max_bytes), details)
     return details
 
 
-def _matsum_records(lines, details=None):
+def _matsum_records(lines, details=None, *, unmapped=None):
     records, current, time, legend, count = {}, None, None, False, 0
     block = None
 
     def issue(message):
-        if details is not None and len(details["issues"]) < 16:
+        if details is None:
+            raise EnergyBalanceError(message)
+        if len(details["issues"]) < 16:
             details["issues"].append(message)
 
     def label(key, value):
@@ -143,11 +158,9 @@ def _matsum_records(lines, details=None):
                     names.append(value)
 
     def numeric_token(key, token, value):
-        if details is not None:
-            if not re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eEdD][+-]?\d+)?", token):
-                issue(f"Invalid MATSUM numeric token for {key}")
-            elif value == 0 and re.search("[1-9]", re.split("[eEdD]", token)[0]):
-                issue(f"MATSUM numeric token underflows float64 for {key}")
+        invalid = _numeric_issue("MATSUM", key, token, value)
+        if invalid:
+            issue(invalid)
 
     def strict_record(line):
         """Validate complete assignment identities without changing the legacy numeric loop."""
@@ -168,6 +181,8 @@ def _matsum_records(lines, details=None):
         pairs = list(PART_PAIR.finditer(text))
         mat_heads = list(re.finditer(r"mat\.\s*#\s*=", text, re.I))
         time_heads = list(re.finditer(r"(?<!\S)time\s*=", text, re.I))
+        if first_name == "eroded_he" and rest.startswith("="):
+            candidate = True
         if not (candidate or pairs or mat_heads or time_heads):
             return
         if first_name in MATSUM_RESERVED:
@@ -190,6 +205,8 @@ def _matsum_records(lines, details=None):
         names = [re.sub(r"\s+", "", match[1]).casefold() for match in assignments]
         if any(name not in MATSUM_RESERVED | MATSUM_AUXILIARY for name in names):
             issue("Unsupported or damaged MATSUM assignment label")
+        if unmapped is not None and "eroded_he" in names:
+            unmapped.add("eroded_he")
         if len(names) != len(set(names)):
             issue("Duplicate MATSUM assignment in one record")
         known_starts = {match.start(1) for match, name in zip(assignments, names) if name in PART_KEYS}
@@ -214,8 +231,17 @@ def _matsum_records(lines, details=None):
             continue
         if legend:
             continue
-        if details is not None:
-            strict_record(line)
+        if time is not None and MALFORMED_TIME.match(line):
+            raise EnergyBalanceError("Malformed MATSUM time record: expected '='")
+        # A header starts a new part even if the marker or ID is damaged.
+        # Q06 keeps collecting diagnostics, so detach before reading any continuation.
+        mat = MATERIAL.match(line)
+        if time is not None and MATERIAL_START.match(line):
+            current = None
+            if not mat:
+                issue("Malformed MATSUM part identifier")
+                continue
+        strict_record(line)
         tm = re.match(r"\s*(time)\s*=\s*(\S+)", line, re.I)
         if tm:
             time, current = _number(tm[2], "matsum time"), None
@@ -229,7 +255,6 @@ def _matsum_records(lines, details=None):
             continue
         if re.match(r"\s*time\s*=", line, re.I):
             issue("Malformed MATSUM time record")
-        mat = MATERIAL.search(line)
         raw_id = re.search(r"(mat\.\s*#)\s*=\s*(\S*)", line, re.I)
         if raw_id:
             label("id", raw_id[1])

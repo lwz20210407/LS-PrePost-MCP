@@ -160,12 +160,15 @@ class ProgramTools:
         dependencies: list[dict] | None = None,
         macro_name: str | None = None,
         script_parameters: dict | None = None,
+        macro_pick_jobs: dict[str, str] | None = None,
     ) -> dict:
-        """Prepare command/cfile/SCL/application-Python or native macro source without execution. language=macro binds one *macro block (macro_name required for multiple blocks), literal numeric/double-quoted string defaults and &name/(n/e/p) user IDs into an explicit cfile; retains source.mac and native-editable bound.mac. String values bind arguments only; quotes, backslashes, separators and references are rejected. Interactive/unresolved picks are rejected. Dependencies {path,name} are frozen. Returns reviewed rendered source and execution SHA256; no global macro installation or native Macro/Exec certification."""
+        """Prepare command/cfile/SCL/application-Python or macro without execution. For language=macro select one *macro block with macro_name, bind literal parameters and optionally map (n/e/p) names to single-entity query_entities job IDs in macro_pick_jobs. Use reference geometry on one flat keyword or d3plot family in batch. Review rendered_source, source.mac, bound.mac and the execution SHA256. Interactive picks are rejected. Dependencies {path,name} are frozen. Macro execution uses compiled cfile, not native Macro/Exec."""
         if language not in {*LANGUAGES, "macro"} or (code is None) == (path is None):
             raise ValueError("Choose command/cfile/scl/python/macro and exactly one of code/path")
         if language != "macro" and macro_name is not None:
             raise ValueError("macro_name only applies to native macro source")
+        if language != "macro" and macro_pick_jobs is not None:
+            raise ValueError("macro_pick_jobs requires macro source")
         if script_parameters is not None:
             if language != "python" or not isinstance(script_parameters, dict):
                 raise ValueError("Script parameters require a Python JSON object")
@@ -189,11 +192,22 @@ class ProgramTools:
         if language == "command" and len(code.strip().splitlines()) != 1:
             raise ValueError("Use cfile for multiple command lines")
         params = parameters if language == "macro" and parameters is not None else numeric_parameters(parameters or {})
-        native_macro = None
+        native_macro = binding = None
         if language == "macro":
-            from .native_macros import compile_macro
+            from .macro_picks import bind_jobs, verify_domains
+            from .native_macros import compile_macro, macro_parameters
 
-            rendered, bound_macro, native_macro = compile_macro(code, params, macro_name)
+            if macro_pick_jobs is not None:
+                binding = bind_jobs(self, macro_pick_jobs, macro_parameters(params))
+                params = {**params, **{k: v["entity_id"] for k, v in binding["picks"].items()}}
+            rendered, bound_macro, native_macro = compile_macro(
+                code, params, macro_name, bound_picks=macro_pick_jobs or ())
+            if binding:
+                verify_domains(binding, native_macro, code)
+                target = ("reference d3plot geometry only. Missing keyword links remain unverified"
+                          if binding["model"].get("source_kind") == "d3plot" else "the input keyword")
+                native_macro["scope"] = (f"Only query-bound IDs were checked against {target}. "
+                                         "Compiled cfile, no native Macro/Exec or interactive picks.")
             language = "cfile"
         elif script_parameters is not None:
             rendered = code
@@ -229,9 +243,11 @@ class ProgramTools:
         )
         if script_parameters is not None:
             contract["python_parameters"] = json.loads(serialized)
-        contract["sha256"] = identity(program.read_bytes(), contract)
         if native_macro is not None:
             contract["native_macro"] = native_macro
+        if binding:
+            contract["macro_pick_binding"] = binding
+        contract["sha256"] = identity(program.read_bytes(), contract)
         atomic_json(directory / "contract.json", contract)
         manifest.update(
             status="prepared",
@@ -260,8 +276,12 @@ class ProgramTools:
         inspect_selection: bool = False,
         allow_owned_output_context: bool = False,
         launch_mode: str = "c",
+        private_desktop: bool = False,
     ) -> dict:
-        """Execute a verified prepared source/dependency bundle. Without session_id, use an isolated native process and optional staged model; with session_id, use the current owned GUI and omit model. GUI scripts must retain its model context; keyword baseline is checkpointed, raw effects invalidate cached selections/fringes. Requires the prepared execution SHA256. No declared output/count contract means completed_unverified."""
+        """Execute a verified prepared source/dependency bundle. Without session_id, use an isolated native process and optional staged model; with session_id, use the current owned GUI and omit model. GUI scripts must retain its model context; keyword baseline is checkpointed, raw effects invalidate cached selections/fringes. For Windows graphics=True, private_desktop=True isolates the window on a separate desktop. Requires the prepared execution SHA256. No declared output/count contract means completed_unverified."""
+        if type(private_desktop) is not bool or private_desktop and (
+                session_id is not None or graphics is not True or launch_mode != "c"):
+            raise ValueError("A private desktop requires explicit batch graphics")
         prepared = self.jobs.get(prepared_job_id)
         if type(capture_model) is not bool or capture_model and (file_type != "keyword" or session_id is not None):
             raise ValueError("Model capture requires an explicit keyword batch context")
@@ -282,6 +302,13 @@ class ProgramTools:
         content = program.read_bytes()
         if identity(content, contract) != expected_sha256 or contract["sha256"] != expected_sha256:
             raise ValueError("Source changed since preparation; inspect and prepare again")
+        binding = contract.get("macro_pick_binding")
+        if binding:
+            from .macro_picks import check_model
+
+            if session_id is not None or not model or file_type != binding["model"].get("source_kind", "keyword"):
+                raise ValueError("Macro pick jobs require their original model and file_type in batch")
+            check_model(self, self.settings.input_path(model), binding["model"])
         outputs, counts = output_contract(contract["outputs"]), count_contract(contract["expected_counts"])
         if capture_model:
             if any(item["name"] == "script-model.k" for item in outputs):
@@ -300,6 +327,8 @@ class ProgramTools:
                                     allow_owned_output_context=allow_owned_output_context)
         if file_type not in ("keyword", "d3plot"):
             raise ValueError("Unsupported input type")
+        if file_type == "d3plot" and any(re.fullmatch(r"d3plot\d+", item["name"], re.I) for item in outputs):
+            raise ValueError("Output cannot overlap a staged d3plot continuation")
         source = self.settings.input_path(model) if model else None
         if source and file_type == "keyword":
             self.settings.check_keyword_includes(source)
@@ -324,6 +353,11 @@ class ProgramTools:
                 stage(self.settings, source, directory, file_type == "d3plot") if source else ([], [])
             )
             manifest["inputs"] = before
+            if binding:
+                staged_model = directory / ("d3plot" if file_type == "d3plot" else "input_data")
+                check_model(self, source, binding["model"])
+                check_model(self, staged_model, binding["model"], staged=True)
+                manifest["macro_pick_binding"] = binding
             (directory / contract["program"]).write_bytes(content)
             write_dependencies(directory, captured)
             atomic_json(directory / "contract.json", contract)
@@ -340,10 +374,14 @@ class ProgramTools:
                 wrapper = python_wrapper(directory, [item["name"] for item, _ in captured], contract.get("python_parameters"))
                 (directory / "bootstrap.py").write_text(wrapper, encoding="utf8")
                 commands.append(nc.run_script("bootstrap.py"))
+            # A preceding SCLBinoutOpen can leave the process in the input
+            # directory. Write the completion marker only to this job.
+            marker = nc.scl_string((directory / "complete.txt").absolute())
             nc.write_scl(directory / "complete.scl",
                 "/*LS-SCRIPT*/\ndefine:\nvoid main(void){\nFILE *fp;\nInt n,e,s;\n"
                 'n=SCLGetDataCenterInt("num_nodes");\ne=SCLGetDataCenterInt("num_elements");\n'
-                's=SCLGetDataCenterInt("num_states");\nfp=fopen("complete.txt","w");\n'
+                f's=SCLGetDataCenterInt("num_states");\nfp=fopen({marker},"w");\n'
+                'if(fp==NULL){return;}\n'
                 'fprintf(fp,"%d %d %d\\n",n,e,s);\nfclose(fp);\n}\nmain();\n',
             )
             if capture_model:
@@ -365,7 +403,9 @@ class ProgramTools:
             nc.write_cfile(command_file, commands)
             manifest.update(status="running", started_at=now())
             atomic_json(directory / "job.json", manifest)
-            execution = run_batch(exe, command_file, directory, timeout=self.settings.timeout, graphics=graphics, launch_mode=launch_mode, operation=manifest["action"])
+            options = {"private_desktop": True} if private_desktop else {}
+            execution = run_batch(exe, command_file, directory, timeout=self.settings.timeout, graphics=graphics,
+                                  launch_mode=launch_mode, operation=manifest["action"], **options)
             record_batch_result(execution, manifest, directory)
             if language == "python":
                 reply = json.loads((directory / "python-result.json").read_text())
@@ -390,6 +430,9 @@ class ProgramTools:
                 artifacts.append(check_artifact(output, item["kind"]))
             if [fingerprint(p) for p in sources] != before:
                 raise RuntimeError("Original input changed during execution")
+            if binding:
+                check_model(self, source, binding["model"])
+                check_model(self, staged_model, binding["model"], staged=True)
             checked_dependencies(directory, contract)
             manifest.update(
                 status="succeeded" if outputs or counts else "completed_unverified",
@@ -402,6 +445,8 @@ class ProgramTools:
                     scope="Completion plus declared file/count checks only; no proof of every command or physical validity",
                 ),
             )
+            if binding:
+                manifest["data"]["macro_pick_binding"] = binding
             if inspect_selection:
                 values = (directory / "selection.txt").read_text().split()
                 total = int(values[0])

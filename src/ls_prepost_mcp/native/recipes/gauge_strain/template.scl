@@ -1,0 +1,60 @@
+/*LS-SCRIPT*/
+define:
+void main(void){
+  Int n,ns,lo,hi,s,i,j,ok=1;
+  Float *times=NULL,*x=NULL,*y=NULL,*z=NULL;
+  Float dx,dy,dz,base,final,ext,eps,span;
+  FILE *fp;
+  n=SCLGetDataCenterInt("num_nodes");
+  ns=SCLGetDataCenterInt("num_states");
+  lo={{start_state}};hi={{end_state}};
+  if(n<2 || n>1000000 || ns<2 || ns>1000000)return;
+  if(lo<1 || hi<=lo || hi>ns)return;
+  i=SCLGetInternalID({{a_id}},NODE);
+  if(i<0 || i>=n)return;
+  if(SCLGetUserId(i,NODE)!={{a_id}})return;
+  j=SCLGetInternalID({{b_id}},NODE);
+  if(j<0 || j>=n)return;
+  if(SCLGetUserId(j,NODE)!={{b_id}})return;
+  if(i==j)return;
+  times=malloc(ns*sizeof(Float));
+  if(SCLGetDataCenterFloatArray("state_times",0,0,&times)!=ns){free(times);return;}
+  for(s=lo;s<=hi;s=s+1){
+    if(!(times[s-1]>-1e30 && times[s-1]<1e30))ok=0;
+    if(s>lo)if(times[s-1]<times[s-2])ok=0;
+  }
+  if(!ok){free(times);return;}
+  x=malloc(n*sizeof(Float));y=malloc(n*sizeof(Float));z=malloc(n*sizeof(Float));
+  for(s=lo;s<=hi;s=s+hi-lo){
+    if(SCLSwitchStateTo(s)!=1){ok=0;break;}
+    if(SCLGetDataCenterInt("num_nodes")!=n){ok=0;break;}
+    if(SCLGetUserId(i,NODE)!={{a_id}}){ok=0;break;}
+    if(SCLGetUserId(j,NODE)!={{b_id}}){ok=0;break;}
+    if(SCLGetDataCenterFloatArray("state_node_x",NODE,0,&x)!=n){ok=0;break;}
+    if(SCLGetDataCenterFloatArray("state_node_y",NODE,0,&y)!=n){ok=0;break;}
+    if(SCLGetDataCenterFloatArray("state_node_z",NODE,0,&z)!=n){ok=0;break;}
+    dx=x[j]-x[i];dy=y[j]-y[i];dz=z[j]-z[i];
+    span=sqrt(dx*dx+dy*dy+dz*dz);
+    if(!(span>=0 && span<1e30)){ok=0;break;}
+    if(s==lo){
+      base=span;
+      if(base<=0){ok=0;break;}
+    }
+    if(s==hi){
+      final=span;ext=final-base;eps=ext/base;
+      if(!(eps>-1e30 && eps<1e30))ok=0;
+    }
+    if(!ok)break;
+  }
+  if(ok){
+    fp=fopen("gauge_strain.csv","w");
+    if(fp!=NULL){
+      fprintf(fp,"a_id,b_id,start_state,end_state,start_time,end_time,start_length,end_length,extension,engineering_strain\n");
+      fprintf(fp,"%d,%d,%d,%d,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g\n",
+              {{a_id}},{{b_id}},lo,hi,times[lo-1],times[hi-1],base,final,ext,eps);
+      fclose(fp);
+    }
+  }
+  free(times);free(x);free(y);free(z);
+}
+main();

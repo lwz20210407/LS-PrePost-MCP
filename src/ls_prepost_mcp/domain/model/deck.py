@@ -37,6 +37,7 @@ class FieldValue:
     parameter: str | None
     card: str
     line: int  # 1-based line number in the file
+    error: str | None = None
 
 
 @dataclass
@@ -64,6 +65,7 @@ class KeywordDeck:
         self.network = network
         self.base_search_dirs = list(search_dirs)
         self.changes: list[Change] = []
+        self._pending_part_links: set[tuple[Block, int | None, str]] = set()
         self._layouts: dict[int, tuple[Block, Layout]] = {}
         self._rebuild()
 
@@ -146,6 +148,13 @@ class KeywordDeck:
         """Parameter values visible to ``block`` (lower-case names)."""
         return {k: v for k, v in self._scopes.visible(identity(block.file.path)).items() if v is not None}
 
+    def resolve_parameter_text(self, block: Block, text: str) -> object:
+        """Resolve a parameter reference/expression in ``block`` preserving cycle/failure causes."""
+        if not block.file:
+            return resolve_field(text, {})
+        key = identity(block.file.path)
+        return resolve_field(text, self.lookup(block), self._scopes.visible_errors(key))
+
     def set_parameter(self, name: str, value: object, file: str | None = None) -> Change:
         """Change a ``*PARAMETER`` value or ``*PARAMETER_EXPRESSION`` text; dependents re-evaluate."""
         return scope.set_parameter(self, name, value, file)
@@ -156,27 +165,29 @@ class KeywordDeck:
         cached = self._layouts.get(id(block))
         if cached is not None and cached[0] is block:
             return cached[1]
-        result = block_layout(block, self.lookup(block), self.format)
+        errors = self._scopes.visible_errors(identity(block.file.path)) if block.file else None
+        result = block_layout(block, self.lookup(block), self.format, errors=errors)
         self._layouts[id(block)] = (block, result)
         return result
 
     def _value(self, block: Block, info: FieldInfo) -> FieldValue:
         raw = read_text(block.lines[info.slot.line], info.slot)
-        stripped, parameter, value = raw.strip(), None, None
+        stripped, parameter, value, error = raw.strip(), None, None, None
         if stripped and info.kind != "str" and field_expression(stripped) is not None:
             ref = reference(stripped)
             parameter = ref[1] if ref else stripped
             try:
-                value = resolve_field(stripped, self.lookup(block))
-            except FieldError:
+                value = self.resolve_parameter_text(block, stripped)
+            except FieldError as exc:
                 value = None
+                error = str(exc)
         elif not stripped:
             value = info.default
         elif info.kind == "str":
             value = block.file.from_text(stripped) if block.file else stripped
         else:
             value = parse_number(stripped)
-        return FieldValue(info.name, raw, value, parameter, info.card, block.line_number + info.slot.line)
+        return FieldValue(info.name, raw, value, parameter, info.card, block.line_number + info.slot.line, error)
 
     def get(self, block: Block, name: str, card: str | None = None, row: int | None = None) -> FieldValue:
         """Read one named field. Table keywords (``*NODE``, ``*PART``) need ``row``."""
@@ -210,13 +221,14 @@ class KeywordDeck:
                     found.append((block, row))
         return found
 
-    def set(self, block: Block, name: str, value: object, card: str | None = None, row: int | None = None) -> Change:
-        """Write one named field; only that field's columns change. Verified by re-reading."""
+    def set(self, block: Block, name: str, value: object, card: str | None = None, row: int | None = None,
+            *, allow_pending_part_link: bool = True) -> Change:
+        """Write a field. Direct AST edits may temporarily clear MID/SECID until the next save."""
         lay = self.layout(block)
         info = lay.lookup(name, card, row)
-        width = info.slot.width if info.slot.token is None else 40
+        width = info.slot.width
         ref = (isinstance(value, str) and info.kind != "str" and field_expression(value) is not None)
-        numeric = resolve_field(value, self.lookup(block)) if ref else value
+        numeric = self.resolve_parameter_text(block, value) if ref else value
         if info.kind in ("int", "float"):
             blank = isinstance(numeric, str) and not numeric.strip()
             if blank:
@@ -238,11 +250,16 @@ class KeywordDeck:
                     raise FieldError(f"Float field {info.name!r} requires a finite real scalar") from error
                 if not finite:
                     raise FieldError("Non-finite values cannot be written")
+        part_link = block.name in ("*PART", "*PART_CONTACT") and info.name in ("mid", "secid")
+        if part_link:
+            temporary_blank = allow_pending_part_link and numeric is None and not ref
+            if not temporary_blank and (numeric is None or numeric <= 0):
+                raise FieldError(f"{block.name}.{info.name} requires a positive ID")
         # Validate the new row key before touching memory. A blank or invalid
         # identifier must not leave a partially edited AST if int() would fail.
         check_row = exact_integer(numeric, "Row identity") if lay.key and name.lower() == lay.key and not ref else row
         if ref:
-            text, exact = value.strip(), True
+            text, exact = format_value(value.strip(), width, info.kind)
         else:
             if info.kind == "str":
                 try:
@@ -270,7 +287,29 @@ class KeywordDeck:
             block.lines[index] = before
             self._layouts.clear()
             raise FieldError(f"Edit of {name!r} failed verification: read back {written!r}")
+        if part_link:
+            key = (block, row, info.name)
+            if numeric is None:
+                self._pending_part_links.add(key)
+            else:
+                self._pending_part_links.discard(key)
+        elif self._pending_part_links and block.name == "*PART" and info.name == "pid":
+            self._pending_part_links = {
+                (part, numeric if part is block and pid == row else pid, field)
+                for part, pid, field in self._pending_part_links
+            }
         return self._record(block, index, f"{name}={text}", before, exact)
+
+    def _check_pending_part_links(self) -> None:
+        """Do not publish a partially edited Part or reject untouched legacy rows."""
+        for block, row, name in self._pending_part_links:
+            if block not in block.file.blocks:
+                continue
+            if row is not None and row not in self.layout(block).rows:
+                continue
+            value = self.get(block, name, row=row).value
+            if value is None or value <= 0:
+                raise FieldError(f"{block.name}.{name} requires a positive ID before saving")
 
     def set_position(self, block: Block, data_index: int, text: str, *, field_index: int | None = None,
                      offset: int | None = None, width: int = 10, align: str = "right") -> Change:
@@ -368,7 +407,11 @@ class KeywordDeck:
     def insert(self, text: str, *, file: SourceFile | None = None, before: Block | None = None,
                after: Block | None = None) -> list[Block]:
         """Insert keyword blocks; default position is just before ``*END`` of the target file."""
+        if before is not None and after is not None:
+            raise FieldError("Choose either before or after for insertion")
         anchor = before or after
+        if anchor is not None and file is not None and anchor.file is not file:
+            raise FieldError("Insertion anchor and target file must refer to the same file")
         target = anchor.file if anchor else (file or self.main)
         newline = target.newline()
         new = make_blocks(text, newline)
@@ -404,8 +447,16 @@ class KeywordDeck:
         from .cards import insert_card
         return insert_card(self, keyword, fields, options=options, file=file, before=before, after=after)
 
-    def delete(self, block: Block, force: bool = False) -> Change:
-        """Remove a block; refuses when IDs it defines are still referenced (unless ``force``)."""
+    def delete(self, block: Block, force: bool = False, *, row: int | None = None) -> Change:
+        """Delete the selected table row or a whole keyword, checking its references first."""
+        if row is not None:
+            rows = self.layout(block).rows
+            if not isinstance(rows, RowMap) or row not in rows:
+                raise FieldError(f"Cannot safely delete a single row of {block.name}")
+            if len(rows) > 1:
+                if not force:
+                    references.check_delete(self, block, row=row)
+                return self.remove_lines(block, list(rows.line_indices(row)), f"deleted {block.name} row {row}")
         if not force:
             references.check_delete(self, block)
         source = block.file
@@ -445,10 +496,12 @@ class KeywordDeck:
 
     def save_as(self, out_dir: str | os.PathLike[str], overwrite: bool = False) -> dict:
         """Write to a new directory keeping relative layout; untouched files are copied verbatim."""
+        self._check_pending_part_links()
         return persist.save_as(self, out_dir, overwrite)
 
     def save_in_place(self, backup_suffix: str = ".orig") -> dict:
         """Overwrite only edited files after writing ``<name><backup_suffix>`` backups."""
+        self._check_pending_part_links()
         return persist.save_in_place(self, backup_suffix)
 
 

@@ -15,7 +15,9 @@ from .core.validation import unit_label
 from .domain.results import lasso_backend as lb
 from .domain.results.family import reading_family
 from .jobs import atomic_json
+from .native_field_table import read_native_fields
 from .post_backend import write_csv
+from .result_selector import for_domain, history_ids
 from .units import Unit
 
 DOMAINS = {"node", "solid", "shell", "tshell", "beam", "part", "global"}
@@ -66,7 +68,7 @@ def _binout(source, domain, quantity, ids):
     ]
 
 
-def _csv_curve(service, result):
+def _csv_curve(service, result, field):
     if result.get("status") != "succeeded":
         raise ValueError((result.get("error") or {}).get("message") or "Native history export failed")
     artifact = next(a for a in result["artifacts"] if a["kind"] == "csv")
@@ -74,47 +76,19 @@ def _csv_curve(service, result):
     if _sha(path) != artifact.get("sha256"):
         raise ValueError("Native history CSV identity differs from its manifest")
     with path.open(newline="", encoding="utf8") as stream:
-        return list(csv.DictReader(stream))
+        return read_native_fields(stream, [field])
 
 
 def _native(service, source, family, source_kind, domain, quantity, records, units, native_sampling="mid",
-            *, input_sha256=None):
+            *, input_sha256=None, time_units=None):
+    if source_kind == "binout":
+        # A lone binout and a rank-owned branch share the same stored names, guarded
+        # reads, and independent Q06 database and native CSV verification.
+        from .native_history_mpp import verify
+
+        return verify(service, source, family, domain, quantity, records, units, time_units, input_sha256)
     expected = {r["entity"]: r for r in records}
     value_atol = {uid: 1e-6 * float(np.max(np.abs(r["values"]))) for uid, r in expected.items()}
-    if source_kind == "binout":
-        if len(family) != 1:
-            raise ValueError(
-                "Native history comparison supports a single binout file; no shard/continuation fallback"
-            )
-        errors, time_errors, jobs = [], [], []
-        for record in records:
-            result = service.extract_native_binout_curve(
-                str(source),
-                "matsum" if domain == "part" else "glstat",
-                quantity,
-                units,
-                entity_id=record["entity"],
-            )
-            rows = _csv_curve(service, result)
-            actual = np.asarray([[float(row["time"]), float(row["value"])] for row in rows])
-            wanted = np.column_stack((record["time"], record["values"]))
-            if (
-                actual.shape != wanted.shape
-                or not np.allclose(actual[:, 0], wanted[:, 0], rtol=1e-6, atol=0.0)
-                or not np.allclose(actual[:, 1], wanted[:, 1], rtol=2e-5, atol=value_atol[record["entity"]])
-            ):
-                raise ValueError("Native/LASSO binout history disagreement")
-            errors.append(float(np.max(np.abs(actual[:, 1] - wanted[:, 1]))))
-            time_errors.append(float(np.max(np.abs(actual[:, 0] - wanted[:, 0]))))
-            jobs.append(result["job_id"])
-        return {
-            "backend": "lsprepost",
-            "job_ids": jobs,
-            "max_absolute_error": max(errors),
-            "max_time_absolute_error": max(time_errors),
-            "curves": len(records),
-            "value_atol_by_entity": {str(k): v for k, v in value_atol.items()},
-        }
     beam = domain == "beam"
     if domain not in {"node", "solid", "shell", "tshell", "beam"}:
         raise ValueError("Native Part/global history comparison requires explicit source_kind=binout")
@@ -148,7 +122,7 @@ def _native(service, source, family, source_kind, domain, quantity, records, uni
         result = service.extract_native_fields(
             str(source), domain, list(expected), list(range(1, times.size + 1)), [field], native_sampling, units
         )
-    rows = _csv_curve(service, result)
+    rows = _csv_curve(service, result, field)
     seen, error, time_error = set(), 0.0, 0.0
     for row in rows:
         uid, state = int(row["entity_id"]), int(row["state"])
@@ -175,6 +149,13 @@ def _native(service, source, family, source_kind, domain, quantity, records, uni
         "curves": len(records),
         "value_atol_by_entity": {str(k): v for k, v in value_atol.items()},
     }
+    if domain in lb.FAMILIES and not beam:
+        # Equal samples (including a wholly zero curve) cannot identify a shell layer.
+        comparison.update(
+            sampling_scope="values at requested states only",
+            native_layer_equivalence="not inferred",
+            zero_reference_curve_ids=[uid for uid, record in expected.items() if not np.any(record["values"])],
+        )
     if beam:
         comparison.update(max_time_absolute_error=time_error, native_channel="embedded_python",
                           ipt=result["data"]["ipt"], coordinate_frame="as stored",
@@ -183,7 +164,7 @@ def _native(service, source, family, source_kind, domain, quantity, records, uni
 
 
 def extract_history(service, path, domain, quantity, ids, units, time_units, source_kind, native_check,
-                    stored_point=None, native_sampling="mid"):
+                    stored_point=None, native_sampling="mid", *, selector=None):
     units, time_units = unit_label(units), unit_label(time_units)
     if not isinstance(domain, str) or domain not in DOMAINS or source_kind not in ("d3plot", "binout"):
         raise ValueError("Unknown history domain/source_kind")
@@ -210,7 +191,13 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
                 unit_validation[key] = "dimension_checked; scale not converted"
     if not isinstance(native_sampling, str) or (native_sampling != "mid" and (not native_check or source_kind != "d3plot" or domain not in lb.FAMILIES)):
         raise ValueError("native_sampling requires native_check on a d3plot element history")
-    if domain == "global":
+    if selector is not None:
+        if source_kind != "d3plot" or domain == "global":
+            raise ValueError("Selector requires d3plot entity histories; global curves have no selection")
+        if ids is not None:
+            raise ValueError("Pass selector or entity_ids, not both")
+        selector = for_domain(selector, domain)
+    elif domain == "global":
         if ids is not None:
             raise ValueError("Global history has no entity IDs; omit entity_ids")
     elif (
@@ -258,6 +245,9 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
         identities = tuple(
             FileIdentity(path=str(p), sha256=before[str(p)], size_bytes=p.stat().st_size) for p in family
         )
+        if selector is not None:
+            with reading_family(source, snapshot=source_identity):
+                ids, selection = history_ids(source, selector)
     spec = CurveSpec(
         source=ModelRef(kind=source_kind, files=identities),
         database=source_kind if source_kind == "d3plot" else ("matsum" if domain == "part" else "glstat"),
@@ -280,6 +270,8 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
         stored_point=stored_point,
         native_sampling=native_sampling,
     )
+    if selector is not None:
+        parameters["selector"] = selector.model_dump(mode="json")
     directory, manifest = service.jobs.create("extract_history", parameters)
     manifest["parameters"]["curve_spec"] = spec.model_dump(mode="json")
     manifest["inputs"] = [{"path": p, "sha256": h} for p, h in before.items()]
@@ -334,12 +326,14 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
                     warnings.append(f"{domain} {record['entity']}: deletion status unknown; no alive data stored")
         comparison = (
             _native(service, source, family, source_kind, domain, quantity, records, units, native_sampling,
-                    input_sha256=before)
+                    input_sha256=before, time_units=time_units)
             if native_check
             else None
         )
         if comparison is not None:
-            comparison["native_sampling"] = native_sampling
+            comparison["native_sampling"] = (
+                native_sampling if source_kind == "d3plot" and domain in lb.FAMILIES else None
+            )
             comparison["tolerances"] = {
                 "time": {"rtol": 1e-6, "atol": 0.0, "units": time_units, "reference": "reader time; no time-unit floor"},
                 "value": {"rtol": 2e-5, "atol_rule": "1e-6 * max(abs(reference curve)); zero curve has zero atol",
@@ -435,6 +429,9 @@ def extract_history(service, path, domain, quantity, ids, units, time_units, sou
             CheckResult(name=n, status="passed")
             for n in ("input_family_unchanged", "output_identity", "entities_complete")
         ]
+        if selector is not None:
+            data["selection"] = selection
+            checks.append(CheckResult(name="selector_resolved", status="passed"))
         if native_check:
             checks.append(CheckResult(name="native_histories_agree", status="passed"))
         result = JobResult(

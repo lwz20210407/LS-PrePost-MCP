@@ -1,0 +1,308 @@
+{
+  "origin": {
+    "src": "https://raw.githubusercontent.com/saudbinayed/binout/345d6997514059baf0c4e1f0608dafef9c43ee7d/LS-DYNA-sample/binout",
+    "commit": "345d6997514059baf0c4e1f0608dafef9c43ee7d",
+    "sha256": "bc0ab3a6e7eb088b150e111333611be13a5fca3cf7b433401de5c4fd508ad9d5",
+    "size": 81205008,
+    "sha": "1230a993be585ec2caafd7cf25439b6189dac5f2"
+  },
+  "runs": [
+    {
+      "profile": "compact",
+      "database": "ncforc",
+      "contact": 1,
+      "component": "y_force",
+      "column_name": "y_force",
+      "units": "as_stored",
+      "time_units": "as_stored",
+      "states": 138,
+      "time_range": [
+        0.0,
+        0.00019963305385317653
+      ],
+      "sources": {
+        "binout": "bc0ab3a6e7eb088b150e111333611be13a5fca3cf7b433401de5c4fd508ad9d5"
+      },
+      "owner": "binout",
+      "sides": {
+        "master": {
+          "job_id": "01e9da423fe34d938d71a4d9f99c778a",
+          "branch": "master_1",
+          "ids": [
+            4172
+          ],
+          "registered": 60,
+          "stored_columns": [
+            30
+          ],
+          "samples": 138,
+          "nonzero": 53,
+          "minimum": 0.0,
+          "maximum": 33794516.0,
+          "csv_sha256": "84b59078a02a7d779a1608034e8fbcc7de7dedb3beae259c5768d75aeb79348b",
+          "backend": "lasso-python 2.0.4",
+          "registry_sha256": "08997ff297f0b8d9c593ec0ac4df895ef6419c95503e8a6c5fcebb93e69f2c80",
+          "values_sha256": "06056bbe8a7b49c735b7b5e4071b11b0cf937048ff759fac6f41ad6bbcb3e26e"
+        },
+        "slave": {
+          "job_id": "6ba9e388afee4ac9b2652242e9e4d62c",
+          "branch": "slave_1",
+          "ids": [
+            240
+          ],
+          "registered": 280,
+          "stored_columns": [
+            239
+          ],
+          "samples": 138,
+          "nonzero": 51,
+          "minimum": -33614620.0,
+          "maximum": 0.0,
+          "csv_sha256": "8024edc3d959d297654bdb8bbfc3169ce4fe81391c9e8801ca3c325ec5a082c0",
+          "backend": "lasso-python 2.0.4",
+          "registry_sha256": "34c2271485a3b5b54d1b9a4b3ab3978c2262ea321eea62083b852b805e34699d",
+          "values_sha256": "c51f2fdaf8bda04c8ee27819ed4cddaa2bbbc8555a4de8d6afedd760e6c73bcd"
+        }
+      },
+      "native_run": true,
+      "native": {
+        "series": 2,
+        "samples": 276,
+        "max_time_error": 0.0,
+        "max_abs_error": 0.0,
+        "time_rtol": 1e-06,
+        "time_atol": 0.0,
+        "value_rtol": 2e-05,
+        "value_atol_by_curve": [
+          33.794516,
+          33.614619999999995
+        ],
+        "curve_order": "Reader CSV column order by stored ID and contact side, where applicable",
+        "job_id": "e637a734390c46fa8413231c3e4e089c",
+        "version": "4.14.0.1",
+        "pid": 5132,
+        "graphics": false,
+        "returncode": 0,
+        "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+        "sha256": {
+          "registry.csv": "42fc3ed382035fe9360330ef5abfc6118d34cb8a1266839d93a5848221ece173",
+          "samples.csv": "ff6008ea6edc340185f322b99b65236376fdfe698c5fe4178a05bb0b16e55500",
+          "program.scl": "154c871975c405576dcc299a1f8f4608568eead7830be781c1b28de878a3bbc6",
+          "commands.cfile": "1ed15cf68cf0573e63ef944756702800999d152fec64006e00b6ab80caadaf90",
+          "lspost.msg": "9a01d73d3a9922e2658a0b516e9ad17815ae42ad5315f595e1822813fd2256d5"
+        }
+      },
+      "source_tree": "13213cf9d79c264e5c8cc51e02b189b3e8c662db",
+      "modules_sha256_lf": {
+        "examples/workflows/nodal_contact.py": "c6498d41136c967945c7e912e5802fe5ba53febb0af36547622b930bc354be58",
+        "examples/workflows/nodal_contact_scl.py": "834a378ae0ba2190a2da02a4e6868b70acccb32c2ad42f9e8d7ec1fe53e54256",
+        "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+        "src/ls_prepost_mcp/results_target_tools.py": "56009379528085dd966e1c7d7712d791ab1fae8496d442c4c9b86fb9fc6d4497",
+        "src/ls_prepost_mcp/native_binout_database.py": "b451dcdc0f559ee898d3ac19549e45ab6a95c7b450d8a931e60fb0113d6bd8c2",
+        "src/ls_prepost_mcp/native_binout_scl.py": "4c27ee9abe0da211c53432628e61c6a873e886ac94f2c201ba941dda233a1d2d",
+        "src/ls_prepost_mcp/script_tools.py": "9b14932697134b5299bf184ca9a8e9609614e7fedcbe7598cc9ba67f0b3d49eb"
+      },
+      "clock_sha256": "0cd5c01458aaf8d5b9d69a186ebfae822cb7cdcc5be53a654c8aa62cf93ad4cd",
+      "config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "staged_sha256": "bc0ab3a6e7eb088b150e111333611be13a5fca3cf7b433401de5c4fd508ad9d5"
+    },
+    {
+      "profile": "compact",
+      "database": "ncforc",
+      "contact": 1,
+      "component": "y_force",
+      "column_name": "y_force",
+      "units": "as_stored",
+      "time_units": "as_stored",
+      "states": 138,
+      "time_range": [
+        0.0,
+        0.00019963305385317653
+      ],
+      "sources": {
+        "binout": "bc0ab3a6e7eb088b150e111333611be13a5fca3cf7b433401de5c4fd508ad9d5"
+      },
+      "owner": "binout",
+      "sides": {
+        "master": {
+          "job_id": "687fe522a0af40e980c3e4fde0f2f2ee",
+          "branch": "master_1",
+          "ids": [
+            4172
+          ],
+          "registered": 60,
+          "stored_columns": [
+            30
+          ],
+          "samples": 138,
+          "nonzero": 53,
+          "minimum": 0.0,
+          "maximum": 33794516.0,
+          "csv_sha256": "84b59078a02a7d779a1608034e8fbcc7de7dedb3beae259c5768d75aeb79348b",
+          "backend": "lasso-python 2.0.4",
+          "registry_sha256": "08997ff297f0b8d9c593ec0ac4df895ef6419c95503e8a6c5fcebb93e69f2c80",
+          "values_sha256": "06056bbe8a7b49c735b7b5e4071b11b0cf937048ff759fac6f41ad6bbcb3e26e"
+        },
+        "slave": {
+          "job_id": "8c1d5b5bbb4241479ccdb08eee16f8a5",
+          "branch": "slave_1",
+          "ids": [
+            240
+          ],
+          "registered": 280,
+          "stored_columns": [
+            239
+          ],
+          "samples": 138,
+          "nonzero": 51,
+          "minimum": -33614620.0,
+          "maximum": 0.0,
+          "csv_sha256": "8024edc3d959d297654bdb8bbfc3169ce4fe81391c9e8801ca3c325ec5a082c0",
+          "backend": "lasso-python 2.0.4",
+          "registry_sha256": "34c2271485a3b5b54d1b9a4b3ab3978c2262ea321eea62083b852b805e34699d",
+          "values_sha256": "c51f2fdaf8bda04c8ee27819ed4cddaa2bbbc8555a4de8d6afedd760e6c73bcd"
+        }
+      },
+      "native_run": true,
+      "native": {
+        "series": 2,
+        "samples": 276,
+        "max_time_error": 0.0,
+        "max_abs_error": 0.0,
+        "time_rtol": 1e-06,
+        "time_atol": 0.0,
+        "value_rtol": 2e-05,
+        "value_atol_by_curve": [
+          33.794516,
+          33.614619999999995
+        ],
+        "curve_order": "Reader CSV column order by stored ID and contact side, where applicable",
+        "job_id": "7c3d2f01e93347b5974b668e6ceb3d77",
+        "version": "4.13.0.1",
+        "pid": 37040,
+        "graphics": false,
+        "returncode": 0,
+        "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+        "sha256": {
+          "registry.csv": "42fc3ed382035fe9360330ef5abfc6118d34cb8a1266839d93a5848221ece173",
+          "samples.csv": "ff6008ea6edc340185f322b99b65236376fdfe698c5fe4178a05bb0b16e55500",
+          "program.scl": "36ea21baff16a7d7eeceffb6b9576f8b8b5bbd0c0b52dacff0d53328c0b39260",
+          "commands.cfile": "1ed15cf68cf0573e63ef944756702800999d152fec64006e00b6ab80caadaf90",
+          "lspost.msg": "36797a886471de5beffd9d99bbd9b14bcec8a25aa87d87e1c36fec6306044058"
+        }
+      },
+      "source_tree": "13213cf9d79c264e5c8cc51e02b189b3e8c662db",
+      "modules_sha256_lf": {
+        "examples/workflows/nodal_contact.py": "c6498d41136c967945c7e912e5802fe5ba53febb0af36547622b930bc354be58",
+        "examples/workflows/nodal_contact_scl.py": "834a378ae0ba2190a2da02a4e6868b70acccb32c2ad42f9e8d7ec1fe53e54256",
+        "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+        "src/ls_prepost_mcp/results_target_tools.py": "56009379528085dd966e1c7d7712d791ab1fae8496d442c4c9b86fb9fc6d4497",
+        "src/ls_prepost_mcp/native_binout_database.py": "b451dcdc0f559ee898d3ac19549e45ab6a95c7b450d8a931e60fb0113d6bd8c2",
+        "src/ls_prepost_mcp/native_binout_scl.py": "4c27ee9abe0da211c53432628e61c6a873e886ac94f2c201ba941dda233a1d2d",
+        "src/ls_prepost_mcp/script_tools.py": "9b14932697134b5299bf184ca9a8e9609614e7fedcbe7598cc9ba67f0b3d49eb"
+      },
+      "clock_sha256": "0cd5c01458aaf8d5b9d69a186ebfae822cb7cdcc5be53a654c8aa62cf93ad4cd",
+      "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+      "staged_sha256": "bc0ab3a6e7eb088b150e111333611be13a5fca3cf7b433401de5c4fd508ad9d5"
+    },
+    {
+      "profile": "full",
+      "database": "ncforc",
+      "contact": 1,
+      "component": "pressure",
+      "column_name": "pressure",
+      "units": "as_stored",
+      "time_units": "as_stored",
+      "states": 138,
+      "time_range": [
+        0.0,
+        0.00019963305385317653
+      ],
+      "sources": {
+        "binout": "bc0ab3a6e7eb088b150e111333611be13a5fca3cf7b433401de5c4fd508ad9d5"
+      },
+      "owner": "binout",
+      "sides": {
+        "master": {
+          "job_id": "224bcc96b151439fb25d4553250456bf",
+          "branch": "master_1",
+          "ids": [
+            4172
+          ],
+          "registered": 60,
+          "stored_columns": [
+            30
+          ],
+          "samples": 138,
+          "nonzero": 53,
+          "minimum": 0.0,
+          "maximum": 3379444224.0,
+          "csv_sha256": "48747509634cdd6bc27bed491daff31f1bfff18a6eb21b904b8e25eaedce9e2f",
+          "backend": "lasso-python 2.0.4",
+          "registry_sha256": "08997ff297f0b8d9c593ec0ac4df895ef6419c95503e8a6c5fcebb93e69f2c80",
+          "values_sha256": "99c6fca3ff19477e5cdd423f47b8d6d5f31fb62c0441af3bac82ecc0fdce8b5d"
+        },
+        "slave": {
+          "job_id": "d224d1d162664799a42c90d513e80fc2",
+          "branch": "slave_1",
+          "ids": [
+            240
+          ],
+          "registered": 280,
+          "stored_columns": [
+            239
+          ],
+          "samples": 138,
+          "nonzero": 51,
+          "minimum": 0.0,
+          "maximum": 3375703808.0,
+          "csv_sha256": "b58007fb1ae5419b53bc3768b1b507098c83062314ad4a8a4aec6578838d8e1c",
+          "backend": "lasso-python 2.0.4",
+          "registry_sha256": "34c2271485a3b5b54d1b9a4b3ab3978c2262ea321eea62083b852b805e34699d",
+          "values_sha256": "a47d4b620a0b05f772007ccb4b953a10b73b4485f2a8ef24883c52145588bd5e"
+        }
+      },
+      "native_run": true,
+      "native": {
+        "series": 2,
+        "samples": 276,
+        "max_time_error": 0.0,
+        "max_abs_error": 0.0,
+        "time_rtol": 1e-06,
+        "time_atol": 0.0,
+        "value_rtol": 2e-05,
+        "value_atol_by_curve": [
+          3379.444224,
+          3375.7038079999998
+        ],
+        "curve_order": "Reader CSV column order by stored ID and contact side, where applicable",
+        "job_id": "18a4b065da50457b8efed51977ece155",
+        "version": "4.14.0.1",
+        "pid": 38552,
+        "graphics": false,
+        "returncode": 0,
+        "executable_sha256": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+        "sha256": {
+          "registry.csv": "42fc3ed382035fe9360330ef5abfc6118d34cb8a1266839d93a5848221ece173",
+          "samples.csv": "7fd855b6f9a338a48649c1a0d57fb39a822004a8714cea32700322d0e6664211",
+          "program.scl": "209b3d180f3b9f6b46987f0474313e2889a712b3b92b2a5634f13ee969decd91",
+          "commands.cfile": "1ed15cf68cf0573e63ef944756702800999d152fec64006e00b6ab80caadaf90",
+          "lspost.msg": "e7520a451714a76df583be199009014a999a34a28d0c6b0efbbb556d60b7a455"
+        }
+      },
+      "source_tree": "13213cf9d79c264e5c8cc51e02b189b3e8c662db",
+      "modules_sha256_lf": {
+        "examples/workflows/nodal_contact.py": "c6498d41136c967945c7e912e5802fe5ba53febb0af36547622b930bc354be58",
+        "examples/workflows/nodal_contact_scl.py": "834a378ae0ba2190a2da02a4e6868b70acccb32c2ad42f9e8d7ec1fe53e54256",
+        "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+        "src/ls_prepost_mcp/results_target_tools.py": "56009379528085dd966e1c7d7712d791ab1fae8496d442c4c9b86fb9fc6d4497",
+        "src/ls_prepost_mcp/native_binout_database.py": "b451dcdc0f559ee898d3ac19549e45ab6a95c7b450d8a931e60fb0113d6bd8c2",
+        "src/ls_prepost_mcp/native_binout_scl.py": "4c27ee9abe0da211c53432628e61c6a873e886ac94f2c201ba941dda233a1d2d",
+        "src/ls_prepost_mcp/script_tools.py": "9b14932697134b5299bf184ca9a8e9609614e7fedcbe7598cc9ba67f0b3d49eb"
+      },
+      "clock_sha256": "0cd5c01458aaf8d5b9d69a186ebfae822cb7cdcc5be53a654c8aa62cf93ad4cd",
+      "config_sha256": "286221cda18c0ec3d9d28bf5081f657d384224cd0ed0645fb710280522460235",
+      "staged_sha256": "bc0ab3a6e7eb088b150e111333611be13a5fca3cf7b433401de5c4fd508ad9d5"
+    }
+  ]
+}

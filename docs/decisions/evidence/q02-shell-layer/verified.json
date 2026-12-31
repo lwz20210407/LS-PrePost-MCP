@@ -1,0 +1,947 @@
+{
+  "task": [
+    "Q02",
+    "Q03",
+    "Q04"
+  ],
+  "engine_source": "b017fa74d917a125c60bd52605eeee14b0807165",
+  "module_sha256_lf": {
+    "examples/workflows/shell_layer_fringe.py": "b9acd09e32bca144ccd45fa587bd39ef2129b7c7958c128acb705ecc667220d6",
+    "examples/workflows/tensor_sampling.py": "2286a3dd993b3c93aa6b66213619efea18e5b760aa60ad95c964b70b13de030e",
+    "src/ls_prepost_mcp/fringe_render.py": "a00f1c5eac8c8f3a66ee49b7909ddfbb82f17d4838f2ac1c8f328eadfd7626e6",
+    "src/ls_prepost_mcp/domain/results/invariants.py": "b942172b9af1ff9cb70f9c21a0e029302d7342f0d28292cc6db23bbdc7fb7c31"
+  },
+  "layer_selection": [
+    {
+      "job": "74d4e8fabea94e8994c24d69dda213ea",
+      "version": "4.10.0.1",
+      "selector": "mid",
+      "point": 1,
+      "native_sha256": "9c3b59c41e24827e2472d878189aed96e46f125010c9b2f06306fe7736d739ee",
+      "reader_sha256": "2baa19be49fbde7cbbca8b0c7dc090b013f670bfb3574347bb485fde2cff17e0",
+      "mismatched_components": [
+        0,
+        3336,
+        3334
+      ],
+      "count": 556,
+      "max_abs": 0
+    },
+    {
+      "job": "5deb6c989ab54ff5b85f1468548a646c",
+      "version": "4.10.0.1",
+      "selector": "inner",
+      "point": 2,
+      "native_sha256": "ab9b7da3eacee5623dbd78759e45fefa4989098a752e2ff15f2ef9f8d05da16f",
+      "reader_sha256": "f440d270687eb5b7993079decd76b7766ecf4ee0d5a0d729530b3e3f84cce10c",
+      "mismatched_components": [
+        3336,
+        0,
+        3334
+      ],
+      "count": 556,
+      "max_abs": 0
+    },
+    {
+      "job": "71bcf8273e8f406ba4e009a77ba8e9e2",
+      "version": "4.10.0.1",
+      "selector": "outer",
+      "point": 3,
+      "native_sha256": "39a5b592fcad2754a55103eec2b29c6b912bc71db73d5d10b4053423fcf4661f",
+      "reader_sha256": "9e2c383ecc7179d779045c805bd7bfab839e7250f697f723e899a2460d8dfbdf",
+      "mismatched_components": [
+        3333,
+        3335,
+        0
+      ],
+      "count": 556,
+      "max_abs": 0
+    },
+    {
+      "job": "a851011443d642a9929e942f5fba3731",
+      "version": "4.11.0.1",
+      "selector": "mid",
+      "point": 1,
+      "native_sha256": "9c3b59c41e24827e2472d878189aed96e46f125010c9b2f06306fe7736d739ee",
+      "reader_sha256": "2baa19be49fbde7cbbca8b0c7dc090b013f670bfb3574347bb485fde2cff17e0",
+      "mismatched_components": [
+        0,
+        3336,
+        3334
+      ],
+      "count": 556,
+      "max_abs": 0
+    },
+    {
+      "job": "f7dbde7917074200bf951e3af46c8e92",
+      "version": "4.11.0.1",
+      "selector": "inner",
+      "point": 2,
+      "native_sha256": "ab9b7da3eacee5623dbd78759e45fefa4989098a752e2ff15f2ef9f8d05da16f",
+      "reader_sha256": "f440d270687eb5b7993079decd76b7766ecf4ee0d5a0d729530b3e3f84cce10c",
+      "mismatched_components": [
+        3336,
+        0,
+        3334
+      ],
+      "count": 556,
+      "max_abs": 0
+    },
+    {
+      "job": "b8f33cc66bcd4ccb92dffd6e0a7cdce4",
+      "version": "4.11.0.1",
+      "selector": "outer",
+      "point": 3,
+      "native_sha256": "39a5b592fcad2754a55103eec2b29c6b912bc71db73d5d10b4053423fcf4661f",
+      "reader_sha256": "9e2c383ecc7179d779045c805bd7bfab839e7250f697f723e899a2460d8dfbdf",
+      "mismatched_components": [
+        3333,
+        3335,
+        0
+      ],
+      "count": 556,
+      "max_abs": 0
+    },
+    {
+      "job": "00f518ab2e194a92ac82045607d67ec6",
+      "version": "4.12.0.1",
+      "selector": "mid",
+      "point": 1,
+      "native_sha256": "9c3b59c41e24827e2472d878189aed96e46f125010c9b2f06306fe7736d739ee",
+      "reader_sha256": "2baa19be49fbde7cbbca8b0c7dc090b013f670bfb3574347bb485fde2cff17e0",
+      "mismatched_components": [
+        0,
+        3336,
+        3334
+      ],
+      "count": 556,
+      "max_abs": 0
+    },
+    {
+      "job": "1d8358876bc6423e9c1c0049f4e64ac6",
+      "version": "4.12.0.1",
+      "selector": "inner",
+      "point": 2,
+      "native_sha256": "ab9b7da3eacee5623dbd78759e45fefa4989098a752e2ff15f2ef9f8d05da16f",
+      "reader_sha256": "f440d270687eb5b7993079decd76b7766ecf4ee0d5a0d729530b3e3f84cce10c",
+      "mismatched_components": [
+        3336,
+        0,
+        3334
+      ],
+      "count": 556,
+      "max_abs": 0
+    },
+    {
+      "job": "ed0faf9437e64c52b1be6ff82b9837d7",
+      "version": "4.12.0.1",
+      "selector": "outer",
+      "point": 3,
+      "native_sha256": "39a5b592fcad2754a55103eec2b29c6b912bc71db73d5d10b4053423fcf4661f",
+      "reader_sha256": "9e2c383ecc7179d779045c805bd7bfab839e7250f697f723e899a2460d8dfbdf",
+      "mismatched_components": [
+        3333,
+        3335,
+        0
+      ],
+      "count": 556,
+      "max_abs": 0
+    },
+    {
+      "job": "0ad3a39742b04b00b78f3164d990fab6",
+      "version": "4.13.0.1",
+      "selector": "mid",
+      "point": 1,
+      "native_sha256": "9c3b59c41e24827e2472d878189aed96e46f125010c9b2f06306fe7736d739ee",
+      "reader_sha256": "2baa19be49fbde7cbbca8b0c7dc090b013f670bfb3574347bb485fde2cff17e0",
+      "mismatched_components": [
+        0,
+        3336,
+        3334
+      ],
+      "count": 556,
+      "max_abs": 0
+    },
+    {
+      "job": "8e4ba3b9f2da4fcf9bda78dd4bd1cfaf",
+      "version": "4.13.0.1",
+      "selector": "inner",
+      "point": 2,
+      "native_sha256": "ab9b7da3eacee5623dbd78759e45fefa4989098a752e2ff15f2ef9f8d05da16f",
+      "reader_sha256": "f440d270687eb5b7993079decd76b7766ecf4ee0d5a0d729530b3e3f84cce10c",
+      "mismatched_components": [
+        3336,
+        0,
+        3334
+      ],
+      "count": 556,
+      "max_abs": 0
+    },
+    {
+      "job": "4694c19c7e6c41bba35ac7e800609b90",
+      "version": "4.13.0.1",
+      "selector": "outer",
+      "point": 3,
+      "native_sha256": "39a5b592fcad2754a55103eec2b29c6b912bc71db73d5d10b4053423fcf4661f",
+      "reader_sha256": "9e2c383ecc7179d779045c805bd7bfab839e7250f697f723e899a2460d8dfbdf",
+      "mismatched_components": [
+        3333,
+        3335,
+        0
+      ],
+      "count": 556,
+      "max_abs": 0
+    }
+  ],
+  "renders": [
+    {
+      "case": "uqpy-mid2",
+      "status": "matched",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "part_id": null,
+      "state": 40,
+      "time": 38.0006103515625,
+      "layer": "mid",
+      "stored_point": 1,
+      "units": "as_stored",
+      "active": 75,
+      "deleted": 0,
+      "version": "4.10.0.1",
+      "software_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "zoom": 1.0,
+      "render_job": "3b616051d75545a982b9921129c15709",
+      "native_tensor_job": "6e33ae8afc23453a82491f9277c4eeb9",
+      "extrema": {
+        "count": 75,
+        "min": {
+          "value": 3.258146484642422e-05,
+          "id": 5,
+          "state": 40
+        },
+        "max": {
+          "value": 0.010927515939384725,
+          "id": 65,
+          "state": 40
+        }
+      },
+      "image_sha256": "74cf86095fe0b0c0c0510b1c6a427837b08e2ce6b0338a262799bba98f207c82",
+      "csv_sha256": "acecf8feb778b3761090d77e4ba3e2525dde5c35ee9a9687180747aa5828d7bf",
+      "max_abs_tensor_scalar": 0.0,
+      "max_abs_native_tensor_scalar": 0.0,
+      "max_abs_native_fringe_scalar": 4.899019506038327e-10,
+      "max_abs_native_fringe_tensor": 4.899019506038327e-10,
+      "native_plot_job": "ddaca34ef5504e47812ee762f21e3b13",
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 5,
+        "ticks": [
+          "1.093e-02",
+          "9.838e-03",
+          "8.749e-03",
+          "7.659e-03",
+          "6.570e-03",
+          "5.480e-03",
+          "4.391e-03",
+          "3.301e-03",
+          "2.212e-03",
+          "1.122e-03",
+          "3.258e-05"
+        ],
+        "region_pixels": 230283,
+        "time": "38.001",
+        "min": "3.25815e-05",
+        "min_id": 5,
+        "max": "0.0109275",
+        "max_id": 65
+      },
+      "native_plot_sha256": "720f7169939344c396dbc24d600becf232c38603d6a820105fc977fcdf5e637f",
+      "tensor": {
+        "job": "6e33ae8afc23453a82491f9277c4eeb9",
+        "version": "4.10.0.1",
+        "selector": "mid",
+        "point": 1,
+        "native_sha256": "6e8fa32c27102cfd8f76b56d1155a3e1a110cabaf8cbecab164697728754ee46",
+        "reader_sha256": "97dee13fbaacf1aada5f8a52fcff8bbcd7dfe1a6982feeed2c3977460f5f236b",
+        "mismatched_components": [
+          0,
+          450,
+          450
+        ],
+        "count": 75,
+        "max_abs": 0
+      }
+    },
+    {
+      "case": "uqpy-mid2",
+      "status": "matched",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "part_id": null,
+      "state": 40,
+      "time": 38.0006103515625,
+      "layer": "mid",
+      "stored_point": 1,
+      "units": "as_stored",
+      "active": 75,
+      "deleted": 0,
+      "version": "4.11.0.1",
+      "software_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "zoom": 1.0,
+      "render_job": "384d970749fe45d0bf50ab8352a82e53",
+      "native_tensor_job": "879b719a65984b4da4d2a7dbc46d5ca7",
+      "extrema": {
+        "count": 75,
+        "min": {
+          "value": 3.258146484642422e-05,
+          "id": 5,
+          "state": 40
+        },
+        "max": {
+          "value": 0.010927515939384725,
+          "id": 65,
+          "state": 40
+        }
+      },
+      "image_sha256": "4db5c322388d9cfc5d337dfc7ba9f3818105278469aa0d5b7ed31bced6b59014",
+      "csv_sha256": "acecf8feb778b3761090d77e4ba3e2525dde5c35ee9a9687180747aa5828d7bf",
+      "max_abs_tensor_scalar": 0.0,
+      "max_abs_native_tensor_scalar": 0.0,
+      "max_abs_native_fringe_scalar": 4.899019506038327e-10,
+      "max_abs_native_fringe_tensor": 4.899019506038327e-10,
+      "native_plot_job": "b742d989b2e44446ba137e4716e2f258",
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 5,
+        "ticks": [
+          "1.093e-02",
+          "9.838e-03",
+          "8.749e-03",
+          "7.659e-03",
+          "6.570e-03",
+          "5.480e-03",
+          "4.391e-03",
+          "3.301e-03",
+          "2.212e-03",
+          "1.122e-03",
+          "3.258e-05"
+        ],
+        "region_pixels": 223115,
+        "time": "38.001",
+        "min": "3.25815e-05",
+        "min_id": 5,
+        "max": "0.0109275",
+        "max_id": 65
+      },
+      "native_plot_sha256": "720f7169939344c396dbc24d600becf232c38603d6a820105fc977fcdf5e637f",
+      "tensor": {
+        "job": "879b719a65984b4da4d2a7dbc46d5ca7",
+        "version": "4.11.0.1",
+        "selector": "mid",
+        "point": 1,
+        "native_sha256": "6e8fa32c27102cfd8f76b56d1155a3e1a110cabaf8cbecab164697728754ee46",
+        "reader_sha256": "97dee13fbaacf1aada5f8a52fcff8bbcd7dfe1a6982feeed2c3977460f5f236b",
+        "mismatched_components": [
+          0,
+          450,
+          450
+        ],
+        "count": 75,
+        "max_abs": 0
+      }
+    },
+    {
+      "case": "uqpy-mid2",
+      "status": "matched",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "part_id": null,
+      "state": 40,
+      "time": 38.0006103515625,
+      "layer": "mid",
+      "stored_point": 1,
+      "units": "as_stored",
+      "active": 75,
+      "deleted": 0,
+      "version": "4.12.0.1",
+      "software_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "zoom": 1.0,
+      "render_job": "b52b3f1cb60b410ba86a5db54b0cb3f6",
+      "native_tensor_job": "eeaa2cae7ce6453c981f5df95aa3e158",
+      "extrema": {
+        "count": 75,
+        "min": {
+          "value": 3.258146484642422e-05,
+          "id": 5,
+          "state": 40
+        },
+        "max": {
+          "value": 0.010927515939384725,
+          "id": 65,
+          "state": 40
+        }
+      },
+      "image_sha256": "13ce6ad96861e49342faac91fc87584c77ce9a9161e78638708be142df371c79",
+      "csv_sha256": "acecf8feb778b3761090d77e4ba3e2525dde5c35ee9a9687180747aa5828d7bf",
+      "max_abs_tensor_scalar": 0.0,
+      "max_abs_native_tensor_scalar": 0.0,
+      "max_abs_native_fringe_scalar": 4.899019506038327e-10,
+      "max_abs_native_fringe_tensor": 4.899019506038327e-10,
+      "native_plot_job": "c957a0788484428ab0b8352f201c9cbe",
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 5,
+        "ticks": [
+          "1.093e-02",
+          "9.838e-03",
+          "8.749e-03",
+          "7.659e-03",
+          "6.570e-03",
+          "5.480e-03",
+          "4.391e-03",
+          "3.301e-03",
+          "2.212e-03",
+          "1.122e-03",
+          "3.258e-05"
+        ],
+        "region_pixels": 232056,
+        "time": "38.001",
+        "min": "3.25815e-05",
+        "min_id": 5,
+        "max": "0.0109275",
+        "max_id": 65
+      },
+      "native_plot_sha256": "720f7169939344c396dbc24d600becf232c38603d6a820105fc977fcdf5e637f",
+      "tensor": {
+        "job": "eeaa2cae7ce6453c981f5df95aa3e158",
+        "version": "4.12.0.1",
+        "selector": "mid",
+        "point": 1,
+        "native_sha256": "6e8fa32c27102cfd8f76b56d1155a3e1a110cabaf8cbecab164697728754ee46",
+        "reader_sha256": "97dee13fbaacf1aada5f8a52fcff8bbcd7dfe1a6982feeed2c3977460f5f236b",
+        "mismatched_components": [
+          0,
+          450,
+          450
+        ],
+        "count": 75,
+        "max_abs": 0
+      }
+    },
+    {
+      "case": "uqpy-mid2",
+      "status": "matched",
+      "family_sha256": "10b4e81797195c6893af986775677718362f083d8fd14429a24a475840c243f8",
+      "part_id": null,
+      "state": 40,
+      "time": 38.0006103515625,
+      "layer": "mid",
+      "stored_point": 1,
+      "units": "as_stored",
+      "active": 75,
+      "deleted": 0,
+      "version": "4.13.0.1",
+      "software_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "zoom": 1.0,
+      "render_job": "43a07e0f134349d79f2feb8da1a08497",
+      "native_tensor_job": "731e56fc9b774145b5da7b69f61a5686",
+      "extrema": {
+        "count": 75,
+        "min": {
+          "value": 3.258146484642422e-05,
+          "id": 5,
+          "state": 40
+        },
+        "max": {
+          "value": 0.010927515939384725,
+          "id": 65,
+          "state": 40
+        }
+      },
+      "image_sha256": "460c442f609e1335560dd9fcd8e16203e1436fbb5969f6123a8b7f753678981e",
+      "csv_sha256": "acecf8feb778b3761090d77e4ba3e2525dde5c35ee9a9687180747aa5828d7bf",
+      "max_abs_tensor_scalar": 0.0,
+      "max_abs_native_tensor_scalar": 0.0,
+      "max_abs_native_fringe_scalar": 4.899019506038327e-10,
+      "max_abs_native_fringe_tensor": 4.899019506038327e-10,
+      "native_plot_job": "e5664ab851d54cdc8de1fb91b045eff8",
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 6,
+        "ticks": [
+          "1.093e-02",
+          "9.838e-03",
+          "8.749e-03",
+          "7.659e-03",
+          "6.570e-03",
+          "5.480e-03",
+          "4.391e-03",
+          "3.301e-03",
+          "2.212e-03",
+          "1.122e-03",
+          "3.258e-05"
+        ],
+        "region_pixels": 223115,
+        "time": "38.0006",
+        "min": "3.25815e-05",
+        "min_id": 5,
+        "max": "0.0109275",
+        "max_id": 65
+      },
+      "native_plot_sha256": "720f7169939344c396dbc24d600becf232c38603d6a820105fc977fcdf5e637f",
+      "tensor": {
+        "job": "731e56fc9b774145b5da7b69f61a5686",
+        "version": "4.13.0.1",
+        "selector": "mid",
+        "point": 1,
+        "native_sha256": "6e8fa32c27102cfd8f76b56d1155a3e1a110cabaf8cbecab164697728754ee46",
+        "reader_sha256": "97dee13fbaacf1aada5f8a52fcff8bbcd7dfe1a6982feeed2c3977460f5f236b",
+        "mismatched_components": [
+          0,
+          450,
+          450
+        ],
+        "count": 75,
+        "max_abs": 0
+      }
+    },
+    {
+      "case": "bolt-outer2",
+      "status": "matched",
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "part_id": 20,
+      "state": 102,
+      "time": 5.00006628036499,
+      "layer": "outer",
+      "stored_point": 3,
+      "units": "as_stored",
+      "active": 556,
+      "deleted": 0,
+      "version": "4.10.0.1",
+      "software_sha256": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "zoom": 1.0,
+      "render_job": "4b0b5c7e9182411cb6c5009b4d45de21",
+      "native_tensor_job": "b2bf5e71f31e4bc29261a0a12f06c349",
+      "extrema": {
+        "count": 556,
+        "min": {
+          "value": 0.04346748328442574,
+          "id": 200510,
+          "state": 102
+        },
+        "max": {
+          "value": 0.3251770959014484,
+          "id": 200018,
+          "state": 102
+        }
+      },
+      "image_sha256": "c53ea546fe823b4ffecaf5314b5b8a13626e0b80b0ce31c42e9d37b86f29affd",
+      "csv_sha256": "f5df00865dafd958ee7ea0754de469c538e8fc255ab82bc9022b80329b685734",
+      "max_abs_tensor_scalar": 0.0,
+      "max_abs_native_tensor_scalar": 0.0,
+      "max_abs_native_fringe_scalar": 2.3541993798836813e-08,
+      "max_abs_native_fringe_tensor": 2.3541993798836813e-08,
+      "native_plot_job": "9c01a2b4f34346efaf62cf76ab322bf6",
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 5,
+        "ticks": [
+          "3.252e-01",
+          "2.970e-01",
+          "2.688e-01",
+          "2.407e-01",
+          "2.125e-01",
+          "1.843e-01",
+          "1.562e-01",
+          "1.280e-01",
+          "9.981e-02",
+          "7.164e-02",
+          "4.347e-02"
+        ],
+        "region_pixels": 1531995,
+        "time": "5.0001",
+        "min": "0.0434675",
+        "min_id": 200510,
+        "max": "0.325177",
+        "max_id": 200018
+      },
+      "native_plot_sha256": "fe247906080a2b08b57515f3a5ecbb2ea8ac52c3db0bd54d3f2ba27ac399e7fb",
+      "tensor": {
+        "job": "b2bf5e71f31e4bc29261a0a12f06c349",
+        "version": "4.10.0.1",
+        "selector": "outer",
+        "point": 3,
+        "native_sha256": "39a5b592fcad2754a55103eec2b29c6b912bc71db73d5d10b4053423fcf4661f",
+        "reader_sha256": "9e2c383ecc7179d779045c805bd7bfab839e7250f697f723e899a2460d8dfbdf",
+        "mismatched_components": [
+          3333,
+          3335,
+          0
+        ],
+        "count": 556,
+        "max_abs": 0
+      }
+    },
+    {
+      "case": "bolt-outer2",
+      "status": "matched",
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "part_id": 20,
+      "state": 102,
+      "time": 5.00006628036499,
+      "layer": "outer",
+      "stored_point": 3,
+      "units": "as_stored",
+      "active": 556,
+      "deleted": 0,
+      "version": "4.11.0.1",
+      "software_sha256": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "zoom": 1.0,
+      "render_job": "7b9eb64148d04540ad96f73429afcc3c",
+      "native_tensor_job": "adc4998622e945feae6acd7bc51ed49a",
+      "extrema": {
+        "count": 556,
+        "min": {
+          "value": 0.04346748328442574,
+          "id": 200510,
+          "state": 102
+        },
+        "max": {
+          "value": 0.3251770959014484,
+          "id": 200018,
+          "state": 102
+        }
+      },
+      "image_sha256": "b0840689dc7042ad2354c266f7e4719b30063821d31feddb130e71b4e27c03c8",
+      "csv_sha256": "f5df00865dafd958ee7ea0754de469c538e8fc255ab82bc9022b80329b685734",
+      "max_abs_tensor_scalar": 0.0,
+      "max_abs_native_tensor_scalar": 0.0,
+      "max_abs_native_fringe_scalar": 2.3541993798836813e-08,
+      "max_abs_native_fringe_tensor": 2.3541993798836813e-08,
+      "native_plot_job": "8ab6d703e6f3486292e1c1f8904c223d",
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 5,
+        "ticks": [
+          "3.252e-01",
+          "2.970e-01",
+          "2.688e-01",
+          "2.407e-01",
+          "2.125e-01",
+          "1.843e-01",
+          "1.562e-01",
+          "1.280e-01",
+          "9.981e-02",
+          "7.164e-02",
+          "4.347e-02"
+        ],
+        "region_pixels": 1477248,
+        "time": "5.0001",
+        "min": "0.0434675",
+        "min_id": 200510,
+        "max": "0.325177",
+        "max_id": 200018
+      },
+      "native_plot_sha256": "fe247906080a2b08b57515f3a5ecbb2ea8ac52c3db0bd54d3f2ba27ac399e7fb",
+      "tensor": {
+        "job": "adc4998622e945feae6acd7bc51ed49a",
+        "version": "4.11.0.1",
+        "selector": "outer",
+        "point": 3,
+        "native_sha256": "39a5b592fcad2754a55103eec2b29c6b912bc71db73d5d10b4053423fcf4661f",
+        "reader_sha256": "9e2c383ecc7179d779045c805bd7bfab839e7250f697f723e899a2460d8dfbdf",
+        "mismatched_components": [
+          3333,
+          3335,
+          0
+        ],
+        "count": 556,
+        "max_abs": 0
+      }
+    },
+    {
+      "case": "bolt-outer2",
+      "status": "matched",
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "part_id": 20,
+      "state": 102,
+      "time": 5.00006628036499,
+      "layer": "outer",
+      "stored_point": 3,
+      "units": "as_stored",
+      "active": 556,
+      "deleted": 0,
+      "version": "4.12.0.1",
+      "software_sha256": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "zoom": 1.0,
+      "render_job": "8438090f4da8488d828795f520cdb616",
+      "native_tensor_job": "8b9f12bec8bd4bd3b6313c204faa749e",
+      "extrema": {
+        "count": 556,
+        "min": {
+          "value": 0.04346748328442574,
+          "id": 200510,
+          "state": 102
+        },
+        "max": {
+          "value": 0.3251770959014484,
+          "id": 200018,
+          "state": 102
+        }
+      },
+      "image_sha256": "1a094f2a68afc8ca425cb1cf7dc91fd6c59049bd636c6d124cad2c3736628127",
+      "csv_sha256": "f5df00865dafd958ee7ea0754de469c538e8fc255ab82bc9022b80329b685734",
+      "max_abs_tensor_scalar": 0.0,
+      "max_abs_native_tensor_scalar": 0.0,
+      "max_abs_native_fringe_scalar": 2.3541993798836813e-08,
+      "max_abs_native_fringe_tensor": 2.3541993798836813e-08,
+      "native_plot_job": "f6fffc5d6a3d4eb68b0357aa4dbc1cb0",
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 5,
+        "ticks": [
+          "3.252e-01",
+          "2.970e-01",
+          "2.688e-01",
+          "2.407e-01",
+          "2.125e-01",
+          "1.843e-01",
+          "1.562e-01",
+          "1.280e-01",
+          "9.981e-02",
+          "7.164e-02",
+          "4.347e-02"
+        ],
+        "region_pixels": 1534613,
+        "time": "5.0001",
+        "min": "0.0434675",
+        "min_id": 200510,
+        "max": "0.325177",
+        "max_id": 200018
+      },
+      "native_plot_sha256": "fe247906080a2b08b57515f3a5ecbb2ea8ac52c3db0bd54d3f2ba27ac399e7fb",
+      "tensor": {
+        "job": "8b9f12bec8bd4bd3b6313c204faa749e",
+        "version": "4.12.0.1",
+        "selector": "outer",
+        "point": 3,
+        "native_sha256": "39a5b592fcad2754a55103eec2b29c6b912bc71db73d5d10b4053423fcf4661f",
+        "reader_sha256": "9e2c383ecc7179d779045c805bd7bfab839e7250f697f723e899a2460d8dfbdf",
+        "mismatched_components": [
+          3333,
+          3335,
+          0
+        ],
+        "count": 556,
+        "max_abs": 0
+      }
+    },
+    {
+      "case": "bolt-outer2",
+      "status": "matched",
+      "family_sha256": "a809adac0dae474d958849968b23c28a696ea460471c3b618baad06499cd260b",
+      "part_id": 20,
+      "state": 102,
+      "time": 5.00006628036499,
+      "layer": "outer",
+      "stored_point": 3,
+      "units": "as_stored",
+      "active": 556,
+      "deleted": 0,
+      "version": "4.13.0.1",
+      "software_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "zoom": 1.0,
+      "render_job": "96e0d0be07654850a1cfa0153530ee94",
+      "native_tensor_job": "2479a74ceec548ae8e5b2a37a3c3a252",
+      "extrema": {
+        "count": 556,
+        "min": {
+          "value": 0.04346748328442574,
+          "id": 200510,
+          "state": 102
+        },
+        "max": {
+          "value": 0.3251770959014484,
+          "id": 200018,
+          "state": 102
+        }
+      },
+      "image_sha256": "2cb6796d7163cd88f02d54a58f0d4caf6d146abfbe1996e09f10f4d3dd61a27e",
+      "csv_sha256": "f5df00865dafd958ee7ea0754de469c538e8fc255ab82bc9022b80329b685734",
+      "max_abs_tensor_scalar": 0.0,
+      "max_abs_native_tensor_scalar": 0.0,
+      "max_abs_native_fringe_scalar": 2.3541993798836813e-08,
+      "max_abs_native_fringe_tensor": 2.3541993798836813e-08,
+      "native_plot_job": "dd2bbd6fcce64df2b9a88adf3ab2dc91",
+      "legend": {
+        "quantity": "von_mises",
+        "time_digits": 6,
+        "ticks": [
+          "3.252e-01",
+          "2.970e-01",
+          "2.688e-01",
+          "2.407e-01",
+          "2.125e-01",
+          "1.843e-01",
+          "1.562e-01",
+          "1.280e-01",
+          "9.981e-02",
+          "7.164e-02",
+          "4.347e-02"
+        ],
+        "region_pixels": 1477248,
+        "time": "5.00007",
+        "min": "0.0434675",
+        "min_id": 200510,
+        "max": "0.325177",
+        "max_id": 200018
+      },
+      "native_plot_sha256": "fe247906080a2b08b57515f3a5ecbb2ea8ac52c3db0bd54d3f2ba27ac399e7fb",
+      "tensor": {
+        "job": "2479a74ceec548ae8e5b2a37a3c3a252",
+        "version": "4.13.0.1",
+        "selector": "outer",
+        "point": 3,
+        "native_sha256": "39a5b592fcad2754a55103eec2b29c6b912bc71db73d5d10b4053423fcf4661f",
+        "reader_sha256": "9e2c383ecc7179d779045c805bd7bfab839e7250f697f723e899a2460d8dfbdf",
+        "mismatched_components": [
+          3333,
+          3335,
+          0
+        ],
+        "count": 556,
+        "max_abs": 0
+      }
+    }
+  ],
+  "independent_comparison": "Von Mises from normal differences and shear components, CSV rows keyed by shell user ID",
+  "scope": "Only selected states, no solver run. Native six-component jobs and scalar rendering use separate SCL exports.",
+  "ambiguous": [
+    {
+      "version": "4.10.0.1",
+      "job": "27a3ae4a05174007a236d729c8934102",
+      "matches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "status": "rejected",
+      "sha256": "6c8fade3c5ae1cf06577fd3b5ad19809848e2adc8796a5a0c17e3becf92916f5",
+      "requested": [
+        "mid"
+      ],
+      "time": 0.0,
+      "state": 1,
+      "part": 3000
+    },
+    {
+      "version": "4.11.0.1",
+      "job": "c681a512f7cb4db4a8aacacc270a3d54",
+      "matches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "status": "rejected",
+      "sha256": "6c8fade3c5ae1cf06577fd3b5ad19809848e2adc8796a5a0c17e3becf92916f5",
+      "requested": [
+        "mid"
+      ],
+      "time": 0.0,
+      "state": 1,
+      "part": 3000
+    },
+    {
+      "version": "4.12.0.1",
+      "job": "458eeac6333f4b89a0a6729fc4f29655",
+      "matches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "status": "rejected",
+      "sha256": "6c8fade3c5ae1cf06577fd3b5ad19809848e2adc8796a5a0c17e3becf92916f5",
+      "requested": [
+        "mid"
+      ],
+      "time": 0.0,
+      "state": 1,
+      "part": 3000
+    },
+    {
+      "version": "4.13.0.1",
+      "job": "308cefc38dd140b68b86706b5df1e63b",
+      "matches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "status": "rejected",
+      "sha256": "6c8fade3c5ae1cf06577fd3b5ad19809848e2adc8796a5a0c17e3becf92916f5",
+      "requested": [
+        "mid"
+      ],
+      "time": 0.0,
+      "state": 1,
+      "part": 3000
+    }
+  ],
+  "host_refusals": [
+    {
+      "case": "qd",
+      "error": "ValueError: Request 1..1000 unique live user IDs in this selection",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/qd-cae/qd-cae-python/805e19645c2acaf8725194a0803e2e86fda7201d/test/d3plot",
+          "blob": "6f16b3138a4eb5ee7f5b72f608e9407bd4aadd22",
+          "sha256": "761cddc427de0c91e47d82257ef75abf46f3f9c78ca116317f78788ccbadad34",
+          "size": 192512
+        },
+        {
+          "url": "https://raw.githubusercontent.com/qd-cae/qd-cae-python/805e19645c2acaf8725194a0803e2e86fda7201d/test/d3plot01",
+          "blob": "57546467ce69900a81e0b64d0a5be78d9bf09a13",
+          "sha256": "7c126c614b0bfcc9e4397450a3128726c423b332133b3be7ae5cd5cf919c2553",
+          "size": 2113536
+        }
+      ],
+      "executed_native": false
+    },
+    {
+      "case": "water",
+      "error": "ValueError: Expected an existing 1-based state",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/prabhatkumar8453/Modelling-strategies-for-numerical-simulation-of-Water-sphere-FSI./a062c9bbd83020ffe3f6841e5ed620bb64979cfa/d3plot",
+          "blob": "f41505616de38cddb0c98d0e411ec74746f01ff4",
+          "sha256": "a314467f33f6b2b4d52882b3819932823edb396d7cc3fb9738901ad8e409949e",
+          "size": 2449408
+        }
+      ],
+      "executed_native": false
+    },
+    {
+      "case": "bird",
+      "error": "ValueError: Unrecognized deletion or material codes",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/loumalouomega/meshioplusplus/5ec46b9cf85242ee9aa3a90e4e4fa183ad300d4d/tests/python/meshes/lsdyna_d3plot/dyna/bird_strike/d3plot",
+          "blob": "8f7c107c44ae3b8fe418ffe1734b3621a7dcae64",
+          "sha256": "ff9c5378d8962dbc5ade8c810630e9362a220b3688f7aad6fe6654dae655e6f6",
+          "size": 135168
+        },
+        {
+          "url": "https://raw.githubusercontent.com/loumalouomega/meshioplusplus/5ec46b9cf85242ee9aa3a90e4e4fa183ad300d4d/tests/python/meshes/lsdyna_d3plot/dyna/bird_strike/d3plot01",
+          "blob": "6ea9f0934bb48434666c289c1c58e7d4b03f6189",
+          "sha256": "ff416b441d43c28897d11a328c235f14119471f63cdac2f676bce5ad531e5b81",
+          "size": 2601320
+        }
+      ],
+      "executed_native": false
+    }
+  ]
+}

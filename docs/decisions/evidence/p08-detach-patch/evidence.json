@@ -1,0 +1,217 @@
+{
+  "task": "P08.4",
+  "status": "partial",
+  "accepted": false,
+  "solver": false,
+  "mode": "external_recipe",
+  "file_version": "4.13.0.1",
+  "source": {
+    "head": "c8bf3998b8ae968bae8eeb64727ed2dea5487edd",
+    "tree": "f066fa704280288667522be1322aa97fb292b895",
+    "snapshot": "1e31f71b6da8722b8af26d77302b6feed91aa3bd8bf7b7dd665cdd714db6ab9e",
+    "source_files": 1467,
+    "bindings": {
+      "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+      "src/ls_prepost_mcp/automation/recipes.py": "36614cecc5be83e1d190cf8bfc196ebfe51f120c74769915a442fbb05fa53383",
+      "src/ls_prepost_mcp/programs.py": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f",
+      "src/ls_prepost_mcp/domain/model/deck.py": "979f6636c13f103285bbb521ea2cc75ba2017fb3d45596cd92f7eb941c029156",
+      "src/ls_prepost_mcp/domain/model/shell_propagation.py": "e2dfca483a65908595959e711cd15111be319e26d2960a66af0ffcb94d30571c",
+      "src/ls_prepost_mcp/compact_server.py": "2c633280ca209a7e3621b80c09acb0640bc72ad33df30d82becac8330c5e640c",
+      "src/ls_prepost_mcp/server.py": "71b954884d081c281fb98918f8a2adc58fc9a03683847bfda621fbf0012cd640",
+      "src/ls_prepost_mcp/native/versions.py": "016078254d3910a788c51636f68e323019acffe8ea3140f4dbba358e18ff9284",
+      "src/ls_prepost_mcp/engine/processes.py": "5bf97cb28f5e52f69bb46d52f38aa8a7469eaa3ad244e925f76f44a69dee866a"
+    }
+  },
+  "measured_external_files": {
+    "examples/native/detach_patch/panel.k": "835287c3170fe888d85f4d2f7376a488ea006e964d5fe40b7f1b6df4f9d05535",
+    "examples/native/detach_patch/recipe.yaml": "5c1dd8ccda5edcefc6e25ed0c0db6868dfb7bfe7be5ed41d263ecfd32b6c794e",
+    "examples/native/detach_patch/template.cfile": "7cb6b4e8e378b81737ebe430baaf0f6e3991993b6047e3b0ed494fda813c17e3",
+    "examples/workflows/detach_checks.py": "c866b13ad0fbaebc2c353c0f6624ba8a21a20321e842796ad92e939e81f63db7",
+    "examples/workflows/detach_patch.py": "b7bf63458f343182fb262ee63acd0680f2cfb8b8bd017d87ce9d8c02faa117b2"
+  },
+  "checked_external_files": {
+    "examples/native/detach_patch/panel.k": "835287c3170fe888d85f4d2f7376a488ea006e964d5fe40b7f1b6df4f9d05535",
+    "examples/native/detach_patch/recipe.yaml": "5c1dd8ccda5edcefc6e25ed0c0db6868dfb7bfe7be5ed41d263ecfd32b6c794e",
+    "examples/native/detach_patch/template.cfile": "7cb6b4e8e378b81737ebe430baaf0f6e3991993b6047e3b0ed494fda813c17e3",
+    "examples/workflows/detach_checks.py": "026db961d4b1de6747e40d655bc3d31b7208ba10d2370b99628cbc187add496f",
+    "examples/workflows/detach_patch.py": "b5710a6732fa6a19ecfc13a3364eee2f66da08b3753a0bb640e34d8e9408ad76"
+  },
+  "offline_only": [
+    "_check_width",
+    "_properties",
+    "inspect_deck",
+    "check_prepared",
+    "check_result"
+  ],
+  "private_driver": "7c684dc217c034aa958cbf043803fafcd28d25c8298aab25213b47b0b446a5d4",
+  "independent_audit": "da076233c137320c5194c7620d2b8a826e94ca1228f0bd58810974ac6ffbc0da",
+  "runs": [
+    {
+      "body_sha256": "2b368473ecdb02165be0454eea025f4fa6958e73c9f3b3c476f8ebb421473a22",
+      "case": "inner",
+      "config_source_modified": false,
+      "connectivity": [
+        2060,
+        2061,
+        2063,
+        2062
+      ],
+      "counts": {
+        "elements": 20,
+        "nodes": 34,
+        "states": 1
+      },
+      "diagnostics": 0,
+      "engine_status": "unverified",
+      "free_after": 26,
+      "free_before": 18,
+      "graphics": false,
+      "guards_unchanged": true,
+      "job_sha256": "c8e0cf06068778d40841095ee44fabc62d14ad38ac26ca37cbe69a6d2b28c789",
+      "launch_mode": "c",
+      "mapping": {
+        "2017": 2060,
+        "2019": 2061,
+        "2029": 2062,
+        "2031": 2063
+      },
+      "origin": "user_definition_unverified",
+      "parameters": {
+        "first_node": 2060,
+        "shell_id": 3008
+      },
+      "prepared_sha256": "0655359ccd8a0236c2a7cc653309e40e23c48b96b708ca1dd9325a6b709be1ce",
+      "private_desktop": true,
+      "process_isolation": "windows_job",
+      "profile": "full",
+      "recipe_status": "succeeded",
+      "returncode": 0,
+      "source_records": {
+        "commands.cfile": "21caafe8cae641f2134295408b91e01ea76e85fcc53de4c54b6bc3a32a2d4a64",
+        "complete.scl": "6ff7610189986e7b9c8e5a27239be0bde7c937268cafffda2a27d43b3401cc52",
+        "complete.txt": "8ef330f194811fc436ac0496f4ff71f2615ca069cec0cebc9b4b3cee6f1ce051",
+        "contract.json": "b6e4a360e1d45b685f1082e1d1dbaf799db7cce33ae5591fdcf893b915eb289b",
+        "detached.k": "031c7718bd68de5d67bf5220c557cd3fc370b0ee7c2abd853bf00ed3d55dc668",
+        "engine-result.json": "e770c2fb7df6781dea72bcce709ad68352f8c29ab66f8fc9bbebbb31a0823296",
+        "job.json": "3443042a4cbe2232af4aafcf3bc0992e8eac708728da4948f187a3c4d8d312f7",
+        "lspost.cfile": "40c0d993bb41470ede4fa74a812aa1a9f2c355245238c0c67a28629a1cfcccb6",
+        "native-echo.log": "23dbdf6542a65f01be2539fb76952df080854d39e3581ec4bfb20a5841d0d1ae",
+        "program.cfile": "db6df90ecda989e44be07db49532789428b2202c2f563632e0a23681a725d747",
+        "recipe-result.json": "d9632c51ac248084e4a51dba59e60680800041cd4a76f829fdb5357d97a5e7d6"
+      },
+      "timed_out": false,
+      "verified_export": "verified_export"
+    },
+    {
+      "body_sha256": "70cdb644884ebd7a7805a54174c3398571831c3c3c5c70a6b1c0f8801bbe76b7",
+      "case": "side",
+      "config_source_modified": false,
+      "connectivity": [
+        7100,
+        7101,
+        7103,
+        7102
+      ],
+      "counts": {
+        "elements": 20,
+        "nodes": 34,
+        "states": 1
+      },
+      "diagnostics": 0,
+      "engine_status": "unverified",
+      "free_after": 24,
+      "free_before": 18,
+      "graphics": false,
+      "guards_unchanged": true,
+      "job_sha256": "92a9b3caf92db439fc5bcb77c100425d9c848d1c976d401c4c7ef3de09118a80",
+      "launch_mode": "c",
+      "mapping": {
+        "2005": 7100,
+        "2007": 7101,
+        "2017": 7102,
+        "2019": 7103
+      },
+      "origin": "user_definition_unverified",
+      "parameters": {
+        "first_node": 7100,
+        "shell_id": 3003
+      },
+      "prepared_sha256": "bddeb6257a3ca634fa57a548048d67068df9eb86fb41ca9740c03263267ed353",
+      "private_desktop": true,
+      "process_isolation": "windows_job",
+      "profile": "compact",
+      "recipe_status": "succeeded",
+      "returncode": 0,
+      "source_records": {
+        "commands.cfile": "8038168abc8edec1a6f2fc8ec42a31d182a11911adb3e89ae1e360b81687271e",
+        "complete.scl": "ce8bd541a38f8191f7b96f02ff124869218e4cfa2e68e006cdf1d2fc80f28bef",
+        "complete.txt": "8ef330f194811fc436ac0496f4ff71f2615ca069cec0cebc9b4b3cee6f1ce051",
+        "contract.json": "0ef6493e940f20b195acb973176197e333a782d599c17ae8edcfc43028010adf",
+        "detached.k": "bcd4d6a69248e1f89860a5a5b5a9c2590ef3a6f22a24b30dd1f6afbf0dd6e329",
+        "engine-result.json": "9e33ababa324b326264cc18d4d853a4049e837f71577fbbbfb1f705ce7bddc98",
+        "job.json": "5f72d2bb3abbb7d56c4483d52cfe7fd1efab09bee73a825307add7db16d83839",
+        "lspost.cfile": "c6d95b12af9f1012398719dac2c3a62b9904f9458b567c4aa3b5a6b32649de27",
+        "native-echo.log": "caef8ff498af40e98c529e42d170b57a956eaaadd4462b4d4c99ef9390e8a7c9",
+        "program.cfile": "e77d9c064a4dbc187e21e57e3c19091dad7fdd7f0788b22dc16b21a1481692cf",
+        "recipe-result.json": "9b281a358f815c99789b104a47bbec0cd8723021cdc2ebe769e36a7ce0d46f2f"
+      },
+      "timed_out": false,
+      "verified_export": "verified_export"
+    },
+    {
+      "body_sha256": "93b7567f441f6e3a4073cdf3346d12f5f79bfe845db000473e381bfe9a7a4c57",
+      "case": "corner",
+      "config_source_modified": false,
+      "connectivity": [
+        2001,
+        2060,
+        2062,
+        2061
+      ],
+      "counts": {
+        "elements": 20,
+        "nodes": 33,
+        "states": 1
+      },
+      "diagnostics": 0,
+      "engine_status": "unverified",
+      "free_after": 22,
+      "free_before": 18,
+      "graphics": false,
+      "guards_unchanged": true,
+      "job_sha256": "39fdae90f17a5f7eef0f96776509da62e7f8206a6973af7ceac6b1ed891fa7db",
+      "launch_mode": "c",
+      "mapping": {
+        "2003": 2060,
+        "2013": 2061,
+        "2015": 2062
+      },
+      "origin": "user_definition_unverified",
+      "parameters": {
+        "first_node": 2060,
+        "shell_id": 3001
+      },
+      "prepared_sha256": "3098400f4b454e7d41dc941e4bb245c126c80c29778ab0b33235a4ddba6e74bd",
+      "private_desktop": true,
+      "process_isolation": "windows_job",
+      "profile": "full",
+      "recipe_status": "succeeded",
+      "returncode": 0,
+      "source_records": {
+        "commands.cfile": "cca463a02c5fb7af2a54e8d59049cb8b4e0cb4af780b7717d97996a25e2814df",
+        "complete.scl": "f17ec130cfb787177f499a868d393daf11cf1d7c001bf5794f233b21a3c600ec",
+        "complete.txt": "3a10503fed69139436538f052fc77c45c37ae4ebc25f8debc96c9ddcbbf91013",
+        "contract.json": "bd9b304a97e75296de5dea0932bd6fb1c8c35655bef2578603321e7c43a46758",
+        "detached.k": "93a56e6b7d11b740aaf64049101d2e299908edcc014b9e0ad64676063c786f1b",
+        "engine-result.json": "49bd72cd0372a72ac33fdd9910d8c4833198cbb95bedd9a9d6e1b2b6fbcd24f8",
+        "job.json": "b36f8263dec0bec227c1b1a6f0f20c5a309dfdadb497fadda267e3d2ff65cd43",
+        "lspost.cfile": "af73bd727b2cf5fb06bff386ddf8474414a0eff24dac92e2da066c1b53d85c4a",
+        "native-echo.log": "0839ee5add9ebf8b52ecc0f08c7b946c50cf1987cacf2aef0c69774fa686302d",
+        "program.cfile": "34c3fe4e3eee1c349a30a175d13b10010b55ac1b8aeacae29d9243b5c5e8e61b",
+        "recipe-result.json": "eb46c15daf7cc735c4d2ba7f4f718d398f2c1b8f3a4632029e4ac9e55e55c61e"
+      },
+      "timed_out": false,
+      "verified_export": "verified_export"
+    }
+  ]
+}

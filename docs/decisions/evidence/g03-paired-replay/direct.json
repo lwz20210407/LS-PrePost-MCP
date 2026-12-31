@@ -1,0 +1,1431 @@
+{
+  "task": "G03.1",
+  "schema": 1,
+  "native_executed": false,
+  "solver_executed": false,
+  "tree": "1b8766b823bb8d0c540e29963d7f20186c2da3e8",
+  "measured_source": {
+    "actual_git_head": "565bf203fb9d52a31c2a74469a995b75749d2b52",
+    "source_snapshot_sha256": "1c7846ba41f1a3025375a80cb9d035d254c9bf37e3156708bb9abc7cdcbbeaf4",
+    "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "working_tree_dirty": false
+  },
+  "previous_sha256_lf": "6e26aa2a8e511b2edb0f1dc27227385f273a96c5a8a39eae6c7156fd8b906b99",
+  "paired_sha256_lf": "51b879bf04e78768f47e5008b5b5b880677cbfccf88a5d67e083f87d35015367",
+  "source_file_count": 1226,
+  "source_before_after_equal": true,
+  "sources": {
+    "src/ls_prepost_mcp/core/contracts.py": "2132feb271dc1b536fa3b1e645dc5e1172f6366359bd057b1fe28b74d36762ca",
+    "src/ls_prepost_mcp/domain/model/selectors.py": "8f76d2ff637bdb34b290f5d92f84e82daf1d378f132512ced42671434e3e3e31",
+    "src/ls_prepost_mcp/domain/model/shell_propagation.py": "ccb0b09fd59b37ec3b0d4a91a6ddcffbc7b66b8a5344e0810da8d0d583e72b93",
+    "src/ls_prepost_mcp/result_entities.py": "f972a271fea9e13fe72acc18e315ed49bf7c121394270a5b5fd4ae441ca8d345",
+    "src/ls_prepost_mcp/domain/model/geometry.py": "54c55bc624f49c98da7937166f24f94da33e6b70c20de325ffedf32760608bd9",
+    "src/ls_prepost_mcp/entity_query.py": "e4ae32d3ea9f34ce37935974c4e89c507ee7bbfb0a364ee84b45f2b52d0c2b9b",
+    "src/ls_prepost_mcp/model_target_tools.py": "1a17d81b1e51dcd6818cda0bca7ccc26f98e9583ba4e9c7eeee19aa102fe689d",
+    "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+    "tests/test_selector_feature_angle.py": "d680b1e68657bab7c2de1ec0cec9926bd253ae693f470bd27194152d67321ca7"
+  },
+  "script": "c44e78204d2f040b4b87c97cd15690f06eb1cb9289260adfde056bc6dd49cc6a",
+  "rows": [
+    {
+      "profile": "full",
+      "scenario": "bolt",
+      "frame": "keyword",
+      "job": "8e3d90dd6bec4a27b6a17dcd13c15cc9",
+      "previous": "1ad434ce495a4373aee04ded50826d64",
+      "previous_sha256": "f6e98b19d59cc474269d5474bfff7e04708727fecb40fbc902ac6062ff4a3c4c",
+      "receipt_sha256": "1733fa93f4e4ddc175416add71b0f174baf8b1021f9dcc6d4b586ab7e066d3ab",
+      "status": "partial",
+      "warnings": [
+        "Ownership/bounds omit unsupported element connectivity"
+      ],
+      "count": 556,
+      "scope_count": 556,
+      "grown": 556,
+      "ids_sha256": "0d5124a96770cdd71bf06b6e9ada82acd32a7e5dc0e43f02fb16f2fda7f1d2de",
+      "entities_sha256": "88ff455299bc620c93c2d853312b79bb5b33503ee7722b1d5ec00c663ecd2ac6",
+      "inputs_sha256": "1fa8407e5a466cb1f75504cbb774fe712adc33f09d26ca77de28644670a74314",
+      "state": null,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          20
+        ],
+        "seed_shell_ids": [
+          200000
+        ],
+        "feature_angle_degrees": 2.0
+      },
+      "paired_job": "88d78fb62d1d45db9bf73c2b6dd38cda",
+      "paired_sha256": "9ff387ef9262e004f1083ce1d7f2711d193042de776537a8202bc57e208a64da"
+    },
+    {
+      "profile": "full",
+      "scenario": "bolt",
+      "frame": "reference",
+      "job": "ca96827c1d2843d7b08683ca7e169fb9",
+      "previous": "b63fbd11ecb340c89c4ced51bd190f3e",
+      "previous_sha256": "2213e8a3fb989d8ae41aa5f658a193991754b7e39a338ec3188a9b4f85bb222e",
+      "receipt_sha256": "63d33b61166fd24373d49dae3c1e79096b0300d4f2ef4d1a6facc29fc7113777",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 556,
+      "scope_count": 556,
+      "grown": 556,
+      "ids_sha256": "0d5124a96770cdd71bf06b6e9ada82acd32a7e5dc0e43f02fb16f2fda7f1d2de",
+      "entities_sha256": "49c0b550d6e66c00155fa83419d0423fec4b775a0d9b009e28ef56697f70f41f",
+      "inputs_sha256": "7157c0152262bb2347f0bca839b470aa148519df3b69d4b817617024e0f2d59c",
+      "state": null,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          20
+        ],
+        "seed_shell_ids": [
+          200000
+        ],
+        "feature_angle_degrees": 2.0
+      },
+      "paired_job": "2eb0e2dca3c544bda5f15fb22d491a42",
+      "paired_sha256": "c48a20ddf4ead4816f5d9dd0b9259bf00c87f8268f144743cbd5fcd344bf171f"
+    },
+    {
+      "profile": "full",
+      "scenario": "bolt",
+      "frame": "deformed",
+      "job": "e46847401d9e44cea86f5e8560a77108",
+      "previous": "d8c2940a62ca40adbdc5d2e994487f07",
+      "previous_sha256": "befc5149b7c7510451f657839b1594505eb3d24917befd51bba64d66efe0f6bc",
+      "receipt_sha256": "432eccdc1bf15fd6a10e4664e5775a1560e8dc8c973e28f50f4763ff027e9961",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 24,
+      "scope_count": 556,
+      "grown": 24,
+      "ids_sha256": "4234d5edde4de0f5a800dabd3b4a09d5e0ebab5fe754e246552692ce29559b9c",
+      "entities_sha256": "cf73a191f49bb67ba05ec4144b427cd5e549168b2ec3b3ec754bc4c3772ab435",
+      "inputs_sha256": "7157c0152262bb2347f0bca839b470aa148519df3b69d4b817617024e0f2d59c",
+      "state": 102,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          20
+        ],
+        "seed_shell_ids": [
+          200000
+        ],
+        "feature_angle_degrees": 2.0
+      },
+      "paired_job": "31561ec7be7c457ca9b050eec040a6d6",
+      "paired_sha256": "acc00f7dd42a0f2549c70877746bde1e13775f03eb35a2a44df81319e6edd6ef"
+    },
+    {
+      "profile": "full",
+      "scenario": "tight",
+      "frame": "keyword",
+      "job": "19a00e2787f740309b95c36e82e8704c",
+      "previous": "852dde5601124b2d830b350a064bdcad",
+      "previous_sha256": "926d1e47e9fd73ea156c89bd3f494a227e79dce29c40663cc277f67f68ede5de",
+      "receipt_sha256": "f658e37dcecb747b6adf457e7725177d19687a0042b77f2ff5bf384d9744adbf",
+      "status": "partial",
+      "warnings": [
+        "Ownership/bounds omit unsupported element connectivity"
+      ],
+      "count": 0,
+      "scope_count": 556,
+      "grown": 556,
+      "ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "entities_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "inputs_sha256": "1fa8407e5a466cb1f75504cbb774fe712adc33f09d26ca77de28644670a74314",
+      "state": null,
+      "predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "feature_angle",
+            "part_ids": [
+              20
+            ],
+            "seed_shell_ids": [
+              200000
+            ],
+            "feature_angle_degrees": 2.0
+          },
+          {
+            "kind": "box",
+            "minimum": [
+              8.5,
+              -3.1,
+              -5.1
+            ],
+            "maximum": [
+              8.8,
+              -2.8,
+              -4.7
+            ]
+          }
+        ]
+      },
+      "paired_job": "ba7e0ad4d834480a8dcb0127fef06f47",
+      "paired_sha256": "c2397c0c71ca0ef44078d587c8c75fdc8eb0c62aab3338d026b541fea1413b0f"
+    },
+    {
+      "profile": "full",
+      "scenario": "tight",
+      "frame": "reference",
+      "job": "25d06aced17d4b2e884b1b454cf30407",
+      "previous": "68274c81f2fa4114b49a8cf5392baf94",
+      "previous_sha256": "6ce841d11aa4f56b65fa5d87c25268c5e282d817c3bb39b1ead3394f629301b3",
+      "receipt_sha256": "03545b1639449d8cdb18c38ffe8173ed38fb5b3b79e435777f7a85bbe5312257",
+      "status": "partial",
+      "warnings": [
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 0,
+      "scope_count": 556,
+      "grown": 556,
+      "ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "entities_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "inputs_sha256": "7157c0152262bb2347f0bca839b470aa148519df3b69d4b817617024e0f2d59c",
+      "state": null,
+      "predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "feature_angle",
+            "part_ids": [
+              20
+            ],
+            "seed_shell_ids": [
+              200000
+            ],
+            "feature_angle_degrees": 2.0
+          },
+          {
+            "kind": "box",
+            "minimum": [
+              8.5,
+              -3.1,
+              -5.1
+            ],
+            "maximum": [
+              8.8,
+              -2.8,
+              -4.7
+            ]
+          }
+        ]
+      },
+      "paired_job": "288e6fd43ab743ce9cdff4fa915df465",
+      "paired_sha256": "d3b377fb5489b338bc434d83a94ba312a374a91f19ca8af75c4e96c68697bcc2"
+    },
+    {
+      "profile": "full",
+      "scenario": "tight",
+      "frame": "deformed",
+      "job": "15205b8c34f14f1db9b7b34331feaef5",
+      "previous": "2ea10e9ed5124b88aad4455b9e9ad4db",
+      "previous_sha256": "5542a32a12a4902161b39fe81c7a78adb815c4c27cc64bc22dcfc2fba94d06f3",
+      "receipt_sha256": "247473ca69f43caf2c93cf90d83804ce11c93c3f3f32dc796a932a8e0280f4d5",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 1,
+      "scope_count": 556,
+      "grown": 24,
+      "ids_sha256": "153b32ca40094bdc7a6b8d2b5076d860f30f009bd8ac13c8a2e5bcf223e2194b",
+      "entities_sha256": "6237eec88a5fde23233685c3005af1d917679b3ac6b9df5998f0194d7144beb2",
+      "inputs_sha256": "7157c0152262bb2347f0bca839b470aa148519df3b69d4b817617024e0f2d59c",
+      "state": 102,
+      "predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "feature_angle",
+            "part_ids": [
+              20
+            ],
+            "seed_shell_ids": [
+              200000
+            ],
+            "feature_angle_degrees": 2.0
+          },
+          {
+            "kind": "box",
+            "minimum": [
+              8.5,
+              -3.1,
+              -5.1
+            ],
+            "maximum": [
+              8.8,
+              -2.8,
+              -4.7
+            ]
+          }
+        ]
+      },
+      "paired_job": "4c8f0721b2fc49a09db64a6f39299387",
+      "paired_sha256": "b34ab7e9b896cd2370ca90e1e5848eb6b47330a6991e5a4ffbfc19536504a904"
+    },
+    {
+      "profile": "full",
+      "scenario": "empty",
+      "frame": "keyword",
+      "job": "039af951624747fcaa1a60f884559ce3",
+      "previous": "b96cfcdea8be48e19da02677d0c4aa3f",
+      "previous_sha256": "96f0fc757ebb6baa8798f8a9e87aef7b2edf64ff864de653515f2ab2b76c3ec4",
+      "receipt_sha256": "4a799351bf53ca0fcf005c008dc0ab2cd31a1e7e8230c30572c20b86f62fd335",
+      "status": "partial",
+      "warnings": [
+        "Ownership/bounds omit unsupported element connectivity"
+      ],
+      "count": 1,
+      "scope_count": 556,
+      "grown": 556,
+      "ids_sha256": "153b32ca40094bdc7a6b8d2b5076d860f30f009bd8ac13c8a2e5bcf223e2194b",
+      "entities_sha256": "ab601839b29aa06d686478bb1de8290ccc49c0a3899431c3d5afbf5e97ab23db",
+      "inputs_sha256": "1fa8407e5a466cb1f75504cbb774fe712adc33f09d26ca77de28644670a74314",
+      "state": null,
+      "predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "feature_angle",
+            "part_ids": [
+              20
+            ],
+            "seed_shell_ids": [
+              200000
+            ],
+            "feature_angle_degrees": 2.0
+          },
+          {
+            "kind": "box",
+            "minimum": [
+              4.5,
+              -0.1,
+              -5.2
+            ],
+            "maximum": [
+              4.8,
+              0.1,
+              -5.0
+            ]
+          }
+        ]
+      },
+      "paired_job": "7d1ad03dabc343bf878bfd9d295891b6",
+      "paired_sha256": "6f5a1178607d576156295ca6d4d8c5d5e79ecbc8b67d1b71fdfbe3fe3b613759"
+    },
+    {
+      "profile": "full",
+      "scenario": "empty",
+      "frame": "reference",
+      "job": "0de7604bc2c4483fba5b2e2c75f8442e",
+      "previous": "a95c7074242e4de8b615592e8f2eee64",
+      "previous_sha256": "0c943971049b60bccb90505854eea44cb617e154bea8590595e2e17da0934fe3",
+      "receipt_sha256": "3ccd18aaaa80c1818ec7d179e06cdda7d2ea34a5d088841c8fd57b120c43dca0",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 1,
+      "scope_count": 556,
+      "grown": 556,
+      "ids_sha256": "153b32ca40094bdc7a6b8d2b5076d860f30f009bd8ac13c8a2e5bcf223e2194b",
+      "entities_sha256": "125588e6d31d823115474d8a30a835ba71cb223ff55210c04bbe5aa81f7f0349",
+      "inputs_sha256": "7157c0152262bb2347f0bca839b470aa148519df3b69d4b817617024e0f2d59c",
+      "state": null,
+      "predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "feature_angle",
+            "part_ids": [
+              20
+            ],
+            "seed_shell_ids": [
+              200000
+            ],
+            "feature_angle_degrees": 2.0
+          },
+          {
+            "kind": "box",
+            "minimum": [
+              4.5,
+              -0.1,
+              -5.2
+            ],
+            "maximum": [
+              4.8,
+              0.1,
+              -5.0
+            ]
+          }
+        ]
+      },
+      "paired_job": "2fec0d3187514f59a7a20bc4388bcc34",
+      "paired_sha256": "f7239b1f4d59378b5211ac23c047effc7023315e57f4dedc32c9a9420f2ab53f"
+    },
+    {
+      "profile": "full",
+      "scenario": "empty",
+      "frame": "deformed",
+      "job": "68d782dadc854e879579d72cf5703950",
+      "previous": "c771b0e10dcf4f0bb187ff0ead22540c",
+      "previous_sha256": "7aaea99578dfa6eaba0984f9464d815fc12ce9e16eaf6bd30d2583ec8f761e71",
+      "receipt_sha256": "769e3ca3027a775af31531c6528cc3df60b713a12da5808ae5d4a311f50307f1",
+      "status": "partial",
+      "warnings": [
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 0,
+      "scope_count": 556,
+      "grown": 24,
+      "ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "entities_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "inputs_sha256": "7157c0152262bb2347f0bca839b470aa148519df3b69d4b817617024e0f2d59c",
+      "state": 102,
+      "predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "feature_angle",
+            "part_ids": [
+              20
+            ],
+            "seed_shell_ids": [
+              200000
+            ],
+            "feature_angle_degrees": 2.0
+          },
+          {
+            "kind": "box",
+            "minimum": [
+              4.5,
+              -0.1,
+              -5.2
+            ],
+            "maximum": [
+              4.8,
+              0.1,
+              -5.0
+            ]
+          }
+        ]
+      },
+      "paired_job": "8f3fe1989c724b129c8a859af56f7105",
+      "paired_sha256": "41ea37024f49ed6bbf193a3a48f548e8bf797d9c7988f8429fb4d8600526f8d3"
+    },
+    {
+      "profile": "full",
+      "scenario": "tri",
+      "frame": "keyword",
+      "job": "ed7eea36fc634e58ab327d9c0d78a018",
+      "previous": "2f96cb5d6bfa423990e6609c0bceace5",
+      "previous_sha256": "264bb206fa59f9d4d3b8ef4b3b68291eec8fd01543e3ebc4e7e6bef66d291bdb",
+      "receipt_sha256": "10000418e6bd9e6de6660e15d39465112fade4e0742e950f29c12ea145f006a9",
+      "status": "partial",
+      "warnings": [
+        "Ownership/bounds omit unsupported element connectivity"
+      ],
+      "count": 46,
+      "scope_count": 46,
+      "grown": 46,
+      "ids_sha256": "55f8bfaae0bdc7b424caf31e42a30ad3739dfd755b92ab2581f9463704213f07",
+      "entities_sha256": "f521051fd4e8b28a956afaedccf58ce0de3e028a390eb70491316df7c40f5675",
+      "inputs_sha256": "1fa8407e5a466cb1f75504cbb774fe712adc33f09d26ca77de28644670a74314",
+      "state": null,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          120
+        ],
+        "seed_shell_ids": [
+          1200000
+        ],
+        "feature_angle_degrees": 0.5
+      },
+      "paired_job": "b118e2c28e4b4abf9b4900716f4a4501",
+      "paired_sha256": "81af7feac2a272a8fe7f54cdc7af6c78b79e23e65ebba059a5abb1642146b3d9"
+    },
+    {
+      "profile": "full",
+      "scenario": "tri",
+      "frame": "reference",
+      "job": "89d9ea1826374360b54801d27ca1bcfd",
+      "previous": "a7280ee498e14fe68aff7d14c9fa3199",
+      "previous_sha256": "658024e991542fbc57f81b570cbcd44b287825f3fb2169fe3c04e427ee36b6bc",
+      "receipt_sha256": "a7f4cd1104ba3d94ce1b5ee0fe80d0b98585801225f130f2543d750dc4ab232f",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 46,
+      "scope_count": 46,
+      "grown": 46,
+      "ids_sha256": "55f8bfaae0bdc7b424caf31e42a30ad3739dfd755b92ab2581f9463704213f07",
+      "entities_sha256": "4f7593df52440cf5e1bb7698f4a20c94dc28bce3d15cf9cd8a8be9de32918d50",
+      "inputs_sha256": "7157c0152262bb2347f0bca839b470aa148519df3b69d4b817617024e0f2d59c",
+      "state": null,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          120
+        ],
+        "seed_shell_ids": [
+          1200000
+        ],
+        "feature_angle_degrees": 0.5
+      },
+      "paired_job": "6d9eebcec3f64d04bfbe6979441996e4",
+      "paired_sha256": "e097ce92d894f89089786e1c4ec3c23cee45d645c1045d53d8f5e08fb4e73ba9"
+    },
+    {
+      "profile": "full",
+      "scenario": "tri",
+      "frame": "deformed",
+      "job": "4cc37783e1864495b10b639a624c60a2",
+      "previous": "5e9905caf3a548f1b5e3deb3f732598d",
+      "previous_sha256": "bd77b5a3088f212c9d9ade182b3e674a1334cdfede58528abb722e1922d83ffc",
+      "receipt_sha256": "f53299e5a305eabbd9fb7c532e87d276d574cdb36735165f7ee498b4557e918a",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 42,
+      "scope_count": 46,
+      "grown": 42,
+      "ids_sha256": "83f1382ed35d2673358f802f97cc512004dbd6c779047dd730b61a85f50ea103",
+      "entities_sha256": "38fd76f6def3832e2daf65da19802e5fb376541f6788b9988c20b7c099355be9",
+      "inputs_sha256": "7157c0152262bb2347f0bca839b470aa148519df3b69d4b817617024e0f2d59c",
+      "state": 102,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          120
+        ],
+        "seed_shell_ids": [
+          1200000
+        ],
+        "feature_angle_degrees": 0.5
+      },
+      "paired_job": "9d09a94071cc42ed8555fa017e9d6617",
+      "paired_sha256": "d82f2dac9f4b285c7cda5d59631ad4834ea1ed0f5ef257139e6201505bb76887"
+    },
+    {
+      "profile": "full",
+      "scenario": "air",
+      "frame": "keyword",
+      "job": "26084d1638184f069605421616325e6c",
+      "previous": "0d6acb115b8d43778219035a75f67025",
+      "previous_sha256": "71f78f32590727c00bce16136c9ec13786a1f2d708c0fdf46d060050c2805dea",
+      "receipt_sha256": "13c7ece276ccb31c04d6f9d28f07a7637d7c3d485f23c7cfad15f90978080029",
+      "status": "partial",
+      "warnings": [
+        "Ownership/bounds omit unsupported element connectivity"
+      ],
+      "count": 9,
+      "scope_count": 2565,
+      "grown": 9,
+      "ids_sha256": "21214a533c30e5786256a2b751a4b400bea8fa83610fff72cd9ce43d1e59a89c",
+      "entities_sha256": "fd27e05709a49a10e7408950bb50f6180b80af5f349bd09c6aa3c9af27a6668a",
+      "inputs_sha256": "f443a16f0cb81664b3be04fdc44709e9b2f2565dfbb53bfc58d6d4977a36503b",
+      "state": null,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          1
+        ],
+        "seed_shell_ids": [
+          2
+        ],
+        "feature_angle_degrees": 8.0
+      },
+      "paired_job": "d5f0e3ec0af740498f989c42c200c9f2",
+      "paired_sha256": "5e4e0473bc5ef19c2d44a60a7f08ff901e7736931eb2a65ae2a6d24a08ed9c47"
+    },
+    {
+      "profile": "full",
+      "scenario": "air",
+      "frame": "reference",
+      "job": "d2652a6b977c4f498fdc130563daa718",
+      "previous": "ffd5c23166c6414c80d01869b0a46894",
+      "previous_sha256": "28daf37d90e5d897e9c6f13fe485d9516c2ee1ef1a42f8c933a9c06db5053735",
+      "receipt_sha256": "231ad98da344bb624fcbb9eccc7e7c7898fe18150d9480202346d78464930e73",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 9,
+      "scope_count": 2565,
+      "grown": 9,
+      "ids_sha256": "21214a533c30e5786256a2b751a4b400bea8fa83610fff72cd9ce43d1e59a89c",
+      "entities_sha256": "4d2a5b33c547b454656bce2009c422f733c13b7c913e2eda1281341e179d635b",
+      "inputs_sha256": "591bb55bb6913da73ba63b037fbad6adce568d635028c2a833d2b14abd55b863",
+      "state": null,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          1
+        ],
+        "seed_shell_ids": [
+          2
+        ],
+        "feature_angle_degrees": 8.0
+      },
+      "paired_job": "863c40ffc3834fd1b89f06655a9bedd8",
+      "paired_sha256": "033e9e8ec2ff0a435cd2e64cf255822c7987c2f92d23cfc74bfcf72339c0bdf2"
+    },
+    {
+      "profile": "full",
+      "scenario": "air",
+      "frame": "deformed",
+      "job": "3a3aecc75f504d13a84f4b0935c1fad1",
+      "previous": "2d9def2eddfd4e0a8b9b5e2c3a23eb26",
+      "previous_sha256": "a18785da4b576957edd48570e5c63e7ffcaf7fe5da3c6a1f4446aad53fa1bd99",
+      "receipt_sha256": "cf69a405b8e2139d4e0d637a540041a423852e752e3d1999da4607e2d1fd6825",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 9,
+      "scope_count": 2565,
+      "grown": 9,
+      "ids_sha256": "21214a533c30e5786256a2b751a4b400bea8fa83610fff72cd9ce43d1e59a89c",
+      "entities_sha256": "35baa9c982598c496e817a3b2e137cdd50b70adfac06321dd11be4c3bc381851",
+      "inputs_sha256": "591bb55bb6913da73ba63b037fbad6adce568d635028c2a833d2b14abd55b863",
+      "state": 1,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          1
+        ],
+        "seed_shell_ids": [
+          2
+        ],
+        "feature_angle_degrees": 8.0
+      },
+      "paired_job": "daf93dfa8efd40f0afacf18c28afed7e",
+      "paired_sha256": "43b87e41355d094a4e2b8913014840b4478e09adb83d328b78b4b5106457221e"
+    },
+    {
+      "profile": "full",
+      "scenario": "hat",
+      "frame": "keyword",
+      "job": "6d2ec7d1f8854a849bdf9c71b31151e8",
+      "previous": "6d62dc35d48745ce9754fa3cca541362",
+      "previous_sha256": "91dcf96e28b592e0bdf4afce64086a81dfd20d15ed5f17e605eb973ffa8c7fbe",
+      "receipt_sha256": "f2ad7abb5a637ac994690efc80db0f6892490977c20c2edc9278ccc5e410b356",
+      "status": "partial",
+      "warnings": [
+        "Ownership/bounds omit unsupported element connectivity"
+      ],
+      "count": 700,
+      "scope_count": 3800,
+      "grown": 700,
+      "ids_sha256": "bea50f5cb515a33e7c5a73dcaf949dc9abafd841ecedbb6a81d6a9db899800c9",
+      "entities_sha256": "02668959eb4cfe9d0ad27e53520d70018d1fe1fb882ebf18d8d05d76e4b00b07",
+      "inputs_sha256": "79f13198b479950df211025507bced27143f256aea4f7a31ad0876daa6ba8b9e",
+      "state": null,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          1
+        ],
+        "seed_shell_ids": [
+          1000001
+        ],
+        "feature_angle_degrees": 0.05
+      },
+      "paired_job": "9605c245219243bd961238106c074f20",
+      "paired_sha256": "be020e54dfc87df219efd4de63f19e23b3632a7c9f3257b9600ac0fbec30888c"
+    },
+    {
+      "profile": "full",
+      "scenario": "hat",
+      "frame": "reference",
+      "job": "96fb06adfd424acd824c63bc83a279be",
+      "previous": "88bab335aede4c68bb850bc0814d4612",
+      "previous_sha256": "a99af9ddca10cb393472d78e2f900d9e41530672856f610dc050251792982c70",
+      "receipt_sha256": "6bcc1e9acfa8471d23f38881aec623bfba91e4b2cc5093b49614bfdd70e78646",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 700,
+      "scope_count": 3800,
+      "grown": 700,
+      "ids_sha256": "bea50f5cb515a33e7c5a73dcaf949dc9abafd841ecedbb6a81d6a9db899800c9",
+      "entities_sha256": "7da37cec0fd9206a6d117e2ff3f3f828db25d95070107b73b3c204c785e3e04a",
+      "inputs_sha256": "ac82c9e0c0ea335f5868b1829b1f338bb3dbbfd670348995a90c9aab548bccac",
+      "state": null,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          1
+        ],
+        "seed_shell_ids": [
+          1000001
+        ],
+        "feature_angle_degrees": 0.05
+      },
+      "paired_job": "8a0ff0c54e464726b3ab8a59254e5b47",
+      "paired_sha256": "a34f745d48610ee574b8101693e747ba06c18eb51ea2d31ad98d365cbd998eb8"
+    },
+    {
+      "profile": "full",
+      "scenario": "hat",
+      "frame": "deformed",
+      "job": "bf96e9aeae134368ba27560be18fc1d1",
+      "previous": "2a27989c320c4c72833b862f0c175abe",
+      "previous_sha256": "3a9edc2a6cdea00b7feb1be32384618106ed0b18ccae3f56d7a087c98f0294c9",
+      "receipt_sha256": "9a7fe2dd4652a0842b0992585db716bf45f159eaee74071f48309021b9bda78a",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 1,
+      "scope_count": 3800,
+      "grown": 1,
+      "ids_sha256": "1af379343f03ebec84a3cf74003aafc732a85169efc26a05bacf08455c3bc007",
+      "entities_sha256": "6b85d747292ec10bd57bdd7d1bd8d637b00c219d2377c53c6e2fb44c05b7f598",
+      "inputs_sha256": "ac82c9e0c0ea335f5868b1829b1f338bb3dbbfd670348995a90c9aab548bccac",
+      "state": 3,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          1
+        ],
+        "seed_shell_ids": [
+          1000001
+        ],
+        "feature_angle_degrees": 0.05
+      },
+      "paired_job": "6550028ca83c49b2bdccf33097e8a14c",
+      "paired_sha256": "d0b15c7510c4269c2cc55cbcb48bc7e52cc0ab40739a1745f23569383d014e9e"
+    },
+    {
+      "profile": "compact",
+      "scenario": "bolt",
+      "frame": "keyword",
+      "job": "7783e1728dc246d3821b270a8eb2374f",
+      "previous": "39d834bea61a4eb99c625b3ececfef7c",
+      "previous_sha256": "b2ea40acae96cee1ea579630194dcc1abeabdf3550189510b2fd69ae52141824",
+      "receipt_sha256": "2a0e268f25a09f4e819f772917e95cf0056b36bfab14850a1ecb47d1f1249ad3",
+      "status": "partial",
+      "warnings": [
+        "Ownership/bounds omit unsupported element connectivity"
+      ],
+      "count": 556,
+      "scope_count": 556,
+      "grown": 556,
+      "ids_sha256": "0d5124a96770cdd71bf06b6e9ada82acd32a7e5dc0e43f02fb16f2fda7f1d2de",
+      "entities_sha256": "88ff455299bc620c93c2d853312b79bb5b33503ee7722b1d5ec00c663ecd2ac6",
+      "inputs_sha256": "1fa8407e5a466cb1f75504cbb774fe712adc33f09d26ca77de28644670a74314",
+      "state": null,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          20
+        ],
+        "seed_shell_ids": [
+          200000
+        ],
+        "feature_angle_degrees": 2.0
+      },
+      "paired_job": "c8aa1d65543e41d8abafd4d01c242b4f",
+      "paired_sha256": "4a2780b63dde5e1e4d362a5dbafa9deb1f0dc9b1d22289667d3732452a89b6bc"
+    },
+    {
+      "profile": "compact",
+      "scenario": "bolt",
+      "frame": "reference",
+      "job": "a2a590fae61546a29c7145fc19de80b5",
+      "previous": "4d548caf5fc3425995d824bce347e07d",
+      "previous_sha256": "f2777df8f3c945ac8cc33f4edbdf566142b9c6c729b5c70de6a22c4ce4aafd28",
+      "receipt_sha256": "a0d344be89ddca0e0134ea025a2114099949f50e8fab8e7463b11bd3f6964c38",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 556,
+      "scope_count": 556,
+      "grown": 556,
+      "ids_sha256": "0d5124a96770cdd71bf06b6e9ada82acd32a7e5dc0e43f02fb16f2fda7f1d2de",
+      "entities_sha256": "49c0b550d6e66c00155fa83419d0423fec4b775a0d9b009e28ef56697f70f41f",
+      "inputs_sha256": "7157c0152262bb2347f0bca839b470aa148519df3b69d4b817617024e0f2d59c",
+      "state": null,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          20
+        ],
+        "seed_shell_ids": [
+          200000
+        ],
+        "feature_angle_degrees": 2.0
+      },
+      "paired_job": "b016609e9bc546cba05e587a607be00f",
+      "paired_sha256": "d53cf8df6240c6a78cef264f8101e4f54ccfc9b77cfdddeb58bbce691162d850"
+    },
+    {
+      "profile": "compact",
+      "scenario": "bolt",
+      "frame": "deformed",
+      "job": "dc7d1b124c5b40fab77ea813b8be97ae",
+      "previous": "186ca74283b442bf96a9404f9bf0c4d0",
+      "previous_sha256": "b2458fda26aa188b03aac6c7ee84b3a760a324428a75328adfaf7858aef7ec0d",
+      "receipt_sha256": "466123016662c2ca9ce54020c8fdf86efec0fdd06c270896e53d48365d8970f4",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 24,
+      "scope_count": 556,
+      "grown": 24,
+      "ids_sha256": "4234d5edde4de0f5a800dabd3b4a09d5e0ebab5fe754e246552692ce29559b9c",
+      "entities_sha256": "cf73a191f49bb67ba05ec4144b427cd5e549168b2ec3b3ec754bc4c3772ab435",
+      "inputs_sha256": "7157c0152262bb2347f0bca839b470aa148519df3b69d4b817617024e0f2d59c",
+      "state": 102,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          20
+        ],
+        "seed_shell_ids": [
+          200000
+        ],
+        "feature_angle_degrees": 2.0
+      },
+      "paired_job": "76b9363173de4bdca919564df4f3ef68",
+      "paired_sha256": "f3b92cfa0baa43aaa8a3e9c2894174d654410a21bde00ff434e0e79635255d0a"
+    },
+    {
+      "profile": "compact",
+      "scenario": "tight",
+      "frame": "keyword",
+      "job": "a37502dddfe6475b81aa17d4d6b64818",
+      "previous": "1492dac44c3244f49b6753db519824bb",
+      "previous_sha256": "337f9eccf70839a9d307116893c8393fea6d13fc28363d13218e91fc7d2c3929",
+      "receipt_sha256": "467fad3cb7ccd0d29e05207278998e8038c485596d8045be02e7ecc782f46fab",
+      "status": "partial",
+      "warnings": [
+        "Ownership/bounds omit unsupported element connectivity"
+      ],
+      "count": 0,
+      "scope_count": 556,
+      "grown": 556,
+      "ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "entities_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "inputs_sha256": "1fa8407e5a466cb1f75504cbb774fe712adc33f09d26ca77de28644670a74314",
+      "state": null,
+      "predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "feature_angle",
+            "part_ids": [
+              20
+            ],
+            "seed_shell_ids": [
+              200000
+            ],
+            "feature_angle_degrees": 2.0
+          },
+          {
+            "kind": "box",
+            "minimum": [
+              8.5,
+              -3.1,
+              -5.1
+            ],
+            "maximum": [
+              8.8,
+              -2.8,
+              -4.7
+            ]
+          }
+        ]
+      },
+      "paired_job": "08ff928528594349b64b8bd605b4516e",
+      "paired_sha256": "07336160dccd23ffffc6fd5b45aaa9c871a542627be68f7dba556bd14abf6c84"
+    },
+    {
+      "profile": "compact",
+      "scenario": "tight",
+      "frame": "reference",
+      "job": "56782e4491134526bd94f6831bd71f83",
+      "previous": "0a6e10ee15784b3d80cd427c8c8d328c",
+      "previous_sha256": "d686a1eaddf0058eb83eb8178efb320deddd76102782b8437f9cad5f6a281843",
+      "receipt_sha256": "5fb5581570b8a2fe080055f0cfea175dfa3b937e77995abf96d865101b355916",
+      "status": "partial",
+      "warnings": [
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 0,
+      "scope_count": 556,
+      "grown": 556,
+      "ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "entities_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "inputs_sha256": "7157c0152262bb2347f0bca839b470aa148519df3b69d4b817617024e0f2d59c",
+      "state": null,
+      "predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "feature_angle",
+            "part_ids": [
+              20
+            ],
+            "seed_shell_ids": [
+              200000
+            ],
+            "feature_angle_degrees": 2.0
+          },
+          {
+            "kind": "box",
+            "minimum": [
+              8.5,
+              -3.1,
+              -5.1
+            ],
+            "maximum": [
+              8.8,
+              -2.8,
+              -4.7
+            ]
+          }
+        ]
+      },
+      "paired_job": "deb3f83382d0410cbaf0c0c41c1fa7c2",
+      "paired_sha256": "591747b30b1ee6828afb61fbfd9220d94737b84863141ed02606a97a5a8b6a10"
+    },
+    {
+      "profile": "compact",
+      "scenario": "tight",
+      "frame": "deformed",
+      "job": "440fd914344a4a24ba0e0513f23acd91",
+      "previous": "f61c70d483b6479b8bbbd093b6a82c22",
+      "previous_sha256": "58e9797bb7c1de15dca019f3b033be472dac80d2b9153783ebd0971103179078",
+      "receipt_sha256": "21c61fa45cdf52fd4ea3a43aa29711b238660023963a36fcb25718ebe5dc103a",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 1,
+      "scope_count": 556,
+      "grown": 24,
+      "ids_sha256": "153b32ca40094bdc7a6b8d2b5076d860f30f009bd8ac13c8a2e5bcf223e2194b",
+      "entities_sha256": "6237eec88a5fde23233685c3005af1d917679b3ac6b9df5998f0194d7144beb2",
+      "inputs_sha256": "7157c0152262bb2347f0bca839b470aa148519df3b69d4b817617024e0f2d59c",
+      "state": 102,
+      "predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "feature_angle",
+            "part_ids": [
+              20
+            ],
+            "seed_shell_ids": [
+              200000
+            ],
+            "feature_angle_degrees": 2.0
+          },
+          {
+            "kind": "box",
+            "minimum": [
+              8.5,
+              -3.1,
+              -5.1
+            ],
+            "maximum": [
+              8.8,
+              -2.8,
+              -4.7
+            ]
+          }
+        ]
+      },
+      "paired_job": "f66393db47724d6aa029e8004a3854ce",
+      "paired_sha256": "9d0c39e0e76b95e3c4493e8c3b2f321cca82c9725b96615588688f8e970ca0d6"
+    },
+    {
+      "profile": "compact",
+      "scenario": "empty",
+      "frame": "keyword",
+      "job": "199e4194997d4519b12b2f3620a805fc",
+      "previous": "377a4779b2ff41c28ff382dcce266138",
+      "previous_sha256": "4692b74fa2186dbaac00c9f297f252d9c4c9062fab147901c02bbbce203a6fe4",
+      "receipt_sha256": "9f2a72e0045d138e824b404a1f642460ed684361a02e1f8cff67f1decf9675fe",
+      "status": "partial",
+      "warnings": [
+        "Ownership/bounds omit unsupported element connectivity"
+      ],
+      "count": 1,
+      "scope_count": 556,
+      "grown": 556,
+      "ids_sha256": "153b32ca40094bdc7a6b8d2b5076d860f30f009bd8ac13c8a2e5bcf223e2194b",
+      "entities_sha256": "ab601839b29aa06d686478bb1de8290ccc49c0a3899431c3d5afbf5e97ab23db",
+      "inputs_sha256": "1fa8407e5a466cb1f75504cbb774fe712adc33f09d26ca77de28644670a74314",
+      "state": null,
+      "predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "feature_angle",
+            "part_ids": [
+              20
+            ],
+            "seed_shell_ids": [
+              200000
+            ],
+            "feature_angle_degrees": 2.0
+          },
+          {
+            "kind": "box",
+            "minimum": [
+              4.5,
+              -0.1,
+              -5.2
+            ],
+            "maximum": [
+              4.8,
+              0.1,
+              -5.0
+            ]
+          }
+        ]
+      },
+      "paired_job": "bcc6500c0b9b4188866fce77b02ffc2e",
+      "paired_sha256": "da4033f81bc3d9dad4aef76d68627b39b062dcd6bc01db7f41bb1599806bebe8"
+    },
+    {
+      "profile": "compact",
+      "scenario": "empty",
+      "frame": "reference",
+      "job": "4c988bf4327448e3866b8501058b2c62",
+      "previous": "523eb436b2c04216a91864bada680b15",
+      "previous_sha256": "318e34839148c583e9e6b6f31a01378faa216d0a66e16dc5f78583c10221cad6",
+      "receipt_sha256": "c7b113debdda7870c1cd6f4ca5df95ed1536862ba1daf2c83b58fc049dcb6319",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 1,
+      "scope_count": 556,
+      "grown": 556,
+      "ids_sha256": "153b32ca40094bdc7a6b8d2b5076d860f30f009bd8ac13c8a2e5bcf223e2194b",
+      "entities_sha256": "125588e6d31d823115474d8a30a835ba71cb223ff55210c04bbe5aa81f7f0349",
+      "inputs_sha256": "7157c0152262bb2347f0bca839b470aa148519df3b69d4b817617024e0f2d59c",
+      "state": null,
+      "predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "feature_angle",
+            "part_ids": [
+              20
+            ],
+            "seed_shell_ids": [
+              200000
+            ],
+            "feature_angle_degrees": 2.0
+          },
+          {
+            "kind": "box",
+            "minimum": [
+              4.5,
+              -0.1,
+              -5.2
+            ],
+            "maximum": [
+              4.8,
+              0.1,
+              -5.0
+            ]
+          }
+        ]
+      },
+      "paired_job": "1153801a3bad4581b6daf1cf1ec4e516",
+      "paired_sha256": "909063ae6c5df354fba63588e1b5c89e43ef2d3f42935cfa8b00148604ed27a0"
+    },
+    {
+      "profile": "compact",
+      "scenario": "empty",
+      "frame": "deformed",
+      "job": "1b00f8a9f5294d63b65b068993401a19",
+      "previous": "6f587c71c7434e6faf0449698470ff61",
+      "previous_sha256": "83b76c40c1e40ae4335ff84353a51e0e244ef1166c133c07495611b8917cfa48",
+      "receipt_sha256": "e995e9690ce9222eb7116504c1b346ec1ce7bdaa615ad3e0393f5116ce371589",
+      "status": "partial",
+      "warnings": [
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 0,
+      "scope_count": 556,
+      "grown": 24,
+      "ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "entities_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "inputs_sha256": "7157c0152262bb2347f0bca839b470aa148519df3b69d4b817617024e0f2d59c",
+      "state": 102,
+      "predicate": {
+        "kind": "boolean",
+        "operator": "intersection",
+        "operands": [
+          {
+            "kind": "feature_angle",
+            "part_ids": [
+              20
+            ],
+            "seed_shell_ids": [
+              200000
+            ],
+            "feature_angle_degrees": 2.0
+          },
+          {
+            "kind": "box",
+            "minimum": [
+              4.5,
+              -0.1,
+              -5.2
+            ],
+            "maximum": [
+              4.8,
+              0.1,
+              -5.0
+            ]
+          }
+        ]
+      },
+      "paired_job": "73320b67ab7249629d69fb158d19e6bb",
+      "paired_sha256": "b5e6cabab6031ba2b53fe00f11d9f9b3e44692bfdea966cf69d9bf73f19946e6"
+    },
+    {
+      "profile": "compact",
+      "scenario": "tri",
+      "frame": "keyword",
+      "job": "e3ee0f3d5e64485aa7ab9a014744301a",
+      "previous": "92298553a007494ca811a260ef9f131a",
+      "previous_sha256": "a6ba09cf468601ed36f2b29f42466435d61000a84430c6866b6b682661547c99",
+      "receipt_sha256": "2cacebbafb613feb287beb7c4089ab3873759181a4fa3ca594075af8462b6057",
+      "status": "partial",
+      "warnings": [
+        "Ownership/bounds omit unsupported element connectivity"
+      ],
+      "count": 46,
+      "scope_count": 46,
+      "grown": 46,
+      "ids_sha256": "55f8bfaae0bdc7b424caf31e42a30ad3739dfd755b92ab2581f9463704213f07",
+      "entities_sha256": "f521051fd4e8b28a956afaedccf58ce0de3e028a390eb70491316df7c40f5675",
+      "inputs_sha256": "1fa8407e5a466cb1f75504cbb774fe712adc33f09d26ca77de28644670a74314",
+      "state": null,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          120
+        ],
+        "seed_shell_ids": [
+          1200000
+        ],
+        "feature_angle_degrees": 0.5
+      },
+      "paired_job": "7e0e5392f57744128b0281a8d9321bda",
+      "paired_sha256": "10484aebf345bc8c4d1a5657c7ea7b06449952a5d43ef3c2326bb04c38707518"
+    },
+    {
+      "profile": "compact",
+      "scenario": "tri",
+      "frame": "reference",
+      "job": "4ce2a8e4c3b0409db29ea334f25f8326",
+      "previous": "e7e4081bec1a4f6b83f5ef0f553d212f",
+      "previous_sha256": "7dbf0836f7dd781e4e3afaff6dc1113f721b92d61a36d7c616d0fc8b387b8000",
+      "receipt_sha256": "3580a2ce351810401157dc80f75fa170c0910f9f9a365e88fdc993a74ec868c1",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 46,
+      "scope_count": 46,
+      "grown": 46,
+      "ids_sha256": "55f8bfaae0bdc7b424caf31e42a30ad3739dfd755b92ab2581f9463704213f07",
+      "entities_sha256": "4f7593df52440cf5e1bb7698f4a20c94dc28bce3d15cf9cd8a8be9de32918d50",
+      "inputs_sha256": "7157c0152262bb2347f0bca839b470aa148519df3b69d4b817617024e0f2d59c",
+      "state": null,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          120
+        ],
+        "seed_shell_ids": [
+          1200000
+        ],
+        "feature_angle_degrees": 0.5
+      },
+      "paired_job": "1529374ab4b44249bb7ecba4fa073411",
+      "paired_sha256": "e2d93a9bd39a7129fc5568edacc4a9f5d34b472f0ac06417130febaeddbcf514"
+    },
+    {
+      "profile": "compact",
+      "scenario": "tri",
+      "frame": "deformed",
+      "job": "bd4c01612d2440ee8f102c73f69d7d47",
+      "previous": "998d5b6c58314a65880c5526ed0ada18",
+      "previous_sha256": "33cebd9fae10b592ba92bb9b5c78c67c8bead4b7f2d283254c5d09a83b9fbafc",
+      "receipt_sha256": "fd36cb484098e43ebd4285159c07bf98b155ec24467daef05d3e0e95c8c65661",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 42,
+      "scope_count": 46,
+      "grown": 42,
+      "ids_sha256": "83f1382ed35d2673358f802f97cc512004dbd6c779047dd730b61a85f50ea103",
+      "entities_sha256": "38fd76f6def3832e2daf65da19802e5fb376541f6788b9988c20b7c099355be9",
+      "inputs_sha256": "7157c0152262bb2347f0bca839b470aa148519df3b69d4b817617024e0f2d59c",
+      "state": 102,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          120
+        ],
+        "seed_shell_ids": [
+          1200000
+        ],
+        "feature_angle_degrees": 0.5
+      },
+      "paired_job": "6a3939968ac14fe09f7893979fbb64b3",
+      "paired_sha256": "ea971af53497a224ad11da38aaa479504ca51263fe0b201eb0ebdb544d447a26"
+    },
+    {
+      "profile": "compact",
+      "scenario": "air",
+      "frame": "keyword",
+      "job": "31e3d527e1754fb9baa14fc2890bf30e",
+      "previous": "f4cb153c23df4dfebea6388da1cc58c4",
+      "previous_sha256": "95fb4b68862fa9dfef7edb6e3b48fecad585e405911e28ef74575ba2b78595a3",
+      "receipt_sha256": "8e771d5eb6140d82a37f166bceca62453e5260d8e48e107927e1e3c8cbb6d58d",
+      "status": "partial",
+      "warnings": [
+        "Ownership/bounds omit unsupported element connectivity"
+      ],
+      "count": 9,
+      "scope_count": 2565,
+      "grown": 9,
+      "ids_sha256": "21214a533c30e5786256a2b751a4b400bea8fa83610fff72cd9ce43d1e59a89c",
+      "entities_sha256": "fd27e05709a49a10e7408950bb50f6180b80af5f349bd09c6aa3c9af27a6668a",
+      "inputs_sha256": "f443a16f0cb81664b3be04fdc44709e9b2f2565dfbb53bfc58d6d4977a36503b",
+      "state": null,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          1
+        ],
+        "seed_shell_ids": [
+          2
+        ],
+        "feature_angle_degrees": 8.0
+      },
+      "paired_job": "7f519983555b4c528edeb39aef88c624",
+      "paired_sha256": "2d47965f1f08a3ad35f24f3aec8303bdffe3cd08c9d529c1852ae753df022b3d"
+    },
+    {
+      "profile": "compact",
+      "scenario": "air",
+      "frame": "reference",
+      "job": "13a275e31751423e832f833401b6b091",
+      "previous": "0f924b21ad11490cbd151115747323d3",
+      "previous_sha256": "ccc21f87ad49890a58e570be46d4ea3a98245d242ba9800f48099ac94edc71d5",
+      "receipt_sha256": "737ee30a6ca87dbef580a101116bda51610b015e65aa7fe4efe029d37859bf7a",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 9,
+      "scope_count": 2565,
+      "grown": 9,
+      "ids_sha256": "21214a533c30e5786256a2b751a4b400bea8fa83610fff72cd9ce43d1e59a89c",
+      "entities_sha256": "4d2a5b33c547b454656bce2009c422f733c13b7c913e2eda1281341e179d635b",
+      "inputs_sha256": "591bb55bb6913da73ba63b037fbad6adce568d635028c2a833d2b14abd55b863",
+      "state": null,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          1
+        ],
+        "seed_shell_ids": [
+          2
+        ],
+        "feature_angle_degrees": 8.0
+      },
+      "paired_job": "292f5e8738b04ef98899dd2b74c3f0a3",
+      "paired_sha256": "24d1ff9f8684a4c2a7f07ba4f5602934784367772c2ceba331b6a18a9092b584"
+    },
+    {
+      "profile": "compact",
+      "scenario": "air",
+      "frame": "deformed",
+      "job": "46cb9db889b947ee91ca6929c534f348",
+      "previous": "0c035fbf88c74c9eb9951285bf544718",
+      "previous_sha256": "a88eae5e8ba6d8aff1393a0eb6cbd2aa44a7730e360877fff5be9dbead77def7",
+      "receipt_sha256": "52ef0a0df8594ccb49dff8ba37a33f0279af959570b649d168922d36e6df6047",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 9,
+      "scope_count": 2565,
+      "grown": 9,
+      "ids_sha256": "21214a533c30e5786256a2b751a4b400bea8fa83610fff72cd9ce43d1e59a89c",
+      "entities_sha256": "35baa9c982598c496e817a3b2e137cdd50b70adfac06321dd11be4c3bc381851",
+      "inputs_sha256": "591bb55bb6913da73ba63b037fbad6adce568d635028c2a833d2b14abd55b863",
+      "state": 1,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          1
+        ],
+        "seed_shell_ids": [
+          2
+        ],
+        "feature_angle_degrees": 8.0
+      },
+      "paired_job": "5febc3dadae54810ae8395ff5a0b85c7",
+      "paired_sha256": "f5053d3433cc23cda47e7ffb641e1671ec627c8c2e7b173a8455b540ac96927b"
+    },
+    {
+      "profile": "compact",
+      "scenario": "hat",
+      "frame": "keyword",
+      "job": "8592933869c046d99701aaf87777bfa0",
+      "previous": "3221e6fd16ad4df38f8bb8037e4fb510",
+      "previous_sha256": "8d9fe8e64bc755293162e2ee521b2a3311609e1d786f67c63477dc6b574ef256",
+      "receipt_sha256": "2c81095c4ff6933813b53651d04e83db6e4b145aa7ceb91f3e7131becfbd189f",
+      "status": "partial",
+      "warnings": [
+        "Ownership/bounds omit unsupported element connectivity"
+      ],
+      "count": 700,
+      "scope_count": 3800,
+      "grown": 700,
+      "ids_sha256": "bea50f5cb515a33e7c5a73dcaf949dc9abafd841ecedbb6a81d6a9db899800c9",
+      "entities_sha256": "02668959eb4cfe9d0ad27e53520d70018d1fe1fb882ebf18d8d05d76e4b00b07",
+      "inputs_sha256": "79f13198b479950df211025507bced27143f256aea4f7a31ad0876daa6ba8b9e",
+      "state": null,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          1
+        ],
+        "seed_shell_ids": [
+          1000001
+        ],
+        "feature_angle_degrees": 0.05
+      },
+      "paired_job": "3cad459a62ac43b69ff501bfbcdfdee2",
+      "paired_sha256": "36922b4aa815e41525c14ee607a96c80a51f8ca2fb52fd880a9c724b88db0050"
+    },
+    {
+      "profile": "compact",
+      "scenario": "hat",
+      "frame": "reference",
+      "job": "2e9eaf9218584c6a8380330a816f606f",
+      "previous": "90556174029c47afacfd768147f17ff1",
+      "previous_sha256": "a7dd328a9055a6d1584ce27197c88d6b96d6f3b54f743bea6f60a62595729a86",
+      "receipt_sha256": "312c7d407e17404ef8dce9490d933f27706de32722a4a597329e2fd74aa709d5",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 700,
+      "scope_count": 3800,
+      "grown": 700,
+      "ids_sha256": "bea50f5cb515a33e7c5a73dcaf949dc9abafd841ecedbb6a81d6a9db899800c9",
+      "entities_sha256": "7da37cec0fd9206a6d117e2ff3f3f828db25d95070107b73b3c204c785e3e04a",
+      "inputs_sha256": "ac82c9e0c0ea335f5868b1829b1f338bb3dbbfd670348995a90c9aab548bccac",
+      "state": null,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          1
+        ],
+        "seed_shell_ids": [
+          1000001
+        ],
+        "feature_angle_degrees": 0.05
+      },
+      "paired_job": "b433e1436353498f8e1c72433667f10d",
+      "paired_sha256": "0b9664be5ca3230f1ff80811bb5742ad63f3b48bd4df959b9334082fb4f9dea9"
+    },
+    {
+      "profile": "compact",
+      "scenario": "hat",
+      "frame": "deformed",
+      "job": "a36e1690c3b746839d0ac7f561eec49a",
+      "previous": "66a91c343605408dabec2e8f099d4d35",
+      "previous_sha256": "04773b4d255cfc7ee9233329a9966bfbdd14ac60e2e2958e1b4da53369bc2f4b",
+      "receipt_sha256": "ed723693a6710611b3b1824021cfd23e6db18b99fe9649c59fa6766a47f25c02",
+      "status": "partial",
+      "warnings": [
+        "Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used",
+        "d3plot does not identify keyword material/section user IDs; no neighboring model was loaded"
+      ],
+      "count": 1,
+      "scope_count": 3800,
+      "grown": 1,
+      "ids_sha256": "1af379343f03ebec84a3cf74003aafc732a85169efc26a05bacf08455c3bc007",
+      "entities_sha256": "6b85d747292ec10bd57bdd7d1bd8d637b00c219d2377c53c6e2fb44c05b7f598",
+      "inputs_sha256": "ac82c9e0c0ea335f5868b1829b1f338bb3dbbfd670348995a90c9aab548bccac",
+      "state": 3,
+      "predicate": {
+        "kind": "feature_angle",
+        "part_ids": [
+          1
+        ],
+        "seed_shell_ids": [
+          1000001
+        ],
+        "feature_angle_degrees": 0.05
+      },
+      "paired_job": "2407b0d904c34072adc8cde860f8a664",
+      "paired_sha256": "ef317df68413b5ae73ec9fa61dec46b1ed3dd9b7d048863af155536f81244ffa"
+    }
+  ]
+}

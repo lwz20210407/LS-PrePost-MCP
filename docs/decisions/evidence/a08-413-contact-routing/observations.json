@@ -1,0 +1,2992 @@
+{
+  "schema_version": 4,
+  "task": "A08",
+  "version": "4.13.0.1",
+  "config_sha256": "db709004b962a894eb265aa9a4385968a3ec727685747e95c9ae90f52021be7d",
+  "review_source": "9d77ff8f0070e80a7162c399969cc46dbb07ad93",
+  "review_tree": "b039eef489d9815e59a6841618defa14799c9f98",
+  "raw_files": 3360,
+  "inventory_sha256": "4c93009d9cf79813a3e305251f8439f9f8ba8fcc0575f67c49624a80e529f7a2",
+  "auditor": "9067ffee21e72c46cdfbaf7ade1298f8a70027e4c23e7aa1f9e1008bf5cf7149",
+  "runner": "0fc495e1c2bdc9049be03f6d24e7eef33777f20a2fb746cad7bc201d8d96587c",
+  "input_source_unchanged": true,
+  "desktops": 2,
+  "archive_lf": "fe2ac748467f6e1a86ba8cf5944a796eff472b7c67130763f82ece48dd868cc5",
+  "sources": {
+    "k": {
+      "actual_git_head": "9d77ff8f0070e80a7162c399969cc46dbb07ad93",
+      "working_tree_dirty": false,
+      "source_snapshot_sha256": "f1c33484e536f3b282cd8ce597a5df192b0c26d804e8509b6f742794a20d9509",
+      "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_files": 1276,
+      "report_sha256": "a72a898e6897300a046bd4a2dfa8710b39051058f65b9b5fd5b608b58da5f5c2",
+      "context_sha256": "c6514a79126e958fd288fd5986de24c7f2e965a9bafb1d7c4e86f6c56ccff587",
+      "tests": 25,
+      "exit_status": 0
+    },
+    "m": {
+      "actual_git_head": "9d77ff8f0070e80a7162c399969cc46dbb07ad93",
+      "working_tree_dirty": false,
+      "source_snapshot_sha256": "f1c33484e536f3b282cd8ce597a5df192b0c26d804e8509b6f742794a20d9509",
+      "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_files": 1276,
+      "report_sha256": "99092cc0eeb8024cbd74e4ad133924abc2dd249c105f14067082be3e69f31f9b",
+      "context_sha256": "c6514a79126e958fd288fd5986de24c7f2e965a9bafb1d7c4e86f6c56ccff587",
+      "tests": 5,
+      "exit_status": 0
+    }
+  },
+  "executable_sha256": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+  "contact_families": [
+    "contact_check_eroding",
+    "contact_check_nodes",
+    "contact_check_part_sets",
+    "contact_check_parts",
+    "contact_check_segment_sets"
+  ],
+  "previous_archive_lf": "7f295d04597227df020570a7fd33fbc4a16b5a257233c5bb429a9c24967c9c1e",
+  "rejected_check": {
+    "log_sha256": "5cf4b060aa9950dd4a2df74c6b5a75e39de2673b9fbe1ec4617b84446bfa3e6a",
+    "runner": "36cc30d41dc82a1f0e459eb28a5fae3b228639fa14af6134768bde9af1839433",
+    "jobs": 0
+  },
+  "previous_failed_preflight": {
+    "counts": {
+      "k": 25,
+      "m": 5
+    },
+    "executions": 0,
+    "returncodes": [
+      4,
+      4
+    ],
+    "actual_git_head": null,
+    "working_tree_dirty": null,
+    "git_diff_sha256": null,
+    "snapshot": "82ac3fe02007a027ca8170915a4d91764c22061d2d87b148f4a9a1cc0cb42067",
+    "report_sha256": {
+      "k": "caae3c29a16d17429602d02543b73653dc5ca80ead8ea7351aa5e5e2c4537f2e",
+      "m": "5ab2c15a14778ea1dd99036ee675e11f8e20ccc696861a06a84f9b626228685e"
+    },
+    "runner": "8de3f94e598bd72413afa22ef60a13f8b593b733728d01c2b1a9d8cb6c9ed162",
+    "diagnostic_sha256": "c7fa38f958ed9bd25df4b7b8788980fababc5daafca43e6e83705f8413564d2d"
+  },
+  "active_lf": {
+    "src/ls_prepost_mcp/automation/recipes.py": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759",
+    "src/ls_prepost_mcp/compact_server.py": "8b1bf2051503d21e1d2c0a8511b3f20a5631a0386db83efab93f2fbe17df73ee",
+    "src/ls_prepost_mcp/config.py": "7d58190a6aff3175ca2e68614fc4ff8bc0b24b94cb2b8c144dbeba6d199bab56",
+    "src/ls_prepost_mcp/core/contracts.py": "2132feb271dc1b536fa3b1e645dc5e1172f6366359bd057b1fe28b74d36762ca",
+    "src/ls_prepost_mcp/core/native_log.py": "d3aff0d37f037efb7649f8928be61c72baf8d7326086cfaee7cae56c3f649bbf",
+    "src/ls_prepost_mcp/core/script_parameters.py": "3cb4a172552eb983c7fce26012d0a4840501ff97606346cde81e3a3758361639",
+    "src/ls_prepost_mcp/core/script_request.py": "34110d394ffdcb3cf007ccb8f934ce9f35044a95b2592b70a13f45cd26083502",
+    "src/ls_prepost_mcp/data/operations.json": "10b246ea2c4e42cc1594e60d8e6dc55039e552540a74ca4c40a8ff09b99de7ff",
+    "src/ls_prepost_mcp/engine/batch.py": "aa3f528a8559c258a80ce4029e9c9066779e973bf846a786c8c8293a648d75df",
+    "src/ls_prepost_mcp/engine/desktop.py": "639460ce2f3b69ef370556a79255f7b808b9e0a7e0fb53f76bd3a78268fb4375",
+    "src/ls_prepost_mcp/engine/environment.py": "f87140ba36302e52f6aff1f60f009a9f5f0a20f4e483c26e2af07773d0584611",
+    "src/ls_prepost_mcp/engine/jobs.py": "dde118008f398955789c34573ba97123d278d6e6937095c111dd123e52643725",
+    "src/ls_prepost_mcp/engine/processes.py": "5bf97cb28f5e52f69bb46d52f38aa8a7469eaa3ad244e925f76f44a69dee866a",
+    "src/ls_prepost_mcp/engine/windows_job.py": "265943dd2c706a9923bf434d7107a6f54f33aba4b44841489c26b779c5285cc0",
+    "src/ls_prepost_mcp/engine/workspace.py": "27f2fb9b9a6446fb3fcebd7e539c4b07463fbb9521ea981db30e384ac3e0a3fe",
+    "src/ls_prepost_mcp/jobs.py": "c1d442603221cf453911431fa92d84f6cbdac99338f92c7c06a559b8adb5cea2",
+    "src/ls_prepost_mcp/knowledge_index.py": "02f1d088ccf0d998d87b9ae826529e1992b9c327d20e81976f0d0598ef26ed10",
+    "src/ls_prepost_mcp/native/_version_resource.py": "37dd457b2750e5c83ac9f70b566c7aba4ae9129fde17eb8e5bd20b18a6597eb5",
+    "src/ls_prepost_mcp/native/commands.py": "661a0ef40a43e99077b89c985f3f3b7e95f68c8381236383e188674129535943",
+    "src/ls_prepost_mcp/native/recipes/box_mesh/recipe.yaml": "cc0a7739456ac074c8ce5fcefe6668859a9c2a651b7afaa5c9db2cd7ee68af9c",
+    "src/ls_prepost_mcp/native/recipes/box_mesh/template.cfile": "afc24d0289d4c959c8768341943d204755d47a02f4d127a1728505640624debf",
+    "src/ls_prepost_mcp/native/recipes/gauge_strain/recipe.yaml": "b0a56590c8c1826dc77fc9333b75783bce72731675e587b7d22c94afb7ee164e",
+    "src/ls_prepost_mcp/native/recipes/gauge_strain/template.scl": "a10d1c718536d4c408a4f46b5dda8f4c3779a2af66af8889ca630e7dd097d5cb",
+    "src/ls_prepost_mcp/native/recipes/joint_angle_change/recipe.yaml": "26a9604fd573a463339069f88b672bf4cd218d62c14f948855e57174b4ba503a",
+    "src/ls_prepost_mcp/native/recipes/joint_angle_change/template.scl": "c3b2b574e0867600e83bd4892755b744d9593c70b42e3475916f6df9e48915e4",
+    "src/ls_prepost_mcp/native/recipes/mesh_bounds/recipe.yaml": "2e6085bf4dfacd0c3dcca47048bbf23b9267d5807aa343ce626fa770c71b08de",
+    "src/ls_prepost_mcp/native/recipes/mesh_bounds/template.scl": "175ba42c43f4e4f4308c35ccff53d52cc6eaf363f94905a898123de3cd437216",
+    "src/ls_prepost_mcp/native/recipes/model_inventory/recipe.yaml": "ddcd87ff1b8a25628e6c2c003a7fdcf7501e2210824dce4a1404b26dbbbea2a6",
+    "src/ls_prepost_mcp/native/recipes/model_inventory/template.py": "da931afc62f3a6129710ba4fe036ed8cc312baf5eaaca4cd977a21ec37ec5f2b",
+    "src/ls_prepost_mcp/native/recipes/node_angle/recipe.yaml": "b10d83cf1e05fa1ad2fa9507f68f8e580714135d1062cfc5487ba1706cf08cd0",
+    "src/ls_prepost_mcp/native/recipes/node_angle/template.scl": "8f2eeb1cc4751bc6fc27f5934307539ff8fd4cfd83807260504f32b83b2139fe",
+    "src/ls_prepost_mcp/native/recipes/node_coordinates/recipe.yaml": "3a62bef6ce3017e3172820b98faca1842b7f451e77d90a00fb6c95113a02b8e9",
+    "src/ls_prepost_mcp/native/recipes/node_coordinates/template.scl": "78e0e28f45810fc347b88196a102ceaa0e3870e26fd4f8fbbd51ded6b3d08131",
+    "src/ls_prepost_mcp/native/recipes/node_distance/recipe.yaml": "77dd56757dcff3225bae6acaf658f7e6bb7f3043b008f52f9e9a5269c8ee5ca1",
+    "src/ls_prepost_mcp/native/recipes/node_distance/template.scl": "102500d82bafa8d9653bdf0dfd595c41f6307b21df6d5122af17832208283aa1",
+    "src/ls_prepost_mcp/native/recipes/node_motion/recipe.yaml": "23c4737c048ec7ff12a721168b93bd31267781e8c3a1903b1d5ae0fb8333ad54",
+    "src/ls_prepost_mcp/native/recipes/node_motion/template.scl": "9276e547ceb4daf8ebcd0c64590a07b841137b13254507cb55f82a9f3b412cf3",
+    "src/ls_prepost_mcp/native/recipes/node_part_nearest/recipe.yaml": "24830a638f95846ca1903b0d2938b64788791513626f19bb6f0d38f828405df0",
+    "src/ls_prepost_mcp/native/recipes/node_part_nearest/template.scl": "639be22a5c1fc40911e05153376cb3c94d9ee69dcae1b3c45688b465960e5007",
+    "src/ls_prepost_mcp/native/recipes/node_set_overlap/recipe.yaml": "e7675587b55aa4c913f14153811761b82efafcf25acfa57d2f973d93683b4cbe",
+    "src/ls_prepost_mcp/native/recipes/node_set_overlap/template.scl": "7711c5490b9aabc78de4819895f0353590c492b8274d1b1e341b4b0d15d5cd9f",
+    "src/ls_prepost_mcp/native/recipes/node_set_stats/recipe.yaml": "7048715d5034ed75126bdd3cf5369b1c6f458efc464bf1be0c1ee5c59c92c5a3",
+    "src/ls_prepost_mcp/native/recipes/node_set_stats/template.scl": "422e2d6d13950972d24dc78dde0404c01a13f5f6a9bacc44447092b93cce3074",
+    "src/ls_prepost_mcp/native/recipes/node_speed_peak/recipe.yaml": "bee963d29a311ad2d52277f3ea33ec029877a0a0704917bf1a534b7ba25297ba",
+    "src/ls_prepost_mcp/native/recipes/node_speed_peak/template.scl": "2fd354a0621950b91d29f9308089330590fa7463fbe6699946922c844e6c5f77",
+    "src/ls_prepost_mcp/native/recipes/node_travel/recipe.yaml": "b375a890e5c7a4d81e6b0cbf9c6199c92e599d14453364ed690037da57ed3ac2",
+    "src/ls_prepost_mcp/native/recipes/node_travel/template.scl": "087124d20952552efa484400b40629f17950a6531cc279b7b5a29eace77610cc",
+    "src/ls_prepost_mcp/native/recipes/part_bounds/recipe.yaml": "c600caa73fa1ba84bb7ff989c1bed7ee47e407aa7767f70c1015940fa69b9ee0",
+    "src/ls_prepost_mcp/native/recipes/part_bounds/template.scl": "c3192706106c1487073d1aebfcf8b17009603b4df02e7aa5f67a02a4d2b6bf7f",
+    "src/ls_prepost_mcp/native/recipes/part_connectivity/recipe.yaml": "335b5cd1b6fe40bdaa6709e5fea38c5fde4b0b993d18bcfdfbe8c522eb5269f0",
+    "src/ls_prepost_mcp/native/recipes/part_connectivity/template.scl": "10efb4e6b7f6573006b81901d8fe620a5b94e592bdd635e59312297237550a63",
+    "src/ls_prepost_mcp/native/recipes/part_joint_nodes/recipe.yaml": "9306fb03271cbc7e6e9774f33d3d5bb0bfa11239c8f65d87f5e78692b3d0f660",
+    "src/ls_prepost_mcp/native/recipes/part_joint_nodes/template.scl": "1a762ddf6c79c63c8d990ff0161808a747ec16bdef0c33483265b647d3438ae7",
+    "src/ls_prepost_mcp/native/recipes/part_node_valence/recipe.yaml": "2124311c33fc721a4263bec0435ce993543119ffc4a13ac2131f4061fbbd8a2e",
+    "src/ls_prepost_mcp/native/recipes/part_node_valence/template.scl": "69431406124df2cd0af4f92b7a35486650895091627dd18083a03891bd5e583f",
+    "src/ls_prepost_mcp/native/recipes/part_set_summary/recipe.yaml": "1bb7e91e6a30f51baca393abf6c67d0f42e07ec89fd15c4626fe6ef1f9611934",
+    "src/ls_prepost_mcp/native/recipes/part_set_summary/template.scl": "6e9e32a75938439f58a9855d1f10ad38e5288ced6917eeef47d84e052f9fc404",
+    "src/ls_prepost_mcp/native/recipes/point_plane_distance/recipe.yaml": "22a771b6253710a9a9b10067b4427d99dcc86384bf67821a88e8a7421a1bcea3",
+    "src/ls_prepost_mcp/native/recipes/point_plane_distance/template.scl": "5b682d2d2a9c9ba692c7ff101e7a1f64a5a3cb6c545a1eb4e9f902a6323e3c38",
+    "src/ls_prepost_mcp/native/recipes/shell_corner_quality/recipe.yaml": "9af51a876d84d5048e796bd5b51a1f68798e4f5c9d2cd9a9be512b90ae033da1",
+    "src/ls_prepost_mcp/native/recipes/shell_corner_quality/template.scl": "d53c930b6a64d1cf48490c806c08818bace565c7aead9d3cc3b06bfd6c7361d4",
+    "src/ls_prepost_mcp/native/recipes/shell_edge_metrics/recipe.yaml": "a5f6c0136f8ff806273f6cd643ea049944ea1870a62eaf045f836861b1643a98",
+    "src/ls_prepost_mcp/native/recipes/shell_edge_metrics/template.scl": "f24aa015febfe72c28612ec6acbc9b17b5a1d201304ca622fe3e245ca7a4d054",
+    "src/ls_prepost_mcp/native/recipes/shell_edge_topology/recipe.yaml": "2945463b908dbb2cf4176e43f784dcef2e9fa8b485314e858f164fad62482346",
+    "src/ls_prepost_mcp/native/recipes/shell_edge_topology/template.scl": "207d0640cfa44d30b6abc6e30a1eea0904134028be2c2b40cb3c0222f7c2c632",
+    "src/ls_prepost_mcp/native/recipes/shell_face_duplicates/recipe.yaml": "0250f22d1f086cf0258190d65e9f06925da62e1821b8f085dfc855d6c222d394",
+    "src/ls_prepost_mcp/native/recipes/shell_face_duplicates/template.scl": "14022a93d7141858faa514397e96aeaccb4bd4c0093baa122bae088e448f5535",
+    "src/ls_prepost_mcp/native/recipes/shell_set_members/recipe.yaml": "14302e4834a0f7d183f77d876f8a24025cf9191aeb21b2d567f8071413ba41f8",
+    "src/ls_prepost_mcp/native/recipes/shell_set_members/template.scl": "ffc35cc34ad1d3ccd893d1056903141b7b3056e8ecc59f305425fc71675a7c15",
+    "src/ls_prepost_mcp/native/recipes/shell_warpage/recipe.yaml": "699b502faf783e21f5322f299b400c8d2bce0e0e395d976bff2e416642715eba",
+    "src/ls_prepost_mcp/native/recipes/shell_warpage/template.scl": "757229b27a69573c8caa032a713e5d16a5ce4b7d1c1d9c8e48fef9de5bdcae4c",
+    "src/ls_prepost_mcp/native/recipes/snapshot/recipe.yaml": "46ae2351bf29afa96409d468979b8e49ddb17ae72b8866606f802c4c2573cbe8",
+    "src/ls_prepost_mcp/native/recipes/snapshot/template.cfile": "456829ef94f20fb9645a609110253db053dbd8ebd9e2c58e9a841c95410f243c",
+    "src/ls_prepost_mcp/native/recipes/tetra_signed_volume/recipe.yaml": "59e7939af2fc629d88f4670cfa07741ead60eca3c521baf736bdd56f792f7027",
+    "src/ls_prepost_mcp/native/recipes/tetra_signed_volume/template.scl": "1b871ff83ebeab2575ee8ed1b6ce383931261d50cb2c4c8247bf163d4cd713a2",
+    "src/ls_prepost_mcp/native/recipes/translate_nodes/recipe.yaml": "ef9610312b566401cc322fa4f7d2192781c5b08206a0b90438edfec6b33ad7ee",
+    "src/ls_prepost_mcp/native/recipes/translate_nodes/template.cfile": "c2d073677a32f1629867f95177a3d8beb2e86b2035d60557ef420f614edf2d7b",
+    "src/ls_prepost_mcp/native/recipes/triangle_normal/recipe.yaml": "5cab222ece8ff5f7a462fa829693659526ace291effb593214392acf864c5558",
+    "src/ls_prepost_mcp/native/recipes/triangle_normal/template.scl": "850516f3b41f39d1fc93a7997c580f0c748af1a4c7c6dda8d910175a528e3316",
+    "src/ls_prepost_mcp/native/versions.py": "016078254d3910a788c51636f68e323019acffe8ea3140f4dbba358e18ff9284",
+    "src/ls_prepost_mcp/native_results.py": "9f13bca80de15c917f2ac99d4da11f6c6c06c5f979558307bc4c38709f707b0c",
+    "src/ls_prepost_mcp/operation_registry.py": "3d1941556aa6a3aad5a3a4ed4e8fdc88fe6be77a544093b7f79ab6a75ada11a5",
+    "src/ls_prepost_mcp/outcomes.py": "8fdba423805b0699b87db2244e17c38fcff2f9b257cecdd1bb9d5e3bae604344",
+    "src/ls_prepost_mcp/program_bundle.py": "33889a6cc91ad377654fd0f5a81577b9da17fe33eb861573c0fdd3afdd691aea",
+    "src/ls_prepost_mcp/programs.py": "9163ad75d8fb690b0eaa4a262f1458b3a5aab941e3f8bbaefc565f8667b39b0f",
+    "src/ls_prepost_mcp/runner.py": "879b3e89756c4064305aecdad4ffa1b17c0063d0b5693a01145c133c74d5cf0b",
+    "src/ls_prepost_mcp/script_tools.py": "295e22cf0bdc3f47d03e738f6b60d199a7576ba8da62926488dd98d208b7fabe",
+    "src/ls_prepost_mcp/server.py": "ad0e482e0e2e9224e55301e3dee10556be854abcba668d3ec058e228bd1c5a44",
+    "src/ls_prepost_mcp/service.py": "28666dc3e52db0a12b3bc72e27eabd1a0300614863149292aaf7160e4487bc6b",
+    "tests/conftest.py": "e1dc764887f02a55513d932e87b078d8481e938410e11342862e6aa0e00a1868",
+    "tests/test_geometry_recipes.py": "52861bb8ac310523ae51c24a5ec4f9f9e5fbb58c670b0a29cd229448e7ce6a88",
+    "tests/test_measure_recipes_native.py": "48f34493b244e84bd1dc406966d4374643e68f987c52867fe3a4f88ae6e2adb9",
+    "tests/test_motion_recipes.py": "8747f68ff77dbd5b6402ee2cf0ae46a2a609bbb979c8e52081a3453ec2381876",
+    "tests/test_part_set_recipes.py": "fea21de6c7c969f7f75aed71e417bf29f080f5c15aa3754bf4baaa58d2963747",
+    "tests/test_recipes_native.py": "8a248a759a999501461e955cd1cf0b4697ef1c26d4d7705d3885ee90dbdda24e",
+    "tests/test_script_command_native.py": "9840b0a5221ee14a8f4a15e384b1a0443dc1bee756f1c773b60a9f4a4fcec189",
+    "tests/test_shell_quality.py": "db5199ebd82aeb2e9b6bd87262b4fb0b0661df2448c9fe341435c6d26d90ee1f",
+    "tools/native_regression.py": "077c9b7e56daaa028312f1b02fc280c1e724ac5d93e8451a91eb0789716053f1"
+  },
+  "excluded": [],
+  "recipes": {
+    "box_mesh": {
+      "case": "tests/test_recipes_native.py::test_builtin_recipe[box_mesh]",
+      "group": "k",
+      "template_lf": "afc24d0289d4c959c8768341943d204755d47a02f4d127a1728505640624debf",
+      "template_original": "00a5d4cde827ba408c3234409acafdc25bd76f08fe46b4c50d6b14889557c9e7",
+      "definition_original": "a8739b7b70c27bdc41f790e4de556e1b4a5fe01c5e999b04421690d762d7a1b0",
+      "driver_original": "e0befa152fd4497fc1b5adeb0801d6e00f619427644dd4b21668315523e4dea8",
+      "driver_lf": "8a248a759a999501461e955cd1cf0b4697ef1c26d4d7705d3885ee90dbdda24e",
+      "definition_lf": "cc0a7739456ac074c8ce5fcefe6668859a9c2a651b7afaa5c9db2cd7ee68af9c",
+      "reopen": {
+        "job": "ec931275b9b64a2198e6f1da0b1ccf3f",
+        "started_at": "2026-12-27T20:26:22.958216+00:00",
+        "finished_at": "2026-12-27T20:26:26.100678+00:00",
+        "mode": "c",
+        "returncode": 0,
+        "engine_sha256": "c8c905940678902f1fb4af777c3d0dfd2130a5be444bc85c5e7999d164372fd3",
+        "job_sha256": "642d0d17e06233327b9f08ab8f8086444396ba3891cb723c2cec620f1ef3ccc8",
+        "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+        "input_sha256": "46fb8af47fdf001f49bd7bef63d0f464e6bcbc1bd384060f8133f91cacdec31d",
+        "counts": {
+          "nodes": 8,
+          "elements": 1,
+          "states": 1
+        }
+      },
+      "input_sha256": null,
+      "counts": {
+        "nodes": 8,
+        "elements": 1,
+        "states": 1
+      },
+      "csv_rows": {},
+      "runs": [
+        {
+          "job": "102c666d36bd48f495eca03889a08c2e",
+          "started_at": "2026-12-27T20:26:20.071865+00:00",
+          "finished_at": "2026-12-27T20:26:22.712117+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "e93aa21d6f438a7bf483714cafeb640f3f20d5aa32e2ebb260fed965734a2fe1",
+          "job_sha256": "36fe720455424968b2f7542765b837c1c79825b3dfd4deed7f74a9638c6ddcdc",
+          "commands_sha256": "8477783dc0c1cb09eff97f3558430b05a9c36593930a2772d90c31b76bb0f07c",
+          "status": "succeeded",
+          "parameters": {
+            "width": 2,
+            "height": 3,
+            "depth": 4
+          },
+          "program": "35c95491d95ff8f3b53ef73ccf5c1d17268ba1d64e16b78a125864d9699737a6",
+          "source": "35c95491d95ff8f3b53ef73ccf5c1d17268ba1d64e16b78a125864d9699737a6",
+          "recipe_sha256": "232ca645d8a3d0caade7a8cd1474e75e1fab816754f644b517885653aeb45c84",
+          "script_sha256": "413e7c5b649da52e470951da176b22fc9009600c29381c3f460afc9a73db465e",
+          "artifacts": {
+            "box.k": "46fb8af47fdf001f49bd7bef63d0f464e6bcbc1bd384060f8133f91cacdec31d"
+          }
+        }
+      ]
+    },
+    "gauge_strain": {
+      "case": "tests/test_motion_recipes.py::test_motion_native[gauge_strain]",
+      "group": "m",
+      "template_lf": "a10d1c718536d4c408a4f46b5dda8f4c3779a2af66af8889ca630e7dd097d5cb",
+      "template_original": "5557a52eb035defb8f0d99da2433cae5f206d3b51a70a2d22802f9c5c5bd9eff",
+      "definition_original": "61e62d0db811ff3a69bd1c1de630cb74379352521d24cc0cad79cd0be0d20336",
+      "driver_original": "560dcb1faaf841ff38541fe95eafbc3acdf82cc4ef2a57c2cdd07b09692ca4bb",
+      "driver_lf": "8747f68ff77dbd5b6402ee2cf0ae46a2a609bbb979c8e52081a3453ec2381876",
+      "definition_lf": "b0a56590c8c1826dc77fc9333b75783bce72731675e587b7d22c94afb7ee164e",
+      "input_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "counts": {
+        "nodes": 106,
+        "elements": 32,
+        "states": 22
+      },
+      "csv_rows": {
+        "gauge_strain.csv": 1
+      },
+      "runs": [
+        {
+          "job": "45a6079dde9a408f91402c6ce231729c",
+          "started_at": "2026-12-27T20:29:58.815033+00:00",
+          "finished_at": "2026-12-27T20:30:01.246680+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "489f05605dd18ea0fdd66c1d0a8f5bb64c7454c5737806e511015b397f659bda",
+          "job_sha256": "fda410e35c7946361aaf87e52188effe1da7972c5d679672ee0bbd019ce4e5bf",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "succeeded",
+          "parameters": {
+            "a_id": 1,
+            "b_id": 5,
+            "start_state": 3,
+            "end_state": 22
+          },
+          "program": "72cca8c6a1bd33f439a9d20b3d0d577b99e9135f29dcd06d31919ff093af3608",
+          "source": "72cca8c6a1bd33f439a9d20b3d0d577b99e9135f29dcd06d31919ff093af3608",
+          "recipe_sha256": "b43608cd4b1ce0963e3f485603b9ae0f9d356de72f51dfbb8b231c4ce07a7f5d",
+          "script_sha256": "2d70fe9f9708144e9ee3a01011546a00e096a2ade6426b40633bf2d6ca013b75",
+          "artifacts": {
+            "gauge_strain.csv": "79a3654b4de61fe3dd53bb33e64b11507a337eac7810742907d22235ae9cdedd"
+          }
+        },
+        {
+          "job": "7b6fe50112554be1821d4864c976a0ce",
+          "started_at": "2026-12-27T20:30:01.875100+00:00",
+          "finished_at": "2026-12-27T20:30:04.132652+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "c2a112b8e7894141fa8fb8c68d4a15509187c94c347793d067ac1e2fb9d4d340",
+          "job_sha256": "759732f49e304290c0b32fa6ffca5fbbbd44b8278d9e9c5487d7fd5c37ff2386",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "failed",
+          "parameters": {
+            "a_id": 1,
+            "b_id": 5,
+            "start_state": 3,
+            "end_state": 23
+          },
+          "program": "e1a7db332298bbd67c0685b24729d4150a91418c342575472bc3032d0fec38a7",
+          "source": "e1a7db332298bbd67c0685b24729d4150a91418c342575472bc3032d0fec38a7",
+          "recipe_sha256": "b975f21f4dd1d38f9ac928865a16f7f50948b23acb7d138015fef3bda92d2b9d",
+          "script_sha256": "61a3ea1f72f905fef86736b55424cc1fe8a8ac41a3b93587ecf4e3849e073ee1",
+          "reason": "Missing or empty artifact: gauge_strain.csv"
+        },
+        {
+          "job": "e4aaabf7e7a545b283b081ee16e10c3e",
+          "started_at": "2026-12-27T20:30:04.891005+00:00",
+          "finished_at": "2026-12-27T20:30:06.580558+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "be27743257eb81d8a6b5cbd3d1c69af87177f80c773b4ad0d691b045e69c1828",
+          "job_sha256": "7f44e4e60a44f9c877c28be31a5bc1cac1d6a2d6e277f56ac6d3387e3da4f319",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "succeeded",
+          "parameters": {
+            "a_id": 1,
+            "b_id": 5,
+            "start_state": 3,
+            "end_state": 22
+          },
+          "program": "72cca8c6a1bd33f439a9d20b3d0d577b99e9135f29dcd06d31919ff093af3608",
+          "source": "72cca8c6a1bd33f439a9d20b3d0d577b99e9135f29dcd06d31919ff093af3608",
+          "recipe_sha256": "2a3f3ed5cda8c46603819a5160d7e07a1b3d679a829dc3e009e22df87aa4322c",
+          "script_sha256": "4b273e551f04deff9ca413d96c258b585617f1721564e703ae9b42de3de7c175",
+          "artifacts": {
+            "gauge_strain.csv": "79a3654b4de61fe3dd53bb33e64b11507a337eac7810742907d22235ae9cdedd"
+          }
+        },
+        {
+          "job": "c125affc833541a293cdc0f96495c871",
+          "started_at": "2026-12-27T20:30:07.225335+00:00",
+          "finished_at": "2026-12-27T20:30:07.735959+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "e2a6f9573d3911e12ec119ec2833c77fe12adf0c5abc77e62190f16f4112a4a5",
+          "job_sha256": "e3f486076a607e6b2d9f83821f38911ab0bfd764c119ed5615d1e5710b3ab053",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "failed",
+          "parameters": {
+            "a_id": 1,
+            "b_id": 5,
+            "start_state": 3,
+            "end_state": 23
+          },
+          "program": "e1a7db332298bbd67c0685b24729d4150a91418c342575472bc3032d0fec38a7",
+          "source": "e1a7db332298bbd67c0685b24729d4150a91418c342575472bc3032d0fec38a7",
+          "recipe_sha256": "f89b3f67f71b04e3aa5ecf4855b3222af8989f671ec4959df8ab875cdeaf8682",
+          "script_sha256": "d2c650243f9603172bde9381a538faf037176bc3bf19cbf76324a460db40d4a8",
+          "reason": "Missing or empty artifact: gauge_strain.csv"
+        }
+      ]
+    },
+    "joint_angle_change": {
+      "case": "tests/test_motion_recipes.py::test_motion_native[joint_angle_change]",
+      "group": "m",
+      "template_lf": "c3b2b574e0867600e83bd4892755b744d9593c70b42e3475916f6df9e48915e4",
+      "template_original": "880e89337f929c850d4ad16d687d483f5dc15c6e2599a6e16b187de97cfb3753",
+      "definition_original": "14d7c804b4084bee77c245c9d4b48a3c2677783a87c307dc14dc9d1a4c900397",
+      "driver_original": "560dcb1faaf841ff38541fe95eafbc3acdf82cc4ef2a57c2cdd07b09692ca4bb",
+      "driver_lf": "8747f68ff77dbd5b6402ee2cf0ae46a2a609bbb979c8e52081a3453ec2381876",
+      "definition_lf": "26a9604fd573a463339069f88b672bf4cd218d62c14f948855e57174b4ba503a",
+      "input_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "counts": {
+        "nodes": 106,
+        "elements": 32,
+        "states": 22
+      },
+      "csv_rows": {
+        "joint_angle_change.csv": 1
+      },
+      "runs": [
+        {
+          "job": "fdb8041c42a54b6fa48bf269df44030c",
+          "started_at": "2026-12-27T20:30:08.695885+00:00",
+          "finished_at": "2026-12-27T20:30:11.063250+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "1f845b0679076fc60e530a5e4c1eb11dd0582a33fdc6a27126bcfd41770ce4b3",
+          "job_sha256": "35fdc8fdc417d6db336d308b52eb2ca233a51dd57da137be079805d72cc60d65",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "succeeded",
+          "parameters": {
+            "a_id": 1,
+            "b_id": 9,
+            "c_id": 5,
+            "start_state": 3,
+            "end_state": 22
+          },
+          "program": "8c144d1245f149868dac19eba84dbbb8e11da488550aa3bbdd0cc056590fcb35",
+          "source": "8c144d1245f149868dac19eba84dbbb8e11da488550aa3bbdd0cc056590fcb35",
+          "recipe_sha256": "a986dd3a133b03509b958a0ba85f2713f926436bdea89bafeaf841d52ba294e2",
+          "script_sha256": "b5614449228d8326c9703a1ee15d9ecccf467dd1a82fb72b61c4ce5920e2a00d",
+          "artifacts": {
+            "joint_angle_change.csv": "cf9ab899656af337a8d66d3cbc81b1c053731724d6554ebe570c3f84848c7860"
+          }
+        },
+        {
+          "job": "71d88e408b3748d4a819dae5815590fa",
+          "started_at": "2026-12-27T20:30:11.850637+00:00",
+          "finished_at": "2026-12-27T20:30:14.272545+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "3156e2ad421e69ccc42371948e49dccb12db7f212f6bba21eb50779aeb5362f9",
+          "job_sha256": "f0bac2622519ded575f303aa46195435dd9ae125c8b7ead5a3b888a62748df90",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "failed",
+          "parameters": {
+            "a_id": 1,
+            "b_id": 9,
+            "c_id": 5,
+            "start_state": 3,
+            "end_state": 23
+          },
+          "program": "1b3df3cebfed90e7f4738df27068d24a1e48cc9f3843a429b3c819f75f764be7",
+          "source": "1b3df3cebfed90e7f4738df27068d24a1e48cc9f3843a429b3c819f75f764be7",
+          "recipe_sha256": "a207f7887c423d7df4dd32c87bc5ca13e2c76e3c1fef7712502de0f0ccf5468e",
+          "script_sha256": "fd9ab737c77edd821ab411f2ada37055cd91a0bc45694076f135bf853e99e314",
+          "reason": "Missing or empty artifact: joint_angle_change.csv"
+        },
+        {
+          "job": "d23369f79c8840928750e248975953c5",
+          "started_at": "2026-12-27T20:30:14.809410+00:00",
+          "finished_at": "2026-12-27T20:30:15.324380+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "d2180a879af195d227c7f5062db97f1bda1845c87fb976c282617ccc8fe6f23d",
+          "job_sha256": "42877d98b1d8e7c4a5fae7918cd11f3ee3e14b1bc9276b32d74999f74accc63e",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "succeeded",
+          "parameters": {
+            "a_id": 1,
+            "b_id": 9,
+            "c_id": 5,
+            "start_state": 3,
+            "end_state": 22
+          },
+          "program": "8c144d1245f149868dac19eba84dbbb8e11da488550aa3bbdd0cc056590fcb35",
+          "source": "8c144d1245f149868dac19eba84dbbb8e11da488550aa3bbdd0cc056590fcb35",
+          "recipe_sha256": "98367b62ab620df2f04a0d248b995fce4ed310c596cfa12b46c2cb58d19ccac3",
+          "script_sha256": "beb94215735ddbffbde5c7008614b2aecf4aeaaf71a771caf88984ee84b7f81f",
+          "artifacts": {
+            "joint_angle_change.csv": "cf9ab899656af337a8d66d3cbc81b1c053731724d6554ebe570c3f84848c7860"
+          }
+        },
+        {
+          "job": "25ada59108cf4a2bae0de86d3e64bf8a",
+          "started_at": "2026-12-27T20:30:15.864974+00:00",
+          "finished_at": "2026-12-27T20:30:16.392034+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "6c171ac3896855064e80c654efc743f1bd0f79d084705bfb5a8e391830a3d80a",
+          "job_sha256": "07bcc8796fac9d9e778223ed745a39e1bb9235005cdda85b984349c45c0f065e",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "failed",
+          "parameters": {
+            "a_id": 1,
+            "b_id": 9,
+            "c_id": 5,
+            "start_state": 3,
+            "end_state": 23
+          },
+          "program": "1b3df3cebfed90e7f4738df27068d24a1e48cc9f3843a429b3c819f75f764be7",
+          "source": "1b3df3cebfed90e7f4738df27068d24a1e48cc9f3843a429b3c819f75f764be7",
+          "recipe_sha256": "af4c658c3829a3ff9a036f0a18e20da1fdb04ab076bedd89002a12547358b70f",
+          "script_sha256": "789c03826b97e7eba9548a0546c0fe0a740cc4d765a2c5c16ce41aa103211ca3",
+          "reason": "Missing or empty artifact: joint_angle_change.csv"
+        }
+      ]
+    },
+    "mesh_bounds": {
+      "case": "tests/test_measure_recipes_native.py::test_measurement_recipe[mesh_bounds]",
+      "group": "k",
+      "template_lf": "175ba42c43f4e4f4308c35ccff53d52cc6eaf363f94905a898123de3cd437216",
+      "template_original": "6928bcfeed7ce138540083f6246d27dd495ff8c69dbc87467827584866523ff7",
+      "definition_original": "ecb2d2ba33b43d46d1160105e6da6b90e3f54d0b254a315b3b0cf5a000f01f78",
+      "driver_original": "bcbe4e318eb7d93f86b91b40145c492106e3918ff078b39631a87ab9a14b0e33",
+      "driver_lf": "48f34493b244e84bd1dc406966d4374643e68f987c52867fe3a4f88ae6e2adb9",
+      "definition_lf": "2e6085bf4dfacd0c3dcca47048bbf23b9267d5807aa343ce626fa770c71b08de",
+      "input_sha256": "542413822a475f62798013a1003ea33a824e31dd0f41c6c74be1ca7ab6b40059",
+      "counts": {
+        "nodes": 4,
+        "elements": 1,
+        "states": 1
+      },
+      "csv_rows": {
+        "bounds.csv": 1
+      },
+      "runs": [
+        {
+          "job": "0d84a100ef324ec59e230e688b3c5716",
+          "started_at": "2026-12-27T20:26:26.254059+00:00",
+          "finished_at": "2026-12-27T20:26:30.930185+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "31af08919558c55ede49710111a35fc03106770aea44ec52f8dcb25582bd16d8",
+          "job_sha256": "4772b23a8829c4c482678f92aded1b5c84a6db99a257cca7053eea24cfeb6142",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {},
+          "program": "175ba42c43f4e4f4308c35ccff53d52cc6eaf363f94905a898123de3cd437216",
+          "source": "175ba42c43f4e4f4308c35ccff53d52cc6eaf363f94905a898123de3cd437216",
+          "recipe_sha256": "ffb4ff06075dd13353bef01ccde32d2fb796590f17e07ef66b6f9d35dcce01c9",
+          "script_sha256": "2b6a3347a45187510c158261c0e654893c17cab279f43ff11e7403b878703d1c",
+          "artifacts": {
+            "bounds.csv": "84304c0bd0e4ba20d25433164be106e219a21236ac7ee2184ce761887992091d"
+          }
+        }
+      ],
+      "input_file": "examples/native/macro_pick/plate.k",
+      "input_lf_sha256": "9690115fb65cc070637c9b1153e501ff145a80f66b55ae0d792c9d9adb0d205e"
+    },
+    "model_inventory": {
+      "case": "tests/test_recipes_native.py::test_builtin_recipe[model_inventory]",
+      "group": "k",
+      "template_lf": "da931afc62f3a6129710ba4fe036ed8cc312baf5eaaca4cd977a21ec37ec5f2b",
+      "template_original": "540ae26c1ac6c574f9e14ac50bfe49c2f7afb28418a10b64f9a89502ab9cdbf7",
+      "definition_original": "a82903078862c6a2c4acd0b2b343676265b35cbe5fb56d5e89e2733cf7585d3c",
+      "driver_original": "e0befa152fd4497fc1b5adeb0801d6e00f619427644dd4b21668315523e4dea8",
+      "driver_lf": "8a248a759a999501461e955cd1cf0b4697ef1c26d4d7705d3885ee90dbdda24e",
+      "definition_lf": "ddcd87ff1b8a25628e6c2c003a7fdcf7501e2210824dce4a1404b26dbbbea2a6",
+      "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+      "counts": {
+        "nodes": 8,
+        "elements": 3,
+        "states": 1
+      },
+      "csv_rows": {},
+      "runs": [
+        {
+          "job": "925054112e4c4a27970b888ecbe7b7f2",
+          "started_at": "2026-12-27T20:26:31.179835+00:00",
+          "finished_at": "2026-12-27T20:26:34.610575+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "a037d3c1b95aec41fce944f7e418843c0d21435dd07c7a9984c8ed7c04bf07b6",
+          "job_sha256": "0d30738833cafe39a09d2f117999e39f699c3d24c1ba6ebb6db2f7497b979939",
+          "commands_sha256": "93d703d8aa3b44457863fe40b71ab0b0de98a23ecfbeb1149bea22e98a266edf",
+          "status": "succeeded",
+          "parameters": {},
+          "program": "1c631580dd8511c3e10cfa7c1b7c276e91a8f7ec156b39712ef28b9b6582cca6",
+          "source": "574ec5c4eb2e2d33be745c13036db3430f722b1f9bc6d96eed43dd3cba91b2f3",
+          "recipe_sha256": "ddd7cdb559a3bb1eb55ad64531b35d322c2f8f4702c4040ac6c7c29e9874dedb",
+          "script_sha256": "71d0d30801f1d894f5ef84d10e39da21808870b92175b114782c38fe13d7937a",
+          "artifacts": {
+            "inventory.json": "45761add4ad77c2f44792c6b14dc76501d3576bb9596fe498bfb7c3c0800f550"
+          }
+        }
+      ]
+    },
+    "node_angle": {
+      "case": "tests/test_geometry_recipes.py::test_geometry_native[node_angle]",
+      "group": "k",
+      "template_lf": "8f2eeb1cc4751bc6fc27f5934307539ff8fd4cfd83807260504f32b83b2139fe",
+      "template_original": "351eae656789f46f476739c8b0dd5edb544cbb93f6f44c0c9ff40a4bf5965cf3",
+      "definition_original": "26024018d05fac0b772dd25944817d5e662afa055e96bdb6dc35040b1c229bd3",
+      "driver_original": "2adf722d37819e0907255524c7d8fae24f9229910397d0483ff2df6843e22f7b",
+      "driver_lf": "52861bb8ac310523ae51c24a5ec4f9f9e5fbb58c670b0a29cd229448e7ce6a88",
+      "definition_lf": "b10d83cf1e05fa1ad2fa9507f68f8e580714135d1062cfc5487ba1706cf08cd0",
+      "input_sha256": "1100dd1adb2ee187d3665e551c3f2857d219af51f113d28b8244e1631875cc25",
+      "counts": {
+        "nodes": 7,
+        "elements": 5,
+        "states": 1
+      },
+      "csv_rows": {
+        "node_angle.csv": 1
+      },
+      "runs": [
+        {
+          "job": "be54fd47097c43c1b6bcb5d329dab5ee",
+          "started_at": "2026-12-27T20:26:34.766867+00:00",
+          "finished_at": "2026-12-27T20:26:37.796612+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "67a6afa80f1ee090daa2be18d93c84c2fa4936c997f2fe3560c05546857fb264",
+          "job_sha256": "a7595d93341ae8706cd673ead70eb8455d4c09731debdbc5cf8808b916faf665",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "a_id": 11,
+            "b_id": 23,
+            "c_id": 37
+          },
+          "program": "50d3268034fcb54dc777e6d39aeb5cc46adeda4e0291a114d878177a1eb33b71",
+          "source": "50d3268034fcb54dc777e6d39aeb5cc46adeda4e0291a114d878177a1eb33b71",
+          "recipe_sha256": "4350dcbce67e7e5e48bbe873ea3450bf13ae5c10a116c6cdd05002670a23a92b",
+          "script_sha256": "51ca8075e5d872c1fbaa9f617374d25919beef64f1ee2acd418c672e79a3d6c5",
+          "artifacts": {
+            "node_angle.csv": "7b2de503571f1d9c89d39a127617c592cbd9dbc29925f474fb6b752294d32d87"
+          }
+        },
+        {
+          "job": "4381e8c3cff3429aadce04d5c940b154",
+          "started_at": "2026-12-27T20:26:37.910680+00:00",
+          "finished_at": "2026-12-27T20:26:40.458658+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "8940bd706ae07a9693dbcc75d4312f67c131030058e7f3283569f846fc68b484",
+          "job_sha256": "51340778cb6c2cc9d3829922cd46f7446c9a2c8ae7def0ae9a3ea1fddb2e3b9a",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "a_id": 11,
+            "b_id": 79,
+            "c_id": 37
+          },
+          "program": "6db7d25d69bc70ce0757570840ef41224306df9b8c0674c21f8549dc8e08f7fe",
+          "source": "6db7d25d69bc70ce0757570840ef41224306df9b8c0674c21f8549dc8e08f7fe",
+          "recipe_sha256": "1d5276bf31a5e8a4724d54ccd3ae2022f8591b8e3f3f30e8d6560611f2aa08a3",
+          "script_sha256": "a5d7c8f07bb6902a48c205233344d7e3da723ed4c3258f1559ba8c42fb92bed0",
+          "reason": "Missing or empty artifact: node_angle.csv"
+        },
+        {
+          "job": "d54123d2028c451db33314f573fa46bd",
+          "started_at": "2026-12-27T20:26:40.625029+00:00",
+          "finished_at": "2026-12-27T20:26:41.252995+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "f53f679e4aef89ddb0ed1d67fcf8e47150c15ea556d0cb4474ef124fbd6b9007",
+          "job_sha256": "d85efad98972b5ad0a1da0877a3bcd738c7bd3ecd4368132ae8602b55c669f07",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "a_id": 11,
+            "b_id": 23,
+            "c_id": 37
+          },
+          "program": "50d3268034fcb54dc777e6d39aeb5cc46adeda4e0291a114d878177a1eb33b71",
+          "source": "50d3268034fcb54dc777e6d39aeb5cc46adeda4e0291a114d878177a1eb33b71",
+          "recipe_sha256": "dd45f4fff91b9c1222bf44614b4894c28508924de1c469128d44d955249f11eb",
+          "script_sha256": "b97c0381d66e2757f709c65107a791053f03edfb4870ceecbbd528499ecdd97f",
+          "artifacts": {
+            "node_angle.csv": "7b2de503571f1d9c89d39a127617c592cbd9dbc29925f474fb6b752294d32d87"
+          }
+        },
+        {
+          "job": "b5410840d6ef4f14b9a4eb2d2d3671f6",
+          "started_at": "2026-12-27T20:26:41.326095+00:00",
+          "finished_at": "2026-12-27T20:26:42.031133+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "7f8c5e62e0ff8e55da1dbf1f6426728755e9994a7e066f96e507d8afc020b5bb",
+          "job_sha256": "6d9d8aebfb2c23667377ccb08d47c9c9415a75384b102faa7338c39ed5569ab4",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "a_id": 11,
+            "b_id": 79,
+            "c_id": 37
+          },
+          "program": "6db7d25d69bc70ce0757570840ef41224306df9b8c0674c21f8549dc8e08f7fe",
+          "source": "6db7d25d69bc70ce0757570840ef41224306df9b8c0674c21f8549dc8e08f7fe",
+          "recipe_sha256": "f5ca47399c36f6bffa7bc6075674781211aef04bdb23311912b41cf46d843932",
+          "script_sha256": "23f3cb4957d67137fe383717b8568c85ca95d5a04bdf70bf9f5763cc7dc365e1",
+          "reason": "Missing or empty artifact: node_angle.csv"
+        }
+      ],
+      "input_file": "examples/native/geometry/points.k",
+      "input_lf_sha256": "93b8c3c72a2a04c6d720f6c700a5ad149d9b3eeb31c34b005773cb87913af958"
+    },
+    "node_coordinates": {
+      "case": "tests/test_recipes_native.py::test_builtin_recipe[node_coordinates]",
+      "group": "k",
+      "template_lf": "78e0e28f45810fc347b88196a102ceaa0e3870e26fd4f8fbbd51ded6b3d08131",
+      "template_original": "4ec0d1adc0cba135c01c21e13504aa8806cf46f9698b656d835554ae7d79e134",
+      "definition_original": "f3d9d584993130eda8587bab1b8e9ae6ae2a662e44dccbc73e64a66532903cf2",
+      "driver_original": "e0befa152fd4497fc1b5adeb0801d6e00f619427644dd4b21668315523e4dea8",
+      "driver_lf": "8a248a759a999501461e955cd1cf0b4697ef1c26d4d7705d3885ee90dbdda24e",
+      "definition_lf": "3a62bef6ce3017e3172820b98faca1842b7f451e77d90a00fb6c95113a02b8e9",
+      "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+      "counts": {
+        "nodes": 8,
+        "elements": 3,
+        "states": 1
+      },
+      "csv_rows": {
+        "nodes.csv": 8
+      },
+      "runs": [
+        {
+          "job": "33200dbbf7b247cb99dbe6b3802f0b9e",
+          "started_at": "2026-12-27T20:26:42.252282+00:00",
+          "finished_at": "2026-12-27T20:26:45.001307+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "83424bab4f47dccfbd81ea52834a3e3276a37e7339404db433b3770f6ad481fb",
+          "job_sha256": "28e8f2879f2230f142b1b070373360183eac234eef4d170abbabba67db92ae88",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {},
+          "program": "78e0e28f45810fc347b88196a102ceaa0e3870e26fd4f8fbbd51ded6b3d08131",
+          "source": "78e0e28f45810fc347b88196a102ceaa0e3870e26fd4f8fbbd51ded6b3d08131",
+          "recipe_sha256": "04372794cc828ef40af91aa9507d7487807b7c7253578d12c4d07d1bffb8ad64",
+          "script_sha256": "bc14d4e7176c518e69c249af7f5e3e2e1c50b0d8785d7131f21cfd819e2f8b8f",
+          "artifacts": {
+            "nodes.csv": "0b4ba6e8a63003d25503cc47fcef8d8e583886e682c88d1da2bf694c80816be5"
+          }
+        }
+      ]
+    },
+    "node_distance": {
+      "case": "tests/test_measure_recipes_native.py::test_measurement_recipe[node_distance]",
+      "group": "k",
+      "template_lf": "102500d82bafa8d9653bdf0dfd595c41f6307b21df6d5122af17832208283aa1",
+      "template_original": "8ccea57fc21a63548d7b7c8eb1ccf7b46fd5297708bed7f5783242cd9224ec49",
+      "definition_original": "424c9fa7968f49d3e1402a00122e50c280eaaefbd7e5434319d26f4fed9d3753",
+      "driver_original": "bcbe4e318eb7d93f86b91b40145c492106e3918ff078b39631a87ab9a14b0e33",
+      "driver_lf": "48f34493b244e84bd1dc406966d4374643e68f987c52867fe3a4f88ae6e2adb9",
+      "definition_lf": "77dd56757dcff3225bae6acaf658f7e6bb7f3043b008f52f9e9a5269c8ee5ca1",
+      "input_sha256": "542413822a475f62798013a1003ea33a824e31dd0f41c6c74be1ca7ab6b40059",
+      "counts": {
+        "nodes": 4,
+        "elements": 1,
+        "states": 1
+      },
+      "csv_rows": {
+        "distance.csv": 1
+      },
+      "runs": [
+        {
+          "job": "7590d44d4f1c470f8da0f9148e9d5506",
+          "started_at": "2026-12-27T20:26:45.075038+00:00",
+          "finished_at": "2026-12-27T20:26:48.574051+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "7d431abc189d23ae1ddfe2c0ac3562b03993731373ca62cf633f8db0656d29f7",
+          "job_sha256": "d983754356a6d0b3867517728b8efd9621e48e36f53eeb6356e9dc01a299e05b",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "start_id": 137,
+            "end_id": 11
+          },
+          "program": "b9bcca48d0b24ce86606bc8414c83af7a353a6ccc4fc6c977f3db94e432c5c1e",
+          "source": "b9bcca48d0b24ce86606bc8414c83af7a353a6ccc4fc6c977f3db94e432c5c1e",
+          "recipe_sha256": "58019d14d75b383f848936ce4b447ba9e337ae960d385400336a7d7ad4fe5790",
+          "script_sha256": "4984560890349a7d7c01695a4d4eb15a4c82c09b6f3748911edd76c3fbfa0d4b",
+          "artifacts": {
+            "distance.csv": "b8cbbb4ddd535f64560be66fdf717bd08cd8fa1025f6abac9a555c8c7e0f2f1c"
+          }
+        },
+        {
+          "job": "99429bdf89d2456da809a3b0654e1647",
+          "started_at": "2026-12-27T20:26:52.317579+00:00",
+          "finished_at": "2026-12-27T20:26:55.389360+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "ecd460715a143ed1b7acb4f4d94bf521983ca19b5b97d1034bb80f2074e407b1",
+          "job_sha256": "08278fbb2f16572ebb470282873cfb03dcb7a7a3f15dd182782d144f3bf3e91b",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "start_id": 137,
+            "end_id": 1234567
+          },
+          "program": "f412a4a2f043f01390029d80f66e9ece292f661ae4dd5fc2efd67637ec0169a4",
+          "source": "f412a4a2f043f01390029d80f66e9ece292f661ae4dd5fc2efd67637ec0169a4",
+          "recipe_sha256": "59122470064433ae26205758176e3396aa79e78f6fe7c06832131cf380ffe9b4",
+          "script_sha256": "42c1f25e5751bdae2d6428cec6f0df718eaa97937facd47736a819c442855776",
+          "reason": "Missing or empty artifact: distance.csv"
+        },
+        {
+          "job": "abeea1d346f744569427110c63dabc83",
+          "started_at": "2026-12-27T20:26:48.635002+00:00",
+          "finished_at": "2026-12-27T20:26:52.176967+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "8a775337a800704f42bd9808f7e90afaa01f2afd85d75d7f6de1b5bd178716be",
+          "job_sha256": "b5420ecc7da0cb681e1d9eb6646da9cb7f82857a457f6b9c00a1ec41e98c3ad9",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "start_id": 137,
+            "end_id": 137
+          },
+          "program": "5d461e168cf78a017e2de02602cad9378dedea3c77857b6e375a36e2c27cd523",
+          "source": "5d461e168cf78a017e2de02602cad9378dedea3c77857b6e375a36e2c27cd523",
+          "recipe_sha256": "462f06cadd92f9a641adc11450958c696a1d9df6340d1333fc1c32cfa7febb00",
+          "script_sha256": "5061f7d20c57a1cedaa82cd4829f4c17132e12b294ca50e136c3ae1f1c7cba48",
+          "reason": "Missing or empty artifact: distance.csv"
+        }
+      ],
+      "input_file": "examples/native/macro_pick/plate.k",
+      "input_lf_sha256": "9690115fb65cc070637c9b1153e501ff145a80f66b55ae0d792c9d9adb0d205e"
+    },
+    "node_motion": {
+      "case": "tests/test_motion_recipes.py::test_motion_native[node_motion]",
+      "group": "m",
+      "template_lf": "9276e547ceb4daf8ebcd0c64590a07b841137b13254507cb55f82a9f3b412cf3",
+      "template_original": "43adfd6d5cdf42380510bd08a2e9b048b91fccd4e84843a88ffbff6c12bd82bc",
+      "definition_original": "31cc237bc1ba5d5e615451682f31c80bf9bb9746373829613cc543de30e08b9a",
+      "driver_original": "560dcb1faaf841ff38541fe95eafbc3acdf82cc4ef2a57c2cdd07b09692ca4bb",
+      "driver_lf": "8747f68ff77dbd5b6402ee2cf0ae46a2a609bbb979c8e52081a3453ec2381876",
+      "definition_lf": "23c4737c048ec7ff12a721168b93bd31267781e8c3a1903b1d5ae0fb8333ad54",
+      "input_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "counts": {
+        "nodes": 106,
+        "elements": 32,
+        "states": 22
+      },
+      "csv_rows": {
+        "node_motion.csv": 1
+      },
+      "runs": [
+        {
+          "job": "d3747ff546374631bef39c08da511587",
+          "started_at": "2026-12-27T20:30:17.479241+00:00",
+          "finished_at": "2026-12-27T20:30:19.844687+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "86e76c9df868ff2dd9191ede9ea576b46a5dd64a7066de9eaf3daa2c343792ec",
+          "job_sha256": "a536d73ca68842c4d3729eeb6566ff2147912f83a56e288fb689ed1813f0c749",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "succeeded",
+          "parameters": {
+            "node_id": 8,
+            "start_state": 3,
+            "end_state": 22
+          },
+          "program": "567aa55d3fd7b385506ea2a02c902f0bbf1bd9f1ed8f31204a29c74999f5f7ad",
+          "source": "567aa55d3fd7b385506ea2a02c902f0bbf1bd9f1ed8f31204a29c74999f5f7ad",
+          "recipe_sha256": "3483ce466c2aef6ebe593db86b7097688bcf528d2adfb22f82e46944e1b2e81a",
+          "script_sha256": "c52af6571e9342cedbdda3a2fd6a127248cd68ad9d4b19e42c55c77f04335805",
+          "artifacts": {
+            "node_motion.csv": "4b2ed303d97ab0041bbc01f15ce28d9e63af38610961653f3bee6f95874ab29a"
+          }
+        },
+        {
+          "job": "e4900e8a87ac4b3daa322a0d49394d9c",
+          "started_at": "2026-12-27T20:30:20.302020+00:00",
+          "finished_at": "2026-12-27T20:30:22.715089+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "1819f5915ff343049150674eb91a038d0a9ebee8cab13d773837680c5243c7cb",
+          "job_sha256": "e0b7415b2aef1ab5328aa0ec88643943f5b2ac0e089c253a20d96785c2e6aeff",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "failed",
+          "parameters": {
+            "node_id": 8,
+            "start_state": 3,
+            "end_state": 23
+          },
+          "program": "f4f0f63c5e053dd5bcedf3611ea47c2837e23358355fb914cd46f0841b41a8d4",
+          "source": "f4f0f63c5e053dd5bcedf3611ea47c2837e23358355fb914cd46f0841b41a8d4",
+          "recipe_sha256": "bc011e996b2dddd288fe5fdcd1c8b03854e4944105fe0cc56ab2ce20ce9d8e6e",
+          "script_sha256": "5370290891a1bed371decc2647a0bd0f3fc3ed85c8c978b9bba5a9cc4b09c60d",
+          "reason": "Missing or empty artifact: node_motion.csv"
+        },
+        {
+          "job": "275e9f802a9d462681b7bbe5a9b15eaf",
+          "started_at": "2026-12-27T20:30:23.416994+00:00",
+          "finished_at": "2026-12-27T20:30:23.901638+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "89780e11f2d7fda4d5e5874155ddacf4e0e222f25f98cc8a13d2e4f5b60c6ad0",
+          "job_sha256": "da3bb3a0d28a88b098201a27a588268be87d0834684b44ca0e390655a3b9bab9",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "succeeded",
+          "parameters": {
+            "node_id": 8,
+            "start_state": 3,
+            "end_state": 22
+          },
+          "program": "567aa55d3fd7b385506ea2a02c902f0bbf1bd9f1ed8f31204a29c74999f5f7ad",
+          "source": "567aa55d3fd7b385506ea2a02c902f0bbf1bd9f1ed8f31204a29c74999f5f7ad",
+          "recipe_sha256": "73a5fbee37fec422ddf1a31db8b341a771c2642484c9812c6754491da44fedb0",
+          "script_sha256": "0968b57cad732ad01911560cd67f9c3842e93b432dcb7eee6497628206a14a39",
+          "artifacts": {
+            "node_motion.csv": "4b2ed303d97ab0041bbc01f15ce28d9e63af38610961653f3bee6f95874ab29a"
+          }
+        },
+        {
+          "job": "46e16e99aa5d40f2b4f90ebd7f3c35bd",
+          "started_at": "2026-12-27T20:30:24.397120+00:00",
+          "finished_at": "2026-12-27T20:30:24.936620+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "705910eb681f04a3b6cae89ca2a8fe0e8a0fae4ff7fd980cdb3186ba2bd8160a",
+          "job_sha256": "8c6f6a2d74afd7123dd3e26cc1198c0e47049a5b71131973dbdfb9e1b3b48536",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "failed",
+          "parameters": {
+            "node_id": 8,
+            "start_state": 3,
+            "end_state": 23
+          },
+          "program": "f4f0f63c5e053dd5bcedf3611ea47c2837e23358355fb914cd46f0841b41a8d4",
+          "source": "f4f0f63c5e053dd5bcedf3611ea47c2837e23358355fb914cd46f0841b41a8d4",
+          "recipe_sha256": "31d1b1a3e7f2516a290663539e5231d17a36dccf1b860ecf1546c54eeb0b9fc1",
+          "script_sha256": "8cfd4a7f9978bd06d96656b9e30cbdb5cad81acfc49a26af7df5d4b37ce3992c",
+          "reason": "Missing or empty artifact: node_motion.csv"
+        }
+      ]
+    },
+    "node_part_nearest": {
+      "case": "tests/test_part_set_recipes.py::test_interface_native[node_part_nearest]",
+      "group": "k",
+      "template_lf": "639be22a5c1fc40911e05153376cb3c94d9ee69dcae1b3c45688b465960e5007",
+      "template_original": "beb3b8b5eaac21ea1f37dcf07d76eec8a37e31a819565583192c7f72c7823640",
+      "definition_original": "67fe8adc73340d06430d9844a927116f28a43f54f1d223d856d61bf238322cd4",
+      "driver_original": "91588f39043736210e3c0ac2138864f5c94029207c941dd52d9e59c5aecbbe3a",
+      "driver_lf": "fea21de6c7c969f7f75aed71e417bf29f080f5c15aa3754bf4baaa58d2963747",
+      "definition_lf": "24830a638f95846ca1903b0d2938b64788791513626f19bb6f0d38f828405df0",
+      "input_sha256": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+      "counts": {
+        "nodes": 6,
+        "elements": 2,
+        "states": 1
+      },
+      "csv_rows": {
+        "node_part_nearest.csv": 1
+      },
+      "runs": [
+        {
+          "job": "d8f82aca37ec419bb12bf611032d94cb",
+          "started_at": "2026-12-27T20:26:55.618214+00:00",
+          "finished_at": "2026-12-27T20:26:58.347694+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "c3ec520b3aeb7bfbf4fcafc595124df112b44c4860cc862dc6185017d33b4f9b",
+          "job_sha256": "d156326f550fef1eddc9d2b9da4b87f11a8c4ff2219fce020cdd80df0b7cdcd4",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "node_id": 11,
+            "part_id": 9
+          },
+          "program": "b77b2508c7785dbaffc8cb8cdf11fcf41af0ab0cbf09f4d5f07cc34e37230f0f",
+          "source": "b77b2508c7785dbaffc8cb8cdf11fcf41af0ab0cbf09f4d5f07cc34e37230f0f",
+          "recipe_sha256": "2de849678064544ca049fef464d8831884f9c081b7dbc07c7d688d2405621e62",
+          "script_sha256": "4bdcc7214f9ab50222fe6ba50efff41360228e838a93cf658798603498842e05",
+          "artifacts": {
+            "node_part_nearest.csv": "83128c5ad0c479ab1cb9b3cbfbbd3d0f83650baaddbe650e7ad6b2e75a9564a0"
+          }
+        },
+        {
+          "job": "621c883135a540d9b6341139f9466125",
+          "started_at": "2026-12-27T20:26:58.417202+00:00",
+          "finished_at": "2026-12-27T20:27:01.354777+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "e00d5f0808a84528d243dc56f4df9a2896b243d6cfeb15ac4372c23b797038f6",
+          "job_sha256": "437d17f6d13d59983e64bd44a2f3e9591ba8cf4f55ad092dc52f820945efbfba",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "node_id": 11,
+            "part_id": 999999
+          },
+          "program": "00103f53f2ecb46a5c13f8401a7dd0be733df39e2d0492bf4707299ac0eaae07",
+          "source": "00103f53f2ecb46a5c13f8401a7dd0be733df39e2d0492bf4707299ac0eaae07",
+          "recipe_sha256": "f9b1a35f9ef6e1b08acf2766e61515e6b18d3abb89dbea3cb0da657a6967f905",
+          "script_sha256": "4259970bb967c7f89cc8c0976e149e3f433e2d2f25d0643bc44e8b7dd30d8e6a",
+          "reason": "Missing or empty artifact: node_part_nearest.csv"
+        },
+        {
+          "job": "306af606429c45a58959b0ffc37ed079",
+          "started_at": "2026-12-27T20:27:01.812727+00:00",
+          "finished_at": "2026-12-27T20:27:02.868094+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "3965a4dffdbab76115c6e8e54c73d7c91001b74071b1904ac029aee168d7ff3d",
+          "job_sha256": "01cd347b4e64812db587a13b091ef0577431a9b4e8f5aa97293381acd2270c29",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "node_id": 11,
+            "part_id": 9
+          },
+          "program": "b77b2508c7785dbaffc8cb8cdf11fcf41af0ab0cbf09f4d5f07cc34e37230f0f",
+          "source": "b77b2508c7785dbaffc8cb8cdf11fcf41af0ab0cbf09f4d5f07cc34e37230f0f",
+          "recipe_sha256": "febc065da89553d242fd3111f3760f41a4769a9c83725a3041ccc1462464439f",
+          "script_sha256": "7ffce22224b3edbe833fd456db8a1710efbf8076635dc0ed5f6508905f75ea78",
+          "artifacts": {
+            "node_part_nearest.csv": "83128c5ad0c479ab1cb9b3cbfbbd3d0f83650baaddbe650e7ad6b2e75a9564a0"
+          }
+        },
+        {
+          "job": "1a2d7aa848ca4289b4cb0db4cd0915d5",
+          "started_at": "2026-12-27T20:27:02.987930+00:00",
+          "finished_at": "2026-12-27T20:27:04.214616+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "a5ff19ae34ebb2a8d8062276de161827e74ce7b02814f2fcaff1c2f5c14ac876",
+          "job_sha256": "78eb0971cfc3bd662f0275eb3d72c14012726079a3d2e409af7c7b18902a9ec8",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "node_id": 11,
+            "part_id": 999999
+          },
+          "program": "00103f53f2ecb46a5c13f8401a7dd0be733df39e2d0492bf4707299ac0eaae07",
+          "source": "00103f53f2ecb46a5c13f8401a7dd0be733df39e2d0492bf4707299ac0eaae07",
+          "recipe_sha256": "69573583fea907cf0f7bbf1eefacce898eba2b544177ae6d18c27bfb5b8f2b1f",
+          "script_sha256": "5cb9343f59ca2ce8d0ce0a93f6d1ffdd59d7ad887d6dd1d371aaafd9d9d7fac4",
+          "reason": "Missing or empty artifact: node_part_nearest.csv"
+        }
+      ]
+    },
+    "node_set_overlap": {
+      "case": "tests/test_part_set_recipes.py::test_part_set_native[node_set_overlap]",
+      "group": "k",
+      "template_lf": "7711c5490b9aabc78de4819895f0353590c492b8274d1b1e341b4b0d15d5cd9f",
+      "template_original": "92c2b0d68d4b9941bdd1d59a1d3cf8357eed7c71241ef0b04b21c52130679cfc",
+      "definition_original": "495a00acd92ab49796b2bc3b391b27413ec781a4e3134ac5fd7ac001894bd9ba",
+      "driver_original": "91588f39043736210e3c0ac2138864f5c94029207c941dd52d9e59c5aecbbe3a",
+      "driver_lf": "fea21de6c7c969f7f75aed71e417bf29f080f5c15aa3754bf4baaa58d2963747",
+      "definition_lf": "e7675587b55aa4c913f14153811761b82efafcf25acfa57d2f973d93683b4cbe",
+      "input_sha256": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+      "counts": {
+        "nodes": 6,
+        "elements": 2,
+        "states": 1
+      },
+      "csv_rows": {
+        "overlap.csv": 1
+      },
+      "runs": [
+        {
+          "job": "a9fbf91e5bff472fb0cdbb538d515a5d",
+          "started_at": "2026-12-27T20:27:04.428240+00:00",
+          "finished_at": "2026-12-27T20:27:09.605817+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "f21b010d6520f52950c396f427814269afe3eaf6878825f416e6e01b6f9fb45d",
+          "job_sha256": "d07f2042c2d2ed7d9f3e0e424f2c6938806a955c99755d311538cd692242dce2",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "first_id": 31,
+            "second_id": 35
+          },
+          "program": "d1f965694c7e8846246fbd9a946b8f319440d985fef24e9280bc9c8088b1be5e",
+          "source": "d1f965694c7e8846246fbd9a946b8f319440d985fef24e9280bc9c8088b1be5e",
+          "recipe_sha256": "ec0599bb74ea7f5bb0f152d857d17da521e6db4b309b2d95d72b0adc6ba5dcde",
+          "script_sha256": "babde2076321d83ab5330e141e6fd701f3adc06a807f5873762bc1afe894cfba",
+          "artifacts": {
+            "overlap.csv": "d9dfbde6a1ba64b82d6943bb06ef224833da8c1278ad6ebc2e981531f1183b6b"
+          }
+        },
+        {
+          "job": "7ce16523008d4800aa9f39ccccc85493",
+          "started_at": "2026-12-27T20:27:09.790484+00:00",
+          "finished_at": "2026-12-27T20:27:12.663115+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "7b7daeaa220618ad6c3864eef36ec770f6615f86054f8bbadd5de7d5fa1f99e0",
+          "job_sha256": "c51d6dd4de72640c3347fb2025cb18468b2cdc2c528dba71fd86e75bf8604af8",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "first_id": 31,
+            "second_id": 999999
+          },
+          "program": "bf7de15105ad8a44f832740496b9795cee0cc48549ade885c6f6d2f972e7a07c",
+          "source": "bf7de15105ad8a44f832740496b9795cee0cc48549ade885c6f6d2f972e7a07c",
+          "recipe_sha256": "73af2048b3920b4fa3619c84e6dc849f9867b7f2683b9dffc165819f47fced5f",
+          "script_sha256": "1167c012269dcd4737e0da0f157affa705d4e943a088231f84e852284d59ea68",
+          "reason": "Missing or empty artifact: overlap.csv"
+        },
+        {
+          "job": "5344dc086f7f413d90c3cef31d561914",
+          "started_at": "2026-12-27T20:27:12.815243+00:00",
+          "finished_at": "2026-12-27T20:27:13.610708+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "ab311c33a37557ac57e4f80026e42398ad0a056733efbd1346bb3879cd2a5e42",
+          "job_sha256": "a7b22251bd987ebe8d8081f249aaa6ac59b517f171be10325b95235f273fe1e0",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "first_id": 31,
+            "second_id": 35
+          },
+          "program": "d1f965694c7e8846246fbd9a946b8f319440d985fef24e9280bc9c8088b1be5e",
+          "source": "d1f965694c7e8846246fbd9a946b8f319440d985fef24e9280bc9c8088b1be5e",
+          "recipe_sha256": "c35d263e753b35f0551329bd20bcd073f29dd3a5e872f49f5de18c5fbe1b3cfd",
+          "script_sha256": "156fa72e459ee091c339458ce45c38d9fffe1a21468a890f22c395da4e9eaf5d",
+          "artifacts": {
+            "overlap.csv": "d9dfbde6a1ba64b82d6943bb06ef224833da8c1278ad6ebc2e981531f1183b6b"
+          }
+        },
+        {
+          "job": "88820e04ca784dd786452306ca86751a",
+          "started_at": "2026-12-27T20:27:13.663355+00:00",
+          "finished_at": "2026-12-27T20:27:14.834880+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "cac42448eea4c3a6858bdc76214579984cefa18affcde167d340c1a872a5ac61",
+          "job_sha256": "7a2964ddf04b480ac9a56f207b9153dee412d89599168835c537799e04aa1013",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "first_id": 31,
+            "second_id": 999999
+          },
+          "program": "bf7de15105ad8a44f832740496b9795cee0cc48549ade885c6f6d2f972e7a07c",
+          "source": "bf7de15105ad8a44f832740496b9795cee0cc48549ade885c6f6d2f972e7a07c",
+          "recipe_sha256": "14e0799343b7b14793f504eb083ff1f176deda7029d33a48476e299379389126",
+          "script_sha256": "46c75c6e3cf753a02182725ffb75c012129dc47cceea3040b5e186fca84bbd2a",
+          "reason": "Missing or empty artifact: overlap.csv"
+        }
+      ],
+      "input_file": "examples/native/part_sets/panels.k",
+      "input_lf_sha256": "bb9a077c809e52c1025a7c2c8ff2d34d121c4e8efe053506eda95beff04cb91d"
+    },
+    "node_set_stats": {
+      "case": "tests/test_part_set_recipes.py::test_part_set_native[node_set_stats]",
+      "group": "k",
+      "template_lf": "422e2d6d13950972d24dc78dde0404c01a13f5f6a9bacc44447092b93cce3074",
+      "template_original": "8593fdebe5dc1420fa369f6d3e943e9cb82fb487396b4ffe7caef1f7f4db0807",
+      "definition_original": "c2fadb443aed4b3ad0a41c3e0cc5f5546836be7de67bb692487f6b213185845b",
+      "driver_original": "91588f39043736210e3c0ac2138864f5c94029207c941dd52d9e59c5aecbbe3a",
+      "driver_lf": "fea21de6c7c969f7f75aed71e417bf29f080f5c15aa3754bf4baaa58d2963747",
+      "definition_lf": "7048715d5034ed75126bdd3cf5369b1c6f458efc464bf1be0c1ee5c59c92c5a3",
+      "input_sha256": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+      "counts": {
+        "nodes": 6,
+        "elements": 2,
+        "states": 1
+      },
+      "csv_rows": {
+        "node_set.csv": 1,
+        "nodes.csv": 4
+      },
+      "runs": [
+        {
+          "job": "d2b469cbaf00476fbe10c375c08b2b90",
+          "started_at": "2026-12-27T20:27:14.971682+00:00",
+          "finished_at": "2026-12-27T20:27:17.955744+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "ed887f5825e33a75df212c020906a3cc908a520dbbc11dbbfd8f1f0aba974f97",
+          "job_sha256": "a2553f8c3a01f0166c469c0af4dddc62b4983a71db6d88160b1d163877de1d16",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "set_id": 31
+          },
+          "program": "530dc8d3dc5c5f06af26de86c81a43c7e9166c6bdf3da8e3bb763d6daa763ad3",
+          "source": "530dc8d3dc5c5f06af26de86c81a43c7e9166c6bdf3da8e3bb763d6daa763ad3",
+          "recipe_sha256": "0c2505f1567dfd83e7b5e72f596c6481559d55498da2d4d74fe8c53d1deae893",
+          "script_sha256": "423eb4f07f67a9d3849a00fc12ce83679780bce47b98d5f397077aded6b8252e",
+          "artifacts": {
+            "node_set.csv": "b4954385694fe66346bd66efeaecc1b1a79e20686434960651dede2f4d41aeda",
+            "nodes.csv": "af43cdf75f182ddc7154ec05f8b7cb5957801d47a0c47d184268d953a93ecbdb"
+          }
+        },
+        {
+          "job": "68cd61ac6da649f98bac8c5d5c3ca467",
+          "started_at": "2026-12-27T20:27:18.107936+00:00",
+          "finished_at": "2026-12-27T20:27:21.378493+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "4d5158fe2f871b1e9008c8e1ec296b6dcfcca5524d5327c9f9deab334206dc97",
+          "job_sha256": "42592776eab8715450f745efe36e36a858203729a5638c070c4b63310e6c6d6e",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "set_id": 999999
+          },
+          "program": "ec1dbab096b2193dd63819bc0f4a4a5fe3a17e676be7623566e17169e72592ff",
+          "source": "ec1dbab096b2193dd63819bc0f4a4a5fe3a17e676be7623566e17169e72592ff",
+          "recipe_sha256": "55c90508ada3a8f41ccadcf82fc0fcb6dc8b304cb4964936e26b5b9fb7b31b18",
+          "script_sha256": "a0fe6f8dc7c6fee91c54394afa7140e0ce98f36c770a0b22b0d5f383714932f0",
+          "reason": "Missing or empty artifact: node_set.csv"
+        },
+        {
+          "job": "011751f112fb43f89e56f21d6fbdd209",
+          "started_at": "2026-12-27T20:27:22.346482+00:00",
+          "finished_at": "2026-12-27T20:27:22.932637+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "e37e36fcfa3fc4d8095e536d2c27954140d20b5ed7a18cbf2f0150c32a474872",
+          "job_sha256": "4f557ee612f0ab36a44272d542bdef9a8e5f6d22bce4c7c88f82896e499fcbdd",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "set_id": 31
+          },
+          "program": "530dc8d3dc5c5f06af26de86c81a43c7e9166c6bdf3da8e3bb763d6daa763ad3",
+          "source": "530dc8d3dc5c5f06af26de86c81a43c7e9166c6bdf3da8e3bb763d6daa763ad3",
+          "recipe_sha256": "91a06ccda8d9caf8b66a13d4589c91375a88aa8b3cbbb48a7506efc51077187f",
+          "script_sha256": "81c32158d9db39d7f7518f86f3c50b3b2235f682245094bbee46c448c6306f11",
+          "artifacts": {
+            "node_set.csv": "b4954385694fe66346bd66efeaecc1b1a79e20686434960651dede2f4d41aeda",
+            "nodes.csv": "af43cdf75f182ddc7154ec05f8b7cb5957801d47a0c47d184268d953a93ecbdb"
+          }
+        },
+        {
+          "job": "5c17dfd1474948819621db517033682a",
+          "started_at": "2026-12-27T20:27:22.966021+00:00",
+          "finished_at": "2026-12-27T20:27:23.558023+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "ea5a892a4b3ccdd06323533cd46ddd96c384c0996dd814fed1a459bd2253c6ac",
+          "job_sha256": "e9342daea93b48de8d326729df7032350847b9d8eb82651bea546e7616481331",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "set_id": 999999
+          },
+          "program": "ec1dbab096b2193dd63819bc0f4a4a5fe3a17e676be7623566e17169e72592ff",
+          "source": "ec1dbab096b2193dd63819bc0f4a4a5fe3a17e676be7623566e17169e72592ff",
+          "recipe_sha256": "b6cb0d6acefa347063c6cce874b0859f747e0fe53f6f45a40781843c2e1348bb",
+          "script_sha256": "2cb9f9de8fef6189197d89093b3ded35b873600b45ead5aa1628455cf4c72275",
+          "reason": "Missing or empty artifact: node_set.csv"
+        }
+      ],
+      "input_file": "examples/native/part_sets/panels.k",
+      "input_lf_sha256": "bb9a077c809e52c1025a7c2c8ff2d34d121c4e8efe053506eda95beff04cb91d"
+    },
+    "node_speed_peak": {
+      "case": "tests/test_motion_recipes.py::test_motion_native[node_speed_peak]",
+      "group": "m",
+      "template_lf": "2fd354a0621950b91d29f9308089330590fa7463fbe6699946922c844e6c5f77",
+      "template_original": "f0910b485765c89261872f373d1138d82108589d8f230ecc65f2292e7d5951ef",
+      "definition_original": "1faf0697e3ab15fd8a0ae3242c5a48c5c44a2c3d84a7206db0bc51641f300730",
+      "driver_original": "560dcb1faaf841ff38541fe95eafbc3acdf82cc4ef2a57c2cdd07b09692ca4bb",
+      "driver_lf": "8747f68ff77dbd5b6402ee2cf0ae46a2a609bbb979c8e52081a3453ec2381876",
+      "definition_lf": "bee963d29a311ad2d52277f3ea33ec029877a0a0704917bf1a534b7ba25297ba",
+      "input_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "counts": {
+        "nodes": 106,
+        "elements": 32,
+        "states": 22
+      },
+      "csv_rows": {
+        "node_speed_peak.csv": 1
+      },
+      "runs": [
+        {
+          "job": "097cc96394ab4c86993fd7827ceba21b",
+          "started_at": "2026-12-27T20:30:25.627092+00:00",
+          "finished_at": "2026-12-27T20:30:28.238380+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "897297038fac75936efb9c0ef16e2d35e4a41f81cac7709ee6867d3872274722",
+          "job_sha256": "633034bdfa67ff309ab9df8a3eac4f0acbb2486f90c8a6f75b4f8e869bdf3891",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "succeeded",
+          "parameters": {
+            "node_id": 5,
+            "start_state": 3,
+            "end_state": 22
+          },
+          "program": "2d11c73ac2a6d2257bfcacf4823ddc4d92cc19cf7c773f6d429be8e09b0ffb01",
+          "source": "2d11c73ac2a6d2257bfcacf4823ddc4d92cc19cf7c773f6d429be8e09b0ffb01",
+          "recipe_sha256": "bc1470c40bd7ee5ef43250db9760f2e5c63fabec5e3c2eac932db7c426f93251",
+          "script_sha256": "8db9be321d3477016f91b772704f42d67b66fa755e1f1dd5d23cad39b042d88c",
+          "artifacts": {
+            "node_speed_peak.csv": "d7a2c032066553775642f7b65aeb619a83d18edfd58ad4722b5f0efcd2daa330"
+          }
+        },
+        {
+          "job": "08764d5d3c8a4b33a2da078d9d15a057",
+          "started_at": "2026-12-27T20:30:28.757090+00:00",
+          "finished_at": "2026-12-27T20:30:31.038994+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "8840108d6ded06e88bf8636164b90e93f15bf4d655e29bdf35058b0f7fa560c9",
+          "job_sha256": "cc67f18e14a06ca904f52483fe83fe9d42ba167de646b4225acbfd4e6ff37bae",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "failed",
+          "parameters": {
+            "node_id": 5,
+            "start_state": 3,
+            "end_state": 23
+          },
+          "program": "8bcb9f19d253e0ca86f1f3a0e399040f2add0a6847c2bfd30a4cc33a499aaca4",
+          "source": "8bcb9f19d253e0ca86f1f3a0e399040f2add0a6847c2bfd30a4cc33a499aaca4",
+          "recipe_sha256": "926bc7c70cb1b9da6639d7502a2f9954523635ff90e6de5c1d05308c81b269c1",
+          "script_sha256": "a889af6524a249d56a083043c57ab8ee4fe128a4b5fb32d9f78edb55dfe7c02b",
+          "reason": "Missing or empty artifact: node_speed_peak.csv"
+        },
+        {
+          "job": "4cfb035aa9504ef691f61942fea5eeef",
+          "started_at": "2026-12-27T20:30:31.538836+00:00",
+          "finished_at": "2026-12-27T20:30:32.026097+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "2826bd38dd92e9c35c9845cd3617de425f9bfcee3b95bddcf015525a2fbeaaee",
+          "job_sha256": "757c4c346fca694528a3c2d147032d0d14e85d288c293ac91eb23146f97093b2",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "succeeded",
+          "parameters": {
+            "node_id": 5,
+            "start_state": 3,
+            "end_state": 22
+          },
+          "program": "2d11c73ac2a6d2257bfcacf4823ddc4d92cc19cf7c773f6d429be8e09b0ffb01",
+          "source": "2d11c73ac2a6d2257bfcacf4823ddc4d92cc19cf7c773f6d429be8e09b0ffb01",
+          "recipe_sha256": "70555c81c7cd3c1e8dc8721c1ac6209bb261ead2bc239c07f6f28162ab752ba2",
+          "script_sha256": "30534cd338387f49192c470e96dc0f8393766545d661067ccebd74785c21309d",
+          "artifacts": {
+            "node_speed_peak.csv": "d7a2c032066553775642f7b65aeb619a83d18edfd58ad4722b5f0efcd2daa330"
+          }
+        },
+        {
+          "job": "21af421355c249cfb4c962320e403f97",
+          "started_at": "2026-12-27T20:30:32.453530+00:00",
+          "finished_at": "2026-12-27T20:30:34.215600+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "b8d039c35cc2f6a9e1c8073f9ba669a1662e2a932c4a80b4bb5a76c5b93f9774",
+          "job_sha256": "cf5e04288be9ca75286f446f04a450f3e711f10d72be0e2a811e5f9dc55bf8b1",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "failed",
+          "parameters": {
+            "node_id": 5,
+            "start_state": 3,
+            "end_state": 23
+          },
+          "program": "8bcb9f19d253e0ca86f1f3a0e399040f2add0a6847c2bfd30a4cc33a499aaca4",
+          "source": "8bcb9f19d253e0ca86f1f3a0e399040f2add0a6847c2bfd30a4cc33a499aaca4",
+          "recipe_sha256": "304914c1dabac17ceba5ffa6aafa9ea765f5272232d9a32b6fc896c642343190",
+          "script_sha256": "41a738ba7d76ef627831feaaeb2a4f863c2cbd49a6d75be2602b7432deef3e5d",
+          "reason": "Missing or empty artifact: node_speed_peak.csv"
+        }
+      ]
+    },
+    "node_travel": {
+      "case": "tests/test_motion_recipes.py::test_motion_native[node_travel]",
+      "group": "m",
+      "template_lf": "087124d20952552efa484400b40629f17950a6531cc279b7b5a29eace77610cc",
+      "template_original": "e5e25c02675c3cdd2a3277843e33133e5bb4f23a7c09266ae5ed7c688ef55978",
+      "definition_original": "17e47de2a610c5b5a539860a00abb8d91259827143364d888ede832b511acd9c",
+      "driver_original": "560dcb1faaf841ff38541fe95eafbc3acdf82cc4ef2a57c2cdd07b09692ca4bb",
+      "driver_lf": "8747f68ff77dbd5b6402ee2cf0ae46a2a609bbb979c8e52081a3453ec2381876",
+      "definition_lf": "b375a890e5c7a4d81e6b0cbf9c6199c92e599d14453364ed690037da57ed3ac2",
+      "input_sha256": "96246de14d674002e26cc95c6be90d0cdf987c59d15a4efc4227bdfc07637fdf",
+      "counts": {
+        "nodes": 106,
+        "elements": 32,
+        "states": 22
+      },
+      "csv_rows": {
+        "node_travel.csv": 1
+      },
+      "runs": [
+        {
+          "job": "fd43ac20935f4fa4b641017320359afb",
+          "started_at": "2026-12-27T20:30:35.219444+00:00",
+          "finished_at": "2026-12-27T20:30:37.599393+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "67f4f8e63fe033a795d4a646e78167aec8b323d425c6ba7ba86cc809ef596792",
+          "job_sha256": "3fb921cdf49ebb9b10346c215894305ef8fb066214a1aa8a628c3927f27663a1",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "succeeded",
+          "parameters": {
+            "node_id": 8,
+            "start_state": 3,
+            "end_state": 22
+          },
+          "program": "156cb92e99a1e4090d7a9fff4eb1900b7cbca2e4af71529318cfb76fedde9605",
+          "source": "156cb92e99a1e4090d7a9fff4eb1900b7cbca2e4af71529318cfb76fedde9605",
+          "recipe_sha256": "e689a6f436963794bb02f66a077b2b48443217703f36531a09779da800370aa8",
+          "script_sha256": "6850cf30a56022f59fbe356bcb1135a49ffcf9454d66767908d1609a2b3f340d",
+          "artifacts": {
+            "node_travel.csv": "b34a9dbfe4d4b87fcb4c86cd3230a7c8bd5b164c4d666e3c9d9ff7b59df030ae"
+          }
+        },
+        {
+          "job": "10670917004c44d79ae40a92b7792d6d",
+          "started_at": "2026-12-27T20:30:38.120016+00:00",
+          "finished_at": "2026-12-27T20:30:40.275156+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "27ce2210d703cf934446a7114b68e3d3bc47c851212a36b7e40ac3f80d47e898",
+          "job_sha256": "f1faf9e76329b214457a126217dd462be821ce4f137ff3e71d930c9b061431a5",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "failed",
+          "parameters": {
+            "node_id": 8,
+            "start_state": 3,
+            "end_state": 23
+          },
+          "program": "f787799a7d2405bffe1a114d7bda1163517cf326baf3682274b60249ff3c0007",
+          "source": "f787799a7d2405bffe1a114d7bda1163517cf326baf3682274b60249ff3c0007",
+          "recipe_sha256": "20b1fd69a7705a0754fb1bb5174f00f6bdeb5dd7566017d4dc054cde5ae36133",
+          "script_sha256": "354138590e1e28fae604df18564cf5b2ca23f9286c962738651517ee41910ed0",
+          "reason": "Missing or empty artifact: node_travel.csv"
+        },
+        {
+          "job": "3f76ed77b2d04a7e9e881d514e26184b",
+          "started_at": "2026-12-27T20:30:40.726621+00:00",
+          "finished_at": "2026-12-27T20:30:41.484173+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "0630df137c7fafe93f4d4e0badd70a04ee632b1ffe6a2179db7d4b1630c76440",
+          "job_sha256": "cb3349b8c7667a4323af2c15cb6edc915094c01f92e1689408c225d0d7c8ad44",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "succeeded",
+          "parameters": {
+            "node_id": 8,
+            "start_state": 3,
+            "end_state": 22
+          },
+          "program": "156cb92e99a1e4090d7a9fff4eb1900b7cbca2e4af71529318cfb76fedde9605",
+          "source": "156cb92e99a1e4090d7a9fff4eb1900b7cbca2e4af71529318cfb76fedde9605",
+          "recipe_sha256": "1632fddf42e3a9b015320e674a9345c27cf7ece95153673496061d30f61a1759",
+          "script_sha256": "b8442e69819187da96a2e49ce17e81180fc86e3d7a5766aa5ce4d99e3bf23d92",
+          "artifacts": {
+            "node_travel.csv": "b34a9dbfe4d4b87fcb4c86cd3230a7c8bd5b164c4d666e3c9d9ff7b59df030ae"
+          }
+        },
+        {
+          "job": "728625752b434c0889cb509877fed5c3",
+          "started_at": "2026-12-27T20:30:41.966821+00:00",
+          "finished_at": "2026-12-27T20:30:42.522560+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "809de64e9d5a50e2f2d10cbf8a72ee4d8951fa46f3cedacff292ddbf7e3c565c",
+          "job_sha256": "99d2e4575bba106775049d9b5bd3ae5a3adc1873665dc6a9eaf094d6b0d418d8",
+          "commands_sha256": "45564ffc37ca9a04861626a2cbaefb6a83ceca63cb9cd72f6abf6cb4f79f429f",
+          "status": "failed",
+          "parameters": {
+            "node_id": 8,
+            "start_state": 3,
+            "end_state": 23
+          },
+          "program": "f787799a7d2405bffe1a114d7bda1163517cf326baf3682274b60249ff3c0007",
+          "source": "f787799a7d2405bffe1a114d7bda1163517cf326baf3682274b60249ff3c0007",
+          "recipe_sha256": "fffcc043017c774c7b48f3fd87bc57df9cea884980d75f527f49e6c8883fbfd5",
+          "script_sha256": "2e8e933e327482894b2df012ef05af11b5c49a2ba58dc24a650ab1839f2d7a26",
+          "reason": "Missing or empty artifact: node_travel.csv"
+        }
+      ]
+    },
+    "part_bounds": {
+      "case": "tests/test_part_set_recipes.py::test_part_set_native[part_bounds]",
+      "group": "k",
+      "template_lf": "c3192706106c1487073d1aebfcf8b17009603b4df02e7aa5f67a02a4d2b6bf7f",
+      "template_original": "990889c199c0dd330b0251e6bc9dc3acf870f0583a44cc787c7367856388c88a",
+      "definition_original": "8f93160f83acefa4ab8d952a8d392b9622c245bb54ee94e6b326e9c60b50e31c",
+      "driver_original": "91588f39043736210e3c0ac2138864f5c94029207c941dd52d9e59c5aecbbe3a",
+      "driver_lf": "fea21de6c7c969f7f75aed71e417bf29f080f5c15aa3754bf4baaa58d2963747",
+      "definition_lf": "c600caa73fa1ba84bb7ff989c1bed7ee47e407aa7767f70c1015940fa69b9ee0",
+      "input_sha256": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+      "counts": {
+        "nodes": 6,
+        "elements": 2,
+        "states": 1
+      },
+      "csv_rows": {
+        "part_bounds.csv": 1
+      },
+      "runs": [
+        {
+          "job": "9e6bcdd9f1a44ef897e8e4b3a2a147b3",
+          "started_at": "2026-12-27T20:27:23.592046+00:00",
+          "finished_at": "2026-12-27T20:27:26.824116+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "cebc86a0d8a0e39b1343af8a1a9cc66fd86e8325ff1d32612b5a4429104c6caa",
+          "job_sha256": "5fd340c99e0d6dad65ce3f268687c1d32599f870bd47b9b268683a384d64ec43",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "part_id": 7
+          },
+          "program": "9e477eae740a685653a4579b35d0641a2c3f5df448b7a73837280bfbb4b2fd2d",
+          "source": "9e477eae740a685653a4579b35d0641a2c3f5df448b7a73837280bfbb4b2fd2d",
+          "recipe_sha256": "f6ab39a53bd4a3ff264ff6ba969a0e08db90ac8080d30649b53fd4b667af9099",
+          "script_sha256": "a51a9027f13090dd5023fea1e60007c6e4e4234b8292d529560bdd861320a3af",
+          "artifacts": {
+            "part_bounds.csv": "347ae6f68f94b03eae195e9b1b89b2872dd9cba79118f5c099c98b2e562b5a1c"
+          }
+        },
+        {
+          "job": "d519d3f49e5f430d904fd975240cc908",
+          "started_at": "2026-12-27T20:27:26.868848+00:00",
+          "finished_at": "2026-12-27T20:27:30.202055+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "1c6c1d5f2fbf2c4f697a8f8bf78ad591f959b4530ed7e94fe1cf23ed11d56add",
+          "job_sha256": "12537317159627a27e01b41e0512f0cd60ce855ea7ca539f655167a5a2017078",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "part_id": 999999
+          },
+          "program": "09a49e0e52e759b467e0ee1bc66735a5ab5d369b140e5d84c9af84e5d692dcaa",
+          "source": "09a49e0e52e759b467e0ee1bc66735a5ab5d369b140e5d84c9af84e5d692dcaa",
+          "recipe_sha256": "deae583e25f9aa31b577678c54f970483a46d84f1106d6ed4635d3ab2d6b91ef",
+          "script_sha256": "24e6a129e29031936a11abdf041b3183021827c8b42ad676ec591445b0200fac",
+          "reason": "Missing or empty artifact: part_bounds.csv"
+        },
+        {
+          "job": "b722ea4571de4219b8781aefb6a7dc57",
+          "started_at": "2026-12-27T20:27:30.616199+00:00",
+          "finished_at": "2026-12-27T20:27:31.905699+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "80660ac8f1a907f33d34dc271fbb8b30aaa08d882bdd041d705fa14ca109de77",
+          "job_sha256": "3a7a7c3167684c5b8989d47a439c69735f566e032f3135885f0444c46dcba18c",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "part_id": 7
+          },
+          "program": "9e477eae740a685653a4579b35d0641a2c3f5df448b7a73837280bfbb4b2fd2d",
+          "source": "9e477eae740a685653a4579b35d0641a2c3f5df448b7a73837280bfbb4b2fd2d",
+          "recipe_sha256": "8e306961d4dca549b7d3479bdb2f3daf08396331dde414062689bb5217d8b86a",
+          "script_sha256": "3dc7e1dc75db9b19eb47c7b2cd9634bc2adb6609ae0f5e1906dcb6f83aad0e3f",
+          "artifacts": {
+            "part_bounds.csv": "347ae6f68f94b03eae195e9b1b89b2872dd9cba79118f5c099c98b2e562b5a1c"
+          }
+        },
+        {
+          "job": "4776cbaf73ca460c9dc24662cafca76f",
+          "started_at": "2026-12-27T20:27:32.002163+00:00",
+          "finished_at": "2026-12-27T20:27:33.215215+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "28f75dbe67b431b030ca00c3cd3e2c969a80face6bdf2f1bf5302d12f0a2ca67",
+          "job_sha256": "6c43c9138e4230412e3f0200f1d202c64ed49303ea0e74721397a6e3c08b7dd4",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "part_id": 999999
+          },
+          "program": "09a49e0e52e759b467e0ee1bc66735a5ab5d369b140e5d84c9af84e5d692dcaa",
+          "source": "09a49e0e52e759b467e0ee1bc66735a5ab5d369b140e5d84c9af84e5d692dcaa",
+          "recipe_sha256": "f06d105345ac0e006e13a30d82b6b3e02b6dc8cd1f760ae1f9da76f94b97c49f",
+          "script_sha256": "29fe939a26e019026fb3b97621c53235a7f873619b1fca5952990e0f9ec1ecfb",
+          "reason": "Missing or empty artifact: part_bounds.csv"
+        }
+      ],
+      "input_file": "examples/native/part_sets/panels.k",
+      "input_lf_sha256": "bb9a077c809e52c1025a7c2c8ff2d34d121c4e8efe053506eda95beff04cb91d"
+    },
+    "part_connectivity": {
+      "case": "tests/test_part_set_recipes.py::test_part_set_native[part_connectivity]",
+      "group": "k",
+      "template_lf": "10efb4e6b7f6573006b81901d8fe620a5b94e592bdd635e59312297237550a63",
+      "template_original": "83c883e59223dfd5a84a666ea3f478b9402f11ef9b86df49972868f4b226c5ef",
+      "definition_original": "194641431a44f0f4cfbd986b69a556de1d91c0e480e01ac9680f0a7be184ed80",
+      "driver_original": "91588f39043736210e3c0ac2138864f5c94029207c941dd52d9e59c5aecbbe3a",
+      "driver_lf": "fea21de6c7c969f7f75aed71e417bf29f080f5c15aa3754bf4baaa58d2963747",
+      "definition_lf": "335b5cd1b6fe40bdaa6709e5fea38c5fde4b0b993d18bcfdfbe8c522eb5269f0",
+      "input_sha256": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+      "counts": {
+        "nodes": 6,
+        "elements": 2,
+        "states": 1
+      },
+      "csv_rows": {
+        "connectivity.csv": 1
+      },
+      "runs": [
+        {
+          "job": "bdcbad1159064b62acc2df3291ac2fdd",
+          "started_at": "2026-12-27T20:27:33.369281+00:00",
+          "finished_at": "2026-12-27T20:27:35.838526+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "47a202070469a566c19809ec8df72381551ea51b02b195df7a1072c2e437644d",
+          "job_sha256": "5e7fc32d5328782d243ac2aaeaffdf31ea8a84fdc569ca36e68698ba7934c466",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "part_id": 9
+          },
+          "program": "4743713c817debd402fc346d0ec739838049fb4f35da6706c11151a2f72bb7fa",
+          "source": "4743713c817debd402fc346d0ec739838049fb4f35da6706c11151a2f72bb7fa",
+          "recipe_sha256": "5a2b255a8bc734dd965c35f5ff7a97a4cc2db89935c8cf247d206ab02c5a656e",
+          "script_sha256": "ab3cb44c134b2f90ab93cfce8db3dba0687eabdebc5b076e66201437b46b57dc",
+          "artifacts": {
+            "connectivity.csv": "1b88ed181d53ccc612ed4948e220bc1e16999d1d5b966f0adc15a09664ad6c36"
+          }
+        },
+        {
+          "job": "f8f45168337842169175eb1f7018833a",
+          "started_at": "2026-12-27T20:27:35.916753+00:00",
+          "finished_at": "2026-12-27T20:27:38.491462+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "197347bbc776ca93f64a2f62b35c1a3018b18fa0a9ccef0dcdb7dd54010be3f8",
+          "job_sha256": "4ce9b6a297fdbd37312e85e3da3c0419420be3faa24d2472f111ecf0ca882f3c",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "part_id": 999999
+          },
+          "program": "8ab4ad19c760517584a2aea3bcfb313a9dd0ccfb0bca12deaf037fd99bcd88bd",
+          "source": "8ab4ad19c760517584a2aea3bcfb313a9dd0ccfb0bca12deaf037fd99bcd88bd",
+          "recipe_sha256": "b64ffb3a23f4ae0fc4da9bfd13410b2cdb202b6c5ca0e78e8c79e4314beab0a6",
+          "script_sha256": "5e392fd68360b80e3b4a254b86ac1ed300664abcba4ff20cf91794ba9dd50f4c",
+          "reason": "Missing or empty artifact: connectivity.csv"
+        },
+        {
+          "job": "5550c029eef242dd86bf29749dd565fe",
+          "started_at": "2026-12-27T20:27:38.673466+00:00",
+          "finished_at": "2026-12-27T20:27:39.588595+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "a9ffd57a4ec5933e5d880ba7fba5ec6297496bc9dd54a495f8a04ff6501d08ec",
+          "job_sha256": "0d69a5a3d10a6d1969b580146fd230e7a8945575effee23e3c5db45c86e84144",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "part_id": 9
+          },
+          "program": "4743713c817debd402fc346d0ec739838049fb4f35da6706c11151a2f72bb7fa",
+          "source": "4743713c817debd402fc346d0ec739838049fb4f35da6706c11151a2f72bb7fa",
+          "recipe_sha256": "59f286a067b16340607062c3d1dd37568afd31725662f06465fdb8fc09a1cefa",
+          "script_sha256": "eba6cfa114e4cf7ee2b047cafe62ed9702f3d95149a6ee0e60aff444b2749d8a",
+          "artifacts": {
+            "connectivity.csv": "1b88ed181d53ccc612ed4948e220bc1e16999d1d5b966f0adc15a09664ad6c36"
+          }
+        },
+        {
+          "job": "d3dd811558db40afae42a5e3a9aebef2",
+          "started_at": "2026-12-27T20:27:39.651861+00:00",
+          "finished_at": "2026-12-27T20:27:40.432576+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "90697e7686fc1687aa76f0c2c3a3d050ca75dd8db7bb11fca2a957b9cb6a71d9",
+          "job_sha256": "7c1d177dc1ff0522a53df511f9e1618e3c3ca972f0bea09e3e5becd180018b49",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "part_id": 999999
+          },
+          "program": "8ab4ad19c760517584a2aea3bcfb313a9dd0ccfb0bca12deaf037fd99bcd88bd",
+          "source": "8ab4ad19c760517584a2aea3bcfb313a9dd0ccfb0bca12deaf037fd99bcd88bd",
+          "recipe_sha256": "646fd9553d31dddb7653b7cca4018d01e401708efd81ff38e09e0935e28274db",
+          "script_sha256": "d341bb5f788aef8d3897414b52d169ac719f8461d5686c3931a510cc769e25fb",
+          "reason": "Missing or empty artifact: connectivity.csv"
+        }
+      ]
+    },
+    "part_joint_nodes": {
+      "case": "tests/test_part_set_recipes.py::test_interface_native[part_joint_nodes]",
+      "group": "k",
+      "template_lf": "1a762ddf6c79c63c8d990ff0161808a747ec16bdef0c33483265b647d3438ae7",
+      "template_original": "cba77ad57899ff84cda3a27c6a4e6528993c198da2f71d05d60c2786b86ace15",
+      "definition_original": "bc742860a0bcfb2a9aa272636f8bfa5cd1489ca298e21343dc2854ec4978a71c",
+      "driver_original": "91588f39043736210e3c0ac2138864f5c94029207c941dd52d9e59c5aecbbe3a",
+      "driver_lf": "fea21de6c7c969f7f75aed71e417bf29f080f5c15aa3754bf4baaa58d2963747",
+      "definition_lf": "9306fb03271cbc7e6e9774f33d3d5bb0bfa11239c8f65d87f5e78692b3d0f660",
+      "input_sha256": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+      "counts": {
+        "nodes": 6,
+        "elements": 2,
+        "states": 1
+      },
+      "csv_rows": {
+        "part_joint_nodes.csv": 6
+      },
+      "runs": [
+        {
+          "job": "d2473aa59a2b40d5a928853f366c8a91",
+          "started_at": "2026-12-27T20:27:40.619026+00:00",
+          "finished_at": "2026-12-27T20:27:47.041100+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "f2e07f501b28d06a6102fdd9ed5cf8fbc1eda4102a079459251e8b4c0ea8a87a",
+          "job_sha256": "9e435152b8b4d4cf6f98b15ae6ae380cd81fa810a16d9b657ff1870003cbdb0b",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "first_id": 7,
+            "second_id": 9
+          },
+          "program": "8654823574885c1007436abc7a228e9fd1cea3f8c6a35154714686df8073d8f1",
+          "source": "8654823574885c1007436abc7a228e9fd1cea3f8c6a35154714686df8073d8f1",
+          "recipe_sha256": "de1bc74c37895400a2ca0681f49ebe174ecfca0ad8fc6d5563b0bd62ce1bc3c6",
+          "script_sha256": "f0e272b56498b5cf2ac902fe92468f1ef0ac2f8462b05464b13fa12f526424ce",
+          "artifacts": {
+            "part_joint_nodes.csv": "fe30a16a5e09525ee16e62f00af0c1e9ca797e2bac383680b5e854d4a1f92d49"
+          }
+        },
+        {
+          "job": "a384252682a84d74be8514d092af09f2",
+          "started_at": "2026-12-27T20:27:47.850987+00:00",
+          "finished_at": "2026-12-27T20:27:50.717315+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "6f10dca5d1ce37d62bf569d4669257de1148f2e366abc82d0f4a361fa6968839",
+          "job_sha256": "0bee1b364ae458e13e2e4a883bfb9db81edea232f3269cd245e2c90ca3142d96",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "first_id": 7,
+            "second_id": 999999
+          },
+          "program": "c2f93bdb923ee65da5d29aec254cf4fffc4fbba66f7c9d4585623c6c80dc9ac8",
+          "source": "c2f93bdb923ee65da5d29aec254cf4fffc4fbba66f7c9d4585623c6c80dc9ac8",
+          "recipe_sha256": "dc7a85c7ca54999f01bb40fe77bdbd53b88f7627f23a565be78ba011da564d44",
+          "script_sha256": "6af594637520b129f2090f76e2a397916120c35253cb871771ed37ddb1fa59c4",
+          "reason": "Missing or empty artifact: part_joint_nodes.csv"
+        },
+        {
+          "job": "18964dd924f3492fb333c7e407d86418",
+          "started_at": "2026-12-27T20:27:50.931183+00:00",
+          "finished_at": "2026-12-27T20:27:52.097065+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "27f310590e2e711be793a436ee4fc1c76cc172c9bad53e97b1897db11047eea9",
+          "job_sha256": "5acdbc045757daaaa9a7fc83c19ec4293d266b1996ab357269e098b5d782c492",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "first_id": 7,
+            "second_id": 9
+          },
+          "program": "8654823574885c1007436abc7a228e9fd1cea3f8c6a35154714686df8073d8f1",
+          "source": "8654823574885c1007436abc7a228e9fd1cea3f8c6a35154714686df8073d8f1",
+          "recipe_sha256": "b72994bdd48cd4ee1142075c88028f5a859ccab3fa1a24e9be7289dc145645f1",
+          "script_sha256": "e2b7d2f9a3bb567ba8e2eec66b6202f0eab3b1261b75d8ef156a0928e85fb410",
+          "artifacts": {
+            "part_joint_nodes.csv": "fe30a16a5e09525ee16e62f00af0c1e9ca797e2bac383680b5e854d4a1f92d49"
+          }
+        },
+        {
+          "job": "4746bcb49523412699e2f557c433d25a",
+          "started_at": "2026-12-27T20:27:52.152268+00:00",
+          "finished_at": "2026-12-27T20:27:53.042125+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "686e36917bb6262c62240e82facd4a4a448eb0ccf5b77b7fda3692468da17e14",
+          "job_sha256": "715a0320c04b0a2a0d0c64687aca36d358f1709b54a6630223db22aa51de5844",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "first_id": 7,
+            "second_id": 999999
+          },
+          "program": "c2f93bdb923ee65da5d29aec254cf4fffc4fbba66f7c9d4585623c6c80dc9ac8",
+          "source": "c2f93bdb923ee65da5d29aec254cf4fffc4fbba66f7c9d4585623c6c80dc9ac8",
+          "recipe_sha256": "f474cd5ca1df11dbebe50f5e31396857ccece7fac3a2f869f8eabba7bce8862d",
+          "script_sha256": "79521b6f82eabf737d6bce01f84676adaad0a23815de01c6ef3d7b0dff5a4f62",
+          "reason": "Missing or empty artifact: part_joint_nodes.csv"
+        }
+      ]
+    },
+    "part_node_valence": {
+      "case": "tests/test_part_set_recipes.py::test_interface_native[part_node_valence]",
+      "group": "k",
+      "template_lf": "69431406124df2cd0af4f92b7a35486650895091627dd18083a03891bd5e583f",
+      "template_original": "33965c0525bca7662916a67a0be4369fa0bcab6ba49f1d48c9dfe9f83c6f8d7e",
+      "definition_original": "2588fa40090f7323ee56e19a08e74164f94bbfce02e35edc6e90b1dd064c6263",
+      "driver_original": "91588f39043736210e3c0ac2138864f5c94029207c941dd52d9e59c5aecbbe3a",
+      "driver_lf": "fea21de6c7c969f7f75aed71e417bf29f080f5c15aa3754bf4baaa58d2963747",
+      "definition_lf": "2124311c33fc721a4263bec0435ce993543119ffc4a13ac2131f4061fbbd8a2e",
+      "input_sha256": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+      "counts": {
+        "nodes": 6,
+        "elements": 2,
+        "states": 1
+      },
+      "csv_rows": {
+        "part_node_valence.csv": 4
+      },
+      "runs": [
+        {
+          "job": "ca5b98aa7aee48edb6764e07f7f97737",
+          "started_at": "2026-12-27T20:27:53.169366+00:00",
+          "finished_at": "2026-12-27T20:27:55.662629+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "c285e20f5f31e518fd3309b5680c92764780b2ec2a32833971040d67d51f4fca",
+          "job_sha256": "842540993f5b4ac149b090034cbe9d73b3f97511962ea1d1837e20ee6f2b21c5",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "part_id": 9
+          },
+          "program": "4502157db4c959a15726989486ae997318e4215ec67e289385b2d348155fa18d",
+          "source": "4502157db4c959a15726989486ae997318e4215ec67e289385b2d348155fa18d",
+          "recipe_sha256": "a8694cc19540f4022974a55173627e5e2d46af0f5f0d79f82045fc7813db4693",
+          "script_sha256": "3d5f5d0555cd92dad41d15363d36c812e1fd94bb3a8b27b843176100e6a82569",
+          "artifacts": {
+            "part_node_valence.csv": "6fe0ff13a7fa8f9496823839ed3444e69a48c4f932b3cfc05b03f22e49907b6c"
+          }
+        },
+        {
+          "job": "43f7171ccdda48b2ab848aeb56f30dea",
+          "started_at": "2026-12-27T20:27:55.753991+00:00",
+          "finished_at": "2026-12-27T20:27:58.373204+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "3ba854ee62c930f75869ac8f77d2eeedc2bf023e8ab41a92d56345388a774b8f",
+          "job_sha256": "21b9487844f2a3b7c53ce2c20255779f9db1f3d5e97a6e96ad89348a1458305d",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "part_id": 999999
+          },
+          "program": "2f872981731ce8f771e63cc60c42a88f4e80f4b2950eb35c2ab63ecc7cb9d7ab",
+          "source": "2f872981731ce8f771e63cc60c42a88f4e80f4b2950eb35c2ab63ecc7cb9d7ab",
+          "recipe_sha256": "1868d3dd23fe13122790cd3f6056ec4705c519ea8fa5a951300dca31c3fa15af",
+          "script_sha256": "bbf5a070e87afe321a4194c683c93c75477dc6718c40d1d352d601933aab9c1c",
+          "reason": "Missing or empty artifact: part_node_valence.csv"
+        },
+        {
+          "job": "ed22403bc3db44c5b5caf23ebc6c242b",
+          "started_at": "2026-12-27T20:27:58.419992+00:00",
+          "finished_at": "2026-12-27T20:28:02.537284+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "695824e17af28d5d1f4a79d6594aabdf86f026ac0a0dae9e9dbf891c30e7373a",
+          "job_sha256": "29832f04528bd3130329ca73a1b3e80bdb970ff38f8c6b8659bfae586b0a63ce",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "part_id": 9
+          },
+          "program": "4502157db4c959a15726989486ae997318e4215ec67e289385b2d348155fa18d",
+          "source": "4502157db4c959a15726989486ae997318e4215ec67e289385b2d348155fa18d",
+          "recipe_sha256": "cb209e9ded450ad83d556d014b44043a02a7e0bfa74e1674c7d2d1ce8a32f8c9",
+          "script_sha256": "7ce9362cc15a7f7a7f6b42e161a01af78ace9f4e775bc0b384e393c3e3172dc6",
+          "artifacts": {
+            "part_node_valence.csv": "6fe0ff13a7fa8f9496823839ed3444e69a48c4f932b3cfc05b03f22e49907b6c"
+          }
+        },
+        {
+          "job": "6d054c8075484c3e940a01b35db010ed",
+          "started_at": "2026-12-27T20:28:02.584266+00:00",
+          "finished_at": "2026-12-27T20:28:03.131441+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "012f88ed9715fab37e26983498d89b607c5ee2e05fe1e67e6ed6da5356d03664",
+          "job_sha256": "b7078768fe8eb3cc2f8a4a9228b0bf6e1a3d9d7b4748e38e16df063b7d65d40b",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "part_id": 999999
+          },
+          "program": "2f872981731ce8f771e63cc60c42a88f4e80f4b2950eb35c2ab63ecc7cb9d7ab",
+          "source": "2f872981731ce8f771e63cc60c42a88f4e80f4b2950eb35c2ab63ecc7cb9d7ab",
+          "recipe_sha256": "1f1aa8c4464b8d381806b0354d364d9bed3b5a6b44ef6ae1977cd8fa6bf183d8",
+          "script_sha256": "26cd94221e914d00b20488770db80819c0cb38a69a86753d70adc2ba10c5e9b1",
+          "reason": "Missing or empty artifact: part_node_valence.csv"
+        }
+      ]
+    },
+    "part_set_summary": {
+      "case": "tests/test_part_set_recipes.py::test_part_set_native[part_set_summary]",
+      "group": "k",
+      "template_lf": "6e9e32a75938439f58a9855d1f10ad38e5288ced6917eeef47d84e052f9fc404",
+      "template_original": "19cc1d63985d5d7cab0d41ea80ba43cc0e1b158e40ffae645478a54602bf26d1",
+      "definition_original": "9f754461035297fc5a1054513733d4f625d9aacc5d0ed5e37fbbfdf829f51e66",
+      "driver_original": "91588f39043736210e3c0ac2138864f5c94029207c941dd52d9e59c5aecbbe3a",
+      "driver_lf": "fea21de6c7c969f7f75aed71e417bf29f080f5c15aa3754bf4baaa58d2963747",
+      "definition_lf": "1bb7e91e6a30f51baca393abf6c67d0f42e07ec89fd15c4626fe6ef1f9611934",
+      "input_sha256": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+      "counts": {
+        "nodes": 6,
+        "elements": 2,
+        "states": 1
+      },
+      "csv_rows": {
+        "part_set.csv": 2
+      },
+      "runs": [
+        {
+          "job": "14dd58f963544833916d452fe85dac07",
+          "started_at": "2026-12-27T20:28:03.205520+00:00",
+          "finished_at": "2026-12-27T20:28:06.825935+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "da50029c20f16e088c4db9b8c8487d3d21d76d65080f01fa4dcd70c48a72be99",
+          "job_sha256": "f5a6f79dd6b0f552e268229d13935d5c43df6bb7cd6a37b0863d079bdebeefcb",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "set_id": 31
+          },
+          "program": "7c4a0af1ee1ec31208d9773b89b1f82dd93ad2d6e904a9d7c8b5c16bd2528de2",
+          "source": "7c4a0af1ee1ec31208d9773b89b1f82dd93ad2d6e904a9d7c8b5c16bd2528de2",
+          "recipe_sha256": "e28fbd470f31d852ea3097a68f13cf7cf3d0364a9f4fc2515672316b0d56f127",
+          "script_sha256": "62e9ca617598e9ea013e983311f500047703cab0e4c04c2c0517201479263c1e",
+          "artifacts": {
+            "part_set.csv": "82a5b6976d4bd2f2bdee8f983dbd81ff3e1fe6b347b45f360014982a987a3e0f"
+          }
+        },
+        {
+          "job": "26c017e6e84f4e8d9d5ebfadb8514f12",
+          "started_at": "2026-12-27T20:28:06.959704+00:00",
+          "finished_at": "2026-12-27T20:28:09.532697+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "55d555efa4dd91cd5be9d7d68ba5529df8fc10d3dfb5c33f334cc56d96fb3905",
+          "job_sha256": "dd8dce58cc25fd289f66dd6e3f3e32e3e905974396bef30a3b0c635648778b59",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "set_id": 999999
+          },
+          "program": "98a495283257a77be5df23b96b596a2c9f0ff6017e75c3fc5b8a7d4eaf128f8f",
+          "source": "98a495283257a77be5df23b96b596a2c9f0ff6017e75c3fc5b8a7d4eaf128f8f",
+          "recipe_sha256": "a64149d656927e2f0fd579bf0e5fbbb4f8a73753019d6fa4835943cfc75ac571",
+          "script_sha256": "e2006c28377a061714451c3874a9c0081bc0dca35e6bc03f0512bb76cbb136a0",
+          "reason": "Missing or empty artifact: part_set.csv"
+        },
+        {
+          "job": "63c57029280742c4bb2aa830b4406685",
+          "started_at": "2026-12-27T20:28:09.577365+00:00",
+          "finished_at": "2026-12-27T20:28:11.695616+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "3df22efdd07b9bb1cad23232024034b2779ce750210febc84d2537b952379bc1",
+          "job_sha256": "e5c50db3c6c5b7b4f2e55099c8ee0e1d420b5edfb8ebdb1747d26e7ec6975bda",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "set_id": 31
+          },
+          "program": "7c4a0af1ee1ec31208d9773b89b1f82dd93ad2d6e904a9d7c8b5c16bd2528de2",
+          "source": "7c4a0af1ee1ec31208d9773b89b1f82dd93ad2d6e904a9d7c8b5c16bd2528de2",
+          "recipe_sha256": "5cad4f815e74067fff25e4ba6e1dea2fba6e2f635db0e54007f0fdf1914c4ba1",
+          "script_sha256": "f013d907bf0bdc7bf5003f9b1ca326664ab37f2887a19170f55a885995862252",
+          "artifacts": {
+            "part_set.csv": "82a5b6976d4bd2f2bdee8f983dbd81ff3e1fe6b347b45f360014982a987a3e0f"
+          }
+        },
+        {
+          "job": "5fd28cb06e9d461b97879632d827c93d",
+          "started_at": "2026-12-27T20:28:11.734280+00:00",
+          "finished_at": "2026-12-27T20:28:12.523249+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "c05b3e05b5e6e9e2436304e3817e1be6b6a937c35079748a56d5ccaadbf249bf",
+          "job_sha256": "51a2775051f50aff8a9930bcdb230897839e7de6e3a44e895407b7805001fb41",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "set_id": 999999
+          },
+          "program": "98a495283257a77be5df23b96b596a2c9f0ff6017e75c3fc5b8a7d4eaf128f8f",
+          "source": "98a495283257a77be5df23b96b596a2c9f0ff6017e75c3fc5b8a7d4eaf128f8f",
+          "recipe_sha256": "829beae323411f9d2a5c468103986c27e8b25e52cbd7bddd8ae4f066c3954c73",
+          "script_sha256": "2ceca3d9c58aa6a2512420a28cd5acbcbbfe7d5add7b8759acf485dc07c3e872",
+          "reason": "Missing or empty artifact: part_set.csv"
+        }
+      ],
+      "input_file": "examples/native/part_sets/panels.k",
+      "input_lf_sha256": "bb9a077c809e52c1025a7c2c8ff2d34d121c4e8efe053506eda95beff04cb91d"
+    },
+    "point_plane_distance": {
+      "case": "tests/test_geometry_recipes.py::test_geometry_native[point_plane_distance]",
+      "group": "k",
+      "template_lf": "5b682d2d2a9c9ba692c7ff101e7a1f64a5a3cb6c545a1eb4e9f902a6323e3c38",
+      "template_original": "28442bccb8f4fbc9606cafc446efb3f6da060a06c0d6e3e0688a06cf68ae6e68",
+      "definition_original": "3e6bfeca5655f70486b58f37bc55542635eeac87381f7ba624f803f935946714",
+      "driver_original": "2adf722d37819e0907255524c7d8fae24f9229910397d0483ff2df6843e22f7b",
+      "driver_lf": "52861bb8ac310523ae51c24a5ec4f9f9e5fbb58c670b0a29cd229448e7ce6a88",
+      "definition_lf": "22a771b6253710a9a9b10067b4427d99dcc86384bf67821a88e8a7421a1bcea3",
+      "input_sha256": "1100dd1adb2ee187d3665e551c3f2857d219af51f113d28b8244e1631875cc25",
+      "counts": {
+        "nodes": 7,
+        "elements": 5,
+        "states": 1
+      },
+      "csv_rows": {
+        "point_plane_distance.csv": 1
+      },
+      "runs": [
+        {
+          "job": "23a5ab6c21684badae7be24f2ee1ca1e",
+          "started_at": "2026-12-27T20:28:12.651356+00:00",
+          "finished_at": "2026-12-27T20:28:15.545214+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "2fde96976b3cb4ab84161a6aa983c5ed57f7886332dd9a803ea15eb3dd75b4a9",
+          "job_sha256": "6a6b68dd99a98bc90c11e5fbcb7fa9b39add1d8a9a2b9c91a284b4418f1746fe",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "a_id": 11,
+            "b_id": 23,
+            "c_id": 37,
+            "point_id": 41
+          },
+          "program": "5fa1a47f378525159dc3aaf914d40d886b52ce7e2361305eab136ab0c30a5437",
+          "source": "5fa1a47f378525159dc3aaf914d40d886b52ce7e2361305eab136ab0c30a5437",
+          "recipe_sha256": "baefbeb63ad48818abc35dead06bdab02a7d461e21a229936610f970cbd69c9c",
+          "script_sha256": "e88cc007a1a4de307fa0ca1d53275fe415e84df5e5fe13331fdc94be313cc9a5",
+          "artifacts": {
+            "point_plane_distance.csv": "68bfbaed39ce7f0208468cd4167cef83896d2e9df3aae6b11289ec1b1be1002a"
+          }
+        },
+        {
+          "job": "9ca04da169e34867b75917974602a954",
+          "started_at": "2026-12-27T20:28:15.604799+00:00",
+          "finished_at": "2026-12-27T20:28:17.725169+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "e05fb03ebb480233a4b15ade57c8928a25e922e7919f588f41dce1f5029b9c3f",
+          "job_sha256": "d496dade398b6c8b07def4f3426d2d90ec237081d3f077032e1b063001d8878a",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "a_id": 11,
+            "b_id": 23,
+            "c_id": 67,
+            "point_id": 41
+          },
+          "program": "c7b92187883089737a7c81d6cc2dd994b597ddf16e2e2e087965c42f1b89c094",
+          "source": "c7b92187883089737a7c81d6cc2dd994b597ddf16e2e2e087965c42f1b89c094",
+          "recipe_sha256": "26e3106be5b80609aeb7df8213ae9947554c1e572e67961d11088fa14c1a97e5",
+          "script_sha256": "7f7a3122f4394b10efa7c61ec6300a26d762d0be0a34b4c4eafade892fd26d4f",
+          "reason": "Missing or empty artifact: point_plane_distance.csv"
+        },
+        {
+          "job": "067203776e67491fb7c01be445c159f4",
+          "started_at": "2026-12-27T20:28:17.781859+00:00",
+          "finished_at": "2026-12-27T20:28:18.276142+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "7d5c21223fd5fa85f8d85938fb1496bdc015b0dc36990a0d1d125d8c89a6301f",
+          "job_sha256": "3d4c09c5630b79e748f8572567c57c20dee7a7abf9791112a4c24d682e48b0dc",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "a_id": 11,
+            "b_id": 23,
+            "c_id": 37,
+            "point_id": 41
+          },
+          "program": "5fa1a47f378525159dc3aaf914d40d886b52ce7e2361305eab136ab0c30a5437",
+          "source": "5fa1a47f378525159dc3aaf914d40d886b52ce7e2361305eab136ab0c30a5437",
+          "recipe_sha256": "e1c6ef2e69e96c25fd78a4eef580caa853a0f264cf518458dd91b73f4c0089fd",
+          "script_sha256": "b3e1e5bdaa4f44852bd6a7bfb84db2ad707059c9f62067846a1a99d4fdad3fca",
+          "artifacts": {
+            "point_plane_distance.csv": "68bfbaed39ce7f0208468cd4167cef83896d2e9df3aae6b11289ec1b1be1002a"
+          }
+        },
+        {
+          "job": "2c38c865405347308480275c3e62d053",
+          "started_at": "2026-12-27T20:28:18.381132+00:00",
+          "finished_at": "2026-12-27T20:28:19.098604+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "b66c7ab2e02bea3e649a2045aae0ce1189bc68f21353490ba5cd76222201531e",
+          "job_sha256": "f6ce316b98943787add2e50d347260e4dc2726cad884a759de61a76718884c2f",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "a_id": 11,
+            "b_id": 23,
+            "c_id": 67,
+            "point_id": 41
+          },
+          "program": "c7b92187883089737a7c81d6cc2dd994b597ddf16e2e2e087965c42f1b89c094",
+          "source": "c7b92187883089737a7c81d6cc2dd994b597ddf16e2e2e087965c42f1b89c094",
+          "recipe_sha256": "415aa89370af8f8fa4eecde977ea85ef2e6b36955baead9f43fde41c3a5eeda3",
+          "script_sha256": "a332a2ba70c005c82bd7974b1eddfdd90d471b631718e03d7155a4f3dfb60999",
+          "reason": "Missing or empty artifact: point_plane_distance.csv"
+        }
+      ],
+      "input_file": "examples/native/geometry/points.k",
+      "input_lf_sha256": "93b8c3c72a2a04c6d720f6c700a5ad149d9b3eeb31c34b005773cb87913af958"
+    },
+    "shell_corner_quality": {
+      "case": "tests/test_shell_quality.py::test_shell_quality_native[shell_corner_quality]",
+      "group": "k",
+      "template_lf": "d53c930b6a64d1cf48490c806c08818bace565c7aead9d3cc3b06bfd6c7361d4",
+      "template_original": "76968ea58c2f07f6c4635b0aff86e84755f6d1adcb7d7d2a8688bc7c193c6aa0",
+      "definition_original": "7bffb6ecbfdfba0bae14fad01dc66e48241403345eecf362130de98ea1ec6514",
+      "driver_original": "0de6748fb2f5254c35eb71fdb5d293922047862b062797bd97ada36145b17e4a",
+      "driver_lf": "db5199ebd82aeb2e9b6bd87262b4fb0b0661df2448c9fe341435c6d26d90ee1f",
+      "definition_lf": "9af51a876d84d5048e796bd5b51a1f68798e4f5c9d2cd9a9be512b90ae033da1",
+      "input_sha256": "77462c8b293aebab8a5aa93f33ac1d4ccd92ef79bf59e0f1eafb3d79ce15fc84",
+      "counts": {
+        "nodes": 17,
+        "elements": 10,
+        "states": 1
+      },
+      "csv_rows": {
+        "shell_corner_quality.csv": 9
+      },
+      "runs": [
+        {
+          "job": "807b208772044531a716ae6ed2a35a1a",
+          "started_at": "2026-12-27T20:28:19.183487+00:00",
+          "finished_at": "2026-12-27T20:28:21.405611+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "4a241b2f858a1138e1f06a3b932d217dc6f9d11ad638f23854ac8275b4c6fc98",
+          "job_sha256": "bb96900fbda7ded7895cff76328c780f5eb93f8bd452027dfba5852f97f6654f",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "part_id": 11
+          },
+          "program": "e750533f6d642f14318bd46c9a93829fc97cf0a80be5e77830ae06e483d36fc1",
+          "source": "e750533f6d642f14318bd46c9a93829fc97cf0a80be5e77830ae06e483d36fc1",
+          "recipe_sha256": "68dfc3a5d8e702fe6d18ddd991339cf75ffdf89bea7da640e91ee76b9bbbb6e6",
+          "script_sha256": "c22d12c6c40bf59e90539a9abc9d31a001e8923f60024bcc15e13f67361f97f1",
+          "artifacts": {
+            "shell_corner_quality.csv": "06a252abd0040b003f4c6bf7a75ae3fa98b4634cc435fe4c65461865e7521504"
+          }
+        },
+        {
+          "job": "a71ffcd190134a7c8020a03bdeb4593c",
+          "started_at": "2026-12-27T20:28:30.486079+00:00",
+          "finished_at": "2026-12-27T20:28:32.708074+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "0dc7b0a751295b5b576cea8a97534388b157bd852f4d80bb781b331fdef070af",
+          "job_sha256": "0332e1de1e0b4fd7ac51024aaa28e8b5cb9ad7b7f88375a675532d8ca53ea95e",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "part_id": 22
+          },
+          "program": "f22548140483c56062ab8421798c035b95934b6451e2e23ce5476e99b70f21cb",
+          "source": "f22548140483c56062ab8421798c035b95934b6451e2e23ce5476e99b70f21cb",
+          "recipe_sha256": "a7e17e2ce0419d23d41915cb791cdf6ccd53bf3c7ec46ba660b618620fcf9a37",
+          "script_sha256": "d378148d705260b1e8bf0c86de20ec5e563400b73b04bbf65c5c7ff803ac9661",
+          "reason": "Missing or empty artifact: shell_corner_quality.csv"
+        },
+        {
+          "job": "a945d5e492f74b89a741042f88da3059",
+          "started_at": "2026-12-27T20:28:32.764973+00:00",
+          "finished_at": "2026-12-27T20:28:33.404429+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "0d759c5cabf9128e992cdfa12f9680c461087d0b12df798217c184882b1958b0",
+          "job_sha256": "dcbbd552a124999d4a947ac292e4d8df8ddbe21ab22864aba8b0173d47adad5d",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "part_id": 11
+          },
+          "program": "e750533f6d642f14318bd46c9a93829fc97cf0a80be5e77830ae06e483d36fc1",
+          "source": "e750533f6d642f14318bd46c9a93829fc97cf0a80be5e77830ae06e483d36fc1",
+          "recipe_sha256": "6b1f7fc97bfa02c3de5fdb079bf8801c430354c95317a6477391869a5d347625",
+          "script_sha256": "a0dc6b4df30b4d6cbd840398728404a28c6f69f093970c957e54754df01cb147",
+          "artifacts": {
+            "shell_corner_quality.csv": "06a252abd0040b003f4c6bf7a75ae3fa98b4634cc435fe4c65461865e7521504"
+          }
+        },
+        {
+          "job": "22345370f6fe4ec09837c4e06115eca4",
+          "started_at": "2026-12-27T20:28:33.515651+00:00",
+          "finished_at": "2026-12-27T20:28:34.558707+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "ef9aaab51ca782d843ce2c38617294e0076b79399c535c8a0146cbf6977dde8a",
+          "job_sha256": "369e801d7361c487eb950cbf714465baf34bae43e3cf92dad9bc1a7cd8cc2d59",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "part_id": 22
+          },
+          "program": "f22548140483c56062ab8421798c035b95934b6451e2e23ce5476e99b70f21cb",
+          "source": "f22548140483c56062ab8421798c035b95934b6451e2e23ce5476e99b70f21cb",
+          "recipe_sha256": "d19ac1bdf8eba497bd8bf6daf0bac2b8e7d9f2197fdf3bafa505102b061552cf",
+          "script_sha256": "de199901d7ae7af0b9479da9977c38ca8f257d827ac2600a8603a2f8b4fdf503",
+          "reason": "Missing or empty artifact: shell_corner_quality.csv"
+        }
+      ],
+      "input_file": "examples/native/quality/shells.k",
+      "input_lf_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c"
+    },
+    "shell_edge_metrics": {
+      "case": "tests/test_part_set_recipes.py::test_interface_native[shell_edge_metrics]",
+      "group": "k",
+      "template_lf": "f24aa015febfe72c28612ec6acbc9b17b5a1d201304ca622fe3e245ca7a4d054",
+      "template_original": "c140121cee009a744039a3253923a26bd93bd15c81119da3df7b05e094413f2c",
+      "definition_original": "5135a57d9c66fbdd73af488d70801a0aa3a4914f16ed4583ac33d40943b64b80",
+      "driver_original": "91588f39043736210e3c0ac2138864f5c94029207c941dd52d9e59c5aecbbe3a",
+      "driver_lf": "fea21de6c7c969f7f75aed71e417bf29f080f5c15aa3754bf4baaa58d2963747",
+      "definition_lf": "a5f6c0136f8ff806273f6cd643ea049944ea1870a62eaf045f836861b1643a98",
+      "input_sha256": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+      "counts": {
+        "nodes": 6,
+        "elements": 2,
+        "states": 1
+      },
+      "csv_rows": {
+        "shell_edge_metrics.csv": 1
+      },
+      "runs": [
+        {
+          "job": "32d0b9492cf040ecb71b88fcf1835b39",
+          "started_at": "2026-12-27T20:28:34.606623+00:00",
+          "finished_at": "2026-12-27T20:28:37.962415+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "88b203125b6f0b82a979798c63585541e90ba5dfaffa932160ce23a067702ed8",
+          "job_sha256": "779a748f63258fd89aa01a218977faa9f6526866d9b863216ce57b21cd18c825",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "part_id": 7
+          },
+          "program": "eff97b1a27d89bf997d8489829d109017c2ee394e973a1e3334d4c03caa741e8",
+          "source": "eff97b1a27d89bf997d8489829d109017c2ee394e973a1e3334d4c03caa741e8",
+          "recipe_sha256": "9868de5114ef6516c768f365d88ea57ae308ebd0ceb8433b0b0fffe755fd16a1",
+          "script_sha256": "841fd5002f8e19dafcf04f9b0a671c1aaffdc60342c8ea73700410c660e66e7d",
+          "artifacts": {
+            "shell_edge_metrics.csv": "8b2eee77b8cbee8ef502b05b34a5b5b09432c37945431f2cc06fd13ebbdda858"
+          }
+        },
+        {
+          "job": "8be80be6f2594a8b9aedb9d93b0e428b",
+          "started_at": "2026-12-27T20:28:38.007572+00:00",
+          "finished_at": "2026-12-27T20:28:40.803399+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "2858e92f235ffbfa6b8e85b4592e032e0775edc5966d43c47656cb829685d371",
+          "job_sha256": "c49d80193ba98469df054304aae9d654882f4ce24ff833a2698625ec880801d3",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "part_id": 999999
+          },
+          "program": "ff0c032b6d5087c709588fd12a1e8d3048fc16eca3acce814051471e79702831",
+          "source": "ff0c032b6d5087c709588fd12a1e8d3048fc16eca3acce814051471e79702831",
+          "recipe_sha256": "3f182863bd90bbb1cd2f022413aaaea627c2e9ecd5afcd15d1f9fe5cb63787c5",
+          "script_sha256": "18f723d08190b20affc6481d5338d4c31d824ac90970f4755302c764d6780bbb",
+          "reason": "Missing or empty artifact: shell_edge_metrics.csv"
+        },
+        {
+          "job": "1b161317078e4aed9f74492622e15788",
+          "started_at": "2026-12-27T20:28:40.969905+00:00",
+          "finished_at": "2026-12-27T20:28:41.830813+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "315699a94fc58fee63068b1a0370c20eb39945e3b95d665e99b6ab21d871ff88",
+          "job_sha256": "bdaa23ec696991d15f61e7691dcbfc3a5ae1dfe027e700d1a7a5fa8640996ba8",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "part_id": 7
+          },
+          "program": "eff97b1a27d89bf997d8489829d109017c2ee394e973a1e3334d4c03caa741e8",
+          "source": "eff97b1a27d89bf997d8489829d109017c2ee394e973a1e3334d4c03caa741e8",
+          "recipe_sha256": "9703454cfb9dc76dab89c9bc46978e1e5de519e42b1f474dac21d5c651b28cf0",
+          "script_sha256": "7a006b9bdc79d87720a2acdb0f5f75899a3562f98736690e26f61f24b49b7cb0",
+          "artifacts": {
+            "shell_edge_metrics.csv": "8b2eee77b8cbee8ef502b05b34a5b5b09432c37945431f2cc06fd13ebbdda858"
+          }
+        },
+        {
+          "job": "1580dabcee5143bb8d29296f57082c33",
+          "started_at": "2026-12-27T20:28:41.915606+00:00",
+          "finished_at": "2026-12-27T20:28:42.694028+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "4a43c4e0834dd75975c5c91ef715dde805429c52253ea053f0abd34f80d499f1",
+          "job_sha256": "48ff3b13606933e191dfd76ff3d38d7ef2b26cfe5048302fcd554795756e0612",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "part_id": 999999
+          },
+          "program": "ff0c032b6d5087c709588fd12a1e8d3048fc16eca3acce814051471e79702831",
+          "source": "ff0c032b6d5087c709588fd12a1e8d3048fc16eca3acce814051471e79702831",
+          "recipe_sha256": "c7884ebe8c7087d23e4a4e0b6a97e130efa2c147be98b3fdaa4bed2bbee3c5db",
+          "script_sha256": "0197da899a81e28efe6921c293d353b412358034b303442f73d65128c0fdf2ea",
+          "reason": "Missing or empty artifact: shell_edge_metrics.csv"
+        }
+      ]
+    },
+    "shell_edge_topology": {
+      "case": "tests/test_shell_quality.py::test_shell_quality_native[shell_edge_topology]",
+      "group": "k",
+      "template_lf": "207d0640cfa44d30b6abc6e30a1eea0904134028be2c2b40cb3c0222f7c2c632",
+      "template_original": "16e70caae12e0b2b646ee77f1a802a801ef399147aa84cbc5266dfbac7bc3cab",
+      "definition_original": "8c82c6e70c678e998e9f9495d45305ce8f0d089b6d3bce6cb4f0ae9a1643aa6c",
+      "driver_original": "0de6748fb2f5254c35eb71fdb5d293922047862b062797bd97ada36145b17e4a",
+      "driver_lf": "db5199ebd82aeb2e9b6bd87262b4fb0b0661df2448c9fe341435c6d26d90ee1f",
+      "definition_lf": "2945463b908dbb2cf4176e43f784dcef2e9fa8b485314e858f164fad62482346",
+      "input_sha256": "77462c8b293aebab8a5aa93f33ac1d4ccd92ef79bf59e0f1eafb3d79ce15fc84",
+      "counts": {
+        "nodes": 17,
+        "elements": 10,
+        "states": 1
+      },
+      "csv_rows": {
+        "shell_edge_topology.csv": 20
+      },
+      "runs": [
+        {
+          "job": "2013f4feb14541d986b36a0f8e2fcbc8",
+          "started_at": "2026-12-27T20:28:42.733678+00:00",
+          "finished_at": "2026-12-27T20:28:44.943415+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "814150448d6438507e2ee87cd4e019dfa0f3d7de60b929bac230e30936b2d48b",
+          "job_sha256": "24df8ed4c8d623c353a26a1084ebfd328017c3304669c62d53b5394bc499f196",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "part_id": 11
+          },
+          "program": "592e3cfaec4d961ad8fb3de77ac1aa0e249f7d8172abed10da50cc8a06e74cc4",
+          "source": "592e3cfaec4d961ad8fb3de77ac1aa0e249f7d8172abed10da50cc8a06e74cc4",
+          "recipe_sha256": "b3b2aeb8a22e1c47a722827b656855cb10f5dbe1e03f0cef2ed148eb4742e508",
+          "script_sha256": "7b5a6b0923fe984c2751232e819dc5e6c499ffa5e5efb7b21ac31e9b7c60e2b6",
+          "artifacts": {
+            "shell_edge_topology.csv": "c1749483dcb2b2c37064935400d7ecd2c9360e5a583a100dfaa5bfec6b4b52fe"
+          }
+        },
+        {
+          "job": "fe4efaadd8fc4eefacf03d464daea031",
+          "started_at": "2026-12-27T20:28:45.017660+00:00",
+          "finished_at": "2026-12-27T20:28:47.422719+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "85ae677c985e9ff2dc37e52c8bebb4ac75b8fbdcf2fdb911cd538232ab8484d6",
+          "job_sha256": "c6c78606c574ffa3c8b9c7093ad18a978904e1df1b871568a5ac328d8cce6264",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "part_id": 999999
+          },
+          "program": "513bcccf5eedca76b0b84fe2a199b73c1235bb559f01c4fe45f7cf72d68f26c7",
+          "source": "513bcccf5eedca76b0b84fe2a199b73c1235bb559f01c4fe45f7cf72d68f26c7",
+          "recipe_sha256": "54f471dca954fc10166af724d0cac4f1897d340c998349710237d5085e1aafc9",
+          "script_sha256": "b27f33fd564578fdb1f1a9fa154c196e8304f4e7aef443dd7acfa0f86969c24c",
+          "reason": "Missing or empty artifact: shell_edge_topology.csv"
+        },
+        {
+          "job": "28ab46f779ca4a4da2b59e68099f52f3",
+          "started_at": "2026-12-27T20:28:47.697885+00:00",
+          "finished_at": "2026-12-27T20:28:48.217203+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "d3adb3c71c2178406fa67181ea4a2f46a5acb38d5fabdf03a4c379e5065f38a3",
+          "job_sha256": "7a87d68ef55774b1437dc6a0d64dba0540756c12ecc2a9fe78aa298fb82a3917",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "part_id": 11
+          },
+          "program": "592e3cfaec4d961ad8fb3de77ac1aa0e249f7d8172abed10da50cc8a06e74cc4",
+          "source": "592e3cfaec4d961ad8fb3de77ac1aa0e249f7d8172abed10da50cc8a06e74cc4",
+          "recipe_sha256": "378f8afa4729b14faa750c9e0cdcc0a3fe3109beb8a50ff62bb0152b135d7d84",
+          "script_sha256": "890a062de66b2be6de0eb6dfa9a895f68b4b1265675386dc056077c28edf91a0",
+          "artifacts": {
+            "shell_edge_topology.csv": "c1749483dcb2b2c37064935400d7ecd2c9360e5a583a100dfaa5bfec6b4b52fe"
+          }
+        },
+        {
+          "job": "81e7073c80a441abaf758dc89475df50",
+          "started_at": "2026-12-27T20:28:48.266541+00:00",
+          "finished_at": "2026-12-27T20:28:48.680241+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "8e0f41b368a5b49a2f80fd72b35817ab971561405ab9f2d8bec3c529e00e6a9c",
+          "job_sha256": "e776daa3201580cf52cd80154027d327ca1b58dd1381f6712f600822991541b7",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "part_id": 999999
+          },
+          "program": "513bcccf5eedca76b0b84fe2a199b73c1235bb559f01c4fe45f7cf72d68f26c7",
+          "source": "513bcccf5eedca76b0b84fe2a199b73c1235bb559f01c4fe45f7cf72d68f26c7",
+          "recipe_sha256": "50c88f4c423e9bbf027da1ab75c8d70bee85f848547d720e6f5cd250f569c6f6",
+          "script_sha256": "118c2ba5ad2358c9f9aac552f6706b8e437686015d2cbb6d75b58acb43edeac8",
+          "reason": "Missing or empty artifact: shell_edge_topology.csv"
+        }
+      ],
+      "input_file": "examples/native/quality/shells.k",
+      "input_lf_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c"
+    },
+    "shell_face_duplicates": {
+      "case": "tests/test_shell_quality.py::test_shell_quality_native[shell_face_duplicates]",
+      "group": "k",
+      "template_lf": "14022a93d7141858faa514397e96aeaccb4bd4c0093baa122bae088e448f5535",
+      "template_original": "c431db45fde583cc1aa6c238c29d09db2a146c64ecfbfa34a2f35d0f2110eb45",
+      "definition_original": "2d3812058286c26678bf6bc0638774a5c653e35cee82cae7ccc01db4b0714177",
+      "driver_original": "0de6748fb2f5254c35eb71fdb5d293922047862b062797bd97ada36145b17e4a",
+      "driver_lf": "db5199ebd82aeb2e9b6bd87262b4fb0b0661df2448c9fe341435c6d26d90ee1f",
+      "definition_lf": "0250f22d1f086cf0258190d65e9f06925da62e1821b8f085dfc855d6c222d394",
+      "input_sha256": "77462c8b293aebab8a5aa93f33ac1d4ccd92ef79bf59e0f1eafb3d79ce15fc84",
+      "counts": {
+        "nodes": 17,
+        "elements": 10,
+        "states": 1
+      },
+      "csv_rows": {
+        "shell_face_duplicates.csv": 9
+      },
+      "runs": [
+        {
+          "job": "de5228d348974dad824dfad3e54027e7",
+          "started_at": "2026-12-27T20:28:48.809817+00:00",
+          "finished_at": "2026-12-27T20:28:50.925928+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "68ef9be59c27988222b3726b3ca99da9a2da74246c5cd135945aed352e6636b2",
+          "job_sha256": "37b80e8af26707dcee12c17c54f57739c1601c84fbe4b90f447d0cb838b23748",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "part_id": 11
+          },
+          "program": "43a18e432c38ac2c5dcd3f9aa09f1a48314f272d3a7ed14ba65aebd26510c0b6",
+          "source": "43a18e432c38ac2c5dcd3f9aa09f1a48314f272d3a7ed14ba65aebd26510c0b6",
+          "recipe_sha256": "bd574374fd92563b6a4d29a57dc594c442743f7410816c89af3e08051d78652d",
+          "script_sha256": "ece5ccc8af0561c7130ee0a7838a4e02ec160a282f888d8ee4c9a4ad57888f73",
+          "artifacts": {
+            "shell_face_duplicates.csv": "30b1242c2de78db4a453c54a873c8a06aef8029a839da9f107347f935a02b087"
+          }
+        },
+        {
+          "job": "04140f07c2ce48008a3c0ae88a63bd52",
+          "started_at": "2026-12-27T20:28:50.993363+00:00",
+          "finished_at": "2026-12-27T20:28:53.121623+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "1f06d7e0ab260128b8771ed60f8091110278dcbc6fa4b3cd039d56e86ccf89d3",
+          "job_sha256": "0b6058556d5e034bafcf0d64dbc2a7d7d40d5aabacd9d4a2bd01be3ef34075d5",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "part_id": 999999
+          },
+          "program": "cc8183b541d45f51c1859f0b513634f0887ec5274134579f7f33dc8512a4e0c2",
+          "source": "cc8183b541d45f51c1859f0b513634f0887ec5274134579f7f33dc8512a4e0c2",
+          "recipe_sha256": "44dad014ea5250a641a28bec1f406f63b4731bb92bdfd831068426d6655de6b6",
+          "script_sha256": "a66b67dfce8e5ce21837b5e804cb1cb42c1d74547954f7b91a1501a9dd46531b",
+          "reason": "Missing or empty artifact: shell_face_duplicates.csv"
+        },
+        {
+          "job": "f712f2adfe7b48268a47cf044f8afbbd",
+          "started_at": "2026-12-27T20:28:53.205885+00:00",
+          "finished_at": "2026-12-27T20:28:53.593719+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "7b68c55daae9418d6251437ce227ba716e83ef9ba1946e26e6fd55d47d9ec052",
+          "job_sha256": "2862db9ad1872351a3604f2f1c43c1308537b152d618b5864a74493bdfeb81a8",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "part_id": 11
+          },
+          "program": "43a18e432c38ac2c5dcd3f9aa09f1a48314f272d3a7ed14ba65aebd26510c0b6",
+          "source": "43a18e432c38ac2c5dcd3f9aa09f1a48314f272d3a7ed14ba65aebd26510c0b6",
+          "recipe_sha256": "6a1b6574105a05e4da6ca10271ba432edc461768d41629b8aabb8c956954acf9",
+          "script_sha256": "34e5d90fa00ee939fe515879d8bc45b48435e97a5a7f763834b4077340c6bb74",
+          "artifacts": {
+            "shell_face_duplicates.csv": "30b1242c2de78db4a453c54a873c8a06aef8029a839da9f107347f935a02b087"
+          }
+        },
+        {
+          "job": "bd79d24fac8e4d219c4324c8be66b2f6",
+          "started_at": "2026-12-27T20:28:53.638618+00:00",
+          "finished_at": "2026-12-27T20:28:54.025756+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "90eb81923449d2072035904eaaebebaab68de3d6ad74c86ef31e58f5b01285e9",
+          "job_sha256": "8b587a47a87813677938c3223f1ffcb9924103be40a4db14c00648e3d51e0139",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "part_id": 999999
+          },
+          "program": "cc8183b541d45f51c1859f0b513634f0887ec5274134579f7f33dc8512a4e0c2",
+          "source": "cc8183b541d45f51c1859f0b513634f0887ec5274134579f7f33dc8512a4e0c2",
+          "recipe_sha256": "d993bc5f1c5a3952429d70e11410f792f076f71dd9e5cba304cc6f25a5c5aee6",
+          "script_sha256": "10bb580d5a4b25125313295d8c15dd3c0b279a0d9323efec6b8ec4d5bda4b671",
+          "reason": "Missing or empty artifact: shell_face_duplicates.csv"
+        }
+      ],
+      "input_file": "examples/native/quality/shells.k",
+      "input_lf_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c"
+    },
+    "shell_set_members": {
+      "case": "tests/test_part_set_recipes.py::test_part_set_native[shell_set_members]",
+      "group": "k",
+      "template_lf": "ffc35cc34ad1d3ccd893d1056903141b7b3056e8ecc59f305425fc71675a7c15",
+      "template_original": "e01e28985650246e82a4ca8ec3026aade7d911822c9c2215310884ba81e73038",
+      "definition_original": "486d948139efa0a4468d6e0bc5975a2feecf043a1d376d8ab1ec062f8d7a30e3",
+      "driver_original": "91588f39043736210e3c0ac2138864f5c94029207c941dd52d9e59c5aecbbe3a",
+      "driver_lf": "fea21de6c7c969f7f75aed71e417bf29f080f5c15aa3754bf4baaa58d2963747",
+      "definition_lf": "14302e4834a0f7d183f77d876f8a24025cf9191aeb21b2d567f8071413ba41f8",
+      "input_sha256": "9d149fca7dc94129dff60ff6138d7e83c76ca3e1f170b1a64a24b628dd5a1cb5",
+      "counts": {
+        "nodes": 6,
+        "elements": 2,
+        "states": 1
+      },
+      "csv_rows": {
+        "shell_set.csv": 2
+      },
+      "runs": [
+        {
+          "job": "6e9ddefd992049e9893645c8672787c6",
+          "started_at": "2026-12-27T20:28:54.065724+00:00",
+          "finished_at": "2026-12-27T20:28:56.415446+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "61e632ecf15b827e68a454c51fa149448da53ed6ecb2cc638611fafdacea54ec",
+          "job_sha256": "ff2d9e9a9f28c53bc8c948e69619fbb55f653295963997d745f7faaadb778caa",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "set_id": 31
+          },
+          "program": "a663b4bdf49585c9bdb1c35068238122b057641cb8d40fe1c69c638a5afd39b9",
+          "source": "a663b4bdf49585c9bdb1c35068238122b057641cb8d40fe1c69c638a5afd39b9",
+          "recipe_sha256": "533289150a6a5d9f913be70739d18ddffe8dd535cbe50509ac0675bc887f78c5",
+          "script_sha256": "533d1598eb955bf10bb32875e6d02c5495eaa1351882d628166b41e969af6b73",
+          "artifacts": {
+            "shell_set.csv": "cdddcba5f8a354a176e08129479be89d49f5819bd8a4d8cec1da8bebe599f987"
+          }
+        },
+        {
+          "job": "5cc9a9b903f44ec88cb3a1ff20863c32",
+          "started_at": "2026-12-27T20:28:56.447863+00:00",
+          "finished_at": "2026-12-27T20:28:58.502003+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "351413c43bef60351475bb7bdbecca85290a219b08343ec806498484d91b172d",
+          "job_sha256": "307fb009b2fb978c2b4b7c17943e27de3a8b5c1bc4e2387594b0375ba21cd45e",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "set_id": 999999
+          },
+          "program": "1c70dad04cb6fe9717d0662569344fbd21105e8f94d54c3b21f4733e6e7882b3",
+          "source": "1c70dad04cb6fe9717d0662569344fbd21105e8f94d54c3b21f4733e6e7882b3",
+          "recipe_sha256": "9a8a6cc6dd74b04ee50a0f6b7a8a01048fe00c7bd95733b64157811d8c97e4b7",
+          "script_sha256": "50ee8ff97d056a439a55f097702b18aeec1008a31760fc9f13339b2081a27224",
+          "reason": "Missing or empty artifact: shell_set.csv"
+        },
+        {
+          "job": "16f99009fded4edbb167513aa827efb2",
+          "started_at": "2026-12-27T20:28:58.542118+00:00",
+          "finished_at": "2026-12-27T20:28:59.195569+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "2528f5ac9a31fbc246bfe52672b3f597c871bf3ac171e623331d73cc4c97e340",
+          "job_sha256": "99aee4839221a2ea229876155b6980bbeeab4810ed4922bd37a2884b0a6e0208",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "set_id": 31
+          },
+          "program": "a663b4bdf49585c9bdb1c35068238122b057641cb8d40fe1c69c638a5afd39b9",
+          "source": "a663b4bdf49585c9bdb1c35068238122b057641cb8d40fe1c69c638a5afd39b9",
+          "recipe_sha256": "dbfb7c047e6827effd407ed7c77929e72069758152ffc6be17970f0948531dee",
+          "script_sha256": "fb0588a8e87518e21e588e0a32fb31bf320181bb7ffccaf2782066284eab27b8",
+          "artifacts": {
+            "shell_set.csv": "cdddcba5f8a354a176e08129479be89d49f5819bd8a4d8cec1da8bebe599f987"
+          }
+        },
+        {
+          "job": "f0e9f90e08244f43894afbdd60e5afe7",
+          "started_at": "2026-12-27T20:28:59.242041+00:00",
+          "finished_at": "2026-12-27T20:28:59.689054+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "0c4f5984e386d7e82f2d8c24560db054cc7eca603aaa0235eafd2e674dce53fa",
+          "job_sha256": "3596f005d214dc568133b33e0efc9ceda09706163459817a1af0cde3868161e9",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "set_id": 999999
+          },
+          "program": "1c70dad04cb6fe9717d0662569344fbd21105e8f94d54c3b21f4733e6e7882b3",
+          "source": "1c70dad04cb6fe9717d0662569344fbd21105e8f94d54c3b21f4733e6e7882b3",
+          "recipe_sha256": "e35f55415f266c0ccb3dcb777957851587487b65e728e8018cf7841029aab486",
+          "script_sha256": "5710876e9d20e5447a74b7edd0bc3849f8c0c6a8cfecb106a1a6786fade74e84",
+          "reason": "Missing or empty artifact: shell_set.csv"
+        }
+      ],
+      "input_file": "examples/native/part_sets/panels.k",
+      "input_lf_sha256": "bb9a077c809e52c1025a7c2c8ff2d34d121c4e8efe053506eda95beff04cb91d"
+    },
+    "shell_warpage": {
+      "case": "tests/test_shell_quality.py::test_shell_quality_native[shell_warpage]",
+      "group": "k",
+      "template_lf": "757229b27a69573c8caa032a713e5d16a5ce4b7d1c1d9c8e48fef9de5bdcae4c",
+      "template_original": "1eda4459b40d805f98b793c6f6608e786f27c81d3ad28481c925d688e58f3fa1",
+      "definition_original": "6d5ce516a3cf71d7b4c5e7993ab6eff8b48e18caa0ff00345c8007aa6e495e6f",
+      "driver_original": "0de6748fb2f5254c35eb71fdb5d293922047862b062797bd97ada36145b17e4a",
+      "driver_lf": "db5199ebd82aeb2e9b6bd87262b4fb0b0661df2448c9fe341435c6d26d90ee1f",
+      "definition_lf": "699b502faf783e21f5322f299b400c8d2bce0e0e395d976bff2e416642715eba",
+      "input_sha256": "77462c8b293aebab8a5aa93f33ac1d4ccd92ef79bf59e0f1eafb3d79ce15fc84",
+      "counts": {
+        "nodes": 17,
+        "elements": 10,
+        "states": 1
+      },
+      "csv_rows": {
+        "shell_warpage.csv": 9
+      },
+      "runs": [
+        {
+          "job": "c2b57b4e4877411d900d1a2e95260597",
+          "started_at": "2026-12-27T20:28:59.764270+00:00",
+          "finished_at": "2026-12-27T20:29:01.851233+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "2df8c1d8c064787f9e6b4a3028adbe78064fe9976c7936ca2f15637ec9882c23",
+          "job_sha256": "26fc8da55696a89230b7751e718153215d1b511bcedb1d7e4257361313b886af",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "part_id": 11
+          },
+          "program": "be4ef57c21beaed54fa828cfe4815f414cd392872f044918460c0ae1ec905386",
+          "source": "be4ef57c21beaed54fa828cfe4815f414cd392872f044918460c0ae1ec905386",
+          "recipe_sha256": "885d2bd78b55e765f212687ceec12060b65027ff7369784a34ac40c45db4f8dc",
+          "script_sha256": "fe4d9a38ba6041d575624b1a7903fe6477363ac4e18d74cf66e00755d3e6a1dd",
+          "artifacts": {
+            "shell_warpage.csv": "12246e00fa698856023386f895cc8688825b769e333507f4219644bdae3ebd22"
+          }
+        },
+        {
+          "job": "78fc5842197a44fdbfc55bf74e5cbb39",
+          "started_at": "2026-12-27T20:29:01.910218+00:00",
+          "finished_at": "2026-12-27T20:29:04.183724+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "6685a0b90aadf7d0ba7f60d524c19aa94b4e1c0962504a313ac0955e1e1b66bf",
+          "job_sha256": "07a768a18edfd126699a4ed3f5523a4db176a1eb9530dccaa453d2a21834ad3b",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "part_id": 22
+          },
+          "program": "d6e151b10ebbb059555ec6e4deb8339be3992142091da0ecbc6ef601065ba74b",
+          "source": "d6e151b10ebbb059555ec6e4deb8339be3992142091da0ecbc6ef601065ba74b",
+          "recipe_sha256": "65f6b2df388d21a0d43a5d5602c1e4cd6c1bbcbd04ce027d9714928d93de6a0e",
+          "script_sha256": "1e4bb01ace8dbe7a357efa55b444ff427f92edb1262d1caa2d56adef289cafc4",
+          "reason": "Missing or empty artifact: shell_warpage.csv"
+        },
+        {
+          "job": "14b5bf5adb544d008a45123f25f03da4",
+          "started_at": "2026-12-27T20:29:04.228287+00:00",
+          "finished_at": "2026-12-27T20:29:04.716830+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "946d37bc29287caa685cd66c485bd3882f5c3d14c9508d50198766b2fb4ae295",
+          "job_sha256": "5771e1f486d79dd0a1ec0a63d22c157dafeb6e9b4b7b690f732c3da92d3a4f08",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "part_id": 11
+          },
+          "program": "be4ef57c21beaed54fa828cfe4815f414cd392872f044918460c0ae1ec905386",
+          "source": "be4ef57c21beaed54fa828cfe4815f414cd392872f044918460c0ae1ec905386",
+          "recipe_sha256": "fab508b10452628e74374369911b3e7cf9cc6e51739f31e22dd6fc93f734e585",
+          "script_sha256": "8872a2a9f4c9a204fd04cb7fe5ff9b52f651595e0697c013307bf3c975d7f18e",
+          "artifacts": {
+            "shell_warpage.csv": "12246e00fa698856023386f895cc8688825b769e333507f4219644bdae3ebd22"
+          }
+        },
+        {
+          "job": "aa597cab607549acb72ccb0a9e60900f",
+          "started_at": "2026-12-27T20:29:04.788577+00:00",
+          "finished_at": "2026-12-27T20:29:05.301967+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "33d477467c850a2ea5d737652741ed10739cd1058a22aa9a325301b66870290d",
+          "job_sha256": "5669fbea1869fa5d6415ee3a14bf7ca03b617e5068e724a687d3007ba5936655",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "part_id": 22
+          },
+          "program": "d6e151b10ebbb059555ec6e4deb8339be3992142091da0ecbc6ef601065ba74b",
+          "source": "d6e151b10ebbb059555ec6e4deb8339be3992142091da0ecbc6ef601065ba74b",
+          "recipe_sha256": "b180bb879952820e05f6f2b785ddb0f21e9458af05af36551ba750e6a2f3c534",
+          "script_sha256": "c55213a04513fb5bbad7d280dba685e91b92ab5bd20a75716c4c438b15b3dfcd",
+          "reason": "Missing or empty artifact: shell_warpage.csv"
+        }
+      ],
+      "input_file": "examples/native/quality/shells.k",
+      "input_lf_sha256": "a4411938ae445fd0ae95306151cf8b6a815867e7c5f4c3c41ba59d815045e28c"
+    },
+    "snapshot": {
+      "case": "tests/test_recipes_native.py::test_builtin_recipe[snapshot]",
+      "group": "k",
+      "template_lf": "456829ef94f20fb9645a609110253db053dbd8ebd9e2c58e9a841c95410f243c",
+      "template_original": "bd47b1538c676abc570ab854f30d8083b5d6e11cb468a4dafe0d1ca4984dae8e",
+      "definition_original": "51d0f7d00d8c9a87aa340c82abf6b40befc141c7847439af59734b76f2dff001",
+      "driver_original": "e0befa152fd4497fc1b5adeb0801d6e00f619427644dd4b21668315523e4dea8",
+      "driver_lf": "8a248a759a999501461e955cd1cf0b4697ef1c26d4d7705d3885ee90dbdda24e",
+      "definition_lf": "46ae2351bf29afa96409d468979b8e49ddb17ae72b8866606f802c4c2573cbe8",
+      "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+      "counts": {
+        "nodes": 8,
+        "elements": 3,
+        "states": 1
+      },
+      "csv_rows": {},
+      "runs": [
+        {
+          "job": "d57b76b8df0044bf9feef3b990c2e257",
+          "started_at": "2026-12-27T20:29:05.538346+00:00",
+          "finished_at": "2026-12-27T20:29:08.683592+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "224d542a8cd9abc6aac0a45c144fe61818480b5fa4eb07a96903beac252773b3",
+          "job_sha256": "15bb8ad620d99c10a7d207a8ceb2e33f7cc9c16742cdd738bf3e9e68a6aa733f",
+          "commands_sha256": "f8eae45813a6374f1306d65b7e00ddcdf27d1a765bb8681b3e53537ff1e76d4b",
+          "status": "succeeded",
+          "parameters": {},
+          "program": "bd47b1538c676abc570ab854f30d8083b5d6e11cb468a4dafe0d1ca4984dae8e",
+          "source": "bd47b1538c676abc570ab854f30d8083b5d6e11cb468a4dafe0d1ca4984dae8e",
+          "recipe_sha256": "fd2cf3407e329ce335c19f6b858682f599bd59ac45232e1eae483fd34efd3f9c",
+          "script_sha256": "a596fb3a76d61e8ec1ef6df702388ba97b14a2c42a2ac818c863219c174327d6",
+          "artifacts": {
+            "image.png": "e6a724446981736341495681f766112bd60e7abdd2b0b78aae2e47c2e96547f9"
+          }
+        }
+      ]
+    },
+    "tetra_signed_volume": {
+      "case": "tests/test_geometry_recipes.py::test_geometry_native[tetra_signed_volume]",
+      "group": "k",
+      "template_lf": "1b871ff83ebeab2575ee8ed1b6ce383931261d50cb2c4c8247bf163d4cd713a2",
+      "template_original": "8d08da67b3b41fa53491b84c66a8c2b75c7755fdf933d0ec3dec58eeffa68839",
+      "definition_original": "fbbfc97e771c1026c082fc001ef161abd01cb8db030cb97da58733559f7fdb68",
+      "driver_original": "2adf722d37819e0907255524c7d8fae24f9229910397d0483ff2df6843e22f7b",
+      "driver_lf": "52861bb8ac310523ae51c24a5ec4f9f9e5fbb58c670b0a29cd229448e7ce6a88",
+      "definition_lf": "59e7939af2fc629d88f4670cfa07741ead60eca3c521baf736bdd56f792f7027",
+      "input_sha256": "1100dd1adb2ee187d3665e551c3f2857d219af51f113d28b8244e1631875cc25",
+      "counts": {
+        "nodes": 7,
+        "elements": 5,
+        "states": 1
+      },
+      "csv_rows": {
+        "tetra_signed_volume.csv": 1
+      },
+      "runs": [
+        {
+          "job": "ce3e1348dfcc4356ba3beb2e54c5c9a0",
+          "started_at": "2026-12-27T20:29:09.071971+00:00",
+          "finished_at": "2026-12-27T20:29:11.564830+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "c6eb8f2cbbaaea1ce6946eea78691415010c09f2389c748746eb9bf41e58cc1b",
+          "job_sha256": "f86836087b9efd0db82c8fe6d6760a011de01b1fd09344346cbe1969d962d344",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "a_id": 11,
+            "b_id": 23,
+            "c_id": 37,
+            "d_id": 41
+          },
+          "program": "4b8cc59f7e5017e43487412422d981d2b8d58b1b3bf397b7f8a409e12a5db76b",
+          "source": "4b8cc59f7e5017e43487412422d981d2b8d58b1b3bf397b7f8a409e12a5db76b",
+          "recipe_sha256": "ab714f2bf1fd74179403e302155cb7c01c8f81af3579c74519f5f7c529668007",
+          "script_sha256": "43d41bb5b1d412cb1ab35db915245ae47435c8c7d3dafa4190dbd939825db9de",
+          "artifacts": {
+            "tetra_signed_volume.csv": "c6162216cade0ef8c2e7e7b52ad0694a9f3ef1a40db77aed5a88b7b74e61ffd1"
+          }
+        },
+        {
+          "job": "1b17b7a9329f475f95193b91140ce44c",
+          "started_at": "2026-12-27T20:29:11.631377+00:00",
+          "finished_at": "2026-12-27T20:29:13.870931+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "b1e1315b0967f063db934b971ce356488672e1e47e84944807030a1500e930e2",
+          "job_sha256": "ee9cbff2896cbbad21efa017b8658169aca8dcc341db0c9f7c1488feb50818cd",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "a_id": 11,
+            "b_id": 23,
+            "c_id": 37,
+            "d_id": 67
+          },
+          "program": "e22545f8e5ef1b8103d1120051063afc0ff18d8dbddd1596b9c9accab1c392de",
+          "source": "e22545f8e5ef1b8103d1120051063afc0ff18d8dbddd1596b9c9accab1c392de",
+          "recipe_sha256": "652319841f2cd2867e8d86d4d3332923b5e86a0772534c6cc95987ebe8d23502",
+          "script_sha256": "41e1fddebde06d6f3ecc940d009c6888d811ddaa0621fe048ad90459b48d2540",
+          "reason": "Missing or empty artifact: tetra_signed_volume.csv"
+        },
+        {
+          "job": "55ea1133fa574d33ab0df99f22abf410",
+          "started_at": "2026-12-27T20:29:13.923311+00:00",
+          "finished_at": "2026-12-27T20:29:14.394540+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "85fcef541cd407272bc8ff63866297798e95fea354c2bc7f62cb73a7caabceab",
+          "job_sha256": "d1b7821f2f41ba5fac87ffb7f975eea25aaa954ea1adc4f7520e250c61b330ec",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "a_id": 11,
+            "b_id": 23,
+            "c_id": 37,
+            "d_id": 41
+          },
+          "program": "4b8cc59f7e5017e43487412422d981d2b8d58b1b3bf397b7f8a409e12a5db76b",
+          "source": "4b8cc59f7e5017e43487412422d981d2b8d58b1b3bf397b7f8a409e12a5db76b",
+          "recipe_sha256": "07e4dd756c9841f1384b5fa56d58fed73cb1333c7cefbc4d13ddd6d7cf449197",
+          "script_sha256": "334fe5a3224d46bc97fd5591680762ea13c35ad128f8ef4c00879d65c6c48c0d",
+          "artifacts": {
+            "tetra_signed_volume.csv": "c6162216cade0ef8c2e7e7b52ad0694a9f3ef1a40db77aed5a88b7b74e61ffd1"
+          }
+        },
+        {
+          "job": "098d741fa23346329e8ee45078e41c24",
+          "started_at": "2026-12-27T20:29:14.438614+00:00",
+          "finished_at": "2026-12-27T20:29:14.907351+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "86d217696ce50c5bfb656c0fa8132b8cfb4bece5898bc2d4fb8fa65731a2b33b",
+          "job_sha256": "10cbdd81c16f21eaf1ee694314ba36e8b2e520d8299c2f18790f2fa028845d87",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "a_id": 11,
+            "b_id": 23,
+            "c_id": 37,
+            "d_id": 67
+          },
+          "program": "e22545f8e5ef1b8103d1120051063afc0ff18d8dbddd1596b9c9accab1c392de",
+          "source": "e22545f8e5ef1b8103d1120051063afc0ff18d8dbddd1596b9c9accab1c392de",
+          "recipe_sha256": "266edd617341ce3eb302bd9de379f6301eb7d29c6af3eadcaaf033b6eafae53b",
+          "script_sha256": "9a604da225f0e129f2cc72b4c38554524420cb6cbc28a7bb23c88bcde5e05078",
+          "reason": "Missing or empty artifact: tetra_signed_volume.csv"
+        }
+      ],
+      "input_file": "examples/native/geometry/points.k",
+      "input_lf_sha256": "93b8c3c72a2a04c6d720f6c700a5ad149d9b3eeb31c34b005773cb87913af958"
+    },
+    "translate_nodes": {
+      "case": "tests/test_recipes_native.py::test_builtin_recipe[translate_nodes]",
+      "group": "k",
+      "template_lf": "c2d073677a32f1629867f95177a3d8beb2e86b2035d60557ef420f614edf2d7b",
+      "template_original": "50bd65fa28e714013225884c387a290bb522dbe7e3f6d0f2fe2ac1471680955d",
+      "definition_original": "8fdf318be97aa161b9042cf0c9b816a2e2525fb90232cba2d93a83c176c6855c",
+      "driver_original": "e0befa152fd4497fc1b5adeb0801d6e00f619427644dd4b21668315523e4dea8",
+      "driver_lf": "8a248a759a999501461e955cd1cf0b4697ef1c26d4d7705d3885ee90dbdda24e",
+      "definition_lf": "ef9610312b566401cc322fa4f7d2192781c5b08206a0b90438edfec6b33ad7ee",
+      "reopen": {
+        "job": "93439bc6c48249c9b8744755a10c549e",
+        "started_at": "2026-12-27T20:29:18.752018+00:00",
+        "finished_at": "2026-12-27T20:29:21.129695+00:00",
+        "mode": "c",
+        "returncode": 0,
+        "engine_sha256": "1c954060cff08c3925425474454313325d64f9039d0798d0b9042100da14db8d",
+        "job_sha256": "ea49993f966fc06777364333ed2bf55cdb41587eeff310fc01db1d4064f268be",
+        "commands_sha256": "9c0649ba42ea54137d9cb226ee8fd842e67b0d1e1daab040cf5c5d4ebd802ba4",
+        "input_sha256": "6af080c256172c216a8f80ae88bef1edad9ec1b11691baa3e94da04eff9681a0",
+        "counts": {
+          "nodes": 8,
+          "elements": 3,
+          "states": 1
+        }
+      },
+      "input_sha256": "fc25a7ce6896e97aaf142f53cbe47f63e96be8a716a1115ed32becfeba295c43",
+      "counts": {
+        "nodes": 8,
+        "elements": 3,
+        "states": 1
+      },
+      "csv_rows": {},
+      "runs": [
+        {
+          "job": "5caa5e0ea2d44b5b97093aca1a45c956",
+          "started_at": "2026-12-27T20:29:15.120069+00:00",
+          "finished_at": "2026-12-27T20:29:17.813507+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "99f1630b66a0456285c44eca073fd2cfddcceab2b65c7caa4f502ced09ddf387",
+          "job_sha256": "26f37c327a30ae2d619c3d53c3ca4418ac2139fa06cd00f633509306024ff7c0",
+          "commands_sha256": "56e846d01250d86a1d7d707c2b661452547fea2d46e34db352d80609dfb04d9b",
+          "status": "succeeded",
+          "parameters": {
+            "dx": 1,
+            "dy": 2,
+            "dz": 3
+          },
+          "program": "82fc1f2dc4dbd85a3861985291641db771a88f0b116c0bee29fb0095c2f84164",
+          "source": "82fc1f2dc4dbd85a3861985291641db771a88f0b116c0bee29fb0095c2f84164",
+          "recipe_sha256": "1cb815f5489508fa9109680e7ec61925e8ca2048a54d7995c59b2324ce85fa7f",
+          "script_sha256": "344ca982cfafaf6d76fdf9f41f82a89f03e4def7a364ef6a4a395dd810e90196",
+          "artifacts": {
+            "translated.k": "6af080c256172c216a8f80ae88bef1edad9ec1b11691baa3e94da04eff9681a0"
+          }
+        }
+      ]
+    },
+    "triangle_normal": {
+      "case": "tests/test_geometry_recipes.py::test_geometry_native[triangle_normal]",
+      "group": "k",
+      "template_lf": "850516f3b41f39d1fc93a7997c580f0c748af1a4c7c6dda8d910175a528e3316",
+      "template_original": "a26807aa863c333c3172147e52b62db2c02b624c42b18c2728b870ae1b9489e4",
+      "definition_original": "30fa5f0d096fade3afbc2fdc14ab189f0b746a72b4dde295c7407bb1d41ea55e",
+      "driver_original": "2adf722d37819e0907255524c7d8fae24f9229910397d0483ff2df6843e22f7b",
+      "driver_lf": "52861bb8ac310523ae51c24a5ec4f9f9e5fbb58c670b0a29cd229448e7ce6a88",
+      "definition_lf": "5cab222ece8ff5f7a462fa829693659526ace291effb593214392acf864c5558",
+      "input_sha256": "1100dd1adb2ee187d3665e551c3f2857d219af51f113d28b8244e1631875cc25",
+      "counts": {
+        "nodes": 7,
+        "elements": 5,
+        "states": 1
+      },
+      "csv_rows": {
+        "triangle_normal.csv": 1
+      },
+      "runs": [
+        {
+          "job": "3eceae15dc4541c7bb3de1a459149131",
+          "started_at": "2026-12-27T20:29:21.236187+00:00",
+          "finished_at": "2026-12-27T20:29:23.803261+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "dbd18c15dc33cf71178d08cf9f233b86e4adac022d39328088e873d5b6e06336",
+          "job_sha256": "d162647dc11296b164b98f43cd8f6234645da098e4b9cc9f8fe5e4847298f304",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "a_id": 11,
+            "b_id": 23,
+            "c_id": 37
+          },
+          "program": "18fd354f50522ddc81b145147f947e23c384d7b22b5358ca28390ed4b8f94ec0",
+          "source": "18fd354f50522ddc81b145147f947e23c384d7b22b5358ca28390ed4b8f94ec0",
+          "recipe_sha256": "e774266a6069c107e716d7f19f3ceeeb05c48e48ed843b7abb24a2369e30c683",
+          "script_sha256": "c9db4407d4c65224fb0c706237da35e90962fa65a060113d3b01be6ca91403e7",
+          "artifacts": {
+            "triangle_normal.csv": "9babe0b70c5f1ea5f987afc1d3bce2c679fb2d3d6d427821671ba41a7da90827"
+          }
+        },
+        {
+          "job": "cda6358a51e2484fb613df58ddd2ab75",
+          "started_at": "2026-12-27T20:29:23.834034+00:00",
+          "finished_at": "2026-12-27T20:29:26.015467+00:00",
+          "mode": "c",
+          "returncode": 0,
+          "engine_sha256": "a1483c74d29d1898b6400c474339d605fe8515fecf32c9f568acd04ba80094ab",
+          "job_sha256": "da7d5d453454fbed4d18d25e363a5a0376737de9bae457eb99c8d296605c5e7a",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "a_id": 11,
+            "b_id": 23,
+            "c_id": 67
+          },
+          "program": "d5f1ed8d4a70cdaee9af884cf3f669692aedc33480ca37a8d5c6383f9a44a263",
+          "source": "d5f1ed8d4a70cdaee9af884cf3f669692aedc33480ca37a8d5c6383f9a44a263",
+          "recipe_sha256": "3f39ec22163c9a916ccccb1e0bd5289cc30b3beb1d33f2e9a6bd4f25bcf8b041",
+          "script_sha256": "d730293502919705e2276fa1c2d98a8ee6c5d648be77723b31fad54277573bdd",
+          "reason": "Missing or empty artifact: triangle_normal.csv"
+        },
+        {
+          "job": "e9319226c62b49158040a244c1de625d",
+          "started_at": "2026-12-27T20:29:26.064682+00:00",
+          "finished_at": "2026-12-27T20:29:26.584210+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "e659fe606e511b8209386e81b8147b28e22f503a543cfc4e2ca4e9921ff507bb",
+          "job_sha256": "39d49c87cb342ffa863bd6800d8df6f6ed1cf9a8f10b25c72535f5e8621d9d42",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "succeeded",
+          "parameters": {
+            "a_id": 11,
+            "b_id": 23,
+            "c_id": 37
+          },
+          "program": "18fd354f50522ddc81b145147f947e23c384d7b22b5358ca28390ed4b8f94ec0",
+          "source": "18fd354f50522ddc81b145147f947e23c384d7b22b5358ca28390ed4b8f94ec0",
+          "recipe_sha256": "887e37985b5cbc167fb8cb8a5a66dd04b5137119758e344c19bd7e974a030b4a",
+          "script_sha256": "74b8d75e51f60f46718747b2157142fe9b06905d5afe21e1193fd1738b109aa6",
+          "artifacts": {
+            "triangle_normal.csv": "9babe0b70c5f1ea5f987afc1d3bce2c679fb2d3d6d427821671ba41a7da90827"
+          }
+        },
+        {
+          "job": "bbb41a28d1b54a3181b8d0158dc1d6a3",
+          "started_at": "2026-12-27T20:29:26.625895+00:00",
+          "finished_at": "2026-12-27T20:29:27.186346+00:00",
+          "mode": "runc",
+          "returncode": 0,
+          "engine_sha256": "868b2541c9f9439716b8cb442dcf012dd2a32f46071f2a90ecde6c7d1607d850",
+          "job_sha256": "11ec086e58e931de50e4d6306afbb3f05dd1ebab956cc7199a674c6f6b13428f",
+          "commands_sha256": "ce60d77a34d80f6a846bbc906eb0262ed6b90e3fcbf155e9cb1491b89730e98b",
+          "status": "failed",
+          "parameters": {
+            "a_id": 11,
+            "b_id": 23,
+            "c_id": 67
+          },
+          "program": "d5f1ed8d4a70cdaee9af884cf3f669692aedc33480ca37a8d5c6383f9a44a263",
+          "source": "d5f1ed8d4a70cdaee9af884cf3f669692aedc33480ca37a8d5c6383f9a44a263",
+          "recipe_sha256": "5ad34a80164e86b2cf2eb26f51015b80a326f4cb7bd2356777b6724c9d9e1ef1",
+          "script_sha256": "e5cda76f6c8fa29853eb3f2e01272fdb1d96958ba3bc8ca3832e97cef6f6c350",
+          "reason": "Missing or empty artifact: triangle_normal.csv"
+        }
+      ],
+      "input_file": "examples/native/geometry/points.k",
+      "input_lf_sha256": "93b8c3c72a2a04c6d720f6c700a5ad149d9b3eeb31c34b005773cb87913af958"
+    }
+  }
+}

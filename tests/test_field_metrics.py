@@ -7,8 +7,7 @@ Verifies:
 3. Mask strategies (alive, all, deleted) filter correctly, and extrema return entity ID and state.
 4. Public state numbers are 1-based (-1 or "last" for the last state); anything else is refused
    before a job is created, never wrapped.
-5. Part filtering by user part ID (the story: all elements of the target plate), including files
-   that only carry part_titles_ids.
+5. Part filtering by stored user IDs and rejection of unconfirmed title IDs.
 6. Export to CSV / NPZ and round-trip verification with read_field.
 7. Error handling, input validation, and JobResult/v1 contract compliance.
 8. Opt-in public corpus validation (LSPP_CORPUS_DIR): target-plate maximum on a solid penetration
@@ -578,71 +577,91 @@ def raw_arrays(path: Path) -> dict:
     return {str(getattr(k, "value", k)): v for k, v in D3plot(str(path)).arrays.items()}
 
 
-def user_part_ids(arrays: dict) -> np.ndarray:
-    key = "part_ids" if np.asarray(arrays.get("part_ids", [])).size else "part_titles_ids"
-    return np.asarray(arrays[key]).reshape(-1)
-
-
 def test_corpus_story_target_plate_maximum(tmp_path: Path) -> None:
-    """Story on d3plot_projectile: target plate (part 2) triaxiality and Lode parameter, deleted
-    elements excluded, maximum element; checked against an independent read of the raw arrays."""
+    """Reject unconfirmed Part IDs and check the whole field and the second stored group."""
     source = corpus_d3plot("result.ansys__example-data.result_files.d3plot_projectile")
     service = Service(Settings(tmp_path / "work", allowed_roots=(source.parent,)))
     arrays = raw_arrays(source)
-    owner = user_part_ids(arrays)[np.asarray(arrays["element_solid_part_indexes"]).reshape(-1)]
-    in_plate = owner == 2
+    assert not np.asarray(arrays.get("part_ids", [])).size
+    assert np.asarray(arrays["part_titles_ids"]).reshape(-1).tolist() == [1, 2]
+    # Internal group indexes allow an independent subset comparison, not a user-ID filter.
+    groups = np.asarray(arrays["element_solid_part_indexes"]).reshape(-1)
+    assert np.unique(groups).tolist() == [0, 1]
     states = np.asarray(arrays["timesteps"]).size
-    alive = np.asarray(arrays["element_solid_is_alive"])[-1][in_plate] != 0
-    stress = np.asarray(arrays["element_solid_stress"], dtype=float)[-1][in_plate]
-    stress = stress.mean(axis=1) if stress.ndim == 3 else stress
-    plate_ids = np.asarray(arrays["element_solid_ids"]).reshape(-1)[in_plate]
+    alive = np.asarray(arrays["element_solid_is_alive"])[-1] != 0
+    stress = np.asarray(arrays["element_solid_stress"], dtype=float)[-1]
+    ids = np.asarray(arrays["element_solid_ids"]).reshape(-1)
+    assert stress.shape == (len(ids), 1, 6)
+    assert np.any((groups == 1) & ~alive)
+    reference = [independent_stress_metrics(s) for s in stress[alive, 0]]
 
     for quantity in ("triaxiality", "lode_parameter"):
-        res = service.extract_field(str(source), "solid", quantity, state="last", part_ids=[2])
-        assert res["status"] == "succeeded"
+        rejected = service.extract_field(str(source), "solid", quantity, state="last", part_ids=[2])
+        assert rejected["status"] == "failed" and not rejected["artifacts"]
+        assert "Part user IDs are unconfirmed" in rejected["error"]["message"]
+        with pytest.raises(lb.ResultsError, match="unconfirmed"):
+            lb.field(source, "solid", quantity, state=-1, part_ids=[2])
+
+        res = service.extract_field(str(source), "solid", quantity, state="last")
+        assert res["status"] == "succeeded", res.get("error")
         data = res["data"]
         assert data["state"] == states
-        assert data["ids"] == plate_ids[alive].tolist()  # deleted plate elements are not returned
-        assert data["element_count"] == int(in_plate.sum())
+        assert data["ids"] == ids[alive].tolist()
+        assert data["element_count"] == len(ids)
         assert data["excluded_by_mask"] == int((~alive).sum()) > 0
         assert data["active_count"] == int(alive.sum())
-        assert data["finite_count"] <= data["active_count"]
-        expected = np.array([independent_stress_metrics(s)[quantity] for s in stress])
-        got = np.array([float(v) for v in data["values"]])
-        assert np.array_equal(np.isnan(got), np.isnan(expected[alive]))
-        assert np.allclose(got[~np.isnan(got)], expected[alive][~np.isnan(expected[alive])], rtol=1e-9, atol=1e-12)
-        keep = alive & np.isfinite(expected)
-        top = int(np.flatnonzero(keep)[np.argmax(expected[keep])])
-        assert data["extrema"]["max"]["id"] == int(plate_ids[top])
+        expected = np.array([metrics[quantity] for metrics in reference])
+        got = np.asarray(data["values"], dtype=float)
+        np.testing.assert_allclose(got, expected, rtol=1e-9, atol=1e-12, equal_nan=True)
+        finite = np.isfinite(expected)
+        assert data["finite_count"] == int(finite.sum())
+        top = np.flatnonzero(finite)[np.argmax(expected[finite])]
+        assert data["extrema"]["max"]["id"] == int(ids[alive][top])
         assert data["extrema"]["max"]["state"] == states
-        direct = lb.field(source, "solid", quantity, state=-1, part_ids=[2])
+        assert data["extrema"]["max"]["value"] == pytest.approx(expected[top])
+        direct = lb.field(source, "solid", quantity, state=-1)
         assert direct["extrema"]["max"]["id"] == data["extrema"]["max"]["id"]
+
+        second = (groups[alive] == 1) & finite
+        group_top = np.flatnonzero(second)[np.argmax(got[second])]
+        assert group_top == np.flatnonzero(second)[np.argmax(expected[second])]
         if quantity == "triaxiality":
-            assert data["extrema"]["max"]["id"] == 2840
-            assert data["extrema"]["max"]["value"] == pytest.approx(1.6415, abs=1e-4)
-            whole = service.extract_field(str(source), "solid", quantity, state=-1)
-            assert whole["data"]["extrema"]["max"]["id"] == 1681  # projectile element without the filter
+            assert data["ids"][group_top] == 2840
+            assert got[group_top] == pytest.approx(1.6415, abs=1e-4)
+            assert data["extrema"]["max"]["id"] == 1681
 
 
 def test_corpus_shells_match_independent_calculation(tmp_path: Path) -> None:
-    """Shells on the registered shell_d3plot: per-element invariants (layer mean) match an
-    independent calculation, and part filtering keeps exactly the shells of the requested part."""
+    """Check invariants at each stored shell point and filter using confirmed user IDs."""
     source = corpus_d3plot("shell_d3plot")
     service = Service(Settings(tmp_path / "work", allowed_roots=(source.parent,)))
     arrays = raw_arrays(source)
-    stress = np.asarray(arrays["element_shell_stress"], dtype=float)[-1].mean(axis=1)
+    stress = np.asarray(arrays["element_shell_stress"], dtype=float)[-1]
     ids = np.asarray(arrays["element_shell_ids"]).reshape(-1)
-    owner = user_part_ids(arrays)[np.asarray(arrays["element_shell_part_indexes"]).reshape(-1)]
+    assert stress.shape == (len(ids), 5, 6)
+    parts = np.asarray(arrays["part_ids"]).reshape(-1)
+    owner = parts[np.asarray(arrays["element_shell_part_indexes"]).reshape(-1)]
+    rejected = service.extract_field(str(source), "shell", "von_mises", state=-1, mask="all")
+    assert rejected["status"] == "failed" and not rejected["artifacts"]
+    assert "5 stored points; specify stored_point explicitly" in rejected["error"]["message"]
 
-    for quantity in ("von_mises", "triaxiality", "lode_parameter", "principal_1"):
-        res = service.extract_field(str(source), "shell", quantity, state=-1, mask="all")
-        assert res["status"] == "succeeded"
-        assert res["data"]["ids"] == ids.tolist()
-        expected = np.array([independent_stress_metrics(s)[quantity] for s in stress])
-        got = np.array([float(v) for v in res["data"]["values"]])
-        assert np.array_equal(np.isnan(got), np.isnan(expected))
-        assert np.allclose(got[~np.isnan(got)], expected[~np.isnan(expected)], rtol=1e-9, atol=1e-9)
+    for point in range(1, stress.shape[1] + 1):
+        reference = [independent_stress_metrics(s) for s in stress[:, point - 1]]
+        for quantity in ("von_mises", "triaxiality", "lode_parameter", "principal_1"):
+            res = service.extract_field(str(source), "shell", quantity, state=-1, mask="all", stored_point=point)
+            assert res["status"] == "succeeded", res.get("error")
+            data = res["data"]
+            assert data["ids"] == ids.tolist()
+            assert data["sampling"]["kind"] == "stored_point"
+            assert data["sampling"]["index"] == point and data["sampling"]["count"] == 5
+            expected = np.array([metrics[quantity] for metrics in reference])
+            got = np.asarray(data["values"], dtype=float)
+            np.testing.assert_allclose(got, expected, rtol=1e-9, atol=1e-9, equal_nan=True)
 
     part = int(owner[0])
-    filtered = service.extract_field(str(source), "shell", "von_mises", state=-1, part_ids=[part])
+    assert np.any(owner != part)
+    filtered = service.extract_field(str(source), "shell", "von_mises", state=-1, part_ids=[part], stored_point=1)
+    assert filtered["status"] == "succeeded", filtered.get("error")
     assert filtered["data"]["ids"] == ids[owner == part].tolist()
+    expected = [independent_stress_metrics(s)["von_mises"] for s in stress[owner == part, 0]]
+    np.testing.assert_allclose(filtered["data"]["values"], expected, rtol=1e-9, atol=1e-9)

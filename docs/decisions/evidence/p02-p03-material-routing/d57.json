@@ -1,0 +1,1250 @@
+{
+  "head": "2b639fafde8049342b796d389fd52a68b3f0bb22",
+  "tree": "13c19bc59e7451af88adbbf41e32613264735bd2",
+  "snapshot": "0739c7e7ba92ab87e4c6d74f9044574826856cd4af6dec6ecbdaa9c10ce1c62d",
+  "count": 1277,
+  "source": "src/ls_prepost_mcp/domain/model/operations.py",
+  "previous": "85faac5197b21233a16d655d675788ce5a639b760daf221d6185caed19fe94ca",
+  "current": "2fe097f42054cf440dc187b99d4f16f38416a6fd0f52bed7ea655f627bb9ea41",
+  "native": false,
+  "solver": false,
+  "comparison": [
+    {
+      "task": "p02",
+      "profile": "full",
+      "archive": "e811e180f72a22c7bffeb13e43ad8fa2f8717b4bb659bb7afd41ea2328fd7905",
+      "original_report": "0f30f84fc9183d9108b0c883b06fc2650e1d3ba2efb32d589fa91185bb5fd708",
+      "active_report": "b6dacc2401b830ab46ca31584bf2c720989cd48bc36d06f32223d1c9103ac1da",
+      "normalized_report": "adccda23ce639a894fe60ec4aa83ecaa30f3a523c557e30e4e2d3da335ca07bd",
+      "jobs": [
+        {
+          "job": "f663c222642b49ffb2fcf6afc4effab3",
+          "compared": "00b2444ec83b402badeea382b5e4cc53",
+          "edits": [
+            {
+              "field": "sigy",
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "match": {
+                "mid": 10
+              },
+              "op": "set",
+              "value": 0.19
+            }
+          ],
+          "calls": [
+            [
+              "_apply",
+              "set"
+            ]
+          ],
+          "input": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+          "output": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          },
+          "status": "succeeded",
+          "normalized_packet": "8e08d0e2ba6ca76a7a22cb34c73a7002525129adcfe8dbaa4654de9dc51558a7"
+        },
+        {
+          "job": "99a43b8cba8c4d4db7b5b1c04c49ab58",
+          "compared": "b364282338e247879fcaa4a3672fe624",
+          "edits": [
+            {
+              "before": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "match": {
+                  "mid": 10
+                }
+              },
+              "card": {
+                "fields": {
+                  "e": 210.0,
+                  "mid": 901,
+                  "pr": 0.3,
+                  "ro": 7.85e-06
+                },
+                "keyword": "*MAT_ELASTIC"
+              },
+              "file": "bolted_connection_a.k",
+              "op": "insert",
+              "units": "kg-mm-ms"
+            }
+          ],
+          "calls": [
+            [
+              "_apply",
+              "insert"
+            ]
+          ],
+          "input": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+          "output": {
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          },
+          "status": "succeeded",
+          "normalized_packet": "8fb59f1ad9855c38f3940ba8216d877e4fa0006c9ae8b3d994ab2aa5d2cbd4b3"
+        },
+        {
+          "job": "a71af9e1146f486db18afa7ae5686205",
+          "compared": "63e272b250464f3a8a20cf985c57df77",
+          "edits": [
+            {
+              "keyword": "*MAT_ELASTIC",
+              "match": {
+                "mid": 901
+              },
+              "op": "delete"
+            }
+          ],
+          "calls": [
+            [
+              "_apply",
+              "delete"
+            ]
+          ],
+          "input": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+          "output": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          },
+          "status": "succeeded",
+          "normalized_packet": "8bc9139a0a6dcf0445a5e44ed0fb0f992d49ff3a46178544c8fc34d7a21ff0eb"
+        },
+        {
+          "job": "ab0b138e7ea94c8f99aa437c6cbb5677",
+          "compared": "86eb2cbf162141238032b379a36c6705",
+          "edits": [
+            {
+              "force": true,
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "match": {
+                "mid": 10
+              },
+              "op": "delete"
+            }
+          ],
+          "calls": [
+            [
+              "_apply",
+              "delete"
+            ]
+          ],
+          "input": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+          "output": {},
+          "status": "failed",
+          "normalized_packet": "3d542f396e17b71f970e86849f27133b13e3c0f940f57bbbbd50377d2d53814b"
+        }
+      ],
+      "units": "kg-mm-ms",
+      "parameter_reads_normalized": "4ac63de239cbc537b7f0ae597716026dd9a75a043209cc8d141d994c25b67345"
+    },
+    {
+      "task": "p02",
+      "profile": "compact",
+      "archive": "e811e180f72a22c7bffeb13e43ad8fa2f8717b4bb659bb7afd41ea2328fd7905",
+      "original_report": "e9202fe1fadd3cae78af6e96096a8705ac0b4e9660a0cc110029c881344d9257",
+      "active_report": "d4e09a900228dbcd36ffa8f806e667606eff0f5af29a1e82dd9739cee87df88b",
+      "normalized_report": "75b68335c003c8a13f8256e0be2dd10b08834089df5ada3f9aa553ad59f0300b",
+      "jobs": [
+        {
+          "job": "792d18b32e334150b342b911841e8bc7",
+          "compared": "c251b4d17b704e65bfa54d4c381a5a55",
+          "edits": [
+            {
+              "field": "sigy",
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "match": {
+                "mid": 10
+              },
+              "op": "set",
+              "value": 0.19
+            }
+          ],
+          "calls": [
+            [
+              "_apply",
+              "set"
+            ]
+          ],
+          "input": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+          "output": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          },
+          "status": "succeeded",
+          "normalized_packet": "8e08d0e2ba6ca76a7a22cb34c73a7002525129adcfe8dbaa4654de9dc51558a7"
+        },
+        {
+          "job": "eb748632f36c477398a34a9c812a36b8",
+          "compared": "1cf81c20580946aab030d584d17b568a",
+          "edits": [
+            {
+              "before": {
+                "keyword": "*MAT_PLASTIC_KINEMATIC",
+                "match": {
+                  "mid": 10
+                }
+              },
+              "card": {
+                "fields": {
+                  "e": 210.0,
+                  "mid": 901,
+                  "pr": 0.3,
+                  "ro": 7.85e-06
+                },
+                "keyword": "*MAT_ELASTIC"
+              },
+              "file": "bolted_connection_a.k",
+              "op": "insert",
+              "units": "kg-mm-ms"
+            }
+          ],
+          "calls": [
+            [
+              "_apply",
+              "insert"
+            ]
+          ],
+          "input": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+          "output": {
+            "bolted_connection_a.k": "62dd7ce49ec4e69990a9ab260f4246bd718f361beb2974651d85ebad9f994c48",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          },
+          "status": "succeeded",
+          "normalized_packet": "8fb59f1ad9855c38f3940ba8216d877e4fa0006c9ae8b3d994ab2aa5d2cbd4b3"
+        },
+        {
+          "job": "ac38b6041ada4f5580e974887d5d51ba",
+          "compared": "65ee998f4b504cbfaf4a05c5edf932a7",
+          "edits": [
+            {
+              "keyword": "*MAT_ELASTIC",
+              "match": {
+                "mid": 901
+              },
+              "op": "delete"
+            }
+          ],
+          "calls": [
+            [
+              "_apply",
+              "delete"
+            ]
+          ],
+          "input": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+          "output": {
+            "bolted_connection_a.k": "b86f1af24ec0542fd8959787e7e75f5a5503ed78e678015b945411ac05b7cbef",
+            "control_explicit.k": "1e9451d4c4d6278781525ce7e2bcd42026dd61639f6da435f2f6f632b8dd0d5f",
+            "includes.k": "ed0e16ebfb74d367c0d9a060dc475ba01dd64dfe31235103e3fc96cd27425665",
+            "mainboltaexpl.k": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f"
+          },
+          "status": "succeeded",
+          "normalized_packet": "8bc9139a0a6dcf0445a5e44ed0fb0f992d49ff3a46178544c8fc34d7a21ff0eb"
+        },
+        {
+          "job": "3f575eb6e14648dca516c67992bfae7e",
+          "compared": "a4ab611597ea4c858ec02f4662b265f8",
+          "edits": [
+            {
+              "force": true,
+              "keyword": "*MAT_PLASTIC_KINEMATIC",
+              "match": {
+                "mid": 10
+              },
+              "op": "delete"
+            }
+          ],
+          "calls": [
+            [
+              "_apply",
+              "delete"
+            ]
+          ],
+          "input": "11558f0583b58d74cb092af5571bbdce14f4ca408e0958c08fd7f05dd9338e8f",
+          "output": {},
+          "status": "failed",
+          "normalized_packet": "3d542f396e17b71f970e86849f27133b13e3c0f940f57bbbbd50377d2d53814b"
+        }
+      ],
+      "units": "kg-mm-ms",
+      "parameter_reads_normalized": "4ac63de239cbc537b7f0ae597716026dd9a75a043209cc8d141d994c25b67345"
+    },
+    {
+      "task": "p03",
+      "profile": "full",
+      "archive": "2edfb4890f7e7c88ed4bc5b1ed9f86f6aa57174de4ed151701f5e5953a30382d",
+      "original_report": "18ae71417d975fa63bc0b91e06b7baf67251d376e78cdb2f404c1a2811b19307",
+      "active_report": "3c7e8ecfe14cd1138d0236cd81f416505e8d6b28285455bac7439cf3bc385667",
+      "normalized_report": "3b7ea28d299ad1657c2a3637b41a436562f7abb19d3ced7211a2cf910dd9b5c0",
+      "jobs": [
+        {
+          "job": "4eb4b89bef3f45ab8e788f5aef79d100",
+          "compared": "29d2f6a545734b67a444e88883e9384c",
+          "edits": [
+            {
+              "mid": 101,
+              "op": "add_material",
+              "params": {
+                "e": 210000.0,
+                "pr": 0.3,
+                "ro": 7.8e-09
+              },
+              "recipe": "elastic",
+              "units": "mm-t-s"
+            }
+          ],
+          "calls": [
+            [
+              "_setup_op",
+              "add_material"
+            ]
+          ],
+          "input": "823975c683e1e2875cf72e75c0b65e2ddf2016bd6fcbf54abe958e4d1a6328f2",
+          "output": {
+            "impact.k": "a042a4a4dac896655e884740751a15f0c7e28e3e47a835f5d115713e9d4ec5a7"
+          },
+          "status": "succeeded",
+          "normalized_packet": "5851bed1966b816a02e7a1ac785eba08b2c4d2bbb0688f57dedffa42122396fc",
+          "transition": {
+            "previous": "model:mat-001-elastic@9a9dafbb37270d65814f7b1ad4442b078d21beb2789d58daf49eb3b8ef4edd01",
+            "current": "model:mat-001-elastic@d8f3f2083fefe19324fdfd909f9c91e7a5ae32a6b7be24a53e448d1e9c0d6f7b",
+            "repo_path": "src/ls_prepost_mcp/automation/recipes.py",
+            "validation": {
+              "bytes": 29518,
+              "sha256": "92710154c3fb549e9cef8da26d07eaaef1e8242a4b2400772352ac84b340a2b2",
+              "sha256_lf": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+            },
+            "earlier_validation": {
+              "bytes": 28073,
+              "sha256": "12127e43bcdbace68122c2de219c74bca0c67066e29371d70145916de444bb79",
+              "sha256_lf": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+            }
+          },
+          "reference": "model:mat-001-elastic@d8f3f2083fefe19324fdfd909f9c91e7a5ae32a6b7be24a53e448d1e9c0d6f7b"
+        },
+        {
+          "job": "4a38cb338a9b4c8abc0068ec49657820",
+          "compared": "79c2dcb963734ae48ad51a58ed1a1162",
+          "edits": [
+            {
+              "mid": 103,
+              "op": "add_material",
+              "params": {
+                "e": 210000.0,
+                "etan": 1000.0,
+                "pr": 0.3,
+                "ro": 7.8e-09,
+                "sigy": 350.0
+              },
+              "recipe": "plastic_kinematic",
+              "units": "mm-t-s"
+            }
+          ],
+          "calls": [
+            [
+              "_setup_op",
+              "add_material"
+            ]
+          ],
+          "input": "a042a4a4dac896655e884740751a15f0c7e28e3e47a835f5d115713e9d4ec5a7",
+          "output": {
+            "impact.k": "0432149dff96a1816d79a75e4c5a8bef01e7e991b5d6b72966262d0b6f72fad2"
+          },
+          "status": "succeeded",
+          "normalized_packet": "94e97881df10ea055ad7658a2eb570520641c10129290bad56dcc004d23bd03a",
+          "transition": {
+            "previous": "model:mat-003-plastic-kinematic@cfe4de6cd5ff25095f85a6cce86b61c3f1faf925ec164cc36bcdfe472c718d04",
+            "current": "model:mat-003-plastic-kinematic@9a16532422c98822d017a712eb19d652f2359dabc0bc4885f7de8642df3ad167",
+            "repo_path": "src/ls_prepost_mcp/automation/recipes.py",
+            "validation": {
+              "bytes": 29518,
+              "sha256": "92710154c3fb549e9cef8da26d07eaaef1e8242a4b2400772352ac84b340a2b2",
+              "sha256_lf": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+            },
+            "earlier_validation": {
+              "bytes": 28073,
+              "sha256": "12127e43bcdbace68122c2de219c74bca0c67066e29371d70145916de444bb79",
+              "sha256_lf": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+            }
+          },
+          "reference": "model:mat-003-plastic-kinematic@9a16532422c98822d017a712eb19d652f2359dabc0bc4885f7de8642df3ad167"
+        },
+        {
+          "job": "acf6496369f94e86b6ae8f6f2472623c",
+          "compared": "869440aab06c40398003820219139441",
+          "edits": [
+            {
+              "mid": 115,
+              "op": "add_material",
+              "params": {
+                "a": 792.0,
+                "b": 510.0,
+                "c": 0.014,
+                "cp": 477000000.0,
+                "epso": 1.0,
+                "g": 77000.0,
+                "m": 1.03,
+                "n": 0.26,
+                "ro": 7.83e-09,
+                "tm": 1793.0,
+                "tr": 293.0
+              },
+              "recipe": "johnson_cook",
+              "units": "mm-t-s"
+            }
+          ],
+          "calls": [
+            [
+              "_setup_op",
+              "add_material"
+            ]
+          ],
+          "input": "0432149dff96a1816d79a75e4c5a8bef01e7e991b5d6b72966262d0b6f72fad2",
+          "output": {
+            "impact.k": "9bab57806d3b73bd3de870a31c805e27bd0c94c39662a244e10dfeb8c5b434f6"
+          },
+          "status": "succeeded",
+          "normalized_packet": "e91e005e9d9b23ec4b9980e2b4219add96a0734f3927aa58912e73967dc7afcc",
+          "transition": {
+            "previous": "model:mat-015-johnson-cook@814b464fd9e36402bc22347f57a67f734089820e7128b57e2b9737d3aca45ebf",
+            "current": "model:mat-015-johnson-cook@ed4a1885deae31c0f84605fc1f45addb5fbac9cb17c366faab65f69a3a78472f",
+            "repo_path": "src/ls_prepost_mcp/automation/recipes.py",
+            "validation": {
+              "bytes": 29518,
+              "sha256": "92710154c3fb549e9cef8da26d07eaaef1e8242a4b2400772352ac84b340a2b2",
+              "sha256_lf": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+            },
+            "earlier_validation": {
+              "bytes": 28073,
+              "sha256": "12127e43bcdbace68122c2de219c74bca0c67066e29371d70145916de444bb79",
+              "sha256_lf": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+            }
+          },
+          "reference": "model:mat-015-johnson-cook@ed4a1885deae31c0f84605fc1f45addb5fbac9cb17c366faab65f69a3a78472f"
+        },
+        {
+          "job": "96bfa33eb2ae4840b349f57c253ba071",
+          "compared": "a3fccdde73d04a61a122b06197f86b29",
+          "edits": [
+            {
+              "mid": 120,
+              "op": "add_material",
+              "params": {
+                "cmo": 1.0,
+                "con1": 7.0,
+                "con2": 7.0,
+                "e": 210000.0,
+                "pr": 0.3,
+                "ro": 7.8e-09
+              },
+              "recipe": "rigid",
+              "units": "mm-t-s"
+            }
+          ],
+          "calls": [
+            [
+              "_setup_op",
+              "add_material"
+            ]
+          ],
+          "input": "9bab57806d3b73bd3de870a31c805e27bd0c94c39662a244e10dfeb8c5b434f6",
+          "output": {
+            "impact.k": "44643b1fd44bb45a2ef4687d2370de26b5e45b8caf8c1e7bdf1b35eca9d4d17c"
+          },
+          "status": "succeeded",
+          "normalized_packet": "b0d8b8005b373ddc1722c0173d76581eaaef201bfb205cad8c18bab14c1611a8",
+          "transition": {
+            "previous": "model:mat-020-rigid@491d6064384a067edbff66ad5489ecf3aaf745257f26ad527a676d49ce0d15a3",
+            "current": "model:mat-020-rigid@7cd4e7031222e8a704dcb0ea73f030b03599f67ca9c248f40bc38a718e9744df",
+            "repo_path": "src/ls_prepost_mcp/automation/recipes.py",
+            "validation": {
+              "bytes": 29518,
+              "sha256": "92710154c3fb549e9cef8da26d07eaaef1e8242a4b2400772352ac84b340a2b2",
+              "sha256_lf": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+            },
+            "earlier_validation": {
+              "bytes": 28073,
+              "sha256": "12127e43bcdbace68122c2de219c74bca0c67066e29371d70145916de444bb79",
+              "sha256_lf": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+            }
+          },
+          "reference": "model:mat-020-rigid@7cd4e7031222e8a704dcb0ea73f030b03599f67ca9c248f40bc38a718e9744df"
+        },
+        {
+          "job": "c2e63ed9ef81435a8009d8e85130eda0",
+          "compared": "88b68c629b5b4fe28db26f85ea74d22c",
+          "edits": [
+            {
+              "mid": 124,
+              "op": "add_material",
+              "params": {
+                "e": 210000.0,
+                "etan": 1000.0,
+                "pr": 0.3,
+                "ro": 7.8e-09,
+                "sigy": 350.0
+              },
+              "recipe": "piecewise_linear_plasticity",
+              "units": "mm-t-s"
+            }
+          ],
+          "calls": [
+            [
+              "_setup_op",
+              "add_material"
+            ]
+          ],
+          "input": "44643b1fd44bb45a2ef4687d2370de26b5e45b8caf8c1e7bdf1b35eca9d4d17c",
+          "output": {
+            "impact.k": "779b3ad2b9a6c54d3a636f163d4c1b365fce670ccd772182ed99e3b01d69ab01"
+          },
+          "status": "succeeded",
+          "normalized_packet": "84590e8a773b4cd9ec7c93065f0ea3d7b365eaa07ac455c38fb9905d08c8b191",
+          "transition": {
+            "previous": "model:mat-024-piecewise-linear-plasticity@06c53ed4c6eae6daf5aa3f77c3ec86d4dbb88d485239c8afdc14d6346324d1f0",
+            "current": "model:mat-024-piecewise-linear-plasticity@0cbd6634d6b4bb2e10f0e3ee5c3a6c4c5dbb6c4189de34ec479512f5963df599",
+            "repo_path": "src/ls_prepost_mcp/automation/recipes.py",
+            "validation": {
+              "bytes": 29518,
+              "sha256": "92710154c3fb549e9cef8da26d07eaaef1e8242a4b2400772352ac84b340a2b2",
+              "sha256_lf": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+            },
+            "earlier_validation": {
+              "bytes": 28073,
+              "sha256": "12127e43bcdbace68122c2de219c74bca0c67066e29371d70145916de444bb79",
+              "sha256_lf": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+            }
+          },
+          "reference": "model:mat-024-piecewise-linear-plasticity@0cbd6634d6b4bb2e10f0e3ee5c3a6c4c5dbb6c4189de34ec479512f5963df599"
+        },
+        {
+          "job": "724b75cd21eb411a959818ed5ea40940",
+          "compared": "6ca53507575345419b895f67f13919d1",
+          "edits": [
+            {
+              "mid": 198,
+              "op": "add_material",
+              "params": {
+                "a": 350.0,
+                "b": 275.0,
+                "c": 0.022,
+                "e": 210000.0,
+                "n": 0.36,
+                "pr": 0.3,
+                "ro": 7.8e-09
+              },
+              "recipe": "simplified_johnson_cook",
+              "units": "mm-t-s"
+            }
+          ],
+          "calls": [
+            [
+              "_setup_op",
+              "add_material"
+            ]
+          ],
+          "input": "779b3ad2b9a6c54d3a636f163d4c1b365fce670ccd772182ed99e3b01d69ab01",
+          "output": {
+            "impact.k": "434d0e65a3f509d633ab68724e8fc751d08eb2aa55f2edc0344b777bfdbfd8bb"
+          },
+          "status": "succeeded",
+          "normalized_packet": "aef8e17ac160f22686b42809ee9aee1adac47805791faed5f2dc8fb2ea54d171",
+          "transition": {
+            "previous": "model:mat-098-simplified-johnson-cook@ce80ee23b0ed4b389444fdbb74590ed9ab039a45daecc887efce8616c1967f68",
+            "current": "model:mat-098-simplified-johnson-cook@ed47a95de0e2730da374875a58fd64c64548a2362e9e8ed57fd4f76540c4519a",
+            "repo_path": "src/ls_prepost_mcp/automation/recipes.py",
+            "validation": {
+              "bytes": 29518,
+              "sha256": "92710154c3fb549e9cef8da26d07eaaef1e8242a4b2400772352ac84b340a2b2",
+              "sha256_lf": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+            },
+            "earlier_validation": {
+              "bytes": 28073,
+              "sha256": "12127e43bcdbace68122c2de219c74bca0c67066e29371d70145916de444bb79",
+              "sha256_lf": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+            }
+          },
+          "reference": "model:mat-098-simplified-johnson-cook@ed47a95de0e2730da374875a58fd64c64548a2362e9e8ed57fd4f76540c4519a"
+        },
+        {
+          "job": "5f43db607a8141eba7958ad9130f02ed",
+          "compared": "a5f96d9ae2f146ab886ab3af76a420f3",
+          "edits": [
+            {
+              "eosid": 201,
+              "op": "add_eos",
+              "params": {
+                "c1": 100000.0
+              },
+              "recipe": "linear_polynomial",
+              "units": "mm-t-s"
+            }
+          ],
+          "calls": [
+            [
+              "_setup_op",
+              "add_eos"
+            ]
+          ],
+          "input": "434d0e65a3f509d633ab68724e8fc751d08eb2aa55f2edc0344b777bfdbfd8bb",
+          "output": {
+            "impact.k": "5e00f97d722d6689bcccfa3ee470f291911aa88ff84c45b107c68ed768dca49e"
+          },
+          "status": "succeeded",
+          "normalized_packet": "527202a6f8ffc09e028d426e627b3d497952b9ddfd33b89d0ada9a13ba5d4f8d",
+          "transition": {
+            "previous": "model:eos-linear-polynomial@7f1c050972aadd519b18210b82604f7b6cc76de002310c1370043b5a99684bed",
+            "current": "model:eos-linear-polynomial@851bf9261e7eea569850d3df835c8f84634e8f904d0c02aee0737ccc197b3635",
+            "repo_path": "src/ls_prepost_mcp/automation/recipes.py",
+            "validation": {
+              "bytes": 29518,
+              "sha256": "92710154c3fb549e9cef8da26d07eaaef1e8242a4b2400772352ac84b340a2b2",
+              "sha256_lf": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+            },
+            "earlier_validation": {
+              "bytes": 28073,
+              "sha256": "12127e43bcdbace68122c2de219c74bca0c67066e29371d70145916de444bb79",
+              "sha256_lf": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+            }
+          },
+          "reference": "model:eos-linear-polynomial@851bf9261e7eea569850d3df835c8f84634e8f904d0c02aee0737ccc197b3635"
+        },
+        {
+          "job": "7565434c0d42450b9da3993b2f400e83",
+          "compared": "d17373fe06d042e0af9c98f7e78917a7",
+          "edits": [
+            {
+              "eosid": 202,
+              "op": "add_eos",
+              "params": {
+                "c": 4570000.0,
+                "gamao": 1.93,
+                "s1": 1.49
+              },
+              "recipe": "gruneisen",
+              "units": "mm-t-s"
+            }
+          ],
+          "calls": [
+            [
+              "_setup_op",
+              "add_eos"
+            ]
+          ],
+          "input": "5e00f97d722d6689bcccfa3ee470f291911aa88ff84c45b107c68ed768dca49e",
+          "output": {
+            "impact.k": "b9bacc19e2d957b9725790a8601c7c886d796bdc65fde134fa1bb3de736e139b"
+          },
+          "status": "succeeded",
+          "normalized_packet": "a6e51b9a5b98f8a618296d4691c17b5a0ec8e9ac6ab424688bcf5c750b664e52",
+          "transition": {
+            "previous": "model:eos-gruneisen@ccf2a2f2ef92b4fa8a063e13619debd6d36ac3953fd558ac064a7bc12527e0e6",
+            "current": "model:eos-gruneisen@f56b34746ae368b04bab3ac36fe34e1ce2b4aad009af35ba1f7388215aa7ea05",
+            "repo_path": "src/ls_prepost_mcp/automation/recipes.py",
+            "validation": {
+              "bytes": 29518,
+              "sha256": "92710154c3fb549e9cef8da26d07eaaef1e8242a4b2400772352ac84b340a2b2",
+              "sha256_lf": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+            },
+            "earlier_validation": {
+              "bytes": 28073,
+              "sha256": "12127e43bcdbace68122c2de219c74bca0c67066e29371d70145916de444bb79",
+              "sha256_lf": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+            }
+          },
+          "reference": "model:eos-gruneisen@f56b34746ae368b04bab3ac36fe34e1ce2b4aad009af35ba1f7388215aa7ea05"
+        },
+        {
+          "job": "1f8fe03fbd974dd9a51784e49dd37b42",
+          "compared": "87af7450efb741349c0ff7618f7a5522",
+          "edits": [
+            {
+              "mid": 31,
+              "op": "add_material",
+              "params": {
+                "a": 792.0,
+                "b": 510.0,
+                "c": 0.014,
+                "cp": 477000000.0,
+                "epso": 1.0,
+                "g": 77000.0,
+                "m": 1.03,
+                "n": 0.26,
+                "ro": 7.83e-09,
+                "tm": 1793.0,
+                "tr": 293.0
+              },
+              "recipe": "johnson_cook",
+              "units": "mm-t-s"
+            },
+            {
+              "eosid": 51,
+              "op": "add_eos",
+              "params": {
+                "c": 4570000.0,
+                "gamao": 1.93,
+                "s1": 1.49
+              },
+              "recipe": "gruneisen",
+              "units": "mm-t-s"
+            },
+            {
+              "op": "add_section",
+              "params": {
+                "elform": 1
+              },
+              "recipe": "solid",
+              "secid": 41,
+              "units": "mm-t-s"
+            },
+            {
+              "eosid": 51,
+              "mid": 31,
+              "op": "set_part",
+              "pid": 2,
+              "secid": 41
+            }
+          ],
+          "calls": [
+            [
+              "_setup_op",
+              "add_material"
+            ],
+            [
+              "_setup_op",
+              "add_eos"
+            ],
+            [
+              "_setup_op",
+              "add_section"
+            ],
+            [
+              "_setup_op",
+              "set_part"
+            ]
+          ],
+          "input": "b9bacc19e2d957b9725790a8601c7c886d796bdc65fde134fa1bb3de736e139b",
+          "output": {
+            "impact.k": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85"
+          },
+          "status": "succeeded",
+          "normalized_packet": "68782cc0a7ae07373893696cbc2fc35eb969fa6cb122a4cef948adf6c70d6cf2",
+          "transition": {
+            "previous": "model:johnson-cook-solid-part@c7490f5810be04e78ec334c21b969ccb7cfd253635e28ad57723637cb7f68b06",
+            "current": "model:johnson-cook-solid-part@1633fb104b53e174f541453e3f98b2d06a85891cc07755486c946cf53bc62563",
+            "repo_path": "src/ls_prepost_mcp/automation/recipes.py",
+            "validation": {
+              "bytes": 29518,
+              "sha256": "92710154c3fb549e9cef8da26d07eaaef1e8242a4b2400772352ac84b340a2b2",
+              "sha256_lf": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+            },
+            "earlier_validation": {
+              "bytes": 28073,
+              "sha256": "12127e43bcdbace68122c2de219c74bca0c67066e29371d70145916de444bb79",
+              "sha256_lf": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+            }
+          },
+          "reference": "model:johnson-cook-solid-part@1633fb104b53e174f541453e3f98b2d06a85891cc07755486c946cf53bc62563"
+        }
+      ],
+      "units": "mm-t-s"
+    },
+    {
+      "task": "p03",
+      "profile": "compact",
+      "archive": "2edfb4890f7e7c88ed4bc5b1ed9f86f6aa57174de4ed151701f5e5953a30382d",
+      "original_report": "aede4ac71b3d68fb4b86cd8fb3a1397872d8c5165e540909097302a363416644",
+      "active_report": "69cd4460ef54f41a3f48a744e08e4b19d42390ddab04eb226db75c3eda3e8ffe",
+      "normalized_report": "436366f459c80ea96d972c5df965f1ecbd98ed47fe557a0187336aa3109d35dc",
+      "jobs": [
+        {
+          "job": "a05d0090196b443ab0e1fb960744cef1",
+          "compared": "61a77b20c6d74c3abeb965649a2abf56",
+          "edits": [
+            {
+              "mid": 101,
+              "op": "add_material",
+              "params": {
+                "e": 210000.0,
+                "pr": 0.3,
+                "ro": 7.8e-09
+              },
+              "recipe": "elastic",
+              "units": "mm-t-s"
+            }
+          ],
+          "calls": [
+            [
+              "_setup_op",
+              "add_material"
+            ]
+          ],
+          "input": "823975c683e1e2875cf72e75c0b65e2ddf2016bd6fcbf54abe958e4d1a6328f2",
+          "output": {
+            "impact.k": "a042a4a4dac896655e884740751a15f0c7e28e3e47a835f5d115713e9d4ec5a7"
+          },
+          "status": "succeeded",
+          "normalized_packet": "5851bed1966b816a02e7a1ac785eba08b2c4d2bbb0688f57dedffa42122396fc",
+          "transition": {
+            "previous": "model:mat-001-elastic@9a9dafbb37270d65814f7b1ad4442b078d21beb2789d58daf49eb3b8ef4edd01",
+            "current": "model:mat-001-elastic@d8f3f2083fefe19324fdfd909f9c91e7a5ae32a6b7be24a53e448d1e9c0d6f7b",
+            "repo_path": "src/ls_prepost_mcp/automation/recipes.py",
+            "validation": {
+              "bytes": 29518,
+              "sha256": "92710154c3fb549e9cef8da26d07eaaef1e8242a4b2400772352ac84b340a2b2",
+              "sha256_lf": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+            },
+            "earlier_validation": {
+              "bytes": 28073,
+              "sha256": "12127e43bcdbace68122c2de219c74bca0c67066e29371d70145916de444bb79",
+              "sha256_lf": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+            }
+          },
+          "reference": "model:mat-001-elastic@d8f3f2083fefe19324fdfd909f9c91e7a5ae32a6b7be24a53e448d1e9c0d6f7b"
+        },
+        {
+          "job": "29e72bfc6e4443ddb7234de873c6034e",
+          "compared": "7542be26ada4462b9f83cd5c926fa324",
+          "edits": [
+            {
+              "mid": 103,
+              "op": "add_material",
+              "params": {
+                "e": 210000.0,
+                "etan": 1000.0,
+                "pr": 0.3,
+                "ro": 7.8e-09,
+                "sigy": 350.0
+              },
+              "recipe": "plastic_kinematic",
+              "units": "mm-t-s"
+            }
+          ],
+          "calls": [
+            [
+              "_setup_op",
+              "add_material"
+            ]
+          ],
+          "input": "a042a4a4dac896655e884740751a15f0c7e28e3e47a835f5d115713e9d4ec5a7",
+          "output": {
+            "impact.k": "0432149dff96a1816d79a75e4c5a8bef01e7e991b5d6b72966262d0b6f72fad2"
+          },
+          "status": "succeeded",
+          "normalized_packet": "94e97881df10ea055ad7658a2eb570520641c10129290bad56dcc004d23bd03a",
+          "transition": {
+            "previous": "model:mat-003-plastic-kinematic@cfe4de6cd5ff25095f85a6cce86b61c3f1faf925ec164cc36bcdfe472c718d04",
+            "current": "model:mat-003-plastic-kinematic@9a16532422c98822d017a712eb19d652f2359dabc0bc4885f7de8642df3ad167",
+            "repo_path": "src/ls_prepost_mcp/automation/recipes.py",
+            "validation": {
+              "bytes": 29518,
+              "sha256": "92710154c3fb549e9cef8da26d07eaaef1e8242a4b2400772352ac84b340a2b2",
+              "sha256_lf": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+            },
+            "earlier_validation": {
+              "bytes": 28073,
+              "sha256": "12127e43bcdbace68122c2de219c74bca0c67066e29371d70145916de444bb79",
+              "sha256_lf": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+            }
+          },
+          "reference": "model:mat-003-plastic-kinematic@9a16532422c98822d017a712eb19d652f2359dabc0bc4885f7de8642df3ad167"
+        },
+        {
+          "job": "e719c1b770e24dffb814922dcefe3182",
+          "compared": "59deaf6f32ab479090934ac0cd6604c7",
+          "edits": [
+            {
+              "mid": 115,
+              "op": "add_material",
+              "params": {
+                "a": 792.0,
+                "b": 510.0,
+                "c": 0.014,
+                "cp": 477000000.0,
+                "epso": 1.0,
+                "g": 77000.0,
+                "m": 1.03,
+                "n": 0.26,
+                "ro": 7.83e-09,
+                "tm": 1793.0,
+                "tr": 293.0
+              },
+              "recipe": "johnson_cook",
+              "units": "mm-t-s"
+            }
+          ],
+          "calls": [
+            [
+              "_setup_op",
+              "add_material"
+            ]
+          ],
+          "input": "0432149dff96a1816d79a75e4c5a8bef01e7e991b5d6b72966262d0b6f72fad2",
+          "output": {
+            "impact.k": "9bab57806d3b73bd3de870a31c805e27bd0c94c39662a244e10dfeb8c5b434f6"
+          },
+          "status": "succeeded",
+          "normalized_packet": "e91e005e9d9b23ec4b9980e2b4219add96a0734f3927aa58912e73967dc7afcc",
+          "transition": {
+            "previous": "model:mat-015-johnson-cook@814b464fd9e36402bc22347f57a67f734089820e7128b57e2b9737d3aca45ebf",
+            "current": "model:mat-015-johnson-cook@ed4a1885deae31c0f84605fc1f45addb5fbac9cb17c366faab65f69a3a78472f",
+            "repo_path": "src/ls_prepost_mcp/automation/recipes.py",
+            "validation": {
+              "bytes": 29518,
+              "sha256": "92710154c3fb549e9cef8da26d07eaaef1e8242a4b2400772352ac84b340a2b2",
+              "sha256_lf": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+            },
+            "earlier_validation": {
+              "bytes": 28073,
+              "sha256": "12127e43bcdbace68122c2de219c74bca0c67066e29371d70145916de444bb79",
+              "sha256_lf": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+            }
+          },
+          "reference": "model:mat-015-johnson-cook@ed4a1885deae31c0f84605fc1f45addb5fbac9cb17c366faab65f69a3a78472f"
+        },
+        {
+          "job": "44e130c69c734ef6aa9b8ad72b6bdc91",
+          "compared": "e80d3906ac6646c0a719c294fbe188c2",
+          "edits": [
+            {
+              "mid": 120,
+              "op": "add_material",
+              "params": {
+                "cmo": 1.0,
+                "con1": 7.0,
+                "con2": 7.0,
+                "e": 210000.0,
+                "pr": 0.3,
+                "ro": 7.8e-09
+              },
+              "recipe": "rigid",
+              "units": "mm-t-s"
+            }
+          ],
+          "calls": [
+            [
+              "_setup_op",
+              "add_material"
+            ]
+          ],
+          "input": "9bab57806d3b73bd3de870a31c805e27bd0c94c39662a244e10dfeb8c5b434f6",
+          "output": {
+            "impact.k": "44643b1fd44bb45a2ef4687d2370de26b5e45b8caf8c1e7bdf1b35eca9d4d17c"
+          },
+          "status": "succeeded",
+          "normalized_packet": "b0d8b8005b373ddc1722c0173d76581eaaef201bfb205cad8c18bab14c1611a8",
+          "transition": {
+            "previous": "model:mat-020-rigid@491d6064384a067edbff66ad5489ecf3aaf745257f26ad527a676d49ce0d15a3",
+            "current": "model:mat-020-rigid@7cd4e7031222e8a704dcb0ea73f030b03599f67ca9c248f40bc38a718e9744df",
+            "repo_path": "src/ls_prepost_mcp/automation/recipes.py",
+            "validation": {
+              "bytes": 29518,
+              "sha256": "92710154c3fb549e9cef8da26d07eaaef1e8242a4b2400772352ac84b340a2b2",
+              "sha256_lf": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+            },
+            "earlier_validation": {
+              "bytes": 28073,
+              "sha256": "12127e43bcdbace68122c2de219c74bca0c67066e29371d70145916de444bb79",
+              "sha256_lf": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+            }
+          },
+          "reference": "model:mat-020-rigid@7cd4e7031222e8a704dcb0ea73f030b03599f67ca9c248f40bc38a718e9744df"
+        },
+        {
+          "job": "ec0f44986da34a4dbbe3a3e1803fd28b",
+          "compared": "5323719426314e518c3a06e021662001",
+          "edits": [
+            {
+              "mid": 124,
+              "op": "add_material",
+              "params": {
+                "e": 210000.0,
+                "etan": 1000.0,
+                "pr": 0.3,
+                "ro": 7.8e-09,
+                "sigy": 350.0
+              },
+              "recipe": "piecewise_linear_plasticity",
+              "units": "mm-t-s"
+            }
+          ],
+          "calls": [
+            [
+              "_setup_op",
+              "add_material"
+            ]
+          ],
+          "input": "44643b1fd44bb45a2ef4687d2370de26b5e45b8caf8c1e7bdf1b35eca9d4d17c",
+          "output": {
+            "impact.k": "779b3ad2b9a6c54d3a636f163d4c1b365fce670ccd772182ed99e3b01d69ab01"
+          },
+          "status": "succeeded",
+          "normalized_packet": "84590e8a773b4cd9ec7c93065f0ea3d7b365eaa07ac455c38fb9905d08c8b191",
+          "transition": {
+            "previous": "model:mat-024-piecewise-linear-plasticity@06c53ed4c6eae6daf5aa3f77c3ec86d4dbb88d485239c8afdc14d6346324d1f0",
+            "current": "model:mat-024-piecewise-linear-plasticity@0cbd6634d6b4bb2e10f0e3ee5c3a6c4c5dbb6c4189de34ec479512f5963df599",
+            "repo_path": "src/ls_prepost_mcp/automation/recipes.py",
+            "validation": {
+              "bytes": 29518,
+              "sha256": "92710154c3fb549e9cef8da26d07eaaef1e8242a4b2400772352ac84b340a2b2",
+              "sha256_lf": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+            },
+            "earlier_validation": {
+              "bytes": 28073,
+              "sha256": "12127e43bcdbace68122c2de219c74bca0c67066e29371d70145916de444bb79",
+              "sha256_lf": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+            }
+          },
+          "reference": "model:mat-024-piecewise-linear-plasticity@0cbd6634d6b4bb2e10f0e3ee5c3a6c4c5dbb6c4189de34ec479512f5963df599"
+        },
+        {
+          "job": "36e18ce8b12146329cdbc49add8ebb7c",
+          "compared": "fdba8a1b1a0b41a091df936c25392904",
+          "edits": [
+            {
+              "mid": 198,
+              "op": "add_material",
+              "params": {
+                "a": 350.0,
+                "b": 275.0,
+                "c": 0.022,
+                "e": 210000.0,
+                "n": 0.36,
+                "pr": 0.3,
+                "ro": 7.8e-09
+              },
+              "recipe": "simplified_johnson_cook",
+              "units": "mm-t-s"
+            }
+          ],
+          "calls": [
+            [
+              "_setup_op",
+              "add_material"
+            ]
+          ],
+          "input": "779b3ad2b9a6c54d3a636f163d4c1b365fce670ccd772182ed99e3b01d69ab01",
+          "output": {
+            "impact.k": "434d0e65a3f509d633ab68724e8fc751d08eb2aa55f2edc0344b777bfdbfd8bb"
+          },
+          "status": "succeeded",
+          "normalized_packet": "aef8e17ac160f22686b42809ee9aee1adac47805791faed5f2dc8fb2ea54d171",
+          "transition": {
+            "previous": "model:mat-098-simplified-johnson-cook@ce80ee23b0ed4b389444fdbb74590ed9ab039a45daecc887efce8616c1967f68",
+            "current": "model:mat-098-simplified-johnson-cook@ed47a95de0e2730da374875a58fd64c64548a2362e9e8ed57fd4f76540c4519a",
+            "repo_path": "src/ls_prepost_mcp/automation/recipes.py",
+            "validation": {
+              "bytes": 29518,
+              "sha256": "92710154c3fb549e9cef8da26d07eaaef1e8242a4b2400772352ac84b340a2b2",
+              "sha256_lf": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+            },
+            "earlier_validation": {
+              "bytes": 28073,
+              "sha256": "12127e43bcdbace68122c2de219c74bca0c67066e29371d70145916de444bb79",
+              "sha256_lf": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+            }
+          },
+          "reference": "model:mat-098-simplified-johnson-cook@ed47a95de0e2730da374875a58fd64c64548a2362e9e8ed57fd4f76540c4519a"
+        },
+        {
+          "job": "c0c747d5198b4a95ac5e64a0597e8738",
+          "compared": "f9b8877f621d4e3d9012e3d03eb2de69",
+          "edits": [
+            {
+              "eosid": 201,
+              "op": "add_eos",
+              "params": {
+                "c1": 100000.0
+              },
+              "recipe": "linear_polynomial",
+              "units": "mm-t-s"
+            }
+          ],
+          "calls": [
+            [
+              "_setup_op",
+              "add_eos"
+            ]
+          ],
+          "input": "434d0e65a3f509d633ab68724e8fc751d08eb2aa55f2edc0344b777bfdbfd8bb",
+          "output": {
+            "impact.k": "5e00f97d722d6689bcccfa3ee470f291911aa88ff84c45b107c68ed768dca49e"
+          },
+          "status": "succeeded",
+          "normalized_packet": "527202a6f8ffc09e028d426e627b3d497952b9ddfd33b89d0ada9a13ba5d4f8d",
+          "transition": {
+            "previous": "model:eos-linear-polynomial@7f1c050972aadd519b18210b82604f7b6cc76de002310c1370043b5a99684bed",
+            "current": "model:eos-linear-polynomial@851bf9261e7eea569850d3df835c8f84634e8f904d0c02aee0737ccc197b3635",
+            "repo_path": "src/ls_prepost_mcp/automation/recipes.py",
+            "validation": {
+              "bytes": 29518,
+              "sha256": "92710154c3fb549e9cef8da26d07eaaef1e8242a4b2400772352ac84b340a2b2",
+              "sha256_lf": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+            },
+            "earlier_validation": {
+              "bytes": 28073,
+              "sha256": "12127e43bcdbace68122c2de219c74bca0c67066e29371d70145916de444bb79",
+              "sha256_lf": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+            }
+          },
+          "reference": "model:eos-linear-polynomial@851bf9261e7eea569850d3df835c8f84634e8f904d0c02aee0737ccc197b3635"
+        },
+        {
+          "job": "f6970fe7cbb84994a2f833b2db4f6d8a",
+          "compared": "7443d6cc6cfc480999c1a91f247b1f13",
+          "edits": [
+            {
+              "eosid": 202,
+              "op": "add_eos",
+              "params": {
+                "c": 4570000.0,
+                "gamao": 1.93,
+                "s1": 1.49
+              },
+              "recipe": "gruneisen",
+              "units": "mm-t-s"
+            }
+          ],
+          "calls": [
+            [
+              "_setup_op",
+              "add_eos"
+            ]
+          ],
+          "input": "5e00f97d722d6689bcccfa3ee470f291911aa88ff84c45b107c68ed768dca49e",
+          "output": {
+            "impact.k": "b9bacc19e2d957b9725790a8601c7c886d796bdc65fde134fa1bb3de736e139b"
+          },
+          "status": "succeeded",
+          "normalized_packet": "a6e51b9a5b98f8a618296d4691c17b5a0ec8e9ac6ab424688bcf5c750b664e52",
+          "transition": {
+            "previous": "model:eos-gruneisen@ccf2a2f2ef92b4fa8a063e13619debd6d36ac3953fd558ac064a7bc12527e0e6",
+            "current": "model:eos-gruneisen@f56b34746ae368b04bab3ac36fe34e1ce2b4aad009af35ba1f7388215aa7ea05",
+            "repo_path": "src/ls_prepost_mcp/automation/recipes.py",
+            "validation": {
+              "bytes": 29518,
+              "sha256": "92710154c3fb549e9cef8da26d07eaaef1e8242a4b2400772352ac84b340a2b2",
+              "sha256_lf": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+            },
+            "earlier_validation": {
+              "bytes": 28073,
+              "sha256": "12127e43bcdbace68122c2de219c74bca0c67066e29371d70145916de444bb79",
+              "sha256_lf": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+            }
+          },
+          "reference": "model:eos-gruneisen@f56b34746ae368b04bab3ac36fe34e1ce2b4aad009af35ba1f7388215aa7ea05"
+        },
+        {
+          "job": "efc4d087fafe40878e3bcd709e2e66cd",
+          "compared": "03989f123c1b4ffa905a7c04db2bd033",
+          "edits": [
+            {
+              "mid": 31,
+              "op": "add_material",
+              "params": {
+                "a": 792.0,
+                "b": 510.0,
+                "c": 0.014,
+                "cp": 477000000.0,
+                "epso": 1.0,
+                "g": 77000.0,
+                "m": 1.03,
+                "n": 0.26,
+                "ro": 7.83e-09,
+                "tm": 1793.0,
+                "tr": 293.0
+              },
+              "recipe": "johnson_cook",
+              "units": "mm-t-s"
+            },
+            {
+              "eosid": 51,
+              "op": "add_eos",
+              "params": {
+                "c": 4570000.0,
+                "gamao": 1.93,
+                "s1": 1.49
+              },
+              "recipe": "gruneisen",
+              "units": "mm-t-s"
+            },
+            {
+              "op": "add_section",
+              "params": {
+                "elform": 1
+              },
+              "recipe": "solid",
+              "secid": 41,
+              "units": "mm-t-s"
+            },
+            {
+              "eosid": 51,
+              "mid": 31,
+              "op": "set_part",
+              "pid": 2,
+              "secid": 41
+            }
+          ],
+          "calls": [
+            [
+              "_setup_op",
+              "add_material"
+            ],
+            [
+              "_setup_op",
+              "add_eos"
+            ],
+            [
+              "_setup_op",
+              "add_section"
+            ],
+            [
+              "_setup_op",
+              "set_part"
+            ]
+          ],
+          "input": "b9bacc19e2d957b9725790a8601c7c886d796bdc65fde134fa1bb3de736e139b",
+          "output": {
+            "impact.k": "a6117ba08b5c924e0d3a4f02ee5caa6d22b6a4d931897db185cfef04c8e16f85"
+          },
+          "status": "succeeded",
+          "normalized_packet": "68782cc0a7ae07373893696cbc2fc35eb969fa6cb122a4cef948adf6c70d6cf2",
+          "transition": {
+            "previous": "model:johnson-cook-solid-part@c7490f5810be04e78ec334c21b969ccb7cfd253635e28ad57723637cb7f68b06",
+            "current": "model:johnson-cook-solid-part@1633fb104b53e174f541453e3f98b2d06a85891cc07755486c946cf53bc62563",
+            "repo_path": "src/ls_prepost_mcp/automation/recipes.py",
+            "validation": {
+              "bytes": 29518,
+              "sha256": "92710154c3fb549e9cef8da26d07eaaef1e8242a4b2400772352ac84b340a2b2",
+              "sha256_lf": "6d696eb0db161d1bf6a0f999cedb427945045929d2ae1439f2ac21f7adae1759"
+            },
+            "earlier_validation": {
+              "bytes": 28073,
+              "sha256": "12127e43bcdbace68122c2de219c74bca0c67066e29371d70145916de444bb79",
+              "sha256_lf": "b1cf21ff605dd421e25a89f9c815cce6bd9f15c94cc5015309e0a1b71f495bbf"
+            }
+          },
+          "reference": "model:johnson-cook-solid-part@1633fb104b53e174f541453e3f98b2d06a85891cc07755486c946cf53bc62563"
+        }
+      ],
+      "units": "mm-t-s"
+    }
+  ],
+  "raw_files": 113,
+  "manifest": "71cede1b240052bdd86334ed04e5fe49f475b091fd62ab83462c58e6e0d20eef",
+  "audit": "21a293ef41d26f441ee96722ad20ad3a004087904694d981523684b925aae1f8",
+  "operator_trace": "cd8ee368c349a85ae49a0be9e6b52036c2f1fb8c9e4c71ea0f86bab357f693f9",
+  "initial_assertion": "fc0a4aa6a2a80eb803ae8241fc21ed76ebf062fe05520aaf90a487cf9df578dc",
+  "first_driver": "8488b8173aa855a56188a776aa51ef84b6b7135b25e16687c2040eeaad70b972",
+  "continuation": "2c9c19ad506f6cf63fd245f91d8a7c4702d266eca8d17d522bd834bb6bbadf8f"
+}

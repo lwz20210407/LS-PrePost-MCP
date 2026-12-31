@@ -6,13 +6,17 @@ from .deck_backend import api
 
 
 def load_standalone(path):
+    return _read_standalone(path)[0]
+
+
+def _read_standalone(path):
     Deck, _ = api()
     text = path.read_text(errors='replace')
     if any(s.strip().upper().startswith(('*INCLUDE', '*PARAMETER')) for s in text.splitlines()):
         raise ValueError('This operation requires a standalone deck without includes/parameters')
     deck = Deck()
     deck.import_file(str(path))
-    return deck
+    return deck, sum(s.strip().upper().startswith('*CONTACT_') for s in text.splitlines())
 
 
 def table(deck, cls, attr):
@@ -21,9 +25,63 @@ def table(deck, cls, attr):
     return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
 
 
+def _contact_references(path, expected, errors, warnings):
+    """Supplement the PyDYNA registries with the same typed sides used by check_model."""
+    from .domain.model import KeywordDeck, SourceFile
+    from .domain.model.contact import SUPPORTED_CONTACTS, contact_family
+
+    deck = KeywordDeck(SourceFile.read(path), [], max_files=1, network=False, max_references=0)
+    cards = deck.blocks("*CONTACT_*")
+    graph = deck.references()
+    sets = ("*SET_PART", "*SET_SEGMENT", "*SET_SHELL", "*SET_NODE")
+    unchecked = {name: n for name, n in graph.unchecked.items()
+                 if name.startswith(("*CONTACT_", *sets)) or name == "node_set_add_graph"}
+    supported = set()
+    for name, count in Counter(card.name for card in cards).items():
+        if contact_family(name) in SUPPORTED_CONTACTS:
+            supported.add(name)
+        else:
+            unchecked[name] = count
+
+    def relevant(site):
+        return site.keyword in supported or site.keyword.startswith(sets)
+
+    # The PyDYNA reader can drop trailing free-format node-list members.
+    # Suppress only missing IDs already reported by its registry.
+    prior_nodes = Counter(ident for issue in errors
+                          if issue.get("entity") == "node_set" and issue.get("target") == "node"
+                          for ident in issue["ids"])
+    for kind, ident, site in graph.dangling_sites:
+        if relevant(site):
+            if site.keyword in ("*SET_NODE_LIST", "*SET_NODE_LIST_TITLE") and kind == "node" and prior_nodes[ident]:
+                prior_nodes[ident] -= 1
+                continue
+            errors.append(dict(kind="missing_reference", entity="contact" if site.keyword in supported else "set",
+                               target=kind, ids=[ident], keyword=site.keyword, line=site.line, field=site.field))
+    if graph.invalid_contact_count:
+        errors.append(dict(kind="invalid_contact_surface", entity="contact", count=graph.invalid_contact_count,
+                           sample=graph.invalid_contact_surfaces))
+    for duplicate in graph.duplicates():
+        if duplicate["kind"] in ("part_set", "segment_set", "shell_set"):
+            errors.append(dict(kind="duplicate_id", entity=duplicate["kind"], ids=[duplicate["id"]]))
+    if graph.node_set_cycles:
+        errors.append(dict(kind="node_set_cycle", entity="node_set", count=len(graph.node_set_cycles),
+                           sample=graph.node_set_cycles[:20]))
+    # A capped global site sample cannot prove that no omitted site belongs
+    # to a contact. Keep lack of coverage distinct from a confirmed defect.
+    truncated = (graph.dangling_count > len(graph.dangling_sites)
+                 or graph.unverified_count > len(graph.unverified_sites))
+    unverified = sum(relevant(site) for _, _, site in graph.unverified_sites)
+    complete = not (unchecked or truncated or unverified or deck.warnings or len(cards) != expected)
+    if not complete:
+        warnings.append("Contact reference coverage is incomplete. Check the contact_references diagnostics.")
+    return dict(contacts=len(cards), expected_contacts=expected, complete=complete, unchecked_blocks=unchecked,
+                unverified_in_sample=unverified, sites_truncated=truncated, reader_warnings=deck.warnings[:20])
+
+
 def validate_references(path):
     _, kw = api()
-    deck = load_standalone(path)
+    deck, contact_count = _read_standalone(path)
     nodes = table(deck, kw.Node, 'nodes')
     parts = table(deck, kw.Part, 'parts')
     errors, warnings = [], []
@@ -69,10 +127,16 @@ def validate_references(path):
             warnings.append('Unparsed raw keyword block; not structurally validated')
         elif card.keyword in ('ELEMENT','NODE','PART','SET') and not isinstance(card,(kw.ElementShell,kw.ElementSolid,kw.ElementBeam,kw.Node,kw.Part,kw.SetNodeList)):
             warnings.append('Unsupported structural card: '+card.keyword+'_'+card.subkeyword)
-    return {'backend':'pydyna','valid_within_scope':not errors,'errors':errors[:200],
+    info = _contact_references(path, contact_count, errors, warnings) if contact_count else None
+    report = {'backend':'pydyna','valid_within_scope':not errors,'errors':errors[:200],
             'error_count':len(errors),'counts':{key:len(value) for key,value in registries.items()},
             'warnings':sorted(set(warnings)),'solver_validated':False,
             'scope':'IDs and references for standard Node, Part, Shell/Solid/Beam, material, section, node-list sets, set boundaries and curves; no mesh quality/solver/physics validation'}
+    if info is not None:
+        report["contact_references"] = info
+        report["scope"] += ". The keyword reader also checks contact surfaces and standard set references."
+        report["valid_within_scope"] = not errors and info["complete"]
+    return report
 
 
 def add_box_set(source, output, set_id, bounds, tolerance):

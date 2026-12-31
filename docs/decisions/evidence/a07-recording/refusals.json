@@ -1,0 +1,66 @@
+[
+  {
+    "test": "unknown-mutation",
+    "file": "lspost.cfile",
+    "before": "measure dist N1 N4",
+    "after": "translate_model 1 2 3\nmeasure dist N1 N4",
+    "result": "needs_review",
+    "execution": false
+  },
+  {
+    "test": "wrong-axes",
+    "file": "lspost.cfile",
+    "before": "axes set 0",
+    "after": "axes set 1",
+    "result": "needs_review",
+    "execution": false
+  },
+  {
+    "test": "wrong-scale",
+    "file": "lspost.cfile",
+    "before": "scalefactor 1",
+    "after": "scalefactor 2",
+    "result": "needs_review",
+    "execution": false
+  },
+  {
+    "test": "altered-scl",
+    "file": "complete.scl",
+    "before": "complete.txt",
+    "after": "modified.txt",
+    "result": "needs_review",
+    "execution": false
+  },
+  {
+    "test": "different-snapshot",
+    "file": "input_data",
+    "before": "*KEYWORD",
+    "after": "$changed\n*KEYWORD",
+    "result": "needs_review",
+    "execution": false
+  },
+  {
+    "test": "wrong-sign",
+    "file": "lspost.msg",
+    "before": "dx=-1.25",
+    "after": "dx=1.25",
+    "result": "Native log differs from model",
+    "execution": false
+  },
+  {
+    "test": "small-nonzero",
+    "file": "lspost.msg",
+    "before": "dx=0 dy=0",
+    "after": "dx=0 dy=0.000000001",
+    "result": "Native log differs from model",
+    "execution": false
+  },
+  {
+    "test": "unrelated-id",
+    "file": "lspost.msg",
+    "before": "N44 N1",
+    "after": "N44 N4",
+    "result": "Different native query",
+    "execution": false
+  }
+]

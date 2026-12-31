@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from .fields import FieldError, FieldSlot, format_value, is_free_format, read_text, write_text
+from .fields import FieldError, FieldSlot, format_value, is_free_format, parse_number, read_text, write_text
 from .geometry import SAME_CONNECTIVITY, _node_block, _where, elements, nodes
 from .layouts import RowMap, Unsupported
 from .parameters import field_expression
@@ -40,10 +40,15 @@ def _plan_rows(deck: KeywordDeck, block: Block, rows: RowMap, updates: dict[int,
             index = indices[position]
             line = edits.get(index, block.lines[index])
             slot = FieldSlot(0, offset, width, token if is_free_format(line) else None)
-            if field_expression(read_text(line, slot)) is not None:
+            original = read_text(line, slot)
+            if field_expression(original) is not None:
                 raise FieldError(f"{_where(block)} row {key}: {name} is a parameter expression; not changed")
             text, exact = format_value(value, width, kind, symmetric=kind == "float")
             if not exact:
+                # An untouched axis may already occupy the whole positive field.
+                # Keep its original digits when another axis is transformed.
+                if parse_number(original) == value:
+                    continue
                 worst = max(worst, abs(float(text) - float(value)))
             edits[index] = write_text(line, slot, text)
     return edits, worst

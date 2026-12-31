@@ -7,13 +7,16 @@ with worst elements and judged only against thresholds the caller provides.
 """
 from __future__ import annotations
 
+import math
+from itertools import combinations, islice
+from numbers import Real
 from typing import TYPE_CHECKING
 
 import numpy as np
 
 from ._identity import exact_integer
 from .fields import FieldError
-from .geometry import _index, elements, nodes
+from .geometry import _index, _shell_corners, elements, nodes
 from .layouts import Unsupported
 
 if TYPE_CHECKING:
@@ -33,6 +36,150 @@ DEFINITIONS = {
     "area": "quad: half the norm of the diagonal cross product; triangle: half the edge cross product",
 }
 WORST = 20
+PAIR_SAMPLE = 200
+PROXIMITY_PAIR_BUDGET = 2_000_000
+
+
+_THRESHOLD_BOUNDS: dict[str, tuple[float | None, float | None]] = {
+    "aspect_ratio": (1.0, None),
+    "min_scaled_jacobian": (-1.0, 1.0),
+    "volume": (None, None),
+    "area": (0.0, None),
+    "length": (0.0, None),
+    "min_angle_deg": (0.0, 180.0),
+    "max_angle_deg": (0.0, 180.0),
+    "warpage_deg": (0.0, 180.0),
+}
+
+
+def validate_thresholds(thresholds: dict | None) -> dict[str, float]:
+    """Validate every supplied metric before relying on a particular element family."""
+    if thresholds is None:
+        return {}
+    if not isinstance(thresholds, dict):
+        raise ValueError("thresholds must be an object or None")
+    unknown = sorted(map(str, thresholds.keys() - _THRESHOLD_BOUNDS.keys()))
+    if unknown:
+        raise ValueError(f"Unknown quality thresholds: {unknown}")
+    validated: dict[str, float] = {}
+    for name, raw in thresholds.items():
+        try:
+            valid = not isinstance(raw, bool) and isinstance(raw, Real) and math.isfinite(float(raw))
+        except (OverflowError, TypeError, ValueError):
+            valid = False
+        if not valid:
+            raise ValueError(f"Quality {name} threshold must be a finite number")
+        value = float(raw)
+        low, high = _THRESHOLD_BOUNDS[name]
+        if (low is not None and value < low) or (high is not None and value > high):
+            raise ValueError(f"Quality {name} threshold is out of range")
+        validated[name] = value
+    if validated.get("min_angle_deg", 0.0) > validated.get("max_angle_deg", 180.0):
+        raise ValueError("Quality thresholds require min_angle_deg <= max_angle_deg")
+    return validated
+
+
+def limit_coverage(report: dict, limits: dict[str, float]) -> tuple[int, list[str], bool]:
+    """Count exceeded limits separately from unread or inapplicable metrics."""
+    groups = [*report.get("solids", {}).values(), report.get("shells", {}), report.get("beams", {})]
+    graded = set()
+    violations = 0
+    complete = (report.get("quality_coverage", {}).get("complete", True)
+                and not (report["unchecked_mesh_blocks"] or report["not_graded"]
+                         or report.get("solids", {}).get("other_degenerate_solids")))
+    for group in groups:
+        for name, metric in group.items():
+            if not isinstance(metric, dict) or "non_finite" not in metric:
+                continue
+            if metric["non_finite"]:
+                complete = False
+            if "threshold" in metric:
+                violations += metric["failing"]
+                if metric["min"] is not None:
+                    graded.add(name)
+    absent = sorted(limits.keys() - graded)
+    return violations, absent, complete and not absent
+
+
+def validate_coincident_tolerance(tolerance: object) -> float | None:
+    """Validate coincident_tolerance: None (exact coordinate equality) or positive finite float."""
+    if tolerance is None:
+        return None
+    try:
+        valid = (
+            not isinstance(tolerance, bool)
+            and isinstance(tolerance, Real)
+            and math.isfinite(float(tolerance))
+            and float(tolerance) > 0.0
+        )
+    except (OverflowError, TypeError, ValueError):
+        valid = False
+    if not valid:
+        raise ValueError("coincident_tolerance must be a positive finite number or None")
+    return float(tolerance)
+
+
+def _exact_coincident_nodes(ids: np.ndarray, xyz: np.ndarray, sample_limit: int = PAIR_SAMPLE) -> dict:
+    """Check exact coordinate equality with linear pair sampling in dense groups."""
+    if len(ids) < 2:
+        return {"mode": "exact", "tolerance": None, "count": 0, "pairs": [], "truncated": False}
+    coords = np.where(xyz == 0.0, 0.0, xyz)
+    _, inverse, sizes = np.unique(coords, axis=0, return_inverse=True, return_counts=True)
+    order = np.argsort(inverse.ravel(), kind="stable")
+    starts = np.cumsum(sizes) - sizes
+    pairs = []
+    for index in np.flatnonzero(sizes > 1):
+        group = sorted(ids[order[starts[index]:starts[index] + sizes[index]]].tolist())
+        for a, b in islice(combinations(group, 2), sample_limit - len(pairs)):
+            pairs.append({"a": int(a), "b": int(b), "distance": 0.0})
+        if len(pairs) == sample_limit:
+            break
+    count = sum(int(n) * (int(n) - 1) // 2 for n in sizes if n > 1)
+    return {"mode": "exact", "tolerance": None, "count": count, "pairs": pairs, "truncated": count > len(pairs)}
+
+
+class _ProximityLimit(FieldError):
+    """A complete candidate search cannot be made within the proximity limits."""
+
+
+def _check_coincident_nodes(
+    node_ids: np.ndarray,
+    xyz: np.ndarray,
+    tolerance: float | None,
+    node_gaps: bool,
+    sample_limit: int = PAIR_SAMPLE,
+) -> dict:
+    """Exact or within-tolerance coincident-node check; never claims zero on unread/unbounded inputs."""
+    if node_gaps or not np.isfinite(xyz).all() or len(np.unique(node_ids)) != len(node_ids):
+        return {
+            "mode": "unchecked",
+            "tolerance": tolerance,
+            "count": None,
+            "pairs": [],
+            "truncated": False,
+            "reason": "Node coordinates or node IDs are incomplete, ambiguous or non-finite",
+        }
+    if tolerance is None:
+        return _exact_coincident_nodes(node_ids, xyz, sample_limit=sample_limit)
+    try:
+        pairs = coincident_nodes(node_ids, xyz, tolerance)
+    except _ProximityLimit as exc:
+        return {
+            "mode": "unchecked",
+            "tolerance": tolerance,
+            "count": None,
+            "pairs": [],
+            "truncated": False,
+            "reason": str(exc),
+        }
+    sampled = [{"a": a, "b": b, "distance": d} for a, b, d in pairs[:sample_limit]]
+    return {
+        "mode": "within_tolerance",
+        "tolerance": tolerance,
+        "count": len(pairs),
+        "pairs": sampled,
+        "truncated": len(pairs) > len(sampled),
+    }
 
 
 def _edges_ratio(points: np.ndarray, edges: tuple) -> np.ndarray:
@@ -135,10 +282,21 @@ def _expand(lengths: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 
 def coincident_nodes(ids: np.ndarray, xyz: np.ndarray, tolerance: float) -> list[tuple[int, int, float]]:
-    """All node pairs closer than ``tolerance`` (exact: cells of size ``tolerance``, 27 neighbours)."""
-    if tolerance <= 0 or len(ids) < 2:
+    """Return all pairs at most ``tolerance`` apart, or reject an incomplete search."""
+    try:
+        limit = validate_coincident_tolerance(tolerance)
+    except ValueError as exc:
+        raise FieldError("Proximity tolerance must be a positive finite number") from exc
+    if limit is None:
+        raise FieldError("Proximity tolerance must be a positive finite number")
+    if len(ids) < 2:
         return []
-    keys = np.floor(np.asarray(xyz, dtype=float) / tolerance).astype(np.int64)
+    xyz = np.asarray(xyz, dtype=float)
+    with np.errstate(over="ignore", invalid="ignore", under="ignore"):
+        grid = np.floor(xyz / limit)
+    if not np.isfinite(grid).all() or (np.abs(grid) >= 2.0**63).any():
+        raise _ProximityLimit("Coordinates exceed the proximity grid range for this tolerance")
+    keys = grid.astype(np.int64)
     cells, inverse, counts = np.unique(keys, axis=0, return_inverse=True, return_counts=True)
     inverse = inverse.ravel()
     members = np.argsort(inverse, kind="stable")  # point indices grouped by cell
@@ -147,17 +305,24 @@ def coincident_nodes(ids: np.ndarray, xyz: np.ndarray, tolerance: float) -> list
     order = np.argsort(codes)
     sorted_codes = codes[order]
     found_a, found_b = [], []
+    remaining = PROXIMITY_PAIR_BUDGET
     for offset in _FORWARD:
         target = cells + offset
         hashes = _cell_hash(target)
         low = np.searchsorted(sorted_codes, hashes, "left")
-        source, rank = _expand(np.searchsorted(sorted_codes, hashes, "right") - low)
+        matches = np.searchsorted(sorted_codes, hashes, "right") - low
+        if int(matches.sum()) > PROXIMITY_PAIR_BUDGET:
+            raise _ProximityLimit("Dense proximity grid exceeds the candidate budget")
+        source, rank = _expand(matches)
         candidate = order[low[source] + rank]  # every cell sharing the hash; exact match below
         match = (cells[candidate] == target[source]).all(axis=1)
         first, second = source[match], candidate[match]
         sizes = counts[first] * counts[second]
         if not sizes.size:
             continue
+        remaining -= int(sizes.sum())
+        if remaining < 0:
+            raise _ProximityLimit("Dense proximity grid exceeds the candidate budget")
         pair, local = _expand(sizes)
         width = counts[second][pair]
         a = members[starts[first][pair] + local // width]
@@ -170,8 +335,10 @@ def coincident_nodes(ids: np.ndarray, xyz: np.ndarray, tolerance: float) -> list
     if not found_a:
         return []
     a, b = np.concatenate(found_a), np.concatenate(found_b)
-    distance = np.linalg.norm(xyz[a] - xyz[b], axis=1)
-    close = distance <= tolerance
+    # Squaring first loses tiny distances and overflows for finite large coordinates.
+    with np.errstate(over="ignore", under="ignore"):
+        distance = np.hypot.reduce(xyz[a] - xyz[b], axis=1)
+    close = distance <= limit
     pairs = {}
     for i, j, d in zip(a[close], b[close], distance[close]):
         low, high = sorted((int(ids[i]), int(ids[j])))
@@ -291,9 +458,6 @@ def _beam_quality(deck, xyz, lookup, report, skipped, thresholds, keep_defined):
         coverage["not_evaluated"].append(item)
         report["unsupported_quality"].append(item)
         coverage["complete"] = False
-    length_threshold = thresholds.get("length")
-    if length_threshold is not None and (type(length_threshold) not in (int, float) or not np.isfinite(length_threshold)):
-        raise FieldError("BEAM length threshold must be a finite number, not a Boolean")
     with np.errstate(over="ignore", invalid="ignore"):
         summary = _summary(eids, {"length": lengths}, thresholds, {"length"}) if len(eids) else {}
     if len(eids):
@@ -310,14 +474,22 @@ def _beam_quality(deck, xyz, lookup, report, skipped, thresholds, keep_defined):
 
 
 def check_quality(deck: KeywordDeck, thresholds: dict | None = None, coincident_tol: float | None = None) -> dict:
-    """Element quality distributions, objective errors and optional coincident-node pairs."""
-    thresholds = thresholds or {}
+    """Element quality distributions, objective errors and exact or within-tolerance coincident-node pairs."""
+    tolerance = validate_coincident_tolerance(coincident_tol)
+    thresholds = validate_thresholds(thresholds)
     skipped: list[str] = []
     node_ids, xyz = nodes(deck, skipped)
     node_gaps = bool(skipped)  # unread *NODE blocks: missing nodes are not proof of an error
     lookup = _index(node_ids)
     report: dict = {"definitions": DEFINITIONS, "errors": [], "not_graded": [], "nodes": int(node_ids.size)}
     used: set[int] = set()
+    excluded = []
+    incomplete_limits: set[str] = set()
+    family_metrics = {
+        "shells": {"warpage_deg", "min_angle_deg", "max_angle_deg", "aspect_ratio", "area"},
+        "solids": {"min_scaled_jacobian", "aspect_ratio", "volume"},
+        "beams": {"length"},
+    }
 
     def keep_defined(kind: str, eids: np.ndarray, conn: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         ok = _defined(conn, lookup)
@@ -327,9 +499,24 @@ def check_quality(deck: KeywordDeck, thresholds: dict | None = None, coincident_
                 report["not_graded"].append({**entry, "reason": "some *NODE blocks were not read"})
             else:
                 report["errors"].append(entry)
+            # Keep the objective defect and the separate gap in the metric population.
+            # Beam endpoints are already recorded by _beam_quality.
+            if kind != "beams":
+                keyword = "*ELEMENT_SHELL" if kind == "shells" else "*ELEMENT_SOLID"
+                excluded.append(dict(keyword=keyword, count=entry["count"], ids=entry["ids"],
+                                     ids_truncated=entry["count"] > len(entry["ids"]),
+                                     reason="unread node blocks" if node_gaps else "undefined node references"))
+            incomplete_limits.update(thresholds.keys() & family_metrics[kind])
         return eids[ok], conn[ok]
 
-    eids, _, conn = elements(deck, "*ELEMENT_SOLID", 8, skipped)
+    def read_cells(kind: str, keyword: str, width: int):
+        previous = len(skipped)
+        eids, _, conn = elements(deck, keyword, width, skipped)
+        if len(skipped) != previous:
+            incomplete_limits.update(thresholds.keys() & family_metrics[kind])
+        return eids, conn
+
+    eids, conn = read_cells("solids", "*ELEMENT_SOLID", 8)
     used.update(np.unique(conn).tolist())
     eids, conn = keep_defined("solids", eids, conn)
     if eids.size:
@@ -351,14 +538,23 @@ def check_quality(deck: KeywordDeck, thresholds: dict | None = None, coincident_
                                          "ids": eids[mask][bad][:200].tolist()})
         other = ~hexa & ~tet
         if other.any():
-            solids["other_degenerate_solids"] = {"count": int(other.sum()), "note": "pentahedra/pyramids not graded"}
+            incomplete_limits.update(thresholds.keys() & family_metrics["solids"])
+            insufficient = distinct < 4
+            if insufficient.any():
+                report["errors"].append(dict(kind="insufficient_solid_nodes", count=int(insufficient.sum()),
+                                             ids=eids[insufficient][:200].tolist()))
+            count = int(other.sum())
+            ids = eids[other][:200].tolist()
+            sample = dict(count=count, ids=ids, ids_truncated=count > len(ids))
+            solids["other_degenerate_solids"] = dict(**sample, note="pentahedra/pyramids not graded")
+            excluded.append(dict(keyword="*ELEMENT_SOLID", reason="unsupported solid connectivity", **sample))
         report["solids"] = solids
-    eids, _, conn = elements(deck, "*ELEMENT_SHELL", 4, skipped)
-    triangle = (conn[:, 3] == conn[:, 2]) | (conn[:, 3] == 0) if eids.size else np.zeros(0, dtype=bool)
-    conn = np.where(conn == 0, conn[:, [2]], conn) if eids.size else conn
+    eids, conn = read_cells("shells", "*ELEMENT_SHELL", 4)
+    # Only the optional fourth corner may use zero for a padded triangle.
+    conn, _ = _shell_corners(conn)
     used.update(np.unique(conn).tolist())
-    ok = _defined(conn, lookup) if eids.size else np.zeros(0, dtype=bool)
-    eids, conn, triangle = keep_defined("shells", eids, conn)[0], conn[ok], triangle[ok]
+    eids, conn = keep_defined("shells", eids, conn)
+    triangle = conn[:, 3] == conn[:, 2]
     if eids.size:
         values = _shell_metrics(xyz[lookup[conn]], triangle)
         report["shells"] = {"count": int(eids.size), "triangles": int(triangle.sum()),
@@ -366,7 +562,21 @@ def check_quality(deck: KeywordDeck, thresholds: dict | None = None, coincident_
         bad = values["area"] <= 0
         if bad.any():
             report["errors"].append({"kind": "zero_area_shells", "count": int(bad.sum()), "ids": eids[bad][:200].tolist()})
+    previous = len(skipped)
     _beam_quality(deck, xyz, lookup, report, skipped, thresholds, keep_defined)
+    beams = report.get("beams", {})
+    if len(skipped) != previous or beams.get("total_read") != beams.get("count"):
+        incomplete_limits.update(thresholds.keys() & family_metrics["beams"])
+    for group in [*report.get("solids", {}).values(), report.get("shells", {}), beams]:
+        for name in thresholds:
+            if group.get(name, {}).get("non_finite"):
+                incomplete_limits.add(name)
+    if excluded or incomplete_limits:
+        coverage = report.setdefault("quality_coverage", {})
+        coverage["complete"] = False
+        coverage.setdefault("not_evaluated", []).extend(excluded)
+        if incomplete_limits:
+            coverage["thresholds_incomplete"] = sorted(incomplete_limits)
     unused = np.setdiff1d(node_ids, np.asarray(sorted(used), dtype=np.int64))
     note = "may be used by beams, masses, constraints or sets"
     if skipped:
@@ -374,9 +584,6 @@ def check_quality(deck: KeywordDeck, thresholds: dict | None = None, coincident_
     report["unchecked_mesh_blocks"] = skipped
     report["nodes_not_in_solid_or_shell_elements"] = {"count": int(unused.size), "sample": unused[:50].tolist(),
                                                       "note": note}
-    if coincident_tol is not None:
-        pairs = coincident_nodes(node_ids, xyz, coincident_tol)
-        report["coincident_nodes"] = {"tolerance": coincident_tol, "count": len(pairs),
-                                      "pairs": [{"a": a, "b": b, "distance": d} for a, b, d in pairs[:200]]}
+    report["coincident_nodes"] = _check_coincident_nodes(node_ids, xyz, tolerance, node_gaps)
     report["ok"] = not report["errors"]
     return report

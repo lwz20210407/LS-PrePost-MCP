@@ -1,0 +1,100 @@
+{
+  "projection": {
+    "source": "https://github.com/Renumics/mesh2vec/tree/4b4b95ea465ea33a853728947fb34d374f5181e9/data/hat",
+    "source_sha256": "404c961080c709a56edb026b3526aa4ca04a8c0ba416a8d8c2112d405ef422e5",
+    "geometry_sha256": "af6deb50bdcccff0cc643db603e55ec2818f37baf0d18d35e5e54ae990a997d4",
+    "operations": [
+      "Omit sole ELEMENT_MASS_PART card for Part 9",
+      "Replace both PART_CONTACT blocks with PART, preserving heading and primary row only"
+    ],
+    "scope": "geometry only, do not solve"
+  },
+  "profiles": [
+    "compact",
+    "full"
+  ],
+  "status": "prepared",
+  "binding": {
+    "model_sha256": "af6deb50bdcccff0cc643db603e55ec2818f37baf0d18d35e5e54ae990a997d4",
+    "results": {
+      "d3plot": "217d8048d5f873e886e951fabdacddccb2a4542d9ea5c46cb247f26ac50d3364",
+      "d3plot01": "d78299f95fa4c0b297e9ee43f1d5c408aaffca8c56a2b80c93252da0cc8a06f0"
+    },
+    "state": 3,
+    "time": 1.500611424446106,
+    "units": "as_stored",
+    "node_id": 1001466,
+    "coordinates": {
+      "keyword": [
+        250.0,
+        -19.47114,
+        32.0
+      ],
+      "reference": [
+        250.0,
+        -19.471139907836914,
+        32.0
+      ],
+      "deformed": [
+        249.99868774414062,
+        -19.46836280822754,
+        0.9151351451873779
+      ]
+    },
+    "history": {
+      "quantity": "displacement_z",
+      "value": -31.084864854812622,
+      "sha256": "9b0fadce2d4b8aafecdd3d5aa064cd6421f006bd3ce1e87a4823811be1d7f76e"
+    },
+    "selector": {
+      "entity_type": "node",
+      "predicate": {
+        "kind": "ids",
+        "ids": [
+          1001466
+        ]
+      },
+      "configuration": "reference",
+      "state": null,
+      "validity": "all"
+    },
+    "source_sha256": "9665325be72315ace8db30c3fe9c69ff7d1ef64908900aa8cc7726cfa8085aff",
+    "macro": "pick_node",
+    "bundle_sha256": "b831f0c1d34c6dc5e7c40e0c70e262494b63578d8a449a059bdc608acde7e2e6"
+  },
+  "replay_sha256": "d34d03f85503eb56c7e386c7c2e6d6edf5b816ec1712061ca9b901f591ccb026",
+  "actions_per_profile": [
+    "prepare_native_program",
+    "prepare_native_program",
+    "query_entities"
+  ],
+  "empty_case_selector": {
+    "entity_type": "node",
+    "predicate": {
+      "kind": "sphere",
+      "center": [
+        250.0,
+        -19.471139907836914,
+        32.0
+      ],
+      "radius": 0.01
+    },
+    "configuration": "reference",
+    "state": null,
+    "validity": "all"
+  },
+  "rejected": {
+    "different_state": "State or stored time differs from the requested observation",
+    "rounded_time": "State or stored time differs from the requested observation",
+    "empty_deformed": "Pick requires the same unique node in both selections",
+    "model_substitution": "Expected the same single keyword file",
+    "other_plot": "Result family differs",
+    "original_partial": "Unverified keyword query: ('Material user IDs are unavailable for one or more identified Parts; no numeric fallback was used', 'Ownership/bounds cover supported solid/shell connectivity only')",
+    "many_nodes": "Pick requires the same unique node in both selections",
+    "wrong_receipt": "Wrong selector, state or coordinate context",
+    "wrong_curve_sha": "History artifact differs",
+    "wrong_coordinates": "Recorded node or coordinates differ",
+    "wrong_source_record": "Job source or result identity differs"
+  },
+  "scope": "Geometry derivative only. No execution, solver, material or native claims."
+}

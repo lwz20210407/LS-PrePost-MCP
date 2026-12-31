@@ -92,6 +92,7 @@ def test_native_ascii_uses_database_specific_entity_labels(tmp_path, monkeypatch
     from ls_prepost_mcp import native_results
 
     def finish(settings, jobs, action, params, source, build, parse, **kwargs):
+        (tmp_path / "input_data").write_text("slave 9 time 0 x 1 y 2 z 3 mass 0\nmaster 9 time 0 x -1 y -2 z -3 mass 0\n")
         build(tmp_path)
         return (tmp_path / "commands.cfile").read_text(encoding="utf8")
 

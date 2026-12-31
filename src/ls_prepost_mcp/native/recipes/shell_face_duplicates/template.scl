@@ -1,0 +1,99 @@
+/*LS-SCRIPT*/
+define:
+void main(void){
+  Int n,nn,m,i,j,k,pid,tp,ei,r,u,v,q,w,ok=1;
+  Int *ids=NULL,*conn=NULL,*rows=NULL,*seen=NULL;
+  Int *heads=NULL,*links=NULL,*key=NULL,*group=NULL,*leader=NULL,*count=NULL,*dir=NULL;
+  Int a,b,t,h,steps=0,idmin,match;
+  Int nparts,nvalid,found=0;
+  Int *valid=NULL;
+  FILE *fp;
+  pid={{part_id}};
+  n=SCLGetDataCenterInt("num_elements");
+  nn=SCLGetDataCenterInt("num_nodes");
+  if(n<1 || n>1000000 || nn<3 || nn>1000000)return;
+  nparts=SCLGetDataCenterInt("num_parts");
+  if(nparts<1 || nparts>1000000)return;
+  valid=malloc(nparts*sizeof(Int));
+  nvalid=SCLGetDataCenterIntArray("validpart_ids",&valid,0,0);
+  if(nvalid>0 && nvalid<=nparts){
+    for(i=0;i<nvalid;i=i+1)if(valid[i]==pid)found=1;
+  }
+  free(valid);
+  if(!found)return;
+  tp=SCLInquiryPartTypeU(pid);
+  if(tp!=SHELL)return;
+  ids=malloc(n*sizeof(Int));
+  m=SCLGetDataCenterIntArray("elemofpart_ids",&ids,1,pid);
+  if(m<1 || m>n || m>100000){free(ids);return;}
+  conn=malloc(32*sizeof(Int));rows=malloc(5*m*sizeof(Int));
+  seen=malloc(n*sizeof(Int));
+  for(i=0;i<n;i=i+1)seen[i]=0;
+  for(i=0;i<m;i=i+1){
+    ei=SCLGetInternalID(ids[i],tp);
+    if(ei<0 || ei>=n){ok=0;break;}
+    if(seen[ei] || SCLGetUserId(ei,tp)!=ids[i]){ok=0;break;}
+    seen[ei]=1;
+    if(SCLGetUserPartIDFromUserElementID(ids[i],tp)!=pid){ok=0;break;}
+    r=SCLGetDataCenterIntArray("element_connectivity",&conn,tp,ids[i]);
+    if(r==4 && (conn[3]==0 || conn[3]==conn[2]))r=3;
+    if(r<3 || r>4){ok=0;break;}
+    rows[5*i]=r;
+    for(j=0;j<r;j=j+1){
+      u=conn[j];k=SCLGetInternalID(u,NODE);
+      if(u<=0 || k<0 || k>=nn){ok=0;break;}
+      if(SCLGetUserId(k,NODE)!=u){ok=0;break;}
+      for(q=0;q<j;q=q+1)if(conn[q]==u)ok=0;
+      rows[5*i+1+j]=u;
+    }
+    if(!ok)break;
+  }
+  heads=malloc(nn*sizeof(Int));links=malloc(m*sizeof(Int));key=malloc(4*m*sizeof(Int));
+  group=malloc(m*sizeof(Int));leader=malloc(m*sizeof(Int));count=malloc(m*sizeof(Int));dir=malloc(m*sizeof(Int));
+  for(i=0;i<nn;i=i+1)heads[i]=-1;
+  if(ok)for(i=0;i<m;i=i+1){
+    r=rows[5*i];h=5*i+1;idmin=0;
+    for(j=1;j<r;j=j+1)if(rows[h+j]<rows[h+idmin])idmin=j;
+    a=idmin+1;if(a==r)a=0;
+    b=idmin-1;if(b<0)b=r-1;
+    dir[i]=1;if(rows[h+a]>rows[h+b])dir[i]=-1;
+    w=idmin;
+    for(q=0;q<r;q=q+1){
+      key[4*i+q]=rows[h+w];w=w+dir[i];
+      if(w<0)w=r-1;
+      if(w==r)w=0;
+    }
+    k=SCLGetInternalID(key[4*i],NODE);
+    t=heads[k];
+    while(t>=0){
+      steps=steps+1;
+      if(steps>8000000){ok=0;break;}
+      if(rows[5*t]==r){
+        match=1;
+        for(q=1;q<r;q=q+1)if(key[4*i+q]!=key[4*t+q])match=0;
+        if(match)break;
+      }
+      t=links[t];
+    }
+    if(!ok)break;
+    if(t<0){
+      t=i;links[t]=heads[k];heads[k]=t;leader[t]=i;count[t]=0;
+    }
+    group[i]=t;count[t]=count[t]+1;
+    if(ids[i]<ids[leader[t]])leader[t]=i;
+  }
+  if(ok){
+    fp=fopen("shell_face_duplicates.csv","w");
+    if(fp!=NULL){
+      fprintf(fp,"element_id,part_id,corners,representative_id,copies,orientation\n");
+      for(i=0;i<m;i=i+1){
+        t=group[i];w=leader[t];
+        fprintf(fp,"%d,%d,%d,%d,%d,%d\n",ids[i],pid,rows[5*i],ids[w],count[t],dir[i]*dir[w]);
+      }
+      fclose(fp);
+    }
+  }
+  free(heads);free(links);free(key);free(group);free(leader);free(count);free(dir);
+  free(ids);free(conn);free(rows);free(seen);
+}
+main();

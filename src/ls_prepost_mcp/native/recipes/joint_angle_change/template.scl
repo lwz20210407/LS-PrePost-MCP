@@ -1,0 +1,77 @@
+/*LS-SCRIPT*/
+define:
+void main(void){
+  Int n,ns,lo,hi,s,i,j,k,ok=1;
+  Float *times=NULL,*x=NULL,*y=NULL,*z=NULL;
+  Float ux,uy,uz,vx,vy,vz,la,lb,sx,sy,sz,tx,ty,tz;
+  Float ss,tt,rat,sq,angle,base,final,delta;
+  FILE *fp;
+  n=SCLGetDataCenterInt("num_nodes");
+  ns=SCLGetDataCenterInt("num_states");
+  lo={{start_state}};hi={{end_state}};
+  if(n<3 || n>1000000 || ns<2 || ns>1000000)return;
+  if(lo<1 || hi<=lo || hi>ns)return;
+  i=SCLGetInternalID({{a_id}},NODE);
+  if(i<0 || i>=n)return;
+  if(SCLGetUserId(i,NODE)!={{a_id}})return;
+  j=SCLGetInternalID({{b_id}},NODE);
+  if(j<0 || j>=n)return;
+  if(SCLGetUserId(j,NODE)!={{b_id}})return;
+  k=SCLGetInternalID({{c_id}},NODE);
+  if(k<0 || k>=n)return;
+  if(SCLGetUserId(k,NODE)!={{c_id}})return;
+  if(i==j || i==k || j==k)return;
+  times=malloc(ns*sizeof(Float));
+  if(SCLGetDataCenterFloatArray("state_times",0,0,&times)!=ns){free(times);return;}
+  for(s=lo;s<=hi;s=s+1){
+    if(!(times[s-1]>-1e30 && times[s-1]<1e30))ok=0;
+    if(s>lo)if(times[s-1]<times[s-2])ok=0;
+  }
+  if(!ok){free(times);return;}
+  x=malloc(n*sizeof(Float));y=malloc(n*sizeof(Float));z=malloc(n*sizeof(Float));
+  for(s=lo;s<=hi;s=s+hi-lo){
+    if(SCLSwitchStateTo(s)!=1){ok=0;break;}
+    if(SCLGetDataCenterInt("num_nodes")!=n){ok=0;break;}
+    if(SCLGetUserId(i,NODE)!={{a_id}}){ok=0;break;}
+    if(SCLGetUserId(j,NODE)!={{b_id}}){ok=0;break;}
+    if(SCLGetUserId(k,NODE)!={{c_id}}){ok=0;break;}
+    if(SCLGetDataCenterFloatArray("state_node_x",NODE,0,&x)!=n){ok=0;break;}
+    if(SCLGetDataCenterFloatArray("state_node_y",NODE,0,&y)!=n){ok=0;break;}
+    if(SCLGetDataCenterFloatArray("state_node_z",NODE,0,&z)!=n){ok=0;break;}
+    ux=x[i]-x[j];uy=y[i]-y[j];uz=z[i]-z[j];
+    vx=x[k]-x[j];vy=y[k]-y[j];vz=z[k]-z[j];
+    la=sqrt(ux*ux+uy*uy+uz*uz);
+    lb=sqrt(vx*vx+vy*vy+vz*vz);
+    if(!(la>0 && la<1e30 && lb>0 && lb<1e30)){ok=0;break;}
+    ux=ux/la;uy=uy/la;uz=uz/la;
+    vx=vx/lb;vy=vy/lb;vz=vz/lb;
+    sx=ux-vx;sy=uy-vy;sz=uz-vz;
+    tx=ux+vx;ty=uy+vy;tz=uz+vz;
+    ss=sqrt(sx*sx+sy*sy+sz*sz);
+    tt=sqrt(tx*tx+ty*ty+tz*tz);
+    rat=ss/(2.0+tt);
+    rat=rat/(1.0+sqrt(1.0+rat*rat));
+    rat=rat/(1.0+sqrt(1.0+rat*rat));
+    rat=rat/(1.0+sqrt(1.0+rat*rat));
+    rat=rat/(1.0+sqrt(1.0+rat*rat));
+    sq=rat*rat;
+    angle=1.0-sq*(0.3333333333333333-sq*(0.2-sq/7.0));
+    angle=angle*rat*64.0*57.29577951308232;
+    if(!(angle>=0 && angle<180.001))ok=0;
+    if(angle>180.0)angle=180.0;
+    if(s==lo)base=angle;
+    if(s==hi){final=angle;delta=final-base;}
+    if(!ok)break;
+  }
+  if(ok){
+    fp=fopen("joint_angle_change.csv","w");
+    if(fp!=NULL){
+      fprintf(fp,"a_id,b_id,c_id,start_state,end_state,start_time,end_time,start_deg,end_deg,change_deg\n");
+      fprintf(fp,"%d,%d,%d,%d,%d,%.17g,%.17g,%.17g,%.17g,%.17g\n",
+              {{a_id}},{{b_id}},{{c_id}},lo,hi,times[lo-1],times[hi-1],base,final,delta);
+      fclose(fp);
+    }
+  }
+  free(times);free(x);free(y);free(z);
+}
+main();

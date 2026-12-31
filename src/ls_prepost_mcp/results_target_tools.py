@@ -1,6 +1,6 @@
 """M2 result-reading target tools, returning JobResult/v1 over the shared ``domain.results`` backends.
 
-``extract_database`` (tasks.yaml Q06) reads named ASCII GLSTAT/MATSUM/NODOUT/SLEOUT/SPCFORC/RCFORC/SECFORC or a binout database (GLSTAT, MATSUM,
+``extract_database`` (tasks.yaml Q06) reads named ASCII GLSTAT/MATSUM/NODOUT/SLEOUT/SPCFORC/RCFORC/SECFORC/NODFOR/RBDOUT or a binout database (GLSTAT, MATSUM,
 RCFORC, SECFORC, NODOUT, ELOUT, SLEOUT, NODFOR, SPCFORC, RBDOUT, NCFORC, DEFORC and the other
 LSDA families) by its stored column name, merged across every MPP shard beside the input. The
 reading and the merge rules live in :mod:`domain.results.lasso_backend` and
@@ -8,7 +8,7 @@ reading and the merge rules live in :mod:`domain.results.lasso_backend` and
 the input path, writes a verified CSV to a job directory and returns a JobResult. Component names
 are the stored column names (no UI component numbers); values stay in the model's own units and
 ``units`` / ``time_units`` are declarations, nothing is converted. LS-PrePost is only launched
-by explicit native_check for supported ASCII force components.
+by explicit native_check for supported ASCII force or named binout components.
 """
 from __future__ import annotations
 
@@ -27,7 +27,8 @@ BACKEND = "lasso-python"
 TOKEN = re.compile(r"[A-Za-z0-9_]+")
 MAX_ROWS = 1_000_000
 MAX_INLINE_EXPORT_SAMPLES = 10_000
-ASCII_DATABASES = frozenset(("glstat", "matsum", "nodout", "sleout", "spcforc", "rcforc", "secforc"))
+ASCII_FORCE_MOTION = frozenset(("nodfor", "rbdout"))
+ASCII_DATABASES = frozenset(("glstat", "matsum", "nodout", "sleout", "spcforc", "rcforc", "secforc")) | ASCII_FORCE_MOTION
 
 
 def _result(status: str, data: dict, **fields: object) -> dict:
@@ -42,7 +43,7 @@ class ResultsTargetTools:
                          branch: str | None = None, shard: str | None = None,
                          entity_ids: list[int] | None = None, time_units: str = "time",
                          native_check: StrictBool = False, source_kind: str | None = None) -> dict:
-        """Q06: named binout components across MPP shards, or explicit ASCII glstat/matsum/nodout/sleout/spcforc/rcforc/secforc.
+        """Q06: named binout components across MPP shards, or explicit ASCII glstat/matsum/nodout/sleout/spcforc/rcforc/secforc/nodfor/rbdout.
 
         ``path`` is one binout file (``binout`` or ``binout0000``); the other shards beside it are
         read and merged with the documented rules (united time samples where the stored entities
@@ -51,7 +52,7 @@ class ResultsTargetTools:
         nested level (``shell``, ``velocity/nodes``); ``component`` is the stored column name, not a
         UI number. ``entity_ids`` keeps only those stored IDs. ``shard`` reads a single named file.
         The CSV holds the time column and the component under its own name; ``units`` / ``time_units``
-        are declarations and nothing is converted. ASCII input must be named glstat/matsum/nodout/sleout/spcforc/rcforc/secforc and
+        are declarations and nothing is converted. ASCII input must be named glstat/matsum/nodout/sleout/spcforc/rcforc/secforc/nodfor/rbdout and
         match database; branch/shard are not applicable. Text components: x_force/y_force/z_force,
         x_moment/y_moment/z_moment; rcforc also mass, secforc also force_magnitude/moment_magnitude,
         x_centroid/y_centroid/z_centroid/area. Written sides, legend titles and original local-frame reference tags are retained;
@@ -59,6 +60,16 @@ class ResultsTargetTools:
         exports up to 16 ASCII rcforc/secforc entity/side force curves or SPCFORC printed-node
         raw force/moment curves (4.13/4.10 file-resource profiles; SPC input at most 64 MiB) in
         headless LS-PrePost and compares all times/values. Reader values are never replaced.
+        For binout, native_check compares stored GLSTAT and MATSUM energy channels, NODOUT vectors,
+        RCFORC and SPCFORC forces/moments, selected SLEOUT energies and ELOUT beam scalars with
+        staged LS-PrePost. On file versions 4.10.0.1, 4.11.0.1, 4.12.0.1 and 4.13.0.1,
+        binaski plot checks SPCFORC x_force and x_moment stored in binout or binout0000,
+        RCFORC y_force and x_moment stored in binout0000 by contact ID and side, and
+        ELOUT beam axial and moment_s in binout0004 with one fixed beam at every state.
+        These builds and 4.14.0.1 can also check RBDOUT global_dy for one selected body in binout
+        with fixed per-state IDs. Its XY omits the title. The title comes from LSDA metadata.
+        Other supported binout checks use SCLBinout. One owning shard, no size continuations,
+        at most 1000 curves and one million samples. No physical unit or coordinate conversion.
         ASCII GLSTAT supports kinetic_energy/internal_energy/total_energy/hourglass_energy/time_step,
         returns a global scalar without entity IDs, and maps these explicit component aliases to
         the original dotted-line labels retained in source_column_names (not binout variable claims).
@@ -80,6 +91,12 @@ class ResultsTargetTools:
         ASCII SPCFORC reads x/y/z_force and x/y/z_moment as printed local vectors, retaining raw
         node IDs, setid references and record kind. The local basis is unidentified; setid is not
         interpreted as a coordinate-system ID. Missing moment records fail rather than becoming zero.
+        R6.1.0 ASCII NODFOR supports x/y/z_force and energy by node ID. The CSV retains a separate
+        set_id for every membership of each selected node. For x/y/z_total or energy_total,
+        entity_ids are set IDs and the result uses the printed totals, without summing node rows.
+        R6.1.0 ASCII RBDOUT uses rigid body IDs, x/y/z_coordinate, global x/y/z or local a/b/c
+        axes for displacement, velocity and acceleration (e.g. z_velocity, c_rotation_velocity).
+        Both require complete records within 64 MiB and one million rows. Neither supports native_check.
         Other modes do not launch LS-PrePost; unsupported native comparisons fail explicitly.
         Explicit source_kind="lspp_csv_export", database="rbdout" reads the registered 27-column
         LS-PrePost CSV export layout, irrespective of filename. This is not native ASCII RBDOUT.
@@ -124,7 +141,12 @@ class ResultsTargetTools:
                 selected_backend = "ls-dyna-ascii"
             native_profile = None
             native_identity = None
-            if native_check:
+            binary_plan = None
+            if native_check and source.name not in ASCII_DATABASES:
+                from . import native_binout_database
+
+                binary_plan = native_binout_database.prepare(self, source, parameters)
+            elif native_check:
                 from .database_native import (
                     FORCE_COMPONENTS,
                     SPC_COMPONENTS,
@@ -145,7 +167,9 @@ class ResultsTargetTools:
         directory, manifest = self.jobs.create("extract_database", {"source": str(source), **parameters,
                                                                    "native_check": native_check})
         try:
-            bounded_ascii = not export_csv and source.name in ("glstat", "matsum", "nodout", "sleout", "spcforc")
+            bounded_ascii = not export_csv and (
+                source.name in ("glstat", "matsum", "nodout", "sleout", "spcforc") or source.name in ASCII_FORCE_MOTION
+            )
             max_input_bytes = None
             if export_csv:
                 from .domain.results import lspp_rbdout_csv
@@ -154,7 +178,11 @@ class ResultsTargetTools:
                 if source.stat().st_size > max_input_bytes:
                     raise ValueError("LS-PrePost RBDOUT CSV input exceeds 256 MiB")
             elif bounded_ascii:
-                if source.name == "spcforc":
+                if source.name in ASCII_FORCE_MOTION:
+                    from .domain.results import ascii_force_motion
+
+                    reader = ascii_force_motion
+                elif source.name == "spcforc":
                     from .domain.results import ascii_spcforc
 
                     reader = ascii_spcforc
@@ -168,8 +196,11 @@ class ResultsTargetTools:
                     reader = {"glstat": ascii_glstat, "matsum": ascii_matsum, "nodout": ascii_nodout}[source.name]
                 reader.validate_size(source)
                 max_input_bytes = reader.MAX_BYTES
-            before = _sha256(source, max_bytes=max_input_bytes) if native_check or bounded_ascii or export_csv else None
-            if before is not None:
+            before = None
+            if binary_plan is not None:
+                manifest["inputs"] = list(binary_plan.files.values())
+            elif native_check or bounded_ascii or export_csv:
+                before = _sha256(source, max_bytes=max_input_bytes)
                 manifest["inputs"] = [{"path": str(source), "sha256": before}]
             result = self._read_database(directory, source, parameters)
             if bounded_ascii or export_csv:
@@ -177,7 +208,9 @@ class ResultsTargetTools:
                     label = "LS-PrePost RBDOUT CSV" if export_csv else f"ASCII {source.name.upper()}"
                     raise ValueError(f"{label} source changed during database extraction")
                 result["data"]["source_sha256"] = before
-            if native_check:
+            if binary_plan is not None:
+                result = native_binout_database.verify(self, source, binary_plan, manifest, result)
+            elif native_check:
                 from .database_native import compare_ascii_forces
 
                 if source.name == "spcforc":
@@ -198,7 +231,7 @@ class ResultsTargetTools:
         return result
 
     def _database_source(self, path: str, parameters: dict | None = None) -> Path:
-        """Confine explicit ASCII glstat/matsum/nodout/sleout/spcforc/rcforc/secforc or a standard binout family.
+        """Confine explicit ASCII glstat/matsum/nodout/sleout/spcforc/rcforc/secforc/nodfor/rbdout or a standard binout family.
 
         Every binary shard/continuation passes the same allowed-root check. ASCII never
         opens companions or silently substitutes a sibling binout for the requested file.
@@ -218,7 +251,7 @@ class ResultsTargetTools:
             return source
         if not SHARD.fullmatch(source.name):
             raise ValueError("extract_database reads binout files (binout or binoutNNNN); ASCII "
-                             f"input is limited to glstat/matsum/nodout/sleout/spcforc/rcforc/secforc: {source.name}")
+                             f"input is limited to glstat/matsum/nodout/sleout/spcforc/rcforc/secforc/nodfor/rbdout: {source.name}")
         for shard in shards(source):
             for file in lasso_reads(shard):
                 self.settings.input_path(str(file))
@@ -257,6 +290,10 @@ class ResultsTargetTools:
             from .domain.results.lspp_rbdout_csv import read
 
             curve = read(source, parameters["component"])
+        elif source.name in ASCII_FORCE_MOTION:
+            from .domain.results.ascii_force_motion import read
+
+            curve = read(source, parameters["component"])
         elif source.name == "glstat":
             from .domain.results.ascii_glstat import read
 
@@ -284,6 +321,10 @@ class ResultsTargetTools:
         else:
             curve = binout_curves(source, parameters["database"], parameters["component"],
                                   parameters["branch"], parameters["shard"])
+            if parameters["database"] in ("spcforc", "elout"):
+                from .native_binout_database import align_stored_ids
+
+                curve = align_stored_ids(curve)
         times = curve["time"]
         ids = curve["ids"]
         values = curve["values"]
@@ -297,6 +338,8 @@ class ResultsTargetTools:
             values = [row if isinstance(row, list) else [row] for row in values]
         columns, headers = self._columns(ids, values, parameters["entity_ids"], parameters["component"],
                                          entity_metadata)
+        if entity_metadata.get("scope") == "nodal_force_group_member":
+            entity_metadata = {**entity_metadata, "selected_set_ids": [tag[0] for _, _, tag in columns]}
         if len(times) * max(1, len(columns)) > MAX_ROWS:
             raise ValueError("Curve exceeds one million rows; select entity_ids or a narrower branch")
         output = directory / "database.csv"
@@ -347,8 +390,8 @@ class ResultsTargetTools:
 
         Stored IDs need not be unique: RCFORC writes each interface twice (``side`` 0 = secondary,
         1 = main) under one ID. Columns are therefore addressed by stored position, never by an
-        ID-keyed map; repeated IDs add a ``side`` column (or the stored ``column`` index when the
-        database has no side metadata) so no two CSV series share a key."""
+        ID-keyed map. ASCII NODFOR nodes use an additional ``set_id`` key, including unique nodes.
+        Other repeated IDs add a ``side`` column or the stored ``column`` index."""
         if ids is None:
             if entity_ids is not None:
                 raise ValueError(f"{component!r} is a scalar database column; it has no entity IDs")
@@ -362,7 +405,14 @@ class ResultsTargetTools:
                              "inspect the branch before extraction")
         stored = [int(i) for i in ids]
         side = metadata.get("side")
-        if isinstance(side, list) and len(side) == len(stored) and len(set(zip(stored, side))) == len(stored):
+        if metadata.get("scope") == "nodal_force_group_member":
+            sets = metadata.get("set_ids")
+            if (not isinstance(sets, list) or len(sets) != len(stored)
+                    or any(type(i) is not int or i < 1 for i in sets)
+                    or len(set(zip(stored, sets))) != len(stored)):
+                raise ValueError("NODFOR node and set IDs must form complete unique pairs")
+            key, tags = ["set_id"], [(i,) for i in sets]
+        elif isinstance(side, list) and len(side) == len(stored) and len(set(zip(stored, side))) == len(stored):
             key, tags = ["side"], [(int(s),) for s in side]
         elif len(set(stored)) == len(stored):
             key, tags = [], [()] * len(stored)

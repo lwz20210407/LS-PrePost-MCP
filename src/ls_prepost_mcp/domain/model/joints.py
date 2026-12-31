@@ -19,7 +19,7 @@ from __future__ import annotations
 import numpy as np
 
 from . import geometry, joint_checks, selectors, sets
-from ._identity import exact_integer
+from ._identity import exact_integer, identity_sequence, part_filter
 from .deck import KeywordDeck
 from .fields import FieldError, format_value, single_line
 from .loads import ensure_curve
@@ -107,13 +107,10 @@ def _side_nodes(deck: KeywordDeck, spec: dict, label: str) -> tuple[str, int | N
                              "deformable part that the joint should hold (nodes / select / selector)")
         return "part", pid, []
     if key == "nodes":
-        ids = [exact_integer(n, f"Side {label} node") for n in value]
+        ids = identity_sequence(value, f"Side {label} node")
     elif key == "select":
-        if not isinstance(value, dict):
-            raise FieldError(f"Side {label}: select must be a selection mapping")
-        for pid in value.get("parts") or []:
-            exact_integer(pid, f"Side {label} selected part")
-        ids = geometry.select_nodes(deck, **value).tolist()
+        select = part_filter(value, f"Side {label}: select")
+        ids = geometry.select_nodes(deck, **select).tolist()
     elif key == "selector":
         chosen = selectors.selector(value)
         if chosen.entity_type != "node":
@@ -251,15 +248,30 @@ def add_joint(deck: KeywordDeck, kind: str, a: dict, b: dict, origin: list[float
     sides = [_side_nodes(deck, a, "a"), _side_nodes(deck, b, "b")]
     if sides[0][0] == sides[1][0] == "part" and sides[0][1] == sides[1][1]:
         raise FieldError("Both sides are the same rigid part")
+    if sides[0][0] == sides[1][0] == "cnrb" and sides[0][1] == sides[1][1]:
+        raise FieldError("Both sides are the same nodal rigid body")
+    shared = set(sides[0][2]).intersection(sides[1][2])
+    if shared:
+        raise FieldError(f"Both nodal rigid bodies would hold nodes {sorted(shared)[:10]}")
+    # Check references against the input, before a missing ID can be allocated to a new pin.
+    ids, _ = geometry.nodes(deck)
+    selected = set(sides[0][2]).union(sides[1][2])
+    if selected:
+        missing = selected.difference(ids)
+        if missing:
+            raise FieldError(f"Joint side nodes {sorted(missing)[:10]} are not defined in the source model")
+    used = joint_checks.existing_joint_ids(deck)
+    if jid is None:
+        jid = max(used | {0}) + 1
+    elif jid in used:
+        raise FieldError(f"Joint ID {jid} is already defined")
+    format_value(jid, 10, "int")
     spacing = 0.0 if name == "SPHERICAL" else _length(deck, sides, length)
     pos_a, pos_b = _layout(name, p0, unit, second, perp, spacing, third)
     target = file or deck.main
-    ids, _ = geometry.nodes(deck)
     first = int(ids.max()) + 1 if ids.size else 1
     new_a = _write_nodes(deck, first, pos_a, target)
     new_b = _write_nodes(deck, first + len(new_a), pos_b, target)
-    defined = deck.references(False).defined
-    jid = jid if jid is not None else max(defined.get("joint", set()) | _joint_ids(deck), default=0) + 1
     label = (title or f"{kind} joint")[:70]
     attach_a = _attach(deck, sides[0], new_a, target, f"{label} A")
     attach_b = _attach(deck, sides[1], new_b, target, f"{label} B")
@@ -289,17 +301,6 @@ def add_joint(deck: KeywordDeck, kind: str, a: dict, b: dict, origin: list[float
             "side_a": attach_a, "side_b": attach_b, "length": spacing,
             "constrained_dof": summary["constrained_dof"], "free": summary["free"],
             **({"lcid": drive["lcid"]} if drive else {}), **({"warnings": notes} if notes else {})}
-
-
-def _joint_ids(deck: KeywordDeck) -> set[int]:
-    found = set()
-    for block in deck.iter_blocks():
-        if joint_checks.joint_kind(block.name) and "_ID" in block.name:
-            try:
-                found.add(int(deck.get(block, "jid").value))
-            except (FieldError, KeyError, ValueError, TypeError):
-                continue
-    return found
 
 
 def _verify(deck: KeywordDeck, block: object, nodes: list[int], jid: int, drive: dict | None, local: dict | None,

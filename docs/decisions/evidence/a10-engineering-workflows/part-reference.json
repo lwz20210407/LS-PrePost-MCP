@@ -1,0 +1,520 @@
+{
+  "schema_version": 1,
+  "lasso": "2.0.4",
+  "numpy": "2.4.6",
+  "source": "Direct D3plot arrays. Independent scalar audit, no production field/history helper and no LS-PrePost.",
+  "units": "Stress and time as stored, triaxiality dimensionless.",
+  "method": "Positive MDLOPT2 codes denote alive, zero deleted. Average six stress components separately across stored points unless a 1-based point is named. Compute arithmetic mean normal stress divided by von Mises stress. Exclude undefined ratios where Mises <= 1e-12 times max(abs(component)) or 1e-12 for a zero tensor. Verify all history values with eigenvalues of the symmetric stress tensor.",
+  "membership_hash": "Ascending unique EIDs, decimal ASCII joined by commas followed by LF.",
+  "cases": [
+    {
+      "case": "bolt",
+      "source": "https://github.com/9AE52/editOpeniGame/tree/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit",
+      "d3plot_sha256": "4a714925610f4d8dc1e5edbdabec646aa060614d3de1980f72af19916299a4eb",
+      "family_files": 103,
+      "states": 102,
+      "time_first": 0.0,
+      "time_last": 5.00006628036499,
+      "point_count": 1,
+      "solids": 784,
+      "final_alive": 784,
+      "part_ids": [
+        10,
+        20,
+        100,
+        110,
+        120,
+        101,
+        310
+      ],
+      "title_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "comparisons": [
+        {
+          "filter_pid": null,
+          "stored_point": null,
+          "final_alive": 784,
+          "defined": 784,
+          "peak_id": 100058,
+          "peak_pid": 10,
+          "triaxiality": 0.7842677404906251,
+          "mean_stress": 0.033595976730187736,
+          "von_mises": 0.042837381924150854,
+          "final_components": [
+            0.05731210857629776,
+            0.031997159123420715,
+            0.011478662490844727,
+            -0.000258374260738492,
+            0.009182009845972061,
+            -0.00045935786329209805
+          ],
+          "peak_vm_state": 77,
+          "peak_vm_time": 3.7998368740081787,
+          "peak_vm": 0.07738674374308693,
+          "alive_samples": 102,
+          "history_csv_sha256": "e11aa94d7eeb23a469563097af5536770bfc6a849b96aef575344dc847055574",
+          "source_solid_line": 329
+        },
+        {
+          "filter_pid": 10,
+          "stored_point": null,
+          "final_alive": 784,
+          "defined": 784,
+          "peak_id": 100058,
+          "peak_pid": 10,
+          "triaxiality": 0.7842677404906251,
+          "mean_stress": 0.033595976730187736,
+          "von_mises": 0.042837381924150854,
+          "final_components": [
+            0.05731210857629776,
+            0.031997159123420715,
+            0.011478662490844727,
+            -0.000258374260738492,
+            0.009182009845972061,
+            -0.00045935786329209805
+          ],
+          "peak_vm_state": 77,
+          "peak_vm_time": 3.7998368740081787,
+          "peak_vm": 0.07738674374308693,
+          "alive_samples": 102,
+          "history_csv_sha256": "e11aa94d7eeb23a469563097af5536770bfc6a849b96aef575344dc847055574",
+          "source_solid_line": 329
+        }
+      ],
+      "geometry_proof": {
+        "filename": "bolted_connection_b.k",
+        "sha256": "bf4a1d170c679d151964725e5e9433b225dc65b40bd74cb13d54b521bb0a5359",
+        "matched_reference_nodes": 2126,
+        "matched_eids": 784,
+        "matched_ordered_element_connections": 784,
+        "pid_links": {
+          "10": {
+            "title": "Plate 1",
+            "pid_line": 153
+          },
+          "20": {
+            "title": "Plate 2",
+            "pid_line": 167
+          }
+        },
+        "stored_coord_dtype": "float32",
+        "blank_fixed_coordinates_as_zero": true,
+        "scope": "Bolt plate 1. Matched stored user PIDs, EIDs, eight ordered node IDs and reference geometry. Other Parts have no solid elements."
+      },
+      "members": {
+        "10": {
+          "count": 784,
+          "sorted_eids_sha256": "3591cd19ba2eb9a855f5e343178b12fe47556f9c5728f00826bf896e1313cd91",
+          "eids": null
+        }
+      }
+    },
+    {
+      "case": "order",
+      "source": "https://raw.githubusercontent.com/open-lasso-python/lasso-python/3ceef6c7a8700afa03c6ffb852dd42d6a12bf676/test/test_data/order_d3plot/d3plot",
+      "d3plot_sha256": "6f9b0f9bdf910809f06d94c11067b0f27225e312c1d6cc553e6554449e350a04",
+      "family_files": 8,
+      "states": 7,
+      "time_first": 1.0,
+      "time_last": 100.0,
+      "point_count": 8,
+      "solids": 16,
+      "final_alive": 16,
+      "part_ids": [
+        1000,
+        2000,
+        3000,
+        4000
+      ],
+      "title_ids": [
+        1000,
+        2000,
+        3000,
+        4000
+      ],
+      "comparisons": [
+        {
+          "filter_pid": null,
+          "stored_point": null,
+          "final_alive": 16,
+          "defined": 16,
+          "peak_id": 12,
+          "peak_pid": 1000,
+          "triaxiality": 0.5794780667748806,
+          "mean_stress": 165.74955328305563,
+          "von_mises": 286.0324881760315,
+          "final_components": [
+            348.75846099853516,
+            102.75195932388306,
+            45.73823952674866,
+            0.00011599063873291016,
+            -0.00015473365783691406,
+            -36.60180062055588
+          ],
+          "peak_vm_state": 7,
+          "peak_vm_time": 100.0,
+          "peak_vm": 286.0324881760315,
+          "alive_samples": 7,
+          "history_csv_sha256": "3257d919c79c7bf4922837e13e5ff956320884fa09615e47887ac381c35d6cd2"
+        },
+        {
+          "filter_pid": 1000,
+          "stored_point": null,
+          "final_alive": 8,
+          "defined": 8,
+          "peak_id": 12,
+          "peak_pid": 1000,
+          "triaxiality": 0.5794780667748806,
+          "mean_stress": 165.74955328305563,
+          "von_mises": 286.0324881760315,
+          "final_components": [
+            348.75846099853516,
+            102.75195932388306,
+            45.73823952674866,
+            0.00011599063873291016,
+            -0.00015473365783691406,
+            -36.60180062055588
+          ],
+          "peak_vm_state": 7,
+          "peak_vm_time": 100.0,
+          "peak_vm": 286.0324881760315,
+          "alive_samples": 7,
+          "history_csv_sha256": "3257d919c79c7bf4922837e13e5ff956320884fa09615e47887ac381c35d6cd2"
+        },
+        {
+          "filter_pid": 2000,
+          "stored_point": null,
+          "final_alive": 8,
+          "defined": 8,
+          "peak_id": 14,
+          "peak_pid": 2000,
+          "triaxiality": 0.5505620271656808,
+          "mean_stress": 225.56229515870413,
+          "von_mises": 409.6946102874356,
+          "final_components": [
+            488.73876571655273,
+            133.2718596458435,
+            54.676260113716125,
+            0.0001035928726196289,
+            4.172325134277344e-06,
+            -49.590151995420456
+          ],
+          "peak_vm_state": 7,
+          "peak_vm_time": 100.0,
+          "peak_vm": 409.6946102874356,
+          "alive_samples": 7,
+          "history_csv_sha256": "78ed8edbaea58afab415c5cb69805626b4224a3a3784021465d8b501c49d7dee"
+        },
+        {
+          "filter_pid": null,
+          "stored_point": 1,
+          "final_alive": 16,
+          "defined": 16,
+          "peak_id": 8,
+          "peak_pid": 1000,
+          "triaxiality": 0.7594990469536875,
+          "mean_stress": 56.374107360839844,
+          "von_mises": 74.22538262154976,
+          "final_components": [
+            70.11102294921875,
+            41.61606979370117,
+            57.39522933959961,
+            -6.903199195861816,
+            0.3574976325035095,
+            -39.81098556518555
+          ],
+          "peak_vm_state": 6,
+          "peak_vm_time": 22.0,
+          "peak_vm": 80.69116002837325,
+          "alive_samples": 7,
+          "history_csv_sha256": "0a3dafe64dadcd67f9951c66e1854ee29fc6694b75bc2eea5cc0a77b25e51df9"
+        },
+        {
+          "filter_pid": 1000,
+          "stored_point": 1,
+          "final_alive": 8,
+          "defined": 8,
+          "peak_id": 8,
+          "peak_pid": 1000,
+          "triaxiality": 0.7594990469536875,
+          "mean_stress": 56.374107360839844,
+          "von_mises": 74.22538262154976,
+          "final_components": [
+            70.11102294921875,
+            41.61606979370117,
+            57.39522933959961,
+            -6.903199195861816,
+            0.3574976325035095,
+            -39.81098556518555
+          ],
+          "peak_vm_state": 6,
+          "peak_vm_time": 22.0,
+          "peak_vm": 80.69116002837325,
+          "alive_samples": 7,
+          "history_csv_sha256": "0a3dafe64dadcd67f9951c66e1854ee29fc6694b75bc2eea5cc0a77b25e51df9"
+        },
+        {
+          "filter_pid": 2000,
+          "stored_point": 1,
+          "final_alive": 8,
+          "defined": 8,
+          "peak_id": 6,
+          "peak_pid": 2000,
+          "triaxiality": 0.6312936087845137,
+          "mean_stress": 77.312255859375,
+          "von_mises": 122.46640039367932,
+          "final_components": [
+            107.3192138671875,
+            61.9322395324707,
+            62.6853141784668,
+            -6.854188919067383,
+            -2.1001739501953125,
+            -65.36431884765625
+          ],
+          "peak_vm_state": 7,
+          "peak_vm_time": 100.0,
+          "peak_vm": 122.46640039367932,
+          "alive_samples": 7,
+          "history_csv_sha256": "73ddc33cd38d9ea5d6328eb0bbe00f0ba77c615949e8a7b5a2e4b4fbfb8ae2c5"
+        },
+        {
+          "filter_pid": null,
+          "stored_point": 8,
+          "final_alive": 16,
+          "defined": 16,
+          "peak_id": 12,
+          "peak_pid": 1000,
+          "triaxiality": 0.5175355945688968,
+          "mean_stress": 165.7757199605306,
+          "von_mises": 320.3175234712514,
+          "final_components": [
+            357.4043884277344,
+            80.09333801269531,
+            59.82943344116211,
+            19.62181282043457,
+            11.283931732177734,
+            -77.74925231933594
+          ],
+          "peak_vm_state": 7,
+          "peak_vm_time": 100.0,
+          "peak_vm": 320.3175234712514,
+          "alive_samples": 7,
+          "history_csv_sha256": "9be059e74548d42da1f63fd7b6909d19062b13d6add460e3ba1f7215b255b2e0"
+        },
+        {
+          "filter_pid": 1000,
+          "stored_point": 8,
+          "final_alive": 8,
+          "defined": 8,
+          "peak_id": 12,
+          "peak_pid": 1000,
+          "triaxiality": 0.5175355945688968,
+          "mean_stress": 165.7757199605306,
+          "von_mises": 320.3175234712514,
+          "final_components": [
+            357.4043884277344,
+            80.09333801269531,
+            59.82943344116211,
+            19.62181282043457,
+            11.283931732177734,
+            -77.74925231933594
+          ],
+          "peak_vm_state": 7,
+          "peak_vm_time": 100.0,
+          "peak_vm": 320.3175234712514,
+          "alive_samples": 7,
+          "history_csv_sha256": "9be059e74548d42da1f63fd7b6909d19062b13d6add460e3ba1f7215b255b2e0"
+        },
+        {
+          "filter_pid": 2000,
+          "stored_point": 8,
+          "final_alive": 8,
+          "defined": 8,
+          "peak_id": 14,
+          "peak_pid": 2000,
+          "triaxiality": 0.48429094626666974,
+          "mean_stress": 225.58247884114584,
+          "von_mises": 465.79949631544673,
+          "final_components": [
+            505.81256103515625,
+            98.8943099975586,
+            72.04056549072266,
+            25.5887451171875,
+            14.653145790100098,
+            -111.25018310546875
+          ],
+          "peak_vm_state": 7,
+          "peak_vm_time": 100.0,
+          "peak_vm": 465.79949631544673,
+          "alive_samples": 7,
+          "history_csv_sha256": "ed49e7e31d28c77ada0e30c02fbb0749f04ea7a4ed1f1427f030a71f88baba8d"
+        }
+      ],
+      "identity_scope": "LASSO file-order fixture with explicit user part IDs. No companion keyword assumed. Not a physical validation case.",
+      "members": {
+        "1000": {
+          "count": 8,
+          "sorted_eids_sha256": "bf84aa1edd5563170b0ea2c69d97e5c70d08c2b1197d44eea8aebdb73350c400",
+          "eids": [
+            2,
+            3,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "2000": {
+          "count": 8,
+          "sorted_eids_sha256": "bfa1768dc71dc6930328ad24a7afc9b3605088163a3dde50b3ba5a6e2539382c",
+          "eids": [
+            1,
+            4,
+            5,
+            6,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "case": "projectile",
+      "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/result_files/d3plot_projectile/d3plot",
+      "d3plot_sha256": "743d026b2b4e76830079dae0b5e65971a6e90db6254ff595eebca5902790e398",
+      "family_files": 17,
+      "states": 16,
+      "time_first": 0.0,
+      "time_last": 70.02789652944806,
+      "point_count": 1,
+      "solids": 5664,
+      "final_alive": 5050,
+      "part_ids": null,
+      "title_ids": [
+        1,
+        2
+      ],
+      "comparisons": [
+        {
+          "filter_pid": null,
+          "stored_point": null,
+          "final_alive": 5050,
+          "defined": 5050,
+          "peak_id": 1681,
+          "peak_pid": 1,
+          "triaxiality": 3.6499465415538714,
+          "mean_stress": 0.005927608652841143,
+          "von_mises": 0.001624026156371489,
+          "final_components": [
+            0.005174705957704621,
+            0.005705618678739518,
+            0.0069025013220792904,
+            0.00015034051441944462,
+            -0.00013916566858579481,
+            0.0002321754333778739
+          ],
+          "peak_vm_state": 8,
+          "peak_vm_time": 34.988812623471325,
+          "peak_vm": 0.0179,
+          "alive_samples": 16,
+          "history_csv_sha256": "5e372d19c4a86fb6525538046206d30447778bbbbdd268a1eb00f76ea12d8f13",
+          "source_solid_line": 9768
+        },
+        {
+          "filter_pid": 1,
+          "stored_point": null,
+          "final_alive": 1491,
+          "defined": 1491,
+          "peak_id": 1681,
+          "peak_pid": 1,
+          "triaxiality": 3.6499465415538714,
+          "mean_stress": 0.005927608652841143,
+          "von_mises": 0.001624026156371489,
+          "final_components": [
+            0.005174705957704621,
+            0.005705618678739518,
+            0.0069025013220792904,
+            0.00015034051441944462,
+            -0.00013916566858579481,
+            0.0002321754333778739
+          ],
+          "peak_vm_state": 8,
+          "peak_vm_time": 34.988812623471325,
+          "peak_vm": 0.0179,
+          "alive_samples": 16,
+          "history_csv_sha256": "5e372d19c4a86fb6525538046206d30447778bbbbdd268a1eb00f76ea12d8f13",
+          "source_solid_line": 9768
+        },
+        {
+          "filter_pid": 2,
+          "stored_point": null,
+          "final_alive": 3559,
+          "defined": 3559,
+          "peak_id": 2840,
+          "peak_pid": 2,
+          "triaxiality": 1.6414739742108684,
+          "mean_stress": 0.005149706143956354,
+          "von_mises": 0.003137245076597729,
+          "final_components": [
+            0.005386101523703131,
+            0.005938926032009737,
+            0.004124090876156195,
+            0.0006686279790033728,
+            0.0014002498842494444,
+            8.767573872405062e-05
+          ],
+          "peak_vm_state": 7,
+          "peak_vm_time": 29.96168437297263,
+          "peak_vm": 0.01,
+          "alive_samples": 16,
+          "history_csv_sha256": "76264c841e35de0fa3228e99892cc58525158551b77fe44665d4a3cfb13eba8e",
+          "source_solid_line": 10927
+        }
+      ],
+      "geometry_proof": {
+        "filename": "proj-errod.k",
+        "sha256": "ca690bbcad78c67f006a64a2887da31a1756604d715997ef81e5774e0bdb90ee",
+        "matched_reference_nodes": 7668,
+        "matched_eids": 5664,
+        "matched_ordered_element_connections": 5664,
+        "pid_links": {
+          "1": {
+            "title": "Steel",
+            "pid_line": 67
+          },
+          "2": {
+            "title": "Pentrator",
+            "pid_line": 74
+          }
+        },
+        "stored_coord_dtype": "float64",
+        "blank_fixed_coordinates_as_zero": true,
+        "scope": "Independent geometry only. Keyword titles differ from d3plot. No stored user part IDs. Never pass this inferred mapping to the product as confirmed result identity.",
+        "source": "https://lsdyna.synopsys.com/contact-eroding-ii/"
+      },
+      "members": {
+        "1": {
+          "count": 1864,
+          "sorted_eids_sha256": "4ea21a1595696ed46534401d47744a989a5b449ee801b60f944577eb9301a26e",
+          "eids": null
+        },
+        "2": {
+          "count": 3800,
+          "sorted_eids_sha256": "1922df802942ac6569757ad4510c8fec8f9254349d01be2b7fa508f3d0fa0e27",
+          "eids": null
+        }
+      }
+    }
+  ]
+}

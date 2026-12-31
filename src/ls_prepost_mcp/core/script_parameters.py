@@ -2,8 +2,26 @@
 
 import math
 import re
+from decimal import Decimal, InvalidOperation
 
 PLACEHOLDER = re.compile(r"\{\{([A-Za-z][A-Za-z0-9_]*)\}\}")
+
+
+def parse_numeric_default(text):
+    """Keep decimal value when converting a matched literal to a JSON number and back."""
+    if not text.isascii():
+        raise ValueError("Expected ASCII digits in a numeric default")
+    try:
+        value = int(text) if re.fullmatch(r"[+-]?[0-9]+", text) else float(text)
+        if not math.isfinite(value):
+            raise ValueError("Expected a finite numeric default")
+        # Native commands receive the rendered decimal, not the binary float.
+        # Compare those two decimals so ordinary literals like 0.1 stay valid.
+        if Decimal(text) != Decimal(str(value)):
+            raise ValueError("Numeric default loses precision when rendered")
+    except (InvalidOperation, OverflowError) as exc:
+        raise ValueError("Expected a finite numeric default without precision loss") from exc
+    return value
 
 
 def render_cfile(source, parameters):

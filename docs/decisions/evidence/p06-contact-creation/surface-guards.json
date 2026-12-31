@@ -1,0 +1,877 @@
+{
+  "transport": "stdio",
+  "schema": 1,
+  "task": "P06",
+  "native": false,
+  "solver": false,
+  "source": {
+    "head": "b01da85d37537780e38dd9ed6b0ebbef50b1a003",
+    "tree": "b6c8b9bf9fcf1ba85445f0dd9cf2046b42ec1f77",
+    "snapshot": "e8a4f69b9a48e6a93efd3c418a75587a222155c2be985eaf2e379cc3020b6938",
+    "count": 1254,
+    "driver": "9a0b0921240637b05bf3444f950d524178528458fbdf4701833b046e7ef047ba",
+    "files": {
+      "src/ls_prepost_mcp/domain/model/cards.py": "5ea1cf2510a56189aac4c3f605efab260b49d2419103b8d850713cbd3e0689fb",
+      "src/ls_prepost_mcp/domain/model/contacts.py": "733413d41153e8a2a174a2eee7fb8b967f5db7df6f019c232b4b6e699bd8ca22",
+      "src/ls_prepost_mcp/domain/model/contact.py": "21178804298ebbac404f77864328e15be58d8f28b975a0cdee3f43d7f2ae0389",
+      "src/ls_prepost_mcp/domain/model/geometry.py": "0329b6e4de1e88144ea444fedd66fb929a072b4f82948661f5954b2e21cacaed",
+      "src/ls_prepost_mcp/domain/model/references.py": "8de07fe72b6557e4b6842133ee69dbf70c0da0390e7bb3d4fedf31137dab12db",
+      "src/ls_prepost_mcp/domain/model/schema.py": "e91f486ed68dd7cf8204af9f1d584a3bfa2a30ced9cbdbf06c348dac0d4dbba6",
+      "src/ls_prepost_mcp/domain/model/operations.py": "4de22cd0a22bfca894fa6e251a2e76c5531b8f3478e33c308b5b94c87f9eed06",
+      "src/ls_prepost_mcp/model_target_tools.py": "d52c21a2c9b2fc41efc8203ed6840f22f0bce589b4e49eba9834bfb3c0a8a5bf",
+      "src/ls_prepost_mcp/server.py": "ad0e482e0e2e9224e55301e3dee10556be854abcba668d3ec058e228bd1c5a44",
+      "src/ls_prepost_mcp/compact_server.py": "8b1bf2051503d21e1d2c0a8511b3f20a5631a0386db83efab93f2fbe17df73ee",
+      "src/ls_prepost_mcp/core/contracts.py": "2132feb271dc1b536fa3b1e645dc5e1172f6366359bd057b1fe28b74d36762ca",
+      "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2",
+      "examples/workflows/fixture_roundtrip.py": "7d293f952a785f8b66fb8588e276bea79d1340c8e251c12f7f833dc20fb05bf6"
+    }
+  },
+  "fixture": "823975c683e1e2875cf72e75c0b65e2ddf2016bd6fcbf54abe958e4d1a6328f2",
+  "cases": {
+    "good": {
+      "operation": "check_model",
+      "status": "succeeded",
+      "check_status": "passed",
+      "source": "25f51f25d780ccfc1c8cd47e481e320883af0ebf5e606cfe924c2a52d5f89138",
+      "parameters": {},
+      "ok": true,
+      "complete": true,
+      "card": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE\n2,1,3,3"
+    },
+    "implicit_zero_single": {
+      "operation": "check_model",
+      "status": "succeeded",
+      "check_status": "passed",
+      "source": "47025a4240c0e2a5ce404b2054c9ff422eb27500c28acadab04c911596a84953",
+      "parameters": {},
+      "ok": true,
+      "complete": true,
+      "card": "*CONTACT_AUTOMATIC_SINGLE_SURFACE\n0,0,5,0"
+    },
+    "ignored_all": {
+      "operation": "check_model",
+      "status": "succeeded",
+      "check_status": "passed",
+      "source": "8fec44d413e8d6d7f5fc92b10254daaf4473113f59a0f122e78685f865552a0b",
+      "parameters": {},
+      "ok": true,
+      "complete": true,
+      "card": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE\n2,0,3,5"
+    },
+    "branch_incomplete": {
+      "operation": "check_model",
+      "status": "succeeded",
+      "check_status": "missing",
+      "source": "b2a736cc411f3a22e6248bcf39272560bd370a1d3d7068548fc6fae8380d0b17",
+      "parameters": {},
+      "ok": true,
+      "complete": false,
+      "card": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE\n2,7,3,7"
+    },
+    "negative_id": {
+      "operation": "check_model",
+      "status": "succeeded",
+      "check_status": "failed",
+      "source": "762521e4b283beeb528c0cce4c80ba7d230674f1ca3b36b08dfed45f32e7c6db",
+      "parameters": {},
+      "ok": false,
+      "complete": true,
+      "card": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE\n-999,-888,3,3",
+      "error": "invalid_contact_surface",
+      "count": 2,
+      "sample": [
+        {
+          "keyword": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE",
+          "line": 130,
+          "field": "surfa",
+          "row": null,
+          "value": "-999",
+          "message": "A positive surface ID is required for this contact type"
+        },
+        {
+          "keyword": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE",
+          "line": 130,
+          "field": "surfb",
+          "row": null,
+          "value": "-888",
+          "message": "A positive surface ID is required for this contact type"
+        }
+      ]
+    },
+    "zero_a": {
+      "operation": "check_model",
+      "status": "succeeded",
+      "check_status": "failed",
+      "source": "08bbc98e7380ce47f5811f5b66a7052b4a5a2c82d64db7c3d0c0f467e1e5c3fa",
+      "parameters": {},
+      "ok": false,
+      "complete": true,
+      "card": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE\n0,1,3,3",
+      "error": "invalid_contact_surface",
+      "count": 1,
+      "sample": [
+        {
+          "keyword": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE",
+          "line": 130,
+          "field": "surfa",
+          "row": null,
+          "value": "0",
+          "message": "A positive surface ID is required for this contact type"
+        }
+      ]
+    },
+    "zero_b": {
+      "operation": "check_model",
+      "status": "succeeded",
+      "check_status": "failed",
+      "source": "dc20ccbc4bca935b9e2376f1871e524fdb2b9854e2c221ac864b6520982b5cc0",
+      "parameters": {},
+      "ok": false,
+      "complete": true,
+      "card": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE\n2,0,3,3",
+      "error": "invalid_contact_surface",
+      "count": 1,
+      "sample": [
+        {
+          "keyword": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE",
+          "line": 130,
+          "field": "surfb",
+          "row": null,
+          "value": "0",
+          "message": "A positive surface ID is required for this contact type"
+        }
+      ]
+    },
+    "negative_type": {
+      "operation": "check_model",
+      "status": "succeeded",
+      "check_status": "failed",
+      "source": "dc2f5dc94987f80a8e9fc78edcc72b103d9a17c68cecbd76f1e027bcadaae2b1",
+      "parameters": {},
+      "ok": false,
+      "complete": true,
+      "card": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE\n2,1,-3,3",
+      "error": "invalid_contact_surface",
+      "count": 1,
+      "sample": [
+        {
+          "keyword": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE",
+          "line": 130,
+          "field": "surfatyp",
+          "row": null,
+          "value": "-3",
+          "message": "Unknown or inapplicable contact surface type"
+        }
+      ]
+    },
+    "unknown_type": {
+      "operation": "check_model",
+      "status": "succeeded",
+      "check_status": "failed",
+      "source": "9b74fa02d79128b752314b838943df89c4046ec5ca31bc767b10cfedde3b9a4c",
+      "parameters": {},
+      "ok": false,
+      "complete": true,
+      "card": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE\n2,1,3,99",
+      "error": "invalid_contact_surface",
+      "count": 1,
+      "sample": [
+        {
+          "keyword": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE",
+          "line": 130,
+          "field": "surfbtyp",
+          "row": null,
+          "value": "99",
+          "message": "Unknown or inapplicable contact surface type"
+        }
+      ]
+    },
+    "node_set_on_b": {
+      "operation": "check_model",
+      "status": "succeeded",
+      "check_status": "failed",
+      "source": "ab42e12ba96bc4975b653c23fa0bb868c176d07bf83768050958801b32a2abed",
+      "parameters": {},
+      "ok": false,
+      "complete": true,
+      "card": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE\n2,1,3,4",
+      "error": "invalid_contact_surface",
+      "count": 1,
+      "sample": [
+        {
+          "keyword": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE",
+          "line": 130,
+          "field": "surfbtyp",
+          "row": null,
+          "value": "4",
+          "message": "Unknown or inapplicable contact surface type"
+        }
+      ]
+    },
+    "param_dangling": {
+      "operation": "check_model",
+      "status": "succeeded",
+      "check_status": "failed",
+      "source": "a898150cf1ca179da244de9a8b79e15dbae77015c3e4230abe87f7861e15e015",
+      "parameters": {},
+      "ok": false,
+      "complete": true,
+      "card": "*PARAMETER\nIp_a,2\n*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE\n&p_a,888,3,3",
+      "error": "dangling_references",
+      "count": 1,
+      "sample": [
+        {
+          "kind": "part",
+          "id": 888,
+          "keyword": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE",
+          "line": 132,
+          "field": "surfb",
+          "row": null
+        }
+      ]
+    },
+    "cid_comma": {
+      "operation": "check_model",
+      "status": "succeeded",
+      "check_status": "failed",
+      "source": "f03a59896825f93aed825c30daef65b27cf9ff0f8734145e98c6583c171f4765",
+      "parameters": {},
+      "ok": false,
+      "complete": true,
+      "card": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_ID\n        17Plate, top, blank\n2,888,3,3",
+      "error": "dangling_references",
+      "count": 1,
+      "sample": [
+        {
+          "kind": "part",
+          "id": 888,
+          "keyword": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_ID",
+          "line": 131,
+          "field": "surfb",
+          "row": null
+        }
+      ]
+    },
+    "title_comma": {
+      "operation": "check_model",
+      "status": "succeeded",
+      "check_status": "failed",
+      "source": "75591947b9fca8c2dffe1fb5ee5d0fb5984e5b704be20650274b773ab1f3af80",
+      "parameters": {},
+      "ok": false,
+      "complete": true,
+      "card": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_TITLE\n17,Plate, top, blank\n2,888,3,3",
+      "error": "dangling_references",
+      "count": 1,
+      "sample": [
+        {
+          "kind": "part",
+          "id": 888,
+          "keyword": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_TITLE",
+          "line": 131,
+          "field": "surfb",
+          "row": null
+        }
+      ]
+    },
+    "title_mpp": {
+      "operation": "check_model",
+      "status": "succeeded",
+      "check_status": "failed",
+      "source": "908a6ef01d21323de41b275fdb13a63227289972a7e9f130b96f63f9929b7e55",
+      "parameters": {},
+      "ok": false,
+      "complete": true,
+      "card": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_TITLE_MPP\n17,Plate, top, blank\n\n2,888,3,3",
+      "error": "dangling_references",
+      "count": 1,
+      "sample": [
+        {
+          "kind": "part",
+          "id": 888,
+          "keyword": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_TITLE_MPP",
+          "line": 132,
+          "field": "surfb",
+          "row": null
+        }
+      ]
+    },
+    "missing_card": {
+      "operation": "check_model",
+      "status": "succeeded",
+      "check_status": "failed",
+      "source": "f133116d62677452e8a8d18c67056f3dc81217fa142e2749e62f0abeca11b614",
+      "parameters": {},
+      "ok": false,
+      "complete": true,
+      "card": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_ID_MPP\n17,Plate\n1,2,3,3",
+      "error": "invalid_contact_surface",
+      "count": 1,
+      "sample": [
+        {
+          "keyword": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_ID_MPP",
+          "line": 129,
+          "field": "surfa",
+          "row": null,
+          "value": "",
+          "message": "Missing contact surface definition card"
+        }
+      ]
+    },
+    "real_continuation": {
+      "operation": "check_model",
+      "status": "succeeded",
+      "check_status": "missing",
+      "source": "74334bbfc84e4b13f537cbbba6e178e3ceac1cdc3a7c3b900797569df81c84ca",
+      "parameters": {},
+      "ok": true,
+      "complete": false,
+      "card": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_MPP\n&         1         2\n2,1,3,3"
+    },
+    "bool_fs": {
+      "operation": "create_entities",
+      "status": "failed",
+      "check_status": "not_reported",
+      "source": "823975c683e1e2875cf72e75c0b65e2ddf2016bd6fcbf54abe958e4d1a6328f2",
+      "parameters": {
+        "entities": [
+          {
+            "op": "add_contact",
+            "recipe": "automatic_surface_to_surface",
+            "a": {
+              "parts": [
+                2
+              ]
+            },
+            "b": {
+              "parts": [
+                1
+              ]
+            },
+            "params": {
+              "fs": true
+            }
+          }
+        ]
+      },
+      "message": "FieldError: Contact parameter fs cannot be a boolean",
+      "written": false
+    },
+    "bool_box": {
+      "operation": "create_entities",
+      "status": "failed",
+      "check_status": "not_reported",
+      "source": "823975c683e1e2875cf72e75c0b65e2ddf2016bd6fcbf54abe958e4d1a6328f2",
+      "parameters": {
+        "entities": [
+          {
+            "op": "add_contact",
+            "recipe": "automatic_surface_to_surface",
+            "a": {
+              "parts": [
+                2
+              ]
+            },
+            "b": {
+              "parts": [
+                1
+              ]
+            },
+            "params": {
+              "fs": 0.1,
+              "saboxid": false
+            }
+          }
+        ]
+      },
+      "message": "FieldError: Contact parameter saboxid cannot be a boolean",
+      "written": false
+    },
+    "bool_erosop": {
+      "operation": "create_entities",
+      "status": "failed",
+      "check_status": "not_reported",
+      "source": "823975c683e1e2875cf72e75c0b65e2ddf2016bd6fcbf54abe958e4d1a6328f2",
+      "parameters": {
+        "entities": [
+          {
+            "op": "add_contact",
+            "recipe": "eroding_surface_to_surface",
+            "a": {
+              "parts": [
+                2
+              ]
+            },
+            "b": {
+              "parts": [
+                1
+              ]
+            },
+            "params": {
+              "fs": 0.1,
+              "erosop": true
+            }
+          }
+        ]
+      },
+      "message": "FieldError: Contact parameter erosop cannot be a boolean",
+      "written": false
+    },
+    "unknown_null": {
+      "operation": "create_entities",
+      "status": "failed",
+      "check_status": "not_reported",
+      "source": "823975c683e1e2875cf72e75c0b65e2ddf2016bd6fcbf54abe958e4d1a6328f2",
+      "parameters": {
+        "entities": [
+          {
+            "op": "add_contact",
+            "recipe": "automatic_surface_to_surface",
+            "a": {
+              "parts": [
+                2
+              ]
+            },
+            "b": {
+              "parts": [
+                1
+              ]
+            },
+            "params": {
+              "fs": 0.1,
+              "typo": null
+            }
+          }
+        ]
+      },
+      "message": "FieldError: *CONTACT_AUTOMATIC_SURFACE_TO_SURFACE: fields ['typo'] are not on its default cards (or are set from the sides)",
+      "written": false
+    },
+    "duplicate_case": {
+      "operation": "create_entities",
+      "status": "failed",
+      "check_status": "not_reported",
+      "source": "823975c683e1e2875cf72e75c0b65e2ddf2016bd6fcbf54abe958e4d1a6328f2",
+      "parameters": {
+        "entities": [
+          {
+            "op": "add_contact",
+            "recipe": "automatic_surface_to_surface",
+            "a": {
+              "parts": [
+                2
+              ]
+            },
+            "b": {
+              "parts": [
+                1
+              ]
+            },
+            "params": {
+              "FS": 0.1,
+              "fs": 0.1
+            }
+          }
+        ]
+      },
+      "message": "FieldError: Duplicate contact field 'fs' in params (case-insensitive)",
+      "written": false
+    },
+    "array": {
+      "operation": "create_entities",
+      "status": "failed",
+      "check_status": "not_reported",
+      "source": "823975c683e1e2875cf72e75c0b65e2ddf2016bd6fcbf54abe958e4d1a6328f2",
+      "parameters": {
+        "entities": [
+          {
+            "op": "add_contact",
+            "recipe": "automatic_surface_to_surface",
+            "a": {
+              "parts": [
+                2
+              ]
+            },
+            "b": {
+              "parts": [
+                1
+              ]
+            },
+            "params": []
+          }
+        ]
+      },
+      "message": "FieldError: Contact params must be an object",
+      "written": false
+    },
+    "not_object": {
+      "operation": "create_entities",
+      "status": "failed",
+      "check_status": "not_reported",
+      "source": "823975c683e1e2875cf72e75c0b65e2ddf2016bd6fcbf54abe958e4d1a6328f2",
+      "parameters": {
+        "entities": [
+          {
+            "op": "add_contact",
+            "recipe": "automatic_surface_to_surface",
+            "a": {
+              "parts": [
+                2
+              ]
+            },
+            "b": {
+              "parts": [
+                1
+              ]
+            },
+            "params": false
+          }
+        ]
+      },
+      "message": "FieldError: Contact params must be an object",
+      "written": false
+    },
+    "raw_zero_b": {
+      "operation": "edit_keywords",
+      "status": "failed",
+      "check_status": "not_reported",
+      "source": "823975c683e1e2875cf72e75c0b65e2ddf2016bd6fcbf54abe958e4d1a6328f2",
+      "parameters": {
+        "edits": [
+          {
+            "op": "insert",
+            "text": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE\n2,0,3,3\n"
+          }
+        ],
+        "allow_new_dangling": true
+      },
+      "message": "Edits introduce invalid contact surfaces",
+      "written": false
+    },
+    "raw_negative_type": {
+      "operation": "edit_keywords",
+      "status": "failed",
+      "check_status": "not_reported",
+      "source": "823975c683e1e2875cf72e75c0b65e2ddf2016bd6fcbf54abe958e4d1a6328f2",
+      "parameters": {
+        "edits": [
+          {
+            "op": "insert",
+            "text": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE\n2,1,-3,3\n"
+          }
+        ],
+        "allow_new_dangling": true
+      },
+      "message": "Edits introduce invalid contact surfaces",
+      "written": false
+    },
+    "create_ok": {
+      "operation": "create_entities",
+      "status": "succeeded",
+      "check_status": "passed",
+      "source": "823975c683e1e2875cf72e75c0b65e2ddf2016bd6fcbf54abe958e4d1a6328f2",
+      "parameters": {
+        "entities": [
+          {
+            "op": "add_contact",
+            "recipe": "automatic_surface_to_surface",
+            "a": {
+              "parts": [
+                2
+              ]
+            },
+            "b": {
+              "parts": [
+                1
+              ]
+            },
+            "cid": 17,
+            "title": "Plate, top, blank",
+            "params": {
+              "fs": 0.125
+            }
+          }
+        ]
+      },
+      "result_sha256": "1245a5e94fc887325cc6e3fa2a3fe067c49a388830eea0e7f83d3bd6f550363d"
+    },
+    "readback": {
+      "operation": "check_model",
+      "status": "succeeded",
+      "check_status": "passed",
+      "source": "1245a5e94fc887325cc6e3fa2a3fe067c49a388830eea0e7f83d3bd6f550363d",
+      "parameters": {},
+      "ok": true,
+      "complete": true
+    }
+  },
+  "profiles": {
+    "full": {
+      "summary": "43e541f0f8263563a2fd2d85d7a48c44e7ec6076c95158f5988e79bdd4d04562",
+      "runs": {
+        "good": {
+          "request": "e02cb1c6e4e87c1559b8d7bb991e0710c9ec1a19ff15842dcf8603a460a839f6",
+          "reply": "f3ecb69c439a4cd1961fbbc4e6f9d693422c0c7e60d22c2ec05ebfa8e00cff79"
+        },
+        "implicit_zero_single": {
+          "request": "27f8e43b1522a66c358664901de457306ac99944849101e156c6aca39bb7f90b",
+          "reply": "f3ecb69c439a4cd1961fbbc4e6f9d693422c0c7e60d22c2ec05ebfa8e00cff79"
+        },
+        "ignored_all": {
+          "request": "4444a97603708692700381a5ae61d517beaa0b22f086f06b97d3a1b6ddc18897",
+          "reply": "f3ecb69c439a4cd1961fbbc4e6f9d693422c0c7e60d22c2ec05ebfa8e00cff79"
+        },
+        "branch_incomplete": {
+          "request": "a3ab5fe5bcf564aca4903c43d1e4bc376873274444c6b9a3ea9125a1e979d299",
+          "reply": "6b585b58c26ac63bea059ae1fe773c6d7fe7f890445e3eec4d15ccbc3a1f5889"
+        },
+        "negative_id": {
+          "request": "9271afed14ccbb5f8a55334ccf5a1c033d01ca84ccd8cf56fec1414724c023cc",
+          "reply": "ada6cc8cec48924f175385abcebc66b61e093125a56e461f77b5756d021d16cd"
+        },
+        "zero_a": {
+          "request": "8b9e56821573a3942b6272fd557d3bbbc4f8fa817fe8c34676ccbf5bd55b7254",
+          "reply": "7d1e6f5fd3ccba34a1bc166a8c026d68219ec8370b36dd51af071fd43ec42a30"
+        },
+        "zero_b": {
+          "request": "c156fb5d66cf8cbc7671e609815332074f34774b189ffbf8f3972f03006984ae",
+          "reply": "b7c6b5cb5c93f96903efd2b06a7733dcc55bbaf4b9475d7426ea49a8444c6a59"
+        },
+        "negative_type": {
+          "request": "750472a9d9b232432331e18714957ecfa0fc551fbc9522b391a4764f603cacb0",
+          "reply": "69a96b1fed86ee126a0e6093133585d51a0db8638e2ffaa31969532d0659a55f"
+        },
+        "unknown_type": {
+          "request": "0db0798e7148650f8e323daf0f73150a096f0b5efba26601ec6f53396993de50",
+          "reply": "91b7b26b83ca16819ce3fbc0327039221fbfd82cd2f530f7a419a0dea53cb0f4"
+        },
+        "node_set_on_b": {
+          "request": "117f7ce63069eb20c5d9feb72db2656656832eea75f04ec5fc2b556a21594d18",
+          "reply": "a46a4f3529b3d7a00bc1c36de9177038533833aade0fc6f95ad8a1890edfb03a"
+        },
+        "param_dangling": {
+          "request": "d8bfce81f0057d4656a03808696a91912bf1b062abf6128d65caed105dfa9709",
+          "reply": "b1faac92115392f6d15e3af52cf1431ac2777e7fe0c37001b711b5382ed3b8a0"
+        },
+        "cid_comma": {
+          "request": "72e0af3dd905bae59c587fdb5a72454d9df61c7571fa16b75503213a95c138ad",
+          "reply": "0f2f16a8b1cce8efc4b1e5298c352701c46f2a74071adcebde0d42016804ac4a"
+        },
+        "title_comma": {
+          "request": "91c39c6b598a20b8fd44c524a1c4a7ff5f37af617ab616b21fce27761457da0d",
+          "reply": "d6127eea32b2541b210177e77aa947b0026301fbfb3e2a04d3a40fedc449fa76"
+        },
+        "title_mpp": {
+          "request": "2e8de13036d39293b67540273d62d23550ea04a4b565d221b107a629d7e5c0b6",
+          "reply": "57afeff513b9ce52f68a6a0fc63eac1181e864ccbd31b910e29332a9865367e7"
+        },
+        "missing_card": {
+          "request": "e15c79f5a4bc1d889a671877e53131945b3abaff8afaa3cf4927bbe43b33f836",
+          "reply": "4c7d4c4f86d9e338268fe586b442aa5296f1c376b30f52bc58010cd269947147"
+        },
+        "real_continuation": {
+          "request": "a5fbf0503d1d4b22563bf0315523c3e8dcdddcb47fb1efcda460e5a16c99fdb6",
+          "reply": "2af1640404020c2d4242844e94d0505e810a6bd938902cbd3840f88b877319d4"
+        },
+        "bool_fs": {
+          "request": "96c4a2a1ed1e6b5ee2630d33c875c6424501eb6e86fc25422120882e08e055bf",
+          "reply": "ef1090bd3e2883bdf56bcd38f9dcde333017d3265120f48aff7f62c1249348b1",
+          "manifest": "85b5063efb28aee49f076a055262fdb061ccacefe2a588afd637e82e700c1ac6",
+          "job": "efc357e3ce274b8eb1f44d6d5af11128"
+        },
+        "bool_box": {
+          "request": "ac67bd92fd4ec3b00c8fbd8e79b9bdf8df1ab868a28ca39500fa5e6b88048405",
+          "reply": "bda2c851be0d76cb03b6524aac40ef781ff54a8362e0d01877ab66b913bf0cb4",
+          "manifest": "250c1fc2a6f87f1da63c5e181516627bf7c4d19f9e5b7d24612bab078c017246",
+          "job": "9b68a2c09d5f43ffb5637436d9e13a03"
+        },
+        "bool_erosop": {
+          "request": "979207c2b720f6fd86d23a48b014ab2c7f5f2c9fb1a5164726894a629d4185a9",
+          "reply": "f256599bb7a647e5225f2a0bbf19ac8455626ad4597fc797058c5b118acae4e2",
+          "manifest": "1f31dc83dba663fbe603a0bc167c1de0a29d41f2b9c0e4f6f759e5004c63b988",
+          "job": "d5a8420b0d72471c96cf7abc20100f3f"
+        },
+        "unknown_null": {
+          "request": "548992597dd933a4182856251beeddcaf64a2ed527942594b2be1fc976280bbf",
+          "reply": "bf206e4a1ed75ebd5309811e9d8fa0de05f1443ac44921240d179fad3d0869f8",
+          "manifest": "9b89806121851f7364588585d3a69fadbeaf7cc9857e11e5e398515dadaff4ed",
+          "job": "1a222bac356e407197156689af21b593"
+        },
+        "duplicate_case": {
+          "request": "572c772f811a361a7c9279362dcbcb76b51d412f9865265e4757d1cdf4091f58",
+          "reply": "bea1b6ccde2cff34f44b2bdb925bf00d8dbadcd0717379698db0fdca1bf21234",
+          "manifest": "d0168abe3302275262c3a16f0a0582117ebc2f35789b5106be8a23edda3fa485",
+          "job": "43a395bced084131b9fdf08cff09e270"
+        },
+        "array": {
+          "request": "4d31b70495de4b2138149eef1f8268a329a8b330531924cdf80ab433dfd1dfc1",
+          "reply": "da45d6a4e84e3b48b7d962dc3026e690c6ae28fe61cbd1188f26a598bde4c6ad",
+          "manifest": "408d77104a4e0a051bcb3b10a46ae42891e5970ff9506b9fce5dd9d9ebb38e14",
+          "job": "408de96cd69a4635bdce51a4b3d17622"
+        },
+        "not_object": {
+          "request": "2967163af36b1e1d3adfb305bf24033a9d73f97e2d5cc05476adb0c628c6dd30",
+          "reply": "152cf6a85ee8a0dac8681427819581e0fc2d71e127698e6d479c56f94c2c8e1b",
+          "manifest": "9e6af1fea86525d1b50f16485d879b67a6b5655405c85f8149e0eaae9a8cd1ef",
+          "job": "0cc889b1169f4d409b1306a339783436"
+        },
+        "raw_zero_b": {
+          "request": "bbf86dd47d4c138a1335d39c3eeca29d39e5c90126868709ea9ded4876baf5c2",
+          "reply": "7bf97b33fff3a681a360da72418570ebd4b88c0c8f816bba720379cb3ce88467",
+          "manifest": "fca2e766247446ad3b349a6092498c4487321bfd1e2a1c428df99b8d16a2f486",
+          "job": "53ecdca0e86646c8bf347551fe809035"
+        },
+        "raw_negative_type": {
+          "request": "eb6f4342f79723f295728341704f8e66306b0de1ea382a61c37e46fc42e832e9",
+          "reply": "f4ebc161498b1ffbfce3f519dbc0200f7a951e639568d5186b6fc97e695cf838",
+          "manifest": "17b46a6dc862c28a3b24cf67d94d1893d263e3381561569655db07779310742f",
+          "job": "7f892230a3f240439371e1b08346c741"
+        },
+        "create_ok": {
+          "request": "3ba2c25c212c66f86c7c23d1f2a1c84927ac90bc1c3b384eafdc8280edc2fa39",
+          "reply": "c730402f49e9ff52b38af9f9bfb801e0a30d8dc3c5d4d0d8ae84061fd0d35a8b",
+          "manifest": "5b9b3a171a35a95263cb8291811fd09e3218ff25ddedb43c15f940902ae97c4f",
+          "job": "c34f352fe2514b62b507989fbd7b9cf2"
+        },
+        "readback": {
+          "request": "8267b70ce674a2dc5a4600a96052207e668a0bc8ff3a93371e8ec7e845e9f3eb",
+          "reply": "cb59a613fdff782b0bb25307470a2340fab1e1b0e6269435c3296f65aaaf67cd"
+        }
+      }
+    },
+    "compact": {
+      "summary": "501aaa0a34d41b88d5e0e9df51dfd488dcffa7ca21805e158ad818cbb7027335",
+      "runs": {
+        "good": {
+          "request": "ff122c06102dd47497b414aa4866f74e9f60bfd6e2ac63c09898c35d05aa30e7",
+          "reply": "f3ecb69c439a4cd1961fbbc4e6f9d693422c0c7e60d22c2ec05ebfa8e00cff79"
+        },
+        "implicit_zero_single": {
+          "request": "b15799e797d7b5164cdf647788560251a23e5d650fe37e085879a39ce05da791",
+          "reply": "f3ecb69c439a4cd1961fbbc4e6f9d693422c0c7e60d22c2ec05ebfa8e00cff79"
+        },
+        "ignored_all": {
+          "request": "15e3c5ff2c50f78a71f9e9855ab9e822d9315cf6e77bef983bcedd6ac6a0b25b",
+          "reply": "f3ecb69c439a4cd1961fbbc4e6f9d693422c0c7e60d22c2ec05ebfa8e00cff79"
+        },
+        "branch_incomplete": {
+          "request": "3700e409271e0bcd2cbc73a4e9596acebc2b22f7b60f1017b7be0e76cb7935bf",
+          "reply": "6b585b58c26ac63bea059ae1fe773c6d7fe7f890445e3eec4d15ccbc3a1f5889"
+        },
+        "negative_id": {
+          "request": "6b17f9152a442d02d8de011270d42a965370a698771bd75c413f1ff35c3071c4",
+          "reply": "3d31d6c545c7bfc7f1a9f1f9e479268967c9c538006340ccb2f9a8061cec4980"
+        },
+        "zero_a": {
+          "request": "849da22ebd79748d09e58f871ce0e1b4950bf6b49412b5483c0efc70dc443687",
+          "reply": "8b4d04b12d65d45e5196e2aa6e1e231f89c7482e7eba6dd5799b932c5669c335"
+        },
+        "zero_b": {
+          "request": "93d5b69af546ad8aa89f1b2fc6b6466052ccb03ce1b3410f2afcb6cff3f2cf9b",
+          "reply": "0ac4a73f86adfcdafdeaebddfb67c315dc22f467385cbad4cfd90a4f7d47c0b3"
+        },
+        "negative_type": {
+          "request": "a3fbd98b445a29ab737fc56adb38e8ce36d65b2536a466c4cfd1df0925623dda",
+          "reply": "8f7f55568754fc62d691b0280a457f530979d00ade34fae09d5a29092f903d85"
+        },
+        "unknown_type": {
+          "request": "f44db2ff89405050aa292a6acdf828f0054b4b686e0c963429dc0377d67028bb",
+          "reply": "efcd7e7aecbc4c950eb32dd7c3f01c45d086ff56f19d59f75cc5f075644833b5"
+        },
+        "node_set_on_b": {
+          "request": "5e35e1c9b930fb5cc715b2df09c45a0236f3be47d44f354af3cc6d495bb73077",
+          "reply": "bde23483eb06a5c084d4e4bce72dfe55d7d01fbb9a72240554516b7a275a1c62"
+        },
+        "param_dangling": {
+          "request": "8fc0093f7d9c9d71a13180f0cf2a3e25edaa859630675affc113c0a8a8e35af7",
+          "reply": "2dd5e50055ec626d5047753e98701382d2ea51e5f11f1826b3e342f20b9b7df0"
+        },
+        "cid_comma": {
+          "request": "e8bdde3b04ead03aa318afa477c8e5869afffc440844ab0d17dd28623e9f2663",
+          "reply": "298ce6bb0fb2381eec868ba1f5330a0b44be6e72e9e34de7e319c0b3da2c5e26"
+        },
+        "title_comma": {
+          "request": "99c56048569edb868ea9cf49ddf06b487a013edb1423799a7e62aa4ce42efb13",
+          "reply": "90e87c85cc209f7239aa39816e77d01792164f020ea27989b1311bfbcd32a095"
+        },
+        "title_mpp": {
+          "request": "845c57b025b61ae11145c9d225a95f607fac4acdaecf1e31c3bb8603b912f16b",
+          "reply": "d3367740dc5fefc4b1e34bb8fcf92936e3d2516039f95abc01f58e707ae8410b"
+        },
+        "missing_card": {
+          "request": "7b0c7416967bb83e858364bf68e8893a90fe73e1104a5c331a835375593fa1b1",
+          "reply": "d91f3c857f1dc0d3ee9768dd3497277c90109e8be95ed04d5e67d3cb8e8ef70b"
+        },
+        "real_continuation": {
+          "request": "45ede98ca06070943f70975a192756fa40cc657ab083bedef277c4a681883147",
+          "reply": "dd484417d1c0c2b5c64221a4aaf461736bb62962b68a62014341c5fad28aba78"
+        },
+        "bool_fs": {
+          "request": "346a871a4723d6ca561d189cc01fa9e94d15f464aaa255657b2488ec6cedb52e",
+          "reply": "1e25f991aafa7a10c85655fd0164a6a225176f997fe7a3c24c3c44799df6cee4",
+          "manifest": "6596caa7ea1b42e638192711f83e31d614cc1c1c5ba5eb344581288c0144f6dc",
+          "job": "d5f7106cbd0248e297e5c5ee9640bcdf"
+        },
+        "bool_box": {
+          "request": "4d18ecc4a909ea3fb6c7b321d7bce42cfb5f637f1639ddfe239eb529397dd7f3",
+          "reply": "c0871866dedf0917d32e459ce56e110d4f48e3d0701e658acb0ef94f1ff9a1d5",
+          "manifest": "dfeef471557e7807105975ddcd4451e3039b9e9ac294dde9ee246751b00755a7",
+          "job": "f82bce39fc8d4fcb8b562abc5709997a"
+        },
+        "bool_erosop": {
+          "request": "fa59696cd6df754c98e837776c70bb1a0a71c9a624ddb8aaa9967deed8d91e00",
+          "reply": "e46aa41ef3634bdd10946d5367016b559fb182ac1ac6e2a5ee1b3462460591d4",
+          "manifest": "dba13e96510b0771938b6d3ce5da9dfa2ae49c8f908d04a8b34575a85df0a7db",
+          "job": "d330d4b374524fd1b32da577ee3d8900"
+        },
+        "unknown_null": {
+          "request": "ac15f60f8cbdbe3d1695930a62e46606e4e38b17324759913fbda1cde8b95135",
+          "reply": "80f2f7dda572163826eb73d9331fd7add0699083424f97acd6e2b9123dbab0d6",
+          "manifest": "c8e7056a723fac31f307e828bb6328ed964623167dc8883492d0fe81d007cda9",
+          "job": "f3db3f42821741bc8b4cd638d4965582"
+        },
+        "duplicate_case": {
+          "request": "64af74487a88377a6a38b41588a28624c4a4dc4b148ab7d60556f60e4417aa01",
+          "reply": "afad13dedf8bd0e9279f30a1eee0987565075346e44487028cb46127dd7564fd",
+          "manifest": "42c8999d769d4f524f47664301f87be0b8b724668ae532d821b41b97a18b7553",
+          "job": "0063f94b6e7d465b876f1c7b69ae65f2"
+        },
+        "array": {
+          "request": "c635aca34d982bd6d2de17bcb78b2f966dcad9006c266fd31a9c576b028e6fe8",
+          "reply": "b22307efd3284bd024cbfa867a8616605fa31005a9371e62544b7f549f44df59",
+          "manifest": "4d3705dc0f706fe8a7ccbb1f595480b6f4eb388815c9c571b7471da092f8dbbc",
+          "job": "036c5beedde84eec9f213665850ea1f8"
+        },
+        "not_object": {
+          "request": "9970e7becb3ccf301683f914545838c441907940cc527493ba221569d7017cc3",
+          "reply": "94bd701286b1fbeca3aa3dccabb37cadca63b43cbc43b464dfe419129837f87c",
+          "manifest": "e006f74e28140f830c2c2978128520b4f5220271b3d4da8f5bbbab79694ff404",
+          "job": "9ea8db0f5341439484301dc237c55716"
+        },
+        "raw_zero_b": {
+          "request": "4f177af720f4faaf4103188d7db455e23505d1f3a2f166f15eabb52582f480ac",
+          "reply": "2a27ea01c67b0d0073a096fec45af3a7b60a251002faf69b438bbe243d0222af",
+          "manifest": "f0ef9df26db51dd6a9e8353ebedc692a78a15cfb352fe65b78ffcea2d0c4963d",
+          "job": "fa8a0a95017c45c3b8795a084d3fa9fe"
+        },
+        "raw_negative_type": {
+          "request": "f0ef48389c8db0015dc63b3e98e3babeb8406f35d718ff9b297cb9e490c5884d",
+          "reply": "1c708cdfd755879a3c7f0d4cb4ffc10d8569f2c20b7761d45a9e450c1c83e6d9",
+          "manifest": "016cf85e1ae31f9dfb78741340b41135537d816255eb29052a3dfb2d7eb73ad3",
+          "job": "cbfdbea1b7f249119f4229bfd110f250"
+        },
+        "create_ok": {
+          "request": "d23bd2005ed142568ff115ff7fc28066f7492fc1551654166200dadd8fcade32",
+          "reply": "de76dab7552c0f94d989ab357f8649eb9f089658f4b10c0095a8444d7c73e18f",
+          "manifest": "0f4714e11622cb56406b4cf125a577b5397d050f7c31be3b7cdfc8cdcf223a2a",
+          "job": "378bfe41d3014875adaaceff47b9f07d"
+        },
+        "readback": {
+          "request": "cdbe6e2001118a55fc0951318463d1de3791d87e25cb5f2f3ecd2ddf172c1a0f",
+          "reply": "cb59a613fdff782b0bb25307470a2340fab1e1b0e6269435c3296f65aaaf67cd"
+        }
+      }
+    }
+  },
+  "context": "0bd251c1a98ea9b3d1c0dcec267dd43bb9f840b17724977cbf8b632b0aaf03a7"
+}

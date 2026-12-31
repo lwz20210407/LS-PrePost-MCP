@@ -10,19 +10,21 @@ from __future__ import annotations
 import math
 import sys
 from contextlib import ExitStack
-from typing import Any
+from typing import Any, Literal
 
 import numpy as np
 from pydantic import StrictBool, StrictInt
 
-from .core.contracts import Artifact, CheckResult, JobResult
-from .domain.results import export as exp
+from .core.contracts import Artifact, CheckResult, JobResult, Selector
 from .domain.results import invariants as inv
 from .domain.results import lasso_backend as lb
 from .domain.results.family import reading_family
+from .field_publication import FieldPublication
 from .jobs import atomic_json
+from .result_selector import for_domain, subset_field
 
 BACKEND = "lasso-invariants"
+SCALAR_INLINE_ROWS = 8192
 
 QUANTITY_ALIASES: dict[str, str] = {
     "mises": "von_mises",
@@ -97,8 +99,9 @@ class FieldMetricsTools:
         output_format: str = "csv",
         part_ids: list[StrictInt] | None = None,
         native_check: StrictBool = False,
-        stored_point: StrictInt | None = None,
+        stored_point: StrictInt | Literal["auto"] | None = None,
         native_sampling: str = "mid",
+        selector: Selector | None = None,
     ) -> dict[str, Any]:
         """Extract an element field or compute stress invariants with failure masking (tasks.yaml Q04).
 
@@ -113,17 +116,30 @@ class FieldMetricsTools:
           Requires explicit units. stored_point selects an explicit 1-based stored point without averaging;
           multiple shell/tshell points require it; solids may omit it for a reported point mean.
           It is not a shell top/mid/bottom label. Scalar quantities use the same explicit point.
-          native_check=true independently checks up to 1000 returned entities against native SCL;
+          native_check=true independently checks all returned entities against native SCL in serial
+          batches of up to 1000. The combined limits are 100000 IDs, 1000 staged files and 2 GiB of
+          staged inputs. Multi-batch jobs need direct execution and publish only after all checks pass.
           means require one stored point, explicit points require numerical agreement with the native selector.
           native_sampling is the independent native mid/inner/outer or numbered selector; it is never
           inferred from stored_point. A numerical mismatch fails rather than changing either selection.
+          For shell stress, stored_point="auto" with native_check=true and native_sampling mid (default),
+          inner or outer requires exactly one matching point across all six components of every live ID.
+          Each batch and the complete selection must identify the same unique point.
+          Use mask=alive and zero or one part_ids entry. No point order carries over to other frames.
           Values remain LASSO-derived, with the native validation backend reported separately.
         state is the 1-based state number (1 = first stored state); -1 or 'last' (default) is the last
         state. Numbers outside 1..n are refused before a job is created.
         part_ids (user part IDs) restricts the elements and extrema to those parts, e.g. the target plate.
+        Alternatively pass a d3plot Selector matching family. Deformed selectors use the same state as
+        the field. The selector resolves before masking, extrema, output and explicit-point native checks.
+        An empty selection is refused. Automatic shell point discovery still requires a whole Part.
         Mask options: 'alive' (default), 'all', 'deleted'.
-        Returned ids/values and CSV/NPZ rows follow the mask; data.mask_policy gives the excluded count.
-        Without stored deletion data, mask alive/deleted is refused and mask all reports the deletion status unknown.
+        Returned IDs and CSV/NPZ rows follow the mask. data.mask_policy gives the excluded count.
+        Scalar requests return full inline arrays up to 8192 rows. Larger fields return a 20-row
+        preview and complete requested artifacts. With output_format=none only the preview is available.
+        Both formats are independently verified before publication. Single-batch file paths are unchanged.
+        Without stored deletion data, validity filters are refused. With mask=all the JSON alive value is
+        null, CSV alive cells are empty and NPZ omits alive. Both formats retain binary64 precision.
         Solid integration points may be averaged before invariants; multiple shell/tshell points require
         stored_point. No arithmetic mean is described as a thickness-direction integral.
         Returns JobResult/v1 with extrema (element ID and 1-based state), formula conventions, and CSV/NPZ artifacts.
@@ -135,8 +151,8 @@ class FieldMetricsTools:
 
         fam_key = family.strip().lower() if isinstance(family, str) else ""
         norm_family = FAMILY_ALIASES.get(fam_key, fam_key)
-        if norm_family not in lb.FAMILIES:
-            raise ValueError(f"Unknown element family {family!r}; allowed: {sorted(lb.FAMILIES)}")
+        if norm_family not in ("solid", "shell", "tshell"):
+            raise ValueError(f"Unknown element family {family!r}; allowed: solid, shell, tshell")
 
         norm_mask = mask.strip().lower() if isinstance(mask, str) else ""
         if norm_mask not in ALLOWED_MASKS:
@@ -153,9 +169,26 @@ class FieldMetricsTools:
 
         state_number = _state_number(state)
         parts = _part_list(part_ids)
+        if selector is not None:
+            if parts is not None:
+                raise ValueError("Use either selector or part_ids; combine Part predicates in the selector")
+            if stored_point == "auto":
+                raise ValueError("stored_point=auto requires a whole Part; select an explicit point with selector")
+            selector = for_domain(selector, norm_family)
+            if selector.state is not None and state_number not in (-1, selector.state):
+                raise ValueError("Selector deformed state and field state must agree")
+            if selector.validity != "all" and norm_mask not in ("all", selector.validity):
+                raise ValueError("Field mask conflicts with Selector validity")
         if type(native_check) is not bool:
             raise ValueError("native_check must be true or false")
-        if stored_point is not None and (type(stored_point) is not int or stored_point < 1):
+        if isinstance(stored_point, str) and stored_point == "auto":
+            if (norm_family != "shell" or norm_quantity != "stress" or not native_check or norm_mask != "alive"
+                    or native_sampling not in ("mid", "inner", "outer") or (parts and len(parts) != 1)):
+                raise ValueError("Automatic shell stress requires native_check=true, a named layer, "
+                                 "mask=alive and at most one Part")
+            if self._native_context.executor is not None:
+                raise ValueError("Automatic shell stress requires direct batch execution")
+        elif stored_point is not None and (type(stored_point) is not int or stored_point < 1):
             raise ValueError("stored_point must be a positive 1-based integer")
         if norm_quantity != "stress" and (native_check or native_sampling != "mid"):
             raise ValueError("native_check/native_sampling currently require the six-component stress quantity")
@@ -163,6 +196,8 @@ class FieldMetricsTools:
         if units is not None and not isinstance(units, str):
             raise ValueError("Units must be a string or None")
 
+        if norm_quantity == "stress" and (not units or not units.strip() or len(units) > 100):
+            raise ValueError("Six-component stress extraction requires explicit units (up to 100 characters)")
         source = self._result_source(path)
         # Both tensor/scalar metadata readers must pass exactly the same family
         # confinement, state and deletion checks before any job or native work.
@@ -179,15 +214,21 @@ class FieldMetricsTools:
         if deletion_stored is False and norm_mask != "all":
             raise ValueError(f"mask={norm_mask} needs element deletion data, but this d3plot stores none "
                              "(deletion status unknown); use mask=all")
+        if deletion_stored is False and selector is not None and selector.validity != "all":
+            raise ValueError(f"Selector validity={selector.validity} requires stored element deletion data")
         if state_count is not None and state_number > state_count:
             raise ValueError(f"State {state_number} is out of range; this d3plot has states 1..{state_count}")
         if state_count is not None and state_count == 0:
             raise ValueError("This d3plot has no stored states")
+        if (selector is not None and selector.state is not None and state_number == -1
+                and state_count is not None and selector.state != state_count):
+            raise ValueError("Selector deformed state and last field state must agree")
         if norm_quantity == "stress":
             from .tensor_field import tensor_field
 
             return tensor_field(self, str(source), norm_family, state_number, norm_mask, units, norm_fmt, parts,
-                                native_check, stored_point, native_sampling, source_identity=family_before)
+                                native_check, stored_point, native_sampling, source_identity=family_before,
+                                selector=selector)
         state_index = -1 if state_number == -1 else state_number - 1
 
         parameters = {
@@ -201,6 +242,8 @@ class FieldMetricsTools:
             "part_ids": parts,
             "stored_point": stored_point,
         }
+        if selector is not None:
+            parameters["selector"] = selector.model_dump(mode="json")
         directory, manifest = self.jobs.create("extract_field", parameters)
 
         manifest["inputs"] = list(family_before.records)
@@ -211,12 +254,15 @@ class FieldMetricsTools:
         warnings: list[str] = []
         raw: dict[str, Any] = {}
         reader_scope = ExitStack()
+        staging = ExitStack()
 
         try:
             with self._guard():
                 reader_scope.enter_context(reading_family(source, snapshot=family_before))
                 raw = lb.field(source, norm_family, norm_quantity, state=state_index, mask=norm_mask,
                                part_ids=parts, stored_point=stored_point)
+                if selector is not None:
+                    raw = subset_field(source, selector, raw)
 
             state_out = int(raw["state"]) + 1  # public 1-based state number
             state_time = float(raw["time"])
@@ -229,47 +275,37 @@ class FieldMetricsTools:
                 "min": {**min_info, "state": state_out} if min_info is not None else None,
                 "max": {**max_info, "state": state_out} if max_info is not None else None,
             }
-            alive_all = np.asarray(raw["alive"], dtype=bool).reshape(-1)
-            keep = inv.masked(alive_all, norm_mask)  # rows follow the selected mask, not just the extrema
-            element_count = int(alive_all.size)
+            alive_all = raw["alive"]
+            keep = lb.field_mask(raw["ids"], alive_all, norm_mask)
+            element_count = len(raw["ids"])
             mask_policy = {"mode": norm_mask, "rule": inv.MASKS[norm_mask], "elements": element_count,
                            "rows": int(keep.sum()), "excluded": int(element_count - keep.sum()),
                            "deletion_status": "stored" if raw.get("deletion_data", True) else
                            "unknown: the d3plot stores no element deletion data"}
             raw = {**raw, "state": state_out, "extrema": extrema, "mask_policy": mask_policy,
-                   "ids": np.asarray(raw["ids"]).reshape(-1)[keep],
-                   "values": np.asarray(raw["values"], dtype=float).reshape(-1)[keep], "alive": alive_all[keep]}
+                   "state_index_base": 1, "components": [norm_quantity], "coordinate_system": "as stored",
+                   "native_comparison": None, "ids": np.asarray(raw["ids"]).reshape(-1)[keep],
+                   "values": np.asarray(raw["values"], dtype=float).reshape(-1)[keep],
+                   "alive": None if alive_all is None else alive_all[keep]}
+            # Only undefined hydrostatic triaxiality/Lode results may carry NaN.
+            allows_nan = norm_quantity in ("triaxiality", "lode_parameter", "lode_angle_rad", "lode_angle_parameter")
+            invalid = np.isinf(raw["values"]) if allows_nan else ~np.isfinite(raw["values"])
+            if invalid.any():
+                uid = raw["ids"][np.flatnonzero(invalid)[0]]
+                raise ValueError(f"Nonfinite {norm_quantity} at user ID {uid} in state {state_out}")
 
             declared_units = units if (units and units.strip()) else "model units, not converted (unit system not declared)"
 
-            if norm_fmt in ("csv", "both", "all"):
-                csv_file = directory / f"{norm_family}_{norm_quantity}_state_{state_out}.csv"
-                exported = exp.export_field(raw, csv_file, units=declared_units, fmt="csv")
-                artifacts.append(
-                    Artifact(
-                        path=str(csv_file),
-                        kind="csv",
-                        sha256=exported["sha256"],
-                        size_bytes=csv_file.stat().st_size,
-                        verification="verified",
-                        metadata=exported["meta"],
-                    )
-                )
-
-            if norm_fmt in ("npz", "both", "all"):
-                npz_file = directory / f"{norm_family}_{norm_quantity}_state_{state_out}.npz"
-                exported = exp.export_field(raw, npz_file, units=declared_units, fmt="npz")
-                artifacts.append(
-                    Artifact(
-                        path=str(npz_file),
-                        kind="npz",
-                        sha256=exported["sha256"],
-                        size_bytes=npz_file.stat().st_size,
-                        verification="verified",
-                        metadata=exported["meta"],
-                    )
-                )
-
+            publication = FieldPublication(
+                staging, directory, f"{norm_family}_{norm_quantity}_state_{state_out}", raw, declared_units, norm_fmt,
+            )
+            artifacts = publication.artifacts
+            limit = None if mask_policy["rows"] <= SCALAR_INLINE_ROWS else 20
+            values = {
+                "ids": [int(i) for i in raw["ids"][:limit]],
+                "values": ["nan" if math.isnan(v) else float(v) for v in raw["values"][:limit]],
+                "alive": raw["alive"][:limit].tolist() if mask_policy["deletion_status"] == "stored" else None,
+            }
             formula = inv.definition(norm_quantity)
 
             data = {
@@ -278,6 +314,10 @@ class FieldMetricsTools:
                 "quantity": norm_quantity,
                 "state": state_out,
                 "state_count": state_count,
+                "state_index_base": raw["state_index_base"],
+                "coordinate_system": raw["coordinate_system"],
+                "components": raw["components"],
+                "native_comparison": raw["native_comparison"],
                 "time": state_time,
                 "units": declared_units,
                 "mask": norm_mask,
@@ -301,24 +341,28 @@ class FieldMetricsTools:
                     "finite_count": "finite scalar values among returned rows participating in extrema",
                 },
                 "extrema": extrema,
-                "ids": [int(i) for i in np.asarray(raw["ids"]).reshape(-1)],
-                "values": [float(v) if math.isfinite(v) else "nan" for v in np.asarray(raw["values"], dtype=float).reshape(-1)],
-                "alive": [bool(a) for a in np.asarray(raw["alive"], dtype=bool).reshape(-1)]
-                if mask_policy["deletion_status"] == "stored" else None,
             }
+            if limit is None:
+                data.update(values)
+            else:
+                data.update(preview=values, preview_truncated=True, full_data=(
+                    "CSV/NPZ artifacts contain every selected row" if artifacts else
+                    "Artifacts not requested. Select CSV or NPZ for all rows."
+                ))
 
+            if selector is not None:
+                data["selection"] = raw["selection"]
+                checks.append(CheckResult(name="selector_resolved", status="passed"))
             with self._guard():
                 reader_scope.close()
-            unchanged = True
-            checks.append(CheckResult(name="inputs_unchanged", status="passed" if unchanged else "failed"))
+            checks.append(CheckResult(name="inputs_unchanged", status="passed"))
             checks.append(CheckResult(name="mask_policy_applied", status="passed"))
             checks.append(CheckResult(name="extrema_found", status="passed" if extrema["count"] > 0 else "not_applicable"))
             if artifacts:
                 all_verified = all(a.verification == "verified" for a in artifacts)
                 checks.append(CheckResult(name="artifacts_verified", status="passed" if all_verified else "failed"))
 
-            if not unchanged:
-                error = {"type": "RuntimeError", "message": "Input source file changed during field extraction"}
+            publication.publish()
 
         except Exception as exc:
             with self._guard():
@@ -329,6 +373,7 @@ class FieldMetricsTools:
                     "mask": norm_mask, "part_ids": parts}
 
         finally:
+            staging.close()
             with self._guard():
                 reader_scope.__exit__(*sys.exc_info())
         status = "failed" if error else "succeeded"

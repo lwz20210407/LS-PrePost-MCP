@@ -515,11 +515,12 @@ def test_observed_wall_representation_cannot_be_generalized(native_projection, f
     assert not any(row["rule"].startswith("exact_single") for row in proof["observed_representation"])
 
 
-def test_native_representation_never_rewrites_the_handwritten_source_oracle(native_projection):
+@pytest.mark.parametrize("build", [CALIBRATED_413, "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24"])
+def test_native_representation_never_rewrites_the_handwritten_source_oracle(native_projection, build):
     _, actual, metadata, spec = native_projection
     before = copy.deepcopy(spec)
     fixture_sha = verifier.sha(verifier.FIXTURE)
-    proof = verifier.native_projection_comparison(actual, spec, metadata, CALIBRATED_413)
+    proof = verifier.native_projection_comparison(actual, spec, metadata, build)
     assert proof["differences"] == [] and spec == before and verifier.sha(verifier.FIXTURE) == fixture_sha
     assert proof["source_definition_projection"]["node_sets"]["101"]["header"]["its"] is None
     assert proof["native_expected_projection"]["node_sets"]["101"]["header"]["its"] == 1

@@ -1,0 +1,385 @@
+{
+  "archive": {
+    "evidence_sha256_lf": "e4e34e195898876230e0005f904fef641369ef94f9215f1cd170b967e9a4102b",
+    "path": "docs/decisions/evidence/q06-view-policy-refresh/spcforc-native/evidence.json",
+    "report_sha256_lf": "322c9028e6d8bc87a4f812549ad51738e94c988ec5a8f1d57fb5208f4e58756c"
+  },
+  "head": "ee5d35c810e1eec60c47a9795940f082dfe33741",
+  "native_executed": false,
+  "prior_audit": "243fa7e751e21e77f592aab489c582ff578555ea3b1161a5cded541e7c3ff847",
+  "reviewer": "dd863253edf691d9b8806d2ce26bc9b2e4cddbb12665ec9291e9c6dabf8573fe",
+  "solver_executed": false,
+  "source": {
+    "src/ls_prepost_mcp/__init__.py": "c0cecc6f4dafed1f922e70ce88807512ef1957528ac661125d04cc512e35fb32",
+    "src/ls_prepost_mcp/config.py": "7d58190a6aff3175ca2e68614fc4ff8bc0b24b94cb2b8c144dbeba6d199bab56",
+    "src/ls_prepost_mcp/core/__init__.py": "ed52ab7bca15065401db302f15cd461adfbaa281e202ed2adac48867d2dd8495",
+    "src/ls_prepost_mcp/core/contracts.py": "2132feb271dc1b536fa3b1e645dc5e1172f6366359bd057b1fe28b74d36762ca",
+    "src/ls_prepost_mcp/core/native_log.py": "d3aff0d37f037efb7649f8928be61c72baf8d7326086cfaee7cae56c3f649bbf",
+    "src/ls_prepost_mcp/core/validation.py": "dec97c7096c99f5c380438420466c7c44141a2ce29205f38f1f52d589e031105",
+    "src/ls_prepost_mcp/database_native.py": "092cfcdf9839f727bb4941cc6d49bc4b1b6d0144509e67f03806a6b9d210f9c9",
+    "src/ls_prepost_mcp/domain/model/access.py": "69e7b3fcbb4370db720768b88da4a41b8dc45a8e41b5569a78e5d2de6859a44f",
+    "src/ls_prepost_mcp/domain/model/includes.py": "cb23ae444d78bc6f3be75b1f003c970fb765ca1ebedac4434889b210348ebaa8",
+    "src/ls_prepost_mcp/domain/results/ascii_records.py": "4ecfadc5948634de747466b7c479ac0223b5a2768f07b897d11ae974077fdc2d",
+    "src/ls_prepost_mcp/domain/results/ascii_spcforc.py": "6b9fb55afafa76165a4c371bb460c7ca204f2edb92711eb1a2d1ce2dd450fd7c",
+    "src/ls_prepost_mcp/engine/__init__.py": "fa6a06c3d0282c2674d2126d0c4f47389945bab192a848f3761f3790e7715758",
+    "src/ls_prepost_mcp/engine/batch.py": "aa3f528a8559c258a80ce4029e9c9066779e973bf846a786c8c8293a648d75df",
+    "src/ls_prepost_mcp/engine/context.py": "65896f1fc4072de09e0950da79b017d2aa65fef75268bc3d30b29d414d6c95cb",
+    "src/ls_prepost_mcp/engine/environment.py": "f87140ba36302e52f6aff1f60f009a9f5f0a20f4e483c26e2af07773d0584611",
+    "src/ls_prepost_mcp/engine/jobs.py": "dde118008f398955789c34573ba97123d278d6e6937095c111dd123e52643725",
+    "src/ls_prepost_mcp/engine/processes.py": "5bf97cb28f5e52f69bb46d52f38aa8a7469eaa3ad244e925f76f44a69dee866a",
+    "src/ls_prepost_mcp/engine/windows_job.py": "265943dd2c706a9923bf434d7107a6f54f33aba4b44841489c26b779c5285cc0",
+    "src/ls_prepost_mcp/engine/workspace.py": "27f2fb9b9a6446fb3fcebd7e539c4b07463fbb9521ea981db30e384ac3e0a3fe",
+    "src/ls_prepost_mcp/jobs.py": "c1d442603221cf453911431fa92d84f6cbdac99338f92c7c06a559b8adb5cea2",
+    "src/ls_prepost_mcp/native/__init__.py": "e8201588b467c9bc75b8cbc7c03ecb74d01a029e6f3148b6f63ac2113cbb470d",
+    "src/ls_prepost_mcp/native/_version_resource.py": "37dd457b2750e5c83ac9f70b566c7aba4ae9129fde17eb8e5bd20b18a6597eb5",
+    "src/ls_prepost_mcp/native/commands.py": "75e680294fd880c6898fd3aba8ec8d8351d9fc74625430e311ac2b8c733d1fcf",
+    "src/ls_prepost_mcp/native/versions.py": "016078254d3910a788c51636f68e323019acffe8ea3140f4dbba358e18ff9284",
+    "src/ls_prepost_mcp/native_results.py": "9f13bca80de15c917f2ac99d4da11f6c6c06c5f979558307bc4c38709f707b0c",
+    "src/ls_prepost_mcp/post_backend.py": "306fdc6c2a758dcd7675aa891c29c73d2fdecda9327fbdc84623f313124ce132",
+    "src/ls_prepost_mcp/post_tools.py": "a6bb9f1b4deb9af78707563221d6f3c59a28fc381ff1a14daae649d20a252ff5",
+    "src/ls_prepost_mcp/results_target_tools.py": "b96d67f06013a9ce66be87b8a9520f33c50957aab889c390c4452a3831800e5a",
+    "src/ls_prepost_mcp/runner.py": "879b3e89756c4064305aecdad4ffa1b17c0063d0b5693a01145c133c74d5cf0b",
+    "src/ls_prepost_mcp/service.py": "f87a8d8ab09ba47b98afa8c16df8945a98672d251c54b60faa74fe91c62352ab",
+    "tests/test_spcforc_native_check.py": "c0ac1a1df1734e69311c52764a52e20a437d3d39a2e50176b24ab5d98472447c",
+    "tools/native_regression.py": "077c9b7e56daaa028312f1b02fc280c1e724ac5d93e8451a91eb0789716053f1",
+    "tools/verify_ascii_spcforc_corpus.py": "2254bb8e43239b2aafebeefd544c74d0d0bf7f545a83a9896e3133dd1e982b4e"
+  },
+  "task": "Q06",
+  "tree": "887b47436ef1bd6127a2e9150dc469e8d9575bd4",
+  "verified": [
+    {
+      "host": "730aa9a5c07d4c6fbb13b3396a3caebb",
+      "host_status": "succeeded",
+      "jobs": [
+        "6acf400aa17d4b7f8023c41adfbb43df",
+        "6b9b08eeb64e4b448d0c5eaec7aadc72"
+      ],
+      "kind": "positive",
+      "manifest": "dacf43ba7a1c85049842f2bfc3a7bd6e3ec8bcc3bc8c4ffce322bf3806379d94",
+      "previous": "c5dd788eaa35493eae87d92628b377a1",
+      "reader_csv": "28e835bc5462a90569d8876835e2c13387a9c0c8c7c5bb79e6afb1285b26dad7",
+      "samples": 6,
+      "status": "succeeded"
+    },
+    {
+      "host": "bde635249f06498186f77a5f2d75eac6",
+      "host_status": "succeeded",
+      "jobs": [
+        "8dbe5f7c6d874c56a63b520d496bdd56",
+        "70f5a5b9ecec4a98a0fb0390f6ede42a"
+      ],
+      "kind": "positive",
+      "manifest": "85c4b14ccf5be6b8645444b11c2d6f81a80555de4ed0fd753a2e69d18641b936",
+      "previous": "be1e9408b4954f698f802ecfe3517939",
+      "reader_csv": "f6f953d21cc6dbd4f1a0926568641fd8036707337664f920e5e11e51bb874457",
+      "samples": 6,
+      "status": "succeeded"
+    },
+    {
+      "host": "b73f9634d2654547ac5e4d0892b7a255",
+      "host_status": "succeeded",
+      "jobs": [
+        "e605c247d3e04831a23366120838296e",
+        "93f2e3949cd647f29869867571123346"
+      ],
+      "kind": "positive",
+      "manifest": "7ec1d33b21db549db341504eadbeb3b87e10249ec6e83e11120a0c0acd386454",
+      "previous": "3d39c27ba5e643df8d94c5304b839c4b",
+      "reader_csv": "e182b164009dfb52a3590e2d676fc8ec4ba6be82a13b31bef2e9a171e5c41c76",
+      "samples": 6,
+      "status": "succeeded"
+    },
+    {
+      "host": "dc8e87d820c94bbcb39e728a4b62190d",
+      "host_status": "succeeded",
+      "jobs": [
+        "f96d635779764aa493e3126d1b2586ce",
+        "3058e93e666643109dff484f28823c18"
+      ],
+      "kind": "positive",
+      "manifest": "25ed7697645edfa5168b40922c1ab89296b3e7e1403d7c18fa43e2e697b2e0c4",
+      "previous": "767c0ceefe28462ba910f26751f5c43b",
+      "reader_csv": "baa024b222f827d1bbfb8bb46a1c270a97c7edf33c750a6b668b387f2e962fb8",
+      "samples": 6,
+      "status": "succeeded"
+    },
+    {
+      "host": "109d01decd9f45e7ab578e96dd5176a2",
+      "host_status": "succeeded",
+      "jobs": [
+        "8233725afd1141da86ed4b4e6e2da0f1",
+        "f10e87acd6054c03bb8b2b388ae8969c"
+      ],
+      "kind": "positive",
+      "manifest": "2a6c9058e3123ea53ba035ae789557059e0490669f2fbc1b14bedafd843d362d",
+      "previous": "b178d9f8d61d412da56264cdeb0a10c5",
+      "reader_csv": "e516c7101c0645bbf474cbb533da6e9a05eec7fc792462fdd9acc11e558cd880",
+      "samples": 6,
+      "status": "succeeded"
+    },
+    {
+      "host": "f9e42840c7eb46d0b770bd635bad7986",
+      "host_status": "succeeded",
+      "jobs": [
+        "2ea89f965b224f9cbaa3a155ea7eeb9a",
+        "af3ff95283a84873a1bf0fd19f3efdbf"
+      ],
+      "kind": "positive",
+      "manifest": "fe359f3cadaaee91f9a3c143486cc50d89d54c5832e8dbcae846c756cac3a0d6",
+      "previous": "e032683870784291b2a10d4b3f60d5db",
+      "reader_csv": "b4e1d5fadc43828731263e859cd1b3696fa8412290fb5aa715f04940f03ce8ba",
+      "samples": 6,
+      "status": "succeeded"
+    },
+    {
+      "error": "SPCFORC native response has a different database/component/node/state count",
+      "host": "c928a643871e48d4b1a08335497a01a2",
+      "host_status": "succeeded",
+      "jobs": [
+        "0b723dd5c4814ba699a2f7f3f471a948"
+      ],
+      "kind": "wrong_code",
+      "manifest": "e897a365ba04a5d9cfaa738dbe32c8337607614edc391513d50f33f85175a6f9",
+      "previous": "1fe51fa99e814f88acea66fce8f25919",
+      "reader_csv": "291585e8ad8a9ac369c5d8cad53d6d2fcc33c6e636b69dbc65f0f0fc367d1431",
+      "status": "failed"
+    },
+    {
+      "error": "Native force response belongs to another user ID",
+      "host": "d2ff3fdf5bf84e62a53122b4ade52f05",
+      "host_status": "succeeded",
+      "jobs": [
+        "5ab1cff29cf242b4aecd6df2233a674c"
+      ],
+      "kind": "wrong_uid",
+      "manifest": "85494492274196f4ffba106f6af52c68c654ec5cf757c958b5dce91f94225645",
+      "previous": "92eb10af9188445a986e3e5acd8e25f7",
+      "reader_csv": "5d72d2cf88bbc23dc27187f02bcf89a679bbde7f9db5ebb7163ae3cd8a11318a",
+      "status": "failed"
+    },
+    {
+      "host": "c96e30cfed02428a9fe819b3b03df3e2",
+      "host_status": "failed",
+      "jobs": [],
+      "kind": "missing_moments",
+      "manifest": "87beab3916fb9209a7550ca6f717a807611e925f197b19b09dcccbc26eb2525b",
+      "previous": "36f1ea4e3cf0446b93c68f2e478a06b7",
+      "status": "failed"
+    },
+    {
+      "host": "6fec225cb6084e99a1fb6c532f635348",
+      "host_status": "succeeded",
+      "jobs": [
+        "955e7eb1b850413ab01e317880fd9b85",
+        "a3c49a06b0fe47b4bd3a9e0b46b89451"
+      ],
+      "kind": "positive",
+      "manifest": "57e161fa65ce4149506623ddbacd9483e188ed49f272d9c8e187017ef7650275",
+      "previous": "aa3bbdcfab1948cb8c9bff51e440c4da",
+      "reader_csv": "28e835bc5462a90569d8876835e2c13387a9c0c8c7c5bb79e6afb1285b26dad7",
+      "samples": 6,
+      "status": "succeeded"
+    },
+    {
+      "host": "aedabfb1ae334666bc4e4a508f2b4095",
+      "host_status": "succeeded",
+      "jobs": [
+        "989b30df21824f91b26f915fd3d7e7e5",
+        "97e39fd669b4442e8e8d7d798090d32f"
+      ],
+      "kind": "positive",
+      "manifest": "5bdb97f35b841509a467723accbbffa069f1bc04389a9c108995d02acbd6286d",
+      "previous": "eec7e7a8c85343c4b0e0224b662358a8",
+      "reader_csv": "f6f953d21cc6dbd4f1a0926568641fd8036707337664f920e5e11e51bb874457",
+      "samples": 6,
+      "status": "succeeded"
+    },
+    {
+      "host": "f38ff768755542a1b4f766704d7dfced",
+      "host_status": "succeeded",
+      "jobs": [
+        "673c59d8c042490db45e3e0bfa9c370f",
+        "f68a85a06a4740c0a6d74e0c258a074e"
+      ],
+      "kind": "positive",
+      "manifest": "a9fd68a3ae0621c1651fb457a56a602dcfa2bc51f2e09452a134b6f4bf0b9db0",
+      "previous": "c381555492294874baff27e368fbbc1d",
+      "reader_csv": "e182b164009dfb52a3590e2d676fc8ec4ba6be82a13b31bef2e9a171e5c41c76",
+      "samples": 6,
+      "status": "succeeded"
+    },
+    {
+      "host": "a006ee09543c419baf4f7edcc86090da",
+      "host_status": "succeeded",
+      "jobs": [
+        "cf281a67e46345f2ac317fc2222ebd69",
+        "b3307701383146ebb46cc45e2a681797"
+      ],
+      "kind": "positive",
+      "manifest": "c3acc3b8650484f88979f8ad91088f50df14de36aa7e0954732b3ed21b525e65",
+      "previous": "fb8f375a409a46fb821358599547c13e",
+      "reader_csv": "baa024b222f827d1bbfb8bb46a1c270a97c7edf33c750a6b668b387f2e962fb8",
+      "samples": 6,
+      "status": "succeeded"
+    },
+    {
+      "host": "0a8222798e5b43b8a2b67421efabd6ff",
+      "host_status": "succeeded",
+      "jobs": [
+        "effbe848dbf84ef48adf0aee4c6c94b8",
+        "da8f5cc119cd43c5a9558cf741b3de03"
+      ],
+      "kind": "positive",
+      "manifest": "b4f6b71c4c1b6db6fdb082953e67c4eef82d7f664ca15a8a05f37b2a610db1ba",
+      "previous": "0e9894e4628347108941a026f8eecd41",
+      "reader_csv": "e516c7101c0645bbf474cbb533da6e9a05eec7fc792462fdd9acc11e558cd880",
+      "samples": 6,
+      "status": "succeeded"
+    },
+    {
+      "host": "79a0de1a6c5d4f26948b2da509676f9b",
+      "host_status": "succeeded",
+      "jobs": [
+        "59e08379e29b416889d73ec5798b3243",
+        "f6bb1a52c90e4059bdfd125d59c85070"
+      ],
+      "kind": "positive",
+      "manifest": "2253f2bfe10a3ec9250f6bbf88af9446fca8e47c8ad2c26a17235ce49aa872de",
+      "previous": "45a6b8e2cba840cfb3eb81ebae06a8ed",
+      "reader_csv": "b4e1d5fadc43828731263e859cd1b3696fa8412290fb5aa715f04940f03ce8ba",
+      "samples": 6,
+      "status": "succeeded"
+    },
+    {
+      "error": "SPCFORC native response has a different database/component/node/state count",
+      "host": "e583d8efdecf43b8bf206183c17726e2",
+      "host_status": "succeeded",
+      "jobs": [
+        "83b1a6c693d4448cba26f31eabcb7b1a"
+      ],
+      "kind": "wrong_code",
+      "manifest": "99cc0d755c2ab9608ac17dd1d87cb4621eb53046755a82116df7da6dd4a5c591",
+      "previous": "551242679f464ea5ab474c2a8da1f820",
+      "reader_csv": "291585e8ad8a9ac369c5d8cad53d6d2fcc33c6e636b69dbc65f0f0fc367d1431",
+      "status": "failed"
+    },
+    {
+      "error": "Native force response belongs to another user ID",
+      "host": "9670f33ee8504a48b596b6b55949c38b",
+      "host_status": "succeeded",
+      "jobs": [
+        "0c0846630ad245dfb625a1908a33f377"
+      ],
+      "kind": "wrong_uid",
+      "manifest": "68996c23cb06bd650f6d3e1e368c2543f8c87ec178e62dcc77fda9920e9658d7",
+      "previous": "4ee04dcbd8824a68b37d0486ac340057",
+      "reader_csv": "5d72d2cf88bbc23dc27187f02bcf89a679bbde7f9db5ebb7163ae3cd8a11318a",
+      "status": "failed"
+    },
+    {
+      "host": "b77f5121bbc447348ada5ee4aa7e59f9",
+      "host_status": "failed",
+      "jobs": [],
+      "kind": "missing_moments",
+      "manifest": "01465a936b941233f1462f012c0f811cc9995d133fd3ebcf718f4fede964132a",
+      "previous": "abe767ebef034c32bb57538f4eb4e8a7",
+      "status": "failed"
+    },
+    {
+      "host": "97667e1a14ab4a989e56b0cd38695e5e",
+      "host_status": "succeeded",
+      "jobs": [
+        "447ea3fdd5834061a7570f7b72c0574b"
+      ],
+      "kind": "positive",
+      "manifest": "f123207350c3134d66a4dc862008cc47e24a2ebfc1300fb2ef266eb73e950c56",
+      "previous": "8e41f54554fa4113a4720a7b2389c292",
+      "reader_csv": "f36c8d3ba642bee379df2cae69e073aa0c9bb6a0b26dc6757d48a7f7c7d4db23",
+      "samples": 1000,
+      "status": "succeeded"
+    },
+    {
+      "host": "b1814b493d2546af9aa3a318415f3ae6",
+      "host_status": "succeeded",
+      "jobs": [
+        "94248ff366eb4d4d8b4985c77d7f3e6e"
+      ],
+      "kind": "positive",
+      "manifest": "20e1ffa03e87cba5b46d600be72c5732166a4fab55c8e20e91079ebdf9b8c2e4",
+      "previous": "61a847291dd24493ad8ddd19426ac4c1",
+      "reader_csv": "b024314955c311cf4dd2271251f166d805f6bb50754d755fae9a61e7b4a4b37f",
+      "samples": 1000,
+      "status": "succeeded"
+    },
+    {
+      "host": "c2f6f6d6077a4514a7b88a71bbfb7262",
+      "host_status": "succeeded",
+      "jobs": [
+        "6d489698912f4f3d8a09200706090e3a"
+      ],
+      "kind": "positive",
+      "manifest": "c15490f6b2831b6bb83fecd14db8195d0a4421189436469418c18c85dd54c2ac",
+      "previous": "6cab393ed4a24908af11ce699e9957e4",
+      "reader_csv": "5afc138ccd296ceddc12152866b687657987c809bd7c6fa172d210a872014366",
+      "samples": 2,
+      "status": "succeeded"
+    },
+    {
+      "host": "e7813e8815e14752b5b305b6effb665f",
+      "host_status": "failed",
+      "jobs": [],
+      "kind": "missing_moments",
+      "manifest": "bb94a1989eaac9271a2b006139e7b2ccc0f6d6b7cb779941b8efd9d147c8fde2",
+      "previous": "d5110df19f7f41c2baf6719f578d7061",
+      "status": "failed"
+    },
+    {
+      "host": "9522232af5e7453cbea4c1e1f79a9610",
+      "host_status": "succeeded",
+      "jobs": [
+        "44a03f1263b7463387d333342a98269d"
+      ],
+      "kind": "positive",
+      "manifest": "b8ababb6f59c7d7c7ab4200ece179a16f1fef4d0c1a3d5e4cc07ed5b7af5a0d5",
+      "previous": "401c1ab6d92c497abe70870d530af84e",
+      "reader_csv": "f36c8d3ba642bee379df2cae69e073aa0c9bb6a0b26dc6757d48a7f7c7d4db23",
+      "samples": 1000,
+      "status": "succeeded"
+    },
+    {
+      "host": "2342cb0712964f89adc3cb2574b22aee",
+      "host_status": "succeeded",
+      "jobs": [
+        "18a718bd5c1d418684b0298b02aaa5a7"
+      ],
+      "kind": "positive",
+      "manifest": "d188a073e11dff872e17a1ab50b8eedb79853a1d31296e12ee40826db6ed83a4",
+      "previous": "e323088cf92046dd9e0a5ded0928944f",
+      "reader_csv": "b024314955c311cf4dd2271251f166d805f6bb50754d755fae9a61e7b4a4b37f",
+      "samples": 1000,
+      "status": "succeeded"
+    },
+    {
+      "host": "13ee50d66f3241abb7e4c3108841bdfd",
+      "host_status": "succeeded",
+      "jobs": [
+        "e2608f609003492f902d1815e3459f9f"
+      ],
+      "kind": "positive",
+      "manifest": "e7cb769b5b57ae37bf0f8073a7606b95071df4d2a3fb6d0106db7eb14cd6370c",
+      "previous": "158ac9e07963452cbebe25b200dfcc6d",
+      "reader_csv": "5afc138ccd296ceddc12152866b687657987c809bd7c6fa172d210a872014366",
+      "samples": 2,
+      "status": "succeeded"
+    },
+    {
+      "host": "07ceb877f36e4cb49c7778900e375b05",
+      "host_status": "failed",
+      "jobs": [],
+      "kind": "missing_moments",
+      "manifest": "9719949b1f3d47026f381aa111e0e2045069a37fe1e5d2c5bf609e2ba9a75bf1",
+      "previous": "908d807d8d7e4248a825e379d1ae8867",
+      "status": "failed"
+    }
+  ]
+}

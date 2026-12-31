@@ -1,0 +1,1250 @@
+{
+  "capture": {
+    "head": "423dd785cc3643cf26fc22b4924ae9aa4aea6927",
+    "tree": "1d4c0763199fe29c604d801498795a113d991e25",
+    "snapshot": "1f5482d3c1b27231c126bbfc6c8f5de538436f3c88852ddb013c4adfc7e2448c",
+    "count": 1208
+  },
+  "source_lf": {
+    "src/ls_prepost_mcp/model_target_tools.py": "45095caba4cb92d87fdf13fc5a8f453848c01965bea83e86963e7bbd6e28ea59",
+    "src/ls_prepost_mcp/automation/include_audit.py": "85607af30a5d488a64aefd8326099da4d8426d1d21afb8ebbb19e7b3c3890c08",
+    "src/ls_prepost_mcp/automation/model_audit.py": "13ea835cbf75f856c2caffdc7c024d0411f016e2beb047f45a80f1ef0b51d6e2",
+    "src/ls_prepost_mcp/automation/native_keyword_audit.py": "ef2696ea3507d38b0434a597c258b31f97d0dcc8301cc47d9b081b27ecd88323",
+    "tests/test_include_model_audit.py": "df17661e0c6ec35f85b83450c5b9d4e8cc53600b961737e47af33a9afa6ec97c",
+    "tests/test_assembly_audit_native.py": "35fde89971f05cf9aa09eb5f4d53f73dd02f8002022448ca6df1dd102dd8e099",
+    "examples/workflows/engineering_request.py": "502a6f946f8a7c006ce614fd165a68eebc209180378fd9b7e0f1213b927833d2"
+  },
+  "builds": {
+    "413": {
+      "file_version": "4.13.0.1",
+      "executable": "ce76fdf75a2f14c0a3e94964809ddd178934d04381f7f31e1e1eb05592bd5414",
+      "binding": "af08b681ddea6359b131fe7c35456c9a460f1de9ca4efb8d3f2da86337201146",
+      "report": "d78153d8881767b2596a7941b29c5e92cd81ded723e5e68660364b02e1dff37b",
+      "rows": [
+        {
+          "profile": "full",
+          "label": "clean",
+          "job": "f1f0e9c9ff764da18884c2cd405c1aa3",
+          "manifest": "9e33ddcfd86f0e735abcfeecb64ec56904328ace6971e1a3b58f5550afafd62b",
+          "result": "b9c80a5b460aa5d57e64023667f56be91a8d91230dc3783eca087064dca9dd90",
+          "snapshot": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+          "issues": 0,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "743f85dcc0636ae3307e40d37df5503758d64d83fd0502bef3c9f5c618a5c42d"
+          },
+          "started": "2026-12-27T17:43:55.750423+00:00",
+          "finished": "2026-12-27T17:43:57.599538+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "ecac979ff416f88321e3ef4e40581766f3d0399fff620b958ecc68aea9e29431",
+          "totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "issues_by_id": [],
+          "read_only": true,
+          "ok": true,
+          "nodes": 85,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        },
+        {
+          "profile": "full",
+          "label": "defects",
+          "job": "03c489098d404abeb54d2e6e38395761",
+          "manifest": "8eecfcfa97a52db2dd60076fb5bed19183f4bffb5a9013f8fc9e828e701e5301",
+          "result": "f36e9493c6835ade3f9b239565bc9f2148b11f298f3d0d8548ce05d10789a441",
+          "snapshot": "a6a443ab362e4d706810978e9b263e0db5b666a672a89fa9b2b4bb3ca0d779be",
+          "issues": 6,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "83b66e51d0f1fe0095eee3bf2de61d0088ce6fa074684b40b53887643f4d5ff3"
+          },
+          "started": "2026-12-27T17:44:05.499318+00:00",
+          "finished": "2026-12-27T17:44:07.335778+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "2fa9a70224cd3d9451e47296b7b62f0dc339bc93036796fa038612df946a022d",
+          "totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 2,
+            "undefine": 0
+          },
+          "issues_by_id": [
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "MAT_ELASTIC",
+              "entity_id": 901,
+              "text": "MAT_ELASTIC(ID: 901) is unreferenced"
+            },
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "NODE_NODE",
+              "entity_id": 701,
+              "text": "NODE_NODE(ID: 701) is unreferenced"
+            },
+            {
+              "source": "check_model",
+              "kind": "unused_definition",
+              "entity": "material",
+              "entity_id": 901
+            },
+            {
+              "source": "exact_coordinates",
+              "kind": "coincident_nodes",
+              "entity": "node",
+              "entity_id": 301,
+              "other_id": 701,
+              "distance": 0.0
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "tetrahedra",
+              "entity_id": 601,
+              "metric": "volume",
+              "threshold": 0.5
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "shells",
+              "entity_id": 501,
+              "metric": "area",
+              "threshold": 1.5
+            }
+          ],
+          "read_only": true,
+          "ok": false,
+          "nodes": 86,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        },
+        {
+          "profile": "compact",
+          "label": "clean",
+          "job": "f37e0cf70c8e49979a34c15f816e4842",
+          "manifest": "b3228ef1e4e350a6b483bbe7c1135bb7e2ada8edf93cec96f26bae033815adeb",
+          "result": "ffe0cb5e3304734a62c8617105f0caed987888ba5b4b54af383ac747cfd7196a",
+          "snapshot": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+          "issues": 0,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "743f85dcc0636ae3307e40d37df5503758d64d83fd0502bef3c9f5c618a5c42d"
+          },
+          "started": "2026-12-27T17:44:15.700720+00:00",
+          "finished": "2026-12-27T17:44:17.952557+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "ecac979ff416f88321e3ef4e40581766f3d0399fff620b958ecc68aea9e29431",
+          "totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "issues_by_id": [],
+          "read_only": true,
+          "ok": true,
+          "nodes": 85,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        },
+        {
+          "profile": "compact",
+          "label": "defects",
+          "job": "ab5ebdf4ed72431aa4d5d26e45853fc1",
+          "manifest": "5740129b7c61158c7e309464d4a218d93c4007ed50434274685d6c8d402f034d",
+          "result": "0038330d2bf51cf02e4c5ed8245e0bc3af45bf4b48da24283184ee22c1d5c1a9",
+          "snapshot": "a6a443ab362e4d706810978e9b263e0db5b666a672a89fa9b2b4bb3ca0d779be",
+          "issues": 6,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "83b66e51d0f1fe0095eee3bf2de61d0088ce6fa074684b40b53887643f4d5ff3"
+          },
+          "started": "2026-12-27T17:44:25.970141+00:00",
+          "finished": "2026-12-27T17:44:27.749672+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "2fa9a70224cd3d9451e47296b7b62f0dc339bc93036796fa038612df946a022d",
+          "totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 2,
+            "undefine": 0
+          },
+          "issues_by_id": [
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "MAT_ELASTIC",
+              "entity_id": 901,
+              "text": "MAT_ELASTIC(ID: 901) is unreferenced"
+            },
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "NODE_NODE",
+              "entity_id": 701,
+              "text": "NODE_NODE(ID: 701) is unreferenced"
+            },
+            {
+              "source": "check_model",
+              "kind": "unused_definition",
+              "entity": "material",
+              "entity_id": 901
+            },
+            {
+              "source": "exact_coordinates",
+              "kind": "coincident_nodes",
+              "entity": "node",
+              "entity_id": 301,
+              "other_id": 701,
+              "distance": 0.0
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "tetrahedra",
+              "entity_id": 601,
+              "metric": "volume",
+              "threshold": 0.5
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "shells",
+              "entity_id": 501,
+              "metric": "area",
+              "threshold": 1.5
+            }
+          ],
+          "read_only": true,
+          "ok": false,
+          "nodes": 86,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        }
+      ]
+    },
+    "414": {
+      "file_version": "4.14.0.1",
+      "executable": "7d3e6c93b531e439df1514922acadfc4d410831f83faa2c5a4bef1aecc427cd2",
+      "binding": "60d25b0786145f3cc0cc2685a6f097855c1cb3671fec28d4e3e141eb64af7bb6",
+      "report": "d05f9769143012b8da7d784047fd62166ff77d3fc18a5887d3564423c0f70793",
+      "rows": [
+        {
+          "profile": "full",
+          "label": "clean",
+          "job": "792fd045b1a14041b1be7a33c6e7f493",
+          "manifest": "96d03a8edb037410280ca7ea34ea7fcab9555ddb3a3f1fbb595337f58b479768",
+          "result": "c880dfb064c4b997f641235d612a172193a3f6c381435694e3c6c8b77b02baa4",
+          "snapshot": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+          "issues": 0,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "743f85dcc0636ae3307e40d37df5503758d64d83fd0502bef3c9f5c618a5c42d"
+          },
+          "started": "2026-12-27T18:33:57.953087+00:00",
+          "finished": "2026-12-27T18:34:01.241672+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "ca1952f16da0aa51fc7d54ddb0a6e6f8ec9d3ef609499cfde636cfe4103eb334",
+          "totals": {
+            "error": 0,
+            "warning": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "issues_by_id": [],
+          "read_only": true,
+          "ok": true,
+          "nodes": 85,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        },
+        {
+          "profile": "full",
+          "label": "defects",
+          "job": "a6b003290363441e8d16dd6a4c878f73",
+          "manifest": "c8dfb88f14f73912ce86f072c7921d97b1177b9ae98ffdf0fa8ac254cfd014f7",
+          "result": "e8de0b2ab1ededbd622c09dd1fab4dbbe1fd1c1192db99f2c13665c107725b49",
+          "snapshot": "a6a443ab362e4d706810978e9b263e0db5b666a672a89fa9b2b4bb3ca0d779be",
+          "issues": 6,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "83b66e51d0f1fe0095eee3bf2de61d0088ce6fa074684b40b53887643f4d5ff3"
+          },
+          "started": "2026-12-27T18:34:13.900294+00:00",
+          "finished": "2026-12-27T18:34:17.451199+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "1c060f4e6e22648dd2a4384662a1d79db9c1cc30e84e719f34b25027845eb237",
+          "totals": {
+            "error": 0,
+            "warning": 0,
+            "unref": 2,
+            "undefine": 0
+          },
+          "issues_by_id": [
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "MAT_ELASTIC",
+              "entity_id": 901,
+              "text": "MAT_ELASTIC(ID: 901) is unreferenced"
+            },
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "NODE_NODE",
+              "entity_id": 701,
+              "text": "NODE_NODE(ID: 701) is unreferenced"
+            },
+            {
+              "source": "check_model",
+              "kind": "unused_definition",
+              "entity": "material",
+              "entity_id": 901
+            },
+            {
+              "source": "exact_coordinates",
+              "kind": "coincident_nodes",
+              "entity": "node",
+              "entity_id": 301,
+              "other_id": 701,
+              "distance": 0.0
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "tetrahedra",
+              "entity_id": 601,
+              "metric": "volume",
+              "threshold": 0.5
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "shells",
+              "entity_id": 501,
+              "metric": "area",
+              "threshold": 1.5
+            }
+          ],
+          "read_only": true,
+          "ok": false,
+          "nodes": 86,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        },
+        {
+          "profile": "compact",
+          "label": "clean",
+          "job": "d5cb36a457c949869f862146afb2d74c",
+          "manifest": "f1e5ace1709eae91662c7b162222fbb5d9bb310bcadd293a8c378a6b046dd149",
+          "result": "629cf7d3ce9cc36ee4a00123e6c27397b0bf41ff16059a9b0b923dda1f04faea",
+          "snapshot": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+          "issues": 0,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "743f85dcc0636ae3307e40d37df5503758d64d83fd0502bef3c9f5c618a5c42d"
+          },
+          "started": "2026-12-27T18:34:27.682579+00:00",
+          "finished": "2026-12-27T18:34:31.262542+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "ca1952f16da0aa51fc7d54ddb0a6e6f8ec9d3ef609499cfde636cfe4103eb334",
+          "totals": {
+            "error": 0,
+            "warning": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "issues_by_id": [],
+          "read_only": true,
+          "ok": true,
+          "nodes": 85,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        },
+        {
+          "profile": "compact",
+          "label": "defects",
+          "job": "58f7b0f23a464371b54037e820239216",
+          "manifest": "415aeb9fcbc086657fd6a5c1db0c09a3dec7fc6fbd21a6e36b2f4bde7bcd3449",
+          "result": "2ca619a39964156adafa313822a9bf2b5670cec3a148d7f276329accd1910074",
+          "snapshot": "a6a443ab362e4d706810978e9b263e0db5b666a672a89fa9b2b4bb3ca0d779be",
+          "issues": 6,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "83b66e51d0f1fe0095eee3bf2de61d0088ce6fa074684b40b53887643f4d5ff3"
+          },
+          "started": "2026-12-27T18:34:39.901323+00:00",
+          "finished": "2026-12-27T18:34:43.697109+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "1c060f4e6e22648dd2a4384662a1d79db9c1cc30e84e719f34b25027845eb237",
+          "totals": {
+            "error": 0,
+            "warning": 0,
+            "unref": 2,
+            "undefine": 0
+          },
+          "issues_by_id": [
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "MAT_ELASTIC",
+              "entity_id": 901,
+              "text": "MAT_ELASTIC(ID: 901) is unreferenced"
+            },
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "NODE_NODE",
+              "entity_id": 701,
+              "text": "NODE_NODE(ID: 701) is unreferenced"
+            },
+            {
+              "source": "check_model",
+              "kind": "unused_definition",
+              "entity": "material",
+              "entity_id": 901
+            },
+            {
+              "source": "exact_coordinates",
+              "kind": "coincident_nodes",
+              "entity": "node",
+              "entity_id": 301,
+              "other_id": 701,
+              "distance": 0.0
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "tetrahedra",
+              "entity_id": 601,
+              "metric": "volume",
+              "threshold": 0.5
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "shells",
+              "entity_id": 501,
+              "metric": "area",
+              "threshold": 1.5
+            }
+          ],
+          "read_only": true,
+          "ok": false,
+          "nodes": 86,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        }
+      ]
+    },
+    "410": {
+      "file_version": "4.10.0.1",
+      "executable": "063e9ea35ae44b04ff08a03f5935fd84e9a18e030fb1145909df9a0c42891c24",
+      "binding": "54346a52d0feafd3f4208e9b6d0ad1239b895abf54c6f101dbccda99b965dc1f",
+      "report": "8f4ef00c0885c28af8194aaf7a5d39a82b6f84ab6f0aa748eee67916ea9e28ef",
+      "rows": [
+        {
+          "profile": "full",
+          "label": "clean",
+          "job": "265f95527f204df2a40596ed82c31894",
+          "manifest": "6fee0333e6ce135663c79511947d7088b5e55306b7867e9b35f7237de13e3c4e",
+          "result": "832161fc4b33114abc4d5b135df6300776a0013e266f8cdfcd3a7a3983f8849a",
+          "snapshot": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+          "issues": 0,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "743f85dcc0636ae3307e40d37df5503758d64d83fd0502bef3c9f5c618a5c42d"
+          },
+          "started": "2026-12-27T18:35:02.858612+00:00",
+          "finished": "2026-12-27T18:35:05.825197+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "ecac979ff416f88321e3ef4e40581766f3d0399fff620b958ecc68aea9e29431",
+          "totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "issues_by_id": [],
+          "read_only": true,
+          "ok": true,
+          "nodes": 85,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        },
+        {
+          "profile": "full",
+          "label": "defects",
+          "job": "c5e13070cf40492080a1dcb252832ee7",
+          "manifest": "1e62a18362797e9d743194a7215c7cca3f7c6f103e39edcc7bc79f735ce83d56",
+          "result": "7949650c932b655709b60030d7d69f23c00c31d021f0d81d533eef902a2bd5c7",
+          "snapshot": "a6a443ab362e4d706810978e9b263e0db5b666a672a89fa9b2b4bb3ca0d779be",
+          "issues": 6,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "83b66e51d0f1fe0095eee3bf2de61d0088ce6fa074684b40b53887643f4d5ff3"
+          },
+          "started": "2026-12-27T18:35:16.810154+00:00",
+          "finished": "2026-12-27T18:35:20.044846+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "2fa9a70224cd3d9451e47296b7b62f0dc339bc93036796fa038612df946a022d",
+          "totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 2,
+            "undefine": 0
+          },
+          "issues_by_id": [
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "MAT_ELASTIC",
+              "entity_id": 901,
+              "text": "MAT_ELASTIC(ID: 901) is unreferenced"
+            },
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "NODE_NODE",
+              "entity_id": 701,
+              "text": "NODE_NODE(ID: 701) is unreferenced"
+            },
+            {
+              "source": "check_model",
+              "kind": "unused_definition",
+              "entity": "material",
+              "entity_id": 901
+            },
+            {
+              "source": "exact_coordinates",
+              "kind": "coincident_nodes",
+              "entity": "node",
+              "entity_id": 301,
+              "other_id": 701,
+              "distance": 0.0
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "tetrahedra",
+              "entity_id": 601,
+              "metric": "volume",
+              "threshold": 0.5
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "shells",
+              "entity_id": 501,
+              "metric": "area",
+              "threshold": 1.5
+            }
+          ],
+          "read_only": true,
+          "ok": false,
+          "nodes": 86,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        },
+        {
+          "profile": "compact",
+          "label": "clean",
+          "job": "a34f17b0952f418498ef2959bc656516",
+          "manifest": "7e04eb0fa699c4b66a6ee7eda66d206a260b719aa7dd310237de078fde1fff2c",
+          "result": "1bb78c9b976d21837687b3f633bcd5e4bbcf9dd2bbef612e2e2ac98c8652cf62",
+          "snapshot": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+          "issues": 0,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "743f85dcc0636ae3307e40d37df5503758d64d83fd0502bef3c9f5c618a5c42d"
+          },
+          "started": "2026-12-27T18:35:30.290875+00:00",
+          "finished": "2026-12-27T18:35:33.084939+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "ecac979ff416f88321e3ef4e40581766f3d0399fff620b958ecc68aea9e29431",
+          "totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "issues_by_id": [],
+          "read_only": true,
+          "ok": true,
+          "nodes": 85,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        },
+        {
+          "profile": "compact",
+          "label": "defects",
+          "job": "61141b7ba4844eb78fe5f74f3f252c56",
+          "manifest": "d522cde42f1b3e58f9d48fad0749e8fd3ce24411cafba7acdc53c5c746a26d9d",
+          "result": "e288c55c42a91485d7fcd883c9150d872def906b76f4e190a0eacee0cdac363e",
+          "snapshot": "a6a443ab362e4d706810978e9b263e0db5b666a672a89fa9b2b4bb3ca0d779be",
+          "issues": 6,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "83b66e51d0f1fe0095eee3bf2de61d0088ce6fa074684b40b53887643f4d5ff3"
+          },
+          "started": "2026-12-27T18:35:42.691083+00:00",
+          "finished": "2026-12-27T18:35:46.042242+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "2fa9a70224cd3d9451e47296b7b62f0dc339bc93036796fa038612df946a022d",
+          "totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 2,
+            "undefine": 0
+          },
+          "issues_by_id": [
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "MAT_ELASTIC",
+              "entity_id": 901,
+              "text": "MAT_ELASTIC(ID: 901) is unreferenced"
+            },
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "NODE_NODE",
+              "entity_id": 701,
+              "text": "NODE_NODE(ID: 701) is unreferenced"
+            },
+            {
+              "source": "check_model",
+              "kind": "unused_definition",
+              "entity": "material",
+              "entity_id": 901
+            },
+            {
+              "source": "exact_coordinates",
+              "kind": "coincident_nodes",
+              "entity": "node",
+              "entity_id": 301,
+              "other_id": 701,
+              "distance": 0.0
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "tetrahedra",
+              "entity_id": 601,
+              "metric": "volume",
+              "threshold": 0.5
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "shells",
+              "entity_id": 501,
+              "metric": "area",
+              "threshold": 1.5
+            }
+          ],
+          "read_only": true,
+          "ok": false,
+          "nodes": 86,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        }
+      ]
+    },
+    "411": {
+      "file_version": "4.11.0.1",
+      "executable": "5d9876e5cfe48d3f8e4748e5434a9ffdcd40a400e989811f84fb109aeffc97a8",
+      "binding": "1caa06a3c3bf0ce6eba0ff9b9b50a5060add597118e3a31fcafb7432ad448a6d",
+      "report": "7978394cb2e3203c3d7a73e9f4b5fa3e1e93b6a2df41223920940c8ba176cd19",
+      "rows": [
+        {
+          "profile": "full",
+          "label": "clean",
+          "job": "d9c6e95989d645e4895e8b791cce7d67",
+          "manifest": "3c3091ffc2e676a04b57b62ef19ea5f289bf003d7b751046d7b74249d5493059",
+          "result": "744f0d008b008b84b824ec4d796b11546037a6f9b550e65d973c9458bcd08a04",
+          "snapshot": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+          "issues": 0,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "743f85dcc0636ae3307e40d37df5503758d64d83fd0502bef3c9f5c618a5c42d"
+          },
+          "started": "2026-12-27T18:36:03.766977+00:00",
+          "finished": "2026-12-27T18:36:06.057353+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "ecac979ff416f88321e3ef4e40581766f3d0399fff620b958ecc68aea9e29431",
+          "totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "issues_by_id": [],
+          "read_only": true,
+          "ok": true,
+          "nodes": 85,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        },
+        {
+          "profile": "full",
+          "label": "defects",
+          "job": "b2ae38308ac7477eb0bdecc2554c551b",
+          "manifest": "3aa1617fe54b55db56a07f72a855f9ca7c07ed85fb967076f366f2d36a58e1f8",
+          "result": "0c1ce2c65db2d38ddf9eb641b3380eeab3bb1d079f5b2b71bee832f64571ca1e",
+          "snapshot": "a6a443ab362e4d706810978e9b263e0db5b666a672a89fa9b2b4bb3ca0d779be",
+          "issues": 6,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "83b66e51d0f1fe0095eee3bf2de61d0088ce6fa074684b40b53887643f4d5ff3"
+          },
+          "started": "2026-12-27T18:36:15.503791+00:00",
+          "finished": "2026-12-27T18:36:18.039279+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "2fa9a70224cd3d9451e47296b7b62f0dc339bc93036796fa038612df946a022d",
+          "totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 2,
+            "undefine": 0
+          },
+          "issues_by_id": [
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "MAT_ELASTIC",
+              "entity_id": 901,
+              "text": "MAT_ELASTIC(ID: 901) is unreferenced"
+            },
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "NODE_NODE",
+              "entity_id": 701,
+              "text": "NODE_NODE(ID: 701) is unreferenced"
+            },
+            {
+              "source": "check_model",
+              "kind": "unused_definition",
+              "entity": "material",
+              "entity_id": 901
+            },
+            {
+              "source": "exact_coordinates",
+              "kind": "coincident_nodes",
+              "entity": "node",
+              "entity_id": 301,
+              "other_id": 701,
+              "distance": 0.0
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "tetrahedra",
+              "entity_id": 601,
+              "metric": "volume",
+              "threshold": 0.5
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "shells",
+              "entity_id": 501,
+              "metric": "area",
+              "threshold": 1.5
+            }
+          ],
+          "read_only": true,
+          "ok": false,
+          "nodes": 86,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        },
+        {
+          "profile": "compact",
+          "label": "clean",
+          "job": "399f760ea46f426a948cdaeeb54226b6",
+          "manifest": "ae7c7daaa91bc75fce66d308daeeae5aaca02e97c1c708a76781875c4746638c",
+          "result": "0d6da7dae64718f710990fbacfeae7d50d9c1686a9c6559e3aa9884d6c982f08",
+          "snapshot": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+          "issues": 0,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "743f85dcc0636ae3307e40d37df5503758d64d83fd0502bef3c9f5c618a5c42d"
+          },
+          "started": "2026-12-27T18:36:28.318666+00:00",
+          "finished": "2026-12-27T18:36:31.072859+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "ecac979ff416f88321e3ef4e40581766f3d0399fff620b958ecc68aea9e29431",
+          "totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "issues_by_id": [],
+          "read_only": true,
+          "ok": true,
+          "nodes": 85,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        },
+        {
+          "profile": "compact",
+          "label": "defects",
+          "job": "1fa7d8a61df1419a998121e4ae9ea92e",
+          "manifest": "e2353501547e753ba6c48b72c7834b4662f7a9ee8b74ef22dad806ddc6049697",
+          "result": "c8ed9aec014a71e66d897d2838fdb338166278faa7b40d417cbc1ede5a8508bb",
+          "snapshot": "a6a443ab362e4d706810978e9b263e0db5b666a672a89fa9b2b4bb3ca0d779be",
+          "issues": 6,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "83b66e51d0f1fe0095eee3bf2de61d0088ce6fa074684b40b53887643f4d5ff3"
+          },
+          "started": "2026-12-27T18:36:41.379145+00:00",
+          "finished": "2026-12-27T18:36:43.990906+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "2fa9a70224cd3d9451e47296b7b62f0dc339bc93036796fa038612df946a022d",
+          "totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 2,
+            "undefine": 0
+          },
+          "issues_by_id": [
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "MAT_ELASTIC",
+              "entity_id": 901,
+              "text": "MAT_ELASTIC(ID: 901) is unreferenced"
+            },
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "NODE_NODE",
+              "entity_id": 701,
+              "text": "NODE_NODE(ID: 701) is unreferenced"
+            },
+            {
+              "source": "check_model",
+              "kind": "unused_definition",
+              "entity": "material",
+              "entity_id": 901
+            },
+            {
+              "source": "exact_coordinates",
+              "kind": "coincident_nodes",
+              "entity": "node",
+              "entity_id": 301,
+              "other_id": 701,
+              "distance": 0.0
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "tetrahedra",
+              "entity_id": 601,
+              "metric": "volume",
+              "threshold": 0.5
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "shells",
+              "entity_id": 501,
+              "metric": "area",
+              "threshold": 1.5
+            }
+          ],
+          "read_only": true,
+          "ok": false,
+          "nodes": 86,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        }
+      ]
+    },
+    "412": {
+      "file_version": "4.12.0.1",
+      "executable": "9d10565d879502d312b98ab866001151ca2e918ce8d07a79cc9d3ea334fc19f6",
+      "binding": "50e0aa82d52269ecb9d5e26a920f25f85ace3f5a8885a0770539a3974bdcc4fc",
+      "report": "f28e63bc6c41ca572a1638e8fb30b8b57556a67dfee306d2a5dac0cda330bef1",
+      "rows": [
+        {
+          "profile": "full",
+          "label": "clean",
+          "job": "755b120cc70943e09611ce4e27d52e3a",
+          "manifest": "be7cb35aaafb272a7cad926c0ad47c6da5b42c9850ba4c91ff42b714d7d31ba3",
+          "result": "1dc6eaf01e77b9c2236636e7b9e1e59085427de163634fec3e76c8c7d1284b65",
+          "snapshot": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+          "issues": 0,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "743f85dcc0636ae3307e40d37df5503758d64d83fd0502bef3c9f5c618a5c42d"
+          },
+          "started": "2026-12-27T18:37:01.641765+00:00",
+          "finished": "2026-12-27T18:37:08.343374+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "ecac979ff416f88321e3ef4e40581766f3d0399fff620b958ecc68aea9e29431",
+          "totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "issues_by_id": [],
+          "read_only": true,
+          "ok": true,
+          "nodes": 85,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        },
+        {
+          "profile": "full",
+          "label": "defects",
+          "job": "c5fa92fb06d548c39cc9b2cb63a43515",
+          "manifest": "fd8d447c1fbf0a80fead934650ae9f4df156fc79216198a8a2382f38c9f5998b",
+          "result": "260d4d9b9ba064ab7d71f0f56533fb7dca0f97bdf40c4c0cc5525fcd9316fcb6",
+          "snapshot": "a6a443ab362e4d706810978e9b263e0db5b666a672a89fa9b2b4bb3ca0d779be",
+          "issues": 6,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "83b66e51d0f1fe0095eee3bf2de61d0088ce6fa074684b40b53887643f4d5ff3"
+          },
+          "started": "2026-12-27T18:37:19.503297+00:00",
+          "finished": "2026-12-27T18:37:22.610326+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "2fa9a70224cd3d9451e47296b7b62f0dc339bc93036796fa038612df946a022d",
+          "totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 2,
+            "undefine": 0
+          },
+          "issues_by_id": [
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "MAT_ELASTIC",
+              "entity_id": 901,
+              "text": "MAT_ELASTIC(ID: 901) is unreferenced"
+            },
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "NODE_NODE",
+              "entity_id": 701,
+              "text": "NODE_NODE(ID: 701) is unreferenced"
+            },
+            {
+              "source": "check_model",
+              "kind": "unused_definition",
+              "entity": "material",
+              "entity_id": 901
+            },
+            {
+              "source": "exact_coordinates",
+              "kind": "coincident_nodes",
+              "entity": "node",
+              "entity_id": 301,
+              "other_id": 701,
+              "distance": 0.0
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "tetrahedra",
+              "entity_id": 601,
+              "metric": "volume",
+              "threshold": 0.5
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "shells",
+              "entity_id": 501,
+              "metric": "area",
+              "threshold": 1.5
+            }
+          ],
+          "read_only": true,
+          "ok": false,
+          "nodes": 86,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        },
+        {
+          "profile": "compact",
+          "label": "clean",
+          "job": "af753aab14814a77968e1efd60fcfae3",
+          "manifest": "7c77d5d5bf73fb6d7b0a53fabd57311bebe529e7095e18fb44ba147ee49d74c9",
+          "result": "a88480e5d9bc78c308950474e2c8319c6bd8e6e4ba164e94a05fe1bb254c0cda",
+          "snapshot": "21f5015bd589e76ac7cb696a421ba2a442aecfa72b0fbc9b18e0bbcef48930ba",
+          "issues": 0,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "743f85dcc0636ae3307e40d37df5503758d64d83fd0502bef3c9f5c618a5c42d"
+          },
+          "started": "2026-12-27T18:37:33.146189+00:00",
+          "finished": "2026-12-27T18:37:35.451952+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "ecac979ff416f88321e3ef4e40581766f3d0399fff620b958ecc68aea9e29431",
+          "totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 0,
+            "undefine": 0
+          },
+          "issues_by_id": [],
+          "read_only": true,
+          "ok": true,
+          "nodes": 85,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        },
+        {
+          "profile": "compact",
+          "label": "defects",
+          "job": "3501996c1a0e4a8c8664573f316b9039",
+          "manifest": "1b6d7606e5e51dc4412d746e0f2c7c3da7434915fe56775179356d221cc4c26a",
+          "result": "faf5c7f34fafbd041389c4cfbba32e6d59228e0b96a707491a572bfc42732ed3",
+          "snapshot": "a6a443ab362e4d706810978e9b263e0db5b666a672a89fa9b2b4bb3ca0d779be",
+          "issues": 6,
+          "files": {
+            "assembly.k": "6b2a74df3ac2fb15d8e7111f3c8fe9d57230858ca66c35d74878facb3820a94b",
+            "block.k": "d2e33d57ba80a338abd6753b165c9c954add503e36c8f2f653694e0d37d1f7a2",
+            "mesh.k": "83b66e51d0f1fe0095eee3bf2de61d0088ce6fa074684b40b53887643f4d5ff3"
+          },
+          "started": "2026-12-27T18:37:45.250066+00:00",
+          "finished": "2026-12-27T18:37:47.239989+00:00",
+          "returncode": 0,
+          "source_modified": false,
+          "findings": "2fa9a70224cd3d9451e47296b7b62f0dc339bc93036796fa038612df946a022d",
+          "totals": {
+            "warning": 0,
+            "error": 0,
+            "unref": 2,
+            "undefine": 0
+          },
+          "issues_by_id": [
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "MAT_ELASTIC",
+              "entity_id": 901,
+              "text": "MAT_ELASTIC(ID: 901) is unreferenced"
+            },
+            {
+              "source": "keyword_check",
+              "kind": "unref",
+              "entity": "NODE_NODE",
+              "entity_id": 701,
+              "text": "NODE_NODE(ID: 701) is unreferenced"
+            },
+            {
+              "source": "check_model",
+              "kind": "unused_definition",
+              "entity": "material",
+              "entity_id": 901
+            },
+            {
+              "source": "exact_coordinates",
+              "kind": "coincident_nodes",
+              "entity": "node",
+              "entity_id": 301,
+              "other_id": 701,
+              "distance": 0.0
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "tetrahedra",
+              "entity_id": 601,
+              "metric": "volume",
+              "threshold": 0.5
+            },
+            {
+              "source": "check_model",
+              "kind": "threshold_exceeded",
+              "entity": "shells",
+              "entity_id": 501,
+              "metric": "area",
+              "threshold": 1.5
+            }
+          ],
+          "read_only": true,
+          "ok": false,
+          "nodes": 86,
+          "shapes": [
+            1,
+            1,
+            24
+          ],
+          "shell_area": 1.0,
+          "tet_volume": 0.16666666666666666,
+          "hex_volume": 125.0
+        }
+      ]
+    }
+  },
+  "solver": false
+}

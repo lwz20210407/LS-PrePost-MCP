@@ -52,6 +52,8 @@ def test_alias_preferences_keep_original_config_and_use_ascii_paths(tmp_path, mo
         private = (job / "native-config/lsppconf").read_bytes()
         assert b"opaque = \xff\n" in private
         assert b"working_directory = .\n" in private
+        for key in ("filepath_openform", "filepath_saveto"):
+            assert (key + " = " + alias.as_posix()).encode() in private.splitlines()
         assert ("message_file = " + (alias / "lspost.msg").as_posix()).encode() in private
         assert meta["source_modified"] is False
     assert source.read_bytes() == original

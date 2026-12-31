@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "pin": {
+    "head": "6532411de3e17d30b90b076a23459323bff0e3fe",
+    "tree": "19a87413c51835f44cfe535880047ee735ebde49",
+    "snapshot": "1393d1750c35617d66e92f61ae9dafca262246d905a074e42438c7035c5f693f",
+    "count": 1433
+  },
+  "calls": [
+    {
+      "label": "record1",
+      "operation": "record_to_recipe",
+      "profile": "full",
+      "error": false,
+      "request": "d81b9154dc84d137b7014e555695f1f80f99d57d3f902098d04a3eeddca42de7",
+      "response": "d16ec4bef4a6bd2ce7daa45ea19766dedf68f0d7fc078992ab2946a8cd762613",
+      "job": "f0b931337a4b4429810f5a495057965c",
+      "status": "succeeded",
+      "counts": null
+    },
+    {
+      "label": "nodes1",
+      "operation": "run_sweep",
+      "profile": "full",
+      "error": false,
+      "request": "3973361f74c64cc809b591051068f42557f4118568b4c6fd0cde572c618467ae",
+      "response": "99a097f18a01f5a351cfb9703ca80773f40a00c4c8da1accfea0d6793c77cebf",
+      "job": "0b0abdc9980440f4a4c233b756889f43",
+      "status": "partial",
+      "counts": {
+        "succeeded": 13,
+        "pending": 37
+      }
+    },
+    {
+      "label": "velocity1",
+      "operation": "run_sweep",
+      "profile": "full",
+      "error": false,
+      "request": "5f2a94ce37217ffaee3bea79a9b3441622d128fcd4e10aedbe1ac58cfde6ecc6",
+      "response": "d0110a88de7705a0e38abc44ee5dd065ec48531d5bce06c5fcd2ec6e925589b5",
+      "job": "d2ea6c0cfc664c69a3aa3e6d7fda71a2",
+      "status": "partial",
+      "counts": {
+        "succeeded": 1,
+        "pending": 1
+      }
+    },
+    {
+      "label": "record2",
+      "operation": "record_to_recipe",
+      "profile": "compact",
+      "error": false,
+      "request": "29068ea0223c730b6d3416c57d67f9a0d3ef4d1956c54f5cff2342f8752b3a0e",
+      "response": "e43632b0523f269f1416cc24c0f830f6ab40be73e56155751822a72caa6bb10d",
+      "job": "6a122adbf61c4cdaaf2fd89f4e05d43c",
+      "status": "succeeded",
+      "counts": null
+    },
+    {
+      "label": "changedmodel",
+      "operation": "run_sweep",
+      "profile": "compact",
+      "error": true,
+      "request": "eb1518c74d672ff71cf9c3b42f5716eb7dd225843881407bcadfcb21860fb136",
+      "response": "62f67fd978ef8d1c9124b313f652e570f6226e15d44fcebb6728df890d570940",
+      "reason": "Sweep inputs or engine changed"
+    },
+    {
+      "label": "changedmain",
+      "operation": "run_sweep",
+      "profile": "compact",
+      "error": true,
+      "request": "6f1bc86f55d04cdbeb328d22b2094272d8a9752fdd42b1a2bcc1baa1feb23769",
+      "response": "62f67fd978ef8d1c9124b313f652e570f6226e15d44fcebb6728df890d570940",
+      "reason": "Sweep inputs or engine changed"
+    },
+    {
+      "label": "changedinclude",
+      "operation": "run_sweep",
+      "profile": "compact",
+      "error": true,
+      "request": "6f1bc86f55d04cdbeb328d22b2094272d8a9752fdd42b1a2bcc1baa1feb23769",
+      "response": "62f67fd978ef8d1c9124b313f652e570f6226e15d44fcebb6728df890d570940",
+      "reason": "Sweep inputs or engine changed"
+    },
+    {
+      "label": "nodes2",
+      "operation": "run_sweep",
+      "profile": "compact",
+      "error": false,
+      "request": "eb1518c74d672ff71cf9c3b42f5716eb7dd225843881407bcadfcb21860fb136",
+      "response": "a2a122c5ff429524646d9e5a7aad3a495e1c42af104b599c375ca36090b517c2",
+      "job": "0b0abdc9980440f4a4c233b756889f43",
+      "status": "partial",
+      "counts": {
+        "succeeded": 49,
+        "failed": 1
+      }
+    },
+    {
+      "label": "velocity2",
+      "operation": "run_sweep",
+      "profile": "compact",
+      "error": false,
+      "request": "6f1bc86f55d04cdbeb328d22b2094272d8a9752fdd42b1a2bcc1baa1feb23769",
+      "response": "8a11a059dd624c8bf871952c11a837a9389abda97a05667ce4e2996c90452329",
+      "job": "d2ea6c0cfc664c69a3aa3e6d7fda71a2",
+      "status": "succeeded",
+      "counts": {
+        "succeeded": 2
+      }
+    },
+    {
+      "label": "nodes3",
+      "operation": "run_sweep",
+      "profile": "full",
+      "error": false,
+      "request": "d91a08d70388aadfeaa84513df7becbfe0c4cdc0e38060397607bc141d857509",
+      "response": "a2a122c5ff429524646d9e5a7aad3a495e1c42af104b599c375ca36090b517c2",
+      "job": "0b0abdc9980440f4a4c233b756889f43",
+      "status": "partial",
+      "counts": {
+        "succeeded": 49,
+        "failed": 1
+      }
+    },
+    {
+      "label": "velocity3",
+      "operation": "run_sweep",
+      "profile": "full",
+      "error": false,
+      "request": "cc8c7befaf07a4bc42d15869a652d76d743646b2b1b11ce6d23e4254844dd6e4",
+      "response": "8a11a059dd624c8bf871952c11a837a9389abda97a05667ce4e2996c90452329",
+      "job": "d2ea6c0cfc664c69a3aa3e6d7fda71a2",
+      "status": "succeeded",
+      "counts": {
+        "succeeded": 2
+      }
+    }
+  ],
+  "results": {
+    "recording": {
+      "full": {
+        "template": "28bb3bbe4e5ee728c4410740a77e16968c4d30a14b069508ecaf2b4f16af7847",
+        "review": "103fd3bf031e296efeed026ceea220440d7b50b4459d2d4a9ff95879bf66bc22",
+        "source": "c85f164fc7c163bc738f50bbfbee3ae8c64d752a14d5bc5955ef2ecf8e26848a",
+        "variants": {
+          "161/164": "c85f164fc7c163bc738f50bbfbee3ae8c64d752a14d5bc5955ef2ecf8e26848a",
+          "161/324": "68e27e56d80d3b600af06f56391845dc5211b431127e43573e92382690731d4b",
+          "1/164": "acff0b7514bf46af36b05376cdec301178b8b32c57b6d69c2cbfaa0d72a69b33",
+          "1/324": "5333395eb5cf835890097e51fb17a97e70cf0acf738e053ce03f10e23691d34a"
+        },
+        "unverified": [
+          4
+        ]
+      },
+      "compact": {
+        "template": "28bb3bbe4e5ee728c4410740a77e16968c4d30a14b069508ecaf2b4f16af7847",
+        "review": "207a6b602c818b028eb3ca86276658d71ec454ef31645d0f7ccb6eebc4de49fc",
+        "source": "c85f164fc7c163bc738f50bbfbee3ae8c64d752a14d5bc5955ef2ecf8e26848a",
+        "variants": {
+          "161/164": "c85f164fc7c163bc738f50bbfbee3ae8c64d752a14d5bc5955ef2ecf8e26848a",
+          "161/324": "68e27e56d80d3b600af06f56391845dc5211b431127e43573e92382690731d4b",
+          "1/164": "acff0b7514bf46af36b05376cdec301178b8b32c57b6d69c2cbfaa0d72a69b33",
+          "1/324": "5333395eb5cf835890097e51fb17a97e70cf0acf738e053ce03f10e23691d34a"
+        },
+        "unverified": [
+          4
+        ]
+      }
+    },
+    "nodes": {
+      "sha_summary": "7f90de7549ac11644832a59e2e44d9983a6a897761389962edbc16011f763d24",
+      "sha_chart": "de605beedae45da47dae0260d475485712b0c5e1f677a6782b757e3b10bae836",
+      "points": 49,
+      "rows": 50,
+      "receipts": 50,
+      "plan": "8dd5b385ec22e29aa3bcd8092580d5ad1fcb32a210cdfdc6a107f1c28a436f14",
+      "inventory": "4bda0d1481e261d529dc6e42e508bfcf8b79d7c24e64ed34b4d057face6b9051"
+    },
+    "velocity": {
+      "sha_summary": "e6fe8ba4106e694fedcd11fdaa15bc64407ee7cf85d29aaaa43fed9bbac5103d",
+      "sha_chart": "aa7574ec9dd58d0488e09b2e3c548c73d4666eaea845372ccbe35da17cb1bb72",
+      "points": 2,
+      "rows": 2,
+      "receipts": 2,
+      "plan": "62238cf304553179dfb2bb02f57aa1d479b9f52baae07a7fc45259420b4f12fd",
+      "inventory": "f862a55eee1dc3895dfa8a1c6881dcf2ae4cc13a203949540a45774ef553c63f"
+    }
+  },
+  "script": "0af49363d01a0c1b55f3c904a8a1299f9634f2b34259b4f475d74aa7b93fda70",
+  "workers": 1,
+  "native": false,
+  "solver": false,
+  "formal_acceptance": false,
+  "scope": "A07 and A09 serial host replay",
+  "checks": {
+    "nodes": {
+      "prior_files": 26,
+      "complete_files": 104,
+      "case_files": "a51780d5247bfa28caec2d031a3aa7cb5f4c78ceda5b5ffc196512092d72919d",
+      "example14": "b2216ba6bb662afda6bf4e87db55015d0e548c224f599e7b7d1ca7b394c4105e",
+      "grid_cases": "93f68a9cb6d820c931de321dc11c0ca67bf0bf4b246df29ca28f915486caf437",
+      "prior_lf": "edfc43d318d83d818ea08a3752409e506fc2616e6dc026eb83c7dc623c3d9521"
+    },
+    "velocity": {
+      "prior_files": 4,
+      "complete_files": 14,
+      "main": "66ce5c41a940f3732e1f72a0b8c75006214da26a05dfdbc3878a95c168aee70d",
+      "include": "7dd0f2ebdc8882ceec57523ac1efd18322bef1463c698c1161cbd36713d2552d",
+      "edits": [
+        {
+          "job": "f7d06fcebb674830bcec95df896e3bda",
+          "edit": "d1684539bb150c695cdb2bb209123a8cae92e5e926f252b062d574176a9bb9f8",
+          "velocity": -100
+        },
+        {
+          "job": "b585b3ef6cb54777af779f2f1844353b",
+          "edit": "25862433992d3a788721ce8ff2cf71529be184178ea0d5c43b308158bd0f6551",
+          "velocity": -200
+        }
+      ]
+    }
+  },
+  "observed_lf": {
+    "src/ls_prepost_mcp/automation/recorded_recipes.py": "0cc9d895cce57ec7f4745d3789d2b2430951130d5d8afb1062cb31d8d07414c8",
+    "src/ls_prepost_mcp/automation/sweeps.py": "7906a383f1beb1134d26bf6c0eb36f44c5d55678de6e2beb5b9ccb813ef5aa49",
+    "tests/test_recorded_history_binding.py": "f12705fdadcd704efdd9da021279c14daafa9f8cbe3a12069d26122902becad7",
+    "tests/test_sweep_original_commit.py": "706045c2ab713afd766ca9a388d23a407f1c834595a1c9fb981bc8fd081c5576"
+  },
+  "private_files": 164,
+  "inventory": "6543ccf8e58f96837d5620240ed30746ab2239e493cb8effb417e8ade0d32e83",
+  "checker": "6edef95e139d70c8ecd4d525311b4b6ea211f9a1fddc99859cc72912bc0f9808",
+  "raw_summary": "c3fe28532b854a8bb4895039e73ea22f0e23d59bce71a352156e3971384be2ee"
+}

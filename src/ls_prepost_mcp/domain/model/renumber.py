@@ -15,12 +15,13 @@ After applying, the references are collected again and must not show new danglin
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from typing import TYPE_CHECKING
 
 import numpy as np
 
 from . import links, lists, references, set_rows
+from ._identity import exact_integer
 from .fields import FieldError, FieldSlot, format_value, is_free_format, read_text, write_text
 from .geometry import _where, elements, nodes
 from .layouts import RowMap, Unsupported
@@ -248,7 +249,15 @@ def _apply(deck: KeywordDeck, line_plans: list, member_plans: list, description:
 
 def renumber(deck: KeywordDeck, kind: str, mapping: dict[int, int]) -> dict:
     """Give IDs of ``kind`` (``node``, ``shell``, ``part``, ``material``, ...) new values everywhere."""
-    mapping = {int(a): int(b) for a, b in mapping.items() if int(a) != int(b)}
+    if not isinstance(mapping, Mapping):
+        raise FieldError("Give a mapping of old IDs to new IDs")
+    normalized = {}
+    for key, value in mapping.items():
+        old = exact_integer(key, f"Original {kind} ID")
+        if old in normalized:
+            raise FieldError(f"Duplicate original {kind} ID {old}")
+        normalized[old] = exact_integer(value, f"New {kind} ID")
+    mapping = {a: b for a, b in normalized.items() if a != b}
     if any(b <= 0 for b in mapping.values()) or len(set(mapping.values())) != len(mapping):
         raise FieldError("New IDs must be positive and distinct")
     before = deck.references(True)
@@ -272,6 +281,9 @@ def renumber(deck: KeywordDeck, kind: str, mapping: dict[int, int]) -> dict:
 
 def renumber_range(deck: KeywordDeck, kind: str, first: int, last: int, start: int) -> dict:
     """Renumber the defined IDs in ``[first, last]`` consecutively from ``start`` (order kept)."""
+    first = exact_integer(first, "First ID")
+    last = exact_integer(last, "Last ID")
+    start = exact_integer(start, "New start ID")
     defined = sorted(i for i in deck.references(kind in MESH_KINDS).defined.get(kind, set()) if first <= i <= last)
     return renumber(deck, kind, {old: start + n for n, old in enumerate(defined)})
 

@@ -1,0 +1,313 @@
+{
+  "source": "2a14d590cf132060ef9278d535a6fa5f024a17b4",
+  "fixtures": {
+    "538a0761870f678ca7866c43b780921e8d1875c5": {
+      "examples/native/box.cfile": "c388e1bfa9d7d328a4871bffe5e7eb1d437a0c56",
+      "tools/run_program_acceptance.py": "b632d9c1c806b1b85ca38e643ed542e671eeacc7",
+      "src/ls_prepost_mcp/programs.py": "3a5ce9ff0605b92479e6e27384e00a1481dcef88"
+    },
+    "699453fae22e7e731af8271c9cc06b83e1bdd216": {
+      "tools/run_program_bundle_acceptance.py": "d3eba442727e4c9a6e43c2bbfe996371be21a235",
+      "src/ls_prepost_mcp/programs.py": "a527370f90fae8f53500ff967abaaa34248e63d0",
+      "src/ls_prepost_mcp/program_bundle.py": "1a26510ec466a5852113cf80e67a1d214c30f912"
+    }
+  },
+  "native_executed": false,
+  "scope": "Real host recipe dispatch until a deliberate stop at the execution boundary. No native results or GUI session.",
+  "profiles": {
+    "full": {
+      "metadata": {
+        "create_native_macro": {
+          "operation_id": "automation.create_native_macro",
+          "migration_target": "recipe",
+          "legacy_until": "v0.6",
+          "compatibility_alias": true,
+          "migration_target_registered": false
+        },
+        "run_native_macro": {
+          "operation_id": "automation.run_native_macro",
+          "migration_target": "recipe",
+          "legacy_until": "v0.6",
+          "compatibility_alias": true,
+          "migration_target_registered": false
+        },
+        "run_recipe": {
+          "operation_id": "automation.run_recipe",
+          "migration_target": "run_recipe",
+          "legacy_until": null,
+          "compatibility_alias": false,
+          "migration_target_registered": true
+        }
+      },
+      "cases": [
+        {
+          "name": "box width",
+          "legacy_has_dependencies_key": false,
+          "candidate_only": true,
+          "builtin_substitution_rejected": "Template channel or source text differs",
+          "legacy_file_unchanged": true,
+          "unknown_override_rejected": true,
+          "frozen_tamper_rejected": null,
+          "pairs": [
+            {
+              "jobs": [
+                "46b28ff888634c3e848a2493a65a61d5",
+                "047ad98bce094bcaa1539b888c75791f"
+              ],
+              "parameters": {
+                "width": 2
+              },
+              "source_sha256": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+              "token": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+              "outputs": [
+                {
+                  "name": "mesh.k",
+                  "kind": "keyword"
+                }
+              ],
+              "expected_counts": {
+                "nodes": 8,
+                "elements": 1
+              },
+              "route": "batch",
+              "frozen_asset_sha256": {}
+            },
+            {
+              "jobs": [
+                "f32065a0c8b943ce989c90e2aca419df",
+                "4ee40ecd3e084a0fb6a66a7faed0eb38"
+              ],
+              "parameters": {
+                "width": 5
+              },
+              "source_sha256": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+              "token": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+              "outputs": [
+                {
+                  "name": "mesh.k",
+                  "kind": "keyword"
+                }
+              ],
+              "expected_counts": {
+                "nodes": 8,
+                "elements": 1
+              },
+              "route": "batch",
+              "frozen_asset_sha256": {}
+            }
+          ]
+        },
+        {
+          "name": "bundle scale",
+          "legacy_has_dependencies_key": true,
+          "candidate_only": true,
+          "builtin_substitution_rejected": "Expected a self-contained numeric JSON template",
+          "legacy_file_unchanged": true,
+          "unknown_override_rejected": true,
+          "frozen_tamper_rejected": true,
+          "pairs": [
+            {
+              "jobs": [
+                "a1c01540806b482e91e5d0a5927d1118",
+                "c53314acc6944f54861f5247c7b0cc74"
+              ],
+              "parameters": {
+                "factor": 2
+              },
+              "source_sha256": "6b92af4428148642a962fd4d8599a8fa757addb1be37f904aa0c0c3b7d3738df",
+              "token": "20b2b662aaf4a6004cce3ae6840f8086113a0f361d91a2fc7dc66f0d0af798f9",
+              "outputs": [
+                {
+                  "name": "value.json",
+                  "kind": "json"
+                }
+              ],
+              "expected_counts": {
+                "nodes": 8
+              },
+              "route": "session",
+              "frozen_asset_sha256": {
+                "pkg/helper.py": "aec358be2afc519411fc95bddbe3751784a201ad7c4a23dc3653d132b1b289a4",
+                "pkg/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "data/config.json": "e2454fdea7fb228d70e92ee7cfe7335a9335242a32b5c788c8b81306e0e77f54"
+              }
+            },
+            {
+              "jobs": [
+                "dec6987aee0647a6b5111ef8f36e02b4",
+                "cb883e5562e149a58c81dee3a0d2b214"
+              ],
+              "parameters": {
+                "factor": 4
+              },
+              "source_sha256": "b2dbcb5148edd0e7f12eaed398ecf46b9fde62158d03fd7496df11211825ce04",
+              "token": "0e6c33f6c1b11249edbc718c29366070a55107f76cb917fdd9241f16028ce9f1",
+              "outputs": [
+                {
+                  "name": "value.json",
+                  "kind": "json"
+                }
+              ],
+              "expected_counts": {
+                "nodes": 8
+              },
+              "route": "session",
+              "frozen_asset_sha256": {
+                "pkg/helper.py": "aec358be2afc519411fc95bddbe3751784a201ad7c4a23dc3653d132b1b289a4",
+                "pkg/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "data/config.json": "e2454fdea7fb228d70e92ee7cfe7335a9335242a32b5c788c8b81306e0e77f54"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "compact": {
+      "metadata": {
+        "create_native_macro": {
+          "operation_id": "automation.create_native_macro",
+          "migration_target": "recipe",
+          "legacy_until": "v0.6",
+          "compatibility_alias": true,
+          "migration_target_registered": false
+        },
+        "run_native_macro": {
+          "operation_id": "automation.run_native_macro",
+          "migration_target": "recipe",
+          "legacy_until": "v0.6",
+          "compatibility_alias": true,
+          "migration_target_registered": false
+        },
+        "run_recipe": {
+          "operation_id": "automation.run_recipe",
+          "migration_target": "run_recipe",
+          "legacy_until": null,
+          "compatibility_alias": false,
+          "migration_target_registered": true
+        }
+      },
+      "cases": [
+        {
+          "name": "box width",
+          "legacy_has_dependencies_key": false,
+          "candidate_only": true,
+          "builtin_substitution_rejected": "Template channel or source text differs",
+          "legacy_file_unchanged": true,
+          "unknown_override_rejected": true,
+          "frozen_tamper_rejected": null,
+          "pairs": [
+            {
+              "jobs": [
+                "97c3675a2c59487ab29fdfe6fb29ebb2",
+                "ab7fd6c6c10c40a6bf261008bd0ff7d0"
+              ],
+              "parameters": {
+                "width": 2
+              },
+              "source_sha256": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+              "token": "b5a2cfea77c78c4d55901d69d097f05e6d9cc95edb27aa8a88c50bbb94d7c18f",
+              "outputs": [
+                {
+                  "name": "mesh.k",
+                  "kind": "keyword"
+                }
+              ],
+              "expected_counts": {
+                "nodes": 8,
+                "elements": 1
+              },
+              "route": "batch",
+              "frozen_asset_sha256": {}
+            },
+            {
+              "jobs": [
+                "83c4d07af6c34dbf855db8c0e127e836",
+                "d7bb13dbf2e644d1858168ae32776056"
+              ],
+              "parameters": {
+                "width": 5
+              },
+              "source_sha256": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+              "token": "d6012c14d51117a3dca3ed93d3fa37a417cd2a4c19f12ac0d7809477dc10d6ba",
+              "outputs": [
+                {
+                  "name": "mesh.k",
+                  "kind": "keyword"
+                }
+              ],
+              "expected_counts": {
+                "nodes": 8,
+                "elements": 1
+              },
+              "route": "batch",
+              "frozen_asset_sha256": {}
+            }
+          ]
+        },
+        {
+          "name": "bundle scale",
+          "legacy_has_dependencies_key": true,
+          "candidate_only": true,
+          "builtin_substitution_rejected": "Expected a self-contained numeric JSON template",
+          "legacy_file_unchanged": true,
+          "unknown_override_rejected": true,
+          "frozen_tamper_rejected": true,
+          "pairs": [
+            {
+              "jobs": [
+                "18983c3607fd4a8db0e73c184a5809eb",
+                "a1b9c327e6cb443d9263a627ce582bb5"
+              ],
+              "parameters": {
+                "factor": 2
+              },
+              "source_sha256": "6b92af4428148642a962fd4d8599a8fa757addb1be37f904aa0c0c3b7d3738df",
+              "token": "20b2b662aaf4a6004cce3ae6840f8086113a0f361d91a2fc7dc66f0d0af798f9",
+              "outputs": [
+                {
+                  "name": "value.json",
+                  "kind": "json"
+                }
+              ],
+              "expected_counts": {
+                "nodes": 8
+              },
+              "route": "session",
+              "frozen_asset_sha256": {
+                "pkg/helper.py": "aec358be2afc519411fc95bddbe3751784a201ad7c4a23dc3653d132b1b289a4",
+                "pkg/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "data/config.json": "e2454fdea7fb228d70e92ee7cfe7335a9335242a32b5c788c8b81306e0e77f54"
+              }
+            },
+            {
+              "jobs": [
+                "7155d9cd2a7a4bc68e6431e21cc4b3ce",
+                "40232a8021774438bb74f1578ac1d452"
+              ],
+              "parameters": {
+                "factor": 4
+              },
+              "source_sha256": "b2dbcb5148edd0e7f12eaed398ecf46b9fde62158d03fd7496df11211825ce04",
+              "token": "0e6c33f6c1b11249edbc718c29366070a55107f76cb917fdd9241f16028ce9f1",
+              "outputs": [
+                {
+                  "name": "value.json",
+                  "kind": "json"
+                }
+              ],
+              "expected_counts": {
+                "nodes": 8
+              },
+              "route": "session",
+              "frozen_asset_sha256": {
+                "pkg/helper.py": "aec358be2afc519411fc95bddbe3751784a201ad7c4a23dc3653d132b1b289a4",
+                "pkg/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "data/config.json": "e2454fdea7fb228d70e92ee7cfe7335a9335242a32b5c788c8b81306e0e77f54"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

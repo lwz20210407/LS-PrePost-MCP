@@ -8,16 +8,16 @@
 | `apply_keyword_filter` | P10, A08 | model*: string; filter_id*: string |
 | `assess_energy_balance` | Q12 | kinetic_curve*: string; internal_curve*: string; units*: string; hourglass_curve: union/ref; external_work_curve: union/ref; kinetic_ratio_limit: number; hourglass_ratio_limit: number |
 | `build_tensile_curves` | Q07 | force_curve*: string; displacement_curve*: string; area*: number; gauge_length*: number; force_unit*: string; length_unit*: string; time_unit*: string; reference_displacement_curve: union/ref; force_sign: integer; displacement_sign: integer; true_conversion: boolean |
-| `check_energy` | Q12 | path*: string; units*: string; include_parts: boolean; matsum_path: union/ref; input_format: string; kinetic_ratio_limit: union/ref; hourglass_ratio_limit: union/ref; residual_ratio_limit: union/ref; sliding_ratio_limit: union/ref; ratio_floor: number; relative_floor: number; time_units: string |
+| `check_energy` | Q12 | path*: string; units*: string; include_parts: boolean; matsum_path: union/ref; input_format: string; kinetic_ratio_limit: union/ref; hourglass_ratio_limit: union/ref; residual_ratio_limit: union/ref; sliding_ratio_limit: union/ref; ratio_floor: number; relative_floor: number; time_units: string; native_check: boolean |
 | `check_gui_keywords` | P09 | session_id*: string |
 | `check_gui_shell_quality` | P09 | session_id*: string; thresholds*: object; units*: string |
 | `check_gui_solid_quality` | P09 | session_id*: string; checks*: array; units*: string; capture_failed_ids: boolean |
-| `check_model` | P09, P12 | model*: string; thresholds: union/ref; coincident_tolerance: union/ref; include_mesh: boolean; contact_geometry: union/ref |
+| `check_model` | P09, P12 | model*: string; thresholds: union/ref; coincident_tolerance: union/ref; include_mesh: boolean; contact_geometry: union/ref; native_contact: boolean; native_keyword_check: boolean; native_include_snapshot: boolean |
 | `checkpoint_gui_session` | P11 | session_id*: string |
 | `close_gui_session` | I08 | session_id*: string; save_checkpoint: boolean |
 | `combine_gui_selections` | G03 | session_id*: string; entity_type*: string; left_ids*: array; right_ids*: array; operation: string |
 | `combine_history_curves` | Q07 | paths*: array; operation*: string; units*: string; source_units: union/ref; time_unit: union/ref |
-| `command_help` | I08 | command*: string; limit: integer |
+| `command_help` | I08 | command*: string; limit: integer; include_private: boolean |
 | `compose_keyword_deck` | P02 | cards*: array; units*: string |
 | `compute_stress_invariants` | Q04 | stresses*: array; units*: string; relative_tolerance: number |
 | `control_gui_animation` | Q09 | session_id*: string; operation*: string; first: integer; last: integer; increment: integer; direction: string |
@@ -45,12 +45,13 @@
 | `describe_pydyna_keyword` | A10 | class_name*: string |
 | `edit_keywords` | P02, P03, P10 | model*: string; edits*: array; allow_new_dangling: boolean |
 | `execute_gui_command` | A01 | session_id*: string; command*: string; outputs: union/ref; expected_counts: union/ref; initial_node_ids: union/ref; capture_model: boolean |
-| `execute_native_program` | A01, A02, A03, A04 | prepared_job_id*: string; expected_sha256*: string; model: union/ref; file_type: string; graphics: boolean; session_id: union/ref; capture_model: boolean; inspect_selection: boolean; allow_owned_output_context: boolean; launch_mode: string |
+| `execute_native_program` | A01, A02, A03, A04, A05 | prepared_job_id*: string; expected_sha256*: string; model: union/ref; file_type: string; graphics: boolean; session_id: union/ref; capture_model: boolean; inspect_selection: boolean; allow_owned_output_context: boolean; launch_mode: string; private_desktop: boolean |
 | `export_dpf_result` | Q03 | path*: string; file_type*: string; result*: string; units*: string; states: union/ref; entity_ids: union/ref; label_filter: union/ref; component: union/ref; actunits: union/ref |
 | `export_gui_animation` | Q09 | session_id*: string; last: union/ref; fps: integer; width: integer; height: integer; averaging: string |
 | `export_gui_curve_plot` | Q08 | session_id*: string; path*: string; x_column*: string; y_column*: string; title*: string; x_label*: string; y_label*: string; x_unit*: string; y_unit*: string; curve_label: union/ref; additional_curves: union/ref |
 | `export_gui_field_animation` | Q09 | session_id*: string; states*: array; color_range*: array; fps: integer; width: integer; height: integer |
 | `export_keyword` | P11 | model*: string |
+| `export_movie` | I08 | path*: string; family*: string; quantity*: string; units*: string; time_units*: string; format*: string; first_state: union/ref; last_state: union/ref; start_time: union/ref; end_time: union/ref; step: integer; fps: integer; width: integer; height: integer; part_id: union/ref; view: string; averaging: union/ref; stored_point: union/ref; layer: union/ref; zoom: union/ref; render_mode: string |
 | `extract_ascii_curve` | Q06 | path*: string; time_column*: integer; value_column*: integer; units*: string; delimiter: string; skip_rows: integer |
 | `extract_binout_curve` | Q06 | path*: string; branch*: string; variable*: string; units*: string; entity_id: union/ref |
 | `extract_binout_table` | Q06 | path*: string; branch*: string; variables*: array; units*: string; entity_ids: union/ref |
@@ -58,8 +59,8 @@
 | `extract_d3plot_nodal` | Q03 | path*: string; node_ids*: array; quantity*: string; states*: array; units*: string |
 | `extract_d3plot_stress` | Q03 | path*: string; element_type*: string; element_ids*: array; states*: array; integration_point*: integer; units*: string; relative_tolerance: number; validity_policy: string |
 | `extract_database` | Q06 | path*: string; database*: string; component*: string; units*: string; branch: union/ref; shard: union/ref; entity_ids: union/ref; time_units: string; native_check: boolean; source_kind: union/ref |
-| `extract_field` | Q03, Q04 | path*: string; family*: string; quantity*: string; state: union/ref; mask: string; units: union/ref; output_format: string; part_ids: union/ref; native_check: boolean; stored_point: union/ref; native_sampling: string |
-| `extract_history` | Q05 | path*: string; domain*: string; quantity*: string; entity_ids: union/ref; units*: string; time_units*: string; source_kind: string; native_check: boolean; stored_point: union/ref; native_sampling: string |
+| `extract_field` | Q03, Q04 | path*: string; family*: string; quantity*: string; state: union/ref; mask: string; units: union/ref; output_format: string; part_ids: union/ref; native_check: boolean; stored_point: union/ref; native_sampling: string; selector: union/ref |
+| `extract_history` | Q05 | path*: string; domain*: string; quantity*: string; entity_ids: union/ref; units*: string; time_units*: string; source_kind: string; native_check: boolean; stored_point: union/ref; native_sampling: string; selector: union/ref |
 | `extract_lsreader_nodal` | Q03 | path*: string; node_ids*: array; quantity*: string; states*: array; units*: string |
 | `extract_native_ascii_curve` | Q06 | path*: string; database*: string; component*: integer; units*: string; entity_id: union/ref; side: union/ref |
 | `extract_native_binout_curve` | Q06 | path*: string; branch*: string; quantity*: string; units*: string; entity_id: union/ref; session_id: union/ref |
@@ -105,21 +106,23 @@
 | `merge_duplicate_mesh_nodes` | P08 | model*: string; tolerance*: number; units*: string; native_check: boolean |
 | `merge_gui_duplicate_nodes` | P08 | session_id*: string; tolerance*: number; units*: string |
 | `mesh_ops` | P08 | model*: string; operations*: array |
-| `model_info` | P01 | model*: string |
+| `model_info` | P01 | model*: string; keyword: union/ref; match: union/ref; fields: union/ref |
 | `move_elements_to_part` | P03, P08 | model*: string; element_type*: string; element_ids*: array; part_id*: integer |
 | `native_energy_postprocess` | Q12 | path*: string; units*: string; include_hourglass: boolean; include_external_work: boolean |
 | `native_postprocess_case` | I08 | path*: string; units*: string |
 | `native_tensile_postprocess` | I08 | force_path*: string; nodout_path*: string; force_database*: string; force_component*: integer; force_entity_id*: integer; top_node*: integer; bottom_node*: integer; displacement_component*: integer; area*: number; gauge_length*: number; force_unit*: string; length_unit*: string; time_unit*: string; force_sign: integer; displacement_sign: integer |
 | `open_in_gui_session` | I08 | session_id*: string; path*: string; file_type: string; discard: boolean; expected_empty: boolean |
 | `parameterize_workflow` | A07 | path*: string; bindings*: array |
-| `prepare_native_program` | A01, A02, A03, A04, A05 | language*: string; code: union/ref; path: union/ref; parameters: union/ref; outputs: union/ref; expected_counts: union/ref; dependencies: union/ref; macro_name: union/ref; script_parameters: union/ref |
+| `prepare_native_program` | A01, A02, A03, A04, A05 | language*: string; code: union/ref; path: union/ref; parameters: union/ref; outputs: union/ref; expected_counts: union/ref; dependencies: union/ref; macro_name: union/ref; script_parameters: union/ref; macro_pick_jobs: union/ref |
 | `probe_dpf_runtime` | I08 | 无 |
 | `probe_environment` | I08 | 无 |
 | `probe_scl` | A03 | model*: string |
 | `process_curve` | Q07 | path*: string; operation*: string; units*: string; time_column: integer; value_column: integer; delimiter: string; skip_rows: integer |
-| `query_entities` | I08 | path*: string; selector*: union/ref; source_kind: string; state: union/ref; quantity: union/ref; units: union/ref |
+| `query_entities` | A05 | path*: string; selector*: union/ref; source_kind: string; state: union/ref; quantity: union/ref; units: union/ref; stored_point: union/ref; keyword_model: union/ref |
 | `read_job` | I08 | job_id*: string |
+| `record_to_recipe` | I08 | recording*: string; bindings: union/ref; outputs: union/ref; expected_counts: union/ref; file_type: string |
 | `recover_gui_session` | I08 | session_id*: string |
+| `render_fringe` | Q02 | path*: string; family*: string; quantity*: string; units*: string; time_units*: string; state: union/ref; time: union/ref; part_id: union/ref; view: string; averaging: union/ref; stored_point: union/ref; layer: union/ref; zoom: union/ref; render_mode: string |
 | `render_gui_field` | Q02 | session_id*: string; entity_type*: string; field*: string; state*: integer; units*: string; integration_point: string; part_ids: union/ref; color_range: union/ref; averaging: string; validity_policy: string |
 | `render_snapshot` | Q02 | model*: string; file_type: string; view: string; state: union/ref; fringe_code: union/ref; averaging: string |
 | `render_xyplot` | Q08 | curves*: array; title*: string; x_label*: string; y_label*: string; x_unit*: string; y_unit*: string; x_range: union/ref; y_range: union/ref; x_log: boolean; y_log: boolean; legend: boolean; legend_title: union/ref; session_id: union/ref |
@@ -129,14 +132,15 @@
 | `reset_gui_session` | I08 | session_id*: string; save_checkpoint: boolean |
 | `restart_gui_session` | I08 | session_id*: string |
 | `restore_gui_checkpoint` | I08 | session_id*: string; path: union/ref; expected_empty: union/ref |
-| `result_info` | Q01 | path*: string; native_check: boolean |
+| `result_info` | Q01 | path*: string; native_check: boolean; native_scope: string |
 | `reverse_gui_shell_normals` | P08 | session_id*: string; units*: string; shell_ids: union/ref |
 | `rotate_gui_nodes` | P08 | session_id*: string; node_ids*: array; axis*: string; angle*: number; center*: array; units*: string |
 | `rotate_mesh_nodes` | P08 | model*: string; node_ids*: array; axis*: string; angle*: number; center*: array; units*: string |
 | `run_native_macro` | A08 | path*: string; parameters: union/ref; model: union/ref; file_type: string; graphics: boolean; session_id: union/ref |
 | `run_on_version` | A01 | version*: string; action*: string; parameters*: object |
-| `run_recipe` | I08 | recipe*: string; parameters: union/ref; model: union/ref; file_type: string; session_id: union/ref; launch_mode: string |
-| `run_script` | I08 | language*: string; code*: string; context: string; session_id: union/ref; model: union/ref; file_type: string; outputs: union/ref; expected_counts: union/ref; capture_model: boolean; initial_node_ids: union/ref; parameters: union/ref; dependencies: union/ref; launch_mode: string |
+| `run_recipe` | I08 | recipe*: string; parameters: union/ref; model: union/ref; file_type: string; session_id: union/ref; launch_mode: string; review_sha256: union/ref |
+| `run_script` | A05 | language*: string; code*: string; context: string; session_id: union/ref; model: union/ref; file_type: string; outputs: union/ref; expected_counts: union/ref; capture_model: boolean; initial_node_ids: union/ref; parameters: union/ref; dependencies: union/ref; launch_mode: string; macro_name: union/ref; macro_pick_jobs: union/ref |
+| `run_sweep` | I08 | model*: string; cases*: array; backend*: string; recipe: string; workers: integer; resume_job_id: union/ref; max_cases: union/ref; launch_mode: string |
 | `run_workflow` | A09 | path*: string; parameters: union/ref; session_id: union/ref |
 | `run_workflow_sweep` | A09 | path*: string; cases*: array; outputs: union/ref; session_id: union/ref |
 | `save_gui_selection_buffer` | G03 | session_id*: string; entity_type*: string; entity_ids*: array; slot*: integer |
@@ -154,7 +158,7 @@
 | `set_gui_entity_visibility` | G02 | session_id*: string; entity_type*: string; mode*: string; entity_ids: union/ref; capture: boolean |
 | `set_gui_node_coordinates` | P08 | session_id*: string; nodes*: array; units*: string; tolerance: number |
 | `set_gui_part_visibility` | G02 | session_id*: string; mode*: string; part_ids: union/ref |
-| `set_view` | I08 | context: string; session_id: union/ref; model: union/ref; file_type: string; view: union/ref; projection: union/ref; rotation_xyz_degrees: union/ref; zoom_scale: union/ref; pan_xy: union/ref; fit: boolean; center_on: union/ref; save_preset_name: union/ref; restore_preset_name: union/ref; capture: boolean; execute: boolean |
+| `set_view` | I08 | context: string; session_id: union/ref; model: union/ref; file_type: string; view: union/ref; projection: union/ref; rotation_xyz_degrees: union/ref; zoom_scale: union/ref; pan_xy: union/ref; fit: boolean; center_on: union/ref; save_preset_name: union/ref; restore_preset_name: union/ref; capture: boolean; execute: boolean; save_native_view_name: union/ref; restore_native_view_name: union/ref |
 | `show_gui_session` | I08 | session_id*: string; maximize: boolean; keep_on_top: boolean |
 | `start_gui_session` | I08 | 无 |
 | `start_session_recording` | A07 | session_id*: string |

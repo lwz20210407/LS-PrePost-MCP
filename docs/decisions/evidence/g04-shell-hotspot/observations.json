@@ -1,0 +1,459 @@
+{
+  "revision": "b017fa74d917a125c60bd52605eeee14b0807165",
+  "client_sha256": "db71382762fc2cc872ceca2b41a64a50f1b2f01c9b0bbd74d124910593b21404",
+  "tests_sha256": "fceda8162ba037509af72a59ad801772d482df22274cfce9a0cb0d197e7cc862",
+  "reader": "lasso-python 2.0.4",
+  "source": "https://github.com/trailblazingfive/honeycomb-crushing/tree/4cf0fd7e07d19320a2e9023fcc1de8ab66e848cd/ls-dyna-model",
+  "source_sha256": {
+    "d3plot": "8ad57354be2c7ef6aead0130f8f06ce7ed1836a14f6f644c55dddfca2cd974c8",
+    "d3plot01": "87458b3962a89429f06b1ae6c17ee329a1311f6c4171653259cbb3d56369937a",
+    "d3plot02": "235f2f8804c67ec7d6f8d4dbc17db826e047c8e910405563f02b4d38a93ff2dc"
+  },
+  "wide_shell_comparison_sha256": "1b9419c5d78369aac8a895b4710681caaad0550dedf9f1fd48fd3918de62c9ba",
+  "wide_verification_version": "4.13.0.1",
+  "wide_stored_point_exports": {
+    "stress.csv": "224f7e275e52170cc68f9b7fbd0e8fb95677abae5fe40acda3308bd61fd020db",
+    "stress.npz": "ae8502aa0d91e6cad90c2352b6ebca2ba17bbee93ca28a8f4e428fed5ee43fa9"
+  },
+  "profile_transport": "stdio",
+  "state": 7,
+  "time": 0.005000017587418183,
+  "part_id": 1,
+  "stored_point": 1,
+  "quantity": "von_mises",
+  "units": "as_stored",
+  "mask": "alive",
+  "part_total": 10200,
+  "deleted": 0,
+  "box_xy": [
+    2567,
+    1255,
+    2568,
+    1256
+  ],
+  "counts": {
+    "entered": 586,
+    "left": 1,
+    "both": 1019
+  },
+  "control": {
+    "box_z": [
+      0.034,
+      0.04
+    ],
+    "reference": 1530,
+    "deformed": 0,
+    "reason": "Empty live shell selection"
+  },
+  "outcomes": [
+    {
+      "profile": "compact",
+      "configuration": "deformed",
+      "box_z": [
+        0.028,
+        0.032
+      ],
+      "summary_sha256": "083dea2363bcc0f3f0953f60a512299861ba6abe5807c416292c9c17938ae189",
+      "selected": 1605,
+      "selection_sha256": "aa79fae201ec580470ace0e69ad82d27c59a67920b723af194bdf88ddc1bfec9",
+      "peak_id": 13866,
+      "peak_node_ids": [
+        14768,
+        6947,
+        6948,
+        14779
+      ],
+      "ties": 1,
+      "peak_von_mises": 89596831.46004683,
+      "peak_history": 89596831.46004683,
+      "near_count": 1,
+      "near_threshold": 0.00017919366292009365,
+      "near_ids": [
+        13866
+      ],
+      "runner_up": {
+        "element_id": 8275,
+        "von_mises": 89596425.49077468,
+        "gap": 405.9692721515894
+      },
+      "native_peak_ids": [
+        13866
+      ],
+      "native_peak_von_mises": 89596830.48890251,
+      "top_two_recomputed_decimal_gap": "405.96927214526121717999613689039574304581362953298128563659837949",
+      "jobs": [
+        {
+          "job_id": "ef980e35cf7d45d5b724461f6500c83e",
+          "operation": "query_entities",
+          "status": "partial",
+          "count": 1000,
+          "outputs": null
+        },
+        {
+          "job_id": "7f35943439694fdd84058b2d23aaa42c",
+          "operation": "query_entities",
+          "status": "partial",
+          "count": 605,
+          "outputs": null
+        },
+        {
+          "job_id": "8aeead37bfb1410b9c3dbcb786aaae66",
+          "operation": "extract_field",
+          "status": "succeeded",
+          "count": null,
+          "outputs": {
+            "stress.csv": "224f7e275e52170cc68f9b7fbd0e8fb95677abae5fe40acda3308bd61fd020db",
+            "stress.npz": "ae8502aa0d91e6cad90c2352b6ebca2ba17bbee93ca28a8f4e428fed5ee43fa9"
+          }
+        },
+        {
+          "job_id": "732314309bc0422f90844cd208593cf6",
+          "operation": "extract_field",
+          "status": "succeeded",
+          "count": null,
+          "outputs": {
+            "shell_von_mises_state_7.csv": "7cc34e60cf61395aa01576257f7f35e32d7342036d7cb76ff3c55f2dce19330a",
+            "shell_von_mises_state_7.npz": "6d02febaac8826d357ebf54659ed91dfe1dd1d9d547a79f7e5ade292de59e7eb"
+          }
+        },
+        {
+          "job_id": "aca21a500bb649eba38605f4804d2230",
+          "operation": "extract_history",
+          "status": "succeeded",
+          "count": null,
+          "outputs": {
+            "shell_13866_von_mises.csv": "57b737941143aabb9e1c7ea89e0ea431a48b39f683a65eaf53cfed3004dd0bce"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "full",
+      "configuration": "deformed",
+      "box_z": [
+        0.028,
+        0.032
+      ],
+      "summary_sha256": "c20ae87fb9485437a7de4685f27374c9bb7877f377fe63b3b08895bef4eac0f4",
+      "selected": 1605,
+      "selection_sha256": "aa79fae201ec580470ace0e69ad82d27c59a67920b723af194bdf88ddc1bfec9",
+      "peak_id": 13866,
+      "peak_node_ids": [
+        14768,
+        6947,
+        6948,
+        14779
+      ],
+      "ties": 1,
+      "peak_von_mises": 89596831.46004683,
+      "peak_history": 89596831.46004683,
+      "near_count": 1,
+      "near_threshold": 0.00017919366292009365,
+      "near_ids": [
+        13866
+      ],
+      "runner_up": {
+        "element_id": 8275,
+        "von_mises": 89596425.49077468,
+        "gap": 405.9692721515894
+      },
+      "native_peak_ids": [
+        13866
+      ],
+      "native_peak_von_mises": 89596830.48890251,
+      "top_two_recomputed_decimal_gap": "405.96927214526121717999613689039574304581362953298128563659837949",
+      "jobs": [
+        {
+          "job_id": "097c6d318e8f4ad282d7a6f65977ff90",
+          "operation": "query_entities",
+          "status": "partial",
+          "count": 1000,
+          "outputs": null
+        },
+        {
+          "job_id": "a2e96dd97f5d451aa8a211ab173f946b",
+          "operation": "query_entities",
+          "status": "partial",
+          "count": 605,
+          "outputs": null
+        },
+        {
+          "job_id": "cf77466b72ed424a88723cc5d9ea37d8",
+          "operation": "extract_field",
+          "status": "succeeded",
+          "count": null,
+          "outputs": {
+            "stress.csv": "224f7e275e52170cc68f9b7fbd0e8fb95677abae5fe40acda3308bd61fd020db",
+            "stress.npz": "ae8502aa0d91e6cad90c2352b6ebca2ba17bbee93ca28a8f4e428fed5ee43fa9"
+          }
+        },
+        {
+          "job_id": "434eb01002ce498589f89315a52ea40f",
+          "operation": "extract_field",
+          "status": "succeeded",
+          "count": null,
+          "outputs": {
+            "shell_von_mises_state_7.csv": "7cc34e60cf61395aa01576257f7f35e32d7342036d7cb76ff3c55f2dce19330a",
+            "shell_von_mises_state_7.npz": "6d02febaac8826d357ebf54659ed91dfe1dd1d9d547a79f7e5ade292de59e7eb"
+          }
+        },
+        {
+          "job_id": "90470a9afa794dc380a54b4eec06d21b",
+          "operation": "extract_history",
+          "status": "succeeded",
+          "count": null,
+          "outputs": {
+            "shell_13866_von_mises.csv": "57b737941143aabb9e1c7ea89e0ea431a48b39f683a65eaf53cfed3004dd0bce"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "compact",
+      "configuration": "reference",
+      "box_z": [
+        0.028,
+        0.032
+      ],
+      "summary_sha256": "adcb1255dbf66528dd85d8be4c2af2275bc81f3454d92b253b9a73075e99b7e8",
+      "selected": 1020,
+      "selection_sha256": "d4ac7ab09b733340351a4d102be181bf982962d0a213fddadb372443dc72c091",
+      "peak_id": 11662,
+      "peak_node_ids": [
+        12468,
+        12429,
+        12430,
+        12454
+      ],
+      "ties": 1,
+      "peak_von_mises": 89592091.9403657,
+      "peak_history": 89592091.9403657,
+      "near_count": 2,
+      "near_threshold": 0.0001791841838807314,
+      "near_ids": [
+        11662,
+        11967
+      ],
+      "runner_up": {
+        "element_id": 11967,
+        "von_mises": 89592091.94036569,
+        "gap": 1.4901161193847656e-08
+      },
+      "native_peak_ids": [
+        11662,
+        11967
+      ],
+      "native_peak_von_mises": 89592089.77323058,
+      "top_two_recomputed_decimal_gap": "8.60429361976449641992423603513882304312946297555735848E-9",
+      "jobs": [
+        {
+          "job_id": "5abc31d323e34118a4476a5cb3cf9a56",
+          "operation": "query_entities",
+          "status": "partial",
+          "count": 1000,
+          "outputs": null
+        },
+        {
+          "job_id": "d6d92e3f489a43a7a76e6f942a72ff25",
+          "operation": "query_entities",
+          "status": "partial",
+          "count": 20,
+          "outputs": null
+        },
+        {
+          "job_id": "d1a97f1203534889afa4211bf030952f",
+          "operation": "extract_field",
+          "status": "succeeded",
+          "count": null,
+          "outputs": {
+            "stress.csv": "224f7e275e52170cc68f9b7fbd0e8fb95677abae5fe40acda3308bd61fd020db",
+            "stress.npz": "ae8502aa0d91e6cad90c2352b6ebca2ba17bbee93ca28a8f4e428fed5ee43fa9"
+          }
+        },
+        {
+          "job_id": "c47c935090c84178ace7383fd4cc99cf",
+          "operation": "extract_field",
+          "status": "succeeded",
+          "count": null,
+          "outputs": {
+            "shell_von_mises_state_7.csv": "7cc34e60cf61395aa01576257f7f35e32d7342036d7cb76ff3c55f2dce19330a",
+            "shell_von_mises_state_7.npz": "6d02febaac8826d357ebf54659ed91dfe1dd1d9d547a79f7e5ade292de59e7eb"
+          }
+        },
+        {
+          "job_id": "947426a7a467477b8c65235735c27156",
+          "operation": "extract_history",
+          "status": "succeeded",
+          "count": null,
+          "outputs": {
+            "shell_11662_von_mises.csv": "80a8702a8201835189d9fc54d25c4015e1713e08b9b4f3092a864754424d06ef"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "full",
+      "configuration": "reference",
+      "box_z": [
+        0.028,
+        0.032
+      ],
+      "summary_sha256": "4b0174c0fac3a9c1fcf5be4be8a2cf2e0314656b14e2f62e9f64d8555988ee24",
+      "selected": 1020,
+      "selection_sha256": "d4ac7ab09b733340351a4d102be181bf982962d0a213fddadb372443dc72c091",
+      "peak_id": 11662,
+      "peak_node_ids": [
+        12468,
+        12429,
+        12430,
+        12454
+      ],
+      "ties": 1,
+      "peak_von_mises": 89592091.9403657,
+      "peak_history": 89592091.9403657,
+      "near_count": 2,
+      "near_threshold": 0.0001791841838807314,
+      "near_ids": [
+        11662,
+        11967
+      ],
+      "runner_up": {
+        "element_id": 11967,
+        "von_mises": 89592091.94036569,
+        "gap": 1.4901161193847656e-08
+      },
+      "native_peak_ids": [
+        11662,
+        11967
+      ],
+      "native_peak_von_mises": 89592089.77323058,
+      "top_two_recomputed_decimal_gap": "8.60429361976449641992423603513882304312946297555735848E-9",
+      "jobs": [
+        {
+          "job_id": "61a023bd57f54acca91a13be39d55c4d",
+          "operation": "query_entities",
+          "status": "partial",
+          "count": 1000,
+          "outputs": null
+        },
+        {
+          "job_id": "27aa39ec5682440dbc1615326b087440",
+          "operation": "query_entities",
+          "status": "partial",
+          "count": 20,
+          "outputs": null
+        },
+        {
+          "job_id": "38f5ec38370a4d7a81669d84edb43e03",
+          "operation": "extract_field",
+          "status": "succeeded",
+          "count": null,
+          "outputs": {
+            "stress.csv": "224f7e275e52170cc68f9b7fbd0e8fb95677abae5fe40acda3308bd61fd020db",
+            "stress.npz": "ae8502aa0d91e6cad90c2352b6ebca2ba17bbee93ca28a8f4e428fed5ee43fa9"
+          }
+        },
+        {
+          "job_id": "a5fa1fcbd6b84597b7f372c4fa756ee4",
+          "operation": "extract_field",
+          "status": "succeeded",
+          "count": null,
+          "outputs": {
+            "shell_von_mises_state_7.csv": "7cc34e60cf61395aa01576257f7f35e32d7342036d7cb76ff3c55f2dce19330a",
+            "shell_von_mises_state_7.npz": "6d02febaac8826d357ebf54659ed91dfe1dd1d9d547a79f7e5ade292de59e7eb"
+          }
+        },
+        {
+          "job_id": "4dc1c9735bed46a88579092c9878a1d9",
+          "operation": "extract_history",
+          "status": "succeeded",
+          "count": null,
+          "outputs": {
+            "shell_11662_von_mises.csv": "80a8702a8201835189d9fc54d25c4015e1713e08b9b4f3092a864754424d06ef"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "compact",
+      "configuration": "reference",
+      "box_z": [
+        0.034,
+        0.04
+      ],
+      "summary_sha256": "6828b4029ef52954ba7624c8818f2a8b446a30f827793c576832b15170eb56de",
+      "selected": 1530,
+      "selection_sha256": "7aa141885c63bf27c10f57e37f74b7f03be6382452110936ff4e403a0fb415c3",
+      "peak_id": 12959,
+      "peak_node_ids": [
+        13685,
+        13786,
+        13809,
+        13686
+      ],
+      "ties": 1,
+      "peak_von_mises": 89596878.6914706,
+      "peak_history": 89596878.6914706,
+      "near_count": 1,
+      "near_threshold": 0.00017919375738294118,
+      "near_ids": [
+        12959
+      ],
+      "runner_up": {
+        "element_id": 13866,
+        "von_mises": 89596831.46004683,
+        "gap": 47.231423765420914
+      },
+      "native_peak_ids": [
+        12959
+      ],
+      "native_peak_von_mises": 89596877.6758612,
+      "top_two_recomputed_decimal_gap": "47.23142376489467257644991737972322025697898800147535841649437313",
+      "jobs": [
+        {
+          "job_id": "2e53cb9a3f0e43f58c1f0d7f99a9d88f",
+          "operation": "query_entities",
+          "status": "partial",
+          "count": 1000,
+          "outputs": null
+        },
+        {
+          "job_id": "66e91aa6701448e3b9b7898422508686",
+          "operation": "query_entities",
+          "status": "partial",
+          "count": 530,
+          "outputs": null
+        },
+        {
+          "job_id": "ff3f87e2947341b397d2ee9b41b6087e",
+          "operation": "extract_field",
+          "status": "succeeded",
+          "count": null,
+          "outputs": {
+            "stress.csv": "224f7e275e52170cc68f9b7fbd0e8fb95677abae5fe40acda3308bd61fd020db",
+            "stress.npz": "ae8502aa0d91e6cad90c2352b6ebca2ba17bbee93ca28a8f4e428fed5ee43fa9"
+          }
+        },
+        {
+          "job_id": "b5951795d74942018f3c2d7dc4ff4d73",
+          "operation": "extract_field",
+          "status": "succeeded",
+          "count": null,
+          "outputs": {
+            "shell_von_mises_state_7.csv": "7cc34e60cf61395aa01576257f7f35e32d7342036d7cb76ff3c55f2dce19330a",
+            "shell_von_mises_state_7.npz": "6d02febaac8826d357ebf54659ed91dfe1dd1d9d547a79f7e5ade292de59e7eb"
+          }
+        },
+        {
+          "job_id": "ef835326f2834f418d1f032a6d76821e",
+          "operation": "extract_history",
+          "status": "succeeded",
+          "count": null,
+          "outputs": {
+            "shell_12959_von_mises.csv": "30796893c172fe42d7a647587f1653be58fb254f03727a915069cb2e55a1a3c0"
+          }
+        }
+      ]
+    }
+  ]
+}

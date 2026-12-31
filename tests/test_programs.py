@@ -9,6 +9,27 @@ from ls_prepost_mcp.programs import gui_command, native_errors, output_contract
 from ls_prepost_mcp.service import Service
 
 
+def test_completion_marker_does_not_follow_binout_working_directory(tmp_path, monkeypatch):
+    exe = tmp_path / "native.exe"
+    exe.write_bytes(b"identity only")
+    service = Service(Settings(tmp_path / "work space", exe))
+    observed = []
+
+    def check(executable, cfile, directory, **kwargs):
+        # Older SCLBinoutOpen builds switch cwd to the input's directory.
+        observed.append((directory, (directory / "complete.scl").read_text(encoding="utf8")))
+        return JobResult(operation=kwargs["operation"], job_id=directory.name, status="unverified",
+                         data=dict(returncode=0, timed_out=False))
+
+    monkeypatch.setattr("ls_prepost_mcp.programs.run_batch", check)
+    prepared = service.prepare_native_program("scl", code="/*LS-SCRIPT*/\n")
+    result = service.execute_native_program(prepared["job_id"], prepared["data"]["sha256"])
+    (directory, script), = observed
+    marker = json.dumps((directory / "complete.txt").resolve().as_posix(), ensure_ascii=False)
+    assert f'fopen({marker},"w")' in script
+    assert result["status"] == "failed"
+
+
 def test_preparation_numeric_macro_and_source_identity(tmp_path):
     s = Service(Settings(tmp_path))
     p = s.prepare_native_program(

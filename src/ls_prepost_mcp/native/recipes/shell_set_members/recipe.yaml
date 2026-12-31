@@ -1,0 +1,44 @@
+schema_version: 1
+id: shell_set_members
+name: 壳单元集 / Shell set members
+task_id: A08
+channel: scl
+template: template.scl
+description: 查找壳单元集中的壳用户 ID 和所属部件，检查集合是否跨部件。Shell set membership and part IDs.
+parameters:
+  type: object
+  additionalProperties: false
+  properties:
+    set_id: {type: integer, minimum: 1, maximum: 2000000000}
+  required: [set_id]
+outputs:
+  - {name: shell_set.csv, kind: csv}
+versions_verified: [4.10.0.1, 4.11.0.1, 4.12.0.1, 4.13.0.1]
+l2_case: tests/test_part_set_recipes.py::test_part_set_native[shell_set_members]
+execution_modes:
+  c_nographics:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+      4.14.0.1: verified
+    evidence_by_version:
+      4.14.0.1: docs/decisions/evidence/a08-414/report.md
+    evidence: docs/decisions/evidence/a08-part-sets/report.md
+  runc:
+    status: unverified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+      4.14.0.1: failed
+    evidence_by_version:
+      4.14.0.1: docs/decisions/evidence/a08-414/report.md
+    evidence: docs/decisions/evidence/a08-part-sets/report.md
+requires_model: true
+contexts: [batch]
+tags: [shellset, shell, membership, 壳单元集, 壳集合, 所属部件]
+input_kind: keyword

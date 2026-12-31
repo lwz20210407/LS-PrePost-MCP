@@ -8,6 +8,13 @@ The original code in this repository is independently implemented. It is not a f
 
 This catalog is reference material. Upstream explicitly reports no command validation. Inclusion does not certify syntax, version support, effects, or compatibility with any installed LS-PrePost build.
 
+## Projectile impact example
+
+The field image, history chart and 16-row history table in the [projectile example](docs/decisions/evidence/q05-impact-history/report.md) use
+[Ansys Example Data at f231457](https://github.com/ansys/example-data/tree/f23145746df5a2711d5144bdcecf2bdca01bcdf4/result_files/d3plot_projectile).
+The upstream [MIT license and copyright notice](third_party/ansys-example-data/LICENSE) accompany these results.
+The input database and the LS-PrePost executable are not distributed here.
+
 ## Referenced, not redistributed
 
 - Ansys LS-PrePost User's Guide, tutorials and SCL/Python API documentation: source links and authored semantic/acceptance summaries only.

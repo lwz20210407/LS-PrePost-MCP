@@ -1,0 +1,13 @@
+*lsprepost macro command file
+*macro begin check_solid
+genselect clear
+genselect target solid
+genselect solid add solid &{Cell}(e)
+save keyword "selected-solid.k"
+*macro end
+*macro begin check_core
+genselect clear
+genselect target solid
+genselect solid add part &Core(p)
+save keyword "selected-core.k"
+*macro end

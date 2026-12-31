@@ -1,6 +1,6 @@
 # 安装与配置
 
-仓库当前为 Private，需要仓库访问权限。
+仓库已公开，可直接克隆。LS-PrePost 需在本机另外安装。外部回归语料不随仓库分发。
 
 ## 安装
 
@@ -43,10 +43,12 @@ Windows 的无图形批处理如需使用中文工作目录，可显式设置 `L
 可选多版本配置：
 
 ```powershell
-$env:LSPP_EXECUTABLES = '{"4.8":"C:/path/4.8/lsprepost.exe","4.10":"C:/path/4.10/lsprepost.exe","4.13":"C:/path/4.13/lsprepost.exe"}'
+$env:LSPP_EXECUTABLES = '{"4.11":"C:/path/4.11/lsprepost.exe","4.12":"C:/path/4.12/lsprepost.exe","4.13":"C:/path/4.13/lsprepost.exe"}'
 ```
 
-配置键可以是版本号，也可以是 `production`、`lspp413` 等普通名称。只有 `4.13`、`4.13.4` 这类纯版本号会与检测到的版本族核对；普通名称不声明版本。可执行文件的资源冲突和 4.11 排除规则始终生效，名称不会绕过这些检查。
+配置键可以是版本号，也可以是 `production`、`lspp413` 等普通名称。纯版本号会与检测到的版本族核对。使用普通名称仍会检查版本资源和执行方式。4.11 只开放无图形批处理，图形与会话请求在启动前拒绝。实测范围见[双实例壳板验证](decisions/evidence/i04-transform-batch/report.md)。
+
+先调用 `probe_environment` 确认可收到内嵌 Python 回执。若内嵌 Python 因环境冲突无法加载 `_ctypes`，可将对应版本的 `lsppconf` 复制到任务目录，在副本中指定匹配的独立 Python 环境，再将 `LSPP_CONFIG_SOURCE` 设为副本文件的绝对路径。每次切换安装时需重新选择相应配置或清除此变量。原配置留在原处。
 
 MCP 客户端使用本项目虚拟环境里的 `ls-prepost-mcp` 可执行入口，或以该环境的 Python 启动 `-m ls_prepost_mcp.server`，并传入上述环境变量。服务使用 stdio；不要将调试打印写到协议 stdout。
 

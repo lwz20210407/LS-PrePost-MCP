@@ -1,0 +1,163 @@
+{
+  "actual_revision": "faf8a945da605e8f87d4c8d27cdc8dc8bcc599dd",
+  "audit_sha256": "6a0e616a978810dd61aa939a83c80d6a10a7a115de3894c8c188699f4e48898d",
+  "calls": [
+    {
+      "extract_field": {
+        "job": "79f221d1722f4b729fd9509db2dc2deb",
+        "sha256": "10e4f4bd3704fb0c29909b5d43c9fa656f751f4d476721dac2bba3f1b7030be1",
+        "status": "succeeded"
+      },
+      "profile": "full",
+      "report_sha256": "3bea1d4f3b7a0e6d4f6f423569065b1b2ab2e6780c2d9378c0da28e8363f6170",
+      "result_info": {
+        "job": "2a4e6435c66a4d5eae34e3f9fa35857e",
+        "sha256": "501551c23dae0d2cb2a0d882698b85f066116cc87bc232d0696037be44962fdb",
+        "status": "partial"
+      }
+    },
+    {
+      "extract_field": {
+        "job": "c0052663ba3f4ab3a90dcb3467491668",
+        "sha256": "05504f426e6a9390bada6e7d9953b55c6b5bf962fc0250f1998ecaa6a10fe9af",
+        "status": "succeeded"
+      },
+      "profile": "compact",
+      "report_sha256": "1611d8a12fd4fff82e343934d412468386edff9851724d3a9a873d88ec34f3c4",
+      "result_info": {
+        "job": "2299997edfa64c448f21af88ea9cfc24",
+        "sha256": "a6526aab9f1fa35f948179bfd5e5d263fe4e226734abf5d478927c6605ae4575",
+        "status": "partial"
+      }
+    }
+  ],
+  "capture_tree": "507b9368ca3c1ec52d758cbeeed0bd64ab7342b8",
+  "driver_sha256": "06a0c915a48b6d28eb57a7a35e07fc92a683c278516cfffc81428384c4f59f92",
+  "inputs": {
+    "all_published_d3plot_git_blobs_verified": true,
+    "ansys_revision": "f23145746df5a2711d5144bdcecf2bdca01bcdf4",
+    "archive_sha256": "b4933c1089244436eef041e3af58f2610e1b7f618bb0f9cce37bcffb58889662",
+    "deck_url": "https://lsdyna.synopsys.com/wp-content/uploads/2023/01/contact.projectile.k.gz",
+    "input_bytes": 1022719,
+    "readme_sha256": "2adf393ac48114c8e3aa952113a9ba9d465c2e32e670060071285b76bcedc347"
+  },
+  "modules_sha256_lf": {
+    "examples/workflows/paired_identify.py": "c8815833de5a6a304b819fd223cba106f47010428b71b1898b3c53bed4187707",
+    "examples/workflows/paired_inventory.py": "84896018e086af81948444a82334baa7da4bfa2c84dcd7e7188ed77d2c444422",
+    "examples/workflows/sequential_parts.py": "47270525a0986f487b8d0da563ee5e93fb1d2c10da57288ac3dc2085fccbe519",
+    "src/ls_prepost_mcp/domain/model/basic_elements.py": "2ab7300d881e801a37a3c974519212cbcaf99972119f46f0e44a70e7b5911182",
+    "src/ls_prepost_mcp/domain/model/fields.py": "6b9f71e618b23f0d8984fa54052915968803174acd0a0e3c57a0adb491a6c747",
+    "src/ls_prepost_mcp/domain/model/geometry.py": "54c55bc624f49c98da7937166f24f94da33e6b70c20de325ffedf32760608bd9",
+    "src/ls_prepost_mcp/domain/model/schema.py": "d15aa6293528d8a80c45fe58479c852226103e22906ac17b6d921c69fa91495c",
+    "src/ls_prepost_mcp/domain/model/tables.py": "3e7477b8e058ce7c09c2e24d10eb5c100bb17e4a3c56fb22f5d04be485157589",
+    "src/ls_prepost_mcp/domain/results/lasso_backend.py": "5cf0ef245b3d65643b138ee8fe0a53e6553dfb0abd3bb65b608ab9fd4d6ef039",
+    "src/ls_prepost_mcp/field_metrics_tools.py": "251d552b74dbd0af6f44722ef2d2955d8dc4204d2858c6e7dc1c8821f7812654",
+    "src/ls_prepost_mcp/post_tools.py": "d0d05593e17d262aceb7f9d773c2bb0b486e9e15c431ef9b3674dd204043ede0",
+    "src/ls_prepost_mcp/result_overview.py": "b772d0a05d3d48014c2904f1cb821b3d6b13088c27e5d1e53410c17d65a25332",
+    "src/ls_prepost_mcp/tensor_field.py": "c3ea64a3a74c57e765dd52d30d446fe5220cdf8343dfdd683a96d9ad5f48db3d",
+    "tests/test_sequential_parts.py": "ba2c92e62083f12be8d0d10fa16153ca818706716f992d3ea1d7ff90ad837d06",
+    "tests/test_sequential_parts_minimal.py": "2164d2429de2e0da3c0d651137eb73bd0e78b8a108437c70ac9519b8652c9dfb"
+  },
+  "reference": {
+    "connectivity_ids": 45312,
+    "coordinates": 23004,
+    "max_coordinate_delta": 0,
+    "nodes": 7668,
+    "owners": 5664,
+    "principal_check": {
+      "1": {
+        "absolute_difference": 0.0,
+        "max_from_principal_values": 0.01781219129349309,
+        "within_1e_minus_14": 1
+      },
+      "2": {
+        "absolute_difference": 5.204170427930421e-18,
+        "max_from_principal_values": 0.010000000000000007,
+        "within_1e_minus_14": 278
+      }
+    },
+    "raw_geometry_offsets": [
+      512,
+      184544,
+      592352
+    ],
+    "solids": 5664,
+    "stress_components": 30300
+  },
+  "result": {
+    "csv": "solid-stress.csv",
+    "family_sha256": {
+      "d3plot": "743d026b2b4e76830079dae0b5e65971a6e90db6254ff595eebca5902790e398",
+      "d3plot01": "214361a30424baf5bda8375761f9429d5f2d6311ea631ae1ea3ad68840d23193",
+      "d3plot02": "e1b0e21f310194ef8838bff62bb2b6bb8dc04112502e2c3e866898de30e42158",
+      "d3plot03": "4625cf2f448b473e680caffdf2ddadb9bb4d1c5b324a2f2990c74248bfb3d28d",
+      "d3plot04": "e7d2f8fb78b10bd1ce7c86a94f758caac12d68e27fb627763d5c3bf6c74ec95c",
+      "d3plot05": "e01f3c9d328f8c76cb21060ae4fd843842e93c0f2db3d22f1320eb2f6cc5e2dc",
+      "d3plot06": "8161152eb1db5c6954190eeb1ba2b1fbbe92d93c0460176b8c2ee2eb2b369d9e",
+      "d3plot07": "ae041e1600a98a5404bd7260ddcdac83765d00a7c742f9fec574afcba8111118",
+      "d3plot08": "3e9d2f2f9a0447453a729416358192b171d855917ad6daa15e9f1490901b4f3a",
+      "d3plot09": "d93c03430a63cd81feeaf1e5f613176562cfc5a779a456a8b5fac7733f7c3023",
+      "d3plot10": "3fcc5ef7130697b56893ca64ffff97b17215df42f647d076998fbc8a2525dc9e",
+      "d3plot11": "fdd6e41016998f67690d151036b642e68e666be8a93e1063799c6deb6a0e9aad",
+      "d3plot12": "81b4a684c827676a95230cdd63fac8c718b324b58b6e2099d8f17655c772f642",
+      "d3plot13": "6f9f85dca22c7abef1e7106df5d11cdbb15d73d0cb82983a799140e2541db7cc",
+      "d3plot14": "56c296db9c2c31d9968e02a643a79f6942592100d0051d457dfbbd4a824f0a1b",
+      "d3plot15": "13b0f52d90d1f1ee70e697a89e9812c7e72ee35ca8849d355d3f4a525c6548d2",
+      "d3plot16": "b8f351216b283edbc4739d7795c00e318a0cb3b32a5c6618aee2e182ec53dd17"
+    },
+    "input_status": "partial",
+    "keyword_sha256": "1cb05cf9205f4c107d77d7bdda8d5878d5ea10deeac5aa971b413340143a4183",
+    "nodes": 7668,
+    "parts": [
+      {
+        "active": 1491,
+        "declared_pid": 1,
+        "deleted": 373,
+        "keyword_title": "Projectile",
+        "max_von_mises": {
+          "element_id": 1722,
+          "equal_maxima": 1,
+          "value": 0.01781219129349309
+        }
+      },
+      {
+        "active": 3559,
+        "declared_pid": 2,
+        "deleted": 241,
+        "keyword_title": "Plate",
+        "max_von_mises": {
+          "element_id": 2276,
+          "equal_maxima": 33,
+          "value": 0.010000000000000002
+        }
+      }
+    ],
+    "raw_field_sha256": "196d68ad5e68c16e2bbe343a88b29f21562a16b8616b46f5af65b90f52af8591",
+    "scope": "Keyword Part IDs for this exact mesh pair only. Bare d3plot user IDs remain unconfirmed.",
+    "sequential": {
+      "narbs": 13348,
+      "nsort": 1,
+      "numbering_offset_bytes": 592352,
+      "word_bytes": 8
+    },
+    "sha256": "b81593f8a4019def00e85dbf83fcd8f6de6aa4d55e72a13b729f9e8ef0239347",
+    "solids": 5664,
+    "state": 16,
+    "stored_point": 1,
+    "time": 70.02789652944806,
+    "units": "as_stored"
+  },
+  "scope": "Explicitly paired keyword registration only. No native or solver calls. No standalone PID inference.",
+  "source_snapshot_sha256": "87953a212b0105262c45544cc2c081a8b077f83a0b708d601bb4b96e6eff67e2",
+  "standard_elements_comparison": {
+    "basic": "3.12",
+    "basic_log_sha256": "5c919d68136b11c126107f2fa325394be2b40d68230c8c3b78122635fbe7de97",
+    "full_junit_sha256": "46b37619f3dc9f4f780f86be66793039030595fb01007c8d63a58ea91298498a",
+    "full_test_cases": 46,
+    "method": "LASSO arrays read in the full environment. Both readers checked the same original keyword and binary geometry.",
+    "named": "3.11",
+    "named_log_sha256": "a52443d8b85a97baf631c79601b7206403924fef56d464a1c22b1d142f1d2f70",
+    "sha256_mesh_summary_and_eid_map": "e5e03b025ed9502caccc4df74c4cd08a3af8a18c245df02fb6165908efa57c95",
+    "source_sha256": "b6ee5cbbfdbc426e5aec969701464e7a960e545f3881ad369f5f3c69e008f401"
+  }
+}

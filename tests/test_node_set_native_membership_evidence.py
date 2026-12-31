@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from tools.contact_geometry_evidence import read_evidence
+from tools.contact_geometry_evidence import INDEX, read_evidence
 from tools.verify_node_set_user_ids import PRODUCT_PATHS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,6 +77,7 @@ def _source_binding(data, *, current):
         assert actual == item["git_blob_id"], "Recorded membership source identity changed: " + item["path"]
         if current:
             assert actual == git("rev-parse", "HEAD:" + item["path"]).decode().strip(), "Native membership evidence is stale: " + item["path"]
+            assert actual == git("hash-object", "--", item["path"]).decode().strip(), "Uncommitted source drift: " + item["path"]
         if "repository_lf_sha256" in item:
             source = git("show", data["actual_git_revision"] + ":" + item["path"])
             assert hashlib.sha256(source.replace(b"\r\n", b"\n")).hexdigest() == item["repository_lf_sha256"]
@@ -99,6 +100,29 @@ def test_current_membership_evidence_binds_consumer_producer_and_test_sources():
     data = evidence(current=True)
     _source_binding(data, current=True)
     _finite_membership(data)
+
+
+def test_membership_refresh_seals_the_selected_and_previous_captures_separately():
+    context = json.loads(INDEX.read_text(encoding="utf8"))
+    previous = context["previous_current_before_include_transform_native"]["P04"]
+    selected = context["current"]["P04"]
+    assert previous["path"] == "docs/decisions/evidence/spc-policy-source-refresh/p04-membership/evidence.json"
+    assert previous["path"] != selected["path"]
+    jobs = set()
+    for entry in (previous, selected):
+        path = ROOT / entry["path"]
+        assert path.resolve().is_relative_to((ROOT / "docs/decisions/evidence").resolve())
+        raw = path.read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(raw).hexdigest() == entry["sha256_lf"]
+        data = json.loads(raw)
+        report = path.with_name("report.md").read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(report).hexdigest() == entry["report_sha256_lf"] == data["report_sha256_lf"]
+        assert data["actual_git_revision"] == entry["actual_git_revision"]
+        assert data["source_snapshot_sha256"] == entry["source_snapshot_sha256"]
+        assert len(data["product_source_identity"]) == entry["product_sources"] == 13
+        assert data["task_status"] == "partial" and data["task_acceptance_complete"] is False
+        jobs.add(data["native_run"]["job_id"])
+    assert len(jobs) == 2
 
 
 def test_historical10_keeps_its_actual_sources_without_certifying_current13():

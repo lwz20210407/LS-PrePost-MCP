@@ -89,13 +89,31 @@ def _compare(native_overview, pytestconfig, record_property, name, corpus_id, st
         native_process={key: process.get(key) for key in ("pid", "returncode", "timed_out", "graphics", "launch_mode")},
         argv_uses_nographics="-nographics" in process.get("argv", []),
         status=result.status, checks=checks, reader_backend=data.get("lasso_backend"),
+        part_id_scope=data.get("part_id_scope"), part_title_mapping=data.get("part_title_mapping"),
+        parts=data.get("parts"), warnings=list(result.warnings),
         states=data.get("states"), native_states=native.get("states"), comparison=data.get("comparison"),
         reader_times=data.get("times"), native_times=native.get("times"))
     directory.mkdir(parents=True, exist_ok=True)
     proof = directory / "verified.json"
     proof.write_text(json.dumps(evidence, allow_nan=False, indent=2) + "\n", encoding="utf-8")
     record_property("native_evidence", str(proof))
-    assert result.status == "succeeded", result.error
+    assert result.error is None
+    expected = {"lasso_overview": "passed", "backends_agree": "passed"}
+    if name in {"projectile", "long-unconfirmed"}:
+        # These inputs have only part_titles_ids. Even an exact native time
+        # match cannot promote those title ordinals to confirmed user IDs.
+        assert result.status == "partial" and result.warnings
+        assert data["part_id_scope"] == "unconfirmed_title_ids"
+        assert data["part_title_mapping"] == "unconfirmed"
+        assert data["parts"] and all(p["title"] is None for p in data["parts"])
+        expected["part_identity"] = "missing"
+    else:
+        assert result.status == "succeeded"
+        assert data["part_id_scope"] == "stored_user_ids"
+        assert data["part_title_mapping"] == ("internal_ordinal" if name == "bolt" else "stored_user_ids")
+        if name == "long":
+            assert data["parts"] == [{"id": 5, "title": "long-state-regression"}]
+    assert checks == expected
     assert data["states"] == native["states"] == states
     assert checks["backends_agree"] == "passed"
     assert data["comparison"]["state_counts_equal"] and data["comparison"]["times_equal"]
@@ -106,11 +124,12 @@ def _compare(native_overview, pytestconfig, record_property, name, corpus_id, st
     assert evidence["source_unchanged"] and evidence["directory_unchanged"]
 
 
-def test_long_state_inventory_agrees_with_native_batch(native_overview, pytestconfig, record_property):
+@pytest.mark.parametrize("name", ["long", "long-unconfirmed"])
+def test_long_state_inventory_agrees_with_native_batch(native_overview, pytestconfig, record_property, name):
     import numpy as np
     from lasso.dyna import ArrayType, D3plot
 
-    directory = pytestconfig._native_root / "long" / "source"
+    directory = pytestconfig._native_root / name / "source"
     directory.mkdir(parents=True)
     source = directory / "d3plot"
     plot = D3plot()
@@ -122,6 +141,8 @@ def test_long_state_inventory_agrees_with_native_batch(native_overview, pytestco
     arrays[ArrayType.element_solid_ids] = np.array([101])
     arrays[ArrayType.element_solid_node_indexes] = np.arange(8).reshape(1, 8)
     arrays[ArrayType.element_solid_part_indexes] = np.array([0])
+    if name == "long":
+        arrays[ArrayType.part_ids] = np.array([5])
     arrays[ArrayType.part_titles_ids] = np.array([5])
     arrays[ArrayType.part_titles] = np.array([b"long-state-regression"])
     arrays[ArrayType.global_timesteps] = np.linspace(0., 2., 2001)
@@ -130,4 +151,4 @@ def test_long_state_inventory_agrees_with_native_batch(native_overview, pytestco
     arrays[ArrayType.element_solid_is_alive] = np.ones((2001, 1))
     plot.write_d3plot(str(source))
     del plot
-    _compare(native_overview, pytestconfig, record_property, "long", None, 2001, source)
+    _compare(native_overview, pytestconfig, record_property, name, None, 2001, source)

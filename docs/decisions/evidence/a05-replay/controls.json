@@ -1,0 +1,224 @@
+{
+  "version": "4.13.0.1",
+  "named_macro_exec_verified": false,
+  "checks": [
+    {
+      "case": "nested-control",
+      "mode": "runc",
+      "events": [
+        "ready",
+        "alpha",
+        "beta",
+        "done"
+      ],
+      "outputs": []
+    },
+    {
+      "case": "load-only",
+      "mode": "runc",
+      "events": [
+        "ready",
+        "done"
+      ],
+      "outputs": []
+    },
+    {
+      "case": "raw",
+      "mode": "runc",
+      "events": [
+        "ready",
+        "alpha",
+        "beta",
+        "done"
+      ],
+      "outputs": []
+    },
+    {
+      "case": "loaded-raw",
+      "mode": "runc",
+      "events": [
+        "ready",
+        "alpha",
+        "beta",
+        "done"
+      ],
+      "outputs": []
+    },
+    {
+      "case": "raw-order",
+      "mode": "runc",
+      "events": [
+        "ready",
+        "beta",
+        "alpha",
+        "done"
+      ],
+      "outputs": []
+    },
+    {
+      "case": "raw-one",
+      "mode": "runc",
+      "events": [
+        "ready",
+        "alpha",
+        "done"
+      ],
+      "outputs": []
+    },
+    {
+      "case": "compiled",
+      "mode": "runc",
+      "events": [
+        "ready 4 1 0",
+        "done 4 1 1 79"
+      ],
+      "outputs": [
+        "picked.k"
+      ]
+    },
+    {
+      "case": "load",
+      "mode": "runc",
+      "events": [
+        "ready 4 1 0",
+        "done 4 1 0"
+      ],
+      "outputs": []
+    },
+    {
+      "case": "forward",
+      "mode": "runc",
+      "events": [
+        "ready 4 1 0",
+        "done 4 1 1 137"
+      ],
+      "outputs": [
+        "alpha.k",
+        "beta.k"
+      ]
+    },
+    {
+      "case": "reverse",
+      "mode": "runc",
+      "events": [
+        "ready 4 1 0",
+        "done 4 1 1 79"
+      ],
+      "outputs": [
+        "alpha.k",
+        "beta.k"
+      ]
+    },
+    {
+      "case": "plain",
+      "mode": "runc",
+      "events": [
+        "ready 4 1 0",
+        "done 4 1 1 137"
+      ],
+      "outputs": [
+        "alpha.k",
+        "beta.k"
+      ]
+    },
+    {
+      "case": "bound",
+      "mode": "runc",
+      "events": [
+        "ready 4 1 0",
+        "done 4 1 1 79"
+      ],
+      "outputs": [
+        "picked.k"
+      ]
+    },
+    {
+      "case": "untyped",
+      "mode": "runc",
+      "events": [
+        "ready 4 1 0",
+        "done 4 1 1 79"
+      ],
+      "outputs": [
+        "picked.k"
+      ]
+    },
+    {
+      "case": "literal",
+      "mode": "runc",
+      "events": [
+        "ready 4 1 0",
+        "done 4 1 1 79"
+      ],
+      "outputs": [
+        "picked.k"
+      ]
+    },
+    {
+      "case": "swap",
+      "mode": "runc",
+      "events": [
+        "ready 4 1 0",
+        "done 4 1 1 137"
+      ],
+      "outputs": [
+        "picked.k"
+      ]
+    },
+    {
+      "case": "single",
+      "mode": "runc",
+      "events": [
+        "ready 4 1 0",
+        "done 4 1 1 79"
+      ],
+      "outputs": [
+        "alpha.k"
+      ]
+    },
+    {
+      "case": "shell",
+      "mode": "runc",
+      "events": [
+        "ready 4 1 0",
+        "done 4 1 1 103"
+      ],
+      "outputs": [
+        "picked.k"
+      ]
+    },
+    {
+      "case": "part",
+      "mode": "runc",
+      "events": [
+        "ready 4 1 0",
+        "done 4 1 1 103"
+      ],
+      "outputs": [
+        "picked.k"
+      ]
+    },
+    {
+      "case": "text",
+      "mode": "runc",
+      "events": [
+        "ready 4 1 0",
+        "done 4 1 1 79"
+      ],
+      "outputs": [
+        "picked.k"
+      ]
+    },
+    {
+      "case": "number",
+      "mode": "runc",
+      "events": [
+        "ready 4 1 0",
+        "done 4 1 1 79"
+      ],
+      "outputs": [
+        "picked.k"
+      ]
+    }
+  ]
+}

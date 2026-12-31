@@ -1,0 +1,3301 @@
+{
+  "schema": "P08/P04-assembly-replay/v1",
+  "native": false,
+  "solver": false,
+  "previous": {
+    "head": "ecfc14c6f4c1d07c3f37e2a2da76cbe507d22858",
+    "tree": "92be993ce0bc340f26b38b9f4c44f9d261f8fe74",
+    "snapshot": "7b8ed58792a1c93395e10d96bca548143c7dab713da67a0e654182cceb66b039",
+    "count": 1401,
+    "name": "cont27-captureD79"
+  },
+  "current": {
+    "head": "3b497c6068c2c70b976ac9592892546dedab384b",
+    "tree": "b24aa2a8a5b1b4373bc6ec1ecfc644e084ff6417",
+    "snapshot": "3e04c8da4e7e6fe5f10268387ee2007a600004e847fa8d65664a8868dc4dacf1",
+    "count": 1407,
+    "name": "cont27-captureD80"
+  },
+  "validation": {
+    "driver": "772121fd02d5bf71f375dc324aa799380d9e3091151f70c29a4b919eb5d6cdd0",
+    "comparison": "6cfa6e38e59b48dc64a62aa22aa05769dcb6cc8ee19f6e8c9d86ffc4f458b292"
+  },
+  "offset": {
+    "inputs": {
+      "single": {
+        "main.k": "6c543531375fa472173642fb3ba93a54a2e8b2484ed340a03ccdeda465e5d000",
+        "plate.k": "7ed659cb0a72cd17612f0e5f146a0252fe314d4a274fa9cd5655408dcc107407"
+      },
+      "repeat": {
+        "main.k": "fbf7bca7af2c954ecea54286bd7fa4bb91cc30626bbe64d7c76e246c9f508931",
+        "plate.k": "7ed659cb0a72cd17612f0e5f146a0252fe314d4a274fa9cd5655408dcc107407"
+      },
+      "auto": {
+        "main.k": "af1c1110de2babe972f5d1323d29460a18acb6d6a612bf7c13bb8dc787d73f4c",
+        "plate.k": "7ed659cb0a72cd17612f0e5f146a0252fe314d4a274fa9cd5655408dcc107407"
+      }
+    },
+    "operations": {
+      "query": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "source/main.k",
+          "selector": {
+            "entity_type": "node",
+            "predicate": {
+              "kind": "ids",
+              "ids": [
+                1
+              ]
+            }
+          }
+        }
+      },
+      "make": {
+        "operation": "create_entities",
+        "arguments": {
+          "model": "source/main.k",
+          "entities": [
+            {
+              "op": "create_set",
+              "kind": "node",
+              "sid": 90,
+              "selector": {
+                "entity_type": "node",
+                "predicate": {
+                  "kind": "ids",
+                  "ids": [
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "ids": {
+        "operation": "mesh_ops",
+        "arguments": {
+          "model": "source/main.k",
+          "operations": [
+            {
+              "op": "transform_nodes",
+              "translate": [
+                0,
+                1,
+                0
+              ],
+              "ids": [
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "selector": {
+        "operation": "mesh_ops",
+        "arguments": {
+          "model": "source/main.k",
+          "operations": [
+            {
+              "op": "transform_nodes",
+              "translate": [
+                0,
+                1,
+                0
+              ],
+              "selector": {
+                "entity_type": "node",
+                "predicate": {
+                  "kind": "ids",
+                  "ids": [
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "global": {
+        "operation": "mesh_ops",
+        "arguments": {
+          "model": "source/main.k",
+          "operations": [
+            {
+              "op": "transform_nodes",
+              "translate": [
+                0,
+                1,
+                0
+              ],
+              "selector": {
+                "entity_type": "node",
+                "predicate": {
+                  "kind": "ids",
+                  "ids": [
+                    101
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "box": {
+        "operation": "mesh_ops",
+        "arguments": {
+          "model": "source/main.k",
+          "operations": [
+            {
+              "op": "transform_nodes",
+              "translate": [
+                0,
+                1,
+                0
+              ],
+              "selector": {
+                "entity_type": "node",
+                "predicate": {
+                  "kind": "box",
+                  "minimum": [
+                    -0.1,
+                    -0.1,
+                    -0.1
+                  ],
+                  "maximum": [
+                    0.1,
+                    0.1,
+                    0.1
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "legacy": {
+        "operation": "mesh_ops",
+        "arguments": {
+          "model": "source/main.k",
+          "operations": [
+            {
+              "op": "transform_nodes",
+              "translate": [
+                0,
+                1,
+                0
+              ],
+              "select": {
+                "box": [
+                  -0.1,
+                  -0.1,
+                  -0.1,
+                  0.1,
+                  0.1,
+                  0.1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "edit": {
+        "operation": "edit_keywords",
+        "arguments": {
+          "model": "source/main.k",
+          "edits": [
+            {
+              "op": "transform_nodes",
+              "translate": [
+                0,
+                1,
+                0
+              ],
+              "selector": {
+                "entity_type": "node",
+                "predicate": {
+                  "kind": "ids",
+                  "ids": [
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "profiles": {
+      "full": {
+        "single-query": {
+          "previous": {
+            "request": "3047cb84d4645a88e3af5e4766ca5e4f6ff0ff5f09ec60b535b716a992fff872",
+            "response": "2f361a11a2a4ea0d1663476aa80457f109cb38d64a207d53481a16cd95944f3e",
+            "job_id": "66197b34d43549bcb87df9d0b50e52f1",
+            "status": "failed",
+            "error": "Transformed/opaque Include coordinates are not certified for entity identity",
+            "candidate": null,
+            "artifacts": 0
+          },
+          "current": {
+            "request": "0ebb7f06bb4a384b79047c0e0a6200ab945450655ad9b5295b639d279ca71ca0",
+            "response": "d2349634d1d4bda6f6a398cbc4fbdb50357747d5b0291abcb10a0cba6008a535",
+            "job_id": "e2f9bf6bfd28455885af4867afbeb672",
+            "status": "failed",
+            "error": "Transformed/opaque Include coordinates are not certified for entity identity",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "single-make": {
+          "previous": {
+            "request": "615c98054eff1d20c670c66d4bdb166f2a8e052c0d0bce306dc2174385e7f97f",
+            "response": "1b3d4ec5d65f290ba66aee91f45681d6867181e19c80f0bd46329baa11a173d6",
+            "job_id": "36169d9a0bc84429b03811c15bc4c58f",
+            "status": "failed",
+            "error": "Unsupported: Set creation for transformed/offset Includes requires resolved assembly IDs",
+            "candidate": null,
+            "artifacts": 0
+          },
+          "current": {
+            "request": "2a536c1175aa1d47b331fc0ca99ebe4316b0c78e5cf0d4a831af2f1eee3221b6",
+            "response": "6ecea4718ad49b7b311caf87bbd8d89a196975014bf50854df1dc75e91789186",
+            "job_id": "3ca10c8397714772832f989ec1d405ca",
+            "status": "failed",
+            "error": "Unsupported: Set creation for transformed/offset Includes requires resolved assembly IDs",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "single-ids": {
+          "previous": {
+            "request": "07964e9f44805c8bd67ac920a9855b5be9a01616dc1a3a8b4bba125a430c818f",
+            "response": "a8acaa6ca96b708ad182fa70acdae655517f4af67872cc68c3023a714f6d45c5",
+            "job_id": "3cf677c5bf2d4d6c91454c184b4cc651",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "6c543531375fa472173642fb3ba93a54a2e8b2484ed340a03ccdeda465e5d000",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "25a8e055bcff2ab3532c4d6b620c0b2a18d3bc13d22abc32ef0d05cb09763448",
+            "response": "0cada668e33c6bd49dfbac51f4ad8ccd3b897fa6f15f4c0e073474699daeb0da",
+            "job_id": "babd127d530142a586a75abfe37e8019",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "single-selector": {
+          "previous": {
+            "request": "08232487f45920464064c717fc6a32e92e6a1e9a16aec15eac0171d9e88b86bd",
+            "response": "dbab2ebd4b84f4473a138621fb17d9e7dac6811ab91a115fc0f82c582a6713b0",
+            "job_id": "363601bad35a4ecd89435c7e1985bc48",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "6c543531375fa472173642fb3ba93a54a2e8b2484ed340a03ccdeda465e5d000",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "5a36aed17c6f88f797cf06e7503b81bfe4b3a7583fec9db9420df8011964900f",
+            "response": "f8a88a8ace325e56187a420ceb6f4ed20db1cef967beec4bb3432d51f7a20c7e",
+            "job_id": "069965b0d1f84fb1b7343b39322e2d24",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "single-global": {
+          "previous": {
+            "request": "5c1bad1faef68c947743dd44bc0c5358f670a9698576b8f3dd2ba9704a277de0",
+            "response": "c8d9814249156bc54e1ff560347fb54262d88ba534d3a4e9a6653972222caec0",
+            "job_id": "1f2e06493c994050a529bc329cdaac3b",
+            "status": "failed",
+            "error": "FieldError: 1 node IDs are not defined, e.g. [101]",
+            "candidate": null,
+            "artifacts": 0
+          },
+          "current": {
+            "request": "af86036458668f07814ca7d82bf2fc8873e836e07a300d6a08ebb5dffb9a46ec",
+            "response": "1fe14b120117dc418a1350ccc20ecaef6b60a1c7aee3cea91c941685d9e69227",
+            "job_id": "bc57bf30ff804ab68d2167fe0dd4b1be",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "single-box": {
+          "previous": {
+            "request": "bf7aaeb9f28719f3cf5f861689739326a2871d16e102165437d525d8cd989cfb",
+            "response": "a4ffb2e731919d0f87652153ceee40953c09bc4af4716ffc0e9315ac0fd5131f",
+            "job_id": "b0fbfc7b68dd456fbf622462455cfe78",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "6c543531375fa472173642fb3ba93a54a2e8b2484ed340a03ccdeda465e5d000",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "aa3ce365500d418dea627aec198089951cbfce33119f7b411eeb22effe44139d",
+            "response": "0a73855322fa080bc43af7bcd46c2c271e7ad9adc5199a81abddff816d264ea8",
+            "job_id": "a9028ff39e0142f6bb3c9d26e32a75e9",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "single-legacy": {
+          "previous": {
+            "request": "7e4f099d5c3d6c558867b0412a5c05f07bea273b49b28308d8590706559a3924",
+            "response": "2679495e68e8b796527bcc973c34b3b70fe73cc8671820d39e4ec47e53af68b1",
+            "job_id": "f1faad60b0bf45759493a22bd9c11c10",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "6c543531375fa472173642fb3ba93a54a2e8b2484ed340a03ccdeda465e5d000",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "a2db9bce398879461fe2296d69f17d90a4d46d3228cfabe3f0c05a28832a8006",
+            "response": "d4587b20f7aa6797c9b365b2fa200dfc61dfc38ce413317fd70edea66819b227",
+            "job_id": "a599534e4377430a8eee8581156ab0d0",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "single-edit": {
+          "previous": {
+            "request": "50f2277844631c184f202f1d2c38867a3730faa8d834aa0a143cb264ca4acf39",
+            "response": "8ab5ccf4c502b475b998335dcf3bef55cced76b57c5e5eea59f35b420621d813",
+            "job_id": "fe75d3eff30e4f829bbe5aeccfcf1a84",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "6c543531375fa472173642fb3ba93a54a2e8b2484ed340a03ccdeda465e5d000",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "0bf220b65f77094ddc5d448d908e6b307d229e7ddb56e3479c2d6aa651afca63",
+            "response": "d1d5792a5ae43854e26998f2b54c62f7e683a05b0625d92bcf587e0ad2944892",
+            "job_id": "96567e372bac49ab9ede53a08eb9862f",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "repeat-query": {
+          "previous": {
+            "request": "f3cb178f91248ceda712ddbc89adb385f6bd170e4cc4a583ee72902492abec2d",
+            "response": "35edd7210e67853767277cdc42023069be98dd2e59777202e9710f3c5e95cee6",
+            "job_id": "8437258c17d344ebba0bbd852789572c",
+            "status": "failed",
+            "error": "Transformed/opaque Include coordinates are not certified for entity identity",
+            "candidate": null,
+            "artifacts": 0
+          },
+          "current": {
+            "request": "71a1c7309f28c942a382ba6d205c9c2af588ee8af70ba0ee122496bee132df0d",
+            "response": "79404d33d28f20e9b6c22821195ac1dc978278e4ab3f144b64aeb99f5aee47ab",
+            "job_id": "dc7284f56ed74f358529eff396c83a07",
+            "status": "failed",
+            "error": "Transformed/opaque Include coordinates are not certified for entity identity",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "repeat-make": {
+          "previous": {
+            "request": "b5d10e87b193cc6b819a255f950e281a9df1428d810da4323b485dc294bd0472",
+            "response": "15c96f8eeab4216a729f1877a172668cf6934202c8907ead453b351c0e87732c",
+            "job_id": "1ecd390278204a9aafc3db2ef8e0bbcb",
+            "status": "failed",
+            "error": "Unsupported: Set creation for transformed/offset Includes requires resolved assembly IDs",
+            "candidate": null,
+            "artifacts": 0
+          },
+          "current": {
+            "request": "5f133ba0998d4e7be8d54db770cff86d75de69104b89963009ed474c7e58e249",
+            "response": "5d8b74010f6b465b6ed6f233ccdcf9bf2756b2aff4fb7c6476712f09a4352b0f",
+            "job_id": "539f1cce61134501aa9944f59e8ae9e2",
+            "status": "failed",
+            "error": "Unsupported: Set creation for transformed/offset Includes requires resolved assembly IDs",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "repeat-ids": {
+          "previous": {
+            "request": "b88de02e510bbdfbd20fc0b057cda42653b62768ecc358ee96408b940a8735d2",
+            "response": "dc04443f7d18aecf9b4cfe25c09add76376a161443b64441c261587e713359c9",
+            "job_id": "a1bc9118afcb4712950d6ab0bd2f7b25",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "fbf7bca7af2c954ecea54286bd7fa4bb91cc30626bbe64d7c76e246c9f508931",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "981a355d4623fb774b0f1fa682ab01aac2a35f46dff951c8cc355befc7aaf867",
+            "response": "f2f66a2c8fe7804aecba1fdc6c3ad200f12c6e46d4be16fb445c2c4c148ac7f3",
+            "job_id": "7f757df8208f4b3894ceb1438908d393",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:8. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "repeat-selector": {
+          "previous": {
+            "request": "cee9ef3c8dd1a557d3602389a746f47e6de8a1fe18bcfc3a3ce248efdc377c0f",
+            "response": "52ab55a5afbc49f25a728253a371158bf1451ece024fcc82e5caba9004e58b36",
+            "job_id": "aa576e22d341426b9eb1e90bec934fc3",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "fbf7bca7af2c954ecea54286bd7fa4bb91cc30626bbe64d7c76e246c9f508931",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "a3b20fe00eed0893fc947d3abf41d5059701f8f987956b1c17956c72f34d9f35",
+            "response": "63292f32531cbbbd2e136d211e16c76b1de7371d67a17102911b04fe9a3472c0",
+            "job_id": "2b284b6f8b0a4f078b8d34d13d37f998",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:8. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "repeat-global": {
+          "previous": {
+            "request": "ecd6777ada9a3b9530f5dfa0f232349123d179dbded1f4c69ed8e7d27af45605",
+            "response": "9c7acd7b1f98128bf4d5b64be9257177e9a48e42fccadad62385e3ec404559c5",
+            "job_id": "c66e19e4943e4ed7a7e76a15929a8761",
+            "status": "failed",
+            "error": "FieldError: 1 node IDs are not defined, e.g. [101]",
+            "candidate": null,
+            "artifacts": 0
+          },
+          "current": {
+            "request": "b3c1c668ff7a44485e252911ad975b8777d643fa0f0738ff02289e5f1508f477",
+            "response": "8fbd1b76f580ece3c929f970b589f5c44c7f6f079c10df50d4340aa38a0c7931",
+            "job_id": "9b48d1d6f3224122b091d82408bcab51",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:8. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "repeat-box": {
+          "previous": {
+            "request": "132b15b85d3d9a58e9f7d6a8862f2ab3efd0481ff41e8ac1f44dcd328c3e282a",
+            "response": "1b601caada4ca80327f65a0ef4964c101b4f7f4dfeac1c2fd32c5154b702e95f",
+            "job_id": "a83eb8c7604d4e0695e9983615a727fb",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "fbf7bca7af2c954ecea54286bd7fa4bb91cc30626bbe64d7c76e246c9f508931",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "0f60782560709af58572657dbbd0f1b1569bb6c5ddd484a501ee4b69901a555d",
+            "response": "7a41ba52baa1ec8a5868ea36043768911af5763420653a76851c2cf471eb356a",
+            "job_id": "99591ea778f94552b6173e964d22e81b",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:8. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "repeat-legacy": {
+          "previous": {
+            "request": "8bbb40a3e6d8e91d47f9512416ae6c86916d7cbbceca76a0766104f7a60e44cb",
+            "response": "5b2fb3159fe5b653245cb1891ff998d38fc3116baf4b9e01c2fe9fa1e867e299",
+            "job_id": "afe56272092043b485658379e26e1ad0",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "fbf7bca7af2c954ecea54286bd7fa4bb91cc30626bbe64d7c76e246c9f508931",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "7fe826e700f271d2788c8dbdfa10e2c4acda0d8be6fdab5b5d9bfa2336782624",
+            "response": "5267ba234d7b1f44faa89ca86a6929727fcf89e7a7bad3615efb941cf0fccbbd",
+            "job_id": "51ff5d424eda42dcbbd65c2356bd0a3c",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:8. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "repeat-edit": {
+          "previous": {
+            "request": "0c9c3af748d27bdffa388cefb0d721d371d17bb5aca85d3b5b0b495e3fca1501",
+            "response": "64fc06bffabca8e806250ffc5c9ae2594779f5611fa97599eeb6a27c833df7a4",
+            "job_id": "6110562cb62d41e3a947370824187bb2",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "fbf7bca7af2c954ecea54286bd7fa4bb91cc30626bbe64d7c76e246c9f508931",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "8059eb79df4424a70506fde550932e873bd2f8a106e0dc0314b7ce32bb20bcd2",
+            "response": "1c5c25a5f0c4674d2e87dd14421524d8609a3d2b82e84aadccb7fde538959c1b",
+            "job_id": "62e8c3541b14461c85e7f07d2b1a0d01",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:8. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "auto-query": {
+          "previous": {
+            "request": "f23e1f5713886f4f25f9947fb2ca8675a865962d814c6968e90294ad24c0b9be",
+            "response": "9b44f869fb0f4f1274eacd4c738dc8413421687dc4ae5d7b30dc9ca3f907802e",
+            "job_id": "c4afc394d0ea4df0bb36ff393a50695f",
+            "status": "failed",
+            "error": "Only plain *INCLUDE is supported in this release: *INCLUDE_AUTO_OFFSET",
+            "candidate": null,
+            "artifacts": 0
+          },
+          "current": {
+            "request": "ec7f6f7e620bce551b945e07e12e8979df2310eb3e88457969b66a72fc44d784",
+            "response": "61f210af3389c2c73859afb51ece051df409bcd07ba82851d65a1c2a07cbe531",
+            "job_id": "f90e1112e74f42b4bc33e76ea5f68d6a",
+            "status": "failed",
+            "error": "Only plain *INCLUDE is supported in this release: *INCLUDE_AUTO_OFFSET",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "auto-make": {
+          "previous": {
+            "request": "d050504933ee7d1fd2460f88bad1775bb91c200fd08464db09c32d6017e72a4b",
+            "response": "549e4f3c73b597899615c087019aa72484dcf23e03b310d1b359e5434d389bdb",
+            "job_id": "4d2d4b93aaf0403483f48eacd77305b9",
+            "status": "failed",
+            "error": "Unsupported: Set creation for transformed/offset Includes requires resolved assembly IDs",
+            "candidate": null,
+            "artifacts": 0
+          },
+          "current": {
+            "request": "f10d16f76d0d803af51413e19b39a051437f010f396f07a74f359692e0bd5114",
+            "response": "c517e7493554ee0d4fa1a56939380ce6d8ff87cd5a4d68a8e344025db71d36ee",
+            "job_id": "64ce9e54b86a465ea14928a2d215d309",
+            "status": "failed",
+            "error": "Unsupported: Set creation for transformed/offset Includes requires resolved assembly IDs",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "auto-ids": {
+          "previous": {
+            "request": "25af03512c52f367f2d02fb5c64064e99e7ff0b3f06ef3e2dc909117126ec08f",
+            "response": "a88364e2c775991b785483418174db7f95d24bc6a90c21325b5f66da20e98965",
+            "job_id": "30d6a58aeb034786b13d392ebf6e37b5",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "af1c1110de2babe972f5d1323d29460a18acb6d6a612bf7c13bb8dc787d73f4c",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "48181db849c4e503ca4291f7d3a79b77ee1e0e2d2938de07a39eba5e0765c0fe",
+            "response": "4eb2f1d2e6f2d127d09d5271ae9ee6f6df3428faf7270e1f77b5dd99c781a1e9",
+            "job_id": "85b69a82aefe4090a11bfd481c8d9134",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_AUTO_OFFSET instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "auto-selector": {
+          "previous": {
+            "request": "1b184ecc9791e58a8ce957673c30e09df02c4f0d8444c7663c8712aefdd92875",
+            "response": "afc3900a1c156531a174eb99fa6593a0b1e42621c071702741f71d00cf67203a",
+            "job_id": "39a78039195d4b2baeb01388a3ed192e",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "af1c1110de2babe972f5d1323d29460a18acb6d6a612bf7c13bb8dc787d73f4c",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "86349116debb8f9e5220b8b0baa0820ef35a202fd701b90b2246d0f490f93aa6",
+            "response": "b7c17638a32a97eb542bad2aec2425ec8594e9649608682a34cacc91a8cdc6eb",
+            "job_id": "67eaa2a9845c41c9a5cc77fb1c74d819",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_AUTO_OFFSET instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "auto-global": {
+          "previous": {
+            "request": "b83cac56070f7e9628e99485e37a886250184b4b7c0a9682ed9418fc928705b5",
+            "response": "73d737a2fcdf3f88ea9b59b18d012a938c8300bd2e7902fe581fcb2f67c13e05",
+            "job_id": "492714e25d044fd0abcf2bbe2c8641d9",
+            "status": "failed",
+            "error": "FieldError: 1 node IDs are not defined, e.g. [101]",
+            "candidate": null,
+            "artifacts": 0
+          },
+          "current": {
+            "request": "d862f656fed8ce488d84c99a21b959e61d2e019dbcc8dc912d79d5222c618fcf",
+            "response": "99af0abeed1d91e11b5500e25b3a843821ce4881b84c27e6902d0d80254c097f",
+            "job_id": "910daf3cc05d4d4c8c0ba77ddd762c7b",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_AUTO_OFFSET instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "auto-box": {
+          "previous": {
+            "request": "df8fd92e21b6be7d50d36cf00a1879e18b6a42be88ece2035ca520ca77d2f72b",
+            "response": "86fd92ec132616fd7f0792604a5a99e031908b736d9601ecdd83a738cdd6b989",
+            "job_id": "0d3ad3887fec461db298aad8c5d47e09",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "af1c1110de2babe972f5d1323d29460a18acb6d6a612bf7c13bb8dc787d73f4c",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "eaaf26f4cea8b196a31be7a2ee08d738b59c12b1515ec10f55fcb9a3e3c148ba",
+            "response": "345490253233a3c0d4010361675c6ca14b74ccd58e55bb9a0afe7e9e8fab0b74",
+            "job_id": "fc51d33d97de4078a1a6ee574c343ef3",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_AUTO_OFFSET instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "auto-legacy": {
+          "previous": {
+            "request": "f9e43e84738f5624aa08eda8fa9acceba27a30c87eb2d883b6693e9385cc06e7",
+            "response": "4cfe46739c32f96e147036372fd8b233e1a519db21af60e0e0d74d1d01982f47",
+            "job_id": "68dd318f2c914fd3895f969083595993",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "af1c1110de2babe972f5d1323d29460a18acb6d6a612bf7c13bb8dc787d73f4c",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "00a0ff5df590f6d1a94120f2ea8f7a94ffaab808c1e2f75cc7d2fa87d334cc63",
+            "response": "b8ae524f7c6a8e0b671404a107cd0e4920ea392db934d481b58c588dc2480a95",
+            "job_id": "e012835c2fd04e7aa43480786ab77a83",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_AUTO_OFFSET instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "auto-edit": {
+          "previous": {
+            "request": "a6ac8867e30576ac6cee9a3c05d06e1d4940400563e5a3f181f41141467a6ed2",
+            "response": "17ecade196dd494301f1748e6bf1038cc2037692af9b71f584ac56b7f5fd36d9",
+            "job_id": "98d24f176ad440e89b8b0d624173be10",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "af1c1110de2babe972f5d1323d29460a18acb6d6a612bf7c13bb8dc787d73f4c",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "14586f9069ba9814d2c71cfec7fdb9af2e84904f5e3d8c6c0dd83d9c3784f484",
+            "response": "32f0af7cf409095e36a0a4ec38a41b6ff59e94de2c1e52499b99bcbdcc7e172f",
+            "job_id": "239205e1eb5e4467ab520e1fd82e5d4f",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_AUTO_OFFSET instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        }
+      },
+      "compact": {
+        "single-query": {
+          "previous": {
+            "request": "3db2df977b28518fe19ce618f07fbdfb76a41d3d2be60881d19762434aa40544",
+            "response": "fc703c9ed0142d18eacfd7e9df8a60dd44f20c5ed327b0afbcdcc5baf864ff69",
+            "job_id": "99a2d27d928e425fb53df7a1a15e8be0",
+            "status": "failed",
+            "error": "Transformed/opaque Include coordinates are not certified for entity identity",
+            "candidate": null,
+            "artifacts": 0
+          },
+          "current": {
+            "request": "1a4e34cb08e33de1e56203a1bd29509dfbd936f2182f5c116ca75e62ef2a7081",
+            "response": "75897cc7bf843e4b39b57a3da1aa532947bbec95a49eae1605a9ffc0b347e36c",
+            "job_id": "27bf2fb727dc49cd86fe97786a5c6387",
+            "status": "failed",
+            "error": "Transformed/opaque Include coordinates are not certified for entity identity",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "single-make": {
+          "previous": {
+            "request": "2dc7308c94f3a3cc2278b97a36037767c164931081ee38964ceab35165622930",
+            "response": "212c586371d4e3a2702c0c9fa5a58ec561c0620be05f62b7db007db6d25714e9",
+            "job_id": "0b7fe5b9f82b460ebd57ee31547e2719",
+            "status": "failed",
+            "error": "Unsupported: Set creation for transformed/offset Includes requires resolved assembly IDs",
+            "candidate": null,
+            "artifacts": 0
+          },
+          "current": {
+            "request": "65874552033aba37fe14d2be5a3231818990aca245788f3eb6c371eef0e40599",
+            "response": "b2e0fff0bc70d3df64288debb0fed1f2aaeec44e339bfa3ad244c4bf8a09f573",
+            "job_id": "da6b87cf9dfd42bea989b16672fffe46",
+            "status": "failed",
+            "error": "Unsupported: Set creation for transformed/offset Includes requires resolved assembly IDs",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "single-ids": {
+          "previous": {
+            "request": "5a146eec672b6329568d265f6d2e51f069899a9591ddabb0e9f9f6e65bc4a96c",
+            "response": "46b82ef72a0895777e21b08484a69115f8cf5e6c0f14d3817414deb9f4135563",
+            "job_id": "a7d254e4c7854d99bc414cdc90307159",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "6c543531375fa472173642fb3ba93a54a2e8b2484ed340a03ccdeda465e5d000",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "1ac2a805641e0dbfabf38daadcdc2fe2e1ad0e8efa405a649a17f1ca18b6c550",
+            "response": "0f321e1ec93469222b313637daf7824d67f49382253409e154c3084f1fc6c3dd",
+            "job_id": "607ba101645b4b23ab40257a955c3f07",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "single-selector": {
+          "previous": {
+            "request": "e51ccd268125de7c0c4929dfc0f6b71d26eb3d09586861745f93f7dce8ea72a8",
+            "response": "9dd9571cd00d03aa7400f635ab2affb3ee55f69eda8183a5be3b1cc24c4f8a47",
+            "job_id": "fefdaa1ba69d4849aed83e3cb0c12629",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "6c543531375fa472173642fb3ba93a54a2e8b2484ed340a03ccdeda465e5d000",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "303d174a21ceedff6b925b1d29f1e1887906fb00e6bc6d76741f188dbe0d67c4",
+            "response": "464e4eb6b55cf33ca220a76d8f62f9801aa8778f202abdd162a37c71b059eb55",
+            "job_id": "94946be445324e2e8fc16687533dafca",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "single-global": {
+          "previous": {
+            "request": "f9e72b1c76201e2954eaa733761d40c5e638b6519ae8602144b419f73ca00092",
+            "response": "01a186c3a7d7de2e7a4c0aca979eea93bcd0dd27e4c8dfb36107069fe7c093bd",
+            "job_id": "52aad26ed35d47f993dba91b76a3d757",
+            "status": "failed",
+            "error": "FieldError: 1 node IDs are not defined, e.g. [101]",
+            "candidate": null,
+            "artifacts": 0
+          },
+          "current": {
+            "request": "177bc84542fc2db947f9e1131e7b8598062eb2f3b372293a85f8e0f662273a7b",
+            "response": "f7f3156d3c11f2873e0aba968e7f449765c84e469a66663cd5732108164593c6",
+            "job_id": "8a1b73856e4f41aabc03c313c866dc29",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "single-box": {
+          "previous": {
+            "request": "2ee2e2eed4ea49f8ce2633ebb6f16bbcbab6029f3e1a770755b8e925ab16b993",
+            "response": "14300d4f441aeee4eda62408748150ab1cd21085029f1d31448f1decdf9bedfb",
+            "job_id": "524da1c5321440ebb86b628ddeae19ad",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "6c543531375fa472173642fb3ba93a54a2e8b2484ed340a03ccdeda465e5d000",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "357ef189c3cea43f1b6326caaf198d7f153bfb0c99bb0060d88ae7ec5a506f67",
+            "response": "fc86af831a7fc380a78dedb0396f8c07f33529b3954f1174e4bf5d87058ea5a6",
+            "job_id": "2de94b8650494a3682a3e659383d3639",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "single-legacy": {
+          "previous": {
+            "request": "b46ce3acc2d0738a26c7e5534e2e172bbac08171d7172dca2f5082ebf824d5c0",
+            "response": "82e43cb9a6018aeb53c8d6bed3cbc082065f7c50481a20205d43abba98cea434",
+            "job_id": "efe7efaeaea44de2815d1d67fbda0d11",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "6c543531375fa472173642fb3ba93a54a2e8b2484ed340a03ccdeda465e5d000",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "0d2210254b500e722cc971ebf5d95133d73c637bc3a77ce13f770a63cb197f23",
+            "response": "d236e955f22002aa206c014878667c4eddc0c75d91da44bb00167c24035910dc",
+            "job_id": "b83cd0260edb40ed94891a6301bd5c43",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "single-edit": {
+          "previous": {
+            "request": "9d7c3f08deb01490dd8bd320f9d91024f2c9e32e62dd7a469b035ce08eabacf6",
+            "response": "155c4ad28e60c8689503b6ce1fa662d2e77050d2ab4a344f4960dd970780bf5b",
+            "job_id": "0d1c8ad48c1641a3a7b787dc4fc67a16",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "6c543531375fa472173642fb3ba93a54a2e8b2484ed340a03ccdeda465e5d000",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "62339e4c3a35873306034763311dd099cb76ca05fc92bcfc4a5043e7f75032ec",
+            "response": "a2975e2914d809480e186bdddb877c2bfedd267cfe0838966bbad77b569d8204",
+            "job_id": "f86eb9edac83481794903ea0d571a1c9",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "repeat-query": {
+          "previous": {
+            "request": "38fccb7570d10c1606e2c1d098620590b793224786fd94ec3e5b5db3bb86c3d8",
+            "response": "731964d3bb8a344cfd46cc92f8f03007a47e2526223b7673a406ad0184752e9a",
+            "job_id": "63dd83e4be504dffae8ca73f4df52de9",
+            "status": "failed",
+            "error": "Transformed/opaque Include coordinates are not certified for entity identity",
+            "candidate": null,
+            "artifacts": 0
+          },
+          "current": {
+            "request": "a5a560ccbd793520abcacc98305998c824d45cf8c4a6f19e229046a4811018e6",
+            "response": "db3697c4eb719ce104197d9cb7e5d8d016d67a7750935d91ea5e79a6e76d18de",
+            "job_id": "d70bbf4992804b05b50593c52acac787",
+            "status": "failed",
+            "error": "Transformed/opaque Include coordinates are not certified for entity identity",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "repeat-make": {
+          "previous": {
+            "request": "d7a76f459a8d94a95f92c19e6e75a249fd31ff4e4686570f3a4bde422b76db65",
+            "response": "bfb91a0e0678aa797eb5da479c0429aea63b20f41c18c73523ce57282d9360cf",
+            "job_id": "c1895e5ddc1a4879b65be60fe685f877",
+            "status": "failed",
+            "error": "Unsupported: Set creation for transformed/offset Includes requires resolved assembly IDs",
+            "candidate": null,
+            "artifacts": 0
+          },
+          "current": {
+            "request": "8ed4033f86487ca0ce1e71072677291caf6b82e3b3c1be4a69dad8e2990e1743",
+            "response": "762353d99fd3d9866939457f072e0744d8cab91296621202cd2ebf9b3797f7ff",
+            "job_id": "11e239bc82164b21b9152be44dcc4fe7",
+            "status": "failed",
+            "error": "Unsupported: Set creation for transformed/offset Includes requires resolved assembly IDs",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "repeat-ids": {
+          "previous": {
+            "request": "fcae45bfda152210abb7c1b86bdbfb4664f8be0d4312d3b0cc74c47766c63914",
+            "response": "e73a048128f5c77b5555228b5b7e544d6e0d3fd6cd1dcb09aa713846336beedf",
+            "job_id": "8d149cd9e6b54e6e9163e9721615ef97",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "fbf7bca7af2c954ecea54286bd7fa4bb91cc30626bbe64d7c76e246c9f508931",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "f74b7089ef6da72e7bed2fffaebcc5ba5d58569626a402e0a51541ba68cd950f",
+            "response": "70de65546db45d390261e853c42cd80e2b927ea4deb1ee0f077d4d8a3baeb841",
+            "job_id": "72bfd15a7fa04bb48c61dca8d09425af",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:8. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "repeat-selector": {
+          "previous": {
+            "request": "e8fb5d1e4deee171c3d0723eb0e26d4bcb1ee03b342b457fd10b4c06b41acdc3",
+            "response": "e15c754c47cddba3aaaab2c7aff70830bc20a3f5bed368045496b5bbe694a260",
+            "job_id": "747772754d5a420abec11cd3ddc8c4ba",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "fbf7bca7af2c954ecea54286bd7fa4bb91cc30626bbe64d7c76e246c9f508931",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "db956a07fdd2fea5a7a816aea3236cacacb7602e85344944340cae69307eeb3b",
+            "response": "81d898fd19e2be8206f74a261166b88f415b14b95de3ec5566f608df85c784a1",
+            "job_id": "a31a78bcec314fe4830da1d4b591cec5",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:8. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "repeat-global": {
+          "previous": {
+            "request": "1d6bcd5086e5a5f9a0ac149572472c91968f82ea186eb27b25e0d0ebde8021a6",
+            "response": "7d30bf65a1c1055d840e6249c00c81f0ff3024b56591cc5defd19aff7f023932",
+            "job_id": "8d7d00cfc85644fc9655e138a003e090",
+            "status": "failed",
+            "error": "FieldError: 1 node IDs are not defined, e.g. [101]",
+            "candidate": null,
+            "artifacts": 0
+          },
+          "current": {
+            "request": "510d7e8df99a671bde465bd7ab2032f4d89e1636d6071218a061f1ba4c4f99bc",
+            "response": "d305722cd4a6c1f274a624047b1111d3a817b10d45eb48e7be0b2f97f0ccdc9a",
+            "job_id": "646f8ef61a92453da20f717d3696bfce",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:8. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "repeat-box": {
+          "previous": {
+            "request": "d16f6eb7fc7a25b755b9af5ecf5acfa0311ab937b558d440cc853a565f86a43f",
+            "response": "8c7b7d48bedc5f0afdc59622e4944298149fbec676040c29da32a541b9d1840c",
+            "job_id": "63ba81644174416995a38a7d0c406a7a",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "fbf7bca7af2c954ecea54286bd7fa4bb91cc30626bbe64d7c76e246c9f508931",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "e1058beaba3ab10a87a5a4301bd13ec4519ccbd04f28883ef28e79ce91828752",
+            "response": "44f599b172fa04c02d1d1ae2e8dde398e4573801067b82747fe3f9e033120113",
+            "job_id": "06e2881075c24d308f5ee060587d8318",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:8. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "repeat-legacy": {
+          "previous": {
+            "request": "a65f5392f413e1a9e129fb6c0158818dac4ceac577297cac967a62bbbb70a64f",
+            "response": "6ab2a586b6dabfb7881a657cbe50cd4446719871a26bb1374f3419a8dd163d93",
+            "job_id": "39217d0ba2af4ef29865412bd659d583",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "fbf7bca7af2c954ecea54286bd7fa4bb91cc30626bbe64d7c76e246c9f508931",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "b6e365a3308af112066b97ebd1126daff568ea93a39df185d3c9728fe6b0e3e2",
+            "response": "0bbcbf568a4c87805f4ab32a612ab28c77746a8d0db94bdd1516036f04cd5b97",
+            "job_id": "c92ada5084cc420a8e2125e06ea7a349",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:8. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "repeat-edit": {
+          "previous": {
+            "request": "aff2a2579db21b485a4ed52d9a6aa9ee97e698cbf385684f7945558bde08a1f5",
+            "response": "4655cf74feec7c76d15adfa4c350c59768b799cc6192f5ccdc54d2dff360a5c0",
+            "job_id": "c0dbee16e9fe46b2991c581aaad61598",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "fbf7bca7af2c954ecea54286bd7fa4bb91cc30626bbe64d7c76e246c9f508931",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "1bf5d844424b116ef2a2d7d53cebf36542f8ed61768fce37acc62e5fc62b0927",
+            "response": "839311643ef2668d6c6a2524d8d439a5cf8578cd699530e39019430728a54e56",
+            "job_id": "59b05aa0c3394724982f74643f1cdabf",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_TRANSFORM instance offsets or coordinate transforms at main.k:8. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "auto-query": {
+          "previous": {
+            "request": "3ec2ed1fd11fc41a01af00629931859737cf4692d4a81ab6fc3ff9672fd46580",
+            "response": "8f5ed8197ccfc0a34b49dcb3479c261b62ffa54b076bf7056ed67a80ce51c16a",
+            "job_id": "148e17af63804bdaa1381515cd544763",
+            "status": "failed",
+            "error": "Only plain *INCLUDE is supported in this release: *INCLUDE_AUTO_OFFSET",
+            "candidate": null,
+            "artifacts": 0
+          },
+          "current": {
+            "request": "33be187e3a519c6b300ac8383276dbca5b5c3d6777abec811d3f3b8cb63363dc",
+            "response": "3632a410ace61f00986fae1a69aecc100e44b0f873390c91c33e5ffbcfe06010",
+            "job_id": "2a6855b84ba74fc399df218e79a46e02",
+            "status": "failed",
+            "error": "Only plain *INCLUDE is supported in this release: *INCLUDE_AUTO_OFFSET",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "auto-make": {
+          "previous": {
+            "request": "e4113fd2c4fac75cccacfefb550843eae323188c53cd5236a6d21b7f47bdd579",
+            "response": "7430bbdb4387caa3b0429aa0138975b2aabc4529ceac9c92199f81cf3597c097",
+            "job_id": "1a40905308274d01bb9271105399b256",
+            "status": "failed",
+            "error": "Unsupported: Set creation for transformed/offset Includes requires resolved assembly IDs",
+            "candidate": null,
+            "artifacts": 0
+          },
+          "current": {
+            "request": "16e66e1f91bec21759b284af8b51cfa6ea858bbd5e7be0521e25afa5774ec795",
+            "response": "db69478d722c6f36b27a3f1c4dbf483310de318a167d74822f54fee8f33bdec6",
+            "job_id": "d2cd9d75bd34404d8f0c449401a1a656",
+            "status": "failed",
+            "error": "Unsupported: Set creation for transformed/offset Includes requires resolved assembly IDs",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "auto-ids": {
+          "previous": {
+            "request": "8af0713ffdacbfbae20427499c15e7891750b5e674b110e626f773032dd51db5",
+            "response": "7a5bd06b059edef768b30494c212bfb96ea6e286f28c136e8c0b8813c9a24bc8",
+            "job_id": "9637c579cba249ea9dab026c93f7e27f",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "af1c1110de2babe972f5d1323d29460a18acb6d6a612bf7c13bb8dc787d73f4c",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "9a8f59569fb3b6eff911006209fa821f98bb4ecd9a4e1929211e9e89e608f7d5",
+            "response": "b2f11f7e35ed7aae7921148677631fdb57eeceb23d191c38ed6ce4dc9dc85d08",
+            "job_id": "13413ad6989c4817a61b7b93c464f1c5",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_AUTO_OFFSET instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "auto-selector": {
+          "previous": {
+            "request": "439ef535d149e44c671726a93cd892cd27ba0bed6ffe0dc84341854bbcdea844",
+            "response": "6e114381c6cf58d6102ddc6c033b8a4d4566403790c6ec402a1c2853f640f39a",
+            "job_id": "5d1cf72287624e3f8db897673098820c",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "af1c1110de2babe972f5d1323d29460a18acb6d6a612bf7c13bb8dc787d73f4c",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "8d03b59d26e328afa78aff722055cf4a99fdb3fd14d44217019bb4837be7c113",
+            "response": "a4d6b09ded7398047f77b773b3cef23542cc3182c80dcf0120d25f34c3e8e147",
+            "job_id": "d004c1b321524287b52a3bb43ef4deed",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_AUTO_OFFSET instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "auto-global": {
+          "previous": {
+            "request": "8842bde0843a2ccdd92cf52809a74ca779d08c7552f2e5c7f63481dbd2c40780",
+            "response": "8d9d9e6ce01302e34a695bfa92d19ff5697b206d21cdeae663fc547912919b57",
+            "job_id": "23cc7773a7b7415db66b06e8cd491e58",
+            "status": "failed",
+            "error": "FieldError: 1 node IDs are not defined, e.g. [101]",
+            "candidate": null,
+            "artifacts": 0
+          },
+          "current": {
+            "request": "1653a38b9e0f5f2a46f92ccd1b56a8a329dcc427a2825fe8ac6313dbac66bd39",
+            "response": "276d3b09540e9e8034d4555bee274a262c7b0894cdc596502606c3dfd60433aa",
+            "job_id": "a74a1434e3aa4f1d8d0b5e37ed3debf0",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_AUTO_OFFSET instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "auto-box": {
+          "previous": {
+            "request": "da6404164e1ac6b73251f793fba3ce9aba7deb65f891291c17caf03d5e2925c4",
+            "response": "2db60a21b3be58e7f3e2224b34ab31114f30fe7f4554b3d2f25efd932de8fa57",
+            "job_id": "968f973246b7465c9968061979fc86c3",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "af1c1110de2babe972f5d1323d29460a18acb6d6a612bf7c13bb8dc787d73f4c",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "93e1dbbccae7a530a9936f08f4a2356569f2ad8858ad64bf9bbf3a08e318f5c5",
+            "response": "9b5d0be28d254f1c82379cd32abe6c739cf53657fd2b97ce4e8513e0490e4b1c",
+            "job_id": "bd9cc05afab44ba490b170ea34d229ce",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_AUTO_OFFSET instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "auto-legacy": {
+          "previous": {
+            "request": "1eb86d19423f5e8475553ba40cbce90e66b3cb097b55eb15b9aab63343155e53",
+            "response": "3a06fa68032cabd41a2985690b8d611b31f179d54e416cd17856b02eb60fc101",
+            "job_id": "37824487f5104444896be223adb69a95",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "af1c1110de2babe972f5d1323d29460a18acb6d6a612bf7c13bb8dc787d73f4c",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "052da2cec66ef439ffdd25790f2a8d42b5889de8e42923d74238c6a100326c0e",
+            "response": "8abba820b8821e99fa94115de05f1be5aa3fa7cef905b4001cb05c04784e415d",
+            "job_id": "bddaf6b021aa4fb1886ddb11b6abaa1d",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_AUTO_OFFSET instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        },
+        "auto-edit": {
+          "previous": {
+            "request": "4e52529f04e022f1c63fb1d977e261524c16cb935e644a6949ea4934ac7f3f52",
+            "response": "0c91d438c7f8e93c44771fad9fa720523d8b5a8ad7462dd0a5713e35a7159852",
+            "job_id": "75a391a23a2d401f8672e6c086f49b68",
+            "status": "succeeded",
+            "candidate": {
+              "main.k": "af1c1110de2babe972f5d1323d29460a18acb6d6a612bf7c13bb8dc787d73f4c",
+              "plate.k": "b13c44a8c00b8e8e3358df2ee9f5ee7026fb1e9b0d185687f65d360bffc163e1"
+            }
+          },
+          "current": {
+            "request": "a10bfe40e972986e8bb0d5bf4297eec412f552ac3760a46e74dedb9c6da17846",
+            "response": "0cb94fe8e00132c53d41b55e886fed67c5a9a675fc27a8acca2389f68b209738",
+            "job_id": "a44732ef192e4405b288b0dda7c1c098",
+            "status": "failed",
+            "error": "ValueError: transform_nodes cannot apply *INCLUDE_AUTO_OFFSET instance offsets or coordinate transforms at main.k:5. Supply a verified, flattened keyword model.",
+            "candidate": null,
+            "artifacts": 0
+          }
+        }
+      }
+    },
+    "previous": {
+      "raw": "edd5e1a9d45c05fcf2f90e92e130103ee5ab19421b2795b3608d269d8ad581d6",
+      "driver": "6e6a7ad041f38953dfaacc35a9b8ae24fd902247a5cd94bb9bc1d5244e5ee9a5"
+    },
+    "current": {
+      "raw": "886f1eb1b5d70e6c9332b652f92d34697d243c02954b6929602d13a0187a21c5",
+      "driver": "1f8e8c986ed85c0124ea9273b00d878e911d1ee11b5863d1fb4a734b46df489c"
+    }
+  },
+  "plain": {
+    "inputs": {
+      "original": {
+        "assembly.k": "2d0fbe4ac7f356f8b549ff241352d1c5fd48881c2bfd58770630cfeeccff1351",
+        "main.k": "aa216faa1f5536c70a4a792da52dd577d6809da969707228c6c119cbef2ac359",
+        "mesh.k": "4cad5a6dbc09079dbc15d378f088d5d18cb21253c194b6b3e8b2b93cb0d0ac8c"
+      },
+      "saved": {
+        "assembly.k": "2d0fbe4ac7f356f8b549ff241352d1c5fd48881c2bfd58770630cfeeccff1351",
+        "main.k": "6275248e604c094833e6a9d822cac03cdbb57c750962e108cc74c332d14c05bf",
+        "mesh.k": "4cad5a6dbc09079dbc15d378f088d5d18cb21253c194b6b3e8b2b93cb0d0ac8c"
+      }
+    },
+    "operations": {
+      "ids": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "original/main.k",
+          "selector": {
+            "entity_type": "node",
+            "predicate": {
+              "kind": "ids",
+              "ids": [
+                16,
+                3,
+                8
+              ]
+            }
+          }
+        }
+      },
+      "parts": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "original/main.k",
+          "selector": {
+            "entity_type": "node",
+            "predicate": {
+              "kind": "parts",
+              "ids": [
+                1
+              ]
+            }
+          }
+        }
+      },
+      "box": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "original/main.k",
+          "selector": {
+            "entity_type": "node",
+            "predicate": {
+              "kind": "box",
+              "minimum": [
+                0.5,
+                0,
+                0
+              ],
+              "maximum": [
+                2.5,
+                1,
+                1
+              ]
+            }
+          }
+        }
+      },
+      "sphere": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "original/main.k",
+          "selector": {
+            "entity_type": "node",
+            "predicate": {
+              "kind": "sphere",
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "radius": 1.01
+            }
+          }
+        }
+      },
+      "plane": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "original/main.k",
+          "selector": {
+            "entity_type": "node",
+            "predicate": {
+              "kind": "plane",
+              "origin": [
+                0,
+                0,
+                1
+              ],
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "tolerance": 1e-07
+            }
+          }
+        }
+      },
+      "surface": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "original/main.k",
+          "selector": {
+            "entity_type": "node",
+            "predicate": {
+              "kind": "surface",
+              "part_ids": [
+                1
+              ]
+            }
+          }
+        }
+      },
+      "shell": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "original/main.k",
+          "selector": {
+            "entity_type": "shell",
+            "predicate": {
+              "kind": "parts",
+              "ids": [
+                2
+              ]
+            }
+          }
+        }
+      },
+      "solid": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "original/main.k",
+          "selector": {
+            "entity_type": "solid",
+            "predicate": {
+              "kind": "sphere",
+              "center": [
+                2.5,
+                0.5,
+                0.5
+              ],
+              "radius": 0.01
+            }
+          }
+        }
+      },
+      "part": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "original/main.k",
+          "selector": {
+            "entity_type": "part",
+            "predicate": {
+              "kind": "parts",
+              "ids": [
+                2,
+                1
+              ]
+            }
+          }
+        }
+      },
+      "faces": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "original/main.k",
+          "selector": {
+            "entity_type": "node",
+            "predicate": {
+              "kind": "plane",
+              "origin": [
+                0,
+                0,
+                1
+              ],
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "tolerance": 1e-07
+            }
+          }
+        }
+      },
+      "create": {
+        "operation": "create_entities",
+        "arguments": {
+          "model": "original/main.k",
+          "entities": [
+            {
+              "op": "create_set",
+              "kind": "node",
+              "sid": 101,
+              "selector": {
+                "entity_type": "node",
+                "predicate": {
+                  "kind": "ids",
+                  "ids": [
+                    16,
+                    3,
+                    8
+                  ]
+                }
+              }
+            },
+            {
+              "op": "create_set",
+              "kind": "node",
+              "sid": 102,
+              "selector": {
+                "entity_type": "node",
+                "predicate": {
+                  "kind": "parts",
+                  "ids": [
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "op": "create_set",
+              "kind": "node",
+              "sid": 103,
+              "selector": {
+                "entity_type": "node",
+                "predicate": {
+                  "kind": "box",
+                  "minimum": [
+                    0.5,
+                    0,
+                    0
+                  ],
+                  "maximum": [
+                    2.5,
+                    1,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "op": "create_set",
+              "kind": "node",
+              "sid": 104,
+              "selector": {
+                "entity_type": "node",
+                "predicate": {
+                  "kind": "sphere",
+                  "center": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 1.01
+                }
+              }
+            },
+            {
+              "op": "create_set",
+              "kind": "node",
+              "sid": 105,
+              "selector": {
+                "entity_type": "node",
+                "predicate": {
+                  "kind": "plane",
+                  "origin": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "normal": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "tolerance": 1e-07
+                }
+              }
+            },
+            {
+              "op": "create_set",
+              "kind": "node",
+              "sid": 106,
+              "selector": {
+                "entity_type": "node",
+                "predicate": {
+                  "kind": "surface",
+                  "part_ids": [
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "op": "create_set",
+              "kind": "shell",
+              "sid": 107,
+              "selector": {
+                "entity_type": "shell",
+                "predicate": {
+                  "kind": "parts",
+                  "ids": [
+                    2
+                  ]
+                }
+              }
+            },
+            {
+              "op": "create_set",
+              "kind": "solid",
+              "sid": 108,
+              "selector": {
+                "entity_type": "solid",
+                "predicate": {
+                  "kind": "sphere",
+                  "center": [
+                    2.5,
+                    0.5,
+                    0.5
+                  ],
+                  "radius": 0.01
+                }
+              }
+            },
+            {
+              "op": "create_set",
+              "kind": "part",
+              "sid": 109,
+              "selector": {
+                "entity_type": "part",
+                "predicate": {
+                  "kind": "parts",
+                  "ids": [
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "op": "create_set",
+              "kind": "segment",
+              "sid": 110,
+              "selector": {
+                "entity_type": "node",
+                "predicate": {
+                  "kind": "plane",
+                  "origin": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "normal": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "tolerance": 1e-07
+                }
+              },
+              "direction": [
+                0,
+                0,
+                1
+              ],
+              "angle": 1
+            }
+          ]
+        }
+      },
+      "set-ids": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "saved/main.k",
+          "selector": {
+            "entity_type": "node",
+            "predicate": {
+              "kind": "sets",
+              "set_type": "node",
+              "ids": [
+                101
+              ]
+            }
+          }
+        }
+      },
+      "set-parts": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "saved/main.k",
+          "selector": {
+            "entity_type": "node",
+            "predicate": {
+              "kind": "sets",
+              "set_type": "node",
+              "ids": [
+                102
+              ]
+            }
+          }
+        }
+      },
+      "set-box": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "saved/main.k",
+          "selector": {
+            "entity_type": "node",
+            "predicate": {
+              "kind": "sets",
+              "set_type": "node",
+              "ids": [
+                103
+              ]
+            }
+          }
+        }
+      },
+      "set-sphere": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "saved/main.k",
+          "selector": {
+            "entity_type": "node",
+            "predicate": {
+              "kind": "sets",
+              "set_type": "node",
+              "ids": [
+                104
+              ]
+            }
+          }
+        }
+      },
+      "set-plane": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "saved/main.k",
+          "selector": {
+            "entity_type": "node",
+            "predicate": {
+              "kind": "sets",
+              "set_type": "node",
+              "ids": [
+                105
+              ]
+            }
+          }
+        }
+      },
+      "set-surface": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "saved/main.k",
+          "selector": {
+            "entity_type": "node",
+            "predicate": {
+              "kind": "sets",
+              "set_type": "node",
+              "ids": [
+                106
+              ]
+            }
+          }
+        }
+      },
+      "set-shell": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "saved/main.k",
+          "selector": {
+            "entity_type": "shell",
+            "predicate": {
+              "kind": "sets",
+              "set_type": "shell",
+              "ids": [
+                107
+              ]
+            }
+          }
+        }
+      },
+      "set-solid": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "saved/main.k",
+          "selector": {
+            "entity_type": "solid",
+            "predicate": {
+              "kind": "sets",
+              "set_type": "solid",
+              "ids": [
+                108
+              ]
+            }
+          }
+        }
+      },
+      "set-part": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "saved/main.k",
+          "selector": {
+            "entity_type": "part",
+            "predicate": {
+              "kind": "sets",
+              "set_type": "part",
+              "ids": [
+                109
+              ]
+            }
+          }
+        }
+      },
+      "set-faces": {
+        "operation": "query_entities",
+        "arguments": {
+          "path": "saved/main.k",
+          "selector": {
+            "entity_type": "node",
+            "predicate": {
+              "kind": "sets",
+              "set_type": "segment",
+              "ids": [
+                110
+              ]
+            }
+          }
+        }
+      },
+      "check": {
+        "operation": "check_model",
+        "arguments": {
+          "model": "saved/main.k"
+        }
+      }
+    },
+    "profiles": {
+      "full": {
+        "ids": {
+          "previous": {
+            "request": "fc1961a70915302cf20cf801fc02717a8ef8505b8ab9651c99985421d959e4d1",
+            "response": "eb3de09da5eba62445e15f62baaab36468cd42508a663d42e0e71258196a8bfa",
+            "job_id": "ff72428dfd0d455d838ca7937ec1ecfc",
+            "status": "succeeded",
+            "ids": [
+              3,
+              8,
+              16
+            ]
+          },
+          "current": {
+            "request": "14b709d1dc0c3d97cf8e77aa34bce2a24f7986b2aca6401f3ba303782f527289",
+            "response": "624f24d28523a26d1226d8e39859ba6d169c623eff13fd034563ae9f6489ae8b",
+            "job_id": "8bd7badc8ddf4db5b01941e40cbae590",
+            "status": "succeeded",
+            "ids": [
+              3,
+              8,
+              16
+            ]
+          }
+        },
+        "parts": {
+          "previous": {
+            "request": "c978459f81b4ed03ae8eee89ec9bedf44b725dc59a92b996e6626addd0102e28",
+            "response": "9f60de60149bc528f0542c9512f72a3edd28119c142b65a1a0ef471a3b93cc99",
+            "job_id": "430ffadd5a4e4567b9476ab04347ccf2",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "current": {
+            "request": "97325fe8604d1d9e34a9abf736dc62975ae432101d83de2f1045f37f6a3430b5",
+            "response": "d31547b2644dab928c8a11b04f2624019af59676ff9520a4d4c5a416a67804ca",
+            "job_id": "2966a381921940fab078927fc2c8b055",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        },
+        "box": {
+          "previous": {
+            "request": "4a721e569b957e510a83ca8133c0221634e1ac33cab998d1d30b8af9f5e1590c",
+            "response": "4e86799a7413e6613e275aa74df0dd4ae9715ad1b14ead753cdd00c38e749ad8",
+            "job_id": "790af9f5d2df427a9b1099f92e2c06ca",
+            "status": "succeeded",
+            "ids": [
+              2,
+              3,
+              6,
+              7,
+              9,
+              12,
+              13,
+              16
+            ]
+          },
+          "current": {
+            "request": "02453b6a10c12c06e3625d147bab8d8d4c0c283f5e2fd5647bf42aba78a8497e",
+            "response": "36fc8101b4f1c9b6f276fac79aa1d2654e55af653c0f501c9be53fd504e10bb9",
+            "job_id": "2d3774ecadcd47b4836a34d0984f9f34",
+            "status": "succeeded",
+            "ids": [
+              2,
+              3,
+              6,
+              7,
+              9,
+              12,
+              13,
+              16
+            ]
+          }
+        },
+        "sphere": {
+          "previous": {
+            "request": "41499de3e3797b8520cab7bc5ce524074469b2de2175091c09a4f93e1f15b34f",
+            "response": "ff9190fea543ebeb772414d14414743b965fd35d78b8ed09e752e6849d43acb5",
+            "job_id": "cca7707cfe11450b93c9625ef99ea9ab",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              4,
+              5
+            ]
+          },
+          "current": {
+            "request": "06d81edd3a76c861ae063e3126aa98faaa546615529d73ca7eb52d1e07b9c1f4",
+            "response": "e017d10eaaba42c1961057eec8f8d86c2b3b31fece10a700b887cced24a4b9f1",
+            "job_id": "8a32b77500564d91b83ebb7db621eef0",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              4,
+              5
+            ]
+          }
+        },
+        "plane": {
+          "previous": {
+            "request": "9f5b5f4459f980d3c251ec74e0f18cb0bd12d79394b34eb81363e494df6682a5",
+            "response": "69976d05f0fde7089c565961f8b2ce74a52d942a0da27c8b7d5ca4fb907a03e6",
+            "job_id": "53f7fb3bb58241b2a51fcf56017eca3b",
+            "status": "succeeded",
+            "ids": [
+              5,
+              6,
+              7,
+              8,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "current": {
+            "request": "8b09d58acc829f11ccb460f3eef59cec1956b148b4cee4f35557d75657413fb2",
+            "response": "5989259797bd308c4ef69da9db2ed0b4bb562b461b1aa88a33f7f8f838420099",
+            "job_id": "405a5ddadb5c47fa86b215f80de657e2",
+            "status": "succeeded",
+            "ids": [
+              5,
+              6,
+              7,
+              8,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        },
+        "surface": {
+          "previous": {
+            "request": "a034d3673888657151fca6f33dcb022c002d38177825e381e3d07c36159ecc86",
+            "response": "313a8c73c4d77341189567c8c8a3510729709f271f9aee7372b2a7a3b687dc12",
+            "job_id": "d7857aa17515425485b0f03219e86434",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "current": {
+            "request": "a0f2f6bab7c5fef8844d5371d64648cdecb4b7ea2022f51c72df59ab453bddf7",
+            "response": "b2c04d98ca3c41cc1003e9216cf070f45de4b51ca071b902a62596c09d11efc6",
+            "job_id": "a5d747aee0014f32b9f2c88a31be32e4",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        },
+        "shell": {
+          "previous": {
+            "request": "ad98b7ce05ae28c412512c15d5edf8779bcf6dba6de4ecaeb1a3753c968d2380",
+            "response": "b812673e30829be6f2fdae3d2751f39811a17841f7424dced81bccf212c10db4",
+            "job_id": "f84e5e3884034d17b4732d7263855b92",
+            "status": "succeeded",
+            "ids": [
+              501
+            ]
+          },
+          "current": {
+            "request": "d2496762109a1599832bb115d66fe92681e0d3d6bd7ecbad9df39232cfe66717",
+            "response": "6423f427618b955bc47f0343c4cc8c91c4efb435afd7ee37e847b9b54a7768e3",
+            "job_id": "e6ef44ccfddd4691a686e41301051221",
+            "status": "succeeded",
+            "ids": [
+              501
+            ]
+          }
+        },
+        "solid": {
+          "previous": {
+            "request": "0e067af6784b0970c70df3780591987b4f19f1be5e3002f2399d0a5b447c3ef5",
+            "response": "f17e8b3295bee6aedbf80f97961167e8923ec2902af947a82f51b70d225dc9d7",
+            "job_id": "6fab6f1e127745b787a60623b4be054c",
+            "status": "succeeded",
+            "ids": [
+              2
+            ]
+          },
+          "current": {
+            "request": "29eb5a604896fed63bfb56314f1471b79657eeb566db8f66bd204c0302e73a40",
+            "response": "9655028d707997ee09ac9ff0e6dd41ee062956dbc350660d780eb3a4e1f67963",
+            "job_id": "d112397e9ca14fc9a2c111bf568576e8",
+            "status": "succeeded",
+            "ids": [
+              2
+            ]
+          }
+        },
+        "part": {
+          "previous": {
+            "request": "dc0b05a54b83aeca99cd89a6624ae219dca93d245b524989c03186e013d8ec44",
+            "response": "7642d8e74cd3c58b05647971c50fd57869e206fa107e59790a719594a599d09a",
+            "job_id": "9d1a6186b5524666bdd2e10b6eaa5293",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2
+            ]
+          },
+          "current": {
+            "request": "5ce07b4ce9a36563b4a41bfe481e263351f445bb8a2d12db22a06c7c72c330a4",
+            "response": "e91f76997e6a02d672647db6c83952bd98727f0a01826fbf650853ed1dd4672b",
+            "job_id": "af44f49bd35746fba0768ff8ef9b7c58",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2
+            ]
+          }
+        },
+        "faces": {
+          "previous": {
+            "request": "9f5b5f4459f980d3c251ec74e0f18cb0bd12d79394b34eb81363e494df6682a5",
+            "response": "ffee689b23aee9243b47ffee24f527d61fb993724cc7494e03bc94fc44e52a8e",
+            "job_id": "c9edc46ac2694003aa1efc934d20eed6",
+            "status": "succeeded",
+            "ids": [
+              5,
+              6,
+              7,
+              8,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "current": {
+            "request": "8b09d58acc829f11ccb460f3eef59cec1956b148b4cee4f35557d75657413fb2",
+            "response": "630ade0f94f52480ab5e488f0fd6a24d09afcdaf0ed7e864290786054d137ea3",
+            "job_id": "3b0da3075bfa4827afbadeaabbd236d0",
+            "status": "succeeded",
+            "ids": [
+              5,
+              6,
+              7,
+              8,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        },
+        "create": {
+          "previous": {
+            "request": "d92ad35417fd13b6608414d5c1b1dfa5df0c323c4475097958dd6c2f1a179202",
+            "response": "fdbba666753681bfb8c2679f838c03142f0253492e2acdf8774c336bca3a9d9c",
+            "job_id": "5b851f7f4eb84a3385503e40c301cf6d",
+            "status": "succeeded",
+            "output": "6275248e604c094833e6a9d822cac03cdbb57c750962e108cc74c332d14c05bf"
+          },
+          "current": {
+            "request": "b8ab816521cb2e50a75a8ee5475c0ad5aa31beb7d65f2cb5d76f6c03727456df",
+            "response": "6009206a5e0b8150aa65341ed4947b772654e14818794b73fe5cbf630404701f",
+            "job_id": "91b234b89e42473cbb09882e79c5dd67",
+            "status": "succeeded",
+            "output": "6275248e604c094833e6a9d822cac03cdbb57c750962e108cc74c332d14c05bf"
+          }
+        },
+        "set-ids": {
+          "previous": {
+            "request": "622dd67689793613ebb4cbd49905febd67e4ca3051699833f66bea3ba1775b7d",
+            "response": "6d61185a08ea09f3a0730da3bd0c2c74cbe10e87d374282091df48ff461ba1a6",
+            "job_id": "833b63055b3b4ed1829908dc81ef88db",
+            "status": "succeeded",
+            "ids": [
+              3,
+              8,
+              16
+            ]
+          },
+          "current": {
+            "request": "c04a88fe54e406e6bf519ff2b4d2a690a8af27ac325e6babdc4a1fac7336f3a0",
+            "response": "61535854000d05ac0717bdf3f0f174185f780a8875ba725b56d82f92b3ec28dc",
+            "job_id": "17d8d425233d4174a7ea2d71f4b8674b",
+            "status": "succeeded",
+            "ids": [
+              3,
+              8,
+              16
+            ]
+          }
+        },
+        "set-parts": {
+          "previous": {
+            "request": "607da8c444e498a8754a90529cf9cd5b41e7dff17e3936947c4ec78b01ca06c1",
+            "response": "59c756a05e20e50320f54761e5b2678af67be8ae7aca39bcd7cdf53bf71ef7c7",
+            "job_id": "47b5308c4b9d491fba9afbd730b6946e",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "current": {
+            "request": "b40849c03202498bcc0e7e7d3fb22268c9703e2fa0180b2acef918f63e1d2668",
+            "response": "b0da3c5aff73b63db0597dff118f0e0666e1b11ebf9211b5c8542a1d218b85d4",
+            "job_id": "b681563f9a5b42bdaaa7c376c0d99187",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        },
+        "set-box": {
+          "previous": {
+            "request": "ba0c3fa92f4dcf5e65de14d32e83411123734fb19720ecbead877f22c8080ae9",
+            "response": "17e61978a705be7186437aaf393cf3242af4727a10f543d7ceb89b2eb5d27ac1",
+            "job_id": "139ccf09b5f9493fbadacca3360566c9",
+            "status": "succeeded",
+            "ids": [
+              2,
+              3,
+              6,
+              7,
+              9,
+              12,
+              13,
+              16
+            ]
+          },
+          "current": {
+            "request": "9df92c7f9ffb4cca2ac9427650c06b891a7916ec7d52016a458a26e97bd0d835",
+            "response": "fd53e7d14d9911c7947861379c4b2b64e8108e1a486ed0b307e0eeeaef5b016c",
+            "job_id": "27daa45c7ae945799d3ae8a2ad42ac52",
+            "status": "succeeded",
+            "ids": [
+              2,
+              3,
+              6,
+              7,
+              9,
+              12,
+              13,
+              16
+            ]
+          }
+        },
+        "set-sphere": {
+          "previous": {
+            "request": "b58572c1c0912d196b497a745106e7f2aff589e4f6fff9e110adcad1f7bfa2f9",
+            "response": "71aa9618a20f33bc5c7f73f150287e4a08405e6d1e6d3ea8f061eab55a2f8174",
+            "job_id": "157e8c2a47874838a67143e15fe9868f",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              4,
+              5
+            ]
+          },
+          "current": {
+            "request": "2ff9a9e5f95a62cae301102d7458a13440d5952395dba5790750936bcf7e2cac",
+            "response": "b421fc9b62b21e817f789e3b637227eaa471a13cc2a05d1a81d86f0a1afd8f0d",
+            "job_id": "69c8b87eaaa1438c9b35370a239578e0",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              4,
+              5
+            ]
+          }
+        },
+        "set-plane": {
+          "previous": {
+            "request": "225f393be5ca49bbcb3a6705c97376bbb2d27f93d9a7c5c47c83155020bd0453",
+            "response": "f5a3fbd5f9b241baf5c8bad7bda11881ef7ed4b613fccf51dab57ae158af76ad",
+            "job_id": "b28b1fde0e3b4d30bd7e3e8c7535f8e8",
+            "status": "succeeded",
+            "ids": [
+              5,
+              6,
+              7,
+              8,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "current": {
+            "request": "b62684de887c95254332ba7bf01a60dc3cfb677839e7de5f89bbd3f42e90d2f1",
+            "response": "12d3f9631555da0ca56400755097652feb5bb13e6393cee1ecef09bbd1b40ff7",
+            "job_id": "373a19c543844e00bbd842c957b78686",
+            "status": "succeeded",
+            "ids": [
+              5,
+              6,
+              7,
+              8,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        },
+        "set-surface": {
+          "previous": {
+            "request": "a799831fba78ee30489fb7c7b93000bde45acd35ab84670a5a65152f4f3ac277",
+            "response": "49615cb9cca17ce01789f1b2ec3301c223589f3275e9f519d9494c7722a9e1e8",
+            "job_id": "53c0645b92e646668913e150d58d1636",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "current": {
+            "request": "13223dbd2c143dc4ac02ffa10d94900f4299ef27cdb39b947a85d3207cc9fe32",
+            "response": "861e35104ca5b66a648b2083110d97cd3eb2cf6d8ef5153cdb684f7151400258",
+            "job_id": "1e72ce04f37c43088a3c9ace48a1c446",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        },
+        "set-shell": {
+          "previous": {
+            "request": "76a6a0f69685452bf6b6f9d17114a4c10990fc876cb1ffacc4b2ad046ae6a1ee",
+            "response": "0ccbd4ef604b51437feec2a9d5025bda3062bfd6cbac5960df4fb02f5ed6d13d",
+            "job_id": "abcf06163b044ab6861cf4fc7dd37d21",
+            "status": "succeeded",
+            "ids": [
+              501
+            ]
+          },
+          "current": {
+            "request": "c4a8b907871832569940a73d65aa8d93cd9e473dd3d534b212eff861fe5b6752",
+            "response": "b5249c6bb088895ef482f4ae51795dea79db29f17d1724fcdfe9721433df4304",
+            "job_id": "4b11c08ed3df495b9348e495f9d01f47",
+            "status": "succeeded",
+            "ids": [
+              501
+            ]
+          }
+        },
+        "set-solid": {
+          "previous": {
+            "request": "e07a80a2a384d985fb4662875ddf6260fc93f1c2342dbe7820763efa1721885d",
+            "response": "4597ee6e7fdc0018a98926eb53426aa9bc88b1b14ce646f7787d11196990a36e",
+            "job_id": "be10b9b2e92d4856bed9003a4f4ddfe2",
+            "status": "succeeded",
+            "ids": [
+              2
+            ]
+          },
+          "current": {
+            "request": "3addd4e8487aa30ae66f52506157b31015967e92697cc2b992802ed1692e5691",
+            "response": "0e1f6290ac2f0bd5d6e74d03bf7ebbb7b115976885d47940bac1b0b3747b8752",
+            "job_id": "6e8f4374e0df490ca48a6527edf23bc4",
+            "status": "succeeded",
+            "ids": [
+              2
+            ]
+          }
+        },
+        "set-part": {
+          "previous": {
+            "request": "d4fcd7c8952fabf761f021cd3bb2a3350dc7b5563a984072c8c7a39681a96aad",
+            "response": "066de637c19368dda2ae5704604d55f671a72bacf256da8c417431d975721de3",
+            "job_id": "6df11898d011488faceccc81cdb7893b",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2
+            ]
+          },
+          "current": {
+            "request": "13318d497636a009403515d3f44de952fa1716932e5937dc73fe484bd60e9d86",
+            "response": "6f15a45ec54ce07507a00a07ca354a8eeddd3d6301ea6cc69e19a0a0d11d2a9e",
+            "job_id": "5c9c9ea1757341ed85c3d4cd18d16b7f",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2
+            ]
+          }
+        },
+        "set-faces": {
+          "previous": {
+            "request": "29467f28b06ac28844da24165c0142c171cba857c1ff2d8b948036b06f9b09e5",
+            "response": "7578df0399a7c58523531d618a626b42913e7cc164d7b9979ca151b46981c818",
+            "job_id": "deb6e01cb96748a9818a08fd2b6ee0ca",
+            "status": "succeeded",
+            "ids": [
+              5,
+              6,
+              7,
+              8,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "current": {
+            "request": "f5406040ec44957618f0ceae959451123d0991e14dad29f64f3364b17b85233a",
+            "response": "30c3a692b5e2d21649658e1d7d6ffdd39f1c792d7aa52bfc2b8a1b2a097d9f45",
+            "job_id": "896c9b7f9eb54becb4a97fc01e97ce4a",
+            "status": "succeeded",
+            "ids": [
+              5,
+              6,
+              7,
+              8,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        },
+        "check": {
+          "previous": {
+            "request": "540cee160fa82bcce624e419ea98a429275e54b35bbdaaba8249de5ba0a20d72",
+            "response": "fc1ed6999a5780377050f48f77e3925d21c6dbbfe17bafe391fe7a39fde5a324",
+            "job_id": null,
+            "status": "succeeded",
+            "ok": true,
+            "complete": true,
+            "errors": [],
+            "dangling": 0,
+            "duplicates": 0,
+            "defined": {
+              "node": 16,
+              "solid": 2,
+              "shell": 1,
+              "part": 2,
+              "section": 2,
+              "material": 1,
+              "node_set": 6,
+              "shell_set": 1,
+              "solid_set": 1,
+              "part_set": 1,
+              "segment_set": 1
+            }
+          },
+          "current": {
+            "request": "4f0a89b1031a5f45e015e1fc03ca3f29a31b34b717d32ec49a98e5be6760370d",
+            "response": "fc1ed6999a5780377050f48f77e3925d21c6dbbfe17bafe391fe7a39fde5a324",
+            "job_id": null,
+            "status": "succeeded",
+            "ok": true,
+            "complete": true,
+            "errors": [],
+            "dangling": 0,
+            "duplicates": 0,
+            "defined": {
+              "node": 16,
+              "solid": 2,
+              "shell": 1,
+              "part": 2,
+              "section": 2,
+              "material": 1,
+              "node_set": 6,
+              "shell_set": 1,
+              "solid_set": 1,
+              "part_set": 1,
+              "segment_set": 1
+            }
+          }
+        }
+      },
+      "compact": {
+        "ids": {
+          "previous": {
+            "request": "e3a75f21dbd71c43b8cc9579681134af6e84e9676c8ad87cc8d354d03440ecae",
+            "response": "0a5d350906189da757adf9e93dc83ec22b846d20bb5c984713f46de9b76555ad",
+            "job_id": "6a1ccda8590848c2b0e607540a37b655",
+            "status": "succeeded",
+            "ids": [
+              3,
+              8,
+              16
+            ]
+          },
+          "current": {
+            "request": "5895a6a6ed5a573c3dedcd6487258709d92c1149369b1f112ecf2860d76a6cd6",
+            "response": "a969344fca6fb856f2ae0c2aa0f7488dcc579f1ca7d0bd55e0411e4ee9d39b0c",
+            "job_id": "fd1e2cbafba94cd58ea9079f2f9dd90b",
+            "status": "succeeded",
+            "ids": [
+              3,
+              8,
+              16
+            ]
+          }
+        },
+        "parts": {
+          "previous": {
+            "request": "041f07a6b810eccb018d56903b79b82e29528034438137b22876a10577c90701",
+            "response": "cca3d6862f95e762bfe6c404948d99038118a721a771824f9e01f1a431208218",
+            "job_id": "44dc76a5163349e8992ca8ccbfc20548",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "current": {
+            "request": "6efdf8b0444577a9a0e2f4f684b4a980fd78eefd29f72cc3b7488c1b9a20fbf9",
+            "response": "2853ce18e5b9a8a09ecf1d3fdaf06454accd52fe2e1582685a57d678027ae73f",
+            "job_id": "5ea30b7d22284c159d203c3e076cb65a",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        },
+        "box": {
+          "previous": {
+            "request": "6f609128cf7907ee484e42d5c532e780708af453bcbf66019abe9777dce5c604",
+            "response": "6b3b2b9fa9140abd5ef127d145cf09812fa4fb73d01042b2f4b9638e9e68b0c8",
+            "job_id": "6d75013cb609483296fd6afc4cdadd04",
+            "status": "succeeded",
+            "ids": [
+              2,
+              3,
+              6,
+              7,
+              9,
+              12,
+              13,
+              16
+            ]
+          },
+          "current": {
+            "request": "ddbf6ca80e390f8f695606540bdfd2aedd0850545bedbeb72b7592cbf247ce06",
+            "response": "b60bd7da346a22b91cdc37b6f8ce495b36cca28ad90d4c7575ea4198b3335cee",
+            "job_id": "3ae6a9278c1b4fd2a78997b6b1f92cda",
+            "status": "succeeded",
+            "ids": [
+              2,
+              3,
+              6,
+              7,
+              9,
+              12,
+              13,
+              16
+            ]
+          }
+        },
+        "sphere": {
+          "previous": {
+            "request": "30f72bab97e7c1b4038edbeabafddd9495f27e7e4f0d5a80f29ff8bddb512ede",
+            "response": "a67b035a6fa2f0771a2eaac99268373389b61c4adf73d550f0a6593af1f6b86b",
+            "job_id": "e7704236bba545049c031ce8a7ca08e6",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              4,
+              5
+            ]
+          },
+          "current": {
+            "request": "3a2e10969e709bd01070c27b059d0246403bb9f371d0541d6dd6191b1315664d",
+            "response": "a1543622fb60ba43591f103b286091eb859e4951a19da98a441cf13cde9f625e",
+            "job_id": "e7e7767af38a44c6b85fb42c7419829a",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              4,
+              5
+            ]
+          }
+        },
+        "plane": {
+          "previous": {
+            "request": "25972ea86791e8ba53cc8091a869ff91ceb39762b0ad698fbd9f037e98af987e",
+            "response": "65f7c84f7e91c17ebef307f3bf8df4ddb0e172b4975ea1a37e2b2bccd85488b3",
+            "job_id": "730094d2477e412fb71712196c3b672f",
+            "status": "succeeded",
+            "ids": [
+              5,
+              6,
+              7,
+              8,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "current": {
+            "request": "d80347f2e74b2b3224a6abbafa6530225865090ba7761e8f92139f1c33963cea",
+            "response": "62cee289b0a0692ea945a5154dc8b25c98577db971eafddbfbcbd89ff20ef1a0",
+            "job_id": "a4ac29fc1c2c4e96a1c40f68939035b1",
+            "status": "succeeded",
+            "ids": [
+              5,
+              6,
+              7,
+              8,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        },
+        "surface": {
+          "previous": {
+            "request": "7d7a67dcd4a68aa1ab47e4de85b185fe81c4afaa8508341e4bd235124180ca65",
+            "response": "213b788ff001ae1e22f1545d4dcd659f2af32b40f8bd5e47f3d6bccaf6afa558",
+            "job_id": "cbdc7579e05b460c93637a8792ad24f7",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "current": {
+            "request": "1b1a961df53e4de064de9371a3363622c7317c2b35869fc29166779e6cf71adf",
+            "response": "58eec03c03d735c4a66ddeea734cfe3106865dabe2897523179813ed149c181a",
+            "job_id": "8759901641ef40feb1c81e6e6b0c7ec7",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        },
+        "shell": {
+          "previous": {
+            "request": "efc2fd8e2c55c1c51b6ec3ff985c211540bd630ea28d26c272c8a9e1222ee7d2",
+            "response": "7b46320413a6fc247b74be55d161a2a010786a49d93e408f244eb819ddb0b3ab",
+            "job_id": "1dfc794480594680849ca2eb8cd3c37f",
+            "status": "succeeded",
+            "ids": [
+              501
+            ]
+          },
+          "current": {
+            "request": "112cded6623459df6e804421e1c024436a5a7a8500cca40d1a25f3b722595276",
+            "response": "38acd4103d6ca9a7204e422e023294995d4a74a4ece517ddfe7d95cde6e1282a",
+            "job_id": "601b6322bc084c8aa81a9c24f6c684cf",
+            "status": "succeeded",
+            "ids": [
+              501
+            ]
+          }
+        },
+        "solid": {
+          "previous": {
+            "request": "dbc7573ed9c5279f6ba100b5e2663736fa3eabb86e5c74740dee9d0148ab907f",
+            "response": "18ee094739b1c35dfad2202f36455a78312c9bf4b4d238440fa67c332bd05603",
+            "job_id": "d31ea2db917f42a6a3605689a2618afa",
+            "status": "succeeded",
+            "ids": [
+              2
+            ]
+          },
+          "current": {
+            "request": "f0fbacecfb8d7a5b26b22a208d3decdbc4ce1b1a01fcfcdbe5567b451c8dfc9e",
+            "response": "339b21d229645c723c77d2ff0a4fbbd78c101eeac7c6dcb690cac917af5ef468",
+            "job_id": "708b835e20424c848ca0a20bc19f1e13",
+            "status": "succeeded",
+            "ids": [
+              2
+            ]
+          }
+        },
+        "part": {
+          "previous": {
+            "request": "0fb226fb3359ce8fe527a4549b1134431af6af70ea14dab4046363f49a4a25ab",
+            "response": "f9215e97ab074195e871a00ba6d53ee30e037d8234db16efdd1be3c7de16a102",
+            "job_id": "2570c109b17e4973856fabfaffbb13c6",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2
+            ]
+          },
+          "current": {
+            "request": "2cd15c1df693498e48e00bf1c9f152fc72d5beacbd70839cff64360e273c4d47",
+            "response": "bc5440ddfe3d1d24cacfd5411434a7b1d7a049d621dff3d0806f26e42ac6734f",
+            "job_id": "4f68e0e4d8ba474d947a027abd307d7b",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2
+            ]
+          }
+        },
+        "faces": {
+          "previous": {
+            "request": "25972ea86791e8ba53cc8091a869ff91ceb39762b0ad698fbd9f037e98af987e",
+            "response": "68c1dd988e1246047433797d4c791ab6b05d05a53859145b67a3cc97f0def72e",
+            "job_id": "96a6e170c1ad4f5681aec47476dd3bb8",
+            "status": "succeeded",
+            "ids": [
+              5,
+              6,
+              7,
+              8,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "current": {
+            "request": "d80347f2e74b2b3224a6abbafa6530225865090ba7761e8f92139f1c33963cea",
+            "response": "5950f5b626dbe9334be2216489ed5580723113bd7cc3c6b4ffcb6864cbaace27",
+            "job_id": "6196a284c31b4170b825576e392f5bf9",
+            "status": "succeeded",
+            "ids": [
+              5,
+              6,
+              7,
+              8,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        },
+        "create": {
+          "previous": {
+            "request": "5745cd460c8c42422dff205f9b250bd117158d8c260962719f8cc165879c5fc0",
+            "response": "9ac1b6628e33a33d4b4a9cc91d737650f50a877f76ed65b20154aace7e1afe66",
+            "job_id": "4f288596d16b487e864e6ab5d8382585",
+            "status": "succeeded",
+            "output": "6275248e604c094833e6a9d822cac03cdbb57c750962e108cc74c332d14c05bf"
+          },
+          "current": {
+            "request": "60c5117ef4b186331026347b17625a932202c707d793c54dda9ae3a6146d61e5",
+            "response": "b0f8ca105aa12092fa281c9e700042007dbb60909c41d0a056a96238a2fbe44a",
+            "job_id": "4d40ba23b05b405c867b81b248fc65f1",
+            "status": "succeeded",
+            "output": "6275248e604c094833e6a9d822cac03cdbb57c750962e108cc74c332d14c05bf"
+          }
+        },
+        "set-ids": {
+          "previous": {
+            "request": "70e18d9b752c3b37e2b61af08f3f9f1663f03e470c3a3eea6e33fcfb313d36ef",
+            "response": "3e3bc0e84ca0b51750dca4cabedededf16fef931556211499cf17c585a7454df",
+            "job_id": "f3ee1816c8b345f78da5451fa75e912b",
+            "status": "succeeded",
+            "ids": [
+              3,
+              8,
+              16
+            ]
+          },
+          "current": {
+            "request": "bf9be7791e4f1165f008cd9938b4bd4f7ac4d9a37cc4819f8a014f1f6cc79b00",
+            "response": "15941860e0b27ce7d3b9a3046540e57078650038321e823f6fc26e6d99cc6661",
+            "job_id": "0a834f9afa654054ae4f837223aa9830",
+            "status": "succeeded",
+            "ids": [
+              3,
+              8,
+              16
+            ]
+          }
+        },
+        "set-parts": {
+          "previous": {
+            "request": "addf263e59c1858f51d4d523fbc1ddb655be55d49c15ecdcd4c4b2390cf06272",
+            "response": "4a3c4c4302f85f4bfe041c90d68fc22d1a9231ee012dfbb708a145a490e64fb5",
+            "job_id": "16f3a8a693c248f4878ec0913f7627e5",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "current": {
+            "request": "93e07607f36ec18ae8d203cede0aa488fe8b1709a5b8485f270fb82f8ba5bdb9",
+            "response": "1ede14ebe87e0e63c95f36c19fce67da1ba12adc405c3226bda1d69874dc5af0",
+            "job_id": "1a754fda88754583b1e3a1e753caf403",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        },
+        "set-box": {
+          "previous": {
+            "request": "8d2a0f327c5cd2b8f6fce783dc775ca39df63c2588e33239abf6a4f0ce352872",
+            "response": "d0961e3e0835416baa91de910376b0f9eb1c6e27afa27f6a338a80de97750fda",
+            "job_id": "328a69b063004213813e3ca349a75dec",
+            "status": "succeeded",
+            "ids": [
+              2,
+              3,
+              6,
+              7,
+              9,
+              12,
+              13,
+              16
+            ]
+          },
+          "current": {
+            "request": "d8d44072898830e3846f483a03d1f5e75796c756ee57a40f2c0d269991240503",
+            "response": "eb7033d93afd8e17a7af7171d2845eecc88e3609cc494f0f194003d88f30b2da",
+            "job_id": "4a04c35d76504dc6b1782990da5f15ac",
+            "status": "succeeded",
+            "ids": [
+              2,
+              3,
+              6,
+              7,
+              9,
+              12,
+              13,
+              16
+            ]
+          }
+        },
+        "set-sphere": {
+          "previous": {
+            "request": "fe874073095ffc02164ef1cb0e84cefe2637d0c2e8113032344fc4fd6f6a5efe",
+            "response": "f543dec8b8ac230930d3b6580cce9724e89260aea849a5c8e4fb2faaf476096a",
+            "job_id": "7f3eea0da3bd45fa98ea0b509968d7fd",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              4,
+              5
+            ]
+          },
+          "current": {
+            "request": "37768f92bfcb539d5599e8bd8da6f3b7460ab058465ba01c0c504b035ff6736b",
+            "response": "5f5d5d38d9579401236cc10aa35dc51b35fa2d83ca6e68e3450099141b85c55f",
+            "job_id": "01d8bd37196342cf86f35d670d0f6d99",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              4,
+              5
+            ]
+          }
+        },
+        "set-plane": {
+          "previous": {
+            "request": "adf86f693ff32c6e1b79e991caacf4413333844ee018fd3b6e1d387eec3e5327",
+            "response": "0c85cf6cc682644ca5b57ef2a8f160d0d8a61c777af38190651bd62b366c4345",
+            "job_id": "9d87e719c1af4d1f8f6f093b3751fb80",
+            "status": "succeeded",
+            "ids": [
+              5,
+              6,
+              7,
+              8,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "current": {
+            "request": "dd07f9c70c4e13c074d4be99d117a49b47ca95bafbbf031e80c2416da971fb72",
+            "response": "2c31a6b07c5c3be00203d36ae25e61e217b71a4be8d2aae6abbf712bcab11f8e",
+            "job_id": "3410ff9feee540408fab41f916fa4fb8",
+            "status": "succeeded",
+            "ids": [
+              5,
+              6,
+              7,
+              8,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        },
+        "set-surface": {
+          "previous": {
+            "request": "29ef548eb0ccd145988d39c0bec50ba0cbb5f204ccb09887680ceb31b09dfbf7",
+            "response": "3528b29ab93ec5d2b0ae5b8167c2dfe3b3e89dace8e78fc6817b1a442fbd4192",
+            "job_id": "52ab0463d9344650abf4c8aed0856e30",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "current": {
+            "request": "ae23b9f1da99b19abf7c203b4e69c760502a77eeb097414ca9ff632db225160a",
+            "response": "05c47b5bca40f254e50d1d2ee6ded8f027d23103e80f8a8266e3032200e6cdc0",
+            "job_id": "12f29cf619ef4637b4a2be09349d8c05",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        },
+        "set-shell": {
+          "previous": {
+            "request": "ecfd102403ee1b7827d68cd92df2e469a3cba4ac4a4a6a3f03762c8c06dd58ba",
+            "response": "1f16753bf7e22441967fecf20a67cce83be4149e2ff2ebb5fafed76b56340ade",
+            "job_id": "4de4b9e8cef34cb3a6091b0436340bcb",
+            "status": "succeeded",
+            "ids": [
+              501
+            ]
+          },
+          "current": {
+            "request": "63e71a7b193dfad36a3f19abcf4ab7627606bfe1a997789a0853ff06ba65a94b",
+            "response": "9f0f392a26039ab6063881361817ced84427315df10882319b41e61e715a3c19",
+            "job_id": "fe6d309260c44f82af5e21520d1614bd",
+            "status": "succeeded",
+            "ids": [
+              501
+            ]
+          }
+        },
+        "set-solid": {
+          "previous": {
+            "request": "876fa8b90f50a74782feabc0bd5a0ce5d56bd438657b0cac6033f2e17b90d18b",
+            "response": "d76122b59174033406b9ebfda6e45fd196a2c318000f552fb22e4a5324d0202b",
+            "job_id": "2886574c43fa4bdb914ab721f331e368",
+            "status": "succeeded",
+            "ids": [
+              2
+            ]
+          },
+          "current": {
+            "request": "ac5347ed39d4df3e05951e64e3d9d3ca1055d939f6b53072e1d4eb90ebf1031c",
+            "response": "2a54dd36c3e918a91c983022f9383897c7e24fb660a9275bbda693b677d1cd03",
+            "job_id": "fea5b8c704834efabda1c143e8513ac0",
+            "status": "succeeded",
+            "ids": [
+              2
+            ]
+          }
+        },
+        "set-part": {
+          "previous": {
+            "request": "8b769427547709a6639119c0af5d7ce54c246bbdb359dd00ec089871aea2733d",
+            "response": "10ea55b936262b863bf97351a253e705725895da7f30925acdc67e9a7069b6c7",
+            "job_id": "f04dd53731074995a1b815dc3391b318",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2
+            ]
+          },
+          "current": {
+            "request": "15791456b6db5793989c56c1d57f55272905c866a0fcf58ae81edfb608fa33f2",
+            "response": "dd9c3cb329e6d6532511e9fc4b40ad4b0c8475916f21dd1bbb258101d41b9aa6",
+            "job_id": "080854b1a3ae4f8a8ad0572402043bc7",
+            "status": "succeeded",
+            "ids": [
+              1,
+              2
+            ]
+          }
+        },
+        "set-faces": {
+          "previous": {
+            "request": "52ded9dbe0e6b57e0e8ad4802faf662b9087e686f44923b9f7b2171ba7bb9a49",
+            "response": "db1696336a6aaf1147f19213757942aa1a3feb0957ee822263e09d81549d94cb",
+            "job_id": "7daa66fdfbcb4d62b18a22b42c153e3b",
+            "status": "succeeded",
+            "ids": [
+              5,
+              6,
+              7,
+              8,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "current": {
+            "request": "6dade5b6301475263070084d6f7de8157d3b8d6f16ec237e0e96851173d9b7e7",
+            "response": "d54cd0ba329fd8b93c2ece65ec1c2c805a55a9552bcf45a6bf9586fefe56a568",
+            "job_id": "f5f34f5f7baa4659a591f43a62875120",
+            "status": "succeeded",
+            "ids": [
+              5,
+              6,
+              7,
+              8,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        },
+        "check": {
+          "previous": {
+            "request": "ffe0b53dd5085f2da89489ba9cf219aa0340a7476b5506431e10e71048712d92",
+            "response": "fc1ed6999a5780377050f48f77e3925d21c6dbbfe17bafe391fe7a39fde5a324",
+            "job_id": null,
+            "status": "succeeded",
+            "ok": true,
+            "complete": true,
+            "errors": [],
+            "dangling": 0,
+            "duplicates": 0,
+            "defined": {
+              "node": 16,
+              "solid": 2,
+              "shell": 1,
+              "part": 2,
+              "section": 2,
+              "material": 1,
+              "node_set": 6,
+              "shell_set": 1,
+              "solid_set": 1,
+              "part_set": 1,
+              "segment_set": 1
+            }
+          },
+          "current": {
+            "request": "88f1e13c038e6fc17dc05aae0fdb9ddc8e0d7230fc8e9677048b06ac2cf7998c",
+            "response": "fc1ed6999a5780377050f48f77e3925d21c6dbbfe17bafe391fe7a39fde5a324",
+            "job_id": null,
+            "status": "succeeded",
+            "ok": true,
+            "complete": true,
+            "errors": [],
+            "dangling": 0,
+            "duplicates": 0,
+            "defined": {
+              "node": 16,
+              "solid": 2,
+              "shell": 1,
+              "part": 2,
+              "section": 2,
+              "material": 1,
+              "node_set": 6,
+              "shell_set": 1,
+              "solid_set": 1,
+              "part_set": 1,
+              "segment_set": 1
+            }
+          }
+        }
+      }
+    },
+    "previous": {
+      "raw": "ccd36d0938bfe368d1df30242d45e7bbaf706ceb6c4e1a2a0300123b52b3e77d",
+      "driver": "f5a510fcd83fb523bbc23307f4f722bb4c7582a5e22427ace2958567f06b2e96"
+    },
+    "groups": {
+      "ids": [
+        [
+          3,
+          8,
+          16
+        ]
+      ],
+      "parts": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      ],
+      "box": [
+        [
+          2,
+          3,
+          6,
+          7,
+          9,
+          12,
+          13,
+          16
+        ]
+      ],
+      "sphere": [
+        [
+          1,
+          2,
+          4,
+          5
+        ]
+      ],
+      "plane": [
+        [
+          5,
+          6,
+          7,
+          8,
+          13,
+          14,
+          15,
+          16
+        ]
+      ],
+      "surface": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      ],
+      "shell": [
+        [
+          501
+        ]
+      ],
+      "solid": [
+        [
+          2
+        ]
+      ],
+      "part": [
+        [
+          1,
+          2
+        ]
+      ],
+      "faces": [
+        [
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          13,
+          14,
+          15,
+          16
+        ]
+      ]
+    },
+    "current": {
+      "raw": "6c490a6b3e9155e91093130bdad9aed08583cbc91aa5e49855a47410eb5ced4a",
+      "driver": "28fc5115ae8c4130674959828ced579471859c3b1fd215d0426d8bcb27464c99"
+    }
+  }
+}

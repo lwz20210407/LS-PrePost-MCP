@@ -238,11 +238,13 @@ def resample(t: object, y: object, dt: float, *, t_unit: str | None = None, y_un
 
 def differentiate(t: object, y: object, *, t_unit: str | None = None, y_unit: str | None = None,
                   abscissa: str = "time") -> Curve:
-    """dy/dt by second-order differences (numpy.gradient; non-uniform spacing allowed)."""
+    """dy/dt on a possibly non-uniform grid, using a secant for two samples."""
     t, y = _xy(t, y)
-    return Curve(t, np.gradient(y, t, edge_order=2 if t.size > 2 else 1), _meta(
-        "differentiate", "central differences, 2nd order (one-sided at the ends)",
-        (t_unit, _compose(y_unit, "/", t_unit)), (abscissa, "value")))
+    order = 2 if t.size > 2 else 1
+    formula = ("central differences, 2nd order (one-sided at the ends)" if order == 2
+               else "(y1 - y0) / (t1 - t0) at both endpoints")
+    return Curve(t, np.gradient(y, t, edge_order=order), _meta(
+        "differentiate", formula, (t_unit, _compose(y_unit, "/", t_unit)), (abscissa, "value"), edge_order=order))
 
 
 def integrate(t: object, y: object, initial: float = 0.0, *, t_unit: str | None = None,

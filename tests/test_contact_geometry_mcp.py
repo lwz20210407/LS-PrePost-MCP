@@ -88,6 +88,8 @@ def test_contact_geometry_schema_and_coverage_cross_real_stdio(tmp_path, profile
                     assert described["execution"] == described["route"] == "direct"
                     schema = described["input_schema"]
                 field = schema["properties"]["contact_geometry"]
+                assert schema["properties"]["native_contact"]["default"] is False
+                assert schema["properties"]["native_contact"]["type"] == "boolean"
                 assert field["default"] is None
                 assert {row["type"] for row in field["anyOf"]} == {"object", "null"}
                 assert "contact_geometry" not in schema.get("required", [])
@@ -101,6 +103,7 @@ def test_contact_geometry_schema_and_coverage_cross_real_stdio(tmp_path, profile
                 default = await check({"model": str(source)})
                 explicit_none = await check({"model": str(source), "contact_geometry": None})
                 assert default == explicit_none
+                assert default == await check({"model": str(source), "native_contact": False})
                 assert default["status"] == "succeeded"
                 assert "contact_geometry" not in default["data"]
                 assert "contact_geometry_coverage" not in {row["name"] for row in default["checks"]}

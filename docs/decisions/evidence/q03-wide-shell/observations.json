@@ -1,0 +1,535 @@
+{
+  "service_revision": "b017fa74d917a125c60bd52605eeee14b0807165",
+  "client_sha256": "518dcc86a982445a2563b86f0b8f2d2bb882df30cd73feddbd269e19f82381b7",
+  "tests_sha256": "38cf89c3febacc9ceb562914f7e20f77292b6143a9be438d05a1291d7d6ef869",
+  "reader": "lasso-python 2.0.4",
+  "family": "shell",
+  "quantity": "stress",
+  "units": "as_stored",
+  "components": [
+    "sxx",
+    "syy",
+    "szz",
+    "sxy",
+    "syz",
+    "szx"
+  ],
+  "mask": "alive",
+  "id_hash_encoding": "Ordered signed int64 little-endian",
+  "time_index_base": 1,
+  "sources": {
+    "hc": {
+      "url": "https://github.com/trailblazingfive/honeycomb-crushing/tree/4cf0fd7e07d19320a2e9023fcc1de8ab66e848cd/ls-dyna-model",
+      "license_url": "https://github.com/trailblazingfive/honeycomb-crushing/blob/4cf0fd7e07d19320a2e9023fcc1de8ab66e848cd/license.txt",
+      "files": {
+        "d3plot": "8ad57354be2c7ef6aead0130f8f06ce7ed1836a14f6f644c55dddfca2cd974c8",
+        "d3plot01": "87458b3962a89429f06b1ae6c17ee329a1311f6c4171653259cbb3d56369937a",
+        "d3plot02": "235f2f8804c67ec7d6f8d4dbc17db826e047c8e910405563f02b4d38a93ff2dc"
+      }
+    },
+    "qd": {
+      "url": "https://github.com/qd-cae/qd-cae-python/tree/805e19645c2acaf8725194a0803e2e86fda7201d/test",
+      "license_url": "https://github.com/qd-cae/qd-cae-python/blob/805e19645c2acaf8725194a0803e2e86fda7201d/LICENSE.txt",
+      "files": {
+        "d3plot": "761cddc427de0c91e47d82257ef75abf46f3f9c78ca116317f78788ccbadad34",
+        "d3plot01": "7c126c614b0bfcc9e4397450a3128726c423b332133b3be7ae5cd5cf919c2553"
+      }
+    }
+  },
+  "runs": [
+    {
+      "case": "hc",
+      "summary_sha256": "f4f07266b958d5fa54470851ea8ce8e2627f9e7167fe1d1ad6085565576c53f7",
+      "status": "reader_verified",
+      "state": 7,
+      "time": 0.005000017587418183,
+      "part_id": 1,
+      "state_count": 7,
+      "entities": 10200,
+      "excluded": 0,
+      "id_range": [
+        5851,
+        16050
+      ],
+      "ordered_ids_sha256": "bebab61a33abd118b58afeea314c9907825297fd8c434932e0927de71980c7f1",
+      "components_per_point": 61200,
+      "reader_csv_npz_pairs": 3,
+      "reader_values_per_format": 183600,
+      "stored_nonzero_components": 183600,
+      "reader": [
+        {
+          "point": 1,
+          "job_id": "61e32768c1184428be036b12d25aa919",
+          "sha256": {
+            "stress.csv": "224f7e275e52170cc68f9b7fbd0e8fb95677abae5fe40acda3308bd61fd020db",
+            "stress.npz": "ae8502aa0d91e6cad90c2352b6ebca2ba17bbee93ca28a8f4e428fed5ee43fa9"
+          }
+        },
+        {
+          "point": 2,
+          "job_id": "4fa877f6b11948b5b0b237fe4ec5cf60",
+          "sha256": {
+            "stress.csv": "f6f33e355f7254423597083867ea657617dc3287e35985d0b110bef6d1cb825e",
+            "stress.npz": "6877290ecff5f6de01bfb2aafde85d137b7eb2d83b42ea4111f131a0aec60f8c"
+          }
+        },
+        {
+          "point": 3,
+          "job_id": "3fa1454dc629416ea6206823c42a16c1",
+          "sha256": {
+            "stress.csv": "365dc698664b6ed4a9b53af0e5383962ec1a475ca85fb949d5636140dd3c947a",
+            "stress.npz": "7f5d0c58c90a776e11450b06d1a39bac36506652052a24a15f12bc041f06794c"
+          }
+        }
+      ],
+      "planned_batches": 11,
+      "planned_native_input_bytes": 333504512,
+      "reader_point_matches": {
+        "1": [
+          1
+        ],
+        "2": [
+          2
+        ],
+        "3": [
+          3
+        ]
+      }
+    },
+    {
+      "case": "qd",
+      "summary_sha256": "d82a35fb9c3e7f58656706fffde9496f3044bd1e1f9f1b7a11666996f41d3215",
+      "status": "reader_verified",
+      "state": 1,
+      "time": 0.0,
+      "part_id": null,
+      "state_count": 1,
+      "entities": 4696,
+      "excluded": 0,
+      "id_range": [
+        1,
+        4696
+      ],
+      "ordered_ids_sha256": "5af6f7c7e06a2ee54f4e34d97f1dd4c1baed9ebc12fd4bfc2eb049edfcfbb24f",
+      "components_per_point": 28176,
+      "reader_csv_npz_pairs": 3,
+      "reader_values_per_format": 84528,
+      "stored_nonzero_components": 0,
+      "reader": [
+        {
+          "point": 1,
+          "job_id": "3a8fd1ead3a440ee91979247a4649660",
+          "sha256": {
+            "stress.csv": "ec20d47c95a0cae408486494c353bb25e31e9cc3c3ad3f5a7e72dd9d49121d07",
+            "stress.npz": "eaf49dcdf1ac6e0b7e61cf20e0a310322829d26436d833ca74962ff23f4a5474"
+          }
+        },
+        {
+          "point": 2,
+          "job_id": "fe9714b776ad4c06a25769e17c4d872d",
+          "sha256": {
+            "stress.csv": "937a55ea75072202d9169c22433c1ee9322cdfd400c8f0bad2d42ae8cd5d5fbc",
+            "stress.npz": "223bfd9f0cf5778d1a9b5379611bf36ae518cd5a8a731b65b5d051b3a7412293"
+          }
+        },
+        {
+          "point": 3,
+          "job_id": "5c3a33b9923f49f6a2296f5cb65006a1",
+          "sha256": {
+            "stress.csv": "0d5200ead5467765e7a4dbab5a77a506be8887190f85854f585e9dc0215c7444",
+            "stress.npz": "3dedb7b8aef0e07aa7084ca45a39f679523b8f4882c17900934f29b2c21eae58"
+          }
+        }
+      ],
+      "planned_batches": 5,
+      "planned_native_input_bytes": 11530240,
+      "reader_point_matches": {
+        "1": [
+          1,
+          2,
+          3
+        ],
+        "2": [
+          1,
+          2,
+          3
+        ],
+        "3": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case": "hc",
+      "summary_sha256": "1b9419c5d78369aac8a895b4710681caaad0550dedf9f1fd48fd3918de62c9ba",
+      "status": "matched",
+      "state": 7,
+      "time": 0.005000017587418183,
+      "part_id": 1,
+      "state_count": 7,
+      "entities": 10200,
+      "excluded": 0,
+      "id_range": [
+        5851,
+        16050
+      ],
+      "ordered_ids_sha256": "bebab61a33abd118b58afeea314c9907825297fd8c434932e0927de71980c7f1",
+      "components_per_point": 61200,
+      "reader_csv_npz_pairs": 3,
+      "reader_values_per_format": 183600,
+      "stored_nonzero_components": 183600,
+      "reader": [
+        {
+          "point": 1,
+          "job_id": "3d07cc76a2a84d7182b4d6781d7d73f1",
+          "sha256": {
+            "stress.csv": "224f7e275e52170cc68f9b7fbd0e8fb95677abae5fe40acda3308bd61fd020db",
+            "stress.npz": "ae8502aa0d91e6cad90c2352b6ebca2ba17bbee93ca28a8f4e428fed5ee43fa9"
+          }
+        },
+        {
+          "point": 2,
+          "job_id": "469481d32e434d35b426115626fe78f8",
+          "sha256": {
+            "stress.csv": "f6f33e355f7254423597083867ea657617dc3287e35985d0b110bef6d1cb825e",
+            "stress.npz": "6877290ecff5f6de01bfb2aafde85d137b7eb2d83b42ea4111f131a0aec60f8c"
+          }
+        },
+        {
+          "point": 3,
+          "job_id": "b762941a14d14587a4c5aa7e1f146381",
+          "sha256": {
+            "stress.csv": "365dc698664b6ed4a9b53af0e5383962ec1a475ca85fb949d5636140dd3c947a",
+            "stress.npz": "7f5d0c58c90a776e11450b06d1a39bac36506652052a24a15f12bc041f06794c"
+          }
+        }
+      ],
+      "planned_batches": 11,
+      "planned_native_input_bytes": 333504512,
+      "file_version": "4.13.0.1",
+      "selector": "mid",
+      "native_jobs": 11,
+      "native_rows": 10200,
+      "matched_point": 1,
+      "reason": null,
+      "comparison": {
+        "matches": [
+          1
+        ],
+        "mismatched_entities": [
+          0,
+          10200,
+          10200
+        ],
+        "mismatched_components": [
+          0,
+          61134,
+          61134
+        ],
+        "max_absolute_error": [
+          7.961053565144539,
+          97778205.05452166,
+          97778205.05452114
+        ],
+        "atol": [
+          96.507392,
+          96.20840799999999,
+          101.860224,
+          48.14058,
+          49.754624,
+          48.728092
+        ],
+        "rtol": 2e-05
+      },
+      "batches": [
+        {
+          "job_id": "b46a9c0e1019465aa0ee7148641e60d2",
+          "count": 1000,
+          "matches": [
+            1
+          ],
+          "results_sha256": "3b2bca2b49bce9ea61f84c26ea818dde0e9fee465dec7e542c4efba767a1147e",
+          "native_csv_sha256": "3b2bca2b49bce9ea61f84c26ea818dde0e9fee465dec7e542c4efba767a1147e"
+        },
+        {
+          "job_id": "4b12bebeef174db4b3b9a6705dc6ec06",
+          "count": 1000,
+          "matches": [
+            1
+          ],
+          "results_sha256": "ffee14a0ae64aee89d3fefcfaf1b19d62bfd0d7fd60b299f2971d5b054da052c",
+          "native_csv_sha256": "ffee14a0ae64aee89d3fefcfaf1b19d62bfd0d7fd60b299f2971d5b054da052c"
+        },
+        {
+          "job_id": "ce9750fe298b45418a286a12c891a554",
+          "count": 1000,
+          "matches": [
+            1
+          ],
+          "results_sha256": "8de01dc7014c07692246dc9f34c2e1526a60fd7dbb8df05e10605ffdda08e155",
+          "native_csv_sha256": "8de01dc7014c07692246dc9f34c2e1526a60fd7dbb8df05e10605ffdda08e155"
+        },
+        {
+          "job_id": "22a592ccae0d43ec9071f21fdacacf3e",
+          "count": 1000,
+          "matches": [
+            1
+          ],
+          "results_sha256": "377065f48dbfc9cd82330cd70b01e75820cf5fb79e282c6e540a8714cf85f597",
+          "native_csv_sha256": "377065f48dbfc9cd82330cd70b01e75820cf5fb79e282c6e540a8714cf85f597"
+        },
+        {
+          "job_id": "8db87e3b0f0e4b41bbff415bb353e1b4",
+          "count": 1000,
+          "matches": [
+            1
+          ],
+          "results_sha256": "5b7af7e6da19d6549e4eac2b1a9776ea0bb3cf7efa6fd628cc40b6340b3c21e4",
+          "native_csv_sha256": "5b7af7e6da19d6549e4eac2b1a9776ea0bb3cf7efa6fd628cc40b6340b3c21e4"
+        },
+        {
+          "job_id": "42f3144a38da4e28a6c489865eed6990",
+          "count": 1000,
+          "matches": [
+            1
+          ],
+          "results_sha256": "78b62365157ee56379b654d114d7be6b788c792bb17b7819872530821a031f8a",
+          "native_csv_sha256": "78b62365157ee56379b654d114d7be6b788c792bb17b7819872530821a031f8a"
+        },
+        {
+          "job_id": "026ffff14be04a1b9359be2cd7b7886e",
+          "count": 1000,
+          "matches": [
+            1
+          ],
+          "results_sha256": "3883ec4f28c6954b33a5fcf9eb3c2c7341d78c7f48df74dad51a26f62ead764f",
+          "native_csv_sha256": "3883ec4f28c6954b33a5fcf9eb3c2c7341d78c7f48df74dad51a26f62ead764f"
+        },
+        {
+          "job_id": "95c541721ff548f09aea61057ff2f37f",
+          "count": 1000,
+          "matches": [
+            1
+          ],
+          "results_sha256": "9ac83d7f5c8b0d6760208d456f09fd5fd6786f7e2dcfb1bd250fa05639c08c81",
+          "native_csv_sha256": "9ac83d7f5c8b0d6760208d456f09fd5fd6786f7e2dcfb1bd250fa05639c08c81"
+        },
+        {
+          "job_id": "021d13a1f25245a4a5f21e2546c301b0",
+          "count": 1000,
+          "matches": [
+            1
+          ],
+          "results_sha256": "988e11857a724c3fa58ab3f755f410c0d87e1dbca780b30b0bd6a8ca8b386b97",
+          "native_csv_sha256": "988e11857a724c3fa58ab3f755f410c0d87e1dbca780b30b0bd6a8ca8b386b97"
+        },
+        {
+          "job_id": "66f665b83cee4c08a0a7bee650fb8b27",
+          "count": 1000,
+          "matches": [
+            1
+          ],
+          "results_sha256": "cf24db0583aa662ecefafafeb7c11c3b36fcc1a0164acc2eb31896582a465269",
+          "native_csv_sha256": "cf24db0583aa662ecefafafeb7c11c3b36fcc1a0164acc2eb31896582a465269"
+        },
+        {
+          "job_id": "1fc961aec34f417cb00e231a87d84c27",
+          "count": 200,
+          "matches": [
+            1
+          ],
+          "results_sha256": "57d8214d6290db5bf00d9e6679abe04f16c56c4907d0f20e1aecf365e47a051b",
+          "native_csv_sha256": "57d8214d6290db5bf00d9e6679abe04f16c56c4907d0f20e1aecf365e47a051b"
+        }
+      ],
+      "precision": {
+        "nonzero_errors": 61200,
+        "count": 61200,
+        "maximum_absolute": 7.961053565144539,
+        "max_by_component": [
+          7.917165532708168,
+          7.961053565144539,
+          7.950458571314812,
+          3.964258924126625,
+          3.924257978796959,
+          3.9654428586363792
+        ],
+        "max_error_location": {
+          "user_id": 10259,
+          "component": "syy",
+          "stored": -95755215.96105357,
+          "observed": -95755208.0,
+          "batch_tolerance": 2011.3127272210713
+        },
+        "max_ratio_to_batch_tolerance": 0.005517767941629029,
+        "max_ratio_location": {
+          "user_id": 15384,
+          "component": "szz"
+        },
+        "max_ratio_to_global_tolerance": 0.005475045438800245,
+        "max_relative_error": 1.1855624221601524e-07,
+        "not_float32_cast_equal": 30607
+      },
+      "exit_code": 0
+    },
+    {
+      "case": "qd",
+      "summary_sha256": "90dca9a0af0714f2728246c50e9702636b18abddd53f8b5de6f0a87350ba93a8",
+      "status": "rejected",
+      "state": 1,
+      "time": 0.0,
+      "part_id": null,
+      "state_count": 1,
+      "entities": 4696,
+      "excluded": 0,
+      "id_range": [
+        1,
+        4696
+      ],
+      "ordered_ids_sha256": "5af6f7c7e06a2ee54f4e34d97f1dd4c1baed9ebc12fd4bfc2eb049edfcfbb24f",
+      "components_per_point": 28176,
+      "reader_csv_npz_pairs": 3,
+      "reader_values_per_format": 84528,
+      "stored_nonzero_components": 0,
+      "reader": [
+        {
+          "point": 1,
+          "job_id": "a470f3ae0ed84468bfb8085081a057f3",
+          "sha256": {
+            "stress.csv": "ec20d47c95a0cae408486494c353bb25e31e9cc3c3ad3f5a7e72dd9d49121d07",
+            "stress.npz": "eaf49dcdf1ac6e0b7e61cf20e0a310322829d26436d833ca74962ff23f4a5474"
+          }
+        },
+        {
+          "point": 2,
+          "job_id": "c354c51dd04b4aea92b32475066da477",
+          "sha256": {
+            "stress.csv": "937a55ea75072202d9169c22433c1ee9322cdfd400c8f0bad2d42ae8cd5d5fbc",
+            "stress.npz": "223bfd9f0cf5778d1a9b5379611bf36ae518cd5a8a731b65b5d051b3a7412293"
+          }
+        },
+        {
+          "point": 3,
+          "job_id": "2dd779757bca4dcea9c84a1c02c51980",
+          "sha256": {
+            "stress.csv": "0d5200ead5467765e7a4dbab5a77a506be8887190f85854f585e9dc0215c7444",
+            "stress.npz": "3dedb7b8aef0e07aa7084ca45a39f679523b8f4882c17900934f29b2c21eae58"
+          }
+        }
+      ],
+      "planned_batches": 5,
+      "planned_native_input_bytes": 11530240,
+      "file_version": "4.13.0.1",
+      "selector": "mid",
+      "native_jobs": 5,
+      "native_rows": 4696,
+      "matched_point": null,
+      "reason": "Expected exactly one stored point across all live user IDs",
+      "comparison": {
+        "matches": [
+          1,
+          2,
+          3
+        ],
+        "mismatched_entities": [
+          0,
+          0,
+          0
+        ],
+        "mismatched_components": [
+          0,
+          0,
+          0
+        ],
+        "max_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "atol": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rtol": 2e-05
+      },
+      "batches": [
+        {
+          "job_id": "2bc724c243f44c6dbfd9d171b8ec6238",
+          "count": 1000,
+          "matches": [
+            1,
+            2,
+            3
+          ],
+          "results_sha256": "34ed46ae977171bd3b8625026a41c163ca8d450aa54a34f0ec0c4382bc7e78a3",
+          "native_csv_sha256": "34ed46ae977171bd3b8625026a41c163ca8d450aa54a34f0ec0c4382bc7e78a3"
+        },
+        {
+          "job_id": "8c3230032d3d4d8f8fa616ec90952615",
+          "count": 1000,
+          "matches": [
+            1,
+            2,
+            3
+          ],
+          "results_sha256": "fcc4a2fe77809b7ade45ab54643d17caeda068f13415e188d18e09816a29b81a",
+          "native_csv_sha256": "fcc4a2fe77809b7ade45ab54643d17caeda068f13415e188d18e09816a29b81a"
+        },
+        {
+          "job_id": "1516fae8dd0741a6a5c574ec23b006b5",
+          "count": 1000,
+          "matches": [
+            1,
+            2,
+            3
+          ],
+          "results_sha256": "b4a7559d01ecf646c7975d7735b350ed8a167954ff63992ea7d6b244fdfe96c1",
+          "native_csv_sha256": "b4a7559d01ecf646c7975d7735b350ed8a167954ff63992ea7d6b244fdfe96c1"
+        },
+        {
+          "job_id": "14dd84c6547845e9af0d422fe8225064",
+          "count": 1000,
+          "matches": [
+            1,
+            2,
+            3
+          ],
+          "results_sha256": "cf6ff3010ded5f6346a365c66a376e2a359a84f63f02fabd8682555745abf698",
+          "native_csv_sha256": "cf6ff3010ded5f6346a365c66a376e2a359a84f63f02fabd8682555745abf698"
+        },
+        {
+          "job_id": "dcff776bb67b43dcb83b9de58af5d3ac",
+          "count": 696,
+          "matches": [
+            1,
+            2,
+            3
+          ],
+          "results_sha256": "5a25dd83411e8189beb93d617636d81ea95880e764d06352c1362e83929abf6b",
+          "native_csv_sha256": "5a25dd83411e8189beb93d617636d81ea95880e764d06352c1362e83929abf6b"
+        }
+      ],
+      "exit_code": 2
+    }
+  ],
+  "host_negative_controls": [
+    {
+      "case": "qd",
+      "request": "--part-id 1",
+      "reason": "A confirmed user Part ID is required",
+      "output_created": false
+    },
+    {
+      "case": "qd",
+      "request": "--state 2",
+      "reason": "Expected an existing 1-based state",
+      "output_created": false
+    }
+  ]
+}

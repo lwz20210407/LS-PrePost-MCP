@@ -1,0 +1,170 @@
+[
+  {
+    "id": "A10-H01",
+    "category": "command",
+    "query": "我有两块钣金的节点号 11 和 23。想把这两个点的直线间距写进 LS-PrePost 命令流，应该查哪条测量指令？",
+    "expected": "measure dist",
+    "basis": "examples/native/part_sets/panel_distance.cfile, lines 8–9. Both examples supply two node labels."
+  },
+  {
+    "id": "A10-H02",
+    "category": "command",
+    "query": "The next pass of my picking macro keeps the last run’s hits. Which command empties the general selection before I add the new nodes?",
+    "expected": "genselect clear",
+    "basis": "examples/native/select_node.mac, line 4. Resets the active selection before the node target is chosen."
+  },
+  {
+    "id": "A10-H03",
+    "category": "command",
+    "query": "新划的六面体已经点了 Accept，想在 cfile 结尾把当前网格写成一个新的 .k 文件，应该用哪条原生命令？",
+    "expected": "save keyword",
+    "basis": "examples/native/box.cfile, line 3. The accepted mesh is written to a named deck."
+  },
+  {
+    "id": "A10-H04",
+    "category": "command",
+    "query": "How do I launch an embedded .py script with parameters from a command file in LS-PrePost? I need the command name.",
+    "expected": "runpython",
+    "basis": "https://ftp.lstc.com/anonymous/outgoing/lsprepost/SCLexamples/lsppscripting.pdf#page=183 — Command-file syntax for a Python script followed by arguments."
+  },
+  {
+    "id": "A10-H05",
+    "category": "scripting_api",
+    "query": "想在 SCL 里一次取出所有壳单元外层的全局应力张量，后面自己算主应力。哪一个函数直接给我整组张量？",
+    "expected": "SCLGetDataCenterTensorArray",
+    "basis": "https://ftp.lstc.com/anonymous/outgoing/lsprepost/SCLexamples/lsppscripting.pdf#page=5 — The tensor-array accessor accepts a component family, element type and layer."
+  },
+  {
+    "id": "A10-H06",
+    "category": "scripting_api",
+    "query": "I computed one scalar per element in SCL. Which routine will display those values as a contour on the current model and let me specify the state and legend label?",
+    "expected": "SCLFringeDCToModel",
+    "basis": "https://ftp.lstc.com/anonymous/outgoing/lsprepost/SCLexamples/lsppscripting.pdf#page=5 — The array-to-fringe routine accepts a state and display label."
+  },
+  {
+    "id": "A10-H07",
+    "category": "scripting_api",
+    "query": "应用内的 Python 跑完一条测量命令，想先知道它一共返回了几个数，再循环逐个读。LsPrePost 模块里该调哪个无参函数？",
+    "expected": "cmd_result_get_value_count",
+    "basis": "https://ftp.lstc.com/anonymous/outgoing/lsprepost/SCLexamples/lsppscripting.pdf#page=179 — A zero-argument function obtains the length of the current command result."
+  },
+  {
+    "id": "A10-H08",
+    "category": "scripting_api",
+    "query": "In the embedded Python interface I know the PID printed on the deck, not its internal index. Which LsPrePost function tells me if that part is visible?",
+    "expected": "check_if_part_is_active_u",
+    "basis": "https://ftp.lstc.com/anonymous/outgoing/lsprepost/SCLexamples/lsppscripting.pdf#page=179 — The user-ID overload distinguishes displayed parts from hidden parts."
+  },
+  {
+    "id": "A10-H09",
+    "category": "keyword",
+    "query": "给节点集加 *BOUNDARY_PRESCRIBED_MOTION_SET 时，同一条曲线可以解释成位移、速度或加速度，靠哪个字段区分？",
+    "expected": "*BOUNDARY_PRESCRIBED_MOTION_SET.VAD",
+    "basis": "https://lsdyna.ansys.com/wp-content/uploads/2025/02/LS-DYNA_Manual_Volume_I_R13.pdf#page=710 — Motion-type flag of the prescribed-motion family."
+  },
+  {
+    "id": "A10-H10",
+    "category": "keyword",
+    "query": "On the ordinary *SECTION_SHELL card, which field sets how many integration points I want through the thickness?",
+    "expected": "*SECTION_SHELL.NIP",
+    "basis": "https://lsdyna.ansys.com/wp-content/uploads/2025/02/LS-DYNA_Manual_Volume_I_R11.pdf#page=2788 — Through-thickness quadrature count for shell sections."
+  },
+  {
+    "id": "A10-H11",
+    "category": "keyword",
+    "query": "材料 003 的应力应变曲线拐点填错了。在 *MAT_PLASTIC_KINEMATIC 首行，哪个字段是屈服应力？",
+    "expected": "*MAT_PLASTIC_KINEMATIC.SIGY",
+    "basis": "https://lsdyna.ansys.com/wp-content/uploads/2025/02/LS-DYNA_Manual_Volume_II_R12.pdf#page=207 — First material card, field 5."
+  },
+  {
+    "id": "A10-H12",
+    "category": "keyword",
+    "query": "I want a backup stop after a fixed number of cycles even if the target physical time has not been reached. Which field on *CONTROL_TERMINATION should I use?",
+    "expected": "*CONTROL_TERMINATION.ENDCYC",
+    "basis": "https://lsdyna.ansys.com/wp-content/uploads/2025/02/LS-DYNA_Manual_Volume_I_R10.0.pdf#page=2712 — The optional cycle cap can end a run before the time limit."
+  },
+  {
+    "id": "A10-H13",
+    "category": "user_guide",
+    "query": "两个零件拼起来后公共边上留了两排很近的节点。我想按容差合并，还要保留较小的节点号，用户指南里哪个窗口讲这个操作？",
+    "expected": "6.3.9 DupNode",
+    "basis": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/pdf/Ansys_LS-PrePost_Users_Guide.pdf#page=633 — LS-PrePost User’s Guide 2026 R1 §6.3.9 describes the tolerance and retained node number."
+  },
+  {
+    "id": "A10-H14",
+    "category": "user_guide",
+    "query": "Which LS-PrePost guide section shows how to cut through three specified nodes and hide everything on just one side while animating the model?",
+    "expected": "6.2.7 Section Plane",
+    "basis": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/pdf/Ansys_LS-PrePost_Users_Guide.pdf#page=550 — The section-cut panel has a three-node definition and controls for either clipping side."
+  },
+  {
+    "id": "A10-H15",
+    "category": "user_guide",
+    "query": "壳单元云图默认取各积分点最大值。我想改看上表面的应力，哪节手册讲选择应力分量和上中下层的那个面板？",
+    "expected": "6.4.1 FriComp",
+    "basis": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/pdf/Ansys_LS-PrePost_Users_Guide.pdf#page=661 — The component panel offers per-layer selection for stress plots."
+  },
+  {
+    "id": "A10-H16",
+    "category": "user_guide",
+    "query": "Where in the User’s Guide is the FEM dialog with a Part List where I can inspect the material, section and equation-of-state links for a solid part together?",
+    "expected": "6.2.18 Part Data",
+    "basis": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/pdf/Ansys_LS-PrePost_Users_Guide.pdf#page=590 — The part property view presents SECID, MID and EOSID side by side."
+  },
+  {
+    "id": "A10-H17",
+    "category": "recipe",
+    "query": "我已经有材料参数和状态方程系数了，要一次创建 MAT_015、Grüneisen 状态方程和实体截面，再把它们同时挂到已有部件上，项目里有哪个原子配方？",
+    "expected": "model:johnson-cook-solid-part",
+    "basis": "src/ls_prepost_mcp/data/model_recipes.json — P03 assembly recipe. Its four edits include updating an existing part."
+  },
+  {
+    "id": "A10-H18",
+    "category": "recipe",
+    "query": "I need a bundled recipe to build a single eight-node brick from width, height and depth with the native block mesher. Which recipe should I run?",
+    "expected": "box_mesh",
+    "basis": "examples/workflows/engineering_request.md, 盒体网格. The A08 recipe checks eight corners and one solid."
+  },
+  {
+    "id": "A10-H19",
+    "category": "recipe",
+    "query": "同一个作业里要同时改终止时间、二进制结果和几个 ASCII 库的输出间隔，还要设全局沙漏控制。哪条配方能一次提交，任一步失败就不出新模型？",
+    "expected": "model:control-output",
+    "basis": "src/ls_prepost_mcp/data/model_recipes.json — P10 combined control and output recipe. All required groups share one edit."
+  },
+  {
+    "id": "A10-H20",
+    "category": "recipe",
+    "query": "I have calibrated the simplified Johnson–Cook law, material 98. Which project recipe just adds that material card to my keyword deck?",
+    "expected": "model:mat-098-simplified-johnson-cook",
+    "basis": "src/ls_prepost_mcp/data/model_recipes.json — P03 material recipe. Adds the simplified law without reassigning a part."
+  },
+  {
+    "id": "A10-H21",
+    "category": "known_issue",
+    "query": "4.13.4 里我想存到界面上第三个选择缓存，脚本参数也写 3 却进了别的槽。这个编号偏差在哪条已知问题里说明？",
+    "expected": "KI-003",
+    "basis": "docs/KNOWN_ISSUES.md §KI-003. UI slots and command indices start at different numbers."
+  },
+  {
+    "id": "A10-H22",
+    "category": "known_issue",
+    "query": "My fully integrated solid reports exactly the same stress tensor for point 8 and point 1 in native 4.13.4. Which documented limitation applies before I trust the result?",
+    "expected": "KI-013",
+    "basis": "docs/KNOWN_ISSUES.md §KI-013. A native integration-point request returned the wrong tensor slot."
+  },
+  {
+    "id": "A10-H23",
+    "category": "known_issue",
+    "query": "在 4.13.4 网格质量检查里抓取不合格单元编号后，我的通用选区和第一个缓存都没了。哪条已知问题说明了这个副作用？",
+    "expected": "KI-030",
+    "basis": "docs/KNOWN_ISSUES.md §KI-030. Capturing failed IDs consumes the first buffer and clears selection."
+  },
+  {
+    "id": "A10-H24",
+    "category": "known_issue",
+    "query": "Our energy audit cannot find the requested hourglass series, and internal energy starts at zero. Which documented issue explains why filling the missing series with zeros would be misleading?",
+    "expected": "KI-038",
+    "basis": "docs/KNOWN_ISSUES.md §KI-038. Missing energy channels and undefined ratios require distinct handling."
+  }
+]

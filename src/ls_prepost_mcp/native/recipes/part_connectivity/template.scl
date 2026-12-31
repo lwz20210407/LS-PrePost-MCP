@@ -1,0 +1,57 @@
+/*LS-SCRIPT*/
+define:
+void main(void){
+  Int n,m,i,j,k,r,ei,tp,pid,ok=1;
+  Int *ids=NULL,*conn=NULL,*rows=NULL,*seen=NULL;
+  Int nparts,nvalid,found=0;
+  Int *valid=NULL;
+  FILE *fp;
+  pid={{part_id}};
+  n=SCLGetDataCenterInt("num_elements");
+  if(n<1 || n>1000000)return;
+  nparts=SCLGetDataCenterInt("num_parts");
+  if(nparts<1 || nparts>1000000)return;
+  valid=malloc(nparts*sizeof(Int));
+  nvalid=SCLGetDataCenterIntArray("validpart_ids",&valid,0,0);
+  if(nvalid>0 && nvalid<=nparts){
+    for(i=0;i<nvalid;i=i+1)if(valid[i]==pid)found=1;
+  }
+  free(valid);
+  if(!found)return;
+  tp=SCLInquiryPartTypeU(pid);
+  if(tp!=SHELL && tp!=SOLID)return;
+  ids=malloc(n*sizeof(Int));
+  m=SCLGetDataCenterIntArray("elemofpart_ids",&ids,1,pid);
+  if(m<1 || m>n)return;
+  conn=malloc(32*sizeof(Int));rows=malloc(9*m*sizeof(Int));seen=malloc(n*sizeof(Int));
+  for(i=0;i<n;i=i+1)seen[i]=0;
+  for(i=0;i<m;i=i+1){
+    ei=SCLGetInternalID(ids[i],tp);
+    if(ei<0 || ei>=n){ok=0;break;}
+    if(seen[ei] || SCLGetUserId(ei,tp)!=ids[i]){ok=0;break;}
+    seen[ei]=1;
+    if(SCLGetUserPartIDFromUserElementID(ids[i],tp)!=pid){ok=0;break;}
+    r=SCLGetDataCenterIntArray("element_connectivity",&conn,tp,ids[i]);
+    if(r<3 || r>8){ok=0;break;}
+    rows[9*i]=r;
+    for(j=0;j<8;j=j+1){
+      k=0;
+      if(j<r)k=conn[j];
+      rows[9*i+1+j]=k;
+    }
+  }
+  if(ok){
+    fp=fopen("connectivity.csv","w");
+    if(fp!=NULL){
+      fprintf(fp,"part_id,type,element_id,node_count,n1,n2,n3,n4,n5,n6,n7,n8\n");
+      for(i=0;i<m;i=i+1){
+        fprintf(fp,"%d,%d,%d",pid,tp,ids[i]);
+        for(j=0;j<9;j=j+1)fprintf(fp,",%d",rows[9*i+j]);
+        fprintf(fp,"\n");
+      }
+      fclose(fp);
+    }
+  }
+  free(rows);free(seen);free(conn);free(ids);
+}
+main();

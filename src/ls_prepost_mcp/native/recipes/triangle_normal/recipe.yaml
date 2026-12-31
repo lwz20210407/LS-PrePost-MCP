@@ -1,0 +1,46 @@
+schema_version: 1
+id: triangle_normal
+name: 三角面单位法向与面积 / Triangle normal and area
+task_id: A08
+channel: scl
+template: template.scl
+description: 按 AB 叉乘 AC 的右手方向输出单位法向，面积单位为原长度单位的平方。拒绝零边和夹角正弦不超过 1e-6 的三角面。 使用不同的节点用户 ID，最多一百万个节点。
+parameters:
+  type: object
+  additionalProperties: false
+  properties:
+    a_id: {type: integer, minimum: 1, maximum: 2000000000}
+    b_id: {type: integer, minimum: 1, maximum: 2000000000}
+    c_id: {type: integer, minimum: 1, maximum: 2000000000}
+  required: [a_id, b_id, c_id]
+outputs:
+  - {name: triangle_normal.csv, kind: csv}
+versions_verified: [4.10.0.1, 4.11.0.1, 4.12.0.1, 4.13.0.1]
+l2_case: tests/test_geometry_recipes.py::test_geometry_native[triangle_normal]
+execution_modes:
+  c_nographics:
+    status: verified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+      4.14.0.1: verified
+    evidence_by_version:
+      4.14.0.1: docs/decisions/evidence/a08-414/report.md
+    evidence: docs/decisions/evidence/a08-geometry/report.md
+  runc:
+    status: unverified
+    by_version:
+      4.10.0.1: verified
+      4.11.0.1: verified
+      4.12.0.1: verified
+      4.13.0.1: verified
+      4.14.0.1: failed
+    evidence_by_version:
+      4.14.0.1: docs/decisions/evidence/a08-414/report.md
+    evidence: docs/decisions/evidence/a08-geometry/report.md
+requires_model: true
+contexts: [batch]
+tags: [三角面, 单位法向, 三角形面积, triangle normal]
+input_kind: keyword
