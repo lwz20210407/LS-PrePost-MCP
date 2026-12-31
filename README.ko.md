@@ -16,7 +16,7 @@ AI 어시스턴트로 K 파일을 검사하고 메시를 편집할 수 있습니
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-stdio-176B68)
-[![LS-PrePost Windows 4.10–4.14](https://img.shields.io/badge/LS--PrePost-Windows%204.10%E2%80%934.14-24589C)](#versions)
+[![LS-PrePost Windows 4.10–4.14](https://img.shields.io/badge/LS--PrePost-Windows%204.10%E2%80%934.14-24589C "버전별 호환성 및 제한 사항")](#versions)
 ![Package](https://img.shields.io/badge/Package-v0.4.0-49566E)
 [![License](https://img.shields.io/badge/License-MIT-278653)](LICENSE)
 

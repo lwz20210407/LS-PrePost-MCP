@@ -100,15 +100,24 @@ def language_menu(current):
 
 
 def translated_rows(tasks, locale):
-    if set(locale["titles"]) != {task["id"] for task in tasks}:
-        raise ValueError("Localized README task IDs differ from tasks.yaml")
+    header = locale["header"]
+    if not isinstance(header, list) or len(header) != 4:
+        raise ValueError("Expected four README column headings")
+    groups, states, titles = locale["groups"], locale["states"], locale["titles"]
+    if set(groups) != {"pre", "post", "auto", "general"} or set(states) != {"partial", "todo", "done"}:
+        raise ValueError("Invalid README groups or states")
+    if set(titles) != {task["title"] for task in tasks}:
+        raise ValueError("Localized README titles differ from tasks.yaml")
+    for label in [*header, *groups.values(), *states.values(), *titles.values()]:
+        if not isinstance(label, str) or not label.strip():
+            raise ValueError("Expected a non-empty README translation")
 
-    rows = ["| " + " | ".join(locale["header"]) + " |", "|---|---|---|---|"]
+    rows = ["| " + " | ".join(map(cell, header)) + " |", "|---|---|---|---|"]
     for task in tasks:
-        group = locale["groups"][task["group"]]
-        title = locale["titles"][task["id"]]
-        state = locale["states"][task["status"]]
-        rows.append(f"| {group} | {task['id']} {cell(title)} | {state} | {task['release']} |")
+        group = cell(groups[task["group"]])
+        title = cell(titles[task["title"]])
+        state = cell(states[task["status"]])
+        rows.append(f"| {group} | {task['id']} {title} | {state} | {task['release']} |")
     return rows
 
 
@@ -121,7 +130,11 @@ def readmes(tasks, rows_en, rows_zh):
         tables[code] = translated_rows(tasks, locale)
     for code, rows in tables.items():
         path = ROOT / readme_name(code)
-        text = marked(path.read_text(encoding="utf-8"), "languages", language_menu(code))
+        text = path.read_text(encoding="utf-8")
+        for block in ("languages", "tasks"):
+            if f"<!-- {block}:begin -->" not in text:
+                raise ValueError(f"Missing {block} markers in {path.name}")
+        text = marked(text, "languages", language_menu(code))
         yield path, marked(text, "tasks", "\n".join(rows))
 
 

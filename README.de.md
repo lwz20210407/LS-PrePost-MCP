@@ -16,7 +16,7 @@ Mit LS-PrePost-MCP kann Ihr KI-Assistent K-Dateien prüfen, Netze bearbeiten, Ze
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-stdio-176B68)
-[![LS-PrePost Windows 4.10–4.14](https://img.shields.io/badge/LS--PrePost-Windows%204.10%E2%80%934.14-24589C)](#versions)
+[![LS-PrePost Windows 4.10–4.14](https://img.shields.io/badge/LS--PrePost-Windows%204.10%E2%80%934.14-24589C "Kompatibilität und Einschränkungen")](#versions)
 ![Package](https://img.shields.io/badge/Package-v0.4.0-49566E)
 [![License](https://img.shields.io/badge/License-MIT-278653)](LICENSE)
 
@@ -34,7 +34,7 @@ Mit LS-PrePost-MCP kann Ihr KI-Assistent K-Dateien prüfen, Netze bearbeiten, Ze
 <td width="50%" align="center" valign="top"><a href="docs/images/gallery/turbofan.png"><img src="docs/images/gallery/turbofan.png" width="100%" alt="Mantelstromtriebwerk · Das aufgeschnittene Gehäuse zeigt mehrere Reihen von Lauf- und Leitschaufeln"></a><br><b>Mantelstromtriebwerk</b><br><sub>Das aufgeschnittene Gehäuse zeigt mehrere Reihen von Lauf- und Leitschaufeln</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center" valign="top"><a href="docs/images/gallery/impeller.png"><img src="docs/images/gallery/impeller.png" width="100%" alt="Radiallaufrad · 12 gekrümmte Schaufeln und 19 248 Hexaederelemente"></a><br><b>Radiallaufrad</b><br><sub>12 gekrümmte Schaufeln und 19 248 Hexaederelemente</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/images/gallery/impeller.png"><img src="docs/images/gallery/impeller.png" width="100%" alt="Radiallaufrad · 12 gekrümmte Schaufeln und 19.248 Hexaederelemente"></a><br><b>Radiallaufrad</b><br><sub>12 gekrümmte Schaufeln und 19.248 Hexaederelemente</sub></td>
 <td width="50%" align="center" valign="top"><a href="docs/images/gallery/honeycomb.png"><img src="docs/images/gallery/honeycomb.png" width="100%" alt="Sandwichplatte · Unter der teilweise entfernten Deckschicht sind der Wabenkern und die untere Deckschicht zu sehen"></a><br><b>Sandwichplatte</b><br><sub>Unter der teilweise entfernten Deckschicht sind der Wabenkern und die untere Deckschicht zu sehen</sub></td>
 </tr>
 <tr>
@@ -51,7 +51,7 @@ Die Ebene am Ende des Gleisbogens schneidet auch andere Bauteile. Um nur die Kno
 
 1. Ermitteln Sie mit `model_info` die 10 Bauteile. Die IDs 1, 2 und 3 stehen für Schienenkopf, Steg und Fuß.
 2. Wählen Sie mit `query_entities` die 164 Knoten auf der Stirnfläche aus und bilden Sie die Schnittmenge mit den Knoten dieser drei Bauteile. Es bleiben **82 Knoten**, je 41 auf der Innen- und Außenschiene.
-3. Speichern Sie die Auswahl mit `create_entities` als Knotenset **8201** in einer Kopie. Lesen Sie die Kopie erneut ein, gleichen Sie alle 82 Knoten-IDs ab und prüfen Sie, ob Knotenkoordinaten und Elementkonnektivität unverändert sind.
+3. Speichern Sie die Auswahl mit `create_entities` als Knotenmenge **8201** in einer Kopie. Lesen Sie die Kopie erneut ein, gleichen Sie alle 82 Knoten-IDs ab und prüfen Sie, ob Knotenkoordinaten und Elementkonnektivität unverändert sind.
 
 [English ↗](README.md#gallery) · [简体中文 ↗](README.zh-CN.md#gallery)
 
@@ -271,7 +271,7 @@ Relative Pfade beziehen sich auf `LSPP_WORKSPACE`. Weitere zulässige Eingabever
 | Präprozessierung | P01 Modellinspektion | Teilweise umgesetzt | v0.5 |
 | Präprozessierung | P02 Keyword-Karten unter Beibehaltung der Include-Struktur lesen, bearbeiten, hinzufügen und löschen | Teilweise umgesetzt | v0.5 |
 | Präprozessierung | P03 Materialien, Querschnitte und Teile anlegen und verknüpfen | Teilweise umgesetzt | v0.5 |
-| Präprozessierung | P04 Sets erstellen | Teilweise umgesetzt | v0.5 |
+| Präprozessierung | P04 Mengen erstellen | Teilweise umgesetzt | v0.5 |
 | Präprozessierung | P05 Randbedingungen und Lasten | Teilweise umgesetzt | v0.5 |
 | Präprozessierung | P06 Kontakte definieren und Anfangsdurchdringungen prüfen | Teilweise umgesetzt | v0.5 |
 | Präprozessierung | P07 Strukturierte Netze erzeugen | Teilweise umgesetzt | v0.6 |

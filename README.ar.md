@@ -22,7 +22,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-stdio-176B68)
-[![LS-PrePost Windows 4.10–4.14](https://img.shields.io/badge/LS--PrePost-Windows%204.10%E2%80%934.14-24589C)](#versions)
+[![LS-PrePost Windows 4.10–4.14](https://img.shields.io/badge/LS--PrePost-Windows%204.10%E2%80%934.14-24589C "التوافق والقيود حسب الإصدار")](#versions)
 ![Package](https://img.shields.io/badge/Package-v0.4.0-49566E)
 [![License](https://img.shields.io/badge/License-MIT-278653)](LICENSE)
 
@@ -61,7 +61,11 @@
 2. استخدم `query_entities` لاختيار العُقد الـ164 على الوجه الطرفي، ثم احسب تقاطع هذه المجموعة مع عُقد الأجزاء الثلاثة. يتبقى **82 عقدة**، منها 41 على القضيب الداخلي و41 على القضيب الخارجي.
 3. احفظ العُقد المختارة في المجموعة **8201** ضمن نسخة من النموذج باستخدام `create_entities`. أعد قراءة النسخة وطابق معرّفات العُقد الـ82، وتحقّق من بقاء إحداثيات العُقد واتصال العناصر بعُقدها دون تغيير.
 
+<div dir="ltr">
+
 [English ↗](README.md#gallery) · [简体中文 ↗](README.zh-CN.md#gallery)
+
+</div>
 
 <a id="install"></a>
 
@@ -221,7 +225,11 @@ $before -eq (Get-FileHash -LiteralPath $model).Hash
 
 ## التحقق من النتائج
 
+<div dir="ltr">
+
 [Ansys · Projectile Penetrating Plate](https://github.com/ansys/example-data/tree/f23145746df5a2711d5144bdcecf2bdca01bcdf4/result_files/d3plot_projectile)
+
+</div>
 
 نزّل ملفات مثال Ansys العام وعددها 17 وضعها في مجلد واحد. في الحالة 16، حدّد العنصر الحجمي النشط الذي يسجّل أعلى إجهاد مكافئ حسب معيار فون ميزس، ثم استخرج منحنى الإجهاد لهذا العنصر مع الزمن.
 
@@ -279,7 +287,7 @@ Get-Content -LiteralPath $curve.artifacts[0].path -Tail 2
 
 </div>
 
-حُذف 614 عنصرًا من أصل 5664 عنصرًا حجميًا. من بين العناصر النشطة البالغ عددها 5050، سجّل العنصر 1722 أعلى قيمة وهي نحو 0.01781219. بلغ هذا العنصر ذروته أول مرة في الحالة 15 وحافظ على القيمة نفسها في الحالة 16. راجع وحدات النموذج قبل إجراء أي تحويل.
+حُذف 614 عنصرًا من أصل 5٬664 عنصرًا حجميًا. من بين العناصر النشطة البالغ عددها 5٬050، سجّل العنصر 1722 أعلى قيمة وهي نحو 0.01781219. بلغ هذا العنصر ذروته أول مرة في الحالة 15 وحافظ على القيمة نفسها في الحالة 16. راجع وحدات النموذج قبل إجراء أي تحويل.
 
 <a id="versions"></a>
 

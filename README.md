@@ -18,7 +18,7 @@ Automate repeatable workflows and trace results back to the source files.
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-stdio-176B68)
-[![LS-PrePost Windows 4.10–4.14](https://img.shields.io/badge/LS--PrePost-Windows%204.10%E2%80%934.14-24589C)](#versions)
+[![LS-PrePost Windows 4.10–4.14](https://img.shields.io/badge/LS--PrePost-Windows%204.10%E2%80%934.14-24589C "Version compatibility and limitations")](#versions)
 ![Package](https://img.shields.io/badge/Package-v0.4.0-49566E)
 [![License](https://img.shields.io/badge/License-MIT-278653)](LICENSE)
 
@@ -133,7 +133,7 @@ Extract the energy data with `check_energy`, group the normal forces from `rwfor
 |---|---|---|
 | Impeller, shock absorber, elbow, sandwich panel | Original mesh examples | 4.13 and 4.14 · Read K files, rotate, zoom, and export PNG images |
 | Three-point bending of a hat-section beam | [Renumics / mesh2vec · Hatprofile.k and HAT.d3plot](https://github.com/Renumics/mesh2vec/tree/4b4b95ea465ea33a853728947fb34d374f5181e9/data/hat) · [MIT](https://github.com/Renumics/mesh2vec/blob/4b4b95ea465ea33a853728947fb34d374f5181e9/LICENSE) © 2023 Renumics | 4.13 · Initial assembly and displacement magnitude |
-| Bolted lap joint and part filtering | [editOpeniGame · Bolt_B_Explicit](https://github.com/9AE52/editOpeniGame/tree/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit) · [License](https://github.com/9AE52/editOpeniGame/blob/8e89e01394267a2b18dc314cc3b01461c5735839/LICENSE) | 4.13 and 4.14 · Assembly, strain, and shell thickness. The 4.14 development build also uses `render_fringe` for contour plots by part. |
+| Bolted lap joint and part filtering | [editOpeniGame · Bolt_B_Explicit](https://github.com/9AE52/editOpeniGame/tree/8e89e01394267a2b18dc314cc3b01461c5735839/test/Format%20Validation%20Test/lsdyna/Bolt_B_Explicit) · [License](https://github.com/9AE52/editOpeniGame/blob/8e89e01394267a2b18dc314cc3b01461c5735839/LICENSE) | 4.13 and 4.14 · Assembly, strain, and shell thickness. With LS-PrePost 4.14, the development version of LS-PrePost-MCP also uses `render_fringe` for contour plots by part. |
 | Shell and solid element comparison | [lasso-python · d3plot_solid_int](https://github.com/open-lasso-python/lasso-python/tree/3ceef6c7a8700afa03c6ffb852dd42d6a12bf676/test/test_data/d3plot_solid_int) · [License](https://github.com/open-lasso-python/lasso-python/blob/3ceef6c7a8700afa03c6ffb852dd42d6a12bf676/LICENSE.md) © 2022 lasso-open-source | 4.13 · Deformation and Z displacement |
 | Bilayer crush | [DenyW / bilayer-crush-wave · FE01 / AB_s1](https://github.com/DenyW/bilayer-crush-wave/tree/a6571b6fdef7707a38af09ce5654e6d07d072480/data/raw/fe/FE01/AB_s1) · [Data license](https://github.com/DenyW/bilayer-crush-wave/blob/a6571b6fdef7707a38af09ce5654e6d07d072480/LICENSE-DATA) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 4.14 · Select columns from the original GLSTAT and RWFORC files and replot them as native XYPlot curves |
 
@@ -254,7 +254,7 @@ A fuselage has multiple ring frames, and a tunnel lining has multiple rings of s
 
 <p align="center">
   <a href="docs/images/panel-sets.svg"><img src="docs/images/panel-sets.svg" width="92%" alt="Parts 7 and 9 share nodes 23 and 37, with node sets 31 and 35 on opposite sides of the shared edge"></a><br>
-  <sub>Figure 1　The two panels share an edge. The drawing uses the original coordinates and connectivity from the sample K file.</sub>
+  <sub>Figure 1. The two panels share an edge. The drawing uses the original coordinates and connectivity from the sample K file.</sub>
 </p>
 
 The node set, shell element set, and part set in this example all use ID **31**. Specify both the set type and ID when querying a set.
@@ -361,7 +361,7 @@ This example focuses on solid elements still active in the final state. At state
 <p align="center">
   <a href="docs/images/impact-fringe.png"><img src="docs/images/impact-fringe.png" width="100%" alt="LS-PrePost 4.14 contour plot of equivalent stress in solid elements at state 16 of the plate penetration example, with the maximum at element 1722"></a>
   <br>
-  <sub>Figure 2　Ansys example of a projectile penetrating a plate · Equivalent stress at state 16</sub>
+  <sub>Figure 2. Ansys example of a projectile penetrating a plate · Equivalent stress at state 16</sub>
 </p>
 
 **Element 1722 has the highest stress in the final state.** Its time history across all 16 states shows that the stress peaked at state 15 and stayed at that value through state 16.
@@ -369,7 +369,7 @@ This example focuses on solid elements still active in the final state. At state
 <p align="center">
   <a href="docs/images/impact-history.svg"><img src="docs/images/impact-history.svg" width="94%" alt="16 equivalent stress samples for element 1722, with the same peak value in the last two states"></a>
   <br>
-  <sub>Figure 3　Time history for element 1722 in the original d3plot state order. Time and stress retain the model’s numerical values. No physical units were specified.</sub>
+  <sub>Figure 3. Time history for element 1722 in the original d3plot state order. Time and stress retain the model’s numerical values. No physical units were specified.</sub>
 </p>
 
 The program recalculated the equivalent stress for element 1722 at all 16 states from the six original stress components. The maximum absolute difference from the extracted time history was about `1.73 × 10⁻¹⁸`. Figure 2 comes from a test of the development build with LS-PrePost 4.14. You can independently verify the values on the main branch with `extract_field` and `extract_history`.
@@ -769,7 +769,7 @@ The current scope covers preprocessing and postprocessing. You can prepare and c
 <details>
 <summary><b>Why does opening a K file work when embedded Python fails?</b></summary>
 
-The host Python environment and the interpreter embedded in LS-PrePost are managed separately. To isolate the failure, run these three checks in order. `model_info` reads the keyword text directly. `probe_scl` uses native SCL. `uv run --no-sync lspp probe_environment` launches a separate native instance and checks embedded Python. If you have multiple versions installed, check whether `LSPP_CONFIG_SOURCE` still points to a copy of another version's configuration. If the working directory contains Chinese characters, try a short local path with English directory names to check how LS-PrePost resolves paths. [Environment and path settings](docs/INSTALL.md)
+The host Python environment and the interpreter embedded in LS-PrePost are managed separately. To isolate the failure, run these three checks in order. `model_info` reads the keyword text directly. `probe_scl` uses native SCL. `uv run --no-sync lspp probe_environment` launches a separate native instance and checks embedded Python. If you have multiple versions installed, check whether `LSPP_CONFIG_SOURCE` still points to a copy of another version's configuration. If the working directory contains non-ASCII characters, try a short local ASCII path to check how LS-PrePost resolves paths. [Environment and path settings](docs/INSTALL.md)
 
 </details>
 

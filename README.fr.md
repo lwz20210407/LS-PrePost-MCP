@@ -16,7 +16,7 @@ Votre assistant IA peut examiner des fichiers K, modifier un maillage, extraire 
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-stdio-176B68)
-[![LS-PrePost Windows 4.10–4.14](https://img.shields.io/badge/LS--PrePost-Windows%204.10%E2%80%934.14-24589C)](#versions)
+[![LS-PrePost Windows 4.10–4.14](https://img.shields.io/badge/LS--PrePost-Windows%204.10%E2%80%934.14-24589C "Compatibilité et limites")](#versions)
 ![Package](https://img.shields.io/badge/Package-v0.4.0-49566E)
 [![License](https://img.shields.io/badge/License-MIT-278653)](LICENSE)
 
@@ -235,7 +235,7 @@ $curve.artifacts | Format-Table path, verification
 Get-Content -LiteralPath $curve.artifacts[0].path -Tail 2
 ```
 
-Sur 5 664 éléments volumiques, 614 ont été supprimés. Parmi les 5 050 éléments actifs, le maximum vaut environ 0,01781219 pour l’élément 1722. Celui-ci atteint cette valeur dès l’état 15 et la conserve à l’état 16. Vérifiez les unités du modèle avant toute conversion.
+Sur 5 664 éléments volumiques, 614 ont été supprimés. Parmi les 5 050 éléments actifs, le maximum vaut environ 0,01781219 pour l’élément 1722. Celui-ci atteint cette valeur dès l’état 15 et la conserve à l’état 16. Vérifiez les unités du modèle avant toute conversion.
 
 <a id="versions"></a>
 

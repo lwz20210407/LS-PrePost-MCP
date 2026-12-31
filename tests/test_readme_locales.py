@@ -37,7 +37,7 @@ def test_localized_navigation_and_media(code):
     assert all((ROOT / path).is_file() for path in images)
     header = page.split('<a id="gallery">')[0]
     assert header.count("badge/LS--PrePost-") == 1
-    assert "Windows%204.10%E2%80%934.14" in header
+    assert 'Windows%204.10%E2%80%934.14-24589C "' in header
     assert "Batch%20PNG" not in header and "4.13.4" not in header
 
 
@@ -57,6 +57,6 @@ def test_guide_examples_and_status(code):
     for task, row in zip(catalog["tasks"], rows, strict=True):
         group, title, state, release = row.strip("| ").split(" | ")
         assert group == locale["groups"][task["group"]]
-        assert title == task["id"] + " " + locale["titles"][task["id"]]
+        assert title == task["id"] + " " + locale["titles"][task["title"]]
         assert state == locale["states"][task["status"]]
         assert release == task["release"]

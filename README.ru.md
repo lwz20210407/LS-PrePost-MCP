@@ -16,7 +16,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-stdio-176B68)
-[![LS-PrePost Windows 4.10–4.14](https://img.shields.io/badge/LS--PrePost-Windows%204.10%E2%80%934.14-24589C)](#versions)
+[![LS-PrePost Windows 4.10–4.14](https://img.shields.io/badge/LS--PrePost-Windows%204.10%E2%80%934.14-24589C "Совместимость и ограничения")](#versions)
 ![Package](https://img.shields.io/badge/Package-v0.4.0-49566E)
 [![License](https://img.shields.io/badge/License-MIT-278653)](LICENSE)
 
@@ -235,7 +235,7 @@ $curve.artifacts | Format-Table path, verification
 Get-Content -LiteralPath $curve.artifacts[0].path -Tail 2
 ```
 
-Из 5 664 объёмных элементов удалено 614. Среди 5 050 активных элементов максимальное значение составляет примерно 0,01781219 у элемента 1722. Впервые оно достигается в состоянии 15 и сохраняется в состоянии 16. Перед пересчётом уточните единицы измерения модели.
+Из 5 664 объёмных элементов удалено 614. Среди 5 050 активных элементов максимальное значение составляет примерно 0,01781219 у элемента 1722. Впервые оно достигается в состоянии 15 и сохраняется в состоянии 16. Перед пересчётом уточните единицы измерения модели.
 
 <a id="versions"></a>
 

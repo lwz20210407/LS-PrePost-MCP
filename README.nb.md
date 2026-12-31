@@ -16,7 +16,7 @@ Med LS-PrePost installert lokalt kan KI-assistenten din undersøke K-filer, redi
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-stdio-176B68)
-[![LS-PrePost Windows 4.10–4.14](https://img.shields.io/badge/LS--PrePost-Windows%204.10%E2%80%934.14-24589C)](#versions)
+[![LS-PrePost Windows 4.10–4.14](https://img.shields.io/badge/LS--PrePost-Windows%204.10%E2%80%934.14-24589C "Kompatibilitet og begrensninger")](#versions)
 ![Package](https://img.shields.io/badge/Package-v0.4.0-49566E)
 [![License](https://img.shields.io/badge/License-MIT-278653)](LICENSE)
 
@@ -235,7 +235,7 @@ $curve.artifacts | Format-Table path, verification
 Get-Content -LiteralPath $curve.artifacts[0].path -Tail 2
 ```
 
-Av 5 664 volumelementer er 614 slettet. Blant de 5 050 aktive elementene har element 1722 den høyeste verdien, omtrent 0,01781219. Elementet når denne verdien i tilstand 15 og beholder den i tilstand 16. Sjekk modellens enheter før du regner om verdiene.
+Av 5 664 volumelementer er 614 slettet. Blant de 5 050 aktive elementene har element 1722 den høyeste verdien, omtrent 0,01781219. Elementet når denne verdien i tilstand 15 og beholder den i tilstand 16. Sjekk modellens enheter før du regner om verdiene.
 
 <a id="versions"></a>
 
