@@ -131,9 +131,10 @@ def readmes(tasks, rows_en, rows_zh):
     for code, rows in tables.items():
         path = ROOT / readme_name(code)
         text = path.read_text(encoding="utf-8")
-        for block in ("languages", "tasks"):
-            if f"<!-- {block}:begin -->" not in text:
-                raise ValueError(f"Missing {block} markers in {path.name}")
+        menu_end = text.find("<!-- languages:end -->")
+        tasks_start = text.find("<!-- tasks:begin -->")
+        if not 0 <= menu_end < tasks_start:
+            raise ValueError(f"Missing or overlapping README sections in {path.name}")
         text = marked(text, "languages", language_menu(code))
         yield path, marked(text, "tasks", "\n".join(rows))
 

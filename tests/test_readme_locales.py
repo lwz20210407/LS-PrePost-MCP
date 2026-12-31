@@ -37,7 +37,12 @@ def test_localized_navigation_and_media(code):
     assert all((ROOT / path).is_file() for path in images)
     header = page.split('<a id="gallery">')[0]
     assert header.count("badge/LS--PrePost-") == 1
-    assert 'Windows%204.10%E2%80%934.14-24589C "' in header
+    assert re.search(
+        r'^\[!\[LS-PrePost Windows 4\.10–4\.14\]\(https://img\.shields\.io/badge/'
+        r'LS--PrePost-Windows%204\.10%E2%80%934\.14-[0-9a-fA-F]{6} "[^"\n]+"\)\]\(#versions\)$',
+        header,
+        re.M,
+    )
     assert "Batch%20PNG" not in header and "4.13.4" not in header
 
 

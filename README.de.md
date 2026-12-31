@@ -241,7 +241,7 @@ Von 5.664 Volumenelementen sind 614 gelöscht. Unter den 5.050 aktiven Elementen
 
 ## Versionen
 
-Die meisten Funktionen wurden unter Windows mit LS-PrePost 4.13.4 geprüft. Der PNG-Batchexport wurde mit 4.10, 4.11, 4.12, 4.13 und 4.14 getestet. 4.11 lief nur im Entwicklungszweig. `main` lehnt diese Version vor dem Start ab. Für 4.8 ist die Unterstützung eingeschränkt.
+Die meisten nativen Prüfungen wurden unter Windows mit LS-PrePost 4.13.4 durchgeführt. Der PNG-Batchexport wurde mit 4.10, 4.11, 4.12, 4.13 und 4.14 getestet. 4.11 lief nur im Entwicklungszweig. `main` lehnt diese Version vor dem Start ab. Für 4.8 ist die Unterstützung eingeschränkt.
 
 [Installation](docs/INSTALL.md) · [Kompatibilität](docs/COMPATIBILITY.md) · [Bekannte Probleme](docs/KNOWN_ISSUES.md)
 
